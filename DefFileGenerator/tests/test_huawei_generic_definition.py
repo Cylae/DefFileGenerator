@@ -6,11 +6,10 @@ and its synchronization across repository definition suites.
 import csv
 from pathlib import Path
 
-from DefFileGenerator.io_utils import find_definition_file
-
 import pytest
 
 from DefFileGenerator.def_gen import Generator
+from DefFileGenerator.io_utils import find_definition_file
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFINITIONS_DIR = REPO_ROOT / "Definitions"

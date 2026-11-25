@@ -3,6 +3,7 @@ Comprehensive Apollo-Standard Test Suite for Socomec Definitions Engine.
 """
 
 from pathlib import Path
+
 import pytest
 
 from DefFileGenerator.socomec_definitions_engine import SocomecDefinitionsEngine

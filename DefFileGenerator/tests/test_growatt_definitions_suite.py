@@ -3,6 +3,7 @@ Comprehensive Apollo-Standard Test Suite for Growatt Definitions Engine.
 """
 
 from pathlib import Path
+
 import pytest
 
 from DefFileGenerator.growatt_definitions_engine import GrowattDefinitionsEngine

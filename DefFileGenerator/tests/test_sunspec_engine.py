@@ -43,15 +43,12 @@ from DefFileGenerator.sunspec.constants import (
 )
 from DefFileGenerator.sunspec.evaluator import (
     SunSpecGenerationTarget,
-    SunSpecRelevanceDecision,
     SunSpecRelevanceEvaluator,
 )
 from DefFileGenerator.sunspec.generator import (
     SunSpecDefinitionGenerator,
-    SunSpecGenerationResult,
 )
 from DefFileGenerator.sunspec.models_registry import (
-    SUNSPEC_MODELS_REGISTRY,
     get_sunspec_model,
     list_supported_models,
 )
@@ -501,10 +498,10 @@ class TestEndToEndCertification:
             file_b = Path(tmp_dir) / "run_b.csv"
 
             target.output_filename = "run_a.csv"
-            res_a = generator.generate(target, output_dir=tmp_dir, force_overwrite=True)
+            generator.generate(target, output_dir=tmp_dir, force_overwrite=True)
 
             target.output_filename = "run_b.csv"
-            res_b = generator.generate(target, output_dir=tmp_dir, force_overwrite=True)
+            generator.generate(target, output_dir=tmp_dir, force_overwrite=True)
 
             hash_a = hashlib.sha256(file_a.read_bytes()).hexdigest()
             hash_b = hashlib.sha256(file_b.read_bytes()).hexdigest()

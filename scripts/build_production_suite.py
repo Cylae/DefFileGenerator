@@ -22,7 +22,6 @@ sys.path.insert(0, str(WORKSPACE_DIR))
 
 from DefFileGenerator.def_gen import Generator  # noqa: E402
 from DefFileGenerator.knowledge_miner import (  # noqa: E402
-    is_canonical_sunpm_tag,
     normalize_tag_to_sunpm,
 )
 

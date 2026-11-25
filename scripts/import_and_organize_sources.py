@@ -13,14 +13,12 @@ Generates:
     - production/SOURCES.md (cross-reference mapping to definition files)
 """
 
-import os
-import sys
-import json
-import shutil
 import hashlib
-import glob
-from pathlib import Path
+import json
+import os
+import shutil
 from datetime import datetime, timezone
+from pathlib import Path
 
 WORKSPACE_DIR = Path(__file__).resolve().parent.parent
 SOURCES_DIR = WORKSPACE_DIR / "sources"
@@ -619,8 +617,8 @@ def generate_documentation(documents: list):
         "",
         f"- **Nombre total de documents indexés :** `{len(documents)}`",
         f"- **Équipementiers couverts :** `{len(by_mfg)}` constructeurs majeurs",
-        f"- **Formats de fichiers :** PDF, XLSX, XLS, HTML",
-        f"- **Intégrité :** 100% vérifié par hachage SHA-256",
+        "- **Formats de fichiers :** PDF, XLSX, XLS, HTML",
+        "- **Intégrité :** 100% vérifié par hachage SHA-256",
         "",
         "---",
         "",
@@ -715,7 +713,7 @@ def generate_documentation(documents: list):
     # 3. Update production/README.md with a dedicated section
     readme_prod_path = PRODUCTION_DIR / "README.md"
     if readme_prod_path.exists():
-        with open(readme_prod_path, "r", encoding="utf-8") as fp:
+        with open(readme_prod_path, encoding="utf-8") as fp:
             prod_readme_content = fp.read()
 
         sources_section_marker = "## 📚 Documents Sources & Traçabilité Constructeurs"

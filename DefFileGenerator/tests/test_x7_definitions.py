@@ -15,6 +15,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from DefFileGenerator.io_utils import find_definition_file
 from DefFileGenerator.production_governor import verify_file_pillars
 from DefFileGenerator.x7_generator import parse_x7_workbook
 

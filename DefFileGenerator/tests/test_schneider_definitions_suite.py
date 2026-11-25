@@ -3,6 +3,7 @@ Comprehensive Apollo-Standard Test Suite for Schneider Electric Definitions Engi
 """
 
 from pathlib import Path
+
 import pytest
 
 from DefFileGenerator.schneider_definitions_engine import SchneiderDefinitionsEngine

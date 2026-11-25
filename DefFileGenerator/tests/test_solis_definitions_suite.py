@@ -3,6 +3,7 @@ Comprehensive Apollo-Standard Test Suite for Solis Definitions Engine.
 """
 
 from pathlib import Path
+
 import pytest
 
 from DefFileGenerator.solis_definitions_engine import SolisDefinitionsEngine

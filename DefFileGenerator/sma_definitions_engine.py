@@ -25,10 +25,10 @@ Strictly enforces:
 from __future__ import annotations
 
 import csv
-from html.parser import HTMLParser
-from pathlib import Path
 import re
 import shutil
+from html.parser import HTMLParser
+from pathlib import Path
 from typing import Any
 
 from DefFileGenerator.knowledge_miner import infer_sunpm_tag, is_canonical_sunpm_tag
@@ -799,7 +799,7 @@ def build_sma_stp_125_70_rows(
         return []
 
     parser = SmaHtmlTableParser()
-    with open(html_path, "r", encoding="utf-8", errors="ignore") as f:
+    with open(html_path, encoding="utf-8", errors="ignore") as f:
         parser.feed(f.read())
 
     def get_scaling(dformat: str) -> tuple[float, float]:

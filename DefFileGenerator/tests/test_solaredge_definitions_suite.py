@@ -3,6 +3,7 @@ Comprehensive Apollo-Standard Test Suite for SolarEdge Definitions Engine.
 """
 
 from pathlib import Path
+
 import pytest
 
 from DefFileGenerator.solaredge_definitions_engine import SolarEdgeDefinitionsEngine

@@ -17,7 +17,6 @@ definition files compliant with the Apollo 5 Pillars:
 from __future__ import annotations
 
 import logging
-import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -27,15 +26,10 @@ from DefFileGenerator.production_governor import verify_file_pillars
 from DefFileGenerator.sunspec.constants import (
     BASE_ADDRESS_0,
     BASE_ADDRESS_1,
-    COMMON_MODEL_LEN_ALIGNED,
-    COMMON_MODEL_LEN_STANDARD,
     SENTINEL_VALUES,
 )
 from DefFileGenerator.sunspec.evaluator import SunSpecGenerationTarget
 from DefFileGenerator.sunspec.models_registry import (
-    SUNSPEC_MODELS_REGISTRY,
-    SunSpecModelDef,
-    SunSpecPoint,
     get_sunspec_model,
 )
 from DefFileGenerator.sunspec.pics_parser import PICSDocument

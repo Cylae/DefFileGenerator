@@ -12,7 +12,6 @@ and repeating block counts (Model 160 MPPT strings, Model 714 DC ports) from:
 from __future__ import annotations
 
 import logging
-import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -341,9 +340,6 @@ class PICSParser:
                 rep_idx = int(m_repeat.group(1))
                 if rep_idx > max_repeat_idx:
                     max_repeat_idx = rep_idx
-                point_symbol = m_repeat.group(2)
-            else:
-                point_symbol = symbol
 
             if not is_supported:
                 doc.unimplemented_points.add((model_id, symbol))

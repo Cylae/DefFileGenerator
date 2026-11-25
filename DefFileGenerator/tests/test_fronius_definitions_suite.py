@@ -3,6 +3,7 @@ Comprehensive Apollo-Standard Test Suite for Fronius Definitions Engine.
 """
 
 from pathlib import Path
+
 import pytest
 
 from DefFileGenerator.fronius_definitions_engine import FroniusDefinitionsEngine

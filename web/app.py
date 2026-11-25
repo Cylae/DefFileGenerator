@@ -638,9 +638,9 @@ def _convert_document(
     if sunspec_mode != "off":
         try:
             from DefFileGenerator.sunspec import (
-                SunSpecRelevanceEvaluator,
-                SunSpecDefinitionGenerator,
                 SunSpecCliMode,
+                SunSpecDefinitionGenerator,
+                SunSpecRelevanceEvaluator,
             )
 
             evaluator = SunSpecRelevanceEvaluator()
@@ -1168,7 +1168,7 @@ async def revalidate_definition(
                 from DefFileGenerator.knowledge_miner import enrich_definition_file
 
                 enrich_definition_file(temp_file, temp_file, equipment_type=payload.category)
-                with open(temp_file, "r", encoding="utf-8-sig") as f:
+                with open(temp_file, encoding="utf-8-sig") as f:
                     csv_content = f.read()
             except Exception as e:
                 logger.warning("Auto-tagging during revalidation error: %s", e)
