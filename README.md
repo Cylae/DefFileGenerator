@@ -38,6 +38,7 @@
   - [3. Local Web Interface (FastAPI Browser App)](#3-local-web-interface-fastapi-browser-app)
   - [4. Python Programmatic API](#4-python-programmatic-api)
 - [🧠 Semantic Knowledge Miner & SunPM Tagging Engine](#-semantic-knowledge-miner--sunpm-tagging-engine)
+- [☀️ SunSpec Alliance Conditional Generation Engine](#-sunspec-alliance-conditional-generation-engine)
 - [📊 Technical Audit & Quality Reporting Engine](#-technical-audit--quality-reporting-engine)
 - [🔋 Industrial Equipment Suites (Mars Renewable, FoxESS & Dyness BESS)](#-industrial-equipment-suites-mars-renewable-foxess--dyness-bess)
 - [🏛️ Apollo-Standard Engineering Architecture & Ledgers](#️-apollo-standard-engineering-architecture--ledgers)
@@ -77,7 +78,7 @@ The **v0.4.0** release delivers major industrial equipment suites, enhanced secu
   - Native French Modbus register inference for phase-to-phase voltages (`l1 et l2`, `l2 contre l3` -> `U_AC_L1L2`, `U_AC_L2L3`), grid current (`courant du reseau` -> `I_AC`), per-phase active power (`Puissance L1/L2/L3` -> `P_AC_1/2/3`), internal cabinet temperature (`interieure`/`intérieure` -> `TEMP_INT`), and DC intermediate bus voltage (`circuit intermediaire` -> `U_DC`).
   - Production definitions synchronized with 37 canonical, unique SunPM tags and strict UTF-8 without BOM.
 - 🏭 **Five-Pillar Production Registry Audit Suite (`scripts/validate_production.py`)**:
-  - Full automated validation of **1,118 production definition files** (100% compliant) across 5 non-negotiable pillars: exact 11-column header, sequential 1-based indexing, valid Modbus address ranges (0..65535), zero duplicate tags, and strict UTF-8 without BOM.
+  - Full automated validation of **1,193 production definition files** (100% compliant) across 5 non-negotiable pillars: exact 11-column header, sequential 1-based indexing, valid Modbus address ranges (0..65535), zero duplicate tags, and strict UTF-8 without BOM.
 - 🏛️ **Autonomous Engineering Audit & 29 Remediated Findings (FIND-001 through FIND-029)**:
   - Zero open in-scope defects across static analysis, typing, security, runtime, and packaging.
   - Test suite expanded to **3,542 automated tests (3,537 passed, 5 offline skipped, 0 failed)** with **92% statement coverage**.
@@ -546,6 +547,53 @@ The knowledge miner incorporates multi-signal context disambiguation rules prior
 
 ---
 
+## ☀️ SunSpec Alliance Conditional Generation Engine
+
+The **SunSpec Alliance Engine** (`DefFileGenerator/sunspec/`) provides intelligent, standards-compliant generation of Webdyn definition files from SunSpec Information Models and PICS (Protocol Implementation Conformance Statement) documents.
+
+### 1. Strict Relevance Gate (`SunSpecRelevanceEvaluator`)
+SunSpec definitions are **never hallucinated or forced blindly**. The engine enforces strict gating criteria:
+- **Generates ONLY IF**: Actionable Model IDs (`1`, `101–103`, `120–126`, `160`, `201–204`, `701–714`, `802+`), PICS workbooks, or `SunS` markers (`0x53756E53` at base 40000/40001) are verified.
+- **Skips Cleanly IF**:
+  - The source contains only proprietary Modbus maps (e.g. Huawei 32000..37000, Sungrow 4999..13000).
+  - "SunSpec" appears only as commercial marketing text without model specifications.
+  - All operational points in detected models are marked unimplemented in PICS.
+  - `--sunspec=off` is specified.
+
+### 2. Intelligent Architectural Decoupling
+To prevent invalid monoliths, models are automatically partitioned into decoupled, specialized definition files:
+- **Architectural Generation Separation**:
+  - **Legacy Profile**: Model 1 (Common) + Model 101/102/103 + optional 120–126, 160.
+  - **DER 700 Profile**: Model 1 (Common) + Model 701 (IEEE 1547-2018 DER AC) + 702, 704, 714.
+  - *Model 103 and Model 701 are never mixed in the same definition file.*
+- **Topological Decoupling**: Single-Phase (101/201), Split-Phase (102/202), Three-Phase (103/203/204).
+- **Functional Slices**: Core Inverter measurements vs. Storage (Model 124/802) vs. Controls/Curtailment (Model 123/704).
+- **Deterministic Naming**: `INV_<Manufacturer>_<Model>_SunSpec_<Profile>_<Topology>.csv` complying with Apollo 5 Pillars.
+
+### 3. Protocol Exactness & Scale Factors (`sunssf`)
+- **Address Chaining**: Exact Modbus address chaining: $\text{addr}_{i+1} = \text{addr}_i + 2 + L$.
+- **Common Model 1 Length**: Dynamically detects $L = 65$ (standard) vs. $L = 66$ (64-bit alignment pad).
+- **Base Addressing**: Auto-detects Base 0 (`40000`) and Base 1 (`40001`).
+- **Scale Factors**:
+  - When fixed scale factors are guaranteed in PICS/datasheet: applies $10^{\text{SF}}$ (e.g. $\text{A\_SF} = -1 \rightarrow 0.100000$).
+  - When dynamic: preserves multiplier `1.000000`, documents `[Dynamic SF: <point>]`, and exposes the scale factor register.
+- **Repeating Blocks**: Expands Model 160 (MPPT strings) and Model 714 (DC ports) from PICS data or `--sunspec-ports`.
+- **Filtering**: Filters out padding words (`pad`) and unimplemented points; documents sentinel null-values (`0x8000`, `0xFFFF`, `0x80000000`, `0xFFFFFFFF`).
+
+### 4. CLI Controls
+```powershell
+# Auto-generate SunSpec definitions when technically confirmed (default)
+deffilegen run pics.xlsx --manufacturer "ABB" --model "PVS-100" --sunspec=auto
+
+# Force generation using standard SunSpec models
+deffilegen run register_map.csv --manufacturer "Generic" --model "Inverter" --sunspec=force --sunspec-ports=4
+
+# Explicitly disable SunSpec generation
+deffilegen run manual.pdf --manufacturer "Huawei" --model "SUN2000" --sunspec=off
+```
+
+---
+
 ## 📊 Technical Audit & Quality Reporting Engine
 
 The **Technical Report Generator** (`DefFileGenerator/report_generator.py`) provides automated reporting and telemetry KPI auditing across equipment definition files:
@@ -763,7 +811,8 @@ uv build --offline
 |---|---|
 | 📖 **[`QUICKSTART.md`](QUICKSTART.md)** | Practical walkthrough with real-world manufacturer file conversions (GoodWe, SMA, ABB). |
 | 📋 **[`docs/input-format.md`](docs/input-format.md)** | Technical reference for input columns, BITS compound rules, and data types. |
-| 🏛️ **[`docs/architecture.md`](docs/architecture.md)** | Detailed architecture flowcharts, component invariants, and public interfaces. |
+| 🏛️ **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** | Architecture globale, taxonomie des 5 domaines, diagrammes de flux et règles de gouvernance. |
+| 🗺️ **[`docs/DIRECTORY_TAXONOMY.md`](docs/DIRECTORY_TAXONOMY.md)** | Cartographie détaillée et rôle de chaque répertoire du projet. |
 | 🛡️ **[`docs/security.md`](docs/security.md)** | In-depth security model, CSV injection defense, and automation protections. |
 | 📑 **[`docs/WEBDYN_TAGS_REFERENCE.md`](docs/WEBDYN_TAGS_REFERENCE.md)** | Official SunPM tag dictionary & supervisory telemetry reference. |
 | 🔋 **[`docs/RAPPORT_TECHNIQUE_MARS_RENEWABLE.md`](docs/RAPPORT_TECHNIQUE_MARS_RENEWABLE.md)** | Technical report on Mars Renewable BESS Local Controller V7.0 definition generation. |
@@ -781,61 +830,54 @@ uv build --offline
 
 ---
 
-## 📂 Repository Structure
+## 📂 Repository Structure & 5 Functional Domains
+
+L'arborescence du projet est structurée en **5 domaines fonctionnels étanches** pour une clarté et une intuitivité absolues (voir guide complet : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)) :
 
 ```text
 DefFileGenerator/
-├── DefFileGenerator/         # Core Python package
-│   ├── def_gen.py            # Modbus normalization, validation & CSV generation
-│   ├── extractor.py          # Multi-format parser (PDF, Excel, CSV, XML)
-│   ├── gui.py                # Desktop GUI application (CustomTkinter / Tkinter)
-│   ├── io_utils.py           # Atomic file IO and preview utilities
-│   ├── knowledge_miner.py    # Semantic SunPM tag inference (1,280,000+ registers dataset)
-│   ├── dyness_generator.py   # Dyness DH-Series BESS (DH200Y, DH200F, DH100F) generator
-│   ├── mars_generator.py     # Mars Renewable BESS & EMS multi-slave generator
-│   ├── report_generator.py   # Technical audit & quality reporting engine
-│   ├── main.py               # Unified CLI entrypoint (deffilegen)
-│   └── tests/                # Comprehensive test suite (3,542 tests, 92% coverage)
-├── web/                      # FastAPI Web Application & UI
-│   ├── app.py                # REST API endpoints (/api/convert, /api/validate)
-│   └── static/               # Responsive Vanilla JS / CSS frontend
-├── production/               # Production Webdyn CSV definitions (1,118 models, 100% 5-pillar compliant)
-├── Definitions/              # Reference industrial equipment definitions library (135 models)
-├── Dyness_DH_Series_Definitions/ # Dedicated Dyness DH-series definitions
-├── FoxESS_P3_H3_Pro_Definitions/ # Dedicated FoxESS P3 / H3 Pro definitions
-├── generated_definitions/    # Generated Webdyn CSV definitions (34+ models)
-├── tagged_definitions/       # Canonical SunPM-tagged production definitions
-├── stress_test_data/         # Real-world vendor datasets for stress testing
-├── docs/                     # Full technical documentation & audit reports
-│   ├── architecture.md       # Architecture & flowcharts
-│   ├── WEBDYN_TAGS_REFERENCE.md # Official SunPM tag dictionary & supervisory telemetry reference
-│   ├── AUDIT_REPORT.md       # Security & code audit evidence
-│   ├── RAPPORT_AUDIT_DOCUMENTS_TECHNIQUES_WEBDYN.md # Technical audit report
-│   ├── RAPPORT_TECHNIQUE_MARS_RENEWABLE.md # Mars Renewable BESS technical report
-│   ├── RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md # FoxESS P3/H3 Pro technical report
-│   ├── input-format.md       # Input format reference
-│   ├── security.md           # Security policy and mitigation models
-│   ├── quickstart.md         # Quick start cheatsheet
-│   └── audit/                # Durable Apollo engineering audit ledgers
-│       ├── PLAN.md           # Engineering plan & milestones
-│       ├── REVIEW_MATRIX.md  # Module LOC, hazards & verification matrix
-│       ├── FINDINGS.md       # Defect tracking & resolution evidence
-│       ├── VALIDATION.md     # Gate verification & coverage ledger
-│       ├── PERFORMANCE.md    # Performance benchmarks & optimization data
-│       └── HANDOFF.md        # Maintenance & operational handoff
-├── scripts/                  # Cross-platform environment bootstrap scripts
-│   ├── bootstrap.ps1         # Windows PowerShell setup & gate verification
-│   └── bootstrap.sh          # Linux/macOS bash setup & gate verification
-├── AGENTS.md                 # Apollo-Standard Autonomous Constitution
-├── CLAUDE.md                 # Agent onboarding pointing to AGENTS.md
-├── MASTER_CODEX_MISSION.md   # Universal Codex mission specification
-├── doc_to_webdyn.py          # Standalone convenience CLI wrapper
-├── generate_webdyn_def.py    # Programmatic generator API wrapper
-├── build_exe.py              # PyInstaller executable builder
-├── pyproject.toml            # Project packaging & tool configuration
-├── DEVELOPER_GUIDE.md        # Architecture and developer manual
-├── QUICKSTART.md             # Beginner walkthrough
-└── README.md                 # Primary project overview
+├── 🏭 1. RÉFÉRENTIEL MAÎTRE DE PRODUCTION (Single Source of Truth)
+│   └── production/                 # 1 194 fichiers CSV 100% conformes aux 5 Piliers Apollo
+│       ├── CATALOG.json            # Index complet de recherche (catégories, fabricants, tags)
+│       ├── SOURCES.md              # Matrice de traçabilité liant chaque modèle à sa doc source
+│       └── README.md               # Guide d'utilisation et règles de certification
+│
+├── 📚 2. SOURCES TECHNIQUES OFFICIELLES (Vérité Terrain)
+│   └── sources/                    # 110 documents officiels (PDF, XLSX, HTML)
+│       ├── MANIFEST.json           # Grand livre cryptographique scellé par empreintes SHA-256
+│       ├── README.md               # Inventaire général et règles de lecture seule
+│       └── <Fabricant>/<Catégorie>/<Gamme>/ # CarloGavazzi, ABB, SMA, Huawei, Sungrow...
+│
+├── ⚙️ 3. CŒUR LOGICIEL, SCRIPTS & APPLICATION WEB
+│   ├── DefFileGenerator/           # Package Python (parseurs, extraction, normalisation, tags SunPM)
+│   │   ├── tests/                  # Suite de validation exhaustive (4 653 tests unitaires et fuzzing)
+│   │   ├── extractor.py            # Parseur multi-format universel (PDF, Excel, CSV, XML)
+│   │   ├── def_gen.py              # Générateur et validateur des 11 colonnes Webdyn
+│   │   ├── knowledge_miner.py      # Inférence sémantique des tags SunPM (1,280,000+ registres)
+│   │   └── production_governor.py  # Moteur de certification des 5 Piliers
+│   ├── scripts/                    # Boîte à outils CLI d'automatisation, de build et de validation
+│   │   ├── validate_production.py  # Auditeur strict des 5 Piliers sur production/
+│   │   ├── build_production_suite.py # Compilateur et synchroniseur du catalogue maître
+│   │   ├── import_and_organize_sources.py # Ingestion réseau et calcul des hachages SHA-256
+│   │   └── generate_*_definitions.py # Générateurs d'équipements dédiés par constructeur
+│   └── web/                        # Studio Web moderne & API REST (FastAPI + Vanilla JS)
+│       ├── app.py                  # API Endpoints (/api/convert, /api/catalog, /api/versions)
+│       └── static/                 # Interface WebdynSunPM Studio (conversion, diff, monitoring)
+│
+├── 🔄 4. SAS DE TRANSITION & BUNDLES DÉDIÉS
+│   ├── generated_definitions/      # Sas d'extraction brute des parseurs (staging raw)
+│   ├── tagged_definitions/         # Sas de qualification sémantique SunPM
+│   ├── Definitions/                # Miroir historique et rétrocompatibilité multi-sites (701 fichiers)
+│   ├── definitions_history/        # Magasin d'objets immuables CAS (versioning web type Git)
+│   └── *_Definitions/              # Bundles de livraison dédiés (Dyness, FoxESS, Mars, X7)
+│
+└── 📖 5. CONNAISSANCES, AUDIT & GOUVERNANCE
+    ├── docs/                       # Guides d'ingénierie, dictionnaires et audits
+    │   ├── ARCHITECTURE.md         # Architecture globale, taxonomie et flux de données
+    │   ├── DIRECTORY_TAXONOMY.md   # Cartographie détaillée des répertoires
+    │   ├── WEBDYN_TAGS_REFERENCE.md# Dictionnaire de référence des tags SunPM
+    │   └── audit/                  # Journal d'audit chronologique et matrices de revue
+    └── logs/audit_trail/           # Registre d'audit append-only immuable (audit_log.jsonl)
 ```
 
 ---

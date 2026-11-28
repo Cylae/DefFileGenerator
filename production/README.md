@@ -1,8 +1,8 @@
-# 🏭 Webdyn Production Definitions Library
+# Webdyn Production Definitions Library
 
-Bibliothèque officielle de définitions d'équipements industriels validées pour déploiement en production sur les concentrateurs et passerelles Webdyn (SunPM, Hub, Flex).
+Official certified library of industrial equipment Modbus definitions organized by `<Manufacturer>/<Range>/` with **WebdynSunPM (`.csv`)**, **WebdynSun Classic (`.ini`)**, and corresponding **`sources/`** documentation.
 
-Comprend **1139 fichiers de définition certifiés** couvrant **331,776 registres Modbus** et **32,633 tags SunPM canoniques** à travers **191 constructeurs mondiaux**.
+Includes **1,194 certified WebdynSunPM definitions** and **1,194 WebdynSun Classic `.ini` companions** across **136+ global manufacturers** (see [`docs/PROJECT_ORGANIZATION.md`](../docs/PROJECT_ORGANIZATION.md)).
 
 ---
 
@@ -10,12 +10,12 @@ Comprend **1139 fichiers de définition certifiés** couvrant **331,776 registre
 
 | Catégorie | Préfixe | Fichiers | Total Registres | Tags Actifs | Exemples Constructeurs |
 |---|---|---|---|---|---|
-| Onduleurs & Convertisseurs (Inverter) | `INV_` | 431 | 112,526 | 15,943 | 5, ABB, APsystems, ATESS, AnswerDrives (+86) |
-| Compteurs & Analyseurs Réseau (Meter) | `MET_` | 204 | 27,838 | 2,812 | ABB, AEberle, ALGODUE, Acrel, Algodue (+58) |
-| Systèmes BESS & Batteries (Battery) | `BAT_` | 53 | 52,489 | 3,217 | ATMOCE, AlroSolar, Dyness, FOX ESS, FoxESS (+11) |
-| Capteurs Météo & Pyranomètres (Sensor) | `SEN_` | 53 | 1,326 | 169 | ATERSA, BD, Blet, DELTAOHM, DeltaOhm (+20) |
-| Passerelles & Loggers (Logger) | `COM_` | 34 | 31,653 | 1,585 | ATMOCE, FoxESS, GoodWe, Greenheiss, HOYMILES (+7) |
-| Modules IO & Afficheurs (Other) | `OTH_` | 364 | 105,944 | 8,907 | 5, ABB, AEberle, Advantech, Alan (+98) |
+| Onduleurs & Convertisseurs (Inverter) | `INV_` | 483 | 131,658 | 17,659 | 5, ABB, APsystems, ATESS, AnswerDrives (+84) |
+| Compteurs & Analyseurs Réseau (Meter) | `MET_` | 232 | 31,485 | 3,606 | ABB, AEberle, ALGODUE, Acrel, Algodue (+57) |
+| Systèmes BESS & Batteries (Battery) | `BAT_` | 56 | 55,004 | 3,282 | ATMOCE, AlroSolar, Dyness, FOX ESS, FoxESS (+11) |
+| Capteurs Météo & Pyranomètres (Sensor) | `SEN_` | 55 | 1,434 | 181 | ATERSA, BD, Blet, DELTAOHM, DeltaOhm (+20) |
+| Passerelles & Loggers (Logger) | `COM_` | 38 | 33,386 | 2,437 | ATMOCE, FoxESS, GoodWe, Greenheiss, HOYMILES (+7) |
+| Modules IO & Afficheurs (Other) | `OTH_` | 364 | 105,944 | 8,907 | 5, ABB, AEberle, Advantech, Alan (+97) |
 
 ---
 
@@ -23,53 +23,53 @@ Comprend **1139 fichiers de définition certifiés** couvrant **331,776 registre
 
 | Constructeur | Modèles | Total Registres | Tags SunPM Actifs | Catégories Couvertes |
 |---|:---:|:---:|:---:|---|
-| **Schneider** | 77 | 11,933 | 1,201 | Inverter, Meter, Other |
-| **ABB** | 61 | 30,995 | 2,382 | Inverter, Meter, Other |
-| **GoodWe** | 61 | 7,264 | 3,046 | Battery, Inverter, Logger, Meter |
+| **Schneider** | 82 | 13,540 | 1,380 | Inverter, Meter, Other |
+| **ABB** | 75 | 39,509 | 2,641 | Inverter, Meter, Other |
+| **Huawei** | 69 | 11,630 | 2,259 | Battery, Inverter, Logger, Meter, Other |
+| **GoodWe** | 61 | 6,836 | 3,062 | Battery, Inverter, Logger, Meter |
 | **MarsEnergy** | 57 | 38,938 | 1,090 | Battery, Inverter, Logger, Meter, Other |
-| **Huawei** | 56 | 9,372 | 1,901 | Battery, Inverter, Logger, Meter, Other |
+| **Fronius** | 47 | 11,479 | 1,477 | Inverter, Meter, Other, Sensor |
 | **Delta** | 35 | 20,387 | 1,095 | Inverter, Other |
-| **SMA** | 34 | 9,151 | 1,336 | Inverter, Logger, Meter, Other |
-| **Fronius** | 33 | 8,864 | 1,039 | Inverter, Meter, Other, Sensor |
+| **SMA** | 35 | 9,615 | 1,445 | Inverter, Logger, Meter, Other |
+| **Socomec** | 33 | 2,190 | 378 | Inverter, Meter, Other |
+| **Sungrow** | 30 | 13,329 | 2,965 | Battery, Inverter, Logger, Other |
+| **CarloGavazzi** | 27 | 1,710 | 546 | Meter, Other |
 | **FoxESS** | 27 | 11,376 | 2,285 | Battery, Inverter, Logger, Meter, Other, Storage |
-| **Socomec** | 24 | 1,608 | 225 | Inverter, Meter, Other |
-| **Sungrow** | 24 | 9,329 | 1,986 | Battery, Inverter, Logger, Other |
+| **Kaco** | 27 | 12,185 | 779 | Inverter, Other |
+| **SolarEdge** | 22 | 1,334 | 351 | Inverter, Meter, Other |
 | **Ingeteam** | 19 | 1,099 | 296 | Inverter, Other |
 | **SAJ** | 19 | 3,187 | 391 | Inverter, Other |
 | **SLEnergy** | 18 | 6,794 | 1,019 | Battery, Inverter, Meter, Other |
-| **Kaco** | 17 | 6,896 | 480 | Inverter, Other |
-| **SolarEdge** | 17 | 902 | 263 | Inverter, Other |
-| **Growatt** | 16 | 5,647 | 1,894 | Inverter |
+| **Growatt** | 16 | 5,647 | 1,928 | Inverter |
 | **Legrand** | 14 | 2,029 | 231 | Inverter, Meter, Other |
 | **Lettel** | 14 | 2,722 | 296 | Meter, Other |
 | **Janitza** | 13 | 6,582 | 236 | Meter |
+| **Solis** | 13 | 4,712 | 385 | Inverter |
 | **IngenieurBuro** | 12 | 81 | 21 | Other, Sensor |
 | **Kehua** | 12 | 1,500 | 408 | Inverter, Other |
-| **SOCOMEC** | 12 | 535 | 129 | Meter |
 | **Solplanet** | 12 | 4,392 | 784 | Inverter, Logger, Other |
 | **SIEL** | 11 | 215 | 3 | Inverter |
-| **CarloGavazzi** | 10 | 644 | 55 | Meter, Other |
 | **CyberPower** | 10 | 834 | 128 | Inverter, Other |
 | **KippZonen** | 10 | 346 | 17 | Other, Sensor |
-| **HUAWEI** | 9 | 1,235 | 180 | Battery, Inverter, Meter |
 | **Kostal** | 9 | 1,061 | 171 | Inverter, Other |
 | **Solax** | 9 | 1,429 | 78 | Inverter |
 | **Deye** | 8 | 1,601 | 122 | Inverter, Meter, Other |
-| **Solis** | 8 | 2,521 | 191 | Inverter |
+| **HUAWEI** | 8 | 1,065 | 155 | Battery, Inverter, Meter |
 | **Webdyn** | 8 | 225 | 18 | Other, Sensor |
 | **AlroSolar** | 7 | 1,904 | 184 | Battery, Other |
 | **Efacec** | 7 | 820 | 113 | Inverter, Other |
 | **INGETEAM** | 7 | 423 | 108 | Inverter |
+| **Kstar** | 7 | 628 | 161 | Inverter, Other |
 | **SofarSolar** | 7 | 1,549 | 92 | Inverter |
 | **X7** | 7 | 1,588 | 1,492 | Battery, Inverter, Meter, Other |
 | **Hukseflux** | 6 | 136 | 18 | Sensor |
 | **Hyxi** | 6 | 1,037 | 223 | Inverter |
 | **IME** | 6 | 458 | 106 | Meter, Other |
 | **Jema** | 6 | 303 | 127 | Inverter, Other |
+| **SOCOMEC** | 6 | 282 | 71 | Meter |
 | **AnswerDrives** | 5 | 742 | 338 | Inverter |
 | **CEFEM** | 5 | 265 | 65 | Inverter, Other |
 | **CHINT** | 5 | 141 | 92 | Meter, Other |
-| **Kstar** | 5 | 554 | 123 | Inverter, Other |
 | **Lufft** | 5 | 153 | 15 | Meter, Other, Sensor |
 | **MarsRenewable** | 5 | 6,860 | 54 | Inverter, Meter |
 | **Seven** | 5 | 181 | 30 | Sensor |
@@ -139,7 +139,6 @@ Comprend **1139 fichiers de définition certifiés** couvrant **331,776 registre
 | **SATCON** | 2 | 191 | 14 | Inverter |
 | **SNEF** | 2 | 32 | 26 | Inverter, Other |
 | **SOFARSOLAR** | 2 | 1,085 | 64 | Inverter |
-| **SOLAREDGE** | 2 | 292 | 17 | Inverter, Meter |
 | **Siebert** | 2 | 6 | 6 | Other |
 | **Socorel** | 2 | 1,384 | 16 | Meter, Other |
 | **SolaX** | 2 | 528 | 61 | Inverter |
@@ -147,7 +146,6 @@ Comprend **1139 fichiers de définition certifiés** couvrant **331,776 registre
 | **Thies** | 2 | 201 | 11 | Other, Sensor |
 | **Waaree** | 2 | 92 | 10 | Inverter, Other |
 | **Zelec** | 2 | 268 | 40 | Meter |
-| **k** | 2 | 74 | 38 | Inverter, Other |
 | **ALGODUE** | 1 | 5 | 3 | Meter |
 | **ATERSA** | 1 | 5 | 0 | Sensor |
 | **ATESS** | 1 | 243 | 29 | Inverter |
@@ -192,9 +190,9 @@ Comprend **1139 fichiers de définition certifiés** couvrant **331,776 registre
 | **SESAutomation** | 1 | 10 | 3 | Sensor |
 | **SIGENERGY** | 1 | 194 | 61 | Inverter |
 | **SINENG** | 1 | 443 | 24 | Inverter |
+| **SOLAREDGE** | 1 | 46 | 10 | Inverter |
 | **SOLARLOG** | 1 | 148 | 30 | Meter |
 | **SOLAX** | 1 | 347 | 37 | Battery |
-| **SOLIS** | 1 | 690 | 44 | Inverter |
 | **SOLPLANET** | 1 | 625 | 60 | Inverter |
 | **Saci** | 1 | 86 | 14 | Other |
 | **Salgueirinha** | 1 | 1,294 | 34 | Other |
@@ -213,7 +211,6 @@ Comprend **1139 fichiers de définition certifiés** couvrant **331,776 registre
 | **Zeversolar** | 1 | 75 | 15 | Inverter |
 | **fronius** | 1 | 193 | 34 | Inverter |
 | **map** | 1 | 7 | 1 | Meter |
-| **schneider** | 1 | 96 | 24 | Meter |
 
 ---
 
@@ -242,10 +239,13 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`OTH_ABB_10.0_et_12.5_ABB_PVIMODBUS.csv`](./OTH_ABB_10.0_et_12.5_ABB_PVIMODBUS.csv) | Other | ABB | 10.0_et_12.5_ABB_PVIMODBUS | Modbus | 19 | 8 |
 | [`INV_ABB_10.5.csv`](./INV_ABB_10.5.csv) | Inverter | ABB | 10.5 | Modbus | 19 | 3 |
 | [`INV_ABB_5583-CHEVALIERP2_SunSpec_inverter_ABB_3Q4200_2117B_modbusRTU.csv`](./INV_ABB_5583-CHEVALIERP2_SunSpec_inverter_ABB_3Q4200_2117B_modbusRTU.csv) | Inverter | ABB | 5583-CHEVALIERP2_SunSpec_inverter_ABB_3Q4200_2117B_modbusRTU | Modbus | 1,111 | 37 |
+| [`INV_ABB_AURORA_CENTRAL.csv`](./INV_ABB_AURORA_CENTRAL.csv) | Inverter | ABB | AURORA_Central | Modbus | 1,522 | 0 |
 | [`MET_ABB_B21-B23-B24.csv`](./MET_ABB_B21-B23-B24.csv) | Meter | ABB | B21-B23-B24 | Modbus | 137 | 5 |
 | [`MET_ABB_B21_B23_B24.csv`](./MET_ABB_B21_B23_B24.csv) | Meter | ABB | B21_B23_B24 | Modbus | 137 | 29 |
 | [`INV_ABB_LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv`](./INV_ABB_LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv) | Inverter | ABB | LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP | Modbus | 956 | 36 |
+| [`MET_ABB_M2M.csv`](./MET_ABB_M2M.csv) | Meter | ABB | M2M | Modbus | 126 | 4 |
 | [`MET_ABB_M2M_Meter.csv`](./MET_ABB_M2M_Meter.csv) | Meter | ABB | M2M_Meter | Modbus | 126 | 4 |
+| [`MET_ABB_M4M.csv`](./MET_ABB_M4M.csv) | Meter | ABB | M4M | Modbus | 298 | 31 |
 | [`OTH_ABB_M4M_Modbus_map_-_v.1.3N.csv`](./OTH_ABB_M4M_Modbus_map_-_v.1.3N.csv) | Other | ABB | M4M_Modbus_map_-_v.1.3N | Modbus | 532 | 31 |
 | [`MET_ABB_M4M_NetworkAnalyzer.csv`](./MET_ABB_M4M_NetworkAnalyzer.csv) | Meter | ABB | M4M_NetworkAnalyzer | Modbus | 298 | 31 |
 | [`INV_ABB_MODBUS_POWERONE_Ultra_Inverter_Module.csv`](./INV_ABB_MODBUS_POWERONE_Ultra_Inverter_Module.csv) | Inverter | ABB | MODBUS_POWERONE_Ultra_Inverter_Module | Modbus | 56 | 11 |
@@ -262,10 +262,19 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`INV_ABB_Modbus_Ultra_Module.csv`](./INV_ABB_Modbus_Ultra_Module.csv) | Inverter | ABB | Modbus_Ultra_Module | Modbus | 56 | 10 |
 | [`OTH_ABB_Modbus_Ultra_Module.csv`](./OTH_ABB_Modbus_Ultra_Module.csv) | Other | ABB | Modbus_Ultra_Module | Modbus | 56 | 10 |
 | [`MET_ABB_Modbus_mapping_Meter_ABB_B21.csv`](./MET_ABB_Modbus_mapping_Meter_ABB_B21.csv) | Meter | ABB | Modbus_mapping_Meter_ABB_B21 | Modbus | 41 | 7 |
+| [`INV_ABB_PRO-33.0-TL.csv`](./INV_ABB_PRO-33.0-TL.csv) | Inverter | ABB | PRO-33.0-TL | Modbus | 62 | 12 |
+| [`INV_ABB_PVI-10.0_12.5.csv`](./INV_ABB_PVI-10.0_12.5.csv) | Inverter | ABB | PVI-10.0_12.5 | Modbus | 19 | 0 |
+| [`INV_ABB_PVI-110_275.csv`](./INV_ABB_PVI-110_275.csv) | Inverter | ABB | PVI-110_275 | Modbus | 441 | 9 |
+| [`INV_ABB_PVI-50_60.csv`](./INV_ABB_PVI-50_60.csv) | Inverter | ABB | PVI-50_60 | Modbus | 104 | 19 |
 | [`INV_ABB_PVI110-275.csv`](./INV_ABB_PVI110-275.csv) | Inverter | ABB | PVI110-275 | Modbus | 441 | 9 |
 | [`INV_ABB_PVI50-60.csv`](./INV_ABB_PVI50-60.csv) | Inverter | ABB | PVI50-60 | Modbus | 104 | 19 |
+| [`INV_ABB_PVS-100_120.csv`](./INV_ABB_PVS-100_120.csv) | Inverter | ABB | PVS-100_120 | Modbus | 986 | 35 |
 | [`INV_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv`](./INV_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv) | Inverter | ABB | PVS-100_120_PVS1xx_TCP_PICS | Modbus | 986 | 35 |
 | [`OTH_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv`](./OTH_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv) | Other | ABB | PVS-100_120_PVS1xx_TCP_PICS | Modbus | 986 | 39 |
+| [`INV_ABB_PVS-10_12.5_15_20_30_33.csv`](./INV_ABB_PVS-10_12.5_15_20_30_33.csv) | Inverter | ABB | PVS-10_12.5_15_20_30_33 | Modbus | 963 | 33 |
+| [`INV_ABB_PVS-175.csv`](./INV_ABB_PVS-175.csv) | Inverter | ABB | PVS-175 | Modbus | 1,068 | 37 |
+| [`INV_ABB_PVS-30-TL.csv`](./INV_ABB_PVS-30-TL.csv) | Inverter | ABB | PVS-30-TL | Modbus | 956 | 5 |
+| [`INV_ABB_PVS-50_60.csv`](./INV_ABB_PVS-50_60.csv) | Inverter | ABB | PVS-50_60 | Modbus | 956 | 33 |
 | [`INV_ABB_PVS1xx_SunSpec.csv`](./INV_ABB_PVS1xx_SunSpec.csv) | Inverter | ABB | PVS1xx_SunSpec | Modbus | 673 | 27 |
 | [`INV_ABB_PVS50_MODBUS_light.csv`](./INV_ABB_PVS50_MODBUS_light.csv) | Inverter | ABB | PVS50_MODBUS_light | Modbus | 76 | 24 |
 | [`OTH_ABB_PVS50_MODBUS_light.csv`](./OTH_ABB_PVS50_MODBUS_light.csv) | Other | ABB | PVS50_MODBUS_light | Modbus | 76 | 24 |
@@ -290,6 +299,7 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`OTH_ABB_SunSpec_IM_1_103_160.csv`](./OTH_ABB_SunSpec_IM_1_103_160.csv) | Other | ABB | SunSpec_IM_1_103_160 | Modbus | 127 | 23 |
 | [`OTH_ABB_SunSpec_PVS.csv`](./OTH_ABB_SunSpec_PVS.csv) | Other | ABB | SunSpec_PVS | Modbus | 981 | 37 |
 | [`INV_ABB_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv`](./INV_ABB_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv) | Inverter | ABB | SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP | Modbus | 956 | 36 |
+| [`INV_ABB_TRIO-50.0-TM-OUTD.csv`](./INV_ABB_TRIO-50.0-TM-OUTD.csv) | Inverter | ABB | TRIO-50.0-TM-OUTD | Modbus | 956 | 35 |
 | [`INV_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv`](./INV_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv) | Inverter | ABB | TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS | Modbus | 956 | 35 |
 | [`OTH_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv`](./OTH_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv) | Other | ABB | TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS | Modbus | 956 | 39 |
 | [`INV_ABB_TRIO20-27-6.csv`](./INV_ABB_TRIO20-27-6.csv) | Inverter | ABB | TRIO20-27-6 | Modbus | 128 | 18 |
@@ -297,7 +307,8 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`INV_ABB_TRIO_200_276_FR.csv`](./INV_ABB_TRIO_200_276_FR.csv) | Inverter | ABB | TRIO_200_276_FR | Modbus | 89 | 15 |
 | [`OTH_ABB_TRIO_200_276_FR.csv`](./OTH_ABB_TRIO_200_276_FR.csv) | Other | ABB | TRIO_200_276_FR | Modbus | 89 | 15 |
 | [`OTH_ABB_Terra_AC_Charger.csv`](./OTH_ABB_Terra_AC_Charger.csv) | Other | ABB | Terra_AC_Charger | Modbus | 20 | 9 |
-| [`INV_ABB_Ultra_Inverter_Module.csv`](./INV_ABB_Ultra_Inverter_Module.csv) | Inverter | ABB | Ultra_Inverter_Module | Modbus | 57 | 6 |
+| [`INV_ABB_ULTRA_Inverter_Module.csv`](./INV_ABB_ULTRA_Inverter_Module.csv) | Inverter | ABB | ULTRA_Inverter_Module | Modbus | 57 | 6 |
+| [`INV_ABB_Ultra_Inverter_Module.csv`](./INV_ABB_Ultra_Inverter_Module.csv) | Inverter | ABB | ULTRA_Inverter_Module | Modbus | 57 | 6 |
 | [`INV_ABB_Velux_SunSpec_inverter_FIMER_-3Q15-_2201B_modbusTCP.csv`](./INV_ABB_Velux_SunSpec_inverter_FIMER_-3Q15-_2201B_modbusTCP.csv) | Inverter | ABB | Velux_SunSpec_inverter_FIMER_-3Q15-_2201B_modbusTCP | Modbus | 1,111 | 37 |
 | [`MET_AEberle_14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv`](./MET_AEberle_14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv) | Meter | AEberle | 14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96 | Modbus | 126 | 9 |
 | [`OTH_AEberle_14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv`](./OTH_AEberle_14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv) | Other | AEberle | 14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96 | Modbus | 110 | 9 |
@@ -359,12 +370,29 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`OTH_CarloGavazzi_72RVV23XOSX.csv`](./OTH_CarloGavazzi_72RVV23XOSX.csv) | Other | CarloGavazzi | 72RVV23XOSX | Modbus | 7 | 2 |
 | [`MET_CarloGavazzi_EM-ET300.csv`](./MET_CarloGavazzi_EM-ET300.csv) | Meter | CarloGavazzi | EM-ET300 | Modbus | 70 | 1 |
 | [`OTH_CarloGavazzi_EM-ET300.csv`](./OTH_CarloGavazzi_EM-ET300.csv) | Other | CarloGavazzi | EM-ET300 | Modbus | 69 | 1 |
-| [`MET_CarloGavazzi_EM210.csv`](./MET_CarloGavazzi_EM210.csv) | Meter | CarloGavazzi | EM210 | Modbus | 115 | 4 |
-| [`MET_CarloGavazzi_EM24.csv`](./MET_CarloGavazzi_EM24.csv) | Meter | CarloGavazzi | EM24 | Modbus | 28 | 8 |
+| [`MET_CarloGavazzi_EM111.csv`](./MET_CarloGavazzi_EM111.csv) | Meter | CarloGavazzi | EM111 | Modbus | 41 | 10 |
+| [`MET_CarloGavazzi_EM112.csv`](./MET_CarloGavazzi_EM112.csv) | Meter | CarloGavazzi | EM112 | Modbus | 41 | 10 |
+| [`MET_CarloGavazzi_EM21.csv`](./MET_CarloGavazzi_EM21.csv) | Meter | CarloGavazzi | EM21 | Modbus | 35 | 29 |
+| [`MET_CarloGavazzi_EM210.csv`](./MET_CarloGavazzi_EM210.csv) | Meter | CarloGavazzi | EM210 | Modbus | 115 | 29 |
+| [`MET_CarloGavazzi_EM210_MV.csv`](./MET_CarloGavazzi_EM210_MV.csv) | Meter | CarloGavazzi | EM210_MV | Modbus | 115 | 29 |
+| [`MET_CarloGavazzi_EM24.csv`](./MET_CarloGavazzi_EM24.csv) | Meter | CarloGavazzi | EM24 | Modbus | 57 | 32 |
 | [`OTH_CarloGavazzi_EM24.csv`](./OTH_CarloGavazzi_EM24.csv) | Other | CarloGavazzi | EM24 | Modbus | 28 | 8 |
 | [`MET_CarloGavazzi_EM24_EM300.csv`](./MET_CarloGavazzi_EM24_EM300.csv) | Meter | CarloGavazzi | EM24-EM300 | Modbus | 27 | 27 |
+| [`MET_CarloGavazzi_EM271.csv`](./MET_CarloGavazzi_EM271.csv) | Meter | CarloGavazzi | EM271 | Modbus | 25 | 17 |
 | [`MET_CarloGavazzi_EM300-ET300.csv`](./MET_CarloGavazzi_EM300-ET300.csv) | Meter | CarloGavazzi | EM300-ET300 | Modbus | 147 | 1 |
 | [`OTH_CarloGavazzi_EM300-ET300.csv`](./OTH_CarloGavazzi_EM300-ET300.csv) | Other | CarloGavazzi | EM300-ET300 | Modbus | 146 | 1 |
+| [`MET_CarloGavazzi_EM330.csv`](./MET_CarloGavazzi_EM330.csv) | Meter | CarloGavazzi | EM330 | Modbus | 65 | 30 |
+| [`MET_CarloGavazzi_EM340.csv`](./MET_CarloGavazzi_EM340.csv) | Meter | CarloGavazzi | EM340 | Modbus | 65 | 30 |
+| [`MET_CarloGavazzi_EM530.csv`](./MET_CarloGavazzi_EM530.csv) | Meter | CarloGavazzi | EM530 | Modbus | 143 | 31 |
+| [`MET_CarloGavazzi_EM540.csv`](./MET_CarloGavazzi_EM540.csv) | Meter | CarloGavazzi | EM540 | Modbus | 143 | 31 |
+| [`MET_CarloGavazzi_ET112.csv`](./MET_CarloGavazzi_ET112.csv) | Meter | CarloGavazzi | ET112 | Modbus | 41 | 10 |
+| [`MET_CarloGavazzi_ET330.csv`](./MET_CarloGavazzi_ET330.csv) | Meter | CarloGavazzi | ET330 | Modbus | 65 | 30 |
+| [`MET_CarloGavazzi_ET340.csv`](./MET_CarloGavazzi_ET340.csv) | Meter | CarloGavazzi | ET340 | Modbus | 65 | 30 |
+| [`MET_CarloGavazzi_WM15.csv`](./MET_CarloGavazzi_WM15.csv) | Meter | CarloGavazzi | WM15 | Modbus | 33 | 31 |
+| [`MET_CarloGavazzi_WM20.csv`](./MET_CarloGavazzi_WM20.csv) | Meter | CarloGavazzi | WM20 | Modbus | 40 | 31 |
+| [`MET_CarloGavazzi_WM30.csv`](./MET_CarloGavazzi_WM30.csv) | Meter | CarloGavazzi | WM30 | Modbus | 40 | 31 |
+| [`MET_CarloGavazzi_WM40.csv`](./MET_CarloGavazzi_WM40.csv) | Meter | CarloGavazzi | WM40 | Modbus | 40 | 31 |
+| [`MET_CarloGavazzi_WM50.csv`](./MET_CarloGavazzi_WM50.csv) | Meter | CarloGavazzi | WM50 | Modbus | 40 | 31 |
 | [`MET_Cefem_DEF_GridMeterChauvinArnouxUlysTT_M.csv`](./MET_Cefem_DEF_GridMeterChauvinArnouxUlysTT_M.csv) | Meter | Cefem | DEF_GridMeterChauvinArnouxUlysTT_M | Modbus | 19 | 4 |
 | [`MET_ChauvinArnoux_ULYS-TT_M.csv`](./MET_ChauvinArnoux_ULYS-TT_M.csv) | Meter | ChauvinArnoux | ULYS-TT_M | Modbus | 19 | 4 |
 | [`OTH_ChauvinArnoux_ULYS_FLEX.csv`](./OTH_ChauvinArnoux_ULYS_FLEX.csv) | Other | ChauvinArnoux | ULYS_FLEX | Modbus | 130 | 29 |
@@ -492,7 +520,11 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`INV_FoxESS_R_V_H3plus_GmaxPlus.csv`](./INV_FoxESS_R_V_H3plus_GmaxPlus.csv) | Inverter | FoxESS | R_V_H3plus_GmaxPlus | Modbus | 87 | 11 |
 | [`OTH_FoxESS_R_V_H3plus_GmaxPlus.csv`](./OTH_FoxESS_R_V_H3plus_GmaxPlus.csv) | Other | FoxESS | R_V_H3plus_GmaxPlus | Modbus | 87 | 11 |
 | [`OTH_Fronius_Argeno_Register_Map.csv`](./OTH_Fronius_Argeno_Register_Map.csv) | Other | Fronius | Argeno_Register_Map | Modbus | 1,671 | 35 |
+| [`SEN_Fronius_Card.csv`](./SEN_Fronius_Card.csv) | Sensor | Fronius | Card | Modbus | 54 | 6 |
 | [`INV_Fronius_ECO_Inverter_Register_Map_Int_SF.csv`](./INV_Fronius_ECO_Inverter_Register_Map_Int_SF.csv) | Inverter | Fronius | ECO_Inverter_Register_Map_Int_SF | Modbus | 257 | 35 |
+| [`INV_Fronius_ECO_Series.csv`](./INV_Fronius_ECO_Series.csv) | Inverter | Fronius | ECO_Series | Modbus | 257 | 35 |
+| [`INV_Fronius_Gen24_Primo_Symo_Float.csv`](./INV_Fronius_Gen24_Primo_Symo_Float.csv) | Inverter | Fronius | Gen24_Primo_Symo_Float | Modbus | 262 | 35 |
+| [`INV_Fronius_Gen24_Primo_Symo_IntSF.csv`](./INV_Fronius_Gen24_Primo_Symo_IntSF.csv) | Inverter | Fronius | Gen24_Primo_Symo_IntSF | Modbus | 269 | 35 |
 | [`INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Float.csv`](./INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Float.csv) | Inverter | Fronius | Gen24_Primo_Symo_Inverter_Register_Map_Float | Modbus | 262 | 35 |
 | [`INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Float_storage.csv`](./INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Float_storage.csv) | Inverter | Fronius | Gen24_Primo_Symo_Inverter_Register_Map_Float_storage | Modbus | 327 | 35 |
 | [`INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Int_SF.csv`](./INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Int_SF.csv) | Inverter | Fronius | Gen24_Primo_Symo_Inverter_Register_Map_Int_SF | Modbus | 269 | 35 |
@@ -505,17 +537,27 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`INV_Fronius_Register_Map_Float_v1.0_with_SYMOHYBRID_MODEL_124.csv`](./INV_Fronius_Register_Map_Float_v1.0_with_SYMOHYBRID_MODEL_124.csv) | Inverter | Fronius | Register_Map_Float_v1.0_with_SYMOHYBRID_MODEL_124 | Modbus | 309 | 37 |
 | [`MET_Fronius_Register_Map_Int_SF_v1.0.csv`](./MET_Fronius_Register_Map_Int_SF_v1.0.csv) | Meter | Fronius | Register_Map_Int_SF_v1.0 | Modbus | 165 | 34 |
 | [`INV_Fronius_Register_Map_Int_SF_v1.0_with_SYMOHYBRID_MODEL_124.csv`](./INV_Fronius_Register_Map_Int_SF_v1.0_with_SYMOHYBRID_MODEL_124.csv) | Inverter | Fronius | Register_Map_Int_SF_v1.0_with_SYMOHYBRID_MODEL_124 | Modbus | 316 | 37 |
+| [`SEN_Fronius_Sensor_Card.csv`](./SEN_Fronius_Sensor_Card.csv) | Sensor | Fronius | Sensor_Card | Modbus | 54 | 6 |
+| [`MET_Fronius_Smart_Meter_50kA-3.csv`](./MET_Fronius_Smart_Meter_50kA-3.csv) | Meter | Fronius | Smart_Meter_50kA | Modbus | 72 | 34 |
+| [`MET_Fronius_Smart_Meter_IntSF.csv`](./MET_Fronius_Smart_Meter_IntSF.csv) | Meter | Fronius | Smart_Meter_IntSF | Modbus | 165 | 31 |
 | [`MET_Fronius_Smart_Meter_Register_Map_Float.csv`](./MET_Fronius_Smart_Meter_Register_Map_Float.csv) | Meter | Fronius | Smart_Meter_Register_Map_Float | Modbus | 144 | 34 |
 | [`MET_Fronius_Smart_Meter_Register_Map_Int_SF.csv`](./MET_Fronius_Smart_Meter_Register_Map_Int_SF.csv) | Meter | Fronius | Smart_Meter_Register_Map_Int_SF | Modbus | 165 | 31 |
+| [`MET_Fronius_Smart_Meter_TS.csv`](./MET_Fronius_Smart_Meter_TS.csv) | Meter | Fronius | Smart_Meter_TS | Modbus | 144 | 34 |
 | [`INV_Fronius_SunSpec_inverter_Fronius_Symo_GEN24.csv`](./INV_Fronius_SunSpec_inverter_Fronius_Symo_GEN24.csv) | Inverter | Fronius | SunSpec_inverter_Fronius_Symo_GEN24 | Modbus | 223 | 35 |
 | [`INV_Fronius_Sunspec_IntSF.csv`](./INV_Fronius_Sunspec_IntSF.csv) | Inverter | Fronius | Sunspec_IntSF | Modbus | 55 | 24 |
 | [`OTH_Fronius_Sunspec_IntSF.csv`](./OTH_Fronius_Sunspec_IntSF.csv) | Other | Fronius | Sunspec_IntSF | Modbus | 55 | 24 |
 | [`INV_Fronius_Symo_Primo_Gen24.csv`](./INV_Fronius_Symo_Primo_Gen24.csv) | Inverter | Fronius | Symo-Primo-Gen24 | Modbus | 26 | 26 |
+| [`INV_Fronius_Symo_10_20.csv`](./INV_Fronius_Symo_10_20.csv) | Inverter | Fronius | Symo_10_20 | Modbus | 177 | 43 |
+| [`INV_Fronius_Symo_GEN24_Plus.csv`](./INV_Fronius_Symo_GEN24_Plus.csv) | Inverter | Fronius | Symo_GEN24_Plus | Modbus | 223 | 35 |
+| [`INV_Fronius_Tauro_50-3-D.csv`](./INV_Fronius_Tauro_50-3-D.csv) | Inverter | Fronius | Tauro_50-3-D | Modbus | 193 | 34 |
 | [`OTH_Fronius_Tauro_50-3-D_1.35.4-1_Float.csv`](./OTH_Fronius_Tauro_50-3-D_1.35.4-1_Float.csv) | Other | Fronius | Tauro_50-3-D_1.35.4-1_Float | Modbus | 193 | 34 |
+| [`INV_Fronius_Tauro_ECO_100-3-D.csv`](./INV_Fronius_Tauro_ECO_100-3-D.csv) | Inverter | Fronius | Tauro_ECO_100-3-D | Modbus | 167 | 40 |
 | [`INV_Fronius_Tauro_ECO_Inverter_Register_Map_Float.csv`](./INV_Fronius_Tauro_ECO_Inverter_Register_Map_Float.csv) | Inverter | Fronius | Tauro_ECO_Inverter_Register_Map_Float | Modbus | 249 | 35 |
 | [`INV_Fronius_Tauro_ECO_Inverter_Register_Map_Int_SF.csv`](./INV_Fronius_Tauro_ECO_Inverter_Register_Map_Int_SF.csv) | Inverter | Fronius | Tauro_ECO_Inverter_Register_Map_Int_SF | Modbus | 257 | 35 |
 | [`INV_Fronius_Tauro_Inverter_Register_Map_Float.csv`](./INV_Fronius_Tauro_Inverter_Register_Map_Float.csv) | Inverter | Fronius | Tauro_Inverter_Register_Map_Float | Modbus | 279 | 35 |
 | [`INV_Fronius_Tauro_Inverter_Register_Map_Int_SF.csv`](./INV_Fronius_Tauro_Inverter_Register_Map_Int_SF.csv) | Inverter | Fronius | Tauro_Inverter_Register_Map_Int_SF | Modbus | 287 | 35 |
+| [`INV_Fronius_Verto_3MPPT.csv`](./INV_Fronius_Verto_3MPPT.csv) | Inverter | Fronius | Verto_3MPPT | Modbus | 279 | 35 |
+| [`INV_Fronius_Verto_4MPPT.csv`](./INV_Fronius_Verto_4MPPT.csv) | Inverter | Fronius | Verto_4MPPT | Modbus | 299 | 35 |
 | [`INV_Fronius_Verto_Inverter_Register_Map_3MPPT_Float.csv`](./INV_Fronius_Verto_Inverter_Register_Map_3MPPT_Float.csv) | Inverter | Fronius | Verto_Inverter_Register_Map_3MPPT_Float | Modbus | 279 | 35 |
 | [`INV_Fronius_Verto_Inverter_Register_Map_3MPPT_Float_storage.csv`](./INV_Fronius_Verto_Inverter_Register_Map_3MPPT_Float_storage.csv) | Inverter | Fronius | Verto_Inverter_Register_Map_3MPPT_Float_storage | Modbus | 347 | 35 |
 | [`INV_Fronius_Verto_Inverter_Register_Map_3MPPT_Int_SF.csv`](./INV_Fronius_Verto_Inverter_Register_Map_3MPPT_Int_SF.csv) | Inverter | Fronius | Verto_Inverter_Register_Map_3MPPT_Int_SF | Modbus | 287 | 35 |
@@ -550,8 +592,8 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`INV_GoodWe_G3_Series.csv`](./INV_GoodWe_G3_Series.csv) | Inverter | GoodWe | G3_Series | Modbus | 120 | 40 |
 | [`MET_GoodWe_GM1000_GM3000.csv`](./MET_GoodWe_GM1000_GM3000.csv) | Meter | GoodWe | GM1000-GM3000 | Modbus | 18 | 18 |
 | [`MET_Goodwe_GM1000_GM3000.csv`](./MET_Goodwe_GM1000_GM3000.csv) | Meter | GoodWe | GM1000-GM3000 | Modbus | 18 | 18 |
-| [`INV_GoodWe_GT-SERIES.csv`](./INV_GoodWe_GT-SERIES.csv) | Inverter | GoodWe | GT-SERIES | Modbus | 305 | 82 |
-| [`INV_Goodwe_GT-SERIES.csv`](./INV_Goodwe_GT-SERIES.csv) | Inverter | GoodWe | GT-SERIES | Modbus | 305 | 82 |
+| [`INV_GoodWe_GT-SERIES.csv`](./INV_GoodWe_GT-SERIES.csv) | Inverter | GoodWe | GT-SERIES | Modbus | 91 | 90 |
+| [`INV_Goodwe_GT-SERIES.csv`](./INV_Goodwe_GT-SERIES.csv) | Inverter | GoodWe | GT-SERIES | Modbus | 91 | 90 |
 | [`INV_GoodWe_HT_others_Series.csv`](./INV_GoodWe_HT_others_Series.csv) | Inverter | GoodWe | HT-Others-Series | Modbus | 91 | 90 |
 | [`INV_Goodwe_HT_others_Series.csv`](./INV_Goodwe_HT_others_Series.csv) | Inverter | GoodWe | HT-Others-Series | Modbus | 91 | 90 |
 | [`INV_GoodWe_HT_Series.csv`](./INV_GoodWe_HT_Series.csv) | Inverter | GoodWe | HT-Series | Modbus | 294 | 77 |
@@ -596,14 +638,14 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`INV_Growatt_125kw.csv`](./INV_Growatt_125kw.csv) | Inverter | Growatt | 125kw | Modbus | 156 | 91 |
 | [`INV_Growatt_Generic.csv`](./INV_Growatt_Generic.csv) | Inverter | Growatt | Generic | Modbus | 851 | 851 |
 | [`INV_Growatt_MAX_Series.csv`](./INV_Growatt_MAX_Series.csv) | Inverter | Growatt | MAX-Series | Modbus | 29 | 29 |
-| [`INV_Growatt_MAX1500V_MAX-XLV_Series.csv`](./INV_Growatt_MAX1500V_MAX-XLV_Series.csv) | Inverter | Growatt | MAX1500V_MAX-XLV_Series | Modbus | 468 | 144 |
-| [`INV_Growatt_MOD_TL3-XH_Series.csv`](./INV_Growatt_MOD_TL3-XH_Series.csv) | Inverter | Growatt | MOD_TL3-XH_Series | Modbus | 409 | 43 |
+| [`INV_Growatt_MAX1500V_MAX-XLV_Series.csv`](./INV_Growatt_MAX1500V_MAX-XLV_Series.csv) | Inverter | Growatt | MAX1500V_MAX-XLV_Series | Modbus | 468 | 151 |
+| [`INV_Growatt_MOD_TL3-XH_Series.csv`](./INV_Growatt_MOD_TL3-XH_Series.csv) | Inverter | Growatt | MOD_TL3-XH_Series | Modbus | 409 | 53 |
 | [`INV_Growatt_Modbus.csv`](./INV_Growatt_Modbus.csv) | Inverter | Growatt | Modbus | Modbus | 25 | 14 |
 | [`INV_Growatt_PM_5.csv`](./INV_Growatt_PM_5.csv) | Inverter | Growatt | PM_5 | Modbus | 203 | 99 |
 | [`INV_Growatt_PV_Inverter_V3.14.csv`](./INV_Growatt_PV_Inverter_V3.14.csv) | Inverter | Growatt | PV_Inverter_V3.14 | Modbus | 136 | 12 |
 | [`INV_Growatt_RTU_Protocol_II.csv`](./INV_Growatt_RTU_Protocol_II.csv) | Inverter | Growatt | RTU_Protocol_II | Modbus | 49 | 4 |
-| [`INV_Growatt_TL-X_TL-XH_Series.csv`](./INV_Growatt_TL-X_TL-XH_Series.csv) | Inverter | Growatt | TL-X_TL-XH_Series | Modbus | 425 | 43 |
-| [`INV_Growatt_TL3-X_Series.csv`](./INV_Growatt_TL3-X_Series.csv) | Inverter | Growatt | TL3-X_Series | Modbus | 371 | 88 |
+| [`INV_Growatt_TL-X_TL-XH_Series.csv`](./INV_Growatt_TL-X_TL-XH_Series.csv) | Inverter | Growatt | TL-X_TL-XH_Series | Modbus | 425 | 53 |
+| [`INV_Growatt_TL3-X_Series.csv`](./INV_Growatt_TL3-X_Series.csv) | Inverter | Growatt | TL3-X_Series | Modbus | 371 | 95 |
 | [`INV_Growatt_W_Growatt_Generic.csv`](./INV_Growatt_W_Growatt_Generic.csv) | Inverter | Growatt | W_Growatt_Generic | Modbus | 852 | 124 |
 | [`INV_Growatt_W_Growatt_MAX1500V_MAX-XLV_Series.csv`](./INV_Growatt_W_Growatt_MAX1500V_MAX-XLV_Series.csv) | Inverter | Growatt | W_Growatt_MAX1500V_MAX-XLV_Series | Modbus | 466 | 151 |
 | [`INV_Growatt_W_Growatt_MOD_TL3-XH_Series.csv`](./INV_Growatt_W_Growatt_MOD_TL3-XH_Series.csv) | Inverter | Growatt | W_Growatt_MOD_TL3-XH_Series | Modbus | 410 | 53 |
@@ -618,7 +660,6 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`INV_Huawei_7550606570-M0.csv`](./INV_Huawei_7550606570-M0.csv) | Inverter | HUAWEI | 7550606570-M0 | Modbus | 73 | 37 |
 | [`INV_Huawei_81012141820.csv`](./INV_Huawei_81012141820.csv) | Inverter | HUAWEI | 81012141820 | Modbus | 152 | 25 |
 | [`BAT_Huawei_INV_STORAGE.csv`](./BAT_Huawei_INV_STORAGE.csv) | Battery | HUAWEI | INV_STORAGE | Modbus | 272 | 13 |
-| [`BAT_Huawei_Luna2000.csv`](./BAT_Huawei_Luna2000.csv) | Battery | HUAWEI | Luna2000 | Modbus | 170 | 25 |
 | [`BAT_Huawei_Luna_2000.csv`](./BAT_Huawei_Luna_2000.csv) | Battery | HUAWEI | Luna_2000 | Modbus | 170 | 25 |
 | [`MET_Huawei_Power_Meter.csv`](./MET_Huawei_Power_Meter.csv) | Meter | HUAWEI | Power_Meter | Modbus | 44 | 4 |
 | [`INV_Huawei_V4_BATTERY.csv`](./INV_Huawei_V4_BATTERY.csv) | Inverter | HUAWEI | V4_BATTERY | Modbus | 140 | 9 |
@@ -645,6 +686,8 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`INV_Huawei_INV.csv`](./INV_Huawei_INV.csv) | Inverter | Huawei | INV | Modbus | 256 | 80 |
 | [`MET_Huawei_INV_METER.csv`](./MET_Huawei_INV_METER.csv) | Meter | Huawei | INV_METER | Modbus | 22 | 9 |
 | [`INV_Huawei_Inverter.csv`](./INV_Huawei_Inverter.csv) | Inverter | Huawei | Inverter | Modbus | 94 | 60 |
+| [`BAT_Huawei_LUNA2000.csv`](./BAT_Huawei_LUNA2000.csv) | Battery | Huawei | LUNA2000 | Modbus | 170 | 25 |
+| [`BAT_Huawei_LUNA2000_Storage.csv`](./BAT_Huawei_LUNA2000_Storage.csv) | Battery | Huawei | LUNA2000_Storage | Modbus | 272 | 13 |
 | [`OTH_Huawei_Luna_2000.csv`](./OTH_Huawei_Luna_2000.csv) | Other | Huawei | Luna_2000 | Modbus | 170 | 25 |
 | [`INV_Huawei_MODBUS_2345.csv`](./INV_Huawei_MODBUS_2345.csv) | Inverter | Huawei | MODBUS_2345 | Modbus | 47 | 22 |
 | [`OTH_Huawei_MODBUS_2345.csv`](./OTH_Huawei_MODBUS_2345.csv) | Other | Huawei | MODBUS_2345 | Modbus | 47 | 22 |
@@ -667,8 +710,18 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`OTH_Huawei_Modbus_All_V3.csv`](./OTH_Huawei_Modbus_All_V3.csv) | Other | Huawei | Modbus_All_V3 | Modbus | 97 | 15 |
 | [`MET_Huawei_PowerMeter.csv`](./MET_Huawei_PowerMeter.csv) | Meter | Huawei | PowerMeter | Modbus | 44 | 13 |
 | [`COM_Huawei_SL3000.csv`](./COM_Huawei_SL3000.csv) | Logger | Huawei | SL3000 | Modbus | 82 | 7 |
+| [`INV_Huawei_SUN2000-2_5KTL.csv`](./INV_Huawei_SUN2000-2_5KTL.csv) | Inverter | Huawei | SUN2000-2_5KTL | Modbus | 47 | 22 |
+| [`INV_Huawei_SUN2000-30_40KTL-M3.csv`](./INV_Huawei_SUN2000-30_40KTL-M3.csv) | Inverter | Huawei | SUN2000-30_40KTL-M3 | Modbus | 64 | 64 |
+| [`INV_Huawei_SUN2000-33A_36_42KTL.csv`](./INV_Huawei_SUN2000-33A_36_42KTL.csv) | Inverter | Huawei | SUN2000-33A_36_42KTL | Modbus | 192 | 35 |
+| [`INV_Huawei_SUN2000-50_70KTL-M0.csv`](./INV_Huawei_SUN2000-50_70KTL-M0.csv) | Inverter | Huawei | SUN2000-50_70KTL-M0 | Modbus | 73 | 37 |
+| [`INV_Huawei_SUN2000-60KTL-HV.csv`](./INV_Huawei_SUN2000-60KTL-HV.csv) | Inverter | Huawei | SUN2000-60KTL-HV | Modbus | 347 | 30 |
+| [`INV_Huawei_SUN2000-8_20KTL.csv`](./INV_Huawei_SUN2000-8_20KTL.csv) | Inverter | Huawei | SUN2000-8_20KTL | Modbus | 328 | 25 |
+| [`INV_Huawei_SUN2000-90_105KTL.csv`](./INV_Huawei_SUN2000-90_105KTL.csv) | Inverter | Huawei | SUN2000-90_105KTL | Modbus | 73 | 37 |
+| [`INV_Huawei_SUN2000-All_V3.csv`](./INV_Huawei_SUN2000-All_V3.csv) | Inverter | Huawei | SUN2000-All_V3 | Modbus | 97 | 15 |
 | [`INV_Huawei_SUN2000-M3.csv`](./INV_Huawei_SUN2000-M3.csv) | Inverter | Huawei | SUN2000-M3 | Modbus | 64 | 64 |
 | [`INV_Huawei_SUN2000-Utility.csv`](./INV_Huawei_SUN2000-Utility.csv) | Inverter | Huawei | SUN2000-Utility | Modbus | 88 | 88 |
+| [`INV_Huawei_SUN2000-V3.csv`](./INV_Huawei_SUN2000-V3.csv) | Inverter | Huawei | SUN2000-V3 | Modbus | 97 | 15 |
+| [`INV_Huawei_SUN2000-V4_Generic.csv`](./INV_Huawei_SUN2000-V4_Generic.csv) | Inverter | Huawei | SUN2000-V4_Generic | Modbus | 322 | 20 |
 | [`INV_Huawei_SUN2000C00.csv`](./INV_Huawei_SUN2000C00.csv) | Inverter | Huawei | SUN2000C00 | Modbus | 274 | 33 |
 | [`INV_Huawei_SUN2000C00_MODBUS_Protocol.csv`](./INV_Huawei_SUN2000C00_MODBUS_Protocol.csv) | Inverter | Huawei | SUN2000C00_MODBUS_Protocol | Modbus | 129 | 31 |
 | [`INV_Huawei_SUN2000C11.csv`](./INV_Huawei_SUN2000C11.csv) | Inverter | Huawei | SUN2000C11 | Modbus | 183 | 33 |
@@ -677,6 +730,7 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`INV_Huawei_SUN2000_V4.csv`](./INV_Huawei_SUN2000_V4.csv) | Inverter | Huawei | SUN2000_V4 | Modbus | 322 | 24 |
 | [`COM_Huawei_SmartLogger3000.csv`](./COM_Huawei_SmartLogger3000.csv) | Logger | Huawei | SmartLogger3000 | Modbus | 83 | 18 |
 | [`INV_Huawei_SmartLogger3000.csv`](./INV_Huawei_SmartLogger3000.csv) | Inverter | Huawei | SmartLogger3000 | Modbus | 11 | 4 |
+| [`COM_Huawei_SmartLogger_VSeries.csv`](./COM_Huawei_SmartLogger_VSeries.csv) | Logger | Huawei | SmartLogger_VSeries | Modbus | 176 | 20 |
 | [`INV_Huawei_V2.csv`](./INV_Huawei_V2.csv) | Inverter | Huawei | V2 | Modbus | 214 | 41 |
 | [`OTH_Huawei_V2.csv`](./OTH_Huawei_V2.csv) | Other | Huawei | V2 | Modbus | 214 | 46 |
 | [`INV_Huawei_V3.csv`](./INV_Huawei_V3.csv) | Inverter | Huawei | V3 | Modbus | 182 | 74 |
@@ -798,10 +852,20 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`INV_Kaco_NX1-NX3_ModbusRTU.csv`](./INV_Kaco_NX1-NX3_ModbusRTU.csv) | Inverter | Kaco | NX1-NX3_ModbusRTU | Modbus | 182 | 36 |
 | [`INV_Kaco_NX1-NX3_Series.csv`](./INV_Kaco_NX1-NX3_Series.csv) | Inverter | Kaco | NX1-NX3_Series | Modbus | 182 | 9 |
 | [`INV_Kaco_NX3_G2_G3_SunSpec.csv`](./INV_Kaco_NX3_G2_G3_SunSpec.csv) | Inverter | Kaco | NX3_G2_G3_SunSpec | Modbus | 458 | 30 |
+| [`INV_Kaco_Powador_60.0_TL3.csv`](./INV_Kaco_Powador_60.0_TL3.csv) | Inverter | Kaco | Powador_60.0_TL3 | Modbus | 101 | 34 |
 | [`OTH_Kaco_SUNSPEC_NX3_G2_G3_1xx_7xx.csv`](./OTH_Kaco_SUNSPEC_NX3_G2_G3_1xx_7xx.csv) | Other | Kaco | SUNSPEC_NX3_G2_G3_1xx_7xx | Modbus | 495 | 32 |
 | [`INV_Kaco_SunSpec_inverter_KACO_new_energy_blueplanet_100_NX3_M8_IEC_5.0.3.3-ec484f_modbusRTU.csv`](./INV_Kaco_SunSpec_inverter_KACO_new_energy_blueplanet_100_NX3_M8_IEC_5.0.3.3-ec484f_modbusRTU.csv) | Inverter | Kaco | SunSpec_inverter_KACO_new_energy_blueplanet_100_NX3_M8_IEC_5.0.3.3-ec484f_modbusRTU | Modbus | 908 | 37 |
 | [`INV_Kaco_Sunspec.csv`](./INV_Kaco_Sunspec.csv) | Inverter | Kaco | Sunspec | Modbus | 107 | 36 |
 | [`INV_Kaco_Sunspec_11.csv`](./INV_Kaco_Sunspec_11.csv) | Inverter | Kaco | Sunspec_11 | Modbus | 107 | 7 |
+| [`INV_Kaco_blueplanet_100_NX3_M8.csv`](./INV_Kaco_blueplanet_100_NX3_M8.csv) | Inverter | Kaco | blueplanet_100_NX3_M8 | Modbus | 908 | 37 |
+| [`INV_Kaco_blueplanet_125_NX3_M10.csv`](./INV_Kaco_blueplanet_125_NX3_M10.csv) | Inverter | Kaco | blueplanet_125_NX3_M10 | Modbus | 928 | 37 |
+| [`INV_Kaco_blueplanet_125_TL3.csv`](./INV_Kaco_blueplanet_125_TL3.csv) | Inverter | Kaco | blueplanet_125_TL3 | Modbus | 828 | 5 |
+| [`INV_Kaco_blueplanet_15.0_TL3.csv`](./INV_Kaco_blueplanet_15.0_TL3.csv) | Inverter | Kaco | blueplanet_15.0_TL3 | Modbus | 638 | 36 |
+| [`INV_Kaco_blueplanet_20.0_TL3.csv`](./INV_Kaco_blueplanet_20.0_TL3.csv) | Inverter | Kaco | blueplanet_20.0_TL3 | Modbus | 697 | 36 |
+| [`INV_Kaco_blueplanet_50.0_NX3_M5.csv`](./INV_Kaco_blueplanet_50.0_NX3_M5.csv) | Inverter | Kaco | blueplanet_50.0_NX3_M5 | Modbus | 197 | 6 |
+| [`INV_Kaco_blueplanet_50.0_TL3.csv`](./INV_Kaco_blueplanet_50.0_TL3.csv) | Inverter | Kaco | blueplanet_50.0_TL3 | Modbus | 628 | 37 |
+| [`INV_Kaco_blueplanet_NX1.csv`](./INV_Kaco_blueplanet_NX1.csv) | Inverter | Kaco | blueplanet_NX1 | Modbus | 182 | 35 |
+| [`INV_Kaco_blueplanet_NX3.csv`](./INV_Kaco_blueplanet_NX3.csv) | Inverter | Kaco | blueplanet_NX3 | Modbus | 182 | 36 |
 | [`OTH_Kaco_sunspec_information_model_reference.csv`](./OTH_Kaco_sunspec_information_model_reference.csv) | Other | Kaco | sunspec_information_model_reference | Modbus | 226 | 7 |
 | [`INV_Kaco_sunspec_information_model_reference_kaco.csv`](./INV_Kaco_sunspec_information_model_reference_kaco.csv) | Inverter | Kaco | sunspec_information_model_reference_kaco | Modbus | 28 | 0 |
 | [`INV_Kehua_Modbus_SinglePhase.csv`](./INV_Kehua_Modbus_SinglePhase.csv) | Inverter | Kehua | Modbus_SinglePhase | Modbus | 159 | 29 |
@@ -843,6 +907,8 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`INV_Kstar_KSG1-250K.csv`](./INV_Kstar_KSG1-250K.csv) | Inverter | Kstar | KSG1-250K | Modbus | 254 | 56 |
 | [`INV_Kstar_Modbus.csv`](./INV_Kstar_Modbus.csv) | Inverter | Kstar | Modbus | Modbus | 36 | 18 |
 | [`OTH_Kstar_Modbus.csv`](./OTH_Kstar_Modbus.csv) | Other | Kstar | Modbus | Modbus | 36 | 18 |
+| [`INV_Kstar_power_reduction.csv`](./INV_Kstar_power_reduction.csv) | Inverter | Kstar | power_reduction | Modbus | 37 | 19 |
+| [`OTH_Kstar_power_reduction.csv`](./OTH_Kstar_power_reduction.csv) | Other | Kstar | power_reduction | Modbus | 37 | 19 |
 | [`MET_Lacecal_ITR2_0.csv`](./MET_Lacecal_ITR2_0.csv) | Meter | LACECAL | ITR2_0 | Modbus | 67 | 0 |
 | [`MET_Legrand_CF_Generic.csv`](./MET_Legrand_CF_Generic.csv) | Meter | LEGRAND | CF_Generic | Modbus | 11 | 1 |
 | [`INV_Legrand_Trimod_RTU.csv`](./INV_Legrand_Trimod_RTU.csv) | Inverter | LEGRAND | Trimod_RTU | Modbus | 42 | 10 |
@@ -1050,20 +1116,21 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`INV_SMA_Core2.csv`](./INV_SMA_Core2.csv) | Inverter | SMA | Core2 | Modbus | 1,211 | 71 |
 | [`COM_SMA_DataManager_M.csv`](./COM_SMA_DataManager_M.csv) | Logger | SMA | DataManager-M | Modbus | 28 | 27 |
 | [`MET_SMA_EnergyMeter.csv`](./MET_SMA_EnergyMeter.csv) | Meter | SMA | EnergyMeter | Modbus | 26 | 25 |
-| [`INV_SMA_Generic.csv`](./INV_SMA_Generic.csv) | Inverter | SMA | Generic | Modbus | 857 | 95 |
+| [`INV_SMA_Generic.csv`](./INV_SMA_Generic.csv) | Inverter | SMA | Generic | Modbus | 857 | 96 |
 | [`MET_SMA_HomeManager.csv`](./MET_SMA_HomeManager.csv) | Meter | SMA | HomeManager | Modbus | 26 | 25 |
 | [`INV_SMA_MODBUS_SMA_Sunspec.csv`](./INV_SMA_MODBUS_SMA_Sunspec.csv) | Inverter | SMA | MODBUS_SMA_Sunspec | Modbus | 45 | 20 |
 | [`INV_SMA_Modbus.csv`](./INV_SMA_Modbus.csv) | Inverter | SMA | Modbus | Modbus | 29 | 29 |
 | [`OTH_SMA_Revised.csv`](./OTH_SMA_Revised.csv) | Other | SMA | Revised | Modbus | 36 | 17 |
 | [`INV_SMA_SC2xxx.csv`](./INV_SMA_SC2xxx.csv) | Inverter | SMA | SC2xxx | Modbus | 78 | 5 |
-| [`INV_SMA_SC_Webbox.csv`](./INV_SMA_SC_Webbox.csv) | Inverter | SMA | SC_Webbox | Modbus | 350 | 50 |
+| [`INV_SMA_SC_Webbox.csv`](./INV_SMA_SC_Webbox.csv) | Inverter | SMA | SC_Webbox | Modbus | 350 | 52 |
 | [`OTH_SMA_STP-X_STP_xx-50_Sunspec_Modbus_Model_PICS_Overview_V1.csv`](./OTH_SMA_STP-X_STP_xx-50_Sunspec_Modbus_Model_PICS_Overview_V1.csv) | Other | SMA | STP-X_STP_xx-50_Sunspec_Modbus_Model_PICS_Overview_V1 | Modbus | 820 | 24 |
 | [`INV_SMA_STPCORE1_50-41.csv`](./INV_SMA_STPCORE1_50-41.csv) | Inverter | SMA | STPCORE1_50-41 | Modbus | 105 | 70 |
-| [`INV_SMA_STPX.csv`](./INV_SMA_STPX.csv) | Inverter | SMA | STPX | Modbus | 509 | 30 |
+| [`INV_SMA_STPX.csv`](./INV_SMA_STPX.csv) | Inverter | SMA | STPX | Modbus | 509 | 46 |
 | [`INV_SMA_STPX_27_30_50_60.csv`](./INV_SMA_STPX_27_30_50_60.csv) | Inverter | SMA | STPX_27_30_50_60 | Modbus | 391 | 6 |
 | [`INV_SMA_STP_110-60.csv`](./INV_SMA_STP_110-60.csv) | Inverter | SMA | STP_110-60 | Modbus | 1,211 | 71 |
-| [`INV_SMA_STP_5-10-SE40.csv`](./INV_SMA_STP_5-10-SE40.csv) | Inverter | SMA | STP_5-10-SE40 | Modbus | 372 | 58 |
-| [`INV_SMA_STP_X.csv`](./INV_SMA_STP_X.csv) | Inverter | SMA | STP_X | Modbus | 435 | 55 |
+| [`INV_SMA_STP_125-70.csv`](./INV_SMA_STP_125-70.csv) | Inverter | SMA | STP_125-70 | Modbus | 464 | 86 |
+| [`INV_SMA_STP_5-10-SE40.csv`](./INV_SMA_STP_5-10-SE40.csv) | Inverter | SMA | STP_5-10-SE40 | Modbus | 372 | 59 |
+| [`INV_SMA_STP_X.csv`](./INV_SMA_STP_X.csv) | Inverter | SMA | STP_X | Modbus | 435 | 56 |
 | [`INV_SMA_SUNNY_CENTRAL.csv`](./INV_SMA_SUNNY_CENTRAL.csv) | Inverter | SMA | SUNNY_CENTRAL | Modbus | 182 | 5 |
 | [`INV_SMA_SunSpec_Inverter.csv`](./INV_SMA_SunSpec_Inverter.csv) | Inverter | SMA | SunSpec-Inverter | Modbus | 29 | 29 |
 | [`INV_SMA_SunSpec_inverter_SMA_Solar_Inverter_2.83.03.R_modbusTCP_STP25000TL30.csv`](./INV_SMA_SunSpec_inverter_SMA_Solar_Inverter_2.83.03.R_modbusTCP_STP25000TL30.csv) | Inverter | SMA | SunSpec_inverter_SMA_Solar_Inverter_2.83.03.R_modbusTCP_STP25000TL30 | Modbus | 591 | 37 |
@@ -1073,17 +1140,11 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`INV_SMA_SunnyCentral_Storage.csv`](./INV_SMA_SunnyCentral_Storage.csv) | Inverter | SMA | SunnyCentral-Storage | Modbus | 193 | 16 |
 | [`INV_SMA_SunnyIsland.csv`](./INV_SMA_SunnyIsland.csv) | Inverter | SMA | SunnyIsland | Modbus | 35 | 34 |
 | [`INV_SMA_SunnyTripower.csv`](./INV_SMA_SunnyTripower.csv) | Inverter | SMA | SunnyTripower | Modbus | 59 | 59 |
-| [`INV_SMA_SunnyTripower_SmartEnergy.csv`](./INV_SMA_SunnyTripower_SmartEnergy.csv) | Inverter | SMA | SunnyTripower-SmartEnergy | Modbus | 372 | 58 |
-| [`INV_SMA_SunnyTripower_X.csv`](./INV_SMA_SunnyTripower_X.csv) | Inverter | SMA | SunnyTripower-X | Modbus | 435 | 55 |
+| [`INV_SMA_SunnyTripower_SmartEnergy.csv`](./INV_SMA_SunnyTripower_SmartEnergy.csv) | Inverter | SMA | SunnyTripower-SmartEnergy | Modbus | 372 | 59 |
+| [`INV_SMA_SunnyTripower_X.csv`](./INV_SMA_SunnyTripower_X.csv) | Inverter | SMA | SunnyTripower-X | Modbus | 435 | 56 |
 | [`INV_SMA_Sunspec.csv`](./INV_SMA_Sunspec.csv) | Inverter | SMA | Sunspec | Modbus | 29 | 29 |
 | [`INV_SNEF_Modbus.csv`](./INV_SNEF_Modbus.csv) | Inverter | SNEF | Modbus | Modbus | 16 | 13 |
 | [`OTH_SNEF_Modbus.csv`](./OTH_SNEF_Modbus.csv) | Other | SNEF | Modbus | Modbus | 16 | 13 |
-| [`MET_Socomec_COUNTIS_E23.csv`](./MET_Socomec_COUNTIS_E23.csv) | Meter | SOCOMEC | COUNTIS_E23 | Modbus | 59 | 4 |
-| [`MET_Socomec_Countis_P44.csv`](./MET_Socomec_Countis_P44.csv) | Meter | SOCOMEC | COUNTIS_P44 | Modbus | 37 | 19 |
-| [`MET_Socomec_Countis_E33_E43.csv`](./MET_Socomec_Countis_E33_E43.csv) | Meter | SOCOMEC | Countis_E33_E43 | Modbus | 73 | 18 |
-| [`MET_Socomec_DIRIS_B10.csv`](./MET_Socomec_DIRIS_B10.csv) | Meter | SOCOMEC | DIRIS_B10 | Modbus | 23 | 4 |
-| [`MET_Socomec_DIRIS_DIGIWARE_I35.csv`](./MET_Socomec_DIRIS_DIGIWARE_I35.csv) | Meter | SOCOMEC | DIRIS_DIGIWARE_I35 | Modbus | 26 | 9 |
-| [`MET_Socomec_Diris_A40.csv`](./MET_Socomec_Diris_A40.csv) | Meter | SOCOMEC | Diris_A40 | Modbus | 35 | 4 |
 | [`MET_Socomec_E33_E43.csv`](./MET_Socomec_E33_E43.csv) | Meter | SOCOMEC | E33_E43 | Modbus | 73 | 4 |
 | [`MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv`](./MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv) | Meter | SOCOMEC | ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10 | Modbus | 19 | 7 |
 | [`MET_Socomec_W_SOCOMEC_COUNTIS_E23.csv`](./MET_Socomec_W_SOCOMEC_COUNTIS_E23.csv) | Meter | SOCOMEC | W_SOCOMEC_COUNTIS_E23 | Modbus | 59 | 18 |
@@ -1093,10 +1154,8 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`INV_SofarSolar_GENERIC.csv`](./INV_SofarSolar_GENERIC.csv) | Inverter | SOFARSOLAR | GENERIC | Modbus | 547 | 32 |
 | [`INV_SofarSolar_HYD_G3.csv`](./INV_SofarSolar_HYD_G3.csv) | Inverter | SOFARSOLAR | HYD_G3 | Modbus | 538 | 32 |
 | [`INV_SolarEdge_Modbus_Sunspec.csv`](./INV_SolarEdge_Modbus_Sunspec.csv) | Inverter | SOLAREDGE | Modbus_Sunspec | Modbus | 46 | 10 |
-| [`MET_SolarEdge_SE-MTR-3Y-400V-A.csv`](./MET_SolarEdge_SE-MTR-3Y-400V-A.csv) | Meter | SOLAREDGE | SE-MTR-3Y-400V-A | Modbus | 246 | 7 |
 | [`MET_SolarLog_PRO380_WORK.csv`](./MET_SolarLog_PRO380_WORK.csv) | Meter | SOLARLOG | PRO380_WORK | Modbus | 148 | 30 |
 | [`BAT_SolaX_EMS1000-PRO.csv`](./BAT_SolaX_EMS1000-PRO.csv) | Battery | SOLAX | EMS1000-PRO | Modbus | 347 | 37 |
-| [`INV_Solis_GENERIC_GridTied.csv`](./INV_Solis_GENERIC_GridTied.csv) | Inverter | SOLIS | GENERIC_GridTied | Modbus | 690 | 44 |
 | [`INV_Solplanet_Generic.csv`](./INV_Solplanet_Generic.csv) | Inverter | SOLPLANET | GENERIC | Modbus | 625 | 60 |
 | [`SEN_SRegeltechnik_S_REGELTECHNIK_HYDRASGARD.csv`](./SEN_SRegeltechnik_S_REGELTECHNIK_HYDRASGARD.csv) | Sensor | SRegeltechnik | S_REGELTECHNIK_HYDRASGARD | Modbus | 8 | 0 |
 | [`OTH_SRegeltechnik_S_REGELTECHNIK_S_SREGELTECHNIK_HYDRASGARD.csv`](./OTH_SRegeltechnik_S_REGELTECHNIK_S_SREGELTECHNIK_HYDRASGARD.csv) | Other | SRegeltechnik | S_REGELTECHNIK_S_SREGELTECHNIK_HYDRASGARD | Modbus | 8 | 1 |
@@ -1108,10 +1167,12 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`OTH_Schneider_3255lite.csv`](./OTH_Schneider_3255lite.csv) | Other | Schneider | 3255lite | Modbus | 105 | 11 |
 | [`INV_Schneider_CL30-33-50.csv`](./INV_Schneider_CL30-33-50.csv) | Inverter | Schneider | CL30-33-50 | Modbus | 58 | 41 |
 | [`OTH_Schneider_CL30-33-50.csv`](./OTH_Schneider_CL30-33-50.csv) | Other | Schneider | CL30-33-50 | Modbus | 58 | 41 |
-| [`INV_Schneider_CONEXT_CORE_XC.csv`](./INV_Schneider_CONEXT_CORE_XC.csv) | Inverter | Schneider | CONEXT_CORE_XC | Modbus | 207 | 5 |
+| [`INV_Schneider_CONEXT_CORE_XC.csv`](./INV_Schneider_CONEXT_CORE_XC.csv) | Inverter | Schneider | CONEXT_CORE_XC | Modbus | 210 | 42 |
 | [`INV_Schneider_CONEXT_CORE_XC_RTU.csv`](./INV_Schneider_CONEXT_CORE_XC_RTU.csv) | Inverter | Schneider | CONEXT_CORE_XC_RTU | Modbus | 210 | 42 |
+| [`INV_Schneider_Conext_CL.csv`](./INV_Schneider_Conext_CL.csv) | Inverter | Schneider | Conext_CL | Modbus | 61 | 44 |
 | [`INV_Schneider_Conext_CL_30-33-50.csv`](./INV_Schneider_Conext_CL_30-33-50.csv) | Inverter | Schneider | Conext_CL_30-33-50 | Modbus | 61 | 5 |
 | [`OTH_Schneider_DISPLAY_SCHNEIDER_DISPLAYTECHNIK.csv`](./OTH_Schneider_DISPLAY_SCHNEIDER_DISPLAYTECHNIK.csv) | Other | Schneider | DISPLAY_SCHNEIDER_DISPLAYTECHNIK | Modbus | 3 | 3 |
+| [`MET_Schneider_EM1200.csv`](./MET_Schneider_EM1200.csv) | Meter | Schneider | EM1200 | Modbus | 96 | 24 |
 | [`OTH_Schneider_EM1200.csv`](./OTH_Schneider_EM1200.csv) | Other | Schneider | EM1200 | Modbus | 96 | 24 |
 | [`MET_Schneider_EM1200-EM1220.csv`](./MET_Schneider_EM1200-EM1220.csv) | Meter | Schneider | EM1200-EM1220 | Modbus | 96 | 4 |
 | [`MET_Schneider_EM6433.csv`](./MET_Schneider_EM6433.csv) | Meter | Schneider | EM6433 | Modbus | 17 | 11 |
@@ -1132,10 +1193,12 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`OTH_Schneider_PM5563_PM5563RD_ModbusRegisterList_v2.3.0-ORIGINAL.csv`](./OTH_Schneider_PM5563_PM5563RD_ModbusRegisterList_v2.3.0-ORIGINAL.csv) | Other | Schneider | PM5563_PM5563RD_ModbusRegisterList_v2.3.0-ORIGINAL | Modbus | 28 | 3 |
 | [`OTH_Schneider_PM556x_PublicModbusRegisterList_10th_August-23.csv`](./OTH_Schneider_PM556x_PublicModbusRegisterList_10th_August-23.csv) | Other | Schneider | PM556x_PublicModbusRegisterList_10th_August-23 | Modbus | 28 | 3 |
 | [`MET_Schneider_PM5xxx.csv`](./MET_Schneider_PM5xxx.csv) | Meter | Schneider | PM5xxx | Modbus | 35 | 4 |
+| [`MET_Schneider_PM5xxx_Series.csv`](./MET_Schneider_PM5xxx_Series.csv) | Meter | Schneider | PM5xxx_Series | Modbus | 875 | 32 |
 | [`OTH_Schneider_PM8000_Modbus_Map.csv`](./OTH_Schneider_PM8000_Modbus_Map.csv) | Other | Schneider | PM8000_Modbus_Map | Modbus | 2,922 | 18 |
 | [`MET_Schneider_PM820_SERM.csv`](./MET_Schneider_PM820_SERM.csv) | Meter | Schneider | PM820_SERM | Modbus | 11 | 4 |
 | [`OTH_Schneider_PM820_SERM.csv`](./OTH_Schneider_PM820_SERM.csv) | Other | Schneider | PM820_SERM | Modbus | 11 | 4 |
 | [`MET_Schneider_PMC.csv`](./MET_Schneider_PMC.csv) | Meter | Schneider | PMC | Modbus | 517 | 22 |
+| [`MET_Schneider_PowerLogic_PMC.csv`](./MET_Schneider_PowerLogic_PMC.csv) | Meter | Schneider | PowerLogic_PMC | Modbus | 517 | 22 |
 | [`MET_Schneider_RELAYP5.csv`](./MET_Schneider_RELAYP5.csv) | Meter | Schneider | RELAYP5 | Modbus | 57 | 18 |
 | [`MET_Schneider_RELAYP5_noswap.csv`](./MET_Schneider_RELAYP5_noswap.csv) | Meter | Schneider | RELAYP5_noswap | Modbus | 57 | 18 |
 | [`MET_Schneider_SCH_iem3xxx.csv`](./MET_Schneider_SCH_iem3xxx.csv) | Meter | Schneider | SCH_iem3xxx | Modbus | 58 | 17 |
@@ -1147,11 +1210,12 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`INV_Schneider_SunSpec.csv`](./INV_Schneider_SunSpec.csv) | Inverter | Schneider | SunSpec | Modbus | 55 | 24 |
 | [`OTH_Schneider_SunSpec.csv`](./OTH_Schneider_SunSpec.csv) | Other | Schneider | SunSpec | Modbus | 55 | 24 |
 | [`OTH_Schneider_XANTREX_GENERIC.csv`](./OTH_Schneider_XANTREX_GENERIC.csv) | Other | Schneider | XANTREX_GENERIC | Modbus | 235 | 16 |
+| [`MET_Schneider_iEM3000.csv`](./MET_Schneider_iEM3000.csv) | Meter | Schneider | iEM3000 | Modbus | 55 | 20 |
+| [`MET_Schneider_iem3000.csv`](./MET_Schneider_iem3000.csv) | Meter | Schneider | iEM3000 | Modbus | 55 | 20 |
 | [`MET_Schneider_iEM3400_3500.csv`](./MET_Schneider_iEM3400_3500.csv) | Meter | Schneider | iEM3400_3500 | Modbus | 140 | 17 |
 | [`OTH_Schneider_iEM3400_3500.csv`](./OTH_Schneider_iEM3400_3500.csv) | Other | Schneider | iEM3400_3500 | Modbus | 140 | 21 |
 | [`MET_Schneider_iEM3X00.csv`](./MET_Schneider_iEM3X00.csv) | Meter | Schneider | iEM3X00 | Modbus | 25 | 7 |
 | [`OTH_Schneider_iEM3X00.csv`](./OTH_Schneider_iEM3X00.csv) | Other | Schneider | iEM3X00 | Modbus | 25 | 7 |
-| [`MET_Schneider_iem3000.csv`](./MET_Schneider_iem3000.csv) | Meter | Schneider | iem3000 | Modbus | 55 | 20 |
 | [`OTH_Schneider_iem3000.csv`](./OTH_Schneider_iem3000.csv) | Other | Schneider | iem3000 | Modbus | 55 | 21 |
 | [`MET_Schneider_iem3100.csv`](./MET_Schneider_iem3100.csv) | Meter | Schneider | iem3100 | Modbus | 55 | 20 |
 | [`OTH_Schneider_iem3100.csv`](./OTH_Schneider_iem3100.csv) | Other | Schneider | iem3100 | Modbus | 55 | 21 |
@@ -1201,13 +1265,22 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`MET_Socomec_A10.csv`](./MET_Socomec_A10.csv) | Meter | Socomec | A10 | Modbus | 25 | 5 |
 | [`MET_Socomec_B10.csv`](./MET_Socomec_B10.csv) | Meter | Socomec | B10 | Modbus | 15 | 3 |
 | [`MET_Socomec_B30.csv`](./MET_Socomec_B30.csv) | Meter | Socomec | B30 | Modbus | 45 | 8 |
-| [`MET_Socomec_COUNTIS_E27.csv`](./MET_Socomec_COUNTIS_E27.csv) | Meter | Socomec | COUNTIS_E27 | Modbus | 162 | 20 |
 | [`MET_Socomec_COUNTIS_E50-E53.csv`](./MET_Socomec_COUNTIS_E50-E53.csv) | Meter | Socomec | COUNTIS_E50-E53 | Modbus | 141 | 19 |
+| [`MET_Socomec_COUNTIS_E23.csv`](./MET_Socomec_COUNTIS_E23.csv) | Meter | Socomec | Countis_E23 | Modbus | 59 | 18 |
 | [`MET_Socomec_Countis_E23_2448.csv`](./MET_Socomec_Countis_E23_2448.csv) | Meter | Socomec | Countis_E23_2448 | Modbus | 73 | 18 |
+| [`MET_Socomec_COUNTIS_E27.csv`](./MET_Socomec_COUNTIS_E27.csv) | Meter | Socomec | Countis_E27 | Modbus | 162 | 20 |
+| [`MET_Socomec_Countis_E27.csv`](./MET_Socomec_Countis_E27.csv) | Meter | Socomec | Countis_E27 | Modbus | 162 | 20 |
+| [`MET_Socomec_Countis_E33_E43.csv`](./MET_Socomec_Countis_E33_E43.csv) | Meter | Socomec | Countis_E33_E43 | Modbus | 73 | 18 |
+| [`MET_Socomec_Countis_E50_E53.csv`](./MET_Socomec_Countis_E50_E53.csv) | Meter | Socomec | Countis_E50_E53 | Modbus | 141 | 19 |
+| [`MET_Socomec_Countis_P44.csv`](./MET_Socomec_Countis_P44.csv) | Meter | Socomec | Countis_P44 | Modbus | 37 | 19 |
 | [`MET_Socomec_Diris_A_Countis_E.csv`](./MET_Socomec_Diris_A_Countis_E.csv) | Meter | Socomec | Diris-A-Countis-E | Modbus | 30 | 30 |
-| [`MET_Socomec_Diris_A10.csv`](./MET_Socomec_Diris_A10.csv) | Meter | Socomec | Diris_A10 | Modbus | 75 | 4 |
+| [`MET_Socomec_Diris_A10.csv`](./MET_Socomec_Diris_A10.csv) | Meter | Socomec | Diris_A10 | Modbus | 75 | 18 |
+| [`MET_Socomec_Diris_A40.csv`](./MET_Socomec_Diris_A40.csv) | Meter | Socomec | Diris_A40 | Modbus | 35 | 17 |
 | [`MET_Socomec_Diris_Axx.csv`](./MET_Socomec_Diris_Axx.csv) | Meter | Socomec | Diris_Axx | Modbus | 25 | 5 |
-| [`MET_Socomec_Diris_B30.csv`](./MET_Socomec_Diris_B30.csv) | Meter | Socomec | Diris_B30 | Modbus | 20 | 4 |
+| [`MET_Socomec_DIRIS_B10.csv`](./MET_Socomec_DIRIS_B10.csv) | Meter | Socomec | Diris_B10 | Modbus | 23 | 7 |
+| [`MET_Socomec_Diris_B30.csv`](./MET_Socomec_Diris_B30.csv) | Meter | Socomec | Diris_B30 | Modbus | 20 | 7 |
+| [`MET_Socomec_DIRIS_DIGIWARE_I35.csv`](./MET_Socomec_DIRIS_DIGIWARE_I35.csv) | Meter | Socomec | Diris_Digiware_I35 | Modbus | 26 | 9 |
+| [`MET_Socomec_Diris_Digiware_I35.csv`](./MET_Socomec_Diris_Digiware_I35.csv) | Meter | Socomec | Diris_Digiware_I35 | Modbus | 26 | 9 |
 | [`MET_Socomec_Diris_I30.csv`](./MET_Socomec_Diris_I30.csv) | Meter | Socomec | Diris_I30 | Modbus | 20 | 1 |
 | [`MET_Socomec_Diris_I35.csv`](./MET_Socomec_Diris_I35.csv) | Meter | Socomec | Diris_I35 | Modbus | 357 | 5 |
 | [`MET_Socomec_E23_2448.csv`](./MET_Socomec_E23_2448.csv) | Meter | Socomec | E23_2448 | Modbus | 73 | 18 |
@@ -1237,17 +1310,22 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`OTH_SolarEdge_66KW.csv`](./OTH_SolarEdge_66KW.csv) | Other | SolarEdge | 66KW | Modbus | 38 | 10 |
 | [`INV_SolarEdge_ActivePowerControl.csv`](./INV_SolarEdge_ActivePowerControl.csv) | Inverter | SolarEdge | ActivePowerControl | Modbus | 16 | 6 |
 | [`OTH_SolarEdge_ActivePowerControl.csv`](./OTH_SolarEdge_ActivePowerControl.csv) | Other | SolarEdge | ActivePowerControl | Modbus | 16 | 6 |
+| [`INV_SolarEdge_EnhancedPowerControl.csv`](./INV_SolarEdge_EnhancedPowerControl.csv) | Inverter | SolarEdge | EnhancedPowerControl | Modbus | 18 | 9 |
 | [`INV_SolarEdge_EnhancedPowerControlBlock.csv`](./INV_SolarEdge_EnhancedPowerControlBlock.csv) | Inverter | SolarEdge | EnhancedPowerControlBlock | Modbus | 18 | 9 |
 | [`OTH_SolarEdge_EnhancedPowerControlBlock.csv`](./OTH_SolarEdge_EnhancedPowerControlBlock.csv) | Other | SolarEdge | EnhancedPowerControlBlock | Modbus | 18 | 9 |
 | [`OTH_SolarEdge_FromIndia.csv`](./OTH_SolarEdge_FromIndia.csv) | Other | SolarEdge | FromIndia | Modbus | 38 | 9 |
 | [`OTH_SolarEdge_Modbus_Sunspec.csv`](./OTH_SolarEdge_Modbus_Sunspec.csv) | Other | SolarEdge | Modbus_Sunspec | Modbus | 46 | 10 |
+| [`MET_SolarEdge_SE-MTR-3Y-400V-A.csv`](./MET_SolarEdge_SE-MTR-3Y-400V-A.csv) | Meter | SolarEdge | SE-MTR-3Y-400V-A | Modbus | 246 | 7 |
 | [`OTH_SolarEdge_SE-MTR-3Y-400V-A.csv`](./OTH_SolarEdge_SE-MTR-3Y-400V-A.csv) | Other | SolarEdge | SE-MTR-3Y-400V-A | Modbus | 246 | 7 |
 | [`INV_SolarEdge_SE_Series.csv`](./INV_SolarEdge_SE_Series.csv) | Inverter | SolarEdge | SE-Series | Modbus | 28 | 28 |
+| [`INV_SolarEdge_SE25K_SunSpec.csv`](./INV_SolarEdge_SE25K_SunSpec.csv) | Inverter | SolarEdge | SE25K_SunSpec | Modbus | 53 | 23 |
+| [`INV_SolarEdge_SE33.3K_SunSpec.csv`](./INV_SolarEdge_SE33.3K_SunSpec.csv) | Inverter | SolarEdge | SE33.3K_SunSpec | Modbus | 69 | 39 |
 | [`INV_SolarEdge_SE33.3K_SunSpec_regul.csv`](./INV_SolarEdge_SE33.3K_SunSpec_regul.csv) | Inverter | SolarEdge | SE33.3K_SunSpec_regul | Modbus | 69 | 39 |
 | [`OTH_SolarEdge_SE33.3K_SunSpec_regul.csv`](./OTH_SolarEdge_SE33.3K_SunSpec_regul.csv) | Other | SolarEdge | SE33.3K_SunSpec_regul | Modbus | 69 | 27 |
 | [`INV_SolarEdge_STEPGUIDEL_SunSpec_inverter_SolarEdge_SE33.3K-RW00IBNJ4_0004.0016.0025_modbusRTU.csv`](./INV_SolarEdge_STEPGUIDEL_SunSpec_inverter_SolarEdge_SE33.3K-RW00IBNJ4_0004.0016.0025_modbusRTU.csv) | Inverter | SolarEdge | STEPGUIDEL_SunSpec_inverter_SolarEdge_SE33.3K-RW00IBNJ4_0004.0016.0025_modbusRTU | Modbus | 54 | 24 |
 | [`INV_SolarEdge_STEPGUIDEL_SunSpec_inverter_SolarEdge_SE33.3K-RW00IBNJ4_0004.0016.0025_modbusRTU_ORI.csv`](./INV_SolarEdge_STEPGUIDEL_SunSpec_inverter_SolarEdge_SE33.3K-RW00IBNJ4_0004.0016.0025_modbusRTU_ORI.csv) | Inverter | SolarEdge | STEPGUIDEL_SunSpec_inverter_SolarEdge_SE33.3K-RW00IBNJ4_0004.0016.0025_modbusRTU_ORI | Modbus | 53 | 23 |
 | [`INV_SolarEdge_STEPGUIDEL_SunSpec_inverter_SolarEdge_SE33.3K-RW00IBNJ4_0004.0016.0025_modbusRTU_regul.csv`](./INV_SolarEdge_STEPGUIDEL_SunSpec_inverter_SolarEdge_SE33.3K-RW00IBNJ4_0004.0016.0025_modbusRTU_regul.csv) | Inverter | SolarEdge | STEPGUIDEL_SunSpec_inverter_SolarEdge_SE33.3K-RW00IBNJ4_0004.0016.0025_modbusRTU_regul | Modbus | 69 | 28 |
+| [`INV_SolarEdge_SunSpec_Generic.csv`](./INV_SolarEdge_SunSpec_Generic.csv) | Inverter | SolarEdge | SunSpec_Generic | Modbus | 46 | 10 |
 | [`INV_SolarEdge_Sunspec.csv`](./INV_SolarEdge_Sunspec.csv) | Inverter | SolarEdge | Sunspec | Modbus | 43 | 9 |
 | [`OTH_SolarEdge_Sunspec.csv`](./OTH_SolarEdge_Sunspec.csv) | Other | SolarEdge | Sunspec | Modbus | 43 | 9 |
 | [`MET_SolarLog_POLIER_PROMOD380.csv`](./MET_SolarLog_POLIER_PROMOD380.csv) | Meter | SolarLog | POLIER_PROMOD380 | Modbus | 88 | 31 |
@@ -1263,12 +1341,17 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`INV_SolaX_X1-X3-GENERIC_TCP.csv`](./INV_SolaX_X1-X3-GENERIC_TCP.csv) | Inverter | Solax | X1-X3-GENERIC_TCP | Modbus | 156 | 10 |
 | [`INV_SolaX_X1-X3_Generic.csv`](./INV_SolaX_X1-X3_Generic.csv) | Inverter | Solax | X1-X3_Generic | Modbus | 157 | 4 |
 | [`INV_SolaX_X2.csv`](./INV_SolaX_X2.csv) | Inverter | Solax | X2 | Modbus | 57 | 6 |
-| [`INV_Solis_GENERIC.csv`](./INV_Solis_GENERIC.csv) | Inverter | Solis | GENERIC | Modbus | 454 | 4 |
+| [`INV_Solis_GENERIC.csv`](./INV_Solis_GENERIC.csv) | Inverter | Solis | GENERIC | Modbus | 455 | 31 |
+| [`INV_Solis_GENERIC_GridTied.csv`](./INV_Solis_GENERIC_GridTied.csv) | Inverter | Solis | GENERIC_GridTied | Modbus | 690 | 44 |
 | [`INV_Solis_GENERIC_Work.csv`](./INV_Solis_GENERIC_Work.csv) | Inverter | Solis | GENERIC_Work | Modbus | 654 | 30 |
-| [`INV_Solis_Inverter.csv`](./INV_Solis_Inverter.csv) | Inverter | Solis | Inverter | Modbus | 93 | 50 |
+| [`INV_Solis_Inverter.csv`](./INV_Solis_Inverter.csv) | Inverter | Solis | Inverter_Standard | Modbus | 93 | 50 |
 | [`INV_Solis_MODBUS_solis_50_25_sunPM.csv`](./INV_Solis_MODBUS_solis_50_25_sunPM.csv) | Inverter | Solis | MODBUS_solis_50_25_sunPM | Modbus | 47 | 14 |
 | [`INV_Solis_Modbus.csv`](./INV_Solis_Modbus.csv) | Inverter | Solis | Modbus | Modbus | 57 | 14 |
+| [`INV_Solis_SOLIS_GENERIC.csv`](./INV_Solis_SOLIS_GENERIC.csv) | Inverter | Solis | SOLIS_GENERIC | Modbus | 455 | 31 |
+| [`INV_Solis_SOLIS_GENERIC_GridTied.csv`](./INV_Solis_SOLIS_GENERIC_GridTied.csv) | Inverter | Solis | SOLIS_GENERIC_GridTied | Modbus | 690 | 44 |
 | [`INV_Solis_Solis.csv`](./INV_Solis_Solis.csv) | Inverter | Solis | Solis | Modbus | 454 | 23 |
+| [`INV_Solis_50_25_SunPM.csv`](./INV_Solis_50_25_SunPM.csv) | Inverter | Solis | Solis_50_25_SunPM | Modbus | 47 | 14 |
+| [`INV_Solis_SunSpec_25_66K.csv`](./INV_Solis_SunSpec_25_66K.csv) | Inverter | Solis | SunSpec_25_66K | Modbus | 308 | 34 |
 | [`INV_Solis_sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15.csv`](./INV_Solis_sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15.csv) | Inverter | Solis | sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15 | Modbus | 308 | 34 |
 | [`INV_Solis_table2023.csv`](./INV_Solis_table2023.csv) | Inverter | Solis | table2023 | Modbus | 454 | 22 |
 | [`OTH_Solplanet_AISWEIModbusProtocol_-_V2.1.11_external_1.csv`](./OTH_Solplanet_AISWEIModbusProtocol_-_V2.1.11_external_1.csv) | Other | Solplanet | AISWEIModbusProtocol_-_V2.1.11_external_1 | Modbus | 577 | 15 |
@@ -1285,17 +1368,23 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`OTH_Solplanet_v0.5.csv`](./OTH_Solplanet_v0.5.csv) | Other | Solplanet | v0.5 | Modbus | 139 | 58 |
 | [`BAT_Sungrow_Battery.csv`](./BAT_Sungrow_Battery.csv) | Battery | Sungrow | Battery | Modbus | 172 | 172 |
 | [`INV_Sungrow_Battery.csv`](./INV_Sungrow_Battery.csv) | Inverter | Sungrow | Battery | Modbus | 172 | 172 |
+| [`COM_Sungrow_EMS300CP.csv`](./COM_Sungrow_EMS300CP.csv) | Logger | Sungrow | EMS300CP | Modbus | 694 | 8 |
+| [`BAT_Sungrow_FullMap_v2.csv`](./BAT_Sungrow_FullMap_v2.csv) | Battery | Sungrow | FullMap_v2 | Modbus | 801 | 37 |
 | [`INV_Sungrow_GENERIC_V.1.1.58.csv`](./INV_Sungrow_GENERIC_V.1.1.58.csv) | Inverter | Sungrow | GENERIC_V.1.1.58 | Modbus | 200 | 95 |
 | [`INV_Sungrow_Generic.csv`](./INV_Sungrow_Generic.csv) | Inverter | Sungrow | Generic | Modbus | 164 | 80 |
 | [`BAT_Sungrow_LC3000.csv`](./BAT_Sungrow_LC3000.csv) | Battery | Sungrow | LC3000 | Modbus | 916 | 33 |
 | [`OTH_Sungrow_LC3000.csv`](./OTH_Sungrow_LC3000.csv) | Other | Sungrow | LC3000 | Modbus | 916 | 32 |
+| [`COM_Sungrow_LC300_Modbus.csv`](./COM_Sungrow_LC300_Modbus.csv) | Logger | Sungrow | LC300_Modbus | Modbus | 813 | 813 |
+| [`COM_Sungrow_Logger1000_3000.csv`](./COM_Sungrow_Logger1000_3000.csv) | Logger | Sungrow | Logger1000_3000 | Modbus | 50 | 11 |
 | [`INV_Sungrow_MODBUS_PM.csv`](./INV_Sungrow_MODBUS_PM.csv) | Inverter | Sungrow | MODBUS_PM | Modbus | 99 | 69 |
 | [`COM_Sungrow_MODBUS_SUNGROW_Logger1000-3000.csv`](./COM_Sungrow_MODBUS_SUNGROW_Logger1000-3000.csv) | Logger | Sungrow | MODBUS_SUNGROW_Logger1000-3000 | Modbus | 50 | 11 |
 | [`COM_Sungrow_MODBUS_SUNGROW_Logger1000-3000RTU.csv`](./COM_Sungrow_MODBUS_SUNGROW_Logger1000-3000RTU.csv) | Logger | Sungrow | MODBUS_SUNGROW_Logger1000-3000RTU | Modbus | 49 | 11 |
 | [`INV_Sungrow_PVCombinerBox.csv`](./INV_Sungrow_PVCombinerBox.csv) | Inverter | Sungrow | PVCombinerBox | Modbus | 64 | 5 |
 | [`OTH_Sungrow_PVCombinerBox.csv`](./OTH_Sungrow_PVCombinerBox.csv) | Other | Sungrow | PVCombinerBox | Modbus | 64 | 5 |
+| [`BAT_Sungrow_PowerStack_ST255CS.csv`](./BAT_Sungrow_PowerStack_ST255CS.csv) | Battery | Sungrow | PowerStack_ST255CS | Modbus | 1,442 | 15 |
 | [`INV_Sungrow_RTU_PM.csv`](./INV_Sungrow_RTU_PM.csv) | Inverter | Sungrow | RTU_PM | Modbus | 81 | 62 |
 | [`INV_Sungrow_SG_Series.csv`](./INV_Sungrow_SG_Series.csv) | Inverter | Sungrow | SG-Series | Modbus | 29 | 29 |
+| [`INV_Sungrow_SG_Series_Generic.csv`](./INV_Sungrow_SG_Series_Generic.csv) | Inverter | Sungrow | SG_Series_Generic | Modbus | 200 | 95 |
 | [`INV_Sungrow_TCP_PM.csv`](./INV_Sungrow_TCP_PM.csv) | Inverter | Sungrow | TCP_PM | Modbus | 81 | 62 |
 | [`COM_Sungrow_TI_20241202_EMS300CP_IEC104_Modbus_Communication_Protocol_P014_software_version_CN_EN.csv`](./COM_Sungrow_TI_20241202_EMS300CP_IEC104_Modbus_Communication_Protocol_P014_software_version_CN_EN.csv) | Logger | Sungrow | TI_20241202_EMS300CP_IEC104_Modbus_Communication_Protocol_P014_software_version_CN_EN | Modbus | 694 | 8 |
 | [`COM_Sungrow_TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN.csv`](./COM_Sungrow_TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN.csv) | Logger | Sungrow | TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN | Modbus | 1,382 | 32 |
@@ -1371,7 +1460,44 @@ Chaque fichier de définition hébergé dans ce dossier respecte strictement les
 | [`INV_Zucchetti_Centro_Sistemi_S.p.a_ZCS_Hyd_3PH.csv`](./INV_Zucchetti_Centro_Sistemi_S.p.a_ZCS_Hyd_3PH.csv) | Inverter | Zucchetti | Centro_Sistemi_S.p.a_ZCS_Hyd_3PH | Modbus | 505 | 27 |
 | [`OTH_Zucchetti_Centro_Sistemi_S.p.a_ZCS_Hyd_3PH.csv`](./OTH_Zucchetti_Centro_Sistemi_S.p.a_ZCS_Hyd_3PH.csv) | Other | Zucchetti | Centro_Sistemi_S.p.a_ZCS_Hyd_3PH | Modbus | 505 | 27 |
 | [`INV_Fronius_Tauro_50-3-D_1.35.4-1_Float.csv`](./INV_Fronius_Tauro_50-3-D_1.35.4-1_Float.csv) | Inverter | fronius | Tauro_50-3-D_1.35.4-1_Float | Modbus | 193 | 34 |
-| [`INV_k_star_power_reduction.csv`](./INV_k_star_power_reduction.csv) | Inverter | k | star_power_reduction | Modbus | 37 | 19 |
-| [`OTH_k_star_power_reduction.csv`](./OTH_k_star_power_reduction.csv) | Other | k | star_power_reduction | Modbus | 37 | 19 |
 | [`MET_map_modbus_meter_slenergy6.csv`](./MET_map_modbus_meter_slenergy6.csv) | Meter | map | modbus_meter_slenergy6 | Modbus | 7 | 1 |
-| [`MET_Schneider_EM1200.csv`](./MET_Schneider_EM1200.csv) | Meter | schneider | EM1200 | Modbus | 96 | 24 |
+
+
+## 📚 Documents Sources & Traçabilité Constructeurs
+
+Tous les fichiers de définition de cette bibliothèque sont rigoureusement documentés et dérivés de manuels fabricants officiels conservés localement sous [`sources/`](file:///C:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/sources/).
+
+Pour consulter la liste complète et détaillée des sources par équipementier, gamme, modèle, paramètres de communication (baud rate, parité, codes fonctions, ordre des mots) et empreintes cryptographiques SHA-256 :
+👉 **Voir le grand livre de traçabilité : [`production/SOURCES.md`](file:///C:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/production/SOURCES.md)** ainsi que le manifeste machine [`sources/MANIFEST.json`](file:///C:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/sources/MANIFEST.json).
+
+### Synthèse des Équipementiers Documentés :
+| Équipementier | Catégories Couvertes | Documents Disponibles | Définitions Webdyn Produites |
+|---|---|:---:|:---:|
+| **ABB** | EVCharger, Inverter, Logger, Meter, Sensor | `16` source(s) | `225` fichiers |
+| **Acrel** | Meter | `1` source(s) | `1` fichiers |
+| **CarloGavazzi** | Meter | `9` source(s) | `15` fichiers |
+| **Chint** | Inverter, Meter | `5` source(s) | `22` fichiers |
+| **Cyberpower** | Inverter | `1` source(s) | `2` fichiers |
+| **Delta** | Inverter | `2` source(s) | `25` fichiers |
+| **Dyness** | Battery | `1` source(s) | `3` fichiers |
+| **FoxESS** | Inverter_Battery | `1` source(s) | `15` fichiers |
+| **Fronius** | Inverter, Meter | `5` source(s) | `44` fichiers |
+| **Goodwe** | Inverter | `5` source(s) | `20` fichiers |
+| **Growatt** | Inverter | `1` source(s) | `5` fichiers |
+| **Huawei** | Battery, Inverter, Logger, Meter | `6` source(s) | `80` fichiers |
+| **Ingeteam** | EVCharger, Inverter | `2` source(s) | `7` fichiers |
+| **Janitza** | Meter | `3` source(s) | `17` fichiers |
+| **Kaco** | Inverter | `3` source(s) | `36` fichiers |
+| **Legrand** | Meter | `2` source(s) | `7` fichiers |
+| **MarsEnergy** | Controller_BMS | `1` source(s) | `20` fichiers |
+| **SAJ** | Inverter | `2` source(s) | `14` fichiers |
+| **SMA** | Gateway, Inverter, Meter, STP125-70 | `17` source(s) | `32` fichiers |
+| **Schneider** | Inverter, Meter | `6` source(s) | `33` fichiers |
+| **Socomec** | Gateway, Meter | `9` source(s) | `139` fichiers |
+| **SolarEdge** | Inverter, Meter | `3` source(s) | `19` fichiers |
+| **Solis** | Inverter | `3` source(s) | `17` fichiers |
+| **Solplanet** | Gateway | `1` source(s) | `1` fichiers |
+| **Sungrow** | Battery, Inverter, Logger | `4` source(s) | `22` fichiers |
+| **X7** | Inverter | `1` source(s) | `7` fichiers |
+
+---

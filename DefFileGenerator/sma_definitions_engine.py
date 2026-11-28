@@ -25,9 +25,10 @@ Strictly enforces:
 from __future__ import annotations
 
 import csv
+from html.parser import HTMLParser
+from pathlib import Path
 import re
 import shutil
-from pathlib import Path
 from typing import Any
 
 from DefFileGenerator.knowledge_miner import infer_sunpm_tag, is_canonical_sunpm_tag
@@ -40,7 +41,7 @@ def normalize_sma_unit(unit: str) -> str:
     Enforces invariant #5 / #10: strict multi-run idempotency and character purity.
     """
     u = unit.strip()
-    if not u:
+    if not u or u in ("‒", "-", "0 to 4294967294", "0 to 4294967295", "0 to 65535", "0 to 255"):
         return ""
 
     # Specific known corrupted non-temperature units
@@ -56,6 +57,12 @@ def normalize_sma_unit(unit: str) -> str:
         r"(?:Degree\s+[°]*Celsius|[°]+C)", u
     ):
         return "°C"
+
+    # Strip enum / setting list descriptions (e.g. "1129: Yes (Yes)...", "8001: Solar Inverters...")
+    if re.search(r"^\d+:", u) or ":" in u:
+        return ""
+    if re.search(r"\bto\b", u) or re.search(r"^[0-9,.\s]+$", u):
+        return ""
 
     return u
 
@@ -726,6 +733,298 @@ def build_sma_core1_core2_rows() -> list[dict[str, Any]]:
     )
 
     return classic_core()
+
+
+class SmaHtmlTableParser(HTMLParser):
+    """HTML parser extracting table cells from SMA parameterlist HTML files."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.headers: list[str] = []
+        self.rows: list[list[str]] = []
+        self.current_row: list[str] = []
+        self.current_cell: list[str] = []
+        self.in_th: bool = False
+        self.in_td: bool = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "tr":
+            self.current_row = []
+        elif tag == "th":
+            self.in_th = True
+            self.current_cell = []
+        elif tag == "td":
+            self.in_td = True
+            self.current_cell = []
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "tr":
+            if self.current_row:
+                self.rows.append(self.current_row)
+        elif tag == "th":
+            self.in_th = False
+            self.headers.append("".join(self.current_cell).strip())
+        elif tag == "td":
+            self.in_td = False
+            self.current_row.append("".join(self.current_cell).strip())
+
+    def handle_data(self, data: str) -> None:
+        if self.in_th or self.in_td:
+            self.current_cell.append(data)
+
+
+def build_sma_stp_125_70_rows(
+    workspace_dir: Path | str | None = None,
+) -> list[dict[str, Any]]:
+    """
+    Builds the authoritative 464-register definition for SMA Sunny Tripower CORE2 125kW (STP 125-70).
+    Directly extracted and certified from the official SMA Parameter List HTML (PARAMETER-HTML_STP125-70_GG10_V10).
+    """
+    ws = Path(workspace_dir) if workspace_dir else Path.cwd()
+    candidates = [
+        ws / "sources" / "SMA" / "Inverter" / "STP125-70" / "parameterlist_en.html",
+        ws / "sources" / "SMA" / "STP125-70" / "parameterlist_en.html",
+        ws / "sources" / "SMA" / "STP125-70" / "PARAMETER-HTML_STP125-70_GG10_V10" / "parameterlist_en.html",
+    ]
+    html_path = next((p for p in candidates if p.is_file()), None)
+
+    if not html_path:
+        from DefFileGenerator.io_utils import find_definition_file
+
+        csv_fallback = find_definition_file(ws / "production", "INV_SMA_STP_125-70.csv")
+        if not csv_fallback.exists():
+            csv_fallback = find_definition_file(ws / "Definitions", "INV_SMA_STP_125-70.csv")
+        if csv_fallback.exists():
+            return clean_and_enrich_raw_file(csv_fallback)
+        return []
+
+    parser = SmaHtmlTableParser()
+    with open(html_path, "r", encoding="utf-8", errors="ignore") as f:
+        parser.feed(f.read())
+
+    def get_scaling(dformat: str) -> tuple[float, float]:
+        fmt = dformat.strip().upper()
+        if fmt == "FIX0":
+            return 1.0, 0.0
+        elif fmt == "FIX1":
+            return 0.1, 0.0
+        elif fmt == "FIX2":
+            return 0.01, 0.0
+        elif fmt == "FIX3":
+            return 0.001, 0.0
+        elif fmt == "FIX4":
+            return 0.0001, 0.0
+        elif fmt == "TEMP":
+            return 0.1, 0.0
+        return 1.0, 0.0
+
+    def get_webdyn_type(dtype: str) -> str:
+        dt = dtype.strip().upper()
+        if dt == "U32":
+            return "U32"
+        elif dt == "S32":
+            return "I32"
+        elif dt == "U64":
+            return "U64"
+        elif dt == "S16":
+            return "I16"
+        elif dt == "U16":
+            return "U16"
+        elif dt in ("STR32", "STRING"):
+            return "STRING"
+        return "U32"
+
+    seen_addrs: dict[str, list[str]] = {}
+    for r in parser.rows:
+        if len(r) < 15:
+            continue
+        addr = r[10].strip()
+        if not addr or not addr.isdigit():
+            continue
+        if addr not in seen_addrs:
+            seen_addrs[addr] = r
+        else:
+            existing = seen_addrs[addr]
+            if len(r[2]) > len(existing[2]) or (existing[2] == "‒" and r[2] != "‒"):
+                seen_addrs[addr] = r
+
+    sorted_addrs = sorted(seen_addrs.keys(), key=lambda a: int(a))
+
+    NAME_TRANSLATIONS = {
+        "30001": "SMA Modbus profile version",
+        "30003": "SUSyID module",
+        "30005": "Serial number",
+        "30055": "Manufacturer",
+        "30193": "System time",
+        "42109": "Inverter Unit ID",
+        "43090": "SMA Grid Guard code",
+    }
+
+    TAG_MAP = {
+        "30053": "MODEL",
+        "30055": "MANUFACTURER",
+        "30057": "SERIAL",
+        "30201": "STATE",
+        "30217": "STATE_1",
+        "30247": "ALARM_1",
+        "30513": "E_TOT",
+        "30517": "E_DAY",
+        "30775": "P_AC",
+        "30777": "P_AC_1",
+        "30779": "P_AC_2",
+        "30781": "P_AC_3",
+        "30783": "U_AC_1",
+        "30785": "U_AC_2",
+        "30787": "U_AC_3",
+        "30789": "U_AC_L1L2",
+        "30791": "U_AC_L2L3",
+        "30793": "U_AC_L3L1",
+        "30795": "I_AC",
+        "30977": "I_AC_1",
+        "30979": "I_AC_2",
+        "30981": "I_AC_3",
+        "30803": "FREQ",
+        "31497": "Q_AC",
+        "30807": "Q_AC_1",
+        "30809": "Q_AC_2",
+        "30811": "Q_AC_3",
+        "30813": "S_AC",
+        "30815": "S_AC_1",
+        "30817": "S_AC_2",
+        "30819": "S_AC_3",
+        "30949": "PF",
+        "30771": "U_DC",
+        "30773": "P_DC",
+        "30769": "I_DC",
+        "34113": "TEMP",
+        "34609": "TEMP_AMB",
+        "30225": "R_ISO",
+        # MPPT 1..11 Voltages
+        "30959": "U_DC_1",
+        "30965": "U_DC_2",
+        "30971": "U_DC_3",
+        "31211": "U_DC_4",
+        "31217": "U_DC_5",
+        "31551": "U_DC_6",
+        "31557": "U_DC_7",
+        "31563": "U_DC_8",
+        "31569": "U_DC_9",
+        "31575": "U_DC_10",
+        "31581": "U_DC_11",
+        # MPPT 1..11 Currents
+        "30957": "I_DC_1",
+        "30963": "I_DC_2",
+        "30969": "I_DC_3",
+        "31209": "I_DC_4",
+        "31215": "I_DC_5",
+        "31549": "I_DC_6",
+        "31555": "I_DC_7",
+        "31561": "I_DC_8",
+        "31567": "I_DC_9",
+        "31573": "I_DC_10",
+        "31579": "I_DC_11",
+        # MPPT 1..11 Powers
+        "30961": "P_DC_1",
+        "30967": "P_DC_2",
+        "30973": "P_DC_3",
+        "31213": "P_DC_4",
+        "31219": "P_DC_5",
+        "31553": "P_DC_6",
+        "31559": "P_DC_7",
+        "31565": "P_DC_8",
+        "31571": "P_DC_9",
+        "31577": "P_DC_10",
+        "31583": "P_DC_11",
+        # String currents 1..12
+        "31793": "I_DC_STRING_1",
+        "31795": "I_DC_STRING_2",
+        "31797": "I_DC_STRING_3",
+        "31799": "I_DC_STRING_4",
+        "31801": "I_DC_STRING_5",
+        "31803": "I_DC_STRING_6",
+        "31805": "I_DC_STRING_7",
+        "31807": "I_DC_STRING_8",
+        "31809": "I_DC_STRING_9",
+        "31811": "I_DC_STRING_10",
+        "31813": "I_DC_STRING_11",
+        "31815": "I_DC_STRING_12",
+        # Commands & Controls
+        "40149": "CMD_P_ENA",
+        "40151": "CMD_P_AC_SET_PERCENT",
+        "40212": "CMD_P_AC_SET_ABS",
+    }
+
+    results: list[dict[str, Any]] = []
+    seen_tags: set[str] = set()
+
+    for addr in sorted_addrs:
+        r = seen_addrs[addr]
+        ch = r[0].strip()
+        obj_type = r[1].strip()
+        name = r[2].strip()
+        group = r[4].strip()
+        unit_raw = r[5].strip()
+        count = r[11].strip()
+        dtype_raw = r[12].strip()
+        dformat = r[13].strip()
+        access = r[14].strip().upper()
+
+        if addr in NAME_TRANSLATIONS:
+            name = NAME_TRANSLATIONS[addr]
+        elif not name or name == "‒":
+            name = ch
+
+        webdyn_type = get_webdyn_type(dtype_raw)
+        if webdyn_type == "STRING":
+            try:
+                cnt_int = int(count)
+                addr_str = f"{addr}_{cnt_int * 2}"
+            except ValueError:
+                addr_str = f"{addr}_32"
+        else:
+            addr_str = addr
+
+        coef_a, coef_b = get_scaling(dformat)
+        unit = normalize_sma_unit(unit_raw)
+
+        if "WO" in access or (
+            "RW" in access
+            and (
+                "WCtl" in ch
+                or "WSpt" in ch
+                or "DevRstr" in ch
+                or "ValRs" in ch
+                or "CntrySet" in ch
+            )
+        ):
+            action = "1"
+        elif "Status" in group or "Health" in ch or "Evt" in ch or "Stt" in ch:
+            action = "9"
+        elif "Measured value" in obj_type or "Messwert" in obj_type or "Measurement" in group:
+            action = "4"
+        else:
+            action = "0"
+
+        tag = ""
+        if addr in TAG_MAP:
+            candidate = TAG_MAP[addr]
+            if candidate not in seen_tags:
+                tag = candidate
+                seen_tags.add(tag)
+
+        results.append({
+            "fc": "3",
+            "address": addr_str,
+            "data_type": webdyn_type,
+            "name": name,
+            "tag": tag,
+            "coef_a": coef_a,
+            "coef_b": coef_b,
+            "unit": unit,
+            "action": action,
+        })
+
+    return results
 
 
 # ==============================================================================
@@ -2066,38 +2365,135 @@ def clean_and_enrich_raw_file(
         if not action.isdigit() or action not in ("0", "1", "4", "9", "10"):
             action = "4"
 
+        n_clean = name.lower().strip()
+        u_clean = unit.lower().strip()
+
+        # Sanitize excitation type (never let excitation type steal PF)
+        if tag == "PF" and "excitation" in n_clean:
+            tag = ""
+
+        is_rating_reg = (
+            addr in ("30231", "30203", "30205", "30207")
+            or "wmaxoutrtg" in n_clean
+            or "plimit" in n_clean
+            or "maximum active power for status" in n_clean
+            or "maximum possible permanent active power" in n_clean
+            or "puissance active assignee" in n_clean
+            or "puissance assignee" in n_clean
+            or "puissance nominale" in n_clean
+        )
+
+        # Sanitize known rating / limit registers (prevent stealing P_AC)
+        if is_rating_reg:
+            if tag == "P_AC":
+                tag = ""
+            if not tag and "P_RATED" not in seen_tags:
+                tag = "P_RATED"
+
         # Explicit Canonical SMA Modbus bindings
-        if addr in ("30513", "30529", "30583", "40102") or "rendement total" in name.lower():
+        elif addr in ("30513", "30529", "30583", "40102") or "rendement total" in n_clean:
             if "E_TOT" not in seen_tags:
                 tag = "E_TOT"
         elif addr in ("30517", "30531"):
             if "E_DAY" not in seen_tags:
                 tag = "E_DAY"
-        elif addr in ("30775", "40084"):
+        elif addr in ("30775", "40084") or n_clean in (
+            "puissance",
+            "grid active power total",
+            "active power on all line conductors",
+            "ac active power across all phases w pac",
+        ):
             if "P_AC" not in seen_tags:
                 tag = "P_AC"
-        elif addr in ("30803", "40086"):
+        elif addr in ("30803", "40086") or n_clean in ("frequence du reseau", "grid frequency"):
             if "FREQ" not in seen_tags:
                 tag = "FREQ"
-        elif addr in ("30805", "40090"):
+        elif addr in ("30805", "40090") or n_clean in (
+            "puissance reactive",
+            "reactive power total",
+            "reactive power",
+        ):
             if "Q_AC" not in seen_tags:
                 tag = "Q_AC"
-        elif addr in ("30807", "40088"):
-            if "S_AC" not in seen_tags:
+        elif addr == "30807":
+            if any(k in n_clean for k in ("reactive", "réactive")) or u_clean in ("var", "kvar"):
+                if "Q_AC_1" not in seen_tags:
+                    tag = "Q_AC_1"
+            elif any(k in n_clean for k in ("apparent", "apparente")) or u_clean in ("va", "kva"):
+                if "S_AC" not in seen_tags:
+                    tag = "S_AC"
+            elif tag == "S_AC":
+                tag = "Q_AC_1" if "Q_AC_1" not in seen_tags else ""
+            elif "Q_AC_1" not in seen_tags:
+                tag = "Q_AC_1"
+        elif addr == "30809" or n_clean in (
+            "puissance reactive l2",
+            "reactive power phase l2",
+            "reactive power of line conductor l2",
+        ):
+            if "Q_AC_2" not in seen_tags:
+                tag = "Q_AC_2"
+        elif addr == "30811" or n_clean in (
+            "puissance reactive l3",
+            "reactive power phase l3",
+            "reactive power of line conductor l3",
+        ):
+            if "Q_AC_3" not in seen_tags:
+                tag = "Q_AC_3"
+        elif addr == "30813":
+            if any(k in n_clean for k in ("apparent", "apparente")) or u_clean in ("va", "kva"):
+                if "S_AC" not in seen_tags:
+                    tag = "S_AC"
+            elif any(k in n_clean for k in ("factor", "facteur", "cos phi", "cosphi", "pf")):
+                if "PF" not in seen_tags:
+                    tag = "PF"
+            elif tag == "PF":
+                tag = "S_AC" if "S_AC" not in seen_tags else ""
+            elif "S_AC" not in seen_tags:
                 tag = "S_AC"
-        elif addr in ("30813", "40092"):
+        elif addr == "30815" or n_clean in (
+            "puissance apparente l1",
+            "apparent power phase l1",
+            "apparent power of line conductor l1",
+        ):
+            if "S_AC_1" not in seen_tags:
+                tag = "S_AC_1"
+        elif addr == "30817" or n_clean in (
+            "puissance apparente l2",
+            "apparent power phase l2",
+            "apparent power of line conductor l2",
+        ):
+            if "S_AC_2" not in seen_tags:
+                tag = "S_AC_2"
+        elif addr == "30819" or n_clean in (
+            "puissance apparente l3",
+            "apparent power phase l3",
+            "apparent power of line conductor l3",
+        ):
+            if "S_AC_3" not in seen_tags:
+                tag = "S_AC_3"
+        elif addr in ("30821", "30825", "30949", "31221") or any(
+            k in n_clean
+            for k in (
+                "facteur de decalage",
+                "facteur de décalage",
+                "facteur de dephasage",
+                "facteur de déphasage",
+                "power factor cos phi",
+            )
+        ):
             if "PF" not in seen_tags:
                 tag = "PF"
-        elif addr in ("30769", "31793") or name.lower() == "entree courant dc_1":
+        elif addr in ("30769", "31793") or n_clean == "entree courant dc_1":
             if "I_DC_1" not in seen_tags:
                 tag = "I_DC_1"
         elif addr in ("30771",):
-            if "P_DC_1" not in seen_tags:
-                tag = "P_DC_1"
-        elif addr in ("30773",):
             if "U_DC_1" not in seen_tags:
                 tag = "U_DC_1"
-        elif addr == "31803" or name.lower() == "entree courant dc_6":
+        elif addr in ("30773",):
+            if "P_DC_1" not in seen_tags:
+                tag = "P_DC_1"
+        elif addr == "31803" or n_clean == "entree courant dc_6":
             if "I_DC_6" not in seen_tags:
                 tag = "I_DC_6"
 
@@ -2148,7 +2544,7 @@ def clean_and_enrich_raw_file(
                 tag = tag_candidate
 
         # Tag inference and canonical mapping
-        if not tag:
+        if not tag and not is_rating_reg:
             if known_addr_map and addr in known_addr_map:
                 tag = known_addr_map[addr]
             else:
@@ -2199,7 +2595,7 @@ def clean_and_enrich_raw_file(
 def get_all_sma_targets(
     workspace_dir: Path,
 ) -> list[tuple[str, str, str, str, list[dict[str, Any]]]]:
-    """Returns the comprehensive certified catalog of all 27 SMA definition targets."""
+    """Returns the comprehensive certified catalog of all 28 SMA definition targets."""
     mfg = "SMA"
 
     # Base builders
@@ -2219,35 +2615,40 @@ def get_all_sma_targets(
     tag_map = {str(r["address"]): r["tag"] for r in stp_rows if r.get("tag")}
     tag_map.update({str(r["address"]): r["tag"] for r in core1_core2_rows if r.get("tag")})
 
+    from DefFileGenerator.io_utils import find_definition_file
+
     # Rich specification tables (load and clean from production/ or Definitions/ if present)
     prod_dir = workspace_dir / "production"
     defs_dir = workspace_dir / "Definitions"
 
     # 1. STP-X (435 rows, 50 unique tags, certified French variable names)
-    stpx_src = prod_dir / "INV_SMA_STP_X.csv"
+    stpx_src = find_definition_file(prod_dir, "INV_SMA_STP_X.csv")
     if not stpx_src.exists():
-        stpx_src = defs_dir / "INV_SMA_STP_X.csv"
+        stpx_src = find_definition_file(defs_dir, "INV_SMA_STP_X.csv")
     stpx_rows = clean_and_enrich_raw_file(stpx_src) if stpx_src.exists() else stp_rows
 
     # 2. STP Smart Energy (372 rows)
-    se_src = prod_dir / "INV_SMA_STP_5-10-SE40.csv"
+    se_src = find_definition_file(prod_dir, "INV_SMA_STP_5-10-SE40.csv")
     se_rows = clean_and_enrich_raw_file(se_src, tag_map) if se_src.exists() else sbs_rows
 
     # 3. Core 1 full (105 rows)
-    core1_src = prod_dir / "INV_SMA_STPCORE1_50-41.csv"
+    core1_src = find_definition_file(prod_dir, "INV_SMA_STPCORE1_50-41.csv")
     core1_full_rows = (
         clean_and_enrich_raw_file(core1_src, tag_map) if core1_src.exists() else core1_core2_rows
     )
 
     # 4. Core 2 full (1,211 rows)
-    core2_src = workspace_dir / "tagged_definitions" / "INV_SMA_STP_110-60_1.00.11.R.csv"
+    core2_src = find_definition_file(workspace_dir / "tagged_definitions", "INV_SMA_STP_110-60_1.00.11.R.csv")
     if not core2_src.exists():
-        core2_src = prod_dir / "INV_SMA_STP_110-60.csv"
+        core2_src = find_definition_file(prod_dir, "INV_SMA_STP_110-60.csv")
     if not core2_src.exists():
-        core2_src = defs_dir / "INV_SMA_STP_110-60.csv"
+        core2_src = find_definition_file(defs_dir, "INV_SMA_STP_110-60.csv")
     core2_full_rows = (
         clean_and_enrich_raw_file(core2_src, tag_map) if core2_src.exists() else core1_core2_rows
     )
+
+    # 4b. Core 2 125kW (STP 125-70) full (464 rows)
+    core2_125_rows = build_sma_stp_125_70_rows(workspace_dir)
 
     # 5. Sunny Central (182 rows)
     sc_src = prod_dir / "INV_SMA_SUNNY_CENTRAL.csv"
@@ -2384,17 +2785,17 @@ def get_all_sma_targets(
             scs_rows.append(br)
 
     # 6. SC2xxx (78 rows)
-    sc2_src = defs_dir / "INV_SMA_SC2xxx.csv"
+    sc2_src = find_definition_file(defs_dir, "INV_SMA_SC2xxx.csv")
     sc2_rows = clean_and_enrich_raw_file(sc2_src, tag_map) if sc2_src.exists() else sc_rows
 
     # 7. Webbox (350 rows)
-    webbox_src = prod_dir / "INV_SMA_SC_Webbox.csv"
+    webbox_src = find_definition_file(prod_dir, "INV_SMA_SC_Webbox.csv")
     webbox_rows = (
         clean_and_enrich_raw_file(webbox_src, tag_map) if webbox_src.exists() else edmm_rows
     )
 
     # 8. Generic (857 rows)
-    gen_src = defs_dir / "INV_SMA_Generic.csv"
+    gen_src = find_definition_file(defs_dir, "INV_SMA_Generic.csv")
     gen_rows = clean_and_enrich_raw_file(gen_src, tag_map) if gen_src.exists() else sunspec_rows
 
     return [
@@ -2410,6 +2811,7 @@ def get_all_sma_targets(
         ("INV_SMA_Core2.csv", "Inverter", mfg, "Core2", core2_full_rows),
         ("INV_SMA_STPCORE1_50-41.csv", "Inverter", mfg, "STPCORE1_50-41", core1_full_rows),
         ("INV_SMA_STP_110-60.csv", "Inverter", mfg, "STP_110-60", core2_full_rows),
+        ("INV_SMA_STP_125-70.csv", "Inverter", mfg, "STP_125-70", core2_125_rows),
         # Hybrid & Energy Storage
         (
             "INV_SMA_SunnyTripower_SmartEnergy.csv",
@@ -2443,7 +2845,7 @@ def get_all_sma_targets(
 
 def generate_all_sma_definitions(workspace_dir: Path | str) -> dict[str, Path]:
     """
-    Generates and certifies all 27 SMA definitions across:
+    Generates and certifies all 28 SMA definitions across:
     - production/
     - Definitions/SMA/
     - Definitions/
@@ -2462,23 +2864,26 @@ def generate_all_sma_definitions(workspace_dir: Path | str) -> dict[str, Path]:
     for d in (prod_dir, sma_dir, defs_dir, classic_dir, gen_dir, tag_dir):
         d.mkdir(parents=True, exist_ok=True)
 
+    from DefFileGenerator.io_utils import find_definition_file
+    from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini
+
     targets = get_all_sma_targets(ws)
     generated: dict[str, Path] = {}
 
     for fname, cat, mfg, model, rows in targets:
-        # 1. Primary write into production/
-        prod_path = prod_dir / fname
+        # 1. Primary write into production/ (preserving <Manufacturer>/<Range>/ layout if present)
+        prod_path = find_definition_file(prod_dir, fname)
         write_sma_csv(prod_path, cat, mfg, model, rows)
+        convert_sunpm_csv_to_webdynsun_ini(prod_path, prod_path.with_suffix(".ini"))
         generated[fname] = prod_path
 
         # 2. Synchronize byte-identical copies
-        sync_targets = [sma_dir, defs_dir, gen_dir, tag_dir]
-        if fname in ("INV_SMA_SunnyTripower.csv", "INV_SMA_Core1_Core2.csv"):
-            sync_targets.append(classic_dir)
+        sync_targets = [defs_dir, gen_dir, tag_dir]
 
         for target_dir in sync_targets:
-            dest = target_dir / fname
+            dest = find_definition_file(target_dir, fname)
             shutil.copy2(prod_path, dest)
+            convert_sunpm_csv_to_webdynsun_ini(dest, dest.with_suffix(".ini"))
             is_valid, issues = verify_file_pillars(dest)
             if not is_valid:
                 raise ValueError(f"Pillar violation at {dest}:\n" + "\n".join(issues))

@@ -74,6 +74,10 @@ class TestSmaStpxLearning(unittest.TestCase):
             ("Résistance d'isolement", "R_ISO"),
             ("Rendement total_0", "E_TOT"),
             ("Temps de service_0", "TOT"),
+            ("Puissance active assignee WMaxOutRtg", "P_RATED"),
+            ("Maximum possible continuous active power Plimit", "P_RATED"),
+            ("Active power on all line conductors", "P_AC"),
+            ("AC active power across all phases W Pac", "P_AC"),
         ]
 
         for name, expected_tag in test_cases:
@@ -123,10 +127,12 @@ class TestSmaStpxLearning(unittest.TestCase):
 
     def test_sma_stpx_definition_files_compliance(self) -> None:
         """Verifies 100% compliance of both SMA STP-X definition files with the 5 Pillars."""
+        from DefFileGenerator.io_utils import find_definition_file
+
         gen = Generator()
         files = [
-            Path("production/INV_SMA_STP_X.csv"),
-            Path("Definitions/INV_SMA_STP_X.csv"),
+            find_definition_file(Path("production"), "INV_SMA_STP_X.csv"),
+            find_definition_file(Path("Definitions"), "INV_SMA_STP_X.csv"),
         ]
 
         for p in files:

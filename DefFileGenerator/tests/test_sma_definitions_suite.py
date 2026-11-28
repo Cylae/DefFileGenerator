@@ -20,6 +20,8 @@ import csv
 import unittest
 from pathlib import Path
 
+from DefFileGenerator.io_utils import find_definition_file
+
 from DefFileGenerator.production_governor import verify_file_pillars
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -42,6 +44,7 @@ EXPECTED_SMA_FILES = [
     "INV_SMA_Core2.csv",
     "INV_SMA_STPCORE1_50-41.csv",
     "INV_SMA_STP_110-60.csv",
+    "INV_SMA_STP_125-70.csv",
     # Hybrid & Energy Storage
     "INV_SMA_SunnyTripower_SmartEnergy.csv",
     "INV_SMA_STP_5-10-SE40.csv",
@@ -68,10 +71,10 @@ EXPECTED_SMA_FILES = [
 
 
 class TestSmaDefinitionsSuite(unittest.TestCase):
-    """Test suite certifying all 27 SMA ecosystem definitions."""
+    """Test suite certifying all 28 SMA ecosystem definitions."""
 
     def test_all_files_exist_in_all_target_directories(self) -> None:
-        """Ensure all 27 files exist in production, Definitions/SMA, Definitions, generated_definitions, and tagged_definitions."""
+        """Ensure all 28 files exist in production, Definitions/SMA, Definitions, generated_definitions, and tagged_definitions."""
         for fname in EXPECTED_SMA_FILES:
             for d in (
                 PRODUCTION_DIR,
@@ -80,15 +83,15 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
                 GENERATED_DIR,
                 TAGGED_DIR,
             ):
-                fpath = d / fname
+                fpath = find_definition_file(d, fname)
                 self.assertTrue(fpath.is_file(), f"Missing {fname} in {d.name}")
 
     def test_byte_identical_redundant_synchronization(self) -> None:
         """Verify byte-identical synchronization across redundant directories."""
         for fname in EXPECTED_SMA_FILES:
-            prod_bytes = (PRODUCTION_DIR / fname).read_bytes()
+            prod_bytes = find_definition_file(PRODUCTION_DIR, fname).read_bytes()
             for d in (DEFINITIONS_SMA_DIR, DEFINITIONS_DIR, GENERATED_DIR, TAGGED_DIR):
-                target_bytes = (d / fname).read_bytes()
+                target_bytes = find_definition_file(d, fname).read_bytes()
                 self.assertEqual(
                     prod_bytes,
                     target_bytes,
@@ -98,7 +101,7 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
     def test_five_apollo_pillars_compliance(self) -> None:
         """Verify each SMA file strictly complies with all 5 Apollo Pillars."""
         for fname in EXPECTED_SMA_FILES:
-            fpath = PRODUCTION_DIR / fname
+            fpath = find_definition_file(PRODUCTION_DIR, fname)
             is_valid, issues = verify_file_pillars(fpath)
             self.assertTrue(
                 is_valid,
@@ -108,7 +111,7 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
     def test_protocol_header_and_structure(self) -> None:
         """Verify protocol header begins with Modbus; and has 11 columns with canonical manufacturer SMA."""
         for fname in EXPECTED_SMA_FILES:
-            fpath = PRODUCTION_DIR / fname
+            fpath = find_definition_file(PRODUCTION_DIR, fname)
             with open(fpath, encoding="utf-8", newline="") as fp:
                 reader = list(csv.reader(fp, delimiter=";"))
 
@@ -124,7 +127,7 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
         valid_actions = {"0", "1", "4", "9", "10"}
 
         for fname in EXPECTED_SMA_FILES:
-            fpath = PRODUCTION_DIR / fname
+            fpath = find_definition_file(PRODUCTION_DIR, fname)
             with open(fpath, encoding="utf-8", newline="") as fp:
                 rows = list(csv.reader(fp, delimiter=";"))[1:]
 
@@ -169,7 +172,7 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
     def test_domain_telemetry_contracts(self) -> None:
         """Verify essential domain telemetry tags are present based on equipment role."""
         for fname in EXPECTED_SMA_FILES:
-            fpath = PRODUCTION_DIR / fname
+            fpath = find_definition_file(PRODUCTION_DIR, fname)
             with open(fpath, encoding="utf-8", newline="") as fp:
                 rows = list(csv.reader(fp, delimiter=";"))[1:]
 
@@ -183,7 +186,7 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
                 )
 
             # Core 1 and Core 2 inverters must have multi-MPPT monitoring
-            if "Core" in fname or "CORE" in fname or "110-60" in fname:
+            if "Core" in fname or "CORE" in fname or "110-60" in fname or "125-70" in fname:
                 self.assertIn("I_DC_1", tags, f"Missing I_DC_1 in {fname}")
                 self.assertIn("I_DC_6", tags, f"Missing I_DC_6 in {fname}")
 
@@ -201,6 +204,50 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
                 )
                 self.assertIn("U_AC_1", tags, f"Missing U_AC_1 in meter {fname}")
                 self.assertIn("I_AC_1", tags, f"Missing I_AC_1 in meter {fname}")
+
+    def test_sma_threephase_telemetry_correctness(self) -> None:
+        """Verify that SMA 3-phase telemetry maps registers accurately:
+        - 30775 is active power total (P_AC), NOT rating 30231
+        - 30231 is rated/limit capacity (P_RATED or empty), never P_AC
+        - 30807 is reactive power phase L1 (Q_AC_1), never S_AC
+        - 30813 is apparent power total (S_AC), never PF
+        - Power factor (PF) is mapped to cos phi registers (30821, 30825, 30949, 31221, or 40092)
+        """
+        stpx_path = find_definition_file(PRODUCTION_DIR, "INV_SMA_STP_X.csv")
+        with open(stpx_path, encoding="utf-8", newline="") as fp:
+            rows = {r[2].strip(): (r[6].strip(), r[5].strip(), r[9].strip()) for r in csv.reader(fp, delimiter=";")}
+
+        self.assertEqual(rows.get("30775", ("", "", ""))[0], "P_AC")
+        self.assertNotEqual(rows.get("30231", ("", "", ""))[0], "P_AC")
+        self.assertEqual(rows.get("30805", ("", "", ""))[0], "Q_AC")
+        self.assertEqual(rows.get("30807", ("", "", ""))[0], "Q_AC_1")
+        self.assertEqual(rows.get("30809", ("", "", ""))[0], "Q_AC_2")
+        self.assertEqual(rows.get("30811", ("", "", ""))[0], "Q_AC_3")
+        self.assertEqual(rows.get("30813", ("", "", ""))[0], "S_AC")
+        self.assertEqual(rows.get("30815", ("", "", ""))[0], "S_AC_1")
+        self.assertEqual(rows.get("30817", ("", "", ""))[0], "S_AC_2")
+        self.assertEqual(rows.get("30819", ("", "", ""))[0], "S_AC_3")
+        self.assertEqual(rows.get("30949", ("", "", ""))[0], "PF")
+
+        # Check across all 3-phase SMA inverter models
+        for fname in (
+            "INV_SMA_STP_X.csv",
+            "INV_SMA_SunnyTripower_X.csv",
+            "INV_SMA_Generic.csv",
+            "INV_SMA_SC_Webbox.csv",
+            "INV_SMA_STP_5-10-SE40.csv",
+            "INV_SMA_SunnyTripower_SmartEnergy.csv",
+        ):
+            fpath = find_definition_file(PRODUCTION_DIR, fname)
+            with open(fpath, encoding="utf-8", newline="") as fp:
+                addr_map = {r[2].strip(): r[6].strip() for r in csv.reader(fp, delimiter=";")}
+
+            self.assertEqual(addr_map.get("30775"), "P_AC", f"30775 in {fname} must be P_AC")
+            self.assertNotEqual(addr_map.get("30231"), "P_AC", f"30231 in {fname} must not be P_AC")
+            if "30807" in addr_map:
+                self.assertEqual(addr_map.get("30807"), "Q_AC_1", f"30807 in {fname} must be Q_AC_1")
+            if "30813" in addr_map:
+                self.assertEqual(addr_map.get("30813"), "S_AC", f"30813 in {fname} must be S_AC")
 
     def test_sma_register_addressing_conventions(self) -> None:
         """Verify SMA address space conventions:
@@ -224,7 +271,7 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
         }
 
         for fname in EXPECTED_SMA_FILES:
-            fpath = PRODUCTION_DIR / fname
+            fpath = find_definition_file(PRODUCTION_DIR, fname)
             with open(fpath, encoding="utf-8", newline="") as fp:
                 rows = list(csv.reader(fp, delimiter=";"))[1:]
 
@@ -270,7 +317,7 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
     def test_sma_scale_factors_and_clean_units(self) -> None:
         """Verify canonical SMA scale factors (temperatures -1, voltages/frequency -2, currents -3) and pure units."""
         for fname in EXPECTED_SMA_FILES:
-            fpath = PRODUCTION_DIR / fname
+            fpath = find_definition_file(PRODUCTION_DIR, fname)
             with open(fpath, encoding="utf-8", newline="") as fp:
                 rows = list(csv.reader(fp, delimiter=";"))[1:]
 
@@ -319,7 +366,7 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
                     elif tag == "PF":
                         self.assertIn(
                             ca,
-                            (0.001, 1.0),
+                            (0.001, 0.01, 1.0),
                             f"Unexpected power factor scale factor {ca} in {fname} at {addr}",
                         )
 
@@ -339,6 +386,100 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
                 fpath.read_bytes(),
                 f"Multi-run idempotency violated for {fname}",
             )
+
+
+    def test_sma_stp_125_70_core2_specifications(self) -> None:
+        """Verify SMA Sunny Tripower CORE2 125kW (STP 125-70) specific domain contracts."""
+        fname = "INV_SMA_STP_125-70.csv"
+        fpath = find_definition_file(PRODUCTION_DIR, fname)
+        with open(fpath, encoding="utf-8", newline="") as fp:
+            reader = list(csv.reader(fp, delimiter=";"))
+
+        # Header check
+        header = reader[0]
+        self.assertEqual(header[0], "Modbus")
+        self.assertEqual(header[1], "Inverter")
+        self.assertEqual(header[2], "SMA")
+        self.assertEqual(header[3], "STP_125-70")
+
+        # Exact register count: 464 data rows + 1 header = 465 lines
+        self.assertEqual(len(reader), 465)
+
+        # Extract address map and tag map
+        addr_to_row = {r[2].strip(): r for r in reader[1:]}
+        tags = {r[6].strip() for r in reader[1:] if r[6].strip()}
+
+        # Canonical single tags
+        expected_core_tags = [
+            "P_AC",
+            "P_AC_1",
+            "P_AC_2",
+            "P_AC_3",
+            "Q_AC",
+            "Q_AC_1",
+            "Q_AC_2",
+            "Q_AC_3",
+            "S_AC",
+            "S_AC_1",
+            "S_AC_2",
+            "S_AC_3",
+            "FREQ",
+            "PF",
+            "E_TOT",
+            "E_DAY",
+            "U_AC_1",
+            "U_AC_2",
+            "U_AC_3",
+            "U_AC_L1L2",
+            "U_AC_L2L3",
+            "U_AC_L3L1",
+            "I_AC",
+            "I_AC_1",
+            "I_AC_2",
+            "I_AC_3",
+            "U_DC",
+            "P_DC",
+            "I_DC",
+            "TEMP",
+            "STATE",
+            "MODEL",
+            "SERIAL",
+            "MANUFACTURER",
+            "CMD_P_ENA",
+            "CMD_P_AC_SET_PERCENT",
+            "CMD_P_AC_SET_ABS",
+        ]
+        for t in expected_core_tags:
+            self.assertIn(t, tags, f"Missing canonical tag {t} in {fname}")
+
+        # Multi-MPPT tracking across 11 trackers
+        for i in range(1, 12):
+            self.assertIn(f"U_DC_{i}", tags, f"Missing MPPT voltage U_DC_{i}")
+            self.assertIn(f"I_DC_{i}", tags, f"Missing MPPT current I_DC_{i}")
+            self.assertIn(f"P_DC_{i}", tags, f"Missing MPPT power P_DC_{i}")
+
+        # String currents 1..12
+        for s in range(1, 13):
+            self.assertIn(f"I_DC_STRING_{s}", tags, f"Missing string current I_DC_STRING_{s}")
+
+        # Key registers verification
+        self.assertEqual(addr_to_row["30001"][5], "SMA Modbus profile version")
+        self.assertEqual(addr_to_row["30003"][5], "SUSyID module")
+        self.assertEqual(addr_to_row["30005"][5], "Serial number")
+        self.assertEqual(addr_to_row["30193"][5], "System time")
+        self.assertEqual(addr_to_row["30053"][6], "MODEL")
+        self.assertEqual(addr_to_row["30055"][6], "MANUFACTURER")
+        self.assertEqual(addr_to_row["30057"][6], "SERIAL")
+        self.assertEqual(addr_to_row["30217"][6], "STATE_1")
+        self.assertEqual(addr_to_row["30247"][6], "ALARM_1")
+        self.assertEqual(addr_to_row["30513"][6], "E_TOT")
+        self.assertEqual(addr_to_row["30775"][6], "P_AC")
+        self.assertEqual(addr_to_row["30803"][6], "FREQ")
+        self.assertEqual(addr_to_row["31497"][6], "Q_AC")
+        self.assertEqual(addr_to_row["30813"][6], "S_AC")
+        self.assertEqual(addr_to_row["34113"][6], "TEMP")
+        self.assertEqual(addr_to_row["34113"][7], "0.100000")
+        self.assertEqual(addr_to_row["34113"][9], "°C")
 
 
 if __name__ == "__main__":

@@ -10,8 +10,8 @@ Enforces the 5 Apollo-standard pillars on all definition files entering `product
 """
 
 import csv
+import json
 import re
-import shutil
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -21,6 +21,10 @@ WORKSPACE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WORKSPACE_DIR))
 
 from DefFileGenerator.def_gen import Generator  # noqa: E402
+from DefFileGenerator.knowledge_miner import (  # noqa: E402
+    is_canonical_sunpm_tag,
+    normalize_tag_to_sunpm,
+)
 
 PROD_DIR = WORKSPACE_DIR / "production"
 DEFINITIONS_DIR = WORKSPACE_DIR / "Definitions"
@@ -32,6 +36,17 @@ X7_DIR = WORKSPACE_DIR / "X7_Definitions"
 CLASSIC_DIR = WORKSPACE_DIR / "Definitions" / "Classic"
 GOODWE_DIR = WORKSPACE_DIR / "Definitions" / "GoodWe"
 SMA_DIR = WORKSPACE_DIR / "Definitions" / "SMA"
+CARLOGAVAZZI_DIR = WORKSPACE_DIR / "Definitions" / "CarloGavazzi"
+ABB_DIR = WORKSPACE_DIR / "Definitions" / "ABB"
+KACO_DIR = WORKSPACE_DIR / "Definitions" / "Kaco"
+SUNGROW_DIR = WORKSPACE_DIR / "Definitions" / "Sungrow"
+HUAWEI_DIR = WORKSPACE_DIR / "Definitions" / "Huawei"
+FRONIUS_DIR = WORKSPACE_DIR / "Definitions" / "Fronius"
+SOLAREDGE_DIR = WORKSPACE_DIR / "Definitions" / "SolarEdge"
+SCHNEIDER_DIR = WORKSPACE_DIR / "Definitions" / "Schneider"
+SOCOMEC_DIR = WORKSPACE_DIR / "Definitions" / "Socomec"
+GROWATT_DIR = WORKSPACE_DIR / "Definitions" / "Growatt"
+SOLIS_DIR = WORKSPACE_DIR / "Definitions" / "Solis"
 
 PREFIX_TO_CATEGORY = {
     "INV": "Inverter",
@@ -275,6 +290,7 @@ COMPOUND_PREFIXES = [
     ("a-eberle", "AEberle"),
     ("mci_elec", "MCI"),
     ("pq_plus", "AEberle"),
+    ("k_star", "Kstar"),
 ]
 
 SKIP_INTERMEDIATES = {"india", "modbus", "sunspec", "modbusrtu", "inv", "meter", "sensor", "cpt"}
@@ -526,7 +542,6 @@ def build_manifest() -> dict[str, Path]:
 
     # 6. Additional Key Certified Models
     extra_map = {
-        "BAT_Huawei_Luna2000.csv": TAGGED_DIR / "BAT_Huawei_Luna_2000.csv",
         "BAT_Hoymiles_HoyUltra2.csv": TAGGED_DIR / "BAT_Hoymiles_HOYMILES_BATTERY_HOYULTRA2.csv",
         "INV_Huawei_GENERIC.csv": DEFINITIONS_DIR / "INV_Huawei_GENERIC.csv",
         "INV_Atess_Generic.csv": TAGGED_DIR / "INV_Atess_Power_ATESS_GENERIC.csv",
@@ -576,6 +591,61 @@ def build_manifest() -> dict[str, Path]:
         for sma_file in sorted(SMA_DIR.glob("*.csv")):
             manifest[sma_file.name] = sma_file
 
+    # 10. Complete Carlo Gavazzi Certified Ecosystem
+    if CARLOGAVAZZI_DIR.exists():
+        for cg_file in sorted(CARLOGAVAZZI_DIR.glob("*.csv")):
+            manifest[cg_file.name] = cg_file
+
+    # 11. Complete ABB / Fimer Certified Ecosystem
+    if ABB_DIR.exists():
+        for abb_file in sorted(ABB_DIR.glob("*.csv")):
+            manifest[abb_file.name] = abb_file
+
+    # 12. Complete KACO new energy Certified Ecosystem
+    if KACO_DIR.exists():
+        for kaco_file in sorted(KACO_DIR.glob("*.csv")):
+            manifest[kaco_file.name] = kaco_file
+
+    # 13. Complete Sungrow Certified Ecosystem
+    if SUNGROW_DIR.exists():
+        for sg_file in sorted(SUNGROW_DIR.glob("*.csv")):
+            manifest[sg_file.name] = sg_file
+
+    # 14. Complete Huawei Certified Ecosystem
+    if HUAWEI_DIR.exists():
+        for hw_file in sorted(HUAWEI_DIR.glob("*.csv")):
+            manifest[hw_file.name] = hw_file
+
+    # 15. Complete Fronius Certified Ecosystem
+    if FRONIUS_DIR.exists():
+        for f_file in sorted(FRONIUS_DIR.glob("*.csv")):
+            manifest[f_file.name] = f_file
+
+    # 16. Complete SolarEdge Certified Ecosystem
+    if SOLAREDGE_DIR.exists():
+        for se_file in sorted(SOLAREDGE_DIR.glob("*.csv")):
+            manifest[se_file.name] = se_file
+
+    # 17. Complete Schneider Certified Ecosystem
+    if SCHNEIDER_DIR.exists():
+        for sch_file in sorted(SCHNEIDER_DIR.glob("*.csv")):
+            manifest[sch_file.name] = sch_file
+
+    # 18. Complete Socomec Certified Ecosystem
+    if SOCOMEC_DIR.exists():
+        for soc_file in sorted(SOCOMEC_DIR.glob("*.csv")):
+            manifest[soc_file.name] = soc_file
+
+    # 19. Complete Growatt Certified Ecosystem
+    if GROWATT_DIR.exists():
+        for gw_file in sorted(GROWATT_DIR.glob("*.csv")):
+            manifest[gw_file.name] = gw_file
+
+    # 20. Complete Solis Certified Ecosystem
+    if SOLIS_DIR.exists():
+        for sol_file in sorted(SOLIS_DIR.glob("*.csv")):
+            manifest[sol_file.name] = sol_file
+
     # 6. Comprehensive Ingestion from tagged_definitions/
     candidates_by_tgt: dict[str, list[Path]] = defaultdict(list)
     for f in sorted(TAGGED_DIR.glob("*.csv")):
@@ -614,6 +684,23 @@ def build_manifest() -> dict[str, Path]:
     manifest = {k: v for k, v in manifest.items() if k.lower() not in PRUNED_REDUNDANT_FILES}
 
     return manifest
+
+
+def clean_cell_str(val: str) -> str:
+    """Strips embedded newlines, carriage returns, and semicolons to guarantee single-line 11-column integrity."""
+    s = str(val).replace("\r", " ").replace("\n", " ").replace(";", " - ")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def write_clean_csv(path: Path, header: list[str], rows: list[list[str]]) -> None:
+    """Writes strict Apollo 5-pillars CSV: UTF-8 without BOM, CRLF, clean cells, no embedded delimiters."""
+    clean_lines = []
+    clean_lines.append(";".join(clean_cell_str(c) for c in header))
+    for r in rows:
+        clean_lines.append(";".join(clean_cell_str(c) for c in r))
+    content_bytes = ("\r\n".join(clean_lines) + "\r\n").encode("utf-8")
+    if not path.exists() or path.read_bytes() != content_bytes:
+        path.write_bytes(content_bytes)
 
 
 def sanitize_and_normalize_definition(
@@ -672,15 +759,19 @@ def sanitize_and_normalize_definition(
         while len(row) < 11:
             row.append("")
 
-        fc = row[1].strip() or "3"
-        addr = row[2].strip()
-        dtype = row[3].strip() or "U16"
-        name = row[5].strip()
-        tag = row[6].strip()
-        coef_a = row[7].strip() or "1.000000"
-        coef_b = row[8].strip() or "0.000000"
-        unit = row[9].strip()
-        action = row[10].strip() or "4"
+        fc = clean_cell_str(row[1]) or "3"
+        addr = clean_cell_str(row[2])
+        dtype = clean_cell_str(row[3]) or "U16"
+        name = clean_cell_str(row[5])
+        tag = clean_cell_str(row[6])
+        if tag:
+            norm_tag = normalize_tag_to_sunpm(tag)
+            if norm_tag:
+                tag = norm_tag
+        coef_a = clean_cell_str(row[7]) or "1.000000"
+        coef_b = clean_cell_str(row[8]) or "0.000000"
+        unit = clean_cell_str(row[9])
+        action = clean_cell_str(row[10]) or "4"
 
         # Validate/Normalize function code
         if fc not in ("1", "2", "3", "4"):
@@ -709,19 +800,8 @@ def sanitize_and_normalize_definition(
             if action in ("4", ""):
                 action = "9"
 
-        # Deduplicate single-instance tags
-        if tag in (
-            "P_AC",
-            "Q_AC",
-            "S_AC",
-            "P_DC",
-            "FREQ",
-            "PF",
-            "E_TOT",
-            "E_DAY",
-            "MODEL",
-            "SERIAL",
-        ):
+        # Enforce strict tag uniqueness per definition file (Webdyn SunPM invariant)
+        if tag:
             if tag in seen_unique_tags:
                 tag = ""
             else:
@@ -746,10 +826,19 @@ def sanitize_and_normalize_definition(
 
 
 def generate_production_catalog(manifest_stats: list[dict]):
-    """Generates a professional README.md catalog in the production folder."""
+    """Generates a professional README.md catalog in the production folder.
+
+    Uses the actual count of CSV files present in ``production/`` as the
+    authoritative file total so that the header matches the CATALOG.json count
+    even when the manifest contains canonical alias duplicates that resolve to
+    the same physical output file.
+    """
     catalog_path = PROD_DIR / "README.md"
 
-    total_files = len(manifest_stats)
+    # Count physical files rather than manifest entries: the manifest may map
+    # multiple alias names to the same canonical CSV (e.g. GoodWe case variants),
+    # so len(manifest_stats) can exceed the actual number of files on disk.
+    total_files = len(list(PROD_DIR.glob("*.csv")))
     total_regs = sum(item["registers"] for item in manifest_stats)
     total_tags = sum(item["tags"] for item in manifest_stats)
     total_mfgs = len(set(item["mfg"] for item in manifest_stats))
@@ -852,6 +941,53 @@ def generate_production_catalog(manifest_stats: list[dict]):
     with open(catalog_path, "w", encoding="utf-8", newline="") as fp:
         fp.write("\n".join(content))
 
+    # Also synchronize production/CATALOG.json
+    json_catalog_path = PROD_DIR / "CATALOG.json"
+    prefix_counts: dict[str, int] = defaultdict(int)
+    mfg_counts: dict[str, int] = defaultdict(int)
+    items_list = []
+
+    for csv_file in sorted(PROD_DIR.glob("*.csv")):
+        size_bytes = csv_file.stat().st_size
+        parts = csv_file.stem.split("_", 2)
+        pfx = parts[0] if parts else ""
+        raw_mfg = parts[1] if len(parts) > 1 else ""
+        mfg = MFG_REGISTRY.get(raw_mfg.lower(), raw_mfg)
+        if raw_mfg.lower() == "k" or csv_file.stem.lower().startswith(("inv_k_star", "oth_k_star")):
+            mfg = "Kstar"
+        model = parts[2] if len(parts) > 2 else ""
+
+        reg_count = 0
+        try:
+            with open(csv_file, encoding="utf-8", errors="ignore") as f:
+                reg_count = max(0, sum(1 for line in f if line.strip()) - 1)
+        except Exception:
+            pass
+
+        prefix_counts[pfx] += 1
+        mfg_counts[mfg] += 1
+        item_entry = {
+            "filename": csv_file.name,
+            "prefix": pfx,
+            "manufacturer": mfg,
+            "model": model,
+            "registers": reg_count,
+            "size_bytes": size_bytes,
+        }
+        items_list.append(item_entry)
+
+    catalog_data = {
+        "total_files": len(items_list),
+        "prefixes": dict(sorted(prefix_counts.items())),
+        "manufacturers_count": len(mfg_counts),
+        "manufacturers": dict(sorted(mfg_counts.items(), key=lambda x: -x[1])),
+        "items": items_list,
+        "definitions": items_list,
+    }
+
+    with open(json_catalog_path, "w", encoding="utf-8") as jf:
+        json.dump(catalog_data, jf, indent=2, ensure_ascii=False)
+
 
 def main():
     print("=" * 80)
@@ -891,6 +1027,8 @@ def main():
         is_already_certified = any(
             src_path.resolve().is_relative_to(d.resolve())
             for d in (
+                ABB_DIR,
+                CARLOGAVAZZI_DIR,
                 GOODWE_DIR,
                 SMA_DIR,
                 CLASSIC_DIR,
@@ -898,51 +1036,42 @@ def main():
                 FOXESS_DIR,
                 MARS_DIR,
                 DYNESS_DIR,
+                KACO_DIR,
+                SUNGROW_DIR,
+                HUAWEI_DIR,
+                FRONIUS_DIR,
+                SOLAREDGE_DIR,
+                SCHNEIDER_DIR,
+                SOCOMEC_DIR,
+                GROWATT_DIR,
+                SOLIS_DIR,
             )
             if d.exists()
         )
 
         if is_already_certified:
-            if not out_path.exists() or out_path.read_bytes() != src_path.read_bytes():
-                shutil.copy2(src_path, out_path)
-            # Enforce 5 Pillars: strict UTF-8 no BOM and CRLF
-            raw_b = out_path.read_bytes()
+            raw_src = src_path.read_bytes()
             if (
-                raw_b.startswith(b"\xef\xbb\xbf")
-                or not raw_b.endswith(b"\r\n")
-                or b"\r\n" not in raw_b
-                or b"\r\r\n" in raw_b
+                raw_src.startswith(b"\xef\xbb\xbf")
+                or not raw_src.endswith(b"\r\n")
+                or b"\r\n" not in raw_src
+                or b"\r\r\n" in raw_src
             ):
-                text_norm = raw_b.decode("utf-8-sig", errors="replace")
-                out_path.write_bytes(("\r\n".join(text_norm.splitlines()) + "\r\n").encode("utf-8"))
+                text_norm = raw_src.decode("utf-8-sig", errors="replace")
+                content_bytes = ("\r\n".join(text_norm.splitlines()) + "\r\n").encode("utf-8")
+            else:
+                content_bytes = raw_src
+
+            if not out_path.exists() or out_path.read_bytes() != content_bytes:
+                out_path.write_bytes(content_bytes)
+
             with open(out_path, encoding="utf-8-sig", errors="ignore") as fp:
                 rdr = csv.reader(fp, delimiter=";")
                 header = next(rdr, [])
                 rows = list(rdr)
         else:
             header, rows = sanitize_and_normalize_definition(tgt_filename, src_path)
-
-            buf = []
-            header_line = ";".join(header)
-            buf.append(header_line)
-            for r in rows:
-                buf.append(";".join(r))
-            new_content = "\n".join(buf) + "\n"
-
-            need_write = True
-            if out_path.exists():
-                try:
-                    with open(out_path, encoding="utf-8") as existing_fp:
-                        if existing_fp.read().replace("\r\n", "\n") == new_content:
-                            need_write = False
-                except Exception:
-                    pass
-
-            if need_write:
-                with open(out_path, "w", encoding="utf-8", newline="") as fp:
-                    writer = csv.writer(fp, delimiter=";")
-                    writer.writerow(header)
-                    writer.writerows(rows)
+            write_clean_csv(out_path, header, rows)
 
         # Validate with def_gen
         val_rep = generator.validate_csv_detailed(str(out_path), strict=True, strict_overlap=False)
