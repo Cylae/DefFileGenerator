@@ -1,8 +1,10 @@
 import io
 import unittest
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
+from DefFileGenerator.main import main as cli_main
 from web.app import app
 
 
@@ -156,6 +158,22 @@ class TestWebBackend(unittest.TestCase):
         self.assertTrue(data["success"])
         self.assertEqual(data["register_count"], 1)
         self.assertEqual(data["filename"], "testinverter_modelx_definition.csv")
+
+    def test_web_cli_subcommand_dispatch(self):
+        """Verifies that `deffilegen web` invokes run_server properly."""
+        with patch("web.app.run_server") as mock_run:
+            with self.assertRaises(SystemExit) as cm:
+                cli_main(["web", "--host", "127.0.0.2", "--port", "8888"])
+            self.assertEqual(cm.exception.code, 0)
+            mock_run.assert_called_once_with(host="127.0.0.2", port=8888, open_browser=False)
+
+    def test_web_cli_flag_dispatch(self):
+        """Verifies that `deffilegen --web` invokes run_server properly."""
+        with patch("web.app.run_server") as mock_run:
+            with self.assertRaises(SystemExit) as cm:
+                cli_main(["--web"])
+            self.assertEqual(cm.exception.code, 0)
+            mock_run.assert_called_once_with(host="127.0.0.1", port=8000, open_browser=False)
 
 
 if __name__ == "__main__":

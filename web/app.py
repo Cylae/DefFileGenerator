@@ -1252,7 +1252,51 @@ def read_root():
     return {"message": "WebdynSunPM API server running. Frontend assets not found."}
 
 
-if __name__ == "__main__":
+def run_server(host: str = "127.0.0.1", port: int = 8000, open_browser: bool = False) -> None:
+    """
+    Launch the WebdynSunPM Studio web application with uvicorn.
+
+    Args:
+        host: Host address to bind the server to (default: 127.0.0.1).
+        port: Port number to listen on (default: 8000).
+        open_browser: Whether to automatically launch the default browser.
+    """
+    import threading
+    import webbrowser
+
     import uvicorn
 
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    url = f"http://{host}:{port}"
+    print("\n" + "=" * 80)
+    print(f"  WebdynSunPM Studio & Apollo Definition Generator v{__version__}")
+    print(f"  * Local Web Interface : {url}")
+    print(f"  * Interactive API Docs: {url}/docs")
+    print(f"  * OpenAPI Schema JSON : {url}/openapi.json")
+    print("=" * 80 + "\n")
+
+    if open_browser:
+        threading.Timer(0.8, lambda: webbrowser.open(url)).start()
+
+    uvicorn.run("web.app:app", host=host, port=port, reload=False)
+
+
+def run_server_cli() -> None:
+    """CLI entry point for running the web application server."""
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Launch WebdynSunPM Studio Web Application")
+    parser.add_argument(
+        "--host", default="127.0.0.1", help="Host address to bind to (default: 127.0.0.1)"
+    )
+    parser.add_argument(
+        "-p", "--port", type=int, default=8000, help="Port to listen on (default: 8000)"
+    )
+    parser.add_argument(
+        "--open", action="store_true", help="Automatically open browser on server startup"
+    )
+    args = parser.parse_args()
+    run_server(host=args.host, port=args.port, open_browser=args.open)
+
+
+if __name__ == "__main__":
+    run_server_cli()

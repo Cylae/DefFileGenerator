@@ -45,6 +45,7 @@ build = [
 [project.scripts]
 deffilegen = "DefFileGenerator.main:main"
 deffilegen-gui = "DefFileGenerator.gui:main"
+deffilegen-web = "web.app:run_server_cli"
 
 [tool.setuptools]
 include-package-data = false

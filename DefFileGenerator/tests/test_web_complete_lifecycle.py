@@ -95,7 +95,9 @@ class TestWebCompleteLifecycle(unittest.TestCase):
 
     def test_validate_endpoint(self) -> None:
         """POST /api/validate must evaluate CSV definition syntax and rules."""
-        valid_def = "Modbus;Inverter;Brand;Model;;;;;;;\n1;3;40001;U16;;Active Power;p_ac;1.0;0.0;W;4\n"
+        valid_def = (
+            "Modbus;Inverter;Brand;Model;;;;;;;\n1;3;40001;U16;;Active Power;p_ac;1.0;0.0;W;4\n"
+        )
         files = {"file": ("valid_def.csv", valid_def.encode("utf-8"), "text/csv")}
         res = self.client.post("/api/validate", files=files)
         self.assertEqual(res.status_code, 200)
@@ -105,7 +107,9 @@ class TestWebCompleteLifecycle(unittest.TestCase):
 
     def test_tag_endpoint(self) -> None:
         """POST /api/tag must attribute SunPM canonical tags."""
-        sample_def = "Modbus;Inverter;Brand;Model;;;;;;;\n1;3;40001;U16;;Active Power;;1.0;0.0;W;4\n"
+        sample_def = (
+            "Modbus;Inverter;Brand;Model;;;;;;;\n1;3;40001;U16;;Active Power;;1.0;0.0;W;4\n"
+        )
         files = {"file": ("sample_def.csv", sample_def.encode("utf-8"), "text/csv")}
         data = {"category": "Inverter", "normalize_legacy": "true", "overwrite": "true"}
         res = self.client.post("/api/tag", files=files, data=data)
@@ -117,7 +121,9 @@ class TestWebCompleteLifecycle(unittest.TestCase):
 
     def test_audit_endpoint(self) -> None:
         """POST /api/audit must report errors and warnings for definition files."""
-        sample_def = "Modbus;Inverter;Brand;Model;;;;;;;\n1;3;40001;U16;;Active Power;p_ac;1.0;0.0;W;4\n"
+        sample_def = (
+            "Modbus;Inverter;Brand;Model;;;;;;;\n1;3;40001;U16;;Active Power;p_ac;1.0;0.0;W;4\n"
+        )
         files = {"file": ("sample_def.csv", sample_def.encode("utf-8"), "text/csv")}
         res = self.client.post("/api/audit", files=files)
         self.assertEqual(res.status_code, 200)

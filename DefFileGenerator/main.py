@@ -1284,6 +1284,9 @@ def _run_cli(argv: list[str] | None = None) -> None:
     )
     parser.add_argument("--version", action="version", version=f"deffilegen {__version__}")
     parser.add_argument("--gui", action="store_true", help="Launch Windows 11 Desktop Application")
+    parser.add_argument(
+        "--web", action="store_true", help="Launch WebdynSunPM Studio Web Application (FastAPI)"
+    )
     parser.add_argument("-v", "--verbose", action="store_true", help="Verbose logging")
     parser.add_argument("-q", "--quiet", action="store_true", help="Quiet logging")
 
@@ -1304,6 +1307,23 @@ def _run_cli(argv: list[str] | None = None) -> None:
     # GUI
     parser_gui = subparsers.add_parser("gui", help="Launch Windows 11 Desktop Application")
     add_common_flags(parser_gui)
+
+    # Web Subparser
+    parser_web = subparsers.add_parser(
+        "web", help="Launch WebdynSunPM Studio Web Application (FastAPI)"
+    )
+    add_common_flags(parser_web)
+    parser_web.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help="Host address to bind the server to (default: 127.0.0.1)",
+    )
+    parser_web.add_argument(
+        "-p", "--port", type=int, default=8000, help="Port to listen on (default: 8000)"
+    )
+    parser_web.add_argument(
+        "--open", action="store_true", help="Automatically open browser on server startup"
+    )
 
     # Discover Subparser
     parser_discover = subparsers.add_parser(
@@ -1660,6 +1680,15 @@ def _run_cli(argv: list[str] | None = None) -> None:
         from DefFileGenerator.gui import main as gui_main
 
         gui_main()
+        sys.exit(0)
+
+    if getattr(args, "web", False) or args.command == "web":
+        from web.app import run_server
+
+        host = getattr(args, "host", "127.0.0.1")
+        port = getattr(args, "port", 8000)
+        open_browser = getattr(args, "open", False)
+        run_server(host=host, port=port, open_browser=open_browser)
         sys.exit(0)
 
     if not args.command:
