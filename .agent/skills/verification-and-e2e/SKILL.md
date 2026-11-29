@@ -1,0 +1,71 @@
+---
+name: verification-and-e2e
+description: Run targeted and full regression tests, Ruff lint/format, Mypy type checks, Bandit security scans, Node.js frontend contract tests, and Apollo 5-Pillar production validation cleanly inside worktrees and sandboxes.
+---
+
+# Verification & End-to-End Quality Gates
+
+Every change in `DefFileGenerator` must be verified against the active worktree using `.venv` and `PYTHONPATH` pinned to the worktree root.
+
+---
+
+## 1. One-Command Verification Runner (`verify_all.py`)
+
+Use the bundled verification runner from the worktree (or repo) root:
+
+```powershell
+# Fast inner-loop gate (~15-30s): CLI, JS contracts, Ruff, Mypy, Bandit, fast regression tests
+.\.venv\Scripts\python.exe .agent/skills/verification-and-e2e/scripts/verify_all.py --quick
+
+# Full release gate: adds scripts/validate_production.py, wheel check, and full pytest + coverage
+.\.venv\Scripts\python.exe .agent/skills/verification-and-e2e/scripts/verify_all.py --full
+```
+
+Inside a worktree, point to the root `.venv` Python:
+```powershell
+$env:PYTHONPATH = (Get-Location).Path
+..\..\.venv\Scripts\python.exe .agent/skills/verification-and-e2e/scripts/verify_all.py --quick
+```
+
+`verify_all.py` automatically:
+- Sets `PYTHONPATH` to the target repository/worktree root.
+- Uses an isolated temporary directory for `mypy --cache-dir`, `COVERAGE_FILE`, and `pip wheel`, plus `-p no:cacheprovider` and `ruff --no-cache` so all gates pass even in read-only Windows sandboxes.
+- Prints a summary table and exits non-zero if any gate fails.
+
+---
+
+## 2. Individual Gate Commands (Copy-Paste Reference)
+
+Assume current directory is the repo or worktree root and `PYTHONPATH` is set to it:
+
+| Gate | Command |
+|---|---|
+| **CLI Entrypoint** | `python -m DefFileGenerator.main --version` |
+| **Ruff Lint** | `ruff check --no-cache .` |
+| **Ruff Format** | `ruff format --check --no-cache .` |
+| **Mypy Strict Check** | `mypy --no-incremental --cache-dir "$env:TEMP\mypy_cache" DefFileGenerator web` |
+| **Bandit Security** | `bandit -r DefFileGenerator web -ll` |
+| **Frontend JS Contracts** | `node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js` |
+| **5-Pillar Production Audit** | `python scripts/validate_production.py` |
+| **Fast Targeted Pytest** | `python -m pytest -p no:cacheprovider DefFileGenerator/tests/test_version_consistency.py DefFileGenerator/tests/test_build_exe.py DefFileGenerator/tests/test_definitions_library.py DefFileGenerator/tests/test_webdynsun_ini.py` |
+| **Full Suite + Coverage** | `python -m pytest -p no:cacheprovider --cov=DefFileGenerator --cov=web --cov-report=term-missing` |
+
+---
+
+## 3. Wheel Packaging Verification
+
+Verify the built wheel includes the `web/static/*` assets and root modules while excluding `DefFileGenerator/tests/`:
+
+```powershell
+python -m pip wheel . --no-deps --wheel-dir "$env:TEMP\wheel_check"
+```
+
+---
+
+## 4. Reporting Standard (`AGENTS.md` §7)
+
+Classify every gate honestly in your final handoff:
+- `EXECUTED_PASS` — ran on the final unedited code state and exited 0.
+- `EXECUTED_FAIL` — ran and failed (include exact failing test/file).
+- `EXTERNALLY_BLOCKED` — blocked by environment (e.g., offline SMB share `\\WDN-FILES.WEBDYN.COM` or restricted loopback socket).
+- `NOT_APPLICABLE` — out of scope for the change.
