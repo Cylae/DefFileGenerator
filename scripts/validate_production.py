@@ -13,6 +13,8 @@ from pathlib import Path
 WORKSPACE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WORKSPACE_DIR))
 
+from DefFileGenerator.def_gen import Generator  # noqa: E402
+from DefFileGenerator.io_utils import iter_definition_csvs  # noqa: E402
 from DefFileGenerator.production_governor import verify_file_pillars  # noqa: E402
 from DefFileGenerator.webdynsun_ini import verify_webdynsun_ini  # noqa: E402
 
@@ -28,7 +30,7 @@ def main():
     if target.is_file():
         files_to_check.append(target)
     else:
-        files_to_check = sorted(p for p in target.rglob("*.csv") if "sources" not in p.parts)
+        files_to_check = iter_definition_csvs(target)
 
     print("=" * 80)
     print(f"APOLLO PRODUCTION 5-PILLAR VERIFIER: {len(files_to_check)} file(s)")
@@ -41,8 +43,9 @@ def main():
         print(f"ERROR: No definition CSV files found under '{target}'.")
         sys.exit(1)
 
+    gen = Generator()
     for idx, f in enumerate(files_to_check, 1):
-        is_valid, issues = verify_file_pillars(f)
+        is_valid, issues = verify_file_pillars(f, generator=gen)
         if target.is_dir():
             ini_file = f.with_suffix(".ini")
             if not ini_file.is_file():

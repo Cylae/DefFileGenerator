@@ -753,9 +753,13 @@ class Generator:
         Returns:
             bool: True if the type is valid, False otherwise.
         """
-        if not dtype or not str(dtype).strip():
+        if not dtype:
             return False
         dtype_upper = str(dtype).strip().upper()
+        if not dtype_upper:
+            return False
+        if dtype_upper in _COMMON_VALID_NUMERIC or dtype_upper in _VALID_SPECIAL_TYPES:
+            return True
 
         # Reject types with no alphanumeric content (e.g. "---", "...")
         if not any(c.isalnum() for c in dtype_upper):
@@ -768,9 +772,7 @@ class Generator:
 
         norm_upper = Generator.normalize_type(dtype_upper)
         return (
-            dtype_upper in _COMMON_VALID_NUMERIC
-            or dtype_upper in _VALID_SPECIAL_TYPES
-            or bool(RE_TYPE_NUMERIC.match(dtype_upper))
+            bool(RE_TYPE_NUMERIC.match(dtype_upper))
             or bool(str_conv_match)
             or norm_upper in _COMMON_VALID_NUMERIC
             or norm_upper in _VALID_SPECIAL_TYPES
@@ -929,11 +931,14 @@ class Generator:
         if not dtype or not str(dtype).strip():
             return 1
         raw_upper = str(dtype).strip().upper()
+        count = _EXACT_REG_COUNTS.get(raw_upper)
+        if count is not None:
+            return count
         norm_upper = Generator.normalize_type(raw_upper)
+        count = _EXACT_REG_COUNTS.get(norm_upper)
+        if count is not None:
+            return count
         for check in (raw_upper, norm_upper):
-            count = _EXACT_REG_COUNTS.get(check)
-            if count is not None:
-                return count
             if RE_COUNT_16_8.match(check):
                 return 1
             elif RE_COUNT_32.match(check):
@@ -1204,6 +1209,8 @@ class Generator:
         line_num: int = 0,
         address_usage: dict[str, dict[str, Any]] | None = None,
         warned_lines: set[tuple[int, int]] | None = None,
+        *,
+        log_warnings: bool = True,
     ) -> bool:
         """
         Checks for address collisions across registers using an interval binary search (O(log N)).
@@ -1293,9 +1300,10 @@ class Generator:
                     overlap_detected = True
                     warn_key = tuple(sorted((line_num_val, u_line)))
                     if warn_key not in warned_lines:
-                        logging.warning(
-                            f"Line {line_num_val}: Address overlap detected for '{name_val}' at {max(start_addr, u_start)}. Overlaps with '{u_name}' (Line {u_line})."
-                        )
+                        if log_warnings:
+                            logging.warning(
+                                f"Line {line_num_val}: Address overlap detected for '{name_val}' at {max(start_addr, u_start)}. Overlaps with '{u_name}' (Line {u_line})."
+                            )
                         warned_lines.add(warn_key)
 
             # Scan backward intervals within maximum span
@@ -1309,9 +1317,10 @@ class Generator:
                     overlap_detected = True
                     warn_key = tuple(sorted((line_num_val, u_line)))
                     if warn_key not in warned_lines:
-                        logging.warning(
-                            f"Line {line_num_val}: Address overlap detected for '{name_val}' at {max(start_addr, u_start)}. Overlaps with '{u_name}' (Line {u_line})."
-                        )
+                        if log_warnings:
+                            logging.warning(
+                                f"Line {line_num_val}: Address overlap detected for '{name_val}' at {max(start_addr, u_start)}. Overlaps with '{u_name}' (Line {u_line})."
+                            )
                         warned_lines.add(warn_key)
 
             bit_start, bit_end = current_bits if current_bits is not None else (-1, -1)
@@ -1705,6 +1714,8 @@ class Generator:
         filepath: str,
         strict: bool = False,
         strict_overlap: bool | None = None,
+        *,
+        check_overlap: bool = True,
     ) -> ValidationReport:
         """
         Validates an existing WebdynSunPM definition CSV file and returns a detailed report.
@@ -1853,20 +1864,28 @@ class Generator:
                     if not self._validate_row_coefs(row, line_num, strict, issues):
                         valid = False
 
-                    prev_warned = len(warned_lines)
-                    self._check_address_overlap(
-                        info1_str, info2, info3, name, line_num, address_usage, warned_lines
-                    )
-                    if len(warned_lines) > prev_warned:
-                        issues.append(
-                            ValidationIssue(
-                                line=line_num,
-                                severity="ERROR" if strict_overlap else "WARNING",
-                                code="ADDRESS_OVERLAP",
-                                field="Info2",
-                                message=f"Line {line_num}: Address overlap detected for '{name}' at {info2}.",
-                            )
+                    if check_overlap:
+                        prev_warned = len(warned_lines)
+                        self._check_address_overlap(
+                            info1_str,
+                            info2,
+                            info3,
+                            name,
+                            line_num,
+                            address_usage,
+                            warned_lines,
+                            log_warnings=bool(strict_overlap),
                         )
+                        if len(warned_lines) > prev_warned:
+                            issues.append(
+                                ValidationIssue(
+                                    line=line_num,
+                                    severity="ERROR" if strict_overlap else "WARNING",
+                                    code="ADDRESS_OVERLAP",
+                                    field="Info2",
+                                    message=f"Line {line_num}: Address overlap detected for '{name}' at {info2}.",
+                                )
+                            )
 
             if strict_overlap and warned_lines:
                 msg = "Address overlaps detected. Validation failed."

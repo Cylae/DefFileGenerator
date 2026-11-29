@@ -24,6 +24,8 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+from DefFileGenerator.io_utils import iter_definition_csvs
+
 
 @dataclass
 class FileManifestItem:
@@ -234,7 +236,7 @@ class DefinitionVersionControl:
             prev_manifest = prev_commit.manifest if prev_commit else {}
 
             target_files = (
-                sorted(p for p in src.rglob("*.csv") if "sources" not in p.parts)
+                iter_definition_csvs(src)
                 if files is None
                 else [src / f for f in sorted(files) if (src / f).is_file()]
             )
