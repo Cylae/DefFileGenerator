@@ -2,23 +2,27 @@ import io
 import json
 import os
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
 
 class TestDocToWebdyn(unittest.TestCase):
     def setUp(self):
-        self.csv_file = "test_cli_input.csv"
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmpdir = self._tmp.name
+        self.orig_cwd = os.getcwd()
+        os.chdir(self.tmpdir)
+
+        self.csv_file = os.path.join(self.tmpdir, "test_cli_input.csv")
         with open(self.csv_file, "w", encoding="utf-8") as f:
             f.write("Address,Name,Type\n100,Test1,U16\n")
 
     def tearDown(self):
-        if os.path.exists(self.csv_file):
-            os.remove(self.csv_file)
-        if os.path.exists("test_mfg_test_model_definition.csv"):
-            os.remove("test_mfg_test_model_definition.csv")
-        if os.path.exists("test_test_definition.csv"):
-            os.remove("test_test_definition.csv")
+        try:
+            os.chdir(self.orig_cwd)
+        finally:
+            self._tmp.cleanup()
 
     def test_doc_to_webdyn_success(self):
         from doc_to_webdyn import main

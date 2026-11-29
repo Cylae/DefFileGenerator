@@ -4,6 +4,7 @@ import shutil
 import site
 import subprocess
 import sys
+import tempfile
 import unittest
 
 from DefFileGenerator import __version__
@@ -115,20 +116,26 @@ class TestPackagingAndEntrypoints(unittest.TestCase):
         self.assertIn(f"deffilegen-gui {__version__}", res.stdout)
 
     def test_mypy_typecheck_passes(self):
-        res = subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                "mypy",
-                "--config-file",
-                os.path.join(REPO_ROOT, "pyproject.toml"),
-                os.path.join(REPO_ROOT, "DefFileGenerator"),
-                os.path.join(REPO_ROOT, "generate_webdyn_def.py"),
-            ],
-            capture_output=True,
-            text=True,
-        )
-        self.assertEqual(res.returncode, 0, f"mypy typecheck failed:\n{res.stdout}\n{res.stderr}")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            res = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "mypy",
+                    "--no-incremental",
+                    "--cache-dir",
+                    tmpdir,
+                    "--config-file",
+                    os.path.join(REPO_ROOT, "pyproject.toml"),
+                    os.path.join(REPO_ROOT, "DefFileGenerator"),
+                    os.path.join(REPO_ROOT, "generate_webdyn_def.py"),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(
+                res.returncode, 0, f"mypy typecheck failed:\n{res.stdout}\n{res.stderr}"
+            )
 
 
 if __name__ == "__main__":

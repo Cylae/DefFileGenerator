@@ -3,6 +3,7 @@ Comprehensive Apollo-Standard Test Suite for Schneider Electric Definitions Engi
 """
 
 from pathlib import Path
+
 import pytest
 
 from DefFileGenerator.schneider_definitions_engine import SchneiderDefinitionsEngine
@@ -68,9 +69,9 @@ def test_schneider_5_pillars_certification(schneider_models: dict, tmp_path: Pat
             assert cols[10] in ("0", "1", "2", "4", "9"), f"Invalid Action {cols[10]} at row {idx}"
 
 
-def test_schneider_generation(schneider_engine: SchneiderDefinitionsEngine) -> None:
+def test_schneider_generation(schneider_engine: SchneiderDefinitionsEngine, tmp_path: Path) -> None:
     """Verify that generation populates all mirror directories without errors."""
-    generated = schneider_engine.generate_all(REPO_ROOT)
+    generated = schneider_engine.generate_all(REPO_ROOT, output_root=tmp_path)
     assert len(generated) >= 9
     for p in generated:
         assert p.exists()

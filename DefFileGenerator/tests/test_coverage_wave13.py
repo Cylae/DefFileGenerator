@@ -20,23 +20,20 @@ class TestCoverageWave13(unittest.TestCase):
 
     def test_generate_webdyn_def_main_demo(self):
         """Test generate_webdyn_def.main() when no args provided (demo mode)."""
-        demo_in = "sample_register_map.csv"
-        demo_out = "sample_output_definition.csv"
-
-        # Cleanup if files exist beforehand
-        for f in (demo_in, demo_out):
-            if os.path.exists(f):
-                os.remove(f)
-
-        try:
-            with patch.object(sys, "argv", ["generate_webdyn_def.py"]):
-                with self.assertRaises(SystemExit) as cm:
-                    generate_webdyn_def.main()
-                self.assertEqual(cm.exception.code, 0)
-        finally:
-            for f in (demo_in, demo_out):
-                if os.path.exists(f):
-                    os.remove(f)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            orig_cwd = os.getcwd()
+            os.chdir(tmpdir)
+            try:
+                with patch.object(sys, "argv", ["generate_webdyn_def.py"]):
+                    with self.assertRaises(SystemExit) as cm:
+                        generate_webdyn_def.main()
+                    self.assertEqual(cm.exception.code, 0)
+                self.assertTrue(os.path.exists(os.path.join(tmpdir, "sample_register_map.csv")))
+                self.assertTrue(
+                    os.path.exists(os.path.join(tmpdir, "sample_output_definition.csv"))
+                )
+            finally:
+                os.chdir(orig_cwd)
 
     def test_generate_webdyn_def_main_args(self):
         """Test generate_webdyn_def.main() with positional args."""

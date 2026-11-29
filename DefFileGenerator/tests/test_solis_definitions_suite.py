@@ -3,6 +3,7 @@ Comprehensive Apollo-Standard Test Suite for Solis Definitions Engine.
 """
 
 from pathlib import Path
+
 import pytest
 
 from DefFileGenerator.solis_definitions_engine import SolisDefinitionsEngine
@@ -64,9 +65,9 @@ def test_solis_5_pillars_certification(solis_models: dict, tmp_path: Path) -> No
             assert cols[10] in ("0", "1", "2", "4", "9"), f"Invalid Action {cols[10]} at row {idx}"
 
 
-def test_solis_generation(solis_engine: SolisDefinitionsEngine) -> None:
+def test_solis_generation(solis_engine: SolisDefinitionsEngine, tmp_path: Path) -> None:
     """Verify that generation populates all mirror directories without errors."""
-    generated = solis_engine.generate_all(REPO_ROOT)
+    generated = solis_engine.generate_all(REPO_ROOT, output_root=tmp_path)
     assert len(generated) >= 5
     for p in generated:
         assert p.exists()

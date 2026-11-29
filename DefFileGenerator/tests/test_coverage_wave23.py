@@ -72,23 +72,28 @@ def test_write_output_csv_validation_failure_staging():
     assert res is False
 
 
-def test_write_output_csv_non_oserror_reraised():
+def test_write_output_csv_non_oserror_reraised(tmp_path):
     # When output is not stream staging and an unexpected non-OSError exception occurs, it should be re-raised
     gen = Generator()
     with patch("csv.writer") as mock_writer:
         mock_writer.side_effect = RuntimeError("Unexpected internal error")
         with pytest.raises(RuntimeError, match="Unexpected internal error"):
-            gen.write_output_csv("non_existent_output.csv", [], config=CSVHeaderConfig())
+            gen.write_output_csv(
+                str(tmp_path / "non_existent_output.csv"), [], config=CSVHeaderConfig()
+            )
 
 
-def test_generate_template_oserror():
+def test_generate_template_oserror(tmp_path):
     # Force OSError when writing template
     with patch("DefFileGenerator.def_gen.staged_text_output", side_effect=OSError("Disk full")):
-        assert generate_template("some_file.csv", mode="input") is False
+        assert generate_template(str(tmp_path / "some_file.csv"), mode="input") is False
 
 
-def test_run_generator_missing_input_file():
-    config = GeneratorConfig(input_file="non_existent_file_12345.csv", output="out.csv")
+def test_run_generator_missing_input_file(tmp_path):
+    config = GeneratorConfig(
+        input_file=str(tmp_path / "non_existent_file_12345.csv"),
+        output=str(tmp_path / "out.csv"),
+    )
     assert run_generator(config) is False
 
 

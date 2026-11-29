@@ -1,4 +1,5 @@
 import os
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
@@ -27,10 +28,10 @@ class TestCliDiscoveryCommand(unittest.TestCase):
     @patch(
         "DefFileGenerator.discovery.orchestrator.WorkflowOrchestrator.run", new_callable=AsyncMock
     )
-    def test_discover_success_flow(self, mock_run, tmp_path_factory=None):
-        out_csv = "test_cli_discovered_output.csv"
-        out_report = "test_cli_discovered_report.md"
-        try:
+    def test_discover_success_flow(self, mock_run):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_csv = os.path.join(tmpdir, "test_cli_discovered_output.csv")
+            out_report = os.path.join(tmpdir, "test_cli_discovered_report.md")
             mock_run.return_value = AutonomousPipelineResult(
                 success=True,
                 status=ValidationStatus.VALIDATED_OFFLINE,
@@ -97,52 +98,48 @@ class TestCliDiscoveryCommand(unittest.TestCase):
                 report_content = f.read()
             self.assertIn("# Evidence Ledger", report_content)
 
-        finally:
-            if os.path.exists(out_csv):
-                os.remove(out_csv)
-            if os.path.exists(out_report):
-                os.remove(out_report)
-
     @patch(
         "DefFileGenerator.discovery.orchestrator.WorkflowOrchestrator.run", new_callable=AsyncMock
     )
     def test_discover_auto_naming(self, mock_run):
         expected_auto_name = "INV_GoodWe_GW5000.csv"
-        try:
-            mock_run.return_value = AutonomousPipelineResult(
-                success=True,
-                status=ValidationStatus.VALIDATED_OFFLINE,
-                query="GoodWe GW5000",
-                identity=IdentityCandidate(
-                    manufacturer="GoodWe",
-                    model_family="GW",
-                    exact_model="GW5000",
-                ),
-                model=CanonicalEquipmentModel(
-                    manufacturer="GoodWe",
-                    model="GW5000",
-                    category="Inverter",
-                    total_registers=1,
-                    registers=[
-                        CanonicalRegisterRecord(
-                            id="reg_1",
-                            name="Voltage",
-                            address=40001,
-                            data_type=RegisterDataType.U16,
-                            factor=0.1,
-                            unit="V",
-                            action_code=4,
-                        )
-                    ],
-                ),
-                csv_content="modbusRTU;Inverter;GoodWe;GW5000;;;;;;;\n1;3;40001;U16;;Voltage;n;0;0;0.100000;4\n",
-            )
+        with tempfile.TemporaryDirectory() as tmpdir:
+            orig_cwd = os.getcwd()
+            os.chdir(tmpdir)
+            try:
+                mock_run.return_value = AutonomousPipelineResult(
+                    success=True,
+                    status=ValidationStatus.VALIDATED_OFFLINE,
+                    query="GoodWe GW5000",
+                    identity=IdentityCandidate(
+                        manufacturer="GoodWe",
+                        model_family="GW",
+                        exact_model="GW5000",
+                    ),
+                    model=CanonicalEquipmentModel(
+                        manufacturer="GoodWe",
+                        model="GW5000",
+                        category="Inverter",
+                        total_registers=1,
+                        registers=[
+                            CanonicalRegisterRecord(
+                                id="reg_1",
+                                name="Voltage",
+                                address=40001,
+                                data_type=RegisterDataType.U16,
+                                factor=0.1,
+                                unit="V",
+                                action_code=4,
+                            )
+                        ],
+                    ),
+                    csv_content="modbusRTU;Inverter;GoodWe;GW5000;;;;;;;\n1;3;40001;U16;;Voltage;n;0;0;0.100000;4\n",
+                )
 
-            main(["discover", "GoodWe GW5000", "--force"])
-            self.assertTrue(os.path.isfile(expected_auto_name))
-        finally:
-            if os.path.exists(expected_auto_name):
-                os.remove(expected_auto_name)
+                main(["discover", "GoodWe GW5000", "--force"])
+                self.assertTrue(os.path.isfile(os.path.join(tmpdir, expected_auto_name)))
+            finally:
+                os.chdir(orig_cwd)
 
     @patch(
         "DefFileGenerator.discovery.orchestrator.WorkflowOrchestrator.run", new_callable=AsyncMock
@@ -160,17 +157,19 @@ class TestCliDiscoveryCommand(unittest.TestCase):
         self.assertEqual(cm.exception.code, 1)
 
     def test_discover_missing_fallback_document_exits_code_1(self):
-        with self.assertRaises(SystemExit) as cm:
-            main(["discover", "Huawei SUN2000", "--document", "non_existent_file.pdf"])
-        self.assertEqual(cm.exception.code, 1)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            missing_pdf = os.path.join(tmpdir, "non_existent_file.pdf")
+            with self.assertRaises(SystemExit) as cm:
+                main(["discover", "Huawei SUN2000", "--document", missing_pdf])
+            self.assertEqual(cm.exception.code, 1)
 
     @patch(
         "DefFileGenerator.discovery.orchestrator.WorkflowOrchestrator.run", new_callable=AsyncMock
     )
     def test_discover_rejects_overwrite_without_force(self, mock_run):
-        existing_file = "test_already_exists.csv"
-        Path(existing_file).write_text("existing content", encoding="utf-8")
-        try:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            existing_file = Path(tmpdir) / "test_already_exists.csv"
+            existing_file.write_text("existing content", encoding="utf-8")
             mock_run.return_value = AutonomousPipelineResult(
                 success=True,
                 status=ValidationStatus.VALIDATED_OFFLINE,
@@ -185,11 +184,8 @@ class TestCliDiscoveryCommand(unittest.TestCase):
             )
 
             with self.assertRaises(SystemExit) as cm:
-                main(["discover", "Sample Inverter", "-o", existing_file])
+                main(["discover", "Sample Inverter", "-o", str(existing_file)])
             self.assertEqual(cm.exception.code, 1)
-        finally:
-            if os.path.exists(existing_file):
-                os.remove(existing_file)
 
 
 if __name__ == "__main__":

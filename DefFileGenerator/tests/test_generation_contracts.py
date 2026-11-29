@@ -203,7 +203,10 @@ def test_generator_rejects_hard_link_to_source(tmp_path):
     destination = tmp_path / "definition.csv"
     original = b"Address,Name,Type\n100,Power,U16\n"
     source.write_bytes(original)
-    os.link(source, destination)
+    try:
+        os.link(source, destination)
+    except OSError as exc:
+        pytest.skip(f"Hard links unavailable: {exc}")
     config = GeneratorConfig(input_file=str(source), output=str(destination))
 
     assert run_generator(config) is False

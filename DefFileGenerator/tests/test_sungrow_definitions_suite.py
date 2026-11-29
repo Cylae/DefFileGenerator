@@ -15,7 +15,6 @@ import csv
 from pathlib import Path
 
 from DefFileGenerator.io_utils import find_definition_file
-
 from DefFileGenerator.production_governor import verify_file_pillars
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -69,7 +68,17 @@ class TestSungrowDefinitionsSuite:
         for pfx, model in SUNGROW_MODELS:
             filename = f"{pfx}_Sungrow_{model}.csv"
             prod_bytes = find_definition_file(PROD_DIR, filename).read_bytes()
-            assert find_definition_file(REPO_ROOT / "Definitions", filename).read_bytes() == prod_bytes
-            assert find_definition_file(REPO_ROOT / "Definitions", filename).read_bytes() == prod_bytes
-            assert find_definition_file(REPO_ROOT / "generated_definitions", filename).read_bytes() == prod_bytes
-            assert find_definition_file(REPO_ROOT / "tagged_definitions", filename).read_bytes() == prod_bytes
+            assert (
+                find_definition_file(REPO_ROOT / "Definitions", filename).read_bytes() == prod_bytes
+            )
+            assert (
+                find_definition_file(REPO_ROOT / "Definitions", filename).read_bytes() == prod_bytes
+            )
+            assert (
+                find_definition_file(REPO_ROOT / "generated_definitions", filename).read_bytes()
+                == prod_bytes
+            )
+            assert (
+                find_definition_file(REPO_ROOT / "tagged_definitions", filename).read_bytes()
+                == prod_bytes
+            )

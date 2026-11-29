@@ -178,18 +178,20 @@ class TestWave14GenerateWebdynDef(unittest.TestCase):
 
     def test_generate_webdyn_def_cli_demo_mode(self):
         """Test generate_webdyn_def.py CLI main function when run in demo mode (fewer than 5 args)."""
-        demo_in = "sample_register_map.csv"
-        demo_out = "sample_output_definition.csv"
-        try:
-            with patch.object(sys, "argv", ["generate_webdyn_def.py"]):
-                with self.assertRaises(SystemExit) as cm:
-                    generate_webdyn_def.main()
-                self.assertEqual(cm.exception.code, 0)
-        finally:
-            if os.path.exists(demo_in):
-                os.remove(demo_in)
-            if os.path.exists(demo_out):
-                os.remove(demo_out)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            orig_cwd = os.getcwd()
+            os.chdir(tmpdir)
+            try:
+                with patch.object(sys, "argv", ["generate_webdyn_def.py"]):
+                    with self.assertRaises(SystemExit) as cm:
+                        generate_webdyn_def.main()
+                    self.assertEqual(cm.exception.code, 0)
+                self.assertTrue(os.path.exists(os.path.join(tmpdir, "sample_register_map.csv")))
+                self.assertTrue(
+                    os.path.exists(os.path.join(tmpdir, "sample_output_definition.csv"))
+                )
+            finally:
+                os.chdir(orig_cwd)
 
 
 if __name__ == "__main__":

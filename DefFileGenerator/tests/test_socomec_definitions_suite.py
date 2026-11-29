@@ -3,6 +3,7 @@ Comprehensive Apollo-Standard Test Suite for Socomec Definitions Engine.
 """
 
 from pathlib import Path
+
 import pytest
 
 from DefFileGenerator.socomec_definitions_engine import SocomecDefinitionsEngine
@@ -70,9 +71,9 @@ def test_socomec_5_pillars_certification(socomec_models: dict, tmp_path: Path) -
             assert cols[10] in ("0", "1", "2", "4", "9"), f"Invalid Action {cols[10]} at row {idx}"
 
 
-def test_socomec_generation(socomec_engine: SocomecDefinitionsEngine) -> None:
+def test_socomec_generation(socomec_engine: SocomecDefinitionsEngine, tmp_path: Path) -> None:
     """Verify that generation populates all mirror directories without errors."""
-    generated = socomec_engine.generate_all(REPO_ROOT)
+    generated = socomec_engine.generate_all(REPO_ROOT, output_root=tmp_path)
     assert len(generated) >= 11
     for p in generated:
         assert p.exists()
