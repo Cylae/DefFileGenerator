@@ -6,8 +6,11 @@ Provides REST API endpoints for converting register documentation files
 and validating definition files, completely decoupled from the core generator.
 """
 
+import csv
+import io
 import json
 import logging
+import math
 import os
 import sys
 import tempfile
@@ -638,9 +641,9 @@ def _convert_document(
     if sunspec_mode != "off":
         try:
             from DefFileGenerator.sunspec import (
-                SunSpecRelevanceEvaluator,
-                SunSpecDefinitionGenerator,
                 SunSpecCliMode,
+                SunSpecDefinitionGenerator,
+                SunSpecRelevanceEvaluator,
             )
 
             evaluator = SunSpecRelevanceEvaluator()
@@ -1043,7 +1046,11 @@ def get_library(
 def inspect_library_file(filename: str) -> InspectResponse:
     """Returns parsed registers, 5 Pillars status, and metadata for in-browser inspection."""
     safe_filename = os.path.basename(filename.replace("\\", "/").strip())
-    if not safe_filename or not safe_filename.lower().endswith(".csv") or any(c in safe_filename for c in "*?[]"):
+    if (
+        not safe_filename
+        or not safe_filename.lower().endswith(".csv")
+        or any(c in safe_filename for c in "*?[]")
+    ):
         raise HTTPException(status_code=400, detail="Invalid definition filename.")
 
     production_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "production"))
@@ -1126,6 +1133,17 @@ def inspect_library_file(filename: str) -> InspectResponse:
     )
 
 
+def _sanitize_revalidate_field(val: Any) -> str:
+    """Sanitize user-edited definition fields against formula injection and CSV delimiter corruption."""
+    if val is None:
+        return ""
+    if isinstance(val, (int, float)):
+        return Generator.sanitize_csv_field(val)
+    flat = str(val).replace(";", " ").replace("\r\n", " ").replace("\r", " ").replace("\n", " ")
+    sanitized = Generator.sanitize_csv_field(flat)
+    return sanitized.replace(";", " ").replace("\r", " ").replace("\n", " ")
+
+
 @app.post("/api/definition/revalidate", response_model=RevalidateDefinitionResponse)
 async def revalidate_definition(
     payload: RevalidateDefinitionRequest,
@@ -1138,25 +1156,44 @@ async def revalidate_definition(
     if not safe_filename.lower().endswith(".csv"):
         safe_filename += ".csv"
 
-    header_line = f"{payload.protocol};{payload.category};{payload.manufacturer};{payload.model};;;;;;;"
-    lines = [header_line]
+    protocol = _sanitize_revalidate_field(payload.protocol)
+    category = _sanitize_revalidate_field(payload.category)
+    manufacturer = _sanitize_revalidate_field(payload.manufacturer)
+    model = _sanitize_revalidate_field(payload.model)
+
+    buf = io.StringIO()
+    writer = csv.writer(buf, delimiter=";", lineterminator="\r\n")
+    writer.writerow([protocol, category, manufacturer, model, "", "", "", "", "", "", ""])
 
     for idx, reg in enumerate(payload.registers, start=1):
         try:
             f_val = float(reg.factor)
-            factor_str = f"{f_val:.6f}"
+            factor_str = f"{f_val:.6f}" if math.isfinite(f_val) else "1.000000"
         except Exception:
-            factor_str = str(reg.factor)
+            factor_str = _sanitize_revalidate_field(reg.factor)
         try:
             o_val = float(reg.offset)
-            offset_str = f"{o_val:.6f}"
+            offset_str = f"{o_val:.6f}" if math.isfinite(o_val) else "0.000000"
         except Exception:
-            offset_str = str(reg.offset)
+            offset_str = _sanitize_revalidate_field(reg.offset)
 
-        line = f"{idx};{reg.reg_type};{reg.address};{reg.data_type};{reg.operation};{reg.name};{reg.tag};{factor_str};{offset_str};{reg.unit};{reg.action}"
-        lines.append(line)
+        writer.writerow(
+            [
+                idx,
+                _sanitize_revalidate_field(reg.reg_type),
+                _sanitize_revalidate_field(reg.address),
+                _sanitize_revalidate_field(reg.data_type),
+                _sanitize_revalidate_field(reg.operation),
+                _sanitize_revalidate_field(reg.name),
+                _sanitize_revalidate_field(reg.tag),
+                factor_str,
+                offset_str,
+                _sanitize_revalidate_field(reg.unit),
+                _sanitize_revalidate_field(reg.action),
+            ]
+        )
 
-    csv_content = "\r\n".join(lines) + "\r\n"
+    csv_content = buf.getvalue()
 
     with tempfile.TemporaryDirectory() as temp_dir:
         temp_file = os.path.join(temp_dir, safe_filename)
@@ -1168,7 +1205,7 @@ async def revalidate_definition(
                 from DefFileGenerator.knowledge_miner import enrich_definition_file
 
                 enrich_definition_file(temp_file, temp_file, equipment_type=payload.category)
-                with open(temp_file, "r", encoding="utf-8-sig") as f:
+                with open(temp_file, encoding="utf-8-sig") as f:
                     csv_content = f.read()
             except Exception as e:
                 logger.warning("Auto-tagging during revalidation error: %s", e)
@@ -1189,8 +1226,7 @@ async def revalidate_definition(
             "action_codes": not any("action code" in iss.lower() for iss in pillar_issues),
             "tags": not any("tag" in iss.lower() for iss in pillar_issues),
             "encoding_schema": not any(
-                "BOM" in iss or "columns" in iss or "header" in iss.lower()
-                for iss in pillar_issues
+                "BOM" in iss or "columns" in iss or "header" in iss.lower() for iss in pillar_issues
             ),
         }
 
@@ -1288,16 +1324,41 @@ def sunspec_generate(payload: SunSpecGenerateRequest) -> SunSpecGenerateResponse
     prefix_map = {"Inverter": "INV", "Meter": "MET", "Battery": "BAT"}
     prefix = prefix_map.get(payload.category, "INV")
 
-    profile_enum = (
-        SunSpecProfileGeneration.DER700
-        if "700" in payload.profile.upper()
-        else SunSpecProfileGeneration.LEGACY
+    def _normalize_enum_key(raw: str) -> str:
+        return raw.strip().lower().replace("_", "").replace("-", "").replace(" ", "")
+
+    profile_map = {
+        _normalize_enum_key(key): prof
+        for prof in SunSpecProfileGeneration
+        for key in (prof.value, prof.name)
+    }
+    profile_key = _normalize_enum_key(payload.profile)
+    if profile_key in profile_map:
+        profile_enum = profile_map[profile_key]
+    elif "700" in profile_key:
+        profile_enum = SunSpecProfileGeneration.DER700
+    else:
+        profile_enum = SunSpecProfileGeneration.LEGACY
+
+    topology_map: dict[str, SunSpecTopology] = {
+        _normalize_enum_key(key): topo
+        for topo in SunSpecTopology
+        for key in (topo.value, topo.name)
+    }
+    topology_map.update(
+        {
+            "single": SunSpecTopology.SINGLE_PHASE,
+            "1phase": SunSpecTopology.SINGLE_PHASE,
+            "split": SunSpecTopology.SPLIT_PHASE,
+            "2phase": SunSpecTopology.SPLIT_PHASE,
+            "three": SunSpecTopology.THREE_PHASE,
+            "3phase": SunSpecTopology.THREE_PHASE,
+            "delta": SunSpecTopology.THREE_PHASE_DELTA,
+            "3phasedelta": SunSpecTopology.THREE_PHASE_DELTA,
+        }
     )
-    topology_enum = (
-        SunSpecTopology.SINGLE_PHASE
-        if "SINGLE" in payload.topology.upper()
-        else SunSpecTopology.THREE_PHASE
-    )
+    topology_key = _normalize_enum_key(payload.topology)
+    topology_enum = topology_map.get(topology_key, SunSpecTopology.THREE_PHASE)
 
     models = payload.model_ids
     if not models:
@@ -1341,7 +1402,11 @@ def sunspec_generate(payload: SunSpecGenerateRequest) -> SunSpecGenerateResponse
 def download_library_file(filename: str) -> FileResponse:
     """Downloads a definition CSV from the production or Definitions library."""
     safe_filename = os.path.basename(filename.replace("\\", "/").strip())
-    if not safe_filename or not safe_filename.lower().endswith(".csv") or any(c in safe_filename for c in "*?[]"):
+    if (
+        not safe_filename
+        or not safe_filename.lower().endswith(".csv")
+        or any(c in safe_filename for c in "*?[]")
+    ):
         raise HTTPException(status_code=400, detail="Invalid definition filename.")
 
     production_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "production"))
@@ -1487,7 +1552,12 @@ _WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
 
 def _confine_path(raw_path: str, *, allow_temp: bool = False) -> str:
     """Resolve raw_path and ensure it stays within WORKSPACE_DIR (or temp dir if allowed)."""
-    if not raw_path or "\x00" in raw_path or raw_path.startswith("\\\\") or ".." in Path(raw_path).parts:
+    if (
+        not raw_path
+        or "\x00" in raw_path
+        or raw_path.startswith("\\\\")
+        or ".." in Path(raw_path).parts
+    ):
         raise HTTPException(status_code=400, detail="Invalid or unsafe path.")
     candidate = Path(raw_path)
     if not candidate.is_absolute():
@@ -1502,7 +1572,11 @@ def _confine_path(raw_path: str, *, allow_temp: bool = False) -> str:
 
 
 def _validate_commit_id(commit_id: str) -> str:
-    if not commit_id or any(c in commit_id for c in "/\\..\x00") or not commit_id.replace("-", "").replace("_", "").isalnum():
+    if (
+        not commit_id
+        or any(c in commit_id for c in "/\\..\x00")
+        or not commit_id.replace("-", "").replace("_", "").isalnum()
+    ):
         raise HTTPException(status_code=400, detail="Invalid commit identifier.")
     return commit_id
 
@@ -1698,7 +1772,21 @@ async def discovery_upload(
             detail=f"Unsupported file type '{ext}'. Allowed: PDF, Excel, CSV.",
         )
 
-    file_bytes = await file.read()
+    chunks = bytearray()
+    try:
+        while True:
+            chunk = await file.read(UPLOAD_CHUNK_BYTES)
+            if not chunk:
+                break
+            if len(chunks) + len(chunk) > MAX_UPLOAD_BYTES:
+                raise HTTPException(
+                    status_code=413,
+                    detail=f"Uploaded file exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MiB limit.",
+                )
+            chunks.extend(chunk)
+    finally:
+        await file.close()
+    file_bytes = bytes(chunks)
     effective_query = query.strip() or os.path.splitext(safe_filename)[0]
     effective_target = target_format or target
     effective_ocr = ocr_fallback if ocr_fallback is not None else enable_ocr

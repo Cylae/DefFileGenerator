@@ -7,9 +7,12 @@ class Element {
     constructor() {
         this.listeners = new Map();
         this.classes = new Set();
+        this.attributes = new Map();
         this.children = [];
         this._innerHTML = 'Convert';
         this._textContent = '';
+        this._inputsByName = new Map();
+        this._specialChildren = new Map();
         this.value = '';
         this.disabled = false;
         this.checked = false;
@@ -29,16 +32,56 @@ class Element {
     }
     get innerHTML() { return this._innerHTML; }
     set innerHTML(value) {
-        this._innerHTML = value;
-        if (value === '') {
+        this._innerHTML = String(value);
+        this._inputsByName.clear();
+        this._specialChildren.clear();
+        if (this._innerHTML === '') {
             this.children = [];
+            return;
+        }
+        const inputRegex = /<input\b([^>]*)>/gi;
+        let match;
+        while ((match = inputRegex.exec(this._innerHTML)) !== null) {
+            const attrs = match[1];
+            const nameMatch = attrs.match(/\bname="([^"]*)"/i);
+            const valMatch = attrs.match(/\bvalue="([^"]*)"/i);
+            if (nameMatch) {
+                const rawVal = valMatch ? valMatch[1] : '';
+                const decoded = rawVal
+                    .replace(/&#39;/g, "'")
+                    .replace(/&quot;/g, '"')
+                    .replace(/&gt;/g, '>')
+                    .replace(/&lt;/g, '<')
+                    .replace(/&amp;/g, '&');
+                this._inputsByName.set(nameMatch[1], { value: decoded });
+            }
+        }
+        if (this._innerHTML.includes('gen-target-btn')) {
+            this._specialChildren.set('.gen-target-btn', new Element());
         }
     }
     addEventListener(name, callback) { this.listeners.set(name, callback); }
     fire(name, event = {}) { return this.listeners.get(name)?.(event); }
     appendChild(child) { this.children.push(child); }
     removeChild(child) { this.children = this.children.filter(item => item !== child); }
-    setAttribute() {}
+    setAttribute(name, value) { this.attributes.set(name, String(value)); }
+    getAttribute(name) { return this.attributes.has(name) ? this.attributes.get(name) : null; }
+    querySelector(selector) {
+        const inputMatch = selector.match(/^input\[name="([^"]+)"\]$/);
+        if (inputMatch) {
+            return this._inputsByName.get(inputMatch[1]) || null;
+        }
+        return this._specialChildren.get(selector) || null;
+    }
+    querySelectorAll(selector) {
+        if (selector === 'tr[data-orig-idx]') {
+            return this.children.filter(child => child.getAttribute('data-orig-idx') !== null);
+        }
+        if (selector === 'tr[data-idx]') {
+            return this.children.filter(child => child.getAttribute('data-idx') !== null);
+        }
+        return [];
+    }
     click() {}
 }
 
@@ -278,6 +321,189 @@ async function main() {
 
     app.element('discoveryEvidenceBtn').fire('click');
     assert.equal(app.blobs.length, prevBlobs + 2);
+
+    // 7. Inspect Modal: metaText global leak, address 0 preservation, filtered/1000+ save preservation
+    const inspectPayload = {
+        success: true,
+        filename: 'INV_Test_Zero.csv',
+        category: 'Inverter',
+        manufacturer: 'TestMfg',
+        model: 'ZeroModel',
+        size_kb: 1.5,
+        register_count: 3,
+        pillars_valid: true,
+        header: { protocol: 'Modbus' },
+        registers: [
+            { index: 1, reg_type: '3', address: 0, data_type: 'U16', operation: '', name: 'ZeroAddressReg', tag: 'V_AC', factor: 0, offset: 0, unit: 'V', action: 4 },
+            { index: 2, reg_type: '3', address: 40001, data_type: 'U16', operation: '', name: 'TargetReg', tag: 'P_AC', factor: '1.000000', offset: '0.000000', unit: 'W', action: '4' },
+            { index: 3, reg_type: '3', address: 40002, data_type: 'U16', operation: '', name: 'TailReg', tag: 'F_AC', factor: '0.010000', offset: '0.000000', unit: 'Hz', action: '4' }
+        ],
+        csv_content: 'Modbus;Inverter;TestMfg;ZeroModel;;;;;;;\n'
+    };
+    app.context.fetch = async () => response(inspectPayload);
+    app.element('libraryTableBody').fire('click', {
+        target: {
+            closest: sel => sel === '.inspect-lib-btn'
+                ? { getAttribute: attr => attr === 'data-file' ? 'INV_Test_Zero.csv' : null }
+                : null
+        }
+    });
+    await new Promise(r => setImmediate(r));
+    assert.equal('metaText' in app.context, false);
+    assert.equal(app.element('inspectModalMeta').textContent, 'TestMfg • ZeroModel • Inverter • 1.5 KB');
+
+    // Enter Edit Mode and verify address 0 is rendered as "0", not empty string
+    app.element('inspectEditModeBtn').fire('click');
+    const firstAddrInput = app.element('inspectTableBody').children[0].querySelector('input[name="address"]');
+    assert.equal(firstAddrInput.value, '0');
+    const firstFactorInput = app.element('inspectTableBody').children[0].querySelector('input[name="factor"]');
+    assert.equal(firstFactorInput.value, '0');
+
+    // Filter down to only TargetReg, edit it, and save — verify all 3 registers are preserved
+    app.element('inspectFilterInput').value = 'TargetReg';
+    app.element('inspectFilterInput').fire('input');
+    assert.equal(app.element('inspectTableBody').children.length, 1);
+    const filteredRow = app.element('inspectTableBody').children[0];
+    filteredRow.querySelector('input[name="name"]').value = 'TargetRegEdited';
+
+    let savedRevalidateBody = null;
+    app.context.fetch = async (_url, opts) => {
+        savedRevalidateBody = JSON.parse(opts.body);
+        return response({
+            success: true,
+            is_valid: true,
+            filename: 'INV_Test_Zero.csv',
+            register_count: savedRevalidateBody.registers.length,
+            issues: [],
+            csv_content: 'updated_csv'
+        });
+    };
+    await app.element('inspectSaveBtn').fire('click');
+    assert.equal(savedRevalidateBody.registers.length, 3);
+    assert.equal(savedRevalidateBody.registers[0].address, 0);
+    assert.equal(savedRevalidateBody.registers[0].name, 'ZeroAddressReg');
+    assert.equal(savedRevalidateBody.registers[1].name, 'TargetRegEdited');
+    assert.equal(savedRevalidateBody.registers[2].name, 'TailReg');
+    assert.deepEqual(savedRevalidateBody.registers.map(r => r.index), [1, 2, 3]);
+
+    // Also verify > 1000 registers are not truncated on Save
+    const largeRegs = Array.from({ length: 1005 }, (_, i) => ({
+        index: i + 1,
+        reg_type: '3',
+        address: i,
+        data_type: 'U16',
+        operation: '',
+        name: `Reg_${i}`,
+        tag: '',
+        factor: '1.000000',
+        offset: '0.000000',
+        unit: '',
+        action: '4'
+    }));
+    app.context.fetch = async () => response({ ...inspectPayload, register_count: 1005, registers: largeRegs });
+    app.element('libraryTableBody').fire('click', {
+        target: {
+            closest: sel => sel === '.inspect-lib-btn'
+                ? { getAttribute: attr => attr === 'data-file' ? 'INV_Large.csv' : null }
+                : null
+        }
+    });
+    await new Promise(r => setImmediate(r));
+    app.element('inspectEditModeBtn').fire('click');
+    let largeSavedBody = null;
+    app.context.fetch = async (_url, opts) => {
+        largeSavedBody = JSON.parse(opts.body);
+        return response({
+            success: true,
+            is_valid: true,
+            filename: 'INV_Large.csv',
+            register_count: largeSavedBody.registers.length,
+            issues: [],
+            csv_content: 'updated_large_csv'
+        });
+    };
+    await app.element('inspectSaveBtn').fire('click');
+    assert.equal(largeSavedBody.registers.length, 1005);
+    assert.equal(largeSavedBody.registers[1004].name, 'Reg_1004');
+    assert.equal(largeSavedBody.registers[0].address, '0');
+
+    // 8. SunSpec Studio: sunspecStudioPortsInput + HTML escaping
+    app.element('sunspecQueryInput').value = 'SMA Sunny Tripower 160';
+    app.element('sunspecStudioPortsInput').value = '6';
+    app.context.fetch = async () => response({
+        success: true,
+        should_generate: true,
+        is_forced: false,
+        reason: 'Detected SunSpec models',
+        detected_models: [1, 103, 160],
+        targets: [
+            {
+                prefix: 'INV',
+                manufacturer: 'SMA',
+                model_name: 'STP',
+                profile: 'Legacy',
+                topology: 'ThreePhase',
+                model_ids: [1, 103, 160],
+                base_address: 40000,
+                common_model_length: 65,
+                filename: 'INV_SMA_STP.csv'
+            },
+            {
+                prefix: 'INV',
+                manufacturer: 'SMA',
+                model_name: 'STP_NoMPPT',
+                profile: 'Legacy',
+                topology: 'ThreePhase',
+                model_ids: [1, 103],
+                base_address: 40000,
+                common_model_length: 65,
+                filename: 'INV_SMA_STP_NoMPPT.csv'
+            }
+        ]
+    });
+    await app.element('sunspecEvaluateBtn').fire('click');
+    assert.equal(app.element('sunspecTargetsList').children.length, 2);
+    assert.equal(app.element('sunspecTargetsList').children[0].innerHTML.includes('1, 103, 160'), true);
+
+    const sunspecGenPayloads = [];
+    app.context.fetch = async (_url, opts) => {
+        sunspecGenPayloads.push(JSON.parse(opts.body));
+        return response({ success: true, filename: 'INV_SMA_STP.csv', register_count: 10, csv_content: 'csv' });
+    };
+    await app.element('sunspecTargetsList').children[0].querySelector('.gen-target-btn').fire('click');
+    await app.element('sunspecTargetsList').children[1].querySelector('.gen-target-btn').fire('click');
+    assert.equal(sunspecGenPayloads[0].mppt_ports, 6);
+    assert.equal(sunspecGenPayloads[1].mppt_ports, 0);
+
+    // Fallback to 4 when sunspecStudioPortsInput is 0 and model 714 is present
+    app.element('sunspecStudioPortsInput').value = '0';
+    app.context.fetch = async () => response({
+        success: true,
+        should_generate: true,
+        is_forced: false,
+        reason: 'Detected DER700',
+        detected_models: [1, 701, 714],
+        targets: [
+            {
+                prefix: 'INV',
+                manufacturer: 'SMA',
+                model_name: 'DER',
+                profile: 'DER700',
+                topology: 'ThreePhase',
+                model_ids: [1, 701, 714],
+                base_address: 40000,
+                common_model_length: 65,
+                filename: 'INV_SMA_DER.csv'
+            }
+        ]
+    });
+    await app.element('sunspecEvaluateBtn').fire('click');
+    app.context.fetch = async (_url, opts) => {
+        sunspecGenPayloads.push(JSON.parse(opts.body));
+        return response({ success: true, filename: 'INV_SMA_DER.csv', register_count: 10, csv_content: 'csv' });
+    };
+    await app.element('sunspecTargetsList').children[0].querySelector('.gen-target-btn').fire('click');
+    assert.equal(sunspecGenPayloads[2].mppt_ports, 4);
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });
