@@ -122,7 +122,9 @@ class SunSpecDefinitionGenerator:
         self._write_csv(out_file, target, rows)
 
         # 3. Rigorous validation against Apollo 5 Pillars
-        is_valid, issues = verify_file_pillars(out_file, strict_crlf=True)
+        is_valid, issues = verify_file_pillars(
+            out_file, strict_crlf=True, check_filename=(target.output_filename is None)
+        )
         if not is_valid:
             logger.error(f"SunSpec generation validation failed for {out_file.name}: {issues}")
 

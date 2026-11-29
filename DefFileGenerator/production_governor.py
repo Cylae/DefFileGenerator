@@ -24,7 +24,9 @@ NAMING_PATTERN = re.compile(
 )
 
 
-def verify_file_pillars(file_path: Path, strict_crlf: bool = False) -> tuple[bool, list[str]]:
+def verify_file_pillars(
+    file_path: Path, strict_crlf: bool = False, *, check_filename: bool = True
+) -> tuple[bool, list[str]]:
     """
     Rigorously verifies a candidate definition file against the 5 production pillars.
     Returns (is_valid, list_of_issues).
@@ -33,29 +35,32 @@ def verify_file_pillars(file_path: Path, strict_crlf: bool = False) -> tuple[boo
 
     # 1. Naming Check
     filename = file_path.name
-    m = NAMING_PATTERN.match(filename)
-    if not m:
-        issues.append(
-            f"Filename '{filename}' does not follow readable pattern <PREFIX>_<Manufacturer>_<Model>.csv"
-        )
-    else:
-        pfx, _mfg, model = m.group(1), m.group(2), m.group(3)
-        if pfx not in VALID_PREFIXES:
-            issues.append(f"Invalid prefix '{pfx}' in filename '{filename}'")
-        if model.endswith("_") or model.startswith("_"):
-            issues.append(f"Dangling underscore in model '{model}' in filename '{filename}'")
-        if "__" in filename:
-            issues.append(f"Double underscore in filename '{filename}'")
-        for bad_suffix in (
-            "_2.csv",
-            "_Test.csv",
-            "_draft.csv",
-            "_wip.csv",
-            "_old.csv",
-            "_copy.csv",
-        ):
-            if filename.lower().endswith(bad_suffix.lower()):
-                issues.append(f"Forbidden artifact suffix '{bad_suffix}' in filename '{filename}'")
+    if check_filename:
+        m = NAMING_PATTERN.match(filename)
+        if not m:
+            issues.append(
+                f"Filename '{filename}' does not follow readable pattern <PREFIX>_<Manufacturer>_<Model>.csv"
+            )
+        else:
+            pfx, _mfg, model = m.group(1), m.group(2), m.group(3)
+            if pfx not in VALID_PREFIXES:
+                issues.append(f"Invalid prefix '{pfx}' in filename '{filename}'")
+            if model.endswith("_") or model.startswith("_"):
+                issues.append(f"Dangling underscore in model '{model}' in filename '{filename}'")
+            if "__" in filename:
+                issues.append(f"Double underscore in filename '{filename}'")
+            for bad_suffix in (
+                "_2.csv",
+                "_Test.csv",
+                "_draft.csv",
+                "_wip.csv",
+                "_old.csv",
+                "_copy.csv",
+            ):
+                if filename.lower().endswith(bad_suffix.lower()):
+                    issues.append(
+                        f"Forbidden artifact suffix '{bad_suffix}' in filename '{filename}'"
+                    )
 
     # 2. BOM, Encoding & Line Endings Check
     try:

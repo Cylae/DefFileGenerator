@@ -35,12 +35,23 @@ def find_definition_file(root: Path, filename: str) -> Path:
     if direct.is_file():
         return direct
     if root.is_dir():
+        target_cf = filename.casefold()
+        ci_match: Path | None = None
         for dirpath, dirs, files in os.walk(root):
             dirs[:] = sorted(d for d in dirs if d != "sources")
             if filename in files:
                 candidate = Path(dirpath) / filename
                 if candidate.is_file():
                     return candidate
+            if ci_match is None:
+                for fname in sorted(files):
+                    if fname.casefold() == target_cf:
+                        candidate = Path(dirpath) / fname
+                        if candidate.is_file():
+                            ci_match = candidate
+                            break
+        if ci_match is not None:
+            return ci_match
     return direct
 
 
