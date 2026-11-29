@@ -45,6 +45,9 @@ python3 -m venv .venv
 
 ## 2. Spinning Up an Isolated Worktree
 
+> [!NOTE]
+> Inside a restricted Windows sandbox where `.git/` is read-only, use the `worktree-manager` MCP tools (`worktree_add`, `worktree_remove`, `worktree_prune`) or run `git worktree` commands outside the sandbox.
+
 ### Windows (PowerShell)
 ```powershell
 $slug = "feature-slug"
@@ -81,11 +84,11 @@ Because `.venv` has an editable install pointing at the main checkout, **forgett
    Confirm the printed path starts inside `.worktrees\<slug>`.
 3. **Avoid writing caches into read-only or shared locations** (especially in Windows AppContainer sandboxes):
    - Pytest: `-p no:cacheprovider` (or `-o cache_dir="$env:TEMP\pytest_cache"`)
-   - Ruff: `--no-cache`
+   - Ruff: `--no-cache` (note: `ruff format --check --no-cache .` also checks Python fenced code blocks inside Markdown files)
    - Mypy: `--no-incremental --cache-dir "$env:TEMP\mypy_cache"`
 4. **Disjoint Write Boundaries**:
    - Read and edit **only** files inside your assigned worktree and owned file set.
-   - Never modify `sources/` or run `generate_all(REPO_ROOT)` against live `production/` during tests.
+   - Keep all test outputs inside `tmp_path` (`output_root=tmp_path`); never modify `sources/` or run `generate_all(REPO_ROOT)` against live `production/` during tests.
    - **Never** write, modify, overwrite, or delete files on `\\WDN-FILES.WEBDYN.COM` without explicit user confirmation.
 
 ---
@@ -116,3 +119,5 @@ git worktree remove ".worktrees/$slug"
 git branch -d "wt/$slug"
 git worktree prune
 ```
+
+*(If `.git/` is read-only to the sandbox, call `worktree_remove` and `worktree_prune` via `worktree-manager` or run cleanup outside the sandbox.)*

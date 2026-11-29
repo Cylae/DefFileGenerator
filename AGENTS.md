@@ -32,9 +32,9 @@ Read the relevant `SKILL.md` before executing specialized workflows:
 | **Troubleshooting Guardrails** | [`.agent/skills/troubleshooting-guardrails/SKILL.md`](.agent/skills/troubleshooting-guardrails/SKILL.md) | Sandbox caches, `sources/` pruning, SMB probes, `.gitattributes`, `app.js` DOM traps |
 
 ### 3. Git Worktree Parallelization Protocol
-1. Spin up an isolated worktree per stream: `git worktree add .worktrees/<slug> -b wt/<slug>`.
+1. Spin up an isolated worktree per stream: `git worktree add .worktrees/<slug> -b wt/<slug>` (when `.git/` is read-only in a Windows sandbox, use `worktree-manager` MCP tools `worktree_add`/`worktree_remove`/`worktree_prune` or run git worktree commands unsandboxed).
 2. Pin CWD and `PYTHONPATH` to `<repo>\.worktrees\<slug>` and invoke the root `.venv` Python (`..\..\.venv\Scripts\python.exe`) with sandbox-safe cache flags (`-p no:cacheprovider`, `--no-cache`, `--no-incremental --cache-dir`).
-3. Enforce strict disjoint file ownership across concurrent agents; never mutate `sources/` or live `production/` from tests.
+3. Enforce strict disjoint file ownership across concurrent agents; keep all test outputs strictly in `tmp_path` (`output_root=tmp_path`) and never mutate `sources/` or live `production/` from tests.
 4. Before merging or removing a worktree, run `verify_all.py --quick` (and `--full` post-merge), resolve conflicts manually per Section 3, and clean up via `git worktree remove` + `git worktree prune`.
 
 ---

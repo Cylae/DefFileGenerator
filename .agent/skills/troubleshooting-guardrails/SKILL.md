@@ -34,6 +34,7 @@ Consult these battle-tested guardrails before modifying tests, filesystem traver
 - Always prune `sources/` when scanning definition trees, or reuse `DefFileGenerator.io_utils`:
   ```python
   from DefFileGenerator.io_utils import iter_definition_csvs, find_definition_file
+
   # Or explicitly:
   csvs = sorted(p for p in root.rglob("*.csv") if "sources" not in p.parts)
   ```
@@ -94,3 +95,57 @@ Consult these battle-tested guardrails before modifying tests, filesystem traver
      ```powershell
      node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js
      ```
+
+---
+
+## 8. Case-Insensitive Fallback in `find_definition_file()`
+
+**Symptom**: Nested `<Manufacturer>/<Range>/` directories break case-sensitive `if filename in files:` lookups across Windows and Linux (`MET_CHINT_DTSU666.csv` vs `MET_Chint_DTSU666.csv`, `INV_Goodwe_MT_Series.csv` vs `INV_GoodWe_MT_series.csv`).
+
+**Fix**:
+- Always check an exact filename match first, then fall back to a `casefold()` comparison across `files` inside `DefFileGenerator.io_utils.find_definition_file()` so lookups are deterministic on both case-sensitive Linux filesystems and Windows.
+
+---
+
+## 9. NFKD Normalization Before Regex Filtering in Tag Generation
+
+**Symptom**: Running `re.sub(r"[^a-z0-9_]", ...)` before `unicodedata.normalize("NFKD", ...)` drops accented letters instead of folding them (`Température` -> `temprature`).
+
+**Fix**:
+- Always decompose Unicode with `unicodedata.normalize("NFKD", text)` and strip combining marks (`not unicodedata.combining(ch)`) **before** applying ASCII regex filtering:
+  ```python
+  import re
+  import unicodedata
+
+  decomposed = unicodedata.normalize("NFKD", text)
+  ascii_folded = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+  slug = re.sub(r"[^a-z0-9_]+", "_", ascii_folded.lower()).strip("_")
+  ```
+
+---
+
+## 10. Ruff Formatting of Markdown Python Blocks
+
+**Symptom**: `ruff format --check --no-cache .` fails on `.agent/skills/**/*.md` or `README.md` even when no `.py` files changed, because Ruff 0.16+ checks Python fenced code blocks inside Markdown files.
+
+**Fix**:
+- Always run `ruff format --check --no-cache .` (or target `.agent/skills/`) after editing any Markdown file containing ```` ```python ```` blocks.
+
+---
+
+## 11. Custom `-o` Output Filenames vs. Production Filename Pillar
+
+**Symptom**: Explicit CLI/API `-o custom_output.csv` invocations fail filename validation when `verify_file_pillars()` enforces `<PREFIX>_<Manufacturer>_<Model>.csv` unconditionally.
+
+**Fix**:
+- Use `verify_file_pillars(..., check_filename=...)` so `production/` audits keep strict `<PREFIX>_<Manufacturer>_<Model>.csv` enforcement while explicit `-o` user destinations still certify all 5 content pillars (encoding/BOM, 11-column schema, sequential index, valid bounds/codes, unique tags).
+
+---
+
+## 12. Windows Sandbox Worktree Management
+
+**Symptom**: Inside a restricted Windows sandbox where `.git/` is read-only, `git worktree add` / `git worktree remove` fail with permission errors, and tests writing outside `tmp_path` risk dirtying the workspace.
+
+**Fix**:
+- Use the `worktree-manager` MCP tools (`worktree_add`, `worktree_remove`, `worktree_prune`) or unsandboxed `git worktree` commands when `.git/` is read-only to the terminal sandbox.
+- Keep all test outputs strictly inside `tmp_path` (`output_root=tmp_path`) so live `production/`, `Definitions/`, and `generated_definitions/` stay clean.
