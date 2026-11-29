@@ -13,6 +13,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import shutil
 import subprocess
@@ -80,20 +81,77 @@ def _run_cmd(
     return CheckResult(name=name, passed=passed, duration_s=elapsed, detail=detail)
 
 
+def _stage_package_source(stage_dir: Path) -> None:
+    """Copy minimal package source tree into stage_dir so wheel builds stay sandbox-safe."""
+    ignore = shutil.ignore_patterns("__pycache__", "*.py[cod]", ".pytest_cache", ".mypy_cache")
+    for rel_file in (
+        "pyproject.toml",
+        "README.md",
+        "LICENSE",
+        "generate_webdyn_def.py",
+        "doc_to_webdyn.py",
+    ):
+        src = REPO_ROOT / rel_file
+        if src.is_file():
+            shutil.copy2(src, stage_dir / rel_file)
+    for rel_dir in ("DefFileGenerator", "web"):
+        src_dir = REPO_ROOT / rel_dir
+        if src_dir.is_dir():
+            shutil.copytree(src_dir, stage_dir / rel_dir, ignore=ignore)
+
+
 def _check_wheel(env: dict[str, str], temp_dir: Path) -> CheckResult:
     """Build a wheel into temp_dir and verify packaged runtime assets."""
     name = "Wheel Packaging"
     wheel_dir = temp_dir / "dist"
+    stage_dir = temp_dir / "pkg_src"
     wheel_dir.mkdir(parents=True, exist_ok=True)
-    cmd = [sys.executable, "-m", "pip", "wheel", ".", "--no-deps", "--wheel-dir", str(wheel_dir)]
+    stage_dir.mkdir(parents=True, exist_ok=True)
+    _stage_package_source(stage_dir)
+
+    uv_cmd = _resolve_tool("uv")
+    if importlib.util.find_spec("pip") is not None:
+        cmd = [
+            sys.executable,
+            "-m",
+            "pip",
+            "wheel",
+            str(stage_dir),
+            "--no-deps",
+            "--no-build-isolation",
+            "--wheel-dir",
+            str(wheel_dir),
+        ]
+    elif importlib.util.find_spec("setuptools") is not None:
+        cmd = [
+            sys.executable,
+            "-c",
+            "import sys; from setuptools import build_meta; build_meta.build_wheel(sys.argv[1])",
+            str(wheel_dir),
+        ]
+    elif uv_cmd is not None:
+        cmd = [
+            *uv_cmd,
+            "build",
+            "--wheel",
+            "--no-build-isolation",
+            "--python",
+            sys.executable,
+            "--out-dir",
+            str(wheel_dir),
+            str(stage_dir),
+        ]
+    else:
+        return CheckResult(name, False, 0.0, "FAIL (no pip, setuptools, or uv found)")
+
     print(f"\n==> [{name}] {' '.join(cmd)}")
     start = time.monotonic()
-    proc = subprocess.run(cmd, cwd=str(REPO_ROOT), env=env, capture_output=True, text=True)
+    proc = subprocess.run(cmd, cwd=str(stage_dir), env=env, capture_output=True, text=True)
     elapsed = time.monotonic() - start
     if proc.returncode != 0:
         print(proc.stdout)
         print(proc.stderr)
-        return CheckResult(name, False, elapsed, f"FAIL (pip wheel exit {proc.returncode})")
+        return CheckResult(name, False, elapsed, f"FAIL (wheel build exit {proc.returncode})")
 
     wheels = list(wheel_dir.glob("*.whl"))
     if len(wheels) != 1:

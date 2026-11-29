@@ -665,3 +665,30 @@ class TestSunSpecTopologiesAndDiscoveryURL:
         assert called_filename.lower().endswith(".csv"), (
             f"Expected orchestrator to derive .csv extension from final_url, got {called_filename!r}"
         )
+
+    def test_verify_file_pillars_check_filename_toggle(self, tmp_path: Path) -> None:
+        """Verify check_filename=False validates all content pillars while allowing custom names."""
+        custom_csv = tmp_path / "custom_export.csv"
+        valid_bytes = (
+            b"Modbus;Inverter;Vendor;Model;;;;;;;\r\n"
+            b"1;3;40001;U16;;Grid Voltage;U_AC_1;0.100000;0.000000;V;4\r\n"
+        )
+        custom_csv.write_bytes(valid_bytes)
+
+        ok_default, issues_default = verify_file_pillars(custom_csv, strict_crlf=True)
+        assert not ok_default
+        assert any("does not follow readable pattern" in iss for iss in issues_default)
+
+        ok_custom, issues_custom = verify_file_pillars(
+            custom_csv, strict_crlf=True, check_filename=False
+        )
+        assert ok_custom, f"Unexpected content pillar errors: {issues_custom}"
+
+        # Content pillar violations must still fail even when check_filename=False
+        bad_bom_csv = tmp_path / "custom_bom.csv"
+        bad_bom_csv.write_bytes(b"\xef\xbb\xbf" + valid_bytes)
+        ok_bom, issues_bom = verify_file_pillars(
+            bad_bom_csv, strict_crlf=True, check_filename=False
+        )
+        assert not ok_bom
+        assert any("BOM" in iss for iss in issues_bom)

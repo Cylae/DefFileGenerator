@@ -4,7 +4,7 @@
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/Platform-Windows%2011%20%7C%20Linux%20%7C%20macOS-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Platforms" />
   <img src="https://img.shields.io/badge/Version-0.4.0-blue?style=for-the-badge" alt="Version 0.4.0" />
-  <img src="https://img.shields.io/badge/Tests-4732%20tests-brightgreen?style=for-the-badge&logo=pytest&logoColor=white" alt="Tests: 4732 tests" />
+  <img src="https://img.shields.io/badge/Tests-4739%20tests-brightgreen?style=for-the-badge&logo=pytest&logoColor=white" alt="Tests: 4739 tests" />
   <img src="https://img.shields.io/badge/Production-1194%20certified-brightgreen?style=for-the-badge" alt="Production: 1194 certified" />
   <img src="https://img.shields.io/badge/Type%20Check-Mypy%20Strict-blue?style=for-the-badge" alt="Mypy Strict" />
   <img src="https://img.shields.io/badge/Code%20Style-Ruff-black?style=for-the-badge" alt="Ruff" />
@@ -81,7 +81,7 @@ The **v0.4.0** release delivers major industrial equipment suites, enhanced secu
   - Full automated validation of **1,194 production definition files** (plus companion WebdynSun `.ini` profiles) across 5 non-negotiable pillars: exact 11-column header, sequential 1-based indexing, valid Modbus address ranges (0..65535), zero duplicate tags, and strict UTF-8 without BOM.
 - 🏛️ **Autonomous Engineering Audit & 29 Remediated Findings (FIND-001 through FIND-029)**:
   - Zero open in-scope defects across static analysis, typing, security, runtime, and packaging.
-  - Test suite expanded to **4,732 collected automated tests** across unit, integration, adversarial fuzzing, and E2E contract suites.
+  - Test suite expanded to **4,739 collected automated tests** across unit, integration, adversarial fuzzing, and E2E contract suites.
 - 🔋 **Dyness DH-Series Commercial & Industrial BESS Generator**:
   - Full end-to-end parsing of Dyness DH-Series Modbus protocol (V1.0 - V2.2) and automated WebdynSunPM CSV definition generation.
   - Dedicated models: `DH200Y` (Liquid-Cooled 232 kWh, 260 cells, 80 temperature probes), `DH200F` (Air-Cooled 215 kWh, 240 cells, 60 temps), `DH100F` (Air-Cooled 100 kWh, 240 cells, 60 temps), and `DH_Series_Generic` (Universal superset).
@@ -796,7 +796,7 @@ The codebase is protected by automated unit, integration, frontend contract, and
 .\.venv\Scripts\python.exe .agent/skills/verification-and-e2e/scripts/verify_all.py --quick
 .\.venv\Scripts\python.exe .agent/skills/verification-and-e2e/scripts/verify_all.py --full
 
-# 2. Run the entire test suite with branch coverage (4,732 tests collected):
+# 2. Run the entire test suite with branch coverage (4,739 tests collected):
 .\.venv\Scripts\python.exe -m pytest -p no:cacheprovider --cov=DefFileGenerator --cov=web
 
 # 3. Check code style and formatting:
@@ -864,7 +864,7 @@ DefFileGenerator/
 │
 ├── ⚙️ 3. CŒUR LOGICIEL, SCRIPTS & APPLICATION WEB
 │   ├── DefFileGenerator/           # Package Python (parseurs, extraction, normalisation, tags SunPM)
-│   │   ├── tests/                  # Suite de validation exhaustive (4 732 tests collectés)
+│   │   ├── tests/                  # Suite de validation exhaustive (4 739 tests collectés)
 │   │   ├── extractor.py            # Parseur multi-format universel (PDF, Excel, CSV, XML)
 │   │   ├── def_gen.py              # Générateur et validateur des 11 colonnes Webdyn
 │   │   ├── knowledge_miner.py      # Inférence sémantique des tags SunPM (1,280,000+ registres)
