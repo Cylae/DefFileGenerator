@@ -17,6 +17,7 @@ Validates:
 """
 
 import csv
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -378,18 +379,32 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
         """Verify that DefFileGenerator.sma_definitions_engine.generate_all_sma_definitions is 100% idempotent."""
         from DefFileGenerator.sma_definitions_engine import generate_all_sma_definitions
 
-        # Initial snapshot
-        first_run = generate_all_sma_definitions(REPO_ROOT)
-        first_bytes = {f: f.read_bytes() for f in first_run.values()}
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp_root = Path(tmp_dir)
 
-        # Second run
-        second_run = generate_all_sma_definitions(REPO_ROOT)
-        for fname, fpath in second_run.items():
-            self.assertEqual(
-                first_bytes[fpath],
-                fpath.read_bytes(),
-                f"Multi-run idempotency violated for {fname}",
-            )
+            # Initial snapshot (strictly hermetic inside tmp_root, never touching REPO_ROOT)
+            first_run = generate_all_sma_definitions(REPO_ROOT, output_root=tmp_root)
+            self.assertTrue(first_run, "Expected at least one generated SMA definition")
+            for fpath in first_run.values():
+                self.assertTrue(
+                    fpath.is_relative_to(tmp_root),
+                    f"Output escaped temp directory: {fpath}",
+                )
+            first_bytes = {f: f.read_bytes() for f in first_run.values()}
+
+            # Second run
+            second_run = generate_all_sma_definitions(REPO_ROOT, output_root=tmp_root)
+            self.assertEqual(set(first_run.keys()), set(second_run.keys()))
+            for fname, fpath in second_run.items():
+                self.assertTrue(
+                    fpath.is_relative_to(tmp_root),
+                    f"Output escaped temp directory: {fpath}",
+                )
+                self.assertEqual(
+                    first_bytes[fpath],
+                    fpath.read_bytes(),
+                    f"Multi-run idempotency violated for {fname}",
+                )
 
     def test_sma_stp_125_70_core2_specifications(self) -> None:
         """Verify SMA Sunny Tripower CORE2 125kW (STP 125-70) specific domain contracts."""
