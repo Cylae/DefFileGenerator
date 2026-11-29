@@ -20,6 +20,7 @@ import unittest
 from pathlib import Path
 
 from DefFileGenerator.def_gen import Generator
+from DefFileGenerator.io_utils import iter_definition_csvs
 from DefFileGenerator.knowledge_miner import (
     DatasetKnowledge,
     get_active_knowledge,
@@ -50,7 +51,7 @@ class TestWave29MassiveReportingAndValidation(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.generator = Generator()
         cls.knowledge = get_active_knowledge()
-        cls.tagged_files = sorted(TAGGED_DIR.glob("*.csv")) if TAGGED_DIR.is_dir() else []
+        cls.tagged_files = iter_definition_csvs(TAGGED_DIR)
 
     def setUp(self) -> None:
         self.temp_dir = tempfile.TemporaryDirectory()

@@ -5,9 +5,12 @@ Unit tests for DefFileGenerator.io_utils filesystem safeguards and helper functi
 import os
 import tempfile
 import unittest
+from pathlib import Path
 
 from DefFileGenerator.io_utils import (
     definition_preview,
+    find_definition_file,
+    iter_definition_csvs,
     paths_refer_to_same_file,
     staged_text_output,
 )
@@ -94,6 +97,114 @@ class TestIOUtils(unittest.TestCase):
                     raise RuntimeError("Simulated crash during write")
 
             self.assertFalse(os.path.exists(target_path_err))
+
+    def test_iter_definition_csvs_nested_and_prunes_sources(self) -> None:
+        """Verifies iter_definition_csvs traverses nested folders and prunes sources/ trees."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            root_csv = root / "INV_Root.csv"
+            nested_csv = root / "SMA" / "Tripower" / "INV_SMA_STP.csv"
+            other_ext = root / "SMA" / "Tripower" / "INV_SMA_STP.ini"
+            root_sources_csv = root / "sources" / "raw.csv"
+            nested_sources_csv = root / "SMA" / "sources" / "nested_dir" / "manual.csv"
+
+            for path in (
+                root_csv,
+                nested_csv,
+                other_ext,
+                root_sources_csv,
+                nested_sources_csv,
+            ):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("dummy\n", encoding="utf-8")
+
+            found = iter_definition_csvs(root)
+            self.assertEqual(found, sorted([root_csv, nested_csv]))
+
+            filtered = iter_definition_csvs(root, pattern="INV_SMA_*.csv")
+            self.assertEqual(filtered, [nested_csv])
+
+            self.assertEqual(iter_definition_csvs(root / "nonexistent"), [])
+
+    def test_find_definition_file_exact_direct_and_nested(self) -> None:
+        """Verifies find_definition_file resolves direct matches and nested <Manufacturer>/<Range>/ files."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            direct_file = root / "INV_Direct.csv"
+            direct_file.write_text("direct\n", encoding="utf-8")
+
+            nested_file = root / "Fronius" / "Primo" / "INV_Fronius_Primo.csv"
+            nested_file.parent.mkdir(parents=True, exist_ok=True)
+            nested_file.write_text("nested\n", encoding="utf-8")
+
+            self.assertEqual(find_definition_file(root, "INV_Direct.csv"), direct_file)
+
+            resolved_nested = find_definition_file(root, "INV_Fronius_Primo.csv")
+            self.assertEqual(resolved_nested, nested_file)
+            self.assertEqual(resolved_nested.name, "INV_Fronius_Primo.csv")
+
+            missing = find_definition_file(root, "INV_Does_Not_Exist.csv")
+            self.assertEqual(missing, root / "INV_Does_Not_Exist.csv")
+            self.assertFalse(missing.exists())
+
+    def test_find_definition_file_case_insensitive_fallback(self) -> None:
+        """Verifies find_definition_file falls back to case-insensitive match when exact name is absent."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            nested_file = root / "Chint" / "Meters" / "MET_Chint_DTSU666.csv"
+            nested_file.parent.mkdir(parents=True, exist_ok=True)
+            nested_file.write_text("meter\n", encoding="utf-8")
+
+            resolved = find_definition_file(root, "MET_CHINT_DTSU666.csv")
+            self.assertEqual(resolved, nested_file)
+            self.assertEqual(resolved.parent, nested_file.parent)
+            self.assertEqual(resolved.name, "MET_Chint_DTSU666.csv")
+
+    def test_find_definition_file_prefers_exact_over_case_insensitive_in_subdirs(self) -> None:
+        """Verifies exact filename match in another subdirectory beats earlier case-insensitive match."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            case_variant = root / "AAA_Brand" / "Range1" / "MET_Chint_DTSU666.csv"
+            exact_match = root / "ZZZ_Brand" / "Range2" / "MET_CHINT_DTSU666.csv"
+            for path in (case_variant, exact_match):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("data\n", encoding="utf-8")
+
+            resolved = find_definition_file(root, "MET_CHINT_DTSU666.csv")
+            self.assertEqual(resolved, exact_match)
+            self.assertEqual(resolved.parent, exact_match.parent)
+            self.assertEqual(resolved.name, "MET_CHINT_DTSU666.csv")
+
+    def test_find_definition_file_prunes_sources_directories(self) -> None:
+        """Verifies find_definition_file never returns matches inside sources/ subdirectories."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            sources_only = root / "SMA" / "sources" / "INV_SourcesOnly.csv"
+            sources_only.parent.mkdir(parents=True, exist_ok=True)
+            sources_only.write_text("raw\n", encoding="utf-8")
+
+            resolved_missing = find_definition_file(root, "INV_SourcesOnly.csv")
+            self.assertEqual(resolved_missing, root / "INV_SourcesOnly.csv")
+            self.assertFalse(resolved_missing.exists())
+
+            root_sources_only = root / "sources" / "INV_RootSourcesOnly.csv"
+            root_sources_only.parent.mkdir(parents=True, exist_ok=True)
+            root_sources_only.write_text("raw\n", encoding="utf-8")
+
+            resolved_root_missing = find_definition_file(root, "INV_RootSourcesOnly.csv")
+            self.assertEqual(resolved_root_missing, root / "INV_RootSourcesOnly.csv")
+            self.assertFalse(resolved_root_missing.exists())
+
+            # When a copy exists inside sources/ and outside sources/, only outside copy is returned
+            in_sources = root / "AAA" / "sources" / "INV_Valid.csv"
+            in_prod = root / "ZZZ" / "Range" / "INV_Valid.csv"
+            for path in (in_sources, in_prod):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("data\n", encoding="utf-8")
+
+            resolved_valid = find_definition_file(root, "INV_Valid.csv")
+            self.assertEqual(resolved_valid, in_prod)
+            self.assertEqual(resolved_valid.parent, in_prod.parent)
 
 
 if __name__ == "__main__":

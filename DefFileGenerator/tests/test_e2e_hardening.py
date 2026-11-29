@@ -443,6 +443,44 @@ class TestEncodingAndNormalizationQuirks:
         assert rows[2][6] == "energie_reactive_totale"
         assert "°C" in rows[1][9]
 
+    def test_process_rows_multilingual_diacritics_nfkd_folding(self) -> None:
+        """Verify French, German, and Spanish diacritics fold to ASCII base letters instead of dropping."""
+        gen = Generator()
+        rows = [
+            {
+                "Address": "40001",
+                "Name": "Température Onduleur",
+                "Type": "I16",
+                "RegisterType": "3",
+            },
+            {
+                "Address": "40002",
+                "Name": "Énergie Réactive Totale",
+                "Type": "U32",
+                "RegisterType": "3",
+            },
+            {
+                "Address": "40004",
+                "Name": "Überspannung Netz",
+                "Type": "U16",
+                "RegisterType": "3",
+            },
+            {
+                "Address": "40005",
+                "Name": "Señal Corriente",
+                "Type": "U16",
+                "RegisterType": "3",
+            },
+        ]
+        processed = list(gen.process_rows(rows))
+        tags = [row["Tag"] for row in processed]
+        assert tags == [
+            "temperature_onduleur",
+            "energie_reactive_totale",
+            "uberspannung_netz",
+            "senal_corriente",
+        ]
+
 
 # ==============================================================================
 # 5. CROSS-PLATFORM PATH HANDLING & TRAVERSAL DEFENSE
