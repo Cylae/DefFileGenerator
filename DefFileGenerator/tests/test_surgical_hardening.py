@@ -15,7 +15,7 @@ from DefFileGenerator.def_gen import Generator
 class TestPackagingContract(unittest.TestCase):
     def test_requires_python_matches_runtime_syntax_floor(self):
         dist = importlib.metadata.distribution("def-file-generator")
-        self.assertEqual(dist.metadata["Requires-Python"], ">=3.10")
+        self.assertEqual(dist.metadata["Requires-Python"], ">=3.11")
 
 
 class TestBitfieldIntegrity(unittest.TestCase):

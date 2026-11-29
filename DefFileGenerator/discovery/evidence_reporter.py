@@ -26,7 +26,7 @@ class EvidenceReporter:
         fetch_result: FetchResult,
         validation: ValidationOutcome,
     ) -> str:
-        timestamp_utc = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        timestamp_utc = datetime.datetime.now(datetime.UTC).isoformat()
         total_regs = len(model.registers)
 
         md_lines = [

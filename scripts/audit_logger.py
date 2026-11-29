@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -50,7 +50,7 @@ def log_event(
     """
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
 
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     def_hashes = {}
     for d in definitions:
         p = WORKSPACE_DIR / "production" / d
@@ -142,7 +142,7 @@ def rebuild_audit_ledger():
             "- `tagged_definitions/` (télémétrie balisée)",
             "- `generated_definitions/` (générations unifiées)",
             "",
-            f"*Dernière mise à jour du journal : {datetime.now(timezone.utc).isoformat()}*",
+            f"*Dernière mise à jour du journal : {datetime.now(UTC).isoformat()}*",
         ]
     )
 

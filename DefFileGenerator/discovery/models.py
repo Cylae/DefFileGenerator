@@ -5,13 +5,13 @@ Decouples extraction, normalization, and validation from specific gateway CSV fo
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from pydantic import BaseModel, Field
 
 
-class ProtocolTransport(str, Enum):
+class ProtocolTransport(StrEnum):
     MODBUS = "Modbus"
     MODBUS_RTU = "Modbus"
     MODBUS_TCP = "Modbus"
@@ -19,21 +19,21 @@ class ProtocolTransport(str, Enum):
     SUNSPEC_TCP = "sunspecTCP"
 
 
-class RegisterSpace(str, Enum):
+class RegisterSpace(StrEnum):
     HOLDING_REGISTER = "holding_register"  # FC03 / FC06 / FC16
     INPUT_REGISTER = "input_register"  # FC04
     COIL = "coil"  # FC01 / FC05 / FC15
     DISCRETE_INPUT = "discrete_input"  # FC02
 
 
-class Endianness(str, Enum):
+class Endianness(StrEnum):
     BIG_ENDIAN = "BE"  # Standard Modbus (AB / ABCD)
     LITTLE_ENDIAN = "LE"  # Word reversed (BA / CDAB)
     MID_BIG_ENDIAN = "MBE"  # Byte swapped within word
     MID_LITTLE_ENDIAN = "MLE"  # Word swapped, byte preserved
 
 
-class RegisterDataType(str, Enum):
+class RegisterDataType(StrEnum):
     U16 = "U16"
     S16 = "S16"
     U32 = "U32"
@@ -116,7 +116,7 @@ class DocumentCandidate(BaseModel):
     sha256_preview: str | None = None
 
 
-class FetchOutcome(str, Enum):
+class FetchOutcome(StrEnum):
     SUCCESS = "success"
     BLOCKED_SSRF = "blocked_ssrf"
     RATE_LIMITED = "rate_limited"
@@ -135,7 +135,7 @@ class FetchResult(BaseModel):
     error_message: str | None = None
 
 
-class ValidationStatus(str, Enum):
+class ValidationStatus(StrEnum):
     VALIDATED_OFFLINE = "VALIDATED_OFFLINE"
     REVIEW_REQUIRED = "REVIEW_REQUIRED"
     AMBIGUOUS_MODEL = "AMBIGUOUS_MODEL"
@@ -153,6 +153,6 @@ class ValidationOutcome(BaseModel):
     reconciliation: dict[str, int] = Field(default_factory=dict)
 
 
-class ExportTarget(str, Enum):
+class ExportTarget(StrEnum):
     WEBDYN_SUNPM = "webdyn_sunpm"
     WEBDYN_CLASSIC = "webdyn_classic"

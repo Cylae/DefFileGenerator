@@ -7,7 +7,7 @@ name = "def-file-generator"
 version = "0.4.0"
 description = "Extract Modbus register maps and generate WebdynSunPM definition CSV files."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 authors = [{name = "Cylae"}]
 dependencies = [
@@ -63,7 +63,7 @@ testpaths = ["DefFileGenerator/tests"]
 addopts = "-ra"
 
 [tool.ruff]
-target-version = "py310"
+target-version = "py311"
 line-length = 100
 exclude = ["scratch", "stress_test_data", "torture_test", ".worktrees"]
 
@@ -108,3 +108,10 @@ show_missing = true
 
 [tool.coverage.html]
 directory = "htmlcov"
+
+[tool.uv]
+constraint-dependencies = [
+  "certifi>=2026.10.18",
+  "pillow>=13.0.0",
+  "setuptools>=84.1.0",
+]

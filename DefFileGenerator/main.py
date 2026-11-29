@@ -1254,7 +1254,7 @@ def commit_command(args: argparse.Namespace) -> None:
     path = getattr(args, "path", "production")
     msg = getattr(args, "message", None) or getattr(args, "pos_message", None)
     if not msg:
-        now_str = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+        now_str = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d %H:%M:%S UTC")
         msg = f"Snapshot of {path} definitions ({now_str})"
     author = (
         getattr(args, "author", None)

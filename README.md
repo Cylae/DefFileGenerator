@@ -1,7 +1,7 @@
 # WebdynSunPM DefFileGenerator & Documentation Parser
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/Platform-Windows%2011%20%7C%20Linux%20%7C%20macOS-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Platforms" />
   <img src="https://img.shields.io/badge/Version-0.4.0-blue?style=for-the-badge" alt="Version 0.4.0" />
   <img src="https://img.shields.io/badge/Tests-4739%20tests-brightgreen?style=for-the-badge&logo=pytest&logoColor=white" alt="Tests: 4739 tests" />
@@ -193,12 +193,12 @@ Want to install the modifiable Python package, run the CLI, or use the local web
    python --version
    ```
 4. Check the output:
-   - If you see `Python 3.10.x`, `Python 3.11.x`, `Python 3.12.x`, or `Python 3.13.x`: **Great! Skip directly to Step 2.**
+   - If you see `Python 3.11.x`, `Python 3.12.x`, `Python 3.13.x`, or `Python 3.14.x`: **Great! Skip directly to Step 2.**
    - If Windows opens the Microsoft Store or prints *"'python' is not recognized"*: **Proceed to Step 1 below.**
 
 #### Step 1: Install Python (Watch out for the #1 beginner trap!)
 1. Visit the official Python download page: [python.org/downloads](https://www.python.org/downloads/).
-2. Click the yellow button **Download Python** (version $\ge$ 3.10).
+2. Click the yellow button **Download Python** (version $\ge$ 3.11).
 3. Run the downloaded installer `.exe` file.
 4. ⚠️ **ATTENTION — THE MOST CRITICAL STEP:**  
    At the very bottom of the first installer screen, **you MUST check the box:**  

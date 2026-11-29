@@ -113,7 +113,7 @@ class DefinitionVersionControl:
             initial_index: dict[str, Any] = {
                 "head": None,
                 "commits": [],
-                "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                "created_at": datetime.datetime.now(datetime.UTC).isoformat(),
             }
             self._write_json_atomic(self.index_file, initial_index)
 
@@ -287,7 +287,7 @@ class DefinitionVersionControl:
             }
 
             # Generate unique deterministic commit ID
-            now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
+            now_iso = datetime.datetime.now(datetime.UTC).isoformat()
             manifest_digest = hashlib.sha256(
                 "".join(f"{k}:{v.sha256}" for k, v in sorted(current_manifest.items())).encode(
                     "utf-8"
@@ -604,7 +604,7 @@ class DefinitionVersionControl:
             tag_data = {
                 "name": tag_name,
                 "commit_id": cid,
-                "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                "created_at": datetime.datetime.now(datetime.UTC).isoformat(),
                 "description": description,
             }
             tag_file = self.tags_dir / f"{tag_name}.json"

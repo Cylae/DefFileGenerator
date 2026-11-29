@@ -17,7 +17,7 @@ import hashlib
 import json
 import os
 import shutil
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 WORKSPACE_DIR = Path(__file__).resolve().parent.parent
@@ -741,7 +741,7 @@ def scan_and_index_sources():
                 "protocol_details": proto_meta,
                 "models_covered": [model.replace("_", " ")],
                 "definitions_generated": defs,
-                "indexed_at": datetime.now(timezone.utc).isoformat(),
+                "indexed_at": datetime.now(UTC).isoformat(),
             }
             documents.append(doc_entry)
 
@@ -752,7 +752,7 @@ def scan_and_index_sources():
 
     manifest = {
         "schema_version": "2.0.0",
-        "last_updated": datetime.now(timezone.utc).isoformat(),
+        "last_updated": datetime.now(UTC).isoformat(),
         "total_documents": len(documents),
         "total_manufacturers": len(set(d["manufacturer"] for d in documents)),
         "documents": documents,

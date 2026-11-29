@@ -7,7 +7,7 @@ sentinel null-values, and generation modes for Webdyn definition files.
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 # SunSpec Magic Marker: 'SunS' = 0x5375, 0x6E53 (Big-Endian uint32 0x53756E53 = 1399748179)
 SUNS_MAGIC_STR: str = "SunS"
@@ -73,7 +73,7 @@ DER_700_DC_PORTS: frozenset[int] = frozenset({714})
 STORAGE_BESS_MODELS: frozenset[int] = frozenset({124, 802, 803, 804, 805})
 
 
-class SunSpecCliMode(str, Enum):
+class SunSpecCliMode(StrEnum):
     """Execution modes for SunSpec definition generation."""
 
     AUTO = "auto"  # Generate when technically relevant and confirmed
@@ -81,14 +81,14 @@ class SunSpecCliMode(str, Enum):
     OFF = "off"  # Strictly skip SunSpec generation
 
 
-class SunSpecProfileGeneration(str, Enum):
+class SunSpecProfileGeneration(StrEnum):
     """Mutually exclusive SunSpec architectural profiles."""
 
     LEGACY = "Legacy"  # Models 1 + 101/102/103 + 120-126 + 160
     DER700 = "DER700"  # Models 1 + 701, 702, 704, 714
 
 
-class SunSpecTopology(str, Enum):
+class SunSpecTopology(StrEnum):
     """AC and DC electrical topologies."""
 
     SINGLE_PHASE = "SinglePhase"
