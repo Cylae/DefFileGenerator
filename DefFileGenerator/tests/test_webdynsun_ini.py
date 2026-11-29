@@ -27,10 +27,46 @@ class TestWebdynSunIni(unittest.TestCase):
         """Verify U16/I32/F32_W/STRING mapping, signedness, and 1-based varPosition."""
         rows = [
             ["1", "3", "39000", "U16", "", "Model ID", "MODEL", "1.000000", "0.000000", "", "4"],
-            ["2", "3", "39001", "I32", "", "Rated Power", "P_NOM", "0.001000", "0.000000", "kW", "4"],
+            [
+                "2",
+                "3",
+                "39001",
+                "I32",
+                "",
+                "Rated Power",
+                "P_NOM",
+                "0.001000",
+                "0.000000",
+                "kW",
+                "4",
+            ],
             ["3", "3", "39003", "F32_W", "", "Freq", "FREQ", "1.000000", "0.000000", "Hz", "9"],
-            ["4", "3", "46001", "U16", "", "Power Limit", "CMD_PLIM", "1.000000", "0.000000", "%", "1"],
-            ["5", "3", "30000_32", "STRING", "", "Serial Number", "SERIAL", "1.000000", "0.000000", "", "4"],
+            [
+                "4",
+                "3",
+                "46001",
+                "U16",
+                "",
+                "Power Limit",
+                "CMD_PLIM",
+                "1.000000",
+                "0.000000",
+                "%",
+                "1",
+            ],
+            [
+                "5",
+                "3",
+                "30000_32",
+                "STRING",
+                "",
+                "Serial Number",
+                "SERIAL",
+                "1.000000",
+                "0.000000",
+                "",
+                "4",
+            ],
         ]
         ini_text, skipped = render_webdynsun_ini_from_rows(rows)
         self.assertEqual(skipped, [])
@@ -50,11 +86,25 @@ class TestWebdynSunIni(unittest.TestCase):
     def test_64bit_not_silently_truncated(self) -> None:
         """Verify U64/I64/F64 are explicitly documented as skipped rather than truncated."""
         rows = [
-            ["1", "3", "100", "U64", "", "Total Energy 64", "E_TOT", "1.000000", "0.000000", "kWh", "4"],
+            [
+                "1",
+                "3",
+                "100",
+                "U64",
+                "",
+                "Total Energy 64",
+                "E_TOT",
+                "1.000000",
+                "0.000000",
+                "kWh",
+                "4",
+            ],
         ]
         ini_text, skipped = render_webdynsun_ini_from_rows(rows)
         self.assertEqual(len(skipped), 1)
-        self.assertIn("# NOTE: Skipped unsupported WebdynSun type/address: Total Energy 64", ini_text)
+        self.assertIn(
+            "# NOTE: Skipped unsupported WebdynSun type/address: Total Energy 64", ini_text
+        )
 
     def test_verify_rejects_bad_ini(self) -> None:
         """Verify validator catches malformed varType, out-of-range registers, and BOM."""
@@ -99,7 +149,9 @@ class TestWebdynSunIni(unittest.TestCase):
             rng_dir = fox_root / rng
             csvs = list(rng_dir.glob("*.csv"))
             self.assertGreater(len(csvs), 0, f"No CSVs in FoxESS/{rng}")
-            self.assertTrue((rng_dir / "sources" / "README.md").is_file(), f"Missing sources README in {rng}")
+            self.assertTrue(
+                (rng_dir / "sources" / "README.md").is_file(), f"Missing sources README in {rng}"
+            )
             for c in csvs:
                 ini = c.with_suffix(".ini")
                 self.assertTrue(ini.is_file(), f"Missing .ini for {c}")

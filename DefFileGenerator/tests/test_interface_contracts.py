@@ -328,7 +328,10 @@ def test_gui_rejects_overwriting_source_even_through_hardlink(tmp_path, alias):
     source.write_text("Address,Name,Type\n100,N,U16\n", encoding="utf-8")
     output = tmp_path / "alias.csv" if alias else source
     if alias:
-        os.link(source, output)
+        try:
+            os.link(source, output)
+        except OSError as exc:
+            pytest.skip(f"Hard links unavailable: {exc}")
     app = _headless_app(source, output)
     with (
         patch.object(gui_module.messagebox, "showerror") as error,
@@ -397,7 +400,10 @@ def test_cli_never_overwrites_source_even_with_force(tmp_path, command, alias):
     source.write_text(original, encoding="utf-8")
     destination = tmp_path / "alias.csv" if alias else source
     if alias:
-        os.link(source, destination)
+        try:
+            os.link(source, destination)
+        except OSError as exc:
+            pytest.skip(f"Hard links unavailable: {exc}")
     args = [command, str(source), "-o", str(destination), "--force"]
     if command != "extract":
         args.extend(["--manufacturer", "M", "--model", "X"])

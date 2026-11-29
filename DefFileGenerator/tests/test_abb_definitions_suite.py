@@ -22,7 +22,6 @@ import csv
 from pathlib import Path
 
 from DefFileGenerator.io_utils import find_definition_file
-
 from DefFileGenerator.production_governor import verify_file_pillars
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -80,7 +79,9 @@ class TestAbbDefinitionsSuite:
                 assert header[3] == model
 
                 rows = list(reader)
-                assert len(rows) >= 900, f"Expected at least 900 registers for {model}, got {len(rows)}"
+                assert len(rows) >= 900, (
+                    f"Expected at least 900 registers for {model}, got {len(rows)}"
+                )
 
     def test_pvs800_central_inverter_spec(self) -> None:
         """Verify PVS800-57B utility central inverter registers and telemetry."""
@@ -159,6 +160,6 @@ class TestAbbDefinitionsSuite:
             for target_name in ["Definitions", "generated_definitions", "tagged_definitions"]:
                 target_file = find_definition_file(REPO_ROOT / target_name, filename)
                 assert target_file.is_file(), f"Missing mirror file in {target_name}: {filename}"
-                assert (
-                    target_file.read_bytes() == prod_bytes
-                ), f"Mismatch between production and {target_name} for {filename}"
+                assert target_file.read_bytes() == prod_bytes, (
+                    f"Mismatch between production and {target_name} for {filename}"
+                )

@@ -7,6 +7,7 @@ import os
 import queue
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import DefFileGenerator.gui as gui_module
@@ -345,8 +346,36 @@ class TestDefFileGenApp(unittest.TestCase):
 
     def test_excel_sheets_inspection_and_selector(self) -> None:
         """Verifies multi-sheet Excel inspection and automatic dropdown options."""
-        mars_path = r"C:\Users\Cylae\Downloads\MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
-        if os.path.exists(mars_path):
+        repo_root = Path(__file__).resolve().parent.parent.parent
+        mars_file = (
+            repo_root / "stress_test_data" / "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
+        )
+        tmp_dir_ctx = None
+        try:
+            if not mars_file.exists():
+                from openpyxl import Workbook
+
+                tmp_dir_ctx = tempfile.TemporaryDirectory()
+                mars_file = (
+                    Path(tmp_dir_ctx.name) / "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
+                )
+                wb = Workbook()
+                ws0 = wb.active
+                ws0.title = "LC Information"
+                ws0.append(["Address", "Name", "Type"])
+                ws0.append(["40001", "Voltage", "U16"])
+                for sheet_name in (
+                    "Rack and Cell Information",
+                    "PCS Information",
+                    "BMS Alarms",
+                    "Thermal Control",
+                    "System Status",
+                ):
+                    ws = wb.create_sheet(sheet_name)
+                    ws.append(["Address", "Name", "Type"])
+                wb.save(mars_file)
+
+            mars_path = str(mars_file)
             sheets = gui_module._inspect_excel_sheets(mars_path)
             self.assertGreater(len(sheets), 5)
             self.assertIn("LC Information", sheets)
@@ -366,6 +395,9 @@ class TestDefFileGenApp(unittest.TestCase):
                 self.assertIn("📄 All Sheets (Merged)", vals)
                 self.assertIn("📑 LC Information", vals)
                 self.assertIn("📑 Rack and Cell Information", vals)
+        finally:
+            if tmp_dir_ctx is not None:
+                tmp_dir_ctx.cleanup()
 
 
 class TestMainCLIGUIDispatch(unittest.TestCase):

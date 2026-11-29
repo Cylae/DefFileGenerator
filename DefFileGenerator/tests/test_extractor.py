@@ -1,4 +1,5 @@
 import os
+import tempfile
 import unittest
 
 try:
@@ -22,10 +23,12 @@ from DefFileGenerator.extractor import Extractor, peek_generator
 
 class TestExtractor(unittest.TestCase):
     def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmpdir = self._tmp.name
         self.extractor = Extractor()
-        self.excel_file = "test_registers.xlsx"
-        self.pdf_file = "test_registers.pdf"
-        self.mapping_file = "test_mapping.json"
+        self.excel_file = os.path.join(self.tmpdir, "test_registers.xlsx")
+        self.pdf_file = os.path.join(self.tmpdir, "test_registers.pdf")
+        self.mapping_file = os.path.join(self.tmpdir, "test_mapping.json")
 
         # Create dummy Excel
         if HAS_OPENPYXL:
@@ -54,9 +57,7 @@ class TestExtractor(unittest.TestCase):
             doc.build(elements)
 
     def tearDown(self):
-        for f in [self.excel_file, self.pdf_file, self.mapping_file]:
-            if os.path.exists(f):
-                os.remove(f)
+        self._tmp.cleanup()
 
     def test_peek_generator(self):
         gen = (i for i in range(3))

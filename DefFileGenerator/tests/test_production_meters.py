@@ -207,9 +207,9 @@ class TestProductionMetersSuite:
 
     def test_schneider_meter_ecosystem(self) -> None:
         """Deep domain audit of Schneider iEM31xx/35xx and PM series definitions."""
-        schneider_iem_files = iter_definition_csvs(PROD_DIR, "MET_Schneider_iem3*.csv") + iter_definition_csvs(
-            PROD_DIR, "MET_Schneider_iEM3*.csv"
-        )
+        schneider_iem_files = iter_definition_csvs(
+            PROD_DIR, "MET_Schneider_iem3*.csv"
+        ) + iter_definition_csvs(PROD_DIR, "MET_Schneider_iEM3*.csv")
         assert len(schneider_iem_files) >= 10, (
             f"Expected at least 10 Schneider iEM files, found {len(schneider_iem_files)}"
         )
@@ -227,12 +227,12 @@ class TestProductionMetersSuite:
 
     def test_socomec_diris_meter_ecosystem(self) -> None:
         """Deep domain audit of Socomec Diris and Countis definitions."""
-        socomec_diris = iter_definition_csvs(PROD_DIR, "MET_Socomec_Diris*.csv") + iter_definition_csvs(
-            PROD_DIR, "MET_Socomec_DIRIS*.csv"
-        )
-        socomec_countis = iter_definition_csvs(PROD_DIR, "MET_Socomec_Countis*.csv") + iter_definition_csvs(
-            PROD_DIR, "MET_Socomec_COUNTIS*.csv"
-        )
+        socomec_diris = iter_definition_csvs(
+            PROD_DIR, "MET_Socomec_Diris*.csv"
+        ) + iter_definition_csvs(PROD_DIR, "MET_Socomec_DIRIS*.csv")
+        socomec_countis = iter_definition_csvs(
+            PROD_DIR, "MET_Socomec_Countis*.csv"
+        ) + iter_definition_csvs(PROD_DIR, "MET_Socomec_COUNTIS*.csv")
         assert len(socomec_diris) >= 8, f"Expected >= 8 Diris files, found {len(socomec_diris)}"
         assert len(socomec_countis) >= 5, (
             f"Expected >= 5 Countis files, found {len(socomec_countis)}"

@@ -1,6 +1,7 @@
 import logging
 import os
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -8,11 +9,16 @@ from unittest.mock import patch
 class TestGenerateWebdynDef(unittest.TestCase):
     def setUp(self):
         # Suppress logging to keep output clean, but allow test log assertion if needed
-        self.old_log_level = logging.getLogger().getEffectiveLevel()
+        self.old_disable_level = logging.root.manager.disable
         logging.disable(logging.CRITICAL)
 
-        self.input_csv = "test_gen_wrapper_input.csv"
-        self.output_csv = "test_gen_wrapper_output.csv"
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmpdir = self._tmp.name
+        self.orig_cwd = os.getcwd()
+        os.chdir(self.tmpdir)
+
+        self.input_csv = os.path.join(self.tmpdir, "test_gen_wrapper_input.csv")
+        self.output_csv = os.path.join(self.tmpdir, "test_gen_wrapper_output.csv")
 
         with open(self.input_csv, "w", encoding="utf-8") as f:
             f.write("Register,Name,Data Type,Unit,Scale,Access\n")
@@ -20,19 +26,12 @@ class TestGenerateWebdynDef(unittest.TestCase):
             f.write("30002,Voltage,uint16,V,0.1,R\n")
 
     def tearDown(self):
-        # Restore logging level
-        logging.disable(self.old_log_level)
-
-        # Cleanup temporary files
-        for path in [
-            self.input_csv,
-            self.output_csv,
-            "sample_register_map.csv",
-            "sample_output_definition.csv",
-            "test_out_offset.csv",
-        ]:
-            if os.path.exists(path):
-                os.remove(path)
+        # Restore logging level and CWD before removing temp dir
+        try:
+            os.chdir(self.orig_cwd)
+        finally:
+            self._tmp.cleanup()
+            logging.disable(self.old_disable_level)
 
     def test_generate_webdyn_definition_success(self):
         from generate_webdyn_def import generate_webdyn_definition

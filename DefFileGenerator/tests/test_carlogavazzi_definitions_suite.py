@@ -22,7 +22,6 @@ import csv
 from pathlib import Path
 
 from DefFileGenerator.io_utils import find_definition_file
-
 from DefFileGenerator.production_governor import verify_file_pillars
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent

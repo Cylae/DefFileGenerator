@@ -1,32 +1,31 @@
 import csv
+import logging
 import os
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
 
 class TestCliEntryPoints(unittest.TestCase):
     def setUp(self):
-        self.csv_file = "test_cli_input.csv"
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmpdir = self._tmp.name
+        self.orig_cwd = os.getcwd()
+        os.chdir(self.tmpdir)
+
+        self.csv_file = os.path.join(self.tmpdir, "test_cli_input.csv")
         with open(self.csv_file, "w", encoding="utf-8") as f:
             f.write("Address,Name,Type\n100,Test1,U16\n")
         # Suppress logging during tests
-        import logging
-
         logging.disable(logging.CRITICAL)
 
     def tearDown(self):
-        if os.path.exists(self.csv_file):
-            os.remove(self.csv_file)
-        if os.path.exists("test_mfg_test_model_definition.csv"):
-            os.remove("test_mfg_test_model_definition.csv")
-        if os.path.exists("test_out.csv"):
-            os.remove("test_out.csv")
-        if os.path.exists("test_gen_out.csv"):
-            os.remove("test_gen_out.csv")
-        import logging
-
-        logging.disable(logging.NOTSET)
+        try:
+            os.chdir(self.orig_cwd)
+        finally:
+            self._tmp.cleanup()
+            logging.disable(logging.NOTSET)
 
     def test_generate_webdyn_def_success(self):
         from generate_webdyn_def import main
@@ -228,7 +227,6 @@ class TestCliEdgeCases(unittest.TestCase):
                     main([])
                 self.assertEqual(cm.exception.code, 1)
                 self.assertTrue(any("Unexpected error" in m for m in log.output))
-        logging.disable(logging.CRITICAL)
 
     def test_main_sheet_ignored_for_non_excel(self):
         from DefFileGenerator.main import main

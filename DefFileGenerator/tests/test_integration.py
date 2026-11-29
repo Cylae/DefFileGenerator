@@ -2,6 +2,7 @@ import csv
 import json
 import os
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -10,10 +11,12 @@ from DefFileGenerator.main import main
 
 class TestDefFileGeneratorIntegration(unittest.TestCase):
     def setUp(self):
-        self.dummy_input = "integration_input.csv"
-        self.mapping_file = "integration_mapping.json"
-        self.output_extract = "integration_extract_out.csv"
-        self.output_final = "integration_final_out.csv"
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmpdir = self._tmp.name
+        self.dummy_input = os.path.join(self.tmpdir, "integration_input.csv")
+        self.mapping_file = os.path.join(self.tmpdir, "integration_mapping.json")
+        self.output_extract = os.path.join(self.tmpdir, "integration_extract_out.csv")
+        self.output_final = os.path.join(self.tmpdir, "integration_final_out.csv")
 
         # Create a dummy input that needs mapping
         with open(self.dummy_input, "w", encoding="utf-8") as f:
@@ -25,9 +28,7 @@ class TestDefFileGeneratorIntegration(unittest.TestCase):
             json.dump(mapping, f)
 
     def tearDown(self):
-        for f in [self.dummy_input, self.mapping_file, self.output_extract, self.output_final]:
-            if os.path.exists(f):
-                os.remove(f)
+        self._tmp.cleanup()
 
     def test_end_to_end_extract_and_generate(self):
         # 1. Extract

@@ -15,6 +15,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from DefFileGenerator.io_utils import find_definition_file
 from DefFileGenerator.production_governor import verify_file_pillars
 from DefFileGenerator.x7_generator import parse_x7_workbook
 
@@ -55,9 +56,6 @@ def test_x7_source_document_and_manifest():
     assert doc["manufacturer"] == "X7"
     assert doc["sha256"] == sha
     assert len(doc["definitions_generated"]) == 7
-
-
-from DefFileGenerator.io_utils import find_definition_file
 
 
 def test_x7_production_pillars_all_files():

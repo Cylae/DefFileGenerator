@@ -3,6 +3,7 @@ Comprehensive Apollo-Standard Test Suite for Fronius Definitions Engine.
 """
 
 from pathlib import Path
+
 import pytest
 
 from DefFileGenerator.fronius_definitions_engine import FroniusDefinitionsEngine
@@ -72,9 +73,9 @@ def test_fronius_5_pillars_certification(fronius_models: dict, tmp_path: Path) -
             assert cols[10] in ("0", "1", "2", "4", "9"), f"Invalid Action {cols[10]} at row {idx}"
 
 
-def test_fronius_generation(fronius_engine: FroniusDefinitionsEngine) -> None:
+def test_fronius_generation(fronius_engine: FroniusDefinitionsEngine, tmp_path: Path) -> None:
     """Verify that generation populates all mirror directories without errors."""
-    generated = fronius_engine.generate_all(REPO_ROOT)
+    generated = fronius_engine.generate_all(REPO_ROOT, output_root=tmp_path)
     assert len(generated) >= 13
     for p in generated:
         assert p.exists()

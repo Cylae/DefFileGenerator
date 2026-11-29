@@ -244,21 +244,20 @@ class TestGenerator(unittest.TestCase):
     def test_generate_template_modes(self):
         from DefFileGenerator.def_gen import generate_template
 
-        # Test input mode
-        out_input = "template_input.csv"
-        generate_template(out_input, mode="input")
-        with open(out_input) as f:
-            content = f.read()
-            self.assertIn("Name,Tag,RegisterType", content)
-        os.remove(out_input)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            # Test input mode
+            out_input = os.path.join(tmpdir, "template_input.csv")
+            generate_template(out_input, mode="input")
+            with open(out_input, encoding="utf-8") as f:
+                content = f.read()
+                self.assertIn("Name,Tag,RegisterType", content)
 
-        # Test definition mode
-        out_def = "template_def.csv"
-        generate_template(out_def, mode="definition")
-        with open(out_def) as f:
-            content = f.read()
-            self.assertIn("Modbus;Inverter", content)
-        os.remove(out_def)
+            # Test definition mode
+            out_def = os.path.join(tmpdir, "template_def.csv")
+            generate_template(out_def, mode="definition")
+            with open(out_def, encoding="utf-8") as f:
+                content = f.read()
+                self.assertIn("Modbus;Inverter", content)
 
     def test_sanitize_csv_field(self):
         # Numeric values should be preserved without prepended apostrophe
@@ -286,14 +285,17 @@ class TestGenerator(unittest.TestCase):
 
     def test_write_output_csv_os_error_on_open(self):
         logging.disable(logging.NOTSET)
-        with patch(
-            "DefFileGenerator.def_gen.tempfile.mkstemp", side_effect=OSError("Permission denied")
-        ):
-            with self.assertLogs(level="ERROR") as log:
-                Generator.write_output_csv("invalid_path.csv", [], "Mfg", "Model")
-                self.assertTrue(
-                    any("Error writing output CSV: Permission denied" in m for m in log.output)
-                )
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_path = os.path.join(tmpdir, "invalid_path.csv")
+            with patch(
+                "DefFileGenerator.def_gen.tempfile.mkstemp",
+                side_effect=OSError("Permission denied"),
+            ):
+                with self.assertLogs(level="ERROR") as log:
+                    Generator.write_output_csv(out_path, [], "Mfg", "Model")
+                    self.assertTrue(
+                        any("Error writing output CSV: Permission denied" in m for m in log.output)
+                    )
 
     def test_write_output_csv_error_during_write_and_cleanup(self):
         logging.disable(logging.NOTSET)
@@ -328,7 +330,6 @@ class TestGeneratorUncoveredEdgeCases(unittest.TestCase):
             self.assertTrue(
                 any("File not found: nonexistent_def_file.csv" in m for m in log.output)
             )
-        logging.disable(logging.CRITICAL)
 
     def test_validate_csv_malformed_lines(self):
         generator = Generator()
@@ -344,7 +345,6 @@ class TestGeneratorUncoveredEdgeCases(unittest.TestCase):
         finally:
             if os.path.exists(temp_path):
                 os.remove(temp_path)
-            logging.disable(logging.CRITICAL)
 
     def test_signed_and_extended_type_normalization(self):
         generator = Generator()

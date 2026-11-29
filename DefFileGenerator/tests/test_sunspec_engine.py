@@ -43,15 +43,10 @@ from DefFileGenerator.sunspec.constants import (
 )
 from DefFileGenerator.sunspec.evaluator import (
     SunSpecGenerationTarget,
-    SunSpecRelevanceDecision,
     SunSpecRelevanceEvaluator,
 )
-from DefFileGenerator.sunspec.generator import (
-    SunSpecDefinitionGenerator,
-    SunSpecGenerationResult,
-)
+from DefFileGenerator.sunspec.generator import SunSpecDefinitionGenerator
 from DefFileGenerator.sunspec.models_registry import (
-    SUNSPEC_MODELS_REGISTRY,
     get_sunspec_model,
     list_supported_models,
 )
@@ -166,7 +161,9 @@ class TestSunSpecRelevanceGate:
                 701: PICSModel(model_id=701, address=40069, length=153, is_supported=True),
                 702: PICSModel(model_id=702, address=40224, length=38, is_supported=True),
                 704: PICSModel(model_id=704, address=40264, length=108, is_supported=True),
-                714: PICSModel(model_id=714, address=40374, length=40, repeating_count=2, is_supported=True),
+                714: PICSModel(
+                    model_id=714, address=40374, length=40, repeating_count=2, is_supported=True
+                ),
             },
         )
         decision = evaluator.evaluate(pics_doc=pics_doc)
@@ -258,9 +255,9 @@ class TestSunSpecProtocolExactness:
         generator = SunSpecDefinitionGenerator()
         pics_doc = PICSDocument(
             fixed_scale_factors={
-                (103, "A_SF"): -1,   # 10^-1 = 0.1
-                (103, "V_SF"): -1,   # 10^-1 = 0.1
-                (103, "W_SF"): 1,    # 10^1  = 10.0
+                (103, "A_SF"): -1,  # 10^-1 = 0.1
+                (103, "V_SF"): -1,  # 10^-1 = 0.1
+                (103, "W_SF"): 1,  # 10^1  = 10.0
                 (103, "Hz_SF"): -2,  # 10^-2 = 0.01
             }
         )
@@ -452,14 +449,26 @@ class TestEndToEndCertification:
         [
             (SunSpecProfileGeneration.LEGACY, SunSpecTopology.SINGLE_PHASE, [1, 101, 120], "INV"),
             (SunSpecProfileGeneration.LEGACY, SunSpecTopology.SPLIT_PHASE, [1, 102, 120], "INV"),
-            (SunSpecProfileGeneration.LEGACY, SunSpecTopology.THREE_PHASE, [1, 103, 120, 160], "INV"),
-            (SunSpecProfileGeneration.DER700, SunSpecTopology.THREE_PHASE, [1, 701, 702, 704, 714], "INV"),
+            (
+                SunSpecProfileGeneration.LEGACY,
+                SunSpecTopology.THREE_PHASE,
+                [1, 103, 120, 160],
+                "INV",
+            ),
+            (
+                SunSpecProfileGeneration.DER700,
+                SunSpecTopology.THREE_PHASE,
+                [1, 701, 702, 704, 714],
+                "INV",
+            ),
             (SunSpecProfileGeneration.LEGACY, SunSpecTopology.SINGLE_PHASE, [1, 201], "MET"),
             (SunSpecProfileGeneration.LEGACY, SunSpecTopology.THREE_PHASE, [1, 203], "MET"),
             (SunSpecProfileGeneration.LEGACY, SunSpecTopology.STORAGE, [1, 802], "BAT"),
         ],
     )
-    def test_generated_files_certify_100_percent_pillars(self, profile, topology, model_ids, prefix):
+    def test_generated_files_certify_100_percent_pillars(
+        self, profile, topology, model_ids, prefix
+    ):
         generator = SunSpecDefinitionGenerator()
         with tempfile.TemporaryDirectory() as tmp_dir:
             target = SunSpecGenerationTarget(
@@ -502,9 +511,11 @@ class TestEndToEndCertification:
 
             target.output_filename = "run_a.csv"
             res_a = generator.generate(target, output_dir=tmp_dir, force_overwrite=True)
+            assert res_a.is_valid
 
             target.output_filename = "run_b.csv"
             res_b = generator.generate(target, output_dir=tmp_dir, force_overwrite=True)
+            assert res_b.is_valid
 
             hash_a = hashlib.sha256(file_a.read_bytes()).hexdigest()
             hash_b = hashlib.sha256(file_b.read_bytes()).hexdigest()
