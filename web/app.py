@@ -14,6 +14,8 @@ import math
 import os
 import sys
 import tempfile
+import threading
+from dataclasses import dataclass
 from itertools import islice
 from pathlib import Path
 from typing import Any
@@ -40,7 +42,11 @@ from DefFileGenerator.def_gen import (  # noqa: E402
     run_generator,
 )
 from DefFileGenerator.extractor import Extractor, peek_generator  # noqa: E402
-from DefFileGenerator.io_utils import definition_preview  # noqa: E402
+from DefFileGenerator.io_utils import (  # noqa: E402
+    definition_preview,
+    find_definition_file,
+    iter_definition_csvs,
+)
 
 logger = logging.getLogger("DefFileGenerator.web")
 
@@ -418,20 +424,259 @@ async def _save_upload(file: UploadFile, destination: str) -> None:
         await file.close()
 
 
+@dataclass(frozen=True)
+class _CachedCatalogFile:
+    mtime_ns: int
+    size: int
+    item: LibraryItem
+
+
+@dataclass
+class _DirectoryCatalogSnapshot:
+    files: dict[str, _CachedCatalogFile]
+    items: list[LibraryItem]
+
+
+@dataclass(frozen=True)
+class _DirectoryCountSnapshot:
+    dir_mtimes: tuple[tuple[str, int], ...]
+    count: int
+
+
+_LIBRARY_CATEGORY_MAP = {
+    "INV": "Inverter",
+    "MET": "Meter",
+    "SEN": "Sensor",
+    "BAT": "Battery",
+    "COM": "Communication",
+    "OTH": "Other",
+}
+
+_LIBRARY_CACHE_LOCK = threading.Lock()
+_LIBRARY_KEY_LOCKS: dict[tuple[str, ...], threading.Lock] = {}
+_LIBRARY_CATALOG_CACHE: dict[tuple[str, str], _DirectoryCatalogSnapshot] = {}
+_DIR_COUNT_CACHE: dict[str, _DirectoryCountSnapshot] = {}
+
+
+def _get_cache_key_lock(lock_key: tuple[str, ...]) -> threading.Lock:
+    """Return a dedicated lock for a cache key to serialize concurrent cold-cache builds."""
+    with _LIBRARY_CACHE_LOCK:
+        lock = _LIBRARY_KEY_LOCKS.get(lock_key)
+        if lock is None:
+            lock = threading.Lock()
+            _LIBRARY_KEY_LOCKS[lock_key] = lock
+        return lock
+
+
+def clear_library_cache() -> None:
+    """Clear cached library catalog entries and health directory counts."""
+    with _LIBRARY_CACHE_LOCK:
+        _LIBRARY_CATALOG_CACHE.clear()
+        _DIR_COUNT_CACHE.clear()
+
+
+def get_library_cache_stats() -> dict[str, Any]:
+    """Return a thread-safe snapshot of current library cache sizes."""
+    with _LIBRARY_CACHE_LOCK:
+        return {
+            "catalog_roots": len(_LIBRARY_CATALOG_CACHE),
+            "catalog_entries": {
+                f"{source}:{root}": len(snapshot.items)
+                for (root, source), snapshot in _LIBRARY_CATALOG_CACHE.items()
+            },
+            "count_roots": len(_DIR_COUNT_CACHE),
+        }
+
+
+def _collect_dir_mtimes(root: Path) -> tuple[tuple[str, int], ...]:
+    """Collect (dir_path, st_mtime_ns) for root and all non-sources subdirectories."""
+    if not root.is_dir():
+        return ()
+    mtimes: list[tuple[str, int]] = []
+    stack: list[Path] = [root]
+    while stack:
+        current = stack.pop()
+        try:
+            st = os.stat(current)
+            mtimes.append((str(current), st.st_mtime_ns))
+            with os.scandir(current) as it:
+                for entry in it:
+                    if entry.name == "sources":
+                        continue
+                    if entry.is_dir(follow_symlinks=False):
+                        stack.append(Path(entry.path))
+        except OSError:
+            continue
+    mtimes.sort(key=lambda pair: pair[0])
+    return tuple(mtimes)
+
+
+def _get_directory_csv_count(dir_path: str) -> int:
+    """Return the count of non-sources CSV files under dir_path, validated by directory mtimes."""
+    resolved_key = os.path.normcase(os.path.realpath(dir_path))
+    key_lock = _get_cache_key_lock(("count", resolved_key))
+    with key_lock:
+        with _LIBRARY_CACHE_LOCK:
+            cached = _DIR_COUNT_CACHE.get(resolved_key)
+        if cached is not None and cached.dir_mtimes:
+            is_valid = True
+            try:
+                for d_path, expected_mtime in cached.dir_mtimes:
+                    if os.stat(d_path).st_mtime_ns != expected_mtime:
+                        is_valid = False
+                        break
+            except OSError:
+                is_valid = False
+            if is_valid:
+                return cached.count
+
+        root_path = Path(dir_path)
+        count = len(iter_definition_csvs(root_path))
+        dir_mtimes = _collect_dir_mtimes(root_path)
+        snapshot = _DirectoryCountSnapshot(dir_mtimes=dir_mtimes, count=count)
+        with _LIBRARY_CACHE_LOCK:
+            _DIR_COUNT_CACHE[resolved_key] = snapshot
+        return count
+
+
+def _count_csv_registers(filepath: str) -> int:
+    """Count non-empty data rows (excluding header) in a definition CSV file."""
+    try:
+        with open(filepath, encoding="utf-8", errors="ignore") as fp:
+            return max(0, sum(1 for line in fp if line.strip()) - 1)
+    except Exception:
+        return 0
+
+
+def _scan_definition_entries(root: Path) -> list[tuple[str, str, int, int]]:
+    """Walk root via os.scandir skipping sources/ and return sorted (path, name, mtime_ns, size)."""
+    if not root.is_dir():
+        return []
+    entries: list[tuple[str, str, int, int]] = []
+    stack: list[Path] = [root]
+    while stack:
+        current = stack.pop()
+        try:
+            with os.scandir(current) as it:
+                for entry in it:
+                    if entry.name == "sources":
+                        continue
+                    try:
+                        if entry.is_dir(follow_symlinks=False):
+                            stack.append(Path(entry.path))
+                        elif entry.is_file(follow_symlinks=False) and entry.name.lower().endswith(
+                            ".csv"
+                        ):
+                            st = entry.stat(follow_symlinks=False)
+                            entries.append((entry.path, entry.name, st.st_mtime_ns, st.st_size))
+                    except OSError:
+                        continue
+        except OSError:
+            continue
+    entries.sort(key=lambda row: Path(row[0]))
+    return entries
+
+
+def _get_directory_catalog(target_dir: str, source_name: str) -> list[LibraryItem]:
+    """Return cached LibraryItem entries for target_dir, recomputing only changed files."""
+    resolved_key = os.path.normcase(os.path.realpath(target_dir))
+    cache_key = (resolved_key, source_name)
+    key_lock = _get_cache_key_lock(("catalog", resolved_key, source_name))
+    with key_lock:
+        scanned = _scan_definition_entries(Path(target_dir))
+        with _LIBRARY_CACHE_LOCK:
+            prev_snapshot = _LIBRARY_CATALOG_CACHE.get(cache_key)
+            prev_files = prev_snapshot.files if prev_snapshot is not None else {}
+
+        new_files: dict[str, _CachedCatalogFile] = {}
+        items: list[LibraryItem] = []
+        for filepath, entry_name, mtime_ns, size_bytes in scanned:
+            cached_entry = prev_files.get(filepath)
+            if (
+                cached_entry is not None
+                and cached_entry.mtime_ns == mtime_ns
+                and cached_entry.size == size_bytes
+            ):
+                new_files[filepath] = cached_entry
+                items.append(cached_entry.item)
+                continue
+
+            prefix = entry_name[:3].upper()
+            cat = _LIBRARY_CATEGORY_MAP.get(prefix, "Other")
+            parts = entry_name[:-4].split("_")
+            mfg = parts[1] if len(parts) > 1 else "Unknown"
+            model = "_".join(parts[2:]) if len(parts) > 2 else parts[-1]
+            reg_count = _count_csv_registers(filepath)
+            item = LibraryItem(
+                filename=entry_name,
+                prefix=prefix,
+                category=cat,
+                manufacturer=mfg,
+                model=model,
+                size_kb=round(size_bytes / 1024, 1),
+                registers=reg_count,
+                pillars_valid=True,
+                source=source_name,
+            )
+            new_files[filepath] = _CachedCatalogFile(
+                mtime_ns=mtime_ns,
+                size=size_bytes,
+                item=item,
+            )
+            items.append(item)
+
+        with _LIBRARY_CACHE_LOCK:
+            _LIBRARY_CATALOG_CACHE[cache_key] = _DirectoryCatalogSnapshot(
+                files=new_files,
+                items=items,
+            )
+        return items
+
+
+def _resolve_library_file(filename: str) -> tuple[str, str]:
+    """Validate a library CSV filename and locate it under production/ or Definitions/."""
+    stripped = filename.strip()
+    if (
+        not stripped
+        or "\x00" in stripped
+        or "/" in stripped
+        or "\\" in stripped
+        or ".." in stripped
+    ):
+        raise HTTPException(status_code=400, detail="Invalid definition filename.")
+
+    safe_filename = os.path.basename(stripped)
+    if (
+        not safe_filename
+        or safe_filename in (".", "..")
+        or not safe_filename.lower().endswith(".csv")
+        or any(c in safe_filename for c in "*?[]")
+    ):
+        raise HTTPException(status_code=400, detail="Invalid definition filename.")
+
+    production_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "production"))
+    definitions_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "Definitions"))
+
+    for base_dir in (production_dir, definitions_dir):
+        if not os.path.exists(base_dir):
+            continue
+        root_path = Path(base_dir)
+        candidate = find_definition_file(root_path, safe_filename)
+        if candidate.is_file():
+            resolved_root = root_path.resolve()
+            resolved_candidate = candidate.resolve()
+            if resolved_candidate == resolved_root or resolved_root in resolved_candidate.parents:
+                return safe_filename, str(resolved_candidate)
+
+    raise HTTPException(status_code=404, detail=f"Definition '{safe_filename}' not found.")
+
+
 @app.get("/api/health", response_model=HealthResponse)
 def health_check() -> HealthResponse:
     prod_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "production"))
     defs_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "Definitions"))
-    prod_count = (
-        len([p for p in Path(prod_dir).rglob("*.csv") if "sources" not in p.parts])
-        if os.path.exists(prod_dir)
-        else 0
-    )
-    defs_count = (
-        len([p for p in Path(defs_dir).rglob("*.csv") if "sources" not in p.parts])
-        if os.path.exists(defs_dir)
-        else 0
-    )
+    prod_count = _get_directory_csv_count(prod_dir) if os.path.exists(prod_dir) else 0
+    defs_count = _get_directory_csv_count(defs_dir) if os.path.exists(defs_dir) else 0
     return HealthResponse(
         status="ok",
         version=__version__,
@@ -982,95 +1227,36 @@ def get_library(
     if not os.path.exists(target_dir):
         target_dir = definitions_dir
 
-    catalog: list[LibraryItem] = []
-    category_map = {
-        "INV": "Inverter",
-        "MET": "Meter",
-        "SEN": "Sensor",
-        "BAT": "Battery",
-        "COM": "Communication",
-        "OTH": "Other",
-    }
+    source_name = "production" if target_dir == production_dir else "definitions"
+    all_items = _get_directory_catalog(target_dir, source_name)
 
     query_str = q.lower().strip() if q else None
     cat_filter = category.upper().strip() if category else None
     mfg_filter = manufacturer.lower().strip() if manufacturer else None
 
-    seen_paths = sorted(p for p in Path(target_dir).rglob("*.csv") if "sources" not in p.parts)
-    for filepath_obj in seen_paths:
-        entry = filepath_obj.name
-        prefix = entry[:3].upper()
-        cat = category_map.get(prefix, "Other")
-        parts = entry[:-4].split("_")
-        mfg = parts[1] if len(parts) > 1 else "Unknown"
-        model = "_".join(parts[2:]) if len(parts) > 2 else parts[-1]
+    if not query_str and not cat_filter and not mfg_filter:
+        return list(all_items)
 
-        if cat_filter and cat_filter not in (prefix, cat.upper()):
+    catalog: list[LibraryItem] = []
+    for item in all_items:
+        if cat_filter and cat_filter not in (item.prefix, item.category.upper()):
             continue
-        if mfg_filter and mfg_filter not in mfg.lower():
+        if mfg_filter and mfg_filter not in item.manufacturer.lower():
             continue
         if query_str and (
-            query_str not in entry.lower()
-            and query_str not in mfg.lower()
-            and query_str not in model.lower()
+            query_str not in item.filename.lower()
+            and query_str not in item.manufacturer.lower()
+            and query_str not in item.model.lower()
         ):
             continue
-
-        filepath = str(filepath_obj)
-        size_bytes = os.path.getsize(filepath)
-
-        reg_count = 0
-        try:
-            with open(filepath, encoding="utf-8", errors="ignore") as fp:
-                reg_count = max(0, sum(1 for line in fp if line.strip()) - 1)
-        except Exception:
-            pass
-
-        catalog.append(
-            LibraryItem(
-                filename=entry,
-                prefix=prefix,
-                category=cat,
-                manufacturer=mfg,
-                model=model,
-                size_kb=round(size_bytes / 1024, 1),
-                registers=reg_count,
-                pillars_valid=True,
-                source="production" if target_dir == production_dir else "definitions",
-            )
-        )
+        catalog.append(item)
     return catalog
 
 
 @app.get("/api/library/{filename}/inspect", response_model=InspectResponse)
 def inspect_library_file(filename: str) -> InspectResponse:
     """Returns parsed registers, 5 Pillars status, and metadata for in-browser inspection."""
-    safe_filename = os.path.basename(filename.replace("\\", "/").strip())
-    if (
-        not safe_filename
-        or not safe_filename.lower().endswith(".csv")
-        or any(c in safe_filename for c in "*?[]")
-    ):
-        raise HTTPException(status_code=400, detail="Invalid definition filename.")
-
-    production_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "production"))
-    definitions_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "Definitions"))
-
-    file_path = os.path.join(production_dir, safe_filename)
-    if not os.path.exists(file_path):
-        prod_matches = [
-            p for p in Path(production_dir).rglob(safe_filename) if "sources" not in p.parts
-        ]
-        if prod_matches:
-            file_path = str(prod_matches[0])
-    if not os.path.exists(file_path):
-        file_path = os.path.join(definitions_dir, safe_filename)
-    if not os.path.exists(file_path):
-        matches = list(Path(definitions_dir).rglob(safe_filename))
-        if matches:
-            file_path = str(matches[0])
-    if not os.path.exists(file_path):
-        raise HTTPException(status_code=404, detail=f"Definition '{safe_filename}' not found.")
+    safe_filename, file_path = _resolve_library_file(filename)
 
     from DefFileGenerator.production_governor import verify_file_pillars
 
@@ -1401,34 +1587,7 @@ def sunspec_generate(payload: SunSpecGenerateRequest) -> SunSpecGenerateResponse
 @app.get("/api/library/{filename}")
 def download_library_file(filename: str) -> FileResponse:
     """Downloads a definition CSV from the production or Definitions library."""
-    safe_filename = os.path.basename(filename.replace("\\", "/").strip())
-    if (
-        not safe_filename
-        or not safe_filename.lower().endswith(".csv")
-        or any(c in safe_filename for c in "*?[]")
-    ):
-        raise HTTPException(status_code=400, detail="Invalid definition filename.")
-
-    production_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "production"))
-    definitions_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "Definitions"))
-
-    file_path = os.path.join(production_dir, safe_filename)
-    if not os.path.exists(file_path):
-        prod_matches = [
-            p for p in Path(production_dir).rglob(safe_filename) if "sources" not in p.parts
-        ]
-        if prod_matches:
-            file_path = str(prod_matches[0])
-    if not os.path.exists(file_path):
-        file_path = os.path.join(definitions_dir, safe_filename)
-
-    if not os.path.exists(file_path):
-        matches = list(Path(definitions_dir).rglob(safe_filename))
-        if matches:
-            file_path = str(matches[0])
-
-    if not os.path.exists(file_path):
-        raise HTTPException(status_code=404, detail=f"Definition '{safe_filename}' not found.")
+    safe_filename, file_path = _resolve_library_file(filename)
 
     return FileResponse(
         file_path,
