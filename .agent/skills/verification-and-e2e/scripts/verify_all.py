@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Unified verification runner for DefFileGenerator (worktree & sandbox safe).
+
+Runs quality, security, frontend contract, production 5-pillar, packaging,
+and pytest gates using temporary cache directories so it works reliably
+both locally and inside restricted/read-only sandboxes.
+
+Usage:
+    python .agent/skills/verification-and-e2e/scripts/verify_all.py --quick
+    python .agent/skills/verification-and-e2e/scripts/verify_all.py --full
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import zipfile
+from dataclasses import dataclass
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[4]
+
+FAST_TEST_FILES = [
+    "DefFileGenerator/tests/test_version_consistency.py",
+    "DefFileGenerator/tests/test_build_exe.py",
+    "DefFileGenerator/tests/test_definitions_library.py",
+    "DefFileGenerator/tests/test_webdynsun_ini.py",
+    "DefFileGenerator/tests/test_5pillars_strict_certification.py",
+]
+
+REQUIRED_WHEEL_FILES = {
+    "generate_webdyn_def.py",
+    "doc_to_webdyn.py",
+    "DefFileGenerator/io_utils.py",
+    "web/__init__.py",
+    "web/app.py",
+    "web/static/app.js",
+    "web/static/index.html",
+    "web/static/styles.css",
+}
+
+
+@dataclass
+class CheckResult:
+    name: str
+    passed: bool
+    duration_s: float
+    detail: str
+
+
+def _resolve_tool(name: str) -> list[str] | None:
+    """Resolve a CLI tool from the active Python environment or PATH."""
+    py_dir = Path(sys.executable).parent
+    for candidate in (py_dir / f"{name}.exe", py_dir / name):
+        if candidate.is_file():
+            return [str(candidate)]
+    found = shutil.which(name)
+    if found:
+        return [found]
+    return None
+
+
+def _run_cmd(
+    name: str,
+    cmd: list[str],
+    env: dict[str, str],
+) -> CheckResult:
+    """Execute a subprocess check in REPO_ROOT and return structured outcome."""
+    print(f"\n==> [{name}] {' '.join(cmd)}")
+    start = time.monotonic()
+    proc = subprocess.run(cmd, cwd=str(REPO_ROOT), env=env, text=True)
+    elapsed = time.monotonic() - start
+    passed = proc.returncode == 0
+    detail = "PASS" if passed else f"FAIL (exit {proc.returncode})"
+    return CheckResult(name=name, passed=passed, duration_s=elapsed, detail=detail)
+
+
+def _check_wheel(env: dict[str, str], temp_dir: Path) -> CheckResult:
+    """Build a wheel into temp_dir and verify packaged runtime assets."""
+    name = "Wheel Packaging"
+    wheel_dir = temp_dir / "dist"
+    wheel_dir.mkdir(parents=True, exist_ok=True)
+    cmd = [sys.executable, "-m", "pip", "wheel", ".", "--no-deps", "--wheel-dir", str(wheel_dir)]
+    print(f"\n==> [{name}] {' '.join(cmd)}")
+    start = time.monotonic()
+    proc = subprocess.run(cmd, cwd=str(REPO_ROOT), env=env, capture_output=True, text=True)
+    elapsed = time.monotonic() - start
+    if proc.returncode != 0:
+        print(proc.stdout)
+        print(proc.stderr)
+        return CheckResult(name, False, elapsed, f"FAIL (pip wheel exit {proc.returncode})")
+
+    wheels = list(wheel_dir.glob("*.whl"))
+    if len(wheels) != 1:
+        return CheckResult(name, False, elapsed, f"FAIL (expected 1 wheel, found {len(wheels)})")
+
+    with zipfile.ZipFile(wheels[0]) as archive:
+        packaged = set(archive.namelist())
+        missing = sorted(REQUIRED_WHEEL_FILES - packaged)
+        bundled_tests = sorted(p for p in packaged if p.startswith("DefFileGenerator/tests/"))
+    if missing:
+        return CheckResult(name, False, elapsed, f"FAIL (missing files: {missing})")
+    if bundled_tests:
+        return CheckResult(
+            name, False, elapsed, f"FAIL (unexpected test files: {bundled_tests[:3]})"
+        )
+    return CheckResult(name, True, elapsed, f"PASS ({wheels[0].name})")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Run DefFileGenerator verification gates.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--quick",
+        action="store_true",
+        help="Run fast lint, typecheck, security, JS contracts, and targeted tests (default).",
+    )
+    mode.add_argument(
+        "--full",
+        action="store_true",
+        help="Run all quick checks plus production 5-pillar audit, wheel check, and full pytest.",
+    )
+    args = parser.parse_args()
+    is_full = bool(args.full)
+
+    env = os.environ.copy()
+    env["PYTHONPATH"] = str(REPO_ROOT)
+
+    results: list[CheckResult] = []
+    with tempfile.TemporaryDirectory(prefix="dfg_verify_") as tmp_str:
+        tmp_dir = Path(tmp_str)
+        mypy_cache = tmp_dir / "mypy_cache"
+        env["COVERAGE_FILE"] = str(tmp_dir / ".coverage")
+
+        # 1. CLI entrypoint
+        results.append(
+            _run_cmd(
+                "CLI Version",
+                [sys.executable, "-m", "DefFileGenerator.main", "--version"],
+                env,
+            )
+        )
+
+        # 2. Frontend JS contracts
+        node_cmd = _resolve_tool("node")
+        if node_cmd is None:
+            results.append(
+                CheckResult("Frontend JS Contracts", False, 0.0, "FAIL (node not found)")
+            )
+        else:
+            results.append(
+                _run_cmd(
+                    "Frontend JS Contracts",
+                    [
+                        *node_cmd,
+                        "DefFileGenerator/tests/interface_frontend_contracts.js",
+                        "web/static/app.js",
+                    ],
+                    env,
+                )
+            )
+
+        # 3. Ruff lint & format
+        ruff_cmd = _resolve_tool("ruff") or [sys.executable, "-m", "ruff"]
+        results.append(_run_cmd("Ruff Lint", [*ruff_cmd, "check", "--no-cache", "."], env))
+        results.append(
+            _run_cmd("Ruff Format", [*ruff_cmd, "format", "--check", "--no-cache", "."], env)
+        )
+
+        # 4. Mypy typecheck
+        results.append(
+            _run_cmd(
+                "Mypy Typecheck",
+                [
+                    sys.executable,
+                    "-m",
+                    "mypy",
+                    "--no-incremental",
+                    "--cache-dir",
+                    str(mypy_cache),
+                    "--config-file",
+                    "pyproject.toml",
+                    "DefFileGenerator",
+                    "web",
+                ],
+                env,
+            )
+        )
+
+        # 5. Bandit security scan
+        bandit_cmd = _resolve_tool("bandit") or [sys.executable, "-m", "bandit"]
+        results.append(
+            _run_cmd("Bandit Security", [*bandit_cmd, "-r", "DefFileGenerator", "web", "-ll"], env)
+        )
+
+        # 6. Targeted vs Full tests & production gates
+        if is_full:
+            results.append(
+                _run_cmd(
+                    "Production 5 Pillars",
+                    [sys.executable, "scripts/validate_production.py"],
+                    env,
+                )
+            )
+            results.append(_check_wheel(env, tmp_dir))
+            results.append(
+                _run_cmd(
+                    "Pytest Full + Coverage",
+                    [
+                        sys.executable,
+                        "-m",
+                        "pytest",
+                        "-p",
+                        "no:cacheprovider",
+                        "--cov=DefFileGenerator",
+                        "--cov=web",
+                        "--cov-report=term-missing",
+                    ],
+                    env,
+                )
+            )
+        else:
+            existing_fast = [t for t in FAST_TEST_FILES if (REPO_ROOT / t).is_file()]
+            results.append(
+                _run_cmd(
+                    "Fast Regression Tests",
+                    [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", *existing_fast],
+                    env,
+                )
+            )
+
+    print("\n" + "=" * 78)
+    print(f"VERIFICATION SUMMARY ({'FULL' if is_full else 'QUICK'} MODE) - {REPO_ROOT.name}")
+    print("=" * 78)
+    print(f"{'Gate':<28} {'Status':<10} {'Time':>8}  Details")
+    print("-" * 78)
+    all_ok = True
+    for res in results:
+        status = "PASS" if res.passed else "FAIL"
+        if not res.passed:
+            all_ok = False
+        print(f"{res.name:<28} {status:<10} {res.duration_s:>7.2f}s  {res.detail}")
+    print("=" * 78)
+    return 0 if all_ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

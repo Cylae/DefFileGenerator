@@ -4,8 +4,8 @@
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/Platform-Windows%2011%20%7C%20Linux%20%7C%20macOS-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Platforms" />
   <img src="https://img.shields.io/badge/Version-0.4.0-blue?style=for-the-badge" alt="Version 0.4.0" />
-  <img src="https://img.shields.io/badge/Tests-3541%20passed-brightgreen?style=for-the-badge&logo=pytest&logoColor=white" alt="Tests: 3541 passed" />
-  <img src="https://img.shields.io/badge/Coverage-92%25-brightgreen?style=for-the-badge" alt="Coverage: 92%" />
+  <img src="https://img.shields.io/badge/Tests-4708%20tests-brightgreen?style=for-the-badge&logo=pytest&logoColor=white" alt="Tests: 4708 tests" />
+  <img src="https://img.shields.io/badge/Production-1194%20certified-brightgreen?style=for-the-badge" alt="Production: 1194 certified" />
   <img src="https://img.shields.io/badge/Type%20Check-Mypy%20Strict-blue?style=for-the-badge" alt="Mypy Strict" />
   <img src="https://img.shields.io/badge/Code%20Style-Ruff-black?style=for-the-badge" alt="Ruff" />
   <img src="https://img.shields.io/badge/Security-Bandit%20Pass-success?style=for-the-badge" alt="Bandit Security" />
@@ -78,10 +78,10 @@ The **v0.4.0** release delivers major industrial equipment suites, enhanced secu
   - Native French Modbus register inference for phase-to-phase voltages (`l1 et l2`, `l2 contre l3` -> `U_AC_L1L2`, `U_AC_L2L3`), grid current (`courant du reseau` -> `I_AC`), per-phase active power (`Puissance L1/L2/L3` -> `P_AC_1/2/3`), internal cabinet temperature (`interieure`/`intérieure` -> `TEMP_INT`), and DC intermediate bus voltage (`circuit intermediaire` -> `U_DC`).
   - Production definitions synchronized with 37 canonical, unique SunPM tags and strict UTF-8 without BOM.
 - 🏭 **Five-Pillar Production Registry Audit Suite (`scripts/validate_production.py`)**:
-  - Full automated validation of **1,193 production definition files** (100% compliant) across 5 non-negotiable pillars: exact 11-column header, sequential 1-based indexing, valid Modbus address ranges (0..65535), zero duplicate tags, and strict UTF-8 without BOM.
+  - Full automated validation of **1,194 production definition files** (plus companion WebdynSun `.ini` profiles) across 5 non-negotiable pillars: exact 11-column header, sequential 1-based indexing, valid Modbus address ranges (0..65535), zero duplicate tags, and strict UTF-8 without BOM.
 - 🏛️ **Autonomous Engineering Audit & 29 Remediated Findings (FIND-001 through FIND-029)**:
   - Zero open in-scope defects across static analysis, typing, security, runtime, and packaging.
-  - Test suite expanded to **3,542 automated tests (3,537 passed, 5 offline skipped, 0 failed)** with **92% statement coverage**.
+  - Test suite expanded to **4,708 collected automated tests** across unit, integration, adversarial fuzzing, and E2E contract suites.
 - 🔋 **Dyness DH-Series Commercial & Industrial BESS Generator**:
   - Full end-to-end parsing of Dyness DH-Series Modbus protocol (V1.0 - V2.2) and automated WebdynSunPM CSV definition generation.
   - Dedicated models: `DH200Y` (Liquid-Cooled 232 kWh, 260 cells, 80 temperature probes), `DH200F` (Air-Cooled 215 kWh, 240 cells, 60 temps), `DH100F` (Air-Cooled 100 kWh, 240 cells, 60 temps), and `DH_Series_Generic` (Universal superset).
@@ -242,7 +242,7 @@ In your PowerShell window, run:
 # 1. Create the virtual environment in a folder named .venv
 python -m venv .venv
 
-# 10. Activate the virtual environment
+# 2. Activate the virtual environment
 .\.venv\Scripts\Activate.ps1
 ```
 
@@ -305,7 +305,7 @@ On macOS or Linux distributions (Ubuntu, Debian, Fedora, Arch):
 git clone https://github.com/Cylae/DefFileGenerator.git
 cd DefFileGenerator
 
-# 10. Run the bootstrap script or manually set up venv
+# 2. Run the bootstrap script or manually set up venv
 ./scripts/bootstrap.sh
 
 # Or manual setup:
@@ -314,7 +314,7 @@ source .venv/bin/activate
 pip install --upgrade pip
 pip install -e ".[web]"
 
-# 10. Verify installation
+# 3. Verify installation
 deffilegen --version
 ```
 
@@ -466,9 +466,12 @@ The built-in Web Studio provides a responsive single-page application with 4 spe
 1. **Convert Datasheet**: Drag-and-drop ingestion of PDF, XLSX, XLSM, CSV, or XML documents, interactive configuration (manufacturer, model, protocol, category), and real-time tabular preview with one-click CSV export.
 2. **SunPM Tagger**: Upload an existing or newly generated definition to automatically enrich and align register tags with canonical Webdyn SunPM semantics (`P_AC`, `Q_AC`, `E_TOT`, etc.) with phase inference and category override.
 3. **Validator & Auditor**: In-depth rule validation checking syntax, 11-column integrity, Modbus interval address collisions/overlaps, and providing a 1-click automatic remediation download.
-4. **Equipment Library**: Real-time searchable catalog of 125+ pre-validated industrial definition CSV files covering 61 manufacturers, with instant live search and direct download buttons.
+4. **Equipment Library**: Real-time searchable catalog of **1,194 certified production CSV files** (plus **473** legacy-compatible `Definitions/` files), with instant live search, 5-Pillar inspection, and direct download buttons.
 
 ```powershell
+# Recommended CLI entrypoint (after pip install -e ".[web]"):
+deffilegen-web
+# Or directly with uvicorn:
 uvicorn web.app:app --host 127.0.0.1 --port 8000
 ```
 - **Web Studio Application**: [http://127.0.0.1:8000](http://127.0.0.1:8000)
@@ -783,24 +786,32 @@ See [`docs/security.md`](docs/security.md) for the complete security specificati
 
 ## 🧪 Quality Gates & Automated Tests
 
-The codebase is protected by automated unit and integration tests under strict Apollo standards:
+The codebase is protected by automated unit, integration, frontend contract, and 5-Pillar production audits under strict Apollo standards:
 
 ```powershell
-# 1. Run the entire test suite with branch coverage (1,040 tests, 88% coverage):
-uv run pytest --cov=DefFileGenerator --cov=web
+# 1. One-command verification runner (quick gate or full gate with coverage & wheel check):
+.\.venv\Scripts\python.exe .agent/skills/verification-and-e2e/scripts/verify_all.py --quick
+.\.venv\Scripts\python.exe .agent/skills/verification-and-e2e/scripts/verify_all.py --full
 
-# 10. Check code style and formatting:
-uv run ruff check .
-uv run ruff format --check .
+# 2. Run the entire test suite with branch coverage (4,708 tests collected):
+.\.venv\Scripts\python.exe -m pytest -p no:cacheprovider --cov=DefFileGenerator --cov=web
 
-# 10. Static type verification (Strict Mypy):
-uv run mypy DefFileGenerator web
+# 3. Check code style and formatting:
+.\.venv\Scripts\ruff.exe check --no-cache .
+.\.venv\Scripts\ruff.exe format --check --no-cache .
 
-# 10. Security vulnerability scan:
-uv run bandit -r DefFileGenerator web -ll
+# 4. Static type verification (Mypy):
+.\.venv\Scripts\mypy.exe --no-incremental --cache-dir "$env:TEMP\mypy_cache" DefFileGenerator web
 
-# 10. Build distribution package:
-uv build --offline
+# 5. Security vulnerability scan:
+.\.venv\Scripts\bandit.exe -r DefFileGenerator web -ll
+
+# 6. Production 5-Pillar audit & Web Frontend JS contracts:
+.\.venv\Scripts\python.exe scripts/validate_production.py
+node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js
+
+# 7. Build distribution package:
+.\.venv\Scripts\python.exe -m pip wheel . --no-deps --wheel-dir dist
 ```
 
 ---
@@ -850,7 +861,7 @@ DefFileGenerator/
 │
 ├── ⚙️ 3. CŒUR LOGICIEL, SCRIPTS & APPLICATION WEB
 │   ├── DefFileGenerator/           # Package Python (parseurs, extraction, normalisation, tags SunPM)
-│   │   ├── tests/                  # Suite de validation exhaustive (4 653 tests unitaires et fuzzing)
+│   │   ├── tests/                  # Suite de validation exhaustive (4 708 tests collectés)
 │   │   ├── extractor.py            # Parseur multi-format universel (PDF, Excel, CSV, XML)
 │   │   ├── def_gen.py              # Générateur et validateur des 11 colonnes Webdyn
 │   │   ├── knowledge_miner.py      # Inférence sémantique des tags SunPM (1,280,000+ registres)
@@ -867,7 +878,7 @@ DefFileGenerator/
 ├── 🔄 4. SAS DE TRANSITION & BUNDLES DÉDIÉS
 │   ├── generated_definitions/      # Sas d'extraction brute des parseurs (staging raw)
 │   ├── tagged_definitions/         # Sas de qualification sémantique SunPM
-│   ├── Definitions/                # Miroir historique et rétrocompatibilité multi-sites (701 fichiers)
+│   ├── Definitions/                # Miroir historique et rétrocompatibilité multi-sites (473 fichiers)
 │   ├── definitions_history/        # Magasin d'objets immuables CAS (versioning web type Git)
 │   └── *_Definitions/              # Bundles de livraison dédiés (Dyness, FoxESS, Mars, X7)
 │

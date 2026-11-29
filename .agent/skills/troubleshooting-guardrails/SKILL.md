@@ -1,0 +1,96 @@
+---
+name: troubleshooting-guardrails
+description: Living regression guardrails for real pitfalls in DefFileGenerator (Windows sandbox caches, rglob into sources/, SMB \\WDN-FILES stalls, .gitattributes SHA-256 hashes, CWD-polluting tests, CSV injection, and web/static/app.js DOM traps).
+---
+
+# Troubleshooting & Regression Guardrails
+
+Consult these battle-tested guardrails before modifying tests, filesystem traversal, CI commands, CSV serializers, or `web/static/app.js`.
+
+---
+
+## 1. Windows AppContainer / Read-Only Sandbox Cache Errors
+
+**Symptom**:
+- `pytest` fails or warns on `.pytest_cache` creation.
+- `ruff` fails writing `.ruff_cache`.
+- `mypy` crashes with `INTERNAL ERROR` (as seen when `test_mypy_typecheck_passes` invokes `mypy` without cache overrides in a read-only sandbox).
+- `starlette.testclient.TestClient` hangs indefinitely on Windows when loopback sockets (`127.0.0.1`) are blocked by AppContainer isolation (`FIND-003`).
+
+**Fix**:
+- Always pass sandbox-safe cache flags:
+  - `pytest -p no:cacheprovider` (or `-o cache_dir="$env:TEMP\pytest_cache"`)
+  - `ruff check --no-cache .` and `ruff format --check --no-cache .`
+  - `mypy --no-incremental --cache-dir "$env:TEMP\mypy_cache" DefFileGenerator web`
+- Or run `.agent/skills/verification-and-e2e/scripts/verify_all.py`, which configures isolated temp dirs automatically.
+
+---
+
+## 2. `rglob()` Traversing `sources/` Causing 40s+ Test Stalls
+
+**Symptom**: Scanning `production/`, `Definitions/`, or repo root with `Path.rglob("*.csv")` stalls for 40+ seconds traversing hundreds of megabytes of PDF/XLSX/HTML vendor manuals inside `sources/`.
+
+**Fix**:
+- Always prune `sources/` when scanning definition trees, or reuse `DefFileGenerator.io_utils`:
+  ```python
+  from DefFileGenerator.io_utils import iter_definition_csvs, find_definition_file
+  # Or explicitly:
+  csvs = sorted(p for p in root.rglob("*.csv") if "sources" not in p.parts)
+  ```
+
+---
+
+## 3. Unconditional `\\WDN-FILES.WEBDYN.COM` SMB Probes Stalling Offline
+
+**Symptom**: Calling `os.path.exists(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers")` outside the Webdyn corporate LAN blocks the Windows SMB redirector for 30–45 seconds per probe before returning `False` (`FIND-001`, `FIND-012`).
+
+**Fix**:
+- **Never** probe `\\WDN-FILES.WEBDYN.COM` unconditionally in tests or startup paths.
+- Guard all network-share tests behind `os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1"` **before** checking `os.path.exists(...)`.
+- **Policy Law**: Always ask explicit user confirmation before writing, modifying, overwriting, or deleting any file on `\\WDN-FILES.WEBDYN.COM`.
+
+---
+
+## 4. `.gitattributes` LF Normalization Breaking `sources/MANIFEST.json` SHA-256
+
+**Symptom**: Git's `* text=auto` or `*.html text eol=lf` rewrites CRLF->LF on `.html` captures inside `sources/`, invalidating the cryptographic SHA-256 digests recorded in `sources/MANIFEST.json`.
+
+**Fix**:
+- Keep `sources/** -text` and `definitions_history/blobs/** -text` in `.gitattributes` so raw source documents and CAS blobs remain byte-identical across Windows and Linux checkouts.
+- Keep `production/*.csv text eol=crlf` and `production/**/*.csv text eol=crlf` so gateway CSVs preserve CRLF.
+
+---
+
+## 5. CWD-Polluting Tests & `generate_all(REPO_ROOT)` Mutating Live `production/`
+
+**Symptom**: Running tests dirties `git status` by regenerating tracked CSVs in `production/`, `Definitions/`, or `generated_definitions/` (`FIND-005`, `FIND-006`).
+
+**Fix**:
+- Never pass `REPO_ROOT` as the output target in automated tests.
+- Always pass `tmp_path`, `tempfile.TemporaryDirectory()`, or explicit `-o <tmp_file>` / `output_root=tmp_path` so live `production/` and `generated_definitions/` remain untouched.
+
+---
+
+## 6. CSV Formula Injection & `;` Delimiter Injection
+
+**Symptom**: Untrusted vendor register descriptions starting with `=`, `+`, `-`, `@`, `|`, `%` (or fullwidth `\uff1d`, `\uff0b`, `\uff0d`, `\uff20`, or preceded by zero-width/control whitespace) execute DDE formulas in Excel/LibreOffice, or embedded `;` / `\r\n` splits columns/rows.
+
+**Fix**:
+- Always pass every field through `Generator.sanitize_csv_field()` (preserves finite signed numbers like `-40.0` while prefixing formula payloads with `'`, stripping surrogates, and collapsing newlines).
+- Always serialize CSVs using `csv.writer(..., delimiter=";", lineterminator="\r\n")` and `.ini` fields using `_sanitize_ini_field()`.
+
+---
+
+## 7. `web/static/app.js` UI / DOM Pitfalls
+
+1. **Falsy `0` with `||` vs `??`**:
+   - Modbus address `0` and `Factor: 0` are valid values! Using `r.Address || ''` or `r.Factor || '1'` erases `0`. Always use nullish coalescing (`r.Address ?? ''`, `r.Factor ?? '1'`).
+2. **Filtered / Sliced Table Save Truncating Hidden Registers**:
+   - In the inspect/edit modal, `renderInspectRows()` slices display rows (`maxDisplay = 1000`) and `inspectFilterInput` filters visible rows. Rebuilding `currentInspectData.registers` solely from `inspectTableBody.querySelectorAll('tr[data-idx]')` drops hidden/unrendered registers on save! Always update the underlying model record by stable row identity/index rather than replacing the full array from visible DOM rows.
+3. **Implicit Globals**:
+   - Always declare variables with `const` or `let` (e.g., avoid un-declared assignments like `metaText = ...` which leak globals or throw in strict mode).
+4. **XSS & API Contract Drift**:
+   - Always sanitize interpolated values with `escapeHtml()`, maintain dual-resilience keys between `web/app.py` and `web/static/app.js`, and verify every frontend edit with:
+     ```powershell
+     node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js
+     ```

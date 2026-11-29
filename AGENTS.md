@@ -12,6 +12,33 @@ You are an autonomous senior software engineer, Lead Principal Engineer, Securit
 
 ---
 
+## QUICK-START ONBOARDING (<60s) & REPOSITORY SKILLS
+
+### 1. Environment & Verification Fast-Path
+```powershell
+# From repo root (or worktree root with PYTHONPATH set to the worktree):
+.\.venv\Scripts\python.exe -m DefFileGenerator.main --version
+.\.venv\Scripts\python.exe .agent/skills/verification-and-e2e/scripts/verify_all.py --quick
+.\.venv\Scripts\python.exe scripts/validate_production.py
+```
+
+### 2. Repository Agent Skills Index (`.agent/skills/`)
+Read the relevant `SKILL.md` before executing specialized workflows:
+| Skill | Path | Scope |
+|---|---|---|
+| **Worktree Parallel Dev** | [`.agent/skills/worktree-parallel-dev/SKILL.md`](.agent/skills/worktree-parallel-dev/SKILL.md) | `.venv` setup, `git worktree` spin-up, `PYTHONPATH` isolation, conflict resolution, cleanup |
+| **Verification & E2E** | [`.agent/skills/verification-and-e2e/SKILL.md`](.agent/skills/verification-and-e2e/SKILL.md) | `verify_all.py` (`--quick`/`--full`), Ruff, Mypy, Bandit, JS contracts, 5-Pillar audit |
+| **Domain Standards** | [`.agent/skills/deffilegen-domain-standards/SKILL.md`](.agent/skills/deffilegen-domain-standards/SKILL.md) | 11-col WebdynSunPM CSV, `.ini` tables, SunPM tags, SunSpec gating/slicing, 5 Pillars |
+| **Troubleshooting Guardrails** | [`.agent/skills/troubleshooting-guardrails/SKILL.md`](.agent/skills/troubleshooting-guardrails/SKILL.md) | Sandbox caches, `sources/` pruning, SMB probes, `.gitattributes`, `app.js` DOM traps |
+
+### 3. Git Worktree Parallelization Protocol
+1. Spin up an isolated worktree per stream: `git worktree add .worktrees/<slug> -b wt/<slug>`.
+2. Pin CWD and `PYTHONPATH` to `<repo>\.worktrees\<slug>` and invoke the root `.venv` Python (`..\..\.venv\Scripts\python.exe`) with sandbox-safe cache flags (`-p no:cacheprovider`, `--no-cache`, `--no-incremental --cache-dir`).
+3. Enforce strict disjoint file ownership across concurrent agents; never mutate `sources/` or live `production/` from tests.
+4. Before merging or removing a worktree, run `verify_all.py --quick` (and `--full` post-merge), resolve conflicts manually per Section 3, and clean up via `git worktree remove` + `git worktree prune`.
+
+---
+
 ## 2. UNLIMITED PARALLEL MULTI-AGENT SWARM PROTOCOL
 Maximize engineering speed and depth by spawning as many concurrent sub-agents and parallel tool calls as the runtime allows:
 1. **Parallel Reconnaissance**: Partition file reads across Explorer agents so 100% of relevant source files, scripts, schemas, and tests are read in full—never rely on grep snippets alone.
