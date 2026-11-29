@@ -41,12 +41,12 @@ VALID_ACTIONS = {str(i) for i in range(13)}
 
 def get_battery_files() -> list[Path]:
     """Retrieve all production battery files sorted canonically."""
-    return sorted(p for p in PROD_DIR.rglob("BAT_*.csv") if "sources" not in p.parts)
+    return iter_definition_csvs(PROD_DIR, "BAT_*.csv")
 
 
 def get_sensor_files() -> list[Path]:
     """Retrieve all production sensor files sorted canonically."""
-    return sorted(p for p in PROD_DIR.rglob("SEN_*.csv") if "sources" not in p.parts)
+    return iter_definition_csvs(PROD_DIR, "SEN_*.csv")
 
 
 @pytest.fixture(scope="module")
@@ -168,9 +168,7 @@ class TestProductionBatteriesAndSensorsSuite:
 
     def test_foxess_bess_ecosystem(self) -> None:
         """Deep domain audit of FoxESS battery definitions."""
-        fox_files = sorted(
-            p for p in PROD_DIR.rglob("BAT_FoxESS_*.csv") if "sources" not in p.parts
-        )
+        fox_files = iter_definition_csvs(PROD_DIR, "BAT_FoxESS_*.csv")
         assert len(fox_files) >= 6, f"Expected >= 6 FoxESS battery files, found {len(fox_files)}"
 
         for f in fox_files:
