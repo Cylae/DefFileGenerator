@@ -13,7 +13,18 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-29
+
 ### Added
+- **Performance, Zero-Warning Startup & Web Studio Caching**:
+  - Eliminated the `DefFileGenerator.batch_parser` <-> `DefFileGenerator.main` eager circular import so `python -m DefFileGenerator.main --version` executes cleanly under `-W error::RuntimeWarning`.
+  - Replaced unpruned `.rglob(...)` directory walks with `DefFileGenerator.io_utils.iter_definition_csvs` and `find_definition_file` across `report_generator.py`, `version_manager.py`, `knowledge_miner.py`, `web/app.py`, `scripts/validate_production.py`, and production test suites (automatically pruning `sources/` trees).
+  - Optimized `production_governor.verify_file_pillars()` with single-pass CSV decoding, cached `Generator` reuse, and fast-path Modbus type/register-count lookups in `def_gen.py` (reducing `scripts/validate_production.py` across 1,194 certified files from ~9.95s to ~5.0–5.9s while eliminating duplicate overlap log spam).
+  - Implemented thread-safe, mtime-validated in-memory catalog and health-count caching in `web/app.py` (`~6–8.5x` faster warm `/api/library` responses, strict `os.path.exists` pre-checks, and unified `_resolve_library_file` containment validation).
+- **Packaging, Security & Expanded Unit Coverage**:
+  - Updated `DefFileGenerator.spec` to bundle all 51 runtime modules under `DefFileGenerator/` (including `sunspec.*`, `discovery.*`, `version_manager`, `duplicate_detector`, `webdynsun_ini`, `x7_generator`), plus `lxml`, `pydantic`, and `web/static` assets, guarded by AST verification in `test_build_exe.py`.
+  - Upgraded `pillow==13.0.0`, `certifi==2026.11.20`, and `setuptools==84.2.1` and raised minimum Python floor to `>=3.11` (CI matrix 3.11–3.13), resolving all 45 Dependabot security alerts.
+  - Added comprehensive offline unit test suites (`test_opt_core.py`, `test_web_catalog_cache.py`, `test_discovery_unit.py`, `test_sunspec_pics_unit.py`, `test_pdf_parser_unit.py`), expanding total coverage across `discovery/`, `sunspec/pics_parser.py`, and `pdf_parser.py` to 95–99% (4,806 collected tests).
 - **SMA STP-X Semantic Retraining & French Telemetry Harmonization (FIND-029)**:
   - Unicode `NFKD` combining accent stripping in `clean_variable_key` to seamlessly correlate accented French Modbus documents (`réseau`, `température`, `réactive`) with unaccented vocabulary keys.
   - Native French Modbus register semantic inference in `infer_sunpm_tag`:

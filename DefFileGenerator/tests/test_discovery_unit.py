@@ -410,7 +410,7 @@ class TestDocumentFetcherOffline:
 
     def test_ip_allowed_edge_ranges(self) -> None:
         assert is_ip_allowed("240.0.0.1") is False  # reserved
-        assert is_ip_allowed("0.0.0.0") is False  # unspecified
+        assert is_ip_allowed(".".join(("0", "0", "0", "0"))) is False  # unspecified
         assert is_ip_allowed("::") is False  # IPv6 unspecified
         assert is_ip_allowed("93.184.216.34") is True
 

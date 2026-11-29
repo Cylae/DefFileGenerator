@@ -3,8 +3,8 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/Platform-Windows%2011%20%7C%20Linux%20%7C%20macOS-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Platforms" />
-  <img src="https://img.shields.io/badge/Version-0.4.0-blue?style=for-the-badge" alt="Version 0.4.0" />
-  <img src="https://img.shields.io/badge/Tests-4739%20tests-brightgreen?style=for-the-badge&logo=pytest&logoColor=white" alt="Tests: 4739 tests" />
+  <img src="https://img.shields.io/badge/Version-0.5.0-blue?style=for-the-badge" alt="Version 0.5.0" />
+  <img src="https://img.shields.io/badge/Tests-4806%20tests-brightgreen?style=for-the-badge&logo=pytest&logoColor=white" alt="Tests: 4806 tests" />
   <img src="https://img.shields.io/badge/Production-1194%20certified-brightgreen?style=for-the-badge" alt="Production: 1194 certified" />
   <img src="https://img.shields.io/badge/Type%20Check-Mypy%20Strict-blue?style=for-the-badge" alt="Mypy Strict" />
   <img src="https://img.shields.io/badge/Code%20Style-Ruff-black?style=for-the-badge" alt="Ruff" />
@@ -22,7 +22,7 @@
 ## 📑 Table of Contents
 
 - [🎯 What is DefFileGenerator?](#-what-is-deffilegenerator)
-- [🌟 What's New in v0.4.0](#-whats-new-in-v040)
+- [🌟 What's New in v0.5.0](#-whats-new-in-v050)
 - [🚀 A-to-Z Installation Guide (Absolute Beginner Friendly)](#-a-to-z-installation-guide-absolute-beginner-friendly)
   - [Method 1 — Ready-to-use Standalone Executable (Recommended for Windows)](#method-1--ready-to-use-standalone-executable-recommended-for-windows)
   - [Method 2 — Express Start via `launch_gui.bat` Script](#method-2--express-start-via-launch_guibat-script)
@@ -69,10 +69,18 @@ Manually creating this file usually requires hours of tedious, error-prone manua
 
 ---
 
-## 🌟 What's New in v0.4.0
+## 🌟 What's New in v0.5.0
 
-The **v0.4.0** release delivers major industrial equipment suites, enhanced security safeguards, deep metrological verification, autonomous engineering audit remediation, and developer ergonomics:
+The **v0.5.0** release delivers full runtime optimization, zero-warning CLI execution, hardened PyInstaller packaging, resolved dependency vulnerabilities, and industrial equipment suites:
 
+- ⚡ **Core Performance, Zero-Warning Startup & Web Studio Caching**:
+  - Removed the eager `batch_parser` <-> `main` circular import (`python -W error::RuntimeWarning -m DefFileGenerator.main --version` exits cleanly with zero warnings).
+  - Replaced unpruned `.rglob(...)` traversals with `iter_definition_csvs` / `find_definition_file` across core engines, scripts, tests, and `web/app.py`, cutting `scripts/validate_production.py` across **1,194 production files** from ~9.95s to ~5.0–5.9s with zero log spam.
+  - Added thread-safe, mtime-validated in-memory catalog caching in `web/app.py` (`~6–8.5x` faster warm `/api/library` responses).
+- 📦 **Hardened PyInstaller Bundling, Dependency Security & Test Coverage**:
+  - Updated `DefFileGenerator.spec` to include all 51 runtime modules, `web/static`, `lxml`, and `pydantic` with automated AST regression tests (`test_build_exe.py`).
+  - Upgraded `pillow==13.0.0`, `certifi==2026.11.20`, and `setuptools==84.2.1` on Python `>=3.11` (`3.11–3.13` CI matrix) with zero open Dependabot alerts.
+  - Test suite expanded to **4,806 collected automated tests** (95–99% branch/line coverage on `discovery/`, `sunspec/pics_parser.py`, and `pdf_parser.py`).
 - 🧠 **SMA STP-X Semantic Retraining & French Telemetry Harmonization (FIND-029)**:
   - Unicode `NFKD` accent normalization in semantic vocabulary matching (`réseau` -> `reseau`, `température` -> `temperature`, `réactive` -> `reactive`).
   - Native French Modbus register inference for phase-to-phase voltages (`l1 et l2`, `l2 contre l3` -> `U_AC_L1L2`, `U_AC_L2L3`), grid current (`courant du reseau` -> `I_AC`), per-phase active power (`Puissance L1/L2/L3` -> `P_AC_1/2/3`), internal cabinet temperature (`interieure`/`intérieure` -> `TEMP_INT`), and DC intermediate bus voltage (`circuit intermediaire` -> `U_DC`).
@@ -81,7 +89,7 @@ The **v0.4.0** release delivers major industrial equipment suites, enhanced secu
   - Full automated validation of **1,194 production definition files** (plus companion WebdynSun `.ini` profiles) across 5 non-negotiable pillars: exact 11-column header, sequential 1-based indexing, valid Modbus address ranges (0..65535), zero duplicate tags, and strict UTF-8 without BOM.
 - 🏛️ **Autonomous Engineering Audit & 29 Remediated Findings (FIND-001 through FIND-029)**:
   - Zero open in-scope defects across static analysis, typing, security, runtime, and packaging.
-  - Test suite expanded to **4,739 collected automated tests** across unit, integration, adversarial fuzzing, and E2E contract suites.
+  - Test suite expanded to **4,806 collected automated tests** across unit, integration, adversarial fuzzing, and E2E contract suites.
 - 🔋 **Dyness DH-Series Commercial & Industrial BESS Generator**:
   - Full end-to-end parsing of Dyness DH-Series Modbus protocol (V1.0 - V2.2) and automated WebdynSunPM CSV definition generation.
   - Dedicated models: `DH200Y` (Liquid-Cooled 232 kWh, 260 cells, 80 temperature probes), `DH200F` (Air-Cooled 215 kWh, 240 cells, 60 temps), `DH100F` (Air-Cooled 100 kWh, 240 cells, 60 temps), and `DH_Series_Generic` (Universal superset).
@@ -292,7 +300,7 @@ deffilegen --version
 ```
 The terminal will respond:
 ```text
-deffilegen 0.4.0
+deffilegen 0.5.0
 ```
 
 You are all set! 🎉
@@ -796,7 +804,7 @@ The codebase is protected by automated unit, integration, frontend contract, and
 .\.venv\Scripts\python.exe .agent/skills/verification-and-e2e/scripts/verify_all.py --quick
 .\.venv\Scripts\python.exe .agent/skills/verification-and-e2e/scripts/verify_all.py --full
 
-# 2. Run the entire test suite with branch coverage (4,739 tests collected):
+# 2. Run the entire test suite with branch coverage (4,806 tests collected):
 .\.venv\Scripts\python.exe -m pytest -p no:cacheprovider --cov=DefFileGenerator --cov=web
 
 # 3. Check code style and formatting:
