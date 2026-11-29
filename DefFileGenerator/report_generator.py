@@ -23,6 +23,7 @@ from datetime import datetime
 from pathlib import Path
 
 from DefFileGenerator.def_gen import Generator
+from DefFileGenerator.io_utils import iter_definition_csvs
 from DefFileGenerator.knowledge_miner import (
     is_canonical_sunpm_tag,
 )
@@ -215,7 +216,7 @@ def analyze_definitions_directory(
     d_path = Path(directory_path)
     gen = generator if generator is not None else Generator()
 
-    csv_files = sorted(p for p in d_path.rglob("*.csv") if "sources" not in p.parts)
+    csv_files = iter_definition_csvs(d_path)
     file_stats: list[DefinitionFileStats] = []
 
     cat_counts: Counter[str] = Counter()

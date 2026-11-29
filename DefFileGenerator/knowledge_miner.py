@@ -27,10 +27,13 @@ from typing import Any
 
 if __package__:
     from .def_gen import Generator
-    from .io_utils import staged_text_output
+    from .io_utils import iter_definition_csvs, staged_text_output
 else:
     from def_gen import Generator  # type: ignore[import-not-found, no-redef]
-    from io_utils import staged_text_output  # type: ignore[import-not-found, no-redef]
+    from io_utils import (  # type: ignore[import-not-found, no-redef]
+        iter_definition_csvs,
+        staged_text_output,
+    )
 
 # -----------------------------------------------------------------------------
 # Official SunPM Legacy-to-Canonical Tag Normalization Dictionary
@@ -640,7 +643,7 @@ def train_knowledge_from_definitions(
             continue
 
         # 1. Definition CSV files
-        csv_files = sorted(d_path.rglob("*.csv") if recursive else d_path.glob("*.csv"))
+        csv_files = iter_definition_csvs(d_path) if recursive else sorted(d_path.glob("*.csv"))
         for p in csv_files:
             if p.name in seen_files:
                 continue
@@ -684,11 +687,8 @@ def train_knowledge_from_definitions(
                 extractor = ext_cls()
                 excel_candidates = [
                     f
-                    for f in (d_path.rglob("*.xlsx") if recursive else d_path.glob("*.xlsx"))
-                    if not f.name.startswith("~$")
-                ] + [
-                    f
-                    for f in (d_path.rglob("*.xls") if recursive else d_path.glob("*.xls"))
+                    for pat in ("*.xlsx", "*.xls")
+                    for f in (iter_definition_csvs(d_path, pat) if recursive else d_path.glob(pat))
                     if not f.name.startswith("~$")
                 ]
                 for ep in sorted(excel_candidates):
@@ -733,7 +733,9 @@ def train_knowledge_from_definitions(
 
         # 3. INI Equipment Profile Configurations
         if include_ini:
-            ini_candidates = sorted(d_path.rglob("*.ini") if recursive else d_path.glob("*.ini"))
+            ini_candidates = (
+                iter_definition_csvs(d_path, "*.ini") if recursive else sorted(d_path.glob("*.ini"))
+            )
             for ip in ini_candidates:
                 if ip.name in seen_files:
                     continue
@@ -797,8 +799,10 @@ def train_knowledge_from_definitions(
         if include_xml and ext_cls is not None:
             try:
                 extractor = ext_cls()
-                xml_candidates = sorted(
-                    d_path.rglob("*.xml") if recursive else d_path.glob("*.xml")
+                xml_candidates = (
+                    iter_definition_csvs(d_path, "*.xml")
+                    if recursive
+                    else sorted(d_path.glob("*.xml"))
                 )
                 for xp in xml_candidates:
                     if xp.name in seen_files:

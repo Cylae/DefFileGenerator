@@ -11,11 +11,18 @@ from __future__ import annotations
 import concurrent.futures
 import logging
 import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from DefFileGenerator.main import ALLOWED_EXTENSIONS, batch_process_file
 from DefFileGenerator.report_generator import generate_directory_technical_report
+
+ALLOWED_EXTENSIONS: frozenset[str] = frozenset(
+    {".pdf", ".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".xml", ".json"}
+)
+
+# Optional hook for tests/callers to override the lazy DefFileGenerator.main import.
+batch_process_file: Callable[..., dict[str, Any]] | None = None
 
 
 class BatchModbusParser:
@@ -73,6 +80,38 @@ class BatchModbusParser:
         ]
         return files
 
+    @staticmethod
+    def _record_file_result(
+        summary: dict[str, Any],
+        fname: str,
+        res: dict[str, Any] | None = None,
+        exc: Exception | None = None,
+    ) -> None:
+        """Updates batch summary counters and file/error lists for a single processed file."""
+        summary["processed"] += 1
+        if exc is not None:
+            summary["failures"] += 1
+            err_str = str(exc)
+            summary["errors"].append({"name": fname, "error": err_str})
+            summary["files"].append({"name": fname, "status": "failed", "error": err_str})
+            return
+
+        result = res or {}
+        status = result.get("status")
+        if status == "success":
+            summary["successes"] += 1
+            summary["files"].append(
+                {"name": fname, "status": "success", "out": str(result.get("output"))}
+            )
+        elif status == "skipped":
+            summary["skipped"] += 1
+            summary["files"].append({"name": fname, "status": "skipped"})
+        else:
+            summary["failures"] += 1
+            err_msg = result.get("error", "Unknown error")
+            summary["errors"].append({"name": fname, "error": err_msg})
+            summary["files"].append({"name": fname, "status": "failed", "error": err_msg})
+
     def process_directory(
         self,
         input_dir: str | Path,
@@ -116,6 +155,12 @@ class BatchModbusParser:
             summary["duration_seconds"] = round(time.monotonic() - start_time, 3)
             return summary
 
+        process_fn = batch_process_file
+        if process_fn is None:
+            from DefFileGenerator.main import batch_process_file as _main_batch_process_file
+
+            process_fn = _main_batch_process_file
+
         tasks: list[dict[str, Any]] = []
         for file_path in files:
             task = {
@@ -134,7 +179,7 @@ class BatchModbusParser:
             with concurrent.futures.ThreadPoolExecutor(max_workers=self.workers) as executor:
                 future_to_task = {
                     executor.submit(
-                        batch_process_file,
+                        process_fn,
                         t["file_path"],
                         t["output_dir"],
                         t["protocol"],
@@ -150,35 +195,14 @@ class BatchModbusParser:
                     t = future_to_task[future]
                     fname = t["file_path"].name
                     try:
-                        res = future.result()
-                        summary["processed"] += 1
-                        if res.get("status") == "success":
-                            summary["successes"] += 1
-                            summary["files"].append(
-                                {"name": fname, "status": "success", "out": str(res.get("output"))}
-                            )
-                        elif res.get("status") == "skipped":
-                            summary["skipped"] += 1
-                            summary["files"].append({"name": fname, "status": "skipped"})
-                        else:
-                            summary["failures"] += 1
-                            err_msg = res.get("error", "Unknown error")
-                            summary["errors"].append({"name": fname, "error": err_msg})
-                            summary["files"].append(
-                                {"name": fname, "status": "failed", "error": err_msg}
-                            )
+                        self._record_file_result(summary, fname, res=future.result())
                     except Exception as exc:
-                        summary["processed"] += 1
-                        summary["failures"] += 1
-                        summary["errors"].append({"name": fname, "error": str(exc)})
-                        summary["files"].append(
-                            {"name": fname, "status": "failed", "error": str(exc)}
-                        )
+                        self._record_file_result(summary, fname, exc=exc)
         else:
             for t in tasks:
                 fname = t["file_path"].name
                 try:
-                    res = batch_process_file(
+                    res = process_fn(
                         t["file_path"],
                         t["output_dir"],
                         t["protocol"],
@@ -188,27 +212,9 @@ class BatchModbusParser:
                         t["strict"],
                         t["force"],
                     )
-                    summary["processed"] += 1
-                    if res.get("status") == "success":
-                        summary["successes"] += 1
-                        summary["files"].append(
-                            {"name": fname, "status": "success", "out": str(res.get("output"))}
-                        )
-                    elif res.get("status") == "skipped":
-                        summary["skipped"] += 1
-                        summary["files"].append({"name": fname, "status": "skipped"})
-                    else:
-                        summary["failures"] += 1
-                        err_msg = res.get("error", "Unknown error")
-                        summary["errors"].append({"name": fname, "error": err_msg})
-                        summary["files"].append(
-                            {"name": fname, "status": "failed", "error": err_msg}
-                        )
+                    self._record_file_result(summary, fname, res=res)
                 except Exception as exc:
-                    summary["processed"] += 1
-                    summary["failures"] += 1
-                    summary["errors"].append({"name": fname, "error": str(exc)})
-                    summary["files"].append({"name": fname, "status": "failed", "error": str(exc)})
+                    self._record_file_result(summary, fname, exc=exc)
 
         summary["duration_seconds"] = round(time.monotonic() - start_time, 3)
 
