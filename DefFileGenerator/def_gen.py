@@ -27,6 +27,7 @@ import os
 import re
 import sys
 import tempfile
+import unicodedata
 from collections.abc import Iterable, Iterator
 from contextlib import nullcontext, suppress
 from dataclasses import dataclass, field
@@ -115,7 +116,10 @@ TYPE_SYNONYMS_COMPILED: tuple[tuple[re.Pattern[str], str], ...] = (
         "I32",
     ),
     (re.compile(r"\bunsigned\s*short(?:\s*int)?\b|\bushort\b|\buint16_t\b"), "U16"),
-    (re.compile(r"\bsigned\s*short(?:\s*int)?\b|\bsshort\b|\bshort(?:\s*int)?\b|\bint16_t\b"), "I16"),
+    (
+        re.compile(r"\bsigned\s*short(?:\s*int)?\b|\bsshort\b|\bshort(?:\s*int)?\b|\bint16_t\b"),
+        "I16",
+    ),
     (re.compile(r"unsigned\s*(?:int(?:eger)?)?\s*16|uint16|\bu16\b|\bint16u\b"), "U16"),
     (
         re.compile(r"signed\s*(?:int(?:eger)?)?\s*16|sint16|\bint16\b|\bi16\b|\bs16\b|\bint16s\b"),
@@ -1093,7 +1097,9 @@ class Generator:
                 seen_names[name] = line_num
 
         if not tag and name:
-            base_tag = _TAG_BASE_RE.sub("", name.lower().replace(" ", "_"))
+            normalized = unicodedata.normalize("NFKD", name)
+            ascii_name = "".join(ch for ch in normalized if not unicodedata.combining(ch))
+            base_tag = _TAG_BASE_RE.sub("", ascii_name.lower().replace(" ", "_"))
             base_tag = _MULTI_UNDERSCORE_RE.sub("_", base_tag).strip("_")
             if not base_tag or not base_tag[0].isalpha():
                 base_tag = f"v_{base_tag}" if base_tag else "var"

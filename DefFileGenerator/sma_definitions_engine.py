@@ -2864,13 +2864,11 @@ def generate_all_sma_definitions(
     ws = Path(workspace_dir)
     out_root = Path(output_root) if output_root is not None else ws
     prod_dir = out_root / "production"
-    sma_dir = out_root / "Definitions" / "SMA"
     defs_dir = out_root / "Definitions"
-    classic_dir = out_root / "Definitions" / "Classic"
     gen_dir = out_root / "generated_definitions"
     tag_dir = out_root / "tagged_definitions"
 
-    for d in (prod_dir, sma_dir, defs_dir, classic_dir, gen_dir, tag_dir):
+    for d in (prod_dir, defs_dir, gen_dir, tag_dir):
         d.mkdir(parents=True, exist_ok=True)
 
     from DefFileGenerator.io_utils import find_definition_file

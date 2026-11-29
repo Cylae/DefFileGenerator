@@ -306,9 +306,7 @@ def render_webdynsun_ini_from_rows(rows: list[list[str]]) -> tuple[str, list[str
     return content.replace("\r\n", "\n").replace("\n", "\r\n"), skipped
 
 
-def convert_sunpm_csv_to_webdynsun_ini(
-    csv_path: Path, ini_path: Path
-) -> tuple[bool, list[str]]:
+def convert_sunpm_csv_to_webdynsun_ini(csv_path: Path, ini_path: Path) -> tuple[bool, list[str]]:
     """Convert a WebdynSunPM 11-column CSV file to a WebdynSun .ini file atomically."""
     with open(csv_path, encoding="utf-8-sig", newline="") as fp:
         all_rows = list(csv.reader(fp, delimiter=";"))

@@ -102,7 +102,10 @@ SHARE_FOXESS_SOURCES: dict[str, list[Path]] = {
         SHARE_ROOT / "Fox ESS" / "Sources" / "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
     ],
     "G_MAX": [
-        SHARE_ROOT / "Fox ESS" / "Sources" / "G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx",
+        SHARE_ROOT
+        / "Fox ESS"
+        / "Sources"
+        / "G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx",
     ],
     "R_Series": [
         SHARE_ROOT / "Fox ESS" / "Sources" / "FoxESS RSeries xml file.xml",
@@ -113,7 +116,10 @@ SHARE_FOXESS_SOURCES: dict[str, list[Path]] = {
     ],
     "R_V_H3plus": [
         SHARE_ROOT / "Fox ESS" / "Sources" / "RVH3plus- Sunspec_Modbus_FOXESS_V1.07(20250909).pdf",
-        SHARE_ROOT / "Fox ESS" / "Sources" / "R&V&H3plus&GmaxPlus-_Sunspec_Modbus_FOXESS_V1.08(20260514).pdf",
+        SHARE_ROOT
+        / "Fox ESS"
+        / "Sources"
+        / "R&V&H3plus&GmaxPlus-_Sunspec_Modbus_FOXESS_V1.08(20260514).pdf",
     ],
 }
 
@@ -126,7 +132,16 @@ def _safe_dir_token(raw: str) -> str:
 def _canonical_manufacturer(raw_mfg: str, csv_header_mfg: str = "") -> str:
     for candidate in (raw_mfg, csv_header_mfg):
         c = candidate.strip()
-        if not c or c.lower() in {"unknown", "generic", "manufacturer", "vendor", "5", "k", "map", "power"}:
+        if not c or c.lower() in {
+            "unknown",
+            "generic",
+            "manufacturer",
+            "vendor",
+            "5",
+            "k",
+            "map",
+            "power",
+        }:
             continue
         key = c.lower().replace("-", "_")
         if key in MANUFACTURER_ALIASES:
@@ -349,7 +364,9 @@ def _find_matching_sources(
             tok_compact = re.sub(r"[^a-z0-9]+", "", tok)
             if len(tok_compact) < 3:
                 continue
-            if f" {tok} " in f" {doc_text} " or (len(tok_compact) >= 4 and tok_compact in doc_compact):
+            if f" {tok} " in f" {doc_text} " or (
+                len(tok_compact) >= 4 and tok_compact in doc_compact
+            ):
                 return True
         return False
 
@@ -438,9 +455,7 @@ def organize_directory(
     if not root_dir.exists():
         return stats
 
-    all_csvs = sorted(
-        p for p in root_dir.rglob("*.csv") if "sources" not in p.parts
-    )
+    all_csvs = sorted(p for p in root_dir.rglob("*.csv") if "sources" not in p.parts)
     range_buckets: dict[tuple[str, str], list[Path]] = {}
 
     for csv_path in all_csvs:
@@ -543,9 +558,7 @@ def main() -> int:
     ]
     for root_dir, copy_bins in targets:
         print(f"Organizing {root_dir.name}/ ...")
-        st = organize_directory(
-            root_dir, local_index, share_checked, copy_binary_sources=copy_bins
-        )
+        st = organize_directory(root_dir, local_index, share_checked, copy_binary_sources=copy_bins)
         print(f"  -> {st}")
 
     # Organize dedicated bundle directories in-place (adding .ini + sources/)
