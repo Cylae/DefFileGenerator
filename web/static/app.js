@@ -1170,9 +1170,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     issues.forEach(iss => {
                         const level = iss.level || 'info';
                         const card = document.createElement('div');
-                        card.className = `audit-issue-card ${level}`;
+                        const safeClassLevel = String(level).replace(/[^a-zA-Z0-9_-]/g, '');
+                        card.className = `audit-issue-card ${safeClassLevel}`;
                         const lineText = iss.line ? `Line ${iss.line}: ` : '';
-                        card.innerHTML = `<span class="issue-level">${level}</span> <span><strong>${escapeHtml(lineText)}</strong>${escapeHtml(iss.message || '')}</span>`;
+                        card.innerHTML = `<span class="issue-level">${escapeHtml(level)}</span> <span><strong>${escapeHtml(lineText)}</strong>${escapeHtml(iss.message || '')}</span>`;
                         auditIssuesList.appendChild(card);
                     });
                 }
@@ -2161,31 +2162,45 @@ document.addEventListener('DOMContentLoaded', () => {
     if (inspectSaveBtn) {
         inspectSaveBtn.addEventListener('click', async () => {
             if (!currentInspectData) return;
-            if (isInspectEditMode) {
-                const trs = inspectTableBody ? inspectTableBody.querySelectorAll('tr[data-idx]') : [];
-                const updatedRegs = [];
-                trs.forEach((tr, idx) => {
+            if (isInspectEditMode && Array.isArray(currentInspectData.registers)) {
+                const trs = inspectTableBody ? inspectTableBody.querySelectorAll('tr[data-orig-idx]') : [];
+                trs.forEach((tr) => {
+                    const origIdxAttr = tr.getAttribute('data-orig-idx');
+                    const origIdx = origIdxAttr !== null ? parseInt(origIdxAttr, 10) : NaN;
+                    if (Number.isNaN(origIdx) || origIdx < 0 || origIdx >= currentInspectData.registers.length) {
+                        return;
+                    }
                     const getVal = (name) => {
                         const input = tr.querySelector(`input[name="${name}"]`);
                         return input ? input.value.trim() : '';
                     };
-                    updatedRegs.push({
-                        index: idx + 1,
-                        reg_type: getVal('reg_type') || '3',
-                        address: getVal('address') || '0',
-                        data_type: getVal('data_type') || 'U16',
-                        operation: '',
-                        name: getVal('name') || `Reg_${idx + 1}`,
-                        tag: getVal('tag') || '',
-                        factor: getVal('factor') || '1.000000',
-                        offset: getVal('offset') || '0.000000',
-                        unit: getVal('unit') || '',
-                        action: getVal('action') || '4'
-                    });
+                    const existing = currentInspectData.registers[origIdx] || {};
+                    const regTypeVal = getVal('reg_type');
+                    const addrVal = getVal('address');
+                    const dtVal = getVal('data_type');
+                    const nameVal = getVal('name');
+                    const factorVal = getVal('factor');
+                    const offsetVal = getVal('offset');
+                    const actionVal = getVal('action');
+
+                    currentInspectData.registers[origIdx] = {
+                        ...existing,
+                        index: origIdx + 1,
+                        reg_type: regTypeVal !== '' ? regTypeVal : (existing.reg_type ?? '3'),
+                        address: addrVal !== '' ? addrVal : (existing.address ?? '0'),
+                        data_type: dtVal !== '' ? dtVal : (existing.data_type ?? 'U16'),
+                        operation: existing.operation ?? '',
+                        name: nameVal !== '' ? nameVal : `Reg_${origIdx + 1}`,
+                        tag: getVal('tag'),
+                        factor: factorVal !== '' ? factorVal : '1.000000',
+                        offset: offsetVal !== '' ? offsetVal : '0.000000',
+                        unit: getVal('unit'),
+                        action: actionVal !== '' ? actionVal : '4'
+                    };
                 });
-                if (updatedRegs.length > 0) {
-                    currentInspectData.registers = updatedRegs;
-                }
+                currentInspectData.registers.forEach((reg, idx) => {
+                    reg.index = idx + 1;
+                });
             }
 
             inspectSaveBtn.disabled = true;
@@ -2253,20 +2268,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
         displayList.forEach((reg, i) => {
             const tr = document.createElement('tr');
+            const origIdx = currentInspectData && Array.isArray(currentInspectData.registers)
+                ? currentInspectData.registers.indexOf(reg)
+                : i;
             tr.setAttribute('data-idx', i);
+            tr.setAttribute('data-orig-idx', origIdx);
 
             if (isInspectEditMode) {
                 tr.innerHTML = `
                     <td style="color: var(--text-secondary); font-size: 0.75rem;">${i + 1}</td>
-                    <td><input type="text" name="reg_type" class="cell-input" value="${escapeHtml(reg.reg_type || '3')}" style="width: 38px;"></td>
-                    <td><input type="text" name="address" class="cell-input" value="${escapeHtml(reg.address || '')}" style="width: 70px;"></td>
+                    <td><input type="text" name="reg_type" class="cell-input" value="${escapeHtml(reg.reg_type ?? '3')}" style="width: 38px;"></td>
+                    <td><input type="text" name="address" class="cell-input" value="${escapeHtml(reg.address ?? '')}" style="width: 70px;"></td>
                     <td><input type="text" name="data_type" class="cell-input" value="${escapeHtml(reg.data_type || 'U16')}" style="width: 65px;"></td>
                     <td><input type="text" name="name" class="cell-input" value="${escapeHtml(reg.name || '')}"></td>
                     <td><input type="text" name="tag" class="cell-input" value="${escapeHtml(reg.tag || '')}"></td>
-                    <td><input type="text" name="factor" class="cell-input" value="${escapeHtml(reg.factor || '1.000000')}" style="width: 75px;"></td>
-                    <td><input type="text" name="offset" class="cell-input" value="${escapeHtml(reg.offset || '0.000000')}" style="width: 65px;"></td>
+                    <td><input type="text" name="factor" class="cell-input" value="${escapeHtml(reg.factor ?? '1.000000')}" style="width: 75px;"></td>
+                    <td><input type="text" name="offset" class="cell-input" value="${escapeHtml(reg.offset ?? '0.000000')}" style="width: 65px;"></td>
                     <td><input type="text" name="unit" class="cell-input" value="${escapeHtml(reg.unit || '')}" style="width: 55px;"></td>
-                    <td><input type="text" name="action" class="cell-input" value="${escapeHtml(reg.action || '4')}" style="width: 38px;"></td>
+                    <td><input type="text" name="action" class="cell-input" value="${escapeHtml(reg.action ?? '4')}" style="width: 38px;"></td>
                     <td><button type="button" class="btn-text del-row-btn" style="color: #ef4444; font-size: 1rem;">&times;</button></td>
                 `;
                 const delBtn = tr.querySelector('.del-row-btn');
@@ -2286,15 +2305,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 const tagBadge = reg.tag ? `<span class="tag-pill">${escapeHtml(reg.tag)}</span>` : '<span style="color: var(--text-secondary);">-</span>';
                 tr.innerHTML = `
                     <td style="color: var(--text-secondary); font-size: 0.75rem;">${i + 1}</td>
-                    <td><code>${escapeHtml(reg.reg_type || '3')}</code></td>
-                    <td><strong>${escapeHtml(reg.address || '')}</strong></td>
+                    <td><code>${escapeHtml(reg.reg_type ?? '3')}</code></td>
+                    <td><strong>${escapeHtml(reg.address ?? '')}</strong></td>
                     <td><span class="badge" style="background: rgba(255,255,255,0.06); font-size: 0.75rem;">${escapeHtml(reg.data_type || '')}</span></td>
                     <td>${escapeHtml(reg.name || '')}</td>
                     <td>${tagBadge}</td>
-                    <td style="font-family: monospace; font-size: 0.8rem;">${escapeHtml(reg.factor || '1.000000')}</td>
-                    <td style="font-family: monospace; font-size: 0.8rem;">${escapeHtml(reg.offset || '0.000000')}</td>
+                    <td style="font-family: monospace; font-size: 0.8rem;">${escapeHtml(reg.factor ?? '1.000000')}</td>
+                    <td style="font-family: monospace; font-size: 0.8rem;">${escapeHtml(reg.offset ?? '0.000000')}</td>
                     <td>${escapeHtml(reg.unit || '')}</td>
-                    <td><code>${escapeHtml(reg.action || '4')}</code></td>
+                    <td><code>${escapeHtml(reg.action ?? '4')}</code></td>
                 `;
             }
             inspectTableBody.appendChild(tr);
@@ -2331,7 +2350,7 @@ document.addEventListener('DOMContentLoaded', () => {
             currentInspectData = data;
 
             if (inspectModalMeta) {
-                metaText = `${data.manufacturer} • ${data.model} • ${data.category} • ${data.size_kb} KB`;
+                const metaText = `${data.manufacturer} • ${data.model} • ${data.category} • ${data.size_kb} KB`;
                 inspectModalMeta.textContent = metaText;
             }
             if (inspectCountBadge) {
@@ -2526,7 +2545,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div>
                             <div style="font-weight: 600; font-size: 0.95rem;">${escapeHtml(tgt.filename)}</div>
                             <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">
-                                Profile: <strong>${escapeHtml(tgt.profile)}</strong> • Topology: <strong>${escapeHtml(tgt.topology)}</strong> • Models: <code>${tgt.model_ids.join(', ')}</code> • Base: ${tgt.base_address}
+                                Profile: <strong>${escapeHtml(tgt.profile)}</strong> • Topology: <strong>${escapeHtml(tgt.topology)}</strong> • Models: <code>${escapeHtml((tgt.model_ids || []).join(', '))}</code> • Base: ${escapeHtml(tgt.base_address)}
                             </div>
                         </div>
                         <button class="btn btn-primary btn-sm gen-target-btn">
@@ -2551,6 +2570,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function generateSingleSunSpecTarget(tgt) {
         try {
+            const rawPorts = parseInt(document.getElementById('sunspecStudioPortsInput')?.value || '0', 10);
+            const configuredPorts = Number.isFinite(rawPorts) && rawPorts > 0 ? rawPorts : 4;
+            const modelIds = Array.isArray(tgt.model_ids) ? tgt.model_ids : [];
             const payload = {
                 manufacturer: tgt.manufacturer,
                 model: tgt.model_name,
@@ -2559,8 +2581,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 common_model_len: tgt.common_model_length,
                 profile: tgt.profile,
                 topology: tgt.topology,
-                model_ids: tgt.model_ids,
-                mppt_ports: (tgt.model_ids.includes(160) || tgt.model_ids.includes(714)) ? 4 : 0
+                model_ids: modelIds,
+                mppt_ports: (modelIds.includes(160) || modelIds.includes(714)) ? configuredPorts : 0
             };
             const res = await fetch('/api/sunspec/generate', {
                 method: 'POST',
