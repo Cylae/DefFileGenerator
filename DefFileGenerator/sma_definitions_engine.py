@@ -25,10 +25,10 @@ Strictly enforces:
 from __future__ import annotations
 
 import csv
-from html.parser import HTMLParser
-from pathlib import Path
 import re
 import shutil
+from html.parser import HTMLParser
+from pathlib import Path
 from typing import Any
 
 from DefFileGenerator.knowledge_miner import infer_sunpm_tag, is_canonical_sunpm_tag
@@ -784,7 +784,12 @@ def build_sma_stp_125_70_rows(
     candidates = [
         ws / "sources" / "SMA" / "Inverter" / "STP125-70" / "parameterlist_en.html",
         ws / "sources" / "SMA" / "STP125-70" / "parameterlist_en.html",
-        ws / "sources" / "SMA" / "STP125-70" / "PARAMETER-HTML_STP125-70_GG10_V10" / "parameterlist_en.html",
+        ws
+        / "sources"
+        / "SMA"
+        / "STP125-70"
+        / "PARAMETER-HTML_STP125-70_GG10_V10"
+        / "parameterlist_en.html",
     ]
     html_path = next((p for p in candidates if p.is_file()), None)
 
@@ -799,7 +804,7 @@ def build_sma_stp_125_70_rows(
         return []
 
     parser = SmaHtmlTableParser()
-    with open(html_path, "r", encoding="utf-8", errors="ignore") as f:
+    with open(html_path, encoding="utf-8", errors="ignore") as f:
         parser.feed(f.read())
 
     def get_scaling(dformat: str) -> tuple[float, float]:
@@ -990,11 +995,7 @@ def build_sma_stp_125_70_rows(
         if "WO" in access or (
             "RW" in access
             and (
-                "WCtl" in ch
-                or "WSpt" in ch
-                or "DevRstr" in ch
-                or "ValRs" in ch
-                or "CntrySet" in ch
+                "WCtl" in ch or "WSpt" in ch or "DevRstr" in ch or "ValRs" in ch or "CntrySet" in ch
             )
         ):
             action = "1"
@@ -1012,17 +1013,19 @@ def build_sma_stp_125_70_rows(
                 tag = candidate
                 seen_tags.add(tag)
 
-        results.append({
-            "fc": "3",
-            "address": addr_str,
-            "data_type": webdyn_type,
-            "name": name,
-            "tag": tag,
-            "coef_a": coef_a,
-            "coef_b": coef_b,
-            "unit": unit,
-            "action": action,
-        })
+        results.append(
+            {
+                "fc": "3",
+                "address": addr_str,
+                "data_type": webdyn_type,
+                "name": name,
+                "tag": tag,
+                "coef_a": coef_a,
+                "coef_b": coef_b,
+                "unit": unit,
+                "action": action,
+            }
+        )
 
     return results
 
@@ -2638,7 +2641,9 @@ def get_all_sma_targets(
     )
 
     # 4. Core 2 full (1,211 rows)
-    core2_src = find_definition_file(workspace_dir / "tagged_definitions", "INV_SMA_STP_110-60_1.00.11.R.csv")
+    core2_src = find_definition_file(
+        workspace_dir / "tagged_definitions", "INV_SMA_STP_110-60_1.00.11.R.csv"
+    )
     if not core2_src.exists():
         core2_src = find_definition_file(prod_dir, "INV_SMA_STP_110-60.csv")
     if not core2_src.exists():
@@ -2843,7 +2848,10 @@ def get_all_sma_targets(
     ]
 
 
-def generate_all_sma_definitions(workspace_dir: Path | str) -> dict[str, Path]:
+def generate_all_sma_definitions(
+    workspace_dir: Path | str,
+    output_root: Path | str | None = None,
+) -> dict[str, Path]:
     """
     Generates and certifies all 28 SMA definitions across:
     - production/
@@ -2854,12 +2862,13 @@ def generate_all_sma_definitions(workspace_dir: Path | str) -> dict[str, Path]:
     - tagged_definitions/
     """
     ws = Path(workspace_dir)
-    prod_dir = ws / "production"
-    sma_dir = ws / "Definitions" / "SMA"
-    defs_dir = ws / "Definitions"
-    classic_dir = ws / "Definitions" / "Classic"
-    gen_dir = ws / "generated_definitions"
-    tag_dir = ws / "tagged_definitions"
+    out_root = Path(output_root) if output_root is not None else ws
+    prod_dir = out_root / "production"
+    sma_dir = out_root / "Definitions" / "SMA"
+    defs_dir = out_root / "Definitions"
+    classic_dir = out_root / "Definitions" / "Classic"
+    gen_dir = out_root / "generated_definitions"
+    tag_dir = out_root / "tagged_definitions"
 
     for d in (prod_dir, sma_dir, defs_dir, classic_dir, gen_dir, tag_dir):
         d.mkdir(parents=True, exist_ok=True)

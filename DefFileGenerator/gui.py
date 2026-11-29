@@ -657,14 +657,17 @@ def _inspect_excel_sheets(file_path: str) -> list[str]:
     ext = os.path.splitext(file_path)[1].lower()
     if ext not in (".xlsx", ".xlsm", ".xltx", ".xltm"):
         return []
+    wb = None
     try:
         wb = openpyxl.load_workbook(file_path, read_only=True)
-        sheets = list(wb.sheetnames)
-        wb.close()
-        return sheets
+        return list(wb.sheetnames)
     except Exception as exc:
         logger.warning("Could not read Excel sheets from %s: %s", file_path, exc)
         return []
+    finally:
+        if wb is not None:
+            with contextlib.suppress(Exception):
+                wb.close()
 
 
 class DefFileGenApp:

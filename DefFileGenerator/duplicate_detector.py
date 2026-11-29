@@ -17,9 +17,12 @@ from __future__ import annotations
 import csv
 import hashlib
 import re
+from collections import Counter
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
+
+from DefFileGenerator.io_utils import iter_definition_csvs
 
 
 @dataclass
@@ -91,9 +94,8 @@ class DuplicateDetector:
 
     def scan(self) -> DuplicateReport:
         """Performs full analysis of duplicate definitions in the directory."""
-        csv_files = sorted(
-            p for p in self.directory.rglob("*.csv") if "sources" not in p.parts
-        )
+        csv_files = iter_definition_csvs(self.directory)
+        name_counts = Counter(f.name for f in csv_files)
         file_data: dict[str, dict[str, Any]] = {}
 
         for f in csv_files:
@@ -104,8 +106,14 @@ class DuplicateDetector:
             if rows and len(rows[0]) >= 4:
                 model = rows[0][3]
 
-            file_data[f.name] = {
+            rel_key = f.relative_to(self.directory).as_posix()
+            display_name = f.name if name_counts[f.name] == 1 else rel_key
+
+            file_data[rel_key] = {
                 "path": f,
+                "name": f.name,
+                "rel_path": rel_key,
+                "display_name": display_name,
                 "raw_hash": raw_hash,
                 "header": header,
                 "body_hash": body_hash,
@@ -116,8 +124,8 @@ class DuplicateDetector:
 
         # 1. Exact SHA-256 duplicates
         exact_hash_groups: dict[str, list[str]] = {}
-        for fname, d in file_data.items():
-            exact_hash_groups.setdefault(d["raw_hash"], []).append(fname)
+        for fkey, d in file_data.items():
+            exact_hash_groups.setdefault(d["raw_hash"], []).append(fkey)
 
         exact_hash_clusters: list[DuplicateCluster] = []
         exact_hash_duplicate_files: set[str] = set()
@@ -128,8 +136,9 @@ class DuplicateDetector:
                     flist,
                     key=lambda x: (
                         -self.PREFIX_PRIORITY.get(file_data[x]["prefix"], 0),
-                        bool(re.search(r"(?:copy|copie)", x, re.IGNORECASE)),
-                        len(x),
+                        bool(re.search(r"(?:copy|copie)", file_data[x]["name"], re.IGNORECASE)),
+                        len(file_data[x]["name"]),
+                        file_data[x]["name"],
                         x,
                     ),
                 )[0]
@@ -139,8 +148,8 @@ class DuplicateDetector:
                     DuplicateCluster(
                         cluster_id=f"hash_{h[:8]}",
                         cluster_type="exact_sha256",
-                        canonical_file=canonical,
-                        duplicate_files=dupes,
+                        canonical_file=file_data[canonical]["display_name"],
+                        duplicate_files=[file_data[x]["display_name"] for x in dupes],
                         description=f"{len(flist)} byte-identical definition files",
                         register_count=file_data[canonical]["reg_count"],
                         models=[file_data[x]["model"] for x in flist],
@@ -152,10 +161,10 @@ class DuplicateDetector:
         # Non-canonical duplicate files from exact_hash_clusters are filtered out so that
         # byte-identical files are never categorized as distinct hardware families to keep.
         exact_body_groups: dict[str, list[str]] = {}
-        for fname, d in file_data.items():
-            if fname in exact_hash_duplicate_files:
+        for fkey, d in file_data.items():
+            if fkey in exact_hash_duplicate_files:
                 continue
-            exact_body_groups.setdefault(d["body_hash"], []).append(fname)
+            exact_body_groups.setdefault(d["body_hash"], []).append(fkey)
 
         exact_body_clusters: list[DuplicateCluster] = []
         category_conflict_clusters: list[DuplicateCluster] = []
@@ -179,8 +188,9 @@ class DuplicateDetector:
                 flist,
                 key=lambda x: (
                     -self.PREFIX_PRIORITY.get(file_data[x]["prefix"], 0),
-                    bool(re.search(r"(?:copy|copie)", x, re.IGNORECASE)),
-                    len(x),
+                    bool(re.search(r"(?:copy|copie)", file_data[x]["name"], re.IGNORECASE)),
+                    len(file_data[x]["name"]),
+                    file_data[x]["name"],
                     x,
                 ),
             )[0]
@@ -192,7 +202,10 @@ class DuplicateDetector:
             has_typed = any(p in ("INV", "MET", "SEN", "BAT", "COM") for p in prefixes)
 
             # Check stem equivalence (ignoring prefix)
-            stems = {re.sub(r"^(INV|MET|SEN|BAT|COM|OTH)_", "", x).lower() for x in flist}
+            stems = {
+                re.sub(r"^(INV|MET|SEN|BAT|COM|OTH)_", "", file_data[x]["name"]).lower()
+                for x in flist
+            }
 
             cluster_reg_count = file_data[canonical]["reg_count"]
             cluster_models = [file_data[x]["model"] for x in flist]
@@ -201,28 +214,34 @@ class DuplicateDetector:
             if cluster_reg_count == 0:
                 continue
 
+            canonical_display = file_data[canonical]["display_name"]
+            dupes_display = [file_data[x]["display_name"] for x in dupes]
+
             if has_oth and has_typed and len(stems) == 1:
                 # Direct category conflict for the exact same hardware
                 category_conflict_clusters.append(
                     DuplicateCluster(
                         cluster_id=f"cat_{bh[:8]}",
                         cluster_type="category_conflict",
-                        canonical_file=canonical,
-                        duplicate_files=dupes,
+                        canonical_file=canonical_display,
+                        duplicate_files=dupes_display,
                         description=f"Generic OTH_ prefix duplicate of typed {file_data[canonical]['prefix']} definition",
                         register_count=cluster_reg_count,
                         models=cluster_models,
                         action_recommendation="purge_oth_duplicate",
                     )
                 )
-            elif any(self._is_alias_pair(canonical, d) for d in dupes):
+            elif any(
+                self._is_alias_pair(file_data[canonical]["name"], file_data[d]["name"])
+                for d in dupes
+            ):
                 # Hardware alias / alternative naming
                 alias_clusters.append(
                     DuplicateCluster(
                         cluster_id=f"alias_{bh[:8]}",
                         cluster_type="alias_synonym",
-                        canonical_file=canonical,
-                        duplicate_files=dupes,
+                        canonical_file=canonical_display,
+                        duplicate_files=dupes_display,
                         description="Hardware model alias / synonymous naming sharing identical register map",
                         register_count=cluster_reg_count,
                         models=cluster_models,
@@ -235,8 +254,8 @@ class DuplicateDetector:
                     DuplicateCluster(
                         cluster_id=f"body_{bh[:8]}",
                         cluster_type="exact_body",
-                        canonical_file=canonical,
-                        duplicate_files=dupes,
+                        canonical_file=canonical_display,
+                        duplicate_files=dupes_display,
                         description=f"Hardware family of {len(flist)} models sharing identical Modbus registers",
                         register_count=cluster_reg_count,
                         models=cluster_models,

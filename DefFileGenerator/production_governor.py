@@ -71,7 +71,9 @@ def verify_file_pillars(file_path: Path, strict_crlf: bool = False) -> tuple[boo
         if strict_crlf:
             # Check EVERY line ending strictly: reject bare \n without preceding \r
             raw_lines = file_bytes.split(b"\n")
-            for line_idx, raw_line in enumerate(raw_lines[:-1]):  # skip last segment (after final \n)
+            for line_idx, raw_line in enumerate(
+                raw_lines[:-1]
+            ):  # skip last segment (after final \n)
                 if not raw_line.endswith(b"\r"):
                     issues.append(
                         f"File '{filename}' line {line_idx + 1}: bare LF without CR (must use CRLF)"
@@ -99,9 +101,7 @@ def verify_file_pillars(file_path: Path, strict_crlf: bool = False) -> tuple[boo
                     f"Header protocol '{proto_val}' in '{filename}' is deprecated; must be 'Modbus'"
                 )
             elif proto_val != "Modbus":
-                issues.append(
-                    f"Header protocol '{proto_val}' in '{filename}' is not 'Modbus'"
-                )
+                issues.append(f"Header protocol '{proto_val}' in '{filename}' is not 'Modbus'")
 
             rows = list(reader)
             if not rows:
@@ -144,6 +144,31 @@ def verify_file_pillars(file_path: Path, strict_crlf: bool = False) -> tuple[boo
                             issues.append(
                                 f"Line {idx} in '{filename}': STRING address '{addr}' missing length suffix"
                             )
+                        else:
+                            base_str, len_str = addr.split("_", 1)
+                            if not (base_str.isascii() and base_str.isdigit()) or not (
+                                len_str.isascii() and len_str.isdigit()
+                            ):
+                                issues.append(
+                                    f"Line {idx} in '{filename}': invalid STRING address '{addr}'"
+                                )
+                            else:
+                                iaddr = int(base_str)
+                                byte_len = int(len_str)
+                                if not (0 <= iaddr <= 65535):
+                                    issues.append(
+                                        f"Line {idx} in '{filename}': address '{addr}' out of 16-bit range"
+                                    )
+                                elif byte_len < 1:
+                                    issues.append(
+                                        f"Line {idx} in '{filename}': STRING byte length must be >= 1 in '{addr}'"
+                                    )
+                                else:
+                                    end_addr = iaddr + ((byte_len + 1) // 2) - 1
+                                    if end_addr > 65535:
+                                        issues.append(
+                                            f"Line {idx} in '{filename}': address span {iaddr}-{end_addr} exceeds 16-bit range"
+                                        )
                     else:
                         base_addr = addr.split("_")[0]
                         if not (base_addr.isascii() and base_addr.isdigit()):

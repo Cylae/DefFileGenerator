@@ -21,10 +21,7 @@ WORKSPACE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WORKSPACE_DIR))
 
 from DefFileGenerator.def_gen import Generator  # noqa: E402
-from DefFileGenerator.knowledge_miner import (  # noqa: E402
-    is_canonical_sunpm_tag,
-    normalize_tag_to_sunpm,
-)
+from DefFileGenerator.knowledge_miner import normalize_tag_to_sunpm  # noqa: E402
 
 PROD_DIR = WORKSPACE_DIR / "production"
 DEFINITIONS_DIR = WORKSPACE_DIR / "Definitions"

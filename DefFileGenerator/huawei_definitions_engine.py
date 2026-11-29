@@ -29,8 +29,11 @@ Strictly enforces:
 from __future__ import annotations
 
 import csv
+import os
 from dataclasses import dataclass
 from pathlib import Path
+
+from DefFileGenerator.io_utils import find_definition_file
 
 
 @dataclass(frozen=True)
@@ -138,16 +141,19 @@ class HuaweiDefinitionsEngine:
     @classmethod
     def _find_source(cls, repo_root: Path, local_name: str, network_rel_path: str) -> Path | None:
         """Find source CSV either in local production directory or on network share."""
-        p_local = repo_root / "production" / local_name
-        if p_local.exists():
+        p_local = find_definition_file(repo_root / "production", local_name)
+        if p_local.is_file():
             return p_local
-        p_net = Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\Huawei") / network_rel_path
-        if p_net.exists():
-            return p_net
+        if os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1":
+            p_net = Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\Huawei") / network_rel_path
+            if p_net.exists():
+                return p_net
         return None
 
     @classmethod
-    def get_model_definitions(cls, repo_root: Path) -> dict[str, tuple[str, str, list[ModbusRegisterDef]]]:
+    def get_model_definitions(
+        cls, repo_root: Path
+    ) -> dict[str, tuple[str, str, list[ModbusRegisterDef]]]:
         """Return certified Huawei model definitions mapped to (Category, Filename, Registers)."""
         models: dict[str, tuple[str, str, list[ModbusRegisterDef]]] = {}
 
@@ -158,7 +164,11 @@ class HuaweiDefinitionsEngine:
             "Inverter/HUAWEI_V4.csv",
         )
         if src:
-            models["SUN2000-V4_Generic"] = ("Inverter", "INV_Huawei_SUN2000-V4_Generic.csv", cls.load_source_csv(src))
+            models["SUN2000-V4_Generic"] = (
+                "Inverter",
+                "INV_Huawei_SUN2000-V4_Generic.csv",
+                cls.load_source_csv(src),
+            )
 
         # 2. SUN2000-2..5KTL Residential
         src = cls._find_source(
@@ -167,7 +177,11 @@ class HuaweiDefinitionsEngine:
             "Inverter/OLD/1/Huawei_2345.csv",
         )
         if src:
-            models["SUN2000-2_5KTL"] = ("Inverter", "INV_Huawei_SUN2000-2_5KTL.csv", cls.load_source_csv(src))
+            models["SUN2000-2_5KTL"] = (
+                "Inverter",
+                "INV_Huawei_SUN2000-2_5KTL.csv",
+                cls.load_source_csv(src),
+            )
 
         # 3. SUN2000-8..20KTL Three-phase
         src = cls._find_source(
@@ -176,7 +190,11 @@ class HuaweiDefinitionsEngine:
             "Inverter/OLD/1/Huawei_81012141820_Test.csv",
         )
         if src:
-            models["SUN2000-8_20KTL"] = ("Inverter", "INV_Huawei_SUN2000-8_20KTL.csv", cls.load_source_csv(src))
+            models["SUN2000-8_20KTL"] = (
+                "Inverter",
+                "INV_Huawei_SUN2000-8_20KTL.csv",
+                cls.load_source_csv(src),
+            )
 
         # 4. SUN2000-30..40KTL-M3 Commercial
         src = cls._find_source(
@@ -185,7 +203,11 @@ class HuaweiDefinitionsEngine:
             "Inverter/SunSpec/WPM015E12_modbusRTU_Inverter_Huawei_SUN2000-30KTL-M3_DV3LZV3H4Q.csv",
         )
         if src:
-            models["SUN2000-30_40KTL-M3"] = ("Inverter", "INV_Huawei_SUN2000-30_40KTL-M3.csv", cls.load_source_csv(src))
+            models["SUN2000-30_40KTL-M3"] = (
+                "Inverter",
+                "INV_Huawei_SUN2000-30_40KTL-M3.csv",
+                cls.load_source_csv(src),
+            )
 
         # 5. SUN2000-33A..42KTL Commercial
         src = cls._find_source(
@@ -194,7 +216,11 @@ class HuaweiDefinitionsEngine:
             "Inverter/OLD/1/Huawei_364233-A.csv",
         )
         if src:
-            models["SUN2000-33A_36_42KTL"] = ("Inverter", "INV_Huawei_SUN2000-33A_36_42KTL.csv", cls.load_source_csv(src))
+            models["SUN2000-33A_36_42KTL"] = (
+                "Inverter",
+                "INV_Huawei_SUN2000-33A_36_42KTL.csv",
+                cls.load_source_csv(src),
+            )
 
         # 6. SUN2000-50..70KTL-M0 Commercial
         src = cls._find_source(
@@ -203,7 +229,11 @@ class HuaweiDefinitionsEngine:
             "Inverter/OLD/1/Huawei_7550606570-M0.csv",
         )
         if src:
-            models["SUN2000-50_70KTL-M0"] = ("Inverter", "INV_Huawei_SUN2000-50_70KTL-M0.csv", cls.load_source_csv(src))
+            models["SUN2000-50_70KTL-M0"] = (
+                "Inverter",
+                "INV_Huawei_SUN2000-50_70KTL-M0.csv",
+                cls.load_source_csv(src),
+            )
 
         # 7. SUN2000-60KTL-HV High Voltage
         src = cls._find_source(
@@ -212,7 +242,11 @@ class HuaweiDefinitionsEngine:
             "Inverter/OLD/1/Huawei_60-HV.csv",
         )
         if src:
-            models["SUN2000-60KTL-HV"] = ("Inverter", "INV_Huawei_SUN2000-60KTL-HV.csv", cls.load_source_csv(src))
+            models["SUN2000-60KTL-HV"] = (
+                "Inverter",
+                "INV_Huawei_SUN2000-60KTL-HV.csv",
+                cls.load_source_csv(src),
+            )
 
         # 8. SUN2000-90..105KTL Utility
         src = cls._find_source(
@@ -221,7 +255,11 @@ class HuaweiDefinitionsEngine:
             "Inverter/OLD/1/Huawei_9095100105.csv",
         )
         if src:
-            models["SUN2000-90_105KTL"] = ("Inverter", "INV_Huawei_SUN2000-90_105KTL.csv", cls.load_source_csv(src))
+            models["SUN2000-90_105KTL"] = (
+                "Inverter",
+                "INV_Huawei_SUN2000-90_105KTL.csv",
+                cls.load_source_csv(src),
+            )
 
         # 9. SUN2000-V3 Standard
         src = cls._find_source(
@@ -230,7 +268,11 @@ class HuaweiDefinitionsEngine:
             "Inverter/OLD/3/HUAWEI_V3.csv",
         )
         if src:
-            models["SUN2000-V3"] = ("Inverter", "INV_Huawei_SUN2000-V3.csv", cls.load_source_csv(src))
+            models["SUN2000-V3"] = (
+                "Inverter",
+                "INV_Huawei_SUN2000-V3.csv",
+                cls.load_source_csv(src),
+            )
 
         # 10. SUN2000-All V3 Full
         src = cls._find_source(
@@ -239,7 +281,11 @@ class HuaweiDefinitionsEngine:
             "Inverter/OLD/0/HUAWEI (SUN2000C00).csv",
         )
         if src:
-            models["SUN2000-All_V3"] = ("Inverter", "INV_Huawei_SUN2000-All_V3.csv", cls.load_source_csv(src))
+            models["SUN2000-All_V3"] = (
+                "Inverter",
+                "INV_Huawei_SUN2000-All_V3.csv",
+                cls.load_source_csv(src),
+            )
 
         # 11. LUNA2000 Residential Battery
         src = cls._find_source(
@@ -257,7 +303,11 @@ class HuaweiDefinitionsEngine:
             "Inverter/HUAWEI_INV_STORAGE.csv",
         )
         if src:
-            models["LUNA2000_Storage"] = ("Battery", "BAT_Huawei_LUNA2000_Storage.csv", cls.load_source_csv(src))
+            models["LUNA2000_Storage"] = (
+                "Battery",
+                "BAT_Huawei_LUNA2000_Storage.csv",
+                cls.load_source_csv(src),
+            )
 
         # 13. SmartLogger 3000
         src = cls._find_source(
@@ -266,7 +316,11 @@ class HuaweiDefinitionsEngine:
             "SmartLogger/SL3000/HUAWEI_SmartLogger3000.csv",
         )
         if src:
-            models["SmartLogger3000"] = ("Logger", "COM_Huawei_SmartLogger3000.csv", cls.load_source_csv(src))
+            models["SmartLogger3000"] = (
+                "Logger",
+                "COM_Huawei_SmartLogger3000.csv",
+                cls.load_source_csv(src),
+            )
 
         # 14. SmartLogger V Series
         src = cls._find_source(
@@ -275,7 +329,11 @@ class HuaweiDefinitionsEngine:
             "SmartLogger/V Series/DEF_HUAWEI_SmartLogger_VSeries.csv",
         )
         if src:
-            models["SmartLogger_VSeries"] = ("Logger", "COM_Huawei_SmartLogger_VSeries.csv", cls.load_source_csv(src))
+            models["SmartLogger_VSeries"] = (
+                "Logger",
+                "COM_Huawei_SmartLogger_VSeries.csv",
+                cls.load_source_csv(src),
+            )
 
         # 15. Power Meter DTSU666-H
         src = cls._find_source(
@@ -289,19 +347,20 @@ class HuaweiDefinitionsEngine:
         return models
 
     @classmethod
-    def generate_all(cls, repo_root: Path) -> dict[str, Path]:
+    def generate_all(cls, repo_root: Path, output_root: Path | None = None) -> dict[str, Path]:
         """
         Generate and synchronize all certified Huawei definitions across the repository.
         Returns a mapping of model name to generated production file path.
         """
         models = cls.get_model_definitions(repo_root)
         output_paths: dict[str, Path] = {}
+        out_root = output_root if output_root is not None else repo_root
 
-        prod_dir = repo_root / "production"
-        def_dir = repo_root / "Definitions"
-        huawei_def_dir = repo_root / "Definitions" / "Huawei"
-        gen_dir = repo_root / "generated_definitions"
-        tag_dir = repo_root / "tagged_definitions"
+        prod_dir = out_root / "production"
+        def_dir = out_root / "Definitions"
+        huawei_def_dir = out_root / "Definitions" / "Huawei"
+        gen_dir = out_root / "generated_definitions"
+        tag_dir = out_root / "tagged_definitions"
 
         target_dirs = [prod_dir, def_dir, huawei_def_dir, gen_dir, tag_dir]
         for d in target_dirs:
