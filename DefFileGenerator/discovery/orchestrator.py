@@ -7,6 +7,8 @@ secure document fetching, extraction, normalization, validation, and export.
 from __future__ import annotations
 
 import logging
+import posixpath
+from urllib.parse import unquote, urlparse
 
 from pydantic import BaseModel
 
@@ -68,6 +70,40 @@ class WorkflowOrchestrator:
         self.validator = validator or SemanticValidator()
         self.exporter = exporter or DefinitionExporter()
         self.reporter = reporter or EvidenceReporter()
+
+    @staticmethod
+    def _derive_extract_filename(final_url: str, source_url: str, content_type: str) -> str:
+        """Derives a representative filename with extension from URL or Content-Type."""
+        for url in (final_url, source_url):
+            if not url:
+                continue
+            path = unquote(urlparse(url).path)
+            name = posixpath.basename(path.rstrip("/"))
+            if name and "." in name:
+                ext = name.rsplit(".", 1)[-1].lower()
+                if ext in ("pdf", "xlsx", "xls", "xlsm", "csv", "txt", "html", "htm"):
+                    return name
+
+        ct = (content_type or "").split(";", 1)[0].strip().lower()
+        ct_map = {
+            "application/pdf": "document.pdf",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "document.xlsx",
+            "application/vnd.ms-excel": "document.xls",
+            "text/csv": "document.csv",
+            "application/csv": "document.csv",
+            "text/plain": "document.txt",
+            "text/html": "document.html",
+            "application/xhtml+xml": "document.html",
+        }
+        if ct in ct_map:
+            return ct_map[ct]
+        if "xlsx" in ct or "spreadsheet" in ct:
+            return "document.xlsx"
+        if "csv" in ct:
+            return "document.csv"
+        if "html" in ct:
+            return "document.html"
+        return "document.pdf"
 
     async def run(
         self,
@@ -162,10 +198,29 @@ class WorkflowOrchestrator:
                 )
 
         # 3. Document Extraction
-        assert fetch_result.file_bytes is not None
+        if fetch_result.file_bytes is None:
+            return AutonomousPipelineResult(
+                success=False,
+                status=ValidationStatus.NOT_FOUND,
+                query=query,
+                identity=identity,
+                document=doc_candidate,
+                fetch=fetch_result,
+                error_message="Retrieved document contains no file bytes.",
+            )
+
+        extract_filename = (
+            override_filename
+            if override_file_bytes
+            else self._derive_extract_filename(
+                final_url=fetch_result.final_url,
+                source_url=doc_candidate.source_url,
+                content_type=fetch_result.content_type,
+            )
+        )
         extracted_tables = self.extractor.extract_from_bytes(
             fetch_result.file_bytes,
-            filename=override_filename,
+            filename=extract_filename,
             enable_ocr=enable_ocr,
         )
         if not extracted_tables:

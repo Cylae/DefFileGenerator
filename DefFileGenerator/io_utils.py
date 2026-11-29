@@ -1,6 +1,7 @@
 """Filesystem safeguards shared by the command-line and desktop interfaces."""
 
 import csv
+import fnmatch
 import io
 import os
 import tempfile
@@ -12,9 +13,20 @@ from typing import TextIO
 
 def iter_definition_csvs(root: Path, pattern: str = "*.csv") -> list[Path]:
     """List definition CSV files under *root*, traversing subdirectories and skipping ``sources/``."""
-    if not root.exists():
+    if not root.is_dir():
         return []
-    return sorted(p for p in root.rglob(pattern) if "sources" not in p.parts)
+    has_sep = "/" in pattern or "\\" in pattern
+    results: list[Path] = []
+    for dirpath, dirs, files in os.walk(root):
+        dirs[:] = sorted(d for d in dirs if d != "sources")
+        for fname in sorted(files):
+            if has_sep:
+                candidate = Path(dirpath) / fname
+                if candidate.relative_to(root).match(pattern):
+                    results.append(candidate)
+            elif fnmatch.fnmatch(fname, pattern):
+                results.append(Path(dirpath) / fname)
+    return sorted(results)
 
 
 def find_definition_file(root: Path, filename: str) -> Path:
@@ -22,10 +34,13 @@ def find_definition_file(root: Path, filename: str) -> Path:
     direct = root / filename
     if direct.is_file():
         return direct
-    if root.exists():
-        for match in sorted(root.rglob(filename)):
-            if "sources" not in match.parts and match.is_file():
-                return match
+    if root.is_dir():
+        for dirpath, dirs, files in os.walk(root):
+            dirs[:] = sorted(d for d in dirs if d != "sources")
+            if filename in files:
+                candidate = Path(dirpath) / filename
+                if candidate.is_file():
+                    return candidate
     return direct
 
 

@@ -25,8 +25,11 @@ Strictly enforces:
 from __future__ import annotations
 
 import csv
+import os
 from dataclasses import dataclass
 from pathlib import Path
+
+from DefFileGenerator.io_utils import find_definition_file
 
 
 @dataclass(frozen=True)
@@ -134,16 +137,21 @@ class SungrowDefinitionsEngine:
     @classmethod
     def _find_source(cls, repo_root: Path, local_name: str, network_rel_path: str) -> Path | None:
         """Find source CSV either in local production directory or on network share."""
-        p_local = repo_root / "production" / local_name
-        if p_local.exists():
+        p_local = find_definition_file(repo_root / "production", local_name)
+        if p_local.is_file():
             return p_local
-        p_net = Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\Sungrow") / network_rel_path
-        if p_net.exists():
-            return p_net
+        if os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1":
+            p_net = (
+                Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\Sungrow") / network_rel_path
+            )
+            if p_net.exists():
+                return p_net
         return None
 
     @classmethod
-    def get_model_definitions(cls, repo_root: Path) -> dict[str, tuple[str, str, list[ModbusRegisterDef]]]:
+    def get_model_definitions(
+        cls, repo_root: Path
+    ) -> dict[str, tuple[str, str, list[ModbusRegisterDef]]]:
         """Return certified Sungrow model definitions mapped to (Category, Filename, Registers)."""
         models: dict[str, tuple[str, str, list[ModbusRegisterDef]]] = {}
 
@@ -154,7 +162,11 @@ class SungrowDefinitionsEngine:
             "Modbus/Battery/Sungrow_Battery_v3.csv",
         )
         if src:
-            models["PowerStack_ST255CS"] = ("Battery", "BAT_Sungrow_PowerStack_ST255CS.csv", cls.load_source_csv(src))
+            models["PowerStack_ST255CS"] = (
+                "Battery",
+                "BAT_Sungrow_PowerStack_ST255CS.csv",
+                cls.load_source_csv(src),
+            )
 
         # 2. LC3000 Energy Storage System
         src = cls._find_source(
@@ -172,7 +184,11 @@ class SungrowDefinitionsEngine:
             "Modbus/Battery/Sungrow_Battery_v2.csv",
         )
         if src:
-            models["FullMap_v2"] = ("Battery", "BAT_Sungrow_FullMap_v2.csv", cls.load_source_csv(src))
+            models["FullMap_v2"] = (
+                "Battery",
+                "BAT_Sungrow_FullMap_v2.csv",
+                cls.load_source_csv(src),
+            )
 
         # 4. Standard Battery
         src = cls._find_source(
@@ -190,7 +206,11 @@ class SungrowDefinitionsEngine:
             "Modbus/old/INV_SUNGROW_GENERIC_V.1.1.58.csv",
         )
         if src:
-            models["SG_Series_Generic"] = ("Inverter", "INV_Sungrow_SG_Series_Generic.csv", cls.load_source_csv(src))
+            models["SG_Series_Generic"] = (
+                "Inverter",
+                "INV_Sungrow_SG_Series_Generic.csv",
+                cls.load_source_csv(src),
+            )
 
         # 6. SG Series Three-phase
         src = cls._find_source(
@@ -199,7 +219,11 @@ class SungrowDefinitionsEngine:
             "Modbus/Inverter/INV_SUNGROW_GENERIC.csv",
         )
         if src:
-            models["SG_Series"] = ("Inverter", "INV_Sungrow_SG_Series.csv", cls.load_source_csv(src))
+            models["SG_Series"] = (
+                "Inverter",
+                "INV_Sungrow_SG_Series.csv",
+                cls.load_source_csv(src),
+            )
 
         # 7. Generic PV Inverter
         src = cls._find_source(
@@ -217,7 +241,11 @@ class SungrowDefinitionsEngine:
             "Modbus/Logger/MODBUS_SUNGROW_Logger1000-3000.csv",
         )
         if src:
-            models["Logger1000_3000"] = ("Logger", "COM_Sungrow_Logger1000_3000.csv", cls.load_source_csv(src))
+            models["Logger1000_3000"] = (
+                "Logger",
+                "COM_Sungrow_Logger1000_3000.csv",
+                cls.load_source_csv(src),
+            )
 
         # 9. EMS300CP Energy Management System
         src = cls._find_source(
@@ -235,7 +263,11 @@ class SungrowDefinitionsEngine:
             "Modbus/Battery/Sources/TI_20251013_LC300_Modbus Communication Protocol_V8_EN.xlsx",
         )
         if src:
-            models["LC300_Modbus"] = ("Logger", "COM_Sungrow_LC300_Modbus.csv", cls.load_source_csv(src))
+            models["LC300_Modbus"] = (
+                "Logger",
+                "COM_Sungrow_LC300_Modbus.csv",
+                cls.load_source_csv(src),
+            )
 
         # 11. PV Combiner Box
         src = cls._find_source(
@@ -244,24 +276,29 @@ class SungrowDefinitionsEngine:
             "Modbus/PV Combiner box with 24 inputs/SUNGROW_PVCombinerBox.csv",
         )
         if src:
-            models["PVCombinerBox"] = ("Other", "OTH_Sungrow_PVCombinerBox.csv", cls.load_source_csv(src))
+            models["PVCombinerBox"] = (
+                "Other",
+                "OTH_Sungrow_PVCombinerBox.csv",
+                cls.load_source_csv(src),
+            )
 
         return models
 
     @classmethod
-    def generate_all(cls, repo_root: Path) -> dict[str, Path]:
+    def generate_all(cls, repo_root: Path, output_root: Path | None = None) -> dict[str, Path]:
         """
         Generate and synchronize all certified Sungrow definitions across the repository.
         Returns a mapping of model name to generated production file path.
         """
         models = cls.get_model_definitions(repo_root)
         output_paths: dict[str, Path] = {}
+        out_root = output_root if output_root is not None else repo_root
 
-        prod_dir = repo_root / "production"
-        def_dir = repo_root / "Definitions"
-        sungrow_def_dir = repo_root / "Definitions" / "Sungrow"
-        gen_dir = repo_root / "generated_definitions"
-        tag_dir = repo_root / "tagged_definitions"
+        prod_dir = out_root / "production"
+        def_dir = out_root / "Definitions"
+        sungrow_def_dir = out_root / "Definitions" / "Sungrow"
+        gen_dir = out_root / "generated_definitions"
+        tag_dir = out_root / "tagged_definitions"
 
         target_dirs = [prod_dir, def_dir, sungrow_def_dir, gen_dir, tag_dir]
         for d in target_dirs:

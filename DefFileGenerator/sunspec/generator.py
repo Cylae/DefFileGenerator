@@ -17,27 +17,20 @@ definition files compliant with the Apollo 5 Pillars:
 from __future__ import annotations
 
 import logging
-import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.io_utils import staged_text_output
 from DefFileGenerator.production_governor import verify_file_pillars
 from DefFileGenerator.sunspec.constants import (
     BASE_ADDRESS_0,
     BASE_ADDRESS_1,
-    COMMON_MODEL_LEN_ALIGNED,
-    COMMON_MODEL_LEN_STANDARD,
     SENTINEL_VALUES,
 )
 from DefFileGenerator.sunspec.evaluator import SunSpecGenerationTarget
-from DefFileGenerator.sunspec.models_registry import (
-    SUNSPEC_MODELS_REGISTRY,
-    SunSpecModelDef,
-    SunSpecPoint,
-    get_sunspec_model,
-)
+from DefFileGenerator.sunspec.models_registry import get_sunspec_model
 from DefFileGenerator.sunspec.pics_parser import PICSDocument
 
 logger = logging.getLogger(__name__)
@@ -65,6 +58,7 @@ TYPE_MAPPING: dict[str, str] = {
 @dataclass
 class SunSpecGenerationResult:
     """Outcome of generating a single SunSpec definition file."""
+
     output_path: Path
     register_count: int
     is_valid: bool
@@ -77,6 +71,12 @@ class SunSpecGenerationResult:
 
 class SunSpecDefinitionGenerator:
     """Compiles SunSpec models into 11-column Webdyn definition CSV files."""
+
+    @staticmethod
+    def _sanitize_cell(val: Any) -> str:
+        """Sanitize a CSV cell against formula injection, newlines, and semicolon delimiters."""
+        cleaned = str(val if val is not None else "").replace(";", ",")
+        return Generator.sanitize_csv_field(cleaned).replace(";", ",")
 
     def generate(
         self,
@@ -154,7 +154,9 @@ class SunSpecDefinitionGenerator:
         used_tags: set[str] = set()
 
         base_addr = target.base_address
-        current_model_addr = base_addr + 2  # Model 1 starts 2 registers after base address (SunS marker)
+        current_model_addr = (
+            base_addr + 2
+        )  # Model 1 starts 2 registers after base address (SunS marker)
         l_common = target.common_model_length
 
         read_fc = "3" if base_addr in (BASE_ADDRESS_0, BASE_ADDRESS_1) else "4"
@@ -282,7 +284,11 @@ class SunSpecDefinitionGenerator:
                     if isinstance(s_val, int):
                         sentinel_note = f" (Null={s_val})"
 
-                full_desc = f"{pt.description}{desc_suffix}{sentinel_note}".strip()
+                full_desc = self._sanitize_cell(
+                    f"{pt.description}{desc_suffix}{sentinel_note}".strip()
+                )
+                safe_tag = self._sanitize_cell(assigned_tag)
+                safe_unit = self._sanitize_cell(pt.unit)
 
                 action_code = pt.action_code
                 if action_code == "3" or (pt.access == "RW" and action_code == "4"):
@@ -292,16 +298,16 @@ class SunSpecDefinitionGenerator:
 
                 row = [
                     str(len(rows) + 1),  # Sequential index
-                    read_fc,             # Function Code (3)
-                    addr_str,            # Modbus Address
-                    w_type,              # Data Type
-                    "",                  # Info4
-                    full_desc,           # Label / Name
-                    assigned_tag,        # Canonical SunPM Tag
-                    factor_str,          # Multiplier Factor (10^SF)
-                    "0.000000",          # Additive Offset
-                    pt.unit,             # Engineering Unit
-                    action_code,         # Action Code (4: Measurement, 8: Param/Setting, 1: Alarm)
+                    read_fc,  # Function Code (3)
+                    addr_str,  # Modbus Address
+                    w_type,  # Data Type
+                    "",  # Info4
+                    full_desc,  # Label / Name
+                    safe_tag,  # Canonical SunPM Tag
+                    factor_str,  # Multiplier Factor (10^SF)
+                    "0.000000",  # Additive Offset
+                    safe_unit,  # Engineering Unit
+                    action_code,  # Action Code (4: Measurement, 8: Param/Setting, 1: Alarm)
                 ]
                 rows.append(row)
 
@@ -325,10 +331,27 @@ class SunSpecDefinitionGenerator:
         """
         Writes definition CSV file atomically using CRLF (\r\n) and UTF-8 without BOM.
         """
-        category_str = "Inverter" if target.prefix == "INV" else ("Meter" if target.prefix == "MET" else "Battery")
-        header = f"Modbus;{category_str};{target.manufacturer};{target.model_name};;;;;;;\r\n"
+        category_str = (
+            "Inverter"
+            if target.prefix == "INV"
+            else ("Meter" if target.prefix == "MET" else "Battery")
+        )
+        header_cols = [
+            "Modbus",
+            category_str,
+            target.manufacturer,
+            target.model_name,
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+        ]
+        header = ";".join(self._sanitize_cell(col) for col in header_cols) + "\r\n"
 
         with staged_text_output(str(out_file), encoding="utf-8") as fp:
             fp.write(header)
             for row in rows:
-                fp.write(";".join(row) + "\r\n")
+                fp.write(";".join(self._sanitize_cell(cell) for cell in row) + "\r\n")

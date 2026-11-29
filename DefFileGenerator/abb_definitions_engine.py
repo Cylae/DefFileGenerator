@@ -29,8 +29,11 @@ Strictly enforces:
 from __future__ import annotations
 
 import csv
+import os
 from dataclasses import dataclass
 from pathlib import Path
+
+from DefFileGenerator.io_utils import find_definition_file
 
 
 @dataclass(frozen=True)
@@ -88,12 +91,15 @@ class AbbDefinitionsEngine:
     @classmethod
     def _find_source(cls, repo_root: Path, local_name: str, network_rel_path: str) -> Path | None:
         """Find source CSV either in local production directory or on network share."""
-        p_local = repo_root / "production" / local_name
-        if p_local.exists():
+        p_local = find_definition_file(repo_root / "production", local_name)
+        if p_local.is_file():
             return p_local
-        p_net = Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\PowerOne") / network_rel_path
-        if p_net.exists():
-            return p_net
+        if os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1":
+            p_net = (
+                Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\PowerOne") / network_rel_path
+            )
+            if p_net.exists():
+                return p_net
         return None
 
     @classmethod
@@ -148,7 +154,9 @@ class AbbDefinitionsEngine:
         return regs
 
     @classmethod
-    def get_model_definitions(cls, repo_root: Path) -> dict[str, tuple[str, str, list[ModbusRegisterDef]]]:
+    def get_model_definitions(
+        cls, repo_root: Path
+    ) -> dict[str, tuple[str, str, list[ModbusRegisterDef]]]:
         """
         Return certified ABB model definitions mapped to (Category, Filename, Registers).
         Loads from curated source definitions and standardizes models.
@@ -178,7 +186,11 @@ class AbbDefinitionsEngine:
         pvs10_src = prod_dir / "OTH_ABB_SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.csv"
         if pvs10_src.exists():
             regs = cls.load_source_csv(pvs10_src)
-            models["PVS-10_12.5_15_20_30_33"] = ("Inverter", "INV_ABB_PVS-10_12.5_15_20_30_33.csv", regs)
+            models["PVS-10_12.5_15_20_30_33"] = (
+                "Inverter",
+                "INV_ABB_PVS-10_12.5_15_20_30_33.csv",
+                regs,
+            )
 
         # 5. PVS800-57B Utility Central Inverter
         pvs800_src = prod_dir / "INV_ABB_PVS800-57B.csv"
@@ -190,7 +202,11 @@ class AbbDefinitionsEngine:
         trio20_src = prod_dir / "INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv"
         if trio20_src.exists():
             regs = cls.load_source_csv(trio20_src)
-            models["TRIO_20.0-27.6_TL_OUTD"] = ("Inverter", "INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv", regs)
+            models["TRIO_20.0-27.6_TL_OUTD"] = (
+                "Inverter",
+                "INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv",
+                regs,
+            )
 
         # 7. TRIO 50.0 SunSpec Inverter
         trio50_src = prod_dir / "INV_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv"
@@ -220,7 +236,11 @@ class AbbDefinitionsEngine:
         ultra_src = prod_dir / "INV_ABB_Ultra_Inverter_Module.csv"
         if ultra_src.exists():
             regs = cls.load_source_csv(ultra_src)
-            models["ULTRA_Inverter_Module"] = ("Inverter", "INV_ABB_ULTRA_Inverter_Module.csv", regs)
+            models["ULTRA_Inverter_Module"] = (
+                "Inverter",
+                "INV_ABB_ULTRA_Inverter_Module.csv",
+                regs,
+            )
 
         # 12. B21 / B23 / B24 Energy Meters
         b24_src = prod_dir / "MET_ABB_B21_B23_B24.csv"
@@ -253,7 +273,11 @@ class AbbDefinitionsEngine:
             "Sunspec/Fichiers PM/Gamme PVS 30/LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv",
         )
         if src_pvs30:
-            models["PVS-30-TL"] = ("Inverter", "INV_ABB_PVS-30-TL.csv", cls.load_source_csv(src_pvs30))
+            models["PVS-30-TL"] = (
+                "Inverter",
+                "INV_ABB_PVS-30-TL.csv",
+                cls.load_source_csv(src_pvs30),
+            )
 
         # 17. AURORA Central Inverter
         src_aurora = cls._find_source(
@@ -262,7 +286,11 @@ class AbbDefinitionsEngine:
             "Modbus/Central/INV_ABB_AURORA_CENTRAL_TEST.csv",
         )
         if src_aurora:
-            models["AURORA_Central"] = ("Inverter", "INV_ABB_AURORA_CENTRAL.csv", cls.load_source_csv(src_aurora))
+            models["AURORA_Central"] = (
+                "Inverter",
+                "INV_ABB_AURORA_CENTRAL.csv",
+                cls.load_source_csv(src_aurora),
+            )
 
         # 18. PVI-10.0 / 12.5 String Inverter
         src_pvi10 = cls._find_source(
@@ -271,24 +299,29 @@ class AbbDefinitionsEngine:
             "Modbus/Fichiers PM/Gamme PVI/10.0 et 12.5 ABB_PVIMODBUS.csv",
         )
         if src_pvi10:
-            models["PVI-10.0_12.5"] = ("Inverter", "INV_ABB_PVI-10.0_12.5.csv", cls.load_source_csv(src_pvi10))
+            models["PVI-10.0_12.5"] = (
+                "Inverter",
+                "INV_ABB_PVI-10.0_12.5.csv",
+                cls.load_source_csv(src_pvi10),
+            )
 
         return models
 
     @classmethod
-    def generate_all(cls, repo_root: Path) -> dict[str, Path]:
+    def generate_all(cls, repo_root: Path, output_root: Path | None = None) -> dict[str, Path]:
         """
         Generate and synchronize all certified ABB definitions across the repository.
         Returns a mapping of model name to generated production file path.
         """
         models = cls.get_model_definitions(repo_root)
         output_paths: dict[str, Path] = {}
+        out_root = output_root if output_root is not None else repo_root
 
-        prod_dir = repo_root / "production"
-        def_dir = repo_root / "Definitions"
-        abb_def_dir = repo_root / "Definitions" / "ABB"
-        gen_dir = repo_root / "generated_definitions"
-        tag_dir = repo_root / "tagged_definitions"
+        prod_dir = out_root / "production"
+        def_dir = out_root / "Definitions"
+        abb_def_dir = out_root / "Definitions" / "ABB"
+        gen_dir = out_root / "generated_definitions"
+        tag_dir = out_root / "tagged_definitions"
 
         target_dirs = [prod_dir, def_dir, abb_def_dir, gen_dir, tag_dir]
         for d in target_dirs:

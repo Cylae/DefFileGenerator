@@ -26,8 +26,11 @@ Strictly enforces:
 from __future__ import annotations
 
 import csv
+import os
 from dataclasses import dataclass
 from pathlib import Path
+
+from DefFileGenerator.io_utils import find_definition_file
 
 
 @dataclass(frozen=True)
@@ -135,16 +138,19 @@ class KacoDefinitionsEngine:
     @classmethod
     def _find_source(cls, repo_root: Path, local_name: str, network_rel_path: str) -> Path | None:
         """Find source CSV either in local production directory or on network share."""
-        p_local = repo_root / "production" / local_name
-        if p_local.exists():
+        p_local = find_definition_file(repo_root / "production", local_name)
+        if p_local.is_file():
             return p_local
-        p_net = Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\Kaco") / network_rel_path
-        if p_net.exists():
-            return p_net
+        if os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1":
+            p_net = Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\Kaco") / network_rel_path
+            if p_net.exists():
+                return p_net
         return None
 
     @classmethod
-    def get_model_definitions(cls, repo_root: Path) -> dict[str, tuple[str, str, list[ModbusRegisterDef]]]:
+    def get_model_definitions(
+        cls, repo_root: Path
+    ) -> dict[str, tuple[str, str, list[ModbusRegisterDef]]]:
         """Return certified Kaco model definitions mapped to (Category, Filename, Registers)."""
         models: dict[str, tuple[str, str, list[ModbusRegisterDef]]] = {}
 
@@ -155,7 +161,11 @@ class KacoDefinitionsEngine:
             "Modbus/95308-LOGNON_SunSpec_inverter_KACO_new_energy_blueplanet_125_NX3_M10_IEC_5.0.3.3-ec484f_modbusRTU.csv",
         )
         if src:
-            models["blueplanet_125_NX3_M10"] = ("Inverter", "INV_Kaco_blueplanet_125_NX3_M10.csv", cls.load_source_csv(src))
+            models["blueplanet_125_NX3_M10"] = (
+                "Inverter",
+                "INV_Kaco_blueplanet_125_NX3_M10.csv",
+                cls.load_source_csv(src),
+            )
 
         # 2. blueplanet 100 NX3 M8 SunSpec
         src = cls._find_source(
@@ -164,7 +174,11 @@ class KacoDefinitionsEngine:
             "Modbus/SunSpec_inverter_KACO_new_energy_blueplanet_100_NX3_M8_IEC_5.0.3.3-ec484f_modbusRTU.csv",
         )
         if src:
-            models["blueplanet_100_NX3_M8"] = ("Inverter", "INV_Kaco_blueplanet_100_NX3_M8.csv", cls.load_source_csv(src))
+            models["blueplanet_100_NX3_M8"] = (
+                "Inverter",
+                "INV_Kaco_blueplanet_100_NX3_M8.csv",
+                cls.load_source_csv(src),
+            )
 
         # 3. blueplanet 125 TL3 SunSpec
         src = cls._find_source(
@@ -173,7 +187,11 @@ class KacoDefinitionsEngine:
             "Modbus/WPM00D3FF_SunSpec_inverter_KACO_new_energy_blueplanet_125_TL3_02.37-17d56298_modbusTCP.csv",
         )
         if src:
-            models["blueplanet_125_TL3"] = ("Inverter", "INV_Kaco_blueplanet_125_TL3.csv", cls.load_source_csv(src))
+            models["blueplanet_125_TL3"] = (
+                "Inverter",
+                "INV_Kaco_blueplanet_125_TL3.csv",
+                cls.load_source_csv(src),
+            )
 
         # 4. blueplanet 50.0 TL3 SunSpec
         src = cls._find_source(
@@ -182,7 +200,11 @@ class KacoDefinitionsEngine:
             "Modbus/GOUSSARD_SunSpec_inverter_KACO_new_energy_blueplanet_50.0_TL3_WM_V5.24_modbusTCP.csv",
         )
         if src:
-            models["blueplanet_50.0_TL3"] = ("Inverter", "INV_Kaco_blueplanet_50.0_TL3.csv", cls.load_source_csv(src))
+            models["blueplanet_50.0_TL3"] = (
+                "Inverter",
+                "INV_Kaco_blueplanet_50.0_TL3.csv",
+                cls.load_source_csv(src),
+            )
 
         # 5. blueplanet 50.0 NX3 M5 SunSpec
         src = cls._find_source(
@@ -191,7 +213,11 @@ class KacoDefinitionsEngine:
             "Modbus/WPM016888_SunSpec_inverter_KACO_new_energy_bp_50.0_NX3_M5_V610-03030-04__modbusRTU.csv",
         )
         if src:
-            models["blueplanet_50.0_NX3_M5"] = ("Inverter", "INV_Kaco_blueplanet_50.0_NX3_M5.csv", cls.load_source_csv(src))
+            models["blueplanet_50.0_NX3_M5"] = (
+                "Inverter",
+                "INV_Kaco_blueplanet_50.0_NX3_M5.csv",
+                cls.load_source_csv(src),
+            )
 
         # 6. blueplanet 20.0 TL3 SunSpec
         src = cls._find_source(
@@ -200,7 +226,11 @@ class KacoDefinitionsEngine:
             "Modbus/MOURLON_SunSpec_inverter_KACO_new_energy_blueplanet_20.0_TL3_V5.20_modbusTCP__1.csv",
         )
         if src:
-            models["blueplanet_20.0_TL3"] = ("Inverter", "INV_Kaco_blueplanet_20.0_TL3.csv", cls.load_source_csv(src))
+            models["blueplanet_20.0_TL3"] = (
+                "Inverter",
+                "INV_Kaco_blueplanet_20.0_TL3.csv",
+                cls.load_source_csv(src),
+            )
 
         # 7. blueplanet 15.0 TL3 SunSpec
         src = cls._find_source(
@@ -209,7 +239,11 @@ class KacoDefinitionsEngine:
             "Modbus/CHRISTIANS_SunSpec_inverter_KACO_new_energy_blueplanet_15.0_TL3_V5.20_modbusTCP__1.csv",
         )
         if src:
-            models["blueplanet_15.0_TL3"] = ("Inverter", "INV_Kaco_blueplanet_15.0_TL3.csv", cls.load_source_csv(src))
+            models["blueplanet_15.0_TL3"] = (
+                "Inverter",
+                "INV_Kaco_blueplanet_15.0_TL3.csv",
+                cls.load_source_csv(src),
+            )
 
         # 8. blueplanet NX1 Residential Inverter
         src = cls._find_source(
@@ -218,7 +252,11 @@ class KacoDefinitionsEngine:
             "Modbus/KACO_NX1.csv",
         )
         if src:
-            models["blueplanet_NX1"] = ("Inverter", "INV_Kaco_blueplanet_NX1.csv", cls.load_source_csv(src))
+            models["blueplanet_NX1"] = (
+                "Inverter",
+                "INV_Kaco_blueplanet_NX1.csv",
+                cls.load_source_csv(src),
+            )
 
         # 9. blueplanet NX3 Commercial Inverter
         src = cls._find_source(
@@ -227,7 +265,11 @@ class KacoDefinitionsEngine:
             "Modbus/Kaco_NX1-NX3_ModbusRTU.csv",
         )
         if src:
-            models["blueplanet_NX3"] = ("Inverter", "INV_Kaco_blueplanet_NX3.csv", cls.load_source_csv(src))
+            models["blueplanet_NX3"] = (
+                "Inverter",
+                "INV_Kaco_blueplanet_NX3.csv",
+                cls.load_source_csv(src),
+            )
 
         # 10. Powador 60.0 TL3
         src = cls._find_source(
@@ -236,24 +278,29 @@ class KacoDefinitionsEngine:
             "Modbus/CHRISTIAENS_SunSpec_inverter_KACO_new_energy_Powador_60.0_TL3_V3.52_modbusTCP.csv",
         )
         if src:
-            models["Powador_60.0_TL3"] = ("Inverter", "INV_Kaco_Powador_60.0_TL3.csv", cls.load_source_csv(src))
+            models["Powador_60.0_TL3"] = (
+                "Inverter",
+                "INV_Kaco_Powador_60.0_TL3.csv",
+                cls.load_source_csv(src),
+            )
 
         return models
 
     @classmethod
-    def generate_all(cls, repo_root: Path) -> dict[str, Path]:
+    def generate_all(cls, repo_root: Path, output_root: Path | None = None) -> dict[str, Path]:
         """
         Generate and synchronize all certified Kaco definitions across the repository.
         Returns a mapping of model name to generated production file path.
         """
         models = cls.get_model_definitions(repo_root)
         output_paths: dict[str, Path] = {}
+        out_root = output_root if output_root is not None else repo_root
 
-        prod_dir = repo_root / "production"
-        def_dir = repo_root / "Definitions"
-        kaco_def_dir = repo_root / "Definitions" / "Kaco"
-        gen_dir = repo_root / "generated_definitions"
-        tag_dir = repo_root / "tagged_definitions"
+        prod_dir = out_root / "production"
+        def_dir = out_root / "Definitions"
+        kaco_def_dir = out_root / "Definitions" / "Kaco"
+        gen_dir = out_root / "generated_definitions"
+        tag_dir = out_root / "tagged_definitions"
 
         target_dirs = [prod_dir, def_dir, kaco_def_dir, gen_dir, tag_dir]
         for d in target_dirs:

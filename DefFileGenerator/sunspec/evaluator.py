@@ -25,23 +25,13 @@ from typing import Any
 
 from DefFileGenerator.sunspec.constants import (
     BASE_ADDRESS_0,
-    BASE_ADDRESS_1,
     COMMON_MODEL_LEN_STANDARD,
     DER_700_MODELS,
-    INVERTER_CONTROL_MODELS,
     LEGACY_INVERTER_MODELS,
-    LEGACY_INVERTER_SINGLE_PHASE,
-    LEGACY_INVERTER_SPLIT_PHASE,
-    LEGACY_INVERTER_THREE_PHASE,
     METER_MODELS,
     METER_SINGLE_PHASE,
     METER_SPLIT_PHASE,
     METER_THREE_PHASE_DELTA,
-    METER_THREE_PHASE_WYE,
-    MPPT_STRING_MODELS,
-    STORAGE_BESS_MODELS,
-    SUNS_MAGIC_HEX,
-    SUNS_MAGIC_STR,
     SunSpecCliMode,
     SunSpecProfileGeneration,
     SunSpecTopology,
@@ -56,7 +46,8 @@ RE_CLEAN_NAME = re.compile(r"[^A-Za-z0-9]+")
 @dataclass
 class SunSpecGenerationTarget:
     """Definition of a single, coherent SunSpec definition file to generate."""
-    prefix: str                          # "INV", "MET", "BAT"
+
+    prefix: str  # "INV", "MET", "BAT"
     manufacturer: str
     model_name: str
     profile: SunSpecProfileGeneration
@@ -65,7 +56,7 @@ class SunSpecGenerationTarget:
     base_address: int = BASE_ADDRESS_0
     common_model_length: int = COMMON_MODEL_LEN_STANDARD
     repeating_counts: dict[int, int] = field(default_factory=dict)
-    functional_scope: str = "Core"      # "Core", "Storage", "Control"
+    functional_scope: str = "Core"  # "Core", "Storage", "Control"
     output_filename: str = ""
 
     def get_default_filename(self) -> str:
@@ -75,7 +66,11 @@ class SunSpecGenerationTarget:
 
         # Construct specific profile and topology descriptors
         parts = [self.prefix, mfg, mdl, "SunSpec", self.profile.value]
-        if self.topology not in (SunSpecTopology.UNKNOWN, SunSpecTopology.STORAGE, SunSpecTopology.CONTROL):
+        if self.topology not in (
+            SunSpecTopology.UNKNOWN,
+            SunSpecTopology.STORAGE,
+            SunSpecTopology.CONTROL,
+        ):
             parts.append(self.topology.value)
         elif self.functional_scope and self.functional_scope != "Core":
             parts.append(self.functional_scope)
@@ -86,6 +81,7 @@ class SunSpecGenerationTarget:
 @dataclass
 class SunSpecRelevanceDecision:
     """Outcome of the SunSpec relevance evaluation gate."""
+
     should_generate: bool
     reason: str
     detected_profiles: list[SunSpecProfileGeneration] = field(default_factory=list)
@@ -192,7 +188,9 @@ class SunSpecRelevanceEvaluator:
         if pics_doc is not None and pics_doc.has_models:
             operational_models = [m for m in pics_doc.models.values() if m.model_id > 1]
             if operational_models and all(not m.is_supported for m in operational_models):
-                logger.info("SunSpec evaluation skipped: all operational points in detected models are marked unimplemented.")
+                logger.info(
+                    "SunSpec evaluation skipped: all operational points in detected models are marked unimplemented."
+                )
                 return SunSpecRelevanceDecision(
                     should_generate=False,
                     is_skipped=True,
@@ -270,7 +268,11 @@ class SunSpecRelevanceEvaluator:
 
         # If text contains specific SunSpec model IDs or PICS keywords
         has_specific_model = bool(
-            re.search(r"\b(?:model|bloc|profile)\s*(?:101|102|103|120|123|124|160|201|202|203|204|701|702|704|714|802)\b", raw_text, re.IGNORECASE)
+            re.search(
+                r"\b(?:model|bloc|profile)\s*(?:101|102|103|120|123|124|160|201|202|203|204|701|702|704|714|802)\b",
+                raw_text,
+                re.IGNORECASE,
+            )
             or re.search(r"\b4000[0-4]\b", raw_text)
             or re.search(r"\b0x53756E53\b", raw_text, re.IGNORECASE)
         )
@@ -306,8 +308,12 @@ class SunSpecRelevanceEvaluator:
 
         if raw_text:
             # Check for pure proprietary headers
-            if re.search(r"\b(huawei|sungrow|kaco|chint|victron|socomec)\b", raw_text, re.IGNORECASE):
-                if not re.search(r"\bsunspec\b", raw_text, re.IGNORECASE) and not re.search(r"\b4000[0-2]\b", raw_text):
+            if re.search(
+                r"\b(huawei|sungrow|kaco|chint|victron|socomec)\b", raw_text, re.IGNORECASE
+            ):
+                if not re.search(r"\bsunspec\b", raw_text, re.IGNORECASE) and not re.search(
+                    r"\b4000[0-2]\b", raw_text
+                ):
                     return True
 
         return False
@@ -323,7 +329,9 @@ class SunSpecRelevanceEvaluator:
             if m:
                 detected.add(int(m.group(1)))
 
-            if addr_str in ("40000", "40001") and ("suns" in name.lower() or "suns" in desc.lower()):
+            if addr_str in ("40000", "40001") and (
+                "suns" in name.lower() or "suns" in desc.lower()
+            ):
                 detected.add(1)
 
         return sorted(detected)
@@ -333,10 +341,30 @@ class SunSpecRelevanceEvaluator:
         if not text:
             return []
         detected = set()
-        matches = re.finditer(r"\b(?:sunspec\s+)?(?:model|bloc|profile)\s*(\d{1,4})\b", text, re.IGNORECASE)
+        matches = re.finditer(
+            r"\b(?:sunspec\s+)?(?:model|bloc|profile)\s*(\d{1,4})\b", text, re.IGNORECASE
+        )
         for m in matches:
             mid = int(m.group(1))
-            if mid in (1, 101, 102, 103, 120, 123, 124, 160, 201, 202, 203, 204, 701, 702, 704, 714, 802):
+            if mid in (
+                1,
+                101,
+                102,
+                103,
+                120,
+                123,
+                124,
+                160,
+                201,
+                202,
+                203,
+                204,
+                701,
+                702,
+                704,
+                714,
+                802,
+            ):
                 detected.add(mid)
         if re.search(r"\b0x53756E53\b", text, re.IGNORECASE) or re.search(r"\b4000[0-2]\b", text):
             detected.add(1)
@@ -354,7 +382,9 @@ class SunSpecRelevanceEvaluator:
         """Constructs split definition targets from a verified PICSDocument."""
         mfg = manufacturer_override or pics_doc.manufacturer or "Generic"
         mdl = model_override or pics_doc.model_name or "Device"
-        base_addr = forced_base_address if forced_base_address is not None else pics_doc.base_address
+        base_addr = (
+            forced_base_address if forced_base_address is not None else pics_doc.base_address
+        )
         l_common = pics_doc.common_model_length
 
         available_models = set(pics_doc.models.keys())
@@ -378,8 +408,13 @@ class SunSpecRelevanceEvaluator:
             # Separate by AC topology if multiple are implemented
             for inv_mid in sorted(legacy_inverters):
                 topology = (
-                    SunSpecTopology.SINGLE_PHASE if inv_mid == 101
-                    else (SunSpecTopology.SPLIT_PHASE if inv_mid == 102 else SunSpecTopology.THREE_PHASE)
+                    SunSpecTopology.SINGLE_PHASE
+                    if inv_mid == 101
+                    else (
+                        SunSpecTopology.SPLIT_PHASE
+                        if inv_mid == 102
+                        else SunSpecTopology.THREE_PHASE
+                    )
                 )
 
                 core_models = [1, inv_mid]
@@ -460,10 +495,17 @@ class SunSpecRelevanceEvaluator:
         if meter_models:
             for m_mid in sorted(meter_models):
                 topo = (
-                    SunSpecTopology.SINGLE_PHASE if m_mid in METER_SINGLE_PHASE
-                    else (SunSpecTopology.SPLIT_PHASE if m_mid in METER_SPLIT_PHASE
-                          else (SunSpecTopology.THREE_PHASE_DELTA if m_mid in METER_THREE_PHASE_DELTA
-                                else SunSpecTopology.THREE_PHASE))
+                    SunSpecTopology.SINGLE_PHASE
+                    if m_mid in METER_SINGLE_PHASE
+                    else (
+                        SunSpecTopology.SPLIT_PHASE
+                        if m_mid in METER_SPLIT_PHASE
+                        else (
+                            SunSpecTopology.THREE_PHASE_DELTA
+                            if m_mid in METER_THREE_PHASE_DELTA
+                            else SunSpecTopology.THREE_PHASE
+                        )
+                    )
                 )
                 target_meter = SunSpecGenerationTarget(
                     prefix="MET",
@@ -535,9 +577,11 @@ class SunSpecRelevanceEvaluator:
         )
         for mid in models:
             from DefFileGenerator.sunspec.models_registry import get_sunspec_model
+
             mdef = get_sunspec_model(mid)
             if mdef:
                 from DefFileGenerator.sunspec.pics_parser import PICSModel
+
                 doc.models[mid] = PICSModel(
                     model_id=mid,
                     address=40002,
@@ -567,7 +611,9 @@ class SunSpecRelevanceEvaluator:
         mfg = manufacturer or (pics_doc.manufacturer if pics_doc else None) or "Generic"
         mdl = model or (pics_doc.model_name if pics_doc else None) or "SunSpec-Device"
         cat = category or (pics_doc.category if pics_doc else None) or "Inverter"
-        base_addr = forced_base_address or (pics_doc.base_address if pics_doc else None) or BASE_ADDRESS_0
+        base_addr = (
+            forced_base_address or (pics_doc.base_address if pics_doc else None) or BASE_ADDRESS_0
+        )
         l_common = pics_doc.common_model_length if pics_doc else COMMON_MODEL_LEN_STANDARD
 
         if pics_doc and pics_doc.has_models:

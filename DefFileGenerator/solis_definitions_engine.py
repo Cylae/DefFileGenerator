@@ -19,9 +19,12 @@ Strictly enforces:
 from __future__ import annotations
 
 import csv
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
+
+from DefFileGenerator.io_utils import find_definition_file
 
 
 @dataclass(frozen=True)
@@ -136,15 +139,22 @@ class SolisDefinitionsEngine:
     def _find_source(cls, repo_root: Path, filename: str) -> Path | None:
         """Find source CSV file searching across standard project search paths."""
         for sub in ("tagged_definitions", "Definitions", "production", "Definitions/Classic"):
-            cand = repo_root / sub / filename
-            if cand.exists():
-                return cand
-        for cand in repo_root.rglob(filename):
+            cand = find_definition_file(repo_root / sub, filename)
             if cand.is_file():
                 return cand
-        net_path = Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\Solis") / filename
-        if net_path.exists():
-            return net_path
+        if repo_root.is_dir():
+            for dirpath, dirs, files in os.walk(repo_root):
+                dirs[:] = sorted(
+                    d for d in dirs if d not in ("sources", ".git", ".venv", ".worktrees")
+                )
+                if filename in files:
+                    cand = Path(dirpath) / filename
+                    if cand.is_file():
+                        return cand
+        if os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1":
+            net_path = Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\Solis") / filename
+            if net_path.exists():
+                return net_path
         return None
 
     def get_model_definitions(
@@ -194,24 +204,25 @@ class SolisDefinitionsEngine:
 
         return models
 
-    def generate_all(self, repo_root: Path) -> list[Path]:
+    def generate_all(self, repo_root: Path, output_root: Path | None = None) -> list[Path]:
         """Generate all certified Solis definitions into output directories."""
         generated: list[Path] = []
         models = self.get_model_definitions(repo_root)
+        out_root = output_root if output_root is not None else repo_root
 
         output_dirs = [
-            repo_root / "Definitions" / "Solis",
-            repo_root / "production",
-            repo_root / "Definitions",
-            repo_root / "generated_definitions",
-            repo_root / "tagged_definitions",
+            out_root / "Definitions" / "Solis",
+            out_root / "production",
+            out_root / "Definitions",
+            out_root / "generated_definitions",
+            out_root / "tagged_definitions",
         ]
 
         for model_key, (category, out_name, regs) in models.items():
             for out_dir in output_dirs:
                 dest = out_dir / out_name
                 self.write_definition_file(dest, category, model_key, regs)
-                if out_dir == repo_root / "Definitions" / "Solis":
+                if out_dir == out_root / "Definitions" / "Solis":
                     generated.append(dest)
 
         return generated
