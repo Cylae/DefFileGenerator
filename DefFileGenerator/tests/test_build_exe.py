@@ -9,7 +9,9 @@ Validates:
 
 from __future__ import annotations
 
+import ast
 import hashlib
+import os
 import sys
 from pathlib import Path
 from unittest.mock import patch
@@ -82,3 +84,54 @@ def test_workflow_file_syntax() -> None:
     assert "build_exe.py" in content
     assert "softprops/action-gh-release" in content
     assert "actions/upload-artifact" in content
+
+
+def _extract_spec_hiddenimports(spec_content: str) -> set[str]:
+    """Extract string entries from collected_hiddenimports in DefFileGenerator.spec via AST."""
+    tree = ast.parse(spec_content, filename=str(SPEC_FILE))
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name) and target.id == "collected_hiddenimports":
+                    if isinstance(node.value, ast.List):
+                        return {
+                            elt.value
+                            for elt in node.value.elts
+                            if isinstance(elt, ast.Constant) and isinstance(elt.value, str)
+                        }
+    raise AssertionError("collected_hiddenimports list not found in DefFileGenerator.spec")
+
+
+def _discover_runtime_modules(package_root: Path) -> set[str]:
+    """Discover all runtime Python modules under DefFileGenerator/ (excluding tests and caches)."""
+    modules: set[str] = set()
+    for dirpath, dirnames, filenames in os.walk(package_root):
+        dirnames[:] = sorted(d for d in dirnames if d not in ("tests", "__pycache__"))
+        rel_dir = Path(dirpath).relative_to(package_root.parent)
+        for fname in sorted(filenames):
+            if not fname.endswith(".py"):
+                continue
+            stem = fname[:-3]
+            if stem == "__init__":
+                mod_name = ".".join(rel_dir.parts)
+            else:
+                mod_name = ".".join((*rel_dir.parts, stem))
+            modules.add(mod_name)
+    return modules
+
+
+def test_spec_covers_all_runtime_modules_and_assets() -> None:
+    """Verify every runtime Python module under DefFileGenerator/ is in collected_hiddenimports."""
+    content = SPEC_FILE.read_text(encoding="utf-8")
+    spec_hiddenimports = _extract_spec_hiddenimports(content)
+    expected_modules = _discover_runtime_modules(REPO_ROOT / "DefFileGenerator")
+
+    missing = sorted(expected_modules - spec_hiddenimports)
+    assert not missing, (
+        f"Runtime modules missing from DefFileGenerator.spec hiddenimports: {missing}"
+    )
+
+    assert "dataset_knowledge.json" in content
+    assert "lxml" in content
+    assert "pydantic" in content
+    assert 'web", "static"' in content or "web/static" in content

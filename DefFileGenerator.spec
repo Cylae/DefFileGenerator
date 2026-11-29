@@ -35,6 +35,8 @@ packages_to_collect = [
     "pypdfium2",
     "defusedxml",
     "xlrd",
+    "lxml",
+    "pydantic",
 ]
 
 collected_datas = []
@@ -42,20 +44,24 @@ knowledge_json = os.path.join(REPO_ROOT, "DefFileGenerator", "dataset_knowledge.
 if os.path.isfile(knowledge_json):
     collected_datas.append((knowledge_json, "DefFileGenerator"))
 
+web_static_dir = os.path.join(REPO_ROOT, "web", "static")
+if os.path.isdir(web_static_dir):
+    collected_datas.append((web_static_dir, os.path.join("web", "static")))
+
+web_templates_dir = os.path.join(REPO_ROOT, "web", "templates")
+if os.path.isdir(web_templates_dir):
+    collected_datas.append((web_templates_dir, os.path.join("web", "templates")))
+
 collected_binaries = []
 collected_hiddenimports = [
     "DefFileGenerator",
+    "DefFileGenerator.__main__",
     "DefFileGenerator._version",
+    "DefFileGenerator.abb_definitions_engine",
+    "DefFileGenerator.batch_parser",
+    "DefFileGenerator.carlogavazzi_definitions_engine",
+    "DefFileGenerator.classic_definitions_engine",
     "DefFileGenerator.def_gen",
-    "DefFileGenerator.dyness_generator",
-    "DefFileGenerator.extractor",
-    "DefFileGenerator.gui",
-    "DefFileGenerator.io_utils",
-    "DefFileGenerator.knowledge_miner",
-    "DefFileGenerator.main",
-    "DefFileGenerator.mars_generator",
-    "DefFileGenerator.production_governor",
-    "DefFileGenerator.report_generator",
     "DefFileGenerator.discovery",
     "DefFileGenerator.discovery.definition_exporter",
     "DefFileGenerator.discovery.document_extractor",
@@ -67,6 +73,38 @@ collected_hiddenimports = [
     "DefFileGenerator.discovery.register_normalizer",
     "DefFileGenerator.discovery.semantic_validator",
     "DefFileGenerator.discovery.source_discovery",
+    "DefFileGenerator.duplicate_detector",
+    "DefFileGenerator.dyness_generator",
+    "DefFileGenerator.excel_modbus_extractor",
+    "DefFileGenerator.extractor",
+    "DefFileGenerator.fronius_definitions_engine",
+    "DefFileGenerator.goodwe_definitions_engine",
+    "DefFileGenerator.growatt_definitions_engine",
+    "DefFileGenerator.gui",
+    "DefFileGenerator.huawei_definitions_engine",
+    "DefFileGenerator.io_utils",
+    "DefFileGenerator.kaco_definitions_engine",
+    "DefFileGenerator.knowledge_miner",
+    "DefFileGenerator.main",
+    "DefFileGenerator.mars_generator",
+    "DefFileGenerator.pdf_parser",
+    "DefFileGenerator.production_governor",
+    "DefFileGenerator.report_generator",
+    "DefFileGenerator.schneider_definitions_engine",
+    "DefFileGenerator.sma_definitions_engine",
+    "DefFileGenerator.socomec_definitions_engine",
+    "DefFileGenerator.solaredge_definitions_engine",
+    "DefFileGenerator.solis_definitions_engine",
+    "DefFileGenerator.sungrow_definitions_engine",
+    "DefFileGenerator.sunspec",
+    "DefFileGenerator.sunspec.constants",
+    "DefFileGenerator.sunspec.evaluator",
+    "DefFileGenerator.sunspec.generator",
+    "DefFileGenerator.sunspec.models_registry",
+    "DefFileGenerator.sunspec.pics_parser",
+    "DefFileGenerator.version_manager",
+    "DefFileGenerator.webdynsun_ini",
+    "DefFileGenerator.x7_generator",
     "tkinter",
     "tkinter.ttk",
     "tkinter.filedialog",

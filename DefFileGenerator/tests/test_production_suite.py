@@ -16,6 +16,7 @@ from pathlib import Path
 import pytest
 
 from DefFileGenerator.def_gen import Generator
+from DefFileGenerator.io_utils import iter_definition_csvs
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 PROD_DIR = REPO_ROOT / "production"
@@ -26,7 +27,7 @@ VALID_FUNCTION_CODES = {"1", "2", "3", "4"}
 
 
 def get_production_files() -> list[Path]:
-    return sorted(p for p in PROD_DIR.rglob("*.csv") if "sources" not in p.parts)
+    return iter_definition_csvs(PROD_DIR, "*.csv")
 
 
 @pytest.fixture(scope="module")
