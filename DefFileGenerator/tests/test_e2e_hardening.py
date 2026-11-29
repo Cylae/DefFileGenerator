@@ -22,6 +22,7 @@ import asyncio
 import csv
 import io
 import json
+import os
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
@@ -495,8 +496,6 @@ class TestCrossPlatformPathsAndTraversal:
         src.write_text("Address,Name,Type\n40001,Power,U16\n", encoding="utf-8")
 
         out_fwd = str(sub / "INV_Path_Fwd.csv").replace("\\", "/")
-        out_bck = str(sub / "INV_Path_Bck.csv").replace("/", "\\")
-
         assert (
             run_generator(
                 GeneratorConfig(
@@ -509,20 +508,24 @@ class TestCrossPlatformPathsAndTraversal:
             )
             is True
         )
-        assert (
-            run_generator(
-                GeneratorConfig(
-                    input_file=str(src).replace("/", "\\"),
-                    output=out_bck,
-                    manufacturer="Path",
-                    model="Bck",
-                    strict_validation=True,
-                )
-            )
-            is True
-        )
         assert Path(out_fwd).is_file()
-        assert Path(out_bck).is_file()
+
+        # Windows supports both '/' and '\' as directory separators; on POSIX '\' is a literal char.
+        if os.name == "nt":
+            out_bck = str(sub / "INV_Path_Bck.csv").replace("/", "\\")
+            assert (
+                run_generator(
+                    GeneratorConfig(
+                        input_file=str(src).replace("/", "\\"),
+                        output=out_bck,
+                        manufacturer="Path",
+                        model="Bck",
+                        strict_validation=True,
+                    )
+                )
+                is True
+            )
+            assert Path(out_bck).is_file()
 
     def test_api_revalidate_strips_path_traversal(self) -> None:
         client = TestClient(app)
