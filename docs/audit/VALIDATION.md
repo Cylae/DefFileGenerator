@@ -1,5 +1,7 @@
 # Apollo-Standard Validation Record: DefFileGenerator
 
+This record documents earlier runs. For the December 2026 working tree and the migration to paired catalog directories, see the [current workspace audit](WORKSPACE_AUDIT_2026-12-03.md).
+
 ## 1. Test Environment & Execution Profile
 
 - **Operating System**: Microsoft Windows 11 (x86_64)

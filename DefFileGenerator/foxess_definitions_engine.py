@@ -118,7 +118,10 @@ def _build_rows_from_upstream(
             writable = bool(rec.get("writable", False))
             if writable:
                 action = "1"
-            elif any(k in name.lower() for k in ("fault", "alarm", "error", "warning", "lost", "abnormality")):
+            elif any(
+                k in name.lower()
+                for k in ("fault", "alarm", "error", "warning", "lost", "abnormality")
+            ):
                 action = "9"
             elif any(k in name.lower() for k in ("version", "serial", "model", "status", "state")):
                 action = "2"
@@ -236,16 +239,22 @@ def _pdf_rows_to_webdyn_rows(
             except ValueError:
                 coef_a = 1.0
 
-        unit = "" if raw_unit.upper() in ("", "N/A", "-") else Generator.sanitize_csv_field(raw_unit)
+        unit = (
+            "" if raw_unit.upper() in ("", "N/A", "-") else Generator.sanitize_csv_field(raw_unit)
+        )
         name = _clean_foxess_pdf_name(raw_name)
         if "temperature" in name.lower() and not unit and "status" not in name.lower():
             unit = "°C"
 
         if rw in ("RW", "WO", "W"):
             action = "1"
-        elif any(k in name.lower() for k in ("fault", "alarm", "error", "warning", "lost", "abnormality")):
+        elif any(
+            k in name.lower() for k in ("fault", "alarm", "error", "warning", "lost", "abnormality")
+        ):
             action = "9"
-        elif dtype == "STRING" or any(k in name.lower() for k in ("version", "type", "status", "sn")):
+        elif dtype == "STRING" or any(
+            k in name.lower() for k in ("version", "type", "status", "sn")
+        ):
             action = "2"
         else:
             action = "4"
@@ -348,9 +357,7 @@ def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
                 existing_base_addrs.add(r[2].split("_")[0])
                 if r[6].strip():
                     seen_p_tags.add(r[6].strip())
-            pdf_all_recs = [
-                r for r in pdf_tables if r[6].strip() and "reserve" not in r[6].lower()
-            ]
+            pdf_all_recs = [r for r in pdf_tables if r[6].strip() and "reserve" not in r[6].lower()]
             cand_rows = _pdf_rows_to_webdyn_rows(pdf_all_recs, "Inverter")
             for cr in cand_rows:
                 base_a = cr[2].split("_")[0]

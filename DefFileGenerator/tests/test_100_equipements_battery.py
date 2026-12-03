@@ -73,9 +73,7 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
     EquipmentItem(
         "BAT_Dyness_DH_Series_Generic.csv", "Dyness", "DH_Series_Generic", "Battery", 900
     ),
-    EquipmentItem(
-        "BAT_GoodWe_Lynx_Home_Generic.csv", "GoodWe", "Lynx_Home_Generic", "Battery", 15
-    ),
+    EquipmentItem("BAT_GoodWe_Lynx_Home_Generic.csv", "GoodWe", "Lynx_Home_Generic", "Battery", 15),
     EquipmentItem("BAT_Huawei_LUNA2000_Generic.csv", "Huawei", "LUNA2000_Generic", "Battery", 400),
     EquipmentItem("BAT_X7_X7_BESS_Generic.csv", "X7", "X7_BESS_Generic", "Battery", 700),
     # =========================================================================
@@ -187,7 +185,9 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
         "Inverter",
         250,
     ),
-    EquipmentItem("INV_CyberPower_1-Phase_Generic.csv", "CyberPower", "1-Phase_Generic", "Inverter", 20),
+    EquipmentItem(
+        "INV_CyberPower_1-Phase_Generic.csv", "CyberPower", "1-Phase_Generic", "Inverter", 20
+    ),
     EquipmentItem(
         "INV_CyberPower_3-Phases_Generic.csv", "CyberPower", "3-Phases_Generic", "Inverter", 30
     ),
@@ -198,7 +198,9 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
         "Inverter",
         30,
     ),
-    EquipmentItem("INV_CyberPower_GENERIC_Generic.csv", "CyberPower", "GENERIC_Generic", "Inverter", 20),
+    EquipmentItem(
+        "INV_CyberPower_GENERIC_Generic.csv", "CyberPower", "GENERIC_Generic", "Inverter", 20
+    ),
     EquipmentItem("INV_EFACEC_Efasolar_Generic.csv", "EFACEC", "Efasolar_Generic", "Inverter", 40),
     EquipmentItem(
         "INV_GoodWe_ET_Series_Generic.csv",
@@ -210,10 +212,14 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
     EquipmentItem(
         "INV_GoodWe_ES-EM-SBP-BP_Generic.csv", "GoodWe", "ES-EM-SBP-BP_Generic", "Inverter", 40
     ),
-    EquipmentItem("INV_GoodWe_GT_Series_Generic.csv", "GoodWe", "GT_Series_Generic", "Inverter", 40),
+    EquipmentItem(
+        "INV_GoodWe_GT_Series_Generic.csv", "GoodWe", "GT_Series_Generic", "Inverter", 40
+    ),
     EquipmentItem("INV_GoodWe_HT1100_Generic.csv", "GoodWe", "HT1100_Generic", "Inverter", 60),
     EquipmentItem("INV_GoodWe_HT1500_Generic.csv", "GoodWe", "HT1500_Generic", "Inverter", 60),
-    EquipmentItem("INV_GoodWe_HT_Series_Generic.csv", "GoodWe", "HT_Series_Generic", "Inverter", 70),
+    EquipmentItem(
+        "INV_GoodWe_HT_Series_Generic.csv", "GoodWe", "HT_Series_Generic", "Inverter", 70
+    ),
     EquipmentItem("INV_GoodWe_MS_DNS_Generic.csv", "GoodWe", "MS_DNS_Generic", "Inverter", 40),
     EquipmentItem("INV_GoodWe_MT_Generic.csv", "GoodWe", "MT_Generic", "Inverter", 40),
     EquipmentItem("INV_GoodWe_SDTG2_Generic.csv", "GoodWe", "SDTG2_Generic", "Inverter", 40),
@@ -252,13 +258,15 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
     EquipmentItem(
         "INV_Kehua_SinglePhase_Generic.csv", "Kehua", "SinglePhase_Generic", "Inverter", 30
     ),
-    EquipmentItem("INV_Kehua_ThreePhase_Generic.csv", "Kehua", "ThreePhase_Generic", "Inverter", 40),
+    EquipmentItem(
+        "INV_Kehua_ThreePhase_Generic.csv", "Kehua", "ThreePhase_Generic", "Inverter", 40
+    ),
     EquipmentItem("INV_Kostal_Modbus_Generic.csv", "Kostal", "Modbus_Generic", "Inverter", 35),
     EquipmentItem("INV_SAJ_R6_Generic.csv", "SAJ", "R6_Generic", "Inverter", 30),
+    EquipmentItem("INV_SAJ_Sununo_Plus_Generic.csv", "SAJ", "Sununo_Plus_Generic", "Inverter", 30),
     EquipmentItem(
-        "INV_SAJ_Sununo_Plus_Generic.csv", "SAJ", "Sununo_Plus_Generic", "Inverter", 30
+        "INV_SATCON_PowerGate_Generic.csv", "SATCON", "PowerGate_Generic", "Inverter", 30
     ),
-    EquipmentItem("INV_SATCON_PowerGate_Generic.csv", "SATCON", "PowerGate_Generic", "Inverter", 30),
     EquipmentItem("INV_SIEL_10_TL_Generic.csv", "SIEL", "10_TL_Generic", "Inverter", 15),
     EquipmentItem("INV_SIEL_DSPX_Generic.csv", "SIEL", "DSPX_Generic", "Inverter", 15),
     EquipmentItem(

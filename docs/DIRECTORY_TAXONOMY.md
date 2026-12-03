@@ -1,35 +1,50 @@
 # Repository Directory Taxonomy
 
-This document summarizes the canonical folder layout and governance rules of **DefFileGenerator**.
-For the full technical specification (WebdynSunPM `.csv`, WebdynSun Classic `.ini`, FoxESS ranges, and `sources/` traceability), see:
--> **[`docs/PROJECT_ORGANIZATION.md`](PROJECT_ORGANIZATION.md)**
+Catalogs and delivery bundles use the same manufacturer, equipment range and target layout. Each root has a different purpose and may cover a different set of equipment. [Project organization](PROJECT_ORGANIZATION.md)
 
----
+## Definition catalogs and delivery bundles
 
-## Functional Domains Overview
+| Root | Role |
+|---|---|
+| `production/` | Primary publication catalog with `CATALOG.json`, `SOURCES.md` and a root inventory |
+| `Definitions/` | Historical compatibility library and alternate Web Studio catalog |
+| `generated_definitions/` | Staging for generated or imported definitions before full qualification |
+| `tagged_definitions/` | Staging for definitions enriched with SunPM tags |
+| `FoxESS_P3_H3_Pro_Definitions/` | FoxESS delivery bundle covering the P3/H3 Pro alongside the other FoxESS ranges carried in the bundle |
+| `Dyness_DH_Series_Definitions/` | Dyness DH-series delivery bundle |
+| `MarsRenewable_Definitions/` | Mars Renewable delivery bundle under the `MarsEnergy/` manufacturer directory |
+| `X7_Definitions/` | X7 BESS delivery bundle |
+
+A canonical range in any of these roots has the following layout.
 
 ```text
-DefFileGenerator/
-├── production/                      # Master certified catalog (<Manufacturer>/<Range>/{WebdynSunPM/, WebdynSun/, sources/})
-│   ├── CATALOG.json                 # Machine-readable catalog index
-│   ├── SOURCES.md                   # Source traceability matrix
-│   └── README.md                    # Production governance guide
-├── Definitions/                     # Historical compatibility mirror (<Manufacturer>/<Range>/{WebdynSunPM/, WebdynSun/, sources/})
-├── generated_definitions/           # Parser raw staging (<Manufacturer>/<Range>/{WebdynSunPM/, WebdynSun/, sources/})
-├── tagged_definitions/              # Semantically enriched staging (<Manufacturer>/<Range>/{WebdynSunPM/, WebdynSun/, sources/})
-├── FoxESS_P3_H3_Pro_Definitions/    # Dedicated FoxESS delivery bundle (<Manufacturer>/<Range>/{WebdynSunPM/, WebdynSun/, sources/})
-├── Dyness_DH_Series_Definitions/    # Dedicated Dyness delivery bundle (<Manufacturer>/<Range>/{WebdynSunPM/, WebdynSun/, sources/})
-├── MarsRenewable_Definitions/       # Dedicated Mars Renewable bundle (<Manufacturer>/<Range>/{WebdynSunPM/, WebdynSun/, sources/})
-├── X7_Definitions/                  # Dedicated X7 BESS delivery bundle (<Manufacturer>/<Range>/{WebdynSunPM/, WebdynSun/, sources/})
-├── sources/                         # Sealed raw source manuals (MANIFEST.json with SHA-256)
-├── DefFileGenerator/                # Core Python package (def_gen, webdynsun_ini, extractor, governor, sunspec, discovery, tests)
-├── web/                             # FastAPI Web Studio backend & frontend
-├── scripts/                         # Validation, reorganization, and maintenance CLI tools
-└── docs/                            # Technical documentation (`PROJECT_ORGANIZATION.md`, `ARCHITECTURE.md`, `audit/`)
+<root>/<Manufacturer>/<Range>/
+├── WebdynSunPM/<PREFIX>_<Manufacturer>_<Range>_Generic.csv
+├── WebdynSun/<PREFIX>_<Manufacturer>_<Range>_Generic.ini
+├── VERSIONS.json
+└── sources/
+    ├── README.md
+    └── <available manufacturer documentation and optional NOTES.md>
 ```
 
-## Governance Rules
+The target filenames use the range stem. The source README records local provenance and may describe missing evidence. The range ledger tracks hashes and versions for the generated files. Use the actual directory and filename casing in paths. [Range versioning](../DefFileGenerator/versioning.py)
 
-1. **Per-Manufacturer, Per-Range & Dual-Target Structure**: Every equipment range across all definition roots resides in `<root>/<Manufacturer>/<Range>/` with separate target subdirectories `WebdynSunPM/` (`*_Generic.csv`) and `WebdynSun/` (`*_Generic.ini`), a dynamic `VERSIONS.json` SemVer ledger, and a co-located `sources/` subdirectory (`README.md` + optional `NOTES.md` wiring/protocol summary).
-2. **Read-Only Network Share**: `\\WDN-FILES.WEBDYN.COM\Support\Equipementiers` is treated strictly as a read-only reference dataset unless explicit user write authorization is granted.
-3. **5-Pillar + `.ini` Certification**: Every definition file under `production/` must pass `python scripts/validate_production.py` (CSV 5 Pillars + WebdynSun `.ini` structure + range `sources/`).
+## Other repository areas
+
+| Directory | Contents |
+|---|---|
+| `sources/` | Local archive of source manuals, workbooks, protocol data and parameter exports, with `MANIFEST.json` |
+| `definitions_history/` | Content-addressed blobs, commit metadata and tags used by the definition history tooling |
+| `DefFileGenerator/` | Python application, equipment engines, SunSpec, discovery and tests |
+| `web/` | FastAPI application and Web Studio assets |
+| `scripts/` | Build, validation, source import and maintenance commands |
+| `docs/` | Architecture, formats, operating guides and audit records |
+| `logs/audit_trail/` | JSONL audit events written by the audit logger |
+| `stress_test_data/` and `torture_test/` | Test inputs and stress cases |
+
+## Source and compatibility rules
+
+- Store source documents under `sources/`. The root archive supplies local source material. The per-range `sources/` directory records the evidence available with that range. Catalog discovery excludes range source CSVs from its definition results.
+- Shared storage at `\\WDN-FILES.WEBDYN.COM` requires explicit user authorization before any write, replacement, move or deletion there.
+- Use the catalog root and the relative path together when selecting a definition in the Web Studio. Legacy filename lookup still exists. Reorganized filenames and retired variants can require an explicit compatibility mapping after confirming the equipment identity.
+- Compare output bytes, register coverage and source evidence before replacing a definition with a file from another catalog. Run the production verifier for format and companion-file checks. [Project organization](PROJECT_ORGANIZATION.md#5-validation--maintenance-commands)

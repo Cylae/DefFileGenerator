@@ -9,6 +9,7 @@ from defusedxml.common import DTDForbidden
 from openpyxl import Workbook
 
 from DefFileGenerator.def_gen import Generator
+from DefFileGenerator.excel_modbus_extractor import ExcelModbusExtractor
 from DefFileGenerator.extractor import ExtractionError, Extractor
 
 
@@ -210,6 +211,47 @@ def test_excel_archive_expansion_is_bounded_before_workbook_loading(
         list(Extractor().map_and_clean(Extractor().extract_from_excel(str(source))))
 
     load_workbook.assert_not_called()
+
+
+def test_excel_sheet_listing_checks_the_archive_before_loading(tmp_path, monkeypatch):
+    source = tmp_path / "sheets.xlsx"
+    workbook = Workbook()
+    workbook.active.title = "Registers"
+    workbook.save(source)
+    monkeypatch.setattr("DefFileGenerator.extractor.MAX_EXCEL_ARCHIVE_MEMBER_BYTES", 32)
+
+    with (
+        patch("DefFileGenerator.extractor.openpyxl.load_workbook") as load_workbook,
+        pytest.raises(ExtractionError, match="maximum expanded archive member"),
+    ):
+        ExcelModbusExtractor().get_sheet_names(source)
+
+    load_workbook.assert_not_called()
+
+
+def test_excel_legacy_fallback_checks_expanded_dimensions(tmp_path, monkeypatch):
+    source = tmp_path / "legacy.xlsx"
+    source.write_bytes(b"legacy data")
+    monkeypatch.setattr("DefFileGenerator.extractor.MAX_EXCEL_SHEET_CELLS", 4)
+
+    with patch("DefFileGenerator.extractor.xlrd") as xlrd:
+        workbook = xlrd.open_workbook.return_value
+        workbook.sheet_names.return_value = ["Registers"]
+        sheet = workbook.sheet_by_name.return_value
+        sheet.nrows = 3
+        sheet.ncols = 2
+        sheet.merged_cells = []
+        sheet.cell_value.side_effect = lambda row, col: (
+            (0, "Voltage"),
+            (1, "Current"),
+            (2, "Power"),
+        )[row][col]
+
+        tables = Extractor().extract_from_excel(str(source))
+        with pytest.raises(ExtractionError, match="maximum expanded worksheet size"):
+            list(next(tables))
+
+    sheet.cell_value.assert_not_called()
 
 
 def test_excel_archive_expansion_limits_are_inclusive(tmp_path, monkeypatch):

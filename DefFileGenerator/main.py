@@ -975,16 +975,16 @@ def batch_command(args: argparse.Namespace) -> None:
     recursive = getattr(args, "recursive", False)
     jobs = max(1, getattr(args, "jobs", 1) or 1)
 
-    supported_files: list[Path] = []
     p = Path(input_dir)
     if p.is_file():
         supported_files = [p]
     else:
-        scan_fn = p.rglob if recursive else p.glob
-        for ext in (".pdf", ".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".xml"):
-            supported_files.extend(scan_fn(f"*{ext}"))
-            supported_files.extend(scan_fn(f"*{ext.upper()}"))
-    supported_files = sorted(set(supported_files))
+        candidates = p.rglob("*") if recursive else p.iterdir()
+        supported_files = sorted(
+            path
+            for path in candidates
+            if path.suffix.lower() in ALLOWED_EXTENSIONS and path.is_file()
+        )
 
     if not supported_files:
         logging.error(f"No supported documentation files found in '{input_dir}'.")
@@ -1080,7 +1080,7 @@ def batch_command(args: argparse.Namespace) -> None:
         generate_directory_technical_report(output_dir, output_report_path=report_path)
         logging.info(f"Batch technical report generated: {report_path}")
 
-    if success_count == 0 and fail_count > 0:
+    if fail_count > 0:
         sys.exit(1)
 
 
@@ -1094,6 +1094,7 @@ def discover_command(args: argparse.Namespace) -> None:
     """
     import asyncio
 
+    from DefFileGenerator.discovery.document_fetcher import MAX_DOWNLOAD_BYTES
     from DefFileGenerator.discovery.models import ExportTarget
     from DefFileGenerator.discovery.orchestrator import WorkflowOrchestrator
 
@@ -1112,7 +1113,11 @@ def discover_command(args: argparse.Namespace) -> None:
         if not doc_path.is_file():
             logging.error(f"Specified fallback document does not exist: {doc_arg}")
             sys.exit(1)
-        override_bytes = doc_path.read_bytes()
+        with doc_path.open("rb") as document:
+            override_bytes = document.read(MAX_DOWNLOAD_BYTES + 1)
+        if not override_bytes or len(override_bytes) > MAX_DOWNLOAD_BYTES:
+            logging.error("Manual document must contain 1 to %d bytes.", MAX_DOWNLOAD_BYTES)
+            sys.exit(1)
         override_filename = doc_path.name
 
     logging.info(f"Starting autonomous Modbus discovery for query: '{args.query}'")

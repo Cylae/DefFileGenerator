@@ -40,7 +40,9 @@ FOXESS_LOCAL_MANUALS = LOCAL_SOURCES_ROOT / "manuals" / "FoxESS"
 SMA_LOCAL_MANUALS = LOCAL_SOURCES_ROOT / "manuals" / "SMA"
 SHARE_ROOT = Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers")
 MAX_SOURCE_COPY_BYTES = 20 * 1024 * 1024  # 20 MiB cap per source manual copy
-VALID_SOURCE_EXTS = frozenset({".pdf", ".xlsx", ".xls", ".xlsm", ".xml", ".json", ".txt", ".csv", ".html", ".htm"})
+VALID_SOURCE_EXTS = frozenset(
+    {".pdf", ".xlsx", ".xls", ".xlsm", ".xml", ".json", ".txt", ".csv", ".html", ".htm"}
+)
 
 CURATED_FOXESS_SOURCES: dict[str, list[Path]] = {
     "P3_H3_Pro": [
@@ -218,10 +220,7 @@ def _find_matching_sources(
         ]
     if mfg == "X7":
         x7 = (
-            LOCAL_SOURCES_ROOT
-            / "manuals"
-            / "X7"
-            / "X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta.xlsx"
+            LOCAL_SOURCES_ROOT / "manuals" / "X7" / "X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta.xlsx"
         )
         return [x7] if x7.is_file() else []
     if mfg == "MarsEnergy":
@@ -346,7 +345,11 @@ def populate_sources_for_root(
                 )
                 desired_names = {d.name for d in desired}
                 for old_f in list(sources_dir.iterdir()):
-                    if old_f.is_file() and old_f.name != "README.md" and old_f.name not in desired_names:
+                    if (
+                        old_f.is_file()
+                        and old_f.name != "README.md"
+                        and old_f.name not in desired_names
+                    ):
                         os.chmod(old_f, stat.S_IWRITE)
                         old_f.unlink()
                 for src_doc in desired:
@@ -374,27 +377,53 @@ def main() -> int:
         REPO_ROOT / "tagged_definitions",
         REPO_ROOT / "FoxESS_P3_H3_Pro_Definitions",
     ]
-    print("Generating complete FoxESS ranges (inverters, batteries, meters, sensors)...", flush=True)
+    print(
+        "Generating complete FoxESS ranges (inverters, batteries, meters, sensors)...", flush=True
+    )
     fox_res = generate_all_foxess_ranges(fox_targets)
     print(f"  -> Emitted {len(fox_res)} FoxESS Generic ranges", flush=True)
 
     # Clean legacy stray dirs inside FoxESS_P3_H3_Pro_Definitions and stray flat files in Definitions/
     fox_bundle = REPO_ROOT / "FoxESS_P3_H3_Pro_Definitions"
-    for stray in ("P3_Pro", "H3_Pro", "Commun", "Autres_Gammes_FoxESS", "GMAX", "H3", "P3", "R", "SUNSPEC"):
+    for stray in (
+        "P3_Pro",
+        "H3_Pro",
+        "Commun",
+        "Autres_Gammes_FoxESS",
+        "GMAX",
+        "H3",
+        "P3",
+        "R",
+        "SUNSPEC",
+    ):
         p = fox_bundle / stray
         if p.is_dir():
             shutil.rmtree(p, ignore_errors=True)
     # Remove any non-WebdynSunPM flat CSVs left in Definitions/ by legacy scripts
     defs_root = REPO_ROOT / "Definitions"
-    for flat_csv in list(defs_root.glob("*.csv")) + list((defs_root / "Solis").glob("*.csv") if (defs_root / "Solis").is_dir() else []):
+    for flat_csv in list(defs_root.glob("*.csv")) + list(
+        (defs_root / "Solis").glob("*.csv") if (defs_root / "Solis").is_dir() else []
+    ):
         flat_csv.unlink(missing_ok=True)
     if (defs_root / "Solis").is_dir() and not any((defs_root / "Solis").iterdir()):
         (defs_root / "Solis").rmdir()
     # Ensure BESS ranges X7_BESS and G_MAX carry canonical BAT_ prefix (without deleting data)
-    for rname in ("production", "Definitions", "generated_definitions", "tagged_definitions", "FoxESS_P3_H3_Pro_Definitions", "X7_Definitions"):
+    for rname in (
+        "production",
+        "Definitions",
+        "generated_definitions",
+        "tagged_definitions",
+        "FoxESS_P3_H3_Pro_Definitions",
+        "X7_Definitions",
+    ):
         for old_p, new_name, cat_fix in [
             (
-                REPO_ROOT / rname / "FoxESS" / "G_MAX" / "WebdynSunPM" / "INV_FoxESS_G_MAX_Generic.csv",
+                REPO_ROOT
+                / rname
+                / "FoxESS"
+                / "G_MAX"
+                / "WebdynSunPM"
+                / "INV_FoxESS_G_MAX_Generic.csv",
                 "BAT_FoxESS_G_MAX_Generic.csv",
                 "Battery",
             ),

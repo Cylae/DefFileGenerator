@@ -6,13 +6,19 @@ secure document fetching, extraction, normalization, validation, and export.
 
 from __future__ import annotations
 
+import hashlib
 import logging
+import mimetypes
+from functools import partial
+from pathlib import PurePosixPath
+from urllib.parse import urlparse
 
+from anyio import to_thread
 from pydantic import BaseModel
 
 from DefFileGenerator.discovery.definition_exporter import DefinitionExporter
 from DefFileGenerator.discovery.document_extractor import DocumentExtractor
-from DefFileGenerator.discovery.document_fetcher import DocumentFetcher
+from DefFileGenerator.discovery.document_fetcher import MAX_DOWNLOAD_BYTES, DocumentFetcher
 from DefFileGenerator.discovery.evidence_reporter import EvidenceReporter
 from DefFileGenerator.discovery.identity_resolver import IdentityResolver
 from DefFileGenerator.discovery.models import (
@@ -90,6 +96,14 @@ class WorkflowOrchestrator:
                 error_message="Empty equipment reference query provided.",
             )
 
+        if target != ExportTarget.WEBDYN_SUNPM:
+            return AutonomousPipelineResult(
+                success=False,
+                status=ValidationStatus.FAILED_VALIDATION,
+                query=query,
+                error_message=f"Unsupported discovery export profile: {target}.",
+            )
+
         # 1. Identity Resolution
         candidates = self.resolver.resolve(clean_query)
         if not candidates:
@@ -101,7 +115,7 @@ class WorkflowOrchestrator:
             )
 
         identity = candidates[0]
-        if identity.is_ambiguous:
+        if len(candidates) > 1 or identity.is_ambiguous:
             return AutonomousPipelineResult(
                 success=False,
                 status=ValidationStatus.AMBIGUOUS_MODEL,
@@ -114,21 +128,29 @@ class WorkflowOrchestrator:
         doc_candidate: DocumentCandidate
         fetch_result: FetchResult
 
-        if override_file_bytes:
-            import hashlib
-
+        if override_file_bytes is not None:
+            if not override_file_bytes or len(override_file_bytes) > MAX_DOWNLOAD_BYTES:
+                return AutonomousPipelineResult(
+                    success=False,
+                    status=ValidationStatus.FAILED_EXTRACTION,
+                    query=query,
+                    identity=identity,
+                    error_message=f"Manual document must contain 1 to {MAX_DOWNLOAD_BYTES} bytes.",
+                )
+            filename = override_filename
             sha256_hash = hashlib.sha256(override_file_bytes).hexdigest()
             doc_candidate = DocumentCandidate(
                 source_url=f"local://manual_upload/{override_filename}",
                 title=f"Manual Upload for {identity.manufacturer} {identity.exact_model}",
                 publisher="User Provided",
+                is_official_manufacturer=False,
                 relevance_rank=1,
             )
             fetch_result = FetchResult(
                 outcome=FetchOutcome.SUCCESS,
                 file_bytes=override_file_bytes,
                 sha256=sha256_hash,
-                content_type="application/pdf",
+                content_type=mimetypes.guess_type(filename)[0] or "application/octet-stream",
                 final_url=doc_candidate.source_url,
             )
         else:
@@ -161,17 +183,22 @@ class WorkflowOrchestrator:
                     error_message=f"Failed to retrieve document: {fetch_result.error_message}",
                 )
 
+            filename = PurePosixPath(urlparse(fetch_result.final_url).path).name
+
         # 3. Document Extraction
         assert fetch_result.file_bytes is not None
-        extracted_tables = self.extractor.extract_from_bytes(
-            fetch_result.file_bytes,
-            filename=override_filename,
-            enable_ocr=enable_ocr,
+        extracted_tables = await to_thread.run_sync(
+            partial(
+                self.extractor.extract_from_bytes,
+                fetch_result.file_bytes,
+                filename=filename,
+                enable_ocr=enable_ocr,
+            )
         )
         if not extracted_tables:
             return AutonomousPipelineResult(
                 success=False,
-                status=ValidationStatus.FAILED_VALIDATION,
+                status=ValidationStatus.FAILED_EXTRACTION,
                 query=query,
                 identity=identity,
                 document=doc_candidate,
@@ -180,16 +207,19 @@ class WorkflowOrchestrator:
             )
 
         # 4. Modbus Register Normalization
-        canonical_model = self.normalizer.normalize(
-            tables=extracted_tables,
-            identity=identity,
-            document_sha256=fetch_result.sha256,
-            document_title=doc_candidate.title,
+        canonical_model = await to_thread.run_sync(
+            partial(
+                self.normalizer.normalize,
+                tables=extracted_tables,
+                identity=identity,
+                document_sha256=fetch_result.sha256,
+                document_title=doc_candidate.title,
+            )
         )
 
         # 5. Semantic Validation (5 Apollo Pillars)
-        validation = self.validator.validate(canonical_model)
-        if validation.status == ValidationStatus.FAILED_VALIDATION:
+        validation = await to_thread.run_sync(self.validator.validate, canonical_model)
+        if validation.status != ValidationStatus.VALIDATED_OFFLINE:
             return AutonomousPipelineResult(
                 success=False,
                 status=validation.status,
@@ -199,11 +229,29 @@ class WorkflowOrchestrator:
                 fetch=fetch_result,
                 model=canonical_model,
                 validation=validation,
-                error_message=f"Validation failed: {', '.join(validation.blocking_issues)}",
+                error_message=(
+                    "; ".join(validation.blocking_issues)
+                    or f"Review required for {len(canonical_model.unresolved_rows)} unresolved source items."
+                ),
             )
 
         # 6. Target Export
-        csv_content = self.exporter.export(canonical_model, target=target)
+        try:
+            csv_content = await to_thread.run_sync(
+                partial(self.exporter.export, canonical_model, target=target)
+            )
+        except ValueError as exc:
+            return AutonomousPipelineResult(
+                success=False,
+                status=ValidationStatus.FAILED_VALIDATION,
+                query=query,
+                identity=identity,
+                document=doc_candidate,
+                fetch=fetch_result,
+                model=canonical_model,
+                validation=validation,
+                error_message=str(exc),
+            )
 
         # 7. Evidence Report Generation
         evidence_report = self.reporter.generate_markdown_report(

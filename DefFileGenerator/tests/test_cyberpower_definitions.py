@@ -23,7 +23,9 @@ def test_cyberpower_generic_pillars():
 
 def test_cyberpower_120k_140k_pillars():
     """Verify that INV_CyberPower_CPSPV120K_140K_Generic.csv complies with 5 Apollo pillars."""
-    prod_file = find_definition_file(Path("production"), "INV_CyberPower_CPSPV120K_140K_Generic.csv")
+    prod_file = find_definition_file(
+        Path("production"), "INV_CyberPower_CPSPV120K_140K_Generic.csv"
+    )
     assert prod_file.is_file(), f"Missing {prod_file}"
 
     is_valid, issues = verify_file_pillars(prod_file)

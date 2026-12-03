@@ -2871,9 +2871,7 @@ def get_all_sma_targets(
 
     # 2. STP Smart Energy (372 rows)
     se_src = resolve_consolidated_source(workspace_dir, "INV_SMA_STP_5-10-SE40.csv")
-    se_rows = (
-        clean_and_enrich_raw_file(se_src, tag_map) if se_src and se_src.exists() else sbs_rows
-    )
+    se_rows = clean_and_enrich_raw_file(se_src, tag_map) if se_src and se_src.exists() else sbs_rows
 
     # 3. Core 1 full (105 rows)
     core1_src = resolve_consolidated_source(workspace_dir, "INV_SMA_STPCORE1_50-41.csv")
@@ -3047,7 +3045,9 @@ def get_all_sma_targets(
     # 8. Generic (857 rows)
     gen_src = resolve_consolidated_source(workspace_dir, "INV_SMA_Generic.csv")
     gen_rows = (
-        clean_and_enrich_raw_file(gen_src, tag_map) if gen_src and gen_src.exists() else sunspec_rows
+        clean_and_enrich_raw_file(gen_src, tag_map)
+        if gen_src and gen_src.exists()
+        else sunspec_rows
     )
 
     return [

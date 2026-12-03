@@ -8,6 +8,7 @@ and hexadecimal register addresses (e.g. 0x7530, 8232h).
 
 from __future__ import annotations
 
+import io
 import logging
 import os
 import zipfile
@@ -19,6 +20,8 @@ from DefFileGenerator.extractor import (
     HAS_OPENPYXL,
     ExtractionError,
     Extractor,
+    _check_excel_archive,
+    _read_excel_data,
     openpyxl,
     xlrd,
 )
@@ -61,16 +64,21 @@ class ExcelModbusExtractor:
             logging.error(f"Excel file not found: {path_str}")
             return []
 
-        if path_str.lower().endswith(".xls") and not zipfile.is_zipfile(path_str):
+        file_data = _read_excel_data(path_str)
+        if path_str.lower().endswith(".xls") and not zipfile.is_zipfile(io.BytesIO(file_data)):
             if xlrd is None:
                 raise ExtractionError("Legacy Excel format (.xls) requires 'xlrd'.")
-            wb = xlrd.open_workbook(path_str)
-            return wb.sheet_names()
+            wb = xlrd.open_workbook(file_contents=file_data)
+            try:
+                return wb.sheet_names()
+            finally:
+                wb.release_resources()
 
         if not HAS_OPENPYXL:
             raise ExtractionError("openpyxl is required to read modern Excel workbooks.")
 
-        wb = openpyxl.load_workbook(path_str, read_only=True)
+        _check_excel_archive(file_data)
+        wb = openpyxl.load_workbook(io.BytesIO(file_data), read_only=True)
         try:
             return list(wb.sheetnames)
         finally:

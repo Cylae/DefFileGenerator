@@ -165,9 +165,7 @@ def safe_dir_token(raw: str) -> str:
     return cleaned or "General"
 
 
-def canonical_manufacturer(
-    raw_mfg: str, csv_header_mfg: str = "", filename: str = ""
-) -> str:
+def canonical_manufacturer(raw_mfg: str, csv_header_mfg: str = "", filename: str = "") -> str:
     """Resolve a vendor name/header/filename into its canonical PascalCase folder."""
     fn_lower = filename.lower()
     if fn_lower.startswith(("marslocalcontroller", "marsrenewable")):
@@ -263,7 +261,11 @@ def canonical_range(mfg: str, filename: str, model_hdr: str = "") -> str:
     u = rest.upper()
 
     if mfg == "MarsEnergy":
-        if "ALLINONE" in u or "ALL_IN_ONE" in u or u in {"WEBDYN", "LOCALCONTROLER", "LOCALCONTROLLER"}:
+        if (
+            "ALLINONE" in u
+            or "ALL_IN_ONE" in u
+            or u in {"WEBDYN", "LOCALCONTROLER", "LOCALCONTROLLER"}
+        ):
             return "LocalController_AllInOne"
         if "PCS" in u and ("BANK" in u or "RACK" in u):
             return "LocalController_PCS_Bank"
@@ -537,7 +539,19 @@ def _normalize_row(row: list[str], seen_tags: set[str]) -> list[str] | None:
     coef_b = _fmt(padded[8].strip(), "0.000000")
     unit = Generator.sanitize_csv_field(padded[9].strip())
     action = padded[10].strip() if padded[10].strip().isdigit() else "4"
-    return [padded[0], fc, addr, norm_type, scale_factor, var_name, tag, coef_a, coef_b, unit, action]
+    return [
+        padded[0],
+        fc,
+        addr,
+        norm_type,
+        scale_factor,
+        var_name,
+        tag,
+        coef_a,
+        coef_b,
+        unit,
+        action,
+    ]
 
 
 def consolidate_range_csvs(
@@ -575,7 +589,13 @@ def consolidate_range_csvs(
         best_prefix = max(prefixes, key=lambda pr: PREFIX_PRIORITY.get(pr, 0))
     if best_prefix not in VALID_PREFIXES:
         cat_raw = anchor_hdr[1].strip().lower() if len(anchor_hdr) > 1 else ""
-        cat_map = {"inverter": "INV", "meter": "MET", "sensor": "SEN", "battery": "BAT", "logger": "COM"}
+        cat_map = {
+            "inverter": "INV",
+            "meter": "MET",
+            "sensor": "SEN",
+            "battery": "BAT",
+            "logger": "COM",
+        }
         best_prefix = cat_map.get(cat_raw, "OTH")
     category = PREFIX_TO_CATEGORY[best_prefix]
 
@@ -626,7 +646,12 @@ def consolidate_range_csvs(
 
     out_csv = wpm_dir / f"{target_base}.csv"
     header_line = ";".join(
-        ["Modbus", category, Generator.sanitize_csv_field(mfg), Generator.sanitize_csv_field(f"{rng} Generic")]
+        [
+            "Modbus",
+            category,
+            Generator.sanitize_csv_field(mfg),
+            Generator.sanitize_csv_field(f"{rng} Generic"),
+        ]
         + [""] * 7
     )
     body_lines = [header_line] + [";".join(r) for r in merged_rows]
@@ -669,7 +694,16 @@ def consolidate_range_csvs(
 def _body_digest(csv_path: Path) -> str:
     _, rows = _read_csv_rows(csv_path)
     normalized = "|".join(
-        ";".join((r[1].strip(), r[2].strip(), r[3].strip().upper(), r[7].strip(), r[8].strip(), r[10].strip()))
+        ";".join(
+            (
+                r[1].strip(),
+                r[2].strip(),
+                r[3].strip().upper(),
+                r[7].strip(),
+                r[8].strip(),
+                r[10].strip(),
+            )
+        )
         for r in rows
         if len(r) >= 11
     )
@@ -743,7 +777,11 @@ def consolidate_directory(
         hdr_mfg = hdr[2] if len(hdr) > 2 else ""
         hdr_model = hdr[3] if len(hdr) > 3 else ""
         parts = csv_path.stem.split("_")
-        raw_mfg = parts[1] if (len(parts) > 1 and parts[0].upper() in (*VALID_PREFIXES, "WPM")) else parts[0]
+        raw_mfg = (
+            parts[1]
+            if (len(parts) > 1 and parts[0].upper() in (*VALID_PREFIXES, "WPM"))
+            else parts[0]
+        )
         mfg = canonical_manufacturer(raw_mfg, hdr_mfg, csv_path.name)
         rng = canonical_range(mfg, csv_path.name, hdr_model)
 
@@ -869,7 +907,9 @@ def resolve_consolidated_source(
     if not safe_name:
         return None
     parts = Path(safe_name).stem.split("_")
-    req_prefix = parts[0] if parts and parts[0] in {"INV", "BAT", "MET", "SEN", "COM", "OTH"} else ""
+    req_prefix = (
+        parts[0] if parts and parts[0] in {"INV", "BAT", "MET", "SEN", "COM", "OTH"} else ""
+    )
     raw_mfg = parts[1] if len(parts) > 1 else ""
     mfg_candidates: list[str] = []
     for candidate in (canonical_manufacturer(raw_mfg, filename=safe_name), raw_mfg):
@@ -889,7 +929,9 @@ def resolve_consolidated_source(
             mfg_dir = root / mfg
             if not mfg_dir.is_dir():
                 continue
-            exact_hits = [p for p in mfg_dir.rglob(safe_name) if "sources" not in p.parts and p.is_file()]
+            exact_hits = [
+                p for p in mfg_dir.rglob(safe_name) if "sources" not in p.parts and p.is_file()
+            ]
             if exact_hits:
                 return exact_hits[0]
             rng = canonical_range(mfg, safe_name)
@@ -898,12 +940,16 @@ def resolve_consolidated_source(
                 cands = sorted(wpm_dir.glob("*.csv"))
                 if cands:
                     if req_prefix:
-                        pref_hit = next((c for c in cands if c.name.startswith(f"{req_prefix}_")), None)
+                        pref_hit = next(
+                            (c for c in cands if c.name.startswith(f"{req_prefix}_")), None
+                        )
                         if pref_hit is not None:
                             return pref_hit
                     return cands[0]
 
-    target_tokens = _extract_model_tokens(filename, (mfg_candidates[0] if mfg_candidates else "").lower())
+    target_tokens = _extract_model_tokens(
+        filename, (mfg_candidates[0] if mfg_candidates else "").lower()
+    )
     best_score = 0
     best_path: Path | None = None
     for sub in preferred_subdirs:
@@ -915,7 +961,9 @@ def resolve_consolidated_source(
             if not mfg_dir.is_dir():
                 continue
             for csv_path in iter_definition_csvs(mfg_dir):
-                cand_tokens = _extract_model_tokens(f"{csv_path.parent.parent.name}_{csv_path.stem}", mfg.lower())
+                cand_tokens = _extract_model_tokens(
+                    f"{csv_path.parent.parent.name}_{csv_path.stem}", mfg.lower()
+                )
                 overlap = len(target_tokens & cand_tokens)
                 if overlap == 0:
                     continue

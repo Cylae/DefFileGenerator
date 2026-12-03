@@ -113,7 +113,10 @@ def test_dynamic_versioning_on_future_equipment_generation(tmp_path: Path) -> No
     vdata = json.loads(versions_file.read_text(encoding="utf-8"))
     assert "WebdynSunPM/INV_FutureVendor_FutureSeries_Generic.csv" in vdata["files"]
     assert "WebdynSun/INV_FutureVendor_FutureSeries_Generic.ini" in vdata["files"]
-    assert vdata["files"]["WebdynSunPM/INV_FutureVendor_FutureSeries_Generic.csv"]["version"] == "1.0.0"
+    assert (
+        vdata["files"]["WebdynSunPM/INV_FutureVendor_FutureSeries_Generic.csv"]["version"]
+        == "1.0.0"
+    )
 
     # Consolidator preserves/updates versioning dynamically
     consolidate_directory(root, generate_ini=True)

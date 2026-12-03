@@ -157,9 +157,24 @@ class AbbDefinitionsEngine:
         models: dict[str, tuple[str, str, list[ModbusRegisterDef]]] = {}
 
         direct_specs = [
-            ("PVS-100_120", "Inverter", "INV_ABB_PVS-100_120.csv", "INV_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv"),
-            ("PVS-175", "Inverter", "INV_ABB_PVS-175.csv", "OTH_ABB_SUNSPEC_PVS-175_PICS_Rev_003.csv"),
-            ("PVS-50_60", "Inverter", "INV_ABB_PVS-50_60.csv", "OTH_ABB_SUNSPEC_PVS-50_60_PICS_Rev_3.csv"),
+            (
+                "PVS-100_120",
+                "Inverter",
+                "INV_ABB_PVS-100_120.csv",
+                "INV_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv",
+            ),
+            (
+                "PVS-175",
+                "Inverter",
+                "INV_ABB_PVS-175.csv",
+                "OTH_ABB_SUNSPEC_PVS-175_PICS_Rev_003.csv",
+            ),
+            (
+                "PVS-50_60",
+                "Inverter",
+                "INV_ABB_PVS-50_60.csv",
+                "OTH_ABB_SUNSPEC_PVS-50_60_PICS_Rev_3.csv",
+            ),
             (
                 "PVS-10_12.5_15_20_30_33",
                 "Inverter",
@@ -167,16 +182,36 @@ class AbbDefinitionsEngine:
                 "OTH_ABB_SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.csv",
             ),
             ("PVS800-57B", "Inverter", "INV_ABB_PVS800-57B.csv", "INV_ABB_PVS800-57B.csv"),
-            ("TRIO_20.0-27.6_TL_OUTD", "Inverter", "INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv", "INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv"),
-            ("TRIO-50.0-TM-OUTD", "Inverter", "INV_ABB_TRIO-50.0-TM-OUTD.csv", "INV_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv"),
+            (
+                "TRIO_20.0-27.6_TL_OUTD",
+                "Inverter",
+                "INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv",
+                "INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv",
+            ),
+            (
+                "TRIO-50.0-TM-OUTD",
+                "Inverter",
+                "INV_ABB_TRIO-50.0-TM-OUTD.csv",
+                "INV_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv",
+            ),
             ("PRO-33.0-TL", "Inverter", "INV_ABB_PRO-33.0-TL.csv", "INV_ABB_Modbus_PRO_33.csv"),
             ("PVI-110_275", "Inverter", "INV_ABB_PVI-110_275.csv", "INV_ABB_PVI110-275.csv"),
             ("PVI-50_60", "Inverter", "INV_ABB_PVI-50_60.csv", "INV_ABB_PVI50-60.csv"),
-            ("ULTRA_Inverter_Module", "Inverter", "INV_ABB_ULTRA_Inverter_Module.csv", "INV_ABB_Ultra_Inverter_Module.csv"),
+            (
+                "ULTRA_Inverter_Module",
+                "Inverter",
+                "INV_ABB_ULTRA_Inverter_Module.csv",
+                "INV_ABB_Ultra_Inverter_Module.csv",
+            ),
             ("B21_B23_B24", "Meter", "MET_ABB_B21_B23_B24.csv", "MET_ABB_B21_B23_B24.csv"),
             ("M2M", "Meter", "MET_ABB_M2M.csv", "MET_ABB_M2M_Meter.csv"),
             ("M4M", "Meter", "MET_ABB_M4M.csv", "MET_ABB_M4M_NetworkAnalyzer.csv"),
-            ("Terra_AC_Charger", "Other", "OTH_ABB_Terra_AC_Charger.csv", "OTH_ABB_Terra_AC_Charger.csv"),
+            (
+                "Terra_AC_Charger",
+                "Other",
+                "OTH_ABB_Terra_AC_Charger.csv",
+                "OTH_ABB_Terra_AC_Charger.csv",
+            ),
         ]
         for model_key, cat, out_name, src_name in direct_specs:
             src_path = resolve_consolidated_source(repo_root, src_name)

@@ -1228,6 +1228,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const categoryPills = document.getElementById('categoryPills');
     let libraryItems = [];
 
+    function libraryFileUrl(filename, source, relativePath, inspect = false) {
+        const params = new URLSearchParams();
+        if (source) params.set('source', source);
+        if (relativePath) params.set('relative_path', relativePath);
+        const query = params.toString();
+        return `/api/library/${encodeURIComponent(filename)}${inspect ? '/inspect' : ''}${query ? `?${query}` : ''}`;
+    }
+
     async function loadLibrary(source = currentLibrarySource) {
         if (!libraryTableBody) return;
         currentLibrarySource = source;
@@ -1278,10 +1286,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 <td>${sizeKb} KB</td>
                 <td>
                     <div style="display: flex; gap: 6px;">
-                        <button class="btn btn-secondary btn-sm inspect-lib-btn" data-file="${escapeHtml(item.filename)}">
+                        <button class="btn btn-secondary btn-sm inspect-lib-btn" data-file="${escapeHtml(item.filename)}"
+                            data-source="${escapeHtml(item.source || '')}" data-relative-path="${escapeHtml(item.relative_path || '')}">
                             👁️ Inspect
                         </button>
-                        <a href="/api/library/${encodeURIComponent(item.filename)}" class="btn btn-primary btn-sm" download>
+                        <a href="${escapeHtml(libraryFileUrl(item.filename, item.source, item.relative_path))}" class="btn btn-primary btn-sm" download>
                             ⬇️ CSV
                         </a>
                     </div>
@@ -2094,8 +2103,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentInspectData = null;
     let isInspectEditMode = false;
+    let inspectSelection = 0;
+    const editableRegisterFields = new Set([
+        'reg_type', 'address', 'data_type', 'name', 'tag', 'factor', 'offset', 'unit', 'action',
+    ]);
 
     function closeInspectModal() {
+        inspectSelection += 1;
         if (inspectModal) inspectModal.classList.add('hidden');
         currentInspectData = null;
         isInspectEditMode = false;
@@ -2161,32 +2175,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (inspectSaveBtn) {
         inspectSaveBtn.addEventListener('click', async () => {
             if (!currentInspectData) return;
-            if (isInspectEditMode) {
-                const trs = inspectTableBody ? inspectTableBody.querySelectorAll('tr[data-idx]') : [];
-                const updatedRegs = [];
-                trs.forEach((tr, idx) => {
-                    const getVal = (name) => {
-                        const input = tr.querySelector(`input[name="${name}"]`);
-                        return input ? input.value.trim() : '';
-                    };
-                    updatedRegs.push({
-                        index: idx + 1,
-                        reg_type: getVal('reg_type') || '3',
-                        address: getVal('address') || '0',
-                        data_type: getVal('data_type') || 'U16',
-                        operation: '',
-                        name: getVal('name') || `Reg_${idx + 1}`,
-                        tag: getVal('tag') || '',
-                        factor: getVal('factor') || '1.000000',
-                        offset: getVal('offset') || '0.000000',
-                        unit: getVal('unit') || '',
-                        action: getVal('action') || '4'
-                    });
-                });
-                if (updatedRegs.length > 0) {
-                    currentInspectData.registers = updatedRegs;
-                }
-            }
+            const selection = inspectSelection;
 
             inspectSaveBtn.disabled = true;
             inspectSaveBtn.textContent = 'Re-validating...';
@@ -2208,6 +2197,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
                 if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
                 const data = await res.json();
+                if (selection !== inspectSelection) return;
 
                 currentInspectData.csv_content = data.csv_content;
                 currentInspectData.register_count = data.register_count;
@@ -2232,10 +2222,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 showToast(data.is_valid ? 'Definition successfully re-validated!' : 'Validation failed', data.is_valid ? 'success' : 'error');
             } catch (err) {
-                showToast(`Re-validation error: ${err.message}`, 'error');
+                if (selection === inspectSelection) {
+                    showToast(`Re-validation error: ${err.message}`, 'error');
+                }
             } finally {
-                inspectSaveBtn.disabled = false;
-                inspectSaveBtn.textContent = '💾 Save & Re-validate';
+                if (selection === inspectSelection) {
+                    inspectSaveBtn.disabled = false;
+                    inspectSaveBtn.textContent = '💾 Save & Re-validate';
+                }
             }
         });
     }
@@ -2259,7 +2253,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 tr.innerHTML = `
                     <td style="color: var(--text-secondary); font-size: 0.75rem;">${i + 1}</td>
                     <td><input type="text" name="reg_type" class="cell-input" value="${escapeHtml(reg.reg_type || '3')}" style="width: 38px;"></td>
-                    <td><input type="text" name="address" class="cell-input" value="${escapeHtml(reg.address || '')}" style="width: 70px;"></td>
+                    <td><input type="text" name="address" class="cell-input" value="${escapeHtml(reg.address ?? '')}" style="width: 70px;"></td>
                     <td><input type="text" name="data_type" class="cell-input" value="${escapeHtml(reg.data_type || 'U16')}" style="width: 65px;"></td>
                     <td><input type="text" name="name" class="cell-input" value="${escapeHtml(reg.name || '')}"></td>
                     <td><input type="text" name="tag" class="cell-input" value="${escapeHtml(reg.tag || '')}"></td>
@@ -2269,6 +2263,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     <td><input type="text" name="action" class="cell-input" value="${escapeHtml(reg.action || '4')}" style="width: 38px;"></td>
                     <td><button type="button" class="btn-text del-row-btn" style="color: #ef4444; font-size: 1rem;">&times;</button></td>
                 `;
+                tr.addEventListener('input', ({ target }) => {
+                    if (editableRegisterFields.has(target.name)) {
+                        reg[target.name] = target.value.trim();
+                    }
+                });
                 const delBtn = tr.querySelector('.del-row-btn');
                 if (delBtn) {
                     delBtn.addEventListener('click', () => {
@@ -2287,7 +2286,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 tr.innerHTML = `
                     <td style="color: var(--text-secondary); font-size: 0.75rem;">${i + 1}</td>
                     <td><code>${escapeHtml(reg.reg_type || '3')}</code></td>
-                    <td><strong>${escapeHtml(reg.address || '')}</strong></td>
+                    <td><strong>${escapeHtml(reg.address ?? '')}</strong></td>
                     <td><span class="badge" style="background: rgba(255,255,255,0.06); font-size: 0.75rem;">${escapeHtml(reg.data_type || '')}</span></td>
                     <td>${escapeHtml(reg.name || '')}</td>
                     <td>${tagBadge}</td>
@@ -2307,32 +2306,37 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    async function openInspectModal(filename) {
+    async function openInspectModal(filename, source, relativePath) {
         if (!inspectModal) return;
+        const selection = ++inspectSelection;
         inspectModal.classList.remove('hidden');
         if (inspectModalFilename) inspectModalFilename.textContent = filename;
         if (inspectModalMeta) inspectModalMeta.textContent = 'Loading definition metadata...';
         if (inspectTableBody) inspectTableBody.innerHTML = '<tr><td colspan="11" style="text-align: center; color: var(--text-secondary);">Loading registers...</td></tr>';
         if (inspectDownloadLink) {
-            inspectDownloadLink.href = `/api/library/${encodeURIComponent(filename)}`;
+            inspectDownloadLink.href = libraryFileUrl(filename, source, relativePath);
             inspectDownloadLink.setAttribute('download', filename);
         }
         if (inspectAlertBox) inspectAlertBox.classList.add('hidden');
         if (inspectFilterInput) inspectFilterInput.value = '';
+        if (inspectSaveBtn) {
+            inspectSaveBtn.disabled = false;
+            inspectSaveBtn.textContent = '💾 Save & Re-validate';
+        }
 
         currentInspectData = null;
         isInspectEditMode = false;
         updateInspectEditModeUI();
 
         try {
-            const res = await fetch(`/api/library/${encodeURIComponent(filename)}/inspect`);
+            const res = await fetch(libraryFileUrl(filename, source, relativePath, true));
             if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
             const data = await res.json();
+            if (selection !== inspectSelection) return;
             currentInspectData = data;
 
             if (inspectModalMeta) {
-                metaText = `${data.manufacturer} • ${data.model} • ${data.category} • ${data.size_kb} KB`;
-                inspectModalMeta.textContent = metaText;
+                inspectModalMeta.textContent = `${data.manufacturer} • ${data.model} • ${data.category} • ${data.size_kb} KB`;
             }
             if (inspectCountBadge) {
                 inspectCountBadge.textContent = `${data.register_count} registers`;
@@ -2344,7 +2348,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             renderInspectRows(data.registers);
         } catch (err) {
-            if (inspectTableBody) {
+            if (selection === inspectSelection && inspectTableBody) {
                 inspectTableBody.innerHTML = `<tr><td colspan="11" style="text-align: center; color: #ef4444;">Failed to load definition: ${escapeHtml(err.message)}</td></tr>`;
             }
         }
@@ -2373,7 +2377,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const btn = e.target.closest('.inspect-lib-btn');
             if (btn) {
                 const fname = btn.getAttribute('data-file');
-                if (fname) openInspectModal(fname);
+                if (fname) openInspectModal(fname, btn.getAttribute('data-source'), btn.getAttribute('data-relative-path'));
             }
         });
     }

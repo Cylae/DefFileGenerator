@@ -30,7 +30,7 @@ class EvidenceReporter:
         total_regs = len(model.registers)
 
         md_lines = [
-            "# AUTONOMOUS MODBUS DISCOVERY & CERTIFICATION EVIDENCE REPORT",
+            "# Modbus discovery evidence report",
             f"**Generation Timestamp (UTC)**: `{timestamp_utc}`  ",
             f"**Equipment Identity**: `{model.manufacturer}` - `{model.model}`  ",
             f"**Target Protocol**: `{model.transport.value}`  ",
@@ -87,7 +87,7 @@ class EvidenceReporter:
             [
                 "",
                 "---",
-                "*Report certified by Webdyn Autonomous Modbus Discovery Pipeline v1.0.0 Apollo Edition.*",
+                "*Checks recorded here were performed offline on the extracted data.*",
             ]
         )
 

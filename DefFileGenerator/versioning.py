@@ -15,7 +15,7 @@ import hashlib
 import json
 import os
 import tempfile
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -32,7 +32,11 @@ def _sha256_file(path: Path) -> str:
 
 def _count_csv_registers(csv_path: Path) -> int:
     try:
-        lines = [ln for ln in csv_path.read_text(encoding="utf-8-sig", errors="replace").splitlines() if ln.strip()]
+        lines = [
+            ln
+            for ln in csv_path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+            if ln.strip()
+        ]
         return max(0, len(lines) - 1)
     except OSError:
         return 0
@@ -96,7 +100,7 @@ def update_range_versions(range_dir: Path) -> dict[str, Any]:
             "schema_version": "1.0",
             "manufacturer": mfg,
             "range": rng,
-            "updated_at": datetime.now(UTC).replace(microsecond=0).isoformat(),
+            "updated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
             "sources": [],
             "files": {},
         }
@@ -128,7 +132,7 @@ def update_range_versions(range_dir: Path) -> dict[str, Any]:
                 )
     source_names = [s["filename"] for s in source_entries]
 
-    now_iso = datetime.now(UTC).replace(microsecond=0).isoformat()
+    now_iso = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     new_files: dict[str, dict[str, Any]] = {}
     changed = False
 
@@ -384,10 +388,14 @@ def generate_catalog_readme(
     )
 
     csv_files = sorted(
-        p for p in root_dir.rglob("*.csv") if "sources" not in p.parts and p.parent.name == "WebdynSunPM"
+        p
+        for p in root_dir.rglob("*.csv")
+        if "sources" not in p.parts and p.parent.name == "WebdynSunPM"
     )
     ini_files = sorted(
-        p for p in root_dir.rglob("*.ini") if "sources" not in p.parts and p.parent.name == "WebdynSun"
+        p
+        for p in root_dir.rglob("*.ini")
+        if "sources" not in p.parts and p.parent.name == "WebdynSun"
     )
 
     prefix_stats: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])  # files, regs, tags
@@ -471,6 +479,9 @@ def generate_catalog_readme(
 
     readme_path = root_dir / "README.md"
     content = "\n".join(lines) + "\n"
-    if not readme_path.is_file() or readme_path.read_text(encoding="utf-8", errors="replace") != content:
+    if (
+        not readme_path.is_file()
+        or readme_path.read_text(encoding="utf-8", errors="replace") != content
+    ):
         readme_path.write_text(content, encoding="utf-8", newline="\n")
     return readme_path

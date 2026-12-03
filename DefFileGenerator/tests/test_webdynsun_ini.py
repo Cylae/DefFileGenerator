@@ -83,6 +83,71 @@ class TestWebdynSunIni(unittest.TestCase):
         self.assertIn(";3;0;30000;16;1;2;;", ini_text)
         self.assertIn(";Serial Number;9;2;1;;;1;0;;4", ini_text)
 
+    def test_contiguous_coils_and_discrete_inputs_use_packet_positions(self) -> None:
+        rows = [
+            ["1", "1", "10_0_1", "BITS", "", "Coil A", "", "1", "0", "", "4"],
+            ["2", "1", "11_0_1", "BITS", "", "Coil B", "", "1", "0", "", "4"],
+            ["3", "2", "50_0_1", "BITS", "", "Input A", "", "1", "0", "", "8"],
+            ["4", "2", "51_0_1", "BITS", "", "Input B", "", "1", "0", "", "8"],
+        ]
+
+        ini_text, skipped = render_webdynsun_ini_from_rows(rows)
+
+        self.assertEqual(skipped, [])
+        self.assertIn("1;Req1;1;0;10;2;1;2;;", ini_text)
+        self.assertIn("2;Req2;2;0;50;2;1;2;;", ini_text)
+        self.assertIn("1;1;Coil A;1;2;1;;;1;0;;4", ini_text)
+        self.assertIn("2;1;Coil B;1;2;2;;;1;0;;4", ini_text)
+        self.assertIn("3;2;Input A;1;2;1;;;1;0;;8", ini_text)
+        self.assertIn("4;2;Input B;1;2;2;;;1;0;;8", ini_text)
+
+    def test_descending_requests_do_not_read_undocumented_gaps(self) -> None:
+        rows = [
+            ["1", "3", "104", "U16", "", "Voltage", "", "1", "0", "V", "4"],
+            ["2", "3", "102", "U16", "", "Current", "", "1", "0", "A", "4"],
+            ["3", "3", "100", "U32", "", "Energy", "", "1", "0", "Wh", "4"],
+        ]
+
+        ini_text, skipped = render_webdynsun_ini_from_rows(rows)
+
+        self.assertEqual(skipped, [])
+        self.assertIn("1;Req1;3;0;104;1;1;2;;", ini_text)
+        self.assertIn("2;Req2;3;0;100;3;1;2;;", ini_text)
+        self.assertIn("2;2;Current;3;2;3;;;1;0;A;4", ini_text)
+        self.assertIn("3;2;Energy;5;2;1;;;1;0;Wh;4", ini_text)
+
+    def test_export_rejects_spans_outside_the_target_request_bounds(self) -> None:
+        rows = [
+            ["1", "3", "65535", "U32", "", "Overrun", "", "1", "0", "", "4"],
+            ["2", "3", "200_251", "STRING", "", "Too long", "", "1", "0", "", "4"],
+            ["3", "3", "65534", "U32", "", "Last pair", "", "1", "0", "", "4"],
+            ["4", "3", "300_250", "STRING", "", "Longest", "", "1", "0", "", "4"],
+            ["5", "3", "500_128", "STRING", "", "Legacy width", "", "1", "0", "", "4"],
+        ]
+
+        ini_text, skipped = render_webdynsun_ini_from_rows(rows)
+
+        self.assertEqual(len(skipped), 2)
+        self.assertIn("Overrun", skipped[0])
+        self.assertIn("Too long", skipped[1])
+        self.assertIn("1;Req1;3;0;65534;2;1;2;;", ini_text)
+        self.assertIn("2;Req2;3;0;300;125;1;2;;", ini_text)
+        self.assertIn("3;Req3;3;0;500;64;1;2;;", ini_text)
+
+    def test_verify_rejects_request_spanning_past_end_of_address_space(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            ini_path = Path(tmp) / "overrun.ini"
+            ini_path.write_text(
+                "Modbus_RequestsTables={\n1;Req1;3;0;65535;2;1;2;;\n}\n"
+                "Modbus_VariablesTables={\n1;1;Var;5;2;1;;;1;0;;4\n}\n",
+                encoding="utf-8",
+            )
+
+            ok, issues = verify_webdynsun_ini(ini_path)
+
+        self.assertFalse(ok)
+        self.assertTrue(any("address space" in issue for issue in issues))
+
     def test_64bit_not_silently_truncated(self) -> None:
         """Verify U64/I64/F64 are explicitly documented as skipped rather than truncated."""
         rows = [
@@ -162,14 +227,20 @@ class TestWebdynSunIni(unittest.TestCase):
             src_dir = rng_dir / "sources"
             self.assertTrue(wpm_dir.is_dir(), f"Missing WebdynSunPM/ in FoxESS/{rng}")
             self.assertTrue(wsun_dir.is_dir(), f"Missing WebdynSun/ in FoxESS/{rng}")
-            self.assertTrue((src_dir / "README.md").is_file(), f"Missing sources/README.md in {rng}")
+            self.assertTrue(
+                (src_dir / "README.md").is_file(), f"Missing sources/README.md in {rng}"
+            )
             # Zero loose CSV/INI directly in range root
             self.assertEqual(list(rng_dir.glob("*.csv")), [], f"Loose CSV at FoxESS/{rng} root")
             self.assertEqual(list(rng_dir.glob("*.ini")), [], f"Loose INI at FoxESS/{rng} root")
             csvs = list(wpm_dir.glob("*.csv"))
             inis = list(wsun_dir.glob("*.ini"))
-            self.assertEqual(len(csvs), 1, f"Expected single deduplicated CSV in FoxESS/{rng}/WebdynSunPM")
-            self.assertEqual(len(inis), 1, f"Expected single deduplicated INI in FoxESS/{rng}/WebdynSun")
+            self.assertEqual(
+                len(csvs), 1, f"Expected single deduplicated CSV in FoxESS/{rng}/WebdynSunPM"
+            )
+            self.assertEqual(
+                len(inis), 1, f"Expected single deduplicated INI in FoxESS/{rng}/WebdynSun"
+            )
             self.assertGreater(len(csvs), 0, f"No CSVs in FoxESS/{rng}/WebdynSunPM")
             for c in csvs:
                 ini = wsun_dir / c.with_suffix(".ini").name
@@ -213,9 +284,7 @@ class TestWebdynSunIni(unittest.TestCase):
                 ]
             self.assertGreater(len(csvs), 0, f"No CSVs found in {root_name}")
             for c in csvs:
-                self.assertEqual(
-                    c.parent.name, "WebdynSunPM", f"{c} is not inside WebdynSunPM/"
-                )
+                self.assertEqual(c.parent.name, "WebdynSunPM", f"{c} is not inside WebdynSunPM/")
                 rng_dir = c.parent.parent
                 self.assertTrue(
                     (rng_dir / "WebdynSun" / c.with_suffix(".ini").name).is_file(),

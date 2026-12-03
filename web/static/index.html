@@ -145,7 +145,7 @@
             <button class="nav-tab" id="tabBtnAudit" data-tab="tab-audit" role="tab" aria-selected="false"
                 aria-controls="tab-audit" tabindex="-1">🛡️ 5 Pillars & Auditor</button>
             <button class="nav-tab" id="tabBtnLibrary" data-tab="tab-library" role="tab" aria-selected="false"
-                aria-controls="tab-library" tabindex="-1">📚 Production Library <span id="navLibraryCountBadge">(1,194)</span></button>
+                aria-controls="tab-library" tabindex="-1">📚 Production Library <span id="navLibraryCountBadge"></span></button>
             <button class="nav-tab" id="tabBtnVersions" data-tab="tab-versions" role="tab" aria-selected="false"
                 aria-controls="tab-versions" tabindex="-1">🕒 Versions & Commits</button>
             <button class="nav-tab" id="tabBtnDuplicates" data-tab="tab-duplicates" role="tab" aria-selected="false"
@@ -318,7 +318,7 @@
         <div id="tab-discovery" class="tab-pane hidden" role="tabpanel" aria-labelledby="tabBtnDiscovery">
             <section class="card">
                 <h2>🌐 Autonomous Modbus Definition Discovery</h2>
-                <p class="subtitle">Enter an industrial equipment reference (e.g., <code>Huawei SUN2000-100KTL</code>, <code>Sungrow SG110CX</code>, <code>Solplanet Ai-Logger</code>). The autonomous pipeline searches official vendor documentation, extracts register tables, normalizes semantics, and certifies the definition file.</p>
+                <p class="subtitle">Enter an equipment reference to check the built-in catalog, or upload a register map. Export requires offline checks to pass.</p>
 
                 <div class="config-grid" style="grid-template-columns: 2fr 1fr 1fr; margin-bottom: 16px;">
                     <div class="form-group">
@@ -329,7 +329,7 @@
                         <label for="discoveryTargetSelect"><strong>Export Target:</strong></label>
                         <select id="discoveryTargetSelect">
                             <option value="webdyn_sunpm">WebdynSunPM (Standard)</option>
-                            <option value="webdyn_classic">WebdynSun Classic</option>
+                            <option value="webdyn_classic">WebdynSun Classic (unavailable in discovery)</option>
                         </select>
                     </div>
                     <div class="form-group" style="display: flex; align-items: flex-end;">
@@ -356,10 +356,10 @@
                     <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px;">
                         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                             <input type="checkbox" id="discoveryEnableOcr" checked>
-                            <span>Enable bounded OCR disambiguation for scanned PDFs</span>
+                            <span>Request OCR (currently unavailable)</span>
                         </label>
                         <div style="border-top: 1px dashed var(--border-color); padding-top: 10px;">
-                            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 6px;">If documentation is unavailable online, upload a local document fallback:</p>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 6px;">Upload a local PDF with selectable text, Excel workbook, or CSV register map.</p>
                             <input type="file" id="discoveryManualFileInput" accept=".pdf,.xlsx,.csv">
                         </div>
                     </div>
@@ -377,7 +377,7 @@
             <section class="card results-card hidden" id="discoveryResultsSection">
                 <div class="results-header">
                     <div>
-                        <h2>Discovery & Certification Results</h2>
+                        <h2>Discovery Validation Results</h2>
                         <span id="discoveryRegistersBadge" class="badge badge-success">0 registers</span>
                         <span id="discoveryPillarsBadge" class="badge badge-success">5 Pillars Compliant</span>
                     </div>

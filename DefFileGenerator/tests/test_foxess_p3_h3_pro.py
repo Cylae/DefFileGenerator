@@ -62,13 +62,20 @@ class TestFoxESSP3H3Pro(unittest.TestCase):
             actual = {d.name for d in root_fox.iterdir() if d.is_dir()}
             self.assertEqual(actual, EXPECTED_CONSOLIDATED_RANGES, f"Mismatch in {root_fox}")
             for deprecated in DEPRECATED_DUPLICATE_RANGES:
-                self.assertFalse((root_fox / deprecated).exists(), f"Deprecated duplicate remains: {root_fox / deprecated}")
+                self.assertFalse(
+                    (root_fox / deprecated).exists(),
+                    f"Deprecated duplicate remains: {root_fox / deprecated}",
+                )
 
             for rng in EXPECTED_CONSOLIDATED_RANGES:
                 csvs = list((root_fox / rng / "WebdynSunPM").glob("*.csv"))
                 inis = list((root_fox / rng / "WebdynSun").glob("*.ini"))
-                self.assertEqual(len(csvs), 1, f"{root_fox / rng}: expected 1 CSV, found {len(csvs)}")
-                self.assertEqual(len(inis), 1, f"{root_fox / rng}: expected 1 INI, found {len(inis)}")
+                self.assertEqual(
+                    len(csvs), 1, f"{root_fox / rng}: expected 1 CSV, found {len(csvs)}"
+                )
+                self.assertEqual(
+                    len(inis), 1, f"{root_fox / rng}: expected 1 INI, found {len(inis)}"
+                )
 
         # No stale Fox/ alias directory
         self.assertFalse((REPO_ROOT / "generated_definitions" / "Fox").exists())
@@ -80,7 +87,9 @@ class TestFoxESSP3H3Pro(unittest.TestCase):
         with open(h1_csv, encoding="utf-8-sig") as fp:
             h1_rows = list(csv.reader(fp, delimiter=";"))[1:]
         h1_keys = {(r[1], r[2].split("_")[0]) for r in h1_rows}
-        self.assertIn(("4", "5213"), h1_keys, "H1_G1_AC1 must include H1-US split-phase FC4 registers")
+        self.assertIn(
+            ("4", "5213"), h1_keys, "H1_G1_AC1 must include H1-US split-phase FC4 registers"
+        )
         self.assertIn(("4", "11024"), h1_keys, "H1_G1_AC1 must include H1_G1/AC1 FC4 registers")
         self.assertIn(("3", "31006"), h1_keys, "H1_G1_AC1 must include H1_G1/AC1 FC3 registers")
 
@@ -97,7 +106,9 @@ class TestFoxESSP3H3Pro(unittest.TestCase):
         self.assertIn(("3", "31015"), smart_keys, "Must include KH_Series CT2 register")
         self.assertIn(("3", "49203"), smart_keys, "Must include EVO extension registers")
         self.assertIn(("3", "45003"), smart_keys, "Must include H3 Smart V1.05.05.00 registers")
-        self.assertIn(("3", "46619"), smart_keys, "Must include KH V1.05.05.00 export current limit register")
+        self.assertIn(
+            ("3", "46619"), smart_keys, "Must include KH V1.05.05.00 export current limit register"
+        )
 
     def test_root_readmes_and_reports(self) -> None:
         """Verify root README.txt, README.md, and technical reports exist and are consistent."""
@@ -251,7 +262,11 @@ class TestFoxESSP3H3Pro(unittest.TestCase):
             rep.is_valid,
             f"All-In-One validation failed: {[i.message for i in rep.issues if i.severity == 'ERROR']}",
         )
-        self.assertEqual(rep.register_count, 1280, "All-In-One must have exactly 1,280 registers (1,233 + 47 V1.05.05.00)")
+        self.assertEqual(
+            rep.register_count,
+            1280,
+            "All-In-One must have exactly 1,280 registers (1,233 + 47 V1.05.05.00)",
+        )
 
         with open(aio_file, encoding="utf-8-sig") as f:
             reader = csv.reader(f, delimiter=";")
@@ -282,22 +297,32 @@ class TestFoxESSP3H3Pro(unittest.TestCase):
         for rng_d in (gmax_dir, r_dir, rv_dir, bat_hv_dir):
             self.assertTrue((rng_d / "WebdynSunPM").is_dir(), f"Missing {rng_d}/WebdynSunPM")
             self.assertTrue((rng_d / "WebdynSun").is_dir(), f"Missing {rng_d}/WebdynSun")
-            self.assertTrue((rng_d / "sources" / "README.md").is_file(), f"Missing sources README in {rng_d}")
-            self.assertTrue((rng_d / "VERSIONS.json").is_file(), f"Missing VERSIONS.json in {rng_d}")
+            self.assertTrue(
+                (rng_d / "sources" / "README.md").is_file(), f"Missing sources README in {rng_d}"
+            )
+            self.assertTrue(
+                (rng_d / "VERSIONS.json").is_file(), f"Missing VERSIONS.json in {rng_d}"
+            )
 
         gmax_file = gmax_dir / "WebdynSunPM" / "BAT_FoxESS_G_MAX_Generic.csv"
-        rep_gmax = self.generator.validate_csv_detailed(str(gmax_file), strict=False, strict_overlap=False)
+        rep_gmax = self.generator.validate_csv_detailed(
+            str(gmax_file), strict=False, strict_overlap=False
+        )
         self.assertTrue(rep_gmax.is_valid, "GMAX validation failed")
         self.assertGreater(rep_gmax.register_count, 800)
 
         r_inv = r_dir / "WebdynSunPM" / "INV_FoxESS_R_Series_Generic.csv"
-        rep_rinv = self.generator.validate_csv_detailed(str(r_inv), strict=False, strict_overlap=False)
+        rep_rinv = self.generator.validate_csv_detailed(
+            str(r_inv), strict=False, strict_overlap=False
+        )
         self.assertTrue(rep_rinv.is_valid, "R-Series validation failed")
         r_txt = r_inv.read_text(encoding="utf-8")
         self.assertNotIn(";reserve;", r_txt, "Empty 'reserve' rows must be stripped from R_Series")
 
         sun_file = rv_dir / "WebdynSunPM" / "INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv"
-        rep_sun = self.generator.validate_csv_detailed(str(sun_file), strict=False, strict_overlap=False)
+        rep_sun = self.generator.validate_csv_detailed(
+            str(sun_file), strict=False, strict_overlap=False
+        )
         self.assertTrue(rep_sun.is_valid, "SunSpec validation failed")
 
 

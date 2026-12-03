@@ -12,10 +12,12 @@ from __future__ import annotations
 
 import io
 import os
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
+import web.app as web_app
 from web.app import app
 
 
@@ -61,6 +63,49 @@ class TestWebExtendedEndpoints:
     def test_download_library_file_invalid_extension(self, client: TestClient) -> None:
         response = client.get("/api/library/malicious.exe")
         assert response.status_code == 400
+
+    def test_library_selection_resolves_exact_catalog_item(
+        self, client: TestClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.setattr(web_app, "__file__", str(tmp_path / "web" / "app.py"))
+        filename = "MET_ABB_Meter_Generic.csv"
+        files = {
+            "production/ABB/Meter/WebdynSunPM": "Production",
+            "Definitions/ABB/Meter_A/WebdynSunPM": "Definition A",
+            "Definitions/ABB/Meter_B/WebdynSunPM": "Definition B",
+        }
+        for folder, name in files.items():
+            definition = tmp_path / folder / filename
+            definition.parent.mkdir(parents=True)
+            definition.write_bytes(
+                (
+                    "Modbus;Meter;ABB;Meter;;;;;;;\r\n"
+                    f"1;3;10;U16;;{name};;1.000000;0.000000;A;4\r\n"
+                ).encode()
+            )
+
+        listing = client.get("/api/library", params={"source": "definitions"}).json()
+        assert len(listing) == 2
+        for item, name in zip(listing, ("Definition A", "Definition B"), strict=True):
+            assert item["filename"] == filename
+            params = {"source": item["source"], "relative_path": item["relative_path"]}
+            download = client.get(f"/api/library/{filename}", params=params)
+            inspect = client.get(f"/api/library/{filename}/inspect", params=params)
+            assert download.status_code == inspect.status_code == 200
+            assert f";{name};" in download.text
+            assert inspect.json()["registers"][0]["name"] == name
+
+        assert ";Production;" in client.get(f"/api/library/{filename}").text
+        assert (
+            client.get(f"/api/library/{filename}", params={"source": "definitions"}).status_code
+            == 409
+        )
+        (tmp_path / "Definitions" / listing[0]["relative_path"]).unlink()
+        stale = client.get(
+            f"/api/library/{filename}",
+            params={"source": "definitions", "relative_path": listing[0]["relative_path"]},
+        )
+        assert stale.status_code == 404
 
     def test_tag_file_endpoint_success(self, client: TestClient) -> None:
         csv_data = (

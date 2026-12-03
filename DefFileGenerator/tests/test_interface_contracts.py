@@ -20,6 +20,7 @@ from fastapi.testclient import TestClient
 import DefFileGenerator.gui as gui_module
 import web.app as web_app
 from DefFileGenerator.def_gen import ValidationReport
+from DefFileGenerator.sunspec import SunSpecRelevanceEvaluator
 
 
 def test_upload_content_length_rejected_before_parsing():
@@ -167,13 +168,19 @@ def test_web_register_limit_stops_consuming_at_first_excess_row():
     assert consumed == [0, 1, 2]
 
 
-@pytest.mark.parametrize("endpoint", ["convert", "validate"])
+@pytest.mark.parametrize(
+    "endpoint", ["convert", "validate", "definition/revalidate", "sunspec/evaluate"]
+)
 def test_health_request_can_run_while_document_worker_is_busy(endpoint):
     started = threading.Event()
     release = threading.Event()
     finished = threading.Event()
-    owner = web_app if endpoint == "convert" else web_app.Generator
-    method = "run_generator" if endpoint == "convert" else "validate_csv_detailed"
+    owner, method = {
+        "convert": (web_app, "run_generator"),
+        "validate": (web_app.Generator, "validate_csv_detailed"),
+        "definition/revalidate": (web_app.Generator, "validate_csv_detailed"),
+        "sunspec/evaluate": (SunSpecRelevanceEvaluator, "evaluate"),
+    }[endpoint]
     original = getattr(owner, method)
 
     def blocked_worker(*args, **kwargs):
@@ -192,9 +199,17 @@ def test_health_request_can_run_while_document_worker_is_busy(endpoint):
                 if endpoint == "convert"
                 else b"modbusRTU;Inverter;M;X;;;;;;;\n1;3;100;U16;;N;n;1;0;;4\n"
             )
-            request = asyncio.create_task(
-                client.post(f"/api/{endpoint}", files={"file": ("input.csv", source)})
-            )
+            if endpoint == "definition/revalidate":
+                payload = {
+                    "filename": "INV_M_X.csv",
+                    "registers": [{"name": "Voltage", "address": 10}],
+                    "auto_tag": False,
+                }
+                request = asyncio.create_task(client.post(f"/api/{endpoint}", json=payload))
+            else:
+                request = asyncio.create_task(
+                    client.post(f"/api/{endpoint}", files={"file": ("input.csv", source)})
+                )
             try:
                 assert await asyncio.to_thread(started.wait, 3)
                 health = await asyncio.wait_for(client.get("/api/health"), timeout=1)

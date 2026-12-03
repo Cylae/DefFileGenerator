@@ -2,6 +2,9 @@
 ## System Architecture & Technical Specification (Phase B)
 
 **Document Version**: 1.1.0-PROPOSED  
+
+The [current implementation specification](audit/autonomous-modbus-discovery.md) supersedes this proposal for design and verification. The existing CLI and Web Studio support manual documents and lookups against a limited source catalog.
+
 **Status**: DESIGN-ONLY (Offline scaffold exists in `DefFileGenerator/discovery/`; live online discovery & OCR activation pending explicit user authorization)  
 **Target Systems**: WebdynSunPM (`.csv`), WebdynSun Classic (`.ini`)  
 **Core Language**: Python 3.10+ / FastAPI / Pydantic v2  

@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.10"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -645,12 +645,15 @@ name = "def-file-generator"
 version = "0.4.0"
 source = { editable = "." }
 dependencies = [
+    { name = "anyio" },
     { name = "customtkinter" },
     { name = "darkdetect" },
     { name = "defusedxml" },
+    { name = "httpx" },
     { name = "lxml" },
     { name = "openpyxl" },
     { name = "pdfplumber" },
+    { name = "pydantic" },
     { name = "xlrd" },
 ]
 
@@ -671,13 +674,13 @@ gui = [
 ]
 web = [
     { name = "fastapi" },
-    { name = "httpx" },
     { name = "python-multipart" },
     { name = "uvicorn" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "anyio", specifier = ">=4" },
     { name = "bandit", marker = "extra == 'dev'", specifier = ">=1.7" },
     { name = "customtkinter", specifier = ">=6.0" },
     { name = "customtkinter", marker = "extra == 'gui'", specifier = ">=6.0" },
@@ -685,11 +688,12 @@ requires-dist = [
     { name = "darkdetect", marker = "extra == 'gui'", specifier = ">=0.8" },
     { name = "defusedxml", specifier = ">=0.7" },
     { name = "fastapi", marker = "extra == 'web'", specifier = ">=0.110" },
-    { name = "httpx", marker = "extra == 'web'", specifier = ">=0.27" },
+    { name = "httpx", specifier = ">=0.27" },
     { name = "lxml", specifier = ">=4.9" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.10" },
     { name = "openpyxl", specifier = ">=3.1" },
     { name = "pdfplumber", specifier = ">=0.10" },
+    { name = "pydantic", specifier = ">=2" },
     { name = "pyinstaller", marker = "extra == 'build'", specifier = ">=6.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=5" },

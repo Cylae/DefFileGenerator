@@ -21,8 +21,10 @@ from typing import Any
 
 from DefFileGenerator.io_utils import staged_text_output
 
-# Maximum 16-bit registers per contiguous read request on WebdynSun
+# Coalescing limit for neighboring variables. Larger individual values may
+# use their own request within the 250-byte response limit.
 MAX_WEBDYNSUN_READ_REGS = 32
+MAX_WEBDYNSUN_REQUEST_REGS = 125
 
 # Official WebdynSun varType mapping from WebdynSunPM Info3 codes
 _SUNPM_TO_SUN_TYPE: dict[str, tuple[int, int, int]] = {
@@ -188,6 +190,13 @@ def render_webdynsun_ini_from_rows(rows: list[list[str]]) -> tuple[str, list[str
             continue
 
         start_addr, reg_count, var_type, var_signed, bit_offset, is_string = meta
+        if start_addr + reg_count > 65536 or reg_count > MAX_WEBDYNSUN_REQUEST_REGS:
+            skipped.append(
+                f"Skipped WebdynSun request outside address or size bounds: "
+                f"{name} | addr={raw_addr} | register count={reg_count}"
+            )
+            continue
+
         action = _map_action_to_webdynsun(cols[10])
         is_writable = action == "1" and fc in {1, 3}
         parsed_vars.append(
@@ -226,10 +235,9 @@ def render_webdynsun_ini_from_rows(rows: list[list[str]]) -> tuple[str, list[str
             f"{r_idx};Req{r_idx};{r_fc};{r_write_fc};{r_start};{r_count};1;{en_write};;"
         )
         for v_idx, v in req["vars"]:
-            if v.fc in {1, 2} and v.var_type == 1:
-                pos = (v.bit_offset if v.bit_offset is not None else 0) + 1
-            else:
-                pos = (v.start_addr - r_start) + 1
+            pos = (v.start_addr - r_start) + 1
+            if v.fc in {1, 2} and v.var_type == 1 and v.bit_offset is not None:
+                pos += v.bit_offset
             variables_lines.append(
                 f"{v_idx};{r_idx};{v.name};{v.var_type};{v.var_signed};{pos};;;"
                 f"{v.coeff_a};{v.coeff_b};{v.unit};{v.action}"
@@ -261,8 +269,10 @@ def render_webdynsun_ini_from_rows(rows: list[list[str]]) -> tuple[str, list[str
                 new_start = min(current_req["start"], item.start_addr)
                 new_end = max(current_req["end"], item_end)
                 # Pack contiguous or same-register slices (max MAX_WEBDYNSUN_READ_REGS)
-                gap_ok = item.start_addr <= current_req["end"]
-                if gap_ok and (new_end - new_start) <= MAX_WEBDYNSUN_READ_REGS:
+                contiguous = (
+                    item.start_addr <= current_req["end"] and current_req["start"] <= item_end
+                )
+                if contiguous and (new_end - new_start) <= MAX_WEBDYNSUN_READ_REGS:
                     can_append = True
                     current_req["start"] = new_start
                     current_req["end"] = new_end
@@ -374,8 +384,13 @@ def verify_webdynsun_ini(ini_path: Path) -> tuple[bool, list[str]]:
                 issues.append(f"{ini_path.name}:{line_no}: invalid read FC {r_fc}")
             if not (0 <= r_start <= 65535):
                 issues.append(f"{ini_path.name}:{line_no}: startRegister {r_start} out of bounds")
-            if not (1 <= r_nb <= 125):
-                issues.append(f"{ini_path.name}:{line_no}: reqNbRegisters {r_nb} out of 1..125")
+            if not (1 <= r_nb <= MAX_WEBDYNSUN_REQUEST_REGS):
+                issues.append(
+                    f"{ini_path.name}:{line_no}: reqNbRegisters {r_nb} "
+                    f"out of 1..{MAX_WEBDYNSUN_REQUEST_REGS}"
+                )
+            if r_start + r_nb > 65536:
+                issues.append(f"{ini_path.name}:{line_no}: request spans beyond the address space")
         elif in_var:
             if len(cols) < 12:
                 issues.append(f"{ini_path.name}:{line_no}: variable row < 12 fields")

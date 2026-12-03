@@ -1,46 +1,31 @@
-# Project Organization & Technical Architecture
+# Project Organization and Technical Architecture
 
-This document defines the canonical organization, file format specifications, generation workflows, and validation contracts for **DefFileGenerator**.
+DefFileGenerator maintains equipment definitions, source evidence and the tools used to generate and verify them. The system flow and repository roles are described in the architecture and taxonomy. [Architecture](ARCHITECTURE.md) · [Directory taxonomy](DIRECTORY_TAXONOMY.md)
 
----
+## 1. Canonical Manufacturer and Range Layout
 
-## 1. Canonical Per-Manufacturer, Per-Range & Dual-Target Layout
-
-Every definition catalog and staging repository follows a strict uniform hierarchy organized by **Manufacturer**, **Equipment Range (Series)**, and **Target Platform** (`WebdynSunPM/` vs. `WebdynSun/`), with co-located **`sources/`** inside each range and **one canonical `*_Generic` definition pair per range** (eliminating intra-range and cross-range duplicates):
+An equipment definition lives at `<root>/<Manufacturer>/<Range>/`. The primary catalog, compatibility library, staging catalogs and delivery bundles use the same structure.
 
 ```text
-<root>/                                  # production/, Definitions/, generated_definitions/, tagged_definitions/, *_Definitions/
-└── <Manufacturer>/                      # Canonical PascalCase manufacturer (e.g., FoxESS, Huawei, SMA, ABB, Chint)
-    └── <Range>/                         # Equipment family / series (e.g., P3_H3_Pro, DTSU666, SUN2000, Sunny_Tripower_X)
-        ├── WebdynSunPM/
-        │   └── <PREFIX>_<Manufacturer>_<Range>_Generic.csv   # WebdynSunPM definition file (.csv)
-        ├── WebdynSun/
-        │   └── <PREFIX>_<Manufacturer>_<Range>_Generic.ini   # WebdynSun Classic definition file (.ini)
-        ├── VERSIONS.json                                     # SemVer + SHA-256 tracking per generated file
-        └── sources/                                          # Manufacturer source documentation & traceability
-            ├── <manual>.pdf / <regmap>.xlsx / <spec>.xml
-            ├── NOTES.md                                      # Optional technical/wiring notes injected into README.md
-            └── README.md                                     # Range provenance, file index, versions & SHA-256 digests
+<root>/<Manufacturer>/<Range>/
+├── WebdynSunPM/
+│   └── <PREFIX>_<Manufacturer>_<Range>_Generic.csv
+├── WebdynSun/
+│   └── <PREFIX>_<Manufacturer>_<Range>_Generic.ini
+├── VERSIONS.json
+└── sources/
+    ├── README.md
+    ├── NOTES.md                       # When available
+    └── <manual, workbook or protocol reference>
 ```
 
-### Key Architectural Rules
+The consolidated layout uses a canonical pair per range. Keep device facets or versions distinct when they require different register spaces, access, scaling or applicability. Resolve conflicts using the documented range and hardware identity before merging or replacing a definition. The consolidation command can combine rows, rename files and remove legacy outputs. [Range consolidator](../DefFileGenerator/range_consolidator.py)
 
-1. **Universal Generic Consolidation (`deffilegen consolidate`)**:
-   - Implemented in [`DefFileGenerator/range_consolidator.py`](../DefFileGenerator/range_consolidator.py) and available universally via `deffilegen consolidate <dir>`, `deffilegen batch --consolidate`, and `scripts/reorganize_repo.py`.
-   - Consolidates multi-version, clone, `INV_`/`OTH_`, and compatible sub-model files into **one canonical `<PREFIX>_<Manufacturer>_<Range>_Generic.{csv,ini}` pair per range** with strict non-overlapping register/address arbitration and unique SunPM telemetry tags.
-2. **Dual Target Folder Separation in Every Range**:
-   - **`WebdynSunPM/` (`.csv`)**: Semicolon-delimited 11-column CSV, pure UTF-8 without BOM, CRLF (`\r\n`) line endings, sequential 1-based row indices, normalized `Modbus;` protocol header, and 6-decimal numeric scaling coefficients (`CoefA`, `CoefB`).
-   - **`WebdynSun/` (`.ini`)**: Native WebdynSun Gateway v2.0 INI configuration containing `Modbus_RequestsTables={...}` (10 fields per request, contiguous reads bounded to `<= 32` registers, writable parameters mapped with FC 5/6/16) and `Modbus_VariablesTables={...}` (12 fields per variable, exact `varType` numeric codes `1..9`, explicit signedness `1=signed` / `2=unsigned`, 1-based `varPosition` within the Modbus response packet, and mapped `varAction`).
-3. **Co-located `sources/` Subdirectory & `VERSIONS.json` Manifest**:
-   - Every `<Range>/` directory contains a `sources/` subdirectory holding the exact manufacturer manuals, register workbooks (PDF, XLSX, XML, JSON, HTML, CSV), an optional curated `NOTES.md` (technical parameters, serial framing, pinout/wiring), and an auto-synced `README.md` with source-to-definition mapping, SemVer version table, and SHA-256 checksums.
-   - `VERSIONS.json` in each `<Range>/` tracks monotonic SemVer (`v1.0.0`, bumped dynamically when `.csv`/`.ini` SHA-256 changes) via [`DefFileGenerator/versioning.py`](../DefFileGenerator/versioning.py).
-   - Any recursive scanner (`iter_definition_csvs`, `find_definition_file`, `verify_file_pillars`, `DuplicateDetector`, `DefinitionVersionControl`, FastAPI Web Studio, and `validate_production.py`) explicitly excludes `sources/` paths when discovering Webdyn definition CSVs so raw manufacturer source CSVs are never misclassified as Webdyn gateway definitions.
+A range source README lists local source material, file associations and digests. It can document missing evidence. `VERSIONS.json` records per-output SHA-256 values and increments patch versions when the output bytes change. The top-level source archive and per-range evidence remain independently identifiable. [Range versioning](../DefFileGenerator/versioning.py) · [Source archive](../sources/README.md)
 
----
+## 2. FoxESS Ecosystem Layout
 
-## 2. FoxESS Ecosystem Layout (`production/FoxESS/` — 9 Deduplicated Multi-Range Definitions)
-
-Special care applies to the **FoxESS** catalog (see also [`FOXESS_RANGE_ARBITRATION.md`](FOXESS_RANGE_ARBITRATION.md)), which covers **25+ product models across 9 zero-duplicate range directories** (each directory holds **1 `.csv`** + **1 `.ini`**):
+The production FoxESS catalog groups equipment into nine ranges, with one CSV and one INI per range. [FoxESS range arbitration](FOXESS_RANGE_ARBITRATION.md)
 
 | Range Directory | Equipment Scope (Multi-Range) | `WebdynSunPM/` (`.csv`) | `WebdynSun/` (`.ini`) | Source Documents (`sources/`) |
 |---|---|---|---|---|
@@ -56,78 +41,57 @@ Special care applies to the **FoxESS** catalog (see also [`FOXESS_RANGE_ARBITRAT
 
 ---
 
-## 3. Repository Directories Overview
+## 3. Catalog and Compatibility Contracts
 
-```text
-DefFileGenerator/
-├── production/                   # Master validated library (<Manufacturer>/<Range>/{WebdynSunPM/, WebdynSun/, sources/})
-├── Definitions/                  # Legacy compatibility mirror (<Manufacturer>/<Range>/{WebdynSunPM/, WebdynSun/, sources/})
-├── generated_definitions/        # Parser staging output (<Manufacturer>/<Range>/{WebdynSunPM/, WebdynSun/, sources/})
-├── tagged_definitions/           # SunPM semantically enriched mirror (<Manufacturer>/<Range>/{WebdynSunPM/, WebdynSun/, sources/})
-├── FoxESS_P3_H3_Pro_Definitions/ # FoxESS delivery bundle (<Manufacturer>/<Range>/{WebdynSunPM/, WebdynSun/, sources/})
-├── Dyness_DH_Series_Definitions/ # Dyness delivery bundle (<Manufacturer>/<Range>/{WebdynSunPM/, WebdynSun/, sources/})
-├── MarsRenewable_Definitions/    # Mars Renewable bundle (<Manufacturer>/<Range>/{WebdynSunPM/, WebdynSun/, sources/})
-├── X7_Definitions/               # X7 BESS bundle (<Manufacturer>/<Range>/{WebdynSunPM/, WebdynSun/, sources/})
-├── sources/                      # Cryptographically sealed master manual archive (`MANIFEST.json`)
-├── DefFileGenerator/             # Core Python package
-│   ├── def_gen.py                # Core WebdynSunPM generator, type/address normalization, and validation
-│   ├── webdynsun_ini.py          # Official WebdynSun Classic (.ini) converter & structural validator
-│   ├── range_consolidator.py     # Universal per-range Generic deduplication & subfolder consolidator
-│   ├── versioning.py             # Dynamic SemVer VERSIONS.json, sources/README.md (+NOTES.md) & catalog READMEs
-│   ├── foxess_definitions_engine.py # Complete FoxESS inverter/battery/meter/sensor Generic generator
-│   ├── sma_definitions_engine.py # SMA Modbus / Sunny Tripower X HTML parameter parser & generator
-│   ├── extractor.py              # Multi-format PDF/XLSX/CSV/XML/JSON Modbus register extractor
-│   ├── production_governor.py    # 5-Pillar compliance validator (naming, UTF-8 no BOM, CRLF, FCs, tags)
-│   ├── io_utils.py               # Atomic staged writes, recursive find_definition_file() & iter_definition_csvs()
-│   ├── knowledge_miner.py        # Canonical WebdynSunPM semantic tag inference & auto-tagging
-│   ├── duplicate_detector.py     # SHA-256, structural, and alias duplicate analyzer
-│   ├── version_manager.py        # Content-addressable definition snapshot versioning
-│   ├── *_definitions_engine.py   # Manufacturer-specific generation engines
-│   ├── sunspec/                  # SunSpec PICS Excel parser and DER 700-series model generator
-│   ├── discovery/                # Autonomous Modbus discovery scaffold (Phase B specification target)
-│   └── tests/                    # Automated unit, contract, security, and production certification suites
-├── web/                          # FastAPI Web Studio (`web/app.py`, `web/static/`)
-├── scripts/                      # Maintenance, validation (`validate_production.py`), and reorganization CLIs
-└── docs/                         # Technical documentation (`PROJECT_ORGANIZATION.md`, `FOXESS_RANGE_ARBITRATION.md`, `audit/`)
-```
-
----
+- `production/` is the primary catalog. `Definitions/` supplies historical compatibility. `generated_definitions/` and `tagged_definitions/` are staging catalogs. The four named delivery bundles serve partner-specific needs. [Directory taxonomy](DIRECTORY_TAXONOMY.md)
+- These roots agree on the directory layout. Their coverage and content come from their own generation and qualification workflows. Check exact bytes when a synchronization contract requires identity.
+- Recursive CSV discovery excludes `sources/`. Exact filename helpers can find a legacy flat file or a nested file with the same name. The Web Studio also accepts the catalog source and relative path to identify a specific entry. Select the catalog and range explicitly for compatibility work involving renamed or retired files. [Catalog API](../web/app.py) · [Definition discovery helpers](../DefFileGenerator/io_utils.py)
+- Manufacturer-specific aliases and consolidated-source heuristics can help locate candidates. Inclusive range names can refer to several device variants. Verify the manufacturer, equipment facet and register map before retargeting a test or deployment. [Consolidated-source lookup](../DefFileGenerator/range_consolidator.py)
 
 ## 4. Target Format Specifications
 
-### 4.1 WebdynSunPM (`.csv`) — 5 Apollo Pillars
+### 4.1 WebdynSunPM CSV
 
-1. **Filename Convention**: `<PREFIX>_<Manufacturer>_<Model>.csv` where `<PREFIX>` is in `{INV, MET, SEN, BAT, COM, OTH}`.
-2. **Binary Hygiene**: Strict UTF-8 without BOM (`\xef\xbb\xbf` forbidden) and CRLF (`\r\n`) line terminators.
-3. **Header**: Line 1 has 11 semicolon-delimited columns starting with `Modbus;<Category>;<Manufacturer>;<Model>;;;;;;;`.
-4. **Row Invariants**: Sequential 1-based `Index` matching row order, Modbus read function codes `{1, 2, 3, 4}`, bounded decimal addresses `0..65535` (or `addr_byteLen` for `STRING`/`RAW`, `addr_bit_len` for `BITS`), 6-decimal `CoefA`/`CoefB`, valid Webdyn action codes `{0..12}`, and unique single-instance physical SunPM tags.
+The catalog convention uses `<PREFIX>_<Manufacturer>_<Range>_Generic.csv` with `INV`, `MET`, `SEN`, `BAT`, `COM` or `OTH`. The production verifier checks the supported definition filename form. [Production governor](../DefFileGenerator/production_governor.py)
 
-### 4.2 WebdynSun Classic (`.ini`) — Gateway Specification v2.0
+- Encode in UTF-8 without BOM and use CRLF line endings.
+- The 11-column header starts with `Modbus;<Category>;<Manufacturer>;<Model>`.
+- Rows contain sequential one-based indices, function codes `1` through `4`, type-aware addresses, names, tags, coefficients, units and action codes. String and bit formats carry length or bit information in the address field. Use finite, locale-independent decimals for coefficients and preserve source scaling within the target profile's precision.
+- Validate the occupied address span and overlaps under the target's type constraints. Verify canonical tags and tag uniqueness under the validator's rules. [CSV generator and validator](../DefFileGenerator/def_gen.py)
 
-Generated and verified by [`DefFileGenerator/webdynsun_ini.py`](../DefFileGenerator/webdynsun_ini.py):
+### 4.2 WebdynSun INI
 
-- **`Modbus_RequestsTables`**:
-  - Fields: `reqIndex;reqName;reqReadFctCode;reqWriteFctCode;reqStartRegister;reqNbRegisters;reqEnableReading;reqEnableWriting;reqOption1;reqOption2`
-  - Contiguous read registers are grouped up to `MAX_WEBDYNSUN_READ_REGS = 32` per request.
-  - Writable parameters (`action == 1`) receive dedicated write-enabled requests (`writeFctCode` = `5` for coils, `6` for single holding register, `16` for multi-register values).
-- **`Modbus_VariablesTables`**:
-  - Fields: `varIndex;varReqIndex;varName;varType;varSigned;varPosition;varOption1;varOption2;coeffA;coeffB;unit;varAction`
-  - `varType` codes: `1` (Bit), `2` (Byte), `3` (Word), `4` (Reversed Word), `5` (Double Word), `6` (Reversed Double Word), `7` (Float32), `8` (Reversed Float32), `9` (String).
-  - `varSigned`: `1` (signed) or `2` (unsigned).
-  - `varPosition`: 1-based register (or bit) offset inside the parent request packet (`1 + (reg_addr - req_start)`).
-  - Unsupported 64-bit (`U64`/`I64`/`F64`) or network (`IP`/`MAC`) registers are explicitly documented in `# NOTE:` header comments rather than silently truncated.
+The converter derives the `Modbus_RequestsTables` and `Modbus_VariablesTables` sections from supported CSV rows. Its structural verifier checks references, field types and bounds. [WebdynSun converter and verifier](../DefFileGenerator/webdynsun_ini.py)
 
----
+| Section | Fields |
+|---|---|
+| `Modbus_RequestsTables` | `reqIndex;reqName;reqReadFctCode;reqWriteFctCode;reqStartRegister;reqNbRegisters;reqEnableReading;reqEnableWriting;reqOption1;reqOption2` |
+| `Modbus_VariablesTables` | `varIndex;varReqIndex;varName;varType;varSigned;varPosition;varOption1;varOption2;coeffA;coeffB;unit;varAction` |
+
+- The converter coalesces adjacent compatible values only when the combined request fits within 32 units. It can emit a supported individual value in a larger standalone request. The encoded count must fit in `1..125` and the entire span must fit in the Modbus address space `0..65535`.
+- Write-enabled parameters receive dedicated requests where the converter can represent the write operation. The write function is FC05 for coils, FC06 for a single holding register or FC16 for multi-register holding values.
+- The converter emits `varType` 1 for bits, 2 for bytes, 3 or 4 for words, 5 or 6 for double words, 7 or 8 for Float32 and 9 for strings. `varSigned` encodes signedness as 1 or 2. `varPosition` is one-based relative to the parent request.
+- Unsupported types such as `U64`, `I64` or `F64` can be omitted from the INI with a diagnostic. Check the diagnostics alongside the CSV and INI before delivery.
 
 ## 5. Validation & Maintenance Commands
 
+Run these commands from the repository root with the project's Python environment.
+
 ```bash
-# Reorganize any new definition files into <Manufacturer>/<Range>/{.csv, .ini, sources/}
-python scripts/reorganize_repo.py
-
-# Validate all WebdynSunPM (.csv), WebdynSun (.ini), and sources/ directories in production/
 python scripts/validate_production.py
-
-# Run full automated verification suite
-pytest -q
+python scripts/validate_production.py production/Chint/DTSU666
+python -m pytest -q
+python -m pytest --cov=DefFileGenerator --cov=web --cov-report=term-missing
 ```
+
+Directory validation visits CSV definitions outside range `sources/` directories. For each CSV it checks the serialized file, its placement in `WebdynSunPM/`, the same-stem INI in `WebdynSun/` and the presence of `sources/README.md`. A single-file invocation checks that CSV. Verify the version ledger and source applicability separately. [Production verification script](../scripts/validate_production.py)
+
+`deffilegen consolidate <dir>` and `deffilegen batch --consolidate` write generated output. `python scripts/reorganize_repo.py` is a catalog maintenance command that can regenerate definitions, consolidate ranges, remove legacy paths and update local source records. Run these commands in the intended checkout after reviewing the affected paths. The reorganization command can read from the equipment network share while assembling local evidence. [Reorganization script](../scripts/reorganize_repo.py)
+
+## 6. Catalog Migration Evidence
+
+The staged-layout inventory used `git ls-files` across the eight catalog and bundle roots. It counted each target pair outside `sources/` and checked for `VERSIONS.json` and `sources/README.md`. Each of the 626 production ranges and every indexed range in the other seven roots had all four files.
+
+The audit run of `python scripts/validate_production.py` accepted 626 of 626 production definitions and returned exit code `0`. The validator also emitted overlap warnings for some shared addresses. Review those warnings alongside the source evidence.
+
+The baseline test suite still included legacy filename and count expectations, including Classic, GoodWe and SMA filenames, Huawei or Kaco aliases, and root-level Mars controller exports. Other failures exposed mismatched mirror bytes, a duplicate SMA battery status tag in a legacy output, and differing expectations for tag assignment. Resolve each using the source evidence and the intended library contract. The audit ledger records the executed results. [Autonomous discovery audit](audit/autonomous-modbus-discovery.md)
