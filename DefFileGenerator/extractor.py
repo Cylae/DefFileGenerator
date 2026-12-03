@@ -69,6 +69,7 @@ try:
     HAS_OPENPYXL = True
 except ImportError:
     HAS_OPENPYXL = False
+    openpyxl = None
 
 PDF_ERRORS: tuple[type[BaseException], ...]
 try:
