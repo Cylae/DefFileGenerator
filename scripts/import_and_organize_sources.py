@@ -451,7 +451,6 @@ def match_definitions(mfg: str, model_folder: str, filename: str, mfg_to_files: 
 
     matched = []
     model_terms = [t.lower() for t in model_folder.replace("_", " ").replace("-", " ").split()]
-    file_terms = [t.lower() for t in filename.replace("_", " ").replace("-", " ").replace(".", " ").split()]
 
     # Specific mapping rules
     for cand in candidates:
@@ -479,7 +478,7 @@ def scan_and_index_sources():
 
     # Traverse sources/
     # Ignored directories: telemetry, manuals (indexed via canonical paths)
-    for root, dirs, files in os.walk(SOURCES_DIR):
+    for root, _dirs, files in os.walk(SOURCES_DIR):
         rel_root = Path(root).relative_to(SOURCES_DIR)
         parts = rel_root.parts
 

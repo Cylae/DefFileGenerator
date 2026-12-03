@@ -58,9 +58,6 @@ def test_x7_source_document_and_manifest():
     assert len(doc["definitions_generated"]) == 7
 
 
-from DefFileGenerator.io_utils import find_definition_file
-
-
 def test_x7_production_pillars_all_files():
     """Verify that all 7 X7 definitions in production/ comply strictly with 5 Apollo Pillars."""
     prod_dir = WORKSPACE_DIR / "production"
