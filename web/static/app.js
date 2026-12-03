@@ -196,23 +196,26 @@ document.addEventListener('DOMContentLoaded', () => {
             if (healthRes.ok) {
                 const healthData = await healthRes.json();
                 if (healthData && healthData.stats) {
-                    const prodCount = healthData.stats.production_models || 1194;
-                    const defsCount = healthData.stats.definitions_models || 136;
+                    const { production_models, definitions_models } = healthData.stats;
+                    const hasProductionCount = Number.isSafeInteger(production_models) && production_models >= 0;
+                    const hasDefinitionsCount = Number.isSafeInteger(definitions_models) && definitions_models >= 0;
+                    const prodCount = hasProductionCount ? production_models.toLocaleString() : '—';
+                    const defsCount = hasDefinitionsCount ? definitions_models.toLocaleString() : '—';
                     const headerBadge = document.getElementById('headerModelsBadge');
-                    if (headerBadge) {
-                        headerBadge.textContent = `🏛️ ${prodCount.toLocaleString()} Certified Models`;
+                    if (headerBadge && hasProductionCount) {
+                        headerBadge.textContent = `🏛️ ${prodCount} production models`;
                     }
                     const navBadge = document.getElementById('navLibraryCountBadge');
                     if (navBadge) {
-                        navBadge.textContent = `(${prodCount.toLocaleString()})`;
+                        navBadge.textContent = `(${prodCount})`;
                     }
                     const sourceProd = document.getElementById('sourceProdCount');
                     if (sourceProd) {
-                        sourceProd.textContent = prodCount.toLocaleString();
+                        sourceProd.textContent = prodCount;
                     }
                     const sourceDefs = document.getElementById('sourceDefsCount');
                     if (sourceDefs) {
-                        sourceDefs.textContent = defsCount.toLocaleString();
+                        sourceDefs.textContent = defsCount;
                     }
                 }
             }
@@ -588,7 +591,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const sha256 = data.fetch?.sha256 ? data.fetch.sha256.substring(0, 16) + '...' : '-';
             const confidence = data.identity?.confidence_score ? `${Math.round(data.identity.confidence_score * 100)}%` : '100%';
             discoveryDocMeta.innerHTML = `
-                <div><strong>Source certifiée :</strong> ${escapeHtml(docTitle)}</div>
+                <div><strong>Document source</strong> ${escapeHtml(docTitle)}</div>
                 <div style="display: flex; gap: 16px; margin-top: 4px; color: var(--text-secondary);">
                     <span><strong>Modèle :</strong> ${escapeHtml(mfg)} ${escapeHtml(mdl)}</span>
                     <span><strong>Confiance :</strong> ${escapeHtml(confidence)}</span>
@@ -687,12 +690,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         'Discovery & Certification complete',
                         'Certified',
                         'badge-success',
-                        `Definition successfully generated for ${data.identity?.manufacturer || ''} ${data.identity?.exact_model || ''} (${data.model?.total_registers || 0} certified registers).`
+                        `Definition successfully generated for ${data.identity?.manufacturer || ''} ${data.identity?.exact_model || ''} (${data.model?.total_registers || 0} registers checked offline).`
                     );
                     renderDiscoveryResult(data);
-                    showToast('Modbus definition discovered and certified successfully!', 'success');
+                    showToast('Modbus definition generated and checked offline.', 'success');
                 } else {
-                    const errMsg = data.error_message || 'Could not extract certified register table for this reference.';
+                    const errMsg = data.error_message || 'Could not extract a register table for this reference.';
                     updateDiscoveryStatus('Attention required', data.status || 'Unresolved', 'badge-warning', errMsg);
                     if (data.model && data.model.registers && data.model.registers.length > 0) {
                         renderDiscoveryResult(data);
@@ -750,7 +753,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         `Definition extracted successfully from ${file.name} (${data.model?.total_registers || 0} registers).`
                     );
                     renderDiscoveryResult(data);
-                    showToast('Definition extracted and certified successfully!', 'success');
+                    showToast('Definition generated and checked offline.', 'success');
                 } else {
                     const errMsg = data.error_message || 'Validation failed on provided document.';
                     updateDiscoveryStatus('Attention required', data.status || 'Unresolved', 'badge-warning', errMsg);

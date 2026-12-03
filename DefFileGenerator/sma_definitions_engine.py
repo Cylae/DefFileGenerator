@@ -2614,6 +2614,9 @@ def clean_and_enrich_raw_file(
 
         n_clean = name.lower().strip()
         u_clean = unit.lower().strip()
+        is_transformer_temperature = n_clean == "transformer temperature"
+        if is_transformer_temperature and tag == "STATE_BAT":
+            tag = ""
 
         # Sanitize excitation type (never let excitation type steal PF)
         if tag == "PF" and "excitation" in n_clean:
@@ -2754,7 +2757,7 @@ def clean_and_enrich_raw_file(
                 tag = "SOC"
                 if not unit:
                     unit = "%"
-        elif addr in ("30851", "30853") or name.lower() in ("bat.vol", "battery voltage"):
+        elif n_clean in ("bat.vol", "battery voltage", "battery dc voltage"):
             if "U_BAT" not in seen_tags:
                 tag = "U_BAT"
                 if not unit:
@@ -2764,7 +2767,7 @@ def clean_and_enrich_raw_file(
                 tag = "I_BAT"
                 if not unit:
                     unit = "A"
-        elif addr in ("30849",) or name.lower() in ("bat.tmpval", "battery temperature"):
+        elif n_clean in ("bat.tmpval", "battery temperature"):
             if "TEMP_BAT" not in seen_tags:
                 tag = "TEMP_BAT"
                 if not unit:
@@ -2777,7 +2780,7 @@ def clean_and_enrich_raw_file(
                 tag = "SOH"
                 if not unit:
                     unit = "%"
-        elif addr in ("30955",) or name.lower() in ("bat.opstt", "battery operating mode"):
+        elif n_clean in ("bat.opstt", "battery operating mode"):
             if "STATE_BAT" not in seen_tags:
                 tag = "STATE_BAT"
 
@@ -2791,7 +2794,7 @@ def clean_and_enrich_raw_file(
                 tag = tag_candidate
 
         # Tag inference and canonical mapping
-        if not tag and not is_rating_reg:
+        if not tag and not (is_rating_reg or is_transformer_temperature):
             if known_addr_map and addr in known_addr_map:
                 tag = known_addr_map[addr]
             else:
@@ -3095,7 +3098,9 @@ def get_all_sma_targets(
     ]
 
 
-def generate_all_sma_definitions(workspace_dir: Path | str) -> dict[str, Path]:
+def generate_all_sma_definitions(
+    workspace_dir: Path | str, output_root: Path | str | None = None
+) -> dict[str, Path]:
     """
     Generates and certifies all 28 SMA definitions across:
     - production/
@@ -3106,12 +3111,13 @@ def generate_all_sma_definitions(workspace_dir: Path | str) -> dict[str, Path]:
     - tagged_definitions/
     """
     ws = Path(workspace_dir)
-    prod_dir = ws / "production"
-    sma_dir = ws / "Definitions" / "SMA"
-    defs_dir = ws / "Definitions"
-    classic_dir = ws / "Definitions" / "Classic"
-    gen_dir = ws / "generated_definitions"
-    tag_dir = ws / "tagged_definitions"
+    out = Path(output_root) if output_root is not None else ws
+    prod_dir = out / "production"
+    sma_dir = out / "Definitions" / "SMA"
+    defs_dir = out / "Definitions"
+    classic_dir = out / "Definitions" / "Classic"
+    gen_dir = out / "generated_definitions"
+    tag_dir = out / "tagged_definitions"
 
     for d in (prod_dir, sma_dir, defs_dir, classic_dir, gen_dir, tag_dir):
         d.mkdir(parents=True, exist_ok=True)

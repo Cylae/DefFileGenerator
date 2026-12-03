@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "SMA",
   "range": "SUNNY_CENTRAL",
-  "updated_at": "2026-11-26T09:21:01+00:00",
+  "updated_at": "2026-12-03T20:40:44+00:00",
   "sources": [
     {
       "filename": "SUNNY TRIPOWER 125.pdf",
@@ -19,11 +19,11 @@
     "WebdynSunPM/INV_SMA_Sunny_Central_Generic.csv": {
       "file": "WebdynSunPM/INV_SMA_Sunny_Central_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "05f04c19eb4af107fdd08a17caaa06a730550d5c1e51b5569026ae2c77344721",
-      "size_bytes": 4118,
+      "version": "1.0.1",
+      "sha256": "7db973ede1565eccf728169340b741bfcd995ad3c9b422af9924ffb5880ac46a",
+      "size_bytes": 4109,
       "register_count": 59,
-      "updated_at": "2026-11-26T09:21:01+00:00",
+      "updated_at": "2026-12-03T20:40:44+00:00",
       "sources": [
         "SUNNY TRIPOWER 125.pdf",
         "SUNNY TRIPOWER X60 (STP 50-80 - STP 60-80).pdf"
@@ -35,6 +35,17 @@
           "size_bytes": 4118,
           "register_count": 59,
           "updated_at": "2026-11-26T09:21:01+00:00",
+          "sources": [
+            "SUNNY TRIPOWER 125.pdf",
+            "SUNNY TRIPOWER X60 (STP 50-80 - STP 60-80).pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "7db973ede1565eccf728169340b741bfcd995ad3c9b422af9924ffb5880ac46a",
+          "size_bytes": 4109,
+          "register_count": 59,
+          "updated_at": "2026-12-03T20:40:44+00:00",
           "sources": [
             "SUNNY TRIPOWER 125.pdf",
             "SUNNY TRIPOWER X60 (STP 50-80 - STP 60-80).pdf"

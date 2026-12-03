@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "SMA",
   "range": "Sunny_Tripower_Core2",
-  "updated_at": "2026-11-27T12:59:49+00:00",
+  "updated_at": "2026-12-03T20:40:44+00:00",
   "sources": [
     {
       "filename": "CORE2_STP_110-60_Sunspec_Modbus_Model_PICS_Overview_V12.xlsx",
@@ -29,11 +29,11 @@
     "WebdynSunPM/INV_SMA_Sunny_Tripower_Core2_Generic.csv": {
       "file": "WebdynSunPM/INV_SMA_Sunny_Tripower_Core2_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "8eee3c167c1da1dbe725022bbabcb6a7dd65d9f8f36090338758843febd200a9",
-      "size_bytes": 82276,
+      "version": "1.0.2",
+      "sha256": "51211ba5386305dc7578a2508285945405489d50cdd31925418860c9887b6721",
+      "size_bytes": 82267,
       "register_count": 1490,
-      "updated_at": "2026-11-27T12:59:49+00:00",
+      "updated_at": "2026-12-03T20:40:44+00:00",
       "sources": [
         "CORE2_STP_110-60_Sunspec_Modbus_Model_PICS_Overview_V12.xlsx",
         "CORE2_Sunspec_Modbus_Model_prelim210114 (1).xlsx",
@@ -60,6 +60,19 @@
           "size_bytes": 82276,
           "register_count": 1490,
           "updated_at": "2026-11-27T12:59:49+00:00",
+          "sources": [
+            "CORE2_STP_110-60_Sunspec_Modbus_Model_PICS_Overview_V12.xlsx",
+            "CORE2_Sunspec_Modbus_Model_prelim210114 (1).xlsx",
+            "SUNNY TRIPOWER 125.pdf",
+            "SUNNY TRIPOWER X60 (STP 50-80 - STP 60-80).pdf"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "51211ba5386305dc7578a2508285945405489d50cdd31925418860c9887b6721",
+          "size_bytes": 82267,
+          "register_count": 1490,
+          "updated_at": "2026-12-03T20:40:44+00:00",
           "sources": [
             "CORE2_STP_110-60_Sunspec_Modbus_Model_PICS_Overview_V12.xlsx",
             "CORE2_Sunspec_Modbus_Model_prelim210114 (1).xlsx",

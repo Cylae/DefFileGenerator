@@ -17,6 +17,7 @@ Validates:
 """
 
 import csv
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -378,18 +379,29 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
         """Verify that DefFileGenerator.sma_definitions_engine.generate_all_sma_definitions is 100% idempotent."""
         from DefFileGenerator.sma_definitions_engine import generate_all_sma_definitions
 
-        # Initial snapshot
-        first_run = generate_all_sma_definitions(REPO_ROOT)
-        first_bytes = {f: f.read_bytes() for f in first_run.values()}
+        with tempfile.TemporaryDirectory() as output:
+            root = Path(output).resolve()
+            first_run = generate_all_sma_definitions(REPO_ROOT, output_root=root)
+            self.assertTrue(first_run)
+            for path in first_run.values():
+                self.assertTrue(path.is_relative_to(root))
+            first_bytes = {name: path.read_bytes() for name, path in first_run.items()}
 
-        # Second run
-        second_run = generate_all_sma_definitions(REPO_ROOT)
-        for fname, fpath in second_run.items():
+            storage = first_run["INV_SMA_SunnyCentral_Storage.csv"]
+            with storage.open(encoding="utf-8", newline="") as stream:
+                rows = list(csv.reader(stream, delimiter=";"))[1:]
             self.assertEqual(
-                first_bytes[fpath],
-                fpath.read_bytes(),
-                f"Multi-run idempotency violated for {fname}",
+                [(row[2], row[5]) for row in rows if row[6] == "STATE_BAT"],
+                [("30849", "Battery Operating Mode")],
             )
+            transformer = next(row for row in rows if row[5] == "Transformer temperature")
+            self.assertEqual((transformer[2], transformer[6]), ("30955", ""))
+
+            second_run = generate_all_sma_definitions(REPO_ROOT, output_root=root)
+            self.assertEqual(set(first_run), set(second_run))
+            for name, path in second_run.items():
+                self.assertTrue(path.is_relative_to(root))
+                self.assertEqual(first_bytes[name], path.read_bytes(), name)
 
     def test_sma_stp_125_70_core2_specifications(self) -> None:
         """Verify SMA Sunny Tripower CORE2 125kW (STP 125-70) specific domain contracts."""

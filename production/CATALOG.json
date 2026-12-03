@@ -4590,7 +4590,7 @@
       "manufacturer": "SMA",
       "model": "SUNNY_CENTRAL",
       "registers": 59,
-      "size_bytes": 4118
+      "size_bytes": 4109
     },
     {
       "filename": "INV_SMA_Sunny_Central_Storage_Generic.csv",
@@ -4626,7 +4626,7 @@
       "manufacturer": "SMA",
       "model": "Sunny_Tripower_Core2",
       "registers": 1490,
-      "size_bytes": 82276
+      "size_bytes": 82267
     },
     {
       "filename": "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
@@ -4644,7 +4644,7 @@
       "manufacturer": "SMA",
       "model": "Sunny_Tripower_X",
       "registers": 1431,
-      "size_bytes": 98915
+      "size_bytes": 98906
     },
     {
       "filename": "INV_SMA_SunnyIsland_Generic.csv",
@@ -10226,7 +10226,7 @@
       "manufacturer": "SMA",
       "model": "SUNNY_CENTRAL",
       "registers": 59,
-      "size_bytes": 4118
+      "size_bytes": 4109
     },
     {
       "filename": "INV_SMA_Sunny_Central_Storage_Generic.csv",
@@ -10262,7 +10262,7 @@
       "manufacturer": "SMA",
       "model": "Sunny_Tripower_Core2",
       "registers": 1490,
-      "size_bytes": 82276
+      "size_bytes": 82267
     },
     {
       "filename": "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
@@ -10280,7 +10280,7 @@
       "manufacturer": "SMA",
       "model": "Sunny_Tripower_X",
       "registers": 1431,
-      "size_bytes": 98915
+      "size_bytes": 98906
     },
     {
       "filename": "INV_SMA_SunnyIsland_Generic.csv",

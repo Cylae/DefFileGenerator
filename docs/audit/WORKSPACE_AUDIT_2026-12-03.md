@@ -70,9 +70,38 @@ Sample catalog reconciliation compared semantic rows separately from metadata an
 
 ## Candidate gates
 
-Candidate gate results and tested content identity are recorded after the final run. See the [Phase B implementation specification](autonomous-modbus-discovery.md) for the future workflow, acceptance policy, and 37 planned cases.
+The first candidate run used the content manifest SHA-256 `763d25f3334c52577c968552f30bc860e25cf106a651f99e3445866fc6988bd3`. Its working snapshot was `DefFileGenerator-audit-candidate-20261203` in the local temp directory. The manifest excludes the audit ledgers. Packaging checks below apply to this local 0.4.0 candidate.
+
+| Command | State | Observed result |
+| --- | --- | --- |
+| `python -m pytest -q --tb=short --basetemp <snapshot>/pytest-final --cov=DefFileGenerator --cov=web --cov-report=term --cov-report=xml` | EXECUTED_FAIL | 3,283 passed, 51 failed, 8 skipped, 287 subtests passed in 213.75 s. Coverage recorded 10,185/13,671 lines (74.50%) and 3,951/5,606 branches (70.48%). |
+| `node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js` | EXECUTED_PASS | Reproduced a new failure on the first candidate because a zero count displayed as 1,194. Corrected the conversion of counts and reran the frontend checks. |
+| `python scripts/verify_web_dom.py` | EXECUTED_PASS | All 187 referenced element IDs exist in both served HTML copies. |
+| `python scripts/validate_production.py` | EXECUTED_PASS | 626/626 accepted by the current local verifier. The run logged overlap warnings for some shared addresses. |
+| `python scripts/generate_definitions_catalog.py --production`, twice | EXECUTED_PASS | 626 definitions with 134 manufacturers. Both runs produced SHA-256 `3cd3aa9065d56d0b53eaea531a4fb627c70da5cda632944bf43524109c372555`. |
+| `mypy DefFileGenerator web` | EXECUTED_PASS | No issues in 197 files with project configuration. |
+| `mypy --strict DefFileGenerator web` | EXECUTED_FAIL | The stricter command reported 1,535 errors in 100 files. |
+| `bandit -r DefFileGenerator web -ll -q`; `python -m pip check`; `uv lock --check --offline` | EXECUTED_PASS | Security check exited zero at the configured severity selection. Installed dependencies were compatible, and the lock matched the project. |
+| `uv build --project <snapshot> --python <installed-python> --no-build-isolation --offline --out-dir <snapshot>/audit-dist` | EXECUTED_PASS | Wheel and sdist `0.4.0` built in the snapshot. |
+| `uv venv --python <installed-python> <clean-env>`, `uv pip install --python <clean-python> <wheel>[web]`, `uv pip check --python <clean-python>` | EXECUTED_PASS | Installed 35 compatible packages. CLI version, offline document conversion, evidence report and Web module import passed from outside the source tree. |
+| `python build_exe.py --target all --zip` | EXECUTED_PASS | Both Windows executables and ZIP built in a separate source copy. PyInstaller retried a PE checksum update before succeeding. Standalone CLI returned the expected version and generated the same two-register CSV as the wheel (SHA-256 `6faed20e39d3ef7b119af4a58989ebed87d5622c01fa557b7272416b156c750c`). |
+| Native GUI live smoke, OS/Python CI matrix, final combined release check, consumer import and hardware interoperability | NOT_RUN | The Windows executable exists. No interactive device usage or target importer execution is established by these checks. |
+
+## Read-only equipment evidence
+
+The Equipementiers catalog was queried through directory listings, file hashing and a local copy of the Trackso installation guide. The shared INI for SOZ-03 has SHA-256 `c3ec002fa43d3454506bf04aa0eaa6790015ad889eaf8e0ca84405fdce1eebf3`. It lists two measurements. The vendor guide has SHA-256 `ec77a972327c881d109affa3aca59a5a912cc27fd32eb8b1b9b17063823b1e52`. Page 7 depicts two monitoring variables for the RS485 variant and lists the configuration range separately. Its printed references and screenshot differ from the current catalog addresses. Exact hardware applicability and address convention must be reconciled before changing this definition. The catalog query also located the applicable GoodWe, Growatt, SMA and Socomec source directories.
+
+## Performance samples
+
+Three local samples per size used synthetic non-overlapping U16 records and timed `SemanticValidator.validate` with `time.perf_counter`. Median elapsed time changed from 40.857 ms to 1.222 ms at 1,000 registers and from 543.271 ms to 4.795 ms at 4,000. The post-change algorithm sorts by function and address and tracks one covering interval per function. These small samples describe the measured host. The health path's two alternating observations are recorded separately and used matching counts.
+
+## Phase B design
+
+The [Phase B implementation specification](autonomous-modbus-discovery.md) defines the future workflow, acceptance policy, and 37 planned cases. The new design covers read-only approved sources and explicit resolution of vendor and transport applicability.
 
 ## Release boundary
 
 Publication targets a PR integrated into GitHub `main`. The workspace migration and remote release changes require a combined verification run, plus resolution of material corpus failures. A positive offline definition check establishes file-level compatibility evidence within its checked scope. Consumer import and hardware interoperability remain separate evidence requirements.
 
+
+The local index was snapshotted without changing its entries. A dry merge of that snapshot and GitHub `main` reported 30 conflicts. The audit changes are stored on the local `audit/engineering-local-20261203` branch, and combined changes are being prepared in a separate `audit/integrate-main-20261203` worktree. Original reference and staged content remain available.

@@ -961,7 +961,7 @@ def get_library(
     manufacturer: str | None = None,
     q: str | None = None,
 ) -> list[LibraryItem]:
-    """Returns the catalog of validated definitions (from production/ with 1,118 certified models, or Definitions/)."""
+    """Lists definitions from the selected local catalog."""
     definitions_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "Definitions"))
     production_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "production"))
 

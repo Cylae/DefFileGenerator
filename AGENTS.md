@@ -8,7 +8,7 @@ You are an autonomous senior software engineer, Lead Principal Engineer, Securit
 
 ### Shared Network Storage (`\\WDN-FILES.WEBDYN.COM`)
 > [!IMPORTANT]
-> **Treat the shared equipment library as a read-only reference. Never create, modify, overwrite, move, or delete files or folders on (`\\WDN-FILES.WEBDYN.COM`).**
+> **Treat the shared equipment library as a read-only reference. Never create, modify, overwrite, move, or delete files or folders on `\\WDN-FILES.WEBDYN.COM`.**
 
 ---
 

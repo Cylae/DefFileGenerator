@@ -83,7 +83,7 @@ Modbus;Inverter;SMA;Sunny_Tripower_X Generic;;;;;;;
 82;3;30929;U32;;Etat de connexion Speedwire de SMACOM A;;1.000000;0.000000;;4
 83;3;30949;U32;;Facteur de decalage;PF;0.001000;0.000000;;4
 84;3;30953;I32;;Internal inverter temperature;;0.100000;0.000000;degC;4
-85;3;30955;I32;;Transformer temperature;STATE_BAT;0.100000;0.000000;degC;4
+85;3;30955;I32;;Transformer temperature;;0.100000;0.000000;degC;4
 86;3;30957;I32;;Heatsink temperature;T_HEATSINK;0.100000;0.000000;degC;4
 87;3;30959;I32;;DC current MPPT 2;I_DC_2;0.001000;0.000000;A;4
 88;3;30961;I32;;DC voltage MPPT 2;U_DC_2;0.010000;0.000000;V;4

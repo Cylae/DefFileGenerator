@@ -1161,7 +1161,7 @@ def discover_command(args: argparse.Namespace) -> None:
 
     reg_count = len(result.model.registers) if result.model else 0
     logging.info(
-        f"Definition successfully discovered and certified [{reg_count} registers] -> {output_path}"
+        f"Definition generated and checked offline [{reg_count} registers] -> {output_path}"
     )
 
     report_path = getattr(args, "report", None)
@@ -1537,7 +1537,7 @@ def _run_cli(argv: list[str] | None = None) -> None:
     # Discover Subparser
     parser_discover = subparsers.add_parser(
         "discover",
-        help="Autonomously discover Modbus documentation online and generate certified definition",
+        help="Look up a Modbus reference or use a local document to generate a definition",
     )
     add_common_flags(parser_discover)
     add_sunspec_flags(parser_discover)

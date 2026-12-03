@@ -37,7 +37,7 @@ Modbus;Inverter;SMA;Sunny_Central Generic;;;;;;;
 36;3;30819;I32;;Apparent power Phase L3;S_AC_3;1.000000;0.000000;VA;4
 37;3;30821;I32;;Power factor cos phi;PF;0.001000;0.000000;;4
 38;3;30953;I32;;Internal inverter temperature;TEMP_INT;0.100000;0.000000;°C;4
-39;3;30955;I32;;Transformer temperature;STATE_BAT;0.100000;0.000000;°C;4
+39;3;30955;I32;;Transformer temperature;;0.100000;0.000000;°C;4
 40;3;30957;I32;;Heatsink temperature;T_HEATSINK;0.100000;0.000000;°C;4
 41;3;30959;I32;;DC current MPPT 2;I_DC_2;0.001000;0.000000;A;4
 42;3;30961;I32;;DC voltage MPPT 2;U_DC_2;0.010000;0.000000;V;4
