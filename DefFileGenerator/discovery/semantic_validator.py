@@ -48,7 +48,7 @@ class SemanticValidator:
                 prev_start, prev_end, prev_name = previous
                 if start_addr <= prev_end and not start_addr == end_addr == prev_start == prev_end:
                     blocking_issues.append(
-                        f"Illegal FC{reg.read_fc:02} overlap between '{reg.name}' "
+                        f"Illegal address overlap in FC{reg.read_fc:02} between '{reg.name}' "
                         f"[{start_addr}..{end_addr}] and '{prev_name}' [{prev_start}..{prev_end}]"
                     )
                     pillar_addressing = False

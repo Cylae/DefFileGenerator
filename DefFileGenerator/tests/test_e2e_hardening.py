@@ -613,7 +613,7 @@ class TestSunSpecTopologiesAndDiscoveryURL:
 
     def test_discovery_orchestrator_uses_url_extension_for_csv(self) -> None:
         csv_bytes = (
-            b"Address,Name,Type,Factor,Unit,Action\n"
+            b"PDU Address,Name,Type,Factor,Unit,Action\n"
             b"32064,Active Power,I32,0.001,kW,R\n"
             b"32066,Grid Voltage,U16,0.1,V,R\n"
         )

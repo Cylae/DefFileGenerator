@@ -118,3 +118,20 @@ The final production structural check ran after all eleven SMA tag corrections a
 The offline discovery lifecycle probe processed 85 runs of the same synthetic 200-register CSV. After the initial ten runs, the Win32 handle count was 198 and stayed at 198 over the remaining 75. Traced Python retained memory changed from 7,343,574 to 7,347,102 bytes following collection. Peak traced memory was 12,729,282 bytes. These observations cover one process and document shape.
 
 A second native Git merge from the shorter `dfm` worktree timed out after 180 seconds. This timeout affected the isolated integration attempt. Publication on `main` still requires reconciliation and the combined release gates.
+
+### Integrated 0.5.0 candidate
+
+The first two native merge attempts hit Windows path-length and time-limit failures. The third used a virtual Git merge tree in the isolated `dfi` worktree. All 34 conflict paths were reconciled. The integrated version retains upstream package, test and caching changes alongside the staged paired catalog and audit fixes.
+
+| Check | State | Observed result |
+| --- | --- | --- |
+| `ruff check .`; `ruff format --check --output-format concise .`; `mypy DefFileGenerator web`; `bandit -r DefFileGenerator web -ll -q`; `uv lock --check --offline` | EXECUTED_PASS | Formatting covered 3,215 files. Configured mypy passed on 203 source files. Lock check resolved 61 packages. |
+| `node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js` | EXECUTED_PASS | Edit events preserve zero addresses and the complete register collection. |
+| Integrated discovery, app, SunSpec, package and versioning shards | EXECUTED_PASS | 105 and 75 passing tests in the two recorded subsets. |
+| `python scripts/validate_production.py` | EXECUTED_PASS | 626 paired profiles accepted by the structural verifier. |
+| `uv build --project <integration> --python <installed-python> --no-build-isolation --offline --out-dir <output>`; clean wheel install; `python build_exe.py --target all --zip` | EXECUTED_PASS | 0.5.0 wheel and sdist, clean CLI smoke, and Windows GUI and CLI binaries plus a ZIP. |
+| `python -m pytest -q --tb=short --basetemp <temp>/dfi-final-pytest --cov=DefFileGenerator --cov=web --cov-report=term --cov-report=xml` | EXECUTED_FAIL | 3,382 passed, 55 failed, 5 skipped, 4 warnings, 569 subtests passed in 233.23 seconds. Line coverage 76.90% and branch coverage 73.26%. Full output is retained as `dfi-final-pytest.log` in the local temp directory. |
+
+The remaining failures concern historical paths and equipment contracts, mirror contents, and inventory thresholds. The consolidated production index has 314 inverter files where the legacy test requires 323. Three upstream cache tests require a production inventory of at least 1,000 files, and the paired inventory has 626. The preceding 0.5.0 tree contains a specific 464-register SMA STP 125-70 profile. The consolidated Core2 profile has 1,490 rows and a different model header. Reinstating an alias to the latter would obscure the missing exact-model profile.
+
+Phase A is INCOMPLETE_REWORK. Phase B is COMPLETE as a design. The integration result is retained on local branch `audit/integrate-tree-20261203`. Publication awaits successful release gates.
