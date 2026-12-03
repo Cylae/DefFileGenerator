@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Socomec",
+  "range": "Countis_E5x",
+  "updated_at": "2026-11-26T09:21:15+00:00",
+  "sources": [
+    {
+      "filename": "COUNTIS-P44-P46_QUICK-START-GUIDE_2025-12-11-17-18-18_552772_MULTI_PLURI.pdf",
+      "size_bytes": 6309912,
+      "sha256": "99eaf86ac9e941ec2f0324fdb020af0cbecf1819d67a1597d54cae5469cc844f"
+    },
+    {
+      "filename": "Countis_P44_Modbus_Registers.pdf",
+      "size_bytes": 20951,
+      "sha256": "41df7b51bfba3e438be2e7f23784063450b479ed86394092a5d374dda2dad9a9"
+    },
+    {
+      "filename": "FSP 11 59912 - Countis E35E36E45E46 Mbus Tables Indice D.xlsx",
+      "size_bytes": 39219,
+      "sha256": "1fa1d370148af6e1b8e275d8e4267fe8c8f43a92f2d8b98647d08d0b5a523674"
+    },
+    {
+      "filename": "modbus countis e43.pdf",
+      "size_bytes": 259676,
+      "sha256": "aaa1d9508cf9efd26bfb32c16dcf1c360f556998f3e1f976e700203e4a9c37f8"
+    },
+    {
+      "filename": "MODBUS tables of Countis_E23.pdf",
+      "size_bytes": 191294,
+      "sha256": "1de919561f1aa71ceb42cf0355fbca5e082c5fb2dd2926aa46b09b55c4c3d546"
+    },
+    {
+      "filename": "RegisterTable for Countis ECI2-3.txt",
+      "size_bytes": 121,
+      "sha256": "dd8a31aff9c354634b92a8ac0c1f74b3aa0acad344ecc5b2affe19554ba0a723"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Socomec_Countis_E5x_Generic.csv": {
+      "file": "WebdynSunPM/MET_Socomec_Countis_E5x_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "bd58c0a4185b483106912b66b6e80966829ea7b74236d3f450c60acd2c67b4b8",
+      "size_bytes": 8934,
+      "register_count": 141,
+      "updated_at": "2026-11-26T09:21:15+00:00",
+      "sources": [
+        "COUNTIS-P44-P46_QUICK-START-GUIDE_2025-12-11-17-18-18_552772_MULTI_PLURI.pdf",
+        "Countis_P44_Modbus_Registers.pdf",
+        "FSP 11 59912 - Countis E35E36E45E46 Mbus Tables Indice D.xlsx",
+        "modbus countis e43.pdf",
+        "MODBUS tables of Countis_E23.pdf",
+        "RegisterTable for Countis ECI2-3.txt"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bd58c0a4185b483106912b66b6e80966829ea7b74236d3f450c60acd2c67b4b8",
+          "size_bytes": 8934,
+          "register_count": 141,
+          "updated_at": "2026-11-26T09:21:15+00:00",
+          "sources": [
+            "COUNTIS-P44-P46_QUICK-START-GUIDE_2025-12-11-17-18-18_552772_MULTI_PLURI.pdf",
+            "Countis_P44_Modbus_Registers.pdf",
+            "FSP 11 59912 - Countis E35E36E45E46 Mbus Tables Indice D.xlsx",
+            "modbus countis e43.pdf",
+            "MODBUS tables of Countis_E23.pdf",
+            "RegisterTable for Countis ECI2-3.txt"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Socomec_Countis_E5x_Generic.ini": {
+      "file": "WebdynSun/MET_Socomec_Countis_E5x_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "ef4f4ee23f3a0854f48ac5e7a483a1028d78087c1b4ebc5875c478a4f3c308ee",
+      "size_bytes": 8985,
+      "register_count": 140,
+      "updated_at": "2026-11-26T09:21:15+00:00",
+      "sources": [
+        "COUNTIS-P44-P46_QUICK-START-GUIDE_2025-12-11-17-18-18_552772_MULTI_PLURI.pdf",
+        "Countis_P44_Modbus_Registers.pdf",
+        "FSP 11 59912 - Countis E35E36E45E46 Mbus Tables Indice D.xlsx",
+        "modbus countis e43.pdf",
+        "MODBUS tables of Countis_E23.pdf",
+        "RegisterTable for Countis ECI2-3.txt"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ef4f4ee23f3a0854f48ac5e7a483a1028d78087c1b4ebc5875c478a4f3c308ee",
+          "size_bytes": 8985,
+          "register_count": 140,
+          "updated_at": "2026-11-26T09:21:15+00:00",
+          "sources": [
+            "COUNTIS-P44-P46_QUICK-START-GUIDE_2025-12-11-17-18-18_552772_MULTI_PLURI.pdf",
+            "Countis_P44_Modbus_Registers.pdf",
+            "FSP 11 59912 - Countis E35E36E45E46 Mbus Tables Indice D.xlsx",
+            "modbus countis e43.pdf",
+            "MODBUS tables of Countis_E23.pdf",
+            "RegisterTable for Countis ECI2-3.txt"
+          ]
+        }
+      ]
+    }
+  }
+}

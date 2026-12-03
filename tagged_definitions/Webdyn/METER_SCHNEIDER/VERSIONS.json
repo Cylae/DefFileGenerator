@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "METER_SCHNEIDER",
+  "updated_at": "2026-11-26T09:21:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Webdyn_METER_SCHNEIDER_Generic.csv": {
+      "file": "WebdynSunPM/MET_Webdyn_METER_SCHNEIDER_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "321d9f3dc3af6e833e34cbb6adf342d69019aecae42355d1cd4fbcf454af7e07",
+      "size_bytes": 64473,
+      "register_count": 928,
+      "updated_at": "2026-11-26T09:21:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "321d9f3dc3af6e833e34cbb6adf342d69019aecae42355d1cd4fbcf454af7e07",
+          "size_bytes": 64473,
+          "register_count": 928,
+          "updated_at": "2026-11-26T09:21:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Webdyn_METER_SCHNEIDER_Generic.ini": {
+      "file": "WebdynSun/MET_Webdyn_METER_SCHNEIDER_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "88d193e3c1fd14366aff1e728a4801cfbdaa1db2a71b8c65fd71cdbafbd1a4b3",
+      "size_bytes": 72777,
+      "register_count": 877,
+      "updated_at": "2026-11-26T09:21:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "88d193e3c1fd14366aff1e728a4801cfbdaa1db2a71b8c65fd71cdbafbd1a4b3",
+          "size_bytes": 72777,
+          "register_count": 877,
+          "updated_at": "2026-11-26T09:21:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

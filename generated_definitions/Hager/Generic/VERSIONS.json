@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Hager",
+  "range": "Generic",
+  "updated_at": "2026-11-26T09:21:10+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_HAGER_Generic_Generic.csv": {
+      "file": "WebdynSunPM/MET_HAGER_Generic_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f32bafa115703562ce438cb21f6f487329ca3eb65ab95600707c5f947305d46f",
+      "size_bytes": 5406,
+      "register_count": 102,
+      "updated_at": "2026-11-26T09:21:10+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f32bafa115703562ce438cb21f6f487329ca3eb65ab95600707c5f947305d46f",
+          "size_bytes": 5406,
+          "register_count": 102,
+          "updated_at": "2026-11-26T09:21:10+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_HAGER_Generic_Generic.ini": {
+      "file": "WebdynSun/MET_HAGER_Generic_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c0afc1653a1088d48a49067c30f52b041c50d00548372f6d604514e7934a95e2",
+      "size_bytes": 4567,
+      "register_count": 102,
+      "updated_at": "2026-11-26T09:21:10+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c0afc1653a1088d48a49067c30f52b041c50d00548372f6d604514e7934a95e2",
+          "size_bytes": 4567,
+          "register_count": 102,
+          "updated_at": "2026-11-26T09:21:10+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

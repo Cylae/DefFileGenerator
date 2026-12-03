@@ -13,40 +13,40 @@ from DefFileGenerator.production_governor import verify_file_pillars
 
 
 def test_solplanet_ailogger_pillars():
-    """Verify that COM_Solplanet_Ai-Logger.csv and INV_Solplanet_Ai-Logger.csv satisfy all 5 Apollo pillars."""
-    for filename in ("COM_Solplanet_Ai-Logger.csv", "INV_Solplanet_Ai-Logger.csv"):
-        prod_file = find_definition_file(Path("production"), filename)
-        assert prod_file.is_file(), f"Missing production file: {prod_file}"
+    """Verify that INV_Solplanet_Ai_Logger_Generic.csv satisfies all 5 Apollo pillars."""
+    filename = "INV_Solplanet_Ai_Logger_Generic.csv"
+    prod_file = find_definition_file(Path("production"), filename)
+    assert prod_file.is_file(), f"Missing production file: {prod_file}"
 
-        is_valid, issues = verify_file_pillars(prod_file)
-        assert is_valid, f"Verification failed for {filename} with issues: {issues}"
-        assert len(issues) == 0
+    is_valid, issues = verify_file_pillars(prod_file)
+    assert is_valid, f"Verification failed for {filename} with issues: {issues}"
+    assert len(issues) == 0
 
 
 def test_solplanet_ailogger_copies():
     """Verify that all definition repositories contain identical certified copies."""
-    for filename in ("COM_Solplanet_Ai-Logger.csv", "INV_Solplanet_Ai-Logger.csv"):
-        prod_file = find_definition_file(Path("production"), filename)
-        content = prod_file.read_bytes()
+    filename = "INV_Solplanet_Ai_Logger_Generic.csv"
+    prod_file = find_definition_file(Path("production"), filename)
+    content = prod_file.read_bytes()
 
-        for folder in ("Definitions", "tagged_definitions", "generated_definitions"):
-            target = find_definition_file(Path(folder), filename)
-            assert target.is_file(), f"Missing copy in {folder}"
-            assert target.read_bytes() == content, f"Mismatch between production and {folder}"
+    for folder in ("Definitions", "tagged_definitions", "generated_definitions"):
+        target = find_definition_file(Path(folder), filename)
+        assert target.is_file(), f"Missing copy in {folder}"
+        assert target.read_bytes() == content, f"Mismatch between production and {folder}"
 
 
 def test_solplanet_ailogger_gateway_structure():
-    """Verify the internal structure, header, register count, and key telemetry points of the Gateway."""
-    prod_file = find_definition_file(Path("production"), "COM_Solplanet_Ai-Logger.csv")
+    """Verify the internal structure, header, register count, and key telemetry points of the Ai_Logger."""
+    prod_file = find_definition_file(Path("production"), "INV_Solplanet_Ai_Logger_Generic.csv")
     with open(prod_file, encoding="utf-8") as f:
         reader = list(csv.reader(f, delimiter=";"))
 
     # Header check
     header = reader[0]
     assert header[0] in ("Modbus", "modbusTCP")
-    assert header[1] == "Logger"
+    assert header[1] == "Inverter"
     assert header[2] == "Solplanet"
-    assert header[3] == "Ai-Logger"
+    assert header[3] == "Ai_Logger Generic"
 
     rows = reader[1:]
     assert len(rows) == 161, f"Expected 161 registers, got {len(rows)}"
@@ -130,8 +130,8 @@ def test_solplanet_ailogger_gateway_structure():
 
 
 def test_solplanet_ailogger_inverter_structure():
-    """Verify the internal structure of INV_Solplanet_Ai-Logger.csv."""
-    prod_file = find_definition_file(Path("production"), "INV_Solplanet_Ai-Logger.csv")
+    """Verify the internal structure of INV_Solplanet_Ai_Logger_Generic.csv."""
+    prod_file = find_definition_file(Path("production"), "INV_Solplanet_Ai_Logger_Generic.csv")
     with open(prod_file, encoding="utf-8") as f:
         reader = list(csv.reader(f, delimiter=";"))
 
@@ -139,10 +139,10 @@ def test_solplanet_ailogger_inverter_structure():
     assert header[0] in ("Modbus", "modbusTCP")
     assert header[1] == "Inverter"
     assert header[2] == "Solplanet"
-    assert header[3] == "Ai-Logger"
+    assert header[3] == "Ai_Logger Generic"
 
     rows = reader[1:]
-    assert len(rows) == 106, f"Expected 106 registers, got {len(rows)}"
+    assert len(rows) == 161, f"Expected 161 registers, got {len(rows)}"
 
 
 def test_knowledge_base_contains_ailogger_variables():

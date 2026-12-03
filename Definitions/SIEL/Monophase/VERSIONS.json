@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SIEL",
+  "range": "Monophase",
+  "updated_at": "2026-11-26T09:21:05+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SIEL_Monophase_Generic.csv": {
+      "file": "WebdynSunPM/INV_SIEL_Monophase_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f55c2f34e728133e9d98ffd6e26b4f3fd190ebbb70d639dc97986c60946252b2",
+      "size_bytes": 635,
+      "register_count": 11,
+      "updated_at": "2026-11-26T09:21:05+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f55c2f34e728133e9d98ffd6e26b4f3fd190ebbb70d639dc97986c60946252b2",
+          "size_bytes": 635,
+          "register_count": 11,
+          "updated_at": "2026-11-26T09:21:05+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SIEL_Monophase_Generic.ini": {
+      "file": "WebdynSun/INV_SIEL_Monophase_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9594f8c9c9a98a8ff3c861ebb26ae6d623d3b5a784416b0ff7ba4390e98ae64f",
+      "size_bytes": 874,
+      "register_count": 11,
+      "updated_at": "2026-11-26T09:21:05+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9594f8c9c9a98a8ff3c861ebb26ae6d623d3b5a784416b0ff7ba4390e98ae64f",
+          "size_bytes": 874,
+          "register_count": 11,
+          "updated_at": "2026-11-26T09:21:05+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -13,8 +13,8 @@ from DefFileGenerator.production_governor import verify_file_pillars
 
 
 def test_cyberpower_generic_pillars():
-    """Verify that INV_Cyberpower_GENERIC.csv complies with 5 Apollo pillars."""
-    prod_file = find_definition_file(Path("production"), "INV_Cyberpower_GENERIC.csv")
+    """Verify that INV_CyberPower_GENERIC_Generic.csv complies with 5 Apollo pillars."""
+    prod_file = find_definition_file(Path("production"), "INV_CyberPower_GENERIC_Generic.csv")
     assert prod_file.is_file(), f"Missing {prod_file}"
 
     is_valid, issues = verify_file_pillars(prod_file)
@@ -22,8 +22,8 @@ def test_cyberpower_generic_pillars():
 
 
 def test_cyberpower_120k_140k_pillars():
-    """Verify that INV_Cyberpower_CPSPV120K-140K.csv complies with 5 Apollo pillars."""
-    prod_file = find_definition_file(Path("production"), "INV_Cyberpower_CPSPV120K-140K.csv")
+    """Verify that INV_CyberPower_CPSPV120K_140K_Generic.csv complies with 5 Apollo pillars."""
+    prod_file = find_definition_file(Path("production"), "INV_CyberPower_CPSPV120K_140K_Generic.csv")
     assert prod_file.is_file(), f"Missing {prod_file}"
 
     is_valid, issues = verify_file_pillars(prod_file)
@@ -32,7 +32,7 @@ def test_cyberpower_120k_140k_pillars():
 
 def test_cyberpower_redundancy():
     """Verify that CyberPower definitions are byte-identical across all 4 directories."""
-    filenames = ["INV_Cyberpower_GENERIC.csv", "INV_Cyberpower_CPSPV120K-140K.csv"]
+    filenames = ["INV_CyberPower_GENERIC_Generic.csv", "INV_CyberPower_CPSPV120K_140K_Generic.csv"]
     folders = ["Definitions", "tagged_definitions", "generated_definitions"]
 
     for fname in filenames:
@@ -45,7 +45,7 @@ def test_cyberpower_redundancy():
 
 def test_cyberpower_telemetry_structure():
     """Verify detailed register mapping, types, units, and SunPM telemetry tags."""
-    prod_file = find_definition_file(Path("production"), "INV_Cyberpower_GENERIC.csv")
+    prod_file = find_definition_file(Path("production"), "INV_CyberPower_GENERIC_Generic.csv")
     with open(prod_file, encoding="utf-8") as f:
         reader = list(csv.reader(f, delimiter=";"))
 

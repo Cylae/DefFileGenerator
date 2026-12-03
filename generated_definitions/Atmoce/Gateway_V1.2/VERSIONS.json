@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Atmoce",
+  "range": "Gateway_V1.2",
+  "updated_at": "2026-11-26T09:21:07+00:00",
+  "sources": [
+    {
+      "filename": "Atmoce Gateway Modbus_Protocol Interface Description 1.2.pdf",
+      "size_bytes": 548537,
+      "sha256": "a566ea4c8a2351ada6a698363e63aed7b71fb2f478bd08aa9167c83c6cacaf9e"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/COM_ATMOCE_Gateway_V1.2_Generic.csv": {
+      "file": "WebdynSunPM/COM_ATMOCE_Gateway_V1.2_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "8c301144c915a38f61e7d64679239f2673497cb574f5bf8ce635d9f79b968f27",
+      "size_bytes": 3556,
+      "register_count": 47,
+      "updated_at": "2026-11-26T09:21:07+00:00",
+      "sources": [
+        "Atmoce Gateway Modbus_Protocol Interface Description 1.2.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8c301144c915a38f61e7d64679239f2673497cb574f5bf8ce635d9f79b968f27",
+          "size_bytes": 3556,
+          "register_count": 47,
+          "updated_at": "2026-11-26T09:21:07+00:00",
+          "sources": [
+            "Atmoce Gateway Modbus_Protocol Interface Description 1.2.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/COM_ATMOCE_Gateway_V1.2_Generic.ini": {
+      "file": "WebdynSun/COM_ATMOCE_Gateway_V1.2_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "287548992691ee7943c1385c704e3e28c91d99c9a792c9b690c865001094055d",
+      "size_bytes": 3680,
+      "register_count": 42,
+      "updated_at": "2026-11-26T09:21:07+00:00",
+      "sources": [
+        "Atmoce Gateway Modbus_Protocol Interface Description 1.2.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "287548992691ee7943c1385c704e3e28c91d99c9a792c9b690c865001094055d",
+          "size_bytes": 3680,
+          "register_count": 42,
+          "updated_at": "2026-11-26T09:21:07+00:00",
+          "sources": [
+            "Atmoce Gateway Modbus_Protocol Interface Description 1.2.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -2,12 +2,26 @@
 
 Source documentation and traceability manifest for **FoxESS / G_MAX**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx` | 158014 | `e5f95ce99f907db08ad24069d61ccdd93789d7eae0d328bae80ceb0ed8a752a9` | `WebdynSunPM/BAT_FoxESS_G_MAX_Generic.csv` | `WebdynSun/BAT_FoxESS_G_MAX_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/BAT_FoxESS_G_MAX_Generic.ini` | `WebdynSun` | `v1.0.1` | 1705 | `db3a0c85dafdd50c` |
+| `WebdynSunPM/BAT_FoxESS_G_MAX_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1705 | `33c833d4621528b6` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `BAT_FoxESS_FOX_ESS_G-MAX_EMS.csv`, `BAT_FoxESS_G-MAX_OTHER.csv`, `BAT_FoxESS_G-MAX_WebdynSunPM_BMS.csv`, `BAT_FoxESS_GMax_Storage.csv`, `COM_FoxESS_G-MAX_Communication_Protocol_modbusTcp-EN-20250425_1.csv`, `INV_FoxESS_FOX_ESS_G-MAX_EMS.csv`, `INV_FoxESS_G-MAX_WebdynSunPM_BMS.csv`, `INV_FoxESS_G_MAX_ModbusTCP.csv`, `OTH_FoxESS_G-MAX_WebdynSunPM_BMS.csv`
-- **WebdynSun (`.ini`)**: `BAT_FoxESS_FOX_ESS_G-MAX_EMS.ini`, `BAT_FoxESS_G-MAX_OTHER.ini`, `BAT_FoxESS_G-MAX_WebdynSunPM_BMS.ini`, `BAT_FoxESS_GMax_Storage.ini`, `COM_FoxESS_G-MAX_Communication_Protocol_modbusTcp-EN-20250425_1.ini`, `INV_FoxESS_FOX_ESS_G-MAX_EMS.ini`, `INV_FoxESS_G-MAX_WebdynSunPM_BMS.ini`, `INV_FoxESS_G_MAX_ModbusTCP.ini`, `OTH_FoxESS_G-MAX_WebdynSunPM_BMS.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/BAT_FoxESS_G_MAX_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/BAT_FoxESS_G_MAX_Generic.ini`
 
 ## Source Documents
 
-Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
-No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+| File | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx` | 158014 | `e5f95ce99f907db08ad24069d61ccdd93789d7eae0d328bae80ceb0ed8a752a9` |

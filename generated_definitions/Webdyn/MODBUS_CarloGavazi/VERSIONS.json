@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "MODBUS_CarloGavazi",
+  "updated_at": "2026-11-26T09:21:17+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Webdyn_MODBUS_CarloGavazi_Generic.csv": {
+      "file": "WebdynSunPM/MET_Webdyn_MODBUS_CarloGavazi_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e4023f86b433a85b201474ca964ad00f80ac8efdf282b9efb0de8c7fa5165a46",
+      "size_bytes": 6831,
+      "register_count": 138,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e4023f86b433a85b201474ca964ad00f80ac8efdf282b9efb0de8c7fa5165a46",
+          "size_bytes": 6831,
+          "register_count": 138,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Webdyn_MODBUS_CarloGavazi_Generic.ini": {
+      "file": "WebdynSun/MET_Webdyn_MODBUS_CarloGavazi_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6124582acf11cf5fe56e844eebe668f0e2f17bc41099b62be1ab78b08335f287",
+      "size_bytes": 6798,
+      "register_count": 138,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6124582acf11cf5fe56e844eebe668f0e2f17bc41099b62be1ab78b08335f287",
+          "size_bytes": 6798,
+          "register_count": 138,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

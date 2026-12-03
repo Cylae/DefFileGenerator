@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "MarsEnergy",
+  "range": "LocalController_LC_AC",
+  "updated_at": "2026-11-26T09:21:30+00:00",
+  "sources": [
+    {
+      "filename": "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx",
+      "size_bytes": 67198,
+      "sha256": "a7604630355335c47c2f48e9d8b028770e507b1389c604b3cd3c2313a9fcd835"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_MarsEnergy_LocalController_LC_AC_Generic.csv": {
+      "file": "WebdynSunPM/INV_MarsEnergy_LocalController_LC_AC_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "929a0abbdc76cc022e17081d3f145c2c676b986cd8f09b15a27d6f05a1e7aa6f",
+      "size_bytes": 255306,
+      "register_count": 3400,
+      "updated_at": "2026-11-26T09:21:30+00:00",
+      "sources": [
+        "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "929a0abbdc76cc022e17081d3f145c2c676b986cd8f09b15a27d6f05a1e7aa6f",
+          "size_bytes": 255306,
+          "register_count": 3400,
+          "updated_at": "2026-11-26T09:21:30+00:00",
+          "sources": [
+            "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_MarsEnergy_LocalController_LC_AC_Generic.ini": {
+      "file": "WebdynSun/INV_MarsEnergy_LocalController_LC_AC_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "36514cdfe6e247e562cd8a3fe7fc0e41e10d68d793dc4d008a8018ccf938695f",
+      "size_bytes": 220766,
+      "register_count": 3400,
+      "updated_at": "2026-11-26T09:21:30+00:00",
+      "sources": [
+        "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "36514cdfe6e247e562cd8a3fe7fc0e41e10d68d793dc4d008a8018ccf938695f",
+          "size_bytes": 220766,
+          "register_count": 3400,
+          "updated_at": "2026-11-26T09:21:30+00:00",
+          "sources": [
+            "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

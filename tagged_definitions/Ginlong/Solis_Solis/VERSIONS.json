@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ginlong",
+  "range": "Solis_Solis",
+  "updated_at": "2026-11-27T13:04:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Ginlong_Solis_SOLIS_Generic.csv": {
+      "file": "WebdynSunPM/INV_Ginlong_Solis_SOLIS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "cbbf4778da8d8c4f4e1a81b6acfca516e9dc7e440e73f8784f682c6a183a7fdf",
+      "size_bytes": 69753,
+      "register_count": 1226,
+      "updated_at": "2026-11-27T13:04:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c8d594fb19f462314bd5a3098a807f142a2006347343b522a1d683f52f7f6571",
+          "size_bytes": 69760,
+          "register_count": 1226,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "cbbf4778da8d8c4f4e1a81b6acfca516e9dc7e440e73f8784f682c6a183a7fdf",
+          "size_bytes": 69753,
+          "register_count": 1226,
+          "updated_at": "2026-11-27T13:04:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Ginlong_Solis_SOLIS_Generic.ini": {
+      "file": "WebdynSun/INV_Ginlong_Solis_SOLIS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "796485a40e12321f2414a1766ad46292468eda0d0f418f90d252e0c027f0d673",
+      "size_bytes": 66380,
+      "register_count": 1226,
+      "updated_at": "2026-11-27T13:04:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e27352ad0b925d90566bbff7bed7570b84ed0e449316c0f821e75d97502a5166",
+          "size_bytes": 66387,
+          "register_count": 1226,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "796485a40e12321f2414a1766ad46292468eda0d0f418f90d252e0c027f0d673",
+          "size_bytes": 66380,
+          "register_count": 1226,
+          "updated_at": "2026-11-27T13:04:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

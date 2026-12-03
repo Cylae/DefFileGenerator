@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "PQ",
+  "range": "plus_METER",
+  "updated_at": "2026-11-26T09:21:24+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_PQ_plus_METER_Generic.csv": {
+      "file": "WebdynSunPM/MET_PQ_plus_METER_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a32ee74ef6de2dcf9d08655147b736a072daddd88dad5a66824e34bbb673089e",
+      "size_bytes": 896,
+      "register_count": 12,
+      "updated_at": "2026-11-26T09:21:24+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a32ee74ef6de2dcf9d08655147b736a072daddd88dad5a66824e34bbb673089e",
+          "size_bytes": 896,
+          "register_count": 12,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_PQ_plus_METER_Generic.ini": {
+      "file": "WebdynSun/MET_PQ_plus_METER_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8193e727f5f100122d3a1f8c728abe9eb37791535a00ede7731de5a7ba20da67",
+      "size_bytes": 954,
+      "register_count": 12,
+      "updated_at": "2026-11-26T09:21:24+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8193e727f5f100122d3a1f8c728abe9eb37791535a00ede7731de5a7ba20da67",
+          "size_bytes": 954,
+          "register_count": 12,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

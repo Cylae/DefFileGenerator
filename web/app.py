@@ -1043,7 +1043,11 @@ def get_library(
 def inspect_library_file(filename: str) -> InspectResponse:
     """Returns parsed registers, 5 Pillars status, and metadata for in-browser inspection."""
     safe_filename = os.path.basename(filename.replace("\\", "/").strip())
-    if not safe_filename or not safe_filename.lower().endswith(".csv") or any(c in safe_filename for c in "*?[]"):
+    if (
+        not safe_filename
+        or not safe_filename.lower().endswith(".csv")
+        or any(c in safe_filename for c in "*?[]")
+    ):
         raise HTTPException(status_code=400, detail="Invalid definition filename.")
 
     production_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "production"))
@@ -1059,7 +1063,7 @@ def inspect_library_file(filename: str) -> InspectResponse:
     if not os.path.exists(file_path):
         file_path = os.path.join(definitions_dir, safe_filename)
     if not os.path.exists(file_path):
-        matches = list(Path(definitions_dir).rglob(safe_filename))
+        matches = [p for p in Path(definitions_dir).rglob(safe_filename) if "sources" not in p.parts]
         if matches:
             file_path = str(matches[0])
     if not os.path.exists(file_path):
@@ -1138,7 +1142,9 @@ async def revalidate_definition(
     if not safe_filename.lower().endswith(".csv"):
         safe_filename += ".csv"
 
-    header_line = f"{payload.protocol};{payload.category};{payload.manufacturer};{payload.model};;;;;;;"
+    header_line = (
+        f"{payload.protocol};{payload.category};{payload.manufacturer};{payload.model};;;;;;;"
+    )
     lines = [header_line]
 
     for idx, reg in enumerate(payload.registers, start=1):
@@ -1189,8 +1195,7 @@ async def revalidate_definition(
             "action_codes": not any("action code" in iss.lower() for iss in pillar_issues),
             "tags": not any("tag" in iss.lower() for iss in pillar_issues),
             "encoding_schema": not any(
-                "BOM" in iss or "columns" in iss or "header" in iss.lower()
-                for iss in pillar_issues
+                "BOM" in iss or "columns" in iss or "header" in iss.lower() for iss in pillar_issues
             ),
         }
 
@@ -1341,7 +1346,11 @@ def sunspec_generate(payload: SunSpecGenerateRequest) -> SunSpecGenerateResponse
 def download_library_file(filename: str) -> FileResponse:
     """Downloads a definition CSV from the production or Definitions library."""
     safe_filename = os.path.basename(filename.replace("\\", "/").strip())
-    if not safe_filename or not safe_filename.lower().endswith(".csv") or any(c in safe_filename for c in "*?[]"):
+    if (
+        not safe_filename
+        or not safe_filename.lower().endswith(".csv")
+        or any(c in safe_filename for c in "*?[]")
+    ):
         raise HTTPException(status_code=400, detail="Invalid definition filename.")
 
     production_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "production"))
@@ -1358,7 +1367,7 @@ def download_library_file(filename: str) -> FileResponse:
         file_path = os.path.join(definitions_dir, safe_filename)
 
     if not os.path.exists(file_path):
-        matches = list(Path(definitions_dir).rglob(safe_filename))
+        matches = [p for p in Path(definitions_dir).rglob(safe_filename) if "sources" not in p.parts]
         if matches:
             file_path = str(matches[0])
 
@@ -1487,7 +1496,12 @@ _WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
 
 def _confine_path(raw_path: str, *, allow_temp: bool = False) -> str:
     """Resolve raw_path and ensure it stays within WORKSPACE_DIR (or temp dir if allowed)."""
-    if not raw_path or "\x00" in raw_path or raw_path.startswith("\\\\") or ".." in Path(raw_path).parts:
+    if (
+        not raw_path
+        or "\x00" in raw_path
+        or raw_path.startswith("\\\\")
+        or ".." in Path(raw_path).parts
+    ):
         raise HTTPException(status_code=400, detail="Invalid or unsafe path.")
     candidate = Path(raw_path)
     if not candidate.is_absolute():
@@ -1502,7 +1516,11 @@ def _confine_path(raw_path: str, *, allow_temp: bool = False) -> str:
 
 
 def _validate_commit_id(commit_id: str) -> str:
-    if not commit_id or any(c in commit_id for c in "/\\..\x00") or not commit_id.replace("-", "").replace("_", "").isalnum():
+    if (
+        not commit_id
+        or any(c in commit_id for c in "/\\..\x00")
+        or not commit_id.replace("-", "").replace("_", "").isalnum()
+    ):
         raise HTTPException(status_code=400, detail="Invalid commit identifier.")
     return commit_id
 

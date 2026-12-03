@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **SolarEdge / Modbus**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_SolarEdge_Modbus_Generic.csv` | `WebdynSun/INV_SolarEdge_Modbus_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_SolarEdge_Modbus_Generic.ini` | `WebdynSun` | `v1.0.1` | 46 | `63d049382d5c4400` |
+| `WebdynSunPM/INV_SolarEdge_Modbus_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 46 | `a2129cdca7006f3a` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_SolarEdge_Modbus_Sunspec.csv`, `OTH_SolarEdge_Modbus_Sunspec.csv`
-- **WebdynSun (`.ini`)**: `INV_SolarEdge_Modbus_Sunspec.ini`, `OTH_SolarEdge_Modbus_Sunspec.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_SolarEdge_Modbus_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_SolarEdge_Modbus_Generic.ini`
 
 ## Source Documents
 

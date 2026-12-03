@@ -2,14 +2,25 @@
 
 Source documentation and traceability manifest for **Webdyn / RK100-01**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/SEN_Webdyn_RK100-01_Generic.csv` | `WebdynSun/SEN_Webdyn_RK100-01_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/SEN_Webdyn_RK100-01_Generic.ini` | `WebdynSun` | `v1.0.0` | 2 | `7653937b168b187f` |
+| `WebdynSunPM/SEN_Webdyn_RK100-01_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 2 | `9e38f321d2a544ac` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `SEN_Webdyn_RK100-01.csv`
-- **WebdynSun (`.ini`)**: `SEN_Webdyn_RK100-01.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/SEN_Webdyn_RK100-01_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/SEN_Webdyn_RK100-01_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `600203319 Anémomètre - Communication Protocol (MODBUS-RTU).pdf` | 162989 | `0d294f6fdbeb257892d8f97eb0d1b97efac86ceaeb782177ce257aaaf4056d30` |
-| `MTX-Sensor Wind Speed datasheet_M100-01-Modbus_000600203319.pdf` | 194230 | `31fbd6e86702a718a016dea67d501ff443e84b8f97c7d1a518c979f0fd99871f` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

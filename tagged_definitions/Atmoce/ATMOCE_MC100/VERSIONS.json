@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Atmoce",
+  "range": "ATMOCE_MC100",
+  "updated_at": "2026-11-26T09:21:19+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Atmoce_ATMOCE_MC100_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Atmoce_ATMOCE_MC100_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "72a1dffe0f72c19e2c31c824def649367d8c3fc7711542100165da2615a38eca",
+      "size_bytes": 3525,
+      "register_count": 47,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "72a1dffe0f72c19e2c31c824def649367d8c3fc7711542100165da2615a38eca",
+          "size_bytes": 3525,
+          "register_count": 47,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Atmoce_ATMOCE_MC100_Generic.ini": {
+      "file": "WebdynSun/OTH_Atmoce_ATMOCE_MC100_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f540da6e11f84a391ec1483164160340da33ac29bc34f5265228e3e680b10056",
+      "size_bytes": 3655,
+      "register_count": 42,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f540da6e11f84a391ec1483164160340da33ac29bc34f5265228e3e680b10056",
+          "size_bytes": 3655,
+          "register_count": 42,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

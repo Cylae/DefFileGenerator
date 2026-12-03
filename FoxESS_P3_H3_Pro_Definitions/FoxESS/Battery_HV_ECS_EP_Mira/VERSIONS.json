@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "FoxESS",
+  "range": "Battery_HV_ECS_EP_Mira",
+  "updated_at": "2026-12-01T15:27:05+00:00",
+  "sources": [
+    {
+      "filename": "EN-Mini-Qube-datasheet-V1.1-20250523-2.pdf",
+      "size_bytes": 589687,
+      "sha256": "82313f3005e103e5f6981024a9dc4cae12f74285f2d06ab4c729c552bc986757"
+    },
+    {
+      "filename": "Fox_ESS_MQ2200_User_Manual.pdf",
+      "size_bytes": 7258640,
+      "sha256": "6c74e049e49c9b2800f7908884783162d42ca9a2c90374a5570bea1e46bbf3b3"
+    },
+    {
+      "filename": "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+      "size_bytes": 2212603,
+      "sha256": "2b1642aa345db58c00206237d051cd6a4098ba234c1333088b89c16378bd4b59"
+    },
+    {
+      "filename": "FoxESS_Modbus_Protocol_V1.05.04.00.pdf",
+      "size_bytes": 2091997,
+      "sha256": "9eb12cd268a56068134e82ec09485c8b9db8a629c04e45188436431316ff04a1"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv": {
+      "file": "WebdynSunPM/BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "b28565ddbbd74db3d42219f4055c75923e64f59ac1ee5d5a7162bd2057a9bd40",
+      "size_bytes": 3749,
+      "register_count": 62,
+      "updated_at": "2026-12-01T15:27:05+00:00",
+      "sources": [
+        "EN-Mini-Qube-datasheet-V1.1-20250523-2.pdf",
+        "Fox_ESS_MQ2200_User_Manual.pdf",
+        "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+        "FoxESS_Modbus_Protocol_V1.05.04.00.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4b934a71deb8939ba22e5d1b66f0026d93a740403f6d4a82d59cc9e154b60405",
+          "size_bytes": 3745,
+          "register_count": 62,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "EN-Mini-Qube-datasheet-V1.1-20250523-2.pdf",
+            "Fox_ESS_MQ2200_User_Manual.pdf",
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS_Modbus_Protocol_V1.05.04.00.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "b28565ddbbd74db3d42219f4055c75923e64f59ac1ee5d5a7162bd2057a9bd40",
+          "size_bytes": 3749,
+          "register_count": 62,
+          "updated_at": "2026-12-01T15:27:05+00:00",
+          "sources": [
+            "EN-Mini-Qube-datasheet-V1.1-20250523-2.pdf",
+            "Fox_ESS_MQ2200_User_Manual.pdf",
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS_Modbus_Protocol_V1.05.04.00.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.ini": {
+      "file": "WebdynSun/BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "b75882951d857bff18ef5e0e1fd760dd305e9aed985419468ff314792ce6eecf",
+      "size_bytes": 3320,
+      "register_count": 62,
+      "updated_at": "2026-12-01T15:27:05+00:00",
+      "sources": [
+        "EN-Mini-Qube-datasheet-V1.1-20250523-2.pdf",
+        "Fox_ESS_MQ2200_User_Manual.pdf",
+        "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+        "FoxESS_Modbus_Protocol_V1.05.04.00.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "aeea5f54aa1efc9f81bb83973c595565be1a1725c7f347487b4e8354347e0003",
+          "size_bytes": 3316,
+          "register_count": 62,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "EN-Mini-Qube-datasheet-V1.1-20250523-2.pdf",
+            "Fox_ESS_MQ2200_User_Manual.pdf",
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS_Modbus_Protocol_V1.05.04.00.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "b75882951d857bff18ef5e0e1fd760dd305e9aed985419468ff314792ce6eecf",
+          "size_bytes": 3320,
+          "register_count": 62,
+          "updated_at": "2026-12-01T15:27:05+00:00",
+          "sources": [
+            "EN-Mini-Qube-datasheet-V1.1-20250523-2.pdf",
+            "Fox_ESS_MQ2200_User_Manual.pdf",
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS_Modbus_Protocol_V1.05.04.00.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

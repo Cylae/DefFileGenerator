@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ingeteam",
+  "range": "3play_ABI",
+  "updated_at": "2026-11-26T09:21:11+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Ingeteam_3play_ABI_Generic.csv": {
+      "file": "WebdynSunPM/INV_Ingeteam_3play_ABI_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c795dd9ae7f6c5cafadd6a7cc1639f996b14cf1a29657f80d5078db6c54ee84d",
+      "size_bytes": 4089,
+      "register_count": 59,
+      "updated_at": "2026-11-26T09:21:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c795dd9ae7f6c5cafadd6a7cc1639f996b14cf1a29657f80d5078db6c54ee84d",
+          "size_bytes": 4089,
+          "register_count": 59,
+          "updated_at": "2026-11-26T09:21:11+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Ingeteam_3play_ABI_Generic.ini": {
+      "file": "WebdynSun/INV_Ingeteam_3play_ABI_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c040ac2809c53db2236e38ee311d8b95c5360c3518f6a3d48c7cc5fa44bc7d81",
+      "size_bytes": 3368,
+      "register_count": 59,
+      "updated_at": "2026-11-26T09:21:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c040ac2809c53db2236e38ee311d8b95c5360c3518f6a3d48c7cc5fa44bc7d81",
+          "size_bytes": 3368,
+          "register_count": 59,
+          "updated_at": "2026-11-26T09:21:11+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

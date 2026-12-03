@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kaco",
+  "range": "blueplanet_NX1",
+  "updated_at": "2026-11-26T09:21:11+00:00",
+  "sources": [
+    {
+      "filename": "NX1 Modbus.pdf",
+      "size_bytes": 558687,
+      "sha256": "c094fa0d55159547a83688384c9fe7f85e56f49d114ec2307cfe28d7e75d306f"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Kaco_blueplanet_NX1_Generic.csv": {
+      "file": "WebdynSunPM/INV_Kaco_blueplanet_NX1_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f05a9bb3f25ea6fb2b66d4ac6233d2bf77acfa48f1118c2848895704e676e264",
+      "size_bytes": 14475,
+      "register_count": 182,
+      "updated_at": "2026-11-26T09:21:11+00:00",
+      "sources": [
+        "NX1 Modbus.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f05a9bb3f25ea6fb2b66d4ac6233d2bf77acfa48f1118c2848895704e676e264",
+          "size_bytes": 14475,
+          "register_count": 182,
+          "updated_at": "2026-11-26T09:21:11+00:00",
+          "sources": [
+            "NX1 Modbus.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Kaco_blueplanet_NX1_Generic.ini": {
+      "file": "WebdynSun/INV_Kaco_blueplanet_NX1_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3ec6cc13e57f55205af71d0a4508413ae227396e1734bd994ec8e3afda976500",
+      "size_bytes": 12679,
+      "register_count": 182,
+      "updated_at": "2026-11-26T09:21:11+00:00",
+      "sources": [
+        "NX1 Modbus.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3ec6cc13e57f55205af71d0a4508413ae227396e1734bd994ec8e3afda976500",
+          "size_bytes": 12679,
+          "register_count": 182,
+          "updated_at": "2026-11-26T09:21:11+00:00",
+          "sources": [
+            "NX1 Modbus.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

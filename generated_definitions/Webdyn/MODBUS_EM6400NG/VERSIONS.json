@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "MODBUS_EM6400NG",
+  "updated_at": "2026-11-26T09:21:17+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Webdyn_MODBUS_EM6400NG_Generic.csv": {
+      "file": "WebdynSunPM/MET_Webdyn_MODBUS_EM6400NG_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9c1ff5e0b384f11571961f16cbf81566f953fa84d1108b7b58d27d0d5a1c3fa0",
+      "size_bytes": 2098,
+      "register_count": 36,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9c1ff5e0b384f11571961f16cbf81566f953fa84d1108b7b58d27d0d5a1c3fa0",
+          "size_bytes": 2098,
+          "register_count": 36,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Webdyn_MODBUS_EM6400NG_Generic.ini": {
+      "file": "WebdynSun/MET_Webdyn_MODBUS_EM6400NG_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "951be08409def50360e6c1b652424c31c69441008c650b5b23ee9467e7cc400d",
+      "size_bytes": 2427,
+      "register_count": 36,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "951be08409def50360e6c1b652424c31c69441008c650b5b23ee9467e7cc400d",
+          "size_bytes": 2427,
+          "register_count": 36,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

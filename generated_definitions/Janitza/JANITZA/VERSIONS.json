@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Janitza",
+  "range": "JANITZA",
+  "updated_at": "2026-11-26T09:21:11+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Janitza_JANITZA_Generic.csv": {
+      "file": "WebdynSunPM/MET_Janitza_JANITZA_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c91530b4a3849efbb0119669bc9d0e289164b3858b330f02109ded3ac67f9a91",
+      "size_bytes": 3113,
+      "register_count": 61,
+      "updated_at": "2026-11-26T09:21:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c91530b4a3849efbb0119669bc9d0e289164b3858b330f02109ded3ac67f9a91",
+          "size_bytes": 3113,
+          "register_count": 61,
+          "updated_at": "2026-11-26T09:21:11+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Janitza_JANITZA_Generic.ini": {
+      "file": "WebdynSun/MET_Janitza_JANITZA_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "fea257b77a6217e76a33ed2fbd94fa30a17d262810534cbdfea6fcbc2c44ad44",
+      "size_bytes": 3950,
+      "register_count": 61,
+      "updated_at": "2026-11-26T09:21:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "fea257b77a6217e76a33ed2fbd94fa30a17d262810534cbdfea6fcbc2c44ad44",
+          "size_bytes": 3950,
+          "register_count": 61,
+          "updated_at": "2026-11-26T09:21:11+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -2,14 +2,25 @@
 
 Source documentation and traceability manifest for **EKO / MS40**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/SEN_EKO_MS40_Generic.csv` | `WebdynSun/SEN_EKO_MS40_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/SEN_EKO_MS40_Generic.ini` | `WebdynSun` | `v1.0.1` | 56 | `ed389d9469cbe2b4` |
+| `WebdynSunPM/SEN_EKO_MS40_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 56 | `cfdb921b72de1fd5` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_EKO_MS40.csv`, `SEN_EKO_MS40.csv`
-- **WebdynSun (`.ini`)**: `OTH_EKO_MS40.ini`, `SEN_EKO_MS40.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/SEN_EKO_MS40_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/SEN_EKO_MS40_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `ms-40_40smanual20220524v7.pdf` | 2779693 | `adcd2b4fc0ed2f0b5de0b4b79dec83ff6c794e455b660929c38fe7f57ea4584f` |
-| `MS-40M_Pyranometer & Parameters setting.pdf` | 184187 | `c6155ea32026696d944bf67490bc72e42948caabf4e135be8696c2f9456d26f9` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

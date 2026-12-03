@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Huawei / V4**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Huawei_V4_Generic.csv` | `WebdynSun/INV_Huawei_V4_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Huawei_V4_Generic.ini` | `WebdynSun` | `v1.0.0` | 365 | `ec9c319648ff365c` |
+| `WebdynSunPM/INV_Huawei_V4_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 365 | `7dd477a20dea689a` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `BAT_Huawei_V4_BATTERY.csv`, `INV_HUAWEI_V4_BATTERY.csv`, `INV_HUAWEI_V4_METER.csv`, `MET_Huawei_V4_METER.csv`, `OTH_Huawei_V4.csv`
-- **WebdynSun (`.ini`)**: `BAT_Huawei_V4_BATTERY.ini`, `INV_HUAWEI_V4_BATTERY.ini`, `INV_HUAWEI_V4_METER.ini`, `MET_Huawei_V4_METER.ini`, `OTH_Huawei_V4.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Huawei_V4_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Huawei_V4_Generic.ini`
 
 ## Source Documents
 

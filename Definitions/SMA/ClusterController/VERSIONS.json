@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SMA",
+  "range": "ClusterController",
+  "updated_at": "2026-11-26T09:21:05+00:00",
+  "sources": [
+    {
+      "filename": "ClusterController-BA-fr-16.pdf",
+      "size_bytes": 1165041,
+      "sha256": "f9d9eca5341de1eb8eec930822f765a3846540989f9501e6e59df7e8b6555c63"
+    },
+    {
+      "filename": "ClusterController_MODBUS-TI-en-17.pdf",
+      "size_bytes": 1066892,
+      "sha256": "2720c97559f24fe73f11f011b161816fa7532fa9e17a08cfad020652fa5bb414"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/COM_SMA_ClusterController_Generic.csv": {
+      "file": "WebdynSunPM/COM_SMA_ClusterController_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "802e2d6667e6531ce8e2edd9329bf0d4e8733226d8fd75d2399f3f7d80228663",
+      "size_bytes": 1749,
+      "register_count": 24,
+      "updated_at": "2026-11-26T09:21:05+00:00",
+      "sources": [
+        "ClusterController-BA-fr-16.pdf",
+        "ClusterController_MODBUS-TI-en-17.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "802e2d6667e6531ce8e2edd9329bf0d4e8733226d8fd75d2399f3f7d80228663",
+          "size_bytes": 1749,
+          "register_count": 24,
+          "updated_at": "2026-11-26T09:21:05+00:00",
+          "sources": [
+            "ClusterController-BA-fr-16.pdf",
+            "ClusterController_MODBUS-TI-en-17.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/COM_SMA_ClusterController_Generic.ini": {
+      "file": "WebdynSun/COM_SMA_ClusterController_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9bcfd00765dcf0d17913d2692a04100edbdcffd498c85924536588d91c1ede8e",
+      "size_bytes": 2039,
+      "register_count": 19,
+      "updated_at": "2026-11-26T09:21:05+00:00",
+      "sources": [
+        "ClusterController-BA-fr-16.pdf",
+        "ClusterController_MODBUS-TI-en-17.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9bcfd00765dcf0d17913d2692a04100edbdcffd498c85924536588d91c1ede8e",
+          "size_bytes": 2039,
+          "register_count": 19,
+          "updated_at": "2026-11-26T09:21:05+00:00",
+          "sources": [
+            "ClusterController-BA-fr-16.pdf",
+            "ClusterController_MODBUS-TI-en-17.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

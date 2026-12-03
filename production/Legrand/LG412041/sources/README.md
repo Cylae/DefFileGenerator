@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Legrand / LG412041**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_Legrand_LG412041_Generic.csv` | `WebdynSun/MET_Legrand_LG412041_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_Legrand_LG412041_Generic.ini` | `WebdynSun` | `v1.0.0` | 85 | `10a3ec8e887464ed` |
+| `WebdynSunPM/MET_Legrand_LG412041_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 85 | `4d11293eb987ae81` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_Legrand_LG412041.csv`
-- **WebdynSun (`.ini`)**: `MET_Legrand_LG412041.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_Legrand_LG412041_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_Legrand_LG412041_Generic.ini`
 
 ## Source Documents
 

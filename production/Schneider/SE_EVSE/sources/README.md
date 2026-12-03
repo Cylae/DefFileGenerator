@@ -2,14 +2,25 @@
 
 Source documentation and traceability manifest for **Schneider / SE_EVSE**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_Schneider_SE_EVSE_Generic.csv` | `WebdynSun/OTH_Schneider_SE_EVSE_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Schneider_SE_EVSE_Generic.ini` | `WebdynSun` | `v1.0.0` | 72 | `0879f07e795f31a2` |
+| `WebdynSunPM/OTH_Schneider_SE_EVSE_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 74 | `543cc642a34a391d` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Schneider_SE_EVSE_EVLink-Parking-City-Wallbox.csv`, `OTH_Schneider_SE_EVSE_EVLink_ProAC.csv`
-- **WebdynSun (`.ini`)**: `OTH_Schneider_SE_EVSE_EVLink-Parking-City-Wallbox.ini`, `OTH_Schneider_SE_EVSE_EVLink_ProAC.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Schneider_SE_EVSE_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Schneider_SE_EVSE_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `EV_ParkingBoard_Modbus_Protocol-2.3_ECS Malo.pdf` | 646211 | `955cd625f82795bfe7d2b12bd8a9d5cf5c796740af18157f7ff28cb35b01a69c` |
-| `GEX1969300-04.pdf` | 971878 | `b6b0dbbd9d97d08e6a82e102ee54ad5ebed82032e3eccaac7921627551ba72a3` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

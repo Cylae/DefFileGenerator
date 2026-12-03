@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Siemens",
+  "range": "GD458914_R6",
+  "updated_at": "2026-11-27T12:59:48+00:00",
+  "sources": [
+    {
+      "filename": "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.pdf",
+      "size_bytes": 608677,
+      "sha256": "ac4eb86300da92f8112a9169bb13f8c3d59a409d8eaeb9c00c333fda4ac1236e"
+    },
+    {
+      "filename": "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.xlsx",
+      "size_bytes": 97838,
+      "sha256": "fcbc35fbb2928e4fa01a2e50d4bb1aa840e408b9c023961ab22c96cad228d1f2"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Siemens_GD458914_R6_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Siemens_GD458914_R6_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "3d155aa949889e0697cd9f0f6f1404dfdc792787f4c849a05202c4b72c83f1c2",
+      "size_bytes": 29059,
+      "register_count": 502,
+      "updated_at": "2026-11-27T12:59:48+00:00",
+      "sources": [
+        "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.pdf",
+        "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "dadab20989d704c642dc36493c8458affe6f18d083196a50440fdf4f4e7f4c6e",
+          "size_bytes": 30519,
+          "register_count": 502,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": [
+            "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.pdf",
+            "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "3d155aa949889e0697cd9f0f6f1404dfdc792787f4c849a05202c4b72c83f1c2",
+          "size_bytes": 29059,
+          "register_count": 502,
+          "updated_at": "2026-11-27T12:59:48+00:00",
+          "sources": [
+            "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.pdf",
+            "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Siemens_GD458914_R6_Generic.ini": {
+      "file": "WebdynSun/OTH_Siemens_GD458914_R6_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "299469c2143c5f7872e0b8b1cfd6aab6de0c26d53fc82b4c15ae40adb59be55e",
+      "size_bytes": 22353,
+      "register_count": 502,
+      "updated_at": "2026-11-27T12:59:48+00:00",
+      "sources": [
+        "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.pdf",
+        "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4bc73b06eb6ea27ddda3114adc5efef5c1b89fadb663a070dba72a8f6be07d0c",
+          "size_bytes": 23813,
+          "register_count": 502,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": [
+            "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.pdf",
+            "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "299469c2143c5f7872e0b8b1cfd6aab6de0c26d53fc82b4c15ae40adb59be55e",
+          "size_bytes": 22353,
+          "register_count": 502,
+          "updated_at": "2026-11-27T12:59:48+00:00",
+          "sources": [
+            "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.pdf",
+            "GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

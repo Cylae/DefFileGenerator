@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Lufft / WS10**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Manual_WS10_FR.pdf` | 1430896 | `4bc233e2f52aa95bc992c7931af223d9d33c1c34697a98c17aa40fd4f68c8ae5` | `WebdynSunPM/SEN_Lufft_WS10_Generic.csv` | `WebdynSun/SEN_Lufft_WS10_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/SEN_Lufft_WS10_Generic.ini` | `WebdynSun` | `v1.0.1` | 23 | `1e0d84d44c1ac524` |
+| `WebdynSunPM/SEN_Lufft_WS10_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 23 | `f2b6af875b13cdef` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `SEN_Lufft_WS10.csv`
-- **WebdynSun (`.ini`)**: `SEN_Lufft_WS10.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/SEN_Lufft_WS10_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/SEN_Lufft_WS10_Generic.ini`
 
 ## Source Documents
 

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Card",
+  "updated_at": "2026-11-26T09:20:57+00:00",
+  "sources": [
+    {
+      "filename": "IG_Sensor_Card_Register_Map_Float_and_Int&SF_v1.0.xlsx",
+      "size_bytes": 17990,
+      "sha256": "42dd22311ec7512b7ce8e031a76843a899d3819903d8db0ca987ea1ae3c98cb4"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_Fronius_Card_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Fronius_Card_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "893ae2199b5065f36ad190aea002a60db5584c83048dc04591457089ebc1396c",
+      "size_bytes": 2151,
+      "register_count": 45,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [
+        "IG_Sensor_Card_Register_Map_Float_and_Int&SF_v1.0.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "893ae2199b5065f36ad190aea002a60db5584c83048dc04591457089ebc1396c",
+          "size_bytes": 2151,
+          "register_count": 45,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "IG_Sensor_Card_Register_Map_Float_and_Int&SF_v1.0.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_Fronius_Card_Generic.ini": {
+      "file": "WebdynSun/SEN_Fronius_Card_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e31600237e279f39a3d8f31a91d8771b351d4429551e14dd2838f1988b2f3d1d",
+      "size_bytes": 1990,
+      "register_count": 45,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [
+        "IG_Sensor_Card_Register_Map_Float_and_Int&SF_v1.0.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e31600237e279f39a3d8f31a91d8771b351d4429551e14dd2838f1988b2f3d1d",
+          "size_bytes": 1990,
+          "register_count": 45,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "IG_Sensor_Card_Register_Map_Float_and_Int&SF_v1.0.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

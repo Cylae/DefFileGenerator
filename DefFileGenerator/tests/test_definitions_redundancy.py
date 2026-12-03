@@ -85,9 +85,9 @@ def test_traceability_matrix_completeness():
 def test_certified_definitions_redundancy():
     """Verify quadruple redundancy between production, Definitions, tagged, and generated folders."""
     sample_definitions = [
-        "COM_Solplanet_Ai-Logger.csv",
-        "INV_Cyberpower_GENERIC.csv",
-        "INV_Cyberpower_CPSPV120K-140K.csv",
+        "INV_Solplanet_Ai_Logger_Generic.csv",
+        "INV_CyberPower_GENERIC_Generic.csv",
+        "INV_CyberPower_CPSPV120K_140K_Generic.csv",
     ]
     folders = ["Definitions", "tagged_definitions", "generated_definitions"]
 

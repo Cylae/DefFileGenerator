@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "WPM01B833_Delta",
+  "updated_at": "2026-11-27T13:04:02+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Delta_WPM01B833_Delta_Generic.csv": {
+      "file": "WebdynSunPM/INV_Delta_WPM01B833_Delta_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "34be30f0b2d6285bd6f3460277d0240c4fb62956a67fc4d47024faabecd74c09",
+      "size_bytes": 53146,
+      "register_count": 980,
+      "updated_at": "2026-11-27T13:04:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "77fae76b1a66efc86da281da4df8a7990692703c5d93b4ec7da85473cbb014d6",
+          "size_bytes": 53619,
+          "register_count": 980,
+          "updated_at": "2026-11-26T09:21:08+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "34be30f0b2d6285bd6f3460277d0240c4fb62956a67fc4d47024faabecd74c09",
+          "size_bytes": 53146,
+          "register_count": 980,
+          "updated_at": "2026-11-27T13:04:02+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Delta_WPM01B833_Delta_Generic.ini": {
+      "file": "WebdynSun/INV_Delta_WPM01B833_Delta_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "08826601b5be74b254f1b2f457734a99405ab12e208016ca0d4b726805e3c03c",
+      "size_bytes": 53265,
+      "register_count": 974,
+      "updated_at": "2026-11-27T13:04:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1cb264e2d2f43fb8cc2e1634715219b8af0f68b8721aaaa68ba523aae2eaedca",
+          "size_bytes": 53738,
+          "register_count": 974,
+          "updated_at": "2026-11-26T09:21:08+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "08826601b5be74b254f1b2f457734a99405ab12e208016ca0d4b726805e3c03c",
+          "size_bytes": 53265,
+          "register_count": 974,
+          "updated_at": "2026-11-27T13:04:02+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

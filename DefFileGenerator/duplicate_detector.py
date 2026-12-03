@@ -91,9 +91,7 @@ class DuplicateDetector:
 
     def scan(self) -> DuplicateReport:
         """Performs full analysis of duplicate definitions in the directory."""
-        csv_files = sorted(
-            p for p in self.directory.rglob("*.csv") if "sources" not in p.parts
-        )
+        csv_files = sorted(p for p in self.directory.rglob("*.csv") if "sources" not in p.parts)
         file_data: dict[str, dict[str, Any]] = {}
 
         for f in csv_files:

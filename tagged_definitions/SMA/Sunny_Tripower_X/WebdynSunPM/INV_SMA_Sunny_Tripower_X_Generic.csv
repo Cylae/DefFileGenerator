@@ -1,0 +1,1429 @@
+Modbus;Inverter;SMA;Sunny_Tripower_X Generic;;;;;;;
+1;3;30001;U32;;SMA Modbus profile revision;;1.000000;0.000000;;4
+2;3;30003;U32;;SUSyID;;1.000000;0.000000;;4
+3;3;30005;U32;;Numero de serie_0;SERIAL;1.000000;0.000000;;4
+4;3;30007;U32;;Modbus data change count;;1.000000;0.000000;;4
+5;3;30051;U32;;Classe d appareil;;1.000000;0.000000;;4
+6;3;30053;U32;;Type d appareil;MODEL;1.000000;0.000000;;4
+7;3;30055;U32;;Fabricant;MANUFACTURER;1.000000;0.000000;;4
+8;3;30057;U32;;Numero de serie_1;;1.000000;0.000000;;4
+9;3;30059;U32;;Version du micrologiciel;;1.000000;0.000000;;4
+10;3;30193;U32;;UTC system time;;1.000000;0.000000;;4
+11;3;30197;U32;;Current event number;FAULT_CODE;1.000000;0.000000;;9
+12;3;30201;U32;;Etat;STATE;1.000000;0.000000;;4
+13;3;30203;U32;;Puissance nominale en etat OK_0;P_RATED;0.001000;0.000000;kW;4
+14;3;30205;U32;;Puissance nominale en etat avertissement;;1.000000;0.000000;W;4
+15;3;30207;U32;;Puissance nominale en etat erreur;;1.000000;0.000000;W;4
+16;3;30213;U32;;Message;;1.000000;0.000000;;4
+17;3;30215;U32;;Mesure d elimination des erreurs;;1.000000;0.000000;;4
+18;3;30217;U32;;Relais_Contacteur reseau;;1.000000;0.000000;;4
+19;3;30219;U32;;Cause de la reduction de puissance;;1.000000;0.000000;;4
+20;3;30225;U32;;Resistance d isolement;R_ISO;1.000000;0.000000;Ohm;4
+21;3;30231;U32;;Puissance active assignee WMaxOutRtg;;1.000000;0.000000;W;4
+22;3;30233;U32;;Lim. de puiss. active reglee_RO;;1.000000;0.000000;W;4
+23;3;30235;U32;;Etat du mode de sauvegarde;;1.000000;0.000000;;4
+24;3;30237;U32;;Type de reseau;;1.000000;0.000000;;4
+25;3;30247;U32;;Numero d evenement actuel pour fabricant;;1.000000;0.000000;;4
+26;3;30251;U32;;Etat de verrouillage;;1.000000;0.000000;;4
+27;3;30513;U64;;Rendement total_0;E_TOT;1.000000;0.000000;Wh;4
+28;3;30517;U64;;Daily AC energy yield;E_DAY;0.001000;0.000000;kWh;4
+29;3;30521;U64;;Temps de service_0;TOT;1.000000;0.000000;s;4
+30;3;30525;U64;;Temps d injection_1;;1.000000;0.000000;s;4
+31;3;30529;U32;;Rendement total_1;;1.000000;0.000000;Wh;4
+32;3;30531;U32;;Rendement total;;1.000000;0.000000;Wh;4
+33;3;30533;U32;;Rendement total;;1.000000;0.000000;Wh;4
+34;3;30541;U32;;Temps de service_1;;1.000000;0.000000;s;4
+35;3;30543;U32;;Temps d injection_0;;1.000000;0.000000;s;4
+36;3;30559;U32;;Nombre evenements pour utilisateur_0;;1.000000;0.000000;;4
+37;3;30561;U32;;Nombre evenements pour installateur_1;;1.000000;0.000000;;4
+38;3;30563;U32;;Nombre evenements pour service;;1.000000;0.000000;;9
+39;3;30581;U32;;Etat du compteur de prelevement;E_IMP;1.000000;0.000000;Wh;4
+40;3;30583;U32;;Etat du compteur d'injection dans le reseau;E_EXP;1.000000;0.000000;Wh;4
+41;3;30599;U32;;Nombre de connexions au reseau;;1.000000;0.000000;;4
+42;3;30769;I32;;DC current MPPT 1;;0.001000;0.000000;A;4
+43;3;30771;I32;;DC voltage MPPT 1;U_DC_1;0.010000;0.000000;V;4
+44;3;30773;I32;;DC power MPPT 1;P_DC_1;1.000000;0.000000;W;4
+45;3;30775;I32;;Puissance;P_AC;1.000000;0.000000;W;4
+46;3;30777;I32;;Puissance L1;P_AC_1;1.000000;0.000000;W;4
+47;3;30779;I32;;Puissance L2;P_AC_2;1.000000;0.000000;W;4
+48;3;30781;I32;;Puissance L3;P_AC_3;1.000000;0.000000;W;4
+49;3;30783;U32;;Tension du reseau phase L1;U_AC_1;0.010000;0.000000;V;4
+50;3;30785;U32;;Tension du reseau phase L2;U_AC_2;0.010000;0.000000;V;4
+51;3;30787;U32;;Tension du reseau phase L3;U_AC_3;0.010000;0.000000;V;4
+52;3;30789;U32;;Tension de reseau entre phase L1 et L2;U_AC_L1L2;0.010000;0.000000;V;4
+53;3;30791;U32;;Tension de reseau phase L2 contre L3;U_AC_L2L3;0.010000;0.000000;V;4
+54;3;30793;U32;;Tension de reseau phase L3 contre L1;U_AC_L3L1;0.010000;0.000000;V;4
+55;3;30795;U32;;Courant du reseau;I_AC;0.001000;0.000000;A;4
+56;3;30797;U32;;Courant du reseau phase L1_0;I_AC_1;0.001000;0.000000;A;4
+57;3;30799;U32;;Courant du reseau phase L2_0;I_AC_2;0.001000;0.000000;A;4
+58;3;30801;U32;;Courant du reseau phase L3_0;I_AC_3;0.001000;0.000000;A;4
+59;3;30803;U32;;Frequence du reseau;FREQ;0.010000;0.000000;Hz;4
+60;3;30805;I32;;Puissance reactive;Q_AC;1.000000;0.000000;VAr;4
+61;3;30807;I32;;Puissance reactive L1;Q_AC_1;1.000000;0.000000;VAr;4
+62;3;30809;I32;;Puissance reactive L2;Q_AC_2;1.000000;0.000000;VAr;4
+63;3;30811;I32;;Puissance reactive L3;Q_AC_3;1.000000;0.000000;VAr;4
+64;3;30813;I32;;Puissance apparente;S_AC;1.000000;0.000000;VA;4
+65;3;30815;I32;;Puissance apparente L1;S_AC_1;1.000000;0.000000;VA;4
+66;3;30817;I32;;Puissance apparente L2;S_AC_2;1.000000;0.000000;VA;4
+67;3;30819;I32;;Puissance apparente L3;S_AC_3;1.000000;0.000000;VA;4
+68;3;30821;I32;;Power factor cos phi;;0.001000;0.000000;;4
+69;3;30823;U32;;Type d excitation du cos phi;;1.000000;0.000000;;4
+70;3;30827;I32;;Consigne de puissance reactive manuelle en cas de puissance active delivree_0;;1.000000;0.000000;VAr;4
+71;3;30829;I32;;Consigne de puissance reactive manuelle en cas de puissance active delivree_1;;0.100000;0.000000;;4
+72;3;30835;U32;;Mode de fonctionnement consigne de puissance active_RO;;1.000000;0.000000;;4
+73;3;30837;U32;;Limitation de la puissance active P_ configuration de la puissance active_RO_0;;1.000000;0.000000;W;4
+74;3;30839;U32;;Limitation de la puissance active P_ configuration de la puissance active_RO_1;;1.000000;0.000000;pct;4
+75;3;30845;U32;;Etat de charge actuel de la batterie;SOC;1.000000;0.000000;%;4
+76;3;30847;U32;;Capacite de la batterie actuelle;SOH;1.000000;0.000000;pct;4
+77;3;30865;I32;;Puissance de prelevement;;1.000000;0.000000;W;4
+78;3;30867;I32;;Puissance d'injection dans le reseau;;1.000000;0.000000;W;4
+79;3;30881;U32;;Connexion reseau de l_installation;;1.000000;0.000000;;4
+80;3;30921;I32;;Consigne de puissance reactive manuelle avec puissance active nulle_0;;1.000000;0.000000;VAr;4
+81;3;30923;I32;;Consigne de puissance reactive manuelle avec puissance active nulle_1;;0.100000;0.000000;;4
+82;3;30929;U32;;Etat de connexion Speedwire de SMACOM A;;1.000000;0.000000;;4
+83;3;30949;U32;;Facteur de decalage;PF;0.001000;0.000000;;4
+84;3;30953;I32;;Internal inverter temperature;;0.100000;0.000000;degC;4
+85;3;30955;I32;;Transformer temperature;STATE_BAT;0.100000;0.000000;degC;4
+86;3;30957;I32;;Heatsink temperature;T_HEATSINK;0.100000;0.000000;degC;4
+87;3;30959;I32;;DC current MPPT 2;I_DC_2;0.001000;0.000000;A;4
+88;3;30961;I32;;DC voltage MPPT 2;U_DC_2;0.010000;0.000000;V;4
+89;3;30963;I32;;Entree courant DC_1;I_DC_1;0.001000;0.000000;A;4
+90;3;30965;I32;;Entree tension DC_1;U_DC_MPPT_1;0.010000;0.000000;V;4
+91;3;30967;I32;;Entree puissance DC_1;P_DC_MPPT_1;1.000000;0.000000;W;4
+92;3;30969;I32;;Entree courant DC_2;I_DC_MPPT_2;0.001000;0.000000;A;4
+93;3;30971;I32;;Entree tension DC_2;U_DC_MPPT_2;0.010000;0.000000;V;4
+94;3;30973;I32;;Entree puissance DC_2;P_DC_MPPT_2;1.000000;0.000000;W;4
+95;3;30975;I32;;Tension du circuit intermediaire;U_DC;0.010000;0.000000;V;4
+96;3;30977;I32;;Courant du reseau phase L1_1;;0.001000;0.000000;A;4
+97;3;30979;I32;;Courant du reseau phase L2_1;;0.001000;0.000000;A;4
+98;3;30981;I32;;Courant du reseau phase L3_1;;0.001000;0.000000;A;4
+99;3;30983;I32;;DC current MPPT 6;;0.001000;0.000000;A;4
+100;3;30985;I32;;DC voltage MPPT 6;U_DC_6;0.010000;0.000000;V;4
+101;3;30987;I32;;DC power MPPT 6;P_DC_6;1.000000;0.000000;W;4
+102;3;31017_16;STRING;;Adresse IP actuelle de Speedwire;;1.000000;0.000000;;4
+103;3;31025_16;STRING;;Masque de sous-reseau actuel de Speedwire;;1.000000;0.000000;;4
+104;3;31033_16;STRING;;Adresse de passerelle actuelle de Speedwire;;1.000000;0.000000;;4
+105;3;31041_16;STRING;;Adresse de serveur DNS actuelle de Speedwire;;1.000000;0.000000;;4
+106;3;31085;U32;;Puissance nominale en etat OK_1;;1.000000;0.000000;W;4
+107;3;31209;I32;;Entree courant DC_3;I_DC_MPPT_3;0.001000;0.000000;A;4
+108;3;31211;I32;;Entree tension DC_3;U_DC_MPPT_3;0.010000;0.000000;V;4
+109;3;31213;I32;;Entree puissance DC_3;P_DC_MPPT_3;1.000000;0.000000;W;4
+110;3;31215;I32;;Entree courant DC_4;I_DC_MPPT_4;0.001000;0.000000;A;4
+111;3;31217;I32;;Entree tension DC_4;U_DC_MPPT_4;0.010000;0.000000;V;4
+112;3;31219;I32;;Entree puissance DC_4;P_DC_MPPT_4;1.000000;0.000000;W;4
+113;3;31221;I32;;Facteur de dephasage EEI;;0.001000;0.000000;;4
+114;3;31241;U32;;Limitation de puissance PV par communication pour vente directe;;0.010000;0.000000;pct;4
+115;3;31245;U32;;Limitation de puissance PV interne;;0.010000;0.000000;pct;4
+116;3;31247;I32;;Courant de defaut;;0.001000;0.000000;A;4
+117;3;31249;I32;;Puiss. effective au pt de raccordement au reseau;;1.000000;0.000000;W;4
+118;3;31251;I32;;Puiss. reactive au pt de raccordement au reseau;;1.000000;0.000000;var;4
+119;3;31253;U32;;Tension du reseau phase L1;;0.010000;0.000000;V;4
+120;3;31255;U32;;Tension du reseau phase L2;;0.010000;0.000000;V;4
+121;3;31257;U32;;Tension du reseau phase L3;;0.010000;0.000000;V;4
+122;3;31259;U32;;Puissance d'injection dans le reseau L1;;1.000000;0.000000;W;4
+123;3;31261;U32;;Puissance d'injection dans le reseau L2;;1.000000;0.000000;W;4
+124;3;31263;U32;;Puissance d'injection dans le reseau L3;;1.000000;0.000000;W;4
+125;3;31271;I32;;Puiss. react. d'injection dans le reseau phase L1;;1.000000;0.000000;var;4
+126;3;31273;I32;;Puiss. react. d'injection dans le reseau phase L2;;1.000000;0.000000;var;4
+127;3;31275;I32;;Puiss. react. d'injection dans le reseau phase L3;;1.000000;0.000000;var;4
+128;3;31277;I32;;Puissance reactive d'injection dans le reseau;;1.000000;0.000000;var;4
+129;3;31391;U32;;Etat batterie;;1.000000;0.000000;;4
+130;3;31405;U32;;Cons. actuelle lim. puis. act. P;;1.000000;0.000000;W;4
+131;3;31433;U32;;Facteur de dephasage;;0.010000;0.000000;;4
+132;3;31435;I32;;Courant du reseau phase L1;;0.001000;0.000000;A;4
+133;3;31437;I32;;Courant du reseau phase L2;;0.001000;0.000000;A;4
+134;3;31439;I32;;Courant du reseau phase L3;;0.001000;0.000000;A;4
+135;3;31441;I32;;Puissance apparente L1;;1.000000;0.000000;VA;4
+136;3;31443;I32;;Puissance apparente L2;;1.000000;0.000000;VA;4
+137;3;31445;I32;;Puissance apparente L3;;1.000000;0.000000;VA;4
+138;3;31447;U32;;Frequence du reseau;;0.010000;0.000000;Hz;4
+139;3;31455;I32;;Puissance apparente;;1.000000;0.000000;VA;4
+140;3;31497;I32;;Puissance reactive;;1.000000;0.000000;var;4
+141;3;31503;I32;;Puissance injection reseau conducteur de ligne L1 au niveau du point de raccordement au reseau;;1.000000;0.000000;W;4
+142;3;31505;I32;;Puissance injection reseau conducteur de ligne L2 au niveau du point de raccordement au reseau;;1.000000;0.000000;W;4
+143;3;31507;I32;;Puissance injection reseau conducteur de ligne L3 au niveau du point de raccordement au reseau;;1.000000;0.000000;W;4
+144;3;31509;I32;;Puissance reactive injection reseau conducteur de ligne L1 au niveau du point de raccordement au reseau;;1.000000;0.000000;var;4
+145;3;31511;I32;;Puissance reactive injection reseau conducteur de ligne L2 au niveau du point de raccordement au reseau;;1.000000;0.000000;var;4
+146;3;31513;I32;;Puissance reactive injection reseau conducteur de ligne L3 au niveau du point de raccordement au reseau;;1.000000;0.000000;var;4
+147;3;31525;I32;;Facteur de dephasage au niveau du point de raccordement au reseau;;0.010000;0.000000;;4
+148;3;31527;U32;;Frequence du reseau au niveau du point de raccordement au reseau;;0.010000;0.000000;Hz;4
+149;3;31529;U32;;Tension de l'installation Phase L1;;0.010000;0.000000;V;4
+150;3;31531;U32;;Tension de l'installation Phase L2;;0.010000;0.000000;V;4
+151;3;31533;U32;;Tension de l'installation Phase L3;;0.010000;0.000000;V;4
+152;3;31535;I32;;Courant de sortie injection reseau conducteur de ligne L1 au niveau du point de raccordement au reseau;;0.001000;0.000000;A;4
+153;3;31537;I32;;Courant de sortie injection reseau conducteur de ligne L2 au niveau du point de raccordement au reseau;;0.001000;0.000000;A;4
+154;3;31539;I32;;Courant de sortie injection reseau conducteur de ligne L3 au niveau du point de raccordement au reseau;;0.001000;0.000000;A;4
+155;3;31793;I32;;Entree courant DC;;0.001000;0.000000;A;4
+156;3;31795;I32;;Entree courant DC_5;I_DC_MPPT_5;0.001000;0.000000;A;4
+157;3;31797;I32;;Entree courant DC_6;I_DC_6;0.001000;0.000000;A;4
+158;3;31799;I32;;Entree courant DC_7;I_DC_MPPT_7;0.001000;0.000000;A;4
+159;3;31801;I32;;Entree courant DC_8;I_DC_MPPT_8;0.001000;0.000000;A;4
+160;3;31803;I32;;Entree courant DC_9;I_DC_MPPT_9;0.001000;0.000000;A;4
+161;3;32209;U64;;Energie fournie par le string;;1.000000;0.000000;Wh;4
+162;3;32213;U64;;Energie fournie par le string;;1.000000;0.000000;Wh;4
+163;3;32217;U64;;Energie fournie par le string;;1.000000;0.000000;Wh;4
+164;3;32341;I32;;Puissance d'injection dans le reseau;;1.000000;0.000000;W;4
+165;3;33001;U32;;Etat de veille;;1.000000;0.000000;;4
+166;3;33003;U32;;Etat de fonctionnement;;1.000000;0.000000;;4
+167;3;33007;U32;;Domaine de puissance reactive actif;;1.000000;0.000000;;4
+168;3;33009;U32;;cos (U)_ etat;;1.000000;0.000000;;4
+169;3;33017;I32;;Puissance active nominale WMaxOutRtg;;1.000000;0.000000;W;4
+170;3;33019;I32;;Puissance active nominale WMaxInRtg;;1.000000;0.000000;W;4
+171;3;33025;U32;;Puissance apparente nominale VAMaxOutRtg;;1.000000;0.000000;VA;4
+172;3;33027;U32;;Puissance apparente nominale VAMaxInRtg;;1.000000;0.000000;VA;4
+173;3;33029;I32;;Puissance active nominale VArMaxQ1Rtg;;1.000000;0.000000;VAr;4
+174;3;33031;I32;;Puissance active nominale VArMaxQ2Rtg;;1.000000;0.000000;VAr;4
+175;3;33033;I32;;Puissance active nominale VArMaxQ3Rtg;;1.000000;0.000000;VAr;4
+176;3;33035;I32;;Puissance active nominale VArMaxQ4Rtg;;1.000000;0.000000;VAr;4
+177;3;33037;U32;;cos phi nominal PFMinQ1Rtg;;0.000100;0.000000;;4
+178;3;33039;U32;;cos phi nominal PFMinQ2Rtg;;0.000100;0.000000;;4
+179;3;33041;U32;;cos phi nominal PFMinQ3Rtg;;0.000100;0.000000;;4
+180;3;33043;U32;;cos phi nominal PFMinQ4Rtg;;0.000100;0.000000;;4
+181;3;34113;I32;;Temperature interieure;TEMP_INT;0.100000;0.000000;degC;4
+182;3;34611;I32;;Temperature extrerieure mesuree maximale;;0.100000;0.000000;degC;4
+183;3;34695;I32;;Cons. puissance reactive max.;;0.010000;0.000000;pct;4
+184;3;35377;U64;;Nombre evenements pour utilisateur_1;;1.000000;0.000000;;4
+185;3;35381;U64;;Nombre evenements pour installateur_0;;1.000000;0.000000;;4
+186;3;35385;U64;;Nombre evenements pour service;;1.000000;0.000000;;9
+187;3;35415;I32;;Puiss. effective (prelev.) au pt de raccordement au reseau;;1.000000;0.000000;W;4
+188;3;35417;U64;;Prelev. d'energie sur le point de raccord. du reseau;;1.000000;0.000000;Wh;4
+189;3;35421;U64;;Energie injectee au point de raccordement du reseau;;1.000000;0.000000;Wh;4
+190;3;35469;U32;;Puissance production PV;;1.000000;0.000000;W;4
+191;3;35471;U64;;Etat compteur de production PV;;1.000000;0.000000;Wh;4
+192;3;35475;U32;;Entree de groupe numerique;;1.000000;0.000000;;4
+193;3;35477;U32;;Sortie de groupe numerique;;1.000000;0.000000;;4
+194;3;35547;U32;;Seuil de la cons. puissance active max.;;1.000000;0.000000;;4
+195;3;35581;U32;;Version du materiel du groupe de communication;;1.000000;0.000000;;4
+196;3;35583;U32;;Version du groupe de communication;;1.000000;0.000000;;4
+197;3;35585;U32;;Numero de serie du groupe de communication;;1.000000;0.000000;;4
+198;3;35589_32;STRING;;Fabricant;;1.000000;0.000000;;4
+199;3;40007;U32;;Type de regulation de tension DC;;1.000000;0.000000;;4
+200;3;40009;U32;;Mode de fonctionnement general;;1.000000;0.000000;;4
+201;3;40011;U32;;Confirmer erreur;;1.000000;0.000000;;9
+202;3;40015;I16;;Lim. puis. react. normalisee via cde install.;;0.100000;0.000000;;4
+203;3;40016;I16;;Limite puissance alim normalisee via cde install.;;1.000000;0.000000;pct;4
+204;3;40018;U32;;Mise hors service rapide_WO;;1.000000;0.000000;;4
+205;3;40020;U32;;Active power limitation setpoint absolute;;1.000000;0.000000;W;1
+206;3;40023;I16;;Setpoint.ExternalPlantControl.Inverter.WModCfg.WCtlComCfg.WNomPrc_1;;0.010000;0.000000;;4
+207;3;40024;U16;;Consigne externe cos phi_ consigne de cos phi avec puissance active delivree;;0.000100;0.000000;;4
+208;3;40025;U32;;Consigne externe cos phi_ type d excitation avec puissance active delivree;;1.000000;0.000000;;4
+209;3;40029;U32;;Etat de fonctionnement general;;1.000000;0.000000;;4
+210;3;40063;U32;;Version de logiciel du processeur principal;;1.000000;0.000000;;4
+211;3;40067;U32;;Numero de serie_2;;1.000000;0.000000;;4
+212;3;40077;U32;;Declencher le redemarrage de l appareil;;1.000000;0.000000;;4
+213;3;40101;U32;;Surveillance de frequence_ seuil minimum inferieur;;0.010000;0.000000;Hz;4
+214;3;40103;U32;;Surveillance de frequence_ seuil maximum superieur;;0.010000;0.000000;Hz;4
+215;3;40109;U32;;Jeu de donnees regionales regle;;1.000000;0.000000;;4
+216;3;40135;U32;;Frequence nominale;;0.010000;0.000000;Hz;4
+217;3;40157;U32;;Configuration automatique de Speedwire activee;;1.000000;0.000000;;4
+218;3;40183;U32;;Attribution des phases;;1.000000;0.000000;;4
+219;3;40187;U32;;Capacite nominale batterie;;1.000000;0.000000;Wh;4
+220;3;40202;I32;;Consigne de puissance reactive manuelle en cas de puissance active delivree_2;;1.000000;0.000000;VAr;4
+221;3;40204;I32;;Consigne de puissance reactive manuelle en cas de puissance active delivree_3;;0.100000;0.000000;;4
+222;3;40210;U32;;Mode de fonctionnement consigne de puissance active_RW;CMD_P_ENA;1.000000;0.000000;;1
+223;3;40212;U32;;Limitation de la puissance active P_ configuration de la puissance active_W;CMD_P_AC_SET_ABS;1.000000;0.000000;W;1
+224;3;40214;U32;;Limitation de la puissance active P_ configuration de la puissance active_pct;CMD_P_AC_SET_PERCENT;1.000000;0.000000;pct;1
+225;3;40236;U32;;Mode de service de BMS_0;;1.000000;0.000000;;4
+226;3;40242;U32;;P(f)_ taux de modification de la puissance active apres la fin du defaut;;1.000000;0.000000;pct/min;4
+227;3;40244;U32;;Soutien dynamique du reseau_ mode statique de courant reactif;;1.000000;0.000000;;4
+228;3;40246;U32;;Soutien dynamique du reseau_ facteur phi du mode statique de courant reactif en cas de sous-tension;;0.010000;0.000000;pct;4
+229;3;40248;U32;;Soutien dynamique du reseau_ facteur phi du mode statique de courant reactif en cas de surtension;;0.010000;0.000000;pct;4
+230;3;40250;U32;;Soutien dynamique du reseau_ mode de fonctionnement;;1.000000;0.000000;;4
+231;3;40346;U32;;Parameter.GridGuard.Cntry.FrqCtl.lLim;;0.010000;0.000000;Hz;4
+232;3;40426;U32;;Surveillance de frequence_ temps de declenchement seuil maximum superieur;;1.000000;0.000000;ms;4
+233;3;40432;U32;;Surveillance de frequence_ seuil maximum inferieur;;0.010000;0.000000;Hz;4
+234;3;40434;U32;;Surveillance de frequence_ temps de declenchement seuil maximum inferieur;;1.000000;0.000000;ms;4
+235;3;40436;U32;;Surveillance de frequence_ seuil minimum superieur;;0.010000;0.000000;Hz;4
+236;3;40438;U32;;Surveillance de frequence_ temps de declenchement seuil minimum superieur;;1.000000;0.000000;ms;4
+237;3;40444;U32;;Surveillance de frequence_ temps de declenchement seuil minimum inferieur;;1.000000;0.000000;ms;4
+238;3;40450;U32;;Surveillance de tension_ temps de declenchement seuil maximum moyen;;1.000000;0.000000;ms;4
+239;3;40456;U32;;Surveillance de tension_ temps de declenchement seuil maximum inferieur;;1.000000;0.000000;ms;4
+240;3;40462;U32;;Surveillance de tension_ temps de declenchement seuil minimum superieur;;1.000000;0.000000;ms;4
+241;3;40466;U32;;Surveillance de tension_ temps de declenchement seuil minimum moyen;;1.000000;0.000000;ms;4
+242;3;40468;U32;;Surveillance de tension_ temps de declenchement seuil minimum inferieur;;1.000000;0.000000;ms;4
+243;3;40472;U32;;Tension nominale de reseau;;1.000000;0.000000;V;4
+244;3;40480;U32;;Cour.nom. toutes les phases;;0.001000;0.000000;A;4
+245;3;40631_2;STRING;;Parameter.Nameplate.Location;;1.000000;0.000000;;1
+246;3;40647;U32;;Mises phi jour automatiques activees;;1.000000;0.000000;;4
+247;3;40751;U32;;Tension nominale onduleur;;1.000000;0.000000;V;4
+248;3;40915;U32;;Lim. de puiss. active reglee_RW;;1.000000;0.000000;W;4
+249;3;41121;U32;;Definition du jeu de donnees regionales;;1.000000;0.000000;;4
+250;3;41127;U32;;Frequence de reconnexion minimum;;0.010000;0.000000;Hz;4
+251;3;41129;U32;;Frequence de reconnexion maximum;;0.010000;0.000000;Hz;4
+252;3;41133;U32;;Entree tension minimale_0;;0.010000;0.000000;V;4
+253;3;41135;U32;;Entree tension minimale_1;;0.010000;0.000000;V;4
+254;3;41137;U32;;Entree tension minimale_2;;0.010000;0.000000;V;4
+255;3;41139;U32;;Entree tension minimale_3;;0.010000;0.000000;V;4
+256;3;41141;U32;;Entree tension minimale_4;;0.010000;0.000000;V;4
+257;3;41143;U32;;Parameter.DcCfg.StopVol_1;;0.010000;0.000000;V;4
+258;3;41145;U32;;Tension limite pour terminer l injection_0;;0.010000;0.000000;V;4
+259;3;41147;U32;;Tension limite pour terminer l injection_1;;0.010000;0.000000;V;4
+260;3;41149;U32;;Tension limite pour terminer l injection_2;;0.010000;0.000000;V;4
+261;3;41151;U32;;Tension limite pour terminer l injection_3;;0.010000;0.000000;V;4
+262;3;41153;U32;;Tension limite pour terminer l injection_4;;0.010000;0.000000;V;4
+263;3;41155;U32;;Retard de demarrage entree;;1.000000;0.000000;s;4
+264;3;41157;U32;;Parameter.DcCfg.StrTms_3;;1.000000;0.000000;s;4
+265;3;41159;U32;;Parameter.DcCfg.StrTms_4;;1.000000;0.000000;s;4
+266;3;41161;U32;;Parameter.DcCfg.StrTms_5;;1.000000;0.000000;s;4
+267;3;41163;U32;;Parameter.DcCfg.StrTms_6;;1.000000;0.000000;s;4
+268;3;41169;U32;;Resistance d isolement minimale;;1.000000;0.000000;Ohm;4
+269;3;41171;U32;;Reglage energie tot. degagee point rac. reseau;;1.000000;0.000000;kWh;4
+270;3;41173;U32;;Reglage temps serv. tot. au point raccord. reseau;;1.000000;0.000000;Hz;4
+271;3;41193;U32;;Consigne de puissance active externe_ comportement de retombee;;1.000000;0.000000;;4
+272;3;41195;U32;;Consigne de puissance active externe_ Timeout;;1.000000;0.000000;s;4
+273;3;41201;U32;;Taux d_augmentation du changement de rayonnement_0;;1.000000;0.000000;pct/min;4
+274;3;41219;U32;;Consigne de puissance reactive externe_ comportement de retombee;;1.000000;0.000000;;4
+275;3;41221;U32;;Consigne de puissance reactive externe_ Timeout;;1.000000;0.000000;s;4
+276;3;41223;I32;;Consigne de puissance reactive externe_ valeur de retombee;;0.010000;0.000000;;4
+277;3;41225;U32;;Consigne cos phi externe_ comportement de retombee_0;;1.000000;0.000000;;4
+278;3;41227;U32;;Consigne cos phi externe_ Timeout_0;;1.000000;0.000000;s;4
+279;3;41229;I32;;Consigne externe cos phi_ valeur de retombee de cos phi avec puiss. active delivree;;0.000100;0.000000;;4
+280;3;41249;I32;;Limitation de puissance active absorbee en _;;0.010000;0.000000;pct;4
+281;3;41251;I32;;Limitation de puissance absorbee en W;;1.000000;0.000000;W;4
+282;3;41253;U32;;Mise hors service rapide_RW;;1.000000;0.000000;;4
+283;3;41255;I16;;Setpoint.ExternalPlantControl.Inverter.WModCfg.WCtlComCfg.WNomPrc_2;;0.010000;0.000000;;4
+284;3;41259;U32;;Mode de service de BMS_1;;1.000000;0.000000;;4
+285;3;41265;U32;;AFCI active;;1.000000;0.000000;;4
+286;3;41311;U32;;Q(U)_ mode de fonctionnement de l_adaptation de la tension de reference;;1.000000;0.000000;;4
+287;3;41313;U32;;Q(U)_ temps de reglage de l_adaptation de la tension de reference;;1.000000;0.000000;s;4
+288;3;41315;U32;;Mode de fonctionnement regulateur de puissance active;;1.000000;0.000000;;4
+289;3;41317;U32;;Mode de fonctionnement pour limiteur puissance reactive;;1.000000;0.000000;;4
+290;3;41319;U32;;Procedure de puissance reactive en cas de puissance active delivree;;1.000000;0.000000;;4
+291;3;41321;U32;;Procedure de puissance reactive en cas de puissance active absorbee;;1.000000;0.000000;;4
+292;3;41323;U32;;Procedure de puissance reactive en cas de puissance active nulle;;1.000000;0.000000;;4
+293;3;41325;U32;;Q(U)_ valeur de tension_0;;0.001000;0.000000;p.u.;4
+294;3;41327;U32;;Q(U)_ valeur de tension_1;;0.001000;0.000000;p.u.;4
+295;3;41329;U32;;Q(U)_ valeur de tension_2;;0.001000;0.000000;p.u.;4
+296;3;41331;U32;;Q(U)_ valeur de tension_3;;0.001000;0.000000;p.u.;4
+297;3;41333;U32;;Q(U)_ valeur de tension_4;;0.001000;0.000000;p.u.;4
+298;3;41335;U32;;Q(U)_ valeur de tension_5;;0.001000;0.000000;p.u.;4
+299;3;41337;U32;;Q(U)_ valeur de tension_6;;0.001000;0.000000;p.u.;4
+300;3;41339;U32;;Q(U)_ valeur de tension_7;;0.001000;0.000000;p.u.;4
+301;3;41341;I32;;Q(U)_ valeur de puissance reactive_0;;0.001000;0.000000;;4
+302;3;41343;I32;;Q(U)_ valeur de puissance reactive_1;;0.001000;0.000000;;4
+303;3;41345;I32;;Q(U)_ valeur de puissance reactive_2;;0.001000;0.000000;;4
+304;3;41347;I32;;Q(U)_ valeur de puissance reactive_3;;0.001000;0.000000;;4
+305;3;41349;I32;;Q(U)_ valeur de puissance reactive_4;;0.001000;0.000000;;4
+306;3;41351;I32;;Q(U)_ valeur de puissance reactive_5;;0.001000;0.000000;;4
+307;3;41353;I32;;Q(U)_ valeur de puissance reactive_6;;0.001000;0.000000;;4
+308;3;41355;I32;;Q(U)_ valeur de puissance reactive_7;;0.001000;0.000000;;4
+309;3;41367;U32;;PFMinQ1-Q4 Limitation pour tous les modes de puissance reactive;;1.000000;0.000000;;4
+310;3;41369;I32;;Seuil d activation en cas de puissance active delivree;;0.001000;0.000000;pct;4
+311;3;41371;I32;;Seuil de desactivation en cas de puissance active delivree;;0.001000;0.000000;pct;4
+312;3;41373;I32;;Seuil d activation en cas de puissance active absorbee;;0.001000;0.000000;pct;4
+313;3;41375;I32;;Seuil de desactivation en cas de puissance active absorbee;;0.001000;0.000000;pct;4
+314;3;41377;U32;;Consigne de puissance reactive avec limitation de tension;;1.000000;0.000000;;4
+315;3;41383;U32;;Consigne de puissance active externe;;1.000000;0.000000;;4
+316;3;41413;U32;;Moment de la mesure de l'isolement cyclique;;1.000000;0.000000;;4
+317;3;41415;U32;;Consigne de puissance reactive avec limitation de tension_ valeur de tension_0;;0.010000;0.000000;p.u.;4
+318;3;41417;U32;;Consigne de puissance reactive avec limitation de tension_ valeur de tension_1;;0.010000;0.000000;p.u.;4
+319;3;41419;U32;;Consigne de puissance reactive avec limitation de tension_ valeur de tension_2;;0.010000;0.000000;p.u.;4
+320;3;41421;U32;;Consigne de puissance reactive avec limitation de tension_ valeur de tension_3;;0.010000;0.000000;p.u.;4
+321;3;41423;I32;;Consigne de puissance reactive avec limitation de tension_ valeur de puissance reactive_0;;0.010000;0.000000;;4
+322;3;41425;I32;;Consigne de puissance reactive avec limitation de tension_ valeur de puissance reactive_1;;0.010000;0.000000;;4
+323;3;41427;I32;;Consigne de puissance reactive avec limitation de tension_ valeur de puissance reactive_2;;0.010000;0.000000;;4
+324;3;41429;I32;;Consigne de puissance reactive avec limitation de tension_ valeur de puissance reactive_3;;0.010000;0.000000;;4
+325;3;41431;I32;;Puissance active maximum_0;;1.000000;0.000000;W;4
+326;3;41433;I32;;Puissance active minimum_0;;1.000000;0.000000;W;4
+327;3;41435;U32;;Consigne externe cos phi_ valeur de retombee du type d excitation avec puiss. active delivree;;1.000000;0.000000;;4
+328;3;41443;U32;;Q(U), Valeur prescrite externe de la tension de reference en V;;0.100000;0.000000;V;4
+329;3;41445;U32;;Consigne de puissance active externe 2_ comportement de retombee;;1.000000;0.000000;;4
+330;3;41447;I32;;Parameter.Inverter.CtlComCfg.WCtlCom2.FlbWMin;;0.010000;0.000000;;4
+331;3;41449;I32;;Parameter.Inverter.CtlComCfg.WCtlCom2.FlbWMax;;0.010000;0.000000;;4
+332;3;41451;U32;;Consigne de puissance active externe 2_ Timeout;;1.000000;0.000000;s;4
+333;3;41453;U32;;Consigne de puissance active externe 2;;1.000000;0.000000;;4
+334;3;41455;U32;;Frequence locale integrale_ activation via Modbus;;1.000000;0.000000;;4
+335;3;41463;U32;;Puissance totale de l installation;;0.001000;0.000000;kW;4
+336;3;41465;U32;;Signal Heartbeat pour la surveillance de la communication avec les appareils de commande de l'installation superposes;;1.000000;0.000000;;1
+337;3;41493;U32;;Charge desequilibree maximale;;1.000000;0.000000;W;4
+338;3;41495;U32;;Luminosite des DEL;;1.000000;0.000000;;4
+339;3;41497;U32;;Chercher et installer la mise a jour;;1.000000;0.000000;;4
+340;3;41521;U32;;Frequence locale integrale, activation;;1.000000;0.000000;;1
+341;3;41525;U32;;Consigne de puissance active externe, timeout;;0.010000;0.000000;s;1
+342;3;41527;U32;;Consigne de puissance active externe 2, timeout;;0.010000;0.000000;s;1
+343;3;41529;U32;;Consigne de puissance reactive externe, timeout;;0.010000;0.000000;s;1
+344;3;41531;U32;;Consigne cos phi externe, timeout;;0.010000;0.000000;s;1
+345;3;41533;U32;;Q(U), timeout en l'absence de la valeur prescrite de la tension de reference;;0.010000;0.000000;s;4
+346;3;41535;I32;;External setting of minimum active power limitation at point of common coupling via Modbus (distribution network operator);;1.000000;0.000000;W;1
+347;3;41543;I32;;External setting of minimum active power limitation at device via Modbus (distribution network operator);;1.000000;0.000000;W;1
+348;3;41547;I16;;External setting of minimum active power limitation at point of common coupling via Modbus (distribution network operator);;0.010000;0.000000;%;1
+349;3;41549;I16;;External setting of minimum active power limitation at device via Modbus (distribution network operator);;0.010000;0.000000;%;1
+350;3;41550;I16;;External setting of minimum active power limitation at device via Modbus (direct seller);;0.010000;0.000000;%;1
+351;3;44001;U32;;Taux de demarrage progressif P;;1.000000;0.000000;pct/min;4
+352;3;44003;U32;;Demarrage progressif P;;1.000000;0.000000;;4
+353;3;44005;U32;;Taux de demarrage progressif Q;;1.000000;0.000000;pct/min;4
+354;3;44007;U32;;Demarrage progressif Q;;1.000000;0.000000;;4
+355;3;44009;U32;;Temps de connexion apres reinitialisation;;0.001000;0.000000;s;4
+356;3;44011;U32;;Taux de demarrage progressif phi apres derangement reseau;;1.000000;0.000000;pct/min;4
+357;3;44013;U32;;Demarrage progressif phi apres derangement reseau;;1.000000;0.000000;;4
+358;3;44015;U32;;Temps de connexion apres erreur de reseau;;0.001000;0.000000;s;4
+359;3;44017;U32;;Temps de connexion rapide apres interruption breve;;0.001000;0.000000;s;4
+360;3;44019;U32;;Duree maximale d une interruption breve;;0.001000;0.000000;s;4
+361;3;44021;U32;;Reinitialiser les donnees de service;;1.000000;0.000000;;4
+362;3;44023;U32;;Taux d_augmentation du changement de rayonnement_1;;1.000000;0.000000;pct/min;4
+363;3;44025;U32;;Consigne de puissance active externe_ filtre de valeur de consigne;;1.000000;0.000000;;4
+364;3;44027;U32;;Consigne de puissance active externe_ temps de reglage du filtre de valeur de consigne;;0.010000;0.000000;s;4
+365;3;44029;U32;;Consigne de puissance active externe_ limitation du taux de changement;;1.000000;0.000000;;4
+366;3;44031;U32;;Consigne de puissance active externe_ taux d_augmentation;;0.010000;0.000000;pct/s;4
+367;3;44033;U32;;Consigne de puissance active externe_ taux de reduction;;0.010000;0.000000;pct/s;4
+368;3;44035;I32;;Parameter.Inverter.CtlComCfg.WCtlCom.FlbWMin;;0.010000;0.000000;;4
+369;3;44037;I32;;Parameter.Inverter.CtlComCfg.WCtlCom.FlbWMax;;0.010000;0.000000;;4
+370;3;44039;I32;;Puissance active maximum_1;;0.010000;0.000000;pct;4
+371;3;44041;I32;;Puissance active minimum_1;;0.010000;0.000000;pct;4
+372;3;44043;U32;;P(U)_ activation;;1.000000;0.000000;;4
+373;3;44045;U32;;P(U)_ type de tension de reference;;1.000000;0.000000;;4
+374;3;44047;U32;;P(U)_ type de puissance active de reference;;1.000000;0.000000;;4
+375;3;44049;U32;;P(U)_ nombre de points utilises;;1.000000;0.000000;;4
+376;3;44051;U32;;P(U), valeur de tension;;0.001000;0.000000;;4
+377;3;44053;U32;;P(U)_ valeur de tension_0;;0.001000;0.000000;p.u.;4
+378;3;44055;U32;;P(U)_ valeur de tension_1;;0.001000;0.000000;p.u.;4
+379;3;44057;U32;;P(U)_ valeur de tension_2;;0.001000;0.000000;p.u.;4
+380;3;44059;U32;;P(U)_ valeur de tension_3;;0.001000;0.000000;p.u.;4
+381;3;44061;U32;;P(U)_ valeur de tension_4;;0.001000;0.000000;p.u.;4
+382;3;44063;U32;;P(U)_ valeur de tension_5;;0.001000;0.000000;p.u.;4
+383;3;44065;U32;;P(U)_ valeur de tension_6;;0.001000;0.000000;p.u.;4
+384;3;44067;I32;;P(U), valeur de puissance active;;0.001000;0.000000;%;4
+385;3;44069;I32;;P(U)_ valeur de puissance active_0;;0.001000;0.000000;;4
+386;3;44071;I32;;P(U)_ valeur de puissance active_1;;0.001000;0.000000;;4
+387;3;44073;I32;;P(U)_ valeur de puissance active_2;;0.001000;0.000000;;4
+388;3;44075;I32;;P(U)_ valeur de puissance active_3;;0.001000;0.000000;;4
+389;3;44077;I32;;P(U)_ valeur de puissance active_4;;0.001000;0.000000;;4
+390;3;44079;I32;;P(U)_ valeur de puissance active_5;;0.001000;0.000000;;4
+391;3;44081;I32;;P(U)_ valeur de puissance active_6;;0.001000;0.000000;;4
+392;3;44083;U32;;P(U)_ filtre de valeur de consigne;;1.000000;0.000000;;4
+393;3;44085;U32;;P(U)_ temps de reglage filtre de valeur de consigne;;0.010000;0.000000;s;4
+394;3;44087;U32;;P(U)_ limitation du taux de changement;;1.000000;0.000000;;4
+395;3;44089;U32;;P(U)_ taux d_augmentation;;0.010000;0.000000;pct/s;4
+396;3;44091;U32;;P(U)_ taux de reduction;;0.010000;0.000000;pct/s;4
+397;3;44093;U32;;P(U)_ retart au declenchement;;1.000000;0.000000;s;4
+398;3;44095;U32;;Procedure de puissance reactive_ grandeur de reference pour consigne de puissance reactive;;1.000000;0.000000;;4
+399;3;44097;U32;;Consigne cos phi externe_ comportement de retombee_1;;1.000000;0.000000;;4
+400;3;44099;U32;;Consigne cos phi externe_ Timeout_1;;1.000000;0.000000;s;4
+401;3;44101;U32;;Consigne de puissance reactive_ filtre de valeur de consigne;;1.000000;0.000000;;4
+402;3;44103;U32;;Consigne de puissance reactive_ temps de reglage filtre de valeur de consigne;;0.010000;0.000000;s;4
+403;3;44105;U32;;Consigne de puissance reactive_ limitation du taux de changement;;1.000000;0.000000;;4
+404;3;44107;U32;;Consigne de puissance reactive_ taux d_augmentation;;0.010000;0.000000;pct/s;4
+405;3;44109;U32;;Consigne de puissance reactive_ taux de reduction;;0.010000;0.000000;pct/s;4
+406;3;44111;U32;;Consigne cos phi externe_ valeur de retombee du cos phi en cas de puissance active delivree;;0.000100;0.000000;;4
+407;3;44113;U32;;Consigne cos phi externe_ valeur de retombee du type d_excitation en cas de puissance active delivree;;1.000000;0.000000;;4
+408;3;44115;U32;;Consigne cos phi externe_ valeur de retombee du cos phi en cas de puissance active absorbee;;0.000100;0.000000;;4
+409;3;44117;U32;;Consigne cos phi externe_ valeur de retombee du type d_excitation en cas de puissance active absorbee;;1.000000;0.000000;;4
+410;3;44119;U32;;Consigne cos phi manuelle_ valeur de consigne cos phi en cas de consommation de puissance active;;0.000100;0.000000;;4
+411;3;44121;U32;;Consigne cos phi manuelle_ type d_excitation en cas de consommation de puissance active;;1.000000;0.000000;;4
+412;3;44123;U32;;Consigne cos phi_ filtre de valeur reelle pour valeur de mesure de puissance active_0;;1.000000;0.000000;;4
+413;3;44125;U32;;Consigne cos phi_ filtre de valeur reelle pour valeur de mesure de puissance active_1;;0.010000;0.000000;s;4
+414;3;44127;U32;;Consigne cos phi_ filtre de valeur de consigne;;1.000000;0.000000;;4
+415;3;44129;U32;;Consigne cos phi_ temps de reglage filtre de valeur de consigne;;0.010000;0.000000;s;4
+416;3;44131;U32;;Consigne cos phi_ limitation du taux de changement;;1.000000;0.000000;;4
+417;3;44133;U32;;Consigne cos phi_ taux d_augmentation;;0.010000;0.000000;pct/s;4
+418;3;44135;U32;;Consigne cos phi_ taux de reduction;;0.010000;0.000000;pct/s;4
+419;3;44141;U32;;Consigne cos phi externe_ valeur de consigne cos phi en cas de puissance active absorbee;;0.000100;0.000000;;4
+420;3;44143;U32;;Consigne cos phi externe_ type d_excitation en cas de puissance active absorbee;;1.000000;0.000000;;4
+421;3;44145;U32;;Q(P)_ nombre de points de reference utilises;;1.000000;0.000000;;4
+422;3;44147;I32;;Q(P), valeur de puissance active;;0.001000;0.000000;%;4
+423;3;44149;I32;;Q(P)_ valeur de puissance active_0;;0.001000;0.000000;;4
+424;3;44151;I32;;Q(P)_ valeur de puissance active_1;;0.001000;0.000000;;4
+425;3;44153;I32;;Q(P)_ valeur de puissance active_2;;0.001000;0.000000;;4
+426;3;44155;I32;;Q(P)_ valeur de puissance active_3;;0.001000;0.000000;;4
+427;3;44157;I32;;Q(P)_ valeur de puissance active_4;;0.001000;0.000000;;4
+428;3;44159;I32;;Q(P)_ valeur de puissance active_5;;0.001000;0.000000;;4
+429;3;44161;I32;;Q(P)_ valeur de puissance active_6;;0.001000;0.000000;;4
+430;3;44163;I32;;Q(P), valeur de puissance reactive;;0.001000;0.000000;%;4
+431;3;44165;I32;;Q(P)_ valeur de puissance reactive_0;;0.001000;0.000000;;4
+432;3;44167;I32;;Q(P)_ valeur de puissance reactive_1;;0.001000;0.000000;;4
+433;3;44169;I32;;Q(P)_ valeur de puissance reactive_2;;0.001000;0.000000;;4
+434;3;44171;I32;;Q(P)_ valeur de puissance reactive_3;;0.001000;0.000000;;4
+435;3;44173;I32;;Q(P)_ valeur de puissance reactive_4;;0.001000;0.000000;;4
+436;3;44175;I32;;Q(P)_ valeur de puissance reactive_5;;0.001000;0.000000;;4
+437;3;44177;I32;;Q(P)_ valeur de puissance reactive_6;;0.001000;0.000000;;4
+438;3;44179;U32;;Q(P)_ filtre de valeur de consigne;;1.000000;0.000000;;4
+439;3;44181;U32;;Q(P)_ temps de reglage du filtre de valeur de consigne;;0.010000;0.000000;s;4
+440;3;44183;U32;;Q(P)_ limitation du taux de changement;;1.000000;0.000000;;4
+441;3;44185;U32;;Q(P)_ taux d_augmentation;;0.010000;0.000000;pct/s;4
+442;3;44187;U32;;Q(P)_ taux de reduction;;0.010000;0.000000;pct/s;4
+443;3;44189;U32;;Q(P)_ retart au declenchement;;1.000000;0.000000;s;4
+444;3;44191;U32;;Q(U)_ nombre de points de reference utilises;;1.000000;0.000000;;4
+445;3;44193;U32;;Q(U)_ comportement de retombee en cas de consigne de tension de reference manquante;;1.000000;0.000000;;4
+446;3;44195;U32;;Q(U)_ tension de reference de retombee;;0.010000;0.000000;p.u.;4
+447;3;44197;U32;;Q(U)_ Timeout pour consigne de tension de reference manquante;;1.000000;0.000000;s;4
+448;3;44199;U32;;Q(U)_ filtre de valeur de consigne;;1.000000;0.000000;;4
+449;3;44201;U32;;Q(U)_ temps de reglage filtre de valeur de consigne;;1.000000;0.000000;s;4
+450;3;44203;U32;;Q(U)_ limitation du taux de changement;;1.000000;0.000000;;4
+451;3;44205;U32;;Q(U)_ taux d_augmentation;;0.010000;0.000000;pct/s;4
+452;3;44207;U32;;Q(U)_ taux de reduction;;0.010000;0.000000;pct/s;4
+453;3;44209;U32;;Q(U)_ retart au declenchement;;1.000000;0.000000;s;4
+454;3;44211;U32;;Q(U)_ Valeur prescrite externe de la tension de reference par unite_0;;0.001000;0.000000;p.u.;4
+455;3;44213;U32;;cos phi(P)_ nombre de points de reference utilises;;1.000000;0.000000;;4
+456;3;44215;U32;;cos phi(P), type d'excitation;;1.000000;0.000000;;4
+457;3;44217;U32;;cos phi(P)_ type d_excitation_0;;1.000000;0.000000;;4
+458;3;44219;U32;;cos phi(P)_ type d_excitation_1;;1.000000;0.000000;;4
+459;3;44221;U32;;cos phi(P)_ type d_excitation_2;;1.000000;0.000000;;4
+460;3;44223;U32;;cos phi(P), valeur de consigne cos phi;;0.000100;0.000000;;1
+461;3;44225;U32;;cos phi(P)_ valeur de consigne cos phi_0;;0.000100;0.000000;;4
+462;3;44227;U32;;cos phi(P)_ valeur de consigne cos phi_1;;0.000100;0.000000;;4
+463;3;44229;U32;;cos phi(P)_ valeur de consigne cos phi_2;;0.000100;0.000000;;4
+464;3;44231;I32;;cos phi(P), puissance active;;1.000000;0.000000;%;4
+465;3;44233;I32;;cos phi(P)_ puissance active_0;;1.000000;0.000000;;4
+466;3;44235;I32;;cos phi(P)_ puissance active_1;;1.000000;0.000000;;4
+467;3;44237;I32;;cos phi(P)_ puissance active_2;;1.000000;0.000000;;4
+468;3;44239;U32;;cos phi(P)_ filtre de valeur reelle pour la valeur de mesure de puissance active;;1.000000;0.000000;;4
+469;3;44241;U32;;cos phi(P)_ temps de reglage du filtre de valeur reelle;;0.010000;0.000000;s;4
+470;3;44243;U32;;cos phi(P)_ filtre de valeur de consigne;;1.000000;0.000000;;4
+471;3;44245;U32;;cos phi(P)_ temps de reglage filtre de valeur de consigne;;0.010000;0.000000;s;4
+472;3;44247;U32;;cos phi(P)_ limitation du taux de changement;;1.000000;0.000000;;4
+473;3;44249;U32;;cos phi(P)_ taux d_augmentation;;0.010000;0.000000;pct/s;4
+474;3;44251;U32;;cos phi(P)_ taux de reduction;;0.010000;0.000000;pct/s;4
+475;3;44253;U32;;cos phi(P)_ retart au declenchement;;1.000000;0.000000;s;4
+476;3;44255;U32;;cos phi(U)_ nombre de points de reference utilises;;1.000000;0.000000;;4
+477;3;44257;U32;;cos phi(U), valeur de tension;;0.001000;0.000000;;4
+478;3;44259;U32;;cos phi(U)_ valeur de tension_0;;0.001000;0.000000;p.u.;4
+479;3;44261;U32;;cos phi(U)_ valeur de tension_1;;0.001000;0.000000;p.u.;4
+480;3;44263;U32;;cos phi(U)_ valeur de tension_2;;0.001000;0.000000;p.u.;4
+481;3;44265;U32;;cos phi(U), type d'excitation;;1.000000;0.000000;;4
+482;3;44267;U32;;cos phi(U)_ type d_excitation_0;;1.000000;0.000000;;4
+483;3;44269;U32;;cos phi(U)_ type d_excitation_1;;1.000000;0.000000;;4
+484;3;44271;U32;;cos phi(U)_ type d_excitation_2;;1.000000;0.000000;;4
+485;3;44273;U32;;cos phi(U), valeur de consigne cos phi;;0.010000;0.000000;;1
+486;3;44275;U32;;cos phi(U)_ valeur de consigne cos phi_0;;0.010000;0.000000;;4
+487;3;44277;U32;;cos phi(U)_ valeur de consigne cos phi_1;;0.010000;0.000000;;4
+488;3;44279;U32;;cos phi(U)_ valeur de consigne cos phi_2;;0.010000;0.000000;;4
+489;3;44281;U32;;cos phi(U)_ filtre de valeur reelle pour la valeur de mesure de puissance active;;1.000000;0.000000;;4
+490;3;44283;U32;;cos phi(U)_ temps de reglage du filtre de valeur reelle;;0.010000;0.000000;s;4
+491;3;44285;U32;;cos phi(U)_ filtre de valeur de consigne;;1.000000;0.000000;;4
+492;3;44287;U32;;cos phi(U)_ temps de reglage du filtre de valeur de consigne;;0.010000;0.000000;s;4
+493;3;44289;U32;;cos phi(U)_ limitation du taux de changement;;1.000000;0.000000;;4
+494;3;44291;U32;;cos phi(U)_ taux d_augmentation;;0.010000;0.000000;pct/s;4
+495;3;44293;U32;;cos phi(U)_ taux de reduction;;0.010000;0.000000;pct/s;4
+496;3;44295;U32;;cos phi(U)_ retart au declenchement;;1.000000;0.000000;s;4
+497;3;44297;U32;;Surveillance de tension_ seuil maximum superieur;;0.001000;0.000000;p.u.;4
+498;3;44299;U32;;Surveillance de tension_ seuil maximum moyen;;0.001000;0.000000;p.u.;4
+499;3;44301;U32;;Surveillance de tension_ seuil maximum inferieur;;0.001000;0.000000;p.u.;4
+500;3;44303;U32;;Surveillance de tension_ temps de declenchement seuil maximum superieur;;1.000000;0.000000;ms;4
+501;3;44305;U32;;Surveillance de tension_ seuil minimum inferieur;;0.001000;0.000000;p.u.;4
+502;3;44307;U32;;Surveillance de tension_ seuil minimum moyen;;0.001000;0.000000;p.u.;4
+503;3;44309;U32;;Surveillance de tension_ seuil minimum superieur;;0.001000;0.000000;p.u.;4
+504;3;44311;U32;;Tension maximum de reconnexion;;0.001000;0.000000;p.u.;4
+505;3;44313;U32;;Tension minimum de reconnexion;;0.001000;0.000000;p.u.;4
+506;3;44315;U32;;Surveillance de tension_ seuil de tension de crete;;0.001000;0.000000;p.u.;4
+507;3;44317;U32;;Surveillance de tension_ temps de declenchement seuil de tension de crete;;0.001000;0.000000;ms;4
+508;3;44319;U32;;Soutien dynamique du reseau_ seuil de surtension pour courant nul;;0.010000;0.000000;p.u.;4
+509;3;44321;U32;;Soutien dynamique du reseau_ seuil de sous-tension pour courant nul;;0.010000;0.000000;p.u.;4
+510;3;44323;U32;;Soutien dynamique du reseau_ tension d hysteresis;;0.010000;0.000000;p.u.;4
+511;3;44325;U32;;Soutien dynamique du reseau_ moyennage pour le mode statique de courant reactif;;1.000000;0.000000;;4
+512;3;44327;U32;;Soutien dynamique du reseau_ seuil de surtension pour courant reactif;;0.010000;0.000000;p.u.;4
+513;3;44329;U32;;Soutien dynamique du reseau_ seuil de sous-tension pour courant reactif;;0.010000;0.000000;p.u.;4
+514;3;44331;U32;;Soutien dynamique du reseau_ hauteur de saut de tension;;0.010000;0.000000;p.u.;4
+515;3;44333;U32;;Courbe caract. P(f);;1.000000;0.000000;;4
+516;3;44335;U32;;P(f)_ grandeur de reference pour puissance active en cas de surfrequence;;1.000000;0.000000;;4
+517;3;44337;U32;;P(f)_ grandeur de reference pour puissance active en cas de sous-frequence;;1.000000;0.000000;;4
+518;3;44339;U32;;P(f)_ temps de reglage;;0.010000;0.000000;s;4
+519;3;44341;U32;;P(f)_ hysteresis en cas de surfrequence;;1.000000;0.000000;;4
+520;3;44343;U32;;P(f)_ hysteresis en cas de sous-frequence;;1.000000;0.000000;;4
+521;3;44345;U32;;P(f), surfrequence de coude;;0.001000;0.000000;Hz;4
+522;3;44347;U32;;P(f)_ surfrequence de coude_0;;0.001000;0.000000;Hz;4
+523;3;44349;U32;;P(f)_ surfrequence de coude_1;;0.001000;0.000000;Hz;4
+524;3;44351;I32;;P(f), modification de la puissance active par Hz en cas de surfrequence;;0.001000;0.000000;%;4
+525;3;44353;I32;;P(f)_ modification de la puissance active par Hz en cas de surfrequence_0;;0.001000;0.000000;;4
+526;3;44355;I32;;P(f)_ modification de la puissance active par Hz en cas de surfrequence_1;;0.001000;0.000000;;4
+527;3;44357;I32;;P(f)_ surfrequence de reinitialisation;;0.001000;0.000000;Hz;4
+528;3;44359;I32;;P(f), sous-frequence de coude;;0.001000;0.000000;Hz;4
+529;3;44361;I32;;P(f)_ sous-frequence de coude_0;;0.001000;0.000000;Hz;4
+530;3;44363;I32;;P(f)_ sous-frequence de coude_1;;0.001000;0.000000;Hz;4
+531;3;44365;I32;;P(f), modification de la puissance active par Hz en cas de sous-frequence;;0.001000;0.000000;%;4
+532;3;44367;I32;;P(f)_ modification de la puissance active par Hz en cas de sous-frequence_0;;0.001000;0.000000;;4
+533;3;44369;I32;;P(f)_ modification de la puissance active par Hz en cas de sous-frequence_1;;0.001000;0.000000;;4
+534;3;44371;I32;;P(f)_ sous-frequence de reinitialisation;;0.001000;0.000000;Hz;4
+535;3;44373;U32;;P(f)_ retart au declenchement;;1.000000;0.000000;ms;4
+536;3;44375;U32;;P(f)_ temps de poursuite;;1.000000;0.000000;s;4
+537;3;44377;U32;;Detection de reseau en oelotage_ etat de la surveillance de frequence;;1.000000;0.000000;;4
+538;3;44379;U32;;Detection de reseau en oelotage_ temps de declenchement de la surveillance de frequence;;1.000000;0.000000;ms;4
+539;3;44381;I32;;Puissance active nominale WMaxOut;;1.000000;0.000000;W;4
+540;3;44383;I32;;Puissance active nominale WMaxIn;;1.000000;0.000000;W;4
+541;3;44389;U32;;Puissance apparente nominale VAMaxOut;;1.000000;0.000000;VA;4
+542;3;44391;U32;;Puissance apparente nominale VAMaxIn;;1.000000;0.000000;VA;4
+543;3;44393;I32;;Puissance reactive nominale VArMaxQ1;;1.000000;0.000000;VAr;4
+544;3;44395;I32;;Puissance reactive nominale VArMaxQ2;;1.000000;0.000000;VAr;4
+545;3;44397;I32;;Puissance reactive nominale VArMaxQ3;;1.000000;0.000000;VAr;4
+546;3;44399;I32;;Puissance reactive nominale VArMaxQ4;;1.000000;0.000000;VAr;4
+547;3;44401;I32;;Puissance reactive nominale VArMaxZerWQ1;;1.000000;0.000000;VAr;4
+548;3;44403;I32;;Puissance reactive nominale VArMaxZerWQ2;;1.000000;0.000000;VAr;4
+549;3;44405;I32;;Puissance reactive nominale VArMaxZerWQ3;;1.000000;0.000000;VAr;4
+550;3;44407;I32;;Puissance reactive nominale VArMaxZerWQ4;;1.000000;0.000000;VAr;4
+551;3;44409;U32;;cos phi nominal PFMinQ1;;0.000100;0.000000;;4
+552;3;44411;U32;;cos phi nominal PFMinQ2;;0.000100;0.000000;;4
+553;3;44413;U32;;cos phi nominal PFMinQ3;;0.000100;0.000000;;4
+554;3;44415;U32;;cos phi nominal PFMinQ4;;0.000100;0.000000;;4
+555;3;44417;U32;;Detection de reseau en oelotage_ etat de la detection d asymetrie;;1.000000;0.000000;;4
+556;3;44419;U32;;Detection de reseau en oelotage_ symetrie admissible du reseau;;1.000000;0.000000;pct;4
+557;3;44421;U32;;Detection de reseau en oelotage_ temps de declenchement de la detection d_asymetrie;;1.000000;0.000000;ms;4
+558;3;44429;I32;;Limite puissance effective normalisee via commande installation par distributeur direct;;0.010000;0.000000;%;1
+559;3;44459;U32;;Q(U)_ Valeur prescrite externe de la tension de reference par unite_1;;0.001000;0.000000;p.u.;4
+560;3;44461;U32;;Consigne de puissance active externe 2_ filtre de valeur de consigne;;1.000000;0.000000;;4
+561;3;44463;U32;;Consigne de puissance active externe 2_ limitation du taux de changement;;1.000000;0.000000;;4
+562;3;44465;U32;;Consigne de puissance active externe 2_ taux d_augmentation;;0.010000;0.000000;pct/s;4
+563;3;44467;U32;;Consigne de puissance active externe 2_ taux de reduction;;0.010000;0.000000;pct/s;4
+564;3;44469;I32;;Q(P)_ valeur de puissance active_7;;0.001000;0.000000;;4
+565;3;44473;I32;;Q(P)_ valeur de puissance reactive_7;;0.001000;0.000000;;4
+566;3;44477;U32;;Q(U)_ Temps de reglage du filtre de valeur de consigne;;0.010000;0.000000;s;4
+567;3;44479;U32;;Mode de sensibilite phi la frequence (FSM);;1.000000;0.000000;;4
+568;3;44493;I32;;Limite puissance alimentation via cde install.;;1.000000;0.000000;W;4
+569;3;44495;U32;;Tension d'activation maximale apres redemarrage;;0.001000;0.000000;;1
+570;3;44497;U32;;Tension d'activation minimale apres redemarrage;;0.001000;0.000000;;1
+571;3;44499;U32;;Frequence d'activation maximale apres redemarrage;;0.010000;0.000000;Hz;1
+572;3;44501;U32;;Frequence d'activation minimale apres redemarrage;;0.010000;0.000000;Hz;1
+573;3;44503;U32;;Frequence d'activation maximale apres coupure par surfrequence;;0.010000;0.000000;Hz;1
+574;3;44505;U32;;Limitation de la puissance active en %;;0.010000;0.000000;%;1
+575;3;44511;U32;;Prereglage de la courbe caracteristique Q(U);;1.000000;0.000000;;4
+576;3;44515;U32;;Consigne de puissance active manuelle en %;;1.000000;0.000000;;1
+577;3;44517;U32;;Consigne de puissance active manuelle en W;;1.000000;0.000000;;1
+578;3;44519;U32;;Mode de sensibilite a la frequence (FSM), puissance active de reference pour le decalage de la puissance active;;1.000000;0.000000;;4
+579;3;44521;U32;;Mode de sensibilite a la frequence (FSM), surfrequence de coupure;;0.001000;0.000000;Hz;4
+580;3;44523;U32;;Mode de sensibilite a la frequence (FSM), surfrequence de coupure;;0.001000;0.000000;Hz;4
+581;3;44525;U32;;Mode de sensibilite a la frequence (FSM), surfrequence de coupure;;0.001000;0.000000;Hz;4
+582;3;44527;I32;;Mode de sensibilite a la frequence (FSM), decalage de la puissance active par Hz en cas de surfrequence;;0.001000;0.000000;%;4
+583;3;44529;I32;;Mode de sensibilite a la frequence (FSM), decalage de la puissance active par Hz en cas de surfrequence;;0.001000;0.000000;%;4
+584;3;44531;I32;;Mode de sensibilite a la frequence (FSM), decalage de la puissance active par Hz en cas de surfrequence;;0.001000;0.000000;%;4
+585;3;44533;U32;;Mode de sensibilite a la frequence (FSM), valeur limite pour l'activation en cas de surfrequence;;0.001000;0.000000;Hz;1
+586;3;44535;U32;;Mode de sensibilite a la frequence (FSM), sous-frequence de coupure;;0.001000;0.000000;Hz;4
+587;3;44537;U32;;Mode de sensibilite a la frequence (FSM), sous-frequence de coupure;;0.001000;0.000000;Hz;4
+588;3;44539;U32;;Mode de sensibilite a la frequence (FSM), sous-frequence de coupure;;0.001000;0.000000;Hz;4
+589;3;44541;I32;;Mode de sensibilite a la frequence (FSM), decalage de la puissance active par Hz en cas de sous-frequence;;0.001000;0.000000;%;4
+590;3;44543;I32;;Mode de sensibilite a la frequence (FSM), decalage de la puissance active par Hz en cas de sous-frequence;;0.001000;0.000000;%;4
+591;3;44545;I32;;Mode de sensibilite a la frequence (FSM), decalage de la puissance active par Hz en cas de sous-frequence;;0.001000;0.000000;%;4
+592;3;44547;U32;;Mode de sensibilite a la frequence (FSM), valeur limite pour l'activation en cas de sous-frequence;;0.001000;0.000000;Hz;1
+593;3;44549;U32;;Mode de sensibilite a la frequence (FSM), filtre de valeur reelle pour la valeur de mesure de la frequence;;1.000000;0.000000;;4
+594;3;44551;U32;;Mode de sensibilite a la frequence (FSM), temps de reglage du filtre de valeur reelle pour la valeur de mesure de la frequence;;0.010000;0.000000;s;4
+595;3;44553;U32;;Mode de sensibilite a la puissance (FSM), puissance de reserve rapportee a la puissance active disponible;;0.010000;0.000000;%;4
+596;3;44555;U32;;Mode de sensibilite a la puissance (FSM), filtre pour la puissance active disponible;;1.000000;0.000000;;4
+597;3;44557;U32;;Mode de sensibilite a la frequence (FSM), temps de reglage du filtre pour la puissance active disponible;;0.010000;0.000000;s;4
+598;3;44559;U32;;Mode de sensibilite a la frequence (FSM), limitation de la vitesse de variation de la puissance active disponible;;1.000000;0.000000;;1
+599;3;44561;U32;;Mode de sensibilite a la frequence (FSM), taux d'augmentation de la puissance active disponible;;0.010000;0.000000;;4
+600;3;44563;U32;;Mode de sensibilite a la frequence (FSM), taux d'abaissement de la puissance active disponible;;0.010000;0.000000;;4
+601;3;44565;U32;;Mode de sensibilite a la frequence (FSM), filtre de valeur de consigne pour le decalage de la puissance active;;1.000000;0.000000;;1
+602;3;44567;U32;;Mode de sensibilite a la frequence (FSM), temps de reglage du filtre de valeur de consigne pour le decalage de la puissance active;;0.010000;0.000000;s;1
+603;3;44569;U32;;Mode de sensibilite a la frequence (FSM), limitation de la vitesse de variation du decalage de la puissance active;;1.000000;0.000000;;1
+604;3;44571;U32;;Mode de sensibilite a la frequence (FSM), taux d'augmentation du decalage de la puissance active;;0.010000;0.000000;;4
+605;3;44573;U32;;Mode de sensibilite a la frequence (FSM), taux d'abaissement du decalage de la puissance active;;0.010000;0.000000;;4
+606;3;44575;U32;;Mode de sensibilite a la frequence (FSM), puissance active de base;;1.000000;0.000000;;4
+607;3;44577;U32;;Control of the plant by using external controller;;1.000000;0.000000;;4
+608;3;44579;U32;;Integral local frequency (ILF), reset via Modbus;;1.000000;0.000000;;4
+609;4;40002;U16;;ID;;1.000000;0.000000;;4
+610;4;40003;U16;;L;;1.000000;0.000000;;4
+611;4;40004;U16;;Mn;;1.000000;0.000000;;4
+612;4;40020;U16;;Md;;1.000000;0.000000;;4
+613;4;40036;U16;;Opt;;1.000000;0.000000;;4
+614;4;40044;U16;;Vr;;1.000000;0.000000;;4
+615;4;40052;U16;;SN;;1.000000;0.000000;;4
+616;4;40068;U16;;DA;;1.000000;0.000000;;1
+617;4;40069;U16;;Pad;;1.000000;0.000000;;4
+618;4;40070;U16;;ID;;1.000000;0.000000;;4
+619;4;40071;U16;;L;;1.000000;0.000000;;4
+620;4;40072;U16;;Conn_WinTms;;1.000000;0.000000;;1
+621;4;40073;U16;;Conn_RvrtTms;;1.000000;0.000000;;1
+622;4;40074;U16;;Conn;;1.000000;0.000000;;1
+623;4;40075;U16;;WMaxLimPct;;1.000000;0.000000;;1
+624;4;40076;U16;;WMaxLimPct_WinTms;;1.000000;0.000000;;1
+625;4;40077;U16;;WMaxLimPct_RvrtTms;CMD_REVERT_TIME_S;1.000000;0.000000;;1
+626;4;40078;U16;;WMaxLimPct_RmpTms;CMD_RAMP_TIME_S;1.000000;0.000000;;1
+627;4;40079;U16;;WMaxLim_Ena;;1.000000;0.000000;;1
+628;4;40080;U16;;OutPFSet;CMD_PF;1.000000;0.000000;;1
+629;4;40081;U16;;OutPFSet_WinTms;;1.000000;0.000000;;1
+630;4;40082;U16;;OutPFSet_RvrtTms;CMD_PF_REVERT_TIME_S;1.000000;0.000000;;1
+631;4;40083;U16;;OutPFSet_RmpTms;CMD_PF_RAMP_TIME_S;1.000000;0.000000;;1
+632;4;40084;U16;;OutPFSet_Ena;CMD_PF_ENA;1.000000;0.000000;;1
+633;4;40085;U16;;VArWMaxPct;;1.000000;0.000000;;1
+634;4;40086;U16;;VArMaxPct;;1.000000;0.000000;;1
+635;4;40087;U16;;VArAvalPct;;1.000000;0.000000;;1
+636;4;40088;U16;;VArPct_WinTms;;1.000000;0.000000;;1
+637;4;40089;U16;;VArPct_RvrtTms;CMD_Q_REVERT_TIME_S;1.000000;0.000000;;1
+638;4;40090;U16;;VArPct_RmpTms;CMD_Q_RAMP_TIME_S;1.000000;0.000000;;1
+639;4;40091;U16;;VArPct_Mod;CMD_Q_MODE;1.000000;0.000000;;1
+640;4;40092;U16;;VArPct_Ena;CMD_Q_ENA;1.000000;0.000000;;1
+641;4;40093;U16;;WMaxLimPct_SF;;1.000000;0.000000;;4
+642;4;40094;U16;;OutPFSet_SF;;1.000000;0.000000;;4
+643;4;40095;U16;;VArPct_SF;;1.000000;0.000000;;4
+644;4;40096;U16;;ID;;1.000000;0.000000;;4
+645;4;40097;U16;;L;;1.000000;0.000000;;4
+646;4;40098;U16;;ACType;;1.000000;0.000000;;4
+647;4;40099;U16;;St;;1.000000;0.000000;;4
+648;4;40100;U16;;InvSt;;1.000000;0.000000;;4
+649;4;40101;U16;;ConnSt;;1.000000;0.000000;;4
+650;4;40102;U16;;Alrm;;1.000000;0.000000;;4
+651;4;40104;U16;;DERMode;;1.000000;0.000000;;4
+652;4;40106;U16;;W;;1.000000;0.000000;;4
+653;4;40107;U16;;VA;;1.000000;0.000000;;4
+654;4;40108;U16;;Var;;1.000000;0.000000;;4
+655;4;40109;U16;;PF;;1.000000;0.000000;;4
+656;4;40110;U16;;A;;1.000000;0.000000;;4
+657;4;40111;U16;;LLV;;1.000000;0.000000;;4
+658;4;40112;U16;;LNV;;1.000000;0.000000;;4
+659;4;40113;U16;;Hz;;1.000000;0.000000;;4
+660;4;40115;U16;;TotWhInj;;1.000000;0.000000;;4
+661;4;40119;U16;;TotWhAbs;;1.000000;0.000000;;4
+662;4;40123;U16;;TotVarhInj;;1.000000;0.000000;;4
+663;4;40127;U16;;TotVarhAbs;;1.000000;0.000000;;4
+664;4;40131;U16;;TmpAmb;;1.000000;0.000000;;4
+665;4;40132;U16;;TmpCab;;1.000000;0.000000;;4
+666;4;40133;U16;;TmpSnk;;1.000000;0.000000;;4
+667;4;40134;U16;;TmpTrns;;1.000000;0.000000;;4
+668;4;40135;U16;;TmpSw;;1.000000;0.000000;;4
+669;4;40136;U16;;TmpOt;;1.000000;0.000000;;4
+670;4;40137;U16;;WL1;;1.000000;0.000000;;4
+671;4;40138;U16;;VAL1;;1.000000;0.000000;;4
+672;4;40139;U16;;VarL1;;1.000000;0.000000;;4
+673;4;40140;U16;;PFL1;;1.000000;0.000000;;4
+674;4;40141;U16;;AL1;;1.000000;0.000000;;4
+675;4;40142;U16;;VL1L2;;1.000000;0.000000;;4
+676;4;40143;U16;;VL1;;1.000000;0.000000;;4
+677;4;40144;U16;;TotWhInjL1;;1.000000;0.000000;;4
+678;4;40148;U16;;TotWhAbsL1;;1.000000;0.000000;;4
+679;4;40152;U16;;TotVarhInjL1;;1.000000;0.000000;;4
+680;4;40156;U16;;TotVarhAbsL1;;1.000000;0.000000;;4
+681;4;40160;U16;;WL2;;1.000000;0.000000;;4
+682;4;40161;U16;;VAL2;;1.000000;0.000000;;4
+683;4;40162;U16;;VarL2;;1.000000;0.000000;;4
+684;4;40163;U16;;PFL2;;1.000000;0.000000;;4
+685;4;40164;U16;;AL2;;1.000000;0.000000;;4
+686;4;40165;U16;;VL2L3;;1.000000;0.000000;;4
+687;4;40166;U16;;VL2;;1.000000;0.000000;;4
+688;4;40167;U16;;TotWhInjL2;;1.000000;0.000000;;4
+689;4;40171;U16;;TotWhAbsL2;;1.000000;0.000000;;4
+690;4;40175;U16;;TotVarhInjL2;;1.000000;0.000000;;4
+691;4;40179;U16;;TotVarhAbsL2;;1.000000;0.000000;;4
+692;4;40183;U16;;WL3;;1.000000;0.000000;;4
+693;4;40184;U16;;VAL3;;1.000000;0.000000;;4
+694;4;40185;U16;;VarL3;;1.000000;0.000000;;4
+695;4;40186;U16;;PFL3;;1.000000;0.000000;;4
+696;4;40187;U16;;AL3;;1.000000;0.000000;;4
+697;4;40188;U16;;VL3L1;;1.000000;0.000000;;4
+698;4;40189;U16;;VL3;;1.000000;0.000000;;4
+699;4;40190;U16;;TotWhInjL3;;1.000000;0.000000;;4
+700;4;40194;U16;;TotWhAbsL3;;1.000000;0.000000;;4
+701;4;40198;U16;;TotVarhInjL3;;1.000000;0.000000;;4
+702;4;40202;U16;;TotVarhAbsL3;;1.000000;0.000000;;4
+703;4;40206;U16;;ThrotPct;;1.000000;0.000000;;4
+704;4;40207;U16;;ThrotSrc;;1.000000;0.000000;;4
+705;4;40209;U16;;A_SF;;1.000000;0.000000;;4
+706;4;40210;U16;;V_SF;;1.000000;0.000000;;4
+707;4;40211;U16;;Hz_SF;;1.000000;0.000000;;4
+708;4;40212;U16;;W_SF;;1.000000;0.000000;;4
+709;4;40213;U16;;PF_SF;;1.000000;0.000000;;4
+710;4;40214;U16;;VA_SF;;1.000000;0.000000;;4
+711;4;40215;U16;;Var_SF;;1.000000;0.000000;;4
+712;4;40216;U16;;TotWh_SF;;1.000000;0.000000;;4
+713;4;40217;U16;;TotVarh_SF;;1.000000;0.000000;;4
+714;4;40218;U16;;Tmp_SF;;1.000000;0.000000;;4
+715;4;40219;U16;;MnAlrmInfo;;1.000000;0.000000;;4
+716;4;40251;U16;;ID;;1.000000;0.000000;;4
+717;4;40252;U16;;L;;1.000000;0.000000;;4
+718;4;40253;U16;;WMaxRtg;;1.000000;0.000000;;4
+719;4;40254;U16;;WOvrExtRtg;;1.000000;0.000000;;4
+720;4;40255;U16;;WOvrExtRtgPF;;1.000000;0.000000;;4
+721;4;40256;U16;;WUndExtRtg;;1.000000;0.000000;;4
+722;4;40257;U16;;WUndExtRtgPF;;1.000000;0.000000;;4
+723;4;40258;U16;;VAMaxRtg;;1.000000;0.000000;;4
+724;4;40259;U16;;VarMaxInjRtg;;1.000000;0.000000;;4
+725;4;40260;U16;;VarMaxAbsRtg;;1.000000;0.000000;;4
+726;4;40261;U16;;WChaRteMaxRtg;;1.000000;0.000000;;4
+727;4;40262;U16;;WDisChaRteMaxRtg;;1.000000;0.000000;;4
+728;4;40263;U16;;VAChaRteMaxRtg;;1.000000;0.000000;;4
+729;4;40264;U16;;VADisChaRteMaxRtg;;1.000000;0.000000;;4
+730;4;40265;U16;;VNomRtg;;1.000000;0.000000;;4
+731;4;40266;U16;;VMaxRtg;;1.000000;0.000000;;4
+732;4;40267;U16;;VMinRtg;;1.000000;0.000000;;4
+733;4;40268;U16;;AMaxRtg;;1.000000;0.000000;;4
+734;4;40269;U16;;PFOvrExtRtg;;1.000000;0.000000;;4
+735;4;40270;U16;;PFUndExtRtg;;1.000000;0.000000;;4
+736;4;40271;U16;;ReactSusceptRtg;;1.000000;0.000000;;4
+737;4;40272;U16;;NorOpCatRtg;;1.000000;0.000000;;4
+738;4;40273;U16;;AbnOpCatRtg;;1.000000;0.000000;;4
+739;4;40274;U16;;CtrlModes;;1.000000;0.000000;;4
+740;4;40276;U16;;IntIslandCatRtg;;1.000000;0.000000;;4
+741;4;40277;U16;;WMax;;1.000000;0.000000;;1
+742;4;40278;U16;;WMaxOvrExt;;1.000000;0.000000;;1
+743;4;40279;U16;;WOvrExtPF;;1.000000;0.000000;;1
+744;4;40280;U16;;WMaxUndExt;;1.000000;0.000000;;1
+745;4;40281;U16;;WUndExtPF;;1.000000;0.000000;;1
+746;4;40282;U16;;VAMax;;1.000000;0.000000;;1
+747;4;40283;U16;;VarMaxInj;;1.000000;0.000000;;1
+748;4;40284;U16;;VarMaxAbs;;1.000000;0.000000;;1
+749;4;40285;U16;;WChaRteMax;;1.000000;0.000000;;1
+750;4;40286;U16;;WDisChaRteMax;;1.000000;0.000000;;1
+751;4;40287;U16;;VAChaRteMax;;1.000000;0.000000;;1
+752;4;40288;U16;;VADisChaRteMax;;1.000000;0.000000;;1
+753;4;40289;U16;;VNom;;1.000000;0.000000;;1
+754;4;40290;U16;;VMax;;1.000000;0.000000;;1
+755;4;40291;U16;;VMin;;1.000000;0.000000;;1
+756;4;40292;U16;;AMax;;1.000000;0.000000;;1
+757;4;40293;U16;;PFOvrExt;;1.000000;0.000000;;1
+758;4;40294;U16;;PFUndExt;;1.000000;0.000000;;1
+759;4;40295;U16;;IntIslandCat;;1.000000;0.000000;;1
+760;4;40296;U16;;W_SF;;1.000000;0.000000;;4
+761;4;40297;U16;;PF_SF;;1.000000;0.000000;;4
+762;4;40298;U16;;VA_SF;;1.000000;0.000000;;4
+763;4;40299;U16;;Var_SF;;1.000000;0.000000;;4
+764;4;40300;U16;;V_SF;;1.000000;0.000000;;4
+765;4;40301;U16;;A_SF;;1.000000;0.000000;;4
+766;4;40302;U16;;S_SF;;1.000000;0.000000;;4
+767;4;40303;U16;;ID;;1.000000;0.000000;;4
+768;4;40304;U16;;L;;1.000000;0.000000;;4
+769;4;40305;U16;;ES;;1.000000;0.000000;;1
+770;4;40306;U16;;ESVHi;;1.000000;0.000000;;1
+771;4;40307;U16;;ESVLo;;1.000000;0.000000;;1
+772;4;40308;U16;;ESHzHi;;1.000000;0.000000;;1
+773;4;40310;U16;;ESHzLo;;1.000000;0.000000;;1
+774;4;40312;U16;;ESDlyTms;;1.000000;0.000000;;1
+775;4;40314;U16;;ESRndTms;;1.000000;0.000000;;1
+776;4;40316;U16;;ESRmpTms;;1.000000;0.000000;;1
+777;4;40318;U16;;ESDlyRemTms;;1.000000;0.000000;;4
+778;4;40320;U16;;V_SF;;1.000000;0.000000;;4
+779;4;40321;U16;;Hz_SF;;1.000000;0.000000;;4
+780;4;40322;U16;;ID;;1.000000;0.000000;;4
+781;4;40323;U16;;L;;1.000000;0.000000;;4
+782;4;40324;U16;;PFWInjEna;;1.000000;0.000000;;1
+783;4;40325;U16;;PFWInjEnaRvrt;;1.000000;0.000000;;1
+784;4;40326;U16;;PFWInjRvrtTms;;1.000000;0.000000;;1
+785;4;40328;U16;;PFWInjRvrtRem;;1.000000;0.000000;;4
+786;4;40330;U16;;PFWAbsEna;;1.000000;0.000000;;1
+787;4;40331;U16;;PFWAbsEnaRvrt;;1.000000;0.000000;;1
+788;4;40332;U16;;PFWAbsRvrtTms;;1.000000;0.000000;;1
+789;4;40334;U16;;PFWAbsRvrtRem;;1.000000;0.000000;;4
+790;4;40336;U16;;WMaxLimPctEna;;1.000000;0.000000;;1
+791;4;40337;U16;;WMaxLimPct;;1.000000;0.000000;;1
+792;4;40338;U16;;WMaxLimPctRvrt;;1.000000;0.000000;;1
+793;4;40339;U16;;WMaxLimPctEnaRvrt;;1.000000;0.000000;;1
+794;4;40340;U16;;WMaxLimPctRvrtTms;;1.000000;0.000000;;1
+795;4;40342;U16;;WMaxLimPctRvrtRem;;1.000000;0.000000;;4
+796;4;40344;U16;;WSetEna;;1.000000;0.000000;;1
+797;4;40345;U16;;WSetMod;;1.000000;0.000000;;1
+798;4;40346;U16;;WSet;;1.000000;0.000000;;1
+799;4;40348;U16;;WSetRvrt;;1.000000;0.000000;;1
+800;4;40350;U16;;WSetPct;;1.000000;0.000000;;1
+801;4;40351;U16;;WSetPctRvrt;;1.000000;0.000000;;1
+802;4;40352;U16;;WSetEnaRvrt;;1.000000;0.000000;;1
+803;4;40353;U16;;WSetRvrtTms;;1.000000;0.000000;;1
+804;4;40355;U16;;WSetRvrtRem;;1.000000;0.000000;;4
+805;4;40357;U16;;VarSetEna;;1.000000;0.000000;;1
+806;4;40358;U16;;VarSetMod;;1.000000;0.000000;;1
+807;4;40359;U16;;VarSetPri;;1.000000;0.000000;;1
+808;4;40360;U16;;VarSet;;1.000000;0.000000;;1
+809;4;40362;U16;;VarSetRvrt;;1.000000;0.000000;;1
+810;4;40364;U16;;VarSetPct;;1.000000;0.000000;;1
+811;4;40365;U16;;VarSetPctRvrt;;1.000000;0.000000;;1
+812;4;40366;U16;;VarSetEnaRvrt;;1.000000;0.000000;;1
+813;4;40367;U16;;VarSetRvrtTms;;1.000000;0.000000;;1
+814;4;40369;U16;;VarSetRvrtRem;;1.000000;0.000000;;4
+815;4;40371;U16;;WRmp;;1.000000;0.000000;;1
+816;4;40372;U16;;WRmpRef;;1.000000;0.000000;;1
+817;4;40373;U16;;VarRmp;;1.000000;0.000000;;1
+818;4;40374;U16;;AntiIslEna;;1.000000;0.000000;;1
+819;4;40375;U16;;PF_SF;;1.000000;0.000000;;4
+820;4;40376;U16;;WMaxLimPct_SF;;1.000000;0.000000;;4
+821;4;40377;U16;;WSet_SF;;1.000000;0.000000;;4
+822;4;40378;U16;;WSetPct_SF;;1.000000;0.000000;;4
+823;4;40379;U16;;VarSet_SF;;1.000000;0.000000;;4
+824;4;40380;U16;;VarSetPct_SF;;1.000000;0.000000;;4
+825;4;40381;U16;;PFWInj.PF;;1.000000;0.000000;;1
+826;4;40382;U16;;PFWInj.Ext;;1.000000;0.000000;;1
+827;4;40383;U16;;PFWInjRvrt.PF;;1.000000;0.000000;;1
+828;4;40384;U16;;PFWInjRvrt.Ext;;1.000000;0.000000;;1
+829;4;40385;U16;;PFWAbs.PF;;1.000000;0.000000;;1
+830;4;40386;U16;;PFWAbs.Ext;;1.000000;0.000000;;1
+831;4;40387;U16;;PFWAbsRvrt.PF;;1.000000;0.000000;;1
+832;4;40388;U16;;PFWAbsRvrt.Ext;;1.000000;0.000000;;1
+833;4;40389;U16;;ID;;1.000000;0.000000;;4
+834;4;40390;U16;;L;;1.000000;0.000000;;4
+835;4;40391;U16;;Ena;;1.000000;0.000000;;1
+836;4;40392;U16;;AdptCrvReq;;1.000000;0.000000;;1
+837;4;40393;U16;;AdptCrvRslt;;1.000000;0.000000;;4
+838;4;40394;U16;;NPt;;1.000000;0.000000;;4
+839;4;40395;U16;;NCrv;;1.000000;0.000000;;4
+840;4;40396;U16;;RvrtTms;;1.000000;0.000000;;1
+841;4;40398;U16;;RvrtRem;;1.000000;0.000000;;4
+842;4;40400;U16;;RvrtCrv;;1.000000;0.000000;;1
+843;4;40401;U16;;V_SF;;1.000000;0.000000;;4
+844;4;40402;U16;;DeptRef_SF;;1.000000;0.000000;;4
+845;4;40403;U16;;RspTms_SF;;1.000000;0.000000;;4
+846;4;40404;U16;;Crv.1.ActPt;;1.000000;0.000000;;1
+847;4;40405;U16;;Crv.1.DeptRef;;1.000000;0.000000;;1
+848;4;40406;U16;;Crv.1.Pri;;1.000000;0.000000;;1
+849;4;40407;U16;;Crv.1.VRef;;1.000000;0.000000;;1
+850;4;40408;U16;;Crv.1.VRefAuto;;1.000000;0.000000;;4
+851;4;40409;U16;;Crv.1.VRefAutoEna;;1.000000;0.000000;;1
+852;4;40410;U16;;Crv.1.VRefAutoTms;;1.000000;0.000000;;1
+853;4;40411;U16;;Crv.1.RspTms;;1.000000;0.000000;;1
+854;4;40413;U16;;Crv.1.ReadOnly;;1.000000;0.000000;;4
+855;4;40414;U16;;Crv.1.Pt.1.V;;1.000000;0.000000;;1
+856;4;40415;U16;;Crv.1.Pt.1.Var;;1.000000;0.000000;;1
+857;4;40416;U16;;Crv.1.Pt.2.V;;1.000000;0.000000;;1
+858;4;40417;U16;;Crv.1.Pt.2.Var;;1.000000;0.000000;;1
+859;4;40418;U16;;Crv.1.Pt.3.V;;1.000000;0.000000;;1
+860;4;40419;U16;;Crv.1.Pt.3.Var;;1.000000;0.000000;;1
+861;4;40420;U16;;Crv.1.Pt.4.V;;1.000000;0.000000;;1
+862;4;40421;U16;;Crv.1.Pt.4.Var;;1.000000;0.000000;;1
+863;4;40422;U16;;Crv.1.Pt.5.V;;1.000000;0.000000;;1
+864;4;40423;U16;;Crv.1.Pt.5.Var;;1.000000;0.000000;;1
+865;4;40424;U16;;Crv.1.Pt.6.V;;1.000000;0.000000;;1
+866;4;40425;U16;;Crv.1.Pt.6.Var;;1.000000;0.000000;;1
+867;4;40426;U16;;Crv.1.Pt.7.V;;1.000000;0.000000;;1
+868;4;40427;U16;;Crv.1.Pt.7.Var;;1.000000;0.000000;;1
+869;4;40428;U16;;Crv.1.Pt.8.V;;1.000000;0.000000;;1
+870;4;40429;U16;;Crv.1.Pt.8.Var;;1.000000;0.000000;;1
+871;4;40430;U16;;Crv.2.ActPt;;1.000000;0.000000;;1
+872;4;40431;U16;;Crv.2.DeptRef;;1.000000;0.000000;;1
+873;4;40432;U16;;Crv.2.Pri;;1.000000;0.000000;;1
+874;4;40433;U16;;Crv.2.VRef;;1.000000;0.000000;;1
+875;4;40434;U16;;Crv.2.VRefAuto;;1.000000;0.000000;;4
+876;4;40435;U16;;Crv.2.VRefAutoEna;;1.000000;0.000000;;1
+877;4;40436;U16;;Crv.2.VRefAutoTms;;1.000000;0.000000;;1
+878;4;40437;U16;;Crv.2.RspTms;;1.000000;0.000000;;1
+879;4;40439;U16;;Crv.2.ReadOnly;;1.000000;0.000000;;4
+880;4;40440;U16;;Crv.2.Pt.1.V;;1.000000;0.000000;;1
+881;4;40441;U16;;Crv.2.Pt.1.Var;;1.000000;0.000000;;1
+882;4;40442;U16;;Crv.2.Pt.2.V;;1.000000;0.000000;;1
+883;4;40443;U16;;Crv.2.Pt.2.Var;;1.000000;0.000000;;1
+884;4;40444;U16;;Crv.2.Pt.3.V;;1.000000;0.000000;;1
+885;4;40445;U16;;Crv.2.Pt.3.Var;;1.000000;0.000000;;1
+886;4;40446;U16;;Crv.2.Pt.4.V;;1.000000;0.000000;;1
+887;4;40447;U16;;Crv.2.Pt.4.Var;;1.000000;0.000000;;1
+888;4;40448;U16;;Crv.2.Pt.5.V;;1.000000;0.000000;;1
+889;4;40449;U16;;Crv.2.Pt.5.Var;;1.000000;0.000000;;1
+890;4;40450;U16;;Crv.2.Pt.6.V;;1.000000;0.000000;;1
+891;4;40451;U16;;Crv.2.Pt.6.Var;;1.000000;0.000000;;1
+892;4;40452;U16;;Crv.2.Pt.7.V;;1.000000;0.000000;;1
+893;4;40453;U16;;Crv.2.Pt.7.Var;;1.000000;0.000000;;1
+894;4;40454;U16;;Crv.2.Pt.8.V;;1.000000;0.000000;;1
+895;4;40455;U16;;Crv.2.Pt.8.Var;;1.000000;0.000000;;1
+896;4;40456;U16;;ID;;1.000000;0.000000;;4
+897;4;40457;U16;;L;;1.000000;0.000000;;4
+898;4;40458;U16;;Ena;;1.000000;0.000000;;1
+899;4;40459;U16;;AdptCrvReq;;1.000000;0.000000;;1
+900;4;40460;U16;;AdptCrvRslt;;1.000000;0.000000;;4
+901;4;40461;U16;;NPt;;1.000000;0.000000;;4
+902;4;40462;U16;;NCrv;;1.000000;0.000000;;4
+903;4;40463;U16;;RvrtTms;;1.000000;0.000000;;1
+904;4;40465;U16;;RvrtRem;;1.000000;0.000000;;4
+905;4;40467;U16;;RvrtCrv;;1.000000;0.000000;;1
+906;4;40468;U16;;V_SF;;1.000000;0.000000;;4
+907;4;40469;U16;;DeptRef_SF;;1.000000;0.000000;;4
+908;4;40470;U16;;RspTms_SF;;1.000000;0.000000;;4
+909;4;40471;U16;;Crv.1.ActPt;;1.000000;0.000000;;1
+910;4;40472;U16;;Crv.1.DeptRef;;1.000000;0.000000;;1
+911;4;40473;U16;;Crv.1.RspTms;;1.000000;0.000000;;1
+912;4;40475;U16;;Crv.1.ReadOnly;;1.000000;0.000000;;4
+913;4;40476;U16;;Crv.1.Pt.1.V;;1.000000;0.000000;;1
+914;4;40477;U16;;Crv.1.Pt.1.W;;1.000000;0.000000;;1
+915;4;40478;U16;;Crv.1.Pt.2.V;;1.000000;0.000000;;1
+916;4;40479;U16;;Crv.1.Pt.2.W;;1.000000;0.000000;;1
+917;4;40480;U16;;Crv.1.Pt.3.V;;1.000000;0.000000;;1
+918;4;40481;U16;;Crv.1.Pt.3.W;;1.000000;0.000000;;1
+919;4;40482;U16;;Crv.1.Pt.4.V;;1.000000;0.000000;;1
+920;4;40483;U16;;Crv.1.Pt.4.W;;1.000000;0.000000;;1
+921;4;40484;U16;;Crv.1.Pt.5.V;;1.000000;0.000000;;1
+922;4;40485;U16;;Crv.1.Pt.5.W;;1.000000;0.000000;;1
+923;4;40486;U16;;Crv.1.Pt.6.V;;1.000000;0.000000;;1
+924;4;40487;U16;;Crv.1.Pt.6.W;;1.000000;0.000000;;1
+925;4;40488;U16;;Crv.1.Pt.7.V;;1.000000;0.000000;;1
+926;4;40489;U16;;Crv.1.Pt.7.W;;1.000000;0.000000;;1
+927;4;40490;U16;;Crv.1.Pt.8.V;;1.000000;0.000000;;1
+928;4;40491;U16;;Crv.1.Pt.8.W;;1.000000;0.000000;;1
+929;4;40492;U16;;Crv.2.ActPt;;1.000000;0.000000;;1
+930;4;40493;U16;;Crv.2.DeptRef;;1.000000;0.000000;;1
+931;4;40494;U16;;Crv.2.RspTms;;1.000000;0.000000;;1
+932;4;40496;U16;;Crv.2.ReadOnly;;1.000000;0.000000;;4
+933;4;40497;U16;;Crv.2.Pt.1.V;;1.000000;0.000000;;1
+934;4;40498;U16;;Crv.2.Pt.1.W;;1.000000;0.000000;;1
+935;4;40499;U16;;Crv.2.Pt.2.V;;1.000000;0.000000;;1
+936;4;40500;U16;;Crv.2.Pt.2.W;;1.000000;0.000000;;1
+937;4;40501;U16;;Crv.2.Pt.3.V;;1.000000;0.000000;;1
+938;4;40502;U16;;Crv.2.Pt.3.W;;1.000000;0.000000;;1
+939;4;40503;U16;;Crv.2.Pt.4.V;;1.000000;0.000000;;1
+940;4;40504;U16;;Crv.2.Pt.4.W;;1.000000;0.000000;;1
+941;4;40505;U16;;Crv.2.Pt.5.V;;1.000000;0.000000;;1
+942;4;40506;U16;;Crv.2.Pt.5.W;;1.000000;0.000000;;1
+943;4;40507;U16;;Crv.2.Pt.6.V;;1.000000;0.000000;;1
+944;4;40508;U16;;Crv.2.Pt.6.W;;1.000000;0.000000;;1
+945;4;40509;U16;;Crv.2.Pt.7.V;;1.000000;0.000000;;1
+946;4;40510;U16;;Crv.2.Pt.7.W;;1.000000;0.000000;;1
+947;4;40511;U16;;Crv.2.Pt.8.V;;1.000000;0.000000;;1
+948;4;40512;U16;;Crv.2.Pt.8.W;;1.000000;0.000000;;1
+949;4;40513;U16;;ID;;1.000000;0.000000;;4
+950;4;40514;U16;;L;;1.000000;0.000000;;4
+951;4;40515;U16;;Ena;;1.000000;0.000000;;1
+952;4;40516;U16;;AdptCrvReq;;1.000000;0.000000;;1
+953;4;40517;U16;;AdptCrvRslt;;1.000000;0.000000;;4
+954;4;40518;U16;;NPt;;1.000000;0.000000;;4
+955;4;40519;U16;;NCrvSet;;1.000000;0.000000;;4
+956;4;40520;U16;;V_SF;;1.000000;0.000000;;4
+957;4;40521;U16;;Tms_SF;;1.000000;0.000000;;4
+958;4;40522;U16;;Crv.1.ReadOnly;;1.000000;0.000000;;4
+959;4;40523;U16;;Crv.1.MustTrip.ActPt;;1.000000;0.000000;;1
+960;4;40524;U16;;Crv.1.MustTrip.Pt.1.V;;1.000000;0.000000;;1
+961;4;40525;U16;;Crv.1.MustTrip.Pt.1.Tms;;1.000000;0.000000;;1
+962;4;40527;U16;;Crv.1.MustTrip.Pt.2.V;;1.000000;0.000000;;1
+963;4;40528;U16;;Crv.1.MustTrip.Pt.2.Tms;;1.000000;0.000000;;1
+964;4;40530;U16;;Crv.1.MustTrip.Pt.3.V;;1.000000;0.000000;;1
+965;4;40531;U16;;Crv.1.MustTrip.Pt.3.Tms;;1.000000;0.000000;;1
+966;4;40533;U16;;Crv.1.MustTrip.Pt.4.V;;1.000000;0.000000;;1
+967;4;40534;U16;;Crv.1.MustTrip.Pt.4.Tms;;1.000000;0.000000;;1
+968;4;40536;U16;;Crv.1.MustTrip.Pt.5.V;;1.000000;0.000000;;1
+969;4;40537;U16;;Crv.1.MustTrip.Pt.5.Tms;;1.000000;0.000000;;1
+970;4;40539;U16;;Crv.1.MustTrip.Pt.6.V;;1.000000;0.000000;;1
+971;4;40540;U16;;Crv.1.MustTrip.Pt.6.Tms;;1.000000;0.000000;;1
+972;4;40542;U16;;Crv.1.MustTrip.Pt.7.V;;1.000000;0.000000;;1
+973;4;40543;U16;;Crv.1.MustTrip.Pt.7.Tms;;1.000000;0.000000;;1
+974;4;40545;U16;;Crv.1.MayTrip.ActPt;;1.000000;0.000000;;1
+975;4;40546;U16;;Crv.1.MayTrip.Pt.1.V;;1.000000;0.000000;;1
+976;4;40547;U16;;Crv.1.MayTrip.Pt.1.Tms;;1.000000;0.000000;;1
+977;4;40549;U16;;Crv.1.MayTrip.Pt.2.V;;1.000000;0.000000;;1
+978;4;40550;U16;;Crv.1.MayTrip.Pt.2.Tms;;1.000000;0.000000;;1
+979;4;40552;U16;;Crv.1.MayTrip.Pt.3.V;;1.000000;0.000000;;1
+980;4;40553;U16;;Crv.1.MayTrip.Pt.3.Tms;;1.000000;0.000000;;1
+981;4;40555;U16;;Crv.1.MayTrip.Pt.4.V;;1.000000;0.000000;;1
+982;4;40556;U16;;Crv.1.MayTrip.Pt.4.Tms;;1.000000;0.000000;;1
+983;4;40558;U16;;Crv.1.MayTrip.Pt.5.V;;1.000000;0.000000;;1
+984;4;40559;U16;;Crv.1.MayTrip.Pt.5.Tms;;1.000000;0.000000;;1
+985;4;40561;U16;;Crv.1.MayTrip.Pt.6.V;;1.000000;0.000000;;1
+986;4;40562;U16;;Crv.1.MayTrip.Pt.6.Tms;;1.000000;0.000000;;1
+987;4;40564;U16;;Crv.1.MayTrip.Pt.7.V;;1.000000;0.000000;;1
+988;4;40565;U16;;Crv.1.MayTrip.Pt.7.Tms;;1.000000;0.000000;;1
+989;4;40567;U16;;Crv.1.MomCess.ActPt;;1.000000;0.000000;;1
+990;4;40568;U16;;Crv.1.MomCess.Pt.1.V;;1.000000;0.000000;;1
+991;4;40569;U16;;Crv.1.MomCess.Pt.1.Tms;;1.000000;0.000000;;1
+992;4;40571;U16;;Crv.1.MomCess.Pt.2.V;;1.000000;0.000000;;1
+993;4;40572;U16;;Crv.1.MomCess.Pt.2.Tms;;1.000000;0.000000;;1
+994;4;40574;U16;;Crv.1.MomCess.Pt.3.V;;1.000000;0.000000;;1
+995;4;40575;U16;;Crv.1.MomCess.Pt.3.Tms;;1.000000;0.000000;;1
+996;4;40577;U16;;Crv.1.MomCess.Pt.4.V;;1.000000;0.000000;;1
+997;4;40578;U16;;Crv.1.MomCess.Pt.4.Tms;;1.000000;0.000000;;1
+998;4;40580;U16;;Crv.1.MomCess.Pt.5.V;;1.000000;0.000000;;1
+999;4;40581;U16;;Crv.1.MomCess.Pt.5.Tms;;1.000000;0.000000;;1
+1000;4;40583;U16;;Crv.1.MomCess.Pt.6.V;;1.000000;0.000000;;1
+1001;4;40584;U16;;Crv.1.MomCess.Pt.6.Tms;;1.000000;0.000000;;1
+1002;4;40586;U16;;Crv.1.MomCess.Pt.7.V;;1.000000;0.000000;;1
+1003;4;40587;U16;;Crv.1.MomCess.Pt.7.Tms;;1.000000;0.000000;;1
+1004;4;40589;U16;;Crv.2.ReadOnly;;1.000000;0.000000;;4
+1005;4;40590;U16;;Crv.2.MustTrip.ActPt;;1.000000;0.000000;;1
+1006;4;40591;U16;;Crv.2.MustTrip.Pt.1.V;;1.000000;0.000000;;1
+1007;4;40592;U16;;Crv.2.MustTrip.Pt.1.Tms;;1.000000;0.000000;;1
+1008;4;40594;U16;;Crv.2.MustTrip.Pt.2.V;;1.000000;0.000000;;1
+1009;4;40595;U16;;Crv.2.MustTrip.Pt.2.Tms;;1.000000;0.000000;;1
+1010;4;40597;U16;;Crv.2.MustTrip.Pt.3.V;;1.000000;0.000000;;1
+1011;4;40598;U16;;Crv.2.MustTrip.Pt.3.Tms;;1.000000;0.000000;;1
+1012;4;40600;U16;;Crv.2.MustTrip.Pt.4.V;;1.000000;0.000000;;1
+1013;4;40601;U16;;Crv.2.MustTrip.Pt.4.Tms;;1.000000;0.000000;;1
+1014;4;40603;U16;;Crv.2.MustTrip.Pt.5.V;;1.000000;0.000000;;1
+1015;4;40604;U16;;Crv.2.MustTrip.Pt.5.Tms;;1.000000;0.000000;;1
+1016;4;40606;U16;;Crv.2.MustTrip.Pt.6.V;;1.000000;0.000000;;1
+1017;4;40607;U16;;Crv.2.MustTrip.Pt.6.Tms;;1.000000;0.000000;;1
+1018;4;40609;U16;;Crv.2.MustTrip.Pt.7.V;;1.000000;0.000000;;1
+1019;4;40610;U16;;Crv.2.MustTrip.Pt.7.Tms;;1.000000;0.000000;;1
+1020;4;40612;U16;;Crv.2.MayTrip.ActPt;;1.000000;0.000000;;1
+1021;4;40613;U16;;Crv.2.MayTrip.Pt.1.V;;1.000000;0.000000;;1
+1022;4;40614;U16;;Crv.2.MayTrip.Pt.1.Tms;;1.000000;0.000000;;1
+1023;4;40616;U16;;Crv.2.MayTrip.Pt.2.V;;1.000000;0.000000;;1
+1024;4;40617;U16;;Crv.2.MayTrip.Pt.2.Tms;;1.000000;0.000000;;1
+1025;4;40619;U16;;Crv.2.MayTrip.Pt.3.V;;1.000000;0.000000;;1
+1026;4;40620;U16;;Crv.2.MayTrip.Pt.3.Tms;;1.000000;0.000000;;1
+1027;4;40622;U16;;Crv.2.MayTrip.Pt.4.V;;1.000000;0.000000;;1
+1028;4;40623;U16;;Crv.2.MayTrip.Pt.4.Tms;;1.000000;0.000000;;1
+1029;4;40625;U16;;Crv.2.MayTrip.Pt.5.V;;1.000000;0.000000;;1
+1030;4;40626;U16;;Crv.2.MayTrip.Pt.5.Tms;;1.000000;0.000000;;1
+1031;4;40628;U16;;Crv.2.MayTrip.Pt.6.V;;1.000000;0.000000;;1
+1032;4;40629;U16;;Crv.2.MayTrip.Pt.6.Tms;;1.000000;0.000000;;1
+1033;4;40631;U16;;Crv.2.MayTrip.Pt.7.V;;1.000000;0.000000;;1
+1034;4;40632;U16;;Crv.2.MayTrip.Pt.7.Tms;;1.000000;0.000000;;1
+1035;4;40634;U16;;Crv.2.MomCess.ActPt;;1.000000;0.000000;;1
+1036;4;40635;U16;;Crv.2.MomCess.Pt.1.V;;1.000000;0.000000;;1
+1037;4;40636;U16;;Crv.2.MomCess.Pt.1.Tms;;1.000000;0.000000;;1
+1038;4;40638;U16;;Crv.2.MomCess.Pt.2.V;;1.000000;0.000000;;1
+1039;4;40639;U16;;Crv.2.MomCess.Pt.2.Tms;;1.000000;0.000000;;1
+1040;4;40641;U16;;Crv.2.MomCess.Pt.3.V;;1.000000;0.000000;;1
+1041;4;40642;U16;;Crv.2.MomCess.Pt.3.Tms;;1.000000;0.000000;;1
+1042;4;40644;U16;;Crv.2.MomCess.Pt.4.V;;1.000000;0.000000;;1
+1043;4;40645;U16;;Crv.2.MomCess.Pt.4.Tms;;1.000000;0.000000;;1
+1044;4;40647;U16;;Crv.2.MomCess.Pt.5.V;;1.000000;0.000000;;1
+1045;4;40648;U16;;Crv.2.MomCess.Pt.5.Tms;;1.000000;0.000000;;1
+1046;4;40650;U16;;Crv.2.MomCess.Pt.6.V;;1.000000;0.000000;;1
+1047;4;40651;U16;;Crv.2.MomCess.Pt.6.Tms;;1.000000;0.000000;;1
+1048;4;40653;U16;;Crv.2.MomCess.Pt.7.V;;1.000000;0.000000;;1
+1049;4;40654;U16;;Crv.2.MomCess.Pt.7.Tms;;1.000000;0.000000;;1
+1050;4;40656;U16;;ID;;1.000000;0.000000;;4
+1051;4;40657;U16;;L;;1.000000;0.000000;;4
+1052;4;40658;U16;;Ena;;1.000000;0.000000;;1
+1053;4;40659;U16;;AdptCrvReq;;1.000000;0.000000;;1
+1054;4;40660;U16;;AdptCrvRslt;;1.000000;0.000000;;4
+1055;4;40661;U16;;NPt;;1.000000;0.000000;;4
+1056;4;40662;U16;;NCrvSet;;1.000000;0.000000;;4
+1057;4;40663;U16;;V_SF;;1.000000;0.000000;;4
+1058;4;40664;U16;;Tms_SF;;1.000000;0.000000;;4
+1059;4;40665;U16;;Crv.1.ReadOnly;;1.000000;0.000000;;4
+1060;4;40666;U16;;Crv.1.MustTrip.ActPt;;1.000000;0.000000;;1
+1061;4;40667;U16;;Crv.1.MustTrip.Pt.1.V;;1.000000;0.000000;;1
+1062;4;40668;U16;;Crv.1.MustTrip.Pt.1.Tms;;1.000000;0.000000;;1
+1063;4;40670;U16;;Crv.1.MustTrip.Pt.2.V;;1.000000;0.000000;;1
+1064;4;40671;U16;;Crv.1.MustTrip.Pt.2.Tms;;1.000000;0.000000;;1
+1065;4;40673;U16;;Crv.1.MustTrip.Pt.3.V;;1.000000;0.000000;;1
+1066;4;40674;U16;;Crv.1.MustTrip.Pt.3.Tms;;1.000000;0.000000;;1
+1067;4;40676;U16;;Crv.1.MustTrip.Pt.4.V;;1.000000;0.000000;;1
+1068;4;40677;U16;;Crv.1.MustTrip.Pt.4.Tms;;1.000000;0.000000;;1
+1069;4;40679;U16;;Crv.1.MustTrip.Pt.5.V;;1.000000;0.000000;;1
+1070;4;40680;U16;;Crv.1.MustTrip.Pt.5.Tms;;1.000000;0.000000;;1
+1071;4;40682;U16;;Crv.1.MustTrip.Pt.6.V;;1.000000;0.000000;;1
+1072;4;40683;U16;;Crv.1.MustTrip.Pt.6.Tms;;1.000000;0.000000;;1
+1073;4;40685;U16;;Crv.1.MustTrip.Pt.7.V;;1.000000;0.000000;;1
+1074;4;40686;U16;;Crv.1.MustTrip.Pt.7.Tms;;1.000000;0.000000;;1
+1075;4;40688;U16;;Crv.1.MayTrip.ActPt;;1.000000;0.000000;;1
+1076;4;40689;U16;;Crv.1.MayTrip.Pt.1.V;;1.000000;0.000000;;1
+1077;4;40690;U16;;Crv.1.MayTrip.Pt.1.Tms;;1.000000;0.000000;;1
+1078;4;40692;U16;;Crv.1.MayTrip.Pt.2.V;;1.000000;0.000000;;1
+1079;4;40693;U16;;Crv.1.MayTrip.Pt.2.Tms;;1.000000;0.000000;;1
+1080;4;40695;U16;;Crv.1.MayTrip.Pt.3.V;;1.000000;0.000000;;1
+1081;4;40696;U16;;Crv.1.MayTrip.Pt.3.Tms;;1.000000;0.000000;;1
+1082;4;40698;U16;;Crv.1.MayTrip.Pt.4.V;;1.000000;0.000000;;1
+1083;4;40699;U16;;Crv.1.MayTrip.Pt.4.Tms;;1.000000;0.000000;;1
+1084;4;40701;U16;;Crv.1.MayTrip.Pt.5.V;;1.000000;0.000000;;1
+1085;4;40702;U16;;Crv.1.MayTrip.Pt.5.Tms;;1.000000;0.000000;;1
+1086;4;40704;U16;;Crv.1.MayTrip.Pt.6.V;;1.000000;0.000000;;1
+1087;4;40705;U16;;Crv.1.MayTrip.Pt.6.Tms;;1.000000;0.000000;;1
+1088;4;40707;U16;;Crv.1.MayTrip.Pt.7.V;;1.000000;0.000000;;1
+1089;4;40708;U16;;Crv.1.MayTrip.Pt.7.Tms;;1.000000;0.000000;;1
+1090;4;40710;U16;;Crv.1.MomCess.ActPt;;1.000000;0.000000;;1
+1091;4;40711;U16;;Crv.1.MomCess.Pt.1.V;;1.000000;0.000000;;1
+1092;4;40712;U16;;Crv.1.MomCess.Pt.1.Tms;;1.000000;0.000000;;1
+1093;4;40714;U16;;Crv.1.MomCess.Pt.2.V;;1.000000;0.000000;;1
+1094;4;40715;U16;;Crv.1.MomCess.Pt.2.Tms;;1.000000;0.000000;;1
+1095;4;40717;U16;;Crv.1.MomCess.Pt.3.V;;1.000000;0.000000;;1
+1096;4;40718;U16;;Crv.1.MomCess.Pt.3.Tms;;1.000000;0.000000;;1
+1097;4;40720;U16;;Crv.1.MomCess.Pt.4.V;;1.000000;0.000000;;1
+1098;4;40721;U16;;Crv.1.MomCess.Pt.4.Tms;;1.000000;0.000000;;1
+1099;4;40723;U16;;Crv.1.MomCess.Pt.5.V;;1.000000;0.000000;;1
+1100;4;40724;U16;;Crv.1.MomCess.Pt.5.Tms;;1.000000;0.000000;;1
+1101;4;40726;U16;;Crv.1.MomCess.Pt.6.V;;1.000000;0.000000;;1
+1102;4;40727;U16;;Crv.1.MomCess.Pt.6.Tms;;1.000000;0.000000;;1
+1103;4;40729;U16;;Crv.1.MomCess.Pt.7.V;;1.000000;0.000000;;1
+1104;4;40730;U16;;Crv.1.MomCess.Pt.7.Tms;;1.000000;0.000000;;1
+1105;4;40732;U16;;Crv.2.ReadOnly;;1.000000;0.000000;;4
+1106;4;40733;U16;;Crv.2.MustTrip.ActPt;;1.000000;0.000000;;1
+1107;4;40734;U16;;Crv.2.MustTrip.Pt.1.V;;1.000000;0.000000;;1
+1108;4;40735;U16;;Crv.2.MustTrip.Pt.1.Tms;;1.000000;0.000000;;1
+1109;4;40737;U16;;Crv.2.MustTrip.Pt.2.V;;1.000000;0.000000;;1
+1110;4;40738;U16;;Crv.2.MustTrip.Pt.2.Tms;;1.000000;0.000000;;1
+1111;4;40740;U16;;Crv.2.MustTrip.Pt.3.V;;1.000000;0.000000;;1
+1112;4;40741;U16;;Crv.2.MustTrip.Pt.3.Tms;;1.000000;0.000000;;1
+1113;4;40743;U16;;Crv.2.MustTrip.Pt.4.V;;1.000000;0.000000;;1
+1114;4;40744;U16;;Crv.2.MustTrip.Pt.4.Tms;;1.000000;0.000000;;1
+1115;4;40746;U16;;Crv.2.MustTrip.Pt.5.V;;1.000000;0.000000;;1
+1116;4;40747;U16;;Crv.2.MustTrip.Pt.5.Tms;;1.000000;0.000000;;1
+1117;4;40749;U16;;Crv.2.MustTrip.Pt.6.V;;1.000000;0.000000;;1
+1118;4;40750;U16;;Crv.2.MustTrip.Pt.6.Tms;;1.000000;0.000000;;1
+1119;4;40752;U16;;Crv.2.MustTrip.Pt.7.V;;1.000000;0.000000;;1
+1120;4;40753;U16;;Crv.2.MustTrip.Pt.7.Tms;;1.000000;0.000000;;1
+1121;4;40755;U16;;Crv.2.MayTrip.ActPt;;1.000000;0.000000;;1
+1122;4;40756;U16;;Crv.2.MayTrip.Pt.1.V;;1.000000;0.000000;;1
+1123;4;40757;U16;;Crv.2.MayTrip.Pt.1.Tms;;1.000000;0.000000;;1
+1124;4;40759;U16;;Crv.2.MayTrip.Pt.2.V;;1.000000;0.000000;;1
+1125;4;40760;U16;;Crv.2.MayTrip.Pt.2.Tms;;1.000000;0.000000;;1
+1126;4;40762;U16;;Crv.2.MayTrip.Pt.3.V;;1.000000;0.000000;;1
+1127;4;40763;U16;;Crv.2.MayTrip.Pt.3.Tms;;1.000000;0.000000;;1
+1128;4;40765;U16;;Crv.2.MayTrip.Pt.4.V;;1.000000;0.000000;;1
+1129;4;40766;U16;;Crv.2.MayTrip.Pt.4.Tms;;1.000000;0.000000;;1
+1130;4;40768;U16;;Crv.2.MayTrip.Pt.5.V;;1.000000;0.000000;;1
+1131;4;40769;U16;;Crv.2.MayTrip.Pt.5.Tms;;1.000000;0.000000;;1
+1132;4;40771;U16;;Crv.2.MayTrip.Pt.6.V;;1.000000;0.000000;;1
+1133;4;40772;U16;;Crv.2.MayTrip.Pt.6.Tms;;1.000000;0.000000;;1
+1134;4;40774;U16;;Crv.2.MayTrip.Pt.7.V;;1.000000;0.000000;;1
+1135;4;40775;U16;;Crv.2.MayTrip.Pt.7.Tms;;1.000000;0.000000;;1
+1136;4;40777;U16;;Crv.2.MomCess.ActPt;;1.000000;0.000000;;1
+1137;4;40778;U16;;Crv.2.MomCess.Pt.1.V;;1.000000;0.000000;;1
+1138;4;40779;U16;;Crv.2.MomCess.Pt.1.Tms;;1.000000;0.000000;;1
+1139;4;40781;U16;;Crv.2.MomCess.Pt.2.V;;1.000000;0.000000;;1
+1140;4;40782;U16;;Crv.2.MomCess.Pt.2.Tms;;1.000000;0.000000;;1
+1141;4;40784;U16;;Crv.2.MomCess.Pt.3.V;;1.000000;0.000000;;1
+1142;4;40785;U16;;Crv.2.MomCess.Pt.3.Tms;;1.000000;0.000000;;1
+1143;4;40787;U16;;Crv.2.MomCess.Pt.4.V;;1.000000;0.000000;;1
+1144;4;40788;U16;;Crv.2.MomCess.Pt.4.Tms;;1.000000;0.000000;;1
+1145;4;40790;U16;;Crv.2.MomCess.Pt.5.V;;1.000000;0.000000;;1
+1146;4;40791;U16;;Crv.2.MomCess.Pt.5.Tms;;1.000000;0.000000;;1
+1147;4;40793;U16;;Crv.2.MomCess.Pt.6.V;;1.000000;0.000000;;1
+1148;4;40794;U16;;Crv.2.MomCess.Pt.6.Tms;;1.000000;0.000000;;1
+1149;4;40796;U16;;Crv.2.MomCess.Pt.7.V;;1.000000;0.000000;;1
+1150;4;40797;U16;;Crv.2.MomCess.Pt.7.Tms;;1.000000;0.000000;;1
+1151;4;40799;U16;;ID;;1.000000;0.000000;;4
+1152;4;40800;U16;;L;;1.000000;0.000000;;4
+1153;4;40801;U16;;Ena;;1.000000;0.000000;;1
+1154;4;40802;U16;;AdptCrvReq;;1.000000;0.000000;;1
+1155;4;40803;U16;;AdptCrvRslt;;1.000000;0.000000;;4
+1156;4;40804;U16;;NPt;;1.000000;0.000000;;4
+1157;4;40805;U16;;NCrvSet;;1.000000;0.000000;;4
+1158;4;40806;U16;;Hz_SF;;1.000000;0.000000;;4
+1159;4;40807;U16;;Tms_SF;;1.000000;0.000000;;4
+1160;4;40808;U16;;Crv.1.ReadOnly;;1.000000;0.000000;;4
+1161;4;40809;U16;;Crv.1.MustTrip.ActPt;;1.000000;0.000000;;1
+1162;4;40810;U16;;Crv.1.MustTrip.Pt.1.Hz;;1.000000;0.000000;;1
+1163;4;40812;U16;;Crv.1.MustTrip.Pt.1.Tms;;1.000000;0.000000;;1
+1164;4;40814;U16;;Crv.1.MustTrip.Pt.2.Hz;;1.000000;0.000000;;1
+1165;4;40816;U16;;Crv.1.MustTrip.Pt.2.Tms;;1.000000;0.000000;;1
+1166;4;40818;U16;;Crv.1.MustTrip.Pt.3.Hz;;1.000000;0.000000;;1
+1167;4;40820;U16;;Crv.1.MustTrip.Pt.3.Tms;;1.000000;0.000000;;1
+1168;4;40822;U16;;Crv.1.MustTrip.Pt.4.Hz;;1.000000;0.000000;;1
+1169;4;40824;U16;;Crv.1.MustTrip.Pt.4.Tms;;1.000000;0.000000;;1
+1170;4;40826;U16;;Crv.1.MustTrip.Pt.5.Hz;;1.000000;0.000000;;1
+1171;4;40828;U16;;Crv.1.MustTrip.Pt.5.Tms;;1.000000;0.000000;;1
+1172;4;40830;U16;;Crv.1.MayTrip.ActPt;;1.000000;0.000000;;1
+1173;4;40831;U16;;Crv.1.MayTrip.Pt.1.Hz;;1.000000;0.000000;;1
+1174;4;40833;U16;;Crv.1.MayTrip.Pt.1.Tms;;1.000000;0.000000;;1
+1175;4;40835;U16;;Crv.1.MayTrip.Pt.2.Hz;;1.000000;0.000000;;1
+1176;4;40837;U16;;Crv.1.MayTrip.Pt.2.Tms;;1.000000;0.000000;;1
+1177;4;40839;U16;;Crv.1.MayTrip.Pt.3.Hz;;1.000000;0.000000;;1
+1178;4;40841;U16;;Crv.1.MayTrip.Pt.3.Tms;;1.000000;0.000000;;1
+1179;4;40843;U16;;Crv.1.MayTrip.Pt.4.Hz;;1.000000;0.000000;;1
+1180;4;40845;U16;;Crv.1.MayTrip.Pt.4.Tms;;1.000000;0.000000;;1
+1181;4;40847;U16;;Crv.1.MayTrip.Pt.5.Hz;;1.000000;0.000000;;1
+1182;4;40849;U16;;Crv.1.MayTrip.Pt.5.Tms;;1.000000;0.000000;;1
+1183;4;40851;U16;;Crv.1.MomCess.ActPt;;1.000000;0.000000;;1
+1184;4;40852;U16;;Crv.1.MomCess.Pt.1.Hz;;1.000000;0.000000;;1
+1185;4;40854;U16;;Crv.1.MomCess.Pt.1.Tms;;1.000000;0.000000;;1
+1186;4;40856;U16;;Crv.1.MomCess.Pt.2.Hz;;1.000000;0.000000;;1
+1187;4;40858;U16;;Crv.1.MomCess.Pt.2.Tms;;1.000000;0.000000;;1
+1188;4;40860;U16;;Crv.1.MomCess.Pt.3.Hz;;1.000000;0.000000;;1
+1189;4;40862;U16;;Crv.1.MomCess.Pt.3.Tms;;1.000000;0.000000;;1
+1190;4;40864;U16;;Crv.1.MomCess.Pt.4.Hz;;1.000000;0.000000;;1
+1191;4;40866;U16;;Crv.1.MomCess.Pt.4.Tms;;1.000000;0.000000;;1
+1192;4;40868;U16;;Crv.1.MomCess.Pt.5.Hz;;1.000000;0.000000;;1
+1193;4;40870;U16;;Crv.1.MomCess.Pt.5.Tms;;1.000000;0.000000;;1
+1194;4;40872;U16;;Crv.2.ReadOnly;;1.000000;0.000000;;4
+1195;4;40873;U16;;Crv.2.MustTrip.ActPt;;1.000000;0.000000;;1
+1196;4;40874;U16;;Crv.2.MustTrip.Pt.1.Hz;;1.000000;0.000000;;1
+1197;4;40876;U16;;Crv.2.MustTrip.Pt.1.Tms;;1.000000;0.000000;;1
+1198;4;40878;U16;;Crv.2.MustTrip.Pt.2.Hz;;1.000000;0.000000;;1
+1199;4;40880;U16;;Crv.2.MustTrip.Pt.2.Tms;;1.000000;0.000000;;1
+1200;4;40882;U16;;Crv.2.MustTrip.Pt.3.Hz;;1.000000;0.000000;;1
+1201;4;40884;U16;;Crv.2.MustTrip.Pt.3.Tms;;1.000000;0.000000;;1
+1202;4;40886;U16;;Crv.2.MustTrip.Pt.4.Hz;;1.000000;0.000000;;1
+1203;4;40888;U16;;Crv.2.MustTrip.Pt.4.Tms;;1.000000;0.000000;;1
+1204;4;40890;U16;;Crv.2.MustTrip.Pt.5.Hz;;1.000000;0.000000;;1
+1205;4;40892;U16;;Crv.2.MustTrip.Pt.5.Tms;;1.000000;0.000000;;1
+1206;4;40894;U16;;Crv.2.MayTrip.ActPt;;1.000000;0.000000;;1
+1207;4;40895;U16;;Crv.2.MayTrip.Pt.1.Hz;;1.000000;0.000000;;1
+1208;4;40897;U16;;Crv.2.MayTrip.Pt.1.Tms;;1.000000;0.000000;;1
+1209;4;40899;U16;;Crv.2.MayTrip.Pt.2.Hz;;1.000000;0.000000;;1
+1210;4;40901;U16;;Crv.2.MayTrip.Pt.2.Tms;;1.000000;0.000000;;1
+1211;4;40903;U16;;Crv.2.MayTrip.Pt.3.Hz;;1.000000;0.000000;;1
+1212;4;40905;U16;;Crv.2.MayTrip.Pt.3.Tms;;1.000000;0.000000;;1
+1213;4;40907;U16;;Crv.2.MayTrip.Pt.4.Hz;;1.000000;0.000000;;1
+1214;4;40909;U16;;Crv.2.MayTrip.Pt.4.Tms;;1.000000;0.000000;;1
+1215;4;40911;U16;;Crv.2.MayTrip.Pt.5.Hz;;1.000000;0.000000;;1
+1216;4;40913;U16;;Crv.2.MayTrip.Pt.5.Tms;;1.000000;0.000000;;1
+1217;4;40915;U16;;Crv.2.MomCess.ActPt;;1.000000;0.000000;;1
+1218;4;40916;U16;;Crv.2.MomCess.Pt.1.Hz;;1.000000;0.000000;;1
+1219;4;40918;U16;;Crv.2.MomCess.Pt.1.Tms;;1.000000;0.000000;;1
+1220;4;40920;U16;;Crv.2.MomCess.Pt.2.Hz;;1.000000;0.000000;;1
+1221;4;40922;U16;;Crv.2.MomCess.Pt.2.Tms;;1.000000;0.000000;;1
+1222;4;40924;U16;;Crv.2.MomCess.Pt.3.Hz;;1.000000;0.000000;;1
+1223;4;40926;U16;;Crv.2.MomCess.Pt.3.Tms;;1.000000;0.000000;;1
+1224;4;40928;U16;;Crv.2.MomCess.Pt.4.Hz;;1.000000;0.000000;;1
+1225;4;40930;U16;;Crv.2.MomCess.Pt.4.Tms;;1.000000;0.000000;;1
+1226;4;40932;U16;;Crv.2.MomCess.Pt.5.Hz;;1.000000;0.000000;;1
+1227;4;40934;U16;;Crv.2.MomCess.Pt.5.Tms;;1.000000;0.000000;;1
+1228;4;40936;U16;;ID;;1.000000;0.000000;;4
+1229;4;40937;U16;;L;;1.000000;0.000000;;4
+1230;4;40938;U16;;Ena;;1.000000;0.000000;;1
+1231;4;40939;U16;;AdptCrvReq;;1.000000;0.000000;;1
+1232;4;40940;U16;;AdptCrvRslt;;1.000000;0.000000;;4
+1233;4;40941;U16;;NPt;;1.000000;0.000000;;4
+1234;4;40942;U16;;NCrvSet;;1.000000;0.000000;;4
+1235;4;40943;U16;;Hz_SF;;1.000000;0.000000;;4
+1236;4;40944;U16;;Tms_SF;;1.000000;0.000000;;4
+1237;4;40945;U16;;Crv.1.ReadOnly;;1.000000;0.000000;;4
+1238;4;40946;U16;;Crv.1.MustTrip.ActPt;;1.000000;0.000000;;1
+1239;4;40947;U16;;Crv.1.MustTrip.Pt.1.Hz;;1.000000;0.000000;;1
+1240;4;40949;U16;;Crv.1.MustTrip.Pt.1.Tms;;1.000000;0.000000;;1
+1241;4;40951;U16;;Crv.1.MustTrip.Pt.2.Hz;;1.000000;0.000000;;1
+1242;4;40953;U16;;Crv.1.MustTrip.Pt.2.Tms;;1.000000;0.000000;;1
+1243;4;40955;U16;;Crv.1.MustTrip.Pt.3.Hz;;1.000000;0.000000;;1
+1244;4;40957;U16;;Crv.1.MustTrip.Pt.3.Tms;;1.000000;0.000000;;1
+1245;4;40959;U16;;Crv.1.MustTrip.Pt.4.Hz;;1.000000;0.000000;;1
+1246;4;40961;U16;;Crv.1.MustTrip.Pt.4.Tms;;1.000000;0.000000;;1
+1247;4;40963;U16;;Crv.1.MustTrip.Pt.5.Hz;;1.000000;0.000000;;1
+1248;4;40965;U16;;Crv.1.MustTrip.Pt.5.Tms;;1.000000;0.000000;;1
+1249;4;40967;U16;;Crv.1.MayTrip.ActPt;;1.000000;0.000000;;1
+1250;4;40968;U16;;Crv.1.MayTrip.Pt.1.Hz;;1.000000;0.000000;;1
+1251;4;40970;U16;;Crv.1.MayTrip.Pt.1.Tms;;1.000000;0.000000;;1
+1252;4;40972;U16;;Crv.1.MayTrip.Pt.2.Hz;;1.000000;0.000000;;1
+1253;4;40974;U16;;Crv.1.MayTrip.Pt.2.Tms;;1.000000;0.000000;;1
+1254;4;40976;U16;;Crv.1.MayTrip.Pt.3.Hz;;1.000000;0.000000;;1
+1255;4;40978;U16;;Crv.1.MayTrip.Pt.3.Tms;;1.000000;0.000000;;1
+1256;4;40980;U16;;Crv.1.MayTrip.Pt.4.Hz;;1.000000;0.000000;;1
+1257;4;40982;U16;;Crv.1.MayTrip.Pt.4.Tms;;1.000000;0.000000;;1
+1258;4;40984;U16;;Crv.1.MayTrip.Pt.5.Hz;;1.000000;0.000000;;1
+1259;4;40986;U16;;Crv.1.MayTrip.Pt.5.Tms;;1.000000;0.000000;;1
+1260;4;40988;U16;;Crv.1.MomCess.ActPt;;1.000000;0.000000;;1
+1261;4;40989;U16;;Crv.1.MomCess.Pt.1.Hz;;1.000000;0.000000;;1
+1262;4;40991;U16;;Crv.1.MomCess.Pt.1.Tms;;1.000000;0.000000;;1
+1263;4;40993;U16;;Crv.1.MomCess.Pt.2.Hz;;1.000000;0.000000;;1
+1264;4;40995;U16;;Crv.1.MomCess.Pt.2.Tms;;1.000000;0.000000;;1
+1265;4;40997;U16;;Crv.1.MomCess.Pt.3.Hz;;1.000000;0.000000;;1
+1266;4;40999;U16;;Crv.1.MomCess.Pt.3.Tms;;1.000000;0.000000;;1
+1267;4;41001;U16;;Crv.1.MomCess.Pt.4.Hz;;1.000000;0.000000;;1
+1268;4;41003;U16;;Crv.1.MomCess.Pt.4.Tms;;1.000000;0.000000;;1
+1269;4;41005;U16;;Crv.1.MomCess.Pt.5.Hz;;1.000000;0.000000;;1
+1270;4;41007;U16;;Crv.1.MomCess.Pt.5.Tms;;1.000000;0.000000;;1
+1271;4;41009;U16;;Crv.2.ReadOnly;;1.000000;0.000000;;4
+1272;4;41010;U16;;Crv.2.MustTrip.ActPt;;1.000000;0.000000;;1
+1273;4;41011;U16;;Crv.2.MustTrip.Pt.1.Hz;;1.000000;0.000000;;1
+1274;4;41013;U16;;Crv.2.MustTrip.Pt.1.Tms;;1.000000;0.000000;;1
+1275;4;41015;U16;;Crv.2.MustTrip.Pt.2.Hz;;1.000000;0.000000;;1
+1276;4;41017;U16;;Crv.2.MustTrip.Pt.2.Tms;;1.000000;0.000000;;1
+1277;4;41019;U16;;Crv.2.MustTrip.Pt.3.Hz;;1.000000;0.000000;;1
+1278;4;41021;U16;;Crv.2.MustTrip.Pt.3.Tms;;1.000000;0.000000;;1
+1279;4;41023;U16;;Crv.2.MustTrip.Pt.4.Hz;;1.000000;0.000000;;1
+1280;4;41025;U16;;Crv.2.MustTrip.Pt.4.Tms;;1.000000;0.000000;;1
+1281;4;41027;U16;;Crv.2.MustTrip.Pt.5.Hz;;1.000000;0.000000;;1
+1282;4;41029;U16;;Crv.2.MustTrip.Pt.5.Tms;;1.000000;0.000000;;1
+1283;4;41031;U16;;Crv.2.MayTrip.ActPt;;1.000000;0.000000;;1
+1284;4;41032;U16;;Crv.2.MayTrip.Pt.1.Hz;;1.000000;0.000000;;1
+1285;4;41034;U16;;Crv.2.MayTrip.Pt.1.Tms;;1.000000;0.000000;;1
+1286;4;41036;U16;;Crv.2.MayTrip.Pt.2.Hz;;1.000000;0.000000;;1
+1287;4;41038;U16;;Crv.2.MayTrip.Pt.2.Tms;;1.000000;0.000000;;1
+1288;4;41040;U16;;Crv.2.MayTrip.Pt.3.Hz;;1.000000;0.000000;;1
+1289;4;41042;U16;;Crv.2.MayTrip.Pt.3.Tms;;1.000000;0.000000;;1
+1290;4;41044;U16;;Crv.2.MayTrip.Pt.4.Hz;;1.000000;0.000000;;1
+1291;4;41046;U16;;Crv.2.MayTrip.Pt.4.Tms;;1.000000;0.000000;;1
+1292;4;41048;U16;;Crv.2.MayTrip.Pt.5.Hz;;1.000000;0.000000;;1
+1293;4;41050;U16;;Crv.2.MayTrip.Pt.5.Tms;;1.000000;0.000000;;1
+1294;4;41052;U16;;Crv.2.MomCess.ActPt;;1.000000;0.000000;;1
+1295;4;41053;U16;;Crv.2.MomCess.Pt.1.Hz;;1.000000;0.000000;;1
+1296;4;41055;U16;;Crv.2.MomCess.Pt.1.Tms;;1.000000;0.000000;;1
+1297;4;41057;U16;;Crv.2.MomCess.Pt.2.Hz;;1.000000;0.000000;;1
+1298;4;41059;U16;;Crv.2.MomCess.Pt.2.Tms;;1.000000;0.000000;;1
+1299;4;41061;U16;;Crv.2.MomCess.Pt.3.Hz;;1.000000;0.000000;;1
+1300;4;41063;U16;;Crv.2.MomCess.Pt.3.Tms;;1.000000;0.000000;;1
+1301;4;41065;U16;;Crv.2.MomCess.Pt.4.Hz;;1.000000;0.000000;;1
+1302;4;41067;U16;;Crv.2.MomCess.Pt.4.Tms;;1.000000;0.000000;;1
+1303;4;41069;U16;;Crv.2.MomCess.Pt.5.Hz;;1.000000;0.000000;;1
+1304;4;41071;U16;;Crv.2.MomCess.Pt.5.Tms;;1.000000;0.000000;;1
+1305;4;41073;U16;;ID;;1.000000;0.000000;;4
+1306;4;41074;U16;;L;;1.000000;0.000000;;4
+1307;4;41075;U16;;Ena;;1.000000;0.000000;;1
+1308;4;41076;U16;;AdptCtlReq;;1.000000;0.000000;;1
+1309;4;41077;U16;;AdptCtlRslt;;1.000000;0.000000;;4
+1310;4;41078;U16;;NCtl;;1.000000;0.000000;;4
+1311;4;41079;U16;;RvrtTms;;1.000000;0.000000;;1
+1312;4;41081;U16;;RvrtRem;;1.000000;0.000000;;4
+1313;4;41083;U16;;RvrtCtl;;1.000000;0.000000;;1
+1314;4;41084;U16;;Db_SF;;1.000000;0.000000;;4
+1315;4;41085;U16;;K_SF;;1.000000;0.000000;;4
+1316;4;41086;U16;;RspTms_SF;;1.000000;0.000000;;4
+1317;4;41087;U16;;Ctl.1.DbOf;;1.000000;0.000000;;1
+1318;4;41089;U16;;Ctl.1.DbUf;;1.000000;0.000000;;1
+1319;4;41091;U16;;Ctl.1.KOf;;1.000000;0.000000;;1
+1320;4;41092;U16;;Ctl.1.KUf;;1.000000;0.000000;;1
+1321;4;41093;U16;;Ctl.1.RspTms;;1.000000;0.000000;;1
+1322;4;41095;U16;;Ctl.1.PMin;;1.000000;0.000000;;1
+1323;4;41096;U16;;Ctl.1.ReadOnly;;1.000000;0.000000;;4
+1324;4;41097;U16;;Ctl.2.DbOf;;1.000000;0.000000;;1
+1325;4;41099;U16;;Ctl.2.DbUf;;1.000000;0.000000;;1
+1326;4;41101;U16;;Ctl.2.KOf;;1.000000;0.000000;;1
+1327;4;41102;U16;;Ctl.2.KUf;;1.000000;0.000000;;1
+1328;4;41103;U16;;Ctl.2.RspTms;;1.000000;0.000000;;1
+1329;4;41105;U16;;Ctl.2.PMin;;1.000000;0.000000;;1
+1330;4;41106;U16;;Ctl.2.ReadOnly;;1.000000;0.000000;;4
+1331;4;41107;U16;;ID;;1.000000;0.000000;;4
+1332;4;41108;U16;;L;;1.000000;0.000000;;4
+1333;4;41109;U16;;Ena;;1.000000;0.000000;;1
+1334;4;41110;U16;;AdptCrvReq;;1.000000;0.000000;;1
+1335;4;41111;U16;;AdptCrvRslt;;1.000000;0.000000;;4
+1336;4;41112;U16;;NPt;;1.000000;0.000000;;4
+1337;4;41113;U16;;NCrv;;1.000000;0.000000;;4
+1338;4;41114;U16;;RvrtTms;;1.000000;0.000000;;1
+1339;4;41116;U16;;RvrtRem;;1.000000;0.000000;;4
+1340;4;41118;U16;;RvrtCrv;;1.000000;0.000000;;1
+1341;4;41119;U16;;W_SF;;1.000000;0.000000;;4
+1342;4;41120;U16;;DeptRef_SF;;1.000000;0.000000;;4
+1343;4;41121;U16;;Crv.1.ActPt;;1.000000;0.000000;;1
+1344;4;41122;U16;;Crv.1.DeptRef;;1.000000;0.000000;;1
+1345;4;41123;U16;;Crv.1.Pri;;1.000000;0.000000;;1
+1346;4;41124;U16;;Crv.1.ReadOnly;;1.000000;0.000000;;4
+1347;4;41125;U16;;Crv.1.Pt.1.W;;1.000000;0.000000;;1
+1348;4;41126;U16;;Crv.1.Pt.1.Var;;1.000000;0.000000;;1
+1349;4;41127;U16;;Crv.1.Pt.2.W;;1.000000;0.000000;;1
+1350;4;41128;U16;;Crv.1.Pt.2.Var;;1.000000;0.000000;;1
+1351;4;41129;U16;;Crv.1.Pt.3.W;;1.000000;0.000000;;1
+1352;4;41130;U16;;Crv.1.Pt.3.Var;;1.000000;0.000000;;1
+1353;4;41131;U16;;Crv.1.Pt.4.W;;1.000000;0.000000;;1
+1354;4;41132;U16;;Crv.1.Pt.4.Var;;1.000000;0.000000;;1
+1355;4;41133;U16;;Crv.1.Pt.5.W;;1.000000;0.000000;;1
+1356;4;41134;U16;;Crv.1.Pt.5.Var;;1.000000;0.000000;;1
+1357;4;41135;U16;;Crv.1.Pt.6.W;;1.000000;0.000000;;1
+1358;4;41136;U16;;Crv.1.Pt.6.Var;;1.000000;0.000000;;1
+1359;4;41137;U16;;Crv.1.Pt.7.W;;1.000000;0.000000;;1
+1360;4;41138;U16;;Crv.1.Pt.7.Var;;1.000000;0.000000;;1
+1361;4;41139;U16;;Crv.1.Pt.8.W;;1.000000;0.000000;;1
+1362;4;41140;U16;;Crv.1.Pt.8.Var;;1.000000;0.000000;;1
+1363;4;41141;U16;;Crv.2.ActPt;;1.000000;0.000000;;1
+1364;4;41142;U16;;Crv.2.DeptRef;;1.000000;0.000000;;1
+1365;4;41143;U16;;Crv.2.Pri;;1.000000;0.000000;;1
+1366;4;41144;U16;;Crv.2.ReadOnly;;1.000000;0.000000;;4
+1367;4;41145;U16;;Crv.2.Pt.1.W;;1.000000;0.000000;;1
+1368;4;41146;U16;;Crv.2.Pt.1.Var;;1.000000;0.000000;;1
+1369;4;41147;U16;;Crv.2.Pt.2.W;;1.000000;0.000000;;1
+1370;4;41148;U16;;Crv.2.Pt.2.Var;;1.000000;0.000000;;1
+1371;4;41149;U16;;Crv.2.Pt.3.W;;1.000000;0.000000;;1
+1372;4;41150;U16;;Crv.2.Pt.3.Var;;1.000000;0.000000;;1
+1373;4;41151;U16;;Crv.2.Pt.4.W;;1.000000;0.000000;;1
+1374;4;41152;U16;;Crv.2.Pt.4.Var;;1.000000;0.000000;;1
+1375;4;41153;U16;;Crv.2.Pt.5.W;;1.000000;0.000000;;1
+1376;4;41154;U16;;Crv.2.Pt.5.Var;;1.000000;0.000000;;1
+1377;4;41155;U16;;Crv.2.Pt.6.W;;1.000000;0.000000;;1
+1378;4;41156;U16;;Crv.2.Pt.6.Var;;1.000000;0.000000;;1
+1379;4;41157;U16;;Crv.2.Pt.7.W;;1.000000;0.000000;;1
+1380;4;41158;U16;;Crv.2.Pt.7.Var;;1.000000;0.000000;;1
+1381;4;41159;U16;;Crv.2.Pt.8.W;;1.000000;0.000000;;1
+1382;4;41160;U16;;Crv.2.Pt.8.Var;;1.000000;0.000000;;1
+1383;4;41161;U16;;ID;;1.000000;0.000000;;4
+1384;4;41162;U16;;L;;1.000000;0.000000;;4
+1385;4;41163;U16;;PrtAlrms;;1.000000;0.000000;;4
+1386;4;41165;U16;;NPrt;;1.000000;0.000000;;4
+1387;4;41166;U16;;DCA;I_DC;1.000000;0.000000;;4
+1388;4;41167;U16;;DCW;P_DC;1.000000;0.000000;;4
+1389;4;41168;U16;;DCWhInj;;1.000000;0.000000;;4
+1390;4;41172;U16;;DCWhAbs;;1.000000;0.000000;;4
+1391;4;41176;U16;;DCA_SF;;1.000000;0.000000;;4
+1392;4;41177;U16;;DCV_SF;;1.000000;0.000000;;4
+1393;4;41178;U16;;DCW_SF;;1.000000;0.000000;;4
+1394;4;41179;U16;;DCWH_SF;;1.000000;0.000000;;4
+1395;4;41180;U16;;Tmp_SF;;1.000000;0.000000;;4
+1396;4;41181;U16;;Prt.1.PrtTyp;;1.000000;0.000000;;4
+1397;4;41182;U16;;Prt.1.ID;;1.000000;0.000000;;4
+1398;4;41183;U16;;Prt.1.IDStr;;1.000000;0.000000;;4
+1399;4;41191;U16;;Prt.1.DCA;;1.000000;0.000000;;4
+1400;4;41192;U16;;Prt.1.DCV;;1.000000;0.000000;;4
+1401;4;41193;U16;;Prt.1.DCW;;1.000000;0.000000;;4
+1402;4;41194;U16;;Prt.1.DCWhInj;;1.000000;0.000000;;4
+1403;4;41198;U16;;Prt.1.DCWhAbs;;1.000000;0.000000;;4
+1404;4;41202;U16;;Prt.1.Tmp;;1.000000;0.000000;;4
+1405;4;41203;U16;;Prt.1.DCSta;;1.000000;0.000000;;4
+1406;4;41204;U16;;Prt.1.DCAlrm;;1.000000;0.000000;;4
+1407;4;41206;U16;;Prt.2.PrtTyp;;1.000000;0.000000;;4
+1408;4;41207;U16;;Prt.2.ID;;1.000000;0.000000;;4
+1409;4;41208;U16;;Prt.2.IDStr;;1.000000;0.000000;;4
+1410;4;41216;U16;;Prt.2.DCA;;1.000000;0.000000;;4
+1411;4;41217;U16;;Prt.2.DCV;;1.000000;0.000000;;4
+1412;4;41218;U16;;Prt.2.DCW;;1.000000;0.000000;;4
+1413;4;41219;U16;;Prt.2.DCWhInj;;1.000000;0.000000;;4
+1414;4;41223;U16;;Prt.2.DCWhAbs;;1.000000;0.000000;;4
+1415;4;41227;U16;;Prt.2.Tmp;;1.000000;0.000000;;4
+1416;4;41228;U16;;Prt.2.DCSta;;1.000000;0.000000;;4
+1417;4;41229;U16;;Prt.2.DCAlrm;;1.000000;0.000000;;4
+1418;4;41231;U16;;Prt.3.PrtTyp;;1.000000;0.000000;;4
+1419;4;41232;U16;;Prt.3.ID;;1.000000;0.000000;;4
+1420;4;41233;U16;;Prt.3.IDStr;;1.000000;0.000000;;4
+1421;4;41241;U16;;Prt.3.DCA;;1.000000;0.000000;;4
+1422;4;41242;U16;;Prt.3.DCV;;1.000000;0.000000;;4
+1423;4;41243;U16;;Prt.3.DCW;;1.000000;0.000000;;4
+1424;4;41244;U16;;Prt.3.DCWhInj;;1.000000;0.000000;;4
+1425;4;41248;U16;;Prt.3.DCWhAbs;;1.000000;0.000000;;4
+1426;4;41252;U16;;Prt.3.Tmp;;1.000000;0.000000;;4
+1427;4;41253;U16;;Prt.3.DCSta;;1.000000;0.000000;;4
+1428;4;41254;U16;;Prt.3.DCAlrm;;1.000000;0.000000;;4

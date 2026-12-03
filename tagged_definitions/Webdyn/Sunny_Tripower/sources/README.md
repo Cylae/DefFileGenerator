@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Webdyn / Sunny_Tripower**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Webdyn_Sunny_Tripower_Generic.csv` | `WebdynSun/INV_Webdyn_Sunny_Tripower_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Webdyn_Sunny_Tripower_Generic.ini` | `WebdynSun` | `v1.0.0` | 2205 | `78893850ff63ba0e` |
+| `WebdynSunPM/INV_Webdyn_Sunny_Tripower_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 2222 | `8bc7cd23dbca60dd` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Webdyn_INV_SMA_STPCORE1_50-41.csv`, `INV_Webdyn_INV_SMA_STPX.csv`, `INV_Webdyn_SMA_STPCORE1_50-41.csv`, `INV_Webdyn_SMA_STPX.csv`, `INV_Webdyn_WPM01A743_SunSpec_inverter_SMA_STP_110-60_1.01.02.R.csv`, `INV_Webdyn_WPM01A779_SMA_STP_X.csv`
-- **WebdynSun (`.ini`)**: `INV_Webdyn_INV_SMA_STPCORE1_50-41.ini`, `INV_Webdyn_INV_SMA_STPX.ini`, `INV_Webdyn_SMA_STPCORE1_50-41.ini`, `INV_Webdyn_SMA_STPX.ini`, `INV_Webdyn_WPM01A743_SunSpec_inverter_SMA_STP_110-60_1.01.02.R.ini`, `INV_Webdyn_WPM01A779_SMA_STP_X.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Webdyn_Sunny_Tripower_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Webdyn_Sunny_Tripower_Generic.ini`
 
 ## Source Documents
 

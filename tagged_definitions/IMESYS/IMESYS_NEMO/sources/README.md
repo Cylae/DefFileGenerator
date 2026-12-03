@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **IMESYS / IMESYS_NEMO**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_IMESYS_IMESYS_NEMO_Generic.csv` | `WebdynSun/OTH_IMESYS_IMESYS_NEMO_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_IMESYS_IMESYS_NEMO_Generic.ini` | `WebdynSun` | `v1.0.0` | 797 | `8e13bd2d3a050871` |
+| `WebdynSunPM/OTH_IMESYS_IMESYS_NEMO_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 797 | `3bc316dd57a5f0ce` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_IMESYS_IMESYS_NEMO_96HDLe.csv`
-- **WebdynSun (`.ini`)**: `OTH_IMESYS_IMESYS_NEMO_96HDLe.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_IMESYS_IMESYS_NEMO_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_IMESYS_IMESYS_NEMO_Generic.ini`
 
 ## Source Documents
 

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Lettel",
+  "range": "LETTEL_MCX2",
+  "updated_at": "2026-11-26T09:21:12+00:00",
+  "sources": [
+    {
+      "filename": "mcx2_table_modbus_fr.pdf",
+      "size_bytes": 139653,
+      "sha256": "8f636d57c284eaaefea170c44553902ede8af0e53e59bf888289b18fe759615f"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Lettel_LETTEL_MCX2_Generic.csv": {
+      "file": "WebdynSunPM/MET_Lettel_LETTEL_MCX2_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "97515650a2bed11e1e4ae26cbb4ea1339a21a1d897eba1f96e9d9f9b5862664d",
+      "size_bytes": 3486,
+      "register_count": 47,
+      "updated_at": "2026-11-26T09:21:12+00:00",
+      "sources": [
+        "mcx2_table_modbus_fr.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "97515650a2bed11e1e4ae26cbb4ea1339a21a1d897eba1f96e9d9f9b5862664d",
+          "size_bytes": 3486,
+          "register_count": 47,
+          "updated_at": "2026-11-26T09:21:12+00:00",
+          "sources": [
+            "mcx2_table_modbus_fr.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Lettel_LETTEL_MCX2_Generic.ini": {
+      "file": "WebdynSun/MET_Lettel_LETTEL_MCX2_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9703a90be738e2150223907f9c9d56534679ac1ad5153e51b5a7cff735a15227",
+      "size_bytes": 4206,
+      "register_count": 47,
+      "updated_at": "2026-11-26T09:21:12+00:00",
+      "sources": [
+        "mcx2_table_modbus_fr.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9703a90be738e2150223907f9c9d56534679ac1ad5153e51b5a7cff735a15227",
+          "size_bytes": 4206,
+          "register_count": 47,
+          "updated_at": "2026-11-26T09:21:12+00:00",
+          "sources": [
+            "mcx2_table_modbus_fr.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

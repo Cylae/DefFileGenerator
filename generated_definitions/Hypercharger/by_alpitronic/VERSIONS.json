@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Hypercharger",
+  "range": "by_alpitronic",
+  "updated_at": "2026-11-26T09:21:10+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Hypercharger_by_alpitronic_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Hypercharger_by_alpitronic_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9040af903fef7b044f17ae8d0c3dc04f45a0b603e360bfa725d9632cff8869c5",
+      "size_bytes": 4822,
+      "register_count": 80,
+      "updated_at": "2026-11-26T09:21:10+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9040af903fef7b044f17ae8d0c3dc04f45a0b603e360bfa725d9632cff8869c5",
+          "size_bytes": 4822,
+          "register_count": 80,
+          "updated_at": "2026-11-26T09:21:10+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Hypercharger_by_alpitronic_Generic.ini": {
+      "file": "WebdynSun/OTH_Hypercharger_by_alpitronic_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "ad50ed45b7cd56c79c552d1b8bc18eccdfc2ac3ea958a285833af0f116cf8582",
+      "size_bytes": 4220,
+      "register_count": 80,
+      "updated_at": "2026-11-26T09:21:10+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ad50ed45b7cd56c79c552d1b8bc18eccdfc2ac3ea958a285833af0f116cf8582",
+          "size_bytes": 4220,
+          "register_count": 80,
+          "updated_at": "2026-11-26T09:21:10+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "IngenieurBuro",
+  "range": "SENSOR_INGENIEURBURO",
+  "updated_at": "2026-11-26T09:21:11+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_IngenieurBuro_SENSOR_INGENIEURBURO_Generic.csv": {
+      "file": "WebdynSunPM/SEN_IngenieurBuro_SENSOR_INGENIEURBURO_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "af87f3567b502d6ebdf4c575489c9603a504395efc30aaaf8f6c63a9aabc58d6",
+      "size_bytes": 588,
+      "register_count": 6,
+      "updated_at": "2026-11-26T09:21:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "af87f3567b502d6ebdf4c575489c9603a504395efc30aaaf8f6c63a9aabc58d6",
+          "size_bytes": 588,
+          "register_count": 6,
+          "updated_at": "2026-11-26T09:21:11+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_IngenieurBuro_SENSOR_INGENIEURBURO_Generic.ini": {
+      "file": "WebdynSun/SEN_IngenieurBuro_SENSOR_INGENIEURBURO_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8a0aedc29f0c1c7b704a99a79320c93e38d79ee187e80634d5091b5948d41628",
+      "size_bytes": 797,
+      "register_count": 6,
+      "updated_at": "2026-11-26T09:21:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8a0aedc29f0c1c7b704a99a79320c93e38d79ee187e80634d5091b5948d41628",
+          "size_bytes": 797,
+          "register_count": 6,
+          "updated_at": "2026-11-26T09:21:11+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

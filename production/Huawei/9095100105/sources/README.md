@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Huawei / 9095100105**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_Huawei_9095100105_Generic.csv` | `WebdynSun/OTH_Huawei_9095100105_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Huawei_9095100105_Generic.ini` | `WebdynSun` | `v1.0.0` | 73 | `620a007cbfa2fd9f` |
+| `WebdynSunPM/OTH_Huawei_9095100105_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 73 | `9ca235e26abe1eea` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Huawei_9095100105.csv`
-- **WebdynSun (`.ini`)**: `OTH_Huawei_9095100105.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Huawei_9095100105_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Huawei_9095100105_Generic.ini`
 
 ## Source Documents
 

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kostal",
+  "range": "PLENTICORE",
+  "updated_at": "2026-11-26T09:20:59+00:00",
+  "sources": [
+    {
+      "filename": "BA_PIKO-IQ+PLENTICORE_KOSTAL-Interface-description-Modbus-Sunspec.pdf",
+      "size_bytes": 703220,
+      "sha256": "0c67f87cfe89e24462145c316ba42e4268bf6244e71e25c7eaee40d472235a80"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Kostal_PLENTICORE_Generic.csv": {
+      "file": "WebdynSunPM/INV_Kostal_PLENTICORE_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "8978d7cf63d07de4f57463d3b76df499141c24bba8188835f3692d60f55b5af3",
+      "size_bytes": 10011,
+      "register_count": 154,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [
+        "BA_PIKO-IQ+PLENTICORE_KOSTAL-Interface-description-Modbus-Sunspec.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8978d7cf63d07de4f57463d3b76df499141c24bba8188835f3692d60f55b5af3",
+          "size_bytes": 10011,
+          "register_count": 154,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "BA_PIKO-IQ+PLENTICORE_KOSTAL-Interface-description-Modbus-Sunspec.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Kostal_PLENTICORE_Generic.ini": {
+      "file": "WebdynSun/INV_Kostal_PLENTICORE_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e435328b2b371a1289772fbfff06bad1dc3de7751e8fe915bb462c335a6ec0a2",
+      "size_bytes": 10065,
+      "register_count": 154,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [
+        "BA_PIKO-IQ+PLENTICORE_KOSTAL-Interface-description-Modbus-Sunspec.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e435328b2b371a1289772fbfff06bad1dc3de7751e8fe915bb462c335a6ec0a2",
+          "size_bytes": 10065,
+          "register_count": 154,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "BA_PIKO-IQ+PLENTICORE_KOSTAL-Interface-description-Modbus-Sunspec.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -71,7 +71,9 @@ def verify_file_pillars(file_path: Path, strict_crlf: bool = False) -> tuple[boo
         if strict_crlf:
             # Check EVERY line ending strictly: reject bare \n without preceding \r
             raw_lines = file_bytes.split(b"\n")
-            for line_idx, raw_line in enumerate(raw_lines[:-1]):  # skip last segment (after final \n)
+            for line_idx, raw_line in enumerate(
+                raw_lines[:-1]
+            ):  # skip last segment (after final \n)
                 if not raw_line.endswith(b"\r"):
                     issues.append(
                         f"File '{filename}' line {line_idx + 1}: bare LF without CR (must use CRLF)"
@@ -99,9 +101,7 @@ def verify_file_pillars(file_path: Path, strict_crlf: bool = False) -> tuple[boo
                     f"Header protocol '{proto_val}' in '{filename}' is deprecated; must be 'Modbus'"
                 )
             elif proto_val != "Modbus":
-                issues.append(
-                    f"Header protocol '{proto_val}' in '{filename}' is not 'Modbus'"
-                )
+                issues.append(f"Header protocol '{proto_val}' in '{filename}' is not 'Modbus'")
 
             rows = list(reader)
             if not rows:

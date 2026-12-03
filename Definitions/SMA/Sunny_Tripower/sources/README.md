@@ -2,12 +2,28 @@
 
 Source documentation and traceability manifest for **SMA / Sunny_Tripower**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `SUNNY TRIPOWER 125.pdf` | 10931380 | `d02c88bce69281cb8ab496afdd3257297608f0faf197a69c9f16761c41bd11ba` | `WebdynSunPM/INV_SMA_Sunny_Tripower_Generic.csv` | `WebdynSun/INV_SMA_Sunny_Tripower_Generic.ini` |
+| `SUNNY TRIPOWER X60 (STP 50-80 - STP 60-80).pdf` | 6266863 | `a102abf3bd4220ca106899c38724d96cbfb93ebb6ba7c0c861695ccd27141561` | `WebdynSunPM/INV_SMA_Sunny_Tripower_Generic.csv` | `WebdynSun/INV_SMA_Sunny_Tripower_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_SMA_Sunny_Tripower_Generic.ini` | `WebdynSun` | `v1.0.0` | 360 | `64f7367d58463db1` |
+| `WebdynSunPM/INV_SMA_Sunny_Tripower_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 372 | `2a1c6129dc2525c6` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_SMA_STP_110-60.csv`, `INV_SMA_STP_125-70.csv`, `INV_SMA_STP_5-10-SE40.csv`, `INV_SMA_STP_X.csv`, `INV_SMA_STPCORE1_50-41.csv`, `INV_SMA_SunnyTripower.csv`, `INV_SMA_SunnyTripower_SmartEnergy.csv`, `INV_SMA_SunnyTripower_X.csv`
-- **WebdynSun (`.ini`)**: `INV_SMA_STP_110-60.ini`, `INV_SMA_STP_125-70.ini`, `INV_SMA_STP_5-10-SE40.ini`, `INV_SMA_STP_X.ini`, `INV_SMA_STPCORE1_50-41.ini`, `INV_SMA_SunnyTripower.ini`, `INV_SMA_SunnyTripower_SmartEnergy.ini`, `INV_SMA_SunnyTripower_X.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_SMA_Sunny_Tripower_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_SMA_Sunny_Tripower_Generic.ini`
 
 ## Source Documents
 
-Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
-No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+| File | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `SUNNY TRIPOWER 125.pdf` | 10931380 | `d02c88bce69281cb8ab496afdd3257297608f0faf197a69c9f16761c41bd11ba` |
+| `SUNNY TRIPOWER X60 (STP 50-80 - STP 60-80).pdf` | 6266863 | `a102abf3bd4220ca106899c38724d96cbfb93ebb6ba7c0c861695ccd27141561` |

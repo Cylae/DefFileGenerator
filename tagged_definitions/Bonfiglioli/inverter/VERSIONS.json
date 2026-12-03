@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Bonfiglioli",
+  "range": "inverter",
+  "updated_at": "2026-11-26T09:21:19+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Bonfiglioli_inverter_Generic.csv": {
+      "file": "WebdynSunPM/INV_Bonfiglioli_inverter_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c29cab639e36e5dc4efd7855424ee8bc55acd5d2b754d1eaf2b1748152226cf8",
+      "size_bytes": 90,
+      "register_count": 1,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c29cab639e36e5dc4efd7855424ee8bc55acd5d2b754d1eaf2b1748152226cf8",
+          "size_bytes": 90,
+          "register_count": 1,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Bonfiglioli_inverter_Generic.ini": {
+      "file": "WebdynSun/INV_Bonfiglioli_inverter_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b9e4f812848e7d1d7e7458e183089dd4ed2fd044ad7a473238cf10c398d527fa",
+      "size_bytes": 356,
+      "register_count": 1,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b9e4f812848e7d1d7e7458e183089dd4ed2fd044ad7a473238cf10c398d527fa",
+          "size_bytes": 356,
+          "register_count": 1,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

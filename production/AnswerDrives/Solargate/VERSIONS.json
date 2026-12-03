@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "AnswerDrives",
+  "range": "Solargate",
+  "updated_at": "2026-11-27T12:59:43+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_AnswerDrives_Solargate_Generic.csv": {
+      "file": "WebdynSunPM/INV_AnswerDrives_Solargate_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "2d6a86e9cf11b1727fc2f3183738a1e30cb7d4d1c1557ff545d64e564a90a97f",
+      "size_bytes": 33901,
+      "register_count": 445,
+      "updated_at": "2026-11-27T12:59:43+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5c64af655b858bce771314b7e8e61bf03d69039c812d7d6a99a663b1b36c7c25",
+          "size_bytes": 33909,
+          "register_count": 445,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "2d6a86e9cf11b1727fc2f3183738a1e30cb7d4d1c1557ff545d64e564a90a97f",
+          "size_bytes": 33901,
+          "register_count": 445,
+          "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_AnswerDrives_Solargate_Generic.ini": {
+      "file": "WebdynSun/INV_AnswerDrives_Solargate_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "c998d7a7a3820a76c71e3c226963d3c1b600e3324bf3b5697a3ad0939d790882",
+      "size_bytes": 23632,
+      "register_count": 445,
+      "updated_at": "2026-11-27T12:59:43+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1eee4da53e4e386543a6fb71b89fb3e18abd9fa1fd164c5fb8324ac173121efb",
+          "size_bytes": 23640,
+          "register_count": 445,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "c998d7a7a3820a76c71e3c226963d3c1b600e3324bf3b5697a3ad0939d790882",
+          "size_bytes": 23632,
+          "register_count": 445,
+          "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

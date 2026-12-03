@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **GoodWe / ET_EH**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_GoodWe_ET_EH_Generic.csv` | `WebdynSun/INV_GoodWe_ET_EH_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_GoodWe_ET_EH_Generic.ini` | `WebdynSun` | `v1.0.0` | 518 | `3a244b9d71cd5434` |
+| `WebdynSunPM/INV_GoodWe_ET_EH_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 530 | `96a33808b119d8ba` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Goodwe_ET_EH_BT_BH_EHB_AES_ABP_BTC_Series.csv`, `INV_Goodwe_ET_EH_Hybrid_Series.csv`, `INV_Goodwe_ET_EH_Series.csv`
-- **WebdynSun (`.ini`)**: `INV_Goodwe_ET_EH_BT_BH_EHB_AES_ABP_BTC_Series.ini`, `INV_Goodwe_ET_EH_Hybrid_Series.ini`, `INV_Goodwe_ET_EH_Series.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_GoodWe_ET_EH_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_GoodWe_ET_EH_Generic.ini`
 
 ## Source Documents
 

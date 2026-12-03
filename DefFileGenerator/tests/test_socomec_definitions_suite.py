@@ -71,10 +71,17 @@ def test_socomec_5_pillars_certification(socomec_models: dict, tmp_path: Path) -
             assert cols[10] in ("0", "1", "2", "4", "9"), f"Invalid Action {cols[10]} at row {idx}"
 
 
-def test_socomec_generation(socomec_engine: SocomecDefinitionsEngine) -> None:
+def test_socomec_generation(
+    socomec_engine: SocomecDefinitionsEngine,
+    socomec_models: dict,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """Verify that generation populates all mirror directories without errors."""
-    generated = socomec_engine.generate_all(REPO_ROOT)
+    monkeypatch.setattr(socomec_engine, "get_model_definitions", lambda _root: socomec_models)
+    generated = socomec_engine.generate_all(tmp_path)
     assert len(generated) >= 11
     for p in generated:
         assert p.exists()
         assert p.stat().st_size > 0
+        assert p.is_relative_to(tmp_path)

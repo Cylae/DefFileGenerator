@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "WPM01BE15_FIMER",
+  "updated_at": "2026-11-27T13:04:29+00:00",
+  "sources": [
+    {
+      "filename": "FIMER_VSN800_Quick Installation Guide_EN_RevD.pdf",
+      "size_bytes": 1548990,
+      "sha256": "11ed0246ed88585364b0f3d864cf4ef6f5a3fda06eeb8cc214cb69f0c14ca486"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_ABB_WPM01BE15_FIMER_Generic.csv": {
+      "file": "WebdynSunPM/INV_ABB_WPM01BE15_FIMER_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "f24c368bf0eb21ab853349055a19970369699eabd00cef78317494273ea8f04b",
+      "size_bytes": 27526,
+      "register_count": 507,
+      "updated_at": "2026-11-27T13:04:29+00:00",
+      "sources": [
+        "FIMER_VSN800_Quick Installation Guide_EN_RevD.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "845ca91c2fb641f561b405b91d54506536e897205a930f16240bc034aa8abbf3",
+          "size_bytes": 27782,
+          "register_count": 507,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": [
+            "FIMER_VSN800_Quick Installation Guide_EN_RevD.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f24c368bf0eb21ab853349055a19970369699eabd00cef78317494273ea8f04b",
+          "size_bytes": 27526,
+          "register_count": 507,
+          "updated_at": "2026-11-27T13:04:29+00:00",
+          "sources": [
+            "FIMER_VSN800_Quick Installation Guide_EN_RevD.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_WPM01BE15_FIMER_Generic.ini": {
+      "file": "WebdynSun/INV_ABB_WPM01BE15_FIMER_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "8efc6bbefeaf1ee58a861580b2f120c1cef55a00f59be1bd3335e5b445336e10",
+      "size_bytes": 31775,
+      "register_count": 505,
+      "updated_at": "2026-11-27T13:04:29+00:00",
+      "sources": [
+        "FIMER_VSN800_Quick Installation Guide_EN_RevD.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0b4754b05e39577253af9a0085ded4c3c299eef9ae9492d2afecf82fa1a0adcd",
+          "size_bytes": 32031,
+          "register_count": 505,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": [
+            "FIMER_VSN800_Quick Installation Guide_EN_RevD.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "8efc6bbefeaf1ee58a861580b2f120c1cef55a00f59be1bd3335e5b445336e10",
+          "size_bytes": 31775,
+          "register_count": 505,
+          "updated_at": "2026-11-27T13:04:29+00:00",
+          "sources": [
+            "FIMER_VSN800_Quick Installation Guide_EN_RevD.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

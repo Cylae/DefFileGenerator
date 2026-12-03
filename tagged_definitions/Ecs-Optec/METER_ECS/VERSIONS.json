@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ecs-Optec",
+  "range": "METER_ECS",
+  "updated_at": "2026-11-26T09:21:19+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Ecs-Optec_METER_ECS_Generic.csv": {
+      "file": "WebdynSunPM/MET_Ecs-Optec_METER_ECS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "dc44d49c1300a2780a7e3ef41d0f7e43ee66ea8ca9f65dcdfb6c305e83439a16",
+      "size_bytes": 3296,
+      "register_count": 44,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "dc44d49c1300a2780a7e3ef41d0f7e43ee66ea8ca9f65dcdfb6c305e83439a16",
+          "size_bytes": 3296,
+          "register_count": 44,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Ecs-Optec_METER_ECS_Generic.ini": {
+      "file": "WebdynSun/MET_Ecs-Optec_METER_ECS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e0d0d4ccb0ea3906bc09dffdd9530a0acde648f15fb1f7ea64e0b12945d142b0",
+      "size_bytes": 3891,
+      "register_count": 44,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e0d0d4ccb0ea3906bc09dffdd9530a0acde648f15fb1f7ea64e0b12945d142b0",
+          "size_bytes": 3891,
+          "register_count": 44,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

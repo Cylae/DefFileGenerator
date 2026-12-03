@@ -28,9 +28,7 @@ def main():
     if target.is_file():
         files_to_check.append(target)
     else:
-        files_to_check = sorted(
-            p for p in target.rglob("*.csv") if "sources" not in p.parts
-        )
+        files_to_check = sorted(p for p in target.rglob("*.csv") if "sources" not in p.parts)
 
     print("=" * 80)
     print(f"APOLLO PRODUCTION 5-PILLAR VERIFIER: {len(files_to_check)} file(s)")
@@ -46,19 +44,25 @@ def main():
     for idx, f in enumerate(files_to_check, 1):
         is_valid, issues = verify_file_pillars(f)
         if target.is_dir():
-            ini_file = f.with_suffix(".ini")
+            if f.parent.name != "WebdynSunPM":
+                is_valid = False
+                issues.append(f"Expected CSV inside WebdynSunPM/ subfolder, found: {f.parent}")
+                rng_dir = f.parent
+            else:
+                rng_dir = f.parent.parent
+            ini_file = rng_dir / "WebdynSun" / f.with_suffix(".ini").name
             if not ini_file.is_file():
                 is_valid = False
-                issues.append(f"Missing companion WebdynSun .ini file: {ini_file.name}")
+                issues.append(f"Missing companion WebdynSun .ini file: {ini_file}")
             else:
                 ini_ok, ini_issues = verify_webdynsun_ini(ini_file)
                 if not ini_ok:
                     is_valid = False
                     issues.extend(ini_issues)
-            sources_dir = f.parent / "sources"
-            if not sources_dir.is_dir():
+            sources_dir = rng_dir / "sources"
+            if not sources_dir.is_dir() or not (sources_dir / "README.md").is_file():
                 is_valid = False
-                issues.append(f"Missing range sources/ directory: {sources_dir}")
+                issues.append(f"Missing range sources/ directory or README.md: {sources_dir}")
         if is_valid:
             passed_count += 1
             print(f"[{idx:03d}/{len(files_to_check)}] PASS: {f.name}")

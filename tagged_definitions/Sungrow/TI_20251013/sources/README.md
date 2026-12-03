@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Sungrow / TI_20251013**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/COM_Sungrow_TI_20251013_Generic.csv` | `WebdynSun/COM_Sungrow_TI_20251013_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/COM_Sungrow_TI_20251013_Generic.ini` | `WebdynSun` | `v1.0.1` | 2132 | `4e71218386d43801` |
+| `WebdynSunPM/COM_Sungrow_TI_20251013_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 2132 | `3e1fc23f82c71f28` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `COM_Sungrow_TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN.csv`, `COM_Sungrow_TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN_part2.csv`, `COM_Sungrow_TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN_part3.csv`, `COM_Sungrow_TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN_part4.csv`, `COM_Sungrow_TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN_part5.csv`, `COM_Sungrow_TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN_part6.csv`, `COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN.csv`, `COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN_part10.csv`, `COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN_part11.csv`, `COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN_part5.csv`, `COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN_part6.csv`, `COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN_part7.csv`, `COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN_part8.csv`
-- **WebdynSun (`.ini`)**: `COM_Sungrow_TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN.ini`, `COM_Sungrow_TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN_part2.ini`, `COM_Sungrow_TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN_part3.ini`, `COM_Sungrow_TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN_part4.ini`, `COM_Sungrow_TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN_part5.ini`, `COM_Sungrow_TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN_part6.ini`, `COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN.ini`, `COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN_part10.ini`, `COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN_part11.ini`, `COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN_part5.ini`, `COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN_part6.ini`, `COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN_part7.ini`, `COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN_part8.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/COM_Sungrow_TI_20251013_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/COM_Sungrow_TI_20251013_Generic.ini`
 
 ## Source Documents
 

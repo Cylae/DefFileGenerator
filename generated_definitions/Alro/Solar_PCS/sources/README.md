@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Alro / Solar_PCS**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_Alro_Solar_PCS_Generic.csv` | `WebdynSun/OTH_Alro_Solar_PCS_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Alro_Solar_PCS_Generic.ini` | `WebdynSun` | `v1.0.1` | 838 | `b044f3f985d54cda` |
+| `WebdynSunPM/OTH_Alro_Solar_PCS_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 838 | `301bbbd22129c856` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Alro_Solar_PCS_Definition.csv`, `OTH_Alro_Solar_PCS_Definition_part1.csv`, `OTH_Alro_Solar_PCS_Definition_part2.csv`
-- **WebdynSun (`.ini`)**: `OTH_Alro_Solar_PCS_Definition.ini`, `OTH_Alro_Solar_PCS_Definition_part1.ini`, `OTH_Alro_Solar_PCS_Definition_part2.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Alro_Solar_PCS_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Alro_Solar_PCS_Generic.ini`
 
 ## Source Documents
 

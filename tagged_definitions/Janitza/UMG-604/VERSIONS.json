@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Janitza",
+  "range": "UMG-604",
+  "updated_at": "2026-11-26T09:21:22+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Janitza_UMG-604_Generic.csv": {
+      "file": "WebdynSunPM/MET_Janitza_UMG-604_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "25c13d14a4e2dd987973cdebfc8ad40f2248ac63c382313151582f33be509d35",
+      "size_bytes": 290,
+      "register_count": 4,
+      "updated_at": "2026-11-26T09:21:22+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "25c13d14a4e2dd987973cdebfc8ad40f2248ac63c382313151582f33be509d35",
+          "size_bytes": 290,
+          "register_count": 4,
+          "updated_at": "2026-11-26T09:21:22+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Janitza_UMG-604_Generic.ini": {
+      "file": "WebdynSun/MET_Janitza_UMG-604_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "76133025631ab5ea8d6190b1f86e17b637e9b1fdc58bfb35587bfa24976c7bf5",
+      "size_bytes": 504,
+      "register_count": 4,
+      "updated_at": "2026-11-26T09:21:22+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "76133025631ab5ea8d6190b1f86e17b637e9b1fdc58bfb35587bfa24976c7bf5",
+          "size_bytes": 504,
+          "register_count": 4,
+          "updated_at": "2026-11-26T09:21:22+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SAJ",
+  "range": "SAJ_R6",
+  "updated_at": "2026-11-27T13:04:08+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_SAJ_SAJ_R6_Generic.csv": {
+      "file": "WebdynSunPM/OTH_SAJ_SAJ_R6_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "64d439c426c251035bd04422595ee726ee787e11059275e53c365be84188017a",
+      "size_bytes": 20756,
+      "register_count": 332,
+      "updated_at": "2026-11-27T13:04:08+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6a210e9d360a9047763db9fda339af5276733dc138c456432932fba08b17fa24",
+          "size_bytes": 20755,
+          "register_count": 332,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "64d439c426c251035bd04422595ee726ee787e11059275e53c365be84188017a",
+          "size_bytes": 20756,
+          "register_count": 332,
+          "updated_at": "2026-11-27T13:04:08+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_SAJ_SAJ_R6_Generic.ini": {
+      "file": "WebdynSun/OTH_SAJ_SAJ_R6_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "9e7128a852146bce632621c3e634dafa77d67eecf5fa99a97c03f8cb393a23fb",
+      "size_bytes": 17296,
+      "register_count": 332,
+      "updated_at": "2026-11-27T13:04:08+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "564e80f8113a392c9409a20eaa24e1169a32a4c5f89f66b4ec1631c92c8e5abe",
+          "size_bytes": 17295,
+          "register_count": 332,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "9e7128a852146bce632621c3e634dafa77d67eecf5fa99a97c03f8cb393a23fb",
+          "size_bytes": 17296,
+          "register_count": 332,
+          "updated_at": "2026-11-27T13:04:08+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

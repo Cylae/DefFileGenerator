@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SofarSolar",
+  "range": "MODBUS_SofarSolar",
+  "updated_at": "2026-11-27T13:04:09+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SofarSolar_MODBUS_SofarSolar_Generic.csv": {
+      "file": "WebdynSunPM/INV_SofarSolar_MODBUS_SofarSolar_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "442fe1791c2dba7c40899af301bf1eb32bca716e2dce9d8487e6650f51b5befa",
+      "size_bytes": 8061,
+      "register_count": 115,
+      "updated_at": "2026-11-27T13:04:09+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f8bee19b2a97f0e924cf5d38127650a24ce8e6d3b6483a915afaf0fc0e97fd82",
+          "size_bytes": 8060,
+          "register_count": 115,
+          "updated_at": "2026-11-26T09:21:15+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "442fe1791c2dba7c40899af301bf1eb32bca716e2dce9d8487e6650f51b5befa",
+          "size_bytes": 8061,
+          "register_count": 115,
+          "updated_at": "2026-11-27T13:04:09+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SofarSolar_MODBUS_SofarSolar_Generic.ini": {
+      "file": "WebdynSun/INV_SofarSolar_MODBUS_SofarSolar_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "1db43ea30d657460ecc5ab1c7dda10b84b8ddda2100acca32a31254497ec4c0c",
+      "size_bytes": 6608,
+      "register_count": 115,
+      "updated_at": "2026-11-27T13:04:09+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ed4753e8141863f288b599894714057ae1c7f7a83d5bc0399bf9023ff2a51d3a",
+          "size_bytes": 6607,
+          "register_count": 115,
+          "updated_at": "2026-11-26T09:21:15+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "1db43ea30d657460ecc5ab1c7dda10b84b8ddda2100acca32a31254497ec4c0c",
+          "size_bytes": 6608,
+          "register_count": 115,
+          "updated_at": "2026-11-27T13:04:09+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

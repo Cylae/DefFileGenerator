@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "M100A_280",
+  "updated_at": "2026-11-26T09:21:19+00:00",
+  "sources": [
+    {
+      "filename": "M100A_280_COM1.15.xlsx",
+      "size_bytes": 49116,
+      "sha256": "0d03d3198bbfefae45a12f2369f4bea5c45c010489ca09ae26bd5947aa444d3e"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Delta_M100A_280_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Delta_M100A_280_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9c81a0ea5b613a914f8c7ed4d2951ae16f662125dee17cf90045e54cd4fe333a",
+      "size_bytes": 52057,
+      "register_count": 1019,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [
+        "M100A_280_COM1.15.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9c81a0ea5b613a914f8c7ed4d2951ae16f662125dee17cf90045e54cd4fe333a",
+          "size_bytes": 52057,
+          "register_count": 1019,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": [
+            "M100A_280_COM1.15.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Delta_M100A_280_Generic.ini": {
+      "file": "WebdynSun/OTH_Delta_M100A_280_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d4771e507d9dbebfc774231d444f12c45fb9ca6b6d09cb7f1781350534bfddab",
+      "size_bytes": 43332,
+      "register_count": 1019,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [
+        "M100A_280_COM1.15.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d4771e507d9dbebfc774231d444f12c45fb9ca6b6d09cb7f1781350534bfddab",
+          "size_bytes": 43332,
+          "register_count": 1019,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": [
+            "M100A_280_COM1.15.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

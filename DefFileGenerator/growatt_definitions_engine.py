@@ -137,18 +137,11 @@ class GrowattDefinitionsEngine:
 
     @classmethod
     def _find_source(cls, repo_root: Path, filename: str) -> Path | None:
-        """Find source CSV file searching across standard project search paths."""
-        for sub in ("tagged_definitions", "Definitions", "production", "Definitions/Classic"):
-            cand = repo_root / sub / filename
-            if cand.exists():
-                return cand
-        for cand in repo_root.rglob(filename):
-            if cand.is_file():
-                return cand
+        """Find source CSV file searching across standard consolidated search paths."""
+        from DefFileGenerator.range_consolidator import resolve_consolidated_source
+
         net_path = Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\Growatt") / filename
-        if net_path.exists():
-            return net_path
-        return None
+        return resolve_consolidated_source(repo_root, filename, network_path=net_path)
 
     def get_model_definitions(
         self, repo_root: Path

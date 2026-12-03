@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "WPM0117B5_SIEBERT",
+  "updated_at": "2026-11-26T09:21:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Webdyn_WPM0117B5_SIEBERT_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Webdyn_WPM0117B5_SIEBERT_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "bf9578c52e848827b9b80a50871a4d2485e9d8815b10852d2312e59761893a5f",
+      "size_bytes": 234,
+      "register_count": 3,
+      "updated_at": "2026-11-26T09:21:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bf9578c52e848827b9b80a50871a4d2485e9d8815b10852d2312e59761893a5f",
+          "size_bytes": 234,
+          "register_count": 3,
+          "updated_at": "2026-11-26T09:21:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Webdyn_WPM0117B5_SIEBERT_Generic.ini": {
+      "file": "WebdynSun/OTH_Webdyn_WPM0117B5_SIEBERT_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d35cf67d3308dd6b564fd82e8e8210455344bb0d4ae6de141801de763ca715a2",
+      "size_bytes": 498,
+      "register_count": 3,
+      "updated_at": "2026-11-26T09:21:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d35cf67d3308dd6b564fd82e8e8210455344bb0d4ae6de141801de763ca715a2",
+          "size_bytes": 498,
+          "register_count": 3,
+          "updated_at": "2026-11-26T09:21:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

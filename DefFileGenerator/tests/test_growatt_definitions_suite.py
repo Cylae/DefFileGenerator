@@ -68,10 +68,17 @@ def test_growatt_5_pillars_certification(growatt_models: dict, tmp_path: Path) -
             assert cols[10] in ("0", "1", "2", "4", "9"), f"Invalid Action {cols[10]} at row {idx}"
 
 
-def test_growatt_generation(growatt_engine: GrowattDefinitionsEngine) -> None:
+def test_growatt_generation(
+    growatt_engine: GrowattDefinitionsEngine,
+    growatt_models: dict,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """Verify that generation populates all mirror directories without errors."""
-    generated = growatt_engine.generate_all(REPO_ROOT)
+    monkeypatch.setattr(growatt_engine, "get_model_definitions", lambda _root: growatt_models)
+    generated = growatt_engine.generate_all(tmp_path)
     assert len(generated) >= 8
     for p in generated:
         assert p.exists()
         assert p.stat().st_size > 0
+        assert p.is_relative_to(tmp_path)

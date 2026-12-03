@@ -2,12 +2,30 @@
 
 Source documentation and traceability manifest for **Delta / M70A_COM01.20**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `M70A_COM01.20.xlsx` | 48598 | `6213954085a7370187cdbcb6359fa9957e885714b34ffef5d1dbf84ffef9c92c` | `WebdynSunPM/OTH_Delta_M70A_COM01.20_Generic.csv` | `WebdynSun/OTH_Delta_M70A_COM01.20_Generic.ini` |
+| `M70AFLEX_COM01.28.xlsx` | 48602 | `f9fd5d1613244c275b04c273fc4401a0fbfeb8ff4ed11f39ea21745db18e5df9` | `WebdynSunPM/OTH_Delta_M70A_COM01.20_Generic.csv` | `WebdynSun/OTH_Delta_M70A_COM01.20_Generic.ini` |
+| `~$M70A_COM01.20.xlsx` | 165 | `192a77926f8f827bbef213c3fd8f9887ba4142e308fe676c1b18f9d39183472e` | `WebdynSunPM/OTH_Delta_M70A_COM01.20_Generic.csv` | `WebdynSun/OTH_Delta_M70A_COM01.20_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Delta_M70A_COM01.20_Generic.ini` | `WebdynSun` | `v1.0.0` | 999 | `6b284e557f31b5e8` |
+| `WebdynSunPM/OTH_Delta_M70A_COM01.20_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 999 | `39f5c43bd41380dd` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Delta_M70A_COM01.20.csv`, `OTH_Delta_M70A_COM01.20_part10.csv`, `OTH_Delta_M70A_COM01.20_part13.csv`, `OTH_Delta_M70A_COM01.20_part14.csv`, `OTH_Delta_M70A_COM01.20_part15.csv`, `OTH_Delta_M70A_COM01.20_part16.csv`, `OTH_Delta_M70A_COM01.20_part17.csv`, `OTH_Delta_M70A_COM01.20_part18.csv`, `OTH_Delta_M70A_COM01.20_part19.csv`, `OTH_Delta_M70A_COM01.20_part20.csv`
-- **WebdynSun (`.ini`)**: `OTH_Delta_M70A_COM01.20.ini`, `OTH_Delta_M70A_COM01.20_part10.ini`, `OTH_Delta_M70A_COM01.20_part13.ini`, `OTH_Delta_M70A_COM01.20_part14.ini`, `OTH_Delta_M70A_COM01.20_part15.ini`, `OTH_Delta_M70A_COM01.20_part16.ini`, `OTH_Delta_M70A_COM01.20_part17.ini`, `OTH_Delta_M70A_COM01.20_part18.ini`, `OTH_Delta_M70A_COM01.20_part19.ini`, `OTH_Delta_M70A_COM01.20_part20.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Delta_M70A_COM01.20_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Delta_M70A_COM01.20_Generic.ini`
 
 ## Source Documents
 
-Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
-No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+| File | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `M70A_COM01.20.xlsx` | 48598 | `6213954085a7370187cdbcb6359fa9957e885714b34ffef5d1dbf84ffef9c92c` |
+| `M70AFLEX_COM01.28.xlsx` | 48602 | `f9fd5d1613244c275b04c273fc4401a0fbfeb8ff4ed11f39ea21745db18e5df9` |
+| `~$M70A_COM01.20.xlsx` | 165 | `192a77926f8f827bbef213c3fd8f9887ba4142e308fe676c1b18f9d39183472e` |

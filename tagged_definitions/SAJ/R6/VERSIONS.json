@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SAJ",
+  "range": "R6",
+  "updated_at": "2026-11-27T13:04:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SAJ_R6_Generic.csv": {
+      "file": "WebdynSunPM/INV_SAJ_R6_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "a23564258f77581af52fb17d48c0a8f97d79dad2b7a62e0603169d8af0d45f6e",
+      "size_bytes": 41376,
+      "register_count": 664,
+      "updated_at": "2026-11-27T13:04:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "640b64682a7650448aea516d282a51b4ff33aa0dc3e5520c39ff2c596580e356",
+          "size_bytes": 41381,
+          "register_count": 664,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "a23564258f77581af52fb17d48c0a8f97d79dad2b7a62e0603169d8af0d45f6e",
+          "size_bytes": 41376,
+          "register_count": 664,
+          "updated_at": "2026-11-27T13:04:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SAJ_R6_Generic.ini": {
+      "file": "WebdynSun/INV_SAJ_R6_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5a9e857027a4c78e7fdccd35a6a56fd9562a2102c25069112b6e877001bb9b00",
+      "size_bytes": 40169,
+      "register_count": 664,
+      "updated_at": "2026-11-26T09:21:24+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5a9e857027a4c78e7fdccd35a6a56fd9562a2102c25069112b6e877001bb9b00",
+          "size_bytes": 40169,
+          "register_count": 664,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

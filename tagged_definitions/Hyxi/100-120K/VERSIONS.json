@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Hyxi",
+  "range": "100-120K",
+  "updated_at": "2026-11-26T09:21:21+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Hyxi_100-120K_Generic.csv": {
+      "file": "WebdynSunPM/INV_Hyxi_100-120K_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5e5f7bd9ee93d25b30a31b16df07ed14e7d91847705abd2fd7155640db2091f2",
+      "size_bytes": 15297,
+      "register_count": 228,
+      "updated_at": "2026-11-26T09:21:21+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5e5f7bd9ee93d25b30a31b16df07ed14e7d91847705abd2fd7155640db2091f2",
+          "size_bytes": 15297,
+          "register_count": 228,
+          "updated_at": "2026-11-26T09:21:21+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Hyxi_100-120K_Generic.ini": {
+      "file": "WebdynSun/INV_Hyxi_100-120K_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "468d6c95c77d53b9dd82fd2b4f82c901b8ac71b2a0cb479521a4748ded0235ea",
+      "size_bytes": 13074,
+      "register_count": 227,
+      "updated_at": "2026-11-26T09:21:21+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "468d6c95c77d53b9dd82fd2b4f82c901b8ac71b2a0cb479521a4748ded0235ea",
+          "size_bytes": 13074,
+          "register_count": 227,
+          "updated_at": "2026-11-26T09:21:21+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Waaree / new**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Waaree_new_Generic.csv` | `WebdynSun/INV_Waaree_new_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Waaree_new_Generic.ini` | `WebdynSun` | `v1.0.0` | 92 | `1caa39b1489fbe1d` |
+| `WebdynSunPM/INV_Waaree_new_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 92 | `6e4a8fcf83a97c9d` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Waaree_new.csv`, `OTH_Waaree_new.csv`
-- **WebdynSun (`.ini`)**: `INV_Waaree_new.ini`, `OTH_Waaree_new.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Waaree_new_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Waaree_new_Generic.ini`
 
 ## Source Documents
 

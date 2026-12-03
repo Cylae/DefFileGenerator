@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Ingeteam / Modbus_1play**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Ingeteam_Modbus_1play_Generic.csv` | `WebdynSun/INV_Ingeteam_Modbus_1play_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Ingeteam_Modbus_1play_Generic.ini` | `WebdynSun` | `v1.0.0` | 45 | `9c13b62987ac094f` |
+| `WebdynSunPM/INV_Ingeteam_Modbus_1play_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 45 | `fba1d06986abd791` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Ingeteam_Modbus_1play_ABE1000.csv`, `INV_Ingeteam_Modbus_1play_ABF1000.csv`, `OTH_Ingeteam_Modbus_1play_ABE1000.csv`, `OTH_Ingeteam_Modbus_1play_ABF1000.csv`
-- **WebdynSun (`.ini`)**: `INV_Ingeteam_Modbus_1play_ABE1000.ini`, `INV_Ingeteam_Modbus_1play_ABF1000.ini`, `OTH_Ingeteam_Modbus_1play_ABE1000.ini`, `OTH_Ingeteam_Modbus_1play_ABF1000.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Ingeteam_Modbus_1play_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Ingeteam_Modbus_1play_Generic.ini`
 
 ## Source Documents
 

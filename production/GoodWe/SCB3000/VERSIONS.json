@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "range": "SCB3000",
+  "updated_at": "2026-11-26T09:20:58+00:00",
+  "sources": [
+    {
+      "filename": "20220125_SCB3000-IEC104 data list_20220223.xlsx",
+      "size_bytes": 40784,
+      "sha256": "2df72e8904e56c018d6c6dab623f128748d315aa5c70cc7da6cf64a003f53f9e"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/COM_GoodWe_SCB3000_Generic.csv": {
+      "file": "WebdynSunPM/COM_GoodWe_SCB3000_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b51f1cbc88f5f5e026753b52d010a6732cc0bb33bbec64dda404e5c1173692b2",
+      "size_bytes": 2340,
+      "register_count": 29,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [
+        "20220125_SCB3000-IEC104 data list_20220223.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b51f1cbc88f5f5e026753b52d010a6732cc0bb33bbec64dda404e5c1173692b2",
+          "size_bytes": 2340,
+          "register_count": 29,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": [
+            "20220125_SCB3000-IEC104 data list_20220223.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/COM_GoodWe_SCB3000_Generic.ini": {
+      "file": "WebdynSun/COM_GoodWe_SCB3000_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "747622bb789deaf8c02c0e8086c1ce93e2f4cd4cb82264edeba599ccb078958e",
+      "size_bytes": 2181,
+      "register_count": 29,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [
+        "20220125_SCB3000-IEC104 data list_20220223.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "747622bb789deaf8c02c0e8086c1ce93e2f4cd4cb82264edeba599ccb078958e",
+          "size_bytes": 2181,
+          "register_count": 29,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": [
+            "20220125_SCB3000-IEC104 data list_20220223.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

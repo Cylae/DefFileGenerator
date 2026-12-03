@@ -133,17 +133,16 @@ class SungrowDefinitionsEngine:
 
     @classmethod
     def _find_source(cls, repo_root: Path, local_name: str, network_rel_path: str) -> Path | None:
-        """Find source CSV either in local production directory or on network share."""
-        p_local = repo_root / "production" / local_name
-        if p_local.exists():
-            return p_local
+        """Find source CSV either in local consolidated directories or on network share."""
+        from DefFileGenerator.range_consolidator import resolve_consolidated_source
+
         p_net = Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\Sungrow") / network_rel_path
-        if p_net.exists():
-            return p_net
-        return None
+        return resolve_consolidated_source(repo_root, local_name, network_path=p_net)
 
     @classmethod
-    def get_model_definitions(cls, repo_root: Path) -> dict[str, tuple[str, str, list[ModbusRegisterDef]]]:
+    def get_model_definitions(
+        cls, repo_root: Path
+    ) -> dict[str, tuple[str, str, list[ModbusRegisterDef]]]:
         """Return certified Sungrow model definitions mapped to (Category, Filename, Registers)."""
         models: dict[str, tuple[str, str, list[ModbusRegisterDef]]] = {}
 
@@ -154,7 +153,11 @@ class SungrowDefinitionsEngine:
             "Modbus/Battery/Sungrow_Battery_v3.csv",
         )
         if src:
-            models["PowerStack_ST255CS"] = ("Battery", "BAT_Sungrow_PowerStack_ST255CS.csv", cls.load_source_csv(src))
+            models["PowerStack_ST255CS"] = (
+                "Battery",
+                "BAT_Sungrow_PowerStack_ST255CS.csv",
+                cls.load_source_csv(src),
+            )
 
         # 2. LC3000 Energy Storage System
         src = cls._find_source(
@@ -172,7 +175,11 @@ class SungrowDefinitionsEngine:
             "Modbus/Battery/Sungrow_Battery_v2.csv",
         )
         if src:
-            models["FullMap_v2"] = ("Battery", "BAT_Sungrow_FullMap_v2.csv", cls.load_source_csv(src))
+            models["FullMap_v2"] = (
+                "Battery",
+                "BAT_Sungrow_FullMap_v2.csv",
+                cls.load_source_csv(src),
+            )
 
         # 4. Standard Battery
         src = cls._find_source(
@@ -190,7 +197,11 @@ class SungrowDefinitionsEngine:
             "Modbus/old/INV_SUNGROW_GENERIC_V.1.1.58.csv",
         )
         if src:
-            models["SG_Series_Generic"] = ("Inverter", "INV_Sungrow_SG_Series_Generic.csv", cls.load_source_csv(src))
+            models["SG_Series_Generic"] = (
+                "Inverter",
+                "INV_Sungrow_SG_Series_Generic.csv",
+                cls.load_source_csv(src),
+            )
 
         # 6. SG Series Three-phase
         src = cls._find_source(
@@ -199,7 +210,11 @@ class SungrowDefinitionsEngine:
             "Modbus/Inverter/INV_SUNGROW_GENERIC.csv",
         )
         if src:
-            models["SG_Series"] = ("Inverter", "INV_Sungrow_SG_Series.csv", cls.load_source_csv(src))
+            models["SG_Series"] = (
+                "Inverter",
+                "INV_Sungrow_SG_Series.csv",
+                cls.load_source_csv(src),
+            )
 
         # 7. Generic PV Inverter
         src = cls._find_source(
@@ -217,7 +232,11 @@ class SungrowDefinitionsEngine:
             "Modbus/Logger/MODBUS_SUNGROW_Logger1000-3000.csv",
         )
         if src:
-            models["Logger1000_3000"] = ("Logger", "COM_Sungrow_Logger1000_3000.csv", cls.load_source_csv(src))
+            models["Logger1000_3000"] = (
+                "Logger",
+                "COM_Sungrow_Logger1000_3000.csv",
+                cls.load_source_csv(src),
+            )
 
         # 9. EMS300CP Energy Management System
         src = cls._find_source(
@@ -235,7 +254,11 @@ class SungrowDefinitionsEngine:
             "Modbus/Battery/Sources/TI_20251013_LC300_Modbus Communication Protocol_V8_EN.xlsx",
         )
         if src:
-            models["LC300_Modbus"] = ("Logger", "COM_Sungrow_LC300_Modbus.csv", cls.load_source_csv(src))
+            models["LC300_Modbus"] = (
+                "Logger",
+                "COM_Sungrow_LC300_Modbus.csv",
+                cls.load_source_csv(src),
+            )
 
         # 11. PV Combiner Box
         src = cls._find_source(
@@ -244,7 +267,11 @@ class SungrowDefinitionsEngine:
             "Modbus/PV Combiner box with 24 inputs/SUNGROW_PVCombinerBox.csv",
         )
         if src:
-            models["PVCombinerBox"] = ("Other", "OTH_Sungrow_PVCombinerBox.csv", cls.load_source_csv(src))
+            models["PVCombinerBox"] = (
+                "Other",
+                "OTH_Sungrow_PVCombinerBox.csv",
+                cls.load_source_csv(src),
+            )
 
         return models
 

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Axun",
+  "range": "SunSpecInformationModelReference_part80",
+  "updated_at": "2026-11-27T13:04:01+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Axun_SunSpecInformationModelReference_part80_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Axun_SunSpecInformationModelReference_part80_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "70154c679e7926bd2d5cdc351ebc812f8ef45e93b9e3cfee0fc8e8478c75af08",
+      "size_bytes": 2648,
+      "register_count": 58,
+      "updated_at": "2026-11-27T13:04:01+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e3a8750e3a882e5e055c99f58956bd35abc064cb8c13d2e6005019b9ad4e5ced",
+          "size_bytes": 2788,
+          "register_count": 58,
+          "updated_at": "2026-11-26T09:21:07+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "70154c679e7926bd2d5cdc351ebc812f8ef45e93b9e3cfee0fc8e8478c75af08",
+          "size_bytes": 2648,
+          "register_count": 58,
+          "updated_at": "2026-11-27T13:04:01+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Axun_SunSpecInformationModelReference_part80_Generic.ini": {
+      "file": "WebdynSun/OTH_Axun_SunSpecInformationModelReference_part80_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "af68752576e8417506d150644f8017ee06475b8c3fd1cfff9df14ed97addaf8b",
+      "size_bytes": 2200,
+      "register_count": 58,
+      "updated_at": "2026-11-27T13:04:01+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2231c950b61a7e16ded6ad0720eec2582ee682c07ef20a3294719c837b0be73e",
+          "size_bytes": 2340,
+          "register_count": 58,
+          "updated_at": "2026-11-26T09:21:07+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "af68752576e8417506d150644f8017ee06475b8c3fd1cfff9df14ed97addaf8b",
+          "size_bytes": 2200,
+          "register_count": 58,
+          "updated_at": "2026-11-27T13:04:01+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

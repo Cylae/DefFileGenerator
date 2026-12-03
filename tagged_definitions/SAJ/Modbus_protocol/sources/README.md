@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **SAJ / Modbus_protocol**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_SAJ_Modbus_protocol_Generic.csv` | `WebdynSun/OTH_SAJ_Modbus_protocol_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_SAJ_Modbus_protocol_Generic.ini` | `WebdynSun` | `v1.0.1` | 66 | `e1174ea98d72445d` |
+| `WebdynSunPM/OTH_SAJ_Modbus_protocol_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 66 | `387fc0c1d9449977` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_SAJ_Modbus_protocol_for_SAJ_CM2-EMS_Module-EN-2026.02.csv`
-- **WebdynSun (`.ini`)**: `OTH_SAJ_Modbus_protocol_for_SAJ_CM2-EMS_Module-EN-2026.02.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_SAJ_Modbus_protocol_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_SAJ_Modbus_protocol_Generic.ini`
 
 ## Source Documents
 

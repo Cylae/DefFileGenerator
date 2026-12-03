@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Intelec",
+  "range": "annunciator_Annunciator",
+  "updated_at": "2026-11-26T09:20:59+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Intelec_annunciator_Annunciator_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Intelec_annunciator_Annunciator_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "122841211540f0ea21d931189c4fa9c48bc2e2dc488b4ac9ae78678ec5d23a6e",
+      "size_bytes": 593,
+      "register_count": 10,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "122841211540f0ea21d931189c4fa9c48bc2e2dc488b4ac9ae78678ec5d23a6e",
+          "size_bytes": 593,
+          "register_count": 10,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Intelec_annunciator_Annunciator_Generic.ini": {
+      "file": "WebdynSun/OTH_Intelec_annunciator_Annunciator_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "dc012229ab52850158b31cccade107e8334a4ac40c82cb403b383e82956f7baf",
+      "size_bytes": 658,
+      "register_count": 10,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "dc012229ab52850158b31cccade107e8334a4ac40c82cb403b383e82956f7baf",
+          "size_bytes": 658,
+          "register_count": 10,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

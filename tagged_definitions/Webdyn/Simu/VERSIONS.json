@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "Simu",
+  "updated_at": "2026-11-26T09:21:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Webdyn_Simu_Generic.csv": {
+      "file": "WebdynSunPM/INV_Webdyn_Simu_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "74c77cd9ae8b06ff34ce972396be84d15feb45c5033587df4740779fc53a28c2",
+      "size_bytes": 311,
+      "register_count": 5,
+      "updated_at": "2026-11-26T09:21:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "74c77cd9ae8b06ff34ce972396be84d15feb45c5033587df4740779fc53a28c2",
+          "size_bytes": 311,
+          "register_count": 5,
+          "updated_at": "2026-11-26T09:21:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Webdyn_Simu_Generic.ini": {
+      "file": "WebdynSun/INV_Webdyn_Simu_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "291f237de89659a0ce34f93462ff0791f4a19c31a961e250552425a5d53cd6a7",
+      "size_bytes": 533,
+      "register_count": 5,
+      "updated_at": "2026-11-26T09:21:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "291f237de89659a0ce34f93462ff0791f4a19c31a961e250552425a5d53cd6a7",
+          "size_bytes": 533,
+          "register_count": 5,
+          "updated_at": "2026-11-26T09:21:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Legrand",
+  "range": "Trimod",
+  "updated_at": "2026-11-26T09:21:12+00:00",
+  "sources": [
+    {
+      "filename": "cs141_modbus -UPS LEGRAND-TRIMOD_webdyn.pdf",
+      "size_bytes": 452453,
+      "sha256": "45be8954cf91f10706ba99da522948dd4ad9a40b5d5282fd654e47addee62acc"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Legrand_Trimod_Generic.csv": {
+      "file": "WebdynSunPM/INV_Legrand_Trimod_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "267054a59e829bf201f396f67f3f9ca29233643f0e707ecbb7aa2e112a10ff8f",
+      "size_bytes": 2729,
+      "register_count": 44,
+      "updated_at": "2026-11-26T09:21:12+00:00",
+      "sources": [
+        "cs141_modbus -UPS LEGRAND-TRIMOD_webdyn.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "267054a59e829bf201f396f67f3f9ca29233643f0e707ecbb7aa2e112a10ff8f",
+          "size_bytes": 2729,
+          "register_count": 44,
+          "updated_at": "2026-11-26T09:21:12+00:00",
+          "sources": [
+            "cs141_modbus -UPS LEGRAND-TRIMOD_webdyn.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Legrand_Trimod_Generic.ini": {
+      "file": "WebdynSun/INV_Legrand_Trimod_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "0bcda8f35a6849b92b5a4dc471943e23ceeaec1958d6762fd776300cbf2e2f00",
+      "size_bytes": 2340,
+      "register_count": 44,
+      "updated_at": "2026-11-26T09:21:12+00:00",
+      "sources": [
+        "cs141_modbus -UPS LEGRAND-TRIMOD_webdyn.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0bcda8f35a6849b92b5a4dc471943e23ceeaec1958d6762fd776300cbf2e2f00",
+          "size_bytes": 2340,
+          "register_count": 44,
+          "updated_at": "2026-11-26T09:21:12+00:00",
+          "sources": [
+            "cs141_modbus -UPS LEGRAND-TRIMOD_webdyn.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Kostal / KOSTAL**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_Kostal_KOSTAL_Generic.csv` | `WebdynSun/OTH_Kostal_KOSTAL_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Kostal_KOSTAL_Generic.ini` | `WebdynSun` | `v1.0.0` | 94 | `a9afce24f1c0dd70` |
+| `WebdynSunPM/OTH_Kostal_KOSTAL_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 94 | `6c5669c751adb545` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Kostal_KOSTAL_Modbus.csv`
-- **WebdynSun (`.ini`)**: `OTH_Kostal_KOSTAL_Modbus.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Kostal_KOSTAL_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Kostal_KOSTAL_Generic.ini`
 
 ## Source Documents
 

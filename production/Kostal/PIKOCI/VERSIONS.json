@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kostal",
+  "range": "PIKOCI",
+  "updated_at": "2026-11-26T09:20:59+00:00",
+  "sources": [
+    {
+      "filename": "BA_KOSTAL-Interface-description-MODBUS_PIKO-CI.pdf",
+      "size_bytes": 2914489,
+      "sha256": "5ac3611247e2045b61dbea2ed0eb0ae35fdb1051b1a78c1a830f77f305c59f29"
+    },
+    {
+      "filename": "BA_KOSTAL-Interface-description-MODBUS_SunSpec_PIKO-CI.pdf",
+      "size_bytes": 2272928,
+      "sha256": "be17306d0bb55591e865c2484ac02cc97ff5c5d2cecf2c91d7d1708315073998"
+    },
+    {
+      "filename": "BA_PIKO-CI_KOSTAL-Interface-description-Modbus-Sunspec.pdf",
+      "size_bytes": 7120964,
+      "sha256": "5501205bf7e5ac00b92ae84a1c5aa894a09d33f425b1d9d01b46009e47f67d23"
+    },
+    {
+      "filename": "PIKO CI events code-V1.1-20240516.xlsx",
+      "size_bytes": 21530,
+      "sha256": "74a0c27719a0a6ce86d5360f1644962f1eec80e5dfd17d34306e7dc808e8814b"
+    },
+    {
+      "filename": "PIKO CI events code-V1.2-20240516 via modbus.xlsx",
+      "size_bytes": 21035,
+      "sha256": "4e49d7fecedb0752d85e3900c2d63e2dcb5b0cea6eeddaf4c7402da1c5ed5c96"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Kostal_PIKOCI_Generic.csv": {
+      "file": "WebdynSunPM/INV_Kostal_PIKOCI_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "283931fd8e0579a396aa5ee2b3af6da45095fd6b0be6c53e2240356b18e92542",
+      "size_bytes": 4909,
+      "register_count": 78,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [
+        "BA_KOSTAL-Interface-description-MODBUS_PIKO-CI.pdf",
+        "BA_KOSTAL-Interface-description-MODBUS_SunSpec_PIKO-CI.pdf",
+        "BA_PIKO-CI_KOSTAL-Interface-description-Modbus-Sunspec.pdf",
+        "PIKO CI events code-V1.1-20240516.xlsx",
+        "PIKO CI events code-V1.2-20240516 via modbus.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "283931fd8e0579a396aa5ee2b3af6da45095fd6b0be6c53e2240356b18e92542",
+          "size_bytes": 4909,
+          "register_count": 78,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "BA_KOSTAL-Interface-description-MODBUS_PIKO-CI.pdf",
+            "BA_KOSTAL-Interface-description-MODBUS_SunSpec_PIKO-CI.pdf",
+            "BA_PIKO-CI_KOSTAL-Interface-description-Modbus-Sunspec.pdf",
+            "PIKO CI events code-V1.1-20240516.xlsx",
+            "PIKO CI events code-V1.2-20240516 via modbus.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Kostal_PIKOCI_Generic.ini": {
+      "file": "WebdynSun/INV_Kostal_PIKOCI_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5b349445c0b2d2b8bba7633fdbca22bab4ff4ddcd1cc579c4c5a2f374423827a",
+      "size_bytes": 4662,
+      "register_count": 78,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [
+        "BA_KOSTAL-Interface-description-MODBUS_PIKO-CI.pdf",
+        "BA_KOSTAL-Interface-description-MODBUS_SunSpec_PIKO-CI.pdf",
+        "BA_PIKO-CI_KOSTAL-Interface-description-Modbus-Sunspec.pdf",
+        "PIKO CI events code-V1.1-20240516.xlsx",
+        "PIKO CI events code-V1.2-20240516 via modbus.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5b349445c0b2d2b8bba7633fdbca22bab4ff4ddcd1cc579c4c5a2f374423827a",
+          "size_bytes": 4662,
+          "register_count": 78,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "BA_KOSTAL-Interface-description-MODBUS_PIKO-CI.pdf",
+            "BA_KOSTAL-Interface-description-MODBUS_SunSpec_PIKO-CI.pdf",
+            "BA_PIKO-CI_KOSTAL-Interface-description-Modbus-Sunspec.pdf",
+            "PIKO CI events code-V1.1-20240516.xlsx",
+            "PIKO CI events code-V1.2-20240516 via modbus.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

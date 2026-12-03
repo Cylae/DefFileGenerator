@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "EMM.630-Meter-Triphase",
+  "updated_at": "2026-11-26T09:21:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Webdyn_EMM.630-Meter-Triphase_Generic.csv": {
+      "file": "WebdynSunPM/MET_Webdyn_EMM.630-Meter-Triphase_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4c8abca26d3dad1bdb370cc5dcd629dc5c8ebb6eda162f8dfcb1d6dea9af8ce0",
+      "size_bytes": 5807,
+      "register_count": 94,
+      "updated_at": "2026-11-26T09:21:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4c8abca26d3dad1bdb370cc5dcd629dc5c8ebb6eda162f8dfcb1d6dea9af8ce0",
+          "size_bytes": 5807,
+          "register_count": 94,
+          "updated_at": "2026-11-26T09:21:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Webdyn_EMM.630-Meter-Triphase_Generic.ini": {
+      "file": "WebdynSun/MET_Webdyn_EMM.630-Meter-Triphase_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8001c2d2ffd3c740f6bd48a865a72083ee5e13bf4b948ca8396a4fd06cfc5998",
+      "size_bytes": 5101,
+      "register_count": 94,
+      "updated_at": "2026-11-26T09:21:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8001c2d2ffd3c740f6bd48a865a72083ee5e13bf4b948ca8396a4fd06cfc5998",
+          "size_bytes": 5101,
+          "register_count": 94,
+          "updated_at": "2026-11-26T09:21:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

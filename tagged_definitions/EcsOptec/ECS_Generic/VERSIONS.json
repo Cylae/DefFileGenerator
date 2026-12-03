@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "EcsOptec",
+  "range": "ECS_Generic",
+  "updated_at": "2026-11-26T09:21:19+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_EcsOptec_ECS_GENERIC_Generic.csv": {
+      "file": "WebdynSunPM/MET_EcsOptec_ECS_GENERIC_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "d9740cc022533c27e3582a765949219d687c8908abfcb570544874b4c1939ccd",
+      "size_bytes": 3297,
+      "register_count": 44,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d9740cc022533c27e3582a765949219d687c8908abfcb570544874b4c1939ccd",
+          "size_bytes": 3297,
+          "register_count": 44,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_EcsOptec_ECS_GENERIC_Generic.ini": {
+      "file": "WebdynSun/MET_EcsOptec_ECS_GENERIC_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e0d0d4ccb0ea3906bc09dffdd9530a0acde648f15fb1f7ea64e0b12945d142b0",
+      "size_bytes": 3891,
+      "register_count": 44,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e0d0d4ccb0ea3906bc09dffdd9530a0acde648f15fb1f7ea64e0b12945d142b0",
+          "size_bytes": 3891,
+          "register_count": 44,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

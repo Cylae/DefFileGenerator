@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Weidmuller / 610**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_Weidmuller_610_Generic.csv` | `WebdynSun/MET_Weidmuller_610_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_Weidmuller_610_Generic.ini` | `WebdynSun` | `v1.0.0` | 244 | `9dbca44309ee6343` |
+| `WebdynSunPM/MET_Weidmuller_610_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 244 | `6616d0537dd56aa2` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_Weidmuller_610.csv`, `OTH_Weidmuller_610.csv`
-- **WebdynSun (`.ini`)**: `MET_Weidmuller_610.ini`, `OTH_Weidmuller_610.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_Weidmuller_610_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_Weidmuller_610_Generic.ini`
 
 ## Source Documents
 

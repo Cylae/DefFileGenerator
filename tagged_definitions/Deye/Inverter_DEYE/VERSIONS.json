@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Deye",
+  "range": "Inverter_DEYE",
+  "updated_at": "2026-11-26T09:21:19+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Deye_Inverter_DEYE_Generic.csv": {
+      "file": "WebdynSunPM/INV_Deye_Inverter_DEYE_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "dd800b377a006d18e6f56d510ef6a714cc5d5a34b89f28bd576b57fc2d090a96",
+      "size_bytes": 6328,
+      "register_count": 108,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "dd800b377a006d18e6f56d510ef6a714cc5d5a34b89f28bd576b57fc2d090a96",
+          "size_bytes": 6328,
+          "register_count": 108,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Deye_Inverter_DEYE_Generic.ini": {
+      "file": "WebdynSun/INV_Deye_Inverter_DEYE_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "ff44eb28b20db2085e56b9f1e06b9e95b2e83af6e94c003e10c46c9577b6c373",
+      "size_bytes": 5146,
+      "register_count": 108,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ff44eb28b20db2085e56b9f1e06b9e95b2e83af6e94c003e10c46c9577b6c373",
+          "size_bytes": 5146,
+          "register_count": 108,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

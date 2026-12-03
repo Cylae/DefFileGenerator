@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ingeteam",
+  "range": "Modbus_PowerMax",
+  "updated_at": "2026-11-26T09:21:22+00:00",
+  "sources": [
+    {
+      "filename": "Protocole_Entrées monitorées-Ingecon Sun Power Max.pdf",
+      "size_bytes": 337207,
+      "sha256": "73fda92bfa7a693eb64e8482916d4e3e2b6334d77a21bc56bb4bb03cb769fa32"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Ingeteam_Modbus_PowerMax_Generic.csv": {
+      "file": "WebdynSunPM/INV_Ingeteam_Modbus_PowerMax_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b460b495451405e8fa060a56de799d9c978f25c9c37ebb75a1930a5f056d822e",
+      "size_bytes": 1727,
+      "register_count": 31,
+      "updated_at": "2026-11-26T09:21:22+00:00",
+      "sources": [
+        "Protocole_Entrées monitorées-Ingecon Sun Power Max.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b460b495451405e8fa060a56de799d9c978f25c9c37ebb75a1930a5f056d822e",
+          "size_bytes": 1727,
+          "register_count": 31,
+          "updated_at": "2026-11-26T09:21:22+00:00",
+          "sources": [
+            "Protocole_Entrées monitorées-Ingecon Sun Power Max.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Ingeteam_Modbus_PowerMax_Generic.ini": {
+      "file": "WebdynSun/INV_Ingeteam_Modbus_PowerMax_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b7cb9302c5ef417f6c7b70e380d96974d556c92f34d4e0b694a6f5e394c57f39",
+      "size_bytes": 1542,
+      "register_count": 31,
+      "updated_at": "2026-11-26T09:21:22+00:00",
+      "sources": [
+        "Protocole_Entrées monitorées-Ingecon Sun Power Max.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b7cb9302c5ef417f6c7b70e380d96974d556c92f34d4e0b694a6f5e394c57f39",
+          "size_bytes": 1542,
+          "register_count": 31,
+          "updated_at": "2026-11-26T09:21:22+00:00",
+          "sources": [
+            "Protocole_Entrées monitorées-Ingecon Sun Power Max.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

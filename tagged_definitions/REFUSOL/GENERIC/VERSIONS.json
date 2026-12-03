@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "REFUSOL",
+  "range": "GENERIC",
+  "updated_at": "2026-11-26T09:21:24+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_REFUSOL_GENERIC_Generic.csv": {
+      "file": "WebdynSunPM/INV_REFUSOL_GENERIC_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "07f49cf9b0fb4e70a0412144ca27880df8f9f8cfe5c14df5bbd051f316f78217",
+      "size_bytes": 28213,
+      "register_count": 536,
+      "updated_at": "2026-11-26T09:21:24+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "07f49cf9b0fb4e70a0412144ca27880df8f9f8cfe5c14df5bbd051f316f78217",
+          "size_bytes": 28213,
+          "register_count": 536,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_REFUSOL_GENERIC_Generic.ini": {
+      "file": "WebdynSun/INV_REFUSOL_GENERIC_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "90c990bc86959d378cc6a93be979da2811122a1bf76cf95a635d98a9b58978ba",
+      "size_bytes": 26255,
+      "register_count": 525,
+      "updated_at": "2026-11-26T09:21:24+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "90c990bc86959d378cc6a93be979da2811122a1bf76cf95a635d98a9b58978ba",
+          "size_bytes": 26255,
+          "register_count": 525,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

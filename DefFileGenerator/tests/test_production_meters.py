@@ -68,10 +68,10 @@ class TestProductionMetersSuite:
     """Comprehensive adversarial testing for production energy meters."""
 
     def test_all_meters_exist_and_populated(self) -> None:
-        """Verify that at least 200 meter definitions are present in production/."""
+        """Verify that consolidated meter definitions are present in production/."""
         meter_files = get_meter_files()
-        assert len(meter_files) >= 200, (
-            f"Expected at least 200 meter files, found {len(meter_files)}"
+        assert len(meter_files) >= 150, (
+            f"Expected at least 150 meter files, found {len(meter_files)}"
         )
         for f in meter_files:
             assert f.is_file(), f"Not a valid file: {f}"
@@ -181,11 +181,10 @@ class TestProductionMetersSuite:
         from DefFileGenerator.io_utils import find_definition_file
 
         chint_files = [
-            find_definition_file(PROD_DIR, "MET_Chint_DTSU666.csv"),
-            find_definition_file(PROD_DIR, "MET_Chint_DTSU666-H.csv"),
-            find_definition_file(PROD_DIR, "MET_Chint_DDSU666.csv"),
-            find_definition_file(PROD_DIR, "MET_Huawei_DTSU666-H.csv"),
-            find_definition_file(PROD_DIR, "MET_Chint_Power_CHINT_DTSU.csv"),
+            find_definition_file(PROD_DIR, "MET_Chint_DTSU666_Generic.csv"),
+            find_definition_file(PROD_DIR, "MET_Chint_DTSU666_H_Generic.csv"),
+            find_definition_file(PROD_DIR, "MET_Chint_DDSU666_Generic.csv"),
+            find_definition_file(PROD_DIR, "MET_Huawei_DTSU666_H_Generic.csv"),
         ]
         for f in chint_files:
             assert f.is_file(), f"Missing critical Chint file: {f.name}"
@@ -193,23 +192,23 @@ class TestProductionMetersSuite:
                 rows = list(csv.reader(fp, delimiter=";"))[1:]
             tags = {r[6].strip() for r in rows if r[6].strip()}
             # Check critical electrical telemetry
-            if "DTSU666-H" in f.name:
+            if "DTSU666_H" in f.name:
                 assert "U_AC_1" in tags
                 assert "U_AC_2" in tags
                 assert "U_AC_3" in tags
                 assert "I_AC_1" in tags
                 assert "I_AC_2" in tags
                 assert "I_AC_3" in tags
-            elif "DTSU666.csv" in f.name:
+            elif "DTSU666_Generic.csv" in f.name:
                 # Standard DTSU666 has CT/VT ratios and comprehensive registers
                 descriptions = [r[5].lower() for r in rows]
                 assert any("voltage" in d or "ratio" in d or "current" in d for d in descriptions)
 
     def test_schneider_meter_ecosystem(self) -> None:
         """Deep domain audit of Schneider iEM31xx/35xx and PM series definitions."""
-        schneider_iem_files = iter_definition_csvs(PROD_DIR, "MET_Schneider_iem3*.csv") + iter_definition_csvs(
-            PROD_DIR, "MET_Schneider_iEM3*.csv"
-        )
+        schneider_iem_files = iter_definition_csvs(
+            PROD_DIR, "MET_Schneider_iem3*.csv"
+        ) + iter_definition_csvs(PROD_DIR, "MET_Schneider_iEM3*.csv")
         assert len(schneider_iem_files) >= 10, (
             f"Expected at least 10 Schneider iEM files, found {len(schneider_iem_files)}"
         )
@@ -227,12 +226,12 @@ class TestProductionMetersSuite:
 
     def test_socomec_diris_meter_ecosystem(self) -> None:
         """Deep domain audit of Socomec Diris and Countis definitions."""
-        socomec_diris = iter_definition_csvs(PROD_DIR, "MET_Socomec_Diris*.csv") + iter_definition_csvs(
-            PROD_DIR, "MET_Socomec_DIRIS*.csv"
-        )
-        socomec_countis = iter_definition_csvs(PROD_DIR, "MET_Socomec_Countis*.csv") + iter_definition_csvs(
-            PROD_DIR, "MET_Socomec_COUNTIS*.csv"
-        )
+        socomec_diris = iter_definition_csvs(
+            PROD_DIR, "MET_Socomec_Diris*.csv"
+        ) + iter_definition_csvs(PROD_DIR, "MET_Socomec_DIRIS*.csv")
+        socomec_countis = iter_definition_csvs(
+            PROD_DIR, "MET_Socomec_Countis*.csv"
+        ) + iter_definition_csvs(PROD_DIR, "MET_Socomec_COUNTIS*.csv")
         assert len(socomec_diris) >= 8, f"Expected >= 8 Diris files, found {len(socomec_diris)}"
         assert len(socomec_countis) >= 5, (
             f"Expected >= 5 Countis files, found {len(socomec_countis)}"

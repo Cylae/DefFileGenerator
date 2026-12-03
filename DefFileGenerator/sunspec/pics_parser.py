@@ -51,6 +51,7 @@ UNIMPLEMENTED_KEYWORDS = frozenset(
 @dataclass
 class PICSPoint:
     """Parsed point implementation descriptor from a PICS or register map."""
+
     offset: int
     address: int
     symbol: str
@@ -66,6 +67,7 @@ class PICSPoint:
 @dataclass
 class PICSModel:
     """Parsed SunSpec model sheet or section."""
+
     model_id: int
     address: int
     length: int
@@ -82,6 +84,7 @@ class PICSModel:
 @dataclass
 class PICSDocument:
     """Aggregated parsed information from a SunSpec PICS or register document."""
+
     file_path: Path | None = None
     manufacturer: str = ""
     product_name: str = ""
@@ -285,10 +288,20 @@ class PICSParser:
 
             addr_raw = row[col_map["address"]] if col_map["address"] < len(row) else None
             sym_raw = row[col_map["symbol"]] if col_map["symbol"] < len(row) else None
-            val_raw = row[col_map["value"]] if "value" in col_map and col_map["value"] < len(row) else None
-            lbl_raw = row[col_map["label"]] if "label" in col_map and col_map["label"] < len(row) else ""
-            type_raw = row[col_map["type"]] if "type" in col_map and col_map["type"] < len(row) else ""
-            unit_raw = row[col_map["units"]] if "units" in col_map and col_map["units"] < len(row) else ""
+            val_raw = (
+                row[col_map["value"]]
+                if "value" in col_map and col_map["value"] < len(row)
+                else None
+            )
+            lbl_raw = (
+                row[col_map["label"]] if "label" in col_map and col_map["label"] < len(row) else ""
+            )
+            type_raw = (
+                row[col_map["type"]] if "type" in col_map and col_map["type"] < len(row) else ""
+            )
+            unit_raw = (
+                row[col_map["units"]] if "units" in col_map and col_map["units"] < len(row) else ""
+            )
             sf_raw = row[col_map["sf"]] if "sf" in col_map and col_map["sf"] < len(row) else None
 
             # Skip blank rows or subvalue rows without address

@@ -58,11 +58,11 @@ class TestProductionBatteriesAndSensorsSuite:
     """Comprehensive adversarial testing for production batteries and sensors."""
 
     def test_battery_and_sensor_files_populated(self) -> None:
-        """Verify that at least 50 battery and 50 sensor definitions exist in production/."""
+        """Verify that consolidated battery and sensor definitions exist in production/."""
         battery_files = get_battery_files()
         sensor_files = get_sensor_files()
-        assert len(battery_files) >= 50, f"Expected >= 50 battery files, found {len(battery_files)}"
-        assert len(sensor_files) >= 50, f"Expected >= 50 sensor files, found {len(sensor_files)}"
+        assert len(battery_files) >= 20, f"Expected >= 20 battery files, found {len(battery_files)}"
+        assert len(sensor_files) >= 40, f"Expected >= 40 sensor files, found {len(sensor_files)}"
 
     def test_batteries_and_sensors_strict_crlf_and_zero_bom(self) -> None:
         """Enforce strict binary hygiene: UTF-8 without BOM, strict CRLF termination."""
@@ -144,11 +144,8 @@ class TestProductionBatteriesAndSensorsSuite:
             assert action in VALID_ACTIONS, f"{file_path.name} L{idx}: invalid action {action}"
 
     def test_dyness_bess_ecosystem(self) -> None:
-        """Deep domain audit of Dyness BESS definitions (DH100F, DH200F, DH200Y, Generic)."""
+        """Deep domain audit of Dyness BESS definition (DH_Series_Generic)."""
         dyness_files = [
-            find_definition_file(PROD_DIR, "BAT_Dyness_DH100F.csv"),
-            find_definition_file(PROD_DIR, "BAT_Dyness_DH200F.csv"),
-            find_definition_file(PROD_DIR, "BAT_Dyness_DH200Y.csv"),
             find_definition_file(PROD_DIR, "BAT_Dyness_DH_Series_Generic.csv"),
         ]
         for f in dyness_files:
@@ -171,7 +168,7 @@ class TestProductionBatteriesAndSensorsSuite:
         fox_files = sorted(
             p for p in PROD_DIR.rglob("BAT_FoxESS_*.csv") if "sources" not in p.parts
         )
-        assert len(fox_files) >= 6, f"Expected >= 6 FoxESS battery files, found {len(fox_files)}"
+        assert len(fox_files) >= 2, f"Expected >= 2 FoxESS battery files, found {len(fox_files)}"
 
         for f in fox_files:
             with open(f, encoding="utf-8") as fp:
@@ -210,10 +207,10 @@ class TestProductionBatteriesAndSensorsSuite:
     def test_sl_energy_bess_ecosystem(self) -> None:
         """Deep domain audit of SL Energy battery and generator definitions."""
         sl_files = [
-            find_definition_file(PROD_DIR, "BAT_SLEnergy_Battery.csv"),
-            find_definition_file(PROD_DIR, "BAT_SLEnergy_bms5_p1_1.csv"),
-            find_definition_file(PROD_DIR, "BAT_SLEnergy_Generator.csv"),
-            find_definition_file(PROD_DIR, "BAT_SLEnergy_PCS.csv"),
+            find_definition_file(PROD_DIR, "BAT_SLEnergy_Battery_Generic.csv"),
+            find_definition_file(PROD_DIR, "BAT_SLEnergy_bms5_p1_Generic.csv"),
+            find_definition_file(PROD_DIR, "BAT_SLEnergy_Generator_Generic.csv"),
+            find_definition_file(PROD_DIR, "BAT_SLEnergy_PCS_Generic.csv"),
         ]
         for f in sl_files:
             assert f.is_file(), f"Missing SL Energy file: {f.name}"
@@ -227,17 +224,17 @@ class TestProductionBatteriesAndSensorsSuite:
     def test_critical_bess_families_telemetry(self) -> None:
         """Audit battery telemetry across Sungrow, Huawei Luna2000, and Goodwe Lynx."""
         families = [
-            (PROD_DIR / "BAT_Goodwe_Lynx_Home_HV.csv", ["SOC", "SOH"]),
-            (PROD_DIR / "BAT_Huawei_Luna_2000.csv", ["SOC"]),
-            (PROD_DIR / "BAT_Sungrow_LC3000.csv", ["SOC"]),
+            (find_definition_file(PROD_DIR, "BAT_GoodWe_Lynx_Home_Generic.csv"), ["SOC", "SOH"]),
+            (find_definition_file(PROD_DIR, "BAT_Huawei_Luna_2000_Generic.csv"), ["SOC"]),
+            (find_definition_file(PROD_DIR, "BAT_Sungrow_LC3000_Generic.csv"), ["SOC"]),
         ]
         for f, required_tags in families:
-            if f.is_file():
-                with open(f, encoding="utf-8") as fp:
-                    rows = list(csv.reader(fp, delimiter=";"))[1:]
-                tags = {r[6].strip() for r in rows if r[6].strip()}
-                for req in required_tags:
-                    assert req in tags, f"{f.name} missing required battery tag {req}"
+            assert f.is_file(), f"Missing critical BESS file: {f.name}"
+            with open(f, encoding="utf-8") as fp:
+                rows = list(csv.reader(fp, delimiter=";"))[1:]
+            tags = {r[6].strip() for r in rows if r[6].strip()}
+            for req in required_tags:
+                assert req in tags, f"{f.name} missing required battery tag {req}"
 
     def test_hukseflux_sensor_ecosystem(self) -> None:
         """Deep domain audit of Hukseflux pyranometers (SR05, SR20, SR30)."""

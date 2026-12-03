@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "EDMI",
+  "range": "Mk6",
+  "updated_at": "2026-11-26T09:20:57+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_EDMI_Mk6_Generic.csv": {
+      "file": "WebdynSunPM/MET_EDMI_Mk6_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "98ad07ed4dafad2b15369ddfdfbed98321aa1a7ca4dc5a9c483563d90e2bf1d3",
+      "size_bytes": 6504,
+      "register_count": 118,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "98ad07ed4dafad2b15369ddfdfbed98321aa1a7ca4dc5a9c483563d90e2bf1d3",
+          "size_bytes": 6504,
+          "register_count": 118,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_EDMI_Mk6_Generic.ini": {
+      "file": "WebdynSun/MET_EDMI_Mk6_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "cee6d7a2f951cbc45b8534cd5c432c2b274787b75d927b94c3336a86c07c6d26",
+      "size_bytes": 6490,
+      "register_count": 118,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cee6d7a2f951cbc45b8534cd5c432c2b274787b75d927b94c3336a86c07c6d26",
+          "size_bytes": 6490,
+          "register_count": 118,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

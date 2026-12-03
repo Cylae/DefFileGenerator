@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Robestec",
+  "range": "battery_Robestec",
+  "updated_at": "2026-11-27T13:04:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_Robestec_battery_Robestec_Generic.csv": {
+      "file": "WebdynSunPM/BAT_Robestec_battery_Robestec_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "fc0c1ab6242c9df5131b1e993433d45dff34fb979a9c16ebe52f80cde9313c62",
+      "size_bytes": 137674,
+      "register_count": 1723,
+      "updated_at": "2026-11-27T13:04:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "179fe69bd6bb761f74da45c93fc64657c909e7a99b74d4c76cfff907277e308b",
+          "size_bytes": 137994,
+          "register_count": 1723,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "fc0c1ab6242c9df5131b1e993433d45dff34fb979a9c16ebe52f80cde9313c62",
+          "size_bytes": 137674,
+          "register_count": 1723,
+          "updated_at": "2026-11-27T13:04:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_Robestec_battery_Robestec_Generic.ini": {
+      "file": "WebdynSun/BAT_Robestec_battery_Robestec_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "3aea4d20f2165127f9bf9af4c915752fb88a58ceaeb8a9630b08dcd5f7b392b9",
+      "size_bytes": 131834,
+      "register_count": 1723,
+      "updated_at": "2026-11-27T13:04:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "18c82f021d0010153b62069af9af2f07dbdcef9b631628c3dc0a6b84ef7a22db",
+          "size_bytes": 132154,
+          "register_count": 1723,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "3aea4d20f2165127f9bf9af4c915752fb88a58ceaeb8a9630b08dcd5f7b392b9",
+          "size_bytes": 131834,
+          "register_count": 1723,
+          "updated_at": "2026-11-27T13:04:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

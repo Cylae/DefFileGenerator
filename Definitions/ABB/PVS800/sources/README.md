@@ -2,12 +2,26 @@
 
 Source documentation and traceability manifest for **ABB / PVS800**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `PVS800-57B - Manuel firmware(table modbus).pdf` | 3569543 | `46924a54d5b52325a02fe3f7b1ff53e90ca2c65c3cd508e109183e6b01d86d29` | `WebdynSunPM/INV_ABB_PVS800_Generic.csv` | `WebdynSun/INV_ABB_PVS800_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_ABB_PVS800_Generic.ini` | `WebdynSun` | `v1.0.1` | 1044 | `6807ee332b140b72` |
+| `WebdynSunPM/INV_ABB_PVS800_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1044 | `127a1c2a61314c18` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_ABB_PVS800-57B.csv`, `INV_ABB_PVS800-57B_2.csv`
-- **WebdynSun (`.ini`)**: `INV_ABB_PVS800-57B.ini`, `INV_ABB_PVS800-57B_2.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_ABB_PVS800_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_ABB_PVS800_Generic.ini`
 
 ## Source Documents
 
-Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
-No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+| File | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `PVS800-57B - Manuel firmware(table modbus).pdf` | 3569543 | `46924a54d5b52325a02fe3f7b1ff53e90ca2c65c3cd508e109183e6b01d86d29` |

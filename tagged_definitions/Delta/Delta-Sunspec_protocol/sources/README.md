@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Delta / Delta-Sunspec_protocol**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_Delta_Delta-Sunspec_protocol_Generic.csv` | `WebdynSun/OTH_Delta_Delta-Sunspec_protocol_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Delta_Delta-Sunspec_protocol_Generic.ini` | `WebdynSun` | `v1.0.1` | 177 | `fe6bdc5c28ef7d7e` |
+| `WebdynSunPM/OTH_Delta_Delta-Sunspec_protocol_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 177 | `700c02ab1a43cee9` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Delta_Delta-Sunspec_protocol_v1.11_20180725.csv`, `OTH_Delta_Delta-Sunspec_protocol_v1.11_20180725_part29.csv`, `OTH_Delta_Delta-Sunspec_protocol_v1.12_20190403.csv`, `OTH_Delta_Delta-Sunspec_protocol_v1.12_20190403_part29.csv`, `OTH_Delta_Delta-Sunspec_protocol_v1.16_20210318.csv`, `OTH_Delta_Delta-Sunspec_protocol_v1.16_20210318_part31.csv`, `OTH_Delta_Delta-Sunspec_protocol_v1.23_20220906.csv`, `OTH_Delta_Delta-Sunspec_protocol_v1.23_20220906_part31.csv`, `OTH_Delta_Delta-Sunspec_protocol_v1_03_20170907.csv`
-- **WebdynSun (`.ini`)**: `OTH_Delta_Delta-Sunspec_protocol_v1.11_20180725.ini`, `OTH_Delta_Delta-Sunspec_protocol_v1.11_20180725_part29.ini`, `OTH_Delta_Delta-Sunspec_protocol_v1.12_20190403.ini`, `OTH_Delta_Delta-Sunspec_protocol_v1.12_20190403_part29.ini`, `OTH_Delta_Delta-Sunspec_protocol_v1.16_20210318.ini`, `OTH_Delta_Delta-Sunspec_protocol_v1.16_20210318_part31.ini`, `OTH_Delta_Delta-Sunspec_protocol_v1.23_20220906.ini`, `OTH_Delta_Delta-Sunspec_protocol_v1.23_20220906_part31.ini`, `OTH_Delta_Delta-Sunspec_protocol_v1_03_20170907.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Delta_Delta-Sunspec_protocol_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Delta_Delta-Sunspec_protocol_Generic.ini`
 
 ## Source Documents
 

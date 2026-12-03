@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Lufft",
+  "range": "WS10",
+  "updated_at": "2026-11-27T13:04:06+00:00",
+  "sources": [
+    {
+      "filename": "Manual_WS10_FR.pdf",
+      "size_bytes": 1430896,
+      "sha256": "4bc233e2f52aa95bc992c7931af223d9d33c1c34697a98c17aa40fd4f68c8ae5"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_Lufft_WS10_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Lufft_WS10_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "56d61d43f5532be8412a908e40f5de086e1ed4e852c0ad4b3afe1468a7575c13",
+      "size_bytes": 1565,
+      "register_count": 23,
+      "updated_at": "2026-11-27T13:04:06+00:00",
+      "sources": [
+        "Manual_WS10_FR.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "193dd58ebe9a22eebfa0aa734d45a0595458e432e790a6192202b10348ee04e3",
+          "size_bytes": 1579,
+          "register_count": 23,
+          "updated_at": "2026-11-26T09:21:12+00:00",
+          "sources": [
+            "Manual_WS10_FR.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "56d61d43f5532be8412a908e40f5de086e1ed4e852c0ad4b3afe1468a7575c13",
+          "size_bytes": 1565,
+          "register_count": 23,
+          "updated_at": "2026-11-27T13:04:06+00:00",
+          "sources": [
+            "Manual_WS10_FR.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_Lufft_WS10_Generic.ini": {
+      "file": "WebdynSun/SEN_Lufft_WS10_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "8825e91865796b6c0ab3e7e1a48fb4cc364335f67709d59c9544b5aefdd64766",
+      "size_bytes": 1771,
+      "register_count": 23,
+      "updated_at": "2026-11-27T13:04:06+00:00",
+      "sources": [
+        "Manual_WS10_FR.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "01a87aedb78c60ff080a46bcd675f2f6cbf9db7d7cc42710b32b9bcb61760be2",
+          "size_bytes": 1785,
+          "register_count": 23,
+          "updated_at": "2026-11-26T09:21:12+00:00",
+          "sources": [
+            "Manual_WS10_FR.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "8825e91865796b6c0ab3e7e1a48fb4cc364335f67709d59c9544b5aefdd64766",
+          "size_bytes": 1771,
+          "register_count": 23,
+          "updated_at": "2026-11-27T13:04:06+00:00",
+          "sources": [
+            "Manual_WS10_FR.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

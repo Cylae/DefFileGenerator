@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Robestec / BESS**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/BAT_Robestec_BESS_Generic.csv` | `WebdynSun/BAT_Robestec_BESS_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/BAT_Robestec_BESS_Generic.ini` | `WebdynSun` | `v1.0.1` | 1723 | `4a658bd03adb6c09` |
+| `WebdynSunPM/BAT_Robestec_BESS_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1723 | `eaf28f604726fdfc` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `BAT_Robestec_BESS.csv`
-- **WebdynSun (`.ini`)**: `BAT_Robestec_BESS.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/BAT_Robestec_BESS_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/BAT_Robestec_BESS_Generic.ini`
 
 ## Source Documents
 

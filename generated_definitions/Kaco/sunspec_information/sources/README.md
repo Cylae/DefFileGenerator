@@ -2,12 +2,28 @@
 
 Source documentation and traceability manifest for **Kaco / sunspec_information**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `sunspec_information_model_reference.xlsx` | 353543 | `4562ec163aedc9956bc8b497f189c6dcb6d37e5d026c0af842be29d7f6483ace` | `WebdynSunPM/INV_Kaco_sunspec_information_Generic.csv` | `WebdynSun/INV_Kaco_sunspec_information_Generic.ini` |
+| `sunspec_information_model_reference_kaco.xlsx` | 20747 | `8c5ec06241d935e29c3507689027496bad921d5af4d68c265611b50d9ddd6cb2` | `WebdynSunPM/INV_Kaco_sunspec_information_Generic.csv` | `WebdynSun/INV_Kaco_sunspec_information_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Kaco_sunspec_information_Generic.ini` | `WebdynSun` | `v1.0.1` | 212 | `9caaa8aa4bd031c5` |
+| `WebdynSunPM/INV_Kaco_sunspec_information_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 212 | `6a8bb154cc4749d8` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Kaco_sunspec_information_model_reference_kaco.csv`, `OTH_Kaco_sunspec_information_model_reference.csv`, `OTH_Kaco_sunspec_information_model_reference_part12.csv`, `OTH_Kaco_sunspec_information_model_reference_part49.csv`, `OTH_Kaco_sunspec_information_model_reference_part50.csv`, `OTH_Kaco_sunspec_information_model_reference_part51.csv`, `OTH_Kaco_sunspec_information_model_reference_part52.csv`, `OTH_Kaco_sunspec_information_model_reference_part53.csv`, `OTH_Kaco_sunspec_information_model_reference_part54.csv`, `OTH_Kaco_sunspec_information_model_reference_part55.csv`, `OTH_Kaco_sunspec_information_model_reference_part56.csv`, `OTH_Kaco_sunspec_information_model_reference_part6.csv`, `OTH_Kaco_sunspec_information_model_reference_part7.csv`, `OTH_Kaco_sunspec_information_model_reference_part8.csv`, `OTH_Kaco_sunspec_information_model_reference_part82.csv`, `OTH_Kaco_sunspec_information_model_reference_part9.csv`
-- **WebdynSun (`.ini`)**: `INV_Kaco_sunspec_information_model_reference_kaco.ini`, `OTH_Kaco_sunspec_information_model_reference.ini`, `OTH_Kaco_sunspec_information_model_reference_part12.ini`, `OTH_Kaco_sunspec_information_model_reference_part49.ini`, `OTH_Kaco_sunspec_information_model_reference_part50.ini`, `OTH_Kaco_sunspec_information_model_reference_part51.ini`, `OTH_Kaco_sunspec_information_model_reference_part52.ini`, `OTH_Kaco_sunspec_information_model_reference_part53.ini`, `OTH_Kaco_sunspec_information_model_reference_part54.ini`, `OTH_Kaco_sunspec_information_model_reference_part55.ini`, `OTH_Kaco_sunspec_information_model_reference_part56.ini`, `OTH_Kaco_sunspec_information_model_reference_part6.ini`, `OTH_Kaco_sunspec_information_model_reference_part7.ini`, `OTH_Kaco_sunspec_information_model_reference_part8.ini`, `OTH_Kaco_sunspec_information_model_reference_part82.ini`, `OTH_Kaco_sunspec_information_model_reference_part9.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Kaco_sunspec_information_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Kaco_sunspec_information_Generic.ini`
 
 ## Source Documents
 
-Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
-No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+| File | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `sunspec_information_model_reference.xlsx` | 353543 | `4562ec163aedc9956bc8b497f189c6dcb6d37e5d026c0af842be29d7f6483ace` |
+| `sunspec_information_model_reference_kaco.xlsx` | 20747 | `8c5ec06241d935e29c3507689027496bad921d5af4d68c265611b50d9ddd6cb2` |

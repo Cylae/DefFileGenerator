@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SAJ",
+  "range": "R5_R6",
+  "updated_at": "2026-11-26T09:21:24+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SAJ_R5_R6_Generic.csv": {
+      "file": "WebdynSunPM/INV_SAJ_R5_R6_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "68cd2724ebf541618246da59696f328bf9b1735ab5494012bde93ffd295c51a7",
+      "size_bytes": 53275,
+      "register_count": 782,
+      "updated_at": "2026-11-26T09:21:24+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "68cd2724ebf541618246da59696f328bf9b1735ab5494012bde93ffd295c51a7",
+          "size_bytes": 53275,
+          "register_count": 782,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SAJ_R5_R6_Generic.ini": {
+      "file": "WebdynSun/INV_SAJ_R5_R6_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "76956d0172ffbf57e86b4cd0146427ee629ec1a8b9f3d6c6b5504eefd47ab3a4",
+      "size_bytes": 55274,
+      "register_count": 782,
+      "updated_at": "2026-11-26T09:21:24+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "76956d0172ffbf57e86b4cd0146427ee629ec1a8b9f3d6c6b5504eefd47ab3a4",
+          "size_bytes": 55274,
+          "register_count": 782,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "range": "ION9000_Modbus",
+  "updated_at": "2026-11-27T13:03:53+00:00",
+  "sources": [
+    {
+      "filename": "ION9000_Modbus_Map_004.005.000.xlsx",
+      "size_bytes": 233515,
+      "sha256": "fd046c845dc43a119583ddd28c1c0eff8aef6edc6e82bbfd4a8eab692ffd6e4a"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Schneider_ION9000_Modbus_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Schneider_ION9000_Modbus_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "855a1992388fca876ff4f0ee60f2c5581f47b84d7c7ec9f0fa135cff128c0836",
+      "size_bytes": 271109,
+      "register_count": 3945,
+      "updated_at": "2026-11-27T13:03:53+00:00",
+      "sources": [
+        "ION9000_Modbus_Map_004.005.000.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6f3c8344f4254d8d69d834034fd2d4641813af72de0b12b27781aeb2b3af1bbb",
+          "size_bytes": 276105,
+          "register_count": 3945,
+          "updated_at": "2026-11-26T09:21:05+00:00",
+          "sources": [
+            "ION9000_Modbus_Map_004.005.000.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "855a1992388fca876ff4f0ee60f2c5581f47b84d7c7ec9f0fa135cff128c0836",
+          "size_bytes": 271109,
+          "register_count": 3945,
+          "updated_at": "2026-11-27T13:03:53+00:00",
+          "sources": [
+            "ION9000_Modbus_Map_004.005.000.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Schneider_ION9000_Modbus_Generic.ini": {
+      "file": "WebdynSun/OTH_Schneider_ION9000_Modbus_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "3ca24e3068cbe8be09a83e203e27b8a356c3cd19fe5ec31142b82daf1888186c",
+      "size_bytes": 242637,
+      "register_count": 3845,
+      "updated_at": "2026-11-27T13:03:53+00:00",
+      "sources": [
+        "ION9000_Modbus_Map_004.005.000.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "212802e71a799b51544e51e68de6d405584d05aa7fbf8b904c59459dbf82db0c",
+          "size_bytes": 247613,
+          "register_count": 3845,
+          "updated_at": "2026-11-26T09:21:05+00:00",
+          "sources": [
+            "ION9000_Modbus_Map_004.005.000.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "3ca24e3068cbe8be09a83e203e27b8a356c3cd19fe5ec31142b82daf1888186c",
+          "size_bytes": 242637,
+          "register_count": 3845,
+          "updated_at": "2026-11-27T13:03:53+00:00",
+          "sources": [
+            "ION9000_Modbus_Map_004.005.000.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

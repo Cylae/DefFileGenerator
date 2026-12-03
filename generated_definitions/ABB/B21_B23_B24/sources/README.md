@@ -2,12 +2,28 @@
 
 Source documentation and traceability manifest for **ABB / B21_B23_B24**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `2CMC485003M0201_Ctemp_en_B23_B24_User_Manual.pdf` | 1896807 | `02d9207cf9a154e5243d7a94333799881ce75964536483fb9ae553b71476e255` | `WebdynSunPM/MET_ABB_B21_B23_B24_Generic.csv` | `WebdynSun/MET_ABB_B21_B23_B24_Generic.ini` |
+| `Modbus mapping Meter ABB B21.xlsx` | 19931 | `b56393e2bb1df42f2490f5fb8cf7eebac2e67b122c7c8fd237209c7a59679f1a` | `WebdynSunPM/MET_ABB_B21_B23_B24_Generic.csv` | `WebdynSun/MET_ABB_B21_B23_B24_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_ABB_B21_B23_B24_Generic.ini` | `WebdynSun` | `v1.0.0` | 118 | `14480526a819f637` |
+| `WebdynSunPM/MET_ABB_B21_B23_B24_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 178 | `962a336fba0c2c91` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_ABB_B21-B23-B24.csv`, `MET_ABB_B21_B23_B24.csv`, `MET_ABB_Modbus_mapping_Meter_ABB_B21.csv`
-- **WebdynSun (`.ini`)**: `MET_ABB_B21-B23-B24.ini`, `MET_ABB_B21_B23_B24.ini`, `MET_ABB_Modbus_mapping_Meter_ABB_B21.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_ABB_B21_B23_B24_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_ABB_B21_B23_B24_Generic.ini`
 
 ## Source Documents
 
-Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
-No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+| File | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `2CMC485003M0201_Ctemp_en_B23_B24_User_Manual.pdf` | 1896807 | `02d9207cf9a154e5243d7a94333799881ce75964536483fb9ae553b71476e255` |
+| `Modbus mapping Meter ABB B21.xlsx` | 19931 | `b56393e2bb1df42f2490f5fb8cf7eebac2e67b122c7c8fd237209c7a59679f1a` |

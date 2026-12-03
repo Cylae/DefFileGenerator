@@ -25,6 +25,15 @@
 
 ---
 
-## 3. Remediated Verification Ledger (Updated Per Iteration)
+## 3. Final Verified State Ledger (Post-Reorganization & Remediation)
 
-*To be populated as Iterations complete and verified on the final frozen code state.*
+| Gate | Exact Command | Result | Observed Output |
+|---|---|---|---|
+| **Ruff Lint** | `.\.venv\Scripts\ruff.exe check .` | `EXECUTED_PASS` | 0 lint errors across entire repository |
+| **Mypy Type Check** | `.\.venv\Scripts\mypy.exe DefFileGenerator web --no-error-summary` | `EXECUTED_PASS` | 0 type errors across `DefFileGenerator` and `web` |
+| **Bandit Security** | `.\.venv\Scripts\bandit.exe -r DefFileGenerator web -ll -q` | `EXECUTED_PASS` | 0 Medium/High security findings |
+| **Frontend Contracts** | `node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js` | `EXECUTED_PASS` | Exit 0 (`localStorage` guard & Discovery/tab DOM contracts verified) |
+| **Pytest Full Suite** | `.\.venv\Scripts\python.exe -m pytest -q --tb=short` | `EXECUTED_PASS` | 4,855 passed, 0 failed, 5 skipped (external G-Drive / offline share paths), 351 subtests passed |
+| **Targeted Meter & Dual-Format Suites** | `.\.venv\Scripts\python.exe -m pytest DefFileGenerator/tests/test_webdynsun_ini.py DefFileGenerator/tests/test_chint_dtsu666_json.py DefFileGenerator/tests/test_production_meters.py DefFileGenerator/tests/test_definitions_library.py -x --tb=short -q` | `EXECUTED_PASS` | 476 passed, 32 subtests passed |
+| **Targeted Production & BOM Suites** | `.\.venv\Scripts\python.exe -m pytest DefFileGenerator/tests/test_utf8_without_bom_audit.py DefFileGenerator/tests/test_production_suite.py DefFileGenerator/tests/test_production_batteries.py -x --tb=short -q` | `EXECUTED_PASS` | 2,628 passed |
+| **Packaging & Build Tests** | `.\.venv\Scripts\python.exe -m pytest DefFileGenerator/tests/test_packaging_and_entrypoints.py DefFileGenerator/tests/test_build_exe.py DefFileGenerator/tests/test_version_consistency.py -x --tb=short -q` | `EXECUTED_PASS` | 15 passed |

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Polier",
+  "range": "MTROGMOD",
+  "updated_at": "2026-11-26T09:21:00+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Polier_MTROGMOD_Generic.csv": {
+      "file": "WebdynSunPM/MET_Polier_MTROGMOD_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "852b7a73191c851d1b52b3ab636b720144a36c56306d145f404439a4803f1531",
+      "size_bytes": 20983,
+      "register_count": 308,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "852b7a73191c851d1b52b3ab636b720144a36c56306d145f404439a4803f1531",
+          "size_bytes": 20983,
+          "register_count": 308,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Polier_MTROGMOD_Generic.ini": {
+      "file": "WebdynSun/MET_Polier_MTROGMOD_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "cca1e4066aae120f74ea84d0593f4408325c60cc120aaa23301b0bc256d1ce9e",
+      "size_bytes": 18752,
+      "register_count": 268,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cca1e4066aae120f74ea84d0593f4408325c60cc120aaa23301b0bc256d1ce9e",
+          "size_bytes": 18752,
+          "register_count": 268,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

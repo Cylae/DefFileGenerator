@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "EFACEC",
+  "range": "Exemplo_de",
+  "updated_at": "2026-11-26T09:21:20+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Efacec_Exemplo_de_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Efacec_Exemplo_de_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "ed6ad8eb2702dbce2c49be93a7cfaca2a13ff5b16268711aed3dca2230f43d54",
+      "size_bytes": 1677,
+      "register_count": 27,
+      "updated_at": "2026-11-26T09:21:20+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ed6ad8eb2702dbce2c49be93a7cfaca2a13ff5b16268711aed3dca2230f43d54",
+          "size_bytes": 1677,
+          "register_count": 27,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Efacec_Exemplo_de_Generic.ini": {
+      "file": "WebdynSun/OTH_Efacec_Exemplo_de_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c2a9f06b9f5e9bb20e52b7cec2e19b47627fe44c000c2d65c6f16f4f28b6e55c",
+      "size_bytes": 1881,
+      "register_count": 27,
+      "updated_at": "2026-11-26T09:21:20+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c2a9f06b9f5e9bb20e52b7cec2e19b47627fe44c000c2d65c6f16f4f28b6e55c",
+          "size_bytes": 1881,
+          "register_count": 27,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

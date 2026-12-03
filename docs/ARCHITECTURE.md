@@ -29,9 +29,9 @@ flowchart TD
     end
 
     subgraph P["🏭 4. RÉFÉRENTIEL MAÎTRE DE PRODUCTION (Golden Master)"]
-        P1["production/ (1 194 Définitions 100% Validées)"]
+        P1["production/ (637 CSV + 639 INI consolidés)"]
         P2["production/CATALOG.json (Index Machine)"]
-        P3["production/SOURCES.md (Grand Livre de Traçabilité)"]
+        P3["production/SOURCES.md + <Range>/VERSIONS.json"]
     end
 
     subgraph W["🌐 5. SERVICES & EXPOSITION"]
@@ -52,12 +52,13 @@ flowchart TD
 ## 📂 Taxonomie des 5 Domaines Fonctionnels
 
 ### 1. 🏭 Référentiel Maître de Production (`production/`) — Single Source of Truth
-- **Rôle :** C'est le **catalogue officiel Webdyn**. Tout fichier présent dans ce répertoire a été rigoureusement audité et certifié conforme aux 5 Piliers Apollo.
-- **Contenu :** 1 194 définitions CSV normalisées couvrant 138 préfixes constructeurs et plus de 358 000 registres.
+- **Rôle :** C'est le **catalogue officiel Webdyn**. Tout fichier présent dans ce répertoire a été rigoureusement audité et certifié conforme aux 5 Piliers Apollo, consolidé par gamme (`<Fabricant>/<Gamme>/{WebdynSunPM/, WebdynSun/, sources/, VERSIONS.json}`).
+- **Contenu :** **637 définitions CSV WebdynSunPM** (`227 486` registres) et **639 compagnons INI WebdynSun** couvrant **134 constructeurs**.
 - **Gouvernance :**
   - [`production/CATALOG.json`](../production/CATALOG.json) : Catalogue complet interrogeable par l'API et l'interface Web.
-  - [`production/SOURCES.md`](../production/SOURCES.md) : Matrice reliant chaque modèle à son document source officiel et à son protocole (Baudrate, FC, Word order).
-  - [`production/README.md`](../production/README.md) : Documentation de synthèse des 5 Piliers.
+  - [`production/SOURCES.md`](../production/SOURCES.md) : Matrice reliant chaque modèle à sa documentation officielle.
+  - [`production/README.md`](../production/README.md) : Inventaire dynamique généré par [`DefFileGenerator/versioning.py`](../DefFileGenerator/versioning.py).
+  - [`docs/PROJECT_ORGANIZATION.md`](PROJECT_ORGANIZATION.md), [`docs/WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md`](WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md) & [`docs/KIPP_ZONEN_ECOSYSTEM_GUIDE.md`](KIPP_ZONEN_ECOSYSTEM_GUIDE.md) : Spécification complète d'arborescence, câblage terrain WebdynSunPM/capteurs et schémas techniques.
 
 ### 2. 📚 Sources Techniques Officielles (`sources/`) — Terrain & Manuels
 - **Rôle :** Archive locale standardisée de tous les manuels constructeurs, tables Modbus Excel, profils SunSpec et exports de pages de paramètres HTML.
@@ -77,9 +78,9 @@ flowchart TD
 - **`scripts/`** : Scripts CLI opérationnels (build, validation, extraction, journalisation d'audit).
 
 ### 4. 🔄 Sas de Transition, Miroirs & Bundles Dédiés
-- **`generated_definitions/`** : Sas de transit des extractions brutes issues des parsers avant déduplication.
-- **`tagged_definitions/`** : Sas de qualification intermédiaire recevant les enrichissements SunPM.
-- **`Definitions/`** : Miroir historique (701 fichiers) conservé pour la rétrocompatibilité des déploiements terrain.
+- **`generated_definitions/`** : Sas de transit des extractions brutes non taguées (999 CSV / 1 001 INI).
+- **`tagged_definitions/`** : Sas de qualification intermédiaire enrichi en tags SunPM (982 CSV / 984 INI).
+- **`Definitions/`** : Miroir historique (287 CSV / 287 INI) conservé pour la rétrocompatibilité des déploiements terrain.
 - **`definitions_history/`** : Magasin d'objets immuables (Content-Addressable Storage / CAS) servant au versioning de l'API web.
 - **`*_Definitions/`** (`Dyness_DH_Series_Definitions`, `FoxESS_P3_H3_Pro_Definitions`, `MarsRenewable_Definitions`, `X7_Definitions`) : Bundles de livraison dédiés aux constructeurs partenaires.
 
@@ -112,5 +113,5 @@ Chaque fichier de définition dans [`production/`](../production/) obéit impér
 | Une nouvelle définition certifiée et validée | `production/` | Cataloguée dans `production/CATALOG.json` |
 | Un script de conversion par lot ou générateur | `scripts/` | Documenté dans `scripts/README.md` |
 | Une nouvelle règle d'extraction ou parser | `DefFileGenerator/` | Couvert par des tests dans `DefFileGenerator/tests/` |
-| Une documentation de conception ou rapport | `docs/` | Référencé dans l'index de documentation |
+| Une documentation de conception ou rapport | `docs/` | Référencé dans l'index de documentation ([`WIRING_DIAGRAMS_CATALOG.md`](WIRING_DIAGRAMS_CATALOG.md), [`WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md`](WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md)) |
 | Un log d'audit ou événement d'ingénierie | `logs/audit_trail/` | Format JSONL append-only |

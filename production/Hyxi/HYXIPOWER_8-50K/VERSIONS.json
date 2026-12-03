@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Hyxi",
+  "range": "HYXIPOWER_8-50K",
+  "updated_at": "2026-11-27T12:59:46+00:00",
+  "sources": [
+    {
+      "filename": "hyxipower-RS485_MODBUS-HYX-S(100~120)K-T en.pdf",
+      "size_bytes": 781835,
+      "sha256": "66d339e137d3d36438ba9e02341b2cb939cf7cd64738de9ce90fe3cee155366d"
+    },
+    {
+      "filename": "hyxipower-RS485_MODBUS-HYX-S(8~50)K-T.en.pdf",
+      "size_bytes": 4568178,
+      "sha256": "21d993c5d0e7143165c5b3977f79c3883eb9901e89b74850ab1568e93c11e1da"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Hyxi_HYXIPOWER_8-50K_Generic.csv": {
+      "file": "WebdynSunPM/INV_Hyxi_HYXIPOWER_8-50K_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "c033289cfc5f4e695786ef15716b2e6e330cc18366d2782f72272c88fddb7f96",
+      "size_bytes": 11144,
+      "register_count": 188,
+      "updated_at": "2026-11-27T12:59:46+00:00",
+      "sources": [
+        "hyxipower-RS485_MODBUS-HYX-S(100~120)K-T en.pdf",
+        "hyxipower-RS485_MODBUS-HYX-S(8~50)K-T.en.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "589b4b7d4d3e8a7c873499a3b7c8b1191058b0b1a6d601edaf77d285f5f4e5ba",
+          "size_bytes": 11192,
+          "register_count": 188,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": [
+            "hyxipower-RS485_MODBUS-HYX-S(100~120)K-T en.pdf",
+            "hyxipower-RS485_MODBUS-HYX-S(8~50)K-T.en.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "c033289cfc5f4e695786ef15716b2e6e330cc18366d2782f72272c88fddb7f96",
+          "size_bytes": 11144,
+          "register_count": 188,
+          "updated_at": "2026-11-27T12:59:46+00:00",
+          "sources": [
+            "hyxipower-RS485_MODBUS-HYX-S(100~120)K-T en.pdf",
+            "hyxipower-RS485_MODBUS-HYX-S(8~50)K-T.en.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Hyxi_HYXIPOWER_8-50K_Generic.ini": {
+      "file": "WebdynSun/INV_Hyxi_HYXIPOWER_8-50K_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "ad3c4b933ea21228e8e4fcda481da76b83dd2a699e977e417a46df9eee574a70",
+      "size_bytes": 9328,
+      "register_count": 188,
+      "updated_at": "2026-11-27T12:59:46+00:00",
+      "sources": [
+        "hyxipower-RS485_MODBUS-HYX-S(100~120)K-T en.pdf",
+        "hyxipower-RS485_MODBUS-HYX-S(8~50)K-T.en.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b74f9806dbb83f19c15c31f38f470c9a0d343d2dc3e6aace8515ba26b00d6087",
+          "size_bytes": 9376,
+          "register_count": 188,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": [
+            "hyxipower-RS485_MODBUS-HYX-S(100~120)K-T en.pdf",
+            "hyxipower-RS485_MODBUS-HYX-S(8~50)K-T.en.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "ad3c4b933ea21228e8e4fcda481da76b83dd2a699e977e417a46df9eee574a70",
+          "size_bytes": 9328,
+          "register_count": 188,
+          "updated_at": "2026-11-27T12:59:46+00:00",
+          "sources": [
+            "hyxipower-RS485_MODBUS-HYX-S(100~120)K-T en.pdf",
+            "hyxipower-RS485_MODBUS-HYX-S(8~50)K-T.en.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

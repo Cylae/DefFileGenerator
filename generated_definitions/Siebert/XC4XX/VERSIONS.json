@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Siebert",
+  "range": "XC4XX",
+  "updated_at": "2026-11-26T09:21:14+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_SIEBERT_XC4XX_Generic.csv": {
+      "file": "WebdynSunPM/OTH_SIEBERT_XC4XX_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "39fb46a2970038eedf13bd25128b6592002545f61602bad605f01f22d5026735",
+      "size_bytes": 223,
+      "register_count": 3,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "39fb46a2970038eedf13bd25128b6592002545f61602bad605f01f22d5026735",
+          "size_bytes": 223,
+          "register_count": 3,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_SIEBERT_XC4XX_Generic.ini": {
+      "file": "WebdynSun/OTH_SIEBERT_XC4XX_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5caa4ed2bd362ca0c07c15a87ae97dbf17043a740a72b26d4deaecaa24883a5f",
+      "size_bytes": 451,
+      "register_count": 3,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5caa4ed2bd362ca0c07c15a87ae97dbf17043a740a72b26d4deaecaa24883a5f",
+          "size_bytes": 451,
+          "register_count": 3,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

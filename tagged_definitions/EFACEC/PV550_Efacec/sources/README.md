@@ -1,11 +1,24 @@
-# Efacec - PV550_Efacec Sources
+# EFACEC - PV550_Efacec Sources
 
-Source documentation and traceability manifest for **Efacec / PV550_Efacec**.
+Source documentation and traceability manifest for **EFACEC / PV550_Efacec**.
+
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Efacec_PV550_Efacec_Generic.csv` | `WebdynSun/INV_Efacec_PV550_Efacec_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Efacec_PV550_Efacec_Generic.ini` | `WebdynSun` | `v1.0.0` | 293 | `c60b6046762b2e56` |
+| `WebdynSunPM/INV_Efacec_PV550_Efacec_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 293 | `ab329434cb6042ed` |
 
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Efacec_PV550_Efacec_MODBUS.csv`, `OTH_Efacec_PV550_Efacec_MODBUS.csv`
-- **WebdynSun (`.ini`)**: `INV_Efacec_PV550_Efacec_MODBUS.ini`, `OTH_Efacec_PV550_Efacec_MODBUS.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Efacec_PV550_Efacec_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Efacec_PV550_Efacec_Generic.ini`
 
 ## Source Documents
 

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "Thermokon_AGS55",
+  "updated_at": "2026-11-26T09:21:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Webdyn_Thermokon_AGS55_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Webdyn_Thermokon_AGS55_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e43bf7b7bf9a01d98b03219136f0b7b16b10ddc3b793fdd8d861158fc72d9482",
+      "size_bytes": 4170,
+      "register_count": 66,
+      "updated_at": "2026-11-26T09:21:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e43bf7b7bf9a01d98b03219136f0b7b16b10ddc3b793fdd8d861158fc72d9482",
+          "size_bytes": 4170,
+          "register_count": 66,
+          "updated_at": "2026-11-26T09:21:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Webdyn_Thermokon_AGS55_Generic.ini": {
+      "file": "WebdynSun/SEN_Webdyn_Thermokon_AGS55_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "23552284160051903bdbcb0ab894069343a090562732652161996497bef6ecaa",
+      "size_bytes": 3715,
+      "register_count": 66,
+      "updated_at": "2026-11-26T09:21:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "23552284160051903bdbcb0ab894069343a090562732652161996497bef6ecaa",
+          "size_bytes": 3715,
+          "register_count": 66,
+          "updated_at": "2026-11-26T09:21:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

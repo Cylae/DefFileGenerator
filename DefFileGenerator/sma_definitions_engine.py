@@ -784,17 +784,20 @@ def build_sma_stp_125_70_rows(
     candidates = [
         ws / "sources" / "SMA" / "Inverter" / "STP125-70" / "parameterlist_en.html",
         ws / "sources" / "SMA" / "STP125-70" / "parameterlist_en.html",
-        ws / "sources" / "SMA" / "STP125-70" / "PARAMETER-HTML_STP125-70_GG10_V10" / "parameterlist_en.html",
+        ws
+        / "sources"
+        / "SMA"
+        / "STP125-70"
+        / "PARAMETER-HTML_STP125-70_GG10_V10"
+        / "parameterlist_en.html",
     ]
     html_path = next((p for p in candidates if p.is_file()), None)
 
     if not html_path:
-        from DefFileGenerator.io_utils import find_definition_file
+        from DefFileGenerator.range_consolidator import resolve_consolidated_source
 
-        csv_fallback = find_definition_file(ws / "production", "INV_SMA_STP_125-70.csv")
-        if not csv_fallback.exists():
-            csv_fallback = find_definition_file(ws / "Definitions", "INV_SMA_STP_125-70.csv")
-        if csv_fallback.exists():
+        csv_fallback = resolve_consolidated_source(ws, "INV_SMA_STP_125-70.csv")
+        if csv_fallback and csv_fallback.exists():
             return clean_and_enrich_raw_file(csv_fallback)
         return []
 
@@ -951,7 +954,9 @@ def build_sma_stp_125_70_rows(
         # Commands & Controls
         "40149": "CMD_P_ENA",
         "40151": "CMD_P_AC_SET_PERCENT",
+        "40210": "CMD_P_ENA",
         "40212": "CMD_P_AC_SET_ABS",
+        "40214": "CMD_P_AC_SET_PERCENT",
     }
 
     results: list[dict[str, Any]] = []
@@ -990,11 +995,7 @@ def build_sma_stp_125_70_rows(
         if "WO" in access or (
             "RW" in access
             and (
-                "WCtl" in ch
-                or "WSpt" in ch
-                or "DevRstr" in ch
-                or "ValRs" in ch
-                or "CntrySet" in ch
+                "WCtl" in ch or "WSpt" in ch or "DevRstr" in ch or "ValRs" in ch or "CntrySet" in ch
             )
         ):
             action = "1"
@@ -1012,17 +1013,263 @@ def build_sma_stp_125_70_rows(
                 tag = candidate
                 seen_tags.add(tag)
 
-        results.append({
-            "fc": "3",
-            "address": addr_str,
-            "data_type": webdyn_type,
-            "name": name,
-            "tag": tag,
-            "coef_a": coef_a,
-            "coef_b": coef_b,
-            "unit": unit,
-            "action": action,
-        })
+        results.append(
+            {
+                "fc": "3",
+                "address": addr_str,
+                "data_type": webdyn_type,
+                "name": name,
+                "tag": tag,
+                "coef_a": coef_a,
+                "coef_b": coef_b,
+                "unit": unit,
+                "action": action,
+            }
+        )
+
+    return results
+
+
+def _to_clean_ascii(text: str) -> str:
+    """Normalizes accented/typographic characters to clean ASCII for WebdynSunPM/Excel parity."""
+    import unicodedata
+
+    decomposed = unicodedata.normalize("NFKD", text)
+    replaced = (
+        decomposed.replace("\u2019", "'")
+        .replace("\u2018", "'")
+        .replace("\u201c", '"')
+        .replace("\u201d", '"')
+        .replace("\u2013", "-")
+        .replace("\u2014", "-")
+        .replace("\u03c6", "phi")
+        .replace("\u03a6", "phi")
+        .replace("\u00b0C", "degC")
+        .replace("\u00b0", "deg")
+        .replace("\u00b5", "u")
+        .replace("\u03bc", "u")
+        .replace("\u00a0", " ")
+    )
+    ascii_only = replaced.encode("ascii", "ignore").decode("ascii")
+    return " ".join(ascii_only.split())
+
+
+def parse_sma_parameterlist_html(html_path: Path | str) -> list[dict[str, Any]]:
+    """
+    Parses an official SMA 11-column HTML parameter list (e.g. parameterlist_fr_V3_16_20_R.html)
+    into certified WebdynSunPM register dictionaries.
+    """
+    path = Path(html_path)
+    if not path.is_file():
+        return []
+
+    class _CompactTableParser(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__()
+            self.in_cell = False
+            self.tables: list[list[list[str]]] = []
+            self.table_stack: list[list[list[str]]] = []
+            self.row_stack: list[list[str] | None] = []
+            self.cur_cell: list[str] = []
+
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            if tag == "table":
+                self.table_stack.append([])
+                self.row_stack.append(None)
+                self.in_cell = False
+            elif tag == "tr" and self.table_stack:
+                self.row_stack[-1] = []
+                self.in_cell = False
+            elif tag in ("td", "th") and self.row_stack and self.row_stack[-1] is not None:
+                self.in_cell = True
+                self.cur_cell = []
+
+        def handle_endtag(self, tag: str) -> None:
+            if tag in ("td", "th") and self.in_cell:
+                self.in_cell = False
+                if self.row_stack and self.row_stack[-1] is not None:
+                    self.row_stack[-1].append(" ".join("".join(self.cur_cell).split()))
+            elif tag == "tr" and self.row_stack:
+                self.in_cell = False
+                cur_row = self.row_stack[-1]
+                if cur_row is not None and any(cur_row) and self.table_stack:
+                    self.table_stack[-1].append(cur_row)
+                self.row_stack[-1] = None
+            elif tag == "table" and self.table_stack:
+                self.in_cell = False
+                finished = self.table_stack.pop()
+                self.row_stack.pop()
+                self.tables.append(finished)
+
+        def handle_data(self, data: str) -> None:
+            if self.in_cell:
+                self.cur_cell.append(data)
+
+    raw_bytes = path.read_bytes()
+    try:
+        html_text = raw_bytes.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        html_text = raw_bytes.decode("cp1252", errors="replace")
+
+    parser = _CompactTableParser()
+    parser.feed(html_text)
+    if not parser.tables:
+        return []
+
+    best_rows: list[list[str]] = []
+    for tbl in parser.tables:
+        candidates = [r for r in tbl[1:] if len(r) >= 10 and r[0].strip().isdigit()]
+        if len(candidates) > len(best_rows):
+            best_rows = candidates
+    if not best_rows:
+        return []
+
+    dedup_rows: dict[int, list[str]] = {}
+    for r in best_rows:
+        addr_i = int(r[0].strip())
+        if addr_i not in dedup_rows:
+            dedup_rows[addr_i] = r
+    raw_rows = [dedup_rows[k] for k in sorted(dedup_rows.keys())]
+
+    type_map = {
+        "U32": "U32",
+        "S32": "I32",
+        "U64": "U64",
+        "S16": "I16",
+        "U16": "U16",
+        "TEXT": "STRING",
+        "ENUM": "U32",
+        "BOOL": "U32",
+    }
+    units_re = re.compile(
+        r"(?:^|\s)(Wh|kWh|MWh|kW|W|MW|var|kvar|VA|kVA|V|mV|A|mA|Hz|°C|K|s|ms|min|h|%|Ohm|kOhm|MOhm)(?:\s|$)"
+    )
+    canonical_tag_map = {
+        "30005": "SERIAL",
+        "30053": "MODEL",
+        "30055": "MANUFACTURER",
+        "30197": "FAULT_CODE",
+        "30201": "STATE",
+        "30225": "R_ISO",
+        "30231": "P_RATED",
+        "30247": "ALARM_1",
+        "30513": "E_TOT",
+        "30517": "E_DAY",
+        "30521": "TOT",
+        "30581": "E_IMP",
+        "30583": "E_EXP",
+        "30769": "I_DC",
+        "30771": "U_DC",
+        "30773": "P_DC",
+        "30775": "P_AC",
+        "30777": "P_AC_1",
+        "30779": "P_AC_2",
+        "30781": "P_AC_3",
+        "30783": "U_AC_1",
+        "30785": "U_AC_2",
+        "30787": "U_AC_3",
+        "30789": "U_AC_L1L2",
+        "30791": "U_AC_L2L3",
+        "30793": "U_AC_L3L1",
+        "30795": "I_AC",
+        "30797": "I_AC_1",
+        "30799": "I_AC_2",
+        "30801": "I_AC_3",
+        "30803": "FREQ",
+        "30805": "Q_AC",
+        "30807": "Q_AC_1",
+        "30809": "Q_AC_2",
+        "30811": "Q_AC_3",
+        "30813": "S_AC",
+        "30815": "S_AC_1",
+        "30817": "S_AC_2",
+        "30819": "S_AC_3",
+        "30949": "PF",
+        "30953": "TEMP_INT",
+        "30957": "I_DC_MPPT_1",
+        "30959": "U_DC_MPPT_1",
+        "30961": "P_DC_MPPT_1",
+        "30963": "I_DC_MPPT_2",
+        "30965": "U_DC_MPPT_2",
+        "30967": "P_DC_MPPT_2",
+        "34113": "TEMP",
+        "40149": "CMD_P_ENA",
+        "40151": "CMD_P_AC_SET_PERCENT",
+        "40210": "CMD_P_ENA",
+        "40212": "CMD_P_AC_SET_ABS",
+        "40214": "CMD_P_AC_SET_PERCENT",
+    }
+
+    seen_tags = set(canonical_tag_map.values())
+    results: list[dict[str, Any]] = []
+
+    for r in raw_rows:
+        addr = r[0].strip()
+        raw_name = r[1].strip()
+        name = _to_clean_ascii(raw_name)
+        access = r[2].strip().upper()
+        dtype_raw = r[4].strip().upper()
+        fmt = r[5].strip().upper()
+        grad = r[6].strip().replace(",", ".")
+        rng = r[9].strip()
+
+        wtype = type_map.get(dtype_raw, "U32")
+        if wtype == "STRING":
+            waddr = f"{addr}_16" if addr in ("31017", "31025", "31033", "31041") else f"{addr}_32"
+        else:
+            waddr = addr
+
+        if fmt == "TEMPERATURE":
+            coef_a = 0.1
+        else:
+            try:
+                coef_a = float(grad) if grad not in ("-", "") else 1.0
+            except ValueError:
+                coef_a = 1.0
+
+        if fmt == "TAGLIST" or rng in ("-", ""):
+            unit = ""
+        elif fmt == "TEMPERATURE":
+            unit = "degC"
+        else:
+            m = units_re.search(rng)
+            unit = _to_clean_ascii(m.group(1)) if m else ""
+
+        tag = canonical_tag_map.get(addr, "")
+        if not tag and access == "RO":
+            cand = infer_sunpm_tag(raw_name, equipment_type="Inverter")
+            if cand and is_canonical_sunpm_tag(cand) and cand not in seen_tags:
+                tag = cand
+                seen_tags.add(tag)
+
+        name_l = name.lower()
+        if access == "WO" or tag.startswith("CMD_"):
+            action = "1"
+        elif tag in ("FAULT_CODE", "ALARM_1") or any(
+            k in name_l for k in ("erreur", "alarme", "événement", "evenement")
+        ):
+            action = "9"
+        elif access == "RW" and any(
+            k in name_l
+            for k in ("consigne", "commande", "limitation", "activation", "arrêt", "arret")
+        ):
+            action = "1"
+        else:
+            action = "4"
+
+        results.append(
+            {
+                "fc": "3",
+                "address": waddr,
+                "data_type": wtype,
+                "name": name,
+                "tag": tag,
+                "coef_a": coef_a,
+                "coef_b": 0.0,
+                "unit": unit,
+                "action": action,
+            }
+        )
 
     return results
 
@@ -2615,44 +2862,43 @@ def get_all_sma_targets(
     tag_map = {str(r["address"]): r["tag"] for r in stp_rows if r.get("tag")}
     tag_map.update({str(r["address"]): r["tag"] for r in core1_core2_rows if r.get("tag")})
 
-    from DefFileGenerator.io_utils import find_definition_file
+    from DefFileGenerator.range_consolidator import resolve_consolidated_source
 
-    # Rich specification tables (load and clean from production/ or Definitions/ if present)
-    prod_dir = workspace_dir / "production"
-    defs_dir = workspace_dir / "Definitions"
-
+    # Rich specification tables (load and clean from consolidated production/ or Definitions/)
     # 1. STP-X (435 rows, 50 unique tags, certified French variable names)
-    stpx_src = find_definition_file(prod_dir, "INV_SMA_STP_X.csv")
-    if not stpx_src.exists():
-        stpx_src = find_definition_file(defs_dir, "INV_SMA_STP_X.csv")
-    stpx_rows = clean_and_enrich_raw_file(stpx_src) if stpx_src.exists() else stp_rows
+    stpx_src = resolve_consolidated_source(workspace_dir, "INV_SMA_STP_X.csv")
+    stpx_rows = clean_and_enrich_raw_file(stpx_src) if stpx_src and stpx_src.exists() else stp_rows
 
     # 2. STP Smart Energy (372 rows)
-    se_src = find_definition_file(prod_dir, "INV_SMA_STP_5-10-SE40.csv")
-    se_rows = clean_and_enrich_raw_file(se_src, tag_map) if se_src.exists() else sbs_rows
+    se_src = resolve_consolidated_source(workspace_dir, "INV_SMA_STP_5-10-SE40.csv")
+    se_rows = (
+        clean_and_enrich_raw_file(se_src, tag_map) if se_src and se_src.exists() else sbs_rows
+    )
 
     # 3. Core 1 full (105 rows)
-    core1_src = find_definition_file(prod_dir, "INV_SMA_STPCORE1_50-41.csv")
+    core1_src = resolve_consolidated_source(workspace_dir, "INV_SMA_STPCORE1_50-41.csv")
     core1_full_rows = (
-        clean_and_enrich_raw_file(core1_src, tag_map) if core1_src.exists() else core1_core2_rows
+        clean_and_enrich_raw_file(core1_src, tag_map)
+        if core1_src and core1_src.exists()
+        else core1_core2_rows
     )
 
     # 4. Core 2 full (1,211 rows)
-    core2_src = find_definition_file(workspace_dir / "tagged_definitions", "INV_SMA_STP_110-60_1.00.11.R.csv")
-    if not core2_src.exists():
-        core2_src = find_definition_file(prod_dir, "INV_SMA_STP_110-60.csv")
-    if not core2_src.exists():
-        core2_src = find_definition_file(defs_dir, "INV_SMA_STP_110-60.csv")
+    core2_src = resolve_consolidated_source(
+        workspace_dir, "INV_SMA_STP_110-60_1.00.11.R.csv"
+    ) or resolve_consolidated_source(workspace_dir, "INV_SMA_STP_110-60.csv")
     core2_full_rows = (
-        clean_and_enrich_raw_file(core2_src, tag_map) if core2_src.exists() else core1_core2_rows
+        clean_and_enrich_raw_file(core2_src, tag_map)
+        if core2_src and core2_src.exists()
+        else core1_core2_rows
     )
 
     # 4b. Core 2 125kW (STP 125-70) full (464 rows)
     core2_125_rows = build_sma_stp_125_70_rows(workspace_dir)
 
     # 5. Sunny Central (182 rows)
-    sc_src = prod_dir / "INV_SMA_SUNNY_CENTRAL.csv"
-    sc_rows = clean_and_enrich_raw_file(sc_src, tag_map) if sc_src.exists() else stp_rows
+    sc_src = resolve_consolidated_source(workspace_dir, "INV_SMA_SUNNY_CENTRAL.csv")
+    sc_rows = clean_and_enrich_raw_file(sc_src, tag_map) if sc_src and sc_src.exists() else stp_rows
 
     # 5b. Sunny Central Storage (AC Central + DC Battery Storage)
     scs_rows = [dict(r) for r in sc_rows]
@@ -2785,18 +3031,24 @@ def get_all_sma_targets(
             scs_rows.append(br)
 
     # 6. SC2xxx (78 rows)
-    sc2_src = find_definition_file(defs_dir, "INV_SMA_SC2xxx.csv")
-    sc2_rows = clean_and_enrich_raw_file(sc2_src, tag_map) if sc2_src.exists() else sc_rows
+    sc2_src = resolve_consolidated_source(workspace_dir, "INV_SMA_SC2xxx.csv")
+    sc2_rows = (
+        clean_and_enrich_raw_file(sc2_src, tag_map) if sc2_src and sc2_src.exists() else sc_rows
+    )
 
     # 7. Webbox (350 rows)
-    webbox_src = find_definition_file(prod_dir, "INV_SMA_SC_Webbox.csv")
+    webbox_src = resolve_consolidated_source(workspace_dir, "INV_SMA_SC_Webbox.csv")
     webbox_rows = (
-        clean_and_enrich_raw_file(webbox_src, tag_map) if webbox_src.exists() else edmm_rows
+        clean_and_enrich_raw_file(webbox_src, tag_map)
+        if webbox_src and webbox_src.exists()
+        else edmm_rows
     )
 
     # 8. Generic (857 rows)
-    gen_src = find_definition_file(defs_dir, "INV_SMA_Generic.csv")
-    gen_rows = clean_and_enrich_raw_file(gen_src, tag_map) if gen_src.exists() else sunspec_rows
+    gen_src = resolve_consolidated_source(workspace_dir, "INV_SMA_Generic.csv")
+    gen_rows = (
+        clean_and_enrich_raw_file(gen_src, tag_map) if gen_src and gen_src.exists() else sunspec_rows
+    )
 
     return [
         # Residential

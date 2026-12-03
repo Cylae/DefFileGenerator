@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "PhenixContact",
+  "range": "EEM-MA600",
+  "updated_at": "2026-11-26T09:21:13+00:00",
+  "sources": [
+    {
+      "filename": "Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf",
+      "size_bytes": 3092922,
+      "sha256": "ce5a4445617485a6ad13de1f108422b7d7e231e0d23218c49dd6ce8430ed4da0"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_PhenixContact_EEM-MA600_Generic.csv": {
+      "file": "WebdynSunPM/MET_PhenixContact_EEM-MA600_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0fc124c8200ba02722c2590336a4348604ac81e73ee67f46e8114c4013caede5",
+      "size_bytes": 10327,
+      "register_count": 174,
+      "updated_at": "2026-11-26T09:21:13+00:00",
+      "sources": [
+        "Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0fc124c8200ba02722c2590336a4348604ac81e73ee67f46e8114c4013caede5",
+          "size_bytes": 10327,
+          "register_count": 174,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": [
+            "Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_PhenixContact_EEM-MA600_Generic.ini": {
+      "file": "WebdynSun/MET_PhenixContact_EEM-MA600_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9bba05ed3c897dd768c2644d1f9296cd9343e680629ba24b203b91dfcf95d34b",
+      "size_bytes": 10179,
+      "register_count": 174,
+      "updated_at": "2026-11-26T09:21:13+00:00",
+      "sources": [
+        "Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9bba05ed3c897dd768c2644d1f9296cd9343e680629ba24b203b91dfcf95d34b",
+          "size_bytes": 10179,
+          "register_count": 174,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": [
+            "Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

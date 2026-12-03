@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "MODBUS_THERMOKON",
+  "updated_at": "2026-11-26T09:21:17+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Webdyn_MODBUS_THERMOKON_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Webdyn_MODBUS_THERMOKON_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "ed08f5e0e0e16ad2c39b1433ebfb9fa9e230247cb63e7bc87aecbde64293a0ee",
+      "size_bytes": 8330,
+      "register_count": 132,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ed08f5e0e0e16ad2c39b1433ebfb9fa9e230247cb63e7bc87aecbde64293a0ee",
+          "size_bytes": 8330,
+          "register_count": 132,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Webdyn_MODBUS_THERMOKON_Generic.ini": {
+      "file": "WebdynSun/SEN_Webdyn_MODBUS_THERMOKON_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8a973d3b7e06a4ba50c553817b32505306ab177f9a8f6330869c0a3e9543a584",
+      "size_bytes": 7393,
+      "register_count": 132,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8a973d3b7e06a4ba50c553817b32505306ab177f9a8f6330869c0a3e9543a584",
+          "size_bytes": 7393,
+          "register_count": 132,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

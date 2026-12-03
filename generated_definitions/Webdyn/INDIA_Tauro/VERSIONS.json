@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "INDIA_Tauro",
+  "updated_at": "2026-11-27T13:04:11+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Webdyn_INDIA_Tauro_Generic.csv": {
+      "file": "WebdynSunPM/INV_Webdyn_INDIA_Tauro_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "68eaccb3ae4f5314143210acb9eebd7410ae725d5cea7bf2b3b38e4e59500fdf",
+      "size_bytes": 10509,
+      "register_count": 211,
+      "updated_at": "2026-11-27T13:04:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7bb18d41885ddda6fc9a207b95c607629a0c558caaadb52a3495817b002df993",
+          "size_bytes": 10548,
+          "register_count": 211,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "68eaccb3ae4f5314143210acb9eebd7410ae725d5cea7bf2b3b38e4e59500fdf",
+          "size_bytes": 10509,
+          "register_count": 211,
+          "updated_at": "2026-11-27T13:04:11+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Webdyn_INDIA_Tauro_Generic.ini": {
+      "file": "WebdynSun/INV_Webdyn_INDIA_Tauro_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "1339074b9502f0382a6d879760169a79fb581c17b2f3e17b73156568d6ec3af3",
+      "size_bytes": 8037,
+      "register_count": 205,
+      "updated_at": "2026-11-27T13:04:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "18d3351ff4e5c762d2ee3a31ede1ab6ed340308f02e21434c1de5228498356f4",
+          "size_bytes": 8076,
+          "register_count": 205,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "1339074b9502f0382a6d879760169a79fb581c17b2f3e17b73156568d6ec3af3",
+          "size_bytes": 8037,
+          "register_count": 205,
+          "updated_at": "2026-11-27T13:04:11+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

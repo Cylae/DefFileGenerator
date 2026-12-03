@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolarLog",
+  "range": "METER_POLIER",
+  "updated_at": "2026-11-26T09:21:16+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_SolarLog_METER_POLIER_Generic.csv": {
+      "file": "WebdynSunPM/MET_SolarLog_METER_POLIER_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a1432a437fbb7797f24b2d7dc3580245bb60b937b74059e280d30168d190399f",
+      "size_bytes": 5501,
+      "register_count": 88,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a1432a437fbb7797f24b2d7dc3580245bb60b937b74059e280d30168d190399f",
+          "size_bytes": 5501,
+          "register_count": 88,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_SolarLog_METER_POLIER_Generic.ini": {
+      "file": "WebdynSun/MET_SolarLog_METER_POLIER_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "394d4e98e8fcb84013dfec6906c35428135bca94848fee98dc1fd6c498910fe3",
+      "size_bytes": 4232,
+      "register_count": 88,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "394d4e98e8fcb84013dfec6906c35428135bca94848fee98dc1fd6c498910fe3",
+          "size_bytes": 4232,
+          "register_count": 88,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

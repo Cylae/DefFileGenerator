@@ -2,13 +2,25 @@
 
 Source documentation and traceability manifest for **Socorel / Table_modbus**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_Socorel_Table_modbus_Generic.csv` | `WebdynSun/OTH_Socorel_Table_modbus_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Socorel_Table_modbus_Generic.ini` | `WebdynSun` | `v1.0.0` | 1235 | `66a8d54753cae6db` |
+| `WebdynSunPM/OTH_Socorel_Table_modbus_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 1235 | `5f375dd88c030b11` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Socorel_Table_modbus_TIC_V4.csv`
-- **WebdynSun (`.ini`)**: `OTH_Socorel_Table_modbus_TIC_V4.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Socorel_Table_modbus_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Socorel_Table_modbus_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `Table modbus TIC V4.xlsx` | 85392 | `81db6d2309e3d0a64e466e900ca255158aada9c2e595e585c7ef9b75993cf4f6` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "EFACEC",
+  "range": "ntu-pv500.mbmap-0.2.3",
+  "updated_at": "2026-11-27T13:04:31+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Efacec_ntu-pv500.mbmap-0.2.3_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Efacec_ntu-pv500.mbmap-0.2.3_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "1e5da471b2666339afd7a27e268b780ac2a7dc62f2d1dd4de202e136590578f8",
+      "size_bytes": 10166,
+      "register_count": 156,
+      "updated_at": "2026-11-27T13:04:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "368cc1eb1aa533c42f2067ade87e10875e5857edc1289d8faeea3c07d3c861f9",
+          "size_bytes": 10178,
+          "register_count": 156,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "1e5da471b2666339afd7a27e268b780ac2a7dc62f2d1dd4de202e136590578f8",
+          "size_bytes": 10166,
+          "register_count": 156,
+          "updated_at": "2026-11-27T13:04:31+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Efacec_ntu-pv500.mbmap-0.2.3_Generic.ini": {
+      "file": "WebdynSun/OTH_Efacec_ntu-pv500.mbmap-0.2.3_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "c78ec71d988f14dec6514174bd7f0e73f5216c87c0c7d51567eba3e181874701",
+      "size_bytes": 9095,
+      "register_count": 156,
+      "updated_at": "2026-11-27T13:04:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "34254ec5a638c5abaaab2570d608b340f4f46801f54cce9e5d78ee78824c4a88",
+          "size_bytes": 9107,
+          "register_count": 156,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "c78ec71d988f14dec6514174bd7f0e73f5216c87c0c7d51567eba3e181874701",
+          "size_bytes": 9095,
+          "register_count": 156,
+          "updated_at": "2026-11-27T13:04:31+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

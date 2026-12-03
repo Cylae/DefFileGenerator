@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ingeteam",
+  "range": "INV_INGETEAM",
+  "updated_at": "2026-11-26T09:21:22+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Ingeteam_INV_INGETEAM_Generic.csv": {
+      "file": "WebdynSunPM/INV_Ingeteam_INV_INGETEAM_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "620bdc83745b84027a911fb3dee52b65ecc9447563087d9ebcc143cb21fcde56",
+      "size_bytes": 6345,
+      "register_count": 111,
+      "updated_at": "2026-11-26T09:21:22+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "620bdc83745b84027a911fb3dee52b65ecc9447563087d9ebcc143cb21fcde56",
+          "size_bytes": 6345,
+          "register_count": 111,
+          "updated_at": "2026-11-26T09:21:22+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Ingeteam_INV_INGETEAM_Generic.ini": {
+      "file": "WebdynSun/INV_Ingeteam_INV_INGETEAM_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "ff07a245ef692137122683df3abf370987b64044bedd644d1f7d570fc998a604",
+      "size_bytes": 5381,
+      "register_count": 111,
+      "updated_at": "2026-11-26T09:21:22+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ff07a245ef692137122683df3abf370987b64044bedd644d1f7d570fc998a604",
+          "size_bytes": 5381,
+          "register_count": 111,
+          "updated_at": "2026-11-26T09:21:22+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

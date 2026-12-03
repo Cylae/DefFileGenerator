@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **TRACKSO / SOZ03**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/SEN_TRACKSO_SOZ03_Generic.csv` | `WebdynSun/SEN_TRACKSO_SOZ03_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/SEN_TRACKSO_SOZ03_Generic.ini` | `WebdynSun` | `v1.0.1` | 2 | `9e6094e8750c9ca6` |
+| `WebdynSunPM/SEN_TRACKSO_SOZ03_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 2 | `cb56849ca81d0d49` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `SEN_TRACKSO_SOZ03.csv`
-- **WebdynSun (`.ini`)**: `SEN_TRACKSO_SOZ03.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/SEN_TRACKSO_SOZ03_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/SEN_TRACKSO_SOZ03_Generic.ini`
 
 ## Source Documents
 

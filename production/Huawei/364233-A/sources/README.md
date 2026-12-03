@@ -2,13 +2,25 @@
 
 Source documentation and traceability manifest for **Huawei / 364233-A**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Huawei_364233-A_Generic.csv` | `WebdynSun/INV_Huawei_364233-A_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Huawei_364233-A_Generic.ini` | `WebdynSun` | `v1.0.1` | 192 | `e787455d4cce93ec` |
+| `WebdynSunPM/INV_Huawei_364233-A_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 192 | `55ac5dd7b5ee0794` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Huawei_364233-A.csv`, `OTH_Huawei_364233-A.csv`
-- **WebdynSun (`.ini`)**: `INV_Huawei_364233-A.ini`, `OTH_Huawei_364233-A.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Huawei_364233-A_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Huawei_364233-A_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `SUN2000 364233-A MODBUS Interface Definitions-20170731 (002).pdf` | 624483 | `694111e724438408c4d30a954a2045aadc268b62df897f16a66204f8e449642e` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

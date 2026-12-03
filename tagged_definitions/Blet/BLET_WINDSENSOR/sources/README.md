@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Blet / BLET_WINDSENSOR**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/SEN_Blet_BLET_WINDSENSOR_Generic.csv` | `WebdynSun/SEN_Blet_BLET_WINDSENSOR_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/SEN_Blet_BLET_WINDSENSOR_Generic.ini` | `WebdynSun` | `v1.0.0` | 29 | `05bf872320f4cc7a` |
+| `WebdynSunPM/SEN_Blet_BLET_WINDSENSOR_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 29 | `be40edb8ac553318` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `SEN_Blet_BLET_WINDSENSOR_ANEH5-US4MBP.csv`
-- **WebdynSun (`.ini`)**: `SEN_Blet_BLET_WINDSENSOR_ANEH5-US4MBP.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/SEN_Blet_BLET_WINDSENSOR_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/SEN_Blet_BLET_WINDSENSOR_Generic.ini`
 
 ## Source Documents
 

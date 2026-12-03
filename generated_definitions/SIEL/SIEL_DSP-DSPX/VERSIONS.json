@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SIEL",
+  "range": "SIEL_DSP-DSPX",
+  "updated_at": "2026-11-26T09:21:14+00:00",
+  "sources": [
+    {
+      "filename": "IV346E REV10 D Instruction Manual SOLEIL DSPX.pdf",
+      "size_bytes": 4318078,
+      "sha256": "18e5c02770225bb58c1f48945a7238ff88b81323777c4d692db8ba67989ce826"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Siel_SIEL_DSP-DSPX_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Siel_SIEL_DSP-DSPX_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e963f1d95d59d1c1058c1f5c5bb7a77328e23c05db594496c635b814e12fc98f",
+      "size_bytes": 975,
+      "register_count": 21,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [
+        "IV346E REV10 D Instruction Manual SOLEIL DSPX.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e963f1d95d59d1c1058c1f5c5bb7a77328e23c05db594496c635b814e12fc98f",
+          "size_bytes": 975,
+          "register_count": 21,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": [
+            "IV346E REV10 D Instruction Manual SOLEIL DSPX.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Siel_SIEL_DSP-DSPX_Generic.ini": {
+      "file": "WebdynSun/OTH_Siel_SIEL_DSP-DSPX_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "58241df4a992a7105042604b91635f67cd52dcce296d5a617b37906e82f518a8",
+      "size_bytes": 961,
+      "register_count": 21,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [
+        "IV346E REV10 D Instruction Manual SOLEIL DSPX.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "58241df4a992a7105042604b91635f67cd52dcce296d5a617b37906e82f518a8",
+          "size_bytes": 961,
+          "register_count": 21,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": [
+            "IV346E REV10 D Instruction Manual SOLEIL DSPX.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

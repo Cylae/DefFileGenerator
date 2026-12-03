@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sungrow",
+  "range": "LC300",
+  "updated_at": "2026-11-26T09:21:16+00:00",
+  "sources": [
+    {
+      "filename": "TI_20251013_LC300_IEC104 Communication Protocol_V9_EN.xlsx",
+      "size_bytes": 196755,
+      "sha256": "2b48b8628879ebfab20d2bf30e2d40cd066c7b1ebb357b6b73c59dfc64cd4d0e"
+    },
+    {
+      "filename": "TI_20251013_LC300_Modbus Communication Protocol_V8_EN.xlsx",
+      "size_bytes": 256793,
+      "sha256": "0dce735215336f75f63b91e852df9277342f0ca227c9cfa4706be85205506936"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/COM_Sungrow_LC300_Generic.csv": {
+      "file": "WebdynSunPM/COM_Sungrow_LC300_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "d389c3a606267276561a2be42c995d61d1f8d385a317f1b1f7539500ba13d3fa",
+      "size_bytes": 68797,
+      "register_count": 738,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [
+        "TI_20251013_LC300_IEC104 Communication Protocol_V9_EN.xlsx",
+        "TI_20251013_LC300_Modbus Communication Protocol_V8_EN.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d389c3a606267276561a2be42c995d61d1f8d385a317f1b1f7539500ba13d3fa",
+          "size_bytes": 68797,
+          "register_count": 738,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": [
+            "TI_20251013_LC300_IEC104 Communication Protocol_V9_EN.xlsx",
+            "TI_20251013_LC300_Modbus Communication Protocol_V8_EN.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/COM_Sungrow_LC300_Generic.ini": {
+      "file": "WebdynSun/COM_Sungrow_LC300_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "185785990246ea94593dad05bd97b929f1ed0021858d7ab051c5898110c11797",
+      "size_bytes": 47991,
+      "register_count": 738,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [
+        "TI_20251013_LC300_IEC104 Communication Protocol_V9_EN.xlsx",
+        "TI_20251013_LC300_Modbus Communication Protocol_V8_EN.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "185785990246ea94593dad05bd97b929f1ed0021858d7ab051c5898110c11797",
+          "size_bytes": 47991,
+          "register_count": 738,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": [
+            "TI_20251013_LC300_IEC104 Communication Protocol_V9_EN.xlsx",
+            "TI_20251013_LC300_Modbus Communication Protocol_V8_EN.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

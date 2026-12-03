@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "SCHNEIDER_CONEXT",
+  "updated_at": "2026-11-26T09:21:17+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Webdyn_SCHNEIDER_CONEXT_Generic.csv": {
+      "file": "WebdynSunPM/INV_Webdyn_SCHNEIDER_CONEXT_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e671ee455d7e8d39ffc094ad622f7aedbccca13ae4b4f94b43584d4e0d6d473b",
+      "size_bytes": 12958,
+      "register_count": 205,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e671ee455d7e8d39ffc094ad622f7aedbccca13ae4b4f94b43584d4e0d6d473b",
+          "size_bytes": 12958,
+          "register_count": 205,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Webdyn_SCHNEIDER_CONEXT_Generic.ini": {
+      "file": "WebdynSun/INV_Webdyn_SCHNEIDER_CONEXT_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c1ced3fb336946f9fd07c9ec44eac325f7a451695e25825a51b6aa273eae906f",
+      "size_bytes": 11329,
+      "register_count": 205,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c1ced3fb336946f9fd07c9ec44eac325f7a451695e25825a51b6aa273eae906f",
+          "size_bytes": 11329,
+          "register_count": 205,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

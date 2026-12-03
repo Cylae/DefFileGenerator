@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "range": "XANTREX",
+  "updated_at": "2026-11-27T12:59:48+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Schneider_XANTREX_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Schneider_XANTREX_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "5e9c790b01f1843c7f25a1bdd32a401e8f32c6947ee1430626d330e6bc6ed8d9",
+      "size_bytes": 14140,
+      "register_count": 234,
+      "updated_at": "2026-11-27T12:59:48+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5da60fb314e7697043546e11d3ac718367d6163662743b5b1603952cadd2366f",
+          "size_bytes": 14161,
+          "register_count": 234,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "5e9c790b01f1843c7f25a1bdd32a401e8f32c6947ee1430626d330e6bc6ed8d9",
+          "size_bytes": 14140,
+          "register_count": 234,
+          "updated_at": "2026-11-27T12:59:48+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Schneider_XANTREX_Generic.ini": {
+      "file": "WebdynSun/OTH_Schneider_XANTREX_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "5da47ef768a9d5d9b54b936b9bdc5a541c916305a1359422633eb48676aeeb08",
+      "size_bytes": 12916,
+      "register_count": 234,
+      "updated_at": "2026-11-27T12:59:48+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "65dae46a004850c9a45bf630514db050b5cf2982cf6a6f8d0ef37de42372c969",
+          "size_bytes": 12937,
+          "register_count": 234,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "5da47ef768a9d5d9b54b936b9bdc5a541c916305a1359422633eb48676aeeb08",
+          "size_bytes": 12916,
+          "register_count": 234,
+          "updated_at": "2026-11-27T12:59:48+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -70,120 +70,158 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
     # =========================================================================
     # 1. BATTERIES & BESS (BAT) - 4 models
     # =========================================================================
-    EquipmentItem("BAT_Dyness_DH100F.csv", "Dyness", "DH100F", "Battery", 900),
-    EquipmentItem("BAT_Dyness_DH200F.csv", "Dyness", "DH200F", "Battery", 900),
-    EquipmentItem("BAT_Dyness_DH200Y.csv", "Dyness", "DH200Y", "Battery", 900),
     EquipmentItem(
         "BAT_Dyness_DH_Series_Generic.csv", "Dyness", "DH_Series_Generic", "Battery", 900
     ),
+    EquipmentItem(
+        "BAT_GoodWe_Lynx_Home_Generic.csv", "GoodWe", "Lynx_Home_Generic", "Battery", 15
+    ),
+    EquipmentItem("BAT_Huawei_LUNA2000_Generic.csv", "Huawei", "LUNA2000_Generic", "Battery", 400),
+    EquipmentItem("BAT_X7_X7_BESS_Generic.csv", "X7", "X7_BESS_Generic", "Battery", 700),
     # =========================================================================
     # 2. LOGGERS & GATEWAYS (COM) - 2 models
     # =========================================================================
-    EquipmentItem("COM_GoodWe_Ezlogger3000.csv", "GoodWe", "Ezlogger3000", "Logger", 15),
-    EquipmentItem("COM_Huawei_SL3000.csv", "Huawei", "SL3000", "Logger", 30),
+    EquipmentItem(
+        "COM_GoodWe_EzLogger_Pro_Generic.csv", "GoodWe", "EzLogger_Pro_Generic", "Logger", 15
+    ),
+    EquipmentItem("COM_Huawei_SL3000_Generic.csv", "Huawei", "SL3000_Generic", "Logger", 30),
     # =========================================================================
     # 3. DISPLAYS, IO & PERIPHERALS (OTH) - 5 models
     # =========================================================================
-    EquipmentItem("OTH_ICPDAS_M7028.csv", "ICPDAS", "M7028", "Io", 10),
-    EquipmentItem("OTH_SIEBERT_XC4XX.csv", "SIEBERT", "XC4XX", "Display", 3),
-    EquipmentItem("OTH_Webdyn_Sens_IO_16DI.csv", "Webdyn", "Sens_IO_16DI", "Io", 20),
-    EquipmentItem("OTH_Webdyn_Sens_IO_8AI.csv", "Webdyn", "Sens_IO_8AI", "Io", 15),
-    EquipmentItem("OTH_Webdyn_Sens_IO_8DI-6DO.csv", "Webdyn", "Sens_IO_8DI-6DO", "Io", 20),
+    EquipmentItem("OTH_ICPDAS_M7028_Generic.csv", "ICPDAS", "M7028_Generic", "Io", 10),
+    EquipmentItem("OTH_SIEBERT_XC4XX_Generic.csv", "SIEBERT", "XC4XX_Generic", "Display", 3),
+    EquipmentItem("OTH_Webdyn_Sens_IO_Generic.csv", "Webdyn", "Sens_IO_Generic", "Other", 20),
+    EquipmentItem(
+        "OTH_ABB_Terra_AC_Charger_Generic.csv", "ABB", "Terra_AC_Charger_Generic", "Other", 15
+    ),
+    EquipmentItem("OTH_Chint_NM8N_MCCB_Generic.csv", "Chint", "NM8N_MCCB_Generic", "Other", 20),
     # =========================================================================
     # 4. SENSORS & PYRANOMETERS (SEN) - 15 models across 13 manufacturers
     # =========================================================================
-    EquipmentItem("SEN_ATERSA_DATASOLMET.csv", "ATERSA", "DATASOLMET", "Sensor", 5),
-    EquipmentItem("SEN_BD_SENSOR_FUEL_SENSOR.csv", "BD_SENSOR", "FUEL_SENSOR", "Sensor", 4),
-    EquipmentItem("SEN_DELTAOHM_HD523D.csv", "DELTAOHM", "HD523D", "Sensor", 10),
-    EquipmentItem("SEN_DELTA_OHM_LP_PYRA_03_.csv", "DELTA_OHM", "LP_PYRA_03_", "Sensor", 5),
-    EquipmentItem("SEN_EKO_MS40.csv", "EKO", "MS40", "Sensor", 5),
-    EquipmentItem("SEN_Hukseflux_SR05-D1A3.csv", "Hukseflux", "SR05-D1A3", "Sensor", 10),
-    EquipmentItem("SEN_Hukseflux_SR30.csv", "Hukseflux", "SR30", "Sensor", 15),
+    EquipmentItem("SEN_ATERSA_DATASOLMET_Generic.csv", "ATERSA", "DATASOLMET_Generic", "Sensor", 5),
+    EquipmentItem("SEN_BD_SENSOR_FUEL_Generic.csv", "BD_SENSOR", "FUEL_Generic", "Sensor", 4),
+    EquipmentItem("SEN_DELTAOHM_HD523D_Generic.csv", "DELTAOHM", "HD523D_Generic", "Sensor", 10),
+    EquipmentItem("SEN_DELTA_OHM_LP_Generic.csv", "DELTA_OHM", "LP_Generic", "Sensor", 5),
+    EquipmentItem("SEN_EKO_MS40_Generic.csv", "EKO", "MS40_Generic", "Sensor", 5),
+    EquipmentItem("SEN_TRACKSO_SOZ03_Generic.csv", "TRACKSO", "SOZ03_Generic", "Sensor", 5),
+    EquipmentItem("SEN_Hukseflux_SR30_Generic.csv", "Hukseflux", "SR30_Generic", "Sensor", 15),
     EquipmentItem(
-        "SEN_IngenieurBuro_Si-RS485TC-2T-v-MB.csv",
+        "SEN_IngenieurBuro_Si-RS485TC-2T-v-MB_Generic.csv",
         "IngenieurBuro",
-        "Si-RS485TC-2T-v-MB",
+        "Si-RS485TC-2T-v-MB_Generic",
         "Sensor",
         5,
     ),
-    EquipmentItem("SEN_KIPPZONEN_RT1.csv", "KIPPZONEN", "RT1", "Sensor", 10),
-    EquipmentItem("SEN_KippZonen_DustIQ.csv", "KippZonen", "DustIQ", "Sensor", 15),
-    EquipmentItem("SEN_KippZonen_SMP12.csv", "KippZonen", "SMP12", "Sensor", 15),
-    EquipmentItem("SEN_LSI_LASTEM_DPA870_873.csv", "LSI_LASTEM", "DPA870_873", "Sensor", 10),
-    EquipmentItem("SEN_Lufft_WS10.csv", "Lufft", "WS10", "Sensor", 20),
-    EquipmentItem("SEN_MEIER-NT_ADL-SR.csv", "MEIER-NT", "ADL-SR", "Sensor", 5),
-    EquipmentItem("SEN_Seven_Sensor_3S-IS.csv", "Seven_Sensor", "3S-IS", "Sensor", 5),
+    EquipmentItem("SEN_KIPPZONEN_RT1_Generic.csv", "KIPPZONEN", "RT1_Generic", "Sensor", 10),
+    EquipmentItem("SEN_KippZonen_DustIQ_Generic.csv", "KippZonen", "DustIQ_Generic", "Sensor", 15),
+    EquipmentItem("SEN_KippZonen_SMP12_Generic.csv", "KippZonen", "SMP12_Generic", "Sensor", 15),
+    EquipmentItem(
+        "SEN_LSI_LASTEM_DPA870_Generic.csv", "LSI_LASTEM", "DPA870_Generic", "Sensor", 10
+    ),
+    EquipmentItem("SEN_Lufft_WS10_Generic.csv", "Lufft", "WS10_Generic", "Sensor", 20),
+    EquipmentItem("SEN_MEIER-NT_ADL-SR_Generic.csv", "MEIER-NT", "ADL-SR_Generic", "Sensor", 5),
+    EquipmentItem(
+        "SEN_Seven_Sensor_3S-IS_Generic.csv", "Seven_Sensor", "3S-IS_Generic", "Sensor", 5
+    ),
     # =========================================================================
     # 5. METERS & NETWORK ANALYZERS (MET) - 25 models across 15 manufacturers
     # =========================================================================
-    EquipmentItem("MET_ABB_B21-B23-B24.csv", "ABB", "B21-B23-B24", "Meter", 30),
-    EquipmentItem("MET_ABB_M2M_Meter.csv", "ABB", "M2M_Meter", "Meter", 40),
-    EquipmentItem("MET_Algodue_UPM209-309.csv", "Algodue", "UPM209-309", "Meter", 50),
-    EquipmentItem("MET_CHAUVIN-ARNOUX_Ulys_TT-M.csv", "CHAUVIN-ARNOUX", "Ulys_TT-M", "Meter", 15),
-    EquipmentItem("MET_CHINT_DTSU666.csv", "CHINT", "DTSU666", "Meter", 20),
-    EquipmentItem("MET_CIRCUTOR_CVME3MINI.csv", "CIRCUTOR", "CVME3MINI", "Meter", 25),
-    EquipmentItem("MET_Carlo_Gavazzi_EM210.csv", "Carlo_Gavazzi", "EM210", "Meter", 30),
-    EquipmentItem("MET_ECO_ADAPT_POWERELEC_6.csv", "ECO_ADAPT", "POWERELEC_6", "Meter", 15),
-    EquipmentItem("MET_EDMI_Mk6.csv", "EDMI", "Mk6", "Meter", 20),
-    EquipmentItem("MET_HAGER_Generic.csv", "HAGER", "Generic", "Meter", 15),
-    EquipmentItem("MET_HUAWEI_Power_Meter.csv", "HUAWEI", "Power_Meter", "Meter", 20),
-    EquipmentItem("MET_Inepro_PRO380-MOD-CT.csv", "Inepro", "PRO380-MOD-CT", "Meter", 20),
-    EquipmentItem("MET_Janitza_Generic.csv", "Janitza", "Generic", "Meter", 50),
-    EquipmentItem("MET_Legrand_LEG412052.csv", "Legrand", "LEG412052", "Meter", 25),
-    EquipmentItem("MET_Lettel_MAP4-34RJ.csv", "Lettel", "MAP4-34RJ", "Meter", 30),
-    EquipmentItem("MET_Lettel_MCT4-45.csv", "Lettel", "MCT4-45", "Meter", 25),
-    EquipmentItem("MET_Lettel_MCX4-34.csv", "Lettel", "MCX4-34", "Meter", 25),
-    EquipmentItem("MET_Lettel_MCX4-34V.csv", "Lettel", "MCX4-34V", "Meter", 25),
-    EquipmentItem("MET_POLIER_MTR5LMOD.csv", "POLIER", "MTR5LMOD", "Meter", 20),
+    EquipmentItem("MET_ABB_B21_B23_B24_Generic.csv", "ABB", "B21_B23_B24_Generic", "Meter", 30),
+    EquipmentItem("MET_ABB_M2M_Generic.csv", "ABB", "M2M_Generic", "Meter", 40),
+    EquipmentItem(
+        "MET_Algodue_UPM209-309_Generic.csv", "Algodue", "UPM209-309_Generic", "Meter", 50
+    ),
+    EquipmentItem(
+        "MET_ChauvinArnoux_Ulys_TT-M_Generic.csv",
+        "ChauvinArnoux",
+        "Ulys_TT-M_Generic",
+        "Meter",
+        15,
+    ),
+    EquipmentItem("MET_CHINT_DTSU666_Generic.csv", "CHINT", "DTSU666_Generic", "Meter", 20),
+    EquipmentItem(
+        "MET_CIRCUTOR_CVME3MINI_Generic.csv", "CIRCUTOR", "CVME3MINI_Generic", "Meter", 25
+    ),
+    EquipmentItem(
+        "MET_CarloGavazzi_EM210_Generic.csv", "CarloGavazzi", "EM210_Generic", "Meter", 30
+    ),
+    EquipmentItem(
+        "MET_ECO_ADAPT_POWERELEC_Generic.csv", "ECO_ADAPT", "POWERELEC_Generic", "Meter", 15
+    ),
+    EquipmentItem("MET_EDMI_Mk6_Generic.csv", "EDMI", "Mk6_Generic", "Meter", 20),
+    EquipmentItem("MET_HAGER_Generic_Generic.csv", "HAGER", "Generic_Generic", "Meter", 15),
+    EquipmentItem("MET_Huawei_Power_Generic.csv", "Huawei", "Power_Generic", "Meter", 20),
+    EquipmentItem(
+        "MET_Inepro_PRO380-MOD-CT_Generic.csv", "Inepro", "PRO380-MOD-CT_Generic", "Meter", 20
+    ),
+    EquipmentItem("MET_Janitza_Generic_Generic.csv", "Janitza", "Generic_Generic", "Meter", 50),
+    EquipmentItem("MET_Legrand_LEG412052_Generic.csv", "Legrand", "LEG412052_Generic", "Meter", 25),
+    EquipmentItem("MET_Lettel_MAP4-34RJ_Generic.csv", "Lettel", "MAP4-34RJ_Generic", "Meter", 30),
+    EquipmentItem("MET_Lettel_MCT4-45_Generic.csv", "Lettel", "MCT4-45_Generic", "Meter", 25),
+    EquipmentItem("MET_Lettel_MCX4-34_Generic.csv", "Lettel", "MCX4-34_Generic", "Meter", 25),
+    EquipmentItem("MET_Lettel_MCX4-34V_Generic.csv", "Lettel", "MCX4-34V_Generic", "Meter", 25),
+    EquipmentItem("MET_POLIER_MTR5LMOD_Generic.csv", "POLIER", "MTR5LMOD_Generic", "Meter", 20),
     EquipmentItem("MET_SOCOMEC_COUNTIS_E23.csv", "SOCOMEC", "COUNTIS_E23", "Meter", 15),
     EquipmentItem("MET_SOCOMEC_DIRIS_B10.csv", "SOCOMEC", "DIRIS_B10", "Meter", 20),
     EquipmentItem("MET_SOCOMEC_Diris_A40.csv", "SOCOMEC", "Diris_A40", "Meter", 30),
-    EquipmentItem("MET_Schneider_EM1200-EM1220.csv", "Schneider", "EM1200-EM1220", "Meter", 20),
-    EquipmentItem("MET_Schneider_PM5xxx.csv", "Schneider", "PM5xxx", "Meter", 30),
-    EquipmentItem("MET_Weidmuller_610.csv", "Weidmuller", "610", "Meter", 25),
+    EquipmentItem(
+        "MET_Schneider_EM1200-EM1220_Generic.csv", "Schneider", "EM1200-EM1220_Generic", "Meter", 20
+    ),
+    EquipmentItem("MET_Schneider_PM5xxx_Generic.csv", "Schneider", "PM5xxx_Generic", "Meter", 30),
+    EquipmentItem("MET_Weidmuller_610_Generic.csv", "Weidmuller", "610_Generic", "Meter", 25),
     # =========================================================================
     # 6. INVERTERS (INV) - 50 models across 20 manufacturers
     # =========================================================================
-    EquipmentItem("INV_ABB_10.5.csv", "ABB", "10.5", "Inverter", 15),
-    EquipmentItem("INV_ABB_PVS800-57B.csv", "ABB", "PVS800-57B", "Inverter", 1000),
+    EquipmentItem("INV_ABB_10.5_Generic.csv", "ABB", "10.5_Generic", "Inverter", 15),
+    EquipmentItem("INV_ABB_PVS800_Generic.csv", "ABB", "PVS800_Generic", "Inverter", 1000),
     EquipmentItem(
-        "INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv", "ABB", "TRIO_20.0-27.6_TL_OUTD", "Inverter", 50
+        "INV_ABB_TRIO_20_27_6_Generic.csv", "ABB", "TRIO_20_27_6_Generic", "Inverter", 50
     ),
     EquipmentItem(
-        "INV_ABB_Ultra_Inverter_Module.csv", "ABB", "Ultra_Inverter_Module", "Inverter", 50
+        "INV_ABB_ULTRA_Inverter_Generic.csv", "ABB", "ULTRA_Inverter_Generic", "Inverter", 50
     ),
-    EquipmentItem("INV_AnswerDrives_Solargate.csv", "AnswerDrives", "Solargate", "Inverter", 250),
-    EquipmentItem("INV_CyberPower_1-Phase.csv", "CyberPower", "1-Phase", "Inverter", 20),
-    EquipmentItem("INV_CyberPower_3-Phases.csv", "CyberPower", "3-Phases", "Inverter", 30),
     EquipmentItem(
-        "INV_CyberPower_CPSHB6000ETL48-CPSHB6000ETLFR.csv",
+        "INV_AnswerDrives_Solargate_Generic.csv",
+        "AnswerDrives",
+        "Solargate_Generic",
+        "Inverter",
+        250,
+    ),
+    EquipmentItem("INV_CyberPower_1-Phase_Generic.csv", "CyberPower", "1-Phase_Generic", "Inverter", 20),
+    EquipmentItem(
+        "INV_CyberPower_3-Phases_Generic.csv", "CyberPower", "3-Phases_Generic", "Inverter", 30
+    ),
+    EquipmentItem(
+        "INV_CyberPower_CPSHB6000_Generic.csv",
         "CyberPower",
-        "CPSHB6000ETL48-CPSHB6000ETLFR",
+        "CPSHB6000_Generic",
         "Inverter",
         30,
     ),
-    EquipmentItem("INV_CyberPower_GENERIC.csv", "CyberPower", "GENERIC", "Inverter", 20),
-    EquipmentItem("INV_EFACEC_Efasolar.csv", "EFACEC", "Efasolar", "Inverter", 40),
+    EquipmentItem("INV_CyberPower_GENERIC_Generic.csv", "CyberPower", "GENERIC_Generic", "Inverter", 20),
+    EquipmentItem("INV_EFACEC_Efasolar_Generic.csv", "EFACEC", "Efasolar_Generic", "Inverter", 40),
     EquipmentItem(
-        "INV_GoodWe_ET_EH_BT_BH_EHB_AES_ABP_BTC_Series.csv",
+        "INV_GoodWe_ET_Series_Generic.csv",
         "GoodWe",
-        "ET_EH_BT_BH_EHB_AES_ABP_BTC_Series",
+        "ET_Series_Generic",
         "Inverter",
-        80,
+        70,
     ),
     EquipmentItem(
-        "INV_Goodwe_ES_EM_S-BP_BP_Series.csv", "Goodwe", "ES_EM_S-BP_BP_Series", "Inverter", 40
+        "INV_GoodWe_ES-EM-SBP-BP_Generic.csv", "GoodWe", "ES-EM-SBP-BP_Generic", "Inverter", 40
     ),
-    EquipmentItem("INV_Goodwe_GT_Series.csv", "Goodwe", "GT_Series", "Inverter", 40),
-    EquipmentItem("INV_Goodwe_HT1100.csv", "Goodwe", "HT1100", "Inverter", 60),
-    EquipmentItem("INV_Goodwe_HT1500.csv", "Goodwe", "HT1500", "Inverter", 60),
-    EquipmentItem("INV_Goodwe_HT_Series.csv", "Goodwe", "HT_Series", "Inverter", 70),
-    EquipmentItem("INV_Goodwe_MS_DNS_XS.csv", "Goodwe", "MS_DNS_XS", "Inverter", 40),
-    EquipmentItem("INV_Goodwe_MT.csv", "Goodwe", "MT", "Inverter", 40),
-    EquipmentItem("INV_Goodwe_SDTG2.csv", "Goodwe", "SDTG2", "Inverter", 40),
-    EquipmentItem("INV_Goodwe_SMT.csv", "Goodwe", "SMT", "Inverter", 40),
-    EquipmentItem("INV_Goodwe_SMT50K_SMT60K.csv", "Goodwe", "SMT50K_SMT60K", "Inverter", 50),
-    EquipmentItem("INV_Growatt_Generic.csv", "Growatt", "Generic", "Inverter", 30),
+    EquipmentItem("INV_GoodWe_GT_Series_Generic.csv", "GoodWe", "GT_Series_Generic", "Inverter", 40),
+    EquipmentItem("INV_GoodWe_HT1100_Generic.csv", "GoodWe", "HT1100_Generic", "Inverter", 60),
+    EquipmentItem("INV_GoodWe_HT1500_Generic.csv", "GoodWe", "HT1500_Generic", "Inverter", 60),
+    EquipmentItem("INV_GoodWe_HT_Series_Generic.csv", "GoodWe", "HT_Series_Generic", "Inverter", 70),
+    EquipmentItem("INV_GoodWe_MS_DNS_Generic.csv", "GoodWe", "MS_DNS_Generic", "Inverter", 40),
+    EquipmentItem("INV_GoodWe_MT_Generic.csv", "GoodWe", "MT_Generic", "Inverter", 40),
+    EquipmentItem("INV_GoodWe_SDTG2_Generic.csv", "GoodWe", "SDTG2_Generic", "Inverter", 40),
+    EquipmentItem("INV_GoodWe_SMT_Generic.csv", "GoodWe", "SMT_Generic", "Inverter", 40),
+    EquipmentItem(
+        "INV_GoodWe_SMT50K_SMT60K_Generic.csv", "GoodWe", "SMT50K_SMT60K_Generic", "Inverter", 50
+    ),
+    EquipmentItem("INV_Growatt_Generic_Generic.csv", "Growatt", "Generic_Generic", "Inverter", 30),
     EquipmentItem(
         "INV_Growatt_MAX1500V_MAX-XLV_Series.csv",
         "Growatt",
@@ -198,34 +236,46 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
         "INV_Growatt_TL-X_TL-XH_Series.csv", "Growatt", "TL-X_TL-XH_Series", "Inverter", 40
     ),
     EquipmentItem("INV_Growatt_TL3-X_Series.csv", "Growatt", "TL3-X_Series", "Inverter", 40),
-    EquipmentItem("INV_Huawei_V2.csv", "Huawei", "V2", "Inverter", 50),
-    EquipmentItem("INV_Huawei_V3.csv", "Huawei", "V3", "Inverter", 60),
-    EquipmentItem("INV_Huawei_V4.csv", "Huawei", "V4", "Inverter", 70),
-    EquipmentItem("INV_JEMA_Generic.csv", "JEMA", "Generic", "Inverter", 25),
-    EquipmentItem("INV_KEHUA_SPI_100K-250K-B.csv", "KEHUA", "SPI_100K-250K-B", "Inverter", 50),
-    EquipmentItem("INV_KOSTAL_PIKO_CI.csv", "KOSTAL", "PIKO_CI", "Inverter", 40),
-    EquipmentItem("INV_KSTAR_Generic.csv", "KSTAR", "Generic", "Inverter", 30),
-    EquipmentItem("INV_KSTAR_KIG1-250K.csv", "KSTAR", "KIG1-250K", "Inverter", 40),
-    EquipmentItem("INV_Kaco_NX1-NX3_Series.csv", "Kaco", "NX1-NX3_Series", "Inverter", 40),
-    EquipmentItem("INV_Kehua_SinglePhase.csv", "Kehua", "SinglePhase", "Inverter", 30),
-    EquipmentItem("INV_Kehua_ThreePhase.csv", "Kehua", "ThreePhase", "Inverter", 40),
-    EquipmentItem("INV_Kostal_Modbus.csv", "Kostal", "Modbus", "Inverter", 35),
-    EquipmentItem("INV_SAJ_R6.csv", "SAJ", "R6", "Inverter", 30),
-    EquipmentItem("INV_SAJ_Sununo_Plus_Suntrio.csv", "SAJ", "Sununo_Plus_Suntrio", "Inverter", 30),
-    EquipmentItem("INV_SATCON_PowerGate.csv", "SATCON", "PowerGate", "Inverter", 30),
+    EquipmentItem("INV_Huawei_V2_Generic.csv", "Huawei", "V2_Generic", "Inverter", 50),
+    EquipmentItem("INV_Huawei_V3_Generic.csv", "Huawei", "V3_Generic", "Inverter", 60),
+    EquipmentItem("INV_Huawei_SUN2000_Generic.csv", "Huawei", "SUN2000_Generic", "Inverter", 70),
+    EquipmentItem("INV_JEMA_Generic_Generic.csv", "JEMA", "Generic_Generic", "Inverter", 25),
     EquipmentItem(
-        "INV_SIEL_10_TL_SOLAR_INVERTER.csv", "SIEL", "10_TL_SOLAR_INVERTER", "Inverter", 15
+        "INV_KEHUA_SPI_100K-250K-B_Generic.csv", "KEHUA", "SPI_100K-250K-B_Generic", "Inverter", 50
     ),
-    EquipmentItem("INV_SIEL_DSPX.csv", "SIEL", "DSPX", "Inverter", 15),
-    EquipmentItem("INV_SIEL_Solar_Converters.csv", "SIEL", "Solar_Converters", "Inverter", 15),
-    EquipmentItem("INV_SMA_Generic.csv", "SMA", "Generic", "Inverter", 35),
-    EquipmentItem("INV_SMA_SC2xxx.csv", "SMA", "SC2xxx", "Inverter", 50),
+    EquipmentItem("INV_KOSTAL_PIKO_CI_Generic.csv", "KOSTAL", "PIKO_CI_Generic", "Inverter", 40),
+    EquipmentItem("INV_KSTAR_Generic_Generic.csv", "KSTAR", "Generic_Generic", "Inverter", 30),
+    EquipmentItem("INV_KSTAR_KIG1-250K_Generic.csv", "KSTAR", "KIG1-250K_Generic", "Inverter", 40),
+    EquipmentItem(
+        "INV_Kaco_NX1-NX3_Series_Generic.csv", "Kaco", "NX1-NX3_Series_Generic", "Inverter", 40
+    ),
+    EquipmentItem(
+        "INV_Kehua_SinglePhase_Generic.csv", "Kehua", "SinglePhase_Generic", "Inverter", 30
+    ),
+    EquipmentItem("INV_Kehua_ThreePhase_Generic.csv", "Kehua", "ThreePhase_Generic", "Inverter", 40),
+    EquipmentItem("INV_Kostal_Modbus_Generic.csv", "Kostal", "Modbus_Generic", "Inverter", 35),
+    EquipmentItem("INV_SAJ_R6_Generic.csv", "SAJ", "R6_Generic", "Inverter", 30),
+    EquipmentItem(
+        "INV_SAJ_Sununo_Plus_Generic.csv", "SAJ", "Sununo_Plus_Generic", "Inverter", 30
+    ),
+    EquipmentItem("INV_SATCON_PowerGate_Generic.csv", "SATCON", "PowerGate_Generic", "Inverter", 30),
+    EquipmentItem("INV_SIEL_10_TL_Generic.csv", "SIEL", "10_TL_Generic", "Inverter", 15),
+    EquipmentItem("INV_SIEL_DSPX_Generic.csv", "SIEL", "DSPX_Generic", "Inverter", 15),
+    EquipmentItem(
+        "INV_SIEL_Solar_Converters_Generic.csv", "SIEL", "Solar_Converters_Generic", "Inverter", 15
+    ),
+    EquipmentItem("INV_SMA_Generic_Generic.csv", "SMA", "Generic_Generic", "Inverter", 35),
+    EquipmentItem(
+        "INV_SMA_Sunny_Central_Generic.csv", "SMA", "Sunny_Central_Generic", "Inverter", 50
+    ),
     EquipmentItem("INV_SMA_STP_X.csv", "SMA", "STP_X", "Inverter", 60),
     EquipmentItem(
         "INV_Schneider_CONEXT_CORE_XC.csv", "Schneider", "CONEXT_CORE_XC", "Inverter", 45
     ),
-    EquipmentItem("INV_SofarSolar_1-40KTL.csv", "SofarSolar", "1-40KTL", "Inverter", 40),
-    EquipmentItem("INV_Solax_Generic.csv", "Solax", "Generic", "Inverter", 30),
+    EquipmentItem(
+        "INV_SofarSolar_1-40KTL_Generic.csv", "SofarSolar", "1-40KTL_Generic", "Inverter", 40
+    ),
+    EquipmentItem("INV_Solax_Generic_Generic.csv", "Solax", "Generic_Generic", "Inverter", 30),
 ]
 
 

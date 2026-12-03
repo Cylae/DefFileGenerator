@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "TATA",
+  "range": "TATA",
+  "updated_at": "2026-11-26T09:21:16+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Tata_TATA_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Tata_TATA_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9ada79869ed222565bd29d74d05caff4e081a19379aa3a3af909927c1ff7ca17",
+      "size_bytes": 1220,
+      "register_count": 20,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9ada79869ed222565bd29d74d05caff4e081a19379aa3a3af909927c1ff7ca17",
+          "size_bytes": 1220,
+          "register_count": 20,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Tata_TATA_Generic.ini": {
+      "file": "WebdynSun/OTH_Tata_TATA_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3c4f737b8025142b821a6b89919b97fbd338cb42f8b1ae252dcf6a14b8181902",
+      "size_bytes": 1158,
+      "register_count": 20,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3c4f737b8025142b821a6b89919b97fbd338cb42f8b1ae252dcf6a14b8181902",
+          "size_bytes": 1158,
+          "register_count": 20,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

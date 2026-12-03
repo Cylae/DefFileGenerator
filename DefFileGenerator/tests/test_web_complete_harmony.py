@@ -6,7 +6,7 @@ Validates that:
   3. Auto-enrichment with SunPM canonical tags works seamlessly in the web pipeline.
   4. 5 Pillars Apollo compliance verification reports clear and actionable diagnostics.
   5. Audit & repair pipeline restores invalid definitions to 100% compliance.
-  6. Library endpoints correctly list and serve the 1,118 certified production definitions.
+  6. Library endpoints correctly list and serve the certified production definitions.
   7. Error handling preserves security while returning unambiguous, actionable messages.
 """
 
@@ -175,17 +175,17 @@ class TestWebCompleteHarmony:
         res = client.get("/api/library")
         assert res.status_code == 200
         items = res.json()
-        assert len(items) >= 1100
+        assert len(items) >= 600
         # Filter by category
         inverters = [i for i in items if i["category"] == "Inverter"]
-        assert len(inverters) >= 400
+        assert len(inverters) >= 323
 
     def test_library_single_file_download(self):
         """Library single file endpoint serves certified definitions with UTF-8 encoding."""
-        res = client.get("/api/library/MET_Chint_DTSU666.csv")
+        res = client.get("/api/library/MET_Chint_DTSU666_Generic.csv")
         assert res.status_code == 200
         content = res.text
-        assert content.startswith("Modbus;Meter;CHINT;DTSU666;")
+        assert content.startswith("Modbus;Meter;Chint;DTSU666 Generic;")
 
     def test_tagger_endpoint_enriches_csv(self):
         """Standalone tagger endpoint maps canonical SunPM tags."""

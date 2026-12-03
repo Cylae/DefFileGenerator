@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Axun / SunSpecInformationModelReference_part85**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_Axun_SunSpecInformationModelReference_part85_Generic.csv` | `WebdynSun/OTH_Axun_SunSpecInformationModelReference_part85_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Axun_SunSpecInformationModelReference_part85_Generic.ini` | `WebdynSun` | `v1.0.1` | 52 | `2ca22e393a04ece7` |
+| `WebdynSunPM/OTH_Axun_SunSpecInformationModelReference_part85_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 52 | `6239464f27638575` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Axun_SunSpecInformationModelReference_part85.csv`
-- **WebdynSun (`.ini`)**: `OTH_Axun_SunSpecInformationModelReference_part85.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Axun_SunSpecInformationModelReference_part85_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Axun_SunSpecInformationModelReference_part85_Generic.ini`
 
 ## Source Documents
 

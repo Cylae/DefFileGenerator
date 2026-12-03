@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Legrand",
+  "range": "LEGRAND_Meter",
+  "updated_at": "2026-11-26T09:21:23+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Legrand_LEGRAND_Meter_Generic.csv": {
+      "file": "WebdynSunPM/MET_Legrand_LEGRAND_Meter_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "bf76a3b708c43fc6bf770fa0e32adee83a259940bff527b068427cc5b3b60ae4",
+      "size_bytes": 44781,
+      "register_count": 591,
+      "updated_at": "2026-11-26T09:21:23+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bf76a3b708c43fc6bf770fa0e32adee83a259940bff527b068427cc5b3b60ae4",
+          "size_bytes": 44781,
+          "register_count": 591,
+          "updated_at": "2026-11-26T09:21:23+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Legrand_LEGRAND_Meter_Generic.ini": {
+      "file": "WebdynSun/MET_Legrand_LEGRAND_Meter_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "343521f548280a0a37730f3486166c5a4e61be6a3514e237736eb31e94e6620a",
+      "size_bytes": 44487,
+      "register_count": 591,
+      "updated_at": "2026-11-26T09:21:23+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "343521f548280a0a37730f3486166c5a4e61be6a3514e237736eb31e94e6620a",
+          "size_bytes": 44487,
+          "register_count": 591,
+          "updated_at": "2026-11-26T09:21:23+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **PDL / Elite_440-**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_PDL_Elite_440-_Generic.csv` | `WebdynSun/OTH_PDL_Elite_440-_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_PDL_Elite_440-_Generic.ini` | `WebdynSun` | `v1.0.1` | 363 | `4d830adcb0e07cbc` |
+| `WebdynSunPM/OTH_PDL_Elite_440-_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 363 | `2e72f2db599e788d` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_PDL_Elite_440-_Modbus_Mapping.csv`, `OTH_PDL_Elite_440-_Modbus_Mapping_part3.csv`, `OTH_PDL_Elite_440-_Modbus_Mapping_part4.csv`, `OTH_PDL_Elite_440-_Modbus_Mapping_part5.csv`, `OTH_PDL_Elite_440-_Modbus_Mapping_part9.csv`
-- **WebdynSun (`.ini`)**: `OTH_PDL_Elite_440-_Modbus_Mapping.ini`, `OTH_PDL_Elite_440-_Modbus_Mapping_part3.ini`, `OTH_PDL_Elite_440-_Modbus_Mapping_part4.ini`, `OTH_PDL_Elite_440-_Modbus_Mapping_part5.ini`, `OTH_PDL_Elite_440-_Modbus_Mapping_part9.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_PDL_Elite_440-_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_PDL_Elite_440-_Generic.ini`
 
 ## Source Documents
 

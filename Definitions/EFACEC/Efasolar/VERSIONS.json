@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "EFACEC",
+  "range": "Efasolar",
+  "updated_at": "2026-11-27T13:03:51+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_EFACEC_Efasolar_Generic.csv": {
+      "file": "WebdynSunPM/INV_EFACEC_Efasolar_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "387b16d6b748c4766dd590d934c9e1d4466e04b47c5d60414ebc2efe4baa47bb",
+      "size_bytes": 3277,
+      "register_count": 58,
+      "updated_at": "2026-11-27T13:03:51+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "076f34e0c383a1ac9d0d73e7364d61d2939719142cbb96b601cccc2a6eeaf06c",
+          "size_bytes": 3277,
+          "register_count": 58,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "387b16d6b748c4766dd590d934c9e1d4466e04b47c5d60414ebc2efe4baa47bb",
+          "size_bytes": 3277,
+          "register_count": 58,
+          "updated_at": "2026-11-27T13:03:51+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_EFACEC_Efasolar_Generic.ini": {
+      "file": "WebdynSun/INV_EFACEC_Efasolar_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "c55cba5b86d39c9aed873c99d96a2ae750aff857e189dc1a03d70b85a3d3332b",
+      "size_bytes": 2777,
+      "register_count": 58,
+      "updated_at": "2026-11-27T13:03:51+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b2bd3e31e64b0143ae0d50d810f383ce74060cc5711cd369066fb1b79eb8ea73",
+          "size_bytes": 2748,
+          "register_count": 58,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "c55cba5b86d39c9aed873c99d96a2ae750aff857e189dc1a03d70b85a3d3332b",
+          "size_bytes": 2777,
+          "register_count": 58,
+          "updated_at": "2026-11-27T13:03:51+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

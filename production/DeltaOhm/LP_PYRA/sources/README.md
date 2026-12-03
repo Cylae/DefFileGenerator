@@ -2,14 +2,25 @@
 
 Source documentation and traceability manifest for **DeltaOhm / LP_PYRA**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/SEN_DeltaOhm_LP_PYRA_Generic.csv` | `WebdynSun/SEN_DeltaOhm_LP_PYRA_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/SEN_DeltaOhm_LP_PYRA_Generic.ini` | `WebdynSun` | `v1.0.1` | 6 | `73eddaa8430411ac` |
+| `WebdynSunPM/SEN_DeltaOhm_LP_PYRA_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 6 | `0e5e401ab64da1dd` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `SEN_DeltaOhm_LP_PYRA.csv`, `SEN_DeltaOhm_LP_PYRA_03.csv`
-- **WebdynSun (`.ini`)**: `SEN_DeltaOhm_LP_PYRA.ini`, `SEN_DeltaOhm_LP_PYRA_03.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/SEN_DeltaOhm_LP_PYRA_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/SEN_DeltaOhm_LP_PYRA_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `DeltaOHM_Pyra2018.pdf` | 1015434 | `3bb2c6399d926f9b9aaba72f21a1bf02e68065482f7a42b6799ead62cf4d3357` |
-| `LP_pyra03_Manual_EN.pdf` | 505556 | `098e35f86fa4ea1c2b9a6aba297464a8421eb49e43c7dcd098bba2a3521478e9` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "slenergy_bms5",
+  "updated_at": "2026-11-26T09:21:17+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_Webdyn_slenergy_bms5_Generic.csv": {
+      "file": "WebdynSunPM/BAT_Webdyn_slenergy_bms5_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "823678b9261847f2ede7cc74a15e65e18e2acf569228a599d3d19a7da2ea12ca",
+      "size_bytes": 16569,
+      "register_count": 213,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "823678b9261847f2ede7cc74a15e65e18e2acf569228a599d3d19a7da2ea12ca",
+          "size_bytes": 16569,
+          "register_count": 213,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_Webdyn_slenergy_bms5_Generic.ini": {
+      "file": "WebdynSun/BAT_Webdyn_slenergy_bms5_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "26039c82554c1da739ee6c88644b927790f85fa5a843fb60bf6fd901f80e4739",
+      "size_bytes": 14289,
+      "register_count": 213,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "26039c82554c1da739ee6c88644b927790f85fa5a843fb60bf6fd901f80e4739",
+          "size_bytes": 14289,
+          "register_count": 213,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

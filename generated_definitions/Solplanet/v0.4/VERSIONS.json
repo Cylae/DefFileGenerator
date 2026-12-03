@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Solplanet",
+  "range": "v0.4",
+  "updated_at": "2026-11-26T09:21:16+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Solplanet_v0.4_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Solplanet_v0.4_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "cd32452739fd472a3905b1efea9c2665fbd0d60c06a0a8b91f3265f11d247be8",
+      "size_bytes": 20555,
+      "register_count": 298,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cd32452739fd472a3905b1efea9c2665fbd0d60c06a0a8b91f3265f11d247be8",
+          "size_bytes": 20555,
+          "register_count": 298,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Solplanet_v0.4_Generic.ini": {
+      "file": "WebdynSun/OTH_Solplanet_v0.4_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "0d187db135f04ed5b62e1117d9756a783d21cc81db44bf0adc63efe3b1b2b331",
+      "size_bytes": 21378,
+      "register_count": 298,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0d187db135f04ed5b62e1117d9756a783d21cc81db44bf0adc63efe3b1b2b331",
+          "size_bytes": 21378,
+          "register_count": 298,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

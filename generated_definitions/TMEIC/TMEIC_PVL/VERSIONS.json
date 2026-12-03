@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "TMEIC",
+  "range": "TMEIC_PVL",
+  "updated_at": "2026-11-26T09:21:16+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_TMEIC_TMEIC_PVL_Generic.csv": {
+      "file": "WebdynSunPM/OTH_TMEIC_TMEIC_PVL_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9ea5533d86d88336e25ee90a6db8a170c31bbe9adf59329c465d5428244634f0",
+      "size_bytes": 3291,
+      "register_count": 59,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9ea5533d86d88336e25ee90a6db8a170c31bbe9adf59329c465d5428244634f0",
+          "size_bytes": 3291,
+          "register_count": 59,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_TMEIC_TMEIC_PVL_Generic.ini": {
+      "file": "WebdynSun/OTH_TMEIC_TMEIC_PVL_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "64f501d43043725ec8c5bd282c81346243fddb1da156f2b43114f7dd5578e597",
+      "size_bytes": 2810,
+      "register_count": 59,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "64f501d43043725ec8c5bd282c81346243fddb1da156f2b43114f7dd5578e597",
+          "size_bytes": 2810,
+          "register_count": 59,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

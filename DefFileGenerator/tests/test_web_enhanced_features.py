@@ -30,13 +30,13 @@ class TestWebEnhancedFeatures(unittest.TestCase):
         self.assertIn("version", data)
         self.assertIn("stats", data)
         stats = data["stats"]
-        self.assertGreaterEqual(stats["production_models"], 1000)
-        self.assertGreaterEqual(stats["total_certified_models"], 1000)
+        self.assertGreaterEqual(stats["production_models"], 600)
+        self.assertGreaterEqual(stats["total_certified_models"], 600)
 
     def test_library_inspect_existing_definition(self):
         """Verifies GET /api/library/{filename}/inspect returns parsed registers and 5-pillars status."""
         # Test with a known certified production file
-        filename = "BAT_X7_BMS.csv"
+        filename = "BAT_X7_X7_BESS_Generic.csv"
         response = self.client.get(f"/api/library/{filename}/inspect")
         self.assertEqual(response.status_code, 200)
         data = response.json()
@@ -213,9 +213,7 @@ class TestWebEnhancedFeatures(unittest.TestCase):
     def test_convert_with_sunspec_force(self):
         """Verifies POST /api/convert generates SunSpec definitions alongside native definition when requested."""
         csv_sample = (
-            "Register,Description,Type,Scale\n"
-            "40001,Power,int16,0.1\n"
-            "40002,Voltage,int16,0.1\n"
+            "Register,Description,Type,Scale\n40001,Power,int16,0.1\n40002,Voltage,int16,0.1\n"
         )
         file_obj = io.BytesIO(csv_sample.encode("utf-8"))
         data = {

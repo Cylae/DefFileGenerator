@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "WPM015004-Auneuil-Injection-Reseau_modbusRTU",
+  "updated_at": "2026-11-26T09:21:17+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Webdyn_WPM015004-Auneuil-Injection-Reseau_modbusRTU_Generic.csv": {
+      "file": "WebdynSunPM/INV_Webdyn_WPM015004-Auneuil-Injection-Reseau_modbusRTU_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e774f06d4b4168665066157a7c4e5bf2c37dfc3d5a826e22e813232ead259cc2",
+      "size_bytes": 5361,
+      "register_count": 96,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e774f06d4b4168665066157a7c4e5bf2c37dfc3d5a826e22e813232ead259cc2",
+          "size_bytes": 5361,
+          "register_count": 96,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Webdyn_WPM015004-Auneuil-Injection-Reseau_modbusRTU_Generic.ini": {
+      "file": "WebdynSun/INV_Webdyn_WPM015004-Auneuil-Injection-Reseau_modbusRTU_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d4e9d4ee0d1ad9945181cd33a56a7b595db48065fbf80f249001650577396552",
+      "size_bytes": 4494,
+      "register_count": 96,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d4e9d4ee0d1ad9945181cd33a56a7b595db48065fbf80f249001650577396552",
+          "size_bytes": 4494,
+          "register_count": 96,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

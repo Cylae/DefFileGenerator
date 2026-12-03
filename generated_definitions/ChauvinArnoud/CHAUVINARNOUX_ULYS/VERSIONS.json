@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ChauvinArnoud",
+  "range": "CHAUVINARNOUX_ULYS",
+  "updated_at": "2026-11-26T09:21:07+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_ChauvinArnoud_CHAUVINARNOUX_ULYS_Generic.csv": {
+      "file": "WebdynSunPM/MET_ChauvinArnoud_CHAUVINARNOUX_ULYS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "677b12409a8398155f734a94ff8ad9cfba6ac28f0de0732eb97a63a41aeb7d64",
+      "size_bytes": 8272,
+      "register_count": 130,
+      "updated_at": "2026-11-26T09:21:07+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "677b12409a8398155f734a94ff8ad9cfba6ac28f0de0732eb97a63a41aeb7d64",
+          "size_bytes": 8272,
+          "register_count": 130,
+          "updated_at": "2026-11-26T09:21:07+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_ChauvinArnoud_CHAUVINARNOUX_ULYS_Generic.ini": {
+      "file": "WebdynSun/MET_ChauvinArnoud_CHAUVINARNOUX_ULYS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d25ed22e8312aa6f80776e5afa46b99a27ed0903e0b4223132da6755855993fe",
+      "size_bytes": 6680,
+      "register_count": 130,
+      "updated_at": "2026-11-26T09:21:07+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d25ed22e8312aa6f80776e5afa46b99a27ed0903e0b4223132da6755855993fe",
+          "size_bytes": 6680,
+          "register_count": 130,
+          "updated_at": "2026-11-26T09:21:07+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

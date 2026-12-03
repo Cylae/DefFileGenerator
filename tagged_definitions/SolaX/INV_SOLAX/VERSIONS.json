@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolaX",
+  "range": "INV_SOLAX",
+  "updated_at": "2026-11-26T09:21:27+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SolaX_INV_SOLAX_Generic.csv": {
+      "file": "WebdynSunPM/INV_SolaX_INV_SOLAX_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7fb97cdaf8f2110c8e2826e08c70ff08ede47e9473d550ca21ebe0cff0624f5a",
+      "size_bytes": 3922,
+      "register_count": 68,
+      "updated_at": "2026-11-26T09:21:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7fb97cdaf8f2110c8e2826e08c70ff08ede47e9473d550ca21ebe0cff0624f5a",
+          "size_bytes": 3922,
+          "register_count": 68,
+          "updated_at": "2026-11-26T09:21:27+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SolaX_INV_SOLAX_Generic.ini": {
+      "file": "WebdynSun/INV_SolaX_INV_SOLAX_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3df0af3a45d9b324d91003b28c4baa22ba3335a0470ed3d1cd26bbee0025813c",
+      "size_bytes": 3833,
+      "register_count": 68,
+      "updated_at": "2026-11-26T09:21:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3df0af3a45d9b324d91003b28c4baa22ba3335a0470ed3d1cd26bbee0025813c",
+          "size_bytes": 3833,
+          "register_count": 68,
+          "updated_at": "2026-11-26T09:21:27+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

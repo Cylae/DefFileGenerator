@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Sungrow / Battery**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Sungrow_Battery_Generic.csv` | `WebdynSun/INV_Sungrow_Battery_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Sungrow_Battery_Generic.ini` | `WebdynSun` | `v1.0.0` | 172 | `ccbe12add11c463f` |
+| `WebdynSunPM/INV_Sungrow_Battery_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 172 | `6b9a7dee042208fd` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `BAT_Sungrow_Battery.csv`, `INV_Sungrow_Battery.csv`
-- **WebdynSun (`.ini`)**: `BAT_Sungrow_Battery.ini`, `INV_Sungrow_Battery.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Sungrow_Battery_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Sungrow_Battery_Generic.ini`
 
 ## Source Documents
 

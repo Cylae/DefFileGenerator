@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Siel / 10TL**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Siel_10TL_Generic.csv` | `WebdynSun/INV_Siel_10TL_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Siel_10TL_Generic.ini` | `WebdynSun` | `v1.0.0` | 17 | `c8f3cba7eee5940a` |
+| `WebdynSunPM/INV_Siel_10TL_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 17 | `1c9dc36db570ddb0` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Siel_10TL.csv`, `OTH_Siel_10TL.csv`
-- **WebdynSun (`.ini`)**: `INV_Siel_10TL.ini`, `OTH_Siel_10TL.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Siel_10TL_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Siel_10TL_Generic.ini`
 
 ## Source Documents
 

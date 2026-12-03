@@ -28,24 +28,24 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 PROD_DIR = REPO_ROOT / "production"
 
 ABB_MODELS = [
-    ("INV", "PVS-100_120"),
-    ("INV", "PVS-175"),
-    ("INV", "PVS-50_60"),
-    ("INV", "PVS-10_12.5_15_20_30_33"),
-    ("INV", "PVS800-57B"),
-    ("INV", "TRIO_20.0-27.6_TL_OUTD"),
-    ("INV", "TRIO-50.0-TM-OUTD"),
-    ("INV", "PRO-33.0-TL"),
-    ("INV", "PVI-110_275"),
-    ("INV", "PVI-50_60"),
-    ("INV", "ULTRA_Inverter_Module"),
-    ("MET", "B21_B23_B24"),
-    ("MET", "M2M"),
-    ("MET", "M4M"),
-    ("OTH", "Terra_AC_Charger"),
-    ("INV", "PVS-30-TL"),
-    ("INV", "AURORA_Central"),
-    ("INV", "PVI-10.0_12.5"),
+    ("INV", "PVS100_120_Generic"),
+    ("INV", "PVS-175_Generic"),
+    ("INV", "PVS50_MODBUS_Generic"),
+    ("INV", "PVS-10_12.5_Generic"),
+    ("INV", "PVS800_Generic"),
+    ("INV", "TRIO_20_27_6_Generic"),
+    ("INV", "TRIO_50_Generic"),
+    ("INV", "PRO-33.0-TL_Generic"),
+    ("INV", "PVI-110_275_Generic"),
+    ("INV", "PVI-50_60_Generic"),
+    ("INV", "Ultra_Inverter_Generic"),
+    ("MET", "B21_B23_B24_Generic"),
+    ("MET", "M2M_Generic"),
+    ("MET", "M4M_Generic"),
+    ("OTH", "Terra_AC_Charger_Generic"),
+    ("INV", "PVS-30-TL_Generic"),
+    ("INV", "AURORA_CENTRAL_Generic"),
+    ("INV", "PVI-10.0_12.5_Generic"),
 ]
 
 
@@ -68,7 +68,7 @@ class TestAbbDefinitionsSuite:
 
     def test_pvs_series_sunspec_telemetry(self) -> None:
         """Verify SunSpec inverter models have valid telemetry and canonical tags."""
-        for model in ["PVS-100_120", "PVS-175", "PVS-50_60"]:
+        for model in ["PVS100_120_Generic", "PVS-175_Generic", "PVS-10_12.5_Generic"]:
             file_path = find_definition_file(PROD_DIR, f"INV_ABB_{model}.csv")
             with open(file_path, encoding="utf-8") as f:
                 reader = csv.reader(f, delimiter=";")
@@ -76,20 +76,22 @@ class TestAbbDefinitionsSuite:
                 assert header[0] == "Modbus"
                 assert header[1] == "Inverter"
                 assert header[2] == "ABB"
-                assert header[3] == model
+                assert header[3] == model.replace("_Generic", " Generic")
 
                 rows = list(reader)
-                assert len(rows) >= 900, f"Expected at least 900 registers for {model}, got {len(rows)}"
+                assert len(rows) >= 900, (
+                    f"Expected at least 900 registers for {model}, got {len(rows)}"
+                )
 
     def test_pvs800_central_inverter_spec(self) -> None:
-        """Verify PVS800-57B utility central inverter registers and telemetry."""
-        file_path = find_definition_file(PROD_DIR, "INV_ABB_PVS800-57B.csv")
+        """Verify PVS800 utility central inverter registers and telemetry."""
+        file_path = find_definition_file(PROD_DIR, "INV_ABB_PVS800_Generic.csv")
         with open(file_path, encoding="utf-8") as f:
             reader = csv.reader(f, delimiter=";")
             header = next(reader)
-            assert header[3] == "PVS800-57B"
+            assert header[3] == "PVS800 Generic"
             rows = list(reader)
-            assert len(rows) == 1053, f"Expected 1053 registers, got {len(rows)}"
+            assert len(rows) == 3977, f"Expected 3977 registers, got {len(rows)}"
 
             # DC voltage at 25857
             u_dc = next((r for r in rows if r[2] == "25857"), None)
@@ -103,13 +105,13 @@ class TestAbbDefinitionsSuite:
 
     def test_trio_series_spec(self) -> None:
         """Verify TRIO 20/27.6 and TRIO 50 commercial string inverters."""
-        trio20_path = find_definition_file(PROD_DIR, "INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv")
+        trio20_path = find_definition_file(PROD_DIR, "INV_ABB_TRIO_20_27_6_Generic.csv")
         with open(trio20_path, encoding="utf-8") as f:
             reader = csv.reader(f, delimiter=";")
             header = next(reader)
-            assert header[3] == "TRIO_20.0-27.6_TL_OUTD"
+            assert header[3] == "TRIO_20_27_6 Generic"
             rows = list(reader)
-            assert len(rows) == 89, f"Expected 89 registers, got {len(rows)}"
+            assert len(rows) == 169, f"Expected 169 registers, got {len(rows)}"
 
             # Remote On/Off control at 179
             cmd_on = next((r for r in rows if r[2] == "179"), None)
@@ -117,34 +119,34 @@ class TestAbbDefinitionsSuite:
 
     def test_meter_series_spec(self) -> None:
         """Verify B21/B23/B24 and M4M meters."""
-        b24_path = find_definition_file(PROD_DIR, "MET_ABB_B21_B23_B24.csv")
+        b24_path = find_definition_file(PROD_DIR, "MET_ABB_B21_B23_B24_Generic.csv")
         with open(b24_path, encoding="utf-8") as f:
             reader = csv.reader(f, delimiter=";")
             header = next(reader)
-            assert header[3] == "B21_B23_B24"
+            assert header[3] == "B21_B23_B24 Generic"
             rows = list(reader)
-            assert len(rows) == 137, f"Expected 137 registers, got {len(rows)}"
+            assert len(rows) == 178, f"Expected 178 registers, got {len(rows)}"
             # Active energy import at 20480
             e_import = next((r for r in rows if r[2] == "20480"), None)
             assert e_import is not None
             assert float(e_import[7]) == 0.01
             assert e_import[9] == "kWh"
 
-        m4m_path = find_definition_file(PROD_DIR, "MET_ABB_M4M.csv")
+        m4m_path = find_definition_file(PROD_DIR, "MET_ABB_M4M_Generic.csv")
         with open(m4m_path, encoding="utf-8") as f:
             reader = csv.reader(f, delimiter=";")
             header = next(reader)
-            assert header[3] == "M4M"
+            assert header[3] == "M4M Generic"
             rows = list(reader)
-            assert len(rows) == 298, f"Expected 298 registers, got {len(rows)}"
+            assert len(rows) == 830, f"Expected 830 registers, got {len(rows)}"
 
     def test_terra_ac_charger_spec(self) -> None:
         """Verify Terra AC EV charger definition."""
-        terra_path = find_definition_file(PROD_DIR, "OTH_ABB_Terra_AC_Charger.csv")
+        terra_path = find_definition_file(PROD_DIR, "OTH_ABB_Terra_AC_Charger_Generic.csv")
         with open(terra_path, encoding="utf-8") as f:
             reader = csv.reader(f, delimiter=";")
             header = next(reader)
-            assert header[3] == "Terra_AC_Charger"
+            assert header[3] == "Terra_AC_Charger Generic"
             rows = list(reader)
             assert len(rows) == 20, f"Expected 20 registers, got {len(rows)}"
 
@@ -158,6 +160,6 @@ class TestAbbDefinitionsSuite:
             for target_name in ["Definitions", "generated_definitions", "tagged_definitions"]:
                 target_file = find_definition_file(REPO_ROOT / target_name, filename)
                 assert target_file.is_file(), f"Missing mirror file in {target_name}: {filename}"
-                assert (
-                    target_file.read_bytes() == prod_bytes
-                ), f"Mismatch between production and {target_name} for {filename}"
+                assert target_file.read_bytes() == prod_bytes, (
+                    f"Mismatch between production and {target_name} for {filename}"
+                )

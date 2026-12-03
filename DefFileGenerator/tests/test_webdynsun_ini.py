@@ -27,10 +27,46 @@ class TestWebdynSunIni(unittest.TestCase):
         """Verify U16/I32/F32_W/STRING mapping, signedness, and 1-based varPosition."""
         rows = [
             ["1", "3", "39000", "U16", "", "Model ID", "MODEL", "1.000000", "0.000000", "", "4"],
-            ["2", "3", "39001", "I32", "", "Rated Power", "P_NOM", "0.001000", "0.000000", "kW", "4"],
+            [
+                "2",
+                "3",
+                "39001",
+                "I32",
+                "",
+                "Rated Power",
+                "P_NOM",
+                "0.001000",
+                "0.000000",
+                "kW",
+                "4",
+            ],
             ["3", "3", "39003", "F32_W", "", "Freq", "FREQ", "1.000000", "0.000000", "Hz", "9"],
-            ["4", "3", "46001", "U16", "", "Power Limit", "CMD_PLIM", "1.000000", "0.000000", "%", "1"],
-            ["5", "3", "30000_32", "STRING", "", "Serial Number", "SERIAL", "1.000000", "0.000000", "", "4"],
+            [
+                "4",
+                "3",
+                "46001",
+                "U16",
+                "",
+                "Power Limit",
+                "CMD_PLIM",
+                "1.000000",
+                "0.000000",
+                "%",
+                "1",
+            ],
+            [
+                "5",
+                "3",
+                "30000_32",
+                "STRING",
+                "",
+                "Serial Number",
+                "SERIAL",
+                "1.000000",
+                "0.000000",
+                "",
+                "4",
+            ],
         ]
         ini_text, skipped = render_webdynsun_ini_from_rows(rows)
         self.assertEqual(skipped, [])
@@ -50,11 +86,25 @@ class TestWebdynSunIni(unittest.TestCase):
     def test_64bit_not_silently_truncated(self) -> None:
         """Verify U64/I64/F64 are explicitly documented as skipped rather than truncated."""
         rows = [
-            ["1", "3", "100", "U64", "", "Total Energy 64", "E_TOT", "1.000000", "0.000000", "kWh", "4"],
+            [
+                "1",
+                "3",
+                "100",
+                "U64",
+                "",
+                "Total Energy 64",
+                "E_TOT",
+                "1.000000",
+                "0.000000",
+                "kWh",
+                "4",
+            ],
         ]
         ini_text, skipped = render_webdynsun_ini_from_rows(rows)
         self.assertEqual(len(skipped), 1)
-        self.assertIn("# NOTE: Skipped unsupported WebdynSun type/address: Total Energy 64", ini_text)
+        self.assertIn(
+            "# NOTE: Skipped unsupported WebdynSun type/address: Total Energy 64", ini_text
+        )
 
     def test_verify_rejects_bad_ini(self) -> None:
         """Verify validator catches malformed varType, out-of-range registers, and BOM."""
@@ -89,22 +139,105 @@ class TestWebdynSunIni(unittest.TestCase):
             self.assertIn(b"\r\n", raw)
 
     def test_foxess_ranges_dual_format_and_sources(self) -> None:
-        """Verify every FoxESS range has WebdynSunPM .csv, WebdynSun .ini, and sources/."""
+        """Verify every FoxESS range has WebdynSunPM/, WebdynSun/, and sources/."""
         fox_root = PROD_DIR / "FoxESS"
         self.assertTrue(fox_root.is_dir())
-        expected_ranges = {"P3_H3_Pro", "P3_Pro", "H3_Pro", "G_MAX", "R_Series", "R_V_H3plus"}
+        expected_ranges = {
+            "Battery_HV_ECS_EP_Mira",
+            "G_MAX",
+            "H1_G1_AC1",
+            "H1_G2_P1",
+            "H3",
+            "P3_H3_Pro",
+            "P3_H3_Smart_Common",
+            "R_Series",
+            "R_V_H3plus_GmaxPlus",
+        }
         actual_ranges = {d.name for d in fox_root.iterdir() if d.is_dir()}
-        self.assertTrue(expected_ranges.issubset(actual_ranges), actual_ranges)
+        self.assertEqual(expected_ranges, actual_ranges)
         for rng in expected_ranges:
             rng_dir = fox_root / rng
-            csvs = list(rng_dir.glob("*.csv"))
-            self.assertGreater(len(csvs), 0, f"No CSVs in FoxESS/{rng}")
-            self.assertTrue((rng_dir / "sources" / "README.md").is_file(), f"Missing sources README in {rng}")
+            wpm_dir = rng_dir / "WebdynSunPM"
+            wsun_dir = rng_dir / "WebdynSun"
+            src_dir = rng_dir / "sources"
+            self.assertTrue(wpm_dir.is_dir(), f"Missing WebdynSunPM/ in FoxESS/{rng}")
+            self.assertTrue(wsun_dir.is_dir(), f"Missing WebdynSun/ in FoxESS/{rng}")
+            self.assertTrue((src_dir / "README.md").is_file(), f"Missing sources/README.md in {rng}")
+            # Zero loose CSV/INI directly in range root
+            self.assertEqual(list(rng_dir.glob("*.csv")), [], f"Loose CSV at FoxESS/{rng} root")
+            self.assertEqual(list(rng_dir.glob("*.ini")), [], f"Loose INI at FoxESS/{rng} root")
+            csvs = list(wpm_dir.glob("*.csv"))
+            inis = list(wsun_dir.glob("*.ini"))
+            self.assertEqual(len(csvs), 1, f"Expected single deduplicated CSV in FoxESS/{rng}/WebdynSunPM")
+            self.assertEqual(len(inis), 1, f"Expected single deduplicated INI in FoxESS/{rng}/WebdynSun")
+            self.assertGreater(len(csvs), 0, f"No CSVs in FoxESS/{rng}/WebdynSunPM")
             for c in csvs:
-                ini = c.with_suffix(".ini")
-                self.assertTrue(ini.is_file(), f"Missing .ini for {c}")
+                ini = wsun_dir / c.with_suffix(".ini").name
+                self.assertTrue(ini.is_file(), f"Missing .ini for {c} in WebdynSun/")
                 ok, issues = verify_webdynsun_ini(ini)
                 self.assertTrue(ok, f"{ini}: {issues}")
+
+    def test_all_roots_enforce_webdynsun_subfolders(self) -> None:
+        """Every consolidated manufacturer/range across all catalog roots places files inside WebdynSunPM/ and WebdynSun/."""
+        strict_roots = {
+            "FoxESS_P3_H3_Pro_Definitions",
+            "Dyness_DH_Series_Definitions",
+            "MarsRenewable_Definitions",
+            "X7_Definitions",
+        }
+        for root_name in (
+            "Definitions",
+            "generated_definitions",
+            "tagged_definitions",
+            "FoxESS_P3_H3_Pro_Definitions",
+            "Dyness_DH_Series_Definitions",
+            "MarsRenewable_Definitions",
+            "X7_Definitions",
+        ):
+            root_dir = REPO_ROOT / root_name
+            if not root_dir.exists():
+                continue
+            if root_name in strict_roots:
+                csvs = [p for p in root_dir.rglob("*.csv") if "sources" not in p.parts]
+                inis = [p for p in root_dir.rglob("*.ini") if "sources" not in p.parts]
+            else:
+                csvs = [
+                    p
+                    for p in root_dir.rglob("*.csv")
+                    if "sources" not in p.parts and p.parent.name == "WebdynSunPM"
+                ]
+                inis = [
+                    p
+                    for p in root_dir.rglob("*.ini")
+                    if "sources" not in p.parts and p.parent.name == "WebdynSun"
+                ]
+            self.assertGreater(len(csvs), 0, f"No CSVs found in {root_name}")
+            for c in csvs:
+                self.assertEqual(
+                    c.parent.name, "WebdynSunPM", f"{c} is not inside WebdynSunPM/"
+                )
+                rng_dir = c.parent.parent
+                self.assertTrue(
+                    (rng_dir / "WebdynSun" / c.with_suffix(".ini").name).is_file(),
+                    f"Missing WebdynSun INI for {c}",
+                )
+                readme_p = rng_dir / "sources" / "README.md"
+                self.assertTrue(
+                    readme_p.is_file(),
+                    f"Missing sources/README.md alongside {c}",
+                )
+                readme_txt = readme_p.read_text(encoding="utf-8")
+                self.assertIn(
+                    "## Source-to-Definition Mapping",
+                    readme_txt,
+                    f"Missing Source-to-Definition Mapping table in {readme_p}",
+                )
+                self.assertTrue(
+                    (rng_dir / "VERSIONS.json").is_file(),
+                    f"Missing VERSIONS.json alongside {c}",
+                )
+            for ini in inis:
+                self.assertEqual(ini.parent.name, "WebdynSun", f"{ini} is not inside WebdynSun/")
 
 
 if __name__ == "__main__":

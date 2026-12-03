@@ -19,16 +19,14 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 PROD_DIR = REPO_ROOT / "production"
 
 KACO_MODELS = [
-    ("INV", "blueplanet_125_NX3_M10"),
-    ("INV", "blueplanet_100_NX3_M8"),
-    ("INV", "blueplanet_125_TL3"),
-    ("INV", "blueplanet_50.0_TL3"),
-    ("INV", "blueplanet_50.0_NX3_M5"),
-    ("INV", "blueplanet_20.0_TL3"),
-    ("INV", "blueplanet_15.0_TL3"),
-    ("INV", "blueplanet_NX1"),
-    ("INV", "blueplanet_NX3"),
-    ("INV", "Powador_60.0_TL3"),
+    ("INV", "blueplanet_125_Generic"),
+    ("INV", "blueplanet_100_Generic"),
+    ("INV", "blueplanet_50.0_Generic"),
+    ("INV", "blueplanet_15.0_Generic"),
+    ("INV", "NX1_Generic"),
+    ("INV", "NX3_G2_Generic"),
+    ("INV", "NX1-NX3_Series_Generic"),
+    ("INV", "Powador_60.0_Generic"),
 ]
 
 
@@ -51,7 +49,7 @@ class TestKacoDefinitionsSuite:
 
     def test_blueplanet_nx3_registers_and_tags(self) -> None:
         """Verify high-power blueplanet NX3 models have SunSpec tags."""
-        for model in ["blueplanet_125_NX3_M10", "blueplanet_100_NX3_M8"]:
+        for model in ["blueplanet_125_Generic", "blueplanet_100_Generic"]:
             file_path = find_definition_file(PROD_DIR, f"INV_Kaco_{model}.csv")
             with open(file_path, encoding="utf-8") as f:
                 reader = csv.reader(f, delimiter=";")
@@ -64,7 +62,7 @@ class TestKacoDefinitionsSuite:
 
     def test_powador_series_modbus(self) -> None:
         """Verify Powador series inverters have valid addresses and action codes."""
-        for model in ["Powador_60.0_TL3"]:
+        for model in ["Powador_60.0_Generic"]:
             file_path = find_definition_file(PROD_DIR, f"INV_Kaco_{model}.csv")
             with open(file_path, encoding="utf-8") as f:
                 reader = csv.reader(f, delimiter=";")
@@ -80,7 +78,17 @@ class TestKacoDefinitionsSuite:
         for pfx, model in KACO_MODELS:
             filename = f"{pfx}_Kaco_{model}.csv"
             prod_bytes = find_definition_file(PROD_DIR, filename).read_bytes()
-            assert find_definition_file(REPO_ROOT / "Definitions", filename).read_bytes() == prod_bytes
-            assert find_definition_file(REPO_ROOT / "Definitions", filename).read_bytes() == prod_bytes
-            assert find_definition_file(REPO_ROOT / "generated_definitions", filename).read_bytes() == prod_bytes
-            assert find_definition_file(REPO_ROOT / "tagged_definitions", filename).read_bytes() == prod_bytes
+            assert (
+                find_definition_file(REPO_ROOT / "Definitions", filename).read_bytes() == prod_bytes
+            )
+            assert (
+                find_definition_file(REPO_ROOT / "Definitions", filename).read_bytes() == prod_bytes
+            )
+            assert (
+                find_definition_file(REPO_ROOT / "generated_definitions", filename).read_bytes()
+                == prod_bytes
+            )
+            assert (
+                find_definition_file(REPO_ROOT / "tagged_definitions", filename).read_bytes()
+                == prod_bytes
+            )

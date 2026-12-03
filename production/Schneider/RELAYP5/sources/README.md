@@ -2,13 +2,25 @@
 
 Source documentation and traceability manifest for **Schneider / RELAYP5**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_Schneider_RELAYP5_Generic.csv` | `WebdynSun/MET_Schneider_RELAYP5_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_Schneider_RELAYP5_Generic.ini` | `WebdynSun` | `v1.0.0` | 57 | `196feb07044ea95e` |
+| `WebdynSunPM/MET_Schneider_RELAYP5_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 57 | `b5b71036af78b439` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_Schneider_RELAYP5.csv`
-- **WebdynSun (`.ini`)**: `MET_Schneider_RELAYP5.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_Schneider_RELAYP5_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_Schneider_RELAYP5_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `User Manual Easergy P5 Communication_P5_EN_M_44A (005).pdf` | 6231368 | `a8bea8e198c13836a4d926d4e682db5d0561cbcd580756e7286644d1288e649d` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

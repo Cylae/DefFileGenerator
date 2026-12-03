@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Zucchetti / Azzuro-3PH**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Zucchetti_Azzuro-3PH_Generic.csv` | `WebdynSun/INV_Zucchetti_Azzuro-3PH_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Zucchetti_Azzuro-3PH_Generic.ini` | `WebdynSun` | `v1.0.0` | 503 | `a953b95eea8303a2` |
+| `WebdynSunPM/INV_Zucchetti_Azzuro-3PH_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 503 | `d60be291269cc3a1` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Zucchetti_Azzuro-3PH.csv`
-- **WebdynSun (`.ini`)**: `INV_Zucchetti_Azzuro-3PH.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Zucchetti_Azzuro-3PH_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Zucchetti_Azzuro-3PH_Generic.ini`
 
 ## Source Documents
 

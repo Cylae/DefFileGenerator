@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Webdyn / ABB_SunSpec**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Webdyn_ABB_SunSpec_Generic.csv` | `WebdynSun/INV_Webdyn_ABB_SunSpec_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Webdyn_ABB_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.1` | 1108 | `1aeb556a103df762` |
+| `WebdynSunPM/INV_Webdyn_ABB_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1108 | `023e32f30f8057e6` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Webdyn_ABB_SunSpec_IM_1_103_160.csv`, `OTH_Webdyn_ABB_SunSpec_IM_1_103_160.csv`, `OTH_Webdyn_ABB_SunSpec_PVS.csv`
-- **WebdynSun (`.ini`)**: `INV_Webdyn_ABB_SunSpec_IM_1_103_160.ini`, `OTH_Webdyn_ABB_SunSpec_IM_1_103_160.ini`, `OTH_Webdyn_ABB_SunSpec_PVS.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Webdyn_ABB_SunSpec_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Webdyn_ABB_SunSpec_Generic.ini`
 
 ## Source Documents
 

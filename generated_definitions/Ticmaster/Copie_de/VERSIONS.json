@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ticmaster",
+  "range": "Copie_de",
+  "updated_at": "2026-11-26T09:21:16+00:00",
+  "sources": [
+    {
+      "filename": "Copie de TicMaster-Mapping - FW41.39+ (006).xlsx",
+      "size_bytes": 286631,
+      "sha256": "fad4ab8c3e315c57f7fcc38538e09299e9c1e59dbea048a2cb5c4be1cf4cfbfa"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Ticmaster_Copie_de_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Ticmaster_Copie_de_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "ced88b0ed0074851aa5d872eb294639bb678e54befe472b2c37c8037a6a65d18",
+      "size_bytes": 6844,
+      "register_count": 82,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [
+        "Copie de TicMaster-Mapping - FW41.39+ (006).xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ced88b0ed0074851aa5d872eb294639bb678e54befe472b2c37c8037a6a65d18",
+          "size_bytes": 6844,
+          "register_count": 82,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": [
+            "Copie de TicMaster-Mapping - FW41.39+ (006).xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Ticmaster_Copie_de_Generic.ini": {
+      "file": "WebdynSun/OTH_Ticmaster_Copie_de_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "11eec371c1db2e1218b8417d7a011a13df2cf620c8f316af14e9116872f4c872",
+      "size_bytes": 7974,
+      "register_count": 82,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [
+        "Copie de TicMaster-Mapping - FW41.39+ (006).xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "11eec371c1db2e1218b8417d7a011a13df2cf620c8f316af14e9116872f4c872",
+          "size_bytes": 7974,
+          "register_count": 82,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": [
+            "Copie de TicMaster-Mapping - FW41.39+ (006).xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

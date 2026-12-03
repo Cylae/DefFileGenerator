@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SMA",
+  "range": "ComGateway",
+  "updated_at": "2026-11-26T09:21:14+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/COM_SMA_ComGateway_Generic.csv": {
+      "file": "WebdynSunPM/COM_SMA_ComGateway_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4b2d3553e2ffa38da34846eb494c281352899ee344f1699859911c9d5bf3d29f",
+      "size_bytes": 1576,
+      "register_count": 22,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4b2d3553e2ffa38da34846eb494c281352899ee344f1699859911c9d5bf3d29f",
+          "size_bytes": 1576,
+          "register_count": 22,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/COM_SMA_ComGateway_Generic.ini": {
+      "file": "WebdynSun/COM_SMA_ComGateway_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b5dc7649b6d8163a6332d06239f35ac100aeab98e46ac1da65c9eef01b26a408",
+      "size_bytes": 1875,
+      "register_count": 17,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b5dc7649b6d8163a6332d06239f35ac100aeab98e46ac1da65c9eef01b26a408",
+          "size_bytes": 1875,
+          "register_count": 17,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

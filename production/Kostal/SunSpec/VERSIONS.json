@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kostal",
+  "range": "SunSpec",
+  "updated_at": "2026-11-27T12:59:47+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Kostal_SunSpec_Generic.csv": {
+      "file": "WebdynSunPM/INV_Kostal_SunSpec_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "c1f7872e6ddb8a6530936dede9faa3a0782399849bfdbf065e192c862cfcb06b",
+      "size_bytes": 9996,
+      "register_count": 200,
+      "updated_at": "2026-11-27T12:59:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "43ab142b360f5850d0e0620ffdd055b5bb444f6f330e1441ceedf91ab7bd4beb",
+          "size_bytes": 10041,
+          "register_count": 200,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "c1f7872e6ddb8a6530936dede9faa3a0782399849bfdbf065e192c862cfcb06b",
+          "size_bytes": 9996,
+          "register_count": 200,
+          "updated_at": "2026-11-27T12:59:47+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Kostal_SunSpec_Generic.ini": {
+      "file": "WebdynSun/INV_Kostal_SunSpec_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "85d0e5e0042b1073bb6be9f2c50349959b29a745d3150b8a97a58f3beaa19e3b",
+      "size_bytes": 7517,
+      "register_count": 200,
+      "updated_at": "2026-11-27T12:59:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "601aed027d5ae87870d9395de19c7847c1066ee19a3b741c69f23a1b9eeace6c",
+          "size_bytes": 7562,
+          "register_count": 200,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "85d0e5e0042b1073bb6be9f2c50349959b29a745d3150b8a97a58f3beaa19e3b",
+          "size_bytes": 7517,
+          "register_count": 200,
+          "updated_at": "2026-11-27T12:59:47+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

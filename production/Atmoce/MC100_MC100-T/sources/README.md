@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Atmoce / MC100_MC100-T**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/COM_Atmoce_MC100_MC100-T_Generic.csv` | `WebdynSun/COM_Atmoce_MC100_MC100-T_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/COM_Atmoce_MC100_MC100-T_Generic.ini` | `WebdynSun` | `v1.0.0` | 42 | `c1f785d210b0cb0e` |
+| `WebdynSunPM/COM_Atmoce_MC100_MC100-T_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 47 | `727fee43fcaf756f` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `COM_Atmoce_MC100_MC100-T_MG100.csv`, `OTH_Atmoce_MC100_MC100-T_MG100.csv`
-- **WebdynSun (`.ini`)**: `COM_Atmoce_MC100_MC100-T_MG100.ini`, `OTH_Atmoce_MC100_MC100-T_MG100.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/COM_Atmoce_MC100_MC100-T_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/COM_Atmoce_MC100_MC100-T_Generic.ini`
 
 ## Source Documents
 

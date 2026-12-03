@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Sungrow / v3**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/BAT_Sungrow_v3_Generic.csv` | `WebdynSun/BAT_Sungrow_v3_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/BAT_Sungrow_v3_Generic.ini` | `WebdynSun` | `v1.0.0` | 1442 | `821905ab8c15011f` |
+| `WebdynSunPM/BAT_Sungrow_v3_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 1442 | `15762c09ebe70516` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `BAT_Sungrow_v3.csv`
-- **WebdynSun (`.ini`)**: `BAT_Sungrow_v3.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/BAT_Sungrow_v3_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/BAT_Sungrow_v3_Generic.ini`
 
 ## Source Documents
 

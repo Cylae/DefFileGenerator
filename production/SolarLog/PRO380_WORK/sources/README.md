@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **SolarLog / PRO380_WORK**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_SolarLog_PRO380_WORK_Generic.csv` | `WebdynSun/MET_SolarLog_PRO380_WORK_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_SolarLog_PRO380_WORK_Generic.ini` | `WebdynSun` | `v1.0.0` | 291 | `9526c25485b1d813` |
+| `WebdynSunPM/MET_SolarLog_PRO380_WORK_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 291 | `ed4319f733cc1a0a` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_SolarLog_PRO380_WORK.csv`, `OTH_SolarLog_PRO380_WORK.csv`
-- **WebdynSun (`.ini`)**: `MET_SolarLog_PRO380_WORK.ini`, `OTH_SolarLog_PRO380_WORK.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_SolarLog_PRO380_WORK_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_SolarLog_PRO380_WORK_Generic.ini`
 
 ## Source Documents
 

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Hoymiles",
+  "range": "Local_EMS",
+  "updated_at": "2026-11-27T13:04:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/COM_Hoymiles_Local_EMS_Generic.csv": {
+      "file": "WebdynSunPM/COM_Hoymiles_Local_EMS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "e2b82d0e81f27454994318fbfa2a1150eaabccd8b04f70505199e009acec2096",
+      "size_bytes": 2038,
+      "register_count": 33,
+      "updated_at": "2026-11-27T13:04:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5f3908f2d57723854031dd6375dcf89034c8ebba9fe6fa54a3f30e90034c66ee",
+          "size_bytes": 2042,
+          "register_count": 33,
+          "updated_at": "2026-11-26T09:21:21+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e2b82d0e81f27454994318fbfa2a1150eaabccd8b04f70505199e009acec2096",
+          "size_bytes": 2038,
+          "register_count": 33,
+          "updated_at": "2026-11-27T13:04:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/COM_Hoymiles_Local_EMS_Generic.ini": {
+      "file": "WebdynSun/COM_Hoymiles_Local_EMS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "bd478fca5fffa2016c96b025e129ce97ff15718f2aeaf6dab335804e900c9934",
+      "size_bytes": 2013,
+      "register_count": 33,
+      "updated_at": "2026-11-27T13:04:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d610b19afaa7ed8744e3c1d1f34050d6073e924b5d7738752022958c058d6a5d",
+          "size_bytes": 2017,
+          "register_count": 33,
+          "updated_at": "2026-11-26T09:21:21+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "bd478fca5fffa2016c96b025e129ce97ff15718f2aeaf6dab335804e900c9934",
+          "size_bytes": 2013,
+          "register_count": 33,
+          "updated_at": "2026-11-27T13:04:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

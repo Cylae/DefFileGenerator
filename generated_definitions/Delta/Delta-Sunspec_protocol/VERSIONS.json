@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "Delta-Sunspec_protocol",
+  "updated_at": "2026-11-27T13:04:02+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Delta_Delta-Sunspec_protocol_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Delta_Delta-Sunspec_protocol_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "9afc9614c8fb75baae8d95e1a42a59a95f425817e9a431238b8fa44391aa8460",
+      "size_bytes": 9980,
+      "register_count": 177,
+      "updated_at": "2026-11-27T13:04:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f23b15e5d698ccff1cdcde9692ca6deb6bfcb1954c2ac2c6eb19fa1e5f490ec3",
+          "size_bytes": 10127,
+          "register_count": 177,
+          "updated_at": "2026-11-26T09:21:08+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "9afc9614c8fb75baae8d95e1a42a59a95f425817e9a431238b8fa44391aa8460",
+          "size_bytes": 9980,
+          "register_count": 177,
+          "updated_at": "2026-11-27T13:04:02+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Delta_Delta-Sunspec_protocol_Generic.ini": {
+      "file": "WebdynSun/OTH_Delta_Delta-Sunspec_protocol_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "fe6bdc5c28ef7d7e55a6bef3a1a956f0b7aa7acd80f5d4ff864f9f1c45715f21",
+      "size_bytes": 9303,
+      "register_count": 177,
+      "updated_at": "2026-11-27T13:04:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c6834540acad4a4fb6f75db7d61dd563a2b1f4b802624dad8b5903b9e7eb7024",
+          "size_bytes": 9450,
+          "register_count": 177,
+          "updated_at": "2026-11-26T09:21:08+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "fe6bdc5c28ef7d7e55a6bef3a1a956f0b7aa7acd80f5d4ff864f9f1c45715f21",
+          "size_bytes": 9303,
+          "register_count": 177,
+          "updated_at": "2026-11-27T13:04:02+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -68,7 +68,8 @@ class TestUtf8WithoutBomAudit(unittest.TestCase):
                 if raw.startswith(b"\xef\xbb\xbf"):
                     bom_failures.append(str(csv_file.relative_to(REPO_ROOT)))
 
-        self.assertGreaterEqual(total_checked, 3000, "Must check at least 3,000 definitions")
+        # Threshold reflects consolidated suites after deduplicating redundant FoxESS CSVs
+        self.assertGreaterEqual(total_checked, 2900, "Must check at least 2,900 definitions")
         self.assertEqual(
             bom_failures,
             [],

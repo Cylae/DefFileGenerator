@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "IME",
+  "range": "Meter_IME",
+  "updated_at": "2026-11-26T09:21:11+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_IME_Meter_IME_Generic.csv": {
+      "file": "WebdynSunPM/MET_IME_Meter_IME_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b632e913ed287b1a154d064cb08fc7bc14852ca8793f0a8736deeb3b07e496d8",
+      "size_bytes": 11271,
+      "register_count": 144,
+      "updated_at": "2026-11-26T09:21:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b632e913ed287b1a154d064cb08fc7bc14852ca8793f0a8736deeb3b07e496d8",
+          "size_bytes": 11271,
+          "register_count": 144,
+          "updated_at": "2026-11-26T09:21:11+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_IME_Meter_IME_Generic.ini": {
+      "file": "WebdynSun/MET_IME_Meter_IME_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4d3dbbd9aee23e5ce7f8210e592360a7b649d1af6ca519144f6d57883cdd35db",
+      "size_bytes": 10700,
+      "register_count": 144,
+      "updated_at": "2026-11-26T09:21:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4d3dbbd9aee23e5ce7f8210e592360a7b649d1af6ca519144f6d57883cdd35db",
+          "size_bytes": 10700,
+          "register_count": 144,
+          "updated_at": "2026-11-26T09:21:11+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

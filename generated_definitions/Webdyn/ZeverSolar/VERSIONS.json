@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "ZeverSolar",
+  "updated_at": "2026-11-26T09:21:18+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Webdyn_ZeverSolar_Generic.csv": {
+      "file": "WebdynSunPM/INV_Webdyn_ZeverSolar_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "13fac66f009b55dda8ba6b5ffd621ed753d8f0ad26f0fbcdb1811af2a59867e3",
+      "size_bytes": 4280,
+      "register_count": 75,
+      "updated_at": "2026-11-26T09:21:18+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "13fac66f009b55dda8ba6b5ffd621ed753d8f0ad26f0fbcdb1811af2a59867e3",
+          "size_bytes": 4280,
+          "register_count": 75,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Webdyn_ZeverSolar_Generic.ini": {
+      "file": "WebdynSun/INV_Webdyn_ZeverSolar_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "20b80a86f5c78dd48e7b803b1641624effb79eaa1d00b54ed2b1862a7d6f55b4",
+      "size_bytes": 3482,
+      "register_count": 75,
+      "updated_at": "2026-11-26T09:21:18+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "20b80a86f5c78dd48e7b803b1641624effb79eaa1d00b54ed2b1862a7d6f55b4",
+          "size_bytes": 3482,
+          "register_count": 75,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

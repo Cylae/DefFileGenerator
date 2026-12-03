@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Zigor",
+  "range": "WPM_Inverter",
+  "updated_at": "2026-11-26T09:21:18+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Zigor_WPM_Inverter_Generic.csv": {
+      "file": "WebdynSunPM/INV_Zigor_WPM_Inverter_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6a34984291f20356e596f64415a2a7f02658334954ff7aac0f879c234f5914ee",
+      "size_bytes": 161824,
+      "register_count": 2608,
+      "updated_at": "2026-11-26T09:21:18+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6a34984291f20356e596f64415a2a7f02658334954ff7aac0f879c234f5914ee",
+          "size_bytes": 161824,
+          "register_count": 2608,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Zigor_WPM_Inverter_Generic.ini": {
+      "file": "WebdynSun/INV_Zigor_WPM_Inverter_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "963919bcdfc263a645e484f1efbd785b0f5d868b43f322f3d00d06e061fa67d2",
+      "size_bytes": 130466,
+      "register_count": 2608,
+      "updated_at": "2026-11-26T09:21:18+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "963919bcdfc263a645e484f1efbd785b0f5d868b43f322f3d00d06e061fa67d2",
+          "size_bytes": 130466,
+          "register_count": 2608,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

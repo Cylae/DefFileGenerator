@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Autarco / Modbus_Table**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_Autarco_Modbus_Table_Generic.csv` | `WebdynSun/OTH_Autarco_Modbus_Table_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Autarco_Modbus_Table_Generic.ini` | `WebdynSun` | `v1.0.1` | 75 | `86024388b4b8c25d` |
+| `WebdynSunPM/OTH_Autarco_Modbus_Table_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 75 | `22eba0b469e957e5` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Autarco_Modbus_Table.csv`
-- **WebdynSun (`.ini`)**: `OTH_Autarco_Modbus_Table.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Autarco_Modbus_Table_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Autarco_Modbus_Table_Generic.ini`
 
 ## Source Documents
 

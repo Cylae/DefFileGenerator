@@ -214,7 +214,10 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
         """
         stpx_path = find_definition_file(PRODUCTION_DIR, "INV_SMA_STP_X.csv")
         with open(stpx_path, encoding="utf-8", newline="") as fp:
-            rows = {r[2].strip(): (r[6].strip(), r[5].strip(), r[9].strip()) for r in csv.reader(fp, delimiter=";")}
+            rows = {
+                r[2].strip(): (r[6].strip(), r[5].strip(), r[9].strip())
+                for r in csv.reader(fp, delimiter=";")
+            }
 
         self.assertEqual(rows.get("30775", ("", "", ""))[0], "P_AC")
         self.assertNotEqual(rows.get("30231", ("", "", ""))[0], "P_AC")
@@ -244,7 +247,9 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
             self.assertEqual(addr_map.get("30775"), "P_AC", f"30775 in {fname} must be P_AC")
             self.assertNotEqual(addr_map.get("30231"), "P_AC", f"30231 in {fname} must not be P_AC")
             if "30807" in addr_map:
-                self.assertEqual(addr_map.get("30807"), "Q_AC_1", f"30807 in {fname} must be Q_AC_1")
+                self.assertEqual(
+                    addr_map.get("30807"), "Q_AC_1", f"30807 in {fname} must be Q_AC_1"
+                )
             if "30813" in addr_map:
                 self.assertEqual(addr_map.get("30813"), "S_AC", f"30813 in {fname} must be S_AC")
 
@@ -385,7 +390,6 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
                 fpath.read_bytes(),
                 f"Multi-run idempotency violated for {fname}",
             )
-
 
     def test_sma_stp_125_70_core2_specifications(self) -> None:
         """Verify SMA Sunny Tripower CORE2 125kW (STP 125-70) specific domain contracts."""

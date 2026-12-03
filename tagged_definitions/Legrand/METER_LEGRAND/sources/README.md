@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Legrand / METER_LEGRAND**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_Legrand_METER_LEGRAND_Generic.csv` | `WebdynSun/MET_Legrand_METER_LEGRAND_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_Legrand_METER_LEGRAND_Generic.ini` | `WebdynSun` | `v1.0.0` | 174 | `6e46c9f77fcef46d` |
+| `WebdynSunPM/MET_Legrand_METER_LEGRAND_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 174 | `6db7877463c73ae3` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_Legrand_METER_LEGRAND_60177710.csv`, `MET_Legrand_METER_LEGRAND_CF-GENERIC.csv`, `MET_Legrand_METER_LEGRAND_EMS_414922-24-25-27.csv`, `MET_Legrand_METER_LEGRAND_LG412041.csv`
-- **WebdynSun (`.ini`)**: `MET_Legrand_METER_LEGRAND_60177710.ini`, `MET_Legrand_METER_LEGRAND_CF-GENERIC.ini`, `MET_Legrand_METER_LEGRAND_EMS_414922-24-25-27.ini`, `MET_Legrand_METER_LEGRAND_LG412041.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_Legrand_METER_LEGRAND_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_Legrand_METER_LEGRAND_Generic.ini`
 
 ## Source Documents
 

@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Solis / SOLIS_GENERIC**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Solis_SOLIS_GENERIC_Generic.csv` | `WebdynSun/INV_Solis_SOLIS_GENERIC_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Solis_SOLIS_GENERIC_Generic.ini` | `WebdynSun` | `v1.0.1` | 690 | `f50f612ad05fa5e8` |
+| `WebdynSunPM/INV_Solis_SOLIS_GENERIC_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 690 | `a545b5e7adb7665d` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Solis_SOLIS_GENERIC.csv`, `INV_Solis_SOLIS_GENERIC.csv`, `INV_Solis_SOLIS_GENERIC.csv`, `INV_Solis_SOLIS_GENERIC_GridTied.csv`, `INV_Solis_SOLIS_GENERIC_GridTied.csv`, `INV_Solis_SOLIS_GENERIC_GridTied.csv`
-- **WebdynSun (`.ini`)**: `INV_Solis_SOLIS_GENERIC.ini`, `INV_Solis_SOLIS_GENERIC.ini`, `INV_Solis_SOLIS_GENERIC.ini`, `INV_Solis_SOLIS_GENERIC_GridTied.ini`, `INV_Solis_SOLIS_GENERIC_GridTied.ini`, `INV_Solis_SOLIS_GENERIC_GridTied.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Solis_SOLIS_GENERIC_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Solis_SOLIS_GENERIC_Generic.ini`
 
 ## Source Documents
 

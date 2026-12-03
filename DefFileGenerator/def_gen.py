@@ -115,7 +115,10 @@ TYPE_SYNONYMS_COMPILED: tuple[tuple[re.Pattern[str], str], ...] = (
         "I32",
     ),
     (re.compile(r"\bunsigned\s*short(?:\s*int)?\b|\bushort\b|\buint16_t\b"), "U16"),
-    (re.compile(r"\bsigned\s*short(?:\s*int)?\b|\bsshort\b|\bshort(?:\s*int)?\b|\bint16_t\b"), "I16"),
+    (
+        re.compile(r"\bsigned\s*short(?:\s*int)?\b|\bsshort\b|\bshort(?:\s*int)?\b|\bint16_t\b"),
+        "I16",
+    ),
     (re.compile(r"unsigned\s*(?:int(?:eger)?)?\s*16|uint16|\bu16\b|\bint16u\b"), "U16"),
     (
         re.compile(r"signed\s*(?:int(?:eger)?)?\s*16|sint16|\bint16\b|\bi16\b|\bs16\b|\bint16s\b"),
@@ -2069,6 +2072,9 @@ class Generator:
                     if isinstance(output, str):
                         os.replace(temp_path, os.path.abspath(output))
                         temp_path = None
+                        from DefFileGenerator.versioning import sync_versioning_for_output
+
+                        sync_versioning_for_output(output)
                     else:
                         with open(temp_path, encoding="utf-8", newline="") as staged:
                             while chunk := staged.read(65536):

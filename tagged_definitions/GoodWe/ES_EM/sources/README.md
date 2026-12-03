@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **GoodWe / ES_EM**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_GoodWe_ES_EM_Generic.csv` | `WebdynSun/INV_GoodWe_ES_EM_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_GoodWe_ES_EM_Generic.ini` | `WebdynSun` | `v1.0.0` | 371 | `7f051bfe9eb01537` |
+| `WebdynSunPM/INV_GoodWe_ES_EM_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 372 | `fa084dacc2fa8eb0` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Goodwe_ES_EM_S-BP_BP_Series.csv`, `INV_Goodwe_ES_EM_SBP.csv`
-- **WebdynSun (`.ini`)**: `INV_Goodwe_ES_EM_S-BP_BP_Series.ini`, `INV_Goodwe_ES_EM_SBP.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_GoodWe_ES_EM_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_GoodWe_ES_EM_Generic.ini`
 
 ## Source Documents
 

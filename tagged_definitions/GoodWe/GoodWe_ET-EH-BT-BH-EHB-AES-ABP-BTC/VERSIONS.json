@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "range": "GoodWe_ET-EH-BT-BH-EHB-AES-ABP-BTC",
+  "updated_at": "2026-11-26T09:21:20+00:00",
+  "sources": [
+    {
+      "filename": "Modbus_Protocol_Hybrid_(ARM205)_V1.9(ET,EH,BT,BH,EHB,AES,ABP,BTC) 20210726.pdf",
+      "size_bytes": 781603,
+      "sha256": "9d2e03a1cb44b6b631c8ca81393fd33a185bae4c2e9fb3c1620cadb586391c55"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_GoodWe_GoodWe_ET-EH-BT-BH-EHB-AES-ABP-BTC_Generic.csv": {
+      "file": "WebdynSunPM/INV_GoodWe_GoodWe_ET-EH-BT-BH-EHB-AES-ABP-BTC_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c9121aba0ee3b44d84b2999495a865dbb4ebefcf75bfa644108da02299348d66",
+      "size_bytes": 30780,
+      "register_count": 527,
+      "updated_at": "2026-11-26T09:21:20+00:00",
+      "sources": [
+        "Modbus_Protocol_Hybrid_(ARM205)_V1.9(ET,EH,BT,BH,EHB,AES,ABP,BTC) 20210726.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c9121aba0ee3b44d84b2999495a865dbb4ebefcf75bfa644108da02299348d66",
+          "size_bytes": 30780,
+          "register_count": 527,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": [
+            "Modbus_Protocol_Hybrid_(ARM205)_V1.9(ET,EH,BT,BH,EHB,AES,ABP,BTC) 20210726.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_GoodWe_GoodWe_ET-EH-BT-BH-EHB-AES-ABP-BTC_Generic.ini": {
+      "file": "WebdynSun/INV_GoodWe_GoodWe_ET-EH-BT-BH-EHB-AES-ABP-BTC_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "92036e902e68c3a61c871918e8f1854b6f5011ead3eb68b870a9a2e1031ed5b5",
+      "size_bytes": 24582,
+      "register_count": 515,
+      "updated_at": "2026-11-26T09:21:20+00:00",
+      "sources": [
+        "Modbus_Protocol_Hybrid_(ARM205)_V1.9(ET,EH,BT,BH,EHB,AES,ABP,BTC) 20210726.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "92036e902e68c3a61c871918e8f1854b6f5011ead3eb68b870a9a2e1031ed5b5",
+          "size_bytes": 24582,
+          "register_count": 515,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": [
+            "Modbus_Protocol_Hybrid_(ARM205)_V1.9(ET,EH,BT,BH,EHB,AES,ABP,BTC) 20210726.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

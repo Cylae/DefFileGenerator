@@ -2,15 +2,25 @@
 
 Source documentation and traceability manifest for **Sungrow / TI_20251013**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/COM_Sungrow_TI_20251013_Generic.csv` | `WebdynSun/COM_Sungrow_TI_20251013_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/COM_Sungrow_TI_20251013_Generic.ini` | `WebdynSun` | `v1.0.1` | 2071 | `2117141a698c5f13` |
+| `WebdynSunPM/COM_Sungrow_TI_20251013_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 2071 | `d8278c484de2912c` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `COM_Sungrow_TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN.csv`, `COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN.csv`
-- **WebdynSun (`.ini`)**: `COM_Sungrow_TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN.ini`, `COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/COM_Sungrow_TI_20251013_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/COM_Sungrow_TI_20251013_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx` | 238120 | `5e49ef0ec02f248dd0c8768ba4b151a7f557261626a335a4ceec8cc4fae6aaa4` |
-| `TI_20251013_LC300_IEC104 Communication Protocol_V9_EN.xlsx` | 196755 | `2b48b8628879ebfab20d2bf30e2d40cd066c7b1ebb357b6b73c59dfc64cd4d0e` |
-| `TI_20251013_LC300_Modbus Communication Protocol_V8_EN.xlsx` | 256793 | `0dce735215336f75f63b91e852df9277342f0ca227c9cfa4706be85205506936` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

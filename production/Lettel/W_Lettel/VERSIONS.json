@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Lettel",
+  "range": "W_Lettel",
+  "updated_at": "2026-11-26T09:21:00+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Lettel_W_Lettel_Generic.csv": {
+      "file": "WebdynSunPM/MET_Lettel_W_Lettel_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "33bb05e93ed54c085ad10c2a4e0fd02cc5d389c478982d0f8aa95e63f1530f5b",
+      "size_bytes": 16453,
+      "register_count": 241,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "33bb05e93ed54c085ad10c2a4e0fd02cc5d389c478982d0f8aa95e63f1530f5b",
+          "size_bytes": 16453,
+          "register_count": 241,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Lettel_W_Lettel_Generic.ini": {
+      "file": "WebdynSun/MET_Lettel_W_Lettel_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "43656509a6dd876f4c2a23c9c519f5cdd23d15e2ea51fe8b1ab7625dd5b5b0dc",
+      "size_bytes": 14654,
+      "register_count": 204,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "43656509a6dd876f4c2a23c9c519f5cdd23d15e2ea51fe8b1ab7625dd5b5b0dc",
+          "size_bytes": 14654,
+          "register_count": 204,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

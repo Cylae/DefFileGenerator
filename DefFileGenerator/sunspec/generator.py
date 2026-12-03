@@ -59,6 +59,7 @@ TYPE_MAPPING: dict[str, str] = {
 @dataclass
 class SunSpecGenerationResult:
     """Outcome of generating a single SunSpec definition file."""
+
     output_path: Path
     register_count: int
     is_valid: bool
@@ -148,7 +149,9 @@ class SunSpecDefinitionGenerator:
         used_tags: set[str] = set()
 
         base_addr = target.base_address
-        current_model_addr = base_addr + 2  # Model 1 starts 2 registers after base address (SunS marker)
+        current_model_addr = (
+            base_addr + 2
+        )  # Model 1 starts 2 registers after base address (SunS marker)
         l_common = target.common_model_length
 
         read_fc = "3" if base_addr in (BASE_ADDRESS_0, BASE_ADDRESS_1) else "4"
@@ -286,16 +289,16 @@ class SunSpecDefinitionGenerator:
 
                 row = [
                     str(len(rows) + 1),  # Sequential index
-                    read_fc,             # Function Code (3)
-                    addr_str,            # Modbus Address
-                    w_type,              # Data Type
-                    "",                  # Info4
-                    full_desc,           # Label / Name
-                    assigned_tag,        # Canonical SunPM Tag
-                    factor_str,          # Multiplier Factor (10^SF)
-                    "0.000000",          # Additive Offset
-                    pt.unit,             # Engineering Unit
-                    action_code,         # Action Code (4: Measurement, 8: Param/Setting, 1: Alarm)
+                    read_fc,  # Function Code (3)
+                    addr_str,  # Modbus Address
+                    w_type,  # Data Type
+                    "",  # Info4
+                    full_desc,  # Label / Name
+                    assigned_tag,  # Canonical SunPM Tag
+                    factor_str,  # Multiplier Factor (10^SF)
+                    "0.000000",  # Additive Offset
+                    pt.unit,  # Engineering Unit
+                    action_code,  # Action Code (4: Measurement, 8: Param/Setting, 1: Alarm)
                 ]
                 rows.append(row)
 
@@ -319,7 +322,11 @@ class SunSpecDefinitionGenerator:
         """
         Writes definition CSV file atomically using CRLF (\r\n) and UTF-8 without BOM.
         """
-        category_str = "Inverter" if target.prefix == "INV" else ("Meter" if target.prefix == "MET" else "Battery")
+        category_str = (
+            "Inverter"
+            if target.prefix == "INV"
+            else ("Meter" if target.prefix == "MET" else "Battery")
+        )
         header = f"Modbus;{category_str};{target.manufacturer};{target.model_name};;;;;;;\r\n"
 
         with staged_text_output(str(out_file), encoding="utf-8") as fp:

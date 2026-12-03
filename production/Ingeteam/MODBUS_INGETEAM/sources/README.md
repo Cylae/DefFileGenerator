@@ -2,13 +2,25 @@
 
 Source documentation and traceability manifest for **Ingeteam / MODBUS_INGETEAM**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_Ingeteam_MODBUS_INGETEAM_Generic.csv` | `WebdynSun/OTH_Ingeteam_MODBUS_INGETEAM_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Ingeteam_MODBUS_INGETEAM_Generic.ini` | `WebdynSun` | `v1.0.0` | 52 | `67b63fd2d8e99c77` |
+| `WebdynSunPM/OTH_Ingeteam_MODBUS_INGETEAM_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 52 | `5aa9910300ab948b` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Ingeteam_MODBUS_INGETEAM_Stringbox.csv`
-- **WebdynSun (`.ini`)**: `OTH_Ingeteam_MODBUS_INGETEAM_Stringbox.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Ingeteam_MODBUS_INGETEAM_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Ingeteam_MODBUS_INGETEAM_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `AAS1053IMB04_A.pdf` | 421999 | `f61c91dd0e16f50558697ecd0994bccee21a3deab39e4ce2ac15117f02224ef5` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

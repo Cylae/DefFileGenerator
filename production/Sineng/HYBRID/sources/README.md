@@ -2,13 +2,25 @@
 
 Source documentation and traceability manifest for **Sineng / HYBRID**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Sineng_HYBRID_Generic.csv` | `WebdynSun/INV_Sineng_HYBRID_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Sineng_HYBRID_Generic.ini` | `WebdynSun` | `v1.0.0` | 442 | `44a0a69ec94cf520` |
+| `WebdynSunPM/INV_Sineng_HYBRID_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 442 | `02ca7ab1f32cf341` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Sineng_HYBRID.csv`
-- **WebdynSun (`.ini`)**: `INV_Sineng_HYBRID.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Sineng_HYBRID_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Sineng_HYBRID_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `Si-neng hybrid inverter modbus protocol ver00000007.pdf` | 1622371 | `7063051258653eab24e9376e498a177d115778c5a62f4666deb4a851934767a9` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

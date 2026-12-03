@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "KOSTAL_SunSpec",
+  "updated_at": "2026-11-27T13:04:11+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Webdyn_KOSTAL_SunSpec_Generic.csv": {
+      "file": "WebdynSunPM/INV_Webdyn_KOSTAL_SunSpec_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "11f2694a7519c412c39b8b96f0668f3f122efda72e18c79726225457f5645d05",
+      "size_bytes": 10003,
+      "register_count": 200,
+      "updated_at": "2026-11-27T13:04:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "98a639e0c61360ba21c02648eac122d8555a87d05578d0ea0163b4366eb25134",
+          "size_bytes": 10048,
+          "register_count": 200,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "11f2694a7519c412c39b8b96f0668f3f122efda72e18c79726225457f5645d05",
+          "size_bytes": 10003,
+          "register_count": 200,
+          "updated_at": "2026-11-27T13:04:11+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Webdyn_KOSTAL_SunSpec_Generic.ini": {
+      "file": "WebdynSun/INV_Webdyn_KOSTAL_SunSpec_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "85d0e5e0042b1073bb6be9f2c50349959b29a745d3150b8a97a58f3beaa19e3b",
+      "size_bytes": 7517,
+      "register_count": 200,
+      "updated_at": "2026-11-27T13:04:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "601aed027d5ae87870d9395de19c7847c1066ee19a3b741c69f23a1b9eeace6c",
+          "size_bytes": 7562,
+          "register_count": 200,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "85d0e5e0042b1073bb6be9f2c50349959b29a745d3150b8a97a58f3beaa19e3b",
+          "size_bytes": 7517,
+          "register_count": 200,
+          "updated_at": "2026-11-27T13:04:11+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

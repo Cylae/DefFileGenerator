@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Autarco",
+  "range": "Modbus_Table",
+  "updated_at": "2026-11-27T13:04:01+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Autarco_Modbus_Table_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Autarco_Modbus_Table_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "a13eac57b238a0f26f68eb0c06dbf7751646c355e18d1eefed89efc695186371",
+      "size_bytes": 4248,
+      "register_count": 75,
+      "updated_at": "2026-11-27T13:04:01+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2e4f14538a8bb4d12da987d22b974fd0af52816a703ea46f79dd037bb73f2a26",
+          "size_bytes": 4420,
+          "register_count": 75,
+          "updated_at": "2026-11-26T09:21:07+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "a13eac57b238a0f26f68eb0c06dbf7751646c355e18d1eefed89efc695186371",
+          "size_bytes": 4248,
+          "register_count": 75,
+          "updated_at": "2026-11-27T13:04:01+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Autarco_Modbus_Table_Generic.ini": {
+      "file": "WebdynSun/OTH_Autarco_Modbus_Table_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "57fb5797b344d28b956b8f8a56e77e2eca6b068ea35f677386cbf0f234acf2f6",
+      "size_bytes": 3513,
+      "register_count": 75,
+      "updated_at": "2026-11-27T13:04:01+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2c7c4785f6bd26bdb42ee0e95fdc4abe99208cba38f0710d796d407f833da3af",
+          "size_bytes": 3685,
+          "register_count": 75,
+          "updated_at": "2026-11-26T09:21:07+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "57fb5797b344d28b956b8f8a56e77e2eca6b068ea35f677386cbf0f234acf2f6",
+          "size_bytes": 3513,
+          "register_count": 75,
+          "updated_at": "2026-11-27T13:04:01+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

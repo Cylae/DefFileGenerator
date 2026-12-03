@@ -1068,6 +1068,12 @@ def batch_command(args: argparse.Namespace) -> None:
         f"Batch conversion completed: {success_count} succeeded, {skip_count} skipped, {fail_count} failed."
     )
 
+    if getattr(args, "consolidate", False) and generated_paths:
+        from DefFileGenerator.range_consolidator import consolidate_directory
+
+        cons_stats = consolidate_directory(Path(output_dir), generate_ini=True)
+        logging.info(f"Range consolidation completed: {cons_stats}")
+
     if report_path and generated_paths:
         from DefFileGenerator.report_generator import generate_directory_technical_report
 
@@ -1423,6 +1429,28 @@ def duplicates_command(args: argparse.Namespace) -> None:
             print(f"  Canonical: {c.canonical_file} | Aliases: {c.duplicate_files}")
 
 
+def consolidate_command(args: argparse.Namespace) -> None:
+    """Subcommand handler for 'consolidate': merges per-range duplicates into Generic pairs."""
+    import json
+
+    from DefFileGenerator.range_consolidator import consolidate_directory
+
+    target = Path(getattr(args, "path", "production"))
+    if not target.exists():
+        logging.error(f"Target directory not found: {target}")
+        sys.exit(1)
+
+    stats = consolidate_directory(
+        target,
+        generate_ini=not getattr(args, "no_ini", False),
+        dedup_cross_range=not getattr(args, "no_cross_dedup", False),
+    )
+    if getattr(args, "json", False):
+        print(json.dumps(stats, indent=2))
+        return
+    print(f"[OK] Consolidated {target}: {stats}")
+
+
 def _run_cli(argv: list[str] | None = None) -> None:
     """
     Parses CLI arguments and dispatches to the corresponding command handler.
@@ -1725,6 +1753,11 @@ def _run_cli(argv: list[str] | None = None) -> None:
         help="Number of parallel worker threads for batch conversion (default: 1)",
     )
     parser_batch.add_argument("--report", help="Path to generate batch Markdown technical report")
+    parser_batch.add_argument(
+        "--consolidate",
+        action="store_true",
+        help="Organize into <Manufacturer>/<Range>/{WebdynSunPM,WebdynSun,sources} and merge into Generic files",
+    )
 
     # Train
     parser_train = subparsers.add_parser(
@@ -1854,6 +1887,25 @@ def _run_cli(argv: list[str] | None = None) -> None:
         "--json", action="store_true", help="Output duplicates report as JSON"
     )
 
+    # Consolidate Subparser
+    parser_consolidate = subparsers.add_parser(
+        "consolidate",
+        help="Deduplicate and organize definitions into 1 Generic WebdynSunPM+WebdynSun pair per range",
+    )
+    add_common_flags(parser_consolidate)
+    parser_consolidate.add_argument(
+        "--path", default="production", help="Directory to consolidate (default: production)"
+    )
+    parser_consolidate.add_argument(
+        "--no-ini", action="store_true", help="Skip WebdynSun Classic (.ini) conversion"
+    )
+    parser_consolidate.add_argument(
+        "--no-cross-dedup", action="store_true", help="Keep identical cross-range duplicates"
+    )
+    parser_consolidate.add_argument(
+        "--json", action="store_true", help="Output consolidation stats as JSON"
+    )
+
     args = parser.parse_args(argv)
 
     if getattr(args, "gui", False) or args.command == "gui":
@@ -1914,6 +1966,8 @@ def _run_cli(argv: list[str] | None = None) -> None:
         restore_command(args)
     elif args.command == "duplicates":
         duplicates_command(args)
+    elif args.command == "consolidate":
+        consolidate_command(args)
 
 
 def main(args: list[str] | None = None) -> None:

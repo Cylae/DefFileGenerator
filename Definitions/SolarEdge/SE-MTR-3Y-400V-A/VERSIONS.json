@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolarEdge",
+  "range": "SE-MTR-3Y-400V-A",
+  "updated_at": "2026-11-26T09:21:06+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_SolarEdge_SE-MTR-3Y-400V-A_Generic.csv": {
+      "file": "WebdynSunPM/MET_SolarEdge_SE-MTR-3Y-400V-A_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "cae8e4406ba17dfd95f96abda623bebb89a36bae17ef0f26085dfbd8bda9e05c",
+      "size_bytes": 15224,
+      "register_count": 246,
+      "updated_at": "2026-11-26T09:21:06+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cae8e4406ba17dfd95f96abda623bebb89a36bae17ef0f26085dfbd8bda9e05c",
+          "size_bytes": 15224,
+          "register_count": 246,
+          "updated_at": "2026-11-26T09:21:06+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_SolarEdge_SE-MTR-3Y-400V-A_Generic.ini": {
+      "file": "WebdynSun/MET_SolarEdge_SE-MTR-3Y-400V-A_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e1e612db2e480cf28b418b8c58664e6f84e2d1dfd1f76e9bd4c7aac3daa123be",
+      "size_bytes": 12051,
+      "register_count": 246,
+      "updated_at": "2026-11-26T09:21:06+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e1e612db2e480cf28b418b8c58664e6f84e2d1dfd1f76e9bd4c7aac3daa123be",
+          "size_bytes": 12051,
+          "register_count": 246,
+          "updated_at": "2026-11-26T09:21:06+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

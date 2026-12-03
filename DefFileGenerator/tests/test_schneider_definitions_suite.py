@@ -69,10 +69,17 @@ def test_schneider_5_pillars_certification(schneider_models: dict, tmp_path: Pat
             assert cols[10] in ("0", "1", "2", "4", "9"), f"Invalid Action {cols[10]} at row {idx}"
 
 
-def test_schneider_generation(schneider_engine: SchneiderDefinitionsEngine) -> None:
+def test_schneider_generation(
+    schneider_engine: SchneiderDefinitionsEngine,
+    schneider_models: dict,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """Verify that generation populates all mirror directories without errors."""
-    generated = schneider_engine.generate_all(REPO_ROOT)
+    monkeypatch.setattr(schneider_engine, "get_model_definitions", lambda _root: schneider_models)
+    generated = schneider_engine.generate_all(tmp_path)
     assert len(generated) >= 9
     for p in generated:
         assert p.exists()
         assert p.stat().st_size > 0
+        assert p.is_relative_to(tmp_path)

@@ -67,6 +67,10 @@ Manually creating this file usually requires hours of tedious, error-prone manua
 5. **Performs strict validation** (unique variable tags, valid Modbus address spaces, interval collision and overlap checks).
 6. **Generates an official WebdynSunPM CSV file**, ready to be imported directly into your data logger gateway!
 
+<p align="center">
+  <img src="docs/images/webdynsunpm_pv_plant_architecture.png" alt="WebdynSunPM PV and BESS Monitoring Architecture" width="90%" />
+</p>
+
 ---
 
 ## 🌟 What's New in v0.4.0
@@ -77,8 +81,9 @@ The **v0.4.0** release delivers major industrial equipment suites, enhanced secu
   - Unicode `NFKD` accent normalization in semantic vocabulary matching (`réseau` -> `reseau`, `température` -> `temperature`, `réactive` -> `reactive`).
   - Native French Modbus register inference for phase-to-phase voltages (`l1 et l2`, `l2 contre l3` -> `U_AC_L1L2`, `U_AC_L2L3`), grid current (`courant du reseau` -> `I_AC`), per-phase active power (`Puissance L1/L2/L3` -> `P_AC_1/2/3`), internal cabinet temperature (`interieure`/`intérieure` -> `TEMP_INT`), and DC intermediate bus voltage (`circuit intermediaire` -> `U_DC`).
   - Production definitions synchronized with 37 canonical, unique SunPM tags and strict UTF-8 without BOM.
-- 🏭 **Five-Pillar Production Registry Audit Suite (`scripts/validate_production.py`)**:
-  - Full automated validation of **1,193 production definition files** (100% compliant) across 5 non-negotiable pillars: exact 11-column header, sequential 1-based indexing, valid Modbus address ranges (0..65535), zero duplicate tags, and strict UTF-8 without BOM.
+- 🏭 **Five-Pillar Production Registry Audit Suite & Range Consolidation (`scripts/validate_production.py`, `DefFileGenerator/versioning.py`)**:
+  - Standardized `<Manufacturer>/<Range>/{WebdynSunPM/*.csv, WebdynSun/*.ini, sources/, VERSIONS.json}` architecture consolidating clones into **637 WebdynSunPM CSVs** (`227,486` registers) and **639 WebdynSun INI companions** across **134 manufacturers**, 100% compliant across header, 1-based indexing, Modbus address bounds, unique canonical tags, and pure UTF-8 without BOM.
+  - Dynamic SemVer versioning (`VERSIONS.json`), automated `sources/README.md` with technical `NOTES.md` injection, and standardized catalog `README.md` indexes across all roots (`production/`, `Definitions/`, `generated_definitions/`, `tagged_definitions/`).
 - 🏛️ **Autonomous Engineering Audit & 29 Remediated Findings (FIND-001 through FIND-029)**:
   - Zero open in-scope defects across static analysis, typing, security, runtime, and packaging.
   - Test suite expanded to **3,542 automated tests (3,537 passed, 5 offline skipped, 0 failed)** with **92% statement coverage**.
@@ -661,6 +666,10 @@ This repository is governed by the **Apollo-Standard Autonomous Constitution** (
 
 ## 📊 System Architecture & Pipeline
 
+<p align="center">
+  <img src="docs/images/webdynsunpm_deffilegenerator_pipeline.png" alt="DefFileGenerator to WebdynSunPM Pipeline" width="90%" />
+</p>
+
 ```text
 ┌────────────────────────────────────────────────────────┐
 │  Source Input: PDF, Excel (.xlsx), CSV, XML            │
@@ -704,7 +713,7 @@ This repository is governed by the **Apollo-Standard Autonomous Constitution** (
                             ▼
 ┌────────────────────────────────────────────────────────┐
 │  Output: WebdynSunPM Definition CSV                    │
-│  (UTF-8 with BOM, semicolon-delimited, 11 columns)     │
+│  (UTF-8 without BOM, CRLF, semicolon-delimited, 11 col)│
 └────────────────────────────────────────────────────────┘
 ```
 
@@ -812,11 +821,15 @@ uv build --offline
 | 📖 **[`QUICKSTART.md`](QUICKSTART.md)** | Practical walkthrough with real-world manufacturer file conversions (GoodWe, SMA, ABB). |
 | 📋 **[`docs/input-format.md`](docs/input-format.md)** | Technical reference for input columns, BITS compound rules, and data types. |
 | 🏛️ **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** | Architecture globale, taxonomie des 5 domaines, diagrammes de flux et règles de gouvernance. |
+| 🔌 **[`docs/WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md`](docs/WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md)** | Guide complet de câblage matériel WebdynSunPM (`Tx-/Tx+/Rx-/Rx+/Ω`), multi-bus RS-485, TCP & dépannage terrain. |
+| 🗺️ **[`docs/WIRING_DIAGRAMS_CATALOG.md`](docs/WIRING_DIAGRAMS_CATALOG.md)** | Atlas complet de **15 planches CAD HD** et **45+ fabricants** (compteurs, sondes météo, onduleurs, passerelles `:502`, BESS). |
+| 🗂️ **[`docs/PROJECT_ORGANIZATION.md`](docs/PROJECT_ORGANIZATION.md)** | Uniform `<Manufacturer>/<Range>/{WebdynSunPM, WebdynSun, sources, VERSIONS.json}` spec & `.csv`/`.ini` formats. |
 | 🗺️ **[`docs/DIRECTORY_TAXONOMY.md`](docs/DIRECTORY_TAXONOMY.md)** | Cartographie détaillée et rôle de chaque répertoire du projet. |
+| ☀️ **[`docs/KIPP_ZONEN_ECOSYSTEM_GUIDE.md`](docs/KIPP_ZONEN_ECOSYSTEM_GUIDE.md)** | Complete Kipp & Zonen wiring (`SMP10` 8-wire cable, `RT1`, `DustIQ`) & RS-485 (`19200 8E1`) reference. |
 | 🛡️ **[`docs/security.md`](docs/security.md)** | In-depth security model, CSV injection defense, and automation protections. |
 | 📑 **[`docs/WEBDYN_TAGS_REFERENCE.md`](docs/WEBDYN_TAGS_REFERENCE.md)** | Official SunPM tag dictionary & supervisory telemetry reference. |
 | 🔋 **[`docs/RAPPORT_TECHNIQUE_MARS_RENEWABLE.md`](docs/RAPPORT_TECHNIQUE_MARS_RENEWABLE.md)** | Technical report on Mars Renewable BESS Local Controller V7.0 definition generation. |
-| ⚡ **[`docs/RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md`](docs/RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md)** | Technical report on FoxESS P3/H3 Pro Inverters & Storage integration. |
+| ⚡ **[`docs/RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md`](docs/RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md)** | Technical report on FoxESS P3/H3 Pro Inverters & Storage integration (see also [`docs/FOXESS_RANGE_ARBITRATION.md`](docs/FOXESS_RANGE_ARBITRATION.md)). |
 | 📊 **[`docs/RAPPORT_AUDIT_DOCUMENTS_TECHNIQUES_WEBDYN.md`](docs/RAPPORT_AUDIT_DOCUMENTS_TECHNIQUES_WEBDYN.md)** | Detailed audit of technical vendor documentation conversions. |
 | 📋 **[`docs/audit/PLAN.md`](docs/audit/PLAN.md)** | Apollo engineering plan, phases, and milestone tracking. |
 | 🗺️ **[`docs/audit/REVIEW_MATRIX.md`](docs/audit/REVIEW_MATRIX.md)** | Codebase file review matrix and verification mapping. |
@@ -837,10 +850,11 @@ L'arborescence du projet est structurée en **5 domaines fonctionnels étanches*
 ```text
 DefFileGenerator/
 ├── 🏭 1. RÉFÉRENTIEL MAÎTRE DE PRODUCTION (Single Source of Truth)
-│   └── production/                 # 1 194 fichiers CSV 100% conformes aux 5 Piliers Apollo
+│   └── production/                 # 637 CSV WebdynSunPM + 639 INI WebdynSun (134 fabricants, 100% 5 Piliers)
 │       ├── CATALOG.json            # Index complet de recherche (catégories, fabricants, tags)
 │       ├── SOURCES.md              # Matrice de traçabilité liant chaque modèle à sa doc source
-│       └── README.md               # Guide d'utilisation et règles de certification
+│       ├── README.md               # Inventaire dynamique et comptage par préfixe/fabricant
+│       └── <Fabricant>/<Gamme>/    # WebdynSunPM/*.csv, WebdynSun/*.ini, VERSIONS.json, sources/{README.md, NOTES.md}
 │
 ├── 📚 2. SOURCES TECHNIQUES OFFICIELLES (Vérité Terrain)
 │   └── sources/                    # 110 documents officiels (PDF, XLSX, HTML)
@@ -865,9 +879,9 @@ DefFileGenerator/
 │       └── static/                 # Interface WebdynSunPM Studio (conversion, diff, monitoring)
 │
 ├── 🔄 4. SAS DE TRANSITION & BUNDLES DÉDIÉS
-│   ├── generated_definitions/      # Sas d'extraction brute des parseurs (staging raw)
-│   ├── tagged_definitions/         # Sas de qualification sémantique SunPM
-│   ├── Definitions/                # Miroir historique et rétrocompatibilité multi-sites (701 fichiers)
+│   ├── generated_definitions/      # Sas d'extraction brute non taguée (999 CSV / 1 001 INI)
+│   ├── tagged_definitions/         # Sas de qualification sémantique SunPM (982 CSV / 984 INI)
+│   ├── Definitions/                # Miroir historique et rétrocompatibilité multi-sites (287 CSV / 287 INI)
 │   ├── definitions_history/        # Magasin d'objets immuables CAS (versioning web type Git)
 │   └── *_Definitions/              # Bundles de livraison dédiés (Dyness, FoxESS, Mars, X7)
 │

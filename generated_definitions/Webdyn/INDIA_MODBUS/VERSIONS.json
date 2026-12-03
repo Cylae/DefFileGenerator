@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "INDIA_MODBUS",
+  "updated_at": "2026-11-26T09:21:17+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Webdyn_INDIA_MODBUS_Generic.csv": {
+      "file": "WebdynSunPM/INV_Webdyn_INDIA_MODBUS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9a5839c447b5e355be54259d09273673e63e7a3dd62d23f13b975efe351092de",
+      "size_bytes": 16911,
+      "register_count": 296,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9a5839c447b5e355be54259d09273673e63e7a3dd62d23f13b975efe351092de",
+          "size_bytes": 16911,
+          "register_count": 296,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Webdyn_INDIA_MODBUS_Generic.ini": {
+      "file": "WebdynSun/INV_Webdyn_INDIA_MODBUS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "514a5f50f8424c098f384b30ba305751fc7ce95442e6f06ee67603a768f5d914",
+      "size_bytes": 12399,
+      "register_count": 296,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "514a5f50f8424c098f384b30ba305751fc7ce95442e6f06ee67603a768f5d914",
+          "size_bytes": 12399,
+          "register_count": 296,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

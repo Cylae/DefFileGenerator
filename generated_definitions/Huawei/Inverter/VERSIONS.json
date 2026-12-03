@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Huawei",
+  "range": "Inverter",
+  "updated_at": "2026-11-26T09:21:10+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Huawei_Inverter_Generic.csv": {
+      "file": "WebdynSunPM/INV_Huawei_Inverter_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "ea2ed8f178fa0a09545eb8b95f311afebb666e6c439096650342fd46c0ce1216",
+      "size_bytes": 5270,
+      "register_count": 87,
+      "updated_at": "2026-11-26T09:21:10+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ea2ed8f178fa0a09545eb8b95f311afebb666e6c439096650342fd46c0ce1216",
+          "size_bytes": 5270,
+          "register_count": 87,
+          "updated_at": "2026-11-26T09:21:10+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Huawei_Inverter_Generic.ini": {
+      "file": "WebdynSun/INV_Huawei_Inverter_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e506035afe09a6622b81eea99b0086358eaadf91a8595e6dd3f1bd48522d4b46",
+      "size_bytes": 3659,
+      "register_count": 87,
+      "updated_at": "2026-11-26T09:21:10+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e506035afe09a6622b81eea99b0086358eaadf91a8595e6dd3f1bd48522d4b46",
+          "size_bytes": 3659,
+          "register_count": 87,
+          "updated_at": "2026-11-26T09:21:10+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

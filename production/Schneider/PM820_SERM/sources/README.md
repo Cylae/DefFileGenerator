@@ -2,15 +2,25 @@
 
 Source documentation and traceability manifest for **Schneider / PM820_SERM**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_Schneider_PM820_SERM_Generic.csv` | `WebdynSun/MET_Schneider_PM820_SERM_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_Schneider_PM820_SERM_Generic.ini` | `WebdynSun` | `v1.0.0` | 10 | `03c19cebcf01723e` |
+| `WebdynSunPM/MET_Schneider_PM820_SERM_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 14 | `cdca00ba453bff8d` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_Schneider_PM820_SERM.csv`, `OTH_Schneider_PM820_SERM.csv`
-- **WebdynSun (`.ini`)**: `MET_Schneider_PM820_SERM.ini`, `OTH_Schneider_PM820_SERM.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_Schneider_PM820_SERM_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_Schneider_PM820_SERM_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `iem2050_series_user_manual_table.pdf` | 1930702 | `3c7f0cb6621c5fdbf14fbdb0d4552e0a2a0922fbc7360f6d760701ac73268e70` |
-| `pl_meter710_user_manual.pdf` | 1312762 | `b9a10357526b843b04a2efc2647541405752892c69e2c6fb6b706db67bf93dc2` |
-| `User Manual Easergy P5 Communication_P5_EN_M_44A (005).pdf` | 6231368 | `a8bea8e198c13836a4d926d4e682db5d0561cbcd580756e7286644d1288e649d` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

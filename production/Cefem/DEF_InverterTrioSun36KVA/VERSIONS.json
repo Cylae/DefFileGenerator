@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Cefem",
+  "range": "DEF_InverterTrioSun36KVA",
+  "updated_at": "2026-11-26T09:20:57+00:00",
+  "sources": [
+    {
+      "filename": "DEF_InverterTrioSun36KVA(FichierFourniParCEFEM).CSV",
+      "size_bytes": 3448,
+      "sha256": "03d310cb6991412abd0c265d4157725880d50a3461364c704b319cb6275b8b13"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Cefem_DEF_InverterTrioSun36KVA_Generic.csv": {
+      "file": "WebdynSunPM/INV_Cefem_DEF_InverterTrioSun36KVA_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0f315ba3790fdda91be874711b5f4a65bc83b49e101a5558ed7b66e62677dc97",
+      "size_bytes": 3032,
+      "register_count": 55,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [
+        "DEF_InverterTrioSun36KVA(FichierFourniParCEFEM).CSV"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0f315ba3790fdda91be874711b5f4a65bc83b49e101a5558ed7b66e62677dc97",
+          "size_bytes": 3032,
+          "register_count": 55,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "DEF_InverterTrioSun36KVA(FichierFourniParCEFEM).CSV"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Cefem_DEF_InverterTrioSun36KVA_Generic.ini": {
+      "file": "WebdynSun/INV_Cefem_DEF_InverterTrioSun36KVA_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b2d9d19ad36cbd0598b32c9960fdc2bbdb41cc1f2d239b8880c28ca2e8fb1d38",
+      "size_bytes": 2378,
+      "register_count": 55,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [
+        "DEF_InverterTrioSun36KVA(FichierFourniParCEFEM).CSV"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b2d9d19ad36cbd0598b32c9960fdc2bbdb41cc1f2d239b8880c28ca2e8fb1d38",
+          "size_bytes": 2378,
+          "register_count": 55,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "DEF_InverterTrioSun36KVA(FichierFourniParCEFEM).CSV"
+          ]
+        }
+      ]
+    }
+  }
+}

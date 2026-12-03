@@ -2,10 +2,25 @@
 
 Source documentation and traceability manifest for **Kehua / Modbus_ThreePhase**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `KEHUA SPI threephased series communication protocol.pdf` | 368805 | `e2ad4243cc4b469ca36975f16162842a97cfb832eda82fbc0549e078ede488cd` | `WebdynSunPM/INV_Kehua_Modbus_ThreePhase_Generic.csv` | `WebdynSun/INV_Kehua_Modbus_ThreePhase_Generic.ini` |
+| `SPI5-60K-B Three-phase PV Grid-connected String Inverter Monitoring Protocol 011.pdf` | 1805613 | `a8195affa8bfe12770593ce94c787224d4c94e8fb7fc6af490da3a930df8977a` | `WebdynSunPM/INV_Kehua_Modbus_ThreePhase_Generic.csv` | `WebdynSun/INV_Kehua_Modbus_ThreePhase_Generic.ini` |
+| `Three-phase Power Conversion System Modbus Monitor Protocol_004.pdf` | 1579870 | `7537b48a73a232633e8644dbf0d0d389fa96d543dcda2049f296ebdcda78b3fc` | `WebdynSunPM/INV_Kehua_Modbus_ThreePhase_Generic.csv` | `WebdynSun/INV_Kehua_Modbus_ThreePhase_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Kehua_Modbus_ThreePhase_Generic.ini` | `WebdynSun` | `v1.0.0` | 33 | `d1464cf74e3ab851` |
+| `WebdynSunPM/INV_Kehua_Modbus_ThreePhase_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 33 | `f24623cd1ec9f75f` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Kehua_Modbus_ThreePhase.csv`, `OTH_Kehua_Modbus_ThreePhase.csv`
-- **WebdynSun (`.ini`)**: `INV_Kehua_Modbus_ThreePhase.ini`, `OTH_Kehua_Modbus_ThreePhase.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Kehua_Modbus_ThreePhase_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Kehua_Modbus_ThreePhase_Generic.ini`
 
 ## Source Documents
 

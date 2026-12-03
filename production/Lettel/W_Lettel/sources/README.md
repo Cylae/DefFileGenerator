@@ -2,15 +2,25 @@
 
 Source documentation and traceability manifest for **Lettel / W_Lettel**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_Lettel_W_Lettel_Generic.csv` | `WebdynSun/MET_Lettel_W_Lettel_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_Lettel_W_Lettel_Generic.ini` | `WebdynSun` | `v1.0.0` | 204 | `43656509a6dd876f` |
+| `WebdynSunPM/MET_Lettel_W_Lettel_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 241 | `33bb05e93ed54c08` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_Lettel_W_Lettel_MCX4-34V-FLOAT.csv`, `MET_Lettel_W_Lettel_MCX4-34V-INT.csv`
-- **WebdynSun (`.ini`)**: `MET_Lettel_W_Lettel_MCX4-34V-FLOAT.ini`, `MET_Lettel_W_Lettel_MCX4-34V-INT.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_Lettel_W_Lettel_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_Lettel_W_Lettel_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `MAP6-8RJ_table_modbus_float.pdf` | 1769667 | `5dbbdc13df0f6673433fbb026bb69588180365af48dbfdf9006743e7a10e3f0f` |
-| `mcx4-34v_table_modbus_en.pdf` | 177596 | `694c4b619ae9244103e5e9ad84a4ea75e4c3e304484c3482c9ef8b1121ee3ffc` |
-| `mcx4-34v_table_modbus_fr.pdf` | 174544 | `59fb6837e9ff0078e86bce9c0fdb19ba39e69225e67ac6a09194acc32f9eafdc` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

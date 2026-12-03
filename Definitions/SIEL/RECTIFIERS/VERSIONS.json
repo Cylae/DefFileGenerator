@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SIEL",
+  "range": "RECTIFIERS",
+  "updated_at": "2026-11-26T09:21:05+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SIEL_RECTIFIERS_Generic.csv": {
+      "file": "WebdynSunPM/INV_SIEL_RECTIFIERS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "3cabbf9b453ec0f53997196f2f57a0ebaddac126df652beda7752a0492f4ce4e",
+      "size_bytes": 1402,
+      "register_count": 19,
+      "updated_at": "2026-11-26T09:21:05+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3cabbf9b453ec0f53997196f2f57a0ebaddac126df652beda7752a0492f4ce4e",
+          "size_bytes": 1402,
+          "register_count": 19,
+          "updated_at": "2026-11-26T09:21:05+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SIEL_RECTIFIERS_Generic.ini": {
+      "file": "WebdynSun/INV_SIEL_RECTIFIERS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "205a3caccde5b10413e6954a798f5181f46b7253644f9abbf83ce6b423f1cab8",
+      "size_bytes": 1443,
+      "register_count": 19,
+      "updated_at": "2026-11-26T09:21:05+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "205a3caccde5b10413e6954a798f5181f46b7253644f9abbf83ce6b423f1cab8",
+          "size_bytes": 1443,
+          "register_count": 19,
+          "updated_at": "2026-11-26T09:21:05+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

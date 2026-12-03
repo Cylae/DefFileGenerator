@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **MCI / contax_1m**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_MCI_contax_1m_Generic.csv` | `WebdynSun/OTH_MCI_contax_1m_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_MCI_contax_1m_Generic.ini` | `WebdynSun` | `v1.0.0` | 32 | `cbdf9819437c6ada` |
+| `WebdynSunPM/OTH_MCI_contax_1m_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 32 | `999c5d5ccc6ce876` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_MCI_contax_1m_100a_031277_mapping_Modbus_20102017.csv`
-- **WebdynSun (`.ini`)**: `OTH_MCI_contax_1m_100a_031277_mapping_Modbus_20102017.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_MCI_contax_1m_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_MCI_contax_1m_Generic.ini`
 
 ## Source Documents
 

@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "M70A_COM01.20",
+  "updated_at": "2026-11-26T09:20:57+00:00",
+  "sources": [
+    {
+      "filename": "M70A_COM01.20.xlsx",
+      "size_bytes": 48598,
+      "sha256": "6213954085a7370187cdbcb6359fa9957e885714b34ffef5d1dbf84ffef9c92c"
+    },
+    {
+      "filename": "M70AFLEX_COM01.28.xlsx",
+      "size_bytes": 48602,
+      "sha256": "f9fd5d1613244c275b04c273fc4401a0fbfeb8ff4ed11f39ea21745db18e5df9"
+    },
+    {
+      "filename": "~$M70A_COM01.20.xlsx",
+      "size_bytes": 165,
+      "sha256": "192a77926f8f827bbef213c3fd8f9887ba4142e308fe676c1b18f9d39183472e"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Delta_M70A_COM01.20_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Delta_M70A_COM01.20_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "39f5c43bd41380dd7b8e607ed1eae343bcc65c08488adb60b13d6ddb09214860",
+      "size_bytes": 50865,
+      "register_count": 999,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [
+        "M70A_COM01.20.xlsx",
+        "M70AFLEX_COM01.28.xlsx",
+        "~$M70A_COM01.20.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "39f5c43bd41380dd7b8e607ed1eae343bcc65c08488adb60b13d6ddb09214860",
+          "size_bytes": 50865,
+          "register_count": 999,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "M70A_COM01.20.xlsx",
+            "M70AFLEX_COM01.28.xlsx",
+            "~$M70A_COM01.20.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Delta_M70A_COM01.20_Generic.ini": {
+      "file": "WebdynSun/OTH_Delta_M70A_COM01.20_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6b284e557f31b5e81127503b9d35e0c9330e27d6401b87d789f00f82a6988eaa",
+      "size_bytes": 42222,
+      "register_count": 999,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [
+        "M70A_COM01.20.xlsx",
+        "M70AFLEX_COM01.28.xlsx",
+        "~$M70A_COM01.20.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6b284e557f31b5e81127503b9d35e0c9330e27d6401b87d789f00f82a6988eaa",
+          "size_bytes": 42222,
+          "register_count": 999,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "M70A_COM01.20.xlsx",
+            "M70AFLEX_COM01.28.xlsx",
+            "~$M70A_COM01.20.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}
