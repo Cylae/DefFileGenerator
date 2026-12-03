@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "FoxESS",
+  "range": "R_Series",
+  "updated_at": "2026-12-01T15:27:05+00:00",
+  "sources": [
+    {
+      "filename": "FoxESS RSeries xml file.xml",
+      "size_bytes": 83959,
+      "sha256": "fba976c98f368520eeac1d5dd24f84ea658a48e97e862beee914052ef30a1941"
+    },
+    {
+      "filename": "FR-R-Series-Datasheet-4.20.pdf",
+      "size_bytes": 348542,
+      "sha256": "7386c63d3c1500ab963ad85861926ac8e5afb25091a72011622585e0f4c9c52a"
+    },
+    {
+      "filename": "RSeries - Sunspec_Modbus_FOXESS_V1.06.pdf",
+      "size_bytes": 533339,
+      "sha256": "4c347d2a950f2b602653b9118b2f32e3c4a726aad8d03ccdaccd263a19c43a04"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_FoxESS_R_Series_Generic.csv": {
+      "file": "WebdynSunPM/INV_FoxESS_R_Series_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.2",
+      "sha256": "dd916a09a549fed06578ccc9c3490a2f746da477a4f54e1f2f33ab2618a03857",
+      "size_bytes": 52822,
+      "register_count": 757,
+      "updated_at": "2026-12-01T15:26:48+00:00",
+      "sources": [
+        "FoxESS RSeries xml file.xml",
+        "FR-R-Series-Datasheet-4.20.pdf",
+        "RSeries - Sunspec_Modbus_FOXESS_V1.06.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "93ff910d4e41e5cc11c1f90bfca6f25a303028751f37ff90afe31872844e37f9",
+          "size_bytes": 57563,
+          "register_count": 830,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "FoxESS RSeries xml file.xml",
+            "FR-R-Series-Datasheet-4.20.pdf",
+            "RSeries - Sunspec_Modbus_FOXESS_V1.06.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "92c286fbb0cedd4c2b07abcaea3ff34f372da8a177ae114753a1982f58858f53",
+          "size_bytes": 57044,
+          "register_count": 830,
+          "updated_at": "2026-11-27T12:59:44+00:00",
+          "sources": [
+            "FoxESS RSeries xml file.xml",
+            "FR-R-Series-Datasheet-4.20.pdf",
+            "RSeries - Sunspec_Modbus_FOXESS_V1.06.pdf"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "dd916a09a549fed06578ccc9c3490a2f746da477a4f54e1f2f33ab2618a03857",
+          "size_bytes": 52822,
+          "register_count": 757,
+          "updated_at": "2026-12-01T15:26:48+00:00",
+          "sources": [
+            "FoxESS RSeries xml file.xml",
+            "FR-R-Series-Datasheet-4.20.pdf",
+            "RSeries - Sunspec_Modbus_FOXESS_V1.06.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_FoxESS_R_Series_Generic.ini": {
+      "file": "WebdynSun/INV_FoxESS_R_Series_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.2",
+      "sha256": "8deeede2cc6e314507ade3aee59d65f38092c4c9d4c90b0b9f1dc3edd8ca37f0",
+      "size_bytes": 39220,
+      "register_count": 757,
+      "updated_at": "2026-12-01T15:26:48+00:00",
+      "sources": [
+        "FoxESS RSeries xml file.xml",
+        "FR-R-Series-Datasheet-4.20.pdf",
+        "RSeries - Sunspec_Modbus_FOXESS_V1.06.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "763dd13d4868c82d06120c53c69fb6de45963b9249d4c94d4da829d54460f131",
+          "size_bytes": 42010,
+          "register_count": 830,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "FoxESS RSeries xml file.xml",
+            "FR-R-Series-Datasheet-4.20.pdf",
+            "RSeries - Sunspec_Modbus_FOXESS_V1.06.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "87eafadd96f6b1470310a8043c86ff96362c354f99e6a44e3b4eb494fb774ac9",
+          "size_bytes": 41579,
+          "register_count": 830,
+          "updated_at": "2026-11-27T12:59:44+00:00",
+          "sources": [
+            "FoxESS RSeries xml file.xml",
+            "FR-R-Series-Datasheet-4.20.pdf",
+            "RSeries - Sunspec_Modbus_FOXESS_V1.06.pdf"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "8deeede2cc6e314507ade3aee59d65f38092c4c9d4c90b0b9f1dc3edd8ca37f0",
+          "size_bytes": 39220,
+          "register_count": 757,
+          "updated_at": "2026-12-01T15:26:48+00:00",
+          "sources": [
+            "FoxESS RSeries xml file.xml",
+            "FR-R-Series-Datasheet-4.20.pdf",
+            "RSeries - Sunspec_Modbus_FOXESS_V1.06.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

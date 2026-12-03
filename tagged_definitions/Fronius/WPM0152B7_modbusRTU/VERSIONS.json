@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "WPM0152B7_modbusRTU",
+  "updated_at": "2026-11-27T13:04:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Fronius_WPM0152B7_modbusRTU_Generic.csv": {
+      "file": "WebdynSunPM/INV_Fronius_WPM0152B7_modbusRTU_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "05e75757903307ec13a444be9e412056d418eda875eeae02d98064e248192632",
+      "size_bytes": 10103,
+      "register_count": 184,
+      "updated_at": "2026-11-27T13:04:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "59408ad6bd44b45eee3146abfa85ce5fa51c54ccadb331a294dd3cb140cc92f6",
+          "size_bytes": 10145,
+          "register_count": 184,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "05e75757903307ec13a444be9e412056d418eda875eeae02d98064e248192632",
+          "size_bytes": 10103,
+          "register_count": 184,
+          "updated_at": "2026-11-27T13:04:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_WPM0152B7_modbusRTU_Generic.ini": {
+      "file": "WebdynSun/INV_Fronius_WPM0152B7_modbusRTU_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "b90bb2049062e972952b197983b5070ab63620182e9382af2a01db3161eb001e",
+      "size_bytes": 10527,
+      "register_count": 176,
+      "updated_at": "2026-11-27T13:04:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3bef0c843e0f714590613a8587e369c19f4e8ed37d8e82ba89b85a0820bad111",
+          "size_bytes": 10569,
+          "register_count": 176,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "b90bb2049062e972952b197983b5070ab63620182e9382af2a01db3161eb001e",
+          "size_bytes": 10527,
+          "register_count": 176,
+          "updated_at": "2026-11-27T13:04:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

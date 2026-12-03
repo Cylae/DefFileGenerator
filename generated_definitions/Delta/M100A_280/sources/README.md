@@ -2,12 +2,26 @@
 
 Source documentation and traceability manifest for **Delta / M100A_280**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `M100A_280_COM1.15.xlsx` | 49116 | `0d03d3198bbfefae45a12f2369f4bea5c45c010489ca09ae26bd5947aa444d3e` | `WebdynSunPM/OTH_Delta_M100A_280_Generic.csv` | `WebdynSun/OTH_Delta_M100A_280_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Delta_M100A_280_Generic.ini` | `WebdynSun` | `v1.0.0` | 1019 | `d4771e507d9dbebf` |
+| `WebdynSunPM/OTH_Delta_M100A_280_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 1019 | `9c81a0ea5b613a91` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Delta_M100A_280_COM1.15.csv`, `OTH_Delta_M100A_280_COM1.15_part10.csv`, `OTH_Delta_M100A_280_COM1.15_part13.csv`, `OTH_Delta_M100A_280_COM1.15_part14.csv`, `OTH_Delta_M100A_280_COM1.15_part15.csv`, `OTH_Delta_M100A_280_COM1.15_part16.csv`, `OTH_Delta_M100A_280_COM1.15_part17.csv`, `OTH_Delta_M100A_280_COM1.15_part18.csv`, `OTH_Delta_M100A_280_COM1.15_part19.csv`, `OTH_Delta_M100A_280_COM1.15_part20.csv`
-- **WebdynSun (`.ini`)**: `OTH_Delta_M100A_280_COM1.15.ini`, `OTH_Delta_M100A_280_COM1.15_part10.ini`, `OTH_Delta_M100A_280_COM1.15_part13.ini`, `OTH_Delta_M100A_280_COM1.15_part14.ini`, `OTH_Delta_M100A_280_COM1.15_part15.ini`, `OTH_Delta_M100A_280_COM1.15_part16.ini`, `OTH_Delta_M100A_280_COM1.15_part17.ini`, `OTH_Delta_M100A_280_COM1.15_part18.ini`, `OTH_Delta_M100A_280_COM1.15_part19.ini`, `OTH_Delta_M100A_280_COM1.15_part20.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Delta_M100A_280_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Delta_M100A_280_Generic.ini`
 
 ## Source Documents
 
-Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
-No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+| File | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `M100A_280_COM1.15.xlsx` | 49116 | `0d03d3198bbfefae45a12f2369f4bea5c45c010489ca09ae26bd5947aa444d3e` |

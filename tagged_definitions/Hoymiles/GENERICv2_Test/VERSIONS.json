@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Hoymiles",
+  "range": "GENERICv2_Test",
+  "updated_at": "2026-11-26T09:21:21+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/COM_Hoymiles_GENERICv2_Test_Generic.csv": {
+      "file": "WebdynSunPM/COM_Hoymiles_GENERICv2_Test_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "007db37e796238d2fca345ca6ca0f1a101d3266bd9cebffe6e0fe3afeacf35cb",
+      "size_bytes": 361057,
+      "register_count": 4860,
+      "updated_at": "2026-11-26T09:21:21+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "007db37e796238d2fca345ca6ca0f1a101d3266bd9cebffe6e0fe3afeacf35cb",
+          "size_bytes": 361057,
+          "register_count": 4860,
+          "updated_at": "2026-11-26T09:21:21+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/COM_Hoymiles_GENERICv2_Test_Generic.ini": {
+      "file": "WebdynSun/COM_Hoymiles_GENERICv2_Test_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c6f279d2cff4b1fbe353cb5de9d781b0600d6a9a09cac534720a3cd71c3591cf",
+      "size_bytes": 315010,
+      "register_count": 4759,
+      "updated_at": "2026-11-26T09:21:21+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c6f279d2cff4b1fbe353cb5de9d781b0600d6a9a09cac534720a3cd71c3591cf",
+          "size_bytes": 315010,
+          "register_count": 4759,
+          "updated_at": "2026-11-26T09:21:21+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

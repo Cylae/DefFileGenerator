@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "range": "SCHNEIDER_SEPAM",
+  "updated_at": "2026-11-26T09:21:14+00:00",
+  "sources": [
+    {
+      "filename": "Quick_start_Sepam_serie48.pdf",
+      "size_bytes": 466630,
+      "sha256": "9fe9f1ce87f50d43345a31fed8c8981ed13fbbc957c4dac9d1813f23e2e02640"
+    },
+    {
+      "filename": "Sepam série 48 Manuel d'utilisation 2017 SEPED303006FR.pdf",
+      "size_bytes": 3824499,
+      "sha256": "f1c467e945530922f2a5ceb4c6098a4dab2e129ea37db187cb503209296c57f0"
+    },
+    {
+      "filename": "Sepam série 48 Manuel d_utilisation 2017 SEPED303006FR.pdf",
+      "size_bytes": 3824499,
+      "sha256": "f1c467e945530922f2a5ceb4c6098a4dab2e129ea37db187cb503209296c57f0"
+    },
+    {
+      "filename": "Sepam.pdf",
+      "size_bytes": 548132,
+      "sha256": "37d572ce6a1521b46cae742c9a988b9466cea233674d41f612c5917606f7d8b8"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Schneider_SCHNEIDER_SEPAM_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Schneider_SCHNEIDER_SEPAM_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5861a9b489a45380086b448aafcf4d20f1bc61b3c26e16d523c5ca6e187e2d65",
+      "size_bytes": 2004,
+      "register_count": 31,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [
+        "Quick_start_Sepam_serie48.pdf",
+        "Sepam série 48 Manuel d'utilisation 2017 SEPED303006FR.pdf",
+        "Sepam série 48 Manuel d_utilisation 2017 SEPED303006FR.pdf",
+        "Sepam.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5861a9b489a45380086b448aafcf4d20f1bc61b3c26e16d523c5ca6e187e2d65",
+          "size_bytes": 2004,
+          "register_count": 31,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": [
+            "Quick_start_Sepam_serie48.pdf",
+            "Sepam série 48 Manuel d'utilisation 2017 SEPED303006FR.pdf",
+            "Sepam série 48 Manuel d_utilisation 2017 SEPED303006FR.pdf",
+            "Sepam.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Schneider_SCHNEIDER_SEPAM_Generic.ini": {
+      "file": "WebdynSun/OTH_Schneider_SCHNEIDER_SEPAM_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "380e932e6b81470053c07d72f6c9cc68dffb51022578bb61ef6f8dd16be8ee0c",
+      "size_bytes": 1838,
+      "register_count": 31,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [
+        "Quick_start_Sepam_serie48.pdf",
+        "Sepam série 48 Manuel d'utilisation 2017 SEPED303006FR.pdf",
+        "Sepam série 48 Manuel d_utilisation 2017 SEPED303006FR.pdf",
+        "Sepam.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "380e932e6b81470053c07d72f6c9cc68dffb51022578bb61ef6f8dd16be8ee0c",
+          "size_bytes": 1838,
+          "register_count": 31,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": [
+            "Quick_start_Sepam_serie48.pdf",
+            "Sepam série 48 Manuel d'utilisation 2017 SEPED303006FR.pdf",
+            "Sepam série 48 Manuel d_utilisation 2017 SEPED303006FR.pdf",
+            "Sepam.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

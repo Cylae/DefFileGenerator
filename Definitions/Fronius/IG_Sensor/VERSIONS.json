@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "IG_Sensor",
+  "updated_at": "2026-11-26T09:21:03+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Fronius_IG_Sensor_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Fronius_IG_Sensor_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "bcea1171e706af9b551b737745ea2aa64ac0655de4fc8727e72009ad5226ac5c",
+      "size_bytes": 2156,
+      "register_count": 45,
+      "updated_at": "2026-11-26T09:21:03+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bcea1171e706af9b551b737745ea2aa64ac0655de4fc8727e72009ad5226ac5c",
+          "size_bytes": 2156,
+          "register_count": 45,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Fronius_IG_Sensor_Generic.ini": {
+      "file": "WebdynSun/SEN_Fronius_IG_Sensor_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e31600237e279f39a3d8f31a91d8771b351d4429551e14dd2838f1988b2f3d1d",
+      "size_bytes": 1990,
+      "register_count": 45,
+      "updated_at": "2026-11-26T09:21:03+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e31600237e279f39a3d8f31a91d8771b351d4429551e14dd2838f1988b2f3d1d",
+          "size_bytes": 1990,
+          "register_count": 45,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

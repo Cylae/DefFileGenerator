@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Siel",
+  "range": "UPS_UNITS",
+  "updated_at": "2026-11-26T09:21:00+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Siel_UPS_UNITS_Generic.csv": {
+      "file": "WebdynSunPM/INV_Siel_UPS_UNITS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "43bde38feff15768a0c7c03a89fa9af6e91306d15ae7b0fc9305f02551833328",
+      "size_bytes": 969,
+      "register_count": 22,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "43bde38feff15768a0c7c03a89fa9af6e91306d15ae7b0fc9305f02551833328",
+          "size_bytes": 969,
+          "register_count": 22,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Siel_UPS_UNITS_Generic.ini": {
+      "file": "WebdynSun/INV_Siel_UPS_UNITS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "aa5ec09491246a02cedc17807941910caaf68327712df51bd0a0a0669bfc9163",
+      "size_bytes": 950,
+      "register_count": 22,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "aa5ec09491246a02cedc17807941910caaf68327712df51bd0a0a0669bfc9163",
+          "size_bytes": 950,
+          "register_count": 22,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

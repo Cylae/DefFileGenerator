@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Siel / WINDWAVE**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Siel_WINDWAVE_Generic.csv` | `WebdynSun/INV_Siel_WINDWAVE_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Siel_WINDWAVE_Generic.ini` | `WebdynSun` | `v1.0.0` | 21 | `8d0c627f58730fa2` |
+| `WebdynSunPM/INV_Siel_WINDWAVE_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 21 | `e5a1e6a30b4c7014` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Siel_WINDWAVE.csv`
-- **WebdynSun (`.ini`)**: `INV_Siel_WINDWAVE.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Siel_WINDWAVE_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Siel_WINDWAVE_Generic.ini`
 
 ## Source Documents
 

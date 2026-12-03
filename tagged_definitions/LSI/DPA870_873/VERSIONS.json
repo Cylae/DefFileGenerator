@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "LSI",
+  "range": "DPA870_873",
+  "updated_at": "2026-11-26T09:21:23+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_LSI_DPA870_873_Generic.csv": {
+      "file": "WebdynSunPM/SEN_LSI_DPA870_873_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f23890638244e05ec286e453e5af8f090d5290916318c474039c67140b6bfb9a",
+      "size_bytes": 2187,
+      "register_count": 30,
+      "updated_at": "2026-11-26T09:21:23+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f23890638244e05ec286e453e5af8f090d5290916318c474039c67140b6bfb9a",
+          "size_bytes": 2187,
+          "register_count": 30,
+          "updated_at": "2026-11-26T09:21:23+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_LSI_DPA870_873_Generic.ini": {
+      "file": "WebdynSun/SEN_LSI_DPA870_873_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "383d1095edaab041f1fa442315e4d39035467ed2f6681111b82157efa7979fe7",
+      "size_bytes": 2043,
+      "register_count": 30,
+      "updated_at": "2026-11-26T09:21:23+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "383d1095edaab041f1fa442315e4d39035467ed2f6681111b82157efa7979fe7",
+          "size_bytes": 2043,
+          "register_count": 30,
+          "updated_at": "2026-11-26T09:21:23+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

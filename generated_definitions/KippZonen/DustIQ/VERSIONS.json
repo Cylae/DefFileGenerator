@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "KippZonen",
+  "range": "DustIQ",
+  "updated_at": "2026-11-27T11:14:08+00:00",
+  "sources": [
+    {
+      "filename": "DustIQ_hand-out_V1808.pdf",
+      "size_bytes": 1664336,
+      "sha256": "a58ebfbc3020276c45857ceee09d2e5ba48f98d379803bdcfe17cb3333a7bd90"
+    },
+    {
+      "filename": "SmartExplorer_software_manual.pdf",
+      "size_bytes": 3810889,
+      "sha256": "3ba8f02905af986fcf79645c47e5ee2c69b149c0e85a01e606a0ac135b56e4e1"
+    },
+    {
+      "filename": "User_manual_DustIQ_0386900_model_201807-01.pdf",
+      "size_bytes": 2562352,
+      "sha256": "8423ba0d15c3a4e87fc8144dcc661a8827506ac49156477f4fdc672b33e9ba05"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_KippZonen_DustIQ_Generic.csv": {
+      "file": "WebdynSunPM/SEN_KippZonen_DustIQ_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "329f7fbf886875b69bbbaf8fd6100c5f86e2a084a8c527e5f32d07cd473f60dc",
+      "size_bytes": 1101,
+      "register_count": 19,
+      "updated_at": "2026-11-26T09:21:12+00:00",
+      "sources": [
+        "DustIQ_hand-out_V1808.pdf",
+        "SmartExplorer_software_manual.pdf",
+        "User_manual_DustIQ_0386900_model_201807-01.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "329f7fbf886875b69bbbaf8fd6100c5f86e2a084a8c527e5f32d07cd473f60dc",
+          "size_bytes": 1101,
+          "register_count": 19,
+          "updated_at": "2026-11-26T09:21:12+00:00",
+          "sources": [
+            "User_manual_DustIQ_0386900_model_201807-01.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_KippZonen_DustIQ_Generic.ini": {
+      "file": "WebdynSun/SEN_KippZonen_DustIQ_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "91223b708acc6bec9463ae4474482502cd074644b0762fc9c75c9a91a7e420b5",
+      "size_bytes": 1199,
+      "register_count": 19,
+      "updated_at": "2026-11-26T09:21:12+00:00",
+      "sources": [
+        "DustIQ_hand-out_V1808.pdf",
+        "SmartExplorer_software_manual.pdf",
+        "User_manual_DustIQ_0386900_model_201807-01.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "91223b708acc6bec9463ae4474482502cd074644b0762fc9c75c9a91a7e420b5",
+          "size_bytes": 1199,
+          "register_count": 19,
+          "updated_at": "2026-11-26T09:21:12+00:00",
+          "sources": [
+            "User_manual_DustIQ_0386900_model_201807-01.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "range": "Schneider_EM1200",
+  "updated_at": "2026-11-26T09:21:25+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Schneider_Schneider_EM1200_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Schneider_Schneider_EM1200_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "bbaf4845c18642e021969f0da98f47a27ccf730a5a70be619c0f990af6829956",
+      "size_bytes": 6489,
+      "register_count": 95,
+      "updated_at": "2026-11-26T09:21:25+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bbaf4845c18642e021969f0da98f47a27ccf730a5a70be619c0f990af6829956",
+          "size_bytes": 6489,
+          "register_count": 95,
+          "updated_at": "2026-11-26T09:21:25+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Schneider_Schneider_EM1200_Generic.ini": {
+      "file": "WebdynSun/OTH_Schneider_Schneider_EM1200_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c6bbfb4719773abd919c6c7ac1f73503eb27a59acb9d1fd15c75ae78179e04ba",
+      "size_bytes": 5620,
+      "register_count": 95,
+      "updated_at": "2026-11-26T09:21:25+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c6bbfb4719773abd919c6c7ac1f73503eb27a59acb9d1fd15c75ae78179e04ba",
+          "size_bytes": 5620,
+          "register_count": 95,
+          "updated_at": "2026-11-26T09:21:25+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

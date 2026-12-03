@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Legrand",
+  "range": "Nemo96HDLe",
+  "updated_at": "2026-11-26T09:20:59+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Legrand_Nemo96HDLe_Generic.csv": {
+      "file": "WebdynSunPM/MET_Legrand_Nemo96HDLe_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "eacc41c354a8c7c6d458671216a86c2d8796653f3c2e870e730bf45eb87af828",
+      "size_bytes": 20483,
+      "register_count": 302,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "eacc41c354a8c7c6d458671216a86c2d8796653f3c2e870e730bf45eb87af828",
+          "size_bytes": 20483,
+          "register_count": 302,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Legrand_Nemo96HDLe_Generic.ini": {
+      "file": "WebdynSun/MET_Legrand_Nemo96HDLe_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e476be1a22e2d38f77719eea080d7b45fc3f3dd2e973c59d9a02da0ac10ad4fc",
+      "size_bytes": 19362,
+      "register_count": 302,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e476be1a22e2d38f77719eea080d7b45fc3f3dd2e973c59d9a02da0ac10ad4fc",
+          "size_bytes": 19362,
+          "register_count": 302,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

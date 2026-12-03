@@ -1,11 +1,24 @@
-# BENDER - ISO Sources
+# Bender - ISO Sources
 
-Source documentation and traceability manifest for **BENDER / ISO**.
+Source documentation and traceability manifest for **Bender / ISO**.
+
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_BENDER_ISO_Generic.csv` | `WebdynSun/MET_BENDER_ISO_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_BENDER_ISO_Generic.ini` | `WebdynSun` | `v1.0.1` | 26 | `baf8e27969f32dd3` |
+| `WebdynSunPM/MET_BENDER_ISO_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 26 | `e72b4cde5a884394` |
 
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_BENDER_ISOMETER.csv`
-- **WebdynSun (`.ini`)**: `MET_BENDER_ISOMETER.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_BENDER_ISO_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_BENDER_ISO_Generic.ini`
 
 ## Source Documents
 

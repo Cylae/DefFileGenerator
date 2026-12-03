@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "Sunspec_forM30-50AandM88H",
+  "updated_at": "2026-11-27T13:04:02+00:00",
+  "sources": [
+    {
+      "filename": "Sunspec_forM30-50AandM88H_170120_fromDelta.xlsx",
+      "size_bytes": 27099,
+      "sha256": "3df83422212ff435c959dac09732b83862ccb996269c10be095626fa71fb6238"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Delta_Sunspec_forM30-50AandM88H_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Delta_Sunspec_forM30-50AandM88H_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "fe0d8adb6996612f059340b51371df5f6f19cfd63b9f40f32d205e7e161534a7",
+      "size_bytes": 2205,
+      "register_count": 45,
+      "updated_at": "2026-11-27T13:04:02+00:00",
+      "sources": [
+        "Sunspec_forM30-50AandM88H_170120_fromDelta.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f7040b3aad57bb501ad9417461ee098de5a4f13b8c9554e14444822f8b12841b",
+          "size_bytes": 2293,
+          "register_count": 45,
+          "updated_at": "2026-11-26T09:21:08+00:00",
+          "sources": [
+            "Sunspec_forM30-50AandM88H_170120_fromDelta.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "fe0d8adb6996612f059340b51371df5f6f19cfd63b9f40f32d205e7e161534a7",
+          "size_bytes": 2205,
+          "register_count": 45,
+          "updated_at": "2026-11-27T13:04:02+00:00",
+          "sources": [
+            "Sunspec_forM30-50AandM88H_170120_fromDelta.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Delta_Sunspec_forM30-50AandM88H_Generic.ini": {
+      "file": "WebdynSun/OTH_Delta_Sunspec_forM30-50AandM88H_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "9d8e8fc4df4c44beea6050e0f02f63abab41b55e49f188ed55b7c9a823e19f57",
+      "size_bytes": 1733,
+      "register_count": 45,
+      "updated_at": "2026-11-27T13:04:02+00:00",
+      "sources": [
+        "Sunspec_forM30-50AandM88H_170120_fromDelta.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1e9c96086e59916495ecefd36ae4f2bddf8a8c65ab799d9d0790dafa7d6d9198",
+          "size_bytes": 1821,
+          "register_count": 45,
+          "updated_at": "2026-11-26T09:21:08+00:00",
+          "sources": [
+            "Sunspec_forM30-50AandM88H_170120_fromDelta.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "9d8e8fc4df4c44beea6050e0f02f63abab41b55e49f188ed55b7c9a823e19f57",
+          "size_bytes": 1733,
+          "register_count": 45,
+          "updated_at": "2026-11-27T13:04:02+00:00",
+          "sources": [
+            "Sunspec_forM30-50AandM88H_170120_fromDelta.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

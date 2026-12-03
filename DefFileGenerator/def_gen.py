@@ -2094,6 +2094,9 @@ class Generator:
                     if isinstance(output, str):
                         os.replace(temp_path, os.path.abspath(output))
                         temp_path = None
+                        from DefFileGenerator.versioning import sync_versioning_for_output
+
+                        sync_versioning_for_output(output)
                     else:
                         with open(temp_path, encoding="utf-8", newline="") as staged:
                             while chunk := staged.read(65536):

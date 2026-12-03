@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Chint",
+  "range": "NM8N_MCCB",
+  "updated_at": "2026-11-26T09:21:19+00:00",
+  "sources": [
+    {
+      "filename": "NM8N Electronic type MCCB Communication Protocal-V1.8.pdf",
+      "size_bytes": 561204,
+      "sha256": "261c80a3a38d2a6ce45a8017514aa3d88d008e16c7c5b6a374235018f31ba1dd"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Chint_NM8N_MCCB_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Chint_NM8N_MCCB_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4f4781b0b81d45991ec7bf70370d5e3169e6c932fcd7517fcb94e0b587205ba8",
+      "size_bytes": 2160,
+      "register_count": 35,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [
+        "NM8N Electronic type MCCB Communication Protocal-V1.8.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4f4781b0b81d45991ec7bf70370d5e3169e6c932fcd7517fcb94e0b587205ba8",
+          "size_bytes": 2160,
+          "register_count": 35,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": [
+            "NM8N Electronic type MCCB Communication Protocal-V1.8.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Chint_NM8N_MCCB_Generic.ini": {
+      "file": "WebdynSun/OTH_Chint_NM8N_MCCB_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6b83c0fda13ca41c5bdb48f03007fdca49f0d21c13630d14282bea64713d5dd4",
+      "size_bytes": 2044,
+      "register_count": 35,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [
+        "NM8N Electronic type MCCB Communication Protocal-V1.8.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6b83c0fda13ca41c5bdb48f03007fdca49f0d21c13630d14282bea64713d5dd4",
+          "size_bytes": 2044,
+          "register_count": 35,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": [
+            "NM8N Electronic type MCCB Communication Protocal-V1.8.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

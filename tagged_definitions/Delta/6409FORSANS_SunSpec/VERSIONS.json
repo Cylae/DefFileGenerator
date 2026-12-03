@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "6409FORSANS_SunSpec",
+  "updated_at": "2026-11-27T13:04:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Delta_6409FORSANS_SunSpec_Generic.csv": {
+      "file": "WebdynSunPM/INV_Delta_6409FORSANS_SunSpec_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "3c18894cbeb6f54238df75a4c56beef16b8dfece09300b0cb3000f594453d0fa",
+      "size_bytes": 52831,
+      "register_count": 978,
+      "updated_at": "2026-11-27T13:04:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "19999f6c8a0fe775e5e382bc8a27ff0fd0d8b7485b09565d078a928ae32ec371",
+          "size_bytes": 53304,
+          "register_count": 978,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "3c18894cbeb6f54238df75a4c56beef16b8dfece09300b0cb3000f594453d0fa",
+          "size_bytes": 52831,
+          "register_count": 978,
+          "updated_at": "2026-11-27T13:04:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Delta_6409FORSANS_SunSpec_Generic.ini": {
+      "file": "WebdynSun/INV_Delta_6409FORSANS_SunSpec_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "8ddeffe672c0205b40f5ec272bbc751f55312790515eefcb90f2533d9b27c3ef",
+      "size_bytes": 53989,
+      "register_count": 972,
+      "updated_at": "2026-11-27T13:04:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "137abcc2be1858a8f03b2ada445e12abb3f7b7ba195a36b2fb4319339cc26c7d",
+          "size_bytes": 54462,
+          "register_count": 972,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "8ddeffe672c0205b40f5ec272bbc751f55312790515eefcb90f2533d9b27c3ef",
+          "size_bytes": 53989,
+          "register_count": 972,
+          "updated_at": "2026-11-27T13:04:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

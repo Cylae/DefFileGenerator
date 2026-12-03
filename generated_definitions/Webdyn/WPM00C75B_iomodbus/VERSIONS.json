@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "WPM00C75B_iomodbus",
+  "updated_at": "2026-11-26T09:21:17+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Webdyn_WPM00C75B_iomodbus_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Webdyn_WPM00C75B_iomodbus_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "61371edd59c4e1137405fa761972dff67a0d2a379e3f0d975e2b64562e16c9fa",
+      "size_bytes": 324,
+      "register_count": 4,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "61371edd59c4e1137405fa761972dff67a0d2a379e3f0d975e2b64562e16c9fa",
+          "size_bytes": 324,
+          "register_count": 4,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Webdyn_WPM00C75B_iomodbus_Generic.ini": {
+      "file": "WebdynSun/OTH_Webdyn_WPM00C75B_iomodbus_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3d02e141f8d27bcf834572b669b299b1b95044e07cf98542326fbd6edd512bbb",
+      "size_bytes": 469,
+      "register_count": 4,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3d02e141f8d27bcf834572b669b299b1b95044e07cf98542326fbd6edd512bbb",
+          "size_bytes": 469,
+          "register_count": 4,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

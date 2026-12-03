@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **SAJ / PLUS_R5**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_SAJ_PLUS_R5_Generic.csv` | `WebdynSun/INV_SAJ_PLUS_R5_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_SAJ_PLUS_R5_Generic.ini` | `WebdynSun` | `v1.0.0` | 146 | `d5d01116aeba7774` |
+| `WebdynSunPM/INV_SAJ_PLUS_R5_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 146 | `43d79403d073b3e8` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_SAJ_PLUS_R5.csv`, `OTH_SAJ_PLUS_R5.csv`
-- **WebdynSun (`.ini`)**: `INV_SAJ_PLUS_R5.ini`, `OTH_SAJ_PLUS_R5.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_SAJ_PLUS_R5_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_SAJ_PLUS_R5_Generic.ini`
 
 ## Source Documents
 

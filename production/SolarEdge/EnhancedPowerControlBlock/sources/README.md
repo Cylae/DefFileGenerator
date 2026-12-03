@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **SolarEdge / EnhancedPowerControlBlock**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_SolarEdge_EnhancedPowerControlBlock_Generic.csv` | `WebdynSun/INV_SolarEdge_EnhancedPowerControlBlock_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_SolarEdge_EnhancedPowerControlBlock_Generic.ini` | `WebdynSun` | `v1.0.0` | 36 | `94747224891955a3` |
+| `WebdynSunPM/INV_SolarEdge_EnhancedPowerControlBlock_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 36 | `5e137ff9695a929c` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_SolarEdge_EnhancedPowerControlBlock.csv`, `OTH_SolarEdge_EnhancedPowerControlBlock.csv`
-- **WebdynSun (`.ini`)**: `INV_SolarEdge_EnhancedPowerControlBlock.ini`, `OTH_SolarEdge_EnhancedPowerControlBlock.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_SolarEdge_EnhancedPowerControlBlock_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_SolarEdge_EnhancedPowerControlBlock_Generic.ini`
 
 ## Source Documents
 

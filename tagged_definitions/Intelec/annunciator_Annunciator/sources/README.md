@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Intelec / annunciator_Annunciator**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_Intelec_annunciator_Annunciator_Generic.csv` | `WebdynSun/OTH_Intelec_annunciator_Annunciator_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Intelec_annunciator_Annunciator_Generic.ini` | `WebdynSun` | `v1.0.0` | 10 | `dc012229ab528501` |
+| `WebdynSunPM/OTH_Intelec_annunciator_Annunciator_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 10 | `122841211540f0ea` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Intelec_annunciator_Annunciator.csv`
-- **WebdynSun (`.ini`)**: `OTH_Intelec_annunciator_Annunciator.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Intelec_annunciator_Annunciator_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Intelec_annunciator_Annunciator_Generic.ini`
 
 ## Source Documents
 

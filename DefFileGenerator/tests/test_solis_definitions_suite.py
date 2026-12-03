@@ -72,3 +72,4 @@ def test_solis_generation(solis_engine: SolisDefinitionsEngine, tmp_path: Path) 
     for p in generated:
         assert p.exists()
         assert p.stat().st_size > 0
+        assert p.is_relative_to(tmp_path)

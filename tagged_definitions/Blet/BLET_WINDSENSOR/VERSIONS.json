@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Blet",
+  "range": "BLET_WINDSENSOR",
+  "updated_at": "2026-11-26T09:21:19+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Blet_BLET_WINDSENSOR_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Blet_BLET_WINDSENSOR_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "be40edb8ac55331803baa1ef9e18112b821ac40d7cd4f9433d85d2fc72ff2e98",
+      "size_bytes": 1838,
+      "register_count": 29,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "be40edb8ac55331803baa1ef9e18112b821ac40d7cd4f9433d85d2fc72ff2e98",
+          "size_bytes": 1838,
+          "register_count": 29,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Blet_BLET_WINDSENSOR_Generic.ini": {
+      "file": "WebdynSun/SEN_Blet_BLET_WINDSENSOR_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "05bf872320f4cc7ad2f045de7a2f050c76e304bda580f60515ecceac94b58bb6",
+      "size_bytes": 2158,
+      "register_count": 29,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "05bf872320f4cc7ad2f045de7a2f050c76e304bda580f60515ecceac94b58bb6",
+          "size_bytes": 2158,
+          "register_count": 29,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

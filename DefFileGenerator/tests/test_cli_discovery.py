@@ -4,6 +4,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
+import pytest
+
+from DefFileGenerator.discovery import document_fetcher
 from DefFileGenerator.discovery.models import (
     CanonicalEquipmentModel,
     CanonicalRegisterRecord,
@@ -17,6 +20,31 @@ from DefFileGenerator.discovery.models import (
 )
 from DefFileGenerator.discovery.orchestrator import AutonomousPipelineResult
 from DefFileGenerator.main import main
+
+
+@pytest.mark.parametrize("data", [b"", b"x" * 33])
+def test_discovery_rejects_out_of_budget_manual_document_before_dispatch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, data: bytes
+) -> None:
+    document = tmp_path / "source.csv"
+    document.write_bytes(data)
+    destination = tmp_path / "definition.csv"
+    monkeypatch.setattr(document_fetcher, "MAX_DOWNLOAD_BYTES", 32)
+
+    with (
+        patch(
+            "DefFileGenerator.discovery.orchestrator.WorkflowOrchestrator.run",
+            return_value=AutonomousPipelineResult(
+                success=False, status=ValidationStatus.FAILED_EXTRACTION, query="ABB M4M"
+            ),
+        ) as run,
+        pytest.raises(SystemExit) as exc,
+    ):
+        main(["discover", "ABB M4M", "--document", str(document), "-o", str(destination)])
+
+    assert exc.value.code == 1
+    run.assert_not_awaited()
+    assert not destination.exists()
 
 
 class TestCliDiscoveryCommand(unittest.TestCase):

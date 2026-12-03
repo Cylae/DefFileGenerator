@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "TMEIC",
+  "range": "PVL_L1000E",
+  "updated_at": "2026-11-26T09:21:02+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_TMEIC_PVL_L1000E_Generic.csv": {
+      "file": "WebdynSunPM/INV_TMEIC_PVL_L1000E_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "2a9f18247a0236952ffd72eae0db43e8ef15901b082a6292c018049756b877d0",
+      "size_bytes": 3393,
+      "register_count": 59,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2a9f18247a0236952ffd72eae0db43e8ef15901b082a6292c018049756b877d0",
+          "size_bytes": 3393,
+          "register_count": 59,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_TMEIC_PVL_L1000E_Generic.ini": {
+      "file": "WebdynSun/INV_TMEIC_PVL_L1000E_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "64f501d43043725ec8c5bd282c81346243fddb1da156f2b43114f7dd5578e597",
+      "size_bytes": 2810,
+      "register_count": 59,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "64f501d43043725ec8c5bd282c81346243fddb1da156f2b43114f7dd5578e597",
+          "size_bytes": 2810,
+          "register_count": 59,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

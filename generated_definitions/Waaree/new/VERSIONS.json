@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Waaree",
+  "range": "new",
+  "updated_at": "2026-11-26T09:21:17+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Waaree_new_Generic.csv": {
+      "file": "WebdynSunPM/INV_Waaree_new_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6e4a8fcf83a97c9d74f9481e03b9ff43721a9b10838ea416b247bf65b98929c8",
+      "size_bytes": 4434,
+      "register_count": 92,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6e4a8fcf83a97c9d74f9481e03b9ff43721a9b10838ea416b247bf65b98929c8",
+          "size_bytes": 4434,
+          "register_count": 92,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Waaree_new_Generic.ini": {
+      "file": "WebdynSun/INV_Waaree_new_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1caa39b1489fbe1dc8f7ab442b55cc53297469e416c2f4d1ded69758ebe40dad",
+      "size_bytes": 3669,
+      "register_count": 92,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1caa39b1489fbe1dc8f7ab442b55cc53297469e416c2f4d1ded69758ebe40dad",
+          "size_bytes": 3669,
+          "register_count": 92,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

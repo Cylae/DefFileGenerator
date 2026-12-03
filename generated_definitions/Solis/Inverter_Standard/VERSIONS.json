@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Solis",
+  "range": "Inverter_Standard",
+  "updated_at": "2026-11-26T09:21:16+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Solis_Inverter_Standard_Generic.csv": {
+      "file": "WebdynSunPM/INV_Solis_Inverter_Standard_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a301f9425adb47e01e7413d736c3fd8ec5001eb1dcea389543224cbbe89997b8",
+      "size_bytes": 5631,
+      "register_count": 92,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a301f9425adb47e01e7413d736c3fd8ec5001eb1dcea389543224cbbe89997b8",
+          "size_bytes": 5631,
+          "register_count": 92,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Solis_Inverter_Standard_Generic.ini": {
+      "file": "WebdynSun/INV_Solis_Inverter_Standard_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "157d9c6a754bb562ac5f143797ea2f35583cae6cff27b69d0b1c5320c225ec6b",
+      "size_bytes": 4083,
+      "register_count": 92,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "157d9c6a754bb562ac5f143797ea2f35583cae6cff27b69d0b1c5320c225ec6b",
+          "size_bytes": 4083,
+          "register_count": 92,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

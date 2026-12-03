@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "AEberle",
+  "range": "14178-PM_MODBUS",
+  "updated_at": "2026-11-26T09:21:18+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_AEberle_14178-PM_MODBUS_Generic.csv": {
+      "file": "WebdynSunPM/MET_AEberle_14178-PM_MODBUS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "474e3ceb19d2abaa6132ccc3c71fb034c7b9cfe7961a05dac614c808a390498c",
+      "size_bytes": 10650,
+      "register_count": 156,
+      "updated_at": "2026-11-26T09:21:18+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "474e3ceb19d2abaa6132ccc3c71fb034c7b9cfe7961a05dac614c808a390498c",
+          "size_bytes": 10650,
+          "register_count": 156,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_AEberle_14178-PM_MODBUS_Generic.ini": {
+      "file": "WebdynSun/MET_AEberle_14178-PM_MODBUS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4b9d25729e16044207e5953271c98b697344d47214ce6782b01e52d4008da54b",
+      "size_bytes": 10608,
+      "register_count": 126,
+      "updated_at": "2026-11-26T09:21:18+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4b9d25729e16044207e5953271c98b697344d47214ce6782b01e52d4008da54b",
+          "size_bytes": 10608,
+          "register_count": 126,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

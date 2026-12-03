@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Hoymiles / Local_EMS**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/COM_Hoymiles_Local_EMS_Generic.csv` | `WebdynSun/COM_Hoymiles_Local_EMS_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/COM_Hoymiles_Local_EMS_Generic.ini` | `WebdynSun` | `v1.0.1` | 33 | `bd478fca5fffa201` |
+| `WebdynSunPM/COM_Hoymiles_Local_EMS_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 33 | `e2b82d0e81f27454` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `COM_Hoymiles_Local_EMS_and_Third_-_party_EMS_Modbus-TCP_Communication_Protocol_v1.2_Overseas_version.csv`
-- **WebdynSun (`.ini`)**: `COM_Hoymiles_Local_EMS_and_Third_-_party_EMS_Modbus-TCP_Communication_Protocol_v1.2_Overseas_version.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/COM_Hoymiles_Local_EMS_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/COM_Hoymiles_Local_EMS_Generic.ini`
 
 ## Source Documents
 

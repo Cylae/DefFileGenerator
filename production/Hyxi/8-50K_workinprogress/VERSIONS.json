@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Hyxi",
+  "range": "8-50K_workinprogress",
+  "updated_at": "2026-11-27T12:59:46+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Hyxi_8-50K_workinprogress_Generic.csv": {
+      "file": "WebdynSunPM/INV_Hyxi_8-50K_workinprogress_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "38977035c50048531b254c648e5936e023ce46ac3be5d1ec9e0365225e1d8fe4",
+      "size_bytes": 10820,
+      "register_count": 183,
+      "updated_at": "2026-11-27T12:59:46+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9ef5857ad859fb2dfd330a957048ff43a4e3e41dcdd628bb614550eaefa0f154",
+          "size_bytes": 10868,
+          "register_count": 183,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "38977035c50048531b254c648e5936e023ce46ac3be5d1ec9e0365225e1d8fe4",
+          "size_bytes": 10820,
+          "register_count": 183,
+          "updated_at": "2026-11-27T12:59:46+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Hyxi_8-50K_workinprogress_Generic.ini": {
+      "file": "WebdynSun/INV_Hyxi_8-50K_workinprogress_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "20d025a2454696a49ffeaeb8e79fc2868da58270546ffae80c931691bfad4cd5",
+      "size_bytes": 8970,
+      "register_count": 183,
+      "updated_at": "2026-11-27T12:59:46+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "107a75ea9876f937cbfa52b5f6e8ae3b03b44cb4f8d6a5b71164251e4f545823",
+          "size_bytes": 9018,
+          "register_count": 183,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "20d025a2454696a49ffeaeb8e79fc2868da58270546ffae80c931691bfad4cd5",
+          "size_bytes": 8970,
+          "register_count": 183,
+          "updated_at": "2026-11-27T12:59:46+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

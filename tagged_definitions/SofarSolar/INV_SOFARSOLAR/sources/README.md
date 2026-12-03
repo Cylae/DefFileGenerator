@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **SofarSolar / INV_SOFARSOLAR**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_SofarSolar_INV_SOFARSOLAR_Generic.csv` | `WebdynSun/INV_SofarSolar_INV_SOFARSOLAR_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_SofarSolar_INV_SOFARSOLAR_Generic.ini` | `WebdynSun` | `v1.0.0` | 770 | `a52eda4598eab50b` |
+| `WebdynSunPM/INV_SofarSolar_INV_SOFARSOLAR_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 772 | `4561ff164db79456` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_SofarSolar_INV_SOFARSOLAR_1-40KTL.csv`, `INV_SofarSolar_INV_SOFARSOLAR_50-70KTL.csv`, `INV_SofarSolar_INV_SOFARSOLAR_GENERIC.csv`
-- **WebdynSun (`.ini`)**: `INV_SofarSolar_INV_SOFARSOLAR_1-40KTL.ini`, `INV_SofarSolar_INV_SOFARSOLAR_50-70KTL.ini`, `INV_SofarSolar_INV_SOFARSOLAR_GENERIC.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_SofarSolar_INV_SOFARSOLAR_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_SofarSolar_INV_SOFARSOLAR_Generic.ini`
 
 ## Source Documents
 

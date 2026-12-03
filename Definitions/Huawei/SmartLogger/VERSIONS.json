@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Huawei",
+  "range": "SmartLogger",
+  "updated_at": "2026-11-26T09:21:04+00:00",
+  "sources": [
+    {
+      "filename": "SmartLogger V300R024C00SPC100 ModBus Interface Definitions_19092024.pdf",
+      "size_bytes": 813215,
+      "sha256": "3f7f74d8dbfc48dba93b87b64ceac69a0c5746a43100b112881b782c5cc58981"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/COM_Huawei_SmartLogger_Generic.csv": {
+      "file": "WebdynSunPM/COM_Huawei_SmartLogger_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a11ddcd88f85d1df0ce58d991038dada26b075b34e2da1a98a7be9e205f8e010",
+      "size_bytes": 12159,
+      "register_count": 183,
+      "updated_at": "2026-11-26T09:21:04+00:00",
+      "sources": [
+        "SmartLogger V300R024C00SPC100 ModBus Interface Definitions_19092024.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a11ddcd88f85d1df0ce58d991038dada26b075b34e2da1a98a7be9e205f8e010",
+          "size_bytes": 12159,
+          "register_count": 183,
+          "updated_at": "2026-11-26T09:21:04+00:00",
+          "sources": [
+            "SmartLogger V300R024C00SPC100 ModBus Interface Definitions_19092024.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/COM_Huawei_SmartLogger_Generic.ini": {
+      "file": "WebdynSun/COM_Huawei_SmartLogger_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "498d5acbda091c57eaa3e579cc06bfa91c2b6c711f8babcfe09ce4c63d1a79a3",
+      "size_bytes": 11813,
+      "register_count": 176,
+      "updated_at": "2026-11-26T09:21:04+00:00",
+      "sources": [
+        "SmartLogger V300R024C00SPC100 ModBus Interface Definitions_19092024.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "498d5acbda091c57eaa3e579cc06bfa91c2b6c711f8babcfe09ce4c63d1a79a3",
+          "size_bytes": 11813,
+          "register_count": 176,
+          "updated_at": "2026-11-26T09:21:04+00:00",
+          "sources": [
+            "SmartLogger V300R024C00SPC100 ModBus Interface Definitions_19092024.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

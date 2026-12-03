@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "range": "EzLogger_Pro",
+  "updated_at": "2026-11-26T09:20:58+00:00",
+  "sources": [
+    {
+      "filename": "Ezlogger MODBUS Interface Description 0306.pdf",
+      "size_bytes": 1283295,
+      "sha256": "a43212a6265c8e3f4ffa0be53d70c8ea60a8e05e626515086744bfd9eb493fd2"
+    },
+    {
+      "filename": "EzLogger Pro RS485 104 Protocol Instruction.pdf",
+      "size_bytes": 671200,
+      "sha256": "28015e0f15531c4e765a0254b418ed0339587639d4cfaca6b4b23d700e27f561"
+    },
+    {
+      "filename": "Ezlogger3000 MODBUS Interface Description V1 (002)_old.pdf",
+      "size_bytes": 573664,
+      "sha256": "28b8326439183f3c5bf807ba93ac4c8307ad89964299c40aab98ce1e19f3b0a3"
+    },
+    {
+      "filename": "Ezlogger3000_Modbustcp_Ezlogger_MODBUS_Interface_Description.pdf",
+      "size_bytes": 1338227,
+      "sha256": "dfc43ff9c13d9a99e119a1274a861800bef5e8550602a92dfd12941b42e68290"
+    },
+    {
+      "filename": "GW_Ezlogger Pro_User Manual-EN.pdf",
+      "size_bytes": 2527713,
+      "sha256": "3c55a5a4bc9901a1409648fe72f41f9872b57c2537d38760a8cf533fea10a6a2"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/COM_GoodWe_EzLogger_Pro_Generic.csv": {
+      "file": "WebdynSunPM/COM_GoodWe_EzLogger_Pro_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "3813e2e17b9a61a425f7c029f181aa7c4fed9d32e71c8d9348262a5a337aa997",
+      "size_bytes": 1994,
+      "register_count": 25,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [
+        "Ezlogger MODBUS Interface Description 0306.pdf",
+        "EzLogger Pro RS485 104 Protocol Instruction.pdf",
+        "Ezlogger3000 MODBUS Interface Description V1 (002)_old.pdf",
+        "Ezlogger3000_Modbustcp_Ezlogger_MODBUS_Interface_Description.pdf",
+        "GW_Ezlogger Pro_User Manual-EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3813e2e17b9a61a425f7c029f181aa7c4fed9d32e71c8d9348262a5a337aa997",
+          "size_bytes": 1994,
+          "register_count": 25,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": [
+            "Ezlogger MODBUS Interface Description 0306.pdf",
+            "EzLogger Pro RS485 104 Protocol Instruction.pdf",
+            "Ezlogger3000 MODBUS Interface Description V1 (002)_old.pdf",
+            "Ezlogger3000_Modbustcp_Ezlogger_MODBUS_Interface_Description.pdf",
+            "GW_Ezlogger Pro_User Manual-EN.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/COM_GoodWe_EzLogger_Pro_Generic.ini": {
+      "file": "WebdynSun/COM_GoodWe_EzLogger_Pro_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4892bd506b25e560daf9a886afb188d2aeba4ed1c5e47f74cceb924d69270b07",
+      "size_bytes": 1966,
+      "register_count": 25,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [
+        "Ezlogger MODBUS Interface Description 0306.pdf",
+        "EzLogger Pro RS485 104 Protocol Instruction.pdf",
+        "Ezlogger3000 MODBUS Interface Description V1 (002)_old.pdf",
+        "Ezlogger3000_Modbustcp_Ezlogger_MODBUS_Interface_Description.pdf",
+        "GW_Ezlogger Pro_User Manual-EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4892bd506b25e560daf9a886afb188d2aeba4ed1c5e47f74cceb924d69270b07",
+          "size_bytes": 1966,
+          "register_count": 25,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": [
+            "Ezlogger MODBUS Interface Description 0306.pdf",
+            "EzLogger Pro RS485 104 Protocol Instruction.pdf",
+            "Ezlogger3000 MODBUS Interface Description V1 (002)_old.pdf",
+            "Ezlogger3000_Modbustcp_Ezlogger_MODBUS_Interface_Description.pdf",
+            "GW_Ezlogger Pro_User Manual-EN.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

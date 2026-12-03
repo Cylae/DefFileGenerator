@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Greenheiss",
+  "range": "GH-IT_3-4-9M",
+  "updated_at": "2026-11-26T09:20:58+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Greenheiss_GH-IT_3-4-9M_Generic.csv": {
+      "file": "WebdynSunPM/INV_Greenheiss_GH-IT_3-4-9M_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "904d866a24a9c7734e989c120167e38defcf4ad3ec3030481fa0ecca023cfb57",
+      "size_bytes": 20869,
+      "register_count": 398,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "904d866a24a9c7734e989c120167e38defcf4ad3ec3030481fa0ecca023cfb57",
+          "size_bytes": 20869,
+          "register_count": 398,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Greenheiss_GH-IT_3-4-9M_Generic.ini": {
+      "file": "WebdynSun/INV_Greenheiss_GH-IT_3-4-9M_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "7c409244a54bb96455b9baa64c5df05b3298e5aeb9c12f24d77ba5be9bc2823f",
+      "size_bytes": 16692,
+      "register_count": 395,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7c409244a54bb96455b9baa64c5df05b3298e5aeb9c12f24d77ba5be9bc2823f",
+          "size_bytes": 16692,
+          "register_count": 395,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

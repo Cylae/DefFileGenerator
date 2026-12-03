@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SofarSolar",
+  "range": "Modbus",
+  "updated_at": "2026-11-26T09:21:02+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SofarSolar_Modbus_Generic.csv": {
+      "file": "WebdynSunPM/INV_SofarSolar_Modbus_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "1cb32e28f848095f6410cf4be10b2880394de78a4d7a00000fd4fc2fd5b0bca3",
+      "size_bytes": 25706,
+      "register_count": 433,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1cb32e28f848095f6410cf4be10b2880394de78a4d7a00000fd4fc2fd5b0bca3",
+          "size_bytes": 25706,
+          "register_count": 433,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SofarSolar_Modbus_Generic.ini": {
+      "file": "WebdynSun/INV_SofarSolar_Modbus_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c02729fcaa2497572a323bd82440cb8e5d8e9bd3854773e2b2110d88d17623c4",
+      "size_bytes": 21031,
+      "register_count": 423,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c02729fcaa2497572a323bd82440cb8e5d8e9bd3854773e2b2110d88d17623c4",
+          "size_bytes": 21031,
+          "register_count": 423,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

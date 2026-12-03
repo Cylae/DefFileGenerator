@@ -31,30 +31,30 @@ class SemanticValidator:
 
         # Pillar 2: Addressing bounds and overlap detection
         pillar_addressing = True
-        occupied_spans: list[tuple[int, int, str]] = []  # (start_addr, end_addr, reg_name)
+        occupied_spans: dict[int, tuple[int, int, str]] = {}
+        ordered = sorted(model.registers, key=lambda reg: (reg.read_fc, reg.address))
 
-        for reg in model.registers:
-            if reg.address < 0 or reg.address > 65535:
+        for reg in ordered:
+            start_addr = reg.address
+            end_addr = start_addr + reg.register_count - 1
+            if start_addr < 0 or end_addr > 65535:
                 blocking_issues.append(
-                    f"Register '{reg.name}' address {reg.address} out of 0-65535 range"
+                    f"Register '{reg.name}' span [{start_addr}..{end_addr}] out of 0-65535 range"
                 )
                 pillar_addressing = False
 
-            start_addr = reg.address
-            end_addr = reg.address + reg.register_count - 1
+            previous = occupied_spans.get(reg.read_fc)
+            if previous is not None:
+                prev_start, prev_end, prev_name = previous
+                if start_addr <= prev_end and not start_addr == end_addr == prev_start == prev_end:
+                    blocking_issues.append(
+                        f"Illegal FC{reg.read_fc:02} overlap between '{reg.name}' "
+                        f"[{start_addr}..{end_addr}] and '{prev_name}' [{prev_start}..{prev_end}]"
+                    )
+                    pillar_addressing = False
 
-            for prev_start, prev_end, prev_name in occupied_spans:
-                # Check for overlap
-                if max(start_addr, prev_start) <= min(end_addr, prev_end):
-                    # Multi-register span collision
-                    if start_addr != prev_start or reg.register_count > 1:
-                        blocking_issues.append(
-                            f"Illegal address overlap between '{reg.name}' [{start_addr}..{end_addr}] "
-                            f"and '{prev_name}' [{prev_start}..{prev_end}]"
-                        )
-                        pillar_addressing = False
-
-            occupied_spans.append((start_addr, end_addr, reg.name))
+            if previous is None or end_addr > previous[1]:
+                occupied_spans[reg.read_fc] = (start_addr, end_addr, reg.name)
 
         # Pillar 3: Function code & Action code validation
         pillar_fc = True

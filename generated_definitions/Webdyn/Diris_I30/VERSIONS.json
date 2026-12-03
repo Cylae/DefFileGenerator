@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "Diris_I30",
+  "updated_at": "2026-11-26T09:21:17+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Webdyn_Diris_I30_Generic.csv": {
+      "file": "WebdynSunPM/MET_Webdyn_Diris_I30_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "26b5d983c110e8c12ac89649bc05c6feaacf39258d5ee42e14121836cb5f16fc",
+      "size_bytes": 924,
+      "register_count": 14,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "26b5d983c110e8c12ac89649bc05c6feaacf39258d5ee42e14121836cb5f16fc",
+          "size_bytes": 924,
+          "register_count": 14,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Webdyn_Diris_I30_Generic.ini": {
+      "file": "WebdynSun/MET_Webdyn_Diris_I30_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e48ce2d57b43f5cf35cf0ad81c2813b09e0d57fb37d760c96a88cb38d7cd8346",
+      "size_bytes": 1190,
+      "register_count": 14,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e48ce2d57b43f5cf35cf0ad81c2813b09e0d57fb37d760c96a88cb38d7cd8346",
+          "size_bytes": 1190,
+          "register_count": 14,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

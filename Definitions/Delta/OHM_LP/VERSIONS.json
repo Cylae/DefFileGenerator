@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "OHM_LP",
+  "updated_at": "2026-11-27T13:03:51+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Delta_OHM_LP_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Delta_OHM_LP_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "3b518a3ea45cd2d062cfab45e96cb2badded29347807736fe1b57b5ab09647ad",
+      "size_bytes": 435,
+      "register_count": 6,
+      "updated_at": "2026-11-27T13:03:51+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5fe8eeb6c79513a7e431100a65785de0bfc20bcbbf289689d7023411ba87a309",
+          "size_bytes": 442,
+          "register_count": 6,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "3b518a3ea45cd2d062cfab45e96cb2badded29347807736fe1b57b5ab09647ad",
+          "size_bytes": 435,
+          "register_count": 6,
+          "updated_at": "2026-11-27T13:03:51+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Delta_OHM_LP_Generic.ini": {
+      "file": "WebdynSun/SEN_Delta_OHM_LP_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "73eddaa8430411ac0cfa4a7accdf3e846fb1f976f15683da3bf0ccc645778de6",
+      "size_bytes": 654,
+      "register_count": 6,
+      "updated_at": "2026-11-27T13:03:51+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e0e26d16c0aad6444425ab7e802bb2067090aff02fd53084c2ceaaebe042d6ac",
+          "size_bytes": 661,
+          "register_count": 6,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "73eddaa8430411ac0cfa4a7accdf3e846fb1f976f15683da3bf0ccc645778de6",
+          "size_bytes": 654,
+          "register_count": 6,
+          "updated_at": "2026-11-27T13:03:51+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

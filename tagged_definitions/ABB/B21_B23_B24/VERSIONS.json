@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "B21_B23_B24",
+  "updated_at": "2026-11-26T09:21:18+00:00",
+  "sources": [
+    {
+      "filename": "2CMC485003M0201_Ctemp_en_B23_B24_User_Manual.pdf",
+      "size_bytes": 1896807,
+      "sha256": "02d9207cf9a154e5243d7a94333799881ce75964536483fb9ae553b71476e255"
+    },
+    {
+      "filename": "Modbus mapping Meter ABB B21.xlsx",
+      "size_bytes": 19931,
+      "sha256": "b56393e2bb1df42f2490f5fb8cf7eebac2e67b122c7c8fd237209c7a59679f1a"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_ABB_B21_B23_B24_Generic.csv": {
+      "file": "WebdynSunPM/MET_ABB_B21_B23_B24_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "962a336fba0c2c91b98d8e25810df57892e2c61bd828e81c823a97ba258c8709",
+      "size_bytes": 11058,
+      "register_count": 178,
+      "updated_at": "2026-11-26T09:21:18+00:00",
+      "sources": [
+        "2CMC485003M0201_Ctemp_en_B23_B24_User_Manual.pdf",
+        "Modbus mapping Meter ABB B21.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "962a336fba0c2c91b98d8e25810df57892e2c61bd828e81c823a97ba258c8709",
+          "size_bytes": 11058,
+          "register_count": 178,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": [
+            "2CMC485003M0201_Ctemp_en_B23_B24_User_Manual.pdf",
+            "Modbus mapping Meter ABB B21.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_ABB_B21_B23_B24_Generic.ini": {
+      "file": "WebdynSun/MET_ABB_B21_B23_B24_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "14480526a819f637c832c5ebe4b49983aa51819695b8f5e86697d89399375827",
+      "size_bytes": 9109,
+      "register_count": 118,
+      "updated_at": "2026-11-26T09:21:18+00:00",
+      "sources": [
+        "2CMC485003M0201_Ctemp_en_B23_B24_User_Manual.pdf",
+        "Modbus mapping Meter ABB B21.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "14480526a819f637c832c5ebe4b49983aa51819695b8f5e86697d89399375827",
+          "size_bytes": 9109,
+          "register_count": 118,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": [
+            "2CMC485003M0201_Ctemp_en_B23_B24_User_Manual.pdf",
+            "Modbus mapping Meter ABB B21.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

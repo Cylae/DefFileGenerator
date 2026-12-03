@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Growatt / W_Growatt**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Growatt_W_Growatt_Generic.csv` | `WebdynSun/INV_Growatt_W_Growatt_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Growatt_W_Growatt_Generic.ini` | `WebdynSun` | `v1.0.0` | 851 | `40dadfdbf29760da` |
+| `WebdynSunPM/INV_Growatt_W_Growatt_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 851 | `14d39bd86a0ada2f` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Growatt_W_Growatt_Generic.csv`, `INV_Growatt_W_Growatt_MAX1500V_MAX-XLV_Series.csv`, `INV_Growatt_W_Growatt_MOD_TL3-XH_Series.csv`, `INV_Growatt_W_Growatt_TL-X_TL-XH_Series.csv`, `INV_Growatt_W_Growatt_TL3-X_Series.csv`
-- **WebdynSun (`.ini`)**: `INV_Growatt_W_Growatt_Generic.ini`, `INV_Growatt_W_Growatt_MAX1500V_MAX-XLV_Series.ini`, `INV_Growatt_W_Growatt_MOD_TL3-XH_Series.ini`, `INV_Growatt_W_Growatt_TL-X_TL-XH_Series.ini`, `INV_Growatt_W_Growatt_TL3-X_Series.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Growatt_W_Growatt_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Growatt_W_Growatt_Generic.ini`
 
 ## Source Documents
 

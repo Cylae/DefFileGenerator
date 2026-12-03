@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Efasolar",
+  "range": "EFACEC_PV250HE",
+  "updated_at": "2026-11-26T09:21:08+00:00",
+  "sources": [
+    {
+      "filename": "PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028.pdf",
+      "size_bytes": 168466,
+      "sha256": "aee8b171990949f6a571ba85d6a7e04ea70998ad97b611ab093ad156c53de661"
+    },
+    {
+      "filename": "PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08.pdf",
+      "size_bytes": 958019,
+      "sha256": "070c0019afda9acf7916dc19fccc165d148d15185f3fc7293854e332b1738fb7"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Efasolar_EFACEC_PV250HE_Generic.csv": {
+      "file": "WebdynSunPM/INV_Efasolar_EFACEC_PV250HE_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4dd170539a92e2fb9f45365c6164881f9c8f325ac20fff3c6428fe1f7879c109",
+      "size_bytes": 8791,
+      "register_count": 143,
+      "updated_at": "2026-11-26T09:21:08+00:00",
+      "sources": [
+        "PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028.pdf",
+        "PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4dd170539a92e2fb9f45365c6164881f9c8f325ac20fff3c6428fe1f7879c109",
+          "size_bytes": 8791,
+          "register_count": 143,
+          "updated_at": "2026-11-26T09:21:08+00:00",
+          "sources": [
+            "PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028.pdf",
+            "PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Efasolar_EFACEC_PV250HE_Generic.ini": {
+      "file": "WebdynSun/INV_Efasolar_EFACEC_PV250HE_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "ea3aa92e779a299c531c71f0edbfc8a7e208508e5998025f1201b69509feeed4",
+      "size_bytes": 6402,
+      "register_count": 143,
+      "updated_at": "2026-11-26T09:21:08+00:00",
+      "sources": [
+        "PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028.pdf",
+        "PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ea3aa92e779a299c531c71f0edbfc8a7e208508e5998025f1201b69509feeed4",
+          "size_bytes": 6402,
+          "register_count": 143,
+          "updated_at": "2026-11-26T09:21:08+00:00",
+          "sources": [
+            "PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028.pdf",
+            "PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Webdyn / KOSTAL_SunSpec**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Webdyn_KOSTAL_SunSpec_Generic.csv` | `WebdynSun/INV_Webdyn_KOSTAL_SunSpec_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Webdyn_KOSTAL_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.1` | 200 | `85d0e5e0042b1073` |
+| `WebdynSunPM/INV_Webdyn_KOSTAL_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 200 | `11f2694a7519c412` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Webdyn_KOSTAL_SunSpec_Float.csv`, `OTH_Webdyn_KOSTAL_SunSpec_Float.csv`
-- **WebdynSun (`.ini`)**: `INV_Webdyn_KOSTAL_SunSpec_Float.ini`, `OTH_Webdyn_KOSTAL_SunSpec_Float.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Webdyn_KOSTAL_SunSpec_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Webdyn_KOSTAL_SunSpec_Generic.ini`
 
 ## Source Documents
 

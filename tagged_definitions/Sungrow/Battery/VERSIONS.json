@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sungrow",
+  "range": "Battery",
+  "updated_at": "2026-11-26T09:21:27+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Sungrow_Battery_Generic.csv": {
+      "file": "WebdynSunPM/INV_Sungrow_Battery_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "cabe5753ec47f6822ac58f32c4d69248b89127c71bd174d8ccf9d947e69bf1ce",
+      "size_bytes": 134124,
+      "register_count": 2188,
+      "updated_at": "2026-11-26T09:21:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cabe5753ec47f6822ac58f32c4d69248b89127c71bd174d8ccf9d947e69bf1ce",
+          "size_bytes": 134124,
+          "register_count": 2188,
+          "updated_at": "2026-11-26T09:21:27+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Sungrow_Battery_Generic.ini": {
+      "file": "WebdynSun/INV_Sungrow_Battery_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4a9f1f4ec186cdb43f5b157cca930899e394502e75e5a53e66081c89eed7d02b",
+      "size_bytes": 108072,
+      "register_count": 2188,
+      "updated_at": "2026-11-26T09:21:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4a9f1f4ec186cdb43f5b157cca930899e394502e75e5a53e66081c89eed7d02b",
+          "size_bytes": 108072,
+          "register_count": 2188,
+          "updated_at": "2026-11-26T09:21:27+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

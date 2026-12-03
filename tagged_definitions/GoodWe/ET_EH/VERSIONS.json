@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "range": "ET_EH",
+  "updated_at": "2026-11-27T13:04:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_GoodWe_ET_EH_Generic.csv": {
+      "file": "WebdynSunPM/INV_GoodWe_ET_EH_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "96a33808b119d8ba3ef6497287ac3af3e3425fd432c178cbd6a2361037e66b30",
+      "size_bytes": 30915,
+      "register_count": 530,
+      "updated_at": "2026-11-27T13:04:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5175806d103cd027d0702eab7dd28253202bb3107efbfdcebe9f07900ee77fe2",
+          "size_bytes": 30917,
+          "register_count": 530,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "96a33808b119d8ba3ef6497287ac3af3e3425fd432c178cbd6a2361037e66b30",
+          "size_bytes": 30915,
+          "register_count": 530,
+          "updated_at": "2026-11-27T13:04:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_GoodWe_ET_EH_Generic.ini": {
+      "file": "WebdynSun/INV_GoodWe_ET_EH_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3a244b9d71cd54341157850d4adc3459f027bfd57550a47b23b45b32919acc7f",
+      "size_bytes": 24830,
+      "register_count": 518,
+      "updated_at": "2026-11-26T09:21:20+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3a244b9d71cd54341157850d4adc3459f027bfd57550a47b23b45b32919acc7f",
+          "size_bytes": 24830,
+          "register_count": 518,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

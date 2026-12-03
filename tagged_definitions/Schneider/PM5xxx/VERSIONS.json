@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "range": "PM5xxx",
+  "updated_at": "2026-11-26T09:21:25+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Schneider_PM5xxx_Generic.csv": {
+      "file": "WebdynSunPM/MET_Schneider_PM5xxx_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a4333df74c64f044205596294c199daeff67595fdb1273954aaea9e7593e2ba3",
+      "size_bytes": 2151,
+      "register_count": 35,
+      "updated_at": "2026-11-26T09:21:25+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a4333df74c64f044205596294c199daeff67595fdb1273954aaea9e7593e2ba3",
+          "size_bytes": 2151,
+          "register_count": 35,
+          "updated_at": "2026-11-26T09:21:25+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Schneider_PM5xxx_Generic.ini": {
+      "file": "WebdynSun/MET_Schneider_PM5xxx_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d51468caa9034a3b8c0192d00587395dd432af68a7f30dafb8af76b5976a1506",
+      "size_bytes": 2309,
+      "register_count": 35,
+      "updated_at": "2026-11-26T09:21:25+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d51468caa9034a3b8c0192d00587395dd432af68a7f30dafb8af76b5976a1506",
+          "size_bytes": 2309,
+          "register_count": 35,
+          "updated_at": "2026-11-26T09:21:25+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

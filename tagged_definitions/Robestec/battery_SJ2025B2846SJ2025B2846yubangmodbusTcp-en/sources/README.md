@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Robestec / battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_Generic.csv` | `WebdynSun/COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_Generic.ini` | `WebdynSun` | `v1.0.0` | 1459 | `fe07357a3ed6c0ae` |
+| `WebdynSunPM/COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 1459 | `b6bc1744c85b6fc8` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_1.csv`, `COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_1_part10.csv`, `COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_1_part11.csv`, `COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_1_part5.csv`, `COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_1_part6.csv`, `COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_1_part7.csv`
-- **WebdynSun (`.ini`)**: `COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_1.ini`, `COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_1_part10.ini`, `COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_1_part11.ini`, `COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_1_part5.ini`, `COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_1_part6.ini`, `COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_1_part7.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/COM_Robestec_battery_SJ2025B2846SJ2025B2846yubangmodbusTcp-en_Generic.ini`
 
 ## Source Documents
 

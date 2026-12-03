@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kaco",
+  "range": "blueplanet_50.0",
+  "updated_at": "2026-11-27T13:04:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Kaco_blueplanet_50.0_Generic.csv": {
+      "file": "WebdynSunPM/INV_Kaco_blueplanet_50.0_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "d62eeb874ae7887b8dca6b9506bc5dbb114efefcaca08128c2e8d7ecb3285c77",
+      "size_bytes": 33601,
+      "register_count": 628,
+      "updated_at": "2026-11-27T13:04:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cc789931e7063a90a24d12b9e9a3932a01c1195ea43765582091b72c701c89c4",
+          "size_bytes": 34057,
+          "register_count": 628,
+          "updated_at": "2026-11-26T09:21:22+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "d62eeb874ae7887b8dca6b9506bc5dbb114efefcaca08128c2e8d7ecb3285c77",
+          "size_bytes": 33601,
+          "register_count": 628,
+          "updated_at": "2026-11-27T13:04:33+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Kaco_blueplanet_50.0_Generic.ini": {
+      "file": "WebdynSun/INV_Kaco_blueplanet_50.0_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "e768dbf8a17933c167d24c35d934f8f6bded8a963e6ac2c538f3eea20ebe771e",
+      "size_bytes": 24853,
+      "register_count": 622,
+      "updated_at": "2026-11-27T13:04:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "39ac59cf7330f4d2579f33e9053ab3856fe577c1a17877611fde82eb1a13fc23",
+          "size_bytes": 25309,
+          "register_count": 622,
+          "updated_at": "2026-11-26T09:21:22+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e768dbf8a17933c167d24c35d934f8f6bded8a963e6ac2c538f3eea20ebe771e",
+          "size_bytes": 24853,
+          "register_count": 622,
+          "updated_at": "2026-11-27T13:04:33+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

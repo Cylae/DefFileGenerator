@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SofarSolar",
+  "range": "SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103_part4",
+  "updated_at": "2026-11-26T09:21:15+00:00",
+  "sources": [
+    {
+      "filename": "SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx",
+      "size_bytes": 9763602,
+      "sha256": "1c01b8debda26d70d45b75506c9386ca51f9f13b2ca2490e427de1c86de088a1"
+    },
+    {
+      "filename": "SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.xlsx",
+      "size_bytes": 250310,
+      "sha256": "618fb0b71e04c0ea2bb7b97c6f24c12c85b93ab2a7bff6313f89ac1da6d3e1d2"
+    },
+    {
+      "filename": "~$SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx",
+      "size_bytes": 165,
+      "sha256": "192a77926f8f827bbef213c3fd8f9887ba4142e308fe676c1b18f9d39183472e"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103_part4_Generic.csv": {
+      "file": "WebdynSunPM/INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103_part4_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "2d2990e352931beddb14e06cbb63efa02b091bb66fad6ae72ad616bc8483a506",
+      "size_bytes": 5186,
+      "register_count": 70,
+      "updated_at": "2026-11-26T09:21:15+00:00",
+      "sources": [
+        "SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx",
+        "SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.xlsx",
+        "~$SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2d2990e352931beddb14e06cbb63efa02b091bb66fad6ae72ad616bc8483a506",
+          "size_bytes": 5186,
+          "register_count": 70,
+          "updated_at": "2026-11-26T09:21:15+00:00",
+          "sources": [
+            "SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx",
+            "SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.xlsx",
+            "~$SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103_part4_Generic.ini": {
+      "file": "WebdynSun/INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103_part4_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "0184b3cbd6ff618edc47f4011a48eb14c1f66bac27ba76f7366b8f13efcfe087",
+      "size_bytes": 5834,
+      "register_count": 70,
+      "updated_at": "2026-11-26T09:21:15+00:00",
+      "sources": [
+        "SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx",
+        "SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.xlsx",
+        "~$SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0184b3cbd6ff618edc47f4011a48eb14c1f66bac27ba76f7366b8f13efcfe087",
+          "size_bytes": 5834,
+          "register_count": 70,
+          "updated_at": "2026-11-26T09:21:15+00:00",
+          "sources": [
+            "SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx",
+            "SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.xlsx",
+            "~$SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+Modbus;Meter;Legrand;60177710 Generic;;;;;;;
+1;3;0;U16;;Protocol type;;1.000000;0.000000;;4
+2;3;20480;U16;;Measurement System Features;;1.000000;0.000000;;4
+3;3;20481;U16;;Phase Currents Transformation Ratio (KTA);;1.000000;0.000000;;4
+4;3;20484;U16;;Voltage Transformation Ratio (KTV);;0.010000;0.000000;;4
+5;3;20485;U32;;Calculation Settings Requirement;;1.000000;0.000000;;4
+6;3;20558;U32;;Partial Positive Three-phase Active Energy;;0.010000;0.000000;kWh;4
+7;3;20560;U32;;Partial Negative Three-phase Active Energy;;0.010000;0.000000;kWh;4
+8;3;20564;U32;;Partial Positive Three-phase Reactive Energy;;0.010000;0.000000;kvarh;4
+9;3;20566;U32;;Partial Negative Three-phase Reactive Energy;;0.010000;0.000000;kvarh;4
+10;3;20572;U32;;Partial Positive Three-phase Active Energy (secondary);;0.010000;0.000000;kWh;4
+11;3;20574;U32;;Partial Negative Three-phase Active Energy (secondary);;0.010000;0.000000;kWh;4
+12;3;20578;U32;;Partial Positive Three-phase Reactive Energy (secondary);;0.010000;0.000000;kvarh;4
+13;3;20580;U32;;Partial Negative Three-phase Reactive Energy (secondary);;0.010000;0.000000;kvarh;4
+14;3;20636;U32;;Total Active Power Requirement (MD);P_AC;0.010000;0.000000;W;4
+15;3;20638;U32;;Maximum Total Active Power Requirement (PMD);;0.010000;0.000000;W;4
+16;3;20672;U32;;Maximum Total Active Power Requirement Tariff 1 (PMD T1);;0.010000;0.000000;W;4
+17;3;20678;U32;;Maximum Total Active Power Requirement Tariff 2 (PMD T2);;0.010000;0.000000;W;4
+18;3;20696;U16;;Run hour meter threshold;;0.010000;0.000000;%;4
+19;3;20697;U32;;Run hour meter (TOT);;1.000000;0.000000;s;4
+20;3;20699;U32;;Run hour meter (Tariff 1);;1.000000;0.000000;s;4
+21;3;20701;U32;;Run hour meter (Tariff 2);;1.000000;0.000000;s;4
+22;4;20480;U32;;Phase 1 Current Value (R);I_AC_1;1.000000;0.000000;mA;4
+23;4;20482;U32;;Phase 2 Current Value (S);I_AC_2;1.000000;0.000000;mA;4
+24;4;20484;U32;;Phase 3 Current Value (T);I_AC_3;1.000000;0.000000;mA;4
+25;4;20509;U32;;1-N Voltage;;1.000000;0.000000;mV;4
+26;4;20511;U32;;2-N Voltage;;1.000000;0.000000;mV;4
+27;4;20513;U32;;3-N Voltage;;1.000000;0.000000;mV;4
+28;4;20515;U32;;1-2 Voltage;;1.000000;0.000000;mV;4
+29;4;20517;U32;;2-3 Voltage;;1.000000;0.000000;mV;4
+30;4;20519;U32;;3-1 Voltage;;1.000000;0.000000;mV;4
+31;4;20537;U16;;Three-phase frequency;FREQ;0.010000;0.000000;Hz;4
+32;4;20538;I32;;Three-phase Active Power;P_AC_1;0.010000;0.000000;W;4
+33;4;20540;I32;;Three-phase reactive power;Q_AC;0.010000;0.000000;var;4
+34;4;20544;I32;;Threee-Phase Apparent Power;S_AC_1;0.010000;0.000000;VA;4
+35;4;20548;I16;;Three-phase Power Factor (PF);PF;0.010000;0.000000;;4
+36;4;20550;U16;;Power Factor (PF) sector;;1.000000;0.000000;;4
+37;4;20551;I32;;Phase 1 Active Power;;0.010000;0.000000;W;4
+38;4;20553;I32;;Phase 2 Active Power;P_AC_2;0.010000;0.000000;W;4
+39;4;20555;I32;;Phase 3 Active Power;P_AC_3;0.010000;0.000000;W;4
+40;4;20557;I32;;Phase 1 Reactive power;Q_AC_1;0.010000;0.000000;var;4
+41;4;20559;I32;;Phase 2 Reactive power;Q_AC_2;0.010000;0.000000;var;4
+42;4;20561;I32;;Phase 3 Reactive power;Q_AC_3;0.010000;0.000000;var;4
+43;4;20569;U32;;Phase 1 Apparent Power;;0.010000;0.000000;VA;4
+44;4;20571;U32;;Phase 2 Apparent Power;S_AC_2;0.010000;0.000000;VA;4
+45;4;20573;U32;;Phase 3 Apparent Power;S_AC_3;0.010000;0.000000;VA;4
+46;4;20592;U32;;Positive Three-phase Active Energy;;0.010000;0.000000;kWh;4
+47;4;20594;U32;;Negative Three-phase Active Energy;;0.010000;0.000000;kWh;4
+48;4;20598;U32;;Positive Three-phase Reactive Energy;;0.010000;0.000000;kvarh;4
+49;4;20600;U32;;Negative Three-phase Reactive Energy;;0.010000;0.000000;kvarh;4
+50;4;20604;U32;;Positive Three-phase Active Energy (Tariff 1);;0.010000;0.000000;kWh;4
+51;4;20606;U32;;Negative Three-phase Active Energy (Tariff 1);;0.010000;0.000000;kWh;4
+52;4;20608;U32;;Positive Three-phase Reactive Energy (Tariff 1);;0.010000;0.000000;kvarh;4
+53;4;20610;U32;;Negative Three-phase Reactive Energy (Tariff 1);;0.010000;0.000000;kvarh;4
+54;4;20612;U32;;Positive Three-phase Active Energy (Tariff 2);;0.010000;0.000000;kWh;4
+55;4;20614;U32;;Negative Three-phase Active Energy (Tariff 2);;0.010000;0.000000;kWh;4
+56;4;20616;U32;;Positive Three-phase Reactive Energy (Tariff 2);;0.010000;0.000000;kvarh;4
+57;4;20618;U32;;Negative Three-phase Reactive Energy (Tariff 2);;0.010000;0.000000;kvarh;4
+58;4;20638;U32;;Positive Three-phase Active Energy (secondary);;0.010000;0.000000;kWh;4
+59;4;20640;U32;;Negative Three-phase Active Energy (secondary);;0.010000;0.000000;kWh;4
+60;4;20644;U32;;Positive Three-phase Reactive Energy (secondary);;0.010000;0.000000;kvarh;4
+61;4;20646;U32;;Negative Three-phase Reactive Energy (secondary);;0.010000;0.000000;kvarh;4
+62;4;20650;U32;;Positive Three-phase Active Energy (Tariff 1) (secondary);;0.010000;0.000000;kWh;4
+63;4;20652;U32;;Negative Three-phase Active Energy (Tariff 1) (secondary);;0.010000;0.000000;kWh;4
+64;4;20654;U32;;Positive Three-phase Reactive Energy (Tariff 1) (secondary);;0.010000;0.000000;kvarh;4
+65;4;20656;U32;;Negative Three-phase Reactive Energy (Tariff 1) (secondary);;0.010000;0.000000;kvarh;4
+66;4;20658;U32;;Positive Three-phase Active Energy (Tariff 2) (secondary);;0.010000;0.000000;kWh;4
+67;4;20660;U32;;Negative Three-phase Active Energy (Tariff 2) (secondary);;0.010000;0.000000;kWh;4
+68;4;20662;U32;;Positive Three-phase Reactive Energy (Tariff 2) (secondary);;0.010000;0.000000;kvarh;4
+69;4;20664;U32;;Negative Three-phase Reactive Energy (Tariff 2) (secondary);;0.010000;0.000000;kvarh;4
+70;4;20725;U16;;Phase shift between V1 - V2;;0.100000;0.000000;Degree;4
+71;4;20726;U16;;Phase shift between V2 - V3;;0.100000;0.000000;Degree;4
+72;4;20727;U16;;Phase shift between V3 - V1;;0.100000;0.000000;Degree;4
+73;4;20728;U16;;Phase shift between U12 - U23;;0.100000;0.000000;Degree;4
+74;4;20729;U16;;Phase shift between U23 - U31;;0.100000;0.000000;Degree;4
+75;4;20730;U16;;Phase shift between U31 - U12;;0.100000;0.000000;Degree;4
+76;4;20731;U16;;Phase shift between I1 - I2;;0.100000;0.000000;Degree;4
+77;4;20732;U16;;Phase shift between I2 - I3;;0.100000;0.000000;Degree;4
+78;4;20733;U16;;Phase shift between I3 - I1;;0.100000;0.000000;Degree;4
+79;4;20734;U16;;Phase shift between V1 - I1;;0.100000;0.000000;Degree;4
+80;4;20735;U16;;Phase shift between V2 - I2;;0.100000;0.000000;Degree;4
+81;4;20736;U16;;Phase shift between V3 - I3;;0.100000;0.000000;Degree;4

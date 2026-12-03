@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Termasgard",
+  "range": "RTM1",
+  "updated_at": "2026-11-27T13:04:37+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Termasgard_RTM1_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Termasgard_RTM1_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "f133a250438ba4876425419165789a24ac838aa1da60ad0a5e11ab8f13167bb8",
+      "size_bytes": 385,
+      "register_count": 5,
+      "updated_at": "2026-11-27T13:04:37+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ba2383845395656619a0bd444f2db742c21cdef010bdcbf9adc944852352c4ba",
+          "size_bytes": 409,
+          "register_count": 5,
+          "updated_at": "2026-11-26T09:21:28+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f133a250438ba4876425419165789a24ac838aa1da60ad0a5e11ab8f13167bb8",
+          "size_bytes": 385,
+          "register_count": 5,
+          "updated_at": "2026-11-27T13:04:37+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Termasgard_RTM1_Generic.ini": {
+      "file": "WebdynSun/SEN_Termasgard_RTM1_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "14ac2c5351cb98e7584f22895485e00a6c1d555b18dd76faa60a794fe0a4fa6f",
+      "size_bytes": 614,
+      "register_count": 5,
+      "updated_at": "2026-11-27T13:04:37+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "00c3df5d9f29911a19876ea5c0f3a16494616da2454106a5210377bfe7375201",
+          "size_bytes": 638,
+          "register_count": 5,
+          "updated_at": "2026-11-26T09:21:28+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "14ac2c5351cb98e7584f22895485e00a6c1d555b18dd76faa60a794fe0a4fa6f",
+          "size_bytes": 614,
+          "register_count": 5,
+          "updated_at": "2026-11-27T13:04:37+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

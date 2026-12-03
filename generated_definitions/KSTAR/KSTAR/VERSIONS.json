@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "KSTAR",
+  "range": "KSTAR",
+  "updated_at": "2026-11-26T09:21:12+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Kstar_KSTAR_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Kstar_KSTAR_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "cd4fef4ca6a049c78ce1a2da9643165d99a272c1d24178e70073435a04303e22",
+      "size_bytes": 3418,
+      "register_count": 52,
+      "updated_at": "2026-11-26T09:21:12+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cd4fef4ca6a049c78ce1a2da9643165d99a272c1d24178e70073435a04303e22",
+          "size_bytes": 3418,
+          "register_count": 52,
+          "updated_at": "2026-11-26T09:21:12+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Kstar_KSTAR_Generic.ini": {
+      "file": "WebdynSun/OTH_Kstar_KSTAR_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "7561f4f14b5fb8fcaa09398f6d4773dc0c9d7323a55b5ac707db1d5f12f3ac92",
+      "size_bytes": 2962,
+      "register_count": 52,
+      "updated_at": "2026-11-26T09:21:12+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7561f4f14b5fb8fcaa09398f6d4773dc0c9d7323a55b5ac707db1d5f12f3ac92",
+          "size_bytes": 2962,
+          "register_count": 52,
+          "updated_at": "2026-11-26T09:21:12+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

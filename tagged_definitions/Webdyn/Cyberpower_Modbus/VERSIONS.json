@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "Cyberpower_Modbus",
+  "updated_at": "2026-11-26T09:21:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Webdyn_Cyberpower_Modbus_Generic.csv": {
+      "file": "WebdynSunPM/INV_Webdyn_Cyberpower_Modbus_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "49fedbbaed795a9e5f9baed5afe39f80651b7e93fea37df592c154e404e33b57",
+      "size_bytes": 9057,
+      "register_count": 156,
+      "updated_at": "2026-11-26T09:21:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "49fedbbaed795a9e5f9baed5afe39f80651b7e93fea37df592c154e404e33b57",
+          "size_bytes": 9057,
+          "register_count": 156,
+          "updated_at": "2026-11-26T09:21:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Webdyn_Cyberpower_Modbus_Generic.ini": {
+      "file": "WebdynSun/INV_Webdyn_Cyberpower_Modbus_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "03834fb1699f9a59836701ee5ba508dd5de7eee34eb3c90f40a53a54ad01cbd1",
+      "size_bytes": 7403,
+      "register_count": 156,
+      "updated_at": "2026-11-26T09:21:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "03834fb1699f9a59836701ee5ba508dd5de7eee34eb3c90f40a53a54ad01cbd1",
+          "size_bytes": 7403,
+          "register_count": 156,
+          "updated_at": "2026-11-26T09:21:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

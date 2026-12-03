@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "range": "HT_Series",
+  "updated_at": "2026-11-26T09:21:04+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_GoodWe_HT_Series_Generic.csv": {
+      "file": "WebdynSunPM/INV_GoodWe_HT_Series_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "8167257426537c8c2f065cc2560c3d3bdd9241e11b99999ab50698a99f926156",
+      "size_bytes": 21022,
+      "register_count": 294,
+      "updated_at": "2026-11-26T09:21:04+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8167257426537c8c2f065cc2560c3d3bdd9241e11b99999ab50698a99f926156",
+          "size_bytes": 21022,
+          "register_count": 294,
+          "updated_at": "2026-11-26T09:21:04+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_GoodWe_HT_Series_Generic.ini": {
+      "file": "WebdynSun/INV_GoodWe_HT_Series_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "11f988d7ddf1e17b34a376336a9090a5d7ac7d9d9a7da34e8489593a5e8fe56e",
+      "size_bytes": 17887,
+      "register_count": 294,
+      "updated_at": "2026-11-26T09:21:04+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "11f988d7ddf1e17b34a376336a9090a5d7ac7d9d9a7da34e8489593a5e8fe56e",
+          "size_bytes": 17887,
+          "register_count": 294,
+          "updated_at": "2026-11-26T09:21:04+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

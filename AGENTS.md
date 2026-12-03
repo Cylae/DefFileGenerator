@@ -8,7 +8,7 @@ You are an autonomous senior software engineer, Lead Principal Engineer, Securit
 
 ### Shared Network Storage (`\\WDN-FILES.WEBDYN.COM`)
 > [!IMPORTANT]
-> **Toujours demander confirmation explicite à l'utilisateur avant d'écrire, modifier, écraser ou supprimer tout fichier situé sur le partage réseau commun (`\\WDN-FILES.WEBDYN.COM`).**
+> **Treat the shared equipment library as a read-only reference. Never create, modify, overwrite, move, or delete files or folders on `\\WDN-FILES.WEBDYN.COM`.**
 
 ---
 

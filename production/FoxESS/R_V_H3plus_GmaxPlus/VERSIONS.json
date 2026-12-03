@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "FoxESS",
+  "range": "R_V_H3plus_GmaxPlus",
+  "updated_at": "2026-11-26T09:20:57+00:00",
+  "sources": [
+    {
+      "filename": "EN-V-VL-Series-User-Manual-V1.3.pdf",
+      "size_bytes": 2984897,
+      "sha256": "f095aa9552d3c65bfb95eaf7505d362773421f25e563113aba645b79971bafde"
+    },
+    {
+      "filename": "R&V&H3plus&GmaxPlus-_Sunspec_Modbus_FOXESS_V1.08(20260514).pdf",
+      "size_bytes": 14928565,
+      "sha256": "3ffe46e16904c7dd4c989a4f3b005e5783bc89e1326fb2f2fd967257bf912ae5"
+    },
+    {
+      "filename": "RVH3plus- Sunspec_Modbus_FOXESS_V1.07(20250909).pdf",
+      "size_bytes": 323595,
+      "sha256": "0053358acd70b5571002209afe34aa71135125a7f8beb884cdaa3981e68f7daf"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv": {
+      "file": "WebdynSunPM/INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "1ce34a583b25073fb7ca10bf4352b860112f2b72c3f1e4beec7ec871ada2e9ac",
+      "size_bytes": 4971,
+      "register_count": 87,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [
+        "EN-V-VL-Series-User-Manual-V1.3.pdf",
+        "R&V&H3plus&GmaxPlus-_Sunspec_Modbus_FOXESS_V1.08(20260514).pdf",
+        "RVH3plus- Sunspec_Modbus_FOXESS_V1.07(20250909).pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1ce34a583b25073fb7ca10bf4352b860112f2b72c3f1e4beec7ec871ada2e9ac",
+          "size_bytes": 4971,
+          "register_count": 87,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "EN-V-VL-Series-User-Manual-V1.3.pdf",
+            "R&V&H3plus&GmaxPlus-_Sunspec_Modbus_FOXESS_V1.08(20260514).pdf",
+            "RVH3plus- Sunspec_Modbus_FOXESS_V1.07(20250909).pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.ini": {
+      "file": "WebdynSun/INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8c88f391e8144023692b55854067cfad6b0edf4193a812a1363c5288afdd183c",
+      "size_bytes": 4897,
+      "register_count": 86,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [
+        "EN-V-VL-Series-User-Manual-V1.3.pdf",
+        "R&V&H3plus&GmaxPlus-_Sunspec_Modbus_FOXESS_V1.08(20260514).pdf",
+        "RVH3plus- Sunspec_Modbus_FOXESS_V1.07(20250909).pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8c88f391e8144023692b55854067cfad6b0edf4193a812a1363c5288afdd183c",
+          "size_bytes": 4897,
+          "register_count": 86,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "EN-V-VL-Series-User-Manual-V1.3.pdf",
+            "R&V&H3plus&GmaxPlus-_Sunspec_Modbus_FOXESS_V1.08(20260514).pdf",
+            "RVH3plus- Sunspec_Modbus_FOXESS_V1.07(20250909).pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

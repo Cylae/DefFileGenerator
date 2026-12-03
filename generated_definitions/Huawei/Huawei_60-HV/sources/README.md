@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Huawei / Huawei_60-HV**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_Huawei_Huawei_60-HV_Generic.csv` | `WebdynSun/OTH_Huawei_Huawei_60-HV_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Huawei_Huawei_60-HV_Generic.ini` | `WebdynSun` | `v1.0.0` | 326 | `3e7cb12b9c00e199` |
+| `WebdynSunPM/OTH_Huawei_Huawei_60-HV_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 326 | `59fb3d024f53b8e3` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Huawei_Huawei_60-HV.csv`
-- **WebdynSun (`.ini`)**: `OTH_Huawei_Huawei_60-HV.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Huawei_Huawei_60-HV_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Huawei_Huawei_60-HV_Generic.ini`
 
 ## Source Documents
 

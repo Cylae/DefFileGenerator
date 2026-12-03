@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "Goodwee",
+  "updated_at": "2026-11-27T13:04:11+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Webdyn_Goodwee_Generic.csv": {
+      "file": "WebdynSunPM/INV_Webdyn_Goodwee_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "946ad62e5fd8f3fa3391f1f38fef810e4b3a91b7233731799595d2fed9d4c5e2",
+      "size_bytes": 2374,
+      "register_count": 36,
+      "updated_at": "2026-11-27T13:04:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c1e9a0e980004f14ae6bf2bf8155b94ba9656989cb01ceb5a388f510b594edd0",
+          "size_bytes": 2373,
+          "register_count": 36,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "946ad62e5fd8f3fa3391f1f38fef810e4b3a91b7233731799595d2fed9d4c5e2",
+          "size_bytes": 2374,
+          "register_count": 36,
+          "updated_at": "2026-11-27T13:04:11+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Webdyn_Goodwee_Generic.ini": {
+      "file": "WebdynSun/INV_Webdyn_Goodwee_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "f1652f15a66e4bef7b7e02909a8f44f4534a7b2c65da686bb53f719950c93f0a",
+      "size_bytes": 2143,
+      "register_count": 36,
+      "updated_at": "2026-11-27T13:04:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b32f15968d3891f1e4c074bb5d290da792a8f842d3b9d9c5c516c02d07a46092",
+          "size_bytes": 2142,
+          "register_count": 36,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f1652f15a66e4bef7b7e02909a8f44f4534a7b2c65da686bb53f719950c93f0a",
+          "size_bytes": 2143,
+          "register_count": 36,
+          "updated_at": "2026-11-27T13:04:11+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "CyberPower",
+  "range": "CPSPV120K_140K",
+  "updated_at": "2026-11-26T09:21:03+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_CyberPower_CPSPV120K_140K_Generic.csv": {
+      "file": "WebdynSunPM/INV_CyberPower_CPSPV120K_140K_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "72126441404bcced67816d1bb334b39d27fd3a9530c5d918b13cd53dceada75f",
+      "size_bytes": 16154,
+      "register_count": 244,
+      "updated_at": "2026-11-26T09:21:03+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "72126441404bcced67816d1bb334b39d27fd3a9530c5d918b13cd53dceada75f",
+          "size_bytes": 16154,
+          "register_count": 244,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_CyberPower_CPSPV120K_140K_Generic.ini": {
+      "file": "WebdynSun/INV_CyberPower_CPSPV120K_140K_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "ccb52063e640f2a2e2b13dfa8f0b085a83f07e0999fcf7d2215919aad60005e5",
+      "size_bytes": 11738,
+      "register_count": 244,
+      "updated_at": "2026-11-26T09:21:03+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ccb52063e640f2a2e2b13dfa8f0b085a83f07e0999fcf7d2215919aad60005e5",
+          "size_bytes": 11738,
+          "register_count": 244,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,113 @@
+Modbus;Meter;Lettel;LETTEL_MCT4-45 Generic;;;;;;;
+1;4;0;U16;;Tension simple phase A;U_AC_1;1.000000;0.000000;V;4
+2;4;2;U16;;Tension simple phase B;U_AC_2;1.000000;0.000000;V;4
+3;4;4;U16;;Tension simple phase C;U_AC_3;1.000000;0.000000;V;4
+4;4;6;U16;;Tension composee AB;;1.000000;0.000000;V;4
+5;4;8;U16;;Tension composee BC;;1.000000;0.000000;V;4
+6;4;10;U16;;Tension composee CA;;1.000000;0.000000;V;4
+7;4;12;U16;;Courant phase A;I_AC_1;1.000000;0.000000;A;4
+8;4;14;U16;;Courant phase B;I_AC_2;1.000000;0.000000;A;4
+9;4;16;U16;;Courant phase C;I_AC_3;1.000000;0.000000;A;4
+10;4;18;U16;;Puissance active phase A;P_AC_1;1.000000;0.000000;kW;4
+11;4;20;U16;;Puissance active phase B;P_AC_2;1.000000;0.000000;kW;4
+12;4;22;U16;;Puissance active phase C;P_AC_3;1.000000;0.000000;kW;4
+13;4;24;U16;;Puissance active totale;P_AC;1.000000;0.000000;kW;4
+14;4;26;U16;;Puissance reactive phase A;Q_AC_1;1.000000;0.000000;kvar;4
+15;4;28;U16;;Puissance reactive phase B;Q_AC_2;1.000000;0.000000;kvar;4
+16;4;30;U16;;Puissance reactive phase C;Q_AC_3;1.000000;0.000000;kvar;4
+17;4;32;U16;;Puissance reactive totale;Q_AC;1.000000;0.000000;kvar;4
+18;4;34;U16;;Puissance apparente phase A;S_AC_1;1.000000;0.000000;kVA;4
+19;4;36;U16;;Puissance apparente phase B;S_AC_2;1.000000;0.000000;kVA;4
+20;4;38;U16;;Puissance apparente phase C;S_AC_3;1.000000;0.000000;kVA;4
+21;4;40;U16;;Puissance apparente totale;S_AC;1.000000;0.000000;kVA;4
+22;4;42;U16;;Facteur de puissance phase A;PF_1;1.000000;0.000000;;4
+23;4;44;U16;;Facteur de puissance phase B;PF_2;1.000000;0.000000;;4
+24;4;46;U16;;Facteur de puissance phase C;PF_3;1.000000;0.000000;;4
+25;4;48;U16;;Facteur de puissance total;PF;1.000000;0.000000;;4
+26;4;50;U16;;Frequence;FREQ;1.000000;0.000000;Hz;4
+27;4;52;U16;;Energie active importee;E_IMP;1.000000;0.000000;kWh;4
+28;4;54;U16;;Energie active exportee;E_EXP;1.000000;0.000000;kWh;4
+29;4;56;U16;;Energie reactive importee;;1.000000;0.000000;kvarh;4
+30;4;58;U16;;Energie reactive exportee;;1.000000;0.000000;kvarh;4
+31;4;262;U16;;Energie active importee;;1.000000;0.000000;Wh;4
+32;4;264;U16;;Energie active exportee;;1.000000;0.000000;Wh;4
+33;4;266;U16;;Energie reactive importee;;1.000000;0.000000;Varh;4
+34;4;268;U16;;Energie reactive exportee;;1.000000;0.000000;Varh;4
+35;4;270;U16;;Energie apparente;;1.000000;0.000000;Vah;4
+36;4;272;U16;;Energie reactive 1er  quadrant;;1.000000;0.000000;Varh;4
+37;4;274;U16;;Energie reactive 2eme  quadrant;;1.000000;0.000000;Varh;4
+38;4;276;U16;;Energie reactive 3eme  quadrant;;1.000000;0.000000;Varh;4
+39;4;278;U16;;Energie reactive 4eme  quadrant;;1.000000;0.000000;Varh;4
+40;4;280;U16;;Energie active [Toutes periodes];;1.000000;0.000000;Wh;4
+41;4;282;U16;;Energie active [periode pointe];;1.000000;0.000000;Wh;4
+42;4;284;U16;;Energie active [periode pleine];;1.000000;0.000000;Wh;4
+43;4;286;U16;;Energie active [periode normale];;1.000000;0.000000;Wh;4
+44;4;288;U16;;Energie active [periode creuse];;1.000000;0.000000;Wh;4
+45;4;290;U16;;Energie active mois en cours [Toutes periodes];;1.000000;0.000000;Wh;4
+46;4;292;U16;;Energie active mois en cours [periode pointe];;1.000000;0.000000;Wh;4
+47;4;294;U16;;Energie active mois en cours [periode pleine];;1.000000;0.000000;Wh;4
+48;4;296;U16;;Energie active mois en cours [periode normale];;1.000000;0.000000;Wh;4
+49;4;298;U16;;Energie active mois en cours [periode creuse];;1.000000;0.000000;Wh;4
+50;4;300;U16;;Energie active mois precedent [Toutes periodes];;1.000000;0.000000;Wh;4
+51;4;302;U16;;Energie active mois precedent [periode pointe];;1.000000;0.000000;Wh;4
+52;4;304;U16;;Energie active mois precedent [periode pleine];;1.000000;0.000000;Wh;4
+53;4;306;U16;;Energie active mois precedent [periode normale];;1.000000;0.000000;Wh;4
+54;4;308;U16;;Energie active mois precedent [periode creuse];;1.000000;0.000000;Wh;4
+55;4;310;U16;;Energie active avant dernier mois [Toutes periodes];;1.000000;0.000000;Wh;4
+56;4;312;U16;;Energie active avant dernier mois [periode pointe];;1.000000;0.000000;Wh;4
+57;4;314;U16;;Energie active avant dernier mois [periode pleine];;1.000000;0.000000;Wh;4
+58;4;316;U16;;Energie active avant dernier mois [periode normale];;1.000000;0.000000;Wh;4
+59;4;318;U16;;Energie active avant dernier mois [periode creuse];;1.000000;0.000000;Wh;4
+60;4;512;U16;;Tension simple phase A;;1.000000;0.000000;V;4
+61;4;513;U16;;Tension simple phase B;;1.000000;0.000000;V;4
+62;4;514;U16;;Tension simple phase C;;1.000000;0.000000;V;4
+63;4;515;U16;;Tension composee AB;;1.000000;0.000000;V;4
+64;4;516;U16;;Tension composee BC;;1.000000;0.000000;V;4
+65;4;517;U16;;Tension composee CA;;1.000000;0.000000;V;4
+66;4;518;U16;;Courant phase A;;1.000000;0.000000;A;4
+67;4;519;U16;;Courant phase B;;1.000000;0.000000;A;4
+68;4;520;U16;;Courant phase C;;1.000000;0.000000;A;4
+69;4;521;U16;;Puissance active phase A;;1.000000;0.000000;W;4
+70;4;522;U16;;Puissance active phase B;;1.000000;0.000000;W;4
+71;4;523;U16;;Puissance active phase C;;1.000000;0.000000;W;4
+72;4;524;U16;;Puissance active totale;;1.000000;0.000000;W;4
+73;4;525;U16;;Puissance reactive phase A;;1.000000;0.000000;var;4
+74;4;526;U16;;Puissance reactive phase B;;1.000000;0.000000;var;4
+75;4;527;U16;;Puissance reactive phase C;;1.000000;0.000000;var;4
+76;4;528;U16;;Puissance reactive totale;;1.000000;0.000000;var;4
+77;4;529;U16;;Puissance apparente phase A;;1.000000;0.000000;VA;4
+78;4;530;U16;;Puissance apparente phase B;;1.000000;0.000000;VA;4
+79;4;531;U16;;Puissance apparente phase C;;1.000000;0.000000;VA;4
+80;4;532;U16;;Puissance apparente totale;;1.000000;0.000000;VA;4
+81;4;533;U16;;Facteur de puissance phase A;;1.000000;0.000000;;4
+82;4;534;U16;;Facteur de puissance phase B;;1.000000;0.000000;;4
+83;4;535;U16;;Facteur de puissance phase C;;1.000000;0.000000;;4
+84;4;536;U16;;Facteur de puissance total;;1.000000;0.000000;;4
+85;4;537;U16;;Frequence;;1.000000;0.000000;Hz;4
+86;4;1536;U16;;Tension simple, valeur maxi;;1.000000;0.000000;V;4
+87;4;1537;U16;;Tension composee, valeur maxi;;1.000000;0.000000;V;4
+88;4;1538;U16;;Courant, valeur maxi;;1.000000;0.000000;A;4
+89;4;1539;U16;;Puissance active, valeur maxi;;1.000000;0.000000;W;4
+90;4;1540;U16;;Puissance reactive, valeur maxi;;1.000000;0.000000;var;4
+91;4;1541;U16;;Puissance apparente, valeur maxi;;1.000000;0.000000;VA;4
+92;4;1542;U16;;Puissance active, demande maxi;;1.000000;0.000000;W;4
+93;4;1543;U16;;Puissance reactive, demande maxi;;1.000000;0.000000;var;4
+94;4;1544;U16;;Puissance apparente, demande maxi;;1.000000;0.000000;VA;4
+95;4;1545;U16;;Tension simple, valeur maxi mois en cours;;1.000000;0.000000;V;4
+96;4;1546;U16;;Tension composee, valeur maxi mois en cours;;1.000000;0.000000;V;4
+97;4;1547;U16;;Courant, valeur maxi mois en cours;;1.000000;0.000000;A;4
+98;4;1548;U16;;Puissance active, valeur maxi mois en cours;;1.000000;0.000000;W;4
+99;4;1549;U16;;Puissance reactive, valeur maxi mois en cours;;1.000000;0.000000;var;4
+100;4;1550;U16;;Puissance apparente, valeur maxi mois en cours;;1.000000;0.000000;VA;4
+101;4;1551;U16;;Puissance active, demande maxi mois en cours;;1.000000;0.000000;W;4
+102;4;1552;U16;;Puissance reactive, demande maxi mois en cours;;1.000000;0.000000;var;4
+103;4;1553;U16;;Puissance apparente, demande maxi mois en cours;;1.000000;0.000000;VA;4
+104;4;1554;U16;;Puissance active, demande en cours;;1.000000;0.000000;W;4
+105;4;1555;U16;;Puissance reactive, demande en cours;;1.000000;0.000000;var;4
+106;4;1556;U16;;Puissance apparente, demande en cours;;1.000000;0.000000;VA;4
+107;4;1557;U16;;Tension simple, moyenne;;1.000000;0.000000;V;4
+108;4;1558;U16;;Tension composee, moyenne;;1.000000;0.000000;V;4
+109;4;1559;U16;;Courant, moyenne;;1.000000;0.000000;A;4
+110;4;1560;U16;;Puissance active, moyenne;;1.000000;0.000000;W;4
+111;4;1561;U16;;Puissance reactive, moyenne;;1.000000;0.000000;var;4
+112;4;1562;U16;;Puissance apparente, moyenne;;1.000000;0.000000;VA;4

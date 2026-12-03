@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "CarloGavazzi",
+  "range": "WM15",
+  "updated_at": "2026-11-26T09:21:19+00:00",
+  "sources": [
+    {
+      "filename": "WM15-modbus_registers-V1-1-20192510.pdf",
+      "size_bytes": 807895,
+      "sha256": "838c15f69920fcedffb04af5b749d37107bd80ca2c4386d8c7aac084839221eb"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_CarloGavazzi_WM15_Generic.csv": {
+      "file": "WebdynSunPM/MET_CarloGavazzi_WM15_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "3412222f2baf50b29cfabeb174c66fa1c1d8d6a4ad118d96abd78747c4ead609",
+      "size_bytes": 1697,
+      "register_count": 33,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [
+        "WM15-modbus_registers-V1-1-20192510.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3412222f2baf50b29cfabeb174c66fa1c1d8d6a4ad118d96abd78747c4ead609",
+          "size_bytes": 1697,
+          "register_count": 33,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": [
+            "WM15-modbus_registers-V1-1-20192510.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_CarloGavazzi_WM15_Generic.ini": {
+      "file": "WebdynSun/MET_CarloGavazzi_WM15_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "760d779a1a79a4aae5b147d7aba250651dc5016327fbe60dbb06fa066a7b18f6",
+      "size_bytes": 1493,
+      "register_count": 33,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [
+        "WM15-modbus_registers-V1-1-20192510.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "760d779a1a79a4aae5b147d7aba250651dc5016327fbe60dbb06fa066a7b18f6",
+          "size_bytes": 1493,
+          "register_count": 33,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": [
+            "WM15-modbus_registers-V1-1-20192510.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

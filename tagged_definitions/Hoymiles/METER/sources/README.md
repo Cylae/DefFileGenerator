@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Hoymiles / METER**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_Hoymiles_METER_Generic.csv` | `WebdynSun/MET_Hoymiles_METER_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_Hoymiles_METER_Generic.ini` | `WebdynSun` | `v1.0.0` | 291 | `26496009a52ec29e` |
+| `WebdynSunPM/MET_Hoymiles_METER_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 291 | `fad5cca844e44c1a` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `COM_HOYMILES_METER.csv`, `MET_Hoymiles_METER.csv`
-- **WebdynSun (`.ini`)**: `COM_HOYMILES_METER.ini`, `MET_Hoymiles_METER.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_Hoymiles_METER_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_Hoymiles_METER_Generic.ini`
 
 ## Source Documents
 

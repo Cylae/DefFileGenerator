@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "range": "SDTG2",
+  "updated_at": "2026-11-26T09:21:04+00:00",
+  "sources": [
+    {
+      "filename": "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Ver1.6.pdf",
+      "size_bytes": 1295330,
+      "sha256": "162292750f5e1c1bed43b7740bddc2cd2df6c1761a0732b0961cbb3a6ec826e3"
+    },
+    {
+      "filename": "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Version_V1.1 230301 (5).pdf",
+      "size_bytes": 2907538,
+      "sha256": "ba3540286013d581e149df042ed17caf1f58eea43b3399d572fb39f4b69e8efa"
+    },
+    {
+      "filename": "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Version_V1.1 230301.pdf",
+      "size_bytes": 2907538,
+      "sha256": "ba3540286013d581e149df042ed17caf1f58eea43b3399d572fb39f4b69e8efa"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_GoodWe_SDTG2_Generic.csv": {
+      "file": "WebdynSunPM/INV_GoodWe_SDTG2_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9df9dce1fac6865d172c1f4b543977757aad9974f5f9ab3b212007c724b4096d",
+      "size_bytes": 7661,
+      "register_count": 116,
+      "updated_at": "2026-11-26T09:21:04+00:00",
+      "sources": [
+        "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Ver1.6.pdf",
+        "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Version_V1.1 230301 (5).pdf",
+        "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Version_V1.1 230301.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9df9dce1fac6865d172c1f4b543977757aad9974f5f9ab3b212007c724b4096d",
+          "size_bytes": 7661,
+          "register_count": 116,
+          "updated_at": "2026-11-26T09:21:04+00:00",
+          "sources": [
+            "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Ver1.6.pdf",
+            "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Version_V1.1 230301 (5).pdf",
+            "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Version_V1.1 230301.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_GoodWe_SDTG2_Generic.ini": {
+      "file": "WebdynSun/INV_GoodWe_SDTG2_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "284cb6701f3f8e1e30e50d981fe9152e17a63d6b4159a120335f9c17686888b4",
+      "size_bytes": 6624,
+      "register_count": 116,
+      "updated_at": "2026-11-26T09:21:04+00:00",
+      "sources": [
+        "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Ver1.6.pdf",
+        "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Version_V1.1 230301 (5).pdf",
+        "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Version_V1.1 230301.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "284cb6701f3f8e1e30e50d981fe9152e17a63d6b4159a120335f9c17686888b4",
+          "size_bytes": 6624,
+          "register_count": 116,
+          "updated_at": "2026-11-26T09:21:04+00:00",
+          "sources": [
+            "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Ver1.6.pdf",
+            "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Version_V1.1 230301 (5).pdf",
+            "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Version_V1.1 230301.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -20,21 +20,18 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 PROD_DIR = REPO_ROOT / "production"
 
 HUAWEI_MODELS = [
-    ("INV", "SUN2000-V4_Generic"),
-    ("INV", "SUN2000-2_5KTL"),
-    ("INV", "SUN2000-8_20KTL"),
-    ("INV", "SUN2000-30_40KTL-M3"),
-    ("INV", "SUN2000-33A_36_42KTL"),
-    ("INV", "SUN2000-50_70KTL-M0"),
-    ("INV", "SUN2000-60KTL-HV"),
-    ("INV", "SUN2000-90_105KTL"),
-    ("INV", "SUN2000-V3"),
-    ("INV", "SUN2000-All_V3"),
-    ("BAT", "LUNA2000"),
-    ("BAT", "LUNA2000_Storage"),
-    ("COM", "SmartLogger3000"),
-    ("COM", "SmartLogger_VSeries"),
-    ("MET", "PowerMeter"),
+    ("INV", "V4_Generic"),
+    ("INV", "2345_Generic"),
+    ("INV", "81012141820_Generic"),
+    ("INV", "364233-A_Generic"),
+    ("INV", "7550606570-M0_Generic"),
+    ("INV", "MODBUS_60-HV_Generic"),
+    ("INV", "V3_Generic"),
+    ("INV", "Modbus_All_Generic"),
+    ("BAT", "LUNA2000_Generic"),
+    ("COM", "SL3000_Generic"),
+    ("INV", "SmartLogger_Generic"),
+    ("MET", "Power_Generic"),
 ]
 
 
@@ -57,7 +54,7 @@ class TestHuaweiDefinitionsSuite:
 
     def test_sun2000_v4_registers(self) -> None:
         """Verify SUN2000-V4 has authentic registers."""
-        file_path = find_definition_file(PROD_DIR, "INV_Huawei_SUN2000-V4_Generic.csv")
+        file_path = find_definition_file(PROD_DIR, "INV_Huawei_V4_Generic.csv")
         with open(file_path, encoding="utf-8") as f:
             reader = csv.reader(f, delimiter=";")
             header = next(reader)

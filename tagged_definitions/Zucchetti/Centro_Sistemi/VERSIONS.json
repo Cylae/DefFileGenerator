@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Zucchetti",
+  "range": "Centro_Sistemi",
+  "updated_at": "2026-11-26T09:21:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Zucchetti_Centro_Sistemi_Generic.csv": {
+      "file": "WebdynSunPM/INV_Zucchetti_Centro_Sistemi_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "71a2dbee38c718fa5b3f520f2d4d4b0ed9a5a24129ad3472cc069e3589bb498b",
+      "size_bytes": 138163,
+      "register_count": 2303,
+      "updated_at": "2026-11-26T09:21:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "71a2dbee38c718fa5b3f520f2d4d4b0ed9a5a24129ad3472cc069e3589bb498b",
+          "size_bytes": 138163,
+          "register_count": 2303,
+          "updated_at": "2026-11-26T09:21:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Zucchetti_Centro_Sistemi_Generic.ini": {
+      "file": "WebdynSun/INV_Zucchetti_Centro_Sistemi_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "da91809304167663bcf09a97ccab0fc4969ece02b7ce5c04e446cc8210f30b76",
+      "size_bytes": 122053,
+      "register_count": 2303,
+      "updated_at": "2026-11-26T09:21:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "da91809304167663bcf09a97ccab0fc4969ece02b7ce5c04e446cc8210f30b76",
+          "size_bytes": 122053,
+          "register_count": 2303,
+          "updated_at": "2026-11-26T09:21:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

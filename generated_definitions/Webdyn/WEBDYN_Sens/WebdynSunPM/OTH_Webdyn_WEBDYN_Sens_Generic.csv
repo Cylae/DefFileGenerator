@@ -1,0 +1,77 @@
+Modbus;Other;Webdyn;WEBDYN_Sens Generic;;;;;;;
+1;3;0;U32;;Serial Number;SERIAL;1.000000;0.000000;;4
+2;3;4;U16;;Firmware Version;;1.000000;0.000000;;4
+3;3;6_1;U8;;Device Address;UNIT_ID;1.000000;0.000000;;4
+4;3;7;U16;;Product Model;MODEL;1.000000;0.000000;;4
+5;3;8;I16;;Hardware Version;;1.000000;0.000000;;4
+6;3;9;I16;;Baudrate Setting;;1.000000;0.000000;;4
+7;3;100_0_1;BITS;;Status digital Input channel 1;;1.000000;0.000000;;4
+8;3;100_1;U8;;Status digital Inputs;;1.000000;0.000000;;4
+9;3;100_1_1;BITS;;Status digital Input channel 2;;1.000000;0.000000;;4
+10;3;100_2_1;BITS;;Status digital Input channel 3;;1.000000;0.000000;;4
+11;3;100_3_1;BITS;;Status digital Input channel 4;;1.000000;0.000000;;4
+12;3;100_4_1;BITS;;Status digital Input channel 5;;1.000000;0.000000;;4
+13;3;100_5_1;BITS;;Status digital Input channel 6;;1.000000;0.000000;;4
+14;3;100_6_1;BITS;;Status digital Input channel 7;;1.000000;0.000000;;4
+15;3;100_7_1;BITS;;Status digital Input channel 8;;1.000000;0.000000;;4
+16;3;101;U16;;Open collector outputs;;1.000000;0.000000;;4
+17;3;101_0_1;BITS;;Open collector output 1;;1.000000;0.000000;;4
+18;3;101_1_1;BITS;;Open collector output 2;;1.000000;0.000000;;4
+19;3;101_2_1;BITS;;Open collector output 3;;1.000000;0.000000;;4
+20;3;101_3_1;BITS;;Open collector output 4;;1.000000;0.000000;;4
+21;3;101_4_1;BITS;;Open collector output 5;;1.000000;0.000000;;4
+22;3;101_5_1;BITS;;Open collector output 6;;1.000000;0.000000;;4
+23;3;102;I16;;Counter input 1;;1.000000;0.000000;;4
+24;3;104;I16;;Counter input 2;;1.000000;0.000000;;4
+25;3;106;I16;;Counter input 3;;1.000000;0.000000;;4
+26;3;108;I16;;Counter input 4;;1.000000;0.000000;;4
+27;3;110;I16;;Counter input 5;;1.000000;0.000000;;4
+28;3;112;I16;;Counter input 6;;1.000000;0.000000;;4
+29;3;114;I16;;Counter input 7;;1.000000;0.000000;;4
+30;3;116;I16;;Counter input 8;;1.000000;0.000000;;4
+31;3;118_1;U8;;Response delay for serial communication;;1.000000;0.000000;;4
+32;3;119_1;U8;;Filter time for counter input;;10.000000;0.000000;us;4
+33;3;120;U16;;Disable/Enable inputs;;1.000000;0.000000;;4
+34;3;120_0_1;BITS;;Disable/Enable input 1;;1.000000;0.000000;;4
+35;3;120_1_1;BITS;;Disable/Enable input 2;;1.000000;0.000000;;4
+36;3;120_2_1;BITS;;Disable/Enable input 3;;1.000000;0.000000;;4
+37;3;120_3_1;BITS;;Disable/Enable input 4;;1.000000;0.000000;;4
+38;3;120_4_1;BITS;;Disable/Enable input 5;;1.000000;0.000000;;4
+39;3;120_5_1;BITS;;Disable/Enable input 6;;1.000000;0.000000;;4
+40;3;120_6_1;BITS;;Disable/Enable input 7;;1.000000;0.000000;;4
+41;3;120_7_1;BITS;;Disable/Enable input 8;;1.000000;0.000000;;4
+42;3;121_1;U8;;Input status selection;;1.000000;0.000000;;4
+43;4;1;U16;;Mesure température for Thermocouple;;1.000000;0.000000;;4
+44;4;2;U16;;Alarme 1 Status;;1.000000;0.000000;;9
+45;4;3;U16;;Alarme 2 Status;;1.000000;0.000000;;9
+46;4;4;U16;;Alarme 3 Status;;1.000000;0.000000;;9
+47;4;5;U16;;Alarme 4 Status;;1.000000;0.000000;;9
+48;4;6;U16;;Température ambiante;TEMP_AMB;1.000000;0.000000;;4
+49;4;7;U16;;Input Type;;1.000000;0.000000;;4
+50;4;8;U16;;Temperature units;;1.000000;0.000000;;4
+51;4;9;U16;;DC Resolution;;1.000000;0.000000;;4
+52;4;10;U16;;Signal Low;;1.000000;0.000000;;4
+53;4;11;U16;;Signal High;;1.000000;0.000000;;4
+54;4;12;U16;;Range Low;;1.000000;0.000000;;4
+55;4;13;U16;;Range High;;1.000000;0.000000;;4
+56;4;14;U16;;Offset for PV;;1.000000;0.000000;;4
+57;4;15;U16;;Alarme 1 Type;;1.000000;0.000000;;9
+58;4;16;U16;;Alarme 2 Type;;1.000000;0.000000;;9
+59;4;17;U16;;Alarme 3 Type;;1.000000;0.000000;;9
+60;4;18;U16;;Alarme 4 Type;;1.000000;0.000000;;9
+61;4;19;U16;;Alarme 1 Set Point;;1.000000;0.000000;;9
+62;4;20;U16;;Alarme 2 Set Point;;1.000000;0.000000;;9
+63;4;21;U16;;Alarme 3 Set Point;;1.000000;0.000000;;9
+64;4;22;U16;;Alarme 4 Set Point;;1.000000;0.000000;;9
+65;4;23;U16;;Alarme 1 Hysteresis;;1.000000;0.000000;;9
+66;4;24;U16;;Alarme 2 Hysteresis;;1.000000;0.000000;;9
+67;4;25;U16;;Alarme 3 Hysteresis;;1.000000;0.000000;;9
+68;4;26;U16;;Alarme 4 Hysteresis;;1.000000;0.000000;;9
+69;4;27;U16;;Alarme 1 Inhibit;;1.000000;0.000000;;9
+70;4;28;U16;;Alarme 2 Inhibit;;1.000000;0.000000;;9
+71;4;29;U16;;Alarme 3 Inhibit;;1.000000;0.000000;;9
+72;4;30;U16;;Alarme 4 Inhibit;;1.000000;0.000000;;9
+73;4;31;U16;;Enable Bottom Clipping;;1.000000;0.000000;;4
+74;4;32;U16;;Bottom Clip Value;;1.000000;0.000000;;4
+75;4;33;U16;;Enable Top Clipping;;1.000000;0.000000;;4
+76;4;34;U16;;Top Clip Value;;1.000000;0.000000;;4

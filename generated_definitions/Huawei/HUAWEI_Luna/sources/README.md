@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Huawei / HUAWEI_Luna**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/BAT_Huawei_HUAWEI_Luna_Generic.csv` | `WebdynSun/BAT_Huawei_HUAWEI_Luna_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/BAT_Huawei_HUAWEI_Luna_Generic.ini` | `WebdynSun` | `v1.0.0` | 162 | `3bf5d30b35625f7c` |
+| `WebdynSunPM/BAT_Huawei_HUAWEI_Luna_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 162 | `e415a67f0d243f9b` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `BAT_Huawei_HUAWEI_Luna_2000.csv`, `OTH_Huawei_HUAWEI_Luna_2000.csv`
-- **WebdynSun (`.ini`)**: `BAT_Huawei_HUAWEI_Luna_2000.ini`, `OTH_Huawei_HUAWEI_Luna_2000.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/BAT_Huawei_HUAWEI_Luna_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/BAT_Huawei_HUAWEI_Luna_Generic.ini`
 
 ## Source Documents
 

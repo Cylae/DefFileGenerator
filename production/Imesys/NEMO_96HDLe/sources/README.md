@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Imesys / NEMO_96HDLe**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_Imesys_NEMO_96HDLe_Generic.csv` | `WebdynSun/MET_Imesys_NEMO_96HDLe_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_Imesys_NEMO_96HDLe_Generic.ini` | `WebdynSun` | `v1.0.0` | 1594 | `b67f51f7943cc42a` |
+| `WebdynSunPM/MET_Imesys_NEMO_96HDLe_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 1594 | `99dc1aa3c66b95d9` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_Imesys_NEMO_96HDLe.csv`, `OTH_Imesys_NEMO_96HDLe.csv`
-- **WebdynSun (`.ini`)**: `MET_Imesys_NEMO_96HDLe.ini`, `OTH_Imesys_NEMO_96HDLe.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_Imesys_NEMO_96HDLe_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_Imesys_NEMO_96HDLe_Generic.ini`
 
 ## Source Documents
 

@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Hukseflux / Generic**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/SEN_Hukseflux_Generic_Generic.csv` | `WebdynSun/SEN_Hukseflux_Generic_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/SEN_Hukseflux_Generic_Generic.ini` | `WebdynSun` | `v1.0.0` | 27 | `8d6b7b3fac16876a` |
+| `WebdynSunPM/SEN_Hukseflux_Generic_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 27 | `1f28b1a2dde341f3` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `SEN_Hukseflux_Generic.csv`
-- **WebdynSun (`.ini`)**: `SEN_Hukseflux_Generic.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/SEN_Hukseflux_Generic_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/SEN_Hukseflux_Generic_Generic.ini`
 
 ## Source Documents
 

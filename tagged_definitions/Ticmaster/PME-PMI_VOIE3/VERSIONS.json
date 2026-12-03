@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ticmaster",
+  "range": "PME-PMI_VOIE3",
+  "updated_at": "2026-11-26T09:21:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Ticmaster_PME-PMI_VOIE3_Generic.csv": {
+      "file": "WebdynSunPM/MET_Ticmaster_PME-PMI_VOIE3_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "fefc89e725ebe5ad7ba2924e866262de22188a9a149a5bde1bce26ec786211be",
+      "size_bytes": 441,
+      "register_count": 6,
+      "updated_at": "2026-11-26T09:21:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "fefc89e725ebe5ad7ba2924e866262de22188a9a149a5bde1bce26ec786211be",
+          "size_bytes": 441,
+          "register_count": 6,
+          "updated_at": "2026-11-26T09:21:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Ticmaster_PME-PMI_VOIE3_Generic.ini": {
+      "file": "WebdynSun/MET_Ticmaster_PME-PMI_VOIE3_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "7d4fe03e3d14a64aa4e0c5c216df4cd520c777efe503439f6976346e44915fde",
+      "size_bytes": 650,
+      "register_count": 6,
+      "updated_at": "2026-11-26T09:21:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7d4fe03e3d14a64aa4e0c5c216df4cd520c777efe503439f6976346e44915fde",
+          "size_bytes": 650,
+          "register_count": 6,
+          "updated_at": "2026-11-26T09:21:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

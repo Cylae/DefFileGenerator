@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "range": "IEM2050",
+  "updated_at": "2026-11-26T09:21:13+00:00",
+  "sources": [
+    {
+      "filename": "iem2050_series_user_manual_table.pdf",
+      "size_bytes": 1930702,
+      "sha256": "3c7f0cb6621c5fdbf14fbdb0d4552e0a2a0922fbc7360f6d760701ac73268e70"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Schneider_IEM2050_Generic.csv": {
+      "file": "WebdynSunPM/MET_Schneider_IEM2050_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "de8f49e2aada924b9bfde4077cc98822a36449cb23de7effab9f0098a8868004",
+      "size_bytes": 4332,
+      "register_count": 69,
+      "updated_at": "2026-11-26T09:21:13+00:00",
+      "sources": [
+        "iem2050_series_user_manual_table.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "de8f49e2aada924b9bfde4077cc98822a36449cb23de7effab9f0098a8868004",
+          "size_bytes": 4332,
+          "register_count": 69,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": [
+            "iem2050_series_user_manual_table.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Schneider_IEM2050_Generic.ini": {
+      "file": "WebdynSun/MET_Schneider_IEM2050_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "20cdc1deaacac014117d8f4ccbf6dbf6f491f49bb3632e2bac8131fdacb6c64d",
+      "size_bytes": 5015,
+      "register_count": 50,
+      "updated_at": "2026-11-26T09:21:13+00:00",
+      "sources": [
+        "iem2050_series_user_manual_table.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "20cdc1deaacac014117d8f4ccbf6dbf6f491f49bb3632e2bac8131fdacb6c64d",
+          "size_bytes": 5015,
+          "register_count": 50,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": [
+            "iem2050_series_user_manual_table.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

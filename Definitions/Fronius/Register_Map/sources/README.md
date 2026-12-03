@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Fronius / Register_Map**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_Fronius_Register_Map_Generic.csv` | `WebdynSun/MET_Fronius_Register_Map_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_Fronius_Register_Map_Generic.ini` | `WebdynSun` | `v1.0.0` | 128 | `c8cc34ff92080279` |
+| `WebdynSunPM/MET_Fronius_Register_Map_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 128 | `c82bfa8267291bec` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_Fronius_Register_Map_Float_v1.0.csv`, `MET_Fronius_Register_Map_Int_SF_v1.0.csv`
-- **WebdynSun (`.ini`)**: `MET_Fronius_Register_Map_Float_v1.0.ini`, `MET_Fronius_Register_Map_Int_SF_v1.0.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_Fronius_Register_Map_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_Fronius_Register_Map_Generic.ini`
 
 ## Source Documents
 

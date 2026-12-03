@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **EKO / MS80**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/SEN_EKO_MS80_Generic.csv` | `WebdynSun/SEN_EKO_MS80_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/SEN_EKO_MS80_Generic.ini` | `WebdynSun` | `v1.0.0` | 40 | `b001b233820738a8` |
+| `WebdynSunPM/SEN_EKO_MS80_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 40 | `80a5dea49c13d33c` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_EKO_MS80.csv`, `SEN_EKO_MS80.csv`
-- **WebdynSun (`.ini`)**: `OTH_EKO_MS80.ini`, `SEN_EKO_MS80.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/SEN_EKO_MS80_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/SEN_EKO_MS80_Generic.ini`
 
 ## Source Documents
 

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "CEFEM",
+  "range": "DEF_GridMeterChauvinArnouxUlysTT",
+  "updated_at": "2026-11-26T09:21:19+00:00",
+  "sources": [
+    {
+      "filename": "DEF_InverterTrioSun36KVA(FichierFourniParCEFEM).CSV",
+      "size_bytes": 3448,
+      "sha256": "03d310cb6991412abd0c265d4157725880d50a3461364c704b319cb6275b8b13"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Cefem_DEF_GridMeterChauvinArnouxUlysTT_Generic.csv": {
+      "file": "WebdynSunPM/MET_Cefem_DEF_GridMeterChauvinArnouxUlysTT_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "73fed820faf37b71a4c15a1551a032199c630aeacb56df0549caaa521617c494",
+      "size_bytes": 1035,
+      "register_count": 19,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [
+        "DEF_InverterTrioSun36KVA(FichierFourniParCEFEM).CSV"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "73fed820faf37b71a4c15a1551a032199c630aeacb56df0549caaa521617c494",
+          "size_bytes": 1035,
+          "register_count": 19,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": [
+            "DEF_InverterTrioSun36KVA(FichierFourniParCEFEM).CSV"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Cefem_DEF_GridMeterChauvinArnouxUlysTT_Generic.ini": {
+      "file": "WebdynSun/MET_Cefem_DEF_GridMeterChauvinArnouxUlysTT_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "473ba78ac1ff2b41a4f1e0ff54e577be489f5fc8b7480bfb6dcececf0eaf7a3f",
+      "size_bytes": 1034,
+      "register_count": 19,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [
+        "DEF_InverterTrioSun36KVA(FichierFourniParCEFEM).CSV"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "473ba78ac1ff2b41a4f1e0ff54e577be489f5fc8b7480bfb6dcececf0eaf7a3f",
+          "size_bytes": 1034,
+          "register_count": 19,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": [
+            "DEF_InverterTrioSun36KVA(FichierFourniParCEFEM).CSV"
+          ]
+        }
+      ]
+    }
+  }
+}

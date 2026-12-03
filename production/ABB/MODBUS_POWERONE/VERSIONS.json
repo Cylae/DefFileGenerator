@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "MODBUS_POWERONE",
+  "updated_at": "2026-11-26T09:20:56+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_MODBUS_POWERONE_Generic.csv": {
+      "file": "WebdynSunPM/INV_ABB_MODBUS_POWERONE_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "8438cb0e87a1b89061e7138e6d9d0e1b5a7d2a9831df2f64dd645504cbdb21e1",
+      "size_bytes": 3708,
+      "register_count": 56,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8438cb0e87a1b89061e7138e6d9d0e1b5a7d2a9831df2f64dd645504cbdb21e1",
+          "size_bytes": 3708,
+          "register_count": 56,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_MODBUS_POWERONE_Generic.ini": {
+      "file": "WebdynSun/INV_ABB_MODBUS_POWERONE_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "fb08c5b9c78c2c1ad7d21933f27a8bc7dc508c14243528145a8da8702985df04",
+      "size_bytes": 3312,
+      "register_count": 56,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "fb08c5b9c78c2c1ad7d21933f27a8bc7dc508c14243528145a8da8702985df04",
+          "size_bytes": 3312,
+          "register_count": 56,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

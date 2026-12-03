@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "Sens_IO",
+  "updated_at": "2026-11-26T09:21:02+00:00",
+  "sources": [
+    {
+      "filename": "Webdyn - Sens'RF WM-Bus - User Manual_EN.pdf",
+      "size_bytes": 937702,
+      "sha256": "2bce33a65e0f4350e3f84845e348f9997fa0e710377921c182645091c70b019a"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Webdyn_Sens_IO_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Webdyn_Sens_IO_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "2b5912a422c881443cf6a3d04e0116388b57a7f9888cfed8c995f27d9a1aa841",
+      "size_bytes": 7175,
+      "register_count": 113,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [
+        "Webdyn - Sens'RF WM-Bus - User Manual_EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2b5912a422c881443cf6a3d04e0116388b57a7f9888cfed8c995f27d9a1aa841",
+          "size_bytes": 7175,
+          "register_count": 113,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": [
+            "Webdyn - Sens'RF WM-Bus - User Manual_EN.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Webdyn_Sens_IO_Generic.ini": {
+      "file": "WebdynSun/OTH_Webdyn_Sens_IO_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "885af8f33c7c240e556aae045f0e128b43396febbfc78f746af155c7b9a6068a",
+      "size_bytes": 6333,
+      "register_count": 113,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [
+        "Webdyn - Sens'RF WM-Bus - User Manual_EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "885af8f33c7c240e556aae045f0e128b43396febbfc78f746af155c7b9a6068a",
+          "size_bytes": 6333,
+          "register_count": 113,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": [
+            "Webdyn - Sens'RF WM-Bus - User Manual_EN.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "Sunspec_protocol",
+  "updated_at": "2026-11-27T12:59:44+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Delta_Sunspec_protocol_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Delta_Sunspec_protocol_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "89f08735153c0d52c02a57b1ff015cf8424701ec6185281b967ebf8a5fdd556f",
+      "size_bytes": 4681,
+      "register_count": 84,
+      "updated_at": "2026-11-27T12:59:44+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "52149006a043856e8541a79749e5920f757630dd9ea651d6705f5e29a26fa137",
+          "size_bytes": 4684,
+          "register_count": 84,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "89f08735153c0d52c02a57b1ff015cf8424701ec6185281b967ebf8a5fdd556f",
+          "size_bytes": 4681,
+          "register_count": 84,
+          "updated_at": "2026-11-27T12:59:44+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Delta_Sunspec_protocol_Generic.ini": {
+      "file": "WebdynSun/OTH_Delta_Sunspec_protocol_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "9ce65a82faaa658892c95a4ce3f27b12471c8b519af626fc65d9897294bd451b",
+      "size_bytes": 5115,
+      "register_count": 84,
+      "updated_at": "2026-11-27T12:59:44+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ceb5c8a9b8fa80b434b7b29c5546abf8fd28ca747597b76ee99935ddfd25c176",
+          "size_bytes": 5118,
+          "register_count": 84,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "9ce65a82faaa658892c95a4ce3f27b12471c8b519af626fc65d9897294bd451b",
+          "size_bytes": 5115,
+          "register_count": 84,
+          "updated_at": "2026-11-27T12:59:44+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

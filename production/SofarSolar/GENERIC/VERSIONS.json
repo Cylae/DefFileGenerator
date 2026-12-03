@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SofarSolar",
+  "range": "GENERIC",
+  "updated_at": "2026-11-26T09:21:02+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SofarSolar_GENERIC_Generic.csv": {
+      "file": "WebdynSunPM/INV_SofarSolar_GENERIC_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5af4cbb2547cbd5111bb7a49ec0372cbb84f08defef332702fd22048462a89bb",
+      "size_bytes": 32178,
+      "register_count": 547,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5af4cbb2547cbd5111bb7a49ec0372cbb84f08defef332702fd22048462a89bb",
+          "size_bytes": 32178,
+          "register_count": 547,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SofarSolar_GENERIC_Generic.ini": {
+      "file": "WebdynSun/INV_SofarSolar_GENERIC_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "61278f5ccf68c325ec308154599b271fdc42d9664cee81eecdf0d6f74e62a0c6",
+      "size_bytes": 25588,
+      "register_count": 545,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "61278f5ccf68c325ec308154599b271fdc42d9664cee81eecdf0d6f74e62a0c6",
+          "size_bytes": 25588,
+          "register_count": 545,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

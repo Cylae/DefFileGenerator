@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kaco",
+  "range": "GOUSSARD_SunSpec",
+  "updated_at": "2026-11-27T12:59:46+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Kaco_GOUSSARD_SunSpec_Generic.csv": {
+      "file": "WebdynSunPM/INV_Kaco_GOUSSARD_SunSpec_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "f0f7ebd864bcd121c0f1938bc3eaecb5b2b0af06c80d2da71a51a5817c9ecc41",
+      "size_bytes": 33551,
+      "register_count": 627,
+      "updated_at": "2026-11-27T12:59:46+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "666171a64db39920d50fe27c4d9d274a27e78a831ee7c051d29bb12cbf8f3bce",
+          "size_bytes": 34007,
+          "register_count": 627,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f0f7ebd864bcd121c0f1938bc3eaecb5b2b0af06c80d2da71a51a5817c9ecc41",
+          "size_bytes": 33551,
+          "register_count": 627,
+          "updated_at": "2026-11-27T12:59:46+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Kaco_GOUSSARD_SunSpec_Generic.ini": {
+      "file": "WebdynSun/INV_Kaco_GOUSSARD_SunSpec_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "9ee1dd56d4d2186b2a65964e0befce2fee1b4e8b330272eeb53dd1f095f358b4",
+      "size_bytes": 24841,
+      "register_count": 621,
+      "updated_at": "2026-11-27T12:59:46+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "07a69e7a5c24cf785a4b02aa05eb64d4f4483882c7c7928495f5db12c43d78ca",
+          "size_bytes": 25297,
+          "register_count": 621,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "9ee1dd56d4d2186b2a65964e0befce2fee1b4e8b330272eeb53dd1f095f358b4",
+          "size_bytes": 24841,
+          "register_count": 621,
+          "updated_at": "2026-11-27T12:59:46+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

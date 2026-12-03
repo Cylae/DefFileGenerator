@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kaco",
+  "range": "NX1-NX3_Series",
+  "updated_at": "2026-11-27T13:03:53+00:00",
+  "sources": [
+    {
+      "filename": "NX1 Modbus.pdf",
+      "size_bytes": 558687,
+      "sha256": "c094fa0d55159547a83688384c9fe7f85e56f49d114ec2307cfe28d7e75d306f"
+    },
+    {
+      "filename": "SUNSPEC_NX3_G2_G3_1xx_7xx.xlsx",
+      "size_bytes": 58337,
+      "sha256": "ac7190aca7aec508361f13151b6fd6ed2077543949705915e7de87269cb6ed0c"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Kaco_NX1-NX3_Series_Generic.csv": {
+      "file": "WebdynSunPM/INV_Kaco_NX1-NX3_Series_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "2822e88765e935c890b7a30813e610f3d0f5efb550096e2c3877c40a9f394c80",
+      "size_bytes": 12837,
+      "register_count": 182,
+      "updated_at": "2026-11-27T13:03:53+00:00",
+      "sources": [
+        "NX1 Modbus.pdf",
+        "SUNSPEC_NX3_G2_G3_1xx_7xx.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "543b67fc716fe42d14f99631915372e94f62e934e83fcf9e144301bb564f9f40",
+          "size_bytes": 12837,
+          "register_count": 182,
+          "updated_at": "2026-11-26T09:21:04+00:00",
+          "sources": [
+            "NX1 Modbus.pdf",
+            "SUNSPEC_NX3_G2_G3_1xx_7xx.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "2822e88765e935c890b7a30813e610f3d0f5efb550096e2c3877c40a9f394c80",
+          "size_bytes": 12837,
+          "register_count": 182,
+          "updated_at": "2026-11-27T13:03:53+00:00",
+          "sources": [
+            "NX1 Modbus.pdf",
+            "SUNSPEC_NX3_G2_G3_1xx_7xx.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Kaco_NX1-NX3_Series_Generic.ini": {
+      "file": "WebdynSun/INV_Kaco_NX1-NX3_Series_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "11e7d7632deba4fc5b617836c5eeb0b22065e0c6c81408f83cfb6c28163b60f2",
+      "size_bytes": 11333,
+      "register_count": 182,
+      "updated_at": "2026-11-27T13:03:53+00:00",
+      "sources": [
+        "NX1 Modbus.pdf",
+        "SUNSPEC_NX3_G2_G3_1xx_7xx.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a515de0e6dbb1a0ce1081b064361b698c3eb08c71dde04776da995ac1b46a9e0",
+          "size_bytes": 11277,
+          "register_count": 182,
+          "updated_at": "2026-11-26T09:21:04+00:00",
+          "sources": [
+            "NX1 Modbus.pdf",
+            "SUNSPEC_NX3_G2_G3_1xx_7xx.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "11e7d7632deba4fc5b617836c5eeb0b22065e0c6c81408f83cfb6c28163b60f2",
+          "size_bytes": 11333,
+          "register_count": 182,
+          "updated_at": "2026-11-27T13:03:53+00:00",
+          "sources": [
+            "NX1 Modbus.pdf",
+            "SUNSPEC_NX3_G2_G3_1xx_7xx.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

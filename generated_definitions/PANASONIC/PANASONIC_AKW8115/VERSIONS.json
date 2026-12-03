@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "PANASONIC",
+  "range": "PANASONIC_AKW8115",
+  "updated_at": "2026-11-26T09:21:13+00:00",
+  "sources": [
+    {
+      "filename": "kw8m_akw8115_users_e.pdf",
+      "size_bytes": 1794217,
+      "sha256": "500ea117230b83b42a7831c965dc0f28d155ea59aeaac930824923fdab27db6f"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Panasonic_PANASONIC_AKW8115_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Panasonic_PANASONIC_AKW8115_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "933910da56dea98c1b806c6d542c7f8daed9e78f786f3182748951c6e1baf76a",
+      "size_bytes": 784,
+      "register_count": 14,
+      "updated_at": "2026-11-26T09:21:13+00:00",
+      "sources": [
+        "kw8m_akw8115_users_e.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "933910da56dea98c1b806c6d542c7f8daed9e78f786f3182748951c6e1baf76a",
+          "size_bytes": 784,
+          "register_count": 14,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": [
+            "kw8m_akw8115_users_e.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Panasonic_PANASONIC_AKW8115_Generic.ini": {
+      "file": "WebdynSun/OTH_Panasonic_PANASONIC_AKW8115_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4f45876a1fb39d1f031147a4fe7495bfe28d360e9b98d2aafa6d6e9e9a8d3b93",
+      "size_bytes": 1068,
+      "register_count": 14,
+      "updated_at": "2026-11-26T09:21:13+00:00",
+      "sources": [
+        "kw8m_akw8115_users_e.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4f45876a1fb39d1f031147a4fe7495bfe28d360e9b98d2aafa6d6e9e9a8d3b93",
+          "size_bytes": 1068,
+          "register_count": 14,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": [
+            "kw8m_akw8115_users_e.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

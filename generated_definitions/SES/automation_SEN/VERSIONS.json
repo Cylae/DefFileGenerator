@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SES",
+  "range": "automation_SEN",
+  "updated_at": "2026-11-26T09:21:14+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_SES_automation_SEN_Generic.csv": {
+      "file": "WebdynSunPM/SEN_SES_automation_SEN_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4c1806355f8a39722d45010ac0aaa877a614ca3d05531865ab26d127f376b282",
+      "size_bytes": 640,
+      "register_count": 10,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4c1806355f8a39722d45010ac0aaa877a614ca3d05531865ab26d127f376b282",
+          "size_bytes": 640,
+          "register_count": 10,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_SES_automation_SEN_Generic.ini": {
+      "file": "WebdynSun/SEN_SES_automation_SEN_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1ae120c6c08b18cbb39b25991cf743c13c19e548cfe307255b06989c57c072f8",
+      "size_bytes": 886,
+      "register_count": 10,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1ae120c6c08b18cbb39b25991cf743c13c19e548cfe307255b06989c57c072f8",
+          "size_bytes": 886,
+          "register_count": 10,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **IngenieurBuro / WPM_MODBUS**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/SEN_IngenieurBuro_WPM_MODBUS_Generic.csv` | `WebdynSun/SEN_IngenieurBuro_WPM_MODBUS_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/SEN_IngenieurBuro_WPM_MODBUS_Generic.ini` | `WebdynSun` | `v1.0.0` | 7 | `851515ad2d514cb7` |
+| `WebdynSunPM/SEN_IngenieurBuro_WPM_MODBUS_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 7 | `cac02327a2a3bcb0` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_IngenieurBuro_WPM_MODBUS_Si-RS485-TC-2T-v.csv`, `SEN_IngenieurBuro_WPM_MODBUS_Si-RS485-TC-2T-v.csv`
-- **WebdynSun (`.ini`)**: `OTH_IngenieurBuro_WPM_MODBUS_Si-RS485-TC-2T-v.ini`, `SEN_IngenieurBuro_WPM_MODBUS_Si-RS485-TC-2T-v.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/SEN_IngenieurBuro_WPM_MODBUS_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/SEN_IngenieurBuro_WPM_MODBUS_Generic.ini`
 
 ## Source Documents
 

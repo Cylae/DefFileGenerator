@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Lufft",
+  "range": "LUFFT_WS600",
+  "updated_at": "2026-11-26T09:21:23+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Lufft_LUFFT_WS600_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Lufft_LUFFT_WS600_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "89e29f62ceb88bdc024365fb4bf7f9d8ac9aa688dd18149afb71fa925707638c",
+      "size_bytes": 2638,
+      "register_count": 42,
+      "updated_at": "2026-11-26T09:21:23+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "89e29f62ceb88bdc024365fb4bf7f9d8ac9aa688dd18149afb71fa925707638c",
+          "size_bytes": 2638,
+          "register_count": 42,
+          "updated_at": "2026-11-26T09:21:23+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Lufft_LUFFT_WS600_Generic.ini": {
+      "file": "WebdynSun/OTH_Lufft_LUFFT_WS600_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b4b580b08f161232b87e7f915f2fd9f1aabc9ef2aa1902a02c97e27d3f283a53",
+      "size_bytes": 2714,
+      "register_count": 42,
+      "updated_at": "2026-11-26T09:21:23+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b4b580b08f161232b87e7f915f2fd9f1aabc9ef2aa1902a02c97e27d3f283a53",
+          "size_bytes": 2714,
+          "register_count": 42,
+          "updated_at": "2026-11-26T09:21:23+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

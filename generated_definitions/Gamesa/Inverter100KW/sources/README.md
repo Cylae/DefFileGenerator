@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Gamesa / Inverter100KW**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Gamesa_Inverter100KW_Generic.csv` | `WebdynSun/INV_Gamesa_Inverter100KW_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Gamesa_Inverter100KW_Generic.ini` | `WebdynSun` | `v1.0.0` | 17 | `0ec7c0fb40cbb5b8` |
+| `WebdynSunPM/INV_Gamesa_Inverter100KW_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 17 | `4650571b59d4af8c` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Gamesa_Inverter100KW.csv`
-- **WebdynSun (`.ini`)**: `INV_Gamesa_Inverter100KW.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Gamesa_Inverter100KW_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Gamesa_Inverter100KW_Generic.ini`
 
 ## Source Documents
 

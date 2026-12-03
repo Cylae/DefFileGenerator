@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **SofarSolar / SOFAR_Modbus**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_SofarSolar_SOFAR_Modbus_Generic.csv` | `WebdynSun/INV_SofarSolar_SOFAR_Modbus_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_SofarSolar_SOFAR_Modbus_Generic.ini` | `WebdynSun` | `v1.0.1` | 908 | `f7ac6842f68ba64a` |
+| `WebdynSunPM/INV_SofarSolar_SOFAR_Modbus_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 909 | `5305b2c67796e779` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_SofarSolar_SOFAR_Modbus_Protocol_English_G3_V1.17.csv`, `INV_SofarSolar_SOFAR_Modbus_Protocol_HYD_5...20K-3PH_and_HYD3-6K-EP.csv`, `INV_SofarSolar_SOFAR_Modbus_Protocol_HYD_5...20K-3PH_and_HYD3-6K-EP_part2.csv`
-- **WebdynSun (`.ini`)**: `INV_SofarSolar_SOFAR_Modbus_Protocol_English_G3_V1.17.ini`, `INV_SofarSolar_SOFAR_Modbus_Protocol_HYD_5...20K-3PH_and_HYD3-6K-EP.ini`, `INV_SofarSolar_SOFAR_Modbus_Protocol_HYD_5...20K-3PH_and_HYD3-6K-EP_part2.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_SofarSolar_SOFAR_Modbus_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_SofarSolar_SOFAR_Modbus_Generic.ini`
 
 ## Source Documents
 

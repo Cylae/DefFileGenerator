@@ -2,13 +2,25 @@
 
 Source documentation and traceability manifest for **GoodWe / SDT_G2**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_GoodWe_SDT_G2_Generic.csv` | `WebdynSun/INV_GoodWe_SDT_G2_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_GoodWe_SDT_G2_Generic.ini` | `WebdynSun` | `v1.0.0` | 60 | `003cc193729ee9d1` |
+| `WebdynSunPM/INV_GoodWe_SDT_G2_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 60 | `9638801ee6b76ba8` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Goodwe_SDT_G2_G3.csv`
-- **WebdynSun (`.ini`)**: `INV_Goodwe_SDT_G2_G3.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_GoodWe_SDT_G2_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_GoodWe_SDT_G2_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Ver1.6.pdf` | 1295330 | `162292750f5e1c1bed43b7740bddc2cd2df6c1761a0732b0961cbb3a6ec826e3` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

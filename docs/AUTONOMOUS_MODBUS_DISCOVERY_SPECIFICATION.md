@@ -1,9 +1,12 @@
 # AUTONOMOUS MODBUS DISCOVERY & DEFINITION GENERATION
 ## System Architecture & Technical Specification (Phase B)
 
-**Document Version**: 1.0.0-PROPOSED  
-**Status**: DESIGN-ONLY (Implementation pending explicit user authorization)  
-**Target Systems**: WebdynSunPM (v1 & v2), WebdynSun Classic  
+**Document Version**: 1.1.0-PROPOSED  
+
+The [current implementation specification](audit/autonomous-modbus-discovery.md) supersedes this proposal for design and verification. The existing CLI and Web Studio support manual documents and lookups against a limited source catalog.
+
+**Status**: DESIGN-ONLY (Offline scaffold exists in `DefFileGenerator/discovery/`; live online discovery & OCR activation pending explicit user authorization)  
+**Target Systems**: WebdynSunPM (`.csv`), WebdynSun Classic (`.ini`)  
 **Core Language**: Python 3.10+ / FastAPI / Pydantic v2  
 
 ---
@@ -22,14 +25,14 @@ The objective of the **Autonomous Modbus Discovery & Definition Generation** eng
 
 | Subsystem | Existing Repository Asset | Reusability Assessment | Required Additions / Gaps |
 | :--- | :--- | :--- | :--- |
-| **Identity Resolution** | `knowledge_miner.infer_equipment_type`, `def_gen._clean_name` | **Partial (30%)** — Handles basic naming sanitization and equipment category. | **Missing**: Dedicated reference tokenizer, alias registry, hardware revision / firmware matcher, and candidate disambiguator. |
-| **Source Discovery** | *None* (Manual file input only) | **Zero (0%)** | **Missing**: Search engine / API adapter, manufacturer domain whitelist, authority ranker, and supersession tracker. |
-| **Controlled Retrieval** | `web.app._save_upload` | **Low (15%)** — File upload safety middleware exists. | **Missing**: SSRF-safe HTTP client, DNS-rebinding shield, redirect validator, bandwidth/memory rate-limiters. |
-| **Document Ingestion** | `extractor.Extractor` (pdfplumber, openpyxl, csv) | **High (75%)** — Solid table extraction for PDF, Excel, CSV. | **Missing**: OCR fallback adapter (Tesseract/Surya), HTML table scraper, and cell coordinate provenance ledger. |
-| **Register Normalization**| `def_gen.Generator.process_rows` | **Medium (50%)** — Address parsing, type synonyms, basic CoefA. | **Missing**: Typed intermediate schema (`CanonicalRegisterRecord`), decoupled from target CSV format. |
-| **Semantic Validation** | `production_governor.verify_file_pillars`, `report_generator.audit_definition_file` | **High (80%)** — Robust 5-pillar checks, address overlaps, SunPM tag validation. | **Missing**: Pre-export intermediate model validator, SunSpec model chain dynamic resolver. |
-| **Target Export** | `def_gen.Generator`, `generate_foxess_definitions.format_row` | **High (85%)** — Deterministic 11-column CSV generator, BOM handling. | **Missing**: Multi-target profile exporter (WebdynSunPM vs Webdyn Classic 64-bit splitting). |
-| **Audit & Provenance** | `logs/audit_trail/audit_log.jsonl` | **High (85%)** — Immutable JSONL logger and report generator. | **Missing**: Property-level evidence citations (page, bounding box, table index, cell coordinate). |
+| **Identity Resolution** | `DefFileGenerator/discovery/identity_resolver.py`, `knowledge_miner.infer_equipment_type` | **Partial (45%)** — Basic brand/model parser and curated equipment taxonomy exist. | **Missing**: Hardware revision / firmware range matcher, gateway vs. inverter/dongle separation, multi-candidate `AMBIGUOUS_MODEL` interactive disambiguator. |
+| **Source Discovery** | `DefFileGenerator/discovery/source_discovery.py`, `production/<Mfg>/<Range>/sources/` | **Low (20%)** — Curated portal mapping exists offline; manufacturer sources organized per range. | **Missing**: Configurable live search API adapter, supersession/revision ranking, unauthorized crawler guard, domain ownership proof. |
+| **Controlled Retrieval** | `DefFileGenerator/discovery/document_fetcher.py`, `web.app._save_upload` | **Medium (55%)** — SSRF IP validation and bounded byte caps exist in scaffold. | **Missing**: Live socket IP pinning against DNS-rebinding TOCTOU, bounded streaming decompression ratio guard, retry/backoff/cancellation budgets. |
+| **Document Ingestion** | `extractor.py`, `pdf_parser.py`, `excel_modbus_extractor.py`, `discovery/document_extractor.py` | **High (75%)** — Solid table extraction for PDF, Excel, CSV, XML, JSON. | **Missing**: OCR backend (`pytesseract`/`surya-ocr` not installed), HTML table scraper, merged-cell/footnote provenance, optional bounded LLM verification. |
+| **Register Normalization**| `def_gen.Generator.process_rows`, `discovery/register_normalizer.py` | **Medium (60%)** — Address parsing, type synonyms, basic scaling & canonical models exist. | **Missing**: Explicit disposition reconciliation ledger, separation of source facts vs. derived profile defaults, strict unknown vs. zero distinction. |
+| **Semantic Validation** | `production_governor.verify_file_pillars`, `report_generator.audit_definition_file`, `discovery/semantic_validator.py` | **High (85%)** — Robust 5-pillar checks, address overlaps, SunPM tag validation. | **Missing**: Full symmetric overlap/aliasing rules, SunSpec dynamic model-chain traversal, explicit `CANCELLED` & `FAILED_EXTRACTION` gates. |
+| **Target Export** | `def_gen.Generator`, `DefFileGenerator/webdynsun_ini.py`, `discovery/definition_exporter.py` | **High (95%)** — Deterministic WebdynSunPM (`.csv`) + official WebdynSun Classic (`.ini`) exporter & validator implemented. | **Missing**: Dual-profile cache integration and explicit draft-vs-validated watermarked export mode. |
+| **Cache & Audit Trail** | `io_utils.find_definition_file`, `version_manager.py`, `discovery/evidence_reporter.py`, `logs/audit_trail/` | **High (80%)** — Per-range `<Manufacturer>/<Range>/` layout + SHA-256 `MANIFEST.json` + JSONL logs. | **Missing**: 3-tier hash-keyed cache (downloaded / extracted / approved) and cell/bounding-box citations per register property. |
 
 ---
 
@@ -378,14 +381,40 @@ When processing scanned text, the normalizer must apply heuristic and context-aw
 
 ## 9. Verification & Acceptance Policy
 
-### Discrete Workflow Outcomes
-1. `VALIDATED_OFFLINE`: All 5 Apollo Pillars pass, all critical register addresses and types are unambiguously resolved, and target definition is compiled.
-2. `REVIEW_REQUIRED`: Document extracted, but one or more non-critical ambiguities (e.g., undefined unit or unmapped alarm bitfield) require user confirmation.
-3. `AMBIGUOUS_MODEL`: Multiple incompatible register maps exist for the reference (e.g., hardware V1 vs V2), requiring user variant selection.
-4. `SOURCE_CONFLICT`: Multiple authoritative manufacturer documents contradict each other on register addresses.
-5. `NOT_FOUND`: Search budget exhausted without locating an authoritative Modbus manual.
-6. `BLOCKED_ACCESS`: Source document identified behind paywall, CAPTCHA, or blocked network origin.
-7. `FAILED_VALIDATION`: Extracted register table violates physical Modbus constraints (e.g., register address > 65535 or conflicting overlapping word types).
+### 9.1 Equipment Disambiguation & Proxy Gateway Rules
+- **Multi-Variant Disambiguation**: When a query matches multiple hardware revisions (`V1` vs `V2`), regional editions, or OEM rebrands, `IdentityResolver` emits distinct `IdentityCandidate` entries with `is_ambiguous=True`; autonomous generation halts at `AMBIGUOUS_MODEL` unless firmware/variant evidence selects a single candidate.
+- **Direct Equipment vs. Gateway/Logger Separation**: Data loggers and gateways (`COM_`, e.g., `Solplanet Ai-Logger`, `Solar-Log`, `FoxESS Datalogger`) often publish proxy register maps forwarding multiple inverter buses. The normalizer must record `device_role` (`direct_equipment` vs `gateway_proxy`) and never merge proxy register offsets into direct inverter definitions.
+
+### 9.2 Eight Independent Confidence Dimensions (Minimum-Gate Aggregation)
+Autonomous promotion to `VALIDATED_OFFLINE` requires every applicable dimension below to meet or exceed its gate threshold; overall eligibility follows a **strict minimum gate** rather than an opaque weighted average:
+1. `identity_match` (`>= 0.90`): Manufacturer + exact model family agreement.
+2. `source_authority` (`>= 0.85`): Official manufacturer portal/manual or cryptographically pinned local `production/<Mfg>/<Range>/sources/` provenance.
+3. `document_extraction` (`>= 0.85`): Vector/table structural integrity (penalized for unverified OCR).
+4. `address_base_convention` (`>= 0.90`): Explicit `0-based`, `1-based`, or `3xxxx`/`4xxxx` evidence.
+5. `register_space_fc` (`>= 0.95`): Unambiguous function code (`FC01`–`FC04`, `FC06`/`FC16`).
+6. `datatype_endianness` (`>= 0.90`): Width, signedness, and word-order confirmation (`AB`/`CDAB`).
+7. `scaling_unit` (`>= 0.85`): Non-ambiguous multiplier, offset, and physical unit agreement.
+8. `semantic_tag_mapping` (`>= 0.70` informational, `1.00` structural): Canonical `SunPM` tag alignment via `KnowledgeMiner`.
+
+### 9.3 Discrete Workflow Outcomes (9 Canonical Statuses)
+1. `VALIDATED_OFFLINE`: All 5 Apollo Pillars and 8 confidence gates pass; both target definitions compile cleanly.
+2. `REVIEW_REQUIRED`: Extraction succeeded, but one or more non-critical dimensions (e.g., unit or unmapped alarm bitfield) fall below gate threshold and require human review.
+3. `AMBIGUOUS_MODEL`: Multiple incompatible register maps exist for the query, requiring explicit variant selection.
+4. `SOURCE_CONFLICT`: Authoritative sources disagree on address, type, endianness, or scaling for the same model.
+5. `NOT_FOUND`: Search budget exhausted without locating an authoritative Modbus document.
+6. `BLOCKED_ACCESS`: Source document sits behind login/paywall, anti-bot/CAPTCHA challenge, or SSRF/origin block.
+7. `FAILED_EXTRACTION`: Retrieved document is corrupted, password-locked, empty scan without OCR, or yields zero extractable tables.
+8. `FAILED_VALIDATION`: Extracted register table violates hard Modbus/Apollo constraints (e.g., address + width `> 65535`, illegal overlaps, conflicting write actions).
+9. `CANCELLED`: Workflow aborted cleanly by user cancellation or deadline budget expiration, releasing all temp artifacts without partial writes.
+
+### 9.4 Reconciliation Invariant, 3-Tier Cache & Optional Bounded LLM Policy
+- **Disposition Reconciliation**: Every extracted row must be accounted for by exact invariant:
+  `total_extracted == direct_included + excluded_reserved + merged_bitfields + unresolved_rows`.
+- **Three-Tier Versioned Cache**:
+  - *Tier 1 (Curated Local Corpus)*: SHA-256 indexed `production/<Manufacturer>/<Range>/sources/` and `sources/MANIFEST.json`.
+  - *Tier 2 (HTTP & Raw Document Cache)*: Bounded LRU disk cache storing `ETag`, `Last-Modified`, final verified URL, and raw bytes (max 25 MB/entry).
+  - *Tier 3 (Intermediate Representation Cache)*: Keyed by `(document_sha256, extractor_version, normalizer_version)` for deterministic offline replay.
+- **Optional Bounded LLM Policy**: Disabled by default (`llm_assist=False`). When explicitly enabled by configuration, an LLM may *only* disambiguate column headers or unstructured prose units via strict Pydantic JSON schemas with mandatory verbatim citation spans checked against source text; it must **never** synthesize, extrapolate, or override numerical register addresses, FCs, data types, or scaling factors.
 
 ---
 

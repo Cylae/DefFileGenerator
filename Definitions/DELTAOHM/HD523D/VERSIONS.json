@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "DELTAOHM",
+  "range": "HD523D",
+  "updated_at": "2026-11-26T09:21:03+00:00",
+  "sources": [
+    {
+      "filename": "DeltaOHM_HD52.3D_manual_ENG.pdf",
+      "size_bytes": 64602,
+      "sha256": "e01b120ab01e94ea90fc985eb09389a27e1d15c37d80967476a6ac773e031167"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_DeltaOhm_HD523D_Generic.csv": {
+      "file": "WebdynSunPM/SEN_DeltaOhm_HD523D_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "fd04ce55176e27aef9ec2401321b5960bbf655a505bbc45a835f87fc91b6ec4c",
+      "size_bytes": 967,
+      "register_count": 10,
+      "updated_at": "2026-11-26T09:21:03+00:00",
+      "sources": [
+        "DeltaOHM_HD52.3D_manual_ENG.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "fd04ce55176e27aef9ec2401321b5960bbf655a505bbc45a835f87fc91b6ec4c",
+          "size_bytes": 967,
+          "register_count": 10,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": [
+            "DeltaOHM_HD52.3D_manual_ENG.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_DeltaOhm_HD523D_Generic.ini": {
+      "file": "WebdynSun/SEN_DeltaOhm_HD523D_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d2ad69aa4ba077349f38de761394a24e569fb1eec28b4d2c7a3b0f79a5df7c0b",
+      "size_bytes": 1177,
+      "register_count": 10,
+      "updated_at": "2026-11-26T09:21:03+00:00",
+      "sources": [
+        "DeltaOHM_HD52.3D_manual_ENG.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d2ad69aa4ba077349f38de761394a24e569fb1eec28b4d2c7a3b0f79a5df7c0b",
+          "size_bytes": 1177,
+          "register_count": 10,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": [
+            "DeltaOHM_HD52.3D_manual_ENG.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

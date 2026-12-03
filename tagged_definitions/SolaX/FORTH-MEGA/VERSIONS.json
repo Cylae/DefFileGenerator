@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolaX",
+  "range": "FORTH-MEGA",
+  "updated_at": "2026-11-27T13:04:36+00:00",
+  "sources": [
+    {
+      "filename": "614.00663.02-X3-FORTH-User-Manual.pdf",
+      "size_bytes": 7363463,
+      "sha256": "84e10c019c72f95f30f092803d69aad026cf800d6f75f70d89b6852eb764a1b8"
+    },
+    {
+      "filename": "Solax X3-FORTH X3-MEGA Modbus-RTU comms protocol（2022.12.15）.pdf",
+      "size_bytes": 1001528,
+      "sha256": "a8e91d435a968490d2c7bcd7074037d094a60ff32e7a417e676041f44bc91ece"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SolaX_FORTH-MEGA_Generic.csv": {
+      "file": "WebdynSunPM/INV_SolaX_FORTH-MEGA_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "0c24b02208ac13706c5e9240cc88dd531a3009f6a08ed9feb284df6ccb5adf9d",
+      "size_bytes": 19295,
+      "register_count": 326,
+      "updated_at": "2026-11-27T13:04:36+00:00",
+      "sources": [
+        "614.00663.02-X3-FORTH-User-Manual.pdf",
+        "Solax X3-FORTH X3-MEGA Modbus-RTU comms protocol（2022.12.15）.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "587e6c9ad9989f74862cb590067c5311d827775e57446df122e52c0d2db944fd",
+          "size_bytes": 19392,
+          "register_count": 326,
+          "updated_at": "2026-11-26T09:21:27+00:00",
+          "sources": [
+            "614.00663.02-X3-FORTH-User-Manual.pdf",
+            "Solax X3-FORTH X3-MEGA Modbus-RTU comms protocol（2022.12.15）.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "0c24b02208ac13706c5e9240cc88dd531a3009f6a08ed9feb284df6ccb5adf9d",
+          "size_bytes": 19295,
+          "register_count": 326,
+          "updated_at": "2026-11-27T13:04:36+00:00",
+          "sources": [
+            "614.00663.02-X3-FORTH-User-Manual.pdf",
+            "Solax X3-FORTH X3-MEGA Modbus-RTU comms protocol（2022.12.15）.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SolaX_FORTH-MEGA_Generic.ini": {
+      "file": "WebdynSun/INV_SolaX_FORTH-MEGA_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "58a9daa96237725ad3d85c868f1e32cda8e9fbc98ed0e48b5837eda66d62ba6c",
+      "size_bytes": 20647,
+      "register_count": 326,
+      "updated_at": "2026-11-27T13:04:36+00:00",
+      "sources": [
+        "614.00663.02-X3-FORTH-User-Manual.pdf",
+        "Solax X3-FORTH X3-MEGA Modbus-RTU comms protocol（2022.12.15）.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8d628e39f71a23b6678232c4fb7be959e79beb5f6417837b3f11c9f9ef8812d8",
+          "size_bytes": 20744,
+          "register_count": 326,
+          "updated_at": "2026-11-26T09:21:27+00:00",
+          "sources": [
+            "614.00663.02-X3-FORTH-User-Manual.pdf",
+            "Solax X3-FORTH X3-MEGA Modbus-RTU comms protocol（2022.12.15）.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "58a9daa96237725ad3d85c868f1e32cda8e9fbc98ed0e48b5837eda66d62ba6c",
+          "size_bytes": 20647,
+          "register_count": 326,
+          "updated_at": "2026-11-27T13:04:36+00:00",
+          "sources": [
+            "614.00663.02-X3-FORTH-User-Manual.pdf",
+            "Solax X3-FORTH X3-MEGA Modbus-RTU comms protocol（2022.12.15）.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

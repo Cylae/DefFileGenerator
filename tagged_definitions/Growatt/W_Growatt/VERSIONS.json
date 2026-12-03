@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Growatt",
+  "range": "W_Growatt",
+  "updated_at": "2026-11-26T09:21:21+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Growatt_W_Growatt_Generic.csv": {
+      "file": "WebdynSunPM/INV_Growatt_W_Growatt_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "bc537f83bf9f2e7b069e587023d167cf1aa0a0572e40bac80b6c81139f6059cf",
+      "size_bytes": 52896,
+      "register_count": 851,
+      "updated_at": "2026-11-26T09:21:21+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bc537f83bf9f2e7b069e587023d167cf1aa0a0572e40bac80b6c81139f6059cf",
+          "size_bytes": 52896,
+          "register_count": 851,
+          "updated_at": "2026-11-26T09:21:21+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Growatt_W_Growatt_Generic.ini": {
+      "file": "WebdynSun/INV_Growatt_W_Growatt_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d1d60a0dd716d0b693ff6b939367abc62864a5e3a7d992e749f42ab9feb94c57",
+      "size_bytes": 41907,
+      "register_count": 851,
+      "updated_at": "2026-11-26T09:21:21+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d1d60a0dd716d0b693ff6b939367abc62864a5e3a7d992e749f42ab9feb94c57",
+          "size_bytes": 41907,
+          "register_count": 851,
+          "updated_at": "2026-11-26T09:21:21+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

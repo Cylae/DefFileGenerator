@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "Countis_E23",
+  "updated_at": "2026-11-26T09:21:17+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Webdyn_Countis_E23_Generic.csv": {
+      "file": "WebdynSunPM/MET_Webdyn_Countis_E23_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "dfeb9da855750b767bd27f09942030fc815644481e471f17aa3daa20562046a8",
+      "size_bytes": 6020,
+      "register_count": 73,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "dfeb9da855750b767bd27f09942030fc815644481e471f17aa3daa20562046a8",
+          "size_bytes": 6020,
+          "register_count": 73,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Webdyn_Countis_E23_Generic.ini": {
+      "file": "WebdynSun/MET_Webdyn_Countis_E23_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e23bd0e51ff0c2cf842c83fc45ec9aa4c708e6318beb2bc5fbadbca0e7d5c5ee",
+      "size_bytes": 5084,
+      "register_count": 73,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e23bd0e51ff0c2cf842c83fc45ec9aa4c708e6318beb2bc5fbadbca0e7d5c5ee",
+          "size_bytes": 5084,
+          "register_count": 73,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

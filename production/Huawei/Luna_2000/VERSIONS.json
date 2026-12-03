@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Huawei",
+  "range": "Luna_2000",
+  "updated_at": "2026-11-26T09:20:58+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_Huawei_Luna_2000_Generic.csv": {
+      "file": "WebdynSunPM/BAT_Huawei_Luna_2000_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "db3f23c0635747362bed3054fc64bd7f6537a5e8676073536bd58be991ac2029",
+      "size_bytes": 21580,
+      "register_count": 323,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "db3f23c0635747362bed3054fc64bd7f6537a5e8676073536bd58be991ac2029",
+          "size_bytes": 21580,
+          "register_count": 323,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_Huawei_Luna_2000_Generic.ini": {
+      "file": "WebdynSun/BAT_Huawei_Luna_2000_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "854dfc90359e875ea4ea46c8c275a90e60ac24c15cd660c781d94b19abb6b981",
+      "size_bytes": 18887,
+      "register_count": 323,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "854dfc90359e875ea4ea46c8c275a90e60ac24c15cd660c781d94b19abb6b981",
+          "size_bytes": 18887,
+          "register_count": 323,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

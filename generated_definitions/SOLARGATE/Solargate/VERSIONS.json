@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SOLARGATE",
+  "range": "Solargate",
+  "updated_at": "2026-11-27T13:04:09+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Solargate_Solargate_Generic.csv": {
+      "file": "WebdynSunPM/INV_Solargate_Solargate_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "901d9adb90c0925301b9ad78c60cf6963f6cc06d01bc7c42dad7f145eb6f92c1",
+      "size_bytes": 9987,
+      "register_count": 151,
+      "updated_at": "2026-11-27T13:04:09+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a349d9a607ea01951e32c8488aa7afdfe1535e2d16b655de643579f933461dfd",
+          "size_bytes": 9995,
+          "register_count": 151,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "901d9adb90c0925301b9ad78c60cf6963f6cc06d01bc7c42dad7f145eb6f92c1",
+          "size_bytes": 9987,
+          "register_count": 151,
+          "updated_at": "2026-11-27T13:04:09+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Solargate_Solargate_Generic.ini": {
+      "file": "WebdynSun/INV_Solargate_Solargate_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "4a944e67c326395d6e2bb216a78fb878856203cf907ed8eb6a1a7570046224c0",
+      "size_bytes": 7421,
+      "register_count": 151,
+      "updated_at": "2026-11-27T13:04:09+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6d18d468d6ca492bd2b6066cb5277f0620897c29a8dcec799ab330a52964f6c6",
+          "size_bytes": 7429,
+          "register_count": 151,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "4a944e67c326395d6e2bb216a78fb878856203cf907ed8eb6a1a7570046224c0",
+          "size_bytes": 7421,
+          "register_count": 151,
+          "updated_at": "2026-11-27T13:04:09+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

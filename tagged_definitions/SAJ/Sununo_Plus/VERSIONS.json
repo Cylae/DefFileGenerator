@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SAJ",
+  "range": "Sununo_Plus",
+  "updated_at": "2026-11-26T09:21:24+00:00",
+  "sources": [
+    {
+      "filename": "Sununo Plus User Manual-2020-9-08 V0.2.pdf",
+      "size_bytes": 1702485,
+      "sha256": "a05221fc6b0e5343dd9d10c1b8800f21879d8f3d0710a4288f3188a1ca92b059"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SAJ_Sununo_Plus_Generic.csv": {
+      "file": "WebdynSunPM/INV_SAJ_Sununo_Plus_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "ea3bc9578c3aec6752ddd419a22476e12aef5452237550e6d46e8d288a3ef333",
+      "size_bytes": 10223,
+      "register_count": 201,
+      "updated_at": "2026-11-26T09:21:24+00:00",
+      "sources": [
+        "Sununo Plus User Manual-2020-9-08 V0.2.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ea3bc9578c3aec6752ddd419a22476e12aef5452237550e6d46e8d288a3ef333",
+          "size_bytes": 10223,
+          "register_count": 201,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": [
+            "Sununo Plus User Manual-2020-9-08 V0.2.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SAJ_Sununo_Plus_Generic.ini": {
+      "file": "WebdynSun/INV_SAJ_Sununo_Plus_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f2d0910b09bc2ef594269d3ab549705ee935809b24624780e1f5460374b3e436",
+      "size_bytes": 8264,
+      "register_count": 201,
+      "updated_at": "2026-11-26T09:21:24+00:00",
+      "sources": [
+        "Sununo Plus User Manual-2020-9-08 V0.2.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f2d0910b09bc2ef594269d3ab549705ee935809b24624780e1f5460374b3e436",
+          "size_bytes": 8264,
+          "register_count": 201,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": [
+            "Sununo Plus User Manual-2020-9-08 V0.2.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

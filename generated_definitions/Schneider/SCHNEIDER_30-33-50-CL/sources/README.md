@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Schneider / SCHNEIDER_30-33-50-CL**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_Schneider_SCHNEIDER_30-33-50-CL_Generic.csv` | `WebdynSun/OTH_Schneider_SCHNEIDER_30-33-50-CL_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Schneider_SCHNEIDER_30-33-50-CL_Generic.ini` | `WebdynSun` | `v1.0.0` | 60 | `becb1c738cb205dc` |
+| `WebdynSunPM/OTH_Schneider_SCHNEIDER_30-33-50-CL_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 60 | `0c3026f8b2c430c7` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Schneider_SCHNEIDER_30-33-50-CL.csv`
-- **WebdynSun (`.ini`)**: `OTH_Schneider_SCHNEIDER_30-33-50-CL.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Schneider_SCHNEIDER_30-33-50-CL_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Schneider_SCHNEIDER_30-33-50-CL_Generic.ini`
 
 ## Source Documents
 

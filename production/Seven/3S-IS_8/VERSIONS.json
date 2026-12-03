@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Seven",
+  "range": "3S-IS_8",
+  "updated_at": "2026-11-26T09:21:00+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Seven_3S-IS_8_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Seven_3S-IS_8_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "fe7e11ab9b0ab027febb7248e506a106b2cdc9af3b112487d614e8b50d8037c0",
+      "size_bytes": 2722,
+      "register_count": 41,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "fe7e11ab9b0ab027febb7248e506a106b2cdc9af3b112487d614e8b50d8037c0",
+          "size_bytes": 2722,
+          "register_count": 41,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Seven_3S-IS_8_Generic.ini": {
+      "file": "WebdynSun/SEN_Seven_3S-IS_8_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d673bb5cf2afb4e4c642f167af88577fbfe91c28d84153167c0dfd783af54a70",
+      "size_bytes": 2636,
+      "register_count": 41,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d673bb5cf2afb4e4c642f167af88577fbfe91c28d84153167c0dfd783af54a70",
+          "size_bytes": 2636,
+          "register_count": 41,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

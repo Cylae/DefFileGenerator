@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Symo_Primo_Gen24",
+  "updated_at": "2026-11-27T13:04:31+00:00",
+  "sources": [
+    {
+      "filename": "EvtVnd1-4_Primo.csv",
+      "size_bytes": 4936,
+      "sha256": "4e667537a5c88db46e61953129a2c7b2319f335553c9057ccec2f6690edb4d8f"
+    },
+    {
+      "filename": "EvtVnd1-4_Symo.csv",
+      "size_bytes": 5061,
+      "sha256": "31a0c1a698d60e6b268180f0e6df8029713ba458aca0e8ed50961c253546edd6"
+    },
+    {
+      "filename": "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx",
+      "size_bytes": 32507,
+      "sha256": "bcea32ab7dfcc5b2437547a2b1b29cad2df8420b843c329b9fba424cf8e88862"
+    },
+    {
+      "filename": "Gen24_Primo_Symo_Inverter_Register_Map_Float_storage.xlsx",
+      "size_bytes": 39051,
+      "sha256": "0803c6dfcafdf5ba151d07a33946eef20798680c8797a9a05babbddccbf7e506"
+    },
+    {
+      "filename": "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx",
+      "size_bytes": 33762,
+      "sha256": "902414a1f1a3ab05f767a6aebf8b2303bde2bb47fc73d0c26cbb838e0434f2a7"
+    },
+    {
+      "filename": "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx",
+      "size_bytes": 40261,
+      "sha256": "485341911bb3644d222c2f6c998c835bf9ec57535e54bcddd08244cb48c00080"
+    },
+    {
+      "filename": "Primo_State_Codes.csv",
+      "size_bytes": 2891,
+      "sha256": "f7bf2b427fdd0135786a7ec1de3324aeabb43eff4f46c9611a738e9642c7fc80"
+    },
+    {
+      "filename": "Symo_State_Codes.csv",
+      "size_bytes": 4971,
+      "sha256": "9f95d5fe5e4361a17097398e2dc016386328ba82c4cfb62903aa55553c8590a8"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Fronius_Symo_Primo_Gen24_Generic.csv": {
+      "file": "WebdynSunPM/INV_Fronius_Symo_Primo_Gen24_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "2eb9565cfdde29d7e39c94b8e16ac2177ec82e194468ffc5bd93a69acd087cc9",
+      "size_bytes": 27461,
+      "register_count": 520,
+      "updated_at": "2026-11-27T13:04:31+00:00",
+      "sources": [
+        "EvtVnd1-4_Primo.csv",
+        "EvtVnd1-4_Symo.csv",
+        "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx",
+        "Gen24_Primo_Symo_Inverter_Register_Map_Float_storage.xlsx",
+        "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx",
+        "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx",
+        "Primo_State_Codes.csv",
+        "Symo_State_Codes.csv"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f916eba17e952ca78e7996ff26b3afa90cb5a831311cf3a8e531c867f2bda76e",
+          "size_bytes": 27584,
+          "register_count": 520,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": [
+            "EvtVnd1-4_Primo.csv",
+            "EvtVnd1-4_Symo.csv",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Float_storage.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx",
+            "Primo_State_Codes.csv",
+            "Symo_State_Codes.csv"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "2eb9565cfdde29d7e39c94b8e16ac2177ec82e194468ffc5bd93a69acd087cc9",
+          "size_bytes": 27461,
+          "register_count": 520,
+          "updated_at": "2026-11-27T13:04:31+00:00",
+          "sources": [
+            "EvtVnd1-4_Primo.csv",
+            "EvtVnd1-4_Symo.csv",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Float_storage.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx",
+            "Primo_State_Codes.csv",
+            "Symo_State_Codes.csv"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_Symo_Primo_Gen24_Generic.ini": {
+      "file": "WebdynSun/INV_Fronius_Symo_Primo_Gen24_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "fc16e4fe0cd4cec35143f1bcd10f55c83e814e900478d2052d8d2e7d161a527b",
+      "size_bytes": 25252,
+      "register_count": 502,
+      "updated_at": "2026-11-27T13:04:31+00:00",
+      "sources": [
+        "EvtVnd1-4_Primo.csv",
+        "EvtVnd1-4_Symo.csv",
+        "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx",
+        "Gen24_Primo_Symo_Inverter_Register_Map_Float_storage.xlsx",
+        "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx",
+        "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx",
+        "Primo_State_Codes.csv",
+        "Symo_State_Codes.csv"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "43f1f6172eab2c44541bafbd82fa2a9f847a74b2568ebb4890daabcd8b43c769",
+          "size_bytes": 25375,
+          "register_count": 502,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": [
+            "EvtVnd1-4_Primo.csv",
+            "EvtVnd1-4_Symo.csv",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Float_storage.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx",
+            "Primo_State_Codes.csv",
+            "Symo_State_Codes.csv"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "fc16e4fe0cd4cec35143f1bcd10f55c83e814e900478d2052d8d2e7d161a527b",
+          "size_bytes": 25252,
+          "register_count": 502,
+          "updated_at": "2026-11-27T13:04:31+00:00",
+          "sources": [
+            "EvtVnd1-4_Primo.csv",
+            "EvtVnd1-4_Symo.csv",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Float_storage.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx",
+            "Primo_State_Codes.csv",
+            "Symo_State_Codes.csv"
+          ]
+        }
+      ]
+    }
+  }
+}

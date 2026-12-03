@@ -2,13 +2,25 @@
 
 Source documentation and traceability manifest for **SMA / Energy**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_SMA_Energy_Generic.csv` | `WebdynSun/MET_SMA_Energy_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_SMA_Energy_Generic.ini` | `WebdynSun` | `v1.0.0` | 21 | `ffd0eb2847f975b7` |
+| `WebdynSunPM/MET_SMA_Energy_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 26 | `a354a61bd036bb2e` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_SMA_EnergyMeter.csv`
-- **WebdynSun (`.ini`)**: `MET_SMA_EnergyMeter.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_SMA_Energy_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_SMA_Energy_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `Smappee Infinity Modbus energy meter registers.xlsx` | 159885 | `94ef9fea4ac8461c9ab7a343f92836dde6534b216443bf20411f45b9bb92483a` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

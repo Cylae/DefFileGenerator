@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Ginlong / Solis_WPM013804**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Ginlong_Solis_WPM013804_Generic.csv` | `WebdynSun/INV_Ginlong_Solis_WPM013804_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Ginlong_Solis_WPM013804_Generic.ini` | `WebdynSun` | `v1.0.1` | 346 | `e5471b8a9ae123d4` |
+| `WebdynSunPM/INV_Ginlong_Solis_WPM013804_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 352 | `ca16fc790d6b8d53` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Ginlong_Solis_WPM013804_SunSpec_inverter_Ginlong_Solar_inverter_760235_modbusRTU.csv`, `INV_Ginlong_Solis_WPM013804_SunSpec_inverter_Ginlong_Solar_inverter_800236_modbusRTU.csv`
-- **WebdynSun (`.ini`)**: `INV_Ginlong_Solis_WPM013804_SunSpec_inverter_Ginlong_Solar_inverter_760235_modbusRTU.ini`, `INV_Ginlong_Solis_WPM013804_SunSpec_inverter_Ginlong_Solar_inverter_800236_modbusRTU.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Ginlong_Solis_WPM013804_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Ginlong_Solis_WPM013804_Generic.ini`
 
 ## Source Documents
 

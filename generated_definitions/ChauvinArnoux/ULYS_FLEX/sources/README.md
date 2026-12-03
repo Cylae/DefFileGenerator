@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **ChauvinArnoux / ULYS_FLEX**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_ChauvinArnoux_ULYS_FLEX_Generic.csv` | `WebdynSun/MET_ChauvinArnoux_ULYS_FLEX_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_ChauvinArnoux_ULYS_FLEX_Generic.ini` | `WebdynSun` | `v1.0.0` | 130 | `d25ed22e8312aa6f` |
+| `WebdynSunPM/MET_ChauvinArnoux_ULYS_FLEX_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 130 | `f9252ee1738d93cc` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_ChauvinArnoux_ULYS_FLEX.csv`
-- **WebdynSun (`.ini`)**: `OTH_ChauvinArnoux_ULYS_FLEX.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_ChauvinArnoux_ULYS_FLEX_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_ChauvinArnoux_ULYS_FLEX_Generic.ini`
 
 ## Source Documents
 

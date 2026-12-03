@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ingeteam",
+  "range": "PowerBlock_ABK1000",
+  "updated_at": "2026-11-26T09:20:59+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Ingeteam_PowerBlock_ABK1000_Generic.csv": {
+      "file": "WebdynSunPM/INV_Ingeteam_PowerBlock_ABK1000_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "23af6b568f00c2007637b7fe48b75efb7db080685064a28a3f1b835c82377b53",
+      "size_bytes": 5054,
+      "register_count": 76,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "23af6b568f00c2007637b7fe48b75efb7db080685064a28a3f1b835c82377b53",
+          "size_bytes": 5054,
+          "register_count": 76,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Ingeteam_PowerBlock_ABK1000_Generic.ini": {
+      "file": "WebdynSun/INV_Ingeteam_PowerBlock_ABK1000_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "596eae8c411c81cbc7738fe8975d9baa910dcecea054d3796faa8ab8996e9d6b",
+      "size_bytes": 4195,
+      "register_count": 76,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "596eae8c411c81cbc7738fe8975d9baa910dcecea054d3796faa8ab8996e9d6b",
+          "size_bytes": 4195,
+          "register_count": 76,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

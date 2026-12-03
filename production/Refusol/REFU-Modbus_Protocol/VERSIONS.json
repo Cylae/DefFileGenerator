@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Refusol",
+  "range": "REFU-Modbus_Protocol",
+  "updated_at": "2026-11-26T09:21:00+00:00",
+  "sources": [
+    {
+      "filename": "Datasheet REFU 100K.pdf",
+      "size_bytes": 984167,
+      "sha256": "267293817bab5dbd44c025ba496395de7829c14bea7e952630b2a4729d197b0a"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Refusol_REFU-Modbus_Protocol_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Refusol_REFU-Modbus_Protocol_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "3b5caed6d986c64285aa99e10f92b114c775e980828f2d6b5fcc93a29f8fda43",
+      "size_bytes": 17535,
+      "register_count": 144,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [
+        "Datasheet REFU 100K.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3b5caed6d986c64285aa99e10f92b114c775e980828f2d6b5fcc93a29f8fda43",
+          "size_bytes": 17535,
+          "register_count": 144,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": [
+            "Datasheet REFU 100K.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Refusol_REFU-Modbus_Protocol_Generic.ini": {
+      "file": "WebdynSun/OTH_Refusol_REFU-Modbus_Protocol_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f2881f822faac23746f0da26e4ffb493aa7662231230e6e2d9ea4e3f26f67fe4",
+      "size_bytes": 18571,
+      "register_count": 143,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [
+        "Datasheet REFU 100K.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f2881f822faac23746f0da26e4ffb493aa7662231230e6e2d9ea4e3f26f67fe4",
+          "size_bytes": 18571,
+          "register_count": 143,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": [
+            "Datasheet REFU 100K.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

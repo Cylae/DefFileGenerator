@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **GoodWe / ES-EM-SBP-BP**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Modbus_Protocol_Hybrid_(ARM105)_V2.5_(ES,EM,SBP,BP).pdf` | 2284174 | `888b1547a59c9cf19c71d7ea15d8c1d0d1c34f6e58f2412ea32a44c7158456cd` | `WebdynSunPM/INV_GoodWe_ES-EM-SBP-BP_Generic.csv` | `WebdynSun/INV_GoodWe_ES-EM-SBP-BP_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_GoodWe_ES-EM-SBP-BP_Generic.ini` | `WebdynSun` | `v1.0.0` | 49 | `d609eac615048a8b` |
+| `WebdynSunPM/INV_GoodWe_ES-EM-SBP-BP_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 49 | `4adea7a4c8339b80` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Goodwe_ES-EM-SBP-BP.csv`
-- **WebdynSun (`.ini`)**: `INV_Goodwe_ES-EM-SBP-BP.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_GoodWe_ES-EM-SBP-BP_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_GoodWe_ES-EM-SBP-BP_Generic.ini`
 
 ## Source Documents
 

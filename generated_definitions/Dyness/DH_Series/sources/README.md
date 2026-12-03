@@ -2,12 +2,26 @@
 
 Source documentation and traceability manifest for **Dyness / DH_Series**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx` | 161149 | `9055623d77daec8d2904d5b9385198f62e49d977b1ddb29b6c897f3049fd4b43` | `WebdynSunPM/BAT_Dyness_DH_Series_Generic.csv` | `WebdynSun/BAT_Dyness_DH_Series_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/BAT_Dyness_DH_Series_Generic.ini` | `WebdynSun` | `v1.0.1` | 1145 | `bf2cfcb206439bac` |
+| `WebdynSunPM/BAT_Dyness_DH_Series_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1145 | `ec19fa54b11f7845` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `BAT_Dyness_DH100F.csv`, `BAT_Dyness_DH200F.csv`, `BAT_Dyness_DH200Y.csv`, `BAT_Dyness_DH_Series_Generic.csv`, `COM_Dyness_battery_Dyness_DH200Y_DH200F_DH100F_to_third-party_communication_protocol_EN_-V2.2_1.csv`, `COM_Dyness_battery_Dyness_DH200Y_DH200F_DH100F_to_third-party_communication_protocol_EN_-V2.2_1_part11.csv`, `COM_Dyness_battery_Dyness_DH200Y_DH200F_DH100F_to_third-party_communication_protocol_EN_-V2.2_1_part12.csv`, `COM_Dyness_battery_Dyness_DH200Y_DH200F_DH100F_to_third-party_communication_protocol_EN_-V2.2_1_part5.csv`, `COM_Dyness_battery_Dyness_DH200Y_DH200F_DH100F_to_third-party_communication_protocol_EN_-V2.2_1_part7.csv`
-- **WebdynSun (`.ini`)**: `BAT_Dyness_DH100F.ini`, `BAT_Dyness_DH200F.ini`, `BAT_Dyness_DH200Y.ini`, `BAT_Dyness_DH_Series_Generic.ini`, `COM_Dyness_battery_Dyness_DH200Y_DH200F_DH100F_to_third-party_communication_protocol_EN_-V2.2_1.ini`, `COM_Dyness_battery_Dyness_DH200Y_DH200F_DH100F_to_third-party_communication_protocol_EN_-V2.2_1_part11.ini`, `COM_Dyness_battery_Dyness_DH200Y_DH200F_DH100F_to_third-party_communication_protocol_EN_-V2.2_1_part12.ini`, `COM_Dyness_battery_Dyness_DH200Y_DH200F_DH100F_to_third-party_communication_protocol_EN_-V2.2_1_part5.ini`, `COM_Dyness_battery_Dyness_DH200Y_DH200F_DH100F_to_third-party_communication_protocol_EN_-V2.2_1_part7.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/BAT_Dyness_DH_Series_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/BAT_Dyness_DH_Series_Generic.ini`
 
 ## Source Documents
 
-Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
-No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+| File | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx` | 161149 | `9055623d77daec8d2904d5b9385198f62e49d977b1ddb29b6c897f3049fd4b43` |

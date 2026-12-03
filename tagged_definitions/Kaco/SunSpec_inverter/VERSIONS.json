@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kaco",
+  "range": "SunSpec_inverter",
+  "updated_at": "2026-11-27T13:04:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Kaco_SunSpec_inverter_Generic.csv": {
+      "file": "WebdynSunPM/INV_Kaco_SunSpec_inverter_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "a5958923377cf7b0915b50e6e7bb04e573f52561b66144facdf9528e07e7dcde",
+      "size_bytes": 48936,
+      "register_count": 908,
+      "updated_at": "2026-11-27T13:04:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7e3ef0f5cdb1f2859bcad3106fbaf07a0abed3817f06c03f313523b01e34e007",
+          "size_bytes": 49594,
+          "register_count": 908,
+          "updated_at": "2026-11-26T09:21:22+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "a5958923377cf7b0915b50e6e7bb04e573f52561b66144facdf9528e07e7dcde",
+          "size_bytes": 48936,
+          "register_count": 908,
+          "updated_at": "2026-11-27T13:04:33+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Kaco_SunSpec_inverter_Generic.ini": {
+      "file": "WebdynSun/INV_Kaco_SunSpec_inverter_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "de7321da08370d7c79e60e2881f343ab54d5cee3386b7de031af2a103e42e1ad",
+      "size_bytes": 36275,
+      "register_count": 902,
+      "updated_at": "2026-11-27T13:04:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "84de57556ee3555a565f8f2bf42194349964718c61464d693ed6123b22f36e20",
+          "size_bytes": 36933,
+          "register_count": 902,
+          "updated_at": "2026-11-26T09:21:22+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "de7321da08370d7c79e60e2881f343ab54d5cee3386b7de031af2a103e42e1ad",
+          "size_bytes": 36275,
+          "register_count": 902,
+          "updated_at": "2026-11-27T13:04:33+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

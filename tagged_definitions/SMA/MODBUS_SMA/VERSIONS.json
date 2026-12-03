@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SMA",
+  "range": "MODBUS_SMA",
+  "updated_at": "2026-11-26T09:21:25+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SMA_MODBUS_SMA_Generic.csv": {
+      "file": "WebdynSunPM/INV_SMA_MODBUS_SMA_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b7d76631c50fc4117c354c9795b265630c53ad373cef729be0eb68e4fb633156",
+      "size_bytes": 3037,
+      "register_count": 45,
+      "updated_at": "2026-11-26T09:21:25+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b7d76631c50fc4117c354c9795b265630c53ad373cef729be0eb68e4fb633156",
+          "size_bytes": 3037,
+          "register_count": 45,
+          "updated_at": "2026-11-26T09:21:25+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SMA_MODBUS_SMA_Generic.ini": {
+      "file": "WebdynSun/INV_SMA_MODBUS_SMA_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8ff09907e6637fe1e26c653c287a5092a32876b93519796183677437e92bbb07",
+      "size_bytes": 2427,
+      "register_count": 45,
+      "updated_at": "2026-11-26T09:21:25+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8ff09907e6637fe1e26c653c287a5092a32876b93519796183677437e92bbb07",
+          "size_bytes": 2427,
+          "register_count": 45,
+          "updated_at": "2026-11-26T09:21:25+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

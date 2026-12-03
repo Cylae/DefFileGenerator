@@ -1,11 +1,24 @@
-# Siel - Nouveau_Feuille Sources
+# SIEL - Nouveau_Feuille Sources
 
-Source documentation and traceability manifest for **Siel / Nouveau_Feuille**.
+Source documentation and traceability manifest for **SIEL / Nouveau_Feuille**.
+
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_Siel_Nouveau_Feuille_Generic.csv` | `WebdynSun/OTH_Siel_Nouveau_Feuille_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Siel_Nouveau_Feuille_Generic.ini` | `WebdynSun` | `v1.0.0` | 16 | `52f01ca670b45b1c` |
+| `WebdynSunPM/OTH_Siel_Nouveau_Feuille_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 16 | `d5271efa459397b5` |
 
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Siel_Nouveau_Feuille_Microsoft_Office_Excel.csv`
-- **WebdynSun (`.ini`)**: `OTH_Siel_Nouveau_Feuille_Microsoft_Office_Excel.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Siel_Nouveau_Feuille_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Siel_Nouveau_Feuille_Generic.ini`
 
 ## Source Documents
 

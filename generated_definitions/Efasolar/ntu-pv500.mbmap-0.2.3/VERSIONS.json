@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Efasolar",
+  "range": "ntu-pv500.mbmap-0.2.3",
+  "updated_at": "2026-11-27T13:04:02+00:00",
+  "sources": [
+    {
+      "filename": "Exemplo de Mapeamento PV500 Reflexos.xlsx",
+      "size_bytes": 13871,
+      "sha256": "248a6311d1845b16a553f1b5aa217c8e6bb400aebaa6f0b1f892c0bffe792e12"
+    },
+    {
+      "filename": "ntu-pv500.mbmap-0.2.3.xlsx",
+      "size_bytes": 30841,
+      "sha256": "e7af2a4c6ee74a441ecc7ed713617c3c45e1e6bb8ce520df3b3a643d59688842"
+    },
+    {
+      "filename": "PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028.pdf",
+      "size_bytes": 168466,
+      "sha256": "aee8b171990949f6a571ba85d6a7e04ea70998ad97b611ab093ad156c53de661"
+    },
+    {
+      "filename": "PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08.pdf",
+      "size_bytes": 958019,
+      "sha256": "070c0019afda9acf7916dc19fccc165d148d15185f3fc7293854e332b1738fb7"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Efasolar_ntu-pv500.mbmap-0.2.3_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Efasolar_ntu-pv500.mbmap-0.2.3_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "350920f14f800474b16f5f491784ed2f330b3d9595ae402cc3719356ba7e00a6",
+      "size_bytes": 10168,
+      "register_count": 156,
+      "updated_at": "2026-11-27T13:04:02+00:00",
+      "sources": [
+        "Exemplo de Mapeamento PV500 Reflexos.xlsx",
+        "ntu-pv500.mbmap-0.2.3.xlsx",
+        "PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028.pdf",
+        "PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0d8879b4f8ffb523116870cbbe1650b8aa9b1f741a078785d9919c30f8144a6f",
+          "size_bytes": 10180,
+          "register_count": 156,
+          "updated_at": "2026-11-26T09:21:08+00:00",
+          "sources": [
+            "Exemplo de Mapeamento PV500 Reflexos.xlsx",
+            "ntu-pv500.mbmap-0.2.3.xlsx",
+            "PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028.pdf",
+            "PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "350920f14f800474b16f5f491784ed2f330b3d9595ae402cc3719356ba7e00a6",
+          "size_bytes": 10168,
+          "register_count": 156,
+          "updated_at": "2026-11-27T13:04:02+00:00",
+          "sources": [
+            "Exemplo de Mapeamento PV500 Reflexos.xlsx",
+            "ntu-pv500.mbmap-0.2.3.xlsx",
+            "PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028.pdf",
+            "PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Efasolar_ntu-pv500.mbmap-0.2.3_Generic.ini": {
+      "file": "WebdynSun/OTH_Efasolar_ntu-pv500.mbmap-0.2.3_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "c78ec71d988f14dec6514174bd7f0e73f5216c87c0c7d51567eba3e181874701",
+      "size_bytes": 9095,
+      "register_count": 156,
+      "updated_at": "2026-11-27T13:04:02+00:00",
+      "sources": [
+        "Exemplo de Mapeamento PV500 Reflexos.xlsx",
+        "ntu-pv500.mbmap-0.2.3.xlsx",
+        "PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028.pdf",
+        "PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "34254ec5a638c5abaaab2570d608b340f4f46801f54cce9e5d78ee78824c4a88",
+          "size_bytes": 9107,
+          "register_count": 156,
+          "updated_at": "2026-11-26T09:21:08+00:00",
+          "sources": [
+            "Exemplo de Mapeamento PV500 Reflexos.xlsx",
+            "ntu-pv500.mbmap-0.2.3.xlsx",
+            "PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028.pdf",
+            "PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "c78ec71d988f14dec6514174bd7f0e73f5216c87c0c7d51567eba3e181874701",
+          "size_bytes": 9095,
+          "register_count": 156,
+          "updated_at": "2026-11-27T13:04:02+00:00",
+          "sources": [
+            "Exemplo de Mapeamento PV500 Reflexos.xlsx",
+            "ntu-pv500.mbmap-0.2.3.xlsx",
+            "PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028.pdf",
+            "PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

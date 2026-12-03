@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "MODBUS_SIEBERT",
+  "updated_at": "2026-11-26T09:21:17+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Webdyn_MODBUS_SIEBERT_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Webdyn_MODBUS_SIEBERT_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c5cff42f8071624d85b664936de66f028bba6eae16941c42e7de784ddba88211",
+      "size_bytes": 338,
+      "register_count": 5,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c5cff42f8071624d85b664936de66f028bba6eae16941c42e7de784ddba88211",
+          "size_bytes": 338,
+          "register_count": 5,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Webdyn_MODBUS_SIEBERT_Generic.ini": {
+      "file": "WebdynSun/OTH_Webdyn_MODBUS_SIEBERT_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d7c28102240f753ce47e1fa641fd2bcbef79d115200b686e9d06a5e7cf962526",
+      "size_bytes": 501,
+      "register_count": 5,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d7c28102240f753ce47e1fa641fd2bcbef79d115200b686e9d06a5e7cf962526",
+          "size_bytes": 501,
+          "register_count": 5,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

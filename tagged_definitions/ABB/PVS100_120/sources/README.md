@@ -2,12 +2,26 @@
 
 Source documentation and traceability manifest for **ABB / PVS100_120**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `SUNSPEC_PVS-100_120_PICS_Rev_005.xlsx` | 159976 | `78a48c453d1bb5ea899e3e3dfc41d81026bd8d87fc48adb6fc63d24148351ec1` | `WebdynSunPM/INV_ABB_PVS100_120_Generic.csv` | `WebdynSun/INV_ABB_PVS100_120_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_ABB_PVS100_120_Generic.ini` | `WebdynSun` | `v1.0.1` | 1143 | `2b167a07e4813c63` |
+| `WebdynSunPM/INV_ABB_PVS100_120_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1143 | `9903e1fa7055b397` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_ABB_PVS-100_120.csv`, `INV_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv`, `OTH_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv`, `OTH_ABB_SUNSPEC_PVS-100_120_PICS_Rev_005.csv`
-- **WebdynSun (`.ini`)**: `INV_ABB_PVS-100_120.ini`, `INV_ABB_PVS-100_120_PVS1xx_TCP_PICS.ini`, `OTH_ABB_PVS-100_120_PVS1xx_TCP_PICS.ini`, `OTH_ABB_SUNSPEC_PVS-100_120_PICS_Rev_005.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_ABB_PVS100_120_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_ABB_PVS100_120_Generic.ini`
 
 ## Source Documents
 
-Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
-No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+| File | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `SUNSPEC_PVS-100_120_PICS_Rev_005.xlsx` | 159976 | `78a48c453d1bb5ea899e3e3dfc41d81026bd8d87fc48adb6fc63d24148351ec1` |

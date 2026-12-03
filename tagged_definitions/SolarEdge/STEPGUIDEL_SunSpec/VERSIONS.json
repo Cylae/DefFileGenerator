@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolarEdge",
+  "range": "STEPGUIDEL_SunSpec",
+  "updated_at": "2026-11-26T09:21:27+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SolarEdge_STEPGUIDEL_SunSpec_Generic.csv": {
+      "file": "WebdynSunPM/INV_SolarEdge_STEPGUIDEL_SunSpec_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "720eb1b7b94de9c668d50a7254a6a9d4e8f95566b81f0af9e63ec960290c5b89",
+      "size_bytes": 3765,
+      "register_count": 70,
+      "updated_at": "2026-11-26T09:21:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "720eb1b7b94de9c668d50a7254a6a9d4e8f95566b81f0af9e63ec960290c5b89",
+          "size_bytes": 3765,
+          "register_count": 70,
+          "updated_at": "2026-11-26T09:21:27+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SolarEdge_STEPGUIDEL_SunSpec_Generic.ini": {
+      "file": "WebdynSun/INV_SolarEdge_STEPGUIDEL_SunSpec_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d072c0f1feb62b6b760210a21706f543be0d1b78248a39c2219e38f4afa7915b",
+      "size_bytes": 2974,
+      "register_count": 70,
+      "updated_at": "2026-11-26T09:21:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d072c0f1feb62b6b760210a21706f543be0d1b78248a39c2219e38f4afa7915b",
+          "size_bytes": 2974,
+          "register_count": 70,
+          "updated_at": "2026-11-26T09:21:27+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

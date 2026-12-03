@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **SATCON / PowerGate**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_SATCON_PowerGate_Generic.csv` | `WebdynSun/INV_SATCON_PowerGate_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_SATCON_PowerGate_Generic.ini` | `WebdynSun` | `v1.0.0` | 96 | `7205001ac904cbb6` |
+| `WebdynSunPM/INV_SATCON_PowerGate_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 96 | `895ba5fbdca3c987` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_SATCON_PowerGate.csv`
-- **WebdynSun (`.ini`)**: `INV_SATCON_PowerGate.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_SATCON_PowerGate_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_SATCON_PowerGate_Generic.ini`
 
 ## Source Documents
 

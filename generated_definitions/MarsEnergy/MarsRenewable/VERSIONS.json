@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "MarsEnergy",
+  "range": "MarsRenewable",
+  "updated_at": "2026-11-26T09:21:13+00:00",
+  "sources": [
+    {
+      "filename": "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx",
+      "size_bytes": 67198,
+      "sha256": "a7604630355335c47c2f48e9d8b028770e507b1389c604b3cd3c2313a9fcd835"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_MarsEnergy_MarsRenewable_Generic.csv": {
+      "file": "WebdynSunPM/OTH_MarsEnergy_MarsRenewable_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "2f5a028e4fe989476d6b1d323d4e61fbb83f93b6853e915687365492d82daede",
+      "size_bytes": 12652,
+      "register_count": 172,
+      "updated_at": "2026-11-26T09:21:13+00:00",
+      "sources": [
+        "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2f5a028e4fe989476d6b1d323d4e61fbb83f93b6853e915687365492d82daede",
+          "size_bytes": 12652,
+          "register_count": 172,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": [
+            "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_MarsEnergy_MarsRenewable_Generic.ini": {
+      "file": "WebdynSun/OTH_MarsEnergy_MarsRenewable_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "dda1dae0acce0b3d358b043e83ce2324aabd3470b0aa44cc768727b9f61da3d2",
+      "size_bytes": 14000,
+      "register_count": 172,
+      "updated_at": "2026-11-26T09:21:13+00:00",
+      "sources": [
+        "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "dda1dae0acce0b3d358b043e83ce2324aabd3470b0aa44cc768727b9f61da3d2",
+          "size_bytes": 14000,
+          "register_count": 172,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": [
+            "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

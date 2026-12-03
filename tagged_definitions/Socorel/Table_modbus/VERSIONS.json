@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Socorel",
+  "range": "Table_modbus",
+  "updated_at": "2026-11-26T09:21:26+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Socorel_Table_modbus_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Socorel_Table_modbus_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5f375dd88c030b1198cd23a56528a1da636199438454d0a62eeb74de9f880b13",
+      "size_bytes": 118109,
+      "register_count": 1235,
+      "updated_at": "2026-11-26T09:21:26+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5f375dd88c030b1198cd23a56528a1da636199438454d0a62eeb74de9f880b13",
+          "size_bytes": 118109,
+          "register_count": 1235,
+          "updated_at": "2026-11-26T09:21:26+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Socorel_Table_modbus_Generic.ini": {
+      "file": "WebdynSun/OTH_Socorel_Table_modbus_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "66a8d54753cae6db2e92cd4b7f6fecc8f03107e84090ed6d161fcefa3f45614c",
+      "size_bytes": 135991,
+      "register_count": 1235,
+      "updated_at": "2026-11-26T09:21:26+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "66a8d54753cae6db2e92cd4b7f6fecc8f03107e84090ed6d161fcefa3f45614c",
+          "size_bytes": 135991,
+          "register_count": 1235,
+          "updated_at": "2026-11-26T09:21:26+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

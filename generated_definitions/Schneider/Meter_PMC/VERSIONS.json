@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "range": "Meter_PMC",
+  "updated_at": "2026-11-26T09:21:13+00:00",
+  "sources": [
+    {
+      "filename": "PM5100_PM5300_PMC Register List.xls",
+      "size_bytes": 1044992,
+      "sha256": "0f4b9cd06688f3cc2b357de88b14b44eb86b230804c7465e9622e7e0ccb5650d"
+    },
+    {
+      "filename": "PM51xx_PM53xx_PMC Register List_v2011_v2021_R01.xls",
+      "size_bytes": 902656,
+      "sha256": "4895b7c5a5caa8fab38c3acd71fb88aee750985eb1349b23cdf2d1ff20fff621"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Schneider_Meter_PMC_Generic.csv": {
+      "file": "WebdynSunPM/MET_Schneider_Meter_PMC_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c333d1abf9fc6123e5632bcc158c28a9e317b5a379cb9bda669bfa46ffb1727a",
+      "size_bytes": 31639,
+      "register_count": 517,
+      "updated_at": "2026-11-26T09:21:13+00:00",
+      "sources": [
+        "PM5100_PM5300_PMC Register List.xls",
+        "PM51xx_PM53xx_PMC Register List_v2011_v2021_R01.xls"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c333d1abf9fc6123e5632bcc158c28a9e317b5a379cb9bda669bfa46ffb1727a",
+          "size_bytes": 31639,
+          "register_count": 517,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": [
+            "PM5100_PM5300_PMC Register List.xls",
+            "PM51xx_PM53xx_PMC Register List_v2011_v2021_R01.xls"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Schneider_Meter_PMC_Generic.ini": {
+      "file": "WebdynSun/MET_Schneider_Meter_PMC_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "60da13eba6585d0011b4e7a931a3ee74934d931110507b73a3d17ebe4a54e9e7",
+      "size_bytes": 26127,
+      "register_count": 484,
+      "updated_at": "2026-11-26T09:21:13+00:00",
+      "sources": [
+        "PM5100_PM5300_PMC Register List.xls",
+        "PM51xx_PM53xx_PMC Register List_v2011_v2021_R01.xls"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "60da13eba6585d0011b4e7a931a3ee74934d931110507b73a3d17ebe4a54e9e7",
+          "size_bytes": 26127,
+          "register_count": 484,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": [
+            "PM5100_PM5300_PMC Register List.xls",
+            "PM51xx_PM53xx_PMC Register List_v2011_v2021_R01.xls"
+          ]
+        }
+      ]
+    }
+  }
+}

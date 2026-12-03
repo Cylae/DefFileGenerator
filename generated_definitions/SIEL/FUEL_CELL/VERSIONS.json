@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SIEL",
+  "range": "FUEL_CELL",
+  "updated_at": "2026-11-26T09:21:14+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SIEL_FUEL_CELL_Generic.csv": {
+      "file": "WebdynSunPM/INV_SIEL_FUEL_CELL_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "17877ced1592457ade5eed55fea41a3aed75948a64a26f86c70224f1fdb24827",
+      "size_bytes": 1043,
+      "register_count": 22,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "17877ced1592457ade5eed55fea41a3aed75948a64a26f86c70224f1fdb24827",
+          "size_bytes": 1043,
+          "register_count": 22,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SIEL_FUEL_CELL_Generic.ini": {
+      "file": "WebdynSun/INV_SIEL_FUEL_CELL_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "02e745c9a3a43db87b8f02297f1e37d044ec3d873018cdd4539fe98d5019eaea",
+      "size_bytes": 1026,
+      "register_count": 22,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "02e745c9a3a43db87b8f02297f1e37d044ec3d873018cdd4539fe98d5019eaea",
+          "size_bytes": 1026,
+          "register_count": 22,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -27,11 +27,10 @@ from DefFileGenerator.def_gen import Generator  # noqa: E402
 from DefFileGenerator.io_utils import find_definition_file  # noqa: E402
 from DefFileGenerator.knowledge_miner import infer_sunpm_tag  # noqa: E402
 
-REPO_DEF_PATH = find_definition_file(REPO_ROOT / "Definitions", "INV_ABB_PVS800-57B.csv")
-REPO_DEF_2_PATH = find_definition_file(REPO_ROOT / "Definitions", "INV_ABB_PVS800-57B_2.csv")
+REPO_DEF_PATH = find_definition_file(REPO_ROOT / "Definitions", "INV_ABB_PVS800_Generic.csv")
 DOWNLOADS_DEF_PATH = Path(r"c:\Users\alexandre.calais\Downloads\PVS800.csv")
 
-DEF_PATHS = [REPO_DEF_PATH, REPO_DEF_2_PATH]
+DEF_PATHS = [REPO_DEF_PATH]
 
 
 @pytest.mark.parametrize("def_path", DEF_PATHS)
@@ -91,7 +90,7 @@ def test_pvs800_word_swap_on_all_32bit_types(def_path: Path) -> None:
         next(reader)
         rows = [r for r in reader if r]
 
-    assert len(rows) == 1053, f"Expected 1053 registers, found {len(rows)}"
+    assert len(rows) == 1044, f"Expected 1044 registers, found {len(rows)}"
 
     u32_count = 0
     i32_count = 0
@@ -106,7 +105,7 @@ def test_pvs800_word_swap_on_all_32bit_types(def_path: Path) -> None:
         elif dtype == "I32_W":
             i32_count += 1
 
-    assert u32_count == 872, f"Expected 872 U32_W registers, got {u32_count}"
+    assert u32_count == 866, f"Expected 866 U32_W registers, got {u32_count}"
     assert i32_count == 131, f"Expected 131 I32_W registers, got {i32_count}"
 
 
@@ -175,8 +174,8 @@ def test_pvs800_schema_validation(def_path: Path) -> None:
     assert report.is_valid, (
         f"Validation issues in {def_path.name}: {[str(i) for i in report.issues]}"
     )
-    assert report.register_count == 1053, (
-        f"Expected 1053 registers in {def_path.name}, got {report.register_count}"
+    assert report.register_count == 1044, (
+        f"Expected 1044 registers in {def_path.name}, got {report.register_count}"
     )
 
 

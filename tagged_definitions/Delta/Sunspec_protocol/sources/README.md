@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Delta / Sunspec_protocol**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_Delta_Sunspec_protocol_Generic.csv` | `WebdynSun/OTH_Delta_Sunspec_protocol_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Delta_Sunspec_protocol_Generic.ini` | `WebdynSun` | `v1.0.1` | 84 | `1e3807f21ee316d3` |
+| `WebdynSunPM/OTH_Delta_Sunspec_protocol_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 84 | `571113196d6cf93d` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Delta_Sunspec_protocol_v1.11_20180725.csv`, `OTH_Delta_Sunspec_protocol_v1.12_20190403.csv`, `OTH_Delta_Sunspec_protocol_v1.16_20210318.csv`, `OTH_Delta_Sunspec_protocol_v1.23_20220906.csv`, `OTH_Delta_Sunspec_protocol_v1_03_20170907.csv`
-- **WebdynSun (`.ini`)**: `OTH_Delta_Sunspec_protocol_v1.11_20180725.ini`, `OTH_Delta_Sunspec_protocol_v1.12_20190403.ini`, `OTH_Delta_Sunspec_protocol_v1.16_20210318.ini`, `OTH_Delta_Sunspec_protocol_v1.23_20220906.ini`, `OTH_Delta_Sunspec_protocol_v1_03_20170907.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Delta_Sunspec_protocol_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Delta_Sunspec_protocol_Generic.ini`
 
 ## Source Documents
 

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Socorel",
+  "range": "LINKY",
+  "updated_at": "2026-11-26T09:21:26+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Socorel_LINKY_Generic.csv": {
+      "file": "WebdynSunPM/MET_Socorel_LINKY_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "379236c0645d96c7a1d8561596b9dd8a028b7c4de3566227a36bb696eef812a1",
+      "size_bytes": 7105,
+      "register_count": 149,
+      "updated_at": "2026-11-26T09:21:26+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "379236c0645d96c7a1d8561596b9dd8a028b7c4de3566227a36bb696eef812a1",
+          "size_bytes": 7105,
+          "register_count": 149,
+          "updated_at": "2026-11-26T09:21:26+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Socorel_LINKY_Generic.ini": {
+      "file": "WebdynSun/MET_Socorel_LINKY_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "73953ec855d410c2084b6dd80081292c41df0a49f2015bf8f1dd1561c241b511",
+      "size_bytes": 5171,
+      "register_count": 149,
+      "updated_at": "2026-11-26T09:21:26+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "73953ec855d410c2084b6dd80081292c41df0a49f2015bf8f1dd1561c241b511",
+          "size_bytes": 5171,
+          "register_count": 149,
+          "updated_at": "2026-11-26T09:21:26+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

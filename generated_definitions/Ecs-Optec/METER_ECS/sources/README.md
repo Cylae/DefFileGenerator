@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Ecs-Optec / METER_ECS**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_Ecs-Optec_METER_ECS_Generic.csv` | `WebdynSun/MET_Ecs-Optec_METER_ECS_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_Ecs-Optec_METER_ECS_Generic.ini` | `WebdynSun` | `v1.0.0` | 44 | `e0d0d4ccb0ea3906` |
+| `WebdynSunPM/MET_Ecs-Optec_METER_ECS_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 44 | `dc44d49c1300a278` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_Ecs-Optec_METER_ECS_GENERIC_FLOAT.csv`
-- **WebdynSun (`.ini`)**: `MET_Ecs-Optec_METER_ECS_GENERIC_FLOAT.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_Ecs-Optec_METER_ECS_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_Ecs-Optec_METER_ECS_Generic.ini`
 
 ## Source Documents
 

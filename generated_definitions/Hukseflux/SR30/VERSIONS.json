@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Hukseflux",
+  "range": "SR30",
+  "updated_at": "2026-11-27T13:04:05+00:00",
+  "sources": [
+    {
+      "filename": "SR30_manual_v1803.pdf",
+      "size_bytes": 2330598,
+      "sha256": "2ae4a06afd35b61d07467f09539b63e7248986ceb3a410e9147388e20062f128"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_Hukseflux_SR30_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Hukseflux_SR30_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "02280a7005f350443fb70d7e6b96fdf90af5f9938d9ee30022962136971418b3",
+      "size_bytes": 1841,
+      "register_count": 28,
+      "updated_at": "2026-11-27T13:04:05+00:00",
+      "sources": [
+        "SR30_manual_v1803.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4a0656f5d7843b3fdd5d55d1158e9949b2c244ad62806964c8119cc55012c07e",
+          "size_bytes": 1848,
+          "register_count": 28,
+          "updated_at": "2026-11-26T09:21:10+00:00",
+          "sources": [
+            "SR30_manual_v1803.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "02280a7005f350443fb70d7e6b96fdf90af5f9938d9ee30022962136971418b3",
+          "size_bytes": 1841,
+          "register_count": 28,
+          "updated_at": "2026-11-27T13:04:05+00:00",
+          "sources": [
+            "SR30_manual_v1803.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_Hukseflux_SR30_Generic.ini": {
+      "file": "WebdynSun/SEN_Hukseflux_SR30_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "0a227adbf4d6621b024a1751c5bfecb2a3c645b1130f5702a71ff761dd1514c6",
+      "size_bytes": 2212,
+      "register_count": 28,
+      "updated_at": "2026-11-27T13:04:05+00:00",
+      "sources": [
+        "SR30_manual_v1803.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0d3b71b403ab16d39d9ce180cd9107c85307e8da58d9c3d1b08a2ccd9db77da6",
+          "size_bytes": 2219,
+          "register_count": 28,
+          "updated_at": "2026-11-26T09:21:10+00:00",
+          "sources": [
+            "SR30_manual_v1803.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "0a227adbf4d6621b024a1751c5bfecb2a3c645b1130f5702a71ff761dd1514c6",
+          "size_bytes": 2212,
+          "register_count": 28,
+          "updated_at": "2026-11-27T13:04:05+00:00",
+          "sources": [
+            "SR30_manual_v1803.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

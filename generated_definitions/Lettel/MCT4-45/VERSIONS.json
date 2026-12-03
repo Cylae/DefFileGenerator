@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Lettel",
+  "range": "MCT4-45",
+  "updated_at": "2026-11-26T09:21:12+00:00",
+  "sources": [
+    {
+      "filename": "mct4_table_modbus_en.pdf",
+      "size_bytes": 150858,
+      "sha256": "92e7a1feba9afbbd32dd237eb390d9f385c7a52c8356459588bd4aff45a6979f"
+    },
+    {
+      "filename": "mct4_table_modbus_fr (1).pdf",
+      "size_bytes": 147156,
+      "sha256": "f16f7bcb5aa6a479babd4adb6c1ca20b07c133363916585f38cf217bc4946ed6"
+    },
+    {
+      "filename": "mct4_table_modbus_fr[283335].pdf",
+      "size_bytes": 144866,
+      "sha256": "61c241e08df9c566457c2e7912e5c6f92b3dbc53fa9a53016c2a03f6badf9e9a"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_LETTEL_MCT4-45_Generic.csv": {
+      "file": "WebdynSunPM/MET_LETTEL_MCT4-45_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7b65d42fd07e713159f0a09b0b663ec15ad81fa3ce694883d2c2bf04429f7a30",
+      "size_bytes": 2021,
+      "register_count": 30,
+      "updated_at": "2026-11-26T09:21:12+00:00",
+      "sources": [
+        "mct4_table_modbus_en.pdf",
+        "mct4_table_modbus_fr (1).pdf",
+        "mct4_table_modbus_fr[283335].pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7b65d42fd07e713159f0a09b0b663ec15ad81fa3ce694883d2c2bf04429f7a30",
+          "size_bytes": 2021,
+          "register_count": 30,
+          "updated_at": "2026-11-26T09:21:12+00:00",
+          "sources": [
+            "mct4_table_modbus_en.pdf",
+            "mct4_table_modbus_fr (1).pdf",
+            "mct4_table_modbus_fr[283335].pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_LETTEL_MCT4-45_Generic.ini": {
+      "file": "WebdynSun/MET_LETTEL_MCT4-45_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b852661513dae717492876004e1946adbb8696bb28bd6abaf024d9b9154a43b8",
+      "size_bytes": 1780,
+      "register_count": 30,
+      "updated_at": "2026-11-26T09:21:12+00:00",
+      "sources": [
+        "mct4_table_modbus_en.pdf",
+        "mct4_table_modbus_fr (1).pdf",
+        "mct4_table_modbus_fr[283335].pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b852661513dae717492876004e1946adbb8696bb28bd6abaf024d9b9154a43b8",
+          "size_bytes": 1780,
+          "register_count": 30,
+          "updated_at": "2026-11-26T09:21:12+00:00",
+          "sources": [
+            "mct4_table_modbus_en.pdf",
+            "mct4_table_modbus_fr (1).pdf",
+            "mct4_table_modbus_fr[283335].pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

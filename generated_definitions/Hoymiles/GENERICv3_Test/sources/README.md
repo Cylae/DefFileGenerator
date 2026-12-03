@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Hoymiles / GENERICv3_Test**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/COM_Hoymiles_GENERICv3_Test_Generic.csv` | `WebdynSun/COM_Hoymiles_GENERICv3_Test_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/COM_Hoymiles_GENERICv3_Test_Generic.ini` | `WebdynSun` | `v1.0.0` | 4759 | `f06468a8e22c9f45` |
+| `WebdynSunPM/COM_Hoymiles_GENERICv3_Test_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 4860 | `5031a61283556ad5` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `COM_HOYMILES_GENERICv3_Test_valid.csv`
-- **WebdynSun (`.ini`)**: `COM_HOYMILES_GENERICv3_Test_valid.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/COM_Hoymiles_GENERICv3_Test_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/COM_Hoymiles_GENERICv3_Test_Generic.ini`
 
 ## Source Documents
 

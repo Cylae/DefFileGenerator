@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ingeteam",
+  "range": "MODBUS_INGETEAM",
+  "updated_at": "2026-11-26T09:20:59+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Ingeteam_MODBUS_INGETEAM_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Ingeteam_MODBUS_INGETEAM_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5aa9910300ab948b07414b1a263571435a3cdb51a471f85cfe6a8e858c5617a1",
+      "size_bytes": 3454,
+      "register_count": 52,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5aa9910300ab948b07414b1a263571435a3cdb51a471f85cfe6a8e858c5617a1",
+          "size_bytes": 3454,
+          "register_count": 52,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Ingeteam_MODBUS_INGETEAM_Generic.ini": {
+      "file": "WebdynSun/OTH_Ingeteam_MODBUS_INGETEAM_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "67b63fd2d8e99c7742d8740e1fdb0def1ec58bfa5d2b12a6600674b84603c361",
+      "size_bytes": 2651,
+      "register_count": 52,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "67b63fd2d8e99c7742d8740e1fdb0def1ec58bfa5d2b12a6600674b84603c361",
+          "size_bytes": 2651,
+          "register_count": 52,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

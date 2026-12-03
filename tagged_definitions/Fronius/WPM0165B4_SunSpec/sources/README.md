@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Fronius / WPM0165B4_SunSpec**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Fronius_WPM0165B4_SunSpec_Generic.csv` | `WebdynSun/INV_Fronius_WPM0165B4_SunSpec_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Fronius_WPM0165B4_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.1` | 193 | `8ee25cf3aa8fc45c` |
+| `WebdynSunPM/INV_Fronius_WPM0165B4_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 199 | `11ceb387d3bca785` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Fronius_WPM0165B4_SunSpec_inverter_Fronius_Tauro_50-3-D_1.35.4-1_modbusTCP.csv`
-- **WebdynSun (`.ini`)**: `INV_Fronius_WPM0165B4_SunSpec_inverter_Fronius_Tauro_50-3-D_1.35.4-1_modbusTCP.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Fronius_WPM0165B4_SunSpec_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Fronius_WPM0165B4_SunSpec_Generic.ini`
 
 ## Source Documents
 

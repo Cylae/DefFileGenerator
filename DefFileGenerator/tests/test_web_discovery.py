@@ -2,6 +2,7 @@ import io
 import unittest
 from unittest.mock import AsyncMock, patch
 
+import pytest
 from fastapi.testclient import TestClient
 
 from DefFileGenerator.discovery.models import (
@@ -17,6 +18,31 @@ from DefFileGenerator.discovery.models import (
 )
 from DefFileGenerator.discovery.orchestrator import AutonomousPipelineResult
 from web.app import app
+
+
+@pytest.mark.parametrize("endpoint", ["lookup", "upload"])
+def test_discovery_rejects_unknown_target_before_dispatch(endpoint: str) -> None:
+    params = {"query": "ABB M4M", "target_format": "unknown-profile"}
+    rejected = AutonomousPipelineResult(
+        success=False, status=ValidationStatus.NOT_FOUND, query="ABB M4M"
+    )
+    with (
+        patch(
+            "DefFileGenerator.discovery.orchestrator.WorkflowOrchestrator.run",
+            return_value=rejected,
+        ) as run,
+        TestClient(app) as client,
+    ):
+        if endpoint == "lookup":
+            response = client.post("/api/discovery/lookup", json=params)
+        else:
+            response = client.post(
+                "/api/discovery/upload", data=params, files={"file": ("source.csv", b"data")}
+            )
+
+    assert response.status_code == 400
+    assert "target" in response.json()["detail"]
+    run.assert_not_awaited()
 
 
 class TestWebDiscoveryEndpoints(unittest.TestCase):

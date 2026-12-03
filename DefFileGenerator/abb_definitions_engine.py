@@ -94,6 +94,11 @@ class AbbDefinitionsEngine:
         p_local = find_definition_file(repo_root / "production", local_name)
         if p_local.is_file():
             return p_local
+        from DefFileGenerator.range_consolidator import resolve_consolidated_source
+
+        consolidated = resolve_consolidated_source(repo_root, local_name)
+        if consolidated is not None:
+            return consolidated
         if os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1":
             p_net = (
                 Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\PowerOne") / network_rel_path
@@ -161,110 +166,71 @@ class AbbDefinitionsEngine:
         Return certified ABB model definitions mapped to (Category, Filename, Registers).
         Loads from curated source definitions and standardizes models.
         """
-        prod_dir = repo_root / "production"
+        from DefFileGenerator.range_consolidator import resolve_consolidated_source
+
         models: dict[str, tuple[str, str, list[ModbusRegisterDef]]] = {}
 
-        # 1. PVS-100 / PVS-120 SunSpec Inverter
-        pvs100_src = prod_dir / "INV_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv"
-        if pvs100_src.exists():
-            regs = cls.load_source_csv(pvs100_src)
-            models["PVS-100_120"] = ("Inverter", "INV_ABB_PVS-100_120.csv", regs)
-
-        # 2. PVS-175 SunSpec Inverter
-        pvs175_src = prod_dir / "OTH_ABB_SUNSPEC_PVS-175_PICS_Rev_003.csv"
-        if pvs175_src.exists():
-            regs = cls.load_source_csv(pvs175_src)
-            models["PVS-175"] = ("Inverter", "INV_ABB_PVS-175.csv", regs)
-
-        # 3. PVS-50 / PVS-60 SunSpec Inverter
-        pvs50_src = prod_dir / "OTH_ABB_SUNSPEC_PVS-50_60_PICS_Rev_3.csv"
-        if pvs50_src.exists():
-            regs = cls.load_source_csv(pvs50_src)
-            models["PVS-50_60"] = ("Inverter", "INV_ABB_PVS-50_60.csv", regs)
-
-        # 4. PVS-10..33 Commercial String Inverters
-        pvs10_src = prod_dir / "OTH_ABB_SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.csv"
-        if pvs10_src.exists():
-            regs = cls.load_source_csv(pvs10_src)
-            models["PVS-10_12.5_15_20_30_33"] = (
+        direct_specs = [
+            (
+                "PVS-100_120",
+                "Inverter",
+                "INV_ABB_PVS-100_120.csv",
+                "INV_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv",
+            ),
+            (
+                "PVS-175",
+                "Inverter",
+                "INV_ABB_PVS-175.csv",
+                "OTH_ABB_SUNSPEC_PVS-175_PICS_Rev_003.csv",
+            ),
+            (
+                "PVS-50_60",
+                "Inverter",
+                "INV_ABB_PVS-50_60.csv",
+                "OTH_ABB_SUNSPEC_PVS-50_60_PICS_Rev_3.csv",
+            ),
+            (
+                "PVS-10_12.5_15_20_30_33",
                 "Inverter",
                 "INV_ABB_PVS-10_12.5_15_20_30_33.csv",
-                regs,
-            )
-
-        # 5. PVS800-57B Utility Central Inverter
-        pvs800_src = prod_dir / "INV_ABB_PVS800-57B.csv"
-        if pvs800_src.exists():
-            regs = cls.load_source_csv(pvs800_src)
-            models["PVS800-57B"] = ("Inverter", "INV_ABB_PVS800-57B.csv", regs)
-
-        # 6. TRIO 20.0 / 27.6 Commercial String Inverter
-        trio20_src = prod_dir / "INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv"
-        if trio20_src.exists():
-            regs = cls.load_source_csv(trio20_src)
-            models["TRIO_20.0-27.6_TL_OUTD"] = (
+                "OTH_ABB_SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.csv",
+            ),
+            ("PVS800-57B", "Inverter", "INV_ABB_PVS800-57B.csv", "INV_ABB_PVS800-57B.csv"),
+            (
+                "TRIO_20.0-27.6_TL_OUTD",
                 "Inverter",
                 "INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv",
-                regs,
-            )
-
-        # 7. TRIO 50.0 SunSpec Inverter
-        trio50_src = prod_dir / "INV_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv"
-        if trio50_src.exists():
-            regs = cls.load_source_csv(trio50_src)
-            models["TRIO-50.0-TM-OUTD"] = ("Inverter", "INV_ABB_TRIO-50.0-TM-OUTD.csv", regs)
-
-        # 8. PRO-33.0-TL Commercial String Inverter
-        pro33_src = prod_dir / "INV_ABB_Modbus_PRO_33.csv"
-        if pro33_src.exists():
-            regs = cls.load_source_csv(pro33_src)
-            models["PRO-33.0-TL"] = ("Inverter", "INV_ABB_PRO-33.0-TL.csv", regs)
-
-        # 9. PVI-110 / PVI-275 String Inverter
-        pvi110_src = prod_dir / "INV_ABB_PVI110-275.csv"
-        if pvi110_src.exists():
-            regs = cls.load_source_csv(pvi110_src)
-            models["PVI-110_275"] = ("Inverter", "INV_ABB_PVI-110_275.csv", regs)
-
-        # 10. PVI-50 / PVI-60 String Inverter
-        pvi50_src = prod_dir / "INV_ABB_PVI50-60.csv"
-        if pvi50_src.exists():
-            regs = cls.load_source_csv(pvi50_src)
-            models["PVI-50_60"] = ("Inverter", "INV_ABB_PVI-50_60.csv", regs)
-
-        # 11. ULTRA Inverter Module
-        ultra_src = prod_dir / "INV_ABB_Ultra_Inverter_Module.csv"
-        if ultra_src.exists():
-            regs = cls.load_source_csv(ultra_src)
-            models["ULTRA_Inverter_Module"] = (
+                "INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv",
+            ),
+            (
+                "TRIO-50.0-TM-OUTD",
+                "Inverter",
+                "INV_ABB_TRIO-50.0-TM-OUTD.csv",
+                "INV_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv",
+            ),
+            ("PRO-33.0-TL", "Inverter", "INV_ABB_PRO-33.0-TL.csv", "INV_ABB_Modbus_PRO_33.csv"),
+            ("PVI-110_275", "Inverter", "INV_ABB_PVI-110_275.csv", "INV_ABB_PVI110-275.csv"),
+            ("PVI-50_60", "Inverter", "INV_ABB_PVI-50_60.csv", "INV_ABB_PVI50-60.csv"),
+            (
+                "ULTRA_Inverter_Module",
                 "Inverter",
                 "INV_ABB_ULTRA_Inverter_Module.csv",
-                regs,
-            )
-
-        # 12. B21 / B23 / B24 Energy Meters
-        b24_src = prod_dir / "MET_ABB_B21_B23_B24.csv"
-        if b24_src.exists():
-            regs = cls.load_source_csv(b24_src)
-            models["B21_B23_B24"] = ("Meter", "MET_ABB_B21_B23_B24.csv", regs)
-
-        # 13. M2M Network Analyzer
-        m2m_src = prod_dir / "MET_ABB_M2M_Meter.csv"
-        if m2m_src.exists():
-            regs = cls.load_source_csv(m2m_src)
-            models["M2M"] = ("Meter", "MET_ABB_M2M.csv", regs)
-
-        # 14. M4M 20/30 Network Analyzer
-        m4m_src = prod_dir / "MET_ABB_M4M_NetworkAnalyzer.csv"
-        if m4m_src.exists():
-            regs = cls.load_source_csv(m4m_src)
-            models["M4M"] = ("Meter", "MET_ABB_M4M.csv", regs)
-
-        # 15. Terra AC EV Charger
-        terra_src = prod_dir / "OTH_ABB_Terra_AC_Charger.csv"
-        if terra_src.exists():
-            regs = cls.load_source_csv(terra_src)
-            models["Terra_AC_Charger"] = ("Other", "OTH_ABB_Terra_AC_Charger.csv", regs)
+                "INV_ABB_Ultra_Inverter_Module.csv",
+            ),
+            ("B21_B23_B24", "Meter", "MET_ABB_B21_B23_B24.csv", "MET_ABB_B21_B23_B24.csv"),
+            ("M2M", "Meter", "MET_ABB_M2M.csv", "MET_ABB_M2M_Meter.csv"),
+            ("M4M", "Meter", "MET_ABB_M4M.csv", "MET_ABB_M4M_NetworkAnalyzer.csv"),
+            (
+                "Terra_AC_Charger",
+                "Other",
+                "OTH_ABB_Terra_AC_Charger.csv",
+                "OTH_ABB_Terra_AC_Charger.csv",
+            ),
+        ]
+        for model_key, cat, out_name, src_name in direct_specs:
+            src_path = resolve_consolidated_source(repo_root, src_name)
+            if src_path and src_path.exists():
+                models[model_key] = (cat, out_name, cls.load_source_csv(src_path))
 
         # 16. PVS-30-TL SunSpec Inverter
         src_pvs30 = cls._find_source(

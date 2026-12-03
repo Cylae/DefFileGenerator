@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Huawei",
+  "range": "V2",
+  "updated_at": "2026-11-27T12:59:46+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Huawei_V2_Generic.csv": {
+      "file": "WebdynSunPM/INV_Huawei_V2_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "598820962261560bdc48c749fbf19be6d8eabd6801d4267c60c924b0573c2b43",
+      "size_bytes": 15076,
+      "register_count": 214,
+      "updated_at": "2026-11-27T12:59:46+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "12b81fddf79936cadf7a876f01f87ddc0788e807fa0a94c84737fab4bcbaa705",
+          "size_bytes": 15076,
+          "register_count": 214,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "598820962261560bdc48c749fbf19be6d8eabd6801d4267c60c924b0573c2b43",
+          "size_bytes": 15076,
+          "register_count": 214,
+          "updated_at": "2026-11-27T12:59:46+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Huawei_V2_Generic.ini": {
+      "file": "WebdynSun/INV_Huawei_V2_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "21a442235c3b77a292a8013f1977e2185f91bb942b51be22f01776f79a458177",
+      "size_bytes": 12775,
+      "register_count": 214,
+      "updated_at": "2026-11-27T12:59:46+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bca541df71c5044e192552313eb512740e9ee416318e93a5b429abe777213418",
+          "size_bytes": 12635,
+          "register_count": 214,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "21a442235c3b77a292a8013f1977e2185f91bb942b51be22f01776f79a458177",
+          "size_bytes": 12775,
+          "register_count": 214,
+          "updated_at": "2026-11-27T12:59:46+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

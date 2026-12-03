@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ECO",
+  "range": "ADAPT_POWERELEC",
+  "updated_at": "2026-11-26T09:21:03+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_ECO_ADAPT_POWERELEC_Generic.csv": {
+      "file": "WebdynSunPM/MET_ECO_ADAPT_POWERELEC_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0532500ccea9b5e405a3811676ffac29bc6e61f341039f2779946b4af86ed198",
+      "size_bytes": 13593,
+      "register_count": 221,
+      "updated_at": "2026-11-26T09:21:03+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0532500ccea9b5e405a3811676ffac29bc6e61f341039f2779946b4af86ed198",
+          "size_bytes": 13593,
+          "register_count": 221,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_ECO_ADAPT_POWERELEC_Generic.ini": {
+      "file": "WebdynSun/MET_ECO_ADAPT_POWERELEC_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "fb695d0a7f3eb2a1b15360028d4b9e7b01da04561c49e596e219ce9a3bad0784",
+      "size_bytes": 10962,
+      "register_count": 221,
+      "updated_at": "2026-11-26T09:21:03+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "fb695d0a7f3eb2a1b15360028d4b9e7b01da04561c49e596e219ce9a3bad0784",
+          "size_bytes": 10962,
+          "register_count": 221,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

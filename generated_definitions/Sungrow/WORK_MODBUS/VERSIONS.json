@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sungrow",
+  "range": "WORK_MODBUS",
+  "updated_at": "2026-11-26T09:21:16+00:00",
+  "sources": [
+    {
+      "filename": "Value work state alarms.xlsx",
+      "size_bytes": 129142,
+      "sha256": "c91918dcfaefcbde3a90a4729b675ec622862c0b1dd3f0d97e8e67beb89d4534"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Sungrow_WORK_MODBUS_Generic.csv": {
+      "file": "WebdynSunPM/INV_Sungrow_WORK_MODBUS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "69b028c47aa76f0dfa1b155a39e3766516d22510245d73e0eb19df3ef520e0bc",
+      "size_bytes": 647,
+      "register_count": 14,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [
+        "Value work state alarms.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "69b028c47aa76f0dfa1b155a39e3766516d22510245d73e0eb19df3ef520e0bc",
+          "size_bytes": 647,
+          "register_count": 14,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": [
+            "Value work state alarms.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Sungrow_WORK_MODBUS_Generic.ini": {
+      "file": "WebdynSun/INV_Sungrow_WORK_MODBUS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "bcc0e4e7c7b4cdb8e69385dc3de4d144367e166d670f848bac6a446499cfc12a",
+      "size_bytes": 998,
+      "register_count": 14,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [
+        "Value work state alarms.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bcc0e4e7c7b4cdb8e69385dc3de4d144367e166d670f848bac6a446499cfc12a",
+          "size_bytes": 998,
+          "register_count": 14,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": [
+            "Value work state alarms.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

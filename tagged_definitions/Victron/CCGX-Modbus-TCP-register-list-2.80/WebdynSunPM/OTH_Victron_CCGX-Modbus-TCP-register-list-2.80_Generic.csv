@@ -1,0 +1,564 @@
+Modbus;Other;Victron;CCGX-Modbus-TCP-register-list-2.80 Generic;;;;;;;
+1;4;3;U16;;Input voltage phase 1;U_AC_1;0.000000;0.000000;V AC;4
+2;4;4;U16;;Input voltage phase 2;U_AC_2;0.000000;0.000000;V AC;4
+3;4;5;U16;;Input voltage phase 3;U_AC_3;0.000000;0.000000;V AC;4
+4;4;6;U16;;Input current phase 1;I_AC_1;0.000000;0.000000;A AC;4
+5;4;7;U16;;Input current phase 2;I_AC_2;0.000000;0.000000;A AC;4
+6;4;8;U16;;Input current phase 3;I_AC_3;0.000000;0.000000;A AC;4
+7;4;9;U16;;Input frequency 1;FREQ;0.000000;0.000000;Hz;4
+8;4;10;U16;;Input frequency 2;;0.000000;0.000000;Hz;4
+9;4;11;U16;;Input frequency 3;;0.000000;0.000000;Hz;4
+10;4;12;U16;;Input power 1;;0.000000;0.000000;VA or Watts;4
+11;4;13;U16;;Input power 2;;0.000000;0.000000;VA or Watts;4
+12;4;14;U16;;Input power 3;;0.000000;0.000000;VA or Watts;4
+13;4;15;U16;;Output voltage phase 1;;0.000000;0.000000;V AC;4
+14;4;16;U16;;Output voltage phase 2;;0.000000;0.000000;V AC;4
+15;4;17;U16;;Output voltage phase 3;;0.000000;0.000000;V AC;4
+16;4;18;U16;;Output current phase 1;;0.000000;0.000000;A AC;4
+17;4;19;U16;;Output current phase 2;;0.000000;0.000000;A AC;4
+18;4;20;U16;;Output current phase 3;;0.000000;0.000000;A AC;4
+19;4;21;U16;;Output frequency;;0.000000;0.000000;Hz;4
+20;4;22;U16;;Active input current limit;;0.000000;0.000000;A;4
+21;4;23;U16;;Output power 1;;0.000000;0.000000;VA or Watts;4
+22;4;24;U16;;Output power 2;;0.000000;0.000000;VA or Watts;4
+23;4;25;U16;;Output power 3;;0.000000;0.000000;VA or Watts;4
+24;4;26;U16;;Battery voltage;;0.000000;0.000000;V DC;4
+25;4;27;U16;;Battery current;;0.000000;0.000000;A DC;4
+26;4;28;U16;;Phase count;;1.000000;0.000000;count;4
+27;4;29;U16;;Active input;;1.000000;0.000000;0=AC Input 1;4
+28;4;30;U16;;VE.Bus state of charge;;0.000000;0.000000;%;4
+29;4;31;U16;;VE.Bus state;;1.000000;0.000000;0=Off;4
+30;4;32;U16;;VE.Bus Error;;1.000000;0.000000;0=No error;4
+31;4;33;U16;;Switch Position;;1.000000;0.000000;1=Charger Only;4
+32;4;34;U16;;Temperature alarm;;1.000000;0.000000;0=Ok;4
+33;4;35;U16;;Low battery alarm;;1.000000;0.000000;0=Ok;4
+34;4;36;U16;;Overload alarm;;1.000000;0.000000;0=Ok;4
+35;4;37;U16;;ESS power setpoint phase 1;;1.000000;0.000000;W;4
+36;4;38;U16;;ESS disable charge flag phase;;1.000000;0.000000;0=Charge allowed;4
+37;4;39;U16;;ESS disable feedback flag phase;;1.000000;0.000000;0=Feed in allowed;4
+38;4;40;U16;;ESS power setpoint phase 2;;1.000000;0.000000;W;4
+39;4;41;U16;;ESS power setpoint phase 3;;1.000000;0.000000;W;4
+40;4;42;U16;;Temperatur sensor alarm;;1.000000;0.000000;0=Ok;4
+41;4;43;U16;;Voltage sensor alarm;;1.000000;0.000000;0=Ok;4
+42;4;44;U16;;Temperature alarm L1;;1.000000;0.000000;0=Ok;4
+43;4;45;U16;;Low battery alarm L1;;1.000000;0.000000;0=Ok;4
+44;4;46;U16;;Overload alarm L1;;1.000000;0.000000;0=Ok;4
+45;4;47;U16;;Ripple alarm L1;;1.000000;0.000000;0=Ok;4
+46;4;48;U16;;Temperature alarm L2;;1.000000;0.000000;0=Ok;4
+47;4;49;U16;;Low battery alarm L2;;1.000000;0.000000;0=Ok;4
+48;4;50;U16;;Overload alarm L2;;1.000000;0.000000;0=Ok;4
+49;4;51;U16;;Ripple alarm L2;;1.000000;0.000000;0=Ok;4
+50;4;52;U16;;Temperature alarm L3;;1.000000;0.000000;0=Ok;4
+51;4;53;U16;;Low battery alarm L3;;1.000000;0.000000;0=Ok;4
+52;4;54;U16;;Overload alarm L3;;1.000000;0.000000;0=Ok;4
+53;4;55;U16;;Ripple alarm L3;;1.000000;0.000000;0=Ok;4
+54;4;56;U16;;Disable PV inverter;;1.000000;0.000000;0=PV enabled;4
+55;4;57;U16;;VE.Bus BMS allows battery to be charged;;1.000000;0.000000;0=No;4
+56;4;58;U16;;VE.Bus BMS allows battery to be discharged;;1.000000;0.000000;0=No;4
+57;4;59;U16;;VE.Bus BMS is expected;;1.000000;0.000000;0=No;4
+58;4;60;U16;;VE.Bus BMS error;;1.000000;0.000000;0=No;4
+59;4;61;U16;;Battery temperature;TEMP;0.000000;0.000000;Degrees celsius;4
+60;4;62;U16;;VE.Bus Reset;;1.000000;0.000000;1=VE.Bus reset;4
+61;4;63;U16;;Phase rotation warning;;1.000000;0.000000;0=Ok;4
+62;4;64;U16;;Grid lost alarm;;1.000000;0.000000;0=Ok;4
+63;4;65;U16;;Feed DC overvoltage into grid;;1.000000;0.000000;0=Feed in overvoltage;4
+64;4;66;U16;;Maximum overvoltage feed-in power L1;;0.000000;0.000000;W;4
+65;4;67;U16;;Maximum overvoltage feed-in power L2;;0.000000;0.000000;W;4
+66;4;68;U16;;Maximum overvoltage feed-in power L3;;0.000000;0.000000;W;4
+67;4;69;U16;;AC input 1 ignored;;1.000000;0.000000;0=AC input not ignored;4
+68;4;70;U16;;AC input 2 ignored;;1.000000;0.000000;0=AC input not ignored;4
+69;4;71;U16;;AcPowerSetpoint acts as feed-in limit;;1.000000;0.000000;0=AcPowerSetpoint interpreted normally;4
+70;4;72;U16;;Solar offset voltage;;1.000000;0.000000;0=OvervoltageFeedIn uses 1V offset;4
+71;4;259;U16;;Battery voltage;;0.000000;0.000000;V DC;4
+72;4;260;U16;;Starter battery voltage;;0.000000;0.000000;V DC;4
+73;4;261;U16;;Current;;0.000000;0.000000;A DC;4
+74;4;262;U16;;Battery temperature;;0.000000;0.000000;Degrees celsius;4
+75;4;263;U16;;Mid-point voltage of the battery bank;;0.000000;0.000000;V DC;4
+76;4;264;U16;;Mid-point deviation of the battery bank;;0.000000;0.000000;%;4
+77;4;265;U16;;Consumed Amphours;;0.000000;0.000000;Ah;4
+78;4;266;U16;;State of charge;;0.000000;0.000000;%;4
+79;4;267;U16;;Alarm;R_ISO;1.000000;0.000000;0=No alarm;4
+80;4;268;U16;;Low voltage alarm;;1.000000;0.000000;0=No alarm;4
+81;4;269;U16;;High voltage alarm;;1.000000;0.000000;0=No alarm;4
+82;4;270;U16;;Low starter-voltage alarm;;1.000000;0.000000;0=No alarm;4
+83;4;271;U16;;High starter-voltage alarm;;1.000000;0.000000;0=No alarm;4
+84;4;272;U16;;Low State-of-charge alarm;;1.000000;0.000000;0=No alarm;4
+85;4;273;U16;;Low temperature alarm;;1.000000;0.000000;0=No alarm;4
+86;4;274;U16;;High temperature alarm;;1.000000;0.000000;0=No alarm;4
+87;4;275;U16;;Mid-voltage alarm;;1.000000;0.000000;0=No alarm;4
+88;4;276;U16;;Low fused-voltage alarm;;1.000000;0.000000;0=No alarm;4
+89;4;277;U16;;High fused-voltage alarm;;1.000000;0.000000;0=No alarm;4
+90;4;278;U16;;Fuse blown alarm;;1.000000;0.000000;0=No alarm;4
+91;4;279;U16;;High internal-temperature alarm;TEMP_INT;1.000000;0.000000;0=No alarm;4
+92;4;280;U16;;Relay status;;1.000000;0.000000;0=Open;4
+93;4;281;U16;;Deepest discharge;;0.000000;0.000000;Ah;4
+94;4;282;U16;;Last discharge;;0.000000;0.000000;Ah;4
+95;4;283;U16;;Average discharge;;0.000000;0.000000;Ah;4
+96;4;284;U16;;Charge cycles;;1.000000;0.000000;count;4
+97;4;285;U16;;Full discharges;;1.000000;0.000000;count;4
+98;4;286;U16;;Total Ah drawn;;0.000000;0.000000;Ah;4
+99;4;287;U16;;Minimum voltage;;0.000000;0.000000;V DC;4
+100;4;288;U16;;Maximum voltage;;0.000000;0.000000;V DC;4
+101;4;289;U16;;Time since last full charge;;0.000000;0.000000;seconds;4
+102;4;290;U16;;Automatic syncs;;1.000000;0.000000;count;4
+103;4;291;U16;;Low voltage alarms;;1.000000;0.000000;count;9
+104;4;292;U16;;High voltage alarms;;1.000000;0.000000;count;9
+105;4;293;U16;;Low starter voltage alarms;;1.000000;0.000000;count;9
+106;4;294;U16;;High starter voltage alarms;;1.000000;0.000000;count;9
+107;4;295;U16;;Minimum starter voltage;;0.000000;0.000000;V DC;4
+108;4;296;U16;;Maximum starter voltage;;0.000000;0.000000;V DC;4
+109;4;297;U16;;Low fused-voltage alarms;;1.000000;0.000000;count;9
+110;4;298;U16;;High fused-voltage alarms;;1.000000;0.000000;count;9
+111;4;299;U16;;Minimum fused voltage;;0.000000;0.000000;V DC;4
+112;4;300;U16;;Maximum fused voltage;;0.000000;0.000000;V DC;4
+113;4;301;U16;;Discharged Energy;;0.000000;0.000000;kWh;4
+114;4;302;U16;;Charged Energy;;0.000000;0.000000;kWh;4
+115;4;303;U16;;Time to go;;0.000000;0.000000;seconds;4
+116;4;304;U16;;State of health;SOH;0.000000;0.000000;%;4
+117;4;305;U16;;Max charge voltage;;0.000000;0.000000;V DC;4
+118;4;306;U16;;Min discharge voltage;;0.000000;0.000000;V DC;4
+119;4;307;U16;;Max charge current;;0.000000;0.000000;A DC;4
+120;4;308;U16;;Max discharge current;;0.000000;0.000000;A DC;4
+121;4;309;U16;;Capacity;P_RATED;0.000000;0.000000;Ah;4
+122;4;310;U16;;Diagnostics;1st last error timestamp;1.000000;1.000000;0.000000;4
+123;4;312;U16;;Diagnostics;2nd last error timestamp;1.000000;1.000000;0.000000;4
+124;4;314;U16;;Diagnostics;3rd last error timestamp;1.000000;1.000000;0.000000;4
+125;4;316;U16;;Diagnostics;4th last error timestamp;1.000000;1.000000;0.000000;4
+126;4;318;U16;;Minimum cell temperature;TEMP_CELL;0.000000;0.000000;Degrees celsius;4
+127;4;319;U16;;Maximum cell temperature;;0.000000;0.000000;Degrees celsius;4
+128;4;320;U16;;High charge current alarm;;1.000000;0.000000;0=No alarm;4
+129;4;321;U16;;High discharge current alarm;;1.000000;0.000000;0=No alarm;4
+130;4;322;U16;;Cell imbalance alarm;;1.000000;0.000000;0=No alarm;4
+131;4;323;U16;;Internal failure alarm;;1.000000;0.000000;0=No alarm;4
+132;4;324;U16;;High charge temperature alarm;;1.000000;0.000000;0=No alarm;4
+133;4;325;U16;;Low charge temperature alarm;;1.000000;0.000000;0=No alarm;4
+134;4;326;U16;;Low cell voltage alarm;;1.000000;0.000000;0=No alarm;4
+135;4;771;U16;;Battery voltage;;0.000000;0.000000;V DC;4
+136;4;772;U16;;Battery current;;0.000000;0.000000;A DC;4
+137;4;773;U16;;Battery temperature;;0.000000;0.000000;Degrees celsius;4
+138;4;774;U16;;Charger on/off;;1.000000;0.000000;1=On;4
+139;4;775;U16;;Charge state;;1.000000;0.000000;0=Off;4
+140;4;776;U16;;PV voltage;;0.000000;0.000000;V DC;4
+141;4;778;U16;;Equalization pending;;1.000000;0.000000;0=No;4
+142;4;779;U16;;Equalization time remaining;;0.000000;0.000000;seconds;4
+143;4;780;U16;;Relay on the charger;;1.000000;0.000000;0=Open;4
+144;4;781;U16;;None;;1.000000;0.000000;0=No alarm;4
+145;4;782;U16;;Low batt. voltage alarm;;1.000000;0.000000;0=No alarm;4
+146;4;783;U16;;High batt. voltage alarm;;1.000000;0.000000;0=No alarm;4
+147;4;784;U16;;Yield today;E_DAY;0.000000;0.000000;kWh;4
+148;4;785;U16;;Maximum charge power today;;1.000000;0.000000;W;4
+149;4;786;U16;;Yield yesterday;;0.000000;0.000000;kWh;4
+150;4;787;U16;;Maximum charge power yesterday;;1.000000;0.000000;W;4
+151;4;788;U16;;Error code;;1.000000;0.000000;0=No error;4
+152;4;789;U16;;PV power;P_AC;0.000000;0.000000;W;4
+153;4;790;U16;;User yield;;0.000000;0.000000;kWh;4
+154;4;791;U16;;MPP operation mode;;1.000000;0.000000;0=Off;4
+155;4;800;U16;;Serial (System);;1.000000;0.000000;;4
+156;4;806;U16;;CCGX Relay 1 state;;1.000000;0.000000;0=Open;4
+157;4;807;U16;;CCGX Relay 2 state;;1.000000;0.000000;0=Open;4
+158;4;808;U16;;PV - AC-coupled on output L1;;1.000000;0.000000;W;4
+159;4;809;U16;;PV - AC-coupled on output L2;;1.000000;0.000000;W;4
+160;4;810;U16;;PV - AC-coupled on output L3;;1.000000;0.000000;W;4
+161;4;811;U16;;PV - AC-coupled on input L1;;1.000000;0.000000;W;4
+162;4;812;U16;;PV - AC-coupled on input L2;;1.000000;0.000000;W;4
+163;4;813;U16;;PV - AC-coupled on input L3;;1.000000;0.000000;W;4
+164;4;814;U16;;PV - AC-coupled on generator L1;;1.000000;0.000000;W;4
+165;4;815;U16;;PV - AC-coupled on generator L2;;1.000000;0.000000;W;4
+166;4;816;U16;;PV - AC-coupled on generator L3;;1.000000;0.000000;W;4
+167;4;817;U16;;AC Consumption L1;;1.000000;0.000000;W;4
+168;4;818;U16;;AC Consumption L2;;1.000000;0.000000;W;4
+169;4;819;U16;;AC Consumption L3;;1.000000;0.000000;W;4
+170;4;820;U16;;Grid L1;;1.000000;0.000000;W;4
+171;4;821;U16;;Grid L2;;1.000000;0.000000;W;4
+172;4;822;U16;;Grid L3;;1.000000;0.000000;W;4
+173;4;823;U16;;Genset L1;;1.000000;0.000000;W;4
+174;4;824;U16;;Genset L2;;1.000000;0.000000;W;4
+175;4;825;U16;;Genset L3;;1.000000;0.000000;W;4
+176;4;826;U16;;Active input source;;1.000000;0.000000;0=Unknown;4
+177;4;840;U16;;Battery Voltage (System);U_DC;0.000000;0.000000;V DC;4
+178;4;841;U16;;Battery Current (System);I_DC;0.000000;0.000000;A DC;4
+179;4;842;U16;;Battery Power (System);P_DC;1.000000;0.000000;W;4
+180;4;843;U16;;Battery State of Charge (System);SOC;1.000000;0.000000;%;4
+181;4;844;U16;;Battery state (System);;1.000000;0.000000;0=idle;4
+182;4;845;U16;;Battery Consumed Amphours (System);;0.000000;0.000000;Ah;4
+183;4;846;U16;;Battery Time to Go (System);;0.000000;0.000000;s;4
+184;4;850;U16;;PV - DC-coupled power;;1.000000;0.000000;W;4
+185;4;851;U16;;PV - DC-coupled current;;0.000000;0.000000;A DC;4
+186;4;855;U16;;Charger power;;1.000000;0.000000;W;4
+187;4;860;U16;;DC System Power;;1.000000;0.000000;W;4
+188;4;865;U16;;VE.Bus charge current (System);;0.000000;0.000000;A DC;4
+189;4;866;U16;;VE.Bus charge power (System);;1.000000;0.000000;W;4
+190;4;1026;U16;;Position;;1.000000;0.000000;0=AC input 1;4
+191;4;1027;U16;;L1 Voltage;;0.000000;0.000000;V AC;4
+192;4;1028;U16;;L1 Current;;0.000000;0.000000;A AC;4
+193;4;1029;U16;;L1 Power;;1.000000;0.000000;W;4
+194;4;1030;U16;;L1 Energy;;0.000000;0.000000;kWh;4
+195;4;1031;U16;;L2 Voltage;;0.000000;0.000000;V AC;4
+196;4;1032;U16;;L2 Current;;0.000000;0.000000;A AC;4
+197;4;1033;U16;;L2 Power;;1.000000;0.000000;W;4
+198;4;1034;U16;;L2 Energy;;0.000000;0.000000;kWh;4
+199;4;1035;U16;;L3 Voltage;;0.000000;0.000000;V AC;4
+200;4;1036;U16;;L3 Current;;0.000000;0.000000;A AC;4
+201;4;1037;U16;;L3 Power;;1.000000;0.000000;W;4
+202;4;1038;U16;;L3 Energy;;0.000000;0.000000;kWh;4
+203;4;1039;U16;;Serial;;1.000000;0.000000;;4
+204;4;1046;U16;;L1 Energy;;0.000000;0.000000;kWh;4
+205;4;1048;U16;;L2 Energy;;0.000000;0.000000;kWh;4
+206;4;1050;U16;;L3 Energy;;0.000000;0.000000;kWh;4
+207;4;1052;U16;;Total Power;;1.000000;0.000000;kW;4
+208;4;1054;U16;;Maximum Power Capacity;;1.000000;0.000000;kW;4
+209;4;1056;U16;;Power limit;CMD_P_AC_SET_ABS;1.000000;0.000000;kW;1
+210;4;1282;U16;;State;;1.000000;0.000000;0=Initializing (Wait start);4
+211;4;1283;U16;;Error;;1.000000;0.000000;0=No error;4
+212;4;1284;U16;;System-switch;;1.000000;0.000000;0=Disabled;4
+213;4;1285;U16;;Balancing;;1.000000;0.000000;0=Inactive;4
+214;4;1286;U16;;System;number of batteries;1.000000;1.000000;0.000000;4
+215;4;1287;U16;;System;batteries parallel;1.000000;1.000000;0.000000;4
+216;4;1288;U16;;System;batteries series;1.000000;1.000000;0.000000;4
+217;4;1289;U16;;System;number of cells per battery;1.000000;1.000000;0.000000;4
+218;4;1290;U16;;System;minimum cell voltage;1.000000;0.000000;0.000000;4
+219;4;1291;U16;;System;maximum cell voltage;1.000000;0.000000;0.000000;4
+220;4;1292;U16;;Diagnostics;shutdowns due to error;1.000000;1.000000;0.000000;4
+221;4;1293;U16;;Diagnostics;1st last error;1.000000;1.000000;0.000000;4
+222;4;1294;U16;;Diagnostics;2nd last error;1.000000;1.000000;0.000000;4
+223;4;1295;U16;;Diagnostics;3rd last error;1.000000;1.000000;0.000000;4
+224;4;1296;U16;;Diagnostics;4th last error;1.000000;1.000000;0.000000;4
+225;4;1297;U16;;IO;allow to charge;1.000000;1.000000;0.000000;4
+226;4;1298;U16;;IO;allow to discharge;1.000000;1.000000;0.000000;4
+227;4;1299;U16;;IO;external relay;1.000000;1.000000;0.000000;4
+228;4;1300;U16;;History;Min cell-voltage;1.000000;0.000000;0.000000;4
+229;4;1301;U16;;History;Max cell-voltage;1.000000;0.000000;0.000000;4
+230;4;2048;U16;;Motor RPM;;1.000000;0.000000;RPM;4
+231;4;2049;U16;;Motor temperature;;0.000000;0.000000;Degrees celsius;4
+232;4;2050;U16;;Controller DC Voltage;;0.000000;0.000000;V DC;4
+233;4;2051;U16;;Controller DC Current;;0.000000;0.000000;A DC;4
+234;4;2052;U16;;Controller DC Power;;0.000000;0.000000;W;4
+235;4;2053;U16;;Controller Temperature;;0.000000;0.000000;Degrees celsius;4
+236;4;2307;U16;;Output 1 - voltage;;0.000000;0.000000;V DC;4
+237;4;2308;U16;;Output 1 - current;;0.000000;0.000000;A DC;4
+238;4;2309;U16;;Output 1 - temperature;;0.000000;0.000000;Degrees celsius;4
+239;4;2310;U16;;Output 2 - voltage;;0.000000;0.000000;V DC;4
+240;4;2311;U16;;Output 2 - current;;0.000000;0.000000;A DC;4
+241;4;2312;U16;;Output 3 - voltage;;0.000000;0.000000;V DC;4
+242;4;2313;U16;;Output 3 - current;;0.000000;0.000000;A DC;4
+243;4;2314;U16;;AC Current;I_AC;0.000000;0.000000;A AC;4
+244;4;2315;U16;;AC Power;;1.000000;0.000000;W DC;4
+245;4;2316;U16;;AC Current limit;;0.000000;0.000000;A AC;4
+246;4;2317;U16;;Charger on/off;;1.000000;0.000000;0=Off;4
+247;4;2318;U16;;Charge state;;1.000000;0.000000;0=Off;4
+248;4;2319;U16;;Error code;;1.000000;0.000000;0=No error;4
+249;4;2320;U16;;Relay on the charger;;1.000000;0.000000;0=Open;4
+250;4;2321;U16;;Low voltage alarm;;1.000000;0.000000;0=No alarm;4
+251;4;2322;U16;;High voltage alarm;;1.000000;0.000000;0=No alarm;4
+252;4;2600;U16;;Grid L1 - Power;;1.000000;0.000000;W;4
+253;4;2601;U16;;Grid L2 - Power;;1.000000;0.000000;W;4
+254;4;2602;U16;;Grid L3 - Power;;1.000000;0.000000;W;4
+255;4;2603;U16;;Grid L1 - Energy from net;;0.000000;0.000000;kWh;4
+256;4;2604;U16;;Grid L2 - Energy from net;;0.000000;0.000000;kWh;4
+257;4;2605;U16;;Grid L3 - Energy from net;;0.000000;0.000000;kWh;4
+258;4;2606;U16;;Grid L1 - Energy to net;;0.000000;0.000000;kWh;4
+259;4;2607;U16;;Grid L2 - Energy to net;;0.000000;0.000000;kWh;4
+260;4;2608;U16;;Grid L3 - Energy to net;;0.000000;0.000000;kWh;4
+261;4;2609;U16;;Serial;;1.000000;0.000000;;4
+262;4;2616;U16;;Grid L1 – Voltage;;0.000000;0.000000;V AC;4
+263;4;2617;U16;;Grid L1 – Current;;0.000000;0.000000;A AC;4
+264;4;2618;U16;;Grid L2 – Voltage;;0.000000;0.000000;V AC;4
+265;4;2619;U16;;Grid L2 – Current;;0.000000;0.000000;A AC;4
+266;4;2620;U16;;Grid L3 – Voltage;;0.000000;0.000000;V AC;4
+267;4;2621;U16;;Grid L3 – Current;;0.000000;0.000000;A AC;4
+268;4;2622;U16;;Grid L1 - Energy from net;;0.000000;0.000000;kWh;4
+269;4;2624;U16;;Grid L2 - Energy from net;;0.000000;0.000000;kWh;4
+270;4;2626;U16;;Grid L3 - Energy from net;;0.000000;0.000000;kWh;4
+271;4;2628;U16;;Grid L1 - Energy to net;;0.000000;0.000000;kWh;4
+272;4;2630;U16;;Grid L2 - Energy to net;;0.000000;0.000000;kWh;4
+273;4;2632;U16;;Grid L3 - Energy to net;;0.000000;0.000000;kWh;4
+274;4;2634;U16;;Total Energy from net;E_TOT;0.000000;0.000000;kWh;4
+275;4;2636;U16;;Total Energy to net;;0.000000;0.000000;kWh;4
+276;4;2700;U16;;ESS control loop setpoint;;1.000000;0.000000;W;4
+277;4;2701;U16;;ESS max charge current (fractional);;1.000000;0.000000;%;4
+278;4;2702;U16;;ESS max discharge current (fractional);;1.000000;0.000000;%;4
+279;4;2703;U16;;ESS control loop setpoint;;0.000000;0.000000;W;4
+280;4;2704;U16;;ESS max discharge current;;0.000000;0.000000;W;4
+281;4;2705;U16;;DVCC system max charge current;;1.000000;0.000000;A DC;4
+282;4;2706;U16;;Maximum System Grid Feed In;;0.000000;0.000000;W;4
+283;4;2707;U16;;Feed excess DC-coupled PV into grid;;1.000000;0.000000;0=Don’t feed excess DC-tied PV into grid;4
+284;4;2708;U16;;Don’t feed excess AC-coupled PV into grid;;1.000000;0.000000;0=Feed excess AC-tied PV into grid;4
+285;4;2709;U16;;Grid limiting status;;1.000000;0.000000;0=Feed-in limiting is inactive;4
+286;4;2710;U16;;Limit managed battery voltage;;0.000000;0.000000;V DC;4
+287;4;2800;U16;;Latitude;;0.000000;0.000000;Decimal degrees;4
+288;4;2802;U16;;Longitude;;0.000000;0.000000;Decimal degrees;4
+289;4;2804;U16;;Course;;0.000000;0.000000;Degrees;4
+290;4;2805;U16;;Speed;;0.000000;0.000000;m/s;4
+291;4;2806;U16;;GPS fix;;1.000000;0.000000;;4
+292;4;2807;U16;;GPS number of satellites;;1.000000;0.000000;;4
+293;4;2808;U16;;Altitude;;0.000000;0.000000;m/s;4
+294;4;2900;U16;;ESS BatteryLife state;;1.000000;0.000000;0=Unused, BL disabled;4
+295;4;2901;U16;;ESS Minimum SoC (unless grid fails);;0.000000;0.000000;%;9
+296;4;2902;U16;;ESS Mode;;1.000000;0.000000;1=ESS with Phase Compensation;4
+297;4;2903;U16;;ESS active SoC (read only);;0.000000;0.000000;%;4
+298;4;3000;U16;;Product ID;;1.000000;0.000000;;4
+299;4;3001;U16;;Tank capacity;;0.000000;0.000000;m3;4
+300;4;3003;U16;;Tank fluid type;;1.000000;0.000000;0=Fuel;4
+301;4;3004;U16;;Tank level;;0.000000;0.000000;%;4
+302;4;3005;U16;;Tank remaining fluid;;0.000000;0.000000;m3;4
+303;4;3007;U16;;Tank status;;1.000000;0.000000;0=OK;4
+304;4;3100;U16;;Output current;;0.000000;0.000000;A AC;4
+305;4;3101;U16;;Output voltage;;0.000000;0.000000;V AC;4
+306;4;3102;U16;;Output power;;0.000000;0.000000;W AC;4
+307;4;3105;U16;;Battery voltage;;0.000000;0.000000;V DC;4
+308;4;3106;U16;;Battery current;;0.000000;0.000000;A DC;4
+309;4;3110;U16;;High temperature alarm;;1.000000;0.000000;0=No alarm;4
+310;4;3111;U16;;High battery voltage alarm;;1.000000;0.000000;0=No alarm;4
+311;4;3112;U16;;High AC-Out voltage alarm;;1.000000;0.000000;0=No alarm;4
+312;4;3113;U16;;Low temperature alarm;;1.000000;0.000000;0=No alarm;4
+313;4;3114;U16;;Low battery voltage alarm;;1.000000;0.000000;0=No alarm;4
+314;4;3115;U16;;Low AC-Out voltage alarm;;1.000000;0.000000;0=No alarm;4
+315;4;3116;U16;;Overload alarm;;1.000000;0.000000;0=No alarm;4
+316;4;3117;U16;;Ripple alarm;;1.000000;0.000000;0=No alarm;4
+317;4;3125;U16;;Firmware version;;1.000000;0.000000;;4
+318;4;3126;U16;;Inverter on/off/eco;;1.000000;0.000000;2=On;4
+319;4;3127;U16;;Inverter model;MODEL;1.000000;0.000000;;4
+320;4;3128;U16;;Inverter state;;1.000000;0.000000;0=Off;4
+321;4;3130;U16;;Energy from battery to AC-out;;0.000000;0.000000;kWh;4
+322;4;3132;U16;;Energy from AC-out to battery;;0.000000;0.000000;kWh;4
+323;4;3134;U16;;Energy from solar to AC-out;;0.000000;0.000000;kWh;4
+324;4;3136;U16;;Energy from solar to battery;;0.000000;0.000000;kWh;4
+325;4;3138;U16;;PV voltage (for single tracker units);;0.000000;0.000000;V DC;4
+326;4;3140;U16;;PV voltage for tracker 0;;0.000000;0.000000;V DC;4
+327;4;3141;U16;;PV voltage for tracker 1;;0.000000;0.000000;V DC;4
+328;4;3142;U16;;PV voltage for tracker 2;;0.000000;0.000000;V DC;4
+329;4;3143;U16;;PV voltage for tracker 3;;0.000000;0.000000;V DC;4
+330;4;3148;U16;;Yield today for today on tracker 0;;0.000000;0.000000;kWh;4
+331;4;3149;U16;;Yield today for today on tracker 1;;0.000000;0.000000;kWh;4
+332;4;3150;U16;;Yield today for today on tracker 2;;0.000000;0.000000;kWh;4
+333;4;3151;U16;;Yield today for today on tracker 3;;0.000000;0.000000;kWh;4
+334;4;3152;U16;;Yield today for yesterday on tracker 0;;0.000000;0.000000;kWh;4
+335;4;3153;U16;;Yield today for yesterday on tracker 1;;0.000000;0.000000;kWh;4
+336;4;3154;U16;;Yield today for yesterday on tracker 2;;0.000000;0.000000;kWh;4
+337;4;3155;U16;;Yield today for yesterday on tracker 3;;0.000000;0.000000;kWh;4
+338;4;3156;U16;;Maximum power for today on tracker 0;;1.000000;0.000000;W;4
+339;4;3157;U16;;Maximum power for today on tracker 1;;1.000000;0.000000;W;4
+340;4;3158;U16;;Maximum power for today on tracker 2;;1.000000;0.000000;W;4
+341;4;3159;U16;;Maximum power for today on tracker 3;;1.000000;0.000000;W;4
+342;4;3160;U16;;Maximum power for yesterday on tracker 0;;1.000000;0.000000;W;4
+343;4;3161;U16;;Maximum power for yesterday on tracker 1;;1.000000;0.000000;W;4
+344;4;3162;U16;;Maximum power for yesterday on tracker 2;;1.000000;0.000000;W;4
+345;4;3163;U16;;Maximum power for yesterday on tracker 3;;1.000000;0.000000;W;4
+346;4;3164;U16;;PV power for tracker 0;;1.000000;0.000000;W;4
+347;4;3165;U16;;PV power for tracker 1;;1.000000;0.000000;W;4
+348;4;3166;U16;;PV power for tracker 2;;1.000000;0.000000;W;4
+349;4;3167;U16;;PV power for tracker 3;;1.000000;0.000000;W;4
+350;4;3200;U16;;Phase 1 voltage;;0.000000;0.000000;V AC;4
+351;4;3201;U16;;Phase 2 voltage;;0.000000;0.000000;V AC;4
+352;4;3202;U16;;Phase 3 voltage;;0.000000;0.000000;V AC;4
+353;4;3203;U16;;Phase 1 current;;0.000000;0.000000;A AC;4
+354;4;3204;U16;;Phase 2 current;;0.000000;0.000000;A AC;4
+355;4;3205;U16;;Phase 3 current;;0.000000;0.000000;A AC;4
+356;4;3206;U16;;Phase 1 power;;1.000000;0.000000;W;4
+357;4;3207;U16;;Phase 2 power;;1.000000;0.000000;W;4
+358;4;3208;U16;;Phase 3 power;;1.000000;0.000000;W;4
+359;4;3209;U16;;Phase 1 frequency;FREQ_1;0.000000;0.000000;Hz;4
+360;4;3210;U16;;Phase 2 frequency;FREQ_2;0.000000;0.000000;Hz;4
+361;4;3211;U16;;Phase 3 frequency;FREQ_3;0.000000;0.000000;Hz;4
+362;4;3212;U16;;Generator model;;1.000000;0.000000;;4
+363;4;3213;U16;;Status;;1.000000;0.000000;0=Standby;4
+364;4;3214;U16;;Error;;1.000000;0.000000;0=No error;4
+365;4;3215;U16;;Auto start;;1.000000;0.000000;0=Disabled;4
+366;4;3216;U16;;Engine load;;1.000000;0.000000;%;4
+367;4;3217;U16;;Engine speed;;1.000000;0.000000;RPM;4
+368;4;3218;U16;;Engine operating hours;;0.000000;0.000000;s;4
+369;4;3219;U16;;Engine coolant temperature;;0.000000;0.000000;Degrees celsius;4
+370;4;3220;U16;;Engine winding temperature;WIND_SPEED;0.000000;0.000000;Degrees celsius;4
+371;4;3221;U16;;Engine exhaust temperature;;0.000000;0.000000;Degrees celsius;4
+372;4;3222;U16;;Starter voltage;;0.000000;0.000000;V DC;4
+373;4;3223;U16;;Start generator;;1.000000;0.000000;0=Stop;4
+374;4;3300;U16;;Product ID;;1.000000;0.000000;;4
+375;4;3301;U16;;Temperature scale factor;;0.000000;0.000000;;4
+376;4;3302;U16;;Temperature offset;;0.000000;0.000000;;4
+377;4;3303;U16;;Temperature type;;1.000000;0.000000;0=Battery;4
+378;4;3304;U16;;Temperature;;0.000000;0.000000;Degrees celsius;4
+379;4;3305;U16;;Temperature status;;1.000000;0.000000;0=OK;4
+380;4;3400;U16;;Aggregate (measured value);;1.000000;0.000000;m3;4
+381;4;3402;U16;;Count (number of pulses on meter);;1.000000;0.000000;;4
+382;4;3420;U16;;Count;;1.000000;0.000000;;4
+383;4;3422;U16;;State;;1.000000;0.000000;0=Low;4
+384;4;3423;U16;;Alarm;;1.000000;0.000000;0=No alarm;4
+385;4;3424;U16;;Type;;1.000000;0.000000;2=Door;4
+386;4;3500;U16;;Manual Start;;1.000000;0.000000;0=Stop generator;4
+387;4;3501;U16;;Condition that started the generator;;1.000000;0.000000;0=Stopped;4
+388;4;3502;U16;;Runtime in seconds;;1.000000;0.000000;seconds;4
+389;4;3504;U16;;Runtime in seconds;;1.000000;0.000000;seconds;4
+390;4;3506;U16;;Generator start/stop state;;1.000000;0.000000;0=Stopped;4
+391;4;3507;U16;;Generator remote error;;1.000000;0.000000;0=No Error;4
+392;4;3508;U16;;Generator not detected at AC input alarm;;1.000000;0.000000;0=No alarm;4
+393;4;3600;U16;;Solar irradiance;POA;0.000000;0.000000;W/m^2;4
+394;4;3601;U16;;Wind speed;;0.000000;0.000000;m/s;4
+395;4;3602;U16;;Cell temperature of sensor;;0.000000;0.000000;Degrees celsius;4
+396;4;3603;U16;;External temperature;;0.000000;0.000000;Degrees celsius;4
+397;4;3700;U16;;PV voltage for tracker 0;;0.000000;0.000000;V DC;4
+398;4;3701;U16;;PV voltage for tracker 1;;0.000000;0.000000;V DC;4
+399;4;3702;U16;;PV voltage for tracker 2;;0.000000;0.000000;V DC;4
+400;4;3703;U16;;PV voltage for tracker 3;;0.000000;0.000000;V DC;4
+401;4;3708;U16;;Yield today for tracker 0;;0.000000;0.000000;kWh;4
+402;4;3709;U16;;Yield today for tracker 1;;0.000000;0.000000;kWh;4
+403;4;3710;U16;;Yield today for tracker 2;;0.000000;0.000000;kWh;4
+404;4;3711;U16;;Yield today for tracker 3;;0.000000;0.000000;kWh;4
+405;4;3712;U16;;Yield yesterday for tracker 0;;0.000000;0.000000;kWh;4
+406;4;3713;U16;;Yield yesterday for tracker 1;;0.000000;0.000000;kWh;4
+407;4;3714;U16;;Yield yesterday for tracker 2;;0.000000;0.000000;kWh;4
+408;4;3715;U16;;Yield yesterday for tracker 3;;0.000000;0.000000;kWh;4
+409;4;3716;U16;;Maximum charge power today for tracker 0;;1.000000;0.000000;W;4
+410;4;3717;U16;;Maximum charge power today for tracker 1;;1.000000;0.000000;W;4
+411;4;3718;U16;;Maximum charge power today for tracker 2;;1.000000;0.000000;W;4
+412;4;3719;U16;;Maximum charge power today for tracker 3;;1.000000;0.000000;W;4
+413;4;3720;U16;;Maximum charge power yesterday tracker 0;;1.000000;0.000000;W;4
+414;4;3721;U16;;Maximum charge power yesterday tracker 1;;1.000000;0.000000;W;4
+415;4;3722;U16;;Maximum charge power yesterday tracker 2;;1.000000;0.000000;W;4
+416;4;3723;U16;;Maximum charge power yesterday tracker 3;;1.000000;0.000000;W;4
+417;4;3725;U16;;PV power for tracker 0;;1.000000;0.000000;W;4
+418;4;3726;U16;;PV power for tracker 2;;1.000000;0.000000;W;4
+419;4;3727;U16;;PV power for tracker 3;;1.000000;0.000000;W;4
+420;4;3800;U16;;Product ID;;1.000000;0.000000;;4
+421;4;3802;U16;;Firmware version;;1.000000;0.000000;;4
+422;4;3804;U16;;Serial;;1.000000;0.000000;;4
+423;4;3810;U16;;Model;;1.000000;0.000000;;4
+424;4;3814;U16;;Maximum charge current;;1.000000;0.000000;A;4
+425;4;3815;U16;;Mode;;1.000000;0.000000;0=Manual;4
+426;4;3816;U16;;Energy consumed by charger;;0.000000;0.000000;kWh;4
+427;4;3818;U16;;L1 Power;;1.000000;0.000000;W;4
+428;4;3819;U16;;L2 Power;;1.000000;0.000000;W;4
+429;4;3820;U16;;L3 Power;;1.000000;0.000000;W;4
+430;4;3821;U16;;Total power;;1.000000;0.000000;W;4
+431;4;3822;U16;;Charging time;;0.000000;0.000000;seconds;4
+432;4;3823;U16;;Charge current;;1.000000;0.000000;A;4
+433;4;3824;U16;;Status;;1.000000;0.000000;0=Disconnected;4
+434;4;3825;U16;;Set charge current (manual mode);;1.000000;0.000000;A;4
+435;4;3826;U16;;Start/stop charging (manual mode);;1.000000;0.000000;0=Stop;4
+436;4;3900;U16;;L1 Power;;1.000000;0.000000;W;4
+437;4;3901;U16;;L2 Power;;1.000000;0.000000;W;4
+438;4;3902;U16;;L3 Power;;1.000000;0.000000;W;4
+439;4;3910;U16;;L1 Voltage;;0.000000;0.000000;V AC;4
+440;4;3911;U16;;L1 Current;;0.000000;0.000000;A;4
+441;4;3912;U16;;L2 Voltage;;0.000000;0.000000;V AC;4
+442;4;3913;U16;;L2 Current;;0.000000;0.000000;A;4
+443;4;3914;U16;;L3 Voltage;;0.000000;0.000000;V AC;4
+444;4;3915;U16;;L3 Current;;0.000000;0.000000;A;4
+445;4;3916;U16;;L1 Energy;;0.000000;0.000000;kWh;4
+446;4;3918;U16;;L2 Energy;;0.000000;0.000000;kWh;4
+447;4;3920;U16;;L3 Energy;;0.000000;0.000000;kWh;4
+448;4;4000;U16;;Battery voltage;;0.000000;0.000000;V DC;4
+449;4;4001;U16;;Battery current;;0.000000;0.000000;A;4
+450;4;4002;U16;;Auxiliary voltage;;0.000000;0.000000;V DC;4
+451;4;4003;U16;;Temperature;;0.000000;0.000000;Degrees celsius;4
+452;4;4004;U16;;Total energy produced;;0.000000;0.000000;kWh;4
+453;4;4006;U16;;Low voltage alarm;;1.000000;0.000000;0=Ok;4
+454;4;4007;U16;;High voltage alarm;;1.000000;0.000000;0=Ok;4
+455;4;4008;U16;;Low auxiliary voltage alarm;;1.000000;0.000000;0=Ok;4
+456;4;4009;U16;;High auxiliary voltage alarm;;1.000000;0.000000;0=Ok;4
+457;4;4010;U16;;Low temperature alarm;;1.000000;0.000000;0=Ok;4
+458;4;4011;U16;;High temperature alarm;;1.000000;0.000000;0=Ok;4
+459;4;4100;U16;;Battery voltage;;0.000000;0.000000;V DC;4
+460;4;4101;U16;;Battery current;;0.000000;0.000000;A;4
+461;4;4102;U16;;Auxiliary voltage;;0.000000;0.000000;V DC;4
+462;4;4103;U16;;Temperature;;0.000000;0.000000;Degrees celsius;4
+463;4;4104;U16;;Total energy produced;;0.000000;0.000000;kWh;4
+464;4;4106;U16;;Low voltage alarm;;1.000000;0.000000;0=Ok;4
+465;4;4107;U16;;High voltage alarm;;1.000000;0.000000;0=Ok;4
+466;4;4108;U16;;Low auxiliary voltage alarm;;1.000000;0.000000;0=Ok;4
+467;4;4109;U16;;High auxiliary voltage alarm;;1.000000;0.000000;0=Ok;4
+468;4;4110;U16;;Low temperature alarm;;1.000000;0.000000;0=Ok;4
+469;4;4111;U16;;High temperature alarm;;1.000000;0.000000;0=Ok;4
+470;4;4200;U16;;Battery voltage;;0.000000;0.000000;V DC;4
+471;4;4201;U16;;Battery current;;0.000000;0.000000;A;4
+472;4;4202;U16;;Auxiliary voltage;;0.000000;0.000000;V DC;4
+473;4;4203;U16;;Temperature;;0.000000;0.000000;Degrees celsius;4
+474;4;4204;U16;;Total energy produced;;0.000000;0.000000;kWh;4
+475;4;4206;U16;;Low voltage alarm;;1.000000;0.000000;0=Ok;4
+476;4;4207;U16;;High voltage alarm;;1.000000;0.000000;0=Ok;4
+477;4;4208;U16;;Low auxiliary voltage alarm;;1.000000;0.000000;0=Ok;4
+478;4;4209;U16;;High auxiliary voltage alarm;;1.000000;0.000000;0=Ok;4
+479;4;4210;U16;;Low temperature alarm;;1.000000;0.000000;0=Ok;4
+480;4;4211;U16;;High temperature alarm;;1.000000;0.000000;0=Ok;4
+481;4;4300;U16;;Battery voltage;;0.000000;0.000000;V DC;4
+482;4;4301;U16;;Battery current;;0.000000;0.000000;A;4
+483;4;4302;U16;;Auxiliary voltage;;0.000000;0.000000;V DC;4
+484;4;4303;U16;;Temperature;;0.000000;0.000000;Degrees celsius;4
+485;4;4304;U16;;Total energy consumed;;0.000000;0.000000;kWh;4
+486;4;4306;U16;;Low voltage alarm;;1.000000;0.000000;0=Ok;4
+487;4;4307;U16;;High voltage alarm;;1.000000;0.000000;0=Ok;4
+488;4;4308;U16;;Low auxiliary voltage alarm;;1.000000;0.000000;0=Ok;4
+489;4;4309;U16;;High auxiliary voltage alarm;;1.000000;0.000000;0=Ok;4
+490;4;4310;U16;;Low temperature alarm;;1.000000;0.000000;0=Ok;4
+491;4;4311;U16;;High temperature alarm;;1.000000;0.000000;0=Ok;4
+492;4;4400;U16;;Battery voltage;;0.000000;0.000000;V DC;4
+493;4;4401;U16;;Battery current;;0.000000;0.000000;A;4
+494;4;4402;U16;;Auxiliary voltage;;0.000000;0.000000;V DC;4
+495;4;4403;U16;;Temperature;;0.000000;0.000000;Degrees celsius;4
+496;4;4404;U16;;Total energy produced;;0.000000;0.000000;kWh;4
+497;4;4406;U16;;Total energy consumed;;0.000000;0.000000;kWh;4
+498;4;4408;U16;;Low voltage alarm;;1.000000;0.000000;0=No alarm;4
+499;4;4409;U16;;High voltage alarm;;1.000000;0.000000;0=No alarm;4
+500;4;4410;U16;;Low auxiliary voltage alarm;;1.000000;0.000000;0=Ok;4
+501;4;4411;U16;;High auxiliary voltage alarm;;1.000000;0.000000;0=Ok;4
+502;4;4412;U16;;Low temperature alarm;;1.000000;0.000000;0=Ok;4
+503;4;4413;U16;;High temperature alarm;;1.000000;0.000000;0=Ok;4
+504;4;4500;U16;;Input voltage phase 1;;0.000000;0.000000;V AC;4
+505;4;4501;U16;;Input voltage phase 2;;0.000000;0.000000;V AC;4
+506;4;4502;U16;;Input voltage phase 3;;0.000000;0.000000;V AC;4
+507;4;4503;U16;;Input current phase 1;;0.000000;0.000000;A AC;4
+508;4;4504;U16;;Input current phase 2;;0.000000;0.000000;A AC;4
+509;4;4505;U16;;Input current phase 3;;0.000000;0.000000;A AC;4
+510;4;4506;U16;;Input power phase 1;;0.000000;0.000000;W;4
+511;4;4507;U16;;Input power phase 2;;0.000000;0.000000;W;4
+512;4;4508;U16;;Input power phase 3;;0.000000;0.000000;W;4
+513;4;4509;U16;;Input frequency;;0.000000;0.000000;Hz;4
+514;4;4510;U16;;Output voltage phase 1;;0.000000;0.000000;V AC;4
+515;4;4511;U16;;Output voltage phase 2;;0.000000;0.000000;V AC;4
+516;4;4512;U16;;Output voltage phase 3;;0.000000;0.000000;V AC;4
+517;4;4513;U16;;Output current phase 1;;0.000000;0.000000;A AC;4
+518;4;4514;U16;;Output current phase 2;;0.000000;0.000000;A AC;4
+519;4;4515;U16;;Output current phase 3;;0.000000;0.000000;A AC;4
+520;4;4516;U16;;Output power phase 1;;0.000000;0.000000;W;4
+521;4;4517;U16;;Output power phase 2;;0.000000;0.000000;W;4
+522;4;4518;U16;;Output power phase 3;;0.000000;0.000000;W;4
+523;4;4519;U16;;Output frequency;;0.000000;0.000000;Hz;4
+524;4;4520;U16;;AC input 1 source type;;1.000000;0.000000;0=Unused;4
+525;4;4521;U16;;AC input 2 source type;;1.000000;0.000000;0=Unused;4
+526;4;4522;U16;;Ac input 1 current limit;;0.000000;0.000000;A;4
+527;4;4523;U16;;Ac input 2 current limit;;0.000000;0.000000;A;4
+528;4;4524;U16;;Phase count;;1.000000;0.000000;count;4
+529;4;4525;U16;;Active AC input;;1.000000;0.000000;0=AC Input 1;4
+530;4;4526;U16;;Battery voltage;;0.000000;0.000000;V DC;4
+531;4;4527;U16;;Battery current;;0.000000;0.000000;A DC;4
+532;4;4528;U16;;Battery temperature;;0.000000;0.000000;Degrees celsius;4
+533;4;4529;U16;;Battery State of Charge;;0.000000;0.000000;%;4
+534;4;4530;U16;;Inverter/Charger state;;1.000000;0.000000;0=Off;4
+535;4;4531;U16;;Switch position;;1.000000;0.000000;1=Charger Only;4
+536;4;4532;U16;;Temperature alarm;;1.000000;0.000000;0=Ok;4
+537;4;4533;U16;;High voltage alarm;;1.000000;0.000000;0=Ok;4
+538;4;4534;U16;;High AC-Out voltage alarm;;1.000000;0.000000;0=Ok;4
+539;4;4535;U16;;Low battery temperature alarm;;1.000000;0.000000;0=Ok;4
+540;4;4536;U16;;Low voltage alarm;;1.000000;0.000000;0=Ok;4
+541;4;4537;U16;;Low AC-Out voltage alarm;;1.000000;0.000000;0=Ok;4
+542;4;4538;U16;;Overload alarm;;1.000000;0.000000;0=Ok;4
+543;4;4539;U16;;High DC ripple alarm;;1.000000;0.000000;0=Ok;4
+544;4;4540;U16;;PV power;;1.000000;0.000000;W;4
+545;4;4541;U16;;User yield;;0.000000;0.000000;kWh;4
+546;4;4542;U16;;Relay on the Multi RS;;1.000000;0.000000;0=Open;4
+547;4;4543;U16;;MPP operation mode;;1.000000;0.000000;0=Off;4
+548;4;4544;U16;;PV voltage;;0.000000;0.000000;V DC;4
+549;4;4545;U16;;Error code;;1.000000;0.000000;0=No error;4
+550;4;4546;U16;;Energy from AC-in-1 to AC-out;;0.000000;0.000000;kWh;4
+551;4;4548;U16;;Energy from AC-in-1 to battery;;0.000000;0.000000;kWh;4
+552;4;4550;U16;;Energy from AC-in-2 to AC-out;;0.000000;0.000000;kWh;4
+553;4;4552;U16;;Energy from AC-in-2 to battery;;0.000000;0.000000;kWh;4
+554;4;4554;U16;;Energy from AC-out to AC-in-1;;0.000000;0.000000;kWh;4
+555;4;4556;U16;;Energy from AC-out to AC-in-2;;0.000000;0.000000;kWh;4
+556;4;4558;U16;;Energy from battery to AC-in-1;;0.000000;0.000000;kWh;4
+557;4;4560;U16;;Energy from battery to AC-in-2;;0.000000;0.000000;kWh;4
+558;4;4562;U16;;Energy from battery to AC-out;;0.000000;0.000000;kWh;4
+559;4;4564;U16;;Energy from AC-out to battery;;0.000000;0.000000;kWh;4
+560;4;4566;U16;;Energy from solar to AC-in-1;;0.000000;0.000000;kWh;4
+561;4;4568;U16;;Energy from solar to AC-in-2;;0.000000;0.000000;kWh;4
+562;4;4570;U16;;Energy from solar to AC-out;;0.000000;0.000000;kWh;4
+563;4;4572;U16;;Energy from solar to battery;;0.000000;0.000000;kWh;4

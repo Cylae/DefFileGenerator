@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Weidmuller",
+  "range": "Weidmuller_610",
+  "updated_at": "2026-11-26T09:21:18+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Weidmuller_Weidmuller_610_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Weidmuller_Weidmuller_610_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "276ca834fcd6d7cd85b89791f7575fc3bf68b3cdac89b52142e2da347fe04ab3",
+      "size_bytes": 7902,
+      "register_count": 122,
+      "updated_at": "2026-11-26T09:21:18+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "276ca834fcd6d7cd85b89791f7575fc3bf68b3cdac89b52142e2da347fe04ab3",
+          "size_bytes": 7902,
+          "register_count": 122,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Weidmuller_Weidmuller_610_Generic.ini": {
+      "file": "WebdynSun/OTH_Weidmuller_Weidmuller_610_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "7bcd954e83a22af0af3b368705eaba4e834b2416064766aefba0e4e187deb1e8",
+      "size_bytes": 8486,
+      "register_count": 122,
+      "updated_at": "2026-11-26T09:21:18+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7bcd954e83a22af0af3b368705eaba4e834b2416064766aefba0e4e187deb1e8",
+          "size_bytes": 8486,
+          "register_count": 122,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

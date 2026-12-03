@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "EKO",
+  "range": "MS80",
+  "updated_at": "2026-11-26T09:21:20+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_EKO_MS80_Generic.csv": {
+      "file": "WebdynSunPM/SEN_EKO_MS80_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "80a5dea49c13d33cbb8e1d05ba93ae6b4decbccf278e4b30d6012855d2725ed9",
+      "size_bytes": 2253,
+      "register_count": 40,
+      "updated_at": "2026-11-26T09:21:20+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "80a5dea49c13d33cbb8e1d05ba93ae6b4decbccf278e4b30d6012855d2725ed9",
+          "size_bytes": 2253,
+          "register_count": 40,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_EKO_MS80_Generic.ini": {
+      "file": "WebdynSun/SEN_EKO_MS80_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b001b233820738a8b405f10d46a65b0abd73b119d5142196bafe6c64034e9edf",
+      "size_bytes": 2138,
+      "register_count": 40,
+      "updated_at": "2026-11-26T09:21:20+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b001b233820738a8b405f10d46a65b0abd73b119d5142196bafe6c64034e9edf",
+          "size_bytes": 2138,
+          "register_count": 40,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

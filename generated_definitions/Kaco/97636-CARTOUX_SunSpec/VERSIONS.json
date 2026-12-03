@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kaco",
+  "range": "97636-CARTOUX_SunSpec",
+  "updated_at": "2026-11-27T13:04:05+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Kaco_97636-CARTOUX_SunSpec_Generic.csv": {
+      "file": "WebdynSunPM/INV_Kaco_97636-CARTOUX_SunSpec_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "50951dd78297331ff2616fea19ffc95b0d5020f8c1d7f137cc2c64b79324db57",
+      "size_bytes": 49953,
+      "register_count": 928,
+      "updated_at": "2026-11-27T13:04:05+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "74645f005aec1f78172caa6f7176c4800f90c54f07122dae80cf58dfb9e32d66",
+          "size_bytes": 50617,
+          "register_count": 928,
+          "updated_at": "2026-11-26T09:21:11+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "50951dd78297331ff2616fea19ffc95b0d5020f8c1d7f137cc2c64b79324db57",
+          "size_bytes": 49953,
+          "register_count": 928,
+          "updated_at": "2026-11-27T13:04:05+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Kaco_97636-CARTOUX_SunSpec_Generic.ini": {
+      "file": "WebdynSun/INV_Kaco_97636-CARTOUX_SunSpec_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "418f200a2bef4f1d8868702e3f3493b79473778063723825d8411ae0bd5b02b0",
+      "size_bytes": 37053,
+      "register_count": 922,
+      "updated_at": "2026-11-27T13:04:05+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cab5bd6ded90f5825d9e0a9cad1ec3fd18eca3475de797b72e1d0105b4cb8c97",
+          "size_bytes": 37717,
+          "register_count": 922,
+          "updated_at": "2026-11-26T09:21:11+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "418f200a2bef4f1d8868702e3f3493b79473778063723825d8411ae0bd5b02b0",
+          "size_bytes": 37053,
+          "register_count": 922,
+          "updated_at": "2026-11-27T13:04:05+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

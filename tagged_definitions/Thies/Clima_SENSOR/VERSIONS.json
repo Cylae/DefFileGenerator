@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Thies",
+  "range": "Clima_SENSOR",
+  "updated_at": "2026-11-26T09:21:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Thies_Clima_SENSOR_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Thies_Clima_SENSOR_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "d50dcb048dc6b46b18fdeb64d64b9effba5d3d08cea096c5c80a253bbebdef5f",
+      "size_bytes": 8629,
+      "register_count": 110,
+      "updated_at": "2026-11-26T09:21:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d50dcb048dc6b46b18fdeb64d64b9effba5d3d08cea096c5c80a253bbebdef5f",
+          "size_bytes": 8629,
+          "register_count": 110,
+          "updated_at": "2026-11-26T09:21:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Thies_Clima_SENSOR_Generic.ini": {
+      "file": "WebdynSun/SEN_Thies_Clima_SENSOR_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6e8097be2c57925754a489c8cf1c9d3a67efc5dbe81c802cfe5abb97674d2c98",
+      "size_bytes": 7781,
+      "register_count": 110,
+      "updated_at": "2026-11-26T09:21:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6e8097be2c57925754a489c8cf1c9d3a67efc5dbe81c802cfe5abb97674d2c98",
+          "size_bytes": 7781,
+          "register_count": 110,
+          "updated_at": "2026-11-26T09:21:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

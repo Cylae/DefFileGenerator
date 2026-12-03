@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SL",
+  "range": "Energy_SLEnergy",
+  "updated_at": "2026-11-26T09:21:14+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SL_Energy_SLEnergy_Generic.csv": {
+      "file": "WebdynSunPM/INV_SL_Energy_SLEnergy_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "d7b19ad9ad7792ea90541d32483e674e39c0d23e496b0f22ff1a11f419bad0cd",
+      "size_bytes": 85203,
+      "register_count": 1295,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d7b19ad9ad7792ea90541d32483e674e39c0d23e496b0f22ff1a11f419bad0cd",
+          "size_bytes": 85203,
+          "register_count": 1295,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SL_Energy_SLEnergy_Generic.ini": {
+      "file": "WebdynSun/INV_SL_Energy_SLEnergy_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "34feb4e29551307c07a16450d0ffafb5b0139faaf87fad5183322e8f5112956e",
+      "size_bytes": 78347,
+      "register_count": 1295,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "34feb4e29551307c07a16450d0ffafb5b0139faaf87fad5183322e8f5112956e",
+          "size_bytes": 78347,
+          "register_count": 1295,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

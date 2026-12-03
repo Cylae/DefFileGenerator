@@ -85,7 +85,7 @@ class Element {
     click() {}
 }
 
-function application() {
+function application(initialFetch = async () => { throw new Error('No response configured'); }) {
     const elements = new Map();
     const element = id => {
         if (!elements.has(id)) elements.set(id, new Element());
@@ -97,7 +97,7 @@ function application() {
     const timers = [];
     const storage = new Map();
     const context = {
-        AbortController, Blob,
+        AbortController, Blob, URLSearchParams,
         localStorage: {
             getItem: key => (storage.has(key) ? storage.get(key) : null),
             setItem: (key, val) => storage.set(key, String(val)),
@@ -120,7 +120,7 @@ function application() {
             if (!delay) callback();
             else timers.push(callback);
         },
-        fetch: async () => { throw new Error('No response configured'); },
+        fetch: initialFetch,
     };
     vm.runInNewContext(fs.readFileSync(process.argv[2], 'utf8'), context);
     return { element, context, blobs, alerts, copied, timers };
@@ -139,6 +139,12 @@ const validResult = {
 
 async function main() {
     const app = application();
+    const emptyCatalog = application(async url => response(url === '/api/health'
+        ? { stats: { production_models: 0, definitions_models: 0 } } : {}));
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(emptyCatalog.element('navLibraryCountBadge').textContent, '(0)');
+    assert.equal(emptyCatalog.element('sourceProdCount').textContent, '0');
+    assert.equal(emptyCatalog.element('sourceDefsCount').textContent, '0');
 
     // 1. Convert tab verification
     selectFile(app);
@@ -260,7 +266,8 @@ async function main() {
     // 5. Equipment Library Flow (Tab 4)
     const sampleLibrary = [
         { filename: 'INV_Huawei_SUN2000.csv', category: 'Inverter', manufacturer: 'Huawei', model: 'SUN2000', size_kb: 12.5 },
-        { filename: 'MET_ABB_B23.csv', category: 'Meter', manufacturer: 'ABB', model: 'B23', size_kb: 8.2 }
+        { filename: 'MET_ABB_B23.csv', category: 'Meter', manufacturer: 'ABB', model: 'B23', size_kb: 8.2,
+            source: 'definitions', relative_path: 'ABB/B23/WebdynSunPM/MET_ABB_B23.csv' }
     ];
     app.context.fetch = async () => response(sampleLibrary);
     app.element('tabBtnLibrary').fire('click');
@@ -273,6 +280,62 @@ async function main() {
     app.element('librarySearchInput').value = 'ABB';
     app.element('librarySearchInput').fire('input');
     assert.equal(app.element('libraryTableBody').children.length, 1);
+    const pinnedUrl = '/api/library/MET_ABB_B23.csv?source=definitions&relative_path=ABB%2FB23%2FWebdynSunPM%2FMET_ABB_B23.csv';
+    assert.ok(app.element('libraryTableBody').children[0].innerHTML.includes(pinnedUrl.replace('&', '&amp;')));
+
+    let inspectedUrl;
+    app.context.fetch = async url => {
+        inspectedUrl = url;
+        return response({ manufacturer: 'ABB', model: 'B23', category: 'Meter', registers: [] });
+    };
+    const attributes = {
+        'data-file': sampleLibrary[1].filename,
+        'data-source': sampleLibrary[1].source,
+        'data-relative-path': sampleLibrary[1].relative_path,
+    };
+    app.element('libraryTableBody').fire('click', {
+        target: { closest: () => ({ getAttribute: name => attributes[name] }) },
+    });
+    await new Promise(r => setImmediate(r));
+    assert.equal(inspectedUrl, pinnedUrl.replace('.csv?', '.csv/inspect?'));
+    assert.equal(app.element('inspectDownloadLink').href, pinnedUrl);
+
+    let finishOldInspection;
+    app.context.fetch = () => new Promise(resolve => { finishOldInspection = resolve; });
+    const selectInspection = overrides => app.element('libraryTableBody').fire('click', {
+        target: { closest: () => ({ getAttribute: name => ({ ...attributes, ...overrides })[name] }) },
+    });
+    selectInspection({});
+    app.element('closeInspectModalBtn').fire('click');
+    app.context.fetch = async () => response({ manufacturer: 'ABB', model: 'B23 Current', category: 'Meter', registers: [] });
+    selectInspection({ 'data-relative-path': 'ABB/Other/WebdynSunPM/MET_ABB_B23.csv' });
+    await new Promise(r => setImmediate(r));
+    finishOldInspection(response({ manufacturer: 'ABB', model: 'Stale', category: 'Meter', registers: [] }));
+    await new Promise(r => setImmediate(r));
+    assert.match(app.element('inspectModalMeta').textContent, /B23 Current/);
+
+    // The preview cap must leave the complete definition and operation fields intact.
+    const longDefinition = Array.from({ length: 1001 }, (_, index) => ({
+        index: index + 1, reg_type: '3', address: index, data_type: 'U16', name: `Register ${index}`,
+        operation: index === 0 ? 'scale-reference' : '', factor: '1.000000', offset: '0.000000', action: '4',
+    }));
+    app.context.fetch = async () => response({
+        filename: attributes['data-file'], manufacturer: 'ABB', category: 'Meter', model: 'B23', registers: longDefinition,
+    });
+    selectInspection({});
+    await new Promise(r => setImmediate(r));
+    app.element('inspectEditModeBtn').fire('click');
+    app.element('inspectTableBody').children[0].fire('input', { target: { name: 'name', value: 'Edited' } });
+    let submittedDefinition;
+    app.context.fetch = async (_, options) => {
+        submittedDefinition = JSON.parse(options.body);
+        return response({ csv_content: 'test', register_count: longDefinition.length, is_valid: true });
+    };
+    await app.element('inspectSaveBtn').fire('click');
+    assert.equal(submittedDefinition.registers.length, 1001);
+    assert.equal(submittedDefinition.registers[0].operation, 'scale-reference');
+    assert.equal(submittedDefinition.registers[0].name, 'Edited');
+    assert.equal(submittedDefinition.registers[0].address, 0);
 
     // 6. Autonomous Discovery Flow (Phase B)
     app.element('tabBtnDiscovery').fire('click');
@@ -365,6 +428,7 @@ async function main() {
     assert.equal(app.element('inspectTableBody').children.length, 1);
     const filteredRow = app.element('inspectTableBody').children[0];
     filteredRow.querySelector('input[name="name"]').value = 'TargetRegEdited';
+    filteredRow.fire('input', { target: { name: 'name', value: 'TargetRegEdited' } });
 
     let savedRevalidateBody = null;
     app.context.fetch = async (_url, opts) => {
@@ -425,7 +489,7 @@ async function main() {
     await app.element('inspectSaveBtn').fire('click');
     assert.equal(largeSavedBody.registers.length, 1005);
     assert.equal(largeSavedBody.registers[1004].name, 'Reg_1004');
-    assert.equal(largeSavedBody.registers[0].address, '0');
+    assert.equal(largeSavedBody.registers[0].address, 0);
 
     // 8. SunSpec Studio: sunspecStudioPortsInput + HTML escaping
     app.element('sunspecQueryInput').value = 'SMA Sunny Tripower 160';

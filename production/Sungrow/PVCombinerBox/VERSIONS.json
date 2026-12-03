@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sungrow",
+  "range": "PVCombinerBox",
+  "updated_at": "2026-11-26T09:21:02+00:00",
+  "sources": [
+    {
+      "filename": "Modbus Protocol for PV Combiner Box with 24 Inputs V1.7.0.2-2017.10.23 EN.pdf",
+      "size_bytes": 323030,
+      "sha256": "33893c6e8ce649140b0e40fbf943c1ff6c3567e556c6b8d4427a8acaa56d8525"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Sungrow_PVCombinerBox_Generic.csv": {
+      "file": "WebdynSunPM/INV_Sungrow_PVCombinerBox_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "22d7afb409b57c68c2ef5370ae7d3426cdf7153f60c8e4eef455af7ae41ca359",
+      "size_bytes": 3818,
+      "register_count": 64,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [
+        "Modbus Protocol for PV Combiner Box with 24 Inputs V1.7.0.2-2017.10.23 EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "22d7afb409b57c68c2ef5370ae7d3426cdf7153f60c8e4eef455af7ae41ca359",
+          "size_bytes": 3818,
+          "register_count": 64,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": [
+            "Modbus Protocol for PV Combiner Box with 24 Inputs V1.7.0.2-2017.10.23 EN.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Sungrow_PVCombinerBox_Generic.ini": {
+      "file": "WebdynSun/INV_Sungrow_PVCombinerBox_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "533983029d2b6da925d984629baa580d0d08292e44a2d1534915f21f83270e38",
+      "size_bytes": 3438,
+      "register_count": 64,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [
+        "Modbus Protocol for PV Combiner Box with 24 Inputs V1.7.0.2-2017.10.23 EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "533983029d2b6da925d984629baa580d0d08292e44a2d1534915f21f83270e38",
+          "size_bytes": 3438,
+          "register_count": 64,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": [
+            "Modbus Protocol for PV Combiner Box with 24 Inputs V1.7.0.2-2017.10.23 EN.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -7,6 +7,7 @@ Handles radix parsing, 0-based vs 1-based conventions, data types, word order, a
 from __future__ import annotations
 
 import logging
+import math
 import re
 
 from DefFileGenerator.discovery.document_extractor import ExtractedTable, disambiguate_ocr_token
@@ -35,16 +36,35 @@ TYPE_MAP: dict[str, tuple[RegisterDataType, Endianness, int]] = {
     "s32": (RegisterDataType.S32, Endianness.BIG_ENDIAN, 2),
     "int32": (RegisterDataType.S32, Endianness.BIG_ENDIAN, 2),
     "i32": (RegisterDataType.S32, Endianness.BIG_ENDIAN, 2),
+    "i32_w": (RegisterDataType.S32, Endianness.LITTLE_ENDIAN, 2),
+    "i64": (RegisterDataType.S64, Endianness.BIG_ENDIAN, 4),
+    "s64": (RegisterDataType.S64, Endianness.BIG_ENDIAN, 4),
+    "int64": (RegisterDataType.S64, Endianness.BIG_ENDIAN, 4),
     "u32_w": (RegisterDataType.U32, Endianness.LITTLE_ENDIAN, 2),
     "s32_w": (RegisterDataType.S32, Endianness.LITTLE_ENDIAN, 2),
     "float32": (RegisterDataType.FLOAT32, Endianness.BIG_ENDIAN, 2),
     "float": (RegisterDataType.FLOAT32, Endianness.BIG_ENDIAN, 2),
     "float32_w": (RegisterDataType.FLOAT32, Endianness.LITTLE_ENDIAN, 2),
+    "f32": (RegisterDataType.FLOAT32, Endianness.BIG_ENDIAN, 2),
+    "f32_w": (RegisterDataType.FLOAT32, Endianness.LITTLE_ENDIAN, 2),
+    "f64": (RegisterDataType.FLOAT64, Endianness.BIG_ENDIAN, 4),
+    "float64": (RegisterDataType.FLOAT64, Endianness.BIG_ENDIAN, 4),
+    "double": (RegisterDataType.FLOAT64, Endianness.BIG_ENDIAN, 4),
     "u64": (RegisterDataType.U64, Endianness.BIG_ENDIAN, 4),
+    "uint64": (RegisterDataType.U64, Endianness.BIG_ENDIAN, 4),
     "string": (RegisterDataType.STRING, Endianness.BIG_ENDIAN, 1),
     "bitfield16": (RegisterDataType.BITFIELD16, Endianness.BIG_ENDIAN, 1),
     "bitfield32": (RegisterDataType.BITFIELD32, Endianness.BIG_ENDIAN, 2),
 }
+
+
+REGISTER_SPACES = {
+    1: RegisterSpace.COIL,
+    2: RegisterSpace.DISCRETE_INPUT,
+    3: RegisterSpace.HOLDING_REGISTER,
+    4: RegisterSpace.INPUT_REGISTER,
+}
+PROTOCOL_ADDRESS_HEADERS = {"offset", "pdu address", "protocol address", "address (0-based)"}
 
 
 class RegisterNormalizer:
@@ -73,10 +93,10 @@ class RegisterNormalizer:
             registers=[],
         )
 
-        seen_addresses: set[tuple[int, int]] = set()  # (fc, address)
+        seen_addresses: dict[tuple[int, int], CanonicalRegisterRecord] = {}
 
         for table in tables:
-            headers = [h.lower() for h in table.headers]
+            headers = [h.strip().lower() for h in table.headers]
             addr_col = self._find_column(
                 headers,
                 [
@@ -104,10 +124,19 @@ class RegisterNormalizer:
             )
             type_col = self._find_column(headers, ["type", "data type", "datatype", "format"])
             scale_col = self._find_column(
-                headers, ["scale", "gain", "ratio", "factor", "facteur", "coeff", "multiplier"]
+                headers,
+                ["scale", "gain", "ratio", "factor", "facteur", "coeff", "multiplier", "divisor"],
             )
             unit_col = self._find_column(headers, ["unit", "unité", "units"])
             action_col = self._find_column(headers, ["action", "r/w", "access", "rw", "read/write"])
+            fc_col = next(
+                (
+                    index
+                    for index, header in enumerate(headers)
+                    if header in {"fc", "read fc", "function code", "read function code"}
+                ),
+                None,
+            )
 
             if addr_col is None or name_col is None:
                 # If cannot identify address/name columns, record as unresolved table
@@ -116,13 +145,21 @@ class RegisterNormalizer:
                 )
                 continue
 
-            for _row_idx, row in enumerate(table.rows):
+            protocol_address = headers[addr_col] in PROTOCOL_ADDRESS_HEADERS
+            scale_header = headers[scale_col] if scale_col is not None else ""
+            for row in table.rows:
                 if len(row) <= max(addr_col, name_col):
+                    canonical_model.unresolved_rows.append(
+                        {"row": row, "reason": "Missing address or name cell"}
+                    )
                     continue
 
                 raw_addr = row[addr_col].strip()
                 raw_name = row[name_col].strip()
                 if not raw_addr or not raw_name:
+                    canonical_model.unresolved_rows.append(
+                        {"row": row, "reason": "Empty address or name cell"}
+                    )
                     continue
 
                 # Ignore section dividers or repeated header rows
@@ -138,7 +175,9 @@ class RegisterNormalizer:
                 cleaned_addr_str = (
                     disambiguate_ocr_token(raw_addr, is_address=True) if table.is_ocr else raw_addr
                 )
-                parsed_addr, addr_base_prov = self._parse_address(cleaned_addr_str)
+                parsed_addr, addr_base_prov = self._parse_address(
+                    cleaned_addr_str, protocol_address=protocol_address
+                )
                 if parsed_addr is None or parsed_addr < 0 or parsed_addr > 65535:
                     canonical_model.unresolved_rows.append(
                         {"row": row, "reason": f"Invalid address '{raw_addr}'"}
@@ -147,9 +186,15 @@ class RegisterNormalizer:
 
                 # 2. Type & Endianness Parsing
                 raw_type = (
-                    row[type_col].strip() if type_col is not None and len(row) > type_col else "U16"
+                    row[type_col].strip() if type_col is not None and len(row) > type_col else ""
                 )
-                dtype, endianness, reg_count = self._parse_type(raw_type)
+                parsed_type = self._parse_type(raw_type)
+                if parsed_type is None:
+                    canonical_model.unresolved_rows.append(
+                        {"row": row, "reason": f"Unresolved register type '{raw_type}'"}
+                    )
+                    continue
+                dtype, endianness, reg_count = parsed_type
 
                 # 3. Scaling / Factor & Unit Parsing
                 raw_scale = (
@@ -157,10 +202,25 @@ class RegisterNormalizer:
                     if scale_col is not None and len(row) > scale_col
                     else "1"
                 )
-                factor, offset = self._parse_scaling(raw_scale)
+                scaling = self._parse_scaling(raw_scale, scale_header)
+                if scaling is None:
+                    canonical_model.unresolved_rows.append(
+                        {"row": row, "reason": f"Unresolved register scaling '{raw_scale}'"}
+                    )
+                    continue
+                factor, offset = scaling
                 unit = row[unit_col].strip() if unit_col is not None and len(row) > unit_col else ""
 
                 # 4. Action & Function Code
+                read_fc = 3
+                if fc_col is not None:
+                    raw_fc = row[fc_col].strip() if len(row) > fc_col else ""
+                    if not re.fullmatch(r"0?[1-4]", raw_fc):
+                        canonical_model.unresolved_rows.append(
+                            {"row": row, "reason": f"Unresolved read function code '{raw_fc}'"}
+                        )
+                        continue
+                    read_fc = int(raw_fc)
                 raw_action = (
                     row[action_col].strip()
                     if action_col is not None and len(row) > action_col
@@ -186,12 +246,12 @@ class RegisterNormalizer:
                 )
 
                 reg_record = CanonicalRegisterRecord(
-                    id=f"REG_{parsed_addr}_{dtype.value}",
+                    id=f"REG_{read_fc}_{parsed_addr}_{dtype.value}",
                     name=raw_name,
                     address=parsed_addr,
                     address_base_provenance=addr_base_prov,
-                    register_space=RegisterSpace.HOLDING_REGISTER,
-                    read_fc=3,
+                    register_space=REGISTER_SPACES[read_fc],
+                    read_fc=read_fc,
                     write_fc=16 if is_writable else None,
                     data_type=dtype,
                     register_count=reg_count,
@@ -206,10 +266,17 @@ class RegisterNormalizer:
                 )
 
                 # Deduplicate by address
-                key = (3, parsed_addr)
-                if key not in seen_addresses:
-                    seen_addresses.add(key)
+                key = (read_fc, parsed_addr)
+                previous = seen_addresses.get(key)
+                if previous is None:
+                    seen_addresses[key] = reg_record
                     canonical_model.registers.append(reg_record)
+                elif previous.model_dump(exclude={"provenance"}) != reg_record.model_dump(
+                    exclude={"provenance"}
+                ):
+                    canonical_model.unresolved_rows.append(
+                        {"row": row, "reason": f"Conflicting records at address {parsed_addr}"}
+                    )
 
         # Sort registers by address ascending
         canonical_model.registers.sort(key=lambda r: r.address)
@@ -224,10 +291,14 @@ class RegisterNormalizer:
                     return idx
         return None
 
-    def _parse_address(self, addr_str: str) -> tuple[int | None, str]:
+    def _parse_address(
+        self, addr_str: str, *, protocol_address: bool = False
+    ) -> tuple[int | None, str]:
         addr_clean = addr_str.strip()
         # Check hex notation (0x... or ...H)
-        hex_match = re.match(r"^(?:0x([0-9a-fA-F]+)|([0-9a-fA-F]+)h)$", addr_clean, re.IGNORECASE)
+        hex_match = re.match(
+            r"^(?:0x([0-9a-fA-F]{1,4})|([0-9a-fA-F]{1,4})h)$", addr_clean, re.IGNORECASE
+        )
         if hex_match:
             hex_val = hex_match.group(1) or hex_match.group(2)
             try:
@@ -236,50 +307,36 @@ class RegisterNormalizer:
                 return None, "invalid"
 
         # Check numeric
-        cleaned_num = re.sub(r"[^\d]", "", addr_clean)
-        if not cleaned_num:
+        if not re.fullmatch(r"[0-9]{1,10}", addr_clean):
             return None, "invalid"
 
-        val = int(cleaned_num)
-        # Check standard 5-digit PLC addressing (40001 -> 0, 30001 -> 0)
-        if 40001 <= val <= 49999:
-            return val - 40001, "inferred_plc_4xxxx"
-        if 30001 <= val <= 39999:
-            return val - 30001, "inferred_plc_3xxxx"
+        val = int(addr_clean)
+        if not protocol_address and 30001 <= val <= 49999:
+            return None, "ambiguous_plc_reference"
+        return val, "explicit_protocol_address" if protocol_address else "manual_address_convention"
 
-        return val, "documented_0_based"
+    def _parse_type(self, raw_type: str) -> tuple[RegisterDataType, Endianness, int] | None:
+        return TYPE_MAP.get(raw_type.lower().strip())
 
-    def _parse_type(self, raw_type: str) -> tuple[RegisterDataType, Endianness, int]:
-        low = raw_type.lower().strip()
-        for key, val in TYPE_MAP.items():
-            if key in low:
-                return val
-        return RegisterDataType.U16, Endianness.BIG_ENDIAN, 1
-
-    def _parse_scaling(self, raw_scale: str) -> tuple[float, float]:
+    def _parse_scaling(self, raw_scale: str, header: str) -> tuple[float, float] | None:
         clean = raw_scale.strip().replace(",", ".")
-        # Fraction check like 1/100
-        if "/" in clean:
-            parts = clean.split("/")
-            try:
-                num = float(parts[0])
-                den = float(parts[1])
-                if den != 0:
-                    return num / den, 0.0
-            except ValueError:
-                pass
-
         try:
-            val = float(clean)
-            if val != 0:
-                # If documented as 10 or 100 multiplier, check if it means 0.1 or 0.01
-                if val in (10.0, 100.0, 1000.0):
-                    return 1.0 / val, 0.0
-                return val, 0.0
-        except ValueError:
-            pass
-
-        return 1.0, 0.0
+            if "/" in clean:
+                numerator, denominator = map(float, clean.split("/"))
+                if not math.isfinite(numerator) or not math.isfinite(denominator):
+                    return None
+                value = numerator / denominator
+            else:
+                value = float(clean)
+                if header == "divisor":
+                    value = 1.0 / value
+                elif header in {"scale", "scaling", "gain", "ratio"} and abs(value) > 1:
+                    return None
+        except (ValueError, ZeroDivisionError):
+            return None
+        if not math.isfinite(value):
+            return None
+        return value, 0.0
 
     def _determine_action_code(self, name: str, is_writable: bool) -> int:
         n_low = name.lower()

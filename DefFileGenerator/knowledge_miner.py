@@ -2233,6 +2233,8 @@ def infer_action_code(name: str, fc: str | int = 4, rw_field: str = "") -> str:
             "defaut",
             "défaut",
             "panne",
+            "lost",
+            "abnormality",
         )
     ):
         return "9"

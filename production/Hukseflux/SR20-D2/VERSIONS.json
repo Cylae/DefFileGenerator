@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Hukseflux",
+  "range": "SR20-D2",
+  "updated_at": "2026-11-26T09:20:58+00:00",
+  "sources": [
+    {
+      "filename": "Hukseflux_SR20-D2_Doc_EN.pdf",
+      "size_bytes": 23650,
+      "sha256": "3f83a760931f9102f4a93332ed8f776e4ee8df489c66ae61e1649e9b90032911"
+    },
+    {
+      "filename": "Hukseflux_SR20-D2_Doc_FR.pdf",
+      "size_bytes": 24735,
+      "sha256": "dfa6460731f2d6fbf3e897a0235abcd9537313ee7bdbdafb2b8b9c11558d535f"
+    },
+    {
+      "filename": "sr20-d2.pdf",
+      "size_bytes": 1324678,
+      "sha256": "ffbb6ead949fbfdabe11fdac38ac20c5652c85dd98991c4d64f11d3ffd0c0ea1"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_Hukseflux_SR20-D2_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Hukseflux_SR20-D2_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "28d9a00f47a425503746b5c700fd16030ff501ceb0509573e394292e21a6de7b",
+      "size_bytes": 807,
+      "register_count": 12,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [
+        "Hukseflux_SR20-D2_Doc_EN.pdf",
+        "Hukseflux_SR20-D2_Doc_FR.pdf",
+        "sr20-d2.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "28d9a00f47a425503746b5c700fd16030ff501ceb0509573e394292e21a6de7b",
+          "size_bytes": 807,
+          "register_count": 12,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": [
+            "Hukseflux_SR20-D2_Doc_EN.pdf",
+            "Hukseflux_SR20-D2_Doc_FR.pdf",
+            "sr20-d2.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_Hukseflux_SR20-D2_Generic.ini": {
+      "file": "WebdynSun/SEN_Hukseflux_SR20-D2_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "47b220d54a8a542d99a94806f6ff08408eb9978cca87b3e297aa45b68c9f9a3e",
+      "size_bytes": 1029,
+      "register_count": 12,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [
+        "Hukseflux_SR20-D2_Doc_EN.pdf",
+        "Hukseflux_SR20-D2_Doc_FR.pdf",
+        "sr20-d2.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "47b220d54a8a542d99a94806f6ff08408eb9978cca87b3e297aa45b68c9f9a3e",
+          "size_bytes": 1029,
+          "register_count": 12,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": [
+            "Hukseflux_SR20-D2_Doc_EN.pdf",
+            "Hukseflux_SR20-D2_Doc_FR.pdf",
+            "sr20-d2.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

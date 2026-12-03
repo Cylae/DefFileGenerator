@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Atersa",
+  "range": "DATASOLMET",
+  "updated_at": "2026-11-27T12:59:43+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Atersa_DATASOLMET_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Atersa_DATASOLMET_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "3419de6a2b4dea7a53bd075ad7aab88a1b1d1d263f80021696916ad90ab15848",
+      "size_bytes": 395,
+      "register_count": 5,
+      "updated_at": "2026-11-27T12:59:43+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "585e9ce56c7c6a9480850f9d89acb84c769551131f87f23dbfae261797ab77fc",
+          "size_bytes": 409,
+          "register_count": 5,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "3419de6a2b4dea7a53bd075ad7aab88a1b1d1d263f80021696916ad90ab15848",
+          "size_bytes": 395,
+          "register_count": 5,
+          "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Atersa_DATASOLMET_Generic.ini": {
+      "file": "WebdynSun/SEN_Atersa_DATASOLMET_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "36e5f6b3121a9589c3966a6d568f07dc72ec2619d5e5cfaa22b5e95c996ab56e",
+      "size_bytes": 632,
+      "register_count": 5,
+      "updated_at": "2026-11-27T12:59:43+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4ee088eec38cd30e4d157a2cb4b95d39faddb7487c038bff0a8f74a82f022bd0",
+          "size_bytes": 646,
+          "register_count": 5,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "36e5f6b3121a9589c3966a6d568f07dc72ec2619d5e5cfaa22b5e95c996ab56e",
+          "size_bytes": 632,
+          "register_count": 5,
+          "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

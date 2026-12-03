@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **ICPDAS / M-7000**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_ICPDAS_M-7000_Generic.csv` | `WebdynSun/OTH_ICPDAS_M-7000_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_ICPDAS_M-7000_Generic.ini` | `WebdynSun` | `v1.0.0` | 68 | `37837901cedca7af` |
+| `WebdynSunPM/OTH_ICPDAS_M-7000_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 68 | `becf85307ab18118` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_ICPDAS_M-7000.csv`
-- **WebdynSun (`.ini`)**: `OTH_ICPDAS_M-7000.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_ICPDAS_M-7000_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_ICPDAS_M-7000_Generic.ini`
 
 ## Source Documents
 

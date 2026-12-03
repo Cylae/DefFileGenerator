@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SNEF",
+  "range": "Modbus",
+  "updated_at": "2026-11-26T09:21:01+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SNEF_Modbus_Generic.csv": {
+      "file": "WebdynSunPM/INV_SNEF_Modbus_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "692d69d7fe254a692b81b8485098dea4d32feb22567c5352528e620fb9e01e01",
+      "size_bytes": 1889,
+      "register_count": 32,
+      "updated_at": "2026-11-26T09:21:01+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "692d69d7fe254a692b81b8485098dea4d32feb22567c5352528e620fb9e01e01",
+          "size_bytes": 1889,
+          "register_count": 32,
+          "updated_at": "2026-11-26T09:21:01+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SNEF_Modbus_Generic.ini": {
+      "file": "WebdynSun/INV_SNEF_Modbus_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c60651a9473afaf9e4e1e1e8913215376c9fc5c7f6beb9243e3b8d4c4bed9b74",
+      "size_bytes": 2155,
+      "register_count": 32,
+      "updated_at": "2026-11-26T09:21:01+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c60651a9473afaf9e4e1e1e8913215376c9fc5c7f6beb9243e3b8d4c4bed9b74",
+          "size_bytes": 2155,
+          "register_count": 32,
+          "updated_at": "2026-11-26T09:21:01+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

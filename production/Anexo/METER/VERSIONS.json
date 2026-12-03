@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Anexo",
+  "range": "METER",
+  "updated_at": "2026-11-26T09:20:56+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Anexo_METER_Generic.csv": {
+      "file": "WebdynSunPM/MET_Anexo_METER_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4b92d07c62822f3af766b9aaf347ccf22348f441c1ae6b2a4ac4cdecc8c1e7db",
+      "size_bytes": 996,
+      "register_count": 14,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4b92d07c62822f3af766b9aaf347ccf22348f441c1ae6b2a4ac4cdecc8c1e7db",
+          "size_bytes": 996,
+          "register_count": 14,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Anexo_METER_Generic.ini": {
+      "file": "WebdynSun/MET_Anexo_METER_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8456b8d577afed651d10cb215069db59dcd98ff4bbef3d26f7d1d61fc9759c0e",
+      "size_bytes": 1375,
+      "register_count": 14,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8456b8d577afed651d10cb215069db59dcd98ff4bbef3d26f7d1d61fc9759c0e",
+          "size_bytes": 1375,
+          "register_count": 14,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

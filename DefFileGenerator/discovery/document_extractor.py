@@ -98,10 +98,11 @@ class DocumentExtractor:
             return self._extract_pdf(file_bytes, enable_ocr=enable_ocr)
         if file_bytes.startswith(b"PK\x03\x04"):  # Zip container (XLSX)
             return self._extract_xlsx(file_bytes)
+        sample = file_bytes[:2048].removeprefix(b"\xef\xbb\xbf").lstrip().lower()
+        if ext in ("html", "htm") or re.match(rb"<(?:!doctype\s+html|html|table)(?:[\s>])", sample):
+            return self._extract_html(file_bytes)
         if ext in ("csv", "txt") or b";" in file_bytes[:1024] or b"," in file_bytes[:1024]:
             return self._extract_csv(file_bytes)
-        if b"<html" in file_bytes[:1024].lower() or b"<table" in file_bytes[:2048].lower():
-            return self._extract_html(file_bytes)
 
         # Fallback to PDF if extension says PDF
         if ext == "pdf":

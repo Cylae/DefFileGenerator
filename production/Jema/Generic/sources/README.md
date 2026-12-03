@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Jema / Generic**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Jema_Generic_Generic.csv` | `WebdynSun/INV_Jema_Generic_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Jema_Generic_Generic.ini` | `WebdynSun` | `v1.0.0` | 60 | `e4747f1a23dc037c` |
+| `WebdynSunPM/INV_Jema_Generic_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 60 | `233e8a7648198e2f` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Jema_Generic.csv`
-- **WebdynSun (`.ini`)**: `INV_Jema_Generic.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Jema_Generic_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Jema_Generic_Generic.ini`
 
 ## Source Documents
 

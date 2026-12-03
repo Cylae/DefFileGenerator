@@ -75,3 +75,4 @@ def test_growatt_generation(growatt_engine: GrowattDefinitionsEngine, tmp_path: 
     for p in generated:
         assert p.exists()
         assert p.stat().st_size > 0
+        assert p.is_relative_to(tmp_path)

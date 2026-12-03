@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Eflex4u",
+  "range": "OTMETRIC_EFLEX4U",
+  "updated_at": "2026-11-26T09:21:08+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.csv": {
+      "file": "WebdynSunPM/MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c71d2338651759edc2bafb3281093a9a0294d4d9b261effc51334223357c3a41",
+      "size_bytes": 31644,
+      "register_count": 405,
+      "updated_at": "2026-11-26T09:21:08+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c71d2338651759edc2bafb3281093a9a0294d4d9b261effc51334223357c3a41",
+          "size_bytes": 31644,
+          "register_count": 405,
+          "updated_at": "2026-11-26T09:21:08+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.ini": {
+      "file": "WebdynSun/MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a7224ce1dc115e0d2c1e2e273746db8ffeb010cafbac9c4d48e2b360eff0173a",
+      "size_bytes": 19401,
+      "register_count": 260,
+      "updated_at": "2026-11-26T09:21:08+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a7224ce1dc115e0d2c1e2e273746db8ffeb010cafbac9c4d48e2b360eff0173a",
+          "size_bytes": 19401,
+          "register_count": 260,
+          "updated_at": "2026-11-26T09:21:08+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

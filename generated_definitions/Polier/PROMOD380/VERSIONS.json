@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Polier",
+  "range": "PROMOD380",
+  "updated_at": "2026-11-26T09:21:13+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Polier_PROMOD380_Generic.csv": {
+      "file": "WebdynSunPM/MET_Polier_PROMOD380_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4935547143ff8a3bb47baeabcb069bae9b64d54e8bcc96bbbf80ccef7e860079",
+      "size_bytes": 5496,
+      "register_count": 88,
+      "updated_at": "2026-11-26T09:21:13+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4935547143ff8a3bb47baeabcb069bae9b64d54e8bcc96bbbf80ccef7e860079",
+          "size_bytes": 5496,
+          "register_count": 88,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Polier_PROMOD380_Generic.ini": {
+      "file": "WebdynSun/MET_Polier_PROMOD380_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1eb64adbddf631fcac20d270395cdef3b398a8beaa47c4ceaba41e39e381fcc2",
+      "size_bytes": 4232,
+      "register_count": 88,
+      "updated_at": "2026-11-26T09:21:13+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1eb64adbddf631fcac20d270395cdef3b398a8beaa47c4ceaba41e39e381fcc2",
+          "size_bytes": 4232,
+          "register_count": 88,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

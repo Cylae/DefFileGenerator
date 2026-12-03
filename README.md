@@ -4,18 +4,14 @@
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/Platform-Windows%2011%20%7C%20Linux%20%7C%20macOS-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Platforms" />
   <img src="https://img.shields.io/badge/Version-0.5.0-blue?style=for-the-badge" alt="Version 0.5.0" />
-  <img src="https://img.shields.io/badge/Tests-4806%20tests-brightgreen?style=for-the-badge&logo=pytest&logoColor=white" alt="Tests: 4806 tests" />
-  <img src="https://img.shields.io/badge/Production-1194%20certified-brightgreen?style=for-the-badge" alt="Production: 1194 certified" />
-  <img src="https://img.shields.io/badge/Type%20Check-Mypy%20Strict-blue?style=for-the-badge" alt="Mypy Strict" />
   <img src="https://img.shields.io/badge/Code%20Style-Ruff-black?style=for-the-badge" alt="Ruff" />
-  <img src="https://img.shields.io/badge/Security-Bandit%20Pass-success?style=for-the-badge" alt="Bandit Security" />
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" />
 </p>
 
 ---
 
 > **Universal and intelligent Modbus register table converter.**  
-> Automatically extracts Modbus register maps from heterogeneous manufacturer documentation (**PDF, Excel XLSX/XLSM, CSV, XML, JSON**) and generates validated, production-ready CSV definition files for **WebdynSunPM** telemetry gateways.
+> Extracts Modbus register maps from manufacturer documentation (**PDF, Excel XLSX/XLSM, CSV, XML, JSON**) and generates WebdynSunPM definition CSVs with offline validation.
 
 ---
 
@@ -59,13 +55,17 @@ To connect an industrial photovoltaic inverter (Huawei, SMA, SolarEdge, Sungrow,
 
 Manually creating this file usually requires hours of tedious, error-prone manual work: copy-pasting tables from PDF user manuals or Excel spreadsheets, converting hexadecimal addresses to decimal numbers, calculating scale factors, and checking for overlapping memory registers.
 
-**DefFileGenerator automates the entire process in seconds:**
+**DefFileGenerator automates the conversion workflow.**
 1. **Reads your source document** (PDF datasheet, Excel workbook, CSV table, or XML register map).
 2. **Automatically locates register tables** and understands vendor-specific column names in English, French, and German.
 3. **Normalizes data types and addresses** (hex/decimal conversions, standard types like `U16`, `I32`, `F32`, individual bitfield slices).
 4. **Applies Semantic SunPM Canonical Tags** via a 1,280,000+ register training dataset (`P_AC`, `Q_AC`, `E_TOT`, `E_DAY`, `U_AC_1`, etc.).
 5. **Performs strict validation** (unique variable tags, valid Modbus address spaces, interval collision and overlap checks).
-6. **Generates an official WebdynSunPM CSV file**, ready to be imported directly into your data logger gateway!
+6. **Generates a WebdynSunPM CSV file** for review before import. Import and equipment checks have their own acceptance criteria.
+
+<p align="center">
+  <img src="docs/images/webdynsunpm_pv_plant_architecture.png" alt="WebdynSunPM PV and BESS Monitoring Architecture" width="90%" />
+</p>
 
 ---
 
@@ -85,11 +85,10 @@ The **v0.5.0** release delivers full runtime optimization, zero-warning CLI exec
   - Unicode `NFKD` accent normalization in semantic vocabulary matching (`réseau` -> `reseau`, `température` -> `temperature`, `réactive` -> `reactive`).
   - Native French Modbus register inference for phase-to-phase voltages (`l1 et l2`, `l2 contre l3` -> `U_AC_L1L2`, `U_AC_L2L3`), grid current (`courant du reseau` -> `I_AC`), per-phase active power (`Puissance L1/L2/L3` -> `P_AC_1/2/3`), internal cabinet temperature (`interieure`/`intérieure` -> `TEMP_INT`), and DC intermediate bus voltage (`circuit intermediaire` -> `U_DC`).
   - Production definitions synchronized with 37 canonical, unique SunPM tags and strict UTF-8 without BOM.
-- 🏭 **Five-Pillar Production Registry Audit Suite (`scripts/validate_production.py`)**:
-  - Full automated validation of **1,194 production definition files** (plus companion WebdynSun `.ini` profiles) across 5 non-negotiable pillars: exact 11-column header, sequential 1-based indexing, valid Modbus address ranges (0..65535), zero duplicate tags, and strict UTF-8 without BOM.
-- 🏛️ **Autonomous Engineering Audit & 29 Remediated Findings (FIND-001 through FIND-029)**:
-  - Zero open in-scope defects across static analysis, typing, security, runtime, and packaging.
-  - Test suite expanded to **4,806 collected automated tests** across unit, integration, adversarial fuzzing, and E2E contract suites.
+- 🏭 **Five-Pillar Production Registry Audit Suite & Range Consolidation (`scripts/validate_production.py`, `DefFileGenerator/versioning.py`)**:
+  - Standardized `<Manufacturer>/<Range>/{WebdynSunPM,WebdynSun,sources,VERSIONS.json}` layout. Audit files check headers, one-based indices, address bounds, canonical tags, and UTF-8 encoding without a BOM.
+  - Dynamic SemVer versioning (`VERSIONS.json`), automated `sources/README.md` with technical `NOTES.md` injection, and standardized catalog `README.md` indexes across all roots (`production/`, `Definitions/`, `generated_definitions/`, `tagged_definitions/`).
+- 🏛️ **Engineering audit**. Recorded commands, results, findings and open gates appear in the [workspace audit](docs/audit/WORKSPACE_AUDIT_2026-12-03.md).
 - 🔋 **Dyness DH-Series Commercial & Industrial BESS Generator**:
   - Full end-to-end parsing of Dyness DH-Series Modbus protocol (V1.0 - V2.2) and automated WebdynSunPM CSV definition generation.
   - Dedicated models: `DH200Y` (Liquid-Cooled 232 kWh, 260 cells, 80 temperature probes), `DH200F` (Air-Cooled 215 kWh, 240 cells, 60 temps), `DH100F` (Air-Cooled 100 kWh, 240 cells, 60 temps), and `DH_Series_Generic` (Universal superset).
@@ -99,8 +98,6 @@ The **v0.5.0** release delivers full runtime optimization, zero-warning CLI exec
   - 30 production-grade definition files generated in `FoxESS_P3_H3_Pro_Definitions/` covering P3 Pro, H3 Pro, Common Inverter, Meter, Battery, and All-in-One (1,233 registers).
 - 🛡️ **Defense-in-Depth CSV Formula Injection (DDE) Neutralization**:
   - Systematic application of `Generator.sanitize_csv_field()` across all definition generator outputs (`dyness_generator.py`, `mars_generator.py`, `def_gen.py`), quoting formulas starting with `=`, `+`, `-`, `@`, `|`, `%` without corrupting legitimate signed numbers (`-40.0`, `+25.0`).
-- 🔍 **Deep Metrological & Schema Audit Suite (`scratch/deep_audit_all_definitions.py`)**:
-  - Evaluated **2,360 definition files** across 5 directory trees (**765,377 Modbus registers**) achieving **100.0% schema validity**, zero tag duplicates, and exact 1-based sequential indexing.
 - 📦 **Package Modularity & Public Python API**:
   - Integrated `DefFileGenerator/dyness_generator.py` into core package with official exports in `DefFileGenerator/__init__.py`.
   - Metadata auto-inference in `DefFileGenerator/main.py` recognizing `Dyness`, `Mars`, and `FoxESS` with automatic classification to `Battery`.
@@ -420,14 +417,14 @@ launch_gui.bat
 
 ### 2. High-Performance CLI (`deffilegen`)
 
-The command-line suite offers 17 unified subcommands (including versioning and duplicate-audit commands; core workflow examples below):
+The following examples cover the main conversion and audit commands.
 
 ```powershell
 # 1. Complete end-to-end workflow (Extract + Generate + Validate)
 deffilegen run "datasheet.pdf" --manufacturer "Huawei" --model "SUN2000-50KTL" -o huawei.csv
 
-# 2. Autonomous Modbus discovery and certification from equipment reference
-deffilegen discover "Huawei SUN2000-100KTL" -o huawei_100ktl.csv --report huawei_evidence.md
+# 2. Resolve a catalog equipment reference and validate a supplied register map
+deffilegen discover "Sungrow SG110CX" --document register-map.csv --no-ocr --sunspec off -o demo-definition.csv --report demo-evidence.md
 
 # 3. Batch process an entire directory (supports recursive discovery and parallel multi-worker jobs)
 deffilegen batch datasheets_folder/ -o generated_defs/ --recursive --jobs 4 --tag --report batch_report.md
@@ -457,6 +454,10 @@ deffilegen report Definitions/ -o AUDIT_REPORT.md --json metrics.json
 deffilegen train --dir Definitions/ --include-all --summary --export-json learned_knowledge.json
 ```
 
+The [synthetic register map in the quick start](QUICKSTART.md#example-7-check-a-register-map-with-discovery) supplies `register-map.csv`. Discovery can retrieve a source listed in its built-in catalog or process a supplied document locally. Export requires `VALIDATED_OFFLINE` and supports WebdynSunPM. Unknown equipment, unresolved critical fields, and rejected profiles produce diagnostics without a definition. Scanned PDFs require external OCR. The [Classic conversion script](scripts/generate_classic_definitions.py) offers a separate workflow. See the [discovery specification](docs/audit/autonomous-modbus-discovery.md).
+
+Batch scans match extensions case-insensitively and include JSON. A failure in any input yields exit code `1` and leaves successful outputs available.
+
 #### Helpful CLI Flags:
 - `-r` or `--recursive` : Recursively scan directories for nested register map files in batch mode.
 - `-j` or `--jobs N` : Number of parallel worker threads for batch processing (default: 1).
@@ -472,12 +473,13 @@ deffilegen train --dir Definitions/ --include-all --summary --export-json learne
 
 ### 3. Industrial Web Studio & REST API (FastAPI Browser App)
 
-The built-in Web Studio provides a responsive single-page application with 4 specialized engineering tabs:
+The built-in Web Studio provides conversion, discovery, tagging, audit, library, and additional engineering tools.
 
 1. **Convert Datasheet**: Drag-and-drop ingestion of PDF, XLSX, XLSM, CSV, or XML documents, interactive configuration (manufacturer, model, protocol, category), and real-time tabular preview with one-click CSV export.
 2. **SunPM Tagger**: Upload an existing or newly generated definition to automatically enrich and align register tags with canonical Webdyn SunPM semantics (`P_AC`, `Q_AC`, `E_TOT`, etc.) with phase inference and category override.
 3. **Validator & Auditor**: In-depth rule validation checking syntax, 11-column integrity, Modbus interval address collisions/overlaps, and providing a 1-click automatic remediation download.
-4. **Equipment Library**: Real-time searchable catalog of **1,194 certified production CSV files** (plus **484** legacy-compatible `Definitions/` files), with instant live search, 5-Pillar inspection, and direct download buttons.
+4. **Equipment Library**. Search production or reference definitions. Inspection and download use the selected entry's catalog and relative path. The editor keeps unshown rows and operation fields when revalidating edits.
+5. **Autonomous Discovery**. Resolve a catalog reference or upload a source for offline semantic and WebdynSunPM profile checks.
 
 ```powershell
 # Recommended CLI entrypoint (after pip install -e ".[web]"):
@@ -493,7 +495,8 @@ uvicorn web.app:app --host 127.0.0.1 --port 8000
   - `POST /api/tag`: SunPM semantic tag enrichment engine.
   - `POST /api/audit`: Comprehensive audit and automatic remediation engine.
   - `GET /api/library`: Equipment definition catalog metadata provider.
-  - `GET /api/library/{filename}`: Path-traversal-guarded definition file download.
+  - `GET /api/library/{filename}` and `GET /api/library/{filename}/inspect` accept the catalog entry's `source` and `relative_path` parameters.
+  - `POST /api/discovery/lookup` checks a catalog reference. `POST /api/discovery/upload` accepts a manual register source.
 
 ---
 
@@ -661,7 +664,7 @@ This repository is governed by the **Apollo-Standard Autonomous Constitution** (
 
 ### Durable Engineering Audit Ledgers (`docs/audit/`):
 - 📋 **[`docs/audit/PLAN.md`](docs/audit/PLAN.md)**: Master engineering mission plan, phases, and milestone verification.
-- 🗺️ **[`docs/audit/REVIEW_MATRIX.md`](docs/audit/REVIEW_MATRIX.md)**: Complete file inventory (97 source modules, 22,500+ LOC), domain hazards, and test coverage.
+- 🗺️ **[`docs/audit/REVIEW_MATRIX.md`](docs/audit/REVIEW_MATRIX.md)** documents review scope, domain hazards, and test coverage.
 - 🔍 **[`docs/audit/FINDINGS.md`](docs/audit/FINDINGS.md)**: Traceable defect ledger (FIND-001 through FIND-029) with root causes and closure evidence.
 - 🛡️ **[`docs/audit/VALIDATION.md`](docs/audit/VALIDATION.md)**: Gate results across linting, strict typing, security, build, and test coverage.
 - ⚡ **[`docs/audit/PERFORMANCE.md`](docs/audit/PERFORMANCE.md)**: Benchmarks documenting an 81.3% test collection acceleration (2.50s) and memory profiling.
@@ -674,6 +677,10 @@ This repository is governed by the **Apollo-Standard Autonomous Constitution** (
 ---
 
 ## 📊 System Architecture & Pipeline
+
+<p align="center">
+  <img src="docs/images/webdynsunpm_deffilegenerator_pipeline.png" alt="DefFileGenerator to WebdynSunPM Pipeline" width="90%" />
+</p>
 
 ```text
 ┌────────────────────────────────────────────────────────┐
@@ -718,7 +725,7 @@ This repository is governed by the **Apollo-Standard Autonomous Constitution** (
                             ▼
 ┌────────────────────────────────────────────────────────┐
 │  Output: WebdynSunPM Definition CSV                    │
-│  (UTF-8 with BOM, semicolon-delimited, 11 columns)     │
+│  (UTF-8 without BOM, CRLF, semicolon-delimited, 11 col)│
 └────────────────────────────────────────────────────────┘
 ```
 
@@ -804,12 +811,18 @@ The codebase is protected by automated unit, integration, frontend contract, and
 .\.venv\Scripts\python.exe .agent/skills/verification-and-e2e/scripts/verify_all.py --quick
 .\.venv\Scripts\python.exe .agent/skills/verification-and-e2e/scripts/verify_all.py --full
 
+# Run the test suite with branch coverage
+uv run pytest --cov=DefFileGenerator --cov=web
+
 # 2. Run the entire test suite with branch coverage (4,806 tests collected):
 .\.venv\Scripts\python.exe -m pytest -p no:cacheprovider --cov=DefFileGenerator --cov=web
 
 # 3. Check code style and formatting:
 .\.venv\Scripts\ruff.exe check --no-cache .
 .\.venv\Scripts\ruff.exe format --check --no-cache .
+
+# Static type checking with the repository's mypy configuration
+uv run mypy DefFileGenerator web
 
 # 4. Static type verification (Mypy):
 .\.venv\Scripts\mypy.exe --no-incremental --cache-dir "$env:TEMP\mypy_cache" DefFileGenerator web
@@ -834,11 +847,17 @@ node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js
 | 📖 **[`QUICKSTART.md`](QUICKSTART.md)** | Practical walkthrough with real-world manufacturer file conversions (GoodWe, SMA, ABB). |
 | 📋 **[`docs/input-format.md`](docs/input-format.md)** | Technical reference for input columns, BITS compound rules, and data types. |
 | 🏛️ **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** | Architecture globale, taxonomie des 5 domaines, diagrammes de flux et règles de gouvernance. |
+| 🔌 **[`docs/WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md`](docs/WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md)** | Guide complet de câblage matériel WebdynSunPM (`Tx-/Tx+/Rx-/Rx+/Ω`), multi-bus RS-485, TCP & dépannage terrain. |
+| 🗺️ **[`docs/WIRING_DIAGRAMS_CATALOG.md`](docs/WIRING_DIAGRAMS_CATALOG.md)** | Atlas complet de **15 planches CAD HD** et **45+ fabricants** (compteurs, sondes météo, onduleurs, passerelles `:502`, BESS). |
+| 🗂️ **[`docs/PROJECT_ORGANIZATION.md`](docs/PROJECT_ORGANIZATION.md)** | Uniform `<Manufacturer>/<Range>/{WebdynSunPM, WebdynSun, sources, VERSIONS.json}` spec & `.csv`/`.ini` formats. |
 | 🗺️ **[`docs/DIRECTORY_TAXONOMY.md`](docs/DIRECTORY_TAXONOMY.md)** | Cartographie détaillée et rôle de chaque répertoire du projet. |
+| **[Discovery specification](docs/audit/autonomous-modbus-discovery.md)** | Current scope, future integration contracts, and acceptance rules. |
+| **[Workspace audit](docs/audit/WORKSPACE_AUDIT_2026-12-03.md)** | Findings, compatibility checks, and executed evidence for the audited workspace. |
+| ☀️ **[`docs/KIPP_ZONEN_ECOSYSTEM_GUIDE.md`](docs/KIPP_ZONEN_ECOSYSTEM_GUIDE.md)** | Complete Kipp & Zonen wiring (`SMP10` 8-wire cable, `RT1`, `DustIQ`) & RS-485 (`19200 8E1`) reference. |
 | 🛡️ **[`docs/security.md`](docs/security.md)** | In-depth security model, CSV injection defense, and automation protections. |
 | 📑 **[`docs/WEBDYN_TAGS_REFERENCE.md`](docs/WEBDYN_TAGS_REFERENCE.md)** | Official SunPM tag dictionary & supervisory telemetry reference. |
 | 🔋 **[`docs/RAPPORT_TECHNIQUE_MARS_RENEWABLE.md`](docs/RAPPORT_TECHNIQUE_MARS_RENEWABLE.md)** | Technical report on Mars Renewable BESS Local Controller V7.0 definition generation. |
-| ⚡ **[`docs/RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md`](docs/RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md)** | Technical report on FoxESS P3/H3 Pro Inverters & Storage integration. |
+| ⚡ **[`docs/RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md`](docs/RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md)** | Technical report on FoxESS P3/H3 Pro Inverters & Storage integration (see also [`docs/FOXESS_RANGE_ARBITRATION.md`](docs/FOXESS_RANGE_ARBITRATION.md)). |
 | 📊 **[`docs/RAPPORT_AUDIT_DOCUMENTS_TECHNIQUES_WEBDYN.md`](docs/RAPPORT_AUDIT_DOCUMENTS_TECHNIQUES_WEBDYN.md)** | Detailed audit of technical vendor documentation conversions. |
 | 📋 **[`docs/audit/PLAN.md`](docs/audit/PLAN.md)** | Apollo engineering plan, phases, and milestone tracking. |
 | 🗺️ **[`docs/audit/REVIEW_MATRIX.md`](docs/audit/REVIEW_MATRIX.md)** | Codebase file review matrix and verification mapping. |
@@ -852,55 +871,31 @@ node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js
 
 ---
 
-## 📂 Repository Structure & 5 Functional Domains
+## 📂 Repository Structure
 
-L'arborescence du projet est structurée en **5 domaines fonctionnels étanches** pour une clarté et une intuitivité absolues (voir guide complet : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)) :
+Each catalog groups entries by manufacturer and equipment range. The ABB M2M range illustrates how WebdynSunPM and WebdynSun files sit alongside source references and version metadata.
 
 ```text
 DefFileGenerator/
-├── 🏭 1. RÉFÉRENTIEL MAÎTRE DE PRODUCTION (Single Source of Truth)
-│   └── production/                 # 1 194 fichiers CSV 100% conformes aux 5 Piliers Apollo
-│       ├── CATALOG.json            # Index complet de recherche (catégories, fabricants, tags)
-│       ├── SOURCES.md              # Matrice de traçabilité liant chaque modèle à sa doc source
-│       └── README.md               # Guide d'utilisation et règles de certification
-│
-├── 📚 2. SOURCES TECHNIQUES OFFICIELLES (Vérité Terrain)
-│   └── sources/                    # 110 documents officiels (PDF, XLSX, HTML)
-│       ├── MANIFEST.json           # Grand livre cryptographique scellé par empreintes SHA-256
-│       ├── README.md               # Inventaire général et règles de lecture seule
-│       └── <Fabricant>/<Catégorie>/<Gamme>/ # CarloGavazzi, ABB, SMA, Huawei, Sungrow...
-│
-├── ⚙️ 3. CŒUR LOGICIEL, SCRIPTS & APPLICATION WEB
-│   ├── DefFileGenerator/           # Package Python (parseurs, extraction, normalisation, tags SunPM)
-│   │   ├── tests/                  # Suite de validation exhaustive (4 739 tests collectés)
-│   │   ├── extractor.py            # Parseur multi-format universel (PDF, Excel, CSV, XML)
-│   │   ├── def_gen.py              # Générateur et validateur des 11 colonnes Webdyn
-│   │   ├── knowledge_miner.py      # Inférence sémantique des tags SunPM (1,280,000+ registres)
-│   │   └── production_governor.py  # Moteur de certification des 5 Piliers
-│   ├── scripts/                    # Boîte à outils CLI d'automatisation, de build et de validation
-│   │   ├── validate_production.py  # Auditeur strict des 5 Piliers sur production/
-│   │   ├── build_production_suite.py # Compilateur et synchroniseur du catalogue maître
-│   │   ├── import_and_organize_sources.py # Ingestion réseau et calcul des hachages SHA-256
-│   │   └── generate_*_definitions.py # Générateurs d'équipements dédiés par constructeur
-│   └── web/                        # Studio Web moderne & API REST (FastAPI + Vanilla JS)
-│       ├── app.py                  # API Endpoints (/api/convert, /api/catalog, /api/versions)
-│       └── static/                 # Interface WebdynSunPM Studio (conversion, diff, monitoring)
-│
-├── 🔄 4. SAS DE TRANSITION & BUNDLES DÉDIÉS
-│   ├── generated_definitions/      # Sas d'extraction brute des parseurs (staging raw)
-│   ├── tagged_definitions/         # Sas de qualification sémantique SunPM
-│   ├── Definitions/                # Miroir historique et rétrocompatibilité multi-sites (484 fichiers)
-│   ├── definitions_history/        # Magasin d'objets immuables CAS (versioning web type Git)
-│   └── *_Definitions/              # Bundles de livraison dédiés (Dyness, FoxESS, Mars, X7)
-│
-└── 📖 5. CONNAISSANCES, AUDIT & GOUVERNANCE
-    ├── docs/                       # Guides d'ingénierie, dictionnaires et audits
-    │   ├── ARCHITECTURE.md         # Architecture globale, taxonomie et flux de données
-    │   ├── DIRECTORY_TAXONOMY.md   # Cartographie détaillée des répertoires
-    │   ├── WEBDYN_TAGS_REFERENCE.md# Dictionnaire de référence des tags SunPM
-    │   └── audit/                  # Journal d'audit chronologique et matrices de revue
-    └── logs/audit_trail/           # Registre d'audit append-only immuable (audit_log.jsonl)
+├── production/                    # Production catalog
+│   └── ABB/M2M/
+│       ├── WebdynSunPM/MET_ABB_M2M_Generic.csv
+│       ├── WebdynSun/MET_ABB_M2M_Generic.ini
+│       ├── sources/README.md       # Source references and any retained documents
+│       └── VERSIONS.json          # Range version metadata
+├── Definitions/                   # Reference catalog
+├── generated_definitions/         # Generated catalog
+├── tagged_definitions/            # Tag-enriched catalog
+├── *_Definitions/                  # Dedicated equipment bundles
+├── definitions_history/            # Definition version history
+├── sources/                        # Shared local source collection and manifest
+├── DefFileGenerator/               # Python application, domain code, and tests
+├── scripts/                        # Build, generation, and maintenance utilities
+├── web/                            # FastAPI app and static browser UI
+└── docs/                           # Guides, architecture, and audit evidence
 ```
+
+Consult the [directory taxonomy](docs/DIRECTORY_TAXONOMY.md) and [architecture guide](docs/ARCHITECTURE.md) for directory roles and compatibility details.
 
 ---
 

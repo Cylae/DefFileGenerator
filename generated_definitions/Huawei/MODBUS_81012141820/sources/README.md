@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Huawei / MODBUS_81012141820**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Huawei_MODBUS_81012141820_Generic.csv` | `WebdynSun/INV_Huawei_MODBUS_81012141820_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Huawei_MODBUS_81012141820_Generic.ini` | `WebdynSun` | `v1.0.0` | 312 | `77bf534879db4417` |
+| `WebdynSunPM/INV_Huawei_MODBUS_81012141820_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 312 | `e300bfe17ddb72ea` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Huawei_MODBUS_81012141820.csv`, `OTH_Huawei_MODBUS_81012141820.csv`
-- **WebdynSun (`.ini`)**: `INV_Huawei_MODBUS_81012141820.ini`, `OTH_Huawei_MODBUS_81012141820.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Huawei_MODBUS_81012141820_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Huawei_MODBUS_81012141820_Generic.ini`
 
 ## Source Documents
 

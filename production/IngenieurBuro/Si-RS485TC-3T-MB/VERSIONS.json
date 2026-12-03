@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "IngenieurBuro",
+  "range": "Si-RS485TC-3T-MB",
+  "updated_at": "2026-11-26T09:20:59+00:00",
+  "sources": [
+    {
+      "filename": "MODBUS_Si-RS485-TC-2T-v.csv",
+      "size_bytes": 388,
+      "sha256": "d72886701b9b6051565b67d67366faee776b89c4605f4a60e78be24c8ce36656"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_IngenieurBuro_Si-RS485TC-3T-MB_Generic.csv": {
+      "file": "WebdynSunPM/SEN_IngenieurBuro_Si-RS485TC-3T-MB_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "2b20b823a6601de1109959dc41de0b7ff7282a394fc92a3d2f994f4cf3f8e70f",
+      "size_bytes": 653,
+      "register_count": 10,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [
+        "MODBUS_Si-RS485-TC-2T-v.csv"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2b20b823a6601de1109959dc41de0b7ff7282a394fc92a3d2f994f4cf3f8e70f",
+          "size_bytes": 653,
+          "register_count": 10,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "MODBUS_Si-RS485-TC-2T-v.csv"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_IngenieurBuro_Si-RS485TC-3T-MB_Generic.ini": {
+      "file": "WebdynSun/SEN_IngenieurBuro_Si-RS485TC-3T-MB_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8ddbdefdffeb68b37f1114fe7b60aeb9a7e8bbfd7e7b12623cfa50b0402f6743",
+      "size_bytes": 765,
+      "register_count": 10,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [
+        "MODBUS_Si-RS485-TC-2T-v.csv"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8ddbdefdffeb68b37f1114fe7b60aeb9a7e8bbfd7e7b12623cfa50b0402f6743",
+          "size_bytes": 765,
+          "register_count": 10,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "MODBUS_Si-RS485-TC-2T-v.csv"
+          ]
+        }
+      ]
+    }
+  }
+}

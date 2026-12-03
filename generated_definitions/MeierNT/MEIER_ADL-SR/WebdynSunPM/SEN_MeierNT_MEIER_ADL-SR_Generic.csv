@@ -1,0 +1,30 @@
+Modbus;Sensor;MeierNT;MEIER_ADL-SR Generic;;;;;;;
+1;3;40201;U16;;Sensortype;;1.000000;0.000000;;1
+2;3;40202;U16;;Number of sensors;;1.000000;0.000000;;1
+3;3;40203;U16;;Serial number part 1;SERIAL;1.000000;0.000000;;1
+4;3;40204;U16;;Serial number part 2;;1.000000;0.000000;;1
+5;3;40205;U16;;Firmware revision;;1.000000;0.000000;;1
+6;3;40206;U16;;ModBus address;UNIT_ID;1.000000;0.000000;;1
+7;3;40207;U16;;all values are write protection ON except the Password: 0xA55A (hex) = 42330 (dec);;1.000000;0.000000;;1
+8;3;40208;U16;;RS485 - Response delay in ms;;1.000000;0.000000;ms;1
+9;3;40214;U16;;baud rate;;1.000000;0.000000;;1
+10;3;40219;I32;;Calibration time stamp;;1.000000;0.000000;;1
+11;3;40221;U16;;0xF0 = RS485-Termination disabled  0x00 = RS485-Termination enabled;;1.000000;0.000000;;1
+12;4;30001;F32;;temperature 1 (internal solar cell/device temperature);TEMP_CELL;1.000000;0.000000;C;4
+13;4;30003;F32;;temperature 2 (external);;1.000000;0.000000;C;4
+14;4;30005;F32;;radiation;;1.000000;0.000000;W/m;4
+15;4;30007;F32;;radiation energy;;1.000000;0.000000;Wh/m;4
+16;4;30009;F32;;wind speed;WIND_SPEED;1.000000;0.000000;m/s;4
+17;4;30100;U16;;Cycle-Counter;;1.000000;0.000000;;4
+18;4;30102;U32;;yield in Wh;;1.000000;0.000000;Wh;4
+19;4;40201;U16;;Sensortype;;1.000000;0.000000;;1
+20;4;40202;U16;;Number of sensors;;1.000000;0.000000;;1
+21;4;40203;U16;;Serial number part 1;;1.000000;0.000000;;1
+22;4;40204;U16;;Serial number part 2;;1.000000;0.000000;;1
+23;4;40205;U16;;Firmware revision;;1.000000;0.000000;;1
+24;4;40206;U16;;ModBus address;;1.000000;0.000000;;1
+25;4;40207;U16;;all values are write protection ON except the Password: 0xA55A (hex) = 42330 (dec);;1.000000;0.000000;;1
+26;4;40208;U16;;RS485 - Response delay in ms;;1.000000;0.000000;ms;1
+27;4;40214;U16;;baud rate;;1.000000;0.000000;;1
+28;4;40219;U16;;Calibration time stamp;;1.000000;0.000000;;1
+29;4;40221;U16;;0xF0 = RS485-Termination disabled 0x00 = RS485-Termination enabled;;1.000000;0.000000;;1

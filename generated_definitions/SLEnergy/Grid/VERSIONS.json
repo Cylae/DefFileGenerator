@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SLEnergy",
+  "range": "Grid",
+  "updated_at": "2026-11-26T09:21:14+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_SLEnergy_Grid_Generic.csv": {
+      "file": "WebdynSunPM/MET_SLEnergy_Grid_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "1b7733325403b43f20e9eeb7ae1a09d9822cff22b582f0c296d7e0c7fb606e59",
+      "size_bytes": 4043,
+      "register_count": 65,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1b7733325403b43f20e9eeb7ae1a09d9822cff22b582f0c296d7e0c7fb606e59",
+          "size_bytes": 4043,
+          "register_count": 65,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_SLEnergy_Grid_Generic.ini": {
+      "file": "WebdynSun/MET_SLEnergy_Grid_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "0e56cebe85bec19c51f0b447f6a2e9904efe27c8ee75fa7318e14cd08f24f0e9",
+      "size_bytes": 3505,
+      "register_count": 65,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0e56cebe85bec19c51f0b447f6a2e9904efe27c8ee75fa7318e14cd08f24f0e9",
+          "size_bytes": 3505,
+          "register_count": 65,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Trackso",
+  "range": "SOZ03",
+  "updated_at": "2026-11-27T12:59:49+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Trackso_SOZ03_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Trackso_SOZ03_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "b788bb325dea4708342723d0ea14dbf137a7829e2f2aafee8152bbee0693dbac",
+      "size_bytes": 148,
+      "register_count": 2,
+      "updated_at": "2026-11-27T12:59:49+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "12d734bd881b7e6f25f2da2b7de61820d2bbe58473007d5ce2e2c73140e6dbc4",
+          "size_bytes": 155,
+          "register_count": 2,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "b788bb325dea4708342723d0ea14dbf137a7829e2f2aafee8152bbee0693dbac",
+          "size_bytes": 148,
+          "register_count": 2,
+          "updated_at": "2026-11-27T12:59:49+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Trackso_SOZ03_Generic.ini": {
+      "file": "WebdynSun/SEN_Trackso_SOZ03_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "9e6094e8750c9ca600e4817190d7ccac66bccd63572f0e4c56e178793b2379de",
+      "size_bytes": 411,
+      "register_count": 2,
+      "updated_at": "2026-11-27T12:59:49+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "750ea1b8828c3438cc9e3c610600bb00e1756b59167325b07ddc658124c99bbc",
+          "size_bytes": 418,
+          "register_count": 2,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "9e6094e8750c9ca600e4817190d7ccac66bccd63572f0e4c56e178793b2379de",
+          "size_bytes": 411,
+          "register_count": 2,
+          "updated_at": "2026-11-27T12:59:49+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

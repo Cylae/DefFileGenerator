@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "INDIA_kaco",
+  "updated_at": "2026-11-27T13:04:11+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Webdyn_INDIA_kaco_Generic.csv": {
+      "file": "WebdynSunPM/INV_Webdyn_INDIA_kaco_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "ce77a1aa5d03f59a3e2d73b0e46955fcdad5c727c78ef8d3c592fc18bf9591e5",
+      "size_bytes": 5472,
+      "register_count": 101,
+      "updated_at": "2026-11-27T13:04:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d46c71c98f2fd2efe13ee1e01e1d6fedf69f57f613ea21f0cfd35690a671636d",
+          "size_bytes": 5508,
+          "register_count": 101,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "ce77a1aa5d03f59a3e2d73b0e46955fcdad5c727c78ef8d3c592fc18bf9591e5",
+          "size_bytes": 5472,
+          "register_count": 101,
+          "updated_at": "2026-11-27T13:04:11+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Webdyn_INDIA_kaco_Generic.ini": {
+      "file": "WebdynSun/INV_Webdyn_INDIA_kaco_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "42ecec66f53edb89d6afe24e91e94cb7bcd8247c739da454a47a7b7a45d1df90",
+      "size_bytes": 4608,
+      "register_count": 101,
+      "updated_at": "2026-11-27T13:04:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8a184e97423eba64237c32c31c2050b5cacd43f4a6a5764cb51bd39d6169a7fb",
+          "size_bytes": 4644,
+          "register_count": 101,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "42ecec66f53edb89d6afe24e91e94cb7bcd8247c739da454a47a7b7a45d1df90",
+          "size_bytes": 4608,
+          "register_count": 101,
+          "updated_at": "2026-11-27T13:04:11+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

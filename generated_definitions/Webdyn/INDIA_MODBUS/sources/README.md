@@ -1,11 +1,24 @@
-# Webdyn - INDIA_Modbus Sources
+# Webdyn - INDIA_MODBUS Sources
 
-Source documentation and traceability manifest for **Webdyn / INDIA_Modbus**.
+Source documentation and traceability manifest for **Webdyn / INDIA_MODBUS**.
+
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Webdyn_INDIA_MODBUS_Generic.csv` | `WebdynSun/INV_Webdyn_INDIA_MODBUS_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Webdyn_INDIA_MODBUS_Generic.ini` | `WebdynSun` | `v1.0.0` | 296 | `514a5f50f8424c09` |
+| `WebdynSunPM/INV_Webdyn_INDIA_MODBUS_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 296 | `9a5839c447b5e355` |
 
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Webdyn_INDIA_Modbus_k_star_power_reduction.csv`, `INV_Webdyn_INDIA_Modbus_Waaree_new.csv`, `OTH_Webdyn_INDIA_Modbus_K_star.csv`, `OTH_Webdyn_INDIA_Modbus_k_star_power_reduction.csv`, `OTH_Webdyn_INDIA_Modbus_Waaree_new.csv`
-- **WebdynSun (`.ini`)**: `INV_Webdyn_INDIA_Modbus_k_star_power_reduction.ini`, `INV_Webdyn_INDIA_Modbus_Waaree_new.ini`, `OTH_Webdyn_INDIA_Modbus_K_star.ini`, `OTH_Webdyn_INDIA_Modbus_k_star_power_reduction.ini`, `OTH_Webdyn_INDIA_Modbus_Waaree_new.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Webdyn_INDIA_MODBUS_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Webdyn_INDIA_MODBUS_Generic.ini`
 
 ## Source Documents
 

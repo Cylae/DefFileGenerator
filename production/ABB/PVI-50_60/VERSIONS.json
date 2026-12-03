@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "PVI-50_60",
+  "updated_at": "2026-11-27T12:59:43+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_PVI-50_60_Generic.csv": {
+      "file": "WebdynSunPM/INV_ABB_PVI-50_60_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "89c210206007c0a56ad4718bc8afbd9406faad3f920b9cd1dd3dfe97b3f5e3fc",
+      "size_bytes": 54289,
+      "register_count": 1060,
+      "updated_at": "2026-11-27T12:59:43+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4e6bf184a05554b778d84e6cd7b8ed413478dae9b0f2b36577eaf70be31bea75",
+          "size_bytes": 55099,
+          "register_count": 1060,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "89c210206007c0a56ad4718bc8afbd9406faad3f920b9cd1dd3dfe97b3f5e3fc",
+          "size_bytes": 54289,
+          "register_count": 1060,
+          "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_PVI-50_60_Generic.ini": {
+      "file": "WebdynSun/INV_ABB_PVI-50_60_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "971ed69a26377dd217b8f3b512020e52e5fb35ac610d211d7b155ba939bd92e1",
+      "size_bytes": 41200,
+      "register_count": 1060,
+      "updated_at": "2026-11-27T12:59:43+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d5fbd52ef32ee8e13a2d525f749ac8065ba0a9b5a18171cea1e7d27511628414",
+          "size_bytes": 42010,
+          "register_count": 1060,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "971ed69a26377dd217b8f3b512020e52e5fb35ac610d211d7b155ba939bd92e1",
+          "size_bytes": 41200,
+          "register_count": 1060,
+          "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

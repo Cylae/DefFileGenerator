@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Kaco / SunSpec_inverter**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Kaco_SunSpec_inverter_Generic.csv` | `WebdynSun/INV_Kaco_SunSpec_inverter_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Kaco_SunSpec_inverter_Generic.ini` | `WebdynSun` | `v1.0.1` | 902 | `de7321da08370d7c` |
+| `WebdynSunPM/INV_Kaco_SunSpec_inverter_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 908 | `a5958923377cf7b0` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Kaco_SunSpec_inverter_KACO_new_energy_blueplanet_100_NX3_M8_IEC_5.0.3.3-ec484f_modbusRTU.csv`
-- **WebdynSun (`.ini`)**: `INV_Kaco_SunSpec_inverter_KACO_new_energy_blueplanet_100_NX3_M8_IEC_5.0.3.3-ec484f_modbusRTU.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Kaco_SunSpec_inverter_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Kaco_SunSpec_inverter_Generic.ini`
 
 ## Source Documents
 

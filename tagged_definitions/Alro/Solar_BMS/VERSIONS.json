@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Alro",
+  "range": "Solar_BMS",
+  "updated_at": "2026-11-27T13:04:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_Alro_Solar_BMS_Generic.csv": {
+      "file": "WebdynSunPM/BAT_Alro_Solar_BMS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "43eb839bb7c5cbf42ad7f951b210ffcb7e5ff6f2a3e5165a3a9efdcad0ce267a",
+      "size_bytes": 12960,
+      "register_count": 224,
+      "updated_at": "2026-11-27T13:04:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cad353220ac01b3cff08df1e6af5df86f50c4ed9388fd6d9ffea8b1f1fe682dc",
+          "size_bytes": 13360,
+          "register_count": 224,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "43eb839bb7c5cbf42ad7f951b210ffcb7e5ff6f2a3e5165a3a9efdcad0ce267a",
+          "size_bytes": 12960,
+          "register_count": 224,
+          "updated_at": "2026-11-27T13:04:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_Alro_Solar_BMS_Generic.ini": {
+      "file": "WebdynSun/BAT_Alro_Solar_BMS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "894547ec0ad9480cf872c6cd7d698f51c012356300f2a5ad1d85b7f272791ea1",
+      "size_bytes": 11486,
+      "register_count": 224,
+      "updated_at": "2026-11-27T13:04:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "52aa59a111a8de6c1b455b00bf3efd7aa3ecb5df4b50440864d8949573f54df7",
+          "size_bytes": 11886,
+          "register_count": 224,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "894547ec0ad9480cf872c6cd7d698f51c012356300f2a5ad1d85b7f272791ea1",
+          "size_bytes": 11486,
+          "register_count": 224,
+          "updated_at": "2026-11-27T13:04:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

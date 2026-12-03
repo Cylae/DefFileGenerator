@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Alro",
+  "range": "Solar_PCS",
+  "updated_at": "2026-11-27T13:04:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Alro_Solar_PCS_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Alro_Solar_PCS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "301bbbd22129c856bd1d19dbfec91eabdd41721a0fc1630a359382cfbbe92d48",
+      "size_bytes": 60337,
+      "register_count": 838,
+      "updated_at": "2026-11-27T13:04:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8cd62ce70c9e3c9e3d1f70211777510678bed228d1865ce6ba6b822909c4b2a1",
+          "size_bytes": 61705,
+          "register_count": 838,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "301bbbd22129c856bd1d19dbfec91eabdd41721a0fc1630a359382cfbbe92d48",
+          "size_bytes": 60337,
+          "register_count": 838,
+          "updated_at": "2026-11-27T13:04:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Alro_Solar_PCS_Generic.ini": {
+      "file": "WebdynSun/OTH_Alro_Solar_PCS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "b044f3f985d54cda3b8df5b9e7ae718754d467a3c12c151656d05d7842fa2012",
+      "size_bytes": 48582,
+      "register_count": 838,
+      "updated_at": "2026-11-27T13:04:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ecf6af3b503f99c635b21fb686ab62cf09e41b51d34bb145c9a8b6bd0a12bdbc",
+          "size_bytes": 49950,
+          "register_count": 838,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "b044f3f985d54cda3b8df5b9e7ae718754d467a3c12c151656d05d7842fa2012",
+          "size_bytes": 48582,
+          "register_count": 838,
+          "updated_at": "2026-11-27T13:04:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}
