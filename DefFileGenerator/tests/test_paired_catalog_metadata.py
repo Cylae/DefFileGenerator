@@ -1,11 +1,16 @@
 """Catalog metadata regression for the paired directory layout."""
 
 import json
+from pathlib import Path
+
+import pytest
 
 from scripts import build_production_suite
 
 
-def test_machine_catalog_indexes_paired_definitions_and_skips_source_csvs(tmp_path, monkeypatch):
+def test_machine_catalog_indexes_paired_definitions_and_skips_source_csvs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     root = tmp_path / "production"
     range_dir = root / "Acme_Test" / "Model_A"
     definition = range_dir / "WebdynSunPM" / "MET_Acme_Test_Model_A_Generic.csv"

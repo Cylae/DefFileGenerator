@@ -42,7 +42,7 @@ scripts/
 
 ### 1. Contrôle Qualité & Certification 5 Piliers
 ```powershell
-# Auditer l'intégralité du catalogue de production (1 194 fichiers)
+# Auditer les définitions du catalogue de production et leurs fichiers INI associés
 python scripts/validate_production.py
 
 # Reconstruire le catalogue et synchroniser les miroirs
@@ -58,7 +58,7 @@ python scripts/verify_web_dom.py
 # et mise à jour du grand livre cryptographique sources/MANIFEST.json
 python scripts/import_and_organize_sources.py
 
-# Régénérer l'index machine production/CATALOG.json
+# Régénérer l'index machine production/CATALOG.json à partir des définitions locales
 python scripts/generate_definitions_catalog.py
 ```
 

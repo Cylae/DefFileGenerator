@@ -10,7 +10,7 @@ Contains **964 definition files** (`WebdynSunPM/*.csv`), **964 `.ini` companions
 |---|---|---:|---:|---:|
 | `BAT_` | Battery | 33 | 31,655 | 2,444 |
 | `COM_` | Logger / Gateway | 22 | 31,834 | 1,970 |
-| `INV_` | Inverter | 446 | 169,922 | 16,627 |
+| `INV_` | Inverter | 446 | 169,922 | 16,624 |
 | `MET_` | Meter | 207 | 40,880 | 3,153 |
 | `OTH_` | Other / IO | 192 | 53,719 | 4,839 |
 | `SEN_` | Sensor | 64 | 1,884 | 209 |
@@ -137,7 +137,7 @@ Contains **964 definition files** (`WebdynSunPM/*.csv`), **964 `.ini` companions
 | [`SINENG`](./SINENG/) | 2 | 2 | 2 | 485 | 34 |
 | [`SL`](./SL/) | 2 | 2 | 2 | 1,895 | 695 |
 | [`SLEnergy`](./SLEnergy/) | 11 | 11 | 11 | 3,289 | 801 |
-| [`SMA`](./SMA/) | 21 | 21 | 21 | 9,689 | 1,067 |
+| [`SMA`](./SMA/) | 21 | 21 | 21 | 9,689 | 1,064 |
 | [`SMA-SHP`](./SMA-SHP/) | 1 | 1 | 1 | 122 | 19 |
 | [`SNEF`](./SNEF/) | 1 | 1 | 1 | 32 | 13 |
 | [`SOLARGATE`](./SOLARGATE/) | 2 | 2 | 2 | 227 | 25 |

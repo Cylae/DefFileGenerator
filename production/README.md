@@ -10,7 +10,7 @@ Contains **626 definition files** (`WebdynSunPM/*.csv`), **626 `.ini` companions
 |---|---|---:|---:|---:|
 | `BAT_` | Battery | 21 | 26,193 | 2,154 |
 | `COM_` | Logger / Gateway | 15 | 10,346 | 1,748 |
-| `INV_` | Inverter | 314 | 122,769 | 11,502 |
+| `INV_` | Inverter | 314 | 122,769 | 11,499 |
 | `MET_` | Meter | 139 | 26,352 | 2,027 |
 | `OTH_` | Other / IO | 92 | 36,552 | 2,441 |
 | `SEN_` | Sensor | 45 | 1,233 | 121 |
@@ -113,7 +113,7 @@ Contains **626 definition files** (`WebdynSunPM/*.csv`), **626 `.ini` companions
 | [`SAJ`](./SAJ/) | 10 | 10 | 10 | 2,581 | 196 |
 | [`SESAutomation`](./SESAutomation/) | 1 | 1 | 1 | 10 | 3 |
 | [`SLEnergy`](./SLEnergy/) | 11 | 11 | 11 | 3,289 | 801 |
-| [`SMA`](./SMA/) | 18 | 18 | 18 | 6,808 | 1,007 |
+| [`SMA`](./SMA/) | 18 | 18 | 18 | 6,808 | 1,004 |
 | [`SNEF`](./SNEF/) | 1 | 1 | 1 | 32 | 13 |
 | [`SRegeltechnik`](./SRegeltechnik/) | 1 | 1 | 1 | 8 | 1 |
 | [`Saci`](./Saci/) | 1 | 1 | 1 | 86 | 14 |

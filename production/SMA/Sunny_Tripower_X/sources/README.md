@@ -16,7 +16,7 @@ Source documentation and traceability manifest for **SMA / Sunny_Tripower_X**.
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
 | `WebdynSun/INV_SMA_Sunny_Tripower_X_Generic.ini` | `WebdynSun` | `v1.0.1` | 1418 | `aea73e2f8cf6cf4c` |
-| `WebdynSunPM/INV_SMA_Sunny_Tripower_X_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1431 | `9ae9229aaf9f38c6` |
+| `WebdynSunPM/INV_SMA_Sunny_Tripower_X_Generic.csv` | `WebdynSunPM` | `v1.0.2` | 1431 | `93b19d196b4d66e9` |
 
 ## Generated Definition Files
 

@@ -10,7 +10,7 @@ Contains **280 definition files** (`WebdynSunPM/*.csv`), **280 `.ini` companions
 |---|---|---:|---:|---:|
 | `BAT_` | Battery | 10 | 7,367 | 2,039 |
 | `COM_` | Logger / Gateway | 10 | 1,875 | 907 |
-| `INV_` | Inverter | 149 | 42,057 | 6,825 |
+| `INV_` | Inverter | 149 | 42,057 | 6,823 |
 | `MET_` | Meter | 70 | 8,113 | 975 |
 | `OTH_` | Other / IO | 19 | 10,379 | 304 |
 | `SEN_` | Sensor | 22 | 498 | 19 |
@@ -64,7 +64,7 @@ Contains **280 definition files** (`WebdynSunPM/*.csv`), **280 `.ini` companions
 | [`SATCON`](./SATCON/) | 1 | 1 | 1 | 96 | 3 |
 | [`SIEBERT`](./SIEBERT/) | 1 | 1 | 1 | 3 | 2 |
 | [`SIEL`](./SIEL/) | 9 | 9 | 9 | 177 | 1 |
-| [`SMA`](./SMA/) | 16 | 16 | 16 | 5,206 | 870 |
+| [`SMA`](./SMA/) | 16 | 16 | 16 | 5,206 | 868 |
 | [`Schneider`](./Schneider/) | 32 | 32 | 32 | 10,648 | 519 |
 | [`Seven`](./Seven/) | 1 | 1 | 1 | 45 | 2 |
 | [`Socomec`](./Socomec/) | 15 | 15 | 15 | 1,376 | 144 |

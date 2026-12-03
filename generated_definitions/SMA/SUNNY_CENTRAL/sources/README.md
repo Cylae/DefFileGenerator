@@ -14,7 +14,7 @@ Source documentation and traceability manifest for **SMA / SUNNY_CENTRAL**.
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
 | `WebdynSun/INV_SMA_Sunny_Central_Generic.ini` | `WebdynSun` | `v1.0.0` | 55 | `3c2087d7a851b666` |
-| `WebdynSunPM/INV_SMA_Sunny_Central_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 59 | `05f04c19eb4af107` |
+| `WebdynSunPM/INV_SMA_Sunny_Central_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 59 | `7db973ede1565ecc` |
 
 ## Generated Definition Files
 
