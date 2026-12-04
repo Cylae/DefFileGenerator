@@ -51,6 +51,8 @@ class SolarEdgeDefinitionsEngine:
 
     MANUFACTURER: str = "SolarEdge"
     PROTOCOL: str = "Modbus"
+    VALID_FUNCTION_CODES = frozenset({"1", "2", "3", "4"})
+    VALID_ACTION_CODES = frozenset({"0", "1", "2", "4", "6", "7", "8", "9", "10"})
 
     @classmethod
     def clean_cell(cls, val: str) -> str:
@@ -94,21 +96,27 @@ class SolarEdgeDefinitionsEngine:
         regs: list[ModbusRegisterDef] = []
         with open(source_path, encoding="utf-8-sig", errors="ignore") as fp:
             reader = csv.reader(fp, delimiter=";")
-            next(reader, None)  # Skip header
-            for raw_row in reader:
+            header = next(reader, None)
+            if header is None or len(header) != 11:
+                raise ValueError(f"SolarEdge source has an invalid 11-column header: {source_path}")
+            for line_number, raw_row in enumerate(reader, 2):
                 if not raw_row or not any(raw_row):
                     continue
+                if len(raw_row) != 11:
+                    raise ValueError(
+                        f"SolarEdge source line {line_number} has {len(raw_row)} columns: {source_path}"
+                    )
                 row = [cell.replace("\r", " ").replace("\n", " ").strip() for cell in raw_row]
-                fc = row[1] if len(row) > 1 and row[1] else "3"
-                addr = row[2] if len(row) > 2 and row[2] else "0"
-                dtype = row[3] if len(row) > 3 and row[3] else "U16"
-                res = row[4] if len(row) > 4 else ""
-                name = (row[5] if len(row) > 5 else "").replace(";", " - ")
-                tag = row[6] if len(row) > 6 else ""
-                raw_coef_a = row[7] if len(row) > 7 and row[7] else "1.000000"
-                raw_coef_b = row[8] if len(row) > 8 and row[8] else "0.000000"
-                unit = row[9] if len(row) > 9 and row[9] not in ("None", "/", "-") else ""
-                action = row[10] if len(row) > 10 and row[10] in ("0", "1", "2", "4", "9") else "4"
+                fc = row[1]
+                addr = row[2]
+                dtype = row[3]
+                res = row[4]
+                name = row[5].replace(";", " - ")
+                tag = row[6]
+                raw_coef_a = row[7] or "1.000000"
+                raw_coef_b = row[8] or "0.000000"
+                unit = row[9] if row[9] not in ("None", "/", "-") else ""
+                action = row[10]
 
                 def _is_num(val: str) -> bool:
                     try:
@@ -117,10 +125,18 @@ class SolarEdgeDefinitionsEngine:
                     except ValueError:
                         return False
 
-                coef_a = raw_coef_a if _is_num(raw_coef_a) else "1.000000"
-                coef_b = raw_coef_b if _is_num(raw_coef_b) else "0.000000"
-                if not fc or fc not in ("1", "2", "3", "4"):
-                    fc = "3"
+                if fc not in cls.VALID_FUNCTION_CODES:
+                    raise ValueError(f"SolarEdge source line {line_number} has invalid function code {fc!r}")
+                if not addr:
+                    raise ValueError(f"SolarEdge source line {line_number} has an empty address")
+                if not dtype:
+                    raise ValueError(f"SolarEdge source line {line_number} has an empty data type")
+                if action not in cls.VALID_ACTION_CODES:
+                    raise ValueError(f"SolarEdge source line {line_number} has invalid action code {action!r}")
+                if not _is_num(raw_coef_a) or not _is_num(raw_coef_b):
+                    raise ValueError(f"SolarEdge source line {line_number} has non-numeric coefficients")
+                coef_a = raw_coef_a
+                coef_b = raw_coef_b
 
                 regs.append(
                     ModbusRegisterDef(
