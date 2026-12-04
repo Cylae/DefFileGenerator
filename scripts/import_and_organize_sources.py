@@ -804,7 +804,7 @@ def generate_documentation(documents: list):
     print("=== STEP 3: Generating documentation (sources/README.md & production/SOURCES.md) ===")
 
     # Group by manufacturer
-    by_mfg = {}
+    by_mfg: dict[str, list[dict]] = {}
     for d in documents:
         by_mfg.setdefault(d["manufacturer"], []).append(d)
 
