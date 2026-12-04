@@ -27,3 +27,23 @@ def test_validator_reports_missing_companion_without_mutating(tmp_path: Path) ->
 
     assert any("H3: expected one WebdynSun INI" in error for error in errors)
     assert (fox_root / "H3" / "WebdynSunPM" / "H3.csv").exists()
+
+
+def test_validator_rejects_overlaps_and_non_finite_scale(tmp_path: Path) -> None:
+    range_dir = tmp_path / "production" / "FoxESS" / "H3"
+    csv_dir = range_dir / "WebdynSunPM"
+    ini_dir = range_dir / "WebdynSun"
+    csv_dir.mkdir(parents=True)
+    ini_dir.mkdir()
+    (csv_dir / "H3.csv").write_text(
+        "Modbus;Inverter;FoxESS;H3;;;;;;;\n"
+        "1;3;31000;U16;;State;STATE;1;0;;4\n"
+        "2;3;31000;U16;;Duplicate;;NaN;0;;4\n",
+        encoding="utf-8",
+    )
+    (ini_dir / "H3.ini").write_text("[definition]\n", encoding="utf-8")
+
+    errors = validate_foxess_catalog(tmp_path / "production")
+
+    assert any("H3: row 2 overlaps" in error for error in errors)
+    assert any("H3: row 2 has invalid scale" in error for error in errors)

@@ -11,7 +11,10 @@ definitions for ALL FoxESS inverter, battery, meter, and sensor ranges using:
 
 from __future__ import annotations
 
+import csv
+import hashlib
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -111,6 +114,62 @@ def validate_foxess_catalog(production_root: Path) -> list[str]:
             errors.append(f"{range_name}: expected one WebdynSun INI, found {len(inis)}")
         if csvs and inis and csvs[0].stem != inis[0].stem:
             errors.append(f"{range_name}: CSV/INI stem mismatch")
+        if csvs:
+            errors.extend(_validate_foxess_csv(range_name, csvs[0]))
+        manifest_path = range_dir / "VERSIONS.json"
+        if not manifest_path.is_file():
+            errors.append(f"{range_name}: missing VERSIONS.json")
+        elif csvs:
+            try:
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                rel = f"WebdynSunPM/{csvs[0].name}"
+                entry = manifest.get("files", {}).get(rel, {})
+                actual_sha = hashlib.sha256(csvs[0].read_bytes()).hexdigest()
+                if entry.get("sha256") != actual_sha:
+                    errors.append(f"{range_name}: VERSIONS SHA mismatch for {rel}")
+            except (OSError, ValueError, TypeError) as exc:
+                errors.append(f"{range_name}: invalid VERSIONS.json ({exc})")
+    return errors
+
+
+def _validate_foxess_csv(range_name: str, csv_path: Path) -> list[str]:
+    """Validate the register-level contract before accepting a FoxESS map."""
+    errors: list[str] = []
+    try:
+        rows = list(csv.reader(csv_path.open(encoding="utf-8-sig", newline=""), delimiter=";"))
+    except (OSError, UnicodeError) as exc:
+        return [f"{range_name}: cannot read CSV ({exc})"]
+    if not rows or len(rows[0]) != 11:
+        errors.append(f"{range_name}: CSV header must contain 11 fields")
+        return errors
+    occupied: set[tuple[str, ...]] = set()
+    allowed_fc = {"2", "3", "4"}
+    for row_number, row in enumerate(rows[1:], 1):
+        if len(row) != 11:
+            errors.append(f"{range_name}: row {row_number} has {len(row)} fields")
+            continue
+        if row[0] != str(row_number):
+            errors.append(f"{range_name}: row index {row[0]!r} is not sequential at row {row_number}")
+        if row[1] not in allowed_fc:
+            errors.append(f"{range_name}: row {row_number} uses unsupported function code {row[1]!r}")
+        try:
+            address = int(row[2].split("_", 1)[0])
+            if not 0 <= address <= 65535:
+                errors.append(f"{range_name}: row {row_number} address out of range")
+            slots = _occupied_slots(row[1], row[2], row[3])
+            if not slots:
+                errors.append(f"{range_name}: row {row_number} has no occupied register slots")
+            elif slots & occupied:
+                errors.append(f"{range_name}: row {row_number} overlaps a previous register")
+            occupied.update(slots)
+        except (TypeError, ValueError, KeyError) as exc:
+            errors.append(f"{range_name}: row {row_number} has invalid register coordinates ({exc})")
+        try:
+            scale = float(row[7])
+            if not math.isfinite(scale) or scale == 0:
+                errors.append(f"{range_name}: row {row_number} has invalid scale {row[7]!r}")
+        except ValueError:
+            errors.append(f"{range_name}: row {row_number} has invalid scale {row[7]!r}")
     return errors
 
 
