@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Bender",
+  "range": "Legacy_ISOMETER",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Bender_ISOMETER.csv": {
+      "file": "WebdynSunPM/MET_Bender_ISOMETER.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5f16fd9ab2a73aa7ff8fa7790a73706f156df6fe040a42c4db2423ed8cbe20ad",
+      "size_bytes": 1611,
+      "register_count": 26,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5f16fd9ab2a73aa7ff8fa7790a73706f156df6fe040a42c4db2423ed8cbe20ad",
+          "size_bytes": 1611,
+          "register_count": 26,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Bender_ISOMETER.ini": {
+      "file": "WebdynSun/MET_Bender_ISOMETER.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f56d84cf729fc40d19d82c468b089f263a1b27e7c6dd96ea5a05fabc217ea5f5",
+      "size_bytes": 1520,
+      "register_count": 26,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f56d84cf729fc40d19d82c468b089f263a1b27e7c6dd96ea5a05fabc217ea5f5",
+          "size_bytes": 1520,
+          "register_count": 26,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

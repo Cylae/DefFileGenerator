@@ -1,0 +1,8 @@
+## Historical profile provenance
+
+Recovered the published profile from Git commit `8291c163e4c55049fa7539f8b5e28dddbbb69b7c`. Register and variable content is unchanged.
+
+- CSV source path `production/Inepro/PRO380-MOD-CT_Inepro/MET_Inepro_PRO380-MOD-CT_Inepro.csv`
+- INI source path `production/Inepro/PRO380-MOD-CT_Inepro/MET_Inepro_PRO380-MOD-CT_Inepro.ini`
+- Git CSV blob SHA-256 `ba0f03ba9b67acd33c4672977f90f8432c95ffa6b0f6b91a671720783bf3fd69`
+- Git INI blob SHA-256 `049c2fa4fe5c04246044463d544f6a37ffefdb7e1607c617d8961ee3c8d2f2be`

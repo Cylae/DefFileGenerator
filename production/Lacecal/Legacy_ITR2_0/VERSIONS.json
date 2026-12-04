@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Lacecal",
+  "range": "Legacy_ITR2_0",
+  "updated_at": "2026-12-03T21:23:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Lacecal_ITR2_0.csv": {
+      "file": "WebdynSunPM/MET_Lacecal_ITR2_0.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5a68e91d1b944075c5ca440e48049b34d2e9a2243450e5bb84757db4c00210ae",
+      "size_bytes": 2517,
+      "register_count": 67,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5a68e91d1b944075c5ca440e48049b34d2e9a2243450e5bb84757db4c00210ae",
+          "size_bytes": 2517,
+          "register_count": 67,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Lacecal_ITR2_0.ini": {
+      "file": "WebdynSun/MET_Lacecal_ITR2_0.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "78649ed01361f02bce9a0e4d1d683be0263a0c73d7e423529d7639cf0610c89c",
+      "size_bytes": 2546,
+      "register_count": 67,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "78649ed01361f02bce9a0e4d1d683be0263a0c73d7e423529d7639cf0610c89c",
+          "size_bytes": 2546,
+          "register_count": 67,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

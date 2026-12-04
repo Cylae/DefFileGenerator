@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "MarsEnergy",
+  "range": "LocalController_V7_EMS_Slave247",
+  "updated_at": "2026-12-03T21:16:47+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MarsLocalController_V7.0_EMS_Slave247.csv": {
+      "file": "WebdynSunPM/MarsLocalController_V7.0_EMS_Slave247.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "be8891959a1725ba6b53baa6cd1c08d57135e4ca50b60a9d0290757f91e7ae7f",
+      "size_bytes": 889,
+      "register_count": 12,
+      "updated_at": "2026-12-03T21:16:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "be8891959a1725ba6b53baa6cd1c08d57135e4ca50b60a9d0290757f91e7ae7f",
+          "size_bytes": 889,
+          "register_count": 12,
+          "updated_at": "2026-12-03T21:16:47+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MarsLocalController_V7.0_EMS_Slave247.ini": {
+      "file": "WebdynSun/MarsLocalController_V7.0_EMS_Slave247.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5903c442893e2a2b0758fbb772f1e89e6f4f746e009125f2eaa40ccc342dfc91",
+      "size_bytes": 1153,
+      "register_count": 12,
+      "updated_at": "2026-12-03T21:16:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5903c442893e2a2b0758fbb772f1e89e6f4f746e009125f2eaa40ccc342dfc91",
+          "size_bytes": 1153,
+          "register_count": 12,
+          "updated_at": "2026-12-03T21:16:47+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -34,6 +34,16 @@ FoxESS_P3_H3_Pro_Definitions/**/*.csv text eol=crlf
 X7_Definitions/*.csv text eol=crlf
 X7_Definitions/**/*.csv text eol=crlf
 
+# Preserve the catalogue INI bytes and their recorded SHA-256 across checkouts.
+production/**/*.ini text eol=crlf
+Definitions/**/*.ini text eol=crlf
+tagged_definitions/**/*.ini text eol=crlf
+generated_definitions/**/*.ini text eol=crlf
+MarsRenewable_Definitions/**/*.ini text eol=crlf
+FoxESS_P3_H3_Pro_Definitions/**/*.ini text eol=crlf
+Dyness_DH_Series_Definitions/**/*.ini text eol=crlf
+X7_Definitions/**/*.ini text eol=crlf
+
 # Raw source documents & telemetry captures in sources/ must preserve exact raw bytes and hashes for MANIFEST.json
 sources/** -text
 sources/MANIFEST.json text eol=lf

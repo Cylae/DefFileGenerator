@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Hitachi",
+  "range": "Legacy_50_40",
+  "updated_at": "2026-12-03T21:23:31+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Hitachi_50_40.csv": {
+      "file": "WebdynSunPM/INV_Hitachi_50_40.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "48163ecbd561cff32c2a7fe362a1eec602852298a52bc21bb7f0d5c9688d993e",
+      "size_bytes": 6017,
+      "register_count": 110,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "48163ecbd561cff32c2a7fe362a1eec602852298a52bc21bb7f0d5c9688d993e",
+          "size_bytes": 6017,
+          "register_count": 110,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Hitachi_50_40.ini": {
+      "file": "WebdynSun/INV_Hitachi_50_40.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "461eba27d3b06eed38dd4de6099e3b680a1395bb57cc6c2c1ff307244af29c49",
+      "size_bytes": 4370,
+      "register_count": 110,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "461eba27d3b06eed38dd4de6099e3b680a1395bb57cc6c2c1ff307244af29c49",
+          "size_bytes": 4370,
+          "register_count": 110,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Socomec",
+  "range": "Legacy_COUNTIS_E50-E53",
+  "updated_at": "2026-12-03T21:23:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Socomec_COUNTIS_E50-E53.csv": {
+      "file": "WebdynSunPM/MET_Socomec_COUNTIS_E50-E53.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "997bb882bd596d467944b2d19d1a66298623b714aff9ac11742ae7dfef960a9f",
+      "size_bytes": 7113,
+      "register_count": 141,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "997bb882bd596d467944b2d19d1a66298623b714aff9ac11742ae7dfef960a9f",
+          "size_bytes": 7113,
+          "register_count": 141,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Socomec_COUNTIS_E50-E53.ini": {
+      "file": "WebdynSun/MET_Socomec_COUNTIS_E50-E53.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "ef4f4ee23f3a0854f48ac5e7a483a1028d78087c1b4ebc5875c478a4f3c308ee",
+      "size_bytes": 8985,
+      "register_count": 140,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ef4f4ee23f3a0854f48ac5e7a483a1028d78087c1b4ebc5875c478a4f3c308ee",
+          "size_bytes": 8985,
+          "register_count": 140,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

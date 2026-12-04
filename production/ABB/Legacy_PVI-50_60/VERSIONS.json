@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Legacy_PVI-50_60",
+  "updated_at": "2026-12-03T21:23:27+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_PVI-50_60.csv": {
+      "file": "WebdynSunPM/INV_ABB_PVI-50_60.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "84af03c7383e1a853cf5a768ea1553dd30b9c3565d0a73f98d4212fac36e8557",
+      "size_bytes": 6887,
+      "register_count": 104,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "84af03c7383e1a853cf5a768ea1553dd30b9c3565d0a73f98d4212fac36e8557",
+          "size_bytes": 6887,
+          "register_count": 104,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_PVI-50_60.ini": {
+      "file": "WebdynSun/INV_ABB_PVI-50_60.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "0feeb6724c9ecae87a92495df0de7a63103d5a2b854e418aa115f5913c9c2e9e",
+      "size_bytes": 8191,
+      "register_count": 104,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0feeb6724c9ecae87a92495df0de7a63103d5a2b854e418aa115f5913c9c2e9e",
+          "size_bytes": 8191,
+          "register_count": 104,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

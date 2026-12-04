@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Imesys",
+  "range": "Legacy_PR139FR",
+  "updated_at": "2026-12-03T21:23:31+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Imesys_PR139FR.csv": {
+      "file": "WebdynSunPM/OTH_Imesys_PR139FR.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "bf578c71566f181f64613325bd33d5a3a0c2cb5ccde56de5672015d8d8f9a006",
+      "size_bytes": 3727,
+      "register_count": 57,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bf578c71566f181f64613325bd33d5a3a0c2cb5ccde56de5672015d8d8f9a006",
+          "size_bytes": 3727,
+          "register_count": 57,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Imesys_PR139FR.ini": {
+      "file": "WebdynSun/OTH_Imesys_PR139FR.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "af5d4318d4142a6d76788654fe762255c9a4d7a09b403b2f67ab97941a9c7a40",
+      "size_bytes": 4485,
+      "register_count": 57,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "af5d4318d4142a6d76788654fe762255c9a4d7a09b403b2f67ab97941a9c7a40",
+          "size_bytes": 4485,
+          "register_count": 57,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

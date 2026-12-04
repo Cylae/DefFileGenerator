@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Siel",
+  "range": "Legacy_10_TL_SOLAR_INVERTER",
+  "updated_at": "2026-12-03T21:23:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Siel_10_TL_SOLAR_INVERTER.csv": {
+      "file": "WebdynSunPM/INV_Siel_10_TL_SOLAR_INVERTER.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "84e8bb71e0a443ac3e99524f1b1999afb465dce2dc9b7da00c52b73703666d41",
+      "size_bytes": 808,
+      "register_count": 17,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "84e8bb71e0a443ac3e99524f1b1999afb465dce2dc9b7da00c52b73703666d41",
+          "size_bytes": 808,
+          "register_count": 17,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Siel_10_TL_SOLAR_INVERTER.ini": {
+      "file": "WebdynSun/INV_Siel_10_TL_SOLAR_INVERTER.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c8f3cba7eee5940a7c0aee7f41e7700b48c4e58fa55b2d67769433d4b48c9770",
+      "size_bytes": 881,
+      "register_count": 17,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c8f3cba7eee5940a7c0aee7f41e7700b48c4e58fa55b2d67769433d4b48c9770",
+          "size_bytes": 881,
+          "register_count": 17,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

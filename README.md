@@ -660,7 +660,7 @@ This repository is governed by the **Apollo-Standard Autonomous Constitution** (
 
 > [!IMPORTANT]
 > **Règle absolue de sécurité réseau :**  
-> Toujours demander confirmation explicite à l'utilisateur avant d'écrire, modifier, écraser ou supprimer tout fichier situé sur le partage réseau commun (`\\WDN-FILES.WEBDYN.COM`).
+> Use `\\WDN-FILES.WEBDYN.COM` as a read-only equipment library. Store generated files and working copies locally.
 
 ### Durable Engineering Audit Ledgers (`docs/audit/`):
 - 📋 **[`docs/audit/PLAN.md`](docs/audit/PLAN.md)**: Master engineering mission plan, phases, and milestone verification.
@@ -895,7 +895,7 @@ DefFileGenerator/
 └── docs/                           # Guides, architecture, and audit evidence
 ```
 
-Consult the [directory taxonomy](docs/DIRECTORY_TAXONOMY.md) and [architecture guide](docs/ARCHITECTURE.md) for directory roles and compatibility details.
+Exact historical model profiles retain their published filenames under `Legacy_*` ranges. Their paired definitions and Git provenance travel with each range. [Directory taxonomy](docs/DIRECTORY_TAXONOMY.md) · [Architecture](docs/ARCHITECTURE.md)
 
 ---
 

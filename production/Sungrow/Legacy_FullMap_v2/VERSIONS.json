@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sungrow",
+  "range": "Legacy_FullMap_v2",
+  "updated_at": "2026-12-03T21:23:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_Sungrow_FullMap_v2.csv": {
+      "file": "WebdynSunPM/BAT_Sungrow_FullMap_v2.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "ccf08fbb511fe9a914c1f3a9f938c7eb754f7b45630f1267cc076bae04c18ca8",
+      "size_bytes": 37273,
+      "register_count": 801,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ccf08fbb511fe9a914c1f3a9f938c7eb754f7b45630f1267cc076bae04c18ca8",
+          "size_bytes": 37273,
+          "register_count": 801,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_Sungrow_FullMap_v2.ini": {
+      "file": "WebdynSun/BAT_Sungrow_FullMap_v2.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5a3083cf288db463866fd8f8b884c778bd65f5f00ae6c26ddbf5302234cd35b7",
+      "size_bytes": 37242,
+      "register_count": 801,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5a3083cf288db463866fd8f8b884c778bd65f5f00ae6c26ddbf5302234cd35b7",
+          "size_bytes": 37242,
+          "register_count": 801,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

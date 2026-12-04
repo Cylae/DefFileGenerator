@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "range": "Legacy_MODBUS_SCHNEIDER_NSX",
+  "updated_at": "2026-12-03T21:23:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Schneider_MODBUS_SCHNEIDER_NSX.csv": {
+      "file": "WebdynSunPM/OTH_Schneider_MODBUS_SCHNEIDER_NSX.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "29d701d6dfa82034856f16b70f47776704863222eec5da6ea12833d882069bec",
+      "size_bytes": 549,
+      "register_count": 10,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "29d701d6dfa82034856f16b70f47776704863222eec5da6ea12833d882069bec",
+          "size_bytes": 549,
+          "register_count": 10,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Schneider_MODBUS_SCHNEIDER_NSX.ini": {
+      "file": "WebdynSun/OTH_Schneider_MODBUS_SCHNEIDER_NSX.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "27a862c34b4ecdaa15e14092bbb539863b96930687f60c1f5a29681062a29d7d",
+      "size_bytes": 811,
+      "register_count": 10,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "27a862c34b4ecdaa15e14092bbb539863b96930687f60c1f5a29681062a29d7d",
+          "size_bytes": 811,
+          "register_count": 10,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

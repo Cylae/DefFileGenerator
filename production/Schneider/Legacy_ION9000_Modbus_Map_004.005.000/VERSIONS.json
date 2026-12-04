@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "range": "Legacy_ION9000_Modbus_Map_004.005.000",
+  "updated_at": "2026-12-03T21:23:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Schneider_ION9000_Modbus_Map_004.005.000.csv": {
+      "file": "WebdynSunPM/OTH_Schneider_ION9000_Modbus_Map_004.005.000.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c983bfebb59e1bc2b25097fff119e86a3ff6742413b37ee53b4344fe5d9b74a4",
+      "size_bytes": 276113,
+      "register_count": 3945,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c983bfebb59e1bc2b25097fff119e86a3ff6742413b37ee53b4344fe5d9b74a4",
+          "size_bytes": 276113,
+          "register_count": 3945,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Schneider_ION9000_Modbus_Map_004.005.000.ini": {
+      "file": "WebdynSun/OTH_Schneider_ION9000_Modbus_Map_004.005.000.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "212802e71a799b51544e51e68de6d405584d05aa7fbf8b904c59459dbf82db0c",
+      "size_bytes": 247613,
+      "register_count": 3845,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "212802e71a799b51544e51e68de6d405584d05aa7fbf8b904c59459dbf82db0c",
+          "size_bytes": 247613,
+          "register_count": 3845,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

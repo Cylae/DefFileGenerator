@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Legrand",
+  "range": "Legacy_Trimod",
+  "updated_at": "2026-12-03T21:23:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Legrand_Trimod.csv": {
+      "file": "WebdynSunPM/INV_Legrand_Trimod.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "138c1c0bdc1422253c402d610e0a2dd6bc4529936a80f03dbdb833e362284cbb",
+      "size_bytes": 2172,
+      "register_count": 42,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "138c1c0bdc1422253c402d610e0a2dd6bc4529936a80f03dbdb833e362284cbb",
+          "size_bytes": 2172,
+          "register_count": 42,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Legrand_Trimod.ini": {
+      "file": "WebdynSun/INV_Legrand_Trimod.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "64935ecb0d64688791560e2c393ad88a738e2609df39896751060a8ac60c32ce",
+      "size_bytes": 2260,
+      "register_count": 42,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "64935ecb0d64688791560e2c393ad88a738e2609df39896751060a8ac60c32ce",
+          "size_bytes": 2260,
+          "register_count": 42,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

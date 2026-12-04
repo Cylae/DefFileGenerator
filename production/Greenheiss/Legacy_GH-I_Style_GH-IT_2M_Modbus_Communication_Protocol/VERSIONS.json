@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Greenheiss",
+  "range": "Legacy_GH-I_Style_GH-IT_2M_Modbus_Communication_Protocol",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/COM_Greenheiss_GH-I_Style_GH-IT_2M_Modbus_Communication_Protocol.csv": {
+      "file": "WebdynSunPM/COM_Greenheiss_GH-I_Style_GH-IT_2M_Modbus_Communication_Protocol.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a3e746c7209fbc524ac0dfa52de61fa55b0df00a8380cf1c3cd3f40f1c322605",
+      "size_bytes": 17014,
+      "register_count": 408,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a3e746c7209fbc524ac0dfa52de61fa55b0df00a8380cf1c3cd3f40f1c322605",
+          "size_bytes": 17014,
+          "register_count": 408,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/COM_Greenheiss_GH-I_Style_GH-IT_2M_Modbus_Communication_Protocol.ini": {
+      "file": "WebdynSun/COM_Greenheiss_GH-I_Style_GH-IT_2M_Modbus_Communication_Protocol.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5bf736e3598e2d19084018d49e3e479fc9c5980d223d02504b7bc200fbda6b3e",
+      "size_bytes": 22695,
+      "register_count": 408,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5bf736e3598e2d19084018d49e3e479fc9c5980d223d02504b7bc200fbda6b3e",
+          "size_bytes": 22695,
+          "register_count": 408,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

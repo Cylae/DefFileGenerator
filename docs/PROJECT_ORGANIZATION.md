@@ -90,8 +90,6 @@ Directory validation visits CSV definitions outside range `sources/` directories
 
 ## 6. Catalog Migration Evidence
 
-The staged-layout inventory used `git ls-files` across the eight catalog and bundle roots. It counted each target pair outside `sources/` and checked for `VERSIONS.json` and `sources/README.md`. Each of the 626 production ranges and every indexed range in the other seven roots had all four files.
+The paired migration organized the original 626 production ranges under their manufacturer and model directories. The integrated catalog now contains 1,238 CSV and INI pairs. It retains published historical variants under separate ranges with their original filenames and Git provenance.
 
-The audit run of `python scripts/validate_production.py` accepted 626 of 626 production definitions and returned exit code `0`. The validator also emitted overlap warnings for some shared addresses. Review those warnings alongside the source evidence.
-
-The baseline test suite still included legacy filename and count expectations, including Classic, GoodWe and SMA filenames, Huawei or Kaco aliases, and root-level Mars controller exports. Other failures exposed mismatched mirror bytes, a duplicate SMA battery status tag in a legacy output, and differing expectations for tag assignment. Resolve each using the source evidence and the intended library contract. The audit ledger records the executed results. [Autonomous discovery audit](audit/autonomous-modbus-discovery.md)
+`python scripts/validate_production.py` accepted all 1,238 production pairs and returned exit code 0. Review overlap warnings, source applicability and consumer acceptance alongside this structural result. The audit ledger records the scope and outstanding cross-catalog discrepancies. [Audit ledger](audit/WORKSPACE_AUDIT_2026-12-03.md)

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kehua",
+  "range": "Legacy_Modbus_ThreePhase",
+  "updated_at": "2026-12-03T21:23:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Kehua_Modbus_ThreePhase.csv": {
+      "file": "WebdynSunPM/INV_Kehua_Modbus_ThreePhase.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6323c20469241e47ceb6c79261a31f773ff7f800c46e62283aa0aa9c4306511d",
+      "size_bytes": 1857,
+      "register_count": 33,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6323c20469241e47ceb6c79261a31f773ff7f800c46e62283aa0aa9c4306511d",
+          "size_bytes": 1857,
+          "register_count": 33,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Kehua_Modbus_ThreePhase.ini": {
+      "file": "WebdynSun/INV_Kehua_Modbus_ThreePhase.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d1464cf74e3ab851fd6c81354bb5f251ecd90160f007a9fadcadff7ebb236ec7",
+      "size_bytes": 1906,
+      "register_count": 33,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d1464cf74e3ab851fd6c81354bb5f251ecd90160f007a9fadcadff7ebb236ec7",
+          "size_bytes": 1906,
+          "register_count": 33,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

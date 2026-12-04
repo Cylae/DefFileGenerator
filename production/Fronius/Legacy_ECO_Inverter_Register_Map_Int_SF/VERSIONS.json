@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Legacy_ECO_Inverter_Register_Map_Int_SF",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Fronius_ECO_Inverter_Register_Map_Int_SF.csv": {
+      "file": "WebdynSunPM/INV_Fronius_ECO_Inverter_Register_Map_Int_SF.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "19b37927c3afd881c14d7b54ad32f21f73f7c6eeb4b8df77ffa51f0b13eba67b",
+      "size_bytes": 12777,
+      "register_count": 257,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "19b37927c3afd881c14d7b54ad32f21f73f7c6eeb4b8df77ffa51f0b13eba67b",
+          "size_bytes": 12777,
+          "register_count": 257,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_ECO_Inverter_Register_Map_Int_SF.ini": {
+      "file": "WebdynSun/INV_Fronius_ECO_Inverter_Register_Map_Int_SF.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6f6052184ffb99ae30493fe45d36dee443077f884a14b105732e193cea62f30d",
+      "size_bytes": 10102,
+      "register_count": 251,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6f6052184ffb99ae30493fe45d36dee443077f884a14b105732e193cea62f30d",
+          "size_bytes": 10102,
+          "register_count": 251,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

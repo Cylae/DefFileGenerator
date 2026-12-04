@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Inepro",
+  "range": "Legacy_PRO380-MOD-CT_Inepro",
+  "updated_at": "2026-12-03T21:23:31+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Inepro_PRO380-MOD-CT_Inepro.csv": {
+      "file": "WebdynSunPM/MET_Inepro_PRO380-MOD-CT_Inepro.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9dd3f666fce4c20fe119ee847c450a28471b548d9c45b66486d14017c044edd4",
+      "size_bytes": 1101,
+      "register_count": 24,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9dd3f666fce4c20fe119ee847c450a28471b548d9c45b66486d14017c044edd4",
+          "size_bytes": 1101,
+          "register_count": 24,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Inepro_PRO380-MOD-CT_Inepro.ini": {
+      "file": "WebdynSun/MET_Inepro_PRO380-MOD-CT_Inepro.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9b5d6434b4a9ac7a13f2c80c2a7d624013361123d321236a9f755d8d3a6dc95c",
+      "size_bytes": 1343,
+      "register_count": 24,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9b5d6434b4a9ac7a13f2c80c2a7d624013361123d321236a9f755d8d3a6dc95c",
+          "size_bytes": 1343,
+          "register_count": 24,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

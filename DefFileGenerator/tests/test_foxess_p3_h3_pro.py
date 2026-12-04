@@ -14,6 +14,7 @@ import unittest
 from pathlib import Path
 
 from DefFileGenerator.def_gen import Generator
+from DefFileGenerator.range_consolidator import is_legacy_range
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 PROD_FOX_DIR = REPO_ROOT / "production" / "FoxESS"
@@ -60,14 +61,21 @@ class TestFoxESSP3H3Pro(unittest.TestCase):
         """Verify FoxESS contains exactly the 9 consolidated ranges with 1 CSV and 1 INI each."""
         for root_fox in (PROD_FOX_DIR, FOX_BUNDLE_DIR):
             actual = {d.name for d in root_fox.iterdir() if d.is_dir()}
-            self.assertEqual(actual, EXPECTED_CONSOLIDATED_RANGES, f"Mismatch in {root_fox}")
+            historical = {name for name in actual if is_legacy_range(root_fox / name)}
+            if root_fox == PROD_FOX_DIR:
+                self.assertEqual(len(historical), 18)
+            else:
+                self.assertEqual(historical, set())
+            self.assertEqual(
+                actual, EXPECTED_CONSOLIDATED_RANGES | historical, f"Mismatch in {root_fox}"
+            )
             for deprecated in DEPRECATED_DUPLICATE_RANGES:
                 self.assertFalse(
                     (root_fox / deprecated).exists(),
                     f"Deprecated duplicate remains: {root_fox / deprecated}",
                 )
 
-            for rng in EXPECTED_CONSOLIDATED_RANGES:
+            for rng in actual:
                 csvs = list((root_fox / rng / "WebdynSunPM").glob("*.csv"))
                 inis = list((root_fox / rng / "WebdynSun").glob("*.ini"))
                 self.assertEqual(

@@ -13,7 +13,7 @@ Source documentation and traceability manifest for **ICPDAS / M7028**.
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
 | `WebdynSun/OTH_ICPDAS_M7028_Generic.ini` | `WebdynSun` | `v1.0.0` | 70 | `20ef017b16246492` |
-| `WebdynSunPM/OTH_ICPDAS_M7028_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 70 | `4789ff51cedeff26` |
+| `WebdynSunPM/OTH_ICPDAS_M7028_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 70 | `6566104f75151047` |
 
 ## Generated Definition Files
 

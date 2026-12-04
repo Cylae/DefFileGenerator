@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "AlroSolar",
+  "range": "Legacy_Alro_BMS",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_AlroSolar_Alro_BMS.csv": {
+      "file": "WebdynSunPM/BAT_AlroSolar_Alro_BMS.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a5e213d090b8a2158fd2826065fe59ff06e2218c6e23fcd21697e82617cb30ea",
+      "size_bytes": 6705,
+      "register_count": 114,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a5e213d090b8a2158fd2826065fe59ff06e2218c6e23fcd21697e82617cb30ea",
+          "size_bytes": 6705,
+          "register_count": 114,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_AlroSolar_Alro_BMS.ini": {
+      "file": "WebdynSun/BAT_AlroSolar_Alro_BMS.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a7516fd934c871897b2aaaf7f7e9f742dd8ed9e2792dbf2e3ba14ec407b308ff",
+      "size_bytes": 6710,
+      "register_count": 114,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a7516fd934c871897b2aaaf7f7e9f742dd8ed9e2792dbf2e3ba14ec407b308ff",
+          "size_bytes": 6710,
+          "register_count": 114,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

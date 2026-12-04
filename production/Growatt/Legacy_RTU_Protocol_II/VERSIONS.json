@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Growatt",
+  "range": "Legacy_RTU_Protocol_II",
+  "updated_at": "2026-12-03T21:23:31+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Growatt_RTU_Protocol_II.csv": {
+      "file": "WebdynSunPM/INV_Growatt_RTU_Protocol_II.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f751bf7abadafa6a4dd392d60d2444d99d17f64574d0b72e9dd10c41760a4fc1",
+      "size_bytes": 3384,
+      "register_count": 49,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f751bf7abadafa6a4dd392d60d2444d99d17f64574d0b72e9dd10c41760a4fc1",
+          "size_bytes": 3384,
+          "register_count": 49,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Growatt_RTU_Protocol_II.ini": {
+      "file": "WebdynSun/INV_Growatt_RTU_Protocol_II.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "bbf3ad9b84a0f6085d18335dd7f2ef7d89c9c4c8cf02fd4e86e4bfa117672def",
+      "size_bytes": 3028,
+      "register_count": 49,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bbf3ad9b84a0f6085d18335dd7f2ef7d89c9c4c8cf02fd4e86e4bfa117672def",
+          "size_bytes": 3028,
+          "register_count": 49,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

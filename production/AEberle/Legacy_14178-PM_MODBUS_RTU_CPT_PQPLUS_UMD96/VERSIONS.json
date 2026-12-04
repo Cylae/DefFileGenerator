@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "AEberle",
+  "range": "Legacy_14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_AEberle_14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv": {
+      "file": "WebdynSunPM/MET_AEberle_14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "95df302fded1f539598d4c00f45335272a171805f1ad6852f225f94e1443aafb",
+      "size_bytes": 7180,
+      "register_count": 126,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "95df302fded1f539598d4c00f45335272a171805f1ad6852f225f94e1443aafb",
+          "size_bytes": 7180,
+          "register_count": 126,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_AEberle_14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.ini": {
+      "file": "WebdynSun/MET_AEberle_14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6cc1957c1b7c3ba773ec962281c613847338be6e2f7e405afb593f34e82363c0",
+      "size_bytes": 7319,
+      "register_count": 80,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6cc1957c1b7c3ba773ec962281c613847338be6e2f7e405afb593f34e82363c0",
+          "size_bytes": 7319,
+          "register_count": 80,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "KippZonen",
+  "range": "Legacy_RT1",
+  "updated_at": "2026-12-03T21:23:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_KippZonen_RT1.csv": {
+      "file": "WebdynSunPM/SEN_KippZonen_RT1.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a7a5848f88ed48e33e64d50251580325f6ef36c8ad9423ec683c802b63531ac9",
+      "size_bytes": 763,
+      "register_count": 15,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a7a5848f88ed48e33e64d50251580325f6ef36c8ad9423ec683c802b63531ac9",
+          "size_bytes": 763,
+          "register_count": 15,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_KippZonen_RT1.ini": {
+      "file": "WebdynSun/SEN_KippZonen_RT1.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f48c2c971cbd46f4e9038637ae862f39765d327a6047b1982225020b4390cb8c",
+      "size_bytes": 958,
+      "register_count": 15,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f48c2c971cbd46f4e9038637ae862f39765d327a6047b1982225020b4390cb8c",
+          "size_bytes": 958,
+          "register_count": 15,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Legacy_Verto_4MPPT",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Fronius_Verto_4MPPT.csv": {
+      "file": "WebdynSunPM/INV_Fronius_Verto_4MPPT.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "599e88cb0bee4a51e62b3ab3016725fb26ab74f6eb438a03ed7dc819e9f99ccd",
+      "size_bytes": 15130,
+      "register_count": 299,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "599e88cb0bee4a51e62b3ab3016725fb26ab74f6eb438a03ed7dc819e9f99ccd",
+          "size_bytes": 15130,
+          "register_count": 299,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_Verto_4MPPT.ini": {
+      "file": "WebdynSun/INV_Fronius_Verto_4MPPT.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1a034fc4742d284deb8b8987434e7ac40d317810e14ed0a353c4aab1da61c052",
+      "size_bytes": 12637,
+      "register_count": 293,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1a034fc4742d284deb8b8987434e7ac40d317810e14ed0a353c4aab1da61c052",
+          "size_bytes": 12637,
+          "register_count": 293,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

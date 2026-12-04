@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ZeverSolar",
+  "range": "Legacy_Modbus",
+  "updated_at": "2026-12-03T21:23:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ZeverSolar_Modbus.csv": {
+      "file": "WebdynSunPM/INV_ZeverSolar_Modbus.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b52f1cdbe3e0afdf9e2af3fe2aad7daa4aa3706324f289c2609093cef5826498",
+      "size_bytes": 3522,
+      "register_count": 75,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b52f1cdbe3e0afdf9e2af3fe2aad7daa4aa3706324f289c2609093cef5826498",
+          "size_bytes": 3522,
+          "register_count": 75,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ZeverSolar_Modbus.ini": {
+      "file": "WebdynSun/INV_ZeverSolar_Modbus.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "74225453f1dc401eefaea7635b52d815e21c632777b10e156feaf247fc83ffd7",
+      "size_bytes": 3482,
+      "register_count": 75,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "74225453f1dc401eefaea7635b52d815e21c632777b10e156feaf247fc83ffd7",
+          "size_bytes": 3482,
+          "register_count": 75,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "PhoenixContact",
+  "range": "Legacy_EEM-MA600",
+  "updated_at": "2026-12-03T21:23:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_PhoenixContact_EEM-MA600.csv": {
+      "file": "WebdynSunPM/MET_PhoenixContact_EEM-MA600.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "ecfd4f72820fab71e46626c5b038651494a83a9a309061e91ac3821e6e0b39c6",
+      "size_bytes": 4132,
+      "register_count": 87,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ecfd4f72820fab71e46626c5b038651494a83a9a309061e91ac3821e6e0b39c6",
+          "size_bytes": 4132,
+          "register_count": 87,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_PhoenixContact_EEM-MA600.ini": {
+      "file": "WebdynSun/MET_PhoenixContact_EEM-MA600.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5ffd826b4c15cf2f8e6139b5e1491805a07f4f7dc1b76d24673dce11332f100c",
+      "size_bytes": 4339,
+      "register_count": 87,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5ffd826b4c15cf2f8e6139b5e1491805a07f4f7dc1b76d24673dce11332f100c",
+          "size_bytes": 4339,
+          "register_count": 87,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "AlroSolar",
+  "range": "Legacy_EMS_Definition",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_AlroSolar_EMS_Definition.csv": {
+      "file": "WebdynSunPM/OTH_AlroSolar_EMS_Definition.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "1a6d9f0a77db0969867dffcc158b79dc942e9575ba787f2c42844a8f90dc4752",
+      "size_bytes": 6591,
+      "register_count": 167,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1a6d9f0a77db0969867dffcc158b79dc942e9575ba787f2c42844a8f90dc4752",
+          "size_bytes": 6591,
+          "register_count": 167,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_AlroSolar_EMS_Definition.ini": {
+      "file": "WebdynSun/OTH_AlroSolar_EMS_Definition.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "677dec84161ce4ad169ebac226d6a4652224d7aea6e2eac28be2ccf02e2341c8",
+      "size_bytes": 6054,
+      "register_count": 167,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "677dec84161ce4ad169ebac226d6a4652224d7aea6e2eac28be2ccf02e2341c8",
+          "size_bytes": 6054,
+          "register_count": 167,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

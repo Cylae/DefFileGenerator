@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Growatt",
+  "range": "Legacy_Modbus",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Growatt_Modbus.csv": {
+      "file": "WebdynSunPM/INV_Growatt_Modbus.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "2afff5647f53ecac2f24f345720650399f88e0c6054d5398aeb7778f0307dd9e",
+      "size_bytes": 980,
+      "register_count": 25,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2afff5647f53ecac2f24f345720650399f88e0c6054d5398aeb7778f0307dd9e",
+          "size_bytes": 980,
+          "register_count": 25,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Growatt_Modbus.ini": {
+      "file": "WebdynSun/INV_Growatt_Modbus.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6055d1127c66f3acd7bf2c2bed6896c6d57b583447ed8531615878862ae0b7ef",
+      "size_bytes": 1149,
+      "register_count": 25,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6055d1127c66f3acd7bf2c2bed6896c6d57b583447ed8531615878862ae0b7ef",
+          "size_bytes": 1149,
+          "register_count": 25,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

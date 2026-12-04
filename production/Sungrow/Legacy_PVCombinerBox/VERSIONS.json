@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sungrow",
+  "range": "Legacy_PVCombinerBox",
+  "updated_at": "2026-12-03T21:23:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Sungrow_PVCombinerBox.csv": {
+      "file": "WebdynSunPM/INV_Sungrow_PVCombinerBox.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7b28f74408bb4070002225d45a012d6f223d4af11e3348dcfd0734f7fd6e3004",
+      "size_bytes": 3170,
+      "register_count": 64,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7b28f74408bb4070002225d45a012d6f223d4af11e3348dcfd0734f7fd6e3004",
+          "size_bytes": 3170,
+          "register_count": 64,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Sungrow_PVCombinerBox.ini": {
+      "file": "WebdynSun/INV_Sungrow_PVCombinerBox.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "533983029d2b6da925d984629baa580d0d08292e44a2d1534915f21f83270e38",
+      "size_bytes": 3438,
+      "register_count": 64,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "533983029d2b6da925d984629baa580d0d08292e44a2d1534915f21f83270e38",
+          "size_bytes": 3438,
+          "register_count": 64,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

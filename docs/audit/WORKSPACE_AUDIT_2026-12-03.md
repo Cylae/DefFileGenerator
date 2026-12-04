@@ -135,3 +135,21 @@ The first two native merge attempts hit Windows path-length and time-limit failu
 The remaining failures concern historical paths and equipment contracts, mirror contents, and inventory thresholds. The consolidated production index has 314 inverter files where the legacy test requires 323. Three upstream cache tests require a production inventory of at least 1,000 files, and the paired inventory has 626. The preceding 0.5.0 tree contains a specific 464-register SMA STP 125-70 profile. The consolidated Core2 profile has 1,490 rows and a different model header. Reinstating an alias to the latter would obscure the missing exact-model profile.
 
 Phase A is INCOMPLETE_REWORK. Phase B is COMPLETE as a design. The integration result is retained on local branch `audit/integrate-tree-20261203`. Publication awaits successful release gates.
+
+### Catalog compatibility and consolidation
+
+Recovered 612 production pairs and restored historical variants across the designated catalog roots and the Mars delivery bundle. Restored files retain their published filenames under separate ranges. Their notes pin the historical Git blobs. The SMA SC2xxx CSV preserves the transformer temperature row at register 30955 and removes its incorrect battery-state tag. The source refresh preserves provenance, and consolidation preserves `Legacy_*` ranges and leaves their contents in place.
+
+The recovery checked register-level duplication and reserved names before restoring the wider production inventory. It excluded profiles with unresolved collisions, non-release names and path-length problems. The production library now contains 1,238 CSV and INI pairs, including 594 names classified by the inverter prefix. The compatibility inventory retains unsupported mirror conflicts for explicit source reconciliation.
+
+| Check | State | Observed result |
+| --- | --- | --- |
+| `python scripts/validate_production.py` | EXECUTED_PASS | 1,238 of 1,238 paired profiles. |
+| `python -m pytest -q --tb=short --basetemp <temp>/dfi-compat-validation --cov=DefFileGenerator --cov=web --cov-report=term --cov-report=xml` | EXECUTED_FAIL | 5,066 passed, 7 failed, 5 skipped, 4 warnings, and 581 passing subtests in 333.83 seconds. Line coverage 76.62%, branch coverage 71.73%. Recorded before the final legacy path and FoxESS verification updates. |
+| `python -m pytest -q --tb=short -p no:cacheprovider --basetemp <temp>/dfi-latest-focused DefFileGenerator/tests/test_versioning.py DefFileGenerator/tests/test_paired_catalog_metadata.py DefFileGenerator/tests/test_webdynsun_ini.py DefFileGenerator/tests/test_foxess_p3_h3_pro.py` | EXECUTED_PASS | 27 passed, including both FoxESS assertions that failed in the prior complete run. |
+| `python -m mypy --strict --follow-imports=silent DefFileGenerator/discovery DefFileGenerator/tests/test_discovery_audit_regressions.py DefFileGenerator/tests/test_paired_catalog_metadata.py` | EXECUTED_PASS | 13 checked source files. |
+| `uv build --project <integration> --python <installed-python> --no-build-isolation --offline --out-dir <temp>/dfi-compat-dist` | EXECUTED_PASS | 0.5.0 wheel and sdist built before the final range path correction. |
+
+Remaining catalog findings include ABB PVS100/120 (1,143 versus 986 rows), Carlo Gavazzi EM210 (115 versus 230 rows and different function/type entries), Huawei V4 (missing in the compatibility library, 414 versus 365 rows in the staging mirrors), Kaco NX1 (different tags and actions) and Sungrow LC3000 (1,832 versus 916 rows). Treat them as unresolved applicability and promotion decisions until row-level documentation confirms which bytes should be synchronized. No conflicting register map was overwritten.
+
+Phase A remains INCOMPLETE_REWORK. Phase B remains complete as a design. The integration branch is available for review while the release gates for `main` remain open.

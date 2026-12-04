@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "Legacy_Sens_IO_16DI",
+  "updated_at": "2026-12-03T21:23:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Webdyn_Sens_IO_16DI.csv": {
+      "file": "WebdynSunPM/OTH_Webdyn_Sens_IO_16DI.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "2fc15fde8035160fe9ad41069906f096357a3189259a2a4d926ae51fa4ddf97f",
+      "size_bytes": 3892,
+      "register_count": 60,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2fc15fde8035160fe9ad41069906f096357a3189259a2a4d926ae51fa4ddf97f",
+          "size_bytes": 3892,
+          "register_count": 60,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Webdyn_Sens_IO_16DI.ini": {
+      "file": "WebdynSun/OTH_Webdyn_Sens_IO_16DI.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2209f6745e69a52cdd3ffd314de1cc2fe940cb34c0f2ef20d300453e4e756b55",
+      "size_bytes": 3163,
+      "register_count": 60,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2209f6745e69a52cdd3ffd314de1cc2fe940cb34c0f2ef20d300453e4e756b55",
+          "size_bytes": 3163,
+          "register_count": 60,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

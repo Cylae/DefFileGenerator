@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SESAutomation",
+  "range": "Legacy_WT-485-PRO",
+  "updated_at": "2026-12-03T21:23:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_SESAutomation_WT-485-PRO.csv": {
+      "file": "WebdynSunPM/SEN_SESAutomation_WT-485-PRO.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "edc70244f2ae6f9badf1a4ac7409a0696291482c1d6691ea17740b7e043d3afd",
+      "size_bytes": 538,
+      "register_count": 10,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "edc70244f2ae6f9badf1a4ac7409a0696291482c1d6691ea17740b7e043d3afd",
+          "size_bytes": 538,
+          "register_count": 10,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_SESAutomation_WT-485-PRO.ini": {
+      "file": "WebdynSun/SEN_SESAutomation_WT-485-PRO.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d20289767f55f89462cd7b6d475ee21b2fe4a12533b1d2de2998ec9a8a1f7503",
+      "size_bytes": 886,
+      "register_count": 10,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d20289767f55f89462cd7b6d475ee21b2fe4a12533b1d2de2998ec9a8a1f7503",
+          "size_bytes": 886,
+          "register_count": 10,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

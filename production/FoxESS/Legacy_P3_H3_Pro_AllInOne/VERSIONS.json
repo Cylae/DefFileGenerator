@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "FoxESS",
+  "range": "Legacy_P3_H3_Pro_AllInOne",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_FoxESS_P3_H3_Pro_AllInOne.csv": {
+      "file": "WebdynSunPM/INV_FoxESS_P3_H3_Pro_AllInOne.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b6a78fcce10ac9657a2aa53d09b74be5a6253419276d855571858fb7b7b0f8b9",
+      "size_bytes": 85299,
+      "register_count": 1233,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b6a78fcce10ac9657a2aa53d09b74be5a6253419276d855571858fb7b7b0f8b9",
+          "size_bytes": 85299,
+          "register_count": 1233,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_FoxESS_P3_H3_Pro_AllInOne.ini": {
+      "file": "WebdynSun/INV_FoxESS_P3_H3_Pro_AllInOne.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "fd08ccf8a4ec74a38402ad460f405e2a87df8671ae22856de3b5b9364389ce6f",
+      "size_bytes": 92253,
+      "register_count": 1233,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "fd08ccf8a4ec74a38402ad460f405e2a87df8671ae22856de3b5b9364389ce6f",
+          "size_bytes": 92253,
+          "register_count": 1233,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

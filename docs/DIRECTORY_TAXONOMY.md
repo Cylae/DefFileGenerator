@@ -27,7 +27,7 @@ A canonical range in any of these roots has the following layout.
     └── <available manufacturer documentation and optional NOTES.md>
 ```
 
-The target filenames use the range stem. The source README records local provenance and may describe missing evidence. The range ledger tracks hashes and versions for the generated files. Use the actual directory and filename casing in paths. [Range versioning](../DefFileGenerator/versioning.py)
+Generated Generic profiles use the range stem. A `Legacy_*` range retains the historical CSV and INI filenames. Its `sources/NOTES.md` records the originating Git commit, paths, and content hashes. Catalog maintenance preserves these ranges as standalone profiles and leaves their source material in place. The Generic generator uses its own source resolution. The source README records local provenance and may describe missing evidence. The range ledger tracks hashes and versions for the generated files. Use the actual directory and filename casing in paths. [Range versioning](../DefFileGenerator/versioning.py)
 
 ## Other repository areas
 
@@ -45,6 +45,6 @@ The target filenames use the range stem. The source README records local provena
 ## Source and compatibility rules
 
 - Store source documents under `sources/`. The root archive supplies local source material. The per-range `sources/` directory records the evidence available with that range. Catalog discovery excludes range source CSVs from its definition results.
-- Shared storage at `\\WDN-FILES.WEBDYN.COM` requires explicit user authorization before any write, replacement, move or deletion there.
-- Use the catalog root and the relative path together when selecting a definition in the Web Studio. Legacy filename lookup still exists. Reorganized filenames and retired variants can require an explicit compatibility mapping after confirming the equipment identity.
+- Shared storage at `\\WDN-FILES.WEBDYN.COM` is read-only. Write generated outputs and temporary copies to local storage.
+- Use the catalog root and the relative path together when selecting a definition in the Web Studio. Exact historical filenames can also resolve through the legacy filename lookup. Check the range and device identity when the catalog contains several variants.
 - Compare output bytes, register coverage and source evidence before replacing a definition with a file from another catalog. Run the production verifier for format and companion-file checks. [Project organization](PROJECT_ORGANIZATION.md#5-validation--maintenance-commands)

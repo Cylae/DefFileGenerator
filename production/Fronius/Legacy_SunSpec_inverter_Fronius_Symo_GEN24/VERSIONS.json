@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Legacy_SunSpec_inverter_Fronius_Symo_GEN24",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Fronius_SunSpec_inverter_Fronius_Symo_GEN24.csv": {
+      "file": "WebdynSunPM/INV_Fronius_SunSpec_inverter_Fronius_Symo_GEN24.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f6ad0ec4e6e77e539d3f92265204bba9c392d6f26ef271d639097672a31727bb",
+      "size_bytes": 12289,
+      "register_count": 223,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f6ad0ec4e6e77e539d3f92265204bba9c392d6f26ef271d639097672a31727bb",
+          "size_bytes": 12289,
+          "register_count": 223,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_SunSpec_inverter_Fronius_Symo_GEN24.ini": {
+      "file": "WebdynSun/INV_Fronius_SunSpec_inverter_Fronius_Symo_GEN24.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "90bbdc194322b8d93150825496a404dbe2cf95f131de4cc775b8192cf4a2f4a4",
+      "size_bytes": 9780,
+      "register_count": 217,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "90bbdc194322b8d93150825496a404dbe2cf95f131de4cc775b8192cf4a2f4a4",
+          "size_bytes": 9780,
+          "register_count": 217,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

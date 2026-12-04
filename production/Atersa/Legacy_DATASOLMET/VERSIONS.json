@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Atersa",
+  "range": "Legacy_DATASOLMET",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Atersa_DATASOLMET.csv": {
+      "file": "WebdynSunPM/SEN_Atersa_DATASOLMET.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6288e0612be6129a3dd62d2941bb17782a55bc6596a25f0270d5ce059ec43946",
+      "size_bytes": 401,
+      "register_count": 5,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6288e0612be6129a3dd62d2941bb17782a55bc6596a25f0270d5ce059ec43946",
+          "size_bytes": 401,
+          "register_count": 5,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Atersa_DATASOLMET.ini": {
+      "file": "WebdynSun/SEN_Atersa_DATASOLMET.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4ee088eec38cd30e4d157a2cb4b95d39faddb7487c038bff0a8f74a82f022bd0",
+      "size_bytes": 646,
+      "register_count": 5,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4ee088eec38cd30e4d157a2cb4b95d39faddb7487c038bff0a8f74a82f022bd0",
+          "size_bytes": 646,
+          "register_count": 5,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

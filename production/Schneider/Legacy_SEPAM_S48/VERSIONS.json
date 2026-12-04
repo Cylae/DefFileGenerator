@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "range": "Legacy_SEPAM_S48",
+  "updated_at": "2026-12-03T21:23:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Schneider_SEPAM_S48.csv": {
+      "file": "WebdynSunPM/MET_Schneider_SEPAM_S48.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f7d280ff14a5c0da6b0552a3589c38f950be34eb4cae919c6e35affc8401874c",
+      "size_bytes": 1939,
+      "register_count": 31,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f7d280ff14a5c0da6b0552a3589c38f950be34eb4cae919c6e35affc8401874c",
+          "size_bytes": 1939,
+          "register_count": 31,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Schneider_SEPAM_S48.ini": {
+      "file": "WebdynSun/MET_Schneider_SEPAM_S48.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8b71678112f0f44a6e32fb528c827fbe8382cfdc1986dd385e51fe10e9a8b913",
+      "size_bytes": 1827,
+      "register_count": 31,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8b71678112f0f44a6e32fb528c827fbe8382cfdc1986dd385e51fe10e9a8b913",
+          "size_bytes": 1827,
+          "register_count": 31,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

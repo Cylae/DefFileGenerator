@@ -35,6 +35,7 @@ from DefFileGenerator.production_governor import verify_file_pillars
 from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini, verify_webdynsun_ini
 
 VALID_PREFIXES = ("INV", "MET", "SEN", "BAT", "COM", "OTH")
+LEGACY_RANGE_PREFIX = "Legacy_"
 PREFIX_PRIORITY: dict[str, int] = {
     "INV": 6,
     "BAT": 5,
@@ -260,6 +261,9 @@ def canonical_range(mfg: str, filename: str, model_hdr: str = "") -> str:
 
     u = rest.upper()
 
+    if mfg == "Huawei" and u == "SMARTLOGGER_GENERIC" and parts[0].upper() == "INV":
+        return "SmartLogger_Inverter"
+
     if mfg == "MarsEnergy":
         if (
             "ALLINONE" in u
@@ -412,9 +416,10 @@ def canonical_range(mfg: str, filename: str, model_hdr: str = "") -> str:
         flags=re.IGNORECASE,
     )
     tokens = [t for t in clean.split("_") if t]
-    if not tokens:
-        return safe_dir_token(model_hdr or "General")
-    return safe_dir_token("_".join(tokens[:2]))
+    range_name = safe_dir_token("_".join(tokens[:2]) if tokens else model_hdr or "General")
+    if is_legacy_range(Path(range_name)):
+        return range_name.replace("_", "-")
+    return range_name
 
 
 def _parse_addr_int(addr_part: str) -> int | None:
@@ -725,6 +730,15 @@ PROTECTED_INTENTIONAL_RANGES: dict[str, frozenset[str]] = {
 }
 
 
+def is_legacy_range(range_dir: Path) -> bool:
+    """Identify a standalone catalog range that preserves an earlier release."""
+    return range_dir.name.casefold().startswith(LEGACY_RANGE_PREFIX.casefold())
+
+
+def _is_legacy_range_csv(csv_path: Path) -> bool:
+    return csv_path.parent.name == "WebdynSunPM" and is_legacy_range(csv_path.parent.parent)
+
+
 def collapse_exact_duplicate_ranges(root_dir: Path) -> int:
     """Remove cross-range exact-body duplicates under the same manufacturer."""
     if not root_dir.is_dir():
@@ -734,7 +748,7 @@ def collapse_exact_duplicate_ranges(root_dir: Path) -> int:
         protected = PROTECTED_INTENTIONAL_RANGES.get(mfg_dir.name, frozenset())
         by_digest: dict[str, list[Path]] = defaultdict(list)
         for rng_dir in sorted(d for d in mfg_dir.iterdir() if d.is_dir()):
-            if rng_dir.name in protected:
+            if is_legacy_range(rng_dir) or rng_dir.name in protected:
                 continue
             csvs = list((rng_dir / "WebdynSunPM").glob("*.csv"))
             if len(csvs) != 1:
@@ -757,7 +771,7 @@ def consolidate_directory(
     generate_ini: bool = True,
     dedup_cross_range: bool = True,
 ) -> dict[str, int]:
-    """Consolidate an entire catalog root into 1 Generic CSV + .ini per Manufacturer/Range."""
+    """Consolidate catalog ranges and preserve standalone legacy model profiles."""
     stats = {
         "input_csvs": 0,
         "ranges": 0,
@@ -771,8 +785,26 @@ def consolidate_directory(
     all_csvs = sorted(p for p in root_dir.rglob("*.csv") if "sources" not in p.parts)
     stats["input_csvs"] = len(all_csvs)
 
+    def inside_legacy_range(path: Path) -> bool:
+        relative = path.relative_to(root_dir)
+        return (
+            len(relative.parts) > 2 or (len(relative.parts) == 2 and path.is_dir())
+        ) and is_legacy_range(Path(relative.parts[1]))
+
     buckets: dict[tuple[str, str], list[Path]] = defaultdict(list)
+    legacy_ranges: set[Path] = set()
     for csv_path in all_csvs:
+        if inside_legacy_range(csv_path) and not _is_legacy_range_csv(csv_path):
+            continue
+        if _is_legacy_range_csv(csv_path):
+            range_dir = csv_path.parent.parent
+            legacy_ranges.add(range_dir)
+            stats["output_csvs"] += 1
+            if generate_ini:
+                ini_path = range_dir / "WebdynSun" / csv_path.with_suffix(".ini").name
+                if ini_path.is_file() and verify_webdynsun_ini(ini_path)[0]:
+                    stats["ini_valid"] += 1
+            continue
         hdr, _ = _read_csv_rows(csv_path)
         hdr_mfg = hdr[2] if len(hdr) > 2 else ""
         hdr_model = hdr[3] if len(hdr) > 3 else ""
@@ -799,8 +831,12 @@ def consolidate_directory(
                     shutil.copy2(str(csv_path), str(dest_csv))
         buckets[(mfg, rng)].append(dest_csv)
 
+    stats["ranges"] = len(legacy_ranges)
+
     # Clean old misplaced .ini files and empty directories
     for ini_old in sorted(p for p in root_dir.rglob("*.ini") if "sources" not in p.parts):
+        if inside_legacy_range(ini_old):
+            continue
         if ini_old.parent.name != "WebdynSun":
             try:
                 os.chmod(ini_old, stat.S_IWRITE)
@@ -822,6 +858,8 @@ def consolidate_directory(
     # Remove orphaned range directories lacking WebdynSunPM/*.csv
     for mfg_dir in sorted(d for d in root_dir.iterdir() if d.is_dir()):
         for rng_dir in sorted(d for d in mfg_dir.iterdir() if d.is_dir()):
+            if is_legacy_range(rng_dir):
+                continue
             wpm_dir = rng_dir / "WebdynSunPM"
             if not wpm_dir.is_dir() or not any(wpm_dir.glob("*.csv")):
                 shutil.rmtree(rng_dir, ignore_errors=True)
@@ -829,7 +867,7 @@ def consolidate_directory(
             mfg_dir.rmdir()
 
     for d in sorted([p for p in root_dir.rglob("*") if p.is_dir()], reverse=True):
-        if "sources" in d.parts:
+        if "sources" in d.parts or inside_legacy_range(d):
             continue
         try:
             if not any(d.iterdir()):
@@ -900,6 +938,7 @@ def resolve_consolidated_source(
     Checks fast O(1) paths across *preferred_subdirs* (`<sub_dir>/<filename>`,
     `<sub_dir>/<Mfg>/<filename>`, `<sub_dir>/<Mfg>/<Range>/WebdynSunPM/*.csv`),
     then fuzzy token matches under the canonical manufacturer directory before *network_path*.
+    Standalone legacy model profiles are published assets and are excluded from generation inputs.
     """
     from DefFileGenerator.io_utils import iter_definition_csvs
 
@@ -930,13 +969,15 @@ def resolve_consolidated_source(
             if not mfg_dir.is_dir():
                 continue
             exact_hits = [
-                p for p in mfg_dir.rglob(safe_name) if "sources" not in p.parts and p.is_file()
+                p
+                for p in mfg_dir.rglob(safe_name)
+                if "sources" not in p.parts and p.is_file() and not _is_legacy_range_csv(p)
             ]
             if exact_hits:
                 return exact_hits[0]
             rng = canonical_range(mfg, safe_name)
             wpm_dir = mfg_dir / rng / "WebdynSunPM"
-            if wpm_dir.is_dir():
+            if wpm_dir.is_dir() and not is_legacy_range(wpm_dir.parent):
                 cands = sorted(wpm_dir.glob("*.csv"))
                 if cands:
                     if req_prefix:
@@ -961,6 +1002,8 @@ def resolve_consolidated_source(
             if not mfg_dir.is_dir():
                 continue
             for csv_path in iter_definition_csvs(mfg_dir):
+                if _is_legacy_range_csv(csv_path):
+                    continue
                 cand_tokens = _extract_model_tokens(
                     f"{csv_path.parent.parent.name}_{csv_path.stem}", mfg.lower()
                 )

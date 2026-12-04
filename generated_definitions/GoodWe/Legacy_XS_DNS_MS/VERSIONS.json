@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "range": "Legacy_XS_DNS_MS",
+  "updated_at": "2026-12-03T21:16:46+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Goodwe_XS_DNS_MS.csv": {
+      "file": "WebdynSunPM/INV_Goodwe_XS_DNS_MS.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5e4ba97d52886aedac9657c74a2acf2d38c73a4b7401ae687743c18bf680efbb",
+      "size_bytes": 3422,
+      "register_count": 50,
+      "updated_at": "2026-12-03T21:16:46+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5e4ba97d52886aedac9657c74a2acf2d38c73a4b7401ae687743c18bf680efbb",
+          "size_bytes": 3422,
+          "register_count": 50,
+          "updated_at": "2026-12-03T21:16:46+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Goodwe_XS_DNS_MS.ini": {
+      "file": "WebdynSun/INV_Goodwe_XS_DNS_MS.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2f66557ace63b0e646095668237eb8897cec5b8879ec0dc39c2aa35a0143559a",
+      "size_bytes": 3246,
+      "register_count": 50,
+      "updated_at": "2026-12-03T21:16:46+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2f66557ace63b0e646095668237eb8897cec5b8879ec0dc39c2aa35a0143559a",
+          "size_bytes": 3246,
+          "register_count": 50,
+          "updated_at": "2026-12-03T21:16:46+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

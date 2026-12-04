@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Janitza",
+  "range": "Legacy_MODBUS_UMG-104_Janitza_RTU",
+  "updated_at": "2026-12-03T21:23:31+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Janitza_MODBUS_UMG-104_Janitza_RTU.csv": {
+      "file": "WebdynSunPM/MET_Janitza_MODBUS_UMG-104_Janitza_RTU.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c24df6072032300cd1e09992cddb672a9ece8f18a67786417a28f98ec9597d29",
+      "size_bytes": 2496,
+      "register_count": 61,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c24df6072032300cd1e09992cddb672a9ece8f18a67786417a28f98ec9597d29",
+          "size_bytes": 2496,
+          "register_count": 61,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Janitza_MODBUS_UMG-104_Janitza_RTU.ini": {
+      "file": "WebdynSun/MET_Janitza_MODBUS_UMG-104_Janitza_RTU.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "edd087304aa3b5a668af26a5e5620fadcc4a4c624119ef20fc74002a3a684f41",
+      "size_bytes": 2357,
+      "register_count": 61,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "edd087304aa3b5a668af26a5e5620fadcc4a4c624119ef20fc74002a3a684f41",
+          "size_bytes": 2357,
+          "register_count": 61,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

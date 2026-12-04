@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts import build_production_suite
+from scripts import build_production_suite, reorganize_repo
 
 
 def test_machine_catalog_indexes_paired_definitions_and_skips_source_csvs(
@@ -39,3 +39,40 @@ def test_machine_catalog_indexes_paired_definitions_and_skips_source_csvs(
 
     build_production_suite.generate_production_catalog([])
     assert artifact.read_bytes() == initial_bytes
+
+
+def test_catalog_source_refresh_preserves_provenance(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = tmp_path / "catalog"
+    for name in ("Current", "Legacy_Exact"):
+        range_dir = root / "Vendor" / name
+        (range_dir / "WebdynSunPM").mkdir(parents=True)
+        sources = range_dir / "sources"
+        sources.mkdir()
+        (sources / "NOTES.md").write_text(f"Provenance for {name}", encoding="utf-8")
+        (sources / "stored.pdf").write_bytes(b"existing source")
+
+    resolved_ranges: list[str] = []
+
+    def resolve_sources(
+        manufacturer: str,
+        range_name: str,
+        csv_names: list[str],
+        local_index: dict[str, list[Path]],
+        share_checked: dict[str, list[Path]],
+    ) -> list[Path]:
+        assert manufacturer == "Vendor"
+        resolved_ranges.append(range_name)
+        return []
+
+    monkeypatch.setattr(reorganize_repo, "_find_matching_sources", resolve_sources)
+    assert reorganize_repo.populate_sources_for_root(root, {}, {}) == 0
+    assert resolved_ranges == ["Current"]
+    assert not (root / "Vendor/Current/sources/stored.pdf").exists()
+    assert (root / "Vendor/Legacy_Exact/sources/stored.pdf").read_bytes() == b"existing source"
+    for name in ("Current", "Legacy_Exact"):
+        sources = root / "Vendor" / name / "sources"
+        note = f"Provenance for {name}"
+        assert (sources / "NOTES.md").read_text(encoding="utf-8") == note
+        assert note in (sources / "README.md").read_text(encoding="utf-8")

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Thies",
+  "range": "Legacy_Wind_Transmitter_Thies",
+  "updated_at": "2026-12-03T21:23:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Thies_Wind_Transmitter_Thies.csv": {
+      "file": "WebdynSunPM/OTH_Thies_Wind_Transmitter_Thies.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5e390c7048ebfb85ef45d32554ec830016bad75c8bcda5e958c3fa591301675c",
+      "size_bytes": 7071,
+      "register_count": 91,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5e390c7048ebfb85ef45d32554ec830016bad75c8bcda5e958c3fa591301675c",
+          "size_bytes": 7071,
+          "register_count": 91,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Thies_Wind_Transmitter_Thies.ini": {
+      "file": "WebdynSun/OTH_Thies_Wind_Transmitter_Thies.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f4c592e40ce8477c9d01b8cd800074ab6c0a0f57372331de866109183cb8c857",
+      "size_bytes": 8779,
+      "register_count": 91,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f4c592e40ce8477c9d01b8cd800074ab6c0a0f57372331de866109183cb8c857",
+          "size_bytes": 8779,
+          "register_count": 91,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

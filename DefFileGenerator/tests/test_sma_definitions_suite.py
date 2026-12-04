@@ -195,6 +195,11 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
                 self.assertIn("SOC", tags, f"Missing SOC in storage {fname}")
                 self.assertIn("U_BAT", tags, f"Missing U_BAT in storage {fname}")
 
+            if fname == "INV_SMA_SC2xxx.csv":
+                transformer = [row for row in rows if row[2] == "30955"]
+                self.assertEqual(len(transformer), 1)
+                self.assertEqual(transformer[0][5:7], ["Transformer temperature", ""])
+
             # Meters must measure active power, energy, voltage, and current
             if fname.startswith("MET_"):
                 self.assertIn("P_AC", tags, f"Missing P_AC in meter {fname}")

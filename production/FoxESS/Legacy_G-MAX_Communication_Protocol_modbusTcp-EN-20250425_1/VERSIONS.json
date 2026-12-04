@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "FoxESS",
+  "range": "Legacy_G-MAX_Communication_Protocol_modbusTcp-EN-20250425_1",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/COM_FoxESS_G-MAX_Communication_Protocol_modbusTcp-EN-20250425_1.csv": {
+      "file": "WebdynSunPM/COM_FoxESS_G-MAX_Communication_Protocol_modbusTcp-EN-20250425_1.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "bd0fd0b791ee8b9ee38f1f9ca4bf7f8199dc01907e0baf6a04e5768372df5ba8",
+      "size_bytes": 53772,
+      "register_count": 808,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bd0fd0b791ee8b9ee38f1f9ca4bf7f8199dc01907e0baf6a04e5768372df5ba8",
+          "size_bytes": 53772,
+          "register_count": 808,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/COM_FoxESS_G-MAX_Communication_Protocol_modbusTcp-EN-20250425_1.ini": {
+      "file": "WebdynSun/COM_FoxESS_G-MAX_Communication_Protocol_modbusTcp-EN-20250425_1.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1b7ce268854a8b81bf2ddb835364471a169aa531865456a8d26748a7fed1b0ad",
+      "size_bytes": 54908,
+      "register_count": 808,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1b7ce268854a8b81bf2ddb835364471a169aa531865456a8d26748a7fed1b0ad",
+          "size_bytes": 54908,
+          "register_count": 808,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Legacy_Argeno_Register_Map",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Fronius_Argeno_Register_Map.csv": {
+      "file": "WebdynSunPM/OTH_Fronius_Argeno_Register_Map.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "da59311cbfa93870bbc7502a2a90d8145fe3f24004d100ecfe907442fb3512fc",
+      "size_bytes": 83026,
+      "register_count": 1671,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "da59311cbfa93870bbc7502a2a90d8145fe3f24004d100ecfe907442fb3512fc",
+          "size_bytes": 83026,
+          "register_count": 1671,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Fronius_Argeno_Register_Map.ini": {
+      "file": "WebdynSun/OTH_Fronius_Argeno_Register_Map.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e0dfddd0fe7a7fe95d311d54afe95567445b795d1a6be47d8346f6fa9234bb10",
+      "size_bytes": 93534,
+      "register_count": 1627,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e0dfddd0fe7a7fe95d311d54afe95567445b795d1a6be47d8346f6fa9234bb10",
+          "size_bytes": 93534,
+          "register_count": 1627,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

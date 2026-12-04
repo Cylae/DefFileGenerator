@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "BlueSun",
+  "range": "Legacy_Hybrid_Inverter_Modbus_Protocol",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_BlueSun_Hybrid_Inverter_Modbus_Protocol.csv": {
+      "file": "WebdynSunPM/INV_BlueSun_Hybrid_Inverter_Modbus_Protocol.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "cbb79e6664a21a28d7e88d6c2cbd45b18d5dab468b9e2e89231267e698b7800a",
+      "size_bytes": 385,
+      "register_count": 6,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cbb79e6664a21a28d7e88d6c2cbd45b18d5dab468b9e2e89231267e698b7800a",
+          "size_bytes": 385,
+          "register_count": 6,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_BlueSun_Hybrid_Inverter_Modbus_Protocol.ini": {
+      "file": "WebdynSun/INV_BlueSun_Hybrid_Inverter_Modbus_Protocol.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "67997ae4038b9b6ea566943fa246a0737c7166d1f207220d2e7bfc6fe0655d3c",
+      "size_bytes": 714,
+      "register_count": 6,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "67997ae4038b9b6ea566943fa246a0737c7166d1f207220d2e7bfc6fe0655d3c",
+          "size_bytes": 714,
+          "register_count": 6,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

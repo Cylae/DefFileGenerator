@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kostal",
+  "range": "Legacy_PIKO_CI_events_code-V1.1-20240516",
+  "updated_at": "2026-12-03T21:23:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Kostal_PIKO_CI_events_code-V1.1-20240516.csv": {
+      "file": "WebdynSunPM/OTH_Kostal_PIKO_CI_events_code-V1.1-20240516.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "96aab3340b212eb5a800f3cb756c06331f5fb43aa036fdb515ca25861cdfa921",
+      "size_bytes": 210,
+      "register_count": 3,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "96aab3340b212eb5a800f3cb756c06331f5fb43aa036fdb515ca25861cdfa921",
+          "size_bytes": 210,
+          "register_count": 3,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Kostal_PIKO_CI_events_code-V1.1-20240516.ini": {
+      "file": "WebdynSun/OTH_Kostal_PIKO_CI_events_code-V1.1-20240516.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "feeeb06509f8711c7f78d943938d0858b41bc966298fc5f7d59d2ca08aa2e906",
+      "size_bytes": 459,
+      "register_count": 3,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "feeeb06509f8711c7f78d943938d0858b41bc966298fc5f7d59d2ca08aa2e906",
+          "size_bytes": 459,
+          "register_count": 3,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

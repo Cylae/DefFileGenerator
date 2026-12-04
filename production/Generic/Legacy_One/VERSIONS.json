@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Generic",
+  "range": "Legacy_One",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Power_One.csv": {
+      "file": "WebdynSunPM/OTH_Power_One.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a8ea931af286e8fb3a447378987ac6b1b71141571127604b2339a2106eacdd2a",
+      "size_bytes": 2969,
+      "register_count": 58,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a8ea931af286e8fb3a447378987ac6b1b71141571127604b2339a2106eacdd2a",
+          "size_bytes": 2969,
+          "register_count": 58,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Power_One.ini": {
+      "file": "WebdynSun/OTH_Power_One.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "cd492a08d00f53fcb37c5dc590d84bd2509370a5e1dddc82d98eaba3ca83d58c",
+      "size_bytes": 3025,
+      "register_count": 58,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cd492a08d00f53fcb37c5dc590d84bd2509370a5e1dddc82d98eaba3ca83d58c",
+          "size_bytes": 3025,
+          "register_count": 58,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

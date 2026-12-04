@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sungrow",
+  "range": "Legacy_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN",
+  "updated_at": "2026-12-03T21:23:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN.csv": {
+      "file": "WebdynSunPM/COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7d7fa8337c5235bbb2843d5b4d9cc17e441adddaefb60ecacaabe2639aa6183b",
+      "size_bytes": 74292,
+      "register_count": 813,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7d7fa8337c5235bbb2843d5b4d9cc17e441adddaefb60ecacaabe2639aa6183b",
+          "size_bytes": 74292,
+          "register_count": 813,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN.ini": {
+      "file": "WebdynSun/COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f24e87731e3fde80c4f614ebfc265c739cb15ca0751e4dc675a6c1d3e2d63e5a",
+      "size_bytes": 50907,
+      "register_count": 813,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f24e87731e3fde80c4f614ebfc265c739cb15ca0751e4dc675a6c1d3e2d63e5a",
+          "size_bytes": 50907,
+          "register_count": 813,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

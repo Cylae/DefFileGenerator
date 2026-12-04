@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "FoxESS",
+  "range": "Legacy_BAT_FoxESS_RSERIES_BATTERY",
+  "updated_at": "2026-12-03T21:25:22+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_FoxESS_RSERIES_BATTERY.csv": {
+      "file": "WebdynSunPM/BAT_FoxESS_RSERIES_BATTERY.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "eb1d69d243088eb7cc0169b6a1f5ea932d9d56996a021b7776ac16b1aa3d5171",
+      "size_bytes": 2571,
+      "register_count": 49,
+      "updated_at": "2026-12-03T21:17:08+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "eb1d69d243088eb7cc0169b6a1f5ea932d9d56996a021b7776ac16b1aa3d5171",
+          "size_bytes": 2571,
+          "register_count": 49,
+          "updated_at": "2026-12-03T21:17:08+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_FoxESS_RSERIES_BATTERY.ini": {
+      "file": "WebdynSun/BAT_FoxESS_RSERIES_BATTERY.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "de5c64b577ca36c6725aee86baaba40b127c0d5b54ce6b21a41aeb98d9287f2c",
+      "size_bytes": 2284,
+      "register_count": 49,
+      "updated_at": "2026-12-03T21:25:22+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8364ecb52ab5857da07f6f91c62762be7214362c63a3cd22959bebb8bd08bf97",
+          "size_bytes": 2217,
+          "register_count": 49,
+          "updated_at": "2026-12-03T21:17:08+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "de5c64b577ca36c6725aee86baaba40b127c0d5b54ce6b21a41aeb98d9287f2c",
+          "size_bytes": 2284,
+          "register_count": 49,
+          "updated_at": "2026-12-03T21:25:22+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

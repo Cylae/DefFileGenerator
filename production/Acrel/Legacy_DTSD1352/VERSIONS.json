@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Acrel",
+  "range": "Legacy_DTSD1352",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Acrel_DTSD1352.csv": {
+      "file": "WebdynSunPM/MET_Acrel_DTSD1352.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c72292e5a85ff9b713c4243bb1f3be15fbc4b8a28e9faabdb3879581f3e1835a",
+      "size_bytes": 14916,
+      "register_count": 257,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c72292e5a85ff9b713c4243bb1f3be15fbc4b8a28e9faabdb3879581f3e1835a",
+          "size_bytes": 14916,
+          "register_count": 257,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Acrel_DTSD1352.ini": {
+      "file": "WebdynSun/MET_Acrel_DTSD1352.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4d747699f82548cead55e159e87d058157b74815381d83a46bb6e2c03272904d",
+      "size_bytes": 18881,
+      "register_count": 257,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4d747699f82548cead55e159e87d058157b74815381d83a46bb6e2c03272904d",
+          "size_bytes": 18881,
+          "register_count": 257,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

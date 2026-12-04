@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Efacec",
+  "range": "Legacy_PV550_Efacec_MODBUS",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Efacec_PV550_Efacec_MODBUS.csv": {
+      "file": "WebdynSunPM/INV_Efacec_PV550_Efacec_MODBUS.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0a44c8b9cf4ec8d17ae85506173b60ee7ea2891bc67990b356964e06845fcde7",
+      "size_bytes": 6473,
+      "register_count": 145,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0a44c8b9cf4ec8d17ae85506173b60ee7ea2891bc67990b356964e06845fcde7",
+          "size_bytes": 6473,
+          "register_count": 145,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Efacec_PV550_Efacec_MODBUS.ini": {
+      "file": "WebdynSun/INV_Efacec_PV550_Efacec_MODBUS.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f56e9e8d7b10f13cc73a849e83f205b86e392676414ea32d5da7ca4e55ebe1d2",
+      "size_bytes": 6001,
+      "register_count": 145,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f56e9e8d7b10f13cc73a849e83f205b86e392676414ea32d5da7ca4e55ebe1d2",
+          "size_bytes": 6001,
+          "register_count": 145,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

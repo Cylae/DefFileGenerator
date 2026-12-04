@@ -124,6 +124,79 @@ def test_dynamic_versioning_on_future_equipment_generation(tmp_path: Path) -> No
     assert "## File Versioning (`VERSIONS.json`)" in readme_file.read_text(encoding="utf-8")
 
 
+def test_consolidation_preserves_published_legacy_model_pairs(tmp_path: Path) -> None:
+    from DefFileGenerator.io_utils import find_definition_file
+    from DefFileGenerator.range_consolidator import (
+        consolidate_directory,
+        resolve_consolidated_source,
+    )
+    from DefFileGenerator.versioning import sync_versioning_for_range
+    from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini
+
+    root = tmp_path / "production"
+    manufacturer = root / "SMA"
+    generic = (
+        manufacturer / "Sunny_Tripower_X" / "WebdynSunPM" / "INV_SMA_Sunny_Tripower_X_Generic.csv"
+    )
+    model_names = ("INV_SMA_STP_X.csv", "INV_SMA_SunnyTripower_X.csv")
+    legacy_csvs = [
+        manufacturer / f"Legacy_{Path(name).stem}" / "WebdynSunPM" / name for name in model_names
+    ]
+    for path in (generic, *legacy_csvs):
+        path.parent.mkdir(parents=True)
+        path.write_text(
+            "Modbus;Inverter;SMA;Sunny_Tripower_X;;;;;;;\n"
+            "1;3;30775;I32;;Active power;P_AC;1.000000;0.000000;W;4\n",
+            encoding="utf-8",
+            newline="\r\n",
+        )
+        range_dir = path.parent.parent
+        ini_path = range_dir / "WebdynSun" / path.with_suffix(".ini").name
+        ini_path.parent.mkdir()
+        assert convert_sunpm_csv_to_webdynsun_ini(path, ini_path)[0]
+        sync_versioning_for_range(range_dir)
+
+    artifacts = {
+        path: path.read_bytes()
+        for csv_path in legacy_csvs
+        for path in csv_path.parent.parent.rglob("*")
+        if path.is_file()
+    }
+
+    for _ in range(2):
+        stats = consolidate_directory(root)
+        assert stats["ranges"] == stats["output_csvs"] == stats["ini_valid"] == 3
+        assert {path: path.read_bytes() for path in artifacts} == artifacts
+        for legacy_path in legacy_csvs:
+            assert find_definition_file(root, legacy_path.name) == legacy_path
+            assert resolve_consolidated_source(tmp_path, legacy_path.name) == generic
+
+
+def test_consolidation_reserves_legacy_range_paths(tmp_path: Path) -> None:
+    from DefFileGenerator.range_consolidator import consolidate_directory
+
+    legacy = tmp_path / "Generic" / "Legacy_Exact"
+    ini = legacy / "WebdynSun/old.ini"
+    ini.parent.mkdir(parents=True)
+    ini_bytes = b"Historical WebdynSun file"
+    ini.write_bytes(ini_bytes)
+    notes = tmp_path / "Vendor/Legacy_Notes/sources/NOTES.md"
+    notes.parent.mkdir(parents=True)
+    notes.write_text("Historical source notes", encoding="utf-8")
+    (tmp_path / "INV_Vendor_Legacy_Exact.csv").write_bytes(
+        b"Modbus;Inverter;Vendor;Legacy Exact;;;;;;;\r\n"
+        b"1;3;100;U16;;Power;P_AC;1.000000;0.000000;W;4\r\n"
+    )
+
+    for _ in range(2):
+        result = consolidate_directory(tmp_path, generate_ini=False)
+        assert result["output_csvs"] == 1
+        assert ini.read_bytes() == ini_bytes
+        assert notes.read_text(encoding="utf-8") == "Historical source notes"
+        assert not (legacy / "WebdynSunPM").exists()
+        assert len(list((tmp_path / "Generic").glob("Legacy-Exact/WebdynSunPM/*.csv"))) == 1
+
+
 def test_versioning_edge_cases_bom_corrupt_history_and_missing_dir(tmp_path: Path) -> None:
     """Verify versioning resists missing directories, UTF-8 BOM, and corrupted history fields."""
     from DefFileGenerator.range_consolidator import collapse_exact_duplicate_ranges

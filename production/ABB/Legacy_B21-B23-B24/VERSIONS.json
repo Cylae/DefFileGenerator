@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Legacy_B21-B23-B24",
+  "updated_at": "2026-12-03T21:23:27+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_ABB_B21-B23-B24.csv": {
+      "file": "WebdynSunPM/MET_ABB_B21-B23-B24.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "8c1f3b36b3c9df1bb433d4298d3971b8a2216ad4e3b1054e8f45810d6f4ba641",
+      "size_bytes": 8624,
+      "register_count": 137,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8c1f3b36b3c9df1bb433d4298d3971b8a2216ad4e3b1054e8f45810d6f4ba641",
+          "size_bytes": 8624,
+          "register_count": 137,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_ABB_B21-B23-B24.ini": {
+      "file": "WebdynSun/MET_ABB_B21-B23-B24.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "162ac11f69f38dc59032bc74a2c923a35b498631c096525fa13f63eab8b7c343",
+      "size_bytes": 6869,
+      "register_count": 77,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "162ac11f69f38dc59032bc74a2c923a35b498631c096525fa13f63eab8b7c343",
+          "size_bytes": 6869,
+          "register_count": 77,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

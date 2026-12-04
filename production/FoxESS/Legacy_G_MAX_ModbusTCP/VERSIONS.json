@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "FoxESS",
+  "range": "Legacy_G_MAX_ModbusTCP",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_FoxESS_G_MAX_ModbusTCP.csv": {
+      "file": "WebdynSunPM/INV_FoxESS_G_MAX_ModbusTCP.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "aad11b26aef1eb3f2e0aeab78a2bb70af9505cc284df4997d9c0edc1205bb112",
+      "size_bytes": 17406,
+      "register_count": 246,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "aad11b26aef1eb3f2e0aeab78a2bb70af9505cc284df4997d9c0edc1205bb112",
+          "size_bytes": 17406,
+          "register_count": 246,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_FoxESS_G_MAX_ModbusTCP.ini": {
+      "file": "WebdynSun/INV_FoxESS_G_MAX_ModbusTCP.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a8a888c5c4a72eb02c69a2de27fb5ed6bdd16e1b51918b51401f5089fb6fd816",
+      "size_bytes": 14954,
+      "register_count": 246,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a8a888c5c4a72eb02c69a2de27fb5ed6bdd16e1b51918b51401f5089fb6fd816",
+          "size_bytes": 14954,
+          "register_count": 246,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "range": "Legacy_Lynx_Home_HV",
+  "updated_at": "2026-12-03T21:16:47+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_Goodwe_Lynx_Home_HV.csv": {
+      "file": "WebdynSunPM/BAT_Goodwe_Lynx_Home_HV.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c4999104099c5f7e88abfee184f7ab588a14d49b974f0cc317d10a0339a802a2",
+      "size_bytes": 1433,
+      "register_count": 18,
+      "updated_at": "2026-12-03T21:16:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c4999104099c5f7e88abfee184f7ab588a14d49b974f0cc317d10a0339a802a2",
+          "size_bytes": 1433,
+          "register_count": 18,
+          "updated_at": "2026-12-03T21:16:47+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_Goodwe_Lynx_Home_HV.ini": {
+      "file": "WebdynSun/BAT_Goodwe_Lynx_Home_HV.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e68727d8fd655d343f2e57cc2b3769d997577e597b473deb0cd545252cacdc16",
+      "size_bytes": 1331,
+      "register_count": 18,
+      "updated_at": "2026-12-03T21:16:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e68727d8fd655d343f2e57cc2b3769d997577e597b473deb0cd545252cacdc16",
+          "size_bytes": 1331,
+          "register_count": 18,
+          "updated_at": "2026-12-03T21:16:47+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

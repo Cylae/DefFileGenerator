@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "Legacy_MODBUS_DELTA_M88H-COM1.20-Sunspec",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Delta_MODBUS_DELTA_M88H-COM1.20-Sunspec.csv": {
+      "file": "WebdynSunPM/INV_Delta_MODBUS_DELTA_M88H-COM1.20-Sunspec.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "2ce6fb510c43fe7a115012561b14fa79e147ba54686a40de0feea05976402299",
+      "size_bytes": 25130,
+      "register_count": 640,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2ce6fb510c43fe7a115012561b14fa79e147ba54686a40de0feea05976402299",
+          "size_bytes": 25130,
+          "register_count": 640,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Delta_MODBUS_DELTA_M88H-COM1.20-Sunspec.ini": {
+      "file": "WebdynSun/INV_Delta_MODBUS_DELTA_M88H-COM1.20-Sunspec.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4e84d2d9bcb3a293cadc5b95041920fbde8f98632e2597b667510ec7fd27872a",
+      "size_bytes": 22560,
+      "register_count": 634,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4e84d2d9bcb3a293cadc5b95041920fbde8f98632e2597b667510ec7fd27872a",
+          "size_bytes": 22560,
+          "register_count": 634,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

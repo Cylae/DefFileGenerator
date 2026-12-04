@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kehua",
+  "range": "Legacy_SPI_100K-250K-B",
+  "updated_at": "2026-12-03T21:23:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Kehua_SPI_100K-250K-B.csv": {
+      "file": "WebdynSunPM/INV_Kehua_SPI_100K-250K-B.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "93b7fad0b57393ada6db68d37fcb8232a696adf25bb278fb539942bc13192216",
+      "size_bytes": 14220,
+      "register_count": 238,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "93b7fad0b57393ada6db68d37fcb8232a696adf25bb278fb539942bc13192216",
+          "size_bytes": 14220,
+          "register_count": 238,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Kehua_SPI_100K-250K-B.ini": {
+      "file": "WebdynSun/INV_Kehua_SPI_100K-250K-B.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c84fdfd86e91104532db6a29cc39d3735ec5dfe295b03e25c7264bb62fa643d7",
+      "size_bytes": 11646,
+      "register_count": 238,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c84fdfd86e91104532db6a29cc39d3735ec5dfe295b03e25c7264bb62fa643d7",
+          "size_bytes": 11646,
+          "register_count": 238,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

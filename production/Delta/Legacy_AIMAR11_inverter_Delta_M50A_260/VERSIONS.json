@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "Legacy_AIMAR11_inverter_Delta_M50A_260",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Delta_AIMAR11_inverter_Delta_M50A_260.csv": {
+      "file": "WebdynSunPM/INV_Delta_AIMAR11_inverter_Delta_M50A_260.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6ce47321f9f5e93986832670201ce7cd82fa4be08f931bba15f2888c257f68a4",
+      "size_bytes": 15893,
+      "register_count": 301,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6ce47321f9f5e93986832670201ce7cd82fa4be08f931bba15f2888c257f68a4",
+          "size_bytes": 15893,
+          "register_count": 301,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Delta_AIMAR11_inverter_Delta_M50A_260.ini": {
+      "file": "WebdynSun/INV_Delta_AIMAR11_inverter_Delta_M50A_260.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c7c43feb84923fc569942a3cbd343a0f903d91b93821ab0ca2e6d7008eba9a42",
+      "size_bytes": 13934,
+      "register_count": 301,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c7c43feb84923fc569942a3cbd343a0f903d91b93821ab0ca2e6d7008eba9a42",
+          "size_bytes": 13934,
+          "register_count": 301,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

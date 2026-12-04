@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from DefFileGenerator.range_consolidator import is_legacy_range
 from DefFileGenerator.webdynsun_ini import (
     convert_sunpm_csv_to_webdynsun_ini,
     render_webdynsun_ini_from_rows,
@@ -219,8 +220,9 @@ class TestWebdynSunIni(unittest.TestCase):
             "R_V_H3plus_GmaxPlus",
         }
         actual_ranges = {d.name for d in fox_root.iterdir() if d.is_dir()}
-        self.assertEqual(expected_ranges, actual_ranges)
-        for rng in expected_ranges:
+        historical = {name for name in actual_ranges if is_legacy_range(fox_root / name)}
+        self.assertEqual(expected_ranges | historical, actual_ranges)
+        for rng in actual_ranges:
             rng_dir = fox_root / rng
             wpm_dir = rng_dir / "WebdynSunPM"
             wsun_dir = rng_dir / "WebdynSun"

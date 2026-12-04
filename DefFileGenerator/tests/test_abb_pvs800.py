@@ -139,7 +139,7 @@ def test_pvs800_canonical_sunpm_tags(def_path: Path) -> None:
         "Insulation resistance": ("53817", "U32_W", "R_ISO"),
         "Tripping fault": ("26625", "U32_W", "FAULT_CODE"),
         "External power limit": ("33429", "U32_W", "cmdPwrPct"),
-        "External limit ramp up": ("33475", "U32_W", "WMaxLimPct_RmpTms"),
+        "External limit ramp up": ("33475", "U32_W", "CMD_RAMP_TIME_S"),
     }
 
     seen_tags: set[str] = set()

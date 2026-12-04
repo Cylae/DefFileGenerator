@@ -29,6 +29,7 @@ from DefFileGenerator.foxess_definitions_engine import (  # noqa: E402
 from DefFileGenerator.range_consolidator import (  # noqa: E402
     canonical_manufacturer,
     consolidate_directory,
+    is_legacy_range,
 )
 from DefFileGenerator.versioning import (  # noqa: E402
     generate_catalog_readme,
@@ -339,7 +340,7 @@ def populate_sources_for_root(
             csv_list = sorted(wpm_dir.glob("*.csv"))
 
             sources_dir.mkdir(parents=True, exist_ok=True)
-            if copy_binary_sources:
+            if copy_binary_sources and not is_legacy_range(rng_dir):
                 desired = _find_matching_sources(
                     mfg, rng, [c.name for c in csv_list], local_index, share_checked
                 )
@@ -347,7 +348,7 @@ def populate_sources_for_root(
                 for old_f in list(sources_dir.iterdir()):
                     if (
                         old_f.is_file()
-                        and old_f.name != "README.md"
+                        and old_f.name not in {"README.md", "NOTES.md"}
                         and old_f.name not in desired_names
                     ):
                         os.chmod(old_f, stat.S_IWRITE)
@@ -469,6 +470,8 @@ def main() -> int:
     prod_fox = REPO_ROOT / "production" / "FoxESS"
     if fox_bundle.is_dir() and prod_fox.is_dir():
         for rng_d in sorted(d for d in prod_fox.iterdir() if d.is_dir()):
+            if is_legacy_range(rng_d):
+                continue
             dst_r = fox_bundle / "FoxESS" / rng_d.name
             shutil.copytree(rng_d, dst_r, dirs_exist_ok=True)
 

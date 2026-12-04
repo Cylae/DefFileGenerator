@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Zelec",
+  "range": "Legacy_EM3100PURSM",
+  "updated_at": "2026-12-03T21:23:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Zelec_EM3100PURSM.csv": {
+      "file": "WebdynSunPM/MET_Zelec_EM3100PURSM.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "1acf87860082eba0ab2cbc90d7e7fcc9caee7489e1610c7b3cd7330feed1d71a",
+      "size_bytes": 5562,
+      "register_count": 97,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1acf87860082eba0ab2cbc90d7e7fcc9caee7489e1610c7b3cd7330feed1d71a",
+          "size_bytes": 5562,
+          "register_count": 97,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Zelec_EM3100PURSM.ini": {
+      "file": "WebdynSun/MET_Zelec_EM3100PURSM.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "201a6d13de756a4f9822ab20579076b0bbee9aa96ec926b6226866721bb1656d",
+      "size_bytes": 6330,
+      "register_count": 97,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "201a6d13de756a4f9822ab20579076b0bbee9aa96ec926b6226866721bb1656d",
+          "size_bytes": 6330,
+          "register_count": 97,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

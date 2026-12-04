@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kehua",
+  "range": "Legacy_SinglePhase",
+  "updated_at": "2026-12-03T21:23:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Kehua_SinglePhase.csv": {
+      "file": "WebdynSunPM/INV_Kehua_SinglePhase.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "67dc44fb2f380c6c06ae7c8b339d9c57bbd6d111e080ea4e7089d69601950a1b",
+      "size_bytes": 10287,
+      "register_count": 159,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "67dc44fb2f380c6c06ae7c8b339d9c57bbd6d111e080ea4e7089d69601950a1b",
+          "size_bytes": 10287,
+          "register_count": 159,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Kehua_SinglePhase.ini": {
+      "file": "WebdynSun/INV_Kehua_SinglePhase.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "75dfecb6d2df6cec1f07d9e934836b5da9b5b1249e5dd4c01189d3c86cc0e58f",
+      "size_bytes": 9000,
+      "register_count": 159,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "75dfecb6d2df6cec1f07d9e934836b5da9b5b1249e5dd4c01189d3c86cc0e58f",
+          "size_bytes": 9000,
+          "register_count": 159,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

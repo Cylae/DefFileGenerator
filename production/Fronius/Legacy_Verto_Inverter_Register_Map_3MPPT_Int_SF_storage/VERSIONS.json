@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Legacy_Verto_Inverter_Register_Map_3MPPT_Int_SF_storage",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Fronius_Verto_Inverter_Register_Map_3MPPT_Int_SF_storage.csv": {
+      "file": "WebdynSunPM/INV_Fronius_Verto_Inverter_Register_Map_3MPPT_Int_SF_storage.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "bd3e42e64c1a2b4436d47ddf96e00524d598c3b89481f49cb8c05defad997c3d",
+      "size_bytes": 18083,
+      "register_count": 355,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bd3e42e64c1a2b4436d47ddf96e00524d598c3b89481f49cb8c05defad997c3d",
+          "size_bytes": 18083,
+          "register_count": 355,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_Verto_Inverter_Register_Map_3MPPT_Int_SF_storage.ini": {
+      "file": "WebdynSun/INV_Fronius_Verto_Inverter_Register_Map_3MPPT_Int_SF_storage.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "472eabf11321824e66154c51b535bc658be139be2ba57c4abd7b6992145341c9",
+      "size_bytes": 14338,
+      "register_count": 349,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "472eabf11321824e66154c51b535bc658be139be2ba57c4abd7b6992145341c9",
+          "size_bytes": 14338,
+          "register_count": 349,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

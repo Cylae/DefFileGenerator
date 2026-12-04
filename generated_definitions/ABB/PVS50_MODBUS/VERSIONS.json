@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "PVS50_MODBUS",
+  "updated_at": "2026-12-03T21:29:25+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_PVS50_MODBUS_Generic.csv": {
+      "file": "WebdynSunPM/INV_ABB_PVS50_MODBUS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "313a997ef7994614bf630e55551fb16d0384663ae970c6f7023c8a02b47b91cd",
+      "size_bytes": 3817,
+      "register_count": 76,
+      "updated_at": "2026-12-03T21:29:25+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "313a997ef7994614bf630e55551fb16d0384663ae970c6f7023c8a02b47b91cd",
+          "size_bytes": 3817,
+          "register_count": 76,
+          "updated_at": "2026-12-03T21:29:25+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_PVS50_MODBUS_Generic.ini": {
+      "file": "WebdynSun/INV_ABB_PVS50_MODBUS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "0d6f8cc338f2c1ef450c7daa3f457e9138656853f213bdb78926d79058e438cd",
+      "size_bytes": 3044,
+      "register_count": 76,
+      "updated_at": "2026-12-03T21:29:25+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0d6f8cc338f2c1ef450c7daa3f457e9138656853f213bdb78926d79058e438cd",
+          "size_bytes": 3044,
+          "register_count": 76,
+          "updated_at": "2026-12-03T21:29:25+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

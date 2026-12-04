@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "X7",
+  "range": "Legacy_Meters",
+  "updated_at": "2026-12-03T21:23:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_X7_Meters.csv": {
+      "file": "WebdynSunPM/MET_X7_Meters.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6cd9cc212265eab117540ad793edcea9eaeb31efd38225f1cbfdb79ef61df5b6",
+      "size_bytes": 5811,
+      "register_count": 66,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6cd9cc212265eab117540ad793edcea9eaeb31efd38225f1cbfdb79ef61df5b6",
+          "size_bytes": 5811,
+          "register_count": 66,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_X7_Meters.ini": {
+      "file": "WebdynSun/MET_X7_Meters.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a66729cb020e256a93111a46de1d577215622b361100228a04b7f20fc70779d3",
+      "size_bytes": 4145,
+      "register_count": 66,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a66729cb020e256a93111a46de1d577215622b361100228a04b7f20fc70779d3",
+          "size_bytes": 4145,
+          "register_count": 66,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

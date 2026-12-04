@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Janitza",
+  "range": "Legacy_Modbus_Janitza_UMG103CBM",
+  "updated_at": "2026-12-03T21:23:31+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Janitza_Modbus_Janitza_UMG103CBM.csv": {
+      "file": "WebdynSunPM/MET_Janitza_Modbus_Janitza_UMG103CBM.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6a1aad8d171f791f83112f55ea9fb8dc019755dea17c0c7925239f6dc24cb60a",
+      "size_bytes": 2330,
+      "register_count": 61,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6a1aad8d171f791f83112f55ea9fb8dc019755dea17c0c7925239f6dc24cb60a",
+          "size_bytes": 2330,
+          "register_count": 61,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Janitza_Modbus_Janitza_UMG103CBM.ini": {
+      "file": "WebdynSun/MET_Janitza_Modbus_Janitza_UMG103CBM.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "608cbbdc83f658f8f0a695353ca6ea97c4f877b6c938fb42f2cfdd8c0092d407",
+      "size_bytes": 2449,
+      "register_count": 61,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "608cbbdc83f658f8f0a695353ca6ea97c4f877b6c938fb42f2cfdd8c0092d407",
+          "size_bytes": 2449,
+          "register_count": 61,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

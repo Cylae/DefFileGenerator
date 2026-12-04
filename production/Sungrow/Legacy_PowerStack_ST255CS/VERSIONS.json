@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sungrow",
+  "range": "Legacy_PowerStack_ST255CS",
+  "updated_at": "2026-12-03T21:23:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_Sungrow_PowerStack_ST255CS.csv": {
+      "file": "WebdynSunPM/BAT_Sungrow_PowerStack_ST255CS.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f330553f46cd3330db21cd434f5edd59440723bb4472d0c9db530f78c50191b6",
+      "size_bytes": 73708,
+      "register_count": 1442,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f330553f46cd3330db21cd434f5edd59440723bb4472d0c9db530f78c50191b6",
+          "size_bytes": 73708,
+          "register_count": 1442,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_Sungrow_PowerStack_ST255CS.ini": {
+      "file": "WebdynSun/BAT_Sungrow_PowerStack_ST255CS.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "821905ab8c15011f0b180edc8488939faf8036b82c9c930fea748233c9c18046",
+      "size_bytes": 73314,
+      "register_count": 1442,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "821905ab8c15011f0b180edc8488939faf8036b82c9c930fea748233c9c18046",
+          "size_bytes": 73314,
+          "register_count": 1442,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

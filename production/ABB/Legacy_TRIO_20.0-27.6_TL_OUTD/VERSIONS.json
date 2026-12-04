@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Legacy_TRIO_20.0-27.6_TL_OUTD",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv": {
+      "file": "WebdynSunPM/INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "21fb2bb9265634321d1b471c6ff584a37701fcbd1874822960735403ad0c9efa",
+      "size_bytes": 7490,
+      "register_count": 89,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "21fb2bb9265634321d1b471c6ff584a37701fcbd1874822960735403ad0c9efa",
+          "size_bytes": 7490,
+          "register_count": 89,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_TRIO_20.0-27.6_TL_OUTD.ini": {
+      "file": "WebdynSun/INV_ABB_TRIO_20.0-27.6_TL_OUTD.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "cecc57a954b2747ea5512e52cc02df0fb7131924171a8ff44c349e279ea0d9a5",
+      "size_bytes": 6750,
+      "register_count": 89,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cecc57a954b2747ea5512e52cc02df0fb7131924171a8ff44c349e279ea0d9a5",
+          "size_bytes": 6750,
+          "register_count": 89,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

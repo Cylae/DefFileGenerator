@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Legacy_Modbus_SunS_Fronius_IntSF",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Fronius_Modbus_SunS_Fronius_IntSF.csv": {
+      "file": "WebdynSunPM/INV_Fronius_Modbus_SunS_Fronius_IntSF.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c33cc181a06f891d4a884cb03d8114d75c4cd85bf85ab7e94d6baee5a77ffce7",
+      "size_bytes": 2196,
+      "register_count": 55,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c33cc181a06f891d4a884cb03d8114d75c4cd85bf85ab7e94d6baee5a77ffce7",
+          "size_bytes": 2196,
+          "register_count": 55,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_Modbus_SunS_Fronius_IntSF.ini": {
+      "file": "WebdynSun/INV_Fronius_Modbus_SunS_Fronius_IntSF.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "729f6e47bd07c0c61a55be5bc4e106ad9e0fc7e2413221277c87dd82074c5712",
+      "size_bytes": 2139,
+      "register_count": 55,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "729f6e47bd07c0c61a55be5bc4e106ad9e0fc7e2413221277c87dd82074c5712",
+          "size_bytes": 2139,
+          "register_count": 55,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

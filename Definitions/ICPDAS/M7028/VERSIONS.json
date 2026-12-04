@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "ICPDAS",
   "range": "M7028",
-  "updated_at": "2026-11-27T13:03:52+00:00",
+  "updated_at": "2026-12-03T21:17:11+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/OTH_ICPDAS_M7028_Generic.csv": {
       "file": "WebdynSunPM/OTH_ICPDAS_M7028_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "28cce6ac35b20215bfe4bbf28e77cc2ae7675c65f37cd17801efce5c7f7d3eb1",
-      "size_bytes": 4915,
+      "version": "1.0.2",
+      "sha256": "a27990f7f5ccebc35b637def70d2efaee3e44d7435e1bc1dd0223653ef28bcd5",
+      "size_bytes": 4912,
       "register_count": 70,
-      "updated_at": "2026-11-27T13:03:52+00:00",
+      "updated_at": "2026-12-03T21:17:11+00:00",
       "sources": [],
       "history": [
         {
@@ -29,6 +29,14 @@
           "size_bytes": 4915,
           "register_count": 70,
           "updated_at": "2026-11-27T13:03:52+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "a27990f7f5ccebc35b637def70d2efaee3e44d7435e1bc1dd0223653ef28bcd5",
+          "size_bytes": 4912,
+          "register_count": 70,
+          "updated_at": "2026-12-03T21:17:11+00:00",
           "sources": []
         }
       ]

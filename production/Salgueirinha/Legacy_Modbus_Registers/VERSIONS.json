@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Salgueirinha",
+  "range": "Legacy_Modbus_Registers",
+  "updated_at": "2026-12-03T21:23:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Salgueirinha_Modbus_Registers.csv": {
+      "file": "WebdynSunPM/OTH_Salgueirinha_Modbus_Registers.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "156632e7d1cecf0676e41c716ce4b3c2e5a3a89d29bf996b8c1701b1ca184b7a",
+      "size_bytes": 62031,
+      "register_count": 1294,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "156632e7d1cecf0676e41c716ce4b3c2e5a3a89d29bf996b8c1701b1ca184b7a",
+          "size_bytes": 62031,
+          "register_count": 1294,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Salgueirinha_Modbus_Registers.ini": {
+      "file": "WebdynSun/OTH_Salgueirinha_Modbus_Registers.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "93d1e2ed96bc8d476afe4e76658c470cba2148f200c58e3bbf87e2c7d8bc0dc2",
+      "size_bytes": 91882,
+      "register_count": 1294,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "93d1e2ed96bc8d476afe4e76658c470cba2148f200c58e3bbf87e2c7d8bc0dc2",
+          "size_bytes": 91882,
+          "register_count": 1294,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

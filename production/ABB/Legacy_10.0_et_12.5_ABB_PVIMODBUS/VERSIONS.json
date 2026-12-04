@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Legacy_10.0_et_12.5_ABB_PVIMODBUS",
+  "updated_at": "2026-12-03T21:23:27+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_10.0_et_12.5_ABB_PVIMODBUS.csv": {
+      "file": "WebdynSunPM/INV_ABB_10.0_et_12.5_ABB_PVIMODBUS.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0a540541ec418071ea5b92383bdae3082e5f63b8fa321e740cbfe5d97044736d",
+      "size_bytes": 712,
+      "register_count": 19,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0a540541ec418071ea5b92383bdae3082e5f63b8fa321e740cbfe5d97044736d",
+          "size_bytes": 712,
+          "register_count": 19,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_10.0_et_12.5_ABB_PVIMODBUS.ini": {
+      "file": "WebdynSun/INV_ABB_10.0_et_12.5_ABB_PVIMODBUS.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e031c9980f0c14f1a6596475ad9ce9cec83d069b0db642f24f1f612765377123",
+      "size_bytes": 949,
+      "register_count": 19,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e031c9980f0c14f1a6596475ad9ce9cec83d069b0db642f24f1f612765377123",
+          "size_bytes": 949,
+          "register_count": 19,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

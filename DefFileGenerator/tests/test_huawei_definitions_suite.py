@@ -21,7 +21,7 @@ PROD_DIR = REPO_ROOT / "production"
 
 HUAWEI_MODELS = [
     ("INV", "V4_Generic"),
-    ("INV", "2345_Generic"),
+    ("OTH", "2345_Generic"),
     ("INV", "81012141820_Generic"),
     ("INV", "364233-A_Generic"),
     ("INV", "7550606570-M0_Generic"),
@@ -67,9 +67,6 @@ class TestHuaweiDefinitionsSuite:
         for pfx, model in HUAWEI_MODELS:
             filename = f"{pfx}_Huawei_{model}.csv"
             prod_bytes = find_definition_file(PROD_DIR, filename).read_bytes()
-            assert (
-                find_definition_file(REPO_ROOT / "Definitions", filename).read_bytes() == prod_bytes
-            )
             assert (
                 find_definition_file(REPO_ROOT / "Definitions", filename).read_bytes() == prod_bytes
             )

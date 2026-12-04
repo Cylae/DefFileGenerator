@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "MCI",
+  "range": "Legacy_RI-D140-C",
+  "updated_at": "2026-12-03T21:23:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_MCI_RI-D140-C.csv": {
+      "file": "WebdynSunPM/MET_MCI_RI-D140-C.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c3191a002448bf656eab1a859066b3a37449d8da7fbc3d005c66210a27526151",
+      "size_bytes": 3556,
+      "register_count": 87,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c3191a002448bf656eab1a859066b3a37449d8da7fbc3d005c66210a27526151",
+          "size_bytes": 3556,
+          "register_count": 87,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_MCI_RI-D140-C.ini": {
+      "file": "WebdynSun/MET_MCI_RI-D140-C.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a0c4966f0796d1bbd304a23a650daa2aee7659903080bca4448d1ae62f21b129",
+      "size_bytes": 4187,
+      "register_count": 87,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a0c4966f0796d1bbd304a23a650daa2aee7659903080bca4448d1ae62f21b129",
+          "size_bytes": 4187,
+          "register_count": 87,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

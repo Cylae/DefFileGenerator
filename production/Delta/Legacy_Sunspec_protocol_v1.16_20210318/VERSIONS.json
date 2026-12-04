@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "Legacy_Sunspec_protocol_v1.16_20210318",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Delta_Sunspec_protocol_v1.16_20210318.csv": {
+      "file": "WebdynSunPM/OTH_Delta_Sunspec_protocol_v1.16_20210318.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "813ef931685ad78405da88557724318dd9390afbd7777cc1996966c99f1f4ad4",
+      "size_bytes": 6448,
+      "register_count": 122,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "813ef931685ad78405da88557724318dd9390afbd7777cc1996966c99f1f4ad4",
+          "size_bytes": 6448,
+          "register_count": 122,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Delta_Sunspec_protocol_v1.16_20210318.ini": {
+      "file": "WebdynSun/OTH_Delta_Sunspec_protocol_v1.16_20210318.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "ad4a81d2b5960d38f6e8edfcea798f87d8ab99c6ac9d50438c4ea4c171c2363c",
+      "size_bytes": 6592,
+      "register_count": 122,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ad4a81d2b5960d38f6e8edfcea798f87d8ab99c6ac9d50438c4ea4c171c2363c",
+          "size_bytes": 6592,
+          "register_count": 122,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

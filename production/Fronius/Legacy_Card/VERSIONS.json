@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Legacy_Card",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Fronius_Card.csv": {
+      "file": "WebdynSunPM/SEN_Fronius_Card.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "dfec8d14a2d361e9940020c838b19105ca4b6d65495423492019f57b4487fbc5",
+      "size_bytes": 2541,
+      "register_count": 54,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "dfec8d14a2d361e9940020c838b19105ca4b6d65495423492019f57b4487fbc5",
+          "size_bytes": 2541,
+          "register_count": 54,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Fronius_Card.ini": {
+      "file": "WebdynSun/SEN_Fronius_Card.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5d7c49b51f642447ccb12d009ded3539f53cf464f6a24a7f89642792864ba31d",
+      "size_bytes": 2265,
+      "register_count": 54,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5d7c49b51f642447ccb12d009ded3539f53cf464f6a24a7f89642792864ba31d",
+          "size_bytes": 2265,
+          "register_count": 54,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

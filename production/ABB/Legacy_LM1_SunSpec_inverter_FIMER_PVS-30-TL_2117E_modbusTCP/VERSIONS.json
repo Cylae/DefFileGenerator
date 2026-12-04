@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Legacy_LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP",
+  "updated_at": "2026-12-03T21:23:27+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv": {
+      "file": "WebdynSunPM/INV_ABB_LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "26f0b9d70ca5bd7d1606b523871d9dd95751ec3c00b15b7d0547963b44121425",
+      "size_bytes": 52351,
+      "register_count": 956,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "26f0b9d70ca5bd7d1606b523871d9dd95751ec3c00b15b7d0547963b44121425",
+          "size_bytes": 52351,
+          "register_count": 956,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.ini": {
+      "file": "WebdynSun/INV_ABB_LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "47da8ee84cf5670d67930f684f98f3635d563660baa6a8f49b64b9c41a50a0a2",
+      "size_bytes": 62719,
+      "register_count": 950,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "47da8ee84cf5670d67930f684f98f3635d563660baa6a8f49b64b9c41a50a0a2",
+          "size_bytes": 62719,
+          "register_count": 950,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

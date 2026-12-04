@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "IngenieurBuro",
+  "range": "Legacy_MODBUS_Si-RS485-TC-2T-v",
+  "updated_at": "2026-12-03T21:23:31+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_IngenieurBuro_MODBUS_Si-RS485-TC-2T-v.csv": {
+      "file": "WebdynSunPM/OTH_IngenieurBuro_MODBUS_Si-RS485-TC-2T-v.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "574d02b5d3ac40fdf2e76bf895d28c9bea48d96165184ef408433b28846bf6a3",
+      "size_bytes": 413,
+      "register_count": 7,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "574d02b5d3ac40fdf2e76bf895d28c9bea48d96165184ef408433b28846bf6a3",
+          "size_bytes": 413,
+          "register_count": 7,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_IngenieurBuro_MODBUS_Si-RS485-TC-2T-v.ini": {
+      "file": "WebdynSun/OTH_IngenieurBuro_MODBUS_Si-RS485-TC-2T-v.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "84a3248ae2cf62c145512e4bd32757bbcac2d890a8e9f76c842e6c31a49a72f0",
+      "size_bytes": 637,
+      "register_count": 7,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "84a3248ae2cf62c145512e4bd32757bbcac2d890a8e9f76c842e6c31a49a72f0",
+          "size_bytes": 637,
+          "register_count": 7,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

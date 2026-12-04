@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SLEnergy",
+  "range": "Legacy_Battery",
+  "updated_at": "2026-12-03T21:23:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_SLEnergy_Battery.csv": {
+      "file": "WebdynSunPM/BAT_SLEnergy_Battery.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "13f557b93a99953edb276904193412579fed5a9b5f7aac15de7f7266dee75412",
+      "size_bytes": 10932,
+      "register_count": 188,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "13f557b93a99953edb276904193412579fed5a9b5f7aac15de7f7266dee75412",
+          "size_bytes": 10932,
+          "register_count": 188,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_SLEnergy_Battery.ini": {
+      "file": "WebdynSun/BAT_SLEnergy_Battery.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3f0d0f54c987ee12c841313e1c4f8ea998a9b8a55b3be63c23f0bae5d15fdca7",
+      "size_bytes": 11075,
+      "register_count": 188,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3f0d0f54c987ee12c841313e1c4f8ea998a9b8a55b3be63c23f0bae5d15fdca7",
+          "size_bytes": 11075,
+          "register_count": 188,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

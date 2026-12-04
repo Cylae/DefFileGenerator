@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kerneli",
+  "range": "Legacy_Sistemi_ST124-22",
+  "updated_at": "2026-12-03T21:23:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Kerneli_Sistemi_ST124-22.csv": {
+      "file": "WebdynSunPM/INV_Kerneli_Sistemi_ST124-22.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "3f9c4b98482e5f27e35ca5d5af8e54d3ea3aac7349a1fe5af695fa6f8be71c81",
+      "size_bytes": 10967,
+      "register_count": 162,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3f9c4b98482e5f27e35ca5d5af8e54d3ea3aac7349a1fe5af695fa6f8be71c81",
+          "size_bytes": 10967,
+          "register_count": 162,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Kerneli_Sistemi_ST124-22.ini": {
+      "file": "WebdynSun/INV_Kerneli_Sistemi_ST124-22.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "43a4cd93d12cf837c72aca2a02a807748042ccd0f0b313cdf9e5bab010e29b2d",
+      "size_bytes": 10923,
+      "register_count": 162,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "43a4cd93d12cf837c72aca2a02a807748042ccd0f0b313cdf9e5bab010e29b2d",
+          "size_bytes": 10923,
+          "register_count": 162,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

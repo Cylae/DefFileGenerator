@@ -13,7 +13,7 @@ Source documentation and traceability manifest for **Siebert / XC4XX**.
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
 | `WebdynSun/OTH_Siebert_XC4XX_Generic.ini` | `WebdynSun` | `v1.0.0` | 3 | `c8b78c29db2e9f95` |
-| `WebdynSunPM/OTH_Siebert_XC4XX_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 3 | `dc0aa6a5967870e9` |
+| `WebdynSunPM/OTH_Siebert_XC4XX_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 3 | `ee073d99db926aa6` |
 
 ## Generated Definition Files
 

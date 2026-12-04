@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Cefem",
+  "range": "Legacy_DEF_GridMeterChauvinArnouxUlysTT_M",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Cefem_DEF_GridMeterChauvinArnouxUlysTT_M.csv": {
+      "file": "WebdynSunPM/MET_Cefem_DEF_GridMeterChauvinArnouxUlysTT_M.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "d8dfcfde853dc366d21d4441cb3ce96c514c71e90a05fdca322ba3aece3cc655",
+      "size_bytes": 1030,
+      "register_count": 19,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d8dfcfde853dc366d21d4441cb3ce96c514c71e90a05fdca322ba3aece3cc655",
+          "size_bytes": 1030,
+          "register_count": 19,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Cefem_DEF_GridMeterChauvinArnouxUlysTT_M.ini": {
+      "file": "WebdynSun/MET_Cefem_DEF_GridMeterChauvinArnouxUlysTT_M.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5dd4769ff03538e452f615d8c7e1b97f9ae23dd4bf26f1db56ec960ff8476d41",
+      "size_bytes": 1034,
+      "register_count": 19,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5dd4769ff03538e452f615d8c7e1b97f9ae23dd4bf26f1db56ec960ff8476d41",
+          "size_bytes": 1034,
+          "register_count": 19,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

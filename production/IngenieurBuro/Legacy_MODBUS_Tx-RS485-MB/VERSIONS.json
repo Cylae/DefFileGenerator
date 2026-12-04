@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "IngenieurBuro",
+  "range": "Legacy_MODBUS_Tx-RS485-MB",
+  "updated_at": "2026-12-03T21:23:31+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_IngenieurBuro_MODBUS_Tx-RS485-MB.csv": {
+      "file": "WebdynSunPM/OTH_IngenieurBuro_MODBUS_Tx-RS485-MB.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4078fbd0442b00b30a56b9cb4199719fb89cda6f90733546a5cebbec9f6aba6b",
+      "size_bytes": 438,
+      "register_count": 9,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4078fbd0442b00b30a56b9cb4199719fb89cda6f90733546a5cebbec9f6aba6b",
+          "size_bytes": 438,
+          "register_count": 9,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_IngenieurBuro_MODBUS_Tx-RS485-MB.ini": {
+      "file": "WebdynSun/OTH_IngenieurBuro_MODBUS_Tx-RS485-MB.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a412f7b1a0128d83c148b811638a2f54dc9f097520f8132355d46b1734685dd4",
+      "size_bytes": 672,
+      "register_count": 9,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a412f7b1a0128d83c148b811638a2f54dc9f097520f8132355d46b1734685dd4",
+          "size_bytes": 672,
+          "register_count": 9,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+## Historical profile provenance
+
+Recovered the published profile from Git commit `8291c163e4c55049fa7539f8b5e28dddbbb69b7c`. Register and variable content is unchanged.
+
+- CSV source path `production/Kerneli/Sistemi_ST1/OTH_Kerneli_Sistemi_ST1_Kernel_Sistemi.csv`
+- INI source path `production/Kerneli/Sistemi_ST1/OTH_Kerneli_Sistemi_ST1_Kernel_Sistemi.ini`
+- Git CSV blob SHA-256 `f179b66166185ddae1f02cc9d6248f72d183d9ceae1e8651dac79ff8ae977b27`
+- Git INI blob SHA-256 `f5ec942f0972499ef6a928e45e2b47ca5fd5ce70cad974ca33c9efd0f8feb474`

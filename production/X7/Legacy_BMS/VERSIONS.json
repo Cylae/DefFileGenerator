@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "X7",
+  "range": "Legacy_BMS",
+  "updated_at": "2026-12-03T21:23:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_X7_BMS.csv": {
+      "file": "WebdynSunPM/BAT_X7_BMS.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "33234f3e414b0105e4c9a9ae0b91f9f530ea08d352a1dc032e8728c2f5cf8137",
+      "size_bytes": 2085,
+      "register_count": 24,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "33234f3e414b0105e4c9a9ae0b91f9f530ea08d352a1dc032e8728c2f5cf8137",
+          "size_bytes": 2085,
+          "register_count": 24,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_X7_BMS.ini": {
+      "file": "WebdynSun/BAT_X7_BMS.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5fe0198f746bca62f35c45c079ddc9083af901372ef1857d1952d7344b11353b",
+      "size_bytes": 1843,
+      "register_count": 24,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5fe0198f746bca62f35c45c079ddc9083af901372ef1857d1952d7344b11353b",
+          "size_bytes": 1843,
+          "register_count": 24,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

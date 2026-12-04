@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Legacy_PVS-100_120_PVS1xx_TCP_PICS",
+  "updated_at": "2026-12-03T21:23:27+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv": {
+      "file": "WebdynSunPM/OTH_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "3b2d055beab13e8d4559323256c7d2891c2033cc586ce7597823a1bb534f5dfc",
+      "size_bytes": 36920,
+      "register_count": 986,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3b2d055beab13e8d4559323256c7d2891c2033cc586ce7597823a1bb534f5dfc",
+          "size_bytes": 36920,
+          "register_count": 986,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_ABB_PVS-100_120_PVS1xx_TCP_PICS.ini": {
+      "file": "WebdynSun/OTH_ABB_PVS-100_120_PVS1xx_TCP_PICS.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4b1a1b32c7af904b56931517e12491fff5892a0b5a3164e50cbe67d5aa599a6e",
+      "size_bytes": 32734,
+      "register_count": 986,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4b1a1b32c7af904b56931517e12491fff5892a0b5a3164e50cbe67d5aa599a6e",
+          "size_bytes": 32734,
+          "register_count": 986,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

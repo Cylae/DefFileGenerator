@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "range": "Legacy_SE_EVSE_EVLink_ProAC",
+  "updated_at": "2026-12-03T21:23:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Schneider_SE_EVSE_EVLink_ProAC.csv": {
+      "file": "WebdynSunPM/OTH_Schneider_SE_EVSE_EVLink_ProAC.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b2ac491bebeda4803669dc06cea897b5219d5289ea3c211276731ad9fcc523b9",
+      "size_bytes": 2337,
+      "register_count": 49,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b2ac491bebeda4803669dc06cea897b5219d5289ea3c211276731ad9fcc523b9",
+          "size_bytes": 2337,
+          "register_count": 49,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Schneider_SE_EVSE_EVLink_ProAC.ini": {
+      "file": "WebdynSun/OTH_Schneider_SE_EVSE_EVLink_ProAC.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2089e6baa381ec2bb149c1ed085ba79f73be2bae40d74295b37e2b2d60826d29",
+      "size_bytes": 2922,
+      "register_count": 47,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2089e6baa381ec2bb149c1ed085ba79f73be2bae40d74295b37e2b2d60826d29",
+          "size_bytes": 2922,
+          "register_count": 47,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

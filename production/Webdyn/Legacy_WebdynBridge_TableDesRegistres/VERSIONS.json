@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "Legacy_WebdynBridge_TableDesRegistres",
+  "updated_at": "2026-12-03T21:23:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Webdyn_WebdynBridge_TableDesRegistres.csv": {
+      "file": "WebdynSunPM/OTH_Webdyn_WebdynBridge_TableDesRegistres.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "901bc4a3fab6f4ca744a98a7654e6a5725ba4c2e6d63d2fc8f7e8ff554186062",
+      "size_bytes": 910,
+      "register_count": 24,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "901bc4a3fab6f4ca744a98a7654e6a5725ba4c2e6d63d2fc8f7e8ff554186062",
+          "size_bytes": 910,
+          "register_count": 24,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Webdyn_WebdynBridge_TableDesRegistres.ini": {
+      "file": "WebdynSun/OTH_Webdyn_WebdynBridge_TableDesRegistres.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3e7e9672d81adec6b1e53f9a760b333c10af6c16f9b082fda3b63e5a407a6b1a",
+      "size_bytes": 1432,
+      "register_count": 24,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3e7e9672d81adec6b1e53f9a760b333c10af6c16f9b082fda3b63e5a407a6b1a",
+          "size_bytes": 1432,
+          "register_count": 24,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

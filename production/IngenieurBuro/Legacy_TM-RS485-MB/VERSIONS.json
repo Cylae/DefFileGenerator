@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "IngenieurBuro",
+  "range": "Legacy_TM-RS485-MB",
+  "updated_at": "2026-12-03T21:23:31+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_IngenieurBuro_TM-RS485-MB.csv": {
+      "file": "WebdynSunPM/SEN_IngenieurBuro_TM-RS485-MB.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f53ab11229822ea5a4a950cf6fb95c2ad71485ca557e857e37fb72a7017cb1e2",
+      "size_bytes": 275,
+      "register_count": 3,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f53ab11229822ea5a4a950cf6fb95c2ad71485ca557e857e37fb72a7017cb1e2",
+          "size_bytes": 275,
+          "register_count": 3,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_IngenieurBuro_TM-RS485-MB.ini": {
+      "file": "WebdynSun/SEN_IngenieurBuro_TM-RS485-MB.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "995f55942582538ced5e88f651371d5e0d1b7dd03be0b1b7c2e9af9ebdb84c25",
+      "size_bytes": 595,
+      "register_count": 3,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "995f55942582538ced5e88f651371d5e0d1b7dd03be0b1b7c2e9af9ebdb84c25",
+          "size_bytes": 595,
+          "register_count": 3,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

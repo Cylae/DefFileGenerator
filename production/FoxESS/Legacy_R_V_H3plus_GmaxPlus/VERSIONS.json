@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "FoxESS",
+  "range": "Legacy_R_V_H3plus_GmaxPlus",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_FoxESS_R_V_H3plus_GmaxPlus.csv": {
+      "file": "WebdynSunPM/INV_FoxESS_R_V_H3plus_GmaxPlus.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "827532eb1e6532ba5d6f1e74e3f25383064021a7abe4e1e8901ff5fb875be79e",
+      "size_bytes": 3810,
+      "register_count": 87,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "827532eb1e6532ba5d6f1e74e3f25383064021a7abe4e1e8901ff5fb875be79e",
+          "size_bytes": 3810,
+          "register_count": 87,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_FoxESS_R_V_H3plus_GmaxPlus.ini": {
+      "file": "WebdynSun/INV_FoxESS_R_V_H3plus_GmaxPlus.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "45346a9872116992d65e95cc42ceb8b07cd128b185bd6324f92361b143133478",
+      "size_bytes": 4879,
+      "register_count": 86,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "45346a9872116992d65e95cc42ceb8b07cd128b185bd6324f92361b143133478",
+          "size_bytes": 4879,
+          "register_count": 86,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

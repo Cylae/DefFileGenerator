@@ -65,10 +65,10 @@ class EquipmentItem:
     min_registers: int = 1
 
 
-# 101 Curated Industrial Equipment Models across 50 Manufacturers
+# Curated industrial equipment models across 50 manufacturers
 EQUIPMENT_CATALOG: list[EquipmentItem] = [
     # =========================================================================
-    # 1. BATTERIES & BESS (BAT) - 4 models
+    # 1. BATTERIES & BESS (BAT) - 6 models
     # =========================================================================
     EquipmentItem(
         "BAT_Dyness_DH_Series_Generic.csv", "Dyness", "DH_Series_Generic", "Battery", 900
@@ -76,6 +76,14 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
     EquipmentItem("BAT_GoodWe_Lynx_Home_Generic.csv", "GoodWe", "Lynx_Home_Generic", "Battery", 15),
     EquipmentItem("BAT_Huawei_LUNA2000_Generic.csv", "Huawei", "LUNA2000_Generic", "Battery", 400),
     EquipmentItem("BAT_X7_X7_BESS_Generic.csv", "X7", "X7_BESS_Generic", "Battery", 700),
+    EquipmentItem("BAT_FoxESS_G_MAX_Generic.csv", "FoxESS", "G_MAX_Generic", "Battery", 1500),
+    EquipmentItem(
+        "BAT_Sungrow_PowerStack_ST255CS_Generic.csv",
+        "Sungrow",
+        "PowerStack_ST255CS_Generic",
+        "Battery",
+        1400,
+    ),
     # =========================================================================
     # 2. LOGGERS & GATEWAYS (COM) - 2 models
     # =========================================================================
@@ -101,7 +109,7 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
     EquipmentItem("SEN_DELTAOHM_HD523D_Generic.csv", "DELTAOHM", "HD523D_Generic", "Sensor", 10),
     EquipmentItem("SEN_DELTA_OHM_LP_Generic.csv", "DELTA_OHM", "LP_Generic", "Sensor", 5),
     EquipmentItem("SEN_EKO_MS40_Generic.csv", "EKO", "MS40_Generic", "Sensor", 5),
-    EquipmentItem("SEN_TRACKSO_SOZ03_Generic.csv", "TRACKSO", "SOZ03_Generic", "Sensor", 5),
+    EquipmentItem("SEN_TRACKSO_SOZ03_Generic.csv", "TRACKSO", "SOZ03_Generic", "Sensor", 2),
     EquipmentItem("SEN_Hukseflux_SR30_Generic.csv", "Hukseflux", "SR30_Generic", "Sensor", 15),
     EquipmentItem(
         "SEN_IngenieurBuro_Si-RS485TC-2T-v-MB_Generic.csv",
@@ -288,8 +296,24 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
 
 
 # =============================================================================
-# PARAMETRIZED 101 INDIVIDUAL EQUIPMENT TESTS
+# PARAMETRIZED INDIVIDUAL EQUIPMENT TESTS
 # =============================================================================
+
+
+def test_trackso_soz03_monitoring_contract() -> None:
+    """Trackso's SOZ-03 guide lists two measurements and a separate configuration map."""
+    path = find_definition_file(DEFINITIONS_DIR, "SEN_TRACKSO_SOZ03_Generic.csv")
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.reader(stream, delimiter=";")
+        next(reader)
+        measurements = [
+            (row[1], row[3], row[5], float(row[7]), row[9], row[10]) for row in reader if row
+        ]
+
+    assert measurements == [
+        ("3", "U16", "Irradiance", 1.0, "W/m2", "4"),
+        ("3", "U16", "Cell temperature", 0.1, "degC", "4"),
+    ]
 
 
 @pytest.mark.parametrize(

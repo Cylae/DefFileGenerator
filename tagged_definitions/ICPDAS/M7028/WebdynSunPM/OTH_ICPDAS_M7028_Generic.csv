@@ -1,4 +1,4 @@
-Modbus;Other;ICPDAS;M7028 Generic;;;;;;;
+Modbus;Io;ICPDAS;M7028 Generic;;;;;;;
 1;1;224_0_1;BITS;;Status of current output open wire 0;;1.000000;0.000000;;4
 2;1;225_0_1;BITS;;Status of current output open wire 1;;1.000000;0.000000;;4
 3;1;226_0_1;BITS;;Status of current output open wire 2;;1.000000;0.000000;;4

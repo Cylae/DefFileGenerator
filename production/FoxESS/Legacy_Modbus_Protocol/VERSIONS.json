@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "FoxESS",
+  "range": "Legacy_Modbus_Protocol",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_FoxESS_Modbus_Protocol.csv": {
+      "file": "WebdynSunPM/INV_FoxESS_Modbus_Protocol.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a5e60cbe06ea1029c97a3b99511b9925ba56df3f54a1069555bb9f37e8749a5f",
+      "size_bytes": 32232,
+      "register_count": 387,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a5e60cbe06ea1029c97a3b99511b9925ba56df3f54a1069555bb9f37e8749a5f",
+          "size_bytes": 32232,
+          "register_count": 387,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_FoxESS_Modbus_Protocol.ini": {
+      "file": "WebdynSun/INV_FoxESS_Modbus_Protocol.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3ad7b642d6829e3a69cbd1efb789589d51a8eab30aa8888eb757b2b40ef9c27f",
+      "size_bytes": 22499,
+      "register_count": 387,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3ad7b642d6829e3a69cbd1efb789589d51a8eab30aa8888eb757b2b40ef9c27f",
+          "size_bytes": 22499,
+          "register_count": 387,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}
