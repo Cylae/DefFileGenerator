@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Argeno_Register",
+  "updated_at": "2026-11-27T13:04:03+00:00",
+  "sources": [
+    {
+      "filename": "Argeno_Register_Map.xlsx",
+      "size_bytes": 184781,
+      "sha256": "a9a49f61a47809795fb3ccdb847c75423946962e2f20f2282f4774058b1e0bbd"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Fronius_Argeno_Register_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Fronius_Argeno_Register_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "ae11a76b5ed0726dbb69afcbf4f6d9fbb894862daeaad21d8de64c0d9d004510",
+      "size_bytes": 97390,
+      "register_count": 1973,
+      "updated_at": "2026-11-27T13:04:03+00:00",
+      "sources": [
+        "Argeno_Register_Map.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "31d666560b1073509c1e7c35d08555a0a098fdd4969d81ae68def8f746429238",
+          "size_bytes": 98845,
+          "register_count": 1973,
+          "updated_at": "2026-11-26T09:21:09+00:00",
+          "sources": [
+            "Argeno_Register_Map.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "ae11a76b5ed0726dbb69afcbf4f6d9fbb894862daeaad21d8de64c0d9d004510",
+          "size_bytes": 97390,
+          "register_count": 1973,
+          "updated_at": "2026-11-27T13:04:03+00:00",
+          "sources": [
+            "Argeno_Register_Map.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Fronius_Argeno_Register_Generic.ini": {
+      "file": "WebdynSun/OTH_Fronius_Argeno_Register_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "222e5e64a4089346bef2e59c65effdf384fc7be8e26ab674ba02dd646ad4eb2b",
+      "size_bytes": 102987,
+      "register_count": 1929,
+      "updated_at": "2026-11-27T13:04:03+00:00",
+      "sources": [
+        "Argeno_Register_Map.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "018fcb95a14cc55628972f7055bbc192e2cf298a0f8ebbc0031104ee5bfc2fc9",
+          "size_bytes": 104442,
+          "register_count": 1929,
+          "updated_at": "2026-11-26T09:21:09+00:00",
+          "sources": [
+            "Argeno_Register_Map.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "222e5e64a4089346bef2e59c65effdf384fc7be8e26ab674ba02dd646ad4eb2b",
+          "size_bytes": 102987,
+          "register_count": 1929,
+          "updated_at": "2026-11-27T13:04:03+00:00",
+          "sources": [
+            "Argeno_Register_Map.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

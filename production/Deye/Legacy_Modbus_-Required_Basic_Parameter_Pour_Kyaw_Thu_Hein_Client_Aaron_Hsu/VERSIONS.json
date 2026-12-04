@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Deye",
+  "range": "Legacy_Modbus_-Required_Basic_Parameter_Pour_Kyaw_Thu_Hein_Client_Aaron_Hsu",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Deye_Modbus_-Required_Basic_Parameter_Pour_Kyaw_Thu_Hein_Client_Aaron_Hsu.csv": {
+      "file": "WebdynSunPM/MET_Deye_Modbus_-Required_Basic_Parameter_Pour_Kyaw_Thu_Hein_Client_Aaron_Hsu.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7a0e474ffd5226ca08c6946b7eabc7e588a8aabd2b4be148275711d46666a1ae",
+      "size_bytes": 25096,
+      "register_count": 477,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7a0e474ffd5226ca08c6946b7eabc7e588a8aabd2b4be148275711d46666a1ae",
+          "size_bytes": 25096,
+          "register_count": 477,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Deye_Modbus_-Required_Basic_Parameter_Pour_Kyaw_Thu_Hein_Client_Aaron_Hsu.ini": {
+      "file": "WebdynSun/MET_Deye_Modbus_-Required_Basic_Parameter_Pour_Kyaw_Thu_Hein_Client_Aaron_Hsu.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "05a715f94a02899af8fd7ceb8fdae6ab0c7f606015f5e90d7ab10a0f6966ca25",
+      "size_bytes": 23769,
+      "register_count": 477,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "05a715f94a02899af8fd7ceb8fdae6ab0c7f606015f5e90d7ab10a0f6966ca25",
+          "size_bytes": 23769,
+          "register_count": 477,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

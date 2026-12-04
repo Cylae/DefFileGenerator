@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolarEdge",
+  "range": "Legacy_Sunspec",
+  "updated_at": "2026-12-03T21:23:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SolarEdge_Sunspec.csv": {
+      "file": "WebdynSunPM/INV_SolarEdge_Sunspec.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "3a213f1772e0d678f1403e0b3ab318d91824b1edbdea6098d7915042b79c59ec",
+      "size_bytes": 1996,
+      "register_count": 43,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3a213f1772e0d678f1403e0b3ab318d91824b1edbdea6098d7915042b79c59ec",
+          "size_bytes": 1996,
+          "register_count": 43,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SolarEdge_Sunspec.ini": {
+      "file": "WebdynSun/INV_SolarEdge_Sunspec.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "dad2c1833e9145cef16ca69bbf4fc9d907565a950ce64a95e4d5c98335881afd",
+      "size_bytes": 2060,
+      "register_count": 43,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "dad2c1833e9145cef16ca69bbf4fc9d907565a950ce64a95e4d5c98335881afd",
+          "size_bytes": 2060,
+          "register_count": 43,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

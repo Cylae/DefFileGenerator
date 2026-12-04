@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Legacy_Tauro_ECO_100-3-D",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Fronius_Tauro_ECO_100-3-D.csv": {
+      "file": "WebdynSunPM/INV_Fronius_Tauro_ECO_100-3-D.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "37f58a72c45abd01422afe02207d4f06c2509a5166cddbf4edeff2ade3ad9e88",
+      "size_bytes": 9256,
+      "register_count": 167,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "37f58a72c45abd01422afe02207d4f06c2509a5166cddbf4edeff2ade3ad9e88",
+          "size_bytes": 9256,
+          "register_count": 167,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_Tauro_ECO_100-3-D.ini": {
+      "file": "WebdynSun/INV_Fronius_Tauro_ECO_100-3-D.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "66627cbc41559969ad39579581f1ae71a1cbf56f0bade613095a233c0f0c421c",
+      "size_bytes": 9312,
+      "register_count": 161,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "66627cbc41559969ad39579581f1ae71a1cbf56f0bade613095a233c0f0c421c",
+          "size_bytes": 9312,
+          "register_count": 161,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

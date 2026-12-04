@@ -1,6 +1,6 @@
 """
 Target Definition Exporter for Autonomous Modbus Discovery.
-Generates target-certified definition CSV files for WebdynSunPM and Webdyn Classic.
+Generates definition CSV files for WebdynSunPM.
 Preserves 11-column structure, sequential 1-based indexing, decimal coefficients, and UTF-8 encoding.
 """
 
@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import io
+import math
 
 from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.discovery.models import (
@@ -16,6 +17,14 @@ from DefFileGenerator.discovery.models import (
     ExportTarget,
     RegisterDataType,
 )
+
+SIGNED_FLOAT_TYPES = {
+    RegisterDataType.S16: "I16",
+    RegisterDataType.S32: "I32",
+    RegisterDataType.S64: "I64",
+    RegisterDataType.FLOAT32: "F32",
+    RegisterDataType.FLOAT64: "F64",
+}
 
 
 class DefinitionExporter:
@@ -29,6 +38,8 @@ class DefinitionExporter:
         """
         Exports CanonicalEquipmentModel to standard 11-column CSV format.
         """
+        if target != ExportTarget.WEBDYN_SUNPM:
+            raise ValueError(f"Unsupported discovery export profile: {target}.")
         output = io.StringIO()
         writer = csv.writer(output, delimiter=";", lineterminator="\r\n")
 
@@ -62,24 +73,42 @@ class DefinitionExporter:
         writer.writerow(header)
 
         # 2. Variable Rows
-        seen_names: dict[str, int] = {}
+        base_names = [Generator.sanitize_csv_field(reg.name.strip()) for reg in model.registers]
+        reserved_names = set(base_names)
+        used_names: set[str] = set()
+        next_suffix: dict[str, int] = {}
 
-        for idx, reg in enumerate(model.registers, start=1):
+        for idx, (reg, base_name) in enumerate(
+            zip(model.registers, base_names, strict=True), start=1
+        ):
             # Target Data Type with Endianness formatting
-            dtype_str = self._format_data_type(reg.data_type, reg.endianness, target)
+            dtype_str = self._format_data_type(reg.data_type, reg.endianness)
 
             # Deterministic duplicate name deduplication
-            base_name = reg.name.strip()
-            count = seen_names.get(base_name, 0)
-            seen_names[base_name] = count + 1
-            unique_name = base_name if count == 0 else f"{base_name}_{count + 1}"
+            unique_name = base_name
+            if unique_name in used_names:
+                for suffix in range(next_suffix.get(base_name, 2), 2 * len(base_names) + 2):
+                    candidate = f"{base_name}_{suffix}"
+                    if candidate not in used_names and candidate not in reserved_names:
+                        unique_name = candidate
+                        next_suffix[base_name] = suffix + 1
+                        break
+                else:
+                    raise ValueError(f"Unable to assign a unique name for '{base_name}'.")
+            used_names.add(unique_name)
 
             # Tag Attribution Policy: Decision 3 confirmed blank unless 100% verified canonical
             tag_str = reg.canonical_sunpm_tag or ""
 
-            # Explicit 6-decimal coefficient formatting
+            # Preserve the target profile's decimal precision without erasing a nonzero value.
+            if not (math.isfinite(reg.factor) and math.isfinite(reg.offset)):
+                raise ValueError(f"Register '{reg.name}' has a non-finite coefficient.")
             coef_a_str = f"{reg.factor:.6f}"
             coef_b_str = f"{reg.offset:.6f}"
+            if (reg.factor and not float(coef_a_str)) or (reg.offset and not float(coef_b_str)):
+                raise ValueError(
+                    f"Register '{reg.name}' exceeds WebdynSunPM coefficient precision."
+                )
 
             row = [
                 str(idx),
@@ -87,7 +116,7 @@ class DefinitionExporter:
                 Generator.sanitize_csv_field(str(reg.address)),
                 dtype_str,
                 "",  # Info4
-                Generator.sanitize_csv_field(unique_name),
+                unique_name,
                 Generator.sanitize_csv_field(tag_str),
                 coef_a_str,
                 coef_b_str,
@@ -102,13 +131,9 @@ class DefinitionExporter:
         self,
         dtype: RegisterDataType,
         endianness: Endianness,
-        target: ExportTarget,
     ) -> str:
-        base = dtype.value
-        if target == ExportTarget.WEBDYN_CLASSIC:
-            return base
-        # Word swapped Little-Endian formatting for 32-bit types in WebdynSunPM
+        base = SIGNED_FLOAT_TYPES.get(dtype, dtype.value)
         if endianness in (Endianness.LITTLE_ENDIAN, Endianness.MID_LITTLE_ENDIAN):
-            if base in ("U32", "S32", "FLOAT32"):
+            if base in ("U32", "I32", "F32"):
                 return f"{base}_W"
         return base

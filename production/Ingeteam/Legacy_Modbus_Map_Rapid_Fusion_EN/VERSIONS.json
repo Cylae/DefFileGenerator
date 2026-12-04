@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ingeteam",
+  "range": "Legacy_Modbus_Map_Rapid_Fusion_EN",
+  "updated_at": "2026-12-03T21:23:31+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Ingeteam_Modbus_Map_Rapid_Fusion_EN.csv": {
+      "file": "WebdynSunPM/OTH_Ingeteam_Modbus_Map_Rapid_Fusion_EN.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7a3db76cb9155cdafa2d02afce210dd6ad7b746565a4e11687eb71a6c19e5554",
+      "size_bytes": 3886,
+      "register_count": 98,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7a3db76cb9155cdafa2d02afce210dd6ad7b746565a4e11687eb71a6c19e5554",
+          "size_bytes": 3886,
+          "register_count": 98,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Ingeteam_Modbus_Map_Rapid_Fusion_EN.ini": {
+      "file": "WebdynSun/OTH_Ingeteam_Modbus_Map_Rapid_Fusion_EN.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "fb47e93c6c5478c468ed41982cc38f2b985c868b5ad8df5106ff6e11b94f2b2e",
+      "size_bytes": 4584,
+      "register_count": 98,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "fb47e93c6c5478c468ed41982cc38f2b985c868b5ad8df5106ff6e11b94f2b2e",
+          "size_bytes": 4584,
+          "register_count": 98,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

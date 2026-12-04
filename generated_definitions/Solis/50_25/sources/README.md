@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Solis / 50_25**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Solis_50_25_Generic.csv` | `WebdynSun/INV_Solis_50_25_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Solis_50_25_Generic.ini` | `WebdynSun` | `v1.0.0` | 46 | `eba78e4610d32b2e` |
+| `WebdynSunPM/INV_Solis_50_25_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 46 | `bd01d7bebc0ef12c` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Solis_50_25_SunPM.csv`, `INV_Solis_50_25_SunPM.csv`
-- **WebdynSun (`.ini`)**: `INV_Solis_50_25_SunPM.ini`, `INV_Solis_50_25_SunPM.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Solis_50_25_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Solis_50_25_Generic.ini`
 
 ## Source Documents
 

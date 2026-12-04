@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kostal",
+  "range": "Modbus",
+  "updated_at": "2026-11-26T09:21:04+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Kostal_Modbus_Generic.csv": {
+      "file": "WebdynSunPM/INV_Kostal_Modbus_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "d0e80fb0d5185f9362f655c5ea7e1c461db456a0015ea2633c9ed3a67901b5d2",
+      "size_bytes": 5211,
+      "register_count": 94,
+      "updated_at": "2026-11-26T09:21:04+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d0e80fb0d5185f9362f655c5ea7e1c461db456a0015ea2633c9ed3a67901b5d2",
+          "size_bytes": 5211,
+          "register_count": 94,
+          "updated_at": "2026-11-26T09:21:04+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Kostal_Modbus_Generic.ini": {
+      "file": "WebdynSun/INV_Kostal_Modbus_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c4fdbbb02e4c6f7ce65abb8dccd50032b1df5b7c281f6ccfc68355f719886865",
+      "size_bytes": 4898,
+      "register_count": 94,
+      "updated_at": "2026-11-26T09:21:04+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c4fdbbb02e4c6f7ce65abb8dccd50032b1df5b7c281f6ccfc68355f719886865",
+          "size_bytes": 4898,
+          "register_count": 94,
+          "updated_at": "2026-11-26T09:21:04+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

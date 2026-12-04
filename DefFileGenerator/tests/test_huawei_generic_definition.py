@@ -15,6 +15,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFINITIONS_DIR = REPO_ROOT / "Definitions"
 TAGGED_DIR = REPO_ROOT / "tagged_definitions"
 GENERATED_DIR = REPO_ROOT / "generated_definitions"
+PRODUCTION_DIR = REPO_ROOT / "production"
 
 
 @pytest.fixture(scope="module")
@@ -23,10 +24,10 @@ def generator():
 
 
 def test_huawei_generic_files_exist():
-    """Verify that INV_Huawei_GENERIC.csv exists in all canonical suites and OTH is purged."""
-    def_file = find_definition_file(DEFINITIONS_DIR, "INV_Huawei_GENERIC.csv")
-    tagged_file = find_definition_file(TAGGED_DIR, "INV_Huawei_GENERIC.csv")
-    gen_file = find_definition_file(GENERATED_DIR, "INV_Huawei_GENERIC.csv")
+    """Verify that INV_Huawei_GENERIC_Generic.csv exists in all canonical suites and OTH is purged."""
+    def_file = find_definition_file(DEFINITIONS_DIR, "INV_Huawei_GENERIC_Generic.csv")
+    tagged_file = find_definition_file(TAGGED_DIR, "INV_Huawei_GENERIC_Generic.csv")
+    gen_file = find_definition_file(GENERATED_DIR, "INV_Huawei_GENERIC_Generic.csv")
 
     assert def_file.is_file(), f"Missing {def_file}"
     assert tagged_file.is_file(), f"Missing {tagged_file}"
@@ -44,7 +45,7 @@ def test_huawei_generic_files_exist():
 @pytest.mark.parametrize("suite_dir", [DEFINITIONS_DIR, TAGGED_DIR, GENERATED_DIR])
 def test_huawei_generic_encoding_and_schema(suite_dir):
     """Verify UTF-8 without BOM, 11-column CSV format, and exact header."""
-    file_path = find_definition_file(suite_dir, "INV_Huawei_GENERIC.csv")
+    file_path = find_definition_file(suite_dir, "INV_Huawei_GENERIC_Generic.csv")
 
     # 1. Zero BOM
     with open(file_path, "rb") as fp:
@@ -61,7 +62,7 @@ def test_huawei_generic_encoding_and_schema(suite_dir):
     assert header[0] in ("Modbus", "modbusRTU"), f"Invalid protocol: {header[0]}"
     assert header[1] == "Inverter", f"Invalid category: {header[1]}"
     assert header[2] == "Huawei", f"Invalid manufacturer: {header[2]}"
-    assert header[3] == "GENERIC", f"Invalid model: {header[3]}"
+    assert header[3] == "GENERIC Generic", f"Invalid model: {header[3]}"
     assert len(header) == 11, f"Header columns {len(header)} != 11"
 
     # 4. Row integrity
@@ -76,8 +77,8 @@ def test_huawei_generic_encoding_and_schema(suite_dir):
 
 
 def test_huawei_generic_strict_validation(generator):
-    """Verify that INV_Huawei_GENERIC.csv passes strict Webdyn validation with 0 issues."""
-    file_path = find_definition_file(DEFINITIONS_DIR, "INV_Huawei_GENERIC.csv")
+    """Verify that INV_Huawei_GENERIC_Generic.csv passes strict Webdyn validation with 0 issues."""
+    file_path = find_definition_file(DEFINITIONS_DIR, "INV_Huawei_GENERIC_Generic.csv")
     rep = generator.validate_csv_detailed(str(file_path), strict=True)
     assert rep.is_valid, f"Validation failed: {rep.issues}"
     assert len(rep.issues) == 0, f"Expected 0 issues, got {rep.issues}"
@@ -86,7 +87,7 @@ def test_huawei_generic_strict_validation(generator):
 
 def test_huawei_generic_sunpm_telemetry_tags():
     """Verify that telemetry and control tags are accurately assigned to real-time registers."""
-    file_path = find_definition_file(DEFINITIONS_DIR, "INV_Huawei_GENERIC.csv")
+    file_path = find_definition_file(DEFINITIONS_DIR, "INV_Huawei_GENERIC_Generic.csv")
     with open(file_path, encoding="utf-8") as fp:
         reader = csv.reader(fp, delimiter=";")
         next(reader)
@@ -143,8 +144,8 @@ def test_huawei_generic_sunpm_telemetry_tags():
 
 
 def test_huawei_v4_phase_current_tags():
-    """Verify that Definitions/INV_Huawei_V4.csv has full 3-phase current tags."""
-    v4_path = find_definition_file(DEFINITIONS_DIR, "INV_Huawei_V4.csv")
+    """Verify that production/Huawei/V4/WebdynSunPM/INV_Huawei_V4_Generic.csv has full 3-phase current tags."""
+    v4_path = find_definition_file(PRODUCTION_DIR, "INV_Huawei_V4_Generic.csv")
     with open(v4_path, encoding="utf-8") as fp:
         reader = csv.reader(fp, delimiter=";")
         next(reader)

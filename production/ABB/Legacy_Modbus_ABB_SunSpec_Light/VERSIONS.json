@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Legacy_Modbus_ABB_SunSpec_Light",
+  "updated_at": "2026-12-03T21:23:27+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_Modbus_ABB_SunSpec_Light.csv": {
+      "file": "WebdynSunPM/INV_ABB_Modbus_ABB_SunSpec_Light.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "05e9a39364bf0564591eac2b964ba26ab28a5c5f5cfeac5f3e735f8755ebce4b",
+      "size_bytes": 3734,
+      "register_count": 89,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "05e9a39364bf0564591eac2b964ba26ab28a5c5f5cfeac5f3e735f8755ebce4b",
+          "size_bytes": 3734,
+          "register_count": 89,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_Modbus_ABB_SunSpec_Light.ini": {
+      "file": "WebdynSun/INV_ABB_Modbus_ABB_SunSpec_Light.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "517f247676e1bfbe97a50c0765bfa455f9adfc34004177ff3c3da804e614e569",
+      "size_bytes": 3734,
+      "register_count": 89,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "517f247676e1bfbe97a50c0765bfa455f9adfc34004177ff3c3da804e614e569",
+          "size_bytes": 3734,
+          "register_count": 89,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

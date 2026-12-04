@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "Legacy_866LABATJ173PM_Delta_RPI-M88H",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Delta_866LABATJ173PM_Delta_RPI-M88H.csv": {
+      "file": "WebdynSunPM/INV_Delta_866LABATJ173PM_Delta_RPI-M88H.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9175bb269ff28e73d57eaf4536fad63653ed0b154124962b44d90de001e4ddaf",
+      "size_bytes": 57236,
+      "register_count": 1048,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9175bb269ff28e73d57eaf4536fad63653ed0b154124962b44d90de001e4ddaf",
+          "size_bytes": 57236,
+          "register_count": 1048,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Delta_866LABATJ173PM_Delta_RPI-M88H.ini": {
+      "file": "WebdynSun/INV_Delta_866LABATJ173PM_Delta_RPI-M88H.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4a0c4b3495a3a3a3672672022d232116e347d39c3044eaf4dd0fed4e3065054d",
+      "size_bytes": 59329,
+      "register_count": 1042,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4a0c4b3495a3a3a3672672022d232116e347d39c3044eaf4dd0fed4e3065054d",
+          "size_bytes": 59329,
+          "register_count": 1042,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

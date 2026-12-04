@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "AnswerDrives",
+  "range": "Legacy_Solargate",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_AnswerDrives_Solargate.csv": {
+      "file": "WebdynSunPM/INV_AnswerDrives_Solargate.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "d9bb964ee1fcd8f0ee26e91759dc50abc55fecfb4eae597caf56b0fc5f3d4133",
+      "size_bytes": 23666,
+      "register_count": 288,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d9bb964ee1fcd8f0ee26e91759dc50abc55fecfb4eae597caf56b0fc5f3d4133",
+          "size_bytes": 23666,
+          "register_count": 288,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_AnswerDrives_Solargate.ini": {
+      "file": "WebdynSun/INV_AnswerDrives_Solargate.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "7d8d3c04874d2572bffa5104d3b6b88f890e47a474ccd3f362206df2670b2651",
+      "size_bytes": 15898,
+      "register_count": 288,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7d8d3c04874d2572bffa5104d3b6b88f890e47a474ccd3f362206df2670b2651",
+          "size_bytes": 15898,
+          "register_count": 288,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Bonfiglioli",
+  "range": "Legacy_Scada_Parameters_updated_Bonfiglioli_7_2_1_4_003",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Bonfiglioli_Scada_Parameters_updated_Bonfiglioli_7_2_1_4_003.csv": {
+      "file": "WebdynSunPM/MET_Bonfiglioli_Scada_Parameters_updated_Bonfiglioli_7_2_1_4_003.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5d915e8d8df4e8fce5461b42687bcd1ec81fba375b2f039040c253613617d41c",
+      "size_bytes": 2129,
+      "register_count": 64,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5d915e8d8df4e8fce5461b42687bcd1ec81fba375b2f039040c253613617d41c",
+          "size_bytes": 2129,
+          "register_count": 64,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Bonfiglioli_Scada_Parameters_updated_Bonfiglioli_7_2_1_4_003.ini": {
+      "file": "WebdynSun/MET_Bonfiglioli_Scada_Parameters_updated_Bonfiglioli_7_2_1_4_003.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "88097dbae6eb55a1b3c6c26d69f7eeba8fb099a13246bb511c935c61cd81660a",
+      "size_bytes": 2008,
+      "register_count": 64,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "88097dbae6eb55a1b3c6c26d69f7eeba8fb099a13246bb511c935c61cd81660a",
+          "size_bytes": 2008,
+          "register_count": 64,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

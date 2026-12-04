@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolarEdge",
+  "range": "Legacy_66KW",
+  "updated_at": "2026-12-03T21:23:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SolarEdge_66KW.csv": {
+      "file": "WebdynSunPM/INV_SolarEdge_66KW.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "fb51b0bf0518716c00b789284619beb679ae12ae8be50efdc2683e4bb908bdfc",
+      "size_bytes": 2107,
+      "register_count": 38,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "fb51b0bf0518716c00b789284619beb679ae12ae8be50efdc2683e4bb908bdfc",
+          "size_bytes": 2107,
+          "register_count": 38,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SolarEdge_66KW.ini": {
+      "file": "WebdynSun/INV_SolarEdge_66KW.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2936514ba31a1dcf4520b40c55eda8cba0df44e5f749257ca6808ac8deb864c9",
+      "size_bytes": 1874,
+      "register_count": 38,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2936514ba31a1dcf4520b40c55eda8cba0df44e5f749257ca6808ac8deb864c9",
+          "size_bytes": 1874,
+          "register_count": 38,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

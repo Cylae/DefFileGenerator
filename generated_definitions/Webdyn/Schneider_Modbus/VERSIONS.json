@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "Schneider_Modbus",
+  "updated_at": "2026-11-26T09:21:17+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Webdyn_Schneider_Modbus_Generic.csv": {
+      "file": "WebdynSunPM/INV_Webdyn_Schneider_Modbus_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b069e0ff8a8ad944b090e0f7b50839ec4fc3ebe571f8e3cd2286bfae632ebed4",
+      "size_bytes": 1271,
+      "register_count": 22,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b069e0ff8a8ad944b090e0f7b50839ec4fc3ebe571f8e3cd2286bfae632ebed4",
+          "size_bytes": 1271,
+          "register_count": 22,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Webdyn_Schneider_Modbus_Generic.ini": {
+      "file": "WebdynSun/INV_Webdyn_Schneider_Modbus_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "49359fd682fb2f90f80b0c5f333dee4dae16d47f2f4db6548b8a2f1469ceabfa",
+      "size_bytes": 1422,
+      "register_count": 22,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "49359fd682fb2f90f80b0c5f333dee4dae16d47f2f4db6548b8a2f1469ceabfa",
+          "size_bytes": 1422,
+          "register_count": 22,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

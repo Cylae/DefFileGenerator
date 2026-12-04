@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SIEL",
+  "range": "10TL",
+  "updated_at": "2026-11-26T09:21:14+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SIEL_10TL_Generic.csv": {
+      "file": "WebdynSunPM/INV_SIEL_10TL_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "054f85e7bf162003e4e720c91bf6f57742c0a8685d1469910ac3f52aa9882e48",
+      "size_bytes": 806,
+      "register_count": 17,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "054f85e7bf162003e4e720c91bf6f57742c0a8685d1469910ac3f52aa9882e48",
+          "size_bytes": 806,
+          "register_count": 17,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SIEL_10TL_Generic.ini": {
+      "file": "WebdynSun/INV_SIEL_10TL_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c8f3cba7eee5940a7c0aee7f41e7700b48c4e58fa55b2d67769433d4b48c9770",
+      "size_bytes": 881,
+      "register_count": 17,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c8f3cba7eee5940a7c0aee7f41e7700b48c4e58fa55b2d67769433d4b48c9770",
+          "size_bytes": 881,
+          "register_count": 17,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

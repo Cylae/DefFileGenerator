@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Socomec / B10**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_Socomec_B10_Generic.csv` | `WebdynSun/MET_Socomec_B10_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_Socomec_B10_Generic.ini` | `WebdynSun` | `v1.0.0` | 15 | `963af05f05604815` |
+| `WebdynSunPM/MET_Socomec_B10_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 15 | `b5d9d704437384ef` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_Socomec_B10.csv`
-- **WebdynSun (`.ini`)**: `MET_Socomec_B10.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_Socomec_B10_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_Socomec_B10_Generic.ini`
 
 ## Source Documents
 

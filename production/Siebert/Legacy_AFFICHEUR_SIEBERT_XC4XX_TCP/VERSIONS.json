@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Siebert",
+  "range": "Legacy_AFFICHEUR_SIEBERT_XC4XX_TCP",
+  "updated_at": "2026-12-03T21:23:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Siebert_AFFICHEUR_SIEBERT_XC4XX_TCP.csv": {
+      "file": "WebdynSunPM/OTH_Siebert_AFFICHEUR_SIEBERT_XC4XX_TCP.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5c49fb56db64e8b84e963d5bf030c37cf65fcb8698c190d905df4404fe086451",
+      "size_bytes": 234,
+      "register_count": 3,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5c49fb56db64e8b84e963d5bf030c37cf65fcb8698c190d905df4404fe086451",
+          "size_bytes": 234,
+          "register_count": 3,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Siebert_AFFICHEUR_SIEBERT_XC4XX_TCP.ini": {
+      "file": "WebdynSun/OTH_Siebert_AFFICHEUR_SIEBERT_XC4XX_TCP.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a5288611e2880155b030ec954e6cee57c822ab3b43e55a441e9b20160f7407d0",
+      "size_bytes": 448,
+      "register_count": 3,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a5288611e2880155b030ec954e6cee57c822ab3b43e55a441e9b20160f7407d0",
+          "size_bytes": 448,
+          "register_count": 3,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

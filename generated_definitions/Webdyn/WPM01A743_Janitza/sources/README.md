@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Webdyn / WPM01A743_Janitza**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_Webdyn_WPM01A743_Janitza_Generic.csv` | `WebdynSun/MET_Webdyn_WPM01A743_Janitza_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_Webdyn_WPM01A743_Janitza_Generic.ini` | `WebdynSun` | `v1.0.0` | 61 | `ca6493c2dd34f416` |
+| `WebdynSunPM/MET_Webdyn_WPM01A743_Janitza_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 61 | `64873fb326aac394` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_Webdyn_WPM01A743_Janitza_Generic.csv`, `MET_Webdyn_WPM01A743_Janitza_Generic_oldTag.csv`
-- **WebdynSun (`.ini`)**: `MET_Webdyn_WPM01A743_Janitza_Generic.ini`, `MET_Webdyn_WPM01A743_Janitza_Generic_oldTag.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_Webdyn_WPM01A743_Janitza_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_Webdyn_WPM01A743_Janitza_Generic.ini`
 
 ## Source Documents
 

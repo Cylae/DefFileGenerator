@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Chint",
+  "range": "Legacy_DTSU666",
+  "updated_at": "2026-12-03T21:16:44+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Chint_DTSU666.csv": {
+      "file": "WebdynSunPM/MET_Chint_DTSU666.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "1b49be3af70c51ff0ac6290b4d8f7417fa14888298cb22b437c0b3e30f86ec5f",
+      "size_bytes": 2866,
+      "register_count": 41,
+      "updated_at": "2026-12-03T21:16:44+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1b49be3af70c51ff0ac6290b4d8f7417fa14888298cb22b437c0b3e30f86ec5f",
+          "size_bytes": 2866,
+          "register_count": 41,
+          "updated_at": "2026-12-03T21:16:44+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Chint_DTSU666.ini": {
+      "file": "WebdynSun/MET_Chint_DTSU666.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f0081702b247b41500349ee024a977329441ba4be1e0f0737f89cd8808a07d8b",
+      "size_bytes": 2570,
+      "register_count": 41,
+      "updated_at": "2026-12-03T21:16:44+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f0081702b247b41500349ee024a977329441ba4be1e0f0737f89cd8808a07d8b",
+          "size_bytes": 2570,
+          "register_count": 41,
+          "updated_at": "2026-12-03T21:16:44+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

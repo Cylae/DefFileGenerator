@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Siemens",
+  "range": "Legacy_DCMonitor_Monichek_CombinerBox",
+  "updated_at": "2026-12-03T21:23:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Siemens_DCMonitor_Monichek_CombinerBox.csv": {
+      "file": "WebdynSunPM/OTH_Siemens_DCMonitor_Monichek_CombinerBox.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "07db320e2aa930573c2e7d43e0da467ed415019dfb690f9f4ebc67d0e4b407d8",
+      "size_bytes": 390012,
+      "register_count": 6292,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "07db320e2aa930573c2e7d43e0da467ed415019dfb690f9f4ebc67d0e4b407d8",
+          "size_bytes": 390012,
+          "register_count": 6292,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Siemens_DCMonitor_Monichek_CombinerBox.ini": {
+      "file": "WebdynSun/OTH_Siemens_DCMonitor_Monichek_CombinerBox.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6bbb71630fd5752e24ab42376f1603d60e4ed580392859c63307b2cbd59d67ea",
+      "size_bytes": 391451,
+      "register_count": 6292,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6bbb71630fd5752e24ab42376f1603d60e4ed580392859c63307b2cbd59d67ea",
+          "size_bytes": 391451,
+          "register_count": 6292,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

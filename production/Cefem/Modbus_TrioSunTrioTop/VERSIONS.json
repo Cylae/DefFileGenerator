@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Cefem",
+  "range": "Modbus_TrioSunTrioTop",
+  "updated_at": "2026-11-26T09:20:57+00:00",
+  "sources": [
+    {
+      "filename": "Table Modbus Trio-Sun Trio-Top 2020_07_01.pdf",
+      "size_bytes": 94499,
+      "sha256": "42129d3f6901acc94843f4dc3887ea4769860c96814ca5978419beb086da21fc"
+    },
+    {
+      "filename": "Table Modbus Trio-Sun Trio-Top 2020_07_01.xlsx",
+      "size_bytes": 21832,
+      "sha256": "92449487fd155a370e42c9f6928c5cfe0f832a788f4ebf7bc3a867c506822a0c"
+    },
+    {
+      "filename": "Table Modbus Trio-Sun Trio-Top 2022_05_03.pdf",
+      "size_bytes": 109038,
+      "sha256": "6b49e3db2d8a4a675435a2393589903c62107e79710af31fce7c63eb61023abc"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Cefem_Modbus_TrioSunTrioTop_Generic.csv": {
+      "file": "WebdynSunPM/INV_Cefem_Modbus_TrioSunTrioTop_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "afdb9b9984b412d218278ae455c4a1bdd7c96450f55589551dc55a87916b3aee",
+      "size_bytes": 3731,
+      "register_count": 68,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [
+        "Table Modbus Trio-Sun Trio-Top 2020_07_01.pdf",
+        "Table Modbus Trio-Sun Trio-Top 2020_07_01.xlsx",
+        "Table Modbus Trio-Sun Trio-Top 2022_05_03.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "afdb9b9984b412d218278ae455c4a1bdd7c96450f55589551dc55a87916b3aee",
+          "size_bytes": 3731,
+          "register_count": 68,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "Table Modbus Trio-Sun Trio-Top 2020_07_01.pdf",
+            "Table Modbus Trio-Sun Trio-Top 2020_07_01.xlsx",
+            "Table Modbus Trio-Sun Trio-Top 2022_05_03.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Cefem_Modbus_TrioSunTrioTop_Generic.ini": {
+      "file": "WebdynSun/INV_Cefem_Modbus_TrioSunTrioTop_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "611d6d2d9e2ed68e00fd347f93fd820330b6caa6af6008c79b5f55ede7730549",
+      "size_bytes": 2971,
+      "register_count": 68,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [
+        "Table Modbus Trio-Sun Trio-Top 2020_07_01.pdf",
+        "Table Modbus Trio-Sun Trio-Top 2020_07_01.xlsx",
+        "Table Modbus Trio-Sun Trio-Top 2022_05_03.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "611d6d2d9e2ed68e00fd347f93fd820330b6caa6af6008c79b5f55ede7730549",
+          "size_bytes": 2971,
+          "register_count": 68,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "Table Modbus Trio-Sun Trio-Top 2020_07_01.pdf",
+            "Table Modbus Trio-Sun Trio-Top 2020_07_01.xlsx",
+            "Table Modbus Trio-Sun Trio-Top 2022_05_03.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

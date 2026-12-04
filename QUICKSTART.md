@@ -27,7 +27,7 @@
   - [Example 4: Semantic SunPM Tagging & Enrichment](#example-4-semantic-sunpm-tagging--enrichment)
   - [Example 5: Technical Audit & Markdown Reporting](#example-5-technical-audit--markdown-reporting)
   - [Example 6: High-Throughput Batch Processing](#example-6-high-throughput-batch-processing)
-  - [Example 7: Autonomous Online Modbus Discovery (CLI & Studio Web)](#example-7-autonomous-online-modbus-discovery-cli--studio-web)
+  - [Example 7: Check a Register Map with Discovery](#example-7-check-a-register-map-with-discovery)
 - [🔍 How Conversion Works Under the Hood](#-how-conversion-works-under-the-hood)
 - [🛠️ Command-Line Options Reference](#️-command-line-options-reference)
 - [🧪 Testing Immediately with Bundled Sample Files](#-testing-immediately-with-bundled-sample-files)
@@ -177,37 +177,40 @@ deffilegen report Definitions/ -o "docs/AUDIT_REPORT.md" --json "docs/metrics.js
 
 ### Example 6: High-Throughput Batch Processing
 
-To convert an entire directory of mixed datasheets (`.pdf`, `.xlsx`, `.xlsm`, `.csv`, `.xml`) with auto-detected metadata:
+Convert a directory of PDF, Excel, CSV, XML, and JSON files with metadata inferred from filenames. File extensions are matched case-insensitively.
 
 ```bash
 # Automatically infer manufacturer, model, and equipment category from filenames:
-deffilegen batch ./manuals/ -o ./definitions/ --tag --report batch_report.md
+deffilegen batch ./manuals/ -o ./definitions/ --jobs 4 --tag --report batch_report.md
 ```
 
-This runs parallel extraction, applies SunPM canonical tags, validates every generated definition, and writes an aggregated Markdown technical report.
+This runs parallel extraction, applies SunPM canonical tags, validates the generated definitions, and writes a Markdown batch report. If any input fails, the command returns exit code `1` and keeps the successful CSVs. Add `--recursive` to scan nested directories.
 
 ---
 
-### Example 7: Autonomous Online Modbus Discovery (CLI & Studio Web)
+### Example 7: Check a Register Map with Discovery
 
-To automatically discover Modbus documentation online from a plain equipment reference, extract register tables, normalize protocol addresses, and generate a certified definition file:
+`discover` resolves equipment against its built-in catalog and can use a supplied document. Catalog lookup can retrieve a known source from its listed URL. Use a manual CSV for a reproducible local exercise.
 
-```bash
-# 1. Autonomous lookup, online acquisition, and 5-Pillar certified export:
-deffilegen discover "Huawei SUN2000-100KTL" -o "INV_Huawei_SUN2000-100KTL.csv" --report "huawei_evidence.md"
+Save this synthetic table as `register-map.csv`. Use the equipment name below only to exercise identity resolution. The values in this example are synthetic.
 
-# 2. Manual local document override fallback with bounded OCR:
-deffilegen discover "Solplanet Ai-Logger" --document "sources/Ailogger_manual.pdf" -o "COM_Solplanet_Ai-Logger.csv"
-
-# 3. Export targeting Webdyn Classic instead of SunPM:
-deffilegen discover "Sungrow SG110CX" --target webdyn_classic -o "INV_Sungrow_SG110CX_classic.csv"
+```csv
+PDU Address,Name,Type,Function Code,Multiplier,Unit
+100,Demo Voltage,U16,3,0.1,V
+101,Demo Current,U16,3,0.01,A
 ```
 
-You can also run the **WebdynSunPM Studio** web interface:
+```bash
+deffilegen discover "Sungrow SG110CX" --document register-map.csv --no-ocr --sunspec off -o demo-definition.csv --report demo-evidence.md
+```
+
+Open the **Autonomous Discovery** tab in WebdynSunPM Studio and upload the CSV with the same equipment reference to use the web workflow.
 ```bash
 uvicorn web.app:app --port 8000
 ```
-Then navigate to `http://localhost:8000`, click on **🌐 Découverte Autonome**, type your equipment model (or click one of the quick suggestion pills), and generate verified definitions with full cryptographic evidence in one click!
+The local address is `http://localhost:8000`. Export requires `VALIDATED_OFFLINE`. Unknown equipment, unresolved critical fields, and failed checks return a diagnostic without a definition. Offline validation provides no consumer import or hardware evidence. Scanned documents require external OCR. Discovery exports WebdynSunPM CSV. For WebdynSun Classic conversion, use the separate [Classic conversion script](scripts/generate_classic_definitions.py).
+
+See the [discovery specification](docs/audit/autonomous-modbus-discovery.md) and [workspace audit](docs/audit/WORKSPACE_AUDIT_2026-12-03.md) for capability and verification details.
 
 ---
 
@@ -255,7 +258,7 @@ deffilegen [SUBCOMMAND] [OPTIONS]
 | Subcommand | Description |
 |---|---|
 | `run` | End-to-end extraction and Webdyn definition generation in one step |
-| `discover` | Autonomously discovers Modbus docs online and generates certified definitions |
+| `discover` | Resolves catalog equipment and validates a known or supplied register source for WebdynSunPM export |
 | `extract` | Parses input document into an intermediate tabular register CSV |
 | `generate` | Converts an intermediate register CSV into a validated Webdyn definition CSV |
 | `validate` | Validates a Webdyn definition CSV for compliance and address collisions |
@@ -272,9 +275,9 @@ deffilegen [SUBCOMMAND] [OPTIONS]
 | `query` | *(required)* | Equipment reference query (e.g. `"Huawei SUN2000-100KTL"`, `"Sungrow SG110CX"`) |
 | `-o, --output` | Auto-generated | Target output definition CSV path |
 | `--document` | `None` | Optional local file fallback override (PDF/Excel/CSV) if doc is offline |
-| `--target` | `webdyn_sunpm` | Target format (`webdyn_sunpm` standard or `webdyn_classic`) |
-| `--ocr` / `--no-ocr` | `--ocr` | Enable or disable bounded OCR fallback for scanned PDF documents |
-| `--report` | `None` | Path to save cryptographic evidence ledger in Markdown format |
+| `--target` | `webdyn_sunpm` | WebdynSunPM exporter. Requests for `webdyn_classic` return a validation failure. |
+| `--ocr` / `--no-ocr` | `--ocr` | Compatibility flags. Scanned PDF OCR is unavailable in the discovery workflow. |
+| `--report` | `None` | Path for the Markdown evidence report, including the source SHA-256 |
 | `--force` | `false` | Force overwrite output CSV if destination file already exists |
 
 ### Primary Options for `deffilegen run`:

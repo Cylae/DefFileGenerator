@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ingeteam",
+  "range": "Legacy_PowerMax_centraux",
+  "updated_at": "2026-12-03T21:23:31+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Ingeteam_PowerMax_centraux.csv": {
+      "file": "WebdynSunPM/INV_Ingeteam_PowerMax_centraux.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "71d13207b3ed4148b9e35c9e13c84696ab3217da1e0fa9448fed92ed76ba6668",
+      "size_bytes": 1289,
+      "register_count": 31,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "71d13207b3ed4148b9e35c9e13c84696ab3217da1e0fa9448fed92ed76ba6668",
+          "size_bytes": 1289,
+          "register_count": 31,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Ingeteam_PowerMax_centraux.ini": {
+      "file": "WebdynSun/INV_Ingeteam_PowerMax_centraux.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b7cb9302c5ef417f6c7b70e380d96974d556c92f34d4e0b694a6f5e394c57f39",
+      "size_bytes": 1542,
+      "register_count": 31,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b7cb9302c5ef417f6c7b70e380d96974d556c92f34d4e0b694a6f5e394c57f39",
+          "size_bytes": 1542,
+          "register_count": 31,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

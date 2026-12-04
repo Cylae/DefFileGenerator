@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Deye",
+  "range": "Legacy_GENERICreg-1",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Deye_GENERICreg-1.csv": {
+      "file": "WebdynSunPM/INV_Deye_GENERICreg-1.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6873b67ad6d6d0b50fdaa209ef6484df99f1c83edb756748a2696286fe232b0d",
+      "size_bytes": 4097,
+      "register_count": 86,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6873b67ad6d6d0b50fdaa209ef6484df99f1c83edb756748a2696286fe232b0d",
+          "size_bytes": 4097,
+          "register_count": 86,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Deye_GENERICreg-1.ini": {
+      "file": "WebdynSun/INV_Deye_GENERICreg-1.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "23fbae6ffb5db9cd77205ee25c87ac147bbf104aa115d8756769343a7955cac5",
+      "size_bytes": 4433,
+      "register_count": 86,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "23fbae6ffb5db9cd77205ee25c87ac147bbf104aa115d8756769343a7955cac5",
+          "size_bytes": 4433,
+          "register_count": 86,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

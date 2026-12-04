@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Huawei",
+  "range": "Work",
+  "updated_at": "2026-11-26T09:21:10+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Huawei_Work_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Huawei_Work_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "37c1321bfa104271938e5231fdfc20e8226ee8140a6e9e10d02e36c6cb0bc5e6",
+      "size_bytes": 17601,
+      "register_count": 418,
+      "updated_at": "2026-11-26T09:21:10+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "37c1321bfa104271938e5231fdfc20e8226ee8140a6e9e10d02e36c6cb0bc5e6",
+          "size_bytes": 17601,
+          "register_count": 418,
+          "updated_at": "2026-11-26T09:21:10+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Huawei_Work_Generic.ini": {
+      "file": "WebdynSun/OTH_Huawei_Work_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8edf132546acfdba7a1b4813b63d1747065748c179982630830369ec557a9905",
+      "size_bytes": 13630,
+      "register_count": 418,
+      "updated_at": "2026-11-26T09:21:10+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8edf132546acfdba7a1b4813b63d1747065748c179982630830369ec557a9905",
+          "size_bytes": 13630,
+          "register_count": 418,
+          "updated_at": "2026-11-26T09:21:10+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

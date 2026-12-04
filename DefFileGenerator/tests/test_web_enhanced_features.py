@@ -30,13 +30,13 @@ class TestWebEnhancedFeatures(unittest.TestCase):
         self.assertIn("version", data)
         self.assertIn("stats", data)
         stats = data["stats"]
-        self.assertGreaterEqual(stats["production_models"], 1000)
-        self.assertGreaterEqual(stats["total_certified_models"], 1000)
+        self.assertGreaterEqual(stats["production_models"], 600)
+        self.assertGreaterEqual(stats["total_certified_models"], 600)
 
     def test_library_inspect_existing_definition(self):
         """Verifies GET /api/library/{filename}/inspect returns parsed registers and 5-pillars status."""
         # Test with a known certified production file
-        filename = "BAT_X7_BMS.csv"
+        filename = "BAT_X7_X7_BESS_Generic.csv"
         response = self.client.get(f"/api/library/{filename}/inspect")
         self.assertEqual(response.status_code, 200)
         data = response.json()

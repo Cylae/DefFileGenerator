@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sungrow",
+  "range": "LC3000",
+  "updated_at": "2026-12-04T02:54:49+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_Sungrow_LC3000_Generic.csv": {
+      "file": "WebdynSunPM/BAT_Sungrow_LC3000_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "13e0c7220c0803f91ce78d86bb186a96d730fba13059c3bc9beb33346b332c08",
+      "size_bytes": 116419,
+      "register_count": 1832,
+      "updated_at": "2026-12-04T02:54:49+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5a9217a6fe104040c4248d81cba46d0996aee6444868a3dfb6f9b29efca0e46b",
+          "size_bytes": 57858,
+          "register_count": 916,
+          "updated_at": "2026-11-26T09:21:06+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "13e0c7220c0803f91ce78d86bb186a96d730fba13059c3bc9beb33346b332c08",
+          "size_bytes": 116419,
+          "register_count": 1832,
+          "updated_at": "2026-12-04T02:54:49+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_Sungrow_LC3000_Generic.ini": {
+      "file": "WebdynSun/BAT_Sungrow_LC3000_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "51e55886c77968dde8ed52749f92bb8a067969fec3b5f1b1a2de6a48f75a604f",
+      "size_bytes": 96674,
+      "register_count": 1832,
+      "updated_at": "2026-12-04T02:54:49+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "caaab0c45ab2bbe2a2dac0b2574251abae3552ed981729dc75a709415016258a",
+          "size_bytes": 47895,
+          "register_count": 916,
+          "updated_at": "2026-11-26T09:21:06+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "51e55886c77968dde8ed52749f92bb8a067969fec3b5f1b1a2de6a48f75a604f",
+          "size_bytes": 96674,
+          "register_count": 1832,
+          "updated_at": "2026-12-04T02:54:49+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

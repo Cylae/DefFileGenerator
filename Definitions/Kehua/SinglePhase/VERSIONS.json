@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kehua",
+  "range": "SinglePhase",
+  "updated_at": "2026-11-27T13:03:53+00:00",
+  "sources": [
+    {
+      "filename": "KEHUA SPH singlephased series communication protocol.pdf",
+      "size_bytes": 616845,
+      "sha256": "6b572808d13396ea30fcb2041c50ade01ec9d92aed83bf5bd96c02b643af37f0"
+    },
+    {
+      "filename": "Single-phase PV energy storage converter monitoring protocol 004.pdf",
+      "size_bytes": 815720,
+      "sha256": "4d74d9f02deb1787e3c76dc0b3d6d11ee62fead83fef5ac3255d2fbf7b8d0930"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Kehua_SinglePhase_Generic.csv": {
+      "file": "WebdynSunPM/INV_Kehua_SinglePhase_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "8943592e1e411b6b9fb87ff021b779087e120f1918beea4e3198452bdb9944d1",
+      "size_bytes": 10296,
+      "register_count": 159,
+      "updated_at": "2026-11-27T13:03:53+00:00",
+      "sources": [
+        "KEHUA SPH singlephased series communication protocol.pdf",
+        "Single-phase PV energy storage converter monitoring protocol 004.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0c1aa96d7e76d189b8eae0c2e35e6d35341d37c84d059a7f0f394547ed762d90",
+          "size_bytes": 10296,
+          "register_count": 159,
+          "updated_at": "2026-11-26T09:21:04+00:00",
+          "sources": [
+            "KEHUA SPH singlephased series communication protocol.pdf",
+            "Single-phase PV energy storage converter monitoring protocol 004.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "8943592e1e411b6b9fb87ff021b779087e120f1918beea4e3198452bdb9944d1",
+          "size_bytes": 10296,
+          "register_count": 159,
+          "updated_at": "2026-11-27T13:03:53+00:00",
+          "sources": [
+            "KEHUA SPH singlephased series communication protocol.pdf",
+            "Single-phase PV energy storage converter monitoring protocol 004.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Kehua_SinglePhase_Generic.ini": {
+      "file": "WebdynSun/INV_Kehua_SinglePhase_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "9e3cc63a4d100ac58398da5646de88dae56ad800bc3ce2eae7e79153cfbc3c75",
+      "size_bytes": 9061,
+      "register_count": 159,
+      "updated_at": "2026-11-27T13:03:53+00:00",
+      "sources": [
+        "KEHUA SPH singlephased series communication protocol.pdf",
+        "Single-phase PV energy storage converter monitoring protocol 004.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "406cc295d918ab25296422bb3876b2135985156852942d68ec493838b36782fb",
+          "size_bytes": 9033,
+          "register_count": 159,
+          "updated_at": "2026-11-26T09:21:04+00:00",
+          "sources": [
+            "KEHUA SPH singlephased series communication protocol.pdf",
+            "Single-phase PV energy storage converter monitoring protocol 004.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "9e3cc63a4d100ac58398da5646de88dae56ad800bc3ce2eae7e79153cfbc3c75",
+          "size_bytes": 9061,
+          "register_count": 159,
+          "updated_at": "2026-11-27T13:03:53+00:00",
+          "sources": [
+            "KEHUA SPH singlephased series communication protocol.pdf",
+            "Single-phase PV energy storage converter monitoring protocol 004.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

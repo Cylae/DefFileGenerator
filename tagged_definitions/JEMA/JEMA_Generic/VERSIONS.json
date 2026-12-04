@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "JEMA",
+  "range": "JEMA_Generic",
+  "updated_at": "2026-11-26T09:21:22+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Jema_JEMA_Generic_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Jema_JEMA_Generic_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c1e90c9a436981422774d08d01832a99c869e8e6a55a482d86c459b9ddb950f7",
+      "size_bytes": 4112,
+      "register_count": 60,
+      "updated_at": "2026-11-26T09:21:22+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c1e90c9a436981422774d08d01832a99c869e8e6a55a482d86c459b9ddb950f7",
+          "size_bytes": 4112,
+          "register_count": 60,
+          "updated_at": "2026-11-26T09:21:22+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Jema_JEMA_Generic_Generic.ini": {
+      "file": "WebdynSun/OTH_Jema_JEMA_Generic_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4d5c0b6ddbb80228e992e00f4c253b7aa054c72aca412c57174c77868e92b44c",
+      "size_bytes": 3662,
+      "register_count": 60,
+      "updated_at": "2026-11-26T09:21:22+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4d5c0b6ddbb80228e992e00f4c253b7aa054c72aca412c57174c77868e92b44c",
+          "size_bytes": 3662,
+          "register_count": 60,
+          "updated_at": "2026-11-26T09:21:22+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

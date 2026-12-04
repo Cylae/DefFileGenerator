@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Webdyn / Legrand_Trimod**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Webdyn_Legrand_Trimod_Generic.csv` | `WebdynSun/INV_Webdyn_Legrand_Trimod_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Webdyn_Legrand_Trimod_Generic.ini` | `WebdynSun` | `v1.0.0` | 42 | `64935ecb0d646887` |
+| `WebdynSunPM/INV_Webdyn_Legrand_Trimod_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 42 | `e58d99dd8d7c0d7e` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Webdyn_Legrand_Trimod.csv`, `OTH_Webdyn_Legrand_Trimod.csv`
-- **WebdynSun (`.ini`)**: `INV_Webdyn_Legrand_Trimod.ini`, `OTH_Webdyn_Legrand_Trimod.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Webdyn_Legrand_Trimod_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Webdyn_Legrand_Trimod_Generic.ini`
 
 ## Source Documents
 

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SINENG",
+  "range": "HYBRID",
+  "updated_at": "2026-11-26T09:21:25+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SINENG_HYBRID_Generic.csv": {
+      "file": "WebdynSunPM/INV_SINENG_HYBRID_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "d53bfa1f7d865adb0e4f028d28ea9a357b33904a4685cdaaff26ea9a8eb272dc",
+      "size_bytes": 29331,
+      "register_count": 442,
+      "updated_at": "2026-11-26T09:21:25+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d53bfa1f7d865adb0e4f028d28ea9a357b33904a4685cdaaff26ea9a8eb272dc",
+          "size_bytes": 29331,
+          "register_count": 442,
+          "updated_at": "2026-11-26T09:21:25+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SINENG_HYBRID_Generic.ini": {
+      "file": "WebdynSun/INV_SINENG_HYBRID_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "bcfb7eb793bd2ff8af80358cf73f932c924a31b99e033b68b734a945e1224c46",
+      "size_bytes": 24216,
+      "register_count": 442,
+      "updated_at": "2026-11-26T09:21:25+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bcfb7eb793bd2ff8af80358cf73f932c924a31b99e033b68b734a945e1224c46",
+          "size_bytes": 24216,
+          "register_count": 442,
+          "updated_at": "2026-11-26T09:21:25+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

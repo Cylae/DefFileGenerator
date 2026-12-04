@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import logging
 import os
-import urllib.parse
 from typing import Any
 
 from DefFileGenerator.discovery.models import DocumentCandidate, IdentityCandidate
@@ -85,7 +84,6 @@ class SourceDiscovery:
         """
         candidates: list[DocumentCandidate] = []
         mfg = identity.manufacturer
-        model = identity.exact_model
 
         # 1. Check curated official manufacturer download portals
         curated_links = MANUFACTURER_PORTALS.get(mfg, [])
@@ -93,11 +91,10 @@ class SourceDiscovery:
             candidates.append(
                 DocumentCandidate(
                     source_url=entry["url"],
-                    title=f"{mfg} {model} Official Communication Protocol Manual",
+                    title=f"{mfg} documentation catalog entry",
                     publisher=mfg,
                     is_official_manufacturer=True,
                     relevance_rank=int(entry.get("rank", 1)),
-                    firmware_applicability=["All"],
                 )
             )
 
@@ -105,22 +102,6 @@ class SourceDiscovery:
         if self.api_key and self.search_engine_id:
             api_candidates = await self._query_search_api(identity)
             candidates.extend(api_candidates)
-
-        # Fallback candidate if no external source discovered yet
-        if not candidates:
-            # Construct a high-confidence manufacturer domain search URL
-            domain_slug = urllib.parse.quote(
-                f"{mfg} {model} modbus register map manual filetype:pdf"
-            )
-            candidates.append(
-                DocumentCandidate(
-                    source_url=f"https://www.{mfg.lower().replace(' ', '')}.com/downloads/{domain_slug}",
-                    title=f"{mfg} {model} Modbus Register Map",
-                    publisher=mfg,
-                    is_official_manufacturer=True,
-                    relevance_rank=2,
-                )
-            )
 
         # Sort by relevance rank ascending (1 = highest authority)
         candidates.sort(key=lambda c: c.relevance_rank)

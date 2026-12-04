@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Legacy_Modbus_TRIO",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_Modbus_TRIO.csv": {
+      "file": "WebdynSunPM/INV_ABB_Modbus_TRIO.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "46fa0f64026f1f8cf00a08cbedace8e5c2fb549c6d711dd736f6c5cfdb8eb8ef",
+      "size_bytes": 835,
+      "register_count": 17,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "46fa0f64026f1f8cf00a08cbedace8e5c2fb549c6d711dd736f6c5cfdb8eb8ef",
+          "size_bytes": 835,
+          "register_count": 17,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_Modbus_TRIO.ini": {
+      "file": "WebdynSun/INV_ABB_Modbus_TRIO.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1a46db74157f549fc425fb384e0c2babf7d52261963bbea8ee72791e01fa922a",
+      "size_bytes": 1070,
+      "register_count": 17,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1a46db74157f549fc425fb384e0c2babf7d52261963bbea8ee72791e01fa922a",
+          "size_bytes": 1070,
+          "register_count": 17,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

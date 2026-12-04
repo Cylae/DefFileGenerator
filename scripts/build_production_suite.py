@@ -10,7 +10,6 @@ Enforces the 5 Apollo-standard pillars on all definition files entering `product
 """
 
 import csv
-import json
 import re
 import sys
 from collections import defaultdict
@@ -21,7 +20,10 @@ WORKSPACE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WORKSPACE_DIR))
 
 from DefFileGenerator.def_gen import Generator  # noqa: E402
-from DefFileGenerator.knowledge_miner import normalize_tag_to_sunpm  # noqa: E402
+from DefFileGenerator.knowledge_miner import (  # noqa: E402
+    normalize_tag_to_sunpm,
+)
+from DefFileGenerator.versioning import _atomic_write_json, generate_catalog_readme  # noqa: E402
 
 PROD_DIR = WORKSPACE_DIR / "production"
 DEFINITIONS_DIR = WORKSPACE_DIR / "Definitions"
@@ -830,6 +832,12 @@ def generate_production_catalog(manifest_stats: list[dict]):
     even when the manifest contains canonical alias duplicates that resolve to
     the same physical output file.
     """
+    if _paired_production_csvs(PROD_DIR):
+        generate_catalog_readme(
+            PROD_DIR, title="Webdyn Production Definitions Library (`production/`)"
+        )
+        write_production_machine_catalog(PROD_DIR)
+        return
     catalog_path = PROD_DIR / "README.md"
 
     # Count physical files rather than manifest entries: the manifest may map
@@ -938,52 +946,74 @@ def generate_production_catalog(manifest_stats: list[dict]):
     with open(catalog_path, "w", encoding="utf-8", newline="") as fp:
         fp.write("\n".join(content))
 
-    # Also synchronize production/CATALOG.json
-    json_catalog_path = PROD_DIR / "CATALOG.json"
+    write_production_machine_catalog(PROD_DIR)
+
+
+def _paired_production_csvs(root: Path) -> list[Path]:
+    resolved_root = root.resolve()
+    return sorted(
+        path
+        for path in root.glob("*/*/WebdynSunPM/*.csv")
+        if "sources" not in path.relative_to(root).parts
+        and path.resolve().is_relative_to(resolved_root)
+        and path.is_file()
+    )
+
+
+def write_production_machine_catalog(root: Path) -> Path:
+    """Refresh the discovery catalog from existing production files."""
     prefix_counts: dict[str, int] = defaultdict(int)
     mfg_counts: dict[str, int] = defaultdict(int)
     items_list = []
 
-    for csv_file in sorted(PROD_DIR.glob("*.csv")):
+    paired_files = _paired_production_csvs(root)
+    files = paired_files or sorted(path for path in root.glob("*.csv") if path.is_file())
+    for csv_file in files:
         size_bytes = csv_file.stat().st_size
+        relative_path = csv_file.relative_to(root)
         parts = csv_file.stem.split("_", 2)
-        pfx = parts[0] if parts else ""
-        raw_mfg = parts[1] if len(parts) > 1 else ""
-        mfg = MFG_REGISTRY.get(raw_mfg.lower(), raw_mfg)
-        if raw_mfg.lower() == "k" or csv_file.stem.lower().startswith(("inv_k_star", "oth_k_star")):
-            mfg = "Kstar"
-        model = parts[2] if len(parts) > 2 else ""
+        pfx = parts[0]
+        if paired_files:
+            mfg, model = relative_path.parts[:2]
+        else:
+            raw_mfg = parts[1] if len(parts) > 1 else ""
+            mfg = MFG_REGISTRY.get(raw_mfg.lower(), raw_mfg)
+            if raw_mfg.lower() == "k" or csv_file.stem.lower().startswith(
+                ("inv_k_star", "oth_k_star")
+            ):
+                mfg = "Kstar"
+            model = parts[2] if len(parts) > 2 else ""
 
-        reg_count = 0
-        try:
-            with open(csv_file, encoding="utf-8", errors="ignore") as f:
-                reg_count = max(0, sum(1 for line in f if line.strip()) - 1)
-        except Exception:
-            pass
+        with csv_file.open(encoding="utf-8-sig", newline="") as stream:
+            rows = csv.reader(stream, delimiter=";")
+            next(rows, None)
+            reg_count = sum(1 for row in rows if any(cell.strip() for cell in row))
 
         prefix_counts[pfx] += 1
         mfg_counts[mfg] += 1
-        item_entry = {
-            "filename": csv_file.name,
-            "prefix": pfx,
-            "manufacturer": mfg,
-            "model": model,
-            "registers": reg_count,
-            "size_bytes": size_bytes,
-        }
-        items_list.append(item_entry)
+        items_list.append(
+            {
+                "filename": csv_file.name,
+                "path": relative_path.as_posix(),
+                "prefix": pfx,
+                "manufacturer": mfg,
+                "model": model,
+                "registers": reg_count,
+                "size_bytes": size_bytes,
+            }
+        )
 
     catalog_data = {
         "total_files": len(items_list),
         "prefixes": dict(sorted(prefix_counts.items())),
         "manufacturers_count": len(mfg_counts),
-        "manufacturers": dict(sorted(mfg_counts.items(), key=lambda x: -x[1])),
+        "manufacturers": dict(sorted(mfg_counts.items(), key=lambda item: (-item[1], item[0]))),
         "items": items_list,
         "definitions": items_list,
     }
-
-    with open(json_catalog_path, "w", encoding="utf-8") as jf:
-        json.dump(catalog_data, jf, indent=2, ensure_ascii=False)
+    target = root / "CATALOG.json"
+    _atomic_write_json(target, catalog_data)
+    return target
 
 
 def main():

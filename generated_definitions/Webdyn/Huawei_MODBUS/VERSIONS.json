@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "Huawei_MODBUS",
+  "updated_at": "2026-11-26T09:21:17+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Webdyn_HUAWEI_Modbus_Generic.csv": {
+      "file": "WebdynSunPM/INV_Webdyn_HUAWEI_Modbus_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "db165818f7a8f6c8ba0128ae8586b7b4878f6cf2cbeb207051b32f468199e701",
+      "size_bytes": 24216,
+      "register_count": 322,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "db165818f7a8f6c8ba0128ae8586b7b4878f6cf2cbeb207051b32f468199e701",
+          "size_bytes": 24216,
+          "register_count": 322,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Webdyn_HUAWEI_Modbus_Generic.ini": {
+      "file": "WebdynSun/INV_Webdyn_HUAWEI_Modbus_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "33b4ea9823747f8082baf03d966a64b943ca7f8638e7830d78cbf13a00c343c8",
+      "size_bytes": 24513,
+      "register_count": 322,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "33b4ea9823747f8082baf03d966a64b943ca7f8638e7830d78cbf13a00c343c8",
+          "size_bytes": 24513,
+          "register_count": 322,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

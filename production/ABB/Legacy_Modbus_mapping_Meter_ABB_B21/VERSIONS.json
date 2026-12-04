@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Legacy_Modbus_mapping_Meter_ABB_B21",
+  "updated_at": "2026-12-03T21:23:27+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_ABB_Modbus_mapping_Meter_ABB_B21.csv": {
+      "file": "WebdynSunPM/MET_ABB_Modbus_mapping_Meter_ABB_B21.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "12f7e03b606cdb7f3c393e51419c5c30e2d559d1dae016de1ab40893c993367b",
+      "size_bytes": 1898,
+      "register_count": 41,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "12f7e03b606cdb7f3c393e51419c5c30e2d559d1dae016de1ab40893c993367b",
+          "size_bytes": 1898,
+          "register_count": 41,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_ABB_Modbus_mapping_Meter_ABB_B21.ini": {
+      "file": "WebdynSun/MET_ABB_Modbus_mapping_Meter_ABB_B21.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9c757b4eae411c1af543f0cffcd4fb13392773e2aa065dcb71a2106eeb3768ff",
+      "size_bytes": 2490,
+      "register_count": 41,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9c757b4eae411c1af543f0cffcd4fb13392773e2aa065dcb71a2106eeb3768ff",
+          "size_bytes": 2490,
+          "register_count": 41,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

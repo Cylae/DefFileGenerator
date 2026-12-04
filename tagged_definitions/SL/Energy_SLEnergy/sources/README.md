@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **SL / Energy_SLEnergy**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_SL_Energy_SLEnergy_Generic.csv` | `WebdynSun/INV_SL_Energy_SLEnergy_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_SL_Energy_SLEnergy_Generic.ini` | `WebdynSun` | `v1.0.0` | 1295 | `34feb4e29551307c` |
+| `WebdynSunPM/INV_SL_Energy_SLEnergy_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 1295 | `d7b19ad9ad7792ea` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `BAT_SL_Energy_SLEnergy_Battery.csv`, `BAT_SL_Energy_SLEnergy_Generator.csv`, `BAT_SL_Energy_SLEnergy_PCS.csv`, `INV_SL_Energy_SLEnergy_DG.csv`, `INV_SL_Energy_SLEnergy_Inverter.csv`, `MET_SL_Energy_SLEnergy_ConsoMeter.csv`, `MET_SL_Energy_SLEnergy_GridMeter.csv`, `MET_SL_Energy_SLEnergy_OffGridMeter.csv`, `OTH_SL_Energy_SLEnergy_DG.csv`, `OTH_SL_Energy_SLEnergy_Generator.csv`, `OTH_SL_Energy_SLEnergy_PCS.csv`, `OTH_SL_Energy_SLEnergy_Work.csv`
-- **WebdynSun (`.ini`)**: `BAT_SL_Energy_SLEnergy_Battery.ini`, `BAT_SL_Energy_SLEnergy_Generator.ini`, `BAT_SL_Energy_SLEnergy_PCS.ini`, `INV_SL_Energy_SLEnergy_DG.ini`, `INV_SL_Energy_SLEnergy_Inverter.ini`, `MET_SL_Energy_SLEnergy_ConsoMeter.ini`, `MET_SL_Energy_SLEnergy_GridMeter.ini`, `MET_SL_Energy_SLEnergy_OffGridMeter.ini`, `OTH_SL_Energy_SLEnergy_DG.ini`, `OTH_SL_Energy_SLEnergy_Generator.ini`, `OTH_SL_Energy_SLEnergy_PCS.ini`, `OTH_SL_Energy_SLEnergy_Work.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_SL_Energy_SLEnergy_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_SL_Energy_SLEnergy_Generic.ini`
 
 ## Source Documents
 

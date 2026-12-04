@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Autarco",
+  "range": "Legacy_Solis_table2023",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Autarco_Solis_table2023.csv": {
+      "file": "WebdynSunPM/INV_Autarco_Solis_table2023.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "58234479d1dfb111de577f5667ee73a65daf5dc366b1c7736f3d27ee1b9041ad",
+      "size_bytes": 21280,
+      "register_count": 476,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "58234479d1dfb111de577f5667ee73a65daf5dc366b1c7736f3d27ee1b9041ad",
+          "size_bytes": 21280,
+          "register_count": 476,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Autarco_Solis_table2023.ini": {
+      "file": "WebdynSun/INV_Autarco_Solis_table2023.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9c1f0b2cae12bb882e6df5e9f42aa31b30237611c66f58944183536e65a806f2",
+      "size_bytes": 20790,
+      "register_count": 476,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9c1f0b2cae12bb882e6df5e9f42aa31b30237611c66f58944183536e65a806f2",
+          "size_bytes": 20790,
+          "register_count": 476,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -140,6 +140,11 @@ class SungrowDefinitionsEngine:
         p_local = find_definition_file(repo_root / "production", local_name)
         if p_local.is_file():
             return p_local
+        from DefFileGenerator.range_consolidator import resolve_consolidated_source
+
+        consolidated = resolve_consolidated_source(repo_root, local_name)
+        if consolidated is not None:
+            return consolidated
         if os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1":
             p_net = (
                 Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\Sungrow") / network_rel_path

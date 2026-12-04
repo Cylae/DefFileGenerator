@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SLEnergy",
+  "range": "OffGrid",
+  "updated_at": "2026-11-26T09:21:14+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_SLEnergy_OffGrid_Generic.csv": {
+      "file": "WebdynSunPM/MET_SLEnergy_OffGrid_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "908a1580183888c8fb5ce74a517e97a3c38b88b5b31a2b32717d3127a68fc303",
+      "size_bytes": 2112,
+      "register_count": 33,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "908a1580183888c8fb5ce74a517e97a3c38b88b5b31a2b32717d3127a68fc303",
+          "size_bytes": 2112,
+          "register_count": 33,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_SLEnergy_OffGrid_Generic.ini": {
+      "file": "WebdynSun/MET_SLEnergy_OffGrid_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "37f307c138abac70ccb770f8140ec5c4273b7ca9e9633eb7738db94d4d023436",
+      "size_bytes": 1937,
+      "register_count": 33,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "37f307c138abac70ccb770f8140ec5c4273b7ca9e9633eb7738db94d4d023436",
+          "size_bytes": 1937,
+          "register_count": 33,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

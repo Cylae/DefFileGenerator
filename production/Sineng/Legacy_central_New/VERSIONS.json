@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sineng",
+  "range": "Legacy_central_New",
+  "updated_at": "2026-12-03T21:23:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Sineng_central_New.csv": {
+      "file": "WebdynSunPM/OTH_Sineng_central_New.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5eb6563a2baaee4d55746c40ea2a965ec2fd7358087e1b53e6a1d19db3f710f4",
+      "size_bytes": 1963,
+      "register_count": 43,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5eb6563a2baaee4d55746c40ea2a965ec2fd7358087e1b53e6a1d19db3f710f4",
+          "size_bytes": 1963,
+          "register_count": 43,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Sineng_central_New.ini": {
+      "file": "WebdynSun/OTH_Sineng_central_New.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "428562bfa9092ba63f8bb577c421507061f2f93de8f2ce5ced7bc14011b434af",
+      "size_bytes": 2035,
+      "register_count": 43,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "428562bfa9092ba63f8bb577c421507061f2f93de8f2ce5ced7bc14011b434af",
+          "size_bytes": 2035,
+          "register_count": 43,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

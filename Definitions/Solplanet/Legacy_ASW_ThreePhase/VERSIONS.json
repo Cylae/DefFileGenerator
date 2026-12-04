@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Solplanet",
+  "range": "Legacy_ASW_ThreePhase",
+  "updated_at": "2026-12-03T21:16:45+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Solplanet_ASW_ThreePhase.csv": {
+      "file": "WebdynSunPM/INV_Solplanet_ASW_ThreePhase.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7c2113f34c58908c00a57478e1d21c4e21dfbbb1b97b36baa6ce2f11a3b2cb18",
+      "size_bytes": 1898,
+      "register_count": 27,
+      "updated_at": "2026-12-03T21:16:45+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7c2113f34c58908c00a57478e1d21c4e21dfbbb1b97b36baa6ce2f11a3b2cb18",
+          "size_bytes": 1898,
+          "register_count": 27,
+          "updated_at": "2026-12-03T21:16:45+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Solplanet_ASW_ThreePhase.ini": {
+      "file": "WebdynSun/INV_Solplanet_ASW_ThreePhase.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "15de72e98d68d226006411b8a41125663c098ca813c668280517ca5a50984788",
+      "size_bytes": 1700,
+      "register_count": 27,
+      "updated_at": "2026-12-03T21:16:45+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "15de72e98d68d226006411b8a41125663c098ca813c668280517ca5a50984788",
+          "size_bytes": 1700,
+          "register_count": 27,
+          "updated_at": "2026-12-03T21:16:45+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

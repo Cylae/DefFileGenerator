@@ -35,9 +35,9 @@ Manufacturer register maps vary wildly in format:
 
 `DefFileGenerator` provides a format-agnostic extraction, semantic tagging, and normalization pipeline accessible via:
 1. **Command Line Interface (`deffilegen`)** — Primary automation tool for pipelines and scripting.
-2. **Industrial Web Studio & REST API (`web/app.py`)** — FastAPI server powering a 4-tab browser-based conversion, tagging, auditing, and equipment library studio.
+2. **Industrial Web Studio & REST API (`web/app.py`)** supports browser-based conversion, tagging, auditing, discovery, and the equipment library.
 3. **Windows 11 Desktop GUI (`DefFileGenerator/gui.py`)** — Modern CustomTkinter application with live register preview.
-4. **Semantic Domain Engine (`DefFileGenerator/knowledge_miner.py`)** — Trained on 211,000+ registers for SunPM canonical tagging.
+4. **Semantic Domain Engine (`DefFileGenerator/knowledge_miner.py`)** learns mappings for canonical SunPM tags from definition datasets.
 5. **Technical Audit & Report Generator (`DefFileGenerator/report_generator.py`)** — Markdown and JSON audit reporting.
 
 ---
@@ -62,7 +62,7 @@ The codebase strictly enforces a layered architecture where the core domain logi
                             ▼
 ┌────────────────────────────────────────────────────────┐
 │  DefFileGenerator/knowledge_miner.py                   │
-│  - 211,000+ register training knowledge base           │
+│  - Dataset-derived tag mappings                       │
 │  - Official SunPM legacy-to-canonical tag mapping     │
 │  - Phase detection (_1, _2, _3) and unit disambiguation │
 │  - Action code inference (4=Telemetry, 9=Alarm, 1=Cmd) │
@@ -92,9 +92,17 @@ The codebase strictly enforces a layered architecture where the core domain logi
         ▼                   ▼                   ▼                   ▼
 ┌───────────────┐   ┌───────────────┐   ┌───────────────┐   ┌───────────────┐
 │      CLI      │   │  FastAPI Web  │   │  Windows GUI  │   │ Report Engine │
-│    main.py    │   │  web/app.py   │   │    gui.py     │   │ report_gen.py │
+│    main.py    │   │  web/app.py   │   │    gui.py     │   │ report_generator.py │
 └───────────────┘   └───────────────┘   └───────────────┘   └───────────────┘
 ```
+
+### Discovery and library boundaries
+
+`DefFileGenerator/discovery/` shares one orchestrator between the CLI and the Web API. Catalog lookup resolves known equipment and can retrieve a listed document. Manual input stays local. A `VALIDATED_OFFLINE` result can produce a WebdynSunPM CSV and a Markdown evidence report with the source hash. Failed validation and unresolved critical fields block export. Discovery returns a validation failure for the Classic profile. The Classic definition converter is separate. OCR remains unavailable in the discovery workflow.
+
+The Web API offloads definition revalidation and SunSpec evaluation to worker threads. A catalog entry carries its `source` and `relative_path` so inspect and download requests can select the exact file. The editor preserves the complete row list when rendering a filtered or capped view. See the [discovery specification](docs/audit/autonomous-modbus-discovery.md) and [workspace audit](docs/audit/WORKSPACE_AUDIT_2026-12-03.md).
+
+Catalogs under `production/`, `Definitions/`, `generated_definitions/`, and `tagged_definitions/` use `<Manufacturer>/<Range>/` with product-specific `WebdynSunPM/` and `WebdynSun/` outputs, local `sources/` evidence, and range-level `VERSIONS.json`. See [directory taxonomy](docs/DIRECTORY_TAXONOMY.md).
 
 ---
 
@@ -225,7 +233,7 @@ print(f"Audited {stats.total_files} definitions ({stats.valid_files} valid).")
 For complex multi-slave topologies (e.g. BESS, Central Inverters), follow the pattern in `DefFileGenerator/mars_generator.py`:
 1. Define slave roles (e.g., Slave 1 Controller, Slave 247 EMS Overview, Slave N Racks).
 2. Use `write_definition_file` with explicit validation against `Generator.validate_csv_detailed`.
-3. Enforce UTF-8 BOM encoding and 11-column header alignment.
+3. Use UTF-8 without a BOM and preserve the 11-column definition schema.
 
 ---
 
@@ -235,7 +243,7 @@ All code must pass static typing, linting, security scanning, and automated test
 
 ### Running Tests
 ```powershell
-# Run the complete test suite with coverage report (1,093 tests, 90% coverage):
+# Run the test suite with branch coverage
 uv run pytest --cov=DefFileGenerator --cov=web
 
 # Run fast targeted unit tests:
@@ -254,7 +262,7 @@ uv run ruff format --check .
 uv run ruff format .
 ```
 
-### Static Type Checking (Strict Mypy)
+### Static Type Checking with Mypy
 ```powershell
 uv run mypy DefFileGenerator web
 ```

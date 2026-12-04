@@ -1,0 +1,668 @@
+Modbus;Battery;Alro;Solar_Alro Generic;;;;;;;
+1;3;15400;U16;;Article 1 BMS Failure Year/Month;;1.000000;0.000000;;9
+2;3;15401;U16;;Article 1 BMS Failure Day/Hour;;1.000000;0.000000;;9
+3;3;15402;U16;;BMS Fault Item 1 (minutes/seconds);;1.000000;0.000000;;9
+4;3;15403;U16;;BMS fault code #1;;1.000000;0.000000;;9
+5;3;15796;U16;;Item 100: BMS Fault (Year/Month);;1.000000;0.000000;;9
+6;3;15797;U16;;Article 100 BMS Fault Day/Hour;;1.000000;0.000000;;9
+7;3;15798;U16;;100th BMS fault (minutes/seconds);;1.000000;0.000000;;9
+8;3;15799;U16;;BMS fault code 100;;1.000000;0.000000;;9
+9;3;20000;U16;;Battery software version;;1.000000;0.000000;;4
+10;3;20001;U16;;BMS serial number SN0;;1.000000;0.000000;;4
+11;3;20002;U16;;BMS serial number SN1;;1.000000;0.000000;;4
+12;3;20003;U16;;BMS serial number SN2;;1.000000;0.000000;;4
+13;3;20004;U16;;BMS serial number SN3;;1.000000;0.000000;;4
+14;3;20005;U16;;BMS serial number SN4;;1.000000;0.000000;;4
+15;3;20006;U16;;BMS serial number SN5;;1.000000;0.000000;;4
+16;3;20007;U16;;BMS serial number SN6;;1.000000;0.000000;;4
+17;3;20008;U16;;BMS serial number SN7;;1.000000;0.000000;;1
+18;3;20009;U16;;BMS serial number SN8;;1.000000;0.000000;;1
+19;3;20010;U16;;Total battery pack voltage (PCS);;1.000000;0.000000;0.1V;4
+20;3;20011;I16;;Total battery pack current (PCS);;1.000000;0.000000;0.1A;4
+21;3;20013;U16;;Main control temperature;;1.000000;0.000000;0.1℃;4
+22;3;20014;U16;;SOC;;1.000000;0.000000;0.001;4
+23;3;20015;U16;;SOH;;1.000000;0.000000;'%;4
+24;3;20016;U16;;SOE;;1.000000;0.000000;0.001;4
+25;3;20017;U16;;Charging cutoff voltage;;1.000000;0.000000;0.1V;4
+26;3;20018;U16;;Discharge cutoff voltage;;1.000000;0.000000;0.1V;4
+27;3;20019;U16;;Maximum charging current;;1.000000;0.000000;0.1A;4
+28;3;20020;U16;;Maximum discharge current;;1.000000;0.000000;0.1A;4
+29;3;20021;I32;;Cumulative charging power (high bytes);;1.000000;0.000000;0.1 kWh;4
+30;3;20023;I32;;High byte of cumulative discharge capacity;;1.000000;0.000000;0.1 kWh;4
+31;3;20025;I16;;Daily charging volume;;1.000000;0.000000;0.1 kWh;4
+32;3;20026;I16;;Daily discharge volume;;1.000000;0.000000;0.1 kWh;4
+33;3;20027;I32;;Battery pack total power (high bytes);;1.000000;0.000000;W;4
+34;3;20029;I16;;tooling status;;1.000000;0.000000;;9
+35;3;20030;I16;;Cell type;;1.000000;0.000000;;4
+36;3;20031;U16;;Total battery pack voltage;;1.000000;0.000000;0.1V;4
+37;3;20032;I16;;Total current of battery pack;;1.000000;0.000000;0.1A;4
+38;3;20033;I32;;Battery pack total power high bytes;;1.000000;0.000000;W;4
+39;3;20200;U16;;highest single-unit voltage;;1.000000;0.000000;1mV;4
+40;3;20201;U16;;Minimum unit voltage;;1.000000;0.000000;1mV;4
+41;3;20202;U16;;Highest single-unit voltage group number;;1.000000;0.000000;;4
+42;3;20203;U16;;Highest single-unit voltage serial number;;1.000000;0.000000;;4
+43;3;20204;U16;;Lowest unit voltage group number;;1.000000;0.000000;;4
+44;3;20205;U16;;Lowest single-unit voltage serial number;;1.000000;0.000000;;4
+45;3;20206;I16;;Maximum single-unit temperature;;1.000000;0.000000;0.1℃;4
+46;3;20207;I16;;Minimum monomer temperature;;1.000000;0.000000;0.1℃;4
+47;3;20208;U16;;Highest single-unit temperature group number;;1.000000;0.000000;;4
+48;3;20209;U16;;Highest single-unit temperature serial number;;1.000000;0.000000;;4
+49;3;20210;U16;;Lowest unit temperature group number;;1.000000;0.000000;;4
+50;3;20211;U16;;Lowest monomer temperature serial number;;1.000000;0.000000;;4
+51;3;20301;U16;;Slave DI signal status;;1.000000;0.000000;;9
+52;3;20302;U16;;Slave power supply voltage;;1.000000;0.000000;V;4
+53;3;20303;U16;;Slave version number;;1.000000;0.000000;;4
+54;3;20311;U16;;Slave DI signal status;;1.000000;0.000000;;9
+55;3;20312;U16;;Slave power supply voltage;;1.000000;0.000000;V;4
+56;3;20313;U16;;Slave version number;;1.000000;0.000000;;4
+57;3;20321;U16;;Slave DI signal status;;1.000000;0.000000;;9
+58;3;20322;U16;;Slave power supply voltage;;1.000000;0.000000;V;4
+59;3;20323;U16;;Slave version number;;1.000000;0.000000;;4
+60;3;20331;U16;;Slave DI signal status;;1.000000;0.000000;;9
+61;3;20332;U16;;Slave power supply voltage;;1.000000;0.000000;V;4
+62;3;20333;U16;;Slave version number;;1.000000;0.000000;;4
+63;3;20400;U16;;Battery status;;1.000000;0.000000;;9
+64;3;20401;U16;;DRY drive control status;;1.000000;0.000000;;9
+65;3;20402;U16;;DI signal status;;1.000000;0.000000;;9
+66;3;20403;U16;;Output positive terminal voltage;;1.000000;0.000000;0.1V;4
+67;3;20404;U16;;Output negative terminal voltage;;1.000000;0.000000;0.1V;4
+68;3;20405;U16;;Precharge relay status;;1.000000;0.000000;;9
+69;3;20406;U16;;Total positive contactor status;;1.000000;0.000000;;9
+70;3;20407;U16;;Total negative contactor status;;1.000000;0.000000;;9
+71;3;20408;U16;;Loop count;;1.000000;0.000000;;4
+72;3;20500;U16;;Active balancing current;;1.000000;0.000000;0.1A;4
+73;3;20501;U16;;Relay front voltage;;1.000000;0.000000;0.1V;4
+74;3;20502;U16;;Relay voltage;;1.000000;0.000000;0.1V;4
+75;3;20503;U16;;Resistance to ground;;1.000000;0.000000;KΩ;4
+76;3;20504;U16;;negative resistance to ground;;1.000000;0.000000;KΩ;4
+77;3;20505;U16;;Number of online individual voltages;;1.000000;0.000000;;4
+78;3;20506;U16;;Online number of individual unit temperatures;;1.000000;0.000000;;4
+79;3;20507;U16;;Number of online modules;;1.000000;0.000000;;4
+80;3;20508;U16;;From the addressing state;;1.000000;0.000000;;4
+81;3;20509;U16;;Average voltage;;1.000000;0.000000;mV;4
+82;3;20510;I16;;Average temperature;;1.000000;0.000000;0.1℃;4
+83;3;20511;U16;;Single cell voltage difference;;1.000000;0.000000;mV;4
+84;3;20512;I16;;Individual cell temperature difference;;1.000000;0.000000;0.1℃;4
+85;3;20600;U16;;Number of alarm codes;;1.000000;0.000000;;9
+86;3;20601;U16;;Main alarm code 1;;1.000000;0.000000;;9
+87;3;20602;U16;;Child alarm code 1;;1.000000;0.000000;;9
+88;3;20603;U16;;Main alarm code 2;;1.000000;0.000000;;9
+89;3;20604;U16;;Sub-alarm code 2;;1.000000;0.000000;;9
+90;3;20619;U16;;Main alarm code 10;;1.000000;0.000000;;9
+91;3;20620;U16;;Child alarm code 10;;1.000000;0.000000;;9
+92;3;20640;U16;;Number of protection codes;;1.000000;0.000000;;4
+93;3;20641;U16;;Master protection code 1;;1.000000;0.000000;;4
+94;3;20642;U16;;Sub-protection code 1;;1.000000;0.000000;;4
+95;3;20643;U16;;Master protection code 2;;1.000000;0.000000;;4
+96;3;20644;U16;;Sub-protection code 2;;1.000000;0.000000;;4
+97;3;20659;U16;;Master protection code 10;;1.000000;0.000000;;4
+98;3;20660;U16;;Sub-protection code 10;;1.000000;0.000000;;4
+99;3;20680;U16;;Number of fault codes;;1.000000;0.000000;;9
+100;3;20681;U16;;Main fault code 1;;1.000000;0.000000;;9
+101;3;20682;U16;;Sub-fault code 1;;1.000000;0.000000;;9
+102;3;20683;U16;;Main fault code 2;;1.000000;0.000000;;9
+103;3;20684;U16;;Sub-fault code 2;;1.000000;0.000000;;9
+104;3;20699;U16;;Main fault code 10;;1.000000;0.000000;;9
+105;3;20700;U16;;Sub-fault code 10;;1.000000;0.000000;;9
+106;3;23009;U16;;Change of working mode;;1.000000;0.000000;;4
+107;3;23011;U16;;Parameter processing;;1.000000;0.000000;;4
+108;3;23020;U16;;years;;1.000000;0.000000;;1
+109;3;23021;U16;;Day Hour;;1.000000;0.000000;;1
+110;3;23022;U16;;minutes and seconds;;1.000000;0.000000;;1
+111;4;15400;U16;;Article 1 BMS Failure Year/Month;;1.000000;0.000000;;4
+112;4;15401;U16;;Article 1 BMS Failure Day/Hour;;1.000000;0.000000;;4
+113;4;15402;U16;;BMS Fault Item 1 (minutes/seconds);;1.000000;0.000000;;4
+114;4;15403;U16;;BMS fault code #1;;1.000000;0.000000;;4
+115;4;15796;U16;;Item 100: BMS Fault (Year/Month);;1.000000;0.000000;;4
+116;4;15797;U16;;Article 100 BMS Fault Day/Hour;;1.000000;0.000000;;4
+117;4;15798;U16;;100th BMS fault (minutes/seconds);;1.000000;0.000000;;4
+118;4;15799;U16;;BMS fault code 100;;1.000000;0.000000;;4
+119;4;20000;U16;;Battery software version;;1.000000;0.000000;;4
+120;4;20001;U16;;BMS serial number SN0;;1.000000;0.000000;;4
+121;4;20002;U16;;BMS serial number SN1;;1.000000;0.000000;;4
+122;4;20003;U16;;BMS serial number SN2;;1.000000;0.000000;;4
+123;4;20004;U16;;BMS serial number SN3;;1.000000;0.000000;;4
+124;4;20005;U16;;BMS serial number SN4;;1.000000;0.000000;;4
+125;4;20006;U16;;BMS serial number SN5;;1.000000;0.000000;;4
+126;4;20007;U16;;BMS serial number SN6;;1.000000;0.000000;;4
+127;4;20008;U16;;BMS serial number SN7;;1.000000;0.000000;;4
+128;4;20009;U16;;BMS serial number SN8;;1.000000;0.000000;;4
+129;4;20010;U16;;Total battery pack voltage (PCS);;1.000000;0.000000;0.1V;4
+130;4;20011;U16;;Total battery pack current (PCS);I_AC;1.000000;0.000000;0.1A;4
+131;4;20013;U16;;Main control temperature;TEMP;1.000000;0.000000;0.1℃;4
+132;4;20014;U16;;SOC;SOC;1.000000;0.000000;0.001;4
+133;4;20015;U16;;SOH;SOH;1.000000;0.000000;%;4
+134;4;20016;U16;;SOE;;1.000000;0.000000;0.001;4
+135;4;20017;U16;;Charging cutoff voltage;;1.000000;0.000000;0.1V;4
+136;4;20018;U16;;Discharge cutoff voltage;;1.000000;0.000000;0.1V;4
+137;4;20019;U16;;Maximum charging current;;1.000000;0.000000;0.1A;4
+138;4;20020;U16;;Maximum discharge current;;1.000000;0.000000;0.1A;4
+139;4;20021;U16;;Cumulative charging power (high bytes);;1.000000;0.000000;0.1 kWh;4
+140;4;20022;U16;;Lowest cumulative charging capacity;;1.000000;0.000000;;4
+141;4;20023;U16;;High byte of cumulative discharge capacity;;1.000000;0.000000;0.1 kWh;4
+142;4;20024;U16;;Low byte of cumulative discharge capacity;;1.000000;0.000000;;4
+143;4;20025;U16;;Daily charging volume;;1.000000;0.000000;0.1 kWh;4
+144;4;20026;U16;;Daily discharge volume;;1.000000;0.000000;0.1 kWh;4
+145;4;20027;U16;;Battery pack total power (high bytes);;1.000000;0.000000;W;4
+146;4;20028;U16;;Battery pack total power (low bytes);;1.000000;0.000000;;4
+147;4;20029;U16;;tooling status;;1.000000;0.000000;;9
+148;4;20030;U16;;Cell type;;1.000000;0.000000;;4
+149;4;20031;U16;;Total battery pack voltage;;1.000000;0.000000;0.1V;4
+150;4;20032;U16;;Total current of battery pack;;1.000000;0.000000;0.1A;4
+151;4;20033;U16;;Battery pack total power high bytes;;1.000000;0.000000;W;4
+152;4;20034;U16;;Battery pack total power low bytes;;1.000000;0.000000;;4
+153;4;20200;U16;;highest single-unit voltage;;1.000000;0.000000;1mV;4
+154;4;20201;U16;;Minimum unit voltage;;1.000000;0.000000;1mV;4
+155;4;20202;U16;;Highest single-unit voltage group number;;1.000000;0.000000;;4
+156;4;20203;U16;;Highest single-unit voltage serial number;SERIAL;1.000000;0.000000;;4
+157;4;20204;U16;;Lowest unit voltage group number;;1.000000;0.000000;;4
+158;4;20205;U16;;Lowest single-unit voltage serial number;;1.000000;0.000000;;4
+159;4;20206;U16;;Maximum single-unit temperature;;1.000000;0.000000;0.1℃;4
+160;4;20207;U16;;Minimum monomer temperature;;1.000000;0.000000;0.1℃;4
+161;4;20208;U16;;Highest single-unit temperature group number;;1.000000;0.000000;;4
+162;4;20209;U16;;Highest single-unit temperature serial number;;1.000000;0.000000;;4
+163;4;20210;U16;;Lowest unit temperature group number;;1.000000;0.000000;;4
+164;4;20211;U16;;Lowest monomer temperature serial number;;1.000000;0.000000;;4
+165;4;20301;U16;;Slave DI signal status;;1.000000;0.000000;;9
+166;4;20302;U16;;Slave power supply voltage;;1.000000;0.000000;V;4
+167;4;20303;U16;;Slave version number;;1.000000;0.000000;;4
+168;4;20311;U16;;Slave DI signal status;;1.000000;0.000000;;9
+169;4;20312;U16;;Slave power supply voltage;;1.000000;0.000000;V;4
+170;4;20313;U16;;Slave version number;;1.000000;0.000000;;4
+171;4;20321;U16;;Slave DI signal status;;1.000000;0.000000;;9
+172;4;20322;U16;;Slave power supply voltage;;1.000000;0.000000;V;4
+173;4;20323;U16;;Slave version number;;1.000000;0.000000;;4
+174;4;20331;U16;;Slave DI signal status;;1.000000;0.000000;;9
+175;4;20332;U16;;Slave power supply voltage;;1.000000;0.000000;V;4
+176;4;20333;U16;;Slave version number;;1.000000;0.000000;;4
+177;4;20400;U16;;Battery status;;1.000000;0.000000;;9
+178;4;20401;U16;;DRY drive control status;;1.000000;0.000000;;9
+179;4;20402;U16;;DI signal status;;1.000000;0.000000;;9
+180;4;20403;U16;;Output positive terminal voltage;;1.000000;0.000000;0.1V;4
+181;4;20404;U16;;Output negative terminal voltage;;1.000000;0.000000;0.1V;4
+182;4;20405;U16;;Precharge relay status;;1.000000;0.000000;;9
+183;4;20406;U16;;Total positive contactor status;;1.000000;0.000000;;9
+184;4;20407;U16;;Total negative contactor status;;1.000000;0.000000;;9
+185;4;20408;U16;;Loop count;;1.000000;0.000000;;4
+186;4;20500;U16;;Active balancing current;;1.000000;0.000000;0.1A;4
+187;4;20501;U16;;Relay front voltage;;1.000000;0.000000;0.1V;4
+188;4;20502;U16;;Relay voltage;;1.000000;0.000000;0.1V;4
+189;4;20503;U16;;Resistance to ground;;1.000000;0.000000;KΩ;4
+190;4;20504;U16;;negative resistance to ground;;1.000000;0.000000;KΩ;4
+191;4;20505;U16;;Number of online individual voltages;;1.000000;0.000000;;4
+192;4;20506;U16;;Online number of individual unit temperatures;;1.000000;0.000000;;4
+193;4;20507;U16;;Number of online modules;;1.000000;0.000000;;4
+194;4;20508;U16;;From the addressing state;;1.000000;0.000000;;4
+195;4;20509;U16;;Average voltage;;1.000000;0.000000;mV;4
+196;4;20510;U16;;Average temperature;;1.000000;0.000000;0.1℃;4
+197;4;20511;U16;;Single cell voltage difference;;1.000000;0.000000;mV;4
+198;4;20512;U16;;Individual cell temperature difference;TEMP_CELL;1.000000;0.000000;0.1℃;4
+199;4;20600;U16;;Number of alarm codes;;1.000000;0.000000;;9
+200;4;20601;U16;;Main alarm code 1;;1.000000;0.000000;;9
+201;4;20602;U16;;Child alarm code 1;;1.000000;0.000000;;9
+202;4;20603;U16;;Main alarm code 2;;1.000000;0.000000;;9
+203;4;20604;U16;;Sub-alarm code 2;;1.000000;0.000000;;9
+204;4;20619;U16;;Main alarm code 10;;1.000000;0.000000;;9
+205;4;20620;U16;;Child alarm code 10;;1.000000;0.000000;;9
+206;4;20640;U16;;Number of protection codes;;1.000000;0.000000;;4
+207;4;20641;U16;;Master protection code 1;;1.000000;0.000000;;4
+208;4;20642;U16;;Sub-protection code 1;;1.000000;0.000000;;4
+209;4;20643;U16;;Master protection code 2;;1.000000;0.000000;;4
+210;4;20644;U16;;Sub-protection code 2;;1.000000;0.000000;;4
+211;4;20659;U16;;Master protection code 10;;1.000000;0.000000;;4
+212;4;20660;U16;;Sub-protection code 10;;1.000000;0.000000;;4
+213;4;20680;U16;;Number of fault codes;;1.000000;0.000000;;9
+214;4;20681;U16;;Main fault code 1;;1.000000;0.000000;;9
+215;4;20682;U16;;Sub-fault code 1;;1.000000;0.000000;;9
+216;4;20683;U16;;Main fault code 2;;1.000000;0.000000;;9
+217;4;20684;U16;;Sub-fault code 2;;1.000000;0.000000;;9
+218;4;20699;U16;;Main fault code 10;;1.000000;0.000000;;9
+219;4;20700;U16;;Sub-fault code 10;;1.000000;0.000000;;9
+220;4;23009;U16;;Change of working mode;;1.000000;0.000000;;4
+221;4;23011;U16;;Parameter processing;;1.000000;0.000000;;4
+222;4;23020;U16;;years;;1.000000;0.000000;;1
+223;4;23021;U16;;Day Hour;;1.000000;0.000000;;1
+224;4;23022;U16;;minutes and seconds;;1.000000;0.000000;;1
+225;4;40000;U16;;RS485 slave address (connected to the data acquisition device port);UNIT_ID;1.000000;0.000000;;1
+226;4;40001;U16;;RS485 baud rate (connected to data acquisition device port);;1.000000;0.000000;;1
+227;4;40002;U16;;RS485 slave address (connected to host computer port)or third-party data collector);;1.000000;0.000000;;1
+228;4;40003;U16;;RS485 baud rate (connected to host computer port)or third-party data collector);;1.000000;0.000000;;1
+229;4;40006;U16;;years;;1.000000;0.000000;;1
+230;4;40007;U16;;Day Hour;;1.000000;0.000000;;1
+231;4;40008;U16;;minutes and seconds;;1.000000;0.000000;;1
+232;4;40009;U16;;LCD language;;1.000000;0.000000;;1
+233;4;40010;U16;;Standby startup time;;1.000000;0.000000;1s;1
+234;4;40011;U16;;Fault recovery time;;1.000000;0.000000;1s;1
+235;4;40012;U16;;Parallel operation setting 1;;1.000000;0.000000;;1
+236;4;40013;U16;;reserve;;1.000000;0.000000;;0
+237;4;40014;U16;;LCD Homepage Display Style;;1.000000;0.000000;;4
+238;4;40020;U16;;PV connection method;;1.000000;0.000000;;1
+239;4;40021;U16;;PV start-up voltage;;1.000000;0.000000;0.1V;1
+240;4;40022;U16;;MPPT quantity;;1.000000;0.000000;;1
+241;4;40023;U16;;Enable string monitoring;;1.000000;0.000000;;1
+242;4;40024;U16;;String detection threshold setting;;1.000000;0.000000;1A;1
+243;4;40030;U16;;AC starting high voltage (reconnection condition);;1.000000;0.000000;0.1V;1
+244;4;40031;U16;;AC startup low voltage (reconnection condition);;1.000000;0.000000;0.1V;1
+245;4;40032;U16;;AC starts at high frequency (reconnection condition);FREQ;1.000000;0.000000;0.01Hz;1
+246;4;40033;U16;;AC starts at low frequency (reconnection condition);;1.000000;0.000000;0.01Hz;1
+247;4;40034;U16;;Grid voltage type;U_AC_L1L2;1.000000;0.000000;;1
+248;4;40035;U16;;Power Grid Type Selection;;1.000000;0.000000;;1
+249;4;40040;U16;;AC power measurement methods;;1.000000;0.000000;;1
+250;4;40041;U16;;Electricity meter settings;;1.000000;0.000000;;1
+251;4;40042;U16;;CT related settings;;1.000000;0.000000;;1
+252;4;40043;U16;;External CT transformer ratio;;1.000000;0.000000;;1
+253;4;40046;U16;;Loading slope enable;;1.000000;0.000000;;1
+254;4;40047;U16;;Start-up slope;;1.000000;0.000000;X%Pn/min;1
+255;4;40048;U16;;Restart slope;;1.000000;0.000000;X%Pn/min;1
+256;4;40049;U16;;Shutdown and load reduction enable;;1.000000;0.000000;;1
+257;4;40050;U16;;Shutdown load reduction slope;;1.000000;0.000000;X%Pn/min;1
+258;4;40051;U16;;Inverter remote lock (not for external use);;1.000000;0.000000;;1
+259;4;40052;U16;;Grid-connected operation switch (inverter on/off);;1.000000;0.000000;;1
+260;4;40053;U16;;Buzzer Enable;;1.000000;0.000000;;1
+261;4;40054;U16;;Zero-ground detection enabled;;1.000000;0.000000;;1
+262;4;40055;U16;;Enable DC surge protection detection;;1.000000;0.000000;;1
+263;4;40056;U16;;Enable AC surge protection detection;;1.000000;0.000000;;1
+264;4;40057;U16;;Virtual N-line enable;;1.000000;0.000000;;1
+265;4;40058;U16;;1.1x Overpower Enable;;1.000000;0.000000;;1
+266;4;40059;U16;;GFCI Enable;;1.000000;0.000000;;1
+267;4;40060;U16;;GFCI_30mA protection value;;1.000000;0.000000;1mA;1
+268;4;40061;U16;;GFCI_30mA protection time;;1.000000;0.000000;1mS;1
+269;4;40062;U16;;GFCI_60mA protection value;;1.000000;0.000000;1mA;1
+270;4;40063;U16;;GFCI_60mA protection time;;1.000000;0.000000;1mS;1
+271;4;40064;U16;;GFCI_150mA protection value;;1.000000;0.000000;1mA;1
+272;4;40065;U16;;GFCI_150mA protection time;;1.000000;0.000000;1mS;1
+273;4;40066;U16;;GFCI static protection value;;1.000000;0.000000;1mA;1
+274;4;40067;U16;;GFCI static protection time;;1.000000;0.000000;1mS;1
+275;4;40068;U16;;Ground relay enable;;1.000000;0.000000;;1
+276;4;40069;U16;;Enable non-standard protection;;1.000000;0.000000;;1
+277;4;40070;U16;;Anti-islanding enable;;1.000000;0.000000;;1
+278;4;40071;U16;;Island protection time;;1.000000;0.000000;1mS;1
+279;4;40075;U16;;Enable PID;;1.000000;0.000000;;1
+280;4;40076;U16;;PID working mode;;1.000000;0.000000;;1
+281;4;40077;U16;;PID output voltage;;1.000000;0.000000;0.1V;1
+282;4;40078;U16;;Solar panel type settings;;1.000000;0.000000;;1
+283;4;40080;U16;;ISO Enabled;;1.000000;0.000000;;1
+284;4;40081;U16;;ISO protection value;;1.000000;0.000000;1kOhm;1
+285;4;40085;U16;;Enable backflow prevention;WIND_SPEED;1.000000;0.000000;;1
+286;4;40086;U16;;Allowable reverse power;;1.000000;0.000000;0.1KW;1
+287;4;40087;U16;;Restricting the backflow method;;1.000000;0.000000;;1
+288;4;40088;U16;;Failure protection active power limit;CMD_P_AC_SET_ABS;1.000000;0.000000;0.1KW;1
+289;4;40089;U16;;Communication link failure detection time;;1.000000;0.000000;1s;1
+290;4;40095;U16;;AFCI Enable;;1.000000;0.000000;;1
+291;4;40096;U16;;Active imbalance enable;;1.000000;0.000000;;1
+292;4;40100;U16;;DCI Enabled;;1.000000;0.000000;;1
+293;4;40101;U16;;DCI protection value;;1.000000;0.000000;1mA;1
+294;4;40102;U16;;DCI protection time;;1.000000;0.000000;0.01S;1
+295;4;40105;U16;;DRM Enabled;;1.000000;0.000000;;1
+296;4;40106;U16;;DRM model;MODEL;1.000000;0.000000;;1
+297;4;40107;U16;;DRM input power limit;;1.000000;0.000000;0.1%;1
+298;4;40108;U16;;DRM output power limit;;1.000000;0.000000;0.1%;1
+299;4;40109;U16;;DRM PF;PF;1.000000;0.000000;0.001;1
+300;4;40112;U16;;Inverter restart enable;;1.000000;0.000000;;1
+301;4;40113;U16;;Inverter restart delay time;;1.000000;0.000000;1s;1
+302;4;40114;U16;;RCR Enable;;1.000000;0.000000;;1
+303;4;40116;U16;;Enable ETU;;1.000000;0.000000;;1
+304;4;40117;U16;;DRM/RCR Interface Multiplexing DI Enable;;1.000000;0.000000;;1
+305;4;40118;U16;;STS type;;1.000000;0.000000;;1
+306;4;40296;U16;;Country/Regulations Selection;;1.000000;0.000000;;1
+307;4;40297;U16;;Protection level settings;;1.000000;0.000000;;1
+308;4;40298;U16;;Undervoltage protection recovery value;;1.000000;0.000000;0.1V;1
+309;4;40299;U16;;Overvoltage protection recovery value;;1.000000;0.000000;0.1V;1
+310;4;40300;U16;;Underfrequency protection recovery value;;1.000000;0.000000;0.01Hz;1
+311;4;40301;U16;;Over-frequency protection recovery value;;1.000000;0.000000;0.01Hz;1
+312;4;40302;U16;;Undervoltage recovery time;;1.000000;0.000000;20ms;1
+313;4;40303;U16;;Overvoltage recovery time;;1.000000;0.000000;20ms;1
+314;4;40304;U16;;Underfrequency recovery time;;1.000000;0.000000;20ms;1
+315;4;40305;U16;;Over-frequency recovery time;;1.000000;0.000000;20ms;1
+316;4;40306;U16;;Undervoltage protection level 1 (single level);;1.000000;0.000000;0.1V;1
+317;4;40307;U16;;Overvoltage protection level 1 (single level);;1.000000;0.000000;0.1V;1
+318;4;40308;U16;;Underfrequency protection level 1 (single level);;1.000000;0.000000;0.01Hz;1
+319;4;40309;U16;;Over-frequency protection level 1 (single level);;1.000000;0.000000;0.01Hz;1
+320;4;40310;U16;;Undervoltage protection level 1 time (single level);;1.000000;0.000000;20ms;1
+321;4;40311;U16;;Overvoltage protection level 1 time (single level);;1.000000;0.000000;20ms;1
+322;4;40312;U16;;Underfrequency protection level 1 (single level);;1.000000;0.000000;20ms;1
+323;4;40313;U16;;Over-frequency protection level 1 (single level);;1.000000;0.000000;20ms;1
+324;4;40314;U16;;Undervoltage Level 2 Protection Value;;1.000000;0.000000;0.1V;1
+325;4;40315;U16;;Overvoltage level 2 protection value;;1.000000;0.000000;0.1V;1
+326;4;40316;U16;;Underfrequency protection level 2 value;;1.000000;0.000000;0.01Hz;1
+327;4;40317;U16;;Overfrequency protection level 2 value;;1.000000;0.000000;0.01Hz;1
+328;4;40318;U16;;Undervoltage Level 2 Protection Time;;1.000000;0.000000;20ms;1
+329;4;40319;U16;;Overvoltage level 2 protection time;;1.000000;0.000000;20ms;1
+330;4;40320;U16;;Underfrequency Level 2 Protection Time;;1.000000;0.000000;20ms;1
+331;4;40321;U16;;Over-frequency protection level 2 time;;1.000000;0.000000;20ms;1
+332;4;40322;U16;;Undervoltage protection level 3 value;;1.000000;0.000000;0.1V;1
+333;4;40323;U16;;Overvoltage level 3 protection value;;1.000000;0.000000;0.1V;1
+334;4;40324;U16;;Underfrequency protection level 3;;1.000000;0.000000;0.01Hz;1
+335;4;40325;U16;;Over-frequency protection level 3 value;;1.000000;0.000000;0.01Hz;1
+336;4;40326;U16;;Undervoltage Level 3 Protection Time;;1.000000;0.000000;20ms;1
+337;4;40327;U16;;Overvoltage level 3 protection time;;1.000000;0.000000;20ms;1
+338;4;40328;U16;;Underfrequency Level 3 Protection Time;;1.000000;0.000000;20ms;1
+339;4;40329;U16;;Over-frequency protection level 3 time;;1.000000;0.000000;20ms;1
+340;4;40330;U16;;Undervoltage protection level 4;;1.000000;0.000000;0.1V;1
+341;4;40331;U16;;Overvoltage protection level 4;;1.000000;0.000000;0.1V;1
+342;4;40332;U16;;Underfrequency protection level 4;;1.000000;0.000000;0.01Hz;1
+343;4;40333;U16;;Over-frequency protection level 4 value;;1.000000;0.000000;0.01Hz;1
+344;4;40334;U16;;Undervoltage Level 4 Protection Time;;1.000000;0.000000;20ms;1
+345;4;40335;U16;;Overvoltage level 4 protection time;;1.000000;0.000000;20ms;1
+346;4;40336;U16;;Underfrequency Level 4 Protection Time;;1.000000;0.000000;20ms;1
+347;4;40337;U16;;Over-frequency protection level 4 time;;1.000000;0.000000;20ms;1
+348;4;40338;U16;;Undervoltage protection level 5;;1.000000;0.000000;0.1V;1
+349;4;40339;U16;;Overvoltage protection level 5;;1.000000;0.000000;0.1V;1
+350;4;40340;U16;;Underfrequency protection level 5;;1.000000;0.000000;0.01Hz;1
+351;4;40341;U16;;Over-frequency protection level 5 value;;1.000000;0.000000;0.01Hz;1
+352;4;40342;U16;;Undervoltage level 5 protection time;;1.000000;0.000000;20ms;1
+353;4;40343;U16;;Overvoltage level 5 protection time;;1.000000;0.000000;20ms;1
+354;4;40344;U16;;Underfrequency protection level 5 time;;1.000000;0.000000;20ms;1
+355;4;40345;U16;;Over-frequency protection level 5 time;;1.000000;0.000000;20ms;1
+356;4;40346;U16;;10-minute overvoltage protection;;1.000000;0.000000;;1
+357;4;40347;U16;;10-minute overvoltage protection value;;1.000000;0.000000;0.1V;1
+358;4;40348;U16;;10-minute overpressure recovery value;PRESSURE;1.000000;0.000000;0.1V;1
+359;4;40360;U16;;LVRT protection levels;;1.000000;0.000000;;1
+360;4;40361;U16;;LVRT grid imbalance support switch;;1.000000;0.000000;;1
+361;4;40362;U16;;LVRT zero-power mode;;1.000000;0.000000;;1
+362;4;40363;U16;;LVRT Enable;;1.000000;0.000000;;1
+363;4;40364;U16;;LVRT K coefficient;;1.000000;0.000000;;1
+364;4;40365;U16;;LVRT voltage 1;;1.000000;0.000000;0.1V;1
+365;4;40366;U16;;LVRT voltage 2;;1.000000;0.000000;0.1V;1
+366;4;40367;U16;;LVRT voltage 3;;1.000000;0.000000;0.1V;1
+367;4;40368;U16;;LVRT voltage 4;;1.000000;0.000000;0.1V;1
+368;4;40369;U16;;LVRT voltage 5;;1.000000;0.000000;0.1V;1
+369;4;40370;U16;;LVRT time 1;;1.000000;0.000000;0.01S;1
+370;4;40372;U16;;LVRT time 2;;1.000000;0.000000;0.01S;1
+371;4;40374;U16;;LVRT time 3;;1.000000;0.000000;0.01S;1
+372;4;40376;U16;;LVRT time 4;;1.000000;0.000000;0.01S;1
+373;4;40378;U16;;LVRT time 5;;1.000000;0.000000;0.01S;1
+374;4;40380;U16;;Reactive power response time constant;Q_AC;1.000000;0.000000;0.1s;1
+375;4;40390;U16;;HVRT protection levels;;1.000000;0.000000;;1
+376;4;40391;U16;;HVRT grid imbalance supports switching;;1.000000;0.000000;;1
+377;4;40392;U16;;HVRT zero-power mode;;1.000000;0.000000;;1
+378;4;40393;U16;;HVRT Enable;;1.000000;0.000000;;1
+379;4;40394;U16;;HVRT K coefficient;;1.000000;0.000000;;1
+380;4;40395;U16;;HVRT voltage 1;;1.000000;0.000000;0.1V;1
+381;4;40396;U16;;HVRT voltage 2;;1.000000;0.000000;0.1V;1
+382;4;40397;U16;;HVRT voltage 3;;1.000000;0.000000;0.1V;1
+383;4;40398;U16;;HVRT voltage 4;;1.000000;0.000000;0.1V;1
+384;4;40399;U16;;HVRT voltage 5;;1.000000;0.000000;0.1V;1
+385;4;40400;U16;;HVRT time 1;;1.000000;0.000000;0.01S;1
+386;4;40402;U16;;HVRT time 2;;1.000000;0.000000;0.01S;1
+387;4;40404;U16;;HVRT time 3;;1.000000;0.000000;0.01S;1
+388;4;40406;U16;;HVRT time 4;;1.000000;0.000000;0.01S;1
+389;4;40408;U16;;HVRT time 5;;1.000000;0.000000;0.01S;1
+390;4;40410;U16;;Reactive power response time constant;;1.000000;0.000000;0.1s;1
+391;4;40420;U16;;Over-frequency derating switch;;1.000000;0.000000;;1
+392;4;40421;U16;;Over-frequency derating curve type;;1.000000;0.000000;;1
+393;4;40422;U16;;Over-frequency derating frequency point F1 (starting point);;1.000000;0.000000;0.01Hz;1
+394;4;40423;U16;;Over-frequency derating frequency point F2 (end point);;1.000000;0.000000;0.01Hz;1
+395;4;40424;U16;;Frequency derating point F3 (reserved);;1.000000;0.000000;0.01Hz;0
+396;4;40425;U16;;Power setting at frequency F1;;1.000000;0.000000;0.1%;1
+397;4;40426;U16;;Power setting value at frequency F2;;1.000000;0.000000;0.1%;1
+398;4;40427;U16;;Power setting at frequency F3;;1.000000;0.000000;0.1%;1
+399;4;40428;U16;;Frequency point for over-frequency derating power recovery;;1.000000;0.000000;0.01Hz;1
+400;4;40429;U16;;Over-frequency derating power slope;;1.000000;0.000000;1%/min;1
+401;4;40430;U16;;Recovery time for excessive derating;;1.000000;0.000000;0.1s;1
+402;4;40431;U16;;Over-frequency derating recovery slope;;1.000000;0.000000;1%/min;1
+403;4;40440;U16;;Underfrequency derating switch;;1.000000;0.000000;;1
+404;4;40441;U16;;Type of underfrequency rise curve;;1.000000;0.000000;;1
+405;4;40442;U16;;Under-frequency derating frequency point F1 (starting point);;1.000000;0.000000;0.01Hz;1
+406;4;40443;U16;;Under-frequency derating frequency point F2 (end point);;1.000000;0.000000;0.01Hz;1
+407;4;40444;U16;;Under-frequency derating frequency point F3 (reserved);;1.000000;0.000000;0.01Hz;0
+408;4;40445;U16;;Power setting at frequency F1;;1.000000;0.000000;0.1%;1
+409;4;40446;U16;;Power setting value at frequency F2;;1.000000;0.000000;0.1%;1
+410;4;40447;U16;;Power setting at frequency F3;;1.000000;0.000000;0.1%;1
+411;4;40448;U16;;Frequency point for under-frequency derating power recovery;;1.000000;0.000000;0.01Hz;1
+412;4;40449;U16;;Under-frequency derating power slope;;1.000000;0.000000;1%/min;1
+413;4;40450;U16;;Recovery time for underfrequency increase;;1.000000;0.000000;0.1s;1
+414;4;40451;U16;;Underfrequency increase recovery slope;;1.000000;0.000000;1%/min;1
+415;4;40460;U16;;Overvoltage power regulating switch;;1.000000;0.000000;;1
+416;4;40461;U16;;Overvoltage power regulation voltage point 1;;1.000000;0.000000;0.1V;1
+417;4;40462;U16;;Grid overvoltage power adjustment voltage point 2;;1.000000;0.000000;0.1V;1
+418;4;40463;U16;;Grid overvoltage power adjustment voltage point 3;;1.000000;0.000000;0.1V;1
+419;4;40464;U16;;Grid overvoltage power adjustment voltage point 4;;1.000000;0.000000;0.1V;1
+420;4;40465;U16;;Overvoltage power regulation voltage point 1 power;;1.000000;0.000000;0.1%;1
+421;4;40466;U16;;Overvoltage power regulation voltage point 2 power;;1.000000;0.000000;0.1%;1
+422;4;40467;U16;;Overvoltage power regulation voltage point 3 power;;1.000000;0.000000;0.1%;1
+423;4;40468;U16;;Overvoltage power regulation voltage point 4 power;;1.000000;0.000000;0.1%;1
+424;4;40469;U16;;Overvoltage power adjustment time of power grid;;1.000000;0.000000;0.1s;1
+425;4;40480;U16;;Power grid undervoltage power adjustment switch;;1.000000;0.000000;;1
+426;4;40481;U16;;Grid undervoltage power adjustment voltage point 1;;1.000000;0.000000;0.1V;1
+427;4;40482;U16;;Grid undervoltage power adjustment voltage point 2;;1.000000;0.000000;0.1V;1
+428;4;40483;U16;;Power grid undervoltage power adjustment voltage point 3;;1.000000;0.000000;0.1V;1
+429;4;40484;U16;;Grid undervoltage power adjustment voltage point 4;;1.000000;0.000000;0.1V;1
+430;4;40485;U16;;Power grid undervoltage power adjustment voltage point 1 power;;1.000000;0.000000;0.1%;1
+431;4;40486;U16;;Power grid undervoltage power adjustment voltage point 2 power;;1.000000;0.000000;0.1%;1
+432;4;40487;U16;;Power grid undervoltage power adjustment voltage point 3 power;;1.000000;0.000000;0.1%;1
+433;4;40488;U16;;Power grid undervoltage power adjustment voltage point 4 power;;1.000000;0.000000;0.1%;1
+434;4;40489;U16;;Power grid undervoltage power adjustment time;;1.000000;0.000000;0.1s;1
+435;4;40500;U16;;Active power control;P_AC;1.000000;0.000000;;1
+436;4;40501;U16;;Active power degradation rate;;1.000000;0.000000;1%/min;1
+437;4;40502;U16;;Active power rise rate;;1.000000;0.000000;1%/min;1
+438;4;40503;U16;;Active power percentage setting;;1.000000;0.000000;0.1%;1
+439;4;40504;U16;;Reactive power regulation;;1.000000;0.000000;;1
+440;4;40505;U16;;Reactive power percentage setting;;1.000000;0.000000;0.1%;1
+441;4;40506;U16;;Power factor setting value;;1.000000;0.000000;0.001;1
+442;4;40507;U16;;Power response switch;;1.000000;0.000000;;1
+443;4;40508;U16;;Power response time constant;;1.000000;0.000000;0.1s;1
+444;4;40520;U16;;Q(P) curve type selection;;1.000000;0.000000;;1
+445;4;40521;U16;;Active power percentage point A;;1.000000;0.000000;0.1%;1
+446;4;40522;U16;;Active power percentage B;;1.000000;0.000000;0.1%;1
+447;4;40523;U16;;Active power percentage C;;1.000000;0.000000;0.1%;1
+448;4;40524;U16;;Power factor at active power percentage point A;;1.000000;0.000000;0.001;1
+449;4;40525;U16;;Power factor at active power percentage point B;;1.000000;0.000000;0.001;1
+450;4;40526;U16;;Power factor at active power percentage point C;;1.000000;0.000000;0.001;1
+451;4;40527;U16;;Enable Q(P) voltage percentage setpoint;;1.000000;0.000000;0.1%;1
+452;4;40528;U16;;Disable Q(P) voltage percentage setpoint;;1.000000;0.000000;0.1%;1
+453;4;40529;U16;;Disable Q(P) active power percentage setpoint;;1.000000;0.000000;0.1%;1
+454;4;40530;U16;;Q(P) is enabled unconditionally.;;1.000000;0.000000;;1
+455;4;40531;U16;;Reactive power response time constant;;1.000000;0.000000;0.1s;1
+456;4;40532;U16;;Active power percentage point D;;1.000000;0.000000;0.1%;1
+457;4;40533;U16;;Power factor at active power percentage point D;;1.000000;0.000000;0.001;1
+458;4;40540;U16;;Q(U) curve;;1.000000;0.000000;;1
+459;4;40541;U16;;Lag ratio;;1.000000;0.000000;0.1%;1
+460;4;40542;U16;;Voltage ratio U1;;1.000000;0.000000;0.1%;1
+461;4;40543;U16;;Voltage ratio corresponding to the percentage of reactive power at point U1;;1.000000;0.000000;0.1%;1
+462;4;40544;U16;;Voltage ratio U2;;1.000000;0.000000;0.1%;1
+463;4;40545;U16;;Voltage ratio corresponding to the percentage of reactive power at point U2;;1.000000;0.000000;0.1%;1
+464;4;40546;U16;;Voltage ratio U3;;1.000000;0.000000;0.1%;1
+465;4;40547;U16;;Voltage ratio corresponding to reactive power percentage at point U3;;1.000000;0.000000;0.1%;1
+466;4;40548;U16;;Voltage ratio U4;;1.000000;0.000000;0.1%;1
+467;4;40549;U16;;Voltage ratio corresponding to reactive power percentage at point U4;;1.000000;0.000000;0.1%;1
+468;4;40550;U16;;Enable Q(U) power percentage setpoint;;1.000000;0.000000;0.1%;1
+469;4;40551;U16;;Disable Q(U) power percentage setpoint;;1.000000;0.000000;0.1%;1
+470;4;40552;U16;;Unconditionally enable and disable Q(U) function;;1.000000;0.000000;;1
+471;4;40553;U16;;Reactive power response time constant;;1.000000;0.000000;0.1s;1
+472;4;40560;U16;;Correction coefficients restored to default values;;1.000000;0.000000;;1
+473;4;40561;U16;;Clear inverter fault logs;;1.000000;0.000000;;1
+474;4;40562;U16;;System settings information restored to default values;;1.000000;0.000000;;1
+475;4;40563;U16;;Reset battery level and running time;;1.000000;0.000000;;1
+476;4;40564;U16;;Factory reset;;1.000000;0.000000;;1
+477;4;40565;U16;;Clear BMS fault logs;;1.000000;0.000000;;1
+478;4;40570;U16;;Inverter serial number SN0;;1.000000;0.000000;;1
+479;4;40571;U16;;Inverter serial number SN1;;1.000000;0.000000;;1
+480;4;40572;U16;;Inverter serial number SN2;;1.000000;0.000000;;1
+481;4;40573;U16;;Inverter serial number SN3;;1.000000;0.000000;;1
+482;4;40574;U16;;Inverter serial number SN4;;1.000000;0.000000;;1
+483;4;40575;U16;;Inverter serial number SN5;;1.000000;0.000000;;1
+484;4;40576;U16;;Inverter serial number SN6;;1.000000;0.000000;;1
+485;4;40577;U16;;Inverter serial number SN7;;1.000000;0.000000;;1
+486;4;40578;U16;;Inverter serial number SN8;;1.000000;0.000000;;1
+487;4;40579;U16;;Equipment Information;;1.000000;0.000000;;1
+488;4;40580;U16;;Rated power setting;P_RATED;1.000000;0.000000;0.1KW;1
+489;4;40581;U16;;Buzzer self-test;;1.000000;0.000000;;1
+490;4;40582;U16;;LCD self-test;;1.000000;0.000000;;1
+491;4;40583;U16;;LED self-test;;1.000000;0.000000;;1
+492;4;40584;U16;;Inverter fan self-test;;1.000000;0.000000;;1
+493;4;40585;U16;;Aging correction mode;;1.000000;0.000000;;1
+494;4;40586;U16;;Open-loop instructions;;1.000000;0.000000;;1
+495;4;40587;U16;;Enabling the lithium battery CAN communication interface test;;1.000000;0.000000;;1
+496;4;40588;U16;;Enabling the lithium battery RS485 communication interface test;;1.000000;0.000000;;1
+497;4;40589;U16;;Enable Gen signal relay self-test;;1.000000;0.000000;;1
+498;4;40590;U16;;Start parallel communication test;;1.000000;0.000000;;1
+499;4;40591;U16;;Start whole machine aging test;;1.000000;0.000000;;1
+500;4;40592;U16;;Firmware Scope;;1.000000;0.000000;;1
+501;4;40593;U16;;Inductor type selection;;1.000000;0.000000;;1
+502;4;40600;U16;;AutoTest Enable;;1.000000;0.000000;;1
+503;4;40601;U16;;AutoTest round trip value 0;;1.000000;0.000000;0.1V/0.01Hz;1
+504;4;40602;U16;;AutoTest round trip value 1;;1.000000;0.000000;0.1V/0.01Hz;1
+505;4;40603;U16;;AutoTest round trip value 2;;1.000000;0.000000;0.1V/0.01Hz;1
+506;4;40604;U16;;AutoTest round trip value 3;;1.000000;0.000000;0.1V/0.01Hz;1
+507;4;40605;U16;;AutoTest round trip value 4;;1.000000;0.000000;0.1V/0.01Hz;1
+508;4;40606;U16;;AutoTest round trip value 5;;1.000000;0.000000;0.1V/0.01Hz;1
+509;4;40607;U16;;AutoTest round trip value 6;;1.000000;0.000000;0.1V/0.01Hz;1
+510;4;40608;U16;;AutoTest round trip value 7;;1.000000;0.000000;0.1V/0.01Hz;1
+511;4;40609;U16;;AutoTest round trip time 0;;1.000000;0.000000;1ms;1
+512;4;40610;U16;;AutoTest round trip time 1;;1.000000;0.000000;1ms;1
+513;4;40611;U16;;AutoTest round trip time 2;;1.000000;0.000000;1ms;1
+514;4;40612;U16;;AutoTest round trip time 3;;1.000000;0.000000;1ms;1
+515;4;40613;U16;;AutoTest round trip time 4;;1.000000;0.000000;1ms;1
+516;4;40614;U16;;AutoTest round trip time 5;;1.000000;0.000000;1ms;1
+517;4;40615;U16;;AutoTest round trip time 6;;1.000000;0.000000;1ms;1
+518;4;40616;U16;;AutoTest round trip time 7;;1.000000;0.000000;1ms;1
+519;4;40620;U16;;Fault waveform recording - Nth record;;1.000000;0.000000;;1
+520;4;40621;U16;;Wave recording-points;;1.000000;0.000000;;1
+521;4;40622;U16;;Waveform recording - frequency;;1.000000;0.000000;;1
+522;4;40623;U16;;Waveform Recording - Number 1;;1.000000;0.000000;;1
+523;4;40624;U16;;Waveform Recording - Number 2;;1.000000;0.000000;;1
+524;4;40625;U16;;Waveform Recording - Number 3;;1.000000;0.000000;;1
+525;4;40626;U16;;Waveform Recording - Number 4;;1.000000;0.000000;;1
+526;4;40635;U16;;PV-VI curve enabled (reserved);;1.000000;0.000000;;0
+527;4;41958;U16;;Grid restoration power gradual change enablement;;1.000000;0.000000;;1
+528;4;41959;U16;;Zero-current mode enable;;1.000000;0.000000;;1
+529;4;41960;U16;;Charging Enable;;1.000000;0.000000;;1
+530;4;41961;U16;;Main grid connection switch enable;;1.000000;0.000000;;1
+531;4;41962;U16;;Battery grid connection enabled;;1.000000;0.000000;;1
+532;4;41963;U16;;Enabled by weak grid mode;;1.000000;0.000000;;1
+533;4;41964;U16;;Power-on activation control enable;;1.000000;0.000000;;1
+534;4;41968;U16;;Energy distribution pattern;;1.000000;0.000000;;1
+535;4;41969;U16;;UPS mode enable;;1.000000;0.000000;;1
+536;4;41970;U16;;Power limiting control;;1.000000;0.000000;;1
+537;4;41971;U16;;Max Solar Power;;1.000000;0.000000;1W;1
+538;4;41972;U16;;Max Sell Power;;1.000000;0.000000;1W;1
+539;4;41973;U16;;Zero-Export power;;1.000000;0.000000;1W;1
+540;4;41974;U16;;Rated Power;;1.000000;0.000000;1W;1
+541;4;41975;U16;;Power;;1.000000;0.000000;1W;1
+542;4;41976;U16;;External Relay;;1.000000;0.000000;;1
+543;4;41977;U16;;AC Couple on grid side;;1.000000;0.000000;;1
+544;4;41978;U16;;AC Couple on load side;;1.000000;0.000000;;1
+545;4;41979;U16;;AC Couple frequency upper limit setting;;1.000000;0.000000;0.01Hz;1
+546;4;41980;U16;;Off Grid Immediately Off;;1.000000;0.000000;;1
+547;4;41983;U16;;Generator input as load output enable;;1.000000;0.000000;;1
+548;4;41984;U16;;Generator input rated power;;1.000000;0.000000;1W;1
+549;4;41985;U16;;Generator connected to grid input;;1.000000;0.000000;;1
+550;4;41986;U16;;Intelligent load output power;;1.000000;0.000000;1W;1
+551;4;41987;U16;;Keep it on the power grid.;;1.000000;0.000000;;1
+552;4;41988;U16;;Generator load OFF voltage;;1.000000;0.000000;0.1V;1
+553;4;41989;U16;;Generator load ON voltage;;1.000000;0.000000;0.1V;1
+554;4;41990;U16;;Generator load OFF SOC;;1.000000;0.000000;1%;1
+555;4;41991;U16;;Generator load ON SOC;;1.000000;0.000000;1%;1
+556;4;41992;U16;;Generator peak shaving enable;;1.000000;0.000000;;1
+557;4;41993;U16;;Generator peak shaving power;;1.000000;0.000000;1W;1
+558;4;41994;U16;;Grid peak shaving enablement;;1.000000;0.000000;;1
+559;4;41995;U16;;Grid peak shaving power;;1.000000;0.000000;1W;1
+560;4;41999;U16;;Grid Signal;;1.000000;0.000000;;1
+561;4;42000;U16;;Grid charging enable;;1.000000;0.000000;;1
+562;4;42001;U16;;The charging current of the power grid to the battery;;1.000000;0.000000;1A;1
+563;4;42002;U16;;Grid charging start-up voltage point;;1.000000;0.000000;0.1V;1
+564;4;42003;U16;;Grid charging stop voltage point;;1.000000;0.000000;0.1V;1
+565;4;42004;U16;;SOC value during grid charging start;;1.000000;0.000000;1%;1
+566;4;42005;U16;;SOC value when grid charging stops;;1.000000;0.000000;1%;1
+567;4;42007;U16;;Gen Signal;;1.000000;0.000000;;1
+568;4;42008;U16;;Generator charging enable;;1.000000;0.000000;;1
+569;4;42009;U16;;Generator charging current to battery;;1.000000;0.000000;1A;1
+570;4;42010;U16;;Generator charging starting voltage point;;1.000000;0.000000;0.1V;1
+571;4;42011;U16;;Generator charging stop voltage point;;1.000000;0.000000;0.1V;1
+572;4;42012;U16;;Generator charging start-up SOC value;;1.000000;0.000000;1%;1
+573;4;42013;U16;;Generator charging stops at SOC value;;1.000000;0.000000;1%;1
+574;4;42016;U16;;Maximum operating time of generator;;1.000000;0.000000;0.1H;1
+575;4;42017;U16;;Generator cooling time;;1.000000;0.000000;0.1H;1
+576;4;42018;U16;;Force start generator;;1.000000;0.000000;;1
+577;4;42020;U16;;Electricity sales enable;;1.000000;0.000000;;1
+578;4;42021;U16;;Set time-based charge/discharge enable;;1.000000;0.000000;;1
+579;4;42022;U16;;Time Period 1 Charging Enable;;1.000000;0.000000;;1
+580;4;42023;U16;;Time period 1ChargeStart time;;1.000000;0.000000;H, Min;1
+581;4;42024;U16;;Time period 1ChargeEnd time;;1.000000;0.000000;H, Min;1
+582;4;42025;U16;;Maximum discharge power during time period 1;;1.000000;0.000000;0.1kW;1
+583;4;42026;U16;;Time period 1Start chargingvoltage value;;1.000000;0.000000;0.1V;1
+584;4;42027;U16;;Time period 1Start chargingSOC value;;1.000000;0.000000;1%;1
+585;4;42028;U16;;Time period 2 charging enable;;1.000000;0.000000;;1
+586;4;42029;U16;;Time period 2ChargeStart time;;1.000000;0.000000;H, Min;1
+587;4;42030;U16;;Time period 2ChargeEnd time;;1.000000;0.000000;H, Min;1
+588;4;42031;U16;;Maximum discharge power during time period 2;;1.000000;0.000000;0.1kW;1
+589;4;42032;U16;;Time period 2Start chargingvoltage value;;1.000000;0.000000;0.1V;1
+590;4;42033;U16;;Time period 2Start chargingSOC value;;1.000000;0.000000;1%;1
+591;4;42034;U16;;Time period 3 charging enable;;1.000000;0.000000;;1
+592;4;42035;U16;;Time period 3ChargeStart time;;1.000000;0.000000;H, Min;1
+593;4;42036;U16;;Time period 3ChargeEnd time;;1.000000;0.000000;H, Min;1
+594;4;42037;U16;;Maximum discharge power during time period 3;;1.000000;0.000000;0.1kW;1
+595;4;42038;U16;;Time period 3Start chargingvoltage value;;1.000000;0.000000;0.1V;1
+596;4;42039;U16;;Time period 3Start chargingSOC value;;1.000000;0.000000;1%;1
+597;4;42040;U16;;Time period 4: Charging enable;;1.000000;0.000000;;1
+598;4;42041;U16;;Time period 4ChargeStart time;;1.000000;0.000000;H, Min;1
+599;4;42042;U16;;Time period 4ChargeEnd time;;1.000000;0.000000;H, Min;1
+600;4;42043;U16;;Maximum discharge power during time period 4;;1.000000;0.000000;0.1kW;1
+601;4;42044;U16;;Time period 4Start chargingvoltage value;;1.000000;0.000000;0.1V;1
+602;4;42045;U16;;Time period 4Start chargingSOC value;;1.000000;0.000000;1%;1
+603;4;42046;U16;;Time period 5 charging enable;;1.000000;0.000000;;1
+604;4;42047;U16;;Time period 5ChargeStart time;;1.000000;0.000000;H, Min;1
+605;4;42048;U16;;Time period 5ChargeEnd time;;1.000000;0.000000;H, Min;1
+606;4;42049;U16;;Maximum discharge power during time period 5;;1.000000;0.000000;0.1kW;1
+607;4;42050;U16;;Time period 5Start chargingvoltage value;;1.000000;0.000000;0.1V;1
+608;4;42051;U16;;Time period 5Start chargingSOC value;;1.000000;0.000000;1%;1
+609;4;42052;U16;;Time period 6 charging enable;;1.000000;0.000000;;1
+610;4;42053;U16;;Time period 6ChargeStart time;;1.000000;0.000000;H, Min;1
+611;4;42054;U16;;Time period 6ChargeEnd time;;1.000000;0.000000;H, Min;1
+612;4;42055;U16;;Maximum discharge power during time period 6;;1.000000;0.000000;0.1kW;1
+613;4;42056;U16;;Time period 6Start chargingvoltage value;;1.000000;0.000000;0.1V;1
+614;4;42057;U16;;Time period 6Start chargingSOC value;;1.000000;0.000000;1%;1
+615;4;42085;U16;;Off-grid operation switch;;1.000000;0.000000;;1
+616;4;42086;U16;;Off-grid output voltage setting;;1.000000;0.000000;0.1V;1
+617;4;42087;U16;;Off-grid output frequency settings;;1.000000;0.000000;0.01Hz;1
+618;4;42088;U16;;Energy flow priority setting;;1.000000;0.000000;;1
+619;4;42091;U16;;Battery power settings;;1.000000;0.000000;0.1KW;1
+620;4;42092;U16;;SOC forced calibration enabled;;1.000000;0.000000;;1
+621;4;42093;U16;;SOC mandatory calibration cycle;;1.000000;0.000000;;1
+622;4;42094;U16;;Battery port information;;1.000000;0.000000;;1
+623;4;42095;U16;;Battery Information;;1.000000;0.000000;;1
+624;4;42096;U16;;Battery operating type;;1.000000;0.000000;;1
+625;4;42097;U16;;Number of batteries connected in series and parallel;;1.000000;0.000000;;1
+626;4;42098;U16;;Battery charge/discharge slope enable;;1.000000;0.000000;;1
+627;4;42099;U16;;Battery charge/discharge slope;;1.000000;0.000000;X%Pn/Min;1
+628;4;42100;U16;;Battery charging power settings;;1.000000;0.000000;0.1kW;1
+629;4;42101;U16;;Battery discharge power setting;;1.000000;0.000000;0.1kW;1
+630;4;42105;U16;;CV charging voltage;;1.000000;0.000000;0.1V;1
+631;4;42106;U16;;float voltage;;1.000000;0.000000;0.1V;1
+632;4;42107;U16;;Battery equalization enable;;1.000000;0.000000;;1
+633;4;42108;U16;;Battery equalization voltage;;1.000000;0.000000;0.1V;1
+634;4;42109;U16;;Battery equalization interval;;1.000000;0.000000;1Day;1
+635;4;42110;U16;;Battery equalization time;;1.000000;0.000000;1 Hour;1
+636;4;42111;U16;;Battery overvoltage alarm value;;1.000000;0.000000;0.1V;1
+637;4;42112;U16;;Battery overvoltage alarm recovery value;;1.000000;0.000000;0.1V;1
+638;4;42113;U16;;Battery overvoltage protection value;;1.000000;0.000000;0.1V;1
+639;4;42114;U16;;Battery overvoltage protection recovery value;;1.000000;0.000000;0.1V;1
+640;4;42115;U16;;Battery low voltage alarm voltage value;;1.000000;0.000000;0.1V;1
+641;4;42116;U16;;Battery undervoltage alarm recovery voltage value;;1.000000;0.000000;0.1V;1
+642;4;42117;U16;;Battery discharge cutoff voltage value;;1.000000;0.000000;0.1V;1
+643;4;42118;U16;;Battery discharge cutoff recovery voltage value;;1.000000;0.000000;0.1V;1
+644;4;42119;U16;;Battery temperature;;1.000000;0.000000;0.1℃;1
+645;4;42120;U16;;Temperature compensation value;;1.000000;0.000000;1mV/℃;1
+646;4;42121;U16;;Battery internal resistance;;1.000000;0.000000;1mΩ;1
+647;4;42122;U16;;Battery capacity;;1.000000;0.000000;1Ah;1
+648;4;42123;U16;;Maximum total charging current of battery;;1.000000;0.000000;1A;1
+649;4;42124;U16;;Maximum total discharge current of battery;;1.000000;0.000000;1A;1
+650;4;42125;U16;;Battery discharge cutoff voltage in hybrid mode;;1.000000;0.000000;0.1V;1
+651;4;42126;U16;;Battery discharge cutoff SOC in hybrid mode;;1.000000;0.000000;1%;1
+652;4;42127;U16;;Cutoff recovery voltage in hybrid mode;;1.000000;0.000000;0.1V;1
+653;4;42128;U16;;Cut-off recovery of SOC in hybrid mode;;1.000000;0.000000;1%;1
+654;4;42130;U16;;Battery/BMS manufacturers;MANUFACTURER;1.000000;0.000000;;1
+655;4;42131;U16;;reserve;;1.000000;0.000000;;0
+656;4;42132;U16;;Battery low voltage alarm SOC value;;1.000000;0.000000;1%;1
+657;4;42133;U16;;Battery undervoltage alarm restores SOC value;;1.000000;0.000000;1%;1
+658;4;42134;U16;;Battery discharge cutoff SOC value;;1.000000;0.000000;1%;1
+659;4;42135;U16;;Battery discharge cut-off restores SOC value;;1.000000;0.000000;1%;1
+660;4;42136;U16;;SOC value at charging stop;;1.000000;0.000000;1%;1
+661;4;42137;U16;;Lithium battery wake-up enable (activate pack);;1.000000;0.000000;;1
+662;4;42138;U16;;Communication with BMS failed, energy storage unit shut down, fault enable bit reported.;;1.000000;0.000000;;1
+663;4;42139;U16;;Charging stops and SOC value is restored;;1.000000;0.000000;1%;1
+664;4;42150;U16;;Battery Information;;1.000000;0.000000;;1
+665;4;42194;U16;;Charging stops and SOC value is restored;;1.000000;0.000000;;1
+666;4;42205;U16;;Battery Information;;1.000000;0.000000;;1
+667;4;42249;U16;;Charging stops and SOC value is restored;;1.000000;0.000000;;1

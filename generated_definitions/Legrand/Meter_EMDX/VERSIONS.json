@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Legrand",
+  "range": "Meter_EMDX",
+  "updated_at": "2026-11-26T09:21:12+00:00",
+  "sources": [
+    {
+      "filename": "modbus412051 LEGRAND EMDX.pdf",
+      "size_bytes": 6364738,
+      "sha256": "3579ecbb8d246de0d3cd324f6642f689d2363de9d30ed3ff31761bca3d831370"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Legrand_Meter_EMDX_Generic.csv": {
+      "file": "WebdynSunPM/MET_Legrand_Meter_EMDX_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "40c0d1b22e159614251beac3e439683417102689c2b7c7011ef9b10ad91ccc5c",
+      "size_bytes": 37748,
+      "register_count": 488,
+      "updated_at": "2026-11-26T09:21:12+00:00",
+      "sources": [
+        "modbus412051 LEGRAND EMDX.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "40c0d1b22e159614251beac3e439683417102689c2b7c7011ef9b10ad91ccc5c",
+          "size_bytes": 37748,
+          "register_count": 488,
+          "updated_at": "2026-11-26T09:21:12+00:00",
+          "sources": [
+            "modbus412051 LEGRAND EMDX.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Legrand_Meter_EMDX_Generic.ini": {
+      "file": "WebdynSun/MET_Legrand_Meter_EMDX_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c9f8ba8b1d4e96f4476b1afb143b6afd18fc87badf20c93b49f6f5f205bc8eee",
+      "size_bytes": 31556,
+      "register_count": 488,
+      "updated_at": "2026-11-26T09:21:12+00:00",
+      "sources": [
+        "modbus412051 LEGRAND EMDX.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c9f8ba8b1d4e96f4476b1afb143b6afd18fc87badf20c93b49f6f5f205bc8eee",
+          "size_bytes": 31556,
+          "register_count": 488,
+          "updated_at": "2026-11-26T09:21:12+00:00",
+          "sources": [
+            "modbus412051 LEGRAND EMDX.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

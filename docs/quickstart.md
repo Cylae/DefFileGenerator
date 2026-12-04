@@ -22,7 +22,7 @@ deffilegen run register_map.xlsx \
   -o huawei_definition.csv
 ```
 
-Supported input formats: **PDF, Excel (`.xlsx`, `.xlsm`, `.xltx`, `.xltm`), CSV, and XML**.
+Supported input formats include **PDF, Excel (`.xlsx`, `.xlsm`, `.xltx`, `.xltm`), CSV, XML, and JSON**.
 
 ### 🔄 Multi-File Batch Conversion
 
@@ -32,6 +32,8 @@ Convert an entire directory of mixed manufacturer documents using parallel worke
 # Convert all files in ./manuals/ into ./definitions/ recursively with 4 threads
 deffilegen batch ./manuals/ -o ./definitions/ --recursive --jobs 4
 ```
+
+File extensions are matched case-insensitively. Any failed input sets exit code `1`; successful outputs remain available.
 
 ---
 
@@ -80,9 +82,17 @@ deffilegen report Definitions/ -o AUDIT_REPORT.md --json metrics.json
 # Train the knowledge base from a directory of definition files
 deffilegen train --dir Definitions/ --summary --export-json knowledge.json
 
-# Offline equipment lookup across local definitions and indexed datasets
-deffilegen discover "SMA STP 50.0"
 ```
+
+## Equipment lookup and manual evidence
+
+`discover` resolves references against a built-in equipment catalog. It can fetch the catalog's listed source or process a supplied document locally. Try the [synthetic CSV example](../QUICKSTART.md#example-7-check-a-register-map-with-discovery).
+
+```bash
+deffilegen discover "Sungrow SG110CX" --document register-map.csv --no-ocr --sunspec off -o demo-definition.csv --report demo-evidence.md
+```
+
+WebdynSunPM export requires `VALIDATED_OFFLINE`. Unknown equipment, unresolved critical fields, and rejected profiles produce diagnostics without a definition. OCR is unavailable in this workflow. The [Classic conversion script](../scripts/generate_classic_definitions.py) is a separate workflow. See the [discovery specification](audit/autonomous-modbus-discovery.md) and [workspace audit](audit/WORKSPACE_AUDIT_2026-12-03.md).
 
 ---
 
@@ -137,7 +147,7 @@ uv run bandit -r DefFileGenerator web -ll
 # Packaging verification
 uv build --offline
 
-# Validate 1,118 production definition files against 5 non-negotiable pillars
+# Validate production definitions against the five pillars
 python scripts/validate_production.py
 ```
 

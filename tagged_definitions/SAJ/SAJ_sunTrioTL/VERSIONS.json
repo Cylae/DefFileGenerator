@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SAJ",
+  "range": "SAJ_sunTrioTL",
+  "updated_at": "2026-11-26T09:21:24+00:00",
+  "sources": [
+    {
+      "filename": "Suntrio-TL Modbus protocal.pdf",
+      "size_bytes": 110611,
+      "sha256": "f7d8fc69aef1826dc2dca7f75245cd6a499e6c0a760510d78deb3e17469e6e0a"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SAJ_SAJ_sunTrioTL_Generic.csv": {
+      "file": "WebdynSunPM/INV_SAJ_SAJ_sunTrioTL_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a5076816ddbd18fb7026a0f748f57b28f3cda422982320c2ca55833a68855af4",
+      "size_bytes": 2112,
+      "register_count": 45,
+      "updated_at": "2026-11-26T09:21:24+00:00",
+      "sources": [
+        "Suntrio-TL Modbus protocal.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a5076816ddbd18fb7026a0f748f57b28f3cda422982320c2ca55833a68855af4",
+          "size_bytes": 2112,
+          "register_count": 45,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": [
+            "Suntrio-TL Modbus protocal.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SAJ_SAJ_sunTrioTL_Generic.ini": {
+      "file": "WebdynSun/INV_SAJ_SAJ_sunTrioTL_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "910cd0176423271a5d7cad57373cc7fb51130725b430f46182244c72b2ac2740",
+      "size_bytes": 1811,
+      "register_count": 45,
+      "updated_at": "2026-11-26T09:21:24+00:00",
+      "sources": [
+        "Suntrio-TL Modbus protocal.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "910cd0176423271a5d7cad57373cc7fb51130725b430f46182244c72b2ac2740",
+          "size_bytes": 1811,
+          "register_count": 45,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": [
+            "Suntrio-TL Modbus protocal.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

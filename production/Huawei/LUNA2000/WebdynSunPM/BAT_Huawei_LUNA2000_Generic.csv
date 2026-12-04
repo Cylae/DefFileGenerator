@@ -1,0 +1,434 @@
+Modbus;Battery;Huawei;LUNA2000 Generic;;;;;;;
+1;3;30000;U16;;Container Status 1;;1.000000;0.000000;;9
+2;3;30001;U16;;Container Status 2;;1.000000;0.000000;;9
+3;3;30002;U16;;Container Status 3;;1.000000;0.000000;;9
+4;3;30014;I16;;Battery Cabin Temperature 1;;0.100000;0.000000;C;4
+5;3;30015;I16;;Battery Cabin Humidity 1;HUMIDITY;0.100000;0.000000;%;4
+6;3;30016;I16;;Battery Cabin Temperature 2;;0.100000;0.000000;C;4
+7;3;30017;I16;;Battery Cabin Humidity 2;;0.100000;0.000000;%;4
+8;3;30018;I16;;Battery Cabin Temperature 3;;0.100000;0.000000;C;4
+9;3;30019;I16;;Battery Cabin Humidity 3;;0.100000;0.000000;%;4
+10;3;30020;I16;;Battery Cabin Temperature 4;;0.100000;0.000000;C;4
+11;3;30021;I16;;Battery Cabin Humidity 4;;0.100000;0.000000;%;4
+12;3;30030;I16;;Control Unit Cabin Temperature 1;;0.100000;0.000000;C;4
+13;3;30031;I16;;Control Unit Cabin Humidity 1;;0.100000;0.000000;%;4
+14;3;30033;I16;;Control Unit Cabin Dew Point Temperature;;0.100000;0.000000;C;4
+15;3;30034;I16;;Battery Cabin Dew Point Temperature;;0.100000;0.000000;C;4
+16;3;30035;U16;;SOC;;1.000000;0.000000;%;4
+17;3;30038;U32;;Energy Charged Today;E_DAY;0.010000;0.000000;kWh;4
+18;3;30040;U32;;Energy Discharged Today;;0.010000;0.000000;kWh;4
+19;3;30042;U32;;Energy Charged This Month;;0.010000;0.000000;kWh;4
+20;3;30044;U32;;Energy Discharged This Month;;0.010000;0.000000;kWh;4
+21;3;30046;I32;;Energy Charged This Year Low;;0.010000;0.000000;kWh;4
+22;3;30048;I32;;Energy Charged This Year High;;0.010000;0.000000;kWh;0
+23;3;30050;I32;;Energy Discharged This Year Low;;0.010000;0.000000;kWh;4
+24;3;30052;I32;;Energy Discharged This Year High;;0.010000;0.000000;kWh;0
+25;3;30060;U32;;Total Auxiliary Power Consumption;;0.010000;0.000000;kWh;4
+26;3;30062;I32;;Charge Discharge Power;;0.001000;0.000000;kW;4
+27;3;30064;U32;;Rated Capacity;;0.001000;0.000000;kWh;4
+28;3;30066;U32;;Rated Power;;0.001000;0.000000;kW;4
+29;3;30068;U32;;Chargeable Capacity;;0.001000;0.000000;kWh;4
+30;3;30070;U32;;Dischargeable Capacity;;0.001000;0.000000;kWh;4
+31;3;30076;I32;;Total Energy Charged Low;;0.010000;0.000000;kWh;4
+32;3;30078;I32;;Total Energy Charged High;;0.010000;0.000000;kWh;0
+33;3;30080;I32;;Total Energy Discharged Low;;0.010000;0.000000;kWh;4
+34;3;30082;I32;;Total Energy Discharged High;;0.010000;0.000000;kWh;0
+35;3;30091;U16;;CO Concentration 1;;1.000000;0.000000;ppm;4
+36;3;30092;U16;;CO Concentration 2;;1.000000;0.000000;ppm;4
+37;3;30093;U16;;CO Concentration 3;;1.000000;0.000000;ppm;4
+38;3;30094;U16;;CO Concentration 4;;1.000000;0.000000;ppm;4
+39;3;30095;U16;;CO Concentration 5;;1.000000;0.000000;ppm;4
+40;3;30096;U16;;CO Concentration 6;;1.000000;0.000000;ppm;4
+41;3;30101;U16;;BCU 1 Quantity Of Working Packs;;1.000000;0.000000;;0
+42;3;30102;U16;;BCU 1 Device Status;;1.000000;0.000000;;9
+43;3;30103;I16;;BCU 1 Rack Voltage;;0.100000;0.000000;V;4
+44;3;30104;U16;;H2 Concentration 1;;1.000000;0.000000;ppm;4
+45;3;30105;U16;;BCU 1 SOC;;1.000000;0.000000;%;4
+46;3;30106;U16;;BCU 1 SOH;;1.000000;0.000000;%;4
+47;3;30107;I32;;BCU 1 Charge Discharge Power;;0.001000;0.000000;kW;4
+48;3;30118;U16;;Alarm 1;ALARM_1;1.000000;0.000000;;9
+49;3;30119;U16;;Alarm 2;ALARM_2;1.000000;0.000000;;9
+50;3;30120;U16;;Alarm 3 Rectifiers;;1.000000;0.000000;;9
+51;3;30122;U16;;Alarm TH Sensors;;1.000000;0.000000;;9
+52;3;30123;U16;;Alarm Air Conditioners;;1.000000;0.000000;;9
+53;3;30124;U16;;Alarm CO Sensors;;1.000000;0.000000;;9
+54;3;30125;U16;;Alarm System Communication;;1.000000;0.000000;;9
+55;3;30126;U16;;Alarm ESC;;1.000000;0.000000;;9
+56;3;30164;U16;;BCU 1 SOE;;1.000000;0.000000;%;4
+57;3;30167;U16;;BCU 1 DOD;;1.000000;0.000000;%;4
+58;3;30168;U32;;BCU 1 Chargeable Capacity;;0.001000;0.000000;kWh;4
+59;3;30170;U32;;BCU 1 Dischargeable Capacity;;0.001000;0.000000;kWh;4
+60;3;30172;U32;;BCU 1 Chargeable Power;;0.001000;0.000000;kW;4
+61;3;30174;U32;;BCU 1 Dischargeable Power;;0.001000;0.000000;kW;4
+62;3;30176;I16;;BCU 1 Highest Pack Temperature;;0.010000;0.000000;C;4
+63;3;30177;U16;;BCU 1 Pack With Highest Temperature;;1.000000;0.000000;;0
+64;3;30178;I16;;BCU 1 Lowest Pack Temperature;;0.010000;0.000000;C;4
+65;3;30179;U16;;BCU 1 Pack With Lowest Temperature;;1.000000;0.000000;;0
+66;3;30180;U16;;BCU 1 Lowest Pack Voltage;;0.100000;0.000000;V;4
+67;3;30181;U16;;BCU 1 Pack With Lowest Voltage;;1.000000;0.000000;;0
+68;3;30182;U16;;BCU 1 Highest Pack Voltage;;0.100000;0.000000;V;4
+69;3;30183;U16;;BCU 1 Pack With Highest Voltage;;1.000000;0.000000;;0
+70;3;30190;U16;;Fan Speed 1;;1.000000;0.000000;RPM;0
+71;3;30191;U16;;Fan Speed 2;;1.000000;0.000000;RPM;0
+72;3;30192;U16;;Fan Speed 3;;1.000000;0.000000;RPM;0
+73;3;30193;U16;;Fan Speed 4;;1.000000;0.000000;RPM;0
+74;3;30194;U16;;Fan Speed 5;;1.000000;0.000000;RPM;0
+75;3;30195;U16;;Fan Speed 6;;1.000000;0.000000;RPM;0
+76;3;30196;U16;;Fan Speed 7;;1.000000;0.000000;RPM;0
+77;3;30197;U16;;Fan Speed 8;;1.000000;0.000000;RPM;0
+78;3;30198;U16;;Fan Speed 9;;1.000000;0.000000;RPM;0
+79;3;30199;U16;;Fan Speed 10;;1.000000;0.000000;RPM;0
+80;3;30200;U16;;Fan Speed 11;;1.000000;0.000000;RPM;0
+81;3;30201;U16;;Fan Speed 12;;1.000000;0.000000;RPM;0
+82;3;30202;U16;;DC Bus Voltage;;0.100000;0.000000;V;4
+83;3;30203;U16;;DC Bus Current;;0.100000;0.000000;A;4
+84;3;30204;U32;;BCU 1 Energy Discharged This Month;;0.010000;0.000000;kWh;4
+85;3;30206;U32;;BCU 1 Energy Discharged This Year;;0.010000;0.000000;kWh;4
+86;3;30300;U32;;Phase A Voltage;U_AC_1;0.010000;0.000000;V;4
+87;3;30302;U32;;Phase B Voltage;U_AC_2;0.010000;0.000000;V;4
+88;3;30304;U32;;Phase C Voltage;U_AC_3;0.010000;0.000000;V;4
+89;3;30306;I32;;Phase A Active Power;P_AC_1;0.001000;0.000000;kW;4
+90;3;30308;I32;;Phase B Active Power;P_AC_2;0.001000;0.000000;kW;4
+91;3;30310;I32;;Phase C Active Power;P_AC_3;0.001000;0.000000;kW;4
+92;3;30312;I32;;Active Power;;0.001000;0.000000;kW;4
+93;3;30314;I32;;Reactive Power;Q_AC;0.001000;0.000000;kVar;4
+94;3;30316;I16;;Power Factor;PF;0.001000;0.000000;;4
+95;3;30500;U16;;Total Output Voltage Of Rectifiers;;0.100000;0.000000;V;4
+96;3;30501;U16;;Total Output Current Of Rectifiers;I_AC;0.100000;0.000000;A;4
+97;3;30502;U16;;Quantity Of Rectifiers;;1.000000;0.000000;;0
+98;3;30503;U32;;Total Output Power Of Rectifiers;;0.001000;0.000000;kW;4
+99;3;30505;U16;;BCU 2 SOC;;1.000000;0.000000;%;4
+100;3;30506;U16;;BCU 2 SOH;;1.000000;0.000000;%;4
+101;3;30564;U16;;BCU 2 SOE;;1.000000;0.000000;%;4
+102;3;30567;U16;;BCU 2 DOD;;1.000000;0.000000;%;4
+103;3;30568;U32;;BCU 2 Chargeable Capacity;;0.001000;0.000000;kWh;4
+104;3;30570;U32;;BCU 2 Dischargeable Capacity;;0.001000;0.000000;kWh;4
+105;3;30572;U32;;BCU 2 Chargeable Power;;0.001000;0.000000;kW;4
+106;3;30574;U32;;BCU 2 Dischargeable Power;;0.001000;0.000000;kW;4
+107;3;30576;I16;;BCU 2 Highest Pack Temperature;;0.010000;0.000000;C;4
+108;3;30577;U16;;BCU 2 Pack With Highest Temperature;;1.000000;0.000000;;0
+109;3;30578;I16;;BCU 2 Lowest Pack Temperature;;0.010000;0.000000;C;4
+110;3;30579;U16;;BCU 2 Pack With Lowest Temperature;;1.000000;0.000000;;0
+111;3;30580;U16;;BCU 2 Lowest Pack Voltage;;0.100000;0.000000;V;4
+112;3;30581;U16;;BCU 2 Pack With Lowest Voltage;;1.000000;0.000000;;0
+113;3;30582;U16;;BCU 2 Highest Pack Voltage;;0.100000;0.000000;V;4
+114;3;30583;U16;;BCU 2 Pack With Highest Voltage;;1.000000;0.000000;;0
+115;3;30592;U32;;BCU 2 Energy Charged Today;;0.010000;0.000000;kWh;4
+116;3;30594;U32;;BCU 2 Energy Charged This Month;;0.010000;0.000000;kWh;4
+117;3;30596;U32;;BCU 2 Energy Charged This Year;;0.010000;0.000000;kWh;4
+118;3;30602;U32;;BCU 2 Energy Discharged Today;;0.010000;0.000000;kWh;4
+119;3;30604;U32;;BCU 2 Energy Discharged This Month;;0.010000;0.000000;kWh;4
+120;3;30606;U32;;BCU 2 Energy Discharged This Year;;0.010000;0.000000;kWh;4
+121;3;31561;I16;;DCDC Battery Side Voltage 1C;;0.100000;0.000000;V;4
+122;3;31562;I16;;DCDC Bus Side Voltage 1C;;0.100000;0.000000;V;4
+123;3;31563;I16;;DCDC Battery Side Current 1C;;0.100000;0.000000;A;4
+124;3;31564;I16;;DCDC Bus Side Current 1C;;0.100000;0.000000;A;4
+125;3;31565;I16;;DCDC Cabinet Temperature;TEMP_INT;0.100000;0.000000;C;4
+126;3;31571;U16;;DCDC ISO Insulation Resistance 1C;R_ISO;0.001000;0.000000;M/Ohm;4
+127;3;31614;U16;;DCDC Running Status 1C;;1.000000;0.000000;;9
+128;3;33032;U16;;Air Conditioner 1 Temperature High;;1.000000;0.000000;;9
+129;3;33033;U16;;Air Conditioner 1 Internal Fan Fault;;1.000000;0.000000;;9
+130;3;33034;U16;;Air Conditioner 1 External Fan Fault;;1.000000;0.000000;;9
+131;3;33035;U16;;Air Conditioner 1 Compressor Fault;;1.000000;0.000000;;9
+132;3;33036;U16;;Air Conditioner 1 Return Air Temp Sensor Fault;;1.000000;0.000000;;9
+133;3;33037;U16;;Air Conditioner 1 System Pressure High;PRESSURE;1.000000;0.000000;;9
+134;3;33038;U16;;Air Conditioner 1 Temperature Low;;1.000000;0.000000;;9
+135;3;33039;U16;;Air Conditioner 1 DC Overvoltage;;1.000000;0.000000;;9
+136;3;33040;U16;;Air Conditioner 1 DC Undervoltage;;1.000000;0.000000;;9
+137;3;33041;U16;;Air Conditioner 1 AC Overvoltage;;1.000000;0.000000;;9
+138;3;33042;U16;;Air Conditioner 1 AC Undervoltage;;1.000000;0.000000;;9
+139;3;33043;U16;;Air Conditioner 1 Evaporator Temp Sensor Fault;;1.000000;0.000000;;9
+140;3;33044;U16;;Air Conditioner 1 Condenser Temp Sensor Fault;;1.000000;0.000000;;9
+141;3;33045;U16;;Air Conditioner 1 Ambient Temp Sensor Fault;TEMP_AMB;1.000000;0.000000;;9
+142;3;33046;U16;;Air Conditioner 1 Evaporator Frozen;;1.000000;0.000000;;9
+143;3;33047;U16;;Air Conditioner 1 System Pressure Frequently High;;1.000000;0.000000;;9
+144;3;33048;U16;;Air Conditioner 1 Supply Air Temp Sensor Fault;;1.000000;0.000000;;9
+145;3;37000;U16;;[Energy storage unit 1] Running status;;1.000000;0.000000;;4
+146;3;37001;I32;;[Energy storage unit 1] Charge and discharge power;;1.000000;0.000000;W;4
+147;3;37003;U16;;[Energy storage unit 1] Bus voltage;U_DC;1.000000;0.000000;V;4
+148;3;37004;U16;;[Energy storage unit 1] Battery SOC;SOC;1.000000;0.000000;%;4
+149;3;37006;U16;;[Energy storage unit 1] Working mode;;1.000000;0.000000;;4
+150;3;37007;U32;;[Energy storage unit 1] Rated charge power;;1.000000;0.000000;W;4
+151;3;37009;U32;;[Energy storage unit 1] Rated discharge power;;1.000000;0.000000;;4
+152;3;37014;U16;;[Energy storage unit 1] Fault ID;;1.000000;0.000000;;9
+153;3;37015;U32;;[Energy storage unit 1] Current day charge capacity;;1.000000;0.000000;kWh;4
+154;3;37017;U32;;[Energy storage unit 1] Current day discharge capacity;;0.100000;0.000000;kWh;4
+155;3;37021;I16;;[Energy storage unit 1] Bus current;I_DC;0.100000;0.000000;A;4
+156;3;37022;I16;;[Energy storage unit 1] battery temperature;TEMP;0.100000;0.000000;Deg. Celsius;4
+157;3;37025;U16;;[Energy storage unit 1] Remaining charge/ discharge time;;1.000000;0.000000;min/s;4
+158;3;37026_20;STRING;;[Energy storage unit 1] DCDCversion;;1.000000;0.000000;;4
+159;3;37036_20;STRING;;[Energy storage unit 1] BMSversion;;1.000000;0.000000;;4
+160;3;37046;U32;;[Energy storage]Maximum charge power;;1.000000;0.000000;W;4
+161;3;37048;U32;;[Energy storage] Maximum discharge power;;1.000000;0.000000;W;4
+162;3;37052_20;STRING;;[Energy storage unit 1] SN;SERIAL;1.000000;0.000000;;4
+163;3;37066;U32;;[Energy storage unit 1] Total charge;E_TOT;0.001000;0.000000;kWh;4
+164;3;37068;U32;;[Energy storage unit 1] Total discharge;;0.001000;0.000000;kWh;4
+165;3;37700_20;STRING;;[Energy storage unit 2] SN;;1.000000;0.000000;;4
+166;3;37738;U16;;[Energy storage unit 2] Battery SOC;;0.100000;0.000000;%;4
+167;3;37741;U16;;[Energy storage unit 2] Running status;;1.000000;0.000000;;4
+168;3;37743;I32;;[Energy storage unit 2] Charge and discharge power;;1.000000;0.000000;W;4
+169;3;37746;U32;;[Energy storage unit 2] Current day charge capacity;;1.000000;0.000000;kWh;4
+170;3;37748;U32;;[Energy storage unit 2] Current day discharge capacity;;0.100000;0.000000;kWh;4
+171;3;37750;U16;;[Energy storage unit 2] Bus voltage;;0.100000;0.000000;V;4
+172;3;37751;I16;;[Energy storage unit 2] Bus current;;0.100000;0.000000;A;4
+173;3;37752;I16;;[Energy storage unit 2] Battery temperature;;0.100000;0.000000;Deg. Celsius;4
+174;3;37753;U32;;[Energy storage unit 2] Total charge;;0.010000;0.000000;kWh;4
+175;3;37755;U32;;[Energy storage unit 2] Total discharge;;0.010000;0.000000;kWh;4
+176;3;37758;U32;;[Energy storage]Rated capacity;P_RATED;1.000000;0.000000;Wh;4
+177;3;37760;U16;;[Energy storage]SOC;;0.100000;0.000000;%;4
+178;3;37762;U16;;[Energy storage]Running status;;1.000000;0.000000;;4
+179;3;37763;U16;;[Energy storage]Bus voltage;;1.000000;0.000000;V;4
+180;3;37764;I16;;[Energy storage]Bus current;;0.100000;0.000000;A;4
+181;3;37765;I32;;[Energy storage]Charge/ Discharge power;P_AC;1.000000;0.000000;W;4
+182;3;37780;U32;;[Energy storage]Total charge;;0.010000;0.000000;kWh;4
+183;3;37782;U32;;[Energy storage]Total discharge;;0.010000;0.000000;kWh;4
+184;3;37784;U32;;[Energy storage] Current-day charge capacity;;0.010000;0.000000;kWh;4
+185;3;37786;U32;;[Energy storage] Current-day discharge capacity;;0.010000;0.000000;kWh;4
+186;3;37799_30;STRING;;[Energy storage unit 2] software version;;1.000000;0.000000;;4
+187;3;37814_30;STRING;;[Energy storage unit 1] software version;;1.000000;0.000000;;4
+188;3;37920;U16;;[Energy storage unit1][Battery pack1] SOH Calibration Status;SOH;1.000000;0.000000;;4
+189;3;37921;U16;;[Energy storage unit1][Battery pack2] SOH Calibration Status;;1.000000;0.000000;;4
+190;3;37922;U16;;[Energy storage unit1][Battery pack3] SOH Calibration Status;;1.000000;0.000000;;4
+191;3;37923;U16;;[Energy storage unit2][Battery pack1] SOH Calibration Status;;1.000000;0.000000;;4
+192;3;37924;U16;;[Energy storage unit2][Battery pack2] SOH Calibration Status;;1.000000;0.000000;;4
+193;3;37925;U16;;[Energy storage unit2][Battery pack3] SOH Calibration Status;;1.000000;0.000000;;4
+194;3;37926;U16;;SOH Calibration Status;;1.000000;0.000000;;4
+195;3;37927;U16;;SOH Calibration Release the lower discharge limit of the SOC;;1.000000;0.000000;;4
+196;3;37928;U16;;SOH Calibration Enable the pbackup power SOC;;1.000000;0.000000;;4
+197;3;38200_20;STRING;;[Energy storage unit 1] [Battery pack1]SN;;1.000000;0.000000;;4
+198;3;38210_30;STRING;;[Energy storage unit 1] [Battery pack1]Firmware version;;1.000000;0.000000;;4
+199;3;38228;U16;;[Energy storage unit 1] [Battery pack1]Working status;;1.000000;0.000000;;4
+200;3;38229;U16;;[Energy storage unit 1] [Battery pack1]SOC;;0.100000;0.000000;%;4
+201;3;38233;I32;;[Energy storage unit 1] [Battery pack1]Charge/Discharge power;;0.001000;0.000000;kW;4
+202;3;38235;U16;;[Energy storage unit 1] [Battery pack1]Voltage;;0.100000;0.000000;V;4
+203;3;38236;I16;;[Energy storage unit 1] [Battery pack1]Current;;0.100000;0.000000;A;4
+204;3;38238;U32;;[Energy storage unit 1] [Battery pack1]Total charge;;0.010000;0.000000;kWh;4
+205;3;38240;U32;;[Energy storage unit 1] [Battery pack1]Total discharge;;0.010000;0.000000;kWh;4
+206;3;38242_20;STRING;;[Energy storage unit 1] [Battery pack2]SN;;1.000000;0.000000;;4
+207;3;38252_30;STRING;;[Energy storage unit 1] [Battery pack2]Firmware version;;1.000000;0.000000;;4
+208;3;38270;U16;;[Energy storage unit 1] [Battery pack2]Working status;;1.000000;0.000000;;4
+209;3;38271;U16;;[Energy storage unit 1] [Battery pack2]SOC;;1.000000;0.000000;%;4
+210;3;38275;I32;;[Energy storage unit 1] [Battery pack2]Charge/Discharge power;;0.001000;0.000000;kW;4
+211;3;38277;U16;;[Energy storage unit 1] [Battery pack2]Voltage;;1.000000;0.000000;;4
+212;3;38278;I16;;[Energy storage unit 1] [Battery pack2]Current;;0.100000;0.000000;A;4
+213;3;38280;U32;;[Energy storage unit 1] [Battery pack2]Total charge;;0.010000;0.000000;kWh;4
+214;3;38282;U32;;[Energy storage unit 1] [Battery pack2]Total discharge;;0.010000;0.000000;kWh;4
+215;3;38284_20;STRING;;[Energy storage unit 1] [Battery pack3]SN;;1.000000;0.000000;;4
+216;3;38294_30;STRING;;[Energy storage unit 1] [Battery pack3]Firmware version;;1.000000;0.000000;;4
+217;3;38312;U16;;[Energy storage unit 1] [Battery pack3]Working status;;1.000000;0.000000;;4
+218;3;38313;U16;;[Energy storage unit 1] [Battery pack3]SOC;;1.000000;0.000000;%;4
+219;3;38317;I32;;[Energy storage unit 1] [Battery pack3]Charge/Discharge power;;0.001000;0.000000;kW;4
+220;3;38319;U16;;[Energy storage unit 1] [Battery pack3]Voltage;;0.100000;0.000000;V;4
+221;3;38320;I16;;[Energy storage unit 1] [Battery pack3]Current;;0.100000;0.000000;A;4
+222;3;38322;U32;;[Energy storage unit 1] [Battery pack3]Total charge;;0.100000;0.000000;kWh;4
+223;3;38324;U32;;[Energy storage unit 1] [Battery pack3]Total discharge;;0.010000;0.000000;kWh;4
+224;3;38326_20;STRING;;[Energy storage unit 2] [Battery pack1]SN;;0.100000;0.000000;;4
+225;3;38336_30;STRING;;[Energy storage unit 2] [Battery pack1]Firmware version;;1.000000;0.000000;;4
+226;3;38354;U16;;[Energy storage unit 2] [Battery pack1]Working status;;1.000000;0.000000;;4
+227;3;38355;U16;;[Energy storage unit 2] [Battery pack1]SOC;;0.100000;0.000000;%;4
+228;3;38359;I32;;[Energy storage unit 2] [Battery pack1]Charge/Discharge power;;0.001000;0.000000;kW;4
+229;3;38361;U16;;[Energy storage unit 2] [Battery pack1]Voltage;;0.100000;0.000000;V;4
+230;3;38362;I16;;[Energy storage unit 2] [Battery pack1]Current;;0.100000;0.000000;A;4
+231;3;38364;U32;;[Energy storage unit 2] [Battery pack1]Total charge;;0.010000;0.000000;kWh;4
+232;3;38366;U32;;[Energy storage unit 2] [Battery pack1]Total discharge;;0.010000;0.000000;kWh;4
+233;3;38368_20;STRING;;[Energy storage unit 2] [Battery pack2]SN;;0.100000;0.000000;;4
+234;3;38378_30;STRING;;[Energy storage unit 2] [Battery pack2]Firmware version;;1.000000;0.000000;;4
+235;3;38396;U16;;[Energy storage unit 2] [Battery pack2]Working status;;1.000000;0.000000;;4
+236;3;38397;U16;;[Energy storage unit 2] [Battery pack2]SOC;;1.000000;0.000000;%;4
+237;3;38401;I32;;[Energy storage unit 2] [Battery pack2]Charge/Discharge power;;0.001000;0.000000;kW;4
+238;3;38403;U16;;[Energy storage unit 2] [Battery pack2]Voltage;;1.000000;0.000000;V;4
+239;3;38404;I16;;[Energy storage unit 2] [Battery pack2]Current;;0.100000;0.000000;A;4
+240;3;38406;U32;;[Energy storage unit 2] [Battery pack2]Total charge;;0.010000;0.000000;kWh;4
+241;3;38408;U32;;[Energy storage unit 2] [Battery pack2]Total discharge;;0.010000;0.000000;kWh;4
+242;3;38410_20;STRING;;[Energy storage unit 2] [Battery pack3]SN;;1.000000;0.000000;;4
+243;3;38420_30;STRING;;[Energy storage unit 2] [Battery pack3]Firmware version;;1.000000;0.000000;;4
+244;3;38438;U16;;[Energy storage unit 2] [Battery pack3]Working status;;1.000000;0.000000;;4
+245;3;38439;U16;;[Energy storage unit 2] [Battery pack3]SOC;;0.100000;0.000000;%;4
+246;3;38443;I32;;[Energy storage unit 2] [Battery pack3]Charge/Discharge power;;0.001000;0.000000;kW;4
+247;3;38445;U16;;[Energy storage unit 2] [Battery pack3]Voltage;;0.100000;0.000000;V;4
+248;3;38446;I16;;[Energy storage unit 2] [Battery pack3]Current;;0.100000;0.000000;A;4
+249;3;38448;U32;;[Energy storage unit 2] [Battery pack3]Total charge;;0.010000;0.000000;kWh;4
+250;3;38450;U32;;[Energy storage unit 2] [Battery pack3]Total discharge;;0.010000;0.000000;Deg. Celsius;4
+251;3;38452;I16;;[Energy storage unit 1] [Battery pack1]Maximum temperature;;0.100000;0.000000;Deg. Celsius;4
+252;3;38453;I16;;[Energy storage unit 1] [Battery pack1]Minimum temperature;;0.100000;0.000000;Deg. Celsius;4
+253;3;38454;I16;;[Energy storage unit 1] [Battery pack2]Maximum temperature;;0.100000;0.000000;Deg. Celsius;4
+254;3;38455;I16;;[Energy storage unit 1] [Battery pack2]Minimum temperature;;0.100000;0.000000;Deg. Celsius;4
+255;3;38456;I16;;[Energy storage unit 1] [Battery pack3]Maximum temperature;;0.100000;0.000000;Deg. Celsius;4
+256;3;38457;I16;;[Energy storage unit 1] [Battery pack3]Minimum temperature;;0.100000;0.000000;Deg. Celsius;4
+257;3;38458;I16;;[Energy storage unit 2] [Battery pack1]Maximum temperature;;0.100000;0.000000;Deg. Celsius;4
+258;3;38459;I16;;[Energy storage unit 2] [Battery pack1]Minimum temperature;;0.100000;0.000000;Deg. Celsius;4
+259;3;38460;I16;;[Energy storage unit 2] [Battery pack2]Maximum temperature;;0.100000;0.000000;Deg. Celsius;4
+260;3;38461;I16;;[Energy storage unit 2] [Battery pack2]Minimum temperature;;0.100000;0.000000;Deg. Celsius;4
+261;3;38462;I16;;[Energy storage unit 2] [Battery pack3]Maximum temperature;;0.100000;0.000000;Deg. Celsius;4
+262;3;38463;I16;;[Energy storage unit 2] [Battery pack3]Minimum temperature;;0.100000;0.000000;Deg. Celsius;4
+263;3;39002;U16;;DCDC 1 ISO Insulation Resistance;;0.001000;0.000000;M/Ohm;4
+264;3;39003;I16;;DCDC 1 Battery Side Voltage;;0.100000;0.000000;V;4
+265;3;39004;I16;;DCDC 1 Bus Side Voltage;;0.100000;0.000000;V;4
+266;3;39005;I16;;DCDC 1 Battery Side Current;;0.100000;0.000000;A;4
+267;3;39006;I16;;DCDC 1 Bus Side Current;;0.100000;0.000000;A;4
+268;3;39007;U16;;DCDC 2 ISO Insulation Resistance;;0.001000;0.000000;M/Ohm;4
+269;3;39008;I16;;DCDC 2 Battery Side Voltage;;0.100000;0.000000;V;4
+270;3;39009;I16;;DCDC 2 Bus Side Voltage;;0.100000;0.000000;V;4
+271;3;39010;I16;;DCDC 2 Battery Side Current;;0.100000;0.000000;A;4
+272;3;39011;I16;;DCDC 2 Bus Side Current;;0.100000;0.000000;A;4
+273;3;39012;U16;;DCDC 1 Running Status;;1.000000;0.000000;;9
+274;3;39013;U16;;DCDC 2 Running Status;;1.000000;0.000000;;9
+275;3;39014;U16;;Teleindication Alarm 1;;1.000000;0.000000;;9
+276;3;39015;U16;;Teleindication Alarm 2;;1.000000;0.000000;;9
+277;3;39016;U16;;Teleindication Alarm 3;;1.000000;0.000000;;9
+278;3;39017;U16;;Teleindication Alarm 4;;1.000000;0.000000;;9
+279;3;39018;U16;;Teleindication Alarm SOH Calibration;;1.000000;0.000000;;9
+280;3;47000;U16;;[Energy storage unit 1] Product mode;;1.000000;0.000000;;4
+281;3;47028;U16;;[Energy storage]Time-of-use electricity price periods Number of periods;;1.000000;0.000000;;0
+282;3;47029;U16;;[Energy storage]Time-of-use electricity price periodsStart time of period 1;;1.000000;0.000000;min;0
+283;3;47030;U16;;[Energy storage]Time-of-use electricity price periodsEnd time of period 1;;1.000000;0.000000;min;0
+284;3;47031;U32;;[Energy storage]Time-of-use electricity price periodsElectricity price in period 1;;0.001000;0.000000;;0
+285;3;47033;U16;;[Energy storage]Time-of-use electricity price periodsStart time of period 2;;1.000000;0.000000;min;0
+286;3;47034;U16;;[Energy storage]Time-of-use electricity price periodsEnd time of period 2;;1.000000;0.000000;min;0
+287;3;47035;U32;;[Energy storage]Time-of-use electricity price periodsElectricity price in period 2;;0.001000;0.000000;;0
+288;3;47037;U16;;[Energy storage]Time-of-use electricity price periodsStart time of period 3;;1.000000;0.000000;min;0
+289;3;47038;U16;;[Energy storage]Time-of-use electricity price periodsEnd time of period 3;;1.000000;0.000000;min;0
+290;3;47039;U32;;[Energy storage]Time-of-use electricity price periodsElectricity price in period 3;;0.001000;0.000000;;0
+291;3;47041;U16;;[Energy storage]Time-of-use electricity price periodsStart time of period 4;;1.000000;0.000000;min;0
+292;3;47042;U16;;[Energy storage]Time-of-use electricity price periodsEnd time of period 4;;1.000000;0.000000;min;0
+293;3;47043;U32;;[Energy storage]Time-of-use electricity price periodsElectricity price in period 4;;0.001000;0.000000;;0
+294;3;47045;U16;;[Energy storage]Time-of-use electricity price periodsStart time of period 5;;1.000000;0.000000;min;0
+295;3;47046;U16;;[Energy storage]Time-of-use electricity price periodsEnd time of period 5;;1.000000;0.000000;min;0
+296;3;47047;U32;;[Energy storage]Time-of-use electricity price periodsElectricity price in period 5;;0.001000;0.000000;;0
+297;3;47049;U16;;[Energy storage]Time-of-use electricity price periodsStart time of period 6;;1.000000;0.000000;min;0
+298;3;47050;U16;;[Energy storage]Time-of-use electricity price periodsEnd time of period 6;;1.000000;0.000000;min;0
+299;3;47051;U32;;[Energy storage]Time-of-use electricity price periodsElectricity price in period 6;;0.001000;0.000000;;0
+300;3;47053;U16;;[Energy storage]Time-of-use electricity price periodsStart time of period 7;;1.000000;0.000000;min;0
+301;3;47054;U16;;[Energy storage]Time-of-use electricity price periodsEnd time of period 7;;1.000000;0.000000;min;0
+302;3;47055;U32;;[Energy storage]Time-of-use electricity price periodsElectricity price in period 7;;0.001000;0.000000;;0
+303;3;47057;U16;;[Energy storage]Time-of-use electricity price periodsStart time of period 8;;1.000000;0.000000;min;0
+304;3;47058;U16;;[Energy storage]Time-of-use electricity price periodsEnd time of period 8;;1.000000;0.000000;min;0
+305;3;47059;U32;;[Energy storage]Time-of-use electricity price periodsElectricity price in period 8;;0.001000;0.000000;;0
+306;3;47061;U16;;[Energy storage]Time-of-use electricity price periodsStart time of period 9;;1.000000;0.000000;min;0
+307;3;47062;U16;;[Energy storage]Time-of-use electricity price periodsEnd time of period 9;;1.000000;0.000000;min;0
+308;3;47063;U32;;[Energy storage]Time-of-use electricity price periodsElectricity price in period 9;;0.001000;0.000000;;0
+309;3;47065;U16;;[Energy storage]Time-of-use electricity price periodsStart time of period 10;;1.000000;0.000000;min;0
+310;3;47066;U16;;[Energy storage]Time-of-use electricity price periodsEnd time of period 10;;1.000000;0.000000;min;0
+311;3;47067;U32;;[Energy storage]Time-of-use electricity price periodsElectricity price in period 10;;0.001000;0.000000;;0
+312;3;47075;U32;;[Energy storage]Maximum charging power;;1.000000;0.000000;W;4
+313;3;47077;U32;;[Energy storage]Maximum discharging power;;1.000000;0.000000;W;4
+314;3;47081;U16;;[Energy storage]Charging cutoff capacity;;0.100000;0.000000;%;4
+315;3;47082;U16;;[Energy storage] Discharge cutoff capacity;;0.100000;0.000000;%;4
+316;3;47083;U16;;[Energy storage]Forced charging and discharging period;;1.000000;0.000000;min/s;4
+317;3;47084;I32;;[Energy storage]Forced charging and discharging power;CMD_P_AC_SET_ABS;1.000000;0.000000;W;1
+318;3;47086;U16;;[Energy storage]Working mode settings;MODE;1.000000;0.000000;;4
+319;3;47087;U16;;[Energy storage] Charge from grid Function;GRID_MODE;1.000000;0.000000;;4
+320;3;47088;U16;;[Energy storage] Grid charge cutoff SOC;;1.000000;0.000000;%;4
+321;3;47089;U16;;[Energy storage unit 2] Product model;MODEL;1.000000;0.000000;;4
+322;3;47100;U16;;[Energy storage] Forcible charge/ discharge;;1.000000;0.000000;;4
+323;3;47101;U16;;[Energy storage]Target SOC;;1.000000;0.000000;%;4
+324;3;47102;U16;;[Energy storage] Backup power SOC;;0.100000;0.000000;%;4
+325;3;47106;U16;;[Energy storage]Product model;;1.000000;0.000000;;4
+326;3;47107;U16;;[Energy storage unit 1] No.;;1.000000;0.000000;;4
+327;3;47108;U16;;[Energy storage unit 2] No.;;1.000000;0.000000;;4
+328;3;47200;U16;;[Energy storage]Fixed charging and discharging periods Number of periods;;1.000000;0.000000;;0
+329;3;47201;U16;;[Energy storage]Fixed charging and discharging periods Start time of period 1;;1.000000;0.000000;min;0
+330;3;47202;U16;;[Energy storage]Fixed charging and discharging periods End time of period 1;;1.000000;0.000000;min;0
+331;3;47203;I32;;[Energy storage]Fixed charging and discharging periods Charging and discharging power in period 1;;1.000000;0.000000;W;0
+332;3;47205;U16;;[Energy storage]Fixed charging and discharging periods Start time of period 2;;1.000000;0.000000;min;0
+333;3;47206;U16;;[Energy storage]Fixed charging and discharging periods End time of period 2;;1.000000;0.000000;min;0
+334;3;47207;I32;;[Energy storage]Fixed charging and discharging periods Charging and discharging power in period 2;;1.000000;0.000000;W;0
+335;3;47209;U16;;[Energy storage]Fixed charging and discharging periods Start time of period 3;;1.000000;0.000000;min;0
+336;3;47210;U16;;[Energy storage]Fixed charging and discharging periods End time of period 3;;1.000000;0.000000;min;0
+337;3;47211;I32;;[Energy storage]Fixed charging and discharging periods Charging and discharging power in period 3;;1.000000;0.000000;W;0
+338;3;47213;U16;;[Energy storage]Fixed charging and discharging periods Start time of period 4;;1.000000;0.000000;min;0
+339;3;47214;U16;;[Energy storage]Fixed charging and discharging periods End time of period 4;;1.000000;0.000000;min;0
+340;3;47215;I32;;[Energy storage]Fixed charging and discharging periods Charging and discharging power in period 4;;1.000000;0.000000;W;0
+341;3;47217;U16;;[Energy storage]Fixed charging and discharging periods Start time of period 5;;1.000000;0.000000;min;0
+342;3;47218;U16;;[Energy storage]Fixed charging and discharging periods End time of period 5;;1.000000;0.000000;min;0
+343;3;47219;I32;;[Energy storage]Fixed charging and discharging periods Charging and discharging power in period 5;;1.000000;0.000000;W;0
+344;3;47221;U16;;[Energy storage]Fixed charging and discharging periods Start time of period 6;;1.000000;0.000000;min;0
+345;3;47222;U16;;[Energy storage]Fixed charging and discharging periods End time of period 6;;1.000000;0.000000;min;0
+346;3;47223;I32;;[Energy storage]Fixed charging and discharging periods Charging and discharging power in period 6;;1.000000;0.000000;W;0
+347;3;47225;U16;;[Energy storage]Fixed charging and discharging periods Start time of period 7;;1.000000;0.000000;min;0
+348;3;47226;U16;;[Energy storage]Fixed charging and discharging periods End time of period 7;;1.000000;0.000000;min;0
+349;3;47227;I32;;[Energy storage]Fixed charging and discharging periods Charging and discharging power in period 7;;1.000000;0.000000;W;0
+350;3;47229;U16;;[Energy storage]Fixed charging and discharging periods Start time of period 8;;1.000000;0.000000;min;0
+351;3;47230;U16;;[Energy storage]Fixed charging and discharging periods End time of period 8;;1.000000;0.000000;min;0
+352;3;47231;I32;;[Energy storage]Fixed charging and discharging periods Charging and discharging power in period 8;;1.000000;0.000000;W;0
+353;3;47233;U16;;[Energy storage]Fixed charging and discharging periods Start time of period 9;;1.000000;0.000000;min;0
+354;3;47234;U16;;[Energy storage]Fixed charging and discharging periods End time of period 9;;1.000000;0.000000;min;0
+355;3;47235;I32;;[Energy storage]Fixed charging and discharging periods Charging and discharging power in period 9;;1.000000;0.000000;W;0
+356;3;47237;U16;;[Energy storage]Fixed charging and discharging periods Start time of period 10;;1.000000;0.000000;min;0
+357;3;47238;U16;;[Energy storage]Fixed charging and discharging periods End time of period 10;;1.000000;0.000000;min;0
+358;3;47239;I32;;Charging and discharging power in period 10;;1.000000;0.000000;W;0
+359;3;47242;U32;;[Energy storage] Power of charge from grid;;0.001000;0.000000;;4
+360;3;47244;U32;;[Energy storage]Maximum power of charge from grid;;0.001000;0.000000;;4
+361;3;47246;U16;;[Energy storage]Forcible charge/ discharge setting mode;;0.001000;0.000000;;4
+362;3;47247;U32;;[Energy storage] Forcible charge power;;0.001000;0.000000;kW;4
+363;3;47249;U32;;[Energy storage] Forcible discharge power;;1.000000;0.000000;kW;4
+364;3;47255;U16;;[Energy storage]Time of Use charging and discharging periods Number of periods;;1.000000;0.000000;;0
+365;3;47256;U16;;[Energy storage]Time of Use charging and discharging periods Start time of period 1;;1.000000;0.000000;min;0
+366;3;47257;U16;;[Energy storage]Time of Use charging and discharging periods End time of period 1;;1.000000;0.000000;min;0
+367;3;47258_0;U8;;[Energy storage]Time of Use charging and discharging periods Charge/Discharge flag of period 1;;1.000000;0.000000;;0
+368;3;47258_1;U8;;[Energy storage]Time of Use charging and discharging periods Effective time flag of period 1;;1.000000;0.000000;;0
+369;3;47259;U16;;[Energy storage]Time of Use charging and discharging periods Start time of period 2;;1.000000;0.000000;min;0
+370;3;47260;U16;;[Energy storage]Time of Use charging and discharging periods End time of period 2;;1.000000;0.000000;min;0
+371;3;47261_0;U8;;[Energy storage]Time of Use charging and discharging periods Charge/Discharge flag of period 2;;1.000000;0.000000;;0
+372;3;47261_1;U8;;[Energy storage]Time of Use charging and discharging periods Effective time flag of period 2;;1.000000;0.000000;;0
+373;3;47262;U16;;[Energy storage]Time of Use charging and discharging periods Start time of period 3;;1.000000;0.000000;min;0
+374;3;47263;U16;;[Energy storage]Time of Use charging and discharging periods End time of period 3;;1.000000;0.000000;min;0
+375;3;47264_0;U8;;[Energy storage]Time of Use charging and discharging periods Charge/Discharge flag of period 3;;1.000000;0.000000;;0
+376;3;47264_1;U8;;[Energy storage]Time of Use charging and discharging periods Effective time flag of period 3;;1.000000;0.000000;;0
+377;3;47265;U16;;[Energy storage]Time of Use charging and discharging periods Start time of period 4;;1.000000;0.000000;min;0
+378;3;47266;U16;;[Energy storage]Time of Use charging and discharging periods End time of period 4;;1.000000;0.000000;min;0
+379;3;47267_0;U8;;[Energy storage]Time of Use charging and discharging periods Charge/Discharge flag of period 4;;1.000000;0.000000;;0
+380;3;47267_1;U8;;[Energy storage]Time of Use charging and discharging periods Effective time flag of period 4;;1.000000;0.000000;;0
+381;3;47268;U16;;[Energy storage]Time of Use charging and discharging periods Start time of period 5;;1.000000;0.000000;min;0
+382;3;47269;U16;;[Energy storage]Time of Use charging and discharging periods End time of period 5;;1.000000;0.000000;min;0
+383;3;47270_0;U8;;[Energy storage]Time of Use charging and discharging periods Charge/Discharge flag of period 5;;1.000000;0.000000;;0
+384;3;47270_1;U8;;[Energy storage]Time of Use charging and discharging periods Effective time flag of period 5;;1.000000;0.000000;;0
+385;3;47271;U16;;[Energy storage]Time of Use charging and discharging periods Start time of period 6;;1.000000;0.000000;min;0
+386;3;47272;U16;;[Energy storage]Time of Use charging and discharging periods End time of period 6;;1.000000;0.000000;min;0
+387;3;47273_0;U8;;[Energy storage]Time of Use charging and discharging periods Charge/Discharge flag of period 6;;1.000000;0.000000;;0
+388;3;47273_1;U8;;[Energy storage]Time of Use charging and discharging periods Effective time flag of period 6;;1.000000;0.000000;;0
+389;3;47274;U16;;[Energy storage]Time of Use charging and discharging periods Start time of period 7;;1.000000;0.000000;min;0
+390;3;47275;U16;;[Energy storage]Time of Use charging and discharging periods End time of period 7;;1.000000;0.000000;min;0
+391;3;47276_0;U8;;[Energy storage]Time of Use charging and discharging periods Charge/Discharge flag of period 7;;1.000000;0.000000;;0
+392;3;47276_1;U8;;[Energy storage]Time of Use charging and discharging periods Effective time flag of period 7;;1.000000;0.000000;;0
+393;3;47277;U16;;[Energy storage]Time of Use charging and discharging periods Start time of period 8;;1.000000;0.000000;min;0
+394;3;47278;U16;;[Energy storage]Time of Use charging and discharging periods End time of period 8;;1.000000;0.000000;min;0
+395;3;47279_0;U8;;[Energy storage]Time of Use charging and discharging periods Charge/Discharge flag of period 8;;1.000000;0.000000;;0
+396;3;47279_1;U8;;[Energy storage]Time of Use charging and discharging periods Effective time flag of period 8;;1.000000;0.000000;;0
+397;3;47280;U16;;[Energy storage]Time of Use charging and discharging periods Start time of period 9;;1.000000;0.000000;min;0
+398;3;47281;U16;;[Energy storage]Time of Use charging and discharging periods End time of period 9;;1.000000;0.000000;min;0
+399;3;47282_0;U8;;[Energy storage]Time of Use charging and discharging periods Charge/Discharge flag of period 9;;1.000000;0.000000;;0
+400;3;47282_1;U8;;[Energy storage]Time of Use charging and discharging periods Effective time flag of period 9;;1.000000;0.000000;;0
+401;3;47283;U16;;[Energy storage]Time of Use charging and discharging periods Start time of period 10;;1.000000;0.000000;min;0
+402;3;47284;U16;;[Energy storage]Time of Use charging and discharging periods End time of period 10;;1.000000;0.000000;min;0
+403;3;47285_0;U8;;[Energy storage]Time of Use charging and discharging periods Charge/Discharge flag of period 10;;1.000000;0.000000;;0
+404;3;47285_1;U8;;[Energy storage]Time of Use charging and discharging periods Effective time flag of period 10;;1.000000;0.000000;;0
+405;3;47286;U16;;[Energy storage]Time of Use charging and discharging periods Start time of period 11;;1.000000;0.000000;min;0
+406;3;47287;U16;;[Energy storage]Time of Use charging and discharging periods End time of period 11;;1.000000;0.000000;min;0
+407;3;47288_0;U8;;[Energy storage]Time of Use charging and discharging periods Charge/Discharge flag of period 11;;1.000000;0.000000;;0
+408;3;47288_1;U8;;[Energy storage]Time of Use charging and discharging periods Effective time flag of period 11;;1.000000;0.000000;;0
+409;3;47289;U16;;[Energy storage]Time of Use charging and discharging periods Start time of period 12;;1.000000;0.000000;min;0
+410;3;47290;U16;;[Energy storage]Time of Use charging and discharging periods End time of period 12;;1.000000;0.000000;min;0
+411;3;47291_0;U8;;[Energy storage]Time of Use charging and discharging periods Charge/Discharge flag of period 12;;1.000000;0.000000;;0
+412;3;47291_1;U8;;[Energy storage]Time of Use charging and discharging periods Effective time flag of period 12;;1.000000;0.000000;;0
+413;3;47292;U16;;[Energy storage]Time of Use charging and discharging periods Start time of period 13;;1.000000;0.000000;min;0
+414;3;47293;U16;;[Energy storage]Time of Use charging and discharging periods End time of period 13;;1.000000;0.000000;min;0
+415;3;47294_0;U8;;[Energy storage]Time of Use charging and discharging periods Charge/Discharge flag of period 13;;1.000000;0.000000;;0
+416;3;47294_1;U8;;[Energy storage]Time of Use charging and discharging periods Effective time flag of period 13;;1.000000;0.000000;;0
+417;3;47295;U16;;[Energy storage]Time of Use charging and discharging periods Start time of period 14;;1.000000;0.000000;min;0
+418;3;47296;U16;;[Energy storage]Time of Use charging and discharging periods End time of period 14;;1.000000;0.000000;min;0
+419;3;47297_0;U8;;[Energy storage]Time of Use charging and discharging periods Charge/Discharge flag of period 14;;1.000000;0.000000;;0
+420;3;47297_1;U8;;[Energy storage]Time of Use charging and discharging periods Effective time flag of period 14;;1.000000;0.000000;;0
+421;3;47299;U16;;[Energy storage] Excess PV energy use in TOU;;1.000000;0.000000;;4
+422;3;47415;U16;;Active power control mode;;1.000000;0.000000;;4
+423;3;47416;I32;;Maximum Feed Grid Power (kW);;0.001000;0.000000;kW;4
+424;3;47418;I16;;Maximum Feed Grid Power (%);;0.100000;0.000000;%;4
+425;3;47590;U32;;[Dongle] [Plant]maximum charge from-grid power;;0.001000;0.000000;kW;4
+426;3;47604;U16;;[Backup]Switch to Off-grid;;1.000000;0.000000;V;4
+427;3;47605;U16;;[Backup] Voltage in independent operation;;1.000000;0.000000;;4
+428;3;47750;U16;;[Energy storage unit 1] [Battery pack1]No.;;1.000000;0.000000;;4
+429;3;47751;U16;;[Energy storage unit 1] [Battery pack2]No.;;1.000000;0.000000;;4
+430;3;47752;U16;;[Energy storage unit 1] [Battery pack3]No.;;1.000000;0.000000;;4
+431;3;47753;U16;;[Energy storage unit 2] [Battery pack1]No.;;1.000000;0.000000;;4
+432;3;47754;U16;;[Energy storage unit 2] [Battery pack2]No.;;1.000000;0.000000;;4
+433;3;47755;U16;;[Energy storage unit 2] [Battery pack3]No.;;1.000000;0.000000;;4

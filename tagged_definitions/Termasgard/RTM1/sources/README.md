@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Termasgard / RTM1**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/SEN_Termasgard_RTM1_Generic.csv` | `WebdynSun/SEN_Termasgard_RTM1_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/SEN_Termasgard_RTM1_Generic.ini` | `WebdynSun` | `v1.0.1` | 5 | `14ac2c5351cb98e7` |
+| `WebdynSunPM/SEN_Termasgard_RTM1_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 5 | `f133a250438ba487` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `SEN_Termasgard_RTM1.csv`
-- **WebdynSun (`.ini`)**: `SEN_Termasgard_RTM1.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/SEN_Termasgard_RTM1_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/SEN_Termasgard_RTM1_Generic.ini`
 
 ## Source Documents
 

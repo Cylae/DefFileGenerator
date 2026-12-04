@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "Legacy_TechniqueSolaire_INI_M70A",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Delta_TechniqueSolaire_INI_M70A.csv": {
+      "file": "WebdynSunPM/OTH_Delta_TechniqueSolaire_INI_M70A.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "8324b8c6fc9251070cb62b047ab4301ccd15a3827184fd60cdab20f203721476",
+      "size_bytes": 40554,
+      "register_count": 989,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8324b8c6fc9251070cb62b047ab4301ccd15a3827184fd60cdab20f203721476",
+          "size_bytes": 40554,
+          "register_count": 989,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Delta_TechniqueSolaire_INI_M70A.ini": {
+      "file": "WebdynSun/OTH_Delta_TechniqueSolaire_INI_M70A.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5fc8ed8e7d93da96c48deb7ad1f2069de6d4a87dea789ace77bebe0f9a415e32",
+      "size_bytes": 41807,
+      "register_count": 989,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5fc8ed8e7d93da96c48deb7ad1f2069de6d4a87dea789ace77bebe0f9a415e32",
+          "size_bytes": 41807,
+          "register_count": 989,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

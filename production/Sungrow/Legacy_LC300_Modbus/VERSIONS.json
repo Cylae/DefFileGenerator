@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sungrow",
+  "range": "Legacy_LC300_Modbus",
+  "updated_at": "2026-12-03T21:23:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/COM_Sungrow_LC300_Modbus.csv": {
+      "file": "WebdynSunPM/COM_Sungrow_LC300_Modbus.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "fa22fb446efe4d5ef49d65f5335e571e59b805b5ba0cee8ad9d82c3cfe902549",
+      "size_bytes": 73971,
+      "register_count": 813,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "fa22fb446efe4d5ef49d65f5335e571e59b805b5ba0cee8ad9d82c3cfe902549",
+          "size_bytes": 73971,
+          "register_count": 813,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/COM_Sungrow_LC300_Modbus.ini": {
+      "file": "WebdynSun/COM_Sungrow_LC300_Modbus.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "865bcf43472fc053e63fbbe67d09e345a154bc057da24d90ea14189059e0fe37",
+      "size_bytes": 50627,
+      "register_count": 813,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "865bcf43472fc053e63fbbe67d09e345a154bc057da24d90ea14189059e0fe37",
+          "size_bytes": 50627,
+          "register_count": 813,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

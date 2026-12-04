@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SAJ",
+  "range": "Legacy_Sununo_Plus_Suntrio",
+  "updated_at": "2026-12-03T21:23:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SAJ_Sununo_Plus_Suntrio.csv": {
+      "file": "WebdynSunPM/INV_SAJ_Sununo_Plus_Suntrio.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "740d4b6cf5d03ea8056d205167dbac0d92c7738282b97f39c3b5e56042fe7e38",
+      "size_bytes": 10221,
+      "register_count": 201,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "740d4b6cf5d03ea8056d205167dbac0d92c7738282b97f39c3b5e56042fe7e38",
+          "size_bytes": 10221,
+          "register_count": 201,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SAJ_Sununo_Plus_Suntrio.ini": {
+      "file": "WebdynSun/INV_SAJ_Sununo_Plus_Suntrio.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "ba7279bbffb2aca4e391f95f0d291ef78205f1a846c7560cd95c7a99f8c186a0",
+      "size_bytes": 8321,
+      "register_count": 201,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ba7279bbffb2aca4e391f95f0d291ef78205f1a846c7560cd95c7a99f8c186a0",
+          "size_bytes": 8321,
+          "register_count": 201,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

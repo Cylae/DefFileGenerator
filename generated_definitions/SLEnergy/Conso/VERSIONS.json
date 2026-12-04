@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SLEnergy",
+  "range": "Conso",
+  "updated_at": "2026-11-26T09:21:14+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_SLEnergy_Conso_Generic.csv": {
+      "file": "WebdynSunPM/MET_SLEnergy_Conso_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c177f8a9d09e89c52f79a2a0cbe1227c60360f79670a8ee9f51e726524c3ae0d",
+      "size_bytes": 292,
+      "register_count": 4,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c177f8a9d09e89c52f79a2a0cbe1227c60360f79670a8ee9f51e726524c3ae0d",
+          "size_bytes": 292,
+          "register_count": 4,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_SLEnergy_Conso_Generic.ini": {
+      "file": "WebdynSun/MET_SLEnergy_Conso_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d952b73b1ef783a303f5d7a31ab4e60721ff340ced9b2cbbd03913f89548bdc5",
+      "size_bytes": 505,
+      "register_count": 4,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d952b73b1ef783a303f5d7a31ab4e60721ff340ced9b2cbbd03913f89548bdc5",
+          "size_bytes": 505,
+          "register_count": 4,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

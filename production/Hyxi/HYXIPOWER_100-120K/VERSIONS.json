@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Hyxi",
+  "range": "HYXIPOWER_100-120K",
+  "updated_at": "2026-11-26T09:20:58+00:00",
+  "sources": [
+    {
+      "filename": "hyxipower-RS485_MODBUS-HYX-S(100~120)K-T en.pdf",
+      "size_bytes": 781835,
+      "sha256": "66d339e137d3d36438ba9e02341b2cb939cf7cd64738de9ce90fe3cee155366d"
+    },
+    {
+      "filename": "hyxipower-RS485_MODBUS-HYX-S(8~50)K-T.en.pdf",
+      "size_bytes": 4568178,
+      "sha256": "21d993c5d0e7143165c5b3977f79c3883eb9901e89b74850ab1568e93c11e1da"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Hyxi_HYXIPOWER_100-120K_Generic.csv": {
+      "file": "WebdynSunPM/INV_Hyxi_HYXIPOWER_100-120K_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "87e6b6b3bbb5b840e9e31852a04cc2603672647d8976c331a8c1a1da56aea709",
+      "size_bytes": 7984,
+      "register_count": 133,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [
+        "hyxipower-RS485_MODBUS-HYX-S(100~120)K-T en.pdf",
+        "hyxipower-RS485_MODBUS-HYX-S(8~50)K-T.en.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "87e6b6b3bbb5b840e9e31852a04cc2603672647d8976c331a8c1a1da56aea709",
+          "size_bytes": 7984,
+          "register_count": 133,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": [
+            "hyxipower-RS485_MODBUS-HYX-S(100~120)K-T en.pdf",
+            "hyxipower-RS485_MODBUS-HYX-S(8~50)K-T.en.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Hyxi_HYXIPOWER_100-120K_Generic.ini": {
+      "file": "WebdynSun/INV_Hyxi_HYXIPOWER_100-120K_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5e0e8cefd6913a0dbb9645b5790a706ad201f59a357b4ba7b5969ad0d583fbb9",
+      "size_bytes": 7210,
+      "register_count": 133,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [
+        "hyxipower-RS485_MODBUS-HYX-S(100~120)K-T en.pdf",
+        "hyxipower-RS485_MODBUS-HYX-S(8~50)K-T.en.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5e0e8cefd6913a0dbb9645b5790a706ad201f59a357b4ba7b5969ad0d583fbb9",
+          "size_bytes": 7210,
+          "register_count": 133,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": [
+            "hyxipower-RS485_MODBUS-HYX-S(100~120)K-T en.pdf",
+            "hyxipower-RS485_MODBUS-HYX-S(8~50)K-T.en.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

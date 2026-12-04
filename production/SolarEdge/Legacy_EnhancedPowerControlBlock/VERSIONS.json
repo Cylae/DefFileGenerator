@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolarEdge",
+  "range": "Legacy_EnhancedPowerControlBlock",
+  "updated_at": "2026-12-03T21:23:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_SolarEdge_EnhancedPowerControlBlock.csv": {
+      "file": "WebdynSunPM/OTH_SolarEdge_EnhancedPowerControlBlock.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "d5672222b49a64b17c808b72621e0fd751fddcf114c8885bd832c369437438e8",
+      "size_bytes": 1133,
+      "register_count": 18,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d5672222b49a64b17c808b72621e0fd751fddcf114c8885bd832c369437438e8",
+          "size_bytes": 1133,
+          "register_count": 18,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_SolarEdge_EnhancedPowerControlBlock.ini": {
+      "file": "WebdynSun/OTH_SolarEdge_EnhancedPowerControlBlock.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "fbe10dd0b527595ebe7d489d92e44f0d9b3aa5ecf234363c6062a3ede1c4f0e3",
+      "size_bytes": 1624,
+      "register_count": 18,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "fbe10dd0b527595ebe7d489d92e44f0d9b3aa5ecf234363c6062a3ede1c4f0e3",
+          "size_bytes": 1624,
+          "register_count": 18,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

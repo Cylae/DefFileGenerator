@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kostal",
+  "range": "Legacy_PLENTICORE",
+  "updated_at": "2026-12-03T21:23:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Kostal_PLENTICORE.csv": {
+      "file": "WebdynSunPM/OTH_Kostal_PLENTICORE.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0c83a991396e737a70acb2f61419a1f1b8e52ed11f590b7ad1a90b5437016d45",
+      "size_bytes": 10011,
+      "register_count": 154,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0c83a991396e737a70acb2f61419a1f1b8e52ed11f590b7ad1a90b5437016d45",
+          "size_bytes": 10011,
+          "register_count": 154,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Kostal_PLENTICORE.ini": {
+      "file": "WebdynSun/OTH_Kostal_PLENTICORE.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e2052600588d1d554890f48ae9dd51be4666380154de2d344a9b09f28527532c",
+      "size_bytes": 10076,
+      "register_count": 154,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e2052600588d1d554890f48ae9dd51be4666380154de2d344a9b09f28527532c",
+          "size_bytes": 10076,
+          "register_count": 154,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

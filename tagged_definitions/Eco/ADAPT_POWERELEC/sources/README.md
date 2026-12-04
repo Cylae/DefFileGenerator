@@ -1,11 +1,24 @@
-# ECO - ADAPT_POWERELEC Sources
+# Eco - ADAPT_POWERELEC Sources
 
-Source documentation and traceability manifest for **ECO / ADAPT_POWERELEC**.
+Source documentation and traceability manifest for **Eco / ADAPT_POWERELEC**.
+
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_ECO_ADAPT_POWERELEC_Generic.csv` | `WebdynSun/MET_ECO_ADAPT_POWERELEC_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_ECO_ADAPT_POWERELEC_Generic.ini` | `WebdynSun` | `v1.0.0` | 221 | `fb695d0a7f3eb2a1` |
+| `WebdynSunPM/MET_ECO_ADAPT_POWERELEC_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 221 | `c1ea5cf7cdeaf470` |
 
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_ECO_ADAPT_POWERELEC_6.csv`
-- **WebdynSun (`.ini`)**: `MET_ECO_ADAPT_POWERELEC_6.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_ECO_ADAPT_POWERELEC_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_ECO_ADAPT_POWERELEC_Generic.ini`
 
 ## Source Documents
 

@@ -2,15 +2,26 @@
 
 Source documentation and traceability manifest for **IngenieurBuro / Si-RS485TC-2T-v-MB**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `MODBUS_Si-RS485-TC-2T-v.csv` | 388 | `d72886701b9b6051565b67d67366faee776b89c4605f4a60e78be24c8ce36656` | `WebdynSunPM/SEN_IngenieurBuro_Si-RS485TC-2T-v-MB_Generic.csv` | `WebdynSun/SEN_IngenieurBuro_Si-RS485TC-2T-v-MB_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/SEN_IngenieurBuro_Si-RS485TC-2T-v-MB_Generic.ini` | `WebdynSun` | `v1.0.0` | 7 | `851515ad2d514cb7` |
+| `WebdynSunPM/SEN_IngenieurBuro_Si-RS485TC-2T-v-MB_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 7 | `c39df602432bfe7b` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `SEN_IngenieurBuro_Si-RS485TC-2T-v-MB.csv`
-- **WebdynSun (`.ini`)**: `SEN_IngenieurBuro_Si-RS485TC-2T-v-MB.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/SEN_IngenieurBuro_Si-RS485TC-2T-v-MB_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/SEN_IngenieurBuro_Si-RS485TC-2T-v-MB_Generic.ini`
 
 ## Source Documents
 
 | File | Size (bytes) | SHA-256 |
 |---|---:|---|
 | `MODBUS_Si-RS485-TC-2T-v.csv` | 388 | `d72886701b9b6051565b67d67366faee776b89c4605f4a60e78be24c8ce36656` |
-| `Si-RS485-Selection.pdf` | 223413 | `5a4b48d929998330ccd2ab6b26be11a5eb89fa0092c4d460425e585c7d642192` |
-| `Specification_Si-RS485_MODBUS_FW152_20150824.pdf` | 113870 | `709341d3ba48ea04d95409e4dab49530d83261a71f402bb1bf5b18e53467a789` |

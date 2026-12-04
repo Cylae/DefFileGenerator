@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "EFACEC_Efasolar",
+  "updated_at": "2026-11-26T09:21:17+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Webdyn_EFACEC_Efasolar_Generic.csv": {
+      "file": "WebdynSunPM/INV_Webdyn_EFACEC_Efasolar_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7aa3e3c3d8b9325eb3a4833d1613da3e7ab7f2fbeccee20f0f56c37971a0c666",
+      "size_bytes": 3293,
+      "register_count": 58,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7aa3e3c3d8b9325eb3a4833d1613da3e7ab7f2fbeccee20f0f56c37971a0c666",
+          "size_bytes": 3293,
+          "register_count": 58,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Webdyn_EFACEC_Efasolar_Generic.ini": {
+      "file": "WebdynSun/INV_Webdyn_EFACEC_Efasolar_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "204a8a7e06041592d0de872f9d0bc36766a8617690d8dc96303aa636e824c270",
+      "size_bytes": 2822,
+      "register_count": 58,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "204a8a7e06041592d0de872f9d0bc36766a8617690d8dc96303aa636e824c270",
+          "size_bytes": 2822,
+          "register_count": 58,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

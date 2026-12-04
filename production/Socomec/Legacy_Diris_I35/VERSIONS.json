@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Socomec",
+  "range": "Legacy_Diris_I35",
+  "updated_at": "2026-12-03T21:23:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Socomec_Diris_I35.csv": {
+      "file": "WebdynSunPM/MET_Socomec_Diris_I35.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "83fe02936428020c153581d00b57e8c436d33c4c1b51d10a304ab4d0490550c1",
+      "size_bytes": 16862,
+      "register_count": 357,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "83fe02936428020c153581d00b57e8c436d33c4c1b51d10a304ab4d0490550c1",
+          "size_bytes": 16862,
+          "register_count": 357,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Socomec_Diris_I35.ini": {
+      "file": "WebdynSun/MET_Socomec_Diris_I35.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9044a7eaec5794c6846dce45e9dbad13527841b3a395929930163f46b558d425",
+      "size_bytes": 18411,
+      "register_count": 356,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9044a7eaec5794c6846dce45e9dbad13527841b3a395929930163f46b558d425",
+          "size_bytes": 18411,
+          "register_count": 356,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

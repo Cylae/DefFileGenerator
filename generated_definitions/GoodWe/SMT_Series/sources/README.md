@@ -2,12 +2,26 @@
 
 Source documentation and traceability manifest for **GoodWe / SMT_Series**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `on grid errormassage(SMT,MT G2,HT).xlsx` | 36698 | `720e9584f924302b3d7d5c12bde1812554177234dc0adb3c82be2646b1b92f16` | `WebdynSunPM/INV_GoodWe_SMT_Series_Generic.csv` | `WebdynSun/INV_GoodWe_SMT_Series_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_GoodWe_SMT_Series_Generic.ini` | `WebdynSun` | `v1.0.0` | 266 | `321f8fc91febf472` |
+| `WebdynSunPM/INV_GoodWe_SMT_Series_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 266 | `1e9f2bec719a4100` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Goodwe_GoodWe_SMT_Series.csv`, `INV_GoodWe_SMT_Series.csv`
-- **WebdynSun (`.ini`)**: `INV_Goodwe_GoodWe_SMT_Series.ini`, `INV_GoodWe_SMT_Series.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_GoodWe_SMT_Series_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_GoodWe_SMT_Series_Generic.ini`
 
 ## Source Documents
 
-Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
-No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+| File | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `on grid errormassage(SMT,MT G2,HT).xlsx` | 36698 | `720e9584f924302b3d7d5c12bde1812554177234dc0adb3c82be2646b1b92f16` |

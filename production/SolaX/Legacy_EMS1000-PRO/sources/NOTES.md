@@ -1,0 +1,8 @@
+## Historical profile provenance
+
+Recovered the published profile from Git commit `8291c163e4c55049fa7539f8b5e28dddbbb69b7c`. Register and variable content is unchanged.
+
+- CSV source path `production/SolaX/EMS1000-PRO/BAT_SolaX_EMS1000-PRO.csv`
+- INI source path `production/SolaX/EMS1000-PRO/BAT_SolaX_EMS1000-PRO.ini`
+- Git CSV blob SHA-256 `df33ceb01205cd2218df986433fc9229e261b0d7c8f0dce0129812d430131f0c`
+- Git INI blob SHA-256 `a09f83d9a70c9fbc9faaebdfbdd842625d36b8dff536210a13c424f85a30496e`

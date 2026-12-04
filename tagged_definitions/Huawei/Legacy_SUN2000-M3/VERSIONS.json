@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Huawei",
+  "range": "Legacy_SUN2000-M3",
+  "updated_at": "2026-12-03T21:16:45+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Huawei_SUN2000-M3.csv": {
+      "file": "WebdynSunPM/INV_Huawei_SUN2000-M3.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "bfbad0d24540e5df67ba1dc47b05756f05be644715332d582f3869ab6bee7c9b",
+      "size_bytes": 4613,
+      "register_count": 64,
+      "updated_at": "2026-12-03T21:16:45+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bfbad0d24540e5df67ba1dc47b05756f05be644715332d582f3869ab6bee7c9b",
+          "size_bytes": 4613,
+          "register_count": 64,
+          "updated_at": "2026-12-03T21:16:45+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Huawei_SUN2000-M3.ini": {
+      "file": "WebdynSun/INV_Huawei_SUN2000-M3.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3ecefb6a0991aa4adf839453cf3fca3c5f788214523491b379d1de244f4ea891",
+      "size_bytes": 3664,
+      "register_count": 64,
+      "updated_at": "2026-12-03T21:16:45+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3ecefb6a0991aa4adf839453cf3fca3c5f788214523491b379d1de244f4ea891",
+          "size_bytes": 3664,
+          "register_count": 64,
+          "updated_at": "2026-12-03T21:16:45+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

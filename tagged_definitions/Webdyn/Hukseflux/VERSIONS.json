@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "Hukseflux",
+  "updated_at": "2026-11-26T09:21:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Webdyn_Hukseflux_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Webdyn_Hukseflux_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4ac3d986828c93b9cb397fc81516d7f68a30786f463032d17f9f35fc36a78395",
+      "size_bytes": 1734,
+      "register_count": 27,
+      "updated_at": "2026-11-26T09:21:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4ac3d986828c93b9cb397fc81516d7f68a30786f463032d17f9f35fc36a78395",
+          "size_bytes": 1734,
+          "register_count": 27,
+          "updated_at": "2026-11-26T09:21:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Webdyn_Hukseflux_Generic.ini": {
+      "file": "WebdynSun/SEN_Webdyn_Hukseflux_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8d6b7b3fac16876aa3c3043dccd3973639079fb517467460952c63435bd2c839",
+      "size_bytes": 2136,
+      "register_count": 27,
+      "updated_at": "2026-11-26T09:21:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8d6b7b3fac16876aa3c3043dccd3973639079fb517467460952c63435bd2c839",
+          "size_bytes": 2136,
+          "register_count": 27,
+          "updated_at": "2026-11-26T09:21:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

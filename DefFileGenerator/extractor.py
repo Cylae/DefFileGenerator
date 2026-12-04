@@ -51,12 +51,41 @@ logger = logging.getLogger("DefFileGenerator.extractor")
 # Bound the rectangular traversal induced by worksheet dimensions, including
 # sparse sheets whose last formatted cell is far beyond their register table.
 MAX_EXCEL_SHEET_CELLS = 2_000_000
+MAX_EXCEL_INPUT_BYTES = 128 * 1024 * 1024
 MAX_EXCEL_ARCHIVE_BYTES = 128 * 1024 * 1024
 MAX_EXCEL_ARCHIVE_MEMBER_BYTES = 64 * 1024 * 1024
 
 
 class ExtractionError(RuntimeError):
     """Input parsing or resource limits prevented complete register extraction."""
+
+
+def _read_excel_data(filepath: str) -> bytes:
+    with open(filepath, "rb") as source:
+        size = os.fstat(source.fileno()).st_size
+        if size > MAX_EXCEL_INPUT_BYTES:
+            raise ExtractionError(
+                f"Excel workbook exceeds the maximum input size of {MAX_EXCEL_INPUT_BYTES} bytes."
+            )
+        data = source.read(size + 1)
+    if len(data) != size:
+        raise ExtractionError("Excel workbook changed size while being read.")
+    return data
+
+
+def _check_excel_archive(data: bytes) -> None:
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        members = archive.infolist()
+        if any(member.file_size > MAX_EXCEL_ARCHIVE_MEMBER_BYTES for member in members):
+            raise ExtractionError(
+                "Excel workbook exceeds the maximum expanded archive member size "
+                f"of {MAX_EXCEL_ARCHIVE_MEMBER_BYTES} bytes."
+            )
+        if sum(member.file_size for member in members) > MAX_EXCEL_ARCHIVE_BYTES:
+            raise ExtractionError(
+                "Excel workbook exceeds the maximum expanded archive size "
+                f"of {MAX_EXCEL_ARCHIVE_BYTES} bytes."
+            )
 
 
 # -----------------------------------------------------------------------------
@@ -986,32 +1015,28 @@ class Extractor:
                 yield missing_file_gen()
                 return
 
-            # Support legacy Excel format (.xls) via xlrd
-            if filepath.lower().endswith(".xls") and not zipfile.is_zipfile(filepath):
-                if xlrd is None:
-                    raise ExtractionError(
-                        "Legacy Excel format (.xls) requires 'xlrd' to be installed."
-                    )
-                try:
-                    wb_xls = xlrd.open_workbook(filepath)
-                except Exception as exc:
+            def unreadable_workbook(exc: Exception) -> Iterator[dict[str, Any]]:
+                logging.error(f"File IO Error extracting from Excel {filepath}: {exc}")
+                yield from ()
 
-                    def io_err_gen_xls(e=exc):
-                        logging.error(f"File IO Error extracting from Excel {filepath}: {e}")
-                        yield from ()
+            try:
+                file_data = _read_excel_data(filepath)
+            except OSError as exc:
+                yield unreadable_workbook(exc)
+                return
 
-                    yield io_err_gen_xls()
-                    return
+            def legacy_sheets(
+                workbook: Any, max_columns: int | None
+            ) -> Iterator[Iterator[dict[str, Any]]]:
+                names = workbook.sheet_names()
+                for name in [sheet_name] if sheet_name else names:
 
-                sheet_names = [sheet_name] if sheet_name else wb_xls.sheet_names()
-                for sname in sheet_names:
-
-                    def sheet_generator_xls(name=sname) -> Iterator[dict[str, Any]]:
-                        if name not in wb_xls.sheet_names():
+                    def sheet_generator_xls(name=name) -> Iterator[dict[str, Any]]:
+                        if name not in names:
                             logging.error(f"Sheet '{name}' not found in {filepath}")
                             return
-                        ws = wb_xls.sheet_by_name(name)
-                        effective_cols = min(ws.ncols, 100)
+                        ws = workbook.sheet_by_name(name)
+                        effective_cols = min(ws.ncols, max_columns) if max_columns else ws.ncols
                         if ws.nrows * effective_cols > MAX_EXCEL_SHEET_CELLS:
                             raise ExtractionError(
                                 f"Sheet '{name}' exceeds the maximum expanded worksheet size "
@@ -1021,86 +1046,45 @@ class Extractor:
                             [ws.cell_value(r, c) for c in range(effective_cols)]
                             for r in range(ws.nrows)
                         ]
-                        if hasattr(ws, "merged_cells") and ws.merged_cells:
+                        if raw_rows and effective_cols:
                             for rlow, rhigh, clow, chigh in ws.merged_cells:
-                                if rlow < len(raw_rows) and clow < (
-                                    len(raw_rows[0]) if raw_rows else 0
-                                ):
-                                    top_left = raw_rows[rlow][clow]
-                                    if top_left is not None:
-                                        for r in range(rlow, min(rhigh, len(raw_rows))):
-                                            for c in range(clow, min(chigh, len(raw_rows[r]))):
-                                                if (
-                                                    raw_rows[r][c] is None
-                                                    or str(raw_rows[r][c]).strip() == ""
-                                                ):
-                                                    raw_rows[r][c] = top_left
+                                if rlow >= len(raw_rows) or clow >= effective_cols:
+                                    continue
+                                top_left = raw_rows[rlow][clow]
+                                if top_left is not None:
+                                    for r in range(rlow, min(rhigh, len(raw_rows))):
+                                        for c in range(clow, min(chigh, effective_cols)):
+                                            if (
+                                                raw_rows[r][c] is None
+                                                or str(raw_rows[r][c]).strip() == ""
+                                            ):
+                                                raw_rows[r][c] = top_left
                         yield from Extractor._process_sheet_rows(raw_rows)
 
                     yield sheet_generator_xls()
+
+            try:
+                _check_excel_archive(file_data)
+            except zipfile.BadZipFile as exc:
+                if xlrd is None:
+                    yield unreadable_workbook(exc)
+                    return
+                try:
+                    workbook_xls = xlrd.open_workbook(file_contents=file_data)
+                except Exception as legacy_error:
+                    yield unreadable_workbook(legacy_error)
+                    return
+                max_columns = 100 if filepath.lower().endswith(".xls") else None
+                try:
+                    yield from legacy_sheets(workbook_xls, max_columns)
+                finally:
+                    workbook_xls.release_resources()
                 return
 
             try:
-                with open(filepath, "rb") as f:
-                    file_data = f.read()
-                # Inspect ZIP metadata before openpyxl expands workbook members.
-                with zipfile.ZipFile(io.BytesIO(file_data)) as archive:
-                    members = archive.infolist()
-                    if any(member.file_size > MAX_EXCEL_ARCHIVE_MEMBER_BYTES for member in members):
-                        raise ExtractionError(
-                            "Excel workbook exceeds the maximum expanded archive member size "
-                            f"of {MAX_EXCEL_ARCHIVE_MEMBER_BYTES} bytes."
-                        )
-                    if sum(member.file_size for member in members) > MAX_EXCEL_ARCHIVE_BYTES:
-                        raise ExtractionError(
-                            "Excel workbook exceeds the maximum expanded archive size "
-                            f"of {MAX_EXCEL_ARCHIVE_BYTES} bytes."
-                        )
                 wb = openpyxl.load_workbook(io.BytesIO(file_data), data_only=True)
-            except ExtractionError:
-                raise
-            except (OSError, zipfile.BadZipFile, Exception) as exc:
-                # If BadZipFile occurs and file might be a legacy .xls or BIFF file
-                if xlrd is not None:
-                    try:
-                        wb_xls = xlrd.open_workbook(filepath)
-                        sheet_names = [sheet_name] if sheet_name else wb_xls.sheet_names()
-                        for sname in sheet_names:
-
-                            def sheet_fallback_xls(name=sname) -> Iterator[dict[str, Any]]:
-                                ws = wb_xls.sheet_by_name(name)
-                                raw_rows = [
-                                    [ws.cell_value(r, c) for c in range(ws.ncols)]
-                                    for r in range(ws.nrows)
-                                ]
-                                if hasattr(ws, "merged_cells") and ws.merged_cells:
-                                    for rlow, rhigh, clow, chigh in ws.merged_cells:
-                                        if rlow < len(raw_rows) and clow < (
-                                            len(raw_rows[0]) if raw_rows else 0
-                                        ):
-                                            top_left = raw_rows[rlow][clow]
-                                            if top_left is not None:
-                                                for r in range(rlow, min(rhigh, len(raw_rows))):
-                                                    for c in range(
-                                                        clow, min(chigh, len(raw_rows[r]))
-                                                    ):
-                                                        if (
-                                                            raw_rows[r][c] is None
-                                                            or str(raw_rows[r][c]).strip() == ""
-                                                        ):
-                                                            raw_rows[r][c] = top_left
-                                yield from Extractor._process_sheet_rows(raw_rows)
-
-                            yield sheet_fallback_xls()
-                        return
-                    except Exception:
-                        pass
-
-                def io_err_gen(e=exc):
-                    logging.error(f"File IO Error extracting from Excel {filepath}: {e}")
-                    yield from ()
-
-                yield io_err_gen()
+            except Exception as exc:
+                yield unreadable_workbook(exc)
                 return
 
             sheet_names = [sheet_name] if sheet_name else wb.sheetnames

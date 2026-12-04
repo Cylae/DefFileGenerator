@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Webdyn / Ingeteam_Modbus**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Webdyn_Ingeteam_Modbus_Generic.csv` | `WebdynSun/INV_Webdyn_Ingeteam_Modbus_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Webdyn_Ingeteam_Modbus_Generic.ini` | `WebdynSun` | `v1.0.0` | 92 | `870964d401239977` |
+| `WebdynSunPM/INV_Webdyn_Ingeteam_Modbus_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 92 | `c1a17f23bacb8299` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Webdyn_Ingeteam_Modbus_1play_ABE1000.csv`, `INV_Webdyn_Ingeteam_Modbus_1play_ABF1000.csv`, `INV_Webdyn_Ingeteam_Modbus_3play_ABI1000-1004.csv`, `INV_Webdyn_Ingeteam_Modbus_3play_ABS1004_-_TODO_CopieOf_ABI_1000.csv`, `INV_Webdyn_Ingeteam_Modbus_PowerBlock_ABK1000.csv`, `INV_Webdyn_Ingeteam_Modbus_PowerMax_centraux.csv`, `OTH_Webdyn_Ingeteam_Modbus_1play_ABE1000.csv`, `OTH_Webdyn_Ingeteam_Modbus_1play_ABF1000.csv`, `OTH_Webdyn_Ingeteam_Modbus_3play_ABI1000-1004.csv`, `OTH_Webdyn_Ingeteam_Modbus_3play_ABS1004_-_TODO_CopieOf_ABI_1000.csv`, `OTH_Webdyn_Ingeteam_Modbus_PowerBlock_ABK1000.csv`, `OTH_Webdyn_Ingeteam_Modbus_PowerMax_centraux.csv`
-- **WebdynSun (`.ini`)**: `INV_Webdyn_Ingeteam_Modbus_1play_ABE1000.ini`, `INV_Webdyn_Ingeteam_Modbus_1play_ABF1000.ini`, `INV_Webdyn_Ingeteam_Modbus_3play_ABI1000-1004.ini`, `INV_Webdyn_Ingeteam_Modbus_3play_ABS1004_-_TODO_CopieOf_ABI_1000.ini`, `INV_Webdyn_Ingeteam_Modbus_PowerBlock_ABK1000.ini`, `INV_Webdyn_Ingeteam_Modbus_PowerMax_centraux.ini`, `OTH_Webdyn_Ingeteam_Modbus_1play_ABE1000.ini`, `OTH_Webdyn_Ingeteam_Modbus_1play_ABF1000.ini`, `OTH_Webdyn_Ingeteam_Modbus_3play_ABI1000-1004.ini`, `OTH_Webdyn_Ingeteam_Modbus_3play_ABS1004_-_TODO_CopieOf_ABI_1000.ini`, `OTH_Webdyn_Ingeteam_Modbus_PowerBlock_ABK1000.ini`, `OTH_Webdyn_Ingeteam_Modbus_PowerMax_centraux.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Webdyn_Ingeteam_Modbus_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Webdyn_Ingeteam_Modbus_Generic.ini`
 
 ## Source Documents
 

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "MODBUS_ADAM",
+  "updated_at": "2026-11-26T09:21:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Webdyn_MODBUS_ADAM_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Webdyn_MODBUS_ADAM_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9a25cd482e1f5cf6e0293a10e09bbc1b719201e781eec55e8e499d176aa452ac",
+      "size_bytes": 2241,
+      "register_count": 36,
+      "updated_at": "2026-11-26T09:21:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9a25cd482e1f5cf6e0293a10e09bbc1b719201e781eec55e8e499d176aa452ac",
+          "size_bytes": 2241,
+          "register_count": 36,
+          "updated_at": "2026-11-26T09:21:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Webdyn_MODBUS_ADAM_Generic.ini": {
+      "file": "WebdynSun/OTH_Webdyn_MODBUS_ADAM_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a12df8371bbfdca6bee5a2a3f079b83726c4dd1b47baef2a55315bdb3d44dd50",
+      "size_bytes": 2102,
+      "register_count": 36,
+      "updated_at": "2026-11-26T09:21:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a12df8371bbfdca6bee5a2a3f079b83726c4dd1b47baef2a55315bdb3d44dd50",
+          "size_bytes": 2102,
+          "register_count": 36,
+          "updated_at": "2026-11-26T09:21:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

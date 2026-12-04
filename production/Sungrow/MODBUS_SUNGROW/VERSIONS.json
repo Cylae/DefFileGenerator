@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sungrow",
+  "range": "MODBUS_SUNGROW",
+  "updated_at": "2026-11-26T09:21:02+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/COM_Sungrow_MODBUS_SUNGROW_Generic.csv": {
+      "file": "WebdynSunPM/COM_Sungrow_MODBUS_SUNGROW_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4eb369a07d2c6f1872690356aa38a251f1f699ac5ebc5e3f4715ece368560347",
+      "size_bytes": 4417,
+      "register_count": 69,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4eb369a07d2c6f1872690356aa38a251f1f699ac5ebc5e3f4715ece368560347",
+          "size_bytes": 4417,
+          "register_count": 69,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/COM_Sungrow_MODBUS_SUNGROW_Generic.ini": {
+      "file": "WebdynSun/COM_Sungrow_MODBUS_SUNGROW_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "ce8a80c65f3b5093212c8bc2de59f756479ea379c1aef80afea80d4be465b6bf",
+      "size_bytes": 3815,
+      "register_count": 69,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ce8a80c65f3b5093212c8bc2de59f756479ea379c1aef80afea80d4be465b6bf",
+          "size_bytes": 3815,
+          "register_count": 69,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

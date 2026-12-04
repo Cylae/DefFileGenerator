@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Deye",
+  "range": "Legacy_Sunspec-PICS-DEYE-SUN-0820",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820.csv": {
+      "file": "WebdynSunPM/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c65c389eaa9491f79464c21d92711bc562214741b23a36923803694d2e053f71",
+      "size_bytes": 14121,
+      "register_count": 367,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c65c389eaa9491f79464c21d92711bc562214741b23a36923803694d2e053f71",
+          "size_bytes": 14121,
+          "register_count": 367,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820.ini": {
+      "file": "WebdynSun/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "ab06bbb42d681683a8fe25296339cb913338cf701b88e946e4e2c2379a2dc9b4",
+      "size_bytes": 12637,
+      "register_count": 367,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ab06bbb42d681683a8fe25296339cb913338cf701b88e946e4e2c2379a2dc9b4",
+          "size_bytes": 12637,
+          "register_count": 367,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

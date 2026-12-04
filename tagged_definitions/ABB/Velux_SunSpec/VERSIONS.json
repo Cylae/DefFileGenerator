@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Velux_SunSpec",
+  "updated_at": "2026-11-27T13:04:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_Velux_SunSpec_Generic.csv": {
+      "file": "WebdynSunPM/INV_ABB_Velux_SunSpec_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "621739cd54f8aa9112c71c7e2b74b096a60366c55424fa45dcc707ae31cc3991",
+      "size_bytes": 59989,
+      "register_count": 1109,
+      "updated_at": "2026-11-27T13:04:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "501641ff76b3ab44d04e0e2e5be10a472a25eaa1e74760822ba45f3231a68cef",
+          "size_bytes": 60819,
+          "register_count": 1109,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "621739cd54f8aa9112c71c7e2b74b096a60366c55424fa45dcc707ae31cc3991",
+          "size_bytes": 59989,
+          "register_count": 1109,
+          "updated_at": "2026-11-27T13:04:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_Velux_SunSpec_Generic.ini": {
+      "file": "WebdynSun/INV_ABB_Velux_SunSpec_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "b765b33c532e5d740eec1ccd20411e0d5a6d8f4229eb8ce5b270a102931e128d",
+      "size_bytes": 44274,
+      "register_count": 1103,
+      "updated_at": "2026-11-27T13:04:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "24fa54813c53d3cf67bb221d3daf37a325ec4fd8825f420f29a0eb7569b5098b",
+          "size_bytes": 45104,
+          "register_count": 1103,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "b765b33c532e5d740eec1ccd20411e0d5a6d8f4229eb8ce5b270a102931e128d",
+          "size_bytes": 44274,
+          "register_count": 1103,
+          "updated_at": "2026-11-27T13:04:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

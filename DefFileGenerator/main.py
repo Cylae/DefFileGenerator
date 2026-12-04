@@ -975,16 +975,16 @@ def batch_command(args: argparse.Namespace) -> None:
     recursive = getattr(args, "recursive", False)
     jobs = max(1, getattr(args, "jobs", 1) or 1)
 
-    supported_files: list[Path] = []
     p = Path(input_dir)
     if p.is_file():
         supported_files = [p]
     else:
-        scan_fn = p.rglob if recursive else p.glob
-        for ext in (".pdf", ".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".xml"):
-            supported_files.extend(scan_fn(f"*{ext}"))
-            supported_files.extend(scan_fn(f"*{ext.upper()}"))
-    supported_files = sorted(set(supported_files))
+        candidates = p.rglob("*") if recursive else p.iterdir()
+        supported_files = sorted(
+            path
+            for path in candidates
+            if path.suffix.lower() in ALLOWED_EXTENSIONS and path.is_file()
+        )
 
     if not supported_files:
         logging.error(f"No supported documentation files found in '{input_dir}'.")
@@ -1068,13 +1068,19 @@ def batch_command(args: argparse.Namespace) -> None:
         f"Batch conversion completed: {success_count} succeeded, {skip_count} skipped, {fail_count} failed."
     )
 
+    if getattr(args, "consolidate", False) and generated_paths:
+        from DefFileGenerator.range_consolidator import consolidate_directory
+
+        cons_stats = consolidate_directory(Path(output_dir), generate_ini=True)
+        logging.info(f"Range consolidation completed: {cons_stats}")
+
     if report_path and generated_paths:
         from DefFileGenerator.report_generator import generate_directory_technical_report
 
         generate_directory_technical_report(output_dir, output_report_path=report_path)
         logging.info(f"Batch technical report generated: {report_path}")
 
-    if success_count == 0 and fail_count > 0:
+    if fail_count > 0:
         sys.exit(1)
 
 
@@ -1088,6 +1094,7 @@ def discover_command(args: argparse.Namespace) -> None:
     """
     import asyncio
 
+    from DefFileGenerator.discovery.document_fetcher import MAX_DOWNLOAD_BYTES
     from DefFileGenerator.discovery.models import ExportTarget
     from DefFileGenerator.discovery.orchestrator import WorkflowOrchestrator
 
@@ -1106,7 +1113,11 @@ def discover_command(args: argparse.Namespace) -> None:
         if not doc_path.is_file():
             logging.error(f"Specified fallback document does not exist: {doc_arg}")
             sys.exit(1)
-        override_bytes = doc_path.read_bytes()
+        with doc_path.open("rb") as document:
+            override_bytes = document.read(MAX_DOWNLOAD_BYTES + 1)
+        if not override_bytes or len(override_bytes) > MAX_DOWNLOAD_BYTES:
+            logging.error("Manual document must contain 1 to %d bytes.", MAX_DOWNLOAD_BYTES)
+            sys.exit(1)
         override_filename = doc_path.name
 
     logging.info(f"Starting autonomous Modbus discovery for query: '{args.query}'")
@@ -1150,7 +1161,7 @@ def discover_command(args: argparse.Namespace) -> None:
 
     reg_count = len(result.model.registers) if result.model else 0
     logging.info(
-        f"Definition successfully discovered and certified [{reg_count} registers] -> {output_path}"
+        f"Definition generated and checked offline [{reg_count} registers] -> {output_path}"
     )
 
     report_path = getattr(args, "report", None)
@@ -1423,6 +1434,28 @@ def duplicates_command(args: argparse.Namespace) -> None:
             print(f"  Canonical: {c.canonical_file} | Aliases: {c.duplicate_files}")
 
 
+def consolidate_command(args: argparse.Namespace) -> None:
+    """Subcommand handler for 'consolidate': merges per-range duplicates into Generic pairs."""
+    import json
+
+    from DefFileGenerator.range_consolidator import consolidate_directory
+
+    target = Path(getattr(args, "path", "production"))
+    if not target.exists():
+        logging.error(f"Target directory not found: {target}")
+        sys.exit(1)
+
+    stats = consolidate_directory(
+        target,
+        generate_ini=not getattr(args, "no_ini", False),
+        dedup_cross_range=not getattr(args, "no_cross_dedup", False),
+    )
+    if getattr(args, "json", False):
+        print(json.dumps(stats, indent=2))
+        return
+    print(f"[OK] Consolidated {target}: {stats}")
+
+
 def _run_cli(argv: list[str] | None = None) -> None:
     """
     Parses CLI arguments and dispatches to the corresponding command handler.
@@ -1524,7 +1557,7 @@ def _run_cli(argv: list[str] | None = None) -> None:
     # Discover Subparser
     parser_discover = subparsers.add_parser(
         "discover",
-        help="Autonomously discover Modbus documentation online and generate certified definition",
+        help="Look up a Modbus reference or use a local document to generate a definition",
     )
     add_common_flags(parser_discover)
     add_sunspec_flags(parser_discover)
@@ -1745,6 +1778,11 @@ def _run_cli(argv: list[str] | None = None) -> None:
         help="Number of parallel worker threads for batch conversion (default: 1)",
     )
     parser_batch.add_argument("--report", help="Path to generate batch Markdown technical report")
+    parser_batch.add_argument(
+        "--consolidate",
+        action="store_true",
+        help="Organize into <Manufacturer>/<Range>/{WebdynSunPM,WebdynSun,sources} and merge into Generic files",
+    )
 
     # Train
     parser_train = subparsers.add_parser(
@@ -1874,6 +1912,25 @@ def _run_cli(argv: list[str] | None = None) -> None:
         "--json", action="store_true", help="Output duplicates report as JSON"
     )
 
+    # Consolidate Subparser
+    parser_consolidate = subparsers.add_parser(
+        "consolidate",
+        help="Deduplicate and organize definitions into 1 Generic WebdynSunPM+WebdynSun pair per range",
+    )
+    add_common_flags(parser_consolidate)
+    parser_consolidate.add_argument(
+        "--path", default="production", help="Directory to consolidate (default: production)"
+    )
+    parser_consolidate.add_argument(
+        "--no-ini", action="store_true", help="Skip WebdynSun Classic (.ini) conversion"
+    )
+    parser_consolidate.add_argument(
+        "--no-cross-dedup", action="store_true", help="Keep identical cross-range duplicates"
+    )
+    parser_consolidate.add_argument(
+        "--json", action="store_true", help="Output consolidation stats as JSON"
+    )
+
     args = parser.parse_args(argv)
 
     if getattr(args, "gui", False) or args.command == "gui":
@@ -1943,6 +2000,8 @@ def _run_cli(argv: list[str] | None = None) -> None:
         restore_command(args)
     elif args.command == "duplicates":
         duplicates_command(args)
+    elif args.command == "consolidate":
+        consolidate_command(args)
 
 
 def main(args: list[str] | None = None) -> None:

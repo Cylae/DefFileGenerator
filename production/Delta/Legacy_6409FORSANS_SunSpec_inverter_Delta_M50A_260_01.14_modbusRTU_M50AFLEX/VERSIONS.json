@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "Legacy_6409FORSANS_SunSpec_inverter_Delta_M50A_260_01.14_modbusRTU_M50AFLEX",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Delta_6409FORSANS_SunSpec_inverter_Delta_M50A_260_01.14_modbusRTU_M50AFLEX.csv": {
+      "file": "WebdynSunPM/INV_Delta_6409FORSANS_SunSpec_inverter_Delta_M50A_260_01.14_modbusRTU_M50AFLEX.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "ff5bbc62ca48f5f90d93dbe6de3e66eb6e66c69f4eac7c3b99263b8ea2d79555",
+      "size_bytes": 53304,
+      "register_count": 980,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ff5bbc62ca48f5f90d93dbe6de3e66eb6e66c69f4eac7c3b99263b8ea2d79555",
+          "size_bytes": 53304,
+          "register_count": 980,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Delta_6409FORSANS_SunSpec_inverter_Delta_M50A_260_01.14_modbusRTU_M50AFLEX.ini": {
+      "file": "WebdynSun/INV_Delta_6409FORSANS_SunSpec_inverter_Delta_M50A_260_01.14_modbusRTU_M50AFLEX.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "667d9da5e243d664be70cd9f4a643ad66838ba12ab0b5b0bde976f63626ff066",
+      "size_bytes": 54364,
+      "register_count": 974,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "667d9da5e243d664be70cd9f4a643ad66838ba12ab0b5b0bde976f63626ff066",
+          "size_bytes": 54364,
+          "register_count": 974,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

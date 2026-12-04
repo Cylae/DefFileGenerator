@@ -1,0 +1,15 @@
+Modbus;Meter;Schneider;PM820_SERM Generic;;;;;;;
+1;3;1703;U64;;Energie reactive (entree);;1.000000;0.000000;varh;4
+2;3;1707;U64;;Energie active (sortie);;1.000000;0.000000;Wh;4
+3;3;1711;U64;;Energie reactive (sortie);;1.000000;0.000000;varh;4
+4;4;1104;U16;;I moyen 3 phases;;1.000000;0.000000;A;4
+5;4;1119;U16;;U efficaces entre phases 1 et 2;;1.000000;0.000000;V;4
+6;4;1142;I16;;Puissance active totale;P_AC;1.000000;0.000000;kW;4
+7;4;1146;I16;;Puissance reactive totale;Q_AC;1.000000;0.000000;kvar;4
+8;4;1162;I16;;Facteur de puissance vrai totale;PF;0.001000;0.000000;;4
+9;4;1170;I16;;Cos Phi total;;0.001000;0.000000;;4
+10;4;1179;I16;;Frequence;FREQ;0.010000;0.000000;Hz;4
+11;4;1699;U64;;Energie active (entree);;1.000000;0.000000;Wh;4
+12;4;1703;U16;;Energie reactive (entree);;1.000000;0.000000;varh;4
+13;4;1707;U16;;Energie active (sortie);;1.000000;0.000000;Wh;4
+14;4;1711;U16;;Energie reactive (sortie);;1.000000;0.000000;varh;4

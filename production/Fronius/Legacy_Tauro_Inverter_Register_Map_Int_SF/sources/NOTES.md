@@ -1,0 +1,8 @@
+## Historical profile provenance
+
+Recovered the published profile from Git commit `8291c163e4c55049fa7539f8b5e28dddbbb69b7c`. Register and variable content is unchanged.
+
+- CSV source path `production/Fronius/Tauro_Inverter/INV_Fronius_Tauro_Inverter_Register_Map_Int_SF.csv`
+- INI source path `production/Fronius/Tauro_Inverter/INV_Fronius_Tauro_Inverter_Register_Map_Int_SF.ini`
+- Git CSV blob SHA-256 `b484cdfd7e0bf5ce0d5d1f48a768011895b903ec0f28c7a0a7d056c535ea707e`
+- Git INI blob SHA-256 `cf6315f3a120dcf1cd42ae92fa0c5b60163672cffb3f0cede907b27dd9de7539`

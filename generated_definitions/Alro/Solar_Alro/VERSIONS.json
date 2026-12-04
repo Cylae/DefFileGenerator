@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Alro",
+  "range": "Solar_Alro",
+  "updated_at": "2026-11-27T13:04:00+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_Alro_Solar_Alro_Generic.csv": {
+      "file": "WebdynSunPM/BAT_Alro_Solar_Alro_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "d34725ee6fae433dc2a9806bf2c92287316743a0cad06de8d1ba4ac0462ee98c",
+      "size_bytes": 48072,
+      "register_count": 667,
+      "updated_at": "2026-11-27T13:04:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9b8bd99f58bf3323518a3496a68bb7e41d2ea6863c2a023ef6607af673f75170",
+          "size_bytes": 49128,
+          "register_count": 667,
+          "updated_at": "2026-11-26T09:21:07+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "d34725ee6fae433dc2a9806bf2c92287316743a0cad06de8d1ba4ac0462ee98c",
+          "size_bytes": 48072,
+          "register_count": 667,
+          "updated_at": "2026-11-27T13:04:00+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_Alro_Solar_Alro_Generic.ini": {
+      "file": "WebdynSun/BAT_Alro_Solar_Alro_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "026f5541302f1822dfb3c86912adf2bbd4143f5fcaabb33f73213b23c9fd1cbe",
+      "size_bytes": 39854,
+      "register_count": 667,
+      "updated_at": "2026-11-27T13:04:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1b4ea8aa22743d505a2251dc0022dd855d63a4714ac7cf0ee5644d9f816997a8",
+          "size_bytes": 40910,
+          "register_count": 667,
+          "updated_at": "2026-11-26T09:21:07+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "026f5541302f1822dfb3c86912adf2bbd4143f5fcaabb33f73213b23c9fd1cbe",
+          "size_bytes": 39854,
+          "register_count": 667,
+          "updated_at": "2026-11-27T13:04:00+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

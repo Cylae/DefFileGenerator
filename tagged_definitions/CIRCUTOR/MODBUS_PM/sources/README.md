@@ -1,11 +1,24 @@
-# Circutor - MODBUS_PM Sources
+# CIRCUTOR - MODBUS_PM Sources
 
-Source documentation and traceability manifest for **Circutor / MODBUS_PM**.
+Source documentation and traceability manifest for **CIRCUTOR / MODBUS_PM**.
+
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_Circutor_MODBUS_PM_Generic.csv` | `WebdynSun/MET_Circutor_MODBUS_PM_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_Circutor_MODBUS_PM_Generic.ini` | `WebdynSun` | `v1.0.0` | 34 | `505f696a13c4213b` |
+| `WebdynSunPM/MET_Circutor_MODBUS_PM_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 34 | `420a284bcc1342a6` |
 
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_Circutor_MODBUS_PM_RTU_CIRCUTOR_CVME3MINI_carte2.csv`, `MET_Circutor_MODBUS_PM_RTU_CIRCUTOR_CVME3MINI_kW.csv`
-- **WebdynSun (`.ini`)**: `MET_Circutor_MODBUS_PM_RTU_CIRCUTOR_CVME3MINI_carte2.ini`, `MET_Circutor_MODBUS_PM_RTU_CIRCUTOR_CVME3MINI_kW.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_Circutor_MODBUS_PM_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_Circutor_MODBUS_PM_Generic.ini`
 
 ## Source Documents
 

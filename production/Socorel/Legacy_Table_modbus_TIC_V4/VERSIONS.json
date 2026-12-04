@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Socorel",
+  "range": "Legacy_Table_modbus_TIC_V4",
+  "updated_at": "2026-12-03T21:23:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Socorel_Table_modbus_TIC_V4.csv": {
+      "file": "WebdynSunPM/OTH_Socorel_Table_modbus_TIC_V4.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e99988981a2825ccc8f5c4f4baaa6c15407d9f542febfbac31e1ee34033cab51",
+      "size_bytes": 105758,
+      "register_count": 1235,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e99988981a2825ccc8f5c4f4baaa6c15407d9f542febfbac31e1ee34033cab51",
+          "size_bytes": 105758,
+          "register_count": 1235,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Socorel_Table_modbus_TIC_V4.ini": {
+      "file": "WebdynSun/OTH_Socorel_Table_modbus_TIC_V4.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "66a8d54753cae6db2e92cd4b7f6fecc8f03107e84090ed6d161fcefa3f45614c",
+      "size_bytes": 135991,
+      "register_count": 1235,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "66a8d54753cae6db2e92cd4b7f6fecc8f03107e84090ed6d161fcefa3f45614c",
+          "size_bytes": 135991,
+          "register_count": 1235,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

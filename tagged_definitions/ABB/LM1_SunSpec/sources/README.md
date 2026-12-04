@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **ABB / LM1_SunSpec**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_ABB_LM1_SunSpec_Generic.csv` | `WebdynSun/INV_ABB_LM1_SunSpec_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_ABB_LM1_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.1` | 949 | `3175df57fe916826` |
+| `WebdynSunPM/INV_ABB_LM1_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 955 | `529e5111c677a835` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_ABB_LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv`
-- **WebdynSun (`.ini`)**: `INV_ABB_LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_ABB_LM1_SunSpec_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_ABB_LM1_SunSpec_Generic.ini`
 
 ## Source Documents
 

@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **SMA / WPM015CCE_SunSpec**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_SMA_WPM015CCE_SunSpec_Generic.csv` | `WebdynSun/INV_SMA_WPM015CCE_SunSpec_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_SMA_WPM015CCE_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.1` | 179 | `aa4a54d9d6907e62` |
+| `WebdynSunPM/INV_SMA_WPM015CCE_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 186 | `df821b36595799cc` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_SMA_WPM015CCE_SunSpec_inverter_SMA_SB6.0-1AV-41_4.00.68.R_modbusTCP.csv`
-- **WebdynSun (`.ini`)**: `INV_SMA_WPM015CCE_SunSpec_inverter_SMA_SB6.0-1AV-41_4.00.68.R_modbusTCP.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_SMA_WPM015CCE_SunSpec_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_SMA_WPM015CCE_SunSpec_Generic.ini`
 
 ## Source Documents
 

@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **ChauvinArnoux / ULYS-TT_M**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_ChauvinArnoux_ULYS-TT_M_Generic.csv` | `WebdynSun/MET_ChauvinArnoux_ULYS-TT_M_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_ChauvinArnoux_ULYS-TT_M_Generic.ini` | `WebdynSun` | `v1.0.0` | 38 | `081ba24bebd38806` |
+| `WebdynSunPM/MET_ChauvinArnoux_ULYS-TT_M_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 38 | `f425a0d826aa42fb` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_ChauvinArnoux_ULYS-TT_M.csv`
-- **WebdynSun (`.ini`)**: `OTH_ChauvinArnoux_ULYS-TT_M.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_ChauvinArnoux_ULYS-TT_M_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_ChauvinArnoux_ULYS-TT_M_Generic.ini`
 
 ## Source Documents
 

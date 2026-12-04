@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Algodue",
+  "range": "UPM209",
+  "updated_at": "2026-11-26T09:20:56+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Algodue_UPM209_Generic.csv": {
+      "file": "WebdynSunPM/MET_Algodue_UPM209_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0c7d5798c0a574765bfd57a11957a93502b15d3cf97ca6f9680fcbbfb7db30d4",
+      "size_bytes": 715,
+      "register_count": 10,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0c7d5798c0a574765bfd57a11957a93502b15d3cf97ca6f9680fcbbfb7db30d4",
+          "size_bytes": 715,
+          "register_count": 10,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Algodue_UPM209_Generic.ini": {
+      "file": "WebdynSun/MET_Algodue_UPM209_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "75e8b4d64a61497a266115cf05dd2c3ba0e2b42ed00ff3329244d54235871394",
+      "size_bytes": 985,
+      "register_count": 10,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "75e8b4d64a61497a266115cf05dd2c3ba0e2b42ed00ff3329244d54235871394",
+          "size_bytes": 985,
+          "register_count": 10,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

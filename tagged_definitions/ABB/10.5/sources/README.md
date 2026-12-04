@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **ABB / 10.5**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_ABB_10.5_Generic.csv` | `WebdynSun/INV_ABB_10.5_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_ABB_10.5_Generic.ini` | `WebdynSun` | `v1.0.0` | 19 | `2ae66c17cc9dd7b7` |
+| `WebdynSunPM/INV_ABB_10.5_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 19 | `fa2a78b65d1400f3` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_ABB_10.5.csv`
-- **WebdynSun (`.ini`)**: `INV_ABB_10.5.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_ABB_10.5_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_ABB_10.5_Generic.ini`
 
 ## Source Documents
 

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "range": "Legacy_RELAYP5_noswap",
+  "updated_at": "2026-12-03T21:23:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Schneider_RELAYP5_noswap.csv": {
+      "file": "WebdynSunPM/MET_Schneider_RELAYP5_noswap.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f173cf0c8cd6ac46f1502e1fe348702a212c7b6307fc94d50a2c02d7734f3f2e",
+      "size_bytes": 3475,
+      "register_count": 57,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f173cf0c8cd6ac46f1502e1fe348702a212c7b6307fc94d50a2c02d7734f3f2e",
+          "size_bytes": 3475,
+          "register_count": 57,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Schneider_RELAYP5_noswap.ini": {
+      "file": "WebdynSun/MET_Schneider_RELAYP5_noswap.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d4c34c2e4e58e43ebe0e5d076ebd869a4c2a5a5aba132802855d4cd90b0c5aec",
+      "size_bytes": 2786,
+      "register_count": 57,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d4c34c2e4e58e43ebe0e5d076ebd869a4c2a5a5aba132802855d4cd90b0c5aec",
+          "size_bytes": 2786,
+          "register_count": 57,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

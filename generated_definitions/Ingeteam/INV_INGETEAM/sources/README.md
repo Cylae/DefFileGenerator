@@ -1,11 +1,24 @@
-# Ingeteam - INV_Ingeteam Sources
+# Ingeteam - INV_INGETEAM Sources
 
-Source documentation and traceability manifest for **Ingeteam / INV_Ingeteam**.
+Source documentation and traceability manifest for **Ingeteam / INV_INGETEAM**.
+
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Ingeteam_INV_INGETEAM_Generic.csv` | `WebdynSun/INV_Ingeteam_INV_INGETEAM_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Ingeteam_INV_INGETEAM_Generic.ini` | `WebdynSun` | `v1.0.0` | 111 | `ff07a245ef692137` |
+| `WebdynSunPM/INV_Ingeteam_INV_INGETEAM_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 111 | `620bdc83745b8402` |
 
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Ingeteam_INV_Ingeteam_AAA0030IMB02.csv`
-- **WebdynSun (`.ini`)**: `INV_Ingeteam_INV_Ingeteam_AAA0030IMB02.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Ingeteam_INV_INGETEAM_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Ingeteam_INV_INGETEAM_Generic.ini`
 
 ## Source Documents
 

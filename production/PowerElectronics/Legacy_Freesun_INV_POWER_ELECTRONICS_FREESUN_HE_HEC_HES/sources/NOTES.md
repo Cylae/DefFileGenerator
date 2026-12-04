@@ -1,0 +1,8 @@
+## Historical profile provenance
+
+Recovered the published profile from Git commit `8291c163e4c55049fa7539f8b5e28dddbbb69b7c`. Register and variable content is unchanged.
+
+- CSV source path `production/PowerElectronics/Freesun_INV/INV_PowerElectronics_Freesun_INV_POWER_ELECTRONICS_FREESUN_HE_HEC_HES.csv`
+- INI source path `production/PowerElectronics/Freesun_INV/INV_PowerElectronics_Freesun_INV_POWER_ELECTRONICS_FREESUN_HE_HEC_HES.ini`
+- Git CSV blob SHA-256 `e70e3f19b5781b890d9bd5eb7eeb5e9da765d85f3b898ae221cca2b8e8a5daa5`
+- Git INI blob SHA-256 `2f671bc69b8c54e6a2cbb1dfe6d8ec7bf17b6ee3c129e1c2351356e5b0b38817`

@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Fronius / WPM01A481_Fronius**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Fronius_WPM01A481_Fronius_Generic.csv` | `WebdynSun/INV_Fronius_WPM01A481_Fronius_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Fronius_WPM01A481_Fronius_Generic.ini` | `WebdynSun` | `v1.0.1` | 161 | `dc6ddfb84567fe6c` |
+| `WebdynSunPM/INV_Fronius_WPM01A481_Fronius_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 167 | `e068e6597e99b6ab` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Fronius_WPM01A481_Fronius_Smart_Meter_50kA-3.csv`, `INV_Fronius_WPM01A481_Fronius_Tauro_ECO_100-3-D.csv`, `MET_Fronius_WPM01A481_Fronius_Smart_Meter_50kA-3.csv`, `OTH_Fronius_WPM01A481_Fronius_Tauro_ECO_100-3-D.csv`
-- **WebdynSun (`.ini`)**: `INV_Fronius_WPM01A481_Fronius_Smart_Meter_50kA-3.ini`, `INV_Fronius_WPM01A481_Fronius_Tauro_ECO_100-3-D.ini`, `MET_Fronius_WPM01A481_Fronius_Smart_Meter_50kA-3.ini`, `OTH_Fronius_WPM01A481_Fronius_Tauro_ECO_100-3-D.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Fronius_WPM01A481_Fronius_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Fronius_WPM01A481_Fronius_Generic.ini`
 
 ## Source Documents
 

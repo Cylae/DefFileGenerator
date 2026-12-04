@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Lettel",
+  "range": "Legacy_MODBUS_LETTEL",
+  "updated_at": "2026-12-03T21:23:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Lettel_MODBUS_LETTEL.csv": {
+      "file": "WebdynSunPM/MET_Lettel_MODBUS_LETTEL.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "002d29eebee3b25068f5d81f359184e6c39eed4bf1f954f906fa4f77d909c1e7",
+      "size_bytes": 15171,
+      "register_count": 449,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "002d29eebee3b25068f5d81f359184e6c39eed4bf1f954f906fa4f77d909c1e7",
+          "size_bytes": 15171,
+          "register_count": 449,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Lettel_MODBUS_LETTEL.ini": {
+      "file": "WebdynSun/MET_Lettel_MODBUS_LETTEL.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d37d63282f3bd75caf969283511b12f5b2394b33c6927d8f01fe12e3618dec4a",
+      "size_bytes": 20408,
+      "register_count": 449,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d37d63282f3bd75caf969283511b12f5b2394b33c6927d8f01fe12e3618dec4a",
+          "size_bytes": 20408,
+          "register_count": 449,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **SLEnergy / Work**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_SLEnergy_Work_Generic.csv` | `WebdynSun/OTH_SLEnergy_Work_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_SLEnergy_Work_Generic.ini` | `WebdynSun` | `v1.0.0` | 612 | `71af0285081be990` |
+| `WebdynSunPM/OTH_SLEnergy_Work_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 612 | `2b536514ab8640c6` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_SLEnergy_Work.csv`
-- **WebdynSun (`.ini`)**: `OTH_SLEnergy_Work.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_SLEnergy_Work_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_SLEnergy_Work_Generic.ini`
 
 ## Source Documents
 

@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Fronius / Smart_Meter**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_Fronius_Smart_Meter_Generic.csv` | `WebdynSun/MET_Fronius_Smart_Meter_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_Fronius_Smart_Meter_Generic.ini` | `WebdynSun` | `v1.0.0` | 200 | `19eea25dc85abf14` |
+| `WebdynSunPM/MET_Fronius_Smart_Meter_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 200 | `e5dfacb4b3e25895` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_Fronius_Smart_Meter_50kA-3.csv`, `MET_Fronius_Smart_Meter_50kA-3.csv`, `MET_Fronius_Smart_Meter_50kA-3.csv`, `MET_Fronius_Smart_Meter_IntSF.csv`, `MET_Fronius_Smart_Meter_IntSF.csv`, `MET_Fronius_Smart_Meter_IntSF.csv`, `MET_Fronius_Smart_Meter_Register_Map_Float.csv`, `MET_Fronius_Smart_Meter_Register_Map_Int_SF.csv`, `MET_Fronius_Smart_Meter_TS.csv`, `MET_Fronius_Smart_Meter_TS.csv`, `MET_Fronius_Smart_Meter_TS.csv`
-- **WebdynSun (`.ini`)**: `MET_Fronius_Smart_Meter_50kA-3.ini`, `MET_Fronius_Smart_Meter_50kA-3.ini`, `MET_Fronius_Smart_Meter_50kA-3.ini`, `MET_Fronius_Smart_Meter_IntSF.ini`, `MET_Fronius_Smart_Meter_IntSF.ini`, `MET_Fronius_Smart_Meter_IntSF.ini`, `MET_Fronius_Smart_Meter_Register_Map_Float.ini`, `MET_Fronius_Smart_Meter_Register_Map_Int_SF.ini`, `MET_Fronius_Smart_Meter_TS.ini`, `MET_Fronius_Smart_Meter_TS.ini`, `MET_Fronius_Smart_Meter_TS.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_Fronius_Smart_Meter_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_Fronius_Smart_Meter_Generic.ini`
 
 ## Source Documents
 

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Legacy_Gen24_Primo_Symo_Float",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Fronius_Gen24_Primo_Symo_Float.csv": {
+      "file": "WebdynSunPM/INV_Fronius_Gen24_Primo_Symo_Float.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "77dca4bbc28230491143d452224ed363e8f79f620e9f14ae360c5dab60077e9a",
+      "size_bytes": 13152,
+      "register_count": 262,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "77dca4bbc28230491143d452224ed363e8f79f620e9f14ae360c5dab60077e9a",
+          "size_bytes": 13152,
+          "register_count": 262,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_Gen24_Primo_Symo_Float.ini": {
+      "file": "WebdynSun/INV_Fronius_Gen24_Primo_Symo_Float.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f5a0113f4e74049171070ac00bcb729817eb8e2f5e98a6368bc0645ee52e3812",
+      "size_bytes": 10976,
+      "register_count": 256,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f5a0113f4e74049171070ac00bcb729817eb8e2f5e98a6368bc0645ee52e3812",
+          "size_bytes": 10976,
+          "register_count": 256,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

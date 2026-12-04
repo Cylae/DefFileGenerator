@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Trackso",
+  "range": "Legacy_SOZ03",
+  "updated_at": "2026-12-03T21:23:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Trackso_SOZ03.csv": {
+      "file": "WebdynSunPM/SEN_Trackso_SOZ03.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a45645ae8a3b8452f19c541a03048c25b48c3f6db872956bfcbe0fc915be2f4f",
+      "size_bytes": 147,
+      "register_count": 2,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a45645ae8a3b8452f19c541a03048c25b48c3f6db872956bfcbe0fc915be2f4f",
+          "size_bytes": 147,
+          "register_count": 2,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Trackso_SOZ03.ini": {
+      "file": "WebdynSun/SEN_Trackso_SOZ03.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "750ea1b8828c3438cc9e3c610600bb00e1756b59167325b07ddc658124c99bbc",
+      "size_bytes": 418,
+      "register_count": 2,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "750ea1b8828c3438cc9e3c610600bb00e1756b59167325b07ddc658124c99bbc",
+          "size_bytes": 418,
+          "register_count": 2,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

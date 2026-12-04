@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Socomec",
+  "range": "Legacy_U20",
+  "updated_at": "2026-12-03T21:23:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Socomec_U20.csv": {
+      "file": "WebdynSunPM/MET_Socomec_U20.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c43899a2e6f7316180233b01f28ad6147a2dac3c05bb249b5c5251ffd6a2ec68",
+      "size_bytes": 296,
+      "register_count": 7,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c43899a2e6f7316180233b01f28ad6147a2dac3c05bb249b5c5251ffd6a2ec68",
+          "size_bytes": 296,
+          "register_count": 7,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Socomec_U20.ini": {
+      "file": "WebdynSun/MET_Socomec_U20.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "24097054dd6fd07d5a84117bfb8be2f15c8c069c87b4662563868482b045f4a8",
+      "size_bytes": 561,
+      "register_count": 7,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "24097054dd6fd07d5a84117bfb8be2f15c8c069c87b4662563868482b045f4a8",
+          "size_bytes": 561,
+          "register_count": 7,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Legacy_INV_ABB_ULTRA_Inverter_Generic_BeforePromotion",
+  "updated_at": "2026-12-04T02:57:02+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_ULTRA_Inverter_Generic_BeforePromotion.csv": {
+      "file": "WebdynSunPM/INV_ABB_ULTRA_Inverter_Generic_BeforePromotion.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "babba972d75a6fc833a524d6ad273a4df8b6c3b87fca455398031213d339acca",
+      "size_bytes": 3702,
+      "register_count": 57,
+      "updated_at": "2026-12-04T02:54:49+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "babba972d75a6fc833a524d6ad273a4df8b6c3b87fca455398031213d339acca",
+          "size_bytes": 3702,
+          "register_count": 57,
+          "updated_at": "2026-12-04T02:54:49+00:00",
+          "sources": [
+            "Ultra - ModBus RTU revELV33.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_ULTRA_Inverter_Generic_BeforePromotion.ini": {
+      "file": "WebdynSun/INV_ABB_ULTRA_Inverter_Generic_BeforePromotion.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b1644b89ff101b9229e98f0eb310a5105b14c5933e6f7e40007eb1cb07df548d",
+      "size_bytes": 3379,
+      "register_count": 57,
+      "updated_at": "2026-12-04T02:54:49+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b1644b89ff101b9229e98f0eb310a5105b14c5933e6f7e40007eb1cb07df548d",
+          "size_bytes": 3379,
+          "register_count": 57,
+          "updated_at": "2026-12-04T02:54:49+00:00",
+          "sources": [
+            "Ultra - ModBus RTU revELV33.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

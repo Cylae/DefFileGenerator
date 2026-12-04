@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Socomec",
+  "range": "Legacy_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10",
+  "updated_at": "2026-12-03T21:23:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv": {
+      "file": "WebdynSunPM/MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "8c1006fc3e2935cf207fc1cf27eb7d7309d455bb38257eca05b8d79033c546e0",
+      "size_bytes": 1286,
+      "register_count": 19,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8c1006fc3e2935cf207fc1cf27eb7d7309d455bb38257eca05b8d79033c546e0",
+          "size_bytes": 1286,
+          "register_count": 19,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.ini": {
+      "file": "WebdynSun/MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "15c290c53c3fd7781b4110dbc3a0f5dec5e5ee88fd050074ea4af99f474f8fe8",
+      "size_bytes": 1425,
+      "register_count": 19,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "15c290c53c3fd7781b4110dbc3a0f5dec5e5ee88fd050074ea4af99f474f8fe8",
+          "size_bytes": 1425,
+          "register_count": 19,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

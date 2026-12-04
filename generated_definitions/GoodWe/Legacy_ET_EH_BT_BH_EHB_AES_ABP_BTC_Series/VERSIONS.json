@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "range": "Legacy_ET_EH_BT_BH_EHB_AES_ABP_BTC_Series",
+  "updated_at": "2026-12-03T21:16:47+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Goodwe_ET_EH_BT_BH_EHB_AES_ABP_BTC_Series.csv": {
+      "file": "WebdynSunPM/INV_Goodwe_ET_EH_BT_BH_EHB_AES_ABP_BTC_Series.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c7a92ededb82600e91eaa0dd6c0213d567298d9e050d63e3985cecaad76119f4",
+      "size_bytes": 30901,
+      "register_count": 530,
+      "updated_at": "2026-12-03T21:16:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c7a92ededb82600e91eaa0dd6c0213d567298d9e050d63e3985cecaad76119f4",
+          "size_bytes": 30901,
+          "register_count": 530,
+          "updated_at": "2026-12-03T21:16:47+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Goodwe_ET_EH_BT_BH_EHB_AES_ABP_BTC_Series.ini": {
+      "file": "WebdynSun/INV_Goodwe_ET_EH_BT_BH_EHB_AES_ABP_BTC_Series.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f7969e6d4ee266b9225ec87dcf7d638f8fe0468feca035999f5d59eafe8d7e3b",
+      "size_bytes": 24805,
+      "register_count": 518,
+      "updated_at": "2026-12-03T21:16:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f7969e6d4ee266b9225ec87dcf7d638f8fe0468feca035999f5d59eafe8d7e3b",
+          "size_bytes": 24805,
+          "register_count": 518,
+          "updated_at": "2026-12-03T21:16:47+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

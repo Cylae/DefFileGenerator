@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "FoxESS",
+  "range": "G_MAX",
+  "updated_at": "2026-11-27T12:59:44+00:00",
+  "sources": [
+    {
+      "filename": "G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx",
+      "size_bytes": 158014,
+      "sha256": "e5f95ce99f907db08ad24069d61ccdd93789d7eae0d328bae80ceb0ed8a752a9"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/BAT_FoxESS_G_MAX_Generic.csv": {
+      "file": "WebdynSunPM/BAT_FoxESS_G_MAX_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "33c833d4621528b6935c906550535342ef01a53107ca7b597320702836621cb5",
+      "size_bytes": 159561,
+      "register_count": 1705,
+      "updated_at": "2026-11-27T12:59:44+00:00",
+      "sources": [
+        "G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2a0345f113a0e3912691871d9920c69398973ad0309a4fc445f9f5725ea10498",
+          "size_bytes": 159605,
+          "register_count": 1705,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "33c833d4621528b6935c906550535342ef01a53107ca7b597320702836621cb5",
+          "size_bytes": 159561,
+          "register_count": 1705,
+          "updated_at": "2026-11-27T12:59:44+00:00",
+          "sources": [
+            "G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/BAT_FoxESS_G_MAX_Generic.ini": {
+      "file": "WebdynSun/BAT_FoxESS_G_MAX_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "db3a0c85dafdd50c9443e6ac5859eeb9efe054511fa9bfd1627244ca8e8c0d59",
+      "size_bytes": 127373,
+      "register_count": 1705,
+      "updated_at": "2026-11-27T12:59:44+00:00",
+      "sources": [
+        "G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f94251d2c3a3187c25c7704a6532faefeb9f4c45129ad002dc4b391f4e25bfac",
+          "size_bytes": 127417,
+          "register_count": 1705,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "db3a0c85dafdd50c9443e6ac5859eeb9efe054511fa9bfd1627244ca8e8c0d59",
+          "size_bytes": 127373,
+          "register_count": 1705,
+          "updated_at": "2026-11-27T12:59:44+00:00",
+          "sources": [
+            "G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

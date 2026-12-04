@@ -1,0 +1,8 @@
+## Historical profile provenance
+
+Recovered the published profile from Git commit `8291c163e4c55049fa7539f8b5e28dddbbb69b7c`. Register and variable content is unchanged.
+
+- CSV source path `production/Socorel/Table_modbus/OTH_Socorel_Table_modbus_TIC_V4.csv`
+- INI source path `production/Socorel/Table_modbus/OTH_Socorel_Table_modbus_TIC_V4.ini`
+- Git CSV blob SHA-256 `3bf426ca9ca9a8af8bf17cf455505c4921fa9c99c3999e67496b20f6d1dc63e9`
+- Git INI blob SHA-256 `3bb3113bd4079fa48137f62a2e500bd99064b513f832d599dfc6961328d27420`

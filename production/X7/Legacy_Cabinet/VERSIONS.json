@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "X7",
+  "range": "Legacy_Cabinet",
+  "updated_at": "2026-12-03T21:23:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_X7_Cabinet.csv": {
+      "file": "WebdynSunPM/OTH_X7_Cabinet.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "cdf6177fb912d8a2b250622aba20be0921ddae2ca6c6e3ea14880053e39b856a",
+      "size_bytes": 4059,
+      "register_count": 45,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cdf6177fb912d8a2b250622aba20be0921ddae2ca6c6e3ea14880053e39b856a",
+          "size_bytes": 4059,
+          "register_count": 45,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_X7_Cabinet.ini": {
+      "file": "WebdynSun/OTH_X7_Cabinet.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "eea3e8081db0f48d275f88e2056ee966abb65776b8102dd04718179cc06d8456",
+      "size_bytes": 2952,
+      "register_count": 45,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "eea3e8081db0f48d275f88e2056ee966abb65776b8102dd04718179cc06d8456",
+          "size_bytes": 2952,
+          "register_count": 45,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

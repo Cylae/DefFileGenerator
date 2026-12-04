@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "range": "Legacy_ET-EH-BT-BH-EHB-AES-ABP-BTC_ModbusRTU",
+  "updated_at": "2026-12-03T21:16:47+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Goodwe_ET-EH-BT-BH-EHB-AES-ABP-BTC_ModbusRTU.csv": {
+      "file": "WebdynSunPM/INV_Goodwe_ET-EH-BT-BH-EHB-AES-ABP-BTC_ModbusRTU.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "aa6d32ed579e16cbe0825fa81dfd598eb5e0a8034abc7fa50c67df773d93ae20",
+      "size_bytes": 5834,
+      "register_count": 79,
+      "updated_at": "2026-12-03T21:16:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "aa6d32ed579e16cbe0825fa81dfd598eb5e0a8034abc7fa50c67df773d93ae20",
+          "size_bytes": 5834,
+          "register_count": 79,
+          "updated_at": "2026-12-03T21:16:47+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Goodwe_ET-EH-BT-BH-EHB-AES-ABP-BTC_ModbusRTU.ini": {
+      "file": "WebdynSun/INV_Goodwe_ET-EH-BT-BH-EHB-AES-ABP-BTC_ModbusRTU.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a2da695895626208df348fd84cb12f2d523008acfb71684110234f5c1e425060",
+      "size_bytes": 4873,
+      "register_count": 79,
+      "updated_at": "2026-12-03T21:16:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a2da695895626208df348fd84cb12f2d523008acfb71684110234f5c1e425060",
+          "size_bytes": 4873,
+          "register_count": 79,
+          "updated_at": "2026-12-03T21:16:47+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

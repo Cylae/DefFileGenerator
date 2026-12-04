@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Robestec",
+  "range": "Legacy_BESS",
+  "updated_at": "2026-12-03T21:23:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_Robestec_BESS.csv": {
+      "file": "WebdynSunPM/BAT_Robestec_BESS.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0fb4b308912424d0314adecc46bce7fc487b21dd8418aa45f84e751f522de310",
+      "size_bytes": 115356,
+      "register_count": 1723,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0fb4b308912424d0314adecc46bce7fc487b21dd8418aa45f84e751f522de310",
+          "size_bytes": 115356,
+          "register_count": 1723,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_Robestec_BESS.ini": {
+      "file": "WebdynSun/BAT_Robestec_BESS.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9e2f3ece4633fdcb418eece58efdc866837fdc4f053a59493da2cfed86ec26e5",
+      "size_bytes": 132183,
+      "register_count": 1723,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9e2f3ece4633fdcb418eece58efdc866837fdc4f053a59493da2cfed86ec26e5",
+          "size_bytes": 132183,
+          "register_count": 1723,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

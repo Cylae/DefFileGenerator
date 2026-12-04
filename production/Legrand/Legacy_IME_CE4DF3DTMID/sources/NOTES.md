@@ -1,0 +1,8 @@
+## Historical profile provenance
+
+Recovered the published profile from Git commit `8291c163e4c55049fa7539f8b5e28dddbbb69b7c`. Register and variable content is unchanged.
+
+- CSV source path `production/Legrand/IME_CE4DF3DTMID/MET_Legrand_IME_CE4DF3DTMID.csv`
+- INI source path `production/Legrand/IME_CE4DF3DTMID/MET_Legrand_IME_CE4DF3DTMID.ini`
+- Git CSV blob SHA-256 `00c00d7b66799aed70b21b4876ed3bc4d2be13e766f14c0ad1813d98d1ce106d`
+- Git INI blob SHA-256 `2edcd0d7ad70bfcf2cb6071943b4cf8c21888d1d4bb892f7806d0f3597e7f299`

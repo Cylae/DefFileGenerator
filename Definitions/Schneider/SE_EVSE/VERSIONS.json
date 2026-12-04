@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "range": "SE_EVSE",
+  "updated_at": "2026-11-26T09:21:05+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Schneider_SE_EVSE_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Schneider_SE_EVSE_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "543cc642a34a391d95940646c6205eb1eef7e8c7722e9dfe6e96fe04374106e0",
+      "size_bytes": 4589,
+      "register_count": 74,
+      "updated_at": "2026-11-26T09:21:05+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "543cc642a34a391d95940646c6205eb1eef7e8c7722e9dfe6e96fe04374106e0",
+          "size_bytes": 4589,
+          "register_count": 74,
+          "updated_at": "2026-11-26T09:21:05+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Schneider_SE_EVSE_Generic.ini": {
+      "file": "WebdynSun/OTH_Schneider_SE_EVSE_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "0879f07e795f31a21e633adf7ab5d14cd3bf153c46e72172b54ce88cbbab4628",
+      "size_bytes": 4688,
+      "register_count": 72,
+      "updated_at": "2026-11-26T09:21:05+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0879f07e795f31a21e633adf7ab5d14cd3bf153c46e72172b54ce88cbbab4628",
+          "size_bytes": 4688,
+          "register_count": 72,
+          "updated_at": "2026-11-26T09:21:05+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

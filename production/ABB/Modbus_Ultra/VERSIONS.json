@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Modbus_Ultra",
+  "updated_at": "2026-11-26T09:20:56+00:00",
+  "sources": [
+    {
+      "filename": "Ultra - ModBus RTU revELV33.pdf",
+      "size_bytes": 573906,
+      "sha256": "d2c1ce6dcdfc1ae2347fde4e73d17589c5283249cb4f5a7dc4aa5dbb254d1f42"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_ABB_Modbus_Ultra_Generic.csv": {
+      "file": "WebdynSunPM/INV_ABB_Modbus_Ultra_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "1d6f8f88b8ebed55d9933f44dc9f3f41be72c0898cb0d71dfb41ff1ff9ed0fb2",
+      "size_bytes": 3681,
+      "register_count": 56,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [
+        "Ultra - ModBus RTU revELV33.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1d6f8f88b8ebed55d9933f44dc9f3f41be72c0898cb0d71dfb41ff1ff9ed0fb2",
+          "size_bytes": 3681,
+          "register_count": 56,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": [
+            "Ultra - ModBus RTU revELV33.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_Modbus_Ultra_Generic.ini": {
+      "file": "WebdynSun/INV_ABB_Modbus_Ultra_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "30d8d233db3477119d7eb9c97c9af8333501133e8e00509822c26ff2f16fc066",
+      "size_bytes": 3322,
+      "register_count": 56,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [
+        "Ultra - ModBus RTU revELV33.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "30d8d233db3477119d7eb9c97c9af8333501133e8e00509822c26ff2f16fc066",
+          "size_bytes": 3322,
+          "register_count": 56,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": [
+            "Ultra - ModBus RTU revELV33.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

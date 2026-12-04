@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Legrand",
+  "range": "Legacy_EMDX",
+  "updated_at": "2026-12-03T21:23:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Legrand_EMDX.csv": {
+      "file": "WebdynSunPM/MET_Legrand_EMDX.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "25f6e2c1d90cf20ea1438a11998e3d491ef5c37234cf79375cb8b9f8f5c46367",
+      "size_bytes": 31307,
+      "register_count": 489,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "25f6e2c1d90cf20ea1438a11998e3d491ef5c37234cf79375cb8b9f8f5c46367",
+          "size_bytes": 31307,
+          "register_count": 489,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Legrand_EMDX.ini": {
+      "file": "WebdynSun/MET_Legrand_EMDX.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "0e2f079f71c4e94a6722ff31460ee244f78813b3ddd4394e7d203b596e52cef0",
+      "size_bytes": 31608,
+      "register_count": 489,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0e2f079f71c4e94a6722ff31460ee244f78813b3ddd4394e7d203b596e52cef0",
+          "size_bytes": 31608,
+          "register_count": 489,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

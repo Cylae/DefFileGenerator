@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "MeierNT",
+  "range": "ADL-SR",
+  "updated_at": "2026-11-27T12:59:48+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_MeierNT_ADL-SR_Generic.csv": {
+      "file": "WebdynSunPM/SEN_MeierNT_ADL-SR_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "f6e4cb83ebb6f42702355a2a4afca320a5ff91205764b422c80a2588cc70f15a",
+      "size_bytes": 1231,
+      "register_count": 18,
+      "updated_at": "2026-11-27T12:59:48+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0edcdace364a358166699a0b232e78945d2c506648df1b965c2637a0c2ac350b",
+          "size_bytes": 1245,
+          "register_count": 18,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f6e4cb83ebb6f42702355a2a4afca320a5ff91205764b422c80a2588cc70f15a",
+          "size_bytes": 1231,
+          "register_count": 18,
+          "updated_at": "2026-11-27T12:59:48+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_MeierNT_ADL-SR_Generic.ini": {
+      "file": "WebdynSun/SEN_MeierNT_ADL-SR_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "635e450703dbc45133ed34112da8c7061dcc2e0a5a3ea56b3018dff424a4cbe4",
+      "size_bytes": 1551,
+      "register_count": 18,
+      "updated_at": "2026-11-27T12:59:48+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "42e1c41d4ce43879e74e643c419b6d354845d43860e8dc6551f155fe82ec7be2",
+          "size_bytes": 1565,
+          "register_count": 18,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "635e450703dbc45133ed34112da8c7061dcc2e0a5a3ea56b3018dff424a4cbe4",
+          "size_bytes": 1551,
+          "register_count": 18,
+          "updated_at": "2026-11-27T12:59:48+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

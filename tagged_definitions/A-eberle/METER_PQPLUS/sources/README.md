@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **A-eberle / METER_PQPLUS**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_A-eberle_METER_PQPLUS_Generic.csv` | `WebdynSun/MET_A-eberle_METER_PQPLUS_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_A-eberle_METER_PQPLUS_Generic.ini` | `WebdynSun` | `v1.0.0` | 60 | `b35bac4bc2856053` |
+| `WebdynSunPM/MET_A-eberle_METER_PQPLUS_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 60 | `7af718f92e311560` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_A-eberle_METER_PQPLUS_GENERIC.csv`
-- **WebdynSun (`.ini`)**: `MET_A-eberle_METER_PQPLUS_GENERIC.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_A-eberle_METER_PQPLUS_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_A-eberle_METER_PQPLUS_Generic.ini`
 
 ## Source Documents
 

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SAJ",
+  "range": "Legacy_sunTrioTL",
+  "updated_at": "2026-12-03T21:23:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SAJ_sunTrioTL.csv": {
+      "file": "WebdynSunPM/INV_SAJ_sunTrioTL.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6aa0427cf599ba7ea592f10f9ef3aedb89842c4662fd4f83f7944c05290a62a2",
+      "size_bytes": 1663,
+      "register_count": 45,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6aa0427cf599ba7ea592f10f9ef3aedb89842c4662fd4f83f7944c05290a62a2",
+          "size_bytes": 1663,
+          "register_count": 45,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SAJ_sunTrioTL.ini": {
+      "file": "WebdynSun/INV_SAJ_sunTrioTL.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "ad6bce7dd9e8b2afc97f5a7a1fbc9a06a367fca0debd808d598773d8998ce97c",
+      "size_bytes": 1782,
+      "register_count": 45,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ad6bce7dd9e8b2afc97f5a7a1fbc9a06a367fca0debd808d598773d8998ce97c",
+          "size_bytes": 1782,
+          "register_count": 45,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

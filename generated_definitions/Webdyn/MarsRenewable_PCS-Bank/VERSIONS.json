@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "MarsRenewable_PCS-Bank",
+  "updated_at": "2026-11-26T09:21:17+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_Webdyn_MarsRenewable_PCS-Bank_Generic.csv": {
+      "file": "WebdynSunPM/BAT_Webdyn_MarsRenewable_PCS-Bank_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "17a53feb3918d7dfa74bc7648eecaf15a41fad8e50180c7b6e01b532cee0b932",
+      "size_bytes": 6389,
+      "register_count": 87,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "17a53feb3918d7dfa74bc7648eecaf15a41fad8e50180c7b6e01b532cee0b932",
+          "size_bytes": 6389,
+          "register_count": 87,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_Webdyn_MarsRenewable_PCS-Bank_Generic.ini": {
+      "file": "WebdynSun/BAT_Webdyn_MarsRenewable_PCS-Bank_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "43b58207e7e41e61db26bda2b663b25ec54d866323c1934a6ab5a677ac920c03",
+      "size_bytes": 5495,
+      "register_count": 87,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "43b58207e7e41e61db26bda2b663b25ec54d866323c1934a6ab5a677ac920c03",
+          "size_bytes": 5495,
+          "register_count": 87,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

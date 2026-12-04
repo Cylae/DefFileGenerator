@@ -131,8 +131,8 @@ class TestSmaStpxLearning(unittest.TestCase):
 
         gen = Generator()
         files = [
-            find_definition_file(Path("production"), "INV_SMA_STP_X.csv"),
-            find_definition_file(Path("Definitions"), "INV_SMA_STP_X.csv"),
+            find_definition_file(Path("production"), "INV_SMA_Sunny_Tripower_X_Generic.csv"),
+            find_definition_file(Path("Definitions"), "INV_SMA_Sunny_Tripower_X_Generic.csv"),
         ]
 
         for p in files:
@@ -208,6 +208,50 @@ class TestSmaStpxLearning(unittest.TestCase):
                     expected_tag,
                     f"Key '{key}' learned tag is '{learned_tag}', expected '{expected_tag}'",
                 )
+
+    def test_parse_sma_stpx_v316_html_parameterlist(self) -> None:
+        """Verifies exact extraction of Sunny Tripower X V3.16.20.R HTML parameter list."""
+        from DefFileGenerator.sma_definitions_engine import parse_sma_parameterlist_html
+
+        html_src = Path("production/SMA/Sunny_Tripower_X/sources/parameterlist_fr_V3_16_20_R.html")
+        self.assertTrue(html_src.is_file(), f"Missing HTML source: {html_src}")
+
+        rows = parse_sma_parameterlist_html(html_src)
+        self.assertEqual(len(rows), 551)
+        by_addr = {r["address"]: r for r in rows}
+        self.assertEqual(by_addr["30005"]["tag"], "SERIAL")
+        self.assertEqual(by_addr["30775"]["tag"], "P_AC")
+        self.assertEqual(by_addr["31017_16"]["data_type"], "STRING")
+        self.assertEqual(by_addr["40631_32"]["data_type"], "STRING")
+        self.assertEqual(by_addr["41521"]["data_type"], "U32")
+        self.assertEqual(by_addr["44577"]["data_type"], "U32")
+        self.assertEqual(by_addr["40210"]["tag"], "CMD_P_ENA")
+        self.assertEqual(by_addr["40212"]["tag"], "CMD_P_AC_SET_ABS")
+        self.assertEqual(by_addr["40214"]["tag"], "CMD_P_AC_SET_PERCENT")
+
+    def test_parse_sma_html_malformed_and_cp1252_resilience(self) -> None:
+        """Verify HTML parser handles malformed unclosed cells and cp1252 without crashing."""
+        import tempfile
+
+        from DefFileGenerator.sma_definitions_engine import (
+            _to_clean_ascii,
+            parse_sma_parameterlist_html,
+        )
+
+        assert _to_clean_ascii("Température 25\u2103 10\u00b5A") == "Temperature 25degC 10uA"
+        with tempfile.TemporaryDirectory() as tmp:
+            bad_html = Path(tmp) / "bad.html"
+            bad_html.write_bytes(
+                (
+                    "<table><tr><td>Addr</td><td>Name</td></tr>"
+                    "<tr><td>30775<td>Puissance</td><td>RO</td><td>3</td><td>S32</td><td>FIX0</td><td>1</td><td>AC</td><td>Pac</td><td>W</td></tr>"
+                    "<tr><td>30775</td><td>Duplicate</td><td>RO</td><td>3</td><td>S32</td><td>FIX0</td><td>1</td><td>AC</td><td>Pac</td><td>W</td></tr>"
+                    "</table>"
+                ).encode("cp1252")
+            )
+            rows = parse_sma_parameterlist_html(bad_html)
+            assert len(rows) == 1
+            assert rows[0]["address"] == "30775"
 
 
 if __name__ == "__main__":

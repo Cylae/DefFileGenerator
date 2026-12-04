@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Legacy_AURORA_CENTRAL",
+  "updated_at": "2026-12-03T21:23:27+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_AURORA_CENTRAL.csv": {
+      "file": "WebdynSunPM/INV_ABB_AURORA_CENTRAL.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0338627ba14a502ba69a8001d287fdf64375fda5dcf4d9242ea71886d6eb3194",
+      "size_bytes": 78123,
+      "register_count": 1522,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0338627ba14a502ba69a8001d287fdf64375fda5dcf4d9242ea71886d6eb3194",
+          "size_bytes": 78123,
+          "register_count": 1522,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_AURORA_CENTRAL.ini": {
+      "file": "WebdynSun/INV_ABB_AURORA_CENTRAL.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3400d4e628ffaa2554b6235322f92c4f958928b73077aa03f63d074a9d64c98a",
+      "size_bytes": 82111,
+      "register_count": 1522,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3400d4e628ffaa2554b6235322f92c4f958928b73077aa03f63d074a9d64c98a",
+          "size_bytes": 82111,
+          "register_count": 1522,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

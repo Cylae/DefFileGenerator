@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **SNEF / Modbus**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_SNEF_Modbus_Generic.csv` | `WebdynSun/INV_SNEF_Modbus_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_SNEF_Modbus_Generic.ini` | `WebdynSun` | `v1.0.0` | 32 | `c60651a9473afaf9` |
+| `WebdynSunPM/INV_SNEF_Modbus_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 32 | `692d69d7fe254a69` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_SNEF_Modbus.csv`, `OTH_SNEF_Modbus.csv`
-- **WebdynSun (`.ini`)**: `INV_SNEF_Modbus.ini`, `OTH_SNEF_Modbus.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_SNEF_Modbus_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_SNEF_Modbus_Generic.ini`
 
 ## Source Documents
 

@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Atmoce / MC-MG**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/BAT_Atmoce_MC-MG_Generic.csv` | `WebdynSun/BAT_Atmoce_MC-MG_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/BAT_Atmoce_MC-MG_Generic.ini` | `WebdynSun` | `v1.0.0` | 42 | `27b492148bd920a8` |
+| `WebdynSunPM/BAT_Atmoce_MC-MG_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 47 | `381aa471f568d97a` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `BAT_Atmoce_MC-MG.csv`, `COM_Atmoce_MC-MG.csv`
-- **WebdynSun (`.ini`)**: `BAT_Atmoce_MC-MG.ini`, `COM_Atmoce_MC-MG.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/BAT_Atmoce_MC-MG_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/BAT_Atmoce_MC-MG_Generic.ini`
 
 ## Source Documents
 

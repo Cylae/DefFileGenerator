@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Lettel",
+  "range": "MCX4_34V",
+  "updated_at": "2026-11-27T13:04:34+00:00",
+  "sources": [
+    {
+      "filename": "mcx4-34v_table_modbus_en.pdf",
+      "size_bytes": 177596,
+      "sha256": "694c4b619ae9244103e5e9ad84a4ea75e4c3e304484c3482c9ef8b1121ee3ffc"
+    },
+    {
+      "filename": "mcx4-34v_table_modbus_fr.pdf",
+      "size_bytes": 174544,
+      "sha256": "59fb6837e9ff0078e86bce9c0fdb19ba39e69225e67ac6a09194acc32f9eafdc"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Lettel_MCX4_34V_Generic.csv": {
+      "file": "WebdynSunPM/MET_Lettel_MCX4_34V_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "9d61e4b854bacd9e8b860a8edf12035565e209a2b7fb413926b536923725d13c",
+      "size_bytes": 10710,
+      "register_count": 139,
+      "updated_at": "2026-11-27T13:04:34+00:00",
+      "sources": [
+        "mcx4-34v_table_modbus_en.pdf",
+        "mcx4-34v_table_modbus_fr.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f1ec26f83a37c629bc63cb3fb2857adeab0ec74c0e18041f847918bf9ddc7f45",
+          "size_bytes": 10726,
+          "register_count": 139,
+          "updated_at": "2026-11-26T09:21:23+00:00",
+          "sources": [
+            "mcx4-34v_table_modbus_en.pdf",
+            "mcx4-34v_table_modbus_fr.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "9d61e4b854bacd9e8b860a8edf12035565e209a2b7fb413926b536923725d13c",
+          "size_bytes": 10710,
+          "register_count": 139,
+          "updated_at": "2026-11-27T13:04:34+00:00",
+          "sources": [
+            "mcx4-34v_table_modbus_en.pdf",
+            "mcx4-34v_table_modbus_fr.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Lettel_MCX4_34V_Generic.ini": {
+      "file": "WebdynSun/MET_Lettel_MCX4_34V_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "fa5611e323065bbf0b88f03d960e86ee8fa6cd553ab71faa7ce6f12e7e1a3791",
+      "size_bytes": 9642,
+      "register_count": 102,
+      "updated_at": "2026-11-27T13:04:34+00:00",
+      "sources": [
+        "mcx4-34v_table_modbus_en.pdf",
+        "mcx4-34v_table_modbus_fr.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "fcf9375cfa6a869895da84b6cd1a42e4a7dc3064d20fc058b437e4cf9bdb9767",
+          "size_bytes": 9658,
+          "register_count": 102,
+          "updated_at": "2026-11-26T09:21:23+00:00",
+          "sources": [
+            "mcx4-34v_table_modbus_en.pdf",
+            "mcx4-34v_table_modbus_fr.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "fa5611e323065bbf0b88f03d960e86ee8fa6cd553ab71faa7ce6f12e7e1a3791",
+          "size_bytes": 9642,
+          "register_count": 102,
+          "updated_at": "2026-11-27T13:04:34+00:00",
+          "sources": [
+            "mcx4-34v_table_modbus_en.pdf",
+            "mcx4-34v_table_modbus_fr.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

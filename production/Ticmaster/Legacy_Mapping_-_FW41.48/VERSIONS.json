@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ticmaster",
+  "range": "Legacy_Mapping_-_FW41.48",
+  "updated_at": "2026-12-03T21:23:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Ticmaster_Mapping_-_FW41.48.csv": {
+      "file": "WebdynSunPM/OTH_Ticmaster_Mapping_-_FW41.48.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "d61d75ae640cf37c9807120dc948e50ae1d61e3d67d6767b01536b44f409bbcd",
+      "size_bytes": 5604,
+      "register_count": 76,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d61d75ae640cf37c9807120dc948e50ae1d61e3d67d6767b01536b44f409bbcd",
+          "size_bytes": 5604,
+          "register_count": 76,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Ticmaster_Mapping_-_FW41.48.ini": {
+      "file": "WebdynSun/OTH_Ticmaster_Mapping_-_FW41.48.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "476bc0b92ac135cdeffbba29dd31ff93ad24bc8b72518a17dfd1bf69651eec1d",
+      "size_bytes": 7299,
+      "register_count": 76,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "476bc0b92ac135cdeffbba29dd31ff93ad24bc8b72518a17dfd1bf69651eec1d",
+          "size_bytes": 7299,
+          "register_count": 76,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

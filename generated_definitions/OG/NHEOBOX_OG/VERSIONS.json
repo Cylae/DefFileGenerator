@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "OG",
+  "range": "NHEOBOX_OG",
+  "updated_at": "2026-11-26T09:21:13+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_OG_NHEOBOX_OG_Generic.csv": {
+      "file": "WebdynSunPM/MET_OG_NHEOBOX_OG_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6794a4d7c3abd8b378b837d71d608df9f70a12709c32223ac50ad7ed660aea9e",
+      "size_bytes": 6994,
+      "register_count": 96,
+      "updated_at": "2026-11-26T09:21:13+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6794a4d7c3abd8b378b837d71d608df9f70a12709c32223ac50ad7ed660aea9e",
+          "size_bytes": 6994,
+          "register_count": 96,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_OG_NHEOBOX_OG_Generic.ini": {
+      "file": "WebdynSun/MET_OG_NHEOBOX_OG_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "78741405fd9996eab0896c96fab630d86f6f9fd5d26370aa676d4f304ed7d957",
+      "size_bytes": 6044,
+      "register_count": 96,
+      "updated_at": "2026-11-26T09:21:13+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "78741405fd9996eab0896c96fab630d86f6f9fd5d26370aa676d4f304ed7d957",
+          "size_bytes": 6044,
+          "register_count": 96,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

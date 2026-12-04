@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "REPORT",
+  "updated_at": "2026-11-26T09:21:17+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Webdyn_REPORT_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Webdyn_REPORT_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "2cf3881d90f116939081bc4db5367ecba574ac8bdf934f537cd9e130524aa8ea",
+      "size_bytes": 441,
+      "register_count": 6,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2cf3881d90f116939081bc4db5367ecba574ac8bdf934f537cd9e130524aa8ea",
+          "size_bytes": 441,
+          "register_count": 6,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Webdyn_REPORT_Generic.ini": {
+      "file": "WebdynSun/OTH_Webdyn_REPORT_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b8c0456ca626cecbfb379a94d467f919b497a67bee139dd21843ad95b34030a8",
+      "size_bytes": 633,
+      "register_count": 6,
+      "updated_at": "2026-11-26T09:21:17+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b8c0456ca626cecbfb379a94d467f919b497a67bee139dd21843ad95b34030a8",
+          "size_bytes": 633,
+          "register_count": 6,
+          "updated_at": "2026-11-26T09:21:17+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

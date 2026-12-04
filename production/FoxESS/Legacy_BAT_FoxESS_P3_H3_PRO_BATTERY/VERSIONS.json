@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "FoxESS",
+  "range": "Legacy_BAT_FoxESS_P3_H3_PRO_BATTERY",
+  "updated_at": "2026-12-03T21:25:22+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_FoxESS_P3_H3_PRO_BATTERY.csv": {
+      "file": "WebdynSunPM/BAT_FoxESS_P3_H3_PRO_BATTERY.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0006086e6eb3e707f645aa63efe6c0e0e7556daf2a87dac28a89badc65a3f6a7",
+      "size_bytes": 63398,
+      "register_count": 893,
+      "updated_at": "2026-12-03T21:17:08+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0006086e6eb3e707f645aa63efe6c0e0e7556daf2a87dac28a89badc65a3f6a7",
+          "size_bytes": 63398,
+          "register_count": 893,
+          "updated_at": "2026-12-03T21:17:08+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_FoxESS_P3_H3_PRO_BATTERY.ini": {
+      "file": "WebdynSun/BAT_FoxESS_P3_H3_PRO_BATTERY.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "e96031946013be0a0c0997e84da6232276688a37ea291095d68a770fd143eb4d",
+      "size_bytes": 72019,
+      "register_count": 893,
+      "updated_at": "2026-12-03T21:25:22+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "900146b8ca2357637287c2a083b66726fb6aece475f436a116a868ee760eab97",
+          "size_bytes": 70334,
+          "register_count": 893,
+          "updated_at": "2026-12-03T21:17:08+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e96031946013be0a0c0997e84da6232276688a37ea291095d68a770fd143eb4d",
+          "size_bytes": 72019,
+          "register_count": 893,
+          "updated_at": "2026-12-03T21:25:22+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

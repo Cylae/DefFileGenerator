@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Bender",
+  "range": "ISO",
+  "updated_at": "2026-11-27T13:04:01+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_BENDER_ISO_Generic.csv": {
+      "file": "WebdynSunPM/MET_BENDER_ISO_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "e72b4cde5a884394460ea1168220f56b4194167e6ab6c3c18bdd1cb66ad93056",
+      "size_bytes": 1593,
+      "register_count": 26,
+      "updated_at": "2026-11-27T13:04:01+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7746fa18593c436f51d07b17529f5dc6f3e0ef7ab55a9ed6636ec3ed47948bcd",
+          "size_bytes": 1614,
+          "register_count": 26,
+          "updated_at": "2026-11-26T09:21:07+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e72b4cde5a884394460ea1168220f56b4194167e6ab6c3c18bdd1cb66ad93056",
+          "size_bytes": 1593,
+          "register_count": 26,
+          "updated_at": "2026-11-27T13:04:01+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_BENDER_ISO_Generic.ini": {
+      "file": "WebdynSun/MET_BENDER_ISO_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "baf8e27969f32dd31a596231550362b1caffa10f01b3dc69aedeb178bf9e320d",
+      "size_bytes": 1499,
+      "register_count": 26,
+      "updated_at": "2026-11-27T13:04:01+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0ce5a89e50867f48d9f4b98df18267bd270bb6f38737536ea1945bb234c9e435",
+          "size_bytes": 1520,
+          "register_count": 26,
+          "updated_at": "2026-11-26T09:21:07+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "baf8e27969f32dd31a596231550362b1caffa10f01b3dc69aedeb178bf9e320d",
+          "size_bytes": 1499,
+          "register_count": 26,
+          "updated_at": "2026-11-27T13:04:01+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

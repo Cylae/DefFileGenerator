@@ -1,52 +1,33 @@
 ===============================================================================
-FOXESS GAMMES P3 PRO & H3 PRO - DEFINITIONS WEBDYN SUNPM
+FOXESS - CATALOGUE EPURE MULTI-GAMMES WEBDYN SUNPM / WEBDYN SUN (ZERO DOUBLON)
 ===============================================================================
-Ce dossier regroupe l'ensemble des fichiers de definition WebdynSunPM pour les onduleurs
-commerciaux et hybrides FoxESS des gammes P3 Pro et H3 Pro.
+Ce dossier regroupe l'ensemble des 9 definitions officielles consolidees pour
+couvrir toutes les gammes d'onduleurs, compteurs, capteurs et batteries FoxESS
+sans aucun fichier en double.
 
-1. STRUCTURE DU DOSSIER :
+1. ARCHITECTURE CONSOLIDEE (9 DOSSIERS · 9 CSV · 9 INI) :
 -------------------------------------------------------------------------------
-* Sous-dossier Commun/ (Fichiers communs aux deux gammes P3 Pro & H3 Pro) :
-    - FOXESS_P3_H3_PRO_ALL_IN_ONE.csv (1 233 registres : Onduleur + Compteur + Batterie tout-en-un)
-    - FOXESS_P3_H3_PRO_INVERTER.csv   (285 registres : Onduleur commercial)
-    - FOXESS_P3_H3_PRO_METER.csv      (61 registres : Compteur de livraison)
-    - FOXESS_P3_H3_PRO_BATTERY.csv    (893 registres : Batterie haute tension & EMS)
-    - FoxESS_P3_H3_PRO.csv            (Alias historique Inverter)
-    - README.txt                      (Notice dediee aux definitions communes)
+1. H1_G1_AC1/WebdynSunPM/INV_FoxESS_H1_G1_AC1_Generic.csv (149 reg.)
+   -> Gammes : H1-G1, H1-LAN, AC1, AIO-H1, H1-US (EU + US split-phase)
+2. H1_G2_P1/WebdynSunPM/INV_FoxESS_H1_G2_P1_Generic.csv (59 reg.)
+   -> Gammes : H1-G2, AC1-G2, P1-E
+3. H3/WebdynSunPM/INV_FoxESS_H3_Generic.csv (58 reg.)
+   -> Gammes : H3 Standard, AC3, AIO-H3
+4. P3_H3_Smart_Common/WebdynSunPM/INV_FoxESS_P3_H3_Smart_Common_Generic.csv (154 reg.)
+   -> Gammes : P3 (P3-5.0..15.0-SH), H3 Smart, EVO, KH (KH7..KH10.5)
+5. P3_H3_Pro/WebdynSunPM/INV_FoxESS_P3_H3_Pro_Generic.csv (1 280 reg.)
+   -> Gammes : P3 Pro & H3 Pro Tout-en-Un (V1.05.05.00 complet : Onduleur 24 MPPT + Meter1/2 + CT1/2 + BMS1/2 + kWh + Load)
+6. R_Series/WebdynSunPM/INV_FoxESS_R_Series_Generic.csv (757 reg.)
+   -> Gammes : R75, R100, R110 (SunSpec 701 + 65000 Strings 1..32, sans lignes 'reserve')
+7. R_V_H3plus_GmaxPlus/WebdynSunPM/INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv (87 reg.)
+   -> Gammes : R-Series, V/VL, H3 Plus, G-MAX Plus (SunSpec V1.07 / V1.08)
+8. Battery_HV_ECS_EP_Mira/WebdynSunPM/BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv (62 reg.)
+   -> Gammes : ECS, EP5/EP11, Energy Cube, Mira, Mini-Qube MQ2200
+9. G_MAX/WebdynSunPM/BAT_FoxESS_G_MAX_Generic.csv (1 705 reg.)
+   -> Gammes : G-MAX 215 kWh C&I BESS (EMS, PCS, BMS, HVAC, securite incendie)
 
-* Sous-dossier P3_Pro/ (Cas specifique Gamme P3 Pro) :
-    - FOXESS_P3_PRO_INVERTER.csv (Modele : P3 Pro)
-    - FOXESS_P3_PRO_METER.csv    (Modele : P3 Pro)
-    - FOXESS_P3_PRO_BATTERY.csv  (Modele : P3 Pro)
-    - README.txt                 (Documentation dediee P3 Pro)
-
-* Sous-dossier H3_Pro/ (Cas specifique Gamme H3 Pro) :
-    - FOXESS_H3_PRO_INVERTER.csv (Modele : H3 Pro)
-    - FOXESS_H3_PRO_METER.csv    (Modele : H3 Pro)
-    - FOXESS_H3_PRO_BATTERY.csv  (Modele : H3 Pro)
-    - README.txt                 (Documentation dediee H3 Pro)
-
-* Fichiers racine :
-    - FOXESS_P3_H3_PRO_ALL_IN_ONE.csv (Tout-en-un 1 233 registres)
-    - FOXESS_P3_H3_PRO_INVERTER.csv, METER.csv, BATTERY.csv
-    - FOXESS_P3_PRO_*.csv, FOXESS_H3_PRO_*.csv
-    - README.txt, README.md
-    - RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md
-    - RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.json
-
-2. REPARTITION DES REGISTRES MODBUS :
+2. CONFORMITE WEBDYN :
 -------------------------------------------------------------------------------
-- Définition Tout-en-Un (ALL-IN-ONE) : 1 233 registres Modbus FC03 Holding.
-    * Regroupe Onduleur + Compteur + Batterie sans aucun conflit d'adresses.
-    * 127 Tags SunPM canoniques assignes.
-- Onduleur (Inverter) : 285 registres Modbus FC03 Holding (111 tags, 43 consignes, 24 alarmes).
-- Compteur (Meter) : 61 registres Modbus FC03 Holding (27 tags, 3 commandes, 1 alarme).
-- Batterie (Battery) : 893 registres Modbus FC03 Holding (18 tags, 692 consignes, 6 alarmes).
-
-3. CONFORMITE WEBDYN :
--------------------------------------------------------------------------------
-- Format : 11 colonnes separees par des points-virgules (;).
+- Format : 11 colonnes separees par des points-virgules (;), encodage UTF-8 sans BOM, CRLF.
 - Colonne 5 (ScaleFactor) : strictement vide.
-- Facteurs Ca / Cb : formatage a 6 decimales obligatoires (ex: 1.000000, 0.001000).
-- Adresses Modbus strictement croissantes, 0 doublon de tag canonique unique.
-===============================================================================
+- Chaque dossier contient egalement WebdynSun/*.ini (requetes <= 32 mots) et VERSIONS.json.

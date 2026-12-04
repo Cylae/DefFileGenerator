@@ -1,0 +1,88 @@
+Modbus;Battery;MarsEnergy;LocalController_PCS_Bank Generic;;;;;;;
+1;2;0;U16;;LC Alarm Summary [0=normal, 1=alarm];;1.000000;0.000000;;9
+2;2;1;U16;;PCS Alarm Summary [0=normal, 1=alarm];;1.000000;0.000000;;9
+3;2;2;U16;;Bank Alarm Summary [0=normal, 1=alarm];;1.000000;0.000000;;9
+4;2;3;U16;;Air Conditioning Alarm Summary [0=normal, 1=alarm];;1.000000;0.000000;;9
+5;4;0;U16;;PCS1 Operating Status [0=stopped, 1=running];;1.000000;0.000000;;4
+6;4;1;U16;;PCS Alarm Summary [0=normal, 1=alarm];;1.000000;0.000000;;9
+7;4;2;F32;;PCS1 AC Uab Line Voltage;U_AC_L1L2;1.000000;0.000000;V;4
+8;4;4;F32;;PCS1 AC Ubc Line Voltage;U_AC_L2L3;1.000000;0.000000;V;4
+9;4;6;F32;;PCS1 AC Uca Line Voltage;U_AC_L3L1;1.000000;0.000000;V;4
+10;4;8;F32;;PCS1 AC Phase A Current;I_AC_1;1.000000;0.000000;A;4
+11;4;10;F32;;PCS1 AC Phase B Current;I_AC_2;1.000000;0.000000;A;4
+12;4;12;F32;;PCS1 AC Phase C Current;I_AC_3;1.000000;0.000000;A;4
+13;4;14;F32;;PCS1 AC Frequency;FREQ;1.000000;0.000000;Hz;4
+14;4;16;F32;;PCS1 Total AC Active Power [+charge, -discharge];P_AC;1.000000;0.000000;kW;4
+15;4;18;F32;;PCS1 Total AC Reactive Power;Q_AC;1.000000;0.000000;kvar;4
+16;4;20;F32;;PCS1 Total AC Apparent Power;S_AC;1.000000;0.000000;kVA;4
+17;4;22;F32;;PCS1 Total AC Power Factor;PF;1.000000;0.000000;;4
+18;4;24;F32;;PCS1 Phase A AC Active Power;I_AC;1.000000;0.000000;kW;0
+19;4;26;F32;;PCS1 Phase B AC Active Power;P_AC_2;1.000000;0.000000;kW;0
+20;4;28;F32;;PCS1 Phase C AC Active Power;P_AC_3;1.000000;0.000000;kW;0
+21;4;30;F32;;PCS1 Phase A AC Reactive Power;Q_AC_1;1.000000;0.000000;kvar;0
+22;4;32;F32;;PCS1 Phase B AC Reactive Power;Q_AC_2;1.000000;0.000000;kvar;0
+23;4;34;F32;;PCS1 Phase C AC Reactive Power;Q_AC_3;1.000000;0.000000;kvar;0
+24;4;36;F32;;PCS1 Phase A AC Apparent Power;S_AC_1;1.000000;0.000000;kVA;0
+25;4;38;F32;;PCS1 Phase B AC Apparent Power;S_AC_2;1.000000;0.000000;kVA;0
+26;4;40;F32;;PCS1 Phase C AC Apparent Power;S_AC_3;1.000000;0.000000;kVA;0
+27;4;42;F32;;PCS1 Phase A AC Power Factor;PF_1;1.000000;0.000000;;0
+28;4;44;F32;;PCS1 Phase B AC Power Factor;PF_2;1.000000;0.000000;;0
+29;4;46;F32;;PCS1 Phase C AC Power Factor;PF_3;1.000000;0.000000;;0
+30;4;48;F32;;PCS1 IGBT Module Temperature;TEMP_CELL;1.000000;0.000000;C;4
+31;4;50;F32;;PCS1 Ambient Temperature;TEMP_AMB;1.000000;0.000000;C;4
+32;4;52;F32;;PCS1 Total AC Charging Energy;E_TOT;1.000000;0.000000;kWh;4
+33;4;54;F32;;PCS1 Total AC Discharging Energy;;1.000000;0.000000;kWh;4
+34;4;56;F32;;PCS1 Daily AC Charging Energy;E_DAY;1.000000;0.000000;kWh;4
+35;4;58;F32;;PCS1 Daily AC Discharging Energy;;1.000000;0.000000;kWh;4
+36;4;60;U32;;PCS1 Number of branches;;1.000000;0.000000;;4
+37;4;62;F32;;PCS1 Branch 1 DC Power;P_DC;1.000000;0.000000;kW;4
+38;4;64;F32;;PCS1 Branch 1 DC Voltage;U_DC;1.000000;0.000000;V;4
+39;4;66;F32;;PCS1 Branch 1 DC Current;I_DC;1.000000;0.000000;A;4
+40;4;68;F32;;PCS1 Branch 2 DC Power;;1.000000;0.000000;kW;0
+41;4;70;F32;;PCS1 Branch 2 DC Voltage;;1.000000;0.000000;V;0
+42;4;72;F32;;PCS1 Branch 2 DC Current;;1.000000;0.000000;A;0
+43;4;74;F32;;PCS1 Branch 3 DC Power;;1.000000;0.000000;kW;0
+44;4;76;F32;;PCS1 Branch 3 DC Voltage;;1.000000;0.000000;V;0
+45;4;78;F32;;PCS1 Branch 3 DC Current;;1.000000;0.000000;A;0
+46;4;80;F32;;PCS1 Branch 4 DC Power;;1.000000;0.000000;kW;0
+47;4;82;F32;;PCS1 Branch 4 DC Voltage;;1.000000;0.000000;V;0
+48;4;84;F32;;PCS1 Branch 4 DC Current;;1.000000;0.000000;A;0
+49;4;86;F32;;PCS1 Branch 5 DC Power;;1.000000;0.000000;kW;0
+50;4;88;F32;;PCS1 Branch 5 DC Voltage;;1.000000;0.000000;V;0
+51;4;90;F32;;PCS1 Branch 5 DC Current;;1.000000;0.000000;A;0
+52;4;92;F32;;PCS1 Branch 6 DC Power;;1.000000;0.000000;kW;0
+53;4;94;F32;;PCS1 Branch 6 DC Voltage;;1.000000;0.000000;V;0
+54;4;96;F32;;PCS1 Branch 6 DC Current;;1.000000;0.000000;A;0
+55;4;100;U16;;PCS2 Operating Status [0=stopped, 1=running];;1.000000;0.000000;;0
+56;4;200;U16;;PCS3 Operating Status [0=stopped, 1=running];;1.000000;0.000000;;0
+57;4;4900;U16;;PCS50 Operating Status [0=stopped, 1=running];;1.000000;0.000000;;0
+58;4;5000;F32;;Bank1 Bank Voltage;;1.000000;0.000000;V;4
+59;4;5002;F32;;Bank1 Bank Current;;1.000000;0.000000;A;4
+60;4;5004;F32;;Bank1 Bank SOC;SOC;1.000000;0.000000;%;4
+61;4;5006;F32;;Bank1 Bank SOH;SOH;1.000000;0.000000;%;4
+62;4;5008;F32;;Bank1 Bank Insulation Resistance;R_ISO;1.000000;0.000000;Ohm;4
+63;4;5010;F32;;Bank1 Bank Available Charge Energy;;1.000000;0.000000;kWh;4
+64;4;5012;F32;;Bank1 Bank Available Discharge Energy;;1.000000;0.000000;kWh;4
+65;4;5014;F32;;Bank1 System Allowed Maximum Charge Current;;1.000000;0.000000;A;4
+66;4;5016;F32;;Bank1 System Allowed Maximum Discharge Current;;1.000000;0.000000;A;4
+67;4;5018;F32;;Bank1 Today's Charge Energy;;1.000000;0.000000;kWh;4
+68;4;5020;F32;;Bank1 Today's Discharge Energy;;1.000000;0.000000;kWh;4
+69;4;5022;F32;;Bank1 Accumulated Charge Energy;;1.000000;0.000000;kWh;4
+70;4;5024;F32;;Bank1 Accumulated Discharge Energy;;1.000000;0.000000;kWh;4
+71;4;5100;F32;;Bank2 Bank Voltage;;1.000000;0.000000;V;0
+72;4;5200;F32;;Bank3 Bank Voltage;;1.000000;0.000000;V;0
+73;4;9900;F32;;Bank50 Bank Voltage;;1.000000;0.000000;V;0
+74;4;20006;U16;;DIO1 DI-1 (crash-stop) [0=normal, 1=alarm];;1.000000;0.000000;;9
+75;4;20007;U16;;DIO1 DI-2 (Surge fault feedback) [0=normal, 1=alarm];;1.000000;0.000000;;9
+76;4;20008;U16;;DIO1 DI-3 (PCS Discharge/Charge Status) [0=normal, 1=alarm];;1.000000;0.000000;;9
+77;4;20009;U16;;DIO1 DI-4 (Water Cooling) [0=normal, 1=alarm];;1.000000;0.000000;;9
+78;4;20010;U16;;DIO1 DI-5 (Aerosol spraying) [0=normal, 1=alarm];;1.000000;0.000000;;9
+79;4;20011;U16;;DIO1 DI-6 (KA1-KA6 Contactor Monitoring) [0=normal, 1=alarm];;1.000000;0.000000;;9
+80;4;20014;U16;;DIO1 DI-9 (Temperature feedback) [1=normal, 0=alarm];TEMP;1.000000;0.000000;;9
+81;4;20015;U16;;DIO1 DI-10 (Smoke feedback) [1=normal, 0=alarm];;1.000000;0.000000;;9
+82;4;20016;U16;;DIO1 DI-11 (AC side entrance guard) [1=normal, 0=alarm];;1.000000;0.000000;;9
+83;4;20017;U16;;DIO1 DI-12 (DC side entrance guard) [1=normal, 0=alarm];;1.000000;0.000000;;9
+84;4;20018;U16;;DIO1 DI-13 (Exhaust Fan Feedback) [1=normal, 0=alarm];;1.000000;0.000000;;9
+85;4;20019;U16;;DIO1 DO-1 (Running Indicator) [0=off, 1=on];;1.000000;0.000000;;4
+86;4;20020;U16;;DIO1 DO-2 (Fault Indicator) [0=off, 1=on];;1.000000;0.000000;;9
+87;4;20021;U16;;DIO1 DO-3 (Intermediate relay) [0=off, 1=on];;1.000000;0.000000;;4

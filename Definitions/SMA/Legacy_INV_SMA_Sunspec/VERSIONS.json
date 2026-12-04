@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SMA",
+  "range": "Legacy_INV_SMA_Sunspec",
+  "updated_at": "2026-12-03T21:18:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SMA_Sunspec.csv": {
+      "file": "WebdynSunPM/INV_SMA_Sunspec.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "27aa58f54f0d9cb9e50f8f4590b6d4ec07570e29a1cc604d04511440887dd2c8",
+      "size_bytes": 1932,
+      "register_count": 29,
+      "updated_at": "2026-12-03T21:18:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "27aa58f54f0d9cb9e50f8f4590b6d4ec07570e29a1cc604d04511440887dd2c8",
+          "size_bytes": 1932,
+          "register_count": 29,
+          "updated_at": "2026-12-03T21:18:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SMA_Sunspec.ini": {
+      "file": "WebdynSun/INV_SMA_Sunspec.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "26d3a08d284626260d829356432d56ca6870a87746785a885fc7d620ef6dfd68",
+      "size_bytes": 1771,
+      "register_count": 29,
+      "updated_at": "2026-12-03T21:18:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "26d3a08d284626260d829356432d56ca6870a87746785a885fc7d620ef6dfd68",
+          "size_bytes": 1771,
+          "register_count": 29,
+          "updated_at": "2026-12-03T21:18:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

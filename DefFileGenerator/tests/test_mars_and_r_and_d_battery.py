@@ -5,12 +5,14 @@ and R&D production definition files (INV_HUAWEI_V4 reference benchmark).
 
 import glob
 import os
+from pathlib import Path
 
 import pytest
 
 from DefFileGenerator.def_gen import Generator
+from DefFileGenerator.io_utils import find_definition_file
 
-WORKSPACE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+WORKSPACE_DIR = Path(__file__).resolve().parents[2]
 BIBLE_DIR = r"G:\My Drive\08092026\DEF_PM_R&D"
 HUAWEI_REF = os.path.join(BIBLE_DIR, "INV", "HUAWEI", "INV_HUAWEI_V4.csv")
 
@@ -29,15 +31,11 @@ def test_huawei_v4_reference_conformance():
 
 
 def _get_target_csv(filename: str) -> str:
-    for sub in ("MarsRenewable_Definitions", "generated_definitions", ""):
-        path = (
-            os.path.join(WORKSPACE_DIR, sub, filename)
-            if sub
-            else os.path.join(WORKSPACE_DIR, filename)
-        )
-        if os.path.exists(path):
-            return path
-    return os.path.join(WORKSPACE_DIR, filename)
+    for catalog in ("MarsRenewable_Definitions", "generated_definitions"):
+        path = find_definition_file(WORKSPACE_DIR / catalog, filename)
+        if path.is_file():
+            return str(path)
+    return str(WORKSPACE_DIR / filename)
 
 
 def test_mars_local_controller_slave1_strict_validation():

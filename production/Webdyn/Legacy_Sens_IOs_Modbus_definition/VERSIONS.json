@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "Legacy_Sens_IOs_Modbus_definition",
+  "updated_at": "2026-12-03T21:23:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Webdyn_Sens_IOs_Modbus_definition.csv": {
+      "file": "WebdynSunPM/OTH_Webdyn_Sens_IOs_Modbus_definition.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "adeaf69d804a2f6b9a8a63cb639d26e9646dae78b510337524652feb91614091",
+      "size_bytes": 1570,
+      "register_count": 28,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "adeaf69d804a2f6b9a8a63cb639d26e9646dae78b510337524652feb91614091",
+          "size_bytes": 1570,
+          "register_count": 28,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Webdyn_Sens_IOs_Modbus_definition.ini": {
+      "file": "WebdynSun/OTH_Webdyn_Sens_IOs_Modbus_definition.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2a975dade62e50aea8931a09c7942af4f360674db9c7d0e3389d3fcdc3bbef05",
+      "size_bytes": 1779,
+      "register_count": 28,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2a975dade62e50aea8931a09c7942af4f360674db9c7d0e3389d3fcdc3bbef05",
+          "size_bytes": 1779,
+          "register_count": 28,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

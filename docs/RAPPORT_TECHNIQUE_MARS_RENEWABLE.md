@@ -151,7 +151,7 @@ Résultat d'exécution :
 ## 5. Politique de Sécurité et Déploiement Réseau
 
 Conformément à la directive stipulée dans le fichier [`AGENTS.md`](file:///c:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/AGENTS.md) :
-> *Toujours demander confirmation explicite à l'utilisateur avant d'écrire, modifier, écraser ou supprimer tout fichier situé sur le partage réseau commun (`\\WDN-FILES.WEBDYN.COM`).*
+> *Utiliser le partage réseau exclusivement en lecture et conserver les fichiers de travail et les livrables sur un stockage local. Partage de référence (`\\WDN-FILES.WEBDYN.COM`).*
 
 Les fichiers générés sont actuellement stockés et sécurisés localement dans :
 - `generated_definitions/`

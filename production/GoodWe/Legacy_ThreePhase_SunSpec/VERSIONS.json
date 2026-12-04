@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "range": "Legacy_ThreePhase_SunSpec",
+  "updated_at": "2026-12-03T21:16:47+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Goodwe_ThreePhase_SunSpec.csv": {
+      "file": "WebdynSunPM/INV_Goodwe_ThreePhase_SunSpec.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "810bf54466622bc8557f3189baf7c27ac0214fca85117cf3ad721c6e2ae32f66",
+      "size_bytes": 2002,
+      "register_count": 29,
+      "updated_at": "2026-12-03T21:16:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "810bf54466622bc8557f3189baf7c27ac0214fca85117cf3ad721c6e2ae32f66",
+          "size_bytes": 2002,
+          "register_count": 29,
+          "updated_at": "2026-12-03T21:16:47+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Goodwe_ThreePhase_SunSpec.ini": {
+      "file": "WebdynSun/INV_Goodwe_ThreePhase_SunSpec.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "eb122d718a001f1ff8316f1a115fe7b3ec85d2956a7547f44d838d691d0ea46d",
+      "size_bytes": 2157,
+      "register_count": 29,
+      "updated_at": "2026-12-03T21:16:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "eb122d718a001f1ff8316f1a115fe7b3ec85d2956a7547f44d838d691d0ea46d",
+          "size_bytes": 2157,
+          "register_count": 29,
+          "updated_at": "2026-12-03T21:16:47+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

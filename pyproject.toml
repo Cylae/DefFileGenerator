@@ -11,12 +11,15 @@ requires-python = ">=3.11"
 license = "MIT"
 authors = [{name = "Cylae"}]
 dependencies = [
+  "anyio>=4",
   "customtkinter>=6.0",
   "darkdetect>=0.8",
   "defusedxml>=0.7",
+  "httpx>=0.27",
   "lxml>=4.9",
   "openpyxl>=3.1",
   "pdfplumber>=0.10",
+  "pydantic>=2",
   "xlrd>=2.0.2",
 ]
 
@@ -29,7 +32,6 @@ web = [
   "fastapi>=0.110",
   "uvicorn>=0.28",
   "python-multipart>=0.0.9",
-  "httpx>=0.27",
 ]
 dev = [
   "pytest>=8",

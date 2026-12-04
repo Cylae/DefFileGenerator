@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **SofarSolar / Copie_de**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_SofarSolar_Copie_de_Generic.csv` | `WebdynSun/INV_SofarSolar_Copie_de_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_SofarSolar_Copie_de_Generic.ini` | `WebdynSun` | `v1.0.0` | 152 | `dfb400646a76ddf1` |
+| `WebdynSunPM/INV_SofarSolar_Copie_de_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 154 | `88846decee7694f0` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_SofarSolar_Copie_de_SOFAR_Modbus_Protocol_G3_2024-06-06_1.29_en-INT.csv`
-- **WebdynSun (`.ini`)**: `INV_SofarSolar_Copie_de_SOFAR_Modbus_Protocol_G3_2024-06-06_1.29_en-INT.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_SofarSolar_Copie_de_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_SofarSolar_Copie_de_Generic.ini`
 
 ## Source Documents
 

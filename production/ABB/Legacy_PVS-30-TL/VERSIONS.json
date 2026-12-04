@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Legacy_PVS-30-TL",
+  "updated_at": "2026-12-03T21:23:27+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_PVS-30-TL.csv": {
+      "file": "WebdynSunPM/INV_ABB_PVS-30-TL.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5306fe7f3e04ed7fe676a8689df35b92f01b0e3c95d76a8997bc130d899a9f8b",
+      "size_bytes": 59093,
+      "register_count": 956,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5306fe7f3e04ed7fe676a8689df35b92f01b0e3c95d76a8997bc130d899a9f8b",
+          "size_bytes": 59093,
+          "register_count": 956,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_PVS-30-TL.ini": {
+      "file": "WebdynSun/INV_ABB_PVS-30-TL.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "20c92a65de7a789512f72e57a53b3c03decc12239ac09512898cf28742284786",
+      "size_bytes": 62293,
+      "register_count": 950,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "20c92a65de7a789512f72e57a53b3c03decc12239ac09512898cf28742284786",
+          "size_bytes": 62293,
+          "register_count": 950,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

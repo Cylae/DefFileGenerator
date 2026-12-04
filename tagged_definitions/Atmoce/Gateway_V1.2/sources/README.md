@@ -1,13 +1,27 @@
-# ATMOCE - Gateway_V1.2 Sources
+# Atmoce - Gateway_V1.2 Sources
 
-Source documentation and traceability manifest for **ATMOCE / Gateway_V1.2**.
+Source documentation and traceability manifest for **Atmoce / Gateway_V1.2**.
+
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Atmoce Gateway Modbus_Protocol Interface Description 1.2.pdf` | 548537 | `a566ea4c8a2351ada6a698363e63aed7b71fb2f478bd08aa9167c83c6cacaf9e` | `WebdynSunPM/COM_ATMOCE_Gateway_V1.2_Generic.csv` | `WebdynSun/COM_ATMOCE_Gateway_V1.2_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/COM_ATMOCE_Gateway_V1.2_Generic.ini` | `WebdynSun` | `v1.0.0` | 42 | `287548992691ee79` |
+| `WebdynSunPM/COM_ATMOCE_Gateway_V1.2_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 47 | `8c301144c915a38f` |
 
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `COM_ATMOCE_Gateway_V1.2_WebdynSunPM_COMPLET.csv`
-- **WebdynSun (`.ini`)**: `COM_ATMOCE_Gateway_V1.2_WebdynSunPM_COMPLET.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/COM_ATMOCE_Gateway_V1.2_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/COM_ATMOCE_Gateway_V1.2_Generic.ini`
 
 ## Source Documents
 
-Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
-No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+| File | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `Atmoce Gateway Modbus_Protocol Interface Description 1.2.pdf` | 548537 | `a566ea4c8a2351ada6a698363e63aed7b71fb2f478bd08aa9167c83c6cacaf9e` |

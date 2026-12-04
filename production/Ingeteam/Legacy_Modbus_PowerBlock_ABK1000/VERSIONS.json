@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ingeteam",
+  "range": "Legacy_Modbus_PowerBlock_ABK1000",
+  "updated_at": "2026-12-03T21:23:31+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Ingeteam_Modbus_PowerBlock_ABK1000.csv": {
+      "file": "WebdynSunPM/INV_Ingeteam_Modbus_PowerBlock_ABK1000.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7daa7c6f1a75f1a52c3880c7ec062b801f87fbc50a88b2fa574610a2a4bef275",
+      "size_bytes": 4322,
+      "register_count": 76,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7daa7c6f1a75f1a52c3880c7ec062b801f87fbc50a88b2fa574610a2a4bef275",
+          "size_bytes": 4322,
+          "register_count": 76,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Ingeteam_Modbus_PowerBlock_ABK1000.ini": {
+      "file": "WebdynSun/INV_Ingeteam_Modbus_PowerBlock_ABK1000.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e713e3a01ed5146e38f06bb3cc82ae6a82f804ef17d73f108cc190d2e65edf33",
+      "size_bytes": 4229,
+      "register_count": 76,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e713e3a01ed5146e38f06bb3cc82ae6a82f804ef17d73f108cc190d2e65edf33",
+          "size_bytes": 4229,
+          "register_count": 76,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

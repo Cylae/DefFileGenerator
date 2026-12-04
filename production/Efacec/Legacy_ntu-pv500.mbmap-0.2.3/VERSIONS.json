@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Efacec",
+  "range": "Legacy_ntu-pv500.mbmap-0.2.3",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Efacec_ntu-pv500.mbmap-0.2.3.csv": {
+      "file": "WebdynSunPM/OTH_Efacec_ntu-pv500.mbmap-0.2.3.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "ae345868acc2e9a685584c4b565cbc3ff883f1b980e26683f5deaf8829154d7e",
+      "size_bytes": 8573,
+      "register_count": 156,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ae345868acc2e9a685584c4b565cbc3ff883f1b980e26683f5deaf8829154d7e",
+          "size_bytes": 8573,
+          "register_count": 156,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Efacec_ntu-pv500.mbmap-0.2.3.ini": {
+      "file": "WebdynSun/OTH_Efacec_ntu-pv500.mbmap-0.2.3.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4fc7a59249d946b430248f86f947578c3e066615411e45408c627ef34bfd8704",
+      "size_bytes": 9070,
+      "register_count": 156,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4fc7a59249d946b430248f86f947578c3e066615411e45408c627ef34bfd8704",
+          "size_bytes": 9070,
+          "register_count": 156,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

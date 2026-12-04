@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolarEdge",
+  "range": "SolarEdge_FromIndia",
+  "updated_at": "2026-11-26T09:21:27+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_SolarEdge_SolarEdge_FromIndia_Generic.csv": {
+      "file": "WebdynSunPM/OTH_SolarEdge_SolarEdge_FromIndia_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "3853672113486ce175660d021f7b522dbb5f4777cc7837b3ce471dc68240c3c6",
+      "size_bytes": 2073,
+      "register_count": 38,
+      "updated_at": "2026-11-26T09:21:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3853672113486ce175660d021f7b522dbb5f4777cc7837b3ce471dc68240c3c6",
+          "size_bytes": 2073,
+          "register_count": 38,
+          "updated_at": "2026-11-26T09:21:27+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_SolarEdge_SolarEdge_FromIndia_Generic.ini": {
+      "file": "WebdynSun/OTH_SolarEdge_SolarEdge_FromIndia_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "94eb1fcea69eeb5263c14c2ef41097082551f4cf0f4238c708fc609d4f1725b6",
+      "size_bytes": 1828,
+      "register_count": 38,
+      "updated_at": "2026-11-26T09:21:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "94eb1fcea69eeb5263c14c2ef41097082551f4cf0f4238c708fc609d4f1725b6",
+          "size_bytes": 1828,
+          "register_count": 38,
+          "updated_at": "2026-11-26T09:21:27+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

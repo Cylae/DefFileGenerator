@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Emu",
+  "range": "Legacy_EMUELECTRONIC_EMUPROFESSIONAL",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Emu_EMUELECTRONIC_EMUPROFESSIONAL.csv": {
+      "file": "WebdynSunPM/MET_Emu_EMUELECTRONIC_EMUPROFESSIONAL.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "bb1f96bb8e4f111bbac1c77285a5a8c3681dd72128cd810922a3abccf9f93bff",
+      "size_bytes": 11479,
+      "register_count": 177,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bb1f96bb8e4f111bbac1c77285a5a8c3681dd72128cd810922a3abccf9f93bff",
+          "size_bytes": 11479,
+          "register_count": 177,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Emu_EMUELECTRONIC_EMUPROFESSIONAL.ini": {
+      "file": "WebdynSun/MET_Emu_EMUELECTRONIC_EMUPROFESSIONAL.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4d5b0a6f7651dc7bb6cb99fc2c17b6e5e5ab244157427fe000855f628efd9f36",
+      "size_bytes": 9875,
+      "register_count": 103,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4d5b0a6f7651dc7bb6cb99fc2c17b6e5e5ab244157427fe000855f628efd9f36",
+          "size_bytes": 9875,
+          "register_count": 103,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -2,13 +2,25 @@
 
 Source documentation and traceability manifest for **Webdyn / M200-03**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/SEN_Webdyn_M200-03_Generic.csv` | `WebdynSun/SEN_Webdyn_M200-03_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/SEN_Webdyn_M200-03_Generic.ini` | `WebdynSun` | `v1.0.0` | 1 | `2f77a67318d49840` |
+| `WebdynSunPM/SEN_Webdyn_M200-03_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 1 | `3083419fc22d7628` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `SEN_Webdyn_M200-03.csv`
-- **WebdynSun (`.ini`)**: `SEN_Webdyn_M200-03.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/SEN_Webdyn_M200-03_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/SEN_Webdyn_M200-03_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `600203306 - Pyranomètre Classe A - Communication Protocol (MODBUS-RTU).pdf` | 190139 | `0c196baff9d8ea9474f6910fa9811dfeb3ebf7ff43f58a4d2cf062063e49af6e` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

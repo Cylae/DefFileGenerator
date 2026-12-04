@@ -1,0 +1,207 @@
+Modbus;Meter;Universal;Algodue_UPM209 Generic;;;;;;;
+1;3;4096;F32;;Phase 1-N voltage;U_AC_1;1.000000;0.000000;V;4
+2;3;4098;F32;;Phase 2-N voltage;U_AC_2;1.000000;0.000000;V;4
+3;3;4100;F32;;Phase 3-N voltage;U_AC_3;1.000000;0.000000;V;4
+4;3;4102;F32;;Line 12 voltage;;1.000000;0.000000;V;4
+5;3;4104;F32;;Line 23 voltage;;1.000000;0.000000;V;4
+6;3;4106;F32;;Line 31 voltage;;1.000000;0.000000;V;4
+7;3;4108;F32;;System voltage;;1.000000;0.000000;V;4
+8;3;4110;F32;;Phase 1 current;I_AC_1;1.000000;0.000000;A;4
+9;3;4112;F32;;Phase 2 current;I_AC_2;1.000000;0.000000;A;4
+10;3;4114;F32;;Phase 3 current;I_AC_3;1.000000;0.000000;A;4
+11;3;4116;F32;;Neutral current;;1.000000;0.000000;A;4
+12;3;4118;F32;;System current;;1.000000;0.000000;A;4
+13;3;4120;F32;;Phase 1 active power;P_AC_1;1.000000;0.000000;W;4
+14;3;4122;F32;;Phase 2 active power;P_AC_2;1.000000;0.000000;W;4
+15;3;4124;F32;;Phase 3 active power;P_AC_3;1.000000;0.000000;W;4
+16;3;4126;F32;;System active power;P_AC;1.000000;0.000000;W;4
+17;3;4128;F32;;Phase 1 apparent power;S_AC_1;1.000000;0.000000;VA;4
+18;3;4130;F32;;Phase 2 apparent power;S_AC_2;1.000000;0.000000;VA;4
+19;3;4132;F32;;Phase 3 apparent power;S_AC_3;1.000000;0.000000;VA;4
+20;3;4134;F32;;System apparent power;S_AC;1.000000;0.000000;VA;4
+21;3;4136;F32;;Phase 1 reactive power;Q_AC_1;1.000000;0.000000;var;4
+22;3;4138;F32;;Phase 2 reactive power;Q_AC_2;1.000000;0.000000;var;4
+23;3;4140;F32;;Phase 3 reactive power;Q_AC_3;1.000000;0.000000;var;4
+24;3;4142;F32;;System reactive power;Q_AC;1.000000;0.000000;var;4
+25;3;4144;F32;;Phase 1 power factor;PF_1;1.000000;0.000000;;4
+26;3;4146;F32;;Phase 2 power factor;PF_2;1.000000;0.000000;;4
+27;3;4148;F32;;Phase 3 power factor;PF_3;1.000000;0.000000;;4
+28;3;4150;F32;;System power factor;PF;1.000000;0.000000;;4
+29;3;4152;F32;;Phase 1 DPF;;1.000000;0.000000;;4
+30;3;4154;F32;;Phase 2 DPF;;1.000000;0.000000;;4
+31;3;4156;F32;;Phase 3 DPF;;1.000000;0.000000;;4
+32;3;4158;F32;;Phase 1 tangent;;1.000000;0.000000;;4
+33;3;4160;F32;;Phase 2 tangent;;1.000000;0.000000;;4
+34;3;4162;F32;;Phase 3 tangent;;1.000000;0.000000;;4
+35;3;4164;F32;;System tangent;;1.000000;0.000000;;4
+36;3;4166;F32;;Phase 1-N voltage THD;;1.000000;0.000000;%;4
+37;3;4168;F32;;Phase 2-N voltage THD;;1.000000;0.000000;%;4
+38;3;4170;F32;;Phase 3-N voltage THD;;1.000000;0.000000;%;4
+39;3;4172;F32;;Line 12 voltage THD;;1.000000;0.000000;%;4
+40;3;4174;F32;;Line 23 voltage THD;;1.000000;0.000000;%;4
+41;3;4176;F32;;Line 31 voltage THD;;1.000000;0.000000;%;4
+42;3;4178;F32;;Phase 1 current THD;;1.000000;0.000000;%;4
+43;3;4180;F32;;Phase 2 current THD;;1.000000;0.000000;%;4
+44;3;4182;F32;;Phase 3 current THD;;1.000000;0.000000;%;4
+45;3;4184;F32;;Neutral current THD;;1.000000;0.000000;%;4
+46;3;4186;F32;;Frequency;FREQ;1.000000;0.000000;Hz;4
+47;3;4188;F32;;Phase sequence;;1.000000;0.000000;;4
+48;3;4190;F32;;Installation hourcounter;;1.000000;0.000000;h;4
+49;3;4192;F32;;Measurement hourcounter;;1.000000;0.000000;h;4
+50;3;5120;F32;;Phase 1 imported active energy;E_IMP;1.000000;0.000000;Wh;4
+51;3;5122;F32;;Phase 1 exported active energy;E_EXP;1.000000;0.000000;Wh;4
+52;3;5124;F32;;Phase 2 imported active energy;;1.000000;0.000000;Wh;4
+53;3;5126;F32;;Phase 2 exported active energy;;1.000000;0.000000;Wh;4
+54;3;5128;F32;;Phase 3 imported active energy;;1.000000;0.000000;Wh;4
+55;3;5130;F32;;Phase 3 exported active energy;;1.000000;0.000000;Wh;4
+56;3;5132;F32;;System imported active energy;;1.000000;0.000000;Wh;4
+57;3;5134;F32;;System exported active energy;;1.000000;0.000000;Wh;4
+58;3;5136;F32;;Balance of system active energy (imp-exp);;1.000000;0.000000;Wh;4
+59;3;5190;F32;;Balance of system apparent energy (BAL-C + BAL-L);;1.000000;0.000000;Vah;4
+60;3;5192;F32;;Phase 1 imported capacitive reactive energy;;1.000000;0.000000;varh;4
+61;3;5194;F32;;Phase 1 exported capacitive reactive energy;;1.000000;0.000000;varh;4
+62;3;5196;F32;;Phase 1 imported inductive reactive energy;;1.000000;0.000000;varh;4
+63;3;5198;F32;;Phase 1 exported inductive reactive energy;;1.000000;0.000000;varh;4
+64;3;5200;F32;;Phase 2 imported capacitive reactive energy;;1.000000;0.000000;varh;4
+65;3;5202;F32;;Phase 2 exported capacitive reactive energy;;1.000000;0.000000;varh;4
+66;3;5204;F32;;Phase 2 imported inductive reactive energy;;1.000000;0.000000;varh;4
+67;3;5206;F32;;Phase 2 exported inductive reactive energy;;1.000000;0.000000;varh;4
+68;3;5208;F32;;Phase 3 imported capacitive reactive energy;;1.000000;0.000000;varh;4
+69;3;5210;F32;;Phase 3 exported capacitive reactive energy;;1.000000;0.000000;varh;4
+70;3;5212;F32;;Phase 3 imported inductive reactive energy;;1.000000;0.000000;varh;4
+71;3;5214;F32;;Phase 3 exported inductive reactive energy;;1.000000;0.000000;varh;4
+72;3;5216;F32;;System imported capacitive reactive energy;;1.000000;0.000000;varh;4
+73;3;5218;F32;;System exported capacitive reactive energy;;1.000000;0.000000;varh;4
+74;3;5220;F32;;System imported inductive reactive energy;;1.000000;0.000000;varh;4
+75;3;5222;F32;;System exported inductive reactive energy;;1.000000;0.000000;varh;4
+76;3;5224;F32;;Balance of system capacitive reactive en. (imp-exp);;1.000000;0.000000;varh;4
+77;3;5226;F32;;Balance of system inductive reactive en. (imp-exp);;1.000000;0.000000;varh;4
+78;3;5228;F32;;Balance of system reactive energy (BAL-C + BAL-L);;1.000000;0.000000;varh;4
+79;3;8192_12;STRING;;Serial number;SERIAL;1.000000;0.000000;;4
+80;3;8198;U32;;Firmware release;;1.000000;0.000000;;4
+81;3;8200;U32;;Hardware version;;1.000000;0.000000;;4
+82;3;8202;U32;;Model;MODEL;1.000000;0.000000;;4
+83;3;8204;U32;;COM features;;1.000000;0.000000;;4
+84;3;8206;U32;;Reserved;;1.000000;0.000000;;0
+85;3;8208;U32;;Digital output number;;1.000000;0.000000;;4
+86;3;8210;U32;;Reserved;;1.000000;0.000000;;0
+87;3;8212;U32;;Reserved;;1.000000;0.000000;;0
+88;3;8214;U32;;Calibration date;;1.000000;0.000000;;4
+89;3;8216;U32;;Reserved;;1.000000;0.000000;;0
+90;3;8218;U32;;Reserved;;1.000000;0.000000;;0
+91;3;8220;U32;;Error code;;1.000000;0.000000;;9
+92;3;8230;U32;;MODBUS address;UNIT_ID;1.000000;0.000000;;4
+93;3;8232;U32;;Communication speed;;1.000000;0.000000;;4
+94;3;8234;U32;;MODBUS mode;;1.000000;0.000000;;4
+95;3;8236;U32;;Phase 1 current full scale;;1.000000;0.000000;;4
+96;3;8238;U32;;Phase 1 CT secondary;;1.000000;0.000000;;4
+97;3;8240;U32;;Phase 2 current full scale;;1.000000;0.000000;;4
+98;3;8242;U32;;Phase 2 CT secondary;;1.000000;0.000000;;4
+99;3;8244;U32;;Phase 3 current full scale;;1.000000;0.000000;;4
+100;3;8246;U32;;Phase 3 CT secondary;;1.000000;0.000000;;4
+101;3;8248;U32;;PT primary;;1.000000;0.000000;;4
+102;3;8250;U32;;PT secondary;;1.000000;0.000000;;4
+103;3;8252;U32;;Wiring mode;;1.000000;0.000000;;4
+104;4;1;U16;;Phase 1-N voltage;;1.000000;0.000000;V;4
+105;4;2;U16;;Phase 2-N voltage;;1.000000;0.000000;V;4
+106;4;3;U16;;Phase 3-N voltage;;1.000000;0.000000;V;4
+107;4;4;U16;;Line 12 voltage;;1.000000;0.000000;V;4
+108;4;5;U16;;Line 23 voltage;;1.000000;0.000000;V;4
+109;4;6;U16;;Line 31 voltage;;1.000000;0.000000;V;4
+110;4;7;U16;;System voltage;;1.000000;0.000000;V;4
+111;4;8;U16;;Phase 1 current;;1.000000;0.000000;A;4
+112;4;9;U16;;Phase 2 current;;1.000000;0.000000;A;4
+113;4;10;U16;;Phase 3 current;;1.000000;0.000000;A;4
+114;4;11;U16;;Neutral current;;1.000000;0.000000;A;4
+115;4;12;U16;;System current;;1.000000;0.000000;A;4
+116;4;13;U16;;Phase 1 active power;;1.000000;0.000000;W;4
+117;4;14;U16;;Phase 2 active power;;1.000000;0.000000;W;4
+118;4;15;U16;;Phase 3 active power;;1.000000;0.000000;W;4
+119;4;16;U16;;System active power;;1.000000;0.000000;W;4
+120;4;17;U16;;Phase 1 apparent power;;1.000000;0.000000;VA;4
+121;4;18;U16;;Phase 2 apparent power;;1.000000;0.000000;VA;4
+122;4;19;U16;;Phase 3 apparent power;;1.000000;0.000000;VA;4
+123;4;20;U16;;System apparent power;;1.000000;0.000000;VA;4
+124;4;21;U16;;Phase 1 reactive power;;1.000000;0.000000;var;4
+125;4;22;U16;;Phase 2 reactive power;;1.000000;0.000000;var;4
+126;4;23;U16;;Phase 3 reactive power;;1.000000;0.000000;var;4
+127;4;24;U16;;System reactive power;;1.000000;0.000000;var;4
+128;4;25;U16;;Phase 1 power factor;;1.000000;0.000000;;4
+129;4;26;U16;;Phase 2 power factor;;1.000000;0.000000;;4
+130;4;27;U16;;Phase 3 power factor;;1.000000;0.000000;;4
+131;4;28;U16;;System power factor;;1.000000;0.000000;;4
+132;4;29;U16;;Phase 1 DPF;;1.000000;0.000000;;4
+133;4;30;U16;;Phase 2 DPF;;1.000000;0.000000;;4
+134;4;31;U16;;Phase 3 DPF;;1.000000;0.000000;;4
+135;4;32;U16;;Phase 1 tangent Ø;;1.000000;0.000000;;4
+136;4;33;U16;;Phase 2 tangent Ø;;1.000000;0.000000;;4
+137;4;34;U16;;Phase 3 tangent Ø;;1.000000;0.000000;;4
+138;4;35;U16;;System tangent Ø;;1.000000;0.000000;;4
+139;4;36;U16;;Phase 1-N voltage THD;;1.000000;0.000000;%;4
+140;4;37;U16;;Phase 2-N voltage THD;;1.000000;0.000000;%;4
+141;4;38;U16;;Phase 3-N voltage THD;;1.000000;0.000000;%;4
+142;4;39;U16;;Line 12 voltage THD;;1.000000;0.000000;%;4
+143;4;40;U16;;Line 23 voltage THD;;1.000000;0.000000;%;4
+144;4;41;U16;;Line 31 voltage THD;;1.000000;0.000000;%;4
+145;4;42;U16;;Phase 1 current THD;;1.000000;0.000000;%;4
+146;4;43;U16;;Phase 2 current THD;;1.000000;0.000000;%;4
+147;4;44;U16;;Phase 3 current THD;;1.000000;0.000000;%;4
+148;4;45;U16;;Neutral current THD;;1.000000;0.000000;%;4
+149;4;46;U16;;Frequency;;1.000000;0.000000;Hz;4
+150;4;47;U16;;Phase sequence;;1.000000;0.000000;;4
+151;4;48;U16;;Installation hourcounter;;1.000000;0.000000;h;4
+152;4;49;U16;;Measurement hourcounter;;1.000000;0.000000;h;4
+153;4;50;U16;;Phase 1 imported active energy;;1.000000;0.000000;Wh;4
+154;4;51;U16;;Phase 1 exported active energy;;1.000000;0.000000;Wh;4
+155;4;52;U16;;Phase 2 imported active energy;;1.000000;0.000000;Wh;4
+156;4;53;U16;;Phase 2 exported active energy;;1.000000;0.000000;Wh;4
+157;4;54;U16;;Phase 3 imported active energy;;1.000000;0.000000;Wh;4
+158;4;55;U16;;Phase 3 exported active energy;;1.000000;0.000000;Wh;4
+159;4;56;U16;;System imported active energy;;1.000000;0.000000;Wh;4
+160;4;57;U16;;System exported active energy;;1.000000;0.000000;Wh;4
+161;4;58;U16;;Balance of system active energy (imp-exp);;1.000000;0.000000;Wh;4
+162;4;59;U16;;Balance of system apparent energy (BAL-C + BAL-L);;1.000000;0.000000;Vah;4
+163;4;60;U16;;Phase 1 imported capacitive reactive energy;;1.000000;0.000000;varh;4
+164;4;61;U16;;Phase 1 exported capacitive reactive energy;;1.000000;0.000000;varh;4
+165;4;62;U16;;Phase 1 imported inductive reactive energy;;1.000000;0.000000;varh;4
+166;4;63;U16;;Phase 1 exported inductive reactive energy;;1.000000;0.000000;varh;4
+167;4;64;U16;;Phase 2 imported capacitive reactive energy;;1.000000;0.000000;varh;4
+168;4;65;U16;;Phase 2 exported capacitive reactive energy;;1.000000;0.000000;varh;4
+169;4;66;U16;;Phase 2 imported inductive reactive energy;;1.000000;0.000000;varh;4
+170;4;67;U16;;Phase 2 exported inductive reactive energy;;1.000000;0.000000;varh;4
+171;4;68;U16;;Phase 3 imported capacitive reactive energy;;1.000000;0.000000;varh;4
+172;4;69;U16;;Phase 3 exported capacitive reactive energy;;1.000000;0.000000;varh;4
+173;4;70;U16;;Phase 3 imported inductive reactive energy;;1.000000;0.000000;varh;4
+174;4;71;U16;;Phase 3 exported inductive reactive energy;;1.000000;0.000000;varh;4
+175;4;72;U16;;System imported capacitive reactive energy;;1.000000;0.000000;varh;4
+176;4;73;U16;;System exported capacitive reactive energy;;1.000000;0.000000;varh;4
+177;4;74;U16;;System imported inductive reactive energy;;1.000000;0.000000;varh;4
+178;4;75;U16;;System exported inductive reactive energy;;1.000000;0.000000;varh;4
+179;4;76;U16;;Balance of system capacitive reactive en. (imp-exp);;1.000000;0.000000;varh;4
+180;4;77;U16;;Balance of system inductive reactive en. (imp-exp);;1.000000;0.000000;varh;4
+181;4;78;U16;;Balance of system reactive energy (BAL-C + BAL-L);;1.000000;0.000000;varh;4
+182;4;79;U16;;Serial number;;1.000000;0.000000;;4
+183;4;80;U16;;Firmware release;;1.000000;0.000000;;4
+184;4;81;U16;;Hardware version;;1.000000;0.000000;;4
+185;4;82;U16;;Model;;1.000000;0.000000;;4
+186;4;83;U16;;COM features;;1.000000;0.000000;;4
+187;4;84;U16;;Reserved;;1.000000;0.000000;;0
+188;4;85;U16;;Digital output number;;1.000000;0.000000;;4
+189;4;86;U16;;Reserved;;1.000000;0.000000;;0
+190;4;87;U16;;Reserved;;1.000000;0.000000;;0
+191;4;88;U16;;Calibration date;;1.000000;0.000000;;4
+192;4;89;U16;;Reserved;;1.000000;0.000000;;0
+193;4;90;U16;;Reserved;;1.000000;0.000000;;0
+194;4;91;U16;;Error code;;1.000000;0.000000;;9
+195;4;92;U16;;MODBUS address;;1.000000;0.000000;;4
+196;4;93;U16;;Communication speed;;1.000000;0.000000;;4
+197;4;94;U16;;MODBUS mode;;1.000000;0.000000;;4
+198;4;95;U16;;Phase 1 current full scale;;1.000000;0.000000;;4
+199;4;96;U16;;Phase 1 CT secondary;;1.000000;0.000000;;4
+200;4;97;U16;;Phase 2 current full scale;;1.000000;0.000000;;4
+201;4;98;U16;;Phase 2 CT secondary;;1.000000;0.000000;;4
+202;4;99;U16;;Phase 3 current full scale;;1.000000;0.000000;;4
+203;4;100;U16;;Phase 3 CT secondary;;1.000000;0.000000;;4
+204;4;101;U16;;PT primary;;1.000000;0.000000;;4
+205;4;102;U16;;PT secondary;;1.000000;0.000000;;4
+206;4;103;U16;;Wiring mode;;1.000000;0.000000;;4

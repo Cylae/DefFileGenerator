@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Gamesa",
+  "range": "Inverter100KW",
+  "updated_at": "2026-11-26T09:21:20+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Gamesa_Inverter100KW_Generic.csv": {
+      "file": "WebdynSunPM/INV_Gamesa_Inverter100KW_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4650571b59d4af8c1a3dee739ce328632634034251e19a52f3b34501fa3c576f",
+      "size_bytes": 954,
+      "register_count": 17,
+      "updated_at": "2026-11-26T09:21:20+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4650571b59d4af8c1a3dee739ce328632634034251e19a52f3b34501fa3c576f",
+          "size_bytes": 954,
+          "register_count": 17,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Gamesa_Inverter100KW_Generic.ini": {
+      "file": "WebdynSun/INV_Gamesa_Inverter100KW_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "0ec7c0fb40cbb5b842e7572a8419056575544008c8a70d6d92cc9c46c0759773",
+      "size_bytes": 954,
+      "register_count": 17,
+      "updated_at": "2026-11-26T09:21:20+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0ec7c0fb40cbb5b842e7572a8419056575544008c8a70d6d92cc9c46c0759773",
+          "size_bytes": 954,
+          "register_count": 17,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Imesys",
+  "range": "NEMO_96HDLe",
+  "updated_at": "2026-11-26T09:20:58+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Imesys_NEMO_96HDLe_Generic.csv": {
+      "file": "WebdynSunPM/MET_Imesys_NEMO_96HDLe_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "99dc1aa3c66b95d9856085dadf2dc6bdb2a8f78e5ba458bca80210e68de9b347",
+      "size_bytes": 128326,
+      "register_count": 1594,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "99dc1aa3c66b95d9856085dadf2dc6bdb2a8f78e5ba458bca80210e68de9b347",
+          "size_bytes": 128326,
+          "register_count": 1594,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Imesys_NEMO_96HDLe_Generic.ini": {
+      "file": "WebdynSun/MET_Imesys_NEMO_96HDLe_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b67f51f7943cc42a2d969f2775579d6be7480958234f0db3a9051aa5f15e65b1",
+      "size_bytes": 118029,
+      "register_count": 1594,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b67f51f7943cc42a2d969f2775579d6be7480958234f0db3a9051aa5f15e65b1",
+          "size_bytes": 118029,
+          "register_count": 1594,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

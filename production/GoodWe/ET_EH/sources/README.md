@@ -2,15 +2,25 @@
 
 Source documentation and traceability manifest for **GoodWe / ET_EH**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_GoodWe_ET_EH_Generic.csv` | `WebdynSun/INV_GoodWe_ET_EH_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_GoodWe_ET_EH_Generic.ini` | `WebdynSun` | `v1.0.0` | 518 | `3a244b9d71cd5434` |
+| `WebdynSunPM/INV_GoodWe_ET_EH_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 530 | `96a33808b119d8ba` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Goodwe_ET_EH_BT_BH_EHB_AES_ABP_BTC_Series.csv`, `INV_Goodwe_ET_EH_Hybrid_Series.csv`, `INV_Goodwe_ET_EH_Series.csv`
-- **WebdynSun (`.ini`)**: `INV_Goodwe_ET_EH_BT_BH_EHB_AES_ABP_BTC_Series.ini`, `INV_Goodwe_ET_EH_Hybrid_Series.ini`, `INV_Goodwe_ET_EH_Series.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_GoodWe_ET_EH_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_GoodWe_ET_EH_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `GoodWe HV BMS Protocol CAN_Hybrid_EN_V1.4_20200313.pdf` | 2017622 | `dff9d76bf43d6321293ff6655314a1ce8616c130bfe47d202da98bef75bad3ad` |
-| `Modbus_Protocol_Hybrid_(ARM105)_V2.5_(ES,EM,SBP,BP).pdf` | 2284174 | `888b1547a59c9cf19c71d7ea15d8c1d0d1c34f6e58f2412ea32a44c7158456cd` |
-| `Modbus_Protocol_Hybrid_(ARM205)_V1.9(ET,EH,BT,BH,EHB,AES,ABP,BTC) 20210726.pdf` | 781603 | `9d2e03a1cb44b6b631c8ca81393fd33a185bae4c2e9fb3c1620cadb586391c55` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

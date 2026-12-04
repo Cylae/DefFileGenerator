@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Satcon / Generic**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Satcon_Generic_Generic.csv` | `WebdynSun/INV_Satcon_Generic_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Satcon_Generic_Generic.ini` | `WebdynSun` | `v1.0.0` | 95 | `029c08cd26a8bb3b` |
+| `WebdynSunPM/INV_Satcon_Generic_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 95 | `ef35f49ae31c1aea` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Satcon_Generic.csv`, `OTH_Satcon_Generic.csv`
-- **WebdynSun (`.ini`)**: `INV_Satcon_Generic.ini`, `OTH_Satcon_Generic.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Satcon_Generic_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Satcon_Generic_Generic.ini`
 
 ## Source Documents
 

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "protocol_v1",
+  "updated_at": "2026-11-27T12:59:44+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Delta_protocol_v1_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Delta_protocol_v1_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "74c59e8f00864ddc16bc5cdc73cbafd82007d5f887a8d41179ea45f91ddf339d",
+      "size_bytes": 1656,
+      "register_count": 35,
+      "updated_at": "2026-11-27T12:59:44+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0ba86acfa00bd63f4e1ddfc7027a7f5a5d5ac4ad41007a1a9fe2e7043b6621f2",
+          "size_bytes": 1659,
+          "register_count": 35,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "74c59e8f00864ddc16bc5cdc73cbafd82007d5f887a8d41179ea45f91ddf339d",
+          "size_bytes": 1656,
+          "register_count": 35,
+          "updated_at": "2026-11-27T12:59:44+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Delta_protocol_v1_Generic.ini": {
+      "file": "WebdynSun/OTH_Delta_protocol_v1_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "38d9d7a8419e392626b958ebdfc21e4f7cd3eba43d9203894692e0b50cd1f976",
+      "size_bytes": 1714,
+      "register_count": 35,
+      "updated_at": "2026-11-27T12:59:44+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2a176cd35292fcffdfb6add8f06e42bce7c664d1dd62f709aae5a135dbfdcf18",
+          "size_bytes": 1717,
+          "register_count": 35,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "38d9d7a8419e392626b958ebdfc21e4f7cd3eba43d9203894692e0b50cd1f976",
+          "size_bytes": 1714,
+          "register_count": 35,
+          "updated_at": "2026-11-27T12:59:44+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

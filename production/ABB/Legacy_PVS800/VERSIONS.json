@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Legacy_PVS800",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_PVS800.csv": {
+      "file": "WebdynSunPM/INV_ABB_PVS800.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "d67997b63923580c35a4ab74ab733c8de51896030cbb82ee29e162c55d0e89fa",
+      "size_bytes": 50954,
+      "register_count": 1053,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d67997b63923580c35a4ab74ab733c8de51896030cbb82ee29e162c55d0e89fa",
+          "size_bytes": 50954,
+          "register_count": 1053,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_PVS800.ini": {
+      "file": "WebdynSun/INV_ABB_PVS800.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "89a32fc3b5a4fcc4a4a24cff472c0fcc262f11d5e4a3a567e1914342021020e2",
+      "size_bytes": 52134,
+      "register_count": 1053,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "89a32fc3b5a4fcc4a4a24cff472c0fcc262f11d5e4a3a567e1914342021020e2",
+          "size_bytes": 52134,
+          "register_count": 1053,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

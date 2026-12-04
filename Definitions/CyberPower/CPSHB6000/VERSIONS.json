@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "CyberPower",
+  "range": "CPSHB6000",
+  "updated_at": "2026-11-27T13:03:51+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_CyberPower_CPSHB6000_Generic.csv": {
+      "file": "WebdynSunPM/INV_CyberPower_CPSHB6000_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "b258268d4605e44a863a7548c3302d0b5a55e5c24c8c6ef9a9f6dcb70bc1847b",
+      "size_bytes": 6031,
+      "register_count": 103,
+      "updated_at": "2026-11-27T13:03:51+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e798c2ee5a4b7480d9c6f91c5189ae871f05113af2305b9ae5c48058cab593b4",
+          "size_bytes": 6059,
+          "register_count": 103,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "b258268d4605e44a863a7548c3302d0b5a55e5c24c8c6ef9a9f6dcb70bc1847b",
+          "size_bytes": 6031,
+          "register_count": 103,
+          "updated_at": "2026-11-27T13:03:51+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_CyberPower_CPSHB6000_Generic.ini": {
+      "file": "WebdynSun/INV_CyberPower_CPSHB6000_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "9b6bb8d2cb4bc809e8332c72388c4efb6fce30c4e99dda4e5346fa12eaeb45eb",
+      "size_bytes": 5314,
+      "register_count": 103,
+      "updated_at": "2026-11-27T13:03:51+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5bf6da7f5a27282b0fa4e414cda5c4a32423f73878e66614f703cef81c3279ba",
+          "size_bytes": 5342,
+          "register_count": 103,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "9b6bb8d2cb4bc809e8332c72388c4efb6fce30c4e99dda4e5346fa12eaeb45eb",
+          "size_bytes": 5314,
+          "register_count": 103,
+          "updated_at": "2026-11-27T13:03:51+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **SolarEdge / SE33.3K_SunSpec**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_SolarEdge_SE33.3K_SunSpec_Generic.csv` | `WebdynSun/INV_SolarEdge_SE33.3K_SunSpec_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_SolarEdge_SE33.3K_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.0` | 69 | `f3805f7afbcddd2d` |
+| `WebdynSunPM/INV_SolarEdge_SE33.3K_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 69 | `9547995a7066b3af` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_SolarEdge_SE33.3K_SunSpec_regul.csv`, `OTH_SolarEdge_SE33.3K_SunSpec_regul.csv`
-- **WebdynSun (`.ini`)**: `INV_SolarEdge_SE33.3K_SunSpec_regul.ini`, `OTH_SolarEdge_SE33.3K_SunSpec_regul.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_SolarEdge_SE33.3K_SunSpec_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_SolarEdge_SE33.3K_SunSpec_Generic.ini`
 
 ## Source Documents
 

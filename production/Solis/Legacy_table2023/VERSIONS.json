@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Solis",
+  "range": "Legacy_table2023",
+  "updated_at": "2026-12-03T21:23:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Solis_table2023.csv": {
+      "file": "WebdynSunPM/INV_Solis_table2023.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "40847015c7673843dc7fd1b009df7f2ef2ba5533453863a0789cb0a2926769b2",
+      "size_bytes": 19794,
+      "register_count": 454,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "40847015c7673843dc7fd1b009df7f2ef2ba5533453863a0789cb0a2926769b2",
+          "size_bytes": 19794,
+          "register_count": 454,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Solis_table2023.ini": {
+      "file": "WebdynSun/INV_Solis_table2023.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "820affeeca4bc5e5e8aed7bdd0e7030adf831a7703d004ae8f9db9f51e97e2ef",
+      "size_bytes": 19208,
+      "register_count": 454,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "820affeeca4bc5e5e8aed7bdd0e7030adf831a7703d004ae8f9db9f51e97e2ef",
+          "size_bytes": 19208,
+          "register_count": 454,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

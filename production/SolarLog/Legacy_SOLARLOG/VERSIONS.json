@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolarLog",
+  "range": "Legacy_SOLARLOG",
+  "updated_at": "2026-12-03T21:23:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_SolarLog_SOLARLOG.csv": {
+      "file": "WebdynSunPM/MET_SolarLog_SOLARLOG.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "32d54e7f679cf0c2c8a8dfebd08d6f41c575072cae845af68b4881003ac36920",
+      "size_bytes": 715,
+      "register_count": 17,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "32d54e7f679cf0c2c8a8dfebd08d6f41c575072cae845af68b4881003ac36920",
+          "size_bytes": 715,
+          "register_count": 17,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_SolarLog_SOLARLOG.ini": {
+      "file": "WebdynSun/MET_SolarLog_SOLARLOG.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d4123351bbb10e7d8cd7520263c0057d9d054fa36995494b86d5b01dfaa720f0",
+      "size_bytes": 951,
+      "register_count": 17,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d4123351bbb10e7d8cd7520263c0057d9d054fa36995494b86d5b01dfaa720f0",
+          "size_bytes": 951,
+          "register_count": 17,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -131,17 +131,20 @@ class TestDynessGeneratedDefinitions(unittest.TestCase):
             cls._tmp.cleanup()
 
     def test_all_expected_files_exist(self) -> None:
+        from DefFileGenerator.io_utils import find_definition_file
+
         for _model_key, filename in EXPECTED_FILES.items():
             filepath = self.gen_dir / filename
             self.assertTrue(filepath.is_file(), f"Missing definition file: {filename}")
             self.assertGreater(
                 filepath.stat().st_size, 20_000, f"Definition file too small: {filename}"
             )
-            # Verify committed definitions also exist
-            from DefFileGenerator.io_utils import find_definition_file
-
-            committed = find_definition_file(DEFINITIONS_DIR, filename)
-            self.assertTrue(committed.is_file(), f"Committed definition missing: {filename}")
+        # Verify consolidated committed definition exists
+        committed = find_definition_file(DEFINITIONS_DIR, "BAT_Dyness_DH_Series_Generic.csv")
+        self.assertTrue(
+            committed.is_file(),
+            "Committed consolidated definition missing: BAT_Dyness_DH_Series_Generic.csv",
+        )
 
     def test_strict_webdyn_validation(self) -> None:
         """Every generated Dyness definition must pass strict validation with 0 errors and 0 overlaps."""

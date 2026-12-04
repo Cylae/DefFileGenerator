@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Kaco / CHAZE_SunSpec**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Kaco_CHAZE_SunSpec_Generic.csv` | `WebdynSun/INV_Kaco_CHAZE_SunSpec_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Kaco_CHAZE_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.1` | 95 | `45943f67d69a4ba2` |
+| `WebdynSunPM/INV_Kaco_CHAZE_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 101 | `6be995e50fa594cd` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Kaco_CHAZE_SunSpec_inverter_KACO_new_energy_blueplanet_50.0_TL3_WM_V3.52_modbusTCP.csv`
-- **WebdynSun (`.ini`)**: `INV_Kaco_CHAZE_SunSpec_inverter_KACO_new_energy_blueplanet_50.0_TL3_WM_V3.52_modbusTCP.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Kaco_CHAZE_SunSpec_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Kaco_CHAZE_SunSpec_Generic.ini`
 
 ## Source Documents
 

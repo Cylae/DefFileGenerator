@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Lettel",
+  "range": "Legacy_MAP4_34RJ",
+  "updated_at": "2026-12-03T21:23:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Lettel_MAP4_34RJ.csv": {
+      "file": "WebdynSunPM/MET_Lettel_MAP4_34RJ.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5f48fd477b0197bfcc51f0cd6b8189ab5a8bdff080a1a42d86d8dd3f59b24d55",
+      "size_bytes": 21412,
+      "register_count": 405,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5f48fd477b0197bfcc51f0cd6b8189ab5a8bdff080a1a42d86d8dd3f59b24d55",
+          "size_bytes": 21412,
+          "register_count": 405,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Lettel_MAP4_34RJ.ini": {
+      "file": "WebdynSun/MET_Lettel_MAP4_34RJ.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "66f3cd5c9984f50d79369c1b1202f1fd5150e5032239a0cc0adf45b4969899e8",
+      "size_bytes": 16653,
+      "register_count": 405,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "66f3cd5c9984f50d79369c1b1202f1fd5150e5032239a0cc0adf45b4969899e8",
+          "size_bytes": 16653,
+          "register_count": 405,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

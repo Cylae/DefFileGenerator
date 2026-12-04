@@ -1,13 +1,27 @@
 #!/usr/bin/env python3
 """Generate a comprehensive README.md catalog for the Definitions/ directory."""
 
+import argparse
 import csv
+import sys
 from collections import defaultdict
 from pathlib import Path
 
+WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(WORKSPACE_ROOT))
+
+from DefFileGenerator.versioning import generate_catalog_readme  # noqa: E402
+from scripts.build_production_suite import write_production_machine_catalog  # noqa: E402
+
 
 def generate_catalog():
-    def_dir = Path("Definitions")
+    def_dir = WORKSPACE_ROOT / "Definitions"
+    if any(def_dir.glob("*/*/WebdynSunPM/*.csv")):
+        output = generate_catalog_readme(
+            def_dir, title="Webdyn Definitions Catalog (`Definitions/`)"
+        )
+        print(f"Catalog successfully written to {output}")
+        return
     files = sorted(def_dir.glob("*.csv"))
 
     catalog = []
@@ -153,4 +167,14 @@ def generate_catalog():
 
 
 if __name__ == "__main__":
-    generate_catalog()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--production", action="store_true", help="Refresh production/CATALOG.json."
+    )
+    args = parser.parse_args()
+    if args.production:
+        print(
+            f"Catalog successfully written to {write_production_machine_catalog(WORKSPACE_ROOT / 'production')}"
+        )
+    else:
+        generate_catalog()

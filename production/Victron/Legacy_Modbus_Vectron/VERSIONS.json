@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Victron",
+  "range": "Legacy_Modbus_Vectron",
+  "updated_at": "2026-12-03T21:23:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Victron_Modbus_Vectron.csv": {
+      "file": "WebdynSunPM/INV_Victron_Modbus_Vectron.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5115e0ff7b455f4ba9dc20c5cb0469e928d8821eb18371f6a9b0d810d338be8d",
+      "size_bytes": 4162,
+      "register_count": 83,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5115e0ff7b455f4ba9dc20c5cb0469e928d8821eb18371f6a9b0d810d338be8d",
+          "size_bytes": 4162,
+          "register_count": 83,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Victron_Modbus_Vectron.ini": {
+      "file": "WebdynSun/INV_Victron_Modbus_Vectron.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "04a5c39a2ba0006ebed22c79d52cc6a4e32262e9706be7a0b86a8b917a09f9f2",
+      "size_bytes": 4875,
+      "register_count": 83,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "04a5c39a2ba0006ebed22c79d52cc6a4e32262e9706be7a0b86a8b917a09f9f2",
+          "size_bytes": 4875,
+          "register_count": 83,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

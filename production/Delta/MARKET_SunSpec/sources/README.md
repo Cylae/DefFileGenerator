@@ -2,15 +2,25 @@
 
 Source documentation and traceability manifest for **Delta / MARKET_SunSpec**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Delta_MARKET_SunSpec_Generic.csv` | `WebdynSun/INV_Delta_MARKET_SunSpec_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Delta_MARKET_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.1` | 972 | `3b03752d6e662933` |
+| `WebdynSunPM/INV_Delta_MARKET_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 978 | `5c62f7d8cc03cbe8` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Delta_MARKET_SunSpec_inverter_Delta_M70A_260_01.28_modbusRTU.csv`
-- **WebdynSun (`.ini`)**: `INV_Delta_MARKET_SunSpec_inverter_Delta_M70A_260_01.28_modbusRTU.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Delta_MARKET_SunSpec_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Delta_MARKET_SunSpec_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `M70A_COM01.20.xlsx` | 48598 | `6213954085a7370187cdbcb6359fa9957e885714b34ffef5d1dbf84ffef9c92c` |
-| `M70AFLEX_COM01.28.xlsx` | 48602 | `f9fd5d1613244c275b04c273fc4401a0fbfeb8ff4ed11f39ea21745db18e5df9` |
-| `~$M70A_COM01.20.xlsx` | 165 | `192a77926f8f827bbef213c3fd8f9887ba4142e308fe676c1b18f9d39183472e` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

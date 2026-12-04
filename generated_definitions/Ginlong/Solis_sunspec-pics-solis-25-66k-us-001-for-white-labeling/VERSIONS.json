@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ginlong",
+  "range": "Solis_sunspec-pics-solis-25-66k-us-001-for-white-labeling",
+  "updated_at": "2026-11-26T09:21:09+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Ginlong_Solis_sunspec-pics-solis-25-66k-us-001-for-white-labeling_Generic.csv": {
+      "file": "WebdynSunPM/INV_Ginlong_Solis_sunspec-pics-solis-25-66k-us-001-for-white-labeling_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4f96fc40f609a79a2688637aca05769e4932b5ae1154523b62145851db47c801",
+      "size_bytes": 15184,
+      "register_count": 308,
+      "updated_at": "2026-11-26T09:21:09+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4f96fc40f609a79a2688637aca05769e4932b5ae1154523b62145851db47c801",
+          "size_bytes": 15184,
+          "register_count": 308,
+          "updated_at": "2026-11-26T09:21:09+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Ginlong_Solis_sunspec-pics-solis-25-66k-us-001-for-white-labeling_Generic.ini": {
+      "file": "WebdynSun/INV_Ginlong_Solis_sunspec-pics-solis-25-66k-us-001-for-white-labeling_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8529772f9c3ebc0b3b4af3b724f3cf9861f527d86b3540f28da7de0d4d2ec272",
+      "size_bytes": 10889,
+      "register_count": 308,
+      "updated_at": "2026-11-26T09:21:09+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8529772f9c3ebc0b3b4af3b724f3cf9861f527d86b3540f28da7de0d4d2ec272",
+          "size_bytes": 10889,
+          "register_count": 308,
+          "updated_at": "2026-11-26T09:21:09+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

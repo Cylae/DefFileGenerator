@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "range": "ThreePhase",
+  "updated_at": "2026-11-26T09:20:58+00:00",
+  "sources": [
+    {
+      "filename": "GOODWE_three_phase_grid-tied_inverter_PICS.xlsx",
+      "size_bytes": 58810,
+      "sha256": "4a83942ca18b183f066483e1d0e1f305a9bddb54ead0bbc1888c2a2f08c3a8dd"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_GoodWe_ThreePhase_Generic.csv": {
+      "file": "WebdynSunPM/INV_GoodWe_ThreePhase_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0c7e70736f87053753a103444ff718d38455d26442851bdc2249cf34f618df9c",
+      "size_bytes": 2002,
+      "register_count": 29,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [
+        "GOODWE_three_phase_grid-tied_inverter_PICS.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0c7e70736f87053753a103444ff718d38455d26442851bdc2249cf34f618df9c",
+          "size_bytes": 2002,
+          "register_count": 29,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": [
+            "GOODWE_three_phase_grid-tied_inverter_PICS.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_GoodWe_ThreePhase_Generic.ini": {
+      "file": "WebdynSun/INV_GoodWe_ThreePhase_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "eb122d718a001f1ff8316f1a115fe7b3ec85d2956a7547f44d838d691d0ea46d",
+      "size_bytes": 2157,
+      "register_count": 29,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [
+        "GOODWE_three_phase_grid-tied_inverter_PICS.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "eb122d718a001f1ff8316f1a115fe7b3ec85d2956a7547f44d838d691d0ea46d",
+          "size_bytes": 2157,
+          "register_count": 29,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": [
+            "GOODWE_three_phase_grid-tied_inverter_PICS.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

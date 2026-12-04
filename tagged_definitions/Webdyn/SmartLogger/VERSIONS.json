@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "range": "SmartLogger",
+  "updated_at": "2026-11-26T09:21:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Webdyn_SmartLogger_Generic.csv": {
+      "file": "WebdynSunPM/INV_Webdyn_SmartLogger_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "75b94c842fe9ccb31a695f2ac81da20f489bfb786db427f24a5a144dcce85bb5",
+      "size_bytes": 1293,
+      "register_count": 22,
+      "updated_at": "2026-11-26T09:21:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "75b94c842fe9ccb31a695f2ac81da20f489bfb786db427f24a5a144dcce85bb5",
+          "size_bytes": 1293,
+          "register_count": 22,
+          "updated_at": "2026-11-26T09:21:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Webdyn_SmartLogger_Generic.ini": {
+      "file": "WebdynSun/INV_Webdyn_SmartLogger_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5b77efb9f9ed991f9d31f7227f0a4a62856c30caae077ecbf678587f04fe6204",
+      "size_bytes": 1440,
+      "register_count": 22,
+      "updated_at": "2026-11-26T09:21:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5b77efb9f9ed991f9d31f7227f0a4a62856c30caae077ecbf678587f04fe6204",
+          "size_bytes": 1440,
+          "register_count": 22,
+          "updated_at": "2026-11-26T09:21:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

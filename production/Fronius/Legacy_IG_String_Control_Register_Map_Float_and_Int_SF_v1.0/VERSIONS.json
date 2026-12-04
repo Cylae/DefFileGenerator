@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Legacy_IG_String_Control_Register_Map_Float_and_Int_SF_v1.0",
+  "updated_at": "2026-12-03T21:23:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Fronius_IG_String_Control_Register_Map_Float_and_Int_SF_v1.0.csv": {
+      "file": "WebdynSunPM/OTH_Fronius_IG_String_Control_Register_Map_Float_and_Int_SF_v1.0.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9cb0eba95635814332944b2fd9f94804398e70f86150c48bdc02c314efe5cab1",
+      "size_bytes": 4401,
+      "register_count": 95,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9cb0eba95635814332944b2fd9f94804398e70f86150c48bdc02c314efe5cab1",
+          "size_bytes": 4401,
+          "register_count": 95,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Fronius_IG_String_Control_Register_Map_Float_and_Int_SF_v1.0.ini": {
+      "file": "WebdynSun/OTH_Fronius_IG_String_Control_Register_Map_Float_and_Int_SF_v1.0.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "71b5e44526bd27316e86ba3aeaddc6140c7fb3f7499426c67557e0bba838fba3",
+      "size_bytes": 3573,
+      "register_count": 95,
+      "updated_at": "2026-12-03T21:23:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "71b5e44526bd27316e86ba3aeaddc6140c7fb3f7499426c67557e0bba838fba3",
+          "size_bytes": 3573,
+          "register_count": 95,
+          "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

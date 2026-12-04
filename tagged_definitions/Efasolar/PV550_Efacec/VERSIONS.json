@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Efasolar",
+  "range": "PV550_Efacec",
+  "updated_at": "2026-11-26T09:21:20+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Efasolar_PV550_Efacec_Generic.csv": {
+      "file": "WebdynSunPM/INV_Efasolar_PV550_Efacec_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f0173d4ca231d77e40783562af36fab0eea421ac573b757b319b1e659f2cd4a4",
+      "size_bytes": 14545,
+      "register_count": 293,
+      "updated_at": "2026-11-26T09:21:20+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f0173d4ca231d77e40783562af36fab0eea421ac573b757b319b1e659f2cd4a4",
+          "size_bytes": 14545,
+          "register_count": 293,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Efasolar_PV550_Efacec_Generic.ini": {
+      "file": "WebdynSun/INV_Efasolar_PV550_Efacec_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c60b6046762b2e56c364a17b995a51990a60682dbee5dfdeac047b544882a35b",
+      "size_bytes": 11555,
+      "register_count": 293,
+      "updated_at": "2026-11-26T09:21:20+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c60b6046762b2e56c364a17b995a51990a60682dbee5dfdeac047b544882a35b",
+          "size_bytes": 11555,
+          "register_count": 293,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

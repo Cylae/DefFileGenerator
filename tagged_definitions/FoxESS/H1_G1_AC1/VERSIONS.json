@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "FoxESS",
+  "range": "H1_G1_AC1",
+  "updated_at": "2026-12-01T15:27:05+00:00",
+  "sources": [
+    {
+      "filename": "foxess_modbus_upstream_reference.json",
+      "size_bytes": 184904,
+      "sha256": "ca9481be0b7d4151d60e6871f5755be8099d7819f633552d08d0c1ec7a667abd"
+    },
+    {
+      "filename": "LICENSE_foxess_modbus_MIT.txt",
+      "size_bytes": 1069,
+      "sha256": "b80f746f2d1ed8cd709dde01fd6b8ae5fa13b5a230403dce2782beb92f9095f5"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_FoxESS_H1_G1_AC1_Generic.csv": {
+      "file": "WebdynSunPM/INV_FoxESS_H1_G1_AC1_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "0a83dc5d0acfc431470aec5ae76f928277c66a6c6e747b75512a350238fca716",
+      "size_bytes": 8695,
+      "register_count": 149,
+      "updated_at": "2026-12-01T15:27:05+00:00",
+      "sources": [
+        "foxess_modbus_upstream_reference.json",
+        "LICENSE_foxess_modbus_MIT.txt"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "235d5909e773040a8f1412bb17037139c48f5819186f09958130e9c3834b2bff",
+          "size_bytes": 6360,
+          "register_count": 109,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "0a83dc5d0acfc431470aec5ae76f928277c66a6c6e747b75512a350238fca716",
+          "size_bytes": 8695,
+          "register_count": 149,
+          "updated_at": "2026-12-01T15:27:05+00:00",
+          "sources": [
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_FoxESS_H1_G1_AC1_Generic.ini": {
+      "file": "WebdynSun/INV_FoxESS_H1_G1_AC1_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "286495ae224543ca5b1d4f0e1690a10e76d6695b6b1cb11ce63b1cc86baf0bda",
+      "size_bytes": 7937,
+      "register_count": 149,
+      "updated_at": "2026-12-01T15:27:05+00:00",
+      "sources": [
+        "foxess_modbus_upstream_reference.json",
+        "LICENSE_foxess_modbus_MIT.txt"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "73a02e9480bafeb4eec1c5c17a498e2e8580c19f6c7b1386e237cc2ca05dce5c",
+          "size_bytes": 5670,
+          "register_count": 109,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "286495ae224543ca5b1d4f0e1690a10e76d6695b6b1cb11ce63b1cc86baf0bda",
+          "size_bytes": 7937,
+          "register_count": 149,
+          "updated_at": "2026-12-01T15:27:05+00:00",
+          "sources": [
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        }
+      ]
+    }
+  }
+}

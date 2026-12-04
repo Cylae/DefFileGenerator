@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Kaco / 97636-CARTOUX_SunSpec**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Kaco_97636-CARTOUX_SunSpec_Generic.csv` | `WebdynSun/INV_Kaco_97636-CARTOUX_SunSpec_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Kaco_97636-CARTOUX_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.1` | 922 | `418f200a2bef4f1d` |
+| `WebdynSunPM/INV_Kaco_97636-CARTOUX_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 928 | `50951dd78297331f` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Kaco_97636-CARTOUX_SunSpec_inverter_KACO_new_energy_blueplanet_125_NX3_M10_IEC_5.1.10.1-1e3c4_modbusTCP.csv`
-- **WebdynSun (`.ini`)**: `INV_Kaco_97636-CARTOUX_SunSpec_inverter_KACO_new_energy_blueplanet_125_NX3_M10_IEC_5.1.10.1-1e3c4_modbusTCP.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Kaco_97636-CARTOUX_SunSpec_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Kaco_97636-CARTOUX_SunSpec_Generic.ini`
 
 ## Source Documents
 

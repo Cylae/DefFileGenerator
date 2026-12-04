@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ingeteam",
+  "range": "Legacy_Modbus_PowerMax_centraux",
+  "updated_at": "2026-12-03T21:23:31+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Ingeteam_Modbus_PowerMax_centraux.csv": {
+      "file": "WebdynSunPM/INV_Ingeteam_Modbus_PowerMax_centraux.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "cd655f7c59ee30ecd1c4ecb540fdcdcc9979a3c69d5f0e2f6b2ead538a21b52b",
+      "size_bytes": 1418,
+      "register_count": 31,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cd655f7c59ee30ecd1c4ecb540fdcdcc9979a3c69d5f0e2f6b2ead538a21b52b",
+          "size_bytes": 1418,
+          "register_count": 31,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Ingeteam_Modbus_PowerMax_centraux.ini": {
+      "file": "WebdynSun/INV_Ingeteam_Modbus_PowerMax_centraux.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b7cb9302c5ef417f6c7b70e380d96974d556c92f34d4e0b694a6f5e394c57f39",
+      "size_bytes": 1542,
+      "register_count": 31,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b7cb9302c5ef417f6c7b70e380d96974d556c92f34d4e0b694a6f5e394c57f39",
+          "size_bytes": 1542,
+          "register_count": 31,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

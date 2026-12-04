@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "PDL",
+  "range": "Elite_440-",
+  "updated_at": "2026-11-27T13:04:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_PDL_Elite_440-_Generic.csv": {
+      "file": "WebdynSunPM/OTH_PDL_Elite_440-_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "2e72f2db599e788db1a94df7aa1b76bb1fbe1f82afae8b74c252d7021ee324ed",
+      "size_bytes": 19194,
+      "register_count": 363,
+      "updated_at": "2026-11-27T13:04:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f51295161370ade99e7b35fb2d178ec89a8a435f8de1ae98c1fb5462742e4ae0",
+          "size_bytes": 19206,
+          "register_count": 363,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "2e72f2db599e788db1a94df7aa1b76bb1fbe1f82afae8b74c252d7021ee324ed",
+          "size_bytes": 19194,
+          "register_count": 363,
+          "updated_at": "2026-11-27T13:04:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_PDL_Elite_440-_Generic.ini": {
+      "file": "WebdynSun/OTH_PDL_Elite_440-_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "4d830adcb0e07cbc94ca264e508bb8f3482d0fd2c781fa76bcf150e6ea54f84a",
+      "size_bytes": 23321,
+      "register_count": 363,
+      "updated_at": "2026-11-27T13:04:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ccac8c360ffe623f17370e417a29062c1968e3a93864e84213db0b697bb1ce78",
+          "size_bytes": 23333,
+          "register_count": 363,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "4d830adcb0e07cbc94ca264e508bb8f3482d0fd2c781fa76bcf150e6ea54f84a",
+          "size_bytes": 23321,
+          "register_count": 363,
+          "updated_at": "2026-11-27T13:04:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

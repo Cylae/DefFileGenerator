@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "AlroSolar",
+  "range": "Legacy_Alro_PCS",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_AlroSolar_Alro_PCS.csv": {
+      "file": "WebdynSunPM/OTH_AlroSolar_Alro_PCS.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0d5eacdf7cf18f61f41bc1d6cc6ae2a3d7645bdf7b1a8eb80f67e437b7454ec4",
+      "size_bytes": 29243,
+      "register_count": 443,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0d5eacdf7cf18f61f41bc1d6cc6ae2a3d7645bdf7b1a8eb80f67e437b7454ec4",
+          "size_bytes": 29243,
+          "register_count": 443,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_AlroSolar_Alro_PCS.ini": {
+      "file": "WebdynSun/OTH_AlroSolar_Alro_PCS.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a2941ca55739a257cc8a641ece4ecdac317bd62ff8ccefeb75fa8ea2668bca2f",
+      "size_bytes": 27958,
+      "register_count": 443,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a2941ca55739a257cc8a641ece4ecdac317bd62ff8ccefeb75fa8ea2668bca2f",
+          "size_bytes": 27958,
+          "register_count": 443,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

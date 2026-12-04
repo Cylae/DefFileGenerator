@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolaX",
+  "range": "MICG2-PROG2",
+  "updated_at": "2026-11-26T09:21:02+00:00",
+  "sources": [
+    {
+      "filename": "Solax MIC-G2 & PRO-G2 three phase inverter Modbus-RTU comms protocol V2.9.pdf",
+      "size_bytes": 553997,
+      "sha256": "f5e832fd3c1a31b1896fb1543152bb90636466eb3e597c44d6036d8712fafa10"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SolaX_MICG2-PROG2_Generic.csv": {
+      "file": "WebdynSunPM/INV_SolaX_MICG2-PROG2_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "32efca1ffbdd19fb02ee23f02f8943b9394a3382af12940ee23941c9e97d5b9b",
+      "size_bytes": 3924,
+      "register_count": 68,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [
+        "Solax MIC-G2 & PRO-G2 three phase inverter Modbus-RTU comms protocol V2.9.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "32efca1ffbdd19fb02ee23f02f8943b9394a3382af12940ee23941c9e97d5b9b",
+          "size_bytes": 3924,
+          "register_count": 68,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": [
+            "Solax MIC-G2 & PRO-G2 three phase inverter Modbus-RTU comms protocol V2.9.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SolaX_MICG2-PROG2_Generic.ini": {
+      "file": "WebdynSun/INV_SolaX_MICG2-PROG2_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "69b66668dddfd747fb6d0d066f5d5a50495d558c7ff88b1960d73ad83a2ea96e",
+      "size_bytes": 3833,
+      "register_count": 68,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [
+        "Solax MIC-G2 & PRO-G2 three phase inverter Modbus-RTU comms protocol V2.9.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "69b66668dddfd747fb6d0d066f5d5a50495d558c7ff88b1960d73ad83a2ea96e",
+          "size_bytes": 3833,
+          "register_count": 68,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": [
+            "Solax MIC-G2 & PRO-G2 three phase inverter Modbus-RTU comms protocol V2.9.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

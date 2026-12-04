@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ingeteam",
+  "range": "Legacy_3Phases",
+  "updated_at": "2026-12-03T21:23:31+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Ingeteam_3Phases.csv": {
+      "file": "WebdynSunPM/INV_Ingeteam_3Phases.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "dccbbf63ad4fe7b685c6c4e690f5d3f51da55d9539901b119134c362e8183d31",
+      "size_bytes": 4820,
+      "register_count": 111,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "dccbbf63ad4fe7b685c6c4e690f5d3f51da55d9539901b119134c362e8183d31",
+          "size_bytes": 4820,
+          "register_count": 111,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Ingeteam_3Phases.ini": {
+      "file": "WebdynSun/INV_Ingeteam_3Phases.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "32cff20afebce08e034c03a9bc6cd74fa1fb5b3fa15d9f9895df6c23f29c2310",
+      "size_bytes": 5182,
+      "register_count": 111,
+      "updated_at": "2026-12-03T21:23:31+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "32cff20afebce08e034c03a9bc6cd74fa1fb5b3fa15d9f9895df6c23f29c2310",
+          "size_bytes": 5182,
+          "register_count": 111,
+          "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

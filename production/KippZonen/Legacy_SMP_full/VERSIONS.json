@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "KippZonen",
+  "range": "Legacy_SMP_full",
+  "updated_at": "2026-12-03T21:23:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_KippZonen_SMP_full.csv": {
+      "file": "WebdynSunPM/OTH_KippZonen_SMP_full.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6578da39a16db5527d2db0d5f7c160168d69aaba4e41402b29ff1600fa5d8410",
+      "size_bytes": 1579,
+      "register_count": 35,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6578da39a16db5527d2db0d5f7c160168d69aaba4e41402b29ff1600fa5d8410",
+          "size_bytes": 1579,
+          "register_count": 35,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_KippZonen_SMP_full.ini": {
+      "file": "WebdynSun/OTH_KippZonen_SMP_full.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a82b93b82f2e3316577423b8b426a3882eb6087c9f974258978a73cda1b74aa3",
+      "size_bytes": 1851,
+      "register_count": 35,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a82b93b82f2e3316577423b8b426a3882eb6087c9f974258978a73cda1b74aa3",
+          "size_bytes": 1851,
+          "register_count": 35,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

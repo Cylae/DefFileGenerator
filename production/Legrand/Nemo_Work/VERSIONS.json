@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Legrand",
+  "range": "Nemo_Work",
+  "updated_at": "2026-11-26T09:20:59+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Legrand_Nemo_Work_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Legrand_Nemo_Work_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4205dbcd9b3560186d982f849f20e551a943431d2e7f4fc89bcdcd281182c869",
+      "size_bytes": 11387,
+      "register_count": 169,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4205dbcd9b3560186d982f849f20e551a943431d2e7f4fc89bcdcd281182c869",
+          "size_bytes": 11387,
+          "register_count": 169,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Legrand_Nemo_Work_Generic.ini": {
+      "file": "WebdynSun/OTH_Legrand_Nemo_Work_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "164b30da7f7cf329c9288606f720e6388685257ba0b94814e07e5415dfbf7fb3",
+      "size_bytes": 12169,
+      "register_count": 169,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "164b30da7f7cf329c9288606f720e6388685257ba0b94814e07e5415dfbf7fb3",
+          "size_bytes": 12169,
+          "register_count": 169,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

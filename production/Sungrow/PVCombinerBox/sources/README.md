@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Sungrow / PVCombinerBox**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Modbus Protocol for PV Combiner Box with 24 Inputs V1.7.0.2-2017.10.23 EN.pdf` | 323030 | `33893c6e8ce649140b0e40fbf943c1ff6c3567e556c6b8d4427a8acaa56d8525` | `WebdynSunPM/INV_Sungrow_PVCombinerBox_Generic.csv` | `WebdynSun/INV_Sungrow_PVCombinerBox_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Sungrow_PVCombinerBox_Generic.ini` | `WebdynSun` | `v1.0.0` | 64 | `533983029d2b6da9` |
+| `WebdynSunPM/INV_Sungrow_PVCombinerBox_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 64 | `22d7afb409b57c68` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Sungrow_PVCombinerBox.csv`, `OTH_Sungrow_PVCombinerBox.csv`
-- **WebdynSun (`.ini`)**: `INV_Sungrow_PVCombinerBox.ini`, `OTH_Sungrow_PVCombinerBox.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Sungrow_PVCombinerBox_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Sungrow_PVCombinerBox_Generic.ini`
 
 ## Source Documents
 

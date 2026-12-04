@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "KippZonen",
+  "range": "RT1",
+  "updated_at": "2026-11-27T12:59:47+00:00",
+  "sources": [
+    {
+      "filename": "Capture.PNG",
+      "size_bytes": 19451,
+      "sha256": "8220e27042502792403665434ffcab7a36e5ad2caf7c16f27779dc5305a36511"
+    },
+    {
+      "filename": "KippZonen_Manual_RT1.pdf",
+      "size_bytes": 5096861,
+      "sha256": "5fc7914f2981881a0dbdc37bdccd9ec7027dcc10f33461cfe5cb06f6f3ac7200"
+    },
+    {
+      "filename": "SmartExplorer_software_manual.pdf",
+      "size_bytes": 3810889,
+      "sha256": "3ba8f02905af986fcf79645c47e5ee2c69b149c0e85a01e606a0ac135b56e4e1"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_KippZonen_RT1_Generic.csv": {
+      "file": "WebdynSunPM/SEN_KippZonen_RT1_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "280b3b2b62f7553636098cbbdff1a6b2d8188d66dfe805bf308348e796f7291d",
+      "size_bytes": 764,
+      "register_count": 15,
+      "updated_at": "2026-11-27T12:59:47+00:00",
+      "sources": [
+        "Capture.PNG",
+        "KippZonen_Manual_RT1.pdf",
+        "SmartExplorer_software_manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d4449b444f5f9f13a3dcece643309148d218988a73ca24a07cc94fd4f2ee5ba3",
+          "size_bytes": 771,
+          "register_count": 15,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "KippZonen_Manual_RT1.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "280b3b2b62f7553636098cbbdff1a6b2d8188d66dfe805bf308348e796f7291d",
+          "size_bytes": 764,
+          "register_count": 15,
+          "updated_at": "2026-11-27T12:59:47+00:00",
+          "sources": [
+            "Capture.PNG",
+            "KippZonen_Manual_RT1.pdf",
+            "SmartExplorer_software_manual.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_KippZonen_RT1_Generic.ini": {
+      "file": "WebdynSun/SEN_KippZonen_RT1_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "7850f50642a98737ee019b111e9406f039d4926defcb3c6a893519547fff5ada",
+      "size_bytes": 951,
+      "register_count": 15,
+      "updated_at": "2026-11-27T12:59:47+00:00",
+      "sources": [
+        "Capture.PNG",
+        "KippZonen_Manual_RT1.pdf",
+        "SmartExplorer_software_manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "92516af50fe19ce0da7efc1ae2ec05d044689b45285452b31866dfa95a0501b7",
+          "size_bytes": 958,
+          "register_count": 15,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "KippZonen_Manual_RT1.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "7850f50642a98737ee019b111e9406f039d4926defcb3c6a893519547fff5ada",
+          "size_bytes": 951,
+          "register_count": 15,
+          "updated_at": "2026-11-27T12:59:47+00:00",
+          "sources": [
+            "Capture.PNG",
+            "KippZonen_Manual_RT1.pdf",
+            "SmartExplorer_software_manual.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

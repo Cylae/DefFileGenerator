@@ -150,7 +150,7 @@ class TestDatasetLearningAndAudit(unittest.TestCase):
 
         from DefFileGenerator.io_utils import find_definition_file
 
-        target_file = find_definition_file(definitions_dir, "INV_CyberPower_GENERIC.csv")
+        target_file = find_definition_file(definitions_dir, "INV_CyberPower_GENERIC_Generic.csv")
         self.assertTrue(target_file.is_file())
 
         report = audit_definition_file(target_file, strict_overlap=True)
@@ -327,7 +327,7 @@ class TestDatasetLearningAndAudit(unittest.TestCase):
 
         from DefFileGenerator.io_utils import find_definition_file
 
-        target_file = find_definition_file(definitions_dir, "INV_CyberPower_GENERIC.csv")
+        target_file = find_definition_file(definitions_dir, "INV_CyberPower_GENERIC_Generic.csv")
 
         buf = io.StringIO()
         with redirect_stdout(buf):

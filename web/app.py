@@ -18,7 +18,7 @@ import threading
 from dataclasses import dataclass
 from itertools import islice
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 # Inject parent directory to import core modules cleanly
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -41,6 +41,7 @@ from DefFileGenerator.def_gen import (  # noqa: E402
     ValidationReport,
     run_generator,
 )
+from DefFileGenerator.discovery.models import ExportTarget  # noqa: E402
 from DefFileGenerator.extractor import Extractor, peek_generator  # noqa: E402
 from DefFileGenerator.io_utils import (  # noqa: E402
     definition_preview,
@@ -345,6 +346,7 @@ class PillarsResponse(BaseModel):
 
 class LibraryItem(BaseModel):
     filename: str
+    relative_path: str
     prefix: str
     category: str
     manufacturer: str
@@ -501,7 +503,7 @@ def _collect_dir_mtimes(root: Path) -> tuple[tuple[str, int], ...]:
             mtimes.append((str(current), st.st_mtime_ns))
             with os.scandir(current) as it:
                 for entry in it:
-                    if entry.name == "sources":
+                    if entry.name.casefold() == "sources":
                         continue
                     if entry.is_dir(follow_symlinks=False):
                         stack.append(Path(entry.path))
@@ -609,6 +611,7 @@ def _get_directory_catalog(target_dir: str, source_name: str) -> list[LibraryIte
             reg_count = _count_csv_registers(filepath)
             item = LibraryItem(
                 filename=entry_name,
+                relative_path=Path(filepath).relative_to(target_dir).as_posix(),
                 prefix=prefix,
                 category=cat,
                 manufacturer=mfg,
@@ -1211,7 +1214,7 @@ def get_library(
     manufacturer: str | None = None,
     q: str | None = None,
 ) -> list[LibraryItem]:
-    """Returns the catalog of validated definitions (from production/ with 1,118 certified models, or Definitions/)."""
+    """Lists definitions from the selected local catalog."""
     definitions_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "Definitions"))
     production_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "production"))
 
@@ -1253,10 +1256,68 @@ def get_library(
     return catalog
 
 
+LibrarySource = Literal["production", "definitions"]
+
+
+def _is_library_definition(path: Path, root: Path) -> bool:
+    if any(part.casefold() == "sources" for part in path.relative_to(root).parts):
+        return False
+    try:
+        resolved = path.resolve()
+        return (
+            resolved.is_relative_to(root)
+            and all(part.casefold() != "sources" for part in resolved.relative_to(root).parts)
+            and resolved.is_file()
+        )
+    except (OSError, RuntimeError):
+        return False
+
+
+def _resolve_library_definition(
+    filename: str, source: LibrarySource | None, relative_path: str | None
+) -> Path:
+    safe_filename = filename.strip()
+    if (
+        not safe_filename
+        or not safe_filename.lower().endswith(".csv")
+        or any(c in safe_filename for c in "/\\:*?[]\x00")
+    ):
+        raise HTTPException(status_code=400, detail="Invalid definition filename.")
+
+    repository = Path(__file__).resolve().parent.parent
+    roots = {"production": repository / "production", "definitions": repository / "Definitions"}
+    if relative_path is not None:
+        parts = relative_path.split("/")
+        if (
+            source is None
+            or parts[-1] != safe_filename
+            or any(part in ("", ".", "..") for part in parts)
+            or any(c in relative_path for c in "\\:\x00")
+        ):
+            raise HTTPException(status_code=400, detail="Invalid library selection.")
+        root = roots[source].resolve()
+        candidate = root.joinpath(*parts)
+        if _is_library_definition(candidate, root):
+            return candidate
+    else:
+        selected_roots = [roots[source]] if source else roots.values()
+        for directory in selected_roots:
+            root = directory.resolve()
+            matches = [p for p in root.rglob(safe_filename) if _is_library_definition(p, root)]
+            if len(matches) > 1:
+                raise HTTPException(status_code=409, detail="Select a specific catalog entry.")
+            if matches:
+                return matches[0]
+
+    raise HTTPException(status_code=404, detail=f"Definition '{safe_filename}' not found.")
+
+
 @app.get("/api/library/{filename}/inspect", response_model=InspectResponse)
-def inspect_library_file(filename: str) -> InspectResponse:
+def inspect_library_file(
+    filename: str, source: LibrarySource | None = None, relative_path: str | None = None
+) -> InspectResponse:
     """Returns parsed registers, 5 Pillars status, and metadata for in-browser inspection."""
-    safe_filename, file_path = _resolve_library_file(filename)
+    file_path = _resolve_library_definition(filename, source, relative_path)
 
     from DefFileGenerator.production_governor import verify_file_pillars
 
@@ -1300,7 +1361,7 @@ def inspect_library_file(filename: str) -> InspectResponse:
 
     return InspectResponse(
         success=True,
-        filename=safe_filename,
+        filename=file_path.name,
         category=category,
         manufacturer=mfg,
         model=model,
@@ -1331,7 +1392,7 @@ def _sanitize_revalidate_field(val: Any) -> str:
 
 
 @app.post("/api/definition/revalidate", response_model=RevalidateDefinitionResponse)
-async def revalidate_definition(
+def revalidate_definition(
     payload: RevalidateDefinitionRequest,
 ) -> RevalidateDefinitionResponse:
     """Revalidates user-edited definition registers against Apollo 5 Pillars and returns updated CSV."""
@@ -1458,7 +1519,8 @@ async def sunspec_evaluate(
             if mode in ("auto", "force", "off")
             else SunSpecCliMode.AUTO
         )
-        decision = evaluator.evaluate(
+        decision = await run_in_threadpool(
+            evaluator.evaluate,
             source_path=input_path,
             raw_text=raw_text,
             cli_mode=mode_enum,
@@ -1585,15 +1647,15 @@ def sunspec_generate(payload: SunSpecGenerateRequest) -> SunSpecGenerateResponse
 
 
 @app.get("/api/library/{filename}")
-def download_library_file(filename: str) -> FileResponse:
+def download_library_file(
+    filename: str, source: LibrarySource | None = None, relative_path: str | None = None
+) -> FileResponse:
     """Downloads a definition CSV from the production or Definitions library."""
-    safe_filename, file_path = _resolve_library_file(filename)
-
+    file_path = _resolve_library_definition(filename, source, relative_path)
     return FileResponse(
         file_path,
         media_type="text/csv",
-        filename=safe_filename,
-        headers={"Content-Disposition": f'attachment; filename="{safe_filename}"'},
+        filename=file_path.name,
     )
 
 
@@ -1846,14 +1908,10 @@ async def discovery_lookup(payload: DiscoveryLookupRequest) -> DiscoveryResponse
     if not clean_query:
         raise HTTPException(status_code=400, detail="Equipment query cannot be empty.")
 
-    from DefFileGenerator.discovery.models import ExportTarget
     from DefFileGenerator.discovery.orchestrator import WorkflowOrchestrator
 
+    target_enum = _parse_discovery_target(payload.get_target())
     orchestrator = WorkflowOrchestrator()
-    target_str = payload.get_target()
-    target_enum = (
-        ExportTarget.WEBDYN_SUNPM if target_str != "webdyn_classic" else ExportTarget.WEBDYN_CLASSIC
-    )
 
     result = await orchestrator.run(
         query=clean_query,
@@ -1931,6 +1989,7 @@ async def discovery_upload(
             detail=f"Unsupported file type '{ext}'. Allowed: PDF, Excel, CSV.",
         )
 
+    target_enum = _parse_discovery_target(target_format or target)
     chunks = bytearray()
     try:
         while True:
@@ -1947,18 +2006,11 @@ async def discovery_upload(
         await file.close()
     file_bytes = bytes(chunks)
     effective_query = query.strip() or os.path.splitext(safe_filename)[0]
-    effective_target = target_format or target
     effective_ocr = ocr_fallback if ocr_fallback is not None else enable_ocr
 
-    from DefFileGenerator.discovery.models import ExportTarget
     from DefFileGenerator.discovery.orchestrator import WorkflowOrchestrator
 
     orchestrator = WorkflowOrchestrator()
-    target_enum = (
-        ExportTarget.WEBDYN_SUNPM
-        if effective_target != "webdyn_classic"
-        else ExportTarget.WEBDYN_CLASSIC
-    )
 
     result = await orchestrator.run(
         query=effective_query,
@@ -2010,6 +2062,13 @@ async def discovery_upload(
         if result.validation
         else None,
     )
+
+
+def _parse_discovery_target(target: str) -> ExportTarget:
+    try:
+        return ExportTarget(target)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="Unknown discovery target.") from exc
 
 
 # Serve static web frontend assets

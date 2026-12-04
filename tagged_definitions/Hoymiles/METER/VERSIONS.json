@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Hoymiles",
+  "range": "METER",
+  "updated_at": "2026-11-26T09:21:21+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Hoymiles_METER_Generic.csv": {
+      "file": "WebdynSunPM/MET_Hoymiles_METER_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "fad5cca844e44c1a9b9953bf2fda9b25528d3c96c94bb5d04b795755bf78face",
+      "size_bytes": 21653,
+      "register_count": 291,
+      "updated_at": "2026-11-26T09:21:21+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "fad5cca844e44c1a9b9953bf2fda9b25528d3c96c94bb5d04b795755bf78face",
+          "size_bytes": 21653,
+          "register_count": 291,
+          "updated_at": "2026-11-26T09:21:21+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Hoymiles_METER_Generic.ini": {
+      "file": "WebdynSun/MET_Hoymiles_METER_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "26496009a52ec29e614c397364575f3b0ce1dfe56f8b261e886a26aac7bf0b7b",
+      "size_bytes": 19139,
+      "register_count": 291,
+      "updated_at": "2026-11-26T09:21:21+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "26496009a52ec29e614c397364575f3b0ce1dfe56f8b261e886a26aac7bf0b7b",
+          "size_bytes": 19139,
+          "register_count": 291,
+          "updated_at": "2026-11-26T09:21:21+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

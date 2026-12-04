@@ -291,3 +291,45 @@ class TestBatchCommand:
             )
             output_files = list(Path(out_dir).glob("*.csv"))
             assert len(output_files) >= 1
+
+    @pytest.mark.parametrize("suffix", [".json", ".JsOn"])
+    def test_batch_directory_discovers_json(self, tmp_path: Path, suffix: str) -> None:
+        source_dir = tmp_path / "sources"
+        source_dir.mkdir()
+        (source_dir / f"ABB_Meter{suffix}").write_text(
+            '[{"Address": "10", "Name": "Current", "Type": "U16"}]', encoding="utf-8"
+        )
+        output_dir = tmp_path / "output"
+
+        main(["batch", str(source_dir), "-o", str(output_dir), "--sunspec", "off"])
+
+        [definition] = output_dir.glob("*.csv")
+        assert ";10;U16;;Current;" in definition.read_text(encoding="utf-8")
+
+    @pytest.mark.parametrize("jobs", [1, 2])
+    def test_batch_reports_partial_failure(self, tmp_path: Path, jobs: int) -> None:
+        source_dir = tmp_path / "sources"
+        source_dir.mkdir()
+        (source_dir / "ABB_Valid.csv").write_text(
+            "Address,Name,Type\n10,Current,U16\n", encoding="utf-8"
+        )
+        (source_dir / "ABB_Invalid.csv").write_text("no valid table\n", encoding="utf-8")
+        output_dir = tmp_path / "output"
+
+        with pytest.raises(SystemExit) as exc:
+            main(
+                [
+                    "batch",
+                    str(source_dir),
+                    "-o",
+                    str(output_dir),
+                    "-j",
+                    str(jobs),
+                    "--sunspec",
+                    "off",
+                ]
+            )
+
+        assert exc.value.code == 1
+        [definition] = output_dir.glob("*.csv")
+        assert ";10;U16;;Current;" in definition.read_text(encoding="utf-8")

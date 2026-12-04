@@ -155,6 +155,11 @@ class SchneiderDefinitionsEngine:
                     cand = Path(dirpath) / filename
                     if cand.is_file():
                         return cand
+        from DefFileGenerator.range_consolidator import resolve_consolidated_source
+
+        consolidated = resolve_consolidated_source(repo_root, filename)
+        if consolidated is not None:
+            return consolidated
         if os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1":
             net_path = Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\Schneider") / filename
             if net_path.exists():

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "M2M",
+  "updated_at": "2026-12-04T02:54:50+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_ABB_M2M_Generic.csv": {
+      "file": "WebdynSunPM/MET_ABB_M2M_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "2e0b08811d913799739ac22115d6b2761e5dc7b378f322c9752abb11cc1ab2bd",
+      "size_bytes": 8442,
+      "register_count": 126,
+      "updated_at": "2026-12-04T02:54:50+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "abb03e69c92811b6ee438836c0aed647f621d48eb3363c8baf05fed674e03443",
+          "size_bytes": 8516,
+          "register_count": 126,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "2e0b08811d913799739ac22115d6b2761e5dc7b378f322c9752abb11cc1ab2bd",
+          "size_bytes": 8442,
+          "register_count": 126,
+          "updated_at": "2026-12-04T02:54:50+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_ABB_M2M_Generic.ini": {
+      "file": "WebdynSun/MET_ABB_M2M_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "38190feac2da3b257e8cfd0cf73968452352e1f94224e72b9f093a73747f2e86",
+      "size_bytes": 7419,
+      "register_count": 126,
+      "updated_at": "2026-12-04T02:54:50+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "df5884f7b3ab5017907b36e589bff06ce018e46f2fd750604b29185848f6ba3d",
+          "size_bytes": 7419,
+          "register_count": 126,
+          "updated_at": "2026-11-26T09:21:18+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "38190feac2da3b257e8cfd0cf73968452352e1f94224e72b9f093a73747f2e86",
+          "size_bytes": 7419,
+          "register_count": 126,
+          "updated_at": "2026-12-04T02:54:50+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Schneider / iem3100**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_Schneider_iem3100_Generic.csv` | `WebdynSun/MET_Schneider_iem3100_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_Schneider_iem3100_Generic.ini` | `WebdynSun` | `v1.0.0` | 55 | `1f7f6ab1b171a0e2` |
+| `WebdynSunPM/MET_Schneider_iem3100_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 55 | `744401bfc4093bfb` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_Schneider_iem3100.csv`, `OTH_Schneider_iem3100.csv`
-- **WebdynSun (`.ini`)**: `MET_Schneider_iem3100.ini`, `OTH_Schneider_iem3100.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_Schneider_iem3100_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_Schneider_iem3100_Generic.ini`
 
 ## Source Documents
 

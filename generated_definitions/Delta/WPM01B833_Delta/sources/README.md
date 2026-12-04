@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Delta / WPM01B833_Delta**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Delta_WPM01B833_Delta_Generic.csv` | `WebdynSun/INV_Delta_WPM01B833_Delta_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Delta_WPM01B833_Delta_Generic.ini` | `WebdynSun` | `v1.0.1` | 974 | `08826601b5be74b2` |
+| `WebdynSunPM/INV_Delta_WPM01B833_Delta_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 980 | `34be30f0b2d6285b` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Delta_WPM01B833_Delta_M70A_260_COM1.39.csv`, `OTH_Delta_WPM01B833_Delta_M70A_260_COM1.39.csv`
-- **WebdynSun (`.ini`)**: `INV_Delta_WPM01B833_Delta_M70A_260_COM1.39.ini`, `OTH_Delta_WPM01B833_Delta_M70A_260_COM1.39.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Delta_WPM01B833_Delta_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Delta_WPM01B833_Delta_Generic.ini`
 
 ## Source Documents
 

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SMA",
+  "range": "Legacy_INV_SMA_SunnyTripower",
+  "updated_at": "2026-12-03T21:18:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SMA_SunnyTripower.csv": {
+      "file": "WebdynSunPM/INV_SMA_SunnyTripower.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "dd5ab80147e4f2d4f3bd82851c123cff522b3fe3333533cf53508d19c65ea872",
+      "size_bytes": 4108,
+      "register_count": 59,
+      "updated_at": "2026-12-03T21:18:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "dd5ab80147e4f2d4f3bd82851c123cff522b3fe3333533cf53508d19c65ea872",
+          "size_bytes": 4108,
+          "register_count": 59,
+          "updated_at": "2026-12-03T21:18:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SMA_SunnyTripower.ini": {
+      "file": "WebdynSun/INV_SMA_SunnyTripower.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3c2087d7a851b6660fda46d25e12204c5b6c569524349dd4d3d1029edc84f104",
+      "size_bytes": 3622,
+      "register_count": 55,
+      "updated_at": "2026-12-03T21:18:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3c2087d7a851b6660fda46d25e12204c5b6c569524349dd4d3d1029edc84f104",
+          "size_bytes": 3622,
+          "register_count": 55,
+          "updated_at": "2026-12-03T21:18:34+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Hoymiles",
+  "range": "HOYMILES_BATTERY",
+  "updated_at": "2026-11-26T09:21:10+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_Hoymiles_HOYMILES_BATTERY_Generic.csv": {
+      "file": "WebdynSunPM/BAT_Hoymiles_HOYMILES_BATTERY_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "8b82978c057db08953d7fb0af6a91ac183ebe8d63b030a119acd2f3d750e6d1f",
+      "size_bytes": 8047,
+      "register_count": 127,
+      "updated_at": "2026-11-26T09:21:10+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8b82978c057db08953d7fb0af6a91ac183ebe8d63b030a119acd2f3d750e6d1f",
+          "size_bytes": 8047,
+          "register_count": 127,
+          "updated_at": "2026-11-26T09:21:10+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_Hoymiles_HOYMILES_BATTERY_Generic.ini": {
+      "file": "WebdynSun/BAT_Hoymiles_HOYMILES_BATTERY_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a9412bdcdd691ab3704616b5fcb87f548358c230d7fd212963009885a4bf5e7d",
+      "size_bytes": 6924,
+      "register_count": 127,
+      "updated_at": "2026-11-26T09:21:10+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a9412bdcdd691ab3704616b5fcb87f548358c230d7fd212963009885a4bf5e7d",
+          "size_bytes": 6924,
+          "register_count": 127,
+          "updated_at": "2026-11-26T09:21:10+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

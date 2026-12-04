@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **SLEnergy / DG**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_SLEnergy_DG_Generic.csv` | `WebdynSun/INV_SLEnergy_DG_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_SLEnergy_DG_Generic.ini` | `WebdynSun` | `v1.0.0` | 615 | `d77ecb8ac185c5dd` |
+| `WebdynSunPM/INV_SLEnergy_DG_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 615 | `e13a85244936bb12` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_SLEnergy_DG.csv`, `OTH_SLEnergy_DG.csv`
-- **WebdynSun (`.ini`)**: `INV_SLEnergy_DG.ini`, `OTH_SLEnergy_DG.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_SLEnergy_DG_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_SLEnergy_DG_Generic.ini`
 
 ## Source Documents
 

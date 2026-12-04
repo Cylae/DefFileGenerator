@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "Legacy_MARKET_SunSpec_inverter_Delta_M70A_260_01.28_modbusRTU",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Delta_MARKET_SunSpec_inverter_Delta_M70A_260_01.28_modbusRTU.csv": {
+      "file": "WebdynSunPM/INV_Delta_MARKET_SunSpec_inverter_Delta_M70A_260_01.28_modbusRTU.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4763d2a7a73a0bc1457c9bcaa7da732450b2ada7ea35b165b2cac8594ae97e35",
+      "size_bytes": 53149,
+      "register_count": 980,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4763d2a7a73a0bc1457c9bcaa7da732450b2ada7ea35b165b2cac8594ae97e35",
+          "size_bytes": 53149,
+          "register_count": 980,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Delta_MARKET_SunSpec_inverter_Delta_M70A_260_01.28_modbusRTU.ini": {
+      "file": "WebdynSun/INV_Delta_MARKET_SunSpec_inverter_Delta_M70A_260_01.28_modbusRTU.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e54d53b965ded6322d877f2c56b513c9dea6aec540cbcc5295f779d92209aadf",
+      "size_bytes": 39762,
+      "register_count": 974,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e54d53b965ded6322d877f2c56b513c9dea6aec540cbcc5295f779d92209aadf",
+          "size_bytes": 39762,
+          "register_count": 974,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

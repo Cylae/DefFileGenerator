@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SMA",
+  "range": "Legacy_MET_SMA_EnergyMeter",
+  "updated_at": "2026-12-03T21:18:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_SMA_EnergyMeter.csv": {
+      "file": "WebdynSunPM/MET_SMA_EnergyMeter.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a99befd813b6fc123dfd874dcc8a7670a33704b62c166a41ec78b85479663c5e",
+      "size_bytes": 1779,
+      "register_count": 26,
+      "updated_at": "2026-12-03T21:18:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a99befd813b6fc123dfd874dcc8a7670a33704b62c166a41ec78b85479663c5e",
+          "size_bytes": 1779,
+          "register_count": 26,
+          "updated_at": "2026-12-03T21:18:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_SMA_EnergyMeter.ini": {
+      "file": "WebdynSun/MET_SMA_EnergyMeter.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b789e313b3130af39e5c7af6d151f73256740634c3633c05c233f63cd0c39ba2",
+      "size_bytes": 1953,
+      "register_count": 21,
+      "updated_at": "2026-12-03T21:18:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b789e313b3130af39e5c7af6d151f73256740634c3633c05c233f63cd0c39ba2",
+          "size_bytes": 1953,
+          "register_count": 21,
+          "updated_at": "2026-12-03T21:18:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

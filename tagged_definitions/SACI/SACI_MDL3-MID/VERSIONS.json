@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SACI",
+  "range": "SACI_MDL3-MID",
+  "updated_at": "2026-11-26T09:21:24+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_SACI_SACI_MDL3-MID_Generic.csv": {
+      "file": "WebdynSunPM/OTH_SACI_SACI_MDL3-MID_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9e070150a1c544b869681df27db73f503b6077ad69cdc7e37eb0bc302f0d2805",
+      "size_bytes": 5499,
+      "register_count": 86,
+      "updated_at": "2026-11-26T09:21:24+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9e070150a1c544b869681df27db73f503b6077ad69cdc7e37eb0bc302f0d2805",
+          "size_bytes": 5499,
+          "register_count": 86,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_SACI_SACI_MDL3-MID_Generic.ini": {
+      "file": "WebdynSun/OTH_SACI_SACI_MDL3-MID_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "80e9c25b00707f455540ae14484466eac57e560ab8375cc6e98ae6e2a5c31360",
+      "size_bytes": 5156,
+      "register_count": 84,
+      "updated_at": "2026-11-26T09:21:24+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "80e9c25b00707f455540ae14484466eac57e560ab8375cc6e98ae6e2a5c31360",
+          "size_bytes": 5156,
+          "register_count": 84,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -9,10 +9,11 @@ from __future__ import annotations
 import hashlib
 import ipaddress
 import logging
+import math
 import socket
-import urllib.parse
 
 import httpx
+from anyio import fail_after, to_thread
 
 from DefFileGenerator.discovery.models import DocumentCandidate, FetchOutcome, FetchResult
 
@@ -31,22 +32,13 @@ def is_ip_allowed(ip_str: str) -> bool:
     """
     try:
         ip = ipaddress.ip_address(ip_str)
-        if ip.is_loopback:
-            return False
-        if ip.is_private:
-            return False
-        if ip.is_link_local:
-            return False
-        if ip.is_multicast:
-            return False
-        if ip.is_reserved:
-            return False
-        if ip.is_unspecified:
-            return False
-        # Specific check for AWS / GCP / Azure metadata service
-        if str(ip) == "169.254.169.254":
-            return False
-        return True
+        return (
+            ip.is_global
+            and not ip.is_private
+            and not ip.is_multicast
+            and not ip.is_reserved
+            and "%" not in ip_str
+        )
     except ValueError:
         return False
 
@@ -56,7 +48,10 @@ def validate_target_url(url: str) -> tuple[bool, str, list[str]]:
     Validates a URL against SSRF and network access policies.
     Returns (is_valid, error_reason, resolved_ips).
     """
-    parsed = urllib.parse.urlparse(url)
+    try:
+        parsed = httpx.URL(url)
+    except (httpx.InvalidURL, ValueError):
+        return False, "Invalid source URL.", []
     if parsed.scheme.lower() not in ALLOWED_SCHEMES:
         return (
             False,
@@ -64,9 +59,11 @@ def validate_target_url(url: str) -> tuple[bool, str, list[str]]:
             [],
         )
 
-    hostname = parsed.hostname
+    hostname = parsed.raw_host.decode("ascii")
     if not hostname:
         return False, "URL contains no valid hostname.", []
+    if parsed.userinfo or (parsed.port is not None and not 1 <= parsed.port <= 65535):
+        return False, "Source URL contains credentials or an invalid port.", []
 
     # Check for localhost / loopback aliases
     if hostname.lower() in ("localhost", "127.0.0.1", "::1", "metadata.google.internal"):
@@ -74,12 +71,12 @@ def validate_target_url(url: str) -> tuple[bool, str, list[str]]:
 
     resolved_ips: list[str] = []
     try:
-        addr_info = socket.getaddrinfo(hostname, None)
+        addr_info = socket.getaddrinfo(hostname, parsed.port, type=socket.SOCK_STREAM)
         for item in addr_info:
             ip = str(item[4][0])
             if ip not in resolved_ips:
                 resolved_ips.append(ip)
-    except Exception as e:
+    except (OSError, UnicodeError) as e:
         return False, f"DNS resolution failed for '{hostname}': {e}", []
 
     if not resolved_ips:
@@ -105,6 +102,13 @@ class DocumentFetcher:
         max_redirects: int = MAX_REDIRECTS,
         timeout_sec: float = DEFAULT_TIMEOUT_SEC,
     ) -> None:
+        if (
+            max_bytes <= 0
+            or max_redirects < 0
+            or not math.isfinite(timeout_sec)
+            or timeout_sec <= 0
+        ):
+            raise ValueError("Invalid document retrieval limits.")
         self.max_bytes = max_bytes
         self.max_redirects = max_redirects
         self.timeout_sec = timeout_sec
@@ -121,33 +125,57 @@ class DocumentFetcher:
         current_url = (
             candidate.source_url if isinstance(candidate, DocumentCandidate) else candidate
         )
+        try:
+            with fail_after(self.timeout_sec):
+                return await self._fetch(current_url, custom_headers)
+        except TimeoutError:
+            return FetchResult(
+                outcome=FetchOutcome.NETWORK_TIMEOUT,
+                final_url=current_url,
+                error_message=f"Document retrieval exceeded {self.timeout_sec}s.",
+            )
+
+    async def _fetch(self, current_url: str, custom_headers: dict[str, str] | None) -> FetchResult:
         headers = {
             "User-Agent": "WebdynModbusDiscovery/1.0 (Industrial Protocol Ingestion Engine; +https://webdyn.com)",
             "Accept": "application/pdf, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, text/csv, text/html, */*",
         }
-        if custom_headers:
-            headers.update(custom_headers)
-
         redirects_followed = 0
         while redirects_followed <= self.max_redirects:
             # 1. Pre-flight SSRF check on target URL
-            is_valid, reason, _ = validate_target_url(current_url)
-            if not is_valid:
-                logger.warning("SSRF block on target URL %s: %s", current_url, reason)
+            is_valid, reason, addresses = await to_thread.run_sync(
+                validate_target_url, current_url, abandon_on_cancel=True
+            )
+            if not is_valid or not addresses:
+                logger.warning("SSRF destination check rejected a document URL: %s", reason)
                 return FetchResult(
                     outcome=FetchOutcome.BLOCKED_SSRF,
                     final_url=current_url,
                     error_message=f"SSRF guard violation: {reason}",
                 )
 
-            # 2. Issue streaming request with follow_redirects=False for manual validation
+            target = httpx.URL(current_url)
+            pinned_url = target.copy_with(host=addresses[0])
+            request_headers = httpx.Headers(headers)
+            if custom_headers:
+                request_headers.update(custom_headers)
+            request_headers["Host"] = target.netloc.decode("ascii")
+            request_headers["Accept-Encoding"] = "identity"
+
+            # Each redirect gets a separate validated connection with the original TLS name.
             try:
                 async with httpx.AsyncClient(
                     verify=True,
                     timeout=httpx.Timeout(self.timeout_sec, connect=10.0),
                     follow_redirects=False,
+                    trust_env=False,
                 ) as client:
-                    async with client.stream("GET", current_url, headers=headers) as resp:
+                    async with client.stream(
+                        "GET",
+                        pinned_url,
+                        headers=request_headers,
+                        extensions={"sni_hostname": target.raw_host.decode("ascii")},
+                    ) as resp:
                         # Check redirects
                         if resp.is_redirect:
                             location = resp.headers.get("location")
@@ -157,7 +185,14 @@ class DocumentFetcher:
                                     final_url=current_url,
                                     error_message="Redirect received without Location header.",
                                 )
-                            current_url = urllib.parse.urljoin(current_url, location)
+                            redirect = target.join(location)
+                            if (redirect.scheme, redirect.raw_host, redirect.port) != (
+                                target.scheme,
+                                target.raw_host,
+                                target.port,
+                            ):
+                                custom_headers = None
+                            current_url = str(redirect)
                             redirects_followed += 1
                             continue
 
@@ -180,6 +215,13 @@ class DocumentFetcher:
                                 error_message=f"HTTP {resp.status_code} returned by host.",
                             )
 
+                        if resp.headers.get("content-encoding", "identity").lower() != "identity":
+                            return FetchResult(
+                                outcome=FetchOutcome.CORRUPT_DOCUMENT,
+                                final_url=current_url,
+                                error_message="Unsupported encoded response body.",
+                            )
+
                         # Content-Length header guard
                         content_length = resp.headers.get("content-length")
                         if content_length and content_length.isdigit():
@@ -195,7 +237,7 @@ class DocumentFetcher:
                         total_bytes = 0
                         hasher = hashlib.sha256()
 
-                        async for chunk in resp.aiter_bytes(chunk_size=65536):
+                        async for chunk in resp.aiter_raw(chunk_size=65536):
                             total_bytes += len(chunk)
                             if total_bytes > self.max_bytes:
                                 return FetchResult(
@@ -224,7 +266,7 @@ class DocumentFetcher:
                     final_url=current_url,
                     error_message=f"Network timeout ({self.timeout_sec}s): {e}",
                 )
-            except Exception as e:
+            except (httpx.HTTPError, httpx.InvalidURL, ValueError) as e:
                 return FetchResult(
                     outcome=FetchOutcome.ACCESS_RESTRICTED,
                     final_url=current_url,

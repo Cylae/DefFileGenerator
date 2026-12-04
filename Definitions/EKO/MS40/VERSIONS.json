@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "EKO",
+  "range": "MS40",
+  "updated_at": "2026-11-27T13:03:51+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_EKO_MS40_Generic.csv": {
+      "file": "WebdynSunPM/SEN_EKO_MS40_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "936416d20b8facf771e9e3c63fc9786023fc54add6a560655ed1a0dedc48ae4d",
+      "size_bytes": 1463,
+      "register_count": 28,
+      "updated_at": "2026-11-27T13:03:51+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "433e635836d616c662dda77f6ed210da4acdbd5ce1296ef35532b3470de56dcf",
+          "size_bytes": 1470,
+          "register_count": 28,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "936416d20b8facf771e9e3c63fc9786023fc54add6a560655ed1a0dedc48ae4d",
+          "size_bytes": 1463,
+          "register_count": 28,
+          "updated_at": "2026-11-27T13:03:51+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_EKO_MS40_Generic.ini": {
+      "file": "WebdynSun/SEN_EKO_MS40_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "c569df9391fc3745bd5653bd8322804d0a15c353e834e5116602e5ecfe84d77b",
+      "size_bytes": 1408,
+      "register_count": 28,
+      "updated_at": "2026-11-27T13:03:51+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c5db083d4770e7ffa694fc900a1778ac4e84dc798ef27bb76d06cf397f4f7389",
+          "size_bytes": 1415,
+          "register_count": 28,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "c569df9391fc3745bd5653bd8322804d0a15c353e834e5116602e5ecfe84d77b",
+          "size_bytes": 1408,
+          "register_count": 28,
+          "updated_at": "2026-11-27T13:03:51+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

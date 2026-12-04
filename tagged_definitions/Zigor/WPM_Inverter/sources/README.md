@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Zigor / WPM_Inverter**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Zigor_WPM_Inverter_Generic.csv` | `WebdynSun/INV_Zigor_WPM_Inverter_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Zigor_WPM_Inverter_Generic.ini` | `WebdynSun` | `v1.0.0` | 2608 | `963919bcdfc263a6` |
+| `WebdynSunPM/INV_Zigor_WPM_Inverter_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 2608 | `6a34984291f20356` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Zigor_WPM_Inverter_ZIGOR_STR120-250.csv`, `INV_Zigor_WPM_Inverter_ZIGOR_STR20-50.csv`
-- **WebdynSun (`.ini`)**: `INV_Zigor_WPM_Inverter_ZIGOR_STR120-250.ini`, `INV_Zigor_WPM_Inverter_ZIGOR_STR20-50.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Zigor_WPM_Inverter_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Zigor_WPM_Inverter_Generic.ini`
 
 ## Source Documents
 

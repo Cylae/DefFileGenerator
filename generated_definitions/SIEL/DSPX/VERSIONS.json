@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SIEL",
+  "range": "DSPX",
+  "updated_at": "2026-11-26T09:21:14+00:00",
+  "sources": [
+    {
+      "filename": "IV346E REV10 D Instruction Manual SOLEIL DSPX.pdf",
+      "size_bytes": 4318078,
+      "sha256": "18e5c02770225bb58c1f48945a7238ff88b81323777c4d692db8ba67989ce826"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SIEL_DSPX_Generic.csv": {
+      "file": "WebdynSunPM/INV_SIEL_DSPX_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5152d48d3785e88150c8bd41d0a3c004611cbc22cd58e168941e6bda79b75f07",
+      "size_bytes": 969,
+      "register_count": 21,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [
+        "IV346E REV10 D Instruction Manual SOLEIL DSPX.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5152d48d3785e88150c8bd41d0a3c004611cbc22cd58e168941e6bda79b75f07",
+          "size_bytes": 969,
+          "register_count": 21,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": [
+            "IV346E REV10 D Instruction Manual SOLEIL DSPX.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SIEL_DSPX_Generic.ini": {
+      "file": "WebdynSun/INV_SIEL_DSPX_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6c93140e732a4bd1d8002288f2727655e6cfa5a76c06f3e2561755734f8a033e",
+      "size_bytes": 961,
+      "register_count": 21,
+      "updated_at": "2026-11-26T09:21:14+00:00",
+      "sources": [
+        "IV346E REV10 D Instruction Manual SOLEIL DSPX.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6c93140e732a4bd1d8002288f2727655e6cfa5a76c06f3e2561755734f8a033e",
+          "size_bytes": 961,
+          "register_count": 21,
+          "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": [
+            "IV346E REV10 D Instruction Manual SOLEIL DSPX.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Legacy_INV_ABB_PVS800_Generic_BeforePromotion",
+  "updated_at": "2026-12-04T02:57:02+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_PVS800_Generic_BeforePromotion.csv": {
+      "file": "WebdynSunPM/INV_ABB_PVS800_Generic_BeforePromotion.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "127a1c2a61314c18d1736284a8f862ba3fc01e547775604c18e9a3c5ef02cd6d",
+      "size_bytes": 64566,
+      "register_count": 1044,
+      "updated_at": "2026-12-04T02:54:49+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "127a1c2a61314c18d1736284a8f862ba3fc01e547775604c18e9a3c5ef02cd6d",
+          "size_bytes": 64566,
+          "register_count": 1044,
+          "updated_at": "2026-12-04T02:54:49+00:00",
+          "sources": [
+            "PVS800-57B - Manuel firmware(table modbus).pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_PVS800_Generic_BeforePromotion.ini": {
+      "file": "WebdynSun/INV_ABB_PVS800_Generic_BeforePromotion.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6807ee332b140b72ab5b0cbaebc5a6eb26bc8446f85db4d23441a137029b51d1",
+      "size_bytes": 52649,
+      "register_count": 1044,
+      "updated_at": "2026-12-04T02:54:49+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6807ee332b140b72ab5b0cbaebc5a6eb26bc8446f85db4d23441a137029b51d1",
+          "size_bytes": 52649,
+          "register_count": 1044,
+          "updated_at": "2026-12-04T02:54:49+00:00",
+          "sources": [
+            "PVS800-57B - Manuel firmware(table modbus).pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

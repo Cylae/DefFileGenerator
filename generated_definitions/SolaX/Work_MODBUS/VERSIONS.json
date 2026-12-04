@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolaX",
+  "range": "Work_MODBUS",
+  "updated_at": "2026-11-26T09:21:16+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SolaX_Work_MODBUS_Generic.csv": {
+      "file": "WebdynSunPM/INV_SolaX_Work_MODBUS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c2eff70393f5777062384b4d23bdfcb6ecb1e5f4a57abef8453303df1465999c",
+      "size_bytes": 6030,
+      "register_count": 139,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c2eff70393f5777062384b4d23bdfcb6ecb1e5f4a57abef8453303df1465999c",
+          "size_bytes": 6030,
+          "register_count": 139,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SolaX_Work_MODBUS_Generic.ini": {
+      "file": "WebdynSun/INV_SolaX_Work_MODBUS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "bfb55183957dde479600e655c4d6cf83753b068f94de641145999c619a6fde3f",
+      "size_bytes": 4722,
+      "register_count": 139,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bfb55183957dde479600e655c4d6cf83753b068f94de641145999c619a6fde3f",
+          "size_bytes": 4722,
+          "register_count": 139,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

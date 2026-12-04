@@ -1,0 +1,884 @@
+Modbus;Inverter;Huawei;SUN2000 Generic;;;;;;;
+1;3;30000_30;STRING;;Model Name;MODEL;1.000000;0.000000;;4
+2;3;30015_20;STRING;;SN;SERIAL;1.000000;0.000000;;4
+3;3;30025_20;STRING;;PN;;1.000000;0.000000;;4
+4;3;30070;U16;;Model ID;;1.000000;0.000000;;4
+5;3;30071;U16;;String Number;;1.000000;0.000000;;4
+6;3;30072;U16;;MPPT Number;;1.000000;0.000000;;4
+7;3;30073;U32;;Rated power (Pn);P_RATED;0.001000;0.000000;kW;4
+8;3;30075;U32;;Maximum active power (Pmax);P_AC;0.001000;0.000000;kW;4
+9;3;30077;U32;;Maximum apparent power (Smax);S_AC;0.001000;0.000000;kVA;4
+10;3;30079;I32;;Maximum reactive power (Qmax, fed to the power grid);Q_AC;0.001000;0.000000;kVar;4
+11;3;30081;I32;;Maximum reactive power (Qmax, absorbed from the power grid);;0.001000;0.000000;kVar;4
+12;3;30561_30;STRING;;Offering name of southbound device 1;;1.000000;0.000000;;4
+13;3;30576_30;STRING;;Offering name of southbound device 2;;1.000000;0.000000;;4
+14;3;30591_30;STRING;;Offering name of southbound device 3;;1.000000;0.000000;;4
+15;3;31000_30;STRING;;Hardware version;;1.000000;0.000000;;4
+16;3;31015_20;STRING;;Monitoring board SN;;1.000000;0.000000;;4
+17;3;31025_30;STRING;;Monitoring software version;;1.000000;0.000000;;4
+18;3;31040_30;STRING;;Master DSP version;;1.000000;0.000000;;4
+19;3;31070_30;STRING;;CPLD version;;1.000000;0.000000;;4
+20;3;31085_30;STRING;;AFCI version;;1.000000;0.000000;;4
+21;3;31115_30;STRING;;DC-MBUS version;;1.000000;0.000000;;4
+22;3;31200_20;STRING;;REGKEY;;1.000000;0.000000;;4
+23;3;32000;U16;;State 1;;1.000000;0.000000;;9
+24;3;32001;U16;;Rated inverter power;;1.000000;0.000000;;4
+25;3;32002;U16;;State 2;;1.000000;0.000000;;9
+26;3;32003;U32;;State 3;;1.000000;0.000000;;9
+27;3;32008;U16;;Alarm 1;ALARM_1;1.000000;0.000000;;9
+28;3;32009;U16;;Alarm 2;ALARM_2;1.000000;0.000000;;9
+29;3;32010;U16;;Alarm 3;ALARM_3;1.000000;0.000000;;9
+30;3;32015;U16;;ESN;;1.000000;0.000000;;4
+31;3;32016;I16;;Volt inverter_entry 1;;0.100000;0.000000;V;4
+32;3;32017;I16;;Current inverter_entry 1;;0.010000;0.000000;A;4
+33;3;32018;I16;;Volt inverter_entry 2;;0.100000;0.000000;V;4
+34;3;32019;I16;;Current inverter_entry 2;;0.010000;0.000000;A;4
+35;3;32020;I16;;Volt inverter_entry 3;;0.100000;0.000000;V;4
+36;3;32021;I16;;Current inverter_entry 3;;0.010000;0.000000;A;4
+37;3;32022;I16;;Volt inverter_entry 4;;0.100000;0.000000;V;4
+38;3;32023;I16;;Current inverter_entry 4;;0.010000;0.000000;A;4
+39;3;32024;I16;;Volt inverter_entry 5;;0.100000;0.000000;V;4
+40;3;32025;I16;;Current inverter_entry 5;;0.010000;0.000000;A;4
+41;3;32026;I16;;Volt inverter_entry 6;;0.100000;0.000000;V;4
+42;3;32027;I16;;Current inverter_entry 6;;0.010000;0.000000;A;4
+43;3;32028;I16;;Volt inverter_entry 7;;0.100000;0.000000;V;4
+44;3;32029;I16;;Current inverter_entry 7;;0.010000;0.000000;A;4
+45;3;32030;I16;;Volt inverter_entry 8;;0.100000;0.000000;V;4
+46;3;32031;I16;;Current inverter_entry 8;;0.010000;0.000000;A;4
+47;3;32032;I16;;Volt inverter_entry 9;;0.100000;0.000000;V;4
+48;3;32033;I16;;Current inverter_entry 9;;0.010000;0.000000;A;4
+49;3;32034;I16;;Volt inverter_entry 10;;0.100000;0.000000;V;4
+50;3;32035;I16;;Current inverter_entry 10;;0.010000;0.000000;A;4
+51;3;32036;I16;;Volt inverter_entry 11;;0.100000;0.000000;V;4
+52;3;32037;I16;;Current inverter_entry 11;;0.010000;0.000000;A;4
+53;3;32038;I16;;Volt inverter_entry 12;;0.100000;0.000000;V;4
+54;3;32039;I16;;Current inverter_entry 12;;0.010000;0.000000;A;4
+55;3;32040;I16;;Volt inverter_entry 13;;0.100000;0.000000;V;4
+56;3;32041;I16;;Current inverter_entry 13;;0.010000;0.000000;A;4
+57;3;32042;I16;;Volt inverter_entry 14;;0.100000;0.000000;V;4
+58;3;32043;I16;;Current inverter_entry 14;;0.010000;0.000000;A;4
+59;3;32044;I16;;Volt inverter_entry 15;;0.100000;0.000000;V;4
+60;3;32045;I16;;Current inverter_entry 15;;0.010000;0.000000;A;4
+61;3;32046;I16;;Volt inverter_entry 16;;0.100000;0.000000;V;4
+62;3;32047;I16;;Current inverter_entry 16;;0.010000;0.000000;A;4
+63;3;32048;I16;;Volt inverter_entry 17;;0.100000;0.000000;V;4
+64;3;32049;I16;;Current inverter_entry 17;;0.010000;0.000000;A;4
+65;3;32050;I16;;Volt inverter_entry 18;;0.100000;0.000000;V;4
+66;3;32051;I16;;Current inverter_entry 18;;0.010000;0.000000;A;4
+67;3;32052;I16;;Volt inverter_entry 19;;0.100000;0.000000;V;4
+68;3;32053;I16;;Current inverter_entry 19;;0.010000;0.000000;A;4
+69;3;32054;I16;;Volt inverter_entry 20;;0.100000;0.000000;V;4
+70;3;32055;I16;;Current inverter_entry 20;;0.010000;0.000000;A;4
+71;3;32056;I16;;Volt inverter_entry 21;;0.100000;0.000000;V;4
+72;3;32057;I16;;Current inverter_entry 21;;0.010000;0.000000;A;4
+73;3;32058;I16;;Volt inverter_entry 22;;0.100000;0.000000;V;4
+74;3;32059;I16;;Current inverter_entry 22;;0.010000;0.000000;A;4
+75;3;32060;I16;;Volt inverter_entry 23;;0.100000;0.000000;V;4
+76;3;32061;I16;;Current inverter_entry 23;;0.010000;0.000000;A;4
+77;3;32062;I16;;Volt inverter_entry 24;;0.100000;0.000000;V;4
+78;3;32063;I16;;Current inverter_entry 24;;0.010000;0.000000;A;4
+79;3;32064;I32;;Power IN;;0.001000;0.000000;kW;4
+80;3;32066;U16;;Volt L1 to 2_Uab;;0.100000;0.000000;V;4
+81;3;32067;U16;;Volt L2 to 3_Ubc;;0.100000;0.000000;V;4
+82;3;32068;U16;;Volt L3 to 1_Uca;;0.100000;0.000000;V;4
+83;3;32069;U16;;Volt 1_Ua;;0.100000;0.000000;V;4
+84;3;32070;U16;;Volt 2_Ub;;0.100000;0.000000;V;4
+85;3;32071;U16;;Volt 3_Uc;;0.100000;0.000000;V;4
+86;3;32072;I32;;Current1_Ia;;0.001000;0.000000;A;4
+87;3;32074;I32;;Current2_Ib;;0.001000;0.000000;A;4
+88;3;32076;I32;;Current3_Ic;;0.001000;0.000000;A;4
+89;3;32078;I32;;Active power peak of current day;;0.001000;0.000000;kW;4
+90;3;32080;I32;;Active power;;1.000000;0.000000;W;4
+91;3;32082;I32;;Reactive_power;;1.000000;0.000000;Var;4
+92;3;32084;I16;;Power factor;PF;0.001000;0.000000;;4
+93;3;32085;U16;;Frequency;FREQ;0.010000;0.000000;Hz;4
+94;3;32086;U16;;Inverter efficiency;;0.010000;0.000000;'%;4
+95;3;32087;I16;;Cabinet temperature;TEMP_INT;0.100000;0.000000;°C;4
+96;3;32088;U16;;Insulation resistance;R_ISO;0.001000;0.000000;M/Ohm;4
+97;3;32089;U16;;Device status;;1.000000;0.000000;;9
+98;3;32090;U16;;Fault code;;1.000000;0.000000;;4
+99;3;32091;U32;;Startup time;;1.000000;0.000000;s;4
+100;3;32093;U32;;Shutdown time;;1.000000;0.000000;s;4
+101;3;32106;U32;;Energy_total;E_TOT;0.010000;0.000000;kWh;4
+102;3;32114;U32;;Energy yield of current day;E_DAY;0.010000;0.000000;kWh;4
+103;3;32116;U32;;Energy yield of the month;;0.010000;0.000000;kWh;4
+104;3;32118;U32;;Energy yield of the year;;0.010000;0.000000;kWh;4
+105;3;32200;U32;;4 System Time;;1.000000;0.000000;;4
+106;3;32262;I16;;5 PV1 Voltage;U_DC_STRING_1;0.100000;0.000000;V;4
+107;3;32263;I16;;6 PV1 Current;I_DC_STRING_1;0.100000;0.000000;A;4
+108;3;32264;I16;;7 PV2 Voltage;U_DC_STRING_2;0.100000;0.000000;V;4
+109;3;32265;I16;;8 PV2 Current;I_DC_STRING_2;0.100000;0.000000;A;4
+110;3;32266;I16;;9 PV3 Voltage;U_DC_STRING_3;0.100000;0.000000;V;4
+111;3;32267;I16;;10 PV3 Current;I_DC_STRING_3;0.100000;0.000000;A;4
+112;3;32268;I16;;11 PV4 Voltage;U_DC_STRING_4;0.100000;0.000000;V;4
+113;3;32269;I16;;12 PV4 Current;I_DC_STRING_4;0.100000;0.000000;A;4
+114;3;32270;I16;;13 PV5 Voltage;U_DC_STRING_5;0.100000;0.000000;V;4
+115;3;32271;I16;;14 PV5 Current;I_DC_STRING_5;0.100000;0.000000;A;4
+116;3;32272;I16;;15 PV6 Voltage;U_DC_STRING_6;0.100000;0.000000;V;4
+117;3;32273;I16;;16 PV6 Current;I_DC_STRING_6;0.100000;0.000000;A;4
+118;3;32274;U16;;17 Uab;;0.100000;0.000000;V;4
+119;3;32275;U16;;18 Ubc;;0.100000;0.000000;V;4
+120;3;32276;U16;;19 Uca;;0.100000;0.000000;V;4
+121;3;32277;U16;;20 Ua;;0.100000;0.000000;V;4
+122;3;32278;U16;;21 Ub;;0.100000;0.000000;V;4
+123;3;32279;U16;;22 Uc;;0.100000;0.000000;V;4
+124;3;32280;U16;;23 Ia;;0.100000;0.000000;A;4
+125;3;32281;U16;;24 Ib;;0.100000;0.000000;A;4
+126;3;32282;U16;;25 Ic;;0.100000;0.000000;A;4
+127;3;32283;U16;;26 Frequency;;0.010000;0.000000;Hz;4
+128;3;32284;I16;;27 Power factor;;0.001000;0.000000;;4
+129;3;32285;U16;;28 Inverter efficiency;;0.010000;0.000000;%;4
+130;3;32286;I16;;29 Cabinet temperature;;0.100000;0.000000;°C;4
+131;3;32287;U16;;30 Inverter status;;1.000000;0.000000;;4
+132;3;32288;I32;;31 Active power peak of current day;;0.001000;0.000000;kW;4
+133;3;32290;I32;;32 Active power;;0.001000;0.000000;kW;4
+134;3;32292;I32;;33 Reactive power;;0.001000;0.000000;kVar;4
+135;3;32294;U32;;34 Total input power;;0.001000;0.000000;kW;4
+136;3;32296;U32;;35 Current electricity yield collection time;;1.000000;0.000000;;4
+137;3;32298;U32;;36 E-Hour;;0.010000;0.000000;kWh;4
+138;3;32300;U32;;37 E-Day;;0.010000;0.000000;kWh;4
+139;3;32302;U32;;38 E-Month;;0.010000;0.000000;kWh;4
+140;3;32304;U32;;39 E-Year;;0.010000;0.000000;kWh;4
+141;3;32306;U32;;40 E-Total;;0.010000;0.000000;kWh;4
+142;3;32314;I16;;PV7 voltage;U_DC_STRING_7;0.100000;0.000000;V;4
+143;3;32315;I16;;PV7 current;I_DC_STRING_7;0.100000;0.000000;A;4
+144;3;32316;I16;;PV8 voltage;U_DC_STRING_8;0.100000;0.000000;V;4
+145;3;32317;I16;;PV8 current;I_DC_STRING_8;0.100000;0.000000;A;4
+146;3;32320;U16;;45 Locking;;1.000000;0.000000;;4
+147;3;32321_0_1;BITS;;46 Zero voltage ride through protection;;1.000000;0.000000;;4
+148;3;32322_0_1;BITS;;47 LVRT protection;;1.000000;0.000000;;4
+149;3;32323_0_1;BITS;;48 Islanding protection status;;1.000000;0.000000;;4
+150;3;32324_0_1;BITS;;BitOffset:4;;1.000000;0.000000;;4
+151;3;32325;U32;;51 Inverter start time;;1.000000;0.000000;s;4
+152;3;32325_0_1;BITS;;BitOffset:5;;1.000000;0.000000;;4
+153;3;32326_0_1;BITS;;BitOffset:6;;1.000000;0.000000;;4
+154;3;32327;U32;;52 Inverter shutdown time;;1.000000;0.000000;s;1
+155;3;32327_0_1;BITS;;BitOffset:7;;1.000000;0.000000;;4
+156;3;32328_0_1;BITS;;BitOffset:8;;1.000000;0.000000;;4
+157;3;32329;U16;;49 Inverter on-grid;;1.000000;0.000000;;4
+158;3;32330;U16;;50 Insulation resistance;;0.001000;0.000000;M;4
+159;3;32343;U32;;53 Electricity yield collection time for previous hour;;1.000000;0.000000;;4
+160;3;32345;U32;;54 Electricity yield in previous hour;;0.010000;0.000000;kWh;4
+161;3;32347;U32;;55 Electricity yield collection time for previous day;;1.000000;0.000000;;4
+162;3;32349;U32;;56 Electricity yield on previous day;;0.010000;0.000000;kWh;4
+163;3;32351;U32;;57 Electricity yield collection time for previous month;;1.000000;0.000000;;4
+164;3;32353;U32;;58 Electricity yield in previous month;;0.010000;0.000000;kWh;4
+165;3;32355;U32;;59 Electricity yield collection time for previous year;;1.000000;0.000000;;4
+166;3;32357;U32;;60 Electricity yield in previous year;;0.010000;0.000000;kWh;4
+167;3;33022;U32;;61 MPPT1 total input power;P_DC_MPPT_1;0.001000;0.000000;kW;4
+168;3;33024;U32;;62 MPPT2 total input power;P_DC_MPPT_2;0.001000;0.000000;kW;4
+169;3;33026;U32;;63 MPPT3 total input power;P_DC_MPPT_3;0.001000;0.000000;kW;4
+170;3;33070;U32;;64 MPPT4 total input power;P_DC_MPPT_4;0.001000;0.000000;kW;4
+171;3;35127;U16;;[Manageme nt system] Managemen t system status;;1.000000;0.000000;;4
+172;3;35138;U16;;[Smart I-V Curve Diagnosis] License status;;1.000000;0.000000;;4
+173;3;35145_20;STRING;;License SN;;1.000000;0.000000;;4
+174;3;35155_128;STRING;;Revocation code;;1.000000;0.000000;;4
+175;3;35249;U16;;[4G] Module status;;1.000000;0.000000;;4
+176;3;35250;U32;;[4G] IP address;;1.000000;0.000000;;4
+177;3;35252;U32;;[4G] Subnet mask;;1.000000;0.000000;;4
+178;3;35254_20;STRING;;[4G] IMEI;;1.000000;0.000000;;4
+179;3;35264;U16;;[4G] Signal strength;;1.000000;0.000000;;4
+180;3;35265;U16;;[4G] Maximum number of PIN attempts;;1.000000;0.000000;;4
+181;3;35266;U16;;[4G] PIN verification status;;1.000000;0.000000;;4
+182;3;35300;U16;;[Active] Adjusment mode;;1.000000;0.000000;;4
+183;3;35301;U32;;[Active] Adjusment value;;1.000000;0.000000;;4
+184;3;35303;U16;;[Active] Adjusment command;;1.000000;0.000000;;4
+185;3;35304;U16;;[Reactive] Adjustment mode;;1.000000;0.000000;;4
+186;3;35305;U32;;[Reactive] Adjustment value;;1.000000;0.000000;;4
+187;3;35307;U16;;[Reactive] Adjustment command;;1.000000;0.000000;;4
+188;3;37000;U16;;[Energy storage unit 1] Running status;;1.000000;0.000000;;0
+189;3;37001;I32;;[Energy storage unit 1] Charge and discharge power;;1.000000;0.000000;W;0
+190;3;37003;U16;;[Energy storage unit 1] Bus voltage;U_DC;1.000000;0.000000;V;0
+191;3;37004;U16;;[Energy storage unit 1] Battery SOC;SOC;1.000000;0.000000;'%;0
+192;3;37006;U16;;[Energy storage unit 1] Working mode;;1.000000;0.000000;;0
+193;3;37007;U32;;[Energy storage unit 1] Rated charge power;;1.000000;0.000000;W;0
+194;3;37009;U32;;[Energy storage unit 1] Rated discharge power;;1.000000;0.000000;;0
+195;3;37014;U16;;[Energy storage unit 1] Fault ID;;1.000000;0.000000;;0
+196;3;37015;U32;;[Energy storage unit 1] Currentday charge capacity;;1.000000;0.000000;kWh;0
+197;3;37017;U32;;[Energy storage unit 1] Currentday discharge capacity;;0.100000;0.000000;kWh;0
+198;3;37021;I16;;[Energy storage unit 1] Bus current;I_DC;0.100000;0.000000;A;0
+199;3;37022;I16;;[Energy storage unit 1] battery temperature;TEMP;0.100000;0.000000;Deg. Celsius;0
+200;3;37025;U16;;[Energy storage unit 1] Remaining charge/ discharge time;;1.000000;0.000000;min/s;0
+201;3;37026_20;STRING;;[Energy storage unit 1] DCDCversion;;1.000000;0.000000;;0
+202;3;37036_20;STRING;;[Energy storage unit 1] BMSversion;;1.000000;0.000000;;0
+203;3;37046;U32;;[Energy storage]Maximum charge power;;1.000000;0.000000;W;0
+204;3;37048;U32;;[Energy storage] Maximum discharge power;;1.000000;0.000000;W;0
+205;3;37052_20;STRING;;[Energy storage unit 1] SN;;1.000000;0.000000;;0
+206;3;37066;U32;;[Energy storage unit 1] Total charge;;0.001000;0.000000;kWh;0
+207;3;37068;U32;;[Energy storage unit 1] Total discharge;;0.001000;0.000000;kWh;0
+208;3;37100;U16;;Meter status;;1.000000;0.000000;;4
+209;3;37101;I32;;Grid voltage (A phase);;0.100000;0.000000;V;4
+210;3;37103;I32;;B phase voltage;;0.100000;0.000000;V;4
+211;3;37105;I32;;C phase voltage;;0.100000;0.000000;V;4
+212;3;37107;I32;;Grid current(A phase);;0.010000;0.000000;A;4
+213;3;37109;I32;;B phase current;;0.010000;0.000000;A;4
+214;3;37111;I32;;C phase current;;0.010000;0.000000;A;4
+215;3;37113;I32;;[Power meter collection] Active power;;1.000000;0.000000;W;4
+216;3;37115;I32;;Reactive power;;1.000000;0.000000;Var;4
+217;3;37117;I16;;Power factor;;0.001000;0.000000;NA;4
+218;3;37118;I16;;Grid frequency;;0.010000;0.000000;Hz;4
+219;3;37119;I32;;Positive active electricity;;0.010000;0.000000;kWh;4
+220;3;37121;I32;;Reverse active power;;0.010000;0.000000;kWh;4
+221;3;37123;I32;;Accumulat ed reactive power;;0.010000;0.000000;kVar h;4
+222;3;37125;U16;;Meter type;;1.000000;0.000000;;4
+223;3;37126;I32;;A-B line voltage;;0.100000;0.000000;V;4
+224;3;37128;I32;;B-C line voltage;;0.100000;0.000000;V;4
+225;3;37130;I32;;CA line voltage;;0.100000;0.000000;V;4
+226;3;37132;I32;;A phase active power;P_AC_1;1.000000;0.000000;W;4
+227;3;37134;I32;;B phase active power;;1.000000;0.000000;W;4
+228;3;37136;I32;;C phase active power;;1.000000;0.000000;W;4
+229;3;37138;U16;;Meter model detection result;;1.000000;0.000000;;4
+230;3;37200;U16;;[Optimizer] Total number of optimizers;;1.000000;0.000000;;0
+231;3;37201;U16;;[Optimizer] Number of online optimizers;;1.000000;0.000000;;0
+232;3;37202;U16;;[Optimizer] Feature data;;1.000000;0.000000;;0
+233;3;37700;U8;;[Energ y storag e unit 2] SN;;1.000000;0.000000;;4
+234;3;37738;U16;;[Energy storage unit 2] Battery SOC;;0.100000;0.000000;'%;0
+235;3;37741;U16;;[Energy storage unit 2] Running status;;1.000000;0.000000;;0
+236;3;37743;I32;;[Energy storage unit 2] Charge and discharge power;;1.000000;0.000000;W;0
+237;3;37746;U32;;[Energy storage unit 2] Currentday charge capacity;;1.000000;0.000000;kWh;0
+238;3;37748;U32;;[Energy storage unit 2] Currentday discharge capacity;;0.100000;0.000000;kWh;0
+239;3;37750;U16;;[Energy storage unit 2] Bus voltage;;0.100000;0.000000;V;0
+240;3;37751;I16;;[Energy storage unit 2] Bus current;;0.100000;0.000000;A;0
+241;3;37752;I16;;[Energy storage unit 2] Battery temperature;;0.100000;0.000000;Deg. Celsius;0
+242;3;37753;U32;;[Energy storage unit 2] Total charge;;0.010000;0.000000;kWh;0
+243;3;37755;U32;;[Energy storage unit 2] Total discharge;;0.010000;0.000000;kWh;0
+244;3;37758;U32;;[Energy storage]Rated capacity;;1.000000;0.000000;Wh;0
+245;3;37760;U16;;[Energy storage]SOC;;0.100000;0.000000;'%;0
+246;3;37762;U16;;[Energy storage]Running status;;1.000000;0.000000;;0
+247;3;37763;U16;;[Energy storage]Bus voltage;;1.000000;0.000000;V;0
+248;3;37764;I16;;[Energy storage]Bus current;;0.100000;0.000000;A;0
+249;3;37765;I32;;[Energy storage]Charge/ Discharge power;;1.000000;0.000000;W;0
+250;3;37780;U32;;[Energy storage]Total charge;;0.010000;0.000000;kWh;0
+251;3;37782;U32;;[Energy storage]Total discharge;;0.010000;0.000000;kWh;0
+252;3;37784;U32;;[Energy storage] Current-day charge capacity;;0.010000;0.000000;kWh;0
+253;3;37786;U32;;[Energy storage] Current-day discharge capacity;;0.010000;0.000000;kWh;0
+254;3;37799_30;STRING;;[Energy storage unit 2] software version;;1.000000;0.000000;;0
+255;3;37814_30;STRING;;[Energy storage unit 1] software version;;1.000000;0.000000;;0
+256;3;37920;U16;;[Energ y storag e unit 1] [Batte ry pack1 ]SOH Calibr ation Status;;1.000000;0.000000;;4
+257;3;37921;U16;;[Energ y storag e unit 1] [Batte ry pack2 ]SOH Calibr ation Status;;1.000000;0.000000;;4
+258;3;37922;U16;;[Energ y storag e unit 1] [Batte ry pack3 ]SOH Calibr ation Status;;1.000000;0.000000;;4
+259;3;37923;U16;;[Energ y storag e unit 2] [Batte ry pack1 ]SOH Calibr ation Status;;1.000000;0.000000;;4
+260;3;37924;U16;;[Energ y storag e unit 2] [Batte ry pack2 ]SOH Calibr ation Status;;1.000000;0.000000;;4
+261;3;37925;U16;;[Energ y storag e unit 2] [Batte ry pack3 ]SOH Calibr ation Status;;1.000000;0.000000;;4
+262;3;37926;U16;;SOH Calibr ation Status;;1.000000;0.000000;;4
+263;3;37927;U16;;SOH Calibr ation Releas e the lower discha rge limit of the SOC;;0.100000;0.000000;;4
+264;3;37928;U16;;SOH Calibr ation Enable the backu p power SOC.;;0.100000;0.000000;;4
+265;3;38200_20;STRING;;[Energy storage unit 1] [Battery pack1]SN;;1.000000;0.000000;;0
+266;3;38210_30;STRING;;[Energy storage unit 1] [Battery pack1]Firmware version;;1.000000;0.000000;;0
+267;3;38228;U16;;[Energy storage unit 1] [Battery pack1]Working status;;1.000000;0.000000;;0
+268;3;38229;U16;;[Energy storage unit 1] [Battery pack1]SOC;;0.100000;0.000000;'%;0
+269;3;38233;I32;;[Energy storage unit 1] [Battery pack1]Charge/Discharge power;;0.001000;0.000000;kW;0
+270;3;38235;U16;;[Energy storage unit 1] [Battery pack1]Voltage;;0.100000;0.000000;V;0
+271;3;38236;I16;;[Energy storage unit 1] [Battery pack1]Current;;0.100000;0.000000;A;0
+272;3;38238;U32;;[Energy storage unit 1] [Battery pack1]Total charge;;0.010000;0.000000;kWh;0
+273;3;38240;U32;;[Energy storage unit 1] [Battery pack1]Total discharge;;0.010000;0.000000;kWh;0
+274;3;38242_20;STRING;;[Energy storage unit 1] [Battery pack2]SN;;1.000000;0.000000;;0
+275;3;38252_30;STRING;;[Energy storage unit 1] [Battery pack2]Firmware version;;1.000000;0.000000;;0
+276;3;38270;U16;;[Energy storage unit 1] [Battery pack2]Working status;;1.000000;0.000000;;0
+277;3;38271;U16;;[Energy storage unit 1] [Battery pack2]SOC;;1.000000;0.000000;'%;0
+278;3;38275;I32;;[Energy storage unit 1] [Battery pack2]Charge/Discharge power;;0.001000;0.000000;kW;0
+279;3;38277;U16;;[Energy storage unit 1] [Battery pack2]Voltage;;1.000000;0.000000;;0
+280;3;38278;I16;;[Energy storage unit 1] [Battery pack2]Current;;0.100000;0.000000;A;0
+281;3;38280;U32;;[Energy storage unit 1] [Battery pack2]Total charge;;0.010000;0.000000;kWh;0
+282;3;38282;U32;;[Energy storage unit 1] [Battery pack2]Total discharge;;0.010000;0.000000;kWh;0
+283;3;38284_20;STRING;;[Energy storage unit 1] [Battery pack3]SN;;1.000000;0.000000;;0
+284;3;38294_30;STRING;;[Energy storage unit 1] [Battery pack3]Firmware version;;1.000000;0.000000;;0
+285;3;38312;U16;;[Energy storage unit 1] [Battery pack3]Working status;;1.000000;0.000000;;0
+286;3;38313;U16;;[Energy storage unit 1] [Battery pack3]SOC;;1.000000;0.000000;'%;0
+287;3;38317;I32;;[Energy storage unit 1] [Battery pack3]Charge/Discharge power;;0.001000;0.000000;kW;0
+288;3;38319;U16;;[Energy storage unit 1] [Battery pack3]Voltage;;0.100000;0.000000;V;0
+289;3;38320;I16;;[Energy storage unit 1] [Battery pack3]Current;;0.100000;0.000000;A;0
+290;3;38322;U32;;[Energy storage unit 1] [Battery pack3]Total charge;;0.100000;0.000000;kWh;0
+291;3;38324;U32;;[Energy storage unit 1] [Battery pack3]Total discharge;;0.010000;0.000000;kWh;0
+292;3;38326_20;STRING;;[Energy storage unit 2] [Battery pack1]SN;;0.100000;0.000000;;0
+293;3;38336_30;STRING;;[Energy storage unit 2] [Battery pack1]Firmware version;;1.000000;0.000000;;0
+294;3;38354;U16;;[Energy storage unit 2] [Battery pack1]Working status;;1.000000;0.000000;;0
+295;3;38355;U16;;[Energy storage unit 2] [Battery pack1]SOC;;0.100000;0.000000;'%;0
+296;3;38359;I32;;[Energy storage unit 2] [Battery pack1]Charge/Discharge power;;0.001000;0.000000;kW;0
+297;3;38361;U16;;[Energy storage unit 2] [Battery pack1]Voltage;;0.100000;0.000000;V;0
+298;3;38362;I16;;[Energy storage unit 2] [Battery pack1]Current;;0.100000;0.000000;A;0
+299;3;38364;U32;;[Energy storage unit 2] [Battery pack1]Total charge;;0.010000;0.000000;kWh;0
+300;3;38366;U32;;[Energy storage unit 2] [Battery pack1]Total discharge;;0.010000;0.000000;kWh;0
+301;3;38368_20;STRING;;[Energy storage unit 2] [Battery pack2]SN;;0.100000;0.000000;;0
+302;3;38378_30;STRING;;[Energy storage unit 2] [Battery pack2]Firmware version;;1.000000;0.000000;;0
+303;3;38396;U16;;[Energy storage unit 2] [Battery pack2]Working status;;1.000000;0.000000;;0
+304;3;38397;U16;;[Energy storage unit 2] [Battery pack2]SOC;;1.000000;0.000000;'%;0
+305;3;38401;I32;;[Energy storage unit 2] [Battery pack2]Charge/Discharge power;;0.001000;0.000000;kW;0
+306;3;38403;U16;;[Energy storage unit 2] [Battery pack2]Voltage;;1.000000;0.000000;V;0
+307;3;38404;I16;;[Energy storage unit 2] [Battery pack2]Current;;0.100000;0.000000;A;0
+308;3;38406;U32;;[Energy storage unit 2] [Battery pack2]Total charge;;0.010000;0.000000;kWh;0
+309;3;38408;U32;;[Energy storage unit 2] [Battery pack2]Total discharge;;0.010000;0.000000;kWh;0
+310;3;38410_20;STRING;;[Energy storage unit 2] [Battery pack3]SN;;1.000000;0.000000;;0
+311;3;38420_30;STRING;;[Energy storage unit 2] [Battery pack3]Firmware version;;1.000000;0.000000;;0
+312;3;38438;U16;;[Energy storage unit 2] [Battery pack3]Working status;;1.000000;0.000000;;0
+313;3;38439;U16;;[Energy storage unit 2] [Battery pack3]SOC;;0.100000;0.000000;'%;0
+314;3;38443;I32;;[Energy storage unit 2] [Battery pack3]Charge/Discharge power;;0.001000;0.000000;kW;0
+315;3;38445;U16;;[Energy storage unit 2] [Battery pack3]Voltage;;0.100000;0.000000;V;0
+316;3;38446;I16;;[Energy storage unit 2] [Battery pack3]Current;;0.100000;0.000000;A;0
+317;3;38448;U32;;[Energy storage unit 2] [Battery pack3]Total charge;;0.010000;0.000000;kWh;0
+318;3;38450;U32;;[Energy storage unit 2] [Battery pack3]Total discharge;;0.010000;0.000000;Deg. Celsius;0
+319;3;38452;I16;;[Energy storage unit 1] [Battery pack1]Maximum temperature;;0.100000;0.000000;Deg. Celsius;0
+320;3;38453;I16;;[Energy storage unit 1] [Battery pack1]Minimum temperature;;0.100000;0.000000;Deg. Celsius;0
+321;3;38454;I16;;[Energy storage unit 1] [Battery pack2]Maximum temperature;;0.100000;0.000000;Deg. Celsius;0
+322;3;38455;I16;;[Energy storage unit 1] [Battery pack2]Minimum temperature;;0.100000;0.000000;Deg. Celsius;0
+323;3;38456;I16;;[Energy storage unit 1] [Battery pack3]Maximum temperature;;0.100000;0.000000;Deg. Celsius;0
+324;3;38457;I16;;[Energy storage unit 1] [Battery pack3]Minimum temperature;;0.100000;0.000000;Deg. Celsius;0
+325;3;38458;I16;;[Energy storage unit 2] [Battery pack1]Maximum temperature;;0.100000;0.000000;Deg. Celsius;0
+326;3;38459;I16;;[Energy storage unit 2] [Battery pack1]Minimum temperature;;0.100000;0.000000;Deg. Celsius;0
+327;3;38460;I16;;[Energy storage unit 2] [Battery pack2]Maximum temperature;;0.100000;0.000000;Deg. Celsius;0
+328;3;38461;I16;;[Energy storage unit 2] [Battery pack2]Minimum temperature;;0.100000;0.000000;Deg. Celsius;0
+329;3;38462;I16;;[Energy storage unit 2] [Battery pack3]Maximum temperature;;0.100000;0.000000;Deg. Celsius;0
+330;3;38463;I16;;[Energy storage unit 2] [Battery pack3]Minimum temperature;;0.100000;0.000000;Deg. Celsius;0
+331;3;40000;U32;;System Time;;1.000000;0.000000;s;4
+332;3;40002;U16;;Grid Standards code;;1.000000;0.000000;;4
+333;3;40006;U16;;UFP of level1;;0.010000;0.000000;Hz;4
+334;3;40007;U32;;UFP time of level1;;1.000000;0.000000;ms;4
+335;3;40009;U16;;UFP of level2;;0.010000;0.000000;Hz;4
+336;3;40010;U32;;UFP time of level2;;1.000000;0.000000;ms;4
+337;3;40012;U16;;OVP protect 10min.;;0.010000;0.000000;V;4
+338;3;40013;U32;;OVP time 10min;;1.000000;0.000000;ms;4
+339;3;40022;U16;;ISO detect setting;;0.001000;0.000000;MOhms;4
+340;3;40023;U16;;Grid Voltage-Unbalance setting;U_AC_L1L2;1.000000;0.000000;%;4
+341;3;40037;U16;;[Power grid scheduling] Q-U characteristic curve mode;;1.000000;0.000000;;4
+342;3;40038;U16;;[Power grid scheduling] Q-U dispatch trigger power (%);;1.000000;0.000000;'%;4
+343;3;40051;U16;;Enable LVRT function (available for VDE-AR-N-4105);;1.000000;0.000000;;4
+344;3;40052;U16;;Enable islanding detection;;1.000000;0.000000;;4
+345;3;40053;U16;;Soft-start time;;1.000000;0.000000;Sec;4
+346;3;40054;U16;;OVP of level1;;0.010000;0.000000;V;4
+347;3;40055;U32;;OVP time of level1;;1.000000;0.000000;ms;4
+348;3;40057;U16;;OVP of level2;;0.010000;0.000000;V;4
+349;3;40058;U16;;OVP time of level2;;0.010000;0.000000;V;4
+350;3;40059;U16;;UVP of level1;;0.010000;0.000000;V;4
+351;3;40060;U32;;UVP time of level1;;1.000000;0.000000;ms;4
+352;3;40062;U16;;UVP of level2;;0.010000;0.000000;V;4
+353;3;40063;U32;;UVP time of level2;;1.000000;0.000000;ms;4
+354;3;40065;U16;;OFP of level1;;0.010000;0.000000;Hz;4
+355;3;40066;U32;;OFP time of level1;;1.000000;0.000000;ms;4
+356;3;40068;U16;;OFP of level2;;0.010000;0.000000;Hz;4
+357;3;40069;U32;;OFP time of level2;;1.000000;0.000000;ms;4
+358;3;40076;U16;;Time of recovery grid;;1.000000;0.000000;Sec;4
+359;3;40117;U16;;66 Active power derating (fixed value);;0.100000;0.000000;kW;4
+360;3;40118;U16;;67 Active power variation gradient;;0.100000;0.000000;'%/s;4
+361;3;40119;I16;;68 Reactive power compensation (PF);;0.001000;0.000000;;4
+362;3;40120;U16;;Active power derating;;0.100000;0.000000;kW;4
+363;3;40121;U16;;70 Reactive power adjustment time;;1.000000;0.000000;s;4
+364;3;40122;I16;;Reactive power compensation (PF);CMD_PF;0.001000;0.000000;;1
+365;3;40123;I16;;Reactive power compensation(Q/S);;0.001000;0.000000;;4
+366;3;40124;I16;;57 Reactive power adjustment time;;1.000000;0.000000;Sec;4
+367;3;40125;U16;;Power_limitation_pct;CMD_P_AC_SET_PERCENT;0.100000;0.000000;'%;1
+368;3;40126;U32;;[Power grid scheduling] Fixed active power derated (W);;1.000000;0.000000;W;4
+369;3;40129;I32;;[Power grid scheduling] Reactive power compensatio n at night (kVar);;0.001000;0.000000;kVar;4
+370;3;40133;U16;;Number of points_1;;1.000000;0.000000;;0
+371;3;40134;U16;;P/Pn value at point 1;;0.100000;0.000000;'%;4
+372;3;40135;I16;;cosphi value at point 1;;0.001000;0.000000;;4
+373;3;40136;U16;;P/Pn value at point 2;;0.100000;0.000000;'%;4
+374;3;40137;I16;;cosphi value at point 2;;0.001000;0.000000;;4
+375;3;40138;U16;;P/Pn value at point 3;;0.100000;0.000000;'%;4
+376;3;40139;I16;;cosphi value at point 3;;0.001000;0.000000;;4
+377;3;40140;U16;;P/Pn value at point 4;;0.100000;0.000000;'%;4
+378;3;40141;I16;;cosphi value at point 4;;0.001000;0.000000;;4
+379;3;40142;U16;;P/Pn value at point 5;;0.100000;0.000000;'%;4
+380;3;40143;I16;;cosphi value at point 5;;0.001000;0.000000;;4
+381;3;40144;U16;;P/Pn value at point 6;;0.100000;0.000000;'%;4
+382;3;40145;I16;;cosphi value at point 6;;0.001000;0.000000;;4
+383;3;40146;U16;;P/Pn value at point 7;;0.100000;0.000000;'%;4
+384;3;40147;I16;;cosphi value at point 7;;0.001000;0.000000;;4
+385;3;40148;U16;;P/Pn value at point 8;;0.100000;0.000000;'%;4
+386;3;40149;I16;;cosphi value at point 8;;0.001000;0.000000;;4
+387;3;40150;U16;;P/Pn value at point 9;;0.100000;0.000000;'%;4
+388;3;40151;I16;;cosphi value at point 9;;0.001000;0.000000;;4
+389;3;40152;U16;;P/Pn value at point 10;;0.100000;0.000000;'%;4
+390;3;40153;I16;;cosphi value at point 10;;0.001000;0.000000;;4
+391;3;40154;U16;;Number of points_2;;1.000000;0.000000;;4
+392;3;40155;U16;;U/Un value at point 1_1;;0.100000;0.000000;'%;4
+393;3;40156;I16;;Q/S value at point 1;;0.001000;0.000000;;4
+394;3;40157;U16;;U/Un value at point 2_1;;0.100000;0.000000;'%;4
+395;3;40158;I16;;Q/S value at point 2;;0.001000;0.000000;;4
+396;3;40159;U16;;U/Un value at point 3_1;;0.100000;0.000000;'%;4
+397;3;40160;I16;;Q/S value at point 3;;0.001000;0.000000;;4
+398;3;40161;U16;;U/Un value at point 4_1;;0.100000;0.000000;'%;4
+399;3;40162;I16;;Q/S value at point 4;;0.001000;0.000000;;4
+400;3;40163;U16;;U/Un value at point 5_1;;0.100000;0.000000;'%;4
+401;3;40164;I16;;Q/S value at point 5;;0.001000;0.000000;;4
+402;3;40165;U16;;U/Un value at point 6_1;;0.100000;0.000000;'%;4
+403;3;40166;I16;;Q/S value at point 6;;0.001000;0.000000;;4
+404;3;40167;U16;;U/Un value at point 7_1;;0.100000;0.000000;'%;4
+405;3;40168;I16;;Q/S value at point 7;;0.001000;0.000000;;4
+406;3;40169;U16;;U/Un value at point 8_1;;0.100000;0.000000;'%;4
+407;3;40170;I16;;Q/S value at point 8;;0.001000;0.000000;;4
+408;3;40171;U16;;U/Un value at point 9_1;;0.100000;0.000000;'%;4
+409;3;40172;I16;;Q/S value at point 9;;0.001000;0.000000;;4
+410;3;40173;U16;;U/Un value at point 10_1;;0.100000;0.000000;'%;4
+411;3;40174;I16;;Q/S value at point 10;;0.001000;0.000000;;4
+412;3;40175;U16;;Number of points_3;;1.000000;0.000000;;4
+413;3;40176;U16;;U/Un value at point 1;;0.100000;0.000000;'%;4
+414;3;40177;I16;;PF value at point 1;;0.001000;0.000000;;4
+415;3;40178;U16;;U/Un value at point 2;;0.100000;0.000000;'%;4
+416;3;40179;I16;;PF value at point 2;;0.001000;0.000000;;4
+417;3;40180;U16;;U/Un value at point 3;;0.100000;0.000000;'%;4
+418;3;40181;I16;;PF value at point 3;;0.001000;0.000000;;4
+419;3;40182;U16;;U/Un value at point 4;;0.100000;0.000000;'%;4
+420;3;40183;I16;;PF value at point 4;;0.001000;0.000000;;4
+421;3;40184;U16;;U/Un value at point 5;;0.100000;0.000000;'%;4
+422;3;40185;I16;;PF value at point 5;;0.001000;0.000000;;4
+423;3;40186;U16;;U/Un value at point 6;;0.100000;0.000000;'%;4
+424;3;40187;I16;;PF value at point 6;;0.001000;0.000000;;4
+425;3;40188;U16;;U/Un value at point 7;;0.100000;0.000000;'%;4
+426;3;40189;I16;;PF value at point 7;;0.001000;0.000000;;4
+427;3;40190;U16;;U/Un value at point 8;;0.100000;0.000000;'%;4
+428;3;40191;I16;;PF value at point 8;;0.001000;0.000000;;4
+429;3;40192;U16;;U/Un value at point 9;;0.100000;0.000000;'%;4
+430;3;40193;I16;;PF value at point 9;;0.001000;0.000000;;4
+431;3;40194;U16;;U/Un value at point 10;;0.100000;0.000000;'%;4
+432;3;40195;I16;;PF value at point 10;;0.001000;0.000000;;4
+433;3;40196;U16;;[Power grid scheduling] Reactive power adjustment time;;1.000000;0.000000;s;4
+434;3;40198;U16;;[Power grid scheduling] Q-U power percentage to exit scheduling;;1.000000;0.000000;'%;4
+435;3;40200;U16;;Power On;CMD_ON;1.000000;0.000000;;1
+436;3;40201;U16;;Power Off;CMD_OFF;1.000000;0.000000;;1
+437;3;40232;U16;;63 Active power derating percent;;1.000000;0.000000;%;4
+438;3;40234;U16;;64 Active power deration percent;;1.000000;0.000000;%;4
+439;3;40235;U16;;65 Active power deration fixed value;;0.100000;0.000000;kW;4
+440;3;40236;I16;;66 Reactive power compensation Q/S;;0.001000;0.000000;;4
+441;3;40237;I16;;67 Reactive power compensation factor instruction;;0.001000;0.000000;;4
+442;3;40500;I16;;PV1 Input voltage;;0.100000;0.000000;V;4
+443;3;40501;I16;;PV2 Input voltage;;0.100000;0.000000;V;4
+444;3;40502;I16;;PV3 Input voltage;;0.100000;0.000000;V;4
+445;3;40503;I16;;PV4 Input voltage;;0.100000;0.000000;V;4
+446;3;40504;I16;;PV5 Input voltage;;0.100000;0.000000;V;4
+447;3;40505;I16;;PV6 Input voltage;;0.100000;0.000000;V;4
+448;3;40506;I16;;PV1 Input current;;0.010000;0.000000;A;4
+449;3;40507;I16;;PV2 Input current;;0.010000;0.000000;A;4
+450;3;40508;I16;;PV3 Input current;;0.010000;0.000000;A;4
+451;3;40509;I16;;PV4 Input current;;0.010000;0.000000;A;4
+452;3;40510;I16;;PV5 Input current;;0.010000;0.000000;A;4
+453;3;40511;I16;;PV6 Input current;;0.010000;0.000000;A;4
+454;3;40525;I32;;Output active power;;0.001000;0.000000;kW;4
+455;3;40527;I16;;Grid AB Line Voltage;;0.010000;0.000000;V;4
+456;3;40528;I16;;Grid BC Line Voltage;U_AC_L2L3;0.010000;0.000000;V;4
+457;3;40529;I16;;Grid CA Line Voltage;U_AC_L3L1;0.010000;0.000000;V;4
+458;3;40532;I16;;Output power factor;;0.001000;0.000000;;4
+459;3;40533;I16;;Cabinet temperature;;0.100000;0.000000;°C;4
+460;3;40544;I32;;Output reactive power;;0.001000;0.000000;kVar;4
+461;3;40546;U16;;Frequency of grid;;0.010000;0.000000;Hz;4
+462;3;40560;U32;;Total energy;;0.010000;0.000000;kW-h;4
+463;3;40562;U32;;Day energy;;0.010000;0.000000;kW-h;4
+464;3;40572;I16;;Grid A Line Current;I_AC_3;0.010000;0.000000;A;4
+465;3;40573;I16;;Grid B Line Current;;0.010000;0.000000;A;4
+466;3;40574;I16;;Grid C Line Current;;0.010000;0.000000;A;4
+467;3;40575;U32;;Reserved;;1.000000;0.000000;;0
+468;3;40577;U16;;ACV of phase A;I_AC;0.010000;0.000000;V;4
+469;3;40578;U16;;ACV of phase B;;0.010000;0.000000;V;4
+470;3;40579;U16;;ACV of phase C;;0.010000;0.000000;V;4
+471;3;40686;U32;;MPPT1 DC Power;;0.001000;0.000000;kW;4
+472;3;40688;U32;;MPPT2 DC Power;;0.001000;0.000000;kW;4
+473;3;40690;U32;;MPPT3 DC Power;;0.001000;0.000000;kW;4
+474;3;40710;U16;;Inverter rated capacity;;1.000000;0.000000;;4
+475;3;40713_10;STRING;;Device ESN;;1.000000;0.000000;;4
+476;3;40939;U16;;Inverter Status;;1.000000;0.000000;;4
+477;3;42000;U16;;Grid code;;0.001000;0.000000;;4
+478;3;42015;U32;;[Power grid scheduling] Reactive power change gradient;;0.001000;0.000000;'%/s;4
+479;3;42017;U32;;[Power grid scheduling] Active power change gradient;;0.001000;0.000000;;4
+480;3;42019;U32;;[Power grid scheduling] Schedule instruction valid duration;CMD_REVERT_TIME_S;1.000000;0.000000;s;1
+481;3;42045;U32;;76 Level-1 OV prot.time;;1.000000;0.000000;ms;4
+482;3;42047;U32;;77 Level-2 OV prot.time;;1.000000;0.000000;ms;4
+483;3;42049;U32;;78 Level-1 UV prot.time;;1.000000;0.000000;ms;4
+484;3;42051;U32;;79 Level-2 UV prot.time;;1.000000;0.000000;ms;4
+485;3;42053;U32;;80 Level-1 OF prot.time;;1.000000;0.000000;ms;4
+486;3;42055;U32;;81 Level-2 OF prot.time;;1.000000;0.000000;ms;4
+487;3;42057;U32;;82 Level-1 UF prot.time;;1.000000;0.000000;ms;4
+488;3;42059;U32;;83 Level-2 UF prot.time;;1.000000;0.000000;ms;4
+489;3;42061;U32;;84 10-min OV protec.time;;1.000000;0.000000;ms;4
+490;3;42063;U16;;85 Level-1 OV prot.;;0.100000;0.000000;V;4
+491;3;42064;U16;;86 Level-2 OV prot.;;0.100000;0.000000;V;4
+492;3;42065;U16;;87 Level-1 UV prot.;;0.100000;0.000000;V;4
+493;3;42066;U16;;88 Level-2 UV prot.;;0.100000;0.000000;V;4
+494;3;42067;U16;;89 Level-1 OF prot.;;0.010000;0.000000;Hz;4
+495;3;42068;U16;;90 Level-2 OF prot.;;0.010000;0.000000;Hz;4
+496;3;42069;U16;;91 Level-1 UF prot.;;0.010000;0.000000;Hz;4
+497;3;42070;U16;;92 Level-2 UF prot.;;0.010000;0.000000;Hz;4
+498;3;42071;U16;;93 10-min OV protec.;;0.100000;0.000000;V;4
+499;3;42072;U16;;94 Grid code;;1.000000;0.000000;;4
+500;3;42074;U16;;95 Insulation res.protec.;;0.001000;0.000000;M;4
+501;3;42075;U16;;96 Unbal.volt.protec.;;0.100000;0.000000;%;4
+502;3;42083;U16;;97 Soft startup time after grid failure;;1.000000;0.000000;s;1
+503;3;42084;U16;;98 LVRT;;1.000000;0.000000;;4
+504;3;42085;U16;;99 Soft start time;;1.000000;0.000000;s;4
+505;3;42086;U16;;100 Feed grid recovery time;;1.000000;0.000000;s;4
+506;3;42087;U16;;101 Islanding protection;;1.000000;0.000000;;4
+507;3;42089;U16;;102 LVRT reactive power compensation factor;;0.100000;0.000000;;4
+508;3;42090;U16;;103 Reactive power compensation (cos?-P) trigger voltage;;1.000000;0.000000;%;4
+509;3;42091;U16;;104 Reactive power compensation (cos?-P) exit voltage;;1.000000;0.000000;%;4
+510;3;42092;U16;;105 Overfrequency deration trigger threshold;;0.010000;0.000000;Hz;4
+511;3;42093;U16;;106 Overfrequency deration exit threshold;;0.010000;0.000000;Hz;4
+512;3;42094;U16;;107 Overfrequency deration recovery gradient;;1.000000;0.000000;'%/min;4
+513;3;42095;U16;;108 Q-U characteristic curve mode;;1.000000;0.000000;;4
+514;3;42096;U16;;109 Q-U dispatch trigger power percent;;1.000000;0.000000;%;4
+515;3;42097;U16;;110 MPPT multi-peak scanning;;1.000000;0.000000;;4
+516;3;42101;U16;;111 MPPT scanning interval;;1.000000;0.000000;min;4
+517;3;42151;U16;;112 Level-3 OV prot.;;0.100000;0.000000;V;4
+518;3;42152;U32;;113 Level-3 OV prot.time;;1.000000;0.000000;ms;4
+519;3;42154;U16;;114 Level-4 OV prot.;;0.100000;0.000000;V;4
+520;3;42155;U32;;115 Level-4 OV prot.time;;1.000000;0.000000;ms;4
+521;3;42157;U16;;116 Level-3 UV prot.;;0.100000;0.000000;V;4
+522;3;42158;U32;;117 Level-3 UV prot.time;;1.000000;0.000000;ms;4
+523;3;42160;U16;;118 Level-4 UV prot.;;0.100000;0.000000;V;4
+524;3;42161;U32;;119 Level-4 UV prot.time;;1.000000;0.000000;ms;4
+525;3;42174;U16;;120 Shutdown at 0% power limit;;1.000000;0.000000;;1
+526;3;42300;U16;;121 System time: year;;1.000000;0.000000;;4
+527;3;42301;U16;;122 System time: month;;1.000000;0.000000;;4
+528;3;42302;U16;;123 System time: day;;1.000000;0.000000;;4
+529;3;42303;U16;;124 System time: hour;;1.000000;0.000000;;4
+530;3;42304;U16;;125 System time: minute;;1.000000;0.000000;;4
+531;3;42305;U16;;126 System time: second;;1.000000;0.000000;;4
+532;3;42320;U16;;105 Active power deration;;1.000000;0.000000;%;4
+533;3;42321;U16;;106 Reactive power compensation;;0.001000;0.000000;;4
+534;3;42333;U16;;107 Remote power schedule;;1.000000;0.000000;;4
+535;3;42405;I32;;Failsafe Active Power Limit [kW] [High Accuracy];CMD_P_AC_SET_ABS;0.001000;0.000000;kW;1
+536;3;43006;I16;;Time Zone;;1.000000;0.000000;min;4
+537;3;43098;U16;;[Manageme nt system] TLS encryption;;1.000000;0.000000;;1
+538;3;45052;U16;;WLAN wakeup;;1.000000;0.000000;;1
+539;3;45086;U16;;Fast power scheduling;;1.000000;0.000000;;1
+540;3;47000;U16;;[Energy storage unit 1] Product mode;;1.000000;0.000000;;0
+541;3;47075;U32;;[Energy storage]Maximum charging power;;1.000000;0.000000;W;0
+542;3;47077;U32;;[Energy storage]Maximum discharging power;;1.000000;0.000000;W;0
+543;3;47081;U16;;[Energy storage]Charging cutoff capacity;;0.100000;0.000000;'%;0
+544;3;47082;U16;;[Energy storage] Discharge cutoff capacity;;0.100000;0.000000;'%;0
+545;3;47083;U16;;[Energy storage]Forced charging and discharging period;;1.000000;0.000000;min/s;0
+546;3;47084;I32;;[Energ y storag e]Forc ed chargi ng and discha rging power;;1.000000;0.000000;W;1
+547;3;47086;U16;;[Energy storage]Working mode settings;;1.000000;0.000000;;0
+548;3;47087;U16;;[Energy storage] Charge from grid Function;;1.000000;0.000000;;0
+549;3;47088;U16;;[Energy storage] Grid charge cutoff SOC;;1.000000;0.000000;'%;0
+550;3;47089;U16;;[Energy storage unit 2] Product model;;1.000000;0.000000;;0
+551;3;47100;U16;;[Energy storage] Forcible charge/ discharge;;1.000000;0.000000;;0
+552;3;47102;U16;;[Energy storage] Backup power SOC;;0.100000;0.000000;'%;0
+553;3;47106;U16;;[Energ y storag e] Produ ct model;;1.000000;0.000000;;1
+554;3;47107;U16;;[Energy storage unit 1] No.;;1.000000;0.000000;;0
+555;3;47108;U16;;[Energy storage unit 2] No.;;1.000000;0.000000;;0
+556;3;47242;U32;;[Energy storage] Power of charge from grid;;0.001000;0.000000;;0
+557;3;47244;U32;;[Energy storage]Maximum power of charge from grid;;0.001000;0.000000;;0
+558;3;47246;U16;;[Energy storage]Forcible charge/ discharge setting mode;;0.001000;0.000000;;0
+559;3;47247;U32;;[Energy storage] Forcible charge power;;0.001000;0.000000;kW;0
+560;3;47249;U32;;[Energy storage] Forcible discharge power;;1.000000;0.000000;kW;0
+561;3;47255;U8;;[Energ y storag e]Tim e of Use chargi ng and discha rging period s;;1.000000;0.000000;;1
+562;3;47299;U16;;[Energy storage] Excess PV energy use in TOU;;1.000000;0.000000;;0
+563;3;47415;U16;;Active power control mode;;1.000000;0.000000;;0
+564;3;47416;I32;;Maximum Feed Grid Power (kW);;0.001000;0.000000;kW;0
+565;3;47418;I16;;Maximum Feed Grid Power (%);;0.100000;0.000000;'%;0
+566;3;47589;U16;;[Inverter level] Remote charge/ discharge control mode;;1.000000;0.000000;;1
+567;3;47590;U32;;[Dongle] [Plant]maximum charge from-grid power;;0.001000;0.000000;kW;0
+568;3;47604;U16;;[Backup]Switch to Off-grid;;1.000000;0.000000;V;0
+569;3;47605;U16;;[Backup] Voltage in independent operation;;1.000000;0.000000;;0
+570;3;47674;U16;;Scheduled task;;1.000000;0.000000;;1
+571;3;47675;I32;;Default maximum feed-in power;;0.001000;0.000000;kW;1
+572;3;47677;U32;;Default active power change gradient;;0.001000;0.000000;'%/s;1
+573;3;47750;U16;;[Energy storage unit 1] [Battery pack1]No.;;1.000000;0.000000;;0
+574;3;47751;U16;;[Energy storage unit 1] [Battery pack2]No.;;1.000000;0.000000;;0
+575;3;47752;U16;;[Energy storage unit 1] [Battery pack3]No.;;1.000000;0.000000;;0
+576;3;47753;U16;;[Energy storage unit 2] [Battery pack1]No.;;1.000000;0.000000;;0
+577;3;47754;U16;;[Energy storage unit 2] [Battery pack2]No.;;1.000000;0.000000;;0
+578;3;47755;U16;;[Energy storage unit 2] [Battery pack3]No.;;1.000000;0.000000;;0
+579;3;47954;U16;;Peak Shaving;;1.000000;0.000000;;1
+580;3;47955;U16;;Backup power SOC for peak shaving;;0.100000;0.000000;'%;1
+581;3;48020;U16;;AI optical storage;;1.000000;0.000000;;1
+582;3;48089;U16;;Backup Box model;;1.000000;0.000000;;1
+583;3;48090;U16;;Phase-to- ground short-circuit protection;;1.000000;0.000000;;1
+584;3;50000;U16;;Upgrade Failed;;1.000000;0.000000;;0
+585;3;50000_0_1;BITS;;0x00_50000;;1.000000;0.000000;;0
+586;3;50001;U16;;System Fault0;;1.000000;0.000000;;0
+587;3;50001_0_1;BITS;;0x01_50001;;1.000000;0.000000;;0
+588;3;50002;U16;;Low Insulation Res.;;1.000000;0.000000;;4
+589;3;50002_0_1;BITS;;0x02_50002;;1.000000;0.000000;;0
+590;3;50003;U16;;String;;1.000000;0.000000;;0
+591;3;50003_0_1;BITS;;0x03_50003;;1.000000;0.000000;;0
+592;3;50004;U16;;String1;;1.000000;0.000000;;0
+593;3;50004_0_1;BITS;;0x04_50004;;1.000000;0.000000;;0
+594;3;50005;U16;;Abnormal DC Circuit;;1.000000;0.000000;;0
+595;3;50005_0_1;BITS;;0x05_50005;;1.000000;0.000000;;0
+596;3;50006;U16;;System Fault;;1.000000;0.000000;;0
+597;3;50006_0_1;BITS;;0x06_50006;;1.000000;0.000000;;0
+598;3;50007;U16;;System Fault1;;1.000000;0.000000;;0
+599;3;50007_0_1;BITS;;0x07_50007;;1.000000;0.000000;;0
+600;3;50008;U16;;Abnormal Grid Volt.;;1.000000;0.000000;;4
+601;3;50008_0_1;BITS;;0x08_50008;;1.000000;0.000000;;0
+602;3;50009;U16;;Abnormal Grid Volt 1;;1.000000;0.000000;;4
+603;3;50009_0_1;BITS;;0x09_50009;;1.000000;0.000000;;0
+604;3;50010_0_1;BITS;;0X0A Software Ver. Unmatch;;1.000000;0.000000;;4
+605;3;50011_0_1;BITS;;0x0B_50011;;1.000000;0.000000;;0
+606;3;50012_0_1;BITS;;0X0C Upgrade Failed;;1.000000;0.000000;;4
+607;3;50013_0_1;BITS;;0X0D Flash Fault;;1.000000;0.000000;;9
+608;3;50014_0_1;BITS;;0x0E_50014;;1.000000;0.000000;;0
+609;3;50015_0_1;BITS;;0x0F_50015;;1.000000;0.000000;;0
+610;3;50016;U16;;Abnormal String 1;;1.000000;0.000000;;4
+611;3;50016_0_1;BITS;;0x00_50016;;1.000000;0.000000;;0
+612;3;50017_0_1;BITS;;0X01 Software Ver. Unmatch;;1.000000;0.000000;;4
+613;3;50018_0_1;BITS;;0X02 Software Ver. Unmatch;;1.000000;0.000000;;4
+614;3;50019_0_1;BITS;;0X03 System Fault;;1.000000;0.000000;;9
+615;3;50020_0_1;BITS;;0X04 System Fault;;1.000000;0.000000;;9
+616;3;50021_0_1;BITS;;0x05_50021;;1.000000;0.000000;;0
+617;3;50022_0_1;BITS;;0X06 Abnormal Inv. Circuit;;1.000000;0.000000;;4
+618;3;50023_0_1;BITS;;0X07 Abnormal Resid. Cur.;;1.000000;0.000000;;4
+619;3;50024_0_1;BITS;;0X08 Cabinet Overtemp.;;1.000000;0.000000;;4
+620;3;50025_0_1;BITS;;0x09_50025;;1.000000;0.000000;;0
+621;3;50026_0_1;BITS;;0X0A System Fault;;1.000000;0.000000;;9
+622;3;50027_0_1;BITS;;0X0B Fan Fault;;1.000000;0.000000;;9
+623;3;50028_0_1;BITS;;0X0C Abnormal SPI Comm.;;1.000000;0.000000;;4
+624;3;50029_0_1;BITS;;0x0D_50029;;1.000000;0.000000;;0
+625;3;50030_0_1;BITS;;0X0E System Fault;;1.000000;0.000000;;9
+626;3;50031_0_1;BITS;;0x0F_50031;;1.000000;0.000000;;0
+627;3;50032_0_1;BITS;;0X00 Low Insulation Res.;;1.000000;0.000000;;4
+628;3;50033_0_1;BITS;;0X01 AFCI Self-test Fault;;1.000000;0.000000;;9
+629;3;50034_0_1;BITS;;0X02 DC Arc Fault;;1.000000;0.000000;;9
+630;3;50035_0_1;BITS;;0X03 AFCI Self-test Fault;;1.000000;0.000000;;9
+631;3;50036_0_1;BITS;;0X04 AFCI Self-test Fault;;1.000000;0.000000;;9
+632;3;50037_0_1;BITS;;0x05_50037;;1.000000;0.000000;;0
+633;3;50038_0_1;BITS;;0x06_50038;;1.000000;0.000000;;0
+634;3;50039_0_1;BITS;;0X07 System Fault;;1.000000;0.000000;;9
+635;3;50040_0_1;BITS;;0X08 System Fault;;1.000000;0.000000;;9
+636;3;50041_0_1;BITS;;0X09 String 3 Reversed;;1.000000;0.000000;;4
+637;3;50042_0_1;BITS;;0X0A_50042;;1.000000;0.000000;;0
+638;3;50043_0_1;BITS;;0x0B_50043;;1.000000;0.000000;;0
+639;3;50044_0_1;BITS;;0X0C DC Arc Fault;;1.000000;0.000000;;9
+640;3;50045_0_1;BITS;;0X0D DC Arc Fault;;1.000000;0.000000;;9
+641;3;50046_0_1;BITS;;0X0E DC Arc Fault;;1.000000;0.000000;;9
+642;3;50047_0_1;BITS;;0X0F System Fault;;1.000000;0.000000;;9
+643;3;50048_0_1;BITS;;0x00_50048;;1.000000;0.000000;;0
+644;3;50049_0_1;BITS;;0X01 String 1 Reversed;;1.000000;0.000000;;4
+645;3;50050_0_1;BITS;;0X02 String 2 Reversed;;1.000000;0.000000;;4
+646;3;50051_0_1;BITS;;0X03 Abnormal DC Circuit;;1.000000;0.000000;;4
+647;3;50052_0_1;BITS;;0x04_50052;;1.000000;0.000000;;0
+648;3;50053_0_1;BITS;;0x05_50053;;1.000000;0.000000;;0
+649;3;50054_0_1;BITS;;0X06 String 4 Reversed;;1.000000;0.000000;;4
+650;3;50055_0_1;BITS;;0X07 String 5 Reversed;;1.000000;0.000000;;4
+651;3;50056_0_1;BITS;;0X08 String 6 Reversed;;1.000000;0.000000;;4
+652;3;50057_0_1;BITS;;0X09 High DC Input Volt.;;1.000000;0.000000;;4
+653;3;50058_0_1;BITS;;0X0A High DC Input Volt.;;1.000000;0.000000;;4
+654;3;50059_0_1;BITS;;0X0B High DC Input Volt.;;1.000000;0.000000;;4
+655;3;50060_0_1;BITS;;0X0C High DC Input Volt.;;1.000000;0.000000;;4
+656;3;50061_0_1;BITS;;0x0E_50061;;1.000000;0.000000;;0
+657;3;50062_0_1;BITS;;0x0F_50062;;1.000000;0.000000;;0
+658;3;50063_0_1;BITS;;0X0F Abnormal DC Circuit;;1.000000;0.000000;;4
+659;3;50064_0_1;BITS;;0x00_50064;;1.000000;0.000000;;0
+660;3;50065_0_1;BITS;;0x01_50065;;1.000000;0.000000;;0
+661;3;50066_0_1;BITS;;0X02 String 1 Reversed;;1.000000;0.000000;;4
+662;3;50067_0_1;BITS;;0X03 String 2 Reversed;;1.000000;0.000000;;4
+663;3;50068_0_1;BITS;;0X04 String 7 Reversed;;1.000000;0.000000;;4
+664;3;50069_0_1;BITS;;0X05 String 7Reversed;;1.000000;0.000000;;4
+665;3;50070_0_1;BITS;;0X06 String 8 Reversed;;1.000000;0.000000;;4
+666;3;50071_0_1;BITS;;0X07 String 8 Reversed;;1.000000;0.000000;;4
+667;3;50072_0_1;BITS;;0x08_50072;;1.000000;0.000000;;0
+668;3;50073_0_1;BITS;;0x09_50073;;1.000000;0.000000;;0
+669;3;50074_0_1;BITS;;0x0A_50074;;1.000000;0.000000;;0
+670;3;50075_0_1;BITS;;0x0B_50075;;1.000000;0.000000;;0
+671;3;50076_0_1;BITS;;0X0C String 3 Reversed;;1.000000;0.000000;;4
+672;3;50077_0_1;BITS;;0X0D String 4 Reversed;;1.000000;0.000000;;4
+673;3;50078_0_1;BITS;;0X0E String 5 Reversed;;1.000000;0.000000;;4
+674;3;50079_0_1;BITS;;0X0F String 6 Reversed;;1.000000;0.000000;;4
+675;3;50080_0_1;BITS;;0x00_50080;;1.000000;0.000000;;0
+676;3;50081_0_1;BITS;;0X01 Abnormal DC Circuit;;1.000000;0.000000;;4
+677;3;50082_0_1;BITS;;0X02 Abnormal Auxiliary power;;1.000000;0.000000;;4
+678;3;50083_0_1;BITS;;0x03_50083;;1.000000;0.000000;;0
+679;3;50084_0_1;BITS;;0X04 Abnormal DC Circuit;;1.000000;0.000000;;4
+680;3;50085_0_1;BITS;;0X05 Abnormal DC Circuit;;1.000000;0.000000;;4
+681;3;50086_0_1;BITS;;0X06 Abnormal DC Circuit;;1.000000;0.000000;;4
+682;3;50087_0_1;BITS;;0x07_50087;;1.000000;0.000000;;0
+683;3;50088_0_1;BITS;;0x08_50088;;1.000000;0.000000;;0
+684;3;50089_0_1;BITS;;0x09_50089;;1.000000;0.000000;;0
+685;3;50090_0_1;BITS;;0x0A_50090;;1.000000;0.000000;;0
+686;3;50091_0_1;BITS;;0x0B_50091;;1.000000;0.000000;;0
+687;3;50092_0_1;BITS;;0x0C_50092;;1.000000;0.000000;;0
+688;3;50093_0_1;BITS;;0x0D_50093;;1.000000;0.000000;;0
+689;3;50094_0_1;BITS;;0x0E_50094;;1.000000;0.000000;;0
+690;3;50095_0_1;BITS;;0x0F_50095;;1.000000;0.000000;;0
+691;3;50096_0_1;BITS;;0x00_50096;;1.000000;0.000000;;0
+692;3;50097_0_1;BITS;;0x01_50097;;1.000000;0.000000;;0
+693;3;50098_0_1;BITS;;0x02_50098;;1.000000;0.000000;;0
+694;3;50099_0_1;BITS;;0x03_50099;;1.000000;0.000000;;0
+695;3;50100_0_1;BITS;;0x04_50100;;1.000000;0.000000;;0
+696;3;50101_0_1;BITS;;0x05_50101;;1.000000;0.000000;;0
+697;3;50102_0_1;BITS;;0X06 System Fault_50102;;1.000000;0.000000;;9
+698;3;50103_0_1;BITS;;0x07_50103;;1.000000;0.000000;;0
+699;3;50104_0_1;BITS;;0x08_50104;;1.000000;0.000000;;0
+700;3;50105_0_1;BITS;;0x09_50105;;1.000000;0.000000;;0
+701;3;50106_0_1;BITS;;0X0A Abnormal Inv. Circuit_50106;;1.000000;0.000000;;4
+702;3;50107_0_1;BITS;;0x0B_50107;;1.000000;0.000000;;0
+703;3;50108_0_1;BITS;;0X0C Abnormal Inv. Circuit_50108;;1.000000;0.000000;;4
+704;3;50109_0_1;BITS;;0x0D_50109;;1.000000;0.000000;;0
+705;3;50110_0_1;BITS;;0x0E_50110;;1.000000;0.000000;;0
+706;3;50111_0_1;BITS;;0x0F_50111;;1.000000;0.000000;;0
+707;3;50112_0_1;BITS;;0x00_50112;;1.000000;0.000000;;0
+708;3;50113_0_1;BITS;;0X01 Abnormal Inv. Circuit;;1.000000;0.000000;;4
+709;3;50114_0_1;BITS;;0x02_50114;;1.000000;0.000000;;0
+710;3;50115_0_1;BITS;;0x03_50115;;1.000000;0.000000;;0
+711;3;50116_0_1;BITS;;0x04_50116;;1.000000;0.000000;;0
+712;3;50117_0_1;BITS;;0X05 System Fault;;1.000000;0.000000;;9
+713;3;50118_0_1;BITS;;0x06_50118;;1.000000;0.000000;;0
+714;3;50119_0_1;BITS;;0x07_50119;;1.000000;0.000000;;0
+715;3;50120_0_1;BITS;;0x08_50120;;1.000000;0.000000;;0
+716;3;50121_0_1;BITS;;0x09_50121;;1.000000;0.000000;;0
+717;3;50122_0_1;BITS;;0x0A_50122;;1.000000;0.000000;;0
+718;3;50123_0_1;BITS;;0x0B_50123;;1.000000;0.000000;;0
+719;3;50124_0_1;BITS;;0x0C_50124;;1.000000;0.000000;;0
+720;3;50125_0_1;BITS;;0x0D_50125;;1.000000;0.000000;;0
+721;3;50126_0_1;BITS;;0x0E_50126;;1.000000;0.000000;;0
+722;3;50127_0_1;BITS;;0x0F_50127;;1.000000;0.000000;;0
+723;3;50128_0_1;BITS;;58 0X00 Abnormal Grid Volt.;;1.000000;0.000000;;4
+724;3;50129_0_1;BITS;;0x01_50129;;1.000000;0.000000;;0
+725;3;50130_0_1;BITS;;0x02_50130;;1.000000;0.000000;;0
+726;3;50131_0_1;BITS;;59 0X03 Abnormal Grid Volt.;;1.000000;0.000000;;4
+727;3;50132_0_1;BITS;;0x04_50132;;1.000000;0.000000;;0
+728;3;50133_0_1;BITS;;0x05_50133;;1.000000;0.000000;;0
+729;3;50134_0_1;BITS;;60 0X06 Frequency Abnormal;;1.000000;0.000000;;4
+730;3;50135_0_1;BITS;;61 0X07 Frequency Abnormal;;1.000000;0.000000;;4
+731;3;50136_0_1;BITS;;62 0X08 Abnormal Grid Volt.;;1.000000;0.000000;;4
+732;3;50137_0_1;BITS;;63 0X09 Abnormal Grid Volt.;;1.000000;0.000000;;4
+733;3;50138_0_1;BITS;;64 0X0A Abnormal Ground.;;1.000000;0.000000;;4
+734;3;50139_0_1;BITS;;65 0X0B Abnormal Grid Volt.;;1.000000;0.000000;;4
+735;3;50140_0_1;BITS;;66 0X0C Frequency Abnormal;;1.000000;0.000000;;4
+736;3;50141_0_1;BITS;;0x0D_50141;;1.000000;0.000000;;0
+737;3;50142_0_1;BITS;;0x0E_50142;;1.000000;0.000000;;0
+738;3;50143_0_1;BITS;;0x0F_50143;;1.000000;0.000000;;0
+739;3;50144_0_1;BITS;;67 0X00 Abnormal Grid Volt.;;1.000000;0.000000;;4
+740;3;50145_0_1;BITS;;68 0X01 Abnormal Grid Volt.;;1.000000;0.000000;;4
+741;3;50146_0_1;BITS;;69 0X02 Abnormal Grid Volt.;;1.000000;0.000000;;4
+742;3;50147_0_1;BITS;;0x03_50147;;1.000000;0.000000;;0
+743;3;50148_0_1;BITS;;0x04_50148;;1.000000;0.000000;;0
+744;3;50149_0_1;BITS;;0x05_50149;;1.000000;0.000000;;0
+745;3;50150_0_1;BITS;;0x06_50150;;1.000000;0.000000;;0
+746;3;50151_0_1;BITS;;0x07_50151;;1.000000;0.000000;;0
+747;3;50152_0_1;BITS;;0X08 Abnormal Grid Volt.;;1.000000;0.000000;;4
+748;3;50153_0_1;BITS;;0x09_50153;;1.000000;0.000000;;0
+749;3;50154_0_1;BITS;;0x0A_50154;;1.000000;0.000000;;0
+750;3;50155_0_1;BITS;;0x0B_50155;;1.000000;0.000000;;0
+751;3;50156_0_1;BITS;;0x0C_50156;;1.000000;0.000000;;0
+752;3;50157_0_1;BITS;;0x0D_50157;;1.000000;0.000000;;0
+753;3;50158_0_1;BITS;;0x0E_50158;;1.000000;0.000000;;0
+754;3;50159_0_1;BITS;;0x0F_50159;;1.000000;0.000000;;0
+755;4;40000;U16;;Date/Time setting;;1.000000;0.000000;;1
+756;4;40002;U16;;Grid Standards code;;1.000000;0.000000;;1
+757;4;40006;U16;;UFP of level1;;1.000000;0.000000;Hz;1
+758;4;40007;U16;;UFP time of level1;;1.000000;0.000000;ms;1
+759;4;40009;U16;;UFP of level2;;1.000000;0.000000;Hz;1
+760;4;40010;U16;;UFP time of level2;;1.000000;0.000000;ms;1
+761;4;40012;U16;;OVP protect 10min.;;1.000000;0.000000;V;1
+762;4;40013;U16;;OVP time 10min;;1.000000;0.000000;ms;1
+763;4;40022;U16;;ISO detect setting;;1.000000;0.000000;MΩ;1
+764;4;40023;U16;;Grid Voltage-Unbalance setting;;1.000000;0.000000;%;1
+765;4;40051;U16;;Enable LVRT function (available for VDE-AR-N-4105);;1.000000;0.000000;;1
+766;4;40052;U16;;Enable islanding detection;;1.000000;0.000000;;1
+767;4;40053;U16;;Soft-start time;;1.000000;0.000000;Sec;1
+768;4;40054;U16;;OVP of level1;;1.000000;0.000000;V;1
+769;4;40055;U16;;OVP time of level1;;1.000000;0.000000;ms;1
+770;4;40057;U16;;OVP of level2;;1.000000;0.000000;V;1
+771;4;40058;U16;;OVP time of level2;;1.000000;0.000000;ms;1
+772;4;40060;U16;;UVP of level1;;1.000000;0.000000;V;1
+773;4;40061;U16;;UVP time of level1;;1.000000;0.000000;ms;1
+774;4;40063;U16;;UVP of level2;;1.000000;0.000000;V;1
+775;4;40064;U16;;UVP time of level2;;1.000000;0.000000;ms;1
+776;4;40066;U16;;OFP of level1;;1.000000;0.000000;Hz;1
+777;4;40067;U16;;OFP time of level1;;1.000000;0.000000;ms;1
+778;4;40069;U16;;OFP of level2;;1.000000;0.000000;Hz;1
+779;4;40070;U16;;OFP time of level2;;1.000000;0.000000;ms;1
+780;4;40076;U16;;Time of recovery grid;;1.000000;0.000000;Sec;1
+781;4;40117;U16;;Mode of reactive power compensation;;1.000000;0.000000;;1
+782;4;40118;U16;;Mode of active power limitation;;1.000000;0.000000;;1
+783;4;40119;U16;;Percentage of active power derating;;1.000000;0.000000;%;1
+784;4;40120;U16;;Fixed value of active power derating;;1.000000;0.000000;kW;1
+785;4;40121;U16;;Gradient of active power derating;;1.000000;0.000000;'%/s;1
+786;4;40122;U16;;Reactive power compensation with PF;;1.000000;0.000000;;1
+787;4;40123;U16;;Reactive power compensation with fixed value;;1.000000;0.000000;;1
+788;4;40133;U16;;Points of cosψ-P/Pn curve;;1.000000;0.000000;;1
+789;4;40134;U16;;P/Pn value of cosψ-P/Pn curve point 1;;1.000000;0.000000;%;1
+790;4;40135;U16;;cosψ value of cosψ-P/Pn curve point 1;;1.000000;0.000000;;1
+791;4;40136;U16;;P/Pn value of cosψ-P/Pn curve point 2;;1.000000;0.000000;%;1
+792;4;40137;U16;;cosψ value of cosψ-P/Pn curve point 2;;1.000000;0.000000;;1
+793;4;40138;U16;;P/Pn value of cosψ-P/Pn curve point 3;;1.000000;0.000000;%;1
+794;4;40139;U16;;cosψ value of cosψ-P/Pn curve point 3;;1.000000;0.000000;;1
+795;4;40140;U16;;P/Pn value of cosψ-P/Pn curve point 4;;1.000000;0.000000;%;1
+796;4;40141;U16;;cosψ value of cosψ-P/Pn curve point 4;;1.000000;0.000000;;1
+797;4;40142;U16;;P/Pn value of cosψ-P/Pn curve point 5;;1.000000;0.000000;%;1
+798;4;40143;U16;;cosψ value of cosψ-P/Pn curve point 5;;1.000000;0.000000;;1
+799;4;40144;U16;;P/Pn value of cosψ-P/Pn curve point 6;;1.000000;0.000000;%;1
+800;4;40145;U16;;cosψ value of cosψ-P/Pn curve point 6;;1.000000;0.000000;;1
+801;4;40146;U16;;P/Pn value of cosψ-P/Pn curve point 7;;1.000000;0.000000;%;1
+802;4;40147;U16;;cosψ value of cosψ-P/Pn curve point 7;;1.000000;0.000000;;1
+803;4;40148;U16;;P/Pn value of cosψ-P/Pn curve point 8;;1.000000;0.000000;%;1
+804;4;40149;U16;;cosψ value of cosψ-P/Pn curve point 8;;1.000000;0.000000;;1
+805;4;40150;U16;;P/Pn value of cosψ-P/Pn curve point 9;;1.000000;0.000000;%;1
+806;4;40151;U16;;cosψ value of cosψ-P/Pn curve point 9;;1.000000;0.000000;;1
+807;4;40152;U16;;P/Pn value of cosψ-P/Pn curve point 10;;1.000000;0.000000;%;1
+808;4;40153;U16;;cosψ value of cosψ-P/Pn curve point 10;;1.000000;0.000000;;1
+809;4;40154;U16;;Points of Q-U curve;;1.000000;0.000000;;1
+810;4;40155;U16;;U/Un value of Q-U curve point 1;;1.000000;0.000000;%;1
+811;4;40156;U16;;Q/S value of Q-U curve point 1;;1.000000;0.000000;;1
+812;4;40157;U16;;U/Un value of Q-U curve point 2;;1.000000;0.000000;%;1
+813;4;40158;U16;;Q/S value of Q-U curve point 2;;1.000000;0.000000;;1
+814;4;40159;U16;;U/Un value of Q-U curve point 3;;1.000000;0.000000;%;1
+815;4;40160;U16;;Q/S value of Q-U curve point 3;;1.000000;0.000000;;1
+816;4;40161;U16;;U/Un value of Q-U curve point 4;;1.000000;0.000000;%;1
+817;4;40162;U16;;Q/S value of Q-U curve point 4;;1.000000;0.000000;;1
+818;4;40163;U16;;U/Un value of Q-U curve point 5;;1.000000;0.000000;%;1
+819;4;40164;U16;;Q/S value of Q-U curve point 5;;1.000000;0.000000;;1
+820;4;40165;U16;;U/Un value of Q-U curve point 6;;1.000000;0.000000;%;1
+821;4;40166;U16;;Q/S value of Q-U curve point 6;;1.000000;0.000000;;1
+822;4;40167;U16;;U/Un value of Q-U curve point 7;;1.000000;0.000000;%;1
+823;4;40168;U16;;Q/S value of Q-U curve point 7;;1.000000;0.000000;;1
+824;4;40169;U16;;U/Un value of Q-U curve point 8;;1.000000;0.000000;%;1
+825;4;40170;U16;;Q/S value of Q-U curve point 8;;1.000000;0.000000;;1
+826;4;40171;U16;;U/Un value of Q-U curve point 9;;1.000000;0.000000;%;1
+827;4;40172;U16;;Q/S value of Q-U curve point 9;;1.000000;0.000000;;1
+828;4;40173;U16;;U/Un value of Q-U curve point 10;;1.000000;0.000000;%;1
+829;4;40174;U16;;Q/S value of Q-U curve point 10;;1.000000;0.000000;;1
+830;4;40200;U16;;Power on the inverter;;1.000000;0.000000;;1
+831;4;40201;U16;;Power off the inverter;;1.000000;0.000000;;1
+832;4;40234;U16;;Percentage of active power derating;;1.000000;0.000000;%;1
+833;4;40237;U16;;PF of reactive power derating;;1.000000;0.000000;;1
+834;4;40500;U16;;PV1 Input voltage;;1.000000;0.000000;V;4
+835;4;40501;U16;;PV2 Input voltage;;1.000000;0.000000;V;4
+836;4;40502;U16;;PV3 Input voltage;;1.000000;0.000000;V;4
+837;4;40503;U16;;PV4 Input voltage;;1.000000;0.000000;V;4
+838;4;40504;U16;;PV5 Input voltage;;1.000000;0.000000;V;4
+839;4;40505;U16;;PV6 Input voltage;;1.000000;0.000000;V;4
+840;4;40506;U16;;PV1 Input current;;1.000000;0.000000;A;4
+841;4;40507;U16;;PV2 Input current;;1.000000;0.000000;A;4
+842;4;40508;U16;;PV3 Input current;;1.000000;0.000000;A;4
+843;4;40509;U16;;PV4 Input current;;1.000000;0.000000;A;4
+844;4;40510;U16;;PV5 Input current;;1.000000;0.000000;A;4
+845;4;40511;U16;;PV6 Input current;;1.000000;0.000000;A;4
+846;4;40525;U16;;Output active power;;1.000000;0.000000;kW;4
+847;4;40527;U16;;Grid AB Line Voltage;;1.000000;0.000000;V;4
+848;4;40528;U16;;Grid BC Line Voltage;;1.000000;0.000000;V;4
+849;4;40529;U16;;Grid CA Line Voltage;;1.000000;0.000000;V;4
+850;4;40532;U16;;Output power factor;;1.000000;0.000000;;4
+851;4;40533;U16;;Cabinet temperature;;1.000000;0.000000;℃;4
+852;4;40544;U16;;Output reactive power;;1.000000;0.000000;kVar;4
+853;4;40546;U16;;Frequency of grid;;1.000000;0.000000;HZ;4
+854;4;40560;U16;;Total energy;;1.000000;0.000000;kW·h;4
+855;4;40562;U16;;Day energy;;1.000000;0.000000;kW·h;4
+856;4;40572;U16;;Grid A Line Current;;1.000000;0.000000;A;4
+857;4;40573;U16;;Grid B Line Current;;1.000000;0.000000;A;4
+858;4;40574;U16;;Grid C Line Current;;1.000000;0.000000;A;4
+859;4;40577;U16;;ACV of phase A;;1.000000;0.000000;V;4
+860;4;40578;U16;;ACV of phase B;;1.000000;0.000000;V;4
+861;4;40579;U16;;ACV of phase C;;1.000000;0.000000;V;4
+862;4;40686;U16;;MPPT1 DC Power;;1.000000;0.000000;kW;4
+863;4;40688;U16;;MPPT2 DC Power;;1.000000;0.000000;kW;4
+864;4;40690;U16;;MPPT3 DC Power;;1.000000;0.000000;kW;4
+865;4;40710;U16;;Inverter rated capacity;;1.000000;0.000000;;4
+866;4;40713;U16;;Device ESN;;1.000000;0.000000;;4
+867;4;40939;U16;;Inverter Status;;1.000000;0.000000;;4
+868;4;50000;U16;;N/A;;1.000000;0.000000;;4
+869;4;50001;U16;;N/A;;1.000000;0.000000;;4
+870;4;50002;U16;;313;;1.000000;0.000000;;4
+871;4;50003;U16;;400;;1.000000;0.000000;;4
+872;4;50004;U16;;N/A;;1.000000;0.000000;;4
+873;4;50005;U16;;200;;1.000000;0.000000;;4
+874;4;50006;U16;;202;;1.000000;0.000000;;1
+875;4;50007;U16;;N/A;;1.000000;0.000000;;4
+876;4;50008;U16;;301;;1.000000;0.000000;;6
+877;4;50009;U16;;N/A;;1.000000;0.000000;;4
+878;4;50010;U16;;N/A;;1.000000;0.000000;;4
+879;4;50011;U16;;N/A;;1.000000;0.000000;;4
+880;4;50012;U16;;N/A;;1.000000;0.000000;;4
+881;4;50013;U16;;N/A;;1.000000;0.000000;;4
+882;4;50014;U16;;N/A;;1.000000;0.000000;;4
+883;4;50015;U16;;N/A;;1.000000;0.000000;;4

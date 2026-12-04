@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Bonfiglioli",
+  "range": "Generic",
+  "updated_at": "2026-11-26T09:21:07+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_BONFIGLIOLI_Generic_Generic.csv": {
+      "file": "WebdynSunPM/INV_BONFIGLIOLI_Generic_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b8e14f5fd5d5c5fb32f4be9e04af87597561011fc436a5504637b0a84ad94afc",
+      "size_bytes": 3467,
+      "register_count": 55,
+      "updated_at": "2026-11-26T09:21:07+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b8e14f5fd5d5c5fb32f4be9e04af87597561011fc436a5504637b0a84ad94afc",
+          "size_bytes": 3467,
+          "register_count": 55,
+          "updated_at": "2026-11-26T09:21:07+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_BONFIGLIOLI_Generic_Generic.ini": {
+      "file": "WebdynSun/INV_BONFIGLIOLI_Generic_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "29e0d2e2c6dbfbb9eb98b42571aad69a32c57836eb1091046d781385a846bb5b",
+      "size_bytes": 2773,
+      "register_count": 55,
+      "updated_at": "2026-11-26T09:21:07+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "29e0d2e2c6dbfbb9eb98b42571aad69a32c57836eb1091046d781385a846bb5b",
+          "size_bytes": 2773,
+          "register_count": 55,
+          "updated_at": "2026-11-26T09:21:07+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

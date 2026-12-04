@@ -24,14 +24,20 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from DefFileGenerator.def_gen import Generator  # noqa: E402
-from DefFileGenerator.io_utils import find_definition_file  # noqa: E402
 from DefFileGenerator.knowledge_miner import infer_sunpm_tag  # noqa: E402
 
-REPO_DEF_PATH = find_definition_file(REPO_ROOT / "Definitions", "INV_ABB_PVS800-57B.csv")
-REPO_DEF_2_PATH = find_definition_file(REPO_ROOT / "Definitions", "INV_ABB_PVS800-57B_2.csv")
-DOWNLOADS_DEF_PATH = Path(r"c:\Users\alexandre.calais\Downloads\PVS800.csv")
+# This suite certifies the historical 57B adapter map. The production Generic
+# name now selects the separate published range with broader coverage.
+REPO_DEF_PATH = (
+    REPO_ROOT
+    / "Definitions"
+    / "ABB"
+    / "Legacy_INV_ABB_PVS800_Generic_BeforePromotion"
+    / "WebdynSunPM"
+    / "INV_ABB_PVS800_Generic_BeforePromotion.csv"
+)
 
-DEF_PATHS = [REPO_DEF_PATH, REPO_DEF_2_PATH]
+DEF_PATHS = [REPO_DEF_PATH]
 
 
 @pytest.mark.parametrize("def_path", DEF_PATHS)
@@ -91,7 +97,7 @@ def test_pvs800_word_swap_on_all_32bit_types(def_path: Path) -> None:
         next(reader)
         rows = [r for r in reader if r]
 
-    assert len(rows) == 1053, f"Expected 1053 registers, found {len(rows)}"
+    assert len(rows) == 1044, f"Expected 1044 registers, found {len(rows)}"
 
     u32_count = 0
     i32_count = 0
@@ -106,7 +112,7 @@ def test_pvs800_word_swap_on_all_32bit_types(def_path: Path) -> None:
         elif dtype == "I32_W":
             i32_count += 1
 
-    assert u32_count == 872, f"Expected 872 U32_W registers, got {u32_count}"
+    assert u32_count == 866, f"Expected 866 U32_W registers, got {u32_count}"
     assert i32_count == 131, f"Expected 131 I32_W registers, got {i32_count}"
 
 
@@ -140,7 +146,7 @@ def test_pvs800_canonical_sunpm_tags(def_path: Path) -> None:
         "Insulation resistance": ("53817", "U32_W", "R_ISO"),
         "Tripping fault": ("26625", "U32_W", "FAULT_CODE"),
         "External power limit": ("33429", "U32_W", "cmdPwrPct"),
-        "External limit ramp up": ("33475", "U32_W", "WMaxLimPct_RmpTms"),
+        "External limit ramp up": ("33475", "U32_W", "CMD_RAMP_TIME_S"),
     }
 
     seen_tags: set[str] = set()
@@ -175,8 +181,8 @@ def test_pvs800_schema_validation(def_path: Path) -> None:
     assert report.is_valid, (
         f"Validation issues in {def_path.name}: {[str(i) for i in report.issues]}"
     )
-    assert report.register_count == 1053, (
-        f"Expected 1053 registers in {def_path.name}, got {report.register_count}"
+    assert report.register_count == 1044, (
+        f"Expected 1044 registers in {def_path.name}, got {report.register_count}"
     )
 
 

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "MeierNT",
+  "range": "Legacy_MEIER_ADL-SR",
+  "updated_at": "2026-12-03T21:23:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_MeierNT_MEIER_ADL-SR.csv": {
+      "file": "WebdynSunPM/OTH_MeierNT_MEIER_ADL-SR.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a05314670b917dc2fc80aa9eefed63e8a42585aaf0bddfa1aac3d52523a1c58f",
+      "size_bytes": 1071,
+      "register_count": 18,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a05314670b917dc2fc80aa9eefed63e8a42585aaf0bddfa1aac3d52523a1c58f",
+          "size_bytes": 1071,
+          "register_count": 18,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_MeierNT_MEIER_ADL-SR.ini": {
+      "file": "WebdynSun/OTH_MeierNT_MEIER_ADL-SR.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e704134b2f1581710526eeffdf939cc2830c157ad838f69e1c97900751670ea8",
+      "size_bytes": 1456,
+      "register_count": 18,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e704134b2f1581710526eeffdf939cc2830c157ad838f69e1c97900751670ea8",
+          "size_bytes": 1456,
+          "register_count": 18,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

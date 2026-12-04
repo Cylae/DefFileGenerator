@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolarLog",
+  "range": "PRO380_WORK",
+  "updated_at": "2026-11-26T09:21:02+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_SolarLog_PRO380_WORK_Generic.csv": {
+      "file": "WebdynSunPM/MET_SolarLog_PRO380_WORK_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "ed4319f733cc1a0a2d5ad0da13f2e4e34f4502a3c173b704b3972408229955cc",
+      "size_bytes": 17417,
+      "register_count": 291,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ed4319f733cc1a0a2d5ad0da13f2e4e34f4502a3c173b704b3972408229955cc",
+          "size_bytes": 17417,
+          "register_count": 291,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_SolarLog_PRO380_WORK_Generic.ini": {
+      "file": "WebdynSun/MET_SolarLog_PRO380_WORK_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9526c25485b1d81336417d430ac50ed0a3984ec48676036622d49c53d566ab0e",
+      "size_bytes": 20593,
+      "register_count": 291,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9526c25485b1d81336417d430ac50ed0a3984ec48676036622d49c53d566ab0e",
+          "size_bytes": 20593,
+          "register_count": 291,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

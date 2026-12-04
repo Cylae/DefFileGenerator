@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "range": "GT_Series",
+  "updated_at": "2026-11-27T13:04:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_GoodWe_GT_Series_Generic.csv": {
+      "file": "WebdynSunPM/INV_GoodWe_GT_Series_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "f3a73899e1f19ba9d1fa7720e4ea860d1340ec2f3fcaf30b45b88756f164cdbe",
+      "size_bytes": 21806,
+      "register_count": 305,
+      "updated_at": "2026-11-27T13:04:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "96e99eed4629b49323cf7b7a0e991e41e1b826eda2c5706a2bfc65d52bde8b48",
+          "size_bytes": 21809,
+          "register_count": 305,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f3a73899e1f19ba9d1fa7720e4ea860d1340ec2f3fcaf30b45b88756f164cdbe",
+          "size_bytes": 21806,
+          "register_count": 305,
+          "updated_at": "2026-11-27T13:04:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_GoodWe_GT_Series_Generic.ini": {
+      "file": "WebdynSun/INV_GoodWe_GT_Series_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "0c13f9b6021d1c364f4762840d8f8dcbd8fb89a17cc772f53d5f16d8d1093ead",
+      "size_bytes": 18575,
+      "register_count": 305,
+      "updated_at": "2026-11-27T13:04:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "66e559da00dd690a5c442b61737a0286f8abc7ea748f3197bdd71ef78ee9ece8",
+          "size_bytes": 18578,
+          "register_count": 305,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "0c13f9b6021d1c364f4762840d8f8dcbd8fb89a17cc772f53d5f16d8d1093ead",
+          "size_bytes": 18575,
+          "register_count": 305,
+          "updated_at": "2026-11-27T13:04:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

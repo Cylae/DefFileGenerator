@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "DeltaOhm",
+  "range": "Legacy_LP_PYRA_03",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_DeltaOhm_LP_PYRA_03.csv": {
+      "file": "WebdynSunPM/SEN_DeltaOhm_LP_PYRA_03.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "1f1760f9bc22a12ff258501fa20868f82562322c03b9c42d40cbc81d4c11431f",
+      "size_bytes": 441,
+      "register_count": 6,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1f1760f9bc22a12ff258501fa20868f82562322c03b9c42d40cbc81d4c11431f",
+          "size_bytes": 441,
+          "register_count": 6,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_DeltaOhm_LP_PYRA_03.ini": {
+      "file": "WebdynSun/SEN_DeltaOhm_LP_PYRA_03.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e0e26d16c0aad6444425ab7e802bb2067090aff02fd53084c2ceaaebe042d6ac",
+      "size_bytes": 661,
+      "register_count": 6,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e0e26d16c0aad6444425ab7e802bb2067090aff02fd53084c2ceaaebe042d6ac",
+          "size_bytes": 661,
+          "register_count": 6,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

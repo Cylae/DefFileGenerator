@@ -1,0 +1,8 @@
+## Historical profile provenance
+
+Recovered the published profile from Git commit `8291c163e4c55049fa7539f8b5e28dddbbb69b7c`. Register and variable content is unchanged.
+
+- CSV source path `production/Schneider/PM5560_PM5563/OTH_Schneider_PM5560_PM5563_PM5563RD_ModbusRegisterList_v2.3.0.csv`
+- INI source path `production/Schneider/PM5560_PM5563/OTH_Schneider_PM5560_PM5563_PM5563RD_ModbusRegisterList_v2.3.0.ini`
+- Git CSV blob SHA-256 `e988cb12436f6ed7269ed86df07554e3cbb5f9bd9b6048c083dd358439e3b20b`
+- Git INI blob SHA-256 `8241275da6e2612d7465f7a13212a0ee240b731b28ae7bcec4979584c0e2bba8`

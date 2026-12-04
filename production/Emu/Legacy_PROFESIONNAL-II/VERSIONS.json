@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Emu",
+  "range": "Legacy_PROFESIONNAL-II",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Emu_PROFESIONNAL-II.csv": {
+      "file": "WebdynSunPM/MET_Emu_PROFESIONNAL-II.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a329438af69fad4a4fb6353429de0e7b9769e40bdd01d945780a4fdf06a9dc13",
+      "size_bytes": 21995,
+      "register_count": 388,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a329438af69fad4a4fb6353429de0e7b9769e40bdd01d945780a4fdf06a9dc13",
+          "size_bytes": 21995,
+          "register_count": 388,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Emu_PROFESIONNAL-II.ini": {
+      "file": "WebdynSun/MET_Emu_PROFESIONNAL-II.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d829b04b785341aa576dc2641fd64d8039bb573a142441f7f752071b557aa575",
+      "size_bytes": 16515,
+      "register_count": 224,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d829b04b785341aa576dc2641fd64d8039bb573a142441f7f752071b557aa575",
+          "size_bytes": 16515,
+          "register_count": 224,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

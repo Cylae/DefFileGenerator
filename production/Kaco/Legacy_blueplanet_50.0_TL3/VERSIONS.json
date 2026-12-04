@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kaco",
+  "range": "Legacy_blueplanet_50.0_TL3",
+  "updated_at": "2026-12-03T21:23:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Kaco_blueplanet_50.0_TL3.csv": {
+      "file": "WebdynSunPM/INV_Kaco_blueplanet_50.0_TL3.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "3bfc7cb9f0c62ab6ce37d88812717d00417ab8172e4635af6f328856a75b2f75",
+      "size_bytes": 33919,
+      "register_count": 628,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3bfc7cb9f0c62ab6ce37d88812717d00417ab8172e4635af6f328856a75b2f75",
+          "size_bytes": 33919,
+          "register_count": 628,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Kaco_blueplanet_50.0_TL3.ini": {
+      "file": "WebdynSun/INV_Kaco_blueplanet_50.0_TL3.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1907c362a4e3f1d7383336177e10fc441b126fe469e250a3afd766700d6358f4",
+      "size_bytes": 25198,
+      "register_count": 622,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1907c362a4e3f1d7383336177e10fc441b126fe469e250a3afd766700d6358f4",
+          "size_bytes": 25198,
+          "register_count": 622,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

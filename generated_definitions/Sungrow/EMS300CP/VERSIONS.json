@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sungrow",
+  "range": "EMS300CP",
+  "updated_at": "2026-12-04T02:54:50+00:00",
+  "sources": [
+    {
+      "filename": "TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx",
+      "size_bytes": 238120,
+      "sha256": "5e49ef0ec02f248dd0c8768ba4b151a7f557261626a335a4ceec8cc4fae6aaa4"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/COM_Sungrow_EMS300CP_Generic.csv": {
+      "file": "WebdynSunPM/COM_Sungrow_EMS300CP_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.2",
+      "sha256": "138ca6d7f419c82c849f85559a2b13295fbeb0e12984bf274a32218a7f58d625",
+      "size_bytes": 43059,
+      "register_count": 694,
+      "updated_at": "2026-12-04T02:54:50+00:00",
+      "sources": [
+        "TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "58aba1e115d52f14b88aafbd417308068ee1efb67b37a5d2a125c5336151a87e",
+          "size_bytes": 43057,
+          "register_count": 694,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": [
+            "TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f5f07e50a37f870074d3da04e7d92f9d49798b8761b9acff169fca8a94837fb7",
+          "size_bytes": 43058,
+          "register_count": 694,
+          "updated_at": "2026-11-27T13:04:10+00:00",
+          "sources": [
+            "TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "138ca6d7f419c82c849f85559a2b13295fbeb0e12984bf274a32218a7f58d625",
+          "size_bytes": 43059,
+          "register_count": 694,
+          "updated_at": "2026-12-04T02:54:50+00:00",
+          "sources": [
+            "TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/COM_Sungrow_EMS300CP_Generic.ini": {
+      "file": "WebdynSun/COM_Sungrow_EMS300CP_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.2",
+      "sha256": "f58282151ab213619ae622b3688a9f29cac1025214b1ebeeba99e4e189480a09",
+      "size_bytes": 32883,
+      "register_count": 694,
+      "updated_at": "2026-12-04T02:54:50+00:00",
+      "sources": [
+        "TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f58282151ab213619ae622b3688a9f29cac1025214b1ebeeba99e4e189480a09",
+          "size_bytes": 32883,
+          "register_count": 694,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": [
+            "TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "b4152b52dbe9711719e018d968ff5d7afadc58202929d91701d183e3ab145c2f",
+          "size_bytes": 32884,
+          "register_count": 694,
+          "updated_at": "2026-11-27T13:04:10+00:00",
+          "sources": [
+            "TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "f58282151ab213619ae622b3688a9f29cac1025214b1ebeeba99e4e189480a09",
+          "size_bytes": 32883,
+          "register_count": 694,
+          "updated_at": "2026-12-04T02:54:50+00:00",
+          "sources": [
+            "TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

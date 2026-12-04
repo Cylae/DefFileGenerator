@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "Legacy_M50A-flex_COM114",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Delta_M50A-flex_COM114.csv": {
+      "file": "WebdynSunPM/OTH_Delta_M50A-flex_COM114.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "627dad1fa9124a2b5cf0da5e08123fa640f97bbcb56355225ea3d3b525a2a848",
+      "size_bytes": 40870,
+      "register_count": 999,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "627dad1fa9124a2b5cf0da5e08123fa640f97bbcb56355225ea3d3b525a2a848",
+          "size_bytes": 40870,
+          "register_count": 999,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Delta_M50A-flex_COM114.ini": {
+      "file": "WebdynSun/OTH_Delta_M50A-flex_COM114.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6b284e557f31b5e81127503b9d35e0c9330e27d6401b87d789f00f82a6988eaa",
+      "size_bytes": 42222,
+      "register_count": 999,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6b284e557f31b5e81127503b9d35e0c9330e27d6401b87d789f00f82a6988eaa",
+          "size_bytes": 42222,
+          "register_count": 999,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

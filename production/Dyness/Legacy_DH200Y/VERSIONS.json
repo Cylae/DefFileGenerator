@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Dyness",
+  "range": "Legacy_DH200Y",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_Dyness_DH200Y.csv": {
+      "file": "WebdynSunPM/BAT_Dyness_DH200Y.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "1e8ac94dc067ad8aed5610427260d20543753ce33a004c0e5c953b31c36baf4a",
+      "size_bytes": 56839,
+      "register_count": 912,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1e8ac94dc067ad8aed5610427260d20543753ce33a004c0e5c953b31c36baf4a",
+          "size_bytes": 56839,
+          "register_count": 912,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_Dyness_DH200Y.ini": {
+      "file": "WebdynSun/BAT_Dyness_DH200Y.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "7cb09b6c7e93be4998cb8b9829289fd172b46da8049cf6c8bb543db96f32ef63",
+      "size_bytes": 47280,
+      "register_count": 912,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7cb09b6c7e93be4998cb8b9829289fd172b46da8049cf6c8bb543db96f32ef63",
+          "size_bytes": 47280,
+          "register_count": 912,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

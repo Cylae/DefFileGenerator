@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Zucchetti",
+  "range": "Legacy_Centro_Sistemi_S.p.a_ZCS_Hyd_3PH",
+  "updated_at": "2026-12-03T21:23:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Zucchetti_Centro_Sistemi_S.p.a_ZCS_Hyd_3PH.csv": {
+      "file": "WebdynSunPM/INV_Zucchetti_Centro_Sistemi_S.p.a_ZCS_Hyd_3PH.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "cb4a1130e8e0af2a1a3f9d145e9867d38d1ed379bf9c3f66081ea76de3868ff9",
+      "size_bytes": 24592,
+      "register_count": 505,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cb4a1130e8e0af2a1a3f9d145e9867d38d1ed379bf9c3f66081ea76de3868ff9",
+          "size_bytes": 24592,
+          "register_count": 505,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Zucchetti_Centro_Sistemi_S.p.a_ZCS_Hyd_3PH.ini": {
+      "file": "WebdynSun/INV_Zucchetti_Centro_Sistemi_S.p.a_ZCS_Hyd_3PH.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2a2188ce0d661e9236ea7e6b75b8c5d7602c678563c1fc3a2928ad94d97df0d5",
+      "size_bytes": 23807,
+      "register_count": 505,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2a2188ce0d661e9236ea7e6b75b8c5d7602c678563c1fc3a2928ad94d97df0d5",
+          "size_bytes": 23807,
+          "register_count": 505,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "IME",
+  "range": "CE4TBDTMID",
+  "updated_at": "2026-11-26T09:20:58+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_IME_CE4TBDTMID_Generic.csv": {
+      "file": "WebdynSunPM/MET_IME_CE4TBDTMID_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4effa487100814584581382fc7959ccdadd0231b42d18e6ea2d7528f7de34578",
+      "size_bytes": 6329,
+      "register_count": 82,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4effa487100814584581382fc7959ccdadd0231b42d18e6ea2d7528f7de34578",
+          "size_bytes": 6329,
+          "register_count": 82,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_IME_CE4TBDTMID_Generic.ini": {
+      "file": "WebdynSun/MET_IME_CE4TBDTMID_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "48ca20095105d8cbe4334910e750a21fff093d1df992389c4e5506f95240b249",
+      "size_bytes": 6034,
+      "register_count": 82,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "48ca20095105d8cbe4334910e750a21fff093d1df992389c4e5506f95240b249",
+          "size_bytes": 6034,
+          "register_count": 82,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

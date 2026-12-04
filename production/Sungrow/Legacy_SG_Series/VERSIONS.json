@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sungrow",
+  "range": "Legacy_SG_Series",
+  "updated_at": "2026-12-03T21:16:45+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Sungrow_SG_Series.csv": {
+      "file": "WebdynSunPM/INV_Sungrow_SG_Series.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "cdaba14e30c028454a086ddbb6b39b325949d6f5d531da3835153fedbde7108a",
+      "size_bytes": 1913,
+      "register_count": 29,
+      "updated_at": "2026-12-03T21:16:45+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cdaba14e30c028454a086ddbb6b39b325949d6f5d531da3835153fedbde7108a",
+          "size_bytes": 1913,
+          "register_count": 29,
+          "updated_at": "2026-12-03T21:16:45+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Sungrow_SG_Series.ini": {
+      "file": "WebdynSun/INV_Sungrow_SG_Series.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4398f2fddb6d6bd2f595703aa30488d015ed8af101c7fed24fdd72f3fda965fd",
+      "size_bytes": 1779,
+      "register_count": 29,
+      "updated_at": "2026-12-03T21:16:45+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4398f2fddb6d6bd2f595703aa30488d015ed8af101c7fed24fdd72f3fda965fd",
+          "size_bytes": 1779,
+          "register_count": 29,
+          "updated_at": "2026-12-03T21:16:45+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "range": "30-33-50-CL",
+  "updated_at": "2026-11-26T09:21:24+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Schneider_30-33-50-CL_Generic.csv": {
+      "file": "WebdynSunPM/INV_Schneider_30-33-50-CL_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "18a75c93609e0b0fb035c0b04677ca44213d817feb289191e92da435f724e16a",
+      "size_bytes": 4807,
+      "register_count": 75,
+      "updated_at": "2026-11-26T09:21:24+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "18a75c93609e0b0fb035c0b04677ca44213d817feb289191e92da435f724e16a",
+          "size_bytes": 4807,
+          "register_count": 75,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Schneider_30-33-50-CL_Generic.ini": {
+      "file": "WebdynSun/INV_Schneider_30-33-50-CL_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "55744e4b3f1a512eec7c8fe0557132d65bde026b84c5e6c3edfb80cdd34790d0",
+      "size_bytes": 4105,
+      "register_count": 75,
+      "updated_at": "2026-11-26T09:21:24+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "55744e4b3f1a512eec7c8fe0557132d65bde026b84c5e6c3edfb80cdd34790d0",
+          "size_bytes": 4105,
+          "register_count": 75,
+          "updated_at": "2026-11-26T09:21:24+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

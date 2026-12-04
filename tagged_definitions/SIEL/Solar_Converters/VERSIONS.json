@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SIEL",
+  "range": "Solar_Converters",
+  "updated_at": "2026-11-26T09:21:25+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SIEL_Solar_Converters_Generic.csv": {
+      "file": "WebdynSunPM/INV_SIEL_Solar_Converters_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "cb64bc299397c7377cbc082cde5fb251204c26b7b5caf6ef9f3c67fdcb645e33",
+      "size_bytes": 890,
+      "register_count": 19,
+      "updated_at": "2026-11-26T09:21:25+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cb64bc299397c7377cbc082cde5fb251204c26b7b5caf6ef9f3c67fdcb645e33",
+          "size_bytes": 890,
+          "register_count": 19,
+          "updated_at": "2026-11-26T09:21:25+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SIEL_Solar_Converters_Generic.ini": {
+      "file": "WebdynSun/INV_SIEL_Solar_Converters_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e693af06fe47648284ff182ac54bdf004a5cc094ff44390ba54c4e3e07106dfd",
+      "size_bytes": 898,
+      "register_count": 19,
+      "updated_at": "2026-11-26T09:21:25+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e693af06fe47648284ff182ac54bdf004a5cc094ff44390ba54c4e3e07106dfd",
+          "size_bytes": 898,
+          "register_count": 19,
+          "updated_at": "2026-11-26T09:21:25+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

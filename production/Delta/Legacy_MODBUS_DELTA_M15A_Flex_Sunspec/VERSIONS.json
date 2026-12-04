@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "Legacy_MODBUS_DELTA_M15A_Flex_Sunspec",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Delta_MODBUS_DELTA_M15A_Flex_Sunspec.csv": {
+      "file": "WebdynSunPM/INV_Delta_MODBUS_DELTA_M15A_Flex_Sunspec.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "64456e4305953aa6022312aa88dc15228e6404aa21cd54bd6ece17653d3d45b7",
+      "size_bytes": 4220,
+      "register_count": 112,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "64456e4305953aa6022312aa88dc15228e6404aa21cd54bd6ece17653d3d45b7",
+          "size_bytes": 4220,
+          "register_count": 112,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Delta_MODBUS_DELTA_M15A_Flex_Sunspec.ini": {
+      "file": "WebdynSun/INV_Delta_MODBUS_DELTA_M15A_Flex_Sunspec.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2d221c0620338f35b2b4f68e80da592df427ef6b30f217a1dab62227a58a5522",
+      "size_bytes": 4005,
+      "register_count": 112,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2d221c0620338f35b2b4f68e80da592df427ef6b30f217a1dab62227a58a5522",
+          "size_bytes": 4005,
+          "register_count": 112,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

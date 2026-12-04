@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "Legacy_Sunspec_Light",
+  "updated_at": "2026-12-03T21:23:29+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Delta_Sunspec_Light.csv": {
+      "file": "WebdynSunPM/INV_Delta_Sunspec_Light.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "380fc2bae447637a9cd4489b2cc616586b6d437f911e43b04f5156d22a52f7ea",
+      "size_bytes": 3197,
+      "register_count": 84,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "380fc2bae447637a9cd4489b2cc616586b6d437f911e43b04f5156d22a52f7ea",
+          "size_bytes": 3197,
+          "register_count": 84,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Delta_Sunspec_Light.ini": {
+      "file": "WebdynSun/INV_Delta_Sunspec_Light.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d5f7b0e849e3b3b3f942e3babf551e983ba7e37551dfbf4d6a1043e1e29c1b0d",
+      "size_bytes": 3075,
+      "register_count": 84,
+      "updated_at": "2026-12-03T21:23:29+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d5f7b0e849e3b3b3f942e3babf551e983ba7e37551dfbf4d6a1043e1e29c1b0d",
+          "size_bytes": 3075,
+          "register_count": 84,
+          "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

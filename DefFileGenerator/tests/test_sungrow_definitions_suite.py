@@ -16,22 +16,22 @@ from pathlib import Path
 
 from DefFileGenerator.io_utils import find_definition_file
 from DefFileGenerator.production_governor import verify_file_pillars
+from DefFileGenerator.tests.catalog_mirrors import assert_released_pair_mirrors
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 PROD_DIR = REPO_ROOT / "production"
 
 SUNGROW_MODELS = [
-    ("BAT", "PowerStack_ST255CS"),
-    ("BAT", "LC3000"),
-    ("BAT", "FullMap_v2"),
-    ("BAT", "Battery"),
+    ("BAT", "LC3000_Generic"),
+    ("BAT", "FullMap_Generic"),
+    ("BAT", "v3_Generic"),
+    ("INV", "Battery_Generic"),
     ("INV", "SG_Series_Generic"),
-    ("INV", "SG_Series"),
-    ("INV", "Generic"),
-    ("COM", "Logger1000_3000"),
-    ("COM", "EMS300CP"),
-    ("COM", "LC300_Modbus"),
-    ("OTH", "PVCombinerBox"),
+    ("INV", "Generic_Generic"),
+    ("COM", "Logger1000_3000_Generic"),
+    ("COM", "EMS300CP_Generic"),
+    ("COM", "LC300_Generic"),
+    ("INV", "PVCombinerBox_Generic"),
 ]
 
 
@@ -54,7 +54,7 @@ class TestSungrowDefinitionsSuite:
 
     def test_powerstack_and_lc3000_registers(self) -> None:
         """Verify high-capacity ESS batteries have authentic registers."""
-        for model in ["PowerStack_ST255CS", "LC3000"]:
+        for model in ["LC3000_Generic"]:
             file_path = find_definition_file(PROD_DIR, f"BAT_Sungrow_{model}.csv")
             with open(file_path, encoding="utf-8") as f:
                 reader = csv.reader(f, delimiter=";")
@@ -64,21 +64,6 @@ class TestSungrowDefinitionsSuite:
                 assert len(rows) > 900
 
     def test_multi_directory_synchronization(self) -> None:
-        """Verify all Sungrow definitions are synchronized across target directories."""
-        for pfx, model in SUNGROW_MODELS:
-            filename = f"{pfx}_Sungrow_{model}.csv"
-            prod_bytes = find_definition_file(PROD_DIR, filename).read_bytes()
-            assert (
-                find_definition_file(REPO_ROOT / "Definitions", filename).read_bytes() == prod_bytes
-            )
-            assert (
-                find_definition_file(REPO_ROOT / "Definitions", filename).read_bytes() == prod_bytes
-            )
-            assert (
-                find_definition_file(REPO_ROOT / "generated_definitions", filename).read_bytes()
-                == prod_bytes
-            )
-            assert (
-                find_definition_file(REPO_ROOT / "tagged_definitions", filename).read_bytes()
-                == prod_bytes
-            )
+        """Verify both target formats against the released production pair."""
+        for prefix, model in SUNGROW_MODELS:
+            assert_released_pair_mirrors(REPO_ROOT, f"{prefix}_Sungrow_{model}.csv")

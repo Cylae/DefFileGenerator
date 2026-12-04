@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "X7",
+  "range": "X7_BESS",
+  "updated_at": "2026-11-26T09:21:30+00:00",
+  "sources": [
+    {
+      "filename": "X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta.xlsx",
+      "size_bytes": 57075,
+      "sha256": "17630570efc930b43e01e76a7679f653d3b8fc6c32f82cb0887f76341351dae2"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/BAT_X7_X7_BESS_Generic.csv": {
+      "file": "WebdynSunPM/BAT_X7_X7_BESS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f74568eba3536e2804295f79e51b2fccc4083f5a20c98253073d3992f1f1c251",
+      "size_bytes": 68107,
+      "register_count": 794,
+      "updated_at": "2026-11-26T09:21:30+00:00",
+      "sources": [
+        "X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f74568eba3536e2804295f79e51b2fccc4083f5a20c98253073d3992f1f1c251",
+          "size_bytes": 68107,
+          "register_count": 794,
+          "updated_at": "2026-11-26T09:21:30+00:00",
+          "sources": [
+            "X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/BAT_X7_X7_BESS_Generic.ini": {
+      "file": "WebdynSun/BAT_X7_X7_BESS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "72b35bbe5393f6b1dfc7b149b4922328091f8db88b78356495ada009743d27db",
+      "size_bytes": 54974,
+      "register_count": 794,
+      "updated_at": "2026-11-26T09:21:30+00:00",
+      "sources": [
+        "X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "72b35bbe5393f6b1dfc7b149b4922328091f8db88b78356495ada009743d27db",
+          "size_bytes": 54974,
+          "register_count": 794,
+          "updated_at": "2026-11-26T09:21:30+00:00",
+          "sources": [
+            "X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

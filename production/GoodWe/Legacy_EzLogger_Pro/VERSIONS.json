@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "range": "Legacy_EzLogger_Pro",
+  "updated_at": "2026-12-03T21:16:47+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/COM_Goodwe_EzLogger_Pro.csv": {
+      "file": "WebdynSunPM/COM_Goodwe_EzLogger_Pro.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e881bf02362e7c04308ef00eb8eb687995cae75c474dbfcdb9a480671c2eda35",
+      "size_bytes": 1986,
+      "register_count": 25,
+      "updated_at": "2026-12-03T21:16:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e881bf02362e7c04308ef00eb8eb687995cae75c474dbfcdb9a480671c2eda35",
+          "size_bytes": 1986,
+          "register_count": 25,
+          "updated_at": "2026-12-03T21:16:47+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/COM_Goodwe_EzLogger_Pro.ini": {
+      "file": "WebdynSun/COM_Goodwe_EzLogger_Pro.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4892bd506b25e560daf9a886afb188d2aeba4ed1c5e47f74cceb924d69270b07",
+      "size_bytes": 1966,
+      "register_count": 25,
+      "updated_at": "2026-12-03T21:16:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4892bd506b25e560daf9a886afb188d2aeba4ed1c5e47f74cceb924d69270b07",
+          "size_bytes": 1966,
+          "register_count": 25,
+          "updated_at": "2026-12-03T21:16:47+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

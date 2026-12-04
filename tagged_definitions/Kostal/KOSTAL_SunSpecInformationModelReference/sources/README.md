@@ -2,12 +2,26 @@
 
 Source documentation and traceability manifest for **Kostal / KOSTAL_SunSpecInformationModelReference**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `KOSTAL_SunSpecInformationModelReference.xlsx` | 382688 | `34c652502edb96ae0191c15c9ef777a7d42ef5580cbfd704023ca77659a8fb77` | `WebdynSunPM/OTH_Kostal_KOSTAL_SunSpecInformationModelReference_Generic.csv` | `WebdynSun/OTH_Kostal_KOSTAL_SunSpecInformationModelReference_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Kostal_KOSTAL_SunSpecInformationModelReference_Generic.ini` | `WebdynSun` | `v1.0.1` | 218 | `29bf4de6d4c6fdd0` |
+| `WebdynSunPM/OTH_Kostal_KOSTAL_SunSpecInformationModelReference_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 218 | `86a85901bf9708f8` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Kostal_KOSTAL_SunSpecInformationModelReference.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part12.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part56.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part57.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part58.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part59.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part6.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part60.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part61.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part62.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part63.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part7.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part8.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part80.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part81.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part82.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part85.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part9.csv`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part95.csv`
-- **WebdynSun (`.ini`)**: `OTH_Kostal_KOSTAL_SunSpecInformationModelReference.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part12.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part56.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part57.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part58.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part59.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part6.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part60.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part61.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part62.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part63.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part7.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part8.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part80.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part81.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part82.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part85.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part9.ini`, `OTH_Kostal_KOSTAL_SunSpecInformationModelReference_part95.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Kostal_KOSTAL_SunSpecInformationModelReference_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Kostal_KOSTAL_SunSpecInformationModelReference_Generic.ini`
 
 ## Source Documents
 
-Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
-No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+| File | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `KOSTAL_SunSpecInformationModelReference.xlsx` | 382688 | `34c652502edb96ae0191c15c9ef777a7d42ef5580cbfd704023ca77659a8fb77` |

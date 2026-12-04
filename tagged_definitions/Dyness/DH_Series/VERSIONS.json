@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Dyness",
+  "range": "DH_Series",
+  "updated_at": "2026-11-27T13:04:31+00:00",
+  "sources": [
+    {
+      "filename": "Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx",
+      "size_bytes": 161149,
+      "sha256": "9055623d77daec8d2904d5b9385198f62e49d977b1ddb29b6c897f3049fd4b43"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/BAT_Dyness_DH_Series_Generic.csv": {
+      "file": "WebdynSunPM/BAT_Dyness_DH_Series_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "ec19fa54b11f78457de46a863775d06643cf8c710bfc34673ae9e20f3f959119",
+      "size_bytes": 70149,
+      "register_count": 1145,
+      "updated_at": "2026-11-27T13:04:31+00:00",
+      "sources": [
+        "Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a740fe12c2cbdc5ac92a7c2cfbf2668f772f3402d639bc4a122e0f351a6671ea",
+          "size_bytes": 70573,
+          "register_count": 1145,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": [
+            "Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "ec19fa54b11f78457de46a863775d06643cf8c710bfc34673ae9e20f3f959119",
+          "size_bytes": 70149,
+          "register_count": 1145,
+          "updated_at": "2026-11-27T13:04:31+00:00",
+          "sources": [
+            "Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/BAT_Dyness_DH_Series_Generic.ini": {
+      "file": "WebdynSun/BAT_Dyness_DH_Series_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "bf2cfcb206439bace73a296113dfda356f92e578f0ecda35c18c82bc089c1162",
+      "size_bytes": 58155,
+      "register_count": 1145,
+      "updated_at": "2026-11-27T13:04:31+00:00",
+      "sources": [
+        "Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "df4fddf35a54acb7fb0416e14565d10324b3ce4ae189aa45736bd98bd2c0624e",
+          "size_bytes": 58579,
+          "register_count": 1145,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": [
+            "Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "bf2cfcb206439bace73a296113dfda356f92e578f0ecda35c18c82bc089c1162",
+          "size_bytes": 58155,
+          "register_count": 1145,
+          "updated_at": "2026-11-27T13:04:31+00:00",
+          "sources": [
+            "Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

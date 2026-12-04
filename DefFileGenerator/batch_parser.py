@@ -39,6 +39,7 @@ class BatchModbusParser:
         strict: bool = False,
         force: bool = False,
         workers: int = 1,
+        consolidate: bool = False,
     ) -> None:
         """
         Initializes the BatchModbusParser.
@@ -51,6 +52,7 @@ class BatchModbusParser:
             strict: Whether to enforce strict 5 pillars validation.
             force: Whether to overwrite existing destination files.
             workers: Concurrency worker thread count (default: 1).
+            consolidate: Whether to organize and deduplicate outputs into Generic range folders.
         """
         self.protocol = protocol
         self.category = category
@@ -59,6 +61,7 @@ class BatchModbusParser:
         self.strict = strict
         self.force = force
         self.workers = max(1, workers)
+        self.consolidate = consolidate
 
     def discover_files(self, input_dir: str | Path) -> list[Path]:
         """
@@ -218,6 +221,11 @@ class BatchModbusParser:
 
         summary["duration_seconds"] = round(time.monotonic() - start_time, 3)
 
+        if self.consolidate and summary["successes"] > 0:
+            from DefFileGenerator.range_consolidator import consolidate_directory
+
+            summary["consolidated"] = consolidate_directory(out_path, generate_ini=True)
+
         if report_path:
             try:
                 rep_content = generate_directory_technical_report(out_path)
@@ -240,6 +248,7 @@ def batch_parse(
     strict: bool = False,
     force: bool = True,
     workers: int = 1,
+    consolidate: bool = False,
 ) -> dict[str, Any]:
     """
     Convenience function to run a batch parsing run across a documentation directory.
@@ -267,5 +276,6 @@ def batch_parse(
         strict=strict,
         force=force,
         workers=workers,
+        consolidate=consolidate,
     )
     return parser.process_directory(input_dir, output_dir, report_path=report_path)

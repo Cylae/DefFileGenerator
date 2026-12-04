@@ -2,12 +2,26 @@
 
 Source documentation and traceability manifest for **SofarSolar / 50-70KTL**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `SOFAR 50-70KTL Modbus Protocol 2020-07-27.pdf` | 1774847 | `47107b22649a3cefa5ed19aa6e9ae0a2226b335fc802161ad08ae4471a40c64c` | `WebdynSunPM/INV_SofarSolar_50-70KTL_Generic.csv` | `WebdynSun/INV_SofarSolar_50-70KTL_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_SofarSolar_50-70KTL_Generic.ini` | `WebdynSun` | `v1.0.0` | 152 | `4500d50626e4777b` |
+| `WebdynSunPM/INV_SofarSolar_50-70KTL_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 152 | `6aa769aefea51db0` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_SofarSolar_50-70KTL.csv`
-- **WebdynSun (`.ini`)**: `INV_SofarSolar_50-70KTL.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_SofarSolar_50-70KTL_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_SofarSolar_50-70KTL_Generic.ini`
 
 ## Source Documents
 
-Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
-No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+| File | Size (bytes) | SHA-256 |
+|---|---:|---|
+| `SOFAR 50-70KTL Modbus Protocol 2020-07-27.pdf` | 1774847 | `47107b22649a3cefa5ed19aa6e9ae0a2226b335fc802161ad08ae4471a40c64c` |

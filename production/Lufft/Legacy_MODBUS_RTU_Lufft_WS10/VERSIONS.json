@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Lufft",
+  "range": "Legacy_MODBUS_RTU_Lufft_WS10",
+  "updated_at": "2026-12-03T21:23:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Lufft_MODBUS_RTU_Lufft_WS10.csv": {
+      "file": "WebdynSunPM/MET_Lufft_MODBUS_RTU_Lufft_WS10.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "d005503862970ee73886597bbdd3fe000c781241fcd80392ba81dcfa89ac3381",
+      "size_bytes": 1252,
+      "register_count": 23,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d005503862970ee73886597bbdd3fe000c781241fcd80392ba81dcfa89ac3381",
+          "size_bytes": 1252,
+          "register_count": 23,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Lufft_MODBUS_RTU_Lufft_WS10.ini": {
+      "file": "WebdynSun/MET_Lufft_MODBUS_RTU_Lufft_WS10.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "520aa63ba4366dccbcc1126abd1cb79f4ab82eeda5805df7ace97c83360c8f7a",
+      "size_bytes": 1734,
+      "register_count": 23,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "520aa63ba4366dccbcc1126abd1cb79f4ab82eeda5805df7ace97c83360c8f7a",
+          "size_bytes": 1734,
+          "register_count": 23,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

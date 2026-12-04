@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Socomec / 3_SOCOMEC**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_Socomec_3_SOCOMEC_Generic.csv` | `WebdynSun/INV_Socomec_3_SOCOMEC_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_Socomec_3_SOCOMEC_Generic.ini` | `WebdynSun` | `v1.0.0` | 538 | `dd4479e59624ced3` |
+| `WebdynSunPM/INV_Socomec_3_SOCOMEC_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 538 | `0e7d0e03c0728f04` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Socomec_3_SOCOMEC_SUNSYS_PRO_-_3Phase_PV_Inverter_Modbus_Definition_SZE_18_07_1....csv`, `INV_Socomec_3_SOCOMEC_SUNSYS_PRO_-_3Phase_PV_Inverter_Modbus_Definition_SZE_18_07_1..._part3.csv`, `INV_Socomec_3_SOCOMEC_SUNSYS_PRO_-_3Phase_PV_Inverter_Modbus_Definition_SZE_18_07_1..._part4.csv`, `INV_Socomec_3_SOCOMEC_SUNSYS_PRO_-_3Phase_PV_Inverter_Modbus_Definition_SZE_18_07_1..._part5.csv`, `INV_Socomec_3_SOCOMEC_SUNSYS_PRO_-_3Phase_PV_Inverter_Modbus_Definition_SZE_18_07_1..._part7.csv`, `INV_Socomec_3_SOCOMEC_SUNSYS_PRO_-_3Phase_PV_Inverter_Modbus_Definition_SZE_18_07_1..._part8.csv`
-- **WebdynSun (`.ini`)**: `INV_Socomec_3_SOCOMEC_SUNSYS_PRO_-_3Phase_PV_Inverter_Modbus_Definition_SZE_18_07_1....ini`, `INV_Socomec_3_SOCOMEC_SUNSYS_PRO_-_3Phase_PV_Inverter_Modbus_Definition_SZE_18_07_1..._part3.ini`, `INV_Socomec_3_SOCOMEC_SUNSYS_PRO_-_3Phase_PV_Inverter_Modbus_Definition_SZE_18_07_1..._part4.ini`, `INV_Socomec_3_SOCOMEC_SUNSYS_PRO_-_3Phase_PV_Inverter_Modbus_Definition_SZE_18_07_1..._part5.ini`, `INV_Socomec_3_SOCOMEC_SUNSYS_PRO_-_3Phase_PV_Inverter_Modbus_Definition_SZE_18_07_1..._part7.ini`, `INV_Socomec_3_SOCOMEC_SUNSYS_PRO_-_3Phase_PV_Inverter_Modbus_Definition_SZE_18_07_1..._part8.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_Socomec_3_SOCOMEC_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_Socomec_3_SOCOMEC_Generic.ini`
 
 ## Source Documents
 

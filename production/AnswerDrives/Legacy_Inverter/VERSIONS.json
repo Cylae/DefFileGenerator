@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "AnswerDrives",
+  "range": "Legacy_Inverter",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_AnswerDrives_Inverter.csv": {
+      "file": "WebdynSunPM/INV_AnswerDrives_Inverter.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "2d4fa8a49e8af8917391aeb413a69b2fc18d0d2917c1cbd7f236e59c98a3d193",
+      "size_bytes": 8102,
+      "register_count": 151,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2d4fa8a49e8af8917391aeb413a69b2fc18d0d2917c1cbd7f236e59c98a3d193",
+          "size_bytes": 8102,
+          "register_count": 151,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_AnswerDrives_Inverter.ini": {
+      "file": "WebdynSun/INV_AnswerDrives_Inverter.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b02117466104d8c8e68788ba558b2f7cf191f94efb3b1454c88cf4977372de82",
+      "size_bytes": 7463,
+      "register_count": 151,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b02117466104d8c8e68788ba558b2f7cf191f94efb3b1454c88cf4977372de82",
+          "size_bytes": 7463,
+          "register_count": 151,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

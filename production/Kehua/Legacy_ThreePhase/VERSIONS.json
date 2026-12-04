@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kehua",
+  "range": "Legacy_ThreePhase",
+  "updated_at": "2026-12-03T21:23:32+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Kehua_ThreePhase.csv": {
+      "file": "WebdynSunPM/INV_Kehua_ThreePhase.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4f2af1badca6f8361c4547c53dc5613cb04098179dcbb1603a627256f3137720",
+      "size_bytes": 4935,
+      "register_count": 84,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4f2af1badca6f8361c4547c53dc5613cb04098179dcbb1603a627256f3137720",
+          "size_bytes": 4935,
+          "register_count": 84,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Kehua_ThreePhase.ini": {
+      "file": "WebdynSun/INV_Kehua_ThreePhase.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9442510bfff4fa425060f01ecf3a15e11a0cf23be95c83824bff95e38f1fb454",
+      "size_bytes": 4503,
+      "register_count": 84,
+      "updated_at": "2026-12-03T21:23:32+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9442510bfff4fa425060f01ecf3a15e11a0cf23be95c83824bff95e38f1fb454",
+          "size_bytes": 4503,
+          "register_count": 84,
+          "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

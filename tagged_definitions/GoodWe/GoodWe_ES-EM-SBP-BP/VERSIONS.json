@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "range": "GoodWe_ES-EM-SBP-BP",
+  "updated_at": "2026-11-26T09:21:20+00:00",
+  "sources": [
+    {
+      "filename": "Modbus_Protocol_Hybrid_(ARM105)_V2.5_(ES,EM,SBP,BP).pdf",
+      "size_bytes": 2284174,
+      "sha256": "888b1547a59c9cf19c71d7ea15d8c1d0d1c34f6e58f2412ea32a44c7158456cd"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_GoodWe_GoodWe_ES-EM-SBP-BP_Generic.csv": {
+      "file": "WebdynSunPM/INV_GoodWe_GoodWe_ES-EM-SBP-BP_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "acbabf5ad138a5cc13b41cd3247ccaeb7c8e1314991f28bc355f8b547246c9aa",
+      "size_bytes": 23248,
+      "register_count": 395,
+      "updated_at": "2026-11-26T09:21:20+00:00",
+      "sources": [
+        "Modbus_Protocol_Hybrid_(ARM105)_V2.5_(ES,EM,SBP,BP).pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "acbabf5ad138a5cc13b41cd3247ccaeb7c8e1314991f28bc355f8b547246c9aa",
+          "size_bytes": 23248,
+          "register_count": 395,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": [
+            "Modbus_Protocol_Hybrid_(ARM105)_V2.5_(ES,EM,SBP,BP).pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_GoodWe_GoodWe_ES-EM-SBP-BP_Generic.ini": {
+      "file": "WebdynSun/INV_GoodWe_GoodWe_ES-EM-SBP-BP_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "26b858010999e28d476510290159558cf705ee28d13da207c09c471a0dd38af5",
+      "size_bytes": 18108,
+      "register_count": 395,
+      "updated_at": "2026-11-26T09:21:20+00:00",
+      "sources": [
+        "Modbus_Protocol_Hybrid_(ARM105)_V2.5_(ES,EM,SBP,BP).pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "26b858010999e28d476510290159558cf705ee28d13da207c09c471a0dd38af5",
+          "size_bytes": 18108,
+          "register_count": 395,
+          "updated_at": "2026-11-26T09:21:20+00:00",
+          "sources": [
+            "Modbus_Protocol_Hybrid_(ARM105)_V2.5_(ES,EM,SBP,BP).pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

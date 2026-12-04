@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Salicru",
+  "range": "Legacy_EQUINOX2",
+  "updated_at": "2026-12-03T21:23:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Salicru_EQUINOX2.csv": {
+      "file": "WebdynSunPM/INV_Salicru_EQUINOX2.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5694e035f5c2012b45228780ee899b249ef37a9a094810fb6d05d53342a8c3e9",
+      "size_bytes": 12749,
+      "register_count": 249,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5694e035f5c2012b45228780ee899b249ef37a9a094810fb6d05d53342a8c3e9",
+          "size_bytes": 12749,
+          "register_count": 249,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Salicru_EQUINOX2.ini": {
+      "file": "WebdynSun/INV_Salicru_EQUINOX2.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e4c2d612dc6ce26f2972c33dd5fc385fec1b32838ceeaeeb506ce4197adff936",
+      "size_bytes": 13572,
+      "register_count": 249,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e4c2d612dc6ce26f2972c33dd5fc385fec1b32838ceeaeeb506ce4197adff936",
+          "size_bytes": 13572,
+          "register_count": 249,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

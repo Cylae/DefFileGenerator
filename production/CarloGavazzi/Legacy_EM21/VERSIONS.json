@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "CarloGavazzi",
+  "range": "Legacy_EM21",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_CarloGavazzi_EM21.csv": {
+      "file": "WebdynSunPM/MET_CarloGavazzi_EM21.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "42fd03ab5ea0b28c1d27cb84d35b2c223fda6de5e79ccb71039b167881876a1f",
+      "size_bytes": 1803,
+      "register_count": 35,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "42fd03ab5ea0b28c1d27cb84d35b2c223fda6de5e79ccb71039b167881876a1f",
+          "size_bytes": 1803,
+          "register_count": 35,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_CarloGavazzi_EM21.ini": {
+      "file": "WebdynSun/MET_CarloGavazzi_EM21.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "86c93e86806ab82ea50a34f869dd3b6068d73b6a715efbadc87b48f489d7451a",
+      "size_bytes": 1578,
+      "register_count": 35,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "86c93e86806ab82ea50a34f869dd3b6068d73b6a715efbadc87b48f489d7451a",
+          "size_bytes": 1578,
+          "register_count": 35,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

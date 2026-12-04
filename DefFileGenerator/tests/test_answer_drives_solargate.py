@@ -13,7 +13,9 @@ from DefFileGenerator.io_utils import find_definition_file
 from DefFileGenerator.main import infer_metadata_from_filename
 
 SOLARGATE_PDF_PATH = r"c:\Users\alexandre.calais\Downloads\ADSolargateManENHWSW 02-11-09 (1).pdf"
-SOLARGATE_DEF_PATH = find_definition_file(Path("Definitions"), "INV_AnswerDrives_Solargate.csv")
+SOLARGATE_DEF_PATH = find_definition_file(
+    Path("Definitions"), "INV_AnswerDrives_Solargate_Generic.csv"
+)
 
 
 class TestAnswerDrivesSolargate:
@@ -52,8 +54,8 @@ class TestAnswerDrivesSolargate:
         header_line = lines[0]
         assert header_line[0] == "Modbus"
         assert header_line[1] == "Inverter"
-        assert header_line[2] == "Answer Drives"
-        assert header_line[3] == "Solargate"
+        assert header_line[2] == "AnswerDrives"
+        assert header_line[3] == "Solargate Generic"
 
         records_by_addr = {parts[2]: parts for parts in lines[1:] if len(parts) >= 11}
 

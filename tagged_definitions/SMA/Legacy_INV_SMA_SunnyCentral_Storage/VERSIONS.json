@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SMA",
+  "range": "Legacy_INV_SMA_SunnyCentral_Storage",
+  "updated_at": "2026-12-03T21:18:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SMA_SunnyCentral_Storage.csv": {
+      "file": "WebdynSunPM/INV_SMA_SunnyCentral_Storage.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c34c65c1eefa15490ae3877c16b6888473d9f65ffc780bddc796adeb60e07ec1",
+      "size_bytes": 4907,
+      "register_count": 70,
+      "updated_at": "2026-12-03T21:18:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c34c65c1eefa15490ae3877c16b6888473d9f65ffc780bddc796adeb60e07ec1",
+          "size_bytes": 4907,
+          "register_count": 70,
+          "updated_at": "2026-12-03T21:18:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SMA_SunnyCentral_Storage.ini": {
+      "file": "WebdynSun/INV_SMA_SunnyCentral_Storage.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "570d3823950165639e3890fd476bd3439ec70aed6c6566cc0299d0eee0772544",
+      "size_bytes": 4310,
+      "register_count": 64,
+      "updated_at": "2026-12-03T21:18:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "570d3823950165639e3890fd476bd3439ec70aed6c6566cc0299d0eee0772544",
+          "size_bytes": 4310,
+          "register_count": 64,
+          "updated_at": "2026-12-03T21:18:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

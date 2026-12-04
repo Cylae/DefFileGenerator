@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Siel",
+  "range": "Legacy_DSP-DSPX",
+  "updated_at": "2026-12-03T21:23:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Siel_DSP-DSPX.csv": {
+      "file": "WebdynSunPM/INV_Siel_DSP-DSPX.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5b50e9df3d0710a11008a38429fbf3eb4d9c6d303ef04b56ad21218fe1b0d885",
+      "size_bytes": 671,
+      "register_count": 21,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5b50e9df3d0710a11008a38429fbf3eb4d9c6d303ef04b56ad21218fe1b0d885",
+          "size_bytes": 671,
+          "register_count": 21,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Siel_DSP-DSPX.ini": {
+      "file": "WebdynSun/INV_Siel_DSP-DSPX.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6c93140e732a4bd1d8002288f2727655e6cfa5a76c06f3e2561755734f8a033e",
+      "size_bytes": 961,
+      "register_count": 21,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6c93140e732a4bd1d8002288f2727655e6cfa5a76c06f3e2561755734f8a033e",
+          "size_bytes": 961,
+          "register_count": 21,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

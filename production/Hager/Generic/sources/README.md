@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Hager / Generic**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_Hager_Generic_Generic.csv` | `WebdynSun/MET_Hager_Generic_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_Hager_Generic_Generic.ini` | `WebdynSun` | `v1.0.0` | 102 | `c0afc1653a1088d4` |
+| `WebdynSunPM/MET_Hager_Generic_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 102 | `5a6734c72db61d6e` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_Hager_Generic.csv`, `OTH_Hager_Generic.csv`
-- **WebdynSun (`.ini`)**: `MET_Hager_Generic.ini`, `OTH_Hager_Generic.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_Hager_Generic_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_Hager_Generic_Generic.ini`
 
 ## Source Documents
 

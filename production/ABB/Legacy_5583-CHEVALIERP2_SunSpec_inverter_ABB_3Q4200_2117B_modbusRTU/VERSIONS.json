@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Legacy_5583-CHEVALIERP2_SunSpec_inverter_ABB_3Q4200_2117B_modbusRTU",
+  "updated_at": "2026-12-03T21:23:27+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_5583-CHEVALIERP2_SunSpec_inverter_ABB_3Q4200_2117B_modbusRTU.csv": {
+      "file": "WebdynSunPM/INV_ABB_5583-CHEVALIERP2_SunSpec_inverter_ABB_3Q4200_2117B_modbusRTU.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "71abdd6162217b619b728a5edc8477cabacf1b35197ba4278366379aeeda0268",
+      "size_bytes": 60615,
+      "register_count": 1111,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "71abdd6162217b619b728a5edc8477cabacf1b35197ba4278366379aeeda0268",
+          "size_bytes": 60615,
+          "register_count": 1111,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_5583-CHEVALIERP2_SunSpec_inverter_ABB_3Q4200_2117B_modbusRTU.ini": {
+      "file": "WebdynSun/INV_ABB_5583-CHEVALIERP2_SunSpec_inverter_ABB_3Q4200_2117B_modbusRTU.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "7bf04d98f961caf54e21ef3301b9f32c911e57b93eb6b261323ab5d336b3a708",
+      "size_bytes": 44807,
+      "register_count": 1105,
+      "updated_at": "2026-12-03T21:23:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7bf04d98f961caf54e21ef3301b9f32c911e57b93eb6b261323ab5d336b3a708",
+          "size_bytes": 44807,
+          "register_count": 1105,
+          "updated_at": "2026-12-03T21:23:27+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

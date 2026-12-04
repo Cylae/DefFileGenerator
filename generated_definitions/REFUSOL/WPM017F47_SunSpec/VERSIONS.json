@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "REFUSOL",
+  "range": "WPM017F47_SunSpec",
+  "updated_at": "2026-11-27T13:04:08+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Refusol_WPM017F47_SunSpec_Generic.csv": {
+      "file": "WebdynSunPM/INV_Refusol_WPM017F47_SunSpec_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "477aeef41116142167a3306a28cbef819e48648fc233718807c8f455ae7eb8d8",
+      "size_bytes": 7623,
+      "register_count": 138,
+      "updated_at": "2026-11-27T13:04:08+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f7dffe1edcbeba91e8952091a9ae011f7d73d6db7321dff1e4145c23dc913173",
+          "size_bytes": 7656,
+          "register_count": 138,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "477aeef41116142167a3306a28cbef819e48648fc233718807c8f455ae7eb8d8",
+          "size_bytes": 7623,
+          "register_count": 138,
+          "updated_at": "2026-11-27T13:04:08+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Refusol_WPM017F47_SunSpec_Generic.ini": {
+      "file": "WebdynSun/INV_Refusol_WPM017F47_SunSpec_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "55f02328e66d3ee5f23ffa2120cef9bb005851d008774778dd13b65014439e66",
+      "size_bytes": 7699,
+      "register_count": 138,
+      "updated_at": "2026-11-27T13:04:08+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e140d0eb461ec2318d66354738d36ed62c2e3559f1ce95db28a0ab413a2ad8d8",
+          "size_bytes": 7732,
+          "register_count": 138,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "55f02328e66d3ee5f23ffa2120cef9bb005851d008774778dd13b65014439e66",
+          "size_bytes": 7699,
+          "register_count": 138,
+          "updated_at": "2026-11-27T13:04:08+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

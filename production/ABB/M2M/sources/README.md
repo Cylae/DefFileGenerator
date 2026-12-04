@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **ABB / M2M**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_ABB_M2M_Generic.csv` | `WebdynSun/MET_ABB_M2M_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_ABB_M2M_Generic.ini` | `WebdynSun` | `v1.0.0` | 126 | `38190feac2da3b25` |
+| `WebdynSunPM/MET_ABB_M2M_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 126 | `2e0b08811d913799` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_ABB_M2M.csv`, `MET_ABB_M2M_Meter.csv`
-- **WebdynSun (`.ini`)**: `MET_ABB_M2M.ini`, `MET_ABB_M2M_Meter.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_ABB_M2M_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_ABB_M2M_Generic.ini`
 
 ## Source Documents
 

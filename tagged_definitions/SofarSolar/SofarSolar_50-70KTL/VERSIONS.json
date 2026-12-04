@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SofarSolar",
+  "range": "SofarSolar_50-70KTL",
+  "updated_at": "2026-11-26T09:21:27+00:00",
+  "sources": [
+    {
+      "filename": "SOFAR 50-70KTL Modbus Protocol 2020-07-27.pdf",
+      "size_bytes": 1774847,
+      "sha256": "47107b22649a3cefa5ed19aa6e9ae0a2226b335fc802161ad08ae4471a40c64c"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SofarSolar_SofarSolar_50-70KTL_Generic.csv": {
+      "file": "WebdynSunPM/INV_SofarSolar_SofarSolar_50-70KTL_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "75e22abba1f85c3e50b319308577136a5dc6f414fd36050b2914fe328563c6df",
+      "size_bytes": 11110,
+      "register_count": 154,
+      "updated_at": "2026-11-26T09:21:27+00:00",
+      "sources": [
+        "SOFAR 50-70KTL Modbus Protocol 2020-07-27.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "75e22abba1f85c3e50b319308577136a5dc6f414fd36050b2914fe328563c6df",
+          "size_bytes": 11110,
+          "register_count": 154,
+          "updated_at": "2026-11-26T09:21:27+00:00",
+          "sources": [
+            "SOFAR 50-70KTL Modbus Protocol 2020-07-27.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SofarSolar_SofarSolar_50-70KTL_Generic.ini": {
+      "file": "WebdynSun/INV_SofarSolar_SofarSolar_50-70KTL_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "49d8f1219179703b61b4177fc0d4be7485b85266dc7349586d04421264f6d3ef",
+      "size_bytes": 9153,
+      "register_count": 154,
+      "updated_at": "2026-11-26T09:21:27+00:00",
+      "sources": [
+        "SOFAR 50-70KTL Modbus Protocol 2020-07-27.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "49d8f1219179703b61b4177fc0d4be7485b85266dc7349586d04421264f6d3ef",
+          "size_bytes": 9153,
+          "register_count": 154,
+          "updated_at": "2026-11-26T09:21:27+00:00",
+          "sources": [
+            "SOFAR 50-70KTL Modbus Protocol 2020-07-27.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

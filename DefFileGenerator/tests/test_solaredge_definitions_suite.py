@@ -75,3 +75,4 @@ def test_solaredge_generation(solaredge_engine: SolarEdgeDefinitionsEngine, tmp_
     for p in generated:
         assert p.exists()
         assert p.stat().st_size > 0
+        assert p.is_relative_to(tmp_path)

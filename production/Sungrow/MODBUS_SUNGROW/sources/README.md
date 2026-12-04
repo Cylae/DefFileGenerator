@@ -2,13 +2,25 @@
 
 Source documentation and traceability manifest for **Sungrow / MODBUS_SUNGROW**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/COM_Sungrow_MODBUS_SUNGROW_Generic.csv` | `WebdynSun/COM_Sungrow_MODBUS_SUNGROW_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/COM_Sungrow_MODBUS_SUNGROW_Generic.ini` | `WebdynSun` | `v1.0.0` | 69 | `ce8a80c65f3b5093` |
+| `WebdynSunPM/COM_Sungrow_MODBUS_SUNGROW_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 69 | `4eb369a07d2c6f18` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `COM_Sungrow_MODBUS_SUNGROW_Logger1000-3000.csv`, `COM_Sungrow_MODBUS_SUNGROW_Logger1000-3000RTU.csv`
-- **WebdynSun (`.ini`)**: `COM_Sungrow_MODBUS_SUNGROW_Logger1000-3000.ini`, `COM_Sungrow_MODBUS_SUNGROW_Logger1000-3000RTU.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/COM_Sungrow_MODBUS_SUNGROW_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/COM_Sungrow_MODBUS_SUNGROW_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `TI_20210113_Logger_Communication Protocol_V1.0.2.5_EN.pdf` | 343479 | `1285718eef85bb0d66fe263627f4cd6772a3d0459b5032703a5c290381c65aec` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

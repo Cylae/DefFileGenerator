@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolaX",
+  "range": "Legacy_TCP",
+  "updated_at": "2026-12-03T21:23:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SolaX_TCP.csv": {
+      "file": "WebdynSunPM/INV_SolaX_TCP.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "2cc892afc768e631264ac7432826620aed62bc144810134a5fd4e6dfe4387397",
+      "size_bytes": 7108,
+      "register_count": 156,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2cc892afc768e631264ac7432826620aed62bc144810134a5fd4e6dfe4387397",
+          "size_bytes": 7108,
+          "register_count": 156,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SolaX_TCP.ini": {
+      "file": "WebdynSun/INV_SolaX_TCP.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9559d88523d8103523f53a621cc27d81eb38e211381e559dc16516ec83b6648b",
+      "size_bytes": 7616,
+      "register_count": 156,
+      "updated_at": "2026-12-03T21:23:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9559d88523d8103523f53a621cc27d81eb38e211381e559dc16516ec83b6648b",
+          "size_bytes": 7616,
+          "register_count": 156,
+          "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

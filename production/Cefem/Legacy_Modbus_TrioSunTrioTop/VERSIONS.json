@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Cefem",
+  "range": "Legacy_Modbus_TrioSunTrioTop",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Cefem_Modbus_TrioSunTrioTop.csv": {
+      "file": "WebdynSunPM/INV_Cefem_Modbus_TrioSunTrioTop.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c0efd9728f773aab7da522b01307609b968e5748d21928976d57ad5ccb38f189",
+      "size_bytes": 2773,
+      "register_count": 68,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c0efd9728f773aab7da522b01307609b968e5748d21928976d57ad5ccb38f189",
+          "size_bytes": 2773,
+          "register_count": 68,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Cefem_Modbus_TrioSunTrioTop.ini": {
+      "file": "WebdynSun/INV_Cefem_Modbus_TrioSunTrioTop.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3070a6248ab0edb68a19e4482879b69df011a18c6c06b6ddfeb28056a151ad28",
+      "size_bytes": 2971,
+      "register_count": 68,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3070a6248ab0edb68a19e4482879b69df011a18c6c06b6ddfeb28056a151ad28",
+          "size_bytes": 2971,
+          "register_count": 68,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

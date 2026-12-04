@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Solis",
+  "range": "MODBUS_solis",
+  "updated_at": "2026-11-26T09:21:16+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Solis_MODBUS_solis_Generic.csv": {
+      "file": "WebdynSunPM/INV_Solis_MODBUS_solis_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "75a680eea97e34efdc266d425108590d9f622a22b608770dc9730d1e72da7454",
+      "size_bytes": 2692,
+      "register_count": 46,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "75a680eea97e34efdc266d425108590d9f622a22b608770dc9730d1e72da7454",
+          "size_bytes": 2692,
+          "register_count": 46,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Solis_MODBUS_solis_Generic.ini": {
+      "file": "WebdynSun/INV_Solis_MODBUS_solis_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1c3a4192252221adb28eb8c46aa9dac69e3d65b1f0bf972a6781bb2981fb13c3",
+      "size_bytes": 2313,
+      "register_count": 46,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1c3a4192252221adb28eb8c46aa9dac69e3d65b1f0bf972a6781bb2981fb13c3",
+          "size_bytes": 2313,
+          "register_count": 46,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

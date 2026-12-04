@@ -2,13 +2,25 @@
 
 Source documentation and traceability manifest for **GoodWe / MS_DNS**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/INV_GoodWe_MS_DNS_Generic.csv` | `WebdynSun/INV_GoodWe_MS_DNS_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/INV_GoodWe_MS_DNS_Generic.ini` | `WebdynSun` | `v1.0.0` | 50 | `2f66557ace63b0e6` |
+| `WebdynSunPM/INV_GoodWe_MS_DNS_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 50 | `b4129a733269d77e` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `INV_Goodwe_MS_DNS_XS.csv`
-- **WebdynSun (`.ini`)**: `INV_Goodwe_MS_DNS_XS.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/INV_GoodWe_MS_DNS_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/INV_GoodWe_MS_DNS_Generic.ini`
 
 ## Source Documents
 
-| File | Size (bytes) | SHA-256 |
-|---|---:|---|
-| `GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Ver1.6.pdf` | 1295330 | `162292750f5e1c1bed43b7740bddc2cd2df6c1761a0732b0961cbb3a6ec826e3` |
+Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
+No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Efasolar",
+  "range": "Exemplo_de",
+  "updated_at": "2026-11-26T09:21:08+00:00",
+  "sources": [
+    {
+      "filename": "Exemplo de Mapeamento PV500 Reflexos.xlsx",
+      "size_bytes": 13871,
+      "sha256": "248a6311d1845b16a553f1b5aa217c8e6bb400aebaa6f0b1f892c0bffe792e12"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Efasolar_Exemplo_de_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Efasolar_Exemplo_de_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "78835028488266b34855f6c489cdc1072f973601961c4c5b5c64e8e57b24a74d",
+      "size_bytes": 1679,
+      "register_count": 27,
+      "updated_at": "2026-11-26T09:21:08+00:00",
+      "sources": [
+        "Exemplo de Mapeamento PV500 Reflexos.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "78835028488266b34855f6c489cdc1072f973601961c4c5b5c64e8e57b24a74d",
+          "size_bytes": 1679,
+          "register_count": 27,
+          "updated_at": "2026-11-26T09:21:08+00:00",
+          "sources": [
+            "Exemplo de Mapeamento PV500 Reflexos.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Efasolar_Exemplo_de_Generic.ini": {
+      "file": "WebdynSun/OTH_Efasolar_Exemplo_de_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c2a9f06b9f5e9bb20e52b7cec2e19b47627fe44c000c2d65c6f16f4f28b6e55c",
+      "size_bytes": 1881,
+      "register_count": 27,
+      "updated_at": "2026-11-26T09:21:08+00:00",
+      "sources": [
+        "Exemplo de Mapeamento PV500 Reflexos.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c2a9f06b9f5e9bb20e52b7cec2e19b47627fe44c000c2d65c6f16f4f28b6e55c",
+          "size_bytes": 1881,
+          "register_count": 27,
+          "updated_at": "2026-11-26T09:21:08+00:00",
+          "sources": [
+            "Exemplo de Mapeamento PV500 Reflexos.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

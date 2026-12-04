@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Polier / PROMOD380**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_Polier_PROMOD380_Generic.csv` | `WebdynSun/MET_Polier_PROMOD380_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_Polier_PROMOD380_Generic.ini` | `WebdynSun` | `v1.0.0` | 88 | `1eb64adbddf631fc` |
+| `WebdynSunPM/MET_Polier_PROMOD380_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 88 | `4935547143ff8a3b` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_Polier_PROMOD380.csv`
-- **WebdynSun (`.ini`)**: `MET_Polier_PROMOD380.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_Polier_PROMOD380_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_Polier_PROMOD380_Generic.ini`
 
 ## Source Documents
 

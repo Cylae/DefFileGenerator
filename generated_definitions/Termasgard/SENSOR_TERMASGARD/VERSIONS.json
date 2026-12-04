@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Termasgard",
+  "range": "SENSOR_TERMASGARD",
+  "updated_at": "2026-11-27T13:04:10+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Termasgard_SENSOR_TERMASGARD_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Termasgard_SENSOR_TERMASGARD_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "65e8e563cacf47a9d754bd2889232c9360d1d802ecb1ef7571115f933644c902",
+      "size_bytes": 398,
+      "register_count": 5,
+      "updated_at": "2026-11-27T13:04:10+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "959db0887d8b62355f31a38690cea09befba8800b659cb9a9e25896d44faedb0",
+          "size_bytes": 422,
+          "register_count": 5,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "65e8e563cacf47a9d754bd2889232c9360d1d802ecb1ef7571115f933644c902",
+          "size_bytes": 398,
+          "register_count": 5,
+          "updated_at": "2026-11-27T13:04:10+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Termasgard_SENSOR_TERMASGARD_Generic.ini": {
+      "file": "WebdynSun/SEN_Termasgard_SENSOR_TERMASGARD_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "45eb4ceb5b0b2b93bed37fa4aad0fe750cb0b2b8c53a6a82daaaeadd7a5fa866",
+      "size_bytes": 614,
+      "register_count": 5,
+      "updated_at": "2026-11-27T13:04:10+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c4246a7f5d4c6070ff5e8dc3bb0107b9830bbcc21903ee926ff127c86023d802",
+          "size_bytes": 638,
+          "register_count": 5,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "45eb4ceb5b0b2b93bed37fa4aad0fe750cb0b2b8c53a6a82daaaeadd7a5fa866",
+          "size_bytes": 614,
+          "register_count": 5,
+          "updated_at": "2026-11-27T13:04:10+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

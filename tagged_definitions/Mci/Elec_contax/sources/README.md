@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **Mci / Elec_contax**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/OTH_Mci_Elec_contax_Generic.csv` | `WebdynSun/OTH_Mci_Elec_contax_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/OTH_Mci_Elec_contax_Generic.ini` | `WebdynSun` | `v1.0.1` | 64 | `99a40d6f9b280cd7` |
+| `WebdynSunPM/OTH_Mci_Elec_contax_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 64 | `e3381e62f6fec3cf` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `OTH_Mci_Elec_contax_1m_100a_031277_mapping_Modbus_20102017.csv`, `OTH_Mci_Elec_contax_d_tri_80a_mid_modbus_ref_031333_-_mapping_modbus_V3.csv`
-- **WebdynSun (`.ini`)**: `OTH_Mci_Elec_contax_1m_100a_031277_mapping_Modbus_20102017.ini`, `OTH_Mci_Elec_contax_d_tri_80a_mid_modbus_ref_031333_-_mapping_modbus_V3.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/OTH_Mci_Elec_contax_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/OTH_Mci_Elec_contax_Generic.ini`
 
 ## Source Documents
 

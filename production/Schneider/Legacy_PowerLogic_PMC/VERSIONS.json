@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "range": "Legacy_PowerLogic_PMC",
+  "updated_at": "2026-12-03T21:23:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Schneider_PowerLogic_PMC.csv": {
+      "file": "WebdynSunPM/MET_Schneider_PowerLogic_PMC.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a2d83b1a95c3b5e3e23fe0dc03efcab88917c84f0afd68e5b7c99f0a8f362290",
+      "size_bytes": 31690,
+      "register_count": 517,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a2d83b1a95c3b5e3e23fe0dc03efcab88917c84f0afd68e5b7c99f0a8f362290",
+          "size_bytes": 31690,
+          "register_count": 517,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Schneider_PowerLogic_PMC.ini": {
+      "file": "WebdynSun/MET_Schneider_PowerLogic_PMC.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "53dbd2f2070f856576dc60f8ec04fcd177ba27e54fece66762b8e292d83f603b",
+      "size_bytes": 26149,
+      "register_count": 484,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "53dbd2f2070f856576dc60f8ec04fcd177ba27e54fece66762b8e292d83f603b",
+          "size_bytes": 26149,
+          "register_count": 484,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

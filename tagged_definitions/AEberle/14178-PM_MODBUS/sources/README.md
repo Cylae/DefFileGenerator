@@ -2,10 +2,23 @@
 
 Source documentation and traceability manifest for **AEberle / 14178-PM_MODBUS**.
 
+## Source-to-Definition Mapping
+
+| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
+|---|---:|---|---|---|
+| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | `WebdynSunPM/MET_AEberle_14178-PM_MODBUS_Generic.csv` | `WebdynSun/MET_AEberle_14178-PM_MODBUS_Generic.ini` |
+
+## File Versioning (`VERSIONS.json`)
+
+| File | Target | Version | Registers / Vars | SHA-256 |
+|---|---|---|---:|---|
+| `WebdynSun/MET_AEberle_14178-PM_MODBUS_Generic.ini` | `WebdynSun` | `v1.0.0` | 126 | `4b9d25729e160442` |
+| `WebdynSunPM/MET_AEberle_14178-PM_MODBUS_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 156 | `474e3ceb19d2abaa` |
+
 ## Generated Definition Files
 
-- **WebdynSunPM (`.csv`)**: `MET_AEberle_14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv`, `OTH_AEberle_14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv`
-- **WebdynSun (`.ini`)**: `MET_AEberle_14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.ini`, `OTH_AEberle_14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.ini`
+- **WebdynSunPM (`.csv`)**: `WebdynSunPM/MET_AEberle_14178-PM_MODBUS_Generic.csv`
+- **WebdynSun (`.ini`)**: `WebdynSun/MET_AEberle_14178-PM_MODBUS_Generic.ini`
 
 ## Source Documents
 

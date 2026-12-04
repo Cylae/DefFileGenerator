@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Atess",
+  "range": "Generic",
+  "updated_at": "2026-11-27T13:04:30+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Atess_Generic_Generic.csv": {
+      "file": "WebdynSunPM/INV_Atess_Generic_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "269f18677ec7f51753bd0aae62b9090a3f6c79d96c2c2835befedcf7d1e90a2e",
+      "size_bytes": 15240,
+      "register_count": 242,
+      "updated_at": "2026-11-27T13:04:30+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3f1fb8732ebf542d0ec4c85122bce431efbae031e0c90328aed52a901f15a5aa",
+          "size_bytes": 15245,
+          "register_count": 242,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "269f18677ec7f51753bd0aae62b9090a3f6c79d96c2c2835befedcf7d1e90a2e",
+          "size_bytes": 15240,
+          "register_count": 242,
+          "updated_at": "2026-11-27T13:04:30+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Atess_Generic_Generic.ini": {
+      "file": "WebdynSun/INV_Atess_Generic_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8df465ed3a7121179bee571328a2de7e6e1e32bf75bde4f0dfc0fb209458c42d",
+      "size_bytes": 12526,
+      "register_count": 242,
+      "updated_at": "2026-11-26T09:21:19+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8df465ed3a7121179bee571328a2de7e6e1e32bf75bde4f0dfc0fb209458c42d",
+          "size_bytes": 12526,
+          "register_count": 242,
+          "updated_at": "2026-11-26T09:21:19+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

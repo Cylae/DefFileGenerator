@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ticmaster",
+  "range": "PME-PMI",
+  "updated_at": "2026-11-26T09:21:16+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Ticmaster_PME-PMI_Generic.csv": {
+      "file": "WebdynSunPM/MET_Ticmaster_PME-PMI_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4b210f08e15936e7cdc9bfd8e4f3653c3d1b73d1e0b499fea9ff98eacf902697",
+      "size_bytes": 435,
+      "register_count": 6,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4b210f08e15936e7cdc9bfd8e4f3653c3d1b73d1e0b499fea9ff98eacf902697",
+          "size_bytes": 435,
+          "register_count": 6,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Ticmaster_PME-PMI_Generic.ini": {
+      "file": "WebdynSun/MET_Ticmaster_PME-PMI_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "126823f42215219e60feeee969778d74ff03cd02540335062afe32d37cebded6",
+      "size_bytes": 650,
+      "register_count": 6,
+      "updated_at": "2026-11-26T09:21:16+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "126823f42215219e60feeee969778d74ff03cd02540335062afe32d37cebded6",
+          "size_bytes": 650,
+          "register_count": 6,
+          "updated_at": "2026-11-26T09:21:16+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

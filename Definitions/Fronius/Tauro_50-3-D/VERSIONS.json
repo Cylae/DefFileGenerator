@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Tauro_50-3-D",
+  "updated_at": "2026-11-27T13:03:52+00:00",
+  "sources": [
+    {
+      "filename": "Fronius-TAURO-ECO-50-and-100-3-P-Installation-and-Operation-Manual-EN.pdf",
+      "size_bytes": 14217996,
+      "sha256": "2a543c8a4a1fd8d55721e1f2e28f3808b27774685e3cac7e22131a30d7a8f37f"
+    },
+    {
+      "filename": "Tauro_ECO_Inverter_Register_Map_Float.xlsx",
+      "size_bytes": 31322,
+      "sha256": "d37f95d98fabd7ef4e0ac062d1495be6e2ad949d9c2f5d0d436edd2127b91e27"
+    },
+    {
+      "filename": "Tauro_ECO_Inverter_Register_Map_Int&SF.xlsx",
+      "size_bytes": 32484,
+      "sha256": "46bce055866baaf23f7595f5e36da74dab8cfc3f65b454570dd4172c82ef21b2"
+    },
+    {
+      "filename": "Tauro_Inverter_Register_Map_Float.xlsx",
+      "size_bytes": 33317,
+      "sha256": "b80541884da817c0e67b85e50ecbaeda8227e3acb5b6d54d2355730df0dcd339"
+    },
+    {
+      "filename": "Tauro_Inverter_Register_Map_Int&SF.xlsx",
+      "size_bytes": 34506,
+      "sha256": "3f70872a5a6cc5b1c0dd794b31c2130f1f1f20a8b1cad998fc84c1ccb7def6e3"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Fronius_Tauro_50-3-D_Generic.csv": {
+      "file": "WebdynSunPM/INV_Fronius_Tauro_50-3-D_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "3c4d91bada21aa72cc5b78973c18c0f5ff2b4b07f1e47578a5dc2f324421f533",
+      "size_bytes": 5544,
+      "register_count": 103,
+      "updated_at": "2026-11-27T13:03:52+00:00",
+      "sources": [
+        "Fronius-TAURO-ECO-50-and-100-3-P-Installation-and-Operation-Manual-EN.pdf",
+        "Tauro_ECO_Inverter_Register_Map_Float.xlsx",
+        "Tauro_ECO_Inverter_Register_Map_Int&SF.xlsx",
+        "Tauro_Inverter_Register_Map_Float.xlsx",
+        "Tauro_Inverter_Register_Map_Int&SF.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "986ac1bbc862a85fbcff3afeca0322a690c8757a70dc3be9da9a1d7224f8113d",
+          "size_bytes": 5553,
+          "register_count": 103,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": [
+            "Fronius-TAURO-ECO-50-and-100-3-P-Installation-and-Operation-Manual-EN.pdf",
+            "Tauro_ECO_Inverter_Register_Map_Float.xlsx",
+            "Tauro_ECO_Inverter_Register_Map_Int&SF.xlsx",
+            "Tauro_Inverter_Register_Map_Float.xlsx",
+            "Tauro_Inverter_Register_Map_Int&SF.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "3c4d91bada21aa72cc5b78973c18c0f5ff2b4b07f1e47578a5dc2f324421f533",
+          "size_bytes": 5544,
+          "register_count": 103,
+          "updated_at": "2026-11-27T13:03:52+00:00",
+          "sources": [
+            "Fronius-TAURO-ECO-50-and-100-3-P-Installation-and-Operation-Manual-EN.pdf",
+            "Tauro_ECO_Inverter_Register_Map_Float.xlsx",
+            "Tauro_ECO_Inverter_Register_Map_Int&SF.xlsx",
+            "Tauro_Inverter_Register_Map_Float.xlsx",
+            "Tauro_Inverter_Register_Map_Int&SF.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_Tauro_50-3-D_Generic.ini": {
+      "file": "WebdynSun/INV_Fronius_Tauro_50-3-D_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "ecdda3717fda7a51eb05169882f13dbd7e4db23983fc00f033a567e0626f8eb9",
+      "size_bytes": 6440,
+      "register_count": 103,
+      "updated_at": "2026-11-27T13:03:52+00:00",
+      "sources": [
+        "Fronius-TAURO-ECO-50-and-100-3-P-Installation-and-Operation-Manual-EN.pdf",
+        "Tauro_ECO_Inverter_Register_Map_Float.xlsx",
+        "Tauro_ECO_Inverter_Register_Map_Int&SF.xlsx",
+        "Tauro_Inverter_Register_Map_Float.xlsx",
+        "Tauro_Inverter_Register_Map_Int&SF.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c67fc01e42328dae448ccd50c13b0b09f6a7f401fd3e53c800196cac8467d4a2",
+          "size_bytes": 6449,
+          "register_count": 103,
+          "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": [
+            "Fronius-TAURO-ECO-50-and-100-3-P-Installation-and-Operation-Manual-EN.pdf",
+            "Tauro_ECO_Inverter_Register_Map_Float.xlsx",
+            "Tauro_ECO_Inverter_Register_Map_Int&SF.xlsx",
+            "Tauro_Inverter_Register_Map_Float.xlsx",
+            "Tauro_Inverter_Register_Map_Int&SF.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "ecdda3717fda7a51eb05169882f13dbd7e4db23983fc00f033a567e0626f8eb9",
+          "size_bytes": 6440,
+          "register_count": 103,
+          "updated_at": "2026-11-27T13:03:52+00:00",
+          "sources": [
+            "Fronius-TAURO-ECO-50-and-100-3-P-Installation-and-Operation-Manual-EN.pdf",
+            "Tauro_ECO_Inverter_Register_Map_Float.xlsx",
+            "Tauro_ECO_Inverter_Register_Map_Int&SF.xlsx",
+            "Tauro_Inverter_Register_Map_Float.xlsx",
+            "Tauro_Inverter_Register_Map_Int&SF.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

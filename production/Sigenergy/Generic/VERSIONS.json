@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sigenergy",
+  "range": "Generic",
+  "updated_at": "2026-11-26T09:21:00+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Sigenergy_Generic_Generic.csv": {
+      "file": "WebdynSunPM/INV_Sigenergy_Generic_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6698415bbe7ffd1a4278da5b4dedb71f096e8c31fecb952daee3cee4488bfe8f",
+      "size_bytes": 13171,
+      "register_count": 194,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6698415bbe7ffd1a4278da5b4dedb71f096e8c31fecb952daee3cee4488bfe8f",
+          "size_bytes": 13171,
+          "register_count": 194,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Sigenergy_Generic_Generic.ini": {
+      "file": "WebdynSun/INV_Sigenergy_Generic_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2261177691d83c360200b8067dde2442451ce4c426c8e3e4c77ebd774cc55b0a",
+      "size_bytes": 10901,
+      "register_count": 192,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2261177691d83c360200b8067dde2442451ce4c426c8e3e4c77ebd774cc55b0a",
+          "size_bytes": 10901,
+          "register_count": 192,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

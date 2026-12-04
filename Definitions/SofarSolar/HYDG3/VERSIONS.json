@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SofarSolar",
+  "range": "HYDG3",
+  "updated_at": "2026-11-27T13:03:53+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SofarSolar_HYDG3_Generic.csv": {
+      "file": "WebdynSunPM/INV_SofarSolar_HYDG3_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "a2a4f7237eb8aa1fede1c8c73024de504e44cac9c965ba88063546a5aeb6deec",
+      "size_bytes": 31471,
+      "register_count": 538,
+      "updated_at": "2026-11-27T13:03:53+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "05f059211fa0a6e71007b28a7315fe8daf6c3a691ecf70a24c9f2562f6374412",
+          "size_bytes": 31471,
+          "register_count": 538,
+          "updated_at": "2026-11-26T09:21:06+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "a2a4f7237eb8aa1fede1c8c73024de504e44cac9c965ba88063546a5aeb6deec",
+          "size_bytes": 31471,
+          "register_count": 538,
+          "updated_at": "2026-11-27T13:03:53+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SofarSolar_HYDG3_Generic.ini": {
+      "file": "WebdynSun/INV_SofarSolar_HYDG3_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "5fe3998e90f12ab8f2db8631e35e597209f4950ac1c493c5eec7cf820907a21c",
+      "size_bytes": 25266,
+      "register_count": 536,
+      "updated_at": "2026-11-27T13:03:53+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d3ed311f5deb6e489bff430b5405316d65282c2ac7789874d34a0e1dac01fb73",
+          "size_bytes": 25185,
+          "register_count": 536,
+          "updated_at": "2026-11-26T09:21:06+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "5fe3998e90f12ab8f2db8631e35e597209f4950ac1c493c5eec7cf820907a21c",
+          "size_bytes": 25266,
+          "register_count": 536,
+          "updated_at": "2026-11-27T13:03:53+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

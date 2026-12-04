@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Axun",
+  "range": "Legacy_SunSpecInformationModelReference",
+  "updated_at": "2026-12-03T21:23:28+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Axun_SunSpecInformationModelReference.csv": {
+      "file": "WebdynSunPM/OTH_Axun_SunSpecInformationModelReference.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9d728403f3ada7921cb8e351a98b8705dd3aadb4cd5e416200aed389a480798e",
+      "size_bytes": 10819,
+      "register_count": 227,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9d728403f3ada7921cb8e351a98b8705dd3aadb4cd5e416200aed389a480798e",
+          "size_bytes": 10819,
+          "register_count": 227,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Axun_SunSpecInformationModelReference.ini": {
+      "file": "WebdynSun/OTH_Axun_SunSpecInformationModelReference.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "13c2d4f9e1df5613ba4cda8f887c166272abe06e2e12dd6708229016259778fd",
+      "size_bytes": 12021,
+      "register_count": 227,
+      "updated_at": "2026-12-03T21:23:28+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "13c2d4f9e1df5613ba4cda8f887c166272abe06e2e12dd6708229016259778fd",
+          "size_bytes": 12021,
+          "register_count": 227,
+          "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

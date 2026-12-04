@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Nidec",
+  "range": "Legacy_SOLARGATE_WebdynSunPM_complet",
+  "updated_at": "2026-12-03T21:23:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Nidec_SOLARGATE_WebdynSunPM_complet.csv": {
+      "file": "WebdynSunPM/INV_Nidec_SOLARGATE_WebdynSunPM_complet.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "1ae5dca953738358948dfe528f67518d67cc6ea8d6351686937510db0df7e89c",
+      "size_bytes": 4244,
+      "register_count": 73,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1ae5dca953738358948dfe528f67518d67cc6ea8d6351686937510db0df7e89c",
+          "size_bytes": 4244,
+          "register_count": 73,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Nidec_SOLARGATE_WebdynSunPM_complet.ini": {
+      "file": "WebdynSun/INV_Nidec_SOLARGATE_WebdynSunPM_complet.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "05f2bf1ecb9e440ec00b3c9b4bb748c21d7cb25912be29b3a64d8650e654881e",
+      "size_bytes": 4299,
+      "register_count": 73,
+      "updated_at": "2026-12-03T21:23:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "05f2bf1ecb9e440ec00b3c9b4bb748c21d7cb25912be29b3a64d8650e654881e",
+          "size_bytes": 4299,
+          "register_count": 73,
+          "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

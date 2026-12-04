@@ -459,7 +459,7 @@ class TestDocumentFetcherOffline:
             publisher="Example",
         )
 
-        async def _aiter_bytes(chunk_size: int = 65536):
+        async def _aiter_raw(chunk_size: int = 65536):
             yield b"%PDF-1.4 "
             yield b"modbus table"
 
@@ -467,7 +467,7 @@ class TestDocumentFetcherOffline:
         mock_resp.is_redirect = False
         mock_resp.status_code = 200
         mock_resp.headers = {"content-type": "application/pdf", "content-length": "21"}
-        mock_resp.aiter_bytes = _aiter_bytes
+        mock_resp.aiter_raw = _aiter_raw
 
         mock_client = _mock_async_client(mock_resp)
         with (
@@ -488,7 +488,7 @@ class TestDocumentFetcherOffline:
     async def test_fetch_streaming_overspec_bytes(self) -> None:
         fetcher = DocumentFetcher(max_bytes=10)
 
-        async def _aiter_bytes(chunk_size: int = 65536):
+        async def _aiter_raw(chunk_size: int = 65536):
             yield b"123456"
             yield b"78901"
 
@@ -496,7 +496,7 @@ class TestDocumentFetcherOffline:
         mock_resp.is_redirect = False
         mock_resp.status_code = 200
         mock_resp.headers = {}
-        mock_resp.aiter_bytes = _aiter_bytes
+        mock_resp.aiter_raw = _aiter_raw
 
         mock_client = _mock_async_client(mock_resp)
         with (
@@ -606,7 +606,7 @@ class TestDocumentFetcherOffline:
         mock_client_err = MagicMock()
         mock_client_err.__aenter__ = AsyncMock(return_value=mock_client_err)
         mock_client_err.__aexit__ = AsyncMock(return_value=None)
-        mock_client_err.stream.side_effect = RuntimeError("connection reset")
+        mock_client_err.stream.side_effect = httpx.ReadError("connection reset")
 
         with (
             patch(

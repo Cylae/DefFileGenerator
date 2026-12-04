@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "range": "Legacy_iEM3X00",
+  "updated_at": "2026-12-03T21:23:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Schneider_iEM3X00.csv": {
+      "file": "WebdynSunPM/MET_Schneider_iEM3X00.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "274f27e98db3619a6caf5333d83aeb9a36493d49f6ccdab3d9eb808859dccbc8",
+      "size_bytes": 1064,
+      "register_count": 25,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "274f27e98db3619a6caf5333d83aeb9a36493d49f6ccdab3d9eb808859dccbc8",
+          "size_bytes": 1064,
+          "register_count": 25,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Schneider_iEM3X00.ini": {
+      "file": "WebdynSun/MET_Schneider_iEM3X00.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "169d2b792f7342736686833f6c7c86f58b9a11cb0d7ac94ca1a38e012cf87ec4",
+      "size_bytes": 1584,
+      "register_count": 25,
+      "updated_at": "2026-12-03T21:23:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "169d2b792f7342736686833f6c7c86f58b9a11cb0d7ac94ca1a38e012cf87ec4",
+          "size_bytes": 1584,
+          "register_count": 25,
+          "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

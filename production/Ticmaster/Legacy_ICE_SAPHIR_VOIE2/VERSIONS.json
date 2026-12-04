@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ticmaster",
+  "range": "Legacy_ICE_SAPHIR_VOIE2",
+  "updated_at": "2026-12-03T21:23:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Ticmaster_ICE_SAPHIR_VOIE2.csv": {
+      "file": "WebdynSunPM/MET_Ticmaster_ICE_SAPHIR_VOIE2.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a1f2a1e326814d272b011c2734ffb1341bda8ae3a1c212c5e99031730716f51d",
+      "size_bytes": 343,
+      "register_count": 7,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a1f2a1e326814d272b011c2734ffb1341bda8ae3a1c212c5e99031730716f51d",
+          "size_bytes": 343,
+          "register_count": 7,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Ticmaster_ICE_SAPHIR_VOIE2.ini": {
+      "file": "WebdynSun/MET_Ticmaster_ICE_SAPHIR_VOIE2.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9b2ee45272cfee18068be92a6fc9fd034b2a766cbe33761abf72228106179b30",
+      "size_bytes": 686,
+      "register_count": 7,
+      "updated_at": "2026-12-03T21:23:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9b2ee45272cfee18068be92a6fc9fd034b2a766cbe33761abf72228106179b30",
+          "size_bytes": 686,
+          "register_count": 7,
+          "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}
