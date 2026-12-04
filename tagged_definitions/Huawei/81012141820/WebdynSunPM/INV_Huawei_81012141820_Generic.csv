@@ -44,7 +44,7 @@ Modbus;Inverter;Huawei;81012141820 Generic;;;;;;;
 43;3;32325;U32;;44 Inverter start time;;1.000000;0.000000;Sec;4
 44;3;32325_0_1;BITS;;BitOffset:5;;1.000000;0.000000;;4
 45;3;32326_0_1;BITS;;BitOffset:6;;1.000000;0.000000;;4
-46;3;32327;U32;;45 Inverter shutdown time;;1.000000;0.000000;Sec;4
+46;3;32327;U32;;45 Inverter shutdown time;;1.000000;0.000000;Sec;1
 47;3;32327_0_1;BITS;;BitOffset:7;;1.000000;0.000000;;4
 48;3;32328_0_1;BITS;;BitOffset:8;;1.000000;0.000000;;4
 49;3;32329;U16;;42 Inverter on-grid;;1.000000;0.000000;;4
@@ -132,7 +132,7 @@ Modbus;Inverter;Huawei;81012141820 Generic;;;;;;;
 131;3;42072;U16;;86 Grid code;;1.000000;0.000000;;4
 132;3;42074;U16;;87 Insulation res. protec.;;0.001000;0.000000;M?;4
 133;3;42075;U16;;88 Unbal.volt. protec.;;0.100000;0.000000;%;4
-134;3;42083;U16;;89 Soft startup time after grid failure;;1.000000;0.000000;Sec;4
+134;3;42083;U16;;89 Soft startup time after grid failure;;1.000000;0.000000;Sec;1
 135;3;42084;U16;;90 LVRT;;1.000000;0.000000;;4
 136;3;42085;U16;;91 Soft start time;;1.000000;0.000000;Sec;4
 137;3;42086;U16;;92 Feed grid recovery time;;1.000000;0.000000;Sec;4

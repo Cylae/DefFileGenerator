@@ -83,9 +83,9 @@ Modbus;Inverter;Huawei;V3 Generic;;;;;;;
 82;3;32087;I16;;Internal temperature;TEMP_INT;0.100000;0.000000;�C;4
 83;3;32088;U16;;Insulation resistance;R_ISO;0.001000;0.000000;M/Ohm;4
 84;3;32089;U16;;Device status;;1.000000;0.000000;;4
-85;3;32090;U16;;Fault code;;1.000000;0.000000;;4
-86;3;32091;U32;;Startup time;;1.000000;0.000000;s;4
-87;3;32093;U32;;Shutdown time;;1.000000;0.000000;s;4
+85;3;32090;U16;;Fault code;;1.000000;0.000000;;9
+86;3;32091;U32;;Startup time;;1.000000;0.000000;s;1
+87;3;32093;U32;;Shutdown time;;1.000000;0.000000;s;1
 88;3;32106;U32;;Accumulated energy yield;E_TOT;0.010000;0.000000;kWh;4
 89;3;32114;U32;;Daily energy yield;E_DAY;0.010000;0.000000;kWh;4
 90;3;32116;U32;;Energy yield of the month;;0.010000;0.000000;kWh;4

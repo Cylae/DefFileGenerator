@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Huawei / 364233-A**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Huawei_364233-A_Generic.ini` | `WebdynSun` | `v1.0.1` | 192 | `af3ddea9c5b7fbf6` |
-| `WebdynSunPM/INV_Huawei_364233-A_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 192 | `6c65d5d107e73d83` |
+| `WebdynSun/INV_Huawei_364233-A_Generic.ini` | `WebdynSun` | `v1.0.2` | 192 | `e787455d4cce93ec` |
+| `WebdynSunPM/INV_Huawei_364233-A_Generic.csv` | `WebdynSunPM` | `v1.0.2` | 192 | `55ac5dd7b5ee0794` |
 
 ## Generated Definition Files
 
@@ -24,3 +24,8 @@ Source documentation and traceability manifest for **Huawei / 364233-A**.
 
 Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
 No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+
+## Production mirror
+
+Mirrors the released pair `production/Huawei/364233-A/WebdynSunPM/INV_Huawei_364233-A_Generic.csv` and `production/Huawei/364233-A/WebdynSun/INV_Huawei_364233-A_Generic.ini` byte for byte.
+The previous map is under `generated_definitions/Huawei/Legacy_INV_Huawei_364233-A_Generic_BeforePromotion`.

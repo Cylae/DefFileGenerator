@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Huawei / MODBUS_60-HV**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Huawei_MODBUS_60-HV_Generic.ini` | `WebdynSun` | `v1.0.0` | 327 | `21d02c8ad71e3025` |
-| `WebdynSunPM/INV_Huawei_MODBUS_60-HV_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 327 | `b50c76b8492077c6` |
+| `WebdynSun/INV_Huawei_MODBUS_60-HV_Generic.ini` | `WebdynSun` | `v1.0.1` | 327 | `0ff52a97b47caa07` |
+| `WebdynSunPM/INV_Huawei_MODBUS_60-HV_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 327 | `61762fee1e87d8ae` |
 
 ## Generated Definition Files
 
@@ -24,3 +24,8 @@ Source documentation and traceability manifest for **Huawei / MODBUS_60-HV**.
 
 Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
 No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+
+## Production mirror
+
+Mirrors the released pair `production/Huawei/MODBUS_60-HV/WebdynSunPM/INV_Huawei_MODBUS_60-HV_Generic.csv` and `production/Huawei/MODBUS_60-HV/WebdynSun/INV_Huawei_MODBUS_60-HV_Generic.ini` byte for byte.
+The previous map is under `generated_definitions/Huawei/Legacy_INV_Huawei_MODBUS_60-HV_Generic_BeforePromotion`.

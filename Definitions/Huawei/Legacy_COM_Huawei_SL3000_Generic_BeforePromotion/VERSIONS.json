@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Huawei",
+  "range": "Legacy_COM_Huawei_SL3000_Generic_BeforePromotion",
+  "updated_at": "2026-12-04T02:54:49+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/COM_Huawei_SL3000_Generic_BeforePromotion.csv": {
+      "file": "WebdynSunPM/COM_Huawei_SL3000_Generic_BeforePromotion.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7b2b60b59b9060d6a2bf136487031d7ad75da7dc8a0de1cb7386e414fde90edd",
+      "size_bytes": 5004,
+      "register_count": 82,
+      "updated_at": "2026-12-04T02:54:49+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7b2b60b59b9060d6a2bf136487031d7ad75da7dc8a0de1cb7386e414fde90edd",
+          "size_bytes": 5004,
+          "register_count": 82,
+          "updated_at": "2026-12-04T02:54:49+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/COM_Huawei_SL3000_Generic_BeforePromotion.ini": {
+      "file": "WebdynSun/COM_Huawei_SL3000_Generic_BeforePromotion.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5c1de1efbf5695bd7da58b99503737161b7b240b3e02fae7c3e9bf509419d49b",
+      "size_bytes": 4634,
+      "register_count": 81,
+      "updated_at": "2026-12-04T02:54:49+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5c1de1efbf5695bd7da58b99503737161b7b240b3e02fae7c3e9bf509419d49b",
+          "size_bytes": 4634,
+          "register_count": 81,
+          "updated_at": "2026-12-04T02:54:49+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

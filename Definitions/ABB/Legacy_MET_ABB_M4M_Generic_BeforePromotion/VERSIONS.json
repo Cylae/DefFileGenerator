@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Legacy_MET_ABB_M4M_Generic_BeforePromotion",
+  "updated_at": "2026-12-04T02:57:02+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_ABB_M4M_Generic_BeforePromotion.csv": {
+      "file": "WebdynSunPM/MET_ABB_M4M_Generic_BeforePromotion.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "2bcf41073d48e7f114495d790e220448b7025a317ef7b73a5f888d07ed3c8354",
+      "size_bytes": 19447,
+      "register_count": 298,
+      "updated_at": "2026-12-04T02:54:49+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2bcf41073d48e7f114495d790e220448b7025a317ef7b73a5f888d07ed3c8354",
+          "size_bytes": 19447,
+          "register_count": 298,
+          "updated_at": "2026-12-04T02:54:49+00:00",
+          "sources": [
+            "M4M 20_User_Manual.pdf",
+            "M4M Modbus map - v.1.3N.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_ABB_M4M_Generic_BeforePromotion.ini": {
+      "file": "WebdynSun/MET_ABB_M4M_Generic_BeforePromotion.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d95ad9c3b282623f31b78e99bcebc6ee046be79f6de9e46a8a8c94d0d909cbde",
+      "size_bytes": 21390,
+      "register_count": 298,
+      "updated_at": "2026-12-04T02:54:49+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d95ad9c3b282623f31b78e99bcebc6ee046be79f6de9e46a8a8c94d0d909cbde",
+          "size_bytes": 21390,
+          "register_count": 298,
+          "updated_at": "2026-12-04T02:54:49+00:00",
+          "sources": [
+            "M4M 20_User_Manual.pdf",
+            "M4M Modbus map - v.1.3N.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

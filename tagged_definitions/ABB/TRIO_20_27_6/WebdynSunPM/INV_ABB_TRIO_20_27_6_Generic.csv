@@ -51,9 +51,9 @@ Modbus;Inverter;ABB;TRIO_20_27_6 Generic;;;;;;;
 50;4;117;U16;;Inverter -Transformer type;;1.000000;0.000000;;4
 51;4;118;U16;;Inverter - Inverter type;;1.000000;0.000000;;4
 52;4;119;U16;;Inverter - Week production;;1.000000;0.000000;;4
-53;4;120;U16;;Onduleur  Semaine de production  Octet faible;;1.000000;0.000000;;4
+53;4;120;U16;;Onduleur Semaine de production Octet faible;;1.000000;0.000000;;4
 54;4;121;U16;;Inverter - Year production;;1.000000;0.000000;;4
-55;4;122;U16;;Onduleur  Anne de production  Octet faible;;1.000000;0.000000;;4
+55;4;122;U16;;Onduleur Anne de production Octet faible;;1.000000;0.000000;;4
 56;4;123;U16;;Inverter - States (Byte 0) - Global state;;1.000000;0.000000;;4
 57;4;124;U16;;Inverter - States (Byte 1) - Inverter state;;1.000000;0.000000;;4
 58;4;125;U16;;Inverter - States (Byte 2) - DC/DC Channel 1 state;;1.000000;0.000000;;4
@@ -76,7 +76,7 @@ Modbus;Inverter;ABB;TRIO_20_27_6 Generic;;;;;;;
 75;4;153;F32_W;;Inverter - Input 1 Voltage;;1.000000;0.000000;V;4
 76;4;155;F32_W;;Inverter - Input 1 Current;;1.000000;0.000000;A;4
 77;4;157;F32_W;;Inverter - Input 2 Power;;1.000000;0.000000;W;4
-78;4;159;U16;;Onduleur  Tension MPPT2;U_DC_MPPT_2;1.000000;0.000000;V;4
+78;4;159;U16;;Onduleur Tension MPPT2;U_DC_MPPT_2;1.000000;0.000000;V;4
 79;4;160;F32_W;;Inverter - Input 2 Voltage;;1.000000;0.000000;V;4
 80;4;163;F32_W;;Inverter - Inverter Temperature;TEMP_INT;1.000000;0.000000;degC;4
 81;4;165;F32_W;;Inverter - Booster Temperature;;1.000000;0.000000;degC;4

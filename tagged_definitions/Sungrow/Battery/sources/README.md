@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Sungrow / Battery**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Sungrow_Battery_Generic.ini` | `WebdynSun` | `v1.0.0` | 2188 | `4a9f1f4ec186cdb4` |
-| `WebdynSunPM/INV_Sungrow_Battery_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 2188 | `cabe5753ec47f682` |
+| `WebdynSun/INV_Sungrow_Battery_Generic.ini` | `WebdynSun` | `v1.0.1` | 172 | `ccbe12add11c463f` |
+| `WebdynSunPM/INV_Sungrow_Battery_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 172 | `6b9a7dee042208fd` |
 
 ## Generated Definition Files
 
@@ -24,3 +24,8 @@ Source documentation and traceability manifest for **Sungrow / Battery**.
 
 Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
 No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+
+## Production mirror
+
+Mirrors the released pair `production/Sungrow/Battery/WebdynSunPM/INV_Sungrow_Battery_Generic.csv` and `production/Sungrow/Battery/WebdynSun/INV_Sungrow_Battery_Generic.ini` byte for byte.
+The previous map is under `tagged_definitions/Sungrow/Legacy_INV_Sungrow_Battery_Generic_BeforePromotion`.

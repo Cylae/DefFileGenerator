@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Sungrow / LC3000**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/BAT_Sungrow_LC3000_Generic.ini` | `WebdynSun` | `v1.0.0` | 916 | `caaab0c45ab2bbe2` |
-| `WebdynSunPM/BAT_Sungrow_LC3000_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 916 | `5a9217a6fe104040` |
+| `WebdynSun/BAT_Sungrow_LC3000_Generic.ini` | `WebdynSun` | `v1.0.1` | 1832 | `51e55886c77968dd` |
+| `WebdynSunPM/BAT_Sungrow_LC3000_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1832 | `13e0c7220c0803f9` |
 
 ## Generated Definition Files
 
@@ -24,3 +24,8 @@ Source documentation and traceability manifest for **Sungrow / LC3000**.
 
 Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
 No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+
+## Production mirror
+
+Mirrors the released pair `production/Sungrow/LC3000/WebdynSunPM/BAT_Sungrow_LC3000_Generic.csv` and `production/Sungrow/LC3000/WebdynSun/BAT_Sungrow_LC3000_Generic.ini` byte for byte.
+The previous map is under `Definitions/Sungrow/Legacy_BAT_Sungrow_LC3000_Generic_BeforePromotion`.

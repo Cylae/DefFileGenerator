@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **ABB / PVI-50_60**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_ABB_PVI-50_60_Generic.ini` | `WebdynSun` | `v1.0.1` | 1060 | `756e478904ef101d` |
-| `WebdynSunPM/INV_ABB_PVI-50_60_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1060 | `9f0ffa27f1e97c69` |
+| `WebdynSun/INV_ABB_PVI-50_60_Generic.ini` | `WebdynSun` | `v1.0.2` | 1060 | `971ed69a26377dd2` |
+| `WebdynSunPM/INV_ABB_PVI-50_60_Generic.csv` | `WebdynSunPM` | `v1.0.2` | 1060 | `89c210206007c0a5` |
 
 ## Generated Definition Files
 
@@ -24,3 +24,8 @@ Source documentation and traceability manifest for **ABB / PVI-50_60**.
 
 Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
 No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+
+## Production mirror
+
+Mirrors the released pair `production/ABB/PVI-50_60/WebdynSunPM/INV_ABB_PVI-50_60_Generic.csv` and `production/ABB/PVI-50_60/WebdynSun/INV_ABB_PVI-50_60_Generic.ini` byte for byte.
+The previous map is under `tagged_definitions/ABB/Legacy_INV_ABB_PVI-50_60_Generic_BeforePromotion`.

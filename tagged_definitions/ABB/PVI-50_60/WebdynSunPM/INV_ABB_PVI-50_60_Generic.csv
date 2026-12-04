@@ -48,7 +48,7 @@ Modbus;Inverter;ABB;PVI-50_60 Generic;;;;;;;
 47;4;197;U16;;Definition du comportement transitoire;;1.000000;0.000000;;1
 48;4;199;U16;;Mode dynamique - gestion de la puissance reactive via un facteur de puissance fixe (cos phi);Q_AC;1.000000;0.000000;;1
 49;4;201;U16;;Mode permanent - gestion de la puissance reactive via le facteur de puissance (cos phi);;1.000000;0.000000;;1
-50;4;204;U16;;Mode permanent - facteur de puissance remis à  1;PF;1.000000;0.000000;;1
+50;4;204;U16;;Mode permanent - facteur de puissance remis à 1;PF;1.000000;0.000000;;1
 51;4;209;U16;;Mode dynamique - regulation de la puissance active maximale de sortie en %;;1.000000;0.000000;%;1
 52;4;211;U16;;Mode permanent - regulation de la puissance active maximale de sortie en %;;1.000000;0.000000;%;1
 53;4;214;U16;;Mode permanent - Reset de la regulation de puissance active;;1.000000;0.000000;;1
@@ -66,7 +66,7 @@ Modbus;Inverter;ABB;PVI-50_60 Generic;;;;;;;
 65;4;502;U16;;Mode permanent et dynamique - Intervalle de temps pour la montee en puissance (reactif);;1.000000;0.000000;s;1
 66;4;503;U16;;Mode dynamique - Tempo - Duree des consignes 2;;1.000000;0.000000;min;1
 67;4;504;U16;;Definition du comportement transitoire 2;;1.000000;0.000000;;1
-68;4;505;U16;;Definition de la quantite de puissance reactive à  fournir;;1.000000;0.000000;;1
+68;4;505;U16;;Definition de la quantite de puissance reactive à fournir;;1.000000;0.000000;;1
 69;4;506;U16;;Mode dynamique - gestion de la puissance reactive en %;;1.000000;0.000000;%;1
 70;4;507;U16;;Mode dynamique - regulation de la puissance active maximale de sortie en % ou ‰;;1.000000;0.000000;%;1
 71;4;508;U16;;Mode dynamique - gestion de la puissance reactive via le facteur de puissance (cos phi) 2;;1.000000;0.000000;;1

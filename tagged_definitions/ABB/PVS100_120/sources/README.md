@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **ABB / PVS100_120**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_ABB_PVS100_120_Generic.ini` | `WebdynSun` | `v1.0.1` | 1143 | `2b167a07e4813c63` |
-| `WebdynSunPM/INV_ABB_PVS100_120_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1143 | `9903e1fa7055b397` |
+| `WebdynSun/INV_ABB_PVS100_120_Generic.ini` | `WebdynSun` | `v1.0.2` | 1143 | `878468a557be47d0` |
+| `WebdynSunPM/INV_ABB_PVS100_120_Generic.csv` | `WebdynSunPM` | `v1.0.2` | 1143 | `a9172a4450db354e` |
 
 ## Generated Definition Files
 
@@ -25,3 +25,8 @@ Source documentation and traceability manifest for **ABB / PVS100_120**.
 | File | Size (bytes) | SHA-256 |
 |---|---:|---|
 | `SUNSPEC_PVS-100_120_PICS_Rev_005.xlsx` | 159976 | `78a48c453d1bb5ea899e3e3dfc41d81026bd8d87fc48adb6fc63d24148351ec1` |
+
+## Production mirror
+
+Mirrors the released pair `production/ABB/PVS100_120/WebdynSunPM/INV_ABB_PVS100_120_Generic.csv` and `production/ABB/PVS100_120/WebdynSun/INV_ABB_PVS100_120_Generic.ini` byte for byte.
+The previous map is under `tagged_definitions/ABB/Legacy_INV_ABB_PVS100_120_Generic_BeforePromotion`.

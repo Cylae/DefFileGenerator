@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "Legacy_INV_ABB_TRIO_20_27_6_Generic_BeforePromotion",
+  "updated_at": "2026-12-04T02:57:02+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_TRIO_20_27_6_Generic_BeforePromotion.csv": {
+      "file": "WebdynSunPM/INV_ABB_TRIO_20_27_6_Generic_BeforePromotion.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "ed8fe67c27b2c39d516840e8b3050ebdc71b551facf1c358ed4079a29d07fc0f",
+      "size_bytes": 7488,
+      "register_count": 89,
+      "updated_at": "2026-12-04T02:54:49+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ed8fe67c27b2c39d516840e8b3050ebdc71b551facf1c358ed4079a29d07fc0f",
+          "size_bytes": 7488,
+          "register_count": 89,
+          "updated_at": "2026-12-04T02:54:49+00:00",
+          "sources": [
+            "ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.xlsx",
+            "Modbus_RTU_register_map_for_TRIO-20.0(27.6)-TL-OUTD_Revision_1.6.pdf",
+            "Modbus_RTU_register_map_for_TRIO-50 0_60 0_Revision_3 1.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_TRIO_20_27_6_Generic_BeforePromotion.ini": {
+      "file": "WebdynSun/INV_ABB_TRIO_20_27_6_Generic_BeforePromotion.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c62b88ed181ca3c3da4895dd6187350b0b2648330e97c90389a19847dbb75073",
+      "size_bytes": 6778,
+      "register_count": 89,
+      "updated_at": "2026-12-04T02:54:49+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c62b88ed181ca3c3da4895dd6187350b0b2648330e97c90389a19847dbb75073",
+          "size_bytes": 6778,
+          "register_count": 89,
+          "updated_at": "2026-12-04T02:54:49+00:00",
+          "sources": [
+            "ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.xlsx",
+            "Modbus_RTU_register_map_for_TRIO-20.0(27.6)-TL-OUTD_Revision_1.6.pdf",
+            "Modbus_RTU_register_map_for_TRIO-50 0_60 0_Revision_3 1.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

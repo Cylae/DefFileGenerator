@@ -175,3 +175,7 @@ The integrated releases are published for review in [draft PR #729](https://gith
 | Webdyn consumer import, physical-device interoperability and absent R&D reference | EXTERNALLY_BLOCKED | The verification environment does not provide an applicable consumer, device setup or R&D Huawei V4 reference. |
 
 The reusable source matches for the remaining mirrors still require model and variant confirmation. Phase A remains INCOMPLETE_REWORK. Phase B remains complete as a design. The draft stays open while the release gates for `main` remain unresolved.
+
+### Released mirror harmonization
+
+The publication contract for the surveyed ABB, Huawei, Kaco and Sungrow profiles designates production as the reference for their shared filenames. Across the 144 alternate placements for 48 published profiles, 84 already matched, 13 were absent, and 47 pairs differed. The canonical placements now mirror both production files. All 47 prior pairs are available under distinct `Legacy_*` paths, with their original data and source provenance. Select an archived variant explicitly where its map matches the installed device and firmware. The promotion did not change production bytes.

@@ -15,8 +15,8 @@ Source documentation and traceability manifest for **ABB / PVS-30-TL**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_ABB_PVS-30-TL_Generic.ini` | `WebdynSun` | `v1.0.1` | 949 | `a17adff1189b40c2` |
-| `WebdynSunPM/INV_ABB_PVS-30-TL_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 955 | `ba27e622b2fe58db` |
+| `WebdynSun/INV_ABB_PVS-30-TL_Generic.ini` | `WebdynSun` | `v1.0.2` | 949 | `d4a2ce7c1227f765` |
+| `WebdynSunPM/INV_ABB_PVS-30-TL_Generic.csv` | `WebdynSunPM` | `v1.0.2` | 955 | `3a42a971883355a5` |
 
 ## Generated Definition Files
 
@@ -31,3 +31,8 @@ Source documentation and traceability manifest for **ABB / PVS-30-TL**.
 | `SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.xlsx` | 127737 | `f12c282fc0709852d6752eaaff37a8e9a98d7bf8b956e55a31c9b931d01d6837` |
 | `SUNSPEC_PVS-175_PICS_Rev_003.xlsx` | 151580 | `7a34f3e385d6148f3509fedd677020b1aaebbceb679604f9459973b03023c90d` |
 | `SUNSPEC_PVS-50_60_PICS_Rev_3.xlsx` | 138052 | `9a742648f9e3a077f57e18b8a2d824674c8e28ebe64abe0ba3d4f298cba2e7f3` |
+
+## Production mirror
+
+Mirrors the released pair `production/ABB/PVS-30-TL/WebdynSunPM/INV_ABB_PVS-30-TL_Generic.csv` and `production/ABB/PVS-30-TL/WebdynSun/INV_ABB_PVS-30-TL_Generic.ini` byte for byte.
+The previous map is under `generated_definitions/ABB/Legacy_INV_ABB_PVS-30-TL_Generic_BeforePromotion`.

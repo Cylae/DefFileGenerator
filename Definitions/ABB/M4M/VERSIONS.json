@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "ABB",
   "range": "M4M",
-  "updated_at": "2026-11-26T09:21:03+00:00",
+  "updated_at": "2026-12-04T02:54:49+00:00",
   "sources": [
     {
       "filename": "M4M 20_User_Manual.pdf",
@@ -19,11 +19,11 @@
     "WebdynSunPM/MET_ABB_M4M_Generic.csv": {
       "file": "WebdynSunPM/MET_ABB_M4M_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "2bcf41073d48e7f114495d790e220448b7025a317ef7b73a5f888d07ed3c8354",
-      "size_bytes": 19447,
-      "register_count": 298,
-      "updated_at": "2026-11-26T09:21:03+00:00",
+      "version": "1.0.1",
+      "sha256": "e214b30e5f2506571add7204f5000666640c9bdeb138980cf535322cb79aa04d",
+      "size_bytes": 51057,
+      "register_count": 830,
+      "updated_at": "2026-12-04T02:54:49+00:00",
       "sources": [
         "M4M 20_User_Manual.pdf",
         "M4M Modbus map - v.1.3N.xlsx"
@@ -39,17 +39,28 @@
             "M4M 20_User_Manual.pdf",
             "M4M Modbus map - v.1.3N.xlsx"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e214b30e5f2506571add7204f5000666640c9bdeb138980cf535322cb79aa04d",
+          "size_bytes": 51057,
+          "register_count": 830,
+          "updated_at": "2026-12-04T02:54:49+00:00",
+          "sources": [
+            "M4M 20_User_Manual.pdf",
+            "M4M Modbus map - v.1.3N.xlsx"
+          ]
         }
       ]
     },
     "WebdynSun/MET_ABB_M4M_Generic.ini": {
       "file": "WebdynSun/MET_ABB_M4M_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "d95ad9c3b282623f31b78e99bcebc6ee046be79f6de9e46a8a8c94d0d909cbde",
-      "size_bytes": 21390,
-      "register_count": 298,
-      "updated_at": "2026-11-26T09:21:03+00:00",
+      "version": "1.0.1",
+      "sha256": "6f589bca6104700bd59bff80f1ee1b3f235a7f14974345706ce7c81704a9d003",
+      "size_bytes": 57988,
+      "register_count": 830,
+      "updated_at": "2026-12-04T02:54:49+00:00",
       "sources": [
         "M4M 20_User_Manual.pdf",
         "M4M Modbus map - v.1.3N.xlsx"
@@ -61,6 +72,17 @@
           "size_bytes": 21390,
           "register_count": 298,
           "updated_at": "2026-11-26T09:21:03+00:00",
+          "sources": [
+            "M4M 20_User_Manual.pdf",
+            "M4M Modbus map - v.1.3N.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "6f589bca6104700bd59bff80f1ee1b3f235a7f14974345706ce7c81704a9d003",
+          "size_bytes": 57988,
+          "register_count": 830,
+          "updated_at": "2026-12-04T02:54:49+00:00",
           "sources": [
             "M4M 20_User_Manual.pdf",
             "M4M Modbus map - v.1.3N.xlsx"

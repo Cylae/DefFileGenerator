@@ -179,5 +179,5 @@ Modbus;Inverter;Kaco;NX1-NX3_Series Generic;;;;;;;
 178;4;31371;U32;;Active power;P_AC;1.000000;0.000000;W;4
 179;4;31373;I32;;Reactive power;;1.000000;0.000000;Var;4
 180;4;31375;I16;;Power factor;PF;0.010000;0.000000;;4
-181;4;31378;U16;;Error message;;1.000000;0.000000;;4
-182;4;31379;U16;;Warning message;;1.000000;0.000000;;4
+181;4;31378;U16;;Error message;;1.000000;0.000000;;9
+182;4;31379;U16;;Warning message;;1.000000;0.000000;;9

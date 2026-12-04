@@ -48,3 +48,9 @@ Generated Generic profiles use the range stem. A `Legacy_*` range retains the hi
 - Shared storage at `\\WDN-FILES.WEBDYN.COM` is read-only. Write generated outputs and temporary copies to local storage.
 - Use the catalog root and the relative path together when selecting a definition in the Web Studio. Exact historical filenames can also resolve through the legacy filename lookup. Check the range and device identity when the catalog contains several variants.
 - Compare output bytes, register coverage and source evidence before replacing a definition with a file from another catalog. Run the production verifier for format and companion-file checks. [Project organization](PROJECT_ORGANIZATION.md#5-validation--maintenance-commands)
+
+## Released mirrors and archived variants
+
+The ABB, Huawei, Kaco and Sungrow release suites identify profiles that carry the same published filename in all four catalogs. For each of these profiles, the production CSV and INI are the reference and both companion files must match byte for byte in the other catalogs. Independent staging profiles have distinct filenames.
+
+When replacing a divergent mirror, preserve its original CSV and INI bytes under a dedicated `Legacy_*` range and give both filenames the same `_BeforePromotion` suffix. Its provenance notes identify the original paths and SHA-256 digests. A client that depends on a previous mapping must select the archived path explicitly after confirming the equipment and firmware. Apply the same review to promoted profiles before deploying them to hardware.

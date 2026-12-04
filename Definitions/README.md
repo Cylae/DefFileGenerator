@@ -2,24 +2,24 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), `sources/` (`README.md`), and `VERSIONS.json`.
 
-Contains **365 definition files** (`WebdynSunPM/*.csv`), **365 `.ini` companions** (`WebdynSun/*.ini`), across **62 manufacturers**.
+Contains **384 definition files** (`WebdynSunPM/*.csv`), **384 `.ini` companions** (`WebdynSun/*.ini`), across **62 manufacturers**.
 
 ## Prefix Breakdown
 
 | Prefix | Category | Files | Registers | Active Tags |
 |---|---|---:|---:|---:|
-| `BAT_` | Battery | 12 | 8,827 | 2,072 |
-| `COM_` | Logger / Gateway | 16 | 2,028 | 1,054 |
-| `INV_` | Inverter | 213 | 54,516 | 10,327 |
-| `MET_` | Meter | 83 | 8,480 | 1,265 |
-| `OTH_` | Other / IO | 19 | 10,379 | 304 |
+| `BAT_` | Battery | 13 | 10,659 | 2,105 |
+| `COM_` | Logger / Gateway | 17 | 2,110 | 1,061 |
+| `INV_` | Inverter | 227 | 62,078 | 10,904 |
+| `MET_` | Meter | 85 | 9,488 | 1,327 |
+| `OTH_` | Other / IO | 20 | 10,426 | 326 |
 | `SEN_` | Sensor | 22 | 498 | 19 |
 
 ## Manufacturers Inventory
 
 | Manufacturer | Ranges | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Registers | Active Tags |
 |---|---:|---:|---:|---:|---:|
-| [`ABB`](./ABB/) | 19 | 19 | 19 | 9,898 | 341 |
+| [`ABB`](./ABB/) | 25 | 25 | 25 | 16,252 | 486 |
 | [`ATERSA`](./ATERSA/) | 1 | 1 | 1 | 5 | 0 |
 | [`Algodue`](./Algodue/) | 1 | 1 | 1 | 98 | 4 |
 | [`AnswerDrives`](./AnswerDrives/) | 1 | 1 | 1 | 288 | 288 |
@@ -41,7 +41,7 @@ Contains **365 definition files** (`WebdynSunPM/*.csv`), **365 `.ini` companions
 | [`GoodWe`](./GoodWe/) | 51 | 51 | 51 | 6,385 | 2,522 |
 | [`Growatt`](./Growatt/) | 17 | 17 | 17 | 5,675 | 1,958 |
 | [`HAGER`](./HAGER/) | 1 | 1 | 1 | 102 | 4 |
-| [`Huawei`](./Huawei/) | 14 | 14 | 14 | 2,609 | 535 |
+| [`Huawei`](./Huawei/) | 22 | 22 | 22 | 4,078 | 842 |
 | [`Hukseflux`](./Hukseflux/) | 1 | 1 | 1 | 28 | 1 |
 | [`ICPDAS`](./ICPDAS/) | 1 | 1 | 1 | 70 | 18 |
 | [`Inepro`](./Inepro/) | 1 | 1 | 1 | 24 | 4 |
@@ -49,7 +49,7 @@ Contains **365 definition files** (`WebdynSunPM/*.csv`), **365 `.ini` companions
 | [`JEMA`](./JEMA/) | 1 | 1 | 1 | 60 | 1 |
 | [`Janitza`](./Janitza/) | 1 | 1 | 1 | 61 | 30 |
 | [`KSTAR`](./KSTAR/) | 2 | 2 | 2 | 306 | 12 |
-| [`Kaco`](./Kaco/) | 10 | 10 | 10 | 4,628 | 332 |
+| [`Kaco`](./Kaco/) | 12 | 12 | 12 | 5,268 | 371 |
 | [`Kehua`](./Kehua/) | 3 | 3 | 3 | 481 | 14 |
 | [`KippZonen`](./KippZonen/) | 5 | 5 | 5 | 157 | 8 |
 | [`Kostal`](./Kostal/) | 2 | 2 | 2 | 172 | 16 |
@@ -73,7 +73,7 @@ Contains **365 definition files** (`WebdynSunPM/*.csv`), **365 `.ini` companions
 | [`SolarEdge`](./SolarEdge/) | 13 | 13 | 13 | 847 | 245 |
 | [`Solis`](./Solis/) | 6 | 6 | 6 | 2,045 | 175 |
 | [`Solplanet`](./Solplanet/) | 10 | 10 | 10 | 3,389 | 584 |
-| [`Sungrow`](./Sungrow/) | 12 | 12 | 12 | 6,712 | 1,238 |
+| [`Sungrow`](./Sungrow/) | 15 | 15 | 15 | 8,780 | 1,448 |
 | [`TATA`](./TATA/) | 1 | 1 | 1 | 20 | 2 |
 | [`TRACKSO`](./TRACKSO/) | 1 | 1 | 1 | 2 | 0 |
 | [`Victron`](./Victron/) | 1 | 1 | 1 | 12 | 0 |

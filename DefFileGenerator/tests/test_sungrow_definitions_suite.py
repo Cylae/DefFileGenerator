@@ -16,6 +16,7 @@ from pathlib import Path
 
 from DefFileGenerator.io_utils import find_definition_file
 from DefFileGenerator.production_governor import verify_file_pillars
+from DefFileGenerator.tests.catalog_mirrors import assert_released_pair_mirrors
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 PROD_DIR = REPO_ROOT / "production"
@@ -63,21 +64,6 @@ class TestSungrowDefinitionsSuite:
                 assert len(rows) > 900
 
     def test_multi_directory_synchronization(self) -> None:
-        """Verify all Sungrow definitions are synchronized across target directories."""
-        for pfx, model in SUNGROW_MODELS:
-            filename = f"{pfx}_Sungrow_{model}.csv"
-            prod_bytes = find_definition_file(PROD_DIR, filename).read_bytes()
-            assert (
-                find_definition_file(REPO_ROOT / "Definitions", filename).read_bytes() == prod_bytes
-            )
-            assert (
-                find_definition_file(REPO_ROOT / "Definitions", filename).read_bytes() == prod_bytes
-            )
-            assert (
-                find_definition_file(REPO_ROOT / "generated_definitions", filename).read_bytes()
-                == prod_bytes
-            )
-            assert (
-                find_definition_file(REPO_ROOT / "tagged_definitions", filename).read_bytes()
-                == prod_bytes
-            )
+        """Verify both target formats against the released production pair."""
+        for prefix, model in SUNGROW_MODELS:
+            assert_released_pair_mirrors(REPO_ROOT, f"{prefix}_Sungrow_{model}.csv")

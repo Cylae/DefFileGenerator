@@ -23,6 +23,7 @@ from pathlib import Path
 
 from DefFileGenerator.io_utils import find_definition_file
 from DefFileGenerator.production_governor import verify_file_pillars
+from DefFileGenerator.tests.catalog_mirrors import assert_released_pair_mirrors
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 PROD_DIR = REPO_ROOT / "production"
@@ -151,15 +152,6 @@ class TestAbbDefinitionsSuite:
             assert len(rows) == 20, f"Expected 20 registers, got {len(rows)}"
 
     def test_multi_directory_synchronization(self) -> None:
-        """Verify that definitions are mirrored byte-identically across all mirror folders."""
-        for pfx, model in ABB_MODELS:
-            filename = f"{pfx}_ABB_{model}.csv"
-            prod_file = find_definition_file(PROD_DIR, filename)
-            prod_bytes = prod_file.read_bytes()
-
-            for target_name in ["Definitions", "generated_definitions", "tagged_definitions"]:
-                target_file = find_definition_file(REPO_ROOT / target_name, filename)
-                assert target_file.is_file(), f"Missing mirror file in {target_name}: {filename}"
-                assert target_file.read_bytes() == prod_bytes, (
-                    f"Mismatch between production and {target_name} for {filename}"
-                )
+        """Verify both target formats against the released production pair."""
+        for prefix, model in ABB_MODELS:
+            assert_released_pair_mirrors(REPO_ROOT, f"{prefix}_ABB_{model}.csv")

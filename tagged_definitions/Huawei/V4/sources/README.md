@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Huawei / V4**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Huawei_V4_Generic.ini` | `WebdynSun` | `v1.0.0` | 365 | `ec9c319648ff365c` |
-| `WebdynSunPM/INV_Huawei_V4_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 365 | `7dd477a20dea689a` |
+| `WebdynSun/INV_Huawei_V4_Generic.ini` | `WebdynSun` | `v1.0.1` | 414 | `87f6885b3e961783` |
+| `WebdynSunPM/INV_Huawei_V4_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 414 | `39c147e54661c9c3` |
 
 ## Generated Definition Files
 
@@ -24,3 +24,8 @@ Source documentation and traceability manifest for **Huawei / V4**.
 
 Derived from the validated Webdyn manufacturer definition baseline / SunSpec model profile.
 No separate standalone PDF/XLSX manual file was bundled in local `sources/` for this legacy model.
+
+## Production mirror
+
+Mirrors the released pair `production/Huawei/V4/WebdynSunPM/INV_Huawei_V4_Generic.csv` and `production/Huawei/V4/WebdynSun/INV_Huawei_V4_Generic.ini` byte for byte.
+The previous map is under `tagged_definitions/Huawei/Legacy_INV_Huawei_V4_Generic_BeforePromotion`.

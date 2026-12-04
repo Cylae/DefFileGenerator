@@ -102,7 +102,7 @@ Modbus;Inverter;Kaco;NX1 Generic;;;;;;;
 101;3;45452;U16;;DRMs Pval;;0.010000;0.000000;'%Pn;4
 102;3;45501;U16;;Reactive power control mode? 0 = None 1 = Fixed power factor 2 = cos phi(P) curve 3 = Fixed Q value 4 = Fixed Q value of AU DRMs 5 = Linear Q(U) curve 6 = Hysteresis Q(U) curve;;1.000000;0.000000;;4
 103;3;45502;U16;;Time constant of reactive power curve;;1.000000;0.000000;s;4
-104;3;45503;I16;;Power factor_1;;0.000100;0.000000;;4
+104;3;45503;I16;;Power factor_1;PF_1;0.000100;0.000000;;4
 105;3;45504;U16;;cos phi(P) curve? Active power of the first point;;0.010000;0.000000;'%Pn;4
 106;3;45505;I16;;cos phi(P) curve? cos phi of the first point;;0.000100;0.000000;;4
 107;3;45506;U16;;cos phi(P) curve? Active power of the second point;;0.010000;0.000000;'%Pn;4
@@ -127,7 +127,7 @@ Modbus;Inverter;Kaco;NX1 Generic;;;;;;;
 126;3;45606;U16;;LVRT Trigger voltage;;0.010000;0.000000;'%Un;4
 127;3;45609;U16;;LVRT active power limit mode? 0 = None 1 = Limit (Default as limit to 0) 2 = Limit to 0;CMD_P_AC_SET_ABS;1.000000;0.000000;;1
 128;4;31001_1;STRING;;Device Type: 1=Single phase / 3=Three pahse;;1.000000;0.000000;;4
-129;4;31002;U16;;Modbus address?Default as 3;UNIT_ID;1.000000;0.000000;;4
+129;4;31002;U16;;Modbus address?Default as 3;UNIT_ID;1.000000;0.000000;;9
 130;4;31003_16;STRING;;Serial Number;SERIAL;1.000000;0.000000;;4
 131;4;31019_8;STRING;;Machine type;;1.000000;0.000000;;4
 132;4;31027;U16;;Current grid code: refer to Section 3.5;;1.000000;0.000000;;4
@@ -141,7 +141,7 @@ Modbus;Inverter;Kaco;NX1 Generic;;;;;;;
 140;4;31303;U32;;E-Today of inverter;E_DAY;0.100000;0.000000;kWh;4
 141;4;31305;U32;;E-Total of inverter;E_TOT;0.100000;0.000000;kWh;4
 142;4;31307;U32;;H-Total;U_DC;1.000000;0.000000;H;4
-143;4;31309;U16;;Device State: 0 = Wait 1 = Normal 2 = Fault 4 = Checking;;1.000000;0.000000;;4
+143;4;31309;U16;;Device State: 0 = Wait 1 = Normal 2 = Fault 4 = Checking;;1.000000;0.000000;;9
 144;4;31310;U16;;Connect time;;1.000000;0.000000;s;4
 145;4;31311;I16;;Air temperature;;0.100000;0.000000;C;4
 146;4;31312;I16;;Inverter U phase temperature;TEMP_INT;0.100000;0.000000;C;4
@@ -179,5 +179,5 @@ Modbus;Inverter;Kaco;NX1 Generic;;;;;;;
 178;4;31371;U32;;Active power;P_AC;1.000000;0.000000;W;4
 179;4;31373;I32;;Reactive power;Q_AC;1.000000;0.000000;Var;4
 180;4;31375;I16;;Power factor;PF;0.010000;0.000000;;4
-181;4;31378;U16;;Error message:please refer to section 3.4;;1.000000;0.000000;;4
-182;4;31379;U16;;Warning message:please refer to section 3.4;;1.000000;0.000000;;4
+181;4;31378;U16;;Error message:please refer to section 3.4;;1.000000;0.000000;;9
+182;4;31379;U16;;Warning message:please refer to section 3.4;;1.000000;0.000000;;9

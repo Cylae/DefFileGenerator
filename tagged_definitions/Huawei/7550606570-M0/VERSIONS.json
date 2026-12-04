@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Huawei",
   "range": "7550606570-M0",
-  "updated_at": "2026-11-26T09:21:21+00:00",
+  "updated_at": "2026-12-04T02:54:50+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Huawei_7550606570-M0_Generic.csv": {
       "file": "WebdynSunPM/INV_Huawei_7550606570-M0_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "7c661fd469da2d25de8da3030fe554dc26bfcc104071c5a3cf4a647fa7b27748",
-      "size_bytes": 4773,
+      "version": "1.0.1",
+      "sha256": "76afeaf01cb041881a8c387d850b41c9ae70188842176988667de4e71bc7b234",
+      "size_bytes": 4700,
       "register_count": 73,
-      "updated_at": "2026-11-26T09:21:21+00:00",
+      "updated_at": "2026-12-04T02:54:50+00:00",
       "sources": [],
       "history": [
         {
@@ -22,17 +22,25 @@
           "register_count": 73,
           "updated_at": "2026-11-26T09:21:21+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "76afeaf01cb041881a8c387d850b41c9ae70188842176988667de4e71bc7b234",
+          "size_bytes": 4700,
+          "register_count": 73,
+          "updated_at": "2026-12-04T02:54:50+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_Huawei_7550606570-M0_Generic.ini": {
       "file": "WebdynSun/INV_Huawei_7550606570-M0_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "03a67c41b52fb6a58cadccb2319969af9adad90d4fc5402b1e646aa2d2a35f40",
-      "size_bytes": 3977,
+      "version": "1.0.1",
+      "sha256": "846ad654b1492846ab16a6dca8fb86068e7f51df5f6e5cda7980adcb8ae4304f",
+      "size_bytes": 3962,
       "register_count": 73,
-      "updated_at": "2026-11-26T09:21:21+00:00",
+      "updated_at": "2026-12-04T02:54:50+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +49,14 @@
           "size_bytes": 3977,
           "register_count": 73,
           "updated_at": "2026-11-26T09:21:21+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "846ad654b1492846ab16a6dca8fb86068e7f51df5f6e5cda7980adcb8ae4304f",
+          "size_bytes": 3962,
+          "register_count": 73,
+          "updated_at": "2026-12-04T02:54:50+00:00",
           "sources": []
         }
       ]

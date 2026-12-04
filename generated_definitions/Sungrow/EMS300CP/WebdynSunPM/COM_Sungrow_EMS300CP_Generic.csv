@@ -41,7 +41,7 @@ Modbus;Logger;Sungrow;EMS300CP Generic;;;;;;;
 40;4;75;U16;;None;;1.000000;0.000000;;4
 41;4;76;U16;;None;;1.000000;0.000000;;4
 42;4;77;U16;;None;;1.000000;0.000000;;4
-43;4;16385;U16;;储能总额定功率 Total Rated Power of Energy Storage;E_TOT;1.000000;0.000000;kWh;4
+43;4;16385;U16;;储能总额定功率 Total Rated Power of Energy Storage;P_RATED;1.000000;0.000000;kW;4
 44;4;16386;U16;;储能有功功率 Active Power of Energy Storage;;1.000000;0.000000;kW;4
 45;4;16387;U16;;储能无功功率 Reactive Power of Energy Storage;;1.000000;0.000000;kvar;4
 46;4;16388;U16;;最高SOC Maximum SOC;;1.000000;0.000000;%;4
