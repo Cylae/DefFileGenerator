@@ -179,3 +179,5 @@ The reusable source matches for the remaining mirrors still require model and va
 ### Released mirror harmonization
 
 The publication contract for the surveyed ABB, Huawei, Kaco and Sungrow profiles designates production as the reference for their shared filenames. Across the 144 alternate placements for 48 published profiles, 84 already matched, 13 were absent, and 47 pairs differed. The canonical placements now mirror both production files. All 47 prior pairs are available under distinct `Legacy_*` paths, with their original data and source provenance. Select an archived variant explicitly where its map matches the installed device and firmware. The promotion did not change production bytes.
+
+The ABB PVS800-57B adapter-specific tests select the preserved 1,044-register profile by its exact historical location. The released PVS800 Generic pair has 3,977 registers and broader coverage. Both retain their original bytes and independent checks. The archived bytes matched their pre-promotion Git origin and SHA-256 for all 94 target files. The 21 catalog tests passed after pair synchronization, and strict mypy passed on the five synchronization test modules.
