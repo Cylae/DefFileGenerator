@@ -261,9 +261,6 @@ def canonical_range(mfg: str, filename: str, model_hdr: str = "") -> str:
 
     u = rest.upper()
 
-    if mfg == "Huawei" and u == "SMARTLOGGER_GENERIC" and parts[0].upper() == "INV":
-        return "SmartLogger_Inverter"
-
     if mfg == "MarsEnergy":
         if (
             "ALLINONE" in u

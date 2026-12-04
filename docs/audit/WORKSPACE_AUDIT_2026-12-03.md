@@ -153,3 +153,9 @@ The recovery checked register-level duplication and reserved names before restor
 Remaining catalog findings include ABB PVS100/120 (1,143 versus 986 rows), Carlo Gavazzi EM210 (115 versus 230 rows and different function/type entries), Huawei V4 (missing in the compatibility library, 414 versus 365 rows in the staging mirrors), Kaco NX1 (different tags and actions) and Sungrow LC3000 (1,832 versus 916 rows). Treat them as unresolved applicability and promotion decisions until row-level documentation confirms which bytes should be synchronized. No conflicting register map was overwritten.
 
 Phase A remains INCOMPLETE_REWORK. Phase B remains complete as a design. The integration branch is available for review while the release gates for `main` remain open.
+
+### Mirror reconciliation follow-up
+
+The Carlo Gavazzi EM210 publication, compatibility and staging targets now match. The local manufacturer protocol (Rev. 4, page 3) establishes that functions 03 and 04 expose the same values. The previous staging halves repeated the same addresses using function 04 and U16, including 89 rows with a different value type. The mirrors now retain the production function 03 profile and its paired INI. The Huawei SmartLogger inverter compatibility mirror is stored in a standalone range so source refresh and consolidating the logger profile preserve the inverter filename and evidence.
+
+`python -m pytest -q --tb=short -p no:cacheprovider --basetemp <temp>/dfi-em210-targeted DefFileGenerator/tests/test_carlogavazzi_definitions_suite.py DefFileGenerator/tests/test_versioning.py DefFileGenerator/tests/test_paired_catalog_metadata.py` returned EXECUTED_PASS with 18 tests.

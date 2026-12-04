@@ -11,7 +11,7 @@ Contains **1054 definition files** (`WebdynSunPM/*.csv`), **1054 `.ini` companio
 | `BAT_` | Battery | 34 | 31,673 | 2,449 |
 | `COM_` | Logger / Gateway | 29 | 32,034 | 2,129 |
 | `INV_` | Inverter | 510 | 183,448 | 19,421 |
-| `MET_` | Meter | 217 | 41,130 | 3,335 |
+| `MET_` | Meter | 217 | 41,015 | 3,334 |
 | `OTH_` | Other / IO | 200 | 55,262 | 4,640 |
 | `SEN_` | Sensor | 64 | 1,884 | 203 |
 
@@ -46,7 +46,7 @@ Contains **1054 definition files** (`WebdynSunPM/*.csv`), **1054 `.ini` companio
 | [`Bonfiglioli`](./Bonfiglioli/) | 6 | 6 | 6 | 239 | 106 |
 | [`CEFEM`](./CEFEM/) | 6 | 6 | 6 | 258 | 58 |
 | [`CIRCUTOR`](./CIRCUTOR/) | 2 | 2 | 2 | 65 | 19 |
-| [`CarloGavazzi`](./CarloGavazzi/) | 11 | 11 | 11 | 966 | 245 |
+| [`CarloGavazzi`](./CarloGavazzi/) | 11 | 11 | 11 | 851 | 244 |
 | [`ChauvinArnoud`](./ChauvinArnoud/) | 2 | 2 | 2 | 168 | 29 |
 | [`ChauvinArnoux`](./ChauvinArnoux/) | 4 | 4 | 4 | 206 | 41 |
 | [`Chint`](./Chint/) | 7 | 7 | 7 | 196 | 160 |

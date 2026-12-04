@@ -1,6 +1,6 @@
-# Huawei - SmartLogger_Inverter Sources
+# Huawei - Legacy_SmartLogger_Inverter Sources
 
-Source documentation and traceability manifest for **Huawei / SmartLogger_Inverter**.
+Source documentation and traceability manifest for **Huawei / Legacy_SmartLogger_Inverter**.
 
 ## Source-to-Definition Mapping
 
