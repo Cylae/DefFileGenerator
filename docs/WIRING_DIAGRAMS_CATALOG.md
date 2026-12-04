@@ -4,6 +4,10 @@
 
 ---
 
+## 🧩 Une illustration par gamme
+
+Le générateur [`scripts/generate_wiring_illustrations.py`](../scripts/generate_wiring_illustrations.py) produit une vue de câblage cataloguée pour chaque définition de `production/` (1 255 gammes). Les fichiers sont indexés dans [`images/ranges/README.md`](images/ranges/README.md). Ces vues sont des aides de repérage et ne remplacent jamais le brochage constructeur.
+
 ## 🧭 Sommaire Rapide des 15 Planches Illustrées (HD 2800×1640)
 
 | # | Planche Illustrée | Famille / Fabricants Couverts | Fichier Image |
