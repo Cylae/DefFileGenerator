@@ -72,6 +72,47 @@ UPSTREAM_RANGE_SPECS: dict[str, dict[str, Any]] = {
     },
 }
 
+# Canonical production ranges. Legacy folders are intentionally retained for
+# backwards compatibility, but they must never replace these nine targets.
+CANONICAL_FOXESS_RANGES: tuple[str, ...] = (
+    "H1_G1_AC1",
+    "H1_G2_P1",
+    "H3",
+    "P3_H3_Smart_Common",
+    "P3_H3_Pro",
+    "R_Series",
+    "R_V_H3plus_GmaxPlus",
+    "Battery_HV_ECS_EP_Mira",
+    "G_MAX",
+)
+
+
+def validate_foxess_catalog(production_root: Path) -> list[str]:
+    """Return deterministic layout errors for the canonical FoxESS catalog.
+
+    Legacy ranges are allowed and ignored. This validator is deliberately
+    read-only so it can run in CI before any generator writes outputs.
+    """
+    fox_root = production_root / "FoxESS"
+    errors: list[str] = []
+    if not fox_root.is_dir():
+        return [f"missing FoxESS root: {fox_root}"]
+    actual = {p.name for p in fox_root.iterdir() if p.is_dir()}
+    for range_name in CANONICAL_FOXESS_RANGES:
+        range_dir = fox_root / range_name
+        if range_name not in actual:
+            errors.append(f"missing canonical range: {range_name}")
+            continue
+        csvs = sorted((range_dir / "WebdynSunPM").glob("*.csv"))
+        inis = sorted((range_dir / "WebdynSun").glob("*.ini"))
+        if len(csvs) != 1:
+            errors.append(f"{range_name}: expected one WebdynSunPM CSV, found {len(csvs)}")
+        if len(inis) != 1:
+            errors.append(f"{range_name}: expected one WebdynSun INI, found {len(inis)}")
+        if csvs and inis and csvs[0].stem != inis[0].stem:
+            errors.append(f"{range_name}: CSV/INI stem mismatch")
+    return errors
+
 
 def _rows_to_csv_text(
     category: str,
@@ -442,6 +483,8 @@ def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
 
 
 __all__ = [
+    "CANONICAL_FOXESS_RANGES",
     "UPSTREAM_RANGE_SPECS",
     "generate_all_foxess_ranges",
+    "validate_foxess_catalog",
 ]
