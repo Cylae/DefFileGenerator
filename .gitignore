@@ -23,10 +23,7 @@ dist/
 # Isolated parallel worktrees
 .worktrees/
 
-# Generated files and stress-test outputs
-stress_test_data/output*.csv
-stress_test_data/*.log
-torture_test/output*.csv
+# Generated benchmark reports. Manual test batteries write under build/.
 benchmarks/results/
 scratch/
 

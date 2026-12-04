@@ -12,6 +12,7 @@ import os
 import sys
 import tempfile
 import time
+from pathlib import Path
 from typing import Any
 
 # Add project root to sys.path
@@ -21,6 +22,7 @@ if WORKSPACE_DIR not in sys.path:
 
 from DefFileGenerator.def_gen import Generator, GeneratorConfig, run_generator  # noqa: E402
 from DefFileGenerator.extractor import Extractor, peek_generator  # noqa: E402
+from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger("FullDocBattery")
@@ -34,9 +36,7 @@ EQUIPEMENTIERS_DIR = os.environ.get(
     else r"G:\My Drive\08092026\Equipementiers",
 )
 R_AND_D_DIR = r"G:\My Drive\08092026\DEF_PM_R&D"
-MARS_SOURCE = os.path.join(
-    WORKSPACE_DIR, "stress_test_data", "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
-)
+MARS_SOURCE = str(ProjectLayout(Path(WORKSPACE_DIR)).mars_workbook)
 if not os.path.exists(MARS_SOURCE):
     MARS_SOURCE = r"C:\Users\Cylae\Downloads\MarsLocalController_IO List_ModbusTCP_V7.0.xlsx" 
 

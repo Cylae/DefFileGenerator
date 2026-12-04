@@ -12,7 +12,11 @@ import hashlib
 import json
 from pathlib import Path
 
+import pytest
+
 from DefFileGenerator.io_utils import find_definition_file
+from DefFileGenerator.project_layout import ProjectLayout
+from scripts import import_and_organize_sources
 
 
 def test_sources_manifest_integrity():
@@ -43,6 +47,28 @@ def test_sources_manifest_integrity():
 
             actual_sha = hashlib.sha256(rel_path.read_bytes()).hexdigest()
             assert actual_sha == doc["sha256"], f"SHA-256 hash mismatch for {rel_path}"
+
+
+def test_regenerated_manifest_indexes_dyness_runtime_source(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    layout = ProjectLayout(tmp_path)
+    csv_path = layout.dyness_protocol
+    csv_path.parent.mkdir(parents=True)
+    raw = b"Address,Name\r\n100,Current\r\n"
+    csv_path.write_bytes(raw)
+
+    monkeypatch.setattr(import_and_organize_sources, "WORKSPACE_DIR", tmp_path)
+    monkeypatch.setattr(import_and_organize_sources, "SOURCES_DIR", layout.sources)
+    monkeypatch.setattr(import_and_organize_sources, "PRODUCTION_DIR", layout.production)
+    documents = import_and_organize_sources.scan_and_index_sources()
+
+    assert len(documents) == 1
+    source = documents[0]
+    assert source["document_id"] == "SRC-DYN-PROTOCOL-CSV"
+    assert tmp_path / source["relative_path"] == csv_path
+    assert source["sha256"] == hashlib.sha256(raw).hexdigest()
+    assert source["size_bytes"] == len(raw)
 
 
 def test_audit_log_trail_persistence():

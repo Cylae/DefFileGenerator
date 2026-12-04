@@ -1,6 +1,15 @@
+"""Generate disposable synthetic stress inputs alongside the test outputs."""
+
+import argparse
 import csv
-import os
 import random
+import sys
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from DefFileGenerator.tests.fixture_paths import BATTERY_OUTPUTS, FIXTURES
 
 try:
     import pandas as pd
@@ -13,7 +22,7 @@ except ImportError:
     HAS_LIBS = False
 
 
-def generate_stress_data(num_rows=1000):
+def generate_stress_data(num_rows: int = 1000) -> list[dict[str, str]]:
     types = [
         "U16",
         "I32_WB",
@@ -87,28 +96,28 @@ def generate_stress_data(num_rows=1000):
     return data
 
 
-def save_csv(data, path):
+def save_csv(data: list[dict[str, str]], path: str | Path) -> None:
     with open(path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=data[0].keys())
         writer.writeheader()
         writer.writerows(data)
 
 
-def save_excel(data, path):
+def save_excel(data: list[dict[str, str]], path: str | Path) -> None:
     if not HAS_LIBS:
         return
     df = pd.DataFrame(data)
     df.to_excel(path, index=False)
 
 
-def save_xml(data, path):
+def save_xml(data: list[dict[str, str]], path: str | Path) -> None:
     if not HAS_LIBS:
         return
     df = pd.DataFrame(data)
     df.to_xml(path, index=False)
 
 
-def save_pdf(data, path):
+def save_pdf(data: list[dict[str, str]], path: str) -> None:
     if not HAS_LIBS:
         return
     from reportlab.lib import colors
@@ -136,30 +145,25 @@ def save_pdf(data, path):
     doc.build(elements)
 
 
-def generate_xxe_payload(path):
-    # Malformed XML for security testing
-    payload = """<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE root [
-  <!ENTITY xxe SYSTEM "file:///etc/passwd">
-]>
-<root>
-  <row>
-    <Name>&xxe;</Name>
-    <Address>100</Address>
-    <Type>U16</Type>
-  </row>
-</root>"""
-    with open(path, "w") as f:
-        f.write(payload)
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=BATTERY_OUTPUTS / "generated-stress")
+    args = parser.parse_args()
+    output_dir = args.output_dir.resolve()
+    if output_dir.is_relative_to(FIXTURES):
+        parser.error("Choose an output directory outside the checked-in fixtures.")
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    data = generate_stress_data(5000)
+    save_csv(data, output_dir / "stress.csv")
+    if HAS_LIBS:
+        save_excel(data, output_dir / "stress.xlsx")
+        save_xml(data, output_dir / "stress.xml")
+        save_pdf(data, str(output_dir / "stress.pdf"))
+    else:
+        print("Excel, XML and PDF exports require the optional stress-generation dependencies.")
+    print(f"Stress test data generated in {output_dir}")
 
 
 if __name__ == "__main__":
-    os.makedirs("stress_test_data", exist_ok=True)
-    data = generate_stress_data(5000)
-    save_csv(data, "stress_test_data/stress.csv")
-    if HAS_LIBS:
-        save_excel(data, "stress_test_data/stress.xlsx")
-        save_xml(data, "stress_test_data/stress.xml")
-        save_pdf(data, "stress_test_data/stress.pdf")
-    generate_xxe_payload("stress_test_data/xxe.xml")
-    print("Stress test data generated in stress_test_data/")
+    main()

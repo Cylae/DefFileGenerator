@@ -17,12 +17,18 @@ import hashlib
 import json
 import os
 import shutil
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
-WORKSPACE_DIR = Path(__file__).resolve().parent.parent
-SOURCES_DIR = WORKSPACE_DIR / "sources"
-PRODUCTION_DIR = WORKSPACE_DIR / "production"
+WORKSPACE_DIR = Path(__file__).resolve().parents[1]
+if str(WORKSPACE_DIR) not in sys.path:
+    sys.path.insert(0, str(WORKSPACE_DIR))
+
+from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
+
+SOURCES_DIR = ProjectLayout(WORKSPACE_DIR).sources
+PRODUCTION_DIR = ProjectLayout(WORKSPACE_DIR).production
 NETWORK_SHARE = Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers")
 
 # Mapping configuration: (Network Relative Path, Local Relative Destination under sources/)
@@ -744,6 +750,33 @@ def scan_and_index_sources():
                 "indexed_at": datetime.now(UTC).isoformat(),
             }
             documents.append(doc_entry)
+
+    # The Dyness generator consumes this CSV directly from the manuals archive.
+    dyness = ProjectLayout(WORKSPACE_DIR).dyness_protocol
+    if dyness.is_file():
+        documents.append(
+            {
+                "document_id": "SRC-DYN-PROTOCOL-CSV",
+                "manufacturer": "Dyness",
+                "category": "Battery",
+                "range_or_family": "DH Series",
+                "title": "Dyness DH Series Modbus Protocol V2.2 CSV",
+                "filename": dyness.name,
+                "relative_path": dyness.relative_to(WORKSPACE_DIR).as_posix(),
+                "file_format": "CSV",
+                "size_bytes": dyness.stat().st_size,
+                "sha256": sha256_file(dyness),
+                "protocol_details": {},
+                "models_covered": ["DH200Y", "DH200F", "DH100F"],
+                "definitions_generated": [
+                    "BAT_Dyness_DH200Y.csv",
+                    "BAT_Dyness_DH200F.csv",
+                    "BAT_Dyness_DH100F.csv",
+                    "BAT_Dyness_DH_Series_Generic.csv",
+                ],
+                "indexed_at": datetime.now(UTC).isoformat(),
+            }
+        )
 
     # Sort documents by manufacturer, category, range, filename
     documents.sort(

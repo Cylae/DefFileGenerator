@@ -48,10 +48,6 @@ web_static_dir = os.path.join(REPO_ROOT, "web", "static")
 if os.path.isdir(web_static_dir):
     collected_datas.append((web_static_dir, os.path.join("web", "static")))
 
-web_templates_dir = os.path.join(REPO_ROOT, "web", "templates")
-if os.path.isdir(web_templates_dir):
-    collected_datas.append((web_templates_dir, os.path.join("web", "templates")))
-
 collected_binaries = []
 collected_hiddenimports = [
     "DefFileGenerator",
@@ -92,6 +88,7 @@ collected_hiddenimports = [
     "DefFileGenerator.mars_generator",
     "DefFileGenerator.pdf_parser",
     "DefFileGenerator.production_governor",
+    "DefFileGenerator.project_layout",
     "DefFileGenerator.report_generator",
     "DefFileGenerator.schneider_definitions_engine",
     "DefFileGenerator.sma_definitions_engine",

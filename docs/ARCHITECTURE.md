@@ -35,6 +35,8 @@ The diagram shows the maintenance workflow. CLI generators and manufacturer engi
 
 ## Storage and provenance
 
+The [project layout module](../DefFileGenerator/project_layout.py) resolves repository paths for the Web Studio and maintenance commands. The Web Studio serves one HTML page from `web/static/index.html`. Synthetic test inputs live with the tests. The manual battery scripts write their results under the ignored `build/test-batteries/` directory.
+
 The canonical catalog layout is `<root>/<Manufacturer>/<Range>/`. Each range can contain `WebdynSunPM/`, `WebdynSun/`, `sources/` and `VERSIONS.json`. Published historical profiles keep their original filenames in paired `Legacy_*` ranges and remain distinct during source refresh and Generic consolidation. [Directory taxonomy](DIRECTORY_TAXONOMY.md)
 
 The top-level `sources/` archive stores input documentation and includes a manifest with SHA-256 digests. The `sources/` directory inside a catalog range holds the local evidence for that range. A range README may record that the original manual was unavailable. The shared network location `\\WDN-FILES.WEBDYN.COM` is a read-only reference. Generated definitions, temporary files, and cache entries belong on local storage. [Source archive](../sources/README.md)

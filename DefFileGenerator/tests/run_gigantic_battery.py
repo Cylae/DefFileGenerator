@@ -1,72 +1,75 @@
+"""Exercise large local fixtures and report timings for the generator."""
+
+import argparse
 import logging
-import os
-import time
+import sys
+from pathlib import Path
+from time import perf_counter
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from defusedxml.common import DefusedXmlException
 
 from DefFileGenerator.def_gen import Generator, GeneratorConfig, run_generator
 from DefFileGenerator.extractor import Extractor
+from DefFileGenerator.tests.fixture_paths import BATTERY_OUTPUTS, STRESS_FIXTURES
 
 
-def run_gigantic_battery():
+def run_gigantic_battery(
+    output_dir: Path = BATTERY_OUTPUTS / "gigantic",
+    fixtures_dir: Path = STRESS_FIXTURES,
+) -> dict[str, float | int | str]:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    results = {}
+    output_dir.mkdir(parents=True, exist_ok=True)
+    results: dict[str, float | int | str] = {}
 
-    # 1. Performance test with 5000 rows CSV
-    start = time.time()
     config = GeneratorConfig(
-        input_file="stress_test_data/stress.csv",
-        output="stress_test_data/output.csv",
+        input_file=str(fixtures_dir / "stress.csv"),
         manufacturer="StressCorp",
         model="Gigantic3000",
-        address_offset=0,
     )
-    run_generator(config)
-    results["csv_performance_5000_rows"] = time.time() - start
+    for metric, file_name, offset in (
+        ("csv_performance_5000_rows", "output.csv", 0),
+        ("address_offset_stress", "output_offset.csv", -100),
+    ):
+        start = perf_counter()
+        config.address_offset = offset
+        config.output = str(output_dir / file_name)
+        if not run_generator(config):
+            raise RuntimeError(f"CSV generation failed for {metric}")
+        results[metric] = perf_counter() - start
 
-    # 2. Address offset with negative result
-    start = time.time()
-    config.address_offset = -100
-    config.output = "stress_test_data/output_offset.csv"
-    run_generator(config)
-    results["address_offset_stress"] = time.time() - start
-
-    # 3. Extraction stress tests
     extractor = Extractor()
+    for label, suffix, expected_size, extract in (
+        ("excel", "xlsx", 5000, extractor.extract_from_excel),
+        ("xml", "xml", 5000, extractor.extract_from_xml),
+        ("pdf", "pdf", 100, extractor.extract_from_pdf),
+    ):
+        fixture = fixtures_dir / f"stress.{suffix}"
+        if not fixture.is_file():
+            results[f"{label}_status"] = f"Input not available: {fixture}"
+            continue
+        start = perf_counter()
+        count = sum(1 for _ in extractor.map_and_clean(extract(str(fixture))))
+        if count == 0:
+            raise RuntimeError(f"No registers extracted from {fixture}")
+        results[f"{label}_extraction_{expected_size}_rows"] = perf_counter() - start
+        results[f"{label}_mapped_count"] = count
 
-    # Excel
-    if os.path.exists("stress_test_data/stress.xlsx"):
-        start = time.time()
-        raw = extractor.extract_from_excel("stress_test_data/stress.xlsx")
-        mapped = list(extractor.map_and_clean(raw))
-        results["excel_extraction_5000_rows"] = time.time() - start
-        results["excel_mapped_count"] = len(mapped)
-
-    # XML
-    if os.path.exists("stress_test_data/stress.xml"):
-        start = time.time()
-        raw = extractor.extract_from_xml("stress_test_data/stress.xml")
-        mapped = list(extractor.map_and_clean(raw))
-        results["xml_extraction_5000_rows"] = time.time() - start
-        results["xml_mapped_count"] = len(mapped)
-
-    # PDF
-    if os.path.exists("stress_test_data/stress.pdf"):
-        start = time.time()
-        raw = extractor.extract_from_pdf("stress_test_data/stress.pdf")
-        mapped = list(extractor.map_and_clean(raw))
-        results["pdf_extraction_100_rows"] = time.time() - start
-        results["pdf_mapped_count"] = len(mapped)
-
-    # 4. Security test (XXE)
+    security_fixture = STRESS_FIXTURES / "xxe.xml"
+    if not security_fixture.is_file():
+        raise FileNotFoundError(security_fixture)
     try:
-        raw = extractor.extract_from_xml("stress_test_data/xxe.xml")
-        # If it didn't crash or log error correctly, it's a concern
-        results["xxe_security_test"] = "Executed (Check logs for security blocks)"
-    except Exception as e:
-        results["xxe_security_test"] = f"Caught Exception: {e}"
+        for table in extractor.extract_from_xml(str(security_fixture)):
+            list(table)
+    except DefusedXmlException:
+        results["xxe_security_test"] = "Unsafe XML rejected"
+    else:
+        raise RuntimeError("The secure XML extractor accepted the restricted fixture")
 
-    # 5. Type normalization stress
     generator = Generator()
-    test_types = [
+    test_types = (
         "unsigned int 16 big endian",
         "float32 swap",
         "signed integer 64 word swap",
@@ -79,18 +82,27 @@ def run_gigantic_battery():
         "bits",
         "uint8",
         "double",
-    ]
-    start = time.time()
-    for _ in range(1000):  # Repeat to see if it's slow
-        for t in test_types:
-            generator.normalize_type(t)
-    results["type_normalization_12000_calls"] = time.time() - start
-
+    )
+    start = perf_counter()
+    for _ in range(1000):
+        for type_name in test_types:
+            generator.normalize_type(type_name)
+    results["type_normalization_12000_calls"] = perf_counter() - start
     return results
 
 
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=BATTERY_OUTPUTS / "gigantic")
+    parser.add_argument("--fixtures-dir", type=Path, default=STRESS_FIXTURES)
+    args = parser.parse_args()
+    try:
+        results = run_gigantic_battery(args.output_dir, args.fixtures_dir)
+    except (OSError, RuntimeError) as error:
+        parser.exit(1, f"{parser.prog}: {error}\n")
+    for metric, value in results.items():
+        print(f"{metric}: {value}")
+
+
 if __name__ == "__main__":
-    res = run_gigantic_battery()
-    print("\n--- GIGANTIC BATTERY RESULTS ---")
-    for k, v in res.items():
-        print(f"{k}: {v}")
+    main()

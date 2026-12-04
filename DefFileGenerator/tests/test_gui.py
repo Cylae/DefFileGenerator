@@ -17,6 +17,7 @@ from DefFileGenerator.gui import (
     DefFileGenApp,
     QueueLogHandler,
 )
+from DefFileGenerator.project_layout import PROJECT_LAYOUT
 
 
 class TestGUIComponents(unittest.TestCase):
@@ -346,10 +347,7 @@ class TestDefFileGenApp(unittest.TestCase):
 
     def test_excel_sheets_inspection_and_selector(self) -> None:
         """Verifies multi-sheet Excel inspection and automatic dropdown options."""
-        repo_root = Path(__file__).resolve().parent.parent.parent
-        mars_file = (
-            repo_root / "stress_test_data" / "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
-        )
+        mars_file = PROJECT_LAYOUT.mars_workbook
         tmp_dir_ctx = None
         try:
             if not mars_file.exists():
