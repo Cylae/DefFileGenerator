@@ -220,6 +220,46 @@ class SolarEdgeDefinitionsEngine:
                 "MET_SolarEdge_SE-MTR-3Y-400V-A.csv",
                 "MET_SolarEdge_SE-MTR-3Y-400V-A.csv",
             ),
+            # Canonical production ranges retained outside the original eight
+            # certification recipes.  These profiles are resolved from the
+            # checked-in definition tree and therefore remain reproducible
+            # without consulting the protected network share.
+            (
+                "SE33.3K",
+                "Inverter",
+                "INV_SolarEdge_SE33.3K_Generic.csv",
+                "INV_SolarEdge_SE33.3K_Generic.csv",
+            ),
+            (
+                "FromIndia",
+                "Inverter",
+                "INV_SolarEdge_FromIndia_Generic.csv",
+                "INV_SolarEdge_FromIndia.csv",
+            ),
+            (
+                "Modbus",
+                "Inverter",
+                "INV_SolarEdge_Modbus_Generic.csv",
+                "INV_SolarEdge_Modbus_Sunspec.csv",
+            ),
+            (
+                "Sunspec",
+                "Inverter",
+                "INV_SolarEdge_Sunspec_Generic.csv",
+                "INV_SolarEdge_Sunspec.csv",
+            ),
+            (
+                "STEPGUIDEL_SunSpec",
+                "Inverter",
+                "INV_SolarEdge_STEPGUIDEL_SunSpec_Generic.csv",
+                "INV_SolarEdge_STEPGUIDEL_SunSpec_Generic.csv",
+            ),
+            (
+                "EnhancedPowerControlBlock",
+                "Inverter",
+                "INV_SolarEdge_EnhancedPowerControlBlock_Generic.csv",
+                "OTH_SolarEdge_EnhancedPowerControlBlock.csv",
+            ),
         ]
 
         for model_key, category, out_name, src_name in specs:

@@ -32,6 +32,12 @@ def test_solaredge_models_coverage(solaredge_models: dict) -> None:
         "ActivePowerControl",
         "SE_Series",
         "SE-MTR-3Y-400V-A",
+        "SE33.3K",
+        "FromIndia",
+        "Modbus",
+        "Sunspec",
+        "STEPGUIDEL_SunSpec",
+        "EnhancedPowerControlBlock",
     }
     assert expected_models.issubset(set(solaredge_models.keys()))
 
