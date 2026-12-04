@@ -159,3 +159,19 @@ Phase A remains INCOMPLETE_REWORK. Phase B remains complete as a design. The int
 The Carlo Gavazzi EM210 publication, compatibility and staging targets now match. The local manufacturer protocol (Rev. 4, page 3) establishes that functions 03 and 04 expose the same values. The previous staging halves repeated the same addresses using function 04 and U16, including 89 rows with a different value type. The mirrors now retain the production function 03 profile and its paired INI. The Huawei SmartLogger inverter compatibility mirror is stored in a standalone range so source refresh and consolidating the logger profile preserve the inverter filename and evidence.
 
 `python -m pytest -q --tb=short -p no:cacheprovider --basetemp <temp>/dfi-em210-targeted DefFileGenerator/tests/test_carlogavazzi_definitions_suite.py DefFileGenerator/tests/test_versioning.py DefFileGenerator/tests/test_paired_catalog_metadata.py` returned EXECUTED_PASS with 18 tests.
+
+### GitHub review checkpoint
+
+The integrated releases are published for review in [draft PR #729](https://github.com/Cylae/DefFileGenerator/pull/729), based on `main`. Validation ran with network-share tests disabled. The catalog code and data remained local during verification, and the shared source library was treated as read-only.
+
+| Check | State | Observed result |
+| --- | --- | --- |
+| `python -m pytest -q --tb=short --basetemp <temp>/dfi-release-validation --cov=DefFileGenerator --cov=web --cov-report=term --cov-report=xml` | EXECUTED_FAIL | 5,070 passed, five failed, five skipped, four warnings, and 581 passing subtests in 333.60 seconds. Line coverage 76.71% and branch coverage 70.95%. The full run began at `cebdd451`, before the EM210 follow-up. |
+| Final catalog regression shard at `015c2ade` | EXECUTED_FAIL | 53 passed and four failed in 25.20 seconds. Carlo Gavazzi and both FoxESS checks passed. The remaining mirror assertions are ABB, Huawei, Kaco, and Sungrow. The exact test list and failures are recorded in `dfi-post-push.log` in the local temp directory. |
+| `python scripts/validate_production.py` | EXECUTED_PASS | 1,238 of 1,238 production pairs at `015c2ade`. |
+| `ruff check DefFileGenerator scripts web`; `ruff format --check --output-format concise DefFileGenerator scripts web`; `mypy DefFileGenerator web`; `bandit -r DefFileGenerator web -ll -q`; `uv lock --check --offline` | EXECUTED_PASS | 221 files checked for format, 203 source files type checked with repository settings, and 61 dependencies resolved. |
+| `python -m pip check`; `uv build --project <integration> --python <installed-python> --no-build-isolation --offline --out-dir <temp>/dfi-release-dist` | EXECUTED_PASS | No broken requirements. The final implementation built the 0.5.0 wheel and sdist. |
+| `python -m mypy --strict DefFileGenerator web` | EXECUTED_FAIL | 1,526 errors in 104 files across 203 checked source files. |
+| Webdyn consumer import, physical-device interoperability and absent R&D reference | EXTERNALLY_BLOCKED | The verification environment does not provide an applicable consumer, device setup or R&D Huawei V4 reference. |
+
+The reusable source matches for the remaining mirrors still require model and variant confirmation. Phase A remains INCOMPLETE_REWORK. Phase B remains complete as a design. The draft stays open while the release gates for `main` remain unresolved.
