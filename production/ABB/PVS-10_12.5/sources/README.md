@@ -15,8 +15,8 @@ Source documentation and traceability manifest for **ABB / PVS-10_12.5**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_ABB_PVS-10_12.5_Generic.ini` | `WebdynSun` | `v1.0.1` | 963 | `c4dc5829a64c7a1a` |
-| `WebdynSunPM/INV_ABB_PVS-10_12.5_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 963 | `c5ecc269c34e84f6` |
+| `WebdynSun/INV_ABB_PVS-10_12.5_Generic.ini` | `WebdynSun` | `v1.0.3` | 963 | `c4dc5829a64c7a1a` |
+| `WebdynSunPM/INV_ABB_PVS-10_12.5_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 963 | `c5ecc269c34e84f6` |
 
 ## Generated Definition Files
 

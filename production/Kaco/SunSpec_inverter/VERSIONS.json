@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Kaco",
   "range": "SunSpec_inverter",
-  "updated_at": "2026-11-27T12:59:46+00:00",
+  "updated_at": "2026-12-04T14:57:53+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Kaco_SunSpec_inverter_Generic.csv": {
       "file": "WebdynSunPM/INV_Kaco_SunSpec_inverter_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "sha256": "a5958923377cf7b0915b50e6e7bb04e573f52561b66144facdf9528e07e7dcde",
       "size_bytes": 48936,
       "register_count": 908,
-      "updated_at": "2026-11-27T12:59:46+00:00",
+      "updated_at": "2026-12-04T14:57:53+00:00",
       "sources": [],
       "history": [
         {
@@ -30,17 +30,33 @@
           "register_count": 908,
           "updated_at": "2026-11-27T12:59:46+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "4e931a0d4fca3c9bd273c0f786593fee872524e9c09315ceb6aaff1566c72dbc",
+          "size_bytes": 49216,
+          "register_count": 908,
+          "updated_at": "2026-12-04T14:37:34+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "a5958923377cf7b0915b50e6e7bb04e573f52561b66144facdf9528e07e7dcde",
+          "size_bytes": 48936,
+          "register_count": 908,
+          "updated_at": "2026-12-04T14:57:53+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_Kaco_SunSpec_inverter_Generic.ini": {
       "file": "WebdynSun/INV_Kaco_SunSpec_inverter_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "sha256": "de7321da08370d7c79e60e2881f343ab54d5cee3386b7de031af2a103e42e1ad",
       "size_bytes": 36275,
       "register_count": 902,
-      "updated_at": "2026-11-27T12:59:46+00:00",
+      "updated_at": "2026-12-04T14:57:53+00:00",
       "sources": [],
       "history": [
         {
@@ -57,6 +73,22 @@
           "size_bytes": 36275,
           "register_count": 902,
           "updated_at": "2026-11-27T12:59:46+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "9eb557b2d0266470e73c78f8098cf512dee50ff3b4d831845989d054b5d8589f",
+          "size_bytes": 36555,
+          "register_count": 902,
+          "updated_at": "2026-12-04T14:37:34+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "de7321da08370d7c79e60e2881f343ab54d5cee3386b7de031af2a103e42e1ad",
+          "size_bytes": 36275,
+          "register_count": 902,
+          "updated_at": "2026-12-04T14:57:53+00:00",
           "sources": []
         }
       ]

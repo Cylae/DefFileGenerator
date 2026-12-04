@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Monichek",
   "range": "CombinerBox",
-  "updated_at": "2026-11-26T09:21:00+00:00",
+  "updated_at": "2026-12-04T14:57:55+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/OTH_Monichek_CombinerBox_Generic.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/OTH_Monichek_CombinerBox_Generic.ini": {
       "file": "WebdynSun/OTH_Monichek_CombinerBox_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "sha256": "8aae961505b7113906461b0418462e0dc71c9dea0df10888dbe067dd4db2f6d7",
       "size_bytes": 31088,
       "register_count": 524,
-      "updated_at": "2026-11-26T09:21:00+00:00",
+      "updated_at": "2026-12-04T14:57:55+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,22 @@
           "size_bytes": 31088,
           "register_count": 524,
           "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "7cbac2eb2f88887f5e5bedf600414507f2f03c117b06b7e1f4129cb65cf31256",
+          "size_bytes": 31200,
+          "register_count": 524,
+          "updated_at": "2026-12-04T14:37:40+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "8aae961505b7113906461b0418462e0dc71c9dea0df10888dbe067dd4db2f6d7",
+          "size_bytes": 31088,
+          "register_count": 524,
+          "updated_at": "2026-12-04T14:57:55+00:00",
           "sources": []
         }
       ]

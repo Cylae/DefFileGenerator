@@ -6,7 +6,7 @@ Source documentation and traceability manifest for **Cefem / DEF_InverterTrioSun
 
 | Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
 |---|---:|---|---|---|
-| `DEF_InverterTrioSun36KVA(FichierFourniParCEFEM).CSV` | 3448 | `03d310cb6991412abd0c265d4157725880d50a3461364c704b319cb6275b8b13` | `WebdynSunPM/INV_Cefem_DEF_InverterTrioSun36KVA_Generic.csv` | `WebdynSun/INV_Cefem_DEF_InverterTrioSun36KVA_Generic.ini` |
+| `DEF_InverterTrioSun36KVA(FichierFourniParCEFEM).CSV` | 3504 | `89783d74720e9f185d9a0ce2f6d7f31811514860581acae313203efd5a9e07ca` | `WebdynSunPM/INV_Cefem_DEF_InverterTrioSun36KVA_Generic.csv` | `WebdynSun/INV_Cefem_DEF_InverterTrioSun36KVA_Generic.ini` |
 
 ## File Versioning (`VERSIONS.json`)
 
@@ -24,4 +24,4 @@ Source documentation and traceability manifest for **Cefem / DEF_InverterTrioSun
 
 | File | Size (bytes) | SHA-256 |
 |---|---:|---|
-| `DEF_InverterTrioSun36KVA(FichierFourniParCEFEM).CSV` | 3448 | `03d310cb6991412abd0c265d4157725880d50a3461364c704b319cb6275b8b13` |
+| `DEF_InverterTrioSun36KVA(FichierFourniParCEFEM).CSV` | 3504 | `89783d74720e9f185d9a0ce2f6d7f31811514860581acae313203efd5a9e07ca` |

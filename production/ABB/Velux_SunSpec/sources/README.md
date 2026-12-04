@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **ABB / Velux_SunSpec**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_ABB_Velux_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.1` | 1103 | `b765b33c532e5d74` |
-| `WebdynSunPM/INV_ABB_Velux_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1109 | `621739cd54f8aa91` |
+| `WebdynSun/INV_ABB_Velux_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.3` | 1103 | `b765b33c532e5d74` |
+| `WebdynSunPM/INV_ABB_Velux_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 1109 | `621739cd54f8aa91` |
 
 ## Generated Definition Files
 

@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Delta / MODBUS_DELTA**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Delta_MODBUS_DELTA_Generic.ini` | `WebdynSun` | `v1.0.1` | 660 | `c92851e2ad0776d1` |
-| `WebdynSunPM/INV_Delta_MODBUS_DELTA_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 666 | `a06d5e1048ef4d93` |
+| `WebdynSun/INV_Delta_MODBUS_DELTA_Generic.ini` | `WebdynSun` | `v1.0.3` | 660 | `c92851e2ad0776d1` |
+| `WebdynSunPM/INV_Delta_MODBUS_DELTA_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 666 | `a06d5e1048ef4d93` |
 
 ## Generated Definition Files
 

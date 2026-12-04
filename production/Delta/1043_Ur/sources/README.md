@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Delta / 1043_Ur**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Delta_1043_Ur_Generic.ini` | `WebdynSun` | `v1.0.1` | 898 | `83a09f2de9b20706` |
-| `WebdynSunPM/INV_Delta_1043_Ur_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 904 | `8be914897ff68b37` |
+| `WebdynSun/INV_Delta_1043_Ur_Generic.ini` | `WebdynSun` | `v1.0.3` | 898 | `83a09f2de9b20706` |
+| `WebdynSunPM/INV_Delta_1043_Ur_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 904 | `8be914897ff68b37` |
 
 ## Generated Definition Files
 

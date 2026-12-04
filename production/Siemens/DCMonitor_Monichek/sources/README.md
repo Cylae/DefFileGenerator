@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Siemens / DCMonitor_Moniche
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Siemens_DCMonitor_Monichek_Generic.ini` | `WebdynSun` | `v1.0.0` | 6292 | `eb808494a198f210` |
+| `WebdynSun/OTH_Siemens_DCMonitor_Monichek_Generic.ini` | `WebdynSun` | `v1.0.2` | 6292 | `eb808494a198f210` |
 | `WebdynSunPM/OTH_Siemens_DCMonitor_Monichek_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 6292 | `0b10976ad72ca730` |
 
 ## Generated Definition Files

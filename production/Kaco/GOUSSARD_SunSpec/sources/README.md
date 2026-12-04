@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Kaco / GOUSSARD_SunSpec**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Kaco_GOUSSARD_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.1` | 621 | `9ee1dd56d4d2186b` |
-| `WebdynSunPM/INV_Kaco_GOUSSARD_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 627 | `f0f7ebd864bcd121` |
+| `WebdynSun/INV_Kaco_GOUSSARD_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.3` | 621 | `9ee1dd56d4d2186b` |
+| `WebdynSunPM/INV_Kaco_GOUSSARD_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 627 | `f0f7ebd864bcd121` |
 
 ## Generated Definition Files
 

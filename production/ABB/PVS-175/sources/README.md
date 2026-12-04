@@ -15,8 +15,8 @@ Source documentation and traceability manifest for **ABB / PVS-175**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_ABB_PVS-175_Generic.ini` | `WebdynSun` | `v1.0.1` | 1068 | `52fa2348ec8a7fdf` |
-| `WebdynSunPM/INV_ABB_PVS-175_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1068 | `dc9047f1864d5d2c` |
+| `WebdynSun/INV_ABB_PVS-175_Generic.ini` | `WebdynSun` | `v1.0.3` | 1068 | `52fa2348ec8a7fdf` |
+| `WebdynSunPM/INV_ABB_PVS-175_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 1068 | `dc9047f1864d5d2c` |
 
 ## Generated Definition Files
 

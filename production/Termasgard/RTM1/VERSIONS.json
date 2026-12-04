@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Termasgard",
   "range": "RTM1",
-  "updated_at": "2026-11-27T12:59:49+00:00",
+  "updated_at": "2026-12-04T14:58:02+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/SEN_Termasgard_RTM1_Generic.csv": {
@@ -36,11 +36,11 @@
     "WebdynSun/SEN_Termasgard_RTM1_Generic.ini": {
       "file": "WebdynSun/SEN_Termasgard_RTM1_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "sha256": "14ac2c5351cb98e7584f22895485e00a6c1d555b18dd76faa60a794fe0a4fa6f",
       "size_bytes": 614,
       "register_count": 5,
-      "updated_at": "2026-11-27T12:59:49+00:00",
+      "updated_at": "2026-12-04T14:58:02+00:00",
       "sources": [],
       "history": [
         {
@@ -57,6 +57,22 @@
           "size_bytes": 614,
           "register_count": 5,
           "updated_at": "2026-11-27T12:59:49+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "0e099b115d971ee48896befa30e16f3ac90c37070aba3618a2a257fa4d251650",
+          "size_bytes": 614,
+          "register_count": 5,
+          "updated_at": "2026-12-04T14:37:54+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "14ac2c5351cb98e7584f22895485e00a6c1d555b18dd76faa60a794fe0a4fa6f",
+          "size_bytes": 614,
+          "register_count": 5,
+          "updated_at": "2026-12-04T14:58:02+00:00",
           "sources": []
         }
       ]

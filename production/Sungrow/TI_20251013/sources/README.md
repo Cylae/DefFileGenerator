@@ -13,7 +13,7 @@ Source documentation and traceability manifest for **Sungrow / TI_20251013**.
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
 | `WebdynSun/COM_Sungrow_TI_20251013_Generic.ini` | `WebdynSun` | `v1.0.1` | 2071 | `2117141a698c5f13` |
-| `WebdynSunPM/COM_Sungrow_TI_20251013_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 2071 | `d8278c484de2912c` |
+| `WebdynSunPM/COM_Sungrow_TI_20251013_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 2071 | `d8278c484de2912c` |
 
 ## Generated Definition Files
 

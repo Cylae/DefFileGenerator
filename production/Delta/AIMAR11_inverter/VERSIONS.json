@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Delta",
   "range": "AIMAR11_inverter",
-  "updated_at": "2026-11-27T12:59:44+00:00",
+  "updated_at": "2026-12-04T14:57:46+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Delta_AIMAR11_inverter_Generic.csv": {
       "file": "WebdynSunPM/INV_Delta_AIMAR11_inverter_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "sha256": "da7d3ac96f4a2d27f95335254e5144f6b30d95141f2534a74ff6e97a898895ad",
       "size_bytes": 15805,
       "register_count": 301,
-      "updated_at": "2026-11-27T12:59:44+00:00",
+      "updated_at": "2026-12-04T14:57:46+00:00",
       "sources": [],
       "history": [
         {
@@ -30,17 +30,33 @@
           "register_count": 301,
           "updated_at": "2026-11-27T12:59:44+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "9b67bda87d451f1655575375955cf58ff7bf80e73accda9451c53f5d0b11e76c",
+          "size_bytes": 15829,
+          "register_count": 301,
+          "updated_at": "2026-12-04T14:37:21+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "da7d3ac96f4a2d27f95335254e5144f6b30d95141f2534a74ff6e97a898895ad",
+          "size_bytes": 15805,
+          "register_count": 301,
+          "updated_at": "2026-12-04T14:57:46+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_Delta_AIMAR11_inverter_Generic.ini": {
       "file": "WebdynSun/INV_Delta_AIMAR11_inverter_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "sha256": "bdca1e5ac7802b6c96dc3dd269249aa52a84e1542dbf248941d5dc35728be8cd",
       "size_bytes": 13853,
       "register_count": 301,
-      "updated_at": "2026-11-27T12:59:44+00:00",
+      "updated_at": "2026-12-04T14:57:46+00:00",
       "sources": [],
       "history": [
         {
@@ -57,6 +73,22 @@
           "size_bytes": 13853,
           "register_count": 301,
           "updated_at": "2026-11-27T12:59:44+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "283f29442cc0efc4f27332c0acce86e02d99a2b92b01b4e353b6b542f186ccdf",
+          "size_bytes": 13877,
+          "register_count": 301,
+          "updated_at": "2026-12-04T14:37:21+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "bdca1e5ac7802b6c96dc3dd269249aa52a84e1542dbf248941d5dc35728be8cd",
+          "size_bytes": 13853,
+          "register_count": 301,
+          "updated_at": "2026-12-04T14:57:46+00:00",
           "sources": []
         }
       ]

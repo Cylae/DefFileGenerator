@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "ABB",
   "range": "PVI-50_60",
-  "updated_at": "2026-11-27T12:59:43+00:00",
+  "updated_at": "2026-12-04T14:57:45+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_ABB_PVI-50_60_Generic.csv": {
       "file": "WebdynSunPM/INV_ABB_PVI-50_60_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "sha256": "89c210206007c0a56ad4718bc8afbd9406faad3f920b9cd1dd3dfe97b3f5e3fc",
       "size_bytes": 54289,
       "register_count": 1060,
-      "updated_at": "2026-11-27T12:59:43+00:00",
+      "updated_at": "2026-12-04T14:57:45+00:00",
       "sources": [],
       "history": [
         {
@@ -30,17 +30,33 @@
           "register_count": 1060,
           "updated_at": "2026-11-27T12:59:43+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "895dc6d7406c568a5005b1e9b3ce732dc1197f723da80e8b2cc33fe597d4b980",
+          "size_bytes": 54601,
+          "register_count": 1060,
+          "updated_at": "2026-12-04T14:37:14+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "89c210206007c0a56ad4718bc8afbd9406faad3f920b9cd1dd3dfe97b3f5e3fc",
+          "size_bytes": 54289,
+          "register_count": 1060,
+          "updated_at": "2026-12-04T14:57:45+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_ABB_PVI-50_60_Generic.ini": {
       "file": "WebdynSun/INV_ABB_PVI-50_60_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "sha256": "971ed69a26377dd217b8f3b512020e52e5fb35ac610d211d7b155ba939bd92e1",
       "size_bytes": 41200,
       "register_count": 1060,
-      "updated_at": "2026-11-27T12:59:43+00:00",
+      "updated_at": "2026-12-04T14:57:45+00:00",
       "sources": [],
       "history": [
         {
@@ -57,6 +73,22 @@
           "size_bytes": 41200,
           "register_count": 1060,
           "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "cdf48270b920fe50c5b9b6b529548df73443b33c909ccbae3188a346df872f11",
+          "size_bytes": 41512,
+          "register_count": 1060,
+          "updated_at": "2026-12-04T14:37:14+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "971ed69a26377dd217b8f3b512020e52e5fb35ac610d211d7b155ba939bd92e1",
+          "size_bytes": 41200,
+          "register_count": 1060,
+          "updated_at": "2026-12-04T14:57:45+00:00",
           "sources": []
         }
       ]

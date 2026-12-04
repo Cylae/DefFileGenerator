@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Kaco / MOURLON_SunSpec**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Kaco_MOURLON_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.1` | 691 | `20d23bb587758653` |
-| `WebdynSunPM/INV_Kaco_MOURLON_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 697 | `27fda84255ee6233` |
+| `WebdynSun/INV_Kaco_MOURLON_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.3` | 691 | `20d23bb587758653` |
+| `WebdynSunPM/INV_Kaco_MOURLON_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 697 | `27fda84255ee6233` |
 
 ## Generated Definition Files
 

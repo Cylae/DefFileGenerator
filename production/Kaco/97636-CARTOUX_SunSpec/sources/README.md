@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Kaco / 97636-CARTOUX_SunSpe
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Kaco_97636-CARTOUX_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.1` | 922 | `418f200a2bef4f1d` |
-| `WebdynSunPM/INV_Kaco_97636-CARTOUX_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 928 | `50951dd78297331f` |
+| `WebdynSun/INV_Kaco_97636-CARTOUX_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.3` | 922 | `418f200a2bef4f1d` |
+| `WebdynSunPM/INV_Kaco_97636-CARTOUX_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 928 | `50951dd78297331f` |
 
 ## Generated Definition Files
 

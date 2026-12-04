@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Advantech",
   "range": "6224",
-  "updated_at": "2026-11-26T09:20:56+00:00",
+  "updated_at": "2026-12-04T14:57:45+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/OTH_Advantech_6224_Generic.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/OTH_Advantech_6224_Generic.ini": {
       "file": "WebdynSun/OTH_Advantech_6224_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "sha256": "cfa54d898140e99108f9995f8cfb492559dfb204c1b899c967ce972d6c9191e9",
       "size_bytes": 2186,
       "register_count": 36,
-      "updated_at": "2026-11-26T09:20:56+00:00",
+      "updated_at": "2026-12-04T14:57:45+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,22 @@
           "size_bytes": 2186,
           "register_count": 36,
           "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f0a109150915a26699db413e5d54579d88511cb60c2f331488ce9d8b30d4dff1",
+          "size_bytes": 2186,
+          "register_count": 36,
+          "updated_at": "2026-12-04T14:37:17+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "cfa54d898140e99108f9995f8cfb492559dfb204c1b899c967ce972d6c9191e9",
+          "size_bytes": 2186,
+          "register_count": 36,
+          "updated_at": "2026-12-04T14:57:45+00:00",
           "sources": []
         }
       ]

@@ -8,14 +8,14 @@ Source documentation and traceability manifest for **FoxESS / P3_H3_Pro**.
 |---|---:|---|---|---|
 | `FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf` | 2212603 | `2b1642aa345db58c00206237d051cd6a4098ba234c1333088b89c16378bd4b59` | `WebdynSunPM/INV_FoxESS_P3_H3_Pro_Generic.csv` | `WebdynSun/INV_FoxESS_P3_H3_Pro_Generic.ini` |
 | `FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf` | 224052 | `88854af0b5861fdf6d810df7321a3b90205a1c667a40ec31f5cbb562480062fb` | `WebdynSunPM/INV_FoxESS_P3_H3_Pro_Generic.csv` | `WebdynSun/INV_FoxESS_P3_H3_Pro_Generic.ini` |
-| `RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md` | 5396 | `4389c5f1f2d6b4b1715a167fbf0924d05a7c313cefbb7e45d33f26599f672238` | `WebdynSunPM/INV_FoxESS_P3_H3_Pro_Generic.csv` | `WebdynSun/INV_FoxESS_P3_H3_Pro_Generic.ini` |
+| `RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md` | 5311 | `9fb69927dda4a1a4678b3ead23d0b738440010dffde2386016136ee6bf41887c` | `WebdynSunPM/INV_FoxESS_P3_H3_Pro_Generic.csv` | `WebdynSun/INV_FoxESS_P3_H3_Pro_Generic.ini` |
 
 ## File Versioning (`VERSIONS.json`)
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
 | `WebdynSun/INV_FoxESS_P3_H3_Pro_Generic.ini` | `WebdynSun` | `v1.0.5` | 1280 | `27bfbbe1e7dc4039` |
-| `WebdynSunPM/INV_FoxESS_P3_H3_Pro_Generic.csv` | `WebdynSunPM` | `v1.0.5` | 1280 | `5a3eb1d31e778b9e` |
+| `WebdynSunPM/INV_FoxESS_P3_H3_Pro_Generic.csv` | `WebdynSunPM` | `v1.0.7` | 1280 | `5a3eb1d31e778b9e` |
 
 ## Generated Definition Files
 
@@ -28,7 +28,7 @@ Source documentation and traceability manifest for **FoxESS / P3_H3_Pro**.
 |---|---:|---|
 | `FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf` | 2212603 | `2b1642aa345db58c00206237d051cd6a4098ba234c1333088b89c16378bd4b59` |
 | `FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf` | 224052 | `88854af0b5861fdf6d810df7321a3b90205a1c667a40ec31f5cbb562480062fb` |
-| `RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md` | 5396 | `4389c5f1f2d6b4b1715a167fbf0924d05a7c313cefbb7e45d33f26599f672238` |
+| `RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md` | 5311 | `9fb69927dda4a1a4678b3ead23d0b738440010dffde2386016136ee6bf41887c` |
 
 ## Technical Documentation & Unified Architecture
 
