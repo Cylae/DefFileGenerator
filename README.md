@@ -75,7 +75,7 @@ The **v0.5.0** release delivers full runtime optimization, zero-warning CLI exec
 
 - ⚡ **Core Performance, Zero-Warning Startup & Web Studio Caching**:
   - Removed the eager `batch_parser` <-> `main` circular import (`python -W error::RuntimeWarning -m DefFileGenerator.main --version` exits cleanly with zero warnings).
-  - Replaced unpruned `.rglob(...)` traversals with `iter_definition_csvs` / `find_definition_file` across core engines, scripts, tests, and `web/app.py`, accelerating `scripts/validate_production.py` across the production catalog (**1,238 production CSV/INI pairs**) with zero log spam.
+  - Replaced unpruned `.rglob(...)` traversals with `iter_definition_csvs` / `find_definition_file` across core engines, scripts, tests, and `web/app.py`, accelerating `scripts/validate_production.py` across the production catalog (**1,244 production CSV/INI pairs across 137 manufacturers**) with zero log spam.
   - Added thread-safe, mtime-validated in-memory catalog caching in `web/app.py` (`~6–8.5x` faster warm `/api/library` responses).
 - 📦 **Hardened PyInstaller Bundling, Dependency Security & Test Coverage**:
   - Updated `DefFileGenerator.spec` to include all **54** runtime modules, `web`/`web.app`, `web/static`, `lxml`, and `pydantic` with automated AST regression tests (`test_build_exe.py`).
@@ -850,7 +850,8 @@ node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js
 | 📋 **[`docs/input-format.md`](docs/input-format.md)** | Technical reference for input columns, BITS compound rules, and data types. |
 | 🏛️ **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** | Global system architecture, 5 functional domains taxonomy, data-flow diagrams, and governance rules. |
 | 🔌 **[`docs/WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md`](docs/WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md)** | Complete WebdynSunPM hardware wiring guide (`Tx-/Tx+/Rx-/Rx+/Ω`), multi-bus RS-485, TCP, and field troubleshooting. |
-| 🗺️ **[`docs/WIRING_DIAGRAMS_CATALOG.md`](docs/WIRING_DIAGRAMS_CATALOG.md)** | Complete catalog of **15 HD CAD wiring plates** and **45+ manufacturers** (meters, weather sensors, inverters, gateways `:502`, BESS). |
+| 🗺️ **[`docs/WIRING_DIAGRAMS_CATALOG.md`](docs/WIRING_DIAGRAMS_CATALOG.md)** | Complete catalog of **21 HD CAD wiring plates** + **1,244 per-range topology diagrams** covering meters, weather/soiling sensors, inverters, EVSE, gateways `:502`, and BESS. |
+| 📚 **[`docs/MANUFACTURERS_SOURCES_CATALOG.md`](docs/MANUFACTURERS_SOURCES_CATALOG.md)** | Authoritative source provenance catalog covering **100% of all 137 manufacturers** (`1,244` ranges) linked to `sources/MANIFEST.json` (`112` SHA-256 archived documents) and `production/SOURCES.md`. |
 | 🗂️ **[`docs/PROJECT_ORGANIZATION.md`](docs/PROJECT_ORGANIZATION.md)** | Uniform `<Manufacturer>/<Range>/{WebdynSunPM, WebdynSun, sources, VERSIONS.json}` spec & `.csv`/`.ini` formats. |
 | 🗺️ **[`docs/DIRECTORY_TAXONOMY.md`](docs/DIRECTORY_TAXONOMY.md)** | Detailed repository layout mapping and purpose of every directory. |
 | **[Discovery specification](docs/audit/autonomous-modbus-discovery.md)** | Current scope, future integration contracts, and acceptance rules. |

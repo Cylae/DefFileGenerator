@@ -1,6 +1,8 @@
-# Per-range wiring-overview illustrations
+# Per-Range Wiring Overview Illustrations
 
-These generated PNGs are navigation and cabling-overview illustrations. They are not a substitute for the manufacturer pinout manual; each image repeats that warning.
+Deterministic topology and cabling-overview PNGs for all **1244** certified `production/` definitions. They distinguish **Modbus TCP (:502)**, **Modbus RTU RS-485**, and **Environmental Sensor RS-485 + DC PSU** topologies and surface verified vendor commissioning hints. They are not a substitute for the official manufacturer terminal pinout manual; each image repeats that warning.
+
+For high-resolution 2800×1640 CAD pinout plates (21 sheets), see [docs/WIRING_DIAGRAMS_CATALOG.md](../../WIRING_DIAGRAMS_CATALOG.md).
 
 - [ABB/10.5/WebdynSunPM/INV_ABB_10.5_Generic.csv](./ABB__10.5__WebdynSunPM__INV_ABB_10.5_Generic_3d867403d1.png)
 - [ABB/AURORA_CENTRAL/WebdynSunPM/INV_ABB_AURORA_CENTRAL_Generic.csv](./ABB__AURORA_CENTRAL__WebdynSunPM__INV_ABB_AURORA_CENTRAL_Generic_0a52d72c4a.png)
@@ -256,6 +258,7 @@ These generated PNGs are navigation and cabling-overview illustrations. They are
 - [Dyness/Legacy_DH100F/WebdynSunPM/BAT_Dyness_DH100F.csv](./Dyness__Legacy_DH100F__WebdynSunPM__BAT_Dyness_DH100F_2704595acc.png)
 - [Dyness/Legacy_DH200Y/WebdynSunPM/BAT_Dyness_DH200Y.csv](./Dyness__Legacy_DH200Y__WebdynSunPM__BAT_Dyness_DH200Y_997ca662fd.png)
 - [Eastron/Legacy_SMART-X96-5E/WebdynSunPM/INV_Eastron_SMART-X96-5E.csv](./Eastron__Legacy_SMART-X96-5E__WebdynSunPM__INV_Eastron_SMART-X96-5E_9613dc51b1.png)
+- [Eastron/SDM630_Modbus_V2/WebdynSunPM/MET_Eastron_SDM630_Modbus_V2_Generic.csv](./Eastron__SDM630_Modbus_V2__WebdynSunPM__MET_Eastron_SDM630_Modbus_V2_Generic_358b121acc.png)
 - [Eastron/SMART-X96-5E/WebdynSunPM/INV_Eastron_SMART-X96-5E_Generic.csv](./Eastron__SMART-X96-5E__WebdynSunPM__INV_Eastron_SMART-X96-5E_Generic_8d2a9b629e.png)
 - [EcoAdapt/Legacy_MODBUS_PowerElec6/WebdynSunPM/MET_EcoAdapt_MODBUS_PowerElec6.csv](./EcoAdapt__Legacy_MODBUS_PowerElec6__WebdynSunPM__MET_EcoAdapt_MODBUS_PowerElec6_276595f6b4.png)
 - [EcoAdapt/MODBUS_PowerElec6/WebdynSunPM/MET_EcoAdapt_MODBUS_PowerElec6_Generic.csv](./EcoAdapt__MODBUS_PowerElec6__WebdynSunPM__MET_EcoAdapt_MODBUS_PowerElec6_Generic_c8c3746996.png)
@@ -350,6 +353,7 @@ These generated PNGs are navigation and cabling-overview illustrations. They are
 - [Fronius/Legacy_Verto_Inverter_Register_Map_4MPPT_Int_SF_storage/WebdynSunPM/INV_Fronius_Verto_Inverter_Register_Map_4MPPT_Int_SF_storage.csv](./Fronius__Legacy_Verto_Inverter_Register_Map_4MPPT_Int_SF_storage__WebdynSunPM__INV_Fronius_ba496eb490.png)
 - [Fronius/Register_Map/WebdynSunPM/MET_Fronius_Register_Map_Generic.csv](./Fronius__Register_Map__WebdynSunPM__MET_Fronius_Register_Map_Generic_8321776de3.png)
 - [Fronius/Smart_Meter/WebdynSunPM/MET_Fronius_Smart_Meter_Generic.csv](./Fronius__Smart_Meter__WebdynSunPM__MET_Fronius_Smart_Meter_Generic_5bb4e4243f.png)
+- [Fronius/SmartMeter_TS/WebdynSunPM/MET_Fronius_SmartMeter_TS_Generic.csv](./Fronius__SmartMeter_TS__WebdynSunPM__MET_Fronius_SmartMeter_TS_Generic_7cb2a5f405.png)
 - [Fronius/Sunspec/WebdynSunPM/INV_Fronius_Sunspec_Generic.csv](./Fronius__Sunspec__WebdynSunPM__INV_Fronius_Sunspec_Generic_0aee0c7165.png)
 - [Fronius/Symo_Primo_Gen24/WebdynSunPM/INV_Fronius_Symo_Primo_Gen24_Generic.csv](./Fronius__Symo_Primo_Gen24__WebdynSunPM__INV_Fronius_Symo_Primo_Gen24_Generic_d8a0f33a6d.png)
 - [Fronius/Tauro_50-3-D/WebdynSunPM/INV_Fronius_Tauro_50-3-D_Generic.csv](./Fronius__Tauro_50-3-D__WebdynSunPM__INV_Fronius_Tauro_50-3-D_Generic_04cac75ed7.png)
@@ -620,6 +624,7 @@ These generated PNGs are navigation and cabling-overview illustrations. They are
 - [Kaco/sunspec_information/WebdynSunPM/INV_Kaco_sunspec_information_Generic.csv](./Kaco__sunspec_information__WebdynSunPM__INV_Kaco_sunspec_information_Generic_86ded102e2.png)
 - [Kaco/SunSpec_inverter/WebdynSunPM/INV_Kaco_SunSpec_inverter_Generic.csv](./Kaco__SunSpec_inverter__WebdynSunPM__INV_Kaco_SunSpec_inverter_Generic_057e6b47e1.png)
 - [Kaco/SUNSPEC_NX3/WebdynSunPM/OTH_Kaco_SUNSPEC_NX3_Generic.csv](./Kaco__SUNSPEC_NX3__WebdynSunPM__OTH_Kaco_SUNSPEC_NX3_Generic_184c9c97bc.png)
+- [KEBA/KeContact_P30/WebdynSunPM/OTH_KEBA_KeContact_P30_Generic.csv](./KEBA__KeContact_P30__WebdynSunPM__OTH_KEBA_KeContact_P30_Generic_8716db4111.png)
 - [Kehua/Legacy_Modbus_SinglePhase/WebdynSunPM/INV_Kehua_Modbus_SinglePhase.csv](./Kehua__Legacy_Modbus_SinglePhase__WebdynSunPM__INV_Kehua_Modbus_SinglePhase_0c25f9fd27.png)
 - [Kehua/Legacy_Modbus_ThreePhase/WebdynSunPM/INV_Kehua_Modbus_ThreePhase.csv](./Kehua__Legacy_Modbus_ThreePhase__WebdynSunPM__INV_Kehua_Modbus_ThreePhase_611624db64.png)
 - [Kehua/Legacy_SinglePhase/WebdynSunPM/INV_Kehua_SinglePhase.csv](./Kehua__Legacy_SinglePhase__WebdynSunPM__INV_Kehua_SinglePhase_42e394eb34.png)
@@ -886,6 +891,7 @@ These generated PNGs are navigation and cabling-overview illustrations. They are
 - [Seven/Legacy_3S-IS_8.0/WebdynSunPM/SEN_Seven_3S-IS_8.0.csv](./Seven__Legacy_3S-IS_8.0__WebdynSunPM__SEN_Seven_3S-IS_8.0_05351cd9c2.png)
 - [Seven/Legacy_SEVENSENSORSOLUTION_3SIS/WebdynSunPM/SEN_Seven_SEVENSENSORSOLUTION_3SIS.csv](./Seven__Legacy_SEVENSENSORSOLUTION_3SIS__WebdynSunPM__SEN_Seven_SEVENSENSORSOLUTION_3SIS_cc1e94150a.png)
 - [Seven/SEVENSENSORSOLUTION_3SIS/WebdynSunPM/SEN_Seven_SEVENSENSORSOLUTION_3SIS_Generic.csv](./Seven__SEVENSENSORSOLUTION_3SIS__WebdynSunPM__SEN_Seven_SEVENSENSORSOLUTION_3SIS_Generic_765d6295d6.png)
+- [Shelly/Pro_3EM/WebdynSunPM/MET_Shelly_Pro_3EM_Generic.csv](./Shelly__Pro_3EM__WebdynSunPM__MET_Shelly_Pro_3EM_Generic_977a066300.png)
 - [Siebert/Legacy_AFFICHEUR_SIEBERT_XC4XX/WebdynSunPM/OTH_Siebert_AFFICHEUR_SIEBERT_XC4XX.csv](./Siebert__Legacy_AFFICHEUR_SIEBERT_XC4XX__WebdynSunPM__OTH_Siebert_AFFICHEUR_SIEBERT_XC4XX_1ce524f3d9.png)
 - [Siebert/Legacy_AFFICHEUR_SIEBERT_XC4XX_TCP/WebdynSunPM/OTH_Siebert_AFFICHEUR_SIEBERT_XC4XX_TCP.csv](./Siebert__Legacy_AFFICHEUR_SIEBERT_XC4XX_TCP__WebdynSunPM__OTH_Siebert_AFFICHEUR_SIEBERT_XC_acb8b587b5.png)
 - [Siebert/Legacy_XC4XX/WebdynSunPM/OTH_Siebert_XC4XX.csv](./Siebert__Legacy_XC4XX__WebdynSunPM__OTH_Siebert_XC4XX_bac892e2f1.png)
@@ -913,6 +919,7 @@ These generated PNGs are navigation and cabling-overview illustrations. They are
 - [Siemens/Legacy_GAMESA_Proteus/WebdynSunPM/INV_Siemens_GAMESA_Proteus.csv](./Siemens__Legacy_GAMESA_Proteus__WebdynSunPM__INV_Siemens_GAMESA_Proteus_6a766e47b1.png)
 - [Siemens/Legacy_GD458914_R6_PROTEUS_PV-INV-EN-ICD_MONITORING/WebdynSunPM/OTH_Siemens_GD458914_R6_PROTEUS_PV-INV-EN-ICD_MONITORING.csv](./Siemens__Legacy_GD458914_R6_PROTEUS_PV-INV-EN-ICD_MONITORING__WebdynSunPM__OTH_Siemens_GD4_996667c392.png)
 - [Sigenergy/Generic/WebdynSunPM/INV_Sigenergy_Generic_Generic.csv](./Sigenergy__Generic__WebdynSunPM__INV_Sigenergy_Generic_Generic_d6b4ee86f4.png)
+- [Sigenergy/SigenStor_Plant_ESS/WebdynSunPM/BAT_Sigenergy_SigenStor_Plant_ESS_Generic.csv](./Sigenergy__SigenStor_Plant_ESS__WebdynSunPM__BAT_Sigenergy_SigenStor_Plant_ESS_Generic_879d2d7d6f.png)
 - [Sineng/central_New/WebdynSunPM/OTH_Sineng_central_New_Generic.csv](./Sineng__central_New__WebdynSunPM__OTH_Sineng_central_New_Generic_b6ec2e6532.png)
 - [Sineng/HYBRID/WebdynSunPM/INV_Sineng_HYBRID_Generic.csv](./Sineng__HYBRID__WebdynSunPM__INV_Sineng_HYBRID_Generic_e0ad61039d.png)
 - [Sineng/Legacy_central_New/WebdynSunPM/OTH_Sineng_central_New.csv](./Sineng__Legacy_central_New__WebdynSunPM__OTH_Sineng_central_New_73378faa3f.png)
@@ -983,6 +990,7 @@ These generated PNGs are navigation and cabling-overview illustrations. They are
 - [SMA/Sunny_Tripower_X/WebdynSunPM/INV_SMA_Sunny_Tripower_X_Generic.csv](./SMA__Sunny_Tripower_X__WebdynSunPM__INV_SMA_Sunny_Tripower_X_Generic_a2bdc35810.png)
 - [SMA/SunnyIsland/WebdynSunPM/INV_SMA_SunnyIsland_Generic.csv](./SMA__SunnyIsland__WebdynSunPM__INV_SMA_SunnyIsland_Generic_7247555293.png)
 - [SMA/Webbox/WebdynSunPM/INV_SMA_Webbox_Generic.csv](./SMA__Webbox__WebdynSunPM__INV_SMA_Webbox_Generic_0537a53942.png)
+- [Smappee/Infinity/WebdynSunPM/MET_Smappee_Infinity_Generic.csv](./Smappee__Infinity__WebdynSunPM__MET_Smappee_Infinity_Generic_9ea6b3637e.png)
 - [SNEF/Legacy_Modbus/WebdynSunPM/INV_SNEF_Modbus.csv](./SNEF__Legacy_Modbus__WebdynSunPM__INV_SNEF_Modbus_3cec2907de.png)
 - [SNEF/Modbus/WebdynSunPM/INV_SNEF_Modbus_Generic.csv](./SNEF__Modbus__WebdynSunPM__INV_SNEF_Modbus_Generic_514418366f.png)
 - [Socomec/A10/WebdynSunPM/MET_Socomec_A10_Generic.csv](./Socomec__A10__WebdynSunPM__MET_Socomec_A10_Generic_ef9944f7ad.png)

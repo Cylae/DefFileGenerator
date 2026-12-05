@@ -87,7 +87,7 @@ Les conventions de nommage `A / B` variant d'un constructeur à l'autre, respect
 Pour l'inventaire complet des 32 gammes Kipp & Zonen, les tables complètes de registres (`SMP10`, `SMP12`, `RT1`, `DustIQ`) et la procédure de mise en service, consulter [`docs/KIPP_ZONEN_ECOSYSTEM_GUIDE.md`](KIPP_ZONEN_ECOSYSTEM_GUIDE.md).
 
 > [!TIP]
-> **Atlas complet multi-fabricants (14 planches CAD HD)** : Pour les brochages exacts de plus de 45 fabricants (Chint, Huawei, ABB, Carlo Gavazzi, Janitza, Socomec, Legrand, Eastron, Polier, Lettel, SolaX, FoxESS, Jema, Kostal, Fronius, Siel, Deye, Delta, SMA, Sungrow, Dyness, X7, MarsEnergy, Hukseflux, Lufft, Blet...), consultez le catalogue illustré [`docs/WIRING_DIAGRAMS_CATALOG.md`](WIRING_DIAGRAMS_CATALOG.md).
+> **Atlas complet multi-fabricants (21 planches CAD HD + 1 244 schémas par gamme)** : Pour les brochages exacts de plus de **137 fabricants** (Chint, Huawei, ABB, Carlo Gavazzi, Janitza, Socomec, Legrand, Eastron, Shelly, Smappee, KEBA, Sigenergy, Polier, Lettel, SolaX, FoxESS, Jema, Kostal, Fronius, Siel, Deye, Delta, SMA, Sungrow, SolarEdge, Growatt, KACO, CyberPower, Dyness, X7, MarsEnergy, Kipp & Zonen DustIQ, Hukseflux, Lufft, Blet...), consultez le catalogue illustré [`docs/WIRING_DIAGRAMS_CATALOG.md`](WIRING_DIAGRAMS_CATALOG.md) et la matrice maîtresse [`wiring_webdynsunpm_commissioning_master_matrix.png`](images/wiring_webdynsunpm_commissioning_master_matrix.png).
 
 ---
 

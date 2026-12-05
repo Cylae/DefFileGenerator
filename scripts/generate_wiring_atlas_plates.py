@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import shutil
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
@@ -116,7 +115,9 @@ svg text { font-family: 'Segoe UI', Arial, sans-serif; }
 """
 
 
-def _wrap_html(title: str, subtitle: str, pill: str, body: str, f_left: str, f_mid: str, f_right: str) -> str:
+def _wrap_html(
+    title: str, subtitle: str, pill: str, body: str, f_left: str, f_mid: str, f_right: str
+) -> str:
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -945,7 +946,10 @@ def plate_20_overview_ecosystem() -> str:
 PLATES: list[tuple[str, str]] = [
     ("wiring_bess_dyness_mars_x7_foxess.png", plate_15_bess()),
     ("wiring_inverters_sma_sungrow_plant.png", plate_16_sma_sungrow()),
-    ("wiring_inverters_solaredge_growatt_kaco_cyberpower.png", plate_17_solaredge_growatt_kaco_cyberpower()),
+    (
+        "wiring_inverters_solaredge_growatt_kaco_cyberpower.png",
+        plate_17_solaredge_growatt_kaco_cyberpower(),
+    ),
     ("wiring_sensors_kippzonen_dustiq_weather_bus.png", plate_18_kippzonen_dustiq()),
     ("wiring_evse_smartmeters_io_ct_safety.png", plate_19_evse_meters_io_ct()),
     ("wiring_webdynsunpm_commissioning_master_matrix.png", plate_20_overview_ecosystem()),

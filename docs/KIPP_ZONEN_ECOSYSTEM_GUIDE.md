@@ -64,8 +64,13 @@ Per Kipp & Zonen official communication specification (`configModbusSMP.PNG` & p
 | **Shield** | Housing | Earth ground *(if not already grounded)* |
 | **2-pin plug (5 m)** | PV Back-of-Module Temp | `10 kΩ NTC` sticker sensor (center of PV module backsheet) |
 
-### C. DustIQ Soiling Monitor — RS-485 Connection
+### C. DustIQ Soiling Monitor — Complete 8-Pin Cable & Multi-Sensor Bus
+
+![Kipp & Zonen Complete Weather & Soiling Bus including DustIQ](images/wiring_sensors_kippzonen_dustiq_weather_bus.png)
+
 - Uses isolated 2-wire RS-485 (`19200 baud, 8E1, addr 1`) configured via **DustExplorer**.
+- **Power budget (Manual p.27)**: `12..30 VDC` (`12–24 VDC` recommended), `500 mA` fast-blow fuse, `300 mA` max inrush (`130 mA` @ 12 V with LEDs active).
+- **Shield rule (Manual p.26)**: Shield braid is bonded to the DustIQ housing — earth the housing and leave the shield open at WebdynSunPM to avoid ground loops.
 - Install the same number of DustIQ units as irradiance sensors across the PV plant per IEC 61724-1:2017; allow 5–10 minutes stabilization before reading measurements.
 
 ---

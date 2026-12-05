@@ -176,12 +176,16 @@ def _validate_foxess_csv(range_name: str, csv_path: Path) -> list[str]:
                 if is_subword_bit_slice:
                     bit_keys = {(slot[1], slot[2], slot[3]) for slot in slots if len(slot) >= 4}
                     if bit_keys & occupied_bits:
-                        errors.append(f"{range_name}: row {row_number} overlaps a previous register")
+                        errors.append(
+                            f"{range_name}: row {row_number} overlaps a previous register"
+                        )
                     occupied_bits.update(bit_keys)
                 else:
                     word_keys = {(slot[1], slot[2]) for slot in slots if len(slot) >= 3}
                     if word_keys & occupied_words:
-                        errors.append(f"{range_name}: row {row_number} overlaps a previous register")
+                        errors.append(
+                            f"{range_name}: row {row_number} overlaps a previous register"
+                        )
                     occupied_words.update(word_keys)
         except (TypeError, ValueError, KeyError) as exc:
             errors.append(

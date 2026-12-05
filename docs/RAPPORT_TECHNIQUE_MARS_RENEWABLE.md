@@ -139,7 +139,7 @@ Dans le cadre des consignes d'architecture WebdynSunPM et des exigences utilisat
 
 ## 4. Tests Automatisés et Validation du Référentiel
 
-Une suite de tests unitaires et d'intégration dédiée a été développée dans [`DefFileGenerator/tests/test_mars_requested_definitions.py`](file:///c:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/DefFileGenerator/tests/test_mars_requested_definitions.py).
+Une suite de tests unitaires et d'intégration dédiée a été développée dans [`DefFileGenerator/tests/test_mars_requested_definitions.py`](../DefFileGenerator/tests/test_mars_requested_definitions.py).
 
 Résultat d'exécution :
 - **8 tests unitaires dédiés** : **100% OK** (0 erreur, 0 échec).
@@ -150,7 +150,7 @@ Résultat d'exécution :
 
 ## 5. Politique de Sécurité et Déploiement Réseau
 
-Conformément à la directive stipulée dans le fichier [`AGENTS.md`](file:///c:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/AGENTS.md) :
+Conformément à la directive stipulée dans le fichier [`AGENTS.md`](../AGENTS.md) :
 > *Utiliser le partage réseau exclusivement en lecture et conserver les fichiers de travail et les livrables sur un stockage local. Partage de référence (`\\WDN-FILES.WEBDYN.COM`).*
 
 Les fichiers générés sont actuellement stockés et sécurisés localement dans :

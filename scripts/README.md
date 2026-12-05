@@ -16,7 +16,10 @@ scripts/
 │   ├── build_production_suite.py       # Legacy flat-layout compiler (deprecated for nested production/ rebuilds)
 │   ├── import_and_organize_sources.py  # Ingest vendor manuals (opt-in read-only share) and update sources/MANIFEST.json
 │   ├── generate_definitions_catalog.py # Regenerate Definitions/README.md or production/CATALOG.json (--production)
-│   ├── generate_wiring_illustrations.py # Generate per-range and flagship hardware wiring diagrams under docs/images/
+│   ├── generate_manufacturers_sources_catalog.py # Build docs/MANUFACTURERS_SOURCES_CATALOG.md for all 137 manufacturers
+│   ├── generate_verified_extensions.py # Generate official-source-verified ranges (Smappee, Fronius TS, Eastron V2, Shelly, KEBA, Sigenergy)
+│   ├── generate_wiring_atlas_plates.py # Render 6 flagship HD 2800x1640 CAD wiring plates (Sheets 15-20) under docs/images/
+│   ├── generate_wiring_illustrations.py # Generate 1,244 per-range topology diagrams under docs/images/ranges/
 │   └── reorganize_repo.py              # Normalize <Manufacturer>/<Range>/{WebdynSunPM,WebdynSun,sources} hierarchy
 │
 ├── WEB STUDIO LAUNCHER
@@ -58,6 +61,11 @@ python scripts/verify_web_dom.py
 
 # Regenerate nested production/CATALOG.json
 python scripts/generate_definitions_catalog.py --production
+
+# Rebuild complete 137-manufacturer source catalog & wiring diagrams
+python scripts/generate_manufacturers_sources_catalog.py
+python scripts/generate_wiring_atlas_plates.py
+python scripts/generate_wiring_illustrations.py
 
 # Launch WebdynSunPM Studio locally and open browser
 python scripts/run_web.py --open

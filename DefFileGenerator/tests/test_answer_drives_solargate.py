@@ -12,7 +12,10 @@ from DefFileGenerator.extractor import Extractor
 from DefFileGenerator.io_utils import find_definition_file
 from DefFileGenerator.main import infer_metadata_from_filename
 
-SOLARGATE_PDF_PATH = r"c:\Users\alexandre.calais\Downloads\ADSolargateManENHWSW 02-11-09 (1).pdf"
+SOLARGATE_PDF_PATH = os.environ.get(
+    "SOLARGATE_PDF_PATH",
+    str(Path.home() / "Downloads" / "ADSolargateManENHWSW 02-11-09 (1).pdf"),
+)
 SOLARGATE_DEF_PATH = find_definition_file(
     Path("Definitions"), "INV_AnswerDrives_Solargate_Generic.csv"
 )

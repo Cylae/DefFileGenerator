@@ -617,7 +617,11 @@ def build_production_index() -> tuple[dict[str, list[str]], dict[str, str]]:
         name_to_relpath.setdefault(name, rel)
         name_to_relpath.setdefault(name.lower(), rel)
         parts = f.relative_to(PRODUCTION_DIR).parts
-        mfg = parts[0] if len(parts) >= 3 else (name.replace(".csv", "").split("_")[1] if "_" in name else "")
+        mfg = (
+            parts[0]
+            if len(parts) >= 3
+            else (name.replace(".csv", "").split("_")[1] if "_" in name else "")
+        )
         if mfg:
             mfg_to_files.setdefault(mfg.lower(), []).append(name)
             if mfg.lower() in ("powerone", "fimer"):
@@ -983,9 +987,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
         for mfg, docs in sorted(by_mfg.items()):
             cats = ", ".join(sorted({d["category"] for d in docs}))
             total_defs = sum(len(d.get("definitions_generated", [])) for d in docs)
-            new_sources_section += (
-                f"| **{mfg}** | {cats} | `{len(docs)}` | `{total_defs}` |\n"
-            )
+            new_sources_section += f"| **{mfg}** | {cats} | `{len(docs)}` | `{total_defs}` |\n"
 
         active_marker = (
             sources_section_marker

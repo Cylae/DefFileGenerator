@@ -21,16 +21,14 @@ from generate_webdyn_def import generate_webdyn_definition
 class TestChintDtsu666Json(unittest.TestCase):
     """Test suite for CHINT DTSU666 JSON extraction and definition generation."""
 
-    json_download_path: ClassVar[Path] = Path(
-        r"c:\Users\alexandre.calais\Downloads\chint-dtsu666.json"
-    )
+    json_download_path: ClassVar[Path] = Path.home() / "Downloads" / "chint-dtsu666.json"
     sample_json_path: ClassVar[Path] = (
         Path(__file__).parent / "fixtures" / "chint_dtsu666_sample.json"
     )
 
     @classmethod
     def setUpClass(cls) -> None:
-        cls.json_download_path = Path(r"c:\Users\alexandre.calais\Downloads\chint-dtsu666.json")
+        cls.json_download_path = Path.home() / "Downloads" / "chint-dtsu666.json"
         cls.sample_json_path = Path(__file__).parent / "fixtures" / "chint_dtsu666_sample.json"
         # Create fixtures dir if needed
         cls.sample_json_path.parent.mkdir(parents=True, exist_ok=True)

@@ -7,7 +7,7 @@
   ],
   "all_in_one": {
     "filename": "FOXESS_P3_H3_PRO_ALL_IN_ONE.csv",
-    "filepath": "C:\\Users\\alexandre.calais\\Documents\\GitHub\\DefFileGenerator\\FoxESS_P3_H3_Pro_Definitions\\FOXESS_P3_H3_PRO_ALL_IN_ONE.csv",
+    "filepath": "FoxESS_P3_H3_Pro_Definitions\\FOXESS_P3_H3_PRO_ALL_IN_ONE.csv",
     "prefix": "FOXESS",
     "category": "Inverter",
     "manufacturer": "FoxESS",
@@ -72,7 +72,7 @@
   },
   "inverter": {
     "filename": "FOXESS_P3_H3_PRO_INVERTER.csv",
-    "filepath": "C:\\Users\\alexandre.calais\\Documents\\GitHub\\DefFileGenerator\\FoxESS_P3_H3_Pro_Definitions\\FOXESS_P3_H3_PRO_INVERTER.csv",
+    "filepath": "FoxESS_P3_H3_Pro_Definitions\\FOXESS_P3_H3_PRO_INVERTER.csv",
     "prefix": "FOXESS",
     "category": "Inverter",
     "manufacturer": "FoxESS",
@@ -137,7 +137,7 @@
   },
   "meter": {
     "filename": "FOXESS_P3_H3_PRO_METER.csv",
-    "filepath": "C:\\Users\\alexandre.calais\\Documents\\GitHub\\DefFileGenerator\\FoxESS_P3_H3_Pro_Definitions\\FOXESS_P3_H3_PRO_METER.csv",
+    "filepath": "FoxESS_P3_H3_Pro_Definitions\\FOXESS_P3_H3_PRO_METER.csv",
     "prefix": "FOXESS",
     "category": "Meter",
     "manufacturer": "FoxESS",
@@ -202,7 +202,7 @@
   },
   "battery": {
     "filename": "FOXESS_P3_H3_PRO_BATTERY.csv",
-    "filepath": "C:\\Users\\alexandre.calais\\Documents\\GitHub\\DefFileGenerator\\FoxESS_P3_H3_Pro_Definitions\\FOXESS_P3_H3_PRO_BATTERY.csv",
+    "filepath": "FoxESS_P3_H3_Pro_Definitions\\FOXESS_P3_H3_PRO_BATTERY.csv",
     "prefix": "FOXESS",
     "category": "Battery",
     "manufacturer": "FoxESS",

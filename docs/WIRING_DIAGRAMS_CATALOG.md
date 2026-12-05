@@ -6,9 +6,9 @@
 
 ## 🧩 Une illustration par gamme
 
-Le générateur [`scripts/generate_wiring_illustrations.py`](../scripts/generate_wiring_illustrations.py) produit une vue de câblage cataloguée pour chaque définition de `production/` (1 238 définitions). Les fichiers sont indexés dans [`images/ranges/README.md`](images/ranges/README.md). Ces vues sont des aides de repérage et ne remplacent jamais le brochage constructeur.
+Le générateur [`scripts/generate_wiring_illustrations.py`](../scripts/generate_wiring_illustrations.py) produit une vue de câblage cataloguée pour chaque définition de `production/` (**1 244** définitions, distinguant **Modbus TCP `:502`**, **Modbus RTU RS-485** et **Capteurs RS-485 + Alim DC**). Les fichiers sont indexés dans [`images/ranges/README.md`](images/ranges/README.md). Ces vues sont des aides de repérage et ne remplacent jamais le brochage constructeur.
 
-## 🧭 Sommaire Rapide des 15 Planches Illustrées (HD 2800×1640)
+## 🧭 Sommaire Rapide des 21 Planches Illustrées (HD 2800×1640)
 
 | # | Planche Illustrée | Famille / Fabricants Couverts | Fichier Image |
 |---:|---|---|---|
@@ -25,8 +25,14 @@ Le générateur [`scripts/generate_wiring_illustrations.py`](../scripts/generate
 | **10** | **Brochage Précis Onduleurs & Batteries HV** | **SolaX X3-FORTH/MEGA** (16 pins IN/OUT/DRM), **FoxESS V/VL & MQ2200**, **Jema IFX3**, **Kostal PIKO CI (`8N2`)** | [`wiring_inverters_solax_foxess_jema_kostal.png`](images/wiring_inverters_solax_foxess_jema_kostal.png) |
 | **11** | **Onduleurs String & Centraux (Profils RS-485)** | **Huawei SUN2000**, **Schneider Conext CL125**, **ABB TRIO/ULTRA**, **SofarSolar**, **Solis (`>300ms`)**, **Kehua**, **Kstar**, **Hyxi (`115200`)**, **GoodWe**, **Solplanet ASW** | [`wiring_inverters_huawei_abb_schneider_sofar_solis.png`](images/wiring_inverters_huawei_abb_schneider_sofar_solis.png) |
 | **12** | **Passerelles Ethernet TCP (`:502`) & Stockage BESS** | **Sungrow Logger1000/3000**, **Solplanet Ai-Logger**, **SMA STP-X/Core1/WebBox**, **Huawei SmartLogger**, **ABB Terra AC**, **X7**, **Dyness DH**, **MarsEnergy LC**, **FoxESS P3/H3 Pro** | [`wiring_tcp_gateways_bess_lan.png`](images/wiring_tcp_gateways_bess_lan.png) |
-| **13** | **Sous-Compteurs EU, Protection & Coffrets DC** | **Eastron SDM630MCT**, **Legrand Trimod CS141M & EMDX³**, **Socomec DIRIS A-40 & Digiware M-50/M-70**, **Lettel MAP4/MCX**, **Polier MTR5LMOD**, **Siemens Monichek** | [`wiring_meters_protection_eu_suite.png`](images/wiring_meters_protection_eu_suite.png) |
+| **13** | **Sous-Compteurs EU, Protection & Coffrets DC** | **Eastron SDM630MCT / V2**, **Legrand Trimod CS141M & EMDX³**, **Socomec DIRIS A-40 & Digiware M-50/M-70**, **Lettel MAP4/MCX**, **Polier MTR5LMOD**, **Siemens Monichek** | [`wiring_meters_protection_eu_suite.png`](images/wiring_meters_protection_eu_suite.png) |
 | **14** | **Onduleurs Étendus, Boîtes de Jonction & WM-Bus** | **Fronius Tauro/Symo/Gen24**, **Siel DSPX**, **Deye SUN 30-60K**, **Delta RPI-M**, **GoodWe EzLogger Pro**, **Cefem TrioSun**, **Greenheiss GH-I**, **Siemens Gamesa Proteus**, **Refusol 100K**, **Sungrow Combiner**, **Webdyn Sens'RF** | [`wiring_inverters_eu_asia_wmbus.png`](images/wiring_inverters_eu_asia_wmbus.png) |
+| **15** | **Stockage BESS C&I et Utility (`LAN1` OT VLAN)** | **Dyness DH100F/200F/200Y**, **MarsEnergy LC V7.0** (`ID 1/247/N+1`), **X7 BESS** (`794` regs), **FoxESS G-MAX & P3/H3 Pro**, **Sigenergy SigenStor Plant (`ID 247`)** | [`wiring_bess_dyness_mars_x7_foxess.png`](images/wiring_bess_dyness_mars_x7_foxess.png) |
+| **16** | **Centrales PV SMA & Sungrow (TCP & RS-485)** | **SMA STP-X / Core1 / Core2 / Data Manager M / Cluster Controller** (`ID 1/2/3/126`), **Sungrow Logger1000/3000 (`ID 247`) & SG/SH/LC300** | [`wiring_inverters_sma_sungrow_plant.png`](images/wiring_inverters_sma_sungrow_plant.png) |
+| **17** | **Onduleurs String : SolarEdge, Growatt, KACO, CyberPower** | **SolarEdge** (`115200 8N1` / SunSpec TCP), **Growatt MAX/MOD**, **KACO blueplanet** (SunSpec `L=66`), **CyberPower CPSPV** (`1/8 UL`) | [`wiring_inverters_solaredge_growatt_kaco_cyberpower.png`](images/wiring_inverters_solaredge_growatt_kaco_cyberpower.png) |
+| **18** | **Bus Météo & Encrassement Kipp & Zonen Complet** | **SMP10 (`ID 1`)**, **SMP12 (`ID 2`)**, **RT1+NTC (`ID 3`)**, **DustIQ (`ID 4`, câble 8 broches, fusible `500 mA`, FC `04`)** | [`wiring_sensors_kippzonen_dustiq_weather_bus.png`](images/wiring_sensors_kippzonen_dustiq_weather_bus.png) |
+| **19** | **Bornes IRVE, Compteurs Modernes, I/O & Sécurité TI** | **ABB Terra AC**, **KEBA P30 (`DSW1.3`, `ID 255`)**, **Alpitronic HYC**, **Eastron SDM630 V2**, **Shelly Pro 3EM (`CDAB`)**, **Smappee Infinity (`F32_W`)**, **Fronius SmartMeter TS**, **I/O & Sécurité CT** | [`wiring_evse_smartmeters_io_ct_safety.png`](images/wiring_evse_smartmeters_io_ct_safety.png) |
+| **20** | **Matrice Maîtresse Multi-Bus & Top 12 Pièges Terrain** | Attribution complète `Serial 1 / 2 / 3` + `LAN1 / LAN2 / 4G` + Top 12 pièges UART / Endianness / Brochage (**137** fabricants, **1 244** gammes) | [`wiring_webdynsunpm_commissioning_master_matrix.png`](images/wiring_webdynsunpm_commissioning_master_matrix.png) |
 
 ---
 
@@ -93,7 +99,7 @@ Les bases matérielles (ponts `Tx+↔Rx+` et `Tx−↔Rx−`, activation termina
 
 | Fabricant / Gamme | Bornes & Câblage Vérifiés | Règles Matérielles Clés | Définition WebdynSunPM (`.csv`) |
 |---|---|---|---|
-| **Eastron SDM630MCT** | `Pin 14 = RS485 A (+)`, `Pin 13 = RS485 B (−)`, `Pin 12 = GND` | Tension `1(L1)/2(L2)/3(L3)/4(N)`, CT `S1/S2` sur `15..20` | Couplage vérifié Deye (`SUN 30-60K-G03`) & Solplanet AiLogger |
+| **Eastron SDM630MCT / V2** | `Pin 14 = RS485 A (+)`, `Pin 13 = RS485 B (−)`, `Pin 12 = GND` | Tension `1(L1)/2(L2)/3(L3)/4(N)`, CT `S1/S2` sur `15..20`, FC `04` `F32` Big-Endian (`ABCD`) | [`MET_Eastron_SDM630_Modbus_V2_Generic.csv`](../production/Eastron/SDM630_Modbus_V2/WebdynSunPM/MET_Eastron_SDM630_Modbus_V2_Generic.csv) |
 | **Legrand Trimod (`CS141M`) & EMDX³** | `Pin 2 = RS485 (+)`, `Pin 3 = RS485 (−)`, `Pin 1 = GND` | ⚠️ **Timeout ≥ 500 ms** recommandé (`≤38400 bps`) ; jumper `120 Ω` OFF par défaut (`CS141 P23`) | [`INV_Legrand_Trimod_Generic.csv`](../production/Legrand/Trimod/WebdynSunPM/INV_Legrand_Trimod_Generic.csv) · [`MET_Legrand_EMDX_Generic.csv`](../production/Legrand/EMDX/WebdynSunPM/MET_Legrand_EMDX_Generic.csv) |
 | **Socomec DIRIS A-40 & Digiware M-50/M-70** | Bornes débrochables `+ / − / NC` (`LIYCY-CY`), `RJ45 Digiware Bus` | Max `32` nœuds / `1200 m` avant répéteur ; M-50/M-70 alim **`24 VDC 20W max`** (**fusible 1A** si non-Socomec) | [`MET_Socomec_Diris_A_Generic.csv`](../production/Socomec/Diris_A/WebdynSunPM/MET_Socomec_Diris_A_Generic.csv) · [`Diris_Digiware`](../production/Socomec/Diris_Digiware/WebdynSunPM/MET_Socomec_Diris_Digiware_Generic.csv) |
 | **Lettel MAP4-34RJ / MCX2 / MCX4-34V** | RS-485 half-duplex (`+ / − / GND`) | `9600 bps` def. (`1200..38400`, Reg `50`) ; cadrage `N81/N82/E81/O81` (Reg `0x0805`) | [`MET_Lettel_MAP4-34RJ_Generic.csv`](../production/Lettel/MAP4-34RJ/WebdynSunPM/MET_Lettel_MAP4-34RJ_Generic.csv) · [`MCX4-34V`](../production/Lettel/MCX4-34V/WebdynSunPM/MET_Lettel_MCX4-34V_Generic.csv) |
@@ -179,4 +185,41 @@ Les bases matérielles (ponts `Tx+↔Rx+` et `Tx−↔Rx−`, activation termina
 | **FoxESS P3 / H3 Pro & G-MAX** | Port `502` / RTU · `P3_H3_Pro` unifié (`1 280` reg.) + `G-MAX` (`1 705` reg.) | [`INV_FoxESS_P3_H3_Pro_Generic.csv`](../production/FoxESS/P3_H3_Pro/WebdynSunPM/INV_FoxESS_P3_H3_Pro_Generic.csv) · [`G_MAX`](../production/FoxESS/G_MAX/WebdynSunPM/BAT_FoxESS_G_MAX_Generic.csv) |
 
 > [!CAUTION]
-> **Séparation Réseau BESS (`LAN1` vs `LAN2`)** : Les systèmes de stockage BESS (`X7`, `Dyness`, `MarsEnergy`, `FoxESS`) exposent des registres critiques d'écriture (`FC 06 / FC 16`) sur le **Port TCP 502**. Isoler impérativement ces équipements sur le VLAN OT dédié derrière **`LAN1`** du WebdynSunPM — ne jamais exposer directement le port `502` côté WAN (`LAN2` / 4G).
+> **Séparation Réseau BESS (`LAN1` vs `LAN2`)** : Les systèmes de stockage BESS (`X7`, `Dyness`, `MarsEnergy`, `FoxESS`, `Sigenergy`) exposent des registres critiques d'écriture (`FC 06 / FC 16`) sur le **Port TCP 502**. Isoler impérativement ces équipements sur le VLAN OT dédié derrière **`LAN1`** du WebdynSunPM — ne jamais exposer directement le port `502` côté WAN (`LAN2` / 4G).
+
+---
+
+## 5. Planches Étendues — BESS, Centrales SMA/Sungrow, Onduleurs String, DustIQ, IRVE/Compteurs & Matrice Maîtresse (Planches 15–20)
+
+Les 6 planches haute définition ci-dessous sont générées de façon reproductible par [`scripts/generate_wiring_atlas_plates.py`](../scripts/generate_wiring_atlas_plates.py) à partir des manuels officiels constructeurs et des définitions certifiées de `production/` :
+
+### Planche 15 — Stockage BESS C&I & Utility (`Dyness`, `MarsEnergy`, `X7`, `FoxESS`, `Sigenergy`)
+![Architecture BESS LAN1 OT VLAN](images/wiring_bess_dyness_mars_x7_foxess.png)
+
+* **Sigenergy SigenStor Plant ESS** (`TCP :502`, `Plant Slave ID 247`, `FC 04 30000..30087` + `FC 03 40000..40036`) : [`BAT_Sigenergy_SigenStor_Plant_ESS_Generic.csv`](../production/Sigenergy/SigenStor_Plant_ESS/WebdynSunPM/BAT_Sigenergy_SigenStor_Plant_ESS_Generic.csv)
+
+### Planche 16 — Centrales PV SMA & Sungrow (Speedwire TCP `:502`, Logger1000/3000 & RS-485)
+![Câblage centrales SMA et Sungrow](images/wiring_inverters_sma_sungrow_plant.png)
+
+### Planche 17 — Onduleurs String : `SolarEdge`, `Growatt`, `KACO` & `CyberPower`
+![Câblage SolarEdge, Growatt, KACO et CyberPower](images/wiring_inverters_solaredge_growatt_kaco_cyberpower.png)
+
+### Planche 18 — Bus Météo & Encrassement Kipp & Zonen Complet (`SMP10`, `SMP12`, `RT1` & `DustIQ`)
+![Bus météo complet Kipp & Zonen et DustIQ](images/wiring_sensors_kippzonen_dustiq_weather_bus.png)
+
+### Planche 19 — Bornes IRVE (`ABB Terra AC`, `KEBA P30`, `Alpitronic HYC`), Compteurs Modernes (`Eastron`, `Shelly Pro 3EM`, `Smappee Infinity`, `Fronius SmartMeter TS`), I/O & Sécurité CT
+![IRVE, compteurs modernes, I/O Webdyn et sécurité CT](images/wiring_evse_smartmeters_io_ct_safety.png)
+
+| Équipement (Nouvelles Gammes Certifiées) | Interface & Réglages Vérifiés | Définition WebdynSunPM (`.csv`) |
+|---|---|---|
+| **KEBA KeContact P30** | `TCP :502`, `Unit ID 255`, DIP **`DSW1.3 = ON`** + redémarrage, `FC 03 U32` / `FC 06 U16` (`5004..5020`) | [`OTH_KEBA_KeContact_P30_Generic.csv`](../production/KEBA/KeContact_P30/WebdynSunPM/OTH_KEBA_KeContact_P30_Generic.csv) |
+| **Shelly Pro 3EM** | Ethernet `LAN1` `TCP :502`, `FC 04` (`31000+` & `31160+`), **CDAB Word-Swap (`F32_W` / `U32_W`)** | [`MET_Shelly_Pro_3EM_Generic.csv`](../production/Shelly/Pro_3EM/WebdynSunPM/MET_Shelly_Pro_3EM_Generic.csv) |
+| **Smappee Infinity** | RS-485 2 fils (`38400/115200 8N1`, `ID 61`), `FC 03`, **Low-Word-First (`F32_W` / `I32_W`)** | [`MET_Smappee_Infinity_Generic.csv`](../production/Smappee/Infinity/WebdynSunPM/MET_Smappee_Infinity_Generic.csv) |
+| **Fronius SmartMeter TS** | SunSpec `TCP :502` (`ID 240`) ou RS-485 `9600 8N1`, Model `1` + Float AC-Meter `21x` (`FC 03 F32`) | [`MET_Fronius_SmartMeter_TS_Generic.csv`](../production/Fronius/SmartMeter_TS/WebdynSunPM/MET_Fronius_SmartMeter_TS_Generic.csv) |
+| **Eastron SDM630-Modbus V2** | RS-485 `Pin 14=A+ / 13=B- / 12=GND`, `9600 8N1 ID 1`, `FC 04` Big-Endian `F32` (`ABCD`) | [`MET_Eastron_SDM630_Modbus_V2_Generic.csv`](../production/Eastron/SDM630_Modbus_V2/WebdynSunPM/MET_Eastron_SDM630_Modbus_V2_Generic.csv) |
+
+### Planche 20 — Matrice Maîtresse Multi-Bus WebdynSunPM & Top 12 Pièges de Mise en Service
+![Matrice maîtresse multi-bus WebdynSunPM](images/wiring_webdynsunpm_commissioning_master_matrix.png)
+
+> [!NOTE]
+> Pour l'inventaire complet des sources constructeurs vérifiées couvrant l'ensemble des **137 équipementiers** et **1 244 gammes**, consultez [`docs/MANUFACTURERS_SOURCES_CATALOG.md`](MANUFACTURERS_SOURCES_CATALOG.md), [`production/SOURCES.md`](../production/SOURCES.md) et [`sources/README.md`](../sources/README.md).

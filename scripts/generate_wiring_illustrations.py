@@ -9,8 +9,10 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import os
 import re
 import textwrap
+from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
@@ -124,13 +126,50 @@ VENDOR_NOTES: dict[str, str] = {
 
 DEVICE_LABELS = {
     "INV": "Inverter / Power Plant",
+    "INVERTER": "Inverter / Power Plant",
     "MET": "Smart Energy Meter",
+    "METER": "Smart Energy Meter",
     "BAT": "BESS / Battery Storage",
+    "BATTERY": "BESS / Battery Storage",
     "SEN": "Weather / Irradiance Sensor",
+    "SENSOR": "Weather / Irradiance Sensor",
     "COM": "Gateway / Plant Controller",
+    "COMMUNICATION": "Gateway / Plant Controller",
+    "GATEWAY": "Gateway / Plant Controller",
     "IO": "I/O Acquisition Module",
     "OTH": "EVSE / Auxiliary Equipment",
+    "OTHER": "EVSE / Auxiliary Equipment",
 }
+
+
+def _canonical_category(header_category: str, stem: str) -> str:
+    raw = header_category.strip().upper()
+    if raw in DEVICE_LABELS:
+        if raw in ("SEN", "SENSOR"):
+            return "SENSOR"
+        if raw in ("MET", "METER"):
+            return "METER"
+        if raw in ("INV", "INVERTER"):
+            return "INVERTER"
+        if raw in ("BAT", "BATTERY"):
+            return "BATTERY"
+        if raw in ("COM", "COMMUNICATION", "GATEWAY"):
+            return "COM"
+        if raw == "IO":
+            return "IO"
+        return "OTHER"
+    prefix = stem.split("_", 1)[0].upper()
+    if prefix == "SEN":
+        return "SENSOR"
+    if prefix == "MET":
+        return "METER"
+    if prefix == "INV":
+        return "INVERTER"
+    if prefix == "BAT":
+        return "BATTERY"
+    if prefix == "COM":
+        return "COM"
+    return "OTHER"
 
 
 @lru_cache(maxsize=32)
@@ -170,7 +209,7 @@ def _detect_transport(
         return "TCP"
     if any(hint in path_lower for hint in TCP_MODEL_HINTS):
         return "TCP"
-    if device_type.upper() == "SEN":
+    if device_type.upper() in ("SEN", "SENSOR"):
         return "SENSOR_RS485"
     return "RS485"
 
@@ -234,20 +273,28 @@ def _draw_tcp_corridor(draw: ImageDraw.ImageDraw) -> None:
     draw.text((714, 294), "TCP Port 502", fill="#1e40af", font=font(15, True))
 
     # Switch card
-    draw.rounded_rectangle((sx1, sy1, sx2, sy2), radius=14, fill="#1d4ed8", outline="#0f172a", width=3)
+    draw.rounded_rectangle(
+        (sx1, sy1, sx2, sy2), radius=14, fill="#1d4ed8", outline="#0f172a", width=3
+    )
     draw.text((sx1 + 26, sy1 + 22), "OT LAN Switch", fill="#ffffff", font=font(19, True))
     draw.text((sx1 + 24, sy1 + 56), "Isolated OT VLAN", fill="#dbeafe", font=font(14, True))
     draw.text((sx1 + 24, sy1 + 80), "Static IP Subnet", fill="#bfdbfe", font=font(14))
     draw.text((sx1 + 24, sy1 + 104), "Modbus TCP :502", fill="#fde68a", font=font(14, True))
 
     # Top WAN segregation banner
-    draw.rounded_rectangle((435, 168, 765, 224), radius=10, fill="#fef2f2", outline="#ef4444", width=2)
+    draw.rounded_rectangle(
+        (435, 168, 765, 224), radius=10, fill="#fef2f2", outline="#ef4444", width=2
+    )
     draw.text((454, 177), "OT Segregation Best Practice", fill="#991b1b", font=font(14, True))
     draw.text((454, 198), "Keep LAN1 (:502) isolated from LAN2 WAN", fill="#7f1d1d", font=font(13))
 
     # Bottom Ethernet cable specs banner
-    draw.rounded_rectangle((435, 424, 765, 480), radius=10, fill="#eff6ff", outline="#60a5fa", width=2)
-    draw.text((454, 433), "CAT5e / CAT6 Shielded RJ45 (<=100 m)", fill="#1e3a8a", font=font(14, True))
+    draw.rounded_rectangle(
+        (435, 424, 765, 480), radius=10, fill="#eff6ff", outline="#60a5fa", width=2
+    )
+    draw.text(
+        (454, 433), "CAT5e / CAT6 Shielded RJ45 (<=100 m)", fill="#1e3a8a", font=font(14, True)
+    )
     draw.text((454, 454), "Assign static IP or DHCP reservation", fill="#1e40af", font=font(13))
 
 
@@ -287,10 +334,12 @@ def _draw_rs485_corridor(draw: ImageDraw.ImageDraw, include_power: bool) -> None
         outline="#15803d",
         width=2,
     )
-    draw.text((rx - 44, y_plus - 44), "120 Ohm EOL", fill="#166534", font=font(13, True))
+    draw.text((rx - 86, mid_y - 9), "120 Ohm", fill="#166534", font=font(13, True))
 
     # Top bus cabling banner (strictly above wires!)
-    draw.rounded_rectangle((392, 160, 808, 210), radius=10, fill="#f0fdf4", outline="#22c55e", width=2)
+    draw.rounded_rectangle(
+        (392, 160, 808, 210), radius=10, fill="#f0fdf4", outline="#22c55e", width=2
+    )
     draw.text(
         (410, 169),
         "Shielded Twisted Pair (AWG22-24, 120 Ohm) · Daisy-Chain",
@@ -309,20 +358,22 @@ def render(csv_path: Path, output: Path) -> None:
     with csv_path.open("r", encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.reader(handle, delimiter=";"))
     header = rows[0] if rows else []
-    device_type = header[1].strip().upper() if len(header) > 1 and header[1].strip() else "OTH"
+    raw_category = header[1].strip() if len(header) > 1 and header[1].strip() else ""
+    device_type = _canonical_category(raw_category, csv_path.stem)
     manufacturer = header[2].strip() if len(header) > 2 and header[2].strip() else "Unknown"
     model = header[3].strip() if len(header) > 3 and header[3].strip() else csv_path.stem
 
     registers = [row for row in rows[1:] if len(row) >= 4 and row[0].strip().isdigit()]
+    # WebdynSunPM 11-column schema: col 0=Index, col 1=Info1 (FC 1..4), col 2=Info2 (Address), col 6=Tag
     fcs = sorted(
         {
-            f"FC {int(row[2].strip()):02d}"
+            f"FC {int(row[1].strip()):02d}"
             for row in registers
-            if len(row) > 2 and row[2].strip().isdigit()
+            if len(row) > 1 and row[1].strip().isdigit() and 1 <= int(row[1].strip()) <= 16
         }
     )
-    fc_summary = " / ".join(fcs[:5]) if fcs else "FC 03 / FC 04"
-    tagged_count = sum(1 for row in registers if len(row) > 10 and row[10].strip())
+    fc_summary = " / ".join(fcs[:4]) if fcs else "FC 03 / FC 04"
+    tagged_count = sum(1 for row in registers if len(row) > 6 and row[6].strip())
     has_ini = (csv_path.parent.parent / "WebdynSun" / f"{csv_path.stem}.ini").is_file()
 
     rel_posix = csv_path.relative_to(PRODUCTION).as_posix()
@@ -330,7 +381,11 @@ def render(csv_path: Path, output: Path) -> None:
     transport_label = (
         "Modbus TCP / Ethernet (:502)"
         if transport == "TCP"
-        else ("RS-485 Weather Bus + DC Power" if transport == "SENSOR_RS485" else "Modbus RTU / RS-485 2-Wire")
+        else (
+            "RS-485 Weather Bus + DC Power"
+            if transport == "SENSOR_RS485"
+            else "Modbus RTU / RS-485 2-Wire"
+        )
     )
     device_label = DEVICE_LABELS.get(device_type, "Modbus Field Equipment")
 
@@ -356,8 +411,16 @@ def render(csv_path: Path, output: Path) -> None:
     )
 
     # Transport pill in header right
-    pill_color = "#2563eb" if transport == "TCP" else ("#d97706" if transport == "SENSOR_RS485" else "#059669")
-    pill_text = "MODBUS TCP :502" if transport == "TCP" else ("RS-485 + DC PSU" if transport == "SENSOR_RS485" else "MODBUS RTU RS-485")
+    pill_color = (
+        "#2563eb"
+        if transport == "TCP"
+        else ("#d97706" if transport == "SENSOR_RS485" else "#059669")
+    )
+    pill_text = (
+        "MODBUS TCP :502"
+        if transport == "TCP"
+        else ("RS-485 + DC PSU" if transport == "SENSOR_RS485" else "MODBUS RTU RS-485")
+    )
     draw.rounded_rectangle((964, 38, 1160, 80), radius=20, fill=pill_color)
     draw.text((985, 49), pill_text, fill="#ffffff", font=font(15, True))
 
@@ -423,7 +486,7 @@ def render(csv_path: Path, output: Path) -> None:
         model,
         "#1e293b",
         pill_color,
-        f"{device_label} ({device_type})",
+        device_label,
         right_lines,
     )
 
@@ -435,19 +498,28 @@ def render(csv_path: Path, output: Path) -> None:
 
     # Bottom status & safety bar (y = 528..678 — zero overlap!)
     # 1. Left Telemetry Card
-    draw.rounded_rectangle((44, 528, 434, 678), radius=14, fill="#eff6ff", outline="#3b82f6", width=2)
+    draw.rounded_rectangle(
+        (44, 528, 434, 678), radius=14, fill="#eff6ff", outline="#3b82f6", width=2
+    )
     draw.text((62, 542), "Certified Definition Profile", fill="#1e3a8a", font=font(16, True))
-    draw.text((62, 570), f"{len(registers)} Modbus registers  ·  {fc_summary}", fill="#1e40af", font=font(14, True))
+    draw.text(
+        (62, 570),
+        f"{len(registers)} registers  ·  {fc_summary}"[:42],
+        fill="#1e40af",
+        font=font(14, True),
+    )
     ini_status = "Paired .ini + .csv" if has_ini else "WebdynSunPM .csv"
     draw.text(
         (62, 598),
-        f"{tagged_count} canonical SunPM tags  ·  {ini_status}",
+        f"{tagged_count} mapped tags  ·  {ini_status}",
         fill="#334155",
         font=font(14),
     )
     short_rel = rel_posix if len(rel_posix) <= 44 else f"...{rel_posix[-41:]}"
     draw.text((62, 628), short_rel, fill="#475569", font=font(12))
-    draw.text((62, 648), "Apollo 5-Pillar validated · Strict CRLF", fill="#047857", font=font(12, True))
+    draw.text(
+        (62, 648), "Apollo 5-Pillar validated · Strict CRLF", fill="#047857", font=font(12, True)
+    )
 
     # 2. Center Vendor Commissioning Card
     vendor_key = _normalize_key(manufacturer)
@@ -459,8 +531,15 @@ def render(csv_path: Path, output: Path) -> None:
             else "Match baudrate, parity & stop bits across all devices on the same RS-485 bus."
         ),
     )
-    draw.rounded_rectangle((452, 528, 842, 678), radius=14, fill="#f8fafc", outline="#64748b", width=2)
-    draw.text((470, 542), f"Commissioning Notes ({manufacturer[:18]})", fill="#0f172a", font=font(16, True))
+    draw.rounded_rectangle(
+        (452, 528, 842, 678), radius=14, fill="#f8fafc", outline="#64748b", width=2
+    )
+    draw.text(
+        (470, 542),
+        f"Commissioning Notes ({manufacturer[:18]})",
+        fill="#0f172a",
+        font=font(16, True),
+    )
     wrapped = textwrap.wrap(note, width=44)[:3]
     for idx, line in enumerate(wrapped):
         draw.text((470, 574 + idx * 24), line, fill="#334155", font=font(14))
@@ -472,7 +551,9 @@ def render(csv_path: Path, output: Path) -> None:
     )
 
     # 3. Right Safety & Authority Notice Card
-    draw.rounded_rectangle((860, 528, 1156, 678), radius=14, fill="#fffbeb", outline="#d97706", width=2)
+    draw.rounded_rectangle(
+        (860, 528, 1156, 678), radius=14, fill="#fffbeb", outline="#d97706", width=2
+    )
     draw.text((878, 542), "Topology Overview Only", fill="#92400e", font=font(16, True))
     draw.text((878, 572), "Verify exact terminal numbers,", fill="#78350f", font=font(14))
     draw.text((878, 596), "polarity, CT earth & UART in", fill="#78350f", font=font(14))
@@ -483,10 +564,15 @@ def render(csv_path: Path, output: Path) -> None:
     image.save(output, format="PNG", optimize=True)
 
 
+def _render_job(args: tuple[Path, Path]) -> None:
+    render(args[0], args[1])
+
+
 def main() -> int:
     OUTPUT.mkdir(parents=True, exist_ok=True)
     files = sorted(PRODUCTION.glob("*/*/WebdynSunPM/*.csv"))
     expected_names: set[str] = set()
+    jobs: list[tuple[Path, Path]] = []
     index: list[str] = [
         "# Per-Range Wiring Overview Illustrations",
         "",
@@ -507,8 +593,13 @@ def main() -> int:
         filename = safe_name(relative)
         expected_names.add(filename)
         target = OUTPUT / filename
-        render(csv_path, target)
+        jobs.append((csv_path, target))
         index.append(f"- [{relative.as_posix()}](./{filename})")
+
+    workers = min(8, os.cpu_count() or 4)
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        for _ in pool.map(_render_job, jobs, chunksize=16):
+            pass
 
     # Remove any orphaned PNGs so exact 1-to-1 bijection with production/ is guaranteed.
     removed = 0

@@ -32,7 +32,7 @@
 
 <section class="page dark" data-document-role="page" data-label="Cover">
   <div class="orb a"></div><div class="orb b"></div>
-  <div class="eyebrow">Technical product booklet · 2026 audit edition</div>
+  <div class="eyebrow">Technical product booklet · v0.5.0 release edition</div>
   <h1>DefFile<br><span class="accent">Generator</span></h1>
   <p class="lead">From heterogeneous Modbus documentation to clean, validated WebdynSunPM definition files.</p>
   <div style="margin-top:70px;max-width:560px">
@@ -123,9 +123,9 @@
   <div class="eyebrow">05 · Quality gates</div>
   <h2>CI checks what users actually receive.</h2>
   <div class="grid3" style="margin-top:26px">
-    <div class="card"><div class="metric">3</div><div class="caption">Python runtimes<br>3.10 · 3.11 · 3.12</div></div>
-    <div class="card"><div class="metric">pytest</div><div class="caption">unit, integration and regression checks; see docs/enhancement-report.md for verified results</div></div>
-    <div class="card"><div class="metric">1 wheel</div><div class="caption">built and inspected for runtime web assets</div></div>
+    <div class="card"><div class="metric">3</div><div class="caption">Python runtimes<br>3.11 · 3.12 · 3.13</div></div>
+    <div class="card"><div class="metric">1,244</div><div class="caption">certified production CSV/INI pairs across 137 manufacturers (100% 5-Pillar PASS)</div></div>
+    <div class="card"><div class="metric">21 + 1,244</div><div class="caption">HD CAD wiring plates + per-range topology diagrams</div></div>
   </div>
   <div class="rule"></div>
   <div class="check"><span class="dot"></span><div><b>Ruff</b><div class="caption">linting and formatting consistency</div></div></div>
@@ -133,7 +133,7 @@
   <div class="check"><span class="dot"></span><div><b>Bandit</b><div class="caption">security scan covers core and web surfaces</div></div></div>
   <div class="check"><span class="dot"></span><div><b>pytest + branch coverage</b><div class="caption">behavioral regression suite, including web endpoints</div></div></div>
   <div class="check"><span class="dot"></span><div><b>Wheel integrity</b><div class="caption">CI confirms `web/app.py` and static UI assets are actually shipped</div></div></div>
-  <div class="card" style="margin-top:35px;background:#eef3ff;border-color:#cbd8ff"><h3>Metadata tells the truth</h3><p class="body muted">The package now declares Python ≥ 3.10, matching syntax already used by the repository and the tested CI floor.</p></div>
+  <div class="card" style="margin-top:35px;background:#eef3ff;border-color:#cbd8ff"><h3>Metadata tells the truth</h3><p class="body muted">DefFileGenerator v0.5.0 declares Python ≥ 3.11, matching modern typing syntax, CI runtimes (3.11–3.13), and the verified wheel package.</p></div>
   <div class="footer"><span>Quality & packaging</span><span>06</span></div>
 </section>
 
@@ -154,7 +154,8 @@ deffilegen run datasheet.pdf \
 deffilegen validate huawei_sun2000.csv
 
 # web UI / REST API
-uvicorn web.app:app --host 127.0.0.1 --port 8000</div>
+deffilegen-web
+# or directly: uvicorn web.app:app --host 127.0.0.1 --port 8000</div>
   <div class="grid2" style="margin-top:30px">
     <div class="card"><h3>Extract only</h3><p class="mini muted">deffilegen extract register-map.xlsx --sheet Registers -o normalized.csv</p></div>
     <div class="card"><h3>Generate only</h3><p class="mini muted">deffilegen generate normalized.csv --manufacturer SMA --model STP5000 -o sma.csv</p></div>

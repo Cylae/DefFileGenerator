@@ -1,7 +1,7 @@
 # 📊 RAPPORT TECHNIQUE MAJEUR — GÉNÉRATION DES FICHIERS DE DÉFINITION WEBDYNSUNPM
 ## Traçabilité Industrielle, Validation Modbus & Cartographie des Tags SunPM
 **Projet** : `DefFileGenerator` · **Norme de référence** : `INV_HUAWEI_V4.csv` (WebdynSunPM R&D)
-**Date de génération** : 2026-11-16 15:16:35 · **Répertoire audité** : `C:\Users\alexandre.calais\Documents\GitHub\DefFileGenerator\tagged_definitions`
+**Date de génération** : 2026-11-16 15:16:35 · **Répertoire audité** : `tagged_definitions/`
 **Statut global de conformité** : **100.0% VALIDE**
 
 ---

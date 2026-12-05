@@ -564,7 +564,7 @@ def test_live_extraction_solargate_industrial_pdf() -> None:
     Answer Drives Solargate Manual (Pages 160-173).
     """
     candidate_paths = [
-        Path(r"c:\Users\alexandre.calais\Downloads\ADSolargateManENHWSW 02-11-09 (1).pdf"),
+        Path.home() / "Downloads" / "ADSolargateManENHWSW 02-11-09 (1).pdf",
         REPO_ROOT / "ADSolargateManENHWSW 02-11-09 (1).pdf",
         STRESS_FIXTURES / "ADSolargateManENHWSW 02-11-09 (1).pdf",
     ]

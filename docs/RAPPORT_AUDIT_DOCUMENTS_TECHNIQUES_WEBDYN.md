@@ -163,7 +163,7 @@ En complément des 33 benchmarks d'équipements, la suite de tests a validé l'i
 ## 💻 Instructions de Lancement & Exploitation
 
 ### 1. En Interface Graphique Windows 11 (Recommandé)
-Double-cliquez sur [launch_gui.bat](file:///c:/Users/Cylae/Documents/GitHub/DefFileGenerator/launch_gui.bat) ou exécutez :
+Double-cliquez sur [`launch_gui.bat`](../launch_gui.bat) ou exécutez :
 ```cmd
 deffilegen-gui
 ```
@@ -174,7 +174,7 @@ deffilegen-gui
 
 ### 2. En Ligne de Commande (CLI)
 ```cmd
-deffilegen "C:\Users\Cylae\Downloads\MarsLocalController_IO List_ModbusTCP_V7.0.xlsx" -o Mars_Webdyn.csv --manufacturer "Mars Energy" --model "LocalController" --protocol Modbus --category Battery
+deffilegen "sources/manuals/MarsEnergy/MarsLocalController_IO List_ModbusTCP_V7.0.xlsx" -o Mars_Webdyn.csv --manufacturer "Mars Energy" --model "LocalController" --protocol Modbus --category Battery
 ```
 
 ### 3. Exécution de la Suite Complète de Tests

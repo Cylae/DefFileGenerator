@@ -3,7 +3,7 @@
 ## 1. Starting State & Scope (Captured 2026-11-25)
 
 - **Repository**: `https://github.com/Cylae/DefFileGenerator.git`
-- **Local Workspace**: `c:\Users\alexandre.calais\Documents\GitHub\DefFileGenerator`
+- **Local Workspace**: Repository root (`DefFileGenerator/`)
 - **Starting Commit / Branch**: `main` at `346e4546` (clean working tree at start; 7 commits ahead of `origin/main`)
 - **Runtime & Toolchain**: Python 3.15.0 (`.venv`), `pytest` 9.1.1, `ruff` 0.17.0, `mypy` 2.4.0, `bandit` 1.9.4, `pyinstaller` 6.22.3, Node.js
 - **Shared Storage Constraint**: Never write/modify/delete on `\\WDN-FILES.WEBDYN.COM` without explicit user authorization.

@@ -49,7 +49,12 @@ def test_x7_source_document_and_manifest():
     doc = x7_docs[0]
     assert doc["manufacturer"] == "X7"
     assert doc["sha256"] == sha
-    assert len(doc["definitions_generated"]) == 7
+    expected_x7_defs = sorted(
+        p.name for p in (WORKSPACE_DIR / "production" / "X7").glob("*/WebdynSunPM/*.csv")
+    )
+    assert "BAT_X7_X7_BESS_Generic.csv" in doc["definitions_generated"]
+    assert sorted(doc["definitions_generated"]) == expected_x7_defs
+    assert len(doc["definitions_generated"]) == 8
 
 
 def test_x7_production_pillars_all_files():

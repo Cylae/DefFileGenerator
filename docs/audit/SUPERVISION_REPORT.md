@@ -17,10 +17,10 @@ En qualité de Superviseur Technique Principal et Sentinelle Qualité Apollo, ce
 
 | Répertoire Audité | Fichiers Scannés | Doublons Stricts (SHA-256) | Conflits Catégorie (`OTH_`) | Clusters d'Alias | Familles Matérielles | Rapport Validé |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `production` | **1 109** | 0 | 0 | 8 clusters (10 fichiers) | 64 | [`duplicates_production_report.md`](file:///c:/Users/Cylae/Documents/GitHub/DefFileGenerator/docs/audit/duplicates_production_report.md) |
-| `Definitions` | **177** | 1 | 0 | 2 clusters (2 fichiers) | 13 | [`duplicates_definitions_report.md`](file:///c:/Users/Cylae/Documents/GitHub/DefFileGenerator/docs/audit/duplicates_definitions_report.md) |
-| `tagged_definitions` | **2 232** | 66 | 2 | 22 clusters (48 fichiers) | 366 | [`duplicates_tagged_report.md`](file:///c:/Users/Cylae/Documents/GitHub/DefFileGenerator/docs/audit/duplicates_tagged_report.md) |
-| `generated_definitions` | **2 231** | 66 | 2 | 20 clusters (39 fichiers) | 314 | [`duplicates_generated_report.md`](file:///c:/Users/Cylae/Documents/GitHub/DefFileGenerator/docs/audit/duplicates_generated_report.md) |
+| `production` | **1 109** | 0 | 0 | 8 clusters (10 fichiers) | 64 | [`duplicates_production_report.md`](duplicates_production_report.md) |
+| `Definitions` | **177** | 1 | 0 | 2 clusters (2 fichiers) | 13 | [`duplicates_definitions_report.md`](duplicates_definitions_report.md) |
+| `tagged_definitions` | **2 232** | 66 | 2 | 22 clusters (48 fichiers) | 366 | [`duplicates_tagged_report.md`](duplicates_tagged_report.md) |
+| `generated_definitions` | **2 231** | 66 | 2 | 20 clusters (39 fichiers) | 314 | [`duplicates_generated_report.md`](duplicates_generated_report.md) |
 | **Total Global** | **5 749** | **133** | **4** | **52 clusters** | **757** | **4 / 4 RAPPORTS CONFORMES** |
 
 ---

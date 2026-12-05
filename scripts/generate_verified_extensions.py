@@ -178,7 +178,11 @@ def build_smappee_infinity(layout: ProjectLayout) -> Path:
                 continue
             if has_qualifier_col:
                 qual = raw[4]
-                if max_channel is not None and isinstance(qual, (int, float)) and qual > max_channel:
+                if (
+                    max_channel is not None
+                    and isinstance(qual, (int, float))
+                    and qual > max_channel
+                ):
                     continue
                 unit_raw = str(raw[5] or "").strip()
                 rw_raw = str(raw[6] or "R").strip().upper()
@@ -195,7 +199,11 @@ def build_smappee_infinity(layout: ProjectLayout) -> Path:
             unit = unit_map.get(unit_raw.lower(), unit_raw)
             name = f"{sheet_name}{qual_label} - {desc}"
             tag = ""
-            if sheet_name == "Voltages" and "fundamental" not in desc.lower() and "harmonic" not in desc.lower():
+            if (
+                sheet_name == "Voltages"
+                and "fundamental" not in desc.lower()
+                and "harmonic" not in desc.lower()
+            ):
                 phase_tag = {
                     "L1-N": "U_AC_1",
                     "L2-N": "U_AC_2",
@@ -281,7 +289,9 @@ def build_smappee_infinity(layout: ProjectLayout) -> Path:
 
 def build_fronius_smartmeter_ts(layout: ProjectLayout) -> Path:
     """Extract Fronius Smart Meter TS (SunSpec Float Model 21x) from archived official XLSX."""
-    xlsx = layout.sources / "Fronius" / "Meter" / "SmartMeter" / "Smart_Meter_Register_Map_Float.xlsx"
+    xlsx = (
+        layout.sources / "Fronius" / "Meter" / "SmartMeter" / "Smart_Meter_Register_Map_Float.xlsx"
+    )
     wb = openpyxl.load_workbook(str(xlsx), data_only=True)
     ws = wb["Complete Map"]
 
@@ -523,8 +533,24 @@ def build_keba_kecontact_p30(layout: ProjectLayout) -> Path:
     """Build KEBA KeContact P30 c/x-series EV charger definition from official Modbus TCP Guide."""
     specs: list[tuple[int, str, str, str, float, str, str]] = [
         # (addr, dtype, name, tag, coef_a, unit, action)
-        (1000, "U32", "Charging State (0=Start,1=NotReady,2=Ready,3=Charging,4=Error,5=AuthReject)", "STATE", 1.0, "", "9"),
-        (1004, "U32", "Cable State (0=NoCable,1=Station,3=Locked,5=EV,7=LockedEV)", "", 1.0, "", "4"),
+        (
+            1000,
+            "U32",
+            "Charging State (0=Start,1=NotReady,2=Ready,3=Charging,4=Error,5=AuthReject)",
+            "STATE",
+            1.0,
+            "",
+            "9",
+        ),
+        (
+            1004,
+            "U32",
+            "Cable State (0=NoCable,1=Station,3=Locked,5=EV,7=LockedEV)",
+            "",
+            1.0,
+            "",
+            "4",
+        ),
         (1006, "U32", "EVSE Error Code", "FAULT_CODE", 1.0, "", "9"),
         (1008, "U32", "Charging Current Phase L1", "I_AC_1", 0.001, "A", "4"),
         (1010, "U32", "Charging Current Phase L2", "I_AC_2", 0.001, "A", "4"),
@@ -546,7 +572,15 @@ def build_keba_kecontact_p30(layout: ProjectLayout) -> Path:
         (5004, "U16", "CMD Set Charging Current (6000..63000 mA)", "", 1.0, "mA", "1"),
         (5010, "U16", "CMD Set Session Energy Limit (10 Wh steps)", "", 10.0, "Wh", "1"),
         (5012, "U16", "CMD Unlock Charging Plug", "", 1.0, "", "1"),
-        (5014, "U16", "CMD Enable / Disable Charging Station (0=Disable, 1=Enable)", "CMD_ON", 1.0, "", "1"),
+        (
+            5014,
+            "U16",
+            "CMD Enable / Disable Charging Station (0=Disable, 1=Enable)",
+            "CMD_ON",
+            1.0,
+            "",
+            "1",
+        ),
         (5016, "U16", "CMD Set Failsafe Current (0 or 6000..63000 mA)", "", 1.0, "mA", "1"),
         (5018, "U16", "CMD Set Failsafe Timeout (10..600 s)", "", 1.0, "s", "1"),
         (5020, "U16", "CMD Set Failsafe Persist (0=Volatile, 1=Persistent)", "", 1.0, "", "1"),
@@ -590,7 +624,16 @@ def build_sigenergy_sigenstor_plant(layout: ProjectLayout) -> Path:
         # (fc, addr, dtype, name, tag, coef_a, unit, action)
         ("4", 30000, "U32", "Plant System Epoch Time", "", 1.0, "s", "4"),
         ("4", 30002, "I16", "Plant System Time Zone", "", 1.0, "min", "4"),
-        ("4", 30003, "U16", "EMS Work Mode (0=MaxSelf,1=AI,2=TOU,5=FullFeedIn,7=RemoteEMS)", "", 1.0, "", "4"),
+        (
+            "4",
+            30003,
+            "U16",
+            "EMS Work Mode (0=MaxSelf,1=AI,2=TOU,5=FullFeedIn,7=RemoteEMS)",
+            "",
+            1.0,
+            "",
+            "4",
+        ),
         ("4", 30005, "I32", "Grid Sensor Active Power (+Import/-Export)", "", 0.001, "kW", "4"),
         ("4", 30007, "I32", "Grid Sensor Reactive Power", "", 0.001, "kvar", "4"),
         ("4", 30009, "U16", "On/Off Grid Status (0=On-Grid, 1=Off-Grid Auto)", "", 1.0, "", "9"),
@@ -600,7 +643,16 @@ def build_sigenergy_sigenstor_plant(layout: ProjectLayout) -> Path:
         ("4", 30035, "I32", "Plant Photovoltaic (PV) Power", "P_DC", 0.001, "kW", "4"),
         ("4", 30037, "I32", "ESS Battery Power (+Charge/-Discharge)", "", 0.001, "kW", "4"),
         ("4", 30039, "U32", "Available Max Active Power", "P_RATED", 0.001, "kW", "4"),
-        ("4", 30051, "U16", "Plant Running State (0=Standby,1=Running,2=Fault,3=Shutdown)", "STATE", 1.0, "", "9"),
+        (
+            "4",
+            30051,
+            "U16",
+            "Plant Running State (0=Standby,1=Running,2=Fault,3=Shutdown)",
+            "STATE",
+            1.0,
+            "",
+            "9",
+        ),
         ("4", 30052, "I32", "Grid Sensor Phase A Active Power", "P_AC_1", 0.001, "kW", "4"),
         ("4", 30054, "I32", "Grid Sensor Phase B Active Power", "P_AC_2", 0.001, "kW", "4"),
         ("4", 30083, "U32", "ESS Rated Energy Capacity", "", 0.01, "kWh", "4"),
@@ -611,7 +663,16 @@ def build_sigenergy_sigenstor_plant(layout: ProjectLayout) -> Path:
         ("3", 40031, "U16", "CMD Remote EMS Control Mode", "", 1.0, "", "1"),
         ("3", 40032, "U32", "CMD ESS Max Charging Power Limit", "", 0.001, "kW", "1"),
         ("3", 40034, "U32", "CMD ESS Max Discharging Power Limit", "", 0.001, "kW", "1"),
-        ("3", 40036, "U32", "CMD PV Max Active Power Curtailment Limit", "CMD_P_AC_SET_ABS", 0.001, "kW", "1"),
+        (
+            "3",
+            40036,
+            "U32",
+            "CMD PV Max Active Power Curtailment Limit",
+            "CMD_P_AC_SET_ABS",
+            0.001,
+            "kW",
+            "1",
+        ),
     ]
     rows = [
         {
