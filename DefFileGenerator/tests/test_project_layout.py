@@ -1,6 +1,27 @@
 from pathlib import Path
 
+import pytest
+
 from DefFileGenerator.project_layout import ProjectLayout
+from DefFileGenerator.range_consolidator import canonical_manufacturer
+
+
+@pytest.mark.parametrize(
+    ("label", "manufacturer"),
+    [
+        ("SOLAX-X1-X3-GENERIC", "SolaX"),
+        ("A-eberle", "AEberle"),
+        ("Ecs-Optec", "EcsOptec"),
+        ("Meier-nt", "MeierNT"),
+    ],
+)
+def test_staging_alias_resolves_to_manufacturer(label: str, manufacturer: str) -> None:
+    assert canonical_manufacturer(label) == manufacturer
+    assert canonical_manufacturer("", csv_header_mfg=label) == manufacturer
+    root = Path(__file__).resolve().parents[2]
+    for catalog in ("generated_definitions", "tagged_definitions"):
+        assert not (root / catalog / label).exists()
+        assert (root / catalog / manufacturer).is_dir()
 
 
 def test_production_range_paths_are_canonical(tmp_path: Path) -> None:

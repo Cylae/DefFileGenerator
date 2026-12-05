@@ -50,6 +50,13 @@ history retain paths used by release tooling and provenance records.
 
 ## Source and compatibility rules
 
+The staging catalogs use one top-level folder per verified manufacturer identity.
+Imports with a range name or alternate spelling in the manufacturer field
+are grouped under the canonical manufacturer. For example, the original
+`SOLAX-X1-X3-GENERIC` import is archived under `SolaX/Legacy_X1-X3_Imported/`,
+alongside the separate `SolaX/X1-X3/` profile. Historical filenames and their
+definition bytes are preserved, and each moved range records its original path.
+
 `DefFileGenerator/project_layout.py` resolves source files, staging directories, delivery bundles and catalog roots against the owning checkout. The Web Studio and repository maintenance scripts use these paths. Published catalog roots continue to define the relative paths used by download links and provenance records.
 
 Vendor inputs used by the Dyness, FoxESS and Mars tests come from `sources/manuals/`. Synthetic fixtures are read from `DefFileGenerator/tests/fixtures/`. Manual battery commands place generated files in separate directories under `build/test-batteries/`. [Verification commands](PROJECT_ORGANIZATION.md#5-validation--maintenance-commands)

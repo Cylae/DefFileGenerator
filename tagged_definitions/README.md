@@ -2,7 +2,7 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), `sources/` (`README.md`), and `VERSIONS.json`.
 
-Contains **1056 definition files** (`WebdynSunPM/*.csv`), **1056 `.ini` companions** (`WebdynSun/*.ini`), across **158 manufacturers**.
+Contains **1056 definition files** (`WebdynSunPM/*.csv`), **1056 `.ini` companions** (`WebdynSun/*.ini`), across **154 manufacturers**.
 
 ## Prefix Breakdown
 
@@ -19,9 +19,8 @@ Contains **1056 definition files** (`WebdynSunPM/*.csv`), **1056 `.ini` companio
 
 | Manufacturer | Ranges | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Registers | Active Tags |
 |---|---:|---:|---:|---:|---:|
-| [`A-eberle`](./A-eberle/) | 1 | 1 | 1 | 60 | 24 |
 | [`ABB`](./ABB/) | 40 | 40 | 40 | 28,283 | 940 |
-| [`AEberle`](./AEberle/) | 2 | 2 | 2 | 216 | 33 |
+| [`AEberle`](./AEberle/) | 3 | 3 | 3 | 276 | 57 |
 | [`AP`](./AP/) | 2 | 2 | 2 | 225 | 65 |
 | [`APsystems`](./APsystems/) | 1 | 1 | 1 | 113 | 33 |
 | [`ATERSA`](./ATERSA/) | 1 | 1 | 1 | 5 | 1 |
@@ -62,8 +61,7 @@ Contains **1056 definition files** (`WebdynSunPM/*.csv`), **1056 `.ini` companio
 | [`Eastron`](./Eastron/) | 2 | 2 | 2 | 250 | 56 |
 | [`Eco`](./Eco/) | 2 | 2 | 2 | 663 | 11 |
 | [`EcoAdapt`](./EcoAdapt/) | 2 | 2 | 2 | 663 | 7 |
-| [`Ecs-Optec`](./Ecs-Optec/) | 1 | 1 | 1 | 44 | 8 |
-| [`EcsOptec`](./EcsOptec/) | 1 | 1 | 1 | 44 | 8 |
+| [`EcsOptec`](./EcsOptec/) | 2 | 2 | 2 | 88 | 16 |
 | [`Efasolar`](./Efasolar/) | 4 | 4 | 4 | 619 | 61 |
 | [`Eflex4u`](./Eflex4u/) | 2 | 2 | 2 | 810 | 22 |
 | [`Elster`](./Elster/) | 1 | 1 | 1 | 98 | 10 |
@@ -110,8 +108,7 @@ Contains **1056 definition files** (`WebdynSunPM/*.csv`), **1056 `.ini` companio
 | [`MarsEnergy`](./MarsEnergy/) | 13 | 13 | 13 | 43,617 | 229 |
 | [`Maximet`](./Maximet/) | 1 | 1 | 1 | 22 | 11 |
 | [`Mci`](./Mci/) | 4 | 4 | 4 | 219 | 70 |
-| [`Meier-nt`](./Meier-nt/) | 2 | 2 | 2 | 47 | 8 |
-| [`MeierNT`](./MeierNT/) | 2 | 2 | 2 | 47 | 5 |
+| [`MeierNT`](./MeierNT/) | 4 | 4 | 4 | 94 | 13 |
 | [`Monichek`](./Monichek/) | 1 | 1 | 1 | 524 | 56 |
 | [`NIDEC`](./NIDEC/) | 1 | 1 | 1 | 73 | 12 |
 | [`OG`](./OG/) | 1 | 1 | 1 | 96 | 15 |
@@ -141,7 +138,6 @@ Contains **1056 definition files** (`WebdynSunPM/*.csv`), **1056 `.ini` companio
 | [`SMA-SHP`](./SMA-SHP/) | 1 | 1 | 1 | 122 | 19 |
 | [`SNEF`](./SNEF/) | 1 | 1 | 1 | 32 | 13 |
 | [`SOLARGATE`](./SOLARGATE/) | 2 | 2 | 2 | 227 | 25 |
-| [`SOLAX-X1-X3-GENERIC`](./SOLAX-X1-X3-GENERIC/) | 1 | 1 | 1 | 156 | 10 |
 | [`SRegeltechnik`](./SRegeltechnik/) | 1 | 1 | 1 | 8 | 1 |
 | [`Salgueirinha`](./Salgueirinha/) | 1 | 1 | 1 | 1,294 | 34 |
 | [`Schneider`](./Schneider/) | 39 | 39 | 39 | 12,508 | 761 |
@@ -153,7 +149,7 @@ Contains **1056 definition files** (`WebdynSunPM/*.csv`), **1056 `.ini` companio
 | [`Socomec`](./Socomec/) | 19 | 19 | 19 | 2,680 | 211 |
 | [`Socorel`](./Socorel/) | 2 | 2 | 2 | 1,384 | 16 |
 | [`SofarSolar`](./SofarSolar/) | 15 | 15 | 15 | 5,095 | 557 |
-| [`SolaX`](./SolaX/) | 13 | 13 | 13 | 2,403 | 172 |
+| [`SolaX`](./SolaX/) | 14 | 14 | 14 | 2,559 | 182 |
 | [`SolarEdge`](./SolarEdge/) | 17 | 17 | 17 | 988 | 296 |
 | [`SolarLog`](./SolarLog/) | 6 | 6 | 6 | 558 | 157 |
 | [`Solis`](./Solis/) | 11 | 11 | 11 | 3,922 | 315 |
