@@ -1,0 +1,61 @@
+name: Stress, Fuzz & Performance Benchmarks
+
+on:
+  schedule:
+    # Weekly benchmark and stress regression run every Sunday at 03:00 UTC
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Stress & benchmark profile"
+        required: true
+        default: "full"
+        type: choice
+        options:
+          - quick
+          - full
+
+permissions:
+  contents: read
+
+concurrency:
+  group: perf-stress-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  stress-and-benchmarks:
+    name: Stress Batteries, Fuzzers & Latency Benchmarks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,web]"
+
+      - name: Run torture/gigantic/stress batteries & catalog benchmarks
+        run: python scripts/dev_actions.py stress --json-out build/benchmarks/stress_metrics.json
+
+      - name: Run robustness, fuzzer & core optimization regression tests
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'full' }}
+        run: |
+          python -m pytest -p no:cacheprovider -v \
+            DefFileGenerator/tests/test_robustness.py \
+            DefFileGenerator/tests/test_opt_core.py \
+            DefFileGenerator/tests/test_dyness_fuzzer.py \
+            DefFileGenerator/tests/test_web_catalog_cache.py
+
+      - name: Upload benchmark metrics artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: benchmark-metrics-${{ github.run_id }}
+          path: build/benchmarks/stress_metrics.json
+          retention-days: 30
+          if-no-files-found: ignore

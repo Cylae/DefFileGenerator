@@ -1,0 +1,70 @@
+name: New Equipment Definition Request
+description: Request a certified WebdynSunPM (.csv) + WebdynSun (.ini) definition for a new manufacturer or equipment range.
+title: "[Equipment]: <Manufacturer> <Range>"
+labels: ["equipment", "catalog"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        DefFileGenerator only certifies definitions grounded in **official manufacturer Modbus / SunSpec documentation** (zero guessed registers).
+        Check [`docs/MANUFACTURERS_SOURCES_CATALOG.md`](https://github.com/Cylae/DefFileGenerator/blob/main/docs/MANUFACTURERS_SOURCES_CATALOG.md) first to confirm the range is not already covered.
+
+  - type: input
+    id: manufacturer
+    attributes:
+      label: Manufacturer
+      placeholder: "e.g. Fronius, SMA, Shelly, KEBA, Sigenergy"
+    validations:
+      required: true
+
+  - type: input
+    id: range_name
+    attributes:
+      label: Equipment Range / Model
+      placeholder: "e.g. SmartMeter_TS, SigenStor_Plant_ESS, Pro_3EM"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Equipment Category
+      options:
+        - Inverter (INV)
+        - Smart Meter / Analyzer (MET)
+        - Battery / BESS (BAT)
+        - Weather / Irradiance Sensor (SEN)
+        - Gateway / Plant Controller (COM)
+        - EVSE / I/O / Other (OTH)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: transport
+    attributes:
+      label: Physical Interface & Transport
+      options:
+        - Modbus RTU over RS-485 (2-wire)
+        - Modbus TCP over Ethernet (Port 502)
+        - Both RS-485 RTU and Ethernet TCP (:502)
+        - SunSpec (RTU or TCP)
+    validations:
+      required: true
+
+  - type: input
+    id: source_url
+    attributes:
+      label: Official Documentation URL (PDF / XLSX / SunSpec PICS / API Docs)
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: comms_notes
+    attributes:
+      label: Known UART, Addressing, Endianness & Wiring Notes
+      placeholder: |
+        - Default UART / TCP Port & Unit ID: e.g. 9600 8N1 ID 1 or TCP :502 ID 247
+        - Base addressing: 0-based PDU vs 1-based
+        - 32-bit word order: Big-Endian (ABCD) vs CDAB word-swap (_W)
+        - Pinout / CT safety / DIP switches:

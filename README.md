@@ -852,6 +852,8 @@ node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js
 | 🔌 **[`docs/WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md`](docs/WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md)** | Complete WebdynSunPM hardware wiring guide (`Tx-/Tx+/Rx-/Rx+/Ω`), multi-bus RS-485, TCP, and field troubleshooting. |
 | 🗺️ **[`docs/WIRING_DIAGRAMS_CATALOG.md`](docs/WIRING_DIAGRAMS_CATALOG.md)** | Complete catalog of **21 HD CAD wiring plates** + **1,244 per-range topology diagrams** covering meters, weather/soiling sensors, inverters, EVSE, gateways `:502`, and BESS. |
 | 📚 **[`docs/MANUFACTURERS_SOURCES_CATALOG.md`](docs/MANUFACTURERS_SOURCES_CATALOG.md)** | Authoritative source provenance catalog covering **100% of all 137 manufacturers** (`1,244` ranges) linked to `sources/MANIFEST.json` (`112` SHA-256 archived documents) and `production/SOURCES.md`. |
+| ⚙️ **[`docs/GITHUB_ACTIONS_AND_DEV_WORKFLOWS.md`](docs/GITHUB_ACTIONS_AND_DEV_WORKFLOWS.md)** | Complete guide to all **9 GitHub Actions CI/CD workflows**, Dependabot, Issue/PR templates, and the local [`scripts/dev_actions.py`](scripts/dev_actions.py) runner. |
+| 🧭 **[`docs/ROADMAP_NEXT_ACTIONS.md`](docs/ROADMAP_NEXT_ACTIONS.md)** | Prioritized next engineering actions and release milestones (`v0.6.0` → `v1.0.0`). |
 | 🗂️ **[`docs/PROJECT_ORGANIZATION.md`](docs/PROJECT_ORGANIZATION.md)** | Uniform `<Manufacturer>/<Range>/{WebdynSunPM, WebdynSun, sources, VERSIONS.json}` spec & `.csv`/`.ini` formats. |
 | 🗺️ **[`docs/DIRECTORY_TAXONOMY.md`](docs/DIRECTORY_TAXONOMY.md)** | Detailed repository layout mapping and purpose of every directory. |
 | **[Discovery specification](docs/audit/autonomous-modbus-discovery.md)** | Current scope, future integration contracts, and acceptance rules. |

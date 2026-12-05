@@ -1,0 +1,55 @@
+name: Bug Report
+description: Report a defect in extraction, validation, CLI, Web Studio, Desktop GUI, or a definition file.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      options:
+        - CLI (`deffilegen`)
+        - Web Studio & FastAPI (`web/`)
+        - Windows Desktop GUI (`deffilegen-gui`)
+        - Extractor (PDF / Excel / CSV / XML / JSON)
+        - Generator / Validator / SunPM Tagger
+        - SunSpec / Autonomous Discovery
+        - WebdynSun Classic `.ini` Converter
+        - Production Definition File (`production/`)
+        - Wiring Atlas / Documentation
+        - CI / Build / Packaging (`.exe` / wheel)
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: Clear, concise description of what failed and what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction Steps & Command
+      description: Exact CLI command, API request, or file format needed to reproduce the issue.
+      placeholder: |
+        deffilegen run sample.xlsx --manufacturer "Brand" --model "Model" -o out.csv
+        deffilegen validate out.csv
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Observed Output / Stack Trace
+      render: text
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment (OS, Python version, DefFileGenerator version)
+      placeholder: "Windows 11 / Ubuntu 24.04 · Python 3.12 · DefFileGenerator 0.5.0"
+    validations:
+      required: true

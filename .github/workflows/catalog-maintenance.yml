@@ -1,0 +1,121 @@
+name: On-Demand Catalog & Atlas Maintenance
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Maintenance action to execute"
+        required: true
+        default: "audit-and-duplicates-report"
+        type: choice
+        options:
+          - audit-and-duplicates-report
+          - refresh-catalog
+          - refresh-wiring
+          - regenerate-verified-extensions
+      open_pr:
+        description: "Open a pull request if repository files changed (never pushes to main)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: catalog-maintenance-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  maintenance:
+    name: Run Maintenance Task (${{ inputs.task }})
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install project dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,web]"
+
+      - name: Execute selected maintenance task
+        env:
+          MAINT_TASK: ${{ inputs.task }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/maintenance-reports
+          case "$MAINT_TASK" in
+            audit-and-duplicates-report)
+              python -m DefFileGenerator.main report production/ -o build/maintenance-reports/PRODUCTION_AUDIT_REPORT.md --json build/maintenance-reports/production_metrics.json
+              python -m DefFileGenerator.main duplicates production/ --report build/maintenance-reports/PRODUCTION_DUPLICATES.md
+              ;;
+            refresh-catalog)
+              python scripts/dev_actions.py refresh-catalog
+              ;;
+            refresh-wiring)
+              python scripts/dev_actions.py refresh-wiring
+              python -m pytest -p no:cacheprovider DefFileGenerator/tests/test_definitions_redundancy.py -v
+              ;;
+            regenerate-verified-extensions)
+              python scripts/generate_verified_extensions.py
+              python scripts/dev_actions.py refresh-catalog
+              python scripts/dev_actions.py refresh-wiring
+              ;;
+            *)
+              echo "Unknown maintenance task: $MAINT_TASK" >&2
+              exit 2
+              ;;
+          esac
+
+      - name: Verify production 5-pillar and docs hygiene after task
+        run: |
+          python scripts/validate_production.py
+          python scripts/dev_actions.py docs-audit
+
+      - name: Upload maintenance report artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maintenance-${{ inputs.task }}-${{ github.run_id }}
+          path: build/maintenance-reports/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Optionally open Pull Request with regenerated files
+        if: ${{ inputs.open_pr == true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAINT_TASK: ${{ inputs.task }}
+          RUN_ID: ${{ github.run_id }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$(git status --porcelain)" ]]; then
+            echo "No tracked file changes produced by ${MAINT_TASK}; skipping PR creation."
+            exit 0
+          fi
+          BRANCH="chore/maint-${MAINT_TASK}-${RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add -A
+          git commit -m "chore(maintenance): run ${MAINT_TASK} via GitHub Actions"
+          git push -u origin "$BRANCH"
+          if ! gh pr create \
+            --repo "$REPO" \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore(maintenance): automated ${MAINT_TASK}" \
+            --body "Automated maintenance run triggered via \`workflow_dispatch\` (\`${MAINT_TASK}\`, run #${RUN_ID}). All 5-Pillar and docs-audit checks passed."; then
+            echo "Branch pushed to ${BRANCH}. Open PR manually at https://github.com/${REPO}/compare/main...${BRANCH}" >> "$GITHUB_STEP_SUMMARY"
+          fi

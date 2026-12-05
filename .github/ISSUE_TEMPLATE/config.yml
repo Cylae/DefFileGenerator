@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Hardware Wiring Diagrams Atlas (21 HD Plates + 1,244 Ranges)
+    url: https://github.com/Cylae/DefFileGenerator/blob/main/docs/WIRING_DIAGRAMS_CATALOG.md
+    about: Consult verified RS-485, Modbus TCP :502, and BESS wiring sheets before opening an issue.
+  - name: 137-Manufacturer Sources Catalog
+    url: https://github.com/Cylae/DefFileGenerator/blob/main/docs/MANUFACTURERS_SOURCES_CATALOG.md
+    about: Check whether an official vendor Modbus protocol manual is already indexed.

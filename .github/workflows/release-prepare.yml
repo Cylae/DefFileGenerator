@@ -1,0 +1,93 @@
+name: Release Candidate & Version Bump
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Target SemVer version (e.g. 0.6.0) — leave empty to verify current version"
+        required: false
+        default: ""
+        type: string
+      open_release_pr:
+        description: "Create a release/vX.Y.Z pull request when bumping version"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-prepare-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare-release:
+    name: Validate & Package Release Candidate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install build and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,web]"
+
+      - name: Apply version bump if requested
+        if: ${{ inputs.version != '' }}
+        env:
+          TARGET_VERSION: ${{ inputs.version }}
+        run: python scripts/dev_actions.py bump-version "$TARGET_VERSION"
+
+      - name: Run full release packaging, clean-venv wheel smoke & SHA-256 checksums
+        run: python scripts/dev_actions.py release-check --out-dir build/release-dist
+
+      - name: Run fast regression & production 5-pillar gates
+        run: |
+          python scripts/dev_actions.py quick
+          python scripts/validate_production.py
+
+      - name: Upload wheel, sdist & SHA256SUMS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-candidate-${{ inputs.version || github.sha }}
+          path: build/release-dist/
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Open release preparation Pull Request
+        if: ${{ inputs.version != '' && inputs.open_release_pr == true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_VERSION: ${{ inputs.version }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$(git status --porcelain)" ]]; then
+            echo "Version ${TARGET_VERSION} already matches repository files; no PR needed."
+            exit 0
+          fi
+          BRANCH="release/v${TARGET_VERSION}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add DefFileGenerator/_version.py pyproject.toml
+          git commit -m "chore(release): prepare v${TARGET_VERSION}"
+          git push -u origin "$BRANCH"
+          if ! gh pr create \
+            --repo "$REPO" \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore(release): prepare v${TARGET_VERSION}" \
+            --body "Prepares release \`v${TARGET_VERSION}\` (synchronized \`DefFileGenerator/_version.py\` and \`pyproject.toml\`). Wheel, sdist, \`SHA256SUMS.txt\`, and 5-Pillar checks passed. After merging to \`main\`, push tag \`v${TARGET_VERSION}\` to trigger \`Build Windows Executables\` and GitHub Release publication."; then
+            echo "Branch pushed to ${BRANCH}. Open PR at https://github.com/${REPO}/compare/main...${BRANCH}" >> "$GITHUB_STEP_SUMMARY"
+          fi

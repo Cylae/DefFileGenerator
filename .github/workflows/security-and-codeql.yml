@@ -1,0 +1,93 @@
+name: Security, CodeQL & Supply Chain
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "DefFileGenerator/**"
+      - "web/**"
+      - "scripts/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - "DefFileGenerator/**"
+      - "web/**"
+      - "scripts/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/**"
+  schedule:
+    # Weekly supply-chain and vulnerability scan every Monday at 05:00 UTC
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-supply-chain-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bandit-pip-audit-and-workflow-hygiene:
+    name: Bandit, Dependency CVEs & Workflow Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install package, security scanners & uv
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,web]"
+          python -m pip install pip-audit uv
+
+      - name: Verify uv.lock integrity
+        run: uv lock --check --offline
+
+      - name: Run Bandit, pip check, pip-audit & workflow security guard
+        run: python scripts/dev_actions.py security --pip-audit
+
+      - name: Export Bandit JSON report
+        if: always()
+        run: bandit -r DefFileGenerator web scripts -ll -f json -o bandit-report.json || true
+
+      - name: Upload security report artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-audit-reports
+          path: bandit-report.json
+          retention-days: 14
+          if-no-files-found: ignore
+
+  codeql-analysis:
+    name: CodeQL Static Analysis (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: ["python", "javascript-typescript"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{ matrix.language }}"

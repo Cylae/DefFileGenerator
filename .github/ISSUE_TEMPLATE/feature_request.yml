@@ -1,0 +1,42 @@
+name: Feature Request
+description: Propose a new capability, parser enhancement, Web Studio improvement, or automation workflow.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Target Area
+      options:
+        - Extraction & Parsing Engine
+        - Semantic Knowledge Miner & SunPM Tagging
+        - SunSpec / Autonomous Discovery (Phase B)
+        - WebdynSunPM Studio (Web UI / REST API)
+        - Windows Desktop GUI
+        - CLI & Batch Automation
+        - GitHub Actions / Developer Tooling
+        - Wiring Atlas & Field Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement / User Need
+      description: What engineering or commissioning workflow is currently slow, missing, or error-prone?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution & Acceptance Criteria
+      description: Describe the expected CLI/UI/API behavior and how success should be tested.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context or References
+      description: Links to specifications, RFCs, or screenshots (optional).

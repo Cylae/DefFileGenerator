@@ -188,7 +188,7 @@ def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.Im
 def safe_name(relative: Path) -> str:
     value = "__".join(relative.with_suffix("").parts)
     value = re.sub(r"[^A-Za-z0-9._-]+", "_", value)
-    digest = hashlib.sha1(value.encode("utf-8")).hexdigest()[:10]
+    digest = hashlib.sha1(value.encode("utf-8"), usedforsecurity=False).hexdigest()[:10]
     return f"{value[:90].rstrip('_')}_{digest}.png"
 
 

@@ -9,6 +9,7 @@ This directory centralizes operational scripts, validation utilities, vendor-spe
 ```text
 scripts/
 ├── QUALITY CONTROL & VALIDATION
+│   ├── dev_actions.py                  # Unified local & CI developer action runner (quick, full, catalog, docs-audit, security, stress, scaffold-range, bump-version, release-check)
 │   ├── validate_production.py          # Strict Apollo 5-Pillar + CRLF + WebdynSun .ini validation on production/
 │   └── verify_web_dom.py               # Static parity check: web/static/index.html vs all app.js DOM IDs
 │
@@ -53,6 +54,12 @@ scripts/
 
 ### 1. Quality Control & Apollo 5-Pillar Certification
 ```powershell
+# List and run unified developer actions (mirrors GitHub Actions CI/CD workflows)
+python scripts/dev_actions.py list
+python scripts/dev_actions.py quick
+python scripts/dev_actions.py catalog
+python scripts/dev_actions.py docs-audit
+
 # Audit every production CSV (including strict CRLF) and companion WebdynSun .ini file
 python scripts/validate_production.py
 

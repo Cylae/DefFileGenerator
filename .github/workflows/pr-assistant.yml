@@ -1,0 +1,138 @@
+name: PR Impact & Governance Check
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: pr-assistant-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-impact-summary:
+    name: Domain Impact, Version Parity & Catalog Companion Guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Analyze PR domain footprint and catalog invariants
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          base_sha = os.environ["BASE_SHA"]
+          head_sha = os.environ["HEAD_SHA"]
+          diff_out = subprocess.check_output(
+              ["git", "diff", "--name-only", f"{base_sha}...{head_sha}"],
+              text=True,
+              encoding="utf-8",
+          )
+          changed = [line.strip() for line in diff_out.splitlines() if line.strip()]
+
+          domains = []
+          domain_rules = [
+              ("Core Engine", lambda p: p.startswith("DefFileGenerator/") and not p.startswith("DefFileGenerator/tests/")),
+              ("Tests", lambda p: p.startswith("DefFileGenerator/tests/")),
+              ("Web Studio", lambda p: p.startswith("web/")),
+              ("Production Catalog", lambda p: p.startswith("production/")),
+              ("Sources Archive", lambda p: p.startswith("sources/")),
+              ("Wiring Atlas", lambda p: p.startswith("docs/images/")),
+              ("Scripts & Tooling", lambda p: p.startswith("scripts/")),
+              ("Documentation", lambda p: p.startswith("docs/") or p.endswith(".md")),
+              ("CI & GitHub Actions", lambda p: p.startswith(".github/")),
+          ]
+          for label, pred in domain_rules:
+              count = sum(1 for p in changed if pred(p))
+              if count:
+                  domains.append((label, count))
+
+          errors = []
+          warnings = []
+
+          # 1. Verify _version.py and pyproject.toml remain synchronized
+          ver_match = re.search(
+              r'__version__\s*=\s*"([^"]+)"',
+              Path("DefFileGenerator/_version.py").read_text(encoding="utf-8"),
+          )
+          py_match = re.search(
+              r'^version\s*=\s*"([^"]+)"',
+              Path("pyproject.toml").read_text(encoding="utf-8"),
+              re.MULTILINE,
+          )
+          if not ver_match or not py_match or ver_match.group(1) != py_match.group(1):
+              errors.append(
+                  f"Version mismatch between DefFileGenerator/_version.py ({ver_match.group(1) if ver_match else 'missing'}) "
+                  f"and pyproject.toml ({py_match.group(1) if py_match else 'missing'})."
+              )
+
+          # 2. If production CSVs were added/edited, check companion .ini and wiring index sync
+          prod_csvs_changed = [
+              p for p in changed if re.match(r"^production/[^/]+/[^/]+/WebdynSunPM/[^/]+\.csv$", p)
+          ]
+          for rel_csv in prod_csvs_changed:
+              csv_path = Path(rel_csv)
+              if not csv_path.exists():
+                  continue
+              ini_path = csv_path.parent.parent / "WebdynSun" / f"{csv_path.stem}.ini"
+              if not ini_path.is_file():
+                  errors.append(f"Missing companion WebdynSun .ini for {rel_csv}: expected {ini_path.as_posix()}")
+              src_readme = csv_path.parent.parent / "sources" / "README.md"
+              if not src_readme.is_file():
+                  errors.append(f"Missing sources/README.md for {rel_csv}")
+
+          if prod_csvs_changed and not any(p.startswith("docs/images/ranges/") for p in changed):
+              warnings.append(
+                  "Production CSVs changed without updating `docs/images/ranges/`. "
+                  "If you added or removed ranges, run `python scripts/dev_actions.py refresh-wiring`."
+              )
+
+          lines = [
+              "### PR Impact & Apollo Governance Summary",
+              "",
+              f"- **Changed files**: {len(changed)}",
+              f"- **Package version**: `{ver_match.group(1) if ver_match else 'unknown'}`",
+              "",
+              "| Domain Touched | Files |",
+              "|---|---:|",
+          ]
+          for label, count in domains:
+              lines.append(f"| {label} | {count} |")
+          if warnings:
+              lines.append("\n#### Advisory Warnings")
+              for w in warnings:
+                  lines.append(f"- ⚠️ {w}")
+          if errors:
+              lines.append("\n#### Blocking Invariant Errors")
+              for e in errors:
+                  lines.append(f"- ❌ {e}")
+          else:
+              lines.append("\n✅ All PR companion & version parity checks passed.")
+
+          summary = "\n".join(lines) + "\n"
+          print(summary)
+          summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_file:
+              with open(summary_file, "a", encoding="utf-8") as fh:
+                  fh.write(summary)
+
+          if errors:
+              sys.exit(1)
+          PY
