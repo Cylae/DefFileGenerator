@@ -71,7 +71,9 @@ def test_solaredge_5_pillars_certification(solaredge_models: dict, tmp_path: Pat
             assert len(cols) == 11, f"Row {idx} in {out_filename} has {len(cols)} cols"
             assert cols[0] == str(idx), f"Index mismatch at row {idx}"
             assert cols[1] in ("1", "2", "3", "4"), f"Invalid FC {cols[1]} at row {idx}"
-            assert cols[10] in ("0", "1", "2", "4", "6", "7", "8", "9", "10"), f"Invalid Action {cols[10]} at row {idx}"
+            assert cols[10] in ("0", "1", "2", "4", "6", "7", "8", "9", "10"), (
+                f"Invalid Action {cols[10]} at row {idx}"
+            )
 
 
 def test_solaredge_generation(solaredge_engine: SolarEdgeDefinitionsEngine, tmp_path: Path) -> None:
@@ -88,8 +90,7 @@ def test_solaredge_loader_preserves_extended_actions_and_types(tmp_path: Path) -
     """Loader must not downgrade valid write actions or special register types."""
     source = tmp_path / "source.csv"
     source.write_text(
-        "Modbus;Inverter;SolarEdge;Fixture;;;;;;;\n"
-        "1;3;40001;F32_W;;Power;PWR;1.0;0.0;W;8\n",
+        "Modbus;Inverter;SolarEdge;Fixture;;;;;;;\n1;3;40001;F32_W;;Power;PWR;1.0;0.0;W;8\n",
         encoding="utf-8",
     )
     register = SolarEdgeDefinitionsEngine.load_source_csv(source)[0]
@@ -101,9 +102,35 @@ def test_solaredge_loader_rejects_malformed_rows(tmp_path: Path) -> None:
     """Malformed source rows must fail closed instead of receiving defaults."""
     source = tmp_path / "source.csv"
     source.write_text(
-        "Modbus;Inverter;SolarEdge;Fixture;;;;;;;\n"
-        "1;3;40001;U16;;Power;PWR;not-a-number;0.0;W;4\n",
+        "Modbus;Inverter;SolarEdge;Fixture;;;;;;;\n1;3;40001;U16;;Power;PWR;not-a-number;0.0;W;4\n",
         encoding="utf-8",
     )
     with pytest.raises(ValueError, match="non-numeric coefficients"):
+        SolarEdgeDefinitionsEngine.load_source_csv(source)
+
+
+@pytest.mark.parametrize(
+    ("fields", "message"),
+    [
+        ("3;40001;U16;;Power;PWR;NaN;0;W;4", "non-finite"),
+        ("3;40001;U16;;Power;PWR;1;1e999;W;4", "non-finite"),
+        ("3;65535;U32;;Power;PWR;1;0;W;4", "invalid address"),
+        ("3;40001;bogus;;Power;PWR;1;0;W;4", "invalid data type"),
+    ],
+)
+def test_solaredge_loader_rejects_invalid_register_values(
+    tmp_path: Path, fields: str, message: str
+) -> None:
+    source = tmp_path / "source.csv"
+    source.write_text(f"Modbus;Inverter;SolarEdge;Fixture;;;;;;;\n1;{fields}\n", encoding="utf-8")
+    with pytest.raises(ValueError, match=message):
+        SolarEdgeDefinitionsEngine.load_source_csv(source)
+
+
+def test_solaredge_loader_rejects_corrupted_address_encoding(tmp_path: Path) -> None:
+    source = tmp_path / "source.csv"
+    source.write_bytes(
+        b"Modbus;Inverter;SolarEdge;Fixture;;;;;;;\n1;3;40\xff001;U16;;Power;PWR;1;0;W;4\n"
+    )
+    with pytest.raises(UnicodeDecodeError):
         SolarEdgeDefinitionsEngine.load_source_csv(source)

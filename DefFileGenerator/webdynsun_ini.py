@@ -15,7 +15,9 @@ from __future__ import annotations
 
 import csv
 import math
+import re
 from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -140,33 +142,35 @@ def _parse_addr_and_meta(
     return start_addr, reg_count, var_type, var_signed, bit_offset, False
 
 
-def _format_coeff(raw_val: str, default: str) -> str:
+def _format_coeff(raw_val: str, default: str) -> str | None:
     s = raw_val.strip()
     if not s:
         return default
+    if not re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?", s):
+        return None
     try:
-        f = float(s)
-        if not math.isfinite(f):
-            return default
-        if f == int(f):
-            return str(int(f))
-        return f"{f:g}"
-    except ValueError:
-        return default
+        exact = Decimal(s)
+        value = float(s)
+    except (ValueError, ArithmeticError):
+        return None
+    if not math.isfinite(value) or (value == 0 and not exact.is_zero()):
+        return None
+    compact = str(int(value)) if value.is_integer() else f"{value:g}"
+    return compact if Decimal(compact) == exact else s
 
 
 def render_webdynsun_ini_from_rows(rows: list[list[str]]) -> tuple[str, list[str]]:
     """
     Build WebdynSun .ini content from WebdynSunPM 11-column data rows.
 
-    Returns (ini_text, skipped_diagnostics).
+    Returns (ini_text, skipped_diagnostics). Invalid scaling raises ValueError.
     """
     parsed_vars: list[_SunVar] = []
     skipped: list[str] = []
 
     for row_num, cols in enumerate(rows, start=1):
-        if len(cols) < 11:
-            skipped.append(f"Row {row_num}: fewer than 11 columns")
+        if len(cols) != 11:
+            skipped.append(f"Row {row_num}: expected 11 columns, got {len(cols)}")
             continue
         orig_idx = cols[0].strip() or str(row_num)
         fc_raw = cols[1].strip()
@@ -197,6 +201,11 @@ def render_webdynsun_ini_from_rows(rows: list[list[str]]) -> tuple[str, list[str
             )
             continue
 
+        coeff_a = _format_coeff(cols[7], "1")
+        coeff_b = _format_coeff(cols[8], "0")
+        if coeff_a is None or coeff_b is None:
+            raise ValueError(f"Row {row_num}: invalid WebdynSun scaling coefficient")
+
         action = _map_action_to_webdynsun(cols[10])
         is_writable = action == "1" and fc in {1, 3}
         parsed_vars.append(
@@ -211,8 +220,8 @@ def render_webdynsun_ini_from_rows(rows: list[list[str]]) -> tuple[str, list[str
                 is_string=is_string,
                 is_writable=is_writable,
                 name=name,
-                coeff_a=_format_coeff(cols[7], "1"),
-                coeff_b=_format_coeff(cols[8], "0"),
+                coeff_a=coeff_a,
+                coeff_b=coeff_b,
                 unit=_sanitize_ini_field(cols[9]),
                 action=action,
             )
@@ -319,8 +328,13 @@ def render_webdynsun_ini_from_rows(rows: list[list[str]]) -> tuple[str, list[str
 def convert_sunpm_csv_to_webdynsun_ini(csv_path: Path, ini_path: Path) -> tuple[bool, list[str]]:
     """Convert a WebdynSunPM 11-column CSV file to a WebdynSun .ini file atomically."""
     with open(csv_path, encoding="utf-8-sig", newline="") as fp:
-        all_rows = list(csv.reader(fp, delimiter=";"))
-    data_rows = all_rows[1:] if len(all_rows) > 1 else []
+        reader = csv.reader(fp, delimiter=";", strict=True)
+        header = next(reader, None)
+        if header is None or len(header) != 11:
+            raise ValueError(f"WebdynSunPM source must have an 11-column header: {csv_path}")
+        data_rows = [row for row in reader if any(field.strip() for field in row)]
+    if not data_rows:
+        raise ValueError(f"WebdynSunPM source contains no registers: {csv_path}")
     content, skipped = render_webdynsun_ini_from_rows(data_rows)
     with staged_text_output(str(ini_path), encoding="utf-8") as fp:
         fp.write(content)

@@ -22,12 +22,14 @@ Strictly enforces:
 from __future__ import annotations
 
 import csv
+import math
 import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from DefFileGenerator.io_utils import find_definition_file
+from DefFileGenerator.def_gen import Generator
+from DefFileGenerator.io_utils import find_definition_file, staged_text_output
 
 
 @dataclass(frozen=True)
@@ -63,7 +65,7 @@ class SolarEdgeDefinitionsEngine:
     def format_row(cls, index: int, reg: ModbusRegisterDef) -> str:
         """Format a single register definition into an 11-column semicolon row."""
         return (
-            f"{index};{reg.fc};{reg.address};{reg.data_type};{reg.reserved};"
+            f"{index};{reg.fc};{reg.address};{reg.data_type};{cls.clean_cell(reg.reserved)};"
             f"{cls.clean_cell(reg.name)};{cls.clean_cell(reg.tag)};{cls.clean_cell(reg.coef_a)};"
             f"{cls.clean_cell(reg.coef_b)};{cls.clean_cell(reg.unit)};{cls.clean_cell(reg.action)}"
         )
@@ -88,14 +90,15 @@ class SolarEdgeDefinitionsEngine:
             lines.append(cls.format_row(idx, reg))
 
         content = "\r\n".join(lines) + "\r\n"
-        output_path.write_bytes(content.encode("utf-8"))
+        with staged_text_output(str(output_path)) as output:
+            output.write(content)
 
     @classmethod
     def load_source_csv(cls, source_path: Path) -> list[ModbusRegisterDef]:
         """Load and sanitize registers from an existing verified CSV definition."""
         regs: list[ModbusRegisterDef] = []
-        with open(source_path, encoding="utf-8-sig", errors="ignore") as fp:
-            reader = csv.reader(fp, delimiter=";")
+        with source_path.open(encoding="utf-8-sig", newline="") as fp:
+            reader = csv.reader(fp, delimiter=";", strict=True)
             header = next(reader, None)
             if header is None or len(header) != 11:
                 raise ValueError(f"SolarEdge source has an invalid 11-column header: {source_path}")
@@ -120,21 +123,30 @@ class SolarEdgeDefinitionsEngine:
 
                 def _is_num(val: str) -> bool:
                     try:
-                        float(val)
-                        return True
+                        return math.isfinite(float(val))
                     except ValueError:
                         return False
 
                 if fc not in cls.VALID_FUNCTION_CODES:
-                    raise ValueError(f"SolarEdge source line {line_number} has invalid function code {fc!r}")
-                if not addr:
-                    raise ValueError(f"SolarEdge source line {line_number} has an empty address")
-                if not dtype:
-                    raise ValueError(f"SolarEdge source line {line_number} has an empty data type")
+                    raise ValueError(
+                        f"SolarEdge source line {line_number} has invalid function code {fc!r}"
+                    )
+                if not Generator.validate_type(dtype):
+                    raise ValueError(
+                        f"SolarEdge source line {line_number} has invalid data type {dtype!r}"
+                    )
+                if not Generator.validate_address(addr, dtype):
+                    raise ValueError(
+                        f"SolarEdge source line {line_number} has invalid address {addr!r}"
+                    )
                 if action not in cls.VALID_ACTION_CODES:
-                    raise ValueError(f"SolarEdge source line {line_number} has invalid action code {action!r}")
+                    raise ValueError(
+                        f"SolarEdge source line {line_number} has invalid action code {action!r}"
+                    )
                 if not _is_num(raw_coef_a) or not _is_num(raw_coef_b):
-                    raise ValueError(f"SolarEdge source line {line_number} has non-numeric coefficients")
+                    raise ValueError(
+                        f"SolarEdge source line {line_number} has non-numeric coefficients or non-finite values"
+                    )
                 coef_a = raw_coef_a
                 coef_b = raw_coef_b
 
@@ -152,6 +164,8 @@ class SolarEdgeDefinitionsEngine:
                         action=action,
                     )
                 )
+        if not regs:
+            raise ValueError(f"SolarEdge source contains no registers: {source_path}")
         return regs
 
     @classmethod
