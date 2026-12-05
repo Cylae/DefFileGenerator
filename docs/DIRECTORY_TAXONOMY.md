@@ -36,13 +36,30 @@ Generated Generic profiles use the range stem. A `Legacy_*` range retains the hi
 | `sources/` | Local archive of source manuals, workbooks, protocol data and parameter exports, with `MANIFEST.json` |
 | `definitions_history/` | Content-addressed blobs, commit metadata and tags used by the definition history tooling |
 | `DefFileGenerator/` | Python application, equipment engines, SunSpec, discovery and tests |
-| `web/` | FastAPI application and Web Studio assets |
+| `web/` | FastAPI application and the Web Studio page and assets under `static/` |
 | `scripts/` | Build, validation, source import and maintenance commands |
 | `docs/` | Architecture, formats, operating guides and audit records |
 | `logs/audit_trail/` | JSONL audit events written by the audit logger |
-| `stress_test_data/` and `torture_test/` | Test inputs and stress cases |
+| `DefFileGenerator/tests/fixtures/` | Checked-in synthetic data and edge cases, grouped under `stress/` and `torture/` |
+| `scripts/test_batteries/` | Manual stress, torture and manufacturer-document runners |
+| `build/test-batteries/` | Ignored output from the manual stress and torture runners |
+
+Use `build/` for exploratory outputs. Retired scratch scripts and artifacts remain
+available in Git history. Catalog mirrors, source attachments and the definition
+history retain paths used by release tooling and provenance records.
 
 ## Source and compatibility rules
+
+The staging catalogs use one top-level folder per verified manufacturer identity.
+Imports with a range name or alternate spelling in the manufacturer field
+are grouped under the canonical manufacturer. For example, the original
+`SOLAX-X1-X3-GENERIC` import is archived under `SolaX/Legacy_X1-X3_Imported/`,
+alongside the separate `SolaX/X1-X3/` profile. Historical filenames and their
+definition bytes are preserved, and each moved range records its original path.
+
+`DefFileGenerator/project_layout.py` resolves source files, staging directories, delivery bundles and catalog roots against the owning checkout. The Web Studio and repository maintenance scripts use these paths. Published catalog roots continue to define the relative paths used by download links and provenance records.
+
+Vendor inputs used by the Dyness, FoxESS and Mars tests come from `sources/manuals/`. Synthetic fixtures are read from `DefFileGenerator/tests/fixtures/`. Manual battery commands place generated files in separate directories under `build/test-batteries/`. [Verification commands](PROJECT_ORGANIZATION.md#5-validation--maintenance-commands)
 
 - Store source documents under `sources/`. The root archive supplies local source material. The per-range `sources/` directory records the evidence available with that range. Catalog discovery excludes range source CSVs from its definition results.
 - Shared storage at `\\WDN-FILES.WEBDYN.COM` is read-only. Write generated outputs and temporary copies to local storage.

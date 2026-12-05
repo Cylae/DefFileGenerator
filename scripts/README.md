@@ -10,12 +10,13 @@ This directory centralizes operational scripts, validation utilities, vendor-spe
 scripts/
 ├── QUALITY CONTROL & VALIDATION
 │   ├── validate_production.py          # Strict Apollo 5-Pillar + CRLF + WebdynSun .ini validation on production/
-│   └── verify_web_dom.py               # Static parity check: web/static vs web/templates HTML and 187 app.js DOM IDs
+│   └── verify_web_dom.py               # Static parity check: web/static/index.html vs all app.js DOM IDs
 │
 ├── CATALOG REBUILD & MAINTENANCE
-│   ├── build_production_suite.py       # Synchronize and rebuild the production catalog (1,238 paired CSV/INI models)
+│   ├── build_production_suite.py       # Legacy flat-layout compiler (deprecated for nested production/ rebuilds)
 │   ├── import_and_organize_sources.py  # Ingest vendor manuals (opt-in read-only share) and update sources/MANIFEST.json
 │   ├── generate_definitions_catalog.py # Regenerate Definitions/README.md or production/CATALOG.json (--production)
+│   ├── generate_wiring_illustrations.py # Generate per-range and flagship hardware wiring diagrams under docs/images/
 │   └── reorganize_repo.py              # Normalize <Manufacturer>/<Range>/{WebdynSunPM,WebdynSun,sources} hierarchy
 │
 ├── WEB STUDIO LAUNCHER
@@ -35,9 +36,12 @@ scripts/
 ├── AUDIT LOGGING & TRACEABILITY
 │   └── audit_logger.py                 # Append operational events to logs/audit_trail/audit_log.jsonl
 │
-└── AUDIT LEDGER BOOTSTRAP
-    ├── bootstrap.ps1                   # PowerShell script initializing missing docs/audit/*.md ledger placeholders
-    └── bootstrap.sh                    # POSIX Bash script initializing missing docs/audit/*.md ledger placeholders
+├── AUDIT LEDGER BOOTSTRAP
+│   ├── bootstrap.ps1                   # PowerShell script initializing missing docs/audit/*.md ledger placeholders
+│   └── bootstrap.sh                    # POSIX Bash script initializing missing docs/audit/*.md ledger placeholders
+│
+└── MANUAL TEST BATTERIES
+    └── test_batteries/                 # Stress, torture, and manufacturer-document manual runners (writes to build/test-batteries/)
 ```
 
 ---
@@ -49,8 +53,11 @@ scripts/
 # Audit every production CSV (including strict CRLF) and companion WebdynSun .ini file
 python scripts/validate_production.py
 
-# Verify static HTML/JS DOM ID parity across web/static and web/templates
+# Verify static HTML/JS DOM ID parity in web/static/index.html
 python scripts/verify_web_dom.py
+
+# Regenerate nested production/CATALOG.json
+python scripts/generate_definitions_catalog.py --production
 
 # Launch WebdynSunPM Studio locally and open browser
 python scripts/run_web.py --open

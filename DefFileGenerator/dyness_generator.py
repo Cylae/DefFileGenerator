@@ -44,6 +44,7 @@ for candidate_dir in [REPO_ROOT, Path(__file__).resolve().parent]:
 
 from DefFileGenerator.def_gen import Generator  # noqa: E402
 from DefFileGenerator.knowledge_miner import infer_sunpm_tag, normalize_tag_to_sunpm  # noqa: E402
+from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
 
 __all__ = [
     "DynessDefinitionGenerator",
@@ -1007,18 +1008,19 @@ def generate_dyness_definitions(
 
 
 def main(argv: list[str] | None = None) -> None:
+    layout = ProjectLayout(REPO_ROOT)
     arg_parser = argparse.ArgumentParser(
         description="Generate Dyness DH-Series WebdynSunPM definition files."
     )
     arg_parser.add_argument(
         "source_csv",
         nargs="?",
-        default=str(REPO_ROOT / "stress_test_data" / "Dyness_DH_Series_Modbus_Protocol_V2.2.csv"),
+        default=str(layout.dyness_protocol),
         help="Path to vendor Modbus protocol CSV.",
     )
     arg_parser.add_argument(
         "--out-dir",
-        default=str(REPO_ROOT / "Dyness_DH_Series_Definitions"),
+        default=str(layout.dyness_bundle),
         help="Output directory for generated definitions.",
     )
     cli_args = arg_parser.parse_args(argv)

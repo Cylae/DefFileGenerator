@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Kaco / blueplanet_50.0**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Kaco_blueplanet_50.0_Generic.ini` | `WebdynSun` | `v1.0.1` | 622 | `e768dbf8a17933c1` |
-| `WebdynSunPM/INV_Kaco_blueplanet_50.0_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 628 | `d62eeb874ae7887b` |
+| `WebdynSun/INV_Kaco_blueplanet_50.0_Generic.ini` | `WebdynSun` | `v1.0.3` | 622 | `e768dbf8a17933c1` |
+| `WebdynSunPM/INV_Kaco_blueplanet_50.0_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 628 | `d62eeb874ae7887b` |
 
 ## Generated Definition Files
 

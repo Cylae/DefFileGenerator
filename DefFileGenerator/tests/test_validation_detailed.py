@@ -68,6 +68,18 @@ class TestValidationDetailed(unittest.TestCase):
         self.assertFalse(report.is_valid)
         self.assertTrue(any(i.code == "INSUFFICIENT_COLUMNS" for i in report.issues))
 
+    def test_validate_csv_detailed_rejects_excess_columns(self):
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".csv", delete=False, newline="", encoding="utf-8"
+        ) as f:
+            f.write("modbusRTU;Inverter;Huawei;SUN2000;;;;;;;\n")
+            f.write("1;3;40001;U16;;Power;pwr;1.0;0.0;W;4;unexpected\n")
+            filepath = f.name
+
+        report = self.generator.validate_csv_detailed(filepath, strict=True)
+        self.assertFalse(report.is_valid)
+        self.assertTrue(any(i.code == "EXCESS_COLUMNS" for i in report.issues))
+
     def test_validate_csv_detailed_address_overlap(self):
         with tempfile.NamedTemporaryFile(
             mode="w", suffix=".csv", delete=False, newline="", encoding="utf-8"

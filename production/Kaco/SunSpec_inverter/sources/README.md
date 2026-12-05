@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Kaco / SunSpec_inverter**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Kaco_SunSpec_inverter_Generic.ini` | `WebdynSun` | `v1.0.1` | 902 | `de7321da08370d7c` |
-| `WebdynSunPM/INV_Kaco_SunSpec_inverter_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 908 | `a5958923377cf7b0` |
+| `WebdynSun/INV_Kaco_SunSpec_inverter_Generic.ini` | `WebdynSun` | `v1.0.3` | 902 | `de7321da08370d7c` |
+| `WebdynSunPM/INV_Kaco_SunSpec_inverter_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 908 | `a5958923377cf7b0` |
 
 ## Generated Definition Files
 

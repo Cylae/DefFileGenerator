@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Delta / SunSpec_Inverter**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Delta_SunSpec_Inverter_Generic.ini` | `WebdynSun` | `v1.0.1` | 898 | `a5f41bbfcff7576b` |
-| `WebdynSunPM/INV_Delta_SunSpec_Inverter_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 904 | `16d380a9d7658f7a` |
+| `WebdynSun/INV_Delta_SunSpec_Inverter_Generic.ini` | `WebdynSun` | `v1.0.3` | 898 | `a5f41bbfcff7576b` |
+| `WebdynSunPM/INV_Delta_SunSpec_Inverter_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 904 | `16d380a9d7658f7a` |
 
 ## Generated Definition Files
 

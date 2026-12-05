@@ -1816,14 +1816,15 @@ class Generator:
                 for line_num, row in enumerate(reader, start=2):
                     if not row or not any(row):
                         continue
-                    if len(row) < 11:
-                        msg = f"Line {line_num}: Row has insufficient columns ({len(row)}/11)."
+                    if len(row) != 11:
+                        column_issue = "INSUFFICIENT_COLUMNS" if len(row) < 11 else "EXCESS_COLUMNS"
+                        msg = f"Line {line_num}: Row must have exactly 11 columns ({len(row)}/11)."
                         logging.warning(msg)
                         issues.append(
                             ValidationIssue(
                                 line=line_num,
                                 severity="ERROR" if strict else "WARNING",
-                                code="INSUFFICIENT_COLUMNS",
+                                code=column_issue,
                                 field="row",
                                 message=msg,
                             )

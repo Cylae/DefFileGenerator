@@ -10,12 +10,50 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import pytest
+
 from DefFileGenerator.range_consolidator import is_legacy_range
 from DefFileGenerator.webdynsun_ini import (
     convert_sunpm_csv_to_webdynsun_ini,
     render_webdynsun_ini_from_rows,
     verify_webdynsun_ini,
 )
+
+
+def test_classic_conversion_preserves_scale_and_offset_precision() -> None:
+    rows = [["1", "3", "100", "U16", "", "Power", "", "0.123456789", "9007199254740993", "W", "4"]]
+    content, skipped = render_webdynsun_ini_from_rows(rows)
+    assert skipped == []
+    assert ";0.123456789;9007199254740993;W;4" in content
+
+
+@pytest.mark.parametrize("scale", ["NaN", "1e999", "1e-999", "bad"])
+def test_classic_conversion_preserves_existing_ini_on_invalid_scale(
+    tmp_path: Path, scale: str
+) -> None:
+    source = tmp_path / "source.csv"
+    target = tmp_path / "target.ini"
+    source.write_text(
+        "Modbus;Inverter;Vendor;Model;;;;;;;\n"
+        "1;3;100;U16;;Valid;;1;0;W;4\n"
+        f"2;3;101;U16;;Invalid;;{scale};0;W;4\n",
+        encoding="utf-8",
+    )
+    target.write_bytes(b"previous")
+    with pytest.raises(ValueError, match="Row 2: invalid WebdynSun scaling coefficient"):
+        convert_sunpm_csv_to_webdynsun_ini(source, target)
+    assert target.read_bytes() == b"previous"
+
+
+def test_classic_conversion_preserves_existing_ini_on_header_only_input(tmp_path: Path) -> None:
+    source = tmp_path / "source.csv"
+    target = tmp_path / "target.ini"
+    source.write_text("Modbus;Inverter;Vendor;Model;;;;;;;\n", encoding="utf-8")
+    target.write_bytes(b"previous")
+    with pytest.raises(ValueError, match="contains no registers"):
+        convert_sunpm_csv_to_webdynsun_ini(source, target)
+    assert target.read_bytes() == b"previous"
+
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 PROD_DIR = REPO_ROOT / "production"

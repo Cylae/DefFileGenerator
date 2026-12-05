@@ -475,17 +475,17 @@ All validation steps were executed directly against the workspace:
    ```
 5. **Torture Stress Battery**:
    ```bash
-   uv run python DefFileGenerator/tests/run_torture_battery.py
+   uv run python scripts/test_batteries/run_torture_battery.py
    # Result: Ambiguous column mapping: SUCCESS; STR<n> expansion: SUCCESS (Exited 0)
    ```
 6. **Gigantic Scale Battery (5,000+ rows)**:
    ```bash
-   uv run python DefFileGenerator/tests/run_gigantic_battery.py
+   uv run python scripts/test_batteries/run_gigantic_battery.py
    # Result: 5000 rows CSV (0.23s — 34% faster), Excel (0.78s), XML (0.20s), 12k normalizations (0.0009s) (Exited 0)
    ```
 7. **Equipementiers Real-World Battery**:
    ```bash
-   uv run python DefFileGenerator/tests/run_equipementiers_battery.py
+   uv run python scripts/test_batteries/run_equipementiers_battery.py
    # Result: XLSX 15/15, CSV 15/15, XML 15/15 tested, 0 errors, 8600+ registers extracted (Exited 0)
    ```
 8. **Ruff Linter & Formatter**:
@@ -559,9 +559,9 @@ All validation steps were executed directly against the workspace:
 | Web unit tests | **PASS** | `uv run pytest DefFileGenerator/tests/test_web.py` (11 passed in 0.85s) |
 | Web/Core integration tests | **PASS** | `uv run pytest DefFileGenerator/tests/test_web_concurrency.py` (1 passed in 0.40s) |
 | Security regression tests | **PASS** | `uv run pytest DefFileGenerator/tests/test_adversarial_security.py DefFileGenerator/tests/test_bombs.py` (11 passed in 0.42s) |
-| Stress tests | **PASS** | `uv run python DefFileGenerator/tests/stress_test_gen.py` (Generated 5,000 stress records, exited 0) |
-| Torture tests | **PASS** | `uv run python DefFileGenerator/tests/run_torture_battery.py` (Ambiguous mapping & STR expansion passed, exited 0) |
-| Gigantic / large-scale tests | **PASS** | `uv run python DefFileGenerator/tests/run_gigantic_battery.py` (5,000 rows CSV in 0.235s vs 0.356s baseline — 34% faster, exited 0) |
+| Stress tests | **PASS** | `uv run python scripts/test_batteries/stress_test_gen.py` (Generated 5,000 stress records, exited 0) |
+| Torture tests | **PASS** | `uv run python scripts/test_batteries/run_torture_battery.py` (Ambiguous mapping & STR expansion passed, exited 0) |
+| Gigantic / large-scale tests | **PASS** | `uv run python scripts/test_batteries/run_gigantic_battery.py` (5,000 rows CSV in 0.235s vs 0.356s baseline — 34% faster, exited 0) |
 | Lint | **PASS** | `uv run ruff check .` (0 errors across workspace, exited 0) |
 | Type checking | **PASS** | `uv run mypy DefFileGenerator web` (Success: no issues in 53 source files, exited 0) |
 | Formatting | **PASS** | `uv run ruff format --check .` (53 files already formatted, exited 0) |

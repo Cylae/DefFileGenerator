@@ -88,6 +88,16 @@ Directory validation visits CSV definitions outside range `sources/` directories
 
 `deffilegen consolidate --path <dir>` and `deffilegen batch --consolidate` write generated output. `python scripts/reorganize_repo.py` is a catalog maintenance command that can regenerate definitions, consolidate ranges, remove legacy paths and update local source records. Run these commands in the intended checkout after reviewing the affected paths. The reorganization command can read from the equipment network share while assembling local evidence. [Reorganization script](../scripts/reorganize_repo.py)
 
+For manual stress and edge-case checks, run the following modules from the checkout. Their default output directories are under `build/test-batteries/`.
+
+~~~console
+python -m scripts.test_batteries.run_gigantic_battery
+python -m scripts.test_batteries.run_torture_battery
+python -m scripts.test_batteries.stress_test_gen
+~~~
+
+The first two commands read the tracked fixtures. The third generates synthetic measurement fixtures for inspection in its output directory.
+
 ## 6. Catalog Migration Evidence
 
 The paired migration organized the original 626 production ranges under their manufacturer and model directories. The integrated catalog now contains 1,238 CSV and INI pairs. It retains published historical variants under separate ranges with their original filenames and Git provenance.

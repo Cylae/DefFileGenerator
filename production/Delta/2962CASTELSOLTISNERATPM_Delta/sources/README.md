@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Delta / 2962CASTELSOLTISNER
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Delta_2962CASTELSOLTISNERATPM_Delta_Generic.ini` | `WebdynSun` | `v1.0.1` | 1042 | `68baa80c96e06225` |
-| `WebdynSunPM/INV_Delta_2962CASTELSOLTISNERATPM_Delta_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1048 | `9f40d9b888b617e7` |
+| `WebdynSun/INV_Delta_2962CASTELSOLTISNERATPM_Delta_Generic.ini` | `WebdynSun` | `v1.0.3` | 1042 | `68baa80c96e06225` |
+| `WebdynSunPM/INV_Delta_2962CASTELSOLTISNERATPM_Delta_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 1048 | `9f40d9b888b617e7` |
 
 ## Generated Definition Files
 

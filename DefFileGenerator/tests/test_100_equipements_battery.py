@@ -39,9 +39,10 @@ if str(REPO_ROOT) not in sys.path:
 from DefFileGenerator.def_gen import Generator, GeneratorConfig, run_generator  # noqa: E402
 from DefFileGenerator.extractor import Extractor  # noqa: E402
 from DefFileGenerator.io_utils import find_definition_file  # noqa: E402
+from DefFileGenerator.project_layout import PROJECT_LAYOUT  # noqa: E402
+from DefFileGenerator.tests.fixture_paths import STRESS_FIXTURES  # noqa: E402
 
 DEFINITIONS_DIR = REPO_ROOT / "Definitions"
-STRESS_DATA_DIR = REPO_ROOT / "stress_test_data"
 
 
 def count_csv_registers(filepath: str | Path) -> int:
@@ -491,7 +492,7 @@ def test_live_extraction_mars_bess_multisheet_excel() -> None:
     Validates live extraction and compilation from a multi-sheet industrial BESS workbook:
     'MarsLocalController_IO List_ModbusTCP_V7.0.xlsx'.
     """
-    excel_path = STRESS_DATA_DIR / "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
+    excel_path = PROJECT_LAYOUT.mars_workbook
     if not excel_path.is_file():
         pytest.skip(f"Mars Excel file not found: {excel_path}")
 
@@ -527,7 +528,7 @@ def test_live_extraction_mars_ems_excel() -> None:
     Validates targeted single-sheet extraction from Mars Local Controller:
     sheet 'LC Information'.
     """
-    excel_path = STRESS_DATA_DIR / "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
+    excel_path = PROJECT_LAYOUT.mars_workbook
     if not excel_path.is_file():
         pytest.skip(f"Mars Excel file not found: {excel_path}")
 
@@ -565,7 +566,7 @@ def test_live_extraction_solargate_industrial_pdf() -> None:
     candidate_paths = [
         Path(r"c:\Users\alexandre.calais\Downloads\ADSolargateManENHWSW 02-11-09 (1).pdf"),
         REPO_ROOT / "ADSolargateManENHWSW 02-11-09 (1).pdf",
-        STRESS_DATA_DIR / "ADSolargateManENHWSW 02-11-09 (1).pdf",
+        STRESS_FIXTURES / "ADSolargateManENHWSW 02-11-09 (1).pdf",
     ]
     pdf_path = next((p for p in candidate_paths if p.is_file()), None)
     if pdf_path is None:
@@ -604,11 +605,8 @@ def test_live_extraction_foxess_industrial_pdf() -> None:
     """
     Validates live extraction from FoxESS multi-page Modbus protocol manual.
     """
-    pdf_candidates = list(STRESS_DATA_DIR.glob("*FoxESS*Modbus*Protocol*.pdf"))
-    if not pdf_candidates:
-        pytest.skip("FoxESS Modbus PDF protocol file not found in stress_test_data/")
-
-    fox_path = pdf_candidates[0]
+    fox_path = PROJECT_LAYOUT.foxess_protocol
+    assert fox_path.is_file(), fox_path
     extractor = Extractor()
     generator = Generator()
 
@@ -639,7 +637,7 @@ def test_live_extraction_stress_controller_xml() -> None:
     """
     Validates live extraction and Webdyn definition generation from a massive 5,000-register XML map.
     """
-    xml_path = STRESS_DATA_DIR / "stress.xml"
+    xml_path = STRESS_FIXTURES / "stress.xml"
     if not xml_path.is_file():
         pytest.skip(f"Stress XML file not found: {xml_path}")
 

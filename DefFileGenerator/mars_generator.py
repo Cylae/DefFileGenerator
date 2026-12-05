@@ -37,6 +37,7 @@ except ModuleNotFoundError as exc:
     ) from exc
 
 from DefFileGenerator.def_gen import Generator  # noqa: E402
+from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
 
 
 def normalize_unit(unit_raw: Any) -> tuple[str, float]:
@@ -937,18 +938,19 @@ def generate_mars_requested_definitions(
 
 
 if __name__ == "__main__":
-    workspace_dir = Path(__file__).resolve().parent.parent
-    src_xlsx = (
-        workspace_dir / "stress_test_data" / "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
-    )
-    if not src_xlsx.exists():
-        src_xlsx = Path("stress_test_data") / "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
-    if not src_xlsx.exists() and os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1":
-        src_xlsx = Path(
-            r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\MarsRenewable\Sources\MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
+    layout = ProjectLayout(REPO_ROOT)
+    src_xlsx = layout.mars_workbook
+    if not src_xlsx.is_file():
+        src_xlsx = REPO_ROOT / "stress_test_data" / layout.mars_workbook.name
+    if not src_xlsx.is_file():
+        src_xlsx = Path("stress_test_data") / layout.mars_workbook.name
+    if not src_xlsx.is_file() and os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1":
+        src_xlsx = (
+            Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\MarsRenewable\Sources")
+            / layout.mars_workbook.name
         )
 
-    dest_dir = workspace_dir / "generated_definitions"
+    dest_dir = layout.generated
     print(f"Generating Mars Renewable definitions from {src_xlsx} into {dest_dir}...")
     res = generate_mars_requested_definitions(src_xlsx, dest_dir)
     print("Generated successfully:")

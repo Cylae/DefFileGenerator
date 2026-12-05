@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Delta",
   "range": "6409FORSANS_SunSpec",
-  "updated_at": "2026-11-27T12:59:44+00:00",
+  "updated_at": "2026-12-04T14:57:46+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Delta_6409FORSANS_SunSpec_Generic.csv": {
       "file": "WebdynSunPM/INV_Delta_6409FORSANS_SunSpec_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "sha256": "3c18894cbeb6f54238df75a4c56beef16b8dfece09300b0cb3000f594453d0fa",
       "size_bytes": 52831,
       "register_count": 978,
-      "updated_at": "2026-11-27T12:59:44+00:00",
+      "updated_at": "2026-12-04T14:57:46+00:00",
       "sources": [],
       "history": [
         {
@@ -30,17 +30,33 @@
           "register_count": 978,
           "updated_at": "2026-11-27T12:59:44+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "eb6d81ed0ab2be72ab7463601019d384564c086d21c8863c60cae16584251b43",
+          "size_bytes": 52935,
+          "register_count": 978,
+          "updated_at": "2026-12-04T14:37:21+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "3c18894cbeb6f54238df75a4c56beef16b8dfece09300b0cb3000f594453d0fa",
+          "size_bytes": 52831,
+          "register_count": 978,
+          "updated_at": "2026-12-04T14:57:46+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_Delta_6409FORSANS_SunSpec_Generic.ini": {
       "file": "WebdynSun/INV_Delta_6409FORSANS_SunSpec_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "sha256": "8ddeffe672c0205b40f5ec272bbc751f55312790515eefcb90f2533d9b27c3ef",
       "size_bytes": 53989,
       "register_count": 972,
-      "updated_at": "2026-11-27T12:59:44+00:00",
+      "updated_at": "2026-12-04T14:57:46+00:00",
       "sources": [],
       "history": [
         {
@@ -57,6 +73,22 @@
           "size_bytes": 53989,
           "register_count": 972,
           "updated_at": "2026-11-27T12:59:44+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "5cc84257d7be31df823bf599c73ba707620063539a3728b77cb81f40c25070f0",
+          "size_bytes": 54093,
+          "register_count": 972,
+          "updated_at": "2026-12-04T14:37:21+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "8ddeffe672c0205b40f5ec272bbc751f55312790515eefcb90f2533d9b27c3ef",
+          "size_bytes": 53989,
+          "register_count": 972,
+          "updated_at": "2026-12-04T14:57:46+00:00",
           "sources": []
         }
       ]

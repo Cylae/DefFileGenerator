@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **FoxESS / G_MAX**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/BAT_FoxESS_G_MAX_Generic.ini` | `WebdynSun` | `v1.0.1` | 1705 | `db3a0c85dafdd50c` |
+| `WebdynSun/BAT_FoxESS_G_MAX_Generic.ini` | `WebdynSun` | `v1.0.3` | 1705 | `db3a0c85dafdd50c` |
 | `WebdynSunPM/BAT_FoxESS_G_MAX_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1705 | `33c833d4621528b6` |
 
 ## Generated Definition Files

@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "MeierNT",
+  "range": "Legacy_ADL-SR",
+  "updated_at": "2026-11-27T13:04:07+00:00",
+  "sources": [
+    {
+      "filename": "ADL-SR_ModBus-Registers_Customer_EN.pdf",
+      "size_bytes": 142283,
+      "sha256": "ac5d5e2661e73065ad4a63947744f895efddbd091a7e8aa10126e78fd24e5a78"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_MEIER-NT_ADL-SR_Generic.csv": {
+      "file": "WebdynSunPM/SEN_MEIER-NT_ADL-SR_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "f47250625b2bffa8e283494c85cb50e2e0d2e2d1dd185c0d875892d2552d0779",
+      "size_bytes": 1257,
+      "register_count": 18,
+      "updated_at": "2026-11-27T13:04:07+00:00",
+      "sources": [
+        "ADL-SR_ModBus-Registers_Customer_EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "56dc44c5b3e800f8b8ce0c59407a9f31ae73f359d55003cfd4bd30ea7f26274b",
+          "size_bytes": 1271,
+          "register_count": 18,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": [
+            "ADL-SR_ModBus-Registers_Customer_EN.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f47250625b2bffa8e283494c85cb50e2e0d2e2d1dd185c0d875892d2552d0779",
+          "size_bytes": 1257,
+          "register_count": 18,
+          "updated_at": "2026-11-27T13:04:07+00:00",
+          "sources": [
+            "ADL-SR_ModBus-Registers_Customer_EN.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_MEIER-NT_ADL-SR_Generic.ini": {
+      "file": "WebdynSun/SEN_MEIER-NT_ADL-SR_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "635e450703dbc45133ed34112da8c7061dcc2e0a5a3ea56b3018dff424a4cbe4",
+      "size_bytes": 1551,
+      "register_count": 18,
+      "updated_at": "2026-11-27T13:04:07+00:00",
+      "sources": [
+        "ADL-SR_ModBus-Registers_Customer_EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "42e1c41d4ce43879e74e643c419b6d354845d43860e8dc6551f155fe82ec7be2",
+          "size_bytes": 1565,
+          "register_count": 18,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": [
+            "ADL-SR_ModBus-Registers_Customer_EN.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "635e450703dbc45133ed34112da8c7061dcc2e0a5a3ea56b3018dff424a4cbe4",
+          "size_bytes": 1551,
+          "register_count": 18,
+          "updated_at": "2026-11-27T13:04:07+00:00",
+          "sources": [
+            "ADL-SR_ModBus-Registers_Customer_EN.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

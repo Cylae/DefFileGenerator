@@ -124,6 +124,7 @@ Chaque fichier de définition Webdyn est rigoureusement dérivé des spécificat
 | ID Source | Catégorie | Gamme / Modèle | Document Source (Fichier Local) | Format | Définitions Webdyn Associées | Empreinte SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-DYN-001` | Battery | **DH200** | [Dyness DH200Y DH200F DH100F）to third-party communication protocol（EN）-V2.2 (1).xlsx](file:///C:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/sources/Dyness/Battery/DH200/Dyness DH200Y DH200F DH100F）to third-party communication protocol（EN）-V2.2 (1).xlsx) | `XLSX` | [`BAT_Dyness_DH200F.csv`](file:///C:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/production/BAT_Dyness_DH200F.csv)<br>[`BAT_Dyness_DH200Y.csv`](file:///C:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/production/BAT_Dyness_DH200Y.csv)<br>[`BAT_Dyness_DH_Series_Generic.csv`](file:///C:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/production/BAT_Dyness_DH_Series_Generic.csv) | `9055623d77daec8d...` |
+| `SRC-DYN-PROTOCOL-CSV` | Battery | **DH Series** | [Dyness_DH_Series_Modbus_Protocol_V2.2.csv](../sources/manuals/Dyness/Dyness_DH_Series_Modbus_Protocol_V2.2.csv) | `CSV` | `BAT_Dyness_DH_Series_Generic.csv` | `5c477cfbe800333c...` |
 
 ---
 

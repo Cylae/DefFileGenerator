@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 # Ensure root package DefFileGenerator can be imported even when run directly or in debug
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
@@ -41,6 +41,7 @@ except ModuleNotFoundError as exc:
     ) from exc
 
 from DefFileGenerator.def_gen import Generator  # noqa: E402
+from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
 
 
 def normalize_unit(unit_raw: str | None) -> tuple[str, float]:
@@ -594,15 +595,15 @@ def generate_all_mars_files(xlsx_path: str, workspace_dir: str):
 
 def main(argv: list[str] | None = None) -> None:
     import argparse
-    import sys
 
+    workbook = ProjectLayout(REPO_ROOT).mars_workbook
     parser = argparse.ArgumentParser(
         description="Generate WebdynSunPM definition files for Mars Local Controller V7.0"
     )
     parser.add_argument(
         "source_xlsx",
         nargs="?",
-        default="MarsLocalController_IO List_ModbusTCP_V7.0.xlsx",
+        default=workbook.name,
         help="Path to Mars Local Controller IO list Excel file (.xlsx)",
     )
     parser.add_argument(
@@ -612,23 +613,14 @@ def main(argv: list[str] | None = None) -> None:
     )
     cli_args = parser.parse_args(argv)
 
-    source_path = cli_args.source_xlsx
-    if not os.path.isfile(source_path):
-        if cli_args.source_xlsx == "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx":
-            repo_data_path = str(
-                REPO_ROOT / "stress_test_data" / "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
-            )
-            if os.path.isfile(repo_data_path):
-                source_path = repo_data_path
-        if not os.path.isfile(source_path):
-            print(f"Error: Source workbook not found at: {cli_args.source_xlsx}", file=sys.stderr)
-            print(
-                "Usage: python generate_mars_definitions.py <path_to_io_list.xlsx> [--out-dir <dir>]",
-                file=sys.stderr,
-            )
-            sys.exit(1)
+    source_path = Path(cli_args.source_xlsx)
+    if source_path == Path(workbook.name) and not source_path.is_file():
+        source_path = workbook
+    if not source_path.is_file():
+        parser.print_usage(sys.stderr)
+        parser.exit(1, f"Error: Source workbook not found at: {source_path}\n")
 
-    generate_all_mars_files(source_path, cli_args.out_dir)
+    generate_all_mars_files(str(source_path), cli_args.out_dir)
 
 
 if __name__ == "__main__":

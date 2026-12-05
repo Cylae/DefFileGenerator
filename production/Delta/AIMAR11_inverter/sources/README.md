@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Delta / AIMAR11_inverter**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Delta_AIMAR11_inverter_Generic.ini` | `WebdynSun` | `v1.0.1` | 301 | `bdca1e5ac7802b6c` |
-| `WebdynSunPM/INV_Delta_AIMAR11_inverter_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 301 | `da7d3ac96f4a2d27` |
+| `WebdynSun/INV_Delta_AIMAR11_inverter_Generic.ini` | `WebdynSun` | `v1.0.3` | 301 | `bdca1e5ac7802b6c` |
+| `WebdynSunPM/INV_Delta_AIMAR11_inverter_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 301 | `da7d3ac96f4a2d27` |
 
 ## Generated Definition Files
 

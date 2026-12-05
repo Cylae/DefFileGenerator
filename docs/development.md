@@ -58,7 +58,7 @@ The wheel includes `generate_webdyn_def` and `doc_to_webdyn`, the CLI entry poin
 - **Deterministic & Network-Free**: All unit tests must execute deterministically without requiring internet or external server access.
 - **End-to-End Pipelines**: Integration tests must cover the complete flow: document extraction $\rightarrow$ heuristic mapping $\rightarrow$ data normalization $\rightarrow$ overlap checks $\rightarrow$ atomic writing.
 - **Regression Invariance**: Every bug fix must introduce a minimal reproducing test case in [`DefFileGenerator/tests/`](../DefFileGenerator/tests/).
-- **Stress & Benchmark Testing**: Benchmark suites evaluate performance on large register maps (5,000+ registers) using [`DefFileGenerator/tests/stress_test_gen.py`](../DefFileGenerator/tests/stress_test_gen.py).
+- **Stress & Benchmark Testing**: Benchmark suites evaluate performance on large register maps (5,000+ registers) using [`scripts/test_batteries/stress_test_gen.py`](../scripts/test_batteries/stress_test_gen.py).
 - **Dead-Code Auditing**: Run `vulture` periodically to detect dead code and unused imports:
   ```bash
   vulture DefFileGenerator web build_exe.py generate_webdyn_def.py --min-confidence 80

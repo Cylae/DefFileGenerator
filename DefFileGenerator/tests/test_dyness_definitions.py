@@ -22,10 +22,11 @@ import unittest
 from pathlib import Path
 
 from DefFileGenerator.def_gen import Generator
+from DefFileGenerator.project_layout import PROJECT_LAYOUT
 from generate_dyness_definitions import DynessDefinitionGenerator, DynessProtocolParser
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-RAW_CSV = REPO_ROOT / "stress_test_data" / "Dyness_DH_Series_Modbus_Protocol_V2.2.csv"
+RAW_CSV = PROJECT_LAYOUT.dyness_protocol
 DEFINITIONS_DIR = REPO_ROOT / "Definitions"
 
 EXPECTED_FILES = {

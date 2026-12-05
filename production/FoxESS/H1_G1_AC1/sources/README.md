@@ -6,15 +6,15 @@ Source documentation and traceability manifest for **FoxESS / H1_G1_AC1**.
 
 | Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
 |---|---:|---|---|---|
-| `foxess_modbus_upstream_reference.json` | 184904 | `ca9481be0b7d4151d60e6871f5755be8099d7819f633552d08d0c1ec7a667abd` | `WebdynSunPM/INV_FoxESS_H1_G1_AC1_Generic.csv` | `WebdynSun/INV_FoxESS_H1_G1_AC1_Generic.ini` |
-| `LICENSE_foxess_modbus_MIT.txt` | 1069 | `b80f746f2d1ed8cd709dde01fd6b8ae5fa13b5a230403dce2782beb92f9095f5` | `WebdynSunPM/INV_FoxESS_H1_G1_AC1_Generic.csv` | `WebdynSun/INV_FoxESS_H1_G1_AC1_Generic.ini` |
+| `foxess_modbus_upstream_reference.json` | 176701 | `e37c6b4155785f98720aa1f1c47608bc18d5c0fe34e62caf667d232c39c89c29` | `WebdynSunPM/INV_FoxESS_H1_G1_AC1_Generic.csv` | `WebdynSun/INV_FoxESS_H1_G1_AC1_Generic.ini` |
+| `LICENSE_foxess_modbus_MIT.txt` | 1090 | `e3026534438c900b5f9293b54bd6fea6ac7f8539e89634f2e91abee644e5d61c` | `WebdynSunPM/INV_FoxESS_H1_G1_AC1_Generic.csv` | `WebdynSun/INV_FoxESS_H1_G1_AC1_Generic.ini` |
 
 ## File Versioning (`VERSIONS.json`)
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
 | `WebdynSun/INV_FoxESS_H1_G1_AC1_Generic.ini` | `WebdynSun` | `v1.0.1` | 149 | `286495ae224543ca` |
-| `WebdynSunPM/INV_FoxESS_H1_G1_AC1_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 149 | `0a83dc5d0acfc431` |
+| `WebdynSunPM/INV_FoxESS_H1_G1_AC1_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 149 | `0a83dc5d0acfc431` |
 
 ## Generated Definition Files
 
@@ -25,5 +25,5 @@ Source documentation and traceability manifest for **FoxESS / H1_G1_AC1**.
 
 | File | Size (bytes) | SHA-256 |
 |---|---:|---|
-| `foxess_modbus_upstream_reference.json` | 184904 | `ca9481be0b7d4151d60e6871f5755be8099d7819f633552d08d0c1ec7a667abd` |
-| `LICENSE_foxess_modbus_MIT.txt` | 1069 | `b80f746f2d1ed8cd709dde01fd6b8ae5fa13b5a230403dce2782beb92f9095f5` |
+| `foxess_modbus_upstream_reference.json` | 176701 | `e37c6b4155785f98720aa1f1c47608bc18d5c0fe34e62caf667d232c39c89c29` |
+| `LICENSE_foxess_modbus_MIT.txt` | 1090 | `e3026534438c900b5f9293b54bd6fea6ac7f8539e89634f2e91abee644e5d61c` |

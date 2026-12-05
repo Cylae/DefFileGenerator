@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **ABB / LM1_SunSpec**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_ABB_LM1_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.1` | 949 | `3175df57fe916826` |
-| `WebdynSunPM/INV_ABB_LM1_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 955 | `529e5111c677a835` |
+| `WebdynSun/INV_ABB_LM1_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.3` | 949 | `3175df57fe916826` |
+| `WebdynSunPM/INV_ABB_LM1_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 955 | `529e5111c677a835` |
 
 ## Generated Definition Files
 

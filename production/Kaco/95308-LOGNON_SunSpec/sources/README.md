@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Kaco / 95308-LOGNON_SunSpec
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Kaco_95308-LOGNON_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.1` | 922 | `6ddfc172739a69ba` |
-| `WebdynSunPM/INV_Kaco_95308-LOGNON_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 928 | `95f1458d8e1facfb` |
+| `WebdynSun/INV_Kaco_95308-LOGNON_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.3` | 922 | `6ddfc172739a69ba` |
+| `WebdynSunPM/INV_Kaco_95308-LOGNON_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 928 | `95f1458d8e1facfb` |
 
 ## Generated Definition Files
 
