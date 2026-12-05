@@ -14,6 +14,14 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 ## [Unreleased]
 
 ### Added
+- **Wave 1 Engineering Upgrades (`ACT-01`..`ACT-04` — Web Studio, Desktop GUI & Strict Typing)**:
+  - **Interactive Wiring Diagram Viewer (`ACT-01`)**: Added `/api/wiring/plates`, `/api/wiring/image/{kind}/{image_name}` (strict PNG allowlist + path containment), and `/api/library/{filename}/wiring`, surfaced in the Web Studio Library Inspector **Wiring Diagram** sub-tab with matching HD CAD plates and native `<dialog closedby="any">` fullscreen zoom lightbox.
+  - **WebdynSun Classic (`.ini`) Inspector & Paired Deployment ZIP (`ACT-02`)**: Added `/api/library/{filename}/companion-ini` (verifies `.ini`, parses `Modbus_RequestsTables` / `Modbus_VariablesTables`, flags omitted `U64`/`I64`/`F64` registers) and `/api/library/{filename}/bundle` for 1-click paired deployment ZIP download (`.csv` + `.ini` + `sources/*.md` + per-range wiring PNG), verified by `DefFileGenerator/tests/test_web_wiring_and_bundle.py` and expanded `interface_frontend_contracts.js` checks.
+  - **Non-Blocking Desktop GUI Workers (`ACT-03`)**: Offloaded interactive Excel workbook sheet inspection and strict CSV validation in `DefFileGenerator/gui.py` to daemon background threads with monotonic generation tokens, bounded main-thread `_ui_queue` dispatch (eliminating cross-thread Tcl calls across all background workers), and close-safe guards.
+  - **Incremental Strict Mypy Enforcement (`ACT-04`)**: Locked 16 core module patterns (`def_gen`, `main`, `io_utils`, `webdynsun_ini`, `production_governor`, `project_layout`, `batch_parser`, `duplicate_detector`, `range_consolidator`, `versioning`, `discovery.*`, `sunspec.*`) under strict `[[tool.mypy.overrides]]` in `pyproject.toml`.
+- **Full CI/CD Automation Suite, Developer Action Runner & Engineering Roadmap**:
+  - Added 6 new GitHub Actions workflows (`catalog-integrity.yml`, `security-and-codeql.yml`, `catalog-maintenance.yml`, `performance-and-stress.yml`, `pr-assistant.yml`, `release-prepare.yml`), `.github/dependabot.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, and structured YAML Issue Forms under `.github/ISSUE_TEMPLATE/`.
+  - Added unified local & CI CLI runner `scripts/dev_actions.py` (12 developer commands: `quick`, `full`, `catalog`, `docs-audit`, `security`, `stress`, `refresh-catalog`, `refresh-wiring`, `scaffold-range`, `bump-version`, `release-check`, `list`), documented in `docs/GITHUB_ACTIONS_AND_DEV_WORKFLOWS.md` and `docs/ROADMAP_NEXT_ACTIONS.md`, with regression tests in `DefFileGenerator/tests/test_dev_actions_and_workflows.py`.
 - **Official-Source-Verified Production Range Extensions (6 New Ranges, 3 New Manufacturers — `1,244` Certified Pairs / `137` Manufacturers)**:
   - `Smappee/Infinity` (`MET_Smappee_Infinity_Generic.csv`/`.ini`, `FC 03`, Low-Word-First `F32_W`/`I32_W`, local workbook archived).
   - `Fronius/SmartMeter_TS` (`MET_Fronius_SmartMeter_TS_Generic.csv`/`.ini`, SunSpec Model `1` + Float AC-Meter `21x`, local workbook archived).
@@ -32,7 +40,7 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 - **Full Catalog Regeneration & Exact-Decimal WebdynSun `.ini` Upgrade**:
   - Regenerated all 3,784 WebdynSun `.ini` companions across all 8 catalog roots using exact-Decimal conversion (upgrading 152 `.ini` companions) and synchronized `VERSIONS.json`, `CATALOG.json`, `SOURCES.md`, and catalog `README.md` indexes.
 - **Repository Architecture Hygiene & Portability**:
-  - Removed obsolete root fixture leftovers (`stress_test_data/`, `torture_test/`, `sample_technical_report.md`), guarded SMB share probes behind `ENABLE_NETWORK_SHARE_TESTS=1`, scrubbed all personal workstation paths (`file:///c:/Users/...`), and synchronized all Markdown documentation and the technical booklet to v0.5.0 / Python `>=3.11`.
+  - Removed obsolete root fixture leftovers (`stress_test_data/`, `torture_test/`, `sample_technical_report.md`), guarded SMB share probes behind `ENABLE_NETWORK_SHARE_TESTS=1`, scrubbed all hardcoded personal workstation paths and absolute local `file://` URIs, and synchronized all Markdown documentation and the technical booklet to v0.5.0 / Python `>=3.11`.
 
 ## [0.5.0] - 2026-11-29
 

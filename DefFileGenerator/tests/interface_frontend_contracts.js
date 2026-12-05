@@ -595,6 +595,98 @@ async function main() {
     };
     await app.element('sunspecTargetsList').children[0].querySelector('.gen-target-btn').fire('click');
     assert.equal(sunspecGenPayloads[2].mppt_ports, 4);
+
+    // 9. Inspector Companion .ini, Wiring Viewer, Paired ZIP Link & Stale-Response Guard
+    app.context.fetch = async url => {
+        if (url.includes('/inspect')) {
+            return response({
+                filename: 'MET_Shelly_Pro_3EM_Generic.csv',
+                manufacturer: 'Shelly',
+                model: 'Pro_3EM',
+                category: 'Meter',
+                size_kb: 2.1,
+                register_count: 23,
+                pillars_valid: true,
+                registers: [],
+                csv_content: 'Modbus;Meter;Shelly;Pro_3EM;;;;;;;\r\n',
+            });
+        }
+        if (url.includes('/companion-ini')) {
+            return response({
+                success: true,
+                filename: 'MET_Shelly_Pro_3EM_Generic.csv',
+                exists: true,
+                ini_filename: 'MET_Shelly_Pro_3EM_Generic.ini',
+                verified: true,
+                request_count: 2,
+                variable_count: 23,
+                requests: [
+                    { reqIndex: '1', reqName: 'Req_1', reqReadFctCode: '4', reqWriteFctCode: '0', reqStartRegister: '31000', reqNbRegisters: '30', reqEnableReading: '1', reqEnableWriting: '0' },
+                ],
+                omitted_64bit_registers: [
+                    { index: '99', fc: '4', address: '31200', data_type: 'U64', name: 'Total_Energy_64' },
+                ],
+                raw_preview: 'Modbus_RequestsTables={\n1;Req_1;4;0;31000;30;1;0;;\n}\n',
+            });
+        }
+        if (url.includes('/wiring')) {
+            return response({
+                success: true,
+                filename: 'MET_Shelly_Pro_3EM_Generic.csv',
+                manufacturer: 'Shelly',
+                model: 'Pro_3EM',
+                has_range_diagram: true,
+                range_image_url: '/api/wiring/image/range/Shelly__Pro_3EM.png',
+                hd_plates: [
+                    { filename: 'wiring_evse_smartmeters_io_ct_safety.png', title: 'Sheet 19', category: 'EVSE / Meter', image_url: '/api/wiring/image/plate/wiring_evse_smartmeters_io_ct_safety.png' },
+                ],
+            });
+        }
+        return response({});
+    };
+    const shellyAttrs = {
+        'data-file': 'MET_Shelly_Pro_3EM_Generic.csv',
+        'data-source': 'production',
+        'data-relative-path': 'Shelly/Pro_3EM/WebdynSunPM/MET_Shelly_Pro_3EM_Generic.csv',
+    };
+    app.element('libraryTableBody').fire('click', {
+        target: { closest: sel => sel === '.inspect-lib-btn' ? { getAttribute: name => shellyAttrs[name] } : null },
+    });
+    await new Promise(r => setImmediate(r));
+    assert.equal(
+        app.element('inspectBundleLink').href,
+        '/api/library/MET_Shelly_Pro_3EM_Generic.csv/bundle?source=production&relative_path=Shelly%2FPro_3EM%2FWebdynSunPM%2FMET_Shelly_Pro_3EM_Generic.csv'
+    );
+    assert.equal(app.element('inspectTabRegisters').getAttribute('aria-selected'), 'true');
+    assert.equal(app.element('inspectPanelIni').hidden, true);
+
+    app.element('inspectTabIni').fire('click');
+    await new Promise(r => setImmediate(r));
+    assert.equal(app.element('inspectTabIni').getAttribute('aria-selected'), 'true');
+    assert.equal(app.element('inspectPanelIni').hidden, false);
+    assert.equal(app.element('inspectIniReqBadge').textContent, '2 requests');
+    assert.equal(app.element('inspectIniVarBadge').textContent, '23 variables');
+    assert.equal(app.element('inspectIniOmittedBox').classList.contains('hidden'), false);
+    assert.equal(app.element('inspectIniRequestsBody').children.length, 1);
+
+    app.element('inspectTabWiring').fire('click');
+    await new Promise(r => setImmediate(r));
+    assert.equal(app.element('inspectTabWiring').getAttribute('aria-selected'), 'true');
+    assert.equal(app.element('inspectPanelWiring').hidden, false);
+    assert.equal(app.element('inspectWiringRangeImg').src, '/api/wiring/image/range/Shelly__Pro_3EM.png');
+    assert.equal(app.element('inspectWiringPlatesGrid').children.length, 1);
+
+    // Keyboard tab navigation (ArrowLeft from Wiring -> Classic .ini)
+    app.element('inspectSubTabs').fire('keydown', { key: 'ArrowLeft', preventDefault: () => {} });
+    assert.equal(app.element('inspectTabIni').getAttribute('aria-selected'), 'true');
+    assert.equal(app.element('inspectPanelIni').hidden, false);
+
+    // Lightbox modal opens with selected range diagram URL
+    let zoomOpened = false;
+    app.element('wiringZoomDialog').showModal = () => { zoomOpened = true; };
+    app.element('inspectWiringRangeImg').fire('click');
+    assert.equal(zoomOpened, true);
+    assert.equal(app.element('wiringZoomImg').src, '/api/wiring/image/range/Shelly__Pro_3EM.png');
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });

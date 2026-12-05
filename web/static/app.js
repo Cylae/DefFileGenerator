@@ -1273,7 +1273,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (source) params.set('source', source);
         if (relativePath) params.set('relative_path', relativePath);
         const query = params.toString();
-        return `/api/library/${encodeURIComponent(filename)}${inspect ? '/inspect' : ''}${query ? `?${query}` : ''}`;
+        const suffix = inspect === true
+            ? '/inspect'
+            : (typeof inspect === 'string' && inspect ? `/${inspect}` : '');
+        return `/api/library/${encodeURIComponent(filename)}${suffix}${query ? `?${query}` : ''}`;
     }
 
     async function loadLibrary(source = currentLibrarySource) {
@@ -2131,6 +2134,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const inspectCountBadge = document.getElementById('inspectCountBadge');
     const inspectPillarsBadge = document.getElementById('inspectPillarsBadge');
     const inspectDownloadLink = document.getElementById('inspectDownloadLink');
+    const inspectBundleLink = document.getElementById('inspectBundleLink');
     const inspectFilterInput = document.getElementById('inspectFilterInput');
     const inspectEditModeBtn = document.getElementById('inspectEditModeBtn');
     const inspectAddRowBtn = document.getElementById('inspectAddRowBtn');
@@ -2140,18 +2144,286 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeInspectModalBtn = document.getElementById('closeInspectModalBtn');
     const closeInspectModalFooterBtn = document.getElementById('closeInspectModalFooterBtn');
     const inspectActionsTh = document.getElementById('inspectActionsTh');
+    const inspectSubTabs = document.getElementById('inspectSubTabs');
+    const inspectTabRegisters = document.getElementById('inspectTabRegisters');
+    const inspectTabIni = document.getElementById('inspectTabIni');
+    const inspectTabWiring = document.getElementById('inspectTabWiring');
+    const inspectPanelRegisters = document.getElementById('inspectPanelRegisters');
+    const inspectPanelIni = document.getElementById('inspectPanelIni');
+    const inspectPanelWiring = document.getElementById('inspectPanelWiring');
+    const inspectIniStatusBadge = document.getElementById('inspectIniStatusBadge');
+    const inspectIniReqBadge = document.getElementById('inspectIniReqBadge');
+    const inspectIniVarBadge = document.getElementById('inspectIniVarBadge');
+    const inspectIniCopyBtn = document.getElementById('inspectIniCopyBtn');
+    const inspectIniOmittedBox = document.getElementById('inspectIniOmittedBox');
+    const inspectIniRequestsBody = document.getElementById('inspectIniRequestsBody');
+    const inspectIniRawPreview = document.getElementById('inspectIniRawPreview');
+    const inspectWiringStatus = document.getElementById('inspectWiringStatus');
+    const inspectWiringRangeCard = document.getElementById('inspectWiringRangeCard');
+    const inspectWiringRangeImg = document.getElementById('inspectWiringRangeImg');
+    const inspectWiringZoomBtn = document.getElementById('inspectWiringZoomBtn');
+    const inspectWiringOpenLink = document.getElementById('inspectWiringOpenLink');
+    const inspectWiringPlatesGrid = document.getElementById('inspectWiringPlatesGrid');
+    const wiringZoomDialog = document.getElementById('wiringZoomDialog');
+    const wiringZoomTitle = document.getElementById('wiringZoomTitle');
+    const wiringZoomImg = document.getElementById('wiringZoomImg');
+    const wiringZoomRawLink = document.getElementById('wiringZoomRawLink');
 
     let currentInspectData = null;
+    let currentInspectTarget = null;
+    let currentIniLoadedSelection = -1;
+    let currentWiringLoadedSelection = -1;
+    let currentIniRawText = '';
     let isInspectEditMode = false;
     let inspectSelection = 0;
     const editableRegisterFields = new Set([
         'reg_type', 'address', 'data_type', 'name', 'tag', 'factor', 'offset', 'unit', 'action',
     ]);
 
+    function openWiringZoom(imageUrl, title) {
+        if (!wiringZoomDialog || !imageUrl) return;
+        if (wiringZoomTitle) wiringZoomTitle.textContent = title || 'Wiring Diagram';
+        if (wiringZoomImg) {
+            wiringZoomImg.src = imageUrl;
+            wiringZoomImg.alt = title || 'Wiring Diagram';
+        }
+        if (wiringZoomRawLink) wiringZoomRawLink.href = imageUrl;
+        if (typeof wiringZoomDialog.showModal === 'function') {
+            wiringZoomDialog.showModal();
+        }
+    }
+
+    // Light-dismiss fallback for browsers without native <dialog closedby="any">
+    if (
+        wiringZoomDialog &&
+        typeof HTMLDialogElement !== 'undefined' &&
+        !('closedBy' in HTMLDialogElement.prototype) &&
+        wiringZoomDialog.addEventListener
+    ) {
+        let zoomPressedOutside = false;
+        const isOutsideDialog = (e) => {
+            if (!wiringZoomDialog.getBoundingClientRect) return false;
+            const r = wiringZoomDialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        wiringZoomDialog.addEventListener('pointerdown', (e) => { zoomPressedOutside = isOutsideDialog(e); });
+        wiringZoomDialog.addEventListener('pointerup', (e) => {
+            if (zoomPressedOutside && isOutsideDialog(e) && typeof wiringZoomDialog.close === 'function') {
+                wiringZoomDialog.close();
+            }
+        });
+    }
+
+    function setInspectSubTab(activeTab) {
+        const tabs = [
+            { key: 'registers', btn: inspectTabRegisters, panel: inspectPanelRegisters },
+            { key: 'ini', btn: inspectTabIni, panel: inspectPanelIni },
+            { key: 'wiring', btn: inspectTabWiring, panel: inspectPanelWiring },
+        ];
+        tabs.forEach(({ key, btn, panel }) => {
+            const selected = key === activeTab;
+            if (btn) btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+            if (panel) panel.hidden = !selected;
+        });
+        if (activeTab === 'ini') {
+            loadInspectCompanionIni();
+        } else if (activeTab === 'wiring') {
+            loadInspectWiring();
+        }
+    }
+
+    if (inspectTabRegisters) inspectTabRegisters.addEventListener('click', () => setInspectSubTab('registers'));
+    if (inspectTabIni) inspectTabIni.addEventListener('click', () => setInspectSubTab('ini'));
+    if (inspectTabWiring) inspectTabWiring.addEventListener('click', () => setInspectSubTab('wiring'));
+    if (inspectSubTabs) {
+        inspectSubTabs.addEventListener('keydown', (e) => {
+            const order = ['registers', 'ini', 'wiring'];
+            const btns = [inspectTabRegisters, inspectTabIni, inspectTabWiring];
+            const currentIdx = btns.findIndex(b => b && b.getAttribute('aria-selected') === 'true');
+            if (e.key === 'ArrowRight') {
+                if (e.preventDefault) e.preventDefault();
+                const nextIdx = (currentIdx + 1) % order.length;
+                setInspectSubTab(order[nextIdx]);
+                if (btns[nextIdx] && btns[nextIdx].focus) btns[nextIdx].focus();
+            } else if (e.key === 'ArrowLeft') {
+                if (e.preventDefault) e.preventDefault();
+                const prevIdx = (currentIdx - 1 + order.length) % order.length;
+                setInspectSubTab(order[prevIdx]);
+                if (btns[prevIdx] && btns[prevIdx].focus) btns[prevIdx].focus();
+            }
+        });
+    }
+
+    async function loadInspectCompanionIni() {
+        if (!currentInspectTarget || currentIniLoadedSelection === inspectSelection) return;
+        const selection = inspectSelection;
+        const { filename, source, relativePath } = currentInspectTarget;
+        if (inspectIniStatusBadge) {
+            inspectIniStatusBadge.textContent = 'Loading .ini...';
+            inspectIniStatusBadge.className = 'badge';
+        }
+        if (inspectIniRequestsBody) {
+            inspectIniRequestsBody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--text-secondary);">Loading WebdynSun Classic .ini...</td></tr>';
+        }
+        try {
+            const res = await fetch(libraryFileUrl(filename, source, relativePath, 'companion-ini'));
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            if (selection !== inspectSelection) return;
+            currentIniLoadedSelection = selection;
+            currentIniRawText = data.raw_preview || '';
+
+            if (inspectIniOmittedBox) {
+                const omitted = data.omitted_64bit_registers || [];
+                if (omitted.length > 0) {
+                    const sample = omitted.slice(0, 5).map(r => `${r.name} (${r.data_type} @ ${r.address})`).join(', ');
+                    inspectIniOmittedBox.innerHTML = `<strong>⚠️ ${omitted.length} 64-bit register(s) omitted in WebdynSun Classic .ini:</strong> ${escapeHtml(sample)}${omitted.length > 5 ? ' ...' : ''}`;
+                    inspectIniOmittedBox.classList.remove('hidden');
+                } else {
+                    inspectIniOmittedBox.classList.add('hidden');
+                }
+            }
+
+            if (!data.exists) {
+                if (inspectIniStatusBadge) {
+                    inspectIniStatusBadge.textContent = 'No .ini companion';
+                    inspectIniStatusBadge.className = 'badge badge-warning';
+                }
+                if (inspectIniReqBadge) inspectIniReqBadge.textContent = '0 requests';
+                if (inspectIniVarBadge) inspectIniVarBadge.textContent = '0 variables';
+                if (inspectIniRequestsBody) {
+                    inspectIniRequestsBody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--text-secondary);">No WebdynSun Classic .ini companion file found for this entry.</td></tr>';
+                }
+                if (inspectIniRawPreview) inspectIniRawPreview.textContent = '';
+                return;
+            }
+
+            if (inspectIniStatusBadge) {
+                inspectIniStatusBadge.textContent = data.verified ? `✓ ${data.ini_filename} PASS` : `⚠️ ${data.ini_filename} Issues`;
+                inspectIniStatusBadge.className = `badge ${data.verified ? 'badge-success' : 'badge-error'}`;
+            }
+            if (inspectIniReqBadge) inspectIniReqBadge.textContent = `${data.request_count ?? 0} requests`;
+            if (inspectIniVarBadge) inspectIniVarBadge.textContent = `${data.variable_count ?? 0} variables`;
+            if (inspectIniRawPreview) inspectIniRawPreview.textContent = currentIniRawText;
+
+            if (inspectIniRequestsBody) {
+                inspectIniRequestsBody.innerHTML = '';
+                const reqs = data.requests || [];
+                if (reqs.length === 0) {
+                    inspectIniRequestsBody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--text-secondary);">No request rows present.</td></tr>';
+                } else {
+                    reqs.forEach(r => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${escapeHtml(r.reqIndex ?? '')}</td>
+                            <td><code>${escapeHtml(r.reqName ?? '')}</code></td>
+                            <td><code>FC ${escapeHtml(r.reqReadFctCode ?? '')}</code></td>
+                            <td><code>${escapeHtml(r.reqWriteFctCode ?? '0')}</code></td>
+                            <td><strong>${escapeHtml(r.reqStartRegister ?? '')}</strong></td>
+                            <td>${escapeHtml(r.reqNbRegisters ?? '')}</td>
+                            <td>${escapeHtml(r.reqEnableReading ?? '')}</td>
+                            <td>${escapeHtml(r.reqEnableWriting ?? '')}</td>
+                        `;
+                        inspectIniRequestsBody.appendChild(tr);
+                    });
+                }
+            }
+        } catch (err) {
+            if (selection === inspectSelection && inspectIniRequestsBody) {
+                inspectIniRequestsBody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: #ef4444;">Failed to load companion .ini: ${escapeHtml(err.message)}</td></tr>`;
+            }
+        }
+    }
+
+    async function loadInspectWiring() {
+        if (!currentInspectTarget || currentWiringLoadedSelection === inspectSelection) return;
+        const selection = inspectSelection;
+        const { filename, source, relativePath } = currentInspectTarget;
+        if (inspectWiringStatus) inspectWiringStatus.textContent = 'Loading wiring topology & matching HD CAD plates...';
+        if (inspectWiringRangeCard) inspectWiringRangeCard.classList.add('hidden');
+        if (inspectWiringPlatesGrid) inspectWiringPlatesGrid.innerHTML = '';
+
+        try {
+            const res = await fetch(libraryFileUrl(filename, source, relativePath, 'wiring'));
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            if (selection !== inspectSelection) return;
+            currentWiringLoadedSelection = selection;
+
+            if (data.has_range_diagram && data.range_image_url) {
+                if (inspectWiringStatus) {
+                    inspectWiringStatus.textContent = `Topology diagram for ${data.manufacturer} ${data.model} (verify exact terminal numbers in the archived vendor manual).`;
+                }
+                if (inspectWiringRangeImg) {
+                    inspectWiringRangeImg.src = data.range_image_url;
+                    inspectWiringRangeImg.alt = `${data.manufacturer} ${data.model} wiring topology`;
+                }
+                if (inspectWiringOpenLink) inspectWiringOpenLink.href = data.range_image_url;
+                if (inspectWiringRangeCard) inspectWiringRangeCard.classList.remove('hidden');
+            } else if (inspectWiringStatus) {
+                inspectWiringStatus.textContent = 'No per-range diagram mapped for this archive entry — consult matching HD CAD plates below.';
+            }
+
+            if (inspectWiringPlatesGrid) {
+                const plates = data.hd_plates || [];
+                if (plates.length === 0) {
+                    inspectWiringPlatesGrid.innerHTML = '<div style="font-size: 0.85rem; color: var(--text-secondary);">No HD plates available.</div>';
+                } else {
+                    plates.forEach(plate => {
+                        const card = document.createElement('div');
+                        card.className = 'wiring-plate-card';
+                        card.innerHTML = `
+                            <span class="badge badge-info" style="align-self: flex-start;">${escapeHtml(plate.category || 'Atlas')}</span>
+                            <div style="font-size: 0.85rem; font-weight: 600;">${escapeHtml(plate.title || plate.filename)}</div>
+                            <div style="display: flex; gap: 6px; margin-top: auto;">
+                                <button type="button" class="btn btn-primary btn-sm open-plate-zoom-btn">🔍 View HD Plate</button>
+                                <a href="${escapeHtml(plate.image_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">↗️ PNG</a>
+                            </div>
+                        `;
+                        const zoomBtn = card.querySelector('.open-plate-zoom-btn');
+                        if (zoomBtn) {
+                            zoomBtn.addEventListener('click', () => openWiringZoom(plate.image_url, plate.title));
+                        }
+                        inspectWiringPlatesGrid.appendChild(card);
+                    });
+                }
+            }
+        } catch (err) {
+            if (selection === inspectSelection && inspectWiringStatus) {
+                inspectWiringStatus.textContent = `Failed to load wiring diagram: ${err.message}`;
+            }
+        }
+    }
+
+    if (inspectIniCopyBtn) {
+        inspectIniCopyBtn.addEventListener('click', () => {
+            if (!currentIniRawText) return;
+            copyToClipboard(currentIniRawText, 'WebdynSun Classic .ini preview copied!');
+        });
+    }
+    if (inspectWiringZoomBtn) {
+        inspectWiringZoomBtn.addEventListener('click', () => {
+            if (inspectWiringRangeImg && inspectWiringRangeImg.src) {
+                openWiringZoom(inspectWiringRangeImg.src, inspectWiringRangeImg.alt || 'Wiring Topology');
+            }
+        });
+    }
+    if (inspectWiringRangeImg) {
+        inspectWiringRangeImg.addEventListener('click', () => {
+            if (inspectWiringRangeImg.src) {
+                openWiringZoom(inspectWiringRangeImg.src, inspectWiringRangeImg.alt || 'Wiring Topology');
+            }
+        });
+    }
+
     function closeInspectModal() {
         inspectSelection += 1;
         if (inspectModal) inspectModal.classList.add('hidden');
         currentInspectData = null;
+        currentInspectTarget = null;
+        currentIniLoadedSelection = -1;
+        currentWiringLoadedSelection = -1;
+        currentIniRawText = '';
         isInspectEditMode = false;
     }
     if (closeInspectModalBtn) closeInspectModalBtn.addEventListener('click', closeInspectModal);
@@ -2354,6 +2626,11 @@ document.addEventListener('DOMContentLoaded', () => {
     async function openInspectModal(filename, source, relativePath) {
         if (!inspectModal) return;
         const selection = ++inspectSelection;
+        currentInspectTarget = { filename, source, relativePath };
+        currentIniLoadedSelection = -1;
+        currentWiringLoadedSelection = -1;
+        currentIniRawText = '';
+        setInspectSubTab('registers');
         inspectModal.classList.remove('hidden');
         if (inspectModalFilename) inspectModalFilename.textContent = filename;
         if (inspectModalMeta) inspectModalMeta.textContent = 'Loading definition metadata...';
@@ -2361,6 +2638,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (inspectDownloadLink) {
             inspectDownloadLink.href = libraryFileUrl(filename, source, relativePath);
             inspectDownloadLink.setAttribute('download', filename);
+        }
+        if (inspectBundleLink) {
+            inspectBundleLink.href = libraryFileUrl(filename, source, relativePath, 'bundle');
         }
         if (inspectAlertBox) inspectAlertBox.classList.add('hidden');
         if (inspectFilterInput) inspectFilterInput.value = '';

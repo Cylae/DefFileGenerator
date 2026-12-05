@@ -397,6 +397,87 @@ class TestDefFileGenApp(unittest.TestCase):
             if tmp_dir_ctx is not None:
                 tmp_dir_ctx.cleanup()
 
+    def test_async_excel_sheet_inspection_and_stale_token_guard(self) -> None:
+        """Verifies non-blocking worksheet inspection and stale-token drop protection."""
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            xlsx_path = Path(tmp_dir) / "Huawei_SUN2000_Modbus.xlsx"
+            xlsx_path.write_bytes(b"placeholder")
+
+            with patch.object(
+                gui_module,
+                "_inspect_excel_sheets",
+                return_value=["Holding Registers", "Alarm Definitions"],
+            ):
+                worker = self.app._apply_inferred_metadata(str(xlsx_path), async_sheets=True)
+                self.assertIsNotNone(worker)
+                assert worker is not None
+                worker.join(timeout=5.0)
+                self.assertFalse(worker.is_alive())
+                self.assertGreaterEqual(self.app._drain_ui_queue(), 1)
+
+            vals = (
+                self.app.opt_sheet.cget("values")
+                if gui_module.HAS_CUSTOMTKINTER
+                else self.app.opt_sheet["values"]
+            )
+            self.assertIn("📄 All Sheets (Merged)", vals)
+            self.assertIn("📑 Holding Registers", vals)
+            self.assertIn("📑 Alarm Definitions", vals)
+            self.assertEqual(self.app.excel_sheet_names, ["Holding Registers", "Alarm Definitions"])
+
+            # Stale token callback must NOT overwrite current options
+            stale_token = self.app._sheet_inspect_token - 1
+            self.app._apply_excel_sheet_options(stale_token, ["Stale Sheet"])
+            self.assertEqual(self.app.excel_sheet_names, ["Holding Registers", "Alarm Definitions"])
+
+    def test_async_validation_thread_and_stale_or_closing_guard(self) -> None:
+        """Verifies validator runs off the UI thread and ignores stale/post-close callbacks."""
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".csv", delete=False, newline="", encoding="utf-8"
+        ) as f:
+            f.write("modbusRTU;Inverter;Huawei;SUN2000;;;;;;;\r\n")
+            f.write("1;3;40001;U16;;Active Power;active_power;1.000000;0.000000;W;4\r\n")
+            filepath = f.name
+
+        try:
+            self.app.entry_val_file.delete(0, "end")
+            self.app.entry_val_file.insert(0, filepath)
+            self.app.last_validation_report = None
+
+            worker = self.app._start_validation_thread()
+            self.assertIsNotNone(worker)
+            assert worker is not None
+            worker.join(timeout=5.0)
+            self.assertFalse(worker.is_alive())
+            self.assertGreaterEqual(self.app._drain_ui_queue(), 1)
+
+            report = self.app.last_validation_report
+            self.assertIsNotNone(report)
+            assert report is not None
+            self.assertTrue(report.is_valid)
+            self.assertEqual(report.register_count, 1)
+            self.assertFalse(self.app._is_validating)
+
+            # Stale validation callback must NOT replace last_validation_report
+            stale_report = ValidationReport(
+                is_valid=False, register_count=99, issues=[], stats={"errors": 1, "warnings": 0}
+            )
+            self.app._on_validation_success(self.app._validation_token - 1, stale_report)
+            self.assertEqual(self.app.last_validation_report.register_count, 1)
+
+            # Closing state must drop callbacks without touching widgets
+            self.app._closing = True
+            try:
+                self.app._on_validation_success(self.app._validation_token, stale_report)
+                self.assertEqual(self.app.last_validation_report.register_count, 1)
+            finally:
+                self.app._closing = False
+        finally:
+            try:
+                os.unlink(filepath)
+            except OSError:
+                pass
+
 
 class TestMainCLIGUIDispatch(unittest.TestCase):
     @patch("DefFileGenerator.gui.main")

@@ -446,4 +446,148 @@ body.light-theme .sunspec-target-card {
     border-color: #e2e8f0;
 }
 
+/* Inspector Sub-Tabs (accessible aria-selected border indicator) */
+.inspect-subtabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+}
+.inspect-subtab {
+    position: relative;
+    flex: none;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 8px 14px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px 6px 0 0;
+}
+.inspect-subtab:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.04);
+}
+.inspect-subtab[aria-selected="true"] {
+    color: var(--accent);
+}
+.inspect-subtab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -2px;
+    border-block-end: 3px solid var(--accent);
+}
+.inspect-subpanel-inner {
+    padding-top: 4px;
+}
+.code-preview-block {
+    margin-top: 8px;
+    padding: 12px;
+    max-height: 220px;
+    overflow: auto;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid var(--border);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #cbd5e1;
+    white-space: pre;
+}
+body.light-theme .code-preview-block {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+/* Wiring Diagram Preview & HD Atlas Cards */
+.wiring-preview-card {
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+}
+body.light-theme .wiring-preview-card {
+    background: #f8fafc;
+}
+.wiring-preview-img {
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #edf2f7;
+    cursor: zoom-in;
+}
+.wiring-plates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+}
+.wiring-plate-card {
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+body.light-theme .wiring-plate-card {
+    background: #f8fafc;
+}
+
+/* Native Modal Dialog for Fullscreen Wiring Diagram Zoom */
+dialog.wiring-zoom-dialog {
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-card, #0f172a);
+    color: var(--text-primary, #f8fafc);
+    max-width: min(96vw, 1500px);
+    max-height: 92vh;
+    width: 94vw;
+}
+dialog.wiring-zoom-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+dialog.wiring-zoom-dialog:modal {
+    overscroll-behavior: contain;
+}
+dialog.wiring-zoom-dialog::backdrop {
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(3px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+.wiring-zoom-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+}
+.wiring-zoom-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+.wiring-zoom-body {
+    padding: 12px;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #edf2f7;
+}
+.wiring-zoom-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
 

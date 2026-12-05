@@ -15,7 +15,15 @@ import socket
 import httpx
 from anyio import fail_after, to_thread
 
-from DefFileGenerator.discovery.models import DocumentCandidate, FetchOutcome, FetchResult
+from DefFileGenerator.discovery.models import (
+    DocumentCandidate as DocumentCandidate,
+)
+from DefFileGenerator.discovery.models import (
+    FetchOutcome as FetchOutcome,
+)
+from DefFileGenerator.discovery.models import (
+    FetchResult as FetchResult,
+)
 
 logger = logging.getLogger(__name__)
 

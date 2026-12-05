@@ -1169,55 +1169,141 @@
                 <button id="closeInspectModalBtn" class="btn-text" style="font-size: 1.2rem; line-height: 1;" title="Close">✕</button>
             </div>
             <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px;">
-                <!-- Toolbar -->
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-                    <div style="display: flex; gap: 8px; align-items: center; flex: 1;">
-                        <input type="text" id="inspectFilterInput" class="filter-input" placeholder="🔍 Search registers in definition..." style="max-width: 320px;">
-                        <span id="inspectCountBadge" class="badge">0 registers</span>
-                        <span id="inspectPillarsBadge" class="badge badge-success">✓ 5 Pillars PASS</span>
+                <!-- Accessible Sub-Tabs inside Inspector -->
+                <div id="inspectSubTabs" class="inspect-subtabs" role="tablist" aria-label="Definition Inspector Views">
+                    <button type="button" id="inspectTabRegisters" class="inspect-subtab" role="tab" aria-selected="true">📋 WebdynSunPM Registers</button>
+                    <button type="button" id="inspectTabIni" class="inspect-subtab" role="tab" aria-selected="false">⚙️ WebdynSun Classic (.ini)</button>
+                    <button type="button" id="inspectTabWiring" class="inspect-subtab" role="tab" aria-selected="false">🔌 Wiring &amp; HD Atlas</button>
+                </div>
+
+                <!-- Sub-panel 1: Registers Table & Interactive Editor -->
+                <div id="inspectPanelRegisters" role="tabpanel" aria-labelledby="inspectTabRegisters">
+                    <!-- Toolbar -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+                        <div style="display: flex; gap: 8px; align-items: center; flex: 1;">
+                            <input type="text" id="inspectFilterInput" class="filter-input" placeholder="🔍 Search registers in definition..." style="max-width: 320px;">
+                            <span id="inspectCountBadge" class="badge">0 registers</span>
+                            <span id="inspectPillarsBadge" class="badge badge-success">✓ 5 Pillars PASS</span>
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                            <button id="inspectEditModeBtn" class="btn btn-secondary btn-sm">✏️ Edit Mode</button>
+                            <button id="inspectAddRowBtn" class="btn btn-secondary btn-sm hidden">+ Add Register</button>
+                            <button id="inspectCopyBtn" class="btn btn-secondary btn-sm">📋 Copy CSV</button>
+                            <button id="inspectSaveBtn" class="btn btn-primary btn-sm hidden">💾 Save & Re-validate</button>
+                            <a id="inspectDownloadLink" class="btn btn-success btn-sm" download>⬇️ Download CSV</a>
+                            <a id="inspectBundleLink" class="btn btn-primary btn-sm" download title="Download paired WebdynSunPM CSV + WebdynSun Classic INI + sources + wiring diagram">📦 Paired ZIP</a>
+                        </div>
                     </div>
-                    <div style="display: flex; gap: 8px; align-items: center;">
-                        <button id="inspectEditModeBtn" class="btn btn-secondary btn-sm">✏️ Edit Mode</button>
-                        <button id="inspectAddRowBtn" class="btn btn-secondary btn-sm hidden">+ Add Register</button>
-                        <button id="inspectCopyBtn" class="btn btn-secondary btn-sm">📋 Copy CSV</button>
-                        <button id="inspectSaveBtn" class="btn btn-primary btn-sm hidden">💾 Save & Re-validate</button>
-                        <a id="inspectDownloadLink" class="btn btn-success btn-sm" download>⬇️ Download CSV</a>
+
+                    <!-- Live Status / Issues banner in modal -->
+                    <div id="inspectAlertBox" class="hidden" style="padding: 10px 14px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 10px;"></div>
+
+                    <!-- Register Table -->
+                    <div class="table-wrapper" style="max-height: 460px; overflow-y: auto;">
+                        <table id="inspectTable">
+                            <thead>
+                                <tr>
+                                    <th style="width: 45px;">#</th>
+                                    <th style="width: 50px;">FC</th>
+                                    <th style="width: 80px;">Address</th>
+                                    <th style="width: 75px;">Type</th>
+                                    <th>Name</th>
+                                    <th>SunPM Tag</th>
+                                    <th style="width: 80px;">Factor</th>
+                                    <th style="width: 70px;">Offset</th>
+                                    <th style="width: 60px;">Unit</th>
+                                    <th style="width: 50px;">Action</th>
+                                    <th id="inspectActionsTh" class="hidden" style="width: 45px;">Del</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inspectTableBody">
+                                <tr><td colspan="11" style="text-align: center; color: var(--text-secondary);">Loading registers...</td></tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
-                <!-- Live Status / Issues banner in modal -->
-                <div id="inspectAlertBox" class="hidden" style="padding: 10px 14px; border-radius: 6px; font-size: 0.85rem;"></div>
+                <!-- Sub-panel 2: WebdynSun Classic (.ini) Companion -->
+                <div id="inspectPanelIni" role="tabpanel" aria-labelledby="inspectTabIni" hidden>
+                    <div class="inspect-subpanel-inner">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+                            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                                <span id="inspectIniStatusBadge" class="badge">Loading...</span>
+                                <span id="inspectIniReqBadge" class="badge badge-info">0 requests</span>
+                                <span id="inspectIniVarBadge" class="badge badge-info">0 variables</span>
+                            </div>
+                            <button type="button" id="inspectIniCopyBtn" class="btn btn-secondary btn-sm">📋 Copy INI Preview</button>
+                        </div>
+                        <div id="inspectIniOmittedBox" class="hidden" style="margin-bottom: 12px; padding: 10px 14px; border-radius: 6px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); font-size: 0.85rem;"></div>
+                        <div id="inspectIniContent" style="display: flex; flex-direction: column; gap: 12px;">
+                            <div class="table-wrapper" style="max-height: 240px; overflow-y: auto;">
+                                <table id="inspectIniRequestsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Req #</th>
+                                            <th>Name</th>
+                                            <th>Read FC</th>
+                                            <th>Write FC</th>
+                                            <th>Start Addr</th>
+                                            <th>Count</th>
+                                            <th>Read</th>
+                                            <th>Write</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="inspectIniRequestsBody">
+                                        <tr><td colspan="8" style="text-align: center; color: var(--text-secondary);">Select this tab to inspect WebdynSun Classic request blocks.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <details>
+                                <summary style="cursor: pointer; font-size: 0.85rem; color: var(--text-secondary);">Raw .ini Preview (first 120 lines)</summary>
+                                <pre id="inspectIniRawPreview" class="code-preview-block"></pre>
+                            </details>
+                        </div>
+                    </div>
+                </div>
 
-                <!-- Register Table -->
-                <div class="table-wrapper" style="max-height: 480px; overflow-y: auto;">
-                    <table id="inspectTable">
-                        <thead>
-                            <tr>
-                                <th style="width: 45px;">#</th>
-                                <th style="width: 50px;">FC</th>
-                                <th style="width: 80px;">Address</th>
-                                <th style="width: 75px;">Type</th>
-                                <th>Name</th>
-                                <th>SunPM Tag</th>
-                                <th style="width: 80px;">Factor</th>
-                                <th style="width: 70px;">Offset</th>
-                                <th style="width: 60px;">Unit</th>
-                                <th style="width: 50px;">Action</th>
-                                <th id="inspectActionsTh" class="hidden" style="width: 45px;">Del</th>
-                            </tr>
-                        </thead>
-                        <tbody id="inspectTableBody">
-                            <tr><td colspan="11" style="text-align: center; color: var(--text-secondary);">Loading registers...</td></tr>
-                        </tbody>
-                    </table>
+                <!-- Sub-panel 3: Wiring Topology & HD CAD Atlas -->
+                <div id="inspectPanelWiring" role="tabpanel" aria-labelledby="inspectTabWiring" hidden>
+                    <div class="inspect-subpanel-inner">
+                        <div id="inspectWiringStatus" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 10px;">Select this tab to load the verified topology overview and matching HD CAD plates.</div>
+                        <div id="inspectWiringRangeCard" class="wiring-preview-card hidden">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px;">
+                                <strong style="font-size: 0.9rem;">Per-Range Topology Overview</strong>
+                                <div style="display: flex; gap: 8px;">
+                                    <button type="button" id="inspectWiringZoomBtn" class="btn btn-secondary btn-sm">🔍 Fullscreen Zoom</button>
+                                    <a id="inspectWiringOpenLink" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">↗️ Open PNG</a>
+                                </div>
+                            </div>
+                            <img id="inspectWiringRangeImg" class="wiring-preview-img" alt="Equipment wiring topology overview" loading="lazy">
+                        </div>
+                        <div style="margin-top: 14px;">
+                            <div style="font-size: 0.85rem; font-weight: 600; margin-bottom: 8px;">Matching High-Resolution CAD Pinout Plates (2800×1640)</div>
+                            <div id="inspectWiringPlatesGrid" class="wiring-plates-grid"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border);">
-                <span style="font-size: 0.8rem; color: var(--text-secondary);">Certified WebdynSunPM 11-column architecture</span>
+                <span style="font-size: 0.8rem; color: var(--text-secondary);">Certified WebdynSunPM 11-column architecture · WebdynSun Classic .ini · Hardware Wiring Atlas</span>
                 <button id="closeInspectModalFooterBtn" class="btn btn-secondary">Close</button>
             </div>
         </div>
     </div>
+
+    <!-- Native Modal Dialog for Fullscreen Wiring Diagram Zoom -->
+    <dialog id="wiringZoomDialog" class="wiring-zoom-dialog" closedby="any" aria-labelledby="wiringZoomTitle">
+        <div class="wiring-zoom-header">
+            <h1 id="wiringZoomTitle" class="wiring-zoom-title">Wiring Diagram</h1>
+            <form method="dialog" style="display: flex; gap: 8px; align-items: center;">
+                <a id="wiringZoomRawLink" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">↗️ Open Original</a>
+                <button type="submit" id="wiringZoomCloseBtn" class="btn btn-primary btn-sm" autofocus>Close (Esc)</button>
+            </form>
+        </div>
+        <div class="wiring-zoom-body">
+            <img id="wiringZoomImg" class="wiring-zoom-img" alt="Zoomed wiring blueprint">
+        </div>
+    </dialog>
 
     <script src="/static/app.js"></script>
 </body>

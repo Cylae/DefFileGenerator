@@ -687,6 +687,9 @@ class DefFileGenApp:
     _closing: bool = False
     _log_after_id: str | None = None
     _last_inspected_path: str | None = None
+    _sheet_inspect_token: int = 0
+    _validation_token: int = 0
+    _is_validating: bool = False
 
     def __init__(self, root: tk.Tk | ctk.CTk):
         self.root = root
@@ -694,8 +697,9 @@ class DefFileGenApp:
         self.root.geometry("1100x800")
         self.root.minsize(940, 680)
 
-        # Bounded logging queue to prevent UI freeze / OOM
+        # Bounded logging & UI-thread dispatch queues to prevent UI freeze / Tcl cross-thread crashes
         self.log_queue: queue.Queue[tuple[str, str]] = queue.Queue(maxsize=2000)
+        self._ui_queue: queue.Queue[tuple[Any, tuple[Any, ...]]] = queue.Queue(maxsize=256)
         self.log_handler = QueueLogHandler(self.log_queue)
         self.log_handler.setFormatter(
             logging.Formatter("%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
@@ -713,6 +717,9 @@ class DefFileGenApp:
         self._closing = False
         self._log_after_id: str | None = None
         self._last_inspected_path: str | None = None
+        self._sheet_inspect_token: int = 0
+        self._validation_token: int = 0
+        self._is_validating: bool = False
 
         self._configure_styles()
         self._build_ui()
@@ -724,6 +731,8 @@ class DefFileGenApp:
     def _on_close(self) -> None:
         """Detaches logger, cancels pending callbacks, and closes the Tk window cleanly."""
         self._closing = True
+        self._sheet_inspect_token += 1
+        self._validation_token += 1
         if self._log_after_id is not None and hasattr(self.root, "after_cancel"):
             with contextlib.suppress(Exception):
                 self.root.after_cancel(self._log_after_id)
@@ -1264,10 +1273,77 @@ class DefFileGenApp:
         self.tree_preview.pack(fill="both", expand=True)
         self.tree_preview.bind("<Double-1>", self._on_tree_row_double_click)
 
-    def _apply_inferred_metadata(self, file_path: str) -> None:
+    def _set_sheet_options(self, options: list[str]) -> None:
+        """Updates the worksheet selector options safely across CTk and ttk backends."""
+        if not hasattr(self, "opt_sheet") or self._closing:
+            return
+        if HAS_CUSTOMTKINTER:
+            self.opt_sheet.configure(values=options)
+            self.opt_sheet.set(options[0])
+        else:
+            self.opt_sheet["values"] = options
+            self.opt_sheet.set(options[0])
+
+    def _apply_excel_sheet_options(self, token: int, sheets: list[str]) -> None:
+        """Applies inspected Excel sheet names only if the request token is still current."""
+        if self._closing or token != self._sheet_inspect_token:
+            return
+        self.excel_sheet_names = list(sheets)
+        if sheets:
+            options = ["📄 All Sheets (Merged)"] + [f"📑 {s}" for s in sheets]
+        else:
+            options = ["📄 All Sheets (Merged)"]
+        self._set_sheet_options(options)
+
+    def _enqueue_ui_call(self, callback: Any, *args: Any) -> None:
+        """Queues a UI callback safely from any worker thread for main-thread execution."""
+        if self._closing:
+            return
+        ui_queue = getattr(self, "_ui_queue", None)
+        if ui_queue is None:
+            with contextlib.suppress(RuntimeError, tk.TclError):
+                self.root.after(0, callback, *args)
+            return
+        try:
+            ui_queue.put_nowait((callback, args))
+        except queue.Full:
+            with contextlib.suppress(queue.Empty):
+                ui_queue.get_nowait()
+            with contextlib.suppress(queue.Full):
+                ui_queue.put_nowait((callback, args))
+
+    def _drain_ui_queue(self) -> int:
+        """Executes queued background worker callbacks on the Tk main thread."""
+        if self._closing:
+            return 0
+        executed = 0
+        try:
+            while executed < 100 and not self._closing:
+                callback, args = self._ui_queue.get_nowait()
+                callback(*args)
+                executed += 1
+        except queue.Empty:
+            pass
+        return executed
+
+    def _start_excel_sheet_inspection_thread(self, file_path: str, token: int) -> threading.Thread:
+        """Inspects Excel workbook sheet names off the UI thread with stale-token pinning."""
+
+        def _worker() -> None:
+            sheets = _inspect_excel_sheets(file_path)
+            if not self._closing and token == self._sheet_inspect_token:
+                self._enqueue_ui_call(self._apply_excel_sheet_options, token, sheets)
+
+        thread = threading.Thread(target=_worker, daemon=True)
+        thread.start()
+        return thread
+
+    def _apply_inferred_metadata(
+        self, file_path: str, *, async_sheets: bool = False
+    ) -> threading.Thread | None:
         """Applies intelligent parameter auto-detection to fields and populates worksheet dropdown."""
         if not file_path or not os.path.exists(file_path):
-            return
+            return None
         meta = infer_metadata_from_path(file_path)
         self.entry_mfg.delete(0, tk.END)
         self.entry_mfg.insert(0, meta["manufacturer"])
@@ -1280,24 +1356,24 @@ class DefFileGenApp:
         self.entry_output_file.delete(0, tk.END)
         self.entry_output_file.insert(0, meta["output_path"])
 
+        self._sheet_inspect_token += 1
+        token = self._sheet_inspect_token
+        sheet_thread: threading.Thread | None = None
+
         # Populate Excel worksheet dropdown dynamically
         if hasattr(self, "opt_sheet"):
             ext = os.path.splitext(file_path)[1].lower()
             if ext in (".xlsx", ".xlsm", ".xltx", ".xltm"):
-                sheets = _inspect_excel_sheets(file_path)
-                if sheets:
-                    options = ["📄 All Sheets (Merged)"] + [f"📑 {s}" for s in sheets]
+                if async_sheets:
+                    self.excel_sheet_names = []
+                    self._set_sheet_options(["⏳ Loading sheets..."])
+                    sheet_thread = self._start_excel_sheet_inspection_thread(file_path, token)
                 else:
-                    options = ["📄 All Sheets (Merged)"]
+                    sheets = _inspect_excel_sheets(file_path)
+                    self._apply_excel_sheet_options(token, sheets)
             else:
-                options = ["📄 Entire Document"]
-
-            if HAS_CUSTOMTKINTER:
-                self.opt_sheet.configure(values=options)
-                self.opt_sheet.set(options[0])
-            else:
-                self.opt_sheet["values"] = options
-                self.opt_sheet.set(options[0])
+                self.excel_sheet_names = []
+                self._set_sheet_options(["📄 Entire Document"])
 
         logger.info(
             "Auto-detected equipment: %s %s [%s, %s] -> %s",
@@ -1307,6 +1383,7 @@ class DefFileGenApp:
             meta["protocol"],
             os.path.basename(meta["output_path"]),
         )
+        return sheet_thread
 
     def _browse_input_file(self) -> None:
         file_path = filedialog.askopenfilename(
@@ -1325,7 +1402,7 @@ class DefFileGenApp:
             self.entry_input_file.delete(0, tk.END)
             self.entry_input_file.insert(0, file_path)
             self._last_inspected_path = file_path
-            self._apply_inferred_metadata(file_path)
+            self._apply_inferred_metadata(file_path, async_sheets=True)
 
     def _on_input_path_changed(self, event: Any = None) -> None:
         raw_val = self.entry_input_file.get().strip()
@@ -1337,7 +1414,7 @@ class DefFileGenApp:
             if clean_val != raw_val:
                 self.entry_input_file.delete(0, tk.END)
                 self.entry_input_file.insert(0, clean_val)
-            self._apply_inferred_metadata(clean_val)
+            self._apply_inferred_metadata(clean_val, async_sheets=True)
 
     def _browse_output_file(self) -> None:
         file_path = filedialog.asksaveasfilename(
@@ -1375,7 +1452,7 @@ class DefFileGenApp:
         sheet_param: str | None = None
         if hasattr(self, "opt_sheet"):
             sheet_val = self.opt_sheet.get()
-            if sheet_val and not sheet_val.startswith("📄"):
+            if sheet_val and not sheet_val.startswith(("📄", "⏳")):
                 sheet_param = sheet_val.replace("📑 ", "").strip()
 
         try:
@@ -1677,14 +1754,10 @@ class DefFileGenApp:
             self.opt_category.set("Inverter")
         if hasattr(self, "opt_protocol"):
             self.opt_protocol.set("Modbus")
+        self._sheet_inspect_token += 1
+        self.excel_sheet_names = []
         if hasattr(self, "opt_sheet"):
-            default_opts = ["📄 All Sheets (Merged)"]
-            if HAS_CUSTOMTKINTER:
-                self.opt_sheet.configure(values=default_opts)
-                self.opt_sheet.set(default_opts[0])
-            else:
-                self.opt_sheet["values"] = default_opts
-                self.opt_sheet.set(default_opts[0])
+            self._set_sheet_options(["📄 All Sheets (Merged)"])
 
         self.extracted_rows = []
         self.current_preview_rows = []
@@ -1807,14 +1880,14 @@ class DefFileGenApp:
             )
             btn_browse_val.pack(side="left", padx=(0, 8))
 
-            btn_run_val = ctk.CTkButton(
+            self.btn_run_val = ctk.CTkButton(
                 box,
                 text="🛡️ Validate Now",
                 width=160,
                 font=ctk.CTkFont(weight="bold"),
-                command=self._run_validation,
+                command=self._start_validation_thread,
             )
-            btn_run_val.pack(side="left")
+            self.btn_run_val.pack(side="left")
         else:
             ttk.Label(
                 val_frame,
@@ -1833,12 +1906,12 @@ class DefFileGenApp:
             )
             btn_browse_val.pack(side="left", padx=(0, 6))
 
-            btn_run_val = ttk.Button(
+            self.btn_run_val = ttk.Button(
                 box,
                 text="🛡️ Validate Now",
-                command=self._run_validation,
+                command=self._start_validation_thread,
             )
-            btn_run_val.pack(side="left")
+            self.btn_run_val.pack(side="left")
 
         # Summary Banner
         self.banner_frame = (
@@ -1913,14 +1986,74 @@ class DefFileGenApp:
         if file_path:
             self.entry_val_file.delete(0, tk.END)
             self.entry_val_file.insert(0, file_path)
-            self._run_validation()
+            self._start_validation_thread()
+
+    def _start_validation_thread(self) -> threading.Thread | None:
+        """Runs CSV validation in a background daemon thread without blocking the UI loop."""
+        filepath = self.entry_val_file.get().strip()
+        if not filepath or not os.path.exists(filepath):
+            messagebox.showwarning("File not found", "Please select an existing CSV file.")
+            return None
+
+        self._validation_token += 1
+        token = self._validation_token
+        self._is_validating = True
+        self.btn_export_val.configure(state="disabled")
+        if HAS_CUSTOMTKINTER:
+            self.lbl_val_status.configure(
+                text="⏳ Validating definition file...",
+                text_color="#38BDF8",
+            )
+        else:
+            self.lbl_val_status.configure(text="⏳ Validating definition file...")
+
+        thread = threading.Thread(
+            target=self._run_validation_worker,
+            args=(filepath, token),
+            daemon=True,
+        )
+        thread.start()
+        return thread
+
+    def _run_validation_worker(self, filepath: str, token: int) -> None:
+        """Background worker for strict WebdynSunPM CSV validation."""
+        generator = Generator()
+        try:
+            report = generator.validate_csv_detailed(filepath, strict=True)
+        except Exception as exc:
+            logger.exception("Validation error for %s", filepath)
+            if not self._closing and token == self._validation_token:
+                self._enqueue_ui_call(self._on_validation_error, token, filepath, str(exc))
+            return
+
+        if not self._closing and token == self._validation_token:
+            self._enqueue_ui_call(self._on_validation_success, token, report)
+
+    def _on_validation_success(self, token: int, report: ValidationReport) -> None:
+        if self._closing or token != self._validation_token:
+            return
+        self._is_validating = False
+        self._apply_validation_report(report)
+
+    def _on_validation_error(self, token: int, filepath: str, error_msg: str) -> None:
+        if self._closing or token != self._validation_token:
+            return
+        self._is_validating = False
+        status_text = f"❌ Validation error for {os.path.basename(filepath)}"
+        if HAS_CUSTOMTKINTER:
+            self.lbl_val_status.configure(text=status_text, text_color="#EF4444")
+        else:
+            self.lbl_val_status.configure(text=status_text)
+        messagebox.showerror("Validation Error", f"Could not validate file:\n{error_msg}")
 
     def _run_validation(self) -> None:
+        """Synchronous CSV validation entrypoint preserved for direct scripting and tests."""
         filepath = self.entry_val_file.get().strip()
         if not filepath or not os.path.exists(filepath):
             messagebox.showwarning("File not found", "Please select an existing CSV file.")
             return
 
+        self._validation_token += 1
         generator = Generator()
         try:
             report = generator.validate_csv_detailed(filepath, strict=True)
@@ -1928,6 +2061,11 @@ class DefFileGenApp:
             logger.exception("Validation error for %s", filepath)
             messagebox.showerror("Validation Error", f"Could not validate file:\n{exc}")
             return
+        self._is_validating = False
+        self._apply_validation_report(report)
+
+    def _apply_validation_report(self, report: ValidationReport) -> None:
+        """Populates the validator banner and issues table on the Tk main thread."""
         self.last_validation_report = report
 
         # Clear existing table
@@ -2204,6 +2342,8 @@ class DefFileGenApp:
             self._closing = True
             return
 
+        self._drain_ui_queue()
+
         drained = 0
         try:
             while drained < 200:
@@ -2214,7 +2354,7 @@ class DefFileGenApp:
             pass
         if not self._closing:
             with contextlib.suppress(RuntimeError, tk.TclError):
-                self._log_after_id = self.root.after(100, self._start_log_consumer)
+                self._log_after_id = self.root.after(50, self._start_log_consumer)
 
     def _append_log_message(self, level: str, msg: str) -> None:
         prefix = "🔵 " if level == "INFO" else ("🟠 " if level == "WARNING" else "🔴 ")
