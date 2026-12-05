@@ -5,7 +5,6 @@ from DefFileGenerator.foxess_definitions_engine import (
     validate_foxess_catalog,
 )
 
-
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -19,7 +18,9 @@ def test_validator_reports_missing_companion_without_mutating(tmp_path: Path) ->
     for range_name in CANONICAL_FOXESS_RANGES:
         (fox_root / range_name / "WebdynSunPM").mkdir(parents=True)
         (fox_root / range_name / "WebdynSun").mkdir()
-        (fox_root / range_name / "WebdynSunPM" / f"{range_name}.csv").write_text("", encoding="utf-8")
+        (fox_root / range_name / "WebdynSunPM" / f"{range_name}.csv").write_text(
+            "", encoding="utf-8"
+        )
         (fox_root / range_name / "WebdynSun" / f"{range_name}.ini").write_text("", encoding="utf-8")
     (fox_root / "H3" / "WebdynSun" / "H3.ini").unlink()
 

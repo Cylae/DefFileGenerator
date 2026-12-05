@@ -13,7 +13,6 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCTION = ROOT / "production"
 OUTPUT = ROOT / "docs" / "images" / "ranges"
@@ -39,7 +38,9 @@ def safe_name(relative: Path) -> str:
     return f"{value[:90].rstrip('_')}_{digest}.png"
 
 
-def draw_box(draw: ImageDraw.ImageDraw, box: tuple[int, int, int, int], title: str, subtitle: str) -> None:
+def draw_box(
+    draw: ImageDraw.ImageDraw, box: tuple[int, int, int, int], title: str, subtitle: str
+) -> None:
     draw.rounded_rectangle(box, radius=18, fill="#f7f9fc", outline="#162238", width=4)
     x1, y1, x2, _ = box
     draw.rounded_rectangle((x1, y1, x2, y1 + 62), radius=18, fill="#111c32")
@@ -54,9 +55,12 @@ def render(csv_path: Path, output: Path) -> None:
     header = rows[0] if rows else []
     manufacturer = header[2] if len(header) > 2 and header[2] else "Unknown manufacturer"
     model = header[3] if len(header) > 3 and header[3] else csv_path.stem
-    kind = header[1] if len(header) > 1 and header[1] else "Device"
     registers = [row for row in rows[1:] if len(row) >= 4 and row[0].strip().isdigit()]
-    protocol = "Modbus TCP / Ethernet" if any("TCP" in cell.upper() for row in rows[:8] for cell in row) else "Modbus RTU / RS-485"
+    protocol = (
+        "Modbus TCP / Ethernet"
+        if any("TCP" in cell.upper() for row in rows[:8] for cell in row)
+        else "Modbus RTU / RS-485"
+    )
 
     image = Image.new("RGB", SIZE, "#edf2f7")
     draw = ImageDraw.Draw(image)
@@ -67,22 +71,37 @@ def render(csv_path: Path, output: Path) -> None:
     draw.rounded_rectangle((22, 22, 1178, 118), radius=20, fill="#111c32")
     draw.rectangle((22, 22, 32, 118), fill="#f2a900")
     draw.text((52, 40), f"WebdynSunPM ↔ {manufacturer} {model}", fill="white", font=font(28, True))
-    draw.text((54, 80), "Catalog wiring overview • verify terminal pinout against the archived manual", fill="#c9d5e5", font=font(17))
+    draw.text(
+        (54, 80),
+        "Catalog wiring overview • verify terminal pinout against the archived manual",
+        fill="#c9d5e5",
+        font=font(17),
+    )
 
     draw_box(draw, (60, 170, 390, 510), "WebdynSunPM", f"Gateway • {protocol}")
     draw_box(draw, (810, 170, 1140, 510), manufacturer, model)
     # Distinct conductors: power, differential pair, shield/common.
-    wires = [("#d22d2d", 250, "Power +"), ("#151b26", 315, "Power 0V"), ("#e2a400", 380, "Data + / TX+"), ("#4d6e91", 435, "Data - / TX-"), ("#239b73", 480, "Common / shield")]
+    wires = [
+        ("#d22d2d", 250, "Power +"),
+        ("#151b26", 315, "Power 0V"),
+        ("#e2a400", 380, "Data + / TX+"),
+        ("#4d6e91", 435, "Data - / TX-"),
+        ("#239b73", 480, "Common / shield"),
+    ]
     for color, y, label in wires:
         draw.line((350, y, 850, y), fill="white", width=12)
         draw.line((350, y, 850, y), fill=color, width=6)
         draw.ellipse((338, y - 8, 354, y + 8), fill=color, outline="#111c32", width=2)
         draw.ellipse((846, y - 8, 862, y + 8), fill=color, outline="#111c32", width=2)
         draw.text((410, y - 28), label, fill="#172238", font=font(17, True))
-    draw.rounded_rectangle((84, 400, 365, 480), radius=12, fill="#edf5ff", outline="#2b65c7", width=2)
+    draw.rounded_rectangle(
+        (84, 400, 365, 480), radius=12, fill="#edf5ff", outline="#2b65c7", width=2
+    )
     draw.text((102, 416), f"{len(registers)} register rows", fill="#174d9b", font=font(18, True))
     draw.text((102, 445), "FC 03 / FC 04 map", fill="#174d9b", font=font(17))
-    draw.rounded_rectangle((835, 540, 1120, 650), radius=12, fill="#fff7e2", outline="#d79b16", width=2)
+    draw.rounded_rectangle(
+        (835, 540, 1120, 650), radius=12, fill="#fff7e2", outline="#d79b16", width=2
+    )
     draw.text((855, 556), "Illustration only", fill="#835d00", font=font(18, True))
     draw.text((855, 586), "Use source manual for", fill="#835d00", font=font(16))
     draw.text((855, 611), "pin numbers & colors", fill="#835d00", font=font(16))
@@ -91,7 +110,7 @@ def render(csv_path: Path, output: Path) -> None:
 
 
 def main() -> int:
-    files = sorted(PRODUCTION.rglob("*.csv"))
+    files = sorted(PRODUCTION.glob("*/*/WebdynSunPM/*.csv"))
     index: list[str] = [
         "# Per-range wiring-overview illustrations",
         "",

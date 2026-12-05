@@ -1817,9 +1817,7 @@ class Generator:
                     if not row or not any(row):
                         continue
                     if len(row) != 11:
-                        column_issue = (
-                            "INSUFFICIENT_COLUMNS" if len(row) < 11 else "EXCESS_COLUMNS"
-                        )
+                        column_issue = "INSUFFICIENT_COLUMNS" if len(row) < 11 else "EXCESS_COLUMNS"
                         msg = f"Line {line_num}: Row must have exactly 11 columns ({len(row)}/11)."
                         logging.warning(msg)
                         issues.append(

@@ -149,9 +149,13 @@ def _validate_foxess_csv(range_name: str, csv_path: Path) -> list[str]:
             errors.append(f"{range_name}: row {row_number} has {len(row)} fields")
             continue
         if row[0] != str(row_number):
-            errors.append(f"{range_name}: row index {row[0]!r} is not sequential at row {row_number}")
+            errors.append(
+                f"{range_name}: row index {row[0]!r} is not sequential at row {row_number}"
+            )
         if row[1] not in allowed_fc:
-            errors.append(f"{range_name}: row {row_number} uses unsupported function code {row[1]!r}")
+            errors.append(
+                f"{range_name}: row {row_number} uses unsupported function code {row[1]!r}"
+            )
         try:
             address = int(row[2].split("_", 1)[0])
             if not 0 <= address <= 65535:
@@ -163,7 +167,9 @@ def _validate_foxess_csv(range_name: str, csv_path: Path) -> list[str]:
                 errors.append(f"{range_name}: row {row_number} overlaps a previous register")
             occupied.update(slots)
         except (TypeError, ValueError, KeyError) as exc:
-            errors.append(f"{range_name}: row {row_number} has invalid register coordinates ({exc})")
+            errors.append(
+                f"{range_name}: row {row_number} has invalid register coordinates ({exc})"
+            )
         try:
             scale = float(row[7])
             if not math.isfinite(scale) or scale == 0:

@@ -19,6 +19,25 @@ from DefFileGenerator.project_layout import ProjectLayout
 from scripts import import_and_organize_sources
 
 
+def test_wiring_index_contains_only_production_definitions() -> None:
+    root = Path(__file__).resolve().parents[2]
+    production = root / "production"
+    images = root / "docs" / "images" / "ranges"
+    expected = {
+        path.relative_to(production).as_posix() for path in production.glob("*/*/WebdynSunPM/*.csv")
+    }
+    indexed: dict[str, str] = {}
+    for line in (images / "README.md").read_text(encoding="utf-8").splitlines():
+        if line.startswith("- ["):
+            definition, image = line[3:-1].split("](./", 1)
+            assert definition not in indexed
+            indexed[definition] = image
+
+    assert indexed.keys() == expected
+    assert len(set(indexed.values())) == len(indexed)
+    assert set(indexed.values()) == {path.name for path in images.glob("*.png")}
+
+
 def test_sources_manifest_integrity():
     """Verify that sources/MANIFEST.json matches reality on disk."""
     manifest_file = Path("sources/MANIFEST.json")

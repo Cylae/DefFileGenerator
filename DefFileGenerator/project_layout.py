@@ -30,9 +30,7 @@ class ProjectLayout:
         """Return the canonical WebdynSunPM directory for one production range."""
         return self.production / manufacturer / range_name / "WebdynSunPM"
 
-    def production_definition(
-        self, manufacturer: str, range_name: str, filename: str
-    ) -> Path:
+    def production_definition(self, manufacturer: str, range_name: str, filename: str) -> Path:
         """Resolve one definition without callers rebuilding catalog paths."""
         return self.production_range(manufacturer, range_name) / filename
 

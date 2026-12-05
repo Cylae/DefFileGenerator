@@ -41,7 +41,12 @@ Generated Generic profiles use the range stem. A `Legacy_*` range retains the hi
 | `docs/` | Architecture, formats, operating guides and audit records |
 | `logs/audit_trail/` | JSONL audit events written by the audit logger |
 | `DefFileGenerator/tests/fixtures/` | Checked-in synthetic data and edge cases, grouped under `stress/` and `torture/` |
+| `scripts/test_batteries/` | Manual stress, torture and manufacturer-document runners |
 | `build/test-batteries/` | Ignored output from the manual stress and torture runners |
+
+Use `build/` for exploratory outputs. Retired scratch scripts and artifacts remain
+available in Git history. Catalog mirrors, source attachments and the definition
+history retain paths used by release tooling and provenance records.
 
 ## Source and compatibility rules
 

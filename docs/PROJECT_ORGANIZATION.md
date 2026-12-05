@@ -91,9 +91,9 @@ Directory validation visits CSV definitions outside range `sources/` directories
 For manual stress and edge-case checks, run the following modules from the checkout. Their default output directories are under `build/test-batteries/`.
 
 ~~~console
-python -m DefFileGenerator.tests.run_gigantic_battery
-python -m DefFileGenerator.tests.run_torture_battery
-python -m DefFileGenerator.tests.stress_test_gen
+python -m scripts.test_batteries.run_gigantic_battery
+python -m scripts.test_batteries.run_torture_battery
+python -m scripts.test_batteries.stress_test_gen
 ~~~
 
 The first two commands read the tracked fixtures. The third generates synthetic measurement fixtures for inspection in its output directory.
