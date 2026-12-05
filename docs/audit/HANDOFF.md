@@ -169,10 +169,7 @@ The Apollo-standard software engineering audit, remediation, and verification pa
 # 6. Dedicated SMA STP-X & Dyness BESS Test Suites
 .venv\Scripts\pytest.exe DefFileGenerator/tests/test_sma_stpx_learning.py DefFileGenerator/tests/test_dyness_definitions.py -v
 
-# 7. Deep Metrological Integrity Audit (2,360 files)
-.venv\Scripts\python.exe scratch/deep_audit_all_definitions.py
-
-# 8. Package Build & Verification
+# 7. Package Build & Verification
 .venv\Scripts\pip.exe wheel . --no-deps -w dist
 ```
 

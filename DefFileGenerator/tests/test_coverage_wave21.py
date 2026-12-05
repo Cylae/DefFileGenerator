@@ -23,7 +23,6 @@ from DefFileGenerator.def_gen import (
     RegisterEntry,
     ValidationIssue,
     generate_template,
-    peek_generator,
     run_generator,
 )
 from DefFileGenerator.def_gen import (
@@ -34,19 +33,6 @@ from web.app import app
 
 class TestDefGenWave21(unittest.TestCase):
     """Targeted tests for def_gen.py edge branches."""
-
-    def test_peek_generator_none_and_empty(self) -> None:
-        has_data, it = peek_generator(None)
-        self.assertFalse(has_data)
-        self.assertEqual(list(it), [])
-
-        has_data, it = peek_generator([])
-        self.assertFalse(has_data)
-        self.assertEqual(list(it), [])
-
-        has_data, it = peek_generator([1, 2, 3])
-        self.assertTrue(has_data)
-        self.assertEqual(list(it), [1, 2, 3])
 
     def test_validate_type_edge_cases(self) -> None:
         gen = Generator()

@@ -26,6 +26,7 @@ from DefFileGenerator.foxess_definitions_engine import (  # noqa: E402
     UPSTREAM_RANGE_SPECS,
     generate_all_foxess_ranges,
 )
+from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
 from DefFileGenerator.range_consolidator import (  # noqa: E402
     canonical_manufacturer,
     consolidate_directory,
@@ -36,7 +37,7 @@ from DefFileGenerator.versioning import (  # noqa: E402
     sync_versioning_for_range,
 )
 
-LOCAL_SOURCES_ROOT = REPO_ROOT / "sources"
+LOCAL_SOURCES_ROOT = ProjectLayout(REPO_ROOT).sources
 FOXESS_LOCAL_MANUALS = LOCAL_SOURCES_ROOT / "manuals" / "FoxESS"
 SMA_LOCAL_MANUALS = LOCAL_SOURCES_ROOT / "manuals" / "SMA"
 SHARE_ROOT = Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers")
@@ -225,7 +226,7 @@ def _find_matching_sources(
         )
         return [x7] if x7.is_file() else []
     if mfg == "MarsEnergy":
-        mars = REPO_ROOT / "stress_test_data" / "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
+        mars = ProjectLayout(REPO_ROOT).mars_workbook
         return [mars] if mars.is_file() else []
     if mfg == "Dyness":
         dyn_dir = LOCAL_SOURCES_ROOT / "manuals" / "Dyness"
@@ -371,12 +372,13 @@ def main() -> int:
     local_index = _index_local_sources()
     share_checked: dict[str, list[Path]] = {}
 
+    layout = ProjectLayout(REPO_ROOT)
     fox_targets = [
-        REPO_ROOT / "production",
-        REPO_ROOT / "Definitions",
-        REPO_ROOT / "generated_definitions",
-        REPO_ROOT / "tagged_definitions",
-        REPO_ROOT / "FoxESS_P3_H3_Pro_Definitions",
+        layout.production,
+        layout.definitions,
+        layout.generated,
+        layout.tagged,
+        layout.foxess_bundle,
     ]
     print(
         "Generating complete FoxESS ranges (inverters, batteries, meters, sensors)...", flush=True
@@ -385,7 +387,7 @@ def main() -> int:
     print(f"  -> Emitted {len(fox_res)} FoxESS Generic ranges", flush=True)
 
     # Clean legacy stray dirs inside FoxESS_P3_H3_Pro_Definitions and stray flat files in Definitions/
-    fox_bundle = REPO_ROOT / "FoxESS_P3_H3_Pro_Definitions"
+    fox_bundle = layout.foxess_bundle
     for stray in (
         "P3_Pro",
         "H3_Pro",
@@ -401,7 +403,7 @@ def main() -> int:
         if p.is_dir():
             shutil.rmtree(p, ignore_errors=True)
     # Remove any non-WebdynSunPM flat CSVs left in Definitions/ by legacy scripts
-    defs_root = REPO_ROOT / "Definitions"
+    defs_root = layout.definitions
     for flat_csv in list(defs_root.glob("*.csv")) + list(
         (defs_root / "Solis").glob("*.csv") if (defs_root / "Solis").is_dir() else []
     ):
@@ -446,17 +448,7 @@ def main() -> int:
                 dst_p.write_bytes(("\r\n".join(lines) + "\r\n").encode("utf-8"))
                 old_p.unlink()
 
-    all_roots = [
-        REPO_ROOT / "production",
-        REPO_ROOT / "Definitions",
-        REPO_ROOT / "generated_definitions",
-        REPO_ROOT / "tagged_definitions",
-        REPO_ROOT / "FoxESS_P3_H3_Pro_Definitions",
-        REPO_ROOT / "Dyness_DH_Series_Definitions",
-        REPO_ROOT / "MarsRenewable_Definitions",
-        REPO_ROOT / "X7_Definitions",
-    ]
-    for root_dir in all_roots:
+    for root_dir in layout.catalog_roots:
         if not root_dir.exists():
             continue
         print(f"Consolidating & structuring {root_dir.name}/ ...", flush=True)
@@ -467,7 +459,7 @@ def main() -> int:
         print(f"  -> {st} | sources_copied={src_copied}", flush=True)
 
     # Synchronize FoxESS_P3_H3_Pro_Definitions P3_H3_Pro/P3_Pro/H3_Pro/G_MAX/R_Series/R_V_H3plus_GmaxPlus from production/FoxESS
-    prod_fox = REPO_ROOT / "production" / "FoxESS"
+    prod_fox = layout.production / "FoxESS"
     if fox_bundle.is_dir() and prod_fox.is_dir():
         for rng_d in sorted(d for d in prod_fox.iterdir() if d.is_dir()):
             if is_legacy_range(rng_d):

@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-24T13:46:31.211049+00:00",
-  "total_documents": 110,
+  "last_updated": "2026-12-04T03:16:52.917012+00:00",
+  "total_documents": 111,
   "total_manufacturers": 26,
   "documents": [
     {
@@ -1171,6 +1171,31 @@
         "BAT_Dyness_DH_Series_Generic.csv"
       ],
       "indexed_at": "2026-11-24T13:46:31.135743+00:00"
+    },
+    {
+      "document_id": "SRC-DYN-PROTOCOL-CSV",
+      "manufacturer": "Dyness",
+      "category": "Battery",
+      "range_or_family": "DH Series",
+      "title": "Dyness DH Series Modbus Protocol V2.2 CSV",
+      "filename": "Dyness_DH_Series_Modbus_Protocol_V2.2.csv",
+      "relative_path": "sources/manuals/Dyness/Dyness_DH_Series_Modbus_Protocol_V2.2.csv",
+      "file_format": "CSV",
+      "size_bytes": 144387,
+      "sha256": "5c477cfbe800333c89a47b4df6ce272960bef8b4afc43467fbea53ec515babac",
+      "protocol_details": {},
+      "models_covered": [
+        "DH200Y",
+        "DH200F",
+        "DH100F"
+      ],
+      "definitions_generated": [
+        "BAT_Dyness_DH200Y.csv",
+        "BAT_Dyness_DH200F.csv",
+        "BAT_Dyness_DH100F.csv",
+        "BAT_Dyness_DH_Series_Generic.csv"
+      ],
+      "indexed_at": "2026-12-04T03:16:52.917012+00:00"
     },
     {
       "document_id": "SRC-FOX-001",

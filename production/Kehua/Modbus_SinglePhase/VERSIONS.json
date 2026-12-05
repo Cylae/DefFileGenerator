@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Kehua",
   "range": "Modbus_SinglePhase",
-  "updated_at": "2026-11-27T12:59:46+00:00",
+  "updated_at": "2026-12-04T14:57:53+00:00",
   "sources": [
     {
       "filename": "KEHUA SPH singlephased series communication protocol.pdf",
@@ -56,11 +56,11 @@
     "WebdynSun/INV_Kehua_Modbus_SinglePhase_Generic.ini": {
       "file": "WebdynSun/INV_Kehua_Modbus_SinglePhase_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "sha256": "4ef0c2e007b5d0d58108a62256dad1aa351b017ba474b04ff51ab1be1768c441",
       "size_bytes": 9061,
       "register_count": 159,
-      "updated_at": "2026-11-26T09:20:59+00:00",
+      "updated_at": "2026-12-04T14:57:53+00:00",
       "sources": [
         "KEHUA SPH singlephased series communication protocol.pdf",
         "Single-phase PV energy storage converter monitoring protocol 004.pdf"
@@ -72,6 +72,28 @@
           "size_bytes": 9061,
           "register_count": 159,
           "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "KEHUA SPH singlephased series communication protocol.pdf",
+            "Single-phase PV energy storage converter monitoring protocol 004.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "ec24e33ec1333cd6d761388dc2c2a9ddb2ce7c774fe1ad9af2117cbcfc654d4f",
+          "size_bytes": 9062,
+          "register_count": 159,
+          "updated_at": "2026-12-04T14:37:34+00:00",
+          "sources": [
+            "KEHUA SPH singlephased series communication protocol.pdf",
+            "Single-phase PV energy storage converter monitoring protocol 004.pdf"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "4ef0c2e007b5d0d58108a62256dad1aa351b017ba474b04ff51ab1be1768c441",
+          "size_bytes": 9061,
+          "register_count": 159,
+          "updated_at": "2026-12-04T14:57:53+00:00",
           "sources": [
             "KEHUA SPH singlephased series communication protocol.pdf",
             "Single-phase PV energy storage converter monitoring protocol 004.pdf"

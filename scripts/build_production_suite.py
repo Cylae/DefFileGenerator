@@ -23,29 +23,31 @@ from DefFileGenerator.def_gen import Generator  # noqa: E402
 from DefFileGenerator.knowledge_miner import (  # noqa: E402
     normalize_tag_to_sunpm,
 )
+from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
 from DefFileGenerator.versioning import _atomic_write_json, generate_catalog_readme  # noqa: E402
 
-PROD_DIR = WORKSPACE_DIR / "production"
-DEFINITIONS_DIR = WORKSPACE_DIR / "Definitions"
-TAGGED_DIR = WORKSPACE_DIR / "tagged_definitions"
-FOXESS_DIR = WORKSPACE_DIR / "FoxESS_P3_H3_Pro_Definitions"
-MARS_DIR = WORKSPACE_DIR / "MarsRenewable_Definitions"
-DYNESS_DIR = WORKSPACE_DIR / "Dyness_DH_Series_Definitions"
-X7_DIR = WORKSPACE_DIR / "X7_Definitions"
-CLASSIC_DIR = WORKSPACE_DIR / "Definitions" / "Classic"
-GOODWE_DIR = WORKSPACE_DIR / "Definitions" / "GoodWe"
-SMA_DIR = WORKSPACE_DIR / "Definitions" / "SMA"
-CARLOGAVAZZI_DIR = WORKSPACE_DIR / "Definitions" / "CarloGavazzi"
-ABB_DIR = WORKSPACE_DIR / "Definitions" / "ABB"
-KACO_DIR = WORKSPACE_DIR / "Definitions" / "Kaco"
-SUNGROW_DIR = WORKSPACE_DIR / "Definitions" / "Sungrow"
-HUAWEI_DIR = WORKSPACE_DIR / "Definitions" / "Huawei"
-FRONIUS_DIR = WORKSPACE_DIR / "Definitions" / "Fronius"
-SOLAREDGE_DIR = WORKSPACE_DIR / "Definitions" / "SolarEdge"
-SCHNEIDER_DIR = WORKSPACE_DIR / "Definitions" / "Schneider"
-SOCOMEC_DIR = WORKSPACE_DIR / "Definitions" / "Socomec"
-GROWATT_DIR = WORKSPACE_DIR / "Definitions" / "Growatt"
-SOLIS_DIR = WORKSPACE_DIR / "Definitions" / "Solis"
+LAYOUT = ProjectLayout(WORKSPACE_DIR)
+PROD_DIR = LAYOUT.production
+DEFINITIONS_DIR = LAYOUT.definitions
+TAGGED_DIR = LAYOUT.tagged
+FOXESS_DIR = LAYOUT.foxess_bundle
+MARS_DIR = LAYOUT.mars_bundle
+DYNESS_DIR = LAYOUT.dyness_bundle
+X7_DIR = LAYOUT.x7_bundle
+CLASSIC_DIR = DEFINITIONS_DIR / "Classic"
+GOODWE_DIR = DEFINITIONS_DIR / "GoodWe"
+SMA_DIR = DEFINITIONS_DIR / "SMA"
+CARLOGAVAZZI_DIR = DEFINITIONS_DIR / "CarloGavazzi"
+ABB_DIR = DEFINITIONS_DIR / "ABB"
+KACO_DIR = DEFINITIONS_DIR / "Kaco"
+SUNGROW_DIR = DEFINITIONS_DIR / "Sungrow"
+HUAWEI_DIR = DEFINITIONS_DIR / "Huawei"
+FRONIUS_DIR = DEFINITIONS_DIR / "Fronius"
+SOLAREDGE_DIR = DEFINITIONS_DIR / "SolarEdge"
+SCHNEIDER_DIR = DEFINITIONS_DIR / "Schneider"
+SOCOMEC_DIR = DEFINITIONS_DIR / "Socomec"
+GROWATT_DIR = DEFINITIONS_DIR / "Growatt"
+SOLIS_DIR = DEFINITIONS_DIR / "Solis"
 
 PREFIX_TO_CATEGORY = {
     "INV": "Inverter",

@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **ABB / Modbus_ABB**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_ABB_Modbus_ABB_Generic.ini` | `WebdynSun` | `v1.0.1` | 1076 | `1b3bfff969abec5d` |
-| `WebdynSunPM/INV_ABB_Modbus_ABB_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1076 | `2906f2c9f5bf167f` |
+| `WebdynSun/INV_ABB_Modbus_ABB_Generic.ini` | `WebdynSun` | `v1.0.3` | 1076 | `1b3bfff969abec5d` |
+| `WebdynSunPM/INV_ABB_Modbus_ABB_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 1076 | `2906f2c9f5bf167f` |
 
 ## Generated Definition Files
 

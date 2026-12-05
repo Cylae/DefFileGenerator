@@ -43,11 +43,8 @@ from DefFileGenerator.def_gen import (  # noqa: E402
 )
 from DefFileGenerator.discovery.models import ExportTarget  # noqa: E402
 from DefFileGenerator.extractor import Extractor, peek_generator  # noqa: E402
-from DefFileGenerator.io_utils import (  # noqa: E402
-    definition_preview,
-    find_definition_file,
-    iter_definition_csvs,
-)
+from DefFileGenerator.io_utils import definition_preview, iter_definition_csvs  # noqa: E402
+from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
 
 logger = logging.getLogger("DefFileGenerator.web")
 
@@ -636,48 +633,16 @@ def _get_directory_catalog(target_dir: str, source_name: str) -> list[LibraryIte
         return items
 
 
-def _resolve_library_file(filename: str) -> tuple[str, str]:
-    """Validate a library CSV filename and locate it under production/ or Definitions/."""
-    stripped = filename.strip()
-    if (
-        not stripped
-        or "\x00" in stripped
-        or "/" in stripped
-        or "\\" in stripped
-        or ".." in stripped
-    ):
-        raise HTTPException(status_code=400, detail="Invalid definition filename.")
-
-    safe_filename = os.path.basename(stripped)
-    if (
-        not safe_filename
-        or safe_filename in (".", "..")
-        or not safe_filename.lower().endswith(".csv")
-        or any(c in safe_filename for c in "*?[]")
-    ):
-        raise HTTPException(status_code=400, detail="Invalid definition filename.")
-
-    production_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "production"))
-    definitions_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "Definitions"))
-
-    for base_dir in (production_dir, definitions_dir):
-        if not os.path.exists(base_dir):
-            continue
-        root_path = Path(base_dir)
-        candidate = find_definition_file(root_path, safe_filename)
-        if candidate.is_file():
-            resolved_root = root_path.resolve()
-            resolved_candidate = candidate.resolve()
-            if resolved_candidate == resolved_root or resolved_root in resolved_candidate.parents:
-                return safe_filename, str(resolved_candidate)
-
-    raise HTTPException(status_code=404, detail=f"Definition '{safe_filename}' not found.")
+def _library_layout() -> ProjectLayout:
+    """Locate the catalogs in the checkout serving this Web Studio instance."""
+    return ProjectLayout(Path(__file__).resolve().parents[1])
 
 
 @app.get("/api/health", response_model=HealthResponse)
 def health_check() -> HealthResponse:
-    prod_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "production"))
-    defs_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "Definitions"))
+    layout = _library_layout()
+    prod_dir = str(layout.production)
+    defs_dir = str(layout.definitions)
     prod_count = _get_directory_csv_count(prod_dir) if os.path.exists(prod_dir) else 0
     defs_count = _get_directory_csv_count(defs_dir) if os.path.exists(defs_dir) else 0
     return HealthResponse(
@@ -1215,8 +1180,9 @@ def get_library(
     q: str | None = None,
 ) -> list[LibraryItem]:
     """Lists definitions from the selected local catalog."""
-    definitions_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "Definitions"))
-    production_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "production"))
+    layout = _library_layout()
+    definitions_dir = str(layout.definitions)
+    production_dir = str(layout.production)
 
     # Strictly preserve monkeypatch compatibility for tests checking Definitions absence
     if not os.path.exists(definitions_dir):
@@ -1284,8 +1250,8 @@ def _resolve_library_definition(
     ):
         raise HTTPException(status_code=400, detail="Invalid definition filename.")
 
-    repository = Path(__file__).resolve().parent.parent
-    roots = {"production": repository / "production", "definitions": repository / "Definitions"}
+    layout = _library_layout()
+    roots = {"production": layout.production, "definitions": layout.definitions}
     if relative_path is not None:
         parts = relative_path.split("/")
         if (

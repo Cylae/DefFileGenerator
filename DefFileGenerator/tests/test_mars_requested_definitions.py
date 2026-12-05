@@ -14,12 +14,36 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import pytest
+
 from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.mars_generator import generate_mars_requested_definitions
+from DefFileGenerator.project_layout import PROJECT_LAYOUT
+from scripts import generate_mars_definitions as mars_cli
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-XLSX_PATH = REPO_ROOT / "stress_test_data" / "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
+XLSX_PATH = PROJECT_LAYOUT.mars_workbook
 GEN_DIR = REPO_ROOT / "generated_definitions"
+
+
+def test_mars_cli_resolves_archived_workbook_outside_checkout(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    generated: list[tuple[Path, Path]] = []
+
+    def record_generation(source: str, output: str) -> None:
+        generated.append((Path(source), Path(output)))
+
+    monkeypatch.setattr(mars_cli, "generate_all_mars_files", record_generation)
+    out = tmp_path / "output"
+    mars_cli.main(["--out-dir", str(out)])
+    assert generated == [(PROJECT_LAYOUT.mars_workbook, out)]
+
+    local = tmp_path / PROJECT_LAYOUT.mars_workbook.name
+    local.touch()
+    mars_cli.main(["--out-dir", str(out)])
+    assert generated[-1][0].resolve() == local
 
 
 class TestMarsRequestedDefinitions(unittest.TestCase):

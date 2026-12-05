@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Fronius / Argeno_Register**
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Fronius_Argeno_Register_Generic.ini` | `WebdynSun` | `v1.0.1` | 1627 | `9846a4646ca43be1` |
-| `WebdynSunPM/OTH_Fronius_Argeno_Register_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1671 | `3f3a972460a2b58c` |
+| `WebdynSun/OTH_Fronius_Argeno_Register_Generic.ini` | `WebdynSun` | `v1.0.3` | 1627 | `9846a4646ca43be1` |
+| `WebdynSunPM/OTH_Fronius_Argeno_Register_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 1671 | `3f3a972460a2b58c` |
 
 ## Generated Definition Files
 

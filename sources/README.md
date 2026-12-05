@@ -14,6 +14,8 @@ Ce répertoire centralise l'ensemble des spécifications techniques officielles,
 
 ## 🗂️ Architecture Hiérarchique des Sources
 
+Les entrées locales utilisées par les générateurs Dyness et Mars et par les tests FoxESS se trouvent dans `manuals/`. Le manifeste enregistre désormais le CSV Dyness DH-Series V2.2. Les données synthétiques de test se trouvent dans [les fixtures du projet](../DefFileGenerator/tests/fixtures/).
+
 Tous les documents sont classés selon l'arborescence normalisée :
 ```
 sources/
@@ -27,9 +29,9 @@ sources/
 
 ---
 
-## 📊 Statistiques de la Bibliothèque (110 Documents Officiels)
+## 📊 Statistiques de la Bibliothèque (111 Documents Officiels)
 
-- **Nombre total de documents indexés :** `110`
+- **Nombre total de documents indexés :** `111`
 - **Équipementiers couverts :** `26` constructeurs majeurs
 - **Formats de fichiers :** PDF, XLSX, XLS, HTML
 - **Intégrité :** 100% vérifié par hachage SHA-256
@@ -75,6 +77,7 @@ sources/
 | **Delta** | Inverter | RPI_M | [DELTA Modbus Definition_RPI-M6A_M10A_M15A_M20A_M30A_M50A_M88H_3 Phase (V01.05 20180314).pdf](file:///C:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/sources/Delta/Inverter/RPI_M/DELTA Modbus Definition_RPI-M6A_M10A_M15A_M20A_M30A_M50A_M88H_3 Phase (V01.05 20180314).pdf) | Modbus RTU / SunSpec (FC 03, 04, 06, 16) | `INV_Delta_1043_Ur_PM_SunSpec_inverter_Delta_RPI-M88H_modbusRTU.csv`<br>`INV_Delta_2962CASTELSOLTISNERATPM_Delta_RPI-M88H.csv`<br>`INV_Delta_866LABATJ173PM_Delta_RPI-M88H.csv`<br>*(+3 autres)* | `b78de3334b36...` |
 | **Delta** | Inverter | SunSpec | [Delta-Sunspec protocol_v1.23_20220906.xlsx](file:///C:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/sources/Delta/Inverter/SunSpec/Delta-Sunspec protocol_v1.23_20220906.xlsx) | Modbus RTU / SunSpec (FC 03, 04, 06, 16) | `INV_Delta_1043_Ur_PM_SunSpec_inverter_Delta_RPI-M88H_modbusRTU.csv`<br>`INV_Delta_6409FORSANS_SunSpec_inverter_Delta_M50A_260_01.14_modbusRTU_M50AFLEX.csv`<br>`INV_Delta_MARKET_SunSpec_inverter_Delta_M70A_260_01.28_modbusRTU.csv`<br>*(+16 autres)* | `bb6eefa44426...` |
 | **Dyness** | Battery | DH200 | [Dyness DH200Y DH200F DH100F）to third-party communication protocol（EN）-V2.2 (1).xlsx](file:///C:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/sources/Dyness/Battery/DH200/Dyness DH200Y DH200F DH100F）to third-party communication protocol（EN）-V2.2 (1).xlsx) | Modbus RTU / TCP (FC 03, 04, 06, 16) | `BAT_Dyness_DH200F.csv`<br>`BAT_Dyness_DH200Y.csv`<br>`BAT_Dyness_DH_Series_Generic.csv` | `9055623d77da...` |
+| **Dyness** | Battery | DH Series | [Dyness_DH_Series_Modbus_Protocol_V2.2.csv](manuals/Dyness/Dyness_DH_Series_Modbus_Protocol_V2.2.csv) | Modbus protocol CSV | `BAT_Dyness_DH_Series_Generic.csv` | `5c477cfbe800...` |
 | **FoxESS** | Inverter_Battery | H3_P3_R | [FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf](file:///C:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/sources/FoxESS/Inverter_Battery/H3_P3_R/FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf) | Modbus RTU (FC 03, 04, 06, 16) | `BAT_FoxESS_H3_Pro.csv`<br>`BAT_FoxESS_P3_H3_PRO.csv`<br>`BAT_FoxESS_P3_H3_PRO_BATTERY.csv`<br>*(+12 autres)* | `2b1642aa345d...` |
 | **Fronius** | Inverter | Datamanager | [Fronius Datamanager Modbus TCP & RTU(System monitoring)[42,0410,2049 010-15022017].pdf](file:///C:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/sources/Fronius/Inverter/Datamanager/Fronius Datamanager Modbus TCP & RTU(System monitoring)[42,0410,2049 010-15022017].pdf) | SunSpec Modbus RTU / TCP (FC 03, 04) | `INV_Fronius_ECO_Inverter_Register_Map_Int_SF.csv`<br>`INV_Fronius_ECO_Series.csv`<br>`INV_Fronius_Gen24_Primo_Symo_Float.csv`<br>*(+3 autres)* | `dd60bdca293b...` |
 | **Fronius** | Inverter | Gen24_Primo_Symo | [Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx](file:///C:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/sources/Fronius/Inverter/Gen24_Primo_Symo/Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx) | SunSpec Modbus RTU / TCP (FC 03, 04) | `INV_Fronius_Gen24_Primo_Symo_Float.csv`<br>`INV_Fronius_Gen24_Primo_Symo_IntSF.csv`<br>`INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Float.csv`<br>*(+9 autres)* | `bcea32ab7dfc...` |

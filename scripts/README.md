@@ -13,7 +13,7 @@ scripts/
 │   └── verify_web_dom.py               # Test E2E de l'interface web (DOM & API)
 │
 ├── 🏭 RECONSTRUCTION & COMPILATION MAÎTRESSE
-│   ├── build_production_suite.py       # Synchronisation et compilation intégrale du catalogue (1 194 fichiers)
+│   ├── build_production_suite.py       # Ancien compilateur à sortie plate
 │   ├── import_and_organize_sources.py  # Ingestion des manuels sources et calcul des hachages SHA-256
 │   └── generate_definitions_catalog.py # Production de CATALOG.json et de l'index markdown
 │
@@ -31,9 +31,8 @@ scripts/
 ├── 📜 JOURNALISATION & TRAÇABILITÉ
 │   └── audit_logger.py                 # Enregistrement dans les registres d'audit immuables
 │
-└── 🚀 AMORÇAGE & ENVIRONNEMENT
-    ├── bootstrap.ps1                   # Script PowerShell Windows (installation .venv, dépendances, tests)
-    └── bootstrap.sh                    # Script Bash POSIX (Linux, macOS)
+└── TESTS MANUELS
+    └── test_batteries/                 # Génération de fixtures et batteries de tests
 ```
 
 ---
@@ -45,8 +44,8 @@ scripts/
 # Auditer les définitions du catalogue de production et leurs fichiers INI associés
 python scripts/validate_production.py
 
-# Reconstruire le catalogue et synchroniser les miroirs
-python scripts/build_production_suite.py
+# Reconstruire l'index du catalogue imbriqué
+python scripts/generate_definitions_catalog.py --production
 
 # Vérifier le bon rendu de l'interface web (API + DOM)
 python scripts/verify_web_dom.py

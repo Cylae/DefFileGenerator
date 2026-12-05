@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "MeierNT",
+  "range": "Legacy_MEIER_ADL-SR",
+  "updated_at": "2026-11-26T09:21:13+00:00",
+  "sources": [
+    {
+      "filename": "ADL-SR_ModBus-Registers_Customer_EN.pdf",
+      "size_bytes": 142283,
+      "sha256": "ac5d5e2661e73065ad4a63947744f895efddbd091a7e8aa10126e78fd24e5a78"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_Meier-nt_MEIER_ADL-SR_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Meier-nt_MEIER_ADL-SR_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "2d0cfc77bea9e1611b87c62db0c20eb16fd94f0b484a39310c8ad5bea3b7b3f2",
+      "size_bytes": 2001,
+      "register_count": 29,
+      "updated_at": "2026-11-26T09:21:13+00:00",
+      "sources": [
+        "ADL-SR_ModBus-Registers_Customer_EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2d0cfc77bea9e1611b87c62db0c20eb16fd94f0b484a39310c8ad5bea3b7b3f2",
+          "size_bytes": 2001,
+          "register_count": 29,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": [
+            "ADL-SR_ModBus-Registers_Customer_EN.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_Meier-nt_MEIER_ADL-SR_Generic.ini": {
+      "file": "WebdynSun/SEN_Meier-nt_MEIER_ADL-SR_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "75e6125009a316a776ebbf33a98d7df707f2e8d4120a54ac81cf174fc431a2f9",
+      "size_bytes": 2214,
+      "register_count": 29,
+      "updated_at": "2026-11-26T09:21:13+00:00",
+      "sources": [
+        "ADL-SR_ModBus-Registers_Customer_EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "75e6125009a316a776ebbf33a98d7df707f2e8d4120a54ac81cf174fc431a2f9",
+          "size_bytes": 2214,
+          "register_count": 29,
+          "updated_at": "2026-11-26T09:21:13+00:00",
+          "sources": [
+            "ADL-SR_ModBus-Registers_Customer_EN.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

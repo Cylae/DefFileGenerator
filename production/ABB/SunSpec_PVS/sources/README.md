@@ -15,8 +15,8 @@ Source documentation and traceability manifest for **ABB / SunSpec_PVS**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_ABB_SunSpec_PVS_Generic.ini` | `WebdynSun` | `v1.0.1` | 981 | `a05123b43824b6b0` |
-| `WebdynSunPM/OTH_ABB_SunSpec_PVS_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 981 | `df363fb80f6f47a0` |
+| `WebdynSun/OTH_ABB_SunSpec_PVS_Generic.ini` | `WebdynSun` | `v1.0.3` | 981 | `a05123b43824b6b0` |
+| `WebdynSunPM/OTH_ABB_SunSpec_PVS_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 981 | `df363fb80f6f47a0` |
 
 ## Generated Definition Files
 

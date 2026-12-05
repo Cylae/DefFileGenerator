@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **Delta / MARKET_SunSpec**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Delta_MARKET_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.1` | 972 | `3b03752d6e662933` |
-| `WebdynSunPM/INV_Delta_MARKET_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 978 | `5c62f7d8cc03cbe8` |
+| `WebdynSun/INV_Delta_MARKET_SunSpec_Generic.ini` | `WebdynSun` | `v1.0.3` | 972 | `3b03752d6e662933` |
+| `WebdynSunPM/INV_Delta_MARKET_SunSpec_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 978 | `5c62f7d8cc03cbe8` |
 
 ## Generated Definition Files
 

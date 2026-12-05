@@ -12,8 +12,8 @@ Source documentation and traceability manifest for **ABB / PVI-50_60**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_ABB_PVI-50_60_Generic.ini` | `WebdynSun` | `v1.0.1` | 1060 | `971ed69a26377dd2` |
-| `WebdynSunPM/INV_ABB_PVI-50_60_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1060 | `89c210206007c0a5` |
+| `WebdynSun/INV_ABB_PVI-50_60_Generic.ini` | `WebdynSun` | `v1.0.3` | 1060 | `971ed69a26377dd2` |
+| `WebdynSunPM/INV_ABB_PVI-50_60_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 1060 | `89c210206007c0a5` |
 
 ## Generated Definition Files
 

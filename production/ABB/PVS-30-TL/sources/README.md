@@ -15,8 +15,8 @@ Source documentation and traceability manifest for **ABB / PVS-30-TL**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_ABB_PVS-30-TL_Generic.ini` | `WebdynSun` | `v1.0.1` | 949 | `d4a2ce7c1227f765` |
-| `WebdynSunPM/INV_ABB_PVS-30-TL_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 955 | `3a42a971883355a5` |
+| `WebdynSun/INV_ABB_PVS-30-TL_Generic.ini` | `WebdynSun` | `v1.0.3` | 949 | `d4a2ce7c1227f765` |
+| `WebdynSunPM/INV_ABB_PVS-30-TL_Generic.csv` | `WebdynSunPM` | `v1.0.3` | 955 | `3a42a971883355a5` |
 
 ## Generated Definition Files
 

@@ -11,7 +11,10 @@ definitions for ALL FoxESS inverter, battery, meter, and sensor ranges using:
 
 from __future__ import annotations
 
+import csv
+import hashlib
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -71,6 +74,109 @@ UPSTREAM_RANGE_SPECS: dict[str, dict[str, Any]] = {
         ],
     },
 }
+
+# Canonical production ranges. Legacy folders are intentionally retained for
+# backwards compatibility, but they must never replace these nine targets.
+CANONICAL_FOXESS_RANGES: tuple[str, ...] = (
+    "H1_G1_AC1",
+    "H1_G2_P1",
+    "H3",
+    "P3_H3_Smart_Common",
+    "P3_H3_Pro",
+    "R_Series",
+    "R_V_H3plus_GmaxPlus",
+    "Battery_HV_ECS_EP_Mira",
+    "G_MAX",
+)
+
+
+def validate_foxess_catalog(production_root: Path) -> list[str]:
+    """Return deterministic layout errors for the canonical FoxESS catalog.
+
+    Legacy ranges are allowed and ignored. This validator is deliberately
+    read-only so it can run in CI before any generator writes outputs.
+    """
+    fox_root = production_root / "FoxESS"
+    errors: list[str] = []
+    if not fox_root.is_dir():
+        return [f"missing FoxESS root: {fox_root}"]
+    actual = {p.name for p in fox_root.iterdir() if p.is_dir()}
+    for range_name in CANONICAL_FOXESS_RANGES:
+        range_dir = fox_root / range_name
+        if range_name not in actual:
+            errors.append(f"missing canonical range: {range_name}")
+            continue
+        csvs = sorted((range_dir / "WebdynSunPM").glob("*.csv"))
+        inis = sorted((range_dir / "WebdynSun").glob("*.ini"))
+        if len(csvs) != 1:
+            errors.append(f"{range_name}: expected one WebdynSunPM CSV, found {len(csvs)}")
+        if len(inis) != 1:
+            errors.append(f"{range_name}: expected one WebdynSun INI, found {len(inis)}")
+        if csvs and inis and csvs[0].stem != inis[0].stem:
+            errors.append(f"{range_name}: CSV/INI stem mismatch")
+        if csvs:
+            errors.extend(_validate_foxess_csv(range_name, csvs[0]))
+        manifest_path = range_dir / "VERSIONS.json"
+        if not manifest_path.is_file():
+            errors.append(f"{range_name}: missing VERSIONS.json")
+        elif csvs:
+            try:
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                rel = f"WebdynSunPM/{csvs[0].name}"
+                entry = manifest.get("files", {}).get(rel, {})
+                actual_sha = hashlib.sha256(csvs[0].read_bytes()).hexdigest()
+                if entry.get("sha256") != actual_sha:
+                    errors.append(f"{range_name}: VERSIONS SHA mismatch for {rel}")
+            except (OSError, ValueError, TypeError) as exc:
+                errors.append(f"{range_name}: invalid VERSIONS.json ({exc})")
+    return errors
+
+
+def _validate_foxess_csv(range_name: str, csv_path: Path) -> list[str]:
+    """Validate the register-level contract before accepting a FoxESS map."""
+    errors: list[str] = []
+    try:
+        rows = list(csv.reader(csv_path.open(encoding="utf-8-sig", newline=""), delimiter=";"))
+    except (OSError, UnicodeError) as exc:
+        return [f"{range_name}: cannot read CSV ({exc})"]
+    if not rows or len(rows[0]) != 11:
+        errors.append(f"{range_name}: CSV header must contain 11 fields")
+        return errors
+    occupied: set[tuple[str, ...]] = set()
+    allowed_fc = {"2", "3", "4"}
+    for row_number, row in enumerate(rows[1:], 1):
+        if len(row) != 11:
+            errors.append(f"{range_name}: row {row_number} has {len(row)} fields")
+            continue
+        if row[0] != str(row_number):
+            errors.append(
+                f"{range_name}: row index {row[0]!r} is not sequential at row {row_number}"
+            )
+        if row[1] not in allowed_fc:
+            errors.append(
+                f"{range_name}: row {row_number} uses unsupported function code {row[1]!r}"
+            )
+        try:
+            address = int(row[2].split("_", 1)[0])
+            if not 0 <= address <= 65535:
+                errors.append(f"{range_name}: row {row_number} address out of range")
+            slots = _occupied_slots(row[1], row[2], row[3])
+            if not slots:
+                errors.append(f"{range_name}: row {row_number} has no occupied register slots")
+            elif slots & occupied:
+                errors.append(f"{range_name}: row {row_number} overlaps a previous register")
+            occupied.update(slots)
+        except (TypeError, ValueError, KeyError) as exc:
+            errors.append(
+                f"{range_name}: row {row_number} has invalid register coordinates ({exc})"
+            )
+        try:
+            scale = float(row[7])
+            if not math.isfinite(scale) or scale == 0:
+                errors.append(f"{range_name}: row {row_number} has invalid scale {row[7]!r}")
+        except ValueError:
+            errors.append(f"{range_name}: row {row_number} has invalid scale {row[7]!r}")
+    return errors
 
 
 def _rows_to_csv_text(
@@ -442,6 +548,8 @@ def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
 
 
 __all__ = [
+    "CANONICAL_FOXESS_RANGES",
     "UPSTREAM_RANGE_SPECS",
     "generate_all_foxess_ranges",
+    "validate_foxess_catalog",
 ]
