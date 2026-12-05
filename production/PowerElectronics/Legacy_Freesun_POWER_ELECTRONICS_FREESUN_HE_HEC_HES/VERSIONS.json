@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "PowerElectronics",
   "range": "Legacy_Freesun_POWER_ELECTRONICS_FREESUN_HE_HEC_HES",
-  "updated_at": "2026-12-03T21:23:33+00:00",
+  "updated_at": "2026-12-05T11:45:27+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_PowerElectronics_Freesun_POWER_ELECTRONICS_FREESUN_HE_HEC_HES.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/INV_PowerElectronics_Freesun_POWER_ELECTRONICS_FREESUN_HE_HEC_HES.ini": {
       "file": "WebdynSun/INV_PowerElectronics_Freesun_POWER_ELECTRONICS_FREESUN_HE_HEC_HES.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "594699f34372632dd52a062d93f828719e7d70a2925b52b6c67110fc9d6c2ccc",
-      "size_bytes": 13558,
+      "version": "1.0.1",
+      "sha256": "981b93ccdf6bac94e5d9a295eeeb2ba419f8d0a90c19de6e16e6b182c528d68e",
+      "size_bytes": 13588,
       "register_count": 246,
-      "updated_at": "2026-12-03T21:23:33+00:00",
+      "updated_at": "2026-12-05T11:45:27+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 13558,
           "register_count": 246,
           "updated_at": "2026-12-03T21:23:33+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "981b93ccdf6bac94e5d9a295eeeb2ba419f8d0a90c19de6e16e6b182c528d68e",
+          "size_bytes": 13588,
+          "register_count": 246,
+          "updated_at": "2026-12-05T11:45:27+00:00",
           "sources": []
         }
       ]

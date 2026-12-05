@@ -2,9 +2,6 @@
 
 Source documentation and traceability manifest for **MeierNT / Legacy_ADL-SR**.
 
-The original catalog path was `Meier-nt/ADL-SR/`. The definition pair retains
-its original filenames and contents.
-
 ## Source-to-Definition Mapping
 
 | Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |

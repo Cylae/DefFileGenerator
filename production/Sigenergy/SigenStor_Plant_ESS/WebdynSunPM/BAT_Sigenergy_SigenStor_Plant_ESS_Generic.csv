@@ -1,0 +1,25 @@
+Modbus;Battery;Sigenergy;SigenStor Plant ESS Generic;;;;;;;
+1;4;30000;U32;;Plant System Epoch Time;;1.000000;0.000000;s;4
+2;4;30002;I16;;Plant System Time Zone;;1.000000;0.000000;min;4
+3;4;30003;U16;;EMS Work Mode (0=MaxSelf,1=AI,2=TOU,5=FullFeedIn,7=RemoteEMS);;1.000000;0.000000;;4
+4;4;30005;I32;;Grid Sensor Active Power (+Import/-Export);;0.001000;0.000000;kW;4
+5;4;30007;I32;;Grid Sensor Reactive Power;;0.001000;0.000000;kvar;4
+6;4;30009;U16;;On/Off Grid Status (0=On-Grid, 1=Off-Grid Auto);;1.000000;0.000000;;9
+7;4;30014;U16;;ESS Battery State of Charge (SOC);SOC;0.100000;0.000000;%;4
+8;4;30031;I32;;Plant Total Active Power;P_AC;0.001000;0.000000;kW;4
+9;4;30033;I32;;Plant Total Reactive Power;Q_AC;0.001000;0.000000;kvar;4
+10;4;30035;I32;;Plant Photovoltaic (PV) Power;P_DC;0.001000;0.000000;kW;4
+11;4;30037;I32;;ESS Battery Power (+Charge/-Discharge);;0.001000;0.000000;kW;4
+12;4;30039;U32;;Available Max Active Power;P_RATED;0.001000;0.000000;kW;4
+13;4;30051;U16;;Plant Running State (0=Standby,1=Running,2=Fault,3=Shutdown);STATE;1.000000;0.000000;;9
+14;4;30052;I32;;Grid Sensor Phase A Active Power;P_AC_1;0.001000;0.000000;kW;4
+15;4;30054;I32;;Grid Sensor Phase B Active Power;P_AC_2;0.001000;0.000000;kW;4
+16;4;30083;U32;;ESS Rated Energy Capacity;;0.010000;0.000000;kWh;4
+17;4;30085;U16;;ESS Charge Cut-Off SOC;;0.100000;0.000000;%;4
+18;4;30087;U16;;ESS Battery State of Health (SOH);SOH;0.100000;0.000000;%;4
+19;3;40000;U16;;CMD Plant Start / Stop (0=Stop, 1=Start);CMD_ON;1.000000;0.000000;;1
+20;3;40029;U16;;CMD Remote EMS Enable (0=Disable, 1=Enable);;1.000000;0.000000;;1
+21;3;40031;U16;;CMD Remote EMS Control Mode;;1.000000;0.000000;;1
+22;3;40032;U32;;CMD ESS Max Charging Power Limit;;0.001000;0.000000;kW;1
+23;3;40034;U32;;CMD ESS Max Discharging Power Limit;;0.001000;0.000000;kW;1
+24;3;40036;U32;;CMD PV Max Active Power Curtailment Limit;CMD_P_AC_SET_ABS;0.001000;0.000000;kW;1

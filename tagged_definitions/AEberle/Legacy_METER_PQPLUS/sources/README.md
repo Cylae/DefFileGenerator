@@ -2,9 +2,6 @@
 
 Source documentation and traceability manifest for **AEberle / Legacy_METER_PQPLUS**.
 
-The original catalog path was `A-eberle/METER_PQPLUS/`. The definition pair retains
-its original filenames and contents.
-
 ## Source-to-Definition Mapping
 
 | Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |

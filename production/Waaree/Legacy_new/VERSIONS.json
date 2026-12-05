@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Waaree",
   "range": "Legacy_new",
-  "updated_at": "2026-12-03T21:23:36+00:00",
+  "updated_at": "2026-12-05T11:45:37+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Waaree_new.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/INV_Waaree_new.ini": {
       "file": "WebdynSun/INV_Waaree_new.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "bfe176c14c680edde43e3ea463c6f2062035fe18783a9e40644e8fff05a84656",
-      "size_bytes": 2002,
+      "version": "1.0.1",
+      "sha256": "f1f07491c4d20a3953cf937c120f1e8ab5204312e8bcd9cac13317bae6ec472f",
+      "size_bytes": 2022,
       "register_count": 46,
-      "updated_at": "2026-12-03T21:23:36+00:00",
+      "updated_at": "2026-12-05T11:45:37+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 2002,
           "register_count": 46,
           "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f1f07491c4d20a3953cf937c120f1e8ab5204312e8bcd9cac13317bae6ec472f",
+          "size_bytes": 2022,
+          "register_count": 46,
+          "updated_at": "2026-12-05T11:45:37+00:00",
           "sources": []
         }
       ]

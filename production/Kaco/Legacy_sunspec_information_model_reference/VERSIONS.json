@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Kaco",
   "range": "Legacy_sunspec_information_model_reference",
-  "updated_at": "2026-12-03T21:23:32+00:00",
+  "updated_at": "2026-12-05T11:45:22+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/OTH_Kaco_sunspec_information_model_reference.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/OTH_Kaco_sunspec_information_model_reference.ini": {
       "file": "WebdynSun/OTH_Kaco_sunspec_information_model_reference.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "a136ed03d669907c6c2709fae26d8bc17d1d11cb4bfe084259e952c1369d0113",
-      "size_bytes": 11966,
+      "version": "1.0.1",
+      "sha256": "8d294d561a894b14fc51c9f9d5c24c035c7257922519be765053c16c905afba6",
+      "size_bytes": 12022,
       "register_count": 226,
-      "updated_at": "2026-12-03T21:23:32+00:00",
+      "updated_at": "2026-12-05T11:45:22+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 11966,
           "register_count": 226,
           "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "8d294d561a894b14fc51c9f9d5c24c035c7257922519be765053c16c905afba6",
+          "size_bytes": 12022,
+          "register_count": 226,
+          "updated_at": "2026-12-05T11:45:22+00:00",
           "sources": []
         }
       ]

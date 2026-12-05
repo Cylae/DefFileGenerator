@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Solis",
   "range": "GENERIC_GridTied",
-  "updated_at": "2026-11-27T12:59:49+00:00",
+  "updated_at": "2026-12-05T11:45:35+00:00",
   "sources": [
     {
       "filename": "[Solis Grid-tied Inverters Latest Full 10.24]RS485_MODBUS Communication Protocol.pdf",
@@ -56,11 +56,11 @@
     "WebdynSun/INV_Solis_GENERIC_GridTied_Generic.ini": {
       "file": "WebdynSun/INV_Solis_GENERIC_GridTied_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "e7149d86b8b2bea1f87b198579c694c3819d18921daa8b2c9860bc71d28e9b97",
-      "size_bytes": 33769,
+      "version": "1.0.2",
+      "sha256": "a6fb354e3f24a963632b19051264f0a49261347d0cfca4261e3e718a988a01be",
+      "size_bytes": 33771,
       "register_count": 690,
-      "updated_at": "2026-11-27T12:59:49+00:00",
+      "updated_at": "2026-12-05T11:45:35+00:00",
       "sources": [
         "[Solis Grid-tied Inverters Latest Full 10.24]RS485_MODBUS Communication Protocol.pdf",
         "[Without Control Grid-Tied EN 2021.5.26]RS485_MODBUS.pdf"
@@ -83,6 +83,17 @@
           "size_bytes": 33769,
           "register_count": 690,
           "updated_at": "2026-11-27T12:59:49+00:00",
+          "sources": [
+            "[Solis Grid-tied Inverters Latest Full 10.24]RS485_MODBUS Communication Protocol.pdf",
+            "[Without Control Grid-Tied EN 2021.5.26]RS485_MODBUS.pdf"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "a6fb354e3f24a963632b19051264f0a49261347d0cfca4261e3e718a988a01be",
+          "size_bytes": 33771,
+          "register_count": 690,
+          "updated_at": "2026-12-05T11:45:35+00:00",
           "sources": [
             "[Solis Grid-tied Inverters Latest Full 10.24]RS485_MODBUS Communication Protocol.pdf",
             "[Without Control Grid-Tied EN 2021.5.26]RS485_MODBUS.pdf"

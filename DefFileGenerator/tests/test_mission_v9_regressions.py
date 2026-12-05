@@ -78,7 +78,10 @@ def test_pyinstaller_spec_includes_web_modules_for_cli() -> None:
 def test_moved_generator_scripts_resolve_repo_root_correctly() -> None:
     for rel in ("scripts/generate_dyness_definitions.py", "scripts/generate_mars_definitions.py"):
         text = (REPO_ROOT / rel).read_text(encoding="utf-8")
-        assert "Path(__file__).resolve().parent.parent" in text
+        assert (
+            "Path(__file__).resolve().parent.parent" in text
+            or "Path(__file__).resolve().parents[1]" in text
+        )
 
 
 # ---------------------------------------------------------------------------

@@ -142,7 +142,8 @@ def _validate_foxess_csv(range_name: str, csv_path: Path) -> list[str]:
     if not rows or len(rows[0]) != 11:
         errors.append(f"{range_name}: CSV header must contain 11 fields")
         return errors
-    occupied: set[tuple[str, ...]] = set()
+    occupied_words: set[tuple[str, str]] = set()
+    occupied_bits: set[tuple[str, str, str]] = set()
     allowed_fc = {"2", "3", "4"}
     for row_number, row in enumerate(rows[1:], 1):
         if len(row) != 11:
@@ -163,9 +164,25 @@ def _validate_foxess_csv(range_name: str, csv_path: Path) -> list[str]:
             slots = _occupied_slots(row[1], row[2], row[3])
             if not slots:
                 errors.append(f"{range_name}: row {row_number} has no occupied register slots")
-            elif slots & occupied:
-                errors.append(f"{range_name}: row {row_number} overlaps a previous register")
-            occupied.update(slots)
+            else:
+                addr_parts = row[2].strip().split("_")
+                is_subword_bit_slice = (
+                    row[3].strip().upper() == "BITS"
+                    and len(addr_parts) == 3
+                    and addr_parts[1].isdigit()
+                    and addr_parts[2].isdigit()
+                    and int(addr_parts[2]) < 16
+                )
+                if is_subword_bit_slice:
+                    bit_keys = {(slot[1], slot[2], slot[3]) for slot in slots if len(slot) >= 4}
+                    if bit_keys & occupied_bits:
+                        errors.append(f"{range_name}: row {row_number} overlaps a previous register")
+                    occupied_bits.update(bit_keys)
+                else:
+                    word_keys = {(slot[1], slot[2]) for slot in slots if len(slot) >= 3}
+                    if word_keys & occupied_words:
+                        errors.append(f"{range_name}: row {row_number} overlaps a previous register")
+                    occupied_words.update(word_keys)
         except (TypeError, ValueError, KeyError) as exc:
             errors.append(
                 f"{range_name}: row {row_number} has invalid register coordinates ({exc})"

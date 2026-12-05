@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "manufacturer": "SMA",
   "range": "Sunny_Tripower_X",
-  "updated_at": "2026-12-03T20:40:44+00:00",
+  "updated_at": "2026-12-05T11:46:09+00:00",
   "sources": [
     {
       "filename": "parameterlist_fr_V3_16_20_R.html",
-      "size_bytes": 408124,
-      "sha256": "91b31d475cd52de3ed2b8585cc3e19412af0254d785492dfc2da19d4af66219a"
+      "size_bytes": 400904,
+      "sha256": "d33b351ea5b058f15f21accf1dc92a80454d3c95c8feb69db3702db206e1ae3d"
     },
     {
       "filename": "SUNNY TRIPOWER 125.pdf",

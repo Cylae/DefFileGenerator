@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **SofarSolar / Legacy_SOFAR-G
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.ini` | `WebdynSun` | `v1.0.0` | 49 | `2b4420efd0dc272d` |
+| `WebdynSun/INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.ini` | `WebdynSun` | `v1.0.1` | 49 | `b40ebd9e0a6c7a91` |
 | `WebdynSunPM/INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.csv` | `WebdynSunPM` | `v1.0.0` | 49 | `b325a7b24f7a70af` |
 
 ## Generated Definition Files

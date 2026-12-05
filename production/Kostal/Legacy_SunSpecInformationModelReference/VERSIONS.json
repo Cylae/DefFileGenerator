@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Kostal",
   "range": "Legacy_SunSpecInformationModelReference",
-  "updated_at": "2026-12-03T21:23:32+00:00",
+  "updated_at": "2026-12-05T11:45:24+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/OTH_Kostal_SunSpecInformationModelReference.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/OTH_Kostal_SunSpecInformationModelReference.ini": {
       "file": "WebdynSun/OTH_Kostal_SunSpecInformationModelReference.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "13c2d4f9e1df5613ba4cda8f887c166272abe06e2e12dd6708229016259778fd",
-      "size_bytes": 12021,
+      "version": "1.0.1",
+      "sha256": "e4678268eb8718ea96d62f3f31aec91a989134d027e6cc91cf4123266acb5140",
+      "size_bytes": 12077,
       "register_count": 227,
-      "updated_at": "2026-12-03T21:23:32+00:00",
+      "updated_at": "2026-12-05T11:45:24+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 12021,
           "register_count": 227,
           "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e4678268eb8718ea96d62f3f31aec91a989134d027e6cc91cf4123266acb5140",
+          "size_bytes": 12077,
+          "register_count": 227,
+          "updated_at": "2026-12-05T11:45:24+00:00",
           "sources": []
         }
       ]

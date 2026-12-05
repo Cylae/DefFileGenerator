@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Kaco / Legacy_sunspec_infor
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Kaco_sunspec_information_model_reference.ini` | `WebdynSun` | `v1.0.0` | 226 | `a136ed03d669907c` |
+| `WebdynSun/OTH_Kaco_sunspec_information_model_reference.ini` | `WebdynSun` | `v1.0.1` | 226 | `8d294d561a894b14` |
 | `WebdynSunPM/OTH_Kaco_sunspec_information_model_reference.csv` | `WebdynSunPM` | `v1.0.0` | 226 | `324466115b89678b` |
 
 ## Generated Definition Files

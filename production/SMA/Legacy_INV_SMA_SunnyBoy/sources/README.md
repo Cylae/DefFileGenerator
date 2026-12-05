@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **SMA / Legacy_INV_SMA_SunnyB
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_SMA_SunnyBoy.ini` | `WebdynSun` | `v1.0.0` | 32 | `fc969962f2d9bcd8` |
+| `WebdynSun/INV_SMA_SunnyBoy.ini` | `WebdynSun` | `v1.0.1` | 32 | `09e9c2583140edb4` |
 | `WebdynSunPM/INV_SMA_SunnyBoy.csv` | `WebdynSunPM` | `v1.0.0` | 36 | `18b4bf097ac3b629` |
 
 ## Generated Definition Files

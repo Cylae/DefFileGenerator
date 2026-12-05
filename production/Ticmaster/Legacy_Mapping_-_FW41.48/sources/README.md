@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Ticmaster / Legacy_Mapping_
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Ticmaster_Mapping_-_FW41.48.ini` | `WebdynSun` | `v1.0.0` | 76 | `476bc0b92ac135cd` |
+| `WebdynSun/OTH_Ticmaster_Mapping_-_FW41.48.ini` | `WebdynSun` | `v1.0.1` | 76 | `ba0e8584a2ccf0ff` |
 | `WebdynSunPM/OTH_Ticmaster_Mapping_-_FW41.48.csv` | `WebdynSunPM` | `v1.0.0` | 76 | `d61d75ae640cf37c` |
 
 ## Generated Definition Files

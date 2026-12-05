@@ -8,8 +8,8 @@ Source documentation and traceability manifest for **FoxESS / P3_H3_Smart_Common
 |---|---:|---|---|---|
 | `FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf` | 2212603 | `2b1642aa345db58c00206237d051cd6a4098ba234c1333088b89c16378bd4b59` | `WebdynSunPM/INV_FoxESS_P3_H3_Smart_Common_Generic.csv` | `WebdynSun/INV_FoxESS_P3_H3_Smart_Common_Generic.ini` |
 | `FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf` | 224052 | `88854af0b5861fdf6d810df7321a3b90205a1c667a40ec31f5cbb562480062fb` | `WebdynSunPM/INV_FoxESS_P3_H3_Smart_Common_Generic.csv` | `WebdynSun/INV_FoxESS_P3_H3_Smart_Common_Generic.ini` |
-| `foxess_modbus_upstream_reference.json` | 184904 | `ca9481be0b7d4151d60e6871f5755be8099d7819f633552d08d0c1ec7a667abd` | `WebdynSunPM/INV_FoxESS_P3_H3_Smart_Common_Generic.csv` | `WebdynSun/INV_FoxESS_P3_H3_Smart_Common_Generic.ini` |
-| `LICENSE_foxess_modbus_MIT.txt` | 1069 | `b80f746f2d1ed8cd709dde01fd6b8ae5fa13b5a230403dce2782beb92f9095f5` | `WebdynSunPM/INV_FoxESS_P3_H3_Smart_Common_Generic.csv` | `WebdynSun/INV_FoxESS_P3_H3_Smart_Common_Generic.ini` |
+| `foxess_modbus_upstream_reference.json` | 176701 | `e37c6b4155785f98720aa1f1c47608bc18d5c0fe34e62caf667d232c39c89c29` | `WebdynSunPM/INV_FoxESS_P3_H3_Smart_Common_Generic.csv` | `WebdynSun/INV_FoxESS_P3_H3_Smart_Common_Generic.ini` |
+| `LICENSE_foxess_modbus_MIT.txt` | 1090 | `e3026534438c900b5f9293b54bd6fea6ac7f8539e89634f2e91abee644e5d61c` | `WebdynSunPM/INV_FoxESS_P3_H3_Smart_Common_Generic.csv` | `WebdynSun/INV_FoxESS_P3_H3_Smart_Common_Generic.ini` |
 
 ## File Versioning (`VERSIONS.json`)
 
@@ -29,5 +29,5 @@ Source documentation and traceability manifest for **FoxESS / P3_H3_Smart_Common
 |---|---:|---|
 | `FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf` | 2212603 | `2b1642aa345db58c00206237d051cd6a4098ba234c1333088b89c16378bd4b59` |
 | `FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf` | 224052 | `88854af0b5861fdf6d810df7321a3b90205a1c667a40ec31f5cbb562480062fb` |
-| `foxess_modbus_upstream_reference.json` | 184904 | `ca9481be0b7d4151d60e6871f5755be8099d7819f633552d08d0c1ec7a667abd` |
-| `LICENSE_foxess_modbus_MIT.txt` | 1069 | `b80f746f2d1ed8cd709dde01fd6b8ae5fa13b5a230403dce2782beb92f9095f5` |
+| `foxess_modbus_upstream_reference.json` | 176701 | `e37c6b4155785f98720aa1f1c47608bc18d5c0fe34e62caf667d232c39c89c29` |
+| `LICENSE_foxess_modbus_MIT.txt` | 1090 | `e3026534438c900b5f9293b54bd6fea6ac7f8539e89634f2e91abee644e5d61c` |

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Delta",
   "range": "Legacy_ConfigModel",
-  "updated_at": "2026-12-03T21:23:29+00:00",
+  "updated_at": "2026-12-05T11:45:13+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/OTH_Delta_ConfigModel.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/OTH_Delta_ConfigModel.ini": {
       "file": "WebdynSun/OTH_Delta_ConfigModel.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "76990e2d153580f9d4831414a1e8c733757527348b3ad6da0b2b986cfbc30b99",
-      "size_bytes": 4325,
+      "version": "1.0.1",
+      "sha256": "e4cc318125b0498c8573fecef5be0a802b65e3484f149646f7ca48d54b1ebc6c",
+      "size_bytes": 4418,
       "register_count": 87,
-      "updated_at": "2026-12-03T21:23:29+00:00",
+      "updated_at": "2026-12-05T11:45:13+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 4325,
           "register_count": 87,
           "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e4cc318125b0498c8573fecef5be0a802b65e3484f149646f7ca48d54b1ebc6c",
+          "size_bytes": 4418,
+          "register_count": 87,
+          "updated_at": "2026-12-05T11:45:13+00:00",
           "sources": []
         }
       ]

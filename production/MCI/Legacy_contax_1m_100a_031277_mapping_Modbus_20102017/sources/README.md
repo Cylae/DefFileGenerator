@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **MCI / Legacy_contax_1m_100a
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_MCI_contax_1m_100a_031277_mapping_Modbus_20102017.ini` | `WebdynSun` | `v1.0.0` | 32 | `4669c650be0747fb` |
+| `WebdynSun/OTH_MCI_contax_1m_100a_031277_mapping_Modbus_20102017.ini` | `WebdynSun` | `v1.0.1` | 32 | `d80dd8cbebf83d56` |
 | `WebdynSunPM/OTH_MCI_contax_1m_100a_031277_mapping_Modbus_20102017.csv` | `WebdynSunPM` | `v1.0.0` | 32 | `474c7d5d74ce1069` |
 
 ## Generated Definition Files

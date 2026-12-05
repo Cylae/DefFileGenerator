@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Socomec",
   "range": "Legacy_DIRIS_DIGIWARE_I35",
-  "updated_at": "2026-12-03T21:23:34+00:00",
+  "updated_at": "2026-12-05T11:45:34+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/MET_Socomec_DIRIS_DIGIWARE_I35.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/MET_Socomec_DIRIS_DIGIWARE_I35.ini": {
       "file": "WebdynSun/MET_Socomec_DIRIS_DIGIWARE_I35.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "560b4428a69be0432406d5d73dbe846c7ce7950fcf4cd177e5b2afd25ee872ea",
-      "size_bytes": 1787,
+      "version": "1.0.1",
+      "sha256": "db4239cf575be02673c82ddc0bf5d14486632d6387493d10e0bf2cbb58d3be3c",
+      "size_bytes": 1812,
       "register_count": 26,
-      "updated_at": "2026-12-03T21:23:34+00:00",
+      "updated_at": "2026-12-05T11:45:34+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 1787,
           "register_count": 26,
           "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "db4239cf575be02673c82ddc0bf5d14486632d6387493d10e0bf2cbb58d3be3c",
+          "size_bytes": 1812,
+          "register_count": 26,
+          "updated_at": "2026-12-05T11:45:34+00:00",
           "sources": []
         }
       ]

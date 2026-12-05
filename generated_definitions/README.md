@@ -1,6 +1,6 @@
-# Generated Definitions Staging Catalog (`generated_definitions/`)
+# Generated Definitions Staging Catalog (generated_definitions/)
 
-Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), `sources/` (`README.md`), and `VERSIONS.json`.
+Generated and imported staging catalog organized by <Manufacturer>/<Range>/ with WebdynSunPM/ (.csv), WebdynSun/ (.ini), sources/, and VERSIONS.json.
 
 Contains **1076 definition files** (`WebdynSunPM/*.csv`), **1076 `.ini` companions** (`WebdynSun/*.ini`), across **154 manufacturers**.
 

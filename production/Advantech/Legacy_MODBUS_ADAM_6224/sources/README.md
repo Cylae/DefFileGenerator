@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Advantech / Legacy_MODBUS_A
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Advantech_MODBUS_ADAM_6224.ini` | `WebdynSun` | `v1.0.0` | 36 | `3cbb8650e21b3c6f` |
+| `WebdynSun/OTH_Advantech_MODBUS_ADAM_6224.ini` | `WebdynSun` | `v1.0.1` | 36 | `185e05f68d1a7195` |
 | `WebdynSunPM/OTH_Advantech_MODBUS_ADAM_6224.csv` | `WebdynSunPM` | `v1.0.0` | 36 | `c19d9dec2af42b03` |
 
 ## Generated Definition Files

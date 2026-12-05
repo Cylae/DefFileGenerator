@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Schneider",
   "range": "Legacy_Modbus_RL",
-  "updated_at": "2026-12-03T21:23:34+00:00",
+  "updated_at": "2026-12-05T11:45:29+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Schneider_Modbus_RL.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/INV_Schneider_Modbus_RL.ini": {
       "file": "WebdynSun/INV_Schneider_Modbus_RL.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "d2e6f59ff34d765aa9b39b48daa6724ddeadf4fa97f4d673973abf17d6738670",
-      "size_bytes": 843,
+      "version": "1.0.1",
+      "sha256": "1878651c2137f84c063ad3c3dd6b3ec3bcf11f1bd38f33ce2f01bc4f017e9cfb",
+      "size_bytes": 890,
       "register_count": 11,
-      "updated_at": "2026-12-03T21:23:34+00:00",
+      "updated_at": "2026-12-05T11:45:29+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 843,
           "register_count": 11,
           "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "1878651c2137f84c063ad3c3dd6b3ec3bcf11f1bd38f33ce2f01bc4f017e9cfb",
+          "size_bytes": 890,
+          "register_count": 11,
+          "updated_at": "2026-12-05T11:45:29+00:00",
           "sources": []
         }
       ]

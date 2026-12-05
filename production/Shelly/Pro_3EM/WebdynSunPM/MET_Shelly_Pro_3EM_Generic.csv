@@ -1,0 +1,24 @@
+Modbus;Meter;Shelly;Pro 3EM Generic;;;;;;;
+1;4;31000;U32_W;;EM Last Update Timestamp;;1.000000;0.000000;s;4
+2;4;31011;F32_W;;Total AC Current (All Phases);I_AC;1.000000;0.000000;A;4
+3;4;31013;F32_W;;Total Active Power;P_AC;1.000000;0.000000;W;4
+4;4;31015;F32_W;;Total Apparent Power;S_AC;1.000000;0.000000;VA;4
+5;4;31020;F32_W;;Phase A Voltage;U_AC_1;1.000000;0.000000;V;4
+6;4;31022;F32_W;;Phase A Current;I_AC_1;1.000000;0.000000;A;4
+7;4;31024;F32_W;;Phase A Active Power;P_AC_1;1.000000;0.000000;W;4
+8;4;31026;F32_W;;Phase A Apparent Power;S_AC_1;1.000000;0.000000;VA;4
+9;4;31028;F32_W;;Phase A Power Factor;PF_1;1.000000;0.000000;;4
+10;4;31040;F32_W;;Phase B Voltage;U_AC_2;1.000000;0.000000;V;4
+11;4;31042;F32_W;;Phase B Current;I_AC_2;1.000000;0.000000;A;4
+12;4;31044;F32_W;;Phase B Active Power;P_AC_2;1.000000;0.000000;W;4
+13;4;31046;F32_W;;Phase B Apparent Power;S_AC_2;1.000000;0.000000;VA;4
+14;4;31048;F32_W;;Phase B Power Factor;PF_2;1.000000;0.000000;;4
+15;4;31060;F32_W;;Phase C Voltage;U_AC_3;1.000000;0.000000;V;4
+16;4;31062;F32_W;;Phase C Current;I_AC_3;1.000000;0.000000;A;4
+17;4;31064;F32_W;;Phase C Active Power;P_AC_3;1.000000;0.000000;W;4
+18;4;31066;F32_W;;Phase C Apparent Power;S_AC_3;1.000000;0.000000;VA;4
+19;4;31068;F32_W;;Phase C Power Factor;PF_3;1.000000;0.000000;;4
+20;4;31160;U32_W;;EMData Last Update Timestamp;;1.000000;0.000000;s;4
+21;4;31162;F32_W;;Total Active Energy Imported (Perpetual);E_IMP;1.000000;0.000000;Wh;4
+22;4;31164;F32_W;;Total Active Energy Returned (Perpetual);E_EXP;1.000000;0.000000;Wh;4
+23;4;31170;F32_W;;Phase A Total Active Energy;;1.000000;0.000000;Wh;4

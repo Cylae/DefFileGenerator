@@ -1,23 +1,22 @@
-# 🔋 Dyness BESS — Bundle de Définitions Dédié Série DH
+# Dyness DH-Series Delivery Bundle (Dyness_DH_Series_Definitions/)
 
-Ce dossier regroupe le bundle officiel de livraison des fichiers de définition WebdynSunPM pour la gamme de stockage par batterie industrielle **Dyness BESS Série DH**.
+Certified Dyness DH-Series BESS delivery bundle (DH100F, DH200F, DH200Y, DH_Series_Generic).
 
----
+Contains **1 definition files** (`WebdynSunPM/*.csv`), **1 `.ini` companions** (`WebdynSun/*.ini`), across **1 manufacturers**.
 
-## 📦 Contenu du Bundle
+## Prefix Breakdown
 
-| Fichier | Modèle Couvert | Description Technique | Document Source |
-|---|---|---|---|
-| `BAT_Dyness_DH100F.csv` | Dyness DH100F | Système de stockage conteneurisé C&I 100 kW / 200 kWh | Manuel V2.2 officiel |
-| `BAT_Dyness_DH200F.csv` | Dyness DH200F | Système de stockage conteneurisé C&I 200 kW / 200-400 kWh | Manuel V2.2 officiel |
-| `BAT_Dyness_DH200Y.csv` | Dyness DH200Y | Armoire de stockage extérieure haute puissance | Manuel V2.2 officiel |
-| `BAT_Dyness_GENERIC.csv` | Gamme Générique DH | Profil maître couvrant tous les registres communs BMS & PCS | Manuel V2.2 officiel |
+| Prefix | Category | Files | Registers | Active Tags |
+|---|---|---:|---:|---:|
+| `BAT_` | Battery | 1 | 1,024 | 54 |
+| `COM_` | Logger / Gateway | 0 | 0 | 0 |
+| `INV_` | Inverter | 0 | 0 | 0 |
+| `MET_` | Meter | 0 | 0 | 0 |
+| `OTH_` | Other / IO | 0 | 0 | 0 |
+| `SEN_` | Sensor | 0 | 0 | 0 |
 
----
+## Manufacturers Inventory
 
-## 🛡️ Conformité & Synchronisation
-
-Tous les fichiers de ce dossier sont :
-- 100% conformes aux **5 Piliers Apollo** (11 colonnes, UTF-8 sans BOM, CRLF, index 1..N, tags SunPM uniques).
-- Rigoureusement synchronisés bit-à-bit avec [`production/`](../production/).
-- Documentés dans [`sources/Dyness/`](../sources/Dyness/) avec leur protocole source Excel original.
+| Manufacturer | Ranges | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Registers | Active Tags |
+|---|---:|---:|---:|---:|---:|
+| [`Dyness`](./Dyness/) | 1 | 1 | 1 | 1,024 | 54 |

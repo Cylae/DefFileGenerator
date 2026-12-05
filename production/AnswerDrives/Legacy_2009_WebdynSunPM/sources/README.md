@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **AnswerDrives / Legacy_2009_
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_AnswerDrives_2009_WebdynSunPM.ini` | `WebdynSun` | `v1.0.0` | 76 | `a110ae76ec08ac96` |
+| `WebdynSun/INV_AnswerDrives_2009_WebdynSunPM.ini` | `WebdynSun` | `v1.0.1` | 76 | `ed71919584b8aed9` |
 | `WebdynSunPM/INV_AnswerDrives_2009_WebdynSunPM.csv` | `WebdynSunPM` | `v1.0.0` | 76 | `55618562d0ad96d4` |
 
 ## Generated Definition Files

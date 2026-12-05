@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "AnswerDrives",
   "range": "Legacy_2009_WebdynSunPM",
-  "updated_at": "2026-12-03T21:23:28+00:00",
+  "updated_at": "2026-12-05T11:45:11+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_AnswerDrives_2009_WebdynSunPM.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/INV_AnswerDrives_2009_WebdynSunPM.ini": {
       "file": "WebdynSun/INV_AnswerDrives_2009_WebdynSunPM.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "a110ae76ec08ac962a35b5391d7e27f57a06bc44b1af0e50406f6da8246d68a0",
-      "size_bytes": 4487,
+      "version": "1.0.1",
+      "sha256": "ed71919584b8aed98dab7e46f081149febf0229502e772f5bda055030b31f782",
+      "size_bytes": 4553,
       "register_count": 76,
-      "updated_at": "2026-12-03T21:23:28+00:00",
+      "updated_at": "2026-12-05T11:45:11+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 4487,
           "register_count": 76,
           "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "ed71919584b8aed98dab7e46f081149febf0229502e772f5bda055030b31f782",
+          "size_bytes": 4553,
+          "register_count": 76,
+          "updated_at": "2026-12-05T11:45:11+00:00",
           "sources": []
         }
       ]

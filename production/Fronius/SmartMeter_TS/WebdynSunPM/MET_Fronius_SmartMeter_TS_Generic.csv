@@ -1,0 +1,76 @@
+Modbus;Meter;Fronius;SmartMeter TS Generic;;;;;;;
+1;3;40001;U32;;SID - Well-known value. Uniquely identifies this as a SunSpec Modbus Map;;1.000000;0.000000;;4
+2;3;40003;U16;;ID - Well-known value. Uniquely identifies this as a sunspec model common (1);;1.000000;0.000000;;4
+3;3;40004;U16;;L - Length of sunspec model common (1);;1.000000;0.000000;Registers;4
+4;3;40005_32;STRING;;Mn - Smart Meter Manufacturer;MANUFACTURER;1.000000;0.000000;;4
+5;3;40021_32;STRING;;Md - Smart Meter Model;MODEL;1.000000;0.000000;;4
+6;3;40037_16;STRING;;Opt - Smart Meter Name;;1.000000;0.000000;;4
+7;3;40045_16;STRING;;Vr - SW version of;;1.000000;0.000000;;4
+8;3;40053_32;STRING;;SN - Smart Meter Serialnumber;SERIAL;1.000000;0.000000;;4
+9;3;40069;U16;;DA - Modbus Device Address;;1.000000;0.000000;;4
+10;3;40070;U16;;ID - Well-known value. Uniquely identifies this as a sunspec model ac_meter (21x);;1.000000;0.000000;;4
+11;3;40071;U16;;L - Length of sunspec model ac_meter (21x);;1.000000;0.000000;Registers;4
+12;3;40072;F32;;A - Total AC Current;I_AC;1.000000;0.000000;A;4
+13;3;40074;F32;;AphA - Phase A Current;I_AC_1;1.000000;0.000000;A;4
+14;3;40076;F32;;AphB - Phase B Current;I_AC_2;1.000000;0.000000;A;4
+15;3;40078;F32;;AphC - Phase C Current;I_AC_3;1.000000;0.000000;A;4
+16;3;40080;F32;;PhV - Line to Neutral AC Voltage (average of active phases);U_AC;1.000000;0.000000;V;4
+17;3;40082;F32;;PhVphA - Phase Voltage AN;U_AC_1;1.000000;0.000000;V;4
+18;3;40084;F32;;PhVphB - Phase Voltage BN;U_AC_2;1.000000;0.000000;V;4
+19;3;40086;F32;;PhVphC - Phase Voltage CN;U_AC_3;1.000000;0.000000;V;4
+20;3;40088;F32;;PPV - Line to Line AC Voltage (average of active phases);;1.000000;0.000000;V;4
+21;3;40090;F32;;PPVphAB - Phase Voltage AB;U_AC_L1L2;1.000000;0.000000;V;4
+22;3;40092;F32;;PPVphBC - Phase Voltage BC;U_AC_L2L3;1.000000;0.000000;V;4
+23;3;40094;F32;;PPVphCA - Phase Voltage CA;U_AC_L3L1;1.000000;0.000000;V;4
+24;3;40096;F32;;Hz - Frequency;FREQ;1.000000;0.000000;Hz;4
+25;3;40098;F32;;W - Total Real Power;P_AC;1.000000;0.000000;W;4
+26;3;40100;F32;;WphA - Watts phase A;P_AC_1;1.000000;0.000000;W;4
+27;3;40102;F32;;WphB - Watts phase B;P_AC_2;1.000000;0.000000;W;4
+28;3;40104;F32;;WphC - Watts phase C;P_AC_3;1.000000;0.000000;W;4
+29;3;40106;F32;;VA - AC Apparent Power;S_AC;1.000000;0.000000;VA;4
+30;3;40108;F32;;VAphA - VA phase A;S_AC_1;1.000000;0.000000;VA;4
+31;3;40110;F32;;VAphB - VA phase B;S_AC_2;1.000000;0.000000;VA;4
+32;3;40112;F32;;VAphC - VA phase C;S_AC_3;1.000000;0.000000;VA;4
+33;3;40114;F32;;VAR - Reactive Power;Q_AC;1.000000;0.000000;var;4
+34;3;40116;F32;;VARphA - VAR phase A;Q_AC_1;1.000000;0.000000;var;4
+35;3;40118;F32;;VARphB - VAR phase B;Q_AC_2;1.000000;0.000000;var;4
+36;3;40120;F32;;VARphC - VAR phase C;Q_AC_3;1.000000;0.000000;var;4
+37;3;40122;F32;;PF - Power Factor;PF;1.000000;0.000000;;4
+38;3;40124;F32;;PFphA - PF phase A;PF_1;1.000000;0.000000;;4
+39;3;40126;F32;;PFphB - PF phase B;PF_2;1.000000;0.000000;;4
+40;3;40128;F32;;PFphC - PF phase C;PF_3;1.000000;0.000000;;4
+41;3;40130;F32;;TotWhExp - Total Real Energy Exported;E_EXP;1.000000;0.000000;Wh;4
+42;3;40132;F32;;TotWhExpPhA - Total Watt-hours Exported phase A;;1.000000;0.000000;Wh;4
+43;3;40134;F32;;TotWhExpPhB - Total Watt-hours Exported phase B;;1.000000;0.000000;Wh;4
+44;3;40136;F32;;TotWhExpPhC - Total Watt-hours Exported phase C;;1.000000;0.000000;Wh;4
+45;3;40138;F32;;TotWhImp - Total Real Energy Imported;E_IMP;1.000000;0.000000;Wh;4
+46;3;40140;F32;;TotWhImpPhA - Total Watt-hours Imported phase A;;1.000000;0.000000;Wh;4
+47;3;40142;F32;;TotWhImpPhB - Total Watt-hours Imported phase B;;1.000000;0.000000;Wh;4
+48;3;40144;F32;;TotWhImpPhC - Total Watt-hours Imported phase C;;1.000000;0.000000;Wh;4
+49;3;40146;F32;;TotVAhExp - Total Apparent Energy Exported;;1.000000;0.000000;VAh;4
+50;3;40148;F32;;TotVAhExpPhA - Total VA-hours Exported phase A;;1.000000;0.000000;VAh;4
+51;3;40150;F32;;TotVAhExpPhB - Total VA-hours Exported phase B;;1.000000;0.000000;VAh;4
+52;3;40152;F32;;TotVAhExpPhC - Total VA-hours Exported phase C;;1.000000;0.000000;VAh;4
+53;3;40154;F32;;TotVAhImp - Total Apparent Energy Imported;;1.000000;0.000000;VAh;4
+54;3;40156;F32;;TotVAhImpPhA - Total VA-hours Imported phase A;;1.000000;0.000000;VAh;4
+55;3;40158;F32;;TotVAhImpPhB - Total VA-hours Imported phase B;;1.000000;0.000000;VAh;4
+56;3;40160;F32;;TotVAhImpPhC - Total VA-hours Imported phase C;;1.000000;0.000000;VAh;4
+57;3;40162;F32;;TotVArhImpQ1 - Total Reactive Energy Imported Quadrant 1;;1.000000;0.000000;varh;4
+58;3;40164;F32;;TotVArhImpQ1phA - Total VAr-hours Imported Q1 phase A;;1.000000;0.000000;varh;4
+59;3;40166;F32;;TotVArhImpQ1phB - Total VAr-hours Imported Q1 phase B;;1.000000;0.000000;varh;4
+60;3;40168;F32;;TotVArhImpQ1phC - Total VAr-hours Imported Q1 phase C;;1.000000;0.000000;varh;4
+61;3;40170;F32;;TotVArhImpQ2 - Total Reactive Power Imported Quadrant 2;;1.000000;0.000000;varh;4
+62;3;40172;F32;;TotVArhImpQ2phA - Total VAr-hours Imported Q2 phase A;;1.000000;0.000000;varh;4
+63;3;40174;F32;;TotVArhImpQ2phB - Total VAr-hours Imported Q2 phase B;;1.000000;0.000000;varh;4
+64;3;40176;F32;;TotVArhImpQ2phC - Total VAr-hours Imported Q2 phase C;;1.000000;0.000000;varh;4
+65;3;40178;F32;;TotVArhExpQ3 - Total Reactive Power Exported Quadrant 3;;1.000000;0.000000;varh;4
+66;3;40180;F32;;TotVArhExpQ3phA - Total VAr-hours Exported Q3 phase A;;1.000000;0.000000;varh;4
+67;3;40182;F32;;TotVArhExpQ3phB - Total VAr-hours Exported Q3 phase B;;1.000000;0.000000;varh;4
+68;3;40184;F32;;TotVArhExpQ3phC - Total VAr-hours Exported Q3 phase C;;1.000000;0.000000;varh;4
+69;3;40186;F32;;TotVArhExpQ4 - Total Reactive Power Exported Quadrant 4;;1.000000;0.000000;varh;4
+70;3;40188;F32;;TotVArhExpQ4phA - Total VAr-hours Exported Q4 Imported phase A;;1.000000;0.000000;varh;4
+71;3;40190;F32;;TotVArhExpQ4phB - Total VAr-hours Exported Q4 Imported phase B;;1.000000;0.000000;varh;4
+72;3;40192;F32;;TotVArhExpQ4phC - Total VAr-hours Exported Q4 Imported phase C;;1.000000;0.000000;varh;4
+73;3;40194;U32;;Evt - Meter Event Flags;ALARM_1;1.000000;0.000000;;9
+74;3;40196;U16;;ID - Identifies this as End block;;1.000000;0.000000;;4
+75;3;40197;U16;;L - Length of model block;;1.000000;0.000000;;4

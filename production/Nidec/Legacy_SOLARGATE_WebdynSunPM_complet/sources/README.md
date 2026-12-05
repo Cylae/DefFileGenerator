@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Nidec / Legacy_SOLARGATE_We
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Nidec_SOLARGATE_WebdynSunPM_complet.ini` | `WebdynSun` | `v1.0.0` | 73 | `05f2bf1ecb9e440e` |
+| `WebdynSun/INV_Nidec_SOLARGATE_WebdynSunPM_complet.ini` | `WebdynSun` | `v1.0.1` | 73 | `494a67bb81a6d537` |
 | `WebdynSunPM/INV_Nidec_SOLARGATE_WebdynSunPM_complet.csv` | `WebdynSunPM` | `v1.0.0` | 73 | `1ae5dca953738358` |
 
 ## Generated Definition Files

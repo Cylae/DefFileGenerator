@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Advantech / 6224**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Advantech_6224_Generic.ini` | `WebdynSun` | `v1.0.0` | 36 | `cfa54d898140e991` |
+| `WebdynSun/OTH_Advantech_6224_Generic.ini` | `WebdynSun` | `v1.0.1` | 36 | `f0a109150915a266` |
 | `WebdynSunPM/OTH_Advantech_6224_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 36 | `484d9e2bd2f85e7b` |
 
 ## Generated Definition Files

@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Greenheiss / Legacy_GH-I_St
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/COM_Greenheiss_GH-I_Style_GH-IT_2M_Modbus_Communication_Protocol.ini` | `WebdynSun` | `v1.0.0` | 408 | `5bf736e3598e2d19` |
+| `WebdynSun/COM_Greenheiss_GH-I_Style_GH-IT_2M_Modbus_Communication_Protocol.ini` | `WebdynSun` | `v1.0.1` | 408 | `3716380b8b8d8f36` |
 | `WebdynSunPM/COM_Greenheiss_GH-I_Style_GH-IT_2M_Modbus_Communication_Protocol.csv` | `WebdynSunPM` | `v1.0.0` | 408 | `a3e746c7209fbc52` |
 
 ## Generated Definition Files

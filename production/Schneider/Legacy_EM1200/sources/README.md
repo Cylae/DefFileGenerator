@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Schneider / Legacy_EM1200**
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/MET_Schneider_EM1200.ini` | `WebdynSun` | `v1.0.0` | 96 | `9a964a253738ee91` |
+| `WebdynSun/MET_Schneider_EM1200.ini` | `WebdynSun` | `v1.0.1` | 96 | `65bd6d5385590223` |
 | `WebdynSunPM/MET_Schneider_EM1200.csv` | `WebdynSunPM` | `v1.0.0` | 96 | `9d96a91c0773f330` |
 
 ## Generated Definition Files

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "FoxESS",
   "range": "H3",
-  "updated_at": "2026-11-26T09:20:57+00:00",
+  "updated_at": "2026-12-05T11:45:08+00:00",
   "sources": [
     {
       "filename": "FoxESS_Modbus_Protocol_V1.05.04.00.pdf",
@@ -11,13 +11,13 @@
     },
     {
       "filename": "foxess_modbus_upstream_reference.json",
-      "size_bytes": 184904,
-      "sha256": "ca9481be0b7d4151d60e6871f5755be8099d7819f633552d08d0c1ec7a667abd"
+      "size_bytes": 176701,
+      "sha256": "e37c6b4155785f98720aa1f1c47608bc18d5c0fe34e62caf667d232c39c89c29"
     },
     {
       "filename": "LICENSE_foxess_modbus_MIT.txt",
-      "size_bytes": 1069,
-      "sha256": "b80f746f2d1ed8cd709dde01fd6b8ae5fa13b5a230403dce2782beb92f9095f5"
+      "size_bytes": 1090,
+      "sha256": "e3026534438c900b5f9293b54bd6fea6ac7f8539e89634f2e91abee644e5d61c"
     }
   ],
   "files": {

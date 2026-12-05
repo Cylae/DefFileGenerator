@@ -2,9 +2,6 @@
 
 Source documentation and traceability manifest for **SolaX / Legacy_X1-X3_Imported**.
 
-The original catalog path was `SOLAX-X1-X3-GENERIC/X1-X3_Generic/`. The definition pair retains
-its original filenames and contents.
-
 ## Source-to-Definition Mapping
 
 | Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |

@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Schneider / Legacy_Modbus_R
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Schneider_Modbus_RL.ini` | `WebdynSun` | `v1.0.0` | 11 | `d2e6f59ff34d765a` |
+| `WebdynSun/INV_Schneider_Modbus_RL.ini` | `WebdynSun` | `v1.0.1` | 11 | `1878651c2137f84c` |
 | `WebdynSunPM/INV_Schneider_Modbus_RL.csv` | `WebdynSunPM` | `v1.0.0` | 11 | `aad2f76719ded4f6` |
 
 ## Generated Definition Files

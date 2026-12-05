@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Sungrow",
   "range": "Legacy_RTU_PM",
-  "updated_at": "2026-12-03T21:23:36+00:00",
+  "updated_at": "2026-12-05T11:45:36+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Sungrow_RTU_PM.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/INV_Sungrow_RTU_PM.ini": {
       "file": "WebdynSun/INV_Sungrow_RTU_PM.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "360631ebb6a2fcdd6f086ed3ec10d802f5fcbc5b6a43056f798527664206a242",
-      "size_bytes": 4109,
+      "version": "1.0.1",
+      "sha256": "dc97e2a0b05ce7990ebf9cd7fda9eb4df03a23e7d08e0e6f674e68e28b49ec66",
+      "size_bytes": 4133,
       "register_count": 81,
-      "updated_at": "2026-12-03T21:23:36+00:00",
+      "updated_at": "2026-12-05T11:45:36+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 4109,
           "register_count": 81,
           "updated_at": "2026-12-03T21:23:36+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "dc97e2a0b05ce7990ebf9cd7fda9eb4df03a23e7d08e0e6f674e68e28b49ec66",
+          "size_bytes": 4133,
+          "register_count": 81,
+          "updated_at": "2026-12-05T11:45:36+00:00",
           "sources": []
         }
       ]

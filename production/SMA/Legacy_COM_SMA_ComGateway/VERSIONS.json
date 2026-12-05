@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "SMA",
   "range": "Legacy_COM_SMA_ComGateway",
-  "updated_at": "2026-12-03T21:18:35+00:00",
+  "updated_at": "2026-12-05T11:45:31+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/COM_SMA_ComGateway.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/COM_SMA_ComGateway.ini": {
       "file": "WebdynSun/COM_SMA_ComGateway.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "000ecf27f1de062127dfa88213fdf242325e1b923adf37a92d171b5ef9436f48",
-      "size_bytes": 1826,
+      "version": "1.0.1",
+      "sha256": "6f65d6e090ffd53e2deb47eb33e4aee85df525a6e5f4ac09a9e1b692393f43c0",
+      "size_bytes": 1906,
       "register_count": 17,
-      "updated_at": "2026-12-03T21:18:35+00:00",
+      "updated_at": "2026-12-05T11:45:31+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 1826,
           "register_count": 17,
           "updated_at": "2026-12-03T21:18:35+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "6f65d6e090ffd53e2deb47eb33e4aee85df525a6e5f4ac09a9e1b692393f43c0",
+          "size_bytes": 1906,
+          "register_count": 17,
+          "updated_at": "2026-12-05T11:45:31+00:00",
           "sources": []
         }
       ]

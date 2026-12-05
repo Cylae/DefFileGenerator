@@ -13,7 +13,7 @@ Source documentation and traceability manifest for **Kehua / SinglePhase**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Kehua_SinglePhase_Generic.ini` | `WebdynSun` | `v1.0.1` | 159 | `b406d83d91e7d794` |
+| `WebdynSun/INV_Kehua_SinglePhase_Generic.ini` | `WebdynSun` | `v1.0.2` | 159 | `365b0f7b20e5505a` |
 | `WebdynSunPM/INV_Kehua_SinglePhase_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 159 | `f8acfaa67f921a39` |
 
 ## Generated Definition Files

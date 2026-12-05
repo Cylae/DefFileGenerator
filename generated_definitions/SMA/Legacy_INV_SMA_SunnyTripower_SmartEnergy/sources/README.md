@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **SMA / Legacy_INV_SMA_SunnyT
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_SMA_SunnyTripower_SmartEnergy.ini` | `WebdynSun` | `v1.0.0` | 360 | `24ae2f39715a1824` |
+| `WebdynSun/INV_SMA_SunnyTripower_SmartEnergy.ini` | `WebdynSun` | `v1.0.1` | 360 | `e57af860b9904523` |
 | `WebdynSunPM/INV_SMA_SunnyTripower_SmartEnergy.csv` | `WebdynSunPM` | `v1.0.0` | 372 | `60ff0cb8f51096c7` |
 
 ## Generated Definition Files

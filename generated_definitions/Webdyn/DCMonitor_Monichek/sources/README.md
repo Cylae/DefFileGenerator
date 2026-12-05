@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Webdyn / DCMonitor_Monichek
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Webdyn_DCMonitor_Monichek_Generic.ini` | `WebdynSun` | `v1.0.0` | 524 | `52f300c526cfe7cb` |
+| `WebdynSun/OTH_Webdyn_DCMonitor_Monichek_Generic.ini` | `WebdynSun` | `v1.0.1` | 524 | `56822a500764fbf7` |
 | `WebdynSunPM/OTH_Webdyn_DCMonitor_Monichek_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 524 | `a755be8055484458` |
 
 ## Generated Definition Files

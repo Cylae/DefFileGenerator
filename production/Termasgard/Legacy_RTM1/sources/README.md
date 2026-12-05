@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Termasgard / Legacy_RTM1**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/SEN_Termasgard_RTM1.ini` | `WebdynSun` | `v1.0.0` | 5 | `00c3df5d9f29911a` |
+| `WebdynSun/SEN_Termasgard_RTM1.ini` | `WebdynSun` | `v1.0.1` | 5 | `8a739b1bc7457793` |
 | `WebdynSunPM/SEN_Termasgard_RTM1.csv` | `WebdynSunPM` | `v1.0.0` | 5 | `85beff8af9dfe687` |
 
 ## Generated Definition Files

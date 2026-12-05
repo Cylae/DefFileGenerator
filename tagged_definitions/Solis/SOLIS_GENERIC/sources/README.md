@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Solis / SOLIS_GENERIC**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Solis_SOLIS_GENERIC_Generic.ini` | `WebdynSun` | `v1.0.1` | 690 | `f50f612ad05fa5e8` |
+| `WebdynSun/INV_Solis_SOLIS_GENERIC_Generic.ini` | `WebdynSun` | `v1.0.2` | 690 | `0ec3d57a2da10f74` |
 | `WebdynSunPM/INV_Solis_SOLIS_GENERIC_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 690 | `a545b5e7adb7665d` |
 
 ## Generated Definition Files

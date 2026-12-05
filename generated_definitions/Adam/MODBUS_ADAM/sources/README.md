@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Adam / MODBUS_ADAM**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Adam_MODBUS_ADAM_Generic.ini` | `WebdynSun` | `v1.0.0` | 36 | `db692efdebd981be` |
+| `WebdynSun/OTH_Adam_MODBUS_ADAM_Generic.ini` | `WebdynSun` | `v1.0.1` | 36 | `d9f0576ba77b88bc` |
 | `WebdynSunPM/OTH_Adam_MODBUS_ADAM_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 36 | `f5efd25aa0b09113` |
 
 ## Generated Definition Files

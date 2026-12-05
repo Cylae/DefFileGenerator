@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Schneider",
   "range": "Legacy_EM1200",
-  "updated_at": "2026-12-03T21:23:34+00:00",
+  "updated_at": "2026-12-05T11:45:29+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/MET_Schneider_EM1200.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/MET_Schneider_EM1200.ini": {
       "file": "WebdynSun/MET_Schneider_EM1200.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "9a964a253738ee91662578b5169d2982f2704811cd221cbb39c79c0baa575549",
-      "size_bytes": 6362,
+      "version": "1.0.1",
+      "sha256": "65bd6d5385590223a455a394ffb784233e8dfbba1d66c349c3fa6ac08e722d1f",
+      "size_bytes": 6622,
       "register_count": 96,
-      "updated_at": "2026-12-03T21:23:34+00:00",
+      "updated_at": "2026-12-05T11:45:29+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 6362,
           "register_count": 96,
           "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "65bd6d5385590223a455a394ffb784233e8dfbba1d66c349c3fa6ac08e722d1f",
+          "size_bytes": 6622,
+          "register_count": 96,
+          "updated_at": "2026-12-05T11:45:29+00:00",
           "sources": []
         }
       ]

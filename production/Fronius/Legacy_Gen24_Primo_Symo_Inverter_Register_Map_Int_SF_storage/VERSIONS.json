@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Fronius",
   "range": "Legacy_Gen24_Primo_Symo_Inverter_Register_Map_Int_SF_storage",
-  "updated_at": "2026-12-03T21:23:30+00:00",
+  "updated_at": "2026-12-05T11:45:15+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Int_SF_storage.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Int_SF_storage.ini": {
       "file": "WebdynSun/INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Int_SF_storage.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "f4ba1192a7b439fa4c73ce747fddd665fbbf58a6d43dc14280feca5284155123",
-      "size_bytes": 13475,
+      "version": "1.0.1",
+      "sha256": "b16c96f87e6f40e52366aa9c142e2e280b49a7581ba94497fe6d3b3f565c1658",
+      "size_bytes": 13492,
       "register_count": 329,
-      "updated_at": "2026-12-03T21:23:30+00:00",
+      "updated_at": "2026-12-05T11:45:15+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 13475,
           "register_count": 329,
           "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "b16c96f87e6f40e52366aa9c142e2e280b49a7581ba94497fe6d3b3f565c1658",
+          "size_bytes": 13492,
+          "register_count": 329,
+          "updated_at": "2026-12-05T11:45:15+00:00",
           "sources": []
         }
       ]

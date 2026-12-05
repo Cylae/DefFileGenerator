@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Monichek / CombinerBox**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Monichek_CombinerBox_Generic.ini` | `WebdynSun` | `v1.0.0` | 524 | `eac6ac1ad0924698` |
+| `WebdynSun/OTH_Monichek_CombinerBox_Generic.ini` | `WebdynSun` | `v1.0.1` | 524 | `434c1f3a957973b9` |
 | `WebdynSunPM/OTH_Monichek_CombinerBox_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 524 | `6467556b50d86c0c` |
 
 ## Generated Definition Files

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Fronius",
   "range": "Legacy_Register_Map_Int_SF_v1.0_with_SYMOHYBRID_MODEL_124",
-  "updated_at": "2026-12-03T21:23:30+00:00",
+  "updated_at": "2026-12-05T11:45:16+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Fronius_Register_Map_Int_SF_v1.0_with_SYMOHYBRID_MODEL_124.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/INV_Fronius_Register_Map_Int_SF_v1.0_with_SYMOHYBRID_MODEL_124.ini": {
       "file": "WebdynSun/INV_Fronius_Register_Map_Int_SF_v1.0_with_SYMOHYBRID_MODEL_124.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "041735fde9d5a2e1f4dc226cd54647b9ab3d01d56dca0d0d10d9a48063f5ce4f",
-      "size_bytes": 12772,
+      "version": "1.0.1",
+      "sha256": "e2662ab6f77e67906a43c46d3af46a001a77e4a222a99cbbc43e6454c27c140f",
+      "size_bytes": 12813,
       "register_count": 304,
-      "updated_at": "2026-12-03T21:23:30+00:00",
+      "updated_at": "2026-12-05T11:45:16+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 12772,
           "register_count": 304,
           "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e2662ab6f77e67906a43c46d3af46a001a77e4a222a99cbbc43e6454c27c140f",
+          "size_bytes": 12813,
+          "register_count": 304,
+          "updated_at": "2026-12-05T11:45:16+00:00",
           "sources": []
         }
       ]

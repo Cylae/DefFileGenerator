@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Waaree / Legacy_new**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Waaree_new.ini` | `WebdynSun` | `v1.0.0` | 46 | `bfe176c14c680edd` |
+| `WebdynSun/INV_Waaree_new.ini` | `WebdynSun` | `v1.0.1` | 46 | `f1f07491c4d20a39` |
 | `WebdynSunPM/INV_Waaree_new.csv` | `WebdynSunPM` | `v1.0.0` | 46 | `f740de578d343f48` |
 
 ## Generated Definition Files

@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Fronius / Legacy_Verto_Inve
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Fronius_Verto_Inverter_Register_Map_3MPPT_Int_SF_storage.ini` | `WebdynSun` | `v1.0.0` | 349 | `472eabf11321824e` |
+| `WebdynSun/INV_Fronius_Verto_Inverter_Register_Map_3MPPT_Int_SF_storage.ini` | `WebdynSun` | `v1.0.1` | 349 | `c9a1b72d3bfdc50d` |
 | `WebdynSunPM/INV_Fronius_Verto_Inverter_Register_Map_3MPPT_Int_SF_storage.csv` | `WebdynSunPM` | `v1.0.0` | 355 | `bd3e42e64c1a2b44` |
 
 ## Generated Definition Files

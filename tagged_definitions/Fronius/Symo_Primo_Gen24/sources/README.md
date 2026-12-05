@@ -6,8 +6,8 @@ Source documentation and traceability manifest for **Fronius / Symo_Primo_Gen24*
 
 | Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |
 |---|---:|---|---|---|
-| `EvtVnd1-4_Primo.csv` | 4936 | `4e667537a5c88db46e61953129a2c7b2319f335553c9057ccec2f6690edb4d8f` | `WebdynSunPM/INV_Fronius_Symo_Primo_Gen24_Generic.csv` | `WebdynSun/INV_Fronius_Symo_Primo_Gen24_Generic.ini` |
-| `EvtVnd1-4_Symo.csv` | 5061 | `31a0c1a698d60e6b268180f0e6df8029713ba458aca0e8ed50961c253546edd6` | `WebdynSunPM/INV_Fronius_Symo_Primo_Gen24_Generic.csv` | `WebdynSun/INV_Fronius_Symo_Primo_Gen24_Generic.ini` |
+| `EvtVnd1-4_Primo.csv` | 4944 | `e5531024a87550050846fc447dba2bc3947368401bb5e630b9ee97100190b259` | `WebdynSunPM/INV_Fronius_Symo_Primo_Gen24_Generic.csv` | `WebdynSun/INV_Fronius_Symo_Primo_Gen24_Generic.ini` |
+| `EvtVnd1-4_Symo.csv` | 5069 | `d1181909b90496086639cbee83761b812e0b69142085fb2b3ef7d7d26a389e2d` | `WebdynSunPM/INV_Fronius_Symo_Primo_Gen24_Generic.csv` | `WebdynSun/INV_Fronius_Symo_Primo_Gen24_Generic.ini` |
 | `Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx` | 32507 | `bcea32ab7dfcc5b2437547a2b1b29cad2df8420b843c329b9fba424cf8e88862` | `WebdynSunPM/INV_Fronius_Symo_Primo_Gen24_Generic.csv` | `WebdynSun/INV_Fronius_Symo_Primo_Gen24_Generic.ini` |
 | `Gen24_Primo_Symo_Inverter_Register_Map_Float_storage.xlsx` | 39051 | `0803c6dfcafdf5ba151d07a33946eef20798680c8797a9a05babbddccbf7e506` | `WebdynSunPM/INV_Fronius_Symo_Primo_Gen24_Generic.csv` | `WebdynSun/INV_Fronius_Symo_Primo_Gen24_Generic.ini` |
 | `Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx` | 33762 | `902414a1f1a3ab05f767a6aebf8b2303bde2bb47fc73d0c26cbb838e0434f2a7` | `WebdynSunPM/INV_Fronius_Symo_Primo_Gen24_Generic.csv` | `WebdynSun/INV_Fronius_Symo_Primo_Gen24_Generic.ini` |
@@ -31,8 +31,8 @@ Source documentation and traceability manifest for **Fronius / Symo_Primo_Gen24*
 
 | File | Size (bytes) | SHA-256 |
 |---|---:|---|
-| `EvtVnd1-4_Primo.csv` | 4936 | `4e667537a5c88db46e61953129a2c7b2319f335553c9057ccec2f6690edb4d8f` |
-| `EvtVnd1-4_Symo.csv` | 5061 | `31a0c1a698d60e6b268180f0e6df8029713ba458aca0e8ed50961c253546edd6` |
+| `EvtVnd1-4_Primo.csv` | 4944 | `e5531024a87550050846fc447dba2bc3947368401bb5e630b9ee97100190b259` |
+| `EvtVnd1-4_Symo.csv` | 5069 | `d1181909b90496086639cbee83761b812e0b69142085fb2b3ef7d7d26a389e2d` |
 | `Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx` | 32507 | `bcea32ab7dfcc5b2437547a2b1b29cad2df8420b843c329b9fba424cf8e88862` |
 | `Gen24_Primo_Symo_Inverter_Register_Map_Float_storage.xlsx` | 39051 | `0803c6dfcafdf5ba151d07a33946eef20798680c8797a9a05babbddccbf7e506` |
 | `Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx` | 33762 | `902414a1f1a3ab05f767a6aebf8b2303bde2bb47fc73d0c26cbb838e0434f2a7` |

@@ -1,0 +1,28 @@
+Modbus;Other;KEBA;KeContact P30 Generic;;;;;;;
+1;3;1000;U32;;Charging State (0=Start,1=NotReady,2=Ready,3=Charging,4=Error,5=AuthReject);STATE;1.000000;0.000000;;9
+2;3;1004;U32;;Cable State (0=NoCable,1=Station,3=Locked,5=EV,7=LockedEV);;1.000000;0.000000;;4
+3;3;1006;U32;;EVSE Error Code;FAULT_CODE;1.000000;0.000000;;9
+4;3;1008;U32;;Charging Current Phase L1;I_AC_1;0.001000;0.000000;A;4
+5;3;1010;U32;;Charging Current Phase L2;I_AC_2;0.001000;0.000000;A;4
+6;3;1012;U32;;Charging Current Phase L3;I_AC_3;0.001000;0.000000;A;4
+7;3;1014;U32;;Serial Number;SERIAL;1.000000;0.000000;;4
+8;3;1016;U32;;Product Type and Features;MODEL;1.000000;0.000000;;4
+9;3;1018;U32;;Firmware Version;;1.000000;0.000000;;4
+10;3;1020;U32;;Active Power;P_AC;0.001000;0.000000;W;4
+11;3;1036;U32;;Total Energy Meter (0.1 Wh);E_TOT;0.000100;0.000000;kWh;4
+12;3;1040;U32;;Voltage Phase L1;U_AC_1;1.000000;0.000000;V;4
+13;3;1042;U32;;Voltage Phase L2;U_AC_2;1.000000;0.000000;V;4
+14;3;1044;U32;;Voltage Phase L3;U_AC_3;1.000000;0.000000;V;4
+15;3;1046;U32;;Power Factor (0.1 %);PF;0.001000;0.000000;;4
+16;3;1100;U32;;Max Charging Current Limit;;0.001000;0.000000;A;4
+17;3;1110;U32;;Max Hardware Supported Current;;0.001000;0.000000;A;4
+18;3;1500;U32;;RFID Tag Authorization ID;;1.000000;0.000000;;4
+19;3;1502;U32;;Current Session Charged Energy (0.1 Wh);E_DAY;0.000100;0.000000;kWh;4
+20;3;1600;U32;;Failsafe Current Setting;;0.001000;0.000000;A;4
+21;3;5004;U16;;CMD Set Charging Current (6000..63000 mA);;1.000000;0.000000;mA;1
+22;3;5010;U16;;CMD Set Session Energy Limit (10 Wh steps);;10.000000;0.000000;Wh;1
+23;3;5012;U16;;CMD Unlock Charging Plug;;1.000000;0.000000;;1
+24;3;5014;U16;;CMD Enable / Disable Charging Station (0=Disable, 1=Enable);CMD_ON;1.000000;0.000000;;1
+25;3;5016;U16;;CMD Set Failsafe Current (0 or 6000..63000 mA);;1.000000;0.000000;mA;1
+26;3;5018;U16;;CMD Set Failsafe Timeout (10..600 s);;1.000000;0.000000;s;1
+27;3;5020;U16;;CMD Set Failsafe Persist (0=Volatile, 1=Persistent);;1.000000;0.000000;;1

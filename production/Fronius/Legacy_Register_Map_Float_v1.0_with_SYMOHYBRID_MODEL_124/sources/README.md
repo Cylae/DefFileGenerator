@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Fronius / Legacy_Register_M
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Fronius_Register_Map_Float_v1.0_with_SYMOHYBRID_MODEL_124.ini` | `WebdynSun` | `v1.0.0` | 297 | `be16f3c4b17dd75d` |
+| `WebdynSun/INV_Fronius_Register_Map_Float_v1.0_with_SYMOHYBRID_MODEL_124.ini` | `WebdynSun` | `v1.0.1` | 297 | `105053eb725a6e04` |
 | `WebdynSunPM/INV_Fronius_Register_Map_Float_v1.0_with_SYMOHYBRID_MODEL_124.csv` | `WebdynSunPM` | `v1.0.0` | 309 | `a441dc0cecc31dc7` |
 
 ## Generated Definition Files

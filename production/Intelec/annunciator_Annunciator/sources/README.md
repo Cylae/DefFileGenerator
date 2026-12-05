@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Intelec / annunciator_Annun
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Intelec_annunciator_Annunciator_Generic.ini` | `WebdynSun` | `v1.0.2` | 10 | `dc012229ab528501` |
+| `WebdynSun/OTH_Intelec_annunciator_Annunciator_Generic.ini` | `WebdynSun` | `v1.0.3` | 10 | `732b983a6ca238da` |
 | `WebdynSunPM/OTH_Intelec_annunciator_Annunciator_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 10 | `122841211540f0ea` |
 
 ## Generated Definition Files

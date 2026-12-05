@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **SMA / Legacy_COM_SMA_ComGat
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/COM_SMA_ComGateway.ini` | `WebdynSun` | `v1.0.0` | 17 | `000ecf27f1de0621` |
+| `WebdynSun/COM_SMA_ComGateway.ini` | `WebdynSun` | `v1.0.1` | 17 | `6f65d6e090ffd53e` |
 | `WebdynSunPM/COM_SMA_ComGateway.csv` | `WebdynSunPM` | `v1.0.0` | 22 | `67381d10705c9d03` |
 
 ## Generated Definition Files

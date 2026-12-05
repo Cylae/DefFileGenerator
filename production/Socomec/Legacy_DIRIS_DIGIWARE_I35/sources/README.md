@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Socomec / Legacy_DIRIS_DIGI
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/MET_Socomec_DIRIS_DIGIWARE_I35.ini` | `WebdynSun` | `v1.0.0` | 26 | `560b4428a69be043` |
+| `WebdynSun/MET_Socomec_DIRIS_DIGIWARE_I35.ini` | `WebdynSun` | `v1.0.1` | 26 | `db4239cf575be026` |
 | `WebdynSunPM/MET_Socomec_DIRIS_DIGIWARE_I35.csv` | `WebdynSunPM` | `v1.0.0` | 26 | `22444f4af39b0ba2` |
 
 ## Generated Definition Files

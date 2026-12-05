@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **PowerElectronics / Legacy_F
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_PowerElectronics_Freesun_MODBUS_POWERELECTRONICS_RTU.ini` | `WebdynSun` | `v1.0.0` | 15 | `9c4af1ed974a67b6` |
+| `WebdynSun/INV_PowerElectronics_Freesun_MODBUS_POWERELECTRONICS_RTU.ini` | `WebdynSun` | `v1.0.1` | 15 | `0accdb148c740ddb` |
 | `WebdynSunPM/INV_PowerElectronics_Freesun_MODBUS_POWERELECTRONICS_RTU.csv` | `WebdynSunPM` | `v1.0.0` | 15 | `fbfac6bf617a8cda` |
 
 ## Generated Definition Files

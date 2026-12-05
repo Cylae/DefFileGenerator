@@ -50,7 +50,7 @@ CURATED_FOXESS_SOURCES: dict[str, list[Path]] = {
     "P3_H3_Pro": [
         FOXESS_LOCAL_MANUALS / "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
         FOXESS_LOCAL_MANUALS / "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
-        SHARE_ROOT / "Fox ESS" / "RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md",
+        REPO_ROOT / "docs" / "RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md",
     ],
     "G_MAX": [
         FOXESS_LOCAL_MANUALS / "G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx",
@@ -291,7 +291,11 @@ def _find_matching_sources(
                     and f.stat().st_size <= MAX_SOURCE_COPY_BYTES
                 ):
                     found.append(f)
-        if not found and SHARE_ROOT.exists():
+        if (
+            not found
+            and os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1"
+            and SHARE_ROOT.exists()
+        ):
             for d in SHARE_ROOT.iterdir():
                 if d.is_dir() and canonical_manufacturer(d.name).lower() == mfg_key:
                     for f in sorted(d.rglob("*")):

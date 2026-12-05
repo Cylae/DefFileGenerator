@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "KEBA",
+  "range": "KeContact_P30",
+  "updated_at": "2026-12-05T11:52:50+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_KEBA_KeContact_P30_Generic.csv": {
+      "file": "WebdynSunPM/OTH_KEBA_KeContact_P30_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b1efc7cb899c3289c1078f7a45c4f96fd5a7bb65b2bf1996a2f4f5b048f3ae5e",
+      "size_bytes": 2027,
+      "register_count": 27,
+      "updated_at": "2026-12-05T11:52:50+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b1efc7cb899c3289c1078f7a45c4f96fd5a7bb65b2bf1996a2f4f5b048f3ae5e",
+          "size_bytes": 2027,
+          "register_count": 27,
+          "updated_at": "2026-12-05T11:52:50+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_KEBA_KeContact_P30_Generic.ini": {
+      "file": "WebdynSun/OTH_KEBA_KeContact_P30_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "51bac1b2c534545730ea8b1fcd72f7575fdb3c1c05dce6347d7adb24a1560ec4",
+      "size_bytes": 2187,
+      "register_count": 27,
+      "updated_at": "2026-12-05T11:52:50+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "51bac1b2c534545730ea8b1fcd72f7575fdb3c1c05dce6347d7adb24a1560ec4",
+          "size_bytes": 2187,
+          "register_count": 27,
+          "updated_at": "2026-12-05T11:52:50+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

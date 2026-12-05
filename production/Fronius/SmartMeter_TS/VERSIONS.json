@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "SmartMeter_TS",
+  "updated_at": "2026-12-05T11:52:49+00:00",
+  "sources": [
+    {
+      "filename": "Smart_Meter_Register_Map_Float.xlsx",
+      "size_bytes": 16061,
+      "sha256": "eea65f2c1d15bbae295831ae58671632b5745e21eda247f0bdc26915ff9e1fdf"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Fronius_SmartMeter_TS_Generic.csv": {
+      "file": "WebdynSunPM/MET_Fronius_SmartMeter_TS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "94109533a313a9df6f95f50c049bc2c1262317eeb19e6fc100abfc3f8db7cf8d",
+      "size_bytes": 6239,
+      "register_count": 75,
+      "updated_at": "2026-12-05T11:52:49+00:00",
+      "sources": [
+        "Smart_Meter_Register_Map_Float.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "94109533a313a9df6f95f50c049bc2c1262317eeb19e6fc100abfc3f8db7cf8d",
+          "size_bytes": 6239,
+          "register_count": 75,
+          "updated_at": "2026-12-05T11:52:49+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Fronius_SmartMeter_TS_Generic.ini": {
+      "file": "WebdynSun/MET_Fronius_SmartMeter_TS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1345e675604f4b1d088804884e333a6110ff0547a6feb8217cdf4246eec8e7a0",
+      "size_bytes": 5283,
+      "register_count": 75,
+      "updated_at": "2026-12-05T11:52:49+00:00",
+      "sources": [
+        "Smart_Meter_Register_Map_Float.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1345e675604f4b1d088804884e333a6110ff0547a6feb8217cdf4246eec8e7a0",
+          "size_bytes": 5283,
+          "register_count": 75,
+          "updated_at": "2026-12-05T11:52:49+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

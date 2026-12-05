@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Termasgard / SENSOR_TERMASG
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/SEN_Termasgard_SENSOR_TERMASGARD_Generic.ini` | `WebdynSun` | `v1.0.1` | 5 | `45eb4ceb5b0b2b93` |
+| `WebdynSun/SEN_Termasgard_SENSOR_TERMASGARD_Generic.ini` | `WebdynSun` | `v1.0.2` | 5 | `5ade59991f5219ba` |
 | `WebdynSunPM/SEN_Termasgard_SENSOR_TERMASGARD_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 5 | `65e8e563cacf47a9` |
 
 ## Generated Definition Files

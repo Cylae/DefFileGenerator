@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Fronius",
   "range": "Symo_Primo_Gen24",
-  "updated_at": "2026-11-27T13:04:31+00:00",
+  "updated_at": "2026-12-05T11:46:21+00:00",
   "sources": [
     {
       "filename": "EvtVnd1-4_Primo.csv",
-      "size_bytes": 4936,
-      "sha256": "4e667537a5c88db46e61953129a2c7b2319f335553c9057ccec2f6690edb4d8f"
+      "size_bytes": 4944,
+      "sha256": "e5531024a87550050846fc447dba2bc3947368401bb5e630b9ee97100190b259"
     },
     {
       "filename": "EvtVnd1-4_Symo.csv",
-      "size_bytes": 5061,
-      "sha256": "31a0c1a698d60e6b268180f0e6df8029713ba458aca0e8ed50961c253546edd6"
+      "size_bytes": 5069,
+      "sha256": "d1181909b90496086639cbee83761b812e0b69142085fb2b3ef7d7d26a389e2d"
     },
     {
       "filename": "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx",

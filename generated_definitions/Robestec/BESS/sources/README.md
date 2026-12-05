@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Robestec / BESS**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/BAT_Robestec_BESS_Generic.ini` | `WebdynSun` | `v1.0.1` | 1723 | `4a658bd03adb6c09` |
+| `WebdynSun/BAT_Robestec_BESS_Generic.ini` | `WebdynSun` | `v1.0.2` | 1723 | `51a802592ff7f81b` |
 | `WebdynSunPM/BAT_Robestec_BESS_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1723 | `eaf28f604726fdfc` |
 
 ## Generated Definition Files

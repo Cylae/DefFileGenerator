@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **SMA / Legacy_INV_SMA_STP_5-
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_SMA_STP_5-10-SE40.ini` | `WebdynSun` | `v1.0.0` | 360 | `24ae2f39715a1824` |
+| `WebdynSun/INV_SMA_STP_5-10-SE40.ini` | `WebdynSun` | `v1.0.1` | 360 | `e57af860b9904523` |
 | `WebdynSunPM/INV_SMA_STP_5-10-SE40.csv` | `WebdynSunPM` | `v1.0.0` | 372 | `46abf25574cd27ca` |
 
 ## Generated Definition Files

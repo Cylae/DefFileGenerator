@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "SMA",
   "range": "Legacy_COM_SMA_ClusterController",
-  "updated_at": "2026-12-03T21:18:35+00:00",
+  "updated_at": "2026-12-05T11:45:45+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/COM_SMA_ClusterController.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/COM_SMA_ClusterController.ini": {
       "file": "WebdynSun/COM_SMA_ClusterController.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "8da3de6477c6e695e45fce059e53ca006fc0e2f86df672465c32c7e9cae506a7",
-      "size_bytes": 1987,
+      "version": "1.0.1",
+      "sha256": "0f1470533ef41b545fcdd5256d45f704e3c18644b39b021ec6e5ebcb89a24bfb",
+      "size_bytes": 2070,
       "register_count": 19,
-      "updated_at": "2026-12-03T21:18:35+00:00",
+      "updated_at": "2026-12-05T11:45:45+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 1987,
           "register_count": 19,
           "updated_at": "2026-12-03T21:18:35+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "0f1470533ef41b545fcdd5256d45f704e3c18644b39b021ec6e5ebcb89a24bfb",
+          "size_bytes": 2070,
+          "register_count": 19,
+          "updated_at": "2026-12-05T11:45:45+00:00",
           "sources": []
         }
       ]

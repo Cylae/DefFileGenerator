@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Intelec / Legacy_annunciato
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Intelec_annunciator_Annunciator.ini` | `WebdynSun` | `v1.0.0` | 10 | `dc012229ab528501` |
+| `WebdynSun/OTH_Intelec_annunciator_Annunciator.ini` | `WebdynSun` | `v1.0.1` | 10 | `732b983a6ca238da` |
 | `WebdynSunPM/OTH_Intelec_annunciator_Annunciator.csv` | `WebdynSunPM` | `v1.0.0` | 10 | `dcae9b0a612ff760` |
 
 ## Generated Definition Files

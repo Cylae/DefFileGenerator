@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Fronius / Legacy_Tauro_Inve
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Fronius_Tauro_Inverter_Register_Map_Int_SF.ini` | `WebdynSun` | `v1.0.0` | 281 | `b16026d2edaa3d57` |
+| `WebdynSun/INV_Fronius_Tauro_Inverter_Register_Map_Int_SF.ini` | `WebdynSun` | `v1.0.1` | 281 | `b003859de0bcbd2b` |
 | `WebdynSunPM/INV_Fronius_Tauro_Inverter_Register_Map_Int_SF.csv` | `WebdynSunPM` | `v1.0.0` | 287 | `fa0879f3465cb980` |
 
 ## Generated Definition Files

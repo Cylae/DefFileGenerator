@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Advantech",
   "range": "Legacy_MODBUS_ADAM_6224",
-  "updated_at": "2026-12-03T21:23:28+00:00",
+  "updated_at": "2026-12-05T11:45:11+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/OTH_Advantech_MODBUS_ADAM_6224.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/OTH_Advantech_MODBUS_ADAM_6224.ini": {
       "file": "WebdynSun/OTH_Advantech_MODBUS_ADAM_6224.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "3cbb8650e21b3c6f2a3c0d6de3afd18e5424a3968812e9ebe0e3baab33108cc2",
+      "version": "1.0.1",
+      "sha256": "185e05f68d1a719547fdfef827c1f14f7eafbcaa69b534ec4adacb1d313d88f1",
       "size_bytes": 2155,
       "register_count": 36,
-      "updated_at": "2026-12-03T21:23:28+00:00",
+      "updated_at": "2026-12-05T11:45:11+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 2155,
           "register_count": 36,
           "updated_at": "2026-12-03T21:23:28+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "185e05f68d1a719547fdfef827c1f14f7eafbcaa69b534ec4adacb1d313d88f1",
+          "size_bytes": 2155,
+          "register_count": 36,
+          "updated_at": "2026-12-05T11:45:11+00:00",
           "sources": []
         }
       ]

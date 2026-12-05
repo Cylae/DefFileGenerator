@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "MarsEnergy",
   "range": "LocalController_LC",
-  "updated_at": "2026-11-27T13:04:35+00:00",
+  "updated_at": "2026-12-05T11:46:30+00:00",
   "sources": [
     {
       "filename": "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx",
@@ -48,11 +48,11 @@
     "WebdynSun/INV_MarsEnergy_LocalController_LC_Generic.ini": {
       "file": "WebdynSun/INV_MarsEnergy_LocalController_LC_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "605f10d3b0af83c46c23bdc4c07ade4dd10cddc9740c08e1b656fad254895487",
+      "version": "1.0.2",
+      "sha256": "d071f3a1cae0f2a7640991fc557a6101a5ac1f44ad56ad3700f382df29053a31",
       "size_bytes": 995594,
       "register_count": 15562,
-      "updated_at": "2026-11-27T13:04:35+00:00",
+      "updated_at": "2026-12-05T11:46:30+00:00",
       "sources": [
         "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
       ],
@@ -73,6 +73,16 @@
           "size_bytes": 995594,
           "register_count": 15562,
           "updated_at": "2026-11-27T13:04:35+00:00",
+          "sources": [
+            "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "d071f3a1cae0f2a7640991fc557a6101a5ac1f44ad56ad3700f382df29053a31",
+          "size_bytes": 995594,
+          "register_count": 15562,
+          "updated_at": "2026-12-05T11:46:30+00:00",
           "sources": [
             "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
           ]

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Kehua",
   "range": "Legacy_Modbus_SinglePhase",
-  "updated_at": "2026-12-03T21:23:32+00:00",
+  "updated_at": "2026-12-05T11:45:23+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Kehua_Modbus_SinglePhase.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/INV_Kehua_Modbus_SinglePhase.ini": {
       "file": "WebdynSun/INV_Kehua_Modbus_SinglePhase.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "fd75f8ae4a6057331df74d1669449718d770eaf75e017a7bf158747ca8350394",
-      "size_bytes": 9027,
+      "version": "1.0.1",
+      "sha256": "fe0874a71dcb19724ca46606c74b94a268166a8440938a7d3d0de5c77aaaa05d",
+      "size_bytes": 9028,
       "register_count": 159,
-      "updated_at": "2026-12-03T21:23:32+00:00",
+      "updated_at": "2026-12-05T11:45:23+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 9027,
           "register_count": 159,
           "updated_at": "2026-12-03T21:23:32+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "fe0874a71dcb19724ca46606c74b94a268166a8440938a7d3d0de5c77aaaa05d",
+          "size_bytes": 9028,
+          "register_count": 159,
+          "updated_at": "2026-12-05T11:45:23+00:00",
           "sources": []
         }
       ]

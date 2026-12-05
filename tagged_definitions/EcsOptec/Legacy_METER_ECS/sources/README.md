@@ -2,9 +2,6 @@
 
 Source documentation and traceability manifest for **EcsOptec / Legacy_METER_ECS**.
 
-The original catalog path was `Ecs-Optec/METER_ECS/`. The definition pair retains
-its original filenames and contents.
-
 ## Source-to-Definition Mapping
 
 | Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |

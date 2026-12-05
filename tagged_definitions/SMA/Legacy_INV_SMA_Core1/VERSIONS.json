@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "SMA",
   "range": "Legacy_INV_SMA_Core1",
-  "updated_at": "2026-12-03T21:18:34+00:00",
+  "updated_at": "2026-12-05T11:46:33+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_SMA_Core1.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/INV_SMA_Core1.ini": {
       "file": "WebdynSun/INV_SMA_Core1.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "2a327341dc42b0caef78cd75faac4ec9a3935c97dcafb80ce273264571047ecd",
-      "size_bytes": 8151,
+      "version": "1.0.1",
+      "sha256": "2c238ad50fe81c65419c3f04b735400c8beed232d72edc8e1690521d89cf15bd",
+      "size_bytes": 8634,
       "register_count": 105,
-      "updated_at": "2026-12-03T21:18:34+00:00",
+      "updated_at": "2026-12-05T11:46:33+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 8151,
           "register_count": 105,
           "updated_at": "2026-12-03T21:18:34+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "2c238ad50fe81c65419c3f04b735400c8beed232d72edc8e1690521d89cf15bd",
+          "size_bytes": 8634,
+          "register_count": 105,
+          "updated_at": "2026-12-05T11:46:33+00:00",
           "sources": []
         }
       ]

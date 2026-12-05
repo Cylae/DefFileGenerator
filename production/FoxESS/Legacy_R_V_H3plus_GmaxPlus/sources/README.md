@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **FoxESS / Legacy_R_V_H3plus_
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_FoxESS_R_V_H3plus_GmaxPlus.ini` | `WebdynSun` | `v1.0.0` | 86 | `45346a9872116992` |
+| `WebdynSun/INV_FoxESS_R_V_H3plus_GmaxPlus.ini` | `WebdynSun` | `v1.0.1` | 86 | `a6fe80a9307f0e31` |
 | `WebdynSunPM/INV_FoxESS_R_V_H3plus_GmaxPlus.csv` | `WebdynSunPM` | `v1.0.0` | 87 | `827532eb1e6532ba` |
 
 ## Generated Definition Files

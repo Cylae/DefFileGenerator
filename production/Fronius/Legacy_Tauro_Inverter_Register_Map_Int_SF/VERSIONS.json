@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Fronius",
   "range": "Legacy_Tauro_Inverter_Register_Map_Int_SF",
-  "updated_at": "2026-12-03T21:23:30+00:00",
+  "updated_at": "2026-12-05T11:45:16+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Fronius_Tauro_Inverter_Register_Map_Int_SF.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/INV_Fronius_Tauro_Inverter_Register_Map_Int_SF.ini": {
       "file": "WebdynSun/INV_Fronius_Tauro_Inverter_Register_Map_Int_SF.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "b16026d2edaa3d575611365ce7f61f3f65b9d262bffa1f16247f877d0ca055cd",
-      "size_bytes": 11473,
+      "version": "1.0.1",
+      "sha256": "b003859de0bcbd2be465de819897279e7a2d4b0dc5799c35d4bb96fc57f80c39",
+      "size_bytes": 11490,
       "register_count": 281,
-      "updated_at": "2026-12-03T21:23:30+00:00",
+      "updated_at": "2026-12-05T11:45:16+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 11473,
           "register_count": 281,
           "updated_at": "2026-12-03T21:23:30+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "b003859de0bcbd2be465de819897279e7a2d4b0dc5799c35d4bb96fc57f80c39",
+          "size_bytes": 11490,
+          "register_count": 281,
+          "updated_at": "2026-12-05T11:45:16+00:00",
           "sources": []
         }
       ]

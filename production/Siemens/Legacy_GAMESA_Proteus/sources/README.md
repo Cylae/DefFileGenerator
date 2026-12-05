@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Siemens / Legacy_GAMESA_Pro
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Siemens_GAMESA_Proteus.ini` | `WebdynSun` | `v1.0.0` | 738 | `8929ec0d26dc7a3e` |
+| `WebdynSun/INV_Siemens_GAMESA_Proteus.ini` | `WebdynSun` | `v1.0.1` | 738 | `c9d67b4cf0d14d64` |
 | `WebdynSunPM/INV_Siemens_GAMESA_Proteus.csv` | `WebdynSunPM` | `v1.0.0` | 743 | `11e37c7fe9817fb9` |
 
 ## Generated Definition Files

@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Sungrow / Legacy_RTU_PM**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Sungrow_RTU_PM.ini` | `WebdynSun` | `v1.0.0` | 81 | `360631ebb6a2fcdd` |
+| `WebdynSun/INV_Sungrow_RTU_PM.ini` | `WebdynSun` | `v1.0.1` | 81 | `dc97e2a0b05ce799` |
 | `WebdynSunPM/INV_Sungrow_RTU_PM.csv` | `WebdynSunPM` | `v1.0.0` | 81 | `af7c81b997c9475e` |
 
 ## Generated Definition Files

@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **MarsEnergy / LocalControlle
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_MarsEnergy_LocalController_EMS_Generic.ini` | `WebdynSun` | `v1.0.0` | 19 | `ff2a0f773a073e59` |
+| `WebdynSun/INV_MarsEnergy_LocalController_EMS_Generic.ini` | `WebdynSun` | `v1.0.1` | 19 | `d06b563b676f2312` |
 | `WebdynSunPM/INV_MarsEnergy_LocalController_EMS_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 19 | `2fd06bed42efe661` |
 
 ## Generated Definition Files

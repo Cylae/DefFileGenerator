@@ -1,0 +1,208 @@
+Modbus;Meter;Smappee;Infinity Generic;;;;;;;
+1;3;0;F32_W;;Voltages [L1-N] - Root Mean Square Voltage, 1 second average;U_AC_1;1.000000;0.000000;V;4
+2;3;2;F32_W;;Voltages [L1-N] - Root Mean Square Fundamental Voltage, 1 second average;;1.000000;0.000000;V;4
+3;3;4;F32_W;;Voltages [L2-N] - Root Mean Square Voltage, 1 second average;U_AC_2;1.000000;0.000000;V;4
+4;3;6;F32_W;;Voltages [L2-N] - Root Mean Square Fundamental Voltage, 1 second average;;1.000000;0.000000;V;4
+5;3;8;F32_W;;Voltages [L3-N] - Root Mean Square Voltage, 1 second average;U_AC_3;1.000000;0.000000;V;4
+6;3;10;F32_W;;Voltages [L3-N] - Root Mean Square Fundamental Voltage, 1 second average;;1.000000;0.000000;V;4
+7;3;12;F32_W;;Voltages [L1-L2] - Root Mean Square Voltage, 1 second average;U_AC_L1L2;1.000000;0.000000;V;4
+8;3;14;F32_W;;Voltages [L1-L2] - Root Mean Square Fundamental Voltage, 1 second average;;1.000000;0.000000;V;4
+9;3;16;F32_W;;Voltages [L2-L3] - Root Mean Square Voltage, 1 second average;U_AC_L2L3;1.000000;0.000000;V;4
+10;3;18;F32_W;;Voltages [L2-L3] - Root Mean Square Fundamental Voltage, 1 second average;;1.000000;0.000000;V;4
+11;3;20;F32_W;;Voltages [L3-L1] - Root Mean Square Voltage, 1 second average;U_AC_L3L1;1.000000;0.000000;V;4
+12;3;22;F32_W;;Voltages [L3-L1] - Root Mean Square Fundamental Voltage, 1 second average;;1.000000;0.000000;V;4
+13;3;24;F32_W;;Voltages [L1-N] - Root Mean Square Third harmonic voltage, 1 second average;;1.000000;0.000000;V;4
+14;3;26;F32_W;;Voltages [L2-N] - Root Mean Square Third harmonic voltage, 1 second average;;1.000000;0.000000;V;4
+15;3;28;F32_W;;Voltages [L3-N] - Root Mean Square Third harmonic voltage, 1 second average;;1.000000;0.000000;V;4
+16;3;30;F32_W;;Voltages [L1-L2] - Root Mean Square Third harmonic voltage, 1 second average;;1.000000;0.000000;V;4
+17;3;32;F32_W;;Voltages [L2-L3] - Root Mean Square Third harmonic voltage, 1 second average;;1.000000;0.000000;V;4
+18;3;34;F32_W;;Voltages [L3-L1] - Root Mean Square Third harmonic voltage, 1 second average;;1.000000;0.000000;V;4
+19;3;36;F32_W;;Voltages [L1-N] - Root Mean Square Fifth harmonic voltage, 1 second average;;1.000000;0.000000;V;4
+20;3;38;F32_W;;Voltages [L2-N] - Root Mean Square Fifth harmonic voltage, 1 second average;;1.000000;0.000000;V;4
+21;3;40;F32_W;;Voltages [L3-N] - Root Mean Square Fifth harmonic voltage, 1 second average;;1.000000;0.000000;V;4
+22;3;42;F32_W;;Voltages [L1-L2] - Root Mean Square Fifth harmonic voltage, 1 second average;;1.000000;0.000000;V;4
+23;3;44;F32_W;;Voltages [L2-L3] - Root Mean Square Fifth harmonic voltage, 1 second average;;1.000000;0.000000;V;4
+24;3;46;F32_W;;Voltages [L3-L1] - Root Mean Square Fifth harmonic voltage, 1 second average;;1.000000;0.000000;V;4
+25;3;128;F32_W;;Currents [0] - Root Mean Square Current, 1 second average;I_AC_1;1.000000;0.000000;A;4
+26;3;130;F32_W;;Currents [0] - Root Mean Square Fundamental Current, 1 second average;;1.000000;0.000000;A;4
+27;3;132;F32_W;;Currents [1] - Root Mean Square Current, 1 second average;I_AC_2;1.000000;0.000000;A;4
+28;3;134;F32_W;;Currents [1] - Root Mean Square Fundamental Current, 1 second average;;1.000000;0.000000;A;4
+29;3;136;F32_W;;Currents [2] - Root Mean Square Current, 1 second average;I_AC_3;1.000000;0.000000;A;4
+30;3;138;F32_W;;Currents [2] - Root Mean Square Fundamental Current, 1 second average;;1.000000;0.000000;A;4
+31;3;140;F32_W;;Currents [3] - Root Mean Square Current, 1 second average;;1.000000;0.000000;A;4
+32;3;142;F32_W;;Currents [3] - Root Mean Square Fundamental Current, 1 second average;;1.000000;0.000000;A;4
+33;3;144;F32_W;;Currents [4] - Root Mean Square Current, 1 second average;;1.000000;0.000000;A;4
+34;3;146;F32_W;;Currents [4] - Root Mean Square Fundamental Current, 1 second average;;1.000000;0.000000;A;4
+35;3;148;F32_W;;Currents [5] - Root Mean Square Current, 1 second average;;1.000000;0.000000;A;4
+36;3;150;F32_W;;Currents [5] - Root Mean Square Fundamental Current, 1 second average;;1.000000;0.000000;A;4
+37;3;152;F32_W;;Currents [6] - Root Mean Square Current, 1 second average;;1.000000;0.000000;A;4
+38;3;154;F32_W;;Currents [6] - Root Mean Square Fundamental Current, 1 second average;;1.000000;0.000000;A;4
+39;3;156;F32_W;;Currents [7] - Root Mean Square Current, 1 second average;;1.000000;0.000000;A;4
+40;3;158;F32_W;;Currents [7] - Root Mean Square Fundamental Current, 1 second average;;1.000000;0.000000;A;4
+41;3;160;F32_W;;Currents [8] - Root Mean Square Current, 1 second average;;1.000000;0.000000;A;4
+42;3;162;F32_W;;Currents [8] - Root Mean Square Fundamental Current, 1 second average;;1.000000;0.000000;A;4
+43;3;164;F32_W;;Currents [9] - Root Mean Square Current, 1 second average;;1.000000;0.000000;A;4
+44;3;166;F32_W;;Currents [9] - Root Mean Square Fundamental Current, 1 second average;;1.000000;0.000000;A;4
+45;3;168;F32_W;;Currents [10] - Root Mean Square Current, 1 second average;;1.000000;0.000000;A;4
+46;3;170;F32_W;;Currents [10] - Root Mean Square Fundamental Current, 1 second average;;1.000000;0.000000;A;4
+47;3;172;F32_W;;Currents [11] - Root Mean Square Current, 1 second average;;1.000000;0.000000;A;4
+48;3;174;F32_W;;Currents [11] - Root Mean Square Fundamental Current, 1 second average;;1.000000;0.000000;A;4
+49;3;256;F32_W;;Powers [0] - Total Active Power, 1 second average;P_AC;1.000000;0.000000;W;4
+50;3;258;F32_W;;Powers [0] - Fundamental Active Power, 1 second average;;1.000000;0.000000;W;4
+51;3;260;F32_W;;Powers [1] - Total Active Power, 1 second average;;1.000000;0.000000;W;4
+52;3;262;F32_W;;Powers [1] - Fundamental Active Power, 1 second average;;1.000000;0.000000;W;4
+53;3;264;F32_W;;Powers [2] - Total Active Power, 1 second average;;1.000000;0.000000;W;4
+54;3;266;F32_W;;Powers [2] - Fundamental Active Power, 1 second average;;1.000000;0.000000;W;4
+55;3;268;F32_W;;Powers [3] - Total Active Power, 1 second average;;1.000000;0.000000;W;4
+56;3;270;F32_W;;Powers [3] - Fundamental Active Power, 1 second average;;1.000000;0.000000;W;4
+57;3;272;F32_W;;Powers [4] - Total Active Power, 1 second average;;1.000000;0.000000;W;4
+58;3;274;F32_W;;Powers [4] - Fundamental Active Power, 1 second average;;1.000000;0.000000;W;4
+59;3;276;F32_W;;Powers [5] - Total Active Power, 1 second average;;1.000000;0.000000;W;4
+60;3;278;F32_W;;Powers [5] - Fundamental Active Power, 1 second average;;1.000000;0.000000;W;4
+61;3;280;F32_W;;Powers [6] - Total Active Power, 1 second average;;1.000000;0.000000;W;4
+62;3;282;F32_W;;Powers [6] - Fundamental Active Power, 1 second average;;1.000000;0.000000;W;4
+63;3;284;F32_W;;Powers [7] - Total Active Power, 1 second average;;1.000000;0.000000;W;4
+64;3;286;F32_W;;Powers [7] - Fundamental Active Power, 1 second average;;1.000000;0.000000;W;4
+65;3;288;F32_W;;Powers [8] - Total Active Power, 1 second average;;1.000000;0.000000;W;4
+66;3;290;F32_W;;Powers [8] - Fundamental Active Power, 1 second average;;1.000000;0.000000;W;4
+67;3;292;F32_W;;Powers [9] - Total Active Power, 1 second average;;1.000000;0.000000;W;4
+68;3;294;F32_W;;Powers [9] - Fundamental Active Power, 1 second average;;1.000000;0.000000;W;4
+69;3;296;F32_W;;Powers [10] - Total Active Power, 1 second average;;1.000000;0.000000;W;4
+70;3;298;F32_W;;Powers [10] - Fundamental Active Power, 1 second average;;1.000000;0.000000;W;4
+71;3;300;F32_W;;Powers [11] - Total Active Power, 1 second average;;1.000000;0.000000;W;4
+72;3;302;F32_W;;Powers [11] - Fundamental Active Power, 1 second average;;1.000000;0.000000;W;4
+73;3;384;F32_W;;Powers [0] - Total Reactive Power, 1 second average;Q_AC;1.000000;0.000000;var;4
+74;3;386;F32_W;;Powers [0] - Fundamental Reactive Power, 1 second average;;1.000000;0.000000;var;4
+75;3;388;F32_W;;Powers [1] - Total Reactive Power, 1 second average;;1.000000;0.000000;var;4
+76;3;390;F32_W;;Powers [1] - Fundamental Reactive Power, 1 second average;;1.000000;0.000000;var;4
+77;3;392;F32_W;;Powers [2] - Total Reactive Power, 1 second average;;1.000000;0.000000;var;4
+78;3;394;F32_W;;Powers [2] - Fundamental Reactive Power, 1 second average;;1.000000;0.000000;var;4
+79;3;396;F32_W;;Powers [3] - Total Reactive Power, 1 second average;;1.000000;0.000000;var;4
+80;3;398;F32_W;;Powers [3] - Fundamental Reactive Power, 1 second average;;1.000000;0.000000;var;4
+81;3;400;F32_W;;Powers [4] - Total Reactive Power, 1 second average;;1.000000;0.000000;var;4
+82;3;402;F32_W;;Powers [4] - Fundamental Reactive Power, 1 second average;;1.000000;0.000000;var;4
+83;3;404;F32_W;;Powers [5] - Total Reactive Power, 1 second average;;1.000000;0.000000;var;4
+84;3;406;F32_W;;Powers [5] - Fundamental Reactive Power, 1 second average;;1.000000;0.000000;var;4
+85;3;408;F32_W;;Powers [6] - Total Reactive Power, 1 second average;;1.000000;0.000000;var;4
+86;3;410;F32_W;;Powers [6] - Fundamental Reactive Power, 1 second average;;1.000000;0.000000;var;4
+87;3;412;F32_W;;Powers [7] - Total Reactive Power, 1 second average;;1.000000;0.000000;var;4
+88;3;414;F32_W;;Powers [7] - Fundamental Reactive Power, 1 second average;;1.000000;0.000000;var;4
+89;3;416;F32_W;;Powers [8] - Total Reactive Power, 1 second average;;1.000000;0.000000;var;4
+90;3;418;F32_W;;Powers [8] - Fundamental Reactive Power, 1 second average;;1.000000;0.000000;var;4
+91;3;420;F32_W;;Powers [9] - Total Reactive Power, 1 second average;;1.000000;0.000000;var;4
+92;3;422;F32_W;;Powers [9] - Fundamental Reactive Power, 1 second average;;1.000000;0.000000;var;4
+93;3;424;F32_W;;Powers [10] - Total Reactive Power, 1 second average;;1.000000;0.000000;var;4
+94;3;426;F32_W;;Powers [10] - Fundamental Reactive Power, 1 second average;;1.000000;0.000000;var;4
+95;3;428;F32_W;;Powers [11] - Total Reactive Power, 1 second average;;1.000000;0.000000;var;4
+96;3;430;F32_W;;Powers [11] - Fundamental Reactive Power, 1 second average;;1.000000;0.000000;var;4
+97;3;768;F32_W;;Powers [0] - Total Apparent Power, 1 second average;S_AC;1.000000;0.000000;VA;4
+98;3;770;F32_W;;Powers [0] - Fundamental Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+99;3;772;F32_W;;Powers [1] - Total Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+100;3;774;F32_W;;Powers [1] - Fundamental Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+101;3;776;F32_W;;Powers [2] - Total Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+102;3;778;F32_W;;Powers [2] - Fundamental Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+103;3;780;F32_W;;Powers [3] - Total Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+104;3;782;F32_W;;Powers [3] - Fundamental Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+105;3;784;F32_W;;Powers [4] - Total Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+106;3;786;F32_W;;Powers [4] - Fundamental Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+107;3;788;F32_W;;Powers [5] - Total Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+108;3;790;F32_W;;Powers [5] - Fundamental Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+109;3;792;F32_W;;Powers [6] - Total Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+110;3;794;F32_W;;Powers [6] - Fundamental Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+111;3;796;F32_W;;Powers [7] - Total Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+112;3;798;F32_W;;Powers [7] - Fundamental Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+113;3;800;F32_W;;Powers [8] - Total Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+114;3;802;F32_W;;Powers [8] - Fundamental Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+115;3;804;F32_W;;Powers [9] - Total Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+116;3;806;F32_W;;Powers [9] - Fundamental Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+117;3;808;F32_W;;Powers [10] - Total Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+118;3;810;F32_W;;Powers [10] - Fundamental Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+119;3;812;F32_W;;Powers [11] - Total Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+120;3;814;F32_W;;Powers [11] - Fundamental Apparent Power, 1 second average;;1.000000;0.000000;VA;4
+121;3;896;F32_W;;Powers [0] - Instantaneous Active Power, 100 ms average;;1.000000;0.000000;W;4
+122;3;898;F32_W;;Powers [1] - Instantaneous Active Power, 100 ms average;;1.000000;0.000000;W;4
+123;3;900;F32_W;;Powers [2] - Instantaneous Active Power, 100 ms average;;1.000000;0.000000;W;4
+124;3;902;F32_W;;Powers [3] - Instantaneous Active Power, 100 ms average;;1.000000;0.000000;W;4
+125;3;904;F32_W;;Powers [4] - Instantaneous Active Power, 100 ms average;;1.000000;0.000000;W;4
+126;3;906;F32_W;;Powers [5] - Instantaneous Active Power, 100 ms average;;1.000000;0.000000;W;4
+127;3;908;F32_W;;Powers [6] - Instantaneous Active Power, 100 ms average;;1.000000;0.000000;W;4
+128;3;910;F32_W;;Powers [7] - Instantaneous Active Power, 100 ms average;;1.000000;0.000000;W;4
+129;3;912;F32_W;;Powers [8] - Instantaneous Active Power, 100 ms average;;1.000000;0.000000;W;4
+130;3;914;F32_W;;Powers [9] - Instantaneous Active Power, 100 ms average;;1.000000;0.000000;W;4
+131;3;916;F32_W;;Powers [10] - Instantaneous Active Power, 100 ms average;;1.000000;0.000000;W;4
+132;3;918;F32_W;;Powers [11] - Instantaneous Active Power, 100 ms average;;1.000000;0.000000;W;4
+133;3;1014;F32_W;;Frequency - Nominal Frequency, 50 or 60 Hz;;1.000000;0.000000;Hz;4
+134;3;1016;F32_W;;Frequency - Actual Frequency,  200 ms average;FREQ;1.000000;0.000000;Hz;4
+135;3;1018;I32_W;;Frequency - Run time in seconds, when this value changes, new 1 second data is available;;1.000000;0.000000;s;4
+136;3;5248;I16;;Bus Info [0] - Device Type, write 1 to remove device;;1.000000;0.000000;;4
+137;3;5249;I16;;Bus Info [0] - Number of assigned slots;;1.000000;0.000000;;4
+138;3;5250;I32_W;;Bus Info [0] - Serialnumber;SERIAL;1.000000;0.000000;;4
+139;3;5252;I16;;Bus Info [0] - Firmware minor version;;1.000000;0.000000;;4
+140;3;5253;I16;;Bus Info [0] - Firmware major version;;1.000000;0.000000;;4
+141;3;5254;I32_W;;Bus Info [0] - Status word;STATE;1.000000;0.000000;;9
+142;3;5256;I32_W;;Bus Info [0] - Last reading;;1.000000;0.000000;;4
+143;3;5258;I16;;Bus Info [0] - Channel A slot id, write 1 to blink led, 0 to clear any blinking led;;1.000000;0.000000;;4
+144;3;5259;I16;;Bus Info [0] - Channel B slot id, write 1 to blink led, 0 to clear any blinking led;;1.000000;0.000000;;4
+145;3;5260;I16;;Bus Info [0] - Channel C slot id, write 1 to blink led, 0 to clear any blinking led;;1.000000;0.000000;;4
+146;3;5261;I16;;Bus Info [0] - Channel D slot id, write 1 to blink led, 0 to clear any blinking led;;1.000000;0.000000;;4
+147;3;5262;I16;;Bus Info [0] - Channel E slot id, write 1 to blink led, 0 to clear any blinking led;;1.000000;0.000000;;4
+148;3;5263;I16;;Bus Info [0] - Channel F slot id, write 1 to blink led, 0 to clear any blinking led;;1.000000;0.000000;;4
+149;3;5264;I16;;Bus Info [0] - Channel G slot id, write 1 to blink led, 0 to clear any blinking led;;1.000000;0.000000;;4
+150;3;5265;I16;;Bus Info [0] - Channel H slot id, write 1 to blink led, 0 to clear any blinking led;;1.000000;0.000000;;4
+151;3;5266;I16;;Bus Info [0] - Firmware upgrade status;;1.000000;0.000000;;9
+152;3;5267;I16;;Bus Info [0] - Channel I slot id, write 1 to blink led, 0 to clear any blinking led;;1.000000;0.000000;;4
+153;3;5268;I16;;Bus Info [0] - Channel J slot id, write 1 to blink led, 0 to clear any blinking led;;1.000000;0.000000;;4
+154;3;5269;I16;;Bus Info [0] - Channel K slot id, write 1 to blink led, 0 to clear any blinking led;;1.000000;0.000000;;4
+155;3;5270;I16;;Bus Info [0] - Channel L slot id, write 1 to blink led, 0 to clear any blinking led;;1.000000;0.000000;;4
+156;3;5271;I16;;Bus Info [0] - Channel M slot id, write 1 to blink led, 0 to clear any blinking led;;1.000000;0.000000;;4
+157;3;5272;I16;;Bus Info [0] - Channel N slot id, write 1 to blink led, 0 to clear any blinking led;;1.000000;0.000000;;4
+158;3;5273;I16;;Bus Info [0] - Channel O slot id, write 1 to blink led, 0 to clear any blinking led;;1.000000;0.000000;;4
+159;3;5274;I16;;Bus Info [0] - Channel P slot id, write 1 to blink led, 0 to clear any blinking led;;1.000000;0.000000;;4
+160;3;12288;I32_W;;Energy [0] - Active Import;E_IMP;1.000000;0.000000;Wh;4
+161;3;12290;I32_W;;Energy [0] - Active Export;E_EXP;1.000000;0.000000;Wh;4
+162;3;12292;I32_W;;Energy [1] - Active Import;;1.000000;0.000000;Wh;4
+163;3;12294;I32_W;;Energy [1] - Active Export;;1.000000;0.000000;Wh;4
+164;3;12296;I32_W;;Energy [2] - Active Import;;1.000000;0.000000;Wh;4
+165;3;12298;I32_W;;Energy [2] - Active Export;;1.000000;0.000000;Wh;4
+166;3;12300;I32_W;;Energy [3] - Active Import;;1.000000;0.000000;Wh;4
+167;3;12302;I32_W;;Energy [3] - Active Export;;1.000000;0.000000;Wh;4
+168;3;12304;I32_W;;Energy [4] - Active Import;;1.000000;0.000000;Wh;4
+169;3;12306;I32_W;;Energy [4] - Active Export;;1.000000;0.000000;Wh;4
+170;3;12308;I32_W;;Energy [5] - Active Import;;1.000000;0.000000;Wh;4
+171;3;12310;I32_W;;Energy [5] - Active Export;;1.000000;0.000000;Wh;4
+172;3;12312;I32_W;;Energy [6] - Active Import;;1.000000;0.000000;Wh;4
+173;3;12314;I32_W;;Energy [6] - Active Export;;1.000000;0.000000;Wh;4
+174;3;12316;I32_W;;Energy [7] - Active Import;;1.000000;0.000000;Wh;4
+175;3;12318;I32_W;;Energy [7] - Active Export;;1.000000;0.000000;Wh;4
+176;3;12320;I32_W;;Energy [8] - Active Import;;1.000000;0.000000;Wh;4
+177;3;12322;I32_W;;Energy [8] - Active Export;;1.000000;0.000000;Wh;4
+178;3;12324;I32_W;;Energy [9] - Active Import;;1.000000;0.000000;Wh;4
+179;3;12326;I32_W;;Energy [9] - Active Export;;1.000000;0.000000;Wh;4
+180;3;12328;I32_W;;Energy [10] - Active Import;;1.000000;0.000000;Wh;4
+181;3;12330;I32_W;;Energy [10] - Active Export;;1.000000;0.000000;Wh;4
+182;3;12332;I32_W;;Energy [11] - Active Import;;1.000000;0.000000;Wh;4
+183;3;12334;I32_W;;Energy [11] - Active Export;;1.000000;0.000000;Wh;4
+184;3;12416;I32_W;;Energy [0] - Reactive Import;;1.000000;0.000000;varh;4
+185;3;12418;I32_W;;Energy [0] - Reactive Export;;1.000000;0.000000;varh;4
+186;3;12420;I32_W;;Energy [1] - Reactive Import;;1.000000;0.000000;varh;4
+187;3;12422;I32_W;;Energy [1] - Reactive Export;;1.000000;0.000000;varh;4
+188;3;12424;I32_W;;Energy [2] - Reactive Import;;1.000000;0.000000;varh;4
+189;3;12426;I32_W;;Energy [2] - Reactive Export;;1.000000;0.000000;varh;4
+190;3;12428;I32_W;;Energy [3] - Reactive Import;;1.000000;0.000000;varh;4
+191;3;12430;I32_W;;Energy [3] - Reactive Export;;1.000000;0.000000;varh;4
+192;3;12432;I32_W;;Energy [4] - Reactive Import;;1.000000;0.000000;varh;4
+193;3;12434;I32_W;;Energy [4] - Reactive Export;;1.000000;0.000000;varh;4
+194;3;12436;I32_W;;Energy [5] - Reactive Import;;1.000000;0.000000;varh;4
+195;3;12438;I32_W;;Energy [5] - Reactive Export;;1.000000;0.000000;varh;4
+196;3;12440;I32_W;;Energy [6] - Reactive Import;;1.000000;0.000000;varh;4
+197;3;12442;I32_W;;Energy [6] - Reactive Export;;1.000000;0.000000;varh;4
+198;3;12444;I32_W;;Energy [7] - Reactive Import;;1.000000;0.000000;varh;4
+199;3;12446;I32_W;;Energy [7] - Reactive Export;;1.000000;0.000000;varh;4
+200;3;12448;I32_W;;Energy [8] - Reactive Import;;1.000000;0.000000;varh;4
+201;3;12450;I32_W;;Energy [8] - Reactive Export;;1.000000;0.000000;varh;4
+202;3;12452;I32_W;;Energy [9] - Reactive Import;;1.000000;0.000000;varh;4
+203;3;12454;I32_W;;Energy [9] - Reactive Export;;1.000000;0.000000;varh;4
+204;3;12456;I32_W;;Energy [10] - Reactive Import;;1.000000;0.000000;varh;4
+205;3;12458;I32_W;;Energy [10] - Reactive Export;;1.000000;0.000000;varh;4
+206;3;12460;I32_W;;Energy [11] - Reactive Import;;1.000000;0.000000;varh;4
+207;3;12462;I32_W;;Energy [11] - Reactive Export;;1.000000;0.000000;varh;4

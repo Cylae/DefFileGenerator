@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Termasgard",
   "range": "SENSOR_TERMASGARD",
-  "updated_at": "2026-11-27T13:04:10+00:00",
+  "updated_at": "2026-12-05T11:46:13+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/SEN_Termasgard_SENSOR_TERMASGARD_Generic.csv": {
@@ -36,11 +36,11 @@
     "WebdynSun/SEN_Termasgard_SENSOR_TERMASGARD_Generic.ini": {
       "file": "WebdynSun/SEN_Termasgard_SENSOR_TERMASGARD_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "45eb4ceb5b0b2b93bed37fa4aad0fe750cb0b2b8c53a6a82daaaeadd7a5fa866",
+      "version": "1.0.2",
+      "sha256": "5ade59991f5219bacb676ae6699f116d222ba8abbca7d5f3a6b918225eebd897",
       "size_bytes": 614,
       "register_count": 5,
-      "updated_at": "2026-11-27T13:04:10+00:00",
+      "updated_at": "2026-12-05T11:46:13+00:00",
       "sources": [],
       "history": [
         {
@@ -57,6 +57,14 @@
           "size_bytes": 614,
           "register_count": 5,
           "updated_at": "2026-11-27T13:04:10+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "5ade59991f5219bacb676ae6699f116d222ba8abbca7d5f3a6b918225eebd897",
+          "size_bytes": 614,
+          "register_count": 5,
+          "updated_at": "2026-12-05T11:46:13+00:00",
           "sources": []
         }
       ]

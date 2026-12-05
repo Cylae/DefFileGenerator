@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Kehua",
   "range": "KEHUA_Modbus",
-  "updated_at": "2026-11-26T09:21:12+00:00",
+  "updated_at": "2026-12-05T11:46:01+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/OTH_Kehua_KEHUA_Modbus_Generic.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/OTH_Kehua_KEHUA_Modbus_Generic.ini": {
       "file": "WebdynSun/OTH_Kehua_KEHUA_Modbus_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "cea3879387cb409673d0f917ce78c11a45915df66248724de249fafcea1f32f6",
-      "size_bytes": 9049,
+      "version": "1.0.1",
+      "sha256": "e627a2af4ad25ce34bdd0e73117657177062db9508a5544db9316825aa0946d4",
+      "size_bytes": 9050,
       "register_count": 159,
-      "updated_at": "2026-11-26T09:21:12+00:00",
+      "updated_at": "2026-12-05T11:46:01+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 9049,
           "register_count": 159,
           "updated_at": "2026-11-26T09:21:12+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e627a2af4ad25ce34bdd0e73117657177062db9508a5544db9316825aa0946d4",
+          "size_bytes": 9050,
+          "register_count": 159,
+          "updated_at": "2026-12-05T11:46:01+00:00",
           "sources": []
         }
       ]

@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Delta / Legacy_Sunspec_prot
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Delta_Sunspec_protocol_v1.11_20180725.ini` | `WebdynSun` | `v1.0.0` | 92 | `db076b94894bda7c` |
+| `WebdynSun/OTH_Delta_Sunspec_protocol_v1.11_20180725.ini` | `WebdynSun` | `v1.0.1` | 92 | `8438747545d4955c` |
 | `WebdynSunPM/OTH_Delta_Sunspec_protocol_v1.11_20180725.csv` | `WebdynSunPM` | `v1.0.0` | 92 | `6b7cb5be7c4af04f` |
 
 ## Generated Definition Files

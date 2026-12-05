@@ -13,7 +13,7 @@ Source documentation and traceability manifest for **Solis / GENERIC_GridTied**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Solis_GENERIC_GridTied_Generic.ini` | `WebdynSun` | `v1.0.1` | 690 | `e7149d86b8b2bea1` |
+| `WebdynSun/INV_Solis_GENERIC_GridTied_Generic.ini` | `WebdynSun` | `v1.0.2` | 690 | `a6fb354e3f24a963` |
 | `WebdynSunPM/INV_Solis_GENERIC_GridTied_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 690 | `5e0c1b0ca14cce33` |
 
 ## Generated Definition Files

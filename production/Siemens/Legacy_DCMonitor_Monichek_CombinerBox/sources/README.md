@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Siemens / Legacy_DCMonitor_
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Siemens_DCMonitor_Monichek_CombinerBox.ini` | `WebdynSun` | `v1.0.0` | 6292 | `6bbb71630fd5752e` |
+| `WebdynSun/OTH_Siemens_DCMonitor_Monichek_CombinerBox.ini` | `WebdynSun` | `v1.0.1` | 6292 | `66a26305e7dd00e9` |
 | `WebdynSunPM/OTH_Siemens_DCMonitor_Monichek_CombinerBox.csv` | `WebdynSunPM` | `v1.0.0` | 6292 | `07db320e2aa93057` |
 
 ## Generated Definition Files

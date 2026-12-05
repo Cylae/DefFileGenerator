@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Delta / Legacy_ConfigModel*
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Delta_ConfigModel.ini` | `WebdynSun` | `v1.0.0` | 87 | `76990e2d153580f9` |
+| `WebdynSun/OTH_Delta_ConfigModel.ini` | `WebdynSun` | `v1.0.1` | 87 | `e4cc318125b0498c` |
 | `WebdynSunPM/OTH_Delta_ConfigModel.csv` | `WebdynSunPM` | `v1.0.0` | 87 | `2a3b729fb3b2845b` |
 
 ## Generated Definition Files

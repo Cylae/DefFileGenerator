@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Robestec",
   "range": "battery_Robestec",
-  "updated_at": "2026-11-27T13:04:35+00:00",
+  "updated_at": "2026-12-05T11:46:31+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/BAT_Robestec_battery_Robestec_Generic.csv": {
@@ -36,11 +36,11 @@
     "WebdynSun/BAT_Robestec_battery_Robestec_Generic.ini": {
       "file": "WebdynSun/BAT_Robestec_battery_Robestec_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "3aea4d20f2165127f9bf9af4c915752fb88a58ceaeb8a9630b08dcd5f7b392b9",
-      "size_bytes": 131834,
+      "version": "1.0.2",
+      "sha256": "df77413a48735046eaaf7b9ee6b69097bde8ff33f238722ce89b36f03191b8c3",
+      "size_bytes": 132109,
       "register_count": 1723,
-      "updated_at": "2026-11-27T13:04:35+00:00",
+      "updated_at": "2026-12-05T11:46:31+00:00",
       "sources": [],
       "history": [
         {
@@ -57,6 +57,14 @@
           "size_bytes": 131834,
           "register_count": 1723,
           "updated_at": "2026-11-27T13:04:35+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "df77413a48735046eaaf7b9ee6b69097bde8ff33f238722ce89b36f03191b8c3",
+          "size_bytes": 132109,
+          "register_count": 1723,
+          "updated_at": "2026-12-05T11:46:31+00:00",
           "sources": []
         }
       ]

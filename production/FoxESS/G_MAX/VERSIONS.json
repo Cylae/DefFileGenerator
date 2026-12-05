@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "FoxESS",
   "range": "G_MAX",
-  "updated_at": "2026-12-04T14:57:47+00:00",
+  "updated_at": "2026-12-05T11:45:14+00:00",
   "sources": [
     {
       "filename": "G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx",
@@ -48,11 +48,11 @@
     "WebdynSun/BAT_FoxESS_G_MAX_Generic.ini": {
       "file": "WebdynSun/BAT_FoxESS_G_MAX_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.3",
-      "sha256": "db3a0c85dafdd50c9443e6ac5859eeb9efe054511fa9bfd1627244ca8e8c0d59",
+      "version": "1.0.4",
+      "sha256": "1c785611a791c303c7f0d9d5a0694868f3ef833f920ea4cb9f06a1b4f1595fdf",
       "size_bytes": 127373,
       "register_count": 1705,
-      "updated_at": "2026-12-04T14:57:47+00:00",
+      "updated_at": "2026-12-05T11:45:14+00:00",
       "sources": [
         "G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx"
       ],
@@ -93,6 +93,16 @@
           "size_bytes": 127373,
           "register_count": 1705,
           "updated_at": "2026-12-04T14:57:47+00:00",
+          "sources": [
+            "G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx"
+          ]
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "1c785611a791c303c7f0d9d5a0694868f3ef833f920ea4cb9f06a1b4f1595fdf",
+          "size_bytes": 127373,
+          "register_count": 1705,
+          "updated_at": "2026-12-05T11:45:14+00:00",
           "sources": [
             "G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx"
           ]

@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Kehua / Legacy_Modbus_Singl
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Kehua_Modbus_SinglePhase.ini` | `WebdynSun` | `v1.0.0` | 159 | `fd75f8ae4a605733` |
+| `WebdynSun/INV_Kehua_Modbus_SinglePhase.ini` | `WebdynSun` | `v1.0.1` | 159 | `fe0874a71dcb1972` |
 | `WebdynSunPM/INV_Kehua_Modbus_SinglePhase.csv` | `WebdynSunPM` | `v1.0.0` | 159 | `3c62b81c36c79888` |
 
 ## Generated Definition Files

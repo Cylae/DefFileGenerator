@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Schneider / Legacy_new**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/MET_Schneider_new.ini` | `WebdynSun` | `v1.0.0` | 17 | `8085557675115ece` |
+| `WebdynSun/MET_Schneider_new.ini` | `WebdynSun` | `v1.0.1` | 17 | `c391c9d8dddc7748` |
 | `WebdynSunPM/MET_Schneider_new.csv` | `WebdynSunPM` | `v1.0.0` | 17 | `5a98107d95f53a0b` |
 
 ## Generated Definition Files

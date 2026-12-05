@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T03:16:52.917012+00:00",
-  "total_documents": 111,
+  "last_updated": "2026-12-05T11:52:53.044594+00:00",
+  "total_documents": 112,
   "total_manufacturers": 26,
   "documents": [
     {
@@ -26,9 +26,39 @@
         "Terra"
       ],
       "definitions_generated": [
-        "OTH_ABB_Terra_AC_Charger.csv"
+        "INV_ABB_10.5_Generic.csv",
+        "INV_ABB_AURORA_CENTRAL_Generic.csv",
+        "INV_ABB_LM1_SunSpec_Generic.csv",
+        "INV_ABB_MODBUS_POWERONE_Generic.csv",
+        "INV_ABB_Modbus_ABB_Generic.csv",
+        "INV_ABB_Modbus_PRO_Generic.csv",
+        "INV_ABB_Modbus_PVI_Generic.csv",
+        "INV_ABB_Modbus_Ultra_Generic.csv",
+        "INV_ABB_PRO-33.0-TL_Generic.csv",
+        "INV_ABB_PVI-10.0_12.5_Generic.csv",
+        "INV_ABB_PVI-110_275_Generic.csv",
+        "INV_ABB_PVI-50_60_Generic.csv",
+        "INV_ABB_PVS-10_12.5_Generic.csv",
+        "INV_ABB_PVS-175_Generic.csv",
+        "INV_ABB_PVS-30-TL_Generic.csv",
+        "INV_ABB_PVS100_120_Generic.csv",
+        "INV_ABB_PVS1xx_Generic.csv",
+        "INV_ABB_PVS50_MODBUS_Generic.csv",
+        "INV_ABB_PVS800_Generic.csv",
+        "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
+        "INV_ABB_SunSpec_IM_Generic.csv",
+        "INV_ABB_TRIO_20_27_6_Generic.csv",
+        "INV_ABB_TRIO_50_Generic.csv",
+        "INV_ABB_Ultra_Inverter_Generic.csv",
+        "INV_ABB_Velux_SunSpec_Generic.csv",
+        "MET_ABB_B21_B23_B24_Generic.csv",
+        "MET_ABB_M2M_Generic.csv",
+        "MET_ABB_M4M_Generic.csv",
+        "OTH_ABB_SunSpec_PVS_Generic.csv",
+        "OTH_ABB_Terra_AC_Charger_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.094676+00:00"
+      "indexed_at": "2026-12-05T11:52:52.908412+00:00"
     },
     {
       "document_id": "SRC-ABB-002",
@@ -52,17 +82,41 @@
         "PVS800"
       ],
       "definitions_generated": [
+        "INV_ABB_10.5_Generic.csv",
+        "INV_ABB_AURORA_CENTRAL_Generic.csv",
+        "INV_ABB_LM1_SunSpec_Generic.csv",
+        "INV_ABB_MODBUS_POWERONE_Generic.csv",
+        "INV_ABB_Modbus_ABB_Generic.csv",
+        "INV_ABB_Modbus_PRO_Generic.csv",
+        "INV_ABB_Modbus_PVI_Generic.csv",
+        "INV_ABB_Modbus_Ultra_Generic.csv",
+        "INV_ABB_PRO-33.0-TL_Generic.csv",
+        "INV_ABB_PVI-10.0_12.5_Generic.csv",
+        "INV_ABB_PVI-110_275_Generic.csv",
+        "INV_ABB_PVI-50_60_Generic.csv",
+        "INV_ABB_PVS-10_12.5_Generic.csv",
+        "INV_ABB_PVS-175_Generic.csv",
+        "INV_ABB_PVS-30-TL_Generic.csv",
+        "INV_ABB_PVS100_120_Generic.csv",
+        "INV_ABB_PVS1xx_Generic.csv",
+        "INV_ABB_PVS50_MODBUS_Generic.csv",
         "INV_ABB_PVS800-57B.csv",
         "INV_ABB_PVS800.csv",
-        "INV_ABB_PVS800_Work.csv",
-        "INV_ABB_PVS800_en_cours.csv",
-        "INV_ABB_PVS800_en_cours_noBitfield.csv",
-        "OTH_ABB_PVS800.csv",
-        "OTH_ABB_PVS800_Work.csv",
-        "OTH_ABB_PVS800_en_cours.csv",
-        "OTH_ABB_PVS800_en_cours_noBitfield.csv"
+        "INV_ABB_PVS800_Generic.csv",
+        "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
+        "INV_ABB_SunSpec_IM_Generic.csv",
+        "INV_ABB_TRIO_20_27_6_Generic.csv",
+        "INV_ABB_TRIO_50_Generic.csv",
+        "INV_ABB_Ultra_Inverter_Generic.csv",
+        "INV_ABB_Velux_SunSpec_Generic.csv",
+        "MET_ABB_B21_B23_B24_Generic.csv",
+        "MET_ABB_M2M_Generic.csv",
+        "MET_ABB_M4M_Generic.csv",
+        "OTH_ABB_SunSpec_PVS_Generic.csv",
+        "OTH_ABB_Terra_AC_Charger_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.097621+00:00"
+      "indexed_at": "2026-12-05T11:52:52.911922+00:00"
     },
     {
       "document_id": "SRC-ABB-003",
@@ -86,48 +140,61 @@
         "PVS SunSpec"
       ],
       "definitions_generated": [
+        "INV_ABB_10.5_Generic.csv",
         "INV_ABB_5583-CHEVALIERP2_SunSpec_inverter_ABB_3Q4200_2117B_modbusRTU.csv",
+        "INV_ABB_AURORA_CENTRAL_Generic.csv",
+        "INV_ABB_LM1_SunSpec_Generic.csv",
         "INV_ABB_LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv",
+        "INV_ABB_MODBUS_POWERONE_Generic.csv",
+        "INV_ABB_Modbus_ABB_Generic.csv",
         "INV_ABB_Modbus_ABB_SunSpec_Light.csv",
+        "INV_ABB_Modbus_PRO_Generic.csv",
+        "INV_ABB_Modbus_PVI_Generic.csv",
+        "INV_ABB_Modbus_Ultra_Generic.csv",
+        "INV_ABB_PRO-33.0-TL_Generic.csv",
+        "INV_ABB_PVI-10.0_12.5_Generic.csv",
+        "INV_ABB_PVI-110_275_Generic.csv",
+        "INV_ABB_PVI-50_60_Generic.csv",
         "INV_ABB_PVS-100_120.csv",
-        "INV_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv",
         "INV_ABB_PVS-10_12.5_15_20_30_33.csv",
+        "INV_ABB_PVS-10_12.5_Generic.csv",
         "INV_ABB_PVS-175.csv",
+        "INV_ABB_PVS-175_Generic.csv",
         "INV_ABB_PVS-30-TL.csv",
+        "INV_ABB_PVS-30-TL_Generic.csv",
         "INV_ABB_PVS-50_60.csv",
-        "INV_ABB_PVS1xx_SunSpec.csv",
+        "INV_ABB_PVS100_120_Generic.csv",
+        "INV_ABB_PVS1xx_Generic.csv",
+        "INV_ABB_PVS50_MODBUS_Generic.csv",
         "INV_ABB_PVS50_MODBUS_light.csv",
         "INV_ABB_PVS800-57B.csv",
         "INV_ABB_PVS800.csv",
-        "INV_ABB_PVS800_Work.csv",
-        "INV_ABB_PVS800_en_cours.csv",
-        "INV_ABB_PVS800_en_cours_noBitfield.csv",
+        "INV_ABB_PVS800_Generic.csv",
         "INV_ABB_PVS_100_120_SunspecLight.csv",
+        "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
         "INV_ABB_SUNSPEC_PVS1xx_PICS_V002_GL20181011.csv",
         "INV_ABB_SunSpec_IM_1_103_160.csv",
-        "INV_ABB_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv",
-        "INV_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv",
-        "INV_ABB_Velux_SunSpec_inverter_FIMER_-3Q15-_2201B_modbusTCP.csv",
+        "INV_ABB_SunSpec_IM_Generic.csv",
+        "INV_ABB_TRIO_20_27_6_Generic.csv",
+        "INV_ABB_TRIO_50_Generic.csv",
+        "INV_ABB_Ultra_Inverter_Generic.csv",
+        "INV_ABB_Velux_SunSpec_Generic.csv",
+        "MET_ABB_B21_B23_B24_Generic.csv",
+        "MET_ABB_M2M_Generic.csv",
+        "MET_ABB_M4M_Generic.csv",
         "OTH_ABB_Modbus_ABB_SunSpec.csv",
-        "OTH_ABB_Modbus_ABB_SunSpec_Light.csv",
         "OTH_ABB_Modbus_ABB_SunSpec_full.csv",
         "OTH_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv",
-        "OTH_ABB_PVS50_MODBUS_light.csv",
-        "OTH_ABB_PVS800.csv",
-        "OTH_ABB_PVS800_Work.csv",
-        "OTH_ABB_PVS800_en_cours.csv",
-        "OTH_ABB_PVS800_en_cours_noBitfield.csv",
-        "OTH_ABB_PVS_100_120_SunspecLight.csv",
         "OTH_ABB_SUNSPEC_PVS-100_120_PICS_Rev_005.csv",
         "OTH_ABB_SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.csv",
         "OTH_ABB_SUNSPEC_PVS-175_PICS_Rev_003.csv",
         "OTH_ABB_SUNSPEC_PVS-50_60_PICS_Rev_3.csv",
-        "OTH_ABB_SUNSPEC_PVS1xx_PICS_V002_GL20181011.csv",
-        "OTH_ABB_SunSpec_IM_1_103_160.csv",
-        "OTH_ABB_SunSpec_PVS.csv",
-        "OTH_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv"
+        "OTH_ABB_SunSpec_PVS_Generic.csv",
+        "OTH_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv",
+        "OTH_ABB_Terra_AC_Charger_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.098540+00:00"
+      "indexed_at": "2026-12-05T11:52:52.911922+00:00"
     },
     {
       "document_id": "SRC-ABB-004",
@@ -151,48 +218,61 @@
         "PVS SunSpec"
       ],
       "definitions_generated": [
+        "INV_ABB_10.5_Generic.csv",
         "INV_ABB_5583-CHEVALIERP2_SunSpec_inverter_ABB_3Q4200_2117B_modbusRTU.csv",
+        "INV_ABB_AURORA_CENTRAL_Generic.csv",
+        "INV_ABB_LM1_SunSpec_Generic.csv",
         "INV_ABB_LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv",
+        "INV_ABB_MODBUS_POWERONE_Generic.csv",
+        "INV_ABB_Modbus_ABB_Generic.csv",
         "INV_ABB_Modbus_ABB_SunSpec_Light.csv",
+        "INV_ABB_Modbus_PRO_Generic.csv",
+        "INV_ABB_Modbus_PVI_Generic.csv",
+        "INV_ABB_Modbus_Ultra_Generic.csv",
+        "INV_ABB_PRO-33.0-TL_Generic.csv",
+        "INV_ABB_PVI-10.0_12.5_Generic.csv",
+        "INV_ABB_PVI-110_275_Generic.csv",
+        "INV_ABB_PVI-50_60_Generic.csv",
         "INV_ABB_PVS-100_120.csv",
-        "INV_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv",
         "INV_ABB_PVS-10_12.5_15_20_30_33.csv",
+        "INV_ABB_PVS-10_12.5_Generic.csv",
         "INV_ABB_PVS-175.csv",
+        "INV_ABB_PVS-175_Generic.csv",
         "INV_ABB_PVS-30-TL.csv",
+        "INV_ABB_PVS-30-TL_Generic.csv",
         "INV_ABB_PVS-50_60.csv",
-        "INV_ABB_PVS1xx_SunSpec.csv",
+        "INV_ABB_PVS100_120_Generic.csv",
+        "INV_ABB_PVS1xx_Generic.csv",
+        "INV_ABB_PVS50_MODBUS_Generic.csv",
         "INV_ABB_PVS50_MODBUS_light.csv",
         "INV_ABB_PVS800-57B.csv",
         "INV_ABB_PVS800.csv",
-        "INV_ABB_PVS800_Work.csv",
-        "INV_ABB_PVS800_en_cours.csv",
-        "INV_ABB_PVS800_en_cours_noBitfield.csv",
+        "INV_ABB_PVS800_Generic.csv",
         "INV_ABB_PVS_100_120_SunspecLight.csv",
+        "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
         "INV_ABB_SUNSPEC_PVS1xx_PICS_V002_GL20181011.csv",
         "INV_ABB_SunSpec_IM_1_103_160.csv",
-        "INV_ABB_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv",
-        "INV_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv",
-        "INV_ABB_Velux_SunSpec_inverter_FIMER_-3Q15-_2201B_modbusTCP.csv",
+        "INV_ABB_SunSpec_IM_Generic.csv",
+        "INV_ABB_TRIO_20_27_6_Generic.csv",
+        "INV_ABB_TRIO_50_Generic.csv",
+        "INV_ABB_Ultra_Inverter_Generic.csv",
+        "INV_ABB_Velux_SunSpec_Generic.csv",
+        "MET_ABB_B21_B23_B24_Generic.csv",
+        "MET_ABB_M2M_Generic.csv",
+        "MET_ABB_M4M_Generic.csv",
         "OTH_ABB_Modbus_ABB_SunSpec.csv",
-        "OTH_ABB_Modbus_ABB_SunSpec_Light.csv",
         "OTH_ABB_Modbus_ABB_SunSpec_full.csv",
         "OTH_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv",
-        "OTH_ABB_PVS50_MODBUS_light.csv",
-        "OTH_ABB_PVS800.csv",
-        "OTH_ABB_PVS800_Work.csv",
-        "OTH_ABB_PVS800_en_cours.csv",
-        "OTH_ABB_PVS800_en_cours_noBitfield.csv",
-        "OTH_ABB_PVS_100_120_SunspecLight.csv",
         "OTH_ABB_SUNSPEC_PVS-100_120_PICS_Rev_005.csv",
         "OTH_ABB_SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.csv",
         "OTH_ABB_SUNSPEC_PVS-175_PICS_Rev_003.csv",
         "OTH_ABB_SUNSPEC_PVS-50_60_PICS_Rev_3.csv",
-        "OTH_ABB_SUNSPEC_PVS1xx_PICS_V002_GL20181011.csv",
-        "OTH_ABB_SunSpec_IM_1_103_160.csv",
-        "OTH_ABB_SunSpec_PVS.csv",
-        "OTH_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv"
+        "OTH_ABB_SunSpec_PVS_Generic.csv",
+        "OTH_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv",
+        "OTH_ABB_Terra_AC_Charger_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.098960+00:00"
+      "indexed_at": "2026-12-05T11:52:52.912923+00:00"
     },
     {
       "document_id": "SRC-ABB-005",
@@ -216,48 +296,61 @@
         "PVS SunSpec"
       ],
       "definitions_generated": [
+        "INV_ABB_10.5_Generic.csv",
         "INV_ABB_5583-CHEVALIERP2_SunSpec_inverter_ABB_3Q4200_2117B_modbusRTU.csv",
+        "INV_ABB_AURORA_CENTRAL_Generic.csv",
+        "INV_ABB_LM1_SunSpec_Generic.csv",
         "INV_ABB_LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv",
+        "INV_ABB_MODBUS_POWERONE_Generic.csv",
+        "INV_ABB_Modbus_ABB_Generic.csv",
         "INV_ABB_Modbus_ABB_SunSpec_Light.csv",
+        "INV_ABB_Modbus_PRO_Generic.csv",
+        "INV_ABB_Modbus_PVI_Generic.csv",
+        "INV_ABB_Modbus_Ultra_Generic.csv",
+        "INV_ABB_PRO-33.0-TL_Generic.csv",
+        "INV_ABB_PVI-10.0_12.5_Generic.csv",
+        "INV_ABB_PVI-110_275_Generic.csv",
+        "INV_ABB_PVI-50_60_Generic.csv",
         "INV_ABB_PVS-100_120.csv",
-        "INV_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv",
         "INV_ABB_PVS-10_12.5_15_20_30_33.csv",
+        "INV_ABB_PVS-10_12.5_Generic.csv",
         "INV_ABB_PVS-175.csv",
+        "INV_ABB_PVS-175_Generic.csv",
         "INV_ABB_PVS-30-TL.csv",
+        "INV_ABB_PVS-30-TL_Generic.csv",
         "INV_ABB_PVS-50_60.csv",
-        "INV_ABB_PVS1xx_SunSpec.csv",
+        "INV_ABB_PVS100_120_Generic.csv",
+        "INV_ABB_PVS1xx_Generic.csv",
+        "INV_ABB_PVS50_MODBUS_Generic.csv",
         "INV_ABB_PVS50_MODBUS_light.csv",
         "INV_ABB_PVS800-57B.csv",
         "INV_ABB_PVS800.csv",
-        "INV_ABB_PVS800_Work.csv",
-        "INV_ABB_PVS800_en_cours.csv",
-        "INV_ABB_PVS800_en_cours_noBitfield.csv",
+        "INV_ABB_PVS800_Generic.csv",
         "INV_ABB_PVS_100_120_SunspecLight.csv",
+        "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
         "INV_ABB_SUNSPEC_PVS1xx_PICS_V002_GL20181011.csv",
         "INV_ABB_SunSpec_IM_1_103_160.csv",
-        "INV_ABB_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv",
-        "INV_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv",
-        "INV_ABB_Velux_SunSpec_inverter_FIMER_-3Q15-_2201B_modbusTCP.csv",
+        "INV_ABB_SunSpec_IM_Generic.csv",
+        "INV_ABB_TRIO_20_27_6_Generic.csv",
+        "INV_ABB_TRIO_50_Generic.csv",
+        "INV_ABB_Ultra_Inverter_Generic.csv",
+        "INV_ABB_Velux_SunSpec_Generic.csv",
+        "MET_ABB_B21_B23_B24_Generic.csv",
+        "MET_ABB_M2M_Generic.csv",
+        "MET_ABB_M4M_Generic.csv",
         "OTH_ABB_Modbus_ABB_SunSpec.csv",
-        "OTH_ABB_Modbus_ABB_SunSpec_Light.csv",
         "OTH_ABB_Modbus_ABB_SunSpec_full.csv",
         "OTH_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv",
-        "OTH_ABB_PVS50_MODBUS_light.csv",
-        "OTH_ABB_PVS800.csv",
-        "OTH_ABB_PVS800_Work.csv",
-        "OTH_ABB_PVS800_en_cours.csv",
-        "OTH_ABB_PVS800_en_cours_noBitfield.csv",
-        "OTH_ABB_PVS_100_120_SunspecLight.csv",
         "OTH_ABB_SUNSPEC_PVS-100_120_PICS_Rev_005.csv",
         "OTH_ABB_SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.csv",
         "OTH_ABB_SUNSPEC_PVS-175_PICS_Rev_003.csv",
         "OTH_ABB_SUNSPEC_PVS-50_60_PICS_Rev_3.csv",
-        "OTH_ABB_SUNSPEC_PVS1xx_PICS_V002_GL20181011.csv",
-        "OTH_ABB_SunSpec_IM_1_103_160.csv",
-        "OTH_ABB_SunSpec_PVS.csv",
-        "OTH_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv"
+        "OTH_ABB_SunSpec_PVS_Generic.csv",
+        "OTH_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv",
+        "OTH_ABB_Terra_AC_Charger_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.099257+00:00"
+      "indexed_at": "2026-12-05T11:52:52.912923+00:00"
     },
     {
       "document_id": "SRC-ABB-006",
@@ -281,48 +374,61 @@
         "PVS SunSpec"
       ],
       "definitions_generated": [
+        "INV_ABB_10.5_Generic.csv",
         "INV_ABB_5583-CHEVALIERP2_SunSpec_inverter_ABB_3Q4200_2117B_modbusRTU.csv",
+        "INV_ABB_AURORA_CENTRAL_Generic.csv",
+        "INV_ABB_LM1_SunSpec_Generic.csv",
         "INV_ABB_LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv",
+        "INV_ABB_MODBUS_POWERONE_Generic.csv",
+        "INV_ABB_Modbus_ABB_Generic.csv",
         "INV_ABB_Modbus_ABB_SunSpec_Light.csv",
+        "INV_ABB_Modbus_PRO_Generic.csv",
+        "INV_ABB_Modbus_PVI_Generic.csv",
+        "INV_ABB_Modbus_Ultra_Generic.csv",
+        "INV_ABB_PRO-33.0-TL_Generic.csv",
+        "INV_ABB_PVI-10.0_12.5_Generic.csv",
+        "INV_ABB_PVI-110_275_Generic.csv",
+        "INV_ABB_PVI-50_60_Generic.csv",
         "INV_ABB_PVS-100_120.csv",
-        "INV_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv",
         "INV_ABB_PVS-10_12.5_15_20_30_33.csv",
+        "INV_ABB_PVS-10_12.5_Generic.csv",
         "INV_ABB_PVS-175.csv",
+        "INV_ABB_PVS-175_Generic.csv",
         "INV_ABB_PVS-30-TL.csv",
+        "INV_ABB_PVS-30-TL_Generic.csv",
         "INV_ABB_PVS-50_60.csv",
-        "INV_ABB_PVS1xx_SunSpec.csv",
+        "INV_ABB_PVS100_120_Generic.csv",
+        "INV_ABB_PVS1xx_Generic.csv",
+        "INV_ABB_PVS50_MODBUS_Generic.csv",
         "INV_ABB_PVS50_MODBUS_light.csv",
         "INV_ABB_PVS800-57B.csv",
         "INV_ABB_PVS800.csv",
-        "INV_ABB_PVS800_Work.csv",
-        "INV_ABB_PVS800_en_cours.csv",
-        "INV_ABB_PVS800_en_cours_noBitfield.csv",
+        "INV_ABB_PVS800_Generic.csv",
         "INV_ABB_PVS_100_120_SunspecLight.csv",
+        "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
         "INV_ABB_SUNSPEC_PVS1xx_PICS_V002_GL20181011.csv",
         "INV_ABB_SunSpec_IM_1_103_160.csv",
-        "INV_ABB_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv",
-        "INV_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv",
-        "INV_ABB_Velux_SunSpec_inverter_FIMER_-3Q15-_2201B_modbusTCP.csv",
+        "INV_ABB_SunSpec_IM_Generic.csv",
+        "INV_ABB_TRIO_20_27_6_Generic.csv",
+        "INV_ABB_TRIO_50_Generic.csv",
+        "INV_ABB_Ultra_Inverter_Generic.csv",
+        "INV_ABB_Velux_SunSpec_Generic.csv",
+        "MET_ABB_B21_B23_B24_Generic.csv",
+        "MET_ABB_M2M_Generic.csv",
+        "MET_ABB_M4M_Generic.csv",
         "OTH_ABB_Modbus_ABB_SunSpec.csv",
-        "OTH_ABB_Modbus_ABB_SunSpec_Light.csv",
         "OTH_ABB_Modbus_ABB_SunSpec_full.csv",
         "OTH_ABB_PVS-100_120_PVS1xx_TCP_PICS.csv",
-        "OTH_ABB_PVS50_MODBUS_light.csv",
-        "OTH_ABB_PVS800.csv",
-        "OTH_ABB_PVS800_Work.csv",
-        "OTH_ABB_PVS800_en_cours.csv",
-        "OTH_ABB_PVS800_en_cours_noBitfield.csv",
-        "OTH_ABB_PVS_100_120_SunspecLight.csv",
         "OTH_ABB_SUNSPEC_PVS-100_120_PICS_Rev_005.csv",
         "OTH_ABB_SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.csv",
         "OTH_ABB_SUNSPEC_PVS-175_PICS_Rev_003.csv",
         "OTH_ABB_SUNSPEC_PVS-50_60_PICS_Rev_3.csv",
-        "OTH_ABB_SUNSPEC_PVS1xx_PICS_V002_GL20181011.csv",
-        "OTH_ABB_SunSpec_IM_1_103_160.csv",
-        "OTH_ABB_SunSpec_PVS.csv",
-        "OTH_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv"
+        "OTH_ABB_SunSpec_PVS_Generic.csv",
+        "OTH_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv",
+        "OTH_ABB_Terra_AC_Charger_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.099534+00:00"
+      "indexed_at": "2026-12-05T11:52:52.912923+00:00"
     },
     {
       "document_id": "SRC-ABB-007",
@@ -346,17 +452,45 @@
         "TRIO"
       ],
       "definitions_generated": [
+        "INV_ABB_10.5_Generic.csv",
+        "INV_ABB_AURORA_CENTRAL_Generic.csv",
+        "INV_ABB_LM1_SunSpec_Generic.csv",
+        "INV_ABB_MODBUS_POWERONE_Generic.csv",
+        "INV_ABB_Modbus_ABB_Generic.csv",
+        "INV_ABB_Modbus_PRO_Generic.csv",
+        "INV_ABB_Modbus_PVI_Generic.csv",
         "INV_ABB_Modbus_TRIO.csv",
+        "INV_ABB_Modbus_Ultra_Generic.csv",
+        "INV_ABB_PRO-33.0-TL_Generic.csv",
+        "INV_ABB_PVI-10.0_12.5_Generic.csv",
+        "INV_ABB_PVI-110_275_Generic.csv",
+        "INV_ABB_PVI-50_60_Generic.csv",
+        "INV_ABB_PVS-10_12.5_Generic.csv",
+        "INV_ABB_PVS-175_Generic.csv",
+        "INV_ABB_PVS-30-TL_Generic.csv",
+        "INV_ABB_PVS100_120_Generic.csv",
+        "INV_ABB_PVS1xx_Generic.csv",
+        "INV_ABB_PVS50_MODBUS_Generic.csv",
+        "INV_ABB_PVS800_Generic.csv",
+        "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
+        "INV_ABB_SunSpec_IM_Generic.csv",
         "INV_ABB_TRIO-50.0-TM-OUTD.csv",
-        "INV_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv",
         "INV_ABB_TRIO20-27-6.csv",
         "INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv",
         "INV_ABB_TRIO_200_276_FR.csv",
-        "OTH_ABB_Modbus_TRIO.csv",
+        "INV_ABB_TRIO_20_27_6_Generic.csv",
+        "INV_ABB_TRIO_50_Generic.csv",
+        "INV_ABB_Ultra_Inverter_Generic.csv",
+        "INV_ABB_Velux_SunSpec_Generic.csv",
+        "MET_ABB_B21_B23_B24_Generic.csv",
+        "MET_ABB_M2M_Generic.csv",
+        "MET_ABB_M4M_Generic.csv",
+        "OTH_ABB_SunSpec_PVS_Generic.csv",
         "OTH_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv",
-        "OTH_ABB_TRIO_200_276_FR.csv"
+        "OTH_ABB_Terra_AC_Charger_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.099849+00:00"
+      "indexed_at": "2026-12-05T11:52:52.913923+00:00"
     },
     {
       "document_id": "SRC-ABB-008",
@@ -380,17 +514,45 @@
         "TRIO"
       ],
       "definitions_generated": [
+        "INV_ABB_10.5_Generic.csv",
+        "INV_ABB_AURORA_CENTRAL_Generic.csv",
+        "INV_ABB_LM1_SunSpec_Generic.csv",
+        "INV_ABB_MODBUS_POWERONE_Generic.csv",
+        "INV_ABB_Modbus_ABB_Generic.csv",
+        "INV_ABB_Modbus_PRO_Generic.csv",
+        "INV_ABB_Modbus_PVI_Generic.csv",
         "INV_ABB_Modbus_TRIO.csv",
+        "INV_ABB_Modbus_Ultra_Generic.csv",
+        "INV_ABB_PRO-33.0-TL_Generic.csv",
+        "INV_ABB_PVI-10.0_12.5_Generic.csv",
+        "INV_ABB_PVI-110_275_Generic.csv",
+        "INV_ABB_PVI-50_60_Generic.csv",
+        "INV_ABB_PVS-10_12.5_Generic.csv",
+        "INV_ABB_PVS-175_Generic.csv",
+        "INV_ABB_PVS-30-TL_Generic.csv",
+        "INV_ABB_PVS100_120_Generic.csv",
+        "INV_ABB_PVS1xx_Generic.csv",
+        "INV_ABB_PVS50_MODBUS_Generic.csv",
+        "INV_ABB_PVS800_Generic.csv",
+        "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
+        "INV_ABB_SunSpec_IM_Generic.csv",
         "INV_ABB_TRIO-50.0-TM-OUTD.csv",
-        "INV_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv",
         "INV_ABB_TRIO20-27-6.csv",
         "INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv",
         "INV_ABB_TRIO_200_276_FR.csv",
-        "OTH_ABB_Modbus_TRIO.csv",
+        "INV_ABB_TRIO_20_27_6_Generic.csv",
+        "INV_ABB_TRIO_50_Generic.csv",
+        "INV_ABB_Ultra_Inverter_Generic.csv",
+        "INV_ABB_Velux_SunSpec_Generic.csv",
+        "MET_ABB_B21_B23_B24_Generic.csv",
+        "MET_ABB_M2M_Generic.csv",
+        "MET_ABB_M4M_Generic.csv",
+        "OTH_ABB_SunSpec_PVS_Generic.csv",
         "OTH_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv",
-        "OTH_ABB_TRIO_200_276_FR.csv"
+        "OTH_ABB_Terra_AC_Charger_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.100596+00:00"
+      "indexed_at": "2026-12-05T11:52:52.914943+00:00"
     },
     {
       "document_id": "SRC-ABB-009",
@@ -414,17 +576,45 @@
         "TRIO"
       ],
       "definitions_generated": [
+        "INV_ABB_10.5_Generic.csv",
+        "INV_ABB_AURORA_CENTRAL_Generic.csv",
+        "INV_ABB_LM1_SunSpec_Generic.csv",
+        "INV_ABB_MODBUS_POWERONE_Generic.csv",
+        "INV_ABB_Modbus_ABB_Generic.csv",
+        "INV_ABB_Modbus_PRO_Generic.csv",
+        "INV_ABB_Modbus_PVI_Generic.csv",
         "INV_ABB_Modbus_TRIO.csv",
+        "INV_ABB_Modbus_Ultra_Generic.csv",
+        "INV_ABB_PRO-33.0-TL_Generic.csv",
+        "INV_ABB_PVI-10.0_12.5_Generic.csv",
+        "INV_ABB_PVI-110_275_Generic.csv",
+        "INV_ABB_PVI-50_60_Generic.csv",
+        "INV_ABB_PVS-10_12.5_Generic.csv",
+        "INV_ABB_PVS-175_Generic.csv",
+        "INV_ABB_PVS-30-TL_Generic.csv",
+        "INV_ABB_PVS100_120_Generic.csv",
+        "INV_ABB_PVS1xx_Generic.csv",
+        "INV_ABB_PVS50_MODBUS_Generic.csv",
+        "INV_ABB_PVS800_Generic.csv",
+        "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
+        "INV_ABB_SunSpec_IM_Generic.csv",
         "INV_ABB_TRIO-50.0-TM-OUTD.csv",
-        "INV_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv",
         "INV_ABB_TRIO20-27-6.csv",
         "INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv",
         "INV_ABB_TRIO_200_276_FR.csv",
-        "OTH_ABB_Modbus_TRIO.csv",
+        "INV_ABB_TRIO_20_27_6_Generic.csv",
+        "INV_ABB_TRIO_50_Generic.csv",
+        "INV_ABB_Ultra_Inverter_Generic.csv",
+        "INV_ABB_Velux_SunSpec_Generic.csv",
+        "MET_ABB_B21_B23_B24_Generic.csv",
+        "MET_ABB_M2M_Generic.csv",
+        "MET_ABB_M4M_Generic.csv",
+        "OTH_ABB_SunSpec_PVS_Generic.csv",
         "OTH_ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.csv",
-        "OTH_ABB_TRIO_200_276_FR.csv"
+        "OTH_ABB_Terra_AC_Charger_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.101636+00:00"
+      "indexed_at": "2026-12-05T11:52:52.915949+00:00"
     },
     {
       "document_id": "SRC-ABB-010",
@@ -448,12 +638,42 @@
         "ULTRA"
       ],
       "definitions_generated": [
+        "INV_ABB_10.5_Generic.csv",
+        "INV_ABB_AURORA_CENTRAL_Generic.csv",
+        "INV_ABB_LM1_SunSpec_Generic.csv",
+        "INV_ABB_MODBUS_POWERONE_Generic.csv",
         "INV_ABB_MODBUS_POWERONE_Ultra_Inverter_Module.csv",
+        "INV_ABB_Modbus_ABB_Generic.csv",
+        "INV_ABB_Modbus_PRO_Generic.csv",
+        "INV_ABB_Modbus_PVI_Generic.csv",
+        "INV_ABB_Modbus_Ultra_Generic.csv",
         "INV_ABB_Modbus_Ultra_Module.csv",
+        "INV_ABB_PRO-33.0-TL_Generic.csv",
+        "INV_ABB_PVI-10.0_12.5_Generic.csv",
+        "INV_ABB_PVI-110_275_Generic.csv",
+        "INV_ABB_PVI-50_60_Generic.csv",
+        "INV_ABB_PVS-10_12.5_Generic.csv",
+        "INV_ABB_PVS-175_Generic.csv",
+        "INV_ABB_PVS-30-TL_Generic.csv",
+        "INV_ABB_PVS100_120_Generic.csv",
+        "INV_ABB_PVS1xx_Generic.csv",
+        "INV_ABB_PVS50_MODBUS_Generic.csv",
+        "INV_ABB_PVS800_Generic.csv",
+        "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
+        "INV_ABB_SunSpec_IM_Generic.csv",
+        "INV_ABB_TRIO_20_27_6_Generic.csv",
+        "INV_ABB_TRIO_50_Generic.csv",
+        "INV_ABB_Ultra_Inverter_Generic.csv",
         "INV_ABB_Ultra_Inverter_Module.csv",
-        "OTH_ABB_Modbus_Ultra_Module.csv"
+        "INV_ABB_Velux_SunSpec_Generic.csv",
+        "MET_ABB_B21_B23_B24_Generic.csv",
+        "MET_ABB_M2M_Generic.csv",
+        "MET_ABB_M4M_Generic.csv",
+        "OTH_ABB_SunSpec_PVS_Generic.csv",
+        "OTH_ABB_Terra_AC_Charger_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.102299+00:00"
+      "indexed_at": "2026-12-05T11:52:52.915949+00:00"
     },
     {
       "document_id": "SRC-ABB-011",
@@ -477,14 +697,39 @@
         "VSN700"
       ],
       "definitions_generated": [
-        "INV_ABB_10.0_et_12.5_ABB_PVIMODBUS.csv",
-        "INV_ABB_10.5.csv",
-        "INV_ABB_5583-CHEVALIERP2_SunSpec_inverter_ABB_3Q4200_2117B_modbusRTU.csv",
-        "INV_ABB_AURORA_CENTRAL.csv",
-        "INV_ABB_LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv",
-        "INV_ABB_MODBUS_POWERONE_Ultra_Inverter_Module.csv"
+        "INV_ABB_10.5_Generic.csv",
+        "INV_ABB_AURORA_CENTRAL_Generic.csv",
+        "INV_ABB_LM1_SunSpec_Generic.csv",
+        "INV_ABB_MODBUS_POWERONE_Generic.csv",
+        "INV_ABB_Modbus_ABB_Generic.csv",
+        "INV_ABB_Modbus_PRO_Generic.csv",
+        "INV_ABB_Modbus_PVI_Generic.csv",
+        "INV_ABB_Modbus_Ultra_Generic.csv",
+        "INV_ABB_PRO-33.0-TL_Generic.csv",
+        "INV_ABB_PVI-10.0_12.5_Generic.csv",
+        "INV_ABB_PVI-110_275_Generic.csv",
+        "INV_ABB_PVI-50_60_Generic.csv",
+        "INV_ABB_PVS-10_12.5_Generic.csv",
+        "INV_ABB_PVS-175_Generic.csv",
+        "INV_ABB_PVS-30-TL_Generic.csv",
+        "INV_ABB_PVS100_120_Generic.csv",
+        "INV_ABB_PVS1xx_Generic.csv",
+        "INV_ABB_PVS50_MODBUS_Generic.csv",
+        "INV_ABB_PVS800_Generic.csv",
+        "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
+        "INV_ABB_SunSpec_IM_Generic.csv",
+        "INV_ABB_TRIO_20_27_6_Generic.csv",
+        "INV_ABB_TRIO_50_Generic.csv",
+        "INV_ABB_Ultra_Inverter_Generic.csv",
+        "INV_ABB_Velux_SunSpec_Generic.csv",
+        "MET_ABB_B21_B23_B24_Generic.csv",
+        "MET_ABB_M2M_Generic.csv",
+        "MET_ABB_M4M_Generic.csv",
+        "OTH_ABB_SunSpec_PVS_Generic.csv",
+        "OTH_ABB_Terra_AC_Charger_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.103604+00:00"
+      "indexed_at": "2026-12-05T11:52:52.917964+00:00"
     },
     {
       "document_id": "SRC-ABB-012",
@@ -508,11 +753,42 @@
         "B21 B23 B24"
       ],
       "definitions_generated": [
+        "INV_ABB_10.5_Generic.csv",
+        "INV_ABB_AURORA_CENTRAL_Generic.csv",
+        "INV_ABB_LM1_SunSpec_Generic.csv",
+        "INV_ABB_MODBUS_POWERONE_Generic.csv",
+        "INV_ABB_Modbus_ABB_Generic.csv",
+        "INV_ABB_Modbus_PRO_Generic.csv",
+        "INV_ABB_Modbus_PVI_Generic.csv",
+        "INV_ABB_Modbus_Ultra_Generic.csv",
+        "INV_ABB_PRO-33.0-TL_Generic.csv",
+        "INV_ABB_PVI-10.0_12.5_Generic.csv",
+        "INV_ABB_PVI-110_275_Generic.csv",
+        "INV_ABB_PVI-50_60_Generic.csv",
+        "INV_ABB_PVS-10_12.5_Generic.csv",
+        "INV_ABB_PVS-175_Generic.csv",
+        "INV_ABB_PVS-30-TL_Generic.csv",
+        "INV_ABB_PVS100_120_Generic.csv",
+        "INV_ABB_PVS1xx_Generic.csv",
+        "INV_ABB_PVS50_MODBUS_Generic.csv",
+        "INV_ABB_PVS800_Generic.csv",
+        "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
+        "INV_ABB_SunSpec_IM_Generic.csv",
+        "INV_ABB_TRIO_20_27_6_Generic.csv",
+        "INV_ABB_TRIO_50_Generic.csv",
+        "INV_ABB_Ultra_Inverter_Generic.csv",
+        "INV_ABB_Velux_SunSpec_Generic.csv",
         "MET_ABB_B21-B23-B24.csv",
         "MET_ABB_B21_B23_B24.csv",
-        "MET_ABB_Modbus_mapping_Meter_ABB_B21.csv"
+        "MET_ABB_B21_B23_B24_Generic.csv",
+        "MET_ABB_M2M_Generic.csv",
+        "MET_ABB_M4M_Generic.csv",
+        "MET_ABB_Modbus_mapping_Meter_ABB_B21.csv",
+        "OTH_ABB_SunSpec_PVS_Generic.csv",
+        "OTH_ABB_Terra_AC_Charger_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.105116+00:00"
+      "indexed_at": "2026-12-05T11:52:52.920047+00:00"
     },
     {
       "document_id": "SRC-ABB-013",
@@ -536,11 +812,42 @@
         "B21 B23 B24"
       ],
       "definitions_generated": [
+        "INV_ABB_10.5_Generic.csv",
+        "INV_ABB_AURORA_CENTRAL_Generic.csv",
+        "INV_ABB_LM1_SunSpec_Generic.csv",
+        "INV_ABB_MODBUS_POWERONE_Generic.csv",
+        "INV_ABB_Modbus_ABB_Generic.csv",
+        "INV_ABB_Modbus_PRO_Generic.csv",
+        "INV_ABB_Modbus_PVI_Generic.csv",
+        "INV_ABB_Modbus_Ultra_Generic.csv",
+        "INV_ABB_PRO-33.0-TL_Generic.csv",
+        "INV_ABB_PVI-10.0_12.5_Generic.csv",
+        "INV_ABB_PVI-110_275_Generic.csv",
+        "INV_ABB_PVI-50_60_Generic.csv",
+        "INV_ABB_PVS-10_12.5_Generic.csv",
+        "INV_ABB_PVS-175_Generic.csv",
+        "INV_ABB_PVS-30-TL_Generic.csv",
+        "INV_ABB_PVS100_120_Generic.csv",
+        "INV_ABB_PVS1xx_Generic.csv",
+        "INV_ABB_PVS50_MODBUS_Generic.csv",
+        "INV_ABB_PVS800_Generic.csv",
+        "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
+        "INV_ABB_SunSpec_IM_Generic.csv",
+        "INV_ABB_TRIO_20_27_6_Generic.csv",
+        "INV_ABB_TRIO_50_Generic.csv",
+        "INV_ABB_Ultra_Inverter_Generic.csv",
+        "INV_ABB_Velux_SunSpec_Generic.csv",
         "MET_ABB_B21-B23-B24.csv",
         "MET_ABB_B21_B23_B24.csv",
-        "MET_ABB_Modbus_mapping_Meter_ABB_B21.csv"
+        "MET_ABB_B21_B23_B24_Generic.csv",
+        "MET_ABB_M2M_Generic.csv",
+        "MET_ABB_M4M_Generic.csv",
+        "MET_ABB_Modbus_mapping_Meter_ABB_B21.csv",
+        "OTH_ABB_SunSpec_PVS_Generic.csv",
+        "OTH_ABB_Terra_AC_Charger_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.105298+00:00"
+      "indexed_at": "2026-12-05T11:52:52.920047+00:00"
     },
     {
       "document_id": "SRC-ABB-014",
@@ -564,11 +871,41 @@
         "M4M"
       ],
       "definitions_generated": [
+        "INV_ABB_10.5_Generic.csv",
+        "INV_ABB_AURORA_CENTRAL_Generic.csv",
+        "INV_ABB_LM1_SunSpec_Generic.csv",
+        "INV_ABB_MODBUS_POWERONE_Generic.csv",
+        "INV_ABB_Modbus_ABB_Generic.csv",
+        "INV_ABB_Modbus_PRO_Generic.csv",
+        "INV_ABB_Modbus_PVI_Generic.csv",
+        "INV_ABB_Modbus_Ultra_Generic.csv",
+        "INV_ABB_PRO-33.0-TL_Generic.csv",
+        "INV_ABB_PVI-10.0_12.5_Generic.csv",
+        "INV_ABB_PVI-110_275_Generic.csv",
+        "INV_ABB_PVI-50_60_Generic.csv",
+        "INV_ABB_PVS-10_12.5_Generic.csv",
+        "INV_ABB_PVS-175_Generic.csv",
+        "INV_ABB_PVS-30-TL_Generic.csv",
+        "INV_ABB_PVS100_120_Generic.csv",
+        "INV_ABB_PVS1xx_Generic.csv",
+        "INV_ABB_PVS50_MODBUS_Generic.csv",
+        "INV_ABB_PVS800_Generic.csv",
+        "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
+        "INV_ABB_SunSpec_IM_Generic.csv",
+        "INV_ABB_TRIO_20_27_6_Generic.csv",
+        "INV_ABB_TRIO_50_Generic.csv",
+        "INV_ABB_Ultra_Inverter_Generic.csv",
+        "INV_ABB_Velux_SunSpec_Generic.csv",
+        "MET_ABB_B21_B23_B24_Generic.csv",
+        "MET_ABB_M2M_Generic.csv",
         "MET_ABB_M4M.csv",
-        "MET_ABB_M4M_NetworkAnalyzer.csv",
-        "OTH_ABB_M4M_Modbus_map_-_v.1.3N.csv"
+        "MET_ABB_M4M_Generic.csv",
+        "OTH_ABB_M4M_Modbus_map_-_v.1.3N.csv",
+        "OTH_ABB_SunSpec_PVS_Generic.csv",
+        "OTH_ABB_Terra_AC_Charger_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.116547+00:00"
+      "indexed_at": "2026-12-05T11:52:52.932551+00:00"
     },
     {
       "document_id": "SRC-ABB-015",
@@ -592,11 +929,41 @@
         "M4M"
       ],
       "definitions_generated": [
+        "INV_ABB_10.5_Generic.csv",
+        "INV_ABB_AURORA_CENTRAL_Generic.csv",
+        "INV_ABB_LM1_SunSpec_Generic.csv",
+        "INV_ABB_MODBUS_POWERONE_Generic.csv",
+        "INV_ABB_Modbus_ABB_Generic.csv",
+        "INV_ABB_Modbus_PRO_Generic.csv",
+        "INV_ABB_Modbus_PVI_Generic.csv",
+        "INV_ABB_Modbus_Ultra_Generic.csv",
+        "INV_ABB_PRO-33.0-TL_Generic.csv",
+        "INV_ABB_PVI-10.0_12.5_Generic.csv",
+        "INV_ABB_PVI-110_275_Generic.csv",
+        "INV_ABB_PVI-50_60_Generic.csv",
+        "INV_ABB_PVS-10_12.5_Generic.csv",
+        "INV_ABB_PVS-175_Generic.csv",
+        "INV_ABB_PVS-30-TL_Generic.csv",
+        "INV_ABB_PVS100_120_Generic.csv",
+        "INV_ABB_PVS1xx_Generic.csv",
+        "INV_ABB_PVS50_MODBUS_Generic.csv",
+        "INV_ABB_PVS800_Generic.csv",
+        "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
+        "INV_ABB_SunSpec_IM_Generic.csv",
+        "INV_ABB_TRIO_20_27_6_Generic.csv",
+        "INV_ABB_TRIO_50_Generic.csv",
+        "INV_ABB_Ultra_Inverter_Generic.csv",
+        "INV_ABB_Velux_SunSpec_Generic.csv",
+        "MET_ABB_B21_B23_B24_Generic.csv",
+        "MET_ABB_M2M_Generic.csv",
         "MET_ABB_M4M.csv",
-        "MET_ABB_M4M_NetworkAnalyzer.csv",
-        "OTH_ABB_M4M_Modbus_map_-_v.1.3N.csv"
+        "MET_ABB_M4M_Generic.csv",
+        "OTH_ABB_M4M_Modbus_map_-_v.1.3N.csv",
+        "OTH_ABB_SunSpec_PVS_Generic.csv",
+        "OTH_ABB_Terra_AC_Charger_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.116932+00:00"
+      "indexed_at": "2026-12-05T11:52:52.933532+00:00"
     },
     {
       "document_id": "SRC-ABB-016",
@@ -620,14 +987,39 @@
         "VSN800"
       ],
       "definitions_generated": [
-        "INV_ABB_10.0_et_12.5_ABB_PVIMODBUS.csv",
-        "INV_ABB_10.5.csv",
-        "INV_ABB_5583-CHEVALIERP2_SunSpec_inverter_ABB_3Q4200_2117B_modbusRTU.csv",
-        "INV_ABB_AURORA_CENTRAL.csv",
-        "INV_ABB_LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv",
-        "INV_ABB_MODBUS_POWERONE_Ultra_Inverter_Module.csv"
+        "INV_ABB_10.5_Generic.csv",
+        "INV_ABB_AURORA_CENTRAL_Generic.csv",
+        "INV_ABB_LM1_SunSpec_Generic.csv",
+        "INV_ABB_MODBUS_POWERONE_Generic.csv",
+        "INV_ABB_Modbus_ABB_Generic.csv",
+        "INV_ABB_Modbus_PRO_Generic.csv",
+        "INV_ABB_Modbus_PVI_Generic.csv",
+        "INV_ABB_Modbus_Ultra_Generic.csv",
+        "INV_ABB_PRO-33.0-TL_Generic.csv",
+        "INV_ABB_PVI-10.0_12.5_Generic.csv",
+        "INV_ABB_PVI-110_275_Generic.csv",
+        "INV_ABB_PVI-50_60_Generic.csv",
+        "INV_ABB_PVS-10_12.5_Generic.csv",
+        "INV_ABB_PVS-175_Generic.csv",
+        "INV_ABB_PVS-30-TL_Generic.csv",
+        "INV_ABB_PVS100_120_Generic.csv",
+        "INV_ABB_PVS1xx_Generic.csv",
+        "INV_ABB_PVS50_MODBUS_Generic.csv",
+        "INV_ABB_PVS800_Generic.csv",
+        "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_SUNSPEC_PVS1xx_Generic.csv",
+        "INV_ABB_SunSpec_IM_Generic.csv",
+        "INV_ABB_TRIO_20_27_6_Generic.csv",
+        "INV_ABB_TRIO_50_Generic.csv",
+        "INV_ABB_Ultra_Inverter_Generic.csv",
+        "INV_ABB_Velux_SunSpec_Generic.csv",
+        "MET_ABB_B21_B23_B24_Generic.csv",
+        "MET_ABB_M2M_Generic.csv",
+        "MET_ABB_M4M_Generic.csv",
+        "OTH_ABB_SunSpec_PVS_Generic.csv",
+        "OTH_ABB_Terra_AC_Charger_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.118321+00:00"
+      "indexed_at": "2026-12-05T11:52:52.934800+00:00"
     },
     {
       "document_id": "SRC-ACR-001",
@@ -651,9 +1043,10 @@
         "DTSD1352"
       ],
       "definitions_generated": [
-        "MET_Acrel_DTSD1352.csv"
+        "MET_Acrel_DTSD1352.csv",
+        "MET_Acrel_DTSD1352_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.119562+00:00"
+      "indexed_at": "2026-12-05T11:52:52.936454+00:00"
     },
     {
       "document_id": "SRC-CAR-001",
@@ -677,10 +1070,19 @@
         "EM111 EM112"
       ],
       "definitions_generated": [
+        "MET_CarloGavazzi_72RVV23XOSX_Generic.csv",
         "MET_CarloGavazzi_EM111.csv",
-        "MET_CarloGavazzi_EM112.csv"
+        "MET_CarloGavazzi_EM11x_ET11x_Generic.csv",
+        "MET_CarloGavazzi_EM210_Generic.csv",
+        "MET_CarloGavazzi_EM21_Generic.csv",
+        "MET_CarloGavazzi_EM24_EM300_Generic.csv",
+        "MET_CarloGavazzi_EM271_Generic.csv",
+        "MET_CarloGavazzi_EM3xx_ET3xx_Generic.csv",
+        "MET_CarloGavazzi_EM530_EM540_Generic.csv",
+        "MET_CarloGavazzi_WM15_Generic.csv",
+        "MET_CarloGavazzi_WM20_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.120260+00:00"
+      "indexed_at": "2026-12-05T11:52:52.937555+00:00"
     },
     {
       "document_id": "SRC-CAR-002",
@@ -704,10 +1106,18 @@
         "EM210"
       ],
       "definitions_generated": [
-        "MET_CarloGavazzi_EM210.csv",
-        "MET_CarloGavazzi_EM210_MV.csv"
+        "MET_CarloGavazzi_72RVV23XOSX_Generic.csv",
+        "MET_CarloGavazzi_EM11x_ET11x_Generic.csv",
+        "MET_CarloGavazzi_EM210_Generic.csv",
+        "MET_CarloGavazzi_EM21_Generic.csv",
+        "MET_CarloGavazzi_EM24_EM300_Generic.csv",
+        "MET_CarloGavazzi_EM271_Generic.csv",
+        "MET_CarloGavazzi_EM3xx_ET3xx_Generic.csv",
+        "MET_CarloGavazzi_EM530_EM540_Generic.csv",
+        "MET_CarloGavazzi_WM15_Generic.csv",
+        "MET_CarloGavazzi_WM20_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.120770+00:00"
+      "indexed_at": "2026-12-05T11:52:52.937555+00:00"
     },
     {
       "document_id": "SRC-CAR-003",
@@ -731,11 +1141,20 @@
         "EM24"
       ],
       "definitions_generated": [
+        "MET_CarloGavazzi_72RVV23XOSX_Generic.csv",
+        "MET_CarloGavazzi_EM11x_ET11x_Generic.csv",
+        "MET_CarloGavazzi_EM210_Generic.csv",
+        "MET_CarloGavazzi_EM21_Generic.csv",
         "MET_CarloGavazzi_EM24.csv",
         "MET_CarloGavazzi_EM24_EM300.csv",
-        "OTH_CarloGavazzi_EM24.csv"
+        "MET_CarloGavazzi_EM24_EM300_Generic.csv",
+        "MET_CarloGavazzi_EM271_Generic.csv",
+        "MET_CarloGavazzi_EM3xx_ET3xx_Generic.csv",
+        "MET_CarloGavazzi_EM530_EM540_Generic.csv",
+        "MET_CarloGavazzi_WM15_Generic.csv",
+        "MET_CarloGavazzi_WM20_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.121411+00:00"
+      "indexed_at": "2026-12-05T11:52:52.938559+00:00"
     },
     {
       "document_id": "SRC-CAR-004",
@@ -759,9 +1178,18 @@
         "EM271"
       ],
       "definitions_generated": [
-        "MET_CarloGavazzi_EM271.csv"
+        "MET_CarloGavazzi_72RVV23XOSX_Generic.csv",
+        "MET_CarloGavazzi_EM11x_ET11x_Generic.csv",
+        "MET_CarloGavazzi_EM210_Generic.csv",
+        "MET_CarloGavazzi_EM21_Generic.csv",
+        "MET_CarloGavazzi_EM24_EM300_Generic.csv",
+        "MET_CarloGavazzi_EM271_Generic.csv",
+        "MET_CarloGavazzi_EM3xx_ET3xx_Generic.csv",
+        "MET_CarloGavazzi_EM530_EM540_Generic.csv",
+        "MET_CarloGavazzi_WM15_Generic.csv",
+        "MET_CarloGavazzi_WM20_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.121705+00:00"
+      "indexed_at": "2026-12-05T11:52:52.938559+00:00"
     },
     {
       "document_id": "SRC-CAR-005",
@@ -785,10 +1213,19 @@
         "EM330 EM340"
       ],
       "definitions_generated": [
+        "MET_CarloGavazzi_72RVV23XOSX_Generic.csv",
+        "MET_CarloGavazzi_EM11x_ET11x_Generic.csv",
+        "MET_CarloGavazzi_EM210_Generic.csv",
+        "MET_CarloGavazzi_EM21_Generic.csv",
+        "MET_CarloGavazzi_EM24_EM300_Generic.csv",
+        "MET_CarloGavazzi_EM271_Generic.csv",
         "MET_CarloGavazzi_EM330.csv",
-        "MET_CarloGavazzi_EM340.csv"
+        "MET_CarloGavazzi_EM3xx_ET3xx_Generic.csv",
+        "MET_CarloGavazzi_EM530_EM540_Generic.csv",
+        "MET_CarloGavazzi_WM15_Generic.csv",
+        "MET_CarloGavazzi_WM20_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.122234+00:00"
+      "indexed_at": "2026-12-05T11:52:52.938559+00:00"
     },
     {
       "document_id": "SRC-CAR-006",
@@ -812,10 +1249,18 @@
         "EM530 EM540"
       ],
       "definitions_generated": [
-        "MET_CarloGavazzi_EM530.csv",
-        "MET_CarloGavazzi_EM540.csv"
+        "MET_CarloGavazzi_72RVV23XOSX_Generic.csv",
+        "MET_CarloGavazzi_EM11x_ET11x_Generic.csv",
+        "MET_CarloGavazzi_EM210_Generic.csv",
+        "MET_CarloGavazzi_EM21_Generic.csv",
+        "MET_CarloGavazzi_EM24_EM300_Generic.csv",
+        "MET_CarloGavazzi_EM271_Generic.csv",
+        "MET_CarloGavazzi_EM3xx_ET3xx_Generic.csv",
+        "MET_CarloGavazzi_EM530_EM540_Generic.csv",
+        "MET_CarloGavazzi_WM15_Generic.csv",
+        "MET_CarloGavazzi_WM20_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.122996+00:00"
+      "indexed_at": "2026-12-05T11:52:52.940162+00:00"
     },
     {
       "document_id": "SRC-CAR-007",
@@ -839,9 +1284,18 @@
         "WM15"
       ],
       "definitions_generated": [
-        "MET_CarloGavazzi_WM15.csv"
+        "MET_CarloGavazzi_72RVV23XOSX_Generic.csv",
+        "MET_CarloGavazzi_EM11x_ET11x_Generic.csv",
+        "MET_CarloGavazzi_EM210_Generic.csv",
+        "MET_CarloGavazzi_EM21_Generic.csv",
+        "MET_CarloGavazzi_EM24_EM300_Generic.csv",
+        "MET_CarloGavazzi_EM271_Generic.csv",
+        "MET_CarloGavazzi_EM3xx_ET3xx_Generic.csv",
+        "MET_CarloGavazzi_EM530_EM540_Generic.csv",
+        "MET_CarloGavazzi_WM15_Generic.csv",
+        "MET_CarloGavazzi_WM20_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.123797+00:00"
+      "indexed_at": "2026-12-05T11:52:52.941263+00:00"
     },
     {
       "document_id": "SRC-CAR-008",
@@ -865,9 +1319,19 @@
         "WM20"
       ],
       "definitions_generated": [
-        "MET_CarloGavazzi_WM20.csv"
+        "MET_CarloGavazzi_72RVV23XOSX_Generic.csv",
+        "MET_CarloGavazzi_EM11x_ET11x_Generic.csv",
+        "MET_CarloGavazzi_EM210_Generic.csv",
+        "MET_CarloGavazzi_EM21_Generic.csv",
+        "MET_CarloGavazzi_EM24_EM300_Generic.csv",
+        "MET_CarloGavazzi_EM271_Generic.csv",
+        "MET_CarloGavazzi_EM3xx_ET3xx_Generic.csv",
+        "MET_CarloGavazzi_EM530_EM540_Generic.csv",
+        "MET_CarloGavazzi_WM15_Generic.csv",
+        "MET_CarloGavazzi_WM20.csv",
+        "MET_CarloGavazzi_WM20_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.124422+00:00"
+      "indexed_at": "2026-12-05T11:52:52.941263+00:00"
     },
     {
       "document_id": "SRC-CAR-009",
@@ -891,9 +1355,18 @@
         "WM50"
       ],
       "definitions_generated": [
-        "MET_CarloGavazzi_WM50.csv"
+        "MET_CarloGavazzi_72RVV23XOSX_Generic.csv",
+        "MET_CarloGavazzi_EM11x_ET11x_Generic.csv",
+        "MET_CarloGavazzi_EM210_Generic.csv",
+        "MET_CarloGavazzi_EM21_Generic.csv",
+        "MET_CarloGavazzi_EM24_EM300_Generic.csv",
+        "MET_CarloGavazzi_EM271_Generic.csv",
+        "MET_CarloGavazzi_EM3xx_ET3xx_Generic.csv",
+        "MET_CarloGavazzi_EM530_EM540_Generic.csv",
+        "MET_CarloGavazzi_WM15_Generic.csv",
+        "MET_CarloGavazzi_WM20_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.125587+00:00"
+      "indexed_at": "2026-12-05T11:52:52.942263+00:00"
     },
     {
       "document_id": "SRC-CHI-001",
@@ -917,13 +1390,12 @@
         "CPS 100 125K"
       ],
       "definitions_generated": [
-        "MET_Chint_DDSU666.csv",
-        "MET_Chint_DTSU666-H.csv",
-        "MET_Chint_DTSU666.csv",
-        "MET_Chint_Power_CHINT_DTSU.csv",
-        "OTH_Chint_Power_CHINT_IO_NM8N-MCCB.csv"
+        "MET_Chint_DDSU666_Generic.csv",
+        "MET_Chint_DTSU666_Generic.csv",
+        "MET_Chint_DTSU666_H_Generic.csv",
+        "OTH_Chint_NM8N_MCCB_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.126888+00:00"
+      "indexed_at": "2026-12-05T11:52:52.944391+00:00"
     },
     {
       "document_id": "SRC-CHI-002",
@@ -947,13 +1419,12 @@
         "CPS 275K"
       ],
       "definitions_generated": [
-        "MET_Chint_DDSU666.csv",
-        "MET_Chint_DTSU666-H.csv",
-        "MET_Chint_DTSU666.csv",
-        "MET_Chint_Power_CHINT_DTSU.csv",
-        "OTH_Chint_Power_CHINT_IO_NM8N-MCCB.csv"
+        "MET_Chint_DDSU666_Generic.csv",
+        "MET_Chint_DTSU666_Generic.csv",
+        "MET_Chint_DTSU666_H_Generic.csv",
+        "OTH_Chint_NM8N_MCCB_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.127896+00:00"
+      "indexed_at": "2026-12-05T11:52:52.945399+00:00"
     },
     {
       "document_id": "SRC-CHI-003",
@@ -977,13 +1448,12 @@
         "CPS 50 60K"
       ],
       "definitions_generated": [
-        "MET_Chint_DDSU666.csv",
-        "MET_Chint_DTSU666-H.csv",
-        "MET_Chint_DTSU666.csv",
-        "MET_Chint_Power_CHINT_DTSU.csv",
-        "OTH_Chint_Power_CHINT_IO_NM8N-MCCB.csv"
+        "MET_Chint_DDSU666_Generic.csv",
+        "MET_Chint_DTSU666_Generic.csv",
+        "MET_Chint_DTSU666_H_Generic.csv",
+        "OTH_Chint_NM8N_MCCB_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.129046+00:00"
+      "indexed_at": "2026-12-05T11:52:52.945904+00:00"
     },
     {
       "document_id": "SRC-CHI-004",
@@ -1007,13 +1477,12 @@
         "CPS General"
       ],
       "definitions_generated": [
-        "MET_Chint_DDSU666.csv",
-        "MET_Chint_DTSU666-H.csv",
-        "MET_Chint_DTSU666.csv",
-        "MET_Chint_Power_CHINT_DTSU.csv",
-        "OTH_Chint_Power_CHINT_IO_NM8N-MCCB.csv"
+        "MET_Chint_DDSU666_Generic.csv",
+        "MET_Chint_DTSU666_Generic.csv",
+        "MET_Chint_DTSU666_H_Generic.csv",
+        "OTH_Chint_NM8N_MCCB_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.130909+00:00"
+      "indexed_at": "2026-12-05T11:52:52.948010+00:00"
     },
     {
       "document_id": "SRC-CHI-005",
@@ -1037,10 +1506,14 @@
         "DTSU666"
       ],
       "definitions_generated": [
+        "MET_Chint_DDSU666_Generic.csv",
         "MET_Chint_DTSU666-H.csv",
-        "MET_Chint_DTSU666.csv"
+        "MET_Chint_DTSU666.csv",
+        "MET_Chint_DTSU666_Generic.csv",
+        "MET_Chint_DTSU666_H_Generic.csv",
+        "OTH_Chint_NM8N_MCCB_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.131933+00:00"
+      "indexed_at": "2026-12-05T11:52:52.948010+00:00"
     },
     {
       "document_id": "SRC-CYB-001",
@@ -1064,10 +1537,15 @@
         "CPSPV"
       ],
       "definitions_generated": [
-        "INV_Cyberpower_CPSPV120K-140K.csv",
-        "INV_Cyberpower_GENERIC.csv"
+        "INV_CyberPower_1-Phase_Generic.csv",
+        "INV_CyberPower_3-Phases_Generic.csv",
+        "INV_CyberPower_50000ETL_Generic.csv",
+        "INV_CyberPower_CPSHB6000_Generic.csv",
+        "INV_CyberPower_CPSPV120K_140K_Generic.csv",
+        "INV_CyberPower_GENERIC_Generic.csv",
+        "OTH_CyberPower_Cyberpower3Ph_50000ETL_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.133496+00:00"
+      "indexed_at": "2026-12-05T11:52:52.950009+00:00"
     },
     {
       "document_id": "SRC-DEL-001",
@@ -1091,14 +1569,33 @@
         "RPI M"
       ],
       "definitions_generated": [
+        "INV_Delta_1043_Ur_Generic.csv",
         "INV_Delta_1043_Ur_PM_SunSpec_inverter_Delta_RPI-M88H_modbusRTU.csv",
+        "INV_Delta_2962CASTELSOLTISNERATPM_Delta_Generic.csv",
         "INV_Delta_2962CASTELSOLTISNERATPM_Delta_RPI-M88H.csv",
+        "INV_Delta_6409FORSANS_SunSpec_Generic.csv",
+        "INV_Delta_866LABATJ173PM_Delta_Generic.csv",
         "INV_Delta_866LABATJ173PM_Delta_RPI-M88H.csv",
+        "INV_Delta_AIMAR11_inverter_Generic.csv",
+        "INV_Delta_MARKET_SunSpec_Generic.csv",
+        "INV_Delta_MODBUS_DELTA_Generic.csv",
         "INV_Delta_SunSpec_Inverter_Delta_RPI-M88H_modbusRTU.csv",
-        "OTH_Delta_2962CASTELSOLTISNERATPM_Delta_RPI-M88H.csv",
-        "OTH_Delta_866LABATJ173PM_Delta_RPI-M88H.csv"
+        "INV_Delta_SunSpec_Inverter_Generic.csv",
+        "INV_Delta_Sunspec_Generic.csv",
+        "INV_Delta_Sunspec_Light_Generic.csv",
+        "OTH_Delta_ConfigModel_Generic.csv",
+        "OTH_Delta_M100A_280_Generic.csv",
+        "OTH_Delta_M15A-flex_COM115_Generic.csv",
+        "OTH_Delta_M30A_COM147_Generic.csv",
+        "OTH_Delta_M50A_COM139_Generic.csv",
+        "OTH_Delta_M70A_COM01.20_Generic.csv",
+        "OTH_Delta_Sunspec_forM30-50AandM88H_Generic.csv",
+        "OTH_Delta_Sunspec_protocol_Generic.csv",
+        "OTH_Delta_TechniqueSolaire_INI_Generic.csv",
+        "OTH_Delta_protocol_v1.11_Generic.csv",
+        "OTH_Delta_protocol_v1_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.134822+00:00"
+      "indexed_at": "2026-12-05T11:52:52.951005+00:00"
     },
     {
       "document_id": "SRC-DEL-002",
@@ -1122,27 +1619,72 @@
         "SunSpec"
       ],
       "definitions_generated": [
+        "INV_Delta_1043_Ur_Generic.csv",
         "INV_Delta_1043_Ur_PM_SunSpec_inverter_Delta_RPI-M88H_modbusRTU.csv",
+        "INV_Delta_2962CASTELSOLTISNERATPM_Delta_Generic.csv",
+        "INV_Delta_6409FORSANS_SunSpec_Generic.csv",
         "INV_Delta_6409FORSANS_SunSpec_inverter_Delta_M50A_260_01.14_modbusRTU_M50AFLEX.csv",
+        "INV_Delta_866LABATJ173PM_Delta_Generic.csv",
+        "INV_Delta_AIMAR11_inverter_Generic.csv",
+        "INV_Delta_MARKET_SunSpec_Generic.csv",
         "INV_Delta_MARKET_SunSpec_inverter_Delta_M70A_260_01.28_modbusRTU.csv",
+        "INV_Delta_MODBUS_DELTA_Generic.csv",
         "INV_Delta_MODBUS_DELTA_M15A_Flex_Sunspec.csv",
         "INV_Delta_MODBUS_DELTA_M88H-COM1.20-Sunspec.csv",
         "INV_Delta_SunSpec_Inverter_Delta_RPI-M88H_modbusRTU.csv",
+        "INV_Delta_SunSpec_Inverter_Generic.csv",
+        "INV_Delta_Sunspec_Generic.csv",
         "INV_Delta_Sunspec_Light.csv",
-        "INV_Delta_Sunspec_V1.20.csv",
-        "OTH_Delta_MODBUS_DELTA_M15A_Flex_Sunspec.csv",
-        "OTH_Delta_MODBUS_DELTA_M88H-COM1.20-Sunspec.csv",
+        "INV_Delta_Sunspec_Light_Generic.csv",
+        "OTH_Delta_ConfigModel_Generic.csv",
+        "OTH_Delta_M100A_280_Generic.csv",
+        "OTH_Delta_M15A-flex_COM115_Generic.csv",
+        "OTH_Delta_M30A_COM147_Generic.csv",
+        "OTH_Delta_M50A_COM139_Generic.csv",
+        "OTH_Delta_M70A_COM01.20_Generic.csv",
         "OTH_Delta_SunSpec-Delta_ed00_adding_FW_versions.csv",
-        "OTH_Delta_Sunspec_Light.csv",
-        "OTH_Delta_Sunspec_V1.20.csv",
         "OTH_Delta_Sunspec_forM30-50AandM88H_170120_fromDelta.csv",
+        "OTH_Delta_Sunspec_forM30-50AandM88H_Generic.csv",
+        "OTH_Delta_Sunspec_protocol_Generic.csv",
         "OTH_Delta_Sunspec_protocol_v1.11_20180725.csv",
         "OTH_Delta_Sunspec_protocol_v1.12_20190403.csv",
         "OTH_Delta_Sunspec_protocol_v1.16_20210318.csv",
         "OTH_Delta_Sunspec_protocol_v1.23_20220906.csv",
-        "OTH_Delta_Sunspec_protocol_v1_03_20170907.csv"
+        "OTH_Delta_TechniqueSolaire_INI_Generic.csv",
+        "OTH_Delta_protocol_v1.11_Generic.csv",
+        "OTH_Delta_protocol_v1_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.135294+00:00"
+      "indexed_at": "2026-12-05T11:52:52.952015+00:00"
+    },
+    {
+      "document_id": "SRC-DYN-PROTOCOL-CSV",
+      "manufacturer": "Dyness",
+      "category": "Battery",
+      "range_or_family": "DH Series",
+      "title": "Dyness DH Series Modbus Protocol V2.2 CSV",
+      "filename": "Dyness_DH_Series_Modbus_Protocol_V2.2.csv",
+      "relative_path": "sources/manuals/Dyness/Dyness_DH_Series_Modbus_Protocol_V2.2.csv",
+      "file_format": "CSV",
+      "size_bytes": 144387,
+      "sha256": "5c477cfbe800333c89a47b4df6ce272960bef8b4afc43467fbea53ec515babac",
+      "protocol_details": {
+        "baud_rate": "9600, 19200 bps / TCP 502",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP (FC 03, 04, 06, 16)",
+        "address_base": "0-based (Registers 0x1000..)",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "DH200Y",
+        "DH200F",
+        "DH100F"
+      ],
+      "definitions_generated": [
+        "BAT_Dyness_DH100F.csv",
+        "BAT_Dyness_DH200Y.csv",
+        "BAT_Dyness_DH_Series_Generic.csv"
+      ],
+      "indexed_at": "2026-12-05T11:52:53.044594+00:00"
     },
     {
       "document_id": "SRC-DYN-001",
@@ -1166,36 +1708,10 @@
         "DH200"
       ],
       "definitions_generated": [
-        "BAT_Dyness_DH200F.csv",
         "BAT_Dyness_DH200Y.csv",
         "BAT_Dyness_DH_Series_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.135743+00:00"
-    },
-    {
-      "document_id": "SRC-DYN-PROTOCOL-CSV",
-      "manufacturer": "Dyness",
-      "category": "Battery",
-      "range_or_family": "DH Series",
-      "title": "Dyness DH Series Modbus Protocol V2.2 CSV",
-      "filename": "Dyness_DH_Series_Modbus_Protocol_V2.2.csv",
-      "relative_path": "sources/manuals/Dyness/Dyness_DH_Series_Modbus_Protocol_V2.2.csv",
-      "file_format": "CSV",
-      "size_bytes": 144387,
-      "sha256": "5c477cfbe800333c89a47b4df6ce272960bef8b4afc43467fbea53ec515babac",
-      "protocol_details": {},
-      "models_covered": [
-        "DH200Y",
-        "DH200F",
-        "DH100F"
-      ],
-      "definitions_generated": [
-        "BAT_Dyness_DH200Y.csv",
-        "BAT_Dyness_DH200F.csv",
-        "BAT_Dyness_DH100F.csv",
-        "BAT_Dyness_DH_Series_Generic.csv"
-      ],
-      "indexed_at": "2026-12-04T03:16:52.917012+00:00"
+      "indexed_at": "2026-12-05T11:52:52.952015+00:00"
     },
     {
       "document_id": "SRC-FOX-001",
@@ -1219,23 +1735,58 @@
         "H3 P3 R"
       ],
       "definitions_generated": [
+        "BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv",
+        "BAT_FoxESS_G_MAX_Generic.csv",
         "BAT_FoxESS_H3_Pro.csv",
         "BAT_FoxESS_P3_H3_PRO.csv",
         "BAT_FoxESS_P3_H3_PRO_BATTERY.csv",
-        "BAT_FoxESS_P3_Pro.csv",
+        "INV_FoxESS_H1_G1_AC1_Generic.csv",
+        "INV_FoxESS_H1_G2_P1_Generic.csv",
+        "INV_FoxESS_H3_Generic.csv",
         "INV_FoxESS_H3_Pro.csv",
-        "INV_FoxESS_P3_H3_PRO.csv",
-        "INV_FoxESS_P3_H3_PRO_INVERTER.csv",
         "INV_FoxESS_P3_H3_Pro_AllInOne.csv",
-        "INV_FoxESS_P3_Pro.csv",
+        "INV_FoxESS_P3_H3_Pro_Generic.csv",
+        "INV_FoxESS_P3_H3_Smart_Common_Generic.csv",
+        "INV_FoxESS_R_Series_Generic.csv",
         "INV_FoxESS_R_V_H3plus_GmaxPlus.csv",
-        "INV_FoxESS_SunSpec_RV_H3Plus.csv",
-        "MET_FoxESS_H3_Pro.csv",
-        "MET_FoxESS_P3_H3_PRO.csv",
-        "MET_FoxESS_P3_H3_PRO_METER.csv",
-        "OTH_FoxESS_R_V_H3plus_GmaxPlus.csv"
+        "INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.137533+00:00"
+      "indexed_at": "2026-12-05T11:52:52.954733+00:00"
+    },
+    {
+      "document_id": "SRC-FOX-002",
+      "manufacturer": "FoxESS",
+      "category": "Inverter_Battery",
+      "range_or_family": "X7",
+      "title": "X7 ModbusTcp  PORT502 20261105  V1.0.6 英文 Beta",
+      "filename": "X7-ModbusTcp- PORT502-20261105- V1.0.6-英文-Beta.xlsx",
+      "relative_path": "sources/FoxESS/Inverter_Battery/X7/X7-ModbusTcp- PORT502-20261105- V1.0.6-英文-Beta.xlsx",
+      "file_format": "XLSX",
+      "size_bytes": 57075,
+      "sha256": "17630570efc930b43e01e76a7679f653d3b8fc6c32f82cb0887f76341351dae2",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU (FC 03, 04, 06, 16)",
+        "address_base": "0-based (Holding Registers 30000.. / 40000..)",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "X7"
+      ],
+      "definitions_generated": [
+        "BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv",
+        "BAT_FoxESS_G_MAX_Generic.csv",
+        "INV_FoxESS_H1_G1_AC1_Generic.csv",
+        "INV_FoxESS_H1_G2_P1_Generic.csv",
+        "INV_FoxESS_H3_Generic.csv",
+        "INV_FoxESS_P3_H3_Pro_AllInOne.csv",
+        "INV_FoxESS_P3_H3_Pro_Generic.csv",
+        "INV_FoxESS_P3_H3_Smart_Common_Generic.csv",
+        "INV_FoxESS_R_Series_Generic.csv",
+        "INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv"
+      ],
+      "indexed_at": "2026-12-05T11:52:52.955340+00:00"
     },
     {
       "document_id": "SRC-FRO-001",
@@ -1259,14 +1810,21 @@
         "Datamanager"
       ],
       "definitions_generated": [
-        "INV_Fronius_ECO_Inverter_Register_Map_Int_SF.csv",
-        "INV_Fronius_ECO_Series.csv",
-        "INV_Fronius_Gen24_Primo_Symo_Float.csv",
-        "INV_Fronius_Gen24_Primo_Symo_IntSF.csv",
-        "INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Float.csv",
-        "INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Float_storage.csv"
+        "INV_Fronius_ECO_Series_Generic.csv",
+        "INV_Fronius_Sunspec_Generic.csv",
+        "INV_Fronius_Symo_Primo_Gen24_Generic.csv",
+        "INV_Fronius_Tauro_50-3-D_Generic.csv",
+        "INV_Fronius_Tauro_ECO_Generic.csv",
+        "INV_Fronius_Tauro_Inverter_Generic.csv",
+        "INV_Fronius_Verto_Inverter_Generic.csv",
+        "MET_Fronius_Register_Map_Generic.csv",
+        "MET_Fronius_SmartMeter_TS_Generic.csv",
+        "MET_Fronius_Smart_Meter_Generic.csv",
+        "OTH_Fronius_Argeno_Register_Generic.csv",
+        "OTH_Fronius_IG_String_Generic.csv",
+        "SEN_Fronius_Card_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.141632+00:00"
+      "indexed_at": "2026-12-05T11:52:52.961210+00:00"
     },
     {
       "document_id": "SRC-FRO-002",
@@ -1290,20 +1848,30 @@
         "Gen24 Primo Symo"
       ],
       "definitions_generated": [
+        "INV_Fronius_ECO_Series_Generic.csv",
         "INV_Fronius_Gen24_Primo_Symo_Float.csv",
         "INV_Fronius_Gen24_Primo_Symo_IntSF.csv",
-        "INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Float.csv",
         "INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Float_storage.csv",
-        "INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Int_SF.csv",
         "INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Int_SF_storage.csv",
         "INV_Fronius_Register_Map_Float_v1.0_with_SYMOHYBRID_MODEL_124.csv",
         "INV_Fronius_Register_Map_Int_SF_v1.0_with_SYMOHYBRID_MODEL_124.csv",
         "INV_Fronius_SunSpec_inverter_Fronius_Symo_GEN24.csv",
+        "INV_Fronius_Sunspec_Generic.csv",
         "INV_Fronius_Symo_10_20.csv",
-        "INV_Fronius_Symo_GEN24_Plus.csv",
-        "INV_Fronius_Symo_Primo_Gen24.csv"
+        "INV_Fronius_Symo_Primo_Gen24.csv",
+        "INV_Fronius_Symo_Primo_Gen24_Generic.csv",
+        "INV_Fronius_Tauro_50-3-D_Generic.csv",
+        "INV_Fronius_Tauro_ECO_Generic.csv",
+        "INV_Fronius_Tauro_Inverter_Generic.csv",
+        "INV_Fronius_Verto_Inverter_Generic.csv",
+        "MET_Fronius_Register_Map_Generic.csv",
+        "MET_Fronius_SmartMeter_TS_Generic.csv",
+        "MET_Fronius_Smart_Meter_Generic.csv",
+        "OTH_Fronius_Argeno_Register_Generic.csv",
+        "OTH_Fronius_IG_String_Generic.csv",
+        "SEN_Fronius_Card_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.141923+00:00"
+      "indexed_at": "2026-12-05T11:52:52.962170+00:00"
     },
     {
       "document_id": "SRC-FRO-003",
@@ -1327,20 +1895,30 @@
         "Gen24 Primo Symo"
       ],
       "definitions_generated": [
+        "INV_Fronius_ECO_Series_Generic.csv",
         "INV_Fronius_Gen24_Primo_Symo_Float.csv",
         "INV_Fronius_Gen24_Primo_Symo_IntSF.csv",
-        "INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Float.csv",
         "INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Float_storage.csv",
-        "INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Int_SF.csv",
         "INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Int_SF_storage.csv",
         "INV_Fronius_Register_Map_Float_v1.0_with_SYMOHYBRID_MODEL_124.csv",
         "INV_Fronius_Register_Map_Int_SF_v1.0_with_SYMOHYBRID_MODEL_124.csv",
         "INV_Fronius_SunSpec_inverter_Fronius_Symo_GEN24.csv",
+        "INV_Fronius_Sunspec_Generic.csv",
         "INV_Fronius_Symo_10_20.csv",
-        "INV_Fronius_Symo_GEN24_Plus.csv",
-        "INV_Fronius_Symo_Primo_Gen24.csv"
+        "INV_Fronius_Symo_Primo_Gen24.csv",
+        "INV_Fronius_Symo_Primo_Gen24_Generic.csv",
+        "INV_Fronius_Tauro_50-3-D_Generic.csv",
+        "INV_Fronius_Tauro_ECO_Generic.csv",
+        "INV_Fronius_Tauro_Inverter_Generic.csv",
+        "INV_Fronius_Verto_Inverter_Generic.csv",
+        "MET_Fronius_Register_Map_Generic.csv",
+        "MET_Fronius_SmartMeter_TS_Generic.csv",
+        "MET_Fronius_Smart_Meter_Generic.csv",
+        "OTH_Fronius_Argeno_Register_Generic.csv",
+        "OTH_Fronius_IG_String_Generic.csv",
+        "SEN_Fronius_Card_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.142086+00:00"
+      "indexed_at": "2026-12-05T11:52:52.962170+00:00"
     },
     {
       "document_id": "SRC-FRO-004",
@@ -1364,16 +1942,27 @@
         "Tauro"
       ],
       "definitions_generated": [
+        "INV_Fronius_ECO_Series_Generic.csv",
+        "INV_Fronius_Sunspec_Generic.csv",
+        "INV_Fronius_Symo_Primo_Gen24_Generic.csv",
         "INV_Fronius_Tauro_50-3-D.csv",
-        "INV_Fronius_Tauro_50-3-D_1.35.4-1_Float.csv",
+        "INV_Fronius_Tauro_50-3-D_Generic.csv",
         "INV_Fronius_Tauro_ECO_100-3-D.csv",
+        "INV_Fronius_Tauro_ECO_Generic.csv",
         "INV_Fronius_Tauro_ECO_Inverter_Register_Map_Float.csv",
-        "INV_Fronius_Tauro_ECO_Inverter_Register_Map_Int_SF.csv",
+        "INV_Fronius_Tauro_Inverter_Generic.csv",
         "INV_Fronius_Tauro_Inverter_Register_Map_Float.csv",
         "INV_Fronius_Tauro_Inverter_Register_Map_Int_SF.csv",
-        "OTH_Fronius_Tauro_50-3-D_1.35.4-1_Float.csv"
+        "INV_Fronius_Verto_Inverter_Generic.csv",
+        "MET_Fronius_Register_Map_Generic.csv",
+        "MET_Fronius_SmartMeter_TS_Generic.csv",
+        "MET_Fronius_Smart_Meter_Generic.csv",
+        "OTH_Fronius_Argeno_Register_Generic.csv",
+        "OTH_Fronius_IG_String_Generic.csv",
+        "OTH_Fronius_Tauro_50-3-D_1.35.4-1_Float.csv",
+        "SEN_Fronius_Card_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.142330+00:00"
+      "indexed_at": "2026-12-05T11:52:52.962170+00:00"
     },
     {
       "document_id": "SRC-FRO-005",
@@ -1397,14 +1986,21 @@
         "SmartMeter"
       ],
       "definitions_generated": [
-        "INV_Fronius_ECO_Inverter_Register_Map_Int_SF.csv",
-        "INV_Fronius_ECO_Series.csv",
-        "INV_Fronius_Gen24_Primo_Symo_Float.csv",
-        "INV_Fronius_Gen24_Primo_Symo_IntSF.csv",
-        "INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Float.csv",
-        "INV_Fronius_Gen24_Primo_Symo_Inverter_Register_Map_Float_storage.csv"
+        "INV_Fronius_ECO_Series_Generic.csv",
+        "INV_Fronius_Sunspec_Generic.csv",
+        "INV_Fronius_Symo_Primo_Gen24_Generic.csv",
+        "INV_Fronius_Tauro_50-3-D_Generic.csv",
+        "INV_Fronius_Tauro_ECO_Generic.csv",
+        "INV_Fronius_Tauro_Inverter_Generic.csv",
+        "INV_Fronius_Verto_Inverter_Generic.csv",
+        "MET_Fronius_Register_Map_Generic.csv",
+        "MET_Fronius_SmartMeter_TS_Generic.csv",
+        "MET_Fronius_Smart_Meter_Generic.csv",
+        "OTH_Fronius_Argeno_Register_Generic.csv",
+        "OTH_Fronius_IG_String_Generic.csv",
+        "SEN_Fronius_Card_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.142588+00:00"
+      "indexed_at": "2026-12-05T11:52:52.962170+00:00"
     },
     {
       "document_id": "SRC-GOO-001",
@@ -1428,13 +2024,35 @@
         "DNS MS SDT"
       ],
       "definitions_generated": [
+        "BAT_GoodWe_Lynx_Home_Generic.csv",
+        "COM_GoodWe_EzLogger_Pro_Generic.csv",
+        "COM_GoodWe_SCB3000_Generic.csv",
+        "INV_GoodWe_ES-EM-SBP-BP_Generic.csv",
+        "INV_GoodWe_ES_EM_Generic.csv",
+        "INV_GoodWe_ET_EH_Generic.csv",
+        "INV_GoodWe_ET_Series_Generic.csv",
+        "INV_GoodWe_G3_Series_Generic.csv",
+        "INV_GoodWe_GT-SERIES_Generic.csv",
+        "INV_GoodWe_HT1100_Generic.csv",
+        "INV_GoodWe_HT1500_Generic.csv",
+        "INV_GoodWe_HT_Series_Generic.csv",
+        "INV_GoodWe_MS_DNS_Generic.csv",
+        "INV_GoodWe_MT_Generic.csv",
+        "INV_GoodWe_MT_series_Generic.csv",
+        "INV_GoodWe_Modbus_Generic.csv",
+        "INV_GoodWe_SDTG2_Generic.csv",
+        "INV_GoodWe_SDT_G2_Generic.csv",
+        "INV_GoodWe_SMT50K_SMT60K_Generic.csv",
+        "INV_GoodWe_SMT_Generic.csv",
+        "INV_GoodWe_ThreePhase_Generic.csv",
         "INV_Goodwe_MS_DNS_XS.csv",
         "INV_Goodwe_SDTG2.csv",
         "INV_Goodwe_SDT_G2_G3.csv",
         "INV_Goodwe_XS-DNS-MS-SDT-G3_SERIES.csv",
-        "INV_Goodwe_XS_DNS_MS.csv"
+        "INV_Goodwe_XS_DNS_MS.csv",
+        "MET_GoodWe_GM1000_GM3000_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.143800+00:00"
+      "indexed_at": "2026-12-05T11:52:52.964445+00:00"
     },
     {
       "document_id": "SRC-GOO-002",
@@ -1458,12 +2076,34 @@
         "GT SMT"
       ],
       "definitions_generated": [
+        "BAT_GoodWe_Lynx_Home_Generic.csv",
+        "COM_GoodWe_EzLogger_Pro_Generic.csv",
+        "COM_GoodWe_SCB3000_Generic.csv",
+        "INV_GoodWe_ES-EM-SBP-BP_Generic.csv",
+        "INV_GoodWe_ES_EM_Generic.csv",
+        "INV_GoodWe_ET_EH_Generic.csv",
+        "INV_GoodWe_ET_Series_Generic.csv",
+        "INV_GoodWe_G3_Series_Generic.csv",
+        "INV_GoodWe_GT-SERIES_Generic.csv",
+        "INV_GoodWe_HT1100_Generic.csv",
+        "INV_GoodWe_HT1500_Generic.csv",
+        "INV_GoodWe_HT_Series_Generic.csv",
+        "INV_GoodWe_MS_DNS_Generic.csv",
+        "INV_GoodWe_MT_Generic.csv",
+        "INV_GoodWe_MT_series_Generic.csv",
+        "INV_GoodWe_Modbus_Generic.csv",
+        "INV_GoodWe_SDTG2_Generic.csv",
+        "INV_GoodWe_SDT_G2_Generic.csv",
+        "INV_GoodWe_SMT50K_SMT60K_Generic.csv",
+        "INV_GoodWe_SMT_Generic.csv",
+        "INV_GoodWe_ThreePhase_Generic.csv",
         "INV_Goodwe_GT-SERIES.csv",
         "INV_Goodwe_SMT.csv",
         "INV_Goodwe_SMT50K_SMT60K.csv",
-        "INV_Goodwe_SMT_Series.csv"
+        "INV_Goodwe_SMT_Series.csv",
+        "MET_GoodWe_GM1000_GM3000_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.144525+00:00"
+      "indexed_at": "2026-12-05T11:52:52.965299+00:00"
     },
     {
       "document_id": "SRC-GOO-003",
@@ -1487,12 +2127,34 @@
         "HT"
       ],
       "definitions_generated": [
+        "BAT_GoodWe_Lynx_Home_Generic.csv",
+        "COM_GoodWe_EzLogger_Pro_Generic.csv",
+        "COM_GoodWe_SCB3000_Generic.csv",
+        "INV_GoodWe_ES-EM-SBP-BP_Generic.csv",
+        "INV_GoodWe_ES_EM_Generic.csv",
+        "INV_GoodWe_ET_EH_Generic.csv",
+        "INV_GoodWe_ET_Series_Generic.csv",
+        "INV_GoodWe_G3_Series_Generic.csv",
+        "INV_GoodWe_GT-SERIES_Generic.csv",
+        "INV_GoodWe_HT1100_Generic.csv",
+        "INV_GoodWe_HT1500_Generic.csv",
+        "INV_GoodWe_HT_Series_Generic.csv",
+        "INV_GoodWe_MS_DNS_Generic.csv",
+        "INV_GoodWe_MT_Generic.csv",
+        "INV_GoodWe_MT_series_Generic.csv",
+        "INV_GoodWe_Modbus_Generic.csv",
+        "INV_GoodWe_SDTG2_Generic.csv",
+        "INV_GoodWe_SDT_G2_Generic.csv",
+        "INV_GoodWe_SMT50K_SMT60K_Generic.csv",
+        "INV_GoodWe_SMT_Generic.csv",
+        "INV_GoodWe_ThreePhase_Generic.csv",
         "INV_Goodwe_HT1100.csv",
         "INV_Goodwe_HT1500.csv",
         "INV_Goodwe_HT_Series.csv",
-        "INV_Goodwe_HT_others_Series.csv"
+        "INV_Goodwe_HT_others_Series.csv",
+        "MET_GoodWe_GM1000_GM3000_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.145803+00:00"
+      "indexed_at": "2026-12-05T11:52:52.965907+00:00"
     },
     {
       "document_id": "SRC-GOO-004",
@@ -1516,14 +2178,36 @@
         "Hybrid ET EH"
       ],
       "definitions_generated": [
+        "BAT_GoodWe_Lynx_Home_Generic.csv",
+        "COM_GoodWe_EzLogger_Pro_Generic.csv",
+        "COM_GoodWe_SCB3000_Generic.csv",
+        "INV_GoodWe_ES-EM-SBP-BP_Generic.csv",
+        "INV_GoodWe_ES_EM_Generic.csv",
+        "INV_GoodWe_ET_EH_Generic.csv",
+        "INV_GoodWe_ET_Series_Generic.csv",
+        "INV_GoodWe_G3_Series_Generic.csv",
+        "INV_GoodWe_GT-SERIES_Generic.csv",
+        "INV_GoodWe_HT1100_Generic.csv",
+        "INV_GoodWe_HT1500_Generic.csv",
+        "INV_GoodWe_HT_Series_Generic.csv",
+        "INV_GoodWe_MS_DNS_Generic.csv",
+        "INV_GoodWe_MT_Generic.csv",
+        "INV_GoodWe_MT_series_Generic.csv",
+        "INV_GoodWe_Modbus_Generic.csv",
+        "INV_GoodWe_SDTG2_Generic.csv",
+        "INV_GoodWe_SDT_G2_Generic.csv",
+        "INV_GoodWe_SMT50K_SMT60K_Generic.csv",
+        "INV_GoodWe_SMT_Generic.csv",
+        "INV_GoodWe_ThreePhase_Generic.csv",
         "INV_Goodwe_ET-EH-BT-BH-EHB-AES-ABP-BTC_ModbusRTU.csv",
         "INV_Goodwe_ET_EH_BT_BH_EHB_AES_ABP_BTC_Series.csv",
         "INV_Goodwe_ET_EH_Hybrid_Series.csv",
         "INV_Goodwe_ET_EH_Series.csv",
         "INV_Goodwe_ET_Series.csv",
+        "MET_GoodWe_GM1000_GM3000_Generic.csv",
         "MET_Goodwe_GM1000_GM3000.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.146655+00:00"
+      "indexed_at": "2026-12-05T11:52:52.967005+00:00"
     },
     {
       "document_id": "SRC-GOO-005",
@@ -1547,9 +2231,31 @@
         "SunSpec"
       ],
       "definitions_generated": [
-        "INV_Goodwe_ThreePhase_SunSpec.csv"
+        "BAT_GoodWe_Lynx_Home_Generic.csv",
+        "COM_GoodWe_EzLogger_Pro_Generic.csv",
+        "COM_GoodWe_SCB3000_Generic.csv",
+        "INV_GoodWe_ES-EM-SBP-BP_Generic.csv",
+        "INV_GoodWe_ES_EM_Generic.csv",
+        "INV_GoodWe_ET_EH_Generic.csv",
+        "INV_GoodWe_ET_Series_Generic.csv",
+        "INV_GoodWe_G3_Series_Generic.csv",
+        "INV_GoodWe_GT-SERIES_Generic.csv",
+        "INV_GoodWe_HT1100_Generic.csv",
+        "INV_GoodWe_HT1500_Generic.csv",
+        "INV_GoodWe_HT_Series_Generic.csv",
+        "INV_GoodWe_MS_DNS_Generic.csv",
+        "INV_GoodWe_MT_Generic.csv",
+        "INV_GoodWe_MT_series_Generic.csv",
+        "INV_GoodWe_Modbus_Generic.csv",
+        "INV_GoodWe_SDTG2_Generic.csv",
+        "INV_GoodWe_SDT_G2_Generic.csv",
+        "INV_GoodWe_SMT50K_SMT60K_Generic.csv",
+        "INV_GoodWe_SMT_Generic.csv",
+        "INV_GoodWe_ThreePhase_Generic.csv",
+        "INV_Goodwe_ThreePhase_SunSpec.csv",
+        "MET_GoodWe_GM1000_GM3000_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.146982+00:00"
+      "indexed_at": "2026-12-05T11:52:52.967005+00:00"
     },
     {
       "document_id": "SRC-GRO-001",
@@ -1573,13 +2279,23 @@
         "MAX"
       ],
       "definitions_generated": [
-        "INV_Growatt_Generic.csv",
+        "INV_Growatt_125kw_Generic.csv",
+        "INV_Growatt_Generic_Generic.csv",
+        "INV_Growatt_MAX1500V_MAX-XLV_Generic.csv",
         "INV_Growatt_MAX1500V_MAX-XLV_Series.csv",
         "INV_Growatt_MAX_Series.csv",
+        "INV_Growatt_MAX_Series_Generic.csv",
+        "INV_Growatt_MOD_TL3-XH_Generic.csv",
+        "INV_Growatt_Modbus_Generic.csv",
+        "INV_Growatt_PM_5_Generic.csv",
+        "INV_Growatt_PV_Inverter_Generic.csv",
+        "INV_Growatt_RTU_Protocol_Generic.csv",
+        "INV_Growatt_TL-X_TL-XH_Generic.csv",
+        "INV_Growatt_TL3-X_Series_Generic.csv",
         "INV_Growatt_W_Growatt_Generic.csv",
         "INV_Growatt_W_Growatt_MAX1500V_MAX-XLV_Series.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.148220+00:00"
+      "indexed_at": "2026-12-05T11:52:52.968100+00:00"
     },
     {
       "document_id": "SRC-HUA-001",
@@ -1603,12 +2319,37 @@
         "LUNA2000"
       ],
       "definitions_generated": [
-        "BAT_Huawei_LUNA2000.csv",
-        "BAT_Huawei_LUNA2000_Storage.csv",
-        "INV_Huawei_GENERIC.csv",
-        "INV_Huawei_SUN2000-V4_Generic.csv"
+        "BAT_Huawei_LUNA2000_Generic.csv",
+        "BAT_Huawei_Luna_2000_Generic.csv",
+        "COM_Huawei_SL3000_Generic.csv",
+        "INV_Huawei_364233-A_Generic.csv",
+        "INV_Huawei_364233-A_noBF_Generic.csv",
+        "INV_Huawei_7550606570-M0_Generic.csv",
+        "INV_Huawei_81012141820_Generic.csv",
+        "INV_Huawei_GENERIC_Generic.csv",
+        "INV_Huawei_INV_Generic.csv",
+        "INV_Huawei_Inverter_Generic.csv",
+        "INV_Huawei_MODBUS_2345_Generic.csv",
+        "INV_Huawei_MODBUS_60-HV_Generic.csv",
+        "INV_Huawei_MODBUS_81012141820_Generic.csv",
+        "INV_Huawei_ModbusV3_small_Generic.csv",
+        "INV_Huawei_Modbus_364233-A_Generic.csv",
+        "INV_Huawei_Modbus_All_Generic.csv",
+        "INV_Huawei_Modbus_Generic.csv",
+        "INV_Huawei_SUN2000_Generic.csv",
+        "INV_Huawei_SmartLogger_Generic.csv",
+        "INV_Huawei_V2_Generic.csv",
+        "INV_Huawei_V3_Generic.csv",
+        "INV_Huawei_V4_Generic.csv",
+        "MET_Huawei_DTSU666_H_Generic.csv",
+        "MET_Huawei_Power_Generic.csv",
+        "OTH_Huawei_2345_Generic.csv",
+        "OTH_Huawei_60-HV_Generic.csv",
+        "OTH_Huawei_9095100105_Generic.csv",
+        "OTH_Huawei_Etude_Huawei_Generic.csv",
+        "OTH_Huawei_Work_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.149121+00:00"
+      "indexed_at": "2026-12-05T11:52:52.969111+00:00"
     },
     {
       "document_id": "SRC-HUA-002",
@@ -1632,27 +2373,39 @@
         "SUN2000 LC"
       ],
       "definitions_generated": [
-        "INV_Huawei_GENERIC.csv",
-        "INV_Huawei_SUN2000-2_5KTL.csv",
-        "INV_Huawei_SUN2000-30_40KTL-M3.csv",
-        "INV_Huawei_SUN2000-33A_36_42KTL.csv",
-        "INV_Huawei_SUN2000-50_70KTL-M0.csv",
-        "INV_Huawei_SUN2000-60KTL-HV.csv",
-        "INV_Huawei_SUN2000-8_20KTL.csv",
-        "INV_Huawei_SUN2000-90_105KTL.csv",
-        "INV_Huawei_SUN2000-All_V3.csv",
+        "BAT_Huawei_LUNA2000_Generic.csv",
+        "BAT_Huawei_Luna_2000_Generic.csv",
+        "COM_Huawei_SL3000_Generic.csv",
+        "INV_Huawei_364233-A_Generic.csv",
+        "INV_Huawei_364233-A_noBF_Generic.csv",
+        "INV_Huawei_7550606570-M0_Generic.csv",
+        "INV_Huawei_81012141820_Generic.csv",
+        "INV_Huawei_GENERIC_Generic.csv",
+        "INV_Huawei_INV_Generic.csv",
+        "INV_Huawei_Inverter_Generic.csv",
+        "INV_Huawei_MODBUS_2345_Generic.csv",
+        "INV_Huawei_MODBUS_60-HV_Generic.csv",
+        "INV_Huawei_MODBUS_81012141820_Generic.csv",
+        "INV_Huawei_ModbusV3_small_Generic.csv",
+        "INV_Huawei_Modbus_364233-A_Generic.csv",
+        "INV_Huawei_Modbus_All_Generic.csv",
+        "INV_Huawei_Modbus_Generic.csv",
         "INV_Huawei_SUN2000-M3.csv",
         "INV_Huawei_SUN2000-Utility.csv",
-        "INV_Huawei_SUN2000-V3.csv",
-        "INV_Huawei_SUN2000-V4_Generic.csv",
-        "INV_Huawei_SUN2000C00.csv",
-        "INV_Huawei_SUN2000C00_MODBUS_Protocol.csv",
-        "INV_Huawei_SUN2000C11.csv",
-        "INV_Huawei_SUN2000C11_MODBUS_Protocol.csv",
-        "INV_Huawei_SUN2000MA_V100R001C00.csv",
-        "INV_Huawei_SUN2000_V4.csv"
+        "INV_Huawei_SUN2000_Generic.csv",
+        "INV_Huawei_SmartLogger_Generic.csv",
+        "INV_Huawei_V2_Generic.csv",
+        "INV_Huawei_V3_Generic.csv",
+        "INV_Huawei_V4_Generic.csv",
+        "MET_Huawei_DTSU666_H_Generic.csv",
+        "MET_Huawei_Power_Generic.csv",
+        "OTH_Huawei_2345_Generic.csv",
+        "OTH_Huawei_60-HV_Generic.csv",
+        "OTH_Huawei_9095100105_Generic.csv",
+        "OTH_Huawei_Etude_Huawei_Generic.csv",
+        "OTH_Huawei_Work_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.150432+00:00"
+      "indexed_at": "2026-12-05T11:52:52.971731+00:00"
     },
     {
       "document_id": "SRC-HUA-003",
@@ -1676,32 +2429,39 @@
         "SUN2000 MA MB0"
       ],
       "definitions_generated": [
-        "COM_Huawei_DEF_HUAWEI_SmartLogger_VSeries.csv",
-        "COM_Huawei_SmartLogger3000.csv",
-        "COM_Huawei_SmartLogger_VSeries.csv",
-        "INV_Huawei_GENERIC.csv",
-        "INV_Huawei_ModbusV3_small.csv",
-        "INV_Huawei_SUN2000-2_5KTL.csv",
-        "INV_Huawei_SUN2000-30_40KTL-M3.csv",
-        "INV_Huawei_SUN2000-33A_36_42KTL.csv",
-        "INV_Huawei_SUN2000-50_70KTL-M0.csv",
-        "INV_Huawei_SUN2000-60KTL-HV.csv",
-        "INV_Huawei_SUN2000-8_20KTL.csv",
-        "INV_Huawei_SUN2000-90_105KTL.csv",
-        "INV_Huawei_SUN2000-All_V3.csv",
+        "BAT_Huawei_LUNA2000_Generic.csv",
+        "BAT_Huawei_Luna_2000_Generic.csv",
+        "COM_Huawei_SL3000_Generic.csv",
+        "INV_Huawei_364233-A_Generic.csv",
+        "INV_Huawei_364233-A_noBF_Generic.csv",
+        "INV_Huawei_7550606570-M0_Generic.csv",
+        "INV_Huawei_81012141820_Generic.csv",
+        "INV_Huawei_GENERIC_Generic.csv",
+        "INV_Huawei_INV_Generic.csv",
+        "INV_Huawei_Inverter_Generic.csv",
+        "INV_Huawei_MODBUS_2345_Generic.csv",
+        "INV_Huawei_MODBUS_60-HV_Generic.csv",
+        "INV_Huawei_MODBUS_81012141820_Generic.csv",
+        "INV_Huawei_ModbusV3_small_Generic.csv",
+        "INV_Huawei_Modbus_364233-A_Generic.csv",
+        "INV_Huawei_Modbus_All_Generic.csv",
+        "INV_Huawei_Modbus_Generic.csv",
         "INV_Huawei_SUN2000-M3.csv",
         "INV_Huawei_SUN2000-Utility.csv",
-        "INV_Huawei_SUN2000-V3.csv",
-        "INV_Huawei_SUN2000-V4_Generic.csv",
-        "INV_Huawei_SUN2000C00.csv",
-        "INV_Huawei_SUN2000C00_MODBUS_Protocol.csv",
-        "INV_Huawei_SUN2000C11.csv",
-        "INV_Huawei_SUN2000C11_MODBUS_Protocol.csv",
-        "INV_Huawei_SUN2000MA_V100R001C00.csv",
-        "INV_Huawei_SUN2000_V4.csv",
-        "INV_Huawei_SmartLogger3000.csv"
+        "INV_Huawei_SUN2000_Generic.csv",
+        "INV_Huawei_SmartLogger_Generic.csv",
+        "INV_Huawei_V2_Generic.csv",
+        "INV_Huawei_V3_Generic.csv",
+        "INV_Huawei_V4_Generic.csv",
+        "MET_Huawei_DTSU666_H_Generic.csv",
+        "MET_Huawei_Power_Generic.csv",
+        "OTH_Huawei_2345_Generic.csv",
+        "OTH_Huawei_60-HV_Generic.csv",
+        "OTH_Huawei_9095100105_Generic.csv",
+        "OTH_Huawei_Etude_Huawei_Generic.csv",
+        "OTH_Huawei_Work_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.151486+00:00"
+      "indexed_at": "2026-12-05T11:52:52.973723+00:00"
     },
     {
       "document_id": "SRC-HUA-004",
@@ -1725,32 +2485,39 @@
         "SUN2000 MA MB0"
       ],
       "definitions_generated": [
-        "COM_Huawei_DEF_HUAWEI_SmartLogger_VSeries.csv",
-        "COM_Huawei_SmartLogger3000.csv",
-        "COM_Huawei_SmartLogger_VSeries.csv",
-        "INV_Huawei_GENERIC.csv",
-        "INV_Huawei_ModbusV3_small.csv",
-        "INV_Huawei_SUN2000-2_5KTL.csv",
-        "INV_Huawei_SUN2000-30_40KTL-M3.csv",
-        "INV_Huawei_SUN2000-33A_36_42KTL.csv",
-        "INV_Huawei_SUN2000-50_70KTL-M0.csv",
-        "INV_Huawei_SUN2000-60KTL-HV.csv",
-        "INV_Huawei_SUN2000-8_20KTL.csv",
-        "INV_Huawei_SUN2000-90_105KTL.csv",
-        "INV_Huawei_SUN2000-All_V3.csv",
+        "BAT_Huawei_LUNA2000_Generic.csv",
+        "BAT_Huawei_Luna_2000_Generic.csv",
+        "COM_Huawei_SL3000_Generic.csv",
+        "INV_Huawei_364233-A_Generic.csv",
+        "INV_Huawei_364233-A_noBF_Generic.csv",
+        "INV_Huawei_7550606570-M0_Generic.csv",
+        "INV_Huawei_81012141820_Generic.csv",
+        "INV_Huawei_GENERIC_Generic.csv",
+        "INV_Huawei_INV_Generic.csv",
+        "INV_Huawei_Inverter_Generic.csv",
+        "INV_Huawei_MODBUS_2345_Generic.csv",
+        "INV_Huawei_MODBUS_60-HV_Generic.csv",
+        "INV_Huawei_MODBUS_81012141820_Generic.csv",
+        "INV_Huawei_ModbusV3_small_Generic.csv",
+        "INV_Huawei_Modbus_364233-A_Generic.csv",
+        "INV_Huawei_Modbus_All_Generic.csv",
+        "INV_Huawei_Modbus_Generic.csv",
         "INV_Huawei_SUN2000-M3.csv",
         "INV_Huawei_SUN2000-Utility.csv",
-        "INV_Huawei_SUN2000-V3.csv",
-        "INV_Huawei_SUN2000-V4_Generic.csv",
-        "INV_Huawei_SUN2000C00.csv",
-        "INV_Huawei_SUN2000C00_MODBUS_Protocol.csv",
-        "INV_Huawei_SUN2000C11.csv",
-        "INV_Huawei_SUN2000C11_MODBUS_Protocol.csv",
-        "INV_Huawei_SUN2000MA_V100R001C00.csv",
-        "INV_Huawei_SUN2000_V4.csv",
-        "INV_Huawei_SmartLogger3000.csv"
+        "INV_Huawei_SUN2000_Generic.csv",
+        "INV_Huawei_SmartLogger_Generic.csv",
+        "INV_Huawei_V2_Generic.csv",
+        "INV_Huawei_V3_Generic.csv",
+        "INV_Huawei_V4_Generic.csv",
+        "MET_Huawei_DTSU666_H_Generic.csv",
+        "MET_Huawei_Power_Generic.csv",
+        "OTH_Huawei_2345_Generic.csv",
+        "OTH_Huawei_60-HV_Generic.csv",
+        "OTH_Huawei_9095100105_Generic.csv",
+        "OTH_Huawei_Etude_Huawei_Generic.csv",
+        "OTH_Huawei_Work_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.152587+00:00"
+      "indexed_at": "2026-12-05T11:52:52.973723+00:00"
     },
     {
       "document_id": "SRC-HUA-005",
@@ -1774,14 +2541,37 @@
         "SmartLogger"
       ],
       "definitions_generated": [
-        "COM_Huawei_DEF_HUAWEI_SmartLogger_VSeries.csv",
-        "COM_Huawei_SmartLogger3000.csv",
-        "COM_Huawei_SmartLogger_VSeries.csv",
-        "INV_Huawei_GENERIC.csv",
-        "INV_Huawei_SUN2000-V4_Generic.csv",
-        "INV_Huawei_SmartLogger3000.csv"
+        "BAT_Huawei_LUNA2000_Generic.csv",
+        "BAT_Huawei_Luna_2000_Generic.csv",
+        "COM_Huawei_SL3000_Generic.csv",
+        "INV_Huawei_364233-A_Generic.csv",
+        "INV_Huawei_364233-A_noBF_Generic.csv",
+        "INV_Huawei_7550606570-M0_Generic.csv",
+        "INV_Huawei_81012141820_Generic.csv",
+        "INV_Huawei_GENERIC_Generic.csv",
+        "INV_Huawei_INV_Generic.csv",
+        "INV_Huawei_Inverter_Generic.csv",
+        "INV_Huawei_MODBUS_2345_Generic.csv",
+        "INV_Huawei_MODBUS_60-HV_Generic.csv",
+        "INV_Huawei_MODBUS_81012141820_Generic.csv",
+        "INV_Huawei_ModbusV3_small_Generic.csv",
+        "INV_Huawei_Modbus_364233-A_Generic.csv",
+        "INV_Huawei_Modbus_All_Generic.csv",
+        "INV_Huawei_Modbus_Generic.csv",
+        "INV_Huawei_SUN2000_Generic.csv",
+        "INV_Huawei_SmartLogger_Generic.csv",
+        "INV_Huawei_V2_Generic.csv",
+        "INV_Huawei_V3_Generic.csv",
+        "INV_Huawei_V4_Generic.csv",
+        "MET_Huawei_DTSU666_H_Generic.csv",
+        "MET_Huawei_Power_Generic.csv",
+        "OTH_Huawei_2345_Generic.csv",
+        "OTH_Huawei_60-HV_Generic.csv",
+        "OTH_Huawei_9095100105_Generic.csv",
+        "OTH_Huawei_Etude_Huawei_Generic.csv",
+        "OTH_Huawei_Work_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.153376+00:00"
+      "indexed_at": "2026-12-05T11:52:52.975119+00:00"
     },
     {
       "document_id": "SRC-HUA-006",
@@ -1805,11 +2595,38 @@
         "DTSU666"
       ],
       "definitions_generated": [
-        "INV_Huawei_GENERIC.csv",
-        "INV_Huawei_SUN2000-V4_Generic.csv",
-        "MET_Huawei_DTSU666-H.csv"
+        "BAT_Huawei_LUNA2000_Generic.csv",
+        "BAT_Huawei_Luna_2000_Generic.csv",
+        "COM_Huawei_SL3000_Generic.csv",
+        "INV_Huawei_364233-A_Generic.csv",
+        "INV_Huawei_364233-A_noBF_Generic.csv",
+        "INV_Huawei_7550606570-M0_Generic.csv",
+        "INV_Huawei_81012141820_Generic.csv",
+        "INV_Huawei_GENERIC_Generic.csv",
+        "INV_Huawei_INV_Generic.csv",
+        "INV_Huawei_Inverter_Generic.csv",
+        "INV_Huawei_MODBUS_2345_Generic.csv",
+        "INV_Huawei_MODBUS_60-HV_Generic.csv",
+        "INV_Huawei_MODBUS_81012141820_Generic.csv",
+        "INV_Huawei_ModbusV3_small_Generic.csv",
+        "INV_Huawei_Modbus_364233-A_Generic.csv",
+        "INV_Huawei_Modbus_All_Generic.csv",
+        "INV_Huawei_Modbus_Generic.csv",
+        "INV_Huawei_SUN2000_Generic.csv",
+        "INV_Huawei_SmartLogger_Generic.csv",
+        "INV_Huawei_V2_Generic.csv",
+        "INV_Huawei_V3_Generic.csv",
+        "INV_Huawei_V4_Generic.csv",
+        "MET_Huawei_DTSU666-H.csv",
+        "MET_Huawei_DTSU666_H_Generic.csv",
+        "MET_Huawei_Power_Generic.csv",
+        "OTH_Huawei_2345_Generic.csv",
+        "OTH_Huawei_60-HV_Generic.csv",
+        "OTH_Huawei_9095100105_Generic.csv",
+        "OTH_Huawei_Etude_Huawei_Generic.csv",
+        "OTH_Huawei_Work_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.154553+00:00"
+      "indexed_at": "2026-12-05T11:52:52.977216+00:00"
     },
     {
       "document_id": "SRC-ING-001",
@@ -1833,9 +2650,21 @@
         "Rapid Fusion"
       ],
       "definitions_generated": [
+        "INV_Ingeteam_1play_ABE1000_Generic.csv",
+        "INV_Ingeteam_1play_ABF1000_Generic.csv",
+        "INV_Ingeteam_3Phases_Generic.csv",
+        "INV_Ingeteam_3play_ABI_Generic.csv",
+        "INV_Ingeteam_3play_ABS1004_Generic.csv",
+        "INV_Ingeteam_AAA0030IMB02_Generic.csv",
+        "INV_Ingeteam_Modbus_1play_Generic.csv",
+        "INV_Ingeteam_Modbus_PowerBlock_Generic.csv",
+        "INV_Ingeteam_Modbus_PowerMax_Generic.csv",
+        "INV_Ingeteam_PowerBlock_ABK1000_Generic.csv",
+        "OTH_Ingeteam_MODBUS_INGETEAM_Generic.csv",
+        "OTH_Ingeteam_Modbus_Map_Generic.csv",
         "OTH_Ingeteam_Modbus_Map_Rapid_Fusion_EN.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.154961+00:00"
+      "indexed_at": "2026-12-05T11:52:52.977812+00:00"
     },
     {
       "document_id": "SRC-ING-002",
@@ -1859,14 +2688,20 @@
         "Ingecon Sun"
       ],
       "definitions_generated": [
-        "INV_Ingeteam_1play_ABE1000.csv",
-        "INV_Ingeteam_1play_ABF1000.csv",
-        "INV_Ingeteam_3Phases.csv",
-        "INV_Ingeteam_3play_ABI_1000_ABI_1004.csv",
-        "INV_Ingeteam_3play_ABS1004_todo.csv",
-        "INV_Ingeteam_AAA0030IMB02.csv"
+        "INV_Ingeteam_1play_ABE1000_Generic.csv",
+        "INV_Ingeteam_1play_ABF1000_Generic.csv",
+        "INV_Ingeteam_3Phases_Generic.csv",
+        "INV_Ingeteam_3play_ABI_Generic.csv",
+        "INV_Ingeteam_3play_ABS1004_Generic.csv",
+        "INV_Ingeteam_AAA0030IMB02_Generic.csv",
+        "INV_Ingeteam_Modbus_1play_Generic.csv",
+        "INV_Ingeteam_Modbus_PowerBlock_Generic.csv",
+        "INV_Ingeteam_Modbus_PowerMax_Generic.csv",
+        "INV_Ingeteam_PowerBlock_ABK1000_Generic.csv",
+        "OTH_Ingeteam_MODBUS_INGETEAM_Generic.csv",
+        "OTH_Ingeteam_Modbus_Map_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.155487+00:00"
+      "indexed_at": "2026-12-05T11:52:52.977812+00:00"
     },
     {
       "document_id": "SRC-JAN-001",
@@ -1890,12 +2725,14 @@
         "UMG104"
       ],
       "definitions_generated": [
-        "MET_Janitza_GENERIC_TCP.csv",
-        "MET_Janitza_Generic.csv",
-        "MET_Janitza_Generic_RTU.csv",
+        "MET_Janitza_GENERIC_Generic.csv",
+        "MET_Janitza_UMG-604_Generic.csv",
+        "MET_Janitza_UMG604-PRO_Generic.csv",
+        "MET_Janitza_UMG604PRO_COMPLET_Generic.csv",
+        "MET_Janitza_UMG604_Generic.csv",
         "MET_Janitza_W_Janitza_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.156444+00:00"
+      "indexed_at": "2026-12-05T11:52:52.978915+00:00"
     },
     {
       "document_id": "SRC-JAN-002",
@@ -1920,16 +2757,16 @@
       ],
       "definitions_generated": [
         "MET_Janitza_12926-UB_MODBUS_COMPTEUR_JANITZA_UMG604-PRO.csv",
-        "MET_Janitza_GENERIC_TCP.csv",
-        "MET_Janitza_Generic.csv",
-        "MET_Janitza_Generic_RTU.csv",
+        "MET_Janitza_GENERIC_Generic.csv",
+        "MET_Janitza_UMG-604_Generic.csv",
         "MET_Janitza_UMG604-PRO.csv",
+        "MET_Janitza_UMG604-PRO_Generic.csv",
         "MET_Janitza_UMG604PRO_COMPLET.csv",
-        "MET_Janitza_UMG604_PRO.csv",
-        "MET_Janitza_UMG604_RTU.csv",
+        "MET_Janitza_UMG604PRO_COMPLET_Generic.csv",
+        "MET_Janitza_UMG604_Generic.csv",
         "MET_Janitza_W_Janitza_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.163110+00:00"
+      "indexed_at": "2026-12-05T11:52:52.986860+00:00"
     },
     {
       "document_id": "SRC-JAN-003",
@@ -1953,12 +2790,14 @@
         "UMG96RM"
       ],
       "definitions_generated": [
-        "MET_Janitza_GENERIC_TCP.csv",
-        "MET_Janitza_Generic.csv",
-        "MET_Janitza_Generic_RTU.csv",
+        "MET_Janitza_GENERIC_Generic.csv",
+        "MET_Janitza_UMG-604_Generic.csv",
+        "MET_Janitza_UMG604-PRO_Generic.csv",
+        "MET_Janitza_UMG604PRO_COMPLET_Generic.csv",
+        "MET_Janitza_UMG604_Generic.csv",
         "MET_Janitza_W_Janitza_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.164136+00:00"
+      "indexed_at": "2026-12-05T11:52:52.987406+00:00"
     },
     {
       "document_id": "SRC-KAC-001",
@@ -1982,29 +2821,35 @@
         "Blueplanet NX"
       ],
       "definitions_generated": [
-        "INV_Kaco_95308-LOGNON_SunSpec_inverter_KACO_new_energy_blueplanet_125_NX3_M10_IEC_5.0.3.3-ec484f_modbusRTU.csv",
-        "INV_Kaco_97636-CARTOUX_SunSpec_inverter_KACO_new_energy_blueplanet_125_NX3_M10_IEC_5.1.10.1-1e3c4_modbusTCP.csv",
-        "INV_Kaco_CHAZE_SunSpec_inverter_KACO_new_energy_blueplanet_50.0_TL3_WM_V3.52_modbusTCP.csv",
-        "INV_Kaco_CHRISTIANS_SunSpec_inverter_KACO_new_energy_blueplanet_15.0_TL3_V5.20_modbusTCP_1.csv",
-        "INV_Kaco_GOUSSARD_SunSpec_inverter_KACO_new_energy_blueplanet_50.0_TL3_WM_V5.24_modbusTCP.csv",
-        "INV_Kaco_MOURLON_SunSpec_inverter_KACO_new_energy_blueplanet_20.0_TL3_V5.20_modbusTCP_1.csv",
-        "INV_Kaco_NX1-NX3_ModbusRTU.csv",
+        "INV_Kaco_95308-LOGNON_SunSpec_Generic.csv",
+        "INV_Kaco_97636-CARTOUX_SunSpec_Generic.csv",
+        "INV_Kaco_CHAZE_SunSpec_Generic.csv",
+        "INV_Kaco_CHRISTIAENS_SunSpec_Generic.csv",
+        "INV_Kaco_GOUSSARD_SunSpec_Generic.csv",
+        "INV_Kaco_MOURLON_SunSpec_Generic.csv",
+        "INV_Kaco_NX1-NX3_Modbus_Generic.csv",
         "INV_Kaco_NX1-NX3_Series.csv",
-        "INV_Kaco_NX1.csv",
-        "INV_Kaco_NX3_G2_G3_SunSpec.csv",
-        "INV_Kaco_SunSpec_inverter_KACO_new_energy_blueplanet_100_NX3_M8_IEC_5.0.3.3-ec484f_modbusRTU.csv",
+        "INV_Kaco_NX1-NX3_Series_Generic.csv",
+        "INV_Kaco_NX1_Generic.csv",
+        "INV_Kaco_NX3_G2_Generic.csv",
+        "INV_Kaco_Powador_60.0_Generic.csv",
+        "INV_Kaco_SunSpec_inverter_Generic.csv",
+        "INV_Kaco_Sunspec_11_Generic.csv",
+        "INV_Kaco_Sunspec_Generic.csv",
+        "INV_Kaco_blueplanet_100_Generic.csv",
         "INV_Kaco_blueplanet_100_NX3_M8.csv",
+        "INV_Kaco_blueplanet_125_Generic.csv",
         "INV_Kaco_blueplanet_125_NX3_M10.csv",
         "INV_Kaco_blueplanet_125_TL3.csv",
-        "INV_Kaco_blueplanet_15.0_TL3.csv",
-        "INV_Kaco_blueplanet_20.0_TL3.csv",
+        "INV_Kaco_blueplanet_15.0_Generic.csv",
+        "INV_Kaco_blueplanet_50.0_Generic.csv",
         "INV_Kaco_blueplanet_50.0_NX3_M5.csv",
         "INV_Kaco_blueplanet_50.0_TL3.csv",
-        "INV_Kaco_blueplanet_NX1.csv",
-        "INV_Kaco_blueplanet_NX3.csv",
-        "OTH_Kaco_SUNSPEC_NX3_G2_G3_1xx_7xx.csv"
+        "INV_Kaco_sunspec_information_Generic.csv",
+        "OTH_Kaco_SUNSPEC_NX3_G2_G3_1xx_7xx.csv",
+        "OTH_Kaco_SUNSPEC_NX3_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.164966+00:00"
+      "indexed_at": "2026-12-05T11:52:52.988516+00:00"
     },
     {
       "document_id": "SRC-KAC-002",
@@ -2028,17 +2873,28 @@
         "Modbus Protocol"
       ],
       "definitions_generated": [
-        "INV_Kaco_95308-LOGNON_SunSpec_inverter_KACO_new_energy_blueplanet_125_NX3_M10_IEC_5.0.3.3-ec484f_modbusRTU.csv",
-        "INV_Kaco_97636-CARTOUX_SunSpec_inverter_KACO_new_energy_blueplanet_125_NX3_M10_IEC_5.1.10.1-1e3c4_modbusTCP.csv",
-        "INV_Kaco_CHAZE_SunSpec_inverter_KACO_new_energy_blueplanet_50.0_TL3_WM_V3.52_modbusTCP.csv",
-        "INV_Kaco_CHRISTIAENS_SunSpec_inverter_KACO_new_energy_Powador_60.0_TL3_V3.52_modbusTCP.csv",
-        "INV_Kaco_CHRISTIANS_SunSpec_inverter_KACO_new_energy_blueplanet_15.0_TL3_V5.20_modbusTCP_1.csv",
-        "INV_Kaco_GOUSSARD_SunSpec_inverter_KACO_new_energy_blueplanet_50.0_TL3_WM_V5.24_modbusTCP.csv",
-        "INV_Kaco_MOURLON_SunSpec_inverter_KACO_new_energy_blueplanet_20.0_TL3_V5.20_modbusTCP_1.csv",
-        "INV_Kaco_NX1-NX3_ModbusRTU.csv",
-        "INV_Kaco_SunSpec_inverter_KACO_new_energy_blueplanet_100_NX3_M8_IEC_5.0.3.3-ec484f_modbusRTU.csv"
+        "INV_Kaco_95308-LOGNON_SunSpec_Generic.csv",
+        "INV_Kaco_97636-CARTOUX_SunSpec_Generic.csv",
+        "INV_Kaco_CHAZE_SunSpec_Generic.csv",
+        "INV_Kaco_CHRISTIAENS_SunSpec_Generic.csv",
+        "INV_Kaco_GOUSSARD_SunSpec_Generic.csv",
+        "INV_Kaco_MOURLON_SunSpec_Generic.csv",
+        "INV_Kaco_NX1-NX3_Modbus_Generic.csv",
+        "INV_Kaco_NX1-NX3_Series_Generic.csv",
+        "INV_Kaco_NX1_Generic.csv",
+        "INV_Kaco_NX3_G2_Generic.csv",
+        "INV_Kaco_Powador_60.0_Generic.csv",
+        "INV_Kaco_SunSpec_inverter_Generic.csv",
+        "INV_Kaco_Sunspec_11_Generic.csv",
+        "INV_Kaco_Sunspec_Generic.csv",
+        "INV_Kaco_blueplanet_100_Generic.csv",
+        "INV_Kaco_blueplanet_125_Generic.csv",
+        "INV_Kaco_blueplanet_15.0_Generic.csv",
+        "INV_Kaco_blueplanet_50.0_Generic.csv",
+        "INV_Kaco_sunspec_information_Generic.csv",
+        "OTH_Kaco_SUNSPEC_NX3_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.167563+00:00"
+      "indexed_at": "2026-12-05T11:52:52.991521+00:00"
     },
     {
       "document_id": "SRC-KAC-003",
@@ -2062,14 +2918,28 @@
         "RS485 Protocol"
       ],
       "definitions_generated": [
-        "INV_Kaco_95308-LOGNON_SunSpec_inverter_KACO_new_energy_blueplanet_125_NX3_M10_IEC_5.0.3.3-ec484f_modbusRTU.csv",
-        "INV_Kaco_97636-CARTOUX_SunSpec_inverter_KACO_new_energy_blueplanet_125_NX3_M10_IEC_5.1.10.1-1e3c4_modbusTCP.csv",
-        "INV_Kaco_CHAZE_SunSpec_inverter_KACO_new_energy_blueplanet_50.0_TL3_WM_V3.52_modbusTCP.csv",
-        "INV_Kaco_CHRISTIAENS_SunSpec_inverter_KACO_new_energy_Powador_60.0_TL3_V3.52_modbusTCP.csv",
-        "INV_Kaco_CHRISTIANS_SunSpec_inverter_KACO_new_energy_blueplanet_15.0_TL3_V5.20_modbusTCP_1.csv",
-        "INV_Kaco_GOUSSARD_SunSpec_inverter_KACO_new_energy_blueplanet_50.0_TL3_WM_V5.24_modbusTCP.csv"
+        "INV_Kaco_95308-LOGNON_SunSpec_Generic.csv",
+        "INV_Kaco_97636-CARTOUX_SunSpec_Generic.csv",
+        "INV_Kaco_CHAZE_SunSpec_Generic.csv",
+        "INV_Kaco_CHRISTIAENS_SunSpec_Generic.csv",
+        "INV_Kaco_GOUSSARD_SunSpec_Generic.csv",
+        "INV_Kaco_MOURLON_SunSpec_Generic.csv",
+        "INV_Kaco_NX1-NX3_Modbus_Generic.csv",
+        "INV_Kaco_NX1-NX3_Series_Generic.csv",
+        "INV_Kaco_NX1_Generic.csv",
+        "INV_Kaco_NX3_G2_Generic.csv",
+        "INV_Kaco_Powador_60.0_Generic.csv",
+        "INV_Kaco_SunSpec_inverter_Generic.csv",
+        "INV_Kaco_Sunspec_11_Generic.csv",
+        "INV_Kaco_Sunspec_Generic.csv",
+        "INV_Kaco_blueplanet_100_Generic.csv",
+        "INV_Kaco_blueplanet_125_Generic.csv",
+        "INV_Kaco_blueplanet_15.0_Generic.csv",
+        "INV_Kaco_blueplanet_50.0_Generic.csv",
+        "INV_Kaco_sunspec_information_Generic.csv",
+        "OTH_Kaco_SUNSPEC_NX3_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.168362+00:00"
+      "indexed_at": "2026-12-05T11:52:52.991521+00:00"
     },
     {
       "document_id": "SRC-LEG-001",
@@ -2093,11 +2963,20 @@
         "EMDX"
       ],
       "definitions_generated": [
-        "MET_Legrand_CF-GENERIC.csv",
+        "INV_Legrand_Trimod_Generic.csv",
+        "MET_Legrand_60177710_Generic.csv",
         "MET_Legrand_CF_Generic.csv",
-        "MET_Legrand_EMDX.csv"
+        "MET_Legrand_EMDX.csv",
+        "MET_Legrand_EMDX_Generic.csv",
+        "MET_Legrand_EMSCX3_Generic.csv",
+        "MET_Legrand_EMS_414922-24-25-27_Generic.csv",
+        "MET_Legrand_IME_CE4DF3DTMID_Generic.csv",
+        "MET_Legrand_LEG412052_Generic.csv",
+        "MET_Legrand_LG412041_Generic.csv",
+        "MET_Legrand_Nemo96HDLe_Generic.csv",
+        "OTH_Legrand_Nemo_Work_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.170149+00:00"
+      "indexed_at": "2026-12-05T11:52:52.994434+00:00"
     },
     {
       "document_id": "SRC-LEG-002",
@@ -2121,12 +3000,21 @@
         "EMS"
       ],
       "definitions_generated": [
-        "MET_Legrand_CF-GENERIC.csv",
+        "INV_Legrand_Trimod_Generic.csv",
+        "MET_Legrand_60177710_Generic.csv",
         "MET_Legrand_CF_Generic.csv",
+        "MET_Legrand_EMDX_Generic.csv",
         "MET_Legrand_EMSCX3.csv",
-        "MET_Legrand_EMS_414922-24-25-27.csv"
+        "MET_Legrand_EMSCX3_Generic.csv",
+        "MET_Legrand_EMS_414922-24-25-27.csv",
+        "MET_Legrand_EMS_414922-24-25-27_Generic.csv",
+        "MET_Legrand_IME_CE4DF3DTMID_Generic.csv",
+        "MET_Legrand_LEG412052_Generic.csv",
+        "MET_Legrand_LG412041_Generic.csv",
+        "MET_Legrand_Nemo96HDLe_Generic.csv",
+        "OTH_Legrand_Nemo_Work_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.170601+00:00"
+      "indexed_at": "2026-12-05T11:52:52.994434+00:00"
     },
     {
       "document_id": "SRC-MAR-001",
@@ -2150,28 +3038,21 @@
         "LocalController"
       ],
       "definitions_generated": [
-        "BAT_MarsEnergy_LocalController_AllInOne.csv",
-        "BAT_MarsEnergy_LocalController_V7.0.csv",
-        "BAT_MarsEnergy_MARS_LocalController_V7_Rack_Un_seul_element_WebdynSunPM.csv",
-        "BAT_MarsEnergy_MarsLocalController_V7.0_EMS_Slave247.csv",
-        "BAT_MarsEnergy_MarsLocalController_V7.0_RackCell_SlaveN.csv",
-        "BAT_MarsEnergy_MarsLocalController_V7.0_webdyn.csv",
-        "COM_MarsEnergy_MARS_LocalController_V7_1_Slave.csv",
-        "COM_MarsEnergy_MARS_LocalController_V7_Complet.csv",
-        "COM_MarsEnergy_MARS_LocalController_V7_Rack_Un_seul_element_WebdynSunPM.csv",
-        "COM_MarsEnergy_MARS_LocalController_V7_Unit1_Un_seul_element_WebdynSunPM.csv",
-        "COM_MarsEnergy_MARS_LocalController_V7_Unit247_Un_seul_element_WebdynSunPM.csv",
-        "OTH_MarsEnergy_MARS_LocalController_V7_1_Slave.csv",
-        "OTH_MarsEnergy_MARS_LocalController_V7_Complet.csv",
-        "OTH_MarsEnergy_MARS_LocalController_V7_Rack_Un_seul_element_WebdynSunPM.csv",
-        "OTH_MarsEnergy_MARS_LocalController_V7_Unit1_Un_seul_element_WebdynSunPM.csv",
-        "OTH_MarsEnergy_MARS_LocalController_V7_Unit247_Un_seul_element_WebdynSunPM.csv",
-        "OTH_MarsEnergy_MarsLocalController_IO_List_ModbusTCP_V7.0.csv",
-        "OTH_MarsEnergy_MarsLocalController_V7.0_EMS_Slave247.csv",
-        "OTH_MarsEnergy_MarsLocalController_V7.0_RackCell_SlaveN.csv",
-        "OTH_MarsEnergy_MarsLocalController_V7.0_webdyn.csv"
+        "BAT_MarsEnergy_LocalController_AllInOne_Generic.csv",
+        "BAT_MarsEnergy_LocalController_PCS_Bank_Generic.csv",
+        "INV_MarsEnergy_LocalController_AirCooling_Generic.csv",
+        "INV_MarsEnergy_LocalController_EMS_Generic.csv",
+        "INV_MarsEnergy_LocalController_LC_AC_Generic.csv",
+        "INV_MarsEnergy_LocalController_LC_Generic.csv",
+        "INV_MarsEnergy_LocalController_LiquidCooling_Generic.csv",
+        "INV_MarsEnergy_LocalController_Meter_Generic.csv",
+        "INV_MarsEnergy_LocalController_PV_Generic.csv",
+        "INV_MarsEnergy_LocalController_Rack_Cell_Generic.csv",
+        "MET_MarsEnergy_LocalController_AC_Generic.csv",
+        "OTH_MarsEnergy_MARS_Commandes_Generic.csv",
+        "OTH_MarsEnergy_MarsRenewable_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.171306+00:00"
+      "indexed_at": "2026-12-05T11:52:52.995440+00:00"
     },
     {
       "document_id": "SRC-SAJ-001",
@@ -2195,10 +3076,18 @@
         "H2 Hybrid"
       ],
       "definitions_generated": [
-        "INV_SAJ_Generic.csv",
-        "OTH_SAJ_Generic.csv"
+        "INV_SAJ_C6_Generic.csv",
+        "INV_SAJ_Generic_Generic.csv",
+        "INV_SAJ_PLUS_R5_Generic.csv",
+        "INV_SAJ_R5_R6_Generic.csv",
+        "INV_SAJ_R6_Generic.csv",
+        "INV_SAJ_SunUno-Trio_Generic.csv",
+        "INV_SAJ_Sununo_Plus_Generic.csv",
+        "INV_SAJ_sunTrioTL_Generic.csv",
+        "OTH_SAJ_CM2-_Generic.csv",
+        "OTH_SAJ_Modbus_protocol_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.172568+00:00"
+      "indexed_at": "2026-12-05T11:52:52.997944+00:00"
     },
     {
       "document_id": "SRC-SAJ-002",
@@ -2223,19 +3112,22 @@
       ],
       "definitions_generated": [
         "INV_SAJ_C6.csv",
-        "INV_SAJ_Generic.csv",
+        "INV_SAJ_C6_Generic.csv",
+        "INV_SAJ_Generic_Generic.csv",
         "INV_SAJ_PLUS_R5.csv",
+        "INV_SAJ_PLUS_R5_Generic.csv",
         "INV_SAJ_R5_R6_C6.csv",
+        "INV_SAJ_R5_R6_Generic.csv",
         "INV_SAJ_R6.csv",
+        "INV_SAJ_R6_Generic.csv",
         "INV_SAJ_R6_v2.csv",
-        "OTH_SAJ_C6.csv",
-        "OTH_SAJ_Generic.csv",
-        "OTH_SAJ_PLUS_R5.csv",
-        "OTH_SAJ_R5_R6_C6.csv",
-        "OTH_SAJ_R6.csv",
-        "OTH_SAJ_R6_v2.csv"
+        "INV_SAJ_SunUno-Trio_Generic.csv",
+        "INV_SAJ_Sununo_Plus_Generic.csv",
+        "INV_SAJ_sunTrioTL_Generic.csv",
+        "OTH_SAJ_CM2-_Generic.csv",
+        "OTH_SAJ_Modbus_protocol_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.173466+00:00"
+      "indexed_at": "2026-12-05T11:52:52.998952+00:00"
     },
     {
       "document_id": "SRC-SMA-001",
@@ -2260,9 +3152,27 @@
       ],
       "definitions_generated": [
         "COM_SMA_ClusterController.csv",
-        "INV_SMA_Generic.csv"
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
+        "INV_SMA_Generic.csv",
+        "INV_SMA_Generic_Generic.csv",
+        "INV_SMA_MODBUS_SMA_Generic.csv",
+        "INV_SMA_Modbus_Generic.csv",
+        "INV_SMA_SunnyIsland_Generic.csv",
+        "INV_SMA_Sunny_Boy_Generic.csv",
+        "INV_SMA_Sunny_Central_Generic.csv",
+        "INV_SMA_Sunny_Central_Storage_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Generic.csv",
+        "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+        "INV_SMA_Sunny_Tripower_X_Generic.csv",
+        "INV_SMA_Webbox_Generic.csv",
+        "MET_SMA_Energy_Generic.csv",
+        "OTH_SMA_Revised_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.179781+00:00"
+      "indexed_at": "2026-12-05T11:52:53.005719+00:00"
     },
     {
       "document_id": "SRC-SMA-002",
@@ -2286,9 +3196,27 @@
         "EDMM"
       ],
       "definitions_generated": [
-        "INV_SMA_Generic.csv"
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
+        "INV_SMA_Generic.csv",
+        "INV_SMA_Generic_Generic.csv",
+        "INV_SMA_MODBUS_SMA_Generic.csv",
+        "INV_SMA_Modbus_Generic.csv",
+        "INV_SMA_SunnyIsland_Generic.csv",
+        "INV_SMA_Sunny_Boy_Generic.csv",
+        "INV_SMA_Sunny_Central_Generic.csv",
+        "INV_SMA_Sunny_Central_Storage_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Generic.csv",
+        "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+        "INV_SMA_Sunny_Tripower_X_Generic.csv",
+        "INV_SMA_Webbox_Generic.csv",
+        "MET_SMA_Energy_Generic.csv",
+        "OTH_SMA_Revised_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.180106+00:00"
+      "indexed_at": "2026-12-05T11:52:53.006324+00:00"
     },
     {
       "document_id": "SRC-SMA-003",
@@ -2312,12 +3240,30 @@
         "Core1 STP50"
       ],
       "definitions_generated": [
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
         "INV_SMA_Core1.csv",
         "INV_SMA_Core1_Core2.csv",
         "INV_SMA_Generic.csv",
-        "INV_SMA_STPCORE1_50-41.csv"
+        "INV_SMA_Generic_Generic.csv",
+        "INV_SMA_MODBUS_SMA_Generic.csv",
+        "INV_SMA_Modbus_Generic.csv",
+        "INV_SMA_STPCORE1_50-41.csv",
+        "INV_SMA_SunnyIsland_Generic.csv",
+        "INV_SMA_Sunny_Boy_Generic.csv",
+        "INV_SMA_Sunny_Central_Generic.csv",
+        "INV_SMA_Sunny_Central_Storage_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Generic.csv",
+        "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+        "INV_SMA_Sunny_Tripower_X_Generic.csv",
+        "INV_SMA_Webbox_Generic.csv",
+        "MET_SMA_Energy_Generic.csv",
+        "OTH_SMA_Revised_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.181383+00:00"
+      "indexed_at": "2026-12-05T11:52:53.007423+00:00"
     },
     {
       "document_id": "SRC-SMA-004",
@@ -2341,12 +3287,30 @@
         "Core1 STP50"
       ],
       "definitions_generated": [
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
         "INV_SMA_Core1.csv",
         "INV_SMA_Core1_Core2.csv",
         "INV_SMA_Generic.csv",
-        "INV_SMA_STPCORE1_50-41.csv"
+        "INV_SMA_Generic_Generic.csv",
+        "INV_SMA_MODBUS_SMA_Generic.csv",
+        "INV_SMA_Modbus_Generic.csv",
+        "INV_SMA_STPCORE1_50-41.csv",
+        "INV_SMA_SunnyIsland_Generic.csv",
+        "INV_SMA_Sunny_Boy_Generic.csv",
+        "INV_SMA_Sunny_Central_Generic.csv",
+        "INV_SMA_Sunny_Central_Storage_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Generic.csv",
+        "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+        "INV_SMA_Sunny_Tripower_X_Generic.csv",
+        "INV_SMA_Webbox_Generic.csv",
+        "MET_SMA_Energy_Generic.csv",
+        "OTH_SMA_Revised_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.181699+00:00"
+      "indexed_at": "2026-12-05T11:52:53.007423+00:00"
     },
     {
       "document_id": "SRC-SMA-005",
@@ -2370,12 +3334,30 @@
         "Core1 STP50"
       ],
       "definitions_generated": [
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
         "INV_SMA_Core1.csv",
         "INV_SMA_Core1_Core2.csv",
         "INV_SMA_Generic.csv",
-        "INV_SMA_STPCORE1_50-41.csv"
+        "INV_SMA_Generic_Generic.csv",
+        "INV_SMA_MODBUS_SMA_Generic.csv",
+        "INV_SMA_Modbus_Generic.csv",
+        "INV_SMA_STPCORE1_50-41.csv",
+        "INV_SMA_SunnyIsland_Generic.csv",
+        "INV_SMA_Sunny_Boy_Generic.csv",
+        "INV_SMA_Sunny_Central_Generic.csv",
+        "INV_SMA_Sunny_Central_Storage_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Generic.csv",
+        "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+        "INV_SMA_Sunny_Tripower_X_Generic.csv",
+        "INV_SMA_Webbox_Generic.csv",
+        "MET_SMA_Energy_Generic.csv",
+        "OTH_SMA_Revised_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.182138+00:00"
+      "indexed_at": "2026-12-05T11:52:53.008423+00:00"
     },
     {
       "document_id": "SRC-SMA-006",
@@ -2399,9 +3381,27 @@
         "General"
       ],
       "definitions_generated": [
-        "INV_SMA_Generic.csv"
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
+        "INV_SMA_Generic.csv",
+        "INV_SMA_Generic_Generic.csv",
+        "INV_SMA_MODBUS_SMA_Generic.csv",
+        "INV_SMA_Modbus_Generic.csv",
+        "INV_SMA_SunnyIsland_Generic.csv",
+        "INV_SMA_Sunny_Boy_Generic.csv",
+        "INV_SMA_Sunny_Central_Generic.csv",
+        "INV_SMA_Sunny_Central_Storage_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Generic.csv",
+        "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+        "INV_SMA_Sunny_Tripower_X_Generic.csv",
+        "INV_SMA_Webbox_Generic.csv",
+        "MET_SMA_Energy_Generic.csv",
+        "OTH_SMA_Revised_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.182512+00:00"
+      "indexed_at": "2026-12-05T11:52:53.009034+00:00"
     },
     {
       "document_id": "SRC-SMA-007",
@@ -2425,9 +3425,27 @@
         "Smappee"
       ],
       "definitions_generated": [
-        "INV_SMA_Generic.csv"
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
+        "INV_SMA_Generic.csv",
+        "INV_SMA_Generic_Generic.csv",
+        "INV_SMA_MODBUS_SMA_Generic.csv",
+        "INV_SMA_Modbus_Generic.csv",
+        "INV_SMA_SunnyIsland_Generic.csv",
+        "INV_SMA_Sunny_Boy_Generic.csv",
+        "INV_SMA_Sunny_Central_Generic.csv",
+        "INV_SMA_Sunny_Central_Storage_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Generic.csv",
+        "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+        "INV_SMA_Sunny_Tripower_X_Generic.csv",
+        "INV_SMA_Webbox_Generic.csv",
+        "MET_SMA_Energy_Generic.csv",
+        "OTH_SMA_Revised_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.182863+00:00"
+      "indexed_at": "2026-12-05T11:52:53.009034+00:00"
     },
     {
       "document_id": "SRC-SMA-008",
@@ -2451,9 +3469,27 @@
         "General"
       ],
       "definitions_generated": [
-        "INV_SMA_Generic.csv"
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
+        "INV_SMA_Generic.csv",
+        "INV_SMA_Generic_Generic.csv",
+        "INV_SMA_MODBUS_SMA_Generic.csv",
+        "INV_SMA_Modbus_Generic.csv",
+        "INV_SMA_SunnyIsland_Generic.csv",
+        "INV_SMA_Sunny_Boy_Generic.csv",
+        "INV_SMA_Sunny_Central_Generic.csv",
+        "INV_SMA_Sunny_Central_Storage_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Generic.csv",
+        "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+        "INV_SMA_Sunny_Tripower_X_Generic.csv",
+        "INV_SMA_Webbox_Generic.csv",
+        "MET_SMA_Energy_Generic.csv",
+        "OTH_SMA_Revised_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.184108+00:00"
+      "indexed_at": "2026-12-05T11:52:53.011037+00:00"
     },
     {
       "document_id": "SRC-SMA-009",
@@ -2477,9 +3513,27 @@
         "General"
       ],
       "definitions_generated": [
-        "INV_SMA_Generic.csv"
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
+        "INV_SMA_Generic.csv",
+        "INV_SMA_Generic_Generic.csv",
+        "INV_SMA_MODBUS_SMA_Generic.csv",
+        "INV_SMA_Modbus_Generic.csv",
+        "INV_SMA_SunnyIsland_Generic.csv",
+        "INV_SMA_Sunny_Boy_Generic.csv",
+        "INV_SMA_Sunny_Central_Generic.csv",
+        "INV_SMA_Sunny_Central_Storage_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Generic.csv",
+        "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+        "INV_SMA_Sunny_Tripower_X_Generic.csv",
+        "INV_SMA_Webbox_Generic.csv",
+        "MET_SMA_Energy_Generic.csv",
+        "OTH_SMA_Revised_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.185334+00:00"
+      "indexed_at": "2026-12-05T11:52:53.012044+00:00"
     },
     {
       "document_id": "SRC-SMA-010",
@@ -2503,9 +3557,27 @@
         "General"
       ],
       "definitions_generated": [
-        "INV_SMA_Generic.csv"
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
+        "INV_SMA_Generic.csv",
+        "INV_SMA_Generic_Generic.csv",
+        "INV_SMA_MODBUS_SMA_Generic.csv",
+        "INV_SMA_Modbus_Generic.csv",
+        "INV_SMA_SunnyIsland_Generic.csv",
+        "INV_SMA_Sunny_Boy_Generic.csv",
+        "INV_SMA_Sunny_Central_Generic.csv",
+        "INV_SMA_Sunny_Central_Storage_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Generic.csv",
+        "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+        "INV_SMA_Sunny_Tripower_X_Generic.csv",
+        "INV_SMA_Webbox_Generic.csv",
+        "MET_SMA_Energy_Generic.csv",
+        "OTH_SMA_Revised_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.185740+00:00"
+      "indexed_at": "2026-12-05T11:52:53.013550+00:00"
     },
     {
       "document_id": "SRC-SMA-011",
@@ -2529,9 +3601,27 @@
         "General"
       ],
       "definitions_generated": [
-        "INV_SMA_Generic.csv"
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
+        "INV_SMA_Generic.csv",
+        "INV_SMA_Generic_Generic.csv",
+        "INV_SMA_MODBUS_SMA_Generic.csv",
+        "INV_SMA_Modbus_Generic.csv",
+        "INV_SMA_SunnyIsland_Generic.csv",
+        "INV_SMA_Sunny_Boy_Generic.csv",
+        "INV_SMA_Sunny_Central_Generic.csv",
+        "INV_SMA_Sunny_Central_Storage_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Generic.csv",
+        "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+        "INV_SMA_Sunny_Tripower_X_Generic.csv",
+        "INV_SMA_Webbox_Generic.csv",
+        "MET_SMA_Energy_Generic.csv",
+        "OTH_SMA_Revised_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.186092+00:00"
+      "indexed_at": "2026-12-05T11:52:53.013550+00:00"
     },
     {
       "document_id": "SRC-SMA-012",
@@ -2555,9 +3645,27 @@
         "General"
       ],
       "definitions_generated": [
-        "INV_SMA_Generic.csv"
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
+        "INV_SMA_Generic.csv",
+        "INV_SMA_Generic_Generic.csv",
+        "INV_SMA_MODBUS_SMA_Generic.csv",
+        "INV_SMA_Modbus_Generic.csv",
+        "INV_SMA_SunnyIsland_Generic.csv",
+        "INV_SMA_Sunny_Boy_Generic.csv",
+        "INV_SMA_Sunny_Central_Generic.csv",
+        "INV_SMA_Sunny_Central_Storage_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Generic.csv",
+        "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+        "INV_SMA_Sunny_Tripower_X_Generic.csv",
+        "INV_SMA_Webbox_Generic.csv",
+        "MET_SMA_Energy_Generic.csv",
+        "OTH_SMA_Revised_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.186443+00:00"
+      "indexed_at": "2026-12-05T11:52:53.014556+00:00"
     },
     {
       "document_id": "SRC-SMA-013",
@@ -2581,10 +3689,28 @@
         "PARAMETER-HTML STP125-70 GG10 V10"
       ],
       "definitions_generated": [
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
         "INV_SMA_Generic.csv",
-        "INV_SMA_STP_125-70.csv"
+        "INV_SMA_Generic_Generic.csv",
+        "INV_SMA_MODBUS_SMA_Generic.csv",
+        "INV_SMA_Modbus_Generic.csv",
+        "INV_SMA_STP_125-70.csv",
+        "INV_SMA_SunnyIsland_Generic.csv",
+        "INV_SMA_Sunny_Boy_Generic.csv",
+        "INV_SMA_Sunny_Central_Generic.csv",
+        "INV_SMA_Sunny_Central_Storage_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Generic.csv",
+        "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+        "INV_SMA_Sunny_Tripower_X_Generic.csv",
+        "INV_SMA_Webbox_Generic.csv",
+        "MET_SMA_Energy_Generic.csv",
+        "OTH_SMA_Revised_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.187732+00:00"
+      "indexed_at": "2026-12-05T11:52:53.017087+00:00"
     },
     {
       "document_id": "SRC-SMA-014",
@@ -2608,10 +3734,28 @@
         "PARAMETER-HTML STP125-70 GG10 V10"
       ],
       "definitions_generated": [
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
         "INV_SMA_Generic.csv",
-        "INV_SMA_STP_125-70.csv"
+        "INV_SMA_Generic_Generic.csv",
+        "INV_SMA_MODBUS_SMA_Generic.csv",
+        "INV_SMA_Modbus_Generic.csv",
+        "INV_SMA_STP_125-70.csv",
+        "INV_SMA_SunnyIsland_Generic.csv",
+        "INV_SMA_Sunny_Boy_Generic.csv",
+        "INV_SMA_Sunny_Central_Generic.csv",
+        "INV_SMA_Sunny_Central_Storage_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Generic.csv",
+        "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+        "INV_SMA_Sunny_Tripower_X_Generic.csv",
+        "INV_SMA_Webbox_Generic.csv",
+        "MET_SMA_Energy_Generic.csv",
+        "OTH_SMA_Revised_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.189030+00:00"
+      "indexed_at": "2026-12-05T11:52:53.017087+00:00"
     },
     {
       "document_id": "SRC-SMA-015",
@@ -2635,10 +3779,28 @@
         "PARAMETER-HTML STP125-70 GG10 V10"
       ],
       "definitions_generated": [
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
         "INV_SMA_Generic.csv",
-        "INV_SMA_STP_125-70.csv"
+        "INV_SMA_Generic_Generic.csv",
+        "INV_SMA_MODBUS_SMA_Generic.csv",
+        "INV_SMA_Modbus_Generic.csv",
+        "INV_SMA_STP_125-70.csv",
+        "INV_SMA_SunnyIsland_Generic.csv",
+        "INV_SMA_Sunny_Boy_Generic.csv",
+        "INV_SMA_Sunny_Central_Generic.csv",
+        "INV_SMA_Sunny_Central_Storage_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Generic.csv",
+        "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+        "INV_SMA_Sunny_Tripower_X_Generic.csv",
+        "INV_SMA_Webbox_Generic.csv",
+        "MET_SMA_Energy_Generic.csv",
+        "OTH_SMA_Revised_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.189447+00:00"
+      "indexed_at": "2026-12-05T11:52:53.018592+00:00"
     },
     {
       "document_id": "SRC-SMA-016",
@@ -2662,10 +3824,28 @@
         "PARAMETER-HTML STP125-70 GG10 V10"
       ],
       "definitions_generated": [
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
         "INV_SMA_Generic.csv",
-        "INV_SMA_STP_125-70.csv"
+        "INV_SMA_Generic_Generic.csv",
+        "INV_SMA_MODBUS_SMA_Generic.csv",
+        "INV_SMA_Modbus_Generic.csv",
+        "INV_SMA_STP_125-70.csv",
+        "INV_SMA_SunnyIsland_Generic.csv",
+        "INV_SMA_Sunny_Boy_Generic.csv",
+        "INV_SMA_Sunny_Central_Generic.csv",
+        "INV_SMA_Sunny_Central_Storage_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Generic.csv",
+        "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+        "INV_SMA_Sunny_Tripower_X_Generic.csv",
+        "INV_SMA_Webbox_Generic.csv",
+        "MET_SMA_Energy_Generic.csv",
+        "OTH_SMA_Revised_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.189850+00:00"
+      "indexed_at": "2026-12-05T11:52:53.018592+00:00"
     },
     {
       "document_id": "SRC-SMA-017",
@@ -2689,10 +3869,28 @@
         "PARAMETER-HTML STP125-70 GG10 V10"
       ],
       "definitions_generated": [
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
         "INV_SMA_Generic.csv",
-        "INV_SMA_STP_125-70.csv"
+        "INV_SMA_Generic_Generic.csv",
+        "INV_SMA_MODBUS_SMA_Generic.csv",
+        "INV_SMA_Modbus_Generic.csv",
+        "INV_SMA_STP_125-70.csv",
+        "INV_SMA_SunnyIsland_Generic.csv",
+        "INV_SMA_Sunny_Boy_Generic.csv",
+        "INV_SMA_Sunny_Central_Generic.csv",
+        "INV_SMA_Sunny_Central_Storage_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+        "INV_SMA_Sunny_Tripower_Generic.csv",
+        "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+        "INV_SMA_Sunny_Tripower_X_Generic.csv",
+        "INV_SMA_Webbox_Generic.csv",
+        "MET_SMA_Energy_Generic.csv",
+        "OTH_SMA_Revised_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.190823+00:00"
+      "indexed_at": "2026-12-05T11:52:53.019598+00:00"
     },
     {
       "document_id": "SRC-SCH-001",
@@ -2717,18 +3915,43 @@
       ],
       "definitions_generated": [
         "INV_Schneider_30-33-50-CL.csv",
+        "INV_Schneider_30-33-50-CL_Generic.csv",
         "INV_Schneider_CL30-33-50.csv",
+        "INV_Schneider_CL30-33-50_Generic.csv",
+        "INV_Schneider_CONEXT_CORE_Generic.csv",
         "INV_Schneider_CONEXT_CORE_XC.csv",
-        "INV_Schneider_CONEXT_CORE_XC_RTU.csv",
-        "INV_Schneider_Conext_CL.csv",
         "INV_Schneider_Conext_CL_30-33-50.csv",
-        "MET_Schneider_Generic.csv",
-        "OTH_Schneider_30-33-50-CL.csv",
-        "OTH_Schneider_CL30-33-50.csv",
-        "OTH_Schneider_Generic.csv",
-        "OTH_Schneider_XANTREX_GENERIC.csv"
+        "INV_Schneider_Conext_CL_Generic.csv",
+        "INV_Schneider_Modbus_RL_Generic.csv",
+        "INV_Schneider_SunSpec_Generic.csv",
+        "MET_Schneider_EM1200-EM1220_Generic.csv",
+        "MET_Schneider_EM1200_Generic.csv",
+        "MET_Schneider_EM6433_Generic.csv",
+        "MET_Schneider_Generic_Generic.csv",
+        "MET_Schneider_IEM2050_Generic.csv",
+        "MET_Schneider_IEM_3xxx_Generic.csv",
+        "MET_Schneider_PM5000_IEM3000_Generic.csv",
+        "MET_Schneider_PM5xxx_Generic.csv",
+        "MET_Schneider_PM5xxx_Series_Generic.csv",
+        "MET_Schneider_PM820_SERM_Generic.csv",
+        "MET_Schneider_PMC_Generic.csv",
+        "MET_Schneider_RELAYP5_Generic.csv",
+        "MET_Schneider_SEPAM_S48_Generic.csv",
+        "MET_Schneider_iEM3400_3500_Generic.csv",
+        "MET_Schneider_iEM3X00_Generic.csv",
+        "MET_Schneider_iem3100_Generic.csv",
+        "MET_Schneider_iem3xxx_Generic.csv",
+        "MET_Schneider_new_Generic.csv",
+        "OTH_Schneider_3255lite_Generic.csv",
+        "OTH_Schneider_DISPLAY_SCHNEIDER_Generic.csv",
+        "OTH_Schneider_ION9000_Modbus_Generic.csv",
+        "OTH_Schneider_MODBUS_SCHNEIDER_Generic.csv",
+        "OTH_Schneider_PM5560_PM5563_Generic.csv",
+        "OTH_Schneider_PM8000_Modbus_Generic.csv",
+        "OTH_Schneider_SE_EVSE_Generic.csv",
+        "OTH_Schneider_XANTREX_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.174110+00:00"
+      "indexed_at": "2026-12-05T11:52:52.999951+00:00"
     },
     {
       "document_id": "SRC-SCH-002",
@@ -2752,14 +3975,42 @@
         "IEM3000"
       ],
       "definitions_generated": [
-        "MET_Schneider_Generic.csv",
+        "INV_Schneider_30-33-50-CL_Generic.csv",
+        "INV_Schneider_CL30-33-50_Generic.csv",
+        "INV_Schneider_CONEXT_CORE_Generic.csv",
+        "INV_Schneider_Conext_CL_Generic.csv",
+        "INV_Schneider_Modbus_RL_Generic.csv",
+        "INV_Schneider_SunSpec_Generic.csv",
+        "MET_Schneider_EM1200-EM1220_Generic.csv",
+        "MET_Schneider_EM1200_Generic.csv",
+        "MET_Schneider_EM6433_Generic.csv",
+        "MET_Schneider_Generic_Generic.csv",
+        "MET_Schneider_IEM2050_Generic.csv",
+        "MET_Schneider_IEM_3xxx_Generic.csv",
         "MET_Schneider_PM5000_IEM3000.csv",
-        "MET_Schneider_iem3000.csv",
-        "OTH_Schneider_Generic.csv",
-        "OTH_Schneider_XANTREX_GENERIC.csv",
+        "MET_Schneider_PM5000_IEM3000_Generic.csv",
+        "MET_Schneider_PM5xxx_Generic.csv",
+        "MET_Schneider_PM5xxx_Series_Generic.csv",
+        "MET_Schneider_PM820_SERM_Generic.csv",
+        "MET_Schneider_PMC_Generic.csv",
+        "MET_Schneider_RELAYP5_Generic.csv",
+        "MET_Schneider_SEPAM_S48_Generic.csv",
+        "MET_Schneider_iEM3400_3500_Generic.csv",
+        "MET_Schneider_iEM3X00_Generic.csv",
+        "MET_Schneider_iem3100_Generic.csv",
+        "MET_Schneider_iem3xxx_Generic.csv",
+        "MET_Schneider_new_Generic.csv",
+        "OTH_Schneider_3255lite_Generic.csv",
+        "OTH_Schneider_DISPLAY_SCHNEIDER_Generic.csv",
+        "OTH_Schneider_ION9000_Modbus_Generic.csv",
+        "OTH_Schneider_MODBUS_SCHNEIDER_Generic.csv",
+        "OTH_Schneider_PM5560_PM5563_Generic.csv",
+        "OTH_Schneider_PM8000_Modbus_Generic.csv",
+        "OTH_Schneider_SE_EVSE_Generic.csv",
+        "OTH_Schneider_XANTREX_Generic.csv",
         "OTH_Schneider_iem3000.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.176455+00:00"
+      "indexed_at": "2026-12-05T11:52:53.002118+00:00"
     },
     {
       "document_id": "SRC-SCH-003",
@@ -2783,12 +4034,41 @@
         "ION9000"
       ],
       "definitions_generated": [
-        "MET_Schneider_Generic.csv",
-        "OTH_Schneider_Generic.csv",
+        "INV_Schneider_30-33-50-CL_Generic.csv",
+        "INV_Schneider_CL30-33-50_Generic.csv",
+        "INV_Schneider_CONEXT_CORE_Generic.csv",
+        "INV_Schneider_Conext_CL_Generic.csv",
+        "INV_Schneider_Modbus_RL_Generic.csv",
+        "INV_Schneider_SunSpec_Generic.csv",
+        "MET_Schneider_EM1200-EM1220_Generic.csv",
+        "MET_Schneider_EM1200_Generic.csv",
+        "MET_Schneider_EM6433_Generic.csv",
+        "MET_Schneider_Generic_Generic.csv",
+        "MET_Schneider_IEM2050_Generic.csv",
+        "MET_Schneider_IEM_3xxx_Generic.csv",
+        "MET_Schneider_PM5000_IEM3000_Generic.csv",
+        "MET_Schneider_PM5xxx_Generic.csv",
+        "MET_Schneider_PM5xxx_Series_Generic.csv",
+        "MET_Schneider_PM820_SERM_Generic.csv",
+        "MET_Schneider_PMC_Generic.csv",
+        "MET_Schneider_RELAYP5_Generic.csv",
+        "MET_Schneider_SEPAM_S48_Generic.csv",
+        "MET_Schneider_iEM3400_3500_Generic.csv",
+        "MET_Schneider_iEM3X00_Generic.csv",
+        "MET_Schneider_iem3100_Generic.csv",
+        "MET_Schneider_iem3xxx_Generic.csv",
+        "MET_Schneider_new_Generic.csv",
+        "OTH_Schneider_3255lite_Generic.csv",
+        "OTH_Schneider_DISPLAY_SCHNEIDER_Generic.csv",
+        "OTH_Schneider_ION9000_Modbus_Generic.csv",
         "OTH_Schneider_ION9000_Modbus_Map_004.005.000.csv",
-        "OTH_Schneider_XANTREX_GENERIC.csv"
+        "OTH_Schneider_MODBUS_SCHNEIDER_Generic.csv",
+        "OTH_Schneider_PM5560_PM5563_Generic.csv",
+        "OTH_Schneider_PM8000_Modbus_Generic.csv",
+        "OTH_Schneider_SE_EVSE_Generic.csv",
+        "OTH_Schneider_XANTREX_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.176953+00:00"
+      "indexed_at": "2026-12-05T11:52:53.002118+00:00"
     },
     {
       "document_id": "SRC-SCH-004",
@@ -2812,12 +4092,41 @@
         "PM5000"
       ],
       "definitions_generated": [
-        "MET_Schneider_Generic.csv",
+        "INV_Schneider_30-33-50-CL_Generic.csv",
+        "INV_Schneider_CL30-33-50_Generic.csv",
+        "INV_Schneider_CONEXT_CORE_Generic.csv",
+        "INV_Schneider_Conext_CL_Generic.csv",
+        "INV_Schneider_Modbus_RL_Generic.csv",
+        "INV_Schneider_SunSpec_Generic.csv",
+        "MET_Schneider_EM1200-EM1220_Generic.csv",
+        "MET_Schneider_EM1200_Generic.csv",
+        "MET_Schneider_EM6433_Generic.csv",
+        "MET_Schneider_Generic_Generic.csv",
+        "MET_Schneider_IEM2050_Generic.csv",
+        "MET_Schneider_IEM_3xxx_Generic.csv",
         "MET_Schneider_PM5000_IEM3000.csv",
-        "OTH_Schneider_Generic.csv",
-        "OTH_Schneider_XANTREX_GENERIC.csv"
+        "MET_Schneider_PM5000_IEM3000_Generic.csv",
+        "MET_Schneider_PM5xxx_Generic.csv",
+        "MET_Schneider_PM5xxx_Series_Generic.csv",
+        "MET_Schneider_PM820_SERM_Generic.csv",
+        "MET_Schneider_PMC_Generic.csv",
+        "MET_Schneider_RELAYP5_Generic.csv",
+        "MET_Schneider_SEPAM_S48_Generic.csv",
+        "MET_Schneider_iEM3400_3500_Generic.csv",
+        "MET_Schneider_iEM3X00_Generic.csv",
+        "MET_Schneider_iem3100_Generic.csv",
+        "MET_Schneider_iem3xxx_Generic.csv",
+        "MET_Schneider_new_Generic.csv",
+        "OTH_Schneider_3255lite_Generic.csv",
+        "OTH_Schneider_DISPLAY_SCHNEIDER_Generic.csv",
+        "OTH_Schneider_ION9000_Modbus_Generic.csv",
+        "OTH_Schneider_MODBUS_SCHNEIDER_Generic.csv",
+        "OTH_Schneider_PM5560_PM5563_Generic.csv",
+        "OTH_Schneider_PM8000_Modbus_Generic.csv",
+        "OTH_Schneider_SE_EVSE_Generic.csv",
+        "OTH_Schneider_XANTREX_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.177822+00:00"
+      "indexed_at": "2026-12-05T11:52:53.003726+00:00"
     },
     {
       "document_id": "SRC-SCH-005",
@@ -2841,12 +4150,41 @@
         "PM5560"
       ],
       "definitions_generated": [
-        "MET_Schneider_Generic.csv",
-        "OTH_Schneider_Generic.csv",
+        "INV_Schneider_30-33-50-CL_Generic.csv",
+        "INV_Schneider_CL30-33-50_Generic.csv",
+        "INV_Schneider_CONEXT_CORE_Generic.csv",
+        "INV_Schneider_Conext_CL_Generic.csv",
+        "INV_Schneider_Modbus_RL_Generic.csv",
+        "INV_Schneider_SunSpec_Generic.csv",
+        "MET_Schneider_EM1200-EM1220_Generic.csv",
+        "MET_Schneider_EM1200_Generic.csv",
+        "MET_Schneider_EM6433_Generic.csv",
+        "MET_Schneider_Generic_Generic.csv",
+        "MET_Schneider_IEM2050_Generic.csv",
+        "MET_Schneider_IEM_3xxx_Generic.csv",
+        "MET_Schneider_PM5000_IEM3000_Generic.csv",
+        "MET_Schneider_PM5xxx_Generic.csv",
+        "MET_Schneider_PM5xxx_Series_Generic.csv",
+        "MET_Schneider_PM820_SERM_Generic.csv",
+        "MET_Schneider_PMC_Generic.csv",
+        "MET_Schneider_RELAYP5_Generic.csv",
+        "MET_Schneider_SEPAM_S48_Generic.csv",
+        "MET_Schneider_iEM3400_3500_Generic.csv",
+        "MET_Schneider_iEM3X00_Generic.csv",
+        "MET_Schneider_iem3100_Generic.csv",
+        "MET_Schneider_iem3xxx_Generic.csv",
+        "MET_Schneider_new_Generic.csv",
+        "OTH_Schneider_3255lite_Generic.csv",
+        "OTH_Schneider_DISPLAY_SCHNEIDER_Generic.csv",
+        "OTH_Schneider_ION9000_Modbus_Generic.csv",
+        "OTH_Schneider_MODBUS_SCHNEIDER_Generic.csv",
+        "OTH_Schneider_PM5560_PM5563_Generic.csv",
         "OTH_Schneider_PM5560_PM5563_PM5563RD_ModbusRegisterList_v2.3.0.csv",
-        "OTH_Schneider_XANTREX_GENERIC.csv"
+        "OTH_Schneider_PM8000_Modbus_Generic.csv",
+        "OTH_Schneider_SE_EVSE_Generic.csv",
+        "OTH_Schneider_XANTREX_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.178292+00:00"
+      "indexed_at": "2026-12-05T11:52:53.003726+00:00"
     },
     {
       "document_id": "SRC-SCH-006",
@@ -2870,12 +4208,41 @@
         "PM8000"
       ],
       "definitions_generated": [
-        "MET_Schneider_Generic.csv",
-        "OTH_Schneider_Generic.csv",
+        "INV_Schneider_30-33-50-CL_Generic.csv",
+        "INV_Schneider_CL30-33-50_Generic.csv",
+        "INV_Schneider_CONEXT_CORE_Generic.csv",
+        "INV_Schneider_Conext_CL_Generic.csv",
+        "INV_Schneider_Modbus_RL_Generic.csv",
+        "INV_Schneider_SunSpec_Generic.csv",
+        "MET_Schneider_EM1200-EM1220_Generic.csv",
+        "MET_Schneider_EM1200_Generic.csv",
+        "MET_Schneider_EM6433_Generic.csv",
+        "MET_Schneider_Generic_Generic.csv",
+        "MET_Schneider_IEM2050_Generic.csv",
+        "MET_Schneider_IEM_3xxx_Generic.csv",
+        "MET_Schneider_PM5000_IEM3000_Generic.csv",
+        "MET_Schneider_PM5xxx_Generic.csv",
+        "MET_Schneider_PM5xxx_Series_Generic.csv",
+        "MET_Schneider_PM820_SERM_Generic.csv",
+        "MET_Schneider_PMC_Generic.csv",
+        "MET_Schneider_RELAYP5_Generic.csv",
+        "MET_Schneider_SEPAM_S48_Generic.csv",
+        "MET_Schneider_iEM3400_3500_Generic.csv",
+        "MET_Schneider_iEM3X00_Generic.csv",
+        "MET_Schneider_iem3100_Generic.csv",
+        "MET_Schneider_iem3xxx_Generic.csv",
+        "MET_Schneider_new_Generic.csv",
+        "OTH_Schneider_3255lite_Generic.csv",
+        "OTH_Schneider_DISPLAY_SCHNEIDER_Generic.csv",
+        "OTH_Schneider_ION9000_Modbus_Generic.csv",
+        "OTH_Schneider_MODBUS_SCHNEIDER_Generic.csv",
+        "OTH_Schneider_PM5560_PM5563_Generic.csv",
+        "OTH_Schneider_PM8000_Modbus_Generic.csv",
         "OTH_Schneider_PM8000_Modbus_Map.csv",
-        "OTH_Schneider_XANTREX_GENERIC.csv"
+        "OTH_Schneider_SE_EVSE_Generic.csv",
+        "OTH_Schneider_XANTREX_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.178696+00:00"
+      "indexed_at": "2026-12-05T11:52:53.004838+00:00"
     },
     {
       "document_id": "SRC-SOC-001",
@@ -2899,23 +4266,35 @@
         "DIRIS M50 M70"
       ],
       "definitions_generated": [
+        "INV_Socomec_Modbus_P100TR_Generic.csv",
+        "MET_Socomec_A10_Generic.csv",
+        "MET_Socomec_B10_Generic.csv",
+        "MET_Socomec_B30_Generic.csv",
+        "MET_Socomec_Countis_E2x_Generic.csv",
+        "MET_Socomec_Countis_E3x_E4x_Generic.csv",
+        "MET_Socomec_Countis_E5x_Generic.csv",
+        "MET_Socomec_Countis_P44_Generic.csv",
         "MET_Socomec_DIRIS_B10.csv",
         "MET_Socomec_DIRIS_DIGIWARE_I35.csv",
         "MET_Socomec_Diris_A10.csv",
         "MET_Socomec_Diris_A40.csv",
         "MET_Socomec_Diris_A_Countis_E.csv",
+        "MET_Socomec_Diris_A_Generic.csv",
         "MET_Socomec_Diris_Axx.csv",
         "MET_Socomec_Diris_B30.csv",
+        "MET_Socomec_Diris_B_Generic.csv",
+        "MET_Socomec_Diris_Digiware_Generic.csv",
         "MET_Socomec_Diris_I30.csv",
         "MET_Socomec_Diris_I35.csv",
+        "MET_Socomec_ECI2_Generic.csv",
         "MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
-        "MET_Socomec_W_SOCOMEC_DIRIS_B10.csv",
+        "MET_Socomec_I30_Generic.csv",
+        "MET_Socomec_I33_Generic.csv",
+        "MET_Socomec_U20_Generic.csv",
         "MET_Socomec_W_SOCOMEC_Diris_A40.csv",
-        "MET_Socomec_W_Socomec_Diris_A10.csv",
-        "MET_Socomec_W_Socomec_Diris_B30.csv",
         "MET_Socomec_W_Socomec_Diris_I30.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.191705+00:00"
+      "indexed_at": "2026-12-05T11:52:53.020598+00:00"
     },
     {
       "document_id": "SRC-SOC-002",
@@ -2939,24 +4318,36 @@
         "DIRIS A10"
       ],
       "definitions_generated": [
+        "INV_Socomec_Modbus_P100TR_Generic.csv",
         "MET_Socomec_A10.csv",
+        "MET_Socomec_A10_Generic.csv",
+        "MET_Socomec_B10_Generic.csv",
+        "MET_Socomec_B30_Generic.csv",
+        "MET_Socomec_Countis_E2x_Generic.csv",
+        "MET_Socomec_Countis_E3x_E4x_Generic.csv",
+        "MET_Socomec_Countis_E5x_Generic.csv",
+        "MET_Socomec_Countis_P44_Generic.csv",
         "MET_Socomec_DIRIS_B10.csv",
         "MET_Socomec_DIRIS_DIGIWARE_I35.csv",
         "MET_Socomec_Diris_A10.csv",
         "MET_Socomec_Diris_A40.csv",
         "MET_Socomec_Diris_A_Countis_E.csv",
+        "MET_Socomec_Diris_A_Generic.csv",
         "MET_Socomec_Diris_Axx.csv",
         "MET_Socomec_Diris_B30.csv",
+        "MET_Socomec_Diris_B_Generic.csv",
+        "MET_Socomec_Diris_Digiware_Generic.csv",
         "MET_Socomec_Diris_I30.csv",
         "MET_Socomec_Diris_I35.csv",
+        "MET_Socomec_ECI2_Generic.csv",
         "MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
-        "MET_Socomec_W_SOCOMEC_DIRIS_B10.csv",
+        "MET_Socomec_I30_Generic.csv",
+        "MET_Socomec_I33_Generic.csv",
+        "MET_Socomec_U20_Generic.csv",
         "MET_Socomec_W_SOCOMEC_Diris_A40.csv",
-        "MET_Socomec_W_Socomec_Diris_A10.csv",
-        "MET_Socomec_W_Socomec_Diris_B30.csv",
         "MET_Socomec_W_Socomec_Diris_I30.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.192397+00:00"
+      "indexed_at": "2026-12-05T11:52:53.020598+00:00"
     },
     {
       "document_id": "SRC-SOC-003",
@@ -2980,23 +4371,35 @@
         "DIRIS A20"
       ],
       "definitions_generated": [
+        "INV_Socomec_Modbus_P100TR_Generic.csv",
+        "MET_Socomec_A10_Generic.csv",
+        "MET_Socomec_B10_Generic.csv",
+        "MET_Socomec_B30_Generic.csv",
+        "MET_Socomec_Countis_E2x_Generic.csv",
+        "MET_Socomec_Countis_E3x_E4x_Generic.csv",
+        "MET_Socomec_Countis_E5x_Generic.csv",
+        "MET_Socomec_Countis_P44_Generic.csv",
         "MET_Socomec_DIRIS_B10.csv",
         "MET_Socomec_DIRIS_DIGIWARE_I35.csv",
         "MET_Socomec_Diris_A10.csv",
         "MET_Socomec_Diris_A40.csv",
         "MET_Socomec_Diris_A_Countis_E.csv",
+        "MET_Socomec_Diris_A_Generic.csv",
         "MET_Socomec_Diris_Axx.csv",
         "MET_Socomec_Diris_B30.csv",
+        "MET_Socomec_Diris_B_Generic.csv",
+        "MET_Socomec_Diris_Digiware_Generic.csv",
         "MET_Socomec_Diris_I30.csv",
         "MET_Socomec_Diris_I35.csv",
+        "MET_Socomec_ECI2_Generic.csv",
         "MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
-        "MET_Socomec_W_SOCOMEC_DIRIS_B10.csv",
+        "MET_Socomec_I30_Generic.csv",
+        "MET_Socomec_I33_Generic.csv",
+        "MET_Socomec_U20_Generic.csv",
         "MET_Socomec_W_SOCOMEC_Diris_A40.csv",
-        "MET_Socomec_W_Socomec_Diris_A10.csv",
-        "MET_Socomec_W_Socomec_Diris_B30.csv",
         "MET_Socomec_W_Socomec_Diris_I30.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.192776+00:00"
+      "indexed_at": "2026-12-05T11:52:53.021597+00:00"
     },
     {
       "document_id": "SRC-SOC-004",
@@ -3020,23 +4423,35 @@
         "DIRIS A30"
       ],
       "definitions_generated": [
+        "INV_Socomec_Modbus_P100TR_Generic.csv",
+        "MET_Socomec_A10_Generic.csv",
+        "MET_Socomec_B10_Generic.csv",
+        "MET_Socomec_B30_Generic.csv",
+        "MET_Socomec_Countis_E2x_Generic.csv",
+        "MET_Socomec_Countis_E3x_E4x_Generic.csv",
+        "MET_Socomec_Countis_E5x_Generic.csv",
+        "MET_Socomec_Countis_P44_Generic.csv",
         "MET_Socomec_DIRIS_B10.csv",
         "MET_Socomec_DIRIS_DIGIWARE_I35.csv",
         "MET_Socomec_Diris_A10.csv",
         "MET_Socomec_Diris_A40.csv",
         "MET_Socomec_Diris_A_Countis_E.csv",
+        "MET_Socomec_Diris_A_Generic.csv",
         "MET_Socomec_Diris_Axx.csv",
         "MET_Socomec_Diris_B30.csv",
+        "MET_Socomec_Diris_B_Generic.csv",
+        "MET_Socomec_Diris_Digiware_Generic.csv",
         "MET_Socomec_Diris_I30.csv",
         "MET_Socomec_Diris_I35.csv",
+        "MET_Socomec_ECI2_Generic.csv",
         "MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
-        "MET_Socomec_W_SOCOMEC_DIRIS_B10.csv",
+        "MET_Socomec_I30_Generic.csv",
+        "MET_Socomec_I33_Generic.csv",
+        "MET_Socomec_U20_Generic.csv",
         "MET_Socomec_W_SOCOMEC_Diris_A40.csv",
-        "MET_Socomec_W_Socomec_Diris_A10.csv",
-        "MET_Socomec_W_Socomec_Diris_B30.csv",
         "MET_Socomec_W_Socomec_Diris_I30.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.193341+00:00"
+      "indexed_at": "2026-12-05T11:52:53.021597+00:00"
     },
     {
       "document_id": "SRC-SOC-005",
@@ -3060,23 +4475,35 @@
         "DIRIS A40"
       ],
       "definitions_generated": [
+        "INV_Socomec_Modbus_P100TR_Generic.csv",
+        "MET_Socomec_A10_Generic.csv",
+        "MET_Socomec_B10_Generic.csv",
+        "MET_Socomec_B30_Generic.csv",
+        "MET_Socomec_Countis_E2x_Generic.csv",
+        "MET_Socomec_Countis_E3x_E4x_Generic.csv",
+        "MET_Socomec_Countis_E5x_Generic.csv",
+        "MET_Socomec_Countis_P44_Generic.csv",
         "MET_Socomec_DIRIS_B10.csv",
         "MET_Socomec_DIRIS_DIGIWARE_I35.csv",
         "MET_Socomec_Diris_A10.csv",
         "MET_Socomec_Diris_A40.csv",
         "MET_Socomec_Diris_A_Countis_E.csv",
+        "MET_Socomec_Diris_A_Generic.csv",
         "MET_Socomec_Diris_Axx.csv",
         "MET_Socomec_Diris_B30.csv",
+        "MET_Socomec_Diris_B_Generic.csv",
+        "MET_Socomec_Diris_Digiware_Generic.csv",
         "MET_Socomec_Diris_I30.csv",
         "MET_Socomec_Diris_I35.csv",
+        "MET_Socomec_ECI2_Generic.csv",
         "MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
-        "MET_Socomec_W_SOCOMEC_DIRIS_B10.csv",
+        "MET_Socomec_I30_Generic.csv",
+        "MET_Socomec_I33_Generic.csv",
+        "MET_Socomec_U20_Generic.csv",
         "MET_Socomec_W_SOCOMEC_Diris_A40.csv",
-        "MET_Socomec_W_Socomec_Diris_A10.csv",
-        "MET_Socomec_W_Socomec_Diris_B30.csv",
         "MET_Socomec_W_Socomec_Diris_I30.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.194411+00:00"
+      "indexed_at": "2026-12-05T11:52:53.023597+00:00"
     },
     {
       "document_id": "SRC-SOC-006",
@@ -3100,24 +4527,36 @@
         "DIRIS B10"
       ],
       "definitions_generated": [
+        "INV_Socomec_Modbus_P100TR_Generic.csv",
+        "MET_Socomec_A10_Generic.csv",
         "MET_Socomec_B10.csv",
+        "MET_Socomec_B10_Generic.csv",
+        "MET_Socomec_B30_Generic.csv",
+        "MET_Socomec_Countis_E2x_Generic.csv",
+        "MET_Socomec_Countis_E3x_E4x_Generic.csv",
+        "MET_Socomec_Countis_E5x_Generic.csv",
+        "MET_Socomec_Countis_P44_Generic.csv",
         "MET_Socomec_DIRIS_B10.csv",
         "MET_Socomec_DIRIS_DIGIWARE_I35.csv",
         "MET_Socomec_Diris_A10.csv",
         "MET_Socomec_Diris_A40.csv",
         "MET_Socomec_Diris_A_Countis_E.csv",
+        "MET_Socomec_Diris_A_Generic.csv",
         "MET_Socomec_Diris_Axx.csv",
         "MET_Socomec_Diris_B30.csv",
+        "MET_Socomec_Diris_B_Generic.csv",
+        "MET_Socomec_Diris_Digiware_Generic.csv",
         "MET_Socomec_Diris_I30.csv",
         "MET_Socomec_Diris_I35.csv",
+        "MET_Socomec_ECI2_Generic.csv",
         "MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
-        "MET_Socomec_W_SOCOMEC_DIRIS_B10.csv",
+        "MET_Socomec_I30_Generic.csv",
+        "MET_Socomec_I33_Generic.csv",
+        "MET_Socomec_U20_Generic.csv",
         "MET_Socomec_W_SOCOMEC_Diris_A40.csv",
-        "MET_Socomec_W_Socomec_Diris_A10.csv",
-        "MET_Socomec_W_Socomec_Diris_B30.csv",
         "MET_Socomec_W_Socomec_Diris_I30.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.195480+00:00"
+      "indexed_at": "2026-12-05T11:52:53.025618+00:00"
     },
     {
       "document_id": "SRC-SOC-007",
@@ -3141,24 +4580,36 @@
         "DIRIS B30"
       ],
       "definitions_generated": [
+        "INV_Socomec_Modbus_P100TR_Generic.csv",
+        "MET_Socomec_A10_Generic.csv",
+        "MET_Socomec_B10_Generic.csv",
         "MET_Socomec_B30.csv",
+        "MET_Socomec_B30_Generic.csv",
+        "MET_Socomec_Countis_E2x_Generic.csv",
+        "MET_Socomec_Countis_E3x_E4x_Generic.csv",
+        "MET_Socomec_Countis_E5x_Generic.csv",
+        "MET_Socomec_Countis_P44_Generic.csv",
         "MET_Socomec_DIRIS_B10.csv",
         "MET_Socomec_DIRIS_DIGIWARE_I35.csv",
         "MET_Socomec_Diris_A10.csv",
         "MET_Socomec_Diris_A40.csv",
         "MET_Socomec_Diris_A_Countis_E.csv",
+        "MET_Socomec_Diris_A_Generic.csv",
         "MET_Socomec_Diris_Axx.csv",
         "MET_Socomec_Diris_B30.csv",
+        "MET_Socomec_Diris_B_Generic.csv",
+        "MET_Socomec_Diris_Digiware_Generic.csv",
         "MET_Socomec_Diris_I30.csv",
         "MET_Socomec_Diris_I35.csv",
+        "MET_Socomec_ECI2_Generic.csv",
         "MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
-        "MET_Socomec_W_SOCOMEC_DIRIS_B10.csv",
+        "MET_Socomec_I30_Generic.csv",
+        "MET_Socomec_I33_Generic.csv",
+        "MET_Socomec_U20_Generic.csv",
         "MET_Socomec_W_SOCOMEC_Diris_A40.csv",
-        "MET_Socomec_W_Socomec_Diris_A10.csv",
-        "MET_Socomec_W_Socomec_Diris_B30.csv",
         "MET_Socomec_W_Socomec_Diris_I30.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.196860+00:00"
+      "indexed_at": "2026-12-05T11:52:53.027617+00:00"
     },
     {
       "document_id": "SRC-SOC-008",
@@ -3182,24 +4633,36 @@
         "DIRIS Digiware I30"
       ],
       "definitions_generated": [
+        "INV_Socomec_Modbus_P100TR_Generic.csv",
+        "MET_Socomec_A10_Generic.csv",
+        "MET_Socomec_B10_Generic.csv",
+        "MET_Socomec_B30_Generic.csv",
+        "MET_Socomec_Countis_E2x_Generic.csv",
+        "MET_Socomec_Countis_E3x_E4x_Generic.csv",
+        "MET_Socomec_Countis_E5x_Generic.csv",
+        "MET_Socomec_Countis_P44_Generic.csv",
         "MET_Socomec_DIRIS_B10.csv",
         "MET_Socomec_DIRIS_DIGIWARE_I35.csv",
         "MET_Socomec_Diris_A10.csv",
         "MET_Socomec_Diris_A40.csv",
         "MET_Socomec_Diris_A_Countis_E.csv",
+        "MET_Socomec_Diris_A_Generic.csv",
         "MET_Socomec_Diris_Axx.csv",
         "MET_Socomec_Diris_B30.csv",
+        "MET_Socomec_Diris_B_Generic.csv",
+        "MET_Socomec_Diris_Digiware_Generic.csv",
         "MET_Socomec_Diris_I30.csv",
         "MET_Socomec_Diris_I35.csv",
+        "MET_Socomec_ECI2_Generic.csv",
         "MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
         "MET_Socomec_I30.csv",
-        "MET_Socomec_W_SOCOMEC_DIRIS_B10.csv",
+        "MET_Socomec_I30_Generic.csv",
+        "MET_Socomec_I33_Generic.csv",
+        "MET_Socomec_U20_Generic.csv",
         "MET_Socomec_W_SOCOMEC_Diris_A40.csv",
-        "MET_Socomec_W_Socomec_Diris_A10.csv",
-        "MET_Socomec_W_Socomec_Diris_B30.csv",
         "MET_Socomec_W_Socomec_Diris_I30.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.197260+00:00"
+      "indexed_at": "2026-12-05T11:52:53.029234+00:00"
     },
     {
       "document_id": "SRC-SOC-009",
@@ -3223,23 +4686,35 @@
         "DIRIS Digiware U31DC"
       ],
       "definitions_generated": [
+        "INV_Socomec_Modbus_P100TR_Generic.csv",
+        "MET_Socomec_A10_Generic.csv",
+        "MET_Socomec_B10_Generic.csv",
+        "MET_Socomec_B30_Generic.csv",
+        "MET_Socomec_Countis_E2x_Generic.csv",
+        "MET_Socomec_Countis_E3x_E4x_Generic.csv",
+        "MET_Socomec_Countis_E5x_Generic.csv",
+        "MET_Socomec_Countis_P44_Generic.csv",
         "MET_Socomec_DIRIS_B10.csv",
         "MET_Socomec_DIRIS_DIGIWARE_I35.csv",
         "MET_Socomec_Diris_A10.csv",
         "MET_Socomec_Diris_A40.csv",
         "MET_Socomec_Diris_A_Countis_E.csv",
+        "MET_Socomec_Diris_A_Generic.csv",
         "MET_Socomec_Diris_Axx.csv",
         "MET_Socomec_Diris_B30.csv",
+        "MET_Socomec_Diris_B_Generic.csv",
+        "MET_Socomec_Diris_Digiware_Generic.csv",
         "MET_Socomec_Diris_I30.csv",
         "MET_Socomec_Diris_I35.csv",
+        "MET_Socomec_ECI2_Generic.csv",
         "MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
-        "MET_Socomec_W_SOCOMEC_DIRIS_B10.csv",
+        "MET_Socomec_I30_Generic.csv",
+        "MET_Socomec_I33_Generic.csv",
+        "MET_Socomec_U20_Generic.csv",
         "MET_Socomec_W_SOCOMEC_Diris_A40.csv",
-        "MET_Socomec_W_Socomec_Diris_A10.csv",
-        "MET_Socomec_W_Socomec_Diris_B30.csv",
         "MET_Socomec_W_Socomec_Diris_I30.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.197513+00:00"
+      "indexed_at": "2026-12-05T11:52:53.029234+00:00"
     },
     {
       "document_id": "SRC-SOL-001",
@@ -3263,14 +4738,23 @@
         "PowerControl"
       ],
       "definitions_generated": [
+        "INV_SolarEdge_66KW_Generic.csv",
         "INV_SolarEdge_ActivePowerControl.csv",
+        "INV_SolarEdge_ActivePowerControl_Generic.csv",
         "INV_SolarEdge_EnhancedPowerControl.csv",
-        "INV_SolarEdge_EnhancedPowerControlBlock.csv",
-        "INV_SolarEdge_SunSpec_Generic.csv",
-        "OTH_SolarEdge_ActivePowerControl.csv",
+        "INV_SolarEdge_EnhancedPowerControlBlock_Generic.csv",
+        "INV_SolarEdge_EnhancedPowerControl_Generic.csv",
+        "INV_SolarEdge_FromIndia_Generic.csv",
+        "INV_SolarEdge_Modbus_Generic.csv",
+        "INV_SolarEdge_SE25K_Generic.csv",
+        "INV_SolarEdge_SE33.3K_Generic.csv",
+        "INV_SolarEdge_SE33.3K_SunSpec_Generic.csv",
+        "INV_SolarEdge_SE_Series_Generic.csv",
+        "INV_SolarEdge_STEPGUIDEL_SunSpec_Generic.csv",
+        "MET_SolarEdge_SE-MTR-3Y-400V-A_Generic.csv",
         "OTH_SolarEdge_EnhancedPowerControlBlock.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.198590+00:00"
+      "indexed_at": "2026-12-05T11:52:53.031339+00:00"
     },
     {
       "document_id": "SRC-SOL-002",
@@ -3294,20 +4778,23 @@
         "SunSpec"
       ],
       "definitions_generated": [
+        "INV_SolarEdge_66KW_Generic.csv",
+        "INV_SolarEdge_ActivePowerControl_Generic.csv",
+        "INV_SolarEdge_EnhancedPowerControlBlock_Generic.csv",
+        "INV_SolarEdge_EnhancedPowerControl_Generic.csv",
+        "INV_SolarEdge_FromIndia_Generic.csv",
+        "INV_SolarEdge_Modbus_Generic.csv",
         "INV_SolarEdge_Modbus_Sunspec.csv",
-        "INV_SolarEdge_SE25K_SunSpec.csv",
-        "INV_SolarEdge_SE33.3K_SunSpec.csv",
-        "INV_SolarEdge_SE33.3K_SunSpec_regul.csv",
-        "INV_SolarEdge_STEPGUIDEL_SunSpec_inverter_SolarEdge_SE33.3K-RW00IBNJ4_0004.0016.0025_modbusRTU.csv",
-        "INV_SolarEdge_STEPGUIDEL_SunSpec_inverter_SolarEdge_SE33.3K-RW00IBNJ4_0004.0016.0025_modbusRTU_ORI.csv",
-        "INV_SolarEdge_STEPGUIDEL_SunSpec_inverter_SolarEdge_SE33.3K-RW00IBNJ4_0004.0016.0025_modbusRTU_regul.csv",
-        "INV_SolarEdge_SunSpec_Generic.csv",
+        "INV_SolarEdge_SE25K_Generic.csv",
+        "INV_SolarEdge_SE33.3K_Generic.csv",
+        "INV_SolarEdge_SE33.3K_SunSpec_Generic.csv",
+        "INV_SolarEdge_SE_Series_Generic.csv",
+        "INV_SolarEdge_STEPGUIDEL_SunSpec_Generic.csv",
         "INV_SolarEdge_Sunspec.csv",
-        "OTH_SolarEdge_Modbus_Sunspec.csv",
-        "OTH_SolarEdge_SE33.3K_SunSpec_regul.csv",
-        "OTH_SolarEdge_Sunspec.csv"
+        "MET_SolarEdge_SE-MTR-3Y-400V-A_Generic.csv",
+        "OTH_SolarEdge_SE33.3K_SunSpec_regul.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.199791+00:00"
+      "indexed_at": "2026-12-05T11:52:53.031940+00:00"
     },
     {
       "document_id": "SRC-SOL-003",
@@ -3331,9 +4818,20 @@
         "WND"
       ],
       "definitions_generated": [
-        "INV_SolarEdge_SunSpec_Generic.csv"
+        "INV_SolarEdge_66KW_Generic.csv",
+        "INV_SolarEdge_ActivePowerControl_Generic.csv",
+        "INV_SolarEdge_EnhancedPowerControlBlock_Generic.csv",
+        "INV_SolarEdge_EnhancedPowerControl_Generic.csv",
+        "INV_SolarEdge_FromIndia_Generic.csv",
+        "INV_SolarEdge_Modbus_Generic.csv",
+        "INV_SolarEdge_SE25K_Generic.csv",
+        "INV_SolarEdge_SE33.3K_Generic.csv",
+        "INV_SolarEdge_SE33.3K_SunSpec_Generic.csv",
+        "INV_SolarEdge_SE_Series_Generic.csv",
+        "INV_SolarEdge_STEPGUIDEL_SunSpec_Generic.csv",
+        "MET_SolarEdge_SE-MTR-3Y-400V-A_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.200404+00:00"
+      "indexed_at": "2026-12-05T11:52:53.033050+00:00"
     },
     {
       "document_id": "SRC-SOL-004",
@@ -3357,13 +4855,19 @@
         "GridTied"
       ],
       "definitions_generated": [
-        "INV_Solis_GENERIC.csv",
-        "INV_Solis_GENERIC_GridTied.csv",
-        "INV_Solis_GENERIC_Work.csv",
-        "INV_Solis_SOLIS_GENERIC.csv",
-        "INV_Solis_SOLIS_GENERIC_GridTied.csv"
+        "INV_Solis_50_25_Generic.csv",
+        "INV_Solis_GENERIC_Generic.csv",
+        "INV_Solis_GENERIC_GridTied_Generic.csv",
+        "INV_Solis_GENERIC_Work_Generic.csv",
+        "INV_Solis_Inverter_Standard_Generic.csv",
+        "INV_Solis_MODBUS_solis_Generic.csv",
+        "INV_Solis_Modbus_Generic.csv",
+        "INV_Solis_SOLIS_GENERIC_Generic.csv",
+        "INV_Solis_SOLIS_Generic.csv",
+        "INV_Solis_SunSpec_25_Generic.csv",
+        "INV_Solis_table2023_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.201430+00:00"
+      "indexed_at": "2026-12-05T11:52:53.033659+00:00"
     },
     {
       "document_id": "SRC-SOL-005",
@@ -3387,13 +4891,19 @@
         "Hybrid"
       ],
       "definitions_generated": [
-        "INV_Solis_GENERIC.csv",
-        "INV_Solis_GENERIC_GridTied.csv",
-        "INV_Solis_GENERIC_Work.csv",
-        "INV_Solis_SOLIS_GENERIC.csv",
-        "INV_Solis_SOLIS_GENERIC_GridTied.csv"
+        "INV_Solis_50_25_Generic.csv",
+        "INV_Solis_GENERIC_Generic.csv",
+        "INV_Solis_GENERIC_GridTied_Generic.csv",
+        "INV_Solis_GENERIC_Work_Generic.csv",
+        "INV_Solis_Inverter_Standard_Generic.csv",
+        "INV_Solis_MODBUS_solis_Generic.csv",
+        "INV_Solis_Modbus_Generic.csv",
+        "INV_Solis_SOLIS_GENERIC_Generic.csv",
+        "INV_Solis_SOLIS_Generic.csv",
+        "INV_Solis_SunSpec_25_Generic.csv",
+        "INV_Solis_table2023_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.202224+00:00"
+      "indexed_at": "2026-12-05T11:52:53.034762+00:00"
     },
     {
       "document_id": "SRC-SOL-006",
@@ -3417,15 +4927,20 @@
         "SunSpec"
       ],
       "definitions_generated": [
-        "INV_Solis_GENERIC.csv",
-        "INV_Solis_GENERIC_GridTied.csv",
-        "INV_Solis_GENERIC_Work.csv",
-        "INV_Solis_SOLIS_GENERIC.csv",
-        "INV_Solis_SOLIS_GENERIC_GridTied.csv",
+        "INV_Solis_50_25_Generic.csv",
+        "INV_Solis_GENERIC_Generic.csv",
+        "INV_Solis_GENERIC_GridTied_Generic.csv",
+        "INV_Solis_GENERIC_Work_Generic.csv",
+        "INV_Solis_Inverter_Standard_Generic.csv",
+        "INV_Solis_MODBUS_solis_Generic.csv",
+        "INV_Solis_Modbus_Generic.csv",
+        "INV_Solis_SOLIS_GENERIC_Generic.csv",
+        "INV_Solis_SOLIS_Generic.csv",
         "INV_Solis_SunSpec_25_66K.csv",
-        "INV_Solis_sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15.csv"
+        "INV_Solis_SunSpec_25_Generic.csv",
+        "INV_Solis_table2023_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.202471+00:00"
+      "indexed_at": "2026-12-05T11:52:53.034762+00:00"
     },
     {
       "document_id": "SRC-SOL-007",
@@ -3449,9 +4964,17 @@
         "AiLogger"
       ],
       "definitions_generated": [
-        "INV_Solplanet_Generic.csv"
+        "INV_Solplanet_ASW_Series_Generic.csv",
+        "INV_Solplanet_Ai_Logger_Generic.csv",
+        "INV_Solplanet_GENERIC_Generic.csv",
+        "INV_Solplanet_v0.1_Generic.csv",
+        "INV_Solplanet_v0.2_Generic.csv",
+        "INV_Solplanet_v0.3_Generic.csv",
+        "OTH_Solplanet_AISWEIModbusProtocol_-_Generic.csv",
+        "OTH_Solplanet_v0.4_Generic.csv",
+        "OTH_Solplanet_v0.5_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.207275+00:00"
+      "indexed_at": "2026-12-05T11:52:53.040277+00:00"
     },
     {
       "document_id": "SRC-SUN-001",
@@ -3475,16 +4998,30 @@
         "LC300"
       ],
       "definitions_generated": [
+        "BAT_Sungrow_FullMap_Generic.csv",
         "BAT_Sungrow_LC3000.csv",
+        "BAT_Sungrow_LC3000_Generic.csv",
+        "BAT_Sungrow_v3_Generic.csv",
+        "COM_Sungrow_EMS300CP_Generic.csv",
+        "COM_Sungrow_LC300_Generic.csv",
         "COM_Sungrow_LC300_Modbus.csv",
+        "COM_Sungrow_Logger1000_3000_Generic.csv",
+        "COM_Sungrow_MODBUS_SUNGROW_Generic.csv",
+        "COM_Sungrow_TI_20251013_Generic.csv",
         "COM_Sungrow_TI_20251013_LC300_IEC104_Communication_Protocol_V9_EN.csv",
         "COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN.csv",
-        "INV_Sungrow_GENERIC_V.1.1.58.csv",
-        "INV_Sungrow_Generic.csv",
+        "INV_Sungrow_Battery_Generic.csv",
+        "INV_Sungrow_Generic_Generic.csv",
+        "INV_Sungrow_MODBUS_PM_Generic.csv",
+        "INV_Sungrow_PVCombinerBox_Generic.csv",
+        "INV_Sungrow_RTU_PM_Generic.csv",
         "INV_Sungrow_SG_Series_Generic.csv",
-        "OTH_Sungrow_LC3000.csv"
+        "INV_Sungrow_Updated_Generic.csv",
+        "INV_Sungrow_WORK_MODBUS_Generic.csv",
+        "INV_Sungrow_short_Generic.csv",
+        "INV_Sungrow_v2_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.208042+00:00"
+      "indexed_at": "2026-12-05T11:52:53.041380+00:00"
     },
     {
       "document_id": "SRC-SUN-002",
@@ -3508,11 +5045,26 @@
         "Hybrid"
       ],
       "definitions_generated": [
-        "INV_Sungrow_GENERIC_V.1.1.58.csv",
-        "INV_Sungrow_Generic.csv",
-        "INV_Sungrow_SG_Series_Generic.csv"
+        "BAT_Sungrow_FullMap_Generic.csv",
+        "BAT_Sungrow_LC3000_Generic.csv",
+        "BAT_Sungrow_v3_Generic.csv",
+        "COM_Sungrow_EMS300CP_Generic.csv",
+        "COM_Sungrow_LC300_Generic.csv",
+        "COM_Sungrow_Logger1000_3000_Generic.csv",
+        "COM_Sungrow_MODBUS_SUNGROW_Generic.csv",
+        "COM_Sungrow_TI_20251013_Generic.csv",
+        "INV_Sungrow_Battery_Generic.csv",
+        "INV_Sungrow_Generic_Generic.csv",
+        "INV_Sungrow_MODBUS_PM_Generic.csv",
+        "INV_Sungrow_PVCombinerBox_Generic.csv",
+        "INV_Sungrow_RTU_PM_Generic.csv",
+        "INV_Sungrow_SG_Series_Generic.csv",
+        "INV_Sungrow_Updated_Generic.csv",
+        "INV_Sungrow_WORK_MODBUS_Generic.csv",
+        "INV_Sungrow_short_Generic.csv",
+        "INV_Sungrow_v2_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.208874+00:00"
+      "indexed_at": "2026-12-05T11:52:53.042377+00:00"
     },
     {
       "document_id": "SRC-SUN-003",
@@ -3536,13 +5088,27 @@
         "Residential Commercial PV"
       ],
       "definitions_generated": [
-        "INV_Sungrow_GENERIC_V.1.1.58.csv",
-        "INV_Sungrow_Generic.csv",
+        "BAT_Sungrow_FullMap_Generic.csv",
+        "BAT_Sungrow_LC3000_Generic.csv",
+        "BAT_Sungrow_v3_Generic.csv",
+        "COM_Sungrow_EMS300CP_Generic.csv",
+        "COM_Sungrow_LC300_Generic.csv",
+        "COM_Sungrow_Logger1000_3000_Generic.csv",
+        "COM_Sungrow_MODBUS_SUNGROW_Generic.csv",
+        "COM_Sungrow_TI_20251013_Generic.csv",
+        "INV_Sungrow_Battery_Generic.csv",
+        "INV_Sungrow_Generic_Generic.csv",
+        "INV_Sungrow_MODBUS_PM_Generic.csv",
         "INV_Sungrow_PVCombinerBox.csv",
+        "INV_Sungrow_PVCombinerBox_Generic.csv",
+        "INV_Sungrow_RTU_PM_Generic.csv",
         "INV_Sungrow_SG_Series_Generic.csv",
-        "OTH_Sungrow_PVCombinerBox.csv"
+        "INV_Sungrow_Updated_Generic.csv",
+        "INV_Sungrow_WORK_MODBUS_Generic.csv",
+        "INV_Sungrow_short_Generic.csv",
+        "INV_Sungrow_v2_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.210006+00:00"
+      "indexed_at": "2026-12-05T11:52:53.042377+00:00"
     },
     {
       "document_id": "SRC-SUN-004",
@@ -3566,14 +5132,28 @@
         "Logger1000"
       ],
       "definitions_generated": [
+        "BAT_Sungrow_FullMap_Generic.csv",
+        "BAT_Sungrow_LC3000_Generic.csv",
+        "BAT_Sungrow_v3_Generic.csv",
+        "COM_Sungrow_EMS300CP_Generic.csv",
+        "COM_Sungrow_LC300_Generic.csv",
         "COM_Sungrow_Logger1000_3000.csv",
-        "COM_Sungrow_MODBUS_SUNGROW_Logger1000-3000.csv",
+        "COM_Sungrow_Logger1000_3000_Generic.csv",
+        "COM_Sungrow_MODBUS_SUNGROW_Generic.csv",
         "COM_Sungrow_MODBUS_SUNGROW_Logger1000-3000RTU.csv",
-        "INV_Sungrow_GENERIC_V.1.1.58.csv",
-        "INV_Sungrow_Generic.csv",
-        "INV_Sungrow_SG_Series_Generic.csv"
+        "COM_Sungrow_TI_20251013_Generic.csv",
+        "INV_Sungrow_Battery_Generic.csv",
+        "INV_Sungrow_Generic_Generic.csv",
+        "INV_Sungrow_MODBUS_PM_Generic.csv",
+        "INV_Sungrow_PVCombinerBox_Generic.csv",
+        "INV_Sungrow_RTU_PM_Generic.csv",
+        "INV_Sungrow_SG_Series_Generic.csv",
+        "INV_Sungrow_Updated_Generic.csv",
+        "INV_Sungrow_WORK_MODBUS_Generic.csv",
+        "INV_Sungrow_short_Generic.csv",
+        "INV_Sungrow_v2_Generic.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.210566+00:00"
+      "indexed_at": "2026-12-05T11:52:53.043981+00:00"
     },
     {
       "document_id": "SRC-X7-001",
@@ -3601,11 +5181,12 @@
         "BAT_X7_BMS-Cells.csv",
         "BAT_X7_BMS.csv",
         "BAT_X7_EMS.csv",
+        "BAT_X7_X7_BESS_Generic.csv",
         "INV_X7_PCS.csv",
         "MET_X7_Meters.csv",
         "OTH_X7_Cabinet.csv"
       ],
-      "indexed_at": "2026-11-24T13:46:31.211022+00:00"
+      "indexed_at": "2026-12-05T11:52:53.044594+00:00"
     }
   ]
 }

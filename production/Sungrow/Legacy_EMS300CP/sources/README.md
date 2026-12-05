@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Sungrow / Legacy_EMS300CP**
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/COM_Sungrow_EMS300CP.ini` | `WebdynSun` | `v1.0.0` | 694 | `9a4474cef3528709` |
+| `WebdynSun/COM_Sungrow_EMS300CP.ini` | `WebdynSun` | `v1.0.1` | 694 | `9167e1257e69bbaf` |
 | `WebdynSunPM/COM_Sungrow_EMS300CP.csv` | `WebdynSunPM` | `v1.0.0` | 694 | `8674d3a3e9eda197` |
 
 ## Generated Definition Files

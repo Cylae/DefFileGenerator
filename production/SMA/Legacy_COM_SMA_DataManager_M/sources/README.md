@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **SMA / Legacy_COM_SMA_DataMa
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/COM_SMA_DataManager_M.ini` | `WebdynSun` | `v1.0.0` | 23 | `65e4eeb5e6577913` |
+| `WebdynSun/COM_SMA_DataManager_M.ini` | `WebdynSun` | `v1.0.1` | 23 | `38e936f5aa904a20` |
 | `WebdynSunPM/COM_SMA_DataManager_M.csv` | `WebdynSunPM` | `v1.0.0` | 28 | `214ca6717ee01693` |
 
 ## Generated Definition Files

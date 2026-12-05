@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Ginlong / Solis_Solis**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Ginlong_Solis_SOLIS_Generic.ini` | `WebdynSun` | `v1.0.1` | 1226 | `796485a40e12321f` |
+| `WebdynSun/INV_Ginlong_Solis_SOLIS_Generic.ini` | `WebdynSun` | `v1.0.2` | 1226 | `75b4e7c0fc4dcd95` |
 | `WebdynSunPM/INV_Ginlong_Solis_SOLIS_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1226 | `cbbf4778da8d8c4f` |
 
 ## Generated Definition Files

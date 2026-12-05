@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Fronius / Legacy_Gen24_Prim
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Fronius_Gen24_Primo_Symo_IntSF.ini` | `WebdynSun` | `v1.0.0` | 263 | `b39919b8b30449f9` |
+| `WebdynSun/INV_Fronius_Gen24_Primo_Symo_IntSF.ini` | `WebdynSun` | `v1.0.1` | 263 | `8ea3bd7be6d76847` |
 | `WebdynSunPM/INV_Fronius_Gen24_Primo_Symo_IntSF.csv` | `WebdynSunPM` | `v1.0.0` | 269 | `d7ba67eaf79a8038` |
 
 ## Generated Definition Files

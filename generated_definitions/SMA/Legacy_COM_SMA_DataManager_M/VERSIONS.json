@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "SMA",
   "range": "Legacy_COM_SMA_DataManager_M",
-  "updated_at": "2026-12-03T21:18:35+00:00",
+  "updated_at": "2026-12-05T11:46:08+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/COM_SMA_DataManager_M.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/COM_SMA_DataManager_M.ini": {
       "file": "WebdynSun/COM_SMA_DataManager_M.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "65e4eeb5e6577913577e20881b3aa799ffaf2382e6fbf3e5915563f9815da6f4",
-      "size_bytes": 2316,
+      "version": "1.0.1",
+      "sha256": "38e936f5aa904a200e2f881249ad540f7219c245768b60dc427f974b9dd2a013",
+      "size_bytes": 2399,
       "register_count": 23,
-      "updated_at": "2026-12-03T21:18:35+00:00",
+      "updated_at": "2026-12-05T11:46:08+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 2316,
           "register_count": 23,
           "updated_at": "2026-12-03T21:18:35+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "38e936f5aa904a200e2f881249ad540f7219c245768b60dc427f974b9dd2a013",
+          "size_bytes": 2399,
+          "register_count": 23,
+          "updated_at": "2026-12-05T11:46:08+00:00",
           "sources": []
         }
       ]

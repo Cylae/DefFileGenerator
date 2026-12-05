@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Fronius / Legacy_ECO_Invert
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Fronius_ECO_Inverter_Register_Map_Int_SF.ini` | `WebdynSun` | `v1.0.0` | 251 | `6f6052184ffb99ae` |
+| `WebdynSun/INV_Fronius_ECO_Inverter_Register_Map_Int_SF.ini` | `WebdynSun` | `v1.0.1` | 251 | `3e741a44d5ba6ac1` |
 | `WebdynSunPM/INV_Fronius_ECO_Inverter_Register_Map_Int_SF.csv` | `WebdynSunPM` | `v1.0.0` | 257 | `19b37927c3afd881` |
 
 ## Generated Definition Files

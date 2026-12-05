@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Socomec",
   "range": "Countis_E2x",
-  "updated_at": "2026-11-26T09:21:05+00:00",
+  "updated_at": "2026-12-05T11:45:47+00:00",
   "sources": [
     {
       "filename": "COUNTIS-P44-P46_QUICK-START-GUIDE_2025-12-11-17-18-18_552772_MULTI_PLURI.pdf",
@@ -11,8 +11,8 @@
     },
     {
       "filename": "Countis_P44_Modbus_Registers.pdf",
-      "size_bytes": 20951,
-      "sha256": "41df7b51bfba3e438be2e7f23784063450b479ed86394092a5d374dda2dad9a9"
+      "size_bytes": 21132,
+      "sha256": "17ef4c3c291694b64de20f107314c83e3bea456c2bce1d0d7bbc32b7636b59e1"
     },
     {
       "filename": "FSP 11 59912 - Countis E35E36E45E46 Mbus Tables Indice D.xlsx",

@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **SMA / Legacy_COM_SMA_Cluste
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/COM_SMA_ClusterController.ini` | `WebdynSun` | `v1.0.0` | 19 | `8da3de6477c6e695` |
+| `WebdynSun/COM_SMA_ClusterController.ini` | `WebdynSun` | `v1.0.1` | 19 | `0f1470533ef41b54` |
 | `WebdynSunPM/COM_SMA_ClusterController.csv` | `WebdynSunPM` | `v1.0.0` | 24 | `902d37cb37977bf5` |
 
 ## Generated Definition Files

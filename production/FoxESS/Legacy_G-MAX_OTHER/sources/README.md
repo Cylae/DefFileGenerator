@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **FoxESS / Legacy_G-MAX_OTHER
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/BAT_FoxESS_G-MAX_OTHER.ini` | `WebdynSun` | `v1.0.0` | 113 | `967403710b15354d` |
+| `WebdynSun/BAT_FoxESS_G-MAX_OTHER.ini` | `WebdynSun` | `v1.0.1` | 113 | `d8c4004987ec10ec` |
 | `WebdynSunPM/BAT_FoxESS_G-MAX_OTHER.csv` | `WebdynSunPM` | `v1.0.0` | 113 | `eeb95d9dad351ac5` |
 
 ## Generated Definition Files

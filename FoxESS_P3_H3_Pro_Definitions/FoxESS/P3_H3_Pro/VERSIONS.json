@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "FoxESS",
   "range": "P3_H3_Pro",
-  "updated_at": "2026-12-03T10:01:35+00:00",
+  "updated_at": "2026-12-05T11:45:08+00:00",
   "sources": [
     {
       "filename": "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
@@ -16,8 +16,8 @@
     },
     {
       "filename": "RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md",
-      "size_bytes": 5396,
-      "sha256": "4389c5f1f2d6b4b1715a167fbf0924d05a7c313cefbb7e45d33f26599f672238"
+      "size_bytes": 5311,
+      "sha256": "9fb69927dda4a1a4678b3ead23d0b738440010dffde2386016136ee6bf41887c"
     }
   ],
   "files": {

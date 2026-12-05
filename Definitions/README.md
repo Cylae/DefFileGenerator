@@ -1,6 +1,6 @@
-# Webdyn Definitions Catalog (`Definitions/`)
+# Webdyn Definitions Catalog (Definitions/)
 
-Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), `sources/` (`README.md`), and `VERSIONS.json`.
+Historical compatibility equipment definitions organized by <Manufacturer>/<Range>/ with WebdynSunPM/ (.csv), WebdynSun/ (.ini), sources/, and VERSIONS.json.
 
 Contains **384 definition files** (`WebdynSunPM/*.csv`), **384 `.ini` companions** (`WebdynSun/*.ini`), across **62 manufacturers**.
 

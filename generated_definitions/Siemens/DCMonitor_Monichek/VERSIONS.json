@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Siemens",
   "range": "DCMonitor_Monichek",
-  "updated_at": "2026-11-26T09:21:14+00:00",
+  "updated_at": "2026-12-05T11:46:07+00:00",
   "sources": [
     {
       "filename": "Manual Monichek_EN.pdf",
@@ -38,11 +38,11 @@
     "WebdynSun/OTH_Siemens_DCMonitor_Monichek_Generic.ini": {
       "file": "WebdynSun/OTH_Siemens_DCMonitor_Monichek_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "dab5c26d2da3312b00456b832af95f7fb965526d0df4a600be8ae34c1451a926",
-      "size_bytes": 391314,
+      "version": "1.0.1",
+      "sha256": "f0073093a6d29184b21834a409c5637c03d70c9a6fe5e211b86e05f63018c097",
+      "size_bytes": 391426,
       "register_count": 6292,
-      "updated_at": "2026-11-26T09:21:14+00:00",
+      "updated_at": "2026-12-05T11:46:07+00:00",
       "sources": [
         "Manual Monichek_EN.pdf"
       ],
@@ -53,6 +53,16 @@
           "size_bytes": 391314,
           "register_count": 6292,
           "updated_at": "2026-11-26T09:21:14+00:00",
+          "sources": [
+            "Manual Monichek_EN.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f0073093a6d29184b21834a409c5637c03d70c9a6fe5e211b86e05f63018c097",
+          "size_bytes": 391426,
+          "register_count": 6292,
+          "updated_at": "2026-12-05T11:46:07+00:00",
           "sources": [
             "Manual Monichek_EN.pdf"
           ]

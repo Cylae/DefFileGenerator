@@ -1,18 +1,18 @@
 # Webdyn Production Definitions Library (`production/`)
 
-Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), `sources/` (`README.md`), and `VERSIONS.json`.
+Certified library of industrial equipment Modbus definitions organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), `sources/`, and `VERSIONS.json`.
 
-Contains **1238 definition files** (`WebdynSunPM/*.csv`), **1238 `.ini` companions** (`WebdynSun/*.ini`), across **134 manufacturers**.
+Contains **1244 definition files** (`WebdynSunPM/*.csv`), **1244 `.ini` companions** (`WebdynSun/*.ini`), across **137 manufacturers**.
 
 ## Prefix Breakdown
 
 | Prefix | Category | Files | Registers | Active Tags |
 |---|---|---:|---:|---:|
-| `BAT_` | Battery | 50 | 40,769 | 4,971 |
+| `BAT_` | Battery | 51 | 40,793 | 4,982 |
 | `COM_` | Logger / Gateway | 36 | 21,852 | 3,882 |
 | `INV_` | Inverter | 594 | 194,892 | 21,321 |
-| `MET_` | Meter | 289 | 46,972 | 4,360 |
-| `OTH_` | Other / IO | 199 | 78,397 | 4,171 |
+| `MET_` | Meter | 293 | 47,314 | 4,462 |
+| `OTH_` | Other / IO | 200 | 78,424 | 4,186 |
 | `SEN_` | Sensor | 70 | 1,806 | 183 |
 
 ## Manufacturers Inventory
@@ -51,7 +51,7 @@ Contains **1238 definition files** (`WebdynSunPM/*.csv`), **1238 `.ini` companio
 | [`Dyness`](./Dyness/) | 3 | 3 | 3 | 2,849 | 157 |
 | [`EDMI`](./EDMI/) | 2 | 2 | 2 | 177 | 10 |
 | [`EKO`](./EKO/) | 4 | 4 | 4 | 164 | 16 |
-| [`Eastron`](./Eastron/) | 2 | 2 | 2 | 272 | 56 |
+| [`Eastron`](./Eastron/) | 3 | 3 | 3 | 309 | 87 |
 | [`EcoAdapt`](./EcoAdapt/) | 3 | 3 | 3 | 884 | 11 |
 | [`EcsOptec`](./EcsOptec/) | 1 | 1 | 1 | 44 | 8 |
 | [`Efacec`](./Efacec/) | 10 | 10 | 10 | 1,264 | 146 |
@@ -60,7 +60,7 @@ Contains **1238 definition files** (`WebdynSunPM/*.csv`), **1238 `.ini` companio
 | [`Emu`](./Emu/) | 4 | 4 | 4 | 1,110 | 80 |
 | [`Enerfox`](./Enerfox/) | 2 | 2 | 2 | 128 | 48 |
 | [`FoxESS`](./FoxESS/) | 27 | 27 | 27 | 13,359 | 3,408 |
-| [`Fronius`](./Fronius/) | 43 | 43 | 43 | 12,399 | 1,348 |
+| [`Fronius`](./Fronius/) | 44 | 44 | 44 | 12,474 | 1,382 |
 | [`Gamesa`](./Gamesa/) | 2 | 2 | 2 | 34 | 0 |
 | [`Generic`](./Generic/) | 6 | 6 | 6 | 293 | 81 |
 | [`GoodWe`](./GoodWe/) | 52 | 52 | 52 | 6,236 | 2,498 |
@@ -85,6 +85,7 @@ Contains **1238 definition files** (`WebdynSunPM/*.csv`), **1238 `.ini` companio
 | [`Intelec`](./Intelec/) | 2 | 2 | 2 | 20 | 0 |
 | [`Janitza`](./Janitza/) | 12 | 12 | 12 | 12,337 | 223 |
 | [`Jema`](./Jema/) | 6 | 6 | 6 | 393 | 103 |
+| [`KEBA`](./KEBA/) | 1 | 1 | 1 | 27 | 15 |
 | [`Kaco`](./Kaco/) | 32 | 32 | 32 | 14,031 | 867 |
 | [`Kehua`](./Kehua/) | 16 | 16 | 16 | 2,680 | 544 |
 | [`Kerneli`](./Kerneli/) | 4 | 4 | 4 | 720 | 60 |
@@ -123,11 +124,13 @@ Contains **1238 definition files** (`WebdynSunPM/*.csv`), **1238 `.ini` companio
 | [`Schneider`](./Schneider/) | 66 | 66 | 66 | 20,579 | 1,098 |
 | [`Secure`](./Secure/) | 1 | 1 | 1 | 198 | 4 |
 | [`Seven`](./Seven/) | 8 | 8 | 8 | 272 | 52 |
+| [`Shelly`](./Shelly/) | 1 | 1 | 1 | 23 | 20 |
 | [`Siebert`](./Siebert/) | 4 | 4 | 4 | 12 | 11 |
 | [`Siel`](./Siel/) | 16 | 16 | 16 | 317 | 7 |
 | [`Siemens`](./Siemens/) | 6 | 6 | 6 | 15,059 | 118 |
-| [`Sigenergy`](./Sigenergy/) | 1 | 1 | 1 | 194 | 61 |
+| [`Sigenergy`](./Sigenergy/) | 2 | 2 | 2 | 218 | 72 |
 | [`Sineng`](./Sineng/) | 4 | 4 | 4 | 971 | 68 |
+| [`Smappee`](./Smappee/) | 1 | 1 | 1 | 207 | 17 |
 | [`Socomec`](./Socomec/) | 46 | 46 | 46 | 3,205 | 489 |
 | [`Socorel`](./Socorel/) | 4 | 4 | 4 | 2,768 | 32 |
 | [`SofarSolar`](./SofarSolar/) | 16 | 16 | 16 | 4,574 | 263 |
@@ -153,3 +156,40 @@ Contains **1238 definition files** (`WebdynSunPM/*.csv`), **1238 `.ini` companio
 | [`Zelec`](./Zelec/) | 4 | 4 | 4 | 536 | 80 |
 | [`ZeverSolar`](./ZeverSolar/) | 6 | 6 | 6 | 510 | 70 |
 | [`Zucchetti`](./Zucchetti/) | 5 | 5 | 5 | 6,867 | 146 |
+
+## Source Documents & Vendor Traceability
+
+Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbooks are archived locally under [`sources/`](../sources/) and sealed by SHA-256 digests in [`sources/MANIFEST.json`](../sources/MANIFEST.json).
+
+- **Full traceability matrix**: [`production/SOURCES.md`](./SOURCES.md)
+- **Machine-readable production catalog**: [`production/CATALOG.json`](./CATALOG.json)
+- **Hardware wiring diagrams catalog**: [`docs/WIRING_DIAGRAMS_CATALOG.md`](../docs/WIRING_DIAGRAMS_CATALOG.md)
+
+| Manufacturer | Categories | Indexed Sources | Linked Definitions |
+|---|---|:---:|:---:|
+| **ABB** | EVCharger, Inverter, Logger, Meter, Sensor | `16` | `617` |
+| **Acrel** | Meter | `1` | `2` |
+| **CarloGavazzi** | Meter | `9` | `95` |
+| **Chint** | Inverter, Meter | `5` | `22` |
+| **Cyberpower** | Inverter | `1` | `7` |
+| **Delta** | Inverter | `2` | `59` |
+| **Dyness** | Battery | `2` | `5` |
+| **FoxESS** | Inverter_Battery | `2` | `25` |
+| **Fronius** | Inverter, Meter | `5` | `89` |
+| **Goodwe** | Inverter | `5` | `130` |
+| **Growatt** | Inverter | `1` | `15` |
+| **Huawei** | Battery, Inverter, Logger, Meter | `6` | `181` |
+| **Ingeteam** | EVCharger, Inverter | `2` | `25` |
+| **Janitza** | Meter | `3` | `21` |
+| **Kaco** | Inverter | `3` | `67` |
+| **Legrand** | Meter | `2` | `25` |
+| **MarsEnergy** | Controller_BMS | `1` | `13` |
+| **SAJ** | Inverter | `2` | `25` |
+| **SMA** | Gateway, Inverter, Meter, STP125-70 | `17` | `338` |
+| **Schneider** | Inverter, Meter | `6` | `202` |
+| **Socomec** | Gateway, Meter | `9` | `247` |
+| **SolarEdge** | Inverter, Meter | `3` | `42` |
+| **Solis** | Inverter | `3` | `34` |
+| **Solplanet** | Gateway | `1` | `9` |
+| **Sungrow** | Battery, Inverter, Logger | `4` | `79` |
+| **X7** | Inverter | `1` | `8` |

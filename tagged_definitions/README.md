@@ -1,6 +1,6 @@
-# Tagged Definitions Catalog (`tagged_definitions/`)
+# Tagged Definitions Staging Catalog (	agged_definitions/)
 
-Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), `sources/` (`README.md`), and `VERSIONS.json`.
+Semantically tagged SunPM staging catalog organized by <Manufacturer>/<Range>/ with WebdynSunPM/ (.csv), WebdynSun/ (.ini), sources/, and VERSIONS.json.
 
 Contains **1056 definition files** (`WebdynSunPM/*.csv`), **1056 `.ini` companions** (`WebdynSun/*.ini`), across **154 manufacturers**.
 

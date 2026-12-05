@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "manufacturer": "CEFEM",
   "range": "DEF_InverterTrioSun36KVA",
-  "updated_at": "2026-11-26T09:21:07+00:00",
+  "updated_at": "2026-12-05T11:45:52+00:00",
   "sources": [
     {
       "filename": "DEF_InverterTrioSun36KVA(FichierFourniParCEFEM).CSV",
-      "size_bytes": 3448,
-      "sha256": "03d310cb6991412abd0c265d4157725880d50a3461364c704b319cb6275b8b13"
+      "size_bytes": 3504,
+      "sha256": "89783d74720e9f185d9a0ce2f6d7f31811514860581acae313203efd5a9e07ca"
     }
   ],
   "files": {

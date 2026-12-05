@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **PowerElectronics / Legacy_F
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_PowerElectronics_Freesun_POWER_ELECTRONICS_FREESUN_HE_HEC_HES.ini` | `WebdynSun` | `v1.0.0` | 246 | `594699f34372632d` |
+| `WebdynSun/INV_PowerElectronics_Freesun_POWER_ELECTRONICS_FREESUN_HE_HEC_HES.ini` | `WebdynSun` | `v1.0.1` | 246 | `981b93ccdf6bac94` |
 | `WebdynSunPM/INV_PowerElectronics_Freesun_POWER_ELECTRONICS_FREESUN_HE_HEC_HES.csv` | `WebdynSunPM` | `v1.0.0` | 246 | `43d91e19b87b1011` |
 
 ## Generated Definition Files

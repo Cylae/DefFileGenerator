@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Siemens",
   "range": "Legacy_GAMESA_Proteus",
-  "updated_at": "2026-12-03T21:23:34+00:00",
+  "updated_at": "2026-12-05T11:45:30+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Siemens_GAMESA_Proteus.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/INV_Siemens_GAMESA_Proteus.ini": {
       "file": "WebdynSun/INV_Siemens_GAMESA_Proteus.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "8929ec0d26dc7a3e25c8be4edba27618a850fc5982afe64cb36192f872e6fe65",
-      "size_bytes": 38291,
+      "version": "1.0.1",
+      "sha256": "c9d67b4cf0d14d64c58216d4e6c3627b5ef0d69bccffe3f82f86cf7ad563bc04",
+      "size_bytes": 38336,
       "register_count": 738,
-      "updated_at": "2026-12-03T21:23:34+00:00",
+      "updated_at": "2026-12-05T11:45:30+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 38291,
           "register_count": 738,
           "updated_at": "2026-12-03T21:23:34+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "c9d67b4cf0d14d64c58216d4e6c3627b5ef0d69bccffe3f82f86cf7ad563bc04",
+          "size_bytes": 38336,
+          "register_count": 738,
+          "updated_at": "2026-12-05T11:45:30+00:00",
           "sources": []
         }
       ]

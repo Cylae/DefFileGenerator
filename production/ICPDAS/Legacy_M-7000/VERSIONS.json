@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "ICPDAS",
   "range": "Legacy_M-7000",
-  "updated_at": "2026-12-03T21:23:31+00:00",
+  "updated_at": "2026-12-05T11:45:20+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/OTH_ICPDAS_M-7000.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/OTH_ICPDAS_M-7000.ini": {
       "file": "WebdynSun/OTH_ICPDAS_M-7000.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "b6042c768fb04392a63639ff084eb61e33d8827dec11c220c4c5f38dcc3c46dd",
+      "version": "1.0.1",
+      "sha256": "489dd42d6962ddefa8e2b8a7314c8c7741190660561cab2770a6f0600ead6d98",
       "size_bytes": 4451,
       "register_count": 70,
-      "updated_at": "2026-12-03T21:23:31+00:00",
+      "updated_at": "2026-12-05T11:45:20+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 4451,
           "register_count": 70,
           "updated_at": "2026-12-03T21:23:31+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "489dd42d6962ddefa8e2b8a7314c8c7741190660561cab2770a6f0600ead6d98",
+          "size_bytes": 4451,
+          "register_count": 70,
+          "updated_at": "2026-12-05T11:45:20+00:00",
           "sources": []
         }
       ]

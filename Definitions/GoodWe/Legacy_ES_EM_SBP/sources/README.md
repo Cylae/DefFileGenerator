@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **GoodWe / Legacy_ES_EM_SBP**
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Goodwe_ES_EM_SBP.ini` | `WebdynSun` | `v1.0.0` | 49 | `f94e969cc28a932b` |
+| `WebdynSun/INV_Goodwe_ES_EM_SBP.ini` | `WebdynSun` | `v1.0.1` | 49 | `8931e04174eb898a` |
 | `WebdynSunPM/INV_Goodwe_ES_EM_SBP.csv` | `WebdynSunPM` | `v1.0.0` | 49 | `0aa3e203866d6fcb` |
 
 ## Generated Definition Files

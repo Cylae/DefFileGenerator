@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Webdyn / MODBUS_ADAM**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Webdyn_MODBUS_ADAM_Generic.ini` | `WebdynSun` | `v1.0.0` | 36 | `a12df8371bbfdca6` |
+| `WebdynSun/OTH_Webdyn_MODBUS_ADAM_Generic.ini` | `WebdynSun` | `v1.0.1` | 36 | `d7d5f96c685eb88c` |
 | `WebdynSunPM/OTH_Webdyn_MODBUS_ADAM_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 36 | `9a25cd482e1f5cf6` |
 
 ## Generated Definition Files

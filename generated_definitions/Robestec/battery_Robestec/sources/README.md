@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Robestec / battery_Robestec
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/BAT_Robestec_battery_Robestec_Generic.ini` | `WebdynSun` | `v1.0.1` | 1723 | `3aea4d20f2165127` |
+| `WebdynSun/BAT_Robestec_battery_Robestec_Generic.ini` | `WebdynSun` | `v1.0.2` | 1723 | `df77413a48735046` |
 | `WebdynSunPM/BAT_Robestec_battery_Robestec_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 1723 | `fc0c1ab6242c9df5` |
 
 ## Generated Definition Files

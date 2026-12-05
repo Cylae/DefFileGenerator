@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **ICPDAS / M-7000**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_ICPDAS_M-7000_Generic.ini` | `WebdynSun` | `v1.0.2` | 68 | `37837901cedca7af` |
+| `WebdynSun/OTH_ICPDAS_M-7000_Generic.ini` | `WebdynSun` | `v1.0.3` | 68 | `18678c866e6d6cdc` |
 | `WebdynSunPM/OTH_ICPDAS_M-7000_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 68 | `becf85307ab18118` |
 
 ## Generated Definition Files

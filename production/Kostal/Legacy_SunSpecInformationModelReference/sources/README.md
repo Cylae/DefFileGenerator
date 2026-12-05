@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Kostal / Legacy_SunSpecInfo
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Kostal_SunSpecInformationModelReference.ini` | `WebdynSun` | `v1.0.0` | 227 | `13c2d4f9e1df5613` |
+| `WebdynSun/OTH_Kostal_SunSpecInformationModelReference.ini` | `WebdynSun` | `v1.0.1` | 227 | `e4678268eb8718ea` |
 | `WebdynSunPM/OTH_Kostal_SunSpecInformationModelReference.csv` | `WebdynSunPM` | `v1.0.0` | 227 | `a9c2ea0d4b4d5e74` |
 
 ## Generated Definition Files

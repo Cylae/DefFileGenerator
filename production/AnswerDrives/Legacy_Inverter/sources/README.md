@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **AnswerDrives / Legacy_Inver
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_AnswerDrives_Inverter.ini` | `WebdynSun` | `v1.0.0` | 151 | `b02117466104d8c8` |
+| `WebdynSun/INV_AnswerDrives_Inverter.ini` | `WebdynSun` | `v1.0.1` | 151 | `fa60b610c10cb946` |
 | `WebdynSunPM/INV_AnswerDrives_Inverter.csv` | `WebdynSunPM` | `v1.0.0` | 151 | `2d4fa8a49e8af891` |
 
 ## Generated Definition Files

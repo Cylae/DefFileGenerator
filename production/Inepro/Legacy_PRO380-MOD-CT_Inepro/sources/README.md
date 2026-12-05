@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Inepro / Legacy_PRO380-MOD-
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/MET_Inepro_PRO380-MOD-CT_Inepro.ini` | `WebdynSun` | `v1.0.0` | 24 | `9b5d6434b4a9ac7a` |
+| `WebdynSun/MET_Inepro_PRO380-MOD-CT_Inepro.ini` | `WebdynSun` | `v1.0.1` | 24 | `be403f0cb414391a` |
 | `WebdynSunPM/MET_Inepro_PRO380-MOD-CT_Inepro.csv` | `WebdynSunPM` | `v1.0.0` | 24 | `9dd3f666fce4c20f` |
 
 ## Generated Definition Files

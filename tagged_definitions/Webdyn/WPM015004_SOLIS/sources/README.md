@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Webdyn / WPM015004_SOLIS**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/INV_Webdyn_WPM015004_SOLIS_Generic.ini` | `WebdynSun` | `v1.0.1` | 690 | `49a1e10e026a5c6d` |
+| `WebdynSun/INV_Webdyn_WPM015004_SOLIS_Generic.ini` | `WebdynSun` | `v1.0.2` | 690 | `824c978d8d7481df` |
 | `WebdynSunPM/INV_Webdyn_WPM015004_SOLIS_Generic.csv` | `WebdynSunPM` | `v1.0.1` | 690 | `c7b75aa54c822279` |
 
 ## Generated Definition Files

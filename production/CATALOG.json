@@ -1,14 +1,14 @@
 {
-  "total_files": 1238,
+  "total_files": 1244,
   "prefixes": {
-    "BAT": 50,
+    "BAT": 51,
     "COM": 36,
     "INV": 594,
-    "MET": 289,
-    "OTH": 199,
+    "MET": 293,
+    "OTH": 200,
     "SEN": 70
   },
-  "manufacturers_count": 134,
+  "manufacturers_count": 137,
   "manufacturers": {
     "ABB": 75,
     "Schneider": 66,
@@ -16,7 +16,7 @@
     "SMA": 46,
     "Socomec": 46,
     "Delta": 44,
-    "Fronius": 43,
+    "Fronius": 44,
     "Sungrow": 35,
     "Huawei": 32,
     "Kaco": 32,
@@ -88,6 +88,7 @@
     "AEberle": 3,
     "Algodue": 3,
     "Dyness": 3,
+    "Eastron": 3,
     "EcoAdapt": 3,
     "ICPDAS": 3,
     "Inepro": 3,
@@ -107,7 +108,6 @@
     "Blet": 2,
     "BlueSun": 2,
     "EDMI": 2,
-    "Eastron": 2,
     "Eflex4u": 2,
     "Enerfox": 2,
     "Gamesa": 2,
@@ -129,6 +129,7 @@
     "Salgueirinha": 2,
     "Salicru": 2,
     "Satcon": 2,
+    "Sigenergy": 2,
     "TMEIC": 2,
     "Tata": 2,
     "Termasgard": 2,
@@ -140,10 +141,12 @@
     "Elster": 1,
     "Hager": 1,
     "Hopewind": 1,
+    "KEBA": 1,
     "Monichek": 1,
     "Riello": 1,
     "Secure": 1,
-    "Sigenergy": 1
+    "Shelly": 1,
+    "Smappee": 1
   },
   "items": [
     {
@@ -2433,6 +2436,15 @@
       "size_bytes": 7143
     },
     {
+      "filename": "MET_Eastron_SDM630_Modbus_V2_Generic.csv",
+      "path": "Eastron/SDM630_Modbus_V2/WebdynSunPM/MET_Eastron_SDM630_Modbus_V2_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Eastron",
+      "model": "SDM630_Modbus_V2",
+      "registers": 37,
+      "size_bytes": 2494
+    },
+    {
       "filename": "INV_Eastron_SMART-X96-5E_Generic.csv",
       "path": "Eastron/SMART-X96-5E/WebdynSunPM/INV_Eastron_SMART-X96-5E_Generic.csv",
       "prefix": "INV",
@@ -3277,6 +3289,15 @@
       "model": "Smart_Meter",
       "registers": 200,
       "size_bytes": 10595
+    },
+    {
+      "filename": "MET_Fronius_SmartMeter_TS_Generic.csv",
+      "path": "Fronius/SmartMeter_TS/WebdynSunPM/MET_Fronius_SmartMeter_TS_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Fronius",
+      "model": "SmartMeter_TS",
+      "registers": 75,
+      "size_bytes": 6239
     },
     {
       "filename": "INV_Fronius_Sunspec_Generic.csv",
@@ -5709,6 +5730,15 @@
       "size_bytes": 24820
     },
     {
+      "filename": "OTH_KEBA_KeContact_P30_Generic.csv",
+      "path": "KEBA/KeContact_P30/WebdynSunPM/OTH_KEBA_KeContact_P30_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "KEBA",
+      "model": "KeContact_P30",
+      "registers": 27,
+      "size_bytes": 2027
+    },
+    {
       "filename": "INV_Kehua_Modbus_SinglePhase.csv",
       "path": "Kehua/Legacy_Modbus_SinglePhase/WebdynSunPM/INV_Kehua_Modbus_SinglePhase.csv",
       "prefix": "INV",
@@ -8103,6 +8133,15 @@
       "size_bytes": 646
     },
     {
+      "filename": "MET_Shelly_Pro_3EM_Generic.csv",
+      "path": "Shelly/Pro_3EM/WebdynSunPM/MET_Shelly_Pro_3EM_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Shelly",
+      "model": "Pro_3EM",
+      "registers": 23,
+      "size_bytes": 1636
+    },
+    {
       "filename": "OTH_Siebert_AFFICHEUR_SIEBERT_XC4XX.csv",
       "path": "Siebert/Legacy_AFFICHEUR_SIEBERT_XC4XX/WebdynSunPM/OTH_Siebert_AFFICHEUR_SIEBERT_XC4XX.csv",
       "prefix": "OTH",
@@ -8344,6 +8383,15 @@
       "model": "Generic",
       "registers": 194,
       "size_bytes": 13171
+    },
+    {
+      "filename": "BAT_Sigenergy_SigenStor_Plant_ESS_Generic.csv",
+      "path": "Sigenergy/SigenStor_Plant_ESS/WebdynSunPM/BAT_Sigenergy_SigenStor_Plant_ESS_Generic.csv",
+      "prefix": "BAT",
+      "manufacturer": "Sigenergy",
+      "model": "SigenStor_Plant_ESS",
+      "registers": 24,
+      "size_bytes": 1933
     },
     {
       "filename": "OTH_Sineng_central_New_Generic.csv",
@@ -8974,6 +9022,15 @@
       "model": "Webbox",
       "registers": 357,
       "size_bytes": 24343
+    },
+    {
+      "filename": "MET_Smappee_Infinity_Generic.csv",
+      "path": "Smappee/Infinity/WebdynSunPM/MET_Smappee_Infinity_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Smappee",
+      "model": "Infinity",
+      "registers": 207,
+      "size_bytes": 19754
     },
     {
       "filename": "INV_SNEF_Modbus.csv",
@@ -13577,6 +13634,15 @@
       "size_bytes": 7143
     },
     {
+      "filename": "MET_Eastron_SDM630_Modbus_V2_Generic.csv",
+      "path": "Eastron/SDM630_Modbus_V2/WebdynSunPM/MET_Eastron_SDM630_Modbus_V2_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Eastron",
+      "model": "SDM630_Modbus_V2",
+      "registers": 37,
+      "size_bytes": 2494
+    },
+    {
       "filename": "INV_Eastron_SMART-X96-5E_Generic.csv",
       "path": "Eastron/SMART-X96-5E/WebdynSunPM/INV_Eastron_SMART-X96-5E_Generic.csv",
       "prefix": "INV",
@@ -14421,6 +14487,15 @@
       "model": "Smart_Meter",
       "registers": 200,
       "size_bytes": 10595
+    },
+    {
+      "filename": "MET_Fronius_SmartMeter_TS_Generic.csv",
+      "path": "Fronius/SmartMeter_TS/WebdynSunPM/MET_Fronius_SmartMeter_TS_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Fronius",
+      "model": "SmartMeter_TS",
+      "registers": 75,
+      "size_bytes": 6239
     },
     {
       "filename": "INV_Fronius_Sunspec_Generic.csv",
@@ -16853,6 +16928,15 @@
       "size_bytes": 24820
     },
     {
+      "filename": "OTH_KEBA_KeContact_P30_Generic.csv",
+      "path": "KEBA/KeContact_P30/WebdynSunPM/OTH_KEBA_KeContact_P30_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "KEBA",
+      "model": "KeContact_P30",
+      "registers": 27,
+      "size_bytes": 2027
+    },
+    {
       "filename": "INV_Kehua_Modbus_SinglePhase.csv",
       "path": "Kehua/Legacy_Modbus_SinglePhase/WebdynSunPM/INV_Kehua_Modbus_SinglePhase.csv",
       "prefix": "INV",
@@ -19247,6 +19331,15 @@
       "size_bytes": 646
     },
     {
+      "filename": "MET_Shelly_Pro_3EM_Generic.csv",
+      "path": "Shelly/Pro_3EM/WebdynSunPM/MET_Shelly_Pro_3EM_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Shelly",
+      "model": "Pro_3EM",
+      "registers": 23,
+      "size_bytes": 1636
+    },
+    {
       "filename": "OTH_Siebert_AFFICHEUR_SIEBERT_XC4XX.csv",
       "path": "Siebert/Legacy_AFFICHEUR_SIEBERT_XC4XX/WebdynSunPM/OTH_Siebert_AFFICHEUR_SIEBERT_XC4XX.csv",
       "prefix": "OTH",
@@ -19488,6 +19581,15 @@
       "model": "Generic",
       "registers": 194,
       "size_bytes": 13171
+    },
+    {
+      "filename": "BAT_Sigenergy_SigenStor_Plant_ESS_Generic.csv",
+      "path": "Sigenergy/SigenStor_Plant_ESS/WebdynSunPM/BAT_Sigenergy_SigenStor_Plant_ESS_Generic.csv",
+      "prefix": "BAT",
+      "manufacturer": "Sigenergy",
+      "model": "SigenStor_Plant_ESS",
+      "registers": 24,
+      "size_bytes": 1933
     },
     {
       "filename": "OTH_Sineng_central_New_Generic.csv",
@@ -20118,6 +20220,15 @@
       "model": "Webbox",
       "registers": 357,
       "size_bytes": 24343
+    },
+    {
+      "filename": "MET_Smappee_Infinity_Generic.csv",
+      "path": "Smappee/Infinity/WebdynSunPM/MET_Smappee_Infinity_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Smappee",
+      "model": "Infinity",
+      "registers": 207,
+      "size_bytes": 19754
     },
     {
       "filename": "INV_SNEF_Modbus.csv",

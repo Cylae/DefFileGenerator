@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Ginlong",
   "range": "Solis_Solis",
-  "updated_at": "2026-11-27T13:04:04+00:00",
+  "updated_at": "2026-12-05T11:45:55+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Ginlong_Solis_SOLIS_Generic.csv": {
@@ -36,11 +36,11 @@
     "WebdynSun/INV_Ginlong_Solis_SOLIS_Generic.ini": {
       "file": "WebdynSun/INV_Ginlong_Solis_SOLIS_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "796485a40e12321f2414a1766ad46292468eda0d0f418f90d252e0c027f0d673",
-      "size_bytes": 66380,
+      "version": "1.0.2",
+      "sha256": "75b4e7c0fc4dcd95f1f30b90559b89cd805f81a710a63265be33796a3e9ab22c",
+      "size_bytes": 66382,
       "register_count": 1226,
-      "updated_at": "2026-11-27T13:04:04+00:00",
+      "updated_at": "2026-12-05T11:45:55+00:00",
       "sources": [],
       "history": [
         {
@@ -57,6 +57,14 @@
           "size_bytes": 66380,
           "register_count": 1226,
           "updated_at": "2026-11-27T13:04:04+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "75b4e7c0fc4dcd95f1f30b90559b89cd805f81a710a63265be33796a3e9ab22c",
+          "size_bytes": 66382,
+          "register_count": 1226,
+          "updated_at": "2026-12-05T11:45:55+00:00",
           "sources": []
         }
       ]

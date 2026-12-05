@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Kehua / KEHUA_Modbus**.
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Kehua_KEHUA_Modbus_Generic.ini` | `WebdynSun` | `v1.0.0` | 159 | `cea3879387cb4096` |
+| `WebdynSun/OTH_Kehua_KEHUA_Modbus_Generic.ini` | `WebdynSun` | `v1.0.1` | 159 | `e627a2af4ad25ce3` |
 | `WebdynSunPM/OTH_Kehua_KEHUA_Modbus_Generic.csv` | `WebdynSunPM` | `v1.0.0` | 159 | `706b178035415198` |
 
 ## Generated Definition Files

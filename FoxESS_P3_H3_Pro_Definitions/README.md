@@ -1,6 +1,6 @@
-# FoxESS Delivery Catalog (`FoxESS_P3_H3_Pro_Definitions/`)
+# FoxESS Certified Delivery Bundle (FoxESS_P3_H3_Pro_Definitions/)
 
-Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), `sources/` (`README.md`), and `VERSIONS.json`.
+Complete 9-range deduplicated FoxESS inverter, battery, meter, and BESS delivery bundle (WebdynSunPM/*.csv, WebdynSun/*.ini, sources/, VERSIONS.json).
 
 Contains **9 definition files** (`WebdynSunPM/*.csv`), **9 `.ini` companions** (`WebdynSun/*.ini`), across **1 manufacturers**.
 

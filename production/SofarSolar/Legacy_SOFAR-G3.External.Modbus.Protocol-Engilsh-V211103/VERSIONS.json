@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "SofarSolar",
   "range": "Legacy_SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103",
-  "updated_at": "2026-12-03T21:23:35+00:00",
+  "updated_at": "2026-12-05T11:45:35+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.ini": {
       "file": "WebdynSun/INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "2b4420efd0dc272ddb91569fd42ce374065a7b6bbb4a9fdf3f337660b0d6d67b",
-      "size_bytes": 4225,
+      "version": "1.0.1",
+      "sha256": "b40ebd9e0a6c7a91df9559fac1b68c1e7fce57176e46daaee0369e0e968b0837",
+      "size_bytes": 4251,
       "register_count": 49,
-      "updated_at": "2026-12-03T21:23:35+00:00",
+      "updated_at": "2026-12-05T11:45:35+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 4225,
           "register_count": 49,
           "updated_at": "2026-12-03T21:23:35+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "b40ebd9e0a6c7a91df9559fac1b68c1e7fce57176e46daaee0369e0e968b0837",
+          "size_bytes": 4251,
+          "register_count": 49,
+          "updated_at": "2026-12-05T11:45:35+00:00",
           "sources": []
         }
       ]

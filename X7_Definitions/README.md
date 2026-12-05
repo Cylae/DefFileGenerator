@@ -1,3 +1,22 @@
-# X7 BESS delivery bundle
+# X7 All-In-One BESS Delivery Bundle (X7_Definitions/)
 
-This bundle contains the X7 BESS WebdynSunPM and WebdynSun definitions. The engineering report covers compatibility, register maps and source provenance. [X7 engineering report](../docs/RAPPORT_TECHNIQUE_X7_BESS.md)
+Certified X7 100kW/215kWh containerized BESS delivery bundle (WebdynSunPM/*.csv, WebdynSun/*.ini, sources/, VERSIONS.json).
+
+Contains **1 definition files** (`WebdynSunPM/*.csv`), **1 `.ini` companions** (`WebdynSun/*.ini`), across **1 manufacturers**.
+
+## Prefix Breakdown
+
+| Prefix | Category | Files | Registers | Active Tags |
+|---|---|---:|---:|---:|
+| `BAT_` | Battery | 1 | 794 | 746 |
+| `COM_` | Logger / Gateway | 0 | 0 | 0 |
+| `INV_` | Inverter | 0 | 0 | 0 |
+| `MET_` | Meter | 0 | 0 | 0 |
+| `OTH_` | Other / IO | 0 | 0 | 0 |
+| `SEN_` | Sensor | 0 | 0 | 0 |
+
+## Manufacturers Inventory
+
+| Manufacturer | Ranges | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Registers | Active Tags |
+|---|---:|---:|---:|---:|---:|
+| [`X7`](./X7/) | 1 | 1 | 1 | 794 | 746 |

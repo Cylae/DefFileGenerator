@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Delta",
   "range": "Legacy_SunSpec-Delta_ed00_adding_FW_versions",
-  "updated_at": "2026-12-03T21:23:29+00:00",
+  "updated_at": "2026-12-05T11:45:13+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/OTH_Delta_SunSpec-Delta_ed00_adding_FW_versions.csv": {
@@ -28,11 +28,11 @@
     "WebdynSun/OTH_Delta_SunSpec-Delta_ed00_adding_FW_versions.ini": {
       "file": "WebdynSun/OTH_Delta_SunSpec-Delta_ed00_adding_FW_versions.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "1bf8ee64e5ad9b8d9607b465df3449bdad3e37f2616a839dac20594ab58b24da",
-      "size_bytes": 3058,
+      "version": "1.0.1",
+      "sha256": "b4cd66e0155a883c0f28045a823c0f9e7add153ada9633bba5ec6c5a96ca18ab",
+      "size_bytes": 3075,
       "register_count": 71,
-      "updated_at": "2026-12-03T21:23:29+00:00",
+      "updated_at": "2026-12-05T11:45:13+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 3058,
           "register_count": 71,
           "updated_at": "2026-12-03T21:23:29+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "b4cd66e0155a883c0f28045a823c0f9e7add153ada9633bba5ec6c5a96ca18ab",
+          "size_bytes": 3075,
+          "register_count": 71,
+          "updated_at": "2026-12-05T11:45:13+00:00",
           "sources": []
         }
       ]

@@ -25,6 +25,7 @@ WORKSPACE_DIR = Path(__file__).resolve().parents[1]
 if str(WORKSPACE_DIR) not in sys.path:
     sys.path.insert(0, str(WORKSPACE_DIR))
 
+from DefFileGenerator.io_utils import iter_definition_csvs  # noqa: E402
 from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
 
 SOURCES_DIR = ProjectLayout(WORKSPACE_DIR).sources
@@ -605,65 +606,46 @@ def copy_sources():
     print(f"Summary: {copied} copied, {already_present} already up-to-date, {failed} failed.")
 
 
-def build_production_index():
-    """Build index of all production definition files grouped by manufacturer and keyword."""
-    all_defs = list(PRODUCTION_DIR.glob("*.csv"))
-    mfg_to_files = {}
+def build_production_index() -> tuple[dict[str, list[str]], dict[str, str]]:
+    """Build index of all production definition files grouped by manufacturer and relative path."""
+    all_defs = iter_definition_csvs(PRODUCTION_DIR)
+    mfg_to_files: dict[str, list[str]] = {}
+    name_to_relpath: dict[str, str] = {}
     for f in all_defs:
         name = f.name
-        parts = name.replace(".csv", "").split("_")
-        if len(parts) >= 2:
-            mfg = parts[1]
+        rel = f.relative_to(PRODUCTION_DIR).as_posix()
+        name_to_relpath.setdefault(name, rel)
+        name_to_relpath.setdefault(name.lower(), rel)
+        parts = f.relative_to(PRODUCTION_DIR).parts
+        mfg = parts[0] if len(parts) >= 3 else (name.replace(".csv", "").split("_")[1] if "_" in name else "")
+        if mfg:
             mfg_to_files.setdefault(mfg.lower(), []).append(name)
-            # also index normalized
-            if mfg.lower() == "powerone" or mfg.lower() == "fimer":
+            if mfg.lower() in ("powerone", "fimer"):
                 mfg_to_files.setdefault("abb", []).append(name)
             if mfg.lower() == "carmabio":
                 mfg_to_files.setdefault("carlogavazzi", []).append(name)
-    return mfg_to_files
+    return mfg_to_files, name_to_relpath
 
 
 def match_definitions(mfg: str, model_folder: str, filename: str, mfg_to_files: dict) -> list:
     """Find matching production definitions for a given source document."""
     mfg_key = mfg.lower()
     candidates = mfg_to_files.get(mfg_key, [])
-    if not candidates:
-        if mfg_key == "cyberpower":
-            candidates = mfg_to_files.get("cyberpower", [])
-        elif mfg_key == "solis":
-            candidates = mfg_to_files.get("solis", [])
-        elif mfg_key == "goodwe":
-            candidates = mfg_to_files.get("goodwe", [])
 
-    # Exact override for X7 where all 7 definitions are covered by this single specification
     if mfg_key == "x7":
-        return sorted(
-            [
-                "BAT_X7_BESS-AllInOne.csv",
-                "BAT_X7_EMS.csv",
-                "BAT_X7_BMS.csv",
-                "BAT_X7_BMS-Cells.csv",
-                "MET_X7_Meters.csv",
-                "INV_X7_PCS.csv",
-                "OTH_X7_Cabinet.csv",
-            ]
-        )
+        return sorted(candidates) if candidates else ["BAT_X7_X7_BESS_Generic.csv"]
 
     matched = []
     model_terms = [t.lower() for t in model_folder.replace("_", " ").replace("-", " ").split()]
 
-    # Specific mapping rules
     for cand in candidates:
         c_lower = cand.lower()
-        # Direct model match (allow >= 2 chars, e.g. EM, M4, X7, etc.)
         if any(term in c_lower for term in model_terms if len(term) >= 2):
             matched.append(cand)
         elif "generic" in c_lower or "allinone" in c_lower:
             matched.append(cand)
 
-    # Deduplicate and sort
-    matched = sorted(list(set(matched)))
-    # If no specific match, assign top generic candidates from that mfg
+    matched = sorted(set(matched))
     if not matched and candidates:
         matched = sorted(candidates)[:6]
     return matched
@@ -672,7 +654,7 @@ def match_definitions(mfg: str, model_folder: str, filename: str, mfg_to_files: 
 def scan_and_index_sources():
     """Index all source documents into manifest and documentation."""
     print("=== STEP 2: Scanning sources and computing cryptographic hashes ===")
-    mfg_to_files = build_production_index()
+    mfg_to_files, _ = build_production_index()
 
     documents = []
     mfg_counters = {}
@@ -761,6 +743,9 @@ def scan_and_index_sources():
     # The Dyness generator consumes this CSV directly from the manuals archive.
     dyness = ProjectLayout(WORKSPACE_DIR).dyness_protocol
     if dyness.is_file():
+        dyness_defs = sorted(mfg_to_files.get("dyness", [])) or [
+            "BAT_Dyness_DH_Series_Generic.csv",
+        ]
         documents.append(
             {
                 "document_id": "SRC-DYN-PROTOCOL-CSV",
@@ -773,14 +758,18 @@ def scan_and_index_sources():
                 "file_format": "CSV",
                 "size_bytes": dyness.stat().st_size,
                 "sha256": sha256_file(dyness),
-                "protocol_details": {},
+                "protocol_details": MFG_PROTOCOL_METADATA.get(
+                    "Dyness",
+                    {
+                        "baud_rate": "9600, 19200 bps / TCP 502",
+                        "data_format": "8 data bits, None parity, 1 stop bit",
+                        "protocol": "Modbus RTU / TCP (FC 03, 04, 06, 16)",
+                        "address_base": "0-based (Registers 0x1000..)",
+                        "word_order": "Big-Endian",
+                    },
+                ),
                 "models_covered": ["DH200Y", "DH200F", "DH100F"],
-                "definitions_generated": [
-                    "BAT_Dyness_DH200Y.csv",
-                    "BAT_Dyness_DH200F.csv",
-                    "BAT_Dyness_DH100F.csv",
-                    "BAT_Dyness_DH_Series_Generic.csv",
-                ],
+                "definitions_generated": dyness_defs,
                 "indexed_at": datetime.now(UTC).isoformat(),
             }
         )
@@ -807,57 +796,64 @@ def scan_and_index_sources():
 
 
 def generate_documentation(documents: list):
-    """Generate comprehensive documentation files."""
+    """Generate comprehensive source provenance documentation with portable relative links."""
     print("=== STEP 3: Generating documentation (sources/README.md & production/SOURCES.md) ===")
 
-    # Group by manufacturer
+    _, name_to_relpath = build_production_index()
     by_mfg: dict[str, list[dict]] = {}
     for d in documents:
         by_mfg.setdefault(d["manufacturer"], []).append(d)
 
+    def _safe_md_url(rel_path: str) -> str:
+        from urllib.parse import quote
+
+        return quote(rel_path, safe="/._-:")
+
     # 1. Generate sources/README.md
     readme_lines = [
-        "# 📚 Bibliothèque des Documents Sources & Spécifications Équipements",
+        "# Equipment Source Documents & Technical Specifications (`sources/`)",
         "",
-        "Ce répertoire centralise l'ensemble des spécifications techniques officielles, protocoles de communication Modbus / SunSpec, manuels fabricants et cartographies de registres servant de **vérité terrain absolue** pour l'ingénierie et la génération des fichiers de définition Webdyn.",
+        "This archive centralizes official manufacturer manuals, Modbus/SunSpec protocol specifications, PICS workbooks, and parameter exports used as ground truth for WebdynSunPM and WebdynSun definitions.",
         "",
         "---",
         "",
-        "## 🏛️ Gouvernance & Intégrité Cryptographique",
+        "## Governance & Cryptographic Integrity",
         "",
         "> [!IMPORTANT]",
-        "> **Règle absolue :** Les documents sources situés sur le partage réseau commun (`\\\\WDN-FILES.WEBDYN.COM\\Support\\Equipementiers`) sont lus en **LECTURE SEULE STRICTE**. Aucun fichier sur le partage distant n'est jamais modifié ou supprimé.",
-        "> Les documents locaux sous `sources/` sont archivés dans une hiérarchie standardisée, immuables et scellés par empreinte cryptographique SHA-256 dans [`MANIFEST.json`](./MANIFEST.json).",
+        "> **Strict Read-Only Shared Library Rule**: Source documents located on `\\\\WDN-FILES.WEBDYN.COM\\Support\\Equipementiers` are strictly read-only. Never create, modify, move, or delete files on the shared network storage.",
+        "> Local documents under `sources/` are archived in a standardized hierarchy and sealed by SHA-256 digests in [`MANIFEST.json`](./MANIFEST.json).",
         "",
         "---",
         "",
-        "## 🗂️ Architecture Hiérarchique des Sources",
+        "## Directory Hierarchy",
         "",
-        "Tous les documents sont classés selon l'arborescence normalisée :",
-        "```",
+        "Local vendor inputs consumed directly by the Dyness, FoxESS, MarsEnergy, SMA, Solplanet, CyberPower, and X7 generators live under `sources/manuals/`. Synthetic test fixtures live in [`DefFileGenerator/tests/fixtures/`](../DefFileGenerator/tests/fixtures/).",
+        "",
+        "```text",
         "sources/",
-        "├── MANIFEST.json                          # Grand livre cryptographique (SHA-256, tailles, protocoles)",
-        "├── README.md                              # Guide et inventaire général",
-        "└── <Équipementier>/                       # Constructeur (ex: CarloGavazzi, ABB, SMA, Huawei...)",
-        "    └── <Catégorie>/                       # Inverter, Meter, Battery, Gateway, Logger, Sensor",
-        "        └── <Gamme_ou_Modèle>/             # Famille d'équipement (ex: EM530_EM540, SUN2000, STP125-70)",
-        "            └── <Document>                 # PDF officiel, tableur XLSX, export HTML",
+        "├── MANIFEST.json                          # Cryptographic SHA-256 ledger (sizes, protocols, mappings)",
+        "├── README.md                              # Source archive guide and full inventory",
+        "├── manuals/<Manufacturer>/                # Direct generator inputs (Dyness, FoxESS, MarsEnergy, X7, etc.)",
+        "└── <Manufacturer>/                        # Vendor archive (ABB, CarloGavazzi, Huawei, SMA, Sungrow, ...)",
+        "    └── <Category>/                        # Inverter, Meter, Battery, EVCharger, Gateway, Logger, Sensor",
+        "        └── <Range_or_Model>/              # Equipment family (EM530_EM540, SUN2000, Core1_STP50, ...)",
+        "            └── <Document>                 # Official PDF, XLSX/XLS, CSV, or HTML parameter export",
         "```",
         "",
         "---",
         "",
-        f"## 📊 Statistiques de la Bibliothèque ({len(documents)} Documents Officiels)",
+        f"## Archive Summary ({len(documents)} Indexed Documents)",
         "",
-        f"- **Nombre total de documents indexés :** `{len(documents)}`",
-        f"- **Équipementiers couverts :** `{len(by_mfg)}` constructeurs majeurs",
-        "- **Formats de fichiers :** PDF, XLSX, XLS, HTML",
-        "- **Intégrité :** 100% vérifié par hachage SHA-256",
+        f"- **Indexed source documents**: `{len(documents)}`",
+        f"- **Manufacturers covered**: `{len(by_mfg)}`",
+        "- **Formats**: PDF, XLSX, XLS, CSV, HTML",
+        "- **Integrity**: 100% SHA-256 verified against `MANIFEST.json`",
         "",
         "---",
         "",
-        "## 📋 Inventaire Global par Équipementier",
+        "## Complete Inventory by Manufacturer",
         "",
-        "| Équipementier | Catégorie | Gamme / Famille | Document Source (Lien Local) | Protocole | Définitions Webdyn Produites | Empreinte SHA-256 |",
+        "| Manufacturer | Category | Range / Family | Source Document | Protocol | Linked Production Definitions | SHA-256 |",
         "|---|---|---|---|---|---|:---:|",
     ]
 
@@ -867,59 +863,64 @@ def generate_documentation(documents: list):
         fam = d["range_or_family"]
         fn = d["filename"]
         rpath = d["relative_path"]
-        proto = d["protocol_details"]["protocol"]
-        defs_count = len(d["definitions_generated"])
-        defs_sample = "<br>".join([f"`{df}`" for df in d["definitions_generated"][:3]])
+        proto = d.get("protocol_details", {}).get("protocol", "Modbus RTU / TCP")
+        defs = d.get("definitions_generated", [])
+        defs_count = len(defs)
+        defs_sample = "<br>".join([f"`{df}`" for df in defs[:3]])
         if defs_count > 3:
-            defs_sample += f"<br>*(+{defs_count - 3} autres)*"
+            defs_sample += f"<br>*(+{defs_count - 3} more)*"
+        elif defs_count == 0:
+            defs_sample = "*Manufacturer reference*"
         sha_short = d["sha256"][:12] + "..."
 
         rel_from_sources = rpath.removeprefix("sources/")
-        file_link = f"[{fn}](./{rel_from_sources})"
+        file_link = f"[{fn}](./{_safe_md_url(rel_from_sources)})"
         readme_lines.append(
             f"| **{mfg}** | {cat} | {fam} | {file_link} | {proto} | {defs_sample} | `{sha_short}` |"
         )
 
     readme_path = SOURCES_DIR / "README.md"
-    with open(readme_path, "w", encoding="utf-8") as fp:
+    with open(readme_path, "w", encoding="utf-8", newline="\n") as fp:
         fp.write("\n".join(readme_lines) + "\n")
     print(f"[README] Wrote {readme_path.as_posix()}")
 
     # 2. Generate production/SOURCES.md
     src_lines = [
-        "# 📑 Répertoire des Documents Sources & Traçabilité des Définitions Webdyn",
+        "# Production Sources & Definition Traceability Matrix (`production/SOURCES.md`)",
         "",
-        "Ce document établit la **matrice de traçabilité complète** entre chaque document source officiel (manuel constructeur, protocole Modbus, profil SunSpec, table d'échange) et les fichiers de définition Webdyn (`.csv`) correspondants générés dans le dossier [`production/`](./).",
+        "This matrix links every indexed manufacturer specification in [`sources/`](../sources/) to its generated WebdynSunPM definition files under [`production/`](./).",
         "",
         "---",
         "",
-        "## 🎯 Principes d'Ingénierie & Vérité Terrain",
+        "## Engineering Ground-Truth Principles",
         "",
-        "Chaque fichier de définition Webdyn est rigoureusement dérivé des spécifications constructeur :",
-        "1. **Adressage exact :** Respect strict de la base d'adressage (base 0 vs base 1, décalage Modbus holding 40001 / 30001).",
-        "2. **Encodage & Types :** Mapping fidèle des types primitifs (`U16`, `S16`, `U32`, `S32`, `FLOAT32`, `U64`, `ENUM`, `BITFIELD`).",
-        "3. **Ordre des Mots (Word Order) :** Respect scrupuleux du Big-Endian (MSW first) ou Little-Endian (LSW first).",
-        "4. **Codes Fonctions (FC) :** FC 03 (Read Holding), FC 04 (Read Input), FC 06/16 (Write Preset).",
-        "5. **Conformité Apollo 5 Pillars :** 11 colonnes normalisées, CRLF, UTF-8 sans BOM, index séquentiels 1..N, tags SunPM uniques.",
+        "Every production definition follows the five Apollo quality standards:",
+        "1. **Exact Addressing**: Verified 0-based / 1-based / SunSpec 40001+ register mapping within `0..65535`.",
+        "2. **Encoding & Data Types**: Faithful mapping of `U8`/`I8`/`U16`/`I16`/`U32`/`I32`/`U64`/`I64`/`F32`/`F64`/`BITS`/`STRING`/`RAW`.",
+        "3. **Word Order & Scaling**: Documented Big-Endian / swap suffixes and finite scaling coefficients.",
+        "4. **Standard Function & Action Codes**: Modbus `FC 01/02/03/04` and Webdyn operational actions (`0, 1, 2, 4, 8, 9, 10`).",
+        "5. **Apollo 5-Pillar Compliance**: 11 semicolon-delimited columns, strict UTF-8 without BOM, CRLF endings, sequential indices `1..N`, and unique canonical SunPM tags.",
         "",
         "---",
         "",
     ]
 
     for mfg, docs in sorted(by_mfg.items()):
-        src_lines.append(f"## 🏢 {mfg}")
-        proto_info = docs[0]["protocol_details"]
-        src_lines.append(f"- **Protocole standard :** {proto_info['protocol']}")
+        src_lines.append(f"## {mfg}")
+        proto_info = docs[0].get("protocol_details") or {}
         src_lines.append(
-            f"- **Baudrate & Format Série :** {proto_info['baud_rate']} | {proto_info['data_format']}"
+            f"- **Standard Protocol**: {proto_info.get('protocol', 'Modbus RTU / TCP')}"
         )
         src_lines.append(
-            f"- **Base d'adressage :** {proto_info['address_base']} | Ordre des mots : {proto_info['word_order']}"
+            f"- **Baudrate & Framing**: {proto_info.get('baud_rate', '9600 bps')} | {proto_info.get('data_format', '8N1')}"
         )
-        src_lines.append(f"- **Documents indexés :** `{len(docs)}` source(s)")
+        src_lines.append(
+            f"- **Addressing & Endianness**: {proto_info.get('address_base', '0-based')} | Word Order: {proto_info.get('word_order', 'Big-Endian')}"
+        )
+        src_lines.append(f"- **Indexed Documents**: `{len(docs)}` source(s)")
         src_lines.append("")
         src_lines.append(
-            "| ID Source | Catégorie | Gamme / Modèle | Document Source (Fichier Local) | Format | Définitions Webdyn Associées | Empreinte SHA-256 |"
+            "| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |"
         )
         src_lines.append("|---|---|---|---|:---:|---|:---:|")
 
@@ -931,15 +932,22 @@ def generate_documentation(documents: list):
             rpath = d["relative_path"]
             fmt = d["file_format"]
             sha = d["sha256"][:16] + "..."
-            file_link = f"[{fn}](../{rpath})"
+            file_link = f"[{fn}](../{_safe_md_url(rpath)})"
 
-            defs = d["definitions_generated"]
-            if defs:
-                defs_md = "<br>".join([f"[`{df}`](./{df})" for df in defs[:5]])
+            defs = d.get("definitions_generated", [])
+            linked_defs: list[str] = []
+            for df in defs[:5]:
+                nested_rel = name_to_relpath.get(df) or name_to_relpath.get(df.lower())
+                if nested_rel:
+                    linked_defs.append(f"[`{df}`](./{_safe_md_url(nested_rel)})")
+                else:
+                    linked_defs.append(f"`{df}`")
+            if linked_defs:
+                defs_md = "<br>".join(linked_defs)
                 if len(defs) > 5:
-                    defs_md += f"<br>*(+{len(defs) - 5} fichiers)*"
+                    defs_md += f"<br>*(+{len(defs) - 5} more files)*"
             else:
-                defs_md = "*Générique constructeur*"
+                defs_md = "*Manufacturer reference*"
 
             src_lines.append(
                 f"| `{doc_id}` | {cat} | **{fam}** | {file_link} | `{fmt}` | {defs_md} | `{sha}` |"
@@ -950,41 +958,42 @@ def generate_documentation(documents: list):
         src_lines.append("")
 
     src_doc_path = PRODUCTION_DIR / "SOURCES.md"
-    with open(src_doc_path, "w", encoding="utf-8") as fp:
+    with open(src_doc_path, "w", encoding="utf-8", newline="\n") as fp:
         fp.write("\n".join(src_lines) + "\n")
     print(f"[SOURCES.MD] Wrote {src_doc_path.as_posix()}")
 
-    # 3. Update production/README.md with a dedicated section
+    # 3. Update production/README.md with a clean English Sources & Traceability section
     readme_prod_path = PRODUCTION_DIR / "README.md"
     if readme_prod_path.exists():
-        with open(readme_prod_path, encoding="utf-8") as fp:
-            prod_readme_content = fp.read()
+        prod_readme_content = readme_prod_path.read_text(encoding="utf-8")
 
-        sources_section_marker = "## 📚 Documents Sources & Traçabilité Constructeurs"
+        sources_section_marker = "## Source Documents & Vendor Traceability"
+        legacy_marker = "## 📚 Documents Sources & Traçabilité Constructeurs"
         new_sources_section = f"""{sources_section_marker}
 
-Tous les fichiers de définition de cette bibliothèque sont rigoureusement documentés et dérivés de manuels fabricants officiels conservés localement sous [`sources/`](../sources/).
+Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbooks are archived locally under [`sources/`](../sources/) and sealed by SHA-256 digests in [`sources/MANIFEST.json`](../sources/MANIFEST.json).
 
-Pour consulter la liste complète et détaillée des sources par équipementier, gamme, modèle, paramètres de communication (baud rate, parité, codes fonctions, ordre des mots) et empreintes cryptographiques SHA-256 :
-👉 **Voir le grand livre de traçabilité : [`production/SOURCES.md`](./SOURCES.md)** ainsi que le manifeste machine [`sources/MANIFEST.json`](../sources/MANIFEST.json).
+- **Full traceability matrix**: [`production/SOURCES.md`](./SOURCES.md)
+- **Machine-readable production catalog**: [`production/CATALOG.json`](./CATALOG.json)
+- **Hardware wiring diagrams catalog**: [`docs/WIRING_DIAGRAMS_CATALOG.md`](../docs/WIRING_DIAGRAMS_CATALOG.md)
 
-### Synthèse des Équipementiers Documentés :
-| Équipementier | Catégories Couvertes | Documents Disponibles | Définitions Webdyn Produites |
+| Manufacturer | Categories | Indexed Sources | Linked Definitions |
 |---|---|:---:|:---:|
 """
         for mfg, docs in sorted(by_mfg.items()):
-            cats = ", ".join(sorted(list(set(d["category"] for d in docs))))
-            total_defs = sum(len(d["definitions_generated"]) for d in docs)
+            cats = ", ".join(sorted({d["category"] for d in docs}))
+            total_defs = sum(len(d.get("definitions_generated", [])) for d in docs)
             new_sources_section += (
-                f"| **{mfg}** | {cats} | `{len(docs)}` source(s) | `{total_defs}` fichiers |\n"
+                f"| **{mfg}** | {cats} | `{len(docs)}` | `{total_defs}` |\n"
             )
 
-        new_sources_section += "\n---\n"
-
-        if sources_section_marker in prod_readme_content:
-            # Replace existing section up to next header or horizontal rule
-            parts = prod_readme_content.split(sources_section_marker)
-            # find next major section or end
+        active_marker = (
+            sources_section_marker
+            if sources_section_marker in prod_readme_content
+            else (legacy_marker if legacy_marker in prod_readme_content else None)
+        )
+        if active_marker:
+            parts = prod_readme_content.split(active_marker, 1)
             rest = parts[1]
             next_sec_idx = rest.find("\n## ")
             if next_sec_idx != -1:
@@ -992,10 +1001,9 @@ Pour consulter la liste complète et détaillée des sources par équipementier,
             else:
                 updated_content = parts[0] + new_sources_section
         else:
-            # Append before last section or at end
-            updated_content = prod_readme_content + "\n\n" + new_sources_section
+            updated_content = prod_readme_content.rstrip() + "\n\n" + new_sources_section
 
-        with open(readme_prod_path, "w", encoding="utf-8") as fp:
+        with open(readme_prod_path, "w", encoding="utf-8", newline="\n") as fp:
             fp.write(updated_content)
         print(f"[PROD README] Updated {readme_prod_path.as_posix()}")
 

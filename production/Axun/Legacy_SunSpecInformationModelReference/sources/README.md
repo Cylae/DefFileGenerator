@@ -12,7 +12,7 @@ Source documentation and traceability manifest for **Axun / Legacy_SunSpecInform
 
 | File | Target | Version | Registers / Vars | SHA-256 |
 |---|---|---|---:|---|
-| `WebdynSun/OTH_Axun_SunSpecInformationModelReference.ini` | `WebdynSun` | `v1.0.0` | 227 | `13c2d4f9e1df5613` |
+| `WebdynSun/OTH_Axun_SunSpecInformationModelReference.ini` | `WebdynSun` | `v1.0.1` | 227 | `e4678268eb8718ea` |
 | `WebdynSunPM/OTH_Axun_SunSpecInformationModelReference.csv` | `WebdynSunPM` | `v1.0.0` | 227 | `9d728403f3ada792` |
 
 ## Generated Definition Files
