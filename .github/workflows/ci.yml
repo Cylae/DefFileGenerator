@@ -28,9 +28,11 @@ jobs:
           cache: pip
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
       - run: python -m pip install --upgrade pip
       - run: python -m pip install -e ".[dev,web]"
+      - name: Verify dependency integrity
+        run: python -m pip check
       - name: Lint with Ruff
         run: ruff check .
       - name: Check code formatting with Ruff
@@ -40,22 +42,28 @@ jobs:
       - name: Security audit with bandit
         run: bandit -r DefFileGenerator web -ll
       - name: Verify CLI entry point
-        run: deffilegen --version
+        run: python -W error::RuntimeWarning -m DefFileGenerator.main --version
       - name: Validate Production 5 Pillars
         run: python scripts/validate_production.py
+      - name: Verify Web DOM Parity
+        run: python scripts/verify_web_dom.py
       - name: Verify Web Frontend JS Contracts
         run: node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js
-      - name: Verify wheel contains the web application
+      - name: Verify wheel contains runtime assets and installs cleanly outside source tree
         if: matrix.python-version == '3.11'
         shell: bash
         run: |
-          rm -rf dist
-          python -m pip wheel . --no-deps --wheel-dir dist
-          python - <<'PY'
+          WHEEL_DIR="$RUNNER_TEMP/wheel_check"
+          rm -rf "$WHEEL_DIR"
+          mkdir -p "$WHEEL_DIR"
+          python -m pip wheel . --no-deps --wheel-dir "$WHEEL_DIR"
+          python - "$WHEEL_DIR" <<'PY'
           import glob
+          import sys
           import zipfile
 
-          wheels = glob.glob("dist/*.whl")
+          wheel_dir = sys.argv[1]
+          wheels = glob.glob(f"{wheel_dir}/*.whl")
           if len(wheels) != 1:
               raise SystemExit(f"Expected exactly one wheel, found: {wheels}")
 
@@ -63,6 +71,7 @@ jobs:
               "generate_webdyn_def.py",
               "doc_to_webdyn.py",
               "DefFileGenerator/io_utils.py",
+              "DefFileGenerator/dataset_knowledge.json",
               "web/__init__.py",
               "web/app.py",
               "web/static/app.js",
@@ -76,12 +85,16 @@ jobs:
                   name for name in packaged_files if name.startswith("DefFileGenerator/tests/")
               )
           if missing:
-              raise SystemExit(f"Wheel is missing web runtime files: {missing}")
+              raise SystemExit(f"Wheel is missing runtime files: {missing}")
           if bundled_tests:
               raise SystemExit(f"Wheel unexpectedly contains tests: {bundled_tests}")
           PY
+          python -m venv "$WHEEL_DIR/smoke_venv"
+          "$WHEEL_DIR/smoke_venv/bin/python" -m pip install --no-deps "$WHEEL_DIR"/*.whl
+          (cd "$WHEEL_DIR" && "$WHEEL_DIR/smoke_venv/bin/python" -c "from DefFileGenerator.knowledge_miner import load_dataset_knowledge; kb = load_dataset_knowledge(); assert kb is not None and len(kb.name_to_tag) > 10000")
+          rm -rf "$WHEEL_DIR"
       - name: Run tests and publish coverage baseline
-        run: python -m pytest --cov=DefFileGenerator --cov=web --cov-report=term-missing --cov-report=xml
+        run: python -m pytest --cov=DefFileGenerator --cov=web --cov-fail-under=70 --cov-report=term-missing --cov-report=xml
       - name: Upload coverage artifact
         uses: actions/upload-artifact@v4
         if: always()
@@ -89,3 +102,28 @@ jobs:
           name: coverage-py${{ matrix.python-version }}
           path: coverage.xml
           if-no-files-found: ignore
+
+  windows-smoke-and-production:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e ".[dev,web]"
+      - name: Verify Windows CLI, DOM parity, JS contracts, and 5 Pillars
+        shell: pwsh
+        run: |
+          python -W error::RuntimeWarning -m DefFileGenerator.main --version
+          python scripts/verify_web_dom.py
+          node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js
+          python scripts/validate_production.py
+      - name: Run Windows core & web regression suite
+        shell: pwsh
+        run: |
+          python -m pytest -p no:cacheprovider -q DefFileGenerator/tests/test_mission_v9_regressions.py DefFileGenerator/tests/test_version_consistency.py DefFileGenerator/tests/test_build_exe.py DefFileGenerator/tests/test_web.py DefFileGenerator/tests/test_web_discovery.py DefFileGenerator/tests/test_definition_version_control.py

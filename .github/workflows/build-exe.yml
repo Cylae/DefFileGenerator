@@ -17,7 +17,7 @@ on:
           - cli
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: build-exe-${{ github.workflow }}-${{ github.ref }}
@@ -48,17 +48,24 @@ jobs:
 
       - name: Build standalone executables
         shell: bash
+        env:
+          BUILD_INPUT_TARGET: ${{ github.event.inputs.target || 'all' }}
         run: |
-          TARGET="${{ github.event.inputs.target || 'all' }}"
-          python build_exe.py --target "$TARGET" --zip
+          python build_exe.py --target "$BUILD_INPUT_TARGET" --zip
 
-      - name: Verify CLI executable functionality
+      - name: Verify executable checksums and CLI/GUI smoke tests
         shell: bash
         run: |
           if [ -f "dist/deffilegen.exe" ]; then
             echo "Running smoke test on deffilegen.exe..."
             ./dist/deffilegen.exe --version
             ./dist/deffilegen.exe --help
+          fi
+          if [ -f "dist/DefFileGenerator-GUI.exe" ]; then
+            ./dist/DefFileGenerator-GUI.exe --version
+          fi
+          if [ -f "dist/SHA256SUMS.txt" ]; then
+            (cd dist && sha256sum -c SHA256SUMS.txt)
           fi
 
       - name: Upload Windows Executable Artifacts
@@ -72,8 +79,41 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
-      - name: Publish GitHub Release (on version tag)
-        if: startsWith(github.ref, 'refs/tags/v')
+  publish-release:
+    name: Publish GitHub Release (on version tag)
+    needs: build-windows-exe
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify release tag matches package version
+        shell: bash
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          tag = os.environ["REF_NAME"].lstrip("v")
+          version_text = Path("DefFileGenerator/_version.py").read_text(encoding="utf-8")
+          match = re.search(r'__version__\s*=\s*"([^"]+)"', version_text)
+          if not match or match.group(1) != tag:
+              raise SystemExit(f"Tag v{tag} does not match DefFileGenerator/_version.py ({match.group(1) if match else 'missing'})")
+          PY
+
+      - name: Download built artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: DefFileGenerator-Windows-x64-${{ github.sha }}
+          path: dist
+
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: |

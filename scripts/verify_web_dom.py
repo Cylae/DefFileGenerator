@@ -13,7 +13,9 @@ def main():
     html = html_path.read_text(encoding="utf-8")
     tpl = tpl_path.read_text(encoding="utf-8")
 
-    assert html == tpl, "web/static/index.html and web/templates/index.html must match"
+    if html != tpl:
+        print("FAILED: web/static/index.html and web/templates/index.html must match")
+        sys.exit(1)
 
     ids = set(re.findall(r"document\.getElementById\(['\"]([^'\"]+)['\"]\)", js))
     missing = [i for i in sorted(ids) if f'id="{i}"' not in html and f"id='{i}'" not in html]

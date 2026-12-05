@@ -2,7 +2,7 @@
 REM ==============================================================================
 REM WebdynSunPM DefFileGenerator - Windows 11 Desktop Launcher
 REM ==============================================================================
-setlocal enabledelayedexpansion
+setlocal
 
 cd /d "%~dp0"
 

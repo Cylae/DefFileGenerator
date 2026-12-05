@@ -45,7 +45,7 @@ def main():
 
     gen = Generator()
     for idx, f in enumerate(files_to_check, 1):
-        is_valid, issues = verify_file_pillars(f, generator=gen)
+        is_valid, issues = verify_file_pillars(f, generator=gen, strict_crlf=True)
         if target.is_dir():
             if f.parent.name != "WebdynSunPM":
                 is_valid = False

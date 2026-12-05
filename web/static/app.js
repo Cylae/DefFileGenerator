@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    async function copyToClipboard(text, successMsg = 'Copié dans le presse-papier !') {
+    async function copyToClipboard(text, successMsg = 'Copied to clipboard!') {
         if (!text) return;
         try {
             if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             showToast(successMsg, 'success');
         } catch {
-            showToast('Impossible de copier dans le presse-papier', 'error');
+            showToast('Could not copy to clipboard', 'error');
         }
     }
 
@@ -168,7 +168,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function triggerDownload(content, filename) {
-        const blob = new Blob(['\ufeff', content], { type: 'text/csv;charset=utf-8;' });
+        // Apollo Pillar 1 requires strict UTF-8 without BOM.
+        const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
@@ -374,7 +375,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const convertLabel = convertBtn.innerHTML;
             convertBtn.disabled = true;
-            convertBtn.textContent = 'Extraction & Conversion en cours...';
+            convertBtn.textContent = 'Extracting & Converting...';
 
             if (pendingController) pendingController.abort();
             pendingController = new AbortController();
@@ -500,7 +501,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <td>${escapeHtml(r.Factor ?? '1')}</td>
                 <td>${escapeHtml(r.Offset ?? '0')}</td>
                 <td>${escapeHtml(r.Unit || '')}</td>
-                <td>${escapeHtml(r.Action || '1')}</td>
+                <td>${escapeHtml(r.Action ?? '4')}</td>
             `;
             previewBody.appendChild(tr);
         });
@@ -516,7 +517,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (copyBtn && copyBtn.addEventListener) {
         copyBtn.addEventListener('click', () => {
             if (!convertedCsvContent || copyBtn.disabled) return;
-            copyToClipboard(convertedCsvContent, 'Définition CSV copiée dans le presse-papier !');
+            copyToClipboard(convertedCsvContent, 'Definition CSV copied to clipboard!');
         });
     }
     setupTableFilter(previewFilterInput, previewBody);
@@ -557,65 +558,95 @@ document.addEventListener('DOMContentLoaded', () => {
         if (discoveryStatusDetail) discoveryStatusDetail.textContent = detailText;
     }
 
+    function getDiscoveryRows(data) {
+        if (!data) return [];
+        if (Array.isArray(data.preview) && data.preview.length > 0) return data.preview;
+        if (data.model && typeof data.model === 'object' && Array.isArray(data.model.registers)) {
+            return data.model.registers;
+        }
+        return [];
+    }
+
+    function getDiscoveryRegisterCount(data) {
+        if (!data) return 0;
+        if (typeof data.register_count === 'number') return data.register_count;
+        if (data.model && typeof data.model === 'object') {
+            if (typeof data.model.total_registers === 'number') return data.model.total_registers;
+            if (Array.isArray(data.model.registers)) return data.model.registers.length;
+        }
+        if (Array.isArray(data.preview)) return data.preview.length;
+        return 0;
+    }
+
     function renderDiscoveryResult(data) {
         if (!data) return;
         currentDiscoveryCsv = data.csv_content || '';
         currentDiscoveryEvidence = data.evidence_report || '';
 
-        const mfg = data.identity?.manufacturer || data.model?.manufacturer || 'Generic';
-        const mdl = data.identity?.exact_model || data.model?.model || 'Equipment';
+        const modelObj = (data.model && typeof data.model === 'object') ? data.model : null;
+        const mfg = data.identity?.manufacturer || data.manufacturer || modelObj?.manufacturer || 'Generic';
+        const mdl = data.identity?.exact_model || (typeof data.model === 'string' ? data.model : modelObj?.model) || 'Equipment';
         const cleanMfg = mfg.replace(/[^a-zA-Z0-9_-]/g, '_');
         const cleanMdl = mdl.replace(/[^a-zA-Z0-9_-]/g, '_');
-        const cat = data.model?.category || '';
-        const prefix = (cat === 'Meter') ? 'MET' : (cat === 'Battery') ? 'BAT' : (cat === 'Logger') ? 'COM' : 'INV';
+        const cat = modelObj?.category || data.identity?.category || '';
+        const prefix = (cat === 'Meter') ? 'MET' : (cat === 'Battery') ? 'BAT' : (cat === 'Logger') ? 'COM' : (cat === 'Sensor') ? 'SEN' : 'INV';
         currentDiscoveryFilename = `${prefix}_${cleanMfg}_${cleanMdl}.csv`;
 
-        const regCount = data.model?.total_registers || data.model?.registers?.length || 0;
+        const regCount = getDiscoveryRegisterCount(data);
         if (discoveryRegistersBadge) {
-            discoveryRegistersBadge.textContent = `${regCount} registres`;
+            discoveryRegistersBadge.textContent = `${regCount} registers`;
         }
 
-        const isCompliant = data.validation?.status === 'VALIDATED_OFFLINE';
+        const validationStatus = data.validation?.status || data.status || '';
+        const isCompliant = validationStatus === 'VALIDATED_OFFLINE';
         if (discoveryPillarsBadge) {
             if (isCompliant) {
-                discoveryPillarsBadge.textContent = '5 Piliers Conformes';
+                discoveryPillarsBadge.textContent = '5 Pillars Compliant';
                 discoveryPillarsBadge.className = 'badge badge-success';
             } else {
-                discoveryPillarsBadge.textContent = data.validation?.status || 'Validation Partielle';
+                discoveryPillarsBadge.textContent = validationStatus || 'Partial Validation';
                 discoveryPillarsBadge.className = 'badge badge-warning';
             }
         }
 
         if (discoveryDocMeta) {
-            const docTitle = data.document?.title || data.fetch?.final_url || 'Fichier Source Local';
-            const sha256 = data.fetch?.sha256 ? data.fetch.sha256.substring(0, 16) + '...' : '-';
-            const confidence = data.identity?.confidence_score ? `${Math.round(data.identity.confidence_score * 100)}%` : '100%';
+            const docTitle = data.document?.title || data.document_title || data.document_url || data.fetch?.final_url || 'Local Source File';
+            const rawSha = data.fetch?.sha256 || data.document_sha256 || '';
+            const sha256 = rawSha ? rawSha.substring(0, 16) + '...' : '-';
+            const confidence = data.identity?.confidence_score != null ? `${Math.round(data.identity.confidence_score * 100)}%` : '100%';
             discoveryDocMeta.innerHTML = `
-                <div><strong>Document source</strong> ${escapeHtml(docTitle)}</div>
+                <div><strong>Source Document:</strong> ${escapeHtml(docTitle)}</div>
                 <div style="display: flex; gap: 16px; margin-top: 4px; color: var(--text-secondary);">
-                    <span><strong>Modèle :</strong> ${escapeHtml(mfg)} ${escapeHtml(mdl)}</span>
-                    <span><strong>Confiance :</strong> ${escapeHtml(confidence)}</span>
-                    <span><strong>SHA-256 :</strong> <code>${escapeHtml(sha256)}</code></span>
+                    <span><strong>Model:</strong> ${escapeHtml(mfg)} ${escapeHtml(mdl)}</span>
+                    <span><strong>Confidence:</strong> ${escapeHtml(confidence)}</span>
+                    <span><strong>SHA-256:</strong> <code>${escapeHtml(sha256)}</code></span>
                 </div>
             `;
         }
 
         if (discoveryPreviewBody) {
             discoveryPreviewBody.innerHTML = '';
-            const registers = data.model?.registers || [];
+            const registers = getDiscoveryRows(data);
             const displayLimit = Math.min(registers.length, 300);
             for (let i = 0; i < displayLimit; i++) {
                 const reg = registers[i];
                 const tr = document.createElement('tr');
-                const tagDisplay = reg.canonical_sunpm_tag ? `<code>${escapeHtml(reg.canonical_sunpm_tag)}</code>` : '<span style="color:var(--text-secondary);">-</span>';
+                const tagVal = reg.canonical_sunpm_tag ?? reg.Tag ?? '';
+                const tagDisplay = tagVal ? `<code>${escapeHtml(tagVal)}</code>` : '<span style="color:var(--text-secondary);">-</span>';
+                const addrVal = reg.address ?? reg.Address ?? '';
+                const nameVal = reg.name ?? reg.Name ?? '';
+                const typeVal = reg.data_type ?? reg.Type ?? 'U16';
+                const factorVal = reg.factor ?? reg.Factor ?? 1.0;
+                const unitVal = reg.unit ?? reg.Unit ?? '';
+                const actionVal = reg.action_code ?? reg.Action ?? 4;
                 tr.innerHTML = `
-                    <td><code>${escapeHtml(reg.address)}</code></td>
-                    <td>${escapeHtml(reg.name)}</td>
+                    <td><code>${escapeHtml(addrVal)}</code></td>
+                    <td>${escapeHtml(nameVal)}</td>
                     <td>${tagDisplay}</td>
-                    <td>${escapeHtml(reg.data_type || 'U16')}</td>
-                    <td>${escapeHtml(reg.factor ?? 1.0)}</td>
-                    <td>${escapeHtml(reg.unit || '-')}</td>
-                    <td>${escapeHtml(reg.action_code || 4)}</td>
+                    <td>${escapeHtml(typeVal)}</td>
+                    <td>${escapeHtml(factorVal)}</td>
+                    <td>${escapeHtml(unitVal || '-')}</td>
+                    <td>${escapeHtml(actionVal)}</td>
                 `;
                 discoveryPreviewBody.appendChild(tr);
             }
@@ -652,7 +683,7 @@ document.addEventListener('DOMContentLoaded', () => {
         discoveryRunBtn.addEventListener('click', async () => {
             const query = discoveryQueryInput ? discoveryQueryInput.value.trim() : '';
             if (!query) {
-                showToast('Veuillez saisir une référence équipement.', 'error');
+                showToast('Please enter an equipment reference.', 'error');
                 if (discoveryQueryInput && discoveryQueryInput.focus) discoveryQueryInput.focus();
                 return;
             }
@@ -685,19 +716,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 const data = await res.json();
+                const regCount = getDiscoveryRegisterCount(data);
                 if (data.success) {
                     updateDiscoveryStatus(
                         'Discovery & Certification complete',
                         'Certified',
                         'badge-success',
-                        `Definition successfully generated for ${data.identity?.manufacturer || ''} ${data.identity?.exact_model || ''} (${data.model?.total_registers || 0} registers checked offline).`
+                        `Definition successfully generated for ${data.identity?.manufacturer || data.manufacturer || ''} ${data.identity?.exact_model || (typeof data.model === 'string' ? data.model : '')} (${regCount} registers checked offline).`
                     );
                     renderDiscoveryResult(data);
                     showToast('Modbus definition generated and checked offline.', 'success');
                 } else {
                     const errMsg = data.error_message || 'Could not extract a register table for this reference.';
                     updateDiscoveryStatus('Attention required', data.status || 'Unresolved', 'badge-warning', errMsg);
-                    if (data.model && data.model.registers && data.model.registers.length > 0) {
+                    if (getDiscoveryRows(data).length > 0) {
                         renderDiscoveryResult(data);
                     }
                     showToast(errMsg, 'error');
@@ -719,9 +751,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const targetFormat = discoveryTargetSelect ? discoveryTargetSelect.value : 'webdyn_sunpm';
             const ocrFallback = discoveryEnableOcr ? discoveryEnableOcr.checked : true;
+            const query = discoveryQueryInput ? discoveryQueryInput.value.trim() : '';
 
             const formData = new FormData();
             formData.append('file', file);
+            if (query) formData.append('query', query);
             formData.append('target_format', targetFormat);
             formData.append('ocr_fallback', ocrFallback ? 'true' : 'false');
 
@@ -745,19 +779,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 const data = await res.json();
+                const regCount = getDiscoveryRegisterCount(data);
                 if (data.success) {
                     updateDiscoveryStatus(
                         'Extraction & Certification complete',
                         'Certified',
                         'badge-success',
-                        `Definition extracted successfully from ${file.name} (${data.model?.total_registers || 0} registers).`
+                        `Definition extracted successfully from ${file.name} (${regCount} registers).`
                     );
                     renderDiscoveryResult(data);
                     showToast('Definition generated and checked offline.', 'success');
                 } else {
                     const errMsg = data.error_message || 'Validation failed on provided document.';
                     updateDiscoveryStatus('Attention required', data.status || 'Unresolved', 'badge-warning', errMsg);
-                    if (data.model && data.model.registers && data.model.registers.length > 0) {
+                    if (getDiscoveryRows(data).length > 0) {
                         renderDiscoveryResult(data);
                     }
                     showToast(errMsg, 'error');
@@ -775,7 +810,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (discoveryCopyBtn && discoveryCopyBtn.addEventListener) {
         discoveryCopyBtn.addEventListener('click', () => {
             if (!currentDiscoveryCsv) return;
-            copyToClipboard(currentDiscoveryCsv, 'Définition CSV copiée dans le presse-papier !');
+            copyToClipboard(currentDiscoveryCsv, 'Definition CSV copied to clipboard!');
         });
     }
 
@@ -789,7 +824,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (discoveryEvidenceBtn && discoveryEvidenceBtn.addEventListener) {
         discoveryEvidenceBtn.addEventListener('click', () => {
             if (!currentDiscoveryEvidence) {
-                showToast('Aucun rapport de preuve disponible.', 'info');
+                showToast('No evidence report available.', 'info');
                 return;
             }
             const blob = new Blob([currentDiscoveryEvidence], { type: 'text/markdown;charset=utf-8;' });
@@ -800,7 +835,8 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            showToast('Rapport de traçabilité cryptographique téléchargé !', 'success');
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Cryptographic evidence report downloaded!', 'success');
         });
     }
 
@@ -951,7 +987,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupTableFilter(tagFilterInput, tagPreviewBody);
 
     // =========================================================================
-    // TAB 3: Validator & Auditor (5 Piliers Apollo)
+    // TAB 3: Validator & Auditor (5 Apollo Pillars)
     // =========================================================================
     const auditDropZone = document.getElementById('auditDropZone');
     const auditFileInput = document.getElementById('auditFileInput');
@@ -1884,7 +1920,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================================================
-    // MODULE: Doublons & Qualité (/api/duplicates)
+    // MODULE: Duplicates & Quality (/api/duplicates)
     // =========================================================================
     const dupPathInput = document.getElementById('dupPathInput');
     const scanDuplicatesBtn = document.getElementById('scanDuplicatesBtn');
@@ -2206,6 +2242,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 currentInspectData.csv_content = data.csv_content;
                 currentInspectData.register_count = data.register_count;
                 currentInspectData.pillars_valid = data.is_valid;
+                currentInspectData.isEdited = true;
 
                 if (inspectPillarsBadge) {
                     inspectPillarsBadge.textContent = data.is_valid ? '✓ 5 Pillars PASS' : '⚠️ 5 Pillars Issues';
@@ -2282,7 +2319,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         const targetIdx = currentInspectData.registers.indexOf(reg);
                         if (targetIdx !== -1) {
                             currentInspectData.registers.splice(targetIdx, 1);
-                            renderInspectRows(currentInspectData.registers);
+                            applyInspectFilter();
                             if (inspectCountBadge) {
                                 inspectCountBadge.textContent = `${currentInspectData.registers.length} registers`;
                             }
@@ -2363,22 +2400,33 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    if (inspectFilterInput) {
-        inspectFilterInput.addEventListener('input', () => {
-            if (!currentInspectData) return;
-            const q = inspectFilterInput.value.trim().toLowerCase();
-            if (!q) {
-                renderInspectRows(currentInspectData.registers);
-                return;
+    function applyInspectFilter() {
+        if (!currentInspectData) return;
+        const q = inspectFilterInput ? inspectFilterInput.value.trim().toLowerCase() : '';
+        if (!q) {
+            renderInspectRows(currentInspectData.registers);
+            return;
+        }
+        const filtered = currentInspectData.registers.filter(r =>
+            (r.name && r.name.toLowerCase().includes(q)) ||
+            (r.tag && r.tag.toLowerCase().includes(q)) ||
+            (r.address != null && String(r.address).includes(q)) ||
+            (r.data_type && r.data_type.toLowerCase().includes(q))
+        );
+        renderInspectRows(filtered);
+    }
+
+    if (inspectDownloadLink && inspectDownloadLink.addEventListener) {
+        inspectDownloadLink.addEventListener('click', (e) => {
+            if (currentInspectData && currentInspectData.isEdited && currentInspectData.csv_content) {
+                if (e && e.preventDefault) e.preventDefault();
+                triggerDownload(currentInspectData.csv_content, currentInspectData.filename || 'definition.csv');
             }
-            const filtered = currentInspectData.registers.filter(r =>
-                (r.name && r.name.toLowerCase().includes(q)) ||
-                (r.tag && r.tag.toLowerCase().includes(q)) ||
-                (r.address != null && String(r.address).includes(q)) ||
-                (r.data_type && r.data_type.toLowerCase().includes(q))
-            );
-            renderInspectRows(filtered);
         });
+    }
+
+    if (inspectFilterInput) {
+        inspectFilterInput.addEventListener('input', applyInspectFilter);
     }
 
     if (libraryTableBody) {

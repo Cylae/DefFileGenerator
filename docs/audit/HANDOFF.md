@@ -5,7 +5,7 @@
 The Apollo-standard software engineering audit, remediation, and verification pass for **DefFileGenerator** has been completed autonomously and certified against all twelve Apollo completion gates.
 
 - **Target Repository**: `https://github.com/Cylae/DefFileGenerator.git`
-- **Working Tree**: `C:\Users\alexandre.calais\Documents\GitHub\DefFileGenerator`
+- **Working Tree**: Repository root (`DefFileGenerator/`)
 - **Active Release**: v0.4.0 (single source of truth in `DefFileGenerator/_version.py`)
 - **Verification Summary**:
   - **3,542 tests collected** (3,537 passed, 5 skipped cleanly when intranet share is disabled; 0 failed).

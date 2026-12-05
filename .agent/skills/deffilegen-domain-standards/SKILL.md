@@ -42,7 +42,7 @@ Index;Info1;Info2;Info3;Info4;Name;Tag;CoefA;CoefB;Unit;Action
 | 7 | `CoefA` | Finite float multiplier (e.g. `1.0`, `0.1`, `0.001`). |
 | 8 | `CoefB` | Finite float additive offset (e.g. `0.0`, `-40.0`). |
 | 9 | `Unit` | Engineering unit (`W`, `kW`, `V`, `A`, `Hz`, `kWh`, `degC`/`°C`, `%`, etc.). |
-| 10 | `Action` | `production_governor.VALID_ACTIONS` (`0..12`); core WebdynSunPM operational codes: `4` (Telemetry Read), `9` (Status/Alarm), `1` (Command/Write), `0` (Reserved), `2` (1-min periodic), `8` (Alarm on change). |
+| 10 | `Action` | `production_governor.VALID_ACTIONS` (`0..12`); core WebdynSunPM operational codes: `4` (Telemetry Read), `9` (Status/Alarm), `1` (Command/Write), `10` (Constant), `0` (Reserved), `2` (1-min periodic), `8` (Parameter/Alarm on change). |
 
 ### Register Word Counts (`Generator.get_register_count`)
 - **1 word (16-bit)**: `U8`, `I8`, `U16`, `I16`, `BITS` (plus `_W`/`_B`/`_WB` variants)

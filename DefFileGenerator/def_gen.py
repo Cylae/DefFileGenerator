@@ -61,7 +61,7 @@ ACTION_WRITE_ONLY = "1"
 ACTION_READ_ONLY = "4"
 
 # Allowed Action Codes accepted by WebdynSunPM firmware
-ALLOWED_ACTIONS = frozenset({"0", "1", "2", "4", "6", "7", "8", "9"})
+ALLOWED_ACTIONS = frozenset({"0", "1", "2", "4", "6", "7", "8", "9", "10"})
 
 # -----------------------------------------------------------------------------
 # Pre-compiled Regular Expressions (High-Throughput Parsing)
@@ -2289,6 +2289,7 @@ def run_generator(
             model=model,
             protocol=config.protocol,
             category=config.category,
+            encoding=config.encoding,
             forced_write=config.forced_write,
         )
         if input_data is not None:

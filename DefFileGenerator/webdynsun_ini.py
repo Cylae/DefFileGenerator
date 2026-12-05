@@ -297,7 +297,8 @@ def render_webdynsun_ini_from_rows(rows: list[list[str]]) -> tuple[str, list[str
 
     header_notes = ""
     if skipped:
-        note_lines = "\n".join(f"# NOTE: {s}" for s in skipped[:25])
+        safe_notes = [s.replace("\r", " ").replace("\n", " ") for s in skipped[:25]]
+        note_lines = "\n".join(f"# NOTE: {s}" for s in safe_notes)
         if len(skipped) > 25:
             note_lines += f"\n# NOTE: ... and {len(skipped) - 25} more skipped rows"
         header_notes = note_lines + "\n"

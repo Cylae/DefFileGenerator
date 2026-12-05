@@ -86,7 +86,7 @@ python -m pytest --cov=DefFileGenerator --cov=web --cov-report=term-missing
 
 Directory validation visits CSV definitions outside range `sources/` directories. For each CSV it checks the serialized file, its placement in `WebdynSunPM/`, the same-stem INI in `WebdynSun/` and the presence of `sources/README.md`. A single-file invocation checks that CSV. Verify the version ledger and source applicability separately. [Production verification script](../scripts/validate_production.py)
 
-`deffilegen consolidate <dir>` and `deffilegen batch --consolidate` write generated output. `python scripts/reorganize_repo.py` is a catalog maintenance command that can regenerate definitions, consolidate ranges, remove legacy paths and update local source records. Run these commands in the intended checkout after reviewing the affected paths. The reorganization command can read from the equipment network share while assembling local evidence. [Reorganization script](../scripts/reorganize_repo.py)
+`deffilegen consolidate --path <dir>` and `deffilegen batch --consolidate` write generated output. `python scripts/reorganize_repo.py` is a catalog maintenance command that can regenerate definitions, consolidate ranges, remove legacy paths and update local source records. Run these commands in the intended checkout after reviewing the affected paths. The reorganization command can read from the equipment network share while assembling local evidence. [Reorganization script](../scripts/reorganize_repo.py)
 
 ## 6. Catalog Migration Evidence
 

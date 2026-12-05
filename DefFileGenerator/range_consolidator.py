@@ -21,6 +21,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import logging
+import math
 import os
 import re
 import shutil
@@ -31,7 +32,7 @@ from pathlib import Path
 
 from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.io_utils import staged_text_output
-from DefFileGenerator.production_governor import verify_file_pillars
+from DefFileGenerator.production_governor import VALID_ACTIONS, verify_file_pillars
 from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini, verify_webdynsun_ini
 
 VALID_PREFIXES = ("INV", "MET", "SEN", "BAT", "COM", "OTH")
@@ -451,7 +452,7 @@ def _parse_addr_slots(addr_str: str, dtype: str) -> tuple[str, int] | None:
 
 
 def _occupied_slots(fc: str, addr_str: str, dtype: str) -> set[tuple[str, ...]]:
-    """Compute exact non-overlapping slot keys for a register row."""
+    """Compute exact bit-level non-overlapping slot keys for a register row."""
     s = addr_str.strip()
     if "_" in s:
         base_s, extra_s = s.split("_", 1)
@@ -463,13 +464,28 @@ def _occupied_slots(fc: str, addr_str: str, dtype: str) -> set[tuple[str, ...]]:
                 word_cnt = max(1, (max(1, int(extra_s)) + 1) // 2)
             except ValueError:
                 word_cnt = 1
-            return {("W", fc, str(base_i + off)) for off in range(word_cnt)}
+            return {
+                ("BIT", fc, str(base_i + off), str(bit))
+                for off in range(word_cnt)
+                for bit in range(16)
+            }
+        parts = extra_s.split("_")
+        if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit():
+            start_bit = int(parts[0])
+            bit_len = max(1, int(parts[1]))
+            return {
+                ("BIT", fc, str(base_i), str(bit))
+                for bit in range(start_bit, min(64, start_bit + bit_len))
+            }
+        if len(parts) == 1 and parts[0] in ("0", "1"):
+            byte_start = int(parts[0]) * 8
+            return {("BIT", fc, str(base_i), str(bit)) for bit in range(byte_start, byte_start + 8)}
         return {("B", fc, str(base_i), extra_s)}
     base_i = _parse_addr_int(s)
     if base_i is None:
         return set()
     width = Generator.get_register_count(dtype, s)
-    return {("W", fc, str(base_i + off)) for off in range(width)}
+    return {("BIT", fc, str(base_i + off), str(bit)) for off in range(width) for bit in range(16)}
 
 
 def _read_csv_rows(path: Path) -> tuple[list[str], list[list[str]]]:
@@ -533,14 +549,18 @@ def _normalize_row(row: list[str], seen_tags: set[str]) -> list[str] | None:
         if not v:
             return default
         try:
-            return f"{float(v):.6f}"
+            fval = float(v)
+            if not math.isfinite(fval):
+                return default
+            return f"{fval:.6f}"
         except ValueError:
             return default
 
     coef_a = _fmt(padded[7].strip(), "1.000000")
     coef_b = _fmt(padded[8].strip(), "0.000000")
     unit = Generator.sanitize_csv_field(padded[9].strip())
-    action = padded[10].strip() if padded[10].strip().isdigit() else "4"
+    raw_action = padded[10].strip()
+    action = raw_action if raw_action in VALID_ACTIONS else "4"
     return [
         padded[0],
         fc,
@@ -647,27 +667,16 @@ def consolidate_range_csvs(
     wsun_dir.mkdir(parents=True, exist_ok=True)
 
     out_csv = wpm_dir / f"{target_base}.csv"
-    header_line = ";".join(
-        [
-            "Modbus",
-            category,
-            Generator.sanitize_csv_field(mfg),
-            Generator.sanitize_csv_field(f"{rng} Generic"),
-        ]
-        + [""] * 7
-    )
-    body_lines = [header_line] + [";".join(r) for r in merged_rows]
+    header_row = [
+        "Modbus",
+        category,
+        Generator.sanitize_csv_field(mfg),
+        Generator.sanitize_csv_field(f"{rng} Generic"),
+    ] + [""] * 7
     with staged_text_output(str(out_csv), encoding="utf-8") as fp:
-        fp.write("\r\n".join(body_lines) + "\r\n")
-
-    # Remove superseded CSVs inside WebdynSunPM/
-    for old_csv in list(wpm_dir.glob("*.csv")):
-        if old_csv.resolve() != out_csv.resolve():
-            try:
-                os.chmod(old_csv, stat.S_IWRITE)
-                old_csv.unlink()
-            except OSError:
-                pass
+        writer = csv.writer(fp, delimiter=";", lineterminator="\r\n")
+        writer.writerow(header_row)
+        writer.writerows(merged_rows)
 
     out_ini: Path | None = None
     if generate_ini:
@@ -680,6 +689,15 @@ def consolidate_range_csvs(
                     old_ini.unlink()
                 except OSError:
                     pass
+
+    # Remove superseded CSVs inside WebdynSunPM/ only after both CSV and INI generation succeeded
+    for old_csv in list(wpm_dir.glob("*.csv")):
+        if old_csv.resolve() != out_csv.resolve():
+            try:
+                os.chmod(old_csv, stat.S_IWRITE)
+                old_csv.unlink()
+            except OSError:
+                pass
 
     return ConsolidatedRangeResult(
         manufacturer=mfg,
@@ -818,11 +836,17 @@ def consolidate_directory(
         dest_dir.mkdir(parents=True, exist_ok=True)
         dest_csv = dest_dir / csv_path.name
         if csv_path.resolve() != dest_csv.resolve():
+            if dest_csv.exists():
+                # Keep colliding input CSV under a unique staging name so its registers are merged
+                suffix_idx = 2
+                while True:
+                    alt_dest = dest_dir / f"{csv_path.stem}__merge{suffix_idx}{csv_path.suffix}"
+                    if not alt_dest.exists():
+                        dest_csv = alt_dest
+                        break
+                    suffix_idx += 1
             try:
-                if dest_csv.exists():
-                    csv_path.unlink()
-                else:
-                    shutil.move(str(csv_path), str(dest_csv))
+                shutil.move(str(csv_path), str(dest_csv))
             except OSError:
                 if not dest_csv.exists():
                     shutil.copy2(str(csv_path), str(dest_csv))
@@ -830,8 +854,14 @@ def consolidate_directory(
 
     stats["ranges"] = len(legacy_ranges)
 
-    # Clean old misplaced .ini files and empty directories
-    for ini_old in sorted(p for p in root_dir.rglob("*.ini") if "sources" not in p.parts):
+    # Clean old misplaced .ini files and empty directories without descending into sources/
+    ini_candidates: list[Path] = []
+    for dirpath, dirnames, filenames in os.walk(root_dir):
+        dirnames[:] = sorted(d for d in dirnames if d != "sources")
+        for fn in sorted(filenames):
+            if fn.lower().endswith(".ini"):
+                ini_candidates.append(Path(dirpath) / fn)
+    for ini_old in ini_candidates:
         if inside_legacy_range(ini_old):
             continue
         if ini_old.parent.name != "WebdynSun":
@@ -852,19 +882,30 @@ def consolidate_directory(
                 except OSError:
                     pass
 
-    # Remove orphaned range directories lacking WebdynSunPM/*.csv
-    for mfg_dir in sorted(d for d in root_dir.iterdir() if d.is_dir()):
-        for rng_dir in sorted(d for d in mfg_dir.iterdir() if d.is_dir()):
+    # Remove orphaned range directories lacking WebdynSunPM/*.csv (skip symlinks and preserve sources/)
+    for mfg_dir in sorted(d for d in root_dir.iterdir() if d.is_dir() and not d.is_symlink()):
+        for rng_dir in sorted(d for d in mfg_dir.iterdir() if d.is_dir() and not d.is_symlink()):
             if is_legacy_range(rng_dir):
                 continue
             wpm_dir = rng_dir / "WebdynSunPM"
-            if not wpm_dir.is_dir() or not any(wpm_dir.glob("*.csv")):
+            src_dir = rng_dir / "sources"
+            has_real_sources = src_dir.is_dir() and any(
+                p.is_file() and p.name != "README.md" for p in src_dir.iterdir()
+            )
+            if (not wpm_dir.is_dir() or not any(wpm_dir.glob("*.csv"))) and not has_real_sources:
                 shutil.rmtree(rng_dir, ignore_errors=True)
         if not any(mfg_dir.iterdir()):
             mfg_dir.rmdir()
 
-    for d in sorted([p for p in root_dir.rglob("*") if p.is_dir()], reverse=True):
-        if "sources" in d.parts or inside_legacy_range(d):
+    dir_candidates: list[Path] = []
+    for dirpath, dirnames, _ in os.walk(root_dir):
+        dirnames[:] = sorted(d for d in dirnames if d != "sources")
+        for dname in dirnames:
+            cand = Path(dirpath) / dname
+            if not cand.is_symlink():
+                dir_candidates.append(cand)
+    for d in sorted(dir_candidates, reverse=True):
+        if inside_legacy_range(d):
             continue
         try:
             if not any(d.iterdir()):

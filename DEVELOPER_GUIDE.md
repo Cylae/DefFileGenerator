@@ -3,7 +3,7 @@
 <p align="center">
   <a href="README.md"><b>README</b></a> •
   <a href="docs/development.md"><b>Development</b></a> •
-  <a href="docs/architecture.md"><b>Architecture</b></a> •
+  <a href="docs/ARCHITECTURE.md"><b>Architecture</b></a> •
   <a href="docs/security.md"><b>Security</b></a> •
   <a href="docs/audit/VALIDATION.md"><b>Audit Ledger</b></a>
 </p>
@@ -178,7 +178,7 @@ Open `DefFileGenerator/extractor.py` and add your synonym (lowercase) to `Extrac
     "factor",
     "multiplier",
     "ratio",
-    "mon_nouveau_synonyme",  # <--- Add here
+    "my_custom_synonym",  # <--- Add here
 ],
 ```
 
@@ -187,21 +187,21 @@ Open `DefFileGenerator/def_gen.py` and append your compiled regex pattern to `TY
 ```python
 TYPE_SYNONYMS_COMPILED: tuple[tuple[re.Pattern[str], str], ...] = (
     # ... existing patterns ...
-    (re.compile(r"\bmon_type_custom\b", re.IGNORECASE), "U32"),
+    (re.compile(r"\bmy_custom_type\b", re.IGNORECASE), "U32"),
 )
 ```
 
 ### Recipe 3: Adding a New File Format Extractor
-1. In `DefFileGenerator/extractor.py`, implement an extraction method yielding generator streams:
+1. In `DefFileGenerator/extractor.py`, implement an extraction method yielding generator streams (for example, to add YAML support alongside the built-in PDF, Excel, CSV, XML, and JSON extractors):
 ```python
-def extract_from_json(self, filepath: str) -> Iterator[Iterator[dict[str, Any]]]:
-    def json_generator() -> Iterator[dict[str, Any]]:
-        with open(filepath, "r", encoding="utf-8") as f:
-            data = json.load(f)
+def extract_from_yaml(self, filepath: str) -> Iterator[Iterator[dict[str, Any]]]:
+    def yaml_generator() -> Iterator[dict[str, Any]]:
+        with open(filepath, encoding="utf-8") as f:
+            data = yaml.safe_load(f) or {}
             for item in data.get("registers", []):
                 yield item
 
-    yield json_generator()
+    yield yaml_generator()
 ```
 2. Register the file extension in `ALLOWED_EXTENSIONS` in `DefFileGenerator/main.py`.
 3. Dispatch the new parser in `_perform_extraction` in `main.py` and `generate_webdyn_def.py`.
@@ -211,21 +211,26 @@ Open `DefFileGenerator/knowledge_miner.py` and add the legacy or synonym mapping
 ```python
 SUNPM_LEGACY_TO_CANONICAL: dict[str, str] = {
     # ...
-    "MonAncienSignal": "P_AC",
+    "LegacyPowerSignal": "P_AC",
     "GridV_Phase1": "U_AC_1",
 }
 ```
 
 ### Recipe 5: Generating Custom Technical Audit Reports
-To programmatically generate a Markdown quality report from a directory of definition files:
+To programmatically generate a Markdown quality report and JSON metrics from a directory of definition files:
 ```python
-from DefFileGenerator.report_generator import generate_batch_report
-
-markdown_content, stats = generate_batch_report(
-    target_dir="Definitions",
-    output_markdown="docs/AUDIT_REPORT.md",
-    json_export_path="docs/metrics.json",
+from DefFileGenerator.report_generator import (
+    analyze_definitions_directory,
+    export_report_json,
+    generate_directory_technical_report,
 )
+
+stats = analyze_definitions_directory("Definitions")
+markdown_content = generate_directory_technical_report(
+    "Definitions",
+    output_report_path="docs/AUDIT_REPORT.md",
+)
+export_report_json(stats, "docs/metrics.json")
 print(f"Audited {stats.total_files} definitions ({stats.valid_files} valid).")
 ```
 
@@ -284,13 +289,13 @@ uv build --offline
 This repository is governed by the **Apollo-Standard Engineering Constitution** (`AGENTS.md`). All changes must be backed by empirical evidence, zero placeholders, and strict backward compatibility.
 
 > [!IMPORTANT]
-> **Mandatory User Rule for Shared Network Storage:**  
-> Toujours demander confirmation explicite à l'utilisateur avant d'écrire, modifier, écraser ou supprimer tout fichier situé sur le partage réseau commun (`\\WDN-FILES.WEBDYN.COM`).
+> **Mandatory Rule for Shared Network Storage:**  
+> Treat the shared equipment library (`\\WDN-FILES.WEBDYN.COM`) strictly as a read-only reference. Never create, modify, overwrite, move, or delete files or folders on `\\WDN-FILES.WEBDYN.COM`.
 
 ### Audit Ledgers in `docs/audit/`:
 - **`PLAN.md`**: Milestone tracking and task completion status.
 - **`REVIEW_MATRIX.md`**: LOC, risk classification, and test coverage per module.
-- **`FINDINGS.md`**: Root-cause defect ledger (FIND-001 through FIND-010).
+- **`FINDINGS.md`**: Root-cause defect ledger (`FIND-001` through `FIND-043`).
 - **`VALIDATION.md`**: Output traces for all quality gates.
 - **`PERFORMANCE.md`**: Collection benchmarks (2.50s test collection) and profiling.
 - **`HANDOFF.md`**: Operational handoff instructions.

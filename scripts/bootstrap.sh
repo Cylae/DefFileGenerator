@@ -8,7 +8,8 @@ echo "========================================================"
 echo " Apollo-Standard Engineering Kit - Initialization (Bash)"
 echo "========================================================"
 
-AUDIT_DIR="docs/audit"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+AUDIT_DIR="$REPO_ROOT/docs/audit"
 mkdir -p "$AUDIT_DIR"
 echo "[+] Ensured directory exists: $AUDIT_DIR"
 

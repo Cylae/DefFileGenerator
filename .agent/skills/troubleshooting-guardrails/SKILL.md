@@ -48,7 +48,7 @@ Consult these battle-tested guardrails before modifying tests, filesystem traver
 **Fix**:
 - **Never** probe `\\WDN-FILES.WEBDYN.COM` unconditionally in tests or startup paths.
 - Guard all network-share tests behind `os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1"` **before** checking `os.path.exists(...)`.
-- **Policy Law**: Always ask explicit user confirmation before writing, modifying, overwriting, or deleting any file on `\\WDN-FILES.WEBDYN.COM`.
+- **Policy Law**: Treat `\\WDN-FILES.WEBDYN.COM` strictly as a read-only reference; never create, modify, overwrite, move, or delete files or folders on the shared network storage (`AGENTS.md`).
 
 ---
 

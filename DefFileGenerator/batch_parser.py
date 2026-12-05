@@ -32,7 +32,7 @@ class BatchModbusParser:
 
     def __init__(
         self,
-        protocol: str = "modbusRTU",
+        protocol: str = "Modbus",
         category: str | None = None,
         manufacturer: str | None = None,
         tag: bool = True,
@@ -45,7 +45,7 @@ class BatchModbusParser:
         Initializes the BatchModbusParser.
 
         Args:
-            protocol: Target Webdyn protocol identifier (default: "modbusRTU").
+            protocol: Target Webdyn protocol identifier (default: "Modbus").
             category: Optional default device category.
             manufacturer: Optional default manufacturer override.
             tag: Whether to infer and enrich SunPM telemetry tags.
@@ -241,7 +241,7 @@ def batch_parse(
     input_dir: str | Path,
     output_dir: str | Path,
     report_path: str | Path | None = None,
-    protocol: str = "modbusRTU",
+    protocol: str = "Modbus",
     category: str | None = None,
     manufacturer: str | None = None,
     tag: bool = True,

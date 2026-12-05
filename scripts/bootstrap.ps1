@@ -11,8 +11,9 @@ Write-Host "========================================================" -Foregroun
 Write-Host " Apollo-Standard Engineering Kit - Initialization (PowerShell)" -ForegroundColor Cyan
 Write-Host "========================================================" -ForegroundColor Cyan
 
-$auditDir = "docs/audit"
-if (-not (Test-Path $auditDir)) {
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$auditDir = Join-Path $repoRoot "docs/audit"
+if (-not (Test-Path -LiteralPath $auditDir)) {
     New-Item -ItemType Directory -Force -Path $auditDir | Out-Null
     Write-Host "[+] Created directory: $auditDir" -ForegroundColor Green
 } else {
@@ -20,11 +21,12 @@ if (-not (Test-Path $auditDir)) {
 }
 
 $ledgers = @("PLAN.md", "REVIEW_MATRIX.md", "FINDINGS.md", "VALIDATION.md", "PERFORMANCE.md", "HANDOFF.md")
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 foreach ($ledger in $ledgers) {
     $path = Join-Path $auditDir $ledger
-    if (-not (Test-Path $path)) {
+    if (-not (Test-Path -LiteralPath $path)) {
         # Create empty placeholder if not present in zip extraction
-        Set-Content -Path $path -Value "# Placeholder for $ledger"
+        [System.IO.File]::WriteAllText($path, "# Placeholder for $ledger`n", $utf8NoBom)
         Write-Host "[+] Initialized ledger: $path" -ForegroundColor Green
     } else {
         Write-Host "[*] Ledger exists: $path" -ForegroundColor Yellow

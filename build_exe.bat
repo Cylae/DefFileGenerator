@@ -2,9 +2,8 @@
 REM ==============================================================================
 REM WebdynSunPM DefFileGenerator - Standalone Windows Executable Builder (.bat)
 REM ==============================================================================
-setlocal enabledelayedexpansion
-
 cd /d "%~dp0"
+setlocal enabledelayedexpansion
 
 echo ====================================================================
 echo  WebdynSunPM DefFileGenerator - Windows Executable (.exe) Compiler
@@ -24,7 +23,7 @@ IF %ERRORLEVEL% EQU 0 (
 )
 
 echo [ERROR] Python was not found in PATH or in .venv.
-echo Please install Python 3.10+ or configure your virtual environment.
+echo Please install Python 3.11+ or configure your virtual environment.
 pause
 exit /b 1
 
@@ -35,8 +34,8 @@ REM Ensure PyInstaller is installed
 %PYTHON_CMD% -c "import PyInstaller" >nul 2>&1
 IF %ERRORLEVEL% NEQ 0 (
     echo [INFO] Installing PyInstaller and build dependencies...
-    %PYTHON_CMD% -m pip install -e ".[gui,build]"
-    IF %ERRORLEVEL% NEQ 0 (
+    %PYTHON_CMD% -m pip install -e ".[gui,web,build]"
+    IF !ERRORLEVEL! NEQ 0 (
         echo [ERROR] Failed to install build dependencies.
         pause
         exit /b 1

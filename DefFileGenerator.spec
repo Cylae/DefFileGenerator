@@ -187,12 +187,27 @@ if build_target in ("all", "gui"):
 # 2. deffilegen Target (Command-Line Interface Binary)
 # ==============================================================================
 if build_target in ("all", "cli"):
+    cli_datas = list(datas_dedup)
+    cli_binaries = list(binaries_dedup)
+    cli_hiddenimports = list(hiddenimports_dedup) + ["web", "web.app"]
+    for web_pkg in ("fastapi", "starlette", "uvicorn", "python_multipart", "multipart"):
+        try:
+            w_datas, w_binaries, w_hidden = collect_all(web_pkg)
+            cli_datas.extend(w_datas)
+            cli_binaries.extend(w_binaries)
+            cli_hiddenimports.extend(w_hidden)
+        except Exception as exc:  # pragma: no cover
+            print(f"[SPEC INFO] Optional web package '{web_pkg}' not collected: {exc}")
+    cli_datas = list({(src, dst): (src, dst) for src, dst in cli_datas}.values())
+    cli_binaries = list({(src, dst): (src, dst) for src, dst in cli_binaries}.values())
+    cli_hiddenimports = sorted(set(cli_hiddenimports))
+
     a_cli = Analysis(
         [os.path.join(REPO_ROOT, "DefFileGenerator", "main.py")],
         pathex=[REPO_ROOT],
-        binaries=binaries_dedup,
-        datas=datas_dedup,
-        hiddenimports=hiddenimports_dedup,
+        binaries=cli_binaries,
+        datas=cli_datas,
+        hiddenimports=cli_hiddenimports,
         hookspath=[],
         hooksconfig={},
         runtime_hooks=[],

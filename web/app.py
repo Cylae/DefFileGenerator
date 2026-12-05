@@ -55,6 +55,64 @@ MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 UPLOAD_CHUNK_BYTES = 1024 * 1024
 MAX_WEB_REGISTERS = 65536
 MAX_MULTIPART_OVERHEAD_BYTES = 64 * 1024
+_INVALID_FILENAME_CHARS = frozenset('<>:"|?*\x00')
+
+
+def _sanitize_upload_filename(raw_filename: str | None) -> str:
+    """Validate and extract a safe basename free of traversal and OS-illegal characters."""
+    if not raw_filename:
+        raise HTTPException(status_code=400, detail="Uploaded file must have a filename.")
+    safe_filename = os.path.basename(raw_filename.replace("\\", "/").strip())
+    if (
+        not safe_filename
+        or safe_filename in (".", "..")
+        or any(ch in _INVALID_FILENAME_CHARS or ord(ch) < 32 for ch in safe_filename)
+    ):
+        raise HTTPException(status_code=400, detail="Invalid filename provided.")
+    return safe_filename
+
+
+def _classify_pillar_issues(issues: list[str]) -> dict[str, bool]:
+    """Map Apollo 5-Pillar diagnostic messages to structured UI pillar booleans."""
+    naming_ok = not any(
+        token in iss.lower() for iss in issues for token in ("filename", "prefix", "underscore")
+    )
+    addressing_ok = not any("address" in iss.lower() for iss in issues)
+    fc_ok = not any("function code" in iss.lower() for iss in issues)
+    action_ok = not any("action code" in iss.lower() for iss in issues)
+    tags_ok = not any("tag" in iss.lower() for iss in issues)
+    encoding_ok = not any(
+        token in iss.lower()
+        for iss in issues
+        for token in (
+            "bom",
+            "utf-8",
+            "columns",
+            "header",
+            "protocol",
+            "empty",
+            "no register rows",
+            "bare lf",
+            "double cr",
+            "index mismatch",
+            "data type",
+            "schema",
+            "delimiter",
+            "unable to read",
+        )
+    )
+    if issues and all((naming_ok, addressing_ok, fc_ok, action_ok, tags_ok, encoding_ok)):
+        encoding_ok = False
+    return {
+        "naming": naming_ok,
+        "addressing": addressing_ok,
+        "function_codes": fc_ok,
+        "action_codes": action_ok,
+        "tags": tags_ok,
+        "encoding_schema": encoding_ok,
+    }
+
+
 UPLOAD_PATHS = frozenset(
     {
         "/api/convert",
@@ -851,13 +909,13 @@ def _convert_document(
         report = Generator().validate_csv_detailed(output_path, strict=True)
         if not report.is_valid:
             error_items = [
-                f"Ligne {iss.line} [{iss.field or 'syntaxe'}]: {iss.message}"
+                f"Line {iss.line} [{iss.field or 'syntax'}]: {iss.message}"
                 for iss in report.issues
                 if iss.severity == "ERROR"
             ]
             sample = " | ".join(error_items[:5])
             if len(error_items) > 5:
-                sample += f" (+{len(error_items) - 5} autres)"
+                sample += f" (+{len(error_items) - 5} more)"
             raise HTTPException(
                 status_code=400,
                 detail=f"Generated definition failed strict validation: {sample}",
@@ -1069,11 +1127,10 @@ def _audit_document(
 
     fix_stats = None
     target_path = input_path
-    if auto_fix:
-        fix_stats = auto_fix_definition_file(input_path, output_path=output_path)
-        target_path = output_path
-
     try:
+        if auto_fix:
+            fix_stats = auto_fix_definition_file(input_path, output_path=output_path)
+            target_path = output_path
         report = audit_definition_file(target_path, strict_overlap=strict_overlap)
     except Exception:
         logger.exception("Audit error for %s", safe_filename)
@@ -1143,11 +1200,7 @@ async def tag_file(
     normalize_legacy: bool = Form(True),
 ) -> TagResponse:
     """Enriches an uploaded definition CSV with canonical SunPM tags."""
-    if not file.filename:
-        raise HTTPException(status_code=400, detail="Uploaded file must have a filename.")
-    safe_filename = os.path.basename(file.filename.replace("\\", "/").strip())
-    if not safe_filename or safe_filename in (".", ".."):
-        raise HTTPException(status_code=400, detail="Invalid filename provided.")
+    safe_filename = _sanitize_upload_filename(file.filename)
     ext = os.path.splitext(safe_filename)[1].lower()
     if ext not in {".csv", ".txt"}:
         raise HTTPException(
@@ -1156,8 +1209,12 @@ async def tag_file(
         )
 
     with tempfile.TemporaryDirectory() as temp_dir:
-        input_path = os.path.join(temp_dir, f"input_{safe_filename}")
-        output_path = os.path.join(temp_dir, f"tagged_{safe_filename}")
+        in_dir = os.path.join(temp_dir, "in")
+        out_dir = os.path.join(temp_dir, "out")
+        os.makedirs(in_dir, exist_ok=True)
+        os.makedirs(out_dir, exist_ok=True)
+        input_path = os.path.join(in_dir, safe_filename)
+        output_path = os.path.join(out_dir, safe_filename)
         await _save_upload(file, input_path)
 
         result = await run_in_threadpool(
@@ -1179,11 +1236,7 @@ async def audit_file(
     auto_fix: bool = Form(False),
 ) -> AuditResponse:
     """Audits an uploaded definition CSV for syntax, address overlaps, and SunPM tag compliance."""
-    if not file.filename:
-        raise HTTPException(status_code=400, detail="Uploaded file must have a filename.")
-    safe_filename = os.path.basename(file.filename.replace("\\", "/").strip())
-    if not safe_filename or safe_filename in (".", ".."):
-        raise HTTPException(status_code=400, detail="Invalid filename provided.")
+    safe_filename = _sanitize_upload_filename(file.filename)
     ext = os.path.splitext(safe_filename)[1].lower()
     if ext not in {".csv", ".txt"}:
         raise HTTPException(
@@ -1192,8 +1245,12 @@ async def audit_file(
         )
 
     with tempfile.TemporaryDirectory() as temp_dir:
-        input_path = os.path.join(temp_dir, f"input_{safe_filename}")
-        output_path = os.path.join(temp_dir, f"fixed_{safe_filename}")
+        in_dir = os.path.join(temp_dir, "in")
+        out_dir = os.path.join(temp_dir, "out")
+        os.makedirs(in_dir, exist_ok=True)
+        os.makedirs(out_dir, exist_ok=True)
+        input_path = os.path.join(in_dir, safe_filename)
+        output_path = os.path.join(out_dir, safe_filename)
         await _save_upload(file, input_path)
 
         result = await run_in_threadpool(
@@ -1303,7 +1360,15 @@ def _resolve_library_definition(
         selected_roots = [roots[source]] if source else roots.values()
         for directory in selected_roots:
             root = directory.resolve()
-            matches = [p for p in root.rglob(safe_filename) if _is_library_definition(p, root)]
+            if not root.is_dir():
+                continue
+            matches: list[Path] = []
+            for dirpath, dirnames, filenames in os.walk(root):
+                dirnames[:] = sorted(d for d in dirnames if d != "sources")
+                if safe_filename in filenames:
+                    candidate = Path(dirpath) / safe_filename
+                    if _is_library_definition(candidate, root):
+                        matches.append(candidate)
             if len(matches) > 1:
                 raise HTTPException(status_code=409, detail="Select a specific catalog entry.")
             if matches:
@@ -1398,8 +1463,13 @@ def revalidate_definition(
     """Revalidates user-edited definition registers against Apollo 5 Pillars and returns updated CSV."""
     if not payload.registers:
         raise HTTPException(status_code=400, detail="No registers provided in definition.")
+    if len(payload.registers) > MAX_WEB_REGISTERS:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Definition exceeds maximum allowed {MAX_WEB_REGISTERS} registers.",
+        )
 
-    safe_filename = os.path.basename(payload.filename.replace("\\", "/").strip())
+    safe_filename = _sanitize_upload_filename(payload.filename)
     if not safe_filename.lower().endswith(".csv"):
         safe_filename += ".csv"
 
@@ -1464,18 +1534,7 @@ def revalidate_definition(
         report = Generator().validate_csv_detailed(temp_file, strict=False)
         preview_rows = definition_preview(csv_content, limit=500)
 
-        pillars_status = {
-            "naming": not any(
-                "Filename" in iss or "prefix" in iss or "underscore" in iss for iss in pillar_issues
-            ),
-            "addressing": not any("address" in iss.lower() for iss in pillar_issues),
-            "function_codes": not any("function code" in iss.lower() for iss in pillar_issues),
-            "action_codes": not any("action code" in iss.lower() for iss in pillar_issues),
-            "tags": not any("tag" in iss.lower() for iss in pillar_issues),
-            "encoding_schema": not any(
-                "BOM" in iss or "columns" in iss or "header" in iss.lower() for iss in pillar_issues
-            ),
-        }
+        pillars_status = _classify_pillar_issues(pillar_issues)
 
         return RevalidateDefinitionResponse(
             success=True,
@@ -1508,9 +1567,14 @@ async def sunspec_evaluate(
     input_path = None
     raw_text = query.strip() if query.strip() else None
 
+    if not (0 <= base_address <= 65535):
+        raise HTTPException(status_code=400, detail="base_address must be between 0 and 65535.")
+    if not (0 <= mppt_ports <= 64):
+        raise HTTPException(status_code=400, detail="mppt_ports must be between 0 and 64.")
+
     with tempfile.TemporaryDirectory() as temp_dir:
         if file and file.filename:
-            safe_name = os.path.basename(file.filename.replace("\\", "/").strip())
+            safe_name = _sanitize_upload_filename(file.filename)
             input_path = os.path.join(temp_dir, safe_name)
             await _save_upload(file, input_path)
 
@@ -1608,9 +1672,23 @@ def sunspec_generate(payload: SunSpecGenerateRequest) -> SunSpecGenerateResponse
     topology_key = _normalize_enum_key(payload.topology)
     topology_enum = topology_map.get(topology_key, SunSpecTopology.THREE_PHASE)
 
+    if not (0 <= payload.base_address <= 65535):
+        raise HTTPException(status_code=400, detail="base_address must be between 0 and 65535.")
+    if payload.common_model_len not in (65, 66):
+        raise HTTPException(status_code=400, detail="common_model_len must be 65 or 66.")
+    if not (0 <= payload.mppt_ports <= 64):
+        raise HTTPException(status_code=400, detail="mppt_ports must be between 0 and 64.")
+    if len(payload.model_ids) > 32:
+        raise HTTPException(status_code=400, detail="Too many SunSpec model_ids (max 32).")
+
     models = payload.model_ids
     if not models:
         models = [1, 701, 702] if profile_enum == SunSpecProfileGeneration.DER700 else [1, 103]
+    if 103 in models and 701 in models:
+        raise HTTPException(
+            status_code=400,
+            detail="Conflicting SunSpec profiles: Model 103 (Legacy) and Model 701 (DER700) cannot be mixed in one file.",
+        )
 
     target = SunSpecGenerationTarget(
         prefix=prefix,
@@ -1628,7 +1706,18 @@ def sunspec_generate(payload: SunSpecGenerateRequest) -> SunSpecGenerateResponse
 
     with tempfile.TemporaryDirectory() as temp_dir:
         generator = SunSpecDefinitionGenerator()
-        result = generator.generate(target, output_dir=temp_dir, force_overwrite=True)
+        try:
+            result = generator.generate(target, output_dir=temp_dir, force_overwrite=True)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from None
+
+        if not result.output_path.is_file():
+            detail = (
+                "; ".join(result.issues)
+                if result.issues
+                else "SunSpec generation produced no output."
+            )
+            raise HTTPException(status_code=400, detail=detail)
 
         with open(result.output_path, encoding="utf-8-sig") as f:
             csv_content = f.read()
@@ -1662,11 +1751,7 @@ def download_library_file(
 @app.post("/api/pillars", response_model=PillarsResponse)
 async def check_pillars(file: UploadFile = File(...)) -> PillarsResponse:
     """Evaluates an uploaded CSV definition file against the 5 Apollo Production Pillars."""
-    if not file.filename:
-        raise HTTPException(status_code=400, detail="Uploaded file must have a filename.")
-    safe_filename = os.path.basename(file.filename.replace("\\", "/").strip())
-    if not safe_filename or safe_filename in (".", ".."):
-        raise HTTPException(status_code=400, detail="Invalid filename provided.")
+    safe_filename = _sanitize_upload_filename(file.filename)
     ext = os.path.splitext(safe_filename)[1].lower()
     if ext not in {".csv", ".txt"}:
         raise HTTPException(
@@ -1684,22 +1769,7 @@ async def check_pillars(file: UploadFile = File(...)) -> PillarsResponse:
             from DefFileGenerator.production_governor import verify_file_pillars
 
             is_valid, issues = verify_file_pillars(Path(input_path))
-            pillars_status = {
-                "naming": not any(
-                    "Filename" in iss or "prefix" in iss or "underscore" in iss for iss in issues
-                ),
-                "addressing": not any("address" in iss.lower() for iss in issues),
-                "function_codes": not any("function code" in iss.lower() for iss in issues),
-                "action_codes": not any("action code" in iss.lower() for iss in issues),
-                "tags": not any("tag" in iss.lower() for iss in issues),
-                "encoding_schema": not any(
-                    "BOM" in iss
-                    or "columns" in iss
-                    or "header" in iss.lower()
-                    or "protocol" in iss.lower()
-                    for iss in issues
-                ),
-            }
+            pillars_status = _classify_pillar_issues(issues)
             reg_count = 0
             with open(input_path, encoding="utf-8", errors="ignore") as fp:
                 reg_count = max(0, sum(1 for line in fp if line.strip()) - 1)
@@ -1725,6 +1795,9 @@ async def check_pillars(file: UploadFile = File(...)) -> PillarsResponse:
 @app.get("/api/audit-trail")
 def get_audit_trail(limit: int = 50) -> list[dict[str, Any]]:
     """Returns the latest operational audit records from the immutable audit trail."""
+    if limit <= 0:
+        return []
+    safe_limit = min(limit, 1000)
     log_path = os.path.abspath(
         os.path.join(os.path.dirname(__file__), "..", "logs", "audit_trail", "audit_log.jsonl")
     )
@@ -1737,7 +1810,7 @@ def get_audit_trail(limit: int = 50) -> list[dict[str, Any]]:
             for line in f:
                 if line.strip():
                     events.append(json.loads(line))
-        return list(reversed(events[-limit:]))
+        return list(reversed(events[-safe_limit:]))
     except Exception as e:
         logger.warning("Could not read audit log: %s", e)
         return []
@@ -1805,10 +1878,13 @@ def _validate_commit_id(commit_id: str) -> str:
 @app.get("/api/versions")
 def get_version_history(limit: int = 50, file_name: str | None = None) -> list[dict[str, Any]]:
     """Returns the version control commit history log."""
+    if limit <= 0:
+        return []
+    safe_limit = min(limit, 1000)
     from DefFileGenerator.version_manager import DefinitionVersionControl
 
     vc = DefinitionVersionControl()
-    return vc.log(limit=limit, file_name=file_name)
+    return vc.log(limit=safe_limit, file_name=file_name)
 
 
 @app.get("/api/versions/{commit_id}")
@@ -1970,17 +2046,12 @@ async def discovery_upload(
     target: str = Form("webdyn_sunpm"),
     target_format: str = Form(""),
     enable_ocr: bool = Form(True),
-    ocr_fallback: bool = Form(True),
+    ocr_fallback: bool | None = Form(None),
 ) -> DiscoveryResponse:
     """
     Manual document upload fallback for the autonomous discovery pipeline.
     """
-    if not file.filename:
-        raise HTTPException(status_code=400, detail="Uploaded file must have a filename.")
-
-    safe_filename = os.path.basename(file.filename.replace("\\", "/").strip())
-    if not safe_filename or safe_filename in (".", ".."):
-        raise HTTPException(status_code=400, detail="Invalid filename provided.")
+    safe_filename = _sanitize_upload_filename(file.filename)
     ext = os.path.splitext(safe_filename)[1].lower()
     allowed_exts = {".pdf", ".xlsx", ".xlsm", ".csv"}
     if ext not in allowed_exts:

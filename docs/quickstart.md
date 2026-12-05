@@ -4,7 +4,7 @@
   <a href="../README.md"><b>README</b></a> •
   <a href="../QUICKSTART.md"><b>Beginner Tutorial</b></a> •
   <a href="input-format.md"><b>Input Formats</b></a> •
-  <a href="architecture.md"><b>Architecture</b></a> •
+  <a href="ARCHITECTURE.md"><b>Architecture</b></a> •
   <a href="security.md"><b>Security</b></a> •
   <a href="audit/VALIDATION.md"><b>Audit Ledger</b></a>
 </p>

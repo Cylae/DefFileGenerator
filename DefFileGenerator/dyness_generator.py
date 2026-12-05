@@ -914,17 +914,17 @@ class DynessDefinitionGenerator:
                 elif "battery power" in name_l:
                     candidate_tag = "P_BAT"
                 elif "inverter frequency" in name_l or "system frequency" in name_l:
-                    candidate_tag = "FAC"
+                    candidate_tag = "FREQ"
                 elif "total active power" in name_l or "inverter total power" in name_l:
-                    candidate_tag = "PAC"
+                    candidate_tag = "P_AC"
                 elif "total reactive power" in name_l:
-                    candidate_tag = "QAC"
+                    candidate_tag = "Q_AC"
                 elif "total apparent power" in name_l:
-                    candidate_tag = "SAC"
+                    candidate_tag = "S_AC"
                 elif "system daily energy" in name_l or "daily grid feed-in energy" in name_l:
                     candidate_tag = "E_DAY"
                 elif "system total energy" in name_l:
-                    candidate_tag = "E_TOTAL"
+                    candidate_tag = "E_TOT"
                 elif "pv input power" in name_l:
                     candidate_tag = "P_PV"
                 elif "max. cell voltage" in name_l:
@@ -932,11 +932,11 @@ class DynessDefinitionGenerator:
                 elif "min. cell voltage" in name_l:
                     candidate_tag = "V_CELL_MIN"
                 elif "max. cell temperature" in name_l:
-                    candidate_tag = "T_CELL_MAX"
+                    candidate_tag = "TEMP_CELL_MAX"
                 elif "min. cell temperature" in name_l:
-                    candidate_tag = "T_CELL_MIN"
+                    candidate_tag = "TEMP_CELL_MIN"
                 elif "ambient temperature" in name_l:
-                    candidate_tag = "T_AMB"
+                    candidate_tag = "TEMP_AMB"
 
             if candidate_tag:
                 candidate_tag = normalize_tag_to_sunpm(candidate_tag)
@@ -964,12 +964,28 @@ class DynessDefinitionGenerator:
                 ]
             )
 
-        # 4. Write CSV with UTF-8 BOM encoding and \r\n line terminators
+        # 4. Write CSV atomically with UTF-8 (no BOM) encoding and \r\n line terminators
+        from DefFileGenerator.io_utils import staged_text_output
+
         output_path.parent.mkdir(parents=True, exist_ok=True)
-        with open(output_path, "w", encoding="utf-8", newline="") as f:
+        with staged_text_output(str(output_path), encoding="utf-8") as f:
             writer = csv.writer(f, delimiter=";", lineterminator="\r\n")
             # 11 columns in header
-            writer.writerow(["Modbus", "Battery", "Dyness", model_name, "", "", "", "", "", "", ""])
+            writer.writerow(
+                [
+                    "Modbus",
+                    "Battery",
+                    "Dyness",
+                    Generator.sanitize_csv_field(model_name),
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                ]
+            )
             for row in tagged_rows:
                 writer.writerow(row)
 

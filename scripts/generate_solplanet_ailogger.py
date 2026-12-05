@@ -20,6 +20,8 @@ Enforces:
   - Semantic knowledge base enrichment
 """
 
+import csv
+import io
 import json
 import sys
 from pathlib import Path
@@ -27,6 +29,8 @@ from pathlib import Path
 WORKSPACE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WORKSPACE_DIR))
 
+from DefFileGenerator.def_gen import Generator  # noqa: E402
+from DefFileGenerator.io_utils import staged_text_output  # noqa: E402
 from DefFileGenerator.knowledge_miner import (  # noqa: E402
     load_dataset_knowledge,
     normalize_tag_to_sunpm,
@@ -582,12 +586,34 @@ def build_inverter_rows() -> list[tuple]:
 
 def rows_to_csv(category: str, model: str, rows: list[tuple]) -> str:
     """Formats rows into an 11-column semicolon CSV with standard header."""
-    header = f"Modbus;{category};Solplanet;{model};;;;;;;"
-    lines = [header]
+    buf = io.StringIO()
+    writer = csv.writer(buf, delimiter=";", lineterminator="\r\n")
+    writer.writerow(
+        [
+            "Modbus",
+            Generator.sanitize_csv_field(category),
+            "Solplanet",
+            Generator.sanitize_csv_field(model),
+        ]
+        + [""] * 7
+    )
     for idx, (fc, addr, dtype, desc, tag, factor, offset, unit, action) in enumerate(rows, 1):
-        line = f"{idx};{fc};{addr};{dtype};;{desc};{tag};{factor:.6f};{offset:.6f};{unit};{action}"
-        lines.append(line)
-    return "\n".join(lines) + "\n"
+        writer.writerow(
+            [
+                idx,
+                fc,
+                addr,
+                dtype,
+                "",
+                Generator.sanitize_csv_field(desc),
+                Generator.sanitize_csv_field(tag),
+                f"{factor:.6f}",
+                f"{offset:.6f}",
+                Generator.sanitize_csv_field(unit),
+                action,
+            ]
+        )
+    return buf.getvalue()
 
 
 def deploy_redundant_copies(filename: str, csv_content: str):
@@ -596,19 +622,17 @@ def deploy_redundant_copies(filename: str, csv_content: str):
     for folder in folders:
         dest = WORKSPACE_DIR / folder / filename
         dest.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            dest.write_text(csv_content, encoding="utf-8")
-            print(f"Deployed -> {dest}")
-        except PermissionError:
-            print(
-                f"Warning: {dest} is locked by an external application (e.g. Excel). Close it to allow overwrite."
-            )
+        with staged_text_output(str(dest), encoding="utf-8") as fp:
+            fp.write(csv_content)
+        print(f"Deployed -> {dest}")
 
 
 def enrich_knowledge_base(rows: list[tuple]):
     """Mines variables and tags from rows into dataset_knowledge.json."""
     kb_path = WORKSPACE_DIR / "DefFileGenerator" / "dataset_knowledge.json"
     kb = load_dataset_knowledge()
+    if kb is None:
+        raise RuntimeError("dataset_knowledge.json could not be loaded.")
 
     enriched_count = 0
     for _, _, dtype, desc, tag, _, _, unit, action in rows:
@@ -619,7 +643,8 @@ def enrich_knowledge_base(rows: list[tuple]):
                 enriched_count += 1
 
     kb_dict = kb.to_dict()
-    kb_path.write_text(json.dumps(kb_dict, indent=2, ensure_ascii=False), encoding="utf-8")
+    with staged_text_output(str(kb_path), encoding="utf-8") as fp:
+        fp.write(json.dumps(kb_dict, indent=2, ensure_ascii=False))
     print(
         f"Enriched knowledge base with {enriched_count} mappings. Total mappings: {len(kb.name_to_tag)}."
     )
@@ -640,14 +665,16 @@ def main():
 
     # 3. Verification
     logger_file = WORKSPACE_DIR / "production" / "COM_Solplanet_Ai-Logger.csv"
-    ok1, issues1 = verify_file_pillars(logger_file)
+    ok1, issues1 = verify_file_pillars(logger_file, strict_crlf=True)
     print(f"COM_Solplanet_Ai-Logger.csv 5-pillar check: {ok1} ({len(issues1)} issues)")
-    assert ok1, f"Validation failed: {issues1}"
+    if not ok1:
+        raise RuntimeError(f"Validation failed for {logger_file.name}: {issues1}")
 
     inv_file = WORKSPACE_DIR / "production" / "INV_Solplanet_Ai-Logger.csv"
-    ok2, issues2 = verify_file_pillars(inv_file)
+    ok2, issues2 = verify_file_pillars(inv_file, strict_crlf=True)
     print(f"INV_Solplanet_Ai-Logger.csv 5-pillar check: {ok2} ({len(issues2)} issues)")
-    assert ok2, f"Validation failed: {issues2}"
+    if not ok2:
+        raise RuntimeError(f"Validation failed for {inv_file.name}: {issues2}")
 
     # 4. Enrich Knowledge Base
     enrich_knowledge_base(logger_rows + inverter_rows)

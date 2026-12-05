@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 # Ensure root package DefFileGenerator can be imported even when run directly or in debug
-REPO_ROOT = Path(__file__).resolve().parent
+REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
@@ -607,7 +607,7 @@ def main(argv: list[str] | None = None) -> None:
     )
     parser.add_argument(
         "--out-dir",
-        default=os.path.dirname(os.path.abspath(__file__)),
+        default=str(REPO_ROOT / "generated_definitions"),
         help="Output directory for generated CSV definition files",
     )
     cli_args = parser.parse_args(argv)
@@ -615,10 +615,8 @@ def main(argv: list[str] | None = None) -> None:
     source_path = cli_args.source_xlsx
     if not os.path.isfile(source_path):
         if cli_args.source_xlsx == "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx":
-            repo_data_path = os.path.join(
-                os.path.dirname(os.path.abspath(__file__)),
-                "stress_test_data",
-                "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx",
+            repo_data_path = str(
+                REPO_ROOT / "stress_test_data" / "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
             )
             if os.path.isfile(repo_data_path):
                 source_path = repo_data_path

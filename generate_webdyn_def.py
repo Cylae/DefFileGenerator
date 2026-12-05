@@ -155,15 +155,58 @@ def generate_webdyn_definition(
         return False
 
 
-def main():
+def main() -> None:
     setup_logging()
 
-    # We can run a demo if no arguments are passed, or print usage
-    if len(sys.argv) < 5:
+    raw_args = sys.argv[1:]
+    usage_line = (
+        "  python3 generate_webdyn_def.py <input_file> <output_file> "
+        "<manufacturer> <model> [protocol] [category] [--report <path>]"
+    )
+
+    if any(arg in ("-h", "--help") for arg in raw_args):
         print("Usage:")
-        print(
-            "  python3 generate_webdyn_def.py <input_file> <output_file> <manufacturer> <model> [protocol] [category] [--report <path>]"
-        )
+        print(usage_line)
+        sys.exit(0)
+        return
+
+    # Extract named flags before positional parsing so they never corrupt optional args
+    report_file = None
+    flag_values: dict[str, str] = {}
+    supported_value_flags = {
+        "--report": "report",
+        "--manufacturer": "manufacturer",
+        "--model": "model",
+        "--protocol": "protocol",
+        "--category": "category",
+    }
+    positional: list[str] = []
+    idx = 0
+    while idx < len(raw_args):
+        arg = raw_args[idx]
+        if arg in supported_value_flags:
+            if idx + 1 >= len(raw_args) or raw_args[idx + 1].startswith("--"):
+                logging.error(f"{arg} requires a value.")
+                sys.exit(2)
+                return
+            flag_values[supported_value_flags[arg]] = raw_args[idx + 1]
+            idx += 2
+            continue
+        if arg.startswith("--"):
+            logging.error(f"Unknown option: {arg}")
+            print("Usage:")
+            print(usage_line)
+            sys.exit(2)
+            return
+        positional.append(arg)
+        idx += 1
+
+    report_file = flag_values.get("report")
+
+    # Preserve legacy zero-argument demo mode while rejecting incomplete positional invocations
+    if len(positional) == 0 and not flag_values:
+        print("Usage:")
+        print(usage_line)
         print("\nDemo execution using sample registers:")
 
         sample_in = "sample_register_map.csv"
@@ -183,25 +226,35 @@ def main():
             output_file=sample_out,
             manufacturer="DemoMfg",
             model="DemoModel",
-            report_file="sample_technical_report.md",
+            report_file=report_file or "sample_technical_report.md",
         )
         sys.exit(0 if success else 1)
         return
 
-    input_file = sys.argv[1]
-    output_file = sys.argv[2]
-    manufacturer = sys.argv[3]
-    model = sys.argv[4]
+    if len(positional) < 2:
+        logging.error(
+            "Missing required arguments: <input_file> <output_file> <manufacturer> <model>"
+        )
+        print("Usage:")
+        print(usage_line)
+        sys.exit(2)
+        return
 
-    # Optional arguments
-    protocol = sys.argv[5] if len(sys.argv) > 5 and not sys.argv[5].startswith("--") else "Modbus"
-    category = sys.argv[6] if len(sys.argv) > 6 and not sys.argv[6].startswith("--") else "Inverter"
-
-    report_file = None
-    if "--report" in sys.argv:
-        r_idx = sys.argv.index("--report")
-        if r_idx + 1 < len(sys.argv):
-            report_file = sys.argv[r_idx + 1]
+    input_file = positional[0]
+    output_file = positional[1]
+    remaining = list(positional[2:])
+    manufacturer = flag_values.get("manufacturer") or (remaining.pop(0) if remaining else None)
+    model = flag_values.get("model") or (remaining.pop(0) if remaining else None)
+    if not manufacturer or not model:
+        logging.error(
+            "Missing required arguments: <input_file> <output_file> <manufacturer> <model>"
+        )
+        print("Usage:")
+        print(usage_line)
+        sys.exit(2)
+        return
+    protocol = flag_values.get("protocol") or (remaining.pop(0) if remaining else "Modbus")
+    category = flag_values.get("category") or (remaining.pop(0) if remaining else "Inverter")
 
     success = generate_webdyn_definition(
         input_file=input_file,

@@ -19,6 +19,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from DefFileGenerator.io_utils import staged_text_output
+
 MAX_HISTORY_ENTRIES = 50
 
 
@@ -341,7 +343,8 @@ def write_range_sources_readme(
     readme_path = sources_dir / "README.md"
     new_content = "\n".join(lines) + "\n"
     if not readme_path.is_file() or readme_path.read_text(encoding="utf-8") != new_content:
-        readme_path.write_text(new_content, encoding="utf-8", newline="\n")
+        with staged_text_output(str(readme_path), encoding="utf-8") as fp:
+            fp.write(new_content)
     return readme_path
 
 
@@ -358,7 +361,7 @@ def sync_versioning_for_output(output_path: Path | str) -> dict[str, Any] | None
     Dynamically updates versioning when a `.csv` or `.ini` file is written inside
     `<Manufacturer>/<Range>/WebdynSunPM/` or `<Manufacturer>/<Range>/WebdynSun/`.
     """
-    p = Path(output_path)
+    p = Path(output_path).resolve()
     if p.parent.name not in ("WebdynSunPM", "WebdynSun"):
         return None
     range_dir = p.parent.parent
@@ -379,6 +382,7 @@ def generate_catalog_readme(
     breakdown, and manufacturer inventory.
     """
     import csv as _csv
+    import os as _os
     from collections import defaultdict
 
     catalog_title = title or f"Webdyn Catalog (`{root_dir.name}/`)"
@@ -387,16 +391,21 @@ def generate_catalog_readme(
         "`WebdynSun/` (`.ini`), `sources/` (`README.md`), and `VERSIONS.json`."
     )
 
-    csv_files = sorted(
-        p
-        for p in root_dir.rglob("*.csv")
-        if "sources" not in p.parts and p.parent.name == "WebdynSunPM"
-    )
-    ini_files = sorted(
-        p
-        for p in root_dir.rglob("*.ini")
-        if "sources" not in p.parts and p.parent.name == "WebdynSun"
-    )
+    csv_files: list[Path] = []
+    ini_files: list[Path] = []
+    for dirpath, dirnames, filenames in _os.walk(root_dir):
+        dirnames[:] = sorted(d for d in dirnames if d != "sources")
+        cur = Path(dirpath)
+        if cur.name == "WebdynSunPM":
+            for fn in sorted(filenames):
+                if fn.lower().endswith(".csv"):
+                    csv_files.append(cur / fn)
+        elif cur.name == "WebdynSun":
+            for fn in sorted(filenames):
+                if fn.lower().endswith(".ini"):
+                    ini_files.append(cur / fn)
+    csv_files.sort()
+    ini_files.sort()
 
     prefix_stats: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])  # files, regs, tags
     mfg_stats: dict[str, dict[str, Any]] = {}
@@ -483,5 +492,6 @@ def generate_catalog_readme(
         not readme_path.is_file()
         or readme_path.read_text(encoding="utf-8", errors="replace") != content
     ):
-        readme_path.write_text(content, encoding="utf-8", newline="\n")
+        with staged_text_output(str(readme_path), encoding="utf-8") as fp:
+            fp.write(content)
     return readme_path

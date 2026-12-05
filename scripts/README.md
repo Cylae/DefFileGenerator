@@ -1,73 +1,79 @@
-# 🛠️ Boîte à Outils d'Ingénierie & Scripts d'Automatisation
+# Engineering Toolbox & Automation Scripts
 
-Ce dossier regroupe l'ensemble des scripts opérationnels, utilitaires de validation, générateurs d'équipements et outils de gouvernance du projet **DefFileGenerator**.
+This directory centralizes operational scripts, validation utilities, vendor-specific definition generators, and repository maintenance tools for **DefFileGenerator**.
 
 ---
 
-## 🧭 Catégorisation des Outils
+## Script Inventory
 
-```
+```text
 scripts/
-├── 🛡️ CONTRÔLE QUALITÉ & VALIDATION
-│   ├── validate_production.py          # Validation stricte des 5 Piliers Apollo sur production/
-│   └── verify_web_dom.py               # Test E2E de l'interface web (DOM & API)
+├── QUALITY CONTROL & VALIDATION
+│   ├── validate_production.py          # Strict Apollo 5-Pillar + CRLF + WebdynSun .ini validation on production/
+│   └── verify_web_dom.py               # Static parity check: web/static vs web/templates HTML and 187 app.js DOM IDs
 │
-├── 🏭 RECONSTRUCTION & COMPILATION MAÎTRESSE
-│   ├── build_production_suite.py       # Synchronisation et compilation intégrale du catalogue (1 194 fichiers)
-│   ├── import_and_organize_sources.py  # Ingestion des manuels sources et calcul des hachages SHA-256
-│   └── generate_definitions_catalog.py # Production de CATALOG.json et de l'index markdown
+├── CATALOG REBUILD & MAINTENANCE
+│   ├── build_production_suite.py       # Synchronize and rebuild the production catalog (1,238 paired CSV/INI models)
+│   ├── import_and_organize_sources.py  # Ingest vendor manuals (opt-in read-only share) and update sources/MANIFEST.json
+│   ├── generate_definitions_catalog.py # Regenerate Definitions/README.md or production/CATALOG.json (--production)
+│   └── reorganize_repo.py              # Normalize <Manufacturer>/<Range>/{WebdynSunPM,WebdynSun,sources} hierarchy
 │
-├── ⚙️ GÉNÉRATEURS PAR CONSTRUCTEUR
-│   ├── generate_classic_definitions.py    # Suite multi-constructeurs (ABB, CG, SMA, Huawei, etc.)
-│   ├── generate_sma_definitions.py        # Spécifique SMA (STP 125-70 Core2, Core1 STP 50-41)
-│   ├── generate_goodwe_definitions.py     # Gammes GoodWe (GT, SMT, HT, Hybrides ET)
-│   ├── generate_x7_definitions.py         # Solution conteneurisée X7 All-In-One BESS
-│   ├── generate_foxess_definitions.py     # Onduleurs et batteries FoxESS (P3, H3 Pro, G-MAX)
-│   ├── generate_dyness_definitions.py     # Systèmes de stockage Dyness (DH100F, DH200F, DH200Y)
+├── WEB STUDIO LAUNCHER
+│   └── run_web.py                      # Start the local FastAPI WebdynSunPM Studio server (--open supported)
+│
+├── VENDOR-SPECIFIC GENERATORS
+│   ├── generate_classic_definitions.py    # Multi-vendor classic suite (ABB, Carlo Gavazzi, SMA, Huawei, etc.)
+│   ├── generate_sma_definitions.py        # SMA Sunny Tripower / Core1 / Core2 suite
+│   ├── generate_goodwe_definitions.py     # GoodWe GT, SMT, HT, and ET Hybrid families
+│   ├── generate_x7_definitions.py         # X7 Energy containerized All-In-One BESS
+│   ├── generate_foxess_definitions.py     # FoxESS inverter & battery helper (legacy layout; prefer foxess_definitions_engine)
+│   ├── generate_dyness_definitions.py     # Dyness DH-Series BESS (DH100F, DH200F, DH200Y, Generic)
 │   ├── generate_mars_definitions.py       # Mars Renewable Local Controller V7.0
-│   ├── generate_cyberpower_definitions.py # Onduleurs réseau CyberPower CPSPV
-│   └── generate_solplanet_ailogger.py     # Passerelle Solplanet Ai-Logger
+│   ├── generate_cyberpower_definitions.py # CyberPower CPSPV grid-tied PV inverters
+│   └── generate_solplanet_ailogger.py     # Solplanet Ai-Logger Modbus TCP gateway
 │
-├── 📜 JOURNALISATION & TRAÇABILITÉ
-│   └── audit_logger.py                 # Enregistrement dans les registres d'audit immuables
+├── AUDIT LOGGING & TRACEABILITY
+│   └── audit_logger.py                 # Append operational events to logs/audit_trail/audit_log.jsonl
 │
-└── 🚀 AMORÇAGE & ENVIRONNEMENT
-    ├── bootstrap.ps1                   # Script PowerShell Windows (installation .venv, dépendances, tests)
-    └── bootstrap.sh                    # Script Bash POSIX (Linux, macOS)
+└── AUDIT LEDGER BOOTSTRAP
+    ├── bootstrap.ps1                   # PowerShell script initializing missing docs/audit/*.md ledger placeholders
+    └── bootstrap.sh                    # POSIX Bash script initializing missing docs/audit/*.md ledger placeholders
 ```
 
 ---
 
-## 📋 Référence Détaillée des Commandes
+## Common Commands
 
-### 1. Contrôle Qualité & Certification 5 Piliers
+### 1. Quality Control & Apollo 5-Pillar Certification
 ```powershell
-# Auditer les définitions du catalogue de production et leurs fichiers INI associés
+# Audit every production CSV (including strict CRLF) and companion WebdynSun .ini file
 python scripts/validate_production.py
 
-# Reconstruire le catalogue et synchroniser les miroirs
-python scripts/build_production_suite.py
-
-# Vérifier le bon rendu de l'interface web (API + DOM)
+# Verify static HTML/JS DOM ID parity across web/static and web/templates
 python scripts/verify_web_dom.py
+
+# Launch WebdynSunPM Studio locally and open browser
+python scripts/run_web.py --open
 ```
 
-### 2. Gestion des Sources Techniques & Manifeste
+### 2. Source Governance & Catalog Indexes
 ```powershell
-# Ingestion des documents sources depuis le partage réseau (lecture seule)
-# et mise à jour du grand livre cryptographique sources/MANIFEST.json
-python scripts/import_and_organize_sources.py
-
-# Régénérer l'index machine production/CATALOG.json à partir des définitions locales
+# Rebuild Definitions/README.md from Definitions/
 python scripts/generate_definitions_catalog.py
+
+# Rebuild production/CATALOG.json from production/
+python scripts/generate_definitions_catalog.py --production
+
+# Sync manuals from read-only network share (explicit opt-in) and refresh sources/MANIFEST.json
+$env:ENABLE_NETWORK_SHARE_TESTS = "1"
+python scripts/import_and_organize_sources.py
 ```
 
-### 3. Exécution d'un Générateur Spécifique
+### 3. Run a Vendor Generator
 ```powershell
-python scripts/generate_x7_definitions.py
-python scripts/generate_foxess_definitions.py
-python scripts/generate_dyness_definitions.py
-python scripts/generate_mars_definitions.py
+python scripts/generate_dyness_definitions.py --help
+python scripts/generate_mars_definitions.py --help
+python scripts/generate_x7_definitions.py --help
 python scripts/generate_cyberpower_definitions.py
 python scripts/generate_solplanet_ailogger.py
 ```

@@ -13,6 +13,7 @@ from __future__ import annotations
 import contextlib
 import csv
 import ctypes
+import io
 import json
 import logging
 import os
@@ -520,7 +521,13 @@ class QueueLogHandler(logging.Handler):
 
     def emit(self, record: logging.LogRecord) -> None:
         msg = self.format(record)
-        self.log_queue.put((record.levelname, msg))
+        try:
+            self.log_queue.put_nowait((record.levelname, msg))
+        except queue.Full:
+            with contextlib.suppress(queue.Empty):
+                self.log_queue.get_nowait()
+            with contextlib.suppress(queue.Full):
+                self.log_queue.put_nowait((record.levelname, msg))
 
 
 def infer_metadata_from_path(file_path: str) -> dict[str, str]:
@@ -651,7 +658,7 @@ def infer_metadata_from_path(file_path: str) -> dict[str, str]:
 
 
 def _inspect_excel_sheets(file_path: str) -> list[str]:
-    """Inspects sheet names of an Excel workbook safely and quickly."""
+    """Inspects sheet names of an Excel workbook safely with archive size bounds."""
     if not HAS_OPENPYXL or not os.path.exists(file_path):
         return []
     ext = os.path.splitext(file_path)[1].lower()
@@ -659,7 +666,11 @@ def _inspect_excel_sheets(file_path: str) -> list[str]:
         return []
     wb = None
     try:
-        wb = openpyxl.load_workbook(file_path, read_only=True)
+        from DefFileGenerator.extractor import _check_excel_archive, _read_excel_data
+
+        raw_bytes = _read_excel_data(file_path)
+        _check_excel_archive(raw_bytes)
+        wb = openpyxl.load_workbook(io.BytesIO(raw_bytes), read_only=True)
         return list(wb.sheetnames)
     except Exception as exc:
         logger.warning("Could not read Excel sheets from %s: %s", file_path, exc)
@@ -673,14 +684,18 @@ def _inspect_excel_sheets(file_path: str) -> list[str]:
 class DefFileGenApp:
     """Main Desktop Application Window designed for Windows 11."""
 
+    _closing: bool = False
+    _log_after_id: str | None = None
+    _last_inspected_path: str | None = None
+
     def __init__(self, root: tk.Tk | ctk.CTk):
         self.root = root
         self.root.title("WebdynSunPM DefFileGenerator — Windows 11")
         self.root.geometry("1100x800")
         self.root.minsize(940, 680)
 
-        # Logging queue
-        self.log_queue: queue.Queue[tuple[str, str]] = queue.Queue()
+        # Bounded logging queue to prevent UI freeze / OOM
+        self.log_queue: queue.Queue[tuple[str, str]] = queue.Queue(maxsize=2000)
         self.log_handler = QueueLogHandler(self.log_queue)
         self.log_handler.setFormatter(
             logging.Formatter("%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
@@ -695,10 +710,28 @@ class DefFileGenApp:
         self.last_generated_file: str | None = None
         self.last_validation_report: ValidationReport | None = None
         self.is_processing = False
+        self._closing = False
+        self._log_after_id: str | None = None
+        self._last_inspected_path: str | None = None
 
         self._configure_styles()
         self._build_ui()
+        if hasattr(self.root, "protocol"):
+            with contextlib.suppress(Exception):
+                self.root.protocol("WM_DELETE_WINDOW", self._on_close)
         self._start_log_consumer()
+
+    def _on_close(self) -> None:
+        """Detaches logger, cancels pending callbacks, and closes the Tk window cleanly."""
+        self._closing = True
+        if self._log_after_id is not None and hasattr(self.root, "after_cancel"):
+            with contextlib.suppress(Exception):
+                self.root.after_cancel(self._log_after_id)
+            self._log_after_id = None
+        with contextlib.suppress(Exception):
+            logging.getLogger().removeHandler(self.log_handler)
+        with contextlib.suppress(Exception):
+            self.root.destroy()
 
     def _configure_styles(self) -> None:
         """Sets up Windows 11 typography and treeview styles."""
@@ -1205,7 +1238,7 @@ class DefFileGenApp:
         headers = [
             ("#", 45),
             ("RegType", 75),
-            ("Adresse", 90),
+            ("Address", 90),
             ("Type", 80),
             ("Parameter name", 260),
             ("Tag", 140),
@@ -1279,23 +1312,28 @@ class DefFileGenApp:
         file_path = filedialog.askopenfilename(
             title="Select Modbus documentation",
             filetypes=[
-                ("All supported formats", "*.pdf;*.xlsx;*.xlsm;*.csv;*.xml"),
+                ("All supported formats", "*.pdf;*.xlsx;*.xlsm;*.xltx;*.xltm;*.csv;*.xml;*.json"),
                 ("PDF Documents", "*.pdf"),
-                ("Excel Workbooks", "*.xlsx;*.xlsm"),
+                ("Excel Workbooks", "*.xlsx;*.xlsm;*.xltx;*.xltm"),
                 ("CSV Files", "*.csv"),
                 ("XML Files", "*.xml"),
+                ("JSON Files", "*.json"),
                 ("All files", "*.*"),
             ],
         )
         if file_path:
             self.entry_input_file.delete(0, tk.END)
             self.entry_input_file.insert(0, file_path)
+            self._last_inspected_path = file_path
             self._apply_inferred_metadata(file_path)
 
     def _on_input_path_changed(self, event: Any = None) -> None:
         raw_val = self.entry_input_file.get().strip()
         clean_val = raw_val.strip("\"'")
-        if clean_val and os.path.exists(clean_val):
+        if not clean_val or clean_val == self._last_inspected_path:
+            return
+        if os.path.isfile(clean_val):
+            self._last_inspected_path = clean_val
             if clean_val != raw_val:
                 self.entry_input_file.delete(0, tk.END)
                 self.entry_input_file.insert(0, clean_val)
@@ -1369,6 +1407,8 @@ class DefFileGenApp:
         # Update UI state to processing
         self.is_processing = True
         self.btn_convert.configure(state="disabled")
+        if hasattr(self, "btn_reset"):
+            self.btn_reset.configure(state="disabled")
         if hasattr(self, "progress_bar"):
             self.progress_bar.start()
         self.lbl_results_badge.configure(text="Processing... Extracting Modbus tables...")
@@ -1412,6 +1452,8 @@ class DefFileGenApp:
                 raw_data = extractor.extract_from_csv(input_path)
             elif ext == ".xml":
                 raw_data = extractor.extract_from_xml(input_path)
+            elif ext == ".json":
+                raw_data = extractor.extract_from_json(input_path)
             else:
                 raise ValueError(f"Unsupported format: {ext}")
 
@@ -1427,7 +1469,7 @@ class DefFileGenApp:
             if not has_regs:
                 raise RuntimeError(
                     "No register could be mapped to standard Modbus fields.\n\n"
-                    "Explications possibles :\n"
+                    "Possible explanations:\n"
                     "• The document is a mechanical installation manual or product brochure without Modbus registers.\n"
                     "• The document does not contain usable register columns (addresses, types, names)."
                 )
@@ -1456,11 +1498,17 @@ class DefFileGenApp:
             with open(output_path, encoding="utf-8-sig") as generated:
                 preview_rows = definition_preview(generated.read(), limit=1000)
 
-            self.root.after(0, self._on_conversion_success, output_path, preview_rows, report)
+            if not self._closing:
+                with contextlib.suppress(RuntimeError, tk.TclError):
+                    self.root.after(
+                        0, self._on_conversion_success, output_path, preview_rows, report
+                    )
 
         except Exception as exc:
             logger.exception("Conversion failed")
-            self.root.after(0, self._on_conversion_error, str(exc))
+            if not self._closing:
+                with contextlib.suppress(RuntimeError, tk.TclError):
+                    self.root.after(0, self._on_conversion_error, str(exc))
 
     def _on_conversion_success(
         self, output_path: str, mapped_rows: list[dict[str, Any]], report: ValidationReport
@@ -1468,6 +1516,8 @@ class DefFileGenApp:
         try:
             self.is_processing = False
             self.btn_convert.configure(state="normal")
+            if hasattr(self, "btn_reset"):
+                self.btn_reset.configure(state="normal")
             if hasattr(self, "progress_bar"):
                 self.progress_bar.stop()
                 if hasattr(self.progress_bar, "set"):
@@ -1507,6 +1557,8 @@ class DefFileGenApp:
     def _on_conversion_error(self, error_msg: str) -> None:
         self.is_processing = False
         self.btn_convert.configure(state="normal")
+        if hasattr(self, "btn_reset"):
+            self.btn_reset.configure(state="normal")
         if hasattr(self, "progress_bar"):
             self.progress_bar.stop()
             if hasattr(self.progress_bar, "set"):
@@ -1637,6 +1689,7 @@ class DefFileGenApp:
         self.extracted_rows = []
         self.current_preview_rows = []
         self.last_generated_file = None
+        self._last_inspected_path = None
         self._clear_search_filter()
         self.lbl_results_badge.configure(text="No registers extracted yet")
         self.btn_open_file.configure(state="disabled")
@@ -1654,6 +1707,16 @@ class DefFileGenApp:
         if not item_vals:
             return
         idx, reg_type, addr, d_type, name, tag, coefa, coefb, unit, action = item_vals
+        action_labels = {
+            "0": "Reserved / Default",
+            "1": "Write / Command",
+            "2": "Read / Write",
+            "4": "Read-only Telemetry",
+            "8": "Parameter / Setting",
+            "9": "Alarm / Status",
+            "10": "Constant",
+        }
+        action_desc = action_labels.get(str(action).strip(), "Custom Action")
         info = (
             f"📋 Register #{idx} Details\n"
             f"----------------------------------------\n"
@@ -1664,42 +1727,51 @@ class DefFileGenApp:
             f"• Scale Factor A : {coefa}\n"
             f"• Offset B       : {coefb}\n"
             f"• Unit           : {unit or 'None'}\n"
-            f"• Access Action  : {action} (Read-only)"
+            f"• Access Action  : {action} ({action_desc})"
         )
         messagebox.showinfo("Register Information", info)
 
     def _open_last_generated_file(self) -> None:
         if self.last_generated_file and os.path.exists(self.last_generated_file):
-            if sys.platform == "win32":
-                os.startfile(self.last_generated_file)  # type: ignore[attr-defined] # nosec: B606
-            elif sys.platform == "darwin":
-                subprocess.run(["/usr/bin/open", self.last_generated_file], check=False)  # nosec: B603
-            else:
-                opener = shutil.which("xdg-open")
-                if opener:
-                    subprocess.run([opener, self.last_generated_file], check=False)  # nosec: B603
+            try:
+                if sys.platform == "win32":
+                    os.startfile(self.last_generated_file)  # type: ignore[attr-defined] # nosec: B606
+                elif sys.platform == "darwin":
+                    subprocess.run(["/usr/bin/open", self.last_generated_file], check=False)  # nosec: B603
+                else:
+                    opener = shutil.which("xdg-open")
+                    if opener:
+                        subprocess.run([opener, self.last_generated_file], check=False)  # nosec: B603
+            except OSError as exc:
+                messagebox.showerror("Open File Error", f"Could not open file:\n{exc}")
 
     def _open_output_folder(self) -> None:
         if self.last_generated_file and os.path.exists(self.last_generated_file):
             folder = os.path.dirname(os.path.abspath(self.last_generated_file))
-            if sys.platform == "win32":
-                os.startfile(folder)  # type: ignore[attr-defined] # nosec: B606
-            elif sys.platform == "darwin":
-                subprocess.run(["/usr/bin/open", folder], check=False)  # nosec: B603
-            else:
-                opener = shutil.which("xdg-open")
-                if opener:
-                    subprocess.run([opener, folder], check=False)  # nosec: B603
+            try:
+                if sys.platform == "win32":
+                    os.startfile(folder)  # type: ignore[attr-defined] # nosec: B606
+                elif sys.platform == "darwin":
+                    subprocess.run(["/usr/bin/open", folder], check=False)  # nosec: B603
+                else:
+                    opener = shutil.which("xdg-open")
+                    if opener:
+                        subprocess.run([opener, folder], check=False)  # nosec: B603
+            except OSError as exc:
+                messagebox.showerror("Open Folder Error", f"Could not open folder:\n{exc}")
 
     def _copy_csv_to_clipboard(self) -> None:
         if self.last_generated_file and os.path.exists(self.last_generated_file):
-            with open(self.last_generated_file, encoding="utf-8-sig") as f:
-                content = f.read()
-            self.root.clipboard_clear()
-            self.root.clipboard_append(content)
-            messagebox.showinfo(
-                "Copied", "The definition CSV content has been copied to the clipboard."
-            )
+            try:
+                with open(self.last_generated_file, encoding="utf-8-sig") as f:
+                    content = f.read()
+                self.root.clipboard_clear()
+                self.root.clipboard_append(content)
+                messagebox.showinfo(
+                    "Copied", "The definition CSV content has been copied to the clipboard."
+                )
+            except OSError as exc:
+                messagebox.showerror("Copy Error", f"Could not read definition file:\n{exc}")
 
     # -------------------------------------------------------------------------
     # TAB 2: DEFINITION VALIDATOR
@@ -1850,7 +1922,12 @@ class DefFileGenApp:
             return
 
         generator = Generator()
-        report = generator.validate_csv_detailed(filepath, strict=True)
+        try:
+            report = generator.validate_csv_detailed(filepath, strict=True)
+        except Exception as exc:
+            logger.exception("Validation error for %s", filepath)
+            messagebox.showerror("Validation Error", f"Could not validate file:\n{exc}")
+            return
         self.last_validation_report = report
 
         # Clear existing table
@@ -2060,14 +2137,18 @@ class DefFileGenApp:
         if not save_path:
             return
 
-        with open(save_path, "w", newline="", encoding="utf-8") as f:
-            writer = csv.writer(f, delimiter=";", lineterminator="\r\n")
-            # Header row
-            header_row = ["Modbus", category, f"Example_{category}", "Model_1", ""] + [""] * 6
-            writer.writerow(header_row)
-            # Register rows
-            for r in tmpl_data["registers"]:
-                writer.writerow(r)
+        try:
+            with staged_text_output(save_path, encoding="utf-8") as f:
+                writer = csv.writer(f, delimiter=";", lineterminator="\r\n")
+                # Header row
+                header_row = ["Modbus", category, f"Example_{category}", "Model_1", ""] + [""] * 6
+                writer.writerow(header_row)
+                # Register rows
+                for r in tmpl_data["registers"]:
+                    writer.writerow(r)
+        except OSError as exc:
+            messagebox.showerror("Save Error", f"Could not write template file:\n{exc}")
+            return
 
         messagebox.showinfo(
             "Generated Template",
@@ -2112,14 +2193,28 @@ class DefFileGenApp:
             self.txt_logs.pack(fill="both", expand=True, padx=10, pady=10)
 
     def _start_log_consumer(self) -> None:
-        """Consumes queue messages on the main UI thread via after()."""
+        """Consumes bounded batches of queue messages on the main UI thread via after()."""
+        if self._closing:
+            return
         try:
-            while True:
+            if hasattr(self.root, "winfo_exists") and not self.root.winfo_exists():
+                self._closing = True
+                return
+        except tk.TclError:
+            self._closing = True
+            return
+
+        drained = 0
+        try:
+            while drained < 200:
                 level, msg = self.log_queue.get_nowait()
                 self._append_log_message(level, msg)
+                drained += 1
         except queue.Empty:
             pass
-        self.root.after(100, self._start_log_consumer)
+        if not self._closing:
+            with contextlib.suppress(RuntimeError, tk.TclError):
+                self._log_after_id = self.root.after(100, self._start_log_consumer)
 
     def _append_log_message(self, level: str, msg: str) -> None:
         prefix = "🔵 " if level == "INFO" else ("🟠 " if level == "WARNING" else "🔴 ")

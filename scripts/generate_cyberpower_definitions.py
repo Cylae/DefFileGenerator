@@ -15,6 +15,8 @@ Enforces:
   4. Redundant synchronization across all reference directories
 """
 
+import csv
+import io
 import json
 import sys
 from pathlib import Path
@@ -22,6 +24,8 @@ from pathlib import Path
 WORKSPACE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WORKSPACE_DIR))
 
+from DefFileGenerator.def_gen import Generator  # noqa: E402
+from DefFileGenerator.io_utils import staged_text_output  # noqa: E402
 from DefFileGenerator.knowledge_miner import (  # noqa: E402
     load_dataset_knowledge,
     normalize_tag_to_sunpm,
@@ -263,11 +267,28 @@ def build_120k_140k_rows() -> list[tuple]:
 
 
 def format_csv(header_model: str, rows: list[tuple]) -> str:
-    lines = [f"Modbus;Inverter;Cyberpower;{header_model};;;;;;;"]
+    buf = io.StringIO()
+    writer = csv.writer(buf, delimiter=";", lineterminator="\r\n")
+    writer.writerow(
+        ["Modbus", "Inverter", "Cyberpower", Generator.sanitize_csv_field(header_model)] + [""] * 7
+    )
     for idx, (fc, addr, dtype, desc, tag, factor, offset, unit, action) in enumerate(rows, 1):
-        line = f"{idx};{fc};{addr};{dtype};;{desc};{tag};{factor:.6f};{offset:.6f};{unit};{action}"
-        lines.append(line)
-    return "\n".join(lines) + "\n"
+        writer.writerow(
+            [
+                idx,
+                fc,
+                addr,
+                dtype,
+                "",
+                Generator.sanitize_csv_field(desc),
+                Generator.sanitize_csv_field(tag),
+                f"{factor:.6f}",
+                f"{offset:.6f}",
+                Generator.sanitize_csv_field(unit),
+                action,
+            ]
+        )
+    return buf.getvalue()
 
 
 def deploy_definition(filename: str, csv_content: str):
@@ -280,8 +301,9 @@ def deploy_definition(filename: str, csv_content: str):
     ]
     for t in targets:
         t.parent.mkdir(parents=True, exist_ok=True)
-        t.write_text(csv_content, encoding="utf-8")
-        is_valid, issues = verify_file_pillars(t)
+        with staged_text_output(str(t), encoding="utf-8") as fp:
+            fp.write(csv_content)
+        is_valid, issues = verify_file_pillars(t, strict_crlf=True)
         if not is_valid:
             print(f"ERROR: {t} failed 5 pillars verification: {issues}")
             raise RuntimeError(f"Pillars check failed on {t}: {issues}")
@@ -291,6 +313,8 @@ def deploy_definition(filename: str, csv_content: str):
 def update_knowledge_base(rows: list[tuple]):
     """Enriches dataset_knowledge.json with new vocabulary from CyberPower manual."""
     kb = load_dataset_knowledge()
+    if kb is None:
+        raise RuntimeError("dataset_knowledge.json could not be loaded.")
     new_entries = 0
     for r in rows:
         desc = r[3]
@@ -307,7 +331,8 @@ def update_knowledge_base(rows: list[tuple]):
     kb.total_registers_mined += len(rows)
 
     out_json = WORKSPACE_DIR / "DefFileGenerator" / "dataset_knowledge.json"
-    out_json.write_text(json.dumps(kb.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
+    with staged_text_output(str(out_json), encoding="utf-8") as fp:
+        fp.write(json.dumps(kb.to_dict(), indent=2, ensure_ascii=False))
     print(f"Updated knowledge base with {new_entries} CyberPower tags -> {out_json}")
 
 

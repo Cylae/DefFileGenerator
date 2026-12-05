@@ -38,6 +38,7 @@ REQUIRED_WHEEL_FILES = {
     "generate_webdyn_def.py",
     "doc_to_webdyn.py",
     "DefFileGenerator/io_utils.py",
+    "DefFileGenerator/dataset_knowledge.json",
     "web/__init__.py",
     "web/app.py",
     "web/static/app.js",
@@ -195,16 +196,30 @@ def main() -> int:
         mypy_cache = tmp_dir / "mypy_cache"
         env["COVERAGE_FILE"] = str(tmp_dir / ".coverage")
 
-        # 1. CLI entrypoint
+        # 1. CLI entrypoint (strict RuntimeWarning check)
         results.append(
             _run_cmd(
                 "CLI Version",
-                [sys.executable, "-m", "DefFileGenerator.main", "--version"],
+                [
+                    sys.executable,
+                    "-W",
+                    "error::RuntimeWarning",
+                    "-m",
+                    "DefFileGenerator.main",
+                    "--version",
+                ],
                 env,
             )
         )
 
-        # 2. Frontend JS contracts
+        # 2. Web DOM parity & Frontend JS contracts
+        results.append(
+            _run_cmd(
+                "Web DOM Parity",
+                [sys.executable, "scripts/verify_web_dom.py"],
+                env,
+            )
+        )
         node_cmd = _resolve_tool("node")
         if node_cmd is None:
             results.append(
@@ -257,7 +272,13 @@ def main() -> int:
         )
 
         # 6. Targeted vs Full tests & production gates
+        pytest_basetemp = str(tmp_dir / "pytest_tmp")
         if is_full:
+            uv_cmd = _resolve_tool("uv")
+            if uv_cmd is not None and (REPO_ROOT / "uv.lock").is_file():
+                results.append(
+                    _run_cmd("UV Lock Check", [*uv_cmd, "lock", "--check", "--offline"], env)
+                )
             results.append(
                 _run_cmd(
                     "Production 5 Pillars",
@@ -275,6 +296,8 @@ def main() -> int:
                         "pytest",
                         "-p",
                         "no:cacheprovider",
+                        "--basetemp",
+                        pytest_basetemp,
                         "--cov=DefFileGenerator",
                         "--cov=web",
                         "--cov-report=term-missing",
@@ -283,14 +306,33 @@ def main() -> int:
                 )
             )
         else:
-            existing_fast = [t for t in FAST_TEST_FILES if (REPO_ROOT / t).is_file()]
-            results.append(
-                _run_cmd(
-                    "Fast Regression Tests",
-                    [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", *existing_fast],
-                    env,
+            missing_fast = [t for t in FAST_TEST_FILES if not (REPO_ROOT / t).is_file()]
+            if missing_fast:
+                results.append(
+                    CheckResult(
+                        "Fast Regression Tests",
+                        False,
+                        0.0,
+                        f"FAIL (missing test files: {missing_fast})",
+                    )
                 )
-            )
+            else:
+                results.append(
+                    _run_cmd(
+                        "Fast Regression Tests",
+                        [
+                            sys.executable,
+                            "-m",
+                            "pytest",
+                            "-p",
+                            "no:cacheprovider",
+                            "--basetemp",
+                            pytest_basetemp,
+                            *FAST_TEST_FILES,
+                        ],
+                        env,
+                    )
+                )
 
     print("\n" + "=" * 78)
     print(f"VERIFICATION SUMMARY ({'FULL' if is_full else 'QUICK'} MODE) - {REPO_ROOT.name}")

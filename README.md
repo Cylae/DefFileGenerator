@@ -44,7 +44,7 @@
 - [🛡️ Security & Data Integrity Model](#️-security--data-integrity-model)
 - [🧪 Quality Gates & Automated Tests](#-quality-gates--automated-tests)
 - [📚 Full Documentation Index](#-full-documentation-index)
-- [📂 Repository Structure & 5 Functional Domains](#-repository-structure--5-functional-domains)
+- [📂 Repository Structure](#-repository-structure)
 - [📄 License](#-license)
 
 ---
@@ -75,12 +75,12 @@ The **v0.5.0** release delivers full runtime optimization, zero-warning CLI exec
 
 - ⚡ **Core Performance, Zero-Warning Startup & Web Studio Caching**:
   - Removed the eager `batch_parser` <-> `main` circular import (`python -W error::RuntimeWarning -m DefFileGenerator.main --version` exits cleanly with zero warnings).
-  - Replaced unpruned `.rglob(...)` traversals with `iter_definition_csvs` / `find_definition_file` across core engines, scripts, tests, and `web/app.py`, cutting `scripts/validate_production.py` across **1,194 production files** from ~9.95s to ~5.0–5.9s with zero log spam.
+  - Replaced unpruned `.rglob(...)` traversals with `iter_definition_csvs` / `find_definition_file` across core engines, scripts, tests, and `web/app.py`, accelerating `scripts/validate_production.py` across the production catalog (**1,238 production CSV/INI pairs**) with zero log spam.
   - Added thread-safe, mtime-validated in-memory catalog caching in `web/app.py` (`~6–8.5x` faster warm `/api/library` responses).
 - 📦 **Hardened PyInstaller Bundling, Dependency Security & Test Coverage**:
-  - Updated `DefFileGenerator.spec` to include all 51 runtime modules, `web/static`, `lxml`, and `pydantic` with automated AST regression tests (`test_build_exe.py`).
+  - Updated `DefFileGenerator.spec` to include all **54** runtime modules, `web`/`web.app`, `web/static`, `lxml`, and `pydantic` with automated AST regression tests (`test_build_exe.py`).
   - Upgraded `pillow==13.0.0`, `certifi==2026.11.20`, and `setuptools==84.2.1` on Python `>=3.11` (`3.11–3.13` CI matrix) with zero open Dependabot alerts.
-  - Test suite expanded to **4,806 collected automated tests** (95–99% branch/line coverage on `discovery/`, `sunspec/pics_parser.py`, and `pdf_parser.py`).
+  - Test suite expanded to **5,100+ collected automated tests** (verify exact live count via `pytest --collect-only -q`).
 - 🧠 **SMA STP-X Semantic Retraining & French Telemetry Harmonization (FIND-029)**:
   - Unicode `NFKD` accent normalization in semantic vocabulary matching (`réseau` -> `reseau`, `température` -> `temperature`, `réactive` -> `reactive`).
   - Native French Modbus register inference for phase-to-phase voltages (`l1 et l2`, `l2 contre l3` -> `U_AC_L1L2`, `U_AC_L2L3`), grid current (`courant du reseau` -> `I_AC`), per-phase active power (`Puissance L1/L2/L3` -> `P_AC_1/2/3`), internal cabinet temperature (`interieure`/`intérieure` -> `TEMP_INT`), and DC intermediate bus voltage (`circuit intermediaire` -> `U_DC`).
@@ -375,6 +375,8 @@ INFO: Validation successful: my_inverter.csv
 If you installed the `[web]` optional dependencies, start the local server:
 
 ```powershell
+deffilegen web --open
+# Or launch without opening a browser:
 uvicorn web.app:app --host 127.0.0.1 --port 8000
 ```
 
@@ -392,7 +394,7 @@ uvicorn web.app:app --host 127.0.0.1 --port 8000
 |---|---|---|---|
 | **Windows Desktop GUI** | Everyone / Beginners | Visual interface, live table preview, dark/light mode, equipment templates | `DefFileGenerator-GUI.exe` or `launch_gui.bat` |
 | **Command Line (CLI)** | Engineers & Automation | Fully scriptable, fast, selective PDF pages and Excel worksheet targeting | `deffilegen run ...` |
-| **Local Web Interface** | Cross-platform / Browsers | Drag-and-drop web UI, responsive preview, OpenAPI `/docs` endpoints | `uvicorn web.app:app` |
+| **Local Web Interface** | Cross-platform / Browsers | Drag-and-drop web UI, responsive preview, OpenAPI `/docs` endpoints | `deffilegen web --open` or `uvicorn web.app:app` |
 | **Python Programmatic API** | Integrators & Developers | Clean functional Python API for data ingestion pipelines | `from generate_webdyn_def import generate_webdyn_definition` |
 
 ---
@@ -659,13 +661,13 @@ Generates verified WebdynSunPM definitions for Dyness Commercial & Industrial BE
 This repository is governed by the **Apollo-Standard Autonomous Constitution** (`AGENTS.md` and `MASTER_CODEX_MISSION.md`). Engineering changes adhere to strict evidence-based invariants:
 
 > [!IMPORTANT]
-> **Règle absolue de sécurité réseau :**  
-> Use `\\WDN-FILES.WEBDYN.COM` as a read-only equipment library. Store generated files and working copies locally.
+> **Mandatory Network Storage Policy:**  
+> Treat `\\WDN-FILES.WEBDYN.COM` strictly as a read-only equipment library. Never create, modify, overwrite, move, or delete files or folders on the shared network storage; store generated files and working copies locally.
 
 ### Durable Engineering Audit Ledgers (`docs/audit/`):
 - 📋 **[`docs/audit/PLAN.md`](docs/audit/PLAN.md)**: Master engineering mission plan, phases, and milestone verification.
 - 🗺️ **[`docs/audit/REVIEW_MATRIX.md`](docs/audit/REVIEW_MATRIX.md)** documents review scope, domain hazards, and test coverage.
-- 🔍 **[`docs/audit/FINDINGS.md`](docs/audit/FINDINGS.md)**: Traceable defect ledger (FIND-001 through FIND-029) with root causes and closure evidence.
+- 🔍 **[`docs/audit/FINDINGS.md`](docs/audit/FINDINGS.md)**: Traceable defect ledger (`FIND-001` through `FIND-043`) with root causes and closure evidence.
 - 🛡️ **[`docs/audit/VALIDATION.md`](docs/audit/VALIDATION.md)**: Gate results across linting, strict typing, security, build, and test coverage.
 - ⚡ **[`docs/audit/PERFORMANCE.md`](docs/audit/PERFORMANCE.md)**: Benchmarks documenting an 81.3% test collection acceleration (2.50s) and memory profiling.
 - 🤝 **[`docs/audit/HANDOFF.md`](docs/audit/HANDOFF.md)**: Operational handoff, reproducible commands, and production maintenance instructions.
@@ -783,7 +785,7 @@ Encountering an issue? Find your immediate solution here:
 | **No registers extracted (0 registers found)** | The PDF contains scanned pictures of tables rather than selectable text. | Run the PDF through an OCR tool (e.g. Adobe Acrobat or an online OCR tool) to make text selectable, then retry. |
 | **All register addresses are shifted by +1 or -1** | The manufacturer used 0-based indexing instead of 1-based indexing (or vice versa). | Add `--address-offset 1` or `--address-offset -1` to your command to re-align all addresses in bulk. |
 | **Address overlap validation error** | Multiple variables occupy the same Modbus memory words. | Check the manual and choose the intended variables. `deffilegen validate FILE --lenient` permits overlap diagnostics; normal generation remains strict. |
-| **Web browser does not open automatically** | The uvicorn server started, but terminal commands do not launch browsers automatically. | Open your browser manually and navigate to: `http://127.0.0.1:8000`. |
+| **Web browser does not open automatically** | Launched via plain `uvicorn` or without `--open`. | Pass `--open` (`deffilegen web --open`) or navigate manually to `http://127.0.0.1:8000`. |
 | **`File already exists`** | The output CSV filename is already taken on your disk. | Pick a different destination name or pass the `--force` flag to permit overwriting. |
 
 ---
@@ -814,7 +816,7 @@ The codebase is protected by automated unit, integration, frontend contract, and
 # Run the test suite with branch coverage
 uv run pytest --cov=DefFileGenerator --cov=web
 
-# 2. Run the entire test suite with branch coverage (4,806 tests collected):
+# 2. Run the entire test suite with branch coverage:
 .\.venv\Scripts\python.exe -m pytest -p no:cacheprovider --cov=DefFileGenerator --cov=web
 
 # 3. Check code style and formatting:
@@ -846,11 +848,11 @@ node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js
 |---|---|
 | 📖 **[`QUICKSTART.md`](QUICKSTART.md)** | Practical walkthrough with real-world manufacturer file conversions (GoodWe, SMA, ABB). |
 | 📋 **[`docs/input-format.md`](docs/input-format.md)** | Technical reference for input columns, BITS compound rules, and data types. |
-| 🏛️ **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** | Architecture globale, taxonomie des 5 domaines, diagrammes de flux et règles de gouvernance. |
-| 🔌 **[`docs/WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md`](docs/WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md)** | Guide complet de câblage matériel WebdynSunPM (`Tx-/Tx+/Rx-/Rx+/Ω`), multi-bus RS-485, TCP & dépannage terrain. |
-| 🗺️ **[`docs/WIRING_DIAGRAMS_CATALOG.md`](docs/WIRING_DIAGRAMS_CATALOG.md)** | Atlas complet de **15 planches CAD HD** et **45+ fabricants** (compteurs, sondes météo, onduleurs, passerelles `:502`, BESS). |
+| 🏛️ **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** | Global system architecture, 5 functional domains taxonomy, data-flow diagrams, and governance rules. |
+| 🔌 **[`docs/WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md`](docs/WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md)** | Complete WebdynSunPM hardware wiring guide (`Tx-/Tx+/Rx-/Rx+/Ω`), multi-bus RS-485, TCP, and field troubleshooting. |
+| 🗺️ **[`docs/WIRING_DIAGRAMS_CATALOG.md`](docs/WIRING_DIAGRAMS_CATALOG.md)** | Complete catalog of **15 HD CAD wiring plates** and **45+ manufacturers** (meters, weather sensors, inverters, gateways `:502`, BESS). |
 | 🗂️ **[`docs/PROJECT_ORGANIZATION.md`](docs/PROJECT_ORGANIZATION.md)** | Uniform `<Manufacturer>/<Range>/{WebdynSunPM, WebdynSun, sources, VERSIONS.json}` spec & `.csv`/`.ini` formats. |
-| 🗺️ **[`docs/DIRECTORY_TAXONOMY.md`](docs/DIRECTORY_TAXONOMY.md)** | Cartographie détaillée et rôle de chaque répertoire du projet. |
+| 🗺️ **[`docs/DIRECTORY_TAXONOMY.md`](docs/DIRECTORY_TAXONOMY.md)** | Detailed repository layout mapping and purpose of every directory. |
 | **[Discovery specification](docs/audit/autonomous-modbus-discovery.md)** | Current scope, future integration contracts, and acceptance rules. |
 | **[Workspace audit](docs/audit/WORKSPACE_AUDIT_2026-12-03.md)** | Findings, compatibility checks, and executed evidence for the audited workspace. |
 | ☀️ **[`docs/KIPP_ZONEN_ECOSYSTEM_GUIDE.md`](docs/KIPP_ZONEN_ECOSYSTEM_GUIDE.md)** | Complete Kipp & Zonen wiring (`SMP10` 8-wire cable, `RT1`, `DustIQ`) & RS-485 (`19200 8E1`) reference. |
@@ -861,7 +863,7 @@ node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js
 | 📊 **[`docs/RAPPORT_AUDIT_DOCUMENTS_TECHNIQUES_WEBDYN.md`](docs/RAPPORT_AUDIT_DOCUMENTS_TECHNIQUES_WEBDYN.md)** | Detailed audit of technical vendor documentation conversions. |
 | 📋 **[`docs/audit/PLAN.md`](docs/audit/PLAN.md)** | Apollo engineering plan, phases, and milestone tracking. |
 | 🗺️ **[`docs/audit/REVIEW_MATRIX.md`](docs/audit/REVIEW_MATRIX.md)** | Codebase file review matrix and verification mapping. |
-| 🔍 **[`docs/audit/FINDINGS.md`](docs/audit/FINDINGS.md)** | Durable defect and remediation ledger (FIND-001 through FIND-029). |
+| 🔍 **[`docs/audit/FINDINGS.md`](docs/audit/FINDINGS.md)** | Durable defect and remediation ledger (`FIND-001` through `FIND-043`). |
 | 🛡️ **[`docs/audit/VALIDATION.md`](docs/audit/VALIDATION.md)** | Verification gate results, commands, and outputs. |
 | ⚡ **[`docs/audit/PERFORMANCE.md`](docs/audit/PERFORMANCE.md)** | Performance benchmarks and test collection optimization. |
 | 🤝 **[`docs/audit/HANDOFF.md`](docs/audit/HANDOFF.md)** | Operational handoff and maintenance documentation. |

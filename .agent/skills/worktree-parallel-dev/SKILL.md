@@ -89,7 +89,7 @@ Because `.venv` has an editable install pointing at the main checkout, **forgett
 4. **Disjoint Write Boundaries**:
    - Read and edit **only** files inside your assigned worktree and owned file set.
    - Keep all test outputs inside `tmp_path` (`output_root=tmp_path`); never modify `sources/` or run `generate_all(REPO_ROOT)` against live `production/` during tests.
-   - **Never** write, modify, overwrite, or delete files on `\\WDN-FILES.WEBDYN.COM` without explicit user confirmation.
+   - **Never** create, modify, overwrite, move, or delete files or folders on `\\WDN-FILES.WEBDYN.COM` (strictly read-only per `AGENTS.md`).
 
 ---
 

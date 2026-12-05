@@ -19,12 +19,17 @@ import hashlib
 import json
 import os
 import re
+import tempfile
 import threading
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
 from DefFileGenerator.io_utils import iter_definition_csvs
+
+_COMMIT_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+_TAG_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]*$")
 
 
 @dataclass
@@ -119,13 +124,26 @@ class DefinitionVersionControl:
             }
             self._write_json_atomic(self.index_file, initial_index)
 
-    def _write_json_atomic(self, target_path: Path, data: dict[str, Any]) -> None:
-        """Writes JSON to disk atomically using temporary file rename."""
+    def _write_bytes_atomic(self, target_path: Path, data: bytes) -> None:
+        """Writes bytes atomically using mkstemp, flush/fsync, and os.replace."""
         target_path.parent.mkdir(parents=True, exist_ok=True)
-        tmp_path = target_path.with_suffix(".tmp")
-        with open(tmp_path, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=2, ensure_ascii=False)
-        os.replace(tmp_path, target_path)
+        fd, tmp_name = tempfile.mkstemp(
+            prefix=f".{target_path.name}.", suffix=".tmp", dir=str(target_path.parent)
+        )
+        try:
+            with os.fdopen(fd, "wb") as f:
+                f.write(data)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp_name, target_path)
+        finally:
+            if os.path.exists(tmp_name):
+                os.unlink(tmp_name)
+
+    def _write_json_atomic(self, target_path: Path, data: dict[str, Any]) -> None:
+        """Writes JSON to disk atomically using temporary file rename and fsync."""
+        payload = json.dumps(data, indent=2, ensure_ascii=False).encode("utf-8")
+        self._write_bytes_atomic(target_path, payload)
 
     def _store_blob(self, content_bytes: bytes) -> str:
         """Stores a byte sequence into CAS and returns its SHA-256 hash."""
@@ -137,17 +155,20 @@ class DefinitionVersionControl:
         blob_path = bucket_dir / rest
 
         if not blob_path.exists():
-            tmp_blob = blob_path.with_suffix(".tmp")
-            tmp_blob.write_bytes(content_bytes)
-            os.replace(tmp_blob, blob_path)
+            self._write_bytes_atomic(blob_path, content_bytes)
 
         return sha256
 
     def _read_blob(self, sha256: str) -> bytes:
         """Reads blob content by hash and verifies CAS integrity."""
+        if not isinstance(sha256, str) or not _SHA256_RE.fullmatch(sha256):
+            raise ValueError(f"Invalid SHA-256 digest: {sha256!r}")
         prefix = sha256[:2]
         rest = sha256[2:]
-        blob_path = self.blobs_dir / prefix / rest
+        blobs_root = self.blobs_dir.resolve()
+        blob_path = (blobs_root / prefix / rest).resolve()
+        if not blob_path.is_relative_to(blobs_root):
+            raise ValueError(f"Path traversal detected in blob digest: {sha256!r}")
         if not blob_path.exists():
             raise FileNotFoundError(f"Blob {sha256} not found in version store")
         content = blob_path.read_bytes()
@@ -173,11 +194,12 @@ class DefinitionVersionControl:
 
     def get_head(self) -> str | None:
         """Returns the current HEAD commit ID."""
-        if not self.index_file.exists():
-            return None
-        with open(self.index_file, encoding="utf-8") as f:
-            data = json.load(f)
-        return data.get("head")
+        with self._lock:
+            if not self.index_file.exists():
+                return None
+            with open(self.index_file, encoding="utf-8") as f:
+                data = json.load(f)
+            return data.get("head")
 
     def _parse_definition_metadata(
         self, file_path: Path, raw_bytes: bytes
@@ -229,6 +251,10 @@ class DefinitionVersionControl:
             for f_name in files:
                 if ".." in f_name or "/" in f_name or "\\" in f_name:
                     raise ValueError(f"Path traversal detected in file argument: {f_name}")
+        if tags:
+            for t in tags:
+                if not t or ".." in t or "/" in t or "\\" in t or not _TAG_NAME_RE.fullmatch(t):
+                    raise ValueError(f"Invalid tag name: {t}")
 
         with self._lock:
             head_id = self.get_head()
@@ -344,12 +370,23 @@ class DefinitionVersionControl:
 
     def get_commit(self, commit_id: str) -> CommitInfo:
         """Retrieves full commit object by ID."""
-        commit_file = self.commits_dir / f"{commit_id}.json"
-        if not commit_file.exists():
-            raise KeyError(f"Commit {commit_id} does not exist")
+        if (
+            not isinstance(commit_id, str)
+            or not _COMMIT_ID_RE.fullmatch(commit_id)
+            or ".." in commit_id
+        ):
+            raise ValueError(f"Invalid commit identifier: {commit_id!r}")
+        commits_root = self.commits_dir.resolve()
+        commit_file = (commits_root / f"{commit_id}.json").resolve()
+        if not commit_file.is_relative_to(commits_root):
+            raise ValueError(f"Path traversal detected in commit_id: {commit_id!r}")
 
-        with open(commit_file, encoding="utf-8") as f:
-            data = json.load(f)
+        with self._lock:
+            if not commit_file.exists():
+                raise KeyError(f"Commit {commit_id} does not exist")
+
+            with open(commit_file, encoding="utf-8") as f:
+                data = json.load(f)
 
         manifest_objs = {k: FileManifestItem(**v) for k, v in data.get("manifest", {}).items()}
         data["manifest"] = manifest_objs
@@ -360,14 +397,17 @@ class DefinitionVersionControl:
         Returns history log in reverse chronological order.
         If file_name is specified, only returns commits that altered that specific file.
         """
-        if not self.index_file.exists():
+        if limit <= 0:
             return []
-
-        with open(self.index_file, encoding="utf-8") as f:
-            index_data = json.load(f)
-
         if file_name is not None and (".." in file_name or "/" in file_name or "\\" in file_name):
             raise ValueError(f"Path traversal detected in file_name: {file_name}")
+
+        with self._lock:
+            if not self.index_file.exists():
+                return []
+
+            with open(self.index_file, encoding="utf-8") as f:
+                index_data = json.load(f)
 
         entries = list(reversed(index_data.get("commits", [])))
         if file_name is None:
@@ -474,30 +514,31 @@ class DefinitionVersionControl:
         old_reader = list(csv.reader(old_lines[1:], delimiter=";"))
         new_reader = list(csv.reader(new_lines[1:], delimiter=";"))
 
-        old_by_addr: dict[str, list[str]] = {
-            r[2].strip(): r for r in old_reader if len(r) >= 11 and r[2].strip()
+        old_by_key: dict[tuple[str, str], list[str]] = {
+            (r[1].strip(), r[2].strip()): r for r in old_reader if len(r) >= 11 and r[2].strip()
         }
-        new_by_addr: dict[str, list[str]] = {
-            r[2].strip(): r for r in new_reader if len(r) >= 11 and r[2].strip()
+        new_by_key: dict[tuple[str, str], list[str]] = {
+            (r[1].strip(), r[2].strip()): r for r in new_reader if len(r) >= 11 and r[2].strip()
         }
 
-        def _addr_sort_key(addr: str) -> tuple[int, str]:
+        def _key_sort_key(key: tuple[str, str]) -> tuple[int, str, str]:
+            fc, addr = key
             stem = addr.split("_")[0]
             try:
-                return (int(stem, 0), addr)
+                return (int(stem, 0), addr, fc)
             except (ValueError, TypeError):
-                return (999999999, addr)
+                return (999999999, addr, fc)
 
-        added_addrs = sorted(set(new_by_addr.keys()) - set(old_by_addr.keys()), key=_addr_sort_key)
-        removed_addrs = sorted(
-            set(old_by_addr.keys()) - set(new_by_addr.keys()), key=_addr_sort_key
-        )
-        common_addrs = set(old_by_addr.keys()) & set(new_by_addr.keys())
+        added_keys = sorted(set(new_by_key.keys()) - set(old_by_key.keys()), key=_key_sort_key)
+        removed_keys = sorted(set(old_by_key.keys()) - set(new_by_key.keys()), key=_key_sort_key)
+        added_addrs = [addr for _, addr in added_keys]
+        removed_addrs = [addr for _, addr in removed_keys]
+        common_keys = sorted(set(old_by_key.keys()) & set(new_by_key.keys()), key=_key_sort_key)
 
         modified_registers: list[dict[str, Any]] = []
-        for addr in common_addrs:
-            r_old = old_by_addr[addr]
-            r_new = new_by_addr[addr]
+        for fc, addr in common_keys:
+            r_old = old_by_key[(fc, addr)]
+            r_new = new_by_key[(fc, addr)]
             field_diffs: dict[str, tuple[str, str]] = {}
 
             # Columns: 1=fc, 2=addr, 3=type, 4=len, 5=name, 6=tag, 7=coef_a, 8=coef_b, 9=unit, 10=action
@@ -523,6 +564,7 @@ class DefinitionVersionControl:
             if field_diffs:
                 modified_registers.append(
                     {
+                        "fc": fc,
                         "address": addr,
                         "name": r_new[5] if len(r_new) > 5 else "",
                         "changes": field_diffs,
@@ -554,12 +596,12 @@ class DefinitionVersionControl:
         """
         commit = self.get_commit(commit_id)
         target = Path(target_dir).resolve()
-        target.mkdir(parents=True, exist_ok=True)
 
         files_to_restore = [file_name] if file_name else list(commit.manifest.keys())
-        restored: list[Path] = []
+        staged_payloads: list[tuple[Path, bytes]] = []
 
         with self._lock:
+            # Pre-validate every path and verify every CAS blob before touching target_dir
             for fn in files_to_restore:
                 if fn not in commit.manifest:
                     raise FileNotFoundError(f"File {fn} does not exist in commit {commit_id}")
@@ -567,20 +609,22 @@ class DefinitionVersionControl:
                     raise ValueError(f"Path traversal detected in file name: {fn}")
                 sha256 = commit.manifest[fn].sha256
                 raw_content = self._read_blob(sha256)
-                dest_path = (target / fn).resolve()
+                dest_candidate = target / fn
+                if dest_candidate.is_symlink():
+                    raise ValueError(f"Refusing to overwrite symlink during restore: {fn}")
+                dest_path = dest_candidate.resolve()
                 if not dest_path.is_relative_to(target):
                     raise ValueError(
                         f"Path traversal detected: {fn} escapes target directory {target}"
                     )
+                staged_payloads.append((dest_path, raw_content))
 
-                if not dry_run:
-                    tmp_dest = dest_path.with_suffix(".restore_tmp")
-                    tmp_dest.write_bytes(raw_content)
-                    os.replace(tmp_dest, dest_path)
+            if not dry_run:
+                target.mkdir(parents=True, exist_ok=True)
+                for dest_path, raw_content in staged_payloads:
+                    self._write_bytes_atomic(dest_path, raw_content)
 
-                restored.append(dest_path)
-
-        return restored
+        return [dest_path for dest_path, _ in staged_payloads]
 
     def create_tag(
         self, tag_name: str, commit_id: str | None = None, description: str = ""
@@ -591,7 +635,7 @@ class DefinitionVersionControl:
             or ".." in tag_name
             or "/" in tag_name
             or "\\" in tag_name
-            or not re.match(r"^[\w\-.]+$", tag_name)
+            or not _TAG_NAME_RE.fullmatch(tag_name)
         ):
             raise ValueError(f"Invalid tag name: {tag_name}")
 
@@ -644,6 +688,9 @@ class DefinitionVersionControl:
 
                 for fname, item in commit.manifest.items():
                     sha = item.sha256
+                    if not isinstance(sha, str) or not _SHA256_RE.fullmatch(sha):
+                        report["corrupted_blobs"].append(f"{fname}:{sha}:invalid_sha256")
+                        continue
                     prefix = sha[:2]
                     rest = sha[2:]
                     blob_path = self.blobs_dir / prefix / rest
@@ -661,14 +708,15 @@ class DefinitionVersionControl:
     def list_tags(self) -> dict[str, str]:
         """Returns all tags as a dictionary {tag_name: commit_id}."""
         tags: dict[str, str] = {}
-        if not self.tags_dir.exists():
-            return tags
+        with self._lock:
+            if not self.tags_dir.exists():
+                return tags
 
-        for f in self.tags_dir.glob("*.json"):
-            try:
-                with open(f, encoding="utf-8") as fp:
-                    data = json.load(fp)
-                    tags[data["name"]] = data["commit_id"]
-            except Exception:
-                continue
+            for f in self.tags_dir.glob("*.json"):
+                try:
+                    with open(f, encoding="utf-8") as fp:
+                        data = json.load(fp)
+                        tags[data["name"]] = data["commit_id"]
+                except Exception:
+                    continue
         return tags

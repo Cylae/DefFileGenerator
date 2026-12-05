@@ -7,7 +7,7 @@ PyInstaller, performs automated post-build verification and smoke testing,
 computes SHA-256 checksums, and optionally packages output into a zip archive.
 
 Usage:
-    python build_exe.py [--target {all,gui,cli}] [--clean] [--zip] [--skip-verify]
+    python build_exe.py [--target {all,gui,cli}] [--no-clean] [--zip] [--skip-verify]
 """
 
 from __future__ import annotations
@@ -72,14 +72,14 @@ def clean_artifacts() -> None:
     print("[CLEAN] Removing previous build artifacts...")
     for directory in [BUILD_DIR, DIST_DIR]:
         if directory.is_dir():
-            shutil.rmtree(directory, ignore_errors=True)
+            shutil.rmtree(directory)
             print(f"   Removed: {directory}")
 
 
 def check_pyinstaller() -> None:
     """Ensure PyInstaller is installed and available in the current environment."""
     try:
-        import PyInstaller  # noqa: F401 # type: ignore[import-untyped]
+        import PyInstaller  # type: ignore[import-untyped]  # noqa: F401
 
         return
     except ImportError:
@@ -91,7 +91,7 @@ def check_pyinstaller() -> None:
         if sys.platform == "win32"
         else REPO_ROOT / ".venv" / "bin" / "python"
     )
-    if venv_python.is_file() and str(venv_python) != sys.executable:
+    if venv_python.is_file() and venv_python.resolve() != Path(sys.executable).resolve():
         try:
             res = subprocess.run(  # nosec: B603
                 [str(venv_python), "-c", "import PyInstaller"],
@@ -218,7 +218,10 @@ def generate_checksums() -> Path:
         entries.append(line)
         print(f"   {exe.name}: {sha}")
 
-    checksum_file.write_text("\n".join(entries) + "\n", encoding="utf-8")
+    from DefFileGenerator.io_utils import staged_text_output
+
+    with staged_text_output(str(checksum_file), encoding="utf-8") as fp:
+        fp.write("\n".join(entries) + "\n")
     print(f"   Saved checksums to: {checksum_file}")
     return checksum_file
 

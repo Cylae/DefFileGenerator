@@ -17,16 +17,19 @@ from __future__ import annotations
 
 import csv
 import json
+import logging
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from pathlib import Path
 
 from DefFileGenerator.def_gen import Generator
-from DefFileGenerator.io_utils import iter_definition_csvs
+from DefFileGenerator.io_utils import iter_definition_csvs, staged_text_output
 from DefFileGenerator.knowledge_miner import (
     is_canonical_sunpm_tag,
 )
+
+logger = logging.getLogger("DefFileGenerator.report_generator")
 
 CATEGORY_NAMES: dict[str, str] = {
     "INV": "Onduleurs & Convertisseurs (Inverters)",
@@ -65,6 +68,7 @@ class DefinitionFileStats:
     warning_count: int
     tag_density: float
     top_tags: list[tuple[str, int]] = field(default_factory=list)
+    all_tags: dict[str, int] = field(default_factory=dict)
 
 
 @dataclass
@@ -166,8 +170,8 @@ def analyze_definition_file(
                     act_9 += 1
                 else:
                     act_other += 1
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.warning("Failed to parse definition CSV %s: %s", path, exc)
 
     # Validate definition file
     report = gen.validate_csv_detailed(str(path), strict=False, strict_overlap=False)
@@ -197,6 +201,7 @@ def analyze_definition_file(
         warning_count=report.stats.get("warnings", 0),
         tag_density=round(density, 1),
         top_tags=tags.most_common(10),
+        all_tags=dict(tags),
     )
 
 
@@ -262,7 +267,8 @@ def analyze_definitions_directory(
         if stats.other_action_count > 0:
             action_dist["Other Actions"] += stats.other_action_count
 
-        for tag, cnt in stats.top_tags:
+        tag_source = stats.all_tags.items() if stats.all_tags else stats.top_tags
+        for tag, cnt in tag_source:
             tag_dist[tag] += cnt
 
         if stats.is_valid:
@@ -335,9 +341,14 @@ def generate_directory_technical_report(
     ]
 
     for pfx, count in sorted(stats.category_counts.items(), key=lambda x: x[1], reverse=True):
-        label = pfx if len(pfx) <= 5 else "BESS"
-        lines.append(f'    "{label}" : {count}')
+        safe_label = pfx.replace('"', "").replace("\n", " ").strip() or "OTHER"
+        lines.append(f'    "{safe_label}" : {count}')
 
+    invalid_status_badge = (
+        "🛡️ **Zéro Bloquant**"
+        if stats.invalid_files == 0
+        else f"❌ **{stats.invalid_files} Bloquant(s)**"
+    )
     lines.extend(
         [
             "```",
@@ -352,7 +363,7 @@ def generate_directory_technical_report(
             f"| **Registres Coils / Discretes (FC01/FC02)** | **{fmt_num(stats.coil_registers)}** ({stats.coil_registers / max(1, stats.total_registers) * 100:.1f}%) | 🔘 **États & Contacts Secs** |",
             f"| **Commandes d'Écriture (Action = 1)** | **{fmt_num(stats.action_counts.get('Action=1 (Write / Command)', 0))} consignes** | ✍️ **Contrôle Réseau & EMS** |",
             f"| **Alarmes & Événements (Action = 9)** | **{fmt_num(stats.action_counts.get('Action=9 (Alarms / Events)', 0))} registres** | 🚨 **Supervision Alertes** |",
-            f"| **Fichiers Invalides / Rejetés** | **{stats.invalid_files}** | 🛡️ **Zéro Bloquant** |",
+            f"| **Fichiers Invalides / Rejetés** | **{stats.invalid_files}** | {invalid_status_badge} |",
             "",
             "---",
             "",
@@ -399,8 +410,18 @@ def generate_directory_technical_report(
         regs = stats.manufacturer_registers.get(mfg_name, 0)
         tags_cnt = stats.manufacturer_tags.get(mfg_name, 0)
         part = (regs / max(1, stats.total_registers)) * 100.0
+        mfg_invalid = sum(
+            1
+            for fs in stats.file_stats
+            if (fs.manufacturer.strip() or "Generic") == mfg_name and not fs.is_valid
+        )
+        mfg_badge = (
+            "✅ **100% Conforme**"
+            if mfg_invalid == 0
+            else f"⚠️ **{count - mfg_invalid}/{count} Valides**"
+        )
         lines.append(
-            f"| **{mfg_name}** | **{count}** | {fmt_num(regs)} | {fmt_num(tags_cnt)} | {part:.1f}% | ✅ **100% Conforme** |"
+            f"| **{mfg_name}** | **{count}** | {fmt_num(regs)} | {fmt_num(tags_cnt)} | {part:.1f}% | {mfg_badge} |"
         )
 
     lines.extend(
@@ -503,8 +524,14 @@ def generate_directory_technical_report(
             "",
             "## 7. Conclusion & État de Validation",
             "",
-            f"**Validation Globale** : **{stats.valid_files} / {stats.total_files} définitions WebdynSunPM certifiées conformes** (0 erreur bloquante, 0 régression). "
-            f"La bibliothèque générée est immédiatement déployable sur les concentrateurs Webdyn et le serveur SunPM.",
+            (
+                f"**Validation Globale** : **{stats.valid_files} / {stats.total_files} définitions WebdynSunPM certifiées conformes** "
+                + (
+                    "(0 erreur bloquante, 0 régression). La bibliothèque générée est immédiatement déployable sur les concentrateurs Webdyn et le serveur SunPM."
+                    if stats.invalid_files == 0
+                    else f"({stats.invalid_files} fichier(s) invalide(s) détecté(s) — correction requise avant déploiement)."
+                )
+            ),
             "",
             "_Rapport généré automatiquement par le module `DefFileGenerator.report_generator`._",
         ]
@@ -515,7 +542,7 @@ def generate_directory_technical_report(
     if output_report_path:
         out_p = Path(output_report_path)
         out_p.parent.mkdir(parents=True, exist_ok=True)
-        with open(out_p, "w", encoding="utf-8") as f:
+        with staged_text_output(str(out_p), encoding="utf-8") as f:
             f.write(report_content)
 
     return report_content
@@ -577,7 +604,7 @@ def generate_single_definition_report(
     if output_report_path:
         out_p = Path(output_report_path)
         out_p.parent.mkdir(parents=True, exist_ok=True)
-        with open(out_p, "w", encoding="utf-8") as f:
+        with staged_text_output(str(out_p), encoding="utf-8") as f:
             f.write(content)
 
     return content
@@ -589,5 +616,5 @@ def export_report_json(
     """Exports structured directory metrics as a JSON document."""
     out_p = Path(json_path)
     out_p.parent.mkdir(parents=True, exist_ok=True)
-    with open(out_p, "w", encoding="utf-8") as f:
+    with staged_text_output(str(out_p), encoding="utf-8") as f:
         json.dump(asdict(stats), f, indent=2, ensure_ascii=False)

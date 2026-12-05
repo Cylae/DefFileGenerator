@@ -462,7 +462,9 @@ def audit_command(args: argparse.Namespace) -> None:
     elif os.path.isdir(target):
         fix_summary = {"tags_normalized": 0, "tags_inferred": 0, "duplicates_removed": 0}
         if do_fix:
-            for p in sorted(Path(target).glob("*.csv")):
+            from DefFileGenerator.io_utils import iter_definition_csvs
+
+            for p in iter_definition_csvs(Path(target)):
                 s = auto_fix_definition_file(p)
                 for k, v in s.items():
                     fix_summary[k] += v
@@ -863,8 +865,13 @@ def _convert_single_doc(
             enrich_definition_file(out_file, out_file, equipment_type=category)
 
         val_rep = generator.validate_csv_detailed(out_file, strict=strict)
-        if not val_rep.is_valid and strict:
-            return False, doc.name, None, "Strict validation rejected definition."
+        if not val_rep.is_valid:
+            return (
+                False,
+                doc.name,
+                None,
+                "Strict validation rejected definition." if strict else "Validation failed.",
+            )
 
         if sunspec != "off":
             try:
@@ -1143,19 +1150,28 @@ def discover_command(args: argparse.Namespace) -> None:
         mfg = result.identity.manufacturer if result.identity else "Generic"
         mdl = result.identity.exact_model if result.identity else "Equipment"
         cat = result.model.category if result.model else "Inverter"
-        prefix = (
-            "MET"
-            if cat == "Meter"
-            else ("BAT" if cat == "Battery" else ("COM" if cat == "Logger" else "INV"))
-        )
+        prefix_map = {
+            "Meter": "MET",
+            "Battery": "BAT",
+            "Logger": "COM",
+            "Sensor": "SEN",
+            "Other": "OTH",
+            "IO": "OTH",
+        }
+        prefix = prefix_map.get(cat, "INV")
         clean_mfg = re.sub(r"[^a-zA-Z0-9_-]", "_", mfg)
         clean_mdl = re.sub(r"[^a-zA-Z0-9_-]", "_", mdl)
         output_path = f"{prefix}_{clean_mfg}_{clean_mdl}.csv"
 
+    if doc_arg:
+        _guard_source_output(doc_arg, output_path)
     if os.path.exists(output_path) and not getattr(args, "force", False):
         logging.error(f"Output file already exists: '{output_path}'. Use --force to overwrite.")
         sys.exit(1)
 
+    out_parent = os.path.dirname(os.path.abspath(output_path))
+    if out_parent:
+        os.makedirs(out_parent, exist_ok=True)
     with staged_text_output(output_path, encoding="utf-8") as f:
         f.write(result.csv_content or "")
 
@@ -1166,6 +1182,9 @@ def discover_command(args: argparse.Namespace) -> None:
 
     report_path = getattr(args, "report", None)
     if report_path and result.evidence_report:
+        rep_parent = os.path.dirname(os.path.abspath(report_path))
+        if rep_parent:
+            os.makedirs(rep_parent, exist_ok=True)
         with staged_text_output(report_path, encoding="utf-8") as f:
             f.write(result.evidence_report)
         logging.info(f"Cryptographic evidence ledger saved to: {report_path}")
@@ -1373,8 +1392,8 @@ def restore_command(args: argparse.Namespace) -> None:
     vc = DefinitionVersionControl(store_dir=getattr(args, "store_dir", None))
     cid = getattr(args, "commit_id", None) or vc.get_head()
     if not cid:
-        print("No definition commits found in history repository to restore from.")
-        return
+        logging.error("No definition commits found in history repository to restore from.")
+        sys.exit(1)
 
     dest = getattr(args, "dest", "production")
     fname = getattr(args, "file", None)
@@ -1396,19 +1415,27 @@ def duplicates_command(args: argparse.Namespace) -> None:
     from DefFileGenerator.duplicate_detector import DuplicateDetector
 
     path = getattr(args, "path", "production")
+    target_path = Path(path)
+    if not target_path.is_dir():
+        logging.error(f"Target directory not found: {target_path}")
+        sys.exit(1)
     detector = DuplicateDetector(path)
     report = detector.scan()
+
+    report_out = getattr(args, "report_out", None)
+    if report_out:
+        md_content = detector.format_markdown_report(report)
+        rep_parent = os.path.dirname(os.path.abspath(report_out))
+        if rep_parent:
+            os.makedirs(rep_parent, exist_ok=True)
+        with staged_text_output(str(report_out), encoding="utf-8") as fp:
+            fp.write(md_content)
+        if not getattr(args, "json", False):
+            print(f"[OK] Duplicate audit report written to: {report_out}")
 
     if getattr(args, "json", False):
         print(json.dumps(report.to_dict(), indent=2, ensure_ascii=False))
         return
-
-    report_out = getattr(args, "report_out", None)
-    md_content = detector.format_markdown_report(report)
-
-    if report_out:
-        Path(report_out).write_text(md_content, encoding="utf-8")
-        print(f"[OK] Duplicate audit report written to: {report_out}")
 
     print("=" * 80)
     print(f"DUPLICATE DEFINITION AUDIT: {report.target_directory}")
@@ -1441,7 +1468,7 @@ def consolidate_command(args: argparse.Namespace) -> None:
     from DefFileGenerator.range_consolidator import consolidate_directory
 
     target = Path(getattr(args, "path", "production"))
-    if not target.exists():
+    if not target.is_dir():
         logging.error(f"Target directory not found: {target}")
         sys.exit(1)
 

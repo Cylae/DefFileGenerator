@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="../README.md"><b>README</b></a> •
-  <a href="architecture.md"><b>Architecture</b></a> •
+  <a href="ARCHITECTURE.md"><b>Architecture</b></a> •
   <a href="development.md"><b>Development</b></a> •
   <a href="AUDIT_REPORT.md"><b>Audit Report</b></a> •
   <a href="../DEVELOPER_GUIDE.md"><b>Developer Guide</b></a>
@@ -35,7 +35,7 @@ DefFileGenerator treats all manufacturer documentation files, uploaded spreadshe
 | **Partial Output Corruption** | Staged sibling tempfile + validation + `os.fsync` + atomic `os.replace` | `Generator.write_output_csv`, `staged_text_output` |
 | **Memory Exhaustion Denial of Service** | 10 MiB upload cap, bounded register consumption, and Excel expansion limits | `web/app.py`, `Extractor.extract_from_excel` |
 | **Information Disclosure (CWE-209)** | Sanitized client error messages masking internal exception traces | `web/app.py` |
-| **CI Automation Spoofing** | Head repo, author, branch, and cryptographic marker checks in Jules | `.github/workflows/` |
+| **CI Automation Spoofing** | Head repo, author, branch, and explicit PR body marker checks in Jules | `.github/workflows/` |
 
 ---
 
@@ -96,9 +96,9 @@ The interval checks verify that multiple bitfield slices on the same base regist
 The FastAPI web backend enforces defensive boundaries:
 - **Maximum File Size**: Capped at **10 MiB**. Oversized payloads are rejected immediately with HTTP `413 Request Entity Too Large`.
 - **Chunk-Based Streaming**: Uploads are processed in 1 MiB chunks.
-- **Multipart Boundary**: Conversion and validation requests are capped before multipart parsing at 10 MiB plus 64 KiB of form overhead, using both the declared content length and actual received bytes. At most one file and six metadata fields are accepted; rejected partial uploads are closed.
+- **Multipart Boundary**: Conversion and validation requests are capped before multipart parsing at 10 MiB plus 64 KiB of form overhead, using both the declared content length and actual received bytes. At most one file and ten metadata fields are accepted; rejected partial uploads are closed.
 - **Register Ceiling**: Conversions consume at most 65,537 mapped rows before rejecting files exceeding the 65,536-register limit.
-- **Excel Expansion Limits**: Before loading a workbook, ZIP metadata is checked against a 128 MiB total uncompressed-size limit and a 64 MiB per-member limit. A worksheet containing more than 2,000,000 expanded cells is rejected before row iteration; this also bounds sparse sheets with distant formatted cells. These limits apply to local conversion as well as uploads.
+- **Excel Expansion Limits**: Before loading a workbook, ZIP metadata is checked against a 128 MiB total uncompressed-size limit and a 64 MiB per-member limit. Columns are clamped to at most 100 columns (`min(max_c, 100)`), and any worksheet whose `max_r * min(max_c, 100)` exceeds 2,000,000 expanded cells is rejected before row iteration; this also bounds sparse sheets with distant formatted cells. These limits apply to local conversion as well as uploads.
 - **Incomplete Documents**: Malformed BOM-declared Unicode, CSV parser failures, and PDF failures after successful table extraction propagate as extraction errors; a partially parsed document is never published as a complete conversion.
 - **Responsive Requests**: Synchronous conversion and validation run in a worker thread. Generated register counts and previews describe the serialized definition, and strict validation errors prevent a successful conversion response.
 
@@ -114,7 +114,7 @@ The automated Jules merge workflow triggers via `workflow_run`. To prevent untru
 2. The workflow originated from the root repository (`head_repository == repository`).
 3. The pull request targets `main` and is not a draft.
 4. The pull request author is the verified repository owner.
-5. The explicit cryptographic Jules marker is present in metadata.
+5. The explicit Jules PR body marker is present in pull request metadata (combined with same-repository and repository-owner checks).
 
 ---
 

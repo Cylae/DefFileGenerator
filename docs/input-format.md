@@ -3,7 +3,7 @@
 <p align="center">
   <a href="../README.md"><b>README</b></a> •
   <a href="quickstart.md"><b>Quick Start</b></a> •
-  <a href="architecture.md"><b>Architecture</b></a> •
+  <a href="ARCHITECTURE.md"><b>Architecture</b></a> •
   <a href="security.md"><b>Security</b></a> •
   <a href="../DEVELOPER_GUIDE.md"><b>Developer Guide</b></a>
 </p>
@@ -196,15 +196,15 @@ Index;Info1;Info2;Info3;Info4;Name;Tag;CoefA;CoefB;Unit;Action
 - **Info3**: Normalized Webdyn type code (e.g. `U16`, `F32`, `BITS`).
 - **Info4**: Reserved field (always empty `""`).
 - **Name**: Clear variable description.
-- **Tag**: Unique variable identifier in lowercase ASCII.
+- **Tag**: Unique variable identifier (canonical UPPERCASE SunPM tag such as `P_AC`, `E_TOT`, `U_AC_1`, `CMD_ON`, or lowercase ASCII custom identifier).
 - **CoefA**: Multiplier factor formatted to 6 decimal places.
 - **CoefB**: Offset addition bias formatted to 6 decimal places.
 - **Unit**: Engineering measurement unit (`V`, `A`, `W`, `°C`...).
-- **Action**: Webdyn action code (`4` for read-only, `10` for constant).
+- **Action**: Webdyn action code (`4` read-only telemetry, `1` command/write, `9` alarm/status, `10` constant, `0` reserved, `8` parameter/setting).
 
 ---
 
 <p align="center">
   <a href="../README.md"><b>⬅ Back to README</b></a> •
-  <a href="architecture.md"><b>Architecture & Design ➡</b></a>
+  <a href="ARCHITECTURE.md"><b>Architecture & Design ➡</b></a>
 </p>

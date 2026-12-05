@@ -48,9 +48,9 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
   - Comprehensive battery of 107 test cases covering 101 distinct industrial equipment models across 50 world manufacturers and all 6 functional categories (Batteries, Loggers, IO Modules, Sensors, Meters, Inverters).
   - Multi-vendor live document extractions across heterogeneous vendor media: Mars BESS Excel, Mars EMS LC Excel, Solargate Industrial PDF, FoxESS PDF, and Stress Controller XML (>5,000 registers).
   - Validates total volume (>18,000 registers) and manufacturer diversity (>=35 manufacturers) in 0.20s with standalone Markdown report generation (`docs/audit/BATTERY_100_EQUIPMENTS_REPORT.md`).
-- **ABB PVS 800 Central Inverter Definition Hardening & Verification (`Definitions/INV_ABB_PVS800-57B.csv` & `c:\Users\alexandre.calais\Downloads\PVS800.csv`)**:
-  - Full audit and training on all 4 PVS 800 variants and official ABB Modbus adapter specifications (`PVS800_Work.xlsx`, `PVS800-57B - Manuel firmware(table modbus).pdf`, `PVS800_central_inverters_RevN_EN_lowres_Modbus avec adaptateur.pdf`, and engineer audio/image instructions).
-  - Converted encoding from CP1252 to `utf-8-sig` (resolving fatal `0xB0` degree symbol decode crash on strict UTF-8 readers).
+- **ABB PVS 800 Central Inverter Definition Hardening & Verification (`Definitions/ABB/PVS800/WebdynSunPM/` — formerly flat `Definitions/INV_ABB_PVS800-57B.csv`)**:
+  - Full audit and training on all 4 PVS 800 variants and official ABB Modbus adapter specifications (`PVS800_Work.xlsx`, `PVS800-57B - Manuel firmware(table modbus).pdf`, `PVS800_central_inverters_RevN_EN_lowres_Modbus avec adaptateur.pdf`, and engineer notes).
+  - Converted legacy CP1252 encoding to UTF-8 (subsequently standardized to strict UTF-8 without BOM under Apollo Pillar 1, resolving fatal `0xB0` degree symbol decode crash on strict UTF-8 readers).
   - Enforced word-swapped endianness on all 1,003 32-bit registers (872 `U32` -> `U32_W` and 131 `I32` -> `I32_W`) per ABB Modbus adapter architecture.
   - Enforced Function Code 3 (Read Holding Registers) across all parameter rows per official ABB FSCA-01 and FENA adapter specifications (FC 04 is unsupported on ABB drives and causes Illegal Function exceptions).
   - Mapped canonical SunPM tags (`U_DC`, `I_AC`, `FREQ`, `U_AC_L1L2`, `S_AC`, `P_AC`, `Q_AC`, `PF`, `P_RATED`, `E_TOT`, `E_DAY`, `TEMP_AMB`, `TEMP_INT`, `R_ISO`, `FAULT_CODE`, `cmdPwrPct`, `WMaxLimPct_RmpTms`).
@@ -76,8 +76,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 ### Fixed
 - **Knowledge Miner Regex Boundary Overlap (`DefFileGenerator/knowledge_miner.py`)**:
   - Added word boundary `\b` after `[c3]` in AC Phase C regex `\b(?:phase\s*[c3]|line\s*[c3]|l3\b|ic\b|iac3\b)` to prevent general `Line current` from being misclassified as Phase C (`I_AC_3`) instead of overall AC current (`I_AC`).
-- **ABB PVS800 CP1252 Non-ASCII Decoding (`Definitions/INV_ABB_PVS800-57B.csv`)**:
-  - Re-encoded legacy Windows CP1252 CSV files containing degree symbols (`0xB0` in `°C`) into atomic `utf-8-sig` to prevent fatal decoding crashes in strict UTF-8 readers.
+- **ABB PVS800 CP1252 Non-ASCII Decoding (`Definitions/ABB/PVS800/WebdynSunPM/`)**:
+  - Re-encoded legacy Windows CP1252 CSV files containing degree symbols (`0xB0` in `°C`) into atomic UTF-8 (standardized to UTF-8 without BOM under Pillar 1) to prevent fatal decoding crashes in strict UTF-8 readers.
 - **Openpyxl Inflated Worksheet Traversal (`DefFileGenerator/extractor.py`)**:
   - Clamped column traversal to `min(max_c, 100)` when `max_r * max_c > MAX_EXCEL_SHEET_CELLS` to prevent `ExtractionError` on sparse sheets with full-row formatting (e.g. Sungrow BESS protocol workbooks).
 - **Missing Register Name Resilience (`DefFileGenerator/def_gen.py`)**:
@@ -162,7 +162,7 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ### Performance
 
-- **Fast Test Suite Collection & SMB Stalls Elimination (81.3% speedup).** Probing unresolvable intranet UNC paths (`\\WDN-FILES.WEBDYN.COM\Support\Equipementiers`) in pytest modules caused 30–45s SMB timeout freezes per test file on Windows. Reordered probe to prioritize local drive mirrors (`G:\My Drive\08092026\Equipementiers`) and safe cached fallbacks, reducing pytest test collection latency from 13.39s (+90s SMB stalls) to **2.50s**.
+- **Fast Test Suite Collection & SMB Stalls Elimination (81.3% speedup).** Probing unresolvable intranet UNC paths (`\\WDN-FILES.WEBDYN.COM\Support\Equipementiers`) in pytest modules caused 30–45s SMB timeout freezes per test file on Windows. Reordered probe to prioritize local drive mirrors (`<local_mirror>/Equipementiers`) and safe cached fallbacks, reducing pytest test collection latency from 13.39s (+90s SMB stalls) to **2.50s**.
 - **CSV Field Sanitization Fast-Path (3.09x speedup).** Added an early ASCII alphanumeric short-circuit check (`s.isascii() and s.isprintable() and s[0].isalnum()`) in `Generator.sanitize_csv_field` avoiding character-by-character generator comprehensions, surrogate scans, and string replacements for >95% of standard Modbus table cells while preserving 100% defense against CSV formula injection (DDE attacks).
 - **Cached & Short-Circuited Address Normalization (4.48x speedup).** Implemented `@functools.lru_cache(maxsize=4096)` backed helper `_normalize_address_cached` and an immediate decimal integer fast-path in `Generator.normalize_address_val`, making repetitive address parsing during mapping and validation instant $O(1)$.
 - **Direct Dictionary & Set Type Lookups (1.50x speedup).** Added `_EXACT_REG_COUNTS`, `_COMMON_VALID_NUMERIC`, `_VALID_SPECIAL_TYPES`, `_CANONICAL_TYPE_SET`, and `_SHORTHAND_TYPE_MAP` to replace sequential linear tuple scans and regular expressions with $O(1)$ hash table lookups during type validation and register count calculation.
@@ -171,7 +171,7 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 ### Added
 
 - **Apollo-Standard Autonomous Constitution & Ledgers.** Integrated `AGENTS.md` (with strict network share write protection for `\\WDN-FILES.WEBDYN.COM`), `CLAUDE.md`, `MASTER_CODEX_MISSION.md`, cross-platform bootstrap scripts (`scripts/bootstrap.ps1`, `scripts/bootstrap.sh`), and durable audit ledgers in `docs/audit/` (`PLAN.md`, `REVIEW_MATRIX.md`, `FINDINGS.md`, `VALIDATION.md`, `PERFORMANCE.md`, `HANDOFF.md`).
-- **Comprehensive Project-Wide Documentation Overhaul.** Enriched `README.md`, `QUICKSTART.md`, `docs/architecture.md`, `DEVELOPER_GUIDE.md`, `docs/quickstart.md`, and `docs/AUDIT_REPORT.md` documenting SunPM canonical tagging (`P_AC`, `Q_AC`, `E_TOT`...), technical report generation (`report_generator.py`), industrial BESS suites (`mars_generator.py`), modern `uv` commands, and the Apollo validation framework.
+- **Comprehensive Project-Wide Documentation Overhaul.** Enriched `README.md`, `QUICKSTART.md`, `docs/ARCHITECTURE.md`, `DEVELOPER_GUIDE.md`, `docs/quickstart.md`, and `docs/AUDIT_REPORT.md` documenting SunPM canonical tagging (`P_AC`, `Q_AC`, `E_TOT`...), technical report generation (`report_generator.py`), industrial BESS suites (`mars_generator.py`), modern `uv` commands, and the Apollo validation framework.
 - **Official Webdyn SunPM Tag Knowledge Engine & Specification (`docs/WEBDYN_TAGS_REFERENCE.md`).** Full semantic understanding and integration of `SunPM_DEfFile_Tags_v1.xlsx` across the repository. Implemented `infer_sunpm_tag`, `normalize_tag_to_sunpm`, `enrich_definition_rows`, and `enrich_definition_file` in `DefFileGenerator/knowledge_miner.py`. Supports canonical 3-phase per-phase telemetry (`U_AC_[1..3]`, `I_AC_[1..3]`, `P_AC_[1..3]`, `Q_AC_[1..3]`), MPPT and PV strings (`U_DC_MPPT_x`, `I_DC_MPPT_x`, `I_DC_STRING_x`), remote inverter commands (`CMD_ON`, `CMD_OFF`, `CMD_P_AC_SET_PERCENT`, `CMD_P_AC_SET_ABS`, `CMD_P_ENA`, `CMD_RAMP_TIME_S`, `CMD_PF`), weather sensors (`POA`, `GHI`, `TEMP_AMB`, `TEMP_CELL`), and BESS storage (`SOC`, `SOH`, `TEMP`).
 - **CLI Definition Tagging Command (`deffilegen tag`).** Added dedicated CLI subcommand to automatically infer, populate, or normalize official SunPM tags on any existing or newly generated Webdyn definition CSV file.
 - **SunPM Tag Knowledge Unit Test Suite (`DefFileGenerator/tests/test_sunpm_tags.py`).** Added 10 automated tests covering tag normalization, phase inference, MPPT detection, command prioritization, CSV enrichment roundtrips, and backward compatibility.
@@ -191,7 +191,7 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
   - `MarsLocalController_V7.0_EMS_Slave247.csv` (Slave 247: LC Overview & EMS Write commands with 12 registers).
   - `MarsLocalController_V7.0_RackCell_SlaveN.csv` (Slave N+1: Rack & 1,000 Cells with 5,030 registers).
   - `MarsLocalController_V7.0_AllInOne.csv` (Unified system map with 16,746 registers).
-- **R&D Bible Battery Test Suite (`DefFileGenerator/tests/test_mars_and_r_and_d_battery.py`).** Automated tests verifying 100% pass rate (134/134 files) across all production R&D definition files in `G:\My Drive\08092026\DEF_PM_R&D`.
+- **R&D Bible Battery Test Suite (`DefFileGenerator/tests/test_mars_and_r_and_d_battery.py`).** Automated tests verifying 100% pass rate (134/134 files) across all production R&D definition files in `<local_mirror>/DEF_PM_R&D`.
 
 ### Fixed
 

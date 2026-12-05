@@ -102,7 +102,11 @@ function application(initialFetch = async () => { throw new Error('No response c
             getItem: key => (storage.has(key) ? storage.get(key) : null),
             setItem: (key, val) => storage.set(key, String(val)),
         },
-        FormData: class { append() {} },
+        FormData: class {
+            constructor() { this._fields = new Map(); }
+            append(k, v) { this._fields.set(k, v); }
+            get(k) { return this._fields.has(k) ? this._fields.get(k) : null; }
+        },
         navigator: {
             clipboard: {
                 writeText: async text => { copied.push(text); }
@@ -156,7 +160,10 @@ async function main() {
     assert.match(app.element('previewBody').children[0].innerHTML, /&lt;script&gt;/);
     assert.match(app.element('previewBody').children[0].innerHTML, /<code>0<\/code>/);
     app.element('downloadBtn').fire('click');
-    assert.deepEqual(Array.from(new Uint8Array(await app.blobs[0].arrayBuffer())).slice(0, 3), [239, 187, 191]);
+    // Apollo Pillar 1 requires strict UTF-8 without BOM (must NOT start with EF BB BF).
+    const downloadedBytes = Array.from(new Uint8Array(await app.blobs[0].arrayBuffer()));
+    assert.notDeepEqual(downloadedBytes.slice(0, 3), [239, 187, 191]);
+    assert.equal(Buffer.from(downloadedBytes).toString('utf8').startsWith('modbusRTU;'), true);
 
     // Clipboard and filter checks on Convert tab
     await app.element('copyBtn').fire('click');
@@ -342,36 +349,48 @@ async function main() {
     assert.equal(app.element('tabBtnDiscovery').classList.contains('active'), true);
     assert.equal(app.element('tab-discovery').classList.contains('active'), true);
 
-    const discoveryMock = {
+    // Test real flat DiscoveryResponse schema returned by web/app.py
+    const discoveryApiResponse = {
         success: true,
         status: 'VALIDATED_OFFLINE',
         query: 'Huawei SUN2000-100KTL',
+        manufacturer: 'Huawei',
+        model: 'SUN2000-100KTL',
+        document_title: 'SUN2000 Modbus Protocol',
+        document_url: 'https://solar.huawei.com/doc.pdf',
+        document_sha256: 'abcdef1234567890abcdef1234567890',
+        register_count: 45,
         identity: { manufacturer: 'Huawei', model_family: 'SUN2000', exact_model: 'SUN2000-100KTL', confidence_score: 1.0 },
         document: { title: 'SUN2000 Modbus Protocol', source_url: 'https://solar.huawei.com/doc.pdf' },
-        fetch: { sha256: 'abcdef1234567890abcdef1234567890' },
-        model: {
-            manufacturer: 'Huawei',
-            model: 'SUN2000-100KTL',
-            category: 'Inverter',
-            total_registers: 45,
-            registers: [
-                { address: 30000, name: 'Model Name', canonical_sunpm_tag: null, data_type: 'STR', factor: 1.0, unit: '', action_code: 4 },
-                { address: 32064, name: 'Input Power', canonical_sunpm_tag: 'P_DC', data_type: 'U32', factor: 0.001, unit: 'kW', action_code: 4 }
-            ]
-        },
+        fetch: { sha256: 'abcdef1234567890abcdef1234567890', outcome: 'SUCCESS' },
+        preview: [
+            { Address: 30000, Name: 'Model Name', Tag: '', Type: 'STR', Factor: 1.0, Offset: 0.0, Unit: '', Action: 4 },
+            { Address: 32064, Name: 'Input Power', Tag: 'P_DC', Type: 'U32', Factor: 0.001, Offset: 0.0, Unit: 'kW', Action: 0 }
+        ],
         validation: { status: 'VALIDATED_OFFLINE', pillar_statuses: { pillar_1: true } },
-        csv_content: 'modbusRTU;Inverter;M;X;;;;;;;\n1;3;30000;STR;;N;n;0;0;;4\n2;3;32064;U32;;N;P_DC;0;0;0.001;4\n',
+        csv_content: 'Modbus;Inverter;Huawei;SUN2000-100KTL;;;;;;;\r\n1;3;30000;STR;;Model Name;;1.000000;0.000000;;4\r\n2;3;32064;U32;;Input Power;P_DC;0.001000;0.000000;kW;0\r\n',
         evidence_report: '# Evidence Report\nModel: Huawei SUN2000-100KTL\n'
     };
 
     app.element('discoveryQueryInput').value = 'Huawei SUN2000-100KTL';
-    app.context.fetch = async () => response(discoveryMock);
+    app.context.fetch = async () => response(discoveryApiResponse);
     await app.element('discoveryRunBtn').fire('click');
 
-    assert.equal(app.element('discoveryRegistersBadge').textContent, '45 registres');
-    assert.equal(app.element('discoveryPillarsBadge').textContent, '5 Piliers Conformes');
+    assert.equal(app.element('discoveryRegistersBadge').textContent, '45 registers');
+    assert.equal(app.element('discoveryPillarsBadge').textContent, '5 Pillars Compliant');
     assert.equal(app.element('discoveryResultsSection').classList.contains('hidden'), false);
     assert.equal(app.element('discoveryPreviewBody').children.length, 2);
+    assert.match(app.element('discoveryPreviewBody').children[1].innerHTML, /<code>P_DC<\/code>/);
+    assert.match(app.element('discoveryPreviewBody').children[1].innerHTML, /<td>0<\/td>/);
+
+    // Discovery manual upload forwards the typed query into FormData
+    let uploadedFormData = null;
+    app.context.fetch = async (url, options) => {
+        if (url === '/api/discovery/upload') uploadedFormData = options.body;
+        return response(discoveryApiResponse);
+    };
+    await app.element('discoveryManualFileInput').fire('change', { target: { files: [{ name: 'manual.csv', size: 128 }] } });
+    assert.equal(uploadedFormData.get('query'), 'Huawei SUN2000-100KTL');
 
     // Discovery Copy & Download
     await app.element('discoveryCopyBtn').fire('click');
@@ -384,6 +403,14 @@ async function main() {
 
     app.element('discoveryEvidenceBtn').fire('click');
     assert.equal(app.blobs.length, prevBlobs + 2);
+
+    // Inspect Modal download uses edited CSV after Save & Re-validate
+    const editedBlobsBefore = app.blobs.length;
+    let preventedDefault = false;
+    app.element('inspectDownloadLink').fire('click', { preventDefault: () => { preventedDefault = true; } });
+    assert.equal(preventedDefault, true);
+    assert.equal(app.blobs.length, editedBlobsBefore + 1);
+    assert.equal(Buffer.from(new Uint8Array(await app.blobs[app.blobs.length - 1].arrayBuffer())).toString('utf8'), 'test');
 
     // 7. Inspect Modal: metaText global leak, address 0 preservation, filtered/1000+ save preservation
     const inspectPayload = {

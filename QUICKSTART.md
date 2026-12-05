@@ -3,7 +3,7 @@
 <p align="center">
   <a href="README.md"><b>Home & Installation</b></a> •
   <a href="docs/input-format.md"><b>Input Formats</b></a> •
-  <a href="docs/architecture.md"><b>Architecture</b></a> •
+  <a href="docs/ARCHITECTURE.md"><b>Architecture</b></a> •
   <a href="DEVELOPER_GUIDE.md"><b>Developer Guide</b></a> •
   <a href="docs/security.md"><b>Security</b></a> •
   <a href="docs/audit/VALIDATION.md"><b>Audit Ledger</b></a>
@@ -57,16 +57,7 @@ Simply supply a source document (**PDF, Excel `.xlsx`/`.xlsm`, CSV, or XML**), a
 2. Right-click the ZIP archive > **Extract All...**.
 3. Double-click **`DefFileGenerator-GUI.exe`** to launch the Windows 11 desktop app.
 
-### Option B: Quick Setup via Bootstrap Script
-```powershell
-# On Windows PowerShell:
-.\scripts\bootstrap.ps1
-
-# On Linux or macOS:
-./scripts/bootstrap.sh
-```
-
-### Option C: Python Installation via Pip / uv
+### Option B: Python Installation via Pip / uv
 ```bash
 # Core CLI and Windows 11 Desktop GUI:
 pip install -e .
@@ -77,6 +68,8 @@ pip install -e ".[web]"
 # Or using uv:
 uv sync --extra web
 ```
+
+*(Optional — for contributors initializing local `docs/audit/` ledgers: run `.\scripts\bootstrap.ps1` on Windows or `./scripts/bootstrap.sh` on Linux/macOS.)*
 
 ---
 
@@ -206,6 +199,8 @@ deffilegen discover "Sungrow SG110CX" --document register-map.csv --no-ocr --sun
 
 Open the **Autonomous Discovery** tab in WebdynSunPM Studio and upload the CSV with the same equipment reference to use the web workflow.
 ```bash
+deffilegen web --open
+# Or directly via Uvicorn:
 uvicorn web.app:app --port 8000
 ```
 The local address is `http://localhost:8000`. Export requires `VALIDATED_OFFLINE`. Unknown equipment, unresolved critical fields, and failed checks return a diagnostic without a definition. Offline validation provides no consumer import or hardware evidence. Scanned documents require external OCR. Discovery exports WebdynSunPM CSV. For WebdynSun Classic conversion, use the separate [Classic conversion script](scripts/generate_classic_definitions.py).
@@ -218,8 +213,8 @@ See the [discovery specification](docs/audit/autonomous-modbus-discovery.md) and
 
 ```text
 [ Source File ]      ──▶  [ Step 1: Extraction ]  ──▶  [ Step 2: Semantic Tagging ]  ──▶  [ Step 3: Normalization ]  ──▶  [ Step 4: Webdyn CSV ]
-(PDF, XLSX, CSV, XML)     Smart column matching        SunPM Canonical Tags              Decimal / Hex addresses          UTF-8 with BOM CSV
-                          (address, name, type...)     (P_AC, E_TOT, U_AC_1...)          Canonical types (U16, F32...)    Semicolon-delimited
+(PDF, XLSX, CSV, XML,     Smart column matching        SunPM Canonical Tags              Decimal / Hex addresses          UTF-8 (no BOM) CSV
+ JSON)                    (address, name, type...)     (P_AC, E_TOT, U_AC_1...)          Canonical types (U16, F32...)    Semicolon-delimited, CRLF
                                                                                          Linear scaling & unique tags     Overlap-free & validated
 ```
 
@@ -232,7 +227,7 @@ The extractor recognizes headers in English, French, and German:
 - **Scale / Factor**: `scale`, `factor`, `multiplier`, `gain`, `ratio`, `pas`
 
 ### Step 2: Semantic Knowledge Attribution
-- Canonical SunPM tags are mapped based on a 211,000+ register industrial training dataset.
+- Canonical SunPM tags are mapped based on a 1,280,000+ register industrial training dataset (`36,243` curated mappings in `DefFileGenerator/dataset_knowledge.json`).
 - Phase indicators (`L1`, `L2`, `L3`) are converted to standard `_1`, `_2`, `_3` suffixes.
 - Action codes are inferred: `4` (telemetry read), `9` (status/alarm), `1` (command write).
 
@@ -267,6 +262,13 @@ deffilegen [SUBCOMMAND] [OPTIONS]
 | `report` | Generates structured Markdown and JSON technical quality reports |
 | `batch` | High-throughput multi-threaded conversion of directories of datasheets |
 | `train` | Trains knowledge base from a directory of definition files |
+| `commit` | Records an immutable CAS version snapshot of a definition catalog |
+| `history` / `log` | Lists reverse-chronological CAS commit history (globally or per file) |
+| `diff` | Computes semantic Modbus register diffs between two CAS commits |
+| `restore` | Restores definitions atomically from a past CAS commit (`--dry-run` supported) |
+| `duplicates` | Scans a catalog for exact SHA-256, category-conflict, alias, and body duplicates |
+| `consolidate` | Consolidates per-range CSVs into Generic pairs with WebdynSun `.ini` companions |
+| `web` | Launches the local FastAPI WebdynSunPM Studio (`--open` launches your browser) |
 | `gui` | Launches the native Windows 11 desktop application |
 
 ### Primary Options for `deffilegen discover`:

@@ -94,6 +94,7 @@ class RegisterNormalizer:
         )
 
         seen_addresses: dict[tuple[int, int], CanonicalRegisterRecord] = {}
+        seen_tags: set[str] = set()
 
         for table in tables:
             headers = [h.strip().lower() for h in table.headers]
@@ -141,7 +142,7 @@ class RegisterNormalizer:
             if addr_col is None or name_col is None:
                 # If cannot identify address/name columns, record as unresolved table
                 canonical_model.unresolved_rows.append(
-                    {"table": table.dict(), "reason": "Missing address or name column"}
+                    {"table": table.model_dump(), "reason": "Missing address or name column"}
                 )
                 continue
 
@@ -229,11 +230,12 @@ class RegisterNormalizer:
                 is_writable = any(w in raw_action.lower() for w in ("w", "write", "r/w", "rw"))
                 action_code = self._determine_action_code(raw_name, is_writable)
 
-                # 5. SunPM Tag Attribution (Decision 3: strict canonical only or blank)
+                # 5. SunPM Tag Attribution (Decision 3: strict canonical only or blank, unique per file)
                 sunpm_tag: str | None = None
                 inferred = infer_sunpm_tag(raw_name, equipment_type=canonical_model.category)
-                if inferred and is_canonical_sunpm_tag(inferred):
+                if inferred and is_canonical_sunpm_tag(inferred) and inferred not in seen_tags:
                     sunpm_tag = inferred
+                    seen_tags.add(inferred)
 
                 provenance = ProvenanceRecord(
                     document_sha256=document_sha256,

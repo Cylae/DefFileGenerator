@@ -113,12 +113,13 @@ class DocumentExtractor:
 
     def _extract_pdf(self, pdf_bytes: bytes, enable_ocr: bool = False) -> list[ExtractedTable]:
         tables: list[ExtractedTable] = []
+        max_pdf_pages = 500
         try:
             import pdfplumber
 
             with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
                 total_text_chars = 0
-                for page_idx, page in enumerate(pdf.pages, start=1):
+                for page_idx, page in enumerate(pdf.pages[:max_pdf_pages], start=1):
                     page_text = page.extract_text() or ""
                     total_text_chars += len(page_text.strip())
 
@@ -160,13 +161,39 @@ class DocumentExtractor:
 
     def _extract_xlsx(self, xlsx_bytes: bytes) -> list[ExtractedTable]:
         tables: list[ExtractedTable] = []
+        max_rows = 50_000
+        max_cols = 100
+        wb = None
         try:
             import openpyxl
 
+            from DefFileGenerator.extractor import MAX_EXCEL_SHEET_CELLS, _check_excel_archive
+
+            _check_excel_archive(xlsx_bytes)
             wb = openpyxl.load_workbook(io.BytesIO(xlsx_bytes), data_only=True, read_only=True)
             for sheet_name in wb.sheetnames:
                 ws = wb[sheet_name]
-                rows = list(ws.iter_rows(values_only=True))
+                if ws.max_row and ws.max_column:
+                    effective_cols = min(int(ws.max_column), max_cols)
+                    if int(ws.max_row) * effective_cols > MAX_EXCEL_SHEET_CELLS:
+                        logger.warning(
+                            "Skipping oversized worksheet '%s' (%s rows x %s cols)",
+                            sheet_name,
+                            ws.max_row,
+                            ws.max_column,
+                        )
+                        continue
+                effective_max_row = min(int(ws.max_row), max_rows) if ws.max_row else max_rows
+                effective_max_col = min(int(ws.max_column), max_cols) if ws.max_column else None
+                rows = list(
+                    ws.iter_rows(
+                        max_row=effective_max_row,
+                        max_col=effective_max_col,
+                        values_only=True,
+                    )
+                )
+                if effective_max_col is None:
+                    rows = [row[:max_cols] for row in rows]
                 if not rows or len(rows) < 2:
                     continue
 
@@ -200,6 +227,12 @@ class DocumentExtractor:
                     )
         except Exception as e:
             logger.warning("XLSX extraction failed: %s", e)
+        finally:
+            if wb is not None:
+                try:
+                    wb.close()
+                except Exception:
+                    pass
 
         return tables
 
@@ -229,10 +262,14 @@ class DocumentExtractor:
 
     def _extract_html(self, html_bytes: bytes) -> list[ExtractedTable]:
         tables: list[ExtractedTable] = []
+        if len(html_bytes) > 10 * 1024 * 1024:
+            logger.warning("HTML document exceeds 10 MiB extraction limit")
+            return tables
         try:
             from lxml import html  # type: ignore[import-untyped]
 
-            tree = html.fromstring(html_bytes)
+            parser = html.HTMLParser(recover=True, remove_comments=True, remove_pis=True)
+            tree = html.fromstring(html_bytes, parser=parser)
             html_tables = tree.xpath("//table")
             for idx, tbl in enumerate(html_tables, start=1):
                 tr_elements = tbl.xpath(".//tr")

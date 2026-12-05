@@ -258,7 +258,11 @@ class SunSpecDefinitionGenerator:
                         sf_val = model_fixed_sf[pt.scale_factor_point]
                         try:
                             factor_float = 10.0 ** float(sf_val)
-                            factor_str = f"{factor_float:.6f}"
+                            if sf_val <= -7:
+                                decimals = min(abs(int(sf_val)), 12)
+                                factor_str = f"{factor_float:.{decimals}f}"
+                            else:
+                                factor_str = f"{factor_float:.6f}"
                             applied_fixed_sf[f"{mid}.{pt.symbol}"] = factor_float
                         except (ValueError, OverflowError):
                             factor_str = "1.000000"

@@ -536,6 +536,13 @@ def copy_sources():
     already_present = 0
     failed = 0
 
+    if os.environ.get("ENABLE_NETWORK_SHARE_TESTS") != "1":
+        print("[SKIP] Network share sync disabled (set ENABLE_NETWORK_SHARE_TESTS=1 to enable).")
+        return
+    if not NETWORK_SHARE.exists():
+        print(f"[SKIP] Network share unreachable: {NETWORK_SHARE}")
+        return
+
     for net_rel, local_dest in SOURCES_MAPPING:
         src_path = NETWORK_SHARE / net_rel
         dest_dir = SOURCES_DIR / local_dest
@@ -787,7 +794,7 @@ def generate_documentation(documents: list):
         "",
         "> [!IMPORTANT]",
         "> **Règle absolue :** Les documents sources situés sur le partage réseau commun (`\\\\WDN-FILES.WEBDYN.COM\\Support\\Equipementiers`) sont lus en **LECTURE SEULE STRICTE**. Aucun fichier sur le partage distant n'est jamais modifié ou supprimé.",
-        "> Les documents locaux sous `sources/` sont archivés dans une hiérarchie standardisée, immuables et scellés par empreinte cryptographique SHA-256 dans [`MANIFEST.json`](file:///c:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/sources/MANIFEST.json).",
+        "> Les documents locaux sous `sources/` sont archivés dans une hiérarchie standardisée, immuables et scellés par empreinte cryptographique SHA-256 dans [`MANIFEST.json`](./MANIFEST.json).",
         "",
         "---",
         "",
@@ -834,7 +841,8 @@ def generate_documentation(documents: list):
             defs_sample += f"<br>*(+{defs_count - 3} autres)*"
         sha_short = d["sha256"][:12] + "..."
 
-        file_link = f"[{fn}](file:///{WORKSPACE_DIR.as_posix()}/{rpath})"
+        rel_from_sources = rpath.removeprefix("sources/")
+        file_link = f"[{fn}](./{rel_from_sources})"
         readme_lines.append(
             f"| **{mfg}** | {cat} | {fam} | {file_link} | {proto} | {defs_sample} | `{sha_short}` |"
         )
@@ -848,7 +856,7 @@ def generate_documentation(documents: list):
     src_lines = [
         "# 📑 Répertoire des Documents Sources & Traçabilité des Définitions Webdyn",
         "",
-        "Ce document établit la **matrice de traçabilité complète** entre chaque document source officiel (manuel constructeur, protocole Modbus, profil SunSpec, table d'échange) et les fichiers de définition Webdyn (`.csv`) correspondants générés dans le dossier [`production/`](file:///c:/Users/alexandre.calais/Documents/GitHub/DefFileGenerator/production/).",
+        "Ce document établit la **matrice de traçabilité complète** entre chaque document source officiel (manuel constructeur, protocole Modbus, profil SunSpec, table d'échange) et les fichiers de définition Webdyn (`.csv`) correspondants générés dans le dossier [`production/`](./).",
         "",
         "---",
         "",
@@ -890,13 +898,11 @@ def generate_documentation(documents: list):
             rpath = d["relative_path"]
             fmt = d["file_format"]
             sha = d["sha256"][:16] + "..."
-            file_link = f"[{fn}](file:///{WORKSPACE_DIR.as_posix()}/{rpath})"
+            file_link = f"[{fn}](../{rpath})"
 
             defs = d["definitions_generated"]
             if defs:
-                defs_md = "<br>".join(
-                    [f"[`{df}`](file:///{PRODUCTION_DIR.as_posix()}/{df})" for df in defs[:5]]
-                )
+                defs_md = "<br>".join([f"[`{df}`](./{df})" for df in defs[:5]])
                 if len(defs) > 5:
                     defs_md += f"<br>*(+{len(defs) - 5} fichiers)*"
             else:
@@ -924,10 +930,10 @@ def generate_documentation(documents: list):
         sources_section_marker = "## 📚 Documents Sources & Traçabilité Constructeurs"
         new_sources_section = f"""{sources_section_marker}
 
-Tous les fichiers de définition de cette bibliothèque sont rigoureusement documentés et dérivés de manuels fabricants officiels conservés localement sous [`sources/`](file:///{SOURCES_DIR.as_posix()}/).
+Tous les fichiers de définition de cette bibliothèque sont rigoureusement documentés et dérivés de manuels fabricants officiels conservés localement sous [`sources/`](../sources/).
 
 Pour consulter la liste complète et détaillée des sources par équipementier, gamme, modèle, paramètres de communication (baud rate, parité, codes fonctions, ordre des mots) et empreintes cryptographiques SHA-256 :
-👉 **Voir le grand livre de traçabilité : [`production/SOURCES.md`](file:///{src_doc_path.as_posix()})** ainsi que le manifeste machine [`sources/MANIFEST.json`](file:///{SOURCES_DIR.as_posix()}/MANIFEST.json).
+👉 **Voir le grand livre de traçabilité : [`production/SOURCES.md`](./SOURCES.md)** ainsi que le manifeste machine [`sources/MANIFEST.json`](../sources/MANIFEST.json).
 
 ### Synthèse des Équipementiers Documentés :
 | Équipementier | Catégories Couvertes | Documents Disponibles | Définitions Webdyn Produites |

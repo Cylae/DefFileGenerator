@@ -11,6 +11,7 @@ Strictly adheres to WebdynSunPM standard specification and user instructions:
 """
 
 import csv
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -942,7 +943,7 @@ if __name__ == "__main__":
     )
     if not src_xlsx.exists():
         src_xlsx = Path("stress_test_data") / "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
-    if not src_xlsx.exists():
+    if not src_xlsx.exists() and os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1":
         src_xlsx = Path(
             r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\MarsRenewable\Sources\MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
         )
