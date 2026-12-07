@@ -2541,11 +2541,11 @@ async def discovery_upload(
     """
     safe_filename = _sanitize_upload_filename(file.filename)
     ext = os.path.splitext(safe_filename)[1].lower()
-    allowed_exts = {".pdf", ".xlsx", ".xlsm", ".csv"}
+    allowed_exts = {".pdf", ".xlsx", ".xlsm", ".csv", ".tsv", ".xml", ".json"}
     if ext not in allowed_exts:
         raise HTTPException(
             status_code=400,
-            detail=f"Unsupported file type '{ext}'. Allowed: PDF, Excel, CSV.",
+            detail=f"Unsupported file type '{ext}'. Allowed: PDF, Excel, CSV, TSV, XML, JSON.",
         )
 
     target_enum = _parse_discovery_target(target_format or target)
@@ -2564,7 +2564,7 @@ async def discovery_upload(
     finally:
         await file.close()
     file_bytes = bytes(chunks)
-    effective_query = query.strip() or os.path.splitext(safe_filename)[0]
+    effective_query = query.strip()
     effective_ocr = ocr_fallback if ocr_fallback is not None else enable_ocr
 
     from DefFileGenerator.discovery.orchestrator import WorkflowOrchestrator

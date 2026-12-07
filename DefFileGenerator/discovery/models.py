@@ -98,6 +98,7 @@ class IdentityCandidate(BaseModel):
     manufacturer: str
     model_family: str
     exact_model: str
+    category: str | None = None
     hardware_revision: str | None = None
     firmware_version: str | None = None
     confidence_score: float = Field(default=1.0, ge=0.0, le=1.0)

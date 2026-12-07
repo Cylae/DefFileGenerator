@@ -11,6 +11,7 @@ import math
 import re
 
 from DefFileGenerator.discovery.document_extractor import ExtractedTable, disambiguate_ocr_token
+from DefFileGenerator.discovery.metadata_detector import DocumentMetadata
 from DefFileGenerator.discovery.models import (
     CanonicalEquipmentModel,
     CanonicalRegisterRecord,
@@ -28,33 +29,79 @@ logger = logging.getLogger(__name__)
 TYPE_MAP: dict[str, tuple[RegisterDataType, Endianness, int]] = {
     "u16": (RegisterDataType.U16, Endianness.BIG_ENDIAN, 1),
     "uint16": (RegisterDataType.U16, Endianness.BIG_ENDIAN, 1),
+    "uint16_t": (RegisterDataType.U16, Endianness.BIG_ENDIAN, 1),
+    "unsigned short": (RegisterDataType.U16, Endianness.BIG_ENDIAN, 1),
+    "word": (RegisterDataType.U16, Endianness.BIG_ENDIAN, 1),
     "s16": (RegisterDataType.S16, Endianness.BIG_ENDIAN, 1),
     "int16": (RegisterDataType.S16, Endianness.BIG_ENDIAN, 1),
+    "int16_t": (RegisterDataType.S16, Endianness.BIG_ENDIAN, 1),
     "i16": (RegisterDataType.S16, Endianness.BIG_ENDIAN, 1),
+    "signed short": (RegisterDataType.S16, Endianness.BIG_ENDIAN, 1),
     "u32": (RegisterDataType.U32, Endianness.BIG_ENDIAN, 2),
     "uint32": (RegisterDataType.U32, Endianness.BIG_ENDIAN, 2),
+    "uint32_t": (RegisterDataType.U32, Endianness.BIG_ENDIAN, 2),
+    "unsigned int": (RegisterDataType.U32, Endianness.BIG_ENDIAN, 2),
+    "dword": (RegisterDataType.U32, Endianness.BIG_ENDIAN, 2),
     "s32": (RegisterDataType.S32, Endianness.BIG_ENDIAN, 2),
     "int32": (RegisterDataType.S32, Endianness.BIG_ENDIAN, 2),
+    "int32_t": (RegisterDataType.S32, Endianness.BIG_ENDIAN, 2),
     "i32": (RegisterDataType.S32, Endianness.BIG_ENDIAN, 2),
+    "signed int": (RegisterDataType.S32, Endianness.BIG_ENDIAN, 2),
     "i32_w": (RegisterDataType.S32, Endianness.LITTLE_ENDIAN, 2),
+    "s32_le": (RegisterDataType.S32, Endianness.LITTLE_ENDIAN, 2),
+    "i32_le": (RegisterDataType.S32, Endianness.LITTLE_ENDIAN, 2),
     "i64": (RegisterDataType.S64, Endianness.BIG_ENDIAN, 4),
     "s64": (RegisterDataType.S64, Endianness.BIG_ENDIAN, 4),
     "int64": (RegisterDataType.S64, Endianness.BIG_ENDIAN, 4),
+    "int64_t": (RegisterDataType.S64, Endianness.BIG_ENDIAN, 4),
     "u32_w": (RegisterDataType.U32, Endianness.LITTLE_ENDIAN, 2),
+    "u32_le": (RegisterDataType.U32, Endianness.LITTLE_ENDIAN, 2),
     "s32_w": (RegisterDataType.S32, Endianness.LITTLE_ENDIAN, 2),
     "float32": (RegisterDataType.FLOAT32, Endianness.BIG_ENDIAN, 2),
+    "float32_be": (RegisterDataType.FLOAT32, Endianness.BIG_ENDIAN, 2),
     "float": (RegisterDataType.FLOAT32, Endianness.BIG_ENDIAN, 2),
+    "fp32": (RegisterDataType.FLOAT32, Endianness.BIG_ENDIAN, 2),
+    "ieee754": (RegisterDataType.FLOAT32, Endianness.BIG_ENDIAN, 2),
     "float32_w": (RegisterDataType.FLOAT32, Endianness.LITTLE_ENDIAN, 2),
+    "float32_le": (RegisterDataType.FLOAT32, Endianness.LITTLE_ENDIAN, 2),
     "f32": (RegisterDataType.FLOAT32, Endianness.BIG_ENDIAN, 2),
     "f32_w": (RegisterDataType.FLOAT32, Endianness.LITTLE_ENDIAN, 2),
+    "f32_le": (RegisterDataType.FLOAT32, Endianness.LITTLE_ENDIAN, 2),
     "f64": (RegisterDataType.FLOAT64, Endianness.BIG_ENDIAN, 4),
     "float64": (RegisterDataType.FLOAT64, Endianness.BIG_ENDIAN, 4),
     "double": (RegisterDataType.FLOAT64, Endianness.BIG_ENDIAN, 4),
     "u64": (RegisterDataType.U64, Endianness.BIG_ENDIAN, 4),
     "uint64": (RegisterDataType.U64, Endianness.BIG_ENDIAN, 4),
+    "uint64_t": (RegisterDataType.U64, Endianness.BIG_ENDIAN, 4),
     "string": (RegisterDataType.STRING, Endianness.BIG_ENDIAN, 1),
+    "str": (RegisterDataType.STRING, Endianness.BIG_ENDIAN, 1),
+    "char": (RegisterDataType.STRING, Endianness.BIG_ENDIAN, 1),
+    "ascii": (RegisterDataType.STRING, Endianness.BIG_ENDIAN, 1),
+    "utf8": (RegisterDataType.STRING, Endianness.BIG_ENDIAN, 1),
     "bitfield16": (RegisterDataType.BITFIELD16, Endianness.BIG_ENDIAN, 1),
+    "bit16": (RegisterDataType.BITFIELD16, Endianness.BIG_ENDIAN, 1),
+    "bit": (RegisterDataType.BITFIELD16, Endianness.BIG_ENDIAN, 1),
+    "bool": (RegisterDataType.BITFIELD16, Endianness.BIG_ENDIAN, 1),
+    "boolean": (RegisterDataType.BITFIELD16, Endianness.BIG_ENDIAN, 1),
     "bitfield32": (RegisterDataType.BITFIELD32, Endianness.BIG_ENDIAN, 2),
+    "bit32": (RegisterDataType.BITFIELD32, Endianness.BIG_ENDIAN, 2),
+}
+
+UNIT_NORMALIZATION_MAP: dict[str, str] = {
+    "℃": "°C",
+    "℉": "°F",
+    "kwh": "kWh",
+    "kw": "kW",
+    "kvar": "kvar",
+    "kvarh": "kvarh",
+    "kva": "kVA",
+    "hz": "Hz",
+    "v": "V",
+    "a": "A",
+    "w": "W",
+    "wh": "Wh",
+    "mwh": "MWh",
+    "mw": "MW",
 }
 
 
@@ -79,17 +126,35 @@ class RegisterNormalizer:
         identity: IdentityCandidate,
         document_sha256: str = "",
         document_title: str = "",
+        metadata: DocumentMetadata | None = None,
     ) -> CanonicalEquipmentModel:
         """
         Processes extracted tables into a single CanonicalEquipmentModel.
         """
+        hw_revs = [identity.hardware_revision] if identity.hardware_revision else []
+        if metadata and metadata.hardware_revision and metadata.hardware_revision not in hw_revs:
+            hw_revs.append(metadata.hardware_revision)
+
+        fw_vers = [identity.firmware_version] if identity.firmware_version else []
+        if metadata and metadata.firmware_version and metadata.firmware_version not in fw_vers:
+            fw_vers.append(metadata.firmware_version)
+
+        resolved_category = (
+            identity.category
+            or (metadata.category if metadata and metadata.category else None)
+            or "Inverter"
+        )
+        resolved_transport = metadata.transport if metadata else ProtocolTransport.MODBUS_RTU
+        default_endianness = metadata.default_endianness if metadata else None
+
         canonical_model = CanonicalEquipmentModel(
             manufacturer=identity.manufacturer,
             model=identity.exact_model,
-            hardware_revisions=[identity.hardware_revision] if identity.hardware_revision else [],
-            supported_firmwares=[identity.firmware_version] if identity.firmware_version else [],
-            transport=ProtocolTransport.MODBUS_RTU,
-            category="Inverter",
+            hardware_revisions=hw_revs,
+            supported_firmwares=fw_vers,
+            transport=resolved_transport,
+            category=resolved_category,
+            sunspec_base_address=metadata.sunspec_base_address if metadata else None,
             registers=[],
         )
 
@@ -101,42 +166,93 @@ class RegisterNormalizer:
             addr_col = self._find_column(
                 headers,
                 [
+                    "modbus address",
+                    "register address",
+                    "start address",
+                    "starting address",
+                    "pdu address",
+                    "protocol address",
+                    "address (0-based)",
                     "address",
                     "adresse",
-                    "reg",
-                    "register",
-                    "modbus address",
                     "offset",
-                    "register address",
+                    "addr",
+                    "reg addr",
+                    "register",
+                    "reg",
+                    "dec",
                 ],
             )
             name_col = self._find_column(
                 headers,
                 [
-                    "name",
-                    "nom",
+                    "signal name",
+                    "register name",
+                    "point name",
+                    "parameter name",
                     "parameter",
                     "paramètre",
                     "description",
                     "signal",
-                    "point name",
                     "variable",
+                    "name",
+                    "nom",
                 ],
             )
-            type_col = self._find_column(headers, ["type", "data type", "datatype", "format"])
+            type_col = self._find_column(
+                headers, ["data type", "datatype", "data format", "value type", "type", "format"]
+            )
             scale_col = self._find_column(
                 headers,
-                ["scale", "gain", "ratio", "factor", "facteur", "coeff", "multiplier", "divisor"],
+                [
+                    "multiplier",
+                    "divisor",
+                    "factor",
+                    "facteur",
+                    "coeff",
+                    "coefficient",
+                    "scale factor",
+                    "scalefactor",
+                    "scale",
+                    "gain",
+                    "ratio",
+                ],
             )
             unit_col = self._find_column(headers, ["unit", "unité", "units"])
-            action_col = self._find_column(headers, ["action", "r/w", "access", "rw", "read/write"])
-            fc_col = next(
-                (
-                    index
-                    for index, header in enumerate(headers)
-                    if header in {"fc", "read fc", "function code", "read function code"}
-                ),
-                None,
+            action_col = self._find_column(
+                headers, ["r/w", "read/write", "access type", "access", "action", "rw"]
+            )
+            fc_col = self._find_column(
+                headers,
+                [
+                    "read function code",
+                    "function code",
+                    "read fc",
+                    "modbus fc",
+                    "func code",
+                    "fc",
+                    "func",
+                ],
+            )
+            area_col = (
+                self._find_column(
+                    headers,
+                    ["register type", "register area", "modbus area", "register space", "area"],
+                )
+                if fc_col is None
+                else None
+            )
+            length_col = self._find_column(
+                headers,
+                [
+                    "register count",
+                    "reg count",
+                    "word count",
+                    "words",
+                    "length",
+                    "registers",
+                    "size",
+                ],
             )
 
             if addr_col is None or name_col is None:
@@ -146,7 +262,9 @@ class RegisterNormalizer:
                 )
                 continue
 
-            protocol_address = headers[addr_col] in PROTOCOL_ADDRESS_HEADERS
+            protocol_address = headers[addr_col] in PROTOCOL_ADDRESS_HEADERS or (
+                metadata is not None and metadata.address_base_hint == "0-based"
+            )
             scale_header = headers[scale_col] if scale_col is not None else ""
             for row in table.rows:
                 if len(row) <= max(addr_col, name_col):
@@ -189,13 +307,17 @@ class RegisterNormalizer:
                 raw_type = (
                     row[type_col].strip() if type_col is not None and len(row) > type_col else ""
                 )
-                parsed_type = self._parse_type(raw_type)
+                parsed_type = self._parse_type(raw_type, default_endianness=default_endianness)
                 if parsed_type is None:
                     canonical_model.unresolved_rows.append(
                         {"row": row, "reason": f"Unresolved register type '{raw_type}'"}
                     )
                     continue
                 dtype, endianness, reg_count = parsed_type
+                if length_col is not None and len(row) > length_col:
+                    raw_len = row[length_col].strip()
+                    if raw_len.isdigit() and 1 <= int(raw_len) <= 4:
+                        reg_count = int(raw_len)
 
                 # 3. Scaling / Factor & Unit Parsing
                 raw_scale = (
@@ -203,6 +325,8 @@ class RegisterNormalizer:
                     if scale_col is not None and len(row) > scale_col
                     else "1"
                 )
+                if not raw_scale:
+                    raw_scale = "1"
                 scaling = self._parse_scaling(raw_scale, scale_header)
                 if scaling is None:
                     canonical_model.unresolved_rows.append(
@@ -210,7 +334,10 @@ class RegisterNormalizer:
                     )
                     continue
                 factor, offset = scaling
-                unit = row[unit_col].strip() if unit_col is not None and len(row) > unit_col else ""
+                raw_unit = (
+                    row[unit_col].strip() if unit_col is not None and len(row) > unit_col else ""
+                )
+                unit = self._normalize_unit(raw_unit)
 
                 # 4. Action & Function Code
                 read_fc = 3
@@ -222,6 +349,8 @@ class RegisterNormalizer:
                         )
                         continue
                     read_fc = int(raw_fc)
+                elif area_col is not None and len(row) > area_col:
+                    read_fc = self._infer_fc_from_area(row[area_col])
                 raw_action = (
                     row[action_col].strip()
                     if action_col is not None and len(row) > action_col
@@ -287,11 +416,41 @@ class RegisterNormalizer:
         return canonical_model
 
     def _find_column(self, headers: list[str], candidates: list[str]) -> int | None:
-        for idx, h in enumerate(headers):
-            for cand in candidates:
+        # Pass 1: exact header match
+        for cand in candidates:
+            for idx, h in enumerate(headers):
+                if h == cand:
+                    return idx
+        # Pass 2: word-boundary match
+        for cand in candidates:
+            pattern = rf"(?<![a-z0-9]){re.escape(cand)}(?![a-z0-9])"
+            for idx, h in enumerate(headers):
+                if re.search(pattern, h):
+                    return idx
+        # Pass 3: substring fallback for longer descriptors
+        for cand in candidates:
+            if len(cand) < 4:
+                continue
+            for idx, h in enumerate(headers):
                 if cand in h:
                     return idx
         return None
+
+    def _infer_fc_from_area(self, area_str: str) -> int:
+        lower = area_str.strip().lower()
+        if "coil" in lower:
+            return 1
+        if "discrete" in lower:
+            return 2
+        if "input" in lower:
+            return 4
+        return 3
+
+    def _normalize_unit(self, raw_unit: str) -> str:
+        cleaned = " ".join(raw_unit.split())
+        if not cleaned or cleaned in ("-", "--", "N/A", "n/a", "/"):
+            return ""
+        return UNIT_NORMALIZATION_MAP.get(cleaned.lower(), cleaned)
 
     def _parse_address(
         self, addr_str: str, *, protocol_address: bool = False
@@ -317,8 +476,24 @@ class RegisterNormalizer:
             return None, "ambiguous_plc_reference"
         return val, "explicit_protocol_address" if protocol_address else "manual_address_convention"
 
-    def _parse_type(self, raw_type: str) -> tuple[RegisterDataType, Endianness, int] | None:
-        return TYPE_MAP.get(raw_type.lower().strip())
+    def _parse_type(
+        self, raw_type: str, default_endianness: Endianness | None = None
+    ) -> tuple[RegisterDataType, Endianness, int] | None:
+        cleaned = re.sub(r"\s+", " ", raw_type.lower().strip())
+        # Strip array/length suffixes like STRING(16), CHAR[8], U16[2]
+        cleaned = re.sub(r"[\(\[]\s*\d+\s*[\)\]]$", "", cleaned).strip()
+        resolved = TYPE_MAP.get(cleaned)
+        if resolved is None:
+            return None
+        dtype, endianness, reg_count = resolved
+        explicit_endian = cleaned.endswith(("_w", "_le", "_be"))
+        if (
+            not explicit_endian
+            and default_endianness == Endianness.LITTLE_ENDIAN
+            and reg_count >= 2
+        ):
+            endianness = Endianness.LITTLE_ENDIAN
+        return dtype, endianness, reg_count
 
     def _parse_scaling(self, raw_scale: str, header: str) -> tuple[float, float] | None:
         clean = raw_scale.strip().replace(",", ".")

@@ -64,6 +64,7 @@ collected_hiddenimports = [
     "DefFileGenerator.discovery.document_fetcher",
     "DefFileGenerator.discovery.evidence_reporter",
     "DefFileGenerator.discovery.identity_resolver",
+    "DefFileGenerator.discovery.metadata_detector",
     "DefFileGenerator.discovery.models",
     "DefFileGenerator.discovery.orchestrator",
     "DefFileGenerator.discovery.register_normalizer",

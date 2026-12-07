@@ -1590,7 +1590,9 @@ def _run_cli(argv: list[str] | None = None) -> None:
     add_sunspec_flags(parser_discover)
     parser_discover.add_argument(
         "query",
-        help="Equipment reference query (e.g. 'Huawei SUN2000-100KTL', 'Sungrow SG110CX')",
+        nargs="?",
+        default="auto",
+        help="Equipment reference query (optional when --document is provided; defaults to 'auto')",
     )
     parser_discover.add_argument("-o", "--output", help="Output definition CSV path")
     parser_discover.add_argument(

@@ -1,18 +1,57 @@
 """
-Multi-Format Document Extraction Engine with OCR Fallback and Character Disambiguation.
-Extracts register tables from PDF, XLSX, CSV, and HTML with cell-level provenance coordinates.
+Multi-Format Document Extraction Engine with OCR Fallback, Layout Table Recovery,
+and Character Disambiguation.
+Extracts register tables from PDF, XLSX, CSV/TSV, HTML, XML, and JSON with
+cell-level provenance coordinates and document-level metadata detection.
 """
 
 from __future__ import annotations
 
 import csv
 import io
+import json
 import logging
 import re
+import threading
+from typing import Any
 
 from pydantic import BaseModel, Field
 
+from DefFileGenerator.discovery.metadata_detector import DocumentMetadata, detect_source_metadata
+
 logger = logging.getLogger(__name__)
+
+MAX_PDF_TEXT_PAGES = 5
+HEADER_KEYWORDS: tuple[str, ...] = (
+    "address",
+    "adresse",
+    "addr",
+    "offset",
+    "reg",
+    "register",
+    "name",
+    "nom",
+    "parameter",
+    "paramètre",
+    "description",
+    "signal",
+    "type",
+    "datatype",
+    "data type",
+    "format",
+    "scale",
+    "gain",
+    "factor",
+    "multiplier",
+    "divisor",
+    "unit",
+    "unité",
+    "access",
+    "r/w",
+    "rw",
+    "fc",
+    "function",
+)
 
 
 class RawCellProvenance(BaseModel):
@@ -25,7 +64,7 @@ class RawCellProvenance(BaseModel):
 
 
 class ExtractedTable(BaseModel):
-    source_format: str  # "pdf", "xlsx", "csv", "html", "ocr"
+    source_format: str  # "pdf", "xlsx", "csv", "html", "xml", "json", "ocr"
     page_number: int = 1
     table_index: int = 1
     sheet_name: str | None = None
@@ -33,6 +72,15 @@ class ExtractedTable(BaseModel):
     rows: list[list[str]] = Field(default_factory=list)
     is_ocr: bool = False
     confidence: float = 1.0
+
+
+class ExtractedDocument(BaseModel):
+    """Complete extraction result containing register tables and detected source metadata."""
+
+    tables: list[ExtractedTable] = Field(default_factory=list)
+    metadata: DocumentMetadata = Field(default_factory=DocumentMetadata)
+    text_sample: str = ""
+    sheet_names: list[str] = Field(default_factory=list)
 
 
 def disambiguate_ocr_token(token: str, is_address: bool = False, is_numeric: bool = False) -> str:
@@ -49,7 +97,6 @@ def disambiguate_ocr_token(token: str, is_address: bool = False, is_numeric: boo
         return ""
 
     if is_address:
-        # Check if hex notation (e.g. 0x1000 or 1000H)
         hex_match = re.match(r"^(?:0x([0-9a-fA-F]+)|([0-9a-fA-F]+)h)$", cleaned, re.IGNORECASE)
         if hex_match:
             hex_val = hex_match.group(1) or hex_match.group(2)
@@ -59,7 +106,6 @@ def disambiguate_ocr_token(token: str, is_address: bool = False, is_numeric: boo
             except ValueError:
                 pass
 
-        # Disambiguate O/o -> 0 and l/I -> 1 if majority of chars are digits
         sub = re.sub(r"[Oo]", "0", cleaned)
         sub = re.sub(r"[lI]", "1", sub)
         if sub.isdigit():
@@ -68,7 +114,6 @@ def disambiguate_ocr_token(token: str, is_address: bool = False, is_numeric: boo
     if is_numeric:
         sub = re.sub(r"[Oo]", "0", cleaned)
         sub = re.sub(r"[lI]", "1", sub)
-        # Check for numeric float or integer with comma to dot
         sub = sub.replace(",", ".")
         try:
             float(sub)
@@ -79,8 +124,90 @@ def disambiguate_ocr_token(token: str, is_address: bool = False, is_numeric: boo
     return cleaned
 
 
+def _score_header_row(row: list[str]) -> int:
+    """Scores a row by how many cells match known Modbus register table header keywords."""
+    score = 0
+    non_empty = 0
+    for cell in row:
+        lower = cell.strip().lower()
+        if not lower:
+            continue
+        non_empty += 1
+        if any(kw in lower for kw in HEADER_KEYWORDS):
+            score += 3
+    if non_empty < 2:
+        return 0
+    return score
+
+
+def _select_header_index(rows: list[list[str]], max_scan: int = 15) -> int:
+    """Selects the most likely header row index among the first `max_scan` rows."""
+    best_idx = 0
+    best_score = -1
+    for idx, row in enumerate(rows[:max_scan]):
+        score = _score_header_row(row)
+        if score > best_score:
+            best_score = score
+            best_idx = idx
+    if best_score > 0:
+        return best_idx
+    for idx, row in enumerate(rows[:max_scan]):
+        if sum(1 for c in row if c.strip()) >= 3:
+            return idx
+    return 0
+
+
+_TEXT_LINE_REGISTER_RE = re.compile(
+    r"^\s*(0x[0-9a-fA-F]{1,4}|[0-9a-fA-F]{1,4}h|\d{1,5})\s{2,}(.+?)\s{2,}"
+    r"(U16|S16|I16|U32|S32|I32|U64|S64|I64|F32|FLOAT32?|FLOAT|BITFIELD\d+|STRING|CHAR|INT\d+|UINT\d+)"
+    r"(?:\s{2,}(.+))?$",
+    re.IGNORECASE,
+)
+
+
+def _extract_tables_from_plain_text(page_text: str, page_idx: int) -> list[ExtractedTable]:
+    """
+    Recovers tabular Modbus register rows from whitespace-aligned PDF text when
+    gridlines are absent and pdfplumber's table detector returns nothing.
+    """
+    rows: list[list[str]] = []
+    for line in page_text.splitlines():
+        match = _TEXT_LINE_REGISTER_RE.match(line)
+        if not match:
+            continue
+        addr, name, dtype, tail = match.groups()
+        extra_cols = [c.strip() for c in re.split(r"\s{2,}", tail.strip())] if tail else []
+        scale = extra_cols[0] if len(extra_cols) >= 1 else "1"
+        unit = extra_cols[1] if len(extra_cols) >= 2 else ""
+        access = extra_cols[2] if len(extra_cols) >= 3 else "R"
+        rows.append([addr.strip(), name.strip(), dtype.strip(), scale, unit, access])
+
+    if not rows:
+        return []
+    return [
+        ExtractedTable(
+            source_format="pdf",
+            page_number=page_idx,
+            table_index=1,
+            headers=["Address", "Name", "Type", "Scale", "Unit", "Access"],
+            rows=rows,
+            is_ocr=False,
+            confidence=0.85,
+        )
+    ]
+
+
 class DocumentExtractor:
-    """Extracts register tables from diverse industrial document formats."""
+    """Extracts register tables and metadata from diverse industrial document formats."""
+
+    def __init__(self) -> None:
+        self._tls = threading.local()
+
+    def pop_last_extracted_document(self) -> ExtractedDocument | None:
+        """Return and clear the thread-local last ExtractedDocument produced by extract_from_bytes."""
+        doc = getattr(self._tls, "last_doc", None)
+        self._tls.last_doc = None
+        return doc
 
     def extract_from_bytes(
         self,
@@ -88,31 +215,91 @@ class DocumentExtractor:
         filename: str = "document.pdf",
         enable_ocr: bool = False,
     ) -> list[ExtractedTable]:
-        """
-        Routes extraction based on file extension and magic byte signatures.
-        """
-        ext = filename.lower().split(".")[-1] if "." in filename else "pdf"
+        """Routes extraction based on file extension and magic byte signatures."""
+        doc = self.extract_document_from_bytes(
+            file_bytes=file_bytes,
+            filename=filename,
+            enable_ocr=enable_ocr,
+        )
+        self._tls.last_doc = doc
+        return doc.tables
 
-        # Check magic bytes
+    def extract_document_from_bytes(
+        self,
+        file_bytes: bytes,
+        filename: str = "document.pdf",
+        enable_ocr: bool = False,
+    ) -> ExtractedDocument:
+        """
+        Extracts both register tables and document-level equipment/protocol metadata.
+        """
+        ext = filename.lower().rsplit(".", 1)[-1] if "." in filename else "pdf"
+        tables: list[ExtractedTable] = []
+        text_parts: list[str] = []
+        sheet_names: list[str] = []
+
         if file_bytes.startswith(b"%PDF"):
-            return self._extract_pdf(file_bytes, enable_ocr=enable_ocr)
-        if file_bytes.startswith(b"PK\x03\x04"):  # Zip container (XLSX)
-            return self._extract_xlsx(file_bytes)
-        sample = file_bytes[:2048].removeprefix(b"\xef\xbb\xbf").lstrip().lower()
-        if ext in ("html", "htm") or re.match(rb"<(?:!doctype\s+html|html|table)(?:[\s>])", sample):
-            return self._extract_html(file_bytes)
-        if ext in ("csv", "txt") or b";" in file_bytes[:1024] or b"," in file_bytes[:1024]:
-            return self._extract_csv(file_bytes)
+            tables, text_sample = self._extract_pdf_with_text(file_bytes, enable_ocr=enable_ocr)
+            if text_sample:
+                text_parts.append(text_sample)
+        elif file_bytes.startswith(b"PK\x03\x04"):
+            tables, sheet_names, xlsx_text = self._extract_xlsx_with_meta(file_bytes)
+            if xlsx_text:
+                text_parts.append(xlsx_text)
+        else:
+            sample = file_bytes[:2048].removeprefix(b"\xef\xbb\xbf").lstrip().lower()
+            if ext in ("html", "htm") or re.match(
+                rb"<(?:!doctype\s+html|html|table)(?:[\s>])", sample
+            ):
+                tables = self._extract_html(file_bytes)
+                text_parts.append(file_bytes[:16384].decode("utf-8", errors="replace"))
+            elif ext == "xml" or sample.startswith((b"<?xml", b"<modbus")):
+                tables = self._extract_xml(file_bytes)
+                text_parts.append(file_bytes[:16384].decode("utf-8", errors="replace"))
+            elif ext == "json" or sample.startswith((b"{", b"[")):
+                tables = self._extract_json(file_bytes)
+                text_parts.append(file_bytes[:16384].decode("utf-8", errors="replace"))
+            elif (
+                ext in ("csv", "tsv", "txt")
+                or b";" in file_bytes[:1024]
+                or b"," in file_bytes[:1024]
+                or b"\t" in file_bytes[:1024]
+            ):
+                tables = self._extract_csv(file_bytes)
+                text_parts.append(file_bytes[:8192].decode("utf-8-sig", errors="replace"))
+            elif ext == "pdf":
+                tables, text_sample = self._extract_pdf_with_text(file_bytes, enable_ocr=enable_ocr)
+                if text_sample:
+                    text_parts.append(text_sample)
+            else:
+                logger.warning("Unrecognized document format for %s", filename)
 
-        # Fallback to PDF if extension says PDF
-        if ext == "pdf":
-            return self._extract_pdf(file_bytes, enable_ocr=enable_ocr)
-
-        logger.warning("Unrecognized document format for %s", filename)
-        return []
+        register_names = [
+            row[1] for tbl in tables for row in tbl.rows[:100] if len(row) > 1 and row[1].strip()
+        ]
+        combined_text = "\n".join(text_parts)
+        metadata = detect_source_metadata(
+            filename=filename,
+            text_sample=combined_text,
+            sheet_names=sheet_names,
+            register_names=register_names,
+        )
+        return ExtractedDocument(
+            tables=tables,
+            metadata=metadata,
+            text_sample=combined_text[:10000],
+            sheet_names=sheet_names,
+        )
 
     def _extract_pdf(self, pdf_bytes: bytes, enable_ocr: bool = False) -> list[ExtractedTable]:
+        tables, _ = self._extract_pdf_with_text(pdf_bytes, enable_ocr=enable_ocr)
+        return tables
+
+    def _extract_pdf_with_text(
+        self, pdf_bytes: bytes, enable_ocr: bool = False
+    ) -> tuple[list[ExtractedTable], str]:
         tables: list[ExtractedTable] = []
+        text_chunks: list[str] = []
         max_pdf_pages = 500
         try:
             import pdfplumber
@@ -122,45 +309,84 @@ class DocumentExtractor:
                 for page_idx, page in enumerate(pdf.pages[:max_pdf_pages], start=1):
                     page_text = page.extract_text() or ""
                     total_text_chars += len(page_text.strip())
+                    if page_idx <= MAX_PDF_TEXT_PAGES and page_text.strip():
+                        text_chunks.append(page_text)
 
-                    # Extract structured tables
-                    page_tables = page.extract_tables()
-                    for t_idx, raw_table in enumerate(page_tables, start=1):
-                        if not raw_table or len(raw_table) < 2:
-                            continue
-                        headers = [str(c or "").strip() for c in raw_table[0]]
-                        data_rows: list[list[str]] = []
-                        for row in raw_table[1:]:
-                            cleaned_row = [str(c or "").strip() for c in row]
-                            if any(cleaned_row):
-                                data_rows.append(cleaned_row)
+                    page_tables = page.extract_tables() or []
+                    extracted_on_page = self._parse_pdf_raw_tables(
+                        page_tables, page_idx=page_idx, confidence=0.98
+                    )
 
-                        if data_rows:
-                            tables.append(
-                                ExtractedTable(
-                                    source_format="pdf",
-                                    page_number=page_idx,
-                                    table_index=t_idx,
-                                    headers=headers,
-                                    rows=data_rows,
-                                    is_ocr=False,
-                                    confidence=0.98,
-                                )
+                    if not extracted_on_page and len(page_text.strip()) > 30:
+                        text_tables = (
+                            page.extract_tables(
+                                table_settings={
+                                    "vertical_strategy": "text",
+                                    "horizontal_strategy": "text",
+                                    "snap_tolerance": 3,
+                                    "join_tolerance": 3,
+                                }
                             )
+                            or []
+                        )
+                        extracted_on_page = self._parse_pdf_raw_tables(
+                            text_tables, page_idx=page_idx, confidence=0.90
+                        )
 
-                # Check if text layer is empty (scanned PDF)
+                    if not extracted_on_page and len(page_text.strip()) > 30:
+                        extracted_on_page = _extract_tables_from_plain_text(page_text, page_idx)
+
+                    tables.extend(extracted_on_page)
+
                 if total_text_chars < 20 and enable_ocr:
                     ocr_tables = self._run_ocr_fallback(pdf_bytes)
                     if ocr_tables:
-                        return ocr_tables
+                        return ocr_tables, "\n".join(text_chunks)
 
         except Exception as e:
             logger.warning("PDF extraction failed: %s", e)
 
-        return tables
+        return tables, "\n".join(text_chunks)
+
+    def _parse_pdf_raw_tables(
+        self,
+        raw_tables: list[list[list[str | None]]],
+        *,
+        page_idx: int,
+        confidence: float,
+    ) -> list[ExtractedTable]:
+        parsed: list[ExtractedTable] = []
+        for t_idx, raw_table in enumerate(raw_tables, start=1):
+            if not raw_table or len(raw_table) < 2:
+                continue
+            cleaned_rows = [[str(c or "").strip() for c in row] for row in raw_table]
+            header_idx = _select_header_index(cleaned_rows, max_scan=min(5, len(cleaned_rows)))
+            headers = cleaned_rows[header_idx]
+            data_rows = [row for row in cleaned_rows[header_idx + 1 :] if any(row)]
+            if data_rows:
+                parsed.append(
+                    ExtractedTable(
+                        source_format="pdf",
+                        page_number=page_idx,
+                        table_index=t_idx,
+                        headers=headers,
+                        rows=data_rows,
+                        is_ocr=False,
+                        confidence=confidence,
+                    )
+                )
+        return parsed
 
     def _extract_xlsx(self, xlsx_bytes: bytes) -> list[ExtractedTable]:
+        tables, _, _ = self._extract_xlsx_with_meta(xlsx_bytes)
+        return tables
+
+    def _extract_xlsx_with_meta(
+        self, xlsx_bytes: bytes
+    ) -> tuple[list[ExtractedTable], list[str], str]:
         tables: list[ExtractedTable] = []
+        sheet_names: list[str] = []
+        preamble_lines: list[str] = []
         max_rows = 50_000
         max_cols = 100
         wb = None
@@ -171,7 +397,8 @@ class DocumentExtractor:
 
             _check_excel_archive(xlsx_bytes)
             wb = openpyxl.load_workbook(io.BytesIO(xlsx_bytes), data_only=True, read_only=True)
-            for sheet_name in wb.sheetnames:
+            sheet_names = list(wb.sheetnames)
+            for sheet_name in sheet_names:
                 ws = wb[sheet_name]
                 if ws.max_row and ws.max_column:
                     effective_cols = min(int(ws.max_column), max_cols)
@@ -197,23 +424,15 @@ class DocumentExtractor:
                 if not rows or len(rows) < 2:
                     continue
 
-                # Find candidate header row (row with most non-empty string cells)
-                header_idx = 0
-                for idx, row in enumerate(rows[:10]):
-                    str_count = sum(
-                        1 for c in row if c is not None and isinstance(c, str) and c.strip()
-                    )
-                    if str_count >= 3:
-                        header_idx = idx
-                        break
+                str_rows = [[str(c).strip() if c is not None else "" for c in row] for row in rows]
+                header_idx = _select_header_index(str_rows, max_scan=20)
+                for pre_row in str_rows[:header_idx]:
+                    joined = " ".join(c for c in pre_row if c)
+                    if joined:
+                        preamble_lines.append(joined)
 
-                headers = [str(c or "").strip() for c in rows[header_idx]]
-                data_rows: list[list[str]] = []
-                for row in rows[header_idx + 1 :]:
-                    cleaned_row = [str(c) if c is not None else "" for c in row]
-                    if any(c.strip() for c in cleaned_row):
-                        data_rows.append(cleaned_row)
-
+                headers = str_rows[header_idx]
+                data_rows = [row for row in str_rows[header_idx + 1 :] if any(row)]
                 if data_rows:
                     tables.append(
                         ExtractedTable(
@@ -234,27 +453,32 @@ class DocumentExtractor:
                 except Exception:
                     pass
 
-        return tables
+        return tables, sheet_names, "\n".join(preamble_lines[:50])
 
     def _extract_csv(self, csv_bytes: bytes) -> list[ExtractedTable]:
         tables: list[ExtractedTable] = []
         try:
             text = csv_bytes.decode("utf-8-sig", errors="replace")
-            # Sniff delimiter
             sample = text[:4096]
-            delim = ";" if sample.count(";") >= sample.count(",") else ","
+            counts = {";": sample.count(";"), ",": sample.count(","), "\t": sample.count("\t")}
+            delim = max(counts, key=lambda k: counts[k])
+            if counts[delim] == 0:
+                delim = ","
             reader = list(csv.reader(io.StringIO(text), delimiter=delim))
-            if len(reader) >= 2:
-                headers = [c.strip() for c in reader[0]]
-                rows = [[c.strip() for c in r] for r in reader[1:] if any(c.strip() for c in r)]
-                tables.append(
-                    ExtractedTable(
-                        source_format="csv",
-                        headers=headers,
-                        rows=rows,
-                        confidence=1.0,
+            cleaned = [[c.strip() for c in r] for r in reader if any(c.strip() for c in r)]
+            if len(cleaned) >= 2:
+                header_idx = _select_header_index(cleaned, max_scan=15)
+                headers = cleaned[header_idx]
+                rows = cleaned[header_idx + 1 :]
+                if rows:
+                    tables.append(
+                        ExtractedTable(
+                            source_format="csv",
+                            headers=headers,
+                            rows=rows,
+                            confidence=1.0,
+                        )
                     )
-                )
         except Exception as e:
             logger.warning("CSV extraction failed: %s", e)
 
@@ -276,7 +500,6 @@ class DocumentExtractor:
                 if len(tr_elements) < 2:
                     continue
 
-                headers: list[str] = []
                 th_elements = tr_elements[0].xpath(".//th | .//td")
                 headers = [th.text_content().strip() for th in th_elements]
 
@@ -299,6 +522,120 @@ class DocumentExtractor:
                     )
         except Exception as e:
             logger.warning("HTML table extraction failed: %s", e)
+
+        return tables
+
+    def _extract_xml(self, xml_bytes: bytes) -> list[ExtractedTable]:
+        tables: list[ExtractedTable] = []
+        if len(xml_bytes) > 10 * 1024 * 1024:
+            logger.warning("XML document exceeds 10 MiB extraction limit")
+            return tables
+        try:
+            import defusedxml.ElementTree as DefusedET
+
+            root = DefusedET.fromstring(xml_bytes)
+            candidates: list[dict[str, str]] = []
+            for elem in root.iter():
+                children = list(elem)
+                if not children and not elem.attrib:
+                    continue
+                record: dict[str, str] = {str(k): str(v).strip() for k, v in elem.attrib.items()}
+                for child in children:
+                    if len(list(child)) == 0 and child.text and child.text.strip():
+                        record[str(child.tag).split("}")[-1]] = child.text.strip()
+                if len(record) >= 2 and any(
+                    k.lower() in ("address", "addr", "offset", "reg", "register") for k in record
+                ):
+                    candidates.append(record)
+
+            if candidates:
+                headers = list(dict.fromkeys(k for rec in candidates for k in rec))
+                rows = [[rec.get(h, "") for h in headers] for rec in candidates]
+                tables.append(
+                    ExtractedTable(
+                        source_format="xml",
+                        headers=headers,
+                        rows=rows,
+                        confidence=0.95,
+                    )
+                )
+        except Exception as e:
+            logger.warning("XML extraction failed: %s", e)
+
+        return tables
+
+    def _extract_json(self, json_bytes: bytes) -> list[ExtractedTable]:
+        tables: list[ExtractedTable] = []
+        if len(json_bytes) > 10 * 1024 * 1024:
+            logger.warning("JSON document exceeds 10 MiB extraction limit")
+            return tables
+
+        def _cell_str(value: Any) -> str:
+            return "" if value is None else str(value)
+
+        try:
+            payload: Any = json.loads(json_bytes.decode("utf-8-sig", errors="replace"))
+            records: list[dict[str, Any]] = []
+            if isinstance(payload, list):
+                records = [r for r in payload if isinstance(r, dict)]
+            elif isinstance(payload, dict):
+                for key in ("registers", "points", "data", "items", "modbus"):
+                    val = payload.get(key)
+                    if isinstance(val, list):
+                        records = [r for r in val if isinstance(r, dict)]
+                        break
+
+                if not records:
+                    section_fc_map = {
+                        "holding_registers": "3",
+                        "input_registers": "4",
+                        "coils": "1",
+                        "discrete_inputs": "2",
+                    }
+                    for sec_idx, (sec_key, sec_fc) in enumerate(section_fc_map.items(), start=1):
+                        sec_val = payload.get(sec_key)
+                        if not isinstance(sec_val, list):
+                            continue
+                        sec_records = [r for r in sec_val if isinstance(r, dict)]
+                        if not sec_records:
+                            continue
+                        headers = list(dict.fromkeys(str(k) for rec in sec_records for k in rec))
+                        has_fc = any(
+                            h.lower() in ("fc", "function_code", "register_type") for h in headers
+                        )
+                        if not has_fc:
+                            headers.append("fc")
+                        rows = [
+                            [
+                                sec_fc if (not has_fc and h == "fc") else _cell_str(rec.get(h))
+                                for h in headers
+                            ]
+                            for rec in sec_records
+                        ]
+                        tables.append(
+                            ExtractedTable(
+                                source_format="json",
+                                table_index=sec_idx,
+                                headers=headers,
+                                rows=rows,
+                                confidence=0.98,
+                            )
+                        )
+                    return tables
+
+            if records:
+                headers = list(dict.fromkeys(str(k) for rec in records for k in rec))
+                rows = [[_cell_str(rec.get(h)) for h in headers] for rec in records]
+                tables.append(
+                    ExtractedTable(
+                        source_format="json",
+                        headers=headers,
+                        rows=rows,
+                        confidence=0.98,
+                    )
+                )
+        except Exception as e:
+            logger.warning("JSON extraction failed: %s", e)
 
         return tables
 

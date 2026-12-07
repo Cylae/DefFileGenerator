@@ -33,6 +33,7 @@ class EvidenceReporter:
             "# Modbus discovery evidence report",
             f"**Generation Timestamp (UTC)**: `{timestamp_utc}`  ",
             f"**Equipment Identity**: `{model.manufacturer}` - `{model.model}`  ",
+            f"**Equipment Category**: `{model.category}`  ",
             f"**Target Protocol**: `{model.transport.value}`  ",
             f"**Acceptance Status**: **`{validation.status.value}`**  ",
             "",

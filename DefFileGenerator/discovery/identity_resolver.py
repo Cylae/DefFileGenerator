@@ -11,41 +11,15 @@ import os
 import re
 from pathlib import Path
 
+from DefFileGenerator.discovery.metadata_detector import MANUFACTURER_ALIASES
 from DefFileGenerator.discovery.models import IdentityCandidate
 
-MANUFACTURER_ALIASES: dict[str, str] = {
-    "aiswei": "Solplanet",
-    "solplanet": "Solplanet",
-    "huawei": "Huawei",
-    "sma": "SMA",
-    "sma solar": "SMA",
-    "sungrow": "Sungrow",
-    "goodwe": "GoodWe",
-    "foxess": "FoxESS",
-    "fox ess": "FoxESS",
-    "dyness": "Dyness",
-    "cyberpower": "CyberPower",
-    "cyber power": "CyberPower",
-    "abb": "ABB",
-    "solax": "Solax",
-    "solax power": "Solax",
-    "solis": "Solis",
-    "ginlong": "Solis",
-    "sofar": "SofarSolar",
-    "sofarsolar": "SofarSolar",
-    "fronius": "Fronius",
-    "kaco": "KACO",
-    "schneider": "Schneider",
-    "socomec": "Socomec",
-    "carlo gavazzi": "CarloGavazzi",
-    "carlogavazzi": "CarloGavazzi",
-    "alground": "Algodue",
-    "algodue": "Algodue",
-    "chint": "CHINT",
-    "kipp & zonen": "KippZonen",
-    "kippzonen": "KippZonen",
-    "hukseflux": "Hukseflux",
-    "webdyn": "Webdyn",
+CATEGORY_CODE_TO_NAME: dict[str, str] = {
+    "COM": "Logger",
+    "MET": "Meter",
+    "BAT": "Battery",
+    "SEN": "Sensor",
+    "INV": "Inverter",
 }
 
 CATEGORY_KEYWORDS: dict[str, str] = {
@@ -163,12 +137,20 @@ class IdentityResolver:
                 is_ambiguous = True
                 distinguishing_factors = matching_known[:5]
 
+        # 4. Infer category from query keywords when present
+        detected_category: str | None = None
+        for kw, code in sorted(CATEGORY_KEYWORDS.items(), key=lambda item: -len(item[0])):
+            if re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])", lower_query):
+                detected_category = CATEGORY_CODE_TO_NAME.get(code)
+                break
+
         # Primary candidate
         candidates.append(
             IdentityCandidate(
                 manufacturer=matched_mfg,
                 model_family=tokens[1] if len(tokens) > 1 else model_clean,
                 exact_model=model_clean or "Generic",
+                category=detected_category,
                 confidence_score=0.95 if not is_ambiguous else 0.70,
                 is_ambiguous=is_ambiguous,
                 distinguishing_factors=distinguishing_factors,

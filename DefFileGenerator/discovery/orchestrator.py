@@ -17,7 +17,7 @@ from anyio import to_thread
 from pydantic import BaseModel
 
 from DefFileGenerator.discovery.definition_exporter import DefinitionExporter
-from DefFileGenerator.discovery.document_extractor import DocumentExtractor
+from DefFileGenerator.discovery.document_extractor import DocumentExtractor, ExtractedTable
 from DefFileGenerator.discovery.document_fetcher import MAX_DOWNLOAD_BYTES, DocumentFetcher
 from DefFileGenerator.discovery.evidence_reporter import EvidenceReporter
 from DefFileGenerator.discovery.identity_resolver import IdentityResolver
@@ -85,7 +85,19 @@ class WorkflowOrchestrator:
             name = posixpath.basename(path.rstrip("/"))
             if name and "." in name:
                 ext = name.rsplit(".", 1)[-1].lower()
-                if ext in ("pdf", "xlsx", "xls", "xlsm", "csv", "txt", "html", "htm"):
+                if ext in (
+                    "pdf",
+                    "xlsx",
+                    "xls",
+                    "xlsm",
+                    "csv",
+                    "tsv",
+                    "txt",
+                    "html",
+                    "htm",
+                    "xml",
+                    "json",
+                ):
                     return name
 
         ct = (content_type or "").split(";", 1)[0].strip().lower()
@@ -95,9 +107,13 @@ class WorkflowOrchestrator:
             "application/vnd.ms-excel": "document.xls",
             "text/csv": "document.csv",
             "application/csv": "document.csv",
+            "text/tab-separated-values": "document.tsv",
             "text/plain": "document.txt",
             "text/html": "document.html",
             "application/xhtml+xml": "document.html",
+            "application/xml": "document.xml",
+            "text/xml": "document.xml",
+            "application/json": "document.json",
         }
         if ct in ct_map:
             return ct_map[ct]
@@ -119,10 +135,16 @@ class WorkflowOrchestrator:
     ) -> AutonomousPipelineResult:
         """
         Executes autonomous pipeline from reference query to target CSV.
-        Supports manual document override fallback when automated retrieval is insufficient.
+        Supports manual document override fallback (and automatic identity detection
+        from the source document when query is empty or 'auto'/'detect').
         """
         clean_query = query.strip()
-        if not clean_query:
+        auto_identity_mode = override_file_bytes is not None and clean_query.lower() in (
+            "",
+            "auto",
+            "detect",
+        )
+        if not clean_query and override_file_bytes is None:
             return AutonomousPipelineResult(
                 success=False,
                 status=ValidationStatus.NOT_FOUND,
@@ -138,25 +160,27 @@ class WorkflowOrchestrator:
                 error_message=f"Unsupported discovery export profile: {target}.",
             )
 
-        # 1. Identity Resolution
-        candidates = self.resolver.resolve(clean_query)
-        if not candidates:
-            return AutonomousPipelineResult(
-                success=False,
-                status=ValidationStatus.NOT_FOUND,
-                query=query,
-                error_message=f"Could not identify manufacturer or model for query '{query}'.",
-            )
+        # 1. Identity Resolution (deferred to document extraction in auto_identity_mode)
+        identity: IdentityCandidate | None = None
+        if not auto_identity_mode:
+            candidates = self.resolver.resolve(clean_query)
+            if not candidates:
+                return AutonomousPipelineResult(
+                    success=False,
+                    status=ValidationStatus.NOT_FOUND,
+                    query=query,
+                    error_message=f"Could not identify manufacturer or model for query '{query}'.",
+                )
 
-        identity = candidates[0]
-        if len(candidates) > 1 or identity.is_ambiguous:
-            return AutonomousPipelineResult(
-                success=False,
-                status=ValidationStatus.AMBIGUOUS_MODEL,
-                query=query,
-                identity=identity,
-                error_message=f"Ambiguous equipment model. Possible variants: {', '.join(identity.distinguishing_factors)}",
-            )
+            identity = candidates[0]
+            if len(candidates) > 1 or identity.is_ambiguous:
+                return AutonomousPipelineResult(
+                    success=False,
+                    status=ValidationStatus.AMBIGUOUS_MODEL,
+                    query=query,
+                    identity=identity,
+                    error_message=f"Ambiguous equipment model. Possible variants: {', '.join(identity.distinguishing_factors)}",
+                )
 
         # 2. Source Document Acquisition (Override or Network Discovery)
         doc_candidate: DocumentCandidate
@@ -172,9 +196,14 @@ class WorkflowOrchestrator:
                     error_message=f"Manual document must contain 1 to {MAX_DOWNLOAD_BYTES} bytes.",
                 )
             sha256_hash = hashlib.sha256(override_file_bytes).hexdigest()
+            title_label = (
+                f"{identity.manufacturer} {identity.exact_model}"
+                if identity is not None
+                else override_filename
+            )
             doc_candidate = DocumentCandidate(
                 source_url=f"local://manual_upload/{override_filename}",
-                title=f"Manual Upload for {identity.manufacturer} {identity.exact_model}",
+                title=f"Manual Upload for {title_label}",
                 publisher="User Provided",
                 is_official_manufacturer=False,
                 relevance_rank=1,
@@ -188,6 +217,13 @@ class WorkflowOrchestrator:
                 final_url=doc_candidate.source_url,
             )
         else:
+            if identity is None:
+                return AutonomousPipelineResult(
+                    success=False,
+                    status=ValidationStatus.NOT_FOUND,
+                    query=query,
+                    error_message="Equipment identity could not be resolved.",
+                )
             sources = await self.discovery.discover(identity)
             if not sources:
                 return AutonomousPipelineResult(
@@ -217,7 +253,7 @@ class WorkflowOrchestrator:
                     error_message=f"Failed to retrieve document: {fetch_result.error_message}",
                 )
 
-        # 3. Document Extraction
+        # 3. Document Extraction + Source Metadata Detection
         if fetch_result.file_bytes is None:
             return AutonomousPipelineResult(
                 success=False,
@@ -238,14 +274,49 @@ class WorkflowOrchestrator:
                 content_type=fetch_result.content_type,
             )
         )
-        extracted_tables = await to_thread.run_sync(
-            partial(
-                self.extractor.extract_from_bytes,
-                fetch_result.file_bytes,
+        from DefFileGenerator.discovery.metadata_detector import DocumentMetadata
+
+        def _extract_with_metadata() -> tuple[list[ExtractedTable], DocumentMetadata | None]:
+            tables = self.extractor.extract_from_bytes(
+                fetch_result.file_bytes or b"",
                 filename=extract_filename,
                 enable_ocr=enable_ocr,
             )
-        )
+            pop_fn = getattr(type(self.extractor), "pop_last_extracted_document", None)
+            if callable(pop_fn):
+                last_doc = pop_fn(self.extractor)
+                if last_doc is not None:
+                    return tables, last_doc.metadata
+            return tables, None
+
+        extracted_tables, doc_metadata = await to_thread.run_sync(_extract_with_metadata)
+
+        if auto_identity_mode:
+            stem = posixpath.splitext(posixpath.basename(extract_filename.replace("\\", "/")))[0]
+            detected_mfg = (doc_metadata.manufacturer if doc_metadata else None) or "Generic"
+            detected_mdl = (doc_metadata.model if doc_metadata else None) or (stem or "Equipment")
+            identity = IdentityCandidate(
+                manufacturer=detected_mfg,
+                model_family=detected_mdl,
+                exact_model=detected_mdl,
+                category=doc_metadata.category if doc_metadata else None,
+                hardware_revision=doc_metadata.hardware_revision if doc_metadata else None,
+                firmware_version=doc_metadata.firmware_version if doc_metadata else None,
+                confidence_score=0.90 if doc_metadata and doc_metadata.manufacturer else 0.70,
+            )
+        elif identity is not None and doc_metadata is not None:
+            if not identity.category and doc_metadata.category:
+                identity = identity.model_copy(update={"category": doc_metadata.category})
+
+        if identity is None:
+            return AutonomousPipelineResult(
+                success=False,
+                status=ValidationStatus.FAILED_EXTRACTION,
+                query=query,
+                document=doc_candidate,
+                fetch=fetch_result,
+                error_message="Equipment identity could not be resolved.",
+            )
         if not extracted_tables:
             return AutonomousPipelineResult(
                 success=False,
@@ -265,6 +336,7 @@ class WorkflowOrchestrator:
                 identity=identity,
                 document_sha256=fetch_result.sha256,
                 document_title=doc_candidate.title,
+                metadata=doc_metadata,
             )
         )
 
