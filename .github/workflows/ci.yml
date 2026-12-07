@@ -49,14 +49,18 @@ jobs:
         run: python scripts/verify_web_dom.py
       - name: Verify Web Frontend JS Contracts
         run: node tests/interface_frontend_contracts.js web/static/app.js
-      - name: Verify wheel contains runtime assets and installs cleanly outside source tree
+      - name: Verify sdist->wheel packaging, clean-venv install & CLI fixture smoke outside checkout
         if: matrix.python-version == '3.11'
         shell: bash
         run: |
           WHEEL_DIR="$RUNNER_TEMP/wheel_check"
           rm -rf "$WHEEL_DIR"
-          mkdir -p "$WHEEL_DIR"
-          python -m pip wheel . --no-deps --wheel-dir "$WHEEL_DIR"
+          mkdir -p "$WHEEL_DIR/sdist_src"
+          python -m pip wheel --no-deps --no-build-isolation --wheel-dir "$WHEEL_DIR/direct" . >/dev/null || true
+          python -c "import sys; from setuptools import build_meta; build_meta.build_sdist(sys.argv[1])" "$WHEEL_DIR"
+          tar -xzf "$WHEEL_DIR"/*.tar.gz -C "$WHEEL_DIR/sdist_src"
+          SDIST_SRC=$(find "$WHEEL_DIR/sdist_src" -mindepth 1 -maxdepth 1 -type d | head -n 1)
+          python -m pip wheel "$SDIST_SRC" --no-deps --no-build-isolation --wheel-dir "$WHEEL_DIR"
           python - "$WHEEL_DIR" <<'PY'
           import glob
           import sys
@@ -92,8 +96,15 @@ jobs:
               raise SystemExit(f"Wheel unexpectedly contains tests: {bundled_tests}")
           PY
           python -m venv "$WHEEL_DIR/smoke_venv"
-          "$WHEEL_DIR/smoke_venv/bin/python" -m pip install --no-deps "$WHEEL_DIR"/*.whl
-          (cd "$WHEEL_DIR" && "$WHEEL_DIR/smoke_venv/bin/python" -c "from DefFileGenerator.knowledge_miner import load_dataset_knowledge; kb = load_dataset_knowledge(); assert kb is not None and len(kb.name_to_tag) > 10000")
+          "$WHEEL_DIR/smoke_venv/bin/python" -m pip install "$WHEEL_DIR"/*.whl
+          cp tests/fixtures/chint_dtsu666_sample.json "$WHEEL_DIR/chint_fixture.json"
+          (
+            cd "$WHEEL_DIR"
+            "$WHEEL_DIR/smoke_venv/bin/deffilegen" --version
+            "$WHEEL_DIR/smoke_venv/bin/deffilegen" run "$WHEEL_DIR/chint_fixture.json" -o "$WHEEL_DIR/smoke_chint.csv" --manufacturer CHINT --model DTSU666 --category Meter
+            "$WHEEL_DIR/smoke_venv/bin/deffilegen" validate "$WHEEL_DIR/smoke_chint.csv"
+            "$WHEEL_DIR/smoke_venv/bin/python" -c "from DefFileGenerator.knowledge_miner import load_dataset_knowledge; kb = load_dataset_knowledge(); assert kb is not None and len(kb.name_to_tag) > 10000"
+          )
           rm -rf "$WHEEL_DIR"
       - name: Run tests and publish coverage baseline
         run: python -m pytest --cov=DefFileGenerator --cov=web --cov-fail-under=70 --cov-report=term-missing --cov-report=xml

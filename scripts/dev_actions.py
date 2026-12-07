@@ -95,9 +95,18 @@ def _resolve_tool(name: str) -> list[str] | None:
     return [found] if found else None
 
 
-def _run(cmd: list[str], cwd: Path = REPO_ROOT, extra_env: dict[str, str] | None = None) -> int:
+def _run(
+    cmd: list[str],
+    cwd: Path = REPO_ROOT,
+    extra_env: dict[str, str] | None = None,
+    *,
+    clear_pythonpath: bool = False,
+) -> int:
     env = os.environ.copy()
-    env["PYTHONPATH"] = str(REPO_ROOT)
+    if clear_pythonpath:
+        env.pop("PYTHONPATH", None)
+    else:
+        env["PYTHONPATH"] = str(REPO_ROOT)
     if extra_env:
         env.update(extra_env)
     print(f"\n==> {' '.join(cmd)}")
@@ -181,6 +190,7 @@ def audit_docs_and_paths(root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
         "build",
         "definitions_history",
         ".worktrees",
+        "scratch",
     }
     text_exts = {".md", ".json", ".txt", ".py", ".html", ".yml", ".yaml", ".toml"}
     path_hits: list[str] = []
@@ -656,7 +666,9 @@ def cmd_release_check(args: argparse.Namespace) -> int:
             if existing.is_file():
                 existing.unlink()
 
-        for build_fn in ("build_wheel", "build_sdist"):
+        import tarfile
+
+        for build_fn in ("build_sdist",):
             rc = _run(
                 [
                     sys.executable,
@@ -669,10 +681,36 @@ def cmd_release_check(args: argparse.Namespace) -> int:
             if rc != 0:
                 return rc
 
-        wheels = sorted(out_dir.glob("*.whl"))
         sdists = sorted(out_dir.glob("*.tar.gz"))
-        if len(wheels) != 1 or len(sdists) != 1:
-            print(f"[FAIL] Expected 1 wheel & 1 sdist in {out_dir}", file=sys.stderr)
+        if len(sdists) != 1:
+            print(f"[FAIL] Expected 1 sdist in {out_dir}", file=sys.stderr)
+            return 1
+
+        sdist_extract_dir = tmp_dir / "sdist_src"
+        sdist_extract_dir.mkdir(parents=True, exist_ok=True)
+        with tarfile.open(sdists[0], "r:gz") as tf:
+            tf.extractall(sdist_extract_dir, filter="data")
+        sdist_roots = [p for p in sdist_extract_dir.iterdir() if p.is_dir()]
+        if len(sdist_roots) != 1:
+            print(f"[FAIL] Expected 1 root dir inside sdist, found {sdist_roots}", file=sys.stderr)
+            return 1
+        sdist_root = sdist_roots[0]
+
+        rc = _run(
+            [
+                sys.executable,
+                "-c",
+                "import os; from setuptools import build_meta; build_meta.build_wheel(os.environ['DFG_DIST_DIR'])",
+            ],
+            cwd=sdist_root,
+            extra_env={"DFG_DIST_DIR": str(out_dir)},
+        )
+        if rc != 0:
+            return rc
+
+        wheels = sorted(out_dir.glob("*.whl"))
+        if len(wheels) != 1:
+            print(f"[FAIL] Expected 1 wheel in {out_dir}", file=sys.stderr)
             return 1
 
         required = {
@@ -698,6 +736,92 @@ def cmd_release_check(args: argparse.Namespace) -> int:
                     f"[FAIL] Wheel unexpectedly includes tests: {leaked_tests[:5]}", file=sys.stderr
                 )
                 return 1
+
+        smoke_venv = tmp_dir / "smoke_venv"
+        uv_cmd = _resolve_tool("uv")
+        rc = _run([sys.executable, "-m", "venv", str(smoke_venv)], cwd=tmp_dir)
+        if rc != 0:
+            return rc
+        venv_py = (
+            smoke_venv / "Scripts" / "python.exe"
+            if os.name == "nt"
+            else smoke_venv / "bin" / "python"
+        )
+        if uv_cmd is not None:
+            rc = _run(
+                [
+                    *uv_cmd,
+                    "pip",
+                    "install",
+                    "--python",
+                    str(venv_py),
+                    str(wheels[0]),
+                ],
+                cwd=tmp_dir,
+                clear_pythonpath=True,
+            )
+        else:
+            rc = _run(
+                [str(venv_py), "-m", "pip", "install", str(wheels[0])],
+                cwd=tmp_dir,
+                clear_pythonpath=True,
+            )
+        if rc != 0:
+            return rc
+
+        # Exercise installed package, CLI, and a real fixture conversion outside the checkout
+        isolation_probe = (
+            "import pathlib, sys, DefFileGenerator, web; "
+            "from DefFileGenerator.knowledge_miner import load_dataset_knowledge; "
+            "assert pathlib.Path(DefFileGenerator.__file__).resolve().is_relative_to("
+            "pathlib.Path(sys.prefix).resolve()); "
+            "assert (pathlib.Path(web.__file__).resolve().parent / 'static' / 'index.html').is_file(); "
+            "kb = load_dataset_knowledge(); "
+            "assert kb is not None and len(kb.name_to_tag) > 10000"
+        )
+        rc = _run(
+            [str(venv_py), "-c", isolation_probe],
+            cwd=tmp_dir,
+            clear_pythonpath=True,
+        )
+        if rc != 0:
+            return rc
+
+        cli_exe = (
+            smoke_venv / "Scripts" / "deffilegen.exe"
+            if os.name == "nt"
+            else smoke_venv / "bin" / "deffilegen"
+        )
+        rc = _run([str(cli_exe), "--version"], cwd=tmp_dir, clear_pythonpath=True)
+        if rc != 0:
+            return rc
+        fixture_json = REPO_ROOT / "tests" / "fixtures" / "chint_dtsu666_sample.json"
+        if fixture_json.is_file():
+            smoke_out = tmp_dir / "smoke_chint.csv"
+            rc = _run(
+                [
+                    str(cli_exe),
+                    "run",
+                    str(fixture_json),
+                    "-o",
+                    str(smoke_out),
+                    "--manufacturer",
+                    "CHINT",
+                    "--model",
+                    "DTSU666",
+                    "--category",
+                    "Meter",
+                ],
+                cwd=tmp_dir,
+                clear_pythonpath=True,
+            )
+            if rc != 0:
+                return rc
+            rc = _run(
+                [str(cli_exe), "validate", str(smoke_out)], cwd=tmp_dir, clear_pythonpath=True
+            )
+            if rc != 0:
+                return rc
 
         sums: list[str] = []
         for artifact in (*wheels, *sdists):

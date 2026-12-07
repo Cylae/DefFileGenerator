@@ -7,6 +7,11 @@ description: Living regression guardrails for real pitfalls in DefFileGenerator 
 
 Consult these battle-tested guardrails before modifying tests, filesystem traversal, CI commands, CSV serializers, or `web/static/app.js`.
 
+- **Trigger**: Encountering Windows sandbox cache errors, slow `rglob()` traversal, offline SMB stalls, `.gitattributes` hash drift, CWD-polluting tests, CSV formula injection, or `web/static/app.js` DOM regressions.
+- **Inputs**: Failing command/test output, affected module path, and OS/environment context (Windows PowerShell vs Linux CI).
+- **Expected Result**: Hermetic, deterministic tests using `tmp_path`, pruned `iter_definition_csvs()`, byte-exact `sources/`, and safe DOM/CSV handling.
+- **Failure Recovery**: Apply the exact guardrail fix for the matched symptom below and re-run `.agent/skills/verification-and-e2e/scripts/verify_all.py --quick` to confirm zero regressions.
+
 ---
 
 ## 1. Windows AppContainer / Read-Only Sandbox Cache Errors

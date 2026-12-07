@@ -23,13 +23,13 @@ You are an autonomous senior software engineer, Lead Principal Engineer, Securit
 ```
 
 ### 2. Repository Agent Skills Index (`.agent/skills/`)
-Read the relevant `SKILL.md` before executing specialized workflows:
-| Skill | Path | Scope |
-|---|---|---|
-| **Worktree Parallel Dev** | [`.agent/skills/worktree-parallel-dev/SKILL.md`](.agent/skills/worktree-parallel-dev/SKILL.md) | `.venv` setup, `git worktree` spin-up, `PYTHONPATH` isolation, conflict resolution, cleanup |
-| **Verification & E2E** | [`.agent/skills/verification-and-e2e/SKILL.md`](.agent/skills/verification-and-e2e/SKILL.md) | `verify_all.py` (`--quick`/`--full`), Ruff, Mypy, Bandit, JS contracts, 5-Pillar audit |
-| **Domain Standards** | [`.agent/skills/deffilegen-domain-standards/SKILL.md`](.agent/skills/deffilegen-domain-standards/SKILL.md) | 11-col WebdynSunPM CSV, `.ini` tables, SunPM tags, SunSpec gating/slicing, 5 Pillars |
-| **Troubleshooting Guardrails** | [`.agent/skills/troubleshooting-guardrails/SKILL.md`](.agent/skills/troubleshooting-guardrails/SKILL.md) | Sandbox caches, `sources/` pruning, SMB probes, `.gitattributes`, `app.js` DOM traps |
+Read the relevant `SKILL.md` before executing specialized workflows (each defines Trigger, Inputs, Procedure, Expected Result, and Failure Recovery):
+| Skill | Path | Trigger | Scope |
+|---|---|---|---|
+| **Worktree Parallel Dev** | [`.agent/skills/worktree-parallel-dev/SKILL.md`](.agent/skills/worktree-parallel-dev/SKILL.md) | `.venv` setup, parallel `git worktree` spin-up, merge, or cleanup | `.venv` setup, `git worktree` spin-up, `PYTHONPATH` isolation, conflict resolution, cleanup |
+| **Verification & E2E** | [`.agent/skills/verification-and-e2e/SKILL.md`](.agent/skills/verification-and-e2e/SKILL.md) | Before commit, merge, PR, or release candidate validation | `verify_all.py` (`--quick`/`--full`), Ruff, Mypy, Bandit, JS contracts, 5-Pillar audit |
+| **Domain Standards** | [`.agent/skills/deffilegen-domain-standards/SKILL.md`](.agent/skills/deffilegen-domain-standards/SKILL.md) | Creating, editing, or auditing `.csv`, `.ini`, tags, or SunSpec maps | 11-col WebdynSunPM CSV, `.ini` tables, SunPM tags, SunSpec gating/slicing, 5 Pillars |
+| **Troubleshooting Guardrails** | [`.agent/skills/troubleshooting-guardrails/SKILL.md`](.agent/skills/troubleshooting-guardrails/SKILL.md) | Cache/sandbox errors, `rglob()` stalls, SMB timeouts, `.gitattributes`, DOM bugs | Sandbox caches, `sources/` pruning, SMB probes, `.gitattributes`, `app.js` DOM traps |
 
 ### 3. Git Worktree Parallelization Protocol
 1. Spin up an isolated worktree per stream: `git worktree add .worktrees/<slug> -b wt/<slug>` (when `.git/` is read-only in a Windows sandbox, use `worktree-manager` MCP tools `worktree_add`/`worktree_remove`/`worktree_prune` or run git worktree commands unsandboxed).

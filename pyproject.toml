@@ -122,7 +122,6 @@ module = [
   "defusedxml.*",
   "pdfplumber.*",
   "pdfminer.*",
-  "reportlab.*",
   "pandas.*",
   "fastapi.*",
   "starlette.*",

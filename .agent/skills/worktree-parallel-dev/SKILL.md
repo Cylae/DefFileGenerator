@@ -7,6 +7,11 @@ description: Reproducible virtual environment setup, isolated git worktree creat
 
 Use isolated `git worktree` checkouts so concurrent engineering streams never collide on working files, generated outputs, or Python module imports.
 
+- **Trigger**: Spinning up or merging an isolated development stream, bootstrapping `.venv`, or cleaning up `.worktrees/*`.
+- **Inputs**: Repository root path, unique branch/worktree `<slug>`, base commit SHA, and disjoint file ownership list.
+- **Expected Result**: Active `.venv`, isolated `.worktrees/<slug>` with `PYTHONPATH` pinned to it, verified `verify_all.py` pass, clean merge, and zero leftover worktrees.
+- **Failure Recovery**: If `.git/` is read-only inside a sandbox, run worktree commands outside the sandbox or use `worktree-manager` MCP tools; if Windows fails with `Filename too long` during checkout, pass `-c core.longpaths=true`; if `import DefFileGenerator` resolves to the root checkout instead of the worktree, re-pin `PYTHONPATH` to `<repo>\.worktrees\<slug>`.
+
 ---
 
 ## 1. Reproducible Environment Setup (`.venv`)
@@ -51,7 +56,7 @@ python3 -m venv .venv
 ### Windows (PowerShell)
 ```powershell
 $slug = "feature-slug"
-git worktree add ".worktrees/$slug" -b "wt/$slug"
+git -c core.longpaths=true worktree add ".worktrees/$slug" -b "wt/$slug"
 
 # If Windows reports "dubious ownership" on the new worktree:
 git config --global --add safe.directory "C:/path/to/DefFileGenerator/.worktrees/$slug"

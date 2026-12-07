@@ -97,9 +97,9 @@ The **v0.5.0** release delivers full runtime optimization, zero-warning CLI exec
 - ⚡ **FoxESS P3 & H3 Pro Commercial Inverter Suite**:
   - Production definitions generated under `production/FoxESS/` covering P3 Pro, H3 Pro, P3/H3 Smart Common, EVO, KH, and All-in-One mappings.
 - 🛡️ **Defense-in-Depth CSV Formula Injection (DDE) Neutralization**:
-  - Systematic application of `Generator.sanitize_csv_field()` across all definition generator outputs (`dyness_generator.py`, `mars_generator.py`, `def_gen.py`), quoting formulas starting with `=`, `+`, `-`, `@`, `|`, `%` without corrupting legitimate signed numbers (`-40.0`, `+25.0`).
+  - Systematic application of `Generator.sanitize_csv_field()` across all definition generator outputs (`DefFileGenerator/vendors/dyness.py`, `DefFileGenerator/vendors/mars.py`, `DefFileGenerator/def_gen.py`), quoting formulas starting with `=`, `+`, `-`, `@`, `|`, `%` without corrupting legitimate signed numbers (`-40.0`, `+25.0`).
 - 📦 **Package Modularity & Public Python API**:
-  - Integrated `DefFileGenerator/dyness_generator.py` into core package with official exports in `DefFileGenerator/__init__.py`.
+  - Integrated `DefFileGenerator/vendors/dyness.py` into core package with official exports in `DefFileGenerator/__init__.py`.
   - Metadata auto-inference in `DefFileGenerator/main.py` recognizing `Dyness`, `Mars`, and `FoxESS` with automatic classification to `Battery`.
 - 🛠️ **Zero-Friction VS Code Environment Auto-Discovery**:
   - Automatic `.venv` site-packages resolution in generators preventing `ModuleNotFoundError` when debugging or running via system Python.

@@ -7,6 +7,11 @@ description: Authoritative WebdynSunPM 11-column CSV schema, WebdynSun Classic .
 
 All invariants below are enforced by `DefFileGenerator/def_gen.py`, `DefFileGenerator/production_governor.py`, `DefFileGenerator/webdynsun_ini.py`, `DefFileGenerator/knowledge_miner.py`, and `DefFileGenerator/sunspec/`.
 
+- **Trigger**: Generating, editing, normalizing, or auditing any WebdynSunPM `.csv`, WebdynSun Classic `.ini`, SunPM tag, or SunSpec profile.
+- **Inputs**: Extracted register records, manufacturer/model/category metadata, and target profile (`WebdynSunPM` vs `WebdynSun Classic` vs `SunSpec`).
+- **Expected Result**: Strict UTF-8 without BOM, CRLF (`\r\n`), 11-column `;`-delimited CSV (`Modbus;...`) or valid `.ini` tables passing `verify_file_pillars()` and `verify_webdynsun_ini()`.
+- **Failure Recovery**: On Pillar/INI errors, inspect the offending row/field via `Generator().validate_csv_detailed(..., strict=True)` or `verify_webdynsun_ini()`, fix the upstream normalizer/exporter rather than relaxing validators, and preserve existing valid output via `staged_text_output()`.
+
 ---
 
 ## 1. WebdynSunPM 11-Column CSV Schema
