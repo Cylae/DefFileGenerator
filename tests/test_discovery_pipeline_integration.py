@@ -2,6 +2,7 @@
 Integration tests for the complete Autonomous Modbus Discovery Pipeline (Phase B).
 """
 
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 import pytest
@@ -14,10 +15,11 @@ from DefFileGenerator.discovery.models import (
     ValidationStatus,
 )
 from DefFileGenerator.discovery.orchestrator import WorkflowOrchestrator
+from DefFileGenerator.production_governor import verify_file_pillars
 
 
 @pytest.mark.anyio
-async def test_end_to_end_autonomous_pipeline_with_csv_manual():
+async def test_end_to_end_autonomous_pipeline_with_csv_manual(tmp_path: Path):
     orchestrator = WorkflowOrchestrator()
     # Sample manufacturer table
     mock_table_csv = (
@@ -70,9 +72,16 @@ async def test_end_to_end_autonomous_pipeline_with_csv_manual():
         assert row1[8] == "0.000000"  # CoefB
         assert row1[9] == "kW"
 
-        # Fourth register (Active Power Setpoint): is_writable -> Action 3
+        # Fourth register (Active Power Setpoint): semantic Action 3 exports as SunPM Action 1 (writable param)
+        assert result.model is not None
+        assert result.model.registers[3].action_code == 3
+        assert result.model.registers[3].is_writable is True
         row4 = lines[4].split(";")
-        assert row4[10] == "3"
+        assert row4[10] == "1"
+
+        exported_csv = tmp_path / "INV_Huawei_SUN2000-100KTL-M1.csv"
+        exported_csv.write_bytes(result.csv_content.encode("utf-8"))
+        assert verify_file_pillars(exported_csv, strict_crlf=True) == (True, [])
 
         # Check evidence report
         assert "abcd1234efgh5678mockhash" in result.evidence_report

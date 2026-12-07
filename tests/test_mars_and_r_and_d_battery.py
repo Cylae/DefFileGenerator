@@ -13,14 +13,14 @@ from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.io_utils import find_definition_file
 
 WORKSPACE_DIR = Path(__file__).resolve().parents[1]
-BIBLE_DIR = r"G:\My Drive\08092026\DEF_PM_R&D"
-HUAWEI_REF = os.path.join(BIBLE_DIR, "INV", "HUAWEI", "INV_HUAWEI_V4.csv")
+BIBLE_DIR = os.environ.get("DEFFILEGEN_RD_BIBLE_DIR", "")
+HUAWEI_REF = os.path.join(BIBLE_DIR, "INV", "HUAWEI", "INV_HUAWEI_V4.csv") if BIBLE_DIR else ""
 
 
 def test_huawei_v4_reference_conformance():
     """Verify that the benchmark reference file INV_HUAWEI_V4.csv validates flawlessly."""
-    if not os.path.exists(HUAWEI_REF):
-        pytest.skip(f"Bible reference file not found at {HUAWEI_REF}")
+    if not HUAWEI_REF or not os.path.exists(HUAWEI_REF):
+        pytest.skip("Optional DEFFILEGEN_RD_BIBLE_DIR reference directory not configured")
 
     gen = Generator()
     report = gen.validate_csv_detailed(HUAWEI_REF, strict=True)

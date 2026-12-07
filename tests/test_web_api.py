@@ -5,15 +5,43 @@ and Duplicates & Quality Dashboard.
 
 import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
+import web.app as web_app_module
+from DefFileGenerator.version_manager import DefinitionVersionControl
 from web.app import app
 
 
 class TestWebApiAndStaticAssets(unittest.TestCase):
     def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        tmp_root = Path(self._tmp.name)
+        src_dir = tmp_root / "defs"
+        src_dir.mkdir()
+        sample_csv = src_dir / "INV_Demo_Model1.csv"
+        sample_csv.write_bytes(
+            b"Modbus;Inverter;Demo;Model1;;;;;;;\r\n"
+            b"1;3;100;U16;;Active Power;P_AC;1.000000;0.000000;W;4\r\n"
+        )
+        self._vc = DefinitionVersionControl(repo_root=tmp_root, store_dir=tmp_root / "history")
+        self._vc.commit(src_dir, message="Initial demo snapshot", author="Test")
+        sample_csv.write_bytes(
+            b"Modbus;Inverter;Demo;Model1;;;;;;;\r\n"
+            b"1;3;100;U16;;Active Power;P_AC;0.100000;0.000000;kW;4\r\n"
+        )
+        self._vc.commit(src_dir, message="Update Active Power scale", author="Test")
+        self._vc_patcher = patch.object(
+            web_app_module, "_get_version_control", return_value=self._vc
+        )
+        self._vc_patcher.start()
         self.client = TestClient(app)
+
+    def tearDown(self) -> None:
+        self._vc_patcher.stop()
+        self._tmp.cleanup()
 
     def test_root_index_contains_new_tabs(self) -> None:
         """Verifies that index.html contains the new tabs, panes, and modal."""
