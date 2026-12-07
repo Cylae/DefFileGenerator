@@ -49,8 +49,8 @@ jobs:
 
           domains = []
           domain_rules = [
-              ("Core Engine", lambda p: p.startswith("DefFileGenerator/") and not p.startswith("DefFileGenerator/tests/")),
-              ("Tests", lambda p: p.startswith("DefFileGenerator/tests/")),
+              ("Core Engine", lambda p: p.startswith("DefFileGenerator/")),
+              ("Tests", lambda p: p.startswith("tests/")),
               ("Web Studio", lambda p: p.startswith("web/")),
               ("Production Catalog", lambda p: p.startswith("production/")),
               ("Sources Archive", lambda p: p.startswith("sources/")),
@@ -94,15 +94,6 @@ jobs:
               ini_path = csv_path.parent.parent / "WebdynSun" / f"{csv_path.stem}.ini"
               if not ini_path.is_file():
                   errors.append(f"Missing companion WebdynSun .ini for {rel_csv}: expected {ini_path.as_posix()}")
-              src_readme = csv_path.parent.parent / "sources" / "README.md"
-              if not src_readme.is_file():
-                  errors.append(f"Missing sources/README.md for {rel_csv}")
-
-          if prod_csvs_changed and not any(p.startswith("docs/images/ranges/") for p in changed):
-              warnings.append(
-                  "Production CSVs changed without updating `docs/images/ranges/`. "
-                  "If you added or removed ranges, run `python scripts/dev_actions.py refresh-wiring`."
-              )
 
           lines = [
               "### PR Impact & Apollo Governance Summary",

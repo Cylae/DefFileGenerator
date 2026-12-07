@@ -1,8 +1,0 @@
-## Historical profile provenance
-
-Recovered the published profile from Git commit `8291c163e4c55049fa7539f8b5e28dddbbb69b7c`. Register and variable content is unchanged.
-
-- CSV source path `production/CarloGavazzi/WM20/MET_CarloGavazzi_WM20.csv`
-- INI source path `production/CarloGavazzi/WM20/MET_CarloGavazzi_WM20.ini`
-- Git CSV blob SHA-256 `1968f3fc70dc1b434917e33a0546a072063a155ab3e6d033e07dd6e009a79548`
-- Git INI blob SHA-256 `f62d1fee68d5332ded0cc523b5fbfe64ce5775900bec6eab0217a889f4a18cee`

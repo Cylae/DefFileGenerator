@@ -1,8 +1,0 @@
-## Historical profile provenance
-
-Recovered the published profile from Git commit `8291c163e4c55049fa7539f8b5e28dddbbb69b7c`. Register and variable content is unchanged.
-
-- CSV source path `production/SolaX/X2/INV_SolaX_X2.csv`
-- INI source path `production/SolaX/X2/INV_SolaX_X2.ini`
-- Git CSV blob SHA-256 `bbad59ae7322e3a88883078161a910643b4fa27e67daa2f373f641292b4494ef`
-- Git INI blob SHA-256 `bf42a70bc2e03652fac95edad761f1511f97891fc819b6cf86a22d83a8d89563`

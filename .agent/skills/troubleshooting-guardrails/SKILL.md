@@ -28,7 +28,7 @@ Consult these battle-tested guardrails before modifying tests, filesystem traver
 
 ## 2. `rglob()` Traversing `sources/` Causing 40s+ Test Stalls
 
-**Symptom**: Scanning `production/`, `Definitions/`, or repo root with `Path.rglob("*.csv")` stalls for 40+ seconds traversing hundreds of megabytes of PDF/XLSX/HTML vendor manuals inside `sources/`.
+**Symptom**: Scanning `production/` or repo root with `Path.rglob("*.csv")` stalls for 40+ seconds traversing vendor manuals inside `sources/`.
 
 **Fix**:
 - Always prune `sources/` when scanning definition trees, or reuse `DefFileGenerator.io_utils`:
@@ -93,7 +93,7 @@ Consult these battle-tested guardrails before modifying tests, filesystem traver
 4. **XSS & API Contract Drift**:
    - Always sanitize interpolated values with `escapeHtml()`, maintain dual-resilience keys between `web/app.py` and `web/static/app.js`, and verify every frontend edit with:
      ```powershell
-     node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js
+     node tests/interface_frontend_contracts.js web/static/app.js
      ```
 
 ---
@@ -148,4 +148,4 @@ Consult these battle-tested guardrails before modifying tests, filesystem traver
 
 **Fix**:
 - Use the `worktree-manager` MCP tools (`worktree_add`, `worktree_remove`, `worktree_prune`) or unsandboxed `git worktree` commands when `.git/` is read-only to the terminal sandbox.
-- Keep all test outputs strictly inside `tmp_path` (`output_root=tmp_path`) so live `production/`, `Definitions/`, and `generated_definitions/` stay clean.
+- Keep all test outputs strictly inside `tmp_path` (`output_root=tmp_path`) so live `production/` stays clean.

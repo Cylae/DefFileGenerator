@@ -6,9 +6,9 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 <p align="center">
   <a href="README.md"><b>README</b></a> •
-  <a href="QUICKSTART.md"><b>Quick Start</b></a> •
-  <a href="DEVELOPER_GUIDE.md"><b>Developer Guide</b></a> •
-  <a href="docs/AUDIT_REPORT.md"><b>Audit Report</b></a>
+  <a href="docs/quickstart.md"><b>Quick Start</b></a> •
+  <a href="docs/development.md"><b>Developer Guide</b></a> •
+  <a href="docs/architecture.md"><b>Architecture</b></a>
 </p>
 
 ## [Unreleased]

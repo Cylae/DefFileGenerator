@@ -5,11 +5,10 @@ on:
     branches: [main]
     paths:
       - "production/**"
-      - "Definitions/**"
       - "sources/**"
       - "docs/**"
       - "scripts/**"
-      - "DefFileGenerator/foxess_definitions_engine.py"
+      - "DefFileGenerator/vendors/foxess.py"
       - "DefFileGenerator/production_governor.py"
       - "DefFileGenerator/webdynsun_ini.py"
       - ".github/workflows/catalog-integrity.yml"
@@ -17,11 +16,10 @@ on:
     branches: [main]
     paths:
       - "production/**"
-      - "Definitions/**"
       - "sources/**"
       - "docs/**"
       - "scripts/**"
-      - "DefFileGenerator/foxess_definitions_engine.py"
+      - "DefFileGenerator/vendors/foxess.py"
       - "DefFileGenerator/production_governor.py"
       - "DefFileGenerator/webdynsun_ini.py"
       - ".github/workflows/catalog-integrity.yml"
@@ -39,7 +37,7 @@ concurrency:
 
 jobs:
   catalog-provenance-and-docs:
-    name: 5-Pillar Catalog, CAS History, Wiring Bijection & Links
+    name: 5-Pillar Catalog, Deduplicated Sources & Docs Links
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -54,7 +52,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev,web]"
 
-      - name: Verify 5-Pillar production catalog, manifest SHA-256, wiring bijection & CAS history
+      - name: Verify 5-Pillar production catalog, manifest SHA-256 & source deduplication
         run: python scripts/dev_actions.py catalog
 
       - name: Verify zero personal workstation paths & zero broken local Markdown links

@@ -48,7 +48,7 @@ jobs:
       - name: Verify Web DOM Parity
         run: python scripts/verify_web_dom.py
       - name: Verify Web Frontend JS Contracts
-        run: node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js
+        run: node tests/interface_frontend_contracts.js web/static/app.js
       - name: Verify wheel contains runtime assets and installs cleanly outside source tree
         if: matrix.python-version == '3.11'
         shell: bash
@@ -82,7 +82,9 @@ jobs:
               packaged_files = archive.namelist()
               missing = sorted(required.difference(packaged_files))
               bundled_tests = sorted(
-                  name for name in packaged_files if name.startswith("DefFileGenerator/tests/")
+                  name
+                  for name in packaged_files
+                  if name.startswith(("tests/", "DefFileGenerator/tests/"))
               )
           if missing:
               raise SystemExit(f"Wheel is missing runtime files: {missing}")
@@ -121,9 +123,9 @@ jobs:
         run: |
           python -W error::RuntimeWarning -m DefFileGenerator.main --version
           python scripts/verify_web_dom.py
-          node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js
+          node tests/interface_frontend_contracts.js web/static/app.js
           python scripts/validate_production.py
       - name: Run Windows core & web regression suite
         shell: pwsh
         run: |
-          python -m pytest -p no:cacheprovider -q DefFileGenerator/tests/test_mission_v9_regressions.py DefFileGenerator/tests/test_version_consistency.py DefFileGenerator/tests/test_build_exe.py DefFileGenerator/tests/test_web.py DefFileGenerator/tests/test_web_discovery.py DefFileGenerator/tests/test_definition_version_control.py
+          python -m pytest -p no:cacheprovider -q tests/test_mission_v9_regressions.py tests/test_version_consistency.py tests/test_build_exe.py tests/test_web.py tests/test_web_discovery.py tests/test_definition_version_control.py

@@ -12,7 +12,6 @@ on:
           - audit-and-duplicates-report
           - refresh-catalog
           - refresh-wiring
-          - regenerate-verified-extensions
       open_pr:
         description: "Open a pull request if repository files changed (never pushes to main)"
         required: false
@@ -63,12 +62,7 @@ jobs:
               ;;
             refresh-wiring)
               python scripts/dev_actions.py refresh-wiring
-              python -m pytest -p no:cacheprovider DefFileGenerator/tests/test_definitions_redundancy.py -v
-              ;;
-            regenerate-verified-extensions)
-              python scripts/generate_verified_extensions.py
-              python scripts/dev_actions.py refresh-catalog
-              python scripts/dev_actions.py refresh-wiring
+              python -m pytest -p no:cacheprovider tests/test_definitions_redundancy.py -v
               ;;
             *)
               echo "Unknown maintenance task: $MAINT_TASK" >&2

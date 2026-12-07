@@ -1,8 +1,0 @@
-## Historical profile provenance
-
-Recovered the published profile from Git commit `8291c163e4c55049fa7539f8b5e28dddbbb69b7c`. Register and variable content is unchanged.
-
-- CSV source path `production/Hoymiles/MICRO/COM_Hoymiles_MICROINVERTER.csv`
-- INI source path `production/Hoymiles/MICRO/COM_Hoymiles_MICROINVERTER.ini`
-- Git CSV blob SHA-256 `2b453185b5aaef90eff733e179109c8838b48f1a63e7ec5828c428550ed5f3d9`
-- Git INI blob SHA-256 `64f4a86ccce4900e8d416c3be2da4044eba8ed844ed832f05e89f159b5eb9948`

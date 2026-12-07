@@ -935,7 +935,7 @@ def consolidate_directory(
                 stats["ini_valid"] += 1
         from DefFileGenerator.versioning import sync_versioning_for_range
 
-        sync_versioning_for_range(range_dir, update_readme=True)
+        sync_versioning_for_range(range_dir, update_readme=False)
 
     if dedup_cross_range:
         stats["cross_range_removed"] = collapse_exact_duplicate_ranges(root_dir)

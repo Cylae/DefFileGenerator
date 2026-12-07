@@ -39,56 +39,29 @@ class ProjectLayout:
         return self.root / "sources"
 
     @property
-    def foxess_bundle(self) -> Path:
-        return self.root / "FoxESS_P3_H3_Pro_Definitions"
-
-    @property
-    def dyness_bundle(self) -> Path:
-        return self.root / "Dyness_DH_Series_Definitions"
-
-    @property
-    def mars_bundle(self) -> Path:
-        return self.root / "MarsRenewable_Definitions"
-
-    @property
-    def x7_bundle(self) -> Path:
-        return self.root / "X7_Definitions"
+    def examples(self) -> Path:
+        return self.root / "examples"
 
     @property
     def catalog_roots(self) -> tuple[Path, ...]:
-        """Return primary, alternate, staging and equipment bundle roots."""
-        return (
-            self.production,
-            self.definitions,
-            self.generated,
-            self.tagged,
-            self.foxess_bundle,
-            self.dyness_bundle,
-            self.mars_bundle,
-            self.x7_bundle,
-        )
+        """Return canonical production catalog root."""
+        return (self.production,)
 
     @property
     def mars_workbook(self) -> Path:
-        return (
-            self.sources
-            / "manuals"
-            / "MarsEnergy"
-            / "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
-        )
+        return self.sources / "MarsEnergy" / "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
 
     @property
     def dyness_protocol(self) -> Path:
-        return self.sources / "manuals" / "Dyness" / "Dyness_DH_Series_Modbus_Protocol_V2.2.csv"
+        return self.sources / "Dyness" / "Dyness_DH_Series_Modbus_Protocol_V2.2.csv"
 
     @property
     def foxess_protocol(self) -> Path:
-        return (
-            self.sources
-            / "manuals"
-            / "FoxESS"
-            / "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf"
-        )
+        return self.sources / "FoxESS" / "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf"
+
+    @property
+    def x7_workbook(self) -> Path:
+        return self.sources / "X7" / "X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta.xlsx"
 
 
 PROJECT_LAYOUT = ProjectLayout(Path(__file__).resolve().parents[1])

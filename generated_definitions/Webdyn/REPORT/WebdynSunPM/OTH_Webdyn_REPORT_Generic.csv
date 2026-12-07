@@ -1,7 +1,0 @@
-Modbus;Other;Webdyn;REPORT Generic;;;;;;;
-1;4;1;U16;;Dernière acquisition;;1.000000;0.000000;GMT;4
-2;4;2;U16;;Puissance instantanée;P_AC;1.000000;0.000000;W;4
-3;4;3;U16;;Energie total produite;E_TOT;1.000000;0.000000;Wh;4
-4;4;4;U16;;Energie journalière produite;E_DAY;1.000000;0.000000;kWh;4
-5;4;5;U16;;Economie d'émission de CO2;;1.000000;0.000000;kg;4
-6;4;6;U16;;Economie d'émission de CO2 journalière;;1.000000;0.000000;kg;4

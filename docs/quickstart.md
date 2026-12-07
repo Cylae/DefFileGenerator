@@ -2,11 +2,10 @@
 
 <p align="center">
   <a href="../README.md"><b>README</b></a> •
-  <a href="../QUICKSTART.md"><b>Beginner Tutorial</b></a> •
   <a href="input-format.md"><b>Input Formats</b></a> •
-  <a href="ARCHITECTURE.md"><b>Architecture</b></a> •
+  <a href="architecture.md"><b>Architecture</b></a> •
   <a href="security.md"><b>Security</b></a> •
-  <a href="audit/VALIDATION.md"><b>Audit Ledger</b></a>
+  <a href="development.md"><b>Development</b></a>
 </p>
 
 ---
@@ -86,13 +85,13 @@ deffilegen train --dir Definitions/ --summary --export-json knowledge.json
 
 ## Equipment lookup and manual evidence
 
-`discover` resolves references against a built-in equipment catalog. It can fetch the catalog's listed source or process a supplied document locally. Try the [synthetic CSV example](../QUICKSTART.md#example-7-check-a-register-map-with-discovery).
+`discover` resolves references against a built-in equipment catalog. It can fetch the catalog's listed source or process a supplied document locally.
 
 ```bash
 deffilegen discover "Sungrow SG110CX" --document register-map.csv --no-ocr --sunspec off -o demo-definition.csv --report demo-evidence.md
 ```
 
-WebdynSunPM export requires `VALIDATED_OFFLINE`. Unknown equipment, unresolved critical fields, and rejected profiles produce diagnostics without a definition. OCR is unavailable in this workflow. The [Classic conversion script](../scripts/generate_classic_definitions.py) is a separate workflow. See the [discovery specification](audit/autonomous-modbus-discovery.md) and [workspace audit](audit/WORKSPACE_AUDIT_2026-12-03.md).
+WebdynSunPM export requires `VALIDATED_OFFLINE`. Unknown equipment, unresolved critical fields, and rejected profiles produce diagnostics without a definition. OCR is unavailable in this workflow. The [Classic vendor engine](../DefFileGenerator/vendors/classic.py) provides programmatic classic profiles, and [`discovery-specification.md`](discovery-specification.md) documents the discovery pipeline contracts.
 
 ---
 

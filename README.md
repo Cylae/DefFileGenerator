@@ -85,17 +85,17 @@ The **v0.5.0** release delivers full runtime optimization, zero-warning CLI exec
   - Unicode `NFKD` accent normalization in semantic vocabulary matching (`réseau` -> `reseau`, `température` -> `temperature`, `réactive` -> `reactive`).
   - Native French Modbus register inference for phase-to-phase voltages (`l1 et l2`, `l2 contre l3` -> `U_AC_L1L2`, `U_AC_L2L3`), grid current (`courant du reseau` -> `I_AC`), per-phase active power (`Puissance L1/L2/L3` -> `P_AC_1/2/3`), internal cabinet temperature (`interieure`/`intérieure` -> `TEMP_INT`), and DC intermediate bus voltage (`circuit intermediaire` -> `U_DC`).
   - Production definitions synchronized with 37 canonical, unique SunPM tags and strict UTF-8 without BOM.
-- 🏭 **Five-Pillar Production Registry Audit Suite & Range Consolidation (`scripts/validate_production.py`, `DefFileGenerator/versioning.py`)**:
-  - Standardized `<Manufacturer>/<Range>/{WebdynSunPM,WebdynSun,sources,VERSIONS.json}` layout. Audit files check headers, one-based indices, address bounds, canonical tags, and UTF-8 encoding without a BOM.
-  - Dynamic SemVer versioning (`VERSIONS.json`), automated `sources/README.md` with technical `NOTES.md` injection, and standardized catalog `README.md` indexes across all roots (`production/`, `Definitions/`, `generated_definitions/`, `tagged_definitions/`).
-- 🏛️ **Engineering audit**. Recorded commands, results, findings and open gates appear in the [workspace audit](docs/audit/WORKSPACE_AUDIT_2026-12-03.md).
+- 🏭 **Single-Source Production Catalog & Deduplicated Sources (`production/`, `sources/`)**:
+  - Standardized `production/<Manufacturer>/<Range>/{WebdynSunPM,WebdynSun,VERSIONS.json}` layout across **1,244 production CSV/INI pairs and 137 manufacturers**. Audit files check headers, one-based indices, address bounds, canonical tags, and UTF-8 encoding without a BOM.
+  - All vendor reference documents are SHA-256 deduplicated in [`sources/`](sources/README.md) (`sources/MANIFEST.json`) and indexed in [`production/SOURCES.md`](production/SOURCES.md).
+- 🏛️ **Engineering architecture & governance**: See [Architecture](docs/architecture.md) and [AGENTS.md](AGENTS.md).
 - 🔋 **Dyness DH-Series Commercial & Industrial BESS Generator**:
   - Full end-to-end parsing of Dyness DH-Series Modbus protocol (V1.0 - V2.2) and automated WebdynSunPM CSV definition generation.
   - Dedicated models: `DH200Y` (Liquid-Cooled 232 kWh, 260 cells, 80 temperature probes), `DH200F` (Air-Cooled 215 kWh, 240 cells, 60 temps), `DH100F` (Air-Cooled 100 kWh, 240 cells, 60 temps), and `DH_Series_Generic` (Universal superset).
   - Integrated subsystem mapping for PCS Modules (Positions #4 and #5), DCDC modules, Liquid cooling loop, AC HVAC units, Fire protection, and ambient sensors.
   - Physical offsets calibrated (-40.0 °C for cell/module temperatures, -3200.0 A for pack current).
 - ⚡ **FoxESS P3 & H3 Pro Commercial Inverter Suite**:
-  - 30 production-grade definition files generated in `FoxESS_P3_H3_Pro_Definitions/` covering P3 Pro, H3 Pro, Common Inverter, Meter, Battery, and All-in-One (1,233 registers).
+  - Production definitions generated under `production/FoxESS/` covering P3 Pro, H3 Pro, P3/H3 Smart Common, EVO, KH, and All-in-One mappings.
 - 🛡️ **Defense-in-Depth CSV Formula Injection (DDE) Neutralization**:
   - Systematic application of `Generator.sanitize_csv_field()` across all definition generator outputs (`dyness_generator.py`, `mars_generator.py`, `def_gen.py`), quoting formulas starting with `=`, `+`, `-`, `@`, `|`, `%` without corrupting legitimate signed numbers (`-40.0`, `+25.0`).
 - 📦 **Package Modularity & Public Python API**:
@@ -176,12 +176,12 @@ To proceed:
 
 ---
 
-### Method 2 — Express Start via `launch_gui.bat` Script
+### Method 2 — Express Start via `scripts/launch_gui.bat` Script
 
 If you downloaded or cloned the project repository on a Windows computer with Python installed:
 
-1. Open the repository root folder in Windows File Explorer.
-2. Double-click the file named **`launch_gui.bat`**.
+1. Open the `scripts/` folder in Windows File Explorer.
+2. Double-click [`scripts/launch_gui.bat`](scripts/launch_gui.bat).
 3. The script automatically checks for an active `.venv` or system Python and launches the native Windows 11 GUI without leaving an empty command prompt window open.
 
 ---
@@ -444,19 +444,19 @@ deffilegen validate sma_def.csv
 deffilegen tag sma_def.csv --category Inverter
 
 # 8. Deep semantic audit (Modbus address overlaps, tag conformity, unit coherence)
-deffilegen audit Definitions/ --strict-overlap
+deffilegen audit production/ --strict-overlap
 
 # 9. Auto-repair definitions (normalize legacy tags, fill known tags, deduplicate)
 deffilegen audit defective_def.csv --fix -o sanitized_def.csv
 
 # 10. Generate comprehensive technical Markdown / JSON reports
-deffilegen report Definitions/ -o AUDIT_REPORT.md --json metrics.json
+deffilegen report production/ -o AUDIT_REPORT.md --json metrics.json
 
 # 11. Train semantic knowledge base from definition datasets (CSV, Excel workbooks, INI profiles, XML tables)
-deffilegen train --dir Definitions/ --include-all --summary --export-json learned_knowledge.json
+deffilegen train --dir production/ --include-all --summary --export-json learned_knowledge.json
 ```
 
-The [synthetic register map in the quick start](QUICKSTART.md#example-7-check-a-register-map-with-discovery) supplies `register-map.csv`. Discovery can retrieve a source listed in its built-in catalog or process a supplied document locally. Export requires `VALIDATED_OFFLINE` and supports WebdynSunPM. Unknown equipment, unresolved critical fields, and rejected profiles produce diagnostics without a definition. Scanned PDFs require external OCR. The [Classic conversion script](scripts/generate_classic_definitions.py) offers a separate workflow. See the [discovery specification](docs/audit/autonomous-modbus-discovery.md).
+See the [Quickstart Guide](docs/quickstart.md) for end-to-end CLI examples and sample inputs in [`examples/`](examples/). Discovery can retrieve a source listed in its built-in catalog or process a supplied document locally. Export requires `VALIDATED_OFFLINE` and supports WebdynSunPM. Unknown equipment, unresolved critical fields, and rejected profiles produce diagnostics without a definition. Scanned PDFs require external OCR. The [Classic vendor module](DefFileGenerator/vendors/classic.py) provides classic generator profiles, and the [discovery specification](docs/discovery-specification.md) details offline contracts.
 
 Batch scans match extensions case-insensitively and include JSON. A failure in any input yields exit code `1` and leaves successful outputs available.
 
@@ -619,7 +619,7 @@ The **Technical Report Generator** (`DefFileGenerator/report_generator.py`) prov
 
 ```powershell
 # Generate a Markdown report for a single definition or full directory:
-deffilegen report Definitions/ -o docs/RAPPORT_TECHNIQUE.md --json metrics.json
+deffilegen report production/ -o TECHNICAL_REPORT.md --json metrics.json
 ```
 
 ### Audited Quality Indicators:
@@ -633,21 +633,19 @@ deffilegen report Definitions/ -o docs/RAPPORT_TECHNIQUE.md --json metrics.json
 
 ## 🔋 Industrial Equipment Suites (Mars Renewable, FoxESS & Dyness BESS)
 
-DefFileGenerator includes specialized industrial generators for utility-scale solar and BESS (Battery Energy Storage Systems):
+DefFileGenerator includes specialized industrial generators under [`DefFileGenerator/vendors/`](DefFileGenerator/vendors/) for utility-scale solar and BESS (Battery Energy Storage Systems):
 
-### 1. Mars Renewable BESS Local Controller V7.0 (`DefFileGenerator/mars_generator.py`)
+### 1. Mars Renewable BESS Local Controller V7.0 ([`DefFileGenerator/vendors/mars.py`](DefFileGenerator/vendors/mars.py))
 Generates standardized Webdyn definition architectures for multi-megawatt battery containers:
 - **Slave 1 (Local Controller Base)**: Liquid cooling, HVAC, PCS, and fire suppression telemetry.
 - **Slave 247 (EMS Energy Management System)**: System overview read telemetry (FC04) and EMS power dispatch writes (FC03).
 - **Slave N (Rack & Cell Hierarchy)**: High-granularity monitoring of battery racks and up to 1,000 individual cell voltages/temperatures.
 - **All-in-One Generator**: Complete unified definition linking PV, BESS, Inverters, and Substation Meters.
-- Full Report: [`docs/RAPPORT_TECHNIQUE_MARS_RENEWABLE.md`](docs/RAPPORT_TECHNIQUE_MARS_RENEWABLE.md).
 
-### 2. FoxESS P3 & H3 Pro Hybrid Storage Inverters (`generate_foxess_definitions.py`)
-Generates production-grade definition mappings for three-phase commercial hybrid inverters:
-- Full Report: [`docs/RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md`](docs/RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md).
+### 2. FoxESS P3 & H3 Pro Hybrid Storage Inverters ([`DefFileGenerator/vendors/foxess.py`](DefFileGenerator/vendors/foxess.py))
+Generates unified production definitions under `production/FoxESS/` for `P3 Pro`, `H3 Pro`, `P3/H3 Smart Common`, `EVO`, and `KH` inverter/BESS ranges from the official V1.05.05.00 protocol in [`sources/FoxESS/`](sources/FoxESS/).
 
-### 3. Dyness DH-Series Commercial & Industrial BESS (`DefFileGenerator/dyness_generator.py` & `generate_dyness_definitions.py`)
+### 3. Dyness DH-Series Commercial & Industrial BESS ([`DefFileGenerator/vendors/dyness.py`](DefFileGenerator/vendors/dyness.py))
 Generates verified WebdynSunPM definitions for Dyness Commercial & Industrial BESS platforms:
 - **DH200Y (Liquid-Cooled 232 kWh)**: Full telemetry with 260 individual cell voltages (0.001 V) and 80 cell temperature sensors (-40 °C physical offset), PCS Position #4, and liquid cooling chiller loop.
 - **DH200F (Air-Cooled 215 kWh)**: High-voltage architecture with 240 cell voltages, 60 cell temperatures, PCS Position #5, DCDC modules, and AC HVAC unit.
@@ -656,25 +654,13 @@ Generates verified WebdynSunPM definitions for Dyness Commercial & Industrial BE
 
 ---
 
-## 🏛️ Apollo-Standard Engineering Architecture & Ledgers
+## 🏛️ Apollo-Standard Engineering Constitution
 
-This repository is governed by the **Apollo-Standard Autonomous Constitution** (`AGENTS.md` and `MASTER_CODEX_MISSION.md`). Engineering changes adhere to strict evidence-based invariants:
+This repository is governed by [`AGENTS.md`](AGENTS.md). Engineering changes adhere to strict evidence-based invariants:
 
 > [!IMPORTANT]
 > **Mandatory Network Storage Policy:**  
 > Treat `\\WDN-FILES.WEBDYN.COM` strictly as a read-only equipment library. Never create, modify, overwrite, move, or delete files or folders on the shared network storage; store generated files and working copies locally.
-
-### Durable Engineering Audit Ledgers (`docs/audit/`):
-- 📋 **[`docs/audit/PLAN.md`](docs/audit/PLAN.md)**: Master engineering mission plan, phases, and milestone verification.
-- 🗺️ **[`docs/audit/REVIEW_MATRIX.md`](docs/audit/REVIEW_MATRIX.md)** documents review scope, domain hazards, and test coverage.
-- 🔍 **[`docs/audit/FINDINGS.md`](docs/audit/FINDINGS.md)**: Traceable defect ledger (`FIND-001` through `FIND-043`) with root causes and closure evidence.
-- 🛡️ **[`docs/audit/VALIDATION.md`](docs/audit/VALIDATION.md)**: Gate results across linting, strict typing, security, build, and test coverage.
-- ⚡ **[`docs/audit/PERFORMANCE.md`](docs/audit/PERFORMANCE.md)**: Benchmarks documenting an 81.3% test collection acceleration (2.50s) and memory profiling.
-- 🤝 **[`docs/audit/HANDOFF.md`](docs/audit/HANDOFF.md)**: Operational handoff, reproducible commands, and production maintenance instructions.
-
-### Cross-Platform Audit Ledger Bootstrap Scripts:
-- **Windows**: [`scripts/bootstrap.ps1`](scripts/bootstrap.ps1) — initializes the `docs/audit/` durable ledger files if missing.
-- **Linux/macOS**: [`scripts/bootstrap.sh`](scripts/bootstrap.sh) — initializes the `docs/audit/` durable ledger files if missing.
 
 ---
 
@@ -834,7 +820,7 @@ uv run mypy DefFileGenerator web
 
 # 6. Production 5-Pillar audit & Web Frontend JS contracts:
 .\.venv\Scripts\python.exe scripts/validate_production.py
-node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js
+node tests/interface_frontend_contracts.js web/static/app.js
 
 # 7. Build distribution package:
 .\.venv\Scripts\python.exe -m pip wheel . --no-deps --wheel-dir dist
@@ -846,61 +832,44 @@ node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js
 
 | Guide | Description |
 |---|---|
-| 📖 **[`QUICKSTART.md`](QUICKSTART.md)** | Practical walkthrough with real-world manufacturer file conversions (GoodWe, SMA, ABB). |
+| 📖 **[`docs/quickstart.md`](docs/quickstart.md)** | Quickstart cheatsheet and CLI reference with real-world conversions. |
 | 📋 **[`docs/input-format.md`](docs/input-format.md)** | Technical reference for input columns, BITS compound rules, and data types. |
-| 🏛️ **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** | Global system architecture, 5 functional domains taxonomy, data-flow diagrams, and governance rules. |
-| 🔌 **[`docs/WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md`](docs/WEBDYNSUNPM_WIRING_AND_DEPLOYMENT_GUIDE.md)** | Complete WebdynSunPM hardware wiring guide (`Tx-/Tx+/Rx-/Rx+/Ω`), multi-bus RS-485, TCP, and field troubleshooting. |
-| 🗺️ **[`docs/WIRING_DIAGRAMS_CATALOG.md`](docs/WIRING_DIAGRAMS_CATALOG.md)** | Complete catalog of **21 HD CAD wiring plates** + **1,244 per-range topology diagrams** covering meters, weather/soiling sensors, inverters, EVSE, gateways `:502`, and BESS. |
-| 📚 **[`docs/MANUFACTURERS_SOURCES_CATALOG.md`](docs/MANUFACTURERS_SOURCES_CATALOG.md)** | Authoritative source provenance catalog covering **100% of all 137 manufacturers** (`1,244` ranges) linked to `sources/MANIFEST.json` (`112` SHA-256 archived documents) and `production/SOURCES.md`. |
-| ⚙️ **[`docs/GITHUB_ACTIONS_AND_DEV_WORKFLOWS.md`](docs/GITHUB_ACTIONS_AND_DEV_WORKFLOWS.md)** | Complete guide to all **9 GitHub Actions CI/CD workflows**, Dependabot, Issue/PR templates, and the local [`scripts/dev_actions.py`](scripts/dev_actions.py) runner. |
-| 🧭 **[`docs/ROADMAP_NEXT_ACTIONS.md`](docs/ROADMAP_NEXT_ACTIONS.md)** | Prioritized next engineering actions and release milestones (`v0.6.0` → `v1.0.0`). |
-| 🗂️ **[`docs/PROJECT_ORGANIZATION.md`](docs/PROJECT_ORGANIZATION.md)** | Uniform `<Manufacturer>/<Range>/{WebdynSunPM, WebdynSun, sources, VERSIONS.json}` spec & `.csv`/`.ini` formats. |
-| 🗺️ **[`docs/DIRECTORY_TAXONOMY.md`](docs/DIRECTORY_TAXONOMY.md)** | Detailed repository layout mapping and purpose of every directory. |
-| **[Discovery specification](docs/audit/autonomous-modbus-discovery.md)** | Current scope, future integration contracts, and acceptance rules. |
-| **[Workspace audit](docs/audit/WORKSPACE_AUDIT_2026-12-03.md)** | Findings, compatibility checks, and executed evidence for the audited workspace. |
-| ☀️ **[`docs/KIPP_ZONEN_ECOSYSTEM_GUIDE.md`](docs/KIPP_ZONEN_ECOSYSTEM_GUIDE.md)** | Complete Kipp & Zonen wiring (`SMP10` 8-wire cable, `RT1`, `DustIQ`) & RS-485 (`19200 8E1`) reference. |
+| 🏛️ **[`docs/architecture.md`](docs/architecture.md)** | Global system architecture, data-flow diagrams, and governance rules. |
+| 💻 **[`docs/development.md`](docs/development.md)** | Developer setup, quality assurance commands, and contribution guidelines. |
+| 📦 **[`production/README.md`](production/README.md)** | Canonical production catalog index across 137 manufacturers (`1,244` ranges). |
+| 📚 **[`sources/README.md`](sources/README.md)** | Deduplicated vendor source archive indexed by `sources/MANIFEST.json` and [`production/SOURCES.md`](production/SOURCES.md). |
+| 🔌 **[`docs/wiring-guide.md`](docs/wiring-guide.md)** | Complete WebdynSunPM hardware wiring guide (`Tx-/Tx+/Rx-/Rx+/Ω`), multi-bus RS-485, TCP, and [`docs/images/`](docs/images/) HD atlas. |
+| ⚙️ **[`docs/ci-workflows.md`](docs/ci-workflows.md)** | Guide to GitHub Actions CI/CD workflows and the local [`scripts/dev_actions.py`](scripts/dev_actions.py) runner. |
+| 🔎 **[`docs/discovery-specification.md`](docs/discovery-specification.md)** | Autonomous Modbus discovery scope, intermediate representation, and acceptance rules. |
 | 🛡️ **[`docs/security.md`](docs/security.md)** | In-depth security model, CSV injection defense, and automation protections. |
-| 📑 **[`docs/WEBDYN_TAGS_REFERENCE.md`](docs/WEBDYN_TAGS_REFERENCE.md)** | Official SunPM tag dictionary & supervisory telemetry reference. |
-| 🔋 **[`docs/RAPPORT_TECHNIQUE_MARS_RENEWABLE.md`](docs/RAPPORT_TECHNIQUE_MARS_RENEWABLE.md)** | Technical report on Mars Renewable BESS Local Controller V7.0 definition generation. |
-| ⚡ **[`docs/RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md`](docs/RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md)** | Technical report on FoxESS P3/H3 Pro Inverters & Storage integration (see also [`docs/FOXESS_RANGE_ARBITRATION.md`](docs/FOXESS_RANGE_ARBITRATION.md)). |
-| 📊 **[`docs/RAPPORT_AUDIT_DOCUMENTS_TECHNIQUES_WEBDYN.md`](docs/RAPPORT_AUDIT_DOCUMENTS_TECHNIQUES_WEBDYN.md)** | Detailed audit of technical vendor documentation conversions. |
-| 📋 **[`docs/audit/PLAN.md`](docs/audit/PLAN.md)** | Apollo engineering plan, phases, and milestone tracking. |
-| 🗺️ **[`docs/audit/REVIEW_MATRIX.md`](docs/audit/REVIEW_MATRIX.md)** | Codebase file review matrix and verification mapping. |
-| 🔍 **[`docs/audit/FINDINGS.md`](docs/audit/FINDINGS.md)** | Durable defect and remediation ledger (`FIND-001` through `FIND-043`). |
-| 🛡️ **[`docs/audit/VALIDATION.md`](docs/audit/VALIDATION.md)** | Verification gate results, commands, and outputs. |
-| ⚡ **[`docs/audit/PERFORMANCE.md`](docs/audit/PERFORMANCE.md)** | Performance benchmarks and test collection optimization. |
-| 🤝 **[`docs/audit/HANDOFF.md`](docs/audit/HANDOFF.md)** | Operational handoff and maintenance documentation. |
+| 📑 **[`docs/tags-reference.md`](docs/tags-reference.md)** | Official SunPM tag dictionary & supervisory telemetry reference. |
+| 🛠️ **[`scripts/README.md`](scripts/README.md)** | Maintenance, validation, catalog generation, and launcher scripts reference. |
 | 📜 **[`AGENTS.md`](AGENTS.md)** | Apollo-Standard Autonomous Engineering Constitution. |
-| 🎯 **[`MASTER_CODEX_MISSION.md`](MASTER_CODEX_MISSION.md)** | Full Codex Apollo mission contract and authority mandate. |
 | 📝 **[`CHANGELOG.md`](CHANGELOG.md)** | Chronological history of releases, performance improvements, and fixes. |
 
 ---
 
 ## 📂 Repository Structure
 
-Each catalog groups entries by manufacturer and equipment range. The ABB M2M range illustrates how WebdynSunPM and WebdynSun files sit alongside source references and version metadata.
+Each canonical equipment range sits once in `production/<Manufacturer>/<Range>/`, while deduplicated source documents sit once in `sources/<Manufacturer>/`.
 
 ```text
 DefFileGenerator/
-├── production/                    # Production catalog
-│   └── ABB/M2M/
-│       ├── WebdynSunPM/MET_ABB_M2M_Generic.csv
-│       ├── WebdynSun/MET_ABB_M2M_Generic.ini
-│       ├── sources/README.md       # Source references and any retained documents
-│       └── VERSIONS.json          # Range version metadata
-├── Definitions/                   # Reference catalog
-├── generated_definitions/         # Generated catalog
-├── tagged_definitions/            # Tag-enriched catalog
-├── *_Definitions/                  # Dedicated equipment bundles
-├── definitions_history/            # Definition version history
-├── sources/                        # Shared local source collection and manifest
-├── DefFileGenerator/               # Python application, domain code, and tests
-├── scripts/                        # Build, generation, and maintenance utilities
-├── web/                            # FastAPI app and static browser UI
-└── docs/                           # Guides, architecture, and audit evidence
+├── DefFileGenerator/               # Core Python package
+│   ├── vendors/                    # 18 manufacturer-specific generators & engines
+│   ├── sunspec/                    # SunSpec PICS/model tooling
+│   ├── discovery/                  # Modbus discovery & evidence scaffold
+│   └── ...                         # Extractor, normalizer, validator, versioning, CLI & GUI
+├── web/                            # FastAPI Web Studio backend & static frontend (`web/static/`)
+├── tests/                          # Automated unit, vendor, CLI, web & E2E tests
+├── production/                     # Canonical certified catalog (`<Mfg>/<Range>/{WebdynSunPM,WebdynSun,VERSIONS.json}`)
+├── sources/                        # Deduplicated vendor source manuals & `MANIFEST.json`
+├── examples/                       # Sample register maps, templates & canonical tag workbook
+├── scripts/                        # Maintenance, validation, catalog & Windows launcher scripts
+└── docs/                           # Guides, specs, references & 21 HD wiring diagrams (`docs/images/`)
 ```
 
-Exact historical model profiles retain their published filenames under `Legacy_*` ranges. Their paired definitions and Git provenance travel with each range. [Directory taxonomy](docs/DIRECTORY_TAXONOMY.md) · [Architecture](docs/ARCHITECTURE.md)
+Exact historical model profiles retain their published filenames under `production/<Manufacturer>/Legacy_*` ranges alongside `VERSIONS.json`. [Architecture](docs/architecture.md) · [Production Catalog](production/README.md)
 
 ---
 

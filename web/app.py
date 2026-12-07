@@ -1283,19 +1283,23 @@ def get_library(
     definitions_dir = str(layout.definitions)
     production_dir = str(layout.production)
 
-    # Strictly preserve monkeypatch compatibility for tests checking Definitions absence
-    if not os.path.exists(definitions_dir):
-        return []
-
-    target_dir = (
-        production_dir
-        if (source == "production" and os.path.exists(production_dir))
-        else definitions_dir
-    )
-    if not os.path.exists(target_dir):
+    if source == "production":
+        if os.path.exists(production_dir):
+            target_dir = production_dir
+            source_name = "production"
+        elif os.path.exists(definitions_dir):
+            target_dir = definitions_dir
+            source_name = "definitions"
+        else:
+            return []
+    elif os.path.exists(definitions_dir):
         target_dir = definitions_dir
-
-    source_name = "production" if target_dir == production_dir else "definitions"
+        source_name = "definitions"
+    elif os.path.exists(production_dir):
+        target_dir = production_dir
+        source_name = "production"
+    else:
+        return []
     all_items = _get_directory_catalog(target_dir, source_name)
 
     query_str = q.lower().strip() if q else None

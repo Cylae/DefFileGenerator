@@ -1,8 +1,0 @@
-## Historical profile provenance
-
-Recovered the published profile from Git commit `8291c163e4c55049fa7539f8b5e28dddbbb69b7c`. The register and variable content is unchanged.
-
-- CSV source path `production/Sungrow/SG_Series/INV_Sungrow_SG_Series.csv`
-- INI source path `production/Sungrow/SG_Series/INV_Sungrow_SG_Series.ini`
-- Git CSV blob SHA-256 `28071df380a595a70235519459fafeafdf4253b05d67bd265c9b63f832768db6`
-- Git INI blob SHA-256 `76d9569eec5603e2b872091c5981e7f664632cca397eeb4d2061562df24a8ff1`

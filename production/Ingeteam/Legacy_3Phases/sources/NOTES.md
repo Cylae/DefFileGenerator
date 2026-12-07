@@ -1,8 +1,0 @@
-## Historical profile provenance
-
-Recovered the published profile from Git commit `8291c163e4c55049fa7539f8b5e28dddbbb69b7c`. Register and variable content is unchanged.
-
-- CSV source path `production/Ingeteam/3Phases/INV_Ingeteam_3Phases.csv`
-- INI source path `production/Ingeteam/3Phases/INV_Ingeteam_3Phases.ini`
-- Git CSV blob SHA-256 `b7ae9e023884386ec7ca5f394ed82a324f6212ff67a68889cb7be60c0afe5abb`
-- Git INI blob SHA-256 `aecf7ebb859276d9d1caa1ed867a45522f7d7fc39ed2ba658ee692b763e3bbea`

@@ -2,10 +2,10 @@
 
 <p align="center">
   <a href="../README.md"><b>README</b></a> •
-  <a href="../DEVELOPER_GUIDE.md"><b>Developer Guide</b></a> •
-  <a href="ARCHITECTURE.md"><b>Architecture</b></a> •
+  <a href="quickstart.md"><b>Quickstart</b></a> •
+  <a href="architecture.md"><b>Architecture</b></a> •
   <a href="security.md"><b>Security</b></a> •
-  <a href="AUDIT_REPORT.md"><b>Audit Report</b></a>
+  <a href="ci-workflows.md"><b>CI Workflows</b></a>
 </p>
 
 ---
@@ -57,8 +57,8 @@ The wheel includes `generate_webdyn_def` and `doc_to_webdyn`, the CLI entry poin
 
 - **Deterministic & Network-Free**: All unit tests must execute deterministically without requiring internet or external server access.
 - **End-to-End Pipelines**: Integration tests must cover the complete flow: document extraction $\rightarrow$ heuristic mapping $\rightarrow$ data normalization $\rightarrow$ overlap checks $\rightarrow$ atomic writing.
-- **Regression Invariance**: Every bug fix must introduce a minimal reproducing test case in [`DefFileGenerator/tests/`](../DefFileGenerator/tests/).
-- **Stress & Benchmark Testing**: Benchmark suites evaluate performance on large register maps (5,000+ registers) using [`scripts/test_batteries/stress_test_gen.py`](../scripts/test_batteries/stress_test_gen.py).
+- **Regression Invariance**: Every bug fix must introduce a minimal reproducing test case in [`tests/`](../tests/).
+- **Stress & Benchmark Testing**: Benchmark suites evaluate performance on large register maps (5,000+ registers) via [`scripts/dev_actions.py`](../scripts/dev_actions.py) (`python scripts/dev_actions.py stress`).
 - **Dead-Code Auditing**: Run `vulture` periodically to detect dead code and unused imports:
   ```bash
   vulture DefFileGenerator web build_exe.py generate_webdyn_def.py --min-confidence 80

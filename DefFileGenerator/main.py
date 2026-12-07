@@ -407,7 +407,7 @@ def audit_command(args: argparse.Namespace) -> None:
         auto_fix_definition_file,
     )
 
-    target = getattr(args, "target", "Definitions")
+    target = getattr(args, "target", "production")
     strict = getattr(args, "strict", False)
     strict_overlap = getattr(args, "strict_overlap", False)
     do_fix = getattr(args, "fix", False)
@@ -530,7 +530,7 @@ def train_command(args: argparse.Namespace) -> None:
     """
     from DefFileGenerator.knowledge_miner import train_knowledge_from_definitions
 
-    definitions_dir = getattr(args, "dir", "Definitions")
+    definitions_dir = getattr(args, "dir", "production")
     export_json = getattr(args, "export_json", None)
     summary = getattr(args, "summary", False)
     include_all = getattr(args, "include_all", False)
@@ -1247,7 +1247,7 @@ def report_command(args: argparse.Namespace) -> None:
         generate_single_definition_report,
     )
 
-    target = getattr(args, "target", "tagged_definitions")
+    target = getattr(args, "target", "production")
     output = getattr(args, "output", None)
     json_path = getattr(args, "json", None)
 
@@ -1708,8 +1708,8 @@ def _run_cli(argv: list[str] | None = None) -> None:
     parser_report.add_argument(
         "target",
         nargs="?",
-        default="tagged_definitions",
-        help="Definition file or directory to generate report for (default: tagged_definitions)",
+        default="production",
+        help="Definition file or directory to generate report for (default: production)",
     )
     parser_report.add_argument("-o", "--output", help="Output Markdown report path")
     parser_report.add_argument(
@@ -1743,8 +1743,8 @@ def _run_cli(argv: list[str] | None = None) -> None:
     parser_audit.add_argument(
         "target",
         nargs="?",
-        default="Definitions",
-        help="Definition file or directory to audit (default: Definitions)",
+        default="production",
+        help="Definition file or directory to audit (default: production)",
     )
     parser_audit.add_argument("--strict", action="store_true", help="Treat warnings as errors")
     parser_audit.add_argument(
@@ -1821,8 +1821,8 @@ def _run_cli(argv: list[str] | None = None) -> None:
     add_common_flags(parser_train)
     parser_train.add_argument(
         "--dir",
-        default="Definitions",
-        help="Directory containing definition files (default: Definitions)",
+        default="production",
+        help="Directory containing definition files (default: production)",
     )
     parser_train.add_argument("--export-json", help="Export learned knowledge to a JSON file")
     parser_train.add_argument(

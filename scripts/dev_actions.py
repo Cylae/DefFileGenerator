@@ -66,11 +66,11 @@ ACTION_DESCRIPTIONS: list[tuple[str, str]] = [
     ("list", "Display all available developer actions and their purpose"),
     ("quick", "Run fast pre-commit gates (verify_all.py --quick)"),
     ("full", "Run full 11-gate verification suite (verify_all.py --full)"),
-    ("catalog", "Verify 5-Pillar production catalog, CAS history, wiring bijection & manifest"),
+    ("catalog", "Verify 5-Pillar production catalog, deduplicated sources & manifest"),
     ("docs-audit", "Check 0 personal workstation paths and 0 broken local Markdown links"),
     ("security", "Run Bandit security scan, pip check, and GitHub workflow security hygiene"),
-    ("stress", "Run torture/gigantic/stress batteries + SemanticValidator & catalog benchmarks"),
-    ("refresh-catalog", "Rebuild CATALOG.json, MANIFEST.json, SOURCES.md & 137-vendor catalog"),
+    ("stress", "Run Generator & SemanticValidator throughput benchmarks + 5-Pillar catalog timing"),
+    ("refresh-catalog", "Rebuild CATALOG.json, MANIFEST.json, SOURCES.md & verify production"),
     ("refresh-wiring", "Regenerate all per-range topology PNGs (and optional --plates HD atlas)"),
     ("scaffold-range", "Create an Apollo-compliant <Manufacturer>/<Range>/ skeleton"),
     ("bump-version", "Atomically synchronize package version across _version.py & pyproject.toml"),
@@ -127,8 +127,6 @@ def cmd_full(_args: argparse.Namespace) -> int:
 
 
 def cmd_catalog(_args: argparse.Namespace) -> int:
-    from DefFileGenerator.version_manager import DefinitionVersionControl
-
     rc_val = _run([sys.executable, "scripts/validate_production.py"])
     if rc_val != 0:
         return rc_val
@@ -143,32 +141,20 @@ def cmd_catalog(_args: argparse.Namespace) -> int:
                 "no:cacheprovider",
                 "--basetemp",
                 str(Path(tmp_dir) / "pytest"),
-                "DefFileGenerator/tests/test_definitions_redundancy.py",
-                "DefFileGenerator/tests/test_x7_definitions.py",
-                "DefFileGenerator/tests/test_foxess_layout_validator.py",
-                "DefFileGenerator/tests/test_paired_catalog_metadata.py",
+                "tests/test_definitions_redundancy.py",
+                "tests/test_x7_definitions.py",
+                "tests/test_foxess_layout_validator.py",
+                "tests/test_paired_catalog_metadata.py",
                 "-v",
             ]
         )
     if rc_tests != 0:
         return rc_tests
 
-    vc = DefinitionVersionControl(repo_root=REPO_ROOT)
-    integrity = vc.verify_integrity()
-    print(f"[CAS] Integrity report: {integrity}")
-    if (
-        integrity.get("corrupted_blobs")
-        or integrity.get("missing_blobs")
-        or integrity.get("dangling_parents")
-    ):
-        print("[FAIL] CAS definition history integrity check failed!", file=sys.stderr)
-        return 1
-
     prod_csvs = list((REPO_ROOT / "production").glob("*/*/WebdynSunPM/*.csv"))
     vendors = sorted({p.relative_to(REPO_ROOT / "production").parts[0] for p in prod_csvs})
     manifest = json.loads((REPO_ROOT / "sources" / "MANIFEST.json").read_text(encoding="utf-8"))
     hd_plates = list((REPO_ROOT / "docs" / "images").glob("*.png"))
-    range_pngs = list((REPO_ROOT / "docs" / "images" / "ranges").glob("*.png"))
 
     summary = (
         "### Catalog & Provenance Integrity Summary\n\n"
@@ -178,8 +164,6 @@ def cmd_catalog(_args: argparse.Namespace) -> int:
         f"| Manufacturers represented | **{len(vendors)}** | PASS |\n"
         f"| SHA-256 archived source docs (`MANIFEST.json`) | **{manifest.get('total_documents', 0)}** | PASS |\n"
         f"| HD CAD wiring plates (`docs/images/`) | **{len(hd_plates)}** | PASS |\n"
-        f"| Per-range wiring diagrams (`docs/images/ranges/`) | **{len(range_pngs)}** | PASS |\n"
-        f"| CAS valid blobs (`definitions_history/`) | **{integrity.get('valid_blobs_count', 0)}** | PASS |\n"
     )
     print("\n" + summary)
     _append_github_summary(summary)
@@ -211,7 +195,7 @@ def audit_docs_and_paths(root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
             rel_posix = candidate.relative_to(root).as_posix()
             if rel_posix in {
                 "scripts/dev_actions.py",
-                "DefFileGenerator/tests/test_dev_actions_and_workflows.py",
+                "tests/test_dev_actions_and_workflows.py",
             }:
                 continue
             text = candidate.read_text(encoding="utf-8", errors="ignore")
@@ -221,16 +205,14 @@ def audit_docs_and_paths(root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
 
     md_files = [
         root / "README.md",
-        root / "QUICKSTART.md",
-        root / "DEVELOPER_GUIDE.md",
+        root / "AGENTS.md",
         root / "CHANGELOG.md",
         root / "scripts" / "README.md",
         root / "sources" / "README.md",
         root / "production" / "README.md",
         root / "production" / "SOURCES.md",
-        root / "docs" / "images" / "ranges" / "README.md",
         *sorted((root / "docs").glob("*.md")),
-        *sorted((root / "docs" / "audit").glob("*.md")),
+        *sorted((root / ".agent" / "skills").glob("*/SKILL.md")),
     ]
     broken: list[str] = []
     for md in md_files:
@@ -349,6 +331,7 @@ def cmd_security(args: argparse.Namespace) -> int:
 
 
 def cmd_stress(args: argparse.Namespace) -> int:
+    from DefFileGenerator.def_gen import Generator, GeneratorConfig
     from DefFileGenerator.discovery.models import (
         CanonicalEquipmentModel,
         CanonicalRegisterRecord,
@@ -360,19 +343,37 @@ def cmd_stress(args: argparse.Namespace) -> int:
     metrics: dict[str, Any] = {}
     with tempfile.TemporaryDirectory(prefix="dfg_stress_") as tmp_str:
         tmp_dir = Path(tmp_str)
-        for label, module in (
-            ("torture_battery", "scripts.test_batteries.run_torture_battery"),
-            ("gigantic_battery", "scripts.test_batteries.run_gigantic_battery"),
-            ("stress_generator", "scripts.test_batteries.stress_test_gen"),
-        ):
-            t0 = time.perf_counter()
-            rc = _run(
-                [sys.executable, "-m", module, "--output-dir", str(tmp_dir / label)],
-            )
-            elapsed = round(time.perf_counter() - t0, 3)
-            metrics[f"{label}_s"] = elapsed
-            if rc != 0:
-                return rc
+        # Benchmark synthetic Generator throughput (2,000 registers -> CSV + validation)
+        gen = Generator()
+        synth_rows = [
+            {
+                "Address": str(40000 + i),
+                "FC": "3",
+                "Type": "U16",
+                "Name": f"Stress Register {i}",
+                "Unit": "W",
+                "Gain": "1",
+                "Offset": "0",
+                "Action": "4",
+            }
+            for i in range(2000)
+        ]
+        synth_out = tmp_dir / "INV_Stress_2000.csv"
+        t0 = time.perf_counter()
+        gen.write_output_csv(
+            str(synth_out),
+            gen.process_rows(iter(synth_rows)),
+            GeneratorConfig(
+                manufacturer="StressVendor",
+                model="M2000",
+                category="Inverter",
+            ),
+        )
+        rep = gen.validate_csv_detailed(str(synth_out), strict=True, strict_overlap=True)
+        metrics["generator_2000_regs_s"] = round(time.perf_counter() - t0, 3)
+        if not rep.is_valid or rep.register_count != 2000:
+            print(f"[FAIL] Generator stress benchmark invalid: {rep.issues[:3]}", file=sys.stderr)
+            return 1
 
     # Benchmark SemanticValidator at 1,000 and 4,000 registers
     validator = SemanticValidator()
@@ -454,7 +455,6 @@ def cmd_refresh_catalog(_args: argparse.Namespace) -> int:
     for script_cmd in (
         [sys.executable, "scripts/import_and_organize_sources.py"],
         [sys.executable, "scripts/generate_definitions_catalog.py", "--production"],
-        [sys.executable, "scripts/generate_manufacturers_sources_catalog.py"],
         [sys.executable, "scripts/validate_production.py"],
     ):
         rc = _run(script_cmd)
@@ -494,10 +494,8 @@ def scaffold_range(
     range_dir = output_root / manufacturer / range_name
     pm_dir = range_dir / "WebdynSunPM"
     sun_dir = range_dir / "WebdynSun"
-    src_dir = range_dir / "sources"
     pm_dir.mkdir(parents=True, exist_ok=True)
     sun_dir.mkdir(parents=True, exist_ok=True)
-    src_dir.mkdir(parents=True, exist_ok=True)
 
     csv_path = pm_dir / f"{stem}.csv"
     if not csv_path.exists():
@@ -516,29 +514,15 @@ def scaffold_range(
         if not ini_ok:
             raise RuntimeError(f"Failed generating companion INI: {ini_issues}")
 
-    notes_path = src_dir / "NOTES.md"
-    if not notes_path.exists():
-        ref_line = (
-            source_url if source_url else "TBD — attach official manufacturer manual PDF/XLSX"
-        )
-        notes_path.write_text(
-            f"# {manufacturer} {range_name} — Source & Commissioning Notes\n\n"
-            f"- **Official Reference**: {ref_line}\n"
-            "- **Transport / UART / Port**: TBD (verify exact baudrate, framing, or TCP :502)\n"
-            "- **Endianness & Word Order**: TBD (verify ABCD vs CDAB `_W`)\n"
-            "- **Register Base**: TBD (0-based PDU vs 1-based)\n",
-            encoding="utf-8",
-        )
-
-    readme_path = src_dir / "README.md"
-    if not readme_path.exists():
-        readme_path.write_text(
-            f"# Source Evidence — {manufacturer} / {range_name}\n\n"
-            f"- WebdynSunPM definition: `../WebdynSunPM/{stem}.csv`\n"
-            f"- WebdynSun companion: `../WebdynSun/{stem}.ini`\n"
-            "- Technical notes: `./NOTES.md`\n",
-            encoding="utf-8",
-        )
+    if source_url:
+        notes_path = range_dir / "NOTES.md"
+        if not notes_path.exists():
+            notes_path.write_text(
+                f"# {manufacturer} {range_name} — Source Reference\n\n"
+                f"- **Official Reference**: {source_url}\n"
+                f"- Place downloaded source files in `sources/{manufacturer}/`.\n",
+                encoding="utf-8",
+            )
 
     return range_dir
 
@@ -621,7 +605,7 @@ def cmd_bump_version(args: argparse.Namespace) -> int:
                     "no:cacheprovider",
                     "--basetemp",
                     str(Path(tmp_dir) / "pytest"),
-                    "DefFileGenerator/tests/test_version_consistency.py",
+                    "tests/test_version_consistency.py",
                     "-v",
                 ]
             )
@@ -640,8 +624,8 @@ def cmd_release_check(args: argparse.Namespace) -> int:
                 "no:cacheprovider",
                 "--basetemp",
                 str(tmp_dir / "pytest"),
-                "DefFileGenerator/tests/test_version_consistency.py",
-                "DefFileGenerator/tests/test_build_exe.py",
+                "tests/test_version_consistency.py",
+                "tests/test_build_exe.py",
                 "-v",
             ]
         )
@@ -708,7 +692,7 @@ def cmd_release_check(args: argparse.Namespace) -> int:
             if missing:
                 print(f"[FAIL] Wheel missing required runtime files: {missing}", file=sys.stderr)
                 return 1
-            leaked_tests = [n for n in names if n.startswith("DefFileGenerator/tests/")]
+            leaked_tests = [n for n in names if n.startswith(("tests/", "DefFileGenerator/tests/"))]
             if leaked_tests:
                 print(
                     f"[FAIL] Wheel unexpectedly includes tests: {leaked_tests[:5]}", file=sys.stderr

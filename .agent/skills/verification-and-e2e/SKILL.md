@@ -45,16 +45,16 @@ Assume current directory is the repo or worktree root and `PYTHONPATH` is set to
 | **Ruff Format** | `ruff format --check --no-cache .` *(also checks Python fenced blocks in `.md` files)* |
 | **Mypy Strict Check** | `mypy --no-incremental --cache-dir "$env:TEMP\mypy_cache" DefFileGenerator web` *(POSIX: `"${TMPDIR:-/tmp}/mypy_cache"`)* |
 | **Bandit Security** | `bandit -r DefFileGenerator web -ll` |
-| **Frontend JS Contracts** | `node DefFileGenerator/tests/interface_frontend_contracts.js web/static/app.js` |
+| **Frontend JS Contracts** | `node tests/interface_frontend_contracts.js web/static/app.js` |
 | **5-Pillar Production Audit** | `python scripts/validate_production.py` |
-| **Fast Targeted Pytest** | `python -m pytest -p no:cacheprovider DefFileGenerator/tests/test_version_consistency.py DefFileGenerator/tests/test_build_exe.py DefFileGenerator/tests/test_definitions_library.py DefFileGenerator/tests/test_webdynsun_ini.py DefFileGenerator/tests/test_5pillars_strict_certification.py` |
+| **Fast Targeted Pytest** | `python -m pytest -p no:cacheprovider tests/test_version_consistency.py tests/test_build_exe.py tests/test_definitions_library.py tests/test_webdynsun_ini.py tests/test_5pillars_strict_certification.py` |
 | **Full Suite + Coverage** | `python -m pytest -p no:cacheprovider --cov=DefFileGenerator --cov=web --cov-report=term-missing` |
 
 ---
 
 ## 3. Wheel Packaging Verification
 
-Verify the built wheel includes the `web/static/*` assets and root modules while excluding `DefFileGenerator/tests/`:
+Verify the built wheel includes the `web/static/*` assets and root modules while excluding `tests/`:
 
 ```powershell
 python -m pip wheel . --no-deps --wheel-dir "$env:TEMP\wheel_check"

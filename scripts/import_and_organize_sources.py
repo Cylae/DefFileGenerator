@@ -663,22 +663,39 @@ def scan_and_index_sources():
     documents = []
     mfg_counters = {}
 
-    # Traverse sources/
-    # Ignored directories: telemetry, manuals (indexed via canonical paths)
-    for root, _dirs, files in os.walk(SOURCES_DIR):
+    # Traverse canonical deduplicated sources/<Manufacturer>/ hierarchy
+    supported_exts = {
+        ".pdf",
+        ".xlsx",
+        ".xls",
+        ".xlsm",
+        ".csv",
+        ".html",
+        ".htm",
+        ".xml",
+        ".json",
+        ".png",
+    }
+    viewer_asset_dirs = {"images", "scripts", "licence"}
+    dyness_path = ProjectLayout(WORKSPACE_DIR).dyness_protocol
+    dyness_resolved = dyness_path.resolve() if dyness_path.exists() else None
+    seen_shas: set[str] = set()
+
+    for root, dirs, files in os.walk(SOURCES_DIR):
+        dirs[:] = sorted(d for d in dirs if d not in viewer_asset_dirs)
         rel_root = Path(root).relative_to(SOURCES_DIR)
         parts = rel_root.parts
-
-        # Skip telemetry or old manuals dir
-        if parts and parts[0] in ["telemetry", "manuals"]:
+        if not parts:
             continue
 
         for f in sorted(files):
             ext = os.path.splitext(f)[1].lower()
-            if ext not in [".pdf", ".xlsx", ".xls", ".html", ".zip"]:
+            if ext not in supported_exts:
                 continue
 
             file_path = Path(root) / f
+            if dyness_resolved is not None and file_path.resolve() == dyness_resolved:
+                continue
             rel_path = file_path.relative_to(WORKSPACE_DIR).as_posix()
 
             # Determine manufacturer, category, model
@@ -688,23 +705,24 @@ def scan_and_index_sources():
                 model = parts[2]
             elif len(parts) == 2:
                 mfg = parts[0]
-                category = parts[1]
-                model = "General"
-            elif len(parts) == 1:
-                mfg = parts[0]
-                category = "General"
-                model = "General"
+                category = "Telemetry" if parts[1] == "telemetry" else "Protocol"
+                model = parts[1]
             else:
+                mfg = parts[0]
+                category = "Protocol"
+                model = os.path.splitext(f)[0]
+
+            # Compute hash and size (deduplicated)
+            sha = sha256_file(file_path)
+            if sha in seen_shas:
                 continue
+            seen_shas.add(sha)
+            size = file_path.stat().st_size
 
             # ID generation
             mfg_code = mfg[:3].upper()
             mfg_counters[mfg_code] = mfg_counters.get(mfg_code, 0) + 1
             doc_id = f"SRC-{mfg_code}-{mfg_counters[mfg_code]:03d}"
-
-            # Compute hash and size
-            sha = sha256_file(file_path)
-            size = file_path.stat().st_size
 
             # Protocol info
             proto_meta = MFG_PROTOCOL_METADATA.get(
@@ -719,9 +737,7 @@ def scan_and_index_sources():
             )
 
             # Format title
-            title = f.replace("_", " ").replace("-", " ")
-            for e in [".pdf", ".xlsx", ".xls", ".html", ".zip"]:
-                title = title.replace(e, "")
+            title = os.path.splitext(f)[0].replace("_", " ").replace("-", " ")
 
             # Match definitions
             defs = match_definitions(mfg, model, f, mfg_to_files)
@@ -831,17 +847,13 @@ def generate_documentation(documents: list):
         "",
         "## Directory Hierarchy",
         "",
-        "Local vendor inputs consumed directly by the Dyness, FoxESS, MarsEnergy, SMA, Solplanet, CyberPower, and X7 generators live under `sources/manuals/`. Synthetic test fixtures live in [`DefFileGenerator/tests/fixtures/`](../DefFileGenerator/tests/fixtures/).",
+        "Official deduplicated vendor sources live directly under `sources/<Manufacturer>/`. Synthetic test fixtures live in [`tests/fixtures/`](../tests/fixtures/).",
         "",
         "```text",
         "sources/",
-        "├── MANIFEST.json                          # Cryptographic SHA-256 ledger (sizes, protocols, mappings)",
-        "├── README.md                              # Source archive guide and full inventory",
-        "├── manuals/<Manufacturer>/                # Direct generator inputs (Dyness, FoxESS, MarsEnergy, X7, etc.)",
-        "└── <Manufacturer>/                        # Vendor archive (ABB, CarloGavazzi, Huawei, SMA, Sungrow, ...)",
-        "    └── <Category>/                        # Inverter, Meter, Battery, EVCharger, Gateway, Logger, Sensor",
-        "        └── <Range_or_Model>/              # Equipment family (EM530_EM540, SUN2000, Core1_STP50, ...)",
-        "            └── <Document>                 # Official PDF, XLSX/XLS, CSV, or HTML parameter export",
+        "├── MANIFEST.json          # Cryptographic SHA-256 ledger (sizes, protocols, mappings)",
+        "├── README.md              # Source archive guide and full inventory",
+        "└── <Manufacturer>/        # Deduplicated canonical vendor manuals, tables & specs",
         "```",
         "",
         "---",
@@ -979,7 +991,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 
 - **Full traceability matrix**: [`production/SOURCES.md`](./SOURCES.md)
 - **Machine-readable production catalog**: [`production/CATALOG.json`](./CATALOG.json)
-- **Hardware wiring diagrams catalog**: [`docs/WIRING_DIAGRAMS_CATALOG.md`](../docs/WIRING_DIAGRAMS_CATALOG.md)
+- **Hardware wiring guide**: [`docs/wiring-guide.md`](../docs/wiring-guide.md)
 
 | Manufacturer | Categories | Indexed Sources | Linked Definitions |
 |---|---|:---:|:---:|

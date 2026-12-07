@@ -46,10 +46,10 @@ jobs:
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'full' }}
         run: |
           python -m pytest -p no:cacheprovider -v \
-            DefFileGenerator/tests/test_robustness.py \
-            DefFileGenerator/tests/test_opt_core.py \
-            DefFileGenerator/tests/test_dyness_fuzzer.py \
-            DefFileGenerator/tests/test_web_catalog_cache.py
+            tests/test_robustness.py \
+            tests/test_opt_core.py \
+            tests/test_dyness_fuzzer.py \
+            tests/test_web_catalog_cache.py
 
       - name: Upload benchmark metrics artifact
         uses: actions/upload-artifact@v7

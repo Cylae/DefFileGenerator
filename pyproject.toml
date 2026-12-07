@@ -55,14 +55,14 @@ py-modules = ["generate_webdyn_def", "doc_to_webdyn"]
 
 [tool.setuptools.packages.find]
 include = ["DefFileGenerator*", "web*"]
-exclude = ["DefFileGenerator.tests*"]
+exclude = ["tests*"]
 
 [tool.setuptools.package-data]
 DefFileGenerator = ["dataset_knowledge.json"]
 web = ["static/*"]
 
 [tool.pytest.ini_options]
-testpaths = ["DefFileGenerator/tests"]
+testpaths = ["tests"]
 addopts = "-ra"
 
 [tool.ruff]
@@ -99,6 +99,8 @@ module = [
   "DefFileGenerator.discovery.*",
   "DefFileGenerator.sunspec",
   "DefFileGenerator.sunspec.*",
+  "DefFileGenerator.vendors",
+  "DefFileGenerator.vendors.*",
 ]
 disallow_any_generics = true
 disallow_subclassing_any = true
@@ -130,9 +132,9 @@ module = [
 ignore_missing_imports = true
 
 [tool.coverage.run]
-source = ["DefFileGenerator"]
+source = ["DefFileGenerator", "web"]
 branch = true
-omit = ["DefFileGenerator/tests/*"]
+omit = ["tests/*"]
 
 [tool.coverage.report]
 show_missing = true

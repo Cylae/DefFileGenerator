@@ -14,11 +14,6 @@ from DefFileGenerator.def_gen import (
     ValidationReport,
     WebdynDefConfig,
 )
-from DefFileGenerator.dyness_generator import (
-    DynessDefinitionGenerator,
-    DynessProtocolParser,
-    generate_dyness_definitions,
-)
 from DefFileGenerator.excel_modbus_extractor import (
     ExcelModbusExtractor,
     extract_excel_modbus,
@@ -53,6 +48,11 @@ from DefFileGenerator.report_generator import (
     export_report_json,
     generate_directory_technical_report,
     generate_single_definition_report,
+)
+from DefFileGenerator.vendors.dyness import (
+    DynessDefinitionGenerator,
+    DynessProtocolParser,
+    generate_dyness_definitions,
 )
 
 __all__ = [

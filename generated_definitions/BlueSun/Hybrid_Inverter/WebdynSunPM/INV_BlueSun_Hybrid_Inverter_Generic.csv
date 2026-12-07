@@ -1,7 +1,0 @@
-Modbus;Inverter;BlueSun;Hybrid_Inverter Generic;;;;;;;
-1;4;12544;U16;;放电过流 Discharge over current;;1.000000;0.000000;;4
-2;4;12546;U16;;母线软起超时 bus soft fail;;1.000000;0.000000;;9
-3;4;12548;U16;;0;;1.000000;0.000000;;4
-4;4;40001;U16;;alarm or fault reset;;1.000000;0.000000;;9
-5;4;40021;U16;;system alarm or fault present;;1.000000;0.000000;;9
-6;4;40022;U16;;PCS device ready for switch on;;1.000000;0.000000;;4

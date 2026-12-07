@@ -27,11 +27,11 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[4]
 
 FAST_TEST_FILES = [
-    "DefFileGenerator/tests/test_version_consistency.py",
-    "DefFileGenerator/tests/test_build_exe.py",
-    "DefFileGenerator/tests/test_definitions_library.py",
-    "DefFileGenerator/tests/test_webdynsun_ini.py",
-    "DefFileGenerator/tests/test_5pillars_strict_certification.py",
+    "tests/test_version_consistency.py",
+    "tests/test_build_exe.py",
+    "tests/test_definitions_library.py",
+    "tests/test_webdynsun_ini.py",
+    "tests/test_5pillars_strict_certification.py",
 ]
 
 REQUIRED_WHEEL_FILES = {
@@ -39,6 +39,7 @@ REQUIRED_WHEEL_FILES = {
     "doc_to_webdyn.py",
     "DefFileGenerator/io_utils.py",
     "DefFileGenerator/dataset_knowledge.json",
+    "DefFileGenerator/vendors/__init__.py",
     "web/__init__.py",
     "web/app.py",
     "web/static/app.js",
@@ -161,7 +162,9 @@ def _check_wheel(env: dict[str, str], temp_dir: Path) -> CheckResult:
     with zipfile.ZipFile(wheels[0]) as archive:
         packaged = set(archive.namelist())
         missing = sorted(REQUIRED_WHEEL_FILES - packaged)
-        bundled_tests = sorted(p for p in packaged if p.startswith("DefFileGenerator/tests/"))
+        bundled_tests = sorted(
+            p for p in packaged if p.startswith(("tests/", "DefFileGenerator/tests/"))
+        )
     if missing:
         return CheckResult(name, False, elapsed, f"FAIL (missing files: {missing})")
     if bundled_tests:
@@ -231,7 +234,7 @@ def main() -> int:
                     "Frontend JS Contracts",
                     [
                         *node_cmd,
-                        "DefFileGenerator/tests/interface_frontend_contracts.js",
+                        "tests/interface_frontend_contracts.js",
                         "web/static/app.js",
                     ],
                     env,

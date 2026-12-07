@@ -1,8 +1,0 @@
-## Historical profile provenance
-
-Recovered the published profile from Git commit `8291c163e4c55049fa7539f8b5e28dddbbb69b7c`. The register and variable content is unchanged.
-
-- CSV source path `production/GoodWe/GT-SERIES/INV_Goodwe_GT-SERIES.csv`
-- INI source path `production/GoodWe/GT-SERIES/INV_Goodwe_GT-SERIES.ini`
-- Git CSV blob SHA-256 `f9e079516e1768eebfa2a252dea4ce254dfd6378502d6df98f61920391a9503e`
-- Git INI blob SHA-256 `e0b10d66e2d7f8a45cd981de4bd35a3cd95ba5fd2c5a63b64a3cb19f75a7da06`

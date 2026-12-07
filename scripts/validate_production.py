@@ -62,10 +62,6 @@ def main():
                 if not ini_ok:
                     is_valid = False
                     issues.extend(ini_issues)
-            sources_dir = rng_dir / "sources"
-            if not sources_dir.is_dir() or not (sources_dir / "README.md").is_file():
-                is_valid = False
-                issues.append(f"Missing range sources/ directory or README.md: {sources_dir}")
         if is_valid:
             passed_count += 1
             print(f"[{idx:03d}/{len(files_to_check)}] PASS: {f.name}")

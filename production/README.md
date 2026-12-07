@@ -1,6 +1,6 @@
 # Webdyn Production Definitions Library (`production/`)
 
-Certified library of industrial equipment Modbus definitions organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), `sources/`, and `VERSIONS.json`.
+Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
 Contains **1244 definition files** (`WebdynSunPM/*.csv`), **1244 `.ini` companions** (`WebdynSun/*.ini`), across **137 manufacturers**.
 
@@ -156,40 +156,3 @@ Contains **1244 definition files** (`WebdynSunPM/*.csv`), **1244 `.ini` companio
 | [`Zelec`](./Zelec/) | 4 | 4 | 4 | 536 | 80 |
 | [`ZeverSolar`](./ZeverSolar/) | 6 | 6 | 6 | 510 | 70 |
 | [`Zucchetti`](./Zucchetti/) | 5 | 5 | 5 | 6,867 | 146 |
-
-## Source Documents & Vendor Traceability
-
-Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbooks are archived locally under [`sources/`](../sources/) and sealed by SHA-256 digests in [`sources/MANIFEST.json`](../sources/MANIFEST.json).
-
-- **Full traceability matrix**: [`production/SOURCES.md`](./SOURCES.md)
-- **Machine-readable production catalog**: [`production/CATALOG.json`](./CATALOG.json)
-- **Hardware wiring diagrams catalog**: [`docs/WIRING_DIAGRAMS_CATALOG.md`](../docs/WIRING_DIAGRAMS_CATALOG.md)
-
-| Manufacturer | Categories | Indexed Sources | Linked Definitions |
-|---|---|:---:|:---:|
-| **ABB** | EVCharger, Inverter, Logger, Meter, Sensor | `16` | `617` |
-| **Acrel** | Meter | `1` | `2` |
-| **CarloGavazzi** | Meter | `9` | `95` |
-| **Chint** | Inverter, Meter | `5` | `22` |
-| **Cyberpower** | Inverter | `1` | `7` |
-| **Delta** | Inverter | `2` | `59` |
-| **Dyness** | Battery | `2` | `5` |
-| **FoxESS** | Inverter_Battery | `2` | `25` |
-| **Fronius** | Inverter, Meter | `5` | `89` |
-| **Goodwe** | Inverter | `5` | `130` |
-| **Growatt** | Inverter | `1` | `15` |
-| **Huawei** | Battery, Inverter, Logger, Meter | `6` | `181` |
-| **Ingeteam** | EVCharger, Inverter | `2` | `25` |
-| **Janitza** | Meter | `3` | `21` |
-| **Kaco** | Inverter | `3` | `67` |
-| **Legrand** | Meter | `2` | `25` |
-| **MarsEnergy** | Controller_BMS | `1` | `13` |
-| **SAJ** | Inverter | `2` | `25` |
-| **SMA** | Gateway, Inverter, Meter, STP125-70 | `17` | `338` |
-| **Schneider** | Inverter, Meter | `6` | `202` |
-| **Socomec** | Gateway, Meter | `9` | `247` |
-| **SolarEdge** | Inverter, Meter | `3` | `42` |
-| **Solis** | Inverter | `3` | `34` |
-| **Solplanet** | Gateway | `1` | `9` |
-| **Sungrow** | Battery, Inverter, Logger | `4` | `79` |
-| **X7** | Inverter | `1` | `8` |

@@ -1,6 +1,0 @@
-Modbus;Sensor;DeltaOhm;SENSOR_LP Generic;;;;;;;
-1;4;0;U16;;Temperature in degree;;1.000000;0.000000;C;4
-2;4;1;U16;;Temperature in fahrenheit;;1.000000;0.000000;F;4
-3;4;2;U16;;Status register;;1.000000;0.000000;;4
-4;4;3;U16;;Average solar radiation in W/m2;;1.000000;0.000000;W/m2;4
-5;4;4;U16;;Signal in mV;;0.010000;0.000000;mV;4

@@ -1,8 +1,0 @@
-## Historical profile provenance
-
-Recovered the published profile from Git commit `8291c163e4c55049fa7539f8b5e28dddbbb69b7c`. Register and variable content is unchanged.
-
-- CSV source path `production/SolarEdge/FromIndia/INV_SolarEdge_FromIndia.csv`
-- INI source path `production/SolarEdge/FromIndia/INV_SolarEdge_FromIndia.ini`
-- Git CSV blob SHA-256 `757fb5e3a1ce57244f59cd1a0a409220358d331678d602ed2ed21c9a346d601f`
-- Git INI blob SHA-256 `6044265fa33531b9f8de7e5e034ee424b1f9ee830dd343835633f339b0fa1714`

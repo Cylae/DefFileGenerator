@@ -348,7 +348,7 @@ def write_range_sources_readme(
     return readme_path
 
 
-def sync_versioning_for_range(range_dir: Path, *, update_readme: bool = True) -> dict[str, Any]:
+def sync_versioning_for_range(range_dir: Path, *, update_readme: bool = False) -> dict[str, Any]:
     """Updates `<range_dir>/VERSIONS.json` and optionally `<range_dir>/sources/README.md`."""
     manifest = update_range_versions(range_dir)
     if update_readme:
@@ -367,7 +367,7 @@ def sync_versioning_for_output(output_path: Path | str) -> dict[str, Any] | None
     range_dir = p.parent.parent
     if not range_dir.parent.exists():
         return None
-    return sync_versioning_for_range(range_dir, update_readme=True)
+    return sync_versioning_for_range(range_dir, update_readme=False)
 
 
 def generate_catalog_readme(
@@ -388,7 +388,7 @@ def generate_catalog_readme(
     catalog_title = title or f"Webdyn Catalog (`{root_dir.name}/`)"
     catalog_desc = description or (
         "Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), "
-        "`WebdynSun/` (`.ini`), `sources/` (`README.md`), and `VERSIONS.json`."
+        "`WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`)."
     )
 
     csv_files: list[Path] = []

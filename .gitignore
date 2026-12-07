@@ -23,7 +23,12 @@ dist/
 # Isolated parallel worktrees
 .worktrees/
 
-# Generated benchmark reports. Manual test batteries write under build/.
+# Runtime caches, history stores, and generated output directories
+generated_definitions/
+tagged_definitions/
+definitions_history/
+docs/images/ranges/
+logs/
 benchmarks/results/
 scratch/
 
