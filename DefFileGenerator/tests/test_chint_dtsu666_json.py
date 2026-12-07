@@ -6,7 +6,6 @@ and WebdynSunPM definition file generation.
 from __future__ import annotations
 
 import csv
-import json
 import os
 import tempfile
 import unittest
@@ -21,138 +20,19 @@ from generate_webdyn_def import generate_webdyn_definition
 class TestChintDtsu666Json(unittest.TestCase):
     """Test suite for CHINT DTSU666 JSON extraction and definition generation."""
 
-    json_download_path: ClassVar[Path] = Path.home() / "Downloads" / "chint-dtsu666.json"
     sample_json_path: ClassVar[Path] = (
         Path(__file__).parent / "fixtures" / "chint_dtsu666_sample.json"
     )
 
     @classmethod
     def setUpClass(cls) -> None:
-        cls.json_download_path = Path.home() / "Downloads" / "chint-dtsu666.json"
         cls.sample_json_path = Path(__file__).parent / "fixtures" / "chint_dtsu666_sample.json"
-        # Create fixtures dir if needed
-        cls.sample_json_path.parent.mkdir(parents=True, exist_ok=True)
-        if cls.json_download_path.is_file():
-            # Copy to fixture for durable CI execution
-            content = cls.json_download_path.read_text(encoding="utf-8")
-            cls.sample_json_path.write_text(content, encoding="utf-8")
-        elif not cls.sample_json_path.is_file():
-            # Fallback fixture if download file not present
-            fallback_data = {
-                "manufacturer": "CHINT",
-                "model": "DTSU666",
-                "holding_registers": [
-                    {
-                        "address": 0,
-                        "name": "Software version",
-                        "data_type": "Int16",
-                        "units": "",
-                        "scale_factor": 1,
-                        "offset": 0,
-                        "access": "R",
-                    },
-                    {
-                        "address": 6,
-                        "name": "Current transformer ratio (IrAt)",
-                        "data_type": "Int16",
-                        "units": "",
-                        "scale_factor": 1,
-                        "offset": 0,
-                        "access": "RW",
-                    },
-                    {
-                        "address": 7,
-                        "name": "Voltage transformer ratio (UrAt)",
-                        "data_type": "Int16",
-                        "units": "",
-                        "scale_factor": 1,
-                        "offset": 0,
-                        "access": "RW",
-                    },
-                    {
-                        "address": 4126,
-                        "name": "Forward active energy, total",
-                        "data_type": "Float32",
-                        "units": "kWh",
-                        "scale_factor": 1,
-                        "offset": 0,
-                        "access": "R",
-                    },
-                    {
-                        "address": 4136,
-                        "name": "Reverse active energy, total",
-                        "data_type": "Float32",
-                        "units": "kWh",
-                        "scale_factor": 1,
-                        "offset": 0,
-                        "access": "R",
-                    },
-                    {
-                        "address": 8192,
-                        "name": "Line voltage Uab",
-                        "data_type": "Float32",
-                        "units": "V",
-                        "scale_factor": 0.1,
-                        "offset": 0,
-                        "access": "R",
-                    },
-                    {
-                        "address": 8204,
-                        "name": "Phase current Ia",
-                        "data_type": "Float32",
-                        "units": "A",
-                        "scale_factor": 0.001,
-                        "offset": 0,
-                        "access": "R",
-                    },
-                    {
-                        "address": 8210,
-                        "name": "Combined active power",
-                        "data_type": "Float32",
-                        "units": "W",
-                        "scale_factor": 0.1,
-                        "offset": 0,
-                        "access": "R",
-                    },
-                    {
-                        "address": 8218,
-                        "name": "Combined reactive power",
-                        "data_type": "Float32",
-                        "units": "var",
-                        "scale_factor": 0.1,
-                        "offset": 0,
-                        "access": "R",
-                    },
-                    {
-                        "address": 8234,
-                        "name": "Combined power factor",
-                        "data_type": "Float32",
-                        "units": "",
-                        "scale_factor": 0.001,
-                        "offset": 0,
-                        "access": "R",
-                    },
-                    {
-                        "address": 8260,
-                        "name": "Frequency",
-                        "data_type": "Float32",
-                        "units": "Hz",
-                        "scale_factor": 0.01,
-                        "offset": 0,
-                        "access": "R",
-                    },
-                ],
-            }
-            cls.sample_json_path.write_text(json.dumps(fallback_data), encoding="utf-8")
+        assert cls.sample_json_path.is_file(), f"Missing tracked fixture: {cls.sample_json_path}"
 
     def test_json_extractor_parses_sections(self) -> None:
         """Verifies that Extractor.extract_from_json parses holding registers accurately."""
         extractor = Extractor()
-        target_path = (
-            str(self.json_download_path)
-            if self.json_download_path.is_file()
-            else str(self.sample_json_path)
-        )
+        target_path = str(self.sample_json_path)
         tables = list(extractor.extract_from_json(target_path))
         self.assertEqual(len(tables), 1)
 
@@ -222,11 +102,7 @@ class TestChintDtsu666Json(unittest.TestCase):
 
     def test_dtsu666_end_to_end_generation_and_validation(self) -> None:
         """Verifies end-to-end definition generation from DTSU666 JSON to valid CSV."""
-        target_path = (
-            str(self.json_download_path)
-            if self.json_download_path.is_file()
-            else str(self.sample_json_path)
-        )
+        target_path = str(self.sample_json_path)
         with tempfile.NamedTemporaryFile(suffix=".csv", delete=False) as tmp:
             tmp_path = tmp.name
 

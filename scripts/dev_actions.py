@@ -201,22 +201,23 @@ def audit_docs_and_paths(root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
     text_exts = {".md", ".json", ".txt", ".py", ".html", ".yml", ".yaml", ".toml"}
     path_hits: list[str] = []
 
-    for candidate in root.rglob("*"):
-        if any(part in skip_dirs for part in candidate.parts):
-            continue
-        if not candidate.is_file() or candidate.suffix.lower() not in text_exts:
-            continue
-        # Exclude the regex pattern itself inside scripts/dev_actions.py and its tests.
-        rel_posix = candidate.relative_to(root).as_posix()
-        if rel_posix in {
-            "scripts/dev_actions.py",
-            "DefFileGenerator/tests/test_dev_actions_and_workflows.py",
-        }:
-            continue
-        text = candidate.read_text(encoding="utf-8", errors="ignore")
-        for line_no, line in enumerate(text.splitlines(), start=1):
-            if PERSONAL_PATH_RE.search(line):
-                path_hits.append(f"{rel_posix}:{line_no}: {line.strip()[:120]}")
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(d for d in dirnames if d not in skip_dirs)
+        for fname in sorted(filenames):
+            candidate = Path(dirpath) / fname
+            if candidate.suffix.lower() not in text_exts:
+                continue
+            # Exclude the regex pattern itself inside scripts/dev_actions.py and its tests.
+            rel_posix = candidate.relative_to(root).as_posix()
+            if rel_posix in {
+                "scripts/dev_actions.py",
+                "DefFileGenerator/tests/test_dev_actions_and_workflows.py",
+            }:
+                continue
+            text = candidate.read_text(encoding="utf-8", errors="ignore")
+            for line_no, line in enumerate(text.splitlines(), start=1):
+                if PERSONAL_PATH_RE.search(line):
+                    path_hits.append(f"{rel_posix}:{line_no}: {line.strip()[:120]}")
 
     md_files = [
         root / "README.md",

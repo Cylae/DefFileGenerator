@@ -804,7 +804,9 @@ def consolidate_directory(
     if not root_dir.exists():
         return stats
 
-    all_csvs = sorted(p for p in root_dir.rglob("*.csv") if "sources" not in p.parts)
+    from DefFileGenerator.io_utils import iter_definition_csvs
+
+    all_csvs = iter_definition_csvs(root_dir)
     stats["input_csvs"] = len(all_csvs)
 
     def inside_legacy_range(path: Path) -> bool:
@@ -938,7 +940,7 @@ def consolidate_directory(
     if dedup_cross_range:
         stats["cross_range_removed"] = collapse_exact_duplicate_ranges(root_dir)
         if stats["cross_range_removed"]:
-            remaining = [p for p in root_dir.rglob("*.csv") if "sources" not in p.parts]
+            remaining = iter_definition_csvs(root_dir)
             stats["output_csvs"] = len(remaining)
 
     return stats
@@ -1015,8 +1017,8 @@ def resolve_consolidated_source(
                 continue
             exact_hits = [
                 p
-                for p in mfg_dir.rglob(safe_name)
-                if "sources" not in p.parts and p.is_file() and not _is_legacy_range_csv(p)
+                for p in iter_definition_csvs(mfg_dir, safe_name)
+                if p.name == safe_name and not _is_legacy_range_csv(p)
             ]
             if exact_hits:
                 return exact_hits[0]
