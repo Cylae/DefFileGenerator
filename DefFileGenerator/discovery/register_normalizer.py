@@ -316,7 +316,8 @@ class RegisterNormalizer:
                 dtype, endianness, reg_count = parsed_type
                 if length_col is not None and len(row) > length_col:
                     raw_len = row[length_col].strip()
-                    if raw_len.isdigit() and 1 <= int(raw_len) <= 4:
+                    max_len = 125 if dtype == RegisterDataType.STRING else 4
+                    if raw_len.isdigit() and 1 <= int(raw_len) <= max_len:
                         reg_count = int(raw_len)
 
                 # 3. Scaling / Factor & Unit Parsing
@@ -356,7 +357,9 @@ class RegisterNormalizer:
                     if action_col is not None and len(row) > action_col
                     else "R"
                 )
-                is_writable = any(w in raw_action.lower() for w in ("w", "write", "r/w", "rw"))
+                is_writable = read_fc in (1, 3) and any(
+                    w in raw_action.lower() for w in ("w", "write", "r/w", "rw")
+                )
                 action_code = self._determine_action_code(raw_name, is_writable)
 
                 # 5. SunPM Tag Attribution (Decision 3: strict canonical only or blank, unique per file)
@@ -364,7 +367,6 @@ class RegisterNormalizer:
                 inferred = infer_sunpm_tag(raw_name, equipment_type=canonical_model.category)
                 if inferred and is_canonical_sunpm_tag(inferred) and inferred not in seen_tags:
                     sunpm_tag = inferred
-                    seen_tags.add(inferred)
 
                 provenance = ProvenanceRecord(
                     document_sha256=document_sha256,
@@ -376,6 +378,13 @@ class RegisterNormalizer:
                     extraction_confidence=table.confidence,
                 )
 
+                write_fc: int | None = None
+                if is_writable:
+                    if read_fc == 1:
+                        write_fc = 5
+                    elif read_fc == 3:
+                        write_fc = 6 if reg_count == 1 else 16
+
                 reg_record = CanonicalRegisterRecord(
                     id=f"REG_{read_fc}_{parsed_addr}_{dtype.value}",
                     name=raw_name,
@@ -383,7 +392,7 @@ class RegisterNormalizer:
                     address_base_provenance=addr_base_prov,
                     register_space=REGISTER_SPACES[read_fc],
                     read_fc=read_fc,
-                    write_fc=16 if is_writable else None,
+                    write_fc=write_fc,
                     data_type=dtype,
                     register_count=reg_count,
                     endianness=endianness,
@@ -402,12 +411,21 @@ class RegisterNormalizer:
                 if previous is None:
                     seen_addresses[key] = reg_record
                     canonical_model.registers.append(reg_record)
-                elif previous.model_dump(exclude={"provenance"}) != reg_record.model_dump(
-                    exclude={"provenance"}
-                ):
-                    canonical_model.unresolved_rows.append(
-                        {"row": row, "reason": f"Conflicting records at address {parsed_addr}"}
+                    if sunpm_tag:
+                        seen_tags.add(sunpm_tag)
+                else:
+                    same_body = previous.model_dump(
+                        exclude={"provenance", "canonical_sunpm_tag"}
+                    ) == reg_record.model_dump(exclude={"provenance", "canonical_sunpm_tag"})
+                    tags_conflict = bool(
+                        previous.canonical_sunpm_tag
+                        and reg_record.canonical_sunpm_tag
+                        and previous.canonical_sunpm_tag != reg_record.canonical_sunpm_tag
                     )
+                    if not same_body or tags_conflict:
+                        canonical_model.unresolved_rows.append(
+                            {"row": row, "reason": f"Conflicting records at address {parsed_addr}"}
+                        )
 
         # Sort registers by address ascending
         canonical_model.registers.sort(key=lambda r: r.address)

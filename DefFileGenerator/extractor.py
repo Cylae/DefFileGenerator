@@ -175,7 +175,7 @@ RE_ADDR_RANGE = re.compile(
     re.IGNORECASE,
 )
 RE_FIRST_ADDR_CANDIDATE = re.compile(
-    r"^(0x[0-9a-fA-F]+|[0-9a-fA-F]+h?|\d{1,5})([,\s\-\u2013\u2014~./]+(0x[0-9a-fA-F]+|[0-9a-fA-F]+h?|\d{1,5}))*$",
+    r"^(?:0x[0-9a-fA-F]+|[0-9a-fA-F]+h?)(?:[,\s\-\u2013\u2014~./]+(?:0x[0-9a-fA-F]+|[0-9a-fA-F]+h?))*$",
     re.IGNORECASE,
 )
 RE_HEURISTIC_TYPE = re.compile(r"^(u|i|s|f|str|bit|bitmap|bitfield)\s*\d*$", re.IGNORECASE)
@@ -1771,7 +1771,7 @@ class Extractor:
 
             def json_generator() -> Iterator[dict[str, Any]]:
                 try:
-                    with open(filepath, encoding="utf-8") as f:
+                    with open(filepath, encoding="utf-8-sig") as f:
                         data = json.load(f)
 
                     section_map = [
@@ -2099,14 +2099,6 @@ class Extractor:
                     for k in ("function code", "function", "fonction", "modbus addr", "fc0", "fc1")
                 ):
                     if (
-                        "0x02" in row_str_low
-                        or "discrete inputs" in row_str_low
-                        or "read coil status" in row_str_low
-                    ):
-                        current_section_reg_type = "Discrete Input"
-                    elif "0x04" in row_str_low or "input registers" in row_str_low:
-                        current_section_reg_type = "Input Register"
-                    elif (
                         "0x01" in row_str_low
                         or "0x05" in row_str_low
                         or "0x0f" in row_str_low
@@ -2114,8 +2106,13 @@ class Extractor:
                         or "multiple coil" in row_str_low
                         or "single coil" in row_str_low
                         or "read coils" in row_str_low
+                        or "read coil status" in row_str_low
                     ):
                         current_section_reg_type = "Coil"
+                    elif "0x02" in row_str_low or "discrete inputs" in row_str_low:
+                        current_section_reg_type = "Discrete Input"
+                    elif "0x04" in row_str_low or "input registers" in row_str_low:
+                        current_section_reg_type = "Input Register"
                     elif (
                         "0x03" in row_str_low
                         or "0x16" in row_str_low
@@ -2268,6 +2265,7 @@ class Extractor:
                             sf_num = float(sf_raw)
                             if -6 <= sf_num <= 6 and sf_num.is_integer() and "." not in sf_raw:
                                 new_row["Factor"] = str(10.0 ** int(sf_num))
+                                new_row["ScaleFactor"] = "0"
                             elif sf_num != 0:
                                 new_row["Factor"] = str(1.0 / sf_num)
                                 new_row["ScaleFactor"] = "0"

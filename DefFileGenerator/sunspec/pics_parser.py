@@ -159,57 +159,58 @@ class PICSParser:
             logger.warning(f"Could not open workbook {file_path}: {e}")
             return doc
 
-        # 1. Parse Metadata Sheets
-        self._extract_metadata(wb, doc)
+        try:
+            # 1. Parse Metadata Sheets
+            self._extract_metadata(wb, doc)
 
-        # 2. Parse Model Sheets
-        for sheet_name in wb.sheetnames:
-            m = RE_NUMERIC_SHEET.match(sheet_name.strip())
-            if not m:
-                continue
+            # 2. Parse Model Sheets
+            for sheet_name in wb.sheetnames:
+                m = RE_NUMERIC_SHEET.match(sheet_name.strip())
+                if not m:
+                    continue
 
-            try:
-                model_id = int(m.group(1))
-            except ValueError:
-                continue
+                try:
+                    model_id = int(m.group(1))
+                except ValueError:
+                    continue
 
-            ws = wb[sheet_name]
-            pics_model = self._parse_model_sheet(ws, model_id, doc)
-            if pics_model is not None:
-                doc.models[model_id] = pics_model
+                ws = wb[sheet_name]
+                pics_model = self._parse_model_sheet(ws, model_id, doc)
+                if pics_model is not None:
+                    doc.models[model_id] = pics_model
 
-        # 3. Reconcile Global Properties
-        if 1 in doc.models:
-            m1 = doc.models[1]
-            if m1.length in (COMMON_MODEL_LEN_STANDARD, COMMON_MODEL_LEN_ALIGNED):
-                doc.common_model_length = m1.length
-            # If address of Model 1 is 40002, base address is 40000; if 40003, base is 40001
-            if m1.address == 40002:
-                doc.base_address = BASE_ADDRESS_0
-                doc.has_suns_marker = True
-            elif m1.address == 40003:
-                doc.base_address = BASE_ADDRESS_1
-                doc.has_suns_marker = True
-            elif m1.address == 30002:
-                doc.base_address = 30000
-                doc.has_suns_marker = True
+            # 3. Reconcile Global Properties
+            if 1 in doc.models:
+                m1 = doc.models[1]
+                if m1.length in (COMMON_MODEL_LEN_STANDARD, COMMON_MODEL_LEN_ALIGNED):
+                    doc.common_model_length = m1.length
+                # If address of Model 1 is 40002, base address is 40000; if 40003, base is 40001
+                if m1.address == 40002:
+                    doc.base_address = BASE_ADDRESS_0
+                    doc.has_suns_marker = True
+                elif m1.address == 40003:
+                    doc.base_address = BASE_ADDRESS_1
+                    doc.has_suns_marker = True
+                elif m1.address == 30002:
+                    doc.base_address = 30000
+                    doc.has_suns_marker = True
 
-            # Extract manufacturer / model strings if present in Model 1 points
-            if not doc.manufacturer and "Mn" in m1.points:
-                val = m1.points["Mn"].value
-                if val and str(val).strip().lower() not in UNIMPLEMENTED_KEYWORDS:
-                    doc.manufacturer = str(val).strip()
-            if not doc.model_name and "Md" in m1.points:
-                val = m1.points["Md"].value
-                if val and str(val).strip().lower() not in UNIMPLEMENTED_KEYWORDS:
-                    doc.model_name = str(val).strip()
+                # Extract manufacturer / model strings if present in Model 1 points
+                if not doc.manufacturer and "Mn" in m1.points:
+                    val = m1.points["Mn"].value
+                    if val and str(val).strip().lower() not in UNIMPLEMENTED_KEYWORDS:
+                        doc.manufacturer = str(val).strip()
+                if not doc.model_name and "Md" in m1.points:
+                    val = m1.points["Md"].value
+                    if val and str(val).strip().lower() not in UNIMPLEMENTED_KEYWORDS:
+                        doc.model_name = str(val).strip()
 
-        # Update repeating counts
-        for mid, pm in doc.models.items():
-            if pm.repeating_count is not None:
-                doc.repeating_counts[mid] = pm.repeating_count
-
-        wb.close()
+            # Update repeating counts
+            for mid, pm in doc.models.items():
+                if pm.repeating_count is not None:
+                    doc.repeating_counts[mid] = pm.repeating_count
+        finally:
+            wb.close()
         return doc
 
     def _extract_metadata(self, wb: Any, doc: PICSDocument) -> None:

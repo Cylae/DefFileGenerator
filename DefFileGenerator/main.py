@@ -866,6 +866,11 @@ def _convert_single_doc(
 
         val_rep = generator.validate_csv_detailed(out_file, strict=strict)
         if not val_rep.is_valid:
+            try:
+                if os.path.exists(out_file):
+                    os.unlink(out_file)
+            except OSError:
+                pass
             return (
                 False,
                 doc.name,

@@ -302,7 +302,7 @@ def detect_source_metadata(
     lower_all = combined_text.lower()
     transport = ProtocolTransport.MODBUS
     sunspec_base_address: int | None = None
-    if any(tok in lower_all for tok in ("sunspec", "0x53756e53", "suns")):
+    if re.search(r"\bsunspec\b|0x53756e53|\bsuns\b", lower_all):
         is_tcp = any(tok in lower_all for tok in ("modbus tcp", "modbus/tcp", "tcp/ip", "port 502"))
         transport = ProtocolTransport.SUNSPEC_TCP if is_tcp else ProtocolTransport.SUNSPEC_RTU
         sunspec_base_address = (

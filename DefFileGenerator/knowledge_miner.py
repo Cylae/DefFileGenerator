@@ -1258,9 +1258,9 @@ def infer_sunpm_tag(
     if any(
         k in n_lower for k in ("power limit", "power limitation", "cmdpwr", "set active power")
     ) or re.search(r"\b(?:ac\s+)?active\s+power\s+(?:limitation|setpoint|limit|ratio)\b", n_lower):
-        if "%" in clean_name or "percent" in n_lower or "ratio" in n_lower:
+        if "%" in clean_name or "percent" in n_lower or "pct" in n_lower or "ratio" in n_lower:
             return "CMD_P_AC_SET_PERCENT"
-        if any(k in n_lower for k in ("kw", "w", "abs")):
+        if re.search(r"\b(?:kw|mw|w|abs)\b", n_lower):
             return "CMD_P_AC_SET_ABS"
         return "CMD_P_AC_SET_PERCENT"
     if "ramp time" in n_lower or "temps de rampe" in n_lower:
@@ -2132,6 +2132,11 @@ def enrich_definition_file(
 
     modified = 0
     new_lines = [header]
+    seen_tags: set[str] = {
+        row[6].strip()
+        for row in lines[1:]
+        if len(row) >= 7 and row[6].strip() and (not normalize_legacy and not overwrite_existing)
+    }
 
     for row in lines[1:]:
         if len(row) < 7:
@@ -2144,7 +2149,17 @@ def enrich_definition_file(
         target_tag = existing_tag
         if existing_tag and not overwrite_existing:
             if normalize_legacy:
-                target_tag = normalize_tag_to_sunpm(existing_tag)
+                norm_tag = normalize_tag_to_sunpm(existing_tag)
+                if norm_tag and norm_tag not in seen_tags:
+                    target_tag = norm_tag
+                    seen_tags.add(target_tag)
+                elif existing_tag not in seen_tags:
+                    target_tag = existing_tag
+                    seen_tags.add(target_tag)
+                else:
+                    target_tag = ""
+            else:
+                seen_tags.add(existing_tag)
         else:
             inferred = infer_sunpm_tag(
                 variable_name=var_name,
@@ -2152,8 +2167,9 @@ def enrich_definition_file(
                 equipment_type=detected_type,
                 normalize_existing=normalize_legacy,
             )
-            if inferred:
+            if inferred and inferred not in seen_tags:
                 target_tag = inferred
+                seen_tags.add(target_tag)
 
         if target_tag != existing_tag:
             row[6] = target_tag
@@ -2163,7 +2179,7 @@ def enrich_definition_file(
 
     # Write output atomically
     with staged_text_output(str(out_p)) as out_f:
-        writer = csv.writer(out_f, delimiter=";")
+        writer = csv.writer(out_f, delimiter=";", lineterminator="\r\n")
         writer.writerows(new_lines)
 
     return modified
@@ -2663,9 +2679,13 @@ def auto_fix_definition_file(
         row[6] = target_tag
         new_lines.append(row)
 
+    for seq_idx, row in enumerate(new_lines[1:], start=1):
+        if row:
+            row[0] = str(seq_idx)
+
     # Atomically write sanitized definition
     with staged_text_output(str(out_p)) as out_f:
-        writer = csv.writer(out_f, delimiter=";")
+        writer = csv.writer(out_f, delimiter=";", lineterminator="\r\n")
         writer.writerows(new_lines)
 
     return counts

@@ -67,7 +67,7 @@ class CanonicalRegisterRecord(BaseModel):
     read_fc: int = 3  # 3: Holding, 4: Input, 1: Coil, 2: Discrete
     write_fc: int | None = None  # 6, 16, 5, 15
     data_type: RegisterDataType = RegisterDataType.U16
-    register_count: int = Field(default=1, ge=1, le=4)
+    register_count: int = Field(default=1, ge=1, le=125)
     endianness: Endianness = Endianness.BIG_ENDIAN
     factor: float = 1.0
     offset: float = 0.0

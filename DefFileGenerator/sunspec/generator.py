@@ -337,11 +337,15 @@ class SunSpecDefinitionGenerator:
         """
         Writes definition CSV file atomically using CRLF (\r\n) and UTF-8 without BOM.
         """
-        category_str = (
-            "Inverter"
-            if target.prefix == "INV"
-            else ("Meter" if target.prefix == "MET" else "Battery")
-        )
+        category_map = {
+            "INV": "Inverter",
+            "MET": "Meter",
+            "BAT": "Battery",
+            "SEN": "Sensor",
+            "COM": "Communication",
+            "OTH": "Other",
+        }
+        category_str = category_map.get(target.prefix.upper(), "Other")
         header_cols = [
             "Modbus",
             category_str,

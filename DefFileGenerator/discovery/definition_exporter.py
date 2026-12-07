@@ -83,6 +83,15 @@ class DefinitionExporter:
         ):
             # Target Data Type with Endianness formatting
             dtype_str = self._format_data_type(reg.data_type, reg.endianness)
+            addr_str = str(reg.address)
+            if reg.data_type == RegisterDataType.STRING:
+                byte_len = max(2, reg.register_count * 2)
+                addr_str = f"{reg.address}_{byte_len}"
+            export_action = (
+                "1"
+                if reg.action_code == 3 and reg.is_writable
+                else ("8" if reg.action_code == 3 else str(reg.action_code))
+            )
 
             # Deterministic duplicate name deduplication
             unique_name = base_name
@@ -113,7 +122,7 @@ class DefinitionExporter:
             row = [
                 str(idx),
                 str(reg.read_fc),
-                Generator.sanitize_csv_field(str(reg.address)),
+                Generator.sanitize_csv_field(addr_str),
                 dtype_str,
                 "",  # Info4
                 unique_name,
@@ -121,7 +130,7 @@ class DefinitionExporter:
                 coef_a_str,
                 coef_b_str,
                 Generator.sanitize_csv_field(reg.unit or ""),
-                str(reg.action_code),
+                export_action,
             ]
             writer.writerow(row)
 
@@ -132,6 +141,12 @@ class DefinitionExporter:
         dtype: RegisterDataType,
         endianness: Endianness,
     ) -> str:
+        if dtype == RegisterDataType.BITFIELD16:
+            return "U16"
+        if dtype == RegisterDataType.BITFIELD32:
+            if endianness in (Endianness.LITTLE_ENDIAN, Endianness.MID_LITTLE_ENDIAN):
+                return "U32_W"
+            return "U32"
         base = SIGNED_FLOAT_TYPES.get(dtype, dtype.value)
         if endianness in (Endianness.LITTLE_ENDIAN, Endianness.MID_LITTLE_ENDIAN):
             if base in ("U32", "I32", "F32"):

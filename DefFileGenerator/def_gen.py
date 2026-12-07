@@ -2309,12 +2309,17 @@ def run_generator(
                 logging.error(f"Input file not found: {config.input_file}")
                 return False
             with open(config.input_file, mode="rb") as f:
-                header_bytes = f.read(4)
-                encoding = (
-                    "utf-16" if header_bytes.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
-                )
+                raw_bytes = f.read(65536)
+            if raw_bytes.startswith((b"\xff\xfe", b"\xfe\xff")):
+                encoding = "utf-16"
+            else:
+                try:
+                    raw_bytes.decode("utf-8-sig")
+                    encoding = "utf-8-sig"
+                except UnicodeDecodeError:
+                    encoding = "windows-1252"
 
-            with open(config.input_file, encoding=encoding) as csvfile:
+            with open(config.input_file, encoding=encoding, newline="") as csvfile:
                 snippet = csvfile.read(2048)
                 csvfile.seek(0)
                 try:

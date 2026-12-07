@@ -2367,15 +2367,19 @@ def _validate_commit_id(commit_id: str) -> str:
     return commit_id
 
 
+def _get_version_control():
+    from DefFileGenerator.version_manager import DefinitionVersionControl
+
+    return DefinitionVersionControl(repo_root=_WORKSPACE_ROOT)
+
+
 @app.get("/api/versions")
 def get_version_history(limit: int = 50, file_name: str | None = None) -> list[dict[str, Any]]:
     """Returns the version control commit history log."""
     if limit <= 0:
         return []
     safe_limit = min(limit, 1000)
-    from DefFileGenerator.version_manager import DefinitionVersionControl
-
-    vc = DefinitionVersionControl()
+    vc = _get_version_control()
     return vc.log(limit=safe_limit, file_name=file_name)
 
 
@@ -2383,9 +2387,7 @@ def get_version_history(limit: int = 50, file_name: str | None = None) -> list[d
 def get_version_commit(commit_id: str) -> dict[str, Any]:
     """Returns detailed metadata and file manifest for a specific commit."""
     _validate_commit_id(commit_id)
-    from DefFileGenerator.version_manager import DefinitionVersionControl
-
-    vc = DefinitionVersionControl()
+    vc = _get_version_control()
     try:
         commit = vc.get_commit(commit_id)
         return commit.to_dict()
@@ -2401,9 +2403,7 @@ def get_version_diff(
     _validate_commit_id(commit_id)
     if target is not None:
         _validate_commit_id(target)
-    from DefFileGenerator.version_manager import DefinitionVersionControl
-
-    vc = DefinitionVersionControl()
+    vc = _get_version_control()
     try:
         return vc.diff(commit_id_a=commit_id, commit_id_b=target, file_name=file_name)
     except KeyError as e:
@@ -2414,9 +2414,7 @@ def get_version_diff(
 def create_version_commit(payload: CommitRequest) -> dict[str, Any]:
     """Creates a new version commit snapshot."""
     safe_path = _confine_path(payload.path, allow_temp=True)
-    from DefFileGenerator.version_manager import DefinitionVersionControl
-
-    vc = DefinitionVersionControl()
+    vc = _get_version_control()
     tags = [t.strip() for t in payload.tag.split(",") if t.strip()] if payload.tag else None
     try:
         commit = vc.commit(
@@ -2435,9 +2433,7 @@ def restore_version_commit(payload: RestoreRequest) -> dict[str, Any]:
     """Restores definitions from a past commit."""
     _validate_commit_id(payload.commit_id)
     safe_target = _confine_path(payload.target_dir, allow_temp=True)
-    from DefFileGenerator.version_manager import DefinitionVersionControl
-
-    vc = DefinitionVersionControl()
+    vc = _get_version_control()
     try:
         restored = vc.restore(
             commit_id=payload.commit_id,
