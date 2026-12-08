@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import bisect
+import codecs
 import csv
 import functools
 import itertools
@@ -2308,16 +2309,21 @@ def run_generator(
             if not os.path.exists(config.input_file):
                 logging.error(f"Input file not found: {config.input_file}")
                 return False
+            encoding = "utf-8-sig"
             with open(config.input_file, mode="rb") as f:
-                raw_bytes = f.read(65536)
-            if raw_bytes.startswith((b"\xff\xfe", b"\xfe\xff")):
-                encoding = "utf-16"
-            else:
-                try:
-                    raw_bytes.decode("utf-8-sig")
-                    encoding = "utf-8-sig"
-                except UnicodeDecodeError:
-                    encoding = "windows-1252"
+                first_chunk = f.read(65536)
+                if first_chunk.startswith((b"\xff\xfe", b"\xfe\xff")):
+                    encoding = "utf-16"
+                else:
+                    decoder = codecs.getincrementaldecoder("utf-8-sig")(errors="strict")
+                    try:
+                        chunk = first_chunk
+                        while chunk:
+                            decoder.decode(chunk, final=False)
+                            chunk = f.read(65536)
+                        decoder.decode(b"", final=True)
+                    except UnicodeDecodeError:
+                        encoding = "windows-1252"
 
             with open(config.input_file, encoding=encoding, newline="") as csvfile:
                 snippet = csvfile.read(2048)

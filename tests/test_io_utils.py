@@ -119,12 +119,28 @@ class TestIOUtils(unittest.TestCase):
                 path.write_text("dummy\n", encoding="utf-8")
 
             found = iter_definition_csvs(root)
-            self.assertEqual(found, sorted([root_csv, nested_csv]))
+            self.assertEqual(found, sorted([root_csv, nested_csv], key=lambda p: p.as_posix()))
 
             filtered = iter_definition_csvs(root, pattern="INV_SMA_*.csv")
             self.assertEqual(filtered, [nested_csv])
 
             self.assertEqual(iter_definition_csvs(root / "nonexistent"), [])
+
+    def test_iter_definition_csvs_posix_case_order_deterministic(self) -> None:
+        """Verifies iter_definition_csvs sorts in ASCII POSIX order across OSes."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            upper_first = root / "ABB" / "LM1" / "WebdynSunPM" / "A.csv"
+            legacy_second = root / "ABB" / "Legacy_1" / "WebdynSunPM" / "B.csv"
+            lower_third = root / "ABB" / "alpha" / "WebdynSunPM" / "C.csv"
+            for path in (lower_third, legacy_second, upper_first):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("dummy\n", encoding="utf-8")
+
+            self.assertEqual(
+                iter_definition_csvs(root),
+                [upper_first, legacy_second, lower_third],
+            )
 
     def test_find_definition_file_exact_direct_and_nested(self) -> None:
         """Verifies find_definition_file resolves direct matches and nested <Manufacturer>/<Range>/ files."""

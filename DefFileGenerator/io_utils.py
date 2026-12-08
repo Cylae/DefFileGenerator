@@ -26,7 +26,7 @@ def iter_definition_csvs(root: Path, pattern: str = "*.csv") -> list[Path]:
                     results.append(candidate)
             elif fnmatch.fnmatch(fname, pattern):
                 results.append(Path(dirpath) / fname)
-    return sorted(results)
+    return sorted(results, key=lambda p: p.as_posix())
 
 
 def find_definition_file(root: Path, filename: str) -> Path:

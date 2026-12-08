@@ -233,7 +233,37 @@ def test_iter_definition_csvs_prunes_sources_and_preserves_order(tmp_path: Path)
     for p in (a, b, src_csv):
         p.write_text("x\n", encoding="utf-8")
 
-    expected = sorted(p for p in tmp_path.rglob("*.csv") if "sources" not in p.parts)
+    expected = sorted(
+        (p for p in tmp_path.rglob("*.csv") if "sources" not in p.parts),
+        key=lambda p: p.as_posix(),
+    )
     actual = iter_definition_csvs(tmp_path)
     assert actual == expected
     assert os.fspath(src_csv) not in [os.fspath(p) for p in actual]
+
+
+def test_run_generator_streaming_utf8_boundary_65535(tmp_path: Path) -> None:
+    header = b"Address,Name,Type,Unit\n"
+    row2_prefix = b"101,Temp"  # 'é' in "Température" must straddle 65535..65536
+    row1_overhead = len(b"100,,U16,W\n")
+    pad_len = 65535 - len(header) - row1_overhead - len(row2_prefix)
+    assert pad_len > 0
+    row1 = b"100," + (b"a" * pad_len) + b",U16,W\n"
+    split_payload = header + row1 + row2_prefix + "érature,U16,C\n".encode()
+    assert split_payload[65535:65537] == b"\xc3\xa9"
+
+    in_csv = tmp_path / "split_utf8.csv"
+    in_csv.write_bytes(split_payload)
+    out_csv = tmp_path / "INV_Acme_SplitUtf8.csv"
+    assert run_generator(
+        GeneratorConfig(
+            input_file=str(in_csv),
+            output=str(out_csv),
+            manufacturer="Acme",
+            model="SplitUtf8",
+            strict_validation=True,
+        )
+    )
+    out_text = out_csv.read_text(encoding="utf-8")
+    assert "Température" in out_text
+    assert "Ã©" not in out_text
