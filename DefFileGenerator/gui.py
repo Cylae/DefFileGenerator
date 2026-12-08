@@ -540,7 +540,17 @@ def infer_metadata_from_path(file_path: str) -> dict[str, str]:
 
     # 1. Manufacturer detection
     mfg_patterns = [
-        ("Mars Energy", ["marslocalcontroller", "marsenergy", "mars_energy", "mars"]),
+        (
+            "MarsRenewable",
+            [
+                "marslocalcontroller",
+                "marsrenewable",
+                "mars_renewable",
+                "marsenergy",
+                "mars_energy",
+                "mars",
+            ],
+        ),
         ("Huawei", ["huawei", "sun2000"]),
         ("SMA", ["sma", "sunnytripower", "stp", "sb3"]),
         ("Sungrow", ["sungrow", "sg1", "sg2", "sg3", "lc3000"]),

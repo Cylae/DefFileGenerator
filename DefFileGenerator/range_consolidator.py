@@ -64,9 +64,11 @@ MANUFACTURER_ALIASES: dict[str, str] = {
     "carlogavazzi": "CarloGavazzi",
     "carlo_gavazzi": "CarloGavazzi",
     "carlo gavazzi": "CarloGavazzi",
-    "marsenergy": "MarsEnergy",
-    "mars_energy": "MarsEnergy",
-    "marsrenewable": "MarsEnergy",
+    "marsenergy": "MarsRenewable",
+    "mars_energy": "MarsRenewable",
+    "marsrenewable": "MarsRenewable",
+    "mars_renewable": "MarsRenewable",
+    "mars renewable": "MarsRenewable",
     "schneider": "Schneider",
     "schneider_electric": "Schneider",
     "sma": "SMA",
@@ -177,8 +179,8 @@ def safe_dir_token(raw: str) -> str:
 def canonical_manufacturer(raw_mfg: str, csv_header_mfg: str = "", filename: str = "") -> str:
     """Resolve a vendor name/header/filename into its canonical PascalCase folder."""
     fn_lower = filename.lower()
-    if fn_lower.startswith(("marslocalcontroller", "marsrenewable")):
-        return "MarsEnergy"
+    if fn_lower.startswith(("marslocalcontroller", "marsrenewable", "marsenergy")):
+        return "MarsRenewable"
     if fn_lower.startswith(("foxess_", "fox_ess_")):
         return "FoxESS"
     for candidate in (raw_mfg, csv_header_mfg):
@@ -269,33 +271,26 @@ def canonical_range(mfg: str, filename: str, model_hdr: str = "") -> str:
 
     u = rest.upper()
 
-    if mfg == "MarsEnergy":
-        if (
-            "ALLINONE" in u
-            or "ALL_IN_ONE" in u
-            or u in {"WEBDYN", "LOCALCONTROLER", "LOCALCONTROLLER"}
-        ):
-            return "LocalController_AllInOne"
+    if mfg == "MarsRenewable":
+        if "UNIT1" in u or "ALLINONE" in u or "ALL_IN_ONE" in u or u in {"WEBDYN"}:
+            return "LocalController_Unit1"
+        if "COMMANDES" in u or "EMS" in u or u in {"LOCALCONTROLER", "LOCALCONTROLLER"}:
+            return "LocalController_EMS"
         if "PCS" in u and ("BANK" in u or "RACK" in u):
             return "LocalController_PCS_Bank"
         if "RACK" in u or "CELL" in u:
             return "LocalController_Rack_Cell"
         if "LC-AC" in u or "LC_AC" in u or "LIQUIDCOOLING-AC" in u:
             return "LocalController_LC_AC"
-        if "AIRCOOLING" in u:
+        if "AIRCOOLING" in u or u in {"AC", "AC_1UNIT"} or u.endswith("_AC"):
             return "LocalController_AirCooling"
-        if "LIQUIDCOOLING" in u:
+        if "LIQUIDCOOLING" in u or u in {"LC", "LC_1UNIT"} or u.endswith("_LC"):
             return "LocalController_LiquidCooling"
-        if "EMS" in u:
-            return "LocalController_EMS"
         if "METER" in u:
             return "LocalController_Meter"
         if "_PV" in u or u.endswith("PV"):
             return "LocalController_PV"
-        if "AC" in u:
-            return "LocalController_AC"
-        if "LC" in u:
-            return "LocalController_LC"
+        return "LocalController_Unit1"
 
     if mfg == "Socomec":
         if "DIGIWARE" in u:

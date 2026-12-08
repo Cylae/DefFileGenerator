@@ -7,7 +7,7 @@ Mission & Mandate:
   * Dyness (DH100F, DH200F, DH200Y, DH_Series_Generic)
   * FoxESS (G-MAX EMS/BMS, GMax Storage, H3 Pro, P3 H3 PRO, P3 Pro, RSeries)
   * SL Energy (Battery, bms5_p1_1, Generator, PCS)
-  * Other BESS: Sungrow, Huawei Luna2000, MarsEnergy, Goodwe Lynx Home HV
+  * Other BESS: Sungrow, Huawei Luna2000, MarsRenewable, Goodwe Lynx Home HV
 - Deep domain verification for critical sensor families:
   * Hukseflux pyranometers (SR05, SR20, SR30, Generic)
   * IngenieurBuro (Si-RS485-TC-2T-v, Si-RS485TC-3T-MB, Tx-RS485-MB, TA, TM)

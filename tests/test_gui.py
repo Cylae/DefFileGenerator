@@ -379,7 +379,7 @@ class TestDefFileGenApp(unittest.TestCase):
             self.assertIn("LC Information", sheets)
 
             self.app._apply_inferred_metadata(mars_path)
-            self.assertEqual(self.app.entry_mfg.get(), "Mars Energy")
+            self.assertEqual(self.app.entry_mfg.get(), "MarsRenewable")
             self.assertIn("MarsLocalController", self.app.entry_model.get())
             self.assertEqual(self.app.opt_protocol.get(), "modbusTCP")
             self.assertEqual(self.app.opt_category.get(), "Battery")

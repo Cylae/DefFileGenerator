@@ -13,6 +13,8 @@ from DefFileGenerator.range_consolidator import canonical_manufacturer
         ("A-eberle", "AEberle"),
         ("Ecs-Optec", "EcsOptec"),
         ("Meier-nt", "MeierNT"),
+        ("MarsEnergy", "MarsRenewable"),
+        ("Mars-Renewable", "MarsRenewable"),
     ],
 )
 def test_staging_alias_resolves_to_manufacturer(label: str, manufacturer: str) -> None:

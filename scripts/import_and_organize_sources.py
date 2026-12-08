@@ -508,7 +508,7 @@ MFG_PROTOCOL_METADATA = {
         "address_base": "0-based (Holding Registers 30000.. / 40000..)",
         "word_order": "Big-Endian",
     },
-    "MarsEnergy": {
+    "MarsRenewable": {
         "baud_rate": "TCP Port 502",
         "data_format": "Modbus TCP encapsulation",
         "protocol": "Modbus TCP (FC 03, 04, 06, 16)",

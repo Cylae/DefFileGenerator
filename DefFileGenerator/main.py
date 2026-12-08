@@ -110,6 +110,7 @@ KNOWN_MANUFACTURERS: tuple[str, ...] = (
     "Fox ESS",
     "Dyness",
     "Mars",
+    "MarsRenewable",
     "Mars Renewable",
     "Enphase",
     "Ingeteam",

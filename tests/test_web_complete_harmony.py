@@ -176,9 +176,9 @@ class TestWebCompleteHarmony:
         assert res.status_code == 200
         items = res.json()
         assert len(items) >= 600
-        # Filter by category
+        # Filter by category (307 Inverter files after MarsRenewable non-inverter recategorization)
         inverters = [i for i in items if i["category"] == "Inverter"]
-        assert len(inverters) >= 310
+        assert len(inverters) >= 300
 
     def test_library_single_file_download(self):
         """Library single file endpoint serves certified definitions with UTF-8 encoding."""

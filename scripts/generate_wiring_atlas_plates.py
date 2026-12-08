@@ -198,13 +198,13 @@ def plate_15_bess() -> str:
       <text x="908" y="20" font-size="10.5" font-weight="700" fill="#1e3a8a">Dyness DH100F/DH200F/DH200Y  —  TCP :502 / RS-485 · 1,024 regs</text>
 
       <rect x="898" y="29" width="424" height="20" rx="5" fill="#ecfdf5" stroke="#6ee7b7"/>
-      <text x="908" y="43" font-size="10.5" font-weight="700" fill="#065f46">MarsEnergy Local Controller V7.0  —  TCP :502 · Multi-Slave ID 1 / 247 / N+1</text>
+      <text x="908" y="43" font-size="10.5" font-weight="700" fill="#065f46">MarsRenewable Local Controller V7.0  —  TCP :502 · Multi-Slave ID 1 / 247 / N+1</text>
 
       <rect x="898" y="51" width="424" height="20" rx="5" fill="#f5f3ff" stroke="#c4b5fd"/>
       <text x="908" y="65" font-size="10.5" font-weight="700" fill="#5b21b6">X7 Containerized BESS (100kW/215kWh)  —  TCP :502 · ID 1 · 794 regs (368 cells)</text>
 
       <rect x="898" y="73" width="424" height="20" rx="5" fill="#fffbeb" stroke="#fcd34d"/>
-      <text x="908" y="87" font-size="10.5" font-weight="700" fill="#92400e">FoxESS G-MAX (215kWh, 1,705 regs) &amp; P3/H3 Pro All-In-One (1,280 regs)</text>
+      <text x="908" y="87" font-size="10.5" font-weight="700" fill="#92400e">FoxESS G-MAX (215kWh, 1,699 regs) &amp; P3/H3 Pro All-In-One (1,280 regs)</text>
 
       <rect x="898" y="94" width="424" height="17" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
       <text x="908" y="106" font-size="10" font-weight="700" fill="#991b1b">Sigenergy SigenStor Plant ESS  —  TCP :502 · Plant ID 247 (FC04 30000+ / FC03 40000+)</text>
@@ -229,7 +229,7 @@ def plate_15_bess() -> str:
 
     <div class="card">
       <div class="card-head">
-        <span class="card-title">2. MarsEnergy Local Controller V7.0 (Multi-Slave)</span>
+        <span class="card-title">2. MarsRenewable Local Controller V7.0 (Multi-Slave)</span>
         <span class="badge badge-green">TCP :502 · ID 1 / 247 / N+1</span>
       </div>
       <table>
@@ -239,7 +239,7 @@ def plate_15_bess() -> str:
         <tr><td class="mono">ID N+1</td><td>Battery Rack &amp; Cell Telemetry (FC04)</td><td>Rack summary (1..99) + Cell array (100+, stride 10)</td></tr>
       </table>
       <div class="note-box"><b>Source:</b> <code>MarsLocalController_IO List_ModbusTCP_V7.0.xlsx</code>. Configure <b>separate logical devices</b> in WebdynSunPM per Slave ID (247, 1, 2..N).</div>
-      <div class="csv-ref">CSV: production/MarsEnergy/LocalController_AllInOne/WebdynSunPM/BAT_MarsEnergy_LocalController_AllInOne_Generic.csv</div>
+      <div class="csv-ref">CSV: production/MarsRenewable/LocalController_Unit1/WebdynSunPM/BAT_MarsRenewable_LocalController_Unit1_Generic.csv</div>
     </div>
 
     <div class="card">
@@ -274,7 +274,7 @@ def plate_15_bess() -> str:
   </div>
 """
     return _wrap_html(
-        "Utility & C&I BESS Storage Wiring Blueprint — Dyness, MarsEnergy, X7, FoxESS & Sigenergy",
+        "Utility & C&I BESS Storage Wiring Blueprint — Dyness, MarsRenewable, X7, FoxESS & Sigenergy",
         "Dual-LAN OT Isolation (LAN1 :502 vs LAN2 WAN), Multi-Slave ID Routing, Cabinet Safety DI & Verified High-Density Register Maps",
         "5 BESS Suites · Port 502 · OT VLAN",
         body,
@@ -884,7 +884,7 @@ def plate_20_overview_ecosystem() -> str:
         <line x1="216" y1="388" x2="262" y2="388" stroke="#7c3aed" stroke-width="3.5"/>
         <rect x="262" y="348" width="468" height="80" rx="9" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8"/>
         <text x="276" y="369" font-size="11.8" font-weight="700" fill="#5b21b6">Ethernet Modbus TCP (:502) — Plant OT Switch</text>
-        <text x="276" y="387" font-size="9.8" fill="#6d28d9">• BESS: Dyness DH · MarsEnergy LC (1/247/N) · X7 (ID 1) · FoxESS G-MAX · Sigenergy (247)</text>
+        <text x="276" y="387" font-size="9.8" fill="#6d28d9">• BESS: Dyness DH · MarsRenewable LC (1/247/N) · X7 (ID 1) · FoxESS G-MAX · Sigenergy (247)</text>
         <text x="276" y="403" font-size="9.8" fill="#334155">• Loggers &amp; Inv: SMA STP-X/Core/EDMM · Sungrow Logger · Fronius GEN24/Tauro/Meter</text>
         <text x="276" y="418" font-size="9.5" fill="#475569">• EVSE &amp; Meters: ABB Terra AC · KEBA P30 (ID 255) · Alpitronic HYC · Shelly Pro 3EM (CDAB)</text>
 

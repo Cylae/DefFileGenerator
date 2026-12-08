@@ -49,7 +49,7 @@ class ProjectLayout:
 
     @property
     def mars_workbook(self) -> Path:
-        return self.sources / "MarsEnergy" / "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
+        return self.sources / "MarsRenewable" / "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx"
 
     @property
     def dyness_protocol(self) -> Path:

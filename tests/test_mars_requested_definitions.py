@@ -398,6 +398,42 @@ class TestMarsRequestedDefinitions(unittest.TestCase):
                     r[8], r"^-?\d+\.\d{6}$", f"CoefB not 6 decimals in {f.name} line {idx}: {r[8]}"
                 )
 
+    def test_f32_direct_scaling_units_and_name_sanitization(self) -> None:
+        """All IEEE-754 F32 floats must carry CoefA=1.000000 and normalized units/ASCII names."""
+        files = [
+            self.lc_file,
+            self.pcs_bank_file,
+            self.rack_cell_file,
+            self.lc_ac_file,
+            self.meter_file,
+            self.pv_file,
+        ]
+        for f in files:
+            _, rows = self._read_definition(f)
+            for idx, r in enumerate(rows, start=1):
+                if r[3] == "F32":
+                    self.assertEqual(
+                        r[7],
+                        "1.000000",
+                        f"{f.name} line {idx} ({r[5]}) F32 must use CoefA=1.000000, got {r[7]}",
+                    )
+                self.assertNotIn("（", r[5], f"{f.name} line {idx} has full-width CJK '('")
+                self.assertNotIn("）", r[5], f"{f.name} line {idx} has full-width CJK ')'")
+                self.assertNotIn("\t", r[5], f"{f.name} line {idx} contains tab")
+
+        _, pcs_rows = self._read_definition(self.pcs_bank_file)
+        pcs_apparent = next(r for r in pcs_rows if r[1] == "4" and r[2] == "20")
+        self.assertEqual(pcs_apparent[9], "kVA")
+
+        _, pv_rows = self._read_definition(self.pv_file)
+        pv_apparent = next(r for r in pv_rows if r[1] == "4" and r[2] == "25020")
+        self.assertEqual(pv_apparent[9], "kVA")
+
+        _, ac_rows = self._read_definition(self.gen_dir / "MarsRenewable_AC_1Unit.csv")
+        ac_by_addr = {r[2]: r for r in ac_rows}
+        for addr in ("15012", "15014", "15027"):
+            self.assertEqual(ac_by_addr[addr][9], "%")
+
 
 if __name__ == "__main__":
     unittest.main()

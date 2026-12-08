@@ -1556,6 +1556,7 @@ _HD_WIRING_PLATES_META: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
             "abb",
             "x7",
             "dyness",
+            "marsrenewable",
             "marsenergy",
         ),
     ),
@@ -1584,10 +1585,11 @@ _HD_WIRING_PLATES_META: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
     ),
     (
         "wiring_bess_dyness_mars_x7_foxess.png",
-        "Sheet 15 — Utility & C&I BESS Blueprint (Dyness, MarsEnergy, X7, FoxESS, Sigenergy)",
+        "Sheet 15 — Utility & C&I BESS Blueprint (Dyness, MarsRenewable, X7, FoxESS, Sigenergy)",
         "Battery / BESS",
         (
             "dyness",
+            "marsrenewable",
             "marsenergy",
             "x7",
             "foxess",
