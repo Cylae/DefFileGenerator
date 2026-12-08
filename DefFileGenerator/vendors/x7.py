@@ -523,11 +523,7 @@ def parse_x7_workbook(xlsx_path: Path | str) -> dict[str, list[dict[str, Any]]]:
         elif addr == 207:
             tag = "T_CELL_MAX"
         elif addr == 208:
-            tag = "NUM_CELL_T_MAX"
-        elif addr == 209:
             tag = "T_CELL_MIN"
-        elif addr == 210:
-            tag = "NUM_CELL_T_MIN"
         elif addr == 211:
             tag = "U_CELL_MAX_RACK"
         elif addr == 212:
@@ -537,13 +533,13 @@ def parse_x7_workbook(xlsx_path: Path | str) -> dict[str, list[dict[str, Any]]]:
         elif addr == 214:
             tag = "NUM_CELL_U_MIN"
         elif addr == 215:
-            tag = "U_CELL_AVG_RACK"
+            tag = "T_CELL_MAX_RACK"
         elif addr == 216:
-            tag = "T_CELL_AVG_RACK"
+            tag = "NUM_CELL_T_MAX"
         elif addr == 217:
-            tag = "T_CELL_DIFF_MAX"
+            tag = "T_CELL_MIN_RACK"
         elif addr == 218:
-            tag = "NUM_CELL_T_MIN2"
+            tag = "NUM_CELL_T_MIN"
         elif addr == 223:
             tag = "U_CELL_DIFF_MAX"
         elif addr == 224:
@@ -651,33 +647,33 @@ def parse_x7_workbook(xlsx_path: Path | str) -> dict[str, list[dict[str, Any]]]:
             elif addr == 55102:
                 tag = "U_AC_GRID_3"
             elif addr == 55103:
-                tag = "U_AC_GRID_12"
-            elif addr == 55104:
-                tag = "U_AC_GRID_23"
-            elif addr == 55105:
-                tag = "U_AC_GRID_31"
-            elif addr == 55106:
                 tag = "I_AC_GRID_1"
-            elif addr == 55107:
+            elif addr == 55104:
                 tag = "I_AC_GRID_2"
-            elif addr == 55108:
+            elif addr == 55105:
                 tag = "I_AC_GRID_3"
+            elif addr == 55106:
+                tag = "U_AC_GRID_12"
+            elif addr == 55107:
+                tag = "U_AC_GRID_23"
+            elif addr == 55108:
+                tag = "U_AC_GRID_31"
             elif addr == 55109:
-                tag = "P_AC_GRID"
-            elif addr == 55110:
                 tag = "P_AC_GRID_1"
-            elif addr == 55111:
+            elif addr == 55110:
                 tag = "P_AC_GRID_2"
-            elif addr == 55112:
+            elif addr == 55111:
                 tag = "P_AC_GRID_3"
+            elif addr == 55112:
+                tag = "P_AC_GRID"
             elif addr == 55113:
-                tag = "Q_AC_GRID"
-            elif addr == 55114:
                 tag = "Q_AC_GRID_1"
-            elif addr == 55115:
+            elif addr == 55114:
                 tag = "Q_AC_GRID_2"
-            elif addr == 55116:
+            elif addr == 55115:
                 tag = "Q_AC_GRID_3"
+            elif addr == 55116:
+                tag = "Q_AC_GRID"
             elif addr == 55117:
                 tag = "PF_GRID_1"
             elif addr == 55118:
@@ -789,6 +785,7 @@ def parse_x7_workbook(xlsx_path: Path | str) -> dict[str, list[dict[str, Any]]]:
                 tag = "Q_AC_3"
             elif addr == 55769:
                 tag = "Q_AC_INV_TOTAL"
+                raw_unit = "Var"  # Beta workbook transposed VA/Var with 55773
             elif addr == 55770:
                 tag = "S_AC_1"
             elif addr == 55771:
@@ -797,21 +794,18 @@ def parse_x7_workbook(xlsx_path: Path | str) -> dict[str, list[dict[str, Any]]]:
                 tag = "S_AC_3"
             elif addr == 55773:
                 tag = "S_AC_INV_TOTAL"
+                raw_unit = "VA"  # Beta workbook transposed VA/Var with 55769
             elif addr == 55774:
                 tag = "PF"
             elif addr == 55775:
                 tag = "FREQ"
             elif addr == 55776:
                 tag = "T_INT"
-            elif 55800 <= addr <= 55815:
-                pv_no = addr - 55800 + 1
-                tag = f"U_DC_PV{pv_no}"
-            elif 55816 <= addr <= 55831:
-                pv_no = addr - 55816 + 1
-                tag = f"I_DC_PV{pv_no}"
-            elif 55832 <= addr <= 55847:
-                pv_no = addr - 55832 + 1
-                tag = f"P_DC_PV{pv_no}"
+            elif 55800 <= addr <= 55847:
+                offset = addr - 55800
+                pv_no = (offset // 3) + 1
+                prefix = ("U_DC_PV", "I_DC_PV", "P_DC_PV")[offset % 3]
+                tag = f"{prefix}{pv_no}"
             elif addr == 55940:
                 tag = "E_TOT_PV"
             elif addr == 55942:

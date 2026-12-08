@@ -2,26 +2,18 @@
   "schema_version": "1.0",
   "manufacturer": "X7",
   "range": "X7_BESS",
-  "updated_at": "2026-11-26T09:21:02+00:00",
-  "sources": [
-    {
-      "filename": "X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta.xlsx",
-      "size_bytes": 57075,
-      "sha256": "17630570efc930b43e01e76a7679f653d3b8fc6c32f82cb0887f76341351dae2"
-    }
-  ],
+  "updated_at": "2026-12-08T15:04:22+00:00",
+  "sources": [],
   "files": {
     "WebdynSunPM/BAT_X7_X7_BESS_Generic.csv": {
       "file": "WebdynSunPM/BAT_X7_X7_BESS_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "f74568eba3536e2804295f79e51b2fccc4083f5a20c98253073d3992f1f1c251",
-      "size_bytes": 68107,
+      "version": "1.0.1",
+      "sha256": "e2d63eb68ef8dae634315c5b0d579005c2f984418e5f1f0440675d647d43869f",
+      "size_bytes": 68100,
       "register_count": 794,
-      "updated_at": "2026-11-26T09:21:02+00:00",
-      "sources": [
-        "X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta.xlsx"
-      ],
+      "updated_at": "2026-12-08T15:04:22+00:00",
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",
@@ -32,20 +24,26 @@
           "sources": [
             "X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta.xlsx"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e2d63eb68ef8dae634315c5b0d579005c2f984418e5f1f0440675d647d43869f",
+          "size_bytes": 68100,
+          "register_count": 794,
+          "updated_at": "2026-12-08T15:04:22+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/BAT_X7_X7_BESS_Generic.ini": {
       "file": "WebdynSun/BAT_X7_X7_BESS_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "72b35bbe5393f6b1dfc7b149b4922328091f8db88b78356495ada009743d27db",
-      "size_bytes": 54974,
+      "version": "1.0.1",
+      "sha256": "60a0c00bf85c2c37bed386bf3d57706cc735157f70ca487ed8025563a48711d0",
+      "size_bytes": 54966,
       "register_count": 794,
-      "updated_at": "2026-11-26T09:21:02+00:00",
-      "sources": [
-        "X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta.xlsx"
-      ],
+      "updated_at": "2026-12-08T15:04:22+00:00",
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",
@@ -56,6 +54,14 @@
           "sources": [
             "X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta.xlsx"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "60a0c00bf85c2c37bed386bf3d57706cc735157f70ca487ed8025563a48711d0",
+          "size_bytes": 54966,
+          "register_count": 794,
+          "updated_at": "2026-12-08T15:04:22+00:00",
+          "sources": []
         }
       ]
     }

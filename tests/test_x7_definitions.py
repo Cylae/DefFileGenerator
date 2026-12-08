@@ -173,3 +173,68 @@ def test_x7_parse_workbook_direct():
     assert len(parsed["pcs"]) == 127
     assert len(parsed["cabinet"]) == 45
     assert len(parsed["all_in_one"]) == 794
+
+
+def test_x7_bms_meter_pcs_and_pv_tag_unit_alignment() -> None:
+    """Regression guard ensuring BMS summary, Meter 1 Grid, PCS 55769/55773, and PV1-PV16 are aligned."""
+    aio_path = find_definition_file(WORKSPACE_DIR / "production", "BAT_X7_X7_BESS_Generic.csv")
+    with open(aio_path, encoding="utf-8") as fp:
+        reg_map = {(r[1], r[2]): r for r in list(csv.reader(fp, delimiter=";"))[1:]}
+
+    # BMS summary 207, 208, 211..218
+    assert reg_map[("4", "207")][6] == "T_CELL_MAX"
+    assert reg_map[("4", "208")][6] == "T_CELL_MIN"
+    assert reg_map[("4", "211")][6] == "U_CELL_MAX_RACK"
+    assert reg_map[("4", "212")][6] == "NUM_CELL_U_MAX"
+    assert reg_map[("4", "213")][6] == "U_CELL_MIN_RACK"
+    assert reg_map[("4", "214")][6] == "NUM_CELL_U_MIN"
+    assert reg_map[("4", "215")][6] == "T_CELL_MAX_RACK"
+    assert reg_map[("4", "216")][6] == "NUM_CELL_T_MAX"
+    assert reg_map[("4", "217")][6] == "T_CELL_MIN_RACK"
+    assert reg_map[("4", "218")][6] == "NUM_CELL_T_MIN"
+
+    # Meter 1 Grid 55100..55121 (tag and unit)
+    expected_meter1 = {
+        "55100": ("U_AC_GRID_1", "V"),
+        "55101": ("U_AC_GRID_2", "V"),
+        "55102": ("U_AC_GRID_3", "V"),
+        "55103": ("I_AC_GRID_1", "A"),
+        "55104": ("I_AC_GRID_2", "A"),
+        "55105": ("I_AC_GRID_3", "A"),
+        "55106": ("U_AC_GRID_12", "V"),
+        "55107": ("U_AC_GRID_23", "V"),
+        "55108": ("U_AC_GRID_31", "V"),
+        "55109": ("P_AC_GRID_1", "kW"),
+        "55110": ("P_AC_GRID_2", "kW"),
+        "55111": ("P_AC_GRID_3", "kW"),
+        "55112": ("P_AC_GRID", "kW"),
+        "55113": ("Q_AC_GRID_1", "kvar"),
+        "55114": ("Q_AC_GRID_2", "kvar"),
+        "55115": ("Q_AC_GRID_3", "kvar"),
+        "55116": ("Q_AC_GRID", "kvar"),
+        "55117": ("PF_GRID_1", ""),
+        "55118": ("PF_GRID_2", ""),
+        "55119": ("PF_GRID_3", ""),
+        "55120": ("PF_GRID", ""),
+        "55121": ("FREQ_GRID", "Hz"),
+    }
+    for addr, (exp_tag, exp_unit) in expected_meter1.items():
+        row = reg_map[("4", addr)]
+        assert row[6] == exp_tag, f"Meter 1 {addr} tag mismatch: {row}"
+        assert row[9] == exp_unit, f"Meter 1 {addr} unit mismatch: {row}"
+
+    # PCS 55769 / 55773 swapped VA/Var fix
+    assert reg_map[("4", "55769")][6] == "Q_AC_INV_TOTAL"
+    assert reg_map[("4", "55769")][9] == "var"
+    assert reg_map[("4", "55773")][6] == "S_AC_INV_TOTAL"
+    assert reg_map[("4", "55773")][9] == "VA"
+
+    # PCS PV1..PV16 interleaved triple alignment (55800..55847)
+    for pv in range(1, 17):
+        base = 55800 + (pv - 1) * 3
+        u_row = reg_map[("4", str(base))]
+        i_row = reg_map[("4", str(base + 1))]
+        p_row = reg_map[("4", str(base + 2))]
+        assert u_row[6] == f"U_DC_PV{pv}" and u_row[9] == "V"
+        assert i_row[6] == f"I_DC_PV{pv}" and i_row[9] == "A"
+        assert p_row[6] == f"P_DC_PV{pv}" and p_row[9] == "kW"
