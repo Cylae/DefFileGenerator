@@ -354,3 +354,39 @@ def test_wdn_share_generator_smoke_and_safety(tmp_path: Path) -> None:
     for ini_path in inis:
         ok, issues = verify_webdynsun_ini(ini_path)
         assert ok, issues
+
+
+def test_wdn_share_generator_normalizes_legacy_webdyn_csv_quirks(tmp_path: Path) -> None:
+    from scripts import generate_from_wdn_share as wdn_gen
+
+    src = tmp_path / "share"
+    out = tmp_path / "generated_definitions"
+    (src / "SAJ").mkdir(parents=True)
+    # Include standalone 'test' model slug, C1 NEL (\x85), repeated header row, STRING hyphen/bare addr, U8 _0_8/_8_8, and U16 _4
+    quirky_csv = (
+        b"modbusRTU;Inverter;SAJ;test;;;;;;;\r\n"
+        b"Info;Info1;Info2;Info3;Info4;Name;Tag;CoeffA;CoeffB;Unit;Action\r\n"
+        b"1;3;40000-2;STRING;;Serial\x85Number;;1;0;;4\r\n"
+        b"2;3;36611;STRING;;Firmware;;1;0;;4\r\n"
+        b"3;3;12289_8_8;U8;;HighByte;;1;0;;4\r\n"
+        b"4;3;12290_0_8;U8;;LowByte;;1;0;;4\r\n"
+        b"5;3;30769_4;I32;;Active Power;P_AC;1;0;W;4\r\n"
+    )
+    (src / "SAJ" / "SAJ_Quirk_Test.csv").write_bytes(quirky_csv)
+
+    summary = wdn_gen.generate_from_source(src, out, workers=1, pdf_timeout=10, clean=True)
+    assert summary["generated_pairs"] == 1
+    csvs = list((out / "WebdynSunPM").rglob("*.csv"))
+    inis = list((out / "WebdynSun").rglob("*.ini"))
+    assert len(csvs) == 1
+    assert len(inis) == 1
+    ok, issues = verify_file_pillars(csvs[0], strict_crlf=True, check_filename=True)
+    assert ok, issues
+    ini_ok, ini_issues = verify_webdynsun_ini(inis[0])
+    assert ini_ok, ini_issues
+    body = csvs[0].read_text(encoding="utf-8")
+    assert "40000_2;STRING" in body
+    assert "36611_16;STRING" in body
+    assert "12289_1;U8" in body
+    assert "12290_0;U8" in body
+    assert "30769;I32" in body

@@ -104,6 +104,12 @@ CATEGORY_TO_PREFIX = {
 }
 
 FORBIDDEN_MODEL_SUFFIXES = ("_2", "_test", "_draft", "_wip", "_old", "_copy")
+FORBIDDEN_MODEL_EXACT = frozenset({"2", "test", "draft", "wip", "old", "copy"})
+_LINE_BREAK_RE = re.compile(r"[\r\n\x0b\x0c\x1c-\x1e\x85\u2028\u2029]+")
+_ADDR_HYPHEN_LEN_RE = re.compile(r"^(\d+)-(\d+)$")
+_ADDR_U8_LOW_RE = re.compile(r"^(\d+)_0_8$")
+_ADDR_U8_HIGH_RE = re.compile(r"^(\d+)_8_8$")
+_ADDR_TRAILING_NUM_RE = re.compile(r"^(\d+)_\d+$")
 _SHARED_GENERATOR = Generator()
 
 
@@ -213,10 +219,13 @@ def _slug_model(raw: str) -> str:
     if not cleaned:
         cleaned = "Model"
     lowered = cleaned.lower()
-    for suffix in FORBIDDEN_MODEL_SUFFIXES:
-        if lowered.endswith(suffix):
-            cleaned = f"{cleaned}_Def"
-            break
+    if lowered in FORBIDDEN_MODEL_EXACT:
+        cleaned = f"{cleaned}_Def"
+    else:
+        for suffix in FORBIDDEN_MODEL_SUFFIXES:
+            if lowered.endswith(suffix):
+                cleaned = f"{cleaned}_Def"
+                break
     if cleaned.startswith("_") or cleaned.endswith("_"):
         cleaned = cleaned.strip("_") or "Model"
     return cleaned
@@ -376,7 +385,7 @@ def _normalize_existing_webdyn_csv(
     if len(raw_rows) < 2:
         return False, fallback_mfg, fallback_model, fallback_cat
 
-    hdr = [c.replace("\r", " ").replace("\n", " ").strip() for c in raw_rows[0][:11]]
+    hdr = [_LINE_BREAK_RE.sub(" ", c).strip() for c in raw_rows[0][:11]]
     while len(hdr) < 11:
         hdr.append("")
     hdr[0] = "Modbus"
@@ -398,20 +407,28 @@ def _normalize_existing_webdyn_csv(
     cleaned_rows: list[list[str]] = [hdr]
     seq_idx = 0
     for row in raw_rows[1:]:
-        cells = [
-            c.replace("\r", " ").replace("\n", " ").strip().replace(";", ",") for c in row[:11]
-        ]
+        cells = [_LINE_BREAK_RE.sub(" ", c).strip().replace(";", ",") for c in row[:11]]
         while len(cells) < 11:
             cells.append("")
         fc = cells[1] if cells[1] in {"1", "2", "3", "4"} else "3"
         addr = cells[2]
-        if not addr:
+        if not addr or addr.lower() in {"info2", "address", "addr", "register"}:
             continue
         dtype = cells[3].upper() if cells[3] else "U16"
         if dtype == "STR":
             dtype = "STRING"
         if not _SHARED_GENERATOR.validate_type(dtype):
             dtype = "U16"
+
+        if dtype == "STRING":
+            addr = _ADDR_HYPHEN_LEN_RE.sub(r"\1_\2", addr)
+            if addr.isdigit():
+                addr = f"{addr}_16"
+        elif dtype in {"U8", "I8"}:
+            addr = _ADDR_U8_LOW_RE.sub(r"\1_0", addr)
+            addr = _ADDR_U8_HIGH_RE.sub(r"\1_1", addr)
+        elif dtype not in {"BITS", "BIT", "RAW"}:
+            addr = _ADDR_TRAILING_NUM_RE.sub(r"\1", addr)
         try:
             ca_val = float(cells[7] or "1")
             ca = f"{ca_val:.6f}"

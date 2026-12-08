@@ -88,7 +88,6 @@ disallow_untyped_defs = false
 
 [[tool.mypy.overrides]]
 module = [
-  "DefFileGenerator.__main__",
   "DefFileGenerator._version",
   "DefFileGenerator.batch_parser",
   "DefFileGenerator.def_gen",
