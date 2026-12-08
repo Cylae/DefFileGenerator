@@ -2,7 +2,7 @@
 """
 Apollo-Standard Test Suite for X7 Commercial & Industrial BESS Definitions.
 Validates:
-1. 5 Apollo Pillars compliance on all 7 generated definitions
+1. 5 Apollo Pillars compliance on the canonical X7 definition
 2. 100% byte-identical redundant synchronization across directories
 3. Exhaustive register mapping, types, scaling factors, units, and canonical SunPM tags
 4. Cell instrumentation expansion (128 temperatures + 240 voltages)
@@ -48,11 +48,11 @@ def test_x7_source_document_and_manifest():
     )
     assert "BAT_X7_X7_BESS_Generic.csv" in doc["definitions_generated"]
     assert sorted(doc["definitions_generated"]) == expected_x7_defs
-    assert len(doc["definitions_generated"]) == 8
+    assert len(doc["definitions_generated"]) == 1
 
 
 def test_x7_production_pillars_all_files():
-    """Verify that all 7 X7 definitions in production/ comply strictly with 5 Apollo Pillars."""
+    """Verify that canonical X7 definitions in production/ comply strictly with 5 Apollo Pillars."""
     prod_dir = WORKSPACE_DIR / "production"
     for fname in X7_FILENAMES:
         fpath = find_definition_file(prod_dir, fname)

@@ -77,7 +77,7 @@ class TestWebCatalogCaching:
         t5 = time.perf_counter()
         assert lib_cold.status_code == 200
         cold_items = lib_cold.json()
-        assert len(cold_items) >= 1000
+        assert len(cold_items) >= 600
         assert len(reg_read_calls) == len(cold_items)
 
         reg_read_calls.clear()
@@ -207,7 +207,7 @@ class TestWebCatalogCaching:
     ) -> None:
         # Check live catalog warm -> bypass when production disappears
         assert client.get("/api/health").status_code == 200
-        assert len(client.get("/api/library").json()) >= 1000
+        assert len(client.get("/api/library").json()) >= 600
 
         orig_exists = os.path.exists
         monkeypatch.setattr(
@@ -285,5 +285,5 @@ class TestWebCatalogCaching:
         assert not errors
         assert len(results) == 8
         expected_count = results[0][1]
-        assert expected_count >= 1000
+        assert expected_count >= 600
         assert all(status == 200 and count == expected_count for status, count in results)

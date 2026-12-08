@@ -925,7 +925,7 @@ def plate_20_overview_ecosystem() -> str:
           <span class="badge badge-green">100% 5-Pillar PASS</span>
         </div>
         <div class="note-box">
-          <b>137 Manufacturers</b> · <b>1,244 Certified Production CSV/INI Pairs</b> · <b>21 HD Engineering &amp; Wiring Plates</b> + <b>1,244 Per-Range Illustrations</b>.<br>
+          <b>137 Manufacturers</b> · <b>632 Certified Production CSV/INI Pairs</b> · <b>21 HD Engineering &amp; Wiring Plates</b>.<br>
           Full source provenance ledger: <code>docs/MANUFACTURERS_SOURCES_CATALOG.md</code> · <code>production/SOURCES.md</code> · <code>sources/MANIFEST.json</code>.
         </div>
       </div>
@@ -935,7 +935,7 @@ def plate_20_overview_ecosystem() -> str:
     return _wrap_html(
         "WebdynSunPM Complete Multi-Bus Assignment & Commissioning Cheat Sheet",
         "Reference Port Allocation Across Serial 1 / 2 / 3 & Dual-LAN Ethernet + Top 12 Field Commissioning Traps",
-        "137 Vendors · 1,244 Definitions · v0.5.0",
+        "137 Vendors · 632 Definitions · v0.5.0",
         body,
         "DefFileGenerator v0.5.0 Engineering Atlas — All entries verified against official manufacturer documentation",
         "ALWAYS VALIDATE DEFINITIONS WITH python scripts/validate_production.py BEFORE DEPLOYMENT",

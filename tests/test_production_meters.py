@@ -70,8 +70,8 @@ class TestProductionMetersSuite:
     def test_all_meters_exist_and_populated(self) -> None:
         """Verify that consolidated meter definitions are present in production/."""
         meter_files = get_meter_files()
-        assert len(meter_files) >= 150, (
-            f"Expected at least 150 meter files, found {len(meter_files)}"
+        assert len(meter_files) >= 140, (
+            f"Expected at least 140 meter files, found {len(meter_files)}"
         )
         for f in meter_files:
             assert f.is_file(), f"Not a valid file: {f}"
@@ -206,11 +206,15 @@ class TestProductionMetersSuite:
 
     def test_schneider_meter_ecosystem(self) -> None:
         """Deep domain audit of Schneider iEM31xx/35xx and PM series definitions."""
-        schneider_iem_files = iter_definition_csvs(
-            PROD_DIR, "MET_Schneider_iem3*.csv"
-        ) + iter_definition_csvs(PROD_DIR, "MET_Schneider_iEM3*.csv")
-        assert len(schneider_iem_files) >= 10, (
-            f"Expected at least 10 Schneider iEM files, found {len(schneider_iem_files)}"
+        schneider_iem_files = sorted(
+            set(
+                iter_definition_csvs(PROD_DIR, "MET_Schneider_iem3*.csv")
+                + iter_definition_csvs(PROD_DIR, "MET_Schneider_iEM3*.csv")
+                + iter_definition_csvs(PROD_DIR, "MET_Schneider_IEM*.csv")
+            )
+        )
+        assert len(schneider_iem_files) >= 5, (
+            f"Expected at least 5 Schneider iEM files, found {len(schneider_iem_files)}"
         )
 
         pm_files = iter_definition_csvs(PROD_DIR, "MET_Schneider_PM*.csv")
@@ -232,9 +236,9 @@ class TestProductionMetersSuite:
         socomec_countis = iter_definition_csvs(
             PROD_DIR, "MET_Socomec_Countis*.csv"
         ) + iter_definition_csvs(PROD_DIR, "MET_Socomec_COUNTIS*.csv")
-        assert len(socomec_diris) >= 8, f"Expected >= 8 Diris files, found {len(socomec_diris)}"
-        assert len(socomec_countis) >= 5, (
-            f"Expected >= 5 Countis files, found {len(socomec_countis)}"
+        assert len(socomec_diris) >= 3, f"Expected >= 3 Diris files, found {len(socomec_diris)}"
+        assert len(socomec_countis) >= 4, (
+            f"Expected >= 4 Countis files, found {len(socomec_countis)}"
         )
 
         for f in socomec_diris + socomec_countis:

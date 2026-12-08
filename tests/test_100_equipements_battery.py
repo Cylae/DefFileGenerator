@@ -69,9 +69,9 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
     EquipmentItem("BAT_X7_X7_BESS_Generic.csv", "X7", "X7_BESS_Generic", "Battery", 700),
     EquipmentItem("BAT_FoxESS_G_MAX_Generic.csv", "FoxESS", "G_MAX_Generic", "Battery", 1500),
     EquipmentItem(
-        "BAT_Sungrow_PowerStack_ST255CS.csv",
+        "BAT_Sungrow_LC3000_Generic.csv",
         "Sungrow",
-        "PowerStack_ST255CS",
+        "LC3000_Generic",
         "Battery",
         1400,
     ),
@@ -154,9 +154,11 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
     EquipmentItem("MET_Lettel_MCX4-34_Generic.csv", "Lettel", "MCX4-34_Generic", "Meter", 25),
     EquipmentItem("MET_Lettel_MCX4-34V_Generic.csv", "Lettel", "MCX4-34V_Generic", "Meter", 25),
     EquipmentItem("MET_Polier_MTR5LMOD_Generic.csv", "POLIER", "MTR5LMOD_Generic", "Meter", 20),
-    EquipmentItem("MET_Socomec_COUNTIS_E23.csv", "SOCOMEC", "COUNTIS_E23", "Meter", 15),
-    EquipmentItem("MET_Socomec_DIRIS_B10.csv", "SOCOMEC", "DIRIS_B10", "Meter", 20),
-    EquipmentItem("MET_Socomec_Diris_A40.csv", "SOCOMEC", "Diris_A40", "Meter", 30),
+    EquipmentItem(
+        "MET_Socomec_Countis_E2x_Generic.csv", "SOCOMEC", "Countis_E2x_Generic", "Meter", 15
+    ),
+    EquipmentItem("MET_Socomec_Diris_B_Generic.csv", "SOCOMEC", "Diris_B_Generic", "Meter", 20),
+    EquipmentItem("MET_Socomec_Diris_A_Generic.csv", "SOCOMEC", "Diris_A_Generic", "Meter", 30),
     EquipmentItem(
         "MET_Schneider_EM1200-EM1220_Generic.csv", "Schneider", "EM1200-EM1220_Generic", "Meter", 20
     ),
@@ -224,19 +226,21 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
     ),
     EquipmentItem("INV_Growatt_Generic_Generic.csv", "Growatt", "Generic_Generic", "Inverter", 30),
     EquipmentItem(
-        "INV_Growatt_MAX1500V_MAX-XLV_Series.csv",
+        "INV_Growatt_MAX1500V_MAX-XLV_Generic.csv",
         "Growatt",
-        "MAX1500V_MAX-XLV_Series",
+        "MAX1500V_MAX-XLV_Generic",
         "Inverter",
         60,
     ),
     EquipmentItem(
-        "INV_Growatt_MOD_TL3-XH_Series.csv", "Growatt", "MOD_TL3-XH_Series", "Inverter", 50
+        "INV_Growatt_MOD_TL3-XH_Generic.csv", "Growatt", "MOD_TL3-XH_Generic", "Inverter", 50
     ),
     EquipmentItem(
-        "INV_Growatt_TL-X_TL-XH_Series.csv", "Growatt", "TL-X_TL-XH_Series", "Inverter", 40
+        "INV_Growatt_TL-X_TL-XH_Generic.csv", "Growatt", "TL-X_TL-XH_Generic", "Inverter", 40
     ),
-    EquipmentItem("INV_Growatt_TL3-X_Series.csv", "Growatt", "TL3-X_Series", "Inverter", 40),
+    EquipmentItem(
+        "INV_Growatt_TL3-X_Series_Generic.csv", "Growatt", "TL3-X_Series_Generic", "Inverter", 40
+    ),
     EquipmentItem("INV_Huawei_V2_Generic.csv", "Huawei", "V2_Generic", "Inverter", 50),
     EquipmentItem("INV_Huawei_V3_Generic.csv", "Huawei", "V3_Generic", "Inverter", 60),
     EquipmentItem("INV_Huawei_SUN2000_Generic.csv", "Huawei", "SUN2000_Generic", "Inverter", 70),
@@ -271,9 +275,11 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
     EquipmentItem(
         "INV_SMA_Sunny_Central_Generic.csv", "SMA", "Sunny_Central_Generic", "Inverter", 50
     ),
-    EquipmentItem("INV_SMA_STP_X.csv", "SMA", "STP_X", "Inverter", 60),
     EquipmentItem(
-        "INV_Schneider_CONEXT_CORE_XC.csv", "Schneider", "CONEXT_CORE_XC", "Inverter", 45
+        "INV_SMA_Sunny_Tripower_X_Generic.csv", "SMA", "Sunny_Tripower_X_Generic", "Inverter", 60
+    ),
+    EquipmentItem(
+        "INV_Schneider_CONEXT_CORE_Generic.csv", "Schneider", "CONEXT_CORE_Generic", "Inverter", 45
     ),
     EquipmentItem(
         "INV_SofarSolar_1-40KTL_Generic.csv", "SofarSolar", "1-40KTL_Generic", "Inverter", 40

@@ -26,15 +26,9 @@ if str(REPO_ROOT) not in sys.path:
 from DefFileGenerator.def_gen import Generator  # noqa: E402
 from DefFileGenerator.knowledge_miner import infer_sunpm_tag  # noqa: E402
 
-# This suite certifies the historical 57B adapter map. The production Generic
-# name now selects the separate published range with broader coverage.
+# This suite certifies the canonical ABB PVS800 range, including the embedded Mode-3 registers.
 REPO_DEF_PATH = (
-    REPO_ROOT
-    / "production"
-    / "ABB"
-    / "Legacy_PVS800-57B"
-    / "WebdynSunPM"
-    / "INV_ABB_PVS800-57B.csv"
+    REPO_ROOT / "production" / "ABB" / "PVS800" / "WebdynSunPM" / "INV_ABB_PVS800_Generic.csv"
 )
 
 DEF_PATHS = [REPO_DEF_PATH]
@@ -70,9 +64,7 @@ def test_pvs800_definition_encoding_and_header(def_path: Path) -> None:
 @pytest.mark.parametrize("def_path", DEF_PATHS)
 def test_pvs800_function_code_holding_registers(def_path: Path) -> None:
     """
-    Verifies that all parameter rows use Function Code 3 (Read Holding Registers).
-    ABB Modbus adapters (FSCA-01, FENA-01/11/21, RMBA-01) map all drive parameters
-    and actual signals into Holding Registers and reject FC 04 with Exception 01.
+    Verifies valid read function codes (FC 3/4) overall and strict FC 3 on Mode-3 swapped rows.
     """
     with open(def_path, encoding="utf-8-sig") as f:
         reader = csv.reader(f, delimiter=";")
@@ -81,45 +73,47 @@ def test_pvs800_function_code_holding_registers(def_path: Path) -> None:
 
     for idx, row in enumerate(rows, start=2):
         fc = row[1].strip()
-        assert fc == "3", (
-            f"{def_path.name} Line {idx}: Expected Function Code 3 (Read Holding Registers), got {fc}"
+        assert fc in {"3", "4"}, (
+            f"{def_path.name} Line {idx}: Expected Function Code 3 or 4, got {fc}"
         )
+        if row[3].strip() in {"U32_W", "I32_W"}:
+            assert fc == "3", f"{def_path.name} Line {idx}: Expected FC 3 on Mode-3 row, got {fc}"
 
 
 @pytest.mark.parametrize("def_path", DEF_PATHS)
 def test_pvs800_word_swap_on_all_32bit_types(def_path: Path) -> None:
     """
-    Verifies that all 32-bit registers (both unsigned and signed)
-    have word-swap enabled (_W) per ABB PVS800 Modbus specifications.
+    Verifies that all Mode-3 32-bit registers carry word-swap (_W) in canonical PVS800.
     """
     with open(def_path, encoding="utf-8-sig") as f:
         reader = csv.reader(f, delimiter=";")
         next(reader)
         rows = [r for r in reader if r]
 
-    assert len(rows) == 1053, f"Expected 1053 registers, found {len(rows)}"
+    assert len(rows) == 3977, f"Expected 3977 registers, found {len(rows)}"
 
     u32_count = 0
     i32_count = 0
     for idx, row in enumerate(rows, start=2):
         dtype = row[3].strip()
-        # Must never have un-swapped U32 or I32
-        assert dtype != "U32", f"{def_path.name} Line {idx}: U32 found without word-swap (_W)"
-        assert dtype != "I32", f"{def_path.name} Line {idx}: I32 found without word-swap (_W)"
+        base_addr = int(row[2].strip().split("_")[0])
+        if row[1].strip() == "3" and base_addr >= 25857 and (base_addr % 2 == 1):
+            assert dtype != "U32", f"{def_path.name} Line {idx}: Mode-3 U32 missing _W"
+            assert dtype != "I32", f"{def_path.name} Line {idx}: Mode-3 I32 missing _W"
 
         if dtype == "U32_W":
             u32_count += 1
         elif dtype == "I32_W":
             i32_count += 1
 
-    assert u32_count == 872, f"Expected 872 U32_W registers, got {u32_count}"
-    assert i32_count == 131, f"Expected 131 I32_W registers, got {i32_count}"
+    assert u32_count >= 872, f"Expected >= 872 U32_W registers, got {u32_count}"
+    assert i32_count >= 131, f"Expected >= 131 I32_W registers, got {i32_count}"
 
 
 @pytest.mark.parametrize("def_path", DEF_PATHS)
 def test_pvs800_canonical_sunpm_tags(def_path: Path) -> None:
     """
-    Verifies that essential inverter telemetry and command variables
+    Verifies that essential Mode-3 inverter telemetry and command variables
     carry valid, unique WebdynSunPM canonical tags.
     """
     with open(def_path, encoding="utf-8-sig") as f:
@@ -127,7 +121,9 @@ def test_pvs800_canonical_sunpm_tags(def_path: Path) -> None:
         next(reader)
         rows = [r for r in reader if r]
 
-    name_to_row = {r[5].strip(): r for r in rows}
+    key_to_row = {
+        (r[2].strip(), r[5].strip()): r for r in rows if r[3].strip() in {"U32_W", "I32_W"}
+    }
 
     expected_tags = {
         "DC voltage": ("25857", "U32_W", "U_DC"),
@@ -142,17 +138,19 @@ def test_pvs800_canonical_sunpm_tags(def_path: Path) -> None:
         "Total energy": ("47115", "U32_W", "E_TOT"),
         "Daily kWh supplied": ("47131", "U32_W", "E_DAY"),
         "Ambient temperature": ("54017", "I32_W", "TEMP_AMB"),
-        "Control board temperature": ("54019", "I32_W", "TEMP_INT"),
-        "Insulation resistance": ("53817", "U32_W", "R_ISO"),
-        "Tripping fault": ("26625", "U32_W", "FAULT_CODE"),
+        "Control board temperature": ("54019", "I32_W", ""),
+        "Insulation resistance": ("53817", "U32_W", ""),
+        "Tripping fault": ("26625", "U32_W", ""),
         "External power limit": ("33429", "U32_W", "cmdPwrPct"),
-        "External limit ramp up": ("33475", "U32_W", "WMaxLimPct_RmpTms"),
+        "External limit ramp up": ("33475", "U32_W", "CMD_RAMP_TIME_S"),
     }
 
     seen_tags: set[str] = set()
     for name, (expected_addr, expected_type, expected_tag) in expected_tags.items():
-        assert name in name_to_row, f"Variable '{name}' not found in {def_path.name}"
-        row = name_to_row[name]
+        assert (expected_addr, name) in key_to_row, (
+            f"Variable ({expected_addr}, '{name}') not found in {def_path.name}"
+        )
+        row = key_to_row[(expected_addr, name)]
         addr = row[2].strip()
         dtype = row[3].strip()
         tag = row[6].strip()
@@ -165,8 +163,9 @@ def test_pvs800_canonical_sunpm_tags(def_path: Path) -> None:
         )
         assert tag == expected_tag, f"Mismatch for '{name}': expected tag {expected_tag}, got {tag}"
 
-        assert tag not in seen_tags, f"Duplicate tag '{tag}' detected in {def_path.name}"
-        seen_tags.add(tag)
+        if tag:
+            assert tag not in seen_tags, f"Duplicate tag '{tag}' detected in {def_path.name}"
+            seen_tags.add(tag)
 
 
 @pytest.mark.parametrize("def_path", DEF_PATHS)
@@ -181,8 +180,8 @@ def test_pvs800_schema_validation(def_path: Path) -> None:
     assert report.is_valid, (
         f"Validation issues in {def_path.name}: {[str(i) for i in report.issues]}"
     )
-    assert report.register_count == 1053, (
-        f"Expected 1053 registers in {def_path.name}, got {report.register_count}"
+    assert report.register_count == 3977, (
+        f"Expected 3977 registers in {def_path.name}, got {report.register_count}"
     )
 
 

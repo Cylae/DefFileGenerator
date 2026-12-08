@@ -43,7 +43,7 @@ Read the relevant `SKILL.md` before executing specialized workflows (each define
 - **Size Ceilings**: Keep files under `tests/` `<= 100 KiB`, first-party code/docs/scripts `<= 512 KiB` (except `DefFileGenerator/dataset_knowledge.json` and `production/CATALOG.json`), and never commit any file `> 25 MiB`.
 - **Test Discipline**: Do not add new `test_coverage_wave*`, `test_wave*_hardening`, or zero-test scripts; add regressions to the owning domain suite (`tests/test_def_gen.py`, `test_extractor.py`, `test_cli.py`, `test_web_api.py`, `test_audit_wave2_regressions.py`).
 - **Pre-Commit Hook & CI Gate**: Configure local hooks once via `git config core.hooksPath .githooks` (or `.\scripts\bootstrap.ps1` / `./scripts/bootstrap.sh`). Run `.\.venv\Scripts\python.exe scripts/dev_actions.py repo-hygiene --staged` to verify the exact files selected for the commit. Use a full checkout for catalog and hygiene gates. [Lightweight checkout](docs/development.md#lightweight-checkout)
-- **Documented Catalog Divergence**: Across `production/` (1,244 CSVs), 27 pre-existing `CMD_*` rows in 16 files (15 `Legacy_*` + `INV_FoxESS_P3_H3_Smart_Common_Generic.csv:147`) carry historical `Action=4`. Do not silently mutate legacy production definitions without source verification; `tests/test_coverage_wave29_massive_reporting_and_validation.py` pins the exact 27-entry set across all 1,244 files.
+- **Documented Catalog Divergence**: Across `production/` (632 CSVs), 1 pre-existing `CMD_*` row (`INV_FoxESS_P3_H3_Smart_Common_Generic.csv:147`) carries historical `Action=4`. Do not silently mutate canonical production definitions without source verification; `tests/test_coverage_wave29_massive_reporting_and_validation.py` pins the exact 1-entry set across all 632 files.
 
 ---
 

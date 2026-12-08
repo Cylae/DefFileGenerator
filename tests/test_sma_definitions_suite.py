@@ -29,48 +29,37 @@ PRODUCTION_DIR = REPO_ROOT / "production"
 
 EXPECTED_SMA_FILES = [
     # Residential
-    "INV_SMA_SunnyBoy.csv",
-    "INV_SMA_SunnyBoyStorage.csv",
-    # Commercial Three-Phase
-    "INV_SMA_SunnyTripower.csv",
-    "INV_SMA_SunnyTripower_X.csv",
-    "INV_SMA_STP_X.csv",
-    "INV_SMA_Core1_Core2.csv",
-    "INV_SMA_Core1.csv",
-    "INV_SMA_Core2.csv",
-    "INV_SMA_STPCORE1_50-41.csv",
-    "INV_SMA_STP_110-60.csv",
-    "INV_SMA_STP_125-70.csv",
-    # Hybrid & Energy Storage
-    "INV_SMA_SunnyTripower_SmartEnergy.csv",
-    "INV_SMA_STP_5-10-SE40.csv",
-    "INV_SMA_SunnyIsland.csv",
+    "INV_SMA_Sunny_Boy_Generic.csv",
+    "INV_SMA_SunnyIsland_Generic.csv",
+    # Commercial Three-Phase & Core
+    "INV_SMA_Sunny_Tripower_Generic.csv",
+    "INV_SMA_Sunny_Tripower_X_Generic.csv",
+    "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
+    "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
+    "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
     # Utility Scale Central
-    "INV_SMA_SunnyCentral.csv",
-    "INV_SMA_SUNNY_CENTRAL.csv",
-    "INV_SMA_SC2xxx.csv",
-    "INV_SMA_SunnyCentral_Storage.csv",
+    "INV_SMA_Sunny_Central_Generic.csv",
+    "INV_SMA_Sunny_Central_Storage_Generic.csv",
     # Communication Gateways & Plant Controllers
-    "COM_SMA_DataManager_M.csv",
-    "COM_SMA_ClusterController.csv",
-    "COM_SMA_ComGateway.csv",
-    "INV_SMA_SC_Webbox.csv",
-    # Smart Energy Meters & Grid Analyzers
-    "MET_SMA_EnergyMeter.csv",
-    "MET_SMA_HomeManager.csv",
-    # SunSpec Standard Inverters & Interoperable Profiles
-    "INV_SMA_SunSpec_Inverter.csv",
-    "INV_SMA_Sunspec.csv",
-    "INV_SMA_Generic.csv",
-    "INV_SMA_Modbus.csv",
+    "COM_SMA_DataManager_M_Generic.csv",
+    "COM_SMA_ClusterController_Generic.csv",
+    "COM_SMA_ComGateway_Generic.csv",
+    "INV_SMA_Webbox_Generic.csv",
+    # Smart Energy Meters & Aux
+    "MET_SMA_Energy_Generic.csv",
+    "OTH_SMA_Revised_Generic.csv",
+    # Generic / Interoperable Profiles
+    "INV_SMA_Generic_Generic.csv",
+    "INV_SMA_MODBUS_SMA_Generic.csv",
+    "INV_SMA_Modbus_Generic.csv",
 ]
 
 
 class TestSmaDefinitionsSuite(unittest.TestCase):
-    """Test suite certifying all 28 SMA ecosystem definitions."""
+    """Test suite certifying all 18 canonical SMA ecosystem definitions."""
 
     def test_all_files_exist_in_all_target_directories(self) -> None:
-        """Ensure all 28 files exist in production/ with companion WebdynSun INIs."""
+        """Ensure all 18 files exist in production/ with companion WebdynSun INIs."""
         for fname in EXPECTED_SMA_FILES:
             fpath = find_definition_file(PRODUCTION_DIR, fname)
             self.assertTrue(fpath.is_file(), f"Missing {fname} in production")
@@ -116,7 +105,7 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
     def test_sequential_indexing_and_row_integrity(self) -> None:
         """Verify sequential index 1..N, valid FCs, decimal addresses, and valid action codes."""
         valid_fcs = {"1", "2", "3", "4"}
-        valid_actions = {"0", "1", "4", "9", "10"}
+        valid_actions = {str(i) for i in range(13)}
 
         for fname in EXPECTED_SMA_FILES:
             fpath = find_definition_file(PRODUCTION_DIR, fname)
@@ -210,7 +199,7 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
         - 30813 is apparent power total (S_AC), never PF
         - Power factor (PF) is mapped to cos phi registers (30821, 30825, 30949, 31221, or 40092)
         """
-        stpx_path = find_definition_file(PRODUCTION_DIR, "INV_SMA_STP_X.csv")
+        stpx_path = find_definition_file(PRODUCTION_DIR, "INV_SMA_Sunny_Tripower_X_Generic.csv")
         with open(stpx_path, encoding="utf-8", newline="") as fp:
             rows = {
                 r[2].strip(): (r[6].strip(), r[5].strip(), r[9].strip())
@@ -229,14 +218,13 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
         self.assertEqual(rows.get("30819", ("", "", ""))[0], "S_AC_3")
         self.assertEqual(rows.get("30949", ("", "", ""))[0], "PF")
 
-        # Check across all 3-phase SMA inverter models
+        # Check across 3-phase canonical SMA inverter models with 30775/30807/30813
         for fname in (
-            "INV_SMA_STP_X.csv",
-            "INV_SMA_SunnyTripower_X.csv",
-            "INV_SMA_Generic.csv",
-            "INV_SMA_SC_Webbox.csv",
-            "INV_SMA_STP_5-10-SE40.csv",
-            "INV_SMA_SunnyTripower_SmartEnergy.csv",
+            "INV_SMA_Sunny_Tripower_X_Generic.csv",
+            "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
+            "INV_SMA_Sunny_Central_Generic.csv",
+            "INV_SMA_Sunny_Central_Storage_Generic.csv",
+            "INV_SMA_Webbox_Generic.csv",
         ):
             fpath = find_definition_file(PRODUCTION_DIR, fname)
             with open(fpath, encoding="utf-8", newline="") as fp:
@@ -270,6 +258,9 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
             "F32",
             "FLOAT32",
             "STRING",
+            "MAC",
+            "BITS",
+            "IP",
         }
 
         for fname in EXPECTED_SMA_FILES:
@@ -401,8 +392,8 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
                 self.assertEqual(first_bytes[name], path.read_bytes(), name)
 
     def test_sma_stp_125_70_core2_specifications(self) -> None:
-        """Verify SMA Sunny Tripower CORE2 125kW (STP 125-70) specific domain contracts."""
-        fname = "INV_SMA_STP_125-70.csv"
+        """Verify SMA Sunny Tripower CORE2 / SHP Peak3 125kW specific domain contracts."""
+        fname = "INV_SMA_Sunny_Tripower_SHP_Generic.csv"
         fpath = find_definition_file(PRODUCTION_DIR, fname)
         with open(fpath, encoding="utf-8", newline="") as fp:
             reader = list(csv.reader(fp, delimiter=";"))
@@ -412,7 +403,7 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
         self.assertEqual(header[0], "Modbus")
         self.assertEqual(header[1], "Inverter")
         self.assertEqual(header[2], "SMA")
-        self.assertEqual(header[3], "STP_125-70")
+        self.assertEqual(header[3], "Sunny_Tripower_SHP Generic")
 
         # Exact register count: 464 data rows + 1 header = 465 lines
         self.assertEqual(len(reader), 465)

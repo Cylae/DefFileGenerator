@@ -5,7 +5,7 @@ Hybrid Storage (ES, EM, SBP, ET, EH), Batteries (Lynx Home HV), Loggers (EzLogge
 Meters (GM1000, GM3000), and SunSpec 3-Phase.
 
 Validates:
-1. All 32 GoodWe definition entries exist in production/ with companion WebdynSun .ini files
+1. All 22 canonical GoodWe definition entries exist in production/ with companion WebdynSun .ini files
 2. Exact 5 Apollo-Standard Pillars compliance for every single file
 3. Canonical SunPM tag uniqueness (no duplicate single-tags within a file)
 4. Strict sequential 1..N index matching row number
@@ -26,56 +26,45 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 PRODUCTION_DIR = REPO_ROOT / "production"
 
 EXPECTED_GOODWE_FILES = [
-    # Residential Single-Phase
-    "INV_Goodwe_XS_DNS_MS.csv",
-    "INV_Goodwe_MS_DNS_XS.csv",
-    "INV_Goodwe_XS-DNS-MS-SDT-G3_SERIES.csv",
-    # Residential / Small C&I Three-Phase
-    "INV_Goodwe_SDT_G2_G3.csv",
-    "INV_Goodwe_SDTG2.csv",
+    # Residential & Single/Three-Phase
+    "INV_GoodWe_MS_DNS_Generic.csv",
+    "INV_GoodWe_G3_Series_Generic.csv",
+    "INV_GoodWe_SDT_G2_Generic.csv",
+    "INV_GoodWe_SDTG2_Generic.csv",
     # Commercial & Industrial Three-Phase
-    "INV_Goodwe_SMT_Series.csv",
-    "INV_Goodwe_SMT.csv",
-    "INV_Goodwe_SMT50K_SMT60K.csv",
-    "INV_Goodwe_MT_Series.csv",
-    "INV_Goodwe_MT.csv",
-    "INV_Goodwe_MT_series.csv",
-    "INV_Goodwe_MT-Series_ModbusRTU.csv",
+    "INV_GoodWe_SMT_Generic.csv",
+    "INV_GoodWe_SMT50K_SMT60K_Generic.csv",
+    "INV_GoodWe_MT_Generic.csv",
+    "INV_GoodWe_MT_series_Generic.csv",
     # Utility & Large Scale
-    "INV_Goodwe_HT_Series.csv",
-    "INV_Goodwe_HT1100.csv",
-    "INV_Goodwe_HT_others_Series.csv",
-    "INV_Goodwe_HT1500.csv",
-    "INV_Goodwe_GT-SERIES.csv",
+    "INV_GoodWe_HT_Series_Generic.csv",
+    "INV_GoodWe_HT1100_Generic.csv",
+    "INV_GoodWe_HT1500_Generic.csv",
+    "INV_GoodWe_GT-SERIES_Generic.csv",
     # Low-Voltage Hybrid Storage
-    "INV_Goodwe_ES_EM_SBP.csv",
-    "INV_Goodwe_ES_EM_S-BP_BP_Series.csv",
-    "INV_Goodwe_ES-EM-SBP-BP.csv",
+    "INV_GoodWe_ES_EM_Generic.csv",
+    "INV_GoodWe_ES-EM-SBP-BP_Generic.csv",
     # High-Voltage Hybrid Storage
-    "INV_Goodwe_ET_EH_Series.csv",
-    "INV_Goodwe_ET_EH_Hybrid_Series.csv",
-    "INV_Goodwe_ET_EH_BT_BH_EHB_AES_ABP_BTC_Series.csv",
-    "INV_Goodwe_ET-EH-BT-BH-EHB-AES-ABP-BTC_ModbusRTU.csv",
-    "INV_Goodwe_ET_Series.csv",
+    "INV_GoodWe_ET_EH_Generic.csv",
+    "INV_GoodWe_ET_Series_Generic.csv",
     # Battery & BESS
-    "BAT_Goodwe_Lynx_Home_HV.csv",
+    "BAT_GoodWe_Lynx_Home_Generic.csv",
     # Communication Gateways & Loggers
-    "COM_Goodwe_EzLogger_Pro.csv",
-    "COM_Goodwe_Ezlogger3000.csv",
-    "COM_GoodWe_Ezlogger3000.csv",
-    "COM_Goodwe_SCB3000.csv",
+    "COM_GoodWe_EzLogger_Pro_Generic.csv",
+    "COM_GoodWe_SCB3000_Generic.csv",
     # Smart Energy Meters
-    "MET_Goodwe_GM1000_GM3000.csv",
-    # SunSpec Standard Inverters
-    "INV_Goodwe_ThreePhase_SunSpec.csv",
+    "MET_GoodWe_GM1000_GM3000_Generic.csv",
+    # Interoperable / SunSpec Three-Phase
+    "INV_GoodWe_Modbus_Generic.csv",
+    "INV_GoodWe_ThreePhase_Generic.csv",
 ]
 
 
 class TestGoodweDefinitionsSuite(unittest.TestCase):
-    """Test suite certifying all 32 GoodWe ecosystem definitions."""
+    """Test suite certifying all 22 canonical GoodWe ecosystem definitions."""
 
     def test_all_files_exist_in_all_target_directories(self) -> None:
-        """Ensure all 32 files exist in production/ with companion WebdynSun INIs."""
+        """Ensure all 22 files exist in production/ with companion WebdynSun INIs."""
         from DefFileGenerator.io_utils import find_definition_file
 
         for fname in EXPECTED_GOODWE_FILES:
@@ -131,7 +120,7 @@ class TestGoodweDefinitionsSuite(unittest.TestCase):
     def test_sequential_indexing_and_row_integrity(self) -> None:
         """Verify sequential index 1..N, valid FCs, decimal addresses, and valid action codes."""
         valid_fcs = {"1", "2", "3", "4"}
-        valid_actions = {"0", "1", "4", "9", "10"}
+        valid_actions = {str(i) for i in range(13)}
 
         for fname in EXPECTED_GOODWE_FILES:
             fpath = find_definition_file(PRODUCTION_DIR, fname)

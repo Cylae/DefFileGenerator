@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T01:31:30.387756+00:00",
+  "last_updated": "2026-12-08T06:01:57.504930+00:00",
   "total_documents": 360,
   "total_manufacturers": 57,
   "documents": [
@@ -104,10 +104,8 @@
       "models_covered": [
         "FIMER VSN800 Quick Installation Guide EN RevD"
       ],
-      "definitions_generated": [
-        "INV_ABB_LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.051651+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-ABB-005",
@@ -695,10 +693,8 @@
       "models_covered": [
         "em111 em112 et112 cp"
       ],
-      "definitions_generated": [
-        "MET_CarloGavazzi_EM111.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.135014+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-CAR-008",
@@ -773,10 +769,8 @@
       "models_covered": [
         "em330 em340 et330 et340 cp"
       ],
-      "definitions_generated": [
-        "MET_CarloGavazzi_EM330.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.141131+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-CAR-011",
@@ -1184,28 +1178,15 @@
         "Delta-Sunspec protocol v1.23 20220906"
       ],
       "definitions_generated": [
-        "INV_Delta_1043_Ur_PM_SunSpec_inverter_Delta_RPI-M88H_modbusRTU.csv",
         "INV_Delta_6409FORSANS_SunSpec_Generic.csv",
-        "INV_Delta_6409FORSANS_SunSpec_inverter_Delta_M50A_260_01.14_modbusRTU_M50AFLEX.csv",
         "INV_Delta_MARKET_SunSpec_Generic.csv",
-        "INV_Delta_MARKET_SunSpec_inverter_Delta_M70A_260_01.28_modbusRTU.csv",
-        "INV_Delta_MODBUS_DELTA_M15A_Flex_Sunspec.csv",
-        "INV_Delta_MODBUS_DELTA_M88H-COM1.20-Sunspec.csv",
-        "INV_Delta_SunSpec_Inverter_Delta_RPI-M88H_modbusRTU.csv",
         "INV_Delta_SunSpec_Inverter_Generic.csv",
         "INV_Delta_Sunspec_Generic.csv",
-        "INV_Delta_Sunspec_Light.csv",
         "INV_Delta_Sunspec_Light_Generic.csv",
-        "OTH_Delta_SunSpec-Delta_ed00_adding_FW_versions.csv",
-        "OTH_Delta_Sunspec_forM30-50AandM88H_170120_fromDelta.csv",
         "OTH_Delta_Sunspec_forM30-50AandM88H_Generic.csv",
-        "OTH_Delta_Sunspec_protocol_Generic.csv",
-        "OTH_Delta_Sunspec_protocol_v1.11_20180725.csv",
-        "OTH_Delta_Sunspec_protocol_v1.12_20190403.csv",
-        "OTH_Delta_Sunspec_protocol_v1.16_20210318.csv",
-        "OTH_Delta_Sunspec_protocol_v1.23_20220906.csv"
+        "OTH_Delta_Sunspec_protocol_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.183340+00:00"
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-DEL-003",
@@ -1546,11 +1527,9 @@
         "DH100F"
       ],
       "definitions_generated": [
-        "BAT_Dyness_DH100F.csv",
-        "BAT_Dyness_DH200Y.csv",
         "BAT_Dyness_DH_Series_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.387756+00:00"
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-DYN-001",
@@ -2991,10 +2970,8 @@
       "models_covered": [
         "Modbus Protocol Hybrid (ARM205) V1.9(ET,EH,BT,BH,EHB,AES,ABP,BTC) 20210726"
       ],
-      "definitions_generated": [
-        "INV_Goodwe_ET_EH_Hybrid_Series.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.380191+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-GOO-014",
@@ -4510,10 +4487,8 @@
       "models_covered": [
         "Modbus Map Rapid Fusion EN"
       ],
-      "definitions_generated": [
-        "OTH_Ingeteam_Modbus_Map_Rapid_Fusion_EN.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.687691+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-ING-012",
@@ -5697,12 +5672,10 @@
         "ModbusTable EMS 414922-24-25-27 3PN"
       ],
       "definitions_generated": [
-        "MET_Legrand_EMSCX3.csv",
         "MET_Legrand_EMSCX3_Generic.csv",
-        "MET_Legrand_EMS_414922-24-25-27.csv",
         "MET_Legrand_EMS_414922-24-25-27_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.858626+00:00"
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-LEG-003",
@@ -7799,23 +7772,11 @@
         "DIRIS-A-10---MULTI-FUNCTION-METERS COMMUNICATION-TABLE 2023-02 CMT EN (1)"
       ],
       "definitions_generated": [
-        "MET_Socomec_DIRIS_B10.csv",
-        "MET_Socomec_DIRIS_DIGIWARE_I35.csv",
-        "MET_Socomec_Diris_A10.csv",
-        "MET_Socomec_Diris_A40.csv",
-        "MET_Socomec_Diris_A_Countis_E.csv",
         "MET_Socomec_Diris_A_Generic.csv",
-        "MET_Socomec_Diris_Axx.csv",
-        "MET_Socomec_Diris_B30.csv",
         "MET_Socomec_Diris_B_Generic.csv",
-        "MET_Socomec_Diris_Digiware_Generic.csv",
-        "MET_Socomec_Diris_I30.csv",
-        "MET_Socomec_Diris_I35.csv",
-        "MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
-        "MET_Socomec_W_SOCOMEC_Diris_A40.csv",
-        "MET_Socomec_W_Socomec_Diris_I30.csv"
+        "MET_Socomec_Diris_Digiware_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.141725+00:00"
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-SOC-010",
@@ -7839,23 +7800,11 @@
         "DIRIS-A-40 COMMUNICATION-TABLE 2019-03 CMT EN"
       ],
       "definitions_generated": [
-        "MET_Socomec_DIRIS_B10.csv",
-        "MET_Socomec_DIRIS_DIGIWARE_I35.csv",
-        "MET_Socomec_Diris_A10.csv",
-        "MET_Socomec_Diris_A40.csv",
-        "MET_Socomec_Diris_A_Countis_E.csv",
         "MET_Socomec_Diris_A_Generic.csv",
-        "MET_Socomec_Diris_Axx.csv",
-        "MET_Socomec_Diris_B30.csv",
         "MET_Socomec_Diris_B_Generic.csv",
-        "MET_Socomec_Diris_Digiware_Generic.csv",
-        "MET_Socomec_Diris_I30.csv",
-        "MET_Socomec_Diris_I35.csv",
-        "MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
-        "MET_Socomec_W_SOCOMEC_Diris_A40.csv",
-        "MET_Socomec_W_Socomec_Diris_I30.csv"
+        "MET_Socomec_Diris_Digiware_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.146469+00:00"
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-SOC-011",
@@ -7907,23 +7856,11 @@
         "DIRIS-A20-HTML COMMUNICATION-TABLE 2018-01 CMT EN"
       ],
       "definitions_generated": [
-        "MET_Socomec_DIRIS_B10.csv",
-        "MET_Socomec_DIRIS_DIGIWARE_I35.csv",
-        "MET_Socomec_Diris_A10.csv",
-        "MET_Socomec_Diris_A40.csv",
-        "MET_Socomec_Diris_A_Countis_E.csv",
         "MET_Socomec_Diris_A_Generic.csv",
-        "MET_Socomec_Diris_Axx.csv",
-        "MET_Socomec_Diris_B30.csv",
         "MET_Socomec_Diris_B_Generic.csv",
-        "MET_Socomec_Diris_Digiware_Generic.csv",
-        "MET_Socomec_Diris_I30.csv",
-        "MET_Socomec_Diris_I35.csv",
-        "MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
-        "MET_Socomec_W_SOCOMEC_Diris_A40.csv",
-        "MET_Socomec_W_Socomec_Diris_I30.csv"
+        "MET_Socomec_Diris_Digiware_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.154351+00:00"
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-SOC-013",
@@ -7947,23 +7884,11 @@
         "DIRIS-A30 COMMUNICATION-TABLE 2018-01 CMT EN"
       ],
       "definitions_generated": [
-        "MET_Socomec_DIRIS_B10.csv",
-        "MET_Socomec_DIRIS_DIGIWARE_I35.csv",
-        "MET_Socomec_Diris_A10.csv",
-        "MET_Socomec_Diris_A40.csv",
-        "MET_Socomec_Diris_A_Countis_E.csv",
         "MET_Socomec_Diris_A_Generic.csv",
-        "MET_Socomec_Diris_Axx.csv",
-        "MET_Socomec_Diris_B30.csv",
         "MET_Socomec_Diris_B_Generic.csv",
-        "MET_Socomec_Diris_Digiware_Generic.csv",
-        "MET_Socomec_Diris_I30.csv",
-        "MET_Socomec_Diris_I35.csv",
-        "MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
-        "MET_Socomec_W_SOCOMEC_Diris_A40.csv",
-        "MET_Socomec_W_Socomec_Diris_I30.csv"
+        "MET_Socomec_Diris_Digiware_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.157186+00:00"
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-SOC-014",
@@ -7987,23 +7912,11 @@
         "DIRIS-B-10-1.5.0 COMMUNICATION-TABLE 2022-05 CMT EN"
       ],
       "definitions_generated": [
-        "MET_Socomec_DIRIS_B10.csv",
-        "MET_Socomec_DIRIS_DIGIWARE_I35.csv",
-        "MET_Socomec_Diris_A10.csv",
-        "MET_Socomec_Diris_A40.csv",
-        "MET_Socomec_Diris_A_Countis_E.csv",
         "MET_Socomec_Diris_A_Generic.csv",
-        "MET_Socomec_Diris_Axx.csv",
-        "MET_Socomec_Diris_B30.csv",
         "MET_Socomec_Diris_B_Generic.csv",
-        "MET_Socomec_Diris_Digiware_Generic.csv",
-        "MET_Socomec_Diris_I30.csv",
-        "MET_Socomec_Diris_I35.csv",
-        "MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
-        "MET_Socomec_W_SOCOMEC_Diris_A40.csv",
-        "MET_Socomec_W_Socomec_Diris_I30.csv"
+        "MET_Socomec_Diris_Digiware_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.161231+00:00"
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-SOC-015",
@@ -8027,23 +7940,11 @@
         "DIRIS-B-30-1.10.0 COMMUNICATION-TABLE 2022-05 CMT EN"
       ],
       "definitions_generated": [
-        "MET_Socomec_DIRIS_B10.csv",
-        "MET_Socomec_DIRIS_DIGIWARE_I35.csv",
-        "MET_Socomec_Diris_A10.csv",
-        "MET_Socomec_Diris_A40.csv",
-        "MET_Socomec_Diris_A_Countis_E.csv",
         "MET_Socomec_Diris_A_Generic.csv",
-        "MET_Socomec_Diris_Axx.csv",
-        "MET_Socomec_Diris_B30.csv",
         "MET_Socomec_Diris_B_Generic.csv",
-        "MET_Socomec_Diris_Digiware_Generic.csv",
-        "MET_Socomec_Diris_I30.csv",
-        "MET_Socomec_Diris_I35.csv",
-        "MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
-        "MET_Socomec_W_SOCOMEC_Diris_A40.csv",
-        "MET_Socomec_W_Socomec_Diris_I30.csv"
+        "MET_Socomec_Diris_Digiware_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.163332+00:00"
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-SOC-016",
@@ -8095,23 +7996,11 @@
         "DIRIS-DIGIWARE-I-30AC-MID---CURRENT-MEASUREMENT-MODULE COMMUNICATION-TABLE 2025-02 CMT-HTML-CLIENT EN (1)"
       ],
       "definitions_generated": [
-        "MET_Socomec_DIRIS_B10.csv",
-        "MET_Socomec_DIRIS_DIGIWARE_I35.csv",
-        "MET_Socomec_Diris_A10.csv",
-        "MET_Socomec_Diris_A40.csv",
-        "MET_Socomec_Diris_A_Countis_E.csv",
         "MET_Socomec_Diris_A_Generic.csv",
-        "MET_Socomec_Diris_Axx.csv",
-        "MET_Socomec_Diris_B30.csv",
         "MET_Socomec_Diris_B_Generic.csv",
-        "MET_Socomec_Diris_Digiware_Generic.csv",
-        "MET_Socomec_Diris_I30.csv",
-        "MET_Socomec_Diris_I35.csv",
-        "MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
-        "MET_Socomec_W_SOCOMEC_Diris_A40.csv",
-        "MET_Socomec_W_Socomec_Diris_I30.csv"
+        "MET_Socomec_Diris_Digiware_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.173957+00:00"
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-SOC-018",
@@ -8277,23 +8166,11 @@
         "DIRIS-DIGIWARE-U-31DC---VOLTAGE-MEASUREMENT-MODULE COMMUNICATION-TABLE 2025-01 CMT EN 0 (2)"
       ],
       "definitions_generated": [
-        "MET_Socomec_DIRIS_B10.csv",
-        "MET_Socomec_DIRIS_DIGIWARE_I35.csv",
-        "MET_Socomec_Diris_A10.csv",
-        "MET_Socomec_Diris_A40.csv",
-        "MET_Socomec_Diris_A_Countis_E.csv",
         "MET_Socomec_Diris_A_Generic.csv",
-        "MET_Socomec_Diris_Axx.csv",
-        "MET_Socomec_Diris_B30.csv",
         "MET_Socomec_Diris_B_Generic.csv",
-        "MET_Socomec_Diris_Digiware_Generic.csv",
-        "MET_Socomec_Diris_I30.csv",
-        "MET_Socomec_Diris_I35.csv",
-        "MET_Socomec_ElectricMotionWebdyn_modbusRTU_Meter_SOCOMEC_DIRIS_B10.csv",
-        "MET_Socomec_W_SOCOMEC_Diris_A40.csv",
-        "MET_Socomec_W_Socomec_Diris_I30.csv"
+        "MET_Socomec_Diris_Digiware_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.207432+00:00"
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-SOC-024",
@@ -8772,14 +8649,11 @@
         "Power Control Open Protocol for SolarEdge Inverters"
       ],
       "definitions_generated": [
-        "INV_SolarEdge_ActivePowerControl.csv",
         "INV_SolarEdge_ActivePowerControl_Generic.csv",
-        "INV_SolarEdge_EnhancedPowerControl.csv",
         "INV_SolarEdge_EnhancedPowerControlBlock_Generic.csv",
-        "INV_SolarEdge_EnhancedPowerControl_Generic.csv",
-        "OTH_SolarEdge_EnhancedPowerControlBlock.csv"
+        "INV_SolarEdge_EnhancedPowerControl_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.303320+00:00"
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-SOL-005",
@@ -8827,13 +8701,10 @@
         "SolarEdge Sunspec-Implementation-Technical-Note"
       ],
       "definitions_generated": [
-        "INV_SolarEdge_Modbus_Sunspec.csv",
         "INV_SolarEdge_SE33.3K_SunSpec_Generic.csv",
-        "INV_SolarEdge_STEPGUIDEL_SunSpec_Generic.csv",
-        "INV_SolarEdge_Sunspec.csv",
-        "OTH_SolarEdge_SE33.3K_SunSpec_regul.csv"
+        "INV_SolarEdge_STEPGUIDEL_SunSpec_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.313442+00:00"
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-SOL-007",
@@ -8858,10 +8729,9 @@
       ],
       "definitions_generated": [
         "INV_Solis_GENERIC_GridTied_Generic.csv",
-        "INV_Solis_Inverter.csv",
         "INV_Solis_Inverter_Standard_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.315465+00:00"
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-SOL-008",
@@ -8961,10 +8831,9 @@
         "sunspec-pics-solis-25-66k-us-001-for-white-labeling 1 2 updated 7-15"
       ],
       "definitions_generated": [
-        "INV_Solis_SunSpec_25_66K.csv",
         "INV_Solis_SunSpec_25_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.326029+00:00"
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-SOL-012",
@@ -9284,11 +9153,9 @@
         "TI 20210113 Logger Communication Protocol V1.0.2.5 EN"
       ],
       "definitions_generated": [
-        "COM_Sungrow_Logger1000_3000.csv",
-        "COM_Sungrow_Logger1000_3000_Generic.csv",
-        "COM_Sungrow_MODBUS_SUNGROW_Logger1000-3000RTU.csv"
+        "COM_Sungrow_Logger1000_3000_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.355107+00:00"
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     },
     {
       "document_id": "SRC-SUN-003",
@@ -9680,16 +9547,9 @@
         "X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta"
       ],
       "definitions_generated": [
-        "BAT_X7_BESS-AllInOne.csv",
-        "BAT_X7_BMS-Cells.csv",
-        "BAT_X7_BMS.csv",
-        "BAT_X7_EMS.csv",
-        "BAT_X7_X7_BESS_Generic.csv",
-        "INV_X7_PCS.csv",
-        "MET_X7_Meters.csv",
-        "OTH_X7_Cabinet.csv"
+        "BAT_X7_X7_BESS_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.383908+00:00"
+      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
     }
   ]
 }

@@ -28,7 +28,7 @@ def test_production_has_no_embedded_sources_and_pairs_all_ini() -> None:
     )
 
     csvs = sorted(production.glob("*/*/WebdynSunPM/*.csv"))
-    assert len(csvs) >= 1200
+    assert len(csvs) >= 600
     for csv_path in csvs:
         ini_path = csv_path.parent.parent / "WebdynSun" / csv_path.with_suffix(".ini").name
         assert ini_path.is_file(), f"Missing companion WebdynSun .ini for {csv_path}"

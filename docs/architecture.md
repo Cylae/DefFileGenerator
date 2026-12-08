@@ -33,7 +33,7 @@ The diagram shows the maintenance workflow. CLI generators and manufacturer engi
 
 The [project layout module](../DefFileGenerator/project_layout.py) resolves repository paths for the Web Studio and maintenance commands. The Web Studio serves one HTML page from `web/static/index.html`. Unit, integration, and browser tests live under `tests/`, and reusable sample inputs live in `examples/`.
 
-The canonical catalog layout is `production/<Manufacturer>/<Range>/`, containing `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json`. Published historical profiles keep their original filenames in paired `Legacy_*` ranges and remain distinct during source refresh and Generic consolidation.
+The canonical catalog layout is `production/<Manufacturer>/<Range>/`, containing `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json`. Only canonical consolidated ranges are published under `production/`; `Legacy_*` ranges are prohibited by repository hygiene checks.
 
 Store each manufacturer document once under `sources/<Manufacturer>/`. SHA-256 identifies the original archived bytes in `sources/MANIFEST.json`. The source and production indexes link to that copy, including when several ranges use the same manual. The shared network location `\\WDN-FILES.WEBDYN.COM` is read-only. [Source archive](../sources/README.md) · [Production sources index](../production/SOURCES.md)
 

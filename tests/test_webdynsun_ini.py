@@ -259,7 +259,8 @@ class TestWebdynSunIni(unittest.TestCase):
         }
         actual_ranges = {d.name for d in fox_root.iterdir() if d.is_dir()}
         historical = {name for name in actual_ranges if is_legacy_range(fox_root / name)}
-        self.assertEqual(expected_ranges | historical, actual_ranges)
+        self.assertEqual(historical, set())
+        self.assertEqual(expected_ranges, actual_ranges)
         for rng in actual_ranges:
             rng_dir = fox_root / rng
             wpm_dir = rng_dir / "WebdynSunPM"

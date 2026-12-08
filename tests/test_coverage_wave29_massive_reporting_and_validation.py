@@ -109,33 +109,7 @@ class TestWave29MassiveReportingAndValidation(unittest.TestCase):
 
     _KNOWN_LEGACY_CMD_ACTION4_DIVERGENCES: frozenset[tuple[str, int, str]] = frozenset(
         {
-            ("INV_ABB_TRIO_20.0-27.6_TL_OUTD.csv", 2, "CMD_ON"),
-            ("INV_ABB_Ultra_Inverter_Module.csv", 58, "CMD_OFF"),
-            ("INV_Efacec_Efasolar.csv", 58, "CMD_ON"),
-            ("INV_Efacec_Efasolar.csv", 59, "CMD_OFF"),
-            ("INV_FoxESS_RSeries.csv", 86, "CMD_P_ENA"),
-            ("INV_FoxESS_RSeries.csv", 87, "CMD_P_AC_SET_PERCENT"),
-            ("INV_FoxESS_RSeries.csv", 448, "CMD_P_AC_SET_ABS"),
             ("INV_FoxESS_P3_H3_Smart_Common_Generic.csv", 147, "CMD_P_AC_SET_ABS"),
-            ("INV_Kaco_NX1-NX3_Series.csv", 120, "CMD_P_AC_SET_PERCENT"),
-            ("INV_Kehua_SPI_100K-250K-B.csv", 185, "CMD_ON"),
-            ("INV_Kehua_SPI_100K-250K-B.csv", 203, "CMD_P_AC_SET_PERCENT"),
-            ("INV_Kehua_SinglePhase.csv", 146, "CMD_OFF"),
-            ("INV_Kehua_ThreePhase.csv", 70, "CMD_ON"),
-            ("INV_Kehua_ThreePhase.csv", 75, "CMD_P_AC_SET_ABS"),
-            ("INV_Kstar_KIG1-250K.csv", 212, "CMD_P_AC_SET_PERCENT"),
-            ("INV_Kstar_KIG1-250K.csv", 218, "CMD_P_AC_SET_ABS"),
-            ("INV_SAJ_R6.csv", 313, "CMD_OFF"),
-            ("INV_SAJ_R6.csv", 314, "CMD_P_AC_SET_PERCENT"),
-            ("INV_SAJ_Sununo_Plus_Suntrio.csv", 202, "CMD_P_AC_SET_PERCENT"),
-            ("INV_Schneider_Conext_CL_30-33-50.csv", 62, "CMD_P_AC_SET_PERCENT"),
-            ("INV_SofarSolar_1-40KTL.csv", 100, "CMD_P_ENA"),
-            ("INV_SofarSolar_1-40KTL.csv", 101, "CMD_P_AC_SET_PERCENT"),
-            ("INV_SofarSolar_50-70KTL.csv", 104, "CMD_P_ENA"),
-            ("INV_SofarSolar_50-70KTL.csv", 105, "CMD_P_AC_SET_PERCENT"),
-            ("INV_SofarSolar_HYDG3.csv", 517, "CMD_ON"),
-            ("INV_SofarSolar_HYDG3.csv", 518, "CMD_P_ENA"),
-            ("INV_SofarSolar_HYDG3.csv", 519, "CMD_P_AC_SET_PERCENT"),
         }
     )
 

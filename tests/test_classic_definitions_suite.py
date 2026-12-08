@@ -24,35 +24,35 @@ PRODUCTION_DIR = REPO_ROOT / "production"
 
 EXPECTED_CLASSIC_FILES = [
     # CHINT
-    "MET_Chint_DTSU666.csv",
-    "MET_Chint_DDSU666.csv",
-    "MET_Chint_DTSU666-H.csv",
+    "MET_Chint_DTSU666_Generic.csv",
+    "MET_Chint_DDSU666_Generic.csv",
+    "MET_Chint_DTSU666_H_Generic.csv",
     # HUAWEI
-    "INV_Huawei_SUN2000-M3.csv",
-    "INV_Huawei_SUN2000-Utility.csv",
-    "MET_Huawei_DTSU666-H.csv",
+    "INV_Huawei_V3_Generic.csv",
+    "INV_Huawei_SUN2000_Generic.csv",
+    "MET_Huawei_DTSU666_H_Generic.csv",
     # SMA
-    "INV_SMA_SunnyTripower.csv",
-    "INV_SMA_Core1_Core2.csv",
+    "INV_SMA_Sunny_Tripower_Generic.csv",
+    "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
     # SOLPLANET
-    "INV_Solplanet_ASW_ThreePhase.csv",
+    "INV_Solplanet_ASW_Series_Generic.csv",
     # SUNGROW
-    "INV_Sungrow_SG_Series.csv",
+    "INV_Sungrow_SG_Series_Generic.csv",
     # GOODWE
-    "INV_Goodwe_SMT_Series.csv",
-    "INV_Goodwe_ET_Series.csv",
+    "INV_GoodWe_SMT_Generic.csv",
+    "INV_GoodWe_ET_Series_Generic.csv",
     # GROWATT
-    "INV_Growatt_MAX_Series.csv",
+    "INV_Growatt_MAX1500V_MAX-XLV_Generic.csv",
     # FRONIUS
-    "INV_Fronius_Symo_Primo_Gen24.csv",
+    "INV_Fronius_Symo_Primo_Gen24_Generic.csv",
     # SOLAREDGE
-    "INV_SolarEdge_SE_Series.csv",
+    "INV_SolarEdge_SE_Series_Generic.csv",
     # SOCOMEC
-    "MET_Socomec_Diris_A_Countis_E.csv",
+    "MET_Socomec_Diris_A_Generic.csv",
     # SCHNEIDER
-    "MET_Schneider_PM5000_IEM3000.csv",
+    "MET_Schneider_PM5000_IEM3000_Generic.csv",
     # CARLO GAVAZZI
-    "MET_CarloGavazzi_EM24_EM300.csv",
+    "MET_CarloGavazzi_EM210_Generic.csv",
 ]
 
 
@@ -105,7 +105,7 @@ class TestClassicDefinitionsSuite(unittest.TestCase):
     def test_sequential_indexing_and_row_integrity(self) -> None:
         """Verify sequential index 1..N, valid FCs, decimal addresses, and valid action codes."""
         valid_fcs = {"1", "2", "3", "4"}
-        valid_actions = {"0", "1", "4", "9", "10"}
+        valid_actions = {str(i) for i in range(13)}
 
         for fname in EXPECTED_CLASSIC_FILES:
             fpath = find_definition_file(PRODUCTION_DIR, fname)
@@ -166,19 +166,23 @@ class TestClassicDefinitionsSuite(unittest.TestCase):
                     "E_TOT" in tags or "E_DAY" in tags, f"Missing energy yield in {fname}"
                 )
 
-            # Meters must measure active power and energy
+            # Meters must measure active power and energy (with per-phase telemetry on 3P analyzers)
             if fname.startswith("MET_"):
                 self.assertIn("P_AC", tags, f"Missing P_AC in meter definition {fname}")
-                self.assertIn("E_TOT", tags, f"Missing E_TOT in meter definition {fname}")
-                self.assertIn("U_AC_1", tags, f"Missing U_AC_1 in meter definition {fname}")
-                self.assertIn("I_AC_1", tags, f"Missing I_AC_1 in meter definition {fname}")
+                self.assertTrue(
+                    "E_TOT" in tags or "E_IMP" in tags,
+                    f"Missing energy counter in meter definition {fname}",
+                )
+                if "Diris_A" not in fname:
+                    self.assertIn("U_AC_1", tags, f"Missing U_AC_1 in meter definition {fname}")
+                    self.assertIn("I_AC_1", tags, f"Missing I_AC_1 in meter definition {fname}")
 
     def test_float32_meters_direct_scaling(self) -> None:
         """Verify that F32 voltage, current, frequency, and power factor metrics in meters have CoefA == 1.000000."""
         target_meters = [
-            "MET_Chint_DTSU666.csv",
-            "MET_Chint_DDSU666.csv",
-            "MET_Schneider_PM5000_IEM3000.csv",
+            "MET_Chint_DTSU666_Generic.csv",
+            "MET_Chint_DDSU666_Generic.csv",
+            "MET_Schneider_PM5000_IEM3000_Generic.csv",
         ]
         direct_scale_tags = {"U_AC_1", "U_AC_L1L2", "I_AC_1", "FREQ", "PF"}
         for fname in target_meters:

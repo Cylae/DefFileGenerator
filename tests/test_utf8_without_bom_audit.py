@@ -30,7 +30,7 @@ class TestUtf8WithoutBomAudit(unittest.TestCase):
         def_dir = REPO_ROOT / "production"
         self.assertTrue(def_dir.is_dir(), "production/ directory must exist")
         csv_files = iter_definition_csvs(def_dir)
-        self.assertGreaterEqual(len(csv_files), 1200, "production/ must contain >= 1200 CSV files")
+        self.assertGreaterEqual(len(csv_files), 600, "production/ must contain >= 600 CSV files")
 
         bom_failures = []
         for csv_file in csv_files:

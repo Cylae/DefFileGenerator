@@ -178,7 +178,7 @@ class TestWebCompleteHarmony:
         assert len(items) >= 600
         # Filter by category
         inverters = [i for i in items if i["category"] == "Inverter"]
-        assert len(inverters) >= 323
+        assert len(inverters) >= 310
 
     def test_library_single_file_download(self):
         """Library single file endpoint serves certified definitions with UTF-8 encoding."""

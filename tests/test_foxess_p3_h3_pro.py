@@ -58,10 +58,8 @@ class TestFoxESSP3H3Pro(unittest.TestCase):
         """Verify FoxESS contains exactly the 9 consolidated ranges with 1 CSV and 1 INI each."""
         actual = {d.name for d in PROD_FOX_DIR.iterdir() if d.is_dir()}
         historical = {name for name in actual if is_legacy_range(PROD_FOX_DIR / name)}
-        self.assertEqual(len(historical), 18)
-        self.assertEqual(
-            actual, EXPECTED_CONSOLIDATED_RANGES | historical, f"Mismatch in {PROD_FOX_DIR}"
-        )
+        self.assertEqual(historical, set())
+        self.assertEqual(actual, EXPECTED_CONSOLIDATED_RANGES, f"Mismatch in {PROD_FOX_DIR}")
         for deprecated in DEPRECATED_DUPLICATE_RANGES:
             self.assertFalse(
                 (PROD_FOX_DIR / deprecated).exists(),
