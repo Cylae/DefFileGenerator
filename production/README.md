@@ -2,17 +2,17 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **632 definition files** (`WebdynSunPM/*.csv`), **632 `.ini` companions** (`WebdynSun/*.ini`), across **137 manufacturers**.
+Contains **627 definition files** (`WebdynSunPM/*.csv`), **627 `.ini` companions** (`WebdynSun/*.ini`), across **137 manufacturers**.
 
 ## Prefix Breakdown
 
 | Prefix | Category | Files | Registers | Active Tags |
 |---|---|---:|---:|---:|
-| `BAT_` | Battery | 22 | 26,217 | 2,165 |
-| `COM_` | Logger / Gateway | 15 | 10,346 | 1,748 |
-| `INV_` | Inverter | 314 | 122,769 | 11,499 |
-| `MET_` | Meter | 143 | 26,694 | 2,129 |
-| `OTH_` | Other / IO | 93 | 36,579 | 2,456 |
+| `BAT_` | Battery | 23 | 12,184 | 2,215 |
+| `COM_` | Logger / Gateway | 16 | 10,358 | 1,749 |
+| `INV_` | Inverter | 307 | 95,349 | 11,431 |
+| `MET_` | Meter | 143 | 25,105 | 2,129 |
+| `OTH_` | Other / IO | 93 | 36,434 | 2,415 |
 | `SEN_` | Sensor | 45 | 1,233 | 121 |
 
 ## Manufacturers Inventory
@@ -59,7 +59,7 @@ Contains **632 definition files** (`WebdynSunPM/*.csv`), **632 `.ini` companions
 | [`Elster`](./Elster/) | 1 | 1 | 1 | 98 | 10 |
 | [`Emu`](./Emu/) | 2 | 2 | 2 | 545 | 38 |
 | [`Enerfox`](./Enerfox/) | 1 | 1 | 1 | 64 | 24 |
-| [`FoxESS`](./FoxESS/) | 9 | 9 | 9 | 4,311 | 1,528 |
+| [`FoxESS`](./FoxESS/) | 9 | 9 | 9 | 4,358 | 1,552 |
 | [`Fronius`](./Fronius/) | 13 | 13 | 13 | 3,989 | 369 |
 | [`Gamesa`](./Gamesa/) | 1 | 1 | 1 | 17 | 0 |
 | [`Generic`](./Generic/) | 4 | 4 | 4 | 199 | 51 |
@@ -98,7 +98,7 @@ Contains **632 definition files** (`WebdynSunPM/*.csv`), **632 `.ini` companions
 | [`Lettel`](./Lettel/) | 10 | 10 | 10 | 2,185 | 219 |
 | [`Lufft`](./Lufft/) | 2 | 2 | 2 | 65 | 4 |
 | [`MCI`](./MCI/) | 3 | 3 | 3 | 155 | 46 |
-| [`MarsEnergy`](./MarsEnergy/) | 13 | 13 | 13 | 43,617 | 229 |
+| [`MarsRenewable`](./MarsRenewable/) | 8 | 8 | 8 | 395 | 147 |
 | [`Maximet`](./Maximet/) | 1 | 1 | 1 | 22 | 11 |
 | [`MeierNT`](./MeierNT/) | 2 | 2 | 2 | 47 | 5 |
 | [`Monichek`](./Monichek/) | 1 | 1 | 1 | 524 | 56 |

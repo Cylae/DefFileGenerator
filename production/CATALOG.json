@@ -1,9 +1,9 @@
 {
-  "total_files": 632,
+  "total_files": 627,
   "prefixes": {
-    "BAT": 22,
-    "COM": 15,
-    "INV": 314,
+    "BAT": 23,
+    "COM": 16,
+    "INV": 307,
     "MET": 143,
     "OTH": 93,
     "SEN": 45
@@ -20,7 +20,6 @@
     "Sungrow": 18,
     "Socomec": 15,
     "Fronius": 13,
-    "MarsEnergy": 13,
     "Growatt": 12,
     "Ingeteam": 12,
     "SolarEdge": 12,
@@ -35,6 +34,7 @@
     "Kehua": 9,
     "SofarSolar": 9,
     "Solplanet": 9,
+    "MarsRenewable": 8,
     "SolaX": 8,
     "CyberPower": 7,
     "IngenieurBuro": 7,
@@ -1424,8 +1424,8 @@
       "prefix": "BAT",
       "manufacturer": "FoxESS",
       "model": "Battery_HV_ECS_EP_Mira",
-      "registers": 62,
-      "size_bytes": 3749
+      "registers": 60,
+      "size_bytes": 3649
     },
     {
       "filename": "BAT_FoxESS_G_MAX_Generic.csv",
@@ -1433,8 +1433,8 @@
       "prefix": "BAT",
       "manufacturer": "FoxESS",
       "model": "G_MAX",
-      "registers": 1705,
-      "size_bytes": 159561
+      "registers": 1699,
+      "size_bytes": 159208
     },
     {
       "filename": "INV_FoxESS_H1_G1_AC1_Generic.csv",
@@ -1442,8 +1442,8 @@
       "prefix": "INV",
       "manufacturer": "FoxESS",
       "model": "H1_G1_AC1",
-      "registers": 149,
-      "size_bytes": 8695
+      "registers": 163,
+      "size_bytes": 9569
     },
     {
       "filename": "INV_FoxESS_H1_G2_P1_Generic.csv",
@@ -1451,8 +1451,8 @@
       "prefix": "INV",
       "manufacturer": "FoxESS",
       "model": "H1_G2_P1",
-      "registers": 59,
-      "size_bytes": 3503
+      "registers": 67,
+      "size_bytes": 3998
     },
     {
       "filename": "INV_FoxESS_H3_Generic.csv",
@@ -1460,8 +1460,8 @@
       "prefix": "INV",
       "manufacturer": "FoxESS",
       "model": "H3",
-      "registers": 58,
-      "size_bytes": 3397
+      "registers": 66,
+      "size_bytes": 3892
     },
     {
       "filename": "INV_FoxESS_P3_H3_Pro_Generic.csv",
@@ -1470,7 +1470,7 @@
       "manufacturer": "FoxESS",
       "model": "P3_H3_Pro",
       "registers": 1280,
-      "size_bytes": 71533
+      "size_bytes": 88236
     },
     {
       "filename": "INV_FoxESS_P3_H3_Smart_Common_Generic.csv",
@@ -1478,8 +1478,8 @@
       "prefix": "INV",
       "manufacturer": "FoxESS",
       "model": "P3_H3_Smart_Common",
-      "registers": 154,
-      "size_bytes": 9171
+      "registers": 165,
+      "size_bytes": 9883
     },
     {
       "filename": "INV_FoxESS_R_Series_Generic.csv",
@@ -1488,7 +1488,7 @@
       "manufacturer": "FoxESS",
       "model": "R_Series",
       "registers": 757,
-      "size_bytes": 52822
+      "size_bytes": 52855
     },
     {
       "filename": "INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv",
@@ -1496,8 +1496,8 @@
       "prefix": "INV",
       "manufacturer": "FoxESS",
       "model": "R_V_H3plus_GmaxPlus",
-      "registers": 87,
-      "size_bytes": 4971
+      "registers": 101,
+      "size_bytes": 6094
     },
     {
       "filename": "INV_Fronius_ECO_Series_Generic.csv",
@@ -3480,121 +3480,76 @@
       "size_bytes": 1526
     },
     {
-      "filename": "BAT_MarsEnergy_LocalController_AllInOne_Generic.csv",
-      "path": "MarsEnergy/LocalController_AllInOne/WebdynSunPM/BAT_MarsEnergy_LocalController_AllInOne_Generic.csv",
+      "filename": "BAT_MarsRenewable_LocalController_PCS_Bank_Generic.csv",
+      "path": "MarsRenewable/LocalController_PCS_Bank/WebdynSunPM/BAT_MarsRenewable_LocalController_PCS_Bank_Generic.csv",
       "prefix": "BAT",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_AllInOne",
-      "registers": 14227,
-      "size_bytes": 1050547
-    },
-    {
-      "filename": "BAT_MarsEnergy_LocalController_PCS_Bank_Generic.csv",
-      "path": "MarsEnergy/LocalController_PCS_Bank/WebdynSunPM/BAT_MarsEnergy_LocalController_PCS_Bank_Generic.csv",
-      "prefix": "BAT",
-      "manufacturer": "MarsEnergy",
+      "manufacturer": "MarsRenewable",
       "model": "LocalController_PCS_Bank",
-      "registers": 87,
-      "size_bytes": 6395
+      "registers": 80,
+      "size_bytes": 5623
     },
     {
-      "filename": "INV_MarsEnergy_LocalController_AirCooling_Generic.csv",
-      "path": "MarsEnergy/LocalController_AirCooling/WebdynSunPM/INV_MarsEnergy_LocalController_AirCooling_Generic.csv",
-      "prefix": "INV",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_AirCooling",
-      "registers": 1600,
-      "size_bytes": 109147
-    },
-    {
-      "filename": "INV_MarsEnergy_LocalController_EMS_Generic.csv",
-      "path": "MarsEnergy/LocalController_EMS/WebdynSunPM/INV_MarsEnergy_LocalController_EMS_Generic.csv",
-      "prefix": "INV",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_EMS",
-      "registers": 19,
-      "size_bytes": 1379
-    },
-    {
-      "filename": "INV_MarsEnergy_LocalController_LC_AC_Generic.csv",
-      "path": "MarsEnergy/LocalController_LC_AC/WebdynSunPM/INV_MarsEnergy_LocalController_LC_AC_Generic.csv",
-      "prefix": "INV",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_LC_AC",
-      "registers": 3400,
-      "size_bytes": 255306
-    },
-    {
-      "filename": "INV_MarsEnergy_LocalController_LC_Generic.csv",
-      "path": "MarsEnergy/LocalController_LC/WebdynSunPM/INV_MarsEnergy_LocalController_LC_Generic.csv",
-      "prefix": "INV",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_LC",
-      "registers": 15562,
-      "size_bytes": 1176973
-    },
-    {
-      "filename": "INV_MarsEnergy_LocalController_LiquidCooling_Generic.csv",
-      "path": "MarsEnergy/LocalController_LiquidCooling/WebdynSunPM/INV_MarsEnergy_LocalController_LiquidCooling_Generic.csv",
-      "prefix": "INV",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_LiquidCooling",
-      "registers": 1800,
-      "size_bytes": 145130
-    },
-    {
-      "filename": "INV_MarsEnergy_LocalController_Meter_Generic.csv",
-      "path": "MarsEnergy/LocalController_Meter/WebdynSunPM/INV_MarsEnergy_LocalController_Meter_Generic.csv",
-      "prefix": "INV",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_Meter",
-      "registers": 24,
-      "size_bytes": 1875
-    },
-    {
-      "filename": "INV_MarsEnergy_LocalController_PV_Generic.csv",
-      "path": "MarsEnergy/LocalController_PV/WebdynSunPM/INV_MarsEnergy_LocalController_PV_Generic.csv",
-      "prefix": "INV",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_PV",
-      "registers": 52,
-      "size_bytes": 3743
-    },
-    {
-      "filename": "INV_MarsEnergy_LocalController_Rack_Cell_Generic.csv",
-      "path": "MarsEnergy/LocalController_Rack_Cell/WebdynSunPM/INV_MarsEnergy_LocalController_Rack_Cell_Generic.csv",
-      "prefix": "INV",
-      "manufacturer": "MarsEnergy",
+      "filename": "BAT_MarsRenewable_LocalController_Rack_Cell_Generic.csv",
+      "path": "MarsRenewable/LocalController_Rack_Cell/WebdynSunPM/BAT_MarsRenewable_LocalController_Rack_Cell_Generic.csv",
+      "prefix": "BAT",
+      "manufacturer": "MarsRenewable",
       "model": "LocalController_Rack_Cell",
-      "registers": 5067,
-      "size_bytes": 330106
+      "registers": 35,
+      "size_bytes": 2362
     },
     {
-      "filename": "MET_MarsEnergy_LocalController_AC_Generic.csv",
-      "path": "MarsEnergy/LocalController_AC/WebdynSunPM/MET_MarsEnergy_LocalController_AC_Generic.csv",
+      "filename": "BAT_MarsRenewable_LocalController_Unit1_Generic.csv",
+      "path": "MarsRenewable/LocalController_Unit1/WebdynSunPM/BAT_MarsRenewable_LocalController_Unit1_Generic.csv",
+      "prefix": "BAT",
+      "manufacturer": "MarsRenewable",
+      "model": "LocalController_Unit1",
+      "registers": 174,
+      "size_bytes": 12473
+    },
+    {
+      "filename": "COM_MarsRenewable_LocalController_EMS_Generic.csv",
+      "path": "MarsRenewable/LocalController_EMS/WebdynSunPM/COM_MarsRenewable_LocalController_EMS_Generic.csv",
+      "prefix": "COM",
+      "manufacturer": "MarsRenewable",
+      "model": "LocalController_EMS",
+      "registers": 12,
+      "size_bytes": 845
+    },
+    {
+      "filename": "INV_MarsRenewable_LocalController_PV_Generic.csv",
+      "path": "MarsRenewable/LocalController_PV/WebdynSunPM/INV_MarsRenewable_LocalController_PV_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "MarsRenewable",
+      "model": "LocalController_PV",
+      "registers": 49,
+      "size_bytes": 3646
+    },
+    {
+      "filename": "MET_MarsRenewable_LocalController_Meter_Generic.csv",
+      "path": "MarsRenewable/LocalController_Meter/WebdynSunPM/MET_MarsRenewable_LocalController_Meter_Generic.csv",
       "prefix": "MET",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_AC",
-      "registers": 1600,
-      "size_bytes": 109144
+      "manufacturer": "MarsRenewable",
+      "model": "LocalController_Meter",
+      "registers": 11,
+      "size_bytes": 897
     },
     {
-      "filename": "OTH_MarsEnergy_MARS_Commandes_Generic.csv",
-      "path": "MarsEnergy/MARS_Commandes/WebdynSunPM/OTH_MarsEnergy_MARS_Commandes_Generic.csv",
+      "filename": "OTH_MarsRenewable_LocalController_AirCooling_Generic.csv",
+      "path": "MarsRenewable/LocalController_AirCooling/WebdynSunPM/OTH_MarsRenewable_LocalController_AirCooling_Generic.csv",
       "prefix": "OTH",
-      "manufacturer": "MarsEnergy",
-      "model": "MARS_Commandes",
-      "registers": 7,
-      "size_bytes": 483
+      "manufacturer": "MarsRenewable",
+      "model": "LocalController_AirCooling",
+      "registers": 16,
+      "size_bytes": 1131
     },
     {
-      "filename": "OTH_MarsEnergy_MarsRenewable_Generic.csv",
-      "path": "MarsEnergy/MarsRenewable/WebdynSunPM/OTH_MarsEnergy_MarsRenewable_Generic.csv",
+      "filename": "OTH_MarsRenewable_LocalController_LiquidCooling_Generic.csv",
+      "path": "MarsRenewable/LocalController_LiquidCooling/WebdynSunPM/OTH_MarsRenewable_LocalController_LiquidCooling_Generic.csv",
       "prefix": "OTH",
-      "manufacturer": "MarsEnergy",
-      "model": "MarsRenewable",
-      "registers": 172,
-      "size_bytes": 12652
+      "manufacturer": "MarsRenewable",
+      "model": "LocalController_LiquidCooling",
+      "registers": 18,
+      "size_bytes": 1481
     },
     {
       "filename": "SEN_Maximet_GMX600_Generic.csv",
@@ -7114,8 +7069,8 @@
       "prefix": "BAT",
       "manufacturer": "FoxESS",
       "model": "Battery_HV_ECS_EP_Mira",
-      "registers": 62,
-      "size_bytes": 3749
+      "registers": 60,
+      "size_bytes": 3649
     },
     {
       "filename": "BAT_FoxESS_G_MAX_Generic.csv",
@@ -7123,8 +7078,8 @@
       "prefix": "BAT",
       "manufacturer": "FoxESS",
       "model": "G_MAX",
-      "registers": 1705,
-      "size_bytes": 159561
+      "registers": 1699,
+      "size_bytes": 159208
     },
     {
       "filename": "INV_FoxESS_H1_G1_AC1_Generic.csv",
@@ -7132,8 +7087,8 @@
       "prefix": "INV",
       "manufacturer": "FoxESS",
       "model": "H1_G1_AC1",
-      "registers": 149,
-      "size_bytes": 8695
+      "registers": 163,
+      "size_bytes": 9569
     },
     {
       "filename": "INV_FoxESS_H1_G2_P1_Generic.csv",
@@ -7141,8 +7096,8 @@
       "prefix": "INV",
       "manufacturer": "FoxESS",
       "model": "H1_G2_P1",
-      "registers": 59,
-      "size_bytes": 3503
+      "registers": 67,
+      "size_bytes": 3998
     },
     {
       "filename": "INV_FoxESS_H3_Generic.csv",
@@ -7150,8 +7105,8 @@
       "prefix": "INV",
       "manufacturer": "FoxESS",
       "model": "H3",
-      "registers": 58,
-      "size_bytes": 3397
+      "registers": 66,
+      "size_bytes": 3892
     },
     {
       "filename": "INV_FoxESS_P3_H3_Pro_Generic.csv",
@@ -7160,7 +7115,7 @@
       "manufacturer": "FoxESS",
       "model": "P3_H3_Pro",
       "registers": 1280,
-      "size_bytes": 71533
+      "size_bytes": 88236
     },
     {
       "filename": "INV_FoxESS_P3_H3_Smart_Common_Generic.csv",
@@ -7168,8 +7123,8 @@
       "prefix": "INV",
       "manufacturer": "FoxESS",
       "model": "P3_H3_Smart_Common",
-      "registers": 154,
-      "size_bytes": 9171
+      "registers": 165,
+      "size_bytes": 9883
     },
     {
       "filename": "INV_FoxESS_R_Series_Generic.csv",
@@ -7178,7 +7133,7 @@
       "manufacturer": "FoxESS",
       "model": "R_Series",
       "registers": 757,
-      "size_bytes": 52822
+      "size_bytes": 52855
     },
     {
       "filename": "INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv",
@@ -7186,8 +7141,8 @@
       "prefix": "INV",
       "manufacturer": "FoxESS",
       "model": "R_V_H3plus_GmaxPlus",
-      "registers": 87,
-      "size_bytes": 4971
+      "registers": 101,
+      "size_bytes": 6094
     },
     {
       "filename": "INV_Fronius_ECO_Series_Generic.csv",
@@ -9170,121 +9125,76 @@
       "size_bytes": 1526
     },
     {
-      "filename": "BAT_MarsEnergy_LocalController_AllInOne_Generic.csv",
-      "path": "MarsEnergy/LocalController_AllInOne/WebdynSunPM/BAT_MarsEnergy_LocalController_AllInOne_Generic.csv",
+      "filename": "BAT_MarsRenewable_LocalController_PCS_Bank_Generic.csv",
+      "path": "MarsRenewable/LocalController_PCS_Bank/WebdynSunPM/BAT_MarsRenewable_LocalController_PCS_Bank_Generic.csv",
       "prefix": "BAT",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_AllInOne",
-      "registers": 14227,
-      "size_bytes": 1050547
-    },
-    {
-      "filename": "BAT_MarsEnergy_LocalController_PCS_Bank_Generic.csv",
-      "path": "MarsEnergy/LocalController_PCS_Bank/WebdynSunPM/BAT_MarsEnergy_LocalController_PCS_Bank_Generic.csv",
-      "prefix": "BAT",
-      "manufacturer": "MarsEnergy",
+      "manufacturer": "MarsRenewable",
       "model": "LocalController_PCS_Bank",
-      "registers": 87,
-      "size_bytes": 6395
+      "registers": 80,
+      "size_bytes": 5623
     },
     {
-      "filename": "INV_MarsEnergy_LocalController_AirCooling_Generic.csv",
-      "path": "MarsEnergy/LocalController_AirCooling/WebdynSunPM/INV_MarsEnergy_LocalController_AirCooling_Generic.csv",
-      "prefix": "INV",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_AirCooling",
-      "registers": 1600,
-      "size_bytes": 109147
-    },
-    {
-      "filename": "INV_MarsEnergy_LocalController_EMS_Generic.csv",
-      "path": "MarsEnergy/LocalController_EMS/WebdynSunPM/INV_MarsEnergy_LocalController_EMS_Generic.csv",
-      "prefix": "INV",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_EMS",
-      "registers": 19,
-      "size_bytes": 1379
-    },
-    {
-      "filename": "INV_MarsEnergy_LocalController_LC_AC_Generic.csv",
-      "path": "MarsEnergy/LocalController_LC_AC/WebdynSunPM/INV_MarsEnergy_LocalController_LC_AC_Generic.csv",
-      "prefix": "INV",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_LC_AC",
-      "registers": 3400,
-      "size_bytes": 255306
-    },
-    {
-      "filename": "INV_MarsEnergy_LocalController_LC_Generic.csv",
-      "path": "MarsEnergy/LocalController_LC/WebdynSunPM/INV_MarsEnergy_LocalController_LC_Generic.csv",
-      "prefix": "INV",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_LC",
-      "registers": 15562,
-      "size_bytes": 1176973
-    },
-    {
-      "filename": "INV_MarsEnergy_LocalController_LiquidCooling_Generic.csv",
-      "path": "MarsEnergy/LocalController_LiquidCooling/WebdynSunPM/INV_MarsEnergy_LocalController_LiquidCooling_Generic.csv",
-      "prefix": "INV",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_LiquidCooling",
-      "registers": 1800,
-      "size_bytes": 145130
-    },
-    {
-      "filename": "INV_MarsEnergy_LocalController_Meter_Generic.csv",
-      "path": "MarsEnergy/LocalController_Meter/WebdynSunPM/INV_MarsEnergy_LocalController_Meter_Generic.csv",
-      "prefix": "INV",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_Meter",
-      "registers": 24,
-      "size_bytes": 1875
-    },
-    {
-      "filename": "INV_MarsEnergy_LocalController_PV_Generic.csv",
-      "path": "MarsEnergy/LocalController_PV/WebdynSunPM/INV_MarsEnergy_LocalController_PV_Generic.csv",
-      "prefix": "INV",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_PV",
-      "registers": 52,
-      "size_bytes": 3743
-    },
-    {
-      "filename": "INV_MarsEnergy_LocalController_Rack_Cell_Generic.csv",
-      "path": "MarsEnergy/LocalController_Rack_Cell/WebdynSunPM/INV_MarsEnergy_LocalController_Rack_Cell_Generic.csv",
-      "prefix": "INV",
-      "manufacturer": "MarsEnergy",
+      "filename": "BAT_MarsRenewable_LocalController_Rack_Cell_Generic.csv",
+      "path": "MarsRenewable/LocalController_Rack_Cell/WebdynSunPM/BAT_MarsRenewable_LocalController_Rack_Cell_Generic.csv",
+      "prefix": "BAT",
+      "manufacturer": "MarsRenewable",
       "model": "LocalController_Rack_Cell",
-      "registers": 5067,
-      "size_bytes": 330106
+      "registers": 35,
+      "size_bytes": 2362
     },
     {
-      "filename": "MET_MarsEnergy_LocalController_AC_Generic.csv",
-      "path": "MarsEnergy/LocalController_AC/WebdynSunPM/MET_MarsEnergy_LocalController_AC_Generic.csv",
+      "filename": "BAT_MarsRenewable_LocalController_Unit1_Generic.csv",
+      "path": "MarsRenewable/LocalController_Unit1/WebdynSunPM/BAT_MarsRenewable_LocalController_Unit1_Generic.csv",
+      "prefix": "BAT",
+      "manufacturer": "MarsRenewable",
+      "model": "LocalController_Unit1",
+      "registers": 174,
+      "size_bytes": 12473
+    },
+    {
+      "filename": "COM_MarsRenewable_LocalController_EMS_Generic.csv",
+      "path": "MarsRenewable/LocalController_EMS/WebdynSunPM/COM_MarsRenewable_LocalController_EMS_Generic.csv",
+      "prefix": "COM",
+      "manufacturer": "MarsRenewable",
+      "model": "LocalController_EMS",
+      "registers": 12,
+      "size_bytes": 845
+    },
+    {
+      "filename": "INV_MarsRenewable_LocalController_PV_Generic.csv",
+      "path": "MarsRenewable/LocalController_PV/WebdynSunPM/INV_MarsRenewable_LocalController_PV_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "MarsRenewable",
+      "model": "LocalController_PV",
+      "registers": 49,
+      "size_bytes": 3646
+    },
+    {
+      "filename": "MET_MarsRenewable_LocalController_Meter_Generic.csv",
+      "path": "MarsRenewable/LocalController_Meter/WebdynSunPM/MET_MarsRenewable_LocalController_Meter_Generic.csv",
       "prefix": "MET",
-      "manufacturer": "MarsEnergy",
-      "model": "LocalController_AC",
-      "registers": 1600,
-      "size_bytes": 109144
+      "manufacturer": "MarsRenewable",
+      "model": "LocalController_Meter",
+      "registers": 11,
+      "size_bytes": 897
     },
     {
-      "filename": "OTH_MarsEnergy_MARS_Commandes_Generic.csv",
-      "path": "MarsEnergy/MARS_Commandes/WebdynSunPM/OTH_MarsEnergy_MARS_Commandes_Generic.csv",
+      "filename": "OTH_MarsRenewable_LocalController_AirCooling_Generic.csv",
+      "path": "MarsRenewable/LocalController_AirCooling/WebdynSunPM/OTH_MarsRenewable_LocalController_AirCooling_Generic.csv",
       "prefix": "OTH",
-      "manufacturer": "MarsEnergy",
-      "model": "MARS_Commandes",
-      "registers": 7,
-      "size_bytes": 483
+      "manufacturer": "MarsRenewable",
+      "model": "LocalController_AirCooling",
+      "registers": 16,
+      "size_bytes": 1131
     },
     {
-      "filename": "OTH_MarsEnergy_MarsRenewable_Generic.csv",
-      "path": "MarsEnergy/MarsRenewable/WebdynSunPM/OTH_MarsEnergy_MarsRenewable_Generic.csv",
+      "filename": "OTH_MarsRenewable_LocalController_LiquidCooling_Generic.csv",
+      "path": "MarsRenewable/LocalController_LiquidCooling/WebdynSunPM/OTH_MarsRenewable_LocalController_LiquidCooling_Generic.csv",
       "prefix": "OTH",
-      "manufacturer": "MarsEnergy",
-      "model": "MarsRenewable",
-      "registers": 172,
-      "size_bytes": 12652
+      "manufacturer": "MarsRenewable",
+      "model": "LocalController_LiquidCooling",
+      "registers": 18,
+      "size_bytes": 1481
     },
     {
       "filename": "SEN_Maximet_GMX600_Generic.csv",

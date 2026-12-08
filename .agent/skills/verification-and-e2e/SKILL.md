@@ -9,7 +9,7 @@ Every change in `DefFileGenerator` must be verified against the active worktree 
 
 - **Trigger**: Before any commit, merge, PR, or release candidate check (`--quick` for inner loop, `--full` for complete release gates).
 - **Inputs**: Active repository or worktree root, `.venv` Python interpreter, and `PYTHONPATH` pinned to the target root.
-- **Expected Result**: Exit code `0` across CLI version, Web DOM parity, JS contracts, Ruff lint/format, Mypy strict typecheck, Bandit, 5-Pillar production audit (`632/632`), wheel/sdist checks, and pytest suite.
+- **Expected Result**: Exit code `0` across CLI version, Web DOM parity, JS contracts, Ruff lint/format, Mypy strict typecheck, Bandit, 5-Pillar production audit (`627/627`), wheel/sdist checks, and pytest suite.
 - **Failure Recovery**: Inspect the failing gate's log output, verify `PYTHONPATH` points to the active worktree, use sandbox-safe cache flags (`-p no:cacheprovider`, `--no-cache`, `--no-incremental --cache-dir`), and re-run the isolated gate after fixing the root cause.
 
 ---

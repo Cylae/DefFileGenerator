@@ -75,7 +75,7 @@ The **v0.5.0** release delivers full runtime optimization, zero-warning CLI exec
 
 - ⚡ **Core Performance, Zero-Warning Startup & Web Studio Caching**:
   - Removed the eager `batch_parser` <-> `main` circular import (`python -W error::RuntimeWarning -m DefFileGenerator.main --version` exits cleanly with zero warnings).
-  - Replaced unpruned `.rglob(...)` traversals with `iter_definition_csvs` / `find_definition_file` across core engines, scripts, tests, and `web/app.py`, accelerating `scripts/validate_production.py` across the production catalog (**632 production CSV/INI pairs across 137 manufacturers**) with zero log spam.
+  - Replaced unpruned `.rglob(...)` traversals with `iter_definition_csvs` / `find_definition_file` across core engines, scripts, tests, and `web/app.py`, accelerating `scripts/validate_production.py` across the production catalog (**627 production CSV/INI pairs across 137 manufacturers**) with zero log spam.
   - Added thread-safe, mtime-validated in-memory catalog caching in `web/app.py` (`~6–8.5x` faster warm `/api/library` responses).
 - 📦 **Hardened PyInstaller Bundling, Dependency Security & Test Coverage**:
   - Updated `DefFileGenerator.spec` to include all **54** runtime modules, `web`/`web.app`, `web/static`, `lxml`, and `pydantic` with automated AST regression tests (`test_build_exe.py`).
@@ -86,7 +86,7 @@ The **v0.5.0** release delivers full runtime optimization, zero-warning CLI exec
   - Native French Modbus register inference for phase-to-phase voltages (`l1 et l2`, `l2 contre l3` -> `U_AC_L1L2`, `U_AC_L2L3`), grid current (`courant du reseau` -> `I_AC`), per-phase active power (`Puissance L1/L2/L3` -> `P_AC_1/2/3`), internal cabinet temperature (`interieure`/`intérieure` -> `TEMP_INT`), and DC intermediate bus voltage (`circuit intermediaire` -> `U_DC`).
   - Production definitions synchronized with 37 canonical, unique SunPM tags and strict UTF-8 without BOM.
 - 🏭 **Single-Source Production Catalog & Deduplicated Sources (`production/`, `sources/`)**:
-  - Standardized `production/<Manufacturer>/<Range>/{WebdynSunPM,WebdynSun,VERSIONS.json}` layout across **632 production CSV/INI pairs and 137 manufacturers**. Audit files check headers, one-based indices, address bounds, canonical tags, and UTF-8 encoding without a BOM.
+  - Standardized `production/<Manufacturer>/<Range>/{WebdynSunPM,WebdynSun,VERSIONS.json}` layout across **627 production CSV/INI pairs and 137 manufacturers**. Audit files check headers, one-based indices, address bounds, canonical tags, and UTF-8 encoding without a BOM.
   - All vendor reference documents are SHA-256 deduplicated in [`sources/`](sources/README.md) (`sources/MANIFEST.json`) and indexed in [`production/SOURCES.md`](production/SOURCES.md).
 - 🏛️ **Engineering architecture & governance**: See [Architecture](docs/architecture.md) and [AGENTS.md](AGENTS.md).
 - 🔋 **Dyness DH-Series Commercial & Industrial BESS Generator**:
@@ -836,7 +836,7 @@ node tests/interface_frontend_contracts.js web/static/app.js
 | 📋 **[`docs/input-format.md`](docs/input-format.md)** | Technical reference for input columns, BITS compound rules, and data types. |
 | 🏛️ **[`docs/architecture.md`](docs/architecture.md)** | Global system architecture, data-flow diagrams, and governance rules. |
 | 💻 **[`docs/development.md`](docs/development.md)** | Developer setup, quality assurance commands, and contribution guidelines. |
-| 📦 **[`production/README.md`](production/README.md)** | Canonical production catalog index across 137 manufacturers (`632` ranges). |
+| 📦 **[`production/README.md`](production/README.md)** | Canonical production catalog index across 137 manufacturers (`627` ranges). |
 | 📚 **[`sources/README.md`](sources/README.md)** | Deduplicated vendor source archive indexed by `sources/MANIFEST.json` and [`production/SOURCES.md`](production/SOURCES.md). |
 | 🔌 **[`docs/wiring-guide.md`](docs/wiring-guide.md)** | Complete WebdynSunPM hardware wiring guide (`Tx-/Tx+/Rx-/Rx+/Ω`), multi-bus RS-485, TCP, and [`docs/images/`](docs/images/) HD atlas. |
 | ⚙️ **[`docs/ci-workflows.md`](docs/ci-workflows.md)** | Guide to GitHub Actions CI/CD workflows and the local [`scripts/dev_actions.py`](scripts/dev_actions.py) runner. |

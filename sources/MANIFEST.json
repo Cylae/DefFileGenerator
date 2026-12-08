@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T06:01:57.504930+00:00",
+  "last_updated": "2026-12-08T11:33:32.272855+00:00",
   "total_documents": 360,
   "total_manufacturers": 57,
   "documents": [
@@ -1630,10 +1630,8 @@
       "models_covered": [
         "EN-Mini-Qube-datasheet-V1.1-20250523-2"
       ],
-      "definitions_generated": [
-        "BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.212533+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T11:33:32.272855+00:00"
     },
     {
       "document_id": "SRC-FOX-002",
@@ -1656,10 +1654,8 @@
       "models_covered": [
         "EN-V-VL-Series-User-Manual-V1.3"
       ],
-      "definitions_generated": [
-        "INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.217216+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T11:33:32.272855+00:00"
     },
     {
       "document_id": "SRC-FOX-003",
@@ -1682,10 +1678,8 @@
       "models_covered": [
         "FR-R-Series-Datasheet-4.20"
       ],
-      "definitions_generated": [
-        "INV_FoxESS_R_Series_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.220256+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T11:33:32.272855+00:00"
     },
     {
       "document_id": "SRC-FOX-004",
@@ -1708,12 +1702,8 @@
       "models_covered": [
         "FoxESS Modbus Protocol--20260701 (V1.05.05.00)"
       ],
-      "definitions_generated": [
-        "BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv",
-        "INV_FoxESS_P3_H3_Pro_Generic.csv",
-        "INV_FoxESS_P3_H3_Smart_Common_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.223451+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T11:33:32.272855+00:00"
     },
     {
       "document_id": "SRC-FOX-005",
@@ -1736,10 +1726,8 @@
       "models_covered": [
         "FoxESS RSeries xml file"
       ],
-      "definitions_generated": [
-        "INV_FoxESS_R_Series_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.225476+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T11:33:32.272855+00:00"
     },
     {
       "document_id": "SRC-FOX-006",
@@ -1762,11 +1750,8 @@
       "models_covered": [
         "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie"
       ],
-      "definitions_generated": [
-        "INV_FoxESS_P3_H3_Pro_Generic.csv",
-        "INV_FoxESS_P3_H3_Smart_Common_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.228380+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T11:33:32.272855+00:00"
     },
     {
       "document_id": "SRC-FOX-007",
@@ -1789,12 +1774,8 @@
       "models_covered": [
         "FoxESS Modbus Protocol V1.05.04.00"
       ],
-      "definitions_generated": [
-        "BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv",
-        "INV_FoxESS_H1_G2_P1_Generic.csv",
-        "INV_FoxESS_H3_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.231556+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T11:33:32.272855+00:00"
     },
     {
       "document_id": "SRC-FOX-008",
@@ -1818,9 +1799,17 @@
         "Fox ESS MQ2200 User Manual"
       ],
       "definitions_generated": [
-        "BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv"
+        "BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv",
+        "BAT_FoxESS_G_MAX_Generic.csv",
+        "INV_FoxESS_H1_G1_AC1_Generic.csv",
+        "INV_FoxESS_H1_G2_P1_Generic.csv",
+        "INV_FoxESS_H3_Generic.csv",
+        "INV_FoxESS_P3_H3_Pro_Generic.csv",
+        "INV_FoxESS_P3_H3_Smart_Common_Generic.csv",
+        "INV_FoxESS_R_Series_Generic.csv",
+        "INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.245571+00:00"
+      "indexed_at": "2026-12-08T11:33:32.272855+00:00"
     },
     {
       "document_id": "SRC-FOX-009",
@@ -1844,9 +1833,10 @@
         "G-MAX Communication Protocol modbusTcp-EN-20250425(1)"
       ],
       "definitions_generated": [
-        "BAT_FoxESS_G_MAX_Generic.csv"
+        "BAT_FoxESS_G_MAX_Generic.csv",
+        "INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.246419+00:00"
+      "indexed_at": "2026-12-08T11:33:32.272855+00:00"
     },
     {
       "document_id": "SRC-FOX-010",
@@ -1869,10 +1859,8 @@
       "models_covered": [
         "R&V&H3plus&GmaxPlus- Sunspec Modbus FOXESS V1.08(20260514)"
       ],
-      "definitions_generated": [
-        "INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.263067+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T11:33:32.272855+00:00"
     },
     {
       "document_id": "SRC-FOX-011",
@@ -1895,10 +1883,8 @@
       "models_covered": [
         "RSeries - Sunspec Modbus FOXESS V1.06"
       ],
-      "definitions_generated": [
-        "INV_FoxESS_R_Series_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.270621+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T11:33:32.272855+00:00"
     },
     {
       "document_id": "SRC-FOX-012",
@@ -1921,10 +1907,8 @@
       "models_covered": [
         "RVH3plus- Sunspec Modbus FOXESS V1.07(20250909)"
       ],
-      "definitions_generated": [
-        "INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.271771+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T11:33:32.272855+00:00"
     },
     {
       "document_id": "SRC-FOX-013",
@@ -1935,8 +1919,8 @@
       "filename": "foxess_modbus_upstream_reference.json",
       "relative_path": "sources/FoxESS/foxess_modbus_upstream_reference.json",
       "file_format": "JSON",
-      "size_bytes": 176701,
-      "sha256": "e37c6b4155785f98720aa1f1c47608bc18d5c0fe34e62caf667d232c39c89c29",
+      "size_bytes": 184678,
+      "sha256": "946005c670dec3d5a29fdf45a9d6b236c23f84950b5085ad83c330072ef7f28d",
       "protocol_details": {
         "baud_rate": "9600 bps",
         "data_format": "8 data bits, None parity, 1 stop bit",
@@ -1947,13 +1931,8 @@
       "models_covered": [
         "foxess modbus upstream reference"
       ],
-      "definitions_generated": [
-        "INV_FoxESS_H1_G1_AC1_Generic.csv",
-        "INV_FoxESS_H1_G2_P1_Generic.csv",
-        "INV_FoxESS_H3_Generic.csv",
-        "INV_FoxESS_P3_H3_Smart_Common_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.273799+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T11:33:32.272855+00:00"
     },
     {
       "document_id": "SRC-FRO-001",
@@ -6057,12 +6036,12 @@
     },
     {
       "document_id": "SRC-MAR-001",
-      "manufacturer": "MarsEnergy",
+      "manufacturer": "MarsRenewable",
       "category": "Protocol",
       "range_or_family": "MarsLocalController_IO List_ModbusTCP_V7.0",
       "title": "MarsLocalController IO List ModbusTCP V7.0",
       "filename": "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx",
-      "relative_path": "sources/MarsEnergy/MarsLocalController_IO List_ModbusTCP_V7.0.xlsx",
+      "relative_path": "sources/MarsRenewable/MarsLocalController_IO List_ModbusTCP_V7.0.xlsx",
       "file_format": "XLSX",
       "size_bytes": 67198,
       "sha256": "a7604630355335c47c2f48e9d8b028770e507b1389c604b3cd3c2313a9fcd835",
@@ -6076,22 +6055,8 @@
       "models_covered": [
         "MarsLocalController IO List ModbusTCP V7.0"
       ],
-      "definitions_generated": [
-        "BAT_MarsEnergy_LocalController_AllInOne_Generic.csv",
-        "BAT_MarsEnergy_LocalController_PCS_Bank_Generic.csv",
-        "INV_MarsEnergy_LocalController_AirCooling_Generic.csv",
-        "INV_MarsEnergy_LocalController_EMS_Generic.csv",
-        "INV_MarsEnergy_LocalController_LC_AC_Generic.csv",
-        "INV_MarsEnergy_LocalController_LC_Generic.csv",
-        "INV_MarsEnergy_LocalController_LiquidCooling_Generic.csv",
-        "INV_MarsEnergy_LocalController_Meter_Generic.csv",
-        "INV_MarsEnergy_LocalController_PV_Generic.csv",
-        "INV_MarsEnergy_LocalController_Rack_Cell_Generic.csv",
-        "MET_MarsEnergy_LocalController_AC_Generic.csv",
-        "OTH_MarsEnergy_MARS_Commandes_Generic.csv",
-        "OTH_MarsEnergy_MarsRenewable_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.902687+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T11:33:32.272855+00:00"
     },
     {
       "document_id": "SRC-PAN-001",
