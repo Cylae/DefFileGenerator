@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T11:33:32.272855+00:00",
+  "last_updated": "2026-12-08T15:11:40.815901+00:00",
   "total_documents": 360,
   "total_manufacturers": 57,
   "documents": [
@@ -52,10 +52,9 @@
         "ABB TRIO-50.0-TM-OUTD SunSpec RTU PICS"
       ],
       "definitions_generated": [
-        "INV_ABB_TRIO_20_27_6_Generic.csv",
         "INV_ABB_TRIO_50_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.045413+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-ABB-003",
@@ -207,10 +206,9 @@
         "Modbus RTU register map for TRIO-20.0(27.6)-TL-OUTD Revision 1.6"
       ],
       "definitions_generated": [
-        "INV_ABB_TRIO_20_27_6_Generic.csv",
         "INV_ABB_TRIO_50_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.080612+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-ABB-009",
@@ -234,10 +232,9 @@
         "Modbus RTU register map for TRIO-50 0 60 0 Revision 3 1"
       ],
       "definitions_generated": [
-        "INV_ABB_TRIO_20_27_6_Generic.csv",
         "INV_ABB_TRIO_50_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.080612+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-ABB-010",
@@ -2845,10 +2842,8 @@
       "models_covered": [
         "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Ver1.6"
       ],
-      "definitions_generated": [
-        "INV_GoodWe_SDTG2_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.362506+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-GOO-010",
@@ -2871,10 +2866,8 @@
       "models_covered": [
         "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Version V1.1 230301 (5)"
       ],
-      "definitions_generated": [
-        "INV_GoodWe_SDTG2_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.368562+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-GOO-011",
@@ -2973,10 +2966,8 @@
       "models_covered": [
         "on grid errormassage(SMT,MT G2,HT)"
       ],
-      "definitions_generated": [
-        "INV_GoodWe_SMT_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.380191+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-GRE-001",
@@ -3130,10 +3121,9 @@
         "INV Huawei SUN2000MC V200R023C00InterfaceDefinitions issue01 2023"
       ],
       "definitions_generated": [
-        "INV_Huawei_INV_Generic.csv",
-        "INV_Huawei_SUN2000_Generic.csv"
+        "INV_Huawei_INV_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.397748+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-HUA-004",
@@ -3156,10 +3146,8 @@
       "models_covered": [
         "LUNA2000C Modbus Port Definitions"
       ],
-      "definitions_generated": [
-        "BAT_Huawei_LUNA2000_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.401275+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-HUA-005",
@@ -3183,9 +3171,11 @@
         "Manuel d'utilisation Smart Power Control System LUNA2000-100KTL-M1"
       ],
       "definitions_generated": [
-        "BAT_Huawei_LUNA2000_Generic.csv"
+        "BAT_Huawei_LUNA2000_Generic.csv",
+        "INV_Huawei_SmartLogger_Generic.csv",
+        "MET_Huawei_Power_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.408759+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-HUA-006",
@@ -3209,9 +3199,10 @@
         "Manuel d'utilisation Smart String ESS LUNA2000-(97KWH-1H1, 129KWH-2H1, 161KWH-2H1, 200KWH-2H1)"
       ],
       "definitions_generated": [
-        "BAT_Huawei_LUNA2000_Generic.csv"
+        "BAT_Huawei_LUNA2000_Generic.csv",
+        "INV_Huawei_SmartLogger_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.429116+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-HUA-007",
@@ -3261,9 +3252,12 @@
         "SUN2000 364233-A MODBUS Interface Definitions-20170731 (002)"
       ],
       "definitions_generated": [
+        "INV_Huawei_364233-A_Generic.csv",
+        "INV_Huawei_364233-A_noBF_Generic.csv",
+        "INV_Huawei_Modbus_364233-A_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.433954+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-HUA-009",
@@ -3495,9 +3489,10 @@
         "SUN2000-100-125KTL-Series-UserManual"
       ],
       "definitions_generated": [
-        "INV_Huawei_SUN2000_Generic.csv"
+        "INV_Huawei_SUN2000_Generic.csv",
+        "OTH_Huawei_9095100105_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.512756+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-HUA-018",
@@ -3702,10 +3697,8 @@
       "models_covered": [
         "SUN2000C00 MODBUS Protocol"
       ],
-      "definitions_generated": [
-        "INV_Huawei_SUN2000_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.589291+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-HUA-026",
@@ -3728,10 +3721,8 @@
       "models_covered": [
         "SUN2000C11 MODBUS Protocol"
       ],
-      "definitions_generated": [
-        "INV_Huawei_SUN2000_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.589931+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-HUA-027",
@@ -3754,10 +3745,8 @@
       "models_covered": [
         "SUN2000HA (60KTL-HV) MODBUS Interface Definitions"
       ],
-      "definitions_generated": [
-        "INV_Huawei_SUN2000_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.592271+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-HUA-028",
@@ -3780,10 +3769,8 @@
       "models_covered": [
         "SUN2000L V100R001 MODBUS Interface Definitions(2KTL 3KTL 3.6KTL 4 KTL 5 KTL)"
       ],
-      "definitions_generated": [
-        "INV_Huawei_SUN2000_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.594294+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-HUA-029",
@@ -3806,10 +3793,8 @@
       "models_covered": [
         "SUN2000LC V100R023C10 ModbusInterfaceDefinitions issue10 2025"
       ],
-      "definitions_generated": [
-        "INV_Huawei_SUN2000_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.597956+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-HUA-030",
@@ -3832,10 +3817,8 @@
       "models_covered": [
         "SUN2000MA V100R001C00 ModbusInterfaceDefinitions issue08 2024"
       ],
-      "definitions_generated": [
-        "INV_Huawei_SUN2000_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.605387+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-HUA-031",
@@ -3858,10 +3841,8 @@
       "models_covered": [
         "SUN2000MC V200R023C00 ModbusInterfaceDefinitions issue01 2023"
       ],
-      "definitions_generated": [
-        "INV_Huawei_SUN2000_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.607615+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-HUA-032",
@@ -4044,10 +4025,9 @@
         "hyxipower-RS485 MODBUS-HYX-S(100~120)K-T en"
       ],
       "definitions_generated": [
-        "INV_Hyxi_HYXIPOWER_100-120K_Generic.csv",
         "INV_Hyxi_HYXIPOWER_8-50K_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.637631+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-HYX-002",
@@ -4071,10 +4051,9 @@
         "hyxipower-RS485 MODBUS-HYX-S(8~50)K-T.en"
       ],
       "definitions_generated": [
-        "INV_Hyxi_HYXIPOWER_100-120K_Generic.csv",
         "INV_Hyxi_HYXIPOWER_8-50K_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.648186+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-INE-001",
@@ -4916,12 +4895,11 @@
         "KEHUA SPI threephased series communication protocol"
       ],
       "definitions_generated": [
-        "INV_Kehua_Modbus_ThreePhase_Generic.csv",
         "INV_Kehua_SPI_100K-250K-B_Generic.csv",
         "INV_Kehua_ThreePhase_Generic.csv",
         "INV_Kehua_ThreePhase_nondefinitif_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.746835+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-KEH-003",
@@ -4997,13 +4975,11 @@
         "SPI5-60K-B Three-phase PV Grid-connected String Inverter Monitoring Protocol 011"
       ],
       "definitions_generated": [
-        "INV_Kehua_Modbus_ThreePhase_Generic.csv",
         "INV_Kehua_SPI_100K-250K-B_Generic.csv",
         "INV_Kehua_ThreePhase_Generic.csv",
-        "INV_Kehua_ThreePhase_nondefinitif_Generic.csv",
-        "OTH_Kehua_SPI5-60B-K_Work_Generic.csv"
+        "INV_Kehua_ThreePhase_nondefinitif_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.763635+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-KEH-006",
@@ -5055,11 +5031,10 @@
         "Three-phase Power Conversion System Modbus Monitor Protocol 004"
       ],
       "definitions_generated": [
-        "INV_Kehua_Modbus_ThreePhase_Generic.csv",
         "INV_Kehua_ThreePhase_Generic.csv",
         "INV_Kehua_ThreePhase_nondefinitif_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.772055+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-KEH-008",
@@ -5547,10 +5522,8 @@
       "models_covered": [
         "3 KSG1－250KInverterModbusCommunicationProtocol3.6"
       ],
-      "definitions_generated": [
-        "INV_Kstar_KSG1-250K_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.848436+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-KST-002",
@@ -5574,10 +5547,9 @@
         "KSG1 250K inverter MODBUS communication protocol V3.7 standard 20240614 (English)"
       ],
       "definitions_generated": [
-        "INV_Kstar_KIG1-250K_Generic.csv",
-        "INV_Kstar_KSG1-250K_Generic.csv"
+        "INV_Kstar_KIG1-250K_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.850818+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-KST-003",
@@ -5600,10 +5572,8 @@
       "models_covered": [
         "KSTAR KSG1－60K Inverter Modbus Communication Protocol"
       ],
-      "definitions_generated": [
-        "INV_Kstar_KSG1-250K_Generic.csv"
-      ],
-      "indexed_at": "2026-12-08T01:31:29.852838+00:00"
+      "definitions_generated": [],
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-LEG-001",
@@ -5975,10 +5945,9 @@
       ],
       "definitions_generated": [
         "MET_Lettel_MCX4-34V_Generic.csv",
-        "MET_Lettel_MCX4-34_Generic.csv",
-        "MET_Lettel_MCX4_34V_Generic.csv"
+        "MET_Lettel_MCX4-34_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.895704+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-LET-011",
@@ -6003,10 +5972,9 @@
       ],
       "definitions_generated": [
         "MET_Lettel_MCX4-34V_Generic.csv",
-        "MET_Lettel_MCX4-34_Generic.csv",
-        "MET_Lettel_MCX4_34V_Generic.csv"
+        "MET_Lettel_MCX4-34_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.898157+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-LUF-001",
@@ -6158,9 +6126,10 @@
         "Datasheet REFU 100K"
       ],
       "definitions_generated": [
+        "INV_Refusol_GENERIC_Generic.csv",
         "OTH_Refusol_REFU-Modbus_Protocol_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.912393+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SAJ-001",
@@ -6636,13 +6605,11 @@
         "INV_SMA_Sunny_Boy_Generic.csv",
         "INV_SMA_Sunny_Central_Generic.csv",
         "INV_SMA_Sunny_Central_Storage_Generic.csv",
-        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
         "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
-        "INV_SMA_Sunny_Tripower_Generic.csv",
         "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
         "INV_SMA_Sunny_Tripower_X_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.966372+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SMA-009",
@@ -6669,13 +6636,11 @@
         "INV_SMA_Sunny_Boy_Generic.csv",
         "INV_SMA_Sunny_Central_Generic.csv",
         "INV_SMA_Sunny_Central_Storage_Generic.csv",
-        "INV_SMA_Sunny_Tripower_Core1_Generic.csv",
         "INV_SMA_Sunny_Tripower_Core2_Generic.csv",
-        "INV_SMA_Sunny_Tripower_Generic.csv",
         "INV_SMA_Sunny_Tripower_SHP_Generic.csv",
         "INV_SMA_Sunny_Tripower_X_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.971258+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SMA-010",
@@ -6725,9 +6690,12 @@
         "WEBBOX SC-COM-MODBUS-TD-en-16"
       ],
       "definitions_generated": [
+        "COM_SMA_ClusterController_Generic.csv",
+        "COM_SMA_ComGateway_Generic.csv",
+        "COM_SMA_DataManager_M_Generic.csv",
         "INV_SMA_Webbox_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.982969+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SMA-012",
@@ -7061,9 +7029,11 @@
         "ION9000 Modbus Map 004.005.000"
       ],
       "definitions_generated": [
-        "OTH_Schneider_ION9000_Modbus_Generic.csv"
+        "MET_Schneider_PM5000_IEM3000_Generic.csv",
+        "OTH_Schneider_ION9000_Modbus_Generic.csv",
+        "OTH_Schneider_PM8000_Modbus_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.032048+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SCH-010",
@@ -7596,11 +7566,10 @@
       ],
       "definitions_generated": [
         "MET_Socomec_Countis_E2x_Generic.csv",
-        "MET_Socomec_Countis_E3x_E4x_Generic.csv",
         "MET_Socomec_Countis_E5x_Generic.csv",
         "MET_Socomec_Countis_P44_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.126609+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SOC-005",
@@ -7625,11 +7594,10 @@
       ],
       "definitions_generated": [
         "MET_Socomec_Countis_E2x_Generic.csv",
-        "MET_Socomec_Countis_E3x_E4x_Generic.csv",
         "MET_Socomec_Countis_E5x_Generic.csv",
         "MET_Socomec_Countis_P44_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.128633+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SOC-006",
@@ -8188,11 +8156,10 @@
       ],
       "definitions_generated": [
         "MET_Socomec_Countis_E2x_Generic.csv",
-        "MET_Socomec_Countis_E3x_E4x_Generic.csv",
         "MET_Socomec_Countis_E5x_Generic.csv",
         "MET_Socomec_Countis_P44_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.230044+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SOC-026",
@@ -8217,11 +8184,10 @@
       ],
       "definitions_generated": [
         "MET_Socomec_Countis_E2x_Generic.csv",
-        "MET_Socomec_Countis_E3x_E4x_Generic.csv",
         "MET_Socomec_Countis_E5x_Generic.csv",
         "MET_Socomec_Countis_P44_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.231854+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SOC-027",
@@ -8274,11 +8240,10 @@
       ],
       "definitions_generated": [
         "MET_Socomec_Countis_E2x_Generic.csv",
-        "MET_Socomec_Countis_E3x_E4x_Generic.csv",
         "MET_Socomec_Countis_E5x_Generic.csv",
         "MET_Socomec_Countis_P44_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.237610+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SOF-001",
@@ -8302,9 +8267,17 @@
         "SOFAR 1-40KTL G1 Modbus Protocol 2020-07-27"
       ],
       "definitions_generated": [
-        "INV_SofarSolar_1-40KTL_Generic.csv"
+        "INV_SofarSolar_1-40KTL_Generic.csv",
+        "INV_SofarSolar_50-70KTL_Generic.csv",
+        "INV_SofarSolar_GENERIC_Generic.csv",
+        "INV_SofarSolar_HYDG3_Generic.csv",
+        "INV_SofarSolar_HYD_G3_Generic.csv",
+        "INV_SofarSolar_MODBUS_SofarSolar_Generic.csv",
+        "INV_SofarSolar_Modbus_Generic.csv",
+        "INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-_Generic.csv",
+        "INV_SofarSolar_SOFAR_Modbus_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.237610+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SOF-002",
@@ -8354,9 +8327,17 @@
         "SOFAR HYD-3PH and SOFAR -G3 Modbus Protocol 2021-10-14 Client"
       ],
       "definitions_generated": [
-        "INV_SofarSolar_HYD_G3_Generic.csv"
+        "INV_SofarSolar_1-40KTL_Generic.csv",
+        "INV_SofarSolar_50-70KTL_Generic.csv",
+        "INV_SofarSolar_GENERIC_Generic.csv",
+        "INV_SofarSolar_HYDG3_Generic.csv",
+        "INV_SofarSolar_HYD_G3_Generic.csv",
+        "INV_SofarSolar_MODBUS_SofarSolar_Generic.csv",
+        "INV_SofarSolar_Modbus_Generic.csv",
+        "INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-_Generic.csv",
+        "INV_SofarSolar_SOFAR_Modbus_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.245843+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SOF-004",
@@ -8380,9 +8361,17 @@
         "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP"
       ],
       "definitions_generated": [
-        "INV_SofarSolar_HYD_G3_Generic.csv"
+        "INV_SofarSolar_1-40KTL_Generic.csv",
+        "INV_SofarSolar_50-70KTL_Generic.csv",
+        "INV_SofarSolar_GENERIC_Generic.csv",
+        "INV_SofarSolar_HYDG3_Generic.csv",
+        "INV_SofarSolar_HYD_G3_Generic.csv",
+        "INV_SofarSolar_MODBUS_SofarSolar_Generic.csv",
+        "INV_SofarSolar_Modbus_Generic.csv",
+        "INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-_Generic.csv",
+        "INV_SofarSolar_SOFAR_Modbus_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.253595+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SOF-005",
@@ -8406,9 +8395,17 @@
         "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP V1 07 EN"
       ],
       "definitions_generated": [
-        "INV_SofarSolar_HYD_G3_Generic.csv"
+        "INV_SofarSolar_1-40KTL_Generic.csv",
+        "INV_SofarSolar_50-70KTL_Generic.csv",
+        "INV_SofarSolar_GENERIC_Generic.csv",
+        "INV_SofarSolar_HYDG3_Generic.csv",
+        "INV_SofarSolar_HYD_G3_Generic.csv",
+        "INV_SofarSolar_MODBUS_SofarSolar_Generic.csv",
+        "INV_SofarSolar_Modbus_Generic.csv",
+        "INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-_Generic.csv",
+        "INV_SofarSolar_SOFAR_Modbus_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.262467+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SOF-006",
@@ -8432,9 +8429,17 @@
         "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP"
       ],
       "definitions_generated": [
-        "INV_SofarSolar_HYD_G3_Generic.csv"
+        "INV_SofarSolar_1-40KTL_Generic.csv",
+        "INV_SofarSolar_50-70KTL_Generic.csv",
+        "INV_SofarSolar_GENERIC_Generic.csv",
+        "INV_SofarSolar_HYDG3_Generic.csv",
+        "INV_SofarSolar_HYD_G3_Generic.csv",
+        "INV_SofarSolar_MODBUS_SofarSolar_Generic.csv",
+        "INV_SofarSolar_Modbus_Generic.csv",
+        "INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-_Generic.csv",
+        "INV_SofarSolar_SOFAR_Modbus_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.263155+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SOF-007",
@@ -8458,9 +8463,17 @@
         "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP"
       ],
       "definitions_generated": [
-        "INV_SofarSolar_HYD_G3_Generic.csv"
+        "INV_SofarSolar_1-40KTL_Generic.csv",
+        "INV_SofarSolar_50-70KTL_Generic.csv",
+        "INV_SofarSolar_GENERIC_Generic.csv",
+        "INV_SofarSolar_HYDG3_Generic.csv",
+        "INV_SofarSolar_HYD_G3_Generic.csv",
+        "INV_SofarSolar_MODBUS_SofarSolar_Generic.csv",
+        "INV_SofarSolar_Modbus_Generic.csv",
+        "INV_SofarSolar_SOFAR-G3.External.Modbus.Protocol-Engilsh-_Generic.csv",
+        "INV_SofarSolar_SOFAR_Modbus_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.263155+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SOF-008",
@@ -8562,9 +8575,10 @@
         "Solax MIC-G2 & PRO-G2 three phase inverter Modbus-RTU comms protocol V2.9"
       ],
       "definitions_generated": [
+        "INV_SolaX_EMS1000-PRO_Generic.csv",
         "INV_SolaX_MICG2-PROG2_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.299558+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SOL-003",
@@ -9218,9 +9232,11 @@
         "TI 20251013 LC300 IEC104 Communication Protocol V9 EN"
       ],
       "definitions_generated": [
-        "COM_Sungrow_LC300_Generic.csv"
+        "BAT_Sungrow_LC3000_Generic.csv",
+        "COM_Sungrow_LC300_Generic.csv",
+        "COM_Sungrow_TI_20251013_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.362394+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SUN-007",
@@ -9244,9 +9260,11 @@
         "TI 20251013 LC300 Modbus Communication Protocol V8 EN"
       ],
       "definitions_generated": [
-        "COM_Sungrow_LC300_Generic.csv"
+        "BAT_Sungrow_LC3000_Generic.csv",
+        "COM_Sungrow_LC300_Generic.csv",
+        "COM_Sungrow_TI_20251013_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.367009+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-SUN-008",
@@ -9484,11 +9502,9 @@
         "Webdyn - Sens'RF WM-Bus - User Manual EN"
       ],
       "definitions_generated": [
-        "OTH_Webdyn_Sens_IO-8AI_Generic.csv",
-        "OTH_Webdyn_Sens_IO_Generic.csv",
-        "OTH_Webdyn_Sens_IOs_Generic.csv"
+        "OTH_Webdyn_Sens_IO-8AI_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.383908+00:00"
+      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
       "document_id": "SRC-X7-001",
