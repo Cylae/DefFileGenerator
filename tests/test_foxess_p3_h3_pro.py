@@ -318,6 +318,103 @@ class TestFoxESSP3H3Pro(unittest.TestCase):
         )
         self.assertTrue(rep_sun.is_valid, "SunSpec validation failed")
 
+    def test_foxess_surgical_remediations_across_all_ranges(self) -> None:
+        """Verify 32-bit offsets, CMD_ actions, scaling, reserve stripping, and SunSpec controls."""
+        # 1. P3_H3_Smart_Common: 32-bit high-word alignment & writable control actions
+        smart_csv = (
+            PROD_FOX_DIR
+            / "P3_H3_Smart_Common"
+            / "WebdynSunPM"
+            / "INV_FoxESS_P3_H3_Smart_Common_Generic.csv"
+        )
+        with open(smart_csv, encoding="utf-8-sig", newline="") as fp:
+            smart_rows = list(csv.reader(fp, delimiter=";"))[1:]
+        smart_by_addr = {(r[1], r[2].split("_")[0]): r for r in smart_rows}
+        self.assertIn(("3", "46501"), smart_by_addr)
+        self.assertNotIn(("3", "46502"), smart_by_addr)
+        self.assertEqual(smart_by_addr[("3", "46501")][6], "CMD_P_AC_SET_ABS")
+        self.assertEqual(smart_by_addr[("3", "46501")][10], "1")
+        self.assertIn(("3", "46616"), smart_by_addr)
+        self.assertNotIn(("3", "46617"), smart_by_addr)
+        self.assertEqual(smart_by_addr[("3", "46616")][6], "CMD_P_AC_LIM_ABS")
+        self.assertEqual(smart_by_addr[("3", "46616")][10], "1")
+        self.assertIn(("3", "46618"), smart_by_addr)
+        self.assertEqual(smart_by_addr[("3", "46618")][10], "1")
+        for wr_addr in ("46607", "46608", "46609", "46610", "46611", "46619"):
+            self.assertEqual(smart_by_addr[("3", wr_addr)][10], "1")
+        self.assertIn(("3", "39601"), smart_by_addr)
+        self.assertNotIn(("3", "39602"), smart_by_addr)
+
+        # 2. H1_G1_AC1 / H1_G2_P1 / H3: 32000 high-word fix recovers 32002 daily energy
+        for rng_name, fname in (
+            ("H1_G1_AC1", "INV_FoxESS_H1_G1_AC1_Generic.csv"),
+            ("H1_G2_P1", "INV_FoxESS_H1_G2_P1_Generic.csv"),
+            ("H3", "INV_FoxESS_H3_Generic.csv"),
+        ):
+            p = PROD_FOX_DIR / rng_name / "WebdynSunPM" / fname
+            with open(p, encoding="utf-8-sig", newline="") as fp:
+                rdict = {
+                    (r[1], r[2].split("_")[0]): r for r in list(csv.reader(fp, delimiter=";"))[1:]
+                }
+            self.assertIn(("3", "32000"), rdict)
+            self.assertEqual(rdict[("3", "32000")][3], "U32")
+            self.assertIn(("3", "32002"), rdict)
+            self.assertEqual(rdict[("3", "32002")][3], "U16")
+
+        # 3. R_Series: no CP1252 \x92, no '% quotes, fixed 40300 (0.10) & 701 VA/Var scaling
+        rs_csv = PROD_FOX_DIR / "R_Series" / "WebdynSunPM" / "INV_FoxESS_R_Series_Generic.csv"
+        self.assertNotIn(b"\x92", rs_csv.read_bytes())
+        with open(rs_csv, encoding="utf-8-sig", newline="") as fp:
+            rs_rows = list(csv.reader(fp, delimiter=";"))[1:]
+        self.assertFalse(any(r[9].startswith("'") for r in rs_rows))
+        rs_by_addr = {r[2].split("_")[0]: r for r in rs_rows}
+        self.assertEqual(rs_by_addr["40300"][7], "0.100000")
+        self.assertEqual(rs_by_addr["40300"][9], "%")
+        self.assertEqual(rs_by_addr["40079"][7], "0.100000")
+        self.assertEqual(rs_by_addr["40079"][9], "kVA")
+        self.assertEqual(rs_by_addr["40080"][7], "0.100000")
+        self.assertEqual(rs_by_addr["40080"][9], "kvar")
+
+        # 4. R_V_H3plus_GmaxPlus: Model 701 fixes & Model 704 + 43142=85 export control
+        rv_csv = (
+            PROD_FOX_DIR
+            / "R_V_H3plus_GmaxPlus"
+            / "WebdynSunPM"
+            / "INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv"
+        )
+        with open(rv_csv, encoding="utf-8-sig", newline="") as fp:
+            rv_by_addr = {r[2].split("_")[0]: r for r in list(csv.reader(fp, delimiter=";"))[1:]}
+        self.assertEqual(rv_by_addr["40078"][6], "P_AC")
+        self.assertEqual(rv_by_addr["40078"][7], "100.000000")
+        self.assertEqual(rv_by_addr["40081"][6], "PF")
+        self.assertEqual(rv_by_addr["40102"][6], "")
+        self.assertEqual(rv_by_addr["40102"][10], "4")
+        self.assertEqual(rv_by_addr["40299"][6], "CMD_P_ENA")
+        self.assertEqual(rv_by_addr["40300"][6], "CMD_P_AC_SET_PERCENT")
+        self.assertEqual(rv_by_addr["40300"][7], "0.100000")
+        self.assertEqual(rv_by_addr["40300"][10], "1")
+        self.assertEqual(rv_by_addr["40301"][6], "CMD_Q_ENA")
+        self.assertEqual(rv_by_addr["40302"][6], "CMD_Q_AC_SET_PERCENT")
+        self.assertEqual(rv_by_addr["43142"][10], "1")
+
+        # 5. Battery_HV_ECS_EP_Mira & G_MAX: zero reserve rows, zero '%, no false CMD_ON / FC4 writes
+        for p in (
+            PROD_FOX_DIR
+            / "Battery_HV_ECS_EP_Mira"
+            / "WebdynSunPM"
+            / "BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv",
+            PROD_FOX_DIR / "G_MAX" / "WebdynSunPM" / "BAT_FoxESS_G_MAX_Generic.csv",
+        ):
+            with open(p, encoding="utf-8-sig", newline="") as fp:
+                rows = list(csv.reader(fp, delimiter=";"))[1:]
+            self.assertFalse(any(r[5].strip().lower() == "reserve" for r in rows), str(p))
+            self.assertFalse(any(r[9].startswith("'") for r in rows), str(p))
+        gmax_csv = PROD_FOX_DIR / "G_MAX" / "WebdynSunPM" / "BAT_FoxESS_G_MAX_Generic.csv"
+        with open(gmax_csv, encoding="utf-8-sig", newline="") as fp:
+            g_rows = list(csv.reader(fp, delimiter=";"))[1:]
+        self.assertFalse(any(r[6] == "CMD_ON" for r in g_rows if r[2] == "763"))
+        self.assertFalse(any(r[1] == "4" and r[10] == "1" for r in g_rows))
+
 
 if __name__ == "__main__":
     unittest.main()

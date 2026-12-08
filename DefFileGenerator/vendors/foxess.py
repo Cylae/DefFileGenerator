@@ -23,7 +23,8 @@ from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.io_utils import staged_text_output
 from DefFileGenerator.knowledge_miner import infer_sunpm_tag
 from DefFileGenerator.production_governor import verify_file_pillars
-from DefFileGenerator.range_consolidator import _occupied_slots
+from DefFileGenerator.range_consolidator import _occupied_slots, is_legacy_range
+from DefFileGenerator.versioning import sync_versioning_for_range
 from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini, verify_webdynsun_ini
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -75,8 +76,7 @@ UPSTREAM_RANGE_SPECS: dict[str, dict[str, Any]] = {
     },
 }
 
-# Canonical production ranges. Legacy folders are intentionally retained for
-# backwards compatibility, but they must never replace these nine targets.
+# Canonical non-redundant FoxESS production ranges.
 CANONICAL_FOXESS_RANGES: tuple[str, ...] = (
     "H1_G1_AC1",
     "H1_G2_P1",
@@ -90,17 +90,49 @@ CANONICAL_FOXESS_RANGES: tuple[str, ...] = (
 )
 
 
+def _normalize_foxess_unit(raw: str) -> str:
+    """Normalizes units and strips leading quote CSV-injection artifacts."""
+    u = raw.replace("\x92", "'").replace("\u2019", "'").strip()
+    if u.startswith("'") and len(u) > 1:
+        u = u[1:].strip()
+    if u in ("", "-", "N/A", "n/a"):
+        return ""
+    if u in ("C", "℃", "°c", "degC"):
+        return "°C"
+    if u.lower() == "pct":
+        return "%"
+    if u in ("VAr", "VAR"):
+        return "Var"
+    return Generator.sanitize_csv_field(u)
+
+
+def _format_coef(raw: Any, default: float = 1.0) -> str:
+    """Format scale/offset coefficient deterministically to 6 decimals."""
+    try:
+        val = float(raw)
+        if not math.isfinite(val):
+            val = default
+    except (TypeError, ValueError):
+        val = default
+    return f"{val:.6f}"
+
+
 def validate_foxess_catalog(production_root: Path) -> list[str]:
     """Return deterministic layout errors for the canonical FoxESS catalog.
 
-    Legacy ranges are allowed and ignored. This validator is deliberately
-    read-only so it can run in CI before any generator writes outputs.
+    This validator is deliberately read-only so it can run in CI before any
+    generator writes outputs, and rejects Legacy_* or extra uncatalogued ranges.
     """
     fox_root = production_root / "FoxESS"
     errors: list[str] = []
     if not fox_root.is_dir():
         return [f"missing FoxESS root: {fox_root}"]
     actual = {p.name for p in fox_root.iterdir() if p.is_dir()}
+    for name in sorted(actual):
+        if is_legacy_range(fox_root / name):
+            errors.append(f"prohibited Legacy range present: {name}")
+        elif name not in CANONICAL_FOXESS_RANGES:
+            errors.append(f"unexpected non-canonical range: {name}")
     for range_name in CANONICAL_FOXESS_RANGES:
         range_dir = fox_root / range_name
         if range_name not in actual:
@@ -156,6 +188,20 @@ def _validate_foxess_csv(range_name: str, csv_path: Path) -> list[str]:
         if row[1] not in allowed_fc:
             errors.append(
                 f"{range_name}: row {row_number} uses unsupported function code {row[1]!r}"
+            )
+        if row[5].strip().lower() == "reserve":
+            errors.append(f"{range_name}: row {row_number} contains placeholder 'reserve' entry")
+        if any(
+            (0x00 <= ord(c) < 0x20 and c != "\t") or (0x80 <= ord(c) <= 0x9F)
+            for f in row
+            for c in f
+        ):
+            errors.append(f"{range_name}: row {row_number} contains unsafe control character")
+        if row[9].startswith("'"):
+            errors.append(f"{range_name}: row {row_number} unit starts with quote {row[9]!r}")
+        if row[6].strip().startswith("CMD_") and row[10].strip() not in ("0", "1"):
+            errors.append(
+                f"{range_name}: row {row_number} CMD_ tag {row[6]!r} has non-write action {row[10]!r}"
             )
         try:
             address = int(row[2].split("_", 1)[0])
@@ -233,17 +279,20 @@ def _build_rows_from_upstream(
             fc = str(rec["fc"])
             addr = str(rec["addr"])
             dtype = str(rec.get("type", "U16")).upper()
+            raw_name = str(rec.get("name", "")).strip() or f"Reg_{addr}"
+            if "reserve" in raw_name.lower():
+                continue
             slots = _occupied_slots(fc, addr, dtype)
             if not slots or (slots & occupied):
                 continue
 
-            name = Generator.sanitize_csv_field(str(rec.get("name", "")).strip() or f"Reg_{addr}")
+            name = _clean_foxess_pdf_name(raw_name)
             scale = float(rec.get("scale", 1.0) or 1.0)
-            unit = Generator.sanitize_csv_field(str(rec.get("unit", "")).strip())
-            if "temp" in name.lower() and not unit:
+            unit = _normalize_foxess_unit(str(rec.get("unit", "")))
+            if "temp" in name.lower() and not unit and "status" not in name.lower():
                 unit = "°C"
             writable = bool(rec.get("writable", False))
-            if writable:
+            if fc == "3" and writable:
                 action = "1"
             elif any(
                 k in name.lower()
@@ -255,7 +304,13 @@ def _build_rows_from_upstream(
             else:
                 action = "4"
 
-            tag = infer_sunpm_tag(name, equipment_type=equipment_type)
+            base_addr = addr.split("_", 1)[0]
+            if fc == "3" and base_addr == "46501":
+                tag = "CMD_P_AC_SET_ABS"
+            elif fc == "3" and base_addr == "46616":
+                tag = "CMD_P_AC_LIM_ABS"
+            else:
+                tag = infer_sunpm_tag(name, equipment_type=equipment_type)
             if tag:
                 if tag in seen_tags:
                     tag = ""
@@ -366,11 +421,13 @@ def _pdf_rows_to_webdyn_rows(
             except ValueError:
                 coef_a = 1.0
 
-        unit = (
-            "" if raw_unit.upper() in ("", "N/A", "-") else Generator.sanitize_csv_field(raw_unit)
-        )
+        unit = "" if raw_unit.upper() in ("", "N/A", "-") else _normalize_foxess_unit(raw_unit)
         name = _clean_foxess_pdf_name(raw_name)
-        if "temperature" in name.lower() and not unit and "status" not in name.lower():
+        if (
+            "temperature" in name.lower()
+            and not unit
+            and not any(k in name.lower() for k in ("status", "range", "byte"))
+        ):
             unit = "°C"
 
         if rw in ("RW", "WO", "W"):
@@ -414,10 +471,327 @@ def _pdf_rows_to_webdyn_rows(
     return rows
 
 
+def _find_range_csv(target_roots: list[Path], range_name: str, filename: str) -> Path | None:
+    for root in target_roots:
+        cand = root / "FoxESS" / range_name / "WebdynSunPM" / filename
+        if cand.is_file():
+            return cand
+    return None
+
+
+def _sanitize_p3_h3_pro_rows(
+    pro_src: Path, pdf_tables: list[tuple[int, str, str, str, str, int, str]]
+) -> list[list[str]]:
+    with open(pro_src, encoding="utf-8-sig", newline="") as fp:
+        pro_rows = list(csv.reader(fp, delimiter=";"))[1:]
+    if not pro_rows:
+        return []
+    bits_addrs = {r[2].split("_")[0] for r in pro_rows if r[3] == "BITS"}
+    pro_rows = [r for r in pro_rows if not (r[3] != "BITS" and r[2].split("_")[0] in bits_addrs)]
+    occ_p: set[tuple[str, ...]] = set()
+    seen_p_tags: set[str] = set()
+    existing_base_addrs: set[str] = set()
+    for r in pro_rows:
+        r[5] = _clean_foxess_pdf_name(r[5])
+        r[7] = _format_coef(r[7], 1.0)
+        r[8] = _format_coef(r[8], 0.0)
+        r[9] = _normalize_foxess_unit(r[9])
+        occ_p.update(_occupied_slots(r[1], r[2], r[3]))
+        existing_base_addrs.add(r[2].split("_")[0])
+        if r[6].strip():
+            seen_p_tags.add(r[6].strip())
+    pdf_all_recs = [r for r in pdf_tables if r[6].strip() and "reserve" not in r[6].lower()]
+    for cr in _pdf_rows_to_webdyn_rows(pdf_all_recs, "Inverter"):
+        base_a = cr[2].split("_")[0]
+        sl = _occupied_slots(cr[1], cr[2], cr[3])
+        if base_a not in existing_base_addrs and sl and not (sl & occ_p):
+            occ_p.update(sl)
+            existing_base_addrs.add(base_a)
+            if cr[6] and cr[6] in seen_p_tags:
+                cr[6] = ""
+            elif cr[6]:
+                seen_p_tags.add(cr[6])
+            pro_rows.append(cr)
+    pro_rows.sort(key=lambda r: (int(r[1]), int(r[2].split("_", 1)[0])))
+    return pro_rows
+
+
+def _sanitize_r_series_rows(r_src: Path) -> list[list[str]]:
+    with open(r_src, encoding="utf-8-sig", newline="") as fp:
+        raw_rows = list(csv.reader(fp, delimiter=";"))[1:]
+    temp_unit_addrs = {"37611", "37617", "37618", "38309", "38315", "38316", "39141"}
+    out: list[list[str]] = []
+    for r in raw_rows:
+        row = list(r)
+        if row[5].strip().lower() == "reserve":
+            continue
+        row[5] = _clean_foxess_pdf_name(row[5])
+        row[7] = _format_coef(row[7], 1.0)
+        row[8] = _format_coef(row[8], 0.0)
+        row[9] = _normalize_foxess_unit(row[9])
+        base = row[2].split("_")[0]
+        if base in temp_unit_addrs and not row[9]:
+            row[9] = "°C"
+        # Normalize Model 701 VA/Var/PF and fix 0.11 -> 0.10 scaling typo on Model 704 (40300)
+        if base == "40079":
+            row[7] = "0.100000"
+            row[9] = "kVA"
+        elif base == "40080":
+            row[7] = "0.100000"
+            row[9] = "kvar"
+        elif base == "40081":
+            row[9] = ""
+        elif base == "40300":
+            row[7] = "0.100000"
+            row[9] = "%"
+            row[10] = "1"
+        elif base == "40301":
+            row[6] = row[6] or "CMD_Q_ENA"
+            row[10] = "1"
+        elif base == "40302":
+            row[10] = "1"
+        elif base == "43142":
+            row[5] = "Power Limit Of Feed Grid (85=Ext 40300 Ctrl, 170=Meter 0-Inj)"
+        elif base == "43144":
+            row[9] = "%"
+            row[10] = "1"
+        out.append(row)
+    out.sort(key=lambda r: (int(r[1]), int(r[2].split("_", 1)[0])))
+    return out
+
+
+def _sanitize_gmax_rows(g_src: Path) -> list[list[str]]:
+    with open(g_src, encoding="utf-8-sig", newline="") as fp:
+        raw_rows = list(csv.reader(fp, delimiter=";"))[1:]
+    out: list[list[str]] = []
+    for r in raw_rows:
+        row = list(r)
+        if "reserve" in row[5].lower():
+            continue
+        row[5] = _clean_foxess_pdf_name(row[5])
+        row[7] = _format_coef(row[7], 1.0)
+        row[8] = _format_coef(row[8], 0.0)
+        row[9] = _normalize_foxess_unit(row[9])
+        fc = row[1].strip()
+        base = row[2].split("_")[0]
+        if base == "763":
+            row[9] = "kW"
+            if row[6].strip() == "CMD_ON":
+                row[6] = ""
+        # Enforce Modbus R/W discipline: FC4 Input Registers are read-only; FC3 controls are writable
+        if fc == "4" and row[10].strip() == "1":
+            row[10] = "4"
+        elif fc == "3" and base in {"763", "2000", "60120", "60121"}:
+            row[10] = "1"
+        out.append(row)
+    out.sort(key=lambda r: (int(r[1]), int(r[2].split("_", 1)[0])))
+    return out
+
+
+def _upgrade_rv_h3plus_gmaxplus_rows(rv_src: Path) -> list[list[str]]:
+    """Sanitize Model 701 scaling/tags and add verified Model 704 + ExportLimit controls."""
+    with open(rv_src, encoding="utf-8-sig", newline="") as fp:
+        raw_rows = list(csv.reader(fp, delimiter=";"))[1:]
+
+    # Official RVH3plus V1.07 (p.8) scale factors and canonical tags for Model 701
+    m701_fixes: dict[str, tuple[str, str, str, str]] = {
+        "40078": ("P_AC", "100.000000", "W", "4"),
+        "40079": ("S_AC", "100.000000", "VA", "4"),
+        "40080": ("Q_AC", "100.000000", "Var", "4"),
+        "40081": ("PF", "0.001000", "", "4"),
+        "40082": ("FREQ", "0.010000", "Hz", "4"),
+        "40084": ("E_TOT", "100.000000", "Wh", "4"),
+        "40088": ("TEMP_INT", "0.100000", "°C", "4"),
+        "40089": ("I_AC_1", "0.100000", "A", "4"),
+        "40090": ("U_AC_L1L2", "0.100000", "V", "4"),
+        "40091": ("U_AC_1", "0.100000", "V", "4"),
+        "40092": ("I_AC_2", "0.100000", "A", "4"),
+        "40093": ("U_AC_L2L3", "0.100000", "V", "4"),
+        "40094": ("U_AC_2", "0.100000", "V", "4"),
+        "40095": ("I_AC_3", "0.100000", "A", "4"),
+        "40096": ("U_AC_L3L1", "0.100000", "V", "4"),
+        "40097": ("U_AC_3", "0.100000", "V", "4"),
+    }
+    extra_tags: dict[str, str] = {
+        "40984": "U_DC_MPPT_1",
+        "40985": "I_DC_MPPT_1",
+        "40986": "U_DC_MPPT_2",
+        "40987": "I_DC_MPPT_2",
+        "40988": "U_DC_MPPT_3",
+        "40989": "I_DC_MPPT_3",
+        "40990": "U_DC_MPPT_4",
+        "40991": "I_DC_MPPT_4",
+        "41897": "U_DC",
+        "41898": "I_DC",
+        "41899": "SOC",
+        "41930": "SOH",
+    }
+
+    rows: list[list[str]] = []
+    occupied: set[tuple[str, ...]] = set()
+    used_tags: set[str] = set()
+    for r in raw_rows:
+        row = list(r)
+        if row[5].strip().lower() == "reserve":
+            continue
+        row[5] = _clean_foxess_pdf_name(row[5])
+        row[7] = _format_coef(row[7], 1.0)
+        row[8] = _format_coef(row[8], 0.0)
+        row[9] = _normalize_foxess_unit(row[9])
+        base = row[2].split("_")[0]
+
+        # Clear misassigned PF tag on SF_PF and mark Scale Factor registers read-only
+        if 40098 <= int(base) <= 40106:
+            row[6] = ""
+            row[10] = "4"
+        if base in m701_fixes:
+            tag, coef, unit, act = m701_fixes[base]
+            row[6], row[7], row[9], row[10] = tag, coef, unit, act
+        elif base in extra_tags and not row[6].strip():
+            row[6] = extra_tags[base]
+
+        if row[6].strip():
+            if row[6].strip() in used_tags:
+                row[6] = ""
+            else:
+                used_tags.add(row[6].strip())
+
+        sl = _occupied_slots(row[1], row[2], row[3])
+        if sl and not (sl & occupied):
+            occupied.update(sl)
+            rows.append(row)
+
+    # Field-tested Model 704 active/reactive control + 43142 feed-grid mode (0-based PDU)
+    control_additions: list[list[str]] = [
+        ["0", "3", "40298", "U16", "", "704_PFWInjEna", "", "1.000000", "0.000000", "", "1"],
+        [
+            "0",
+            "3",
+            "40299",
+            "U16",
+            "",
+            "704_WMaxLimPctEna",
+            "CMD_P_ENA",
+            "1.000000",
+            "0.000000",
+            "",
+            "1",
+        ],
+        [
+            "0",
+            "3",
+            "40300",
+            "U16",
+            "",
+            "704_WMaxLimPct (requires 43142=85)",
+            "CMD_P_AC_SET_PERCENT",
+            "0.100000",
+            "0.000000",
+            "%",
+            "1",
+        ],
+        [
+            "0",
+            "3",
+            "40301",
+            "U16",
+            "",
+            "704_VarSetEna",
+            "CMD_Q_ENA",
+            "1.000000",
+            "0.000000",
+            "",
+            "1",
+        ],
+        [
+            "0",
+            "3",
+            "40302",
+            "I32",
+            "",
+            "704_VarSet",
+            "CMD_Q_AC_SET_PERCENT",
+            "0.100000",
+            "0.000000",
+            "%",
+            "1",
+        ],
+        ["0", "3", "40304", "I16", "", "704_PF_SF", "", "1.000000", "0.000000", "", "4"],
+        ["0", "3", "40305", "I16", "", "704_WMaxLimPct_SF", "", "1.000000", "0.000000", "", "4"],
+        ["0", "3", "40306", "I16", "", "704_VarSet_SF", "", "1.000000", "0.000000", "", "4"],
+        ["0", "3", "40307", "U16", "", "704_PFWInj", "", "0.001000", "0.000000", "", "1"],
+        ["0", "3", "40313", "U16", "", "704_LoadLimitPower", "", "0.100000", "0.000000", "kW", "1"],
+        [
+            "0",
+            "3",
+            "40314",
+            "U16",
+            "",
+            "704_PVActivePowerSetpoint",
+            "",
+            "0.100000",
+            "0.000000",
+            "kW",
+            "1",
+        ],
+        [
+            "0",
+            "3",
+            "43142",
+            "U16",
+            "",
+            "ExportLimit_PowerLimitOfFeedGrid (85=Ext 40300 Ctrl, 170=Meter 0-Inj)",
+            "",
+            "1.000000",
+            "0.000000",
+            "",
+            "1",
+        ],
+        [
+            "0",
+            "3",
+            "43143",
+            "U16",
+            "",
+            "ExportLimit_PowerLimitMode",
+            "",
+            "1.000000",
+            "0.000000",
+            "",
+            "1",
+        ],
+        [
+            "0",
+            "3",
+            "43144",
+            "U16",
+            "",
+            "ExportLimit_PowerLimitPercent",
+            "",
+            "0.100000",
+            "0.000000",
+            "%",
+            "1",
+        ],
+    ]
+    for cand in control_additions:
+        sl = _occupied_slots(cand[1], cand[2], cand[3])
+        if sl and not (sl & occupied):
+            occupied.update(sl)
+            if cand[6] and cand[6] in used_tags:
+                cand[6] = ""
+            elif cand[6]:
+                used_tags.add(cand[6])
+            rows.append(cand)
+
+    rows.sort(key=lambda r: (int(r[1]), int(r[2].split("_", 1)[0])))
+    return rows
+
+
 def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
     """
-    Generate all FoxESS Generic ranges (inverters, batteries, meters, sensors) across
-    target roots using verified PDF & upstream references.
+    Generate all 9 canonical FoxESS Generic ranges (inverters and batteries) across
+    target roots using verified PDF, XML/XLSX, and upstream references.
     Returns a map of `<range_name>` -> generated CSV path in the primary root.
     """
     ref_data: dict[str, list[dict[str, Any]]] = {}
@@ -439,7 +813,7 @@ def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
                 r for r in pdf_tables if r[0] in smart_pdf_addrs and "reserve" not in r[6].lower()
             ]
             extra_rows = _pdf_rows_to_webdyn_rows(extra_recs, meta["category"])
-            occ_s = set()
+            occ_s: set[tuple[str, ...]] = set()
             for r in rows:
                 occ_s.update(_occupied_slots(r[1], r[2], r[3]))
             tags_s = {r[6] for r in rows if r[6]}
@@ -458,46 +832,11 @@ def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
                 (rng_name, meta["prefix"], meta["category"], meta["model"], rows, meta["sources"])
             )
 
-    # 1.b Enrich unified P3_H3_Pro with any missing non-reserve registers from V1.05.05.00 PDF
-    import csv as _csv
-
-    pro_src = None
-    for root in target_roots:
-        cand = root / "FoxESS" / "P3_H3_Pro" / "WebdynSunPM" / "INV_FoxESS_P3_H3_Pro_Generic.csv"
-        if cand.is_file():
-            pro_src = cand
-            break
+    # 1.b Sanitize & enrich unified P3_H3_Pro with V1.05.05.00 PDF
+    pro_src = _find_range_csv(target_roots, "P3_H3_Pro", "INV_FoxESS_P3_H3_Pro_Generic.csv")
     if pro_src is not None and pdf_tables:
-        with open(pro_src, encoding="utf-8-sig") as fp:
-            pro_rows = list(_csv.reader(fp, delimiter=";"))[1:]
+        pro_rows = _sanitize_p3_h3_pro_rows(pro_src, pdf_tables)
         if pro_rows:
-            # Strip any duplicate whole-word row on an address already expanded as BITS
-            bits_addrs = {r[2].split("_")[0] for r in pro_rows if r[3] == "BITS"}
-            pro_rows = [
-                r for r in pro_rows if not (r[3] != "BITS" and r[2].split("_")[0] in bits_addrs)
-            ]
-            occ_p = set()
-            seen_p_tags = set()
-            existing_base_addrs = set()
-            for r in pro_rows:
-                occ_p.update(_occupied_slots(r[1], r[2], r[3]))
-                existing_base_addrs.add(r[2].split("_")[0])
-                if r[6].strip():
-                    seen_p_tags.add(r[6].strip())
-            pdf_all_recs = [r for r in pdf_tables if r[6].strip() and "reserve" not in r[6].lower()]
-            cand_rows = _pdf_rows_to_webdyn_rows(pdf_all_recs, "Inverter")
-            for cr in cand_rows:
-                base_a = cr[2].split("_")[0]
-                sl = _occupied_slots(cr[1], cr[2], cr[3])
-                if base_a not in existing_base_addrs and sl and not (sl & occ_p):
-                    occ_p.update(sl)
-                    existing_base_addrs.add(base_a)
-                    if cr[6] and cr[6] in seen_p_tags:
-                        cr[6] = ""
-                    elif cr[6]:
-                        seen_p_tags.add(cr[6])
-                    pro_rows.append(cr)
-            pro_rows.sort(key=lambda r: (int(r[1]), int(r[2].split("_", 1)[0])))
             specs_to_emit.append(
                 (
                     "P3_H3_Pro",
@@ -512,8 +851,53 @@ def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
                 )
             )
 
-    # 2. Dedicated High-Voltage Battery range (ECS / EP / Mira / Cube / BMS1 & BMS2)
-    bms_records = [r for r in pdf_tables if (37000 <= r[0] <= 38799) or (53412 <= r[0] <= 53415)]
+    # 1.c Sanitize R_Series (strip \x92 mojibake & '%, fix 0.11 -> 0.10 on 40300, add BMS temp units)
+    r_src = _find_range_csv(target_roots, "R_Series", "INV_FoxESS_R_Series_Generic.csv")
+    if r_src is not None:
+        r_rows = _sanitize_r_series_rows(r_src)
+        if r_rows:
+            specs_to_emit.append(
+                (
+                    "R_Series",
+                    "INV",
+                    "Inverter",
+                    "R_Series Generic",
+                    r_rows,
+                    [
+                        "FoxESS RSeries xml file.xml",
+                        "RSeries - Sunspec_Modbus_FOXESS_V1.06.pdf",
+                        "FR-R-Series-Datasheet-4.20.pdf",
+                    ],
+                )
+            )
+
+    # 1.d Upgrade R_V_H3plus_GmaxPlus (Model 701 SF/tags + Model 704 & 43142=85 controls)
+    rv_src = _find_range_csv(
+        target_roots, "R_V_H3plus_GmaxPlus", "INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv"
+    )
+    if rv_src is not None:
+        rv_rows = _upgrade_rv_h3plus_gmaxplus_rows(rv_src)
+        if rv_rows:
+            specs_to_emit.append(
+                (
+                    "R_V_H3plus_GmaxPlus",
+                    "INV",
+                    "Inverter",
+                    "R_V_H3plus_GmaxPlus Generic",
+                    rv_rows,
+                    [
+                        "R&V&H3plus&GmaxPlus-_Sunspec_Modbus_FOXESS_V1.08(20260514).pdf",
+                        "RVH3plus- Sunspec_Modbus_FOXESS_V1.07(20250909).pdf",
+                    ],
+                )
+            )
+
+    # 2. Dedicated High-Voltage Battery range (ECS / EP / Mira / Cube / BMS1 & BMS2; strip reserves)
+    bms_records = [
+        r
+        for r in pdf_tables
+        if ((37000 <= r[0] <= 38799) or (53412 <= r[0] <= 53415)) and "reserve" not in r[6].lower()
+    ]
     if bms_records:
         bms_rows = _pdf_rows_to_webdyn_rows(bms_records, "Battery")
         if bms_rows:
@@ -530,6 +914,22 @@ def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
                         "EN-Mini-Qube-datasheet-V1.1-20250523-2.pdf",
                         "Fox_ESS_MQ2200_User_Manual.pdf",
                     ],
+                )
+            )
+
+    # 3. Sanitize G_MAX C&I BESS (strip reserves & '%, remove false CMD_ON on FC4 763, fix FC3/FC4 actions)
+    gmax_src = _find_range_csv(target_roots, "G_MAX", "BAT_FoxESS_G_MAX_Generic.csv")
+    if gmax_src is not None:
+        gmax_rows = _sanitize_gmax_rows(gmax_src)
+        if gmax_rows:
+            specs_to_emit.append(
+                (
+                    "G_MAX",
+                    "BAT",
+                    "Battery",
+                    "G_MAX Generic",
+                    gmax_rows,
+                    ["G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx"],
                 )
             )
 
@@ -560,6 +960,7 @@ def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
             if not ok_ini:
                 raise RuntimeError(f"FoxESS range {rng_name} .ini invalid: {ini_issues}")
 
+            sync_versioning_for_range(rng_dir, update_readme=False)
             if rng_name not in emitted_primary:
                 emitted_primary[rng_name] = csv_path
 

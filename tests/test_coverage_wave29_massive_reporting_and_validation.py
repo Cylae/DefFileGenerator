@@ -107,11 +107,7 @@ class TestWave29MassiveReportingAndValidation(unittest.TestCase):
                                 )
                                 seen_tags.add(tag)
 
-    _KNOWN_LEGACY_CMD_ACTION4_DIVERGENCES: frozenset[tuple[str, int, str]] = frozenset(
-        {
-            ("INV_FoxESS_P3_H3_Smart_Common_Generic.csv", 147, "CMD_P_AC_SET_ABS"),
-        }
-    )
+    _KNOWN_LEGACY_CMD_ACTION4_DIVERGENCES: frozenset[tuple[str, int, str]] = frozenset()
 
     def test_tagged_definitions_action_codes(self) -> None:
         """Verify command tags (CMD_*) across the full production catalog allow only write actions."""

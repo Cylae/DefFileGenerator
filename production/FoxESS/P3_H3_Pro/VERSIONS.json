@@ -2,38 +2,18 @@
   "schema_version": "1.0",
   "manufacturer": "FoxESS",
   "range": "P3_H3_Pro",
-  "updated_at": "2026-12-04T14:57:47+00:00",
-  "sources": [
-    {
-      "filename": "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
-      "size_bytes": 2212603,
-      "sha256": "2b1642aa345db58c00206237d051cd6a4098ba234c1333088b89c16378bd4b59"
-    },
-    {
-      "filename": "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
-      "size_bytes": 224052,
-      "sha256": "88854af0b5861fdf6d810df7321a3b90205a1c667a40ec31f5cbb562480062fb"
-    },
-    {
-      "filename": "RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md",
-      "size_bytes": 5311,
-      "sha256": "9fb69927dda4a1a4678b3ead23d0b738440010dffde2386016136ee6bf41887c"
-    }
-  ],
+  "updated_at": "2026-12-08T11:30:54+00:00",
+  "sources": [],
   "files": {
     "WebdynSunPM/INV_FoxESS_P3_H3_Pro_Generic.csv": {
       "file": "WebdynSunPM/INV_FoxESS_P3_H3_Pro_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.7",
-      "sha256": "5a3eb1d31e778b9eac57c649737794f7534629a7352b8c105983ec4d964802c3",
-      "size_bytes": 71533,
+      "version": "1.0.8",
+      "sha256": "bdec1ff56db3d873200d858b1873560582c765fbc36d8fec0db2c23ef9f734f0",
+      "size_bytes": 88236,
       "register_count": 1280,
-      "updated_at": "2026-12-04T14:57:47+00:00",
-      "sources": [
-        "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
-        "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
-        "RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md"
-      ],
+      "updated_at": "2026-12-08T11:30:54+00:00",
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",
@@ -130,22 +110,26 @@
             "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
             "RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md"
           ]
+        },
+        {
+          "version": "1.0.8",
+          "sha256": "bdec1ff56db3d873200d858b1873560582c765fbc36d8fec0db2c23ef9f734f0",
+          "size_bytes": 88236,
+          "register_count": 1280,
+          "updated_at": "2026-12-08T11:30:54+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_FoxESS_P3_H3_Pro_Generic.ini": {
       "file": "WebdynSun/INV_FoxESS_P3_H3_Pro_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.5",
-      "sha256": "27bfbbe1e7dc4039ccb169d923af487daad5622c69d919f376d1fd2880a56c31",
-      "size_bytes": 95371,
+      "version": "1.0.6",
+      "sha256": "1c012c97b90db9bc0f780adc6dfcb53274d33b04b14c0b9a139dd44d22d811bf",
+      "size_bytes": 95362,
       "register_count": 1280,
-      "updated_at": "2026-12-03T10:01:35+00:00",
-      "sources": [
-        "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
-        "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
-        "RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md"
-      ],
+      "updated_at": "2026-12-08T11:30:54+00:00",
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",
@@ -218,6 +202,14 @@
             "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
             "RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md"
           ]
+        },
+        {
+          "version": "1.0.6",
+          "sha256": "1c012c97b90db9bc0f780adc6dfcb53274d33b04b14c0b9a139dd44d22d811bf",
+          "size_bytes": 95362,
+          "register_count": 1280,
+          "updated_at": "2026-12-08T11:30:54+00:00",
+          "sources": []
         }
       ]
     }

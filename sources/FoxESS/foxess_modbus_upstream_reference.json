@@ -248,7 +248,7 @@
       "name": "Inverter Temp",
       "key": "invtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
@@ -260,7 +260,7 @@
       "name": "Ambient Temp",
       "key": "ambtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
@@ -308,7 +308,7 @@
       "name": "Battery Temp",
       "key": "battery_temp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -374,7 +374,7 @@
     },
     {
       "fc": 3,
-      "addr": 32001,
+      "addr": 32000,
       "words": 2,
       "type": "U32",
       "name": "Solar Generation Total",
@@ -398,7 +398,7 @@
     },
     {
       "fc": 3,
-      "addr": 32004,
+      "addr": 32003,
       "words": 2,
       "type": "U32",
       "name": "Battery Charge Total",
@@ -422,7 +422,7 @@
     },
     {
       "fc": 3,
-      "addr": 32007,
+      "addr": 32006,
       "words": 2,
       "type": "U32",
       "name": "Battery Discharge Total",
@@ -446,7 +446,7 @@
     },
     {
       "fc": 3,
-      "addr": 32010,
+      "addr": 32009,
       "words": 2,
       "type": "U32",
       "name": "Feed-in Total",
@@ -470,7 +470,7 @@
     },
     {
       "fc": 3,
-      "addr": 32013,
+      "addr": 32012,
       "words": 2,
       "type": "U32",
       "name": "Grid Consumption Total",
@@ -494,7 +494,7 @@
     },
     {
       "fc": 3,
-      "addr": 32016,
+      "addr": 32015,
       "words": 2,
       "type": "U32",
       "name": "Yield Total",
@@ -518,7 +518,7 @@
     },
     {
       "fc": 3,
-      "addr": 32019,
+      "addr": 32018,
       "words": 2,
       "type": "U32",
       "name": "Input Energy Total",
@@ -573,7 +573,7 @@
       "key": "max_charge_current",
       "scale": 0.1,
       "unit": "A",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -585,7 +585,7 @@
       "key": "max_discharge_current",
       "scale": 0.1,
       "unit": "A",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -597,7 +597,7 @@
       "key": "min_soc",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -609,7 +609,7 @@
       "key": "max_soc",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -621,7 +621,7 @@
       "key": "min_soc_on_grid",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -956,7 +956,7 @@
       "name": "Inverter Temp",
       "key": "invtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
@@ -968,7 +968,7 @@
       "name": "Ambient Temp",
       "key": "ambtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
@@ -1028,7 +1028,7 @@
       "name": "Battery Temp",
       "key": "battery_temp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -1064,7 +1064,7 @@
       "name": "BMS Cell Temp High",
       "key": "bms_cell_temp_high",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -1076,7 +1076,7 @@
       "name": "BMS Cell Temp Low",
       "key": "bms_cell_temp_low",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -1154,7 +1154,7 @@
     },
     {
       "fc": 4,
-      "addr": 11070,
+      "addr": 11069,
       "words": 2,
       "type": "U32",
       "name": "Solar Generation Total",
@@ -1178,7 +1178,7 @@
     },
     {
       "fc": 4,
-      "addr": 11073,
+      "addr": 11072,
       "words": 2,
       "type": "U32",
       "name": "Battery Charge Total",
@@ -1202,7 +1202,7 @@
     },
     {
       "fc": 4,
-      "addr": 11076,
+      "addr": 11075,
       "words": 2,
       "type": "U32",
       "name": "Battery Discharge Total",
@@ -1226,7 +1226,7 @@
     },
     {
       "fc": 4,
-      "addr": 11079,
+      "addr": 11078,
       "words": 2,
       "type": "U32",
       "name": "Feed-in Total",
@@ -1250,7 +1250,7 @@
     },
     {
       "fc": 4,
-      "addr": 11082,
+      "addr": 11081,
       "words": 2,
       "type": "U32",
       "name": "Grid Consumption Total",
@@ -1274,7 +1274,7 @@
     },
     {
       "fc": 4,
-      "addr": 11085,
+      "addr": 11084,
       "words": 2,
       "type": "U32",
       "name": "Yield Total",
@@ -1298,7 +1298,7 @@
     },
     {
       "fc": 4,
-      "addr": 11088,
+      "addr": 11087,
       "words": 2,
       "type": "U32",
       "name": "Input Energy Total",
@@ -1726,7 +1726,7 @@
       "name": "Inverter Temp",
       "key": "invtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
@@ -1738,7 +1738,7 @@
       "name": "Ambient Temp",
       "key": "ambtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
@@ -1786,7 +1786,7 @@
       "name": "Battery Temp",
       "key": "battery_temp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -1992,7 +1992,7 @@
       "name": "Inverter Temp",
       "key": "invtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
@@ -2004,7 +2004,7 @@
       "name": "Ambient Temp",
       "key": "ambtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
@@ -2052,7 +2052,7 @@
       "name": "Battery Temp",
       "key": "battery_temp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -2094,7 +2094,7 @@
     },
     {
       "fc": 3,
-      "addr": 32001,
+      "addr": 32000,
       "words": 2,
       "type": "U32",
       "name": "Solar Generation Total",
@@ -2118,7 +2118,7 @@
     },
     {
       "fc": 3,
-      "addr": 32004,
+      "addr": 32003,
       "words": 2,
       "type": "U32",
       "name": "Battery Charge Total",
@@ -2142,7 +2142,7 @@
     },
     {
       "fc": 3,
-      "addr": 32007,
+      "addr": 32006,
       "words": 2,
       "type": "U32",
       "name": "Battery Discharge Total",
@@ -2166,7 +2166,7 @@
     },
     {
       "fc": 3,
-      "addr": 32010,
+      "addr": 32009,
       "words": 2,
       "type": "U32",
       "name": "Feed-in Total",
@@ -2190,7 +2190,7 @@
     },
     {
       "fc": 3,
-      "addr": 32013,
+      "addr": 32012,
       "words": 2,
       "type": "U32",
       "name": "Grid Consumption Total",
@@ -2214,7 +2214,7 @@
     },
     {
       "fc": 3,
-      "addr": 32016,
+      "addr": 32015,
       "words": 2,
       "type": "U32",
       "name": "Yield Total",
@@ -2238,7 +2238,7 @@
     },
     {
       "fc": 3,
-      "addr": 32019,
+      "addr": 32018,
       "words": 2,
       "type": "U32",
       "name": "Input Energy Total",
@@ -2262,7 +2262,7 @@
     },
     {
       "fc": 3,
-      "addr": 32022,
+      "addr": 32021,
       "words": 2,
       "type": "U32",
       "name": "Load Energy Total",
@@ -2352,7 +2352,7 @@
       "name": "BMS Cell Temp High",
       "key": "bms_cell_temp_high",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -2364,7 +2364,7 @@
       "name": "BMS Cell Temp Low",
       "key": "bms_cell_temp_low",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -2533,7 +2533,7 @@
       "key": "time_period_1_enable_charge_from_grid",
       "scale": 1.0,
       "unit": "",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusBinarySensorDescription"
     },
     {
@@ -2545,7 +2545,7 @@
       "key": "time_period_1_start",
       "scale": 1.0,
       "unit": "",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusChargePeriodStartEndSensorDescription"
     },
     {
@@ -2557,7 +2557,7 @@
       "key": "time_period_1_end",
       "scale": 1.0,
       "unit": "",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusChargePeriodStartEndSensorDescription"
     },
     {
@@ -2569,7 +2569,7 @@
       "key": "time_period_2_enable_charge_from_grid",
       "scale": 1.0,
       "unit": "",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusBinarySensorDescription"
     },
     {
@@ -2581,7 +2581,7 @@
       "key": "time_period_2_start",
       "scale": 1.0,
       "unit": "",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusChargePeriodStartEndSensorDescription"
     },
     {
@@ -2593,7 +2593,7 @@
       "key": "time_period_2_end",
       "scale": 1.0,
       "unit": "",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusChargePeriodStartEndSensorDescription"
     },
     {
@@ -2605,7 +2605,7 @@
       "key": "max_charge_current",
       "scale": 0.1,
       "unit": "A",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -2617,7 +2617,7 @@
       "key": "max_discharge_current",
       "scale": 0.1,
       "unit": "A",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -2629,7 +2629,7 @@
       "key": "min_soc",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -2641,7 +2641,7 @@
       "key": "max_soc",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -2653,7 +2653,7 @@
       "key": "min_soc_on_grid",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     }
   ],
@@ -2738,7 +2738,7 @@
       "name": "Ambient Temp",
       "key": "ambtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
@@ -3098,7 +3098,7 @@
       "name": "Inverter Temp",
       "key": "invtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
@@ -3268,7 +3268,7 @@
       "name": "Inverter Temp",
       "key": "invtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
@@ -3280,7 +3280,7 @@
       "name": "Ambient Temp",
       "key": "ambtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
@@ -3328,7 +3328,7 @@
       "name": "Battery Temp",
       "key": "battery_temp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -3382,7 +3382,7 @@
     },
     {
       "fc": 3,
-      "addr": 32001,
+      "addr": 32000,
       "words": 2,
       "type": "U32",
       "name": "Solar Generation Total",
@@ -3406,7 +3406,7 @@
     },
     {
       "fc": 3,
-      "addr": 32004,
+      "addr": 32003,
       "words": 2,
       "type": "U32",
       "name": "Battery Charge Total",
@@ -3430,7 +3430,7 @@
     },
     {
       "fc": 3,
-      "addr": 32007,
+      "addr": 32006,
       "words": 2,
       "type": "U32",
       "name": "Battery Discharge Total",
@@ -3454,7 +3454,7 @@
     },
     {
       "fc": 3,
-      "addr": 32010,
+      "addr": 32009,
       "words": 2,
       "type": "U32",
       "name": "Feed-in Total",
@@ -3478,7 +3478,7 @@
     },
     {
       "fc": 3,
-      "addr": 32013,
+      "addr": 32012,
       "words": 2,
       "type": "U32",
       "name": "Grid Consumption Total",
@@ -3502,7 +3502,7 @@
     },
     {
       "fc": 3,
-      "addr": 32016,
+      "addr": 32015,
       "words": 2,
       "type": "U32",
       "name": "Yield Total",
@@ -3526,7 +3526,7 @@
     },
     {
       "fc": 3,
-      "addr": 32019,
+      "addr": 32018,
       "words": 2,
       "type": "U32",
       "name": "Input Energy Total",
@@ -3550,7 +3550,7 @@
     },
     {
       "fc": 3,
-      "addr": 32022,
+      "addr": 32021,
       "words": 2,
       "type": "U32",
       "name": "Load Energy Total",
@@ -3616,7 +3616,7 @@
       "name": "BMS Cell Temp High",
       "key": "bms_cell_temp_high",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -3628,7 +3628,7 @@
       "name": "BMS Cell Temp Low",
       "key": "bms_cell_temp_low",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -3790,7 +3790,7 @@
     },
     {
       "fc": 3,
-      "addr": 39169,
+      "addr": 39168,
       "words": 2,
       "type": "I32",
       "name": "Grid CT",
@@ -3802,7 +3802,7 @@
     },
     {
       "fc": 3,
-      "addr": 39280,
+      "addr": 39279,
       "words": 2,
       "type": "I32",
       "name": "PV1 Power",
@@ -3814,7 +3814,7 @@
     },
     {
       "fc": 3,
-      "addr": 39282,
+      "addr": 39281,
       "words": 2,
       "type": "I32",
       "name": "PV2 Power",
@@ -3826,7 +3826,7 @@
     },
     {
       "fc": 3,
-      "addr": 39284,
+      "addr": 39283,
       "words": 2,
       "type": "I32",
       "name": "PV3 Power",
@@ -3838,7 +3838,7 @@
     },
     {
       "fc": 3,
-      "addr": 39286,
+      "addr": 39285,
       "words": 2,
       "type": "I32",
       "name": "PV4 Power",
@@ -3869,7 +3869,7 @@
       "key": "max_charge_current",
       "scale": 0.1,
       "unit": "A",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -3881,7 +3881,7 @@
       "key": "max_discharge_current",
       "scale": 0.1,
       "unit": "A",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -3893,7 +3893,7 @@
       "key": "min_soc",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -3905,7 +3905,7 @@
       "key": "max_soc",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -3917,31 +3917,31 @@
       "key": "min_soc_on_grid",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
       "fc": 3,
-      "addr": 46502,
+      "addr": 46501,
       "words": 2,
       "type": "I32",
       "name": "Import Power Limit",
       "key": "import_power_limit",
       "scale": 1.0,
       "unit": "W",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
       "fc": 3,
-      "addr": 46617,
+      "addr": 46616,
       "words": 2,
       "type": "I32",
       "name": "Export Power Limit",
       "key": "export_power_limit",
       "scale": 1.0,
       "unit": "W",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     }
   ],
@@ -4302,7 +4302,7 @@
       "name": "Inverter Temp",
       "key": "invtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
@@ -4314,7 +4314,7 @@
       "name": "Ambient Temp",
       "key": "ambtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
@@ -4362,7 +4362,7 @@
       "name": "Battery Temp",
       "key": "battery_temp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -4422,7 +4422,7 @@
       "name": "BMS Cell Temp High",
       "key": "bms_cell_temp_high",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -4434,7 +4434,7 @@
       "name": "BMS Cell Temp Low",
       "key": "bms_cell_temp_low",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -4476,7 +4476,7 @@
     },
     {
       "fc": 3,
-      "addr": 32001,
+      "addr": 32000,
       "words": 2,
       "type": "U32",
       "name": "Solar Generation Total",
@@ -4500,7 +4500,7 @@
     },
     {
       "fc": 3,
-      "addr": 32004,
+      "addr": 32003,
       "words": 2,
       "type": "U32",
       "name": "Battery Charge Total",
@@ -4524,7 +4524,7 @@
     },
     {
       "fc": 3,
-      "addr": 32007,
+      "addr": 32006,
       "words": 2,
       "type": "U32",
       "name": "Battery Discharge Total",
@@ -4548,7 +4548,7 @@
     },
     {
       "fc": 3,
-      "addr": 32010,
+      "addr": 32009,
       "words": 2,
       "type": "U32",
       "name": "Feed-in Total",
@@ -4572,7 +4572,7 @@
     },
     {
       "fc": 3,
-      "addr": 32013,
+      "addr": 32012,
       "words": 2,
       "type": "U32",
       "name": "Grid Consumption Total",
@@ -4596,7 +4596,7 @@
     },
     {
       "fc": 3,
-      "addr": 32016,
+      "addr": 32015,
       "words": 2,
       "type": "U32",
       "name": "Yield Total",
@@ -4620,7 +4620,7 @@
     },
     {
       "fc": 3,
-      "addr": 32019,
+      "addr": 32018,
       "words": 2,
       "type": "U32",
       "name": "Input Energy Total",
@@ -4644,7 +4644,7 @@
     },
     {
       "fc": 3,
-      "addr": 32022,
+      "addr": 32021,
       "words": 2,
       "type": "U32",
       "name": "Load Energy Total",
@@ -4687,7 +4687,7 @@
       "key": "max_charge_current",
       "scale": 0.1,
       "unit": "A",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -4699,7 +4699,7 @@
       "key": "max_discharge_current",
       "scale": 0.1,
       "unit": "A",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -4711,7 +4711,7 @@
       "key": "min_soc",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -4723,7 +4723,7 @@
       "key": "max_soc",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -4735,7 +4735,7 @@
       "key": "min_soc_on_grid",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     }
   ],
@@ -4808,7 +4808,7 @@
       "name": "Battery 1 Temp",
       "key": "battery_temp_1",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -4832,7 +4832,7 @@
       "name": "BMS 1 Cell Temp High",
       "key": "bms_cell_temp_high_1",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -4844,7 +4844,7 @@
       "name": "BMS 1 Cell Temp Low",
       "key": "bms_cell_temp_low_1",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -4928,7 +4928,7 @@
       "name": "Battery 2 Temp",
       "key": "battery_temp_2",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -4952,7 +4952,7 @@
       "name": "BMS 2 Cell Temp High",
       "key": "bms_cell_temp_high_2",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -4964,7 +4964,7 @@
       "name": "BMS 2 Cell Temp Low",
       "key": "bms_cell_temp_low_2",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -5018,7 +5018,7 @@
     },
     {
       "fc": 3,
-      "addr": 38815,
+      "addr": 38814,
       "words": 2,
       "type": "I32",
       "name": "Grid CT",
@@ -5030,7 +5030,7 @@
     },
     {
       "fc": 3,
-      "addr": 38817,
+      "addr": 38816,
       "words": 2,
       "type": "I32",
       "name": "Grid CT R",
@@ -5042,7 +5042,7 @@
     },
     {
       "fc": 3,
-      "addr": 38819,
+      "addr": 38818,
       "words": 2,
       "type": "I32",
       "name": "Grid CT S",
@@ -5054,7 +5054,7 @@
     },
     {
       "fc": 3,
-      "addr": 38821,
+      "addr": 38820,
       "words": 2,
       "type": "I32",
       "name": "Grid CT T",
@@ -5066,7 +5066,7 @@
     },
     {
       "fc": 3,
-      "addr": 38915,
+      "addr": 38914,
       "words": 2,
       "type": "I32",
       "name": "CT2 Meter",
@@ -5078,7 +5078,7 @@
     },
     {
       "fc": 3,
-      "addr": 38917,
+      "addr": 38916,
       "words": 2,
       "type": "I32",
       "name": "CT2 Meter R",
@@ -5090,7 +5090,7 @@
     },
     {
       "fc": 3,
-      "addr": 38919,
+      "addr": 38918,
       "words": 2,
       "type": "I32",
       "name": "CT2 Meter S",
@@ -5102,7 +5102,7 @@
     },
     {
       "fc": 3,
-      "addr": 38921,
+      "addr": 38920,
       "words": 2,
       "type": "I32",
       "name": "CT2 Meter T",
@@ -5270,7 +5270,7 @@
     },
     {
       "fc": 3,
-      "addr": 39127,
+      "addr": 39126,
       "words": 2,
       "type": "I32",
       "name": "Inverter Current R",
@@ -5282,7 +5282,7 @@
     },
     {
       "fc": 3,
-      "addr": 39129,
+      "addr": 39128,
       "words": 2,
       "type": "I32",
       "name": "Inverter Current S",
@@ -5294,7 +5294,7 @@
     },
     {
       "fc": 3,
-      "addr": 39131,
+      "addr": 39130,
       "words": 2,
       "type": "I32",
       "name": "Inverter Current T",
@@ -5306,7 +5306,7 @@
     },
     {
       "fc": 3,
-      "addr": 39135,
+      "addr": 39134,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power",
@@ -5318,7 +5318,7 @@
     },
     {
       "fc": 3,
-      "addr": 39137,
+      "addr": 39136,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power (Reactive)",
@@ -5348,7 +5348,7 @@
       "name": "Inverter Temp",
       "key": "invtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
@@ -5390,7 +5390,7 @@
     },
     {
       "fc": 3,
-      "addr": 39205,
+      "addr": 39204,
       "words": 2,
       "type": "I32",
       "name": "EPS Current R",
@@ -5402,7 +5402,7 @@
     },
     {
       "fc": 3,
-      "addr": 39207,
+      "addr": 39206,
       "words": 2,
       "type": "I32",
       "name": "EPS Current S",
@@ -5414,7 +5414,7 @@
     },
     {
       "fc": 3,
-      "addr": 39209,
+      "addr": 39208,
       "words": 2,
       "type": "I32",
       "name": "EPS Current T",
@@ -5426,7 +5426,7 @@
     },
     {
       "fc": 3,
-      "addr": 39211,
+      "addr": 39210,
       "words": 2,
       "type": "I32",
       "name": "EPS Power R",
@@ -5438,7 +5438,7 @@
     },
     {
       "fc": 3,
-      "addr": 39213,
+      "addr": 39212,
       "words": 2,
       "type": "I32",
       "name": "EPS Power S",
@@ -5450,7 +5450,7 @@
     },
     {
       "fc": 3,
-      "addr": 39215,
+      "addr": 39214,
       "words": 2,
       "type": "I32",
       "name": "EPS Power T",
@@ -5474,7 +5474,7 @@
     },
     {
       "fc": 3,
-      "addr": 39220,
+      "addr": 39219,
       "words": 2,
       "type": "I32",
       "name": "Load Power R",
@@ -5486,7 +5486,7 @@
     },
     {
       "fc": 3,
-      "addr": 39222,
+      "addr": 39221,
       "words": 2,
       "type": "I32",
       "name": "Load Power S",
@@ -5498,7 +5498,7 @@
     },
     {
       "fc": 3,
-      "addr": 39224,
+      "addr": 39223,
       "words": 2,
       "type": "I32",
       "name": "Load Power T",
@@ -5510,7 +5510,7 @@
     },
     {
       "fc": 3,
-      "addr": 39226,
+      "addr": 39225,
       "words": 2,
       "type": "I32",
       "name": "Load Power",
@@ -5534,7 +5534,7 @@
     },
     {
       "fc": 3,
-      "addr": 39229,
+      "addr": 39228,
       "words": 2,
       "type": "I32",
       "name": "Inverter Battery 1 Current",
@@ -5546,7 +5546,7 @@
     },
     {
       "fc": 3,
-      "addr": 39231,
+      "addr": 39230,
       "words": 2,
       "type": "I32",
       "name": "Inverter Battery 1 Power",
@@ -5570,7 +5570,7 @@
     },
     {
       "fc": 3,
-      "addr": 39234,
+      "addr": 39233,
       "words": 2,
       "type": "I32",
       "name": "Inverter Battery 2 Current",
@@ -5582,7 +5582,7 @@
     },
     {
       "fc": 3,
-      "addr": 39236,
+      "addr": 39235,
       "words": 2,
       "type": "I32",
       "name": "Inverter Battery 2 Power",
@@ -5594,7 +5594,7 @@
     },
     {
       "fc": 3,
-      "addr": 39238,
+      "addr": 39237,
       "words": 2,
       "type": "I32",
       "name": "Inverter Battery Power",
@@ -5606,7 +5606,7 @@
     },
     {
       "fc": 3,
-      "addr": 39249,
+      "addr": 39248,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power R",
@@ -5618,7 +5618,7 @@
     },
     {
       "fc": 3,
-      "addr": 39251,
+      "addr": 39250,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power S",
@@ -5630,7 +5630,7 @@
     },
     {
       "fc": 3,
-      "addr": 39253,
+      "addr": 39252,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power T",
@@ -5642,7 +5642,7 @@
     },
     {
       "fc": 3,
-      "addr": 39257,
+      "addr": 39256,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power (Reactive) R",
@@ -5654,7 +5654,7 @@
     },
     {
       "fc": 3,
-      "addr": 39259,
+      "addr": 39258,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power (Reactive) S",
@@ -5666,7 +5666,7 @@
     },
     {
       "fc": 3,
-      "addr": 39261,
+      "addr": 39260,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power (Reactive) T",
@@ -5678,7 +5678,7 @@
     },
     {
       "fc": 3,
-      "addr": 39265,
+      "addr": 39264,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power (Apparent) R",
@@ -5690,7 +5690,7 @@
     },
     {
       "fc": 3,
-      "addr": 39267,
+      "addr": 39266,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power (Apparent) S",
@@ -5702,7 +5702,7 @@
     },
     {
       "fc": 3,
-      "addr": 39269,
+      "addr": 39268,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power (Apparent) T",
@@ -5714,7 +5714,7 @@
     },
     {
       "fc": 3,
-      "addr": 39280,
+      "addr": 39279,
       "words": 2,
       "type": "I32",
       "name": "PV1 Power",
@@ -5726,7 +5726,7 @@
     },
     {
       "fc": 3,
-      "addr": 39282,
+      "addr": 39281,
       "words": 2,
       "type": "I32",
       "name": "PV2 Power",
@@ -5738,7 +5738,7 @@
     },
     {
       "fc": 3,
-      "addr": 39284,
+      "addr": 39283,
       "words": 2,
       "type": "I32",
       "name": "PV3 Power",
@@ -5750,7 +5750,7 @@
     },
     {
       "fc": 3,
-      "addr": 39286,
+      "addr": 39285,
       "words": 2,
       "type": "I32",
       "name": "PV4 Power",
@@ -5762,7 +5762,7 @@
     },
     {
       "fc": 3,
-      "addr": 39602,
+      "addr": 39601,
       "words": 2,
       "type": "U32",
       "name": "Solar Generation Total",
@@ -5774,7 +5774,7 @@
     },
     {
       "fc": 3,
-      "addr": 39604,
+      "addr": 39603,
       "words": 2,
       "type": "U32",
       "name": "Solar Generation Today",
@@ -5786,7 +5786,7 @@
     },
     {
       "fc": 3,
-      "addr": 39606,
+      "addr": 39605,
       "words": 2,
       "type": "U32",
       "name": "Battery Charge Total",
@@ -5798,7 +5798,7 @@
     },
     {
       "fc": 3,
-      "addr": 39608,
+      "addr": 39607,
       "words": 2,
       "type": "I32",
       "name": "Battery Charge Today",
@@ -5810,7 +5810,7 @@
     },
     {
       "fc": 3,
-      "addr": 39610,
+      "addr": 39609,
       "words": 2,
       "type": "U32",
       "name": "Battery Discharge Total",
@@ -5822,7 +5822,7 @@
     },
     {
       "fc": 3,
-      "addr": 39612,
+      "addr": 39611,
       "words": 2,
       "type": "I32",
       "name": "Battery Discharge Today",
@@ -5834,7 +5834,7 @@
     },
     {
       "fc": 3,
-      "addr": 39614,
+      "addr": 39613,
       "words": 2,
       "type": "U32",
       "name": "Feed-in Total",
@@ -5846,7 +5846,7 @@
     },
     {
       "fc": 3,
-      "addr": 39616,
+      "addr": 39615,
       "words": 2,
       "type": "I32",
       "name": "Feed-in Today",
@@ -5858,7 +5858,7 @@
     },
     {
       "fc": 3,
-      "addr": 39618,
+      "addr": 39617,
       "words": 2,
       "type": "U32",
       "name": "Grid Consumption Total",
@@ -5870,7 +5870,7 @@
     },
     {
       "fc": 3,
-      "addr": 39620,
+      "addr": 39619,
       "words": 2,
       "type": "I32",
       "name": "Grid Consumption Today",
@@ -5882,7 +5882,7 @@
     },
     {
       "fc": 3,
-      "addr": 39622,
+      "addr": 39621,
       "words": 2,
       "type": "U32",
       "name": "Yield Total",
@@ -5894,7 +5894,7 @@
     },
     {
       "fc": 3,
-      "addr": 39624,
+      "addr": 39623,
       "words": 2,
       "type": "I32",
       "name": "Yield Today",
@@ -5906,7 +5906,7 @@
     },
     {
       "fc": 3,
-      "addr": 39626,
+      "addr": 39625,
       "words": 2,
       "type": "U32",
       "name": "Input Energy Total",
@@ -5918,7 +5918,7 @@
     },
     {
       "fc": 3,
-      "addr": 39628,
+      "addr": 39627,
       "words": 2,
       "type": "I32",
       "name": "Input Energy Today",
@@ -5930,7 +5930,7 @@
     },
     {
       "fc": 3,
-      "addr": 39630,
+      "addr": 39629,
       "words": 2,
       "type": "U32",
       "name": "Load Energy Total",
@@ -5942,7 +5942,7 @@
     },
     {
       "fc": 3,
-      "addr": 39632,
+      "addr": 39631,
       "words": 2,
       "type": "I32",
       "name": "Load Energy Today",
@@ -5954,14 +5954,14 @@
     },
     {
       "fc": 3,
-      "addr": 46502,
+      "addr": 46501,
       "words": 2,
       "type": "I32",
       "name": "Import Power Limit",
       "key": "import_power_limit",
       "scale": 1.0,
       "unit": "W",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -5973,7 +5973,7 @@
       "key": "max_charge_current",
       "scale": 0.1,
       "unit": "A",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -5985,7 +5985,7 @@
       "key": "max_discharge_current",
       "scale": 0.1,
       "unit": "A",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -5997,7 +5997,7 @@
       "key": "min_soc",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -6009,7 +6009,7 @@
       "key": "max_soc",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -6021,19 +6021,19 @@
       "key": "min_soc_on_grid",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
       "fc": 3,
-      "addr": 46617,
+      "addr": 46616,
       "words": 2,
       "type": "I32",
       "name": "Export Power Limit",
       "key": "export_power_limit",
       "scale": 1.0,
       "unit": "W",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -6118,7 +6118,7 @@
       "name": "Battery 1 Temp",
       "key": "battery_temp_1",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -6142,7 +6142,7 @@
       "name": "BMS 1 Cell Temp High",
       "key": "bms_cell_temp_high_1",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -6154,7 +6154,7 @@
       "name": "BMS 1 Cell Temp Low",
       "key": "bms_cell_temp_low_1",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -6226,7 +6226,7 @@
       "name": "Battery 2 Temp",
       "key": "battery_temp_2",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -6250,7 +6250,7 @@
       "name": "BMS 2 Cell Temp High",
       "key": "bms_cell_temp_high_2",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -6262,7 +6262,7 @@
       "name": "BMS 2 Cell Temp Low",
       "key": "bms_cell_temp_low_2",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusBatterySensorDescription"
     },
@@ -6304,7 +6304,7 @@
     },
     {
       "fc": 3,
-      "addr": 38815,
+      "addr": 38814,
       "words": 2,
       "type": "I32",
       "name": "Grid CT",
@@ -6316,7 +6316,7 @@
     },
     {
       "fc": 3,
-      "addr": 38817,
+      "addr": 38816,
       "words": 2,
       "type": "I32",
       "name": "Grid CT R",
@@ -6328,7 +6328,7 @@
     },
     {
       "fc": 3,
-      "addr": 38819,
+      "addr": 38818,
       "words": 2,
       "type": "I32",
       "name": "Grid CT S",
@@ -6340,7 +6340,7 @@
     },
     {
       "fc": 3,
-      "addr": 38821,
+      "addr": 38820,
       "words": 2,
       "type": "I32",
       "name": "Grid CT T",
@@ -6352,7 +6352,7 @@
     },
     {
       "fc": 3,
-      "addr": 38823,
+      "addr": 38822,
       "words": 2,
       "type": "I32",
       "name": "Grid CT (Reactive)",
@@ -6364,7 +6364,7 @@
     },
     {
       "fc": 3,
-      "addr": 38825,
+      "addr": 38824,
       "words": 2,
       "type": "I32",
       "name": "Grid CT (Reactive) R",
@@ -6376,7 +6376,7 @@
     },
     {
       "fc": 3,
-      "addr": 38827,
+      "addr": 38826,
       "words": 2,
       "type": "I32",
       "name": "Grid CT (Reactive) S",
@@ -6388,7 +6388,7 @@
     },
     {
       "fc": 3,
-      "addr": 38829,
+      "addr": 38828,
       "words": 2,
       "type": "I32",
       "name": "Grid CT (Reactive) T",
@@ -6400,7 +6400,7 @@
     },
     {
       "fc": 3,
-      "addr": 38831,
+      "addr": 38830,
       "words": 2,
       "type": "I32",
       "name": "Grid CT (Apparent)",
@@ -6412,7 +6412,7 @@
     },
     {
       "fc": 3,
-      "addr": 38833,
+      "addr": 38832,
       "words": 2,
       "type": "I32",
       "name": "Grid CT (Apparent) R",
@@ -6424,7 +6424,7 @@
     },
     {
       "fc": 3,
-      "addr": 38835,
+      "addr": 38834,
       "words": 2,
       "type": "I32",
       "name": "Grid CT (Apparent) S",
@@ -6436,7 +6436,7 @@
     },
     {
       "fc": 3,
-      "addr": 38837,
+      "addr": 38836,
       "words": 2,
       "type": "I32",
       "name": "Grid CT (Apparent) T",
@@ -6448,7 +6448,7 @@
     },
     {
       "fc": 3,
-      "addr": 38839,
+      "addr": 38838,
       "words": 2,
       "type": "I32",
       "name": "Grid CT Power Factor",
@@ -6460,7 +6460,7 @@
     },
     {
       "fc": 3,
-      "addr": 38841,
+      "addr": 38840,
       "words": 2,
       "type": "I32",
       "name": "Grid CT Power Factor R",
@@ -6472,7 +6472,7 @@
     },
     {
       "fc": 3,
-      "addr": 38843,
+      "addr": 38842,
       "words": 2,
       "type": "I32",
       "name": "Grid CT Power Factor S",
@@ -6484,7 +6484,7 @@
     },
     {
       "fc": 3,
-      "addr": 38845,
+      "addr": 38844,
       "words": 2,
       "type": "I32",
       "name": "Grid CT Power Factor T",
@@ -6496,7 +6496,7 @@
     },
     {
       "fc": 3,
-      "addr": 38915,
+      "addr": 38914,
       "words": 2,
       "type": "I32",
       "name": "CT2 Meter",
@@ -6508,7 +6508,7 @@
     },
     {
       "fc": 3,
-      "addr": 38917,
+      "addr": 38916,
       "words": 2,
       "type": "I32",
       "name": "CT2 Meter R",
@@ -6520,7 +6520,7 @@
     },
     {
       "fc": 3,
-      "addr": 38919,
+      "addr": 38918,
       "words": 2,
       "type": "I32",
       "name": "CT2 Meter S",
@@ -6532,7 +6532,7 @@
     },
     {
       "fc": 3,
-      "addr": 38921,
+      "addr": 38920,
       "words": 2,
       "type": "I32",
       "name": "CT2 Meter T",
@@ -6748,7 +6748,7 @@
     },
     {
       "fc": 3,
-      "addr": 39127,
+      "addr": 39126,
       "words": 2,
       "type": "I32",
       "name": "Inverter Current R",
@@ -6760,7 +6760,7 @@
     },
     {
       "fc": 3,
-      "addr": 39129,
+      "addr": 39128,
       "words": 2,
       "type": "I32",
       "name": "Inverter Current S",
@@ -6772,7 +6772,7 @@
     },
     {
       "fc": 3,
-      "addr": 39131,
+      "addr": 39130,
       "words": 2,
       "type": "I32",
       "name": "Inverter Current T",
@@ -6784,7 +6784,7 @@
     },
     {
       "fc": 3,
-      "addr": 39135,
+      "addr": 39134,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power",
@@ -6796,7 +6796,7 @@
     },
     {
       "fc": 3,
-      "addr": 39137,
+      "addr": 39136,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power (Reactive)",
@@ -6826,7 +6826,7 @@
       "name": "Inverter Temp",
       "key": "invtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
@@ -6868,7 +6868,7 @@
     },
     {
       "fc": 3,
-      "addr": 39205,
+      "addr": 39204,
       "words": 2,
       "type": "I32",
       "name": "EPS Current R",
@@ -6880,7 +6880,7 @@
     },
     {
       "fc": 3,
-      "addr": 39207,
+      "addr": 39206,
       "words": 2,
       "type": "I32",
       "name": "EPS Current S",
@@ -6892,7 +6892,7 @@
     },
     {
       "fc": 3,
-      "addr": 39209,
+      "addr": 39208,
       "words": 2,
       "type": "I32",
       "name": "EPS Current T",
@@ -6904,7 +6904,7 @@
     },
     {
       "fc": 3,
-      "addr": 39211,
+      "addr": 39210,
       "words": 2,
       "type": "I32",
       "name": "EPS Power R",
@@ -6916,7 +6916,7 @@
     },
     {
       "fc": 3,
-      "addr": 39213,
+      "addr": 39212,
       "words": 2,
       "type": "I32",
       "name": "EPS Power S",
@@ -6928,7 +6928,7 @@
     },
     {
       "fc": 3,
-      "addr": 39215,
+      "addr": 39214,
       "words": 2,
       "type": "I32",
       "name": "EPS Power T",
@@ -6940,7 +6940,7 @@
     },
     {
       "fc": 3,
-      "addr": 39220,
+      "addr": 39219,
       "words": 2,
       "type": "I32",
       "name": "Load Power R",
@@ -6952,7 +6952,7 @@
     },
     {
       "fc": 3,
-      "addr": 39222,
+      "addr": 39221,
       "words": 2,
       "type": "I32",
       "name": "Load Power S",
@@ -6964,7 +6964,7 @@
     },
     {
       "fc": 3,
-      "addr": 39224,
+      "addr": 39223,
       "words": 2,
       "type": "I32",
       "name": "Load Power T",
@@ -6976,7 +6976,7 @@
     },
     {
       "fc": 3,
-      "addr": 39226,
+      "addr": 39225,
       "words": 2,
       "type": "I32",
       "name": "Load Power",
@@ -7000,7 +7000,7 @@
     },
     {
       "fc": 3,
-      "addr": 39229,
+      "addr": 39228,
       "words": 2,
       "type": "I32",
       "name": "Inverter Battery 1 Current",
@@ -7012,7 +7012,7 @@
     },
     {
       "fc": 3,
-      "addr": 39231,
+      "addr": 39230,
       "words": 2,
       "type": "I32",
       "name": "Inverter Battery 1 Power",
@@ -7036,7 +7036,7 @@
     },
     {
       "fc": 3,
-      "addr": 39234,
+      "addr": 39233,
       "words": 2,
       "type": "I32",
       "name": "Inverter Battery 2 Current",
@@ -7048,7 +7048,7 @@
     },
     {
       "fc": 3,
-      "addr": 39236,
+      "addr": 39235,
       "words": 2,
       "type": "I32",
       "name": "Inverter Battery 2 Power",
@@ -7060,7 +7060,7 @@
     },
     {
       "fc": 3,
-      "addr": 39238,
+      "addr": 39237,
       "words": 2,
       "type": "I32",
       "name": "Inverter Battery Power",
@@ -7072,7 +7072,7 @@
     },
     {
       "fc": 3,
-      "addr": 39249,
+      "addr": 39248,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power R",
@@ -7084,7 +7084,7 @@
     },
     {
       "fc": 3,
-      "addr": 39251,
+      "addr": 39250,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power S",
@@ -7096,7 +7096,7 @@
     },
     {
       "fc": 3,
-      "addr": 39253,
+      "addr": 39252,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power T",
@@ -7108,7 +7108,7 @@
     },
     {
       "fc": 3,
-      "addr": 39257,
+      "addr": 39256,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power (Reactive) R",
@@ -7120,7 +7120,7 @@
     },
     {
       "fc": 3,
-      "addr": 39259,
+      "addr": 39258,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power (Reactive) S",
@@ -7132,7 +7132,7 @@
     },
     {
       "fc": 3,
-      "addr": 39261,
+      "addr": 39260,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power (Reactive) T",
@@ -7144,7 +7144,7 @@
     },
     {
       "fc": 3,
-      "addr": 39265,
+      "addr": 39264,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power (Apparent) R",
@@ -7156,7 +7156,7 @@
     },
     {
       "fc": 3,
-      "addr": 39267,
+      "addr": 39266,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power (Apparent) S",
@@ -7168,7 +7168,7 @@
     },
     {
       "fc": 3,
-      "addr": 39269,
+      "addr": 39268,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power (Apparent) T",
@@ -7180,7 +7180,7 @@
     },
     {
       "fc": 3,
-      "addr": 39280,
+      "addr": 39279,
       "words": 2,
       "type": "I32",
       "name": "PV1 Power",
@@ -7192,7 +7192,7 @@
     },
     {
       "fc": 3,
-      "addr": 39282,
+      "addr": 39281,
       "words": 2,
       "type": "I32",
       "name": "PV2 Power",
@@ -7204,7 +7204,7 @@
     },
     {
       "fc": 3,
-      "addr": 39284,
+      "addr": 39283,
       "words": 2,
       "type": "I32",
       "name": "PV3 Power",
@@ -7216,7 +7216,7 @@
     },
     {
       "fc": 3,
-      "addr": 39286,
+      "addr": 39285,
       "words": 2,
       "type": "I32",
       "name": "PV4 Power",
@@ -7252,7 +7252,7 @@
     },
     {
       "fc": 3,
-      "addr": 39602,
+      "addr": 39601,
       "words": 2,
       "type": "U32",
       "name": "Solar Generation Total",
@@ -7264,7 +7264,7 @@
     },
     {
       "fc": 3,
-      "addr": 39604,
+      "addr": 39603,
       "words": 2,
       "type": "U32",
       "name": "Solar Generation Today",
@@ -7276,7 +7276,7 @@
     },
     {
       "fc": 3,
-      "addr": 39606,
+      "addr": 39605,
       "words": 2,
       "type": "U32",
       "name": "Battery Charge Total",
@@ -7288,7 +7288,7 @@
     },
     {
       "fc": 3,
-      "addr": 39608,
+      "addr": 39607,
       "words": 2,
       "type": "I32",
       "name": "Battery Charge Today",
@@ -7300,7 +7300,7 @@
     },
     {
       "fc": 3,
-      "addr": 39610,
+      "addr": 39609,
       "words": 2,
       "type": "U32",
       "name": "Battery Discharge Total",
@@ -7312,7 +7312,7 @@
     },
     {
       "fc": 3,
-      "addr": 39612,
+      "addr": 39611,
       "words": 2,
       "type": "I32",
       "name": "Battery Discharge Today",
@@ -7324,7 +7324,7 @@
     },
     {
       "fc": 3,
-      "addr": 39614,
+      "addr": 39613,
       "words": 2,
       "type": "U32",
       "name": "Feed-in Total",
@@ -7336,7 +7336,7 @@
     },
     {
       "fc": 3,
-      "addr": 39616,
+      "addr": 39615,
       "words": 2,
       "type": "I32",
       "name": "Feed-in Today",
@@ -7348,7 +7348,7 @@
     },
     {
       "fc": 3,
-      "addr": 39618,
+      "addr": 39617,
       "words": 2,
       "type": "U32",
       "name": "Grid Consumption Total",
@@ -7360,7 +7360,7 @@
     },
     {
       "fc": 3,
-      "addr": 39620,
+      "addr": 39619,
       "words": 2,
       "type": "I32",
       "name": "Grid Consumption Today",
@@ -7372,7 +7372,7 @@
     },
     {
       "fc": 3,
-      "addr": 39622,
+      "addr": 39621,
       "words": 2,
       "type": "U32",
       "name": "Yield Total",
@@ -7384,7 +7384,7 @@
     },
     {
       "fc": 3,
-      "addr": 39624,
+      "addr": 39623,
       "words": 2,
       "type": "I32",
       "name": "Yield Today",
@@ -7396,7 +7396,7 @@
     },
     {
       "fc": 3,
-      "addr": 39626,
+      "addr": 39625,
       "words": 2,
       "type": "U32",
       "name": "Input Energy Total",
@@ -7408,7 +7408,7 @@
     },
     {
       "fc": 3,
-      "addr": 39628,
+      "addr": 39627,
       "words": 2,
       "type": "I32",
       "name": "Input Energy Today",
@@ -7420,7 +7420,7 @@
     },
     {
       "fc": 3,
-      "addr": 39630,
+      "addr": 39629,
       "words": 2,
       "type": "U32",
       "name": "Load Energy Total",
@@ -7432,7 +7432,7 @@
     },
     {
       "fc": 3,
-      "addr": 39632,
+      "addr": 39631,
       "words": 2,
       "type": "I32",
       "name": "Load Energy Today",
@@ -7451,7 +7451,7 @@
       "key": "max_charge_current",
       "scale": 0.1,
       "unit": "A",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -7463,7 +7463,7 @@
       "key": "max_discharge_current",
       "scale": 0.1,
       "unit": "A",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -7475,7 +7475,7 @@
       "key": "min_soc",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -7487,7 +7487,7 @@
       "key": "max_soc",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -7499,19 +7499,19 @@
       "key": "min_soc_on_grid",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
       "fc": 3,
-      "addr": 46617,
+      "addr": 46616,
       "words": 2,
       "type": "I32",
       "name": "Export Power Limit",
       "key": "export_power_limit",
       "scale": 1.0,
       "unit": "W",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -7650,7 +7650,7 @@
     },
     {
       "fc": 3,
-      "addr": 39127,
+      "addr": 39126,
       "words": 2,
       "type": "I32",
       "name": "Inverter Current R",
@@ -7662,7 +7662,7 @@
     },
     {
       "fc": 3,
-      "addr": 39135,
+      "addr": 39134,
       "words": 2,
       "type": "I32",
       "name": "Inverter Power",
@@ -7692,7 +7692,7 @@
       "name": "Inverter Temp",
       "key": "invtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
@@ -7704,13 +7704,13 @@
       "name": "Ambient Temp",
       "key": "ambtemp",
       "scale": 0.1,
-      "unit": "\u00b0C",
+      "unit": "°C",
       "writable": false,
       "cls": "ModbusSensorDescription"
     },
     {
       "fc": 3,
-      "addr": 39169,
+      "addr": 39168,
       "words": 2,
       "type": "I32",
       "name": "Grid CT",
@@ -7734,7 +7734,7 @@
     },
     {
       "fc": 3,
-      "addr": 39205,
+      "addr": 39204,
       "words": 2,
       "type": "I32",
       "name": "EPS Current R",
@@ -7758,7 +7758,7 @@
     },
     {
       "fc": 3,
-      "addr": 39226,
+      "addr": 39225,
       "words": 2,
       "type": "I32",
       "name": "Load Power",
@@ -7782,7 +7782,7 @@
     },
     {
       "fc": 3,
-      "addr": 39229,
+      "addr": 39228,
       "words": 2,
       "type": "I32",
       "name": "Inverter Battery 1 Current",
@@ -7794,7 +7794,7 @@
     },
     {
       "fc": 3,
-      "addr": 39231,
+      "addr": 39230,
       "words": 2,
       "type": "I32",
       "name": "Inverter Battery 1 Power",
@@ -7806,7 +7806,7 @@
     },
     {
       "fc": 3,
-      "addr": 39238,
+      "addr": 39237,
       "words": 2,
       "type": "I32",
       "name": "Inverter Battery Power",
@@ -7818,7 +7818,7 @@
     },
     {
       "fc": 3,
-      "addr": 39280,
+      "addr": 39279,
       "words": 2,
       "type": "I32",
       "name": "PV1 Power",
@@ -7830,7 +7830,7 @@
     },
     {
       "fc": 3,
-      "addr": 39282,
+      "addr": 39281,
       "words": 2,
       "type": "I32",
       "name": "PV2 Power",
@@ -7842,7 +7842,7 @@
     },
     {
       "fc": 3,
-      "addr": 39284,
+      "addr": 39283,
       "words": 2,
       "type": "I32",
       "name": "PV3 Power",
@@ -7866,7 +7866,7 @@
     },
     {
       "fc": 3,
-      "addr": 39602,
+      "addr": 39601,
       "words": 2,
       "type": "U32",
       "name": "Solar Generation Total",
@@ -7878,7 +7878,7 @@
     },
     {
       "fc": 3,
-      "addr": 39604,
+      "addr": 39603,
       "words": 2,
       "type": "U32",
       "name": "Solar Generation Today",
@@ -7890,7 +7890,7 @@
     },
     {
       "fc": 3,
-      "addr": 39606,
+      "addr": 39605,
       "words": 2,
       "type": "U32",
       "name": "Battery Charge Total",
@@ -7902,7 +7902,7 @@
     },
     {
       "fc": 3,
-      "addr": 39608,
+      "addr": 39607,
       "words": 2,
       "type": "I32",
       "name": "Battery Charge Today",
@@ -7914,7 +7914,7 @@
     },
     {
       "fc": 3,
-      "addr": 39610,
+      "addr": 39609,
       "words": 2,
       "type": "U32",
       "name": "Battery Discharge Total",
@@ -7926,7 +7926,7 @@
     },
     {
       "fc": 3,
-      "addr": 39612,
+      "addr": 39611,
       "words": 2,
       "type": "I32",
       "name": "Battery Discharge Today",
@@ -7938,7 +7938,7 @@
     },
     {
       "fc": 3,
-      "addr": 39614,
+      "addr": 39613,
       "words": 2,
       "type": "U32",
       "name": "Feed-in Total",
@@ -7950,7 +7950,7 @@
     },
     {
       "fc": 3,
-      "addr": 39616,
+      "addr": 39615,
       "words": 2,
       "type": "I32",
       "name": "Feed-in Today",
@@ -7962,7 +7962,7 @@
     },
     {
       "fc": 3,
-      "addr": 39618,
+      "addr": 39617,
       "words": 2,
       "type": "U32",
       "name": "Grid Consumption Total",
@@ -7974,7 +7974,7 @@
     },
     {
       "fc": 3,
-      "addr": 39620,
+      "addr": 39619,
       "words": 2,
       "type": "I32",
       "name": "Grid Consumption Today",
@@ -7986,7 +7986,7 @@
     },
     {
       "fc": 3,
-      "addr": 39622,
+      "addr": 39621,
       "words": 2,
       "type": "U32",
       "name": "Yield Total",
@@ -7998,7 +7998,7 @@
     },
     {
       "fc": 3,
-      "addr": 39624,
+      "addr": 39623,
       "words": 2,
       "type": "I32",
       "name": "Yield Today",
@@ -8010,7 +8010,7 @@
     },
     {
       "fc": 3,
-      "addr": 39626,
+      "addr": 39625,
       "words": 2,
       "type": "U32",
       "name": "Input Energy Total",
@@ -8022,7 +8022,7 @@
     },
     {
       "fc": 3,
-      "addr": 39628,
+      "addr": 39627,
       "words": 2,
       "type": "I32",
       "name": "Input Energy Today",
@@ -8034,7 +8034,7 @@
     },
     {
       "fc": 3,
-      "addr": 39630,
+      "addr": 39629,
       "words": 2,
       "type": "U32",
       "name": "Load Energy Total",
@@ -8046,7 +8046,7 @@
     },
     {
       "fc": 3,
-      "addr": 39632,
+      "addr": 39631,
       "words": 2,
       "type": "I32",
       "name": "Load Energy Today",
@@ -8065,7 +8065,7 @@
       "key": "time_period_1_enable_charge_from_grid",
       "scale": 1.0,
       "unit": "",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusBinarySensorDescription"
     },
     {
@@ -8077,7 +8077,7 @@
       "key": "time_period_1_start",
       "scale": 1.0,
       "unit": "",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusChargePeriodStartEndSensorDescription"
     },
     {
@@ -8089,7 +8089,7 @@
       "key": "time_period_1_end",
       "scale": 1.0,
       "unit": "",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusChargePeriodStartEndSensorDescription"
     },
     {
@@ -8101,7 +8101,7 @@
       "key": "time_period_2_enable_charge_from_grid",
       "scale": 1.0,
       "unit": "",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusBinarySensorDescription"
     },
     {
@@ -8113,7 +8113,7 @@
       "key": "time_period_2_start",
       "scale": 1.0,
       "unit": "",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusChargePeriodStartEndSensorDescription"
     },
     {
@@ -8125,7 +8125,7 @@
       "key": "time_period_2_end",
       "scale": 1.0,
       "unit": "",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusChargePeriodStartEndSensorDescription"
     },
     {
@@ -8137,7 +8137,7 @@
       "key": "max_charge_current",
       "scale": 0.1,
       "unit": "A",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -8149,7 +8149,7 @@
       "key": "max_discharge_current",
       "scale": 0.1,
       "unit": "A",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -8161,7 +8161,7 @@
       "key": "min_soc",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -8173,7 +8173,7 @@
       "key": "max_soc",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {
@@ -8185,7 +8185,7 @@
       "key": "min_soc_on_grid",
       "scale": 1.0,
       "unit": "%",
-      "writable": false,
+      "writable": true,
       "cls": "ModbusSensorDescription"
     },
     {

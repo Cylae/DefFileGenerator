@@ -71,3 +71,29 @@ def test_validator_allows_word_plus_disjoint_bits_and_rejects_overlapping_bits(
 
     assert not any("H3: row 2 overlaps" in error for error in errors)
     assert any("H3: row 3 overlaps" in error for error in errors)
+
+
+def test_validator_rejects_legacy_controls_quotes_reserves_and_cmd_action4(
+    tmp_path: Path,
+) -> None:
+    prod = tmp_path / "production"
+    fox_root = prod / "FoxESS"
+    (fox_root / "Legacy_Old" / "WebdynSunPM").mkdir(parents=True)
+    rng = fox_root / "H3"
+    (rng / "WebdynSunPM").mkdir(parents=True)
+    (rng / "WebdynSun").mkdir()
+    (rng / "WebdynSunPM" / "H3.csv").write_text(
+        "Modbus;Inverter;FoxESS;H3;;;;;;;\r\n"
+        "1;3;31000;U16;;reserve;;1.000000;0.000000;'\x25;4\r\n"
+        "2;3;46501;I32;;Today\x92s limit;CMD_P_AC_SET_ABS;1.000000;0.000000;W;4\r\n",
+        encoding="utf-8",
+    )
+    (rng / "WebdynSun" / "H3.ini").write_text("[definition]\n", encoding="utf-8")
+
+    errors = validate_foxess_catalog(prod)
+
+    assert any("Legacy_Old" in error for error in errors)
+    assert any("placeholder 'reserve'" in error for error in errors)
+    assert any("unit starts with quote" in error for error in errors)
+    assert any("unsafe control character" in error for error in errors)
+    assert any("non-write action" in error for error in errors)
