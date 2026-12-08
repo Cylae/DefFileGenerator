@@ -215,7 +215,16 @@ def main() -> int:
             )
         )
 
-        # 2. Web DOM parity & Frontend JS contracts
+        # 2. Repository hygiene & SSOT guard
+        results.append(
+            _run_cmd(
+                "Repo Hygiene",
+                [sys.executable, "scripts/dev_actions.py", "repo-hygiene"],
+                env,
+            )
+        )
+
+        # 3. Web DOM parity & Frontend JS contracts
         results.append(
             _run_cmd(
                 "Web DOM Parity",

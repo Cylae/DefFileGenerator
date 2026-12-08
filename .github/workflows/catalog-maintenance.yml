@@ -62,6 +62,11 @@ jobs:
               ;;
             refresh-wiring)
               python scripts/dev_actions.py refresh-wiring
+              mkdir -p build/maintenance-reports/wiring-ranges
+              if [ -d "docs/images/ranges" ]; then
+                cp -r docs/images/ranges/. build/maintenance-reports/wiring-ranges/
+                rm -rf docs/images/ranges
+              fi
               python -m pytest -p no:cacheprovider tests/test_definitions_redundancy.py -v
               ;;
             *)
@@ -102,7 +107,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
-          git add -A
+          git add production/ sources/ docs/images/
           git commit -m "chore(maintenance): run ${MAINT_TASK} via GitHub Actions"
           git push -u origin "$BRANCH"
           if ! gh pr create \

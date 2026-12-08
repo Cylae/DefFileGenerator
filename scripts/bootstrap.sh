@@ -1,29 +1,21 @@
 #!/usr/bin/env bash
-# ========================================================
-# Apollo-Standard Engineering Kit - Bash Bootstrap Script
-# ========================================================
+# DefFileGenerator - POSIX Developer Bootstrap Script
 set -euo pipefail
 
-echo "========================================================"
-echo " Apollo-Standard Engineering Kit - Initialization (Bash)"
-echo "========================================================"
-
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-AUDIT_DIR="$REPO_ROOT/docs/audit"
-mkdir -p "$AUDIT_DIR"
-echo "[+] Ensured directory exists: $AUDIT_DIR"
+cd "$REPO_ROOT"
 
-LEDGERS=("PLAN.md" "REVIEW_MATRIX.md" "FINDINGS.md" "VALIDATION.md" "PERFORMANCE.md" "HANDOFF.md")
+if [ -d ".githooks" ]; then
+    git config core.hooksPath .githooks
+    echo "[+] Configured Git hooks path: .githooks"
+fi
 
-for ledger in "${LEDGERS[@]}"; do
-    path="$AUDIT_DIR/$ledger"
-    if [ ! -f "$path" ]; then
-        echo "# Placeholder for $ledger" > "$path"
-        echo "[+] Initialized ledger: $path"
-    else
-        echo "[*] Ledger exists: $path"
-    fi
-done
+if [ -x "$REPO_ROOT/.venv/bin/python" ]; then
+    PY="$REPO_ROOT/.venv/bin/python"
+else
+    PY="$(command -v python3 || command -v python)"
+fi
 
-echo ""
-echo "[SUCCESS] Apollo-Standard environment initialized successfully!"
+"$PY" -m DefFileGenerator.main --version
+"$PY" scripts/dev_actions.py repo-hygiene
+echo "[SUCCESS] Environment & repository hygiene verified."

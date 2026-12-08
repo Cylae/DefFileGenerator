@@ -37,6 +37,14 @@ Read the relevant `SKILL.md` before executing specialized workflows (each define
 3. Enforce strict disjoint file ownership across concurrent agents; keep all test outputs strictly in `tmp_path` (`output_root=tmp_path`) and never mutate `sources/` or live `production/` from tests.
 4. Before merging or removing a worktree, run `verify_all.py --quick` (and `--full` post-merge), resolve conflicts manually per Section 3, and clean up via `git worktree remove` + `git worktree prune`.
 
+### 4. Repository Hygiene & Single Source of Truth (SSOT) Laws
+- **Canonical Sources Archive (`sources/<Manufacturer>/`)**: Store each manufacturer source document **once** in `sources/`. Never duplicate copies in `production/`, `tests/`, or alternative line-ending variants (`CRLF` vs `LF`). Every change to `sources/` requires running `.\.venv\Scripts\python.exe scripts/dev_actions.py refresh-catalog`.
+- **Forbidden Tracked Files**: Never track `__pycache__/`, `*.py[cod]`, Office lockfiles (`~$*`), `.log`/`.tmp`/`.bak`, `definitions_history/`, `scratch/`, `.vscode/`, `build/`, `dist/`, `.worktrees/`, compiled binaries (`.exe`, `.whl`, `.tar.gz`), or binary fixtures under `tests/` (generate synthetic stress XML/CSV/XLSX fixtures dynamically inside `tmp_path`).
+- **Size Ceilings**: Keep files under `tests/` `<= 100 KiB`, first-party code/docs/scripts `<= 512 KiB` (except `DefFileGenerator/dataset_knowledge.json` and `production/CATALOG.json`), and never commit any file `> 25 MiB`.
+- **Test Discipline**: Do not add new `test_coverage_wave*`, `test_wave*_hardening`, or zero-test scripts; add regressions to the owning domain suite (`tests/test_def_gen.py`, `test_extractor.py`, `test_cli.py`, `test_web_api.py`, `test_audit_wave2_regressions.py`).
+- **Pre-Commit Hook & CI Gate**: Configure local hooks once via `git config core.hooksPath .githooks` (or `.\scripts\bootstrap.ps1` / `./scripts/bootstrap.sh`). Run `.\.venv\Scripts\python.exe scripts/dev_actions.py repo-hygiene` before committing.
+- **Documented Catalog Divergence**: Across `production/` (1,244 CSVs), 27 pre-existing `CMD_*` rows in 16 files (15 `Legacy_*` + `INV_FoxESS_P3_H3_Smart_Common_Generic.csv:147`) carry historical `Action=4`. Do not silently mutate legacy production definitions without source verification; `tests/test_coverage_wave29_massive_reporting_and_validation.py` pins the exact 27-entry set across all 1,244 files.
+
 ---
 
 ## 2. UNLIMITED PARALLEL MULTI-AGENT SWARM PROTOCOL
@@ -105,5 +113,5 @@ No task is complete until verified against the final code state:
 1. All affected first-party files and callers are inspected in full and updated consistently.
 2. Full validation passes: dependency check, linter/formatter, strict type check, build/packaging, security scan, and test suite with branch coverage meeting or exceeding repository floors.
 3. Performance-sensitive paths are benchmarked before/after, and long-running loops are checked for memory/handle leaks.
-4. Documentation (`README`, help texts, schemas, examples, and durable `docs/audit/` ledgers when running full audits) matches the actual implementation.
+4. Documentation (`README`, help texts, schemas, examples) matches the actual implementation, with zero personal workstation paths or broken links (`docs-audit`).
 5. Every verification claim is classified honestly (`EXECUTED_PASS`, `EXECUTED_FAIL`, `EXTERNALLY_BLOCKED`, or `NOT_APPLICABLE`) with exact commands and observed outputs.

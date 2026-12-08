@@ -35,17 +35,56 @@ def test_all_expected_github_workflows_exist_and_parse_cleanly() -> None:
     assert dev_actions.audit_github_workflows(REPO_ROOT) == []
 
 
+def test_repo_hygiene_passes_on_repo_and_flags_violations(tmp_path: Path) -> None:
+    assert dev_actions.audit_repo_hygiene(REPO_ROOT) == []
+
+    (tmp_path / "tests" / "fixtures").mkdir(parents=True)
+    (tmp_path / "sources" / "Acme").mkdir(parents=True)
+    (tmp_path / "sources" / "Acme" / "~$lock.xlsx").write_bytes(b"lock")
+    (tmp_path / "sources" / "Acme" / "a.txt").write_bytes(b"hello\n")
+    (tmp_path / "sources" / "Acme" / "b.txt").write_bytes(b"hello\r\n")
+    (tmp_path / "tests" / "test_empty.py").write_text("x = 1\n", encoding="utf-8")
+    (tmp_path / "tests" / "test_big.py").write_text(
+        "def test_big():\n    assert " + ("1 + " * 30000) + "0 > 0\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "tests" / "test_coverage_wave99.py").write_text(
+        "def test_ok():\n    assert True\n", encoding="utf-8"
+    )
+    (tmp_path / "tests" / "fixtures" / "bad.pdf").write_bytes(b"%PDF-1.4\n")
+    (tmp_path / ".github" / "workflows").mkdir(parents=True)
+    (tmp_path / ".github" / "workflows" / "ok.yml").write_text(
+        "name: OK\non: [push]\npermissions:\n  contents: read\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: |\n          if true; then\n            git add -A\n          fi\n",
+        encoding="utf-8",
+    )
+
+    issues = dev_actions.audit_repo_hygiene(tmp_path)
+    joined = "\n".join(issues)
+    assert "Office lockfile must never be tracked" in joined
+    assert "EOL-only duplicate text source" in joined
+    assert "Zero-test file in tests/" in joined
+    assert "Test asset exceeds 100 KiB limit" in joined
+    assert "New ad-hoc wave/mission test file disallowed" in joined
+    assert "Binary fixture not allowed under tests/" in joined
+    assert "blind 'git add -A/.' forbidden" in joined
+
+
 def test_workflows_reference_existing_scripts_and_supported_python() -> None:
     script_ref_re = re.compile(r"\b(?:scripts/[A-Za-z0-9_./-]+\.py|build_exe\.py)\b")
+    test_ref_re = re.compile(r"\btests/test_[A-Za-z0-9_]+\.py\b")
     for wf in sorted(WORKFLOWS_DIR.glob("*.yml")):
         raw = wf.read_text(encoding="utf-8")
         data = yaml.safe_load(raw)
         assert isinstance(data, dict), f"{wf.name} did not parse as mapping"
 
-        # Every referenced local Python script must exist in the repository.
+        # Every referenced local Python script or test must exist in the repository.
         for script_rel in script_ref_re.findall(raw):
             assert (REPO_ROOT / script_rel).is_file(), (
                 f"{wf.name} references missing script: {script_rel}"
+            )
+        for test_rel in test_ref_re.findall(raw):
+            assert (REPO_ROOT / test_rel).is_file(), (
+                f"{wf.name} references missing test: {test_rel}"
             )
 
         # Verify every declared python-version is >= 3.11.

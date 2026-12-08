@@ -48,7 +48,7 @@ jobs:
           python -m pytest -p no:cacheprovider -v \
             tests/test_robustness.py \
             tests/test_opt_core.py \
-            tests/test_dyness_fuzzer.py \
+            tests/test_dyness_definitions.py \
             tests/test_web_catalog_cache.py
 
       - name: Upload benchmark metrics artifact

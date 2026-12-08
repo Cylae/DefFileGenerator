@@ -285,7 +285,7 @@ python -m pip install -e ".[web]"
 uv venv .venv
 uv pip install -e ".[dev,web]"
 
-# Optional: initialize docs/audit/ durable ledgers if missing
+# Optional: configure repo Git hooks and verify repository hygiene
 .\scripts\bootstrap.ps1
 ```
 
@@ -319,7 +319,7 @@ source .venv/bin/activate
 pip install --upgrade pip
 pip install -e ".[web]"
 
-# Optional: initialize docs/audit/ durable ledgers if missing
+# Optional: configure repo Git hooks and verify repository hygiene
 ./scripts/bootstrap.sh
 
 # 3. Verify installation

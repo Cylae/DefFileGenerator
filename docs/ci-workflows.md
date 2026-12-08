@@ -13,7 +13,7 @@ DefFileGenerator runs **9 specialized GitHub Actions workflows** backed by one u
 | **Security, CodeQL & Supply Chain** | [`security-and-codeql.yml`](../.github/workflows/security-and-codeql.yml) | Push/PR on code/deps/workflows, weekly Mon `05:00 UTC`, manual | `uv lock --check --offline`, Bandit (`DefFileGenerator`, `web`, `scripts`), `pip-audit` dependency CVE scan, workflow security hygiene guard, and GitHub CodeQL analysis (`python` & `javascript-typescript`). |
 | **PR Impact & Governance Check** | [`pr-assistant.yml`](../.github/workflows/pr-assistant.yml) | PR opened/synchronized/reopened on `main` | Classifies touched domains, verifies `_version.py` ↔ `pyproject.toml` parity, checks companion `.ini` + `sources/README.md` when `production/` CSVs change, and writes a structured Job Summary. |
 | **On-Demand Catalog & Atlas Maintenance** | [`catalog-maintenance.yml`](../.github/workflows/catalog-maintenance.yml) | Manual (`workflow_dispatch`) | One-click maintenance tasks (`audit-and-duplicates-report`, `refresh-catalog`, `refresh-wiring`, `regenerate-verified-extensions`), uploads Markdown/JSON artifacts, and optionally opens a PR (`open_pr=true`) without pushing directly to `main`. |
-| **Stress, Fuzz & Performance Benchmarks** | [`performance-and-stress.yml`](../.github/workflows/performance-and-stress.yml) | Weekly Sun `03:00 UTC`, manual (`quick`/`full`) | Runs torture, gigantic (5,000-row), and synthetic stress batteries + `SemanticValidator` (1k & 4k) and 5-Pillar peak-memory benchmarks + Dyness fuzzer & core optimization tests. |
+| **Stress, Fuzz & Performance Benchmarks** | [`performance-and-stress.yml`](../.github/workflows/performance-and-stress.yml) | Weekly Sun `03:00 UTC`, manual (`quick`/`full`) | Runs torture, gigantic (5,000-row), and synthetic stress batteries + `SemanticValidator` (1k & 4k) and 5-Pillar peak-memory benchmarks + Dyness definition & core optimization tests. |
 | **Release Candidate & Version Bump** | [`release-prepare.yml`](../.github/workflows/release-prepare.yml) | Manual (`workflow_dispatch`) | Validates SemVer, optionally bumps version across `_version.py` & `pyproject.toml`, builds wheel + sdist + `SHA256SUMS.txt`, runs packaging/regression checks, uploads artifacts, and optionally opens `release/vX.Y.Z` PR. |
 | **Build Windows Executables** | [`build-exe.yml`](../.github/workflows/build-exe.yml) | Push to `main`, tags `v*`, manual (`all`/`gui`/`cli`) | Builds standalone Windows x64 `DefFileGenerator-GUI.exe` + `deffilegen.exe` + ZIP + `SHA256SUMS.txt`, runs smoke tests, and publishes a GitHub Release on `v*` tags. |
 | **Jules Auto-Merge** | [`jules-auto-merge.yml`](../.github/workflows/jules-auto-merge.yml) | `workflow_run` on successful `CI` | Safely enables squash auto-merge exclusively for same-repo, owner-authored Jules PRs after CI passes. |
@@ -28,8 +28,11 @@ Run any CI or maintenance action locally with one command:
 # List all available actions
 .\.venv\Scripts\python.exe scripts/dev_actions.py list
 
-# Fast pre-commit gate (Ruff, Mypy, Bandit, DOM parity, JS contracts, fast tests)
+# Fast pre-commit gate (Ruff, Mypy, Bandit, Repo Hygiene, DOM parity, JS contracts, fast tests)
 .\.venv\Scripts\python.exe scripts/dev_actions.py quick
+
+# Repository SSOT, size caps, zero tracked junk & test hygiene
+.\.venv\Scripts\python.exe scripts/dev_actions.py repo-hygiene
 
 # Complete 11-gate verification suite (CI parity)
 .\.venv\Scripts\python.exe scripts/dev_actions.py full

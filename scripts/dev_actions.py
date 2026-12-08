@@ -8,6 +8,7 @@ Usage:
     python scripts/dev_actions.py list
     python scripts/dev_actions.py quick
     python scripts/dev_actions.py full
+    python scripts/dev_actions.py repo-hygiene
     python scripts/dev_actions.py catalog
     python scripts/dev_actions.py docs-audit
     python scripts/dev_actions.py security
@@ -30,6 +31,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import tracemalloc
@@ -45,12 +47,13 @@ if str(REPO_ROOT) not in sys.path:
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?$")
 SAFE_SEGMENT_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 PERSONAL_PATH_RE = re.compile(
-    r"alexandre\.calais|file:///+[cC]:/Users/|C:\\\\Users\\\\(?:alexandre|Cylae)|C:/Users/(?:alexandre|Cylae)",
+    r"alexandre\.calais|file:///+[cC]:/Users/|C:\\\\Users\\\\(?:alexandre|Cylae)|C:/Users/(?:alexandre|Cylae)|G:(?:\\\\|/)My Drive|Path\.home\(\)\s*/\s*[\"']Downloads[\"']",
     re.IGNORECASE,
 )
 UNSAFE_GH_EXPR_RE = re.compile(
     r"\$\{\{\s*github\.(?:event\.(?:issue|pull_request|comment|discussion)\.(?:title|body)|head_ref)\s*\}\}"
 )
+BLIND_GIT_ADD_RE = re.compile(r"(?m)(?:^|[;&|])\s*git\s+add\s+(?:-A|--all|\.)(?:\s|$)")
 MD_LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 
 CATEGORY_METADATA: dict[str, tuple[str, str]] = {
@@ -66,6 +69,7 @@ ACTION_DESCRIPTIONS: list[tuple[str, str]] = [
     ("list", "Display all available developer actions and their purpose"),
     ("quick", "Run fast pre-commit gates (verify_all.py --quick)"),
     ("full", "Run full 11-gate verification suite (verify_all.py --full)"),
+    ("repo-hygiene", "Verify SSOT sources, size caps, zero tracked junk, and test hygiene"),
     ("catalog", "Verify 5-Pillar production catalog, deduplicated sources & manifest"),
     ("docs-audit", "Check 0 personal workstation paths and 0 broken local Markdown links"),
     ("security", "Run Bandit security scan, pip check, and GitHub workflow security hygiene"),
@@ -186,6 +190,9 @@ def audit_docs_and_paths(root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
         ".venv",
         "node_modules",
         "__pycache__",
+        ".pytest_cache",
+        ".mypy_cache",
+        ".ruff_cache",
         "dist",
         "build",
         "definitions_history",
@@ -298,7 +305,249 @@ def audit_github_workflows(root: Path = REPO_ROOT) -> list[str]:
                     issues.append(
                         f"{rel} ({job_name} step #{step_idx}): unsafe untrusted GitHub expression in run:"
                     )
+                if isinstance(run_block, str) and BLIND_GIT_ADD_RE.search(run_block):
+                    issues.append(
+                        f"{rel} ({job_name} step #{step_idx}): blind 'git add -A/.' forbidden; stage explicit paths."
+                    )
     return issues
+
+
+_FROZEN_LEGACY_WAVE_TESTS: frozenset[str] = frozenset(
+    {
+        "test_audit_wave2_regressions.py",
+        "test_coverage_wave2.py",
+        "test_coverage_wave6.py",
+        "test_coverage_wave7.py",
+        "test_coverage_wave13.py",
+        "test_coverage_wave15.py",
+        "test_coverage_wave16.py",
+        "test_coverage_wave17.py",
+        "test_coverage_wave18.py",
+        "test_coverage_wave19.py",
+        "test_coverage_wave20.py",
+        "test_coverage_wave21.py",
+        "test_coverage_wave22.py",
+        "test_coverage_wave23.py",
+        "test_coverage_wave24.py",
+        "test_coverage_wave25.py",
+        "test_coverage_wave26.py",
+        "test_coverage_wave27.py",
+        "test_coverage_wave28.py",
+        "test_coverage_wave29_massive_reporting_and_validation.py",
+        "test_coverage_wave30_mastery.py",
+        "test_coverage_wave31_cli_and_reports.py",
+        "test_mission_audit_contracts.py",
+        "test_mission_v9_regressions.py",
+        "test_wave8_hardening.py",
+        "test_wave9_hardening.py",
+        "test_wave10_hardening.py",
+        "test_wave11_hardening.py",
+        "test_wave12_hardening.py",
+        "test_wave14_hardening.py",
+    }
+)
+_LEGACY_WAVE_RE = re.compile(
+    r"^test_(?:coverage_wave\d+.*|wave\d+_hardening|mission_.*|audit_wave\d+.*)\.py$"
+)
+_FORBIDDEN_TEST_BINARY_EXTS: frozenset[str] = frozenset(
+    {
+        ".pdf",
+        ".xlsx",
+        ".xls",
+        ".xlsm",
+        ".zip",
+        ".7z",
+        ".tar",
+        ".gz",
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".gif",
+        ".webp",
+        ".mp4",
+        ".exe",
+        ".dll",
+    }
+)
+_FORBIDDEN_TRACKED_PARTS: frozenset[str] = frozenset(
+    {
+        "__pycache__",
+        ".pytest_cache",
+        ".mypy_cache",
+        ".ruff_cache",
+        "scratch",
+        ".vscode",
+        ".idea",
+        "definitions_history",
+        "build",
+        "dist",
+        ".worktrees",
+        "htmlcov",
+    }
+)
+_FORBIDDEN_TRACKED_NAMES: frozenset[str] = frozenset({"Thumbs.db", ".DS_Store", "desktop.ini"})
+_FORBIDDEN_TRACKED_EXTS: frozenset[str] = frozenset(
+    {".pyc", ".pyo", ".pyd", ".log", ".tmp", ".bak", ".swp", ".exe", ".whl"}
+)
+_TEXT_SOURCE_EXTS: frozenset[str] = frozenset(
+    {".xml", ".csv", ".txt", ".json", ".html", ".htm", ".md", ".tsv", ".ini"}
+)
+_LARGE_FILE_ALLOWLIST: frozenset[str] = frozenset(
+    {"DefFileGenerator/dataset_knowledge.json", "production/CATALOG.json"}
+)
+_TEST_REF_IN_TEXT_RE = re.compile(r"\b(tests/test_[A-Za-z0-9_]+\.py)\b")
+_TEST_DEF_RE = re.compile(r"^\s*(?:async\s+def\s+test_|def\s+test_|class\s+Test\w*)", re.MULTILINE)
+
+
+def _list_repo_files(root: Path) -> tuple[list[str], list[str]]:
+    """Return (tracked_rel_paths, tracked_ignored_paths) for *root*."""
+    if (root / ".git").exists():
+        proc = subprocess.run(
+            ["git", "ls-files", "-z"],
+            cwd=str(root),
+            capture_output=True,
+            check=False,
+        )
+        if proc.returncode == 0:
+            tracked = [
+                item for item in proc.stdout.decode("utf-8", errors="replace").split("\0") if item
+            ]
+            ign_proc = subprocess.run(
+                ["git", "ls-files", "-ci", "--exclude-standard", "-z"],
+                cwd=str(root),
+                capture_output=True,
+                check=False,
+            )
+            ignored = (
+                [
+                    item
+                    for item in ign_proc.stdout.decode("utf-8", errors="replace").split("\0")
+                    if item
+                ]
+                if ign_proc.returncode == 0
+                else []
+            )
+            return sorted(tracked), sorted(ignored)
+
+    walked: list[str] = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(d for d in dirnames if d not in {".git", ".venv", "node_modules"})
+        for fname in sorted(filenames):
+            walked.append((Path(dirpath) / fname).relative_to(root).as_posix())
+    return walked, []
+
+
+def audit_repo_hygiene(root: Path = REPO_ROOT) -> list[str]:
+    """Verify repository SSOT, size ceilings, zero tracked junk, and test hygiene."""
+    issues: list[str] = []
+    tracked, tracked_ignored = _list_repo_files(root)
+
+    for rel in tracked_ignored:
+        issues.append(f"Tracked file matches .gitignore (run 'git rm --cached'): {rel}")
+
+    source_shas: dict[str, str] = {}
+    source_eol_shas: dict[str, str] = {}
+    fixture_shas: dict[str, str] = {}
+
+    for rel in tracked:
+        file_path = root / rel
+        parts = Path(rel).parts
+        name = Path(rel).name
+        suffix = Path(rel).suffix.lower()
+
+        if name.startswith("~$"):
+            issues.append(f"Office lockfile must never be tracked: {rel}")
+
+        if not rel.startswith("sources/"):
+            if any(p in _FORBIDDEN_TRACKED_PARTS or p.endswith(".egg-info") for p in parts):
+                issues.append(f"Forbidden build/cache/history path tracked: {rel}")
+            if (
+                name in _FORBIDDEN_TRACKED_NAMES
+                or suffix in _FORBIDDEN_TRACKED_EXTS
+                or rel.endswith(".tar.gz")
+            ):
+                issues.append(f"Forbidden temporary/binary/OS junk tracked: {rel}")
+
+        if not file_path.is_file():
+            continue
+        size = file_path.stat().st_size
+
+        if size > 25 * 1024 * 1024:
+            issues.append(f"File exceeds 25 MiB hard size cap ({size} B): {rel}")
+
+        if rel.startswith("tests/"):
+            if size > 100 * 1024:
+                issues.append(f"Test asset exceeds 100 KiB limit ({size} B): {rel}")
+            if suffix in _FORBIDDEN_TEST_BINARY_EXTS:
+                issues.append(f"Binary fixture not allowed under tests/: {rel}")
+            if rel.startswith("tests/fixtures/"):
+                f_sha = hashlib.sha256(file_path.read_bytes()).hexdigest()
+                if f_sha in fixture_shas:
+                    issues.append(f"Duplicate test fixture SHA-256: {rel} == {fixture_shas[f_sha]}")
+                else:
+                    fixture_shas[f_sha] = rel
+            if name.startswith("test_") and suffix == ".py":
+                text = file_path.read_text(encoding="utf-8", errors="ignore")
+                if not _TEST_DEF_RE.search(text):
+                    issues.append(f"Zero-test file in tests/ (move or remove): {rel}")
+                if _LEGACY_WAVE_RE.match(name) and name not in _FROZEN_LEGACY_WAVE_TESTS:
+                    issues.append(
+                        f"New ad-hoc wave/mission test file disallowed; add to domain suite: {rel}"
+                    )
+        elif rel.startswith("production/") and suffix in {".csv", ".ini"}:
+            if size > 2 * 1024 * 1024:
+                issues.append(f"Production definition exceeds 2 MiB limit ({size} B): {rel}")
+        elif not rel.startswith("sources/") and not (
+            rel.startswith("docs/images/") and suffix == ".png"
+        ):
+            if rel not in _LARGE_FILE_ALLOWLIST and size > 512 * 1024:
+                issues.append(f"Tracked file exceeds 512 KiB limit ({size} B): {rel}")
+
+        if rel.startswith("sources/") and rel not in {"sources/MANIFEST.json", "sources/README.md"}:
+            raw = file_path.read_bytes()
+            sha = hashlib.sha256(raw).hexdigest()
+            if sha in source_shas:
+                issues.append(f"Duplicate SHA-256 in sources/: {rel} == {source_shas[sha]}")
+            else:
+                source_shas[sha] = rel
+            if suffix in _TEXT_SOURCE_EXTS:
+                eol_sha = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+                if eol_sha in source_eol_shas:
+                    issues.append(
+                        f"EOL-only duplicate text source in sources/: {rel} == {source_eol_shas[eol_sha]}"
+                    )
+                else:
+                    source_eol_shas[eol_sha] = rel
+
+    # Verify all tests/test_*.py referenced in workflows, scripts/, and .agent/ exist.
+    ref_files = (
+        sorted((root / ".github" / "workflows").glob("*.yml"))
+        + sorted((root / "scripts").glob("*.py"))
+        + sorted((root / ".agent").rglob("*"))
+    )
+    for ref_file in ref_files:
+        if not ref_file.is_file() or ref_file.suffix.lower() not in {".yml", ".yaml", ".py", ".md"}:
+            continue
+        content = ref_file.read_text(encoding="utf-8", errors="ignore")
+        for match in _TEST_REF_IN_TEXT_RE.finditer(content):
+            target = match.group(1)
+            if target in {"tests/test_runner.py"}:
+                continue
+            if not (root / target).is_file():
+                issues.append(
+                    f"Missing referenced test {target} cited in {ref_file.relative_to(root).as_posix()}"
+                )
+
+    issues.extend(audit_github_workflows(root))
+    return issues
+
+
+def cmd_repo_hygiene(_args: argparse.Namespace) -> int:
+    issues = audit_repo_hygiene(REPO_ROOT)
+    print(f"REPO_HYGIENE_ISSUES={len(issues)}")
+    for item in issues:
+        print(f"  [HYGIENE] {item}", file=sys.stderr)
+    return 0 if not issues else 1
 
 
 def cmd_security(args: argparse.Namespace) -> int:
@@ -689,7 +938,28 @@ def cmd_release_check(args: argparse.Namespace) -> int:
         sdist_extract_dir = tmp_dir / "sdist_src"
         sdist_extract_dir.mkdir(parents=True, exist_ok=True)
         with tarfile.open(sdists[0], "r:gz") as tf:
-            tf.extractall(sdist_extract_dir, filter="data")
+            if hasattr(tarfile, "data_filter"):
+                tf.extractall(sdist_extract_dir, filter="data")
+            else:
+                extract_root = sdist_extract_dir.resolve()
+                safe_members: list[tarfile.TarInfo] = []
+                for member in tf.getmembers():
+                    if member.issym() or member.islnk() or member.isdev():
+                        print(
+                            f"[FAIL] Unsafe archive link/device entry: {member.name}",
+                            file=sys.stderr,
+                        )
+                        return 1
+                    member_path = Path(member.name)
+                    if member_path.is_absolute() or ".." in member_path.parts:
+                        print(f"[FAIL] Unsafe archive path: {member.name}", file=sys.stderr)
+                        return 1
+                    dest = (extract_root / member_path).resolve()
+                    if not dest.is_relative_to(extract_root):
+                        print(f"[FAIL] Archive path escape: {member.name}", file=sys.stderr)
+                        return 1
+                    safe_members.append(member)
+                tf.extractall(sdist_extract_dir, members=safe_members)  # nosec B202
         sdist_roots = [p for p in sdist_extract_dir.iterdir() if p.is_dir()]
         if len(sdist_roots) != 1:
             print(f"[FAIL] Expected 1 root dir inside sdist, found {sdist_roots}", file=sys.stderr)
@@ -848,6 +1118,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("list", help="List available developer actions").set_defaults(func=cmd_list)
     sub.add_parser("quick", help="Run fast pre-commit checks").set_defaults(func=cmd_quick)
     sub.add_parser("full", help="Run full 11-gate verification suite").set_defaults(func=cmd_full)
+    sub.add_parser(
+        "repo-hygiene", help="Verify SSOT sources, size caps, zero tracked junk, and test hygiene"
+    ).set_defaults(func=cmd_repo_hygiene)
     sub.add_parser(
         "catalog", help="Verify production catalog, CAS history, wiring bijection & manifest"
     ).set_defaults(func=cmd_catalog)

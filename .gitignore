@@ -12,18 +12,26 @@ venv/
 .mypy_cache/
 .ruff_cache/
 .coverage
+.coverage.*
 coverage.xml
 htmlcov/
+junit*.xml
+.hypothesis/
+.cache/
 
-# Build artifacts
+# Build and packaging artifacts
 build/
 dist/
 *.egg-info/
+*.whl
+*.tar.gz
+*.exe
+*.prof
 
 # Isolated parallel worktrees
 .worktrees/
 
-# Runtime caches, history stores, and generated output directories
+# Runtime caches, history stores, temp files, and generated output directories
 generated_definitions/
 tagged_definitions/
 definitions_history/
@@ -31,9 +39,15 @@ docs/images/ranges/
 logs/
 benchmarks/results/
 scratch/
+*.log
+*.tmp
+*.bak
+*.swp
+~$*
 
 # Editors and operating systems
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+desktop.ini

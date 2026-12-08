@@ -43,6 +43,8 @@ jobs:
         run: bandit -r DefFileGenerator web -ll
       - name: Verify CLI entry point
         run: python -W error::RuntimeWarning -m DefFileGenerator.main --version
+      - name: Verify repository hygiene
+        run: python scripts/dev_actions.py repo-hygiene
       - name: Validate Production 5 Pillars
         run: python scripts/validate_production.py
       - name: Verify Web DOM Parity
@@ -56,7 +58,6 @@ jobs:
           WHEEL_DIR="$RUNNER_TEMP/wheel_check"
           rm -rf "$WHEEL_DIR"
           mkdir -p "$WHEEL_DIR/sdist_src"
-          python -m pip wheel --no-deps --no-build-isolation --wheel-dir "$WHEEL_DIR/direct" . >/dev/null || true
           python -c "import sys; from setuptools import build_meta; build_meta.build_sdist(sys.argv[1])" "$WHEEL_DIR"
           tar -xzf "$WHEEL_DIR"/*.tar.gz -C "$WHEEL_DIR/sdist_src"
           SDIST_SRC=$(find "$WHEEL_DIR/sdist_src" -mindepth 1 -maxdepth 1 -type d | head -n 1)
@@ -133,6 +134,7 @@ jobs:
         shell: pwsh
         run: |
           python -W error::RuntimeWarning -m DefFileGenerator.main --version
+          python scripts/dev_actions.py repo-hygiene
           python scripts/verify_web_dom.py
           node tests/interface_frontend_contracts.js web/static/app.js
           python scripts/validate_production.py

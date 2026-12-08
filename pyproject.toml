@@ -64,6 +64,11 @@ web = ["static/*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+markers = [
+  "slow: long-running catalog or full-file regression tests",
+  "catalog: tests scanning the canonical production/ catalog",
+  "live_share: tests requiring optional external manufacturer shares or env-configured PDFs",
+]
 
 [tool.ruff]
 target-version = "py311"
