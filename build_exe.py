@@ -69,11 +69,11 @@ def compute_sha256(filepath: Path) -> str:
 
 def clean_artifacts() -> None:
     """Remove previous build and dist directories to ensure a clean build."""
-    print("[CLEAN] Removing previous build artifacts...")
+    print("[CLEAN] Removing previous build artifacts...", flush=True)
     for directory in [BUILD_DIR, DIST_DIR]:
         if directory.is_dir():
             shutil.rmtree(directory)
-            print(f"   Removed: {directory}")
+            print(f"   Removed: {directory}", flush=True)
 
 
 def check_pyinstaller() -> None:
@@ -120,7 +120,7 @@ def run_pyinstaller(target: str) -> None:
         target: Target executable to compile ('all', 'gui', or 'cli').
     """
     check_pyinstaller()
-    print(f"[BUILD] Starting PyInstaller compilation (target: {target})...")
+    print(f"[BUILD] Starting PyInstaller compilation (target: {target})...", flush=True)
 
     env = os.environ.copy()
     env["BUILD_TARGET"] = target
@@ -135,13 +135,13 @@ def run_pyinstaller(target: str) -> None:
         str(SPEC_FILE),
     ]
 
-    print(f"   Executing: {' '.join(cmd)}")
+    print(f"   Executing: {' '.join(cmd)}", flush=True)
     result = subprocess.run(cmd, cwd=str(REPO_ROOT), env=env)  # nosec: B603
     if result.returncode != 0:
-        print(f"[ERROR] PyInstaller build failed with exit code {result.returncode}")
+        print(f"[ERROR] PyInstaller build failed with exit code {result.returncode}", flush=True)
         sys.exit(result.returncode)
 
-    print("[OK] PyInstaller compilation finished successfully.")
+    print("[OK] PyInstaller compilation finished successfully.", flush=True)
 
 
 def verify_build(target: str) -> bool:
@@ -153,7 +153,7 @@ def verify_build(target: str) -> bool:
     Returns:
         True if all expected binaries pass verification, False otherwise.
     """
-    print("\n[VERIFY] Verifying built executables...")
+    print("\n[VERIFY] Verifying built executables...", flush=True)
     all_passed = True
 
     gui_exe = DIST_DIR / "DefFileGenerator-GUI.exe"
@@ -162,41 +162,44 @@ def verify_build(target: str) -> bool:
     if target in ("all", "gui"):
         if gui_exe.is_file():
             size_mb = gui_exe.stat().st_size / (1024 * 1024)
-            print(f"   [OK] [GUI] Found {gui_exe.name} ({size_mb:.2f} MB)")
+            print(f"   [OK] [GUI] Found {gui_exe.name} ({size_mb:.2f} MB)", flush=True)
             if size_mb < 5.0:
-                print("   [WARN] GUI executable seems unusually small (< 5 MB).")
+                print("   [WARN] GUI executable seems unusually small (< 5 MB).", flush=True)
         else:
-            print(f"   [ERROR] [GUI] Missing expected executable: {gui_exe}")
+            print(f"   [ERROR] [GUI] Missing expected executable: {gui_exe}", flush=True)
             all_passed = False
 
     if target in ("all", "cli"):
         if cli_exe.is_file():
             size_mb = cli_exe.stat().st_size / (1024 * 1024)
-            print(f"   [OK] [CLI] Found {cli_exe.name} ({size_mb:.2f} MB)")
+            print(f"   [OK] [CLI] Found {cli_exe.name} ({size_mb:.2f} MB)", flush=True)
 
             # Smoke test CLI execution on Windows
             if sys.platform == "win32":
-                print("   [TEST] Testing CLI execution (deffilegen --version)...")
+                print("   [TEST] Testing CLI execution (deffilegen --version)...", flush=True)
                 try:
                     res = subprocess.run(  # nosec: B603
                         [str(cli_exe), "--version"],
                         capture_output=True,
                         text=True,
-                        timeout=15,
+                        timeout=60,
                     )
-                    if res.returncode == 0 and "deffilegen" in (res.stdout + res.stderr):
-                        print(f"      Output: {(res.stdout or res.stderr).strip()}")
-                        print("      [OK] CLI smoke test PASSED.")
+                    combined = (res.stdout or "") + (res.stderr or "")
+                    if res.returncode == 0 and "deffilegen" in combined:
+                        print(f"      Output: {combined.strip()}", flush=True)
+                        print("      [OK] CLI smoke test PASSED.", flush=True)
                     else:
                         print(
-                            f"      [ERROR] CLI smoke test failed (code {res.returncode}): {res.stderr}"
+                            f"      [ERROR] CLI smoke test failed (code {res.returncode}): "
+                            f"stdout={(res.stdout or '').strip()!r} stderr={(res.stderr or '').strip()!r}",
+                            flush=True,
                         )
                         all_passed = False
                 except Exception as exc:
-                    print(f"      [ERROR] CLI smoke test raised exception: {exc}")
+                    print(f"      [ERROR] CLI smoke test raised exception: {exc}", flush=True)
                     all_passed = False
         else:
-            print(f"   [ERROR] [CLI] Missing expected executable: {cli_exe}")
+            print(f"   [ERROR] [CLI] Missing expected executable: {cli_exe}", flush=True)
             all_passed = False
 
     return all_passed

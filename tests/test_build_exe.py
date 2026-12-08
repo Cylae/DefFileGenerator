@@ -135,3 +135,35 @@ def test_spec_covers_all_runtime_modules_and_assets() -> None:
     assert "lxml" in content
     assert "pydantic" in content
     assert 'web", "static"' in content or "web/static" in content
+
+
+def test_verify_build_cli_smoke_timeout_and_diagnostics(tmp_path: Path, capsys) -> None:
+    """Verify verify_build('cli') uses timeout >= 60s and reports both stdout and stderr."""
+    sys.path.insert(0, str(REPO_ROOT))
+    import subprocess
+
+    import build_exe
+
+    cli_exe = tmp_path / "deffilegen.exe"
+    cli_exe.write_bytes(b"MZ" + b"\x00" * 1024)
+
+    fake_proc = subprocess.CompletedProcess(
+        args=[str(cli_exe), "--version"],
+        returncode=2,
+        stdout="partial stdout banner",
+        stderr="missing hidden import error",
+    )
+
+    with (
+        patch.object(build_exe, "DIST_DIR", tmp_path),
+        patch.object(build_exe.sys, "platform", "win32"),
+        patch.object(build_exe.subprocess, "run", return_value=fake_proc) as mock_run,
+    ):
+        passed = build_exe.verify_build("cli")
+
+    assert passed is False
+    mock_run.assert_called_once()
+    assert mock_run.call_args.kwargs.get("timeout", 0) >= 60
+    captured = capsys.readouterr()
+    assert "partial stdout banner" in captured.out
+    assert "missing hidden import error" in captured.out
