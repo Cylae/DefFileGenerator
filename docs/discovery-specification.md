@@ -7,7 +7,7 @@ The existing CLI and Web Studio support manual documents and lookups against the
 
 **Status**: DESIGN-ONLY (Offline scaffold exists in `DefFileGenerator/discovery/`; live online discovery & OCR activation pending explicit user authorization)  
 **Target Systems**: WebdynSunPM (`.csv`), WebdynSun Classic (`.ini`)  
-**Core Language**: Python 3.10+ / FastAPI / Pydantic v2  
+**Core Language**: Python 3.11+ / FastAPI / Pydantic v2
 
 ---
 
@@ -26,7 +26,7 @@ The objective of the **Autonomous Modbus Discovery & Definition Generation** eng
 | Subsystem | Existing Repository Asset | Reusability Assessment | Required Additions / Gaps |
 | :--- | :--- | :--- | :--- |
 | **Identity Resolution** | `DefFileGenerator/discovery/identity_resolver.py`, `knowledge_miner.infer_equipment_type` | **Partial (45%)** — Basic brand/model parser and curated equipment taxonomy exist. | **Missing**: Hardware revision / firmware range matcher, gateway vs. inverter/dongle separation, multi-candidate `AMBIGUOUS_MODEL` interactive disambiguator. |
-| **Source Discovery** | `DefFileGenerator/discovery/source_discovery.py`, `production/<Mfg>/<Range>/sources/` | **Low (20%)** — Curated portal mapping exists offline; manufacturer sources organized per range. | **Missing**: Configurable live search API adapter, supersession/revision ranking, unauthorized crawler guard, domain ownership proof. |
+| **Source Discovery** | `DefFileGenerator/discovery/source_discovery.py`, `sources/<Manufacturer>/` | **Low (20%)** — Curated portal mapping exists offline. Manufacturer documents live in the central archive. | **Missing**: Configurable live search API adapter, supersession/revision ranking, unauthorized crawler guard, domain ownership proof. |
 | **Controlled Retrieval** | `DefFileGenerator/discovery/document_fetcher.py`, `web.app._save_upload` | **Medium (55%)** — SSRF IP validation and bounded byte caps exist in scaffold. | **Missing**: Live socket IP pinning against DNS-rebinding TOCTOU, bounded streaming decompression ratio guard, retry/backoff/cancellation budgets. |
 | **Document Ingestion** | `extractor.py`, `pdf_parser.py`, `excel_modbus_extractor.py`, `discovery/document_extractor.py` | **High (75%)** — Solid table extraction for PDF, Excel, CSV, XML, JSON. | **Missing**: OCR backend (`pytesseract`/`surya-ocr` not installed), HTML table scraper, merged-cell/footnote provenance, optional bounded LLM verification. |
 | **Register Normalization**| `def_gen.Generator.process_rows`, `discovery/register_normalizer.py` | **Medium (60%)** — Address parsing, type synonyms, basic scaling & canonical models exist. | **Missing**: Explicit disposition reconciliation ledger, separation of source facts vs. derived profile defaults, strict unknown vs. zero distinction. |

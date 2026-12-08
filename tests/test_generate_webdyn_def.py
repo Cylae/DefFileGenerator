@@ -295,16 +295,16 @@ class TestGenerateWebdynDef(unittest.TestCase):
                 os.remove(warn_csv)
 
     def test_main_demo_mode(self):
-        # When fewer than 5 arguments are provided, main should run the demo mode
+        # With no arguments, main runs the demo mode.
         from generate_webdyn_def import main
 
         test_args = ["generate_webdyn_def.py"]
         with patch.object(sys, "argv", test_args):
-            with patch("sys.exit") as mock_exit:
+            with self.assertRaises(SystemExit) as exit_result:
                 main()
-                mock_exit.assert_called_with(0)
-                self.assertTrue(os.path.exists("sample_register_map.csv"))
-                self.assertTrue(os.path.exists("sample_output_definition.csv"))
+        self.assertEqual(exit_result.exception.code, 0)
+        self.assertTrue(os.path.isfile("sample_register_map.csv"))
+        self.assertTrue(os.path.isfile("sample_output_definition.csv"))
 
     def test_main_with_arguments(self):
         from generate_webdyn_def import main

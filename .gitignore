@@ -8,6 +8,7 @@ venv/
 .env
 
 # Test, coverage and tooling
+node_modules/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -32,6 +33,9 @@ dist/
 .worktrees/
 
 # Runtime caches, history stores, temp files, and generated output directories
+/Definitions/
+/stress_test_data/
+/production/**/sources/
 generated_definitions/
 tagged_definitions/
 definitions_history/
@@ -42,6 +46,7 @@ scratch/
 *.log
 *.tmp
 *.bak
+*.orig
 *.swp
 ~$*
 

@@ -18,23 +18,6 @@ class TestCoverageWave13(unittest.TestCase):
     def setUp(self):
         self.client = TestClient(app)
 
-    def test_generate_webdyn_def_main_demo(self):
-        """Test generate_webdyn_def.main() when no args provided (demo mode)."""
-        with tempfile.TemporaryDirectory() as tmpdir:
-            orig_cwd = os.getcwd()
-            os.chdir(tmpdir)
-            try:
-                with patch.object(sys, "argv", ["generate_webdyn_def.py"]):
-                    with self.assertRaises(SystemExit) as cm:
-                        generate_webdyn_def.main()
-                    self.assertEqual(cm.exception.code, 0)
-                self.assertTrue(os.path.exists(os.path.join(tmpdir, "sample_register_map.csv")))
-                self.assertTrue(
-                    os.path.exists(os.path.join(tmpdir, "sample_output_definition.csv"))
-                )
-            finally:
-                os.chdir(orig_cwd)
-
     def test_generate_webdyn_def_main_args(self):
         """Test generate_webdyn_def.main() with positional args."""
         with tempfile.TemporaryDirectory() as tmpdir:

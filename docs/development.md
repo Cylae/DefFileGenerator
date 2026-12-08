@@ -51,6 +51,20 @@ When the operating-system temporary directory is unavailable, use a writable wor
 
 The wheel includes `generate_webdyn_def` and `doc_to_webdyn`, the CLI entry points, and web runtime assets. Validate imports from an installed wheel outside the source tree when changing package discovery; editable installs alone can conceal missing modules.
 
+### Lightweight checkout
+
+Start a new checkout for work on the application code. The partial clone keeps the branch's commit history and downloads file contents as they are needed. Sparse checkout keeps large data directories out of the working tree until you request them.
+
+```bash
+git clone --filter=blob:none --sparse --single-branch https://github.com/Cylae/DefFileGenerator.git
+cd DefFileGenerator
+git sparse-checkout set DefFileGenerator web docs examples scripts tests .agent .github .githooks
+```
+
+Fetch one manufacturer's source directory with `git sparse-checkout add sources/FoxESS`. Run `git sparse-checkout disable` before catalog maintenance, the full test suite, or the repository hygiene check. Those checks use the entire inventory, including `sources/` and `production/`.
+
+The source archive accounts for most of a complete checkout. Git also retains the contents of earlier commits, including retired artifacts. A cleanup commit updates the files in the current tree. Partial clones download historical file contents on demand.
+
 ---
 
 ## 🛡️ Testing Strategy

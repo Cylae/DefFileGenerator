@@ -545,7 +545,7 @@ def render(csv_path: Path, output: Path) -> None:
         draw.text((470, 574 + idx * 24), line, fill="#334155", font=font(14))
     draw.text(
         (470, 650),
-        "Ref: docs/WIRING_DIAGRAMS_CATALOG.md",
+        "Ref: docs/wiring-guide.md",
         fill="#1d4ed8",
         font=font(12, True),
     )
@@ -585,7 +585,7 @@ def main() -> int:
         ),
         "",
         "For high-resolution 2800×1640 CAD pinout plates (21 sheets), see "
-        "[docs/WIRING_DIAGRAMS_CATALOG.md](../../WIRING_DIAGRAMS_CATALOG.md).",
+        "[wiring guide](https://github.com/Cylae/DefFileGenerator/blob/main/docs/wiring-guide.md).",
         "",
     ]
     for csv_path in files:

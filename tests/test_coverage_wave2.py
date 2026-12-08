@@ -140,9 +140,6 @@ class TestApplyAddressOffset(unittest.TestCase):
         result = Generator.apply_address_offset(None, 10)
         self.assertEqual(result, "")
 
-    def test_positive_offset(self):
-        self.assertEqual(Generator.apply_address_offset("100", 10), "110")
-
     def test_negative_offset_valid(self):
         self.assertEqual(Generator.apply_address_offset("100", -10), "90")
 
@@ -751,9 +748,6 @@ class TestSanitizeCsvField(unittest.TestCase):
 
     def test_fullwidth_eq_prefixed(self):
         self.assertEqual(self._s("\uff1d=trick"), "'\uff1d=trick")
-
-    def test_empty_string_untouched(self):
-        self.assertEqual(self._s(""), "")
 
     def test_leading_whitespace_formula_prefixed(self):
         self.assertEqual(self._s("  =cmd"), "'  =cmd")

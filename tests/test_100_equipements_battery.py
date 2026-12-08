@@ -21,27 +21,18 @@ from __future__ import annotations
 
 import csv
 import os
-import sys
 import tempfile
-import time
-from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 import pytest
 
-# Ensure project root is available on sys.path
-REPO_ROOT = Path(__file__).resolve().parent.parent
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+from DefFileGenerator.def_gen import Generator, GeneratorConfig, run_generator
+from DefFileGenerator.extractor import Extractor
+from DefFileGenerator.io_utils import find_definition_file
+from DefFileGenerator.project_layout import PROJECT_LAYOUT
 
-from DefFileGenerator.def_gen import Generator, GeneratorConfig, run_generator  # noqa: E402
-from DefFileGenerator.extractor import Extractor  # noqa: E402
-from DefFileGenerator.io_utils import find_definition_file  # noqa: E402
-from DefFileGenerator.project_layout import PROJECT_LAYOUT  # noqa: E402
-
-DEFINITIONS_DIR = REPO_ROOT / "production"
+DEFINITIONS_DIR = PROJECT_LAYOUT.production
 
 
 def count_csv_registers(filepath: str | Path) -> int:
@@ -322,7 +313,7 @@ def test_equipment_profile(item: EquipmentItem) -> None:
     Validates an individual equipment definition file against Apollo-Standard contracts.
 
     Verifies:
-      1. File existence and non-empty size in Definitions/
+      1. File existence and non-empty size in production/
       2. First-line header metadata (Protocol, Category, Manufacturer, Model)
       3. Modbus register row invariants (address bounds, length >= 1, valid types, finite mul)
       4. Webdyn schema validation via Generator.validate_csv_detailed
@@ -710,107 +701,3 @@ def test_battery_diversity_and_totals() -> None:
     assert total_registers >= 18000, (
         f"Expected >= 18,000 registers across catalog, verified {total_registers}"
     )
-
-
-# =============================================================================
-# STANDALONE BENCHMARK & REPORTING RUNNER
-# =============================================================================
-
-
-def run_benchmark_and_generate_report() -> None:
-    """Runs all 100+ equipment tests sequentially, measures latency, and outputs a Markdown audit."""
-    print("=" * 80)
-    print("APOLLO-STANDARD 100+ INDUSTRIAL EQUIPMENT VALIDATION BATTERY")
-    print("=" * 80)
-
-    start_total = time.perf_counter()
-    results: list[dict[str, Any]] = []
-
-    print(
-        f"{'Idx':<4} | {'Category':<10} | {'Manufacturer':<16} | {'Model':<24} | {'Regs':<6} | {'Status':<6} | {'Time (ms)'}"
-    )
-    print("-" * 80)
-
-    for idx, item in enumerate(EQUIPMENT_CATALOG, start=1):
-        t0 = time.perf_counter()
-        file_path = find_definition_file(DEFINITIONS_DIR, item.file_name)
-        status = "PASS"
-        regs = 0
-        try:
-            regs = count_csv_registers(file_path)
-            test_equipment_profile(item)
-        except Exception as e:
-            status = f"FAIL ({e})"
-
-        elapsed_ms = (time.perf_counter() - t0) * 1000
-        results.append(
-            {
-                "idx": idx,
-                "category": item.category,
-                "manufacturer": item.manufacturer,
-                "model": item.model,
-                "file": item.file_name,
-                "registers": regs,
-                "status": status,
-                "time_ms": elapsed_ms,
-            }
-        )
-        print(
-            f"{idx:<4} | {item.category:<10} | {item.manufacturer:<16} | {item.model[:24]:<24} | {regs:<6} | {status:<6} | {elapsed_ms:6.2f}"
-        )
-
-    total_time = time.perf_counter() - start_total
-    passed = sum(1 for r in results if r["status"] == "PASS")
-    total_regs = sum(r["registers"] for r in results)
-
-    print("=" * 80)
-    print(
-        f"BENCHMARK COMPLETE: {passed}/{len(results)} PASSED in {total_time:.2f}s ({total_regs:,} registers verified)"
-    )
-    print("=" * 80)
-
-    # Generate Markdown Report
-    report_path = REPO_ROOT / "docs" / "audit" / "BATTERY_100_EQUIPMENTS_REPORT.md"
-    report_path.parent.mkdir(parents=True, exist_ok=True)
-
-    with open(report_path, "w", encoding="utf-8") as f:
-        f.write("# Apollo-Standard 100+ Industrial Equipment Battery Report\n\n")
-        f.write(f"- **Execution Date**: {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
-        f.write(f"- **Total Equipments Tested**: {len(results)}\n")
-        f.write(
-            f"- **Total Distinct Manufacturers**: {len({r['manufacturer'] for r in results})}\n"
-        )
-        f.write(f"- **Total Registers Verified**: {total_regs:,}\n")
-        f.write(f"- **Pass Rate**: {passed}/{len(results)} ({passed / len(results) * 100:.1f}%)\n")
-        f.write(f"- **Cumulative Execution Time**: {total_time:.2f} seconds\n")
-        f.write(
-            f"- **Average Verification Latency**: {total_time / len(results) * 1000:.2f} ms / equipment\n\n"
-        )
-
-        f.write("## 1. Equipment Category Breakdown\n\n")
-        f.write("| Category | Models Tested | Total Registers |\n")
-        f.write("| :--- | :---: | :---: |\n")
-        cat_models: dict[str, int] = defaultdict(int)
-        cat_regs: dict[str, int] = defaultdict(int)
-        for r in results:
-            cat_models[r["category"]] += 1
-            cat_regs[r["category"]] += r["registers"]
-        for cat in sorted(cat_models):
-            f.write(f"| **{cat}** | {cat_models[cat]} | {cat_regs[cat]:,} |\n")
-
-        f.write("\n## 2. Detailed Equipment Test Ledger\n\n")
-        f.write(
-            "| # | Category | Manufacturer | Model | Registers | Verification Latency | Status |\n"
-        )
-        f.write("| :-: | :--- | :--- | :--- | -: | -: | :-: |\n")
-        for r in results:
-            f.write(
-                f"| {r['idx']} | {r['category']} | {r['manufacturer']} | {r['model']} | "
-                f"{r['registers']} | {r['time_ms']:.2f} ms | `{r['status']}` |\n"
-            )
-
-    print(f"\nReport generated successfully: {report_path}")
-
-
-if __name__ == "__main__":
-    run_benchmark_and_generate_report()

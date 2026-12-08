@@ -35,11 +35,13 @@ The [project layout module](../DefFileGenerator/project_layout.py) resolves repo
 
 The canonical catalog layout is `production/<Manufacturer>/<Range>/`, containing `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json`. Published historical profiles keep their original filenames in paired `Legacy_*` ranges and remain distinct during source refresh and Generic consolidation.
 
-The top-level `sources/<Manufacturer>/` archive holds deduplicated manufacturer source documents (zero duplicate SHA-256 blobs and zero EOL-only duplicate text files) indexed by `sources/MANIFEST.json`, `sources/README.md`, and `production/SOURCES.md`. The shared network location `\\WDN-FILES.WEBDYN.COM` is read-only. Temporary generated files, logs, and caches belong outside versioned directories. [Source archive](../sources/README.md) · [Production sources index](../production/SOURCES.md)
+Store each manufacturer document once under `sources/<Manufacturer>/`. SHA-256 identifies the original archived bytes in `sources/MANIFEST.json`. The source and production indexes link to that copy, including when several ranges use the same manual. The shared network location `\\WDN-FILES.WEBDYN.COM` is read-only. [Source archive](../sources/README.md) · [Production sources index](../production/SOURCES.md)
 
 `production/` is the single canonical catalog for publication. Regenerate `production/README.md` and `production/CATALOG.json` with `python scripts/generate_definitions_catalog.py --production`. The Web Studio scans `production/` and identifies each entry by its library source and relative path. [Production catalog](../production/README.md)
 
 Range `VERSIONS.json` files record per-output SHA-256 hashes and semantic version history. Optional local content-addressed snapshots can be managed with `deffilegen commit` / `history` / `diff` / `restore` (ignored `definitions_history/` by default).
+
+Keep small, intentional sample inputs in `examples/` or `tests/fixtures/`. Tests can read the canonical archive and should generate large synthetic inputs and output files in temporary directories. The Web Studio serves the published wiring plates from `docs/images/`. Generated per-range diagrams under `docs/images/ranges/`, maintenance reports, logs, caches, virtual environments, and editor settings are local artifacts. [Repository ignore rules](../.gitignore)
 
 ## Validation and release
 
@@ -47,6 +49,6 @@ Range `VERSIONS.json` files record per-output SHA-256 hashes and semantic versio
 - The WebdynSun encoder groups contiguous reads within a 32-unit coalescing limit. A supported individual value may use a larger request. The verifier enforces a 125-unit request-count ceiling and checks the full request span against the address space. [WebdynSun converter](../DefFileGenerator/webdynsun_ini.py)
 - Review the CSV and INI against the model, register space, scaling, firmware and source evidence before publication. Structural validation addresses the serialized format; [the wiring guide](wiring-guide.md) documents physical deployment rules and field adapters.
 - The [discovery specification](discovery-specification.md) documents the offline scaffold, constraints, and roadmap in `DefFileGenerator/discovery/`.
-- Repository hygiene (`python scripts/dev_actions.py repo-hygiene` and `.githooks/pre-commit`) enforces SSOT source deduplication, zero tracked ignored/temporary files, per-directory size caps (`<= 100 KiB` in `tests/`, `<= 512 KiB` code/docs/scripts, `<= 2 MiB` production definitions, `<= 25 MiB` hard cap), zero binary fixtures in `tests/`, and clean test structure.
+- `python scripts/dev_actions.py repo-hygiene` checks the repository's tracked files against its source deduplication, artifact, size, and test rules. The pre-commit hook uses `--staged` to check the versions selected for the commit. [Pre-commit hook](../.githooks/pre-commit)
 
 Tests live under [`tests/`](../tests/). CI runs lint, formatting, type checks, catalog integrity, security scans, and the test suite. [CI workflows guide](ci-workflows.md) · [CI workflow](../.github/workflows/ci.yml)

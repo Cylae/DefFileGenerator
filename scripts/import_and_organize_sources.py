@@ -5,7 +5,7 @@ Ingests, organizes, and cryptographically indexes official equipment manufacture
 
 Reads source documents from \\WDN-FILES.WEBDYN.COM\\Support\\Equipementiers\\ (READ-ONLY)
 and local directories, and organizes them into:
-    sources/<Manufacturer>/<Category>/<Model_or_Family>/<Filename>
+    sources/<Manufacturer>/<Filename>
 
 Generates:
     - sources/MANIFEST.json (cryptographic SHA-256 ledger)
@@ -13,25 +13,29 @@ Generates:
     - production/SOURCES.md (cross-reference mapping to definition files)
 """
 
+import argparse
 import hashlib
 import json
 import os
 import re
-import shutil
+import subprocess
 import sys
+import tempfile
 from datetime import UTC, datetime
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 WORKSPACE_DIR = Path(__file__).resolve().parents[1]
 if str(WORKSPACE_DIR) not in sys.path:
     sys.path.insert(0, str(WORKSPACE_DIR))
 
-from DefFileGenerator.io_utils import iter_definition_csvs  # noqa: E402
+from DefFileGenerator.io_utils import iter_definition_csvs, staged_text_output  # noqa: E402
 from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
 
 SOURCES_DIR = ProjectLayout(WORKSPACE_DIR).sources
 PRODUCTION_DIR = ProjectLayout(WORKSPACE_DIR).production
 NETWORK_SHARE = Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers")
+MAX_SOURCE_BYTES = 25 * 1024 * 1024
+TEXT_SOURCE_EXTENSIONS = {".xml", ".csv", ".txt", ".json", ".html", ".htm", ".md", ".tsv", ".ini"}
 
 # Mapping configuration: (Network Relative Path, Local Relative Destination under sources/)
 SOURCES_MAPPING = [
@@ -528,53 +532,100 @@ MFG_PROTOCOL_METADATA = {
 }
 
 
-def sha256_file(filepath: Path) -> str:
-    """Compute SHA-256 hash of a file."""
-    h = hashlib.sha256()
-    with open(filepath, "rb") as f:
-        while chunk := f.read(65536):
-            h.update(chunk)
-    return h.hexdigest()
+def _read_source(path: Path) -> bytes:
+    with path.open("rb") as handle:
+        content = handle.read(MAX_SOURCE_BYTES + 1)
+    if len(content) > MAX_SOURCE_BYTES:
+        raise ValueError(f"Source exceeds the 25 MiB archive limit: {path.name}")
+    return content
 
 
-def copy_sources():
-    """Copy files safely from network share into local sources/ repository."""
+def _source_fingerprints(path: Path, content: bytes) -> list[tuple[str, str]]:
+    fingerprints = [("sha256", hashlib.sha256(content).hexdigest())]
+    if path.suffix.lower() in TEXT_SOURCE_EXTENSIONS:
+        fingerprints.append(
+            ("lf-sha256", hashlib.sha256(content.replace(b"\r\n", b"\n")).hexdigest())
+        )
+    return fingerprints
+
+
+def _publish_source(destination: Path, content: bytes) -> None:
+    """Publish the complete file without replacing an existing source."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".source-") as staging:
+        staged = Path(staging) / "payload.tmp"
+        with staged.open("wb") as handle:
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.link(staged, destination)
+
+
+def copy_sources() -> bool:
+    """Import distinct sources from the read-only network share into the checkout."""
+    if os.environ.get("ENABLE_NETWORK_SHARE_TESTS") != "1":
+        print("[SKIP] Network share sync disabled (set ENABLE_NETWORK_SHARE_TESTS=1 to enable).")
+        return True
     print("=== STEP 1: Copying source files from network share (READ-ONLY) ===")
+    if not NETWORK_SHARE.is_dir():
+        print("[FAIL] Network source archive is unavailable.", file=sys.stderr)
+        return False
+
+    archive = SOURCES_DIR.resolve()
+    if archive != WORKSPACE_DIR.resolve() / "sources":
+        raise ValueError("The source archive must stay within the checkout at sources/.")
+    fingerprints: set[tuple[str, str]] = set()
+    for path in archive.rglob("*"):
+        if path.parent == archive or path.name.startswith("~$") or path.suffix == ".tmp":
+            continue
+        if path.is_file():
+            if not path.resolve().is_relative_to(archive):
+                raise ValueError(f"Source path escapes the archive: {path.relative_to(archive)}")
+            fingerprints.update(_source_fingerprints(path, _read_source(path)))
+
     copied = 0
     already_present = 0
     failed = 0
-
-    if os.environ.get("ENABLE_NETWORK_SHARE_TESTS") != "1":
-        print("[SKIP] Network share sync disabled (set ENABLE_NETWORK_SHARE_TESTS=1 to enable).")
-        return
-    if not NETWORK_SHARE.exists():
-        print(f"[SKIP] Network share unreachable: {NETWORK_SHARE}")
-        return
-
     for net_rel, local_dest in SOURCES_MAPPING:
-        src_path = NETWORK_SHARE / net_rel
-        dest_dir = SOURCES_DIR / local_dest
-        dest_dir.mkdir(parents=True, exist_ok=True)
-        dest_file = dest_dir / src_path.name
-
-        if not src_path.exists():
-            print(f"[ERROR] Network source does not exist: {src_path}")
-            failed += 1
-            continue
-
-        if dest_file.exists() and dest_file.stat().st_size == src_path.stat().st_size:
-            already_present += 1
-            continue
-
         try:
-            shutil.copy2(src_path, dest_file)
-            copied += 1
-            print(f"[COPIED] {src_path.name} -> {local_dest}/")
-        except Exception as e:
-            print(f"[FAIL] {src_path.name}: {e}")
-            failed += 1
+            relative_source = PureWindowsPath(net_rel)
+            local_path = Path(local_dest)
+            if relative_source.anchor or ".." in relative_source.parts or not relative_source.name:
+                raise ValueError(f"Invalid network source path: {net_rel}")
+            if local_path.anchor or ".." in local_path.parts or not local_path.parts:
+                raise ValueError(f"Invalid local source destination: {local_dest}")
+            if relative_source.name.startswith("~$"):
+                raise ValueError(f"Office lockfile cannot be imported: {relative_source.name}")
 
-    print(f"Summary: {copied} copied, {already_present} already up-to-date, {failed} failed.")
+            source = NETWORK_SHARE.joinpath(*relative_source.parts)
+            destination = archive / local_path.parts[0] / source.name
+            if not destination.parent.resolve().is_relative_to(archive):
+                raise ValueError(f"Source destination escapes the archive: {local_dest}")
+            raw = _read_source(source)
+            keys = _source_fingerprints(source, raw)
+            if fingerprints.intersection(keys):
+                already_present += 1
+                continue
+
+            try:
+                _publish_source(destination, raw)
+            except FileExistsError:
+                if not destination.resolve().is_relative_to(archive) or not set(keys).intersection(
+                    _source_fingerprints(destination, _read_source(destination))
+                ):
+                    raise ValueError(
+                        f"Different source already exists at {destination.relative_to(archive)}"
+                    ) from None
+                already_present += 1
+            else:
+                copied += 1
+                print(f"[COPIED] {destination.relative_to(archive).as_posix()}")
+            fingerprints.update(keys)
+        except (OSError, ValueError) as error:
+            print(f"[FAIL] {net_rel}: {error}", file=sys.stderr)
+            failed += 1
+    print(f"Summary: {copied} copied, {already_present} already archived, {failed} failed.")
+    return failed == 0
 
 
 _PROVENANCE_STOPWORDS = frozenset(
@@ -755,7 +806,8 @@ def scan_and_index_sources():
     viewer_asset_dirs = {"images", "scripts", "licence"}
     dyness_path = ProjectLayout(WORKSPACE_DIR).dyness_protocol
     dyness_resolved = dyness_path.resolve() if dyness_path.exists() else None
-    seen_shas: set[str] = set()
+    seen_sources: dict[tuple[str, str], str] = {}
+    dyness_content: bytes | None = None
 
     for root, dirs, files in os.walk(SOURCES_DIR):
         dirs[:] = sorted(d for d in dirs if d not in viewer_asset_dirs)
@@ -772,9 +824,18 @@ def scan_and_index_sources():
                 continue
 
             file_path = Path(root) / f
-            if dyness_resolved is not None and file_path.resolve() == dyness_resolved:
-                continue
             rel_path = file_path.relative_to(WORKSPACE_DIR).as_posix()
+            raw = _read_source(file_path)
+            fingerprints = _source_fingerprints(file_path, raw)
+            for fingerprint in fingerprints:
+                if fingerprint in seen_sources:
+                    raise ValueError(
+                        f"Duplicate source: {rel_path} matches {seen_sources[fingerprint]}"
+                    )
+                seen_sources[fingerprint] = rel_path
+            if dyness_resolved is not None and file_path.resolve() == dyness_resolved:
+                dyness_content = raw
+                continue
 
             # Determine manufacturer, category, model
             if len(parts) >= 3:
@@ -790,12 +851,7 @@ def scan_and_index_sources():
                 category = "Protocol"
                 model = os.path.splitext(f)[0]
 
-            # Compute hash and size (deduplicated)
-            sha = sha256_file(file_path)
-            if sha in seen_shas:
-                continue
-            seen_shas.add(sha)
-            size = file_path.stat().st_size
+            sha = fingerprints[0][1]
 
             # ID generation
             mfg_code = mfg[:3].upper()
@@ -837,18 +893,17 @@ def scan_and_index_sources():
                 "filename": f,
                 "relative_path": rel_path,
                 "file_format": ext[1:].upper(),
-                "size_bytes": size,
+                "size_bytes": len(raw),
                 "sha256": sha,
                 "protocol_details": proto_meta,
                 "models_covered": [model.replace("_", " ")],
                 "definitions_generated": defs,
-                "indexed_at": datetime.now(UTC).isoformat(),
             }
             documents.append(doc_entry)
 
     # The Dyness generator consumes this CSV directly from the manuals archive.
-    dyness = ProjectLayout(WORKSPACE_DIR).dyness_protocol
-    if dyness.is_file():
+    dyness = dyness_path
+    if dyness_content is not None:
         dyness_defs = sorted(mfg_to_files.get("dyness", [])) or [
             "BAT_Dyness_DH_Series_Generic.csv",
         ]
@@ -862,8 +917,8 @@ def scan_and_index_sources():
                 "filename": dyness.name,
                 "relative_path": dyness.relative_to(WORKSPACE_DIR).as_posix(),
                 "file_format": "CSV",
-                "size_bytes": dyness.stat().st_size,
-                "sha256": sha256_file(dyness),
+                "size_bytes": len(dyness_content),
+                "sha256": hashlib.sha256(dyness_content).hexdigest(),
                 "protocol_details": MFG_PROTOCOL_METADATA.get(
                     "Dyness",
                     {
@@ -876,7 +931,6 @@ def scan_and_index_sources():
                 ),
                 "models_covered": ["DH200Y", "DH200F", "DH100F"],
                 "definitions_generated": dyness_defs,
-                "indexed_at": datetime.now(UTC).isoformat(),
             }
         )
 
@@ -885,24 +939,61 @@ def scan_and_index_sources():
         key=lambda d: (d["manufacturer"], d["category"], d["range_or_family"], d["filename"])
     )
 
+    manifest_path = SOURCES_DIR / "MANIFEST.json"
+    try:
+        previous = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, UnicodeDecodeError, json.JSONDecodeError):
+        previous = {}
+    if not isinstance(previous, dict):
+        previous = {}
+    previous_documents = previous.get("documents")
+    previous_by_path = (
+        {
+            doc["relative_path"]: doc
+            for doc in previous_documents
+            if isinstance(doc, dict) and isinstance(doc.get("relative_path"), str)
+        }
+        if isinstance(previous_documents, list)
+        else {}
+    )
+
+    now = datetime.now(UTC).isoformat()
+    for document in documents:
+        old = previous_by_path.get(document["relative_path"], {})
+        old_time = old.get("indexed_at")
+        old_fields = {key: value for key, value in old.items() if key != "indexed_at"}
+        document["indexed_at"] = (
+            old_time if old_fields == document and isinstance(old_time, str) else now
+        )
+
     manifest = {
         "schema_version": "2.0.0",
-        "last_updated": datetime.now(UTC).isoformat(),
+        "last_updated": previous.get("last_updated"),
         "total_documents": len(documents),
         "total_manufacturers": len(set(d["manufacturer"] for d in documents)),
         "documents": documents,
     }
 
-    manifest_path = SOURCES_DIR / "MANIFEST.json"
-    with open(manifest_path, "w", encoding="utf-8", newline="\n") as fp:
-        json.dump(manifest, fp, indent=2, ensure_ascii=False)
-        fp.write("\n")
-    print(f"[MANIFEST] Wrote {len(documents)} documents to {manifest_path.as_posix()}")
+    if manifest != previous or not isinstance(manifest["last_updated"], str):
+        manifest["last_updated"] = now
+        with staged_text_output(str(manifest_path)) as fp:
+            json.dump(manifest, fp, indent=2, ensure_ascii=False)
+            fp.write("\n")
+        print(f"[MANIFEST] Wrote {len(documents)} documents to {manifest_path.as_posix()}")
+    else:
+        print(f"[MANIFEST] {len(documents)} source records are current.")
 
     return documents
 
 
-def generate_documentation(documents: list):
+def _update_documentation(path: Path, content: str) -> None:
+    if not path.is_file() or path.read_text(encoding="utf-8") != content:
+        with staged_text_output(str(path)) as handle:
+            handle.write(content)
+        print(f"[DOCS] Wrote {path.as_posix()}")
+
+
+def generate_documentation(documents: list, *, update_production_readme: bool = True):
     """Generate comprehensive source provenance documentation with portable relative links."""
     print("=== STEP 3: Generating documentation (sources/README.md & production/SOURCES.md) ===")
 
@@ -983,9 +1074,7 @@ def generate_documentation(documents: list):
         )
 
     readme_path = SOURCES_DIR / "README.md"
-    with open(readme_path, "w", encoding="utf-8", newline="\n") as fp:
-        fp.write("\n".join(readme_lines) + "\n")
-    print(f"[README] Wrote {readme_path.as_posix()}")
+    _update_documentation(readme_path, "\n".join(readme_lines) + "\n")
 
     # 2. Generate production/SOURCES.md
     src_lines = [
@@ -1061,13 +1150,11 @@ def generate_documentation(documents: list):
         src_lines.append("")
 
     src_doc_path = PRODUCTION_DIR / "SOURCES.md"
-    with open(src_doc_path, "w", encoding="utf-8", newline="\n") as fp:
-        fp.write("\n".join(src_lines) + "\n")
-    print(f"[SOURCES.MD] Wrote {src_doc_path.as_posix()}")
+    _update_documentation(src_doc_path, "\n".join(src_lines) + "\n")
 
     # 3. Update production/README.md with a clean English Sources & Traceability section
     readme_prod_path = PRODUCTION_DIR / "README.md"
-    if readme_prod_path.exists():
+    if update_production_readme and readme_prod_path.exists():
         prod_readme_content = readme_prod_path.read_text(encoding="utf-8")
 
         sources_section_marker = "## Source Documents & Vendor Traceability"
@@ -1104,18 +1191,55 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
         else:
             updated_content = prod_readme_content.rstrip() + "\n\n" + new_sources_section
 
-        with open(readme_prod_path, "w", encoding="utf-8", newline="\n") as fp:
-            fp.write(updated_content)
-        print(f"[PROD README] Updated {readme_prod_path.as_posix()}")
+        _update_documentation(readme_prod_path, updated_content)
 
 
-def main():
-    print("=== STARTING COMPREHENSIVE SOURCE INGESTION & DOCUMENTATION GENERATION ===")
-    copy_sources()
-    documents = scan_and_index_sources()
-    generate_documentation(documents)
-    print("=== COMPLETED SUCCESSFULLY ===")
+def _require_complete_checkout() -> None:
+    for path in (SOURCES_DIR, PRODUCTION_DIR):
+        if not path.is_dir() or path.resolve() != WORKSPACE_DIR.resolve() / path.name:
+            raise ValueError(
+                f"Catalog refresh requires a local {path.name}/ directory in the checkout."
+            )
+    if not (WORKSPACE_DIR / ".git").exists():
+        return
+
+    result = subprocess.run(
+        ["git", "ls-files", "-t", "-z", "--", "sources", "production"],
+        cwd=WORKSPACE_DIR,
+        check=True,
+        capture_output=True,
+        timeout=30,
+    )
+    for entry in result.stdout.split(b"\0"):
+        if entry:
+            status, _, tracked = entry.partition(b" ")
+            relative = tracked.decode("utf-8")
+            if status == b"S" or not (WORKSPACE_DIR / relative).is_file():
+                raise ValueError(
+                    f"Catalog refresh requires a complete checkout. Restore {relative} first."
+                )
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Index canonical manufacturer sources and documentation."
+    )
+    parser.add_argument(
+        "--index-only",
+        action="store_true",
+        help="Use the local archive without accessing the network share.",
+    )
+    args = parser.parse_args(argv)
+    try:
+        _require_complete_checkout()
+        imported = args.index_only or copy_sources()
+        documents = scan_and_index_sources()
+        generate_documentation(documents, update_production_readme=not args.index_only)
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        print(f"[FAIL] {error}", file=sys.stderr)
+        return 1
+    return 0 if imported else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

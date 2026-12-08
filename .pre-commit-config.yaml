@@ -3,7 +3,7 @@ repos:
     hooks:
       - id: repo-hygiene
         name: DefFileGenerator repository hygiene guard
-        entry: python scripts/dev_actions.py repo-hygiene
+        entry: python scripts/dev_actions.py repo-hygiene --staged
         language: system
         pass_filenames: false
         always_run: true

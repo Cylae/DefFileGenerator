@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -67,6 +68,81 @@ def test_repo_hygiene_passes_on_repo_and_flags_violations(tmp_path: Path) -> Non
     assert "New ad-hoc wave/mission test file disallowed" in joined
     assert "Binary fixture not allowed under tests/" in joined
     assert "blind 'git add -A/.' forbidden" in joined
+
+
+def test_repo_hygiene_checks_staged_contents_and_repository_ignore_rules(tmp_path: Path) -> None:
+    def git(*args: str) -> None:
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True, timeout=15)
+
+    def write(path: str, data: bytes) -> None:
+        target = tmp_path / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+
+    git("init", "--quiet")
+    write(".gitattributes", b"sources/** -text\n")
+    write(".gitignore", b"/local-export.dat\n")
+    write("docs/.gitignore", b"/local-cache.dat\n")
+    write("local-export.dat", b"local export\n")
+    write("docs/local-cache.dat", b"local cache\n")
+    write("sources/Acme/registers.txt", b"source register listing\r\n")
+    write("sources/Acme/manual.pdf", b"sample binary bytes\xff\n")
+    write("docs/register-copy.dat", b"source register listing\n")
+    write("tests/fixtures/manual-copy.dat", b"sample binary bytes\xff\n")
+    workflow = (
+        b"name: Hygiene\npermissions:\n  contents: read\njobs:\n  check:\n"
+        b"    runs-on: ubuntu-latest\n    steps:\n      - run: python "
+    )
+    write(".github/workflows/ci.yml", workflow + b"tests/test_untracked.py\n")
+    git(
+        "add",
+        "-f",
+        "--",
+        ".gitattributes",
+        ".gitignore",
+        ".github/workflows/ci.yml",
+        "docs",
+        "local-export.dat",
+        "sources",
+        "tests/fixtures/manual-copy.dat",
+    )
+
+    write(".gitignore", b"")
+    write("docs/.gitignore", b"")
+    write("docs/register-copy.dat", b"unrelated document\n")
+    write("tests/fixtures/manual-copy.dat", b"unrelated fixture\n")
+    write(".github/workflows/ci.yml", workflow + b"--version\n")
+    write(".github/workflows/local.yml", b"invalid local workflow\n")
+    write("tests/test_untracked.py", b"def test_untracked():\n    assert True\n")
+    write("tests/test_future.py", b"def test_future():\n    assert True\n")
+    git("add", "--intent-to-add", "--", "tests/test_future.py")
+    write(".git/info/exclude", b".github/workflows/ci.yml\n")
+
+    assert dev_actions.audit_repo_hygiene(tmp_path) == []
+    staged = "\n".join(dev_actions.audit_repo_hygiene(tmp_path, staged=True))
+    assert "local-export.dat" in staged
+    assert "docs/local-cache.dat" in staged
+    assert "EOL-only duplicate of archived source: docs/register-copy.dat" in staged
+    assert "Duplicate of archived source: tests/fixtures/manual-copy.dat" in staged
+    assert "Missing referenced test tests/test_untracked.py" in staged
+    assert "local.yml" not in staged
+    assert "test_future.py" not in staged
+    assert (
+        "Tracked file matches .gitignore (run 'git rm --cached'): .github/workflows/ci.yml"
+        not in staged
+    )
+
+
+def test_repo_hygiene_fails_closed_when_git_index_is_corrupt(tmp_path: Path) -> None:
+    subprocess.run(["git", "init", "--quiet"], cwd=tmp_path, check=True, timeout=15)
+    (tmp_path / ".git" / "index").write_bytes(b"not a git index\n")
+
+    assert dev_actions.audit_repo_hygiene(tmp_path)[0].startswith(
+        "Unable to audit repository files"
+    )
+    assert dev_actions.audit_repo_hygiene(tmp_path, staged=True)[0].startswith(
+        "Unable to audit repository files"
+    )
 
 
 def test_workflows_reference_existing_scripts_and_supported_python() -> None:

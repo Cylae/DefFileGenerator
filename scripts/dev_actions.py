@@ -8,7 +8,7 @@ Usage:
     python scripts/dev_actions.py list
     python scripts/dev_actions.py quick
     python scripts/dev_actions.py full
-    python scripts/dev_actions.py repo-hygiene
+    python scripts/dev_actions.py repo-hygiene [--staged]
     python scripts/dev_actions.py catalog
     python scripts/dev_actions.py docs-audit
     python scripts/dev_actions.py security
@@ -36,7 +36,11 @@ import tempfile
 import time
 import tracemalloc
 import zipfile
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from pathlib import Path
+from stat import S_ISREG
+from threading import Timer
 from typing import Any
 from urllib.parse import unquote
 
@@ -270,16 +274,22 @@ def cmd_docs_audit(_args: argparse.Namespace) -> int:
 
 def audit_github_workflows(root: Path = REPO_ROOT) -> list[str]:
     """Validate syntax, least-privilege permissions, and injection hygiene in .github/workflows."""
+    workflows = {
+        path.relative_to(root).as_posix(): path.read_text(encoding="utf-8")
+        for path in sorted((root / ".github" / "workflows").glob("*"))
+        if path.is_file() and path.suffix in {".yml", ".yaml"}
+    }
+    return _audit_github_workflow_contents(workflows)
+
+
+def _audit_github_workflow_contents(workflows: dict[str, str]) -> list[str]:
     import yaml
 
     issues: list[str] = []
-    workflows_dir = root / ".github" / "workflows"
-    if not workflows_dir.is_dir():
-        return ["Missing .github/workflows directory"]
+    if not workflows:
+        return ["Missing repository GitHub workflows"]
 
-    for wf_path in sorted(workflows_dir.glob("*.yml")):
-        rel = wf_path.relative_to(root).as_posix()
-        raw = wf_path.read_text(encoding="utf-8")
+    for rel, raw in workflows.items():
         try:
             parsed = yaml.safe_load(raw)
         except Exception as exc:
@@ -383,11 +393,15 @@ _FORBIDDEN_TRACKED_PARTS: frozenset[str] = frozenset(
         "dist",
         ".worktrees",
         "htmlcov",
+        "node_modules",
+        "generated_definitions",
+        "tagged_definitions",
+        "stress_test_data",
     }
 )
 _FORBIDDEN_TRACKED_NAMES: frozenset[str] = frozenset({"Thumbs.db", ".DS_Store", "desktop.ini"})
 _FORBIDDEN_TRACKED_EXTS: frozenset[str] = frozenset(
-    {".pyc", ".pyo", ".pyd", ".log", ".tmp", ".bak", ".swp", ".exe", ".whl"}
+    {".pyc", ".pyo", ".pyd", ".log", ".tmp", ".bak", ".orig", ".swp", ".exe", ".whl"}
 )
 _TEXT_SOURCE_EXTS: frozenset[str] = frozenset(
     {".xml", ".csv", ".txt", ".json", ".html", ".htm", ".md", ".tsv", ".ini"}
@@ -397,153 +411,327 @@ _LARGE_FILE_ALLOWLIST: frozenset[str] = frozenset(
 )
 _TEST_REF_IN_TEXT_RE = re.compile(r"\b(tests/test_[A-Za-z0-9_]+\.py)\b")
 _TEST_DEF_RE = re.compile(r"^\s*(?:async\s+def\s+test_|def\s+test_|class\s+Test\w*)", re.MULTILINE)
+_SOURCE_INDEX_PATHS = {"sources/MANIFEST.json", "sources/README.md"}
+_FILE_SIZE_CAP = 25 * 1024 * 1024
 
 
-def _list_repo_files(root: Path) -> tuple[list[str], list[str]]:
-    """Return (tracked_rel_paths, tracked_ignored_paths) for *root*."""
-    if (root / ".git").exists():
-        proc = subprocess.run(
-            ["git", "ls-files", "-z"],
-            cwd=str(root),
-            capture_output=True,
-            check=False,
+def _git_output(root: Path, *args: str, input_bytes: bytes | None = None) -> bytes:
+    return subprocess.run(
+        ["git", *args],
+        cwd=root,
+        input=input_bytes,
+        capture_output=True,
+        check=True,
+        timeout=30,
+    ).stdout
+
+
+def _git_index(root: Path) -> dict[str, bytes]:
+    indexed_root = _git_output(root, "rev-parse", "--show-toplevel").decode("utf-8").strip()
+    if Path(indexed_root).resolve() != root:
+        raise ValueError("Git resolved a different repository root")
+
+    entries: dict[str, bytes] = {}
+    for row in _git_output(root, "ls-files", "--stage", "-z").split(b"\0"):
+        if not row:
+            continue
+        metadata, raw_path = row.split(b"\t", 1)
+        mode, object_id, stage = metadata.split()
+        relative = raw_path.decode("utf-8")
+        if stage != b"0":
+            raise ValueError(f"Unmerged index path: {relative}")
+        if mode not in {b"100644", b"100755"}:
+            raise ValueError(f"Indexed path is not a regular file: {relative}")
+        path = Path(relative)
+        if path.drive or path.is_absolute() or ".." in path.parts:
+            raise ValueError(f"Invalid index path: {relative}")
+        entries[relative] = object_id
+    return entries
+
+
+def _intent_to_add_paths(root: Path) -> set[str]:
+    args = ("diff", "--cached", "--name-only", "--diff-filter=A", "--no-renames", "-z")
+    visible = _git_output(root, *args, "--ita-visible-in-index").decode("utf-8").split("\0")
+    invisible = _git_output(root, *args, "--ita-invisible-in-index").decode("utf-8").split("\0")
+    return set(visible).difference(invisible)
+
+
+def _git_blob_sizes(root: Path, object_ids: list[bytes]) -> dict[bytes, int]:
+    input_bytes = b"".join(oid + b"\n" for oid in object_ids)
+    sizes: dict[bytes, int] = {}
+    for expected, line in zip(
+        object_ids,
+        _git_output(root, "cat-file", "--batch-check", input_bytes=input_bytes).splitlines(),
+        strict=True,
+    ):
+        oid, kind, size = line.split()
+        if oid != expected or kind != b"blob":
+            raise ValueError("Unexpected object in Git index")
+        sizes[oid] = int(size)
+    return sizes
+
+
+@contextmanager
+def _git_blob_reader(
+    root: Path, entries: dict[str, bytes]
+) -> Iterator[Callable[[str, int], bytes]]:
+    # One process streams indexed bytes without checking files out or buffering the entire archive.
+    with subprocess.Popen(
+        ["git", "cat-file", "--batch"],
+        cwd=root,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+    ) as process:
+        assert process.stdin is not None and process.stdout is not None
+        writer, reader = process.stdin, process.stdout
+        timeout = Timer(180, process.kill)
+        timeout.daemon = True
+        timeout.start()
+
+        def read(rel: str, size: int) -> bytes:
+            oid = entries[rel]
+            writer.write(oid + b"\n")
+            writer.flush()
+            if reader.readline(128) != oid + b" blob " + str(size).encode("ascii") + b"\n":
+                raise ValueError(f"Unable to read indexed blob: {rel}")
+            raw = reader.read(size)
+            if len(raw) != size or reader.read(1) != b"\n":
+                raise ValueError(f"Truncated indexed blob: {rel}")
+            return raw
+
+        try:
+            yield read
+            writer.close()
+            if process.wait(timeout=5):
+                raise ValueError("Git blob stream failed")
+        finally:
+            timeout.cancel()
+            if process.poll() is None:
+                process.kill()
+
+
+def _repository_ignored_paths(root: Path, rules: dict[str, bytes]) -> list[str]:
+    if not rules:
+        return []
+
+    # Only the selected repository's ignore rules participate. Git handles path scoping,
+    # nesting, and negation in a temporary worktree that contains the ignore files alone.
+    with tempfile.TemporaryDirectory(prefix="dfg_gitignore_") as tmp_dir:
+        for path, data in rules.items():
+            destination = Path(tmp_dir) / path
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(data)
+        result = _git_output(
+            root,
+            f"--work-tree={tmp_dir}",
+            "ls-files",
+            "-ci",
+            "--exclude-per-directory=.gitignore",
+            "-z",
         )
-        if proc.returncode == 0:
-            tracked = [
-                item for item in proc.stdout.decode("utf-8", errors="replace").split("\0") if item
-            ]
-            ign_proc = subprocess.run(
-                ["git", "ls-files", "-ci", "--exclude-standard", "-z"],
-                cwd=str(root),
-                capture_output=True,
-                check=False,
-            )
-            ignored = (
-                [
-                    item
-                    for item in ign_proc.stdout.decode("utf-8", errors="replace").split("\0")
-                    if item
-                ]
-                if ign_proc.returncode == 0
-                else []
-            )
-            return sorted(tracked), sorted(ignored)
+    return [rel for rel in result.decode("utf-8").split("\0") if rel]
 
-    walked: list[str] = []
+
+def _walk_repo_files(root: Path) -> list[str]:
+    walked = []
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = sorted(d for d in dirnames if d not in {".git", ".venv", "node_modules"})
         for fname in sorted(filenames):
             walked.append((Path(dirpath) / fname).relative_to(root).as_posix())
-    return walked, []
+    return walked
 
 
-def audit_repo_hygiene(root: Path = REPO_ROOT) -> list[str]:
-    """Verify repository SSOT, size ceilings, zero tracked junk, and test hygiene."""
+def _audit_repo_files(
+    root: Path,
+    tracked: list[str],
+    file_size: Callable[[str], int],
+    read_bytes: Callable[[str, int], bytes],
+    *,
+    git_checkout: bool,
+) -> list[str]:
     issues: list[str] = []
-    tracked, tracked_ignored = _list_repo_files(root)
-
-    for rel in tracked_ignored:
-        issues.append(f"Tracked file matches .gitignore (run 'git rm --cached'): {rel}")
-
     source_shas: dict[str, str] = {}
     source_eol_shas: dict[str, str] = {}
+    source_sizes: set[int] = set()
+    source_text_sizes: set[tuple[int, int]] = set()
     fixture_shas: dict[str, str] = {}
+    ignore_rules: dict[str, bytes] = {}
+    workflows: dict[str, str] = {}
+    tracked_set = set(tracked)
 
-    for rel in tracked:
-        file_path = root / rel
-        parts = Path(rel).parts
-        name = Path(rel).name
-        suffix = Path(rel).suffix.lower()
+    # Process the source archive first so every other file can be compared with it.
+    for rel in sorted(tracked, key=lambda path: (not path.startswith("sources/"), path)):
+        path = Path(rel)
+        parts = path.parts
+        name = path.name
+        suffix = path.suffix.lower()
+        in_sources = rel.startswith("sources/")
+        is_source = in_sources and rel not in _SOURCE_INDEX_PATHS
+        in_tests = rel.startswith("tests/")
+        is_test = in_tests and name.startswith("test_") and suffix == ".py"
+        is_fixture = rel.startswith("tests/fixtures/")
+        is_workflow = parts[:-1] == (".github", "workflows") and suffix in {".yml", ".yaml"}
+        has_test_references = (
+            is_workflow
+            or (parts[:-1] == ("scripts",) and suffix == ".py")
+            or (parts[0] == ".agent" and suffix in {".yml", ".yaml", ".py", ".md"})
+        )
 
         if name.startswith("~$"):
             issues.append(f"Office lockfile must never be tracked: {rel}")
+        if any(p in _FORBIDDEN_TRACKED_PARTS or p.endswith(".egg-info") for p in parts):
+            issues.append(f"Forbidden build/cache/history path tracked: {rel}")
+        if (
+            name in _FORBIDDEN_TRACKED_NAMES
+            or suffix in _FORBIDDEN_TRACKED_EXTS
+            or rel.lower().endswith(".tar.gz")
+        ):
+            issues.append(f"Forbidden temporary/binary/OS junk tracked: {rel}")
+        if not in_sources and any(part.casefold() == "sources" for part in parts[:-1]):
+            issues.append(f"Manufacturer sources belong under sources/<Manufacturer>/: {rel}")
 
-        if not rel.startswith("sources/"):
-            if any(p in _FORBIDDEN_TRACKED_PARTS or p.endswith(".egg-info") for p in parts):
-                issues.append(f"Forbidden build/cache/history path tracked: {rel}")
-            if (
-                name in _FORBIDDEN_TRACKED_NAMES
-                or suffix in _FORBIDDEN_TRACKED_EXTS
-                or rel.endswith(".tar.gz")
-            ):
-                issues.append(f"Forbidden temporary/binary/OS junk tracked: {rel}")
-
-        if not file_path.is_file():
-            continue
-        size = file_path.stat().st_size
-
-        if size > 25 * 1024 * 1024:
+        size = file_size(rel)
+        if size > _FILE_SIZE_CAP:
             issues.append(f"File exceeds 25 MiB hard size cap ({size} B): {rel}")
+            continue
 
-        if rel.startswith("tests/"):
+        if in_tests:
             if size > 100 * 1024:
                 issues.append(f"Test asset exceeds 100 KiB limit ({size} B): {rel}")
+                continue
             if suffix in _FORBIDDEN_TEST_BINARY_EXTS:
                 issues.append(f"Binary fixture not allowed under tests/: {rel}")
-            if rel.startswith("tests/fixtures/"):
-                f_sha = hashlib.sha256(file_path.read_bytes()).hexdigest()
-                if f_sha in fixture_shas:
-                    issues.append(f"Duplicate test fixture SHA-256: {rel} == {fixture_shas[f_sha]}")
-                else:
-                    fixture_shas[f_sha] = rel
-            if name.startswith("test_") and suffix == ".py":
-                text = file_path.read_text(encoding="utf-8", errors="ignore")
-                if not _TEST_DEF_RE.search(text):
-                    issues.append(f"Zero-test file in tests/ (move or remove): {rel}")
-                if _LEGACY_WAVE_RE.match(name) and name not in _FROZEN_LEGACY_WAVE_TESTS:
-                    issues.append(
-                        f"New ad-hoc wave/mission test file disallowed; add to domain suite: {rel}"
-                    )
         elif rel.startswith("production/") and suffix in {".csv", ".ini"}:
             if size > 2 * 1024 * 1024:
                 issues.append(f"Production definition exceeds 2 MiB limit ({size} B): {rel}")
-        elif not rel.startswith("sources/") and not (
-            rel.startswith("docs/images/") and suffix == ".png"
-        ):
+                continue
+        elif not in_sources and not (rel.startswith("docs/images/") and suffix == ".png"):
             if rel not in _LARGE_FILE_ALLOWLIST and size > 512 * 1024:
                 issues.append(f"Tracked file exceeds 512 KiB limit ({size} B): {rel}")
+                continue
 
-        if rel.startswith("sources/") and rel not in {"sources/MANIFEST.json", "sources/README.md"}:
-            raw = file_path.read_bytes()
-            sha = hashlib.sha256(raw).hexdigest()
+        # A text copy can add at most one CR byte for each normalized newline.
+        matches_text_size = any(low <= size <= high for low, high in source_text_sizes)
+        if not (
+            is_source
+            or is_fixture
+            or is_test
+            or has_test_references
+            or name == ".gitignore"
+            or size in source_sizes
+            or matches_text_size
+        ):
+            continue
+        raw = read_bytes(rel, size)
+        sha = hashlib.sha256(raw).hexdigest()
+
+        if is_source:
+            source_sizes.add(size)
             if sha in source_shas:
                 issues.append(f"Duplicate SHA-256 in sources/: {rel} == {source_shas[sha]}")
             else:
                 source_shas[sha] = rel
             if suffix in _TEXT_SOURCE_EXTS:
-                eol_sha = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+                normalized = raw.replace(b"\r\n", b"\n")
+                norm_size = len(normalized)
+                source_text_sizes.add((norm_size, norm_size + normalized.count(b"\n")))
+                eol_sha = hashlib.sha256(normalized).hexdigest()
                 if eol_sha in source_eol_shas:
                     issues.append(
                         f"EOL-only duplicate text source in sources/: {rel} == {source_eol_shas[eol_sha]}"
                     )
                 else:
                     source_eol_shas[eol_sha] = rel
+        elif not in_sources:
+            exact = source_shas.get(sha)
+            if exact:
+                issues.append(f"Duplicate of archived source: {rel} == {exact}")
+            elif matches_text_size:
+                eol_sha = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+                normalized_source = source_eol_shas.get(eol_sha)
+                if normalized_source:
+                    issues.append(
+                        f"EOL-only duplicate of archived source: {rel} == {normalized_source}"
+                    )
 
-    # Verify all tests/test_*.py referenced in workflows, scripts/, and .agent/ exist.
-    ref_files = (
-        sorted((root / ".github" / "workflows").glob("*.yml"))
-        + sorted((root / "scripts").glob("*.py"))
-        + sorted((root / ".agent").rglob("*"))
-    )
-    for ref_file in ref_files:
-        if not ref_file.is_file() or ref_file.suffix.lower() not in {".yml", ".yaml", ".py", ".md"}:
-            continue
-        content = ref_file.read_text(encoding="utf-8", errors="ignore")
-        for match in _TEST_REF_IN_TEXT_RE.finditer(content):
-            target = match.group(1)
-            if target in {"tests/test_runner.py"}:
-                continue
-            if not (root / target).is_file():
+        if is_fixture:
+            if sha in fixture_shas:
+                issues.append(f"Duplicate test fixture SHA-256: {rel} == {fixture_shas[sha]}")
+            else:
+                fixture_shas[sha] = rel
+
+        if is_test:
+            if not _TEST_DEF_RE.search(raw.decode("utf-8", errors="ignore")):
+                issues.append(f"Zero-test file in tests/ (move or remove): {rel}")
+            if _LEGACY_WAVE_RE.match(name) and name not in _FROZEN_LEGACY_WAVE_TESTS:
                 issues.append(
-                    f"Missing referenced test {target} cited in {ref_file.relative_to(root).as_posix()}"
+                    f"New ad-hoc wave/mission test file disallowed; add to domain suite: {rel}"
                 )
 
-    issues.extend(audit_github_workflows(root))
+        if name == ".gitignore":
+            ignore_rules[rel] = raw
+        if is_workflow:
+            workflows[rel] = raw.decode("utf-8")
+        if has_test_references:
+            for match in _TEST_REF_IN_TEXT_RE.finditer(raw.decode("utf-8", errors="ignore")):
+                target = match.group(1)
+                if target != "tests/test_runner.py" and target not in tracked_set:
+                    issues.append(f"Missing referenced test {target} cited in {rel}")
+
+    if git_checkout:
+        issues.extend(
+            f"Tracked file matches .gitignore (run 'git rm --cached'): {rel}"
+            for rel in _repository_ignored_paths(root, ignore_rules)
+            if rel in tracked_set
+        )
+    issues.extend(_audit_github_workflow_contents(workflows))
     return issues
 
 
-def cmd_repo_hygiene(_args: argparse.Namespace) -> int:
-    issues = audit_repo_hygiene(REPO_ROOT)
+def audit_repo_hygiene(root: Path = REPO_ROOT, *, staged: bool = False) -> list[str]:
+    """Audit tracked files using working-tree bytes or the Git index snapshot."""
+    root = root.resolve()
+
+    def working_size(rel: str) -> int:
+        path = root / rel
+        if not path.parent.resolve().is_relative_to(root):
+            raise ValueError(f"Working-tree path is not a regular file within the checkout: {rel}")
+        status = path.lstat()
+        if not S_ISREG(status.st_mode):
+            raise ValueError(f"Working-tree path is not a regular file: {rel}")
+        return status.st_size
+
+    def working_bytes(rel: str, size: int) -> bytes:
+        with (root / rel).open("rb") as handle:
+            raw = handle.read(size + 1)
+        if len(raw) != size:
+            raise ValueError(f"Working-tree file size changed during the audit: {rel}")
+        return raw
+
+    try:
+        git_checkout = os.path.lexists(root / ".git")
+        if staged and not git_checkout:
+            raise ValueError("A Git checkout is required to audit staged files")
+        entries = _git_index(root) if git_checkout else {}
+        if staged:
+            for rel in _intent_to_add_paths(root):
+                entries.pop(rel, None)
+            sizes = _git_blob_sizes(root, list(dict.fromkeys(entries.values())))
+            with _git_blob_reader(root, entries) as reader:
+                return _audit_repo_files(
+                    root, list(entries), lambda rel: sizes[entries[rel]], reader, git_checkout=True
+                )
+        tracked = list(entries) if git_checkout else _walk_repo_files(root)
+        return _audit_repo_files(
+            root, tracked, working_size, working_bytes, git_checkout=git_checkout
+        )
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        return [f"Unable to audit repository files: {exc}"]
+
+
+def cmd_repo_hygiene(args: argparse.Namespace) -> int:
+    issues = audit_repo_hygiene(REPO_ROOT, staged=args.staged)
     print(f"REPO_HYGIENE_ISSUES={len(issues)}")
     for item in issues:
         print(f"  [HYGIENE] {item}", file=sys.stderr)
@@ -712,7 +900,7 @@ def cmd_stress(args: argparse.Namespace) -> int:
 
 def cmd_refresh_catalog(_args: argparse.Namespace) -> int:
     for script_cmd in (
-        [sys.executable, "scripts/import_and_organize_sources.py"],
+        [sys.executable, "scripts/import_and_organize_sources.py", "--index-only"],
         [sys.executable, "scripts/generate_definitions_catalog.py", "--production"],
         [sys.executable, "scripts/validate_production.py"],
     ):
@@ -1118,9 +1306,11 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("list", help="List available developer actions").set_defaults(func=cmd_list)
     sub.add_parser("quick", help="Run fast pre-commit checks").set_defaults(func=cmd_quick)
     sub.add_parser("full", help="Run full 11-gate verification suite").set_defaults(func=cmd_full)
-    sub.add_parser(
+    hygiene = sub.add_parser(
         "repo-hygiene", help="Verify SSOT sources, size caps, zero tracked junk, and test hygiene"
-    ).set_defaults(func=cmd_repo_hygiene)
+    )
+    hygiene.add_argument("--staged", action="store_true", help="Audit the Git index snapshot")
+    hygiene.set_defaults(func=cmd_repo_hygiene)
     sub.add_parser(
         "catalog", help="Verify production catalog, CAS history, wiring bijection & manifest"
     ).set_defaults(func=cmd_catalog)

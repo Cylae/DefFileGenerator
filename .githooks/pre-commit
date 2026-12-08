@@ -12,4 +12,4 @@ else
     PY="$(command -v python3 || command -v python)"
 fi
 
-PYTHONDONTWRITEBYTECODE=1 "$PY" scripts/dev_actions.py repo-hygiene
+PYTHONDONTWRITEBYTECODE=1 "$PY" scripts/dev_actions.py repo-hygiene --staged

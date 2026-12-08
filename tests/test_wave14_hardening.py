@@ -5,16 +5,12 @@ Wave 14 Hardening and Edge Case Test Suite.
 Provides targeted tests for uncovered branches and edge cases in:
   - DefFileGenerator/def_gen.py
   - DefFileGenerator/extractor.py
-  - generate_webdyn_def.py
 """
 
 import os
-import sys
 import tempfile
 import unittest
-from unittest.mock import patch
 
-import generate_webdyn_def
 from DefFileGenerator.def_gen import (
     Generator,
     peek_generator,
@@ -171,27 +167,6 @@ class TestWave14Extractor(unittest.TestCase):
         finally:
             if os.path.exists(tf_path):
                 os.remove(tf_path)
-
-
-class TestWave14GenerateWebdynDef(unittest.TestCase):
-    """Targeted edge-case tests for generate_webdyn_def.py CLI and entrypoints."""
-
-    def test_generate_webdyn_def_cli_demo_mode(self):
-        """Test generate_webdyn_def.py CLI main function when run in demo mode (fewer than 5 args)."""
-        with tempfile.TemporaryDirectory() as tmpdir:
-            orig_cwd = os.getcwd()
-            os.chdir(tmpdir)
-            try:
-                with patch.object(sys, "argv", ["generate_webdyn_def.py"]):
-                    with self.assertRaises(SystemExit) as cm:
-                        generate_webdyn_def.main()
-                    self.assertEqual(cm.exception.code, 0)
-                self.assertTrue(os.path.exists(os.path.join(tmpdir, "sample_register_map.csv")))
-                self.assertTrue(
-                    os.path.exists(os.path.join(tmpdir, "sample_output_definition.csv"))
-                )
-            finally:
-                os.chdir(orig_cwd)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
 Renders crisp vector HTML5 + SVG engineering blueprints at 2x HiDPI (1400x820 CSS px ->
 2800x1640 PNG) using headless Chrome/Edge, matching the visual language of the existing
 WebdynSunPM wiring atlas. Every pinout, UART profile, TCP port, Slave ID, and safety rule
-is verified directly from archived vendor manuals in `sources/` and `production/*/sources/`.
+is verified against vendor manuals in the canonical `sources/` archive.
 """
 
 from __future__ import annotations
