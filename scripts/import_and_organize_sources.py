@@ -16,6 +16,7 @@ Generates:
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 from datetime import UTC, datetime
@@ -573,37 +574,92 @@ def copy_sources():
             print(f"[FAIL] {src_path.name}: {e}")
             failed += 1
 
-    # Also synchronize sources/manuals to the structured hierarchy
-    manuals_mappings = [
-        (
-            "Cyberpower/Inverter/CPSPV",
-            "sources/manuals/CyberPower/CyberPower Grid_tied PV Inverter Modbus Protocol(V0104) 1.pdf",
-        ),
-        (
-            "FoxESS/Inverter_Battery/H3_P3_R",
-            "sources/manuals/FoxESS/FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
-        ),
-        (
-            "MarsEnergy/Controller_BMS/LocalController",
-            "sources/manuals/MarsEnergy/MarsLocalController_IO List_ModbusTCP_V7.0.xlsx",
-        ),
-        (
-            "Solplanet/Gateway/AiLogger",
-            "sources/manuals/Solplanet/Ailogger modbus TCP user manual V1.2 202404.pdf",
-        ),
-        ("X7/Inverter/X7", "sources/manuals/X7/X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta.xlsx"),
-    ]
-    for dest_rel, src_rel in manuals_mappings:
-        src_f = WORKSPACE_DIR / src_rel
-        dest_d = SOURCES_DIR / dest_rel
-        dest_d.mkdir(parents=True, exist_ok=True)
-        dest_f = dest_d / src_f.name
-        if src_f.exists() and not dest_f.exists():
-            shutil.copy2(src_f, dest_f)
-            copied += 1
-            print(f"[COPIED LOCAL] {src_f.name} -> {dest_rel}/")
-
     print(f"Summary: {copied} copied, {already_present} already up-to-date, {failed} failed.")
+
+
+_PROVENANCE_STOPWORDS = frozenset(
+    {
+        "pdf",
+        "xlsx",
+        "xls",
+        "xlsm",
+        "csv",
+        "html",
+        "htm",
+        "xml",
+        "json",
+        "png",
+        "user",
+        "manual",
+        "modbus",
+        "protocol",
+        "register",
+        "registers",
+        "table",
+        "guide",
+        "interface",
+        "communication",
+        "series",
+        "rev",
+        "version",
+        "rtu",
+        "tcp",
+        "all",
+        "new",
+        "copy",
+        "copie",
+        "datasheet",
+        "brochure",
+        "quick",
+        "installation",
+        "operating",
+        "man",
+        "doc",
+        "map",
+    }
+)
+
+
+def build_versions_source_index(
+    production_dir: Path | None = None,
+) -> tuple[dict[str, set[str]], dict[tuple[str, str], set[str]]]:
+    """Index canonical source SHA-256 hashes and filenames declared in production VERSIONS.json."""
+    root = PRODUCTION_DIR if production_dir is None else production_dir
+    sha_to_defs: dict[str, set[str]] = {}
+    name_to_defs: dict[tuple[str, str], set[str]] = {}
+    if not root.is_dir():
+        return sha_to_defs, name_to_defs
+
+    for versions_path in sorted(root.glob("*/*/VERSIONS.json")):
+        try:
+            payload = json.loads(versions_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(payload, dict):
+            continue
+        mfg_key = str(payload.get("manufacturer") or versions_path.parent.parent.name).lower()
+        files_meta = payload.get("files") or {}
+        if not isinstance(files_meta, dict):
+            continue
+        pm_csvs = sorted(
+            Path(rel).name
+            for rel, meta in files_meta.items()
+            if isinstance(meta, dict)
+            and str(meta.get("target") or "").lower() == "webdynsunpm"
+            and str(rel).lower().endswith(".csv")
+        )
+        if not pm_csvs:
+            continue
+        for src in payload.get("sources") or []:
+            if not isinstance(src, dict):
+                continue
+            src_sha = str(src.get("sha256") or "").strip().lower()
+            src_name = str(src.get("filename") or "").strip().lower()
+            if src_sha:
+                sha_to_defs.setdefault(src_sha, set()).update(pm_csvs)
+            if src_name:
+                name_to_defs.setdefault((mfg_key, src_name), set()).update(pm_csvs)
+    return sha_to_defs, name_to_defs
 
 
 def build_production_index() -> tuple[dict[str, list[str]], dict[str, str]]:
@@ -631,34 +687,54 @@ def build_production_index() -> tuple[dict[str, list[str]], dict[str, str]]:
     return mfg_to_files, name_to_relpath
 
 
-def match_definitions(mfg: str, model_folder: str, filename: str, mfg_to_files: dict) -> list:
-    """Find matching production definitions for a given source document."""
+def match_definitions(
+    mfg: str,
+    model_folder: str,
+    filename: str,
+    mfg_to_files: dict[str, list[str]],
+    *,
+    sha256: str = "",
+    sha_to_defs: dict[str, set[str]] | None = None,
+    name_to_defs: dict[tuple[str, str], set[str]] | None = None,
+) -> list[str]:
+    """Find matching production definitions for a source document using VERSIONS.json first."""
     mfg_key = mfg.lower()
     candidates = mfg_to_files.get(mfg_key, [])
 
     if mfg_key == "x7":
         return sorted(candidates) if candidates else ["BAT_X7_X7_BESS_Generic.csv"]
 
-    matched = []
-    model_terms = [t.lower() for t in model_folder.replace("_", " ").replace("-", " ").split()]
+    matched: set[str] = set()
+    if sha256 and sha_to_defs:
+        matched.update(sha_to_defs.get(sha256.lower(), set()))
+    if filename and name_to_defs:
+        matched.update(name_to_defs.get((mfg_key, filename.lower()), set()))
+        if mfg_key == "abb":
+            matched.update(name_to_defs.get(("powerone", filename.lower()), set()))
+            matched.update(name_to_defs.get(("fimer", filename.lower()), set()))
+        elif mfg_key == "carlogavazzi":
+            matched.update(name_to_defs.get(("carmabio", filename.lower()), set()))
 
-    for cand in candidates:
-        c_lower = cand.lower()
-        if any(term in c_lower for term in model_terms if len(term) >= 2):
-            matched.append(cand)
-        elif "generic" in c_lower or "allinone" in c_lower:
-            matched.append(cand)
+    if matched:
+        return sorted(matched)
 
-    matched = sorted(set(matched))
-    if not matched and candidates:
-        matched = sorted(candidates)[:6]
-    return matched
+    raw_tokens = f"{model_folder} {Path(filename).stem}"
+    model_terms = [
+        t.lower()
+        for t in re.split(r"[\s_.\-()\[\]]+", raw_tokens)
+        if len(t) >= 3 and t.lower() not in _PROVENANCE_STOPWORDS and t.lower() != mfg_key
+    ]
+    token_matched = [
+        cand for cand in candidates if any(term in cand.lower() for term in model_terms)
+    ]
+    return sorted(set(token_matched))
 
 
 def scan_and_index_sources():
     """Index all source documents into manifest and documentation."""
     print("=== STEP 2: Scanning sources and computing cryptographic hashes ===")
     mfg_to_files, _ = build_production_index()
+    sha_to_defs, name_to_defs = build_versions_source_index(PRODUCTION_DIR)
 
     documents = []
     mfg_counters = {}
@@ -689,6 +765,8 @@ def scan_and_index_sources():
             continue
 
         for f in sorted(files):
+            if f.startswith("~$"):
+                continue
             ext = os.path.splitext(f)[1].lower()
             if ext not in supported_exts:
                 continue
@@ -739,8 +817,16 @@ def scan_and_index_sources():
             # Format title
             title = os.path.splitext(f)[0].replace("_", " ").replace("-", " ")
 
-            # Match definitions
-            defs = match_definitions(mfg, model, f, mfg_to_files)
+            # Match definitions using VERSIONS.json SHA/name first, then strict model tokens
+            defs = match_definitions(
+                mfg,
+                model,
+                f,
+                mfg_to_files,
+                sha256=sha,
+                sha_to_defs=sha_to_defs,
+                name_to_defs=name_to_defs,
+            )
 
             doc_entry = {
                 "document_id": doc_id,
@@ -808,8 +894,9 @@ def scan_and_index_sources():
     }
 
     manifest_path = SOURCES_DIR / "MANIFEST.json"
-    with open(manifest_path, "w", encoding="utf-8") as fp:
+    with open(manifest_path, "w", encoding="utf-8", newline="\n") as fp:
         json.dump(manifest, fp, indent=2, ensure_ascii=False)
+        fp.write("\n")
     print(f"[MANIFEST] Wrote {len(documents)} documents to {manifest_path.as_posix()}")
 
     return documents

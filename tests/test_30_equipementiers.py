@@ -18,14 +18,11 @@ from DefFileGenerator.def_gen import Generator, GeneratorConfig, run_generator
 from DefFileGenerator.extractor import Extractor, peek_generator
 
 DEFAULT_EQUIPEMENTIERS_DIR = r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers"
-LOCAL_EQUIPEMENTIERS_DIR = r"G:\My Drive\08092026\Equipementiers"
 
 
 def get_equipementiers_dir() -> str:
     if "EQUIPEMENTIERS_DIR" in os.environ and os.path.exists(os.environ["EQUIPEMENTIERS_DIR"]):
         return os.environ["EQUIPEMENTIERS_DIR"]
-    if os.path.exists(LOCAL_EQUIPEMENTIERS_DIR):
-        return LOCAL_EQUIPEMENTIERS_DIR
     if os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1" and os.path.exists(
         DEFAULT_EQUIPEMENTIERS_DIR
     ):

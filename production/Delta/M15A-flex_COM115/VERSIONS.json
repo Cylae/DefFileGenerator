@@ -28,11 +28,6 @@
       "filename": "M50A-flex_COM114.xlsx",
       "size_bytes": 48596,
       "sha256": "9d391b98bebaaf6f338c976652c4f1c617d2ba7de96571e7b86e3b12135f54f9"
-    },
-    {
-      "filename": "~$M50A-flex_COM114.xlsx",
-      "size_bytes": 165,
-      "sha256": "192a77926f8f827bbef213c3fd8f9887ba4142e308fe676c1b18f9d39183472e"
     }
   ],
   "files": {
@@ -49,8 +44,7 @@
         "M100A_280_COM1.15.xlsx",
         "M15A-flex_COM115.xlsx",
         "M30A-flex_COM117.xlsx",
-        "M50A-flex_COM114.xlsx",
-        "~$M50A-flex_COM114.xlsx"
+        "M50A-flex_COM114.xlsx"
       ],
       "history": [
         {
@@ -64,8 +58,7 @@
             "M100A_280_COM1.15.xlsx",
             "M15A-flex_COM115.xlsx",
             "M30A-flex_COM117.xlsx",
-            "M50A-flex_COM114.xlsx",
-            "~$M50A-flex_COM114.xlsx"
+            "M50A-flex_COM114.xlsx"
           ]
         }
       ]
@@ -83,8 +76,7 @@
         "M100A_280_COM1.15.xlsx",
         "M15A-flex_COM115.xlsx",
         "M30A-flex_COM117.xlsx",
-        "M50A-flex_COM114.xlsx",
-        "~$M50A-flex_COM114.xlsx"
+        "M50A-flex_COM114.xlsx"
       ],
       "history": [
         {
@@ -98,8 +90,7 @@
             "M100A_280_COM1.15.xlsx",
             "M15A-flex_COM115.xlsx",
             "M30A-flex_COM117.xlsx",
-            "M50A-flex_COM114.xlsx",
-            "~$M50A-flex_COM114.xlsx"
+            "M50A-flex_COM114.xlsx"
           ]
         }
       ]

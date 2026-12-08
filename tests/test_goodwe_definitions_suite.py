@@ -5,13 +5,13 @@ Hybrid Storage (ES, EM, SBP, ET, EH), Batteries (Lynx Home HV), Loggers (EzLogge
 Meters (GM1000, GM3000), and SunSpec 3-Phase.
 
 Validates:
-1. All 34 GoodWe definition files exist in production/ and Definitions/GoodWe/
+1. All 32 GoodWe definition entries exist in production/ with companion WebdynSun .ini files
 2. Exact 5 Apollo-Standard Pillars compliance for every single file
 3. Canonical SunPM tag uniqueness (no duplicate single-tags within a file)
 4. Strict sequential 1..N index matching row number
 5. Valid Modbus function codes (3) and certified Webdyn action codes (0, 1, 4, 9)
 6. 6-decimal coefficient formatting (e.g. 1.000000, 0.100000)
-7. Byte-identical synchronization across production, Definitions/GoodWe, Definitions, generated_definitions, and tagged_definitions
+7. Canonical VERSIONS.json provenance manifests under production/GoodWe/
 8. Domain-specific telemetry coverage (PV string inputs, battery BMS metrics, grid metrics)
 """
 

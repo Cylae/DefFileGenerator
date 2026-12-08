@@ -13,11 +13,6 @@
       "filename": "M70AFLEX_COM01.28.xlsx",
       "size_bytes": 48602,
       "sha256": "f9fd5d1613244c275b04c273fc4401a0fbfeb8ff4ed11f39ea21745db18e5df9"
-    },
-    {
-      "filename": "~$M70A_COM01.20.xlsx",
-      "size_bytes": 165,
-      "sha256": "192a77926f8f827bbef213c3fd8f9887ba4142e308fe676c1b18f9d39183472e"
     }
   ],
   "files": {
@@ -31,8 +26,7 @@
       "updated_at": "2026-11-26T09:20:57+00:00",
       "sources": [
         "M70A_COM01.20.xlsx",
-        "M70AFLEX_COM01.28.xlsx",
-        "~$M70A_COM01.20.xlsx"
+        "M70AFLEX_COM01.28.xlsx"
       ],
       "history": [
         {
@@ -43,8 +37,7 @@
           "updated_at": "2026-11-26T09:20:57+00:00",
           "sources": [
             "M70A_COM01.20.xlsx",
-            "M70AFLEX_COM01.28.xlsx",
-            "~$M70A_COM01.20.xlsx"
+            "M70AFLEX_COM01.28.xlsx"
           ]
         }
       ]
@@ -59,8 +52,7 @@
       "updated_at": "2026-11-26T09:20:57+00:00",
       "sources": [
         "M70A_COM01.20.xlsx",
-        "M70AFLEX_COM01.28.xlsx",
-        "~$M70A_COM01.20.xlsx"
+        "M70AFLEX_COM01.28.xlsx"
       ],
       "history": [
         {
@@ -71,8 +63,7 @@
           "updated_at": "2026-11-26T09:20:57+00:00",
           "sources": [
             "M70A_COM01.20.xlsx",
-            "M70AFLEX_COM01.28.xlsx",
-            "~$M70A_COM01.20.xlsx"
+            "M70AFLEX_COM01.28.xlsx"
           ]
         }
       ]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a comprehensive README.md catalog for the Definitions/ directory."""
+"""Generate a comprehensive README.md and CATALOG.json index for the production/ directory."""
 
 import argparse
 import csv
@@ -58,7 +58,9 @@ def write_production_machine_catalog(prod_dir: Path) -> Path:
         "definitions": items,
     }
     out_file = prod_dir / "CATALOG.json"
-    out_file.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    with open(out_file, "w", encoding="utf-8", newline="\n") as handle:
+        json.dump(payload, handle, indent=2, ensure_ascii=False)
+        handle.write("\n")
     return out_file
 
 

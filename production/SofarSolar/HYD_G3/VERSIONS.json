@@ -28,11 +28,6 @@
       "filename": "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.xlsx",
       "size_bytes": 240983,
       "sha256": "7393c292b3e6ceffe49d33a9f11e536901829fe0680bc74c6014fe9f0f8169ee"
-    },
-    {
-      "filename": "~$SOFAR HYD-3PH and SOFAR -G3 Modbus Protocol 2021-10-14_Client.xlsx",
-      "size_bytes": 165,
-      "sha256": "192a77926f8f827bbef213c3fd8f9887ba4142e308fe676c1b18f9d39183472e"
     }
   ],
   "files": {
@@ -49,8 +44,7 @@
         "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP.pdf",
         "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP_V1_07_EN.pdf",
         "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.pdf",
-        "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.xlsx",
-        "~$SOFAR HYD-3PH and SOFAR -G3 Modbus Protocol 2021-10-14_Client.xlsx"
+        "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.xlsx"
       ],
       "history": [
         {
@@ -64,8 +58,7 @@
             "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP.pdf",
             "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP_V1_07_EN.pdf",
             "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.pdf",
-            "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.xlsx",
-            "~$SOFAR HYD-3PH and SOFAR -G3 Modbus Protocol 2021-10-14_Client.xlsx"
+            "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.xlsx"
           ]
         }
       ]
@@ -83,8 +76,7 @@
         "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP.pdf",
         "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP_V1_07_EN.pdf",
         "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.pdf",
-        "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.xlsx",
-        "~$SOFAR HYD-3PH and SOFAR -G3 Modbus Protocol 2021-10-14_Client.xlsx"
+        "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.xlsx"
       ],
       "history": [
         {
@@ -98,8 +90,7 @@
             "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP.pdf",
             "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP_V1_07_EN.pdf",
             "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.pdf",
-            "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.xlsx",
-            "~$SOFAR HYD-3PH and SOFAR -G3 Modbus Protocol 2021-10-14_Client.xlsx"
+            "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.xlsx"
           ]
         }
       ]

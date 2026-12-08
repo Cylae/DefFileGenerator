@@ -12,10 +12,7 @@ from DefFileGenerator.extractor import Extractor
 from DefFileGenerator.io_utils import find_definition_file
 from DefFileGenerator.main import infer_metadata_from_filename
 
-SOLARGATE_PDF_PATH = os.environ.get(
-    "SOLARGATE_PDF_PATH",
-    str(Path.home() / "Downloads" / "ADSolargateManENHWSW 02-11-09 (1).pdf"),
-)
+SOLARGATE_PDF_PATH = os.environ.get("DEFFILEGEN_SOLARGATE_PDF", "").strip()
 SOLARGATE_DEF_PATH = find_definition_file(
     Path("production"), "INV_AnswerDrives_Solargate_Generic.csv"
 )
@@ -39,7 +36,7 @@ class TestAnswerDrivesSolargate:
         assert cat2 == "Inverter"
 
     def test_generated_definition_validity(self) -> None:
-        """Verifies that Definitions/INV_AnswerDrives_Solargate.csv is valid according to Webdyn standards."""
+        """Verifies that production INV_AnswerDrives_Solargate_Generic.csv is valid according to Webdyn standards."""
         assert SOLARGATE_DEF_PATH.exists(), f"Missing definition file: {SOLARGATE_DEF_PATH}"
         gen = Generator()
         report = gen.validate_csv_detailed(str(SOLARGATE_DEF_PATH))

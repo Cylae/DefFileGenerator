@@ -1,6 +1,6 @@
 """
 Wave 30 Mastery Test Suite.
-Targeted unit tests for edge branches and fallback paths in mars_generator, def_gen, main, extractor, and web/app.
+Targeted unit tests for edge branches and fallback paths in vendors/mars, def_gen, main, extractor, and web/app.
 """
 
 import tempfile

@@ -43,11 +43,6 @@
       "filename": "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx",
       "size_bytes": 42044,
       "sha256": "368f752b56e1d4d9e887b12ad944a559973c4bb16ccb1fabe027f281700b55cd"
-    },
-    {
-      "filename": "~$Verto_Inverter_Register_Map_4MPPT_Float.xlsx",
-      "size_bytes": 165,
-      "sha256": "192a77926f8f827bbef213c3fd8f9887ba4142e308fe676c1b18f9d39183472e"
     }
   ],
   "files": {
@@ -67,8 +62,7 @@
         "Verto_Inverter_Register_Map_4MPPT_Float.xlsx",
         "Verto_Inverter_Register_Map_4MPPT_Float_storage.xlsx",
         "Verto_Inverter_Register_Map_4MPPT_Int&SF.xlsx",
-        "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx",
-        "~$Verto_Inverter_Register_Map_4MPPT_Float.xlsx"
+        "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx"
       ],
       "history": [
         {
@@ -85,8 +79,7 @@
             "Verto_Inverter_Register_Map_4MPPT_Float.xlsx",
             "Verto_Inverter_Register_Map_4MPPT_Float_storage.xlsx",
             "Verto_Inverter_Register_Map_4MPPT_Int&SF.xlsx",
-            "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx",
-            "~$Verto_Inverter_Register_Map_4MPPT_Float.xlsx"
+            "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx"
           ]
         },
         {
@@ -103,8 +96,7 @@
             "Verto_Inverter_Register_Map_4MPPT_Float.xlsx",
             "Verto_Inverter_Register_Map_4MPPT_Float_storage.xlsx",
             "Verto_Inverter_Register_Map_4MPPT_Int&SF.xlsx",
-            "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx",
-            "~$Verto_Inverter_Register_Map_4MPPT_Float.xlsx"
+            "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx"
           ]
         }
       ]
@@ -125,8 +117,7 @@
         "Verto_Inverter_Register_Map_4MPPT_Float.xlsx",
         "Verto_Inverter_Register_Map_4MPPT_Float_storage.xlsx",
         "Verto_Inverter_Register_Map_4MPPT_Int&SF.xlsx",
-        "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx",
-        "~$Verto_Inverter_Register_Map_4MPPT_Float.xlsx"
+        "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx"
       ],
       "history": [
         {
@@ -143,8 +134,7 @@
             "Verto_Inverter_Register_Map_4MPPT_Float.xlsx",
             "Verto_Inverter_Register_Map_4MPPT_Float_storage.xlsx",
             "Verto_Inverter_Register_Map_4MPPT_Int&SF.xlsx",
-            "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx",
-            "~$Verto_Inverter_Register_Map_4MPPT_Float.xlsx"
+            "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx"
           ]
         },
         {
@@ -161,8 +151,7 @@
             "Verto_Inverter_Register_Map_4MPPT_Float.xlsx",
             "Verto_Inverter_Register_Map_4MPPT_Float_storage.xlsx",
             "Verto_Inverter_Register_Map_4MPPT_Int&SF.xlsx",
-            "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx",
-            "~$Verto_Inverter_Register_Map_4MPPT_Float.xlsx"
+            "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx"
           ]
         }
       ]

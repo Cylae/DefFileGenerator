@@ -13,7 +13,7 @@ Validates:
   1. The 5 Webdyn Pillars (UTF-8 no BOM, CRLF, 11 columns, 1..N index, valid types).
   2. Domain scaling, units, and Modbus function codes against official protocols.
   3. Canonical SunPM tags (uniqueness of single tags: P_AC, Q_AC, S_AC, FREQ, PF, E_TOT).
-  4. Multi-directory synchronization across production/, Definitions/, generated_definitions/, tagged_definitions/.
+  4. Canonical production catalog structure under production/CarloGavazzi/.
 """
 
 from __future__ import annotations

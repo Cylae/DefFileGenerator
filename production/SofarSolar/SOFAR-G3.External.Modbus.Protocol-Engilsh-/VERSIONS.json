@@ -13,11 +13,6 @@
       "filename": "SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.xlsx",
       "size_bytes": 250310,
       "sha256": "618fb0b71e04c0ea2bb7b97c6f24c12c85b93ab2a7bff6313f89ac1da6d3e1d2"
-    },
-    {
-      "filename": "~$SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx",
-      "size_bytes": 165,
-      "sha256": "192a77926f8f827bbef213c3fd8f9887ba4142e308fe676c1b18f9d39183472e"
     }
   ],
   "files": {
@@ -31,8 +26,7 @@
       "updated_at": "2026-11-26T09:21:02+00:00",
       "sources": [
         "SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx",
-        "SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.xlsx",
-        "~$SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx"
+        "SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.xlsx"
       ],
       "history": [
         {
@@ -43,8 +37,7 @@
           "updated_at": "2026-11-26T09:21:02+00:00",
           "sources": [
             "SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx",
-            "SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.xlsx",
-            "~$SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx"
+            "SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.xlsx"
           ]
         }
       ]
@@ -59,8 +52,7 @@
       "updated_at": "2026-11-26T09:21:02+00:00",
       "sources": [
         "SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx",
-        "SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.xlsx",
-        "~$SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx"
+        "SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.xlsx"
       ],
       "history": [
         {
@@ -71,8 +63,7 @@
           "updated_at": "2026-11-26T09:21:02+00:00",
           "sources": [
             "SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx",
-            "SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.xlsx",
-            "~$SOFAR-G3 External Modbus Protocol-EN-V1.10 (20220622).xlsx"
+            "SOFAR-G3.External.Modbus.Protocol-Engilsh-V211103.xlsx"
           ]
         }
       ]

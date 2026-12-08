@@ -10,11 +10,6 @@
       "sha256": "3766eb2e574e591490c5c3aff44b7b3b73f194072c847712a5b2e45dfe07c6d1"
     },
     {
-      "filename": "AAA0030IMB02_O-série B.pdf",
-      "size_bytes": 761884,
-      "sha256": "a5d4bb2918be5932c798fcf9dc014e3104e0c111ae10d7c3bec931ab6c7de143"
-    },
-    {
       "filename": "AAA0030IMB02_O.pdf",
       "size_bytes": 789910,
       "sha256": "59d6e8a9bbfac7c2f5dcf0cf83d1a485a184047b3e7626305f691929b733ebef"
@@ -31,7 +26,6 @@
       "updated_at": "2026-11-26T09:20:59+00:00",
       "sources": [
         "AAA0030IMB02_G.pdf",
-        "AAA0030IMB02_O-série B.pdf",
         "AAA0030IMB02_O.pdf"
       ],
       "history": [
@@ -43,7 +37,6 @@
           "updated_at": "2026-11-26T09:20:59+00:00",
           "sources": [
             "AAA0030IMB02_G.pdf",
-            "AAA0030IMB02_O-série B.pdf",
             "AAA0030IMB02_O.pdf"
           ]
         }
@@ -59,7 +52,6 @@
       "updated_at": "2026-11-26T09:20:59+00:00",
       "sources": [
         "AAA0030IMB02_G.pdf",
-        "AAA0030IMB02_O-série B.pdf",
         "AAA0030IMB02_O.pdf"
       ],
       "history": [
@@ -71,7 +63,6 @@
           "updated_at": "2026-11-26T09:20:59+00:00",
           "sources": [
             "AAA0030IMB02_G.pdf",
-            "AAA0030IMB02_O-série B.pdf",
             "AAA0030IMB02_O.pdf"
           ]
         }

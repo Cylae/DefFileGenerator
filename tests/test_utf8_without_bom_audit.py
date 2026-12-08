@@ -20,10 +20,6 @@ from DefFileGenerator.io_utils import iter_definition_csvs
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-DEFINITION_DIRS = [
-    REPO_ROOT / "production",
-]
-
 
 class TestUtf8WithoutBomAudit(unittest.TestCase):
     def setUp(self) -> None:
@@ -47,27 +43,6 @@ class TestUtf8WithoutBomAudit(unittest.TestCase):
                 self.fail(f"{csv_file.name} failed UTF-8 decoding: {e}")
 
         self.assertEqual(bom_failures, [], f"production files containing BOM: {bom_failures}")
-
-    def test_all_definition_suites_have_zero_bom(self) -> None:
-        """Verify that all canonical production definition suites have zero BOM."""
-        total_checked = 0
-        bom_failures = []
-
-        for suite_dir in DEFINITION_DIRS:
-            if not suite_dir.exists():
-                continue
-            for csv_file in suite_dir.rglob("*.csv"):
-                total_checked += 1
-                raw = csv_file.read_bytes()
-                if raw.startswith(b"\xef\xbb\xbf"):
-                    bom_failures.append(str(csv_file.relative_to(REPO_ROOT)))
-
-        self.assertGreaterEqual(total_checked, 1200, "Must check at least 1,200 definitions")
-        self.assertEqual(
-            bom_failures,
-            [],
-            f"Found {len(bom_failures)} definitions containing BOM out of {total_checked} checked.",
-        )
 
     def test_generator_config_default_encoding(self) -> None:
         """Verify that GeneratorConfig default encoding is 'utf-8'."""

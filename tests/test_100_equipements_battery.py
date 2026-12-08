@@ -40,7 +40,6 @@ from DefFileGenerator.def_gen import Generator, GeneratorConfig, run_generator  
 from DefFileGenerator.extractor import Extractor  # noqa: E402
 from DefFileGenerator.io_utils import find_definition_file  # noqa: E402
 from DefFileGenerator.project_layout import PROJECT_LAYOUT  # noqa: E402
-from tests.fixture_paths import STRESS_FIXTURES  # noqa: E402
 
 DEFINITIONS_DIR = REPO_ROOT / "production"
 
@@ -96,7 +95,7 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
     # 3. DISPLAYS, IO & PERIPHERALS (OTH) - 5 models
     # =========================================================================
     EquipmentItem("OTH_ICPDAS_M7028_Generic.csv", "ICPDAS", "M7028_Generic", "Io", 10),
-    EquipmentItem("OTH_SIEBERT_XC4XX_Generic.csv", "SIEBERT", "XC4XX_Generic", "Display", 3),
+    EquipmentItem("OTH_Siebert_XC4XX_Generic.csv", "SIEBERT", "XC4XX_Generic", "Display", 3),
     EquipmentItem("OTH_Webdyn_Sens_IO_Generic.csv", "Webdyn", "Sens_IO_Generic", "Other", 20),
     EquipmentItem(
         "OTH_ABB_Terra_AC_Charger_Generic.csv", "ABB", "Terra_AC_Charger_Generic", "Other", 15
@@ -105,12 +104,12 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
     # =========================================================================
     # 4. SENSORS & PYRANOMETERS (SEN) - 15 models across 13 manufacturers
     # =========================================================================
-    EquipmentItem("SEN_ATERSA_DATASOLMET_Generic.csv", "ATERSA", "DATASOLMET_Generic", "Sensor", 5),
+    EquipmentItem("SEN_Atersa_DATASOLMET_Generic.csv", "ATERSA", "DATASOLMET_Generic", "Sensor", 5),
     EquipmentItem("SEN_BD_FUEL_SENSOR_Generic.csv", "BD", "FUEL_SENSOR_Generic", "Sensor", 4),
-    EquipmentItem("SEN_DELTAOHM_HD523D_Generic.csv", "DELTAOHM", "HD523D_Generic", "Sensor", 10),
+    EquipmentItem("SEN_DeltaOhm_HD523D_Generic.csv", "DELTAOHM", "HD523D_Generic", "Sensor", 10),
     EquipmentItem("SEN_DeltaOhm_LP_PYRA_Generic.csv", "DeltaOhm", "LP_PYRA_Generic", "Sensor", 5),
     EquipmentItem("SEN_EKO_MS40_Generic.csv", "EKO", "MS40_Generic", "Sensor", 5),
-    EquipmentItem("SEN_TRACKSO_SOZ03_Generic.csv", "TRACKSO", "SOZ03_Generic", "Sensor", 2),
+    EquipmentItem("SEN_Trackso_SOZ03_Generic.csv", "TRACKSO", "SOZ03_Generic", "Sensor", 2),
     EquipmentItem("SEN_Hukseflux_SR30_Generic.csv", "Hukseflux", "SR30_Generic", "Sensor", 15),
     EquipmentItem(
         "SEN_IngenieurBuro_Si-RS485TC-2T-v-MB_Generic.csv",
@@ -119,7 +118,7 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
         "Sensor",
         5,
     ),
-    EquipmentItem("SEN_KIPPZONEN_RT1_Generic.csv", "KIPPZONEN", "RT1_Generic", "Sensor", 10),
+    EquipmentItem("SEN_KippZonen_RT1_Generic.csv", "KIPPZONEN", "RT1_Generic", "Sensor", 10),
     EquipmentItem("SEN_KippZonen_DustIQ_Generic.csv", "KippZonen", "DustIQ_Generic", "Sensor", 15),
     EquipmentItem("SEN_KippZonen_SMP12_Generic.csv", "KippZonen", "SMP12_Generic", "Sensor", 15),
     EquipmentItem("SEN_LSI_DPA870_873_Generic.csv", "LSI", "DPA870_873_Generic", "Sensor", 10),
@@ -141,9 +140,9 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
         "Meter",
         15,
     ),
-    EquipmentItem("MET_CHINT_DTSU666_Generic.csv", "CHINT", "DTSU666_Generic", "Meter", 20),
+    EquipmentItem("MET_Chint_DTSU666_Generic.csv", "CHINT", "DTSU666_Generic", "Meter", 20),
     EquipmentItem(
-        "MET_CIRCUTOR_CVME3MINI_Generic.csv", "CIRCUTOR", "CVME3MINI_Generic", "Meter", 25
+        "MET_Circutor_CVME3MINI_Generic.csv", "CIRCUTOR", "CVME3MINI_Generic", "Meter", 25
     ),
     EquipmentItem(
         "MET_CarloGavazzi_EM210_Generic.csv", "CarloGavazzi", "EM210_Generic", "Meter", 30
@@ -152,21 +151,21 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
         "MET_EcoAdapt_POWERELEC_6_Generic.csv", "EcoAdapt", "POWERELEC_6_Generic", "Meter", 15
     ),
     EquipmentItem("MET_EDMI_Mk6_Generic.csv", "EDMI", "Mk6_Generic", "Meter", 20),
-    EquipmentItem("MET_HAGER_Generic_Generic.csv", "HAGER", "Generic_Generic", "Meter", 15),
+    EquipmentItem("MET_Hager_Generic_Generic.csv", "HAGER", "Generic_Generic", "Meter", 15),
     EquipmentItem("MET_Huawei_Power_Generic.csv", "Huawei", "Power_Generic", "Meter", 20),
     EquipmentItem(
         "MET_Inepro_PRO380-MOD-CT_Generic.csv", "Inepro", "PRO380-MOD-CT_Generic", "Meter", 20
     ),
-    EquipmentItem("MET_Janitza_Generic_Generic.csv", "Janitza", "Generic_Generic", "Meter", 50),
+    EquipmentItem("MET_Janitza_GENERIC_Generic.csv", "Janitza", "Generic_Generic", "Meter", 50),
     EquipmentItem("MET_Legrand_LEG412052_Generic.csv", "Legrand", "LEG412052_Generic", "Meter", 25),
     EquipmentItem("MET_Lettel_MAP4-34RJ_Generic.csv", "Lettel", "MAP4-34RJ_Generic", "Meter", 30),
     EquipmentItem("MET_Lettel_MCT4-45_Generic.csv", "Lettel", "MCT4-45_Generic", "Meter", 25),
     EquipmentItem("MET_Lettel_MCX4-34_Generic.csv", "Lettel", "MCX4-34_Generic", "Meter", 25),
     EquipmentItem("MET_Lettel_MCX4-34V_Generic.csv", "Lettel", "MCX4-34V_Generic", "Meter", 25),
-    EquipmentItem("MET_POLIER_MTR5LMOD_Generic.csv", "POLIER", "MTR5LMOD_Generic", "Meter", 20),
-    EquipmentItem("MET_SOCOMEC_COUNTIS_E23.csv", "SOCOMEC", "COUNTIS_E23", "Meter", 15),
-    EquipmentItem("MET_SOCOMEC_DIRIS_B10.csv", "SOCOMEC", "DIRIS_B10", "Meter", 20),
-    EquipmentItem("MET_SOCOMEC_Diris_A40.csv", "SOCOMEC", "Diris_A40", "Meter", 30),
+    EquipmentItem("MET_Polier_MTR5LMOD_Generic.csv", "POLIER", "MTR5LMOD_Generic", "Meter", 20),
+    EquipmentItem("MET_Socomec_COUNTIS_E23.csv", "SOCOMEC", "COUNTIS_E23", "Meter", 15),
+    EquipmentItem("MET_Socomec_DIRIS_B10.csv", "SOCOMEC", "DIRIS_B10", "Meter", 20),
+    EquipmentItem("MET_Socomec_Diris_A40.csv", "SOCOMEC", "Diris_A40", "Meter", 30),
     EquipmentItem(
         "MET_Schneider_EM1200-EM1220_Generic.csv", "Schneider", "EM1200-EM1220_Generic", "Meter", 20
     ),
@@ -181,7 +180,7 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
         "INV_ABB_TRIO_20_27_6_Generic.csv", "ABB", "TRIO_20_27_6_Generic", "Inverter", 50
     ),
     EquipmentItem(
-        "INV_ABB_ULTRA_Inverter_Generic.csv", "ABB", "ULTRA_Inverter_Generic", "Inverter", 50
+        "INV_ABB_Ultra_Inverter_Generic.csv", "ABB", "ULTRA_Inverter_Generic", "Inverter", 50
     ),
     EquipmentItem(
         "INV_AnswerDrives_Solargate_Generic.csv",
@@ -206,7 +205,7 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
     EquipmentItem(
         "INV_CyberPower_GENERIC_Generic.csv", "CyberPower", "GENERIC_Generic", "Inverter", 20
     ),
-    EquipmentItem("INV_EFACEC_Efasolar_Generic.csv", "EFACEC", "Efasolar_Generic", "Inverter", 40),
+    EquipmentItem("INV_Efacec_Efasolar_Generic.csv", "EFACEC", "Efasolar_Generic", "Inverter", 40),
     EquipmentItem(
         "INV_GoodWe_ET_Series_Generic.csv",
         "GoodWe",
@@ -250,13 +249,13 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
     EquipmentItem("INV_Huawei_V2_Generic.csv", "Huawei", "V2_Generic", "Inverter", 50),
     EquipmentItem("INV_Huawei_V3_Generic.csv", "Huawei", "V3_Generic", "Inverter", 60),
     EquipmentItem("INV_Huawei_SUN2000_Generic.csv", "Huawei", "SUN2000_Generic", "Inverter", 70),
-    EquipmentItem("INV_JEMA_Generic_Generic.csv", "JEMA", "Generic_Generic", "Inverter", 25),
+    EquipmentItem("INV_Jema_Generic_Generic.csv", "JEMA", "Generic_Generic", "Inverter", 25),
     EquipmentItem(
-        "INV_KEHUA_SPI_100K-250K-B_Generic.csv", "KEHUA", "SPI_100K-250K-B_Generic", "Inverter", 50
+        "INV_Kehua_SPI_100K-250K-B_Generic.csv", "KEHUA", "SPI_100K-250K-B_Generic", "Inverter", 50
     ),
-    EquipmentItem("INV_KOSTAL_PIKO_CI_Generic.csv", "KOSTAL", "PIKO_CI_Generic", "Inverter", 40),
-    EquipmentItem("INV_KSTAR_Generic_Generic.csv", "KSTAR", "Generic_Generic", "Inverter", 30),
-    EquipmentItem("INV_KSTAR_KIG1-250K_Generic.csv", "KSTAR", "KIG1-250K_Generic", "Inverter", 40),
+    EquipmentItem("INV_Kostal_PIKO_CI_Generic.csv", "KOSTAL", "PIKO_CI_Generic", "Inverter", 40),
+    EquipmentItem("INV_Kstar_Generic_Generic.csv", "KSTAR", "Generic_Generic", "Inverter", 30),
+    EquipmentItem("INV_Kstar_KIG1-250K_Generic.csv", "KSTAR", "KIG1-250K_Generic", "Inverter", 40),
     EquipmentItem(
         "INV_Kaco_NX1-NX3_Series_Generic.csv", "Kaco", "NX1-NX3_Series_Generic", "Inverter", 40
     ),
@@ -270,12 +269,12 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
     EquipmentItem("INV_SAJ_R6_Generic.csv", "SAJ", "R6_Generic", "Inverter", 30),
     EquipmentItem("INV_SAJ_Sununo_Plus_Generic.csv", "SAJ", "Sununo_Plus_Generic", "Inverter", 30),
     EquipmentItem(
-        "INV_SATCON_PowerGate_Generic.csv", "SATCON", "PowerGate_Generic", "Inverter", 30
+        "INV_Satcon_PowerGate_Generic.csv", "SATCON", "PowerGate_Generic", "Inverter", 30
     ),
     EquipmentItem("INV_Siel_10TL_Generic.csv", "Siel", "10TL_Generic", "Inverter", 15),
-    EquipmentItem("INV_SIEL_DSPX_Generic.csv", "SIEL", "DSPX_Generic", "Inverter", 15),
+    EquipmentItem("INV_Siel_DSPX_Generic.csv", "SIEL", "DSPX_Generic", "Inverter", 15),
     EquipmentItem(
-        "INV_SIEL_Solar_Converters_Generic.csv", "SIEL", "Solar_Converters_Generic", "Inverter", 15
+        "INV_Siel_Solar_Converters_Generic.csv", "SIEL", "Solar_Converters_Generic", "Inverter", 15
     ),
     EquipmentItem("INV_SMA_Generic_Generic.csv", "SMA", "Generic_Generic", "Inverter", 35),
     EquipmentItem(
@@ -288,7 +287,7 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
     EquipmentItem(
         "INV_SofarSolar_1-40KTL_Generic.csv", "SofarSolar", "1-40KTL_Generic", "Inverter", 40
     ),
-    EquipmentItem("INV_Solax_Generic_Generic.csv", "Solax", "Generic_Generic", "Inverter", 30),
+    EquipmentItem("INV_SolaX_Generic_Generic.csv", "Solax", "Generic_Generic", "Inverter", 30),
 ]
 
 
@@ -299,7 +298,7 @@ EQUIPMENT_CATALOG: list[EquipmentItem] = [
 
 def test_trackso_soz03_monitoring_contract() -> None:
     """Trackso's SOZ-03 guide lists two measurements and a separate configuration map."""
-    path = find_definition_file(DEFINITIONS_DIR, "SEN_TRACKSO_SOZ03_Generic.csv")
+    path = find_definition_file(DEFINITIONS_DIR, "SEN_Trackso_SOZ03_Generic.csv")
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.reader(stream, delimiter=";")
         next(reader)
@@ -559,14 +558,10 @@ def test_live_extraction_solargate_industrial_pdf() -> None:
     Validates live extraction from real industrial inverter documentation:
     Answer Drives Solargate Manual (Pages 160-173).
     """
-    candidate_paths = [
-        Path.home() / "Downloads" / "ADSolargateManENHWSW 02-11-09 (1).pdf",
-        REPO_ROOT / "ADSolargateManENHWSW 02-11-09 (1).pdf",
-        STRESS_FIXTURES / "ADSolargateManENHWSW 02-11-09 (1).pdf",
-    ]
-    pdf_path = next((p for p in candidate_paths if p.is_file()), None)
-    if pdf_path is None:
-        pytest.skip("Solargate PDF manual not found in expected paths")
+    env_pdf = os.environ.get("DEFFILEGEN_SOLARGATE_PDF", "").strip()
+    pdf_path = Path(env_pdf) if env_pdf else None
+    if pdf_path is None or not pdf_path.is_file():
+        pytest.skip("Optional DEFFILEGEN_SOLARGATE_PDF manual path not configured")
 
     extractor = Extractor()
     generator = Generator()
@@ -629,13 +624,24 @@ def test_live_extraction_foxess_industrial_pdf() -> None:
         assert report.is_valid, f"Validation issues: {[str(i) for i in report.issues]}"
 
 
-def test_live_extraction_stress_controller_xml() -> None:
+def test_live_extraction_stress_controller_xml(tmp_path: Path) -> None:
     """
-    Validates live extraction and Webdyn definition generation from a massive 5,000-register XML map.
+    Validates live extraction and Webdyn definition generation from a synthetic 5,000-register XML map.
     """
-    xml_path = STRESS_FIXTURES / "stress.xml"
-    if not xml_path.is_file():
-        pytest.skip(f"Stress XML file not found: {xml_path}")
+    xml_path = tmp_path / "stress.xml"
+    rows_xml = [
+        (
+            f"  <row><Name>Stress Var {i}</Name><Tag>stress_tag_{i}</Tag>"
+            f"<RegisterType>Holding Register</RegisterType><Address>{i}</Address>"
+            f"<Type>U16</Type><Factor>1</Factor><Offset>0</Offset><Unit>W</Unit>"
+            f"<Action>4</Action></row>"
+        )
+        for i in range(5000)
+    ]
+    xml_path.write_text(
+        "<?xml version='1.0' encoding='utf-8'?>\n<data>\n" + "\n".join(rows_xml) + "\n</data>\n",
+        encoding="utf-8",
+    )
 
     extractor = Extractor()
     generator = Generator()
@@ -643,27 +649,28 @@ def test_live_extraction_stress_controller_xml() -> None:
     raw_tables = extractor.extract_from_xml(str(xml_path))
     mapped_stream = extractor.map_and_clean(raw_tables, address_offset=0)
 
-    with tempfile.TemporaryDirectory() as tmp_dir:
-        out_csv = os.path.join(tmp_dir, "OTH_Industrial_Stress_XML.csv")
-        cfg = GeneratorConfig(
-            input_file=str(xml_path),
-            output=out_csv,
-            protocol="ModbusTCP",
-            category="Io",
-            manufacturer="Industrial",
-            model="StressController",
-            forced_write="True",
-        )
+    out_csv = str(tmp_path / "OTH_Industrial_Stress_XML.csv")
+    if not mapped_stream:
+        pytest.fail("No registers mapped from synthetic stress XML")
+    cfg = GeneratorConfig(
+        input_file=str(xml_path),
+        output=out_csv,
+        protocol="ModbusTCP",
+        category="Io",
+        manufacturer="Industrial",
+        model="StressController",
+        forced_write="True",
+    )
 
-        success = run_generator(cfg, input_data=mapped_stream)
-        assert success, "run_generator failed for Stress XML extraction"
-        assert os.path.isfile(out_csv), f"Output file missing: {out_csv}"
+    success = run_generator(cfg, input_data=mapped_stream)
+    assert success, "run_generator failed for Stress XML extraction"
+    assert os.path.isfile(out_csv), f"Output file missing: {out_csv}"
 
-        reg_count = count_csv_registers(out_csv)
-        assert reg_count >= 5000, f"Expected at least 5000 registers, got {reg_count}"
+    reg_count = count_csv_registers(out_csv)
+    assert reg_count >= 5000, f"Expected at least 5000 registers, got {reg_count}"
 
-        report = generator.validate_csv_detailed(out_csv, strict=True, strict_overlap=False)
-        assert report.is_valid, f"Validation issues: {[str(i) for i in report.issues]}"
+    report = generator.validate_csv_detailed(out_csv, strict=True, strict_overlap=False)
+    assert report.is_valid, f"Validation issues: {[str(i) for i in report.issues]}"
 
 
 # =============================================================================

@@ -20,11 +20,6 @@
       "sha256": "bfcf85406df277367a8c26d2dea5f26f6a7094bfb0cb7198cb1f871e716ce8c2"
     },
     {
-      "filename": "Conext-RL-Using-Modbus-Application-Note(1).pdf",
-      "size_bytes": 367931,
-      "sha256": "9ebd2c1c2fe1b61cd842830728a87504787b7bb4728404e866bb1ab38d3b62ea"
-    },
-    {
       "filename": "Conext-RL-Using-Modbus-Application-Note.pdf",
       "size_bytes": 367754,
       "sha256": "cf8fd0c6148934a05562aec7bada5b3ea914ec54f77890c793b41287c2bda86f"
@@ -73,7 +68,6 @@
         "AN20180607_Conext-CL125-Modbus-Application-Note-inc-Modbus-Map-976-0405-01-01_Rev-A_ENG.pdf",
         "Conext-CL-60-Modbus-Registers-Map.pdf",
         "Conext-CL_Modbus-Registers-Map_Rev1.5.pdf",
-        "Conext-RL-Using-Modbus-Application-Note(1).pdf",
         "Conext-RL-Using-Modbus-Application-Note.pdf",
         "Conext-RL_installation-demarrage.pdf",
         "Conext-TL-Using-Modbus-Application-Note.pdf",
@@ -93,7 +87,6 @@
             "AN20180607_Conext-CL125-Modbus-Application-Note-inc-Modbus-Map-976-0405-01-01_Rev-A_ENG.pdf",
             "Conext-CL-60-Modbus-Registers-Map.pdf",
             "Conext-CL_Modbus-Registers-Map_Rev1.5.pdf",
-            "Conext-RL-Using-Modbus-Application-Note(1).pdf",
             "Conext-RL-Using-Modbus-Application-Note.pdf",
             "Conext-RL_installation-demarrage.pdf",
             "Conext-TL-Using-Modbus-Application-Note.pdf",
@@ -117,7 +110,6 @@
         "AN20180607_Conext-CL125-Modbus-Application-Note-inc-Modbus-Map-976-0405-01-01_Rev-A_ENG.pdf",
         "Conext-CL-60-Modbus-Registers-Map.pdf",
         "Conext-CL_Modbus-Registers-Map_Rev1.5.pdf",
-        "Conext-RL-Using-Modbus-Application-Note(1).pdf",
         "Conext-RL-Using-Modbus-Application-Note.pdf",
         "Conext-RL_installation-demarrage.pdf",
         "Conext-TL-Using-Modbus-Application-Note.pdf",
@@ -137,7 +129,6 @@
             "AN20180607_Conext-CL125-Modbus-Application-Note-inc-Modbus-Map-976-0405-01-01_Rev-A_ENG.pdf",
             "Conext-CL-60-Modbus-Registers-Map.pdf",
             "Conext-CL_Modbus-Registers-Map_Rev1.5.pdf",
-            "Conext-RL-Using-Modbus-Application-Note(1).pdf",
             "Conext-RL-Using-Modbus-Application-Note.pdf",
             "Conext-RL_installation-demarrage.pdf",
             "Conext-TL-Using-Modbus-Application-Note.pdf",

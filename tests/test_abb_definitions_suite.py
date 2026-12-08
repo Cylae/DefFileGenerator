@@ -13,7 +13,7 @@ Tests full compliance and domain fidelity for:
 Validates:
   1. The 5 Webdyn Pillars (UTF-8 no BOM, CRLF, 11 columns, sequential 1..N indices).
   2. Exact Modbus addressing, signedness, scale factors, and canonical SunPM tags.
-  3. Multi-directory synchronization across production/, Definitions/ABB/, Definitions/, generated_definitions/, tagged_definitions/.
+  3. Canonical production catalog provenance and companion WebdynSun .ini pairing.
 """
 
 from __future__ import annotations
