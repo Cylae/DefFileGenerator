@@ -312,6 +312,7 @@ def main() -> int:
                         pytest_basetemp,
                         "--cov=DefFileGenerator",
                         "--cov=web",
+                        "--cov-fail-under=70",
                         "--cov-report=term-missing",
                     ],
                     env,

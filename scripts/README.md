@@ -39,9 +39,8 @@ python scripts/validate_production.py
 # Verify static HTML/JS DOM ID parity in web/static/index.html
 python scripts/verify_web_dom.py
 
-# Regenerate production/CATALOG.json and sources/MANIFEST.json
-python scripts/generate_definitions_catalog.py --production
-python scripts/import_and_organize_sources.py
+# Refresh production indexes and the source manifest from the local archive
+python scripts/dev_actions.py refresh-catalog
 
 # Generate local per-range wiring diagrams (gitignored) and launch Web Studio
 python scripts/generate_wiring_illustrations.py

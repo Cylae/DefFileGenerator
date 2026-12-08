@@ -871,6 +871,8 @@ DefFileGenerator/
 
 Exact historical model profiles retain their published filenames under `production/<Manufacturer>/Legacy_*` ranges alongside `VERSIONS.json`. [Architecture](docs/architecture.md) · [Production Catalog](production/README.md)
 
+For code work, a partial, sparse checkout can load manuals and the production catalog on demand while retaining access to the commit history. [Lightweight checkout](docs/development.md#lightweight-checkout)
+
 ---
 
 ## 📄 License

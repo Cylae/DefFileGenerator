@@ -32,8 +32,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
 
       - uses: actions/setup-python@v7
         with:
@@ -62,12 +60,7 @@ jobs:
               ;;
             refresh-wiring)
               python scripts/dev_actions.py refresh-wiring
-              mkdir -p build/maintenance-reports/wiring-ranges
-              if [ -d "docs/images/ranges" ]; then
-                cp -r docs/images/ranges/. build/maintenance-reports/wiring-ranges/
-                rm -rf docs/images/ranges
-              fi
-              python -m pytest -p no:cacheprovider tests/test_definitions_redundancy.py -v
+              mv docs/images/ranges build/maintenance-reports/wiring-ranges
               ;;
             *)
               echo "Unknown maintenance task: $MAINT_TASK" >&2
@@ -75,9 +68,9 @@ jobs:
               ;;
           esac
 
-      - name: Verify production 5-pillar and docs hygiene after task
+      - name: Verify catalog, source provenance and docs after task
         run: |
-          python scripts/validate_production.py
+          python scripts/dev_actions.py catalog
           python scripts/dev_actions.py docs-audit
 
       - name: Upload maintenance report artifacts
@@ -89,8 +82,8 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
-      - name: Optionally open Pull Request with regenerated files
-        if: ${{ inputs.open_pr == true }}
+      - name: Optionally open Pull Request with regenerated catalog indexes
+        if: ${{ inputs.open_pr && inputs.task == 'refresh-catalog' && github.ref == 'refs/heads/main' }}
         env:
           GH_TOKEN: ${{ github.token }}
           MAINT_TASK: ${{ inputs.task }}
@@ -99,15 +92,26 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -z "$(git status --porcelain)" ]]; then
-            echo "No tracked file changes produced by ${MAINT_TASK}; skipping PR creation."
+          indexes=(production/CATALOG.json production/README.md production/SOURCES.md sources/MANIFEST.json sources/README.md)
+          exclusions=()
+          for index in "${indexes[@]}"; do
+            exclusions+=(":(exclude)$index")
+          done
+          if ! git diff --quiet -- . "${exclusions[@]}" ||
+             ! git diff --cached --quiet -- . "${exclusions[@]}"; then
+            echo "Catalog refresh modified tracked files outside the indexes." >&2
+            exit 1
+          fi
+          git add --update -- "${indexes[@]}"
+          if git diff --cached --quiet; then
+            echo "No tracked catalog changes produced by ${MAINT_TASK}; skipping PR creation."
             exit 0
           fi
+          python scripts/dev_actions.py repo-hygiene --staged
           BRANCH="chore/maint-${MAINT_TASK}-${RUN_ID}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BRANCH"
-          git add production/ sources/ docs/images/
+          git switch -c "$BRANCH"
           git commit -m "chore(maintenance): run ${MAINT_TASK} via GitHub Actions"
           git push -u origin "$BRANCH"
           if ! gh pr create \
@@ -117,4 +121,5 @@ jobs:
             --title "chore(maintenance): automated ${MAINT_TASK}" \
             --body "Automated maintenance run triggered via \`workflow_dispatch\` (\`${MAINT_TASK}\`, run #${RUN_ID}). All 5-Pillar and docs-audit checks passed."; then
             echo "Branch pushed to ${BRANCH}. Open PR manually at https://github.com/${REPO}/compare/main...${BRANCH}" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi

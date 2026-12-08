@@ -53,7 +53,7 @@ Assume current directory is the repo or worktree root and `PYTHONPATH` is set to
 | **Frontend JS Contracts** | `node tests/interface_frontend_contracts.js web/static/app.js` |
 | **5-Pillar Production Audit** | `python scripts/validate_production.py` |
 | **Fast Targeted Pytest** | `python -m pytest -p no:cacheprovider tests/test_version_consistency.py tests/test_build_exe.py tests/test_definitions_library.py tests/test_webdynsun_ini.py tests/test_5pillars_strict_certification.py` |
-| **Full Suite + Coverage** | `python -m pytest -p no:cacheprovider --cov=DefFileGenerator --cov=web --cov-report=term-missing` |
+| **Full Suite + Coverage** | `python -m pytest -p no:cacheprovider --cov=DefFileGenerator --cov=web --cov-fail-under=70 --cov-report=term-missing` |
 
 ---
 
