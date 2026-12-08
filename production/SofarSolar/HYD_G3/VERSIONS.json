@@ -2,50 +2,18 @@
   "schema_version": "1.0",
   "manufacturer": "SofarSolar",
   "range": "HYD_G3",
-  "updated_at": "2026-11-26T09:21:02+00:00",
-  "sources": [
-    {
-      "filename": "SOFAR HYD-3PH and SOFAR -G3 Modbus Protocol 2021-10-14_Client.xlsx",
-      "size_bytes": 212020,
-      "sha256": "8aff5b8661f24412e87b064d85c8a10a539d85a247e6faf493a42082a7296698"
-    },
-    {
-      "filename": "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP.pdf",
-      "size_bytes": 2635770,
-      "sha256": "2dc56957c66a9c265be81ff500059510ceb19e5159d9cb01274220471c909f3b"
-    },
-    {
-      "filename": "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP_V1_07_EN.pdf",
-      "size_bytes": 4117002,
-      "sha256": "ac93dfa07086ed27b595a15ccde78ca9fcbdc1678c1d595c9516e82ef3499d34"
-    },
-    {
-      "filename": "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.pdf",
-      "size_bytes": 1874335,
-      "sha256": "cfcf6ee084ecdb6ea55aeec774d6061faf2064d608420a26a69a53084b3f7547"
-    },
-    {
-      "filename": "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.xlsx",
-      "size_bytes": 240983,
-      "sha256": "7393c292b3e6ceffe49d33a9f11e536901829fe0680bc74c6014fe9f0f8169ee"
-    }
-  ],
+  "updated_at": "2026-12-08T15:08:38+00:00",
+  "sources": [],
   "files": {
     "WebdynSunPM/INV_SofarSolar_HYD_G3_Generic.csv": {
       "file": "WebdynSunPM/INV_SofarSolar_HYD_G3_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "19e227016cd9bb4263a43acb56ce28e23a1f2ca2b07d9df1e3b95d4d1dc00722",
-      "size_bytes": 31763,
+      "version": "1.0.1",
+      "sha256": "6b738f44bdcc2b953624d40c1f8c7405ea6d88a7904ae5c1dc86a1c12b02b276",
+      "size_bytes": 31765,
       "register_count": 538,
-      "updated_at": "2026-11-26T09:21:02+00:00",
-      "sources": [
-        "SOFAR HYD-3PH and SOFAR -G3 Modbus Protocol 2021-10-14_Client.xlsx",
-        "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP.pdf",
-        "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP_V1_07_EN.pdf",
-        "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.pdf",
-        "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.xlsx"
-      ],
+      "updated_at": "2026-12-08T15:08:38+00:00",
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",
@@ -60,24 +28,26 @@
             "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.pdf",
             "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.xlsx"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "6b738f44bdcc2b953624d40c1f8c7405ea6d88a7904ae5c1dc86a1c12b02b276",
+          "size_bytes": 31765,
+          "register_count": 538,
+          "updated_at": "2026-12-08T15:08:38+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_SofarSolar_HYD_G3_Generic.ini": {
       "file": "WebdynSun/INV_SofarSolar_HYD_G3_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "6ed7b1513ab2a1080ddbe49b64250fd9baa4841b675aa3f4794909819e242daa",
-      "size_bytes": 25291,
+      "version": "1.0.1",
+      "sha256": "c5e2e6fb54a8bccd9dfeec95e1e97dd790f035901d2cec63da1b61809dbba522",
+      "size_bytes": 25293,
       "register_count": 536,
-      "updated_at": "2026-11-26T09:21:02+00:00",
-      "sources": [
-        "SOFAR HYD-3PH and SOFAR -G3 Modbus Protocol 2021-10-14_Client.xlsx",
-        "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP.pdf",
-        "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP_V1_07_EN.pdf",
-        "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.pdf",
-        "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.xlsx"
-      ],
+      "updated_at": "2026-12-08T15:08:38+00:00",
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",
@@ -92,6 +62,14 @@
             "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.pdf",
             "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.xlsx"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "c5e2e6fb54a8bccd9dfeec95e1e97dd790f035901d2cec63da1b61809dbba522",
+          "size_bytes": 25293,
+          "register_count": 536,
+          "updated_at": "2026-12-08T15:08:38+00:00",
+          "sources": []
         }
       ]
     }

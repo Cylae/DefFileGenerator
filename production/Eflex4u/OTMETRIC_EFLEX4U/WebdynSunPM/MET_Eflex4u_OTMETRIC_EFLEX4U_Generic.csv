@@ -236,7 +236,7 @@ Modbus;Meter;Eflex4u;OTMETRIC_EFLEX4U Generic;;;;;;;
 235;4;1232;U64;;kvarhSumBAL_C_Balance_of_system_capacitive_reactive_en_imp_exp;;0.100000;0.000000;varh;4
 236;4;1236;U64;;kvarhSumBAL_L_Balance_of_system_inductive_reactive_en_imp_exp;;0.100000;0.000000;varh;4
 237;4;1240;U64;;kvarhSumBAL_Balance_of_system_reactive_energy_BAL_C_Plus_BAL_L;;0.100000;0.000000;varh;4
-238;4;1280;U32;;HaV1_Phase_1_N_voltage_component_0_DC;U_DC;0.010000;0.000000;%;4
+238;4;1280;U32;;HaV1_Phase_1_N_voltage_component_0_DC;;0.010000;0.000000;%;4
 239;4;1282;U32;;HaV1_Phase_1_N_voltage_component_1st;;0.010000;0.000000;%;4
 240;4;1284;U32;;HaV1_Phase_1_N_voltage_component_2nd;;0.010000;0.000000;%;4
 241;4;1286;U32;;HaV1_Phase_1_N_voltage_component_3rd;;0.010000;0.000000;%;4
@@ -332,7 +332,7 @@ Modbus;Meter;Eflex4u;OTMETRIC_EFLEX4U Generic;;;;;;;
 331;4;1466;U32;;HaV31_Line_31_voltage_component_13th;;0.010000;0.000000;%;4
 332;4;1468;U32;;HaV31_Line_31_voltage_component_14th;;0.010000;0.000000;%;4
 333;4;1470;U32;;HaV31_Line_31_voltage_component_15th;;0.010000;0.000000;%;4
-334;4;1472;U32;;HaA1_Phase_1_current_component_0_DC;I_DC;0.010000;0.000000;%;4
+334;4;1472;U32;;HaA1_Phase_1_current_component_0_DC;;0.010000;0.000000;%;4
 335;4;1474;U32;;HaA1_Phase_1_current_component_1st;;0.010000;0.000000;%;4
 336;4;1476;U32;;HaA1_Phase_1_current_component_2nd;;0.010000;0.000000;%;4
 337;4;1478;U32;;HaA1_Phase_1_current_component_3rd;;0.010000;0.000000;%;4

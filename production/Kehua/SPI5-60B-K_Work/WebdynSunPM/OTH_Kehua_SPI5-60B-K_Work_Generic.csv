@@ -11,7 +11,7 @@ Modbus;Other;Kehua;SPI5-60B-K_Work Generic;;;;;;;
 10;3;4517;U16;;W-phase grid current;;0.076923;0.000000;A;4
 11;3;4518;I16;;Grid-connected total active power;P_AC;0.071429;0.000000;kW;4
 12;3;4519;I16;;Grid-connected total reactive power;Q_AC;0.066667;0.000000;kVar;4
-13;3;4520;I16;;Heatsink temperature;TEMP_INT;0.062500;0.000000;kVar;4
+13;3;4520;I16;;Heatsink temperature;TEMP_INT;0.062500;0.000000;°C;4
 14;3;4521;I16;;Inner temperature;;0.058824;0.000000;Deg. Celsius;4
 15;3;4522;U16;;Grid-connected total apparent power;S_AC;0.055556;0.000000;kVA;4
 16;3;4523;I16;;IGBT temperature;;0.052632;0.000000;Deg. Celsius;4

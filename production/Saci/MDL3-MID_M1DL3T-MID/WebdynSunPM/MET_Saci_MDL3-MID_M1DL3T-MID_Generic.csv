@@ -7,9 +7,9 @@ Modbus;Meter;Saci;MDL3-MID_M1DL3T-MID Generic;;;;;;;
 6;3;266;I16;;Frequency;FREQ;0.100000;0.000000;Hz;4
 7;3;267;I16;;Power factor;PF;0.001000;0.000000;;4
 8;3;270;I32;;Total import active energy;E_IMP;0.010000;0.000000;kWh;4
-9;3;272;I32;;Import active energy tariff T1;P_AC_1;0.010000;0.000000;kWh;4
-10;3;274;I32;;Import active energy tariff T2;P_AC_2;0.010000;0.000000;kWh;4
-11;3;276;I32;;Import active energy tariff T3;P_AC_3;0.010000;0.000000;kWh;4
+9;3;272;I32;;Import active energy tariff T1;;0.010000;0.000000;kWh;4
+10;3;274;I32;;Import active energy tariff T2;;0.010000;0.000000;kWh;4
+11;3;276;I32;;Import active energy tariff T3;;0.010000;0.000000;kWh;4
 12;3;278;I32;;Import active energy tariff T4;;0.010000;0.000000;kWh;4
 13;3;280;I32;;Total export active energy;E_EXP;0.010000;0.000000;kWh;4
 14;3;282;I32;;Export active energy tariff T1;;0.010000;0.000000;kWh;4

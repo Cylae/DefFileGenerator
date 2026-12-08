@@ -324,7 +324,7 @@ Modbus;Logger;Sungrow;LC300 Generic;;;;;;;
 323;4;9962;U16;;Register_9962;register_9962;100.000000;0.000000;;4
 324;4;9963;U16;;Register_9963;register_9963;100.000000;0.000000;;4
 325;4;9964;U16;;Register_9964;register_9964;100.000000;0.000000;;4
-326;4;10000;U16;;0xAA：并网模式（On-grid mode） 0x55 : 离网模式（Off-grid mode） 0xBB ：VSG模式（VSG mode）;v_0xaaongrid_mode0x55_offgrid_mode0xbb_vsgvsg_mode;100.000000;0.000000;;4
+326;4;10000;U16;;0xAA：并网模式(On-grid mode) 0x55 : 离网模式(Off-grid mode) 0xBB ：VSG模式(VSG mode);v_0xaaongrid_mode0x55_offgrid_mode0xbb_vsgvsg_mode;100.000000;0.000000;;4
 327;4;10001;U16;;See Reference;see_reference;100.000000;0.000000;;4
 328;4;10002;U32;;Register_10002;register_10002;10.000000;0.000000;kW;4
 329;4;10004;U32;;Register_10004;register_10004;10.000000;0.000000;kWh;4
@@ -394,15 +394,15 @@ Modbus;Logger;Sungrow;LC300 Generic;;;;;;;
 393;4;10144;U16;;Register_10144;register_10144;1.000000;0.000000;;4
 394;4;10148;U32;;See Reference：Sub-device Configuration Status;see_referencesubdevice_configuration_status;1.000000;0.000000;;9
 395;4;10150;U32;;See Reference：System Fault Status 1;see_referencesystem_fault_status_1;100.000000;0.000000;;9
-396;4;10152;U32;;Reserved;reserved;100.000000;0.000000;;0
+396;4;10152;U32;;Reserved;;100.000000;0.000000;;0
 397;4;10154;U32;;See Reference：System Alarm Status 1;see_referencesystem_alarm_status_1;100.000000;0.000000;;9
-398;4;10156;U32;;Reserved;reserved_1;100.000000;0.000000;;0
+398;4;10156;U32;;Reserved;;100.000000;0.000000;;0
 399;4;10158;U16;;Parsed as ASCII code;parsed_as_ascii_code_2;1.000000;0.000000;;4
 400;4;10165;U16;;Register_10165;register_10165;1.000000;0.000000;;4
 401;4;10166;U32;;See Reference: System status information;see_reference_system_status_information;100.000000;0.000000;;9
-402;4;10171;U16;;Parsed as ASCII code. No communication uploaded "- -";parsed_as_ascii_code_no_communication_uploaded;1.000000;0.000000;;4
+402;4;10171;U16;;"Parsed as ASCII code. No communication uploaded ""- -""";parsed_as_ascii_code_no_communication_uploaded;1.000000;0.000000;;4
 403;4;10182;U16;;Register_10182;register_10182;1.000000;0.000000;;4
-404;4;10183;U16;;Parsed as ASCII code. No communication uploaded "- -";parsed_as_ascii_code_no_communication_uploaded_1;1.000000;0.000000;;4
+404;4;10183;U16;;"Parsed as ASCII code. No communication uploaded ""- -""";parsed_as_ascii_code_no_communication_uploaded_1;1.000000;0.000000;;4
 405;4;10190;U16;;Register_10190;register_10190;1.000000;0.000000;;4
 406;4;10191;U16;;0：Offline；1：Online;v_0offline1online;1.000000;0.000000;;4
 407;4;10192;U16;;0：Non-upgradeable；1：Upgradeable;v_0nonupgradeable1upgradeable;1.000000;0.000000;;4
@@ -412,7 +412,7 @@ Modbus;Logger;Sungrow;LC300 Generic;;;;;;;
 411;4;10201;U16;;0：No power reduction needed 1：Request load reduction 2：Request lower charging power If the power reduction request exists for 10s, a system stop will be triggered.;v_0no_power_reduction_needed_1request_load_reduction2request_lower_charging_powerif_the_power_reduction_request_exists_for_10s_a_system_stop_will_be_triggered;100.000000;0.000000;;4
 412;4;10206;U32;;See Reference;see_reference_1;1.000000;0.000000;;4
 413;4;10208;U16;;0：Not support 1：Support;v_0not_support_1support;100.000000;0.000000;;4
-414;4;10209;U16;;Parsed as ASCII code. No communication uploaded "- -";parsed_as_ascii_code_no_communication_uploaded_2;1.000000;0.000000;;4
+414;4;10209;U16;;"Parsed as ASCII code. No communication uploaded ""- -""";parsed_as_ascii_code_no_communication_uploaded_2;1.000000;0.000000;;4
 415;4;10220;U16;;Register_10220;register_10220;1.000000;0.000000;;4
 416;4;10225;U16;;See Reference: Working Status;see_reference_working_status;1.000000;0.000000;;9
 417;4;10226;U16;;Register_10226;register_10226;1.000000;0.000000;;4
@@ -481,17 +481,17 @@ Modbus;Logger;Sungrow;LC300 Generic;;;;;;;
 480;4;10316;U16;;See Reference;see_reference_16;100.000000;0.000000;;4
 481;4;10317;U16;;0：Offline；1：Online;v_0offline1online_5;100.000000;0.000000;;4
 482;4;10318;U16;;0：Non-upgradeable；1：Upgradeable;v_0nonupgradeable1upgradeable_2;100.000000;0.000000;;4
-483;4;10319;U16;;U16 type data is converted to binary data, and the upper and lower bits are converted to ASCII code characters and then displayed on the page. DIOPSIDE-B_01011.01.01 No communication uploaded "- -";u16_type_data_is_converted_to_binary_data_and_the_upper_and_lower_bits_are_converted_to_ascii_code_characters_and_then_displayed_on_the_pagediopsideb_010110101no_communication_uploaded;1.000000;0.000000;;4
+483;4;10319;U16;;"U16 type data is converted to binary data, and the upper and lower bits are converted to ASCII code characters and then displayed on the page. DIOPSIDE-B_01011.01.01 No communication uploaded ""- -""";u16_type_data_is_converted_to_binary_data_and_the_upper_and_lower_bits_are_converted_to_ascii_code_characters_and_then_displayed_on_the_pagediopsideb_010110101no_communication_uploaded;1.000000;0.000000;;4
 484;4;10329;U16;;Register_10329;register_10329_1;1.000000;0.000000;;4
-485;4;10330;U16;;U16 type data is converted to binary data, and the upper and lower bits are converted to ASCII code characters and then displayed on the page. DIOPSIDE-B_03011.01.01 No communication uploaded "- -";u16_type_data_is_converted_to_binary_data_and_the_upper_and_lower_bits_are_converted_to_ascii_code_characters_and_then_displayed_on_the_pagediopsideb_030110101no_communication_uploaded;1.000000;0.000000;;4
+485;4;10330;U16;;"U16 type data is converted to binary data, and the upper and lower bits are converted to ASCII code characters and then displayed on the page. DIOPSIDE-B_03011.01.01 No communication uploaded ""- -""";u16_type_data_is_converted_to_binary_data_and_the_upper_and_lower_bits_are_converted_to_ascii_code_characters_and_then_displayed_on_the_pagediopsideb_030110101no_communication_uploaded;1.000000;0.000000;;4
 486;4;10340;U16;;Register_10340;register_10340;1.000000;0.000000;;4
-487;4;10341;U16;;U16 type data is converted to binary data, and the upper and lower bits are converted to ASCII code characters and then displayed on the page. DIOPSIDE-B_08011.01.01 No communication uploaded "- -";u16_type_data_is_converted_to_binary_data_and_the_upper_and_lower_bits_are_converted_to_ascii_code_characters_and_then_displayed_on_the_pagediopsideb_080110101no_communication_uploaded;1.000000;0.000000;;4
+487;4;10341;U16;;"U16 type data is converted to binary data, and the upper and lower bits are converted to ASCII code characters and then displayed on the page. DIOPSIDE-B_08011.01.01 No communication uploaded ""- -""";u16_type_data_is_converted_to_binary_data_and_the_upper_and_lower_bits_are_converted_to_ascii_code_characters_and_then_displayed_on_the_pagediopsideb_080110101no_communication_uploaded;1.000000;0.000000;;4
 488;4;10351;U16;;Register_10351;register_10351;1.000000;0.000000;;4
-489;4;10352;U16;;U16 type data is converted to binary data, and the upper and lower bits are converted to ASCII code characters and then displayed on the page. S202311123244 No communication uploaded "- -";u16_type_data_is_converted_to_binary_data_and_the_upper_and_lower_bits_are_converted_to_ascii_code_characters_and_then_displayed_on_the_pages202311123244no_communication_uploaded;1.000000;0.000000;;4
+489;4;10352;U16;;"U16 type data is converted to binary data, and the upper and lower bits are converted to ASCII code characters and then displayed on the page. S202311123244 No communication uploaded ""- -""";u16_type_data_is_converted_to_binary_data_and_the_upper_and_lower_bits_are_converted_to_ascii_code_characters_and_then_displayed_on_the_pages202311123244no_communication_uploaded;1.000000;0.000000;;4
 490;4;10361;U16;;Register_10361;register_10361_1;1.000000;0.000000;;4
 491;4;10362;U16;;Reference 'Country (Region) Codes Used for Inverter Communication;reference_country_region_codes_used_for_inverter_communication;1.000000;0.000000;;4
 492;4;10363;U16;;Register_10363;register_10363_1;100.000000;0.000000;;4
-493;4;10364;U16;;U16 type data is converted to binary data, and the upper and lower bits are converted to ASCII code characters and then displayed on the page. LCD_DIAMOND-B_V11_V01_B No communication uploaded "- -";u16_type_data_is_converted_to_binary_data_and_the_upper_and_lower_bits_are_converted_to_ascii_code_characters_and_then_displayed_on_the_pagelcd_diamondb_v11_v01_bno_communication_uploaded;1.000000;0.000000;;4
+493;4;10364;U16;;"U16 type data is converted to binary data, and the upper and lower bits are converted to ASCII code characters and then displayed on the page. LCD_DIAMOND-B_V11_V01_B No communication uploaded ""- -""";u16_type_data_is_converted_to_binary_data_and_the_upper_and_lower_bits_are_converted_to_ascii_code_characters_and_then_displayed_on_the_pagelcd_diamondb_v11_v01_bno_communication_uploaded;1.000000;0.000000;;4
 494;4;10375;U16;;Register_10375;register_10375;1.000000;0.000000;;4
 495;4;32000;U16;;See Reference;see_reference_2;100.000000;0.000000;;4
 496;4;32001;U16;;Register_32001;register_32001;10.000000;0.000000;V;4
@@ -651,13 +651,13 @@ Modbus;Logger;Sungrow;LC300 Generic;;;;;;;
 650;4;40042;U32;;Register_40042;register_40042;100.000000;0.000000;Ah;4
 651;4;40044;U16;;Register_40044;register_40044;1.000000;0.000000;;4
 652;4;40045;U16;;Register_40045;register_40045;100.000000;0.000000;;4
-653;4;40046;U16;;1#Pack Number of cell-related parameters (reserved);v_1pack_number_of_cellrelated_parameters_reserved;100.000000;0.000000;;0
+653;4;40046;U16;;1#Pack Number of cell-related parameters (reserved);;100.000000;0.000000;;0
 654;4;40047;U16;;Register_40047;register_40047;100.000000;0.000000;;4
 655;4;40048;U16;;Register_40048;register_40048;100.000000;0.000000;;4
-656;4;40073;U16;;10#Pack Number of cell-related parameters (reserved);v_10pack_number_of_cellrelated_parameters_reserved;100.000000;0.000000;;0
+656;4;40073;U16;;10#Pack Number of cell-related parameters (reserved);;100.000000;0.000000;;0
 657;4;40074;U16;;Register_40074;register_40074;100.000000;0.000000;;4
 658;4;40075;U16;;Register_40075;register_40075;100.000000;0.000000;;4
-659;4;40076;U16;;U16 type data is converted to binary data, and the high and low bits are converted to ASCII code characters and then displayed on the page. ARM_BCMU_007_V01_V01_000_00 No communication uploaded "- -";u16_type_data_is_converted_to_binary_data_and_the_high_and_low_bits_are_converted_to_ascii_code_characters_and_then_displayed_on_the_pagearm_bcmu_007_v01_v01_000_00no_communication_uploaded;1.000000;0.000000;;4
+659;4;40076;U16;;"U16 type data is converted to binary data, and the high and low bits are converted to ASCII code characters and then displayed on the page. ARM_BCMU_007_V01_V01_000_00 No communication uploaded ""- -""";u16_type_data_is_converted_to_binary_data_and_the_high_and_low_bits_are_converted_to_ascii_code_characters_and_then_displayed_on_the_pagearm_bcmu_007_v01_v01_000_00no_communication_uploaded;1.000000;0.000000;;4
 660;4;40089;U16;;Register_40089;register_40089;1.000000;0.000000;;4
 661;4;40090;U16;;256;v_256;1.000000;0.000000;;4
 662;4;40091;U16;;0：Offline；1：Online;v_0offline1online_4;100.000000;0.000000;;4

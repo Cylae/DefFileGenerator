@@ -115,7 +115,7 @@ Modbus;Inverter;Kstar;KSG1-250K Generic;;;;;;;
 114;4;3047;U16;;Lower grid frequency threshold;;0.010000;0.000000;Hz;4
 115;4;3048;I16;;Upper grid frequency threshold;;0.010000;0.000000;Hz;4
 116;4;3049;U16;;Preset power factor;PF;1.000000;0.000000;;4
-117;4;3050;U16;;Preset active power;CMD_P_AC_SET_ABS;1.000000;0.000000;'%;1
+117;4;3050;U16;;Preset active power;CMD_P_AC_SET_ABS;1.000000;0.000000;%;1
 118;4;3051_0;I8;;Preset reactive power;Q_AC;1.000000;0.000000;kVAR;4
 119;4;3051_1;U8;;Reactive control mode;;1.000000;0.000000;;4
 120;4;3052;I32;;Apparent power;S_AC;1.000000;0.000000;VA;4
@@ -191,7 +191,7 @@ Modbus;Inverter;Kstar;KSG1-250K Generic;;;;;;;
 190;4;3138;U16;;T-phase Current Calibration Factor;;1.000000;0.000000;;4
 191;4;3139;U16;;Battery Voltage Calibration Factor;;1.000000;0.000000;;4
 192;4;3140;U16;;Bluetooth enable;;1.000000;0.000000;;4
-193;4;3146;U16;;Under frequency increase slope;;1.000000;0.000000;'%;4
+193;4;3146;U16;;Under frequency increase slope;;1.000000;0.000000;%;4
 194;4;3147;U16;;Under frequency increase enable/disable;;1.000000;0.000000;;4
 195;4;3148;U16;;FrozenUpFreq Underfrequency increase threshold;;0.010000;0.000000;Hz;4
 196;4;3149;U16;;Slow increase in power;;1.000000;0.000000;S;4
@@ -233,8 +233,8 @@ Modbus;Inverter;Kstar;KSG1-250K Generic;;;;;;;
 232;4;3232;U16;;Lower limit of frequency response dead band;;0.010000;0.000000;Hz;4
 233;4;3233;U16;;Over frequency derating coefficient;;1.000000;0.000000;Pn%/Hz;4
 234;4;3234;U16;;Underfrequency amplification coefficient;;1.000000;0.000000;Pn%/Hz;4
-235;4;3235;U16;;Maximum Derating;;1.000000;0.000000;'%;4
-236;4;3236;U16;;Maximum increase;;1.000000;0.000000;'%;4
+235;4;3235;U16;;Maximum Derating;;1.000000;0.000000;%;4
+236;4;3236;U16;;Maximum increase;;1.000000;0.000000;%;4
 237;4;3237;I16;;Debugging coefficient 1;;1.000000;0.000000;;4
 238;4;3238;I16;;Debugging coefficient 2;;1.000000;0.000000;;4
 239;4;3239;I16;;Debugging coefficient 3;;1.000000;0.000000;;4

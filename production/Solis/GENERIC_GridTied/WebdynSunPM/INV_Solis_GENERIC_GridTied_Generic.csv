@@ -266,7 +266,7 @@ Modbus;Inverter;Solis;GENERIC_GridTied Generic;;;;;;;
 265;4;3033;U16;;AB line voltage / A phase voltage;;0.100000;0.000000;V;4
 266;4;3034;U16;;BC line voltage / B phase voltage;;0.100000;0.000000;V;4
 267;4;3035;U16;;CA line voltage / C phase voltage;;0.100000;0.000000;V;4
-268;4;3036;U16;;A phase current;I_AC_3;0.100000;0.000000;V;4
+268;4;3036;U16;;A phase current;I_AC_1;0.100000;0.000000;A;4
 269;4;3037;U16;;B phase current;;0.100000;0.000000;A;4
 270;4;3038;U16;;C phase current;;0.100000;0.000000;A;4
 271;4;3039;U16;;Master/slave dsp upgrade switch;;1.000000;0.000000;;0
@@ -378,7 +378,7 @@ Modbus;Inverter;Solis;GENERIC_GridTied Generic;;;;;;;
 377;4;3228;U16;;One Click Reset Operating Command Status;;1.000000;0.000000;;1
 378;4;3229_38;STRING;;SN Number;;1.000000;0.000000;;1
 379;4;3249;U16;;Meter location;;1.000000;0.000000;;1
-380;4;3250;U16;;Meter AC voltage A;I_AC;0.100000;0.000000;V;1
+380;4;3250;U16;;Meter AC voltage A;;0.100000;0.000000;V;1
 381;4;3251;U16;;Meter AC current A;;0.010000;0.000000;A;1
 382;4;3252;U16;;Meter AC voltage B;U_AC_L1L2;0.100000;0.000000;V;1
 383;4;3253;U16;;Meter AC current B;;0.010000;0.000000;A;1

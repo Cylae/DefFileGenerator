@@ -80,7 +80,7 @@ Modbus;Inverter;Huawei;V3 Generic;;;;;;;
 79;3;32084;I16;;Power factor;PF;0.001000;0.000000;;4
 80;3;32085;U16;;Grid frequency;FREQ;0.010000;0.000000;Hz;4
 81;3;32086;U16;;Efficiency;;0.010000;0.000000;%;4
-82;3;32087;I16;;Internal temperature;TEMP_INT;0.100000;0.000000;�C;4
+82;3;32087;I16;;Internal temperature;TEMP_INT;0.100000;0.000000;°C;4
 83;3;32088;U16;;Insulation resistance;R_ISO;0.001000;0.000000;M/Ohm;4
 84;3;32089;U16;;Device status;;1.000000;0.000000;;4
 85;3;32090;U16;;Fault code;;1.000000;0.000000;;9

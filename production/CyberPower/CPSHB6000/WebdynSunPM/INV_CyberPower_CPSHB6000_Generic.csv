@@ -19,7 +19,7 @@ Modbus;Inverter;CyberPower;CPSHB6000 Generic;;;;;;;
 18;4;8536;U32;;EPS life energy;;0.100000;0.000000;kWh;4
 19;4;8540;U32;;Battery charge today energy;;0.100000;0.000000;kWh;4
 20;4;8542;U32;;Battery discharge today energy;;0.100000;0.000000;kWh;4
-21;4;8544;U16;;Veps_A;I_AC;0.100000;0.000000;V;4
+21;4;8544;U16;;Veps_A;;0.100000;0.000000;V;4
 22;4;8547;U16;;Ieps_A;;0.010000;0.000000;A;4
 23;4;8550;U16;;Peps_A;;1.000000;0.000000;W;4
 24;4;8553;U16;;VAeps_A;;1.000000;0.000000;VA;4

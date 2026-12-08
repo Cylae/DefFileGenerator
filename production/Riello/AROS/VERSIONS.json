@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Riello",
   "range": "AROS",
-  "updated_at": "2026-11-26T09:21:00+00:00",
+  "updated_at": "2026-12-08T15:09:11+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/OTH_Riello_AROS_Generic.csv": {
       "file": "WebdynSunPM/OTH_Riello_AROS_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "702fc76e101ecab6414678c38bc93167ad12544182ee760f241338e005dd749c",
-      "size_bytes": 3522,
+      "version": "1.0.1",
+      "sha256": "ae2b0293afc5febf72b8b9b29df7b391a153240c7e22413ecb874a08a475f061",
+      "size_bytes": 3523,
       "register_count": 48,
-      "updated_at": "2026-11-26T09:21:00+00:00",
+      "updated_at": "2026-12-08T15:09:11+00:00",
       "sources": [],
       "history": [
         {
@@ -21,6 +21,14 @@
           "size_bytes": 3522,
           "register_count": 48,
           "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "ae2b0293afc5febf72b8b9b29df7b391a153240c7e22413ecb874a08a475f061",
+          "size_bytes": 3523,
+          "register_count": 48,
+          "updated_at": "2026-12-08T15:09:11+00:00",
           "sources": []
         }
       ]

@@ -1,13 +1,13 @@
 Modbus;Inverter;Deye;GENERICreg-1 Generic;;;;;;;
 1;3;59;I16;;DayActive PowerWh;;0.100000;0.000000;kWh;4
-2;3;60;I16;;DayReactive PowerWh;Q_AC;0.100000;0.000000;kVarh;4
+2;3;60;I16;;DayReactive PowerWh;;0.100000;0.000000;kVarh;4
 3;3;61;U16;;Day Grid Work Time;;1.000000;0.000000;s;4
 4;3;62;U32;;Total_Active_PowerWh;;0.100000;0.000000;kWh;4
 5;3;64;U16;;Total_Reactive_PowerWh;;0.100000;0.000000;kVarh;4
 6;3;69;U16;;Grid voltage AB;U_AC_L1L2;0.100000;0.000000;V;4
 7;3;70;U16;;Grid voltage BC;;0.100000;0.000000;V;4
 8;3;71;U16;;Grid voltage AC;;0.100000;0.000000;V;4
-9;3;72;U16;;Grid voltage A;I_AC;0.100000;0.000000;V;4
+9;3;72;U16;;Grid voltage A;;0.100000;0.000000;V;4
 10;3;73;U16;;Grid voltage B;;0.100000;0.000000;V;4
 11;3;74;U16;;Grid voltage C;;0.100000;0.000000;V;4
 12;3;75;U16;;Grid current A;;0.100000;0.000000;A;4
@@ -57,7 +57,7 @@ Modbus;Inverter;Deye;GENERICreg-1 Generic;;;;;;;
 56;3;288_1_1;BITS;;Bit1_;;1.000000;0.000000;;4
 57;3;288_2_1;BITS;;Bit2_;;1.000000;0.000000;;4
 58;3;288_3_1;BITS;;Bit3;;1.000000;0.000000;;4
-59;3;289;U16;;Active power regulation for exteranl controller;P_AC;1.000000;0.000000;%;4
+59;3;289;U16;;Active power regulation for exteranl controller;;1.000000;0.000000;%;4
 60;3;290;U16;;Reactive power regulation for exteranl controller;;1.000000;0.000000;%;4
 61;3;299;U16;;Grid voltage Upper limit2;;0.100000;0.000000;V;4
 62;3;300;U16;;Grid voltage Upper limit3;;0.100000;0.000000;V;4

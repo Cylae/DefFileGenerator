@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Imesys",
   "range": "NEMO_96HDLe",
-  "updated_at": "2026-11-26T09:20:58+00:00",
+  "updated_at": "2026-12-08T15:08:36+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/MET_Imesys_NEMO_96HDLe_Generic.csv": {
       "file": "WebdynSunPM/MET_Imesys_NEMO_96HDLe_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "99dc1aa3c66b95d9856085dadf2dc6bdb2a8f78e5ba458bca80210e68de9b347",
-      "size_bytes": 128326,
+      "version": "1.0.1",
+      "sha256": "25e6b413340da435ef599c6c00a5fb06805f6e423742f8e2f234daf4e9942783",
+      "size_bytes": 128313,
       "register_count": 1594,
-      "updated_at": "2026-11-26T09:20:58+00:00",
+      "updated_at": "2026-12-08T15:08:36+00:00",
       "sources": [],
       "history": [
         {
@@ -22,17 +22,25 @@
           "register_count": 1594,
           "updated_at": "2026-11-26T09:20:58+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "25e6b413340da435ef599c6c00a5fb06805f6e423742f8e2f234daf4e9942783",
+          "size_bytes": 128313,
+          "register_count": 1594,
+          "updated_at": "2026-12-08T15:08:36+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/MET_Imesys_NEMO_96HDLe_Generic.ini": {
       "file": "WebdynSun/MET_Imesys_NEMO_96HDLe_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "b67f51f7943cc42a2d969f2775579d6be7480958234f0db3a9051aa5f15e65b1",
-      "size_bytes": 118029,
+      "version": "1.0.1",
+      "sha256": "e376410c5c177263e6619816e064a9683bbf2e0f6bc302fe41f84b4d27de1c62",
+      "size_bytes": 117969,
       "register_count": 1594,
-      "updated_at": "2026-11-26T09:20:58+00:00",
+      "updated_at": "2026-12-08T15:08:36+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +49,14 @@
           "size_bytes": 118029,
           "register_count": 1594,
           "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e376410c5c177263e6619816e064a9683bbf2e0f6bc302fe41f84b4d27de1c62",
+          "size_bytes": 117969,
+          "register_count": 1594,
+          "updated_at": "2026-12-08T15:08:36+00:00",
           "sources": []
         }
       ]

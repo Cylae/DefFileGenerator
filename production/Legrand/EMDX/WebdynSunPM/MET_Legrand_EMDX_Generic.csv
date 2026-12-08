@@ -361,7 +361,7 @@ Modbus;Meter;Legrand;EMDX Generic;;;;;;;
 360;3;29226;U32;;Current phase 1 - 22nd harmonic (rms);;1.000000;0.000000;mA;4
 361;3;29228;U32;;Current phase 1 - 23rd harmonic (rms);;1.000000;0.000000;mA;4
 362;3;29230;U32;;Current phase 1 - 24th harmonic (rms);;1.000000;0.000000;mA;4
-363;3;29232;U32;;Current phase 1 - 25th harmonic (rms);CMD_ON;1.000000;0.000000;mA;1
+363;3;29232;U32;;Current phase 1 - 25th harmonic (rms);;1.000000;0.000000;mA;4
 364;3;29312;U32;;Current phase 2 - 1st harmonic (rms);;1.000000;0.000000;mA;4
 365;3;29314;U32;;Current phase 2 - 2nd harmonic (rms);;1.000000;0.000000;mA;4
 366;3;29316;U32;;Current phase 2 - 3rd harmonic (rms);;1.000000;0.000000;mA;4

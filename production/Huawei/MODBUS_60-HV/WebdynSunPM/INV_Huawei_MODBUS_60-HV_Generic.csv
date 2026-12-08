@@ -85,7 +85,7 @@ Modbus;Inverter;Huawei;MODBUS_60-HV Generic;;;;;;;
 84;3;40144;U16;;P/Pn value of cos?-P/Pn curve point 6;;0.100000;0.000000;%;4
 85;3;40145;U16;;cos? value of cos?-P/Pn curve point 6;;0.001000;0.000000;;4
 86;3;40146;U16;;P/Pn value of cos?-P/Pn curve point 7;;0.100000;0.000000;%;4
-87;3;40147;U16;;cos? value of cos?-P/Pn curve point 7;;0.001000;0.000000;'-;4
+87;3;40147;U16;;cos? value of cos?-P/Pn curve point 7;;0.001000;0.000000;;4
 88;3;40148;U16;;P/Pn value of cos?-P/Pn curve point 8;;0.100000;0.000000;%;4
 89;3;40149;U16;;cos? value of cos?-P/Pn curve point 8;;0.001000;0.000000;;4
 90;3;40150;U16;;P/Pn value of cos?-P/Pn curve point 9;;0.100000;0.000000;%;4

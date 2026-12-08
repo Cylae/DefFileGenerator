@@ -1,5 +1,5 @@
 Modbus;Inverter;GoodWe;G3_Series Generic;;;;;;;
-1;3;256;U16;;Active power (%);P_AC;1.000000;0.000000;%;4
+1;3;256;U16;;Active power (%);;1.000000;0.000000;%;4
 2;3;257;U16;;Power factor;PF;1.000000;0.000000;%;4
 3;3;258;U32;;Reactive power;Q_AC;1.000000;0.000000;Var;4
 4;3;265;I16;;Reactive power (%);;1.000000;0.000000;%;4
@@ -10,7 +10,7 @@ Modbus;Inverter;GoodWe;G3_Series Generic;;;;;;;
 9;3;554;U16;;Grid A phase voltage;U_AC_1;0.100000;0.000000;V;4
 10;3;557;U16;;Grid A phase current;I_AC_1;0.100000;0.000000;A;4
 11;3;560;U16;;Grid frequency;FREQ;0.010000;0.000000;Hz;4
-12;3;563;U16;;Active power;;1.000000;0.000000;W;4
+12;3;563;U16;;Active power;P_AC;1.000000;0.000000;W;4
 13;3;565;U16;;Internal temperature;TEMP_INT;0.100000;0.000000;DegC;4
 14;3;566;U16;;Daily power generation;E_DAY;0.100000;0.000000;kWh;4
 15;3;886;I16;;Power factor_2;PF_2;0.001000;0.000000;;4

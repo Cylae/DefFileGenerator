@@ -14,9 +14,9 @@ Modbus;Inverter;PowerElectronics;Freesun_INV Generic;;;;;;;
 13;4;1101;U16;;Net Voltage L2;U_AC_2;1.000000;0.000000;V;4
 14;4;1102;U16;;Net Voltage L3;U_AC_3;1.000000;0.000000;V;4
 15;4;1103;U16;;Net Frequency;FREQ;1.000000;0.000000;Hz;4
-16;4;1106;U16;;Net Current L1 (% nominal);I_AC_1;1.000000;0.000000;%;4
-17;4;1107;U16;;Net Current L2 (% nominal);I_AC_2;1.000000;0.000000;%;4
-18;4;1108;U16;;Net Current L3 (% nominal);I_AC_3;1.000000;0.000000;%;4
+16;4;1106;U16;;Net Current L1 (% nominal);;1.000000;0.000000;%;4
+17;4;1107;U16;;Net Current L2 (% nominal);;1.000000;0.000000;%;4
+18;4;1108;U16;;Net Current L3 (% nominal);;1.000000;0.000000;%;4
 19;4;1109;U16;;Net Power;;1.000000;0.000000;kW;4
 20;4;1110;U16;;Power Factor;PF;1.000000;0.000000;;4
 21;4;1126;U16;;Input Voltage;;1.000000;0.000000;Vdc;4

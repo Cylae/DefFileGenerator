@@ -19,7 +19,7 @@ Modbus;Other;Riello;AROS Generic;;;;;;;
 18;3;28;U16;;Zac_R (Phase R grid impedance);;1.000000;0.000000;M/Ohm;4
 19;3;29;U16;;Zac_S (Phase S grid impedance);;1.000000;0.000000;M/Ohm;4
 20;3;30;U16;;Zac_T (Phase T grid impedance);;1.000000;0.000000;M/Ohm;4
-21;3;31;U32;;E-Total (Total energy to grid);U_DC;0.100000;0.000000;kWh;4
+21;3;31;U32;;E-Total (Total energy to grid);E_TOT;0.100000;0.000000;kWh;4
 22;3;33;U32;;H-total (Total operating hours);;1.000000;0.000000;Hour;4
 23;3;35;U16;;Mode (Operating mode);;1.000000;0.000000;;4
 24;3;36;U16;;GVFaultValue (Grid voltage when fail);;0.100000;0.000000;V;9

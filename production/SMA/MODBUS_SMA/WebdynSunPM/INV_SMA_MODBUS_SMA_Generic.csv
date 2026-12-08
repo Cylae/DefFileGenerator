@@ -23,21 +23,21 @@ Modbus;Inverter;SMA;MODBUS_SMA Generic;;;;;;;
 22;3;40208;I16;;Scale factor displacement power factor;;1.000000;0.000000;;0
 23;3;40209;U32;;Total yield;E_TOT;1.000000;0.000000;;4
 24;3;40211;I16;;Scale factor total yield;;1.000000;0.000000;;0
-25;3;40225_0_1;BITS;;Grounding error;;1.000000;0.000000;'-;8
-26;3;40226_0_1;BITS;;DC overvoltage;U_DC;1.000000;0.000000;'-;8
-27;3;40227_0_1;BITS;;Unknown;;1.000000;0.000000;'-;0
-28;3;40228_0_1;BITS;;Unknown;;1.000000;0.000000;'-;0
-29;3;40229_0_1;BITS;;Grid disconnected;;1.000000;0.000000;'-;8
-30;3;40230_0_1;BITS;;Shut down manually;;1.000000;0.000000;'-;8
-31;3;40231_0_1;BITS;;Overtemperature;;1.000000;0.000000;'-;8
-32;3;40232_0_1;BITS;;Overfrequency;;1.000000;0.000000;'-;8
-33;3;40233_0_1;BITS;;Underfrequency;;1.000000;0.000000;'-;8
-34;3;40234_0_1;BITS;;AC overvoltage;;1.000000;0.000000;'-;8
-35;3;40235_0_1;BITS;;AC undervoltage;;1.000000;0.000000;'-;8
-36;3;40236_0_1;BITS;;String fuse defective;;1.000000;0.000000;'-;8
-37;3;40237_0_1;BITS;;Under temperature;;1.000000;0.000000;'-;8
-38;3;40238_0_1;BITS;;Storage or communication error;;1.000000;0.000000;'-;8
-39;3;40239_0_1;BITS;;Error during hardware test;;1.000000;0.000000;'-;8
+25;3;40225_0_1;BITS;;Grounding error;;1.000000;0.000000;;8
+26;3;40226_0_1;BITS;;DC overvoltage;U_DC;1.000000;0.000000;;8
+27;3;40227_0_1;BITS;;Unknown;;1.000000;0.000000;;0
+28;3;40228_0_1;BITS;;Unknown;;1.000000;0.000000;;0
+29;3;40229_0_1;BITS;;Grid disconnected;;1.000000;0.000000;;8
+30;3;40230_0_1;BITS;;Shut down manually;;1.000000;0.000000;;8
+31;3;40231_0_1;BITS;;Overtemperature;;1.000000;0.000000;;8
+32;3;40232_0_1;BITS;;Overfrequency;;1.000000;0.000000;;8
+33;3;40233_0_1;BITS;;Underfrequency;;1.000000;0.000000;;8
+34;3;40234_0_1;BITS;;AC overvoltage;;1.000000;0.000000;;8
+35;3;40235_0_1;BITS;;AC undervoltage;;1.000000;0.000000;;8
+36;3;40236_0_1;BITS;;String fuse defective;;1.000000;0.000000;;8
+37;3;40237_0_1;BITS;;Under temperature;;1.000000;0.000000;;8
+38;3;40238_0_1;BITS;;Storage or communication error;;1.000000;0.000000;;8
+39;3;40239_0_1;BITS;;Error during hardware test;;1.000000;0.000000;;8
 40;3;40640;U16;;40641 MPPT 1: DC Current;I_DC_MPPT_1;1.000000;0.000000;;4
 41;3;40641;U16;;40642 MPPT 1: DC Voltage;U_DC_MPPT_1;1.000000;0.000000;;4
 42;3;40642;U16;;40643 MPPT 1: DC Power;P_DC_MPPT_1;1.000000;0.000000;;4

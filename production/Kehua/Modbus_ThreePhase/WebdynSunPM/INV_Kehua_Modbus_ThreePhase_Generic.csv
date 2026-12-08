@@ -9,7 +9,7 @@ Modbus;Inverter;Kehua;Modbus_ThreePhase Generic;;;;;;;
 8;4;4515;U16;;U-phase grid current;;0.100000;0.000000;A;4
 9;4;4516;U16;;V-phase grid current;;0.100000;0.000000;A;4
 10;4;4517;U16;;W-phase grid current;;0.100000;0.000000;A;4
-11;4;4518;I16;;Grid total active power;P_AC;0.100000;0.000000;kWh;4
+11;4;4518;I16;;Grid total active power;P_AC;0.100000;0.000000;kW;4
 12;4;4519;I16;;Grid total reactive power;Q_AC;0.100000;0.000000;kVar;4
 13;4;4522;U16;;The total grid apparent power;S_AC;0.100000;0.000000;Kva;4
 14;4;4526;I16;;Output power factor;PF;0.010000;0.000000;;4

@@ -37,8 +37,8 @@ Modbus;Meter;IME;GENERIC Generic;;;;;;;
 36;4;20519;U32;;3-1 Voltage;;1.000000;0.000000;mV;4
 37;4;20537;U16;;Three-phase frequency;FREQ;0.010000;0.000000;Hz;4
 38;4;20538;I32;;Three-phase Active Power;P_AC_1;0.010000;0.000000;W;4
-39;4;20540;I32;;Three-phase reactive power;Q_AC;0.010000;0.000000;W;4
-40;4;20544;I32;;Three-Phase Apparent Power;S_AC_1;0.010000;0.000000;W;4
+39;4;20540;I32;;Three-phase reactive power;Q_AC;0.010000;0.000000;Var;4
+40;4;20544;I32;;Three-Phase Apparent Power;S_AC;0.010000;0.000000;VA;4
 41;4;20548;I16;;Three-phase Power Factor (PF);PF;0.010000;0.000000;;4
 42;4;20550;U16;;Power Factor (PF) sector;;0.010000;0.000000;;4
 43;4;20551;I32;;Phase 1 Active Power;;0.010000;0.000000;kW/kvar/kVA;4

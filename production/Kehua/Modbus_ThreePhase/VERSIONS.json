@@ -2,38 +2,18 @@
   "schema_version": "1.0",
   "manufacturer": "Kehua",
   "range": "Modbus_ThreePhase",
-  "updated_at": "2026-11-26T09:20:59+00:00",
-  "sources": [
-    {
-      "filename": "KEHUA SPI threephased series communication protocol.pdf",
-      "size_bytes": 368805,
-      "sha256": "e2ad4243cc4b469ca36975f16162842a97cfb832eda82fbc0549e078ede488cd"
-    },
-    {
-      "filename": "SPI5-60K-B Three-phase PV Grid-connected String Inverter Monitoring Protocol 011.pdf",
-      "size_bytes": 1805613,
-      "sha256": "a8195affa8bfe12770593ce94c787224d4c94e8fb7fc6af490da3a930df8977a"
-    },
-    {
-      "filename": "Three-phase Power Conversion System Modbus Monitor Protocol_004.pdf",
-      "size_bytes": 1579870,
-      "sha256": "7537b48a73a232633e8644dbf0d0d389fa96d543dcda2049f296ebdcda78b3fc"
-    }
-  ],
+  "updated_at": "2026-12-08T15:09:11+00:00",
+  "sources": [],
   "files": {
     "WebdynSunPM/INV_Kehua_Modbus_ThreePhase_Generic.csv": {
       "file": "WebdynSunPM/INV_Kehua_Modbus_ThreePhase_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "f24623cd1ec9f75f4313bc407ae9fa1bef2cabf9ae5f1c9ef94cea9f9964b68a",
-      "size_bytes": 2193,
+      "version": "1.0.1",
+      "sha256": "673807f2b59d7515d37f73ca64203b563ec0f67cd64734e68185eedbd4a6e1e6",
+      "size_bytes": 2192,
       "register_count": 33,
-      "updated_at": "2026-11-26T09:20:59+00:00",
-      "sources": [
-        "KEHUA SPI threephased series communication protocol.pdf",
-        "SPI5-60K-B Three-phase PV Grid-connected String Inverter Monitoring Protocol 011.pdf",
-        "Three-phase Power Conversion System Modbus Monitor Protocol_004.pdf"
-      ],
+      "updated_at": "2026-12-08T15:09:11+00:00",
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",
@@ -46,22 +26,26 @@
             "SPI5-60K-B Three-phase PV Grid-connected String Inverter Monitoring Protocol 011.pdf",
             "Three-phase Power Conversion System Modbus Monitor Protocol_004.pdf"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "673807f2b59d7515d37f73ca64203b563ec0f67cd64734e68185eedbd4a6e1e6",
+          "size_bytes": 2192,
+          "register_count": 33,
+          "updated_at": "2026-12-08T15:09:11+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_Kehua_Modbus_ThreePhase_Generic.ini": {
       "file": "WebdynSun/INV_Kehua_Modbus_ThreePhase_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "d1464cf74e3ab851fd6c81354bb5f251ecd90160f007a9fadcadff7ebb236ec7",
-      "size_bytes": 1906,
+      "version": "1.0.1",
+      "sha256": "ba917b285836bc6ddae9fa72430094f23154c847a9d360acbf1a31083f270a6b",
+      "size_bytes": 1905,
       "register_count": 33,
-      "updated_at": "2026-11-26T09:20:59+00:00",
-      "sources": [
-        "KEHUA SPI threephased series communication protocol.pdf",
-        "SPI5-60K-B Three-phase PV Grid-connected String Inverter Monitoring Protocol 011.pdf",
-        "Three-phase Power Conversion System Modbus Monitor Protocol_004.pdf"
-      ],
+      "updated_at": "2026-12-08T15:09:11+00:00",
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",
@@ -74,6 +58,14 @@
             "SPI5-60K-B Three-phase PV Grid-connected String Inverter Monitoring Protocol 011.pdf",
             "Three-phase Power Conversion System Modbus Monitor Protocol_004.pdf"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "ba917b285836bc6ddae9fa72430094f23154c847a9d360acbf1a31083f270a6b",
+          "size_bytes": 1905,
+          "register_count": 33,
+          "updated_at": "2026-12-08T15:09:11+00:00",
+          "sources": []
         }
       ]
     }

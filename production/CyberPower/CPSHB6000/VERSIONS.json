@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "CyberPower",
   "range": "CPSHB6000",
-  "updated_at": "2026-11-27T12:59:43+00:00",
+  "updated_at": "2026-12-08T15:08:34+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_CyberPower_CPSHB6000_Generic.csv": {
       "file": "WebdynSunPM/INV_CyberPower_CPSHB6000_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "920c82d83db60562671a230f5de05bb9d25433baba0be58273c914802c41e569",
-      "size_bytes": 6183,
+      "version": "1.0.2",
+      "sha256": "b06c9da36eb5c154e65904edc1b92bb5bee3ebc783ecff9af3f4ac0d0d4d5838",
+      "size_bytes": 6179,
       "register_count": 103,
-      "updated_at": "2026-11-27T12:59:43+00:00",
+      "updated_at": "2026-12-08T15:08:34+00:00",
       "sources": [],
       "history": [
         {
@@ -29,6 +29,14 @@
           "size_bytes": 6183,
           "register_count": 103,
           "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "b06c9da36eb5c154e65904edc1b92bb5bee3ebc783ecff9af3f4ac0d0d4d5838",
+          "size_bytes": 6179,
+          "register_count": 103,
+          "updated_at": "2026-12-08T15:08:34+00:00",
           "sources": []
         }
       ]

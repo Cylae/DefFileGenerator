@@ -355,7 +355,7 @@ Modbus;Inverter;Growatt;MAX1500V_MAX-XLV Generic;;;;;;;
 354;4;229_1_1;BITS;;FanFaultBit : Fan 2 fault;;1.000000;0.000000;;4
 355;4;229_2_1;BITS;;FanFaultBit : Fan 3 fault;;1.000000;0.000000;;4
 356;4;229_3_1;BITS;;FanFaultBit : Fan 4 fault;;1.000000;0.000000;;4
-357;4;230;U32;;Output apparent power;S_AC;0.100000;0.000000;W;4
+357;4;230;U32;;Output apparent power;S_AC;0.100000;0.000000;VA;4
 358;4;232;I32;;Real Output Reactive Power;;0.100000;0.000000;W;4
 359;4;234;U32;;Nominal Output Reactive Power;Q_RATED;0.100000;0.000000;Var;4
 360;4;236;U32;;Reactive power generation;;0.100000;0.000000;kWh;4

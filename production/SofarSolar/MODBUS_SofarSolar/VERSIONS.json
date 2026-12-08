@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "SofarSolar",
   "range": "MODBUS_SofarSolar",
-  "updated_at": "2026-11-27T12:59:49+00:00",
+  "updated_at": "2026-12-08T15:08:38+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_SofarSolar_MODBUS_SofarSolar_Generic.csv": {
       "file": "WebdynSunPM/INV_SofarSolar_MODBUS_SofarSolar_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "8efd1e8412c2551a0fe6cceb1e7e33283cfa1f9e3f5af0b18bb2a6166d781c6c",
-      "size_bytes": 8061,
+      "version": "1.0.2",
+      "sha256": "c5b07e66c9d94e5ea2fe8878bb694c6aa4a4abde3c789726ebc734f532bb656b",
+      "size_bytes": 8060,
       "register_count": 115,
-      "updated_at": "2026-11-27T12:59:49+00:00",
+      "updated_at": "2026-12-08T15:08:38+00:00",
       "sources": [],
       "history": [
         {
@@ -30,17 +30,25 @@
           "register_count": 115,
           "updated_at": "2026-11-27T12:59:49+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "c5b07e66c9d94e5ea2fe8878bb694c6aa4a4abde3c789726ebc734f532bb656b",
+          "size_bytes": 8060,
+          "register_count": 115,
+          "updated_at": "2026-12-08T15:08:38+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_SofarSolar_MODBUS_SofarSolar_Generic.ini": {
       "file": "WebdynSun/INV_SofarSolar_MODBUS_SofarSolar_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "c24fd0f6dbad6506704e290f166db71ebb78b5f2ed3878b541bac305b3cb31af",
-      "size_bytes": 6608,
+      "version": "1.0.2",
+      "sha256": "4b13ef488d410a8b75fffb49ffac217c04988f76f84808ced29ef3082f9f87d4",
+      "size_bytes": 6607,
       "register_count": 115,
-      "updated_at": "2026-11-27T12:59:49+00:00",
+      "updated_at": "2026-12-08T15:08:38+00:00",
       "sources": [],
       "history": [
         {
@@ -57,6 +65,14 @@
           "size_bytes": 6608,
           "register_count": 115,
           "updated_at": "2026-11-27T12:59:49+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "4b13ef488d410a8b75fffb49ffac217c04988f76f84808ced29ef3082f9f87d4",
+          "size_bytes": 6607,
+          "register_count": 115,
+          "updated_at": "2026-12-08T15:08:38+00:00",
           "sources": []
         }
       ]

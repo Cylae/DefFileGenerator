@@ -82,7 +82,7 @@ Modbus;Inverter;AnswerDrives;Solargate Generic;;;;;;;
 81;3;312;U16;;AC line current;I_AC_3;0.100000;0.000000;A;4
 82;3;313;U16;;AC line voltage_2;;0.100000;0.000000;V;4
 83;3;314;I16;;CPU temperature;;0.100000;0.000000;degC;4
-84;3;315;I16;;Active Power;;0.100000;0.000000;kW;4
+84;3;315;I16;;Active Power;P_AC;0.100000;0.000000;kW;4
 85;3;316;U16;;Daily Peak Power;;0.100000;0.000000;kW;4
 86;3;317;U16;;Maximum absolute power;;0.100000;0.000000;kW;4
 87;3;318;U16;;Daily energy;;0.100000;0.000000;kWh;4
@@ -126,7 +126,7 @@ Modbus;Inverter;AnswerDrives;Solargate Generic;;;;;;;
 125;3;429;U16;;Isdcurrentregulatorsaturation;isdcurrentregulatorsaturation;1.000000;0.000000;;4
 126;3;430;U16;;Usvoltagemodulesaturation;usvoltagemodulesaturation;1.000000;0.000000;;4
 127;3;432;U16;;PKW1 monitor;;1.000000;0.000000;;4
-128;3;433;U16;;Reserved;reserved_12;1.000000;0.000000;;0
+128;3;433;U16;;Reserved;;1.000000;0.000000;;0
 129;3;434;U16;;Overcurrentalarm17;overcurrentalarm17;1.000000;0.000000;;9
 130;3;435;U16;;Alarm from function “AND” base 18;alarm_from_function_and_base_18;1.000000;0.000000;;9
 131;3;437;U16;;(DI/DOEXP) ResultofdatasavingonEEPROM;didoexp_resultofdatasavingoneeprom;1.000000;0.000000;;4
@@ -146,9 +146,9 @@ Modbus;Inverter;AnswerDrives;Solargate Generic;;;;;;;
 145;3;457;U16;;Watch-doghardware;watchdoghardware;1.000000;0.000000;;4
 146;3;459;U16;;Parallelinverteroperation;parallelinverteroperation;1.000000;0.000000;;4
 147;3;460;U16;;Invertertemperatureswitch;invertertemperatureswitch;1.000000;0.000000;;4
-148;3;464;U16;;Reserved;reserved_13;1.000000;0.000000;;0
+148;3;464;U16;;Reserved;;1.000000;0.000000;;0
 149;3;465;U16;;Inverterpre-charge;inverterprecharge_1;1.000000;0.000000;;4
-150;3;466;U16;;Reserved;reserved_14;1.000000;0.000000;;0
+150;3;466;U16;;Reserved;;1.000000;0.000000;;0
 151;3;467;U16;;Parametersconfiguration;parametersconfiguration;1.000000;0.000000;;4
 152;3;468;U16;;SWDigitalSignalProcessorstatus;swdigitalsignalprocessorstatus;1.000000;0.000000;;9
 153;3;469;U16;;StatoconnessioneNETWORK;statoconnessionenetwork;1.000000;0.000000;;4
@@ -175,7 +175,7 @@ Modbus;Inverter;AnswerDrives;Solargate Generic;;;;;;;
 174;3;493;U16;;Input/OutputStatusDO5DI10;inputoutputstatusdo5di10;1.000000;0.000000;;9
 175;3;494;U16;;DigitalOutputDO6;digitaloutputdo6;1.000000;0.000000;;4
 176;3;495;U16;;OutputStatusRO3;outputstatusro3;1.000000;0.000000;;9
-177;3;496;U16;;Reserved;reserved_15;1.000000;0.000000;;0
+177;3;496;U16;;Reserved;;1.000000;0.000000;;0
 178;3;497;U16;;Drivestart-stopcommand;drivestartstopcommand;1.000000;0.000000;;4
 179;3;498;U16;;Fast-stopcommand;faststopcommand;1.000000;0.000000;;4
 180;3;499;U16;;Driveenable;driveenable;1.000000;0.000000;;4
@@ -196,12 +196,12 @@ Modbus;Inverter;AnswerDrives;Solargate Generic;;;;;;;
 195;3;514;U16;;MaximumDCvoltagetrip;maximumdcvoltagetrip_1;1.000000;0.000000;;9
 196;3;515;U16;;Usertripfromconfigurabledigitalinput;usertripfromconfigurabledigitalinput_1;1.000000;0.000000;;9
 197;3;516;U16;;Gatetroubletrip;gatetroubletrip;1.000000;0.000000;;9
-198;3;517;U16;;Reserved;reserved_16;1.000000;0.000000;;0
+198;3;517;U16;;Reserved;;1.000000;0.000000;;0
 199;3;518;U16;;Externalwatchdog;externalwatchdog;1.000000;0.000000;;4
 200;3;519;U16;;Parallelinverteroperation;parallelinverteroperation_1;1.000000;0.000000;;4
 201;3;520;U16;;Invertertemperatureswitch;invertertemperatureswitch_1;1.000000;0.000000;;4
 202;3;521;U16;;Inverterpre-charge;inverterprecharge_2;1.000000;0.000000;;4
-203;3;522;U16;;Reserved;reserved_17;1.000000;0.000000;;0
+203;3;522;U16;;Reserved;;1.000000;0.000000;;0
 204;3;526;U16;;MinimumDCvoltage;minimumdcvoltage_1;1.000000;0.000000;;4
 205;3;527;U16;;AcLinethermalimage;aclinethermalimage;1.000000;0.000000;;4
 206;3;529;U16;;StatusofdigitalinputDI11DI/DOEXP1;statusofdigitalinputdi11didoexp1;1.000000;0.000000;;9
@@ -220,29 +220,29 @@ Modbus;Inverter;AnswerDrives;Solargate Generic;;;;;;;
 219;3;542;U16;;StatusofdigitalinputDI24DI/DOEXP2;statusofdigitalinputdi24didoexp2;1.000000;0.000000;;9
 220;3;543;U16;;StatusofdigitalinputDI25DI/DOEXP2;statusofdigitalinputdi25didoexp2;1.000000;0.000000;;9
 221;3;544;U16;;StatusofdigitalinputDI26DI/DOEXP2;statusofdigitalinputdi26didoexp2;1.000000;0.000000;;9
-222;3;40001;U16;;Reserved;reserved;1.000000;0.000000;;0
+222;3;40001;U16;;Reserved;;1.000000;0.000000;;0
 223;3;40002;U16;;PKW2;;1.000000;0.000000;;0
 224;3;40003;U16;;PKW3;;1.000000;0.000000;;0
 225;3;40004;U16;;PKW4;;1.000000;0.000000;;0
 226;3;40005;U16;;Command Word;;1.000000;0.000000;;0
 227;3;40006;U16;;AuxiliaryCommandWord(AuxCommWord);auxiliarycommandwordauxcommword;1.000000;0.000000;;4
-228;3;40007;U16;;Reserved;reserved_1;1.000000;0.000000;;0
-229;3;40008;I16;;Reactive power reference;Q_AC;0.003815;0.000000;'%;0
-230;3;40009;I16;;Preset Reactive power reference;;0.003815;0.000000;'%;0
+228;3;40007;U16;;Reserved;;1.000000;0.000000;;0
+229;3;40008;I16;;Reactive power reference;;0.003815;0.000000;%;0
+230;3;40009;I16;;Preset Reactive power reference;;0.003815;0.000000;%;0
 231;3;40010;U16;;Digitaloutputcommand:MicroprocessorBoardDI/DOExpBoard;digitaloutputcommandmicroprocessorboarddidoexpboard;1.000000;0.000000;;4
-232;3;40011;U16;;Reserved;reserved_2;1.000000;0.000000;;0
-233;3;40012;I16;;Active power reference;P_AC;0.003815;0.000000;'%;0
-234;3;40013;I16;;Preset Active power reference;CMD_P_AC_SET_ABS;0.003815;0.000000;'%;0
+232;3;40011;U16;;Reserved;;1.000000;0.000000;;0
+233;3;40012;I16;;Active power reference;;0.003815;0.000000;%;0
+234;3;40013;I16;;Preset Active power reference;CMD_P_AC_SET_ABS;0.003815;0.000000;%;0
 235;3;40014;I16;;Reactive current reference;;1.000000;0.000000;;0
 236;3;40015;I16;;Preset Reactive current reference;;1.000000;0.000000;;0
 237;3;40016;I16;;ValuetobesentonanalogoutputAO1;valuetobesentonanalogoutputao1;1.000000;0.000000;;4
 238;3;40017;I16;;ValuetobesentonanalogoutputAO2;valuetobesentonanalogoutputao2;1.000000;0.000000;;4
 239;3;40018;I16;;ValuetobesentonanalogoutputAO3;valuetobesentonanalogoutputao3;1.000000;0.000000;;4
 240;3;40019;I16;;ValuetobesentonanalogoutputAO4;valuetobesentonanalogoutputao4;1.000000;0.000000;;4
-241;3;40020;U16;;Reserved;reserved_3;1.000000;0.000000;;0
-242;3;40021;U16;;Reserved;reserved_4;1.000000;0.000000;;0
+241;3;40020;U16;;Reserved;;1.000000;0.000000;;0
+242;3;40021;U16;;Reserved;;1.000000;0.000000;;0
 243;3;40022;U16;;CommandWord(Asior Standard);commandwordasior_standard;1.000000;0.000000;;4
-244;3;40023;U16;;Reserved;reserved_5;1.000000;0.000000;;0
+244;3;40023;U16;;Reserved;;1.000000;0.000000;;0
 245;3;40201;U16;;PKW1;pkw1;1.000000;0.000000;;4
 246;3;40202;U16;;PKW2;pkw2;1.000000;0.000000;;4
 247;3;40203;U16;;PKW3;pkw3;1.000000;0.000000;;4
@@ -268,9 +268,9 @@ Modbus;Inverter;AnswerDrives;Solargate Generic;;;;;;;
 267;3;40223;I16;;Analogoutput(AO2)commandfromnetwork;analogoutputao2commandfromnetwork;1.000000;0.000000;;4
 268;3;40224;I16;;Analogoutput(AO3)commandfromnetwork;analogoutputao3commandfromnetwork;1.000000;0.000000;;4
 269;3;40225;I16;;Analogoutput(AO4)commandfromnetwork;analogoutputao4commandfromnetwork;1.000000;0.000000;;4
-270;3;40226;U16;;Reserved;reserved_6;1.000000;0.000000;;0
+270;3;40226;U16;;Reserved;;1.000000;0.000000;;0
 271;3;40256;U16;;Modbuscomunicationstate;modbuscomunicationstate;1.000000;0.000000;;4
-272;3;40257;U16;;Reserved;reserved_7;1.000000;0.000000;;0
+272;3;40257;U16;;Reserved;;1.000000;0.000000;;0
 273;3;40308;U16;;StatusforPC;statusforpc;1.000000;0.000000;;9
 274;3;40308_0_1;BITS;;StatusPC Protection;;1.000000;0.000000;;8
 275;3;40308_10_1;BITS;;StatusPC Alarm;;1.000000;0.000000;;8
@@ -385,8 +385,8 @@ Modbus;Inverter;AnswerDrives;Solargate Generic;;;;;;;
 384;3;40337_9_1;BITS;;DriveStatus StatLocal;;1.000000;0.000000;;4
 385;3;40338;U16;;FieldNetBitword:Tripsoftware2(TripSW2);fieldnetbitwordtripsoftware2tripsw2;1.000000;0.000000;;9
 386;3;40339;U16;;Lastprotectionand/oralarmoccurred;lastprotectionandoralarmoccurred;1.000000;0.000000;;9
-387;3;40340;U16;;Reserved;reserved_8;1.000000;0.000000;;0
-388;3;40341;U16;;Reserved;reserved_9;1.000000;0.000000;;0
+387;3;40340;U16;;Reserved;;1.000000;0.000000;;0
+388;3;40341;U16;;Reserved;;1.000000;0.000000;;0
 389;3;40342_2;STRING;;Drivesize;drivesize;1.000000;0.000000;;4
 390;3;40343_2;STRING;;Drivesize;drivesize_1;1.000000;0.000000;;4
 391;3;40344_2;STRING;;Drivesize;drivesize_2;1.000000;0.000000;;4
@@ -418,14 +418,14 @@ Modbus;Inverter;AnswerDrives;Solargate Generic;;;;;;;
 417;3;40370_2;STRING;;Cabinetserialnumberorcode;cabinetserialnumberorcode_5;1.000000;0.000000;;4
 418;3;40371_2;STRING;;Cabinetserialnumberorcode;cabinetserialnumberorcode_6;1.000000;0.000000;;4
 419;3;40372_2;STRING;;Cabinetserialnumberorcode;cabinetserialnumberorcode_7;1.000000;0.000000;;4
-420;3;40373;U16;;Reserved;reserved_10;1.000000;0.000000;;0
-421;3;40408;I16;;Retour consigne puissance reactive;;0.003815;0.000000;'%;4
-422;3;40412;I16;;Retour consigne puissance active;;0.003815;0.000000;'%;4
+420;3;40373;U16;;Reserved;;1.000000;0.000000;;0
+421;3;40408;I16;;Retour consigne puissance reactive;;0.003815;0.000000;%;4
+422;3;40412;I16;;Retour consigne puissance active;;0.003815;0.000000;%;4
 423;3;40433;U16;;PKW1monitor;pkw1monitor;1.000000;0.000000;;4
 424;3;40434;U16;;PKW2monitor;pkw2monitor;1.000000;0.000000;;4
 425;3;40435;U16;;PKW3monitor;pkw3monitor;1.000000;0.000000;;4
 426;3;40436;U16;;PKW4monitor;pkw4monitor;1.000000;0.000000;;4
-427;3;40437;U16;;Reserved;reserved_11;1.000000;0.000000;;0
+427;3;40437;U16;;Reserved;;1.000000;0.000000;;0
 428;3;40513;U16;;Nu;nu;1.000000;0.000000;;4
 429;3;40613;U16;;NotUsed;notused;1.000000;0.000000;;4
 430;3;40614;U16;;ConverterCtrlMode[01,02];converterctrlmode0102;1.000000;0.000000;;4

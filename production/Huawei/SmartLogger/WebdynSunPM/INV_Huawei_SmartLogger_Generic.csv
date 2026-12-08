@@ -31,8 +31,8 @@ Modbus;Inverter;Huawei;SmartLogger Generic;;;;;;;
 30;3;40197;U16;;PV inverter startup;;1.000000;0.000000;;0
 31;3;40198;U16;;ESS shutdown;;1.000000;0.000000;;0
 32;3;40199;U16;;ESS startup;;1.000000;0.000000;;0
-33;3;40200;U16;;Power On;CMD_ON;1.000000;0.000000;'-;1
-34;3;40201;U16;;Power Off;CMD_OFF;1.000000;0.000000;'-;1
+33;3;40200;U16;;Power On;CMD_ON;1.000000;0.000000;;1
+34;3;40201;U16;;Power Off;CMD_OFF;1.000000;0.000000;;1
 35;3;40202;U16;;Startup/Shutdown_1;;1.000000;0.000000;;0
 36;3;40203;U16;;Startup/Shutdown_2;;1.000000;0.000000;;0
 37;3;40204;U16;;Transfer trip;;1.000000;0.000000;;1
@@ -98,7 +98,7 @@ Modbus;Inverter;Huawei;SmartLogger Generic;;;;;;;
 97;3;40540;U16;;ESS PCS shut down;;1.000000;0.000000;;4
 98;3;40541;U16;;Plant status_1;;1.000000;0.000000;;4
 99;3;40542;U16;;Plant status_2;;1.000000;0.000000;;4
-100;3;40543;U16;;Operating status;;1.000000;0.000000;'-;4
+100;3;40543;U16;;Operating status;;1.000000;0.000000;;4
 101;3;40544;I32;;Reactive power;;0.001000;0.000000;kVar;4
 102;3;40550;U64;;CO2 reduced_2;;0.010000;0.000000;kg;4
 103;3;40554;I32;;DC current 2;;0.100000;0.000000;A;4
@@ -169,7 +169,7 @@ Modbus;Inverter;Huawei;SmartLogger Generic;;;;;;;
 168;3;44364_2;RAW;;PV array PCS working mode_1;;1.000000;0.000000;;0
 169;3;44365;U16;;PV array PCS working mode_2;;1.000000;0.000000;;4
 170;3;44366;I16;;Voltage adjustment value for VSG synchronous control;;0.010000;0.000000;%;1
-171;3;44367;I16;;Frequency adjustment value for VSG synchronous control;FREQ;0.010000;0.000000;%;1
+171;3;44367;I16;;Frequency adjustment value for VSG synchronous control;;0.010000;0.000000;%;1
 172;3;44373;U16;;Power on the PCS of the Subarray;;1.000000;0.000000;;0
 173;3;44374;U16;;Shut down the PCS of the Subarray;;1.000000;0.000000;;0
 174;3;44375;U16;;Subarray PV inverter microgrid adaptability;;1.000000;0.000000;;0

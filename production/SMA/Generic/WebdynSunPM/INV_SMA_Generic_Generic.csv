@@ -101,7 +101,7 @@ Modbus;Inverter;SMA;Generic Generic;;;;;;;
 100;3;30529;U32;;Total AC energy fed in on all line conductors 1;;1.000000;0.000000;Wh;4
 101;3;30531;U32;;Total AC energy fed in on all line conductors 2;;1.000000;0.000000;kWh;4
 102;3;30533;U32;;Total AC energy fed in on all line conductors 3;;1.000000;0.000000;MWh;4
-103;3;30535;U32;;Energy fed in on the current day on all line conductors 1;I_AC_3;1.000000;0.000000;Wh;4
+103;3;30535;U32;;Energy fed in on the current day on all line conductors 1;;1.000000;0.000000;Wh;4
 104;3;30537;U32;;Energy fed in on the current day on all line conductors 2;;1.000000;0.000000;kWh;4
 105;3;30539;U32;;Energy fed in on the current day on all line conductors 3;;1.000000;0.000000;MWh;4
 106;3;30541;U32;;Operating time 3;;1.000000;0.000000;s;4
@@ -213,22 +213,22 @@ Modbus;Inverter;SMA;Generic Generic;;;;;;;
 212;3;30951;I32;;DC power without battery;P_DC;1.000000;0.000000;W;4
 213;3;30953;I32;;Internal temperature;TEMP_INT;1.000000;0.000000;°C;4
 214;3;30955;U32;;Operating status of battery;STATE_BAT;1.000000;0.000000;;4
-215;3;30957;I32;;DC current input 2;T_HEATSINK;0.001000;0.000000;A;4
-216;3;30959;I32;;DC voltage input 2;I_DC_2;0.010000;0.000000;V;4
-217;3;30961;I32;;DC power input 2;U_DC_2;1.000000;0.000000;W;4
-218;3;30963;I32;;DC current input 3;P_DC_2;0.001000;0.000000;A;4
-219;3;30965;I32;;DC voltage input 3;I_DC_3;0.010000;0.000000;V;4
-220;3;30967;I32;;DC power input 3;U_DC_3;1.000000;0.000000;W;4
-221;3;30969;I32;;DC current input 4;P_DC_3;0.001000;0.000000;A;4
-222;3;30971;I32;;DC voltage input 4;I_DC_4;0.010000;0.000000;V;4
-223;3;30973;I32;;DC power input 4;U_DC_4;1.000000;0.000000;W;4
-224;3;30975;I32;;DC link voltage;P_DC_4;0.010000;0.000000;V;4
-225;3;30977;I32;;Line current of line conductor L1-2;I_DC_5;0.001000;0.000000;A;4
-226;3;30979;I32;;Line current of line conductor L2-2;U_DC_5;0.001000;0.000000;A;4
-227;3;30981;I32;;Line current of line conductor L3-2;P_DC_5;0.001000;0.000000;A;4
-228;3;30983;U32;;PV power;I_DC_6;1.000000;0.000000;W;4
-229;3;30985;I32;;Total current at the external grid connection;U_DC_6;0.001000;0.000000;A;4
-230;3;30987;U32;;Error battery state of charge;P_DC_6;0.000000;0.000000;%;4
+215;3;30957;I32;;DC current input 2;I_DC_2;0.001000;0.000000;A;4
+216;3;30959;I32;;DC voltage input 2;U_DC_2;0.010000;0.000000;V;4
+217;3;30961;I32;;DC power input 2;P_DC_2;1.000000;0.000000;W;4
+218;3;30963;I32;;DC current input 3;I_DC_3;0.001000;0.000000;A;4
+219;3;30965;I32;;DC voltage input 3;U_DC_3;0.010000;0.000000;V;4
+220;3;30967;I32;;DC power input 3;P_DC_3;1.000000;0.000000;W;4
+221;3;30969;I32;;DC current input 4;I_DC_4;0.001000;0.000000;A;4
+222;3;30971;I32;;DC voltage input 4;U_DC_4;0.010000;0.000000;V;4
+223;3;30973;I32;;DC power input 4;P_DC_4;1.000000;0.000000;W;4
+224;3;30975;I32;;DC link voltage;;0.010000;0.000000;V;4
+225;3;30977;I32;;Line current of line conductor L1-2;;0.001000;0.000000;A;4
+226;3;30979;I32;;Line current of line conductor L2-2;;0.001000;0.000000;A;4
+227;3;30981;I32;;Line current of line conductor L3-2;;0.001000;0.000000;A;4
+228;3;30983;U32;;PV power;;1.000000;0.000000;W;4
+229;3;30985;I32;;Total current at the external grid connection;;0.001000;0.000000;A;4
+230;3;30987;U32;;Error battery state of charge;;0.000000;0.000000;%;4
 231;3;30989;U32;;Maximum occurring battery current in charge direction;;0.001000;0.000000;A;4
 232;3;30991;U32;;Maximum occurring battery current in discharge direction;;0.001000;0.000000;A;4
 233;3;30993;U32;;Charge factor Ratio battery charging_-discharging;;0.001000;0.000000;;4
@@ -294,22 +294,22 @@ Modbus;Inverter;SMA;Generic Generic;;;;;;;
 293;3;31159;I32;;Current setpoint Reactive power Q;;1.000000;0.000000;;4
 294;3;31221;I32;;EEI displacement power factor;;0.001000;0.000000;;4
 295;3;31247;I32;;Operating state Residual current;;0.001000;0.000000;A;4
-296;3;31253;U32;;Line voltage PCC Line conductor L1;U_DC_7;0.010000;0.000000;V;4
-297;3;31255;U32;;Line voltage PCC Line conductor L2;P_DC_7;0.010000;0.000000;V;4
-298;3;31257;U32;;Line voltage PCC Line conductor L3;I_DC_8;0.010000;0.000000;V;4
-299;3;31259;U32;;Power Grid feed-in Line conductor L1;U_DC_8;1.000000;0.000000;W;4
-300;3;31261;U32;;Power Grid feed-in Line conductor L2;P_DC_8;1.000000;0.000000;W;4
-301;3;31263;U32;;Power Grid feed-in Line conductor L3;I_DC_9;1.000000;0.000000;W;4
-302;3;31265;U32;;Power Purchased electricity Line conductor L1;U_DC_9;1.000000;0.000000;W;4
-303;3;31267;U32;;Power Purchased electricity Line conductor L2;P_DC_9;1.000000;0.000000;W;4
-304;3;31269;U32;;Power Purchased electricity Line conductor L3;I_DC_10;1.000000;0.000000;W;4
-305;3;31271;I32;;Reactive power Grid feed-in Line conductor L1;U_DC_10;1.000000;0.000000;VAr;4
-306;3;31273;I32;;Reactive power Grid feed-in Line conductor L2;P_DC_10;1.000000;0.000000;VAr;4
-307;3;31275;I32;;Reactive power Grid feed-in Line conductor L3;I_DC_11;1.000000;0.000000;VAr;4
-308;3;31277;I32;;Reactive power Grid feed-in;U_DC_11;1.000000;0.000000;VAr;4
-309;3;31281;I32;;DC voltage_ inputs 1;I_DC_12;0.010000;0.000000;V;4
-310;3;31283;I32;;DC current_ inputs 1;U_DC_12;0.001000;0.000000;A;4
-311;3;31285;I32;;DC power_ inputs 1;P_DC_12;1.000000;0.000000;W;4
+296;3;31253;U32;;Line voltage PCC Line conductor L1;;0.010000;0.000000;V;4
+297;3;31255;U32;;Line voltage PCC Line conductor L2;;0.010000;0.000000;V;4
+298;3;31257;U32;;Line voltage PCC Line conductor L3;;0.010000;0.000000;V;4
+299;3;31259;U32;;Power Grid feed-in Line conductor L1;;1.000000;0.000000;W;4
+300;3;31261;U32;;Power Grid feed-in Line conductor L2;;1.000000;0.000000;W;4
+301;3;31263;U32;;Power Grid feed-in Line conductor L3;;1.000000;0.000000;W;4
+302;3;31265;U32;;Power Purchased electricity Line conductor L1;;1.000000;0.000000;W;4
+303;3;31267;U32;;Power Purchased electricity Line conductor L2;;1.000000;0.000000;W;4
+304;3;31269;U32;;Power Purchased electricity Line conductor L3;;1.000000;0.000000;W;4
+305;3;31271;I32;;Reactive power Grid feed-in Line conductor L1;;1.000000;0.000000;VAr;4
+306;3;31273;I32;;Reactive power Grid feed-in Line conductor L2;;1.000000;0.000000;VAr;4
+307;3;31275;I32;;Reactive power Grid feed-in Line conductor L3;;1.000000;0.000000;VAr;4
+308;3;31277;I32;;Reactive power Grid feed-in;;1.000000;0.000000;VAr;4
+309;3;31281;I32;;DC voltage_ inputs 1;;0.010000;0.000000;V;4
+310;3;31283;I32;;DC current_ inputs 1;;0.001000;0.000000;A;4
+311;3;31285;I32;;DC power_ inputs 1;;1.000000;0.000000;W;4
 312;3;31287;I32;;DC voltage_ inputs 2;U_DC;0.010000;0.000000;V;4
 313;3;31289;I32;;DC current_ inputs 2;I_DC;0.001000;0.000000;A;4
 314;3;31291;I32;;DC power_ inputs 2;;1.000000;0.000000;W;4

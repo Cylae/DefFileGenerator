@@ -21,7 +21,7 @@ Modbus;Logger;Sungrow;EMS300CP Generic;;;;;;;
 20;4;20;U16;;电站运行状态放电 Plant Discharge in Running Status;;1.000000;0.000000;;9
 21;4;21;U16;;电站运行状态充电 Plant Charge in Running Status;;1.000000;0.000000;;9
 22;4;22;U16;;电站运行状态故障 Plant Fault in Running Status;;1.000000;0.000000;;9
-23;4;23;U16;;频率控制运行标识 Frequency Control Running Flag;FREQ;1.000000;0.000000;;4
+23;4;23;U16;;频率控制运行标识 Frequency Control Running Flag;;1.000000;0.000000;;4
 24;4;24;U16;;一次调频动作 Primary Frequency Regulation Control;;1.000000;0.000000;;4
 25;4;25;U16;;一次调频退出信号 Primary Frequency Regulation Exit Signal;;1.000000;0.000000;;4
 26;4;26;U16;;遥信 (Telesignalling);;1.000000;0.000000;;4
@@ -52,7 +52,7 @@ Modbus;Logger;Sungrow;EMS300CP Generic;;;;;;;
 51;4;16393;U16;;SOC上限一级保护 SOC Upper Limit Level 1 Protection;;1.000000;0.000000;%;4
 52;4;16394;U16;;SOC下限一级保护 SOC Lower Limit Level 1 Protection;;1.000000;0.000000;%;4
 53;4;16395;U16;;母线电压 BusVoltage;U_DC;1.000000;0.000000;V;4
-54;4;16396;U16;;电网频率 Grid Frequency;;1.000000;0.000000;Hz;4
+54;4;16396;U16;;电网频率 Grid Frequency;FREQ;1.000000;0.000000;Hz;4
 55;4;16397;U16;;功率因数 Power Factor;PF;1.000000;0.000000;;4
 56;4;16398;U16;;最大充电功率允许值 Maximum Charging Power Allowed;;1.000000;0.000000;kW;4
 57;4;16399;U16;;最大放电功率允许值 Maximum Discharging Power;;1.000000;0.000000;kW;4

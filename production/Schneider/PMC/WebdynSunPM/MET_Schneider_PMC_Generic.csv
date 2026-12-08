@@ -107,10 +107,10 @@ Modbus;Meter;Schneider;PMC Generic;;;;;;;
 106;3;3006;F32;;Current N;;1.000000;0.000000;A;4
 107;3;3008;F32;;Current G;;1.000000;0.000000;A;4
 108;3;3010;F32;;Current Avg;;1.000000;0.000000;A;4
-109;3;3012;F32;;Current Unbalance A;;1.000000;0.000000;'%;4
-110;3;3014;F32;;Current Unbalance B;;1.000000;0.000000;'%;4
-111;3;3016;F32;;Current Unbalance C;;1.000000;0.000000;'%;4
-112;3;3018;F32;;Current Unbalance Worst;;1.000000;0.000000;'%;4
+109;3;3012;F32;;Current Unbalance A;;1.000000;0.000000;%;4
+110;3;3014;F32;;Current Unbalance B;;1.000000;0.000000;%;4
+111;3;3016;F32;;Current Unbalance C;;1.000000;0.000000;%;4
+112;3;3018;F32;;Current Unbalance Worst;;1.000000;0.000000;%;4
 113;3;3020;F32;;Voltage A-B;;1.000000;0.000000;V;4
 114;3;3022;F32;;Voltage B-C;;1.000000;0.000000;V;4
 115;3;3024;F32;;Voltage C-A;;1.000000;0.000000;V;4
@@ -120,14 +120,14 @@ Modbus;Meter;Schneider;PMC Generic;;;;;;;
 119;3;3032;F32;;Voltage C-N;;1.000000;0.000000;V;4
 120;3;3034;F32;;Voltage N-G;;1.000000;0.000000;V;4
 121;3;3036;F32;;Voltage L-N Avg;;1.000000;0.000000;V;4
-122;3;3038;F32;;Voltage Unbalance A-B;;1.000000;0.000000;'%;4
-123;3;3040;F32;;Voltage Unbalance B-C;;1.000000;0.000000;'%;4
-124;3;3042;F32;;Voltage Unbalance C-A;;1.000000;0.000000;'%;4
-125;3;3044;F32;;Voltage Unbalance L-L Worst;;1.000000;0.000000;'%;4
-126;3;3046;F32;;Voltage Unbalance A-N;;1.000000;0.000000;'%;4
-127;3;3048;F32;;Voltage Unbalance B-N;;1.000000;0.000000;'%;4
-128;3;3050;F32;;Voltage Unbalance C-N;;1.000000;0.000000;'%;4
-129;3;3052;F32;;Voltage Unbalance L-N Worst;;1.000000;0.000000;'%;4
+122;3;3038;F32;;Voltage Unbalance A-B;;1.000000;0.000000;%;4
+123;3;3040;F32;;Voltage Unbalance B-C;;1.000000;0.000000;%;4
+124;3;3042;F32;;Voltage Unbalance C-A;;1.000000;0.000000;%;4
+125;3;3044;F32;;Voltage Unbalance L-L Worst;;1.000000;0.000000;%;4
+126;3;3046;F32;;Voltage Unbalance A-N;;1.000000;0.000000;%;4
+127;3;3048;F32;;Voltage Unbalance B-N;;1.000000;0.000000;%;4
+128;3;3050;F32;;Voltage Unbalance C-N;;1.000000;0.000000;%;4
+129;3;3052;F32;;Voltage Unbalance L-N Worst;;1.000000;0.000000;%;4
 130;3;3054;F32;;Active Power A;P_AC_1;1.000000;0.000000;kW;4
 131;3;3056;F32;;Active Power B;P_AC_2;1.000000;0.000000;kW;4
 132;3;3058;F32;;Active Power C;P_AC_3;1.000000;0.000000;kW;4
@@ -461,15 +461,15 @@ Modbus;Meter;Schneider;PMC Generic;;;;;;;
 460;3;9621;F32;;Lower Limit_1;;1.000000;0.000000;;4
 461;3;9623;U16;;Time Delay_1;;1.000000;0.000000;Sec;4
 462;3;9638;F32;;Prepaid Energy Balance;;1.000000;0.000000;k_h;4
-463;3;21300;F32;;THD Current A;;1.000000;0.000000;'%;4
-464;3;21302;F32;;THD Current B;;1.000000;0.000000;'%;4
-465;3;21304;F32;;THD Current C;;1.000000;0.000000;'%;4
-466;3;21322;F32;;THD Voltage A-B;;1.000000;0.000000;'%;4
-467;3;21324;F32;;THD Voltage B-C;;1.000000;0.000000;'%;4
-468;3;21326;F32;;THD Voltage C-A;;1.000000;0.000000;'%;4
-469;3;21330;F32;;THD Voltage A-N;;1.000000;0.000000;'%;4
-470;3;21332;F32;;THD Voltage B-N;;1.000000;0.000000;'%;4
-471;3;21334;F32;;THD Voltage C-N;;1.000000;0.000000;'%;4
+463;3;21300;F32;;THD Current A;;1.000000;0.000000;%;4
+464;3;21302;F32;;THD Current B;;1.000000;0.000000;%;4
+465;3;21304;F32;;THD Current C;;1.000000;0.000000;%;4
+466;3;21322;F32;;THD Voltage A-B;;1.000000;0.000000;%;4
+467;3;21324;F32;;THD Voltage B-C;;1.000000;0.000000;%;4
+468;3;21326;F32;;THD Voltage C-A;;1.000000;0.000000;%;4
+469;3;21330;F32;;THD Voltage A-N;;1.000000;0.000000;%;4
+470;3;21332;F32;;THD Voltage B-N;;1.000000;0.000000;%;4
+471;3;21334;F32;;THD Voltage C-N;;1.000000;0.000000;%;4
 472;3;42283;U16;;A.Suppression;PRESSURE;1.000000;0.000000;mA;4
 473;3;42284;U16;;FS%;;1.000000;0.000000;;4
 474;3;42285;U16;;Parameter selection (Power);;1.000000;0.000000;;4
@@ -490,10 +490,10 @@ Modbus;Meter;Schneider;PMC Generic;;;;;;;
 489;3;42994;F32;;Apparent Energy Received_3;;1.000000;0.000000;kVAh;4
 490;3;42996;F32;;Apparent Energy Delivered + Received_3;;1.000000;0.000000;kVAh;4
 491;3;42998;F32;;Apparent Energy Delivered - Received_3;;1.000000;0.000000;kVAh;4
-492;3;43500;F32;;Current A load %;;1.000000;0.000000;'%;4
-493;3;43502;F32;;Current B load %;;1.000000;0.000000;'%;4
-494;3;43504;F32;;Current C load %;;1.000000;0.000000;'%;4
-495;3;43506;F32;;Current avg load %;;1.000000;0.000000;'%;4
+492;3;43500;F32;;Current A load %;;1.000000;0.000000;%;4
+493;3;43502;F32;;Current B load %;;1.000000;0.000000;%;4
+494;3;43504;F32;;Current C load %;;1.000000;0.000000;%;4
+495;3;43506;F32;;Current avg load %;;1.000000;0.000000;%;4
 496;3;43508;F32;;Phase angle between Voltage A and Current A;U_AC_1;1.000000;0.000000;;4
 497;3;43510;F32;;Phase angle between Voltage B and Current B;;1.000000;0.000000;;4
 498;3;43512;F32;;Phase angle between Voltage C and Current C;;1.000000;0.000000;;4

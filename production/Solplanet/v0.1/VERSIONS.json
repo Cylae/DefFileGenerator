@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Solplanet",
   "range": "v0.1",
-  "updated_at": "2026-11-26T09:21:02+00:00",
+  "updated_at": "2026-12-08T15:09:11+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Solplanet_v0.1_Generic.csv": {
       "file": "WebdynSunPM/INV_Solplanet_v0.1_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "68d9903e2a0b4e2326bf469b192d30fdd60293cf91cb29269e552a8e8f911ca1",
-      "size_bytes": 28228,
+      "version": "1.0.1",
+      "sha256": "8a1297bfdfa2289842ad3ba2312611d978d6d78b1487915e97f1411b77ed781a",
+      "size_bytes": 28226,
       "register_count": 491,
-      "updated_at": "2026-11-26T09:21:02+00:00",
+      "updated_at": "2026-12-08T15:09:11+00:00",
       "sources": [],
       "history": [
         {
@@ -22,17 +22,25 @@
           "register_count": 491,
           "updated_at": "2026-11-26T09:21:02+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "8a1297bfdfa2289842ad3ba2312611d978d6d78b1487915e97f1411b77ed781a",
+          "size_bytes": 28226,
+          "register_count": 491,
+          "updated_at": "2026-12-08T15:09:11+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_Solplanet_v0.1_Generic.ini": {
       "file": "WebdynSun/INV_Solplanet_v0.1_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "2788bc8ad79eb5b59eda4c69cecbade60539368eb68453060f82bf9005e7e422",
-      "size_bytes": 28551,
+      "version": "1.0.1",
+      "sha256": "cb48d9814af08229ff248e15bf7185080b29b3c5ac237a4ca00408b8a1ddd504",
+      "size_bytes": 28553,
       "register_count": 491,
-      "updated_at": "2026-11-26T09:21:02+00:00",
+      "updated_at": "2026-12-08T15:09:11+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +49,14 @@
           "size_bytes": 28551,
           "register_count": 491,
           "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "cb48d9814af08229ff248e15bf7185080b29b3c5ac237a4ca00408b8a1ddd504",
+          "size_bytes": 28553,
+          "register_count": 491,
+          "updated_at": "2026-12-08T15:09:11+00:00",
           "sources": []
         }
       ]

@@ -28,7 +28,7 @@ Modbus;Inverter;Huawei;V2 Generic;;;;;;;
 27;3;32283;U16;;Grid Frequency;FREQ;0.010000;0.000000;Hz;4
 28;3;32284;I16;;Power factor;PF;0.001000;0.000000;;4
 29;3;32285;U16;;Inverter efficiency;;0.010000;0.000000;%;4
-30;3;32286;I16;;Internal temperature;TEMP_INT;0.100000;0.000000;�C;4
+30;3;32286;I16;;Internal temperature;TEMP_INT;0.100000;0.000000;°C;4
 31;3;32287;U16;;Device status;;1.000000;0.000000;epoch;4
 32;3;32288;I32;;Active power peak of current day;;0.001000;0.000000;kW;4
 33;3;32290;I32;;Active power;P_AC;0.001000;0.000000;kW;4

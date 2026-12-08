@@ -135,8 +135,8 @@ Modbus;Inverter;SMA;Sunny_Tripower_Core1 Generic;;;;;;;
 134;4;30973;U16;;Entree puissance DC_4;U_DC_4;1.000000;0.000000;;4
 135;4;30975;U16;;Tension du circuit intermediaire;P_DC_4;1.000000;0.000000;;4
 136;4;30977;U16;;Grid_Courant du reseau phase L1_AC;I_DC_5;1.000000;0.000000;A;4
-137;4;30979;U16;;Grid_Courant du reseau phase L2_AC;U_DC_5;1.000000;0.000000;A;4
-138;4;30981;U16;;Grid_Courant du reseau phase L3_AC;P_DC_5;1.000000;0.000000;A;4
+137;4;30979;U16;;Grid_Courant du reseau phase L2_AC;;1.000000;0.000000;A;4
+138;4;30981;U16;;Grid_Courant du reseau phase L3_AC;;1.000000;0.000000;A;4
 139;4;31209;U16;;Entree courant DC_11;I_DC_MPPT_11;1.000000;0.000000;;4
 140;4;31211;U16;;Entree tension DC_5;U_DC_MPPT_5;1.000000;0.000000;;4
 141;4;31213;U16;;Entree puissance DC_5;P_DC_MPPT_5;1.000000;0.000000;;4

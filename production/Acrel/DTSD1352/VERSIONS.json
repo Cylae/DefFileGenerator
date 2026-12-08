@@ -2,26 +2,18 @@
   "schema_version": "1.0",
   "manufacturer": "Acrel",
   "range": "DTSD1352",
-  "updated_at": "2026-11-26T09:20:56+00:00",
-  "sources": [
-    {
-      "filename": "DTSD1352-Manual.pdf",
-      "size_bytes": 1372782,
-      "sha256": "c625318b4b99cb9eb2d7d7ef0dfcca26b6d753c2c06ab1f4a0be68b173c49652"
-    }
-  ],
+  "updated_at": "2026-12-08T15:08:33+00:00",
+  "sources": [],
   "files": {
     "WebdynSunPM/MET_Acrel_DTSD1352_Generic.csv": {
       "file": "WebdynSunPM/MET_Acrel_DTSD1352_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "1e06ac7e3d0d7a00ed64df8a1d733d8be52f002fc93f122789ee1cdc0277401f",
-      "size_bytes": 18024,
+      "version": "1.0.1",
+      "sha256": "e7effdc3b669b860cf1b2c812b87a6b5c654d7672d79a971261267e540611ffd",
+      "size_bytes": 18025,
       "register_count": 257,
-      "updated_at": "2026-11-26T09:20:56+00:00",
-      "sources": [
-        "DTSD1352-Manual.pdf"
-      ],
+      "updated_at": "2026-12-08T15:08:33+00:00",
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",
@@ -32,6 +24,14 @@
           "sources": [
             "DTSD1352-Manual.pdf"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e7effdc3b669b860cf1b2c812b87a6b5c654d7672d79a971261267e540611ffd",
+          "size_bytes": 18025,
+          "register_count": 257,
+          "updated_at": "2026-12-08T15:08:33+00:00",
+          "sources": []
         }
       ]
     },
@@ -43,9 +43,7 @@
       "size_bytes": 18872,
       "register_count": 257,
       "updated_at": "2026-11-26T09:20:56+00:00",
-      "sources": [
-        "DTSD1352-Manual.pdf"
-      ],
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",

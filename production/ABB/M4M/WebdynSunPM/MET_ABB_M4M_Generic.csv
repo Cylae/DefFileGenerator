@@ -249,9 +249,9 @@ Modbus;Meter;ABB;M4M Generic;;;;;;;
 248;3;23786;U16;;Minimum apparent power L1 timestamp;;1.000000;0.000000;;4
 249;3;23788;U16;;Minimum apparent power L2 timestamp;;1.000000;0.000000;;4
 250;3;23790;U16;;Minimum apparent power L3 timestamp;;1.000000;0.000000;;4
-251;3;23808;U16;;Voltage THD harmonics;;0.100000;0.000000;'%;4
-252;3;24576;U16;;Current harmonics;;0.100000;0.000000;'%;4
-253;3;25088;U16;;Unbalances;;0.100000;0.000000;'%;4
+251;3;23808;U16;;Voltage THD harmonics;;0.100000;0.000000;%;4
+252;3;24576;U16;;Current harmonics;;0.100000;0.000000;%;4
+253;3;25088;U16;;Unbalances;;0.100000;0.000000;%;4
 254;3;25344;U16;;Outputs;;1.000000;0.000000;0: OFF, 1: ON;1
 255;3;25352;U16;;Inputs;;1.000000;0.000000;0: OFF, 1: ON;4
 256;3;25368;U16;;Inputs Counter;;1.000000;0.000000;;4

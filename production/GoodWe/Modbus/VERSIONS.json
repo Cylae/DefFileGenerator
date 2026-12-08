@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "GoodWe",
   "range": "Modbus",
-  "updated_at": "2026-11-27T12:59:45+00:00",
+  "updated_at": "2026-12-08T15:08:35+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_GoodWe_Modbus_Generic.csv": {
       "file": "WebdynSunPM/INV_GoodWe_Modbus_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "172576f3847c1381c69bc01bd7c6ec931c0a29d89d049f959cc912fb7a5421b5",
-      "size_bytes": 2373,
+      "version": "1.0.2",
+      "sha256": "0c20c92a34a979e9b53533a15f4d4b72380a42e6d83a9bbdd03e3738c8ff7102",
+      "size_bytes": 2370,
       "register_count": 36,
-      "updated_at": "2026-11-27T12:59:45+00:00",
+      "updated_at": "2026-12-08T15:08:35+00:00",
       "sources": [],
       "history": [
         {
@@ -29,6 +29,14 @@
           "size_bytes": 2373,
           "register_count": 36,
           "updated_at": "2026-11-27T12:59:45+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "0c20c92a34a979e9b53533a15f4d4b72380a42e6d83a9bbdd03e3738c8ff7102",
+          "size_bytes": 2370,
+          "register_count": 36,
+          "updated_at": "2026-12-08T15:08:35+00:00",
           "sources": []
         }
       ]

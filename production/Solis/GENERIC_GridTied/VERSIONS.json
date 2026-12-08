@@ -2,32 +2,18 @@
   "schema_version": "1.0",
   "manufacturer": "Solis",
   "range": "GENERIC_GridTied",
-  "updated_at": "2026-12-05T11:45:35+00:00",
-  "sources": [
-    {
-      "filename": "[Solis Grid-tied Inverters Latest Full 10.24]RS485_MODBUS Communication Protocol.pdf",
-      "size_bytes": 488013,
-      "sha256": "e7708cb3fa0b1817859459448aeadd322e26208f193701eaca3a5f96d59449a0"
-    },
-    {
-      "filename": "[Without Control Grid-Tied EN 2021.5.26]RS485_MODBUS.pdf",
-      "size_bytes": 603884,
-      "sha256": "1f113c963a0651450dcc86d917d633f6a68585d782316180ecc4f19a42162e4e"
-    }
-  ],
+  "updated_at": "2026-12-08T15:08:38+00:00",
+  "sources": [],
   "files": {
     "WebdynSunPM/INV_Solis_GENERIC_GridTied_Generic.csv": {
       "file": "WebdynSunPM/INV_Solis_GENERIC_GridTied_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "5e0c1b0ca14cce336d4770fa407a91bd84bee9db701917c98580493e558dab44",
-      "size_bytes": 41674,
+      "version": "1.0.2",
+      "sha256": "e0d615aeb9bcff7f8688425d6bd000d7dccb1e6ecf13fbcaa2e902674cf146af",
+      "size_bytes": 41670,
       "register_count": 690,
-      "updated_at": "2026-11-27T12:59:49+00:00",
-      "sources": [
-        "[Solis Grid-tied Inverters Latest Full 10.24]RS485_MODBUS Communication Protocol.pdf",
-        "[Without Control Grid-Tied EN 2021.5.26]RS485_MODBUS.pdf"
-      ],
+      "updated_at": "2026-12-08T15:08:38+00:00",
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",
@@ -50,21 +36,26 @@
             "[Solis Grid-tied Inverters Latest Full 10.24]RS485_MODBUS Communication Protocol.pdf",
             "[Without Control Grid-Tied EN 2021.5.26]RS485_MODBUS.pdf"
           ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "e0d615aeb9bcff7f8688425d6bd000d7dccb1e6ecf13fbcaa2e902674cf146af",
+          "size_bytes": 41670,
+          "register_count": 690,
+          "updated_at": "2026-12-08T15:08:38+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_Solis_GENERIC_GridTied_Generic.ini": {
       "file": "WebdynSun/INV_Solis_GENERIC_GridTied_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.2",
-      "sha256": "a6fb354e3f24a963632b19051264f0a49261347d0cfca4261e3e718a988a01be",
+      "version": "1.0.3",
+      "sha256": "1058a69cbcb2f70956c31c005f7f4176bf480018af585ea841d82564113a07b8",
       "size_bytes": 33771,
       "register_count": 690,
-      "updated_at": "2026-12-05T11:45:35+00:00",
-      "sources": [
-        "[Solis Grid-tied Inverters Latest Full 10.24]RS485_MODBUS Communication Protocol.pdf",
-        "[Without Control Grid-Tied EN 2021.5.26]RS485_MODBUS.pdf"
-      ],
+      "updated_at": "2026-12-08T15:08:38+00:00",
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",
@@ -98,6 +89,14 @@
             "[Solis Grid-tied Inverters Latest Full 10.24]RS485_MODBUS Communication Protocol.pdf",
             "[Without Control Grid-Tied EN 2021.5.26]RS485_MODBUS.pdf"
           ]
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "1058a69cbcb2f70956c31c005f7f4176bf480018af585ea841d82564113a07b8",
+          "size_bytes": 33771,
+          "register_count": 690,
+          "updated_at": "2026-12-08T15:08:38+00:00",
+          "sources": []
         }
       ]
     }

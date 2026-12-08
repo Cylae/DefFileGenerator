@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "IME",
   "range": "Generic",
-  "updated_at": "2026-11-26T09:20:58+00:00",
+  "updated_at": "2026-12-08T15:09:11+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/MET_IME_GENERIC_Generic.csv": {
       "file": "WebdynSunPM/MET_IME_GENERIC_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "329a6573e6340e1d2791a9e151b9c1f6f67b6a3438ecb157401b126f0663c4fc",
-      "size_bytes": 8020,
+      "version": "1.0.1",
+      "sha256": "db3d0053a4d48146d406458240267ee2e8cef232a7de59970cba6cb97e82d3a8",
+      "size_bytes": 8021,
       "register_count": 101,
-      "updated_at": "2026-11-26T09:20:58+00:00",
+      "updated_at": "2026-12-08T15:09:11+00:00",
       "sources": [],
       "history": [
         {
@@ -22,17 +22,25 @@
           "register_count": 101,
           "updated_at": "2026-11-26T09:20:58+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "db3d0053a4d48146d406458240267ee2e8cef232a7de59970cba6cb97e82d3a8",
+          "size_bytes": 8021,
+          "register_count": 101,
+          "updated_at": "2026-12-08T15:09:11+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/MET_IME_GENERIC_Generic.ini": {
       "file": "WebdynSun/MET_IME_GENERIC_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "1ecba2f5949add1a8a73bf87b2738a8cabe7c0e65969c567b7788b1b06ff8361",
-      "size_bytes": 7772,
+      "version": "1.0.1",
+      "sha256": "745bd914f7c66fa1a0a26ad2b65a6806a569a9a016bad75441f8e193b548992b",
+      "size_bytes": 7775,
       "register_count": 101,
-      "updated_at": "2026-11-26T09:20:58+00:00",
+      "updated_at": "2026-12-08T15:09:11+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +49,14 @@
           "size_bytes": 7772,
           "register_count": 101,
           "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "745bd914f7c66fa1a0a26ad2b65a6806a569a9a016bad75441f8e193b548992b",
+          "size_bytes": 7775,
+          "register_count": 101,
+          "updated_at": "2026-12-08T15:09:11+00:00",
           "sources": []
         }
       ]

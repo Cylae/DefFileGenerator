@@ -118,7 +118,7 @@ Modbus;Inverter;Kstar;HYBRID Generic;;;;;;;
 117;4;3187;U16;;Remote off State;;1.000000;0.000000;;4
 118;4;3193;U16;;Grid Standard;;1.000000;0.000000;;4
 119;4;3194;U16;;ARM error Code;;1.000000;0.000000;;9
-120;4;3195;I16;;Reactive power setting;Q_AC;1.000000;0.000000;%;4
+120;4;3195;I16;;Reactive power setting;;1.000000;0.000000;%;4
 121;4;3197;U16;;Reactive power control;;1.000000;0.000000;;4
 122;4;3199;I16;;Power factor setting;PF;1.000000;0.000000;;4
 123;4;3200;U16;;Active power setting;;1.000000;0.000000;%;4

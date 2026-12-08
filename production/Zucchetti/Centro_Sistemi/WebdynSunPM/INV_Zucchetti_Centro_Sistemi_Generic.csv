@@ -87,7 +87,7 @@ Modbus;Inverter;Zucchetti;Centro_Sistemi Generic;;;;;;;
 86;3;1151;U16;;State9;;1.000000;0.000000;;4
 87;3;1156;U16;;Frequency_Grid;FREQ;0.010000;0.000000;Hz;4
 88;3;1157;I16;;ActivePower_Output_Total;P_AC;0.010000;0.000000;kW;4
-89;3;1158;I16;;ReactivePower_Output_Total;Q_AC;0.010000;0.000000;kW;4
+89;3;1158;I16;;ReactivePower_Output_Total;Q_AC;0.010000;0.000000;kvar;4
 90;3;1159;I16;;ApparentPower_Output_Total;;0.010000;0.000000;kW;4
 91;3;1160;I16;;ActivePower_PCC_Total;;0.010000;0.000000;kW;4
 92;3;1161;I16;;ReactivePower_PCC_Total;;0.010000;0.000000;kW;4

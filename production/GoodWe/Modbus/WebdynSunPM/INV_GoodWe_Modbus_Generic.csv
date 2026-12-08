@@ -11,12 +11,12 @@ Modbus;Inverter;GoodWe;Modbus Generic;;;;;;;
 10;3;17_1_1;BITS;;RTC Date&Time: hour;;1.000000;0.000000;hour;4
 11;3;18_0_1;BITS;;RTC Date&Time: minute;;1.000000;0.000000;minute;4
 12;3;18_1_1;BITS;;RTC Date&Time: second;;1.000000;0.000000;s;4
-13;3;256;I16;;Range of real power adjust;P_AC;1.000000;0.000000;%;4
-14;3;257;I16;;Range of reactive power adjust;Q_AC;1.000000;0.000000;W;4
+13;3;256;I16;;Range of real power adjust;;1.000000;0.000000;%;4
+14;3;257;I16;;Range of reactive power adjust;;1.000000;0.000000;W;4
 15;3;512_16;STRING;;Serial Number Of Inverter;SERIAL;1.000000;0.000000;;4
 16;3;528_10;STRING;;Model Name Of Inverter;MODEL;1.000000;0.000000;;4
 17;3;544;I32;;Error Code;;1.000000;0.000000;;9
-18;3;546;I32;;E-Total;U_DC;0.100000;0.000000;kWh;4
+18;3;546;I32;;E-Total;E_TOT;0.100000;0.000000;kWh;4
 19;3;548;I32;;H-Total;;0.100000;0.000000;h;4
 20;3;550;I16;;PV voltage of first tracker;;0.100000;0.000000;V;4
 21;3;551;I16;;PV voltage of second tracker;;0.100000;0.000000;V;4
@@ -31,7 +31,7 @@ Modbus;Inverter;GoodWe;Modbus Generic;;;;;;;
 30;3;560;I16;;Grid frequency of Phase 1;FREQ_1;0.010000;0.000000;Hz;4
 31;3;561;I16;;Grid frequency of Phase 2;FREQ_2;0.010000;0.000000;Hz;4
 32;3;562;I16;;Grid frequency of Phase 3;FREQ_3;0.010000;0.000000;Hz;4
-33;3;563;I16;;Feeding power to grid;;0.010000;0.000000;W;4
+33;3;563;I16;;Feeding power to grid;P_AC;0.010000;0.000000;W;4
 34;3;564;I16;;Running status;;1.000000;0.000000;;8
 35;3;565;I16;;Temperature of Heatsink;TEMP_INT;0.100000;0.000000;°C;4
 36;3;566;I16;;Eday;E_DAY;0.100000;0.000000;kWh;4

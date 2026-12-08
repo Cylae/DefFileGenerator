@@ -19,7 +19,7 @@ Modbus;Inverter;SolaX;MICG2-PROG2 Generic;;;;;;;
 18;3;805;U16;;Checking Time;;1.000000;0.000000;s;4
 19;3;806;U16;;Reconnection Time;;1.000000;0.000000;s;4
 20;3;838;I16;;QCurve FixQset;;1.000000;0.000000;Var;4
-21;3;852;U16;;DataLoggerPowerRatioLimit;;1.000000;0.000000;'%;4
+21;3;852;U16;;DataLoggerPowerRatioLimit;;1.000000;0.000000;%;4
 22;3;853;U16;;Meter Enable;;1.000000;0.000000;;4
 23;3;870;U16;;Output Switch;;1.000000;0.000000;;4
 24;3;871;U16;;Unlock;;1.000000;0.000000;;4
@@ -32,7 +32,7 @@ Modbus;Inverter;SolaX;MICG2-PROG2 Generic;;;;;;;
 31;3;1542;U16;;FacOfp2nd;;0.010000;0.000000;Hz;1
 32;3;1543;U16;;Safety Type;;1.000000;0.000000;;1
 33;3;1544;U16;;PvConnectionMode;;1.000000;0.000000;;1
-34;3;1551;U16;;PowerLimitsPercent;;1.000000;0.000000;'%;1
+34;3;1551;U16;;PowerLimitsPercent;;1.000000;0.000000;%;1
 35;3;1552;U16;;RemoteControl;;1.000000;0.000000;;1
 36;3;1553;U16;;Clean Yield History;;1.000000;0.000000;;1
 37;3;1586;U16;;Select Language;;1.000000;0.000000;;1

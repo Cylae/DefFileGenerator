@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "PowerElectronics",
   "range": "Freesun_INV",
-  "updated_at": "2026-11-27T12:59:48+00:00",
+  "updated_at": "2026-12-08T15:08:36+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_PowerElectronics_Freesun_INV_Generic.csv": {
       "file": "WebdynSunPM/INV_PowerElectronics_Freesun_INV_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "59813fdb197d04aab3dc6d762f7e32279ffbe2baf4baf946c7a06f659e166124",
-      "size_bytes": 15218,
+      "version": "1.0.2",
+      "sha256": "80cfdd39f30773fb25d48a5e7ae6345b9f7d5ec85468c1c8211acf33598d4fce",
+      "size_bytes": 15200,
       "register_count": 246,
-      "updated_at": "2026-11-27T12:59:48+00:00",
+      "updated_at": "2026-12-08T15:08:36+00:00",
       "sources": [],
       "history": [
         {
@@ -29,6 +29,14 @@
           "size_bytes": 15218,
           "register_count": 246,
           "updated_at": "2026-11-27T12:59:48+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "80cfdd39f30773fb25d48a5e7ae6345b9f7d5ec85468c1c8211acf33598d4fce",
+          "size_bytes": 15200,
+          "register_count": 246,
+          "updated_at": "2026-12-08T15:08:36+00:00",
           "sources": []
         }
       ]

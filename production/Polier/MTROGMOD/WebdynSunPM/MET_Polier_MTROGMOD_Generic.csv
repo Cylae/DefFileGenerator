@@ -138,7 +138,7 @@ Modbus;Meter;Polier;MTROGMOD Generic;;;;;;;
 137;3;3036;F32;;Current Active Power Demand P3;;1.000000;0.000000;kW;4
 138;3;3038;F32;;Peak Active Power Demand P3;;1.000000;0.000000;kW;4
 139;3;3040;U64;;Occurrence Time of P3 Peak;;1.000000;0.000000;;4
-140;3;3044;F32;;Current Total Active Power Demand;I_AC;1.000000;0.000000;kW;4
+140;3;3044;F32;;Current Total Active Power Demand;;1.000000;0.000000;kW;4
 141;3;3046;F32;;Peak Total Active Power Demand;;1.000000;0.000000;kW;4
 142;3;3048;U64;;Occurrence Time of Total P Peak;;1.000000;0.000000;;4
 143;3;3052;F32;;Current Reactive Power Demand Q1;Q_AC;1.000000;0.000000;kVar;4

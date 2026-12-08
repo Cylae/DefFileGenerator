@@ -1,6 +1,6 @@
 Modbus;Meter;OG;NHEOBOX_OG Generic;;;;;;;
 1;4;28200;I32;;Active power_MEM;;0.001000;0.000000;kW;4
-2;4;28202;I32;;Reactive power_MEM;Q_AC;0.001000;0.000000;kW;4
+2;4;28202;I32;;Reactive power_MEM;Q_AC;0.001000;0.000000;kvar;4
 3;4;28204;U32;;Phase A voltage_MEM;U_AC_1;0.100000;0.000000;V;4
 4;4;28206;U32;;Phase B voltage_MEM;U_AC_2;0.100000;0.000000;V;4
 5;4;28208;U32;;Phase C voltage_MEM;U_AC_3;0.100000;0.000000;V;4
@@ -86,7 +86,7 @@ Modbus;Meter;OG;NHEOBOX_OG Generic;;;;;;;
 85;4;28430;U32;;Current Harmonic Distortion Phase A_PDCM;;0.100000;0.000000;%;4
 86;4;28432;U32;;Current Harmonic Distortion Phase B_PDCM;;0.100000;0.000000;%;4
 87;4;28434;U32;;Current Harmonic Distortion Phase C_PDCM;;0.100000;0.000000;%;4
-88;4;28436;U32;;Active Energy Input in Peak Period_PDCM;P_DC;0.000100;0.000000;kWh;4
+88;4;28436;U32;;Active Energy Input in Peak Period_PDCM;;0.000100;0.000000;kWh;4
 89;4;28438;U32;;Active Energy Input in Peak Period_PDCM_1;;0.000100;0.000000;kWh;4
 90;4;28440;U32;;Active Energy Input in Peak Period_PDCM_2;;0.000100;0.000000;kWh;4
 91;4;28442;U32;;Active Energy Input in Peak Period_PDCM_3;;0.000100;0.000000;kWh;4

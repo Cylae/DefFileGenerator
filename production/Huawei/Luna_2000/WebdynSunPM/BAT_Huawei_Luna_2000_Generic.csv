@@ -25,7 +25,7 @@ Modbus;Battery;Huawei;Luna_2000 Generic;;;;;;;
 24;3;30052;I32;;Energy Discharged This Year High;;0.010000;0.000000;kWh;0
 25;3;30060;U32;;Total Auxiliary Power Consumption;;0.010000;0.000000;kWh;4
 26;3;30062;I32;;Charge Discharge Power;P_AC;0.001000;0.000000;kW;4
-27;3;30064;U32;;Rated Capacity;P_RATED;0.001000;0.000000;kWh;4
+27;3;30064;U32;;Rated Capacity;;0.001000;0.000000;kWh;4
 28;3;30066;U32;;Rated Power;;0.001000;0.000000;kW;4
 29;3;30068;U32;;Chargeable Capacity;;0.001000;0.000000;kWh;4
 30;3;30070;U32;;Dischargeable Capacity;;0.001000;0.000000;kWh;4

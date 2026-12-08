@@ -6,11 +6,11 @@ Modbus;Inverter;AnswerDrives;Inverter Generic;;;;;;;
 5;3;40005;U16;;Command Word;;1.000000;0.000000;;0
 6;3;40006;I16;;DC voltage reference;U_DC;1.000000;0.000000;;0
 7;3;40007;I16;;Preset DC voltage reference;;1.000000;0.000000;;0
-8;3;40008;I16;;Reactive power reference;Q_AC;0.003815;0.000000;%;0
+8;3;40008;I16;;Reactive power reference;;0.003815;0.000000;%;0
 9;3;40009;I16;;Preset Reactive power reference;;0.003815;0.000000;%;0
 10;3;40010;U16;;Strobe for preset;;1.000000;0.000000;;0
 11;3;40011;U16;;Auxiliary Command Word;;1.000000;0.000000;;0
-12;3;40012;I16;;Active power reference;P_AC;0.003815;0.000000;%;0
+12;3;40012;I16;;Active power reference;;0.003815;0.000000;%;0
 13;3;40013;I16;;Preset Active power reference;CMD_P_AC_SET_ABS;0.003815;0.000000;%;0
 14;3;40014;I16;;Reactive current reference;;1.000000;0.000000;;0
 15;3;40015;I16;;Preset Reactive current reference;;1.000000;0.000000;;0
@@ -57,7 +57,7 @@ Modbus;Inverter;AnswerDrives;Inverter Generic;;;;;;;
 56;3;40312;I16;;CPU temperature Degrees;;0.100000;0.000000;degC;4
 57;3;40313;U16;;AC line current;I_AC_3;0.100000;0.000000;A;4
 58;3;40314;U16;;AC line voltage;;0.100000;0.000000;V;4
-59;3;40315;I16;;Active Power;;0.100000;0.000000;kW;4
+59;3;40315;I16;;Active Power;P_AC;0.100000;0.000000;kW;4
 60;3;40316;U16;;Max absolute peak Power;;0.100000;0.000000;kW;4
 61;3;40317;U16;;Daily Peak Power;;0.100000;0.000000;kW;4
 62;3;40318;U32_W;;Daily energy;E_DAY;0.100000;0.000000;kWh;4

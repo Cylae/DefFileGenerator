@@ -75,13 +75,13 @@ Modbus;Inverter;SofarSolar;MODBUS_SofarSolar Generic;;;;;;;
 74;4;4112;U16;;Enabled register for grid voltage protection;U_AC_L1L2;1.000000;0.000000;;4
 75;4;4113;U16;;Class 1 over voltage protection value;;0.100000;0.000000;V;4
 76;4;4114;U16;;Trigger time for class 1 over voltage protection;;10.000000;0.000000;ms;4
-77;4;4115;U16;;Class 2 over voltage protection value;;0.010000;0.000000;mA;4
+77;4;4115;U16;;Class 2 over voltage protection value;;0.010000;0.000000;V;4
 78;4;4116;U16;;Trigger time for class 1 over voltage protection_1;;10.000000;0.000000;ms;4
-79;4;4117;U16;;Class 1 under voltage protection value;;0.010000;0.000000;A;4
+79;4;4117;U16;;Class 1 under voltage protection value;;0.010000;0.000000;V;4
 80;4;4118;U16;;Trigger time for class 1 under voltage protection;;10.000000;0.000000;ms;4
-81;4;4119;U16;;Class 2 under voltage protection value;;0.010000;0.000000;A;4
+81;4;4119;U16;;Class 2 under voltage protection value;;0.010000;0.000000;V;4
 82;4;4120;U16;;Trigger time for class 2 under voltage protection;;10.000000;0.000000;ms;4
-83;4;4121;U16;;10-Min Over voltage protection value;;0.010000;0.000000;A;4
+83;4;4121;U16;;10-Min Over voltage protection value;;0.010000;0.000000;V;4
 84;4;4128;U16;;Enabled register for grid frequency protection;;1.000000;0.000000;;4
 85;4;4129;U16;;Class 1 over frequency protection value;;0.010000;0.000000;Hz;4
 86;4;4130;U16;;Trigger time for class 1 over frequency protection;;10.000000;0.000000;ms;4

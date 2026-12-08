@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Growatt",
   "range": "TL3-X_Series",
-  "updated_at": "2026-11-26T09:20:58+00:00",
+  "updated_at": "2026-12-08T15:08:35+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Growatt_TL3-X_Series_Generic.csv": {
       "file": "WebdynSunPM/INV_Growatt_TL3-X_Series_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "d37761f0b4cec3fa0d43c91febd4416b5b5f44490f36227112d23d4280b80ea9",
-      "size_bytes": 23319,
+      "version": "1.0.1",
+      "sha256": "e1a4e5cf31f6eb96baf2bdfa81b8a25decc60ceb934d131f48eae25ec93edbcf",
+      "size_bytes": 23320,
       "register_count": 371,
-      "updated_at": "2026-11-26T09:20:58+00:00",
+      "updated_at": "2026-12-08T15:08:35+00:00",
       "sources": [],
       "history": [
         {
@@ -22,17 +22,25 @@
           "register_count": 371,
           "updated_at": "2026-11-26T09:20:58+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e1a4e5cf31f6eb96baf2bdfa81b8a25decc60ceb934d131f48eae25ec93edbcf",
+          "size_bytes": 23320,
+          "register_count": 371,
+          "updated_at": "2026-12-08T15:08:35+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_Growatt_TL3-X_Series_Generic.ini": {
       "file": "WebdynSun/INV_Growatt_TL3-X_Series_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "920afca871fc1160e9da8240e2cab3c644427a9748e231eaa9adffbee38ba493",
-      "size_bytes": 18639,
+      "version": "1.0.1",
+      "sha256": "b2f6e12c485b39ba458ba1c05942ba6f9c4199f56d296949eb732f2fcc413612",
+      "size_bytes": 18640,
       "register_count": 371,
-      "updated_at": "2026-11-26T09:20:58+00:00",
+      "updated_at": "2026-12-08T15:08:35+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +49,14 @@
           "size_bytes": 18639,
           "register_count": 371,
           "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "b2f6e12c485b39ba458ba1c05942ba6f9c4199f56d296949eb732f2fcc413612",
+          "size_bytes": 18640,
+          "register_count": 371,
+          "updated_at": "2026-12-08T15:08:35+00:00",
           "sources": []
         }
       ]

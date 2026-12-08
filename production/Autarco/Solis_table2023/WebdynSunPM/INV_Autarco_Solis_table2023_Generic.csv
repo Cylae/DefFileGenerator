@@ -151,7 +151,7 @@ Modbus;Inverter;Autarco;Solis_table2023 Generic;;;;;;;
 150;4;3033;U16;;AB line voltage / A phase voltage;;0.100000;0.000000;V;4
 151;4;3034;U16;;BC line voltage / B phase voltage;;0.100000;0.000000;V;4
 152;4;3035;U16;;CA line voltage / C phase voltage;;0.100000;0.000000;V;4
-153;4;3036;U16;;A phase current;I_AC_3;0.100000;0.000000;V;4
+153;4;3036;U16;;A phase current;I_AC_1;0.100000;0.000000;A;4
 154;4;3037;U16;;B phase current;;0.100000;0.000000;A;4
 155;4;3038;U16;;C phase current;;0.100000;0.000000;A;4
 156;4;3040;U16;;Standard Working mode;;1.000000;0.000000;;4
@@ -220,7 +220,7 @@ Modbus;Inverter;Autarco;Solis_table2023 Generic;;;;;;;
 219;4;3141;U16;;10-81>.S2S Time;;1.000000;0.000000;ms;1
 220;4;3220;U16;;Inverter initial setting state;;1.000000;0.000000;;4
 221;4;3249;U16;;Meter placement;;1.000000;0.000000;;1
-222;4;3250;U16;;Meter AC voltage A;I_AC;0.100000;0.000000;V;1
+222;4;3250;U16;;Meter AC voltage A;;0.100000;0.000000;V;1
 223;4;3251;U16;;Meter AC current A;;0.010000;0.000000;A;1
 224;4;3252;U16;;Meter AC voltage B;U_AC_L1L2;0.100000;0.000000;V;1
 225;4;3253;U16;;Meter AC current B;;0.010000;0.000000;A;1

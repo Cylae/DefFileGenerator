@@ -8,6 +8,7 @@ import csv
 import io
 import json
 import os
+import re
 import time
 from pathlib import Path
 
@@ -267,3 +268,119 @@ def test_run_generator_streaming_utf8_boundary_65535(tmp_path: Path) -> None:
     out_text = out_csv.read_text(encoding="utf-8")
     assert "Température" in out_text
     assert "Ã©" not in out_text
+
+
+def test_production_catalog_zero_encoding_quote_and_semantic_defects() -> None:
+    """Ensure all canonical production WebdynSunPM CSVs are free of encoding, quote, and tag/unit defects."""
+    prod_root = Path(__file__).resolve().parent.parent / "production"
+    csv_files = sorted(prod_root.glob("*/*/WebdynSunPM/*.csv"))
+    assert len(csv_files) >= 600
+
+    issues: list[str] = []
+    for cp in csv_files:
+        rel = cp.relative_to(prod_root).as_posix()
+        raw = cp.read_text(encoding="utf-8")
+        for r in list(csv.reader(raw.splitlines(), delimiter=";"))[1:]:
+            if len(r) < 11:
+                continue
+            joined = ";".join(r)
+            row_id = f"{rel}:row{r[0]}(addr={r[2]})"
+            if "\ufffd" in joined:
+                issues.append(f"{row_id}: U+FFFD replacement char")
+            if any(m in joined for m in ("Â°", "Â³", "Â²", "Âµ")):
+                issues.append(f"{row_id}: mojibake unit/text")
+            if "（" in joined or "）" in joined:
+                issues.append(f"{row_id}: fullwidth CJK parentheses")
+            if r[9] in ("'-", "'%"):
+                issues.append(f"{row_id}: quote placeholder unit {r[9]!r}")
+
+            t = r[6].strip()
+            if not t:
+                continue
+            if t in ("CMD_ON", "CMD_OFF") and "harmonic" in r[5].lower():
+                issues.append(f"{row_id}: false-positive {t} on harmonic register")
+            if not re.fullmatch(r"[A-Za-z0-9_]+", t) and not t.startswith(("PLN[", "WMaxLim_Ena_")):
+                issues.append(f"{row_id}: malformed tag {t!r}")
+
+            u = r[9].strip().lstrip("'").lower()
+            tu = t.upper()
+            if not u or tu.startswith(("CMD_", "NUM_", "STATE_", "STATUS_", "ALARM_", "FAULT_")):
+                continue
+            mismatch = (
+                (
+                    re.match(r"^U_(?:AC|DC|CELL)", tu)
+                    and u
+                    in (
+                        "a",
+                        "ma",
+                        "ka",
+                        "w",
+                        "kw",
+                        "mw",
+                        "wh",
+                        "kwh",
+                        "mwh",
+                        "hz",
+                        "var",
+                        "kvar",
+                        "va",
+                        "kva",
+                        "°c",
+                        "c",
+                        "%",
+                    )
+                )
+                or (
+                    re.match(r"^I_(?:AC|DC)", tu)
+                    and u
+                    in (
+                        "v",
+                        "mv",
+                        "kv",
+                        "w",
+                        "kw",
+                        "mw",
+                        "wh",
+                        "kwh",
+                        "mwh",
+                        "hz",
+                        "var",
+                        "kvar",
+                        "va",
+                        "kva",
+                        "°c",
+                        "c",
+                        "%",
+                    )
+                )
+                or (
+                    re.match(r"^P_(?:AC|DC|RATED|CHG|DISCHG)", tu)
+                    and u
+                    in ("v", "mv", "kv", "a", "ma", "ka", "wh", "kwh", "mwh", "hz", "°c", "c", "%")
+                )
+                or (
+                    re.match(r"^Q_AC", tu)
+                    and u in ("v", "a", "w", "kw", "mw", "wh", "kwh", "kvarh", "hz", "°c", "c", "%")
+                )
+                or (
+                    re.match(r"^S_AC", tu)
+                    and u in ("v", "a", "w", "kw", "mw", "wh", "kwh", "hz", "°c", "c", "%")
+                )
+                or (
+                    re.match(r"^E_(?:TOT|DAY|EXP|IMP|CHG|DISCHG)", tu)
+                    and u in ("v", "a", "w", "kw", "hz", "°c", "c", "%")
+                )
+                or (
+                    re.match(r"^FREQ", tu)
+                    and u in ("v", "a", "w", "kw", "wh", "kwh", "°c", "c", "%")
+                )
+                or (
+                    re.match(r"^TEMP", tu)
+                    and u
+                    in ("v", "a", "w", "kw", "wh", "kwh", "hz", "var", "kvar", "va", "kva", "%")
+                )
+            )
+            if mismatch:
+                issues.append(f"{row_id}: tag/unit mismatch {t!r} vs {r[9]!r} ({r[5]!r})")
+
+    assert not issues, f"Found {len(issues)} catalog defects:\n" + "\n".join(issues[:25])

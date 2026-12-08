@@ -64,7 +64,7 @@ Modbus;Inverter;GoodWe;HT1100 Generic;;;;;;;
 63;3;32084;I16;;Power factor;PF;0.001000;0.000000;;4
 64;3;32085;U16;;Grid frequency;FREQ;0.010000;0.000000;Hz;4
 65;3;32086;U16;;Efficiency;;0.010000;0.000000;%;4
-66;3;32087;I16;;Internal temperature - Cavity temperature;TEMP_INT;0.100000;0.000000;�C;4
+66;3;32087;I16;;Internal temperature - Cavity temperature;TEMP_INT;0.100000;0.000000;°C;4
 67;3;32106;U32;;power generation of the day;E_DAY;0.010000;0.000000;kWh;4
 68;3;32108;U32;;Total Power Generation;E_TOT;0.010000;0.000000;kWh;4
 69;3;32114;U32;;power generation of the month;;0.010000;0.000000;kWh;4

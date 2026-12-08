@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "AEberle",
   "range": "PQPlus",
-  "updated_at": "2026-11-26T09:20:56+00:00",
+  "updated_at": "2026-12-08T15:08:33+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/MET_AEberle_PQPlus_Generic.csv": {
       "file": "WebdynSunPM/MET_AEberle_PQPlus_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "2b48dbaa60c9304482e38bc2294ef0625c4f79d1cf2f9a87f19dbd20c5aead5e",
-      "size_bytes": 4383,
+      "version": "1.0.1",
+      "sha256": "adc79f98bc66ef4b6f545e6da71434733e07ca181fd1457e4a1d28c184902c30",
+      "size_bytes": 4365,
       "register_count": 60,
-      "updated_at": "2026-11-26T09:20:56+00:00",
+      "updated_at": "2026-12-08T15:08:33+00:00",
       "sources": [],
       "history": [
         {
@@ -21,6 +21,14 @@
           "size_bytes": 4383,
           "register_count": 60,
           "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "adc79f98bc66ef4b6f545e6da71434733e07ca181fd1457e4a1d28c184902c30",
+          "size_bytes": 4365,
+          "register_count": 60,
+          "updated_at": "2026-12-08T15:08:33+00:00",
           "sources": []
         }
       ]

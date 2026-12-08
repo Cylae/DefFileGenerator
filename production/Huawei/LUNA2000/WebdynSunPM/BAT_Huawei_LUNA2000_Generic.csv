@@ -174,7 +174,7 @@ Modbus;Battery;Huawei;LUNA2000 Generic;;;;;;;
 173;3;37752;I16;;[Energy storage unit 2] Battery temperature;;0.100000;0.000000;Deg. Celsius;4
 174;3;37753;U32;;[Energy storage unit 2] Total charge;;0.010000;0.000000;kWh;4
 175;3;37755;U32;;[Energy storage unit 2] Total discharge;;0.010000;0.000000;kWh;4
-176;3;37758;U32;;[Energy storage]Rated capacity;P_RATED;1.000000;0.000000;Wh;4
+176;3;37758;U32;;[Energy storage]Rated capacity;;1.000000;0.000000;Wh;4
 177;3;37760;U16;;[Energy storage]SOC;;0.100000;0.000000;%;4
 178;3;37762;U16;;[Energy storage]Running status;;1.000000;0.000000;;4
 179;3;37763;U16;;[Energy storage]Bus voltage;;1.000000;0.000000;V;4

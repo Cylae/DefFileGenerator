@@ -2,26 +2,18 @@
   "schema_version": "1.0",
   "manufacturer": "Socomec",
   "range": "A10",
-  "updated_at": "2026-11-26T09:21:01+00:00",
-  "sources": [
-    {
-      "filename": "Sources diris A10.txt",
-      "size_bytes": 126,
-      "sha256": "8db6651e1c35a8acda7f9f53847f11f3765c3ab29378dcd7ad8361402fe84480"
-    }
-  ],
+  "updated_at": "2026-12-08T15:08:37+00:00",
+  "sources": [],
   "files": {
     "WebdynSunPM/MET_Socomec_A10_Generic.csv": {
       "file": "WebdynSunPM/MET_Socomec_A10_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "4b30296f9ecb4dc15392850d457b6831afc6c1fecf6636d652b656403f3fd30f",
-      "size_bytes": 1292,
+      "version": "1.0.1",
+      "sha256": "d212a11d4fa830762f58530cd65dd1ae07b57543b52173c205e0ceed8e1561aa",
+      "size_bytes": 1290,
       "register_count": 25,
-      "updated_at": "2026-11-26T09:21:01+00:00",
-      "sources": [
-        "Sources diris A10.txt"
-      ],
+      "updated_at": "2026-12-08T15:08:37+00:00",
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",
@@ -32,20 +24,26 @@
           "sources": [
             "Sources diris A10.txt"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "d212a11d4fa830762f58530cd65dd1ae07b57543b52173c205e0ceed8e1561aa",
+          "size_bytes": 1290,
+          "register_count": 25,
+          "updated_at": "2026-12-08T15:08:37+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/MET_Socomec_A10_Generic.ini": {
       "file": "WebdynSun/MET_Socomec_A10_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "b5dc5104f6fd161921044ab0aa827ce02c4e669352b6444744aa6eec9c4b113a",
-      "size_bytes": 1229,
+      "version": "1.0.1",
+      "sha256": "04538fd50facf0f80689f166bb77c03c3e7a64a62e9dfac3a204e7d1cfa32678",
+      "size_bytes": 1227,
       "register_count": 25,
-      "updated_at": "2026-11-26T09:21:01+00:00",
-      "sources": [
-        "Sources diris A10.txt"
-      ],
+      "updated_at": "2026-12-08T15:08:37+00:00",
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",
@@ -56,6 +54,14 @@
           "sources": [
             "Sources diris A10.txt"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "04538fd50facf0f80689f166bb77c03c3e7a64a62e9dfac3a204e7d1cfa32678",
+          "size_bytes": 1227,
+          "register_count": 25,
+          "updated_at": "2026-12-08T15:08:37+00:00",
+          "sources": []
         }
       ]
     }

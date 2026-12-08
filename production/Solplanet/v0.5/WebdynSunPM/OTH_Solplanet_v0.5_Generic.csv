@@ -9,8 +9,8 @@ Modbus;Other;Solplanet;v0.5 Generic;;;;;;;
 8;3;1108;U16;;Smart Meter Stat;;1.000000;0.000000;;4
 9;3;1152;U16;;Charge/Dischg CMD;;1.000000;0.000000;;4
 10;3;1153;I16;;Force Power Set;;1.000000;0.000000;W;4
-11;3;1154;U16;;SOC High Limit;;0.010000;0.000000;'%;4
-12;3;1155;U16;;SOC Low Limit;;0.010000;0.000000;'%;4
+11;3;1154;U16;;SOC High Limit;;0.010000;0.000000;%;4
+12;3;1155;U16;;SOC Low Limit;;0.010000;0.000000;%;4
 13;3;4000;U16;;Act Power Ctrl En;;1.000000;0.000000;;4
 14;3;5201;U16;;OverVolt 1 Setting;;0.100000;0.000000;V;4
 15;3;5202;U16;;OverVolt 2 Setting;;0.100000;0.000000;V;4
@@ -18,7 +18,7 @@ Modbus;Other;Solplanet;v0.5 Generic;;;;;;;
 17;3;5208;U16;;Grid V High Lim;;0.100000;0.000000;V;4
 18;3;5220;U16;;Grid V Low Lim;;0.100000;0.000000;V;4
 19;3;5224;U16;;Avg V TimeWindow;WIND_SPEED;1.000000;0.000000;ms;4
-20;3;5402;U16;;Active Pwr Setpoint;;0.010000;0.000000;'%;4
+20;3;5402;U16;;Active Pwr Setpoint;;0.010000;0.000000;%;4
 21;3;5420;U16;;Start Voltage PV;;0.100000;0.000000;V;4
 22;3;5502;I16;;Cos Phi Setpoint;;0.000100;0.000000;;4
 23;3;5618;U16;;HVRT Mode;;1.000000;0.000000;;4
@@ -33,10 +33,10 @@ Modbus;Other;Solplanet;v0.5 Generic;;;;;;;
 32;3;6410;I32;;Phase 3 Power;;1.000000;0.000000;W;4
 33;3;6519;U16;;AFCI Status;;1.000000;0.000000;;4
 34;3;6520;U16;;AFCI Clear;;1.000000;0.000000;;4
-35;3;6800;U16;;Active Pwr Ctrl % Third Party;;0.010000;0.000000;'%;4
+35;3;6800;U16;;Active Pwr Ctrl % Third Party;;0.010000;0.000000;%;4
 36;3;6801;I32;;Active Pwr Set Third Party;;1.000000;0.000000;W;4
 37;3;6850;I16;;Power Factor Third Party;;0.000100;0.000000;;4
-38;3;6851;I16;;Q Cmd Mode Third Party;;0.010000;0.000000;'%;4
+38;3;6851;I16;;Q Cmd Mode Third Party;;0.010000;0.000000;%;4
 39;3;6852;I32;;Reactive Pwr Set Third Party;;1.000000;0.000000;var;4
 40;4;1000_30;STRING;;Device Type;MODEL;1.000000;0.000000;;4
 41;4;1018_16;STRING;;Model Name;;1.000000;0.000000;;4
@@ -119,8 +119,8 @@ Modbus;Other;Solplanet;v0.5 Generic;;;;;;;
 118;4;1617;I16;;Battery Current;I_DC;0.100000;0.000000;A;4
 119;4;1618;I32;;Battery Power;;1.000000;0.000000;W;4
 120;4;1620;I16;;Battery Temp;TEMP;0.100000;0.000000;C;4
-121;4;1621;U16;;Battery SOC;SOC;0.010000;0.000000;'%;4
-122;4;1622;U16;;Battery SOH;SOH;0.010000;0.000000;'%;4
+121;4;1621;U16;;Battery SOC;SOC;0.010000;0.000000;%;4
+122;4;1622;U16;;Battery SOH;SOH;0.010000;0.000000;%;4
 123;4;1625;U32;;E-Bat Charged Day;;0.100000;0.000000;kWh;4
 124;4;1627;U32;;E-Bat Disch Day;;0.100000;0.000000;kWh;4
 125;4;1629;U32;;E-Consumed Day;;0.100000;0.000000;kWh;4

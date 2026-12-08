@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Thermokon",
   "range": "AGS55",
-  "updated_at": "2026-11-26T09:21:02+00:00",
+  "updated_at": "2026-12-08T15:08:39+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/SEN_Thermokon_AGS55_Generic.csv": {
       "file": "WebdynSunPM/SEN_Thermokon_AGS55_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "eae59be7d499102f94f88a7ff34cce2fbeb0b4c8c344be02f534083e548ee4d4",
-      "size_bytes": 8320,
+      "version": "1.0.1",
+      "sha256": "a2272c83eb883c44124fa4cebb6677dfe921f356cb7d66f4ce3de23fd274db74",
+      "size_bytes": 8276,
       "register_count": 132,
-      "updated_at": "2026-11-26T09:21:02+00:00",
+      "updated_at": "2026-12-08T15:08:39+00:00",
       "sources": [],
       "history": [
         {
@@ -22,17 +22,25 @@
           "register_count": 132,
           "updated_at": "2026-11-26T09:21:02+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "a2272c83eb883c44124fa4cebb6677dfe921f356cb7d66f4ce3de23fd274db74",
+          "size_bytes": 8276,
+          "register_count": 132,
+          "updated_at": "2026-12-08T15:08:39+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/SEN_Thermokon_AGS55_Generic.ini": {
       "file": "WebdynSun/SEN_Thermokon_AGS55_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "a52981f10b49c92226fb66106c5e606e9b4835c8ee38575e2b45f6e0f19c3b78",
-      "size_bytes": 7391,
+      "version": "1.0.1",
+      "sha256": "2fccbcf9fdd12004ce408b9996a8f947508a81bde7fcbbf861e7eaf8b9fc9df8",
+      "size_bytes": 7347,
       "register_count": 132,
-      "updated_at": "2026-11-26T09:21:02+00:00",
+      "updated_at": "2026-12-08T15:08:39+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +49,14 @@
           "size_bytes": 7391,
           "register_count": 132,
           "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "2fccbcf9fdd12004ce408b9996a8f947508a81bde7fcbbf861e7eaf8b9fc9df8",
+          "size_bytes": 7347,
+          "register_count": 132,
+          "updated_at": "2026-12-08T15:08:39+00:00",
           "sources": []
         }
       ]

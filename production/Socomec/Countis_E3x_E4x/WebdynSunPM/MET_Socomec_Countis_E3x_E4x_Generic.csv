@@ -8,7 +8,7 @@ Modbus;Meter;Socomec;Countis_E3x_E4x Generic;;;;;;;
 7;3;50520;U32;;Simple voltage V1 (CT);;100.000000;0.000000;V;2
 8;3;50522;U32;;Simple voltage V2 (CT);;100.000000;0.000000;V;2
 9;3;50524;U32;;Simple voltage V3 (CT);;100.000000;0.000000;V;2
-10;3;50526;U32;;Frequency F(Not applicable) (CT);FREQ;100.000000;0.000000;V;0
+10;3;50526;U32;;Frequency F(Not applicable) (CT);FREQ;100.000000;0.000000;Hz;0
 11;3;50528;U32;;Current I1 (CT);;1.000000;0.000000;mA;2
 12;3;50530;U32;;Current I2 (CT);;1.000000;0.000000;mA;2
 13;3;50532;U32;;Current I3 (CT);;1.000000;0.000000;mA;2
@@ -81,7 +81,7 @@ Modbus;Meter;Socomec;Countis_E3x_E4x Generic;;;;;;;
 80;4;50520;U16;;Simple voltage V1 (CT);;1.000000;0.000000;V;4
 81;4;50522;U16;;Simple voltage V2 (CT);;1.000000;0.000000;V;4
 82;4;50524;U16;;Simple voltage V3 (CT);;1.000000;0.000000;V;4
-83;4;50526;U16;;Frequency F(Not applicable) (CT);;1.000000;0.000000;V;0
+83;4;50526;U16;;Frequency F(Not applicable) (CT);;1.000000;0.000000;Hz;0
 84;4;50528;U16;;Current I1 (CT);;1.000000;0.000000;mA;4
 85;4;50530;U16;;Current I2 (CT);;1.000000;0.000000;mA;4
 86;4;50532;U16;;Current I3 (CT);;1.000000;0.000000;mA;4

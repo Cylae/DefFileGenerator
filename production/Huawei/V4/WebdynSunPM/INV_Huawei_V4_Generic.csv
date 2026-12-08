@@ -92,7 +92,7 @@ Modbus;Inverter;Huawei;V4 Generic;;;;;;;
 91;3;32084;I16;;Power factor;PF;0.001000;0.000000;;4
 92;3;32085;U16;;Grid frequency;FREQ;0.010000;0.000000;Hz;4
 93;3;32086;U16;;Efficiency;;0.010000;0.000000;%;4
-94;3;32087;I16;;Internal temperature;TEMP_INT;0.100000;0.000000;�C;4
+94;3;32087;I16;;Internal temperature;TEMP_INT;0.100000;0.000000;°C;4
 95;3;32088;U16;;Insulation resistance;R_ISO;0.001000;0.000000;M/Ohm;4
 96;3;32089;U16;;Device status;;1.000000;0.000000;;4
 97;3;32090;U16;;Fault code;;1.000000;0.000000;;9
@@ -130,7 +130,7 @@ Modbus;Inverter;Huawei;V4 Generic;;;;;;;
 129;3;37015;U32;;[Energy storage unit 1] Current day charge capacity;;1.000000;0.000000;kWh;1
 130;3;37017;U32;;[Energy storage unit 1] Current day discharge capacity;;0.100000;0.000000;kWh;1
 131;3;37021;I16;;[Energy storage unit 1] Bus current;;0.100000;0.000000;A;1
-132;3;37022;I16;;[Energy storage unit 1] battery temperature;TEMP;0.100000;0.000000;�C;1
+132;3;37022;I16;;[Energy storage unit 1] battery temperature;TEMP;0.100000;0.000000;°C;1
 133;3;37025;U16;;[Energy storage unit 1] Remaining charge/ discharge time;;1.000000;0.000000;min/s;1
 134;3;37026_20;STRING;;[Energy storage unit 1] DCDCversion;;1.000000;0.000000;;1
 135;3;37036_20;STRING;;[Energy storage unit 1] BMSversion;;1.000000;0.000000;;1
@@ -172,7 +172,7 @@ Modbus;Inverter;Huawei;V4 Generic;;;;;;;
 171;3;37748;U32;;[Energy storage unit 2] Current day discharge capacity;;0.100000;0.000000;kWh;1
 172;3;37750;U16;;[Energy storage unit 2] Bus voltage;;0.100000;0.000000;V;1
 173;3;37751;I16;;[Energy storage unit 2] Bus current;;0.100000;0.000000;A;1
-174;3;37752;I16;;[Energy storage unit 2] Battery temperature;;0.100000;0.000000;�C;1
+174;3;37752;I16;;[Energy storage unit 2] Battery temperature;;0.100000;0.000000;°C;1
 175;3;37753;U32;;[Energy storage unit 2] Total charge;;0.010000;0.000000;kWh;1
 176;3;37755;U32;;[Energy storage unit 2] Total discharge;;0.010000;0.000000;kWh;1
 177;3;37758;U32;;[Energy storage]Rated capacity;;1.000000;0.000000;Wh;1
@@ -249,19 +249,19 @@ Modbus;Inverter;Huawei;V4 Generic;;;;;;;
 248;3;38445;U16;;[Energy storage unit 2] [Battery pack3]Voltage;;0.100000;0.000000;V;1
 249;3;38446;I16;;[Energy storage unit 2] [Battery pack3]Current;;0.100000;0.000000;A;1
 250;3;38448;U32;;[Energy storage unit 2] [Battery pack3]Total charge;;0.010000;0.000000;kWh;1
-251;3;38450;U32;;[Energy storage unit 2] [Battery pack3]Total discharge;;0.010000;0.000000;�C;1
-252;3;38452;I16;;[Energy storage unit 1] [Battery pack1]Maximum temperature;;0.100000;0.000000;�C;1
-253;3;38453;I16;;[Energy storage unit 1] [Battery pack1]Minimum temperature;;0.100000;0.000000;�C;1
-254;3;38454;I16;;[Energy storage unit 1] [Battery pack2]Maximum temperature;;0.100000;0.000000;�C;1
-255;3;38455;I16;;[Energy storage unit 1] [Battery pack2]Minimum temperature;;0.100000;0.000000;�C;1
-256;3;38456;I16;;[Energy storage unit 1] [Battery pack3]Maximum temperature;;0.100000;0.000000;�C;1
-257;3;38457;I16;;[Energy storage unit 1] [Battery pack3]Minimum temperature;;0.100000;0.000000;�C;1
-258;3;38458;I16;;[Energy storage unit 2] [Battery pack1]Maximum temperature;;0.100000;0.000000;�C;1
-259;3;38459;I16;;[Energy storage unit 2] [Battery pack1]Minimum temperature;;0.100000;0.000000;�C;1
-260;3;38460;I16;;[Energy storage unit 2] [Battery pack2]Maximum temperature;;0.100000;0.000000;�C;1
-261;3;38461;I16;;[Energy storage unit 2] [Battery pack2]Minimum temperature;;0.100000;0.000000;�C;1
-262;3;38462;I16;;[Energy storage unit 2] [Battery pack3]Maximum temperature;;0.100000;0.000000;�C;1
-263;3;38463;I16;;[Energy storage unit 2] [Battery pack3]Minimum temperature;;0.100000;0.000000;�C;1
+251;3;38450;U32;;[Energy storage unit 2] [Battery pack3]Total discharge;;0.010000;0.000000;kWh;1
+252;3;38452;I16;;[Energy storage unit 1] [Battery pack1]Maximum temperature;;0.100000;0.000000;°C;1
+253;3;38453;I16;;[Energy storage unit 1] [Battery pack1]Minimum temperature;;0.100000;0.000000;°C;1
+254;3;38454;I16;;[Energy storage unit 1] [Battery pack2]Maximum temperature;;0.100000;0.000000;°C;1
+255;3;38455;I16;;[Energy storage unit 1] [Battery pack2]Minimum temperature;;0.100000;0.000000;°C;1
+256;3;38456;I16;;[Energy storage unit 1] [Battery pack3]Maximum temperature;;0.100000;0.000000;°C;1
+257;3;38457;I16;;[Energy storage unit 1] [Battery pack3]Minimum temperature;;0.100000;0.000000;°C;1
+258;3;38458;I16;;[Energy storage unit 2] [Battery pack1]Maximum temperature;;0.100000;0.000000;°C;1
+259;3;38459;I16;;[Energy storage unit 2] [Battery pack1]Minimum temperature;;0.100000;0.000000;°C;1
+260;3;38460;I16;;[Energy storage unit 2] [Battery pack2]Maximum temperature;;0.100000;0.000000;°C;1
+261;3;38461;I16;;[Energy storage unit 2] [Battery pack2]Minimum temperature;;0.100000;0.000000;°C;1
+262;3;38462;I16;;[Energy storage unit 2] [Battery pack3]Maximum temperature;;0.100000;0.000000;°C;1
+263;3;38463;I16;;[Energy storage unit 2] [Battery pack3]Minimum temperature;;0.100000;0.000000;°C;1
 264;3;40000;U32;;System Time;;1.000000;0.000000;s;4
 265;3;40037;U16;;[Power grid scheduling] Q-U characteristic curve mode;;1.000000;0.000000;;4
 266;3;40038;U16;;[Power grid scheduling] Q-U dispatch trigger power (%);;1.000000;0.000000;%;4

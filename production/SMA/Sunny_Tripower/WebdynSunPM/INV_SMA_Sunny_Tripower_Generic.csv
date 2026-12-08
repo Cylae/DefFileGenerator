@@ -67,10 +67,10 @@ Modbus;Inverter;SMA;Sunny_Tripower Generic;;;;;;;
 66;3;30821;I32;;Power factor cos phi;;0.001000;0.000000;;4
 67;3;30825;U32;;Inverter.VArModCfg.VArMod_1;;1.000000;0.000000;;4
 68;3;30827;I32;;Inverter.VArModCfg.VArCnstCfg.Var_1;;1.000000;0.000000;Var;4
-69;3;30829;I32;;Inverter.VArModCfg.VArCnstCfg.VArNom_1;;0.100000;0.000000;'%;4
+69;3;30829;I32;;Inverter.VArModCfg.VArCnstCfg.VArNom_1;;0.100000;0.000000;%;4
 70;3;30835;U32;;Inverter.WModCfg.Wmod_1;;1.000000;0.000000;;4
 71;3;30837;U32;;Inverter.WModCfg.WCnstCfg.W_1;;1.000000;0.000000;W;4
-72;3;30839;U32;;Inverter.WModCfg.WCnstCfg.Wnom_1;;1.000000;0.000000;'%;4
+72;3;30839;U32;;Inverter.WModCfg.WCnstCfg.Wnom_1;;1.000000;0.000000;%;4
 73;3;30841;U32;;Backup Frequency;FREQ_BACKUP;0.010000;0.000000;Hz;4
 74;3;30843;I32;;Bat.Amp;I_BAT;0.001000;0.000000;A;4
 75;3;30845;U32;;Bat.ChaStt;SOC;1.000000;0.000000;%;4
@@ -775,7 +775,7 @@ Modbus;Inverter;SMA;Sunny_Tripower Generic;;;;;;;
 774;3;40866_16;STRING;;130_0_CrvNam;;1.000000;0.000000;;0
 775;3;40874;U16;;130_0_ReadOnly;;1.000000;0.000000;;0
 776;3;40915;U32;;Parameter.Inverter.Wmax_2;;1.000000;0.000000;W;4
-777;3;40997;U32;;Inverter.DGSModCfg.HystVolNom;;1.000000;0.000000;'%;4
+777;3;40997;U32;;Inverter.DGSModCfg.HystVolNom;;1.000000;0.000000;%;4
 778;3;40999;I32;;Inverter.VArModCfg.PFCtlComCfg.PFEEI_1;;0.000100;0.000000;;4
 779;3;41001;I32;;Inverter.VArLimQ1;;1.000000;0.000000;Var;4
 780;3;41007;I32;;Inverter.VArLimQ4;;1.000000;0.000000;Var;4
@@ -791,15 +791,15 @@ Modbus;Inverter;SMA;Sunny_Tripower Generic;;;;;;;
 790;3;41187;U32;;Inverter.CtlComCfg.CtlMsSrc;;1.000000;0.000000;;4
 791;3;41193;U32;;Parameter.Inverter.CtlComCfg.WCtlCom.CtlComMssMod;;1.000000;0.000000;;4
 792;3;41195;U32;;Parameter.Inverter.CtlComCfg.WCtlCom.TmsOut;;1.000000;0.000000;secondes;4
-793;3;41197;U32;;Inverter.CtlComCfg.WCtlCom.FlbWNom;;0.010000;0.000000;'%;4
-794;3;41199;U32;;PCC.WMaxNom;;1.000000;0.000000;'%;4
+793;3;41197;U32;;Inverter.CtlComCfg.WCtlCom.FlbWNom;;0.010000;0.000000;%;4
+794;3;41199;U32;;PCC.WMaxNom;;1.000000;0.000000;%;4
 795;3;41201;U32;;Parameter.Inverter.WGraMpp;;1.000000;0.000000;minutes;4
 796;3;41203;U32;;Parameter.Plnt.DcWRtg;;1.000000;0.000000;W;4
 797;3;41215;I32;;Inverter.WModCfg.WCtlComCfg.FlbWSpt;;1.000000;0.000000;W;4
 798;3;41217;U32;;PCC.WMax;;1.000000;0.000000;;4
 799;3;41219;U32;;Parameter.Inverter.CtlComCfg.VArCtlCom.CtlComMssMod;;1.000000;0.000000;;4
 800;3;41221;U32;;Parameter.Inverter.CtlComCfg.VArCtlCom.TmsOut;;1.000000;0.000000;secondes;4
-801;3;41223;I32;;Inverter.CtlComCfg.VArCtlCom.FlbVArNom;;0.010000;0.000000;'%;4
+801;3;41223;I32;;Inverter.CtlComCfg.VArCtlCom.FlbVArNom;;0.010000;0.000000;%;4
 802;3;41225;U32;;Parameter.Inverter.CtlComCfg.PFCtlCom.CtlComMssMod;;1.000000;0.000000;;4
 803;3;41227;U32;;Parameter.Inverter.CtlComCfg.PFCtlCom.TmsOut;;1.000000;0.000000;secondes;4
 804;3;41229;I32;;Inverter.CtlComCfg.PFCtlCom.FlbPF;;0.000100;0.000000;;4
@@ -809,7 +809,7 @@ Modbus;Inverter;SMA;Sunny_Tripower Generic;;;;;;;
 808;3;41257;I32;;Inverter.VArModCfg.PFCtlComCfg.PFEEI_2;;0.000100;0.000000;;4
 809;3;41259;U32;;Setpoint.PlantControl.CmpBMS.OpMod;;1.000000;0.000000;;4
 810;3;41303;U32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Xval_1;;0.001000;0.000000;p.u;4
-811;3;41305;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_1;;0.001000;0.000000;'%;4
+811;3;41305;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_1;;0.001000;0.000000;%;4
 812;3;41311;U32;;Parameter.Inverter.VArModCfg.VArCtlVolCfg.VolRef.AutnAdjMod;;1.000000;0.000000;;4
 813;3;41313;U32;;Parameter.Inverter.VArModCfg.VArCtlVolCfg.VolRef.AutnAdjTms;;1.000000;0.000000;s;4
 814;3;41315;U32;;Parameter.Operation.PlntCtl.WCtlMod;;1.000000;0.000000;;4
@@ -825,14 +825,14 @@ Modbus;Inverter;SMA;Sunny_Tripower Generic;;;;;;;
 824;3;41335;U32;;Parameter.Inverter.VArModCfg.VArCtlVolCfg.Crv.XVal[5];;0.001000;0.000000;p.u.;4
 825;3;41337;U32;;Parameter.Inverter.VArModCfg.VArCtlVolCfg.Crv.XVal[6];;0.001000;0.000000;p.u.;4
 826;3;41339;U32;;Parameter.Inverter.VArModCfg.VArCtlVolCfg.Crv.XVal[7];;0.001000;0.000000;p.u.;4
-827;3;41341;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_2;;0.001000;0.000000;'%;4
-828;3;41343;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_3;;0.001000;0.000000;'%;4
-829;3;41345;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_4;;0.001000;0.000000;'%;4
-830;3;41347;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_5;;0.001000;0.000000;'%;4
-831;3;41349;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_6;;0.001000;0.000000;'%;4
-832;3;41351;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_7;;0.001000;0.000000;'%;4
-833;3;41353;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_8;;0.001000;0.000000;'%;4
-834;3;41355;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_9;;0.001000;0.000000;'%;4
+827;3;41341;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_2;;0.001000;0.000000;%;4
+828;3;41343;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_3;;0.001000;0.000000;%;4
+829;3;41345;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_4;;0.001000;0.000000;%;4
+830;3;41347;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_5;;0.001000;0.000000;%;4
+831;3;41349;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_6;;0.001000;0.000000;%;4
+832;3;41351;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_7;;0.001000;0.000000;%;4
+833;3;41353;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_8;;0.001000;0.000000;%;4
+834;3;41355;I32;;Inverter.VArModCfg.VArCtlVolCfg.Crv.Yval_9;;0.001000;0.000000;%;4
 835;3;41363;U32;;CmpBMS.BatChaWh;;1.000000;0.000000;Wh;4
 836;3;41365;U32;;CmpBMS.BatDschWh;;1.000000;0.000000;Wh;4
 837;3;41367;U32;;Parameter.Inverter.VArModCfg.PFMinEna;;1.000000;0.000000;;4
@@ -888,14 +888,14 @@ Modbus;Inverter;SMA;Sunny_Tripower Generic;;;;;;;
 887;3;44061;U32;;Parameter.Inverter.WModCfg.WCtlVolCfg.Crv.XVal[5];;0.001000;0.000000;p.u.;4
 888;3;44063;U32;;Parameter.Inverter.WModCfg.WCtlVolCfg.Crv.XVal[6];;0.001000;0.000000;p.u.;4
 889;3;44065;U32;;Parameter.Inverter.WModCfg.WCtlVolCfg.Crv.XVal[7];;0.001000;0.000000;p.u.;4
-890;3;44067;I32;;Inverter.WModCfg.WCtlVolCfg.Crv.Yval_1;;0.001000;0.000000;'%;4
-891;3;44069;I32;;Inverter.WModCfg.WCtlVolCfg.Crv.Yval_2;;0.001000;0.000000;'%;4
-892;3;44071;I32;;Inverter.WModCfg.WCtlVolCfg.Crv.Yval_3;;0.001000;0.000000;'%;4
-893;3;44073;I32;;Inverter.WModCfg.WCtlVolCfg.Crv.Yval_4;;0.001000;0.000000;'%;4
-894;3;44075;I32;;Inverter.WModCfg.WCtlVolCfg.Crv.Yval_5;;0.001000;0.000000;'%;4
-895;3;44077;I32;;Inverter.WModCfg.WCtlVolCfg.Crv.Yval_6;;0.001000;0.000000;'%;4
-896;3;44079;I32;;Inverter.WModCfg.WCtlVolCfg.Crv.Yval_7;;0.001000;0.000000;'%;4
-897;3;44081;I32;;Inverter.WModCfg.WCtlVolCfg.Crv.Yval_8;;0.001000;0.000000;'%;4
+890;3;44067;I32;;Inverter.WModCfg.WCtlVolCfg.Crv.Yval_1;;0.001000;0.000000;%;4
+891;3;44069;I32;;Inverter.WModCfg.WCtlVolCfg.Crv.Yval_2;;0.001000;0.000000;%;4
+892;3;44071;I32;;Inverter.WModCfg.WCtlVolCfg.Crv.Yval_3;;0.001000;0.000000;%;4
+893;3;44073;I32;;Inverter.WModCfg.WCtlVolCfg.Crv.Yval_4;;0.001000;0.000000;%;4
+894;3;44075;I32;;Inverter.WModCfg.WCtlVolCfg.Crv.Yval_5;;0.001000;0.000000;%;4
+895;3;44077;I32;;Inverter.WModCfg.WCtlVolCfg.Crv.Yval_6;;0.001000;0.000000;%;4
+896;3;44079;I32;;Inverter.WModCfg.WCtlVolCfg.Crv.Yval_7;;0.001000;0.000000;%;4
+897;3;44081;I32;;Inverter.WModCfg.WCtlVolCfg.Crv.Yval_8;;0.001000;0.000000;%;4
 898;3;44083;U32;;Parameter.Inverter.WModCfg.WCtlVolCfg.WTmEna;;1.000000;0.000000;;4
 899;3;44085;U32;;Parameter.Inverter.WModCfg.WCtlVolCfg.WTms;;0.010000;0.000000;secondes;4
 900;3;44087;U32;;Parameter.Inverter.WModCfg.WCtlVolCfg.WGraEna;;1.000000;0.000000;;4
@@ -1018,9 +1018,9 @@ Modbus;Inverter;SMA;Sunny_Tripower Generic;;;;;;;
 1017;3;44411;U32;;Parameter.Inverter.PFMinQ2;;0.000100;0.000000;;4
 1018;3;44413;U32;;Parameter.Inverter.PFMinQ3;;0.000100;0.000000;;4
 1019;3;44415;U32;;Parameter.Inverter.PFMinQ4;;0.000100;0.000000;;4
-1020;3;44417;U32;;Parameter.GridGuard.Cntry.Aid.AsymDet.Stt;;1.000000;0.000000;'%;4
+1020;3;44417;U32;;Parameter.GridGuard.Cntry.Aid.AsymDet.Stt;;1.000000;0.000000;%;4
 1021;3;44419;U32;;Parameter.GridGuard.Cntry.Aid.AsymDet.AsymMax;;1.000000;0.000000;ms;4
-1022;3;44421;U32;;Parameter.GridGuard.Cntry.Aid.AsymDet.AsymMaxTmms;;1.000000;0.000000;'%;4
+1022;3;44421;U32;;Parameter.GridGuard.Cntry.Aid.AsymDet.AsymMaxTmms;;1.000000;0.000000;%;4
 1023;3;44425;I32;;Inverter.WModCfg.WCtlComCfg.WSpt_2;;1.000000;0.000000;;4
 1024;3;44427;U32;;Inverter.WModCfg.WCtlComCfg.WCtlComAct_2;;1.000000;0.000000;;4
 1025;3;44433;U32;;CmpBMS.BatChaMaxW_1_2;;1.000000;0.000000;;4
@@ -1037,7 +1037,7 @@ Modbus;Inverter;SMA;Sunny_Tripower Generic;;;;;;;
 1036;3;44499;U32;;Parameter.GridGuard.Cntry.FrqCtl.ConnMax;;0.010000;0.000000;Hz;4
 1037;3;44501;U32;;Parameter.GridGuard.Cntry.FrqCtl.ConnMin;;0.010000;0.000000;Hz;4
 1038;3;44503;U32;;Parameter.GridGuard.Cntry.FrqCtl.ReconMaxFrqMax;;0.010000;0.000000;Hz;4
-1039;3;44505;U32;;Parameter.Inverter.WModCfg.WCnstCfg.WNomPrc;;0.010000;0.000000;'%;4
+1039;3;44505;U32;;Parameter.Inverter.WModCfg.WCnstCfg.WNomPrc;;0.010000;0.000000;%;4
 1040;3;44511;U32;;Parameter.Inverter.VArModCfg.VArCtlVolCfg.Crv.PreSet;;1.000000;0.000000;;4
 1041;3;44515;U32;;Parameter.Inverter.WModCfg.WCnstCfg.WNomEna;;1.000000;0.000000;;4
 1042;3;44519;U32;;Parameter.Inverter.WModCfg.WCtlHzFsmCfg.WDifRefMod;;1.000000;0.000000;;4
@@ -1051,7 +1051,7 @@ Modbus;Inverter;SMA;Sunny_Tripower Generic;;;;;;;
 1050;3;44547;U32;;Parameter.Inverter.WModCfg.WCtlHzFsmCfg.Crv.DbHzUn;;0.001000;0.000000;Hz;4
 1051;3;44549;U32;;Parameter.Inverter.WModCfg.WCtlHzFsmCfg.Dyn.HzFilTmEna;;1.000000;0.000000;;4
 1052;3;44551;U32;;Parameter.Inverter.WModCfg.WCtlHzFsmCfg.Dyn.HzFilTms;;0.010000;0.000000;secondes;4
-1053;3;44553;U32;;Parameter.Inverter.WModCfg.WCtlHzFsmCfg.WResNom;;0.010000;0.000000;'%;4
+1053;3;44553;U32;;Parameter.Inverter.WModCfg.WCtlHzFsmCfg.WResNom;;0.010000;0.000000;%;4
 1054;3;44555;U32;;Parameter.Inverter.WModCfg.WCtlHzFsmCfg.Dyn.WAvalFilTmEna;;1.000000;0.000000;;4
 1055;3;44557;U32;;Parameter.Inverter.WModCfg.WCtlHzFsmCfg.Dyn.WAvalTms;;0.010000;0.000000;secondes;4
 1056;3;44559;U32;;Parameter.Inverter.WModCfg.WCtlHzFsmCfg.Dyn.WAvalGraEna;;1.000000;0.000000;;4
@@ -1131,8 +1131,8 @@ Modbus;Inverter;SMA;Sunny_Tripower Generic;;;;;;;
 1130;4;30835;U16;;Mode de fonctionnement consigne de puissance active;;1.000000;0.000000;;4
 1131;4;30837;U16;;Limitation de la puissance active P, configuration de la puissance active;;1.000000;0.000000;W;4
 1132;4;30839;U16;;Limitation de la puissance active P, configuration de la puissance active_2;;1.000000;0.000000;%;4
-1133;4;30845;U32;;Measurement.Bat.ChaStt;;1.000000;0.000000;'%;4
-1134;4;30847;U32;;Measurement.Bat.Diag.ActlCapacNom;;1.000000;0.000000;'%;4
+1133;4;30845;U32;;Measurement.Bat.ChaStt;;1.000000;0.000000;%;4
+1134;4;30847;U32;;Measurement.Bat.Diag.ActlCapacNom;;1.000000;0.000000;%;4
 1135;4;30851;U32;;Measurement.Bat.Vol;;0.010000;0.000000;V;4
 1136;4;30881;U16;;Connexion reseau de l installation;;1.000000;0.000000;;4
 1137;4;30921;U16;;Consigne de puissance reactive manuelle avec puissance active nulle;;1.000000;0.000000;;4

@@ -9,9 +9,9 @@ Modbus;Meter;AEberle;PQPlus Generic;;;;;;;
 8;3;25022;F32_W;;Valeur efficace u31;;1.000000;0.000000;V;4
 9;3;25064;F32_W;;Desequilibre tension inverse/directe;;1.000000;0.000000;%;4
 10;3;25066;F32_W;;Desequilibre tension homopolaire;;1.000000;0.000000;%;4
-11;3;25068;F32_W;;THD tension Phase L1;U_AC_1;1.000000;0.000000;%;4
-12;3;25070;F32_W;;THD tension Phase L2;U_AC_2;1.000000;0.000000;%;4
-13;3;25072;F32_W;;THD tension Phase L3;U_AC_3;1.000000;0.000000;%;4
+11;3;25068;F32_W;;THD tension Phase L1;;1.000000;0.000000;%;4
+12;3;25070;F32_W;;THD tension Phase L2;;1.000000;0.000000;%;4
+13;3;25072;F32_W;;THD tension Phase L3;;1.000000;0.000000;%;4
 14;3;25586;F32_W;;Valeur efficace courant L1;I_AC_1;1.000000;0.000000;A;4
 15;3;25588;F32_W;;Valeur efficace courant L2;I_AC_2;1.000000;0.000000;A;4
 16;3;25590;F32_W;;Valeur efficace courant L3;I_AC_3;1.000000;0.000000;A;4

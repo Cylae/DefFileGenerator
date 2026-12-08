@@ -67,27 +67,27 @@ Modbus;Sensor;Thermokon;AGS55 Generic;;;;;;;
 66;3;600;U16;;LCD;;1.000000;0.000000;;4
 67;4;0;U16;;Temperature 1;;1.000000;0.000000;°C;4
 68;4;1;U16;;Relative humidity;;1.000000;0.000000;'%rF;4
-69;4;2;U16;;Absolute humidity;;1.000000;0.000000;g/mÂ³;4
+69;4;2;U16;;Absolute humidity;;1.000000;0.000000;g/m³;4
 70;4;3;U16;;Enthalpy;;1.000000;0.000000;kJ/kg;4
 71;4;4;U16;;Dew Point;;1.000000;0.000000;°C;4
 72;4;5;U16;;CO2;;1.000000;0.000000;;4
 73;4;6;U16;;VOC;;1.000000;0.000000;;4
 74;4;7;U16;;CO2 VOC Mix;;1.000000;0.000000;;4
 75;4;8;U16;;Differential pressure 1;;1.000000;0.000000;Pa;4
-76;4;9;U16;;Volume flow 1;;1.000000;0.000000;mÂ³/h;4
+76;4;9;U16;;Volume flow 1;;1.000000;0.000000;m³/h;4
 77;4;10;U16;;Differential pressure 2;;1.000000;0.000000;Pa;4
-78;4;11;U16;;Volume flow 2;;1.000000;0.000000;mÂ³/h;4
+78;4;11;U16;;Volume flow 2;;1.000000;0.000000;m³/h;4
 79;4;12;U16;;Atmospheric Pressure;;1.000000;0.000000;hPa;4
-80;4;13;U16;;Temperature2;;1.000000;0.000000;Â°C;4
-81;4;50;U16;;Low/high Volume flow 1 (32bit);;1.000000;0.000000;mÂ³/h;4
-82;4;52;U16;;Low/high Volume flow 2 (32bit);;1.000000;0.000000;mÂ³/h;4
+80;4;13;U16;;Temperature2;;1.000000;0.000000;°C;4
+81;4;50;U16;;Low/high Volume flow 1 (32bit);;1.000000;0.000000;m³/h;4
+82;4;52;U16;;Low/high Volume flow 2 (32bit);;1.000000;0.000000;m³/h;4
 83;4;60;U16;;Low/High Illumination 1;;1.000000;0.000000;Lux;4
 84;4;62;U16;;Low/High Illumination 2;;1.000000;0.000000;Lux;4
-85;4;90;U16;;Input 1 -TemperatureNTC10k;;1.000000;0.000000;Â°C;4
-86;4;91;U16;;Input 2 -TemperatureNTC10k;;1.000000;0.000000;Â°C;4
+85;4;90;U16;;Input 1 -TemperatureNTC10k;;1.000000;0.000000;°C;4
+86;4;91;U16;;Input 2 -TemperatureNTC10k;;1.000000;0.000000;°C;4
 87;4;92;U16;;Input 1 – Switch contact;;1.000000;0.000000;;4
 88;4;93;U16;;Input 2 – Switch contact;;1.000000;0.000000;;4
-89;4;100;U16;;Offset Temperature1;;1.000000;0.000000;Â°C;4
+89;4;100;U16;;Offset Temperature1;;1.000000;0.000000;°C;4
 90;4;101;U16;;Offset relative humidity;;1.000000;0.000000;'%rF;4
 91;4;102;U16;;Offset CO2;;1.000000;0.000000;ppm;4
 92;4;103;U16;;Offset VOC;;1.000000;0.000000;%;4
@@ -96,37 +96,37 @@ Modbus;Sensor;Thermokon;AGS55 Generic;;;;;;;
 95;4;106;U16;;Offset Illumination 1;;1.000000;0.000000;Lux;4
 96;4;107;U16;;Offset Illumination 2;;1.000000;0.000000;Lux;4
 97;4;108;U16;;Offset Atmospheric Pressure;;1.000000;0.000000;hPa;4
-98;4;109;U16;;Offset Temperature2;;1.000000;0.000000;Â°C;4
+98;4;109;U16;;Offset Temperature2;;1.000000;0.000000;°C;4
 99;4;150;U16;;Correction factor illumination 1;;1.000000;0.000000;;4
 100;4;151;U16;;Correction factor illumination 2;;1.000000;0.000000;;4
-101;4;200;U16;;Temperature1 lower limit;;1.000000;0.000000;Â°C;4
-102;4;201;U16;;Temperature1 upper limit;;1.000000;0.000000;Â°C;4
+101;4;200;U16;;Temperature1 lower limit;;1.000000;0.000000;°C;4
+102;4;201;U16;;Temperature1 upper limit;;1.000000;0.000000;°C;4
 103;4;202;U16;;Relative humidity lower limit;;1.000000;0.000000;;4
 104;4;203;U16;;Relative humidity upper limit;;1.000000;0.000000;;4
-105;4;204;U16;;Absolute humidity lower limit;;1.000000;0.000000;g/mÂ³;4
-106;4;205;U16;;Absolute humidity upper limit;;1.000000;0.000000;g/mÂ³;4
+105;4;204;U16;;Absolute humidity lower limit;;1.000000;0.000000;g/m³;4
+106;4;205;U16;;Absolute humidity upper limit;;1.000000;0.000000;g/m³;4
 107;4;206;U16;;Enthalpy lower limit;;1.000000;0.000000;kJ/kg;4
 108;4;207;U16;;Enthalpy upper limit;;1.000000;0.000000;kJ/kg;4
-109;4;208;U16;;Dew point lower limit;;1.000000;0.000000;Â°C;4
-110;4;209;U16;;Dew point upper limit;;1.000000;0.000000;Â°C;4
+109;4;208;U16;;Dew point lower limit;;1.000000;0.000000;°C;4
+110;4;209;U16;;Dew point upper limit;;1.000000;0.000000;°C;4
 111;4;210;U16;;CO2 lower limit;;1.000000;0.000000;;4
 112;4;211;U16;;CO2 upper limit;;1.000000;0.000000;;4
 113;4;212;U16;;VOC lower limit;;1.000000;0.000000;;4
 114;4;213;U16;;VOC upper limit;;1.000000;0.000000;;4
 115;4;214;U16;;CO2 VOC Mix lower limit;;1.000000;0.000000;;4
 116;4;215;U16;;CO2 VOC Mix upper limit;;1.000000;0.000000;;4
-117;4;218;U16;;Volume flow 1 lower limit;;1.000000;0.000000;mÂ³/h;4
-118;4;219;U16;;Volume flow 1 upper limit;;1.000000;0.000000;mÂ³/h;4
-119;4;222;U16;;Volume flow 2 lower limit;;1.000000;0.000000;mÂ³/h;4
-120;4;223;U16;;Volume flow 2 upper limit;;1.000000;0.000000;mÂ³/h;4
+117;4;218;U16;;Volume flow 1 lower limit;;1.000000;0.000000;m³/h;4
+118;4;219;U16;;Volume flow 1 upper limit;;1.000000;0.000000;m³/h;4
+119;4;222;U16;;Volume flow 2 lower limit;;1.000000;0.000000;m³/h;4
+120;4;223;U16;;Volume flow 2 upper limit;;1.000000;0.000000;m³/h;4
 121;4;224;U16;;Low/High Illumination 1 lower limit;;1.000000;0.000000;Lux;4
 122;4;226;U16;;Low/High Illumination 1 upper limit;;1.000000;0.000000;Lux;4
 123;4;228;U16;;Low/High Illumination 2 lower limit;;1.000000;0.000000;Lux;4
 124;4;230;U16;;Low/High Illumination 2 upper limit;;1.000000;0.000000;Lux;4
 125;4;232;U16;;Atmospheric Pressure Lower limit;;1.000000;0.000000;hPa;4
 126;4;233;U16;;Atmospheric Pressure upper limit;;1.000000;0.000000;hPa;4
-127;4;234;U16;;Temperature2 lower limit;;1.000000;0.000000;Â°C;4
-128;4;235;U16;;Temperature2 upper limit;;1.000000;0.000000;Â°C;4
+127;4;234;U16;;Temperature2 lower limit;;1.000000;0.000000;°C;4
+128;4;235;U16;;Temperature2 upper limit;;1.000000;0.000000;°C;4
 129;4;400;U16;;Selection of unit system;;1.000000;0.000000;;4
 130;4;500;U16;;Device identification;;1.000000;0.000000;;4
 131;4;501;U16;;Sensor identification;;1.000000;0.000000;;4

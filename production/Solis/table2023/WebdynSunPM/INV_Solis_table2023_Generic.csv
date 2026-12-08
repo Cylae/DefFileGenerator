@@ -133,7 +133,7 @@ Modbus;Inverter;Solis;table2023 Generic;;;;;;;
 132;4;3033;U16;;AB line voltage / A phase voltage;;0.100000;0.000000;V;4
 133;4;3034;U16;;BC line voltage / B phase voltage;;0.100000;0.000000;V;4
 134;4;3035;U16;;CA line voltage / C phase voltage;;0.100000;0.000000;V;4
-135;4;3036;U16;;A phase current;I_AC_3;0.100000;0.000000;V;4
+135;4;3036;U16;;A phase current;I_AC_1;0.100000;0.000000;A;4
 136;4;3037;U16;;B phase current;;0.100000;0.000000;A;4
 137;4;3038;U16;;C phase current;;0.100000;0.000000;A;4
 138;4;3039;U16;;Master/slave dsp upgrade switch;;1.000000;0.000000;;4

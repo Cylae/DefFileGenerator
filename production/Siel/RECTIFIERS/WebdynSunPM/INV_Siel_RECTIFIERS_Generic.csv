@@ -5,7 +5,7 @@ Modbus;Inverter;Siel;RECTIFIERS Generic;;;;;;;
 4;3;4;I16;;Iout2 _Output current of branch 2 (A);;1.000000;0.000000;A;4
 5;3;5;I16;;Ibatt 1_c _Current of branch 1 battery (A);;1.000000;0.000000;A;4
 6;3;6;I16;;Ibatt 2_c _Current of branch 2 battery (A);;1.000000;0.000000;A;4
-7;3;7;I16;;VINR1_R _Input voltage of rectifier 1_ phase R (V);;1.000000;0.000000;A;4
+7;3;7;I16;;VINR1_R _Input voltage of rectifier 1_ phase R (V);;1.000000;0.000000;V;4
 8;3;8;I16;;VINR1_S _Input voltage of rectifier 1_ phase S (V);;1.000000;0.000000;V;4
 9;3;9;I16;;VINR1_T _Input voltage of rectifier 1_ phase T (V);;1.000000;0.000000;V;4
 10;3;10;I16;;VINR2_R _Input voltage of rectifier 2_ phase R (V);;1.000000;0.000000;V;4

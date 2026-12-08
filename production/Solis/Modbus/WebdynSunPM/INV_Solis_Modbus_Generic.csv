@@ -29,7 +29,7 @@ Modbus;Inverter;Solis;Modbus Generic;;;;;;;
 28;4;3033;U16;;AB line voltage / A phase voltage;;1.000000;0.000000;V;4
 29;4;3034;U16;;BC line voltage / B phase voltage;;1.000000;0.000000;V;4
 30;4;3035;U16;;CA line voltage / C phase voltage;;1.000000;0.000000;V;4
-31;4;3036;U16;;A phase current;I_AC_3;1.000000;0.000000;A;4
+31;4;3036;U16;;A phase current;I_AC_1;1.000000;0.000000;A;4
 32;4;3037;U16;;B phase current;;1.000000;0.000000;A;4
 33;4;3038;U16;;C phase current;;1.000000;0.000000;A;4
 34;4;3039;U16;;Reserved;;1.000000;0.000000;;4

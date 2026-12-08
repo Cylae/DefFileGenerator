@@ -1,9 +1,9 @@
 Modbus;Inverter;SolaX;EMS1000-PRO Generic;;;;;;;
 1;3;0;I16;;Sys Charge/Discharge Pwr;;1.000000;0.000000;kW;4
-2;3;1;U16;;Sys Target SOC Charge;;1.000000;0.000000;'%;4
-3;3;2;U16;;Discharge Cutoff SOC;;1.000000;0.000000;'%;4
+2;3;1;U16;;Sys Target SOC Charge;;1.000000;0.000000;%;4
+3;3;2;U16;;Discharge Cutoff SOC;;1.000000;0.000000;%;4
 4;3;3;U16;;Sys Reactive Power Mode;;1.000000;0.000000;;4
-5;3;4;U16;;Sys Power Factor Set;;1.000000;0.000000;'%;4
+5;3;4;U16;;Sys Power Factor Set;;1.000000;0.000000;%;4
 6;3;5;U16;;Sys Control Mode (0:Remote 1:Local);;1.000000;0.000000;;4
 7;3;6;U16;;Sys Power ON/OFF (0:Off 1:On);CMD_ON;1.000000;0.000000;;1
 8;3;7;U16;;Sys Work Mode (1:SelfUse 5:PeakShav);;1.000000;0.000000;;4
@@ -11,7 +11,7 @@ Modbus;Inverter;SolaX;EMS1000-PRO Generic;;;;;;;
 10;3;9;U16;;PeakShav Period 1 Stop Time (H:L);;1.000000;0.000000;;4
 11;3;10;U32;;PeakShav Period 1 Limit;;1.000000;0.000000;kW;4
 12;3;12;U16;;PeakShav Period 1 Power Limit;CMD_P_AC_SET_ABS;1.000000;0.000000;kW;1
-13;3;13;U16;;PeakShav Period 1 Cutoff SOC;;1.000000;0.000000;'%;4
+13;3;13;U16;;PeakShav Period 1 Cutoff SOC;;1.000000;0.000000;%;4
 14;3;14;U16;;PeakShav Period 2 Enable (0:Off 1:On);;1.000000;0.000000;;4
 15;3;15;U16;;PeakShav Period 2 Start Time (H:L);;1.000000;0.000000;;4
 16;3;16;U16;;PeakShav Period 2 Stop Time (H:L);;1.000000;0.000000;;4
@@ -21,8 +21,8 @@ Modbus;Inverter;SolaX;EMS1000-PRO Generic;;;;;;;
 20;3;21;U16;;Discharge period 2 charge cutoff SOC;;1.000000;0.000000;;4
 21;3;22;U16;;Charge period 1 charge from the grid enable;;1.000000;0.000000;;4
 22;3;23;U16;;Charge period 1 charge power limit;;1.000000;0.000000;kW;4
-23;3;24;U16;;Charge period 1 charge cutoff SOC;;1.000000;0.000000;'%;4
-24;3;25;U16;;Charge period 2 charge reverse SOC;;1.000000;0.000000;'%;4
+23;3;24;U16;;Charge period 1 charge cutoff SOC;;1.000000;0.000000;%;4
+24;3;25;U16;;Charge period 2 charge reverse SOC;;1.000000;0.000000;%;4
 25;3;26;U16;;Reserve;;1.000000;0.000000;;4
 26;3;27;U16;;Enable;;1.000000;0.000000;kW;4
 27;3;28;U16;;Demand limit value;;1.000000;0.000000;kW;4
@@ -49,7 +49,7 @@ Modbus;Inverter;SolaX;EMS1000-PRO Generic;;;;;;;
 48;3;998;U16;;Switching Mode (1:Auto 2:Manual);;1.000000;0.000000;;4
 49;3;999;U16;;Current Operation Status (1:On-G 2:Off-G);;1.000000;0.000000;;4
 50;3;1000;U16;;Manual Grid Switching (1:On-G 2:Off-G);;1.000000;0.000000;;4
-51;3;1001;I16;;Active Power Value Limit;;1.000000;0.000000;'%;4
+51;3;1001;I16;;Active Power Value Limit;;1.000000;0.000000;%;4
 52;3;1002;I16;;Reactive Power Value Limit;;1.000000;0.000000;kVar;4
 53;4;0_30;STRING;;EMS1000 SN;SERIAL;1.000000;0.000000;;1
 54;4;15_10;STRING;;EMS1000 Version;;1.000000;0.000000;;1
@@ -71,7 +71,7 @@ Modbus;Inverter;SolaX;EMS1000-PRO Generic;;;;;;;
 70;4;92;U32;;PV Power;P_DC;0.010000;0.000000;kW;2
 71;4;94;I32;;Load Power;;0.010000;0.000000;kW;2
 72;4;96;I32;;Battery Power;;0.010000;0.000000;kW;2
-73;4;98;U16;;Battery SOC;SOC;0.100000;0.000000;'%;2
+73;4;98;U16;;Battery SOC;SOC;0.100000;0.000000;%;2
 74;4;202;U16;;Meter Comm Status (0:Off 1:On);;1.000000;0.000000;;4
 75;4;203;U16;;Meter Type;;1.000000;0.000000;;1
 76;4;204;U32;;Positive Active Energy;;0.100000;0.000000;kWh;4

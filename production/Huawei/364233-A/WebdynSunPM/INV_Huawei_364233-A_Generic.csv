@@ -34,7 +34,7 @@ Modbus;Inverter;Huawei;364233-A Generic;;;;;;;
 33;3;32294;U32;;Total input power;P_DC;0.001000;0.000000;;4
 34;3;32296;U32;;Current electricity yield collection time;;1.000000;0.000000;;4
 35;3;32298;U32;;E-Hour;;0.010000;0.000000;kWh;4
-36;3;32300;U32;;E-Day;U_DC;0.010000;0.000000;kWh;4
+36;3;32300;U32;;E-Day;E_DAY;0.010000;0.000000;kWh;4
 37;3;32302;U32;;E-Month;;0.010000;0.000000;kWh;4
 38;3;32304;U32;;E-Year;;0.010000;0.000000;kWh;4
 39;3;32306;U32;;E-Total;;0.010000;0.000000;kWh;4

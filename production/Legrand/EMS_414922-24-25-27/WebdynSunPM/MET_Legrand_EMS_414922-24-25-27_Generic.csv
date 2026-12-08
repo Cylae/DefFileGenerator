@@ -28,7 +28,7 @@ Modbus;Meter;Legrand;EMS_414922-24-25-27 Generic;;;;;;;
 27;4;20526;I16;;Three-Phase Apparent Power;S_AC_1;1.000000;0.000000;kVA;4
 28;4;20527;I16;;Three-phase Power Factor (PF);PF;0.010000;0.000000;;4
 29;4;20529;I16;;Three-phase frequency;FREQ;0.010000;0.000000;Hz;4
-30;4;20532;U32;;Positive Three-phase Active Energy;P_AC;1.000000;0.000000;kWh;4
+30;4;20532;U32;;Positive Three-phase Active Energy;;1.000000;0.000000;kWh;4
 31;4;20534;U32;;Negative Three-phase Active Energy;;1.000000;0.000000;kWh;4
 32;4;20538;U32;;Positive Three-phase Reactive Energy;;1.000000;0.000000;kvarh;4
 33;4;20540;U32;;Negative Three-phase Reactive Energy;;1.000000;0.000000;kvarh;4

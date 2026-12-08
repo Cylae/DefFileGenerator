@@ -20,9 +20,9 @@ Modbus;Other;Solplanet;v0.4 Generic;;;;;;;
 19;3;1150;U16;;Commbox and cloud communication status;;1.000000;0.000000;;1
 20;3;1151;U16;;Charge discharge flag bit;;1.000000;0.000000;;1
 21;3;1152;I16;;Charge and discharge power command;;1.000000;0.000000;W;1
-22;3;1153;U16;;Charging SOC upper limit;;0.010000;0.000000;'%;1
-23;3;1154;U16;;Discharge SOC lower limit;;0.010000;0.000000;'%;1
-24;3;1155;U16;;Obtaining power ratio of power grid;;0.010000;0.000000;'%;1
+22;3;1153;U16;;Charging SOC upper limit;;0.010000;0.000000;%;1
+23;3;1154;U16;;Discharge SOC lower limit;;0.010000;0.000000;%;1
+24;3;1155;U16;;Obtaining power ratio of power grid;;0.010000;0.000000;%;1
 25;3;4000;U16;;Active power control function;;1.000000;0.000000;;1
 26;3;4001;U16;;EEG control function;;1.000000;0.000000;;1
 27;3;4002;U16;;Slope load function;;1.000000;0.000000;;1
@@ -296,4 +296,4 @@ Modbus;Other;Solplanet;v0.4 Generic;;;;;;;
 295;4;1676;U32;;Energy charge total for Grid;;0.100000;0.000000;kWh;4
 296;4;1678;U16;;Battery insulation resistance;R_ISO;1.000000;0.000000;kOhm;4
 297;4;1679;U16;;Battery charge discharge cycles;;1.000000;0.000000;;4
-298;4;1680;U16;;Environment temperature;;0.100000;0.000000;'%;4
+298;4;1680;U16;;Environment temperature;;0.100000;0.000000;%;4

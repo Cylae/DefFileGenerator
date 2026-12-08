@@ -34,7 +34,7 @@ Modbus;Inverter;GoodWe;MT Generic;;;;;;;
 33;3;779;U16;;Fac2 /L2 Phase frequency_2;FREQ_2;0.010000;0.000000;Hz;4
 34;3;780;U16;;Fac3 /L3 Phase frequency_2;FREQ_3;0.010000;0.000000;Hz;4
 35;3;782;U16;;Work Mode_2;;1.000000;0.000000;;4
-36;3;783;U16;;Inverter internal temperature_2;TEMP_INT;0.100000;0.000000;�C;4
+36;3;783;U16;;Inverter internal temperature_2;TEMP_INT;0.100000;0.000000;°C;4
 37;3;784;U32;;Error Message_2;;1.000000;0.000000;;4
 38;3;786;U32;;Total Feed Energy to grid_2;;0.100000;0.000000;kWh;4
 39;3;788;U32;;Total feeding hours_2;;1.000000;0.000000;Hr;4

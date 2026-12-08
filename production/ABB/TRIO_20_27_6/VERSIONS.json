@@ -2,38 +2,18 @@
   "schema_version": "1.0",
   "manufacturer": "ABB",
   "range": "TRIO_20_27_6",
-  "updated_at": "2026-11-27T12:59:43+00:00",
-  "sources": [
-    {
-      "filename": "ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.xlsx",
-      "size_bytes": 82913,
-      "sha256": "fddd40aa431d337013f04fa52cc126ea724d4a337371bf1b1cf486e945ceb835"
-    },
-    {
-      "filename": "Modbus_RTU_register_map_for_TRIO-20.0(27.6)-TL-OUTD_Revision_1.6.pdf",
-      "size_bytes": 945841,
-      "sha256": "47cba6ba9de6469bebc49d52037470bd837f95d7d18594e6c07a4cc5f6735afa"
-    },
-    {
-      "filename": "Modbus_RTU_register_map_for_TRIO-50 0_60 0_Revision_3 1.pdf",
-      "size_bytes": 1358951,
-      "sha256": "f7b3ed83d41d10a0f911965a4f2c6ad6fc2167c7a3629a94b184b9bb89a6113c"
-    }
-  ],
+  "updated_at": "2026-12-08T15:08:33+00:00",
+  "sources": [],
   "files": {
     "WebdynSunPM/INV_ABB_TRIO_20_27_6_Generic.csv": {
       "file": "WebdynSunPM/INV_ABB_TRIO_20_27_6_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "ecd714d847a71044a5f665428be95baef4b4900983675eba9b185ab62a596673",
-      "size_bytes": 13659,
+      "version": "1.0.2",
+      "sha256": "039398aa8ab9c77b817b00e8df1a95839bc8c17a9688c8fe97dabcccced5fda1",
+      "size_bytes": 13655,
       "register_count": 169,
-      "updated_at": "2026-11-27T12:59:43+00:00",
-      "sources": [
-        "ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.xlsx",
-        "Modbus_RTU_register_map_for_TRIO-20.0(27.6)-TL-OUTD_Revision_1.6.pdf",
-        "Modbus_RTU_register_map_for_TRIO-50 0_60 0_Revision_3 1.pdf"
-      ],
+      "updated_at": "2026-12-08T15:08:33+00:00",
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",
@@ -58,6 +38,14 @@
             "Modbus_RTU_register_map_for_TRIO-20.0(27.6)-TL-OUTD_Revision_1.6.pdf",
             "Modbus_RTU_register_map_for_TRIO-50 0_60 0_Revision_3 1.pdf"
           ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "039398aa8ab9c77b817b00e8df1a95839bc8c17a9688c8fe97dabcccced5fda1",
+          "size_bytes": 13655,
+          "register_count": 169,
+          "updated_at": "2026-12-08T15:08:33+00:00",
+          "sources": []
         }
       ]
     },
@@ -69,11 +57,7 @@
       "size_bytes": 12547,
       "register_count": 169,
       "updated_at": "2026-11-27T12:59:43+00:00",
-      "sources": [
-        "ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.xlsx",
-        "Modbus_RTU_register_map_for_TRIO-20.0(27.6)-TL-OUTD_Revision_1.6.pdf",
-        "Modbus_RTU_register_map_for_TRIO-50 0_60 0_Revision_3 1.pdf"
-      ],
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",

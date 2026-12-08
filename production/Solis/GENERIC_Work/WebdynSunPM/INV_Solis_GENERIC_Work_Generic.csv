@@ -29,7 +29,7 @@ Modbus;Inverter;Solis;GENERIC_Work Generic;;;;;;;
 28;3;3033;U16;;AB line voltage / A phase voltage;;0.035714;0.000000;;1
 29;3;3034;U16;;BC line voltage / B phase voltage;;0.034483;0.000000;;1
 30;3;3035;U16;;CA line voltage / C phase voltage;;0.033333;0.000000;;1
-31;3;3036;U16;;A phase current;I_AC_3;0.032258;0.000000;;1
+31;3;3036;U16;;A phase current;I_AC_1;0.032258;0.000000;;1
 32;3;3037;U16;;B phase current;;0.031250;0.000000;;1
 33;3;3038;U16;;C phase current;;0.030303;0.000000;;1
 34;3;3039;U16;;Master/slave dsp upgrade switch;;0.029412;0.000000;;4
@@ -157,7 +157,7 @@ Modbus;Inverter;Solis;GENERIC_Work Generic;;;;;;;
 156;3;3179;U16;;Shading MPPT Scan Enable;;0.001471;0.000000;;4
 157;3;3180;U16;;Shading MPPT Scan Time interval;;0.001468;0.000000;;1
 158;3;3181;U16;;EN50549 Reconnect Slope Limit (Wgra_Rec) setting;;0.001466;0.000000;;1
-159;3;3182;U16;;EN50549 Startup Slope Limit（Wgra_nor）setting;;0.001464;0.000000;;1
+159;3;3182;U16;;EN50549 Startup Slope Limit(Wgra_nor)setting;;0.001464;0.000000;;1
 160;3;3183;U16;;Power Ramp up Slope Limit (Wgra+) setting;;0.001462;0.000000;;1
 161;3;3184;U16;;Power Ramp down Slope Limit (Wgra+) setting;;0.001460;0.000000;;1
 162;3;3185;U16;;EN50549 P-Lock in;;0.001458;0.000000;;1
@@ -174,7 +174,7 @@ Modbus;Inverter;Solis;GENERIC_Work Generic;;;;;;;
 173;3;3228;U16;;One Click Reset Operating Command Status;;0.007143;0.000000;;9
 174;3;3229_38;STRING;;SN Number;;0.007092;0.000000;;4
 175;3;3249;U16;;Meter location;;0.007042;0.000000;;4
-176;3;3250;U16;;Meter AC voltage A;I_AC;0.006993;0.000000;;1
+176;3;3250;U16;;Meter AC voltage A;;0.006993;0.000000;;1
 177;3;3251;U16;;Meter AC current A;;0.006944;0.000000;;1
 178;3;3252;U16;;Meter AC voltage B;U_AC_L1L2;0.006897;0.000000;;1
 179;3;3253;U16;;Meter AC current B;;0.006849;0.000000;;1

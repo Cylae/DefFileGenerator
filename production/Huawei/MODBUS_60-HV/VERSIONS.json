@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Huawei",
   "range": "MODBUS_60-HV",
-  "updated_at": "2026-11-26T09:20:58+00:00",
+  "updated_at": "2026-12-08T15:08:35+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Huawei_MODBUS_60-HV_Generic.csv": {
       "file": "WebdynSunPM/INV_Huawei_MODBUS_60-HV_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "61762fee1e87d8ae47d5f28e3d9265e274df985c65f24e9044f686eb9952ea66",
-      "size_bytes": 21334,
+      "version": "1.0.1",
+      "sha256": "9a9e4912f821f03dc6bf55dc1a7288cde96efa6da26aa07275e89b3051b3fa20",
+      "size_bytes": 21332,
       "register_count": 327,
-      "updated_at": "2026-11-26T09:20:58+00:00",
+      "updated_at": "2026-12-08T15:08:35+00:00",
       "sources": [],
       "history": [
         {
@@ -22,17 +22,25 @@
           "register_count": 327,
           "updated_at": "2026-11-26T09:20:58+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "9a9e4912f821f03dc6bf55dc1a7288cde96efa6da26aa07275e89b3051b3fa20",
+          "size_bytes": 21332,
+          "register_count": 327,
+          "updated_at": "2026-12-08T15:08:35+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_Huawei_MODBUS_60-HV_Generic.ini": {
       "file": "WebdynSun/INV_Huawei_MODBUS_60-HV_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "0ff52a97b47caa0796aa01f5feaf48c56debd68f1e2a0d4b0eabd4df06c98158",
-      "size_bytes": 16199,
+      "version": "1.0.1",
+      "sha256": "e8501fe8b97be6411d86975f6c103918253ad408907e5f89753df3bc1c79d4ca",
+      "size_bytes": 16197,
       "register_count": 327,
-      "updated_at": "2026-11-26T09:20:58+00:00",
+      "updated_at": "2026-12-08T15:08:35+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +49,14 @@
           "size_bytes": 16199,
           "register_count": 327,
           "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e8501fe8b97be6411d86975f6c103918253ad408907e5f89753df3bc1c79d4ca",
+          "size_bytes": 16197,
+          "register_count": 327,
+          "updated_at": "2026-12-08T15:08:35+00:00",
           "sources": []
         }
       ]

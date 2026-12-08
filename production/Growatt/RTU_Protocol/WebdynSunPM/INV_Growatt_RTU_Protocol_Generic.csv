@@ -1,9 +1,9 @@
 Modbus;Inverter;Growatt;RTU_Protocol Generic;;;;;;;
-1;3;0;U16;;Remote On/Off . On（1）；Off（0）;;1.000000;0.000000;;4
+1;3;0;U16;;Remote On/Off . On(1)；Off(0);;1.000000;0.000000;;4
 2;3;1;U16;;Bit0: SPI enable Bit1: AutoTestStart Bit2: LVFRT enable Bit3: FreqDeratingEnable Bit4: Softstart enable Bit5: DRMS enable Bit6:PowerVoltFunc En Bit7~15:reserved;;1.000000;0.000000;;0
 3;3;2;U16;;Set Holding register 3,4,5,99 CMD will be memory or not(1/0), if not, these settings are the initial value.;;1.000000;0.000000;;4
-4;3;3;U16;;Inverter Max output active power percent;P_AC;1.000000;0.000000;'%;4
-5;3;4;U16;;Inverter max output reactive power percent;Q_AC;1.000000;0.000000;'%;4
+4;3;3;U16;;Inverter Max output active power percent;;1.000000;0.000000;%;4
+5;3;4;U16;;Inverter max output reactive power percent;;1.000000;0.000000;%;4
 6;3;8;U16;;Normal work PV voltage;;1.000000;0.000000;0.1V;4
 7;3;9;U16;;Firmware version (high);;1.000000;0.000000;ASCII;4
 8;3;10;U16;;Firmware version (middle);;1.000000;0.000000;;4
@@ -47,4 +47,4 @@ Modbus;Inverter;Growatt;RTU_Protocol Generic;;;;;;;
 46;3;230;U16;;Island Disable or not. 1:disable 0:Enable;;1.000000;0.000000;;4
 47;3;231;U16;;Start Fan Check;;1.000000;0.000000;;4
 48;3;232;U16;;Enable N Line of grid;;1.000000;0.000000;;4
-49;3;233;U16;;wCheckHardware Bit0: GFCIBreak;Bit1:SPSDamage Bit8:EepromReadWarni ng Bit9:EEWriteWarning ……;1.000000;1.000000;0.000000;4
+49;3;233;U16;;wCheckHardware Bit0: GFCIBreak Bit1: SPSDamage Bit8: EepromReadWarning Bit9: EEWriteWarning;;1.000000;0.000000;;4

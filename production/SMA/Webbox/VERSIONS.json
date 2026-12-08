@@ -2,32 +2,18 @@
   "schema_version": "1.0",
   "manufacturer": "SMA",
   "range": "Webbox",
-  "updated_at": "2026-11-26T09:21:01+00:00",
-  "sources": [
-    {
-      "filename": "WEBBOX-MODBUS-TB-en-19.pdf",
-      "size_bytes": 1784045,
-      "sha256": "c249f177b75c0fc2f3aa032cb43f51aca714ceaf0f64f9b2b4581b5d7d804080"
-    },
-    {
-      "filename": "WEBBOX_SC-COM-MODBUS-TD-en-16.pdf",
-      "size_bytes": 1736915,
-      "sha256": "23a634b5e12902c0850c48f5a4f1d8a7b210b5f20ec89b7e05faf83669d9415d"
-    }
-  ],
+  "updated_at": "2026-12-08T15:08:37+00:00",
+  "sources": [],
   "files": {
     "WebdynSunPM/INV_SMA_Webbox_Generic.csv": {
       "file": "WebdynSunPM/INV_SMA_Webbox_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "518b65cbb475e520a9bbfd10853b9a8f0e41504c20a5365e5a09cf3d0da11398",
-      "size_bytes": 24343,
+      "version": "1.0.1",
+      "sha256": "41e3bd63f299cd56b2dd10b8c128fc3ea87f4d19d1eff57ab05ed6bdfa2650e2",
+      "size_bytes": 24342,
       "register_count": 357,
-      "updated_at": "2026-11-26T09:21:01+00:00",
-      "sources": [
-        "WEBBOX-MODBUS-TB-en-19.pdf",
-        "WEBBOX_SC-COM-MODBUS-TD-en-16.pdf"
-      ],
+      "updated_at": "2026-12-08T15:08:37+00:00",
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",
@@ -39,6 +25,14 @@
             "WEBBOX-MODBUS-TB-en-19.pdf",
             "WEBBOX_SC-COM-MODBUS-TD-en-16.pdf"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "41e3bd63f299cd56b2dd10b8c128fc3ea87f4d19d1eff57ab05ed6bdfa2650e2",
+          "size_bytes": 24342,
+          "register_count": 357,
+          "updated_at": "2026-12-08T15:08:37+00:00",
+          "sources": []
         }
       ]
     },
@@ -50,10 +44,7 @@
       "size_bytes": 21168,
       "register_count": 346,
       "updated_at": "2026-11-26T09:21:01+00:00",
-      "sources": [
-        "WEBBOX-MODBUS-TB-en-19.pdf",
-        "WEBBOX_SC-COM-MODBUS-TD-en-16.pdf"
-      ],
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",

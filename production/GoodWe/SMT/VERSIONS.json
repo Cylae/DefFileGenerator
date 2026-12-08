@@ -2,26 +2,18 @@
   "schema_version": "1.0",
   "manufacturer": "GoodWe",
   "range": "SMT",
-  "updated_at": "2026-11-26T09:20:58+00:00",
-  "sources": [
-    {
-      "filename": "on grid errormassage(SMT,MT G2,HT).xlsx",
-      "size_bytes": 36698,
-      "sha256": "720e9584f924302b3d7d5c12bde1812554177234dc0adb3c82be2646b1b92f16"
-    }
-  ],
+  "updated_at": "2026-12-08T15:08:35+00:00",
+  "sources": [],
   "files": {
     "WebdynSunPM/INV_GoodWe_SMT_Generic.csv": {
       "file": "WebdynSunPM/INV_GoodWe_SMT_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "b35d70c743b1725ba812937e239a8192f3f21ad97976f008ae0b03ebbf1b3a59",
-      "size_bytes": 7626,
+      "version": "1.0.1",
+      "sha256": "d621d42e024980e524c4b4d7cffa46f271b143ba69a30900f02975a6cd6001ae",
+      "size_bytes": 7624,
       "register_count": 115,
-      "updated_at": "2026-11-26T09:20:58+00:00",
-      "sources": [
-        "on grid errormassage(SMT,MT G2,HT).xlsx"
-      ],
+      "updated_at": "2026-12-08T15:08:35+00:00",
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",
@@ -32,20 +24,26 @@
           "sources": [
             "on grid errormassage(SMT,MT G2,HT).xlsx"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "d621d42e024980e524c4b4d7cffa46f271b143ba69a30900f02975a6cd6001ae",
+          "size_bytes": 7624,
+          "register_count": 115,
+          "updated_at": "2026-12-08T15:08:35+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_GoodWe_SMT_Generic.ini": {
       "file": "WebdynSun/INV_GoodWe_SMT_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "65248f692b083fa055b6d6f677561d9d71771a87331378d3798c1cd94478aa25",
-      "size_bytes": 6651,
+      "version": "1.0.1",
+      "sha256": "22324e4cc349b3ca02935acabe260abca6681e5e31adddcc1157291f045f92ce",
+      "size_bytes": 6649,
       "register_count": 115,
-      "updated_at": "2026-11-26T09:20:58+00:00",
-      "sources": [
-        "on grid errormassage(SMT,MT G2,HT).xlsx"
-      ],
+      "updated_at": "2026-12-08T15:08:35+00:00",
+      "sources": [],
       "history": [
         {
           "version": "1.0.0",
@@ -56,6 +54,14 @@
           "sources": [
             "on grid errormassage(SMT,MT G2,HT).xlsx"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "22324e4cc349b3ca02935acabe260abca6681e5e31adddcc1157291f045f92ce",
+          "size_bytes": 6649,
+          "register_count": 115,
+          "updated_at": "2026-12-08T15:08:35+00:00",
+          "sources": []
         }
       ]
     }

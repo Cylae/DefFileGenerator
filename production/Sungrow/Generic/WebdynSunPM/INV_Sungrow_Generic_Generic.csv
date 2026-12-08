@@ -77,7 +77,7 @@ Modbus;Inverter;Sungrow;Generic Generic;;;;;;;
 76;4;5002;U16;;Daily power yields;E_DAY;0.100000;0.000000;kWh;4
 77;4;5003;U32_W;;Total power yields;E_TOT;1.000000;0.000000;kWh;4
 78;4;5005;U32_W;;Total running time;TOT;1.000000;0.000000;h;4
-79;4;5007;I16;;Internal temperature;TEMP_INT;0.100000;0.000000;�C;4
+79;4;5007;I16;;Internal temperature;TEMP_INT;0.100000;0.000000;°C;4
 80;4;5008;I32_W;;Total apparent power;S_AC;1.000000;0.000000;VA;4
 81;4;5010;U16;;MPPT 1 voltage;U_DC_MPPT_1;0.100000;0.000000;V;4
 82;4;5011;U16;;MPPT 1 current;I_DC_MPPT_1;0.100000;0.000000;A;4

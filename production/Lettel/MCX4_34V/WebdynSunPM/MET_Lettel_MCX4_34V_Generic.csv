@@ -34,10 +34,10 @@ Modbus;Meter;Lettel;MCX4_34V Generic;;;;;;;
 33;3;56;U32;;Moyenne tensions composées;;1.000000;0.000000;0.01V;4
 34;3;58;U32;;Moyenne des courants;;1.000000;0.000000;0.001A;4
 35;3;60;U32;;Courant du neutre;;1.000000;0.000000;0.001A;4
-36;3;70;U16;;Type de charge phase 1 (résistive=1、inductive=2、 capacitive =3）;;1.000000;0.000000;;4
-37;3;71;U16;;Type de charge phase 2 (résistive=1、inductive=2、 capacitive =3）;;1.000000;0.000000;;4
-38;3;72;U16;;Type de charge phase 3 (résistive=1、inductive=2、 capacitive =3）;;1.000000;0.000000;;4
-39;3;73;U16;;Type de charge système （Résistive =1、inductive =2、capacitive =3）;;1.000000;0.000000;;4
+36;3;70;U16;;Type de charge phase 1 (résistive=1、inductive=2、 capacitive =3);;1.000000;0.000000;;4
+37;3;71;U16;;Type de charge phase 2 (résistive=1、inductive=2、 capacitive =3);;1.000000;0.000000;;4
+38;3;72;U16;;Type de charge phase 3 (résistive=1、inductive=2、 capacitive =3);;1.000000;0.000000;;4
+39;3;73;U16;;Type de charge système (Résistive =1、inductive =2、capacitive =3);;1.000000;0.000000;;4
 40;3;93;U16;;THD tension phase 1 (2);;1.000000;0.000000;0.01%;4
 41;3;94;U16;;THD tension phase 2 (2);U_AC_2;1.000000;0.000000;0.01%;4
 42;3;95;U16;;THD tension phase 3 (2);U_AC_3;1.000000;0.000000;0.01%;4
