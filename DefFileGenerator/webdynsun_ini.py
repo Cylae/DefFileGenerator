@@ -90,8 +90,17 @@ class _SunVar:
     action: str
 
 
+_INI_LINE_BREAK_RE = re.compile(r"[\r\n\x0b\x0c\x1c-\x1e\x85\u2028\u2029]+")
+
+
 def _sanitize_ini_field(text: str) -> str:
-    return text.replace("\r", " ").replace("\n", " ").replace(";", ",").strip()
+    cleaned = _INI_LINE_BREAK_RE.sub(" ", text).replace(";", ",")
+    cleaned = "".join(
+        ch
+        for ch in cleaned
+        if (ord(ch) >= 32 and not (0x7F <= ord(ch) <= 0x9F)) and not (0xD800 <= ord(ch) <= 0xDFFF)
+    )
+    return cleaned.strip()
 
 
 def _map_action_to_webdynsun(raw_action: str) -> str:
@@ -306,7 +315,7 @@ def render_webdynsun_ini_from_rows(rows: list[list[str]]) -> tuple[str, list[str
 
     header_notes = ""
     if skipped:
-        safe_notes = [s.replace("\r", " ").replace("\n", " ") for s in skipped[:25]]
+        safe_notes = [_INI_LINE_BREAK_RE.sub(" ", s).strip() for s in skipped[:25]]
         note_lines = "\n".join(f"# NOTE: {s}" for s in safe_notes)
         if len(skipped) > 25:
             note_lines += f"\n# NOTE: ... and {len(skipped) - 25} more skipped rows"

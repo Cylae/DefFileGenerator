@@ -411,3 +411,20 @@ class TestGeneratorUncoveredEdgeCases(unittest.TestCase):
             extractor.map_and_clean([[{"Address": "40001_3_1", "Type": "BITS", "Name": "Status"}]])
         )
         self.assertEqual(cleaned_bits2[0]["Address"], "40001_3_1")
+
+    def test_sanitize_csv_field_neutralizes_unicode_and_c1_line_separators(self):
+        for sep in ("\x85", "\u2028", "\u2029", "\x0b", "\x0c"):
+            cleaned = Generator.sanitize_csv_field(f"Voltage{sep}Phase1")
+            self.assertEqual(cleaned, "Voltage Phase1")
+            self.assertEqual(len(cleaned.splitlines()), 1)
+
+            prefixed = Generator.sanitize_csv_field(f"=CMD{sep}()")
+            self.assertEqual(prefixed, "'=CMD ()")
+            self.assertEqual(len(prefixed.splitlines()), 1)
+
+            leading = Generator.sanitize_csv_field(f"{sep}=CMD{sep}()")
+            self.assertTrue(leading.startswith("'"))
+            self.assertIn("=CMD ()", leading)
+
+        # Standalone C1 controls (not line separators) are stripped cleanly
+        self.assertEqual(Generator.sanitize_csv_field("Temp\x80\x9fSensor"), "TempSensor")

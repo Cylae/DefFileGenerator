@@ -88,6 +88,7 @@ _ADDR_CLEAN_BITFIELD_RE = re.compile(r"_(wb|b|w)$|\b(swap|big endian|big|word)\b
 _ADDR_BITFIELD_MATCH_RE = re.compile(r"^bitfield(8|16|32|64)$")
 _ADDR_STRING_MATCH_RE = re.compile(r"^(?:string|str)[\[\(\*x_]?\s*(\d+)[\]\)]?$")
 _COLLAPSE_WHITESPACE_RE = re.compile(r"\s+")
+_UNICODE_LINE_BREAK_RE = re.compile(r"[\r\n\x0b\x0c\x1c-\x1e\x85\u2028\u2029]+")
 _DIGIT_SPLIT_RE = re.compile(r"([a-zA-Z0-9])\s+(\d+)\b")
 _WORD_SWAP_RE = re.compile(
     r"(_w\b|_w$|\bword\s*swap\b|\bword-swap\b|(?:float\d*|f\d+|u\d+|i\d+|int\d*|uint\d*)\s+word\b)"
@@ -579,26 +580,25 @@ class Generator:
         if s.isascii() and s.isprintable() and s[0].isalnum():
             return s
 
-        # Remove control and invalid surrogate characters
-        if not s.isprintable():
-            s = "".join(
+        # Remove control/surrogate characters while normalizing Unicode/ASCII line breaks to space
+        def _strip_controls(text: str) -> str:
+            text = _UNICODE_LINE_BREAK_RE.sub(" ", text)
+            return "".join(
                 ch
-                for ch in s
-                if (ord(ch) in (9, 10, 13) or (ord(ch) >= 32 and ord(ch) != 127))
+                for ch in text
+                if (ch == "\t" or (ord(ch) >= 32 and not (0x7F <= ord(ch) <= 0x9F)))
                 and not (0xD800 <= ord(ch) <= 0xDFFF)
             )
-            if not s:
-                return ""
 
         # Check for leading whitespace or zero-width triggers used in CSV injection payloads
         if s[0] in _CSV_PREFIX_TRIGGERS or s.startswith(_CSV_FULLWIDTH_TRIGGERS):
             prefix = s[0]
-            rest = s[1:].replace("\r\n", " ").replace("\r", " ").replace("\n", " ")
+            rest = _strip_controls(s[1:])
             return "'" + prefix + rest
 
-        # Replace internal newlines with space to prevent row splitting
-        if "\n" in s or "\r" in s:
-            s = s.replace("\r\n", " ").replace("\r", " ").replace("\n", " ")
+        s = _strip_controls(s)
+        if not s:
+            return ""
 
         stripped = s.lstrip(_CSV_STRIP_CHARS)
         if not stripped:

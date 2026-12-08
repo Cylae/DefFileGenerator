@@ -319,6 +319,34 @@ class TestWebdynSunIni(unittest.TestCase):
             for ini in inis:
                 self.assertEqual(ini.parent.name, "WebdynSun", f"{ini} is not inside WebdynSun/")
 
+    def test_render_ini_sanitizes_unicode_line_separators_and_c1_controls(self) -> None:
+        from tempfile import TemporaryDirectory
+
+        from DefFileGenerator.webdynsun_ini import render_webdynsun_ini_from_rows
+
+        rows = [
+            [
+                "1",
+                "3",
+                "30001",
+                "U16",
+                "",
+                "Tension\x85nom\u2028seuil\u2029min\x0bL1\x0c",
+                "U_AC_1",
+                "0.100000",
+                "0.000000",
+                "V",
+                "4",
+            ]
+        ]
+        content, skipped = render_webdynsun_ini_from_rows(rows)
+        self.assertEqual(skipped, [])
+        with TemporaryDirectory() as tmp:
+            ini_path = Path(tmp) / "test.ini"
+            ini_path.write_text(content, encoding="utf-8", newline="")
+            ok, issues = verify_webdynsun_ini(ini_path)
+            self.assertTrue(ok, issues)
+
 
 if __name__ == "__main__":
     unittest.main()
