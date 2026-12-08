@@ -869,6 +869,113 @@ def _clean_variable_label(name: str) -> str:
     return clean
 
 
+_TEMPORAL_CURRENT_RE = re.compile(
+    r"\bcurrent\s+(?:day|month|year|total|active|reactive|apparent|power|energy|demand|"
+    r"state|status|fault|alarm|time|date|version|value|mode|tariff|period|yield|generation)\b"
+)
+_SCALE_FACTOR_RE = re.compile(r"(?:^sf_|_sf$|\bscale\s*factor\b)")
+_NON_AC_CURRENT_TERMS: tuple[str, ...] = (
+    "dc",
+    "mppt",
+    "string",
+    "bus",
+    "leakage",
+    "leak",
+    "reactive",
+    "pv",
+    "solar",
+    "battery",
+    "bat",
+    "gleichstrom",
+    "zhiliu",
+    "continu",
+    "volt amps",
+    "volt-amps",
+    "harmonic",
+    "thd",
+    "energy",
+    "kwh",
+    "mwh",
+    "power",
+    "demand",
+    "unbalance",
+    "percent",
+    "%",
+)
+_NON_AC_VOLTAGE_TERMS: tuple[str, ...] = ("thd", "harmonic", "unbalance", "setting")
+_NON_POWER_MEASUREMENT_TERMS: tuple[str, ...] = (
+    "%",
+    "percent",
+    "pct",
+    "regulation",
+    "reference",
+    "adjust",
+    "management",
+    "derating",
+    "limit",
+    "setpoint",
+    "setting",
+    "ratio",
+    "demand",
+    "energy",
+    "kwh",
+    "mwh",
+    "kvarh",
+    "varh",
+    "tariff",
+    "temp",
+    "temperature",
+)
+_NON_FREQ_MEASUREMENT_TERMS: tuple[str, ...] = (
+    "control",
+    "flag",
+    "running",
+    "adjustment",
+    "adjust",
+    "regulation",
+    "dead zone",
+    "deadband",
+    "coefficient",
+    "droop",
+    "setting",
+    "limit",
+    "protection",
+    "trip",
+    "fault",
+    "alarm",
+    "ratio",
+    "percent",
+    "%",
+    "algorithm",
+    "segment",
+    "exit signal",
+)
+
+
+def _is_non_ac_current_name(low: str) -> bool:
+    if any(k in low for k in _NON_AC_CURRENT_TERMS) or bool(re.search(r"\bwh\b", low)):
+        return True
+    if (
+        "current" in low
+        and not any(k in low for k in ("courant", "iac", "i_ac", "strom", "dianliu"))
+        and _TEMPORAL_CURRENT_RE.search(low)
+    ):
+        return True
+    return False
+
+
+def _is_non_ac_voltage_name(low: str) -> bool:
+    return any(k in low for k in _NON_AC_VOLTAGE_TERMS)
+
+
+def _is_non_power_measurement_name(low: str) -> bool:
+    return any(k in low for k in _NON_POWER_MEASUREMENT_TERMS) or bool(re.search(r"\bwh\b", low))
+
+
+def _is_non_freq_measurement_name(low: str) -> bool:
+    return any(k in low for k in _NON_FREQ_MEASUREMENT_TERMS)
+
+
 def infer_sunpm_tag(
     variable_name: str,
     existing_tag: str = "",
@@ -896,7 +1003,7 @@ def infer_sunpm_tag(
                 return normalized
         return existing_tag
 
-    # Guard dummy, unused, or reserved placeholder registers
+    # Guard dummy, unused, reserved, or scale-factor placeholder registers
     clean_n = variable_name.strip().lower()
     if (
         not clean_n
@@ -915,6 +1022,7 @@ def infer_sunpm_tag(
             "--",
         )
         or clean_n.startswith(("reserved_", "reserve_"))
+        or _SCALE_FACTOR_RE.search(clean_n)
     ):
         return ""
 
@@ -923,6 +1031,10 @@ def infer_sunpm_tag(
         kb = knowledge if knowledge is not None else get_active_knowledge()
         if kb:
             learned = kb.get_learned_tag(variable_name)
+            if learned == "CMD_P_ENA":
+                low = variable_name.lower()
+                if "wmaxlim" in low and "ena" not in low:
+                    learned = ""
             if learned in ("CMD_P_AC_SET_PERCENT", "CMD_Q_AC_SET_PERCENT"):
                 low = variable_name.lower()
                 if any(u in low for u in ("kw", " w", "[w]", "(w)", "kvar", "var", "abs")):
@@ -1113,6 +1225,35 @@ def infer_sunpm_tag(
                     )
                 ):
                     learned = ""
+            if learned in ("I_AC", "I_AC_1", "I_AC_2", "I_AC_3"):
+                if _is_non_ac_current_name(variable_name.lower()):
+                    learned = ""
+            if learned in (
+                "U_AC",
+                "U_AC_1",
+                "U_AC_2",
+                "U_AC_3",
+                "U_AC_L1L2",
+                "U_AC_L2L3",
+                "U_AC_L3L1",
+            ):
+                if _is_non_ac_voltage_name(variable_name.lower()):
+                    learned = ""
+            if learned in (
+                "P_AC",
+                "P_AC_1",
+                "P_AC_2",
+                "P_AC_3",
+                "Q_AC",
+                "Q_AC_1",
+                "Q_AC_2",
+                "Q_AC_3",
+            ):
+                if _is_non_power_measurement_name(variable_name.lower()):
+                    learned = ""
+            if learned in ("FREQ", "FREQ_1", "FREQ_2", "FREQ_3"):
+                if _is_non_freq_measurement_name(variable_name.lower()):
+                    learned = ""
             if learned in ("TEMP", "T_AMB"):
                 low = variable_name.lower()
                 if any(
@@ -1238,10 +1379,14 @@ def infer_sunpm_tag(
     if (
         "power limitation enable" in n_lower
         or "power limit enable" in n_lower
-        or "wmaxlim" in n_lower
+        or ("wmaxlim" in n_lower and "ena" in n_lower)
         or "ctrlpwr_ena" in n_lower
     ):
         return "CMD_P_ENA"
+    if "wmaxlimpct" in n_lower and not any(
+        suffix in n_lower for suffix in ("ena", "win", "rmp", "rvrt", "sf")
+    ):
+        return "CMD_P_AC_SET_PERCENT"
     if "reactive power enable" in n_lower or "varpct_ena" in n_lower:
         return "CMD_Q_ENA"
     if (
@@ -1278,21 +1423,25 @@ def infer_sunpm_tag(
 
     # 1. AC Voltage (Phase to Phase: U_AC_L1L2, U_AC_L2L3, U_AC_L3L1)
     if (
-        any(k in n_lower for k in ("voltage", "tension", "u_", "v_", "spannung", "dianya"))
-        or bool(re.search(r"\b(?:vac|uac|uab|ubc|uca|vab|vbc|vca)\b", n_lower))
-    ) and not any(
-        k in n_lower
-        for k in (
-            "dc",
-            "mppt",
-            "string",
-            "bus",
-            "intermediaire",
-            "intermédiaire",
-            "zwischenkreis",
-            "zhiliu",
-            "gleichspannung",
+        (
+            any(k in n_lower for k in ("voltage", "tension", "u_", "v_", "spannung", "dianya"))
+            or bool(re.search(r"\b(?:vac|uac|uab|ubc|uca|vab|vbc|vca)\b", n_lower))
         )
+        and not any(
+            k in n_lower
+            for k in (
+                "dc",
+                "mppt",
+                "string",
+                "bus",
+                "intermediaire",
+                "intermédiaire",
+                "zwischenkreis",
+                "zhiliu",
+                "gleichspannung",
+            )
+        )
+        and not _is_non_ac_voltage_name(n_lower)
     ):
         if any(
             p in n_lower
@@ -1398,25 +1547,7 @@ def infer_sunpm_tag(
     # 2. AC Current (I_AC_1, I_AC_2, I_AC_3, I_AC)
     if any(
         k in n_lower for k in ("current", "courant", "i_ac", "iac", "strom", "dianliu")
-    ) and not any(
-        k in n_lower
-        for k in (
-            "dc",
-            "mppt",
-            "string",
-            "bus",
-            "leakage",
-            "leak",
-            "reactive",
-            "pv",
-            "solar",
-            "battery",
-            "bat",
-            "gleichstrom",
-            "zhiliu",
-            "continu",
-        )
-    ):
+    ) and not _is_non_ac_current_name(n_lower):
         if re.search(
             r"\b(?:phase\s*[a1]|line\s*[a1]|a\s*xiang)\b|\b(?:l1|ia|iac1)\b|\bl1_\d+\b", n_lower
         ):
@@ -1452,7 +1583,7 @@ def infer_sunpm_tag(
             "blindleistung",
             "wugong",
         )
-    ):
+    ) and not _is_non_power_measurement_name(n_lower):
         if re.search(
             r"\b(?:phase\s*[a1]|line\s*[a1]|a\s*xiang)\b|\b(?:l1|qac1|reactivepow1)\b", n_lower
         ):
@@ -1491,7 +1622,7 @@ def infer_sunpm_tag(
         return "P_RATED"
 
     # 4b. Active Power (P_AC_1, P_AC_2, P_AC_3, P_AC)
-    is_active_power = (
+    is_active_power = not _is_non_power_measurement_name(n_lower) and (
         bool(
             re.search(
                 r"\b(?:(?:ac|output)\s+)?active\s+power\b|\bpuissance\s+active\b|\breal\s*power\b|\bpac\b|\bactivepow|\bp_total\b|\btotal_power\b|\bwirkleistung\b|\b(?<!zhengxiang\s)(?<!fanxiang\s)yougong(?:\s*gonglv|\s*l[123])?\b|\bpuissance\s*(?:l[123]|phase\s*[123abc])\b",
@@ -1506,7 +1637,6 @@ def infer_sunpm_tag(
                 for r in (
                     "reactive",
                     "réactive",
-                    "reactive",
                     "apparent",
                     "apparente",
                     "blind",
@@ -1521,7 +1651,6 @@ def infer_sunpm_tag(
             and n_lower.strip()
             in (
                 "power",
-                "power %",
                 "active power",
                 "output power",
                 "puissance",
@@ -1570,18 +1699,21 @@ def infer_sunpm_tag(
         return "S_AC"
 
     # 6. Frequency (FREQ, FREQ_1, FREQ_2, FREQ_3)
-    if any(
-        k in n_lower
-        for k in (
-            "frequency",
-            "fréquence",
-            "frequence",
-            "gridfrequency",
-            "frequenz",
-            "netzfrequenz",
-            "pinlv",
+    if (
+        any(
+            k in n_lower
+            for k in (
+                "frequency",
+                "fréquence",
+                "frequence",
+                "gridfrequency",
+                "frequenz",
+                "netzfrequenz",
+                "pinlv",
+            )
         )
-    ) or re.search(r"\bfac\b", n_lower):
+        or re.search(r"\bfac\b", n_lower)
+    ) and not _is_non_freq_measurement_name(n_lower):
         if re.search(r"\b(?:phase\s*[a1]|l1\b|a\s*xiang)", n_lower):
             return "FREQ_1"
         if re.search(r"\b(?:phase\s*[b2]|l2\b|b\s*xiang)", n_lower):

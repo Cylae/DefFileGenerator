@@ -306,6 +306,59 @@ class TestSunPMTags(unittest.TestCase):
             self.assertEqual(rows[1][6], "FREQ")
             self.assertEqual(rows[2][6], "CMD_ON")
 
+    def test_false_positive_tag_guards(self) -> None:
+        """Verify scale factors, temporal current, percent controls, harmonics, and freq flags are rejected."""
+        negative_cases = [
+            "W_SF",
+            "SF_V",
+            "Active Power Scale Factor",
+            "WMaxLimPct_WinTms",
+            "Energy fed in on the current day on all line conductors 1",
+            "Current Total Active Power Demand",
+            "Phase 1 volt amps",
+            "Current phase 1 - 25th harmonic (percentage)",
+            "THD tension Phase L1",
+            "Grid Voltage-Unbalance setting",
+            "Active power (%)",
+            "Active power regulation for external controller",
+            "Reactive power reference",
+            "Frequency Control Running Flag",
+            "Frequency adjustment value for VSG synchronous control",
+            "Positive Three-phase Active Energy",
+        ]
+        for label in negative_cases:
+            self.assertEqual(
+                infer_sunpm_tag(label, equipment_type="Inverter"),
+                "",
+                f"Expected empty tag for false-positive candidate {label!r}",
+            )
+            self.assertEqual(
+                infer_sunpm_tag(label, equipment_type="Inverter", use_learned_dataset=False),
+                "",
+                f"Expected empty heuristic tag for false-positive candidate {label!r}",
+            )
+
+        self.assertEqual(
+            infer_sunpm_tag("Current total active energy", equipment_type="Meter"), "E_TOT"
+        )
+        self.assertEqual(
+            infer_sunpm_tag(
+                "Current total active energy", equipment_type="Meter", use_learned_dataset=False
+            ),
+            "E_TOT",
+        )
+        self.assertNotIn(
+            infer_sunpm_tag("INV_Module_Temp_W", equipment_type="Inverter"),
+            ("P_AC", "P_DC", "Q_AC", "S_AC"),
+        )
+        self.assertEqual(infer_sunpm_tag("WMaxLim_Ena", equipment_type="Inverter"), "CMD_P_ENA")
+        self.assertEqual(
+            infer_sunpm_tag("WMaxLimPct", equipment_type="Inverter"), "CMD_P_AC_SET_PERCENT"
+        )
+        self.assertEqual(
+            infer_sunpm_tag("Import active energy tariff T1", equipment_type="Meter"), "E_IMP"
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
