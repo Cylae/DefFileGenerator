@@ -590,6 +590,10 @@ def _audit_repo_files(
             issues.append(f"Forbidden temporary/binary/OS junk tracked: {rel}")
         if not in_sources and any(part.casefold() == "sources" for part in parts[:-1]):
             issues.append(f"Manufacturer sources belong under sources/<Manufacturer>/: {rel}")
+        if rel.startswith("production/") and len(parts) >= 3 and parts[2].startswith("Legacy_"):
+            issues.append(
+                f"Legacy_* ranges are disallowed under production/; keep only canonical ranges: {rel}"
+            )
 
         size = file_size(rel)
         if size > _FILE_SIZE_CAP:

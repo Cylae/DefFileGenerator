@@ -53,6 +53,10 @@ def test_repo_hygiene_passes_on_repo_and_flags_violations(tmp_path: Path) -> Non
         "def test_ok():\n    assert True\n", encoding="utf-8"
     )
     (tmp_path / "tests" / "fixtures" / "bad.pdf").write_bytes(b"%PDF-1.4\n")
+    (tmp_path / "production" / "Vendor" / "Legacy_Old" / "WebdynSunPM").mkdir(parents=True)
+    (tmp_path / "production" / "Vendor" / "Legacy_Old" / "WebdynSunPM" / "A.csv").write_text(
+        "Modbus;Inverter;Vendor;Old;;;;;;;\n", encoding="utf-8"
+    )
     (tmp_path / ".github" / "workflows").mkdir(parents=True)
     (tmp_path / ".github" / "workflows" / "ok.yml").write_text(
         "name: OK\non: [push]\npermissions:\n  contents: read\njobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n      - run: |\n          if true; then\n            git add -A\n          fi\n",
@@ -67,6 +71,7 @@ def test_repo_hygiene_passes_on_repo_and_flags_violations(tmp_path: Path) -> Non
     assert "Test asset exceeds 100 KiB limit" in joined
     assert "New ad-hoc wave/mission test file disallowed" in joined
     assert "Binary fixture not allowed under tests/" in joined
+    assert "Legacy_* ranges are disallowed" in joined
     assert "blind 'git add -A/.' forbidden" in joined
 
 
@@ -291,3 +296,61 @@ def test_bump_version_dry_run_and_atomic_update(tmp_path: Path) -> None:
 
 def test_dev_actions_list_cli() -> None:
     assert dev_actions.main(["list"]) == 0
+
+
+def test_wdn_share_generator_smoke_and_safety(tmp_path: Path) -> None:
+    from scripts import generate_from_wdn_share as wdn_gen
+
+    src = tmp_path / "share"
+    out = tmp_path / "generated_definitions"
+    (src / "Chint").mkdir(parents=True)
+    (src / "Chint" / "logs").mkdir(parents=True)
+    (src / "Chint" / "logs" / "ignored.csv").write_text("bad;data\n", encoding="utf-8")
+    (src / "Chint" / "~$lock.csv").write_text("lock\n", encoding="utf-8")
+
+    raw_map = (
+        "Name;Register;Type;Scale;Unit\n"
+        "Active Power;40001;U16;0.1;W\n"
+        "Grid Frequency;40002;U16;0.01;Hz\n"
+    )
+    (src / "Chint" / "DTSU666_meter.csv").write_text(raw_map, encoding="utf-8")
+    # Exact SHA-256 duplicate under another folder must deduplicate cleanly
+    (src / "Chint" / "copy").mkdir()
+    (src / "Chint" / "copy" / "DTSU666_meter_dup.csv").write_text(raw_map, encoding="utf-8")
+
+    # HTML table extraction
+    (src / "ABB").mkdir()
+    (src / "ABB" / "PVS_Html_Map.html").write_text(
+        "<html><body><table>"
+        "<tr><th>Name</th><th>Address</th><th>Type</th><th>Scale</th><th>Unit</th></tr>"
+        "<tr><td>DC Voltage</td><td>30001</td><td>U16</td><td>0.1</td><td>V</td></tr>"
+        "<tr><td>AC Power</td><td>30002</td><td>U16</td><td>1</td><td>W</td></tr>"
+        "</table></body></html>",
+        encoding="utf-8",
+    )
+    # Distinct map differing only by model case must not overwrite on case-insensitive filesystems
+    (src / "ABB" / "case_test").mkdir()
+    (src / "ABB" / "case_test" / "pvs_html_map.csv").write_text(
+        "Name;Register;Type;Scale;Unit\nGrid Current;30005;U16;0.1;A\n",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="strictly read-only"):
+        wdn_gen.generate_from_source(src, src / "out")
+
+    summary = wdn_gen.generate_from_source(src, out, workers=2, pdf_timeout=10, clean=True)
+    assert summary["generated_pairs"] == 3
+    assert summary["status_counts"].get("dedup_source_sha256") == 1
+    assert (out / "GENERATION_REPORT.md").is_file()
+    assert (out / "generation_manifest.json").is_file()
+
+    csvs = list((out / "WebdynSunPM").rglob("*.csv"))
+    inis = list((out / "WebdynSun").rglob("*.ini"))
+    assert len(csvs) == 3
+    assert len(inis) == 3
+    for csv_path in csvs:
+        ok, issues = verify_file_pillars(csv_path, strict_crlf=True)
+        assert ok, issues
+    for ini_path in inis:
+        ok, issues = verify_webdynsun_ini(ini_path)
+        assert ok, issues
