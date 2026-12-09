@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Advantech",
+  "category": "Other",
+  "range": "6224",
+  "updated_at": "2026-12-09T21:34:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Advantech_6224_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Advantech_6224_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "484d9e2bd2f85e7bb612b98fcae3d2d703b8ef3b9b3df1eff372812bf878f892",
+      "size_bytes": 2237,
+      "register_count": 36,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "484d9e2bd2f85e7bb612b98fcae3d2d703b8ef3b9b3df1eff372812bf878f892",
+          "size_bytes": 2237,
+          "register_count": 36,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Advantech_6224_Generic.ini": {
+      "file": "WebdynSun/OTH_Advantech_6224_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.3",
+      "sha256": "f0a109150915a26699db413e5d54579d88511cb60c2f331488ce9d8b30d4dff1",
+      "size_bytes": 2186,
+      "register_count": 36,
+      "updated_at": "2026-12-05T11:45:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cfa54d898140e99108f9995f8cfb492559dfb204c1b899c967ce972d6c9191e9",
+          "size_bytes": 2186,
+          "register_count": 36,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f0a109150915a26699db413e5d54579d88511cb60c2f331488ce9d8b30d4dff1",
+          "size_bytes": 2186,
+          "register_count": 36,
+          "updated_at": "2026-12-04T14:37:17+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "cfa54d898140e99108f9995f8cfb492559dfb204c1b899c967ce972d6c9191e9",
+          "size_bytes": 2186,
+          "register_count": 36,
+          "updated_at": "2026-12-04T14:57:45+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "f0a109150915a26699db413e5d54579d88511cb60c2f331488ce9d8b30d4dff1",
+          "size_bytes": 2186,
+          "register_count": 36,
+          "updated_at": "2026-12-05T11:45:11+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

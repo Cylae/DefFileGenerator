@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Janitza",
+  "category": "Meter",
+  "range": "UMG604-PRO",
+  "updated_at": "2026-12-09T21:34:41+00:00",
+  "sources": [
+    {
+      "filename": "janitza-bhb-umg604pro-en.pdf",
+      "size_bytes": 3857218,
+      "sha256": "02273a51b868c020b99b7cf3544d4e54c418a7b9f82a493ef1fd294ddcc212ad"
+    },
+    {
+      "filename": "jmodbusanitza-mal-umg604pro-en.pdf",
+      "size_bytes": 930305,
+      "sha256": "90a28c00aeb6300ec935ecbc944d71908bdfa51a3c321cfbb38d040d51311415"
+    },
+    {
+      "filename": "UMG604_PRO_Modbus_adresses_02_2026.pdf",
+      "size_bytes": 8996703,
+      "sha256": "2c88c28fbd88ed0c94dd3a354035865c387617e53762ca99c1ff530acb8cb30d"
+    },
+    {
+      "filename": "UMG604_PRO_Modbus_adresses_07_2025.pdf",
+      "size_bytes": 858925,
+      "sha256": "568e2cd93494edfafec2d253a8b6d596a94cfaa327147cecd01a7f581753c340"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Janitza_UMG604-PRO_Generic.csv": {
+      "file": "WebdynSunPM/MET_Janitza_UMG604-PRO_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "3430914b51920bbc0854cfa70df03702017748154533eb6079b1ea896415004b",
+      "size_bytes": 5149,
+      "register_count": 71,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [
+        "janitza-bhb-umg604pro-en.pdf",
+        "jmodbusanitza-mal-umg604pro-en.pdf",
+        "UMG604_PRO_Modbus_adresses_02_2026.pdf",
+        "UMG604_PRO_Modbus_adresses_07_2025.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3430914b51920bbc0854cfa70df03702017748154533eb6079b1ea896415004b",
+          "size_bytes": 5149,
+          "register_count": 71,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "janitza-bhb-umg604pro-en.pdf",
+            "jmodbusanitza-mal-umg604pro-en.pdf",
+            "UMG604_PRO_Modbus_adresses_02_2026.pdf",
+            "UMG604_PRO_Modbus_adresses_07_2025.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Janitza_UMG604-PRO_Generic.ini": {
+      "file": "WebdynSun/MET_Janitza_UMG604-PRO_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e978b652485a6752cbf62c36ee96d3776458616982ba9c6f1c3b3587a300f851",
+      "size_bytes": 4327,
+      "register_count": 71,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [
+        "janitza-bhb-umg604pro-en.pdf",
+        "jmodbusanitza-mal-umg604pro-en.pdf",
+        "UMG604_PRO_Modbus_adresses_02_2026.pdf",
+        "UMG604_PRO_Modbus_adresses_07_2025.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e978b652485a6752cbf62c36ee96d3776458616982ba9c6f1c3b3587a300f851",
+          "size_bytes": 4327,
+          "register_count": 71,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "janitza-bhb-umg604pro-en.pdf",
+            "jmodbusanitza-mal-umg604pro-en.pdf",
+            "UMG604_PRO_Modbus_adresses_02_2026.pdf",
+            "UMG604_PRO_Modbus_adresses_07_2025.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

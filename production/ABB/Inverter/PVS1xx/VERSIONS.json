@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "category": "Inverter",
+  "range": "PVS1xx",
+  "updated_at": "2026-12-09T21:34:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_PVS1xx_Generic.csv": {
+      "file": "WebdynSunPM/INV_ABB_PVS1xx_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "655317b78f9855068d9191691c6844062bb1ae5cb811081f5f2869df02496db5",
+      "size_bytes": 33545,
+      "register_count": 673,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "655317b78f9855068d9191691c6844062bb1ae5cb811081f5f2869df02496db5",
+          "size_bytes": 33545,
+          "register_count": 673,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_PVS1xx_Generic.ini": {
+      "file": "WebdynSun/INV_ABB_PVS1xx_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b555eb11f151a0a4696e888a4c4500d333cbfafb1ccec0e61b22df867e314cd1",
+      "size_bytes": 35756,
+      "register_count": 673,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b555eb11f151a0a4696e888a4c4500d333cbfafb1ccec0e61b22df867e314cd1",
+          "size_bytes": 35756,
+          "register_count": 673,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

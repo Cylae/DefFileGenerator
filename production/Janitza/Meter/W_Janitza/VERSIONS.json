@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Janitza",
+  "category": "Meter",
+  "range": "W_Janitza",
+  "updated_at": "2026-12-09T21:34:41+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Janitza_W_Janitza_Generic.csv": {
+      "file": "WebdynSunPM/MET_Janitza_W_Janitza_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "23b37408413bc14413b42142ebeb25f62370e48e9a731691f0b1ec8d3c5b7be4",
+      "size_bytes": 3221,
+      "register_count": 61,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "23b37408413bc14413b42142ebeb25f62370e48e9a731691f0b1ec8d3c5b7be4",
+          "size_bytes": 3221,
+          "register_count": 61,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Janitza_W_Janitza_Generic.ini": {
+      "file": "WebdynSun/MET_Janitza_W_Janitza_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2702b59e015095f94d4ac390285446f76bc8e2c0175fd8708d5dc0dccc558c74",
+      "size_bytes": 2377,
+      "register_count": 61,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2702b59e015095f94d4ac390285446f76bc8e2c0175fd8708d5dc0dccc558c74",
+          "size_bytes": 2377,
+          "register_count": 61,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

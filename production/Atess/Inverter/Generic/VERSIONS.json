@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Atess",
+  "category": "Inverter",
+  "range": "Generic",
+  "updated_at": "2026-12-09T21:34:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Atess_GENERIC_Generic.csv": {
+      "file": "WebdynSunPM/INV_Atess_GENERIC_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "abf3c69fa0b8e8337e2624bd7af6f20c28bc7851b41533bd5293cbe904f12c89",
+      "size_bytes": 15238,
+      "register_count": 242,
+      "updated_at": "2026-11-27T12:59:43+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5b40ad06a8db5b4f280e29ed639761c8626e37556f1798b0e95c529e83abd101",
+          "size_bytes": 15243,
+          "register_count": 242,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "abf3c69fa0b8e8337e2624bd7af6f20c28bc7851b41533bd5293cbe904f12c89",
+          "size_bytes": 15238,
+          "register_count": 242,
+          "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Atess_GENERIC_Generic.ini": {
+      "file": "WebdynSun/INV_Atess_GENERIC_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2ae9a622df06569641594925682e11b4f5de8c1ab3cdfac43bb6985e82c0c85b",
+      "size_bytes": 12524,
+      "register_count": 242,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2ae9a622df06569641594925682e11b4f5de8c1ab3cdfac43bb6985e82c0c85b",
+          "size_bytes": 12524,
+          "register_count": 242,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

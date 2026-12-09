@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "category": "Inverter",
+  "range": "ES_EM",
+  "updated_at": "2026-12-09T21:34:38+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_GoodWe_ES_EM_Generic.csv": {
+      "file": "WebdynSunPM/INV_GoodWe_ES_EM_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "fa084dacc2fa8eb0e856afd8f5f7e759183bbe966121e2ad8724ffbd1d301ce8",
+      "size_bytes": 21671,
+      "register_count": 372,
+      "updated_at": "2026-11-27T12:59:45+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d5d2c095472cf965377b7dbe8d4da06261f0dc15477ad2cedfb7baa346a372b7",
+          "size_bytes": 21673,
+          "register_count": 372,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "fa084dacc2fa8eb0e856afd8f5f7e759183bbe966121e2ad8724ffbd1d301ce8",
+          "size_bytes": 21671,
+          "register_count": 372,
+          "updated_at": "2026-11-27T12:59:45+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_GoodWe_ES_EM_Generic.ini": {
+      "file": "WebdynSun/INV_GoodWe_ES_EM_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "7f051bfe9eb01537828b4639ec0243068217fea916b0cbbbfd79eb649646cf32",
+      "size_bytes": 17270,
+      "register_count": 371,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7f051bfe9eb01537828b4639ec0243068217fea916b0cbbbfd79eb649646cf32",
+          "size_bytes": 17270,
+          "register_count": 371,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

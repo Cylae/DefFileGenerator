@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sungrow",
+  "category": "Logger",
+  "range": "EMS300CP",
+  "updated_at": "2026-12-09T21:34:49+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/COM_Sungrow_EMS300CP_Generic.csv": {
+      "file": "WebdynSunPM/COM_Sungrow_EMS300CP_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.2",
+      "sha256": "a208c5c54782ee07e7abc611ccb7b2951d90232b35988268df017573926dfdac",
+      "size_bytes": 43059,
+      "register_count": 694,
+      "updated_at": "2026-12-08T15:08:38+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "58aba1e115d52f14b88aafbd417308068ee1efb67b37a5d2a125c5336151a87e",
+          "size_bytes": 43057,
+          "register_count": 694,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": [
+            "TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "138ca6d7f419c82c849f85559a2b13295fbeb0e12984bf274a32218a7f58d625",
+          "size_bytes": 43059,
+          "register_count": 694,
+          "updated_at": "2026-11-27T12:59:49+00:00",
+          "sources": [
+            "TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "a208c5c54782ee07e7abc611ccb7b2951d90232b35988268df017573926dfdac",
+          "size_bytes": 43059,
+          "register_count": 694,
+          "updated_at": "2026-12-08T15:08:38+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/COM_Sungrow_EMS300CP_Generic.ini": {
+      "file": "WebdynSun/COM_Sungrow_EMS300CP_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f58282151ab213619ae622b3688a9f29cac1025214b1ebeeba99e4e189480a09",
+      "size_bytes": 32883,
+      "register_count": 694,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f58282151ab213619ae622b3688a9f29cac1025214b1ebeeba99e4e189480a09",
+          "size_bytes": 32883,
+          "register_count": 694,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": [
+            "TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

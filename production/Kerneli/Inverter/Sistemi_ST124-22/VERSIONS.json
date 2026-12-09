@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kerneli",
+  "category": "Inverter",
+  "range": "Sistemi_ST124-22",
+  "updated_at": "2026-12-09T21:34:42+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Kerneli_Sistemi_ST124-22_Generic.csv": {
+      "file": "WebdynSunPM/INV_Kerneli_Sistemi_ST124-22_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "1889eaf5d2f0612faf77710e1a6c646b1a9d9d49a120cbf4f17b5d7953ab4111",
+      "size_bytes": 26152,
+      "register_count": 324,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1889eaf5d2f0612faf77710e1a6c646b1a9d9d49a120cbf4f17b5d7953ab4111",
+          "size_bytes": 26152,
+          "register_count": 324,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Kerneli_Sistemi_ST124-22_Generic.ini": {
+      "file": "WebdynSun/INV_Kerneli_Sistemi_ST124-22_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b6b405b3c25e010adc57be098b79f40640a0b9bd37e8e8a4e05b376d16b381f4",
+      "size_bytes": 21718,
+      "register_count": 324,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b6b405b3c25e010adc57be098b79f40640a0b9bd37e8e8a4e05b376d16b381f4",
+          "size_bytes": 21718,
+          "register_count": 324,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

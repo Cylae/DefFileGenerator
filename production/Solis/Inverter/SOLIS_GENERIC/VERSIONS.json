@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Solis",
+  "category": "Inverter",
+  "range": "SOLIS_GENERIC",
+  "updated_at": "2026-12-09T21:34:49+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Solis_SOLIS_GENERIC_Generic.csv": {
+      "file": "WebdynSunPM/INV_Solis_SOLIS_GENERIC_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.2",
+      "sha256": "c5aab6e2cd31b53cf9b8d8a7db3195025d932ef24f552b361a2e509db7b631d1",
+      "size_bytes": 41667,
+      "register_count": 690,
+      "updated_at": "2026-12-08T15:08:38+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "aa11c281b2bb04aca8a28a7a9b0e94f965a79c01cb26d141ba0650a51cafaf8a",
+          "size_bytes": 41678,
+          "register_count": 690,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "a545b5e7adb7665d5b697329ed0774855594b0e50beeb0b41b33a934d6e0aed3",
+          "size_bytes": 41671,
+          "register_count": 690,
+          "updated_at": "2026-11-27T12:59:49+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "c5aab6e2cd31b53cf9b8d8a7db3195025d932ef24f552b361a2e509db7b631d1",
+          "size_bytes": 41667,
+          "register_count": 690,
+          "updated_at": "2026-12-08T15:08:38+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Solis_SOLIS_GENERIC_Generic.ini": {
+      "file": "WebdynSun/INV_Solis_SOLIS_GENERIC_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.3",
+      "sha256": "d273c7a1a1811e4db7093ba231473d66d0a6f409830019f1c8f627fb79965cd6",
+      "size_bytes": 33527,
+      "register_count": 690,
+      "updated_at": "2026-12-08T15:08:38+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e67ffdc1f7379f8fe28ac33ff08a60d54bdfa134539e1b9c92f9d59593dbf3ce",
+          "size_bytes": 33532,
+          "register_count": 690,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f50f612ad05fa5e8623736b81c21908810b3f7de9cddea99845653539205a3db",
+          "size_bytes": 33525,
+          "register_count": 690,
+          "updated_at": "2026-11-27T12:59:49+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "0ec3d57a2da10f748c649c376bc993b8d1c1d1d564926596378547ee074e365f",
+          "size_bytes": 33527,
+          "register_count": 690,
+          "updated_at": "2026-12-05T11:45:36+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "d273c7a1a1811e4db7093ba231473d66d0a6f409830019f1c8f627fb79965cd6",
+          "size_bytes": 33527,
+          "register_count": 690,
+          "updated_at": "2026-12-08T15:08:38+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

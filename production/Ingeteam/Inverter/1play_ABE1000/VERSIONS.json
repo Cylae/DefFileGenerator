@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ingeteam",
+  "category": "Inverter",
+  "range": "1play_ABE1000",
+  "updated_at": "2026-12-09T21:34:40+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Ingeteam_1play_ABE1000_Generic.csv": {
+      "file": "WebdynSunPM/INV_Ingeteam_1play_ABE1000_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f1011e70bee84b302eae60f2edf12aca9e4be9a1c280a5ec606093b92177ddd1",
+      "size_bytes": 3009,
+      "register_count": 45,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f1011e70bee84b302eae60f2edf12aca9e4be9a1c280a5ec606093b92177ddd1",
+          "size_bytes": 3009,
+          "register_count": 45,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Ingeteam_1play_ABE1000_Generic.ini": {
+      "file": "WebdynSun/INV_Ingeteam_1play_ABE1000_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "02c369437988253ed2b2675de8a8f893c9be6cb376eff8562e8b728bf482f398",
+      "size_bytes": 2588,
+      "register_count": 45,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "02c369437988253ed2b2675de8a8f893c9be6cb376eff8562e8b728bf482f398",
+          "size_bytes": 2588,
+          "register_count": 45,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

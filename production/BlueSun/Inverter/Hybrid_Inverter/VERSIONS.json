@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "BlueSun",
+  "category": "Inverter",
+  "range": "Hybrid_Inverter",
+  "updated_at": "2026-12-09T21:34:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_BlueSun_Hybrid_Inverter_Generic.csv": {
+      "file": "WebdynSunPM/INV_BlueSun_Hybrid_Inverter_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "70e48e93be436158186185f89d65130cd3bd808dc51777209665d403d83af3c5",
+      "size_bytes": 437,
+      "register_count": 6,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "70e48e93be436158186185f89d65130cd3bd808dc51777209665d403d83af3c5",
+          "size_bytes": 437,
+          "register_count": 6,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_BlueSun_Hybrid_Inverter_Generic.ini": {
+      "file": "WebdynSun/INV_BlueSun_Hybrid_Inverter_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d0f14e5e553f4e60c80a7be7c43c6b9e3a484371018edb99ba3c4a59500eba33",
+      "size_bytes": 714,
+      "register_count": 6,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d0f14e5e553f4e60c80a7be7c43c6b9e3a484371018edb99ba3c4a59500eba33",
+          "size_bytes": 714,
+          "register_count": 6,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

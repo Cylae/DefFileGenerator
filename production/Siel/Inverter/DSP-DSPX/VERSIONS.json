@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Siel",
+  "category": "Inverter",
+  "range": "DSP-DSPX",
+  "updated_at": "2026-12-09T21:34:46+00:00",
+  "sources": [
+    {
+      "filename": "IV346E REV10 D Instruction Manual SOLEIL DSPX.pdf",
+      "size_bytes": 4318078,
+      "sha256": "18e5c02770225bb58c1f48945a7238ff88b81323777c4d692db8ba67989ce826"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Siel_DSP-DSPX_Generic.csv": {
+      "file": "WebdynSunPM/INV_Siel_DSP-DSPX_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9abc5da78f27b0766c34265bf57a98a411dd3d12c0407025cc54376cf71ba126",
+      "size_bytes": 1903,
+      "register_count": 42,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [
+        "IV346E REV10 D Instruction Manual SOLEIL DSPX.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9abc5da78f27b0766c34265bf57a98a411dd3d12c0407025cc54376cf71ba126",
+          "size_bytes": 1903,
+          "register_count": 42,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": [
+            "IV346E REV10 D Instruction Manual SOLEIL DSPX.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Siel_DSP-DSPX_Generic.ini": {
+      "file": "WebdynSun/INV_Siel_DSP-DSPX_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "530e1a462757745a4354f84a2930b77f136474bb53f6a0ea84ab390a5d764e5d",
+      "size_bytes": 1620,
+      "register_count": 42,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [
+        "IV346E REV10 D Instruction Manual SOLEIL DSPX.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "530e1a462757745a4354f84a2930b77f136474bb53f6a0ea84ab390a5d764e5d",
+          "size_bytes": 1620,
+          "register_count": 42,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": [
+            "IV346E REV10 D Instruction Manual SOLEIL DSPX.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

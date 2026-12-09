@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "DeltaOhm",
+  "category": "Sensor",
+  "range": "LP_PYRA",
+  "updated_at": "2026-12-09T21:34:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_DeltaOhm_LP_PYRA_Generic.csv": {
+      "file": "WebdynSunPM/SEN_DeltaOhm_LP_PYRA_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "0e5e401ab64da1dd2c0d9c92710f0131862a8a3e99000c70fe94868d08b78313",
+      "size_bytes": 439,
+      "register_count": 6,
+      "updated_at": "2026-11-27T12:59:44+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2208d0d37ea356065690f9fb63833c07e0303389fe084d0ae9cffbdb25633ef8",
+          "size_bytes": 446,
+          "register_count": 6,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "0e5e401ab64da1dd2c0d9c92710f0131862a8a3e99000c70fe94868d08b78313",
+          "size_bytes": 439,
+          "register_count": 6,
+          "updated_at": "2026-11-27T12:59:44+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_DeltaOhm_LP_PYRA_Generic.ini": {
+      "file": "WebdynSun/SEN_DeltaOhm_LP_PYRA_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "73eddaa8430411ac0cfa4a7accdf3e846fb1f976f15683da3bf0ccc645778de6",
+      "size_bytes": 654,
+      "register_count": 6,
+      "updated_at": "2026-11-27T12:59:44+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e0e26d16c0aad6444425ab7e802bb2067090aff02fd53084c2ceaaebe042d6ac",
+          "size_bytes": 661,
+          "register_count": 6,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "73eddaa8430411ac0cfa4a7accdf3e846fb1f976f15683da3bf0ccc645778de6",
+          "size_bytes": 654,
+          "register_count": 6,
+          "updated_at": "2026-11-27T12:59:44+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

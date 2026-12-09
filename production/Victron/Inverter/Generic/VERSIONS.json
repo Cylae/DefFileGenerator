@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Victron",
+  "category": "Inverter",
+  "range": "Generic",
+  "updated_at": "2026-12-09T21:34:50+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Victron_Generic_Generic.csv": {
+      "file": "WebdynSunPM/INV_Victron_Generic_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e64e002d9f1c9a402da8f2cb07f0546f991dae8b04e1329b1367614eda77f31a",
+      "size_bytes": 739,
+      "register_count": 12,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e64e002d9f1c9a402da8f2cb07f0546f991dae8b04e1329b1367614eda77f31a",
+          "size_bytes": 739,
+          "register_count": 12,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Victron_Generic_Generic.ini": {
+      "file": "WebdynSun/INV_Victron_Generic_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "62fc1c9a6c6d6b0fa0feb8955cc6ebaa61cf7c733aeb078f2c07ccc9c9d09168",
+      "size_bytes": 1105,
+      "register_count": 12,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "62fc1c9a6c6d6b0fa0feb8955cc6ebaa61cf7c733aeb078f2c07ccc9c9d09168",
+          "size_bytes": 1105,
+          "register_count": 12,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

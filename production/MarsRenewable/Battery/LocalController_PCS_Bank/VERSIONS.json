@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "MarsRenewable",
+  "category": "Battery",
+  "range": "LocalController_PCS_Bank",
+  "updated_at": "2026-12-09T21:34:43+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_MarsRenewable_LocalController_PCS_Bank_Generic.csv": {
+      "file": "WebdynSunPM/BAT_MarsRenewable_LocalController_PCS_Bank_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b38540e6ec98caa1a74c08a396b1426ef60848b3dc88ae96a35754214c2dfe3f",
+      "size_bytes": 5623,
+      "register_count": 80,
+      "updated_at": "2026-12-08T11:28:46+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b38540e6ec98caa1a74c08a396b1426ef60848b3dc88ae96a35754214c2dfe3f",
+          "size_bytes": 5623,
+          "register_count": 80,
+          "updated_at": "2026-12-08T11:28:46+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_MarsRenewable_LocalController_PCS_Bank_Generic.ini": {
+      "file": "WebdynSun/BAT_MarsRenewable_LocalController_PCS_Bank_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "452253e0e202f0bb5f7bc1e421372798efa200cb4ffd6c0b81486a5e646c11e8",
+      "size_bytes": 4665,
+      "register_count": 80,
+      "updated_at": "2026-12-08T11:28:46+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "452253e0e202f0bb5f7bc1e421372798efa200cb4ffd6c0b81486a5e646c11e8",
+          "size_bytes": 4665,
+          "register_count": 80,
+          "updated_at": "2026-12-08T11:28:46+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Webdyn",
+  "category": "Sensor",
+  "range": "RK100-01",
+  "updated_at": "2026-12-09T21:34:50+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Webdyn_RK100-01_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Webdyn_RK100-01_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9e38f321d2a544acab0a5cba5c51674fad9491c651b43b522eeb5f75e3843861",
+      "size_bytes": 157,
+      "register_count": 2,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9e38f321d2a544acab0a5cba5c51674fad9491c651b43b522eeb5f75e3843861",
+          "size_bytes": 157,
+          "register_count": 2,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Webdyn_RK100-01_Generic.ini": {
+      "file": "WebdynSun/SEN_Webdyn_RK100-01_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "7653937b168b187f6b735d535fc845739d9b88c5e373ab211d0fb24ba1d6cd59",
+      "size_bytes": 431,
+      "register_count": 2,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7653937b168b187f6b735d535fc845739d9b88c5e373ab211d0fb24ba1d6cd59",
+          "size_bytes": 431,
+          "register_count": 2,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

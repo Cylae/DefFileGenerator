@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Socomec",
+  "category": "Inverter",
+  "range": "Modbus_P100TR",
+  "updated_at": "2026-12-09T21:34:47+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Socomec_Modbus_P100TR_Generic.csv": {
+      "file": "WebdynSunPM/INV_Socomec_Modbus_P100TR_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0908f6e07343268df4712fb37ca6c66666e8c164ca4c5d50d9c42536a09b8aa1",
+      "size_bytes": 15374,
+      "register_count": 246,
+      "updated_at": "2026-11-26T09:21:01+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0908f6e07343268df4712fb37ca6c66666e8c164ca4c5d50d9c42536a09b8aa1",
+          "size_bytes": 15374,
+          "register_count": 246,
+          "updated_at": "2026-11-26T09:21:01+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Socomec_Modbus_P100TR_Generic.ini": {
+      "file": "WebdynSun/INV_Socomec_Modbus_P100TR_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e36e65e2eb4b9867c32b5bc97560050d284206b6112521d66ffe3d30d553f2a3",
+      "size_bytes": 12456,
+      "register_count": 246,
+      "updated_at": "2026-11-26T09:21:01+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e36e65e2eb4b9867c32b5bc97560050d284206b6112521d66ffe3d30d553f2a3",
+          "size_bytes": 12456,
+          "register_count": 246,
+          "updated_at": "2026-11-26T09:21:01+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

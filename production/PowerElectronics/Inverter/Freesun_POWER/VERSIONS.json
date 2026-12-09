@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "PowerElectronics",
+  "category": "Inverter",
+  "range": "Freesun_POWER",
+  "updated_at": "2026-12-09T21:34:44+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_PowerElectronics_Freesun_POWER_Generic.csv": {
+      "file": "WebdynSunPM/INV_PowerElectronics_Freesun_POWER_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.2",
+      "sha256": "c90cbdaa225159c548d0217bf03b084f6838afc8283567d891a6d6843dfff9a4",
+      "size_bytes": 15202,
+      "register_count": 246,
+      "updated_at": "2026-12-08T15:09:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "468514488f5921f7e5bb4edb7910bc8890f19c80ccfc7fc09fb72351a70ef3c5",
+          "size_bytes": 15412,
+          "register_count": 246,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "5a6e00a944ee751131d82ccbca23c66d0c1b8a4bf1d905d63944a53a8fe75d9b",
+          "size_bytes": 15220,
+          "register_count": 246,
+          "updated_at": "2026-11-27T12:59:48+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "c90cbdaa225159c548d0217bf03b084f6838afc8283567d891a6d6843dfff9a4",
+          "size_bytes": 15202,
+          "register_count": 246,
+          "updated_at": "2026-12-08T15:09:11+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_PowerElectronics_Freesun_POWER_Generic.ini": {
+      "file": "WebdynSun/INV_PowerElectronics_Freesun_POWER_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "c6a0b56ec1daf1c3a5ace47c0b47afffc62ddcb22cb1b01829464fd2acb642a4",
+      "size_bytes": 13366,
+      "register_count": 246,
+      "updated_at": "2026-11-27T12:59:48+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "594699f34372632dd52a062d93f828719e7d70a2925b52b6c67110fc9d6c2ccc",
+          "size_bytes": 13558,
+          "register_count": 246,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "c6a0b56ec1daf1c3a5ace47c0b47afffc62ddcb22cb1b01829464fd2acb642a4",
+          "size_bytes": 13366,
+          "register_count": 246,
+          "updated_at": "2026-11-27T12:59:48+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

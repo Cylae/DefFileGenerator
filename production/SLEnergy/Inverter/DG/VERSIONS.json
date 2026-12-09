@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SLEnergy",
+  "category": "Inverter",
+  "range": "DG",
+  "updated_at": "2026-12-09T21:34:46+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SLEnergy_DG_Generic.csv": {
+      "file": "WebdynSunPM/INV_SLEnergy_DG_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e13a85244936bb1264bf6917304da5dba74d58483fbc0fb6059b152e1edff60a",
+      "size_bytes": 41642,
+      "register_count": 615,
+      "updated_at": "2026-11-26T09:21:01+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e13a85244936bb1264bf6917304da5dba74d58483fbc0fb6059b152e1edff60a",
+          "size_bytes": 41642,
+          "register_count": 615,
+          "updated_at": "2026-11-26T09:21:01+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SLEnergy_DG_Generic.ini": {
+      "file": "WebdynSun/INV_SLEnergy_DG_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d77ecb8ac185c5dd692993789ffd9038cdcf381285268baa8b8564e462f0a620",
+      "size_bytes": 34106,
+      "register_count": 615,
+      "updated_at": "2026-11-26T09:21:01+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d77ecb8ac185c5dd692993789ffd9038cdcf381285268baa8b8564e462f0a620",
+          "size_bytes": 34106,
+          "register_count": 615,
+          "updated_at": "2026-11-26T09:21:01+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

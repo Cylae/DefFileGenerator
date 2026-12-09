@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kostal",
+  "category": "Inverter",
+  "range": "Modbus",
+  "updated_at": "2026-12-09T21:34:42+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Kostal_Modbus_Generic.csv": {
+      "file": "WebdynSunPM/INV_Kostal_Modbus_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "317b3d3885834819e5e899277fd36beae90e6ad67dfcb12bea2f9b14129574ce",
+      "size_bytes": 5211,
+      "register_count": 94,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "317b3d3885834819e5e899277fd36beae90e6ad67dfcb12bea2f9b14129574ce",
+          "size_bytes": 5211,
+          "register_count": 94,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Kostal_Modbus_Generic.ini": {
+      "file": "WebdynSun/INV_Kostal_Modbus_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9d636d5057db16213df45f2a1cef42ab1f37ab61570087365e4337601e0abf25",
+      "size_bytes": 4898,
+      "register_count": 94,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9d636d5057db16213df45f2a1cef42ab1f37ab61570087365e4337601e0abf25",
+          "size_bytes": 4898,
+          "register_count": 94,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "category": "Meter",
+  "range": "M2M",
+  "updated_at": "2026-12-09T21:34:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_ABB_M2M_Generic.csv": {
+      "file": "WebdynSunPM/MET_ABB_M2M_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "2e0b08811d913799739ac22115d6b2761e5dc7b378f322c9752abb11cc1ab2bd",
+      "size_bytes": 8442,
+      "register_count": 126,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2e0b08811d913799739ac22115d6b2761e5dc7b378f322c9752abb11cc1ab2bd",
+          "size_bytes": 8442,
+          "register_count": 126,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_ABB_M2M_Generic.ini": {
+      "file": "WebdynSun/MET_ABB_M2M_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "38190feac2da3b257e8cfd0cf73968452352e1f94224e72b9f093a73747f2e86",
+      "size_bytes": 7419,
+      "register_count": 126,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "38190feac2da3b257e8cfd0cf73968452352e1f94224e72b9f093a73747f2e86",
+          "size_bytes": 7419,
+          "register_count": 126,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

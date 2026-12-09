@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "MCI",
+  "category": "Other",
+  "range": "contax_d",
+  "updated_at": "2026-12-09T21:34:43+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_MCI_contax_d_Generic.csv": {
+      "file": "WebdynSunPM/OTH_MCI_contax_d_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "fac69c8ddb0b1daac245d1d49692329f163727136c73cf580c0877c10368445e",
+      "size_bytes": 2196,
+      "register_count": 36,
+      "updated_at": "2026-11-27T12:59:48+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8dad6e6c3b808668fc550d0321eb8afbe4b6110cfc4039d18299103b24af7c34",
+          "size_bytes": 2232,
+          "register_count": 36,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "fac69c8ddb0b1daac245d1d49692329f163727136c73cf580c0877c10368445e",
+          "size_bytes": 2196,
+          "register_count": 36,
+          "updated_at": "2026-11-27T12:59:48+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_MCI_contax_d_Generic.ini": {
+      "file": "WebdynSun/OTH_MCI_contax_d_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "79729be7e32d7c0c3fc79a7e3c4d2c4cf16e4f16aeb8315357cbee1442f2f75b",
+      "size_bytes": 2682,
+      "register_count": 36,
+      "updated_at": "2026-11-27T12:59:48+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c10de874c0cd8a431c5901bfb34915a5afaa3dab8eec94efa5148502ada2d9e7",
+          "size_bytes": 2718,
+          "register_count": 36,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "79729be7e32d7c0c3fc79a7e3c4d2c4cf16e4f16aeb8315357cbee1442f2f75b",
+          "size_bytes": 2682,
+          "register_count": 36,
+          "updated_at": "2026-11-27T12:59:48+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

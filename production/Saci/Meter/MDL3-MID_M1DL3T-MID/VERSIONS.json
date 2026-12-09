@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Saci",
+  "category": "Meter",
+  "range": "MDL3-MID_M1DL3T-MID",
+  "updated_at": "2026-12-09T21:34:44+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Saci_MDL3-MID_M1DL3T-MID_Generic.csv": {
+      "file": "WebdynSunPM/MET_Saci_MDL3-MID_M1DL3T-MID_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "3793530609c12fb110ee4c3796922d8503462321d3bee1dc661edbc7a3279043",
+      "size_bytes": 5487,
+      "register_count": 86,
+      "updated_at": "2026-12-08T15:09:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "68f92ba27671d73f43949d1a0a9a385639bebd8f810576cbedad4ab574b82ee7",
+          "size_bytes": 5505,
+          "register_count": 86,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "3793530609c12fb110ee4c3796922d8503462321d3bee1dc661edbc7a3279043",
+          "size_bytes": 5487,
+          "register_count": 86,
+          "updated_at": "2026-12-08T15:09:11+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Saci_MDL3-MID_M1DL3T-MID_Generic.ini": {
+      "file": "WebdynSun/MET_Saci_MDL3-MID_M1DL3T-MID_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "80e9c25b00707f455540ae14484466eac57e560ab8375cc6e98ae6e2a5c31360",
+      "size_bytes": 5156,
+      "register_count": 84,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "80e9c25b00707f455540ae14484466eac57e560ab8375cc6e98ae6e2a5c31360",
+          "size_bytes": 5156,
+          "register_count": 84,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

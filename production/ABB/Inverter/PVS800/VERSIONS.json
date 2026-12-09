@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "category": "Inverter",
+  "range": "PVS800",
+  "updated_at": "2026-12-09T21:34:33+00:00",
+  "sources": [
+    {
+      "filename": "PVS800-57B - Manuel firmware(table modbus).pdf",
+      "size_bytes": 3569543,
+      "sha256": "46924a54d5b52325a02fe3f7b1ff53e90ca2c65c3cd508e109183e6b01d86d29"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_ABB_PVS800_Generic.csv": {
+      "file": "WebdynSunPM/INV_ABB_PVS800_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "e1dfba6c76ce53ee67297aaa436d456d4fd61307a5402ccc2895b1f0c0d7196a",
+      "size_bytes": 243139,
+      "register_count": 3977,
+      "updated_at": "2026-11-27T12:59:43+00:00",
+      "sources": [
+        "PVS800-57B - Manuel firmware(table modbus).pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3f4291620e25c7c97f30a5df5fd4341b20854758f020f2b2257aa993239404af",
+          "size_bytes": 245679,
+          "register_count": 3977,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": [
+            "PVS800-57B - Manuel firmware(table modbus).pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e1dfba6c76ce53ee67297aaa436d456d4fd61307a5402ccc2895b1f0c0d7196a",
+          "size_bytes": 243139,
+          "register_count": 3977,
+          "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": [
+            "PVS800-57B - Manuel firmware(table modbus).pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_PVS800_Generic.ini": {
+      "file": "WebdynSun/INV_ABB_PVS800_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "9be8ca298e29b5f2c4ac65183a4b63097970f4f3b3d2ea87dabab4c38f657788",
+      "size_bytes": 254615,
+      "register_count": 3977,
+      "updated_at": "2026-11-27T12:59:43+00:00",
+      "sources": [
+        "PVS800-57B - Manuel firmware(table modbus).pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a67467b4c2c6a76da6b7fb9be367fdcc3948a28c44c4f54ada845ff9206ed2f8",
+          "size_bytes": 257155,
+          "register_count": 3977,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": [
+            "PVS800-57B - Manuel firmware(table modbus).pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "9be8ca298e29b5f2c4ac65183a4b63097970f4f3b3d2ea87dabab4c38f657788",
+          "size_bytes": 254615,
+          "register_count": 3977,
+          "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": [
+            "PVS800-57B - Manuel firmware(table modbus).pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

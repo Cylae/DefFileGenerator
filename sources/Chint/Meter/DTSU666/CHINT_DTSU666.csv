@@ -1,0 +1,49 @@
+Modbus;Meter;CHINT;DTSU666;
+1;3;0;I16;;Software version;;1;0;;4
+2;3;3;I16;;Wiring mode (0=3P4W, 1=3P3W);;1;0;;1
+3;3;6;I16;;Current transformer ratio IrAt;;1;0;;1
+4;3;7;I16;;Voltage transformer ratio UrAt;;0.1;0;;1
+5;3;10;I16;;Display scroll time;;1;0;s;1
+6;3;11;I16;;Backlight time (0=always on);;1;0;min;1
+7;3;44;I16;;Protocol parity selection;;1;0;;1
+8;3;45;I16;;Baudrate;;1;0;;1
+9;3;46;I16;;Modbus address;;1;0;;1
+10;3;4126;F32;;Forward active energy total;;1;0;kWh;4
+11;3;4128;F32;;Forward active energy phase A;;1;0;kWh;4
+12;3;4130;F32;;Forward active energy phase B;;1;0;kWh;4
+13;3;4132;F32;;Forward active energy phase C;;1;0;kWh;4
+14;3;4134;F32;;Forward active energy net;;1;0;kWh;4
+15;3;4136;F32;;Reverse active energy total;;1;0;kWh;4
+16;3;4138;F32;;Reverse active energy phase A;;1;0;kWh;4
+17;3;4140;F32;;Reverse active energy phase B;;1;0;kWh;4
+18;3;4142;F32;;Reverse active energy phase C;;1;0;kWh;4
+19;3;4144;F32;;Reverse active energy net;;1;0;kWh;4
+20;3;8192;F32;;Line voltage Uab;;1;0;V;4
+21;3;8194;F32;;Line voltage Ubc;;1;0;V;4
+22;3;8196;F32;;Line voltage Uca;;1;0;V;4
+23;3;8198;F32;;Phase voltage Ua;;1;0;V;4
+24;3;8200;F32;;Phase voltage Ub;;1;0;V;4
+25;3;8202;F32;;Phase voltage Uc;;1;0;V;4
+26;3;8204;F32;;Phase current Ia;;1;0;A;4
+27;3;8206;F32;;Phase current Ib;;1;0;A;4
+28;3;8208;F32;;Phase current Ic;;1;0;A;4
+29;3;8210;F32;;Combined active power;ActivePowSumkW;1;0;kW;4
+30;3;8212;F32;;Phase A active power;ActivePow1kW;1;0;kW;4
+31;3;8214;F32;;Phase B active power;ActivePow2kW;1;0;kW;4
+32;3;8216;F32;;Phase C active power;ActivePow3kW;1;0;kW;4
+33;3;8218;F32;;Combined reactive power;;1;0;kvar;4
+34;3;8220;F32;;Phase A reactive power;;1;0;kvar;4
+35;3;8222;F32;;Phase B reactive power;;1;0;kvar;4
+36;3;8224;F32;;Phase C reactive power;;1;0;kvar;4
+37;3;8234;F32;;Combined power factor;;1;0;;4
+38;3;8236;F32;;Phase A power factor;;1;0;;4
+39;3;8238;F32;;Phase B power factor;;1;0;;4
+40;3;8240;F32;;Phase C power factor;;1;0;;4
+41;3;8260;F32;;Frequency;;1;0;Hz;4
+42;3;8272;F32;;DmPt (Total active power demand);;1;0;;4
+43;3;16414;F32;;ImpEp (positive active total energy);;1;0;;4
+44;3;16424;F32;;ExpEp (current) negative active total energy;;1;0;;4
+45;3;16434;F32;;Q1Eq (quadrant I reactive total energy);;1;0;;4
+46;3;16444;F32;;Q2Eq (quadrant II reactive total energy);;1;0;;4
+47;3;16454;F32;;Q3Eq (quadrant III reactive total energy);;1;0;;4
+48;3;16464;F32;;Q4Eq 5(quadrant IV reactive total energy);;1;0;;4

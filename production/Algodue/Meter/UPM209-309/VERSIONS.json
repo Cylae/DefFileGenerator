@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Algodue",
+  "category": "Meter",
+  "range": "UPM209-309",
+  "updated_at": "2026-12-09T21:34:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Algodue_UPM209-309_Generic.csv": {
+      "file": "WebdynSunPM/MET_Algodue_UPM209-309_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9ba8addc21ca94eac8527fd37837a7cb7982ce1b60a3f2cf9f0a7dbececa23c8",
+      "size_bytes": 6388,
+      "register_count": 98,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9ba8addc21ca94eac8527fd37837a7cb7982ce1b60a3f2cf9f0a7dbececa23c8",
+          "size_bytes": 6388,
+          "register_count": 98,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Algodue_UPM209-309_Generic.ini": {
+      "file": "WebdynSun/MET_Algodue_UPM209-309_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a8cd5f8512733259a4569936c62d323b4225226bd6f2cb1e7475c2f79bd20fbe",
+      "size_bytes": 5366,
+      "register_count": 98,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a8cd5f8512733259a4569936c62d323b4225226bd6f2cb1e7475c2f79bd20fbe",
+          "size_bytes": 5366,
+          "register_count": 98,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

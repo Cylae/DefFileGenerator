@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Jema",
+  "category": "Inverter",
+  "range": "IFX3_1050",
+  "updated_at": "2026-12-09T21:34:41+00:00",
+  "sources": [
+    {
+      "filename": "(Pour des onduleurs IFX3 1050) JAE7151-IFX1050 table de communication FR RevD.pdf",
+      "size_bytes": 274608,
+      "sha256": "31dc5651946ed4cd00414fa3131dbd04640e4163a2f499d81ed5142ef62f3e6c"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Jema_IFX3_1050_Generic.csv": {
+      "file": "WebdynSunPM/INV_Jema_IFX3_1050_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "8a2f8c4421f13ef4de4dea40acf96a233428f295053e092eff3de3887c0ce5ea",
+      "size_bytes": 4370,
+      "register_count": 66,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [
+        "(Pour des onduleurs IFX3 1050) JAE7151-IFX1050 table de communication FR RevD.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8a2f8c4421f13ef4de4dea40acf96a233428f295053e092eff3de3887c0ce5ea",
+          "size_bytes": 4370,
+          "register_count": 66,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "(Pour des onduleurs IFX3 1050) JAE7151-IFX1050 table de communication FR RevD.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Jema_IFX3_1050_Generic.ini": {
+      "file": "WebdynSun/INV_Jema_IFX3_1050_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e6047301cb78b61322708a51690b7f67b64c97d59de4048d38f7a41285af7853",
+      "size_bytes": 4549,
+      "register_count": 66,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [
+        "(Pour des onduleurs IFX3 1050) JAE7151-IFX1050 table de communication FR RevD.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e6047301cb78b61322708a51690b7f67b64c97d59de4048d38f7a41285af7853",
+          "size_bytes": 4549,
+          "register_count": 66,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "(Pour des onduleurs IFX3 1050) JAE7151-IFX1050 table de communication FR RevD.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

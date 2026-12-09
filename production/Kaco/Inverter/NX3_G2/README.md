@@ -1,0 +1,14 @@
+# Kaco NX3_G2
+
+[Inverter catalog](../README.md) · [File versions](./VERSIONS.json)
+
+## Definition files
+
+| File | Version | Registers / variables |
+|---|---:|---:|
+| [`WebdynSunPM/INV_Kaco_NX3_G2_Generic.csv`](./WebdynSunPM/INV_Kaco_NX3_G2_Generic.csv) | 1.0.0 | 458 |
+| [`WebdynSun/INV_Kaco_NX3_G2_Generic.ini`](./WebdynSun/INV_Kaco_NX3_G2_Generic.ini) | 1.0.0 | 458 |
+
+## Source documents
+
+- [`SUNSPEC_NX3_G2_G3_1xx_7xx.xlsx`](../../../../sources/Kaco/SUNSPEC_NX3_G2_G3_1xx_7xx.xlsx)

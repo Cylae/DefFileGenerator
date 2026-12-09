@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SofarSolar",
+  "category": "Inverter",
+  "range": "HYD_G3",
+  "updated_at": "2026-12-09T21:34:48+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SofarSolar_HYD_G3_Generic.csv": {
+      "file": "WebdynSunPM/INV_SofarSolar_HYD_G3_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "6b738f44bdcc2b953624d40c1f8c7405ea6d88a7904ae5c1dc86a1c12b02b276",
+      "size_bytes": 31765,
+      "register_count": 538,
+      "updated_at": "2026-12-08T15:08:38+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "19e227016cd9bb4263a43acb56ce28e23a1f2ca2b07d9df1e3b95d4d1dc00722",
+          "size_bytes": 31763,
+          "register_count": 538,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": [
+            "SOFAR HYD-3PH and SOFAR -G3 Modbus Protocol 2021-10-14_Client.xlsx",
+            "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP.pdf",
+            "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP_V1_07_EN.pdf",
+            "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.pdf",
+            "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "6b738f44bdcc2b953624d40c1f8c7405ea6d88a7904ae5c1dc86a1c12b02b276",
+          "size_bytes": 31765,
+          "register_count": 538,
+          "updated_at": "2026-12-08T15:08:38+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SofarSolar_HYD_G3_Generic.ini": {
+      "file": "WebdynSun/INV_SofarSolar_HYD_G3_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "c5e2e6fb54a8bccd9dfeec95e1e97dd790f035901d2cec63da1b61809dbba522",
+      "size_bytes": 25293,
+      "register_count": 536,
+      "updated_at": "2026-12-08T15:08:38+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6ed7b1513ab2a1080ddbe49b64250fd9baa4841b675aa3f4794909819e242daa",
+          "size_bytes": 25291,
+          "register_count": 536,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": [
+            "SOFAR HYD-3PH and SOFAR -G3 Modbus Protocol 2021-10-14_Client.xlsx",
+            "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP.pdf",
+            "SOFAR Modbus Protocol HYD 3...6K-ES and ME3000-SP_V1_07_EN.pdf",
+            "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.pdf",
+            "SOFAR Modbus Protocol HYD 5...20K-3PH and HYD3-6K-EP.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "c5e2e6fb54a8bccd9dfeec95e1e97dd790f035901d2cec63da1b61809dbba522",
+          "size_bytes": 25293,
+          "register_count": 536,
+          "updated_at": "2026-12-08T15:08:38+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

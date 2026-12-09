@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Monichek",
+  "category": "Other",
+  "range": "CombinerBox",
+  "updated_at": "2026-12-09T21:34:44+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Monichek_CombinerBox_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Monichek_CombinerBox_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c91677ee59a50f37daca7637d516135acaa69f862f9b040cf20ea84ad6eaadff",
+      "size_bytes": 38545,
+      "register_count": 524,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c91677ee59a50f37daca7637d516135acaa69f862f9b040cf20ea84ad6eaadff",
+          "size_bytes": 38545,
+          "register_count": 524,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Monichek_CombinerBox_Generic.ini": {
+      "file": "WebdynSun/OTH_Monichek_CombinerBox_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.3",
+      "sha256": "7cbac2eb2f88887f5e5bedf600414507f2f03c117b06b7e1f4129cb65cf31256",
+      "size_bytes": 31200,
+      "register_count": 524,
+      "updated_at": "2026-12-05T11:45:27+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8aae961505b7113906461b0418462e0dc71c9dea0df10888dbe067dd4db2f6d7",
+          "size_bytes": 31088,
+          "register_count": 524,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "7cbac2eb2f88887f5e5bedf600414507f2f03c117b06b7e1f4129cb65cf31256",
+          "size_bytes": 31200,
+          "register_count": 524,
+          "updated_at": "2026-12-04T14:37:40+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "8aae961505b7113906461b0418462e0dc71c9dea0df10888dbe067dd4db2f6d7",
+          "size_bytes": 31088,
+          "register_count": 524,
+          "updated_at": "2026-12-04T14:57:55+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "7cbac2eb2f88887f5e5bedf600414507f2f03c117b06b7e1f4129cb65cf31256",
+          "size_bytes": 31200,
+          "register_count": 524,
+          "updated_at": "2026-12-05T11:45:27+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

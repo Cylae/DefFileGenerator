@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Siel",
+  "category": "Other",
+  "range": "Nouveau_Feuille",
+  "updated_at": "2026-12-09T21:34:46+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Siel_Nouveau_Feuille_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Siel_Nouveau_Feuille_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "d5271efa459397b528f6d903cdf2c382359e75f95a6c947551a5fdf6395b7379",
+      "size_bytes": 690,
+      "register_count": 16,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d5271efa459397b528f6d903cdf2c382359e75f95a6c947551a5fdf6395b7379",
+          "size_bytes": 690,
+          "register_count": 16,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Siel_Nouveau_Feuille_Generic.ini": {
+      "file": "WebdynSun/OTH_Siel_Nouveau_Feuille_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "52f01ca670b45b1c13dcd4211d527c6ea5a3329888c8579393d81e3624be0178",
+      "size_bytes": 750,
+      "register_count": 16,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "52f01ca670b45b1c13dcd4211d527c6ea5a3329888c8579393d81e3624be0178",
+          "size_bytes": 750,
+          "register_count": 16,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

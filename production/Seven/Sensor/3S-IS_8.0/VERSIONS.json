@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Seven",
+  "category": "Sensor",
+  "range": "3S-IS_8.0",
+  "updated_at": "2026-12-09T21:34:45+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Seven_3S-IS_8.0_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Seven_3S-IS_8.0_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "49178de5624c7719b37fff3d9ce084902f845c3f70ac45fdaa9713de14ba3da0",
+      "size_bytes": 2894,
+      "register_count": 42,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "49178de5624c7719b37fff3d9ce084902f845c3f70ac45fdaa9713de14ba3da0",
+          "size_bytes": 2894,
+          "register_count": 42,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Seven_3S-IS_8.0_Generic.ini": {
+      "file": "WebdynSun/SEN_Seven_3S-IS_8.0_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "307ce0979bc342231a621a80fc33ae0aab3d4eb83888e1a247f0ab587b1ccf25",
+      "size_bytes": 2718,
+      "register_count": 42,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "307ce0979bc342231a621a80fc33ae0aab3d4eb83888e1a247f0ab587b1ccf25",
+          "size_bytes": 2718,
+          "register_count": 42,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

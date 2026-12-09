@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SESAutomation",
+  "category": "Sensor",
+  "range": "WT-485-PRO",
+  "updated_at": "2026-12-09T21:34:45+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_SESAutomation_WT-485-PRO_Generic.csv": {
+      "file": "WebdynSunPM/SEN_SESAutomation_WT-485-PRO_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e8fb124c33aa0231919d360b5cfc16c40b34eba0bf3810e9dc31677f1e5b7e48",
+      "size_bytes": 646,
+      "register_count": 10,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e8fb124c33aa0231919d360b5cfc16c40b34eba0bf3810e9dc31677f1e5b7e48",
+          "size_bytes": 646,
+          "register_count": 10,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_SESAutomation_WT-485-PRO_Generic.ini": {
+      "file": "WebdynSun/SEN_SESAutomation_WT-485-PRO_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1ae120c6c08b18cbb39b25991cf743c13c19e548cfe307255b06989c57c072f8",
+      "size_bytes": 886,
+      "register_count": 10,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1ae120c6c08b18cbb39b25991cf743c13c19e548cfe307255b06989c57c072f8",
+          "size_bytes": 886,
+          "register_count": 10,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

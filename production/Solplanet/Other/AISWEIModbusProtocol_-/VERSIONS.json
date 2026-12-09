@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Solplanet",
+  "category": "Other",
+  "range": "AISWEIModbusProtocol_-",
+  "updated_at": "2026-12-09T21:34:49+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Solplanet_AISWEIModbusProtocol_-_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Solplanet_AISWEIModbusProtocol_-_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "1ddb9e250df9a5cd0d21a3e266d28742c240ce4dc7caeecbb4b26572993d9f88",
+      "size_bytes": 36136,
+      "register_count": 577,
+      "updated_at": "2026-12-08T15:08:38+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c64daaaec725e11a3840f44451b1f343e31c680a06ed1382ad08f48cd16356f4",
+          "size_bytes": 36480,
+          "register_count": 577,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": [
+            "AISWEIModbusProtocol - V2.1.11(external)(1).xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "1ddb9e250df9a5cd0d21a3e266d28742c240ce4dc7caeecbb4b26572993d9f88",
+          "size_bytes": 36136,
+          "register_count": 577,
+          "updated_at": "2026-12-08T15:08:38+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Solplanet_AISWEIModbusProtocol_-_Generic.ini": {
+      "file": "WebdynSun/OTH_Solplanet_AISWEIModbusProtocol_-_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "fce8b18b688ba9808f282c18a9679c31a299ca43652a638c920b1f6dfe9f1e34",
+      "size_bytes": 29595,
+      "register_count": 577,
+      "updated_at": "2026-12-08T15:08:38+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0a8bd4dba618de3000588883bd93e9b17df742ea0e8754bc2af3a2eb7e317fb0",
+          "size_bytes": 29941,
+          "register_count": 577,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": [
+            "AISWEIModbusProtocol - V2.1.11(external)(1).xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "fce8b18b688ba9808f282c18a9679c31a299ca43652a638c920b1f6dfe9f1e34",
+          "size_bytes": 29595,
+          "register_count": 577,
+          "updated_at": "2026-12-08T15:08:38+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

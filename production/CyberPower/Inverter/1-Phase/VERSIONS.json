@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "CyberPower",
+  "category": "Inverter",
+  "range": "1-Phase",
+  "updated_at": "2026-12-09T21:34:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_CyberPower_1-Phase_Generic.csv": {
+      "file": "WebdynSunPM/INV_CyberPower_1-Phase_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "8b47280bd03378c5fab056ecda042672cb2d94e47cb5c90fa45c609114e8e652",
+      "size_bytes": 4952,
+      "register_count": 85,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8b47280bd03378c5fab056ecda042672cb2d94e47cb5c90fa45c609114e8e652",
+          "size_bytes": 4952,
+          "register_count": 85,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_CyberPower_1-Phase_Generic.ini": {
+      "file": "WebdynSun/INV_CyberPower_1-Phase_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8b42c8310f9331d433d1fabb038152f26e1645c62a99811a4db59bc3baedbff0",
+      "size_bytes": 3953,
+      "register_count": 85,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8b42c8310f9331d433d1fabb038152f26e1645c62a99811a4db59bc3baedbff0",
+          "size_bytes": 3953,
+          "register_count": 85,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

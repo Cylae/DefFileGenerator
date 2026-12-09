@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Growatt",
+  "category": "Inverter",
+  "range": "125kw",
+  "updated_at": "2026-12-09T21:34:38+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Growatt_125kw_Generic.csv": {
+      "file": "WebdynSunPM/INV_Growatt_125kw_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "ffd533aca7f6cc0988a3a018b940a74211e7af9b714e4b4d5cc7201bc89ace28",
+      "size_bytes": 10043,
+      "register_count": 156,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ffd533aca7f6cc0988a3a018b940a74211e7af9b714e4b4d5cc7201bc89ace28",
+          "size_bytes": 10043,
+          "register_count": 156,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Growatt_125kw_Generic.ini": {
+      "file": "WebdynSun/INV_Growatt_125kw_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3524ab1f21b3995f30d8bb7c867696708ca31a17f652efeb70a5a95347fbaad3",
+      "size_bytes": 7003,
+      "register_count": 156,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3524ab1f21b3995f30d8bb7c867696708ca31a17f652efeb70a5a95347fbaad3",
+          "size_bytes": 7003,
+          "register_count": 156,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

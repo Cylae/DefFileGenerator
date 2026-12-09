@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Growatt",
+  "category": "Inverter",
+  "range": "RTU_Protocol",
+  "updated_at": "2026-12-09T21:34:38+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Growatt_RTU_Protocol_Generic.csv": {
+      "file": "WebdynSunPM/INV_Growatt_RTU_Protocol_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "70ccc0483b4be40841833418aa2b4cc3736ffac9528714a29de9335e7b70ac55",
+      "size_bytes": 3366,
+      "register_count": 49,
+      "updated_at": "2026-12-08T15:08:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c0627ad9b3f3a0c1ba0f905f28036fb507107cf3feb703254d4145948c7850ad",
+          "size_bytes": 3396,
+          "register_count": 49,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "70ccc0483b4be40841833418aa2b4cc3736ffac9528714a29de9335e7b70ac55",
+          "size_bytes": 3366,
+          "register_count": 49,
+          "updated_at": "2026-12-08T15:08:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Growatt_RTU_Protocol_Generic.ini": {
+      "file": "WebdynSun/INV_Growatt_RTU_Protocol_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "3716e857c263b6049c27de2638a219bfc24b2b17cb83365b66ce2ee2c78f12aa",
+      "size_bytes": 3017,
+      "register_count": 49,
+      "updated_at": "2026-12-08T15:08:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "174eac45012b24e2324681720bde84cee3e09f172447f579cb4af2383589c805",
+          "size_bytes": 2974,
+          "register_count": 49,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "3716e857c263b6049c27de2638a219bfc24b2b17cb83365b66ce2ee2c78f12aa",
+          "size_bytes": 3017,
+          "register_count": 49,
+          "updated_at": "2026-12-08T15:08:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "MarsRenewable",
+  "category": "Other",
+  "range": "LocalController_AirCooling",
+  "updated_at": "2026-12-09T21:34:43+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_MarsRenewable_LocalController_AirCooling_Generic.csv": {
+      "file": "WebdynSunPM/OTH_MarsRenewable_LocalController_AirCooling_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4ba8b119e69f476a836a9ce6911d14a3768a39ef19d3908e39d1ba1cfd4291c5",
+      "size_bytes": 1131,
+      "register_count": 16,
+      "updated_at": "2026-12-08T11:28:46+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4ba8b119e69f476a836a9ce6911d14a3768a39ef19d3908e39d1ba1cfd4291c5",
+          "size_bytes": 1131,
+          "register_count": 16,
+          "updated_at": "2026-12-08T11:28:46+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_MarsRenewable_LocalController_AirCooling_Generic.ini": {
+      "file": "WebdynSun/OTH_MarsRenewable_LocalController_AirCooling_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "bcdadfc6c7e55d651d3f8e925f928ef4c45211286bf73871bd33f621fecbc20c",
+      "size_bytes": 1135,
+      "register_count": 16,
+      "updated_at": "2026-12-08T11:28:46+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bcdadfc6c7e55d651d3f8e925f928ef4c45211286bf73871bd33f621fecbc20c",
+          "size_bytes": 1135,
+          "register_count": 16,
+          "updated_at": "2026-12-08T11:28:46+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

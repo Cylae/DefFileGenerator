@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Huawei",
+  "category": "Inverter",
+  "range": "Modbus",
+  "updated_at": "2026-12-09T21:34:39+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Huawei_Modbus_Generic.csv": {
+      "file": "WebdynSunPM/INV_Huawei_Modbus_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "931e98849365e7c8d5eeaa91dcb888eefe716a4933f29f835cf32d0af06934bb",
+      "size_bytes": 24209,
+      "register_count": 322,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "931e98849365e7c8d5eeaa91dcb888eefe716a4933f29f835cf32d0af06934bb",
+          "size_bytes": 24209,
+          "register_count": 322,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Huawei_Modbus_Generic.ini": {
+      "file": "WebdynSun/INV_Huawei_Modbus_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "47a69984fbefbf43edaeb92aed7fbc759cf13817b6b4d6da9093c8dd1ceabf4a",
+      "size_bytes": 24575,
+      "register_count": 322,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "47a69984fbefbf43edaeb92aed7fbc759cf13817b6b4d6da9093c8dd1ceabf4a",
+          "size_bytes": 24575,
+          "register_count": 322,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

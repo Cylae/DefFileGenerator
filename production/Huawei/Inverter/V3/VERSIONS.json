@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Huawei",
+  "category": "Inverter",
+  "range": "V3",
+  "updated_at": "2026-12-09T21:34:40+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Huawei_V3_Generic.csv": {
+      "file": "WebdynSunPM/INV_Huawei_V3_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.2",
+      "sha256": "a0609ce0882481b126d720e3d29109ba36f84513eff3f8e9e65cf57ed3f02530",
+      "size_bytes": 12154,
+      "register_count": 182,
+      "updated_at": "2026-12-08T15:08:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ccbf9a24410f8ad063d457881facb0f1c012d457c037b6b284a4e9d287dd67eb",
+          "size_bytes": 12155,
+          "register_count": 182,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "253c3c1a454890dff794ea697f5c43d25273922f72b69a47521d39f01d15f481",
+          "size_bytes": 12155,
+          "register_count": 182,
+          "updated_at": "2026-11-27T12:59:46+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "a0609ce0882481b126d720e3d29109ba36f84513eff3f8e9e65cf57ed3f02530",
+          "size_bytes": 12154,
+          "register_count": 182,
+          "updated_at": "2026-12-08T15:08:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Huawei_V3_Generic.ini": {
+      "file": "WebdynSun/INV_Huawei_V3_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.2",
+      "sha256": "1d2efe1d59fa6eb8a1c3bbc5a99f7443827886fa0b087a17c0e4839249e05f07",
+      "size_bytes": 9867,
+      "register_count": 182,
+      "updated_at": "2026-12-08T15:08:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ca5d199f2aa360e4f0d3cb2ff20f891a0270fddbe94aa56423bb4adfefbbf169",
+          "size_bytes": 9755,
+          "register_count": 182,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "70213e03bca6d61322bdad06437e1cc9558d4ecc628806e34bc07d67f367f262",
+          "size_bytes": 9868,
+          "register_count": 182,
+          "updated_at": "2026-11-27T12:59:46+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "1d2efe1d59fa6eb8a1c3bbc5a99f7443827886fa0b087a17c0e4839249e05f07",
+          "size_bytes": 9867,
+          "register_count": 182,
+          "updated_at": "2026-12-08T15:08:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

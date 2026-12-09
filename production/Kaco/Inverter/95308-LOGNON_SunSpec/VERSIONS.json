@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kaco",
+  "category": "Inverter",
+  "range": "95308-LOGNON_SunSpec",
+  "updated_at": "2026-12-09T21:34:41+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Kaco_95308-LOGNON_SunSpec_Generic.csv": {
+      "file": "WebdynSunPM/INV_Kaco_95308-LOGNON_SunSpec_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.3",
+      "sha256": "95f1458d8e1facfb08a15d654fac51b4f4b5ae207769f2eb7af68c84b160b157",
+      "size_bytes": 49952,
+      "register_count": 928,
+      "updated_at": "2026-12-04T14:57:52+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bf605805b80bbd0390387fbf9ece97eecf6e4654d199c260da39cd32e8f4c46c",
+          "size_bytes": 50616,
+          "register_count": 928,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "95f1458d8e1facfb08a15d654fac51b4f4b5ae207769f2eb7af68c84b160b157",
+          "size_bytes": 49952,
+          "register_count": 928,
+          "updated_at": "2026-11-27T12:59:46+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "403ffc05cc09c4bcda5b010ca3f68433f7d1ea7de620facab969193a15d80d8f",
+          "size_bytes": 50232,
+          "register_count": 928,
+          "updated_at": "2026-12-04T14:37:33+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "95f1458d8e1facfb08a15d654fac51b4f4b5ae207769f2eb7af68c84b160b157",
+          "size_bytes": 49952,
+          "register_count": 928,
+          "updated_at": "2026-12-04T14:57:52+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Kaco_95308-LOGNON_SunSpec_Generic.ini": {
+      "file": "WebdynSun/INV_Kaco_95308-LOGNON_SunSpec_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.3",
+      "sha256": "6ddfc172739a69bafeb70119382006ac3876d9d4f865792301815a73ea9e86c0",
+      "size_bytes": 37053,
+      "register_count": 922,
+      "updated_at": "2026-12-04T14:57:52+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b4ca3d5ecaf4f1f22bc2dee9058193fccfd85a1b1f9ef0e81d10c47b8535af07",
+          "size_bytes": 37717,
+          "register_count": 922,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "6ddfc172739a69bafeb70119382006ac3876d9d4f865792301815a73ea9e86c0",
+          "size_bytes": 37053,
+          "register_count": 922,
+          "updated_at": "2026-11-27T12:59:46+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "48af1657df2aa4fb83be2d772f8b09582180938718530753ac64e68eb77911bd",
+          "size_bytes": 37333,
+          "register_count": 922,
+          "updated_at": "2026-12-04T14:37:33+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "6ddfc172739a69bafeb70119382006ac3876d9d4f865792301815a73ea9e86c0",
+          "size_bytes": 37053,
+          "register_count": 922,
+          "updated_at": "2026-12-04T14:57:52+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

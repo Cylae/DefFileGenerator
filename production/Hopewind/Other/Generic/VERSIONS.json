@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Hopewind",
+  "category": "Other",
+  "range": "Generic",
+  "updated_at": "2026-12-09T21:34:39+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Hopewind_Generic_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Hopewind_Generic_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "71ff1bf2845ed371c1f5d9a5f92a708481ce77df51660695d63531f6656c30f5",
+      "size_bytes": 5555,
+      "register_count": 78,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "71ff1bf2845ed371c1f5d9a5f92a708481ce77df51660695d63531f6656c30f5",
+          "size_bytes": 5555,
+          "register_count": 78,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Hopewind_Generic_Generic.ini": {
+      "file": "WebdynSun/OTH_Hopewind_Generic_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1b75ccdcc17a5d15605fc500b8131c7efaeb76cb034cb6f1a5fb26cee1adab11",
+      "size_bytes": 3852,
+      "register_count": 78,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1b75ccdcc17a5d15605fc500b8131c7efaeb76cb034cb6f1a5fb26cee1adab11",
+          "size_bytes": 3852,
+          "register_count": 78,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

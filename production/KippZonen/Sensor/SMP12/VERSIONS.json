@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "KippZonen",
+  "category": "Sensor",
+  "range": "SMP12",
+  "updated_at": "2026-12-09T21:34:42+00:00",
+  "sources": [
+    {
+      "filename": "cablageSMP.PNG",
+      "size_bytes": 50724,
+      "sha256": "8483e9863dfe19790431b6905470ed0b09f7ac2078b2c99243c54f73ebca722c"
+    },
+    {
+      "filename": "configModbusSMP.PNG",
+      "size_bytes": 14673,
+      "sha256": "43dd7118c058c379f6d3c408970789be4bfb2de0392001d284445ae8b46e9e85"
+    },
+    {
+      "filename": "Smart_Pyranometer_SMP12_-_Communications_Manual_V01-0324.pdf",
+      "size_bytes": 336322,
+      "sha256": "0f8bf73fe0bfed680a39960f5b7f626646031dbd7f2b264aabc79067b114ea3e"
+    },
+    {
+      "filename": "SmartExplorer_software_manual.pdf",
+      "size_bytes": 3810889,
+      "sha256": "3ba8f02905af986fcf79645c47e5ee2c69b149c0e85a01e606a0ac135b56e4e1"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_KippZonen_SMP12_Generic.csv": {
+      "file": "WebdynSunPM/SEN_KippZonen_SMP12_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f2ecd624f7f7c0db7e74d276f377d30ed6d1becfe52b56bd6f51b7c4fd8ba149",
+      "size_bytes": 2873,
+      "register_count": 53,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [
+        "cablageSMP.PNG",
+        "configModbusSMP.PNG",
+        "Smart_Pyranometer_SMP12_-_Communications_Manual_V01-0324.pdf",
+        "SmartExplorer_software_manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f2ecd624f7f7c0db7e74d276f377d30ed6d1becfe52b56bd6f51b7c4fd8ba149",
+          "size_bytes": 2873,
+          "register_count": 53,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "Smart_Pyranometer_SMP12_-_Communications_Manual_V01-0324.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_KippZonen_SMP12_Generic.ini": {
+      "file": "WebdynSun/SEN_KippZonen_SMP12_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "06961b91b560792b2dc022323a7382184f9edfaed87d72bee877b141a3f34856",
+      "size_bytes": 2433,
+      "register_count": 53,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [
+        "cablageSMP.PNG",
+        "configModbusSMP.PNG",
+        "Smart_Pyranometer_SMP12_-_Communications_Manual_V01-0324.pdf",
+        "SmartExplorer_software_manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "06961b91b560792b2dc022323a7382184f9edfaed87d72bee877b141a3f34856",
+          "size_bytes": 2433,
+          "register_count": 53,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "Smart_Pyranometer_SMP12_-_Communications_Manual_V01-0324.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

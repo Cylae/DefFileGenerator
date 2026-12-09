@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "MCI",
+  "category": "Meter",
+  "range": "RI-D140-C",
+  "updated_at": "2026-12-09T21:34:43+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_MCI_RI-D140-C_Generic.csv": {
+      "file": "WebdynSunPM/MET_MCI_RI-D140-C_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "a10b3c493f3816fabadbc8826b03cbbc53296c8b2ffa024eaa5350113ba87901",
+      "size_bytes": 4782,
+      "register_count": 87,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a10b3c493f3816fabadbc8826b03cbbc53296c8b2ffa024eaa5350113ba87901",
+          "size_bytes": 4782,
+          "register_count": 87,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_MCI_RI-D140-C_Generic.ini": {
+      "file": "WebdynSun/MET_MCI_RI-D140-C_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "ee3c117f2b18f94a154047fd43655a84963c76390988580cc2dac04dd6370a59",
+      "size_bytes": 4228,
+      "register_count": 87,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ee3c117f2b18f94a154047fd43655a84963c76390988580cc2dac04dd6370a59",
+          "size_bytes": 4228,
+          "register_count": 87,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

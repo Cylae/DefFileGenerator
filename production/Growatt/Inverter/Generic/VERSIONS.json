@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Growatt",
+  "category": "Inverter",
+  "range": "Generic",
+  "updated_at": "2026-12-09T21:34:38+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Growatt_Generic_Generic.csv": {
+      "file": "WebdynSunPM/INV_Growatt_Generic_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.2",
+      "sha256": "126a33400048f14774da8f0aa3adc076c6f74f71b8aba51c6c8c69a4df232485",
+      "size_bytes": 67980,
+      "register_count": 851,
+      "updated_at": "2026-12-08T15:08:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6b9776bed86b474fe5e4a4e277711c280505039d4f0803c34a48ea20d60efe6a",
+          "size_bytes": 68005,
+          "register_count": 851,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "638a252df78d72eb5650a019cb4b0f461cc1407e1d4fb245a831288f134e0fc7",
+          "size_bytes": 67979,
+          "register_count": 851,
+          "updated_at": "2026-11-27T12:59:45+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "126a33400048f14774da8f0aa3adc076c6f74f71b8aba51c6c8c69a4df232485",
+          "size_bytes": 67980,
+          "register_count": 851,
+          "updated_at": "2026-12-08T15:08:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Growatt_Generic_Generic.ini": {
+      "file": "WebdynSun/INV_Growatt_Generic_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.2",
+      "sha256": "bff3150c72305f60cd644d3fc581cadab06417a5804a604bb9ca110e2f6412c5",
+      "size_bytes": 41814,
+      "register_count": 851,
+      "updated_at": "2026-12-08T15:08:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9eeca692466c8cd21879cf12d7714c11a6b19064794377c161108ec5fb1469b5",
+          "size_bytes": 41515,
+          "register_count": 851,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "7dd69ab1856db3d9044ee415c20a0c014485e0e8e6f53b23bc3112832d5dd739",
+          "size_bytes": 41813,
+          "register_count": 851,
+          "updated_at": "2026-11-27T12:59:45+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "bff3150c72305f60cd644d3fc581cadab06417a5804a604bb9ca110e2f6412c5",
+          "size_bytes": 41814,
+          "register_count": 851,
+          "updated_at": "2026-12-08T15:08:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

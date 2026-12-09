@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ingeteam",
+  "category": "Other",
+  "range": "MODBUS_INGETEAM",
+  "updated_at": "2026-12-09T21:34:40+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Ingeteam_MODBUS_INGETEAM_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Ingeteam_MODBUS_INGETEAM_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "05d5e7e0685956a86e9cd7f626dea435267ee10d88b3515f0c50e5e69dc1bd66",
+      "size_bytes": 3436,
+      "register_count": 52,
+      "updated_at": "2026-12-08T15:08:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5aa9910300ab948b07414b1a263571435a3cdb51a471f85cfe6a8e858c5617a1",
+          "size_bytes": 3454,
+          "register_count": 52,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "05d5e7e0685956a86e9cd7f626dea435267ee10d88b3515f0c50e5e69dc1bd66",
+          "size_bytes": 3436,
+          "register_count": 52,
+          "updated_at": "2026-12-08T15:08:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Ingeteam_MODBUS_INGETEAM_Generic.ini": {
+      "file": "WebdynSun/OTH_Ingeteam_MODBUS_INGETEAM_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "c58438f8c17f0f93406e592f4c2246b43b764168e26b5eec6e8166d897ca0225",
+      "size_bytes": 2633,
+      "register_count": 52,
+      "updated_at": "2026-12-08T15:08:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "67b63fd2d8e99c7742d8740e1fdb0def1ec58bfa5d2b12a6600674b84603c361",
+          "size_bytes": 2651,
+          "register_count": 52,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "c58438f8c17f0f93406e592f4c2246b43b764168e26b5eec6e8166d897ca0225",
+          "size_bytes": 2633,
+          "register_count": 52,
+          "updated_at": "2026-12-08T15:08:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

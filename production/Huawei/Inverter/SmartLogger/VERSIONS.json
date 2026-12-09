@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Huawei",
+  "category": "Inverter",
+  "range": "SmartLogger",
+  "updated_at": "2026-12-09T21:34:39+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Huawei_SmartLogger_Generic.csv": {
+      "file": "WebdynSunPM/INV_Huawei_SmartLogger_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "fa91e92534b86f0af8070209c0c716e5b804dbb9b7dedba160b3c913835840ef",
+      "size_bytes": 12158,
+      "register_count": 184,
+      "updated_at": "2026-12-08T15:08:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b53fdbd6a8468d8c00d4b0a2db718031ee89fb30fe9f50d5613104c4266b508b",
+          "size_bytes": 12168,
+          "register_count": 184,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": [
+            "SmartLogger V300R024C00SPC100 ModBus Interface Definitions_19092024.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "fa91e92534b86f0af8070209c0c716e5b804dbb9b7dedba160b3c913835840ef",
+          "size_bytes": 12158,
+          "register_count": 184,
+          "updated_at": "2026-12-08T15:08:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Huawei_SmartLogger_Generic.ini": {
+      "file": "WebdynSun/INV_Huawei_SmartLogger_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "e19ce95094b499761144f9e490b7be712d58b0894722ec9c3e0570f1e4470c53",
+      "size_bytes": 11928,
+      "register_count": 177,
+      "updated_at": "2026-12-08T15:08:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a6bcdf887a62e060d7036b4aac32d17ec669c3e5a0d556ee98803cfa463e8108",
+          "size_bytes": 11934,
+          "register_count": 177,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": [
+            "SmartLogger V300R024C00SPC100 ModBus Interface Definitions_19092024.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e19ce95094b499761144f9e490b7be712d58b0894722ec9c3e0570f1e4470c53",
+          "size_bytes": 11928,
+          "register_count": 177,
+          "updated_at": "2026-12-08T15:08:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

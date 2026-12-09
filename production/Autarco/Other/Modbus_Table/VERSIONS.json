@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Autarco",
+  "category": "Other",
+  "range": "Modbus_Table",
+  "updated_at": "2026-12-09T21:34:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Autarco_Modbus_Table_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Autarco_Modbus_Table_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.2",
+      "sha256": "137e3167b05d9676c124b4c1081dca0404ea6d0a471ddcd8b50a3fb116720e0c",
+      "size_bytes": 4247,
+      "register_count": 75,
+      "updated_at": "2026-12-08T15:08:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "085c6ada3ab6a609f04286db53b239ef61b79e426424f54e8c1f5a383d2d80a0",
+          "size_bytes": 4419,
+          "register_count": 75,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "22eba0b469e957e5ff54b9a19425c0b8d1554b69e83a7295a5385afcab412be9",
+          "size_bytes": 4247,
+          "register_count": 75,
+          "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "137e3167b05d9676c124b4c1081dca0404ea6d0a471ddcd8b50a3fb116720e0c",
+          "size_bytes": 4247,
+          "register_count": 75,
+          "updated_at": "2026-12-08T15:08:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Autarco_Modbus_Table_Generic.ini": {
+      "file": "WebdynSun/OTH_Autarco_Modbus_Table_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "86024388b4b8c25d59ca91aa73a3bcbe7bd881be1fdd95e21f987069acf5d622",
+      "size_bytes": 3512,
+      "register_count": 75,
+      "updated_at": "2026-11-27T12:59:43+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a74602cbb1c20e9eb24216cd1a144601fa8283c5ebf73a0da71d9597869dbcdb",
+          "size_bytes": 3684,
+          "register_count": 75,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "86024388b4b8c25d59ca91aa73a3bcbe7bd881be1fdd95e21f987069acf5d622",
+          "size_bytes": 3512,
+          "register_count": 75,
+          "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

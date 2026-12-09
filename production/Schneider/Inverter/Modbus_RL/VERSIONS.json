@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Schneider",
+  "category": "Inverter",
+  "range": "Modbus_RL",
+  "updated_at": "2026-12-09T21:34:45+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Schneider_Modbus_RL_Generic.csv": {
+      "file": "WebdynSunPM/INV_Schneider_Modbus_RL_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "585f4e30b1c8c0172bec6695f40b85e540b82c3ad8be884324f7f690624bd316",
+      "size_bytes": 1267,
+      "register_count": 22,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "585f4e30b1c8c0172bec6695f40b85e540b82c3ad8be884324f7f690624bd316",
+          "size_bytes": 1267,
+          "register_count": 22,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Schneider_Modbus_RL_Generic.ini": {
+      "file": "WebdynSun/INV_Schneider_Modbus_RL_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "49359fd682fb2f90f80b0c5f333dee4dae16d47f2f4db6548b8a2f1469ceabfa",
+      "size_bytes": 1422,
+      "register_count": 22,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "49359fd682fb2f90f80b0c5f333dee4dae16d47f2f4db6548b8a2f1469ceabfa",
+          "size_bytes": 1422,
+          "register_count": 22,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

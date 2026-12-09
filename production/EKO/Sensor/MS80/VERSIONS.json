@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "EKO",
+  "category": "Sensor",
+  "range": "MS80",
+  "updated_at": "2026-12-09T21:34:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_EKO_MS80_Generic.csv": {
+      "file": "WebdynSunPM/SEN_EKO_MS80_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "1a31ff06d7926b47dbe98215ec26b6dd11f5c183dde1c19512e6bbc129b1bf75",
+      "size_bytes": 2250,
+      "register_count": 40,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1a31ff06d7926b47dbe98215ec26b6dd11f5c183dde1c19512e6bbc129b1bf75",
+          "size_bytes": 2250,
+          "register_count": 40,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_EKO_MS80_Generic.ini": {
+      "file": "WebdynSun/SEN_EKO_MS80_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "777092d0617eb236f93872926f55d57be513859cd609253a8686f255c2b2cdec",
+      "size_bytes": 2135,
+      "register_count": 40,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "777092d0617eb236f93872926f55d57be513859cd609253a8686f255c2b2cdec",
+          "size_bytes": 2135,
+          "register_count": 40,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

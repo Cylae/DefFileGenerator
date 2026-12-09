@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Huawei",
+  "category": "Logger",
+  "range": "SL3000",
+  "updated_at": "2026-12-09T21:34:39+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/COM_Huawei_SL3000_Generic.csv": {
+      "file": "WebdynSunPM/COM_Huawei_SL3000_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "cbb6d04897e9534f0a5cc865ca6fec97db35dcf21ec9100cfad49d6e6dccda43",
+      "size_bytes": 5004,
+      "register_count": 82,
+      "updated_at": "2026-11-27T12:59:45+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "04cb41e4cdcab8fd437205da99d5cdc389e2fb9f3d5ffb6ad8175f112ba478e2",
+          "size_bytes": 5004,
+          "register_count": 82,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "cbb6d04897e9534f0a5cc865ca6fec97db35dcf21ec9100cfad49d6e6dccda43",
+          "size_bytes": 5004,
+          "register_count": 82,
+          "updated_at": "2026-11-27T12:59:45+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/COM_Huawei_SL3000_Generic.ini": {
+      "file": "WebdynSun/COM_Huawei_SL3000_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "d9c3c0373947b410146532197a1a2848411c3b0416cd7493f43864bfb27800f4",
+      "size_bytes": 4662,
+      "register_count": 81,
+      "updated_at": "2026-11-27T12:59:45+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a3f0539a3adbe832aa91ce42d372ec6d4e04cf5ab2becce2838749d7d426a645",
+          "size_bytes": 4633,
+          "register_count": 81,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "d9c3c0373947b410146532197a1a2848411c3b0416cd7493f43864bfb27800f4",
+          "size_bytes": 4662,
+          "register_count": 81,
+          "updated_at": "2026-11-27T12:59:45+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

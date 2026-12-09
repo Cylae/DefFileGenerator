@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Efacec",
+  "category": "Inverter",
+  "range": "PV550_Efacec",
+  "updated_at": "2026-12-09T21:34:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Efacec_PV550_Efacec_Generic.csv": {
+      "file": "WebdynSunPM/INV_Efacec_PV550_Efacec_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "37ea7df3265816dc89a61d5bdd72027bf49e62946a56ae9603d7e43b8cd57e4f",
+      "size_bytes": 14542,
+      "register_count": 293,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "37ea7df3265816dc89a61d5bdd72027bf49e62946a56ae9603d7e43b8cd57e4f",
+          "size_bytes": 14542,
+          "register_count": 293,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Efacec_PV550_Efacec_Generic.ini": {
+      "file": "WebdynSun/INV_Efacec_PV550_Efacec_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "62dca2aff90065ee876b4ffc5e5b60cc12728f507cc93badf506f90b94f56bb9",
+      "size_bytes": 11554,
+      "register_count": 293,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "62dca2aff90065ee876b4ffc5e5b60cc12728f507cc93badf506f90b94f56bb9",
+          "size_bytes": 11554,
+          "register_count": 293,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

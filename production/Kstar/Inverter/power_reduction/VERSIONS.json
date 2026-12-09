@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kstar",
+  "category": "Inverter",
+  "range": "power_reduction",
+  "updated_at": "2026-12-09T21:34:42+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Kstar_power_reduction_Generic.csv": {
+      "file": "WebdynSunPM/INV_Kstar_power_reduction_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "35d8b9b5671b7de7b7d3ae88e8484f193eba092ec16ea059a12625e9fb2b2e43",
+      "size_bytes": 2426,
+      "register_count": 38,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "35d8b9b5671b7de7b7d3ae88e8484f193eba092ec16ea059a12625e9fb2b2e43",
+          "size_bytes": 2426,
+          "register_count": 38,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Kstar_power_reduction_Generic.ini": {
+      "file": "WebdynSun/INV_Kstar_power_reduction_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2dcccde94a6caa31964d930eb403e1ef2eff0cead26c93eb453613294aa3ae45",
+      "size_bytes": 2074,
+      "register_count": 38,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2dcccde94a6caa31964d930eb403e1ef2eff0cead26c93eb453613294aa3ae45",
+          "size_bytes": 2074,
+          "register_count": 38,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

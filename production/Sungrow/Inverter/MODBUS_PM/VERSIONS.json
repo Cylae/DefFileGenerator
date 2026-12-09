@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sungrow",
+  "category": "Inverter",
+  "range": "MODBUS_PM",
+  "updated_at": "2026-12-09T21:34:49+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Sungrow_MODBUS_PM_Generic.csv": {
+      "file": "WebdynSunPM/INV_Sungrow_MODBUS_PM_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "73fe5d04708497787c1b765f8ca00d32d32c351bd23f6118e07a53aa1721c3ca",
+      "size_bytes": 6459,
+      "register_count": 99,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "73fe5d04708497787c1b765f8ca00d32d32c351bd23f6118e07a53aa1721c3ca",
+          "size_bytes": 6459,
+          "register_count": 99,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Sungrow_MODBUS_PM_Generic.ini": {
+      "file": "WebdynSun/INV_Sungrow_MODBUS_PM_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "0132cde41d39707fa288483d6a6c9ab430db63aac20516b9c53913bfd2f2593a",
+      "size_bytes": 4839,
+      "register_count": 99,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0132cde41d39707fa288483d6a6c9ab430db63aac20516b9c53913bfd2f2593a",
+          "size_bytes": 4839,
+          "register_count": 99,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

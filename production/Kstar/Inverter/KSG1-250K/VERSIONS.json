@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kstar",
+  "category": "Inverter",
+  "range": "KSG1-250K",
+  "updated_at": "2026-12-09T21:34:42+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Kstar_KSG1-250K_Generic.csv": {
+      "file": "WebdynSunPM/INV_Kstar_KSG1-250K_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "86034a421e4d20f772b8846077de5b481780ac6a382e7b0128bd25fe9975360b",
+      "size_bytes": 16520,
+      "register_count": 250,
+      "updated_at": "2026-12-08T15:08:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ec14aa559d1b19c1b8c2a4ac59a0c80d645ffc583f762c64e348194c577d6eed",
+          "size_bytes": 16524,
+          "register_count": 250,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "3_KSG1－250KInverterModbusCommunicationProtocol3.6.pdf",
+            "KSG1_250K inverter MODBUS communication protocol V3.7 standard 20240614 (English).pdf",
+            "KSTAR_KSG1－60K Inverter Modbus Communication Protocol.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "86034a421e4d20f772b8846077de5b481780ac6a382e7b0128bd25fe9975360b",
+          "size_bytes": 16520,
+          "register_count": 250,
+          "updated_at": "2026-12-08T15:08:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Kstar_KSG1-250K_Generic.ini": {
+      "file": "WebdynSun/INV_Kstar_KSG1-250K_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "62e11e667d16916f2955fe6a2858f226ebc292c65bedec021e38aec799521387",
+      "size_bytes": 13137,
+      "register_count": 250,
+      "updated_at": "2026-12-08T15:08:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "011d50ff0547aa0c8995d18ca895f0598403c2c196af7df6de7643a79b2e69c9",
+          "size_bytes": 13141,
+          "register_count": 250,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "3_KSG1－250KInverterModbusCommunicationProtocol3.6.pdf",
+            "KSG1_250K inverter MODBUS communication protocol V3.7 standard 20240614 (English).pdf",
+            "KSTAR_KSG1－60K Inverter Modbus Communication Protocol.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "62e11e667d16916f2955fe6a2858f226ebc292c65bedec021e38aec799521387",
+          "size_bytes": 13137,
+          "register_count": 250,
+          "updated_at": "2026-12-08T15:08:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

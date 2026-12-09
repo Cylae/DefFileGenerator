@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Huawei",
+  "category": "Other",
+  "range": "9095100105",
+  "updated_at": "2026-12-09T21:34:39+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Huawei_9095100105_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Huawei_9095100105_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "5812930a05c5dd1601019b1d6f04ef98dce0bacd14ba985a3ed0564621499513",
+      "size_bytes": 4664,
+      "register_count": 73,
+      "updated_at": "2026-12-08T15:08:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9ca235e26abe1eeaf832860b4d3f363d28653cddd617be7a4fa0380aef0c8630",
+          "size_bytes": 4700,
+          "register_count": 73,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "5812930a05c5dd1601019b1d6f04ef98dce0bacd14ba985a3ed0564621499513",
+          "size_bytes": 4664,
+          "register_count": 73,
+          "updated_at": "2026-12-08T15:08:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Huawei_9095100105_Generic.ini": {
+      "file": "WebdynSun/OTH_Huawei_9095100105_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "3fc03b5490b6a6f67887e915ffcc675caa08fe65f24696cddff93959acef8a9e",
+      "size_bytes": 4128,
+      "register_count": 73,
+      "updated_at": "2026-12-08T15:08:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "620a007cbfa2fd9ffd229d1ca53f7ded9805ea42e97fd20de3113319816090e1",
+          "size_bytes": 4164,
+          "register_count": 73,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "3fc03b5490b6a6f67887e915ffcc675caa08fe65f24696cddff93959acef8a9e",
+          "size_bytes": 4128,
+          "register_count": 73,
+          "updated_at": "2026-12-08T15:08:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

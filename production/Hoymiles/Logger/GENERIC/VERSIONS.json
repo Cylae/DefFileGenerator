@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Hoymiles",
+  "category": "Logger",
+  "range": "GENERIC",
+  "updated_at": "2026-12-09T21:34:39+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/COM_Hoymiles_GENERIC_Generic.csv": {
+      "file": "WebdynSunPM/COM_Hoymiles_GENERIC_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b8f9122b99d056c3f10e2775e267181e7057e3feb9b02a384c214b28ae9f6ca9",
+      "size_bytes": 369126,
+      "register_count": 4963,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b8f9122b99d056c3f10e2775e267181e7057e3feb9b02a384c214b28ae9f6ca9",
+          "size_bytes": 369126,
+          "register_count": 4963,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/COM_Hoymiles_GENERIC_Generic.ini": {
+      "file": "WebdynSun/COM_Hoymiles_GENERIC_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4fc12e2aaa6a409de8f43ed63ecad717d29973c2369f06f1f20395be013d652e",
+      "size_bytes": 325039,
+      "register_count": 4961,
+      "updated_at": "2026-11-26T09:20:58+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4fc12e2aaa6a409de8f43ed63ecad717d29973c2369f06f1f20395be013d652e",
+          "size_bytes": 325039,
+          "register_count": 4961,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

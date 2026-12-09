@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Salicru",
+  "category": "Inverter",
+  "range": "EQUINOX2",
+  "updated_at": "2026-12-09T21:34:44+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Salicru_EQUINOX2_Generic.csv": {
+      "file": "WebdynSunPM/INV_Salicru_EQUINOX2_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f5b5b0badd4fd1117b3d773fdabfe94a087e8efdd3faadff4fe63a9b552fa624",
+      "size_bytes": 15817,
+      "register_count": 249,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f5b5b0badd4fd1117b3d773fdabfe94a087e8efdd3faadff4fe63a9b552fa624",
+          "size_bytes": 15817,
+          "register_count": 249,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Salicru_EQUINOX2_Generic.ini": {
+      "file": "WebdynSun/INV_Salicru_EQUINOX2_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e4c2d612dc6ce26f2972c33dd5fc385fec1b32838ceeaeeb506ce4197adff936",
+      "size_bytes": 13572,
+      "register_count": 249,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e4c2d612dc6ce26f2972c33dd5fc385fec1b32838ceeaeeb506ce4197adff936",
+          "size_bytes": 13572,
+          "register_count": 249,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

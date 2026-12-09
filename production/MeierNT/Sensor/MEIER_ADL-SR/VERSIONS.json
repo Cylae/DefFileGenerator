@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "MeierNT",
+  "category": "Sensor",
+  "range": "MEIER_ADL-SR",
+  "updated_at": "2026-12-09T21:34:43+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_MeierNT_MEIER_ADL-SR_Generic.csv": {
+      "file": "WebdynSunPM/SEN_MeierNT_MEIER_ADL-SR_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9b09be1423b9c11bc8b433261e9e147056babafd7239ccd8935096160856ce18",
+      "size_bytes": 1999,
+      "register_count": 29,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9b09be1423b9c11bc8b433261e9e147056babafd7239ccd8935096160856ce18",
+          "size_bytes": 1999,
+          "register_count": 29,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_MeierNT_MEIER_ADL-SR_Generic.ini": {
+      "file": "WebdynSun/SEN_MeierNT_MEIER_ADL-SR_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "86acd46622d7e24cb22ee01c23d488fd3656e7e80377fcdb54bcb2dcba9fcdfe",
+      "size_bytes": 2213,
+      "register_count": 29,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "86acd46622d7e24cb22ee01c23d488fd3656e7e80377fcdb54bcb2dcba9fcdfe",
+          "size_bytes": 2213,
+          "register_count": 29,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

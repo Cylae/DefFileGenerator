@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sungrow",
+  "category": "Inverter",
+  "range": "SG_Series",
+  "updated_at": "2026-12-09T21:34:49+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Sungrow_SG_Series_Generic.csv": {
+      "file": "WebdynSunPM/INV_Sungrow_SG_Series_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "efc265bbf48bd19490c3931d936473fdbeec301067c72a23a6f41a740deead66",
+      "size_bytes": 13094,
+      "register_count": 200,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "efc265bbf48bd19490c3931d936473fdbeec301067c72a23a6f41a740deead66",
+          "size_bytes": 13094,
+          "register_count": 200,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Sungrow_SG_Series_Generic.ini": {
+      "file": "WebdynSun/INV_Sungrow_SG_Series_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "ef5c103b8611185ee9ac1b54a310995706c7d0ecd38a229d7d3f60e061cebe58",
+      "size_bytes": 10380,
+      "register_count": 200,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ef5c103b8611185ee9ac1b54a310995706c7d0ecd38a229d7d3f60e061cebe58",
+          "size_bytes": 10380,
+          "register_count": 200,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

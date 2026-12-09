@@ -1,8 +1,8 @@
 # Webdyn Production Definitions Library (`production/`)
 
-Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
+Organized by `<Manufacturer>/<Category>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **627 definition files** (`WebdynSunPM/*.csv`), **627 `.ini` companions** (`WebdynSun/*.ini`), across **137 manufacturers**.
+Contains **628 definition files** (`WebdynSunPM/*.csv`), **628 `.ini` companions** (`WebdynSun/*.ini`), across **137 manufacturers**.
 
 ## Prefix Breakdown
 
@@ -10,8 +10,8 @@ Contains **627 definition files** (`WebdynSunPM/*.csv`), **627 `.ini` companions
 |---|---|---:|---:|---:|
 | `BAT_` | Battery | 23 | 12,184 | 2,213 |
 | `COM_` | Logger / Gateway | 16 | 10,358 | 1,741 |
-| `INV_` | Inverter | 307 | 95,349 | 11,346 |
-| `MET_` | Meter | 143 | 25,105 | 2,115 |
+| `INV_` | Inverter | 308 | 95,721 | 11,348 |
+| `MET_` | Meter | 143 | 25,105 | 2,077 |
 | `OTH_` | Other / IO | 93 | 36,434 | 2,411 |
 | `SEN_` | Sensor | 45 | 1,233 | 121 |
 
@@ -42,7 +42,7 @@ Contains **627 definition files** (`WebdynSunPM/*.csv`), **627 `.ini` companions
 | [`CarloGavazzi`](./CarloGavazzi/) | 10 | 10 | 10 | 824 | 217 |
 | [`Cefem`](./Cefem/) | 5 | 5 | 5 | 216 | 56 |
 | [`ChauvinArnoux`](./ChauvinArnoux/) | 3 | 3 | 3 | 168 | 37 |
-| [`Chint`](./Chint/) | 4 | 4 | 4 | 119 | 83 |
+| [`Chint`](./Chint/) | 4 | 4 | 4 | 119 | 45 |
 | [`Circutor`](./Circutor/) | 2 | 2 | 2 | 65 | 8 |
 | [`CyberPower`](./CyberPower/) | 7 | 7 | 7 | 907 | 448 |
 | [`Delta`](./Delta/) | 21 | 21 | 21 | 13,295 | 624 |
@@ -114,7 +114,7 @@ Contains **627 definition files** (`WebdynSunPM/*.csv`), **627 `.ini` companions
 | [`SAJ`](./SAJ/) | 10 | 10 | 10 | 2,581 | 196 |
 | [`SESAutomation`](./SESAutomation/) | 1 | 1 | 1 | 10 | 3 |
 | [`SLEnergy`](./SLEnergy/) | 11 | 11 | 11 | 3,289 | 801 |
-| [`SMA`](./SMA/) | 18 | 18 | 18 | 6,808 | 977 |
+| [`SMA`](./SMA/) | 19 | 19 | 19 | 7,180 | 979 |
 | [`SNEF`](./SNEF/) | 1 | 1 | 1 | 32 | 13 |
 | [`SRegeltechnik`](./SRegeltechnik/) | 1 | 1 | 1 | 8 | 1 |
 | [`Saci`](./Saci/) | 1 | 1 | 1 | 86 | 11 |

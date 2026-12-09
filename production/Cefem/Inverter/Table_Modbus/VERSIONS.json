@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Cefem",
+  "category": "Inverter",
+  "range": "Table_Modbus",
+  "updated_at": "2026-12-09T21:34:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Cefem_Table_Modbus_Generic.csv": {
+      "file": "WebdynSunPM/INV_Cefem_Table_Modbus_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e774cdd776b0a0b81e45348f9cb102068dc60e12f482a94606d1b4265a1cca5d",
+      "size_bytes": 1980,
+      "register_count": 32,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e774cdd776b0a0b81e45348f9cb102068dc60e12f482a94606d1b4265a1cca5d",
+          "size_bytes": 1980,
+          "register_count": 32,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Cefem_Table_Modbus_Generic.ini": {
+      "file": "WebdynSun/INV_Cefem_Table_Modbus_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "dda3bd59b9574400c9cf7aafe88f86e0376ce358572616989cfc73b06dd2d6ac",
+      "size_bytes": 1775,
+      "register_count": 32,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "dda3bd59b9574400c9cf7aafe88f86e0376ce358572616989cfc73b06dd2d6ac",
+          "size_bytes": 1775,
+          "register_count": 32,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

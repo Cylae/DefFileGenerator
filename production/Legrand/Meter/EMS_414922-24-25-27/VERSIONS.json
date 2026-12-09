@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Legrand",
+  "category": "Meter",
+  "range": "EMS_414922-24-25-27",
+  "updated_at": "2026-12-09T21:34:43+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Legrand_EMS_414922-24-25-27_Generic.csv": {
+      "file": "WebdynSunPM/MET_Legrand_EMS_414922-24-25-27_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "e717c8f462dfd37b4757bbb5d5c9b39cf3167363202d0b36c8a54f709e862240",
+      "size_bytes": 6718,
+      "register_count": 103,
+      "updated_at": "2026-12-08T15:09:11+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b0fdd621464c310d429a2c68bf8a483a929c491d0d04db3575f8fc90bb947c61",
+          "size_bytes": 6722,
+          "register_count": 103,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e717c8f462dfd37b4757bbb5d5c9b39cf3167363202d0b36c8a54f709e862240",
+          "size_bytes": 6718,
+          "register_count": 103,
+          "updated_at": "2026-12-08T15:09:11+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Legrand_EMS_414922-24-25-27_Generic.ini": {
+      "file": "WebdynSun/MET_Legrand_EMS_414922-24-25-27_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6df815e67a62ca5466ccb69bb4fc472a83ca3f7ebf2692d93641e2259dbd979a",
+      "size_bytes": 5650,
+      "register_count": 103,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6df815e67a62ca5466ccb69bb4fc472a83ca3f7ebf2692d93641e2259dbd979a",
+          "size_bytes": 5650,
+          "register_count": 103,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

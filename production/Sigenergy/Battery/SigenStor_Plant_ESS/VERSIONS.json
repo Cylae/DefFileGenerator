@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sigenergy",
+  "category": "Battery",
+  "range": "SigenStor_Plant_ESS",
+  "updated_at": "2026-12-09T21:34:46+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/BAT_Sigenergy_SigenStor_Plant_ESS_Generic.csv": {
+      "file": "WebdynSunPM/BAT_Sigenergy_SigenStor_Plant_ESS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "534611250d207dcd34f46a640b9f7bb4a913b63839b66ade29bc330d11b3f15f",
+      "size_bytes": 1933,
+      "register_count": 24,
+      "updated_at": "2026-12-05T11:52:50+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "534611250d207dcd34f46a640b9f7bb4a913b63839b66ade29bc330d11b3f15f",
+          "size_bytes": 1933,
+          "register_count": 24,
+          "updated_at": "2026-12-05T11:52:50+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/BAT_Sigenergy_SigenStor_Plant_ESS_Generic.ini": {
+      "file": "WebdynSun/BAT_Sigenergy_SigenStor_Plant_ESS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8ba925c5ca61b66d79676197d82e20fed5dbb761a628e2b87d7fd35507a69eca",
+      "size_bytes": 2098,
+      "register_count": 24,
+      "updated_at": "2026-12-05T11:52:50+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8ba925c5ca61b66d79676197d82e20fed5dbb761a628e2b87d7fd35507a69eca",
+          "size_bytes": 2098,
+          "register_count": 24,
+          "updated_at": "2026-12-05T11:52:50+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

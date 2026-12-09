@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Deye",
+  "category": "Meter",
+  "range": "Modbus_-Required",
+  "updated_at": "2026-12-09T21:34:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Deye_Modbus_-Required_Generic.csv": {
+      "file": "WebdynSunPM/MET_Deye_Modbus_-Required_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.2",
+      "sha256": "1b73f172fe86d749c481c149c025ba4f6a78fb1b6978a8f7f139572c7092675e",
+      "size_bytes": 29331,
+      "register_count": 477,
+      "updated_at": "2026-12-08T15:08:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "015b04e5ba4211ceb6ef9e57f9d79ada0098a80d3e4aae3bba5308aef1ef17cd",
+          "size_bytes": 29843,
+          "register_count": 477,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "1756780ef82effd6ab56dd2d760a5658a3b44819e60714b2616caf35dcc19750",
+          "size_bytes": 29403,
+          "register_count": 477,
+          "updated_at": "2026-11-27T12:59:44+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "1b73f172fe86d749c481c149c025ba4f6a78fb1b6978a8f7f139572c7092675e",
+          "size_bytes": 29331,
+          "register_count": 477,
+          "updated_at": "2026-12-08T15:08:34+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Deye_Modbus_-Required_Generic.ini": {
+      "file": "WebdynSun/MET_Deye_Modbus_-Required_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.2",
+      "sha256": "262580d427fec622ae3a6a110b17894751671aadbfe796fd1dba39e543fccda4",
+      "size_bytes": 23278,
+      "register_count": 477,
+      "updated_at": "2026-12-08T15:08:34+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a9da05a37ff611a79dda57e02b258724125da57f98efdd55df444d24b991c07c",
+          "size_bytes": 23790,
+          "register_count": 477,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f339b2166ff0ead99c70278871e0757d8e94f247066545d1dc29622775e6aef8",
+          "size_bytes": 23350,
+          "register_count": 477,
+          "updated_at": "2026-11-27T12:59:44+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "262580d427fec622ae3a6a110b17894751671aadbfe796fd1dba39e543fccda4",
+          "size_bytes": 23278,
+          "register_count": 477,
+          "updated_at": "2026-12-08T15:08:34+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

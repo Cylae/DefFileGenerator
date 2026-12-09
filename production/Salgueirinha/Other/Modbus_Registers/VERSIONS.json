@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Salgueirinha",
+  "category": "Other",
+  "range": "Modbus_Registers",
+  "updated_at": "2026-12-09T21:34:44+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Salgueirinha_Modbus_Registers_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Salgueirinha_Modbus_Registers_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "12825aca107d13143fadc21be6de22edc7ae3dc8dcb7291ddd96a2e810622bf2",
+      "size_bytes": 74423,
+      "register_count": 1294,
+      "updated_at": "2026-11-27T12:59:48+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f7e56ce67da5e2663eea956989f1efb99f7849fc8cebe5bb56b4732fab9c226c",
+          "size_bytes": 74979,
+          "register_count": 1294,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "12825aca107d13143fadc21be6de22edc7ae3dc8dcb7291ddd96a2e810622bf2",
+          "size_bytes": 74423,
+          "register_count": 1294,
+          "updated_at": "2026-11-27T12:59:48+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Salgueirinha_Modbus_Registers_Generic.ini": {
+      "file": "WebdynSun/OTH_Salgueirinha_Modbus_Registers_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "b9afb2cd2c8f19f24bd5907ca196fd59def21b9df14796169ee37fac8c401c1a",
+      "size_bytes": 91212,
+      "register_count": 1294,
+      "updated_at": "2026-11-27T12:59:48+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0471f999fef33297c96bc7e6d68b8738782b25fc3dd4d2cffd626ce004e7d19e",
+          "size_bytes": 91768,
+          "register_count": 1294,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "b9afb2cd2c8f19f24bd5907ca196fd59def21b9df14796169ee37fac8c401c1a",
+          "size_bytes": 91212,
+          "register_count": 1294,
+          "updated_at": "2026-11-27T12:59:48+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Inepro",
+  "category": "Meter",
+  "range": "PRO380-MOD-CT",
+  "updated_at": "2026-12-09T21:34:40+00:00",
+  "sources": [
+    {
+      "filename": "Modbus register map - Inepro PRO1MOD_PRO380MOD.pdf",
+      "size_bytes": 3380030,
+      "sha256": "d3199a3178ba9beb404564709152a722ffc0a0b77d02b9f19f8e49b6a5311c77"
+    },
+    {
+      "filename": "PRO380-Modbus table.pdf",
+      "size_bytes": 134052,
+      "sha256": "c3a9af2e54468063bf89d84d3f02a26f386b10f1af82dbb812d4a86ef26d87a7"
+    },
+    {
+      "filename": "PRO380-user-manual-V2 18v6.pdf",
+      "size_bytes": 5394838,
+      "sha256": "32a391b92bc34a87dc34ebd136b4191afdaad0b000043c4e46afd61db8643ce0"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Inepro_PRO380-MOD-CT_Generic.csv": {
+      "file": "WebdynSunPM/MET_Inepro_PRO380-MOD-CT_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f2362c1070ee74b39db728475c35bf82eae35d0728168d3ef9aeebafb82a82d3",
+      "size_bytes": 1298,
+      "register_count": 24,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [
+        "Modbus register map - Inepro PRO1MOD_PRO380MOD.pdf",
+        "PRO380-Modbus table.pdf",
+        "PRO380-user-manual-V2 18v6.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f2362c1070ee74b39db728475c35bf82eae35d0728168d3ef9aeebafb82a82d3",
+          "size_bytes": 1298,
+          "register_count": 24,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "Modbus register map - Inepro PRO1MOD_PRO380MOD.pdf",
+            "PRO380-Modbus table.pdf",
+            "PRO380-user-manual-V2 18v6.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Inepro_PRO380-MOD-CT_Generic.ini": {
+      "file": "WebdynSun/MET_Inepro_PRO380-MOD-CT_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "0dcc76f32a1879663596b14a0f23cc6174520ca7fa62e486482cf69f8cf2644b",
+      "size_bytes": 1273,
+      "register_count": 24,
+      "updated_at": "2026-11-26T09:20:59+00:00",
+      "sources": [
+        "Modbus register map - Inepro PRO1MOD_PRO380MOD.pdf",
+        "PRO380-Modbus table.pdf",
+        "PRO380-user-manual-V2 18v6.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0dcc76f32a1879663596b14a0f23cc6174520ca7fa62e486482cf69f8cf2644b",
+          "size_bytes": 1273,
+          "register_count": 24,
+          "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "Modbus register map - Inepro PRO1MOD_PRO380MOD.pdf",
+            "PRO380-Modbus table.pdf",
+            "PRO380-user-manual-V2 18v6.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

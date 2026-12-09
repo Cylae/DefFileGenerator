@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SofarSolar",
+  "category": "Inverter",
+  "range": "1-40KTL",
+  "updated_at": "2026-12-09T21:34:47+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SofarSolar_1-40KTL_Generic.csv": {
+      "file": "WebdynSunPM/INV_SofarSolar_1-40KTL_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.2",
+      "sha256": "f9bcbab008b9e50e1ca0a0759e98125aa625ecf33c7ea0ea6788b74311a96de1",
+      "size_bytes": 7804,
+      "register_count": 115,
+      "updated_at": "2026-12-08T15:08:37+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0dfbc496110b9d23754a18a8c6ce895913813511a9509c42642ee8f6fc698efe",
+          "size_bytes": 7804,
+          "register_count": 115,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": [
+            "SOFAR 1-40KTL G1 Modbus Protocol 2020-07-27.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "d09665caaab8873706bb026501ac950df2fec565d6d7ae32b0d9d297e3a553f7",
+          "size_bytes": 7805,
+          "register_count": 115,
+          "updated_at": "2026-11-27T12:59:49+00:00",
+          "sources": [
+            "SOFAR 1-40KTL G1 Modbus Protocol 2020-07-27.pdf"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "f9bcbab008b9e50e1ca0a0759e98125aa625ecf33c7ea0ea6788b74311a96de1",
+          "size_bytes": 7804,
+          "register_count": 115,
+          "updated_at": "2026-12-08T15:08:37+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SofarSolar_1-40KTL_Generic.ini": {
+      "file": "WebdynSun/INV_SofarSolar_1-40KTL_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.2",
+      "sha256": "15fa349f7847395e23bf58caf0fd1704db7140f3e712d557d331570789c876d7",
+      "size_bytes": 6607,
+      "register_count": 115,
+      "updated_at": "2026-12-08T15:08:37+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2ffb3bdee8336ca8f9394e4fef63b2930802796d4ce41f20e248b05543c193e6",
+          "size_bytes": 6607,
+          "register_count": 115,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": [
+            "SOFAR 1-40KTL G1 Modbus Protocol 2020-07-27.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "d00eb631e8bb1c466d2afeee174a32c9346228ab6aaece1f08fa9bcb9afd19d7",
+          "size_bytes": 6608,
+          "register_count": 115,
+          "updated_at": "2026-11-27T12:59:49+00:00",
+          "sources": [
+            "SOFAR 1-40KTL G1 Modbus Protocol 2020-07-27.pdf"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "15fa349f7847395e23bf58caf0fd1704db7140f3e712d557d331570789c876d7",
+          "size_bytes": 6607,
+          "register_count": 115,
+          "updated_at": "2026-12-08T15:08:37+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Blet",
+  "category": "Sensor",
+  "range": "WINDSENSOR_ANEH5-US4MBP",
+  "updated_at": "2026-12-09T21:34:34+00:00",
+  "sources": [
+    {
+      "filename": "BLET - ANEH5-US4MBP Ultrasonic Anemometer Modbus 4-20mA SUPER COMPACT.pdf",
+      "size_bytes": 875983,
+      "sha256": "48a273910579b642923511b1d5169d79241c4e469042d4ea7b8ac27480258341"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_Blet_WINDSENSOR_ANEH5-US4MBP_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Blet_WINDSENSOR_ANEH5-US4MBP_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c84787b91aed0471200574a3b0722052a38c10cbf1daef43659ab58413e98330",
+      "size_bytes": 1846,
+      "register_count": 29,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [
+        "BLET - ANEH5-US4MBP Ultrasonic Anemometer Modbus 4-20mA SUPER COMPACT.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c84787b91aed0471200574a3b0722052a38c10cbf1daef43659ab58413e98330",
+          "size_bytes": 1846,
+          "register_count": 29,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": [
+            "BLET - ANEH5-US4MBP Ultrasonic Anemometer Modbus 4-20mA SUPER COMPACT.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_Blet_WINDSENSOR_ANEH5-US4MBP_Generic.ini": {
+      "file": "WebdynSun/SEN_Blet_WINDSENSOR_ANEH5-US4MBP_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "05bf872320f4cc7ad2f045de7a2f050c76e304bda580f60515ecceac94b58bb6",
+      "size_bytes": 2158,
+      "register_count": 29,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [
+        "BLET - ANEH5-US4MBP Ultrasonic Anemometer Modbus 4-20mA SUPER COMPACT.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "05bf872320f4cc7ad2f045de7a2f050c76e304bda580f60515ecceac94b58bb6",
+          "size_bytes": 2158,
+          "register_count": 29,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": [
+            "BLET - ANEH5-US4MBP Ultrasonic Anemometer Modbus 4-20mA SUPER COMPACT.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

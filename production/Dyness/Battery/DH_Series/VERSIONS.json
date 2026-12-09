@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Dyness",
+  "category": "Battery",
+  "range": "DH_Series",
+  "updated_at": "2026-12-09T21:34:36+00:00",
+  "sources": [
+    {
+      "filename": "Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx",
+      "size_bytes": 161149,
+      "sha256": "9055623d77daec8d2904d5b9385198f62e49d977b1ddb29b6c897f3049fd4b43"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/BAT_Dyness_DH_Series_Generic.csv": {
+      "file": "WebdynSunPM/BAT_Dyness_DH_Series_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "cdae66758fed200d1964a1e74c49b6e238be31c1abdd46b5caf1aeadcb80b973",
+      "size_bytes": 64119,
+      "register_count": 1024,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [
+        "Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cdae66758fed200d1964a1e74c49b6e238be31c1abdd46b5caf1aeadcb80b973",
+          "size_bytes": 64119,
+          "register_count": 1024,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/BAT_Dyness_DH_Series_Generic.ini": {
+      "file": "WebdynSun/BAT_Dyness_DH_Series_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3adfdd1fa04d5bccccc771b967f35b4bc46f9d872ad15f7b6798e38bcef2fc57",
+      "size_bytes": 53961,
+      "register_count": 1024,
+      "updated_at": "2026-11-26T09:20:57+00:00",
+      "sources": [
+        "Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3adfdd1fa04d5bccccc771b967f35b4bc46f9d872ad15f7b6798e38bcef2fc57",
+          "size_bytes": 53961,
+          "register_count": 1024,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

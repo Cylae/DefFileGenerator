@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolarEdge",
+  "category": "Inverter",
+  "range": "EnhancedPowerControlBlock",
+  "updated_at": "2026-12-09T21:34:48+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SolarEdge_EnhancedPowerControlBlock_Generic.csv": {
+      "file": "WebdynSunPM/INV_SolarEdge_EnhancedPowerControlBlock_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5e137ff9695a929cae0cfaa5f8f5f34a8febe5de190f8a969d508ddbb2b1e27b",
+      "size_bytes": 2512,
+      "register_count": 36,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5e137ff9695a929cae0cfaa5f8f5f34a8febe5de190f8a969d508ddbb2b1e27b",
+          "size_bytes": 2512,
+          "register_count": 36,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SolarEdge_EnhancedPowerControlBlock_Generic.ini": {
+      "file": "WebdynSun/INV_SolarEdge_EnhancedPowerControlBlock_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "94747224891955a30ff3edd2277b0da6b6393ee2504ce8a0fe55512c4f56f78b",
+      "size_bytes": 2755,
+      "register_count": 36,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "94747224891955a30ff3edd2277b0da6b6393ee2504ce8a0fe55512c4f56f78b",
+          "size_bytes": 2755,
+          "register_count": 36,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

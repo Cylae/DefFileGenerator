@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Siel",
+  "category": "Inverter",
+  "range": "STS",
+  "updated_at": "2026-12-09T21:34:46+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Siel_STS_Generic.csv": {
+      "file": "WebdynSunPM/INV_Siel_STS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c7e724eec7b2ddcbb62aa25a28a1cf7176e5610f7f28363718ac1dfb59f9855f",
+      "size_bytes": 1121,
+      "register_count": 25,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c7e724eec7b2ddcbb62aa25a28a1cf7176e5610f7f28363718ac1dfb59f9855f",
+          "size_bytes": 1121,
+          "register_count": 25,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Siel_STS_Generic.ini": {
+      "file": "WebdynSun/INV_Siel_STS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b5728e20002d5dfcfc000e884bd1f364155e2d24117ef724ffa8c7d90bd5f122",
+      "size_bytes": 1054,
+      "register_count": 25,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b5728e20002d5dfcfc000e884bd1f364155e2d24117ef724ffa8c7d90bd5f122",
+          "size_bytes": 1054,
+          "register_count": 25,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

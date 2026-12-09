@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "category": "Inverter",
+  "range": "HT_Series",
+  "updated_at": "2026-12-09T21:34:38+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_GoodWe_HT_Series_Generic.csv": {
+      "file": "WebdynSunPM/INV_GoodWe_HT_Series_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "18b617158e6547c33e2245f89a4ed6ae92bcf84c51685c0dc3dc119fb176f625",
+      "size_bytes": 21021,
+      "register_count": 294,
+      "updated_at": "2026-12-08T15:08:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8167257426537c8c2f065cc2560c3d3bdd9241e11b99999ab50698a99f926156",
+          "size_bytes": 21022,
+          "register_count": 294,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "18b617158e6547c33e2245f89a4ed6ae92bcf84c51685c0dc3dc119fb176f625",
+          "size_bytes": 21021,
+          "register_count": 294,
+          "updated_at": "2026-12-08T15:08:35+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_GoodWe_HT_Series_Generic.ini": {
+      "file": "WebdynSun/INV_GoodWe_HT_Series_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "ad10740008e5325f8053f3fde14dec4845c2f5cd93c6e63181e5beb65ec963eb",
+      "size_bytes": 17886,
+      "register_count": 294,
+      "updated_at": "2026-12-08T15:08:35+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "11f988d7ddf1e17b34a376336a9090a5d7ac7d9d9a7da34e8489593a5e8fe56e",
+          "size_bytes": 17887,
+          "register_count": 294,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "ad10740008e5325f8053f3fde14dec4845c2f5cd93c6e63181e5beb65ec963eb",
+          "size_bytes": 17886,
+          "register_count": 294,
+          "updated_at": "2026-12-08T15:08:35+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

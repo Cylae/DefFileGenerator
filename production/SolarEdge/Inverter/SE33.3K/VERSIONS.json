@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolarEdge",
+  "category": "Inverter",
+  "range": "SE33.3K",
+  "updated_at": "2026-12-09T21:34:48+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SolarEdge_SE33.3K_Generic.csv": {
+      "file": "WebdynSunPM/INV_SolarEdge_SE33.3K_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "30ec2ea96166b7b1ff7891938e367174a0c8dc886db0a8a4ca73aafd11d7a4b6",
+      "size_bytes": 3836,
+      "register_count": 69,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "30ec2ea96166b7b1ff7891938e367174a0c8dc886db0a8a4ca73aafd11d7a4b6",
+          "size_bytes": 3836,
+          "register_count": 69,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SolarEdge_SE33.3K_Generic.ini": {
+      "file": "WebdynSun/INV_SolarEdge_SE33.3K_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4a55bb97b20826fdf49e48c263d1e02fc25c44848d95ed3403fe92e827c08363",
+      "size_bytes": 2872,
+      "register_count": 69,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4a55bb97b20826fdf49e48c263d1e02fc25c44848d95ed3403fe92e827c08363",
+          "size_bytes": 2872,
+          "register_count": 69,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "LSI",
+  "category": "Sensor",
+  "range": "SRL_LSILASTEM",
+  "updated_at": "2026-12-09T21:34:43+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_LSI_SRL_LSILASTEM_Generic.csv": {
+      "file": "WebdynSunPM/SEN_LSI_SRL_LSILASTEM_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e769a2fc9489b7e4eaad1e148ba06a090eb388ee46e04009eb41d5e3a8cd8cd9",
+      "size_bytes": 4344,
+      "register_count": 60,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e769a2fc9489b7e4eaad1e148ba06a090eb388ee46e04009eb41d5e3a8cd8cd9",
+          "size_bytes": 4344,
+          "register_count": 60,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_LSI_SRL_LSILASTEM_Generic.ini": {
+      "file": "WebdynSun/SEN_LSI_SRL_LSILASTEM_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "93d0d09ba3f69aad63f10d7df390752f4fd1d88cbbd83312a8caafaf695e38a1",
+      "size_bytes": 4132,
+      "register_count": 60,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "93d0d09ba3f69aad63f10d7df390752f4fd1d88cbbd83312a8caafaf695e38a1",
+          "size_bytes": 4132,
+          "register_count": 60,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

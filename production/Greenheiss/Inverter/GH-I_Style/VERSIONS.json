@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Greenheiss",
+  "category": "Inverter",
+  "range": "GH-I_Style",
+  "updated_at": "2026-12-09T21:34:38+00:00",
+  "sources": [
+    {
+      "filename": "GH-I Style & GH-IT 2M Modbus Communication Protocol.pdf",
+      "size_bytes": 330623,
+      "sha256": "f11710d8bfedc7a831cb55d3b5d1592dbff380093cf4a69b3b33ffd07fb94e96"
+    },
+    {
+      "filename": "GH-I Style & GH-IT 2M Modbus Communication Protocol.xlsx",
+      "size_bytes": 51548,
+      "sha256": "64b7fdcdebcae2190ed14f89ac689ef94e04c1323326ae580212b9e28e91c041"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Greenheiss_GH-I_Style_Generic.csv": {
+      "file": "WebdynSunPM/INV_Greenheiss_GH-I_Style_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "51f3d3cbd3dbd795680abd024992e10e4d95e8199d053f0dfb9cab50e1090068",
+      "size_bytes": 21107,
+      "register_count": 422,
+      "updated_at": "2026-11-27T12:59:45+00:00",
+      "sources": [
+        "GH-I Style & GH-IT 2M Modbus Communication Protocol.pdf",
+        "GH-I Style & GH-IT 2M Modbus Communication Protocol.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "66192ce6428ddc5432f95b708dfde34fd080f633cba522e1ab1bc714e61806a7",
+          "size_bytes": 21919,
+          "register_count": 422,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": [
+            "GH-I Style & GH-IT 2M Modbus Communication Protocol.pdf",
+            "GH-I Style & GH-IT 2M Modbus Communication Protocol.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "51f3d3cbd3dbd795680abd024992e10e4d95e8199d053f0dfb9cab50e1090068",
+          "size_bytes": 21107,
+          "register_count": 422,
+          "updated_at": "2026-11-27T12:59:45+00:00",
+          "sources": [
+            "GH-I Style & GH-IT 2M Modbus Communication Protocol.pdf",
+            "GH-I Style & GH-IT 2M Modbus Communication Protocol.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Greenheiss_GH-I_Style_Generic.ini": {
+      "file": "WebdynSun/INV_Greenheiss_GH-I_Style_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "73cd6ed6f0b085bc6760cc8c58c71d02bfe0706e01104e6e99f1dbc36842a2cb",
+      "size_bytes": 21469,
+      "register_count": 420,
+      "updated_at": "2026-11-27T12:59:45+00:00",
+      "sources": [
+        "GH-I Style & GH-IT 2M Modbus Communication Protocol.pdf",
+        "GH-I Style & GH-IT 2M Modbus Communication Protocol.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "43cec657304a23c1459121edf743e0ddcca2410e5fed474a8fad4d75665900e5",
+          "size_bytes": 22281,
+          "register_count": 420,
+          "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": [
+            "GH-I Style & GH-IT 2M Modbus Communication Protocol.pdf",
+            "GH-I Style & GH-IT 2M Modbus Communication Protocol.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "73cd6ed6f0b085bc6760cc8c58c71d02bfe0706e01104e6e99f1dbc36842a2cb",
+          "size_bytes": 21469,
+          "register_count": 420,
+          "updated_at": "2026-11-27T12:59:45+00:00",
+          "sources": [
+            "GH-I Style & GH-IT 2M Modbus Communication Protocol.pdf",
+            "GH-I Style & GH-IT 2M Modbus Communication Protocol.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

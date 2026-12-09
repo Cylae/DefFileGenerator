@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolaX",
+  "category": "Inverter",
+  "range": "TCP",
+  "updated_at": "2026-12-09T21:34:48+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SolaX_TCP_Generic.csv": {
+      "file": "WebdynSunPM/INV_SolaX_TCP_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e71c1f2e9151662746ae12d02036f1ab4dfa29289bb8122a260020911badd5c8",
+      "size_bytes": 9117,
+      "register_count": 156,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e71c1f2e9151662746ae12d02036f1ab4dfa29289bb8122a260020911badd5c8",
+          "size_bytes": 9117,
+          "register_count": 156,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SolaX_TCP_Generic.ini": {
+      "file": "WebdynSun/INV_SolaX_TCP_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9559d88523d8103523f53a621cc27d81eb38e211381e559dc16516ec83b6648b",
+      "size_bytes": 7616,
+      "register_count": 156,
+      "updated_at": "2026-11-26T09:21:02+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9559d88523d8103523f53a621cc27d81eb38e211381e559dc16516ec83b6648b",
+          "size_bytes": 7616,
+          "register_count": 156,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

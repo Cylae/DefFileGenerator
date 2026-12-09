@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "CarloGavazzi",
+  "category": "Meter",
+  "range": "72RVV23XOSX",
+  "updated_at": "2026-12-09T21:34:35+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_CarloGavazzi_72RVV23XOSX_Generic.csv": {
+      "file": "WebdynSunPM/MET_CarloGavazzi_72RVV23XOSX_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "618508debb12ebc30704e1027f0ed72e5231ed5d3c7f4d64a0eb2bf03a8042a7",
+      "size_bytes": 624,
+      "register_count": 14,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "618508debb12ebc30704e1027f0ed72e5231ed5d3c7f4d64a0eb2bf03a8042a7",
+          "size_bytes": 624,
+          "register_count": 14,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_CarloGavazzi_72RVV23XOSX_Generic.ini": {
+      "file": "WebdynSun/MET_CarloGavazzi_72RVV23XOSX_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "83bda24979c4bb0acb7334ef63349178967f85dfa0a87b9a504735ff1bddd84e",
+      "size_bytes": 906,
+      "register_count": 14,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "83bda24979c4bb0acb7334ef63349178967f85dfa0a87b9a504735ff1bddd84e",
+          "size_bytes": 906,
+          "register_count": 14,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

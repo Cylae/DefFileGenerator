@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Socomec",
+  "category": "Meter",
+  "range": "Diris_A",
+  "updated_at": "2026-12-09T21:34:47+00:00",
+  "sources": [
+    {
+      "filename": "542520b_QS_diris_b30.pdf",
+      "size_bytes": 575463,
+      "sha256": "452b51456e6f3e64e969e4cd5b150bedbec851e72518c5a85b7c42c51f554942"
+    },
+    {
+      "filename": "542522a_QS_diris_mod_option.pdf",
+      "size_bytes": 1414561,
+      "sha256": "7878898aa904f0a810457d6a72f758dd384fc4b7abce93771b49aa0f0d32b396"
+    },
+    {
+      "filename": "542869d_nmo_diris_b30_FR.pdf",
+      "size_bytes": 2594859,
+      "sha256": "6d2454c058184a189d9304a7e0021d0b4287a56b85e4f72959736192d9c0a4c4"
+    },
+    {
+      "filename": "DIRIS B-30 - Client.pdf",
+      "size_bytes": 2557090,
+      "sha256": "3be7716124dbd78edd74f6d7ec27bd786ab59df08f9c51225e50de24ec4773c5"
+    },
+    {
+      "filename": "DIRIS Digiware I-35 DC.pdf",
+      "size_bytes": 1543251,
+      "sha256": "fdaed02aef6150959477a5bf235ba7612a971983cfd1a7e1e0981966fae5981e"
+    },
+    {
+      "filename": "DIRIS Digiware U-20 - Client.pdf",
+      "size_bytes": 86734,
+      "sha256": "5a2b047472ea7b3dad9f8054ba898ce50becd0336063d09e604a65328103d38e"
+    },
+    {
+      "filename": "DIRIS-A-40_INSTALLATION-AND-OPERATING-MANUAL_2018-01_545802B_FR.pdf",
+      "size_bytes": 2845815,
+      "sha256": "014ddc7f185d7d3b99a3bd29735748d5079acb30913de841e07333c830cd36da"
+    },
+    {
+      "filename": "DIRIS-DIGIWARE---SYSTEME-DE-SURVEILLANCE-DE-L_ENERGIE-ELECTRIQUE_BROCHURE_2024-11_DOC0066005FR_FR.pdf",
+      "size_bytes": 4593197,
+      "sha256": "e4fa6b368e24a4dd7babb19eaf504b3959c9f3dacc96282e88aa1d4d868067a4"
+    },
+    {
+      "filename": "DIRIS-DIGIWARE-I30-HTML-CLIENT_COMMUNICATION-TABL.pdf",
+      "size_bytes": 367800,
+      "sha256": "c6ba55f526f56ae037dcf55ffee8def369108c9067dc3719d395a57a455fe203"
+    },
+    {
+      "filename": "DIRIS-DIGIWARE-I33-HTML-CLIENT_COMMUNICATION-TABL.pdf",
+      "size_bytes": 455489,
+      "sha256": "fba1a566ee02d21a59f3f55df14aac483c741eab11d96ea9f3b7aff2831e89cf"
+    },
+    {
+      "filename": "DIRIS-DIGIWARE-M-&-D_COMMUNICATION-TABLE_2025-01_CMT-SNMP-OID-LIST_EN.xlsx",
+      "size_bytes": 212583,
+      "sha256": "063210b6a7735bf4f31425c4c3773570e814beec6357c7205979f340937004d5"
+    },
+    {
+      "filename": "DIRIS-DIGIWARE-M-50_M-70---PASSERELLE-DE-COMMUNICATION-MULTIFONCTION_INSTALLATION-AND-OPERATING-MANUAL_2025-03_548751E_FR_26.pdf",
+      "size_bytes": 14124381,
+      "sha256": "f85afbb7b6cfe6a8a6d500570813bda2fa2b3d5273616622a7d9b2941b66168c"
+    },
+    {
+      "filename": "DIRIS-DIGIWARE-M-X0_FCC-SDOC_DECLARATION-OF-CONFORMITY_2023-04_COD-23-124434_EN-US_0.pdf",
+      "size_bytes": 217046,
+      "sha256": "85b7545802803c8e6ffa4abe8d19ebdb5ee3e186c2f963e3d2d794010c3422fc"
+    },
+    {
+      "filename": "DIRIS-M_INSTALLATION-AND-OPERATING-MANUAL_2017-08_870355E_FR-FR.pdf",
+      "size_bytes": 11815164,
+      "sha256": "347d28c41ce14df8597793964098e6a720a8f04412c875b45c7d759f187c278c"
+    },
+    {
+      "filename": "Note Technique_DIRIS Digiware Communication.pdf",
+      "size_bytes": 2323578,
+      "sha256": "17829197d40936541fdbd3cdf905dd3d624b92a7b36415364b6cc521c404c4dc"
+    },
+    {
+      "filename": "Sources diris A10.txt",
+      "size_bytes": 126,
+      "sha256": "8db6651e1c35a8acda7f9f53847f11f3765c3ab29378dcd7ad8361402fe84480"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Socomec_Diris_A_Generic.csv": {
+      "file": "WebdynSunPM/MET_Socomec_Diris_A_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9fb59316bf9f4613e9831a82a869c82eeeecfe671966456515ee77523f0ec9c9",
+      "size_bytes": 27987,
+      "register_count": 453,
+      "updated_at": "2026-11-26T09:21:01+00:00",
+      "sources": [
+        "542520b_QS_diris_b30.pdf",
+        "542522a_QS_diris_mod_option.pdf",
+        "542869d_nmo_diris_b30_FR.pdf",
+        "DIRIS B-30 - Client.pdf",
+        "DIRIS Digiware I-35 DC.pdf",
+        "DIRIS Digiware U-20 - Client.pdf",
+        "DIRIS-A-40_INSTALLATION-AND-OPERATING-MANUAL_2018-01_545802B_FR.pdf",
+        "DIRIS-DIGIWARE---SYSTEME-DE-SURVEILLANCE-DE-L_ENERGIE-ELECTRIQUE_BROCHURE_2024-11_DOC0066005FR_FR.pdf",
+        "DIRIS-DIGIWARE-I30-HTML-CLIENT_COMMUNICATION-TABL.pdf",
+        "DIRIS-DIGIWARE-I33-HTML-CLIENT_COMMUNICATION-TABL.pdf",
+        "DIRIS-DIGIWARE-M-&-D_COMMUNICATION-TABLE_2025-01_CMT-SNMP-OID-LIST_EN.xlsx",
+        "DIRIS-DIGIWARE-M-50_M-70---PASSERELLE-DE-COMMUNICATION-MULTIFONCTION_INSTALLATION-AND-OPERATING-MANUAL_2025-03_548751E_FR_26.pdf",
+        "DIRIS-DIGIWARE-M-X0_FCC-SDOC_DECLARATION-OF-CONFORMITY_2023-04_COD-23-124434_EN-US_0.pdf",
+        "DIRIS-M_INSTALLATION-AND-OPERATING-MANUAL_2017-08_870355E_FR-FR.pdf",
+        "Note Technique_DIRIS Digiware Communication.pdf",
+        "Sources diris A10.txt"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9fb59316bf9f4613e9831a82a869c82eeeecfe671966456515ee77523f0ec9c9",
+          "size_bytes": 27987,
+          "register_count": 453,
+          "updated_at": "2026-11-26T09:21:01+00:00",
+          "sources": [
+            "542520b_QS_diris_b30.pdf",
+            "542522a_QS_diris_mod_option.pdf",
+            "542869d_nmo_diris_b30_FR.pdf",
+            "DIRIS B-30 - Client.pdf",
+            "DIRIS Digiware I-35 DC.pdf",
+            "DIRIS Digiware U-20 - Client.pdf",
+            "DIRIS-A-40_INSTALLATION-AND-OPERATING-MANUAL_2018-01_545802B_FR.pdf",
+            "DIRIS-DIGIWARE---SYSTEME-DE-SURVEILLANCE-DE-L_ENERGIE-ELECTRIQUE_BROCHURE_2024-11_DOC0066005FR_FR.pdf",
+            "DIRIS-DIGIWARE-I30-HTML-CLIENT_COMMUNICATION-TABL.pdf",
+            "DIRIS-DIGIWARE-I33-HTML-CLIENT_COMMUNICATION-TABL.pdf",
+            "DIRIS-DIGIWARE-M-&-D_COMMUNICATION-TABLE_2025-01_CMT-SNMP-OID-LIST_EN.xlsx",
+            "DIRIS-DIGIWARE-M-50_M-70---PASSERELLE-DE-COMMUNICATION-MULTIFONCTION_INSTALLATION-AND-OPERATING-MANUAL_2025-03_548751E_FR_26.pdf",
+            "DIRIS-DIGIWARE-M-X0_FCC-SDOC_DECLARATION-OF-CONFORMITY_2023-04_COD-23-124434_EN-US_0.pdf",
+            "DIRIS-M_INSTALLATION-AND-OPERATING-MANUAL_2017-08_870355E_FR-FR.pdf",
+            "Note Technique_DIRIS Digiware Communication.pdf",
+            "Sources diris A10.txt"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Socomec_Diris_A_Generic.ini": {
+      "file": "WebdynSun/MET_Socomec_Diris_A_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5bdb28e7d85aba1ca4a26009488e3e4a6e950b4a917871773256cb17bdd42920",
+      "size_bytes": 23736,
+      "register_count": 452,
+      "updated_at": "2026-11-26T09:21:01+00:00",
+      "sources": [
+        "542520b_QS_diris_b30.pdf",
+        "542522a_QS_diris_mod_option.pdf",
+        "542869d_nmo_diris_b30_FR.pdf",
+        "DIRIS B-30 - Client.pdf",
+        "DIRIS Digiware I-35 DC.pdf",
+        "DIRIS Digiware U-20 - Client.pdf",
+        "DIRIS-A-40_INSTALLATION-AND-OPERATING-MANUAL_2018-01_545802B_FR.pdf",
+        "DIRIS-DIGIWARE---SYSTEME-DE-SURVEILLANCE-DE-L_ENERGIE-ELECTRIQUE_BROCHURE_2024-11_DOC0066005FR_FR.pdf",
+        "DIRIS-DIGIWARE-I30-HTML-CLIENT_COMMUNICATION-TABL.pdf",
+        "DIRIS-DIGIWARE-I33-HTML-CLIENT_COMMUNICATION-TABL.pdf",
+        "DIRIS-DIGIWARE-M-&-D_COMMUNICATION-TABLE_2025-01_CMT-SNMP-OID-LIST_EN.xlsx",
+        "DIRIS-DIGIWARE-M-50_M-70---PASSERELLE-DE-COMMUNICATION-MULTIFONCTION_INSTALLATION-AND-OPERATING-MANUAL_2025-03_548751E_FR_26.pdf",
+        "DIRIS-DIGIWARE-M-X0_FCC-SDOC_DECLARATION-OF-CONFORMITY_2023-04_COD-23-124434_EN-US_0.pdf",
+        "DIRIS-M_INSTALLATION-AND-OPERATING-MANUAL_2017-08_870355E_FR-FR.pdf",
+        "Note Technique_DIRIS Digiware Communication.pdf",
+        "Sources diris A10.txt"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5bdb28e7d85aba1ca4a26009488e3e4a6e950b4a917871773256cb17bdd42920",
+          "size_bytes": 23736,
+          "register_count": 452,
+          "updated_at": "2026-11-26T09:21:01+00:00",
+          "sources": [
+            "542520b_QS_diris_b30.pdf",
+            "542522a_QS_diris_mod_option.pdf",
+            "542869d_nmo_diris_b30_FR.pdf",
+            "DIRIS B-30 - Client.pdf",
+            "DIRIS Digiware I-35 DC.pdf",
+            "DIRIS Digiware U-20 - Client.pdf",
+            "DIRIS-A-40_INSTALLATION-AND-OPERATING-MANUAL_2018-01_545802B_FR.pdf",
+            "DIRIS-DIGIWARE---SYSTEME-DE-SURVEILLANCE-DE-L_ENERGIE-ELECTRIQUE_BROCHURE_2024-11_DOC0066005FR_FR.pdf",
+            "DIRIS-DIGIWARE-I30-HTML-CLIENT_COMMUNICATION-TABL.pdf",
+            "DIRIS-DIGIWARE-I33-HTML-CLIENT_COMMUNICATION-TABL.pdf",
+            "DIRIS-DIGIWARE-M-&-D_COMMUNICATION-TABLE_2025-01_CMT-SNMP-OID-LIST_EN.xlsx",
+            "DIRIS-DIGIWARE-M-50_M-70---PASSERELLE-DE-COMMUNICATION-MULTIFONCTION_INSTALLATION-AND-OPERATING-MANUAL_2025-03_548751E_FR_26.pdf",
+            "DIRIS-DIGIWARE-M-X0_FCC-SDOC_DECLARATION-OF-CONFORMITY_2023-04_COD-23-124434_EN-US_0.pdf",
+            "DIRIS-M_INSTALLATION-AND-OPERATING-MANUAL_2017-08_870355E_FR-FR.pdf",
+            "Note Technique_DIRIS Digiware Communication.pdf",
+            "Sources diris A10.txt"
+          ]
+        }
+      ]
+    }
+  }
+}

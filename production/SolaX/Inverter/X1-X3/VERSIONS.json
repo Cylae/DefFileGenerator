@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolaX",
+  "category": "Inverter",
+  "range": "X1-X3",
+  "updated_at": "2026-12-09T21:34:48+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_SolaX_X1-X3_Generic.csv": {
+      "file": "WebdynSunPM/INV_SolaX_X1-X3_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "cdd8755d5a31ae54e4913fa08947366ea0f810d3ab0e6fca0777f05b133c841f",
+      "size_bytes": 9163,
+      "register_count": 157,
+      "updated_at": "2026-11-27T12:59:49+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a4ed6c5893247161de7814fe20eb9890c3b91891ae5fc333f5e219c2f06296eb",
+          "size_bytes": 9163,
+          "register_count": 157,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "cdd8755d5a31ae54e4913fa08947366ea0f810d3ab0e6fca0777f05b133c841f",
+          "size_bytes": 9163,
+          "register_count": 157,
+          "updated_at": "2026-11-27T12:59:49+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_SolaX_X1-X3_Generic.ini": {
+      "file": "WebdynSun/INV_SolaX_X1-X3_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "21a2bec668391d7546eeacfacb0d23f0ba34204aa8ec5f4aec5ae5846ee7d3e8",
+      "size_bytes": 7712,
+      "register_count": 157,
+      "updated_at": "2026-11-27T12:59:49+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "068e39aebf3984d1a914473f47e920cb717d6f37c04c5d25897dfdb65b91b34a",
+          "size_bytes": 7712,
+          "register_count": 157,
+          "updated_at": "2026-11-26T09:21:02+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "21a2bec668391d7546eeacfacb0d23f0ba34204aa8ec5f4aec5ae5846ee7d3e8",
+          "size_bytes": 7712,
+          "register_count": 157,
+          "updated_at": "2026-11-27T12:59:49+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

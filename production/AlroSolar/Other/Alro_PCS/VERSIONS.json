@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "AlroSolar",
+  "category": "Other",
+  "range": "Alro_PCS",
+  "updated_at": "2026-12-09T21:34:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_AlroSolar_Alro_PCS_Generic.csv": {
+      "file": "WebdynSunPM/OTH_AlroSolar_Alro_PCS_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "461b42e93d68c0a4929f822e0e52cd81c5f1bb67b2613a49627d6070a61df89b",
+      "size_bytes": 33176,
+      "register_count": 443,
+      "updated_at": "2026-11-27T12:59:43+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "aee345b3dc20d8d9175a9fcc65ba046ddfcd183e6e8efb5dfc29328e63a7701e",
+          "size_bytes": 33832,
+          "register_count": 443,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "461b42e93d68c0a4929f822e0e52cd81c5f1bb67b2613a49627d6070a61df89b",
+          "size_bytes": 33176,
+          "register_count": 443,
+          "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_AlroSolar_Alro_PCS_Generic.ini": {
+      "file": "WebdynSun/OTH_AlroSolar_Alro_PCS_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "6c0548c512d9ce3e12bd6c23b168d510db7601755b14dadfb447abd2cd85ec32",
+      "size_bytes": 27453,
+      "register_count": 443,
+      "updated_at": "2026-11-27T12:59:43+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "054d542aa0442e0191040f4b6734392c0af29611cb1654da33048d60af0236fe",
+          "size_bytes": 28109,
+          "register_count": 443,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "6c0548c512d9ce3e12bd6c23b168d510db7601755b14dadfb447abd2cd85ec32",
+          "size_bytes": 27453,
+          "register_count": 443,
+          "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

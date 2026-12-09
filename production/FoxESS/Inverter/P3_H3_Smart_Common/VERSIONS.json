@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "FoxESS",
+  "category": "Inverter",
+  "range": "P3_H3_Smart_Common",
+  "updated_at": "2026-12-09T21:34:37+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_FoxESS_P3_H3_Smart_Common_Generic.csv": {
+      "file": "WebdynSunPM/INV_FoxESS_P3_H3_Smart_Common_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.10",
+      "sha256": "40e4434e41be945fc214e3b052d16b8a86c52d4e5a7e29b0a4513699a29ffcae",
+      "size_bytes": 9883,
+      "register_count": 165,
+      "updated_at": "2026-12-08T11:30:54+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c6886dd89b5dfb8486c58a8d425844599d6864db218578f3f13954aa85793950",
+          "size_bytes": 6942,
+          "register_count": 116,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "a12ef16363eb62854b3003163f020ee15f59777321876a31c03d368970f2d04a",
+          "size_bytes": 6943,
+          "register_count": 116,
+          "updated_at": "2026-11-26T09:48:49+00:00",
+          "sources": [
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "c6886dd89b5dfb8486c58a8d425844599d6864db218578f3f13954aa85793950",
+          "size_bytes": 6942,
+          "register_count": 116,
+          "updated_at": "2026-11-26T09:48:56+00:00",
+          "sources": [
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "a12ef16363eb62854b3003163f020ee15f59777321876a31c03d368970f2d04a",
+          "size_bytes": 6943,
+          "register_count": 116,
+          "updated_at": "2026-11-26T09:50:25+00:00",
+          "sources": [
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "c6886dd89b5dfb8486c58a8d425844599d6864db218578f3f13954aa85793950",
+          "size_bytes": 6942,
+          "register_count": 116,
+          "updated_at": "2026-11-26T09:50:34+00:00",
+          "sources": [
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        },
+        {
+          "version": "1.0.5",
+          "sha256": "b61f119eb68c632880939f95f69757431d2e10f50a28e1fe63ef143ea4072cc9",
+          "size_bytes": 6942,
+          "register_count": 116,
+          "updated_at": "2026-11-27T12:59:44+00:00",
+          "sources": [
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        },
+        {
+          "version": "1.0.6",
+          "sha256": "19fbf98562c9205390bff863da94f4e66364bb9fc45e50c437195cb0935b4ec2",
+          "size_bytes": 8921,
+          "register_count": 150,
+          "updated_at": "2026-12-01T15:27:05+00:00",
+          "sources": [
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        },
+        {
+          "version": "1.0.7",
+          "sha256": "455748b360ff9b903ceaa46e5884646ad2966dc6e10174b9f10e7fd4b20debcd",
+          "size_bytes": 9171,
+          "register_count": 154,
+          "updated_at": "2026-12-03T10:00:23+00:00",
+          "sources": [
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        },
+        {
+          "version": "1.0.8",
+          "sha256": "46ffce41e1e8034a376dcfdfe59c4445718285b34f4bb56ec3affb6b38a96326",
+          "size_bytes": 9165,
+          "register_count": 154,
+          "updated_at": "2026-12-04T14:37:24+00:00",
+          "sources": [
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        },
+        {
+          "version": "1.0.9",
+          "sha256": "455748b360ff9b903ceaa46e5884646ad2966dc6e10174b9f10e7fd4b20debcd",
+          "size_bytes": 9171,
+          "register_count": 154,
+          "updated_at": "2026-12-04T14:57:47+00:00",
+          "sources": [
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        },
+        {
+          "version": "1.0.10",
+          "sha256": "40e4434e41be945fc214e3b052d16b8a86c52d4e5a7e29b0a4513699a29ffcae",
+          "size_bytes": 9883,
+          "register_count": 165,
+          "updated_at": "2026-12-08T11:30:54+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_FoxESS_P3_H3_Smart_Common_Generic.ini": {
+      "file": "WebdynSun/INV_FoxESS_P3_H3_Smart_Common_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.4",
+      "sha256": "7c6ff97d5fabb9c61efb490e73c9e249ca6b165c9082aa3046f8b5db33bc2bc1",
+      "size_bytes": 9041,
+      "register_count": 165,
+      "updated_at": "2026-12-08T11:30:54+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d95a8a4adc0702e3694316d3d2f6b5e990b749ecc69e23f191603633fd2cb10f",
+          "size_bytes": 6312,
+          "register_count": 116,
+          "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "fa19a15a28d3c66e74f66f5489c834bb61b83049ecdb012f35bfbbae3db83994",
+          "size_bytes": 6313,
+          "register_count": 116,
+          "updated_at": "2026-11-27T12:59:44+00:00",
+          "sources": [
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "78c03ea0adcf36c26eed0189ea075b9e291d1bf280e8369c05415fa54e9089ea",
+          "size_bytes": 8105,
+          "register_count": 150,
+          "updated_at": "2026-12-01T15:27:05+00:00",
+          "sources": [
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "682c688c54e50a4d4d250b66c95fa388196bd6f199611c7e0b2db08a7d6eedec",
+          "size_bytes": 8401,
+          "register_count": 154,
+          "updated_at": "2026-12-03T10:00:23+00:00",
+          "sources": [
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+            "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
+            "foxess_modbus_upstream_reference.json",
+            "LICENSE_foxess_modbus_MIT.txt"
+          ]
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "7c6ff97d5fabb9c61efb490e73c9e249ca6b165c9082aa3046f8b5db33bc2bc1",
+          "size_bytes": 9041,
+          "register_count": 165,
+          "updated_at": "2026-12-08T11:30:54+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "AnswerDrives",
+  "category": "Inverter",
+  "range": "Inverter",
+  "updated_at": "2026-12-09T21:34:34+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_AnswerDrives_Inverter_Generic.csv": {
+      "file": "WebdynSunPM/INV_AnswerDrives_Inverter_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.2",
+      "sha256": "a0952776ed3f0918c4ed81393efd50e5afd14ec6a4fc3f9ea7fe393eb6e130dc",
+      "size_bytes": 9985,
+      "register_count": 151,
+      "updated_at": "2026-12-08T15:08:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "211fafa06528ce6ac32b87030886a98359d12b8468b069259f7347b396a1c4df",
+          "size_bytes": 9997,
+          "register_count": 151,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "09864c0872f402df6b96ee5ea1987207a29597b4fe56cbfa3d2607e758b9a369",
+          "size_bytes": 9989,
+          "register_count": 151,
+          "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "a0952776ed3f0918c4ed81393efd50e5afd14ec6a4fc3f9ea7fe393eb6e130dc",
+          "size_bytes": 9985,
+          "register_count": 151,
+          "updated_at": "2026-12-08T15:08:33+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_AnswerDrives_Inverter_Generic.ini": {
+      "file": "WebdynSun/INV_AnswerDrives_Inverter_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "8d921606f3c45db888ee9f21c05abe4ef04e2a16b855bb3c5d4da833b817b6c5",
+      "size_bytes": 7421,
+      "register_count": 151,
+      "updated_at": "2026-11-27T12:59:43+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f70ccd8003a9f6d0c2d18d5c36023678d72f3d9409050c03f1e2da0f1979745d",
+          "size_bytes": 7429,
+          "register_count": 151,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "8d921606f3c45db888ee9f21c05abe4ef04e2a16b855bb3c5d4da833b817b6c5",
+          "size_bytes": 7421,
+          "register_count": 151,
+          "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

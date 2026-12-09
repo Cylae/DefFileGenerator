@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "category": "Inverter",
+  "range": "PVI-50_60",
+  "updated_at": "2026-12-09T21:34:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_PVI-50_60_Generic.csv": {
+      "file": "WebdynSunPM/INV_ABB_PVI-50_60_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.4",
+      "sha256": "3d14eff59cc02d95a8d2b8305942ab5217cbd6888af0a1d7d0aebe29030222c3",
+      "size_bytes": 54283,
+      "register_count": 1060,
+      "updated_at": "2026-12-08T15:08:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4e6bf184a05554b778d84e6cd7b8ed413478dae9b0f2b36577eaf70be31bea75",
+          "size_bytes": 55099,
+          "register_count": 1060,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "89c210206007c0a56ad4718bc8afbd9406faad3f920b9cd1dd3dfe97b3f5e3fc",
+          "size_bytes": 54289,
+          "register_count": 1060,
+          "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "895dc6d7406c568a5005b1e9b3ce732dc1197f723da80e8b2cc33fe597d4b980",
+          "size_bytes": 54601,
+          "register_count": 1060,
+          "updated_at": "2026-12-04T14:37:14+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "89c210206007c0a56ad4718bc8afbd9406faad3f920b9cd1dd3dfe97b3f5e3fc",
+          "size_bytes": 54289,
+          "register_count": 1060,
+          "updated_at": "2026-12-04T14:57:45+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "3d14eff59cc02d95a8d2b8305942ab5217cbd6888af0a1d7d0aebe29030222c3",
+          "size_bytes": 54283,
+          "register_count": 1060,
+          "updated_at": "2026-12-08T15:08:33+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_PVI-50_60_Generic.ini": {
+      "file": "WebdynSun/INV_ABB_PVI-50_60_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.4",
+      "sha256": "c37fe73cb9b1085ac76a4fc0eb944d953015114f19db3f18e4b168cfcd3f9f85",
+      "size_bytes": 41194,
+      "register_count": 1060,
+      "updated_at": "2026-12-08T15:08:33+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d5fbd52ef32ee8e13a2d525f749ac8065ba0a9b5a18171cea1e7d27511628414",
+          "size_bytes": 42010,
+          "register_count": 1060,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "971ed69a26377dd217b8f3b512020e52e5fb35ac610d211d7b155ba939bd92e1",
+          "size_bytes": 41200,
+          "register_count": 1060,
+          "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "cdf48270b920fe50c5b9b6b529548df73443b33c909ccbae3188a346df872f11",
+          "size_bytes": 41512,
+          "register_count": 1060,
+          "updated_at": "2026-12-04T14:37:14+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "971ed69a26377dd217b8f3b512020e52e5fb35ac610d211d7b155ba939bd92e1",
+          "size_bytes": 41200,
+          "register_count": 1060,
+          "updated_at": "2026-12-04T14:57:45+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "c37fe73cb9b1085ac76a4fc0eb944d953015114f19db3f18e4b168cfcd3f9f85",
+          "size_bytes": 41194,
+          "register_count": 1060,
+          "updated_at": "2026-12-08T15:08:33+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

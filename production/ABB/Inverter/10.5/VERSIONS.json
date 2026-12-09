@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "category": "Inverter",
+  "range": "10.5",
+  "updated_at": "2026-12-09T21:34:33+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_ABB_10.5_Generic.csv": {
+      "file": "WebdynSunPM/INV_ABB_10.5_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "425b3adeb523ce5b4df607fb4e4a200aa8a83b19aae13d9d37adba608bf7aefe",
+      "size_bytes": 943,
+      "register_count": 19,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "425b3adeb523ce5b4df607fb4e4a200aa8a83b19aae13d9d37adba608bf7aefe",
+          "size_bytes": 943,
+          "register_count": 19,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_10.5_Generic.ini": {
+      "file": "WebdynSun/INV_ABB_10.5_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2ae66c17cc9dd7b7e314aeb6cb03c039a5b6709c4098fd806cd47120f8c03fc2",
+      "size_bytes": 949,
+      "register_count": 19,
+      "updated_at": "2026-11-26T09:20:56+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2ae66c17cc9dd7b7e314aeb6cb03c039a5b6709c4098fd806cd47120f8c03fc2",
+          "size_bytes": 949,
+          "register_count": 19,
+          "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Refusol",
+  "category": "Inverter",
+  "range": "Generic",
+  "updated_at": "2026-12-09T21:34:44+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Refusol_GENERIC_Generic.csv": {
+      "file": "WebdynSunPM/INV_Refusol_GENERIC_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7463ba956bd8e7e40af4819bd7fed79a4043af830f4cf2d8198335c7026d172b",
+      "size_bytes": 28213,
+      "register_count": 536,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7463ba956bd8e7e40af4819bd7fed79a4043af830f4cf2d8198335c7026d172b",
+          "size_bytes": 28213,
+          "register_count": 536,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Refusol_GENERIC_Generic.ini": {
+      "file": "WebdynSun/INV_Refusol_GENERIC_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3709b021a22e4feb4d9c99a58bdff6c176d248278af01127bade3b66392631f7",
+      "size_bytes": 26255,
+      "register_count": 525,
+      "updated_at": "2026-11-26T09:21:00+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3709b021a22e4feb4d9c99a58bdff6c176d248278af01127bade3b66392631f7",
+          "size_bytes": 26255,
+          "register_count": 525,
+          "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}
