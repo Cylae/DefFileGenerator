@@ -108,9 +108,9 @@ class TestExtractor(unittest.TestCase):
         self.assertEqual(mapped[0]["Type"], "U16")
 
     def test_pdf_page_validation(self):
-        # Mocking pdfplumber.open is complex, but we can test the input handling
-        self.extractor.extract_from_pdf("nonexistent.pdf", pages="1,2,3")
-        # Should log error and return empty iterator (tested via coverage or manual run)
+        # Extractors return iterators; exhausting one for a missing PDF yields 0 tables.
+        tables = list(self.extractor.extract_from_pdf("nonexistent.pdf", pages="1,2,3"))
+        self.assertEqual(tables, [])
 
     def test_peek_generator_empty(self):
         from DefFileGenerator.def_gen import peek_generator

@@ -926,7 +926,7 @@ def plate_20_overview_ecosystem() -> str:
         </div>
         <div class="note-box">
           <b>137 Manufacturers</b> · <b>632 Certified Production CSV/INI Pairs</b> · <b>21 HD Engineering &amp; Wiring Plates</b>.<br>
-          Full source provenance ledger: <code>docs/MANUFACTURERS_SOURCES_CATALOG.md</code> · <code>production/SOURCES.md</code> · <code>sources/MANIFEST.json</code>.
+          Full source provenance ledger: <code>production/SOURCES.md</code> · <code>sources/MANIFEST.json</code> · <code>sources/README.md</code>.
         </div>
       </div>
     </div>
@@ -960,7 +960,7 @@ def _find_browser() -> Path:
     for cand in BROWSER_CANDIDATES:
         if cand.is_file():
             return cand
-    for name in ("chrome", "msedge", "chromium"):
+    for name in ("google-chrome", "chrome", "msedge", "chromium"):
         found = shutil.which(name)
         if found:
             return Path(found)

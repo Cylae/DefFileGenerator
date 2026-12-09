@@ -59,6 +59,29 @@ UNSAFE_GH_EXPR_RE = re.compile(
 )
 BLIND_GIT_ADD_RE = re.compile(r"(?m)(?:^|[;&|])\s*git\s+add\s+(?:-A|--all|\.)(?:\s|$)")
 MD_LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+HTML_LINK_RE = re.compile(r"""(?:href|src)=["']([^"']+)["']""", re.IGNORECASE)
+GH_BLOB_URL_RE = re.compile(
+    r"https://github\.com/Cylae/DefFileGenerator/blob/main/([^\s)\"'>#]+)"
+)
+FORBIDDEN_TRACKED_PREFIXES = (
+    "definitions_history/",
+    "docs/images/ranges/",
+    "logs/",
+    "scratch/",
+    "dist/",
+    "build/",
+    ".worktrees/",
+    "Definitions/",
+    "generated_definitions/",
+    "tagged_definitions/",
+    "MarsRenewable_Definitions/",
+    "FoxESS_P3_H3_Pro_Definitions/",
+    "Dyness_DH_Series_Definitions/",
+    "X7_Definitions/",
+)
+MAX_FIXTURE_BYTES = 256 * 1024
+MAX_REPO_NON_SOURCE_BYTES = int(2.5 * 1024 * 1024)
+MAX_SOURCE_FILE_BYTES = 25 * 1024 * 1024
 
 CATEGORY_METADATA: dict[str, tuple[str, str]] = {
     "INV": ("Inverter", "INV"),
@@ -79,7 +102,7 @@ ACTION_DESCRIPTIONS: list[tuple[str, str]] = [
     ("security", "Run Bandit security scan, pip check, and GitHub workflow security hygiene"),
     ("stress", "Run Generator & SemanticValidator throughput benchmarks + 5-Pillar catalog timing"),
     ("refresh-catalog", "Rebuild CATALOG.json, MANIFEST.json, SOURCES.md & verify production"),
-    ("refresh-wiring", "Regenerate all per-range topology PNGs (and optional --plates HD atlas)"),
+    ("refresh-wiring", "Regenerate local per-range topology PNGs (and optional --plates HD atlas)"),
     ("scaffold-range", "Create an Apollo-compliant <Manufacturer>/<Range>/ skeleton"),
     ("bump-version", "Atomically synchronize package version across _version.py & pyproject.toml"),
     ("release-check", "Build wheel+sdist, run isolated clean-venv smoke test & SHA-256 report"),
@@ -168,6 +191,12 @@ def cmd_catalog(_args: argparse.Namespace) -> int:
     if rc_tests != 0:
         return rc_tests
 
+    hygiene_issues = audit_repo_hygiene(REPO_ROOT)
+    if hygiene_issues:
+        for issue in hygiene_issues[:25]:
+            print(f"[HYGIENE] {issue}", file=sys.stderr)
+        return 1
+
     prod_csvs = list((REPO_ROOT / "production").glob("*/*/WebdynSunPM/*.csv"))
     vendors = sorted({p.relative_to(REPO_ROOT / "production").parts[0] for p in prod_csvs})
     manifest = json.loads((REPO_ROOT / "sources" / "MANIFEST.json").read_text(encoding="utf-8"))
@@ -181,10 +210,98 @@ def cmd_catalog(_args: argparse.Namespace) -> int:
         f"| Manufacturers represented | **{len(vendors)}** | PASS |\n"
         f"| SHA-256 archived source docs (`MANIFEST.json`) | **{manifest.get('total_documents', 0)}** | PASS |\n"
         f"| HD CAD wiring plates (`docs/images/`) | **{len(hd_plates)}** | PASS |\n"
+        f"| Tracked hygiene & size guardrails | **0 violations** | PASS |\n"
     )
     print("\n" + summary)
     _append_github_summary(summary)
     return 0
+
+
+def _exists_case_exact(base: Path, target_rel: str) -> bool:
+    """Verify target exists using exact segment casing even on case-insensitive Windows FS."""
+    root = base.resolve()
+    raw = target_rel.strip().rstrip("/")
+    if not raw:
+        return True
+    cur = base
+    for part in Path(raw).parts:
+        if part in ("", "."):
+            continue
+        if part == "..":
+            cur = cur.parent
+            if not cur.is_dir():
+                return False
+            continue
+        try:
+            entries = os.listdir(cur)
+        except OSError:
+            return False
+        if part not in entries:
+            return False
+        cur = cur / part
+    resolved = cur.resolve()
+    if resolved != root and root not in resolved.parents:
+        return cur.exists()
+    return cur.exists()
+
+
+def audit_repo_hygiene(root: Path = REPO_ROOT) -> list[str]:
+    """Verify tracked repository hygiene: forbidden paths/files, size ceilings, and fixture dedup."""
+    issues: list[str] = []
+    if (root / ".git").exists():
+        raw_out = subprocess.check_output(
+            ["git", "ls-files", "-z"],
+            cwd=str(root),
+        )
+        rel_paths = [p.decode("utf-8", errors="replace") for p in raw_out.split(b"\0") if p]
+    else:
+        rel_paths = [
+            p.relative_to(root).as_posix()
+            for p in sorted(root.rglob("*"))
+            if p.is_file() and ".git" not in p.parts
+        ]
+
+    fixture_hashes: dict[str, str] = {}
+    for rel in rel_paths:
+        norm = rel.replace("\\", "/")
+        fname = norm.rsplit("/", 1)[-1]
+        if fname.startswith(("~$", ".~lock.")) or fname in {
+            ".DS_Store",
+            "Thumbs.db",
+            "dup_report.json",
+        }:
+            issues.append(f"Forbidden junk/lock file tracked: {norm}")
+        if "__pycache__/" in norm or norm.endswith((".pyc", ".pyo")):
+            issues.append(f"Forbidden Python bytecode tracked: {norm}")
+        if any(norm.startswith(prefix) for prefix in FORBIDDEN_TRACKED_PREFIXES):
+            issues.append(f"Forbidden directory artifact tracked: {norm}")
+
+        fpath = root / norm
+        if not fpath.is_file():
+            continue
+        sz = fpath.stat().st_size
+        if norm.startswith("tests/fixtures/"):
+            if sz > MAX_FIXTURE_BYTES:
+                issues.append(
+                    f"Oversized test fixture ({sz} B > {MAX_FIXTURE_BYTES} B limit): {norm}"
+                )
+            digest = hashlib.sha256(fpath.read_bytes()).hexdigest()
+            if digest in fixture_hashes:
+                issues.append(
+                    f"Duplicate test fixture bytes: {norm} == {fixture_hashes[digest]}"
+                )
+            else:
+                fixture_hashes[digest] = norm
+        elif norm.startswith("sources/"):
+            if sz > MAX_SOURCE_FILE_BYTES:
+                issues.append(
+                    f"Oversized source file ({sz} B > {MAX_SOURCE_FILE_BYTES} B limit): {norm}"
+                )
+        elif sz > MAX_REPO_NON_SOURCE_BYTES:
+            issues.append(
+                f"Oversized non-source file ({sz} B > {MAX_REPO_NON_SOURCE_BYTES} B limit): {norm}"
+            )
+    return issues
 
 
 def audit_docs_and_paths(root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
@@ -240,17 +357,34 @@ def audit_docs_and_paths(root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
         if not md.is_file():
             continue
         raw = md.read_text(encoding="utf-8", errors="ignore")
+        # For CHANGELOG.md, limit strict local-link validation to the current [Unreleased] top section.
+        if md.name == "CHANGELOG.md" and "## [0.5.0]" in raw:
+            raw = raw.split("## [0.5.0]", 1)[0]
         stripped = re.sub(r"```.*?```", "", raw, flags=re.DOTALL)
-        for match in MD_LINK_RE.finditer(stripped):
-            target = match.group(1).strip().split()[0]
-            if target.startswith(("http://", "https://", "mailto:", "#", "file://")):
+        targets = [m.group(1).strip().split()[0] for m in MD_LINK_RE.finditer(stripped)]
+        targets.extend(m.group(1).strip() for m in HTML_LINK_RE.finditer(stripped))
+        for target in targets:
+            if target.startswith(("http://", "https://", "mailto:", "#", "file://", "data:")):
                 continue
             path_part = unquote(target.split("#", 1)[0])
             if not path_part:
                 continue
-            resolved = (md.parent / path_part).resolve()
-            if not resolved.exists():
+            if not _exists_case_exact(md.parent, path_part):
                 broken.append(f"{md.relative_to(root).as_posix()} -> {target}")
+        for blob_match in GH_BLOB_URL_RE.finditer(stripped):
+            rel_repo = unquote(blob_match.group(1))
+            if not _exists_case_exact(root, rel_repo):
+                broken.append(
+                    f"{md.relative_to(root).as_posix()} -> {blob_match.group(0)}"
+                )
+
+    for gh_file in sorted((root / ".github").rglob("*.yml")):
+        rel_gh = gh_file.relative_to(root).as_posix()
+        raw_gh = gh_file.read_text(encoding="utf-8", errors="ignore")
+        for blob_match in GH_BLOB_URL_RE.finditer(raw_gh):
+            rel_repo = unquote(blob_match.group(1))
+            if not _exists_case_exact(root, rel_repo):
+                broken.append(f"{rel_gh} -> {blob_match.group(0)}")
 
     return path_hits, broken
 
@@ -770,6 +904,13 @@ def cmd_security(args: argparse.Namespace) -> int:
     if rc != 0:
         return rc
 
+    hygiene_issues = audit_repo_hygiene(REPO_ROOT)
+    if hygiene_issues:
+        for issue in hygiene_issues[:25]:
+            print(f"[REPO-HYGIENE] {issue}", file=sys.stderr)
+        return 1
+    print("[REPO-HYGIENE] Zero forbidden tracked files, lock files, or oversized fixtures.")
+
     if args.pip_audit:
         audit_cmd = _resolve_tool("pip-audit")
         if audit_cmd is None:
@@ -906,6 +1047,7 @@ def cmd_refresh_catalog(_args: argparse.Namespace) -> int:
     for script_cmd in (
         [sys.executable, "scripts/import_and_organize_sources.py", "--index-only"],
         [sys.executable, "scripts/generate_definitions_catalog.py", "--production"],
+        [sys.executable, "scripts/import_and_organize_sources.py"],
         [sys.executable, "scripts/validate_production.py"],
     ):
         rc = _run(script_cmd)
@@ -1033,6 +1175,12 @@ def bump_version(new_version: str, root: Path = REPO_ROOT, dry_run: bool = False
             tmp = target.with_name(f".{target.name}.{os.getpid()}.tmp")
             tmp.write_text(content, encoding="utf-8")
             os.replace(tmp, target)
+        if (root / "uv.lock").is_file():
+            uv_cmd = _resolve_tool("uv")
+            if uv_cmd is not None:
+                rc_uv = _run([*uv_cmd, "lock", "--offline"], cwd=root)
+                if rc_uv != 0:
+                    raise RuntimeError(f"uv lock --offline failed with exit code {rc_uv}")
 
     return {"old_version": old_version, "new_version": new_version, "dry_run": str(dry_run)}
 
@@ -1316,10 +1464,10 @@ def build_parser() -> argparse.ArgumentParser:
     hygiene.add_argument("--staged", action="store_true", help="Audit the Git index snapshot")
     hygiene.set_defaults(func=cmd_repo_hygiene)
     sub.add_parser(
-        "catalog", help="Verify production catalog, CAS history, wiring bijection & manifest"
+        "catalog", help="Verify production catalog, deduplicated sources, manifest & repo hygiene"
     ).set_defaults(func=cmd_catalog)
     sub.add_parser(
-        "docs-audit", help="Verify zero personal paths and zero broken local Markdown links"
+        "docs-audit", help="Verify zero personal paths and zero broken local/HTML/GitHub links"
     ).set_defaults(func=cmd_docs_audit)
 
     sec = sub.add_parser("security", help="Run Bandit, pip check, and workflow security hygiene")
@@ -1328,15 +1476,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sec.set_defaults(func=cmd_security)
 
-    stress = sub.add_parser("stress", help="Run stress/torture/gigantic batteries & benchmarks")
+    stress = sub.add_parser("stress", help="Run stress generator benchmarks & catalog timings")
     stress.add_argument("--json-out", default="", help="Optional JSON output path for metrics")
     stress.set_defaults(func=cmd_stress)
 
     sub.add_parser(
-        "refresh-catalog", help="Rebuild CATALOG.json, MANIFEST.json, SOURCES.md & vendor catalog"
+        "refresh-catalog", help="Rebuild CATALOG.json, MANIFEST.json, SOURCES.md & production README"
     ).set_defaults(func=cmd_refresh_catalog)
 
-    wiring = sub.add_parser("refresh-wiring", help="Regenerate wiring illustrations")
+    wiring = sub.add_parser("refresh-wiring", help="Regenerate local per-range wiring illustrations")
     wiring.add_argument(
         "--plates", action="store_true", help="Also render the 6 flagship HD CAD plates via Chrome"
     )

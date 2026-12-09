@@ -87,11 +87,10 @@ class DefinitionExporter:
             if reg.data_type == RegisterDataType.STRING:
                 byte_len = max(2, reg.register_count * 2)
                 addr_str = f"{reg.address}_{byte_len}"
-            export_action = (
-                "1"
-                if reg.action_code == 3 and reg.is_writable
-                else ("8" if reg.action_code == 3 else str(reg.action_code))
-            )
+            if reg.is_writable:
+                export_action = "1" if reg.action_code == 3 else "2"
+            else:
+                export_action = {1: "9", 2: "4", 3: "8", 4: "4"}.get(reg.action_code, "4")
 
             # Deterministic duplicate name deduplication
             unique_name = base_name

@@ -22,8 +22,9 @@ DEFAULT_EQUIPEMENTIERS_DIR = r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers"
 
 
 def get_equipementiers_dir() -> str:
-    if "EQUIPEMENTIERS_DIR" in os.environ and os.path.exists(os.environ["EQUIPEMENTIERS_DIR"]):
-        return os.environ["EQUIPEMENTIERS_DIR"]
+    env_dir = os.environ.get("EQUIPEMENTIERS_DIR", "").strip()
+    if env_dir and os.path.exists(env_dir):
+        return env_dir
     if os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1" and os.path.exists(
         DEFAULT_EQUIPEMENTIERS_DIR
     ):

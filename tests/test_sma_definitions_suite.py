@@ -6,13 +6,13 @@ Utility Scale (Sunny Central, SC Storage, SC2xxx), Communication Gateways (Data 
 Com Gateway, WebBox), Smart Meters (Energy Meter, Home Manager), and SunSpec 3-Phase.
 
 Validates:
-1. All 27 SMA definition files exist in production/ and Definitions/SMA/
+1. All SMA definition files exist in production/ with companion .ini files
 2. Exact 5 Apollo-Standard Pillars compliance for every single file
 3. Canonical SunPM tag uniqueness (no duplicate single-tags within a file)
 4. Strict sequential 1..N index matching row number
 5. Valid Modbus function codes (1, 2, 3, 4) and certified Webdyn action codes (0, 1, 4, 9, 10)
 6. 6-decimal coefficient formatting (e.g. 1.000000, 0.001000)
-7. Byte-identical synchronization across production, Definitions/SMA, Definitions, generated_definitions, and tagged_definitions
+7. Companion WebdynSun .ini pairing and VERSIONS.json manifests in production/
 8. Domain-specific telemetry coverage (MPPT trackers, battery BMS, 3-phase grid AC, plant controls)
 """
 

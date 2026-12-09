@@ -65,19 +65,19 @@ class TestCliEntryPoints(unittest.TestCase):
         from DefFileGenerator.main import main
 
         # Create a valid definition file
-        def_file = "valid_def.csv"
+        def_file = os.path.join(self.tmpdir, "valid_def.csv")
         with open(def_file, "w", newline="", encoding="utf-8") as f:
             writer = csv.writer(f, delimiter=";")
             writer.writerow(["Modbus", "Inverter", "MFG", "MODEL", "", "", "", "", "", "", ""])
             writer.writerow(["1", "3", "100", "U16", "", "Var1", "tag1", "1.0", "0.0", "V", "4"])
 
         test_args = ["main.py", "validate", def_file]
-        try:
-            with patch.object(sys, "argv", test_args):
+        with patch.object(sys, "argv", test_args):
+            # validate exits normally (returns None or raises SystemExit(0)) on valid CSV
+            try:
                 main()
-        finally:
-            if os.path.exists(def_file):
-                os.remove(def_file)
+            except SystemExit as cm:
+                self.assertEqual(cm.code, 0)
 
     def test_def_file_gen_main_validate_failure(self):
         from DefFileGenerator.main import main

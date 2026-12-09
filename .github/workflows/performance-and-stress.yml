@@ -39,7 +39,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev,web]"
 
-      - name: Run torture/gigantic/stress batteries & catalog benchmarks
+      - name: Run stress & catalog benchmarks
         run: python scripts/dev_actions.py stress --json-out build/benchmarks/stress_metrics.json
 
       - name: Run robustness, fuzzer & core optimization regression tests
@@ -49,6 +49,7 @@ jobs:
             tests/test_robustness.py \
             tests/test_opt_core.py \
             tests/test_dyness_definitions.py \
+            tests/test_swarm_adversarial_fuzzing.py \
             tests/test_web_catalog_cache.py
 
       - name: Upload benchmark metrics artifact

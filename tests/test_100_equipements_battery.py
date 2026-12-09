@@ -625,30 +625,42 @@ def test_live_extraction_stress_controller_xml(tmp_path: Path) -> None:
     """
     Validates live extraction and Webdyn definition generation from a synthetic 5,000-register XML map.
     """
-    xml_path = tmp_path / "stress.xml"
-    rows_xml = [
-        (
-            f"  <row><Name>Stress Var {i}</Name><Tag>stress_tag_{i}</Tag>"
-            f"<RegisterType>Holding Register</RegisterType><Address>{i}</Address>"
-            f"<Type>U16</Type><Factor>1</Factor><Offset>0</Offset><Unit>W</Unit>"
-            f"<Action>4</Action></row>"
-        )
-        for i in range(5000)
-    ]
-    xml_path.write_text(
-        "<?xml version='1.0' encoding='utf-8'?>\n<data>\n" + "\n".join(rows_xml) + "\n</data>\n",
-        encoding="utf-8",
-    )
-
     extractor = Extractor()
     generator = Generator()
 
+    reg_types = ("Holding Register", "Input Register", "Coil")
+    data_types = ("F32", "U64_B", "U32", "I16", "U16")
+
+    xml_path = tmp_path / "stress.xml"
+    chunks = ["<?xml version='1.0' encoding='utf-8'?>\n<data>\n"]
+    for i in range(5000):
+        rtype = reg_types[i % len(reg_types)]
+        dtype = "U16" if rtype == "Coil" else data_types[i % len(data_types)]
+        addr = 1000 + i * 4
+        tag = f"<Tag>stress_tag_{i}</Tag>" if i % 2 == 0 else "<Tag/>"
+        chunks.append(
+            "  <row>\n"
+            f"    <Name>Stress Var {i}</Name>\n"
+            f"    {tag}\n"
+            f"    <RegisterType>{rtype}</RegisterType>\n"
+            f"    <Address>{addr}</Address>\n"
+            f"    <Type>{dtype}</Type>\n"
+            "    <Factor>1</Factor>\n"
+            "    <Offset>0</Offset>\n"
+            "    <Unit/>\n"
+            "    <Action/>\n"
+            "    <ScaleFactor>1</ScaleFactor>\n"
+            "  </row>\n"
+        )
+    chunks.append("</data>\n")
+    xml_path.write_text("".join(chunks), encoding="utf-8")
+
     raw_tables = extractor.extract_from_xml(str(xml_path))
     mapped_stream = extractor.map_and_clean(raw_tables, address_offset=0)
-
-    out_csv = str(tmp_path / "OTH_Industrial_Stress_XML.csv")
     if not mapped_stream:
         pytest.fail("No registers mapped from synthetic stress XML")
+
+    out_csv = str(tmp_path / "OTH_Industrial_Stress_XML.csv")
     cfg = GeneratorConfig(
         input_file=str(xml_path),
         output=out_csv,

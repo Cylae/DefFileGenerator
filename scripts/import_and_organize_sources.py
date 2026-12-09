@@ -116,7 +116,7 @@ SOURCES_MAPPING = [
     (r"SMA\Modbus\SMA Data Manager M\parameterlist_fr.html", "SMA/Gateway/EDMM"),
     (
         r"SMA\Autres Doc SMA\SMAPPEE\Smappee Infinity Modbus energy meter registers.xlsx",
-        "SMA/Meter/Smappee",
+        "Smappee/Meter/Infinity",
     ),
     # --- Huawei ---
     (
@@ -163,23 +163,23 @@ SOURCES_MAPPING = [
     # --- GoodWe ---
     (
         r"Goodwe\Sources\GoodWe grid-tied SMT60K-G2 SMT80K  GT-series Modubus Protocol-customer version_V1.2_Malik Ding_20251013.pdf",
-        "Goodwe/Inverter/GT_SMT",
+        "GoodWe/Inverter/GT_SMT",
     ),
     (
         r"Goodwe\Sources\Modbus for inverters\GoodWe grid-tied HT-series Modbus Protocol-customer version_V1.3.pdf",
-        "Goodwe/Inverter/HT",
+        "GoodWe/Inverter/HT",
     ),
     (
         r"Goodwe\Sources\Modbus for inverters\GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Ver1.6.pdf",
-        "Goodwe/Inverter/DNS_MS_SDT",
+        "GoodWe/Inverter/DNS_MS_SDT",
     ),
     (
         r"Goodwe\Sources\Modbus for inverters\Modbus_Protocol_Hybrid_(ARM205)_V1.9(ET,EH,BT,BH,EHB,AES,ABP,BTC) 20210726.pdf",
-        "Goodwe/Inverter/Hybrid_ET_EH",
+        "GoodWe/Inverter/Hybrid_ET_EH",
     ),
     (
         r"Goodwe\Sources\Sunspec for Inverters\GOODWE_three_phase_grid-tied_inverter_PICS.xlsx",
-        "Goodwe/Inverter/SunSpec",
+        "GoodWe/Inverter/SunSpec",
     ),
     # --- Kaco ---
     (r"Kaco\Modbus\Sources\NX1 Modbus.pdf", "Kaco/Inverter/Blueplanet_NX"),
@@ -382,7 +382,7 @@ MFG_PROTOCOL_METADATA = {
         "address_base": "1-based / Register 5000.. / 13000..",
         "word_order": "Big-Endian / SunSpec",
     },
-    "Goodwe": {
+    "GoodWe": {
         "baud_rate": "9600 bps / TCP 502",
         "data_format": "8 data bits, None parity, 1 stop bit",
         "protocol": "Modbus RTU / TCP / SunSpec (FC 03, 06, 16)",
@@ -494,7 +494,7 @@ MFG_PROTOCOL_METADATA = {
         "address_base": "0-based (Holding Registers 0.. / Input Registers 0..)",
         "word_order": "Big-Endian",
     },
-    "Cyberpower": {
+    "CyberPower": {
         "baud_rate": "9600 bps / TCP 502",
         "data_format": "8 data bits, None parity, 1 stop bit",
         "protocol": "Modbus RTU / TCP (FC 03, 04, 06, 16)",
@@ -817,7 +817,7 @@ def scan_and_index_sources():
             continue
 
         for f in sorted(files):
-            if f.startswith("~$"):
+            if f.startswith("~$") or f.startswith(".~lock."):
                 continue
             ext = os.path.splitext(f)[1].lower()
             if ext not in supported_exts:
@@ -858,9 +858,10 @@ def scan_and_index_sources():
             mfg_counters[mfg_code] = mfg_counters.get(mfg_code, 0) + 1
             doc_id = f"SRC-{mfg_code}-{mfg_counters[mfg_code]:03d}"
 
-            # Protocol info
-            proto_meta = MFG_PROTOCOL_METADATA.get(
-                mfg,
+            # Protocol info (case-insensitive lookup)
+            mfg_proto_by_lower = {k.lower(): v for k, v in MFG_PROTOCOL_METADATA.items()}
+            proto_meta = mfg_proto_by_lower.get(
+                mfg.lower(),
                 {
                     "baud_rate": "9600 bps",
                     "data_format": "8 data bits, None parity, 1 stop bit",

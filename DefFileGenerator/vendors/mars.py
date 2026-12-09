@@ -20,17 +20,10 @@ import sys
 from pathlib import Path
 from typing import Any
 
-# Ensure repository root and .venv are in sys.path to support direct and debug executions
-REPO_ROOT = Path(__file__).resolve().parents[2]
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
-
-# Auto-locate virtual environment site-packages if run with system python in VS Code
-for candidate_dir in [REPO_ROOT, Path(__file__).resolve().parent]:
-    win_sp = candidate_dir / ".venv" / "Lib" / "site-packages"
-    if win_sp.is_dir() and str(win_sp) not in sys.path:
-        sys.path.insert(0, str(win_sp))
-        break
+if __name__ == "__main__":
+    _repo_root = Path(__file__).resolve().parents[2]
+    if str(_repo_root) not in sys.path:
+        sys.path.insert(0, str(_repo_root))
 
 try:
     import openpyxl  # noqa: E402

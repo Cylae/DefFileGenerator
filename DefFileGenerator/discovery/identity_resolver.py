@@ -106,14 +106,17 @@ class IdentityResolver:
             # Fallback to first token
             matched_mfg = tokens[0].capitalize()
 
-        # 2. Extract model string by stripping manufacturer token
+        # 2. Extract model string by stripping manufacturer token on word/token boundaries
         model_part = raw_query
         for alias in MANUFACTURER_ALIASES:
             if MANUFACTURER_ALIASES[alias] == matched_mfg:
-                pattern = re.compile(re.escape(alias), re.IGNORECASE)
-                model_part = pattern.sub("", model_part)
+                pattern = re.compile(
+                    rf"(?<![A-Za-z0-9]){re.escape(alias)}(?![A-Za-z0-9])",
+                    re.IGNORECASE,
+                )
+                model_part = pattern.sub(" ", model_part)
 
-        model_clean = model_part.strip(" -_:/")
+        model_clean = re.sub(r"\s+", " ", model_part).strip(" -_:/")
         if not model_clean and len(tokens) > 1:
             model_clean = " ".join(tokens[1:])
 

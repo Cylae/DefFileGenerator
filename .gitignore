@@ -56,3 +56,11 @@ scratch/
 .DS_Store
 Thumbs.db
 desktop.ini
+~$*
+.~lock.*
+
+# Temporary and diagnostic artifacts
+*.tmp
+*.bak
+*.orig
+dup_report.json

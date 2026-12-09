@@ -219,7 +219,7 @@ def test_auto_fix_definition_legacy_to_canonical(tmp_path: Path):
 )
 def test_real_world_definitions_audit_from_share():
     """Audits real definition files from diverse manufacturers on the network share."""
-    share = Path(DEFAULT_EQUIPEMENTIERS_DIR)
+    share = Path(os.environ.get("EQUIPEMENTIERS_DIR") or DEFAULT_EQUIPEMENTIERS_DIR)
     target_rel_files = [
         r"Acrel\METER_ACREL_DTSD1352.csv",
         r"SMA\SMA_Modbus.csv",
@@ -228,12 +228,15 @@ def test_real_world_definitions_audit_from_share():
         r"Solax\SOLAX-X1-X3-GENERIC.csv",
     ]
 
+    audited = 0
     for rel in target_rel_files:
         full_path = share / rel
         if full_path.is_file():
             report = audit_definition_file(full_path, strict_overlap=False)
             assert report.register_count > 0, f"{rel} should yield registers"
             assert report.filepath == str(full_path)
+            audited += 1
+    assert audited > 0, f"No expected benchmark CSVs found under {share}"
 
 
 def test_normalize_tag_to_sunpm_edge_cases():

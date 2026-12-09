@@ -3,7 +3,8 @@
 <p align="center">
   <a href="../README.md"><b>README</b></a> •
   <a href="architecture.md"><b>Architecture</b></a> •
-  <a href="development.md"><b>Developer Guide</b></a>
+  <a href="development.md"><b>Development</b></a> •
+  <a href="ci-workflows.md"><b>CI Workflows</b></a>
 </p>
 
 ---

@@ -608,18 +608,15 @@ def train_knowledge_from_definitions(
             return preloaded
 
     if directories is None:
-        env_share = os.environ.get("EQUIPEMENTIERS_DIR", DEFAULT_EQUIPEMENTIERS_DIR)
         candidates = [
-            Path("Definitions"),
-            Path(__file__).parent.parent / "Definitions",
-            Path(env_share),
             Path("production"),
             Path(__file__).parent.parent / "production",
-            Path("tagged_definitions"),
-            Path(__file__).parent.parent / "tagged_definitions",
-            Path("generated_definitions"),
-            Path(__file__).parent.parent / "generated_definitions",
         ]
+        env_share = os.environ.get("EQUIPEMENTIERS_DIR", "").strip()
+        if env_share:
+            candidates.append(Path(env_share))
+        elif os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1":
+            candidates.append(Path(DEFAULT_EQUIPEMENTIERS_DIR))
         resolved_dirs = [p for p in candidates if p.is_dir()]
     elif isinstance(directories, (str, Path)):
         resolved_dirs = [Path(directories)]
@@ -2252,7 +2249,17 @@ def enrich_definition_file(
     in_p = Path(input_path)
     out_p = Path(output_path) if output_path else in_p
 
-    with open(in_p, encoding="utf-8-sig", errors="ignore") as f:
+    raw_bytes = in_p.read_bytes()
+    csv_encoding = "utf-8-sig"
+    if raw_bytes.startswith((b"\xff\xfe", b"\xfe\xff")):
+        csv_encoding = "utf-16"
+    else:
+        try:
+            raw_bytes.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            csv_encoding = "windows-1252"
+
+    with open(in_p, encoding=csv_encoding, errors="replace", newline="") as f:
         reader = csv.reader(f, delimiter=";")
         lines = [r for r in reader if r and any(r)]
 
@@ -2263,23 +2270,19 @@ def enrich_definition_file(
     detected_type = equipment_type or (header[1] if len(header) > 1 else "Inverter")
 
     modified = 0
-    new_lines = [header]
-    seen_tags: set[str] = {
-        row[6].strip()
-        for row in lines[1:]
-        if len(row) >= 7 and row[6].strip() and (not normalize_legacy and not overwrite_existing)
-    }
+    seen_tags: set[str] = set()
+    rows_out = [header, *[list(row) for row in lines[1:]]]
 
-    for row in lines[1:]:
-        if len(row) < 7:
-            new_lines.append(row)
-            continue
-
-        var_name = row[5].strip() if len(row) > 5 else ""
-        existing_tag = row[6].strip()
-
-        target_tag = existing_tag
-        if existing_tag and not overwrite_existing:
+    # Pass 1: preserve/normalize existing tags before inferring missing ones so untagged
+    # earlier rows cannot steal canonical tags belonging explicitly to later rows.
+    if not overwrite_existing:
+        for row in rows_out[1:]:
+            if len(row) < 7:
+                continue
+            existing_tag = row[6].strip()
+            if not existing_tag:
+                continue
+            target_tag = existing_tag
             if normalize_legacy:
                 norm_tag = normalize_tag_to_sunpm(existing_tag)
                 if norm_tag and norm_tag not in seen_tags:
@@ -2291,28 +2294,40 @@ def enrich_definition_file(
                 else:
                     target_tag = ""
             else:
-                seen_tags.add(existing_tag)
-        else:
-            inferred = infer_sunpm_tag(
-                variable_name=var_name,
-                existing_tag=existing_tag if not overwrite_existing else "",
-                equipment_type=detected_type,
-                normalize_existing=normalize_legacy,
-            )
-            if inferred and inferred not in seen_tags:
-                target_tag = inferred
-                seen_tags.add(target_tag)
+                if existing_tag not in seen_tags:
+                    seen_tags.add(existing_tag)
+                else:
+                    target_tag = ""
+            if target_tag != existing_tag:
+                row[6] = target_tag
+                modified += 1
 
+    # Pass 2: infer tags for untagged rows (or all rows when overwrite_existing=True).
+    for row in rows_out[1:]:
+        if len(row) < 7:
+            continue
+        existing_tag = row[6].strip()
+        if existing_tag and not overwrite_existing:
+            continue
+        var_name = row[5].strip() if len(row) > 5 else ""
+        inferred = infer_sunpm_tag(
+            variable_name=var_name,
+            existing_tag="" if overwrite_existing else existing_tag,
+            equipment_type=detected_type,
+            normalize_existing=normalize_legacy,
+        )
+        target_tag = ""
+        if inferred and inferred not in seen_tags:
+            target_tag = inferred
+            seen_tags.add(target_tag)
         if target_tag != existing_tag:
             row[6] = target_tag
             modified += 1
 
-        new_lines.append(row)
-
     # Write output atomically
     with staged_text_output(str(out_p)) as out_f:
         writer = csv.writer(out_f, delimiter=";", lineterminator="\r\n")
-        writer.writerows(new_lines)
+        writer.writerows(rows_out)
 
     return modified
 
