@@ -3,7 +3,7 @@
   "manufacturer": "Chint",
   "category": "Meter",
   "range": "DTSU666",
-  "updated_at": "2026-12-09T21:34:35+00:00",
+  "updated_at": "2026-12-09T21:42:26+00:00",
   "sources": [
     {
       "filename": "DTSU666Manual.pdf",
@@ -26,10 +26,10 @@
       "file": "WebdynSunPM/MET_Chint_DTSU666_Generic.csv",
       "target": "WebdynSunPM",
       "version": "1.0.1",
-      "sha256": "76742e93039963660e0fe27c8ad2d8a2fbe246224e1af129d28f02d8cc2a5b13",
-      "size_bytes": 2492,
+      "sha256": "2fbd5b440c52092b9c2d503d2c31c97af13a0a861a8e1b6d7fd775aec529bd45",
+      "size_bytes": 3399,
       "register_count": 48,
-      "updated_at": "2026-12-09T21:34:35+00:00",
+      "updated_at": "2026-12-09T21:42:26+00:00",
       "sources": [
         "DTSU666Manual.pdf",
         "Manual-Chint-DTSU666-D-Vico-Export-Solar-Energy.pdf",
@@ -49,10 +49,10 @@
         },
         {
           "version": "1.0.1",
-          "sha256": "76742e93039963660e0fe27c8ad2d8a2fbe246224e1af129d28f02d8cc2a5b13",
-          "size_bytes": 2492,
+          "sha256": "2fbd5b440c52092b9c2d503d2c31c97af13a0a861a8e1b6d7fd775aec529bd45",
+          "size_bytes": 3399,
           "register_count": 48,
-          "updated_at": "2026-12-09T21:34:35+00:00",
+          "updated_at": "2026-12-09T21:42:26+00:00",
           "sources": [
             "DTSU666Manual.pdf",
             "Manual-Chint-DTSU666-D-Vico-Export-Solar-Energy.pdf",
@@ -68,7 +68,7 @@
       "sha256": "7576d43e5f88697c828c94b3ec949e358d05d6faa1bbb505d98e0626cec02c7d",
       "size_bytes": 3172,
       "register_count": 48,
-      "updated_at": "2026-12-09T21:34:35+00:00",
+      "updated_at": "2026-12-09T21:42:26+00:00",
       "sources": [
         "DTSU666Manual.pdf",
         "Manual-Chint-DTSU666-D-Vico-Export-Solar-Energy.pdf",
@@ -91,7 +91,7 @@
           "sha256": "7576d43e5f88697c828c94b3ec949e358d05d6faa1bbb505d98e0626cec02c7d",
           "size_bytes": 3172,
           "register_count": 48,
-          "updated_at": "2026-12-09T21:34:35+00:00",
+          "updated_at": "2026-12-09T21:42:26+00:00",
           "sources": [
             "DTSU666Manual.pdf",
             "Manual-Chint-DTSU666-D-Vico-Export-Solar-Energy.pdf",

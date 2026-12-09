@@ -14,11 +14,11 @@ import unittest
 from pathlib import Path
 
 from DefFileGenerator.def_gen import Generator
+from DefFileGenerator.project_layout import find_manufacturer_range, iter_manufacturer_ranges
 from DefFileGenerator.range_consolidator import is_legacy_range
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PROD_FOX_DIR = REPO_ROOT / "production" / "FoxESS"
-P3_H3_PRO_DIR = PROD_FOX_DIR / "P3_H3_Pro"
 SOURCES_FOX_DIR = REPO_ROOT / "sources" / "FoxESS"
 
 EXPECTED_CONSOLIDATED_RANGES = {
@@ -45,6 +45,15 @@ DEPRECATED_DUPLICATE_RANGES = {
 }
 
 
+def _foxess_range(name: str) -> Path:
+    directory = find_manufacturer_range(PROD_FOX_DIR, name)
+    assert directory is not None, f"Missing FoxESS range {name}"
+    return directory
+
+
+P3_H3_PRO_DIR = _foxess_range("P3_H3_Pro")
+
+
 class TestFoxESSP3H3Pro(unittest.TestCase):
     """Test suite verifying 100% compliance & zero duplication across FoxESS definitions."""
 
@@ -56,32 +65,30 @@ class TestFoxESSP3H3Pro(unittest.TestCase):
 
     def test_zero_duplicate_ranges_and_single_file_per_range(self) -> None:
         """Verify FoxESS contains exactly the 9 consolidated ranges with 1 CSV and 1 INI each."""
-        actual = {d.name for d in PROD_FOX_DIR.iterdir() if d.is_dir()}
-        historical = {name for name in actual if is_legacy_range(PROD_FOX_DIR / name)}
+        range_dirs = iter_manufacturer_ranges(PROD_FOX_DIR)
+        actual = {directory.name for directory in range_dirs}
+        historical = {directory.name for directory in range_dirs if is_legacy_range(directory)}
         self.assertEqual(historical, set())
+        self.assertEqual(len(range_dirs), len(actual), "Duplicate FoxESS range names")
         self.assertEqual(actual, EXPECTED_CONSOLIDATED_RANGES, f"Mismatch in {PROD_FOX_DIR}")
         for deprecated in DEPRECATED_DUPLICATE_RANGES:
             self.assertFalse(
-                (PROD_FOX_DIR / deprecated).exists(),
-                f"Deprecated duplicate remains: {PROD_FOX_DIR / deprecated}",
+                list(PROD_FOX_DIR.glob(deprecated)) + list(PROD_FOX_DIR.glob(f"*/{deprecated}")),
+                f"Deprecated duplicate remains: {deprecated}",
             )
 
-        for rng in actual:
-            csvs = list((PROD_FOX_DIR / rng / "WebdynSunPM").glob("*.csv"))
-            inis = list((PROD_FOX_DIR / rng / "WebdynSun").glob("*.ini"))
-            self.assertEqual(
-                len(csvs), 1, f"{PROD_FOX_DIR / rng}: expected 1 CSV, found {len(csvs)}"
-            )
-            self.assertEqual(
-                len(inis), 1, f"{PROD_FOX_DIR / rng}: expected 1 INI, found {len(inis)}"
-            )
+        for directory in range_dirs:
+            csvs = list((directory / "WebdynSunPM").glob("*.csv"))
+            inis = list((directory / "WebdynSun").glob("*.ini"))
+            self.assertEqual(len(csvs), 1, f"{directory}: expected 1 CSV, found {len(csvs)}")
+            self.assertEqual(len(inis), 1, f"{directory}: expected 1 INI, found {len(inis)}")
 
         # No stale Fox/ alias directory
         self.assertFalse((REPO_ROOT / "production" / "Fox").exists())
 
     def test_merged_multi_range_coverage(self) -> None:
         """Verify H1_G1_AC1 covers H1_US and P3_H3_Smart_Common covers P3/H3_Smart/EVO/KH."""
-        h1_csv = PROD_FOX_DIR / "H1_G1_AC1" / "WebdynSunPM" / "INV_FoxESS_H1_G1_AC1_Generic.csv"
+        h1_csv = _foxess_range("H1_G1_AC1") / "WebdynSunPM" / "INV_FoxESS_H1_G1_AC1_Generic.csv"
         with open(h1_csv, encoding="utf-8-sig") as fp:
             h1_rows = list(csv.reader(fp, delimiter=";"))[1:]
         h1_keys = {(r[1], r[2].split("_")[0]) for r in h1_rows}
@@ -92,8 +99,7 @@ class TestFoxESSP3H3Pro(unittest.TestCase):
         self.assertIn(("3", "31006"), h1_keys, "H1_G1_AC1 must include H1_G1/AC1 FC3 registers")
 
         smart_csv = (
-            PROD_FOX_DIR
-            / "P3_H3_Smart_Common"
+            _foxess_range("P3_H3_Smart_Common")
             / "WebdynSunPM"
             / "INV_FoxESS_P3_H3_Smart_Common_Generic.csv"
         )
@@ -286,10 +292,10 @@ class TestFoxESSP3H3Pro(unittest.TestCase):
 
     def test_other_foxess_ranges_clean_and_valid(self) -> None:
         """Verify all remaining consolidated FoxESS ranges validate cleanly."""
-        gmax_dir = PROD_FOX_DIR / "G_MAX"
-        r_dir = PROD_FOX_DIR / "R_Series"
-        rv_dir = PROD_FOX_DIR / "R_V_H3plus_GmaxPlus"
-        bat_hv_dir = PROD_FOX_DIR / "Battery_HV_ECS_EP_Mira"
+        gmax_dir = _foxess_range("G_MAX")
+        r_dir = _foxess_range("R_Series")
+        rv_dir = _foxess_range("R_V_H3plus_GmaxPlus")
+        bat_hv_dir = _foxess_range("Battery_HV_ECS_EP_Mira")
         for rng_d in (gmax_dir, r_dir, rv_dir, bat_hv_dir):
             self.assertTrue((rng_d / "WebdynSunPM").is_dir(), f"Missing {rng_d}/WebdynSunPM")
             self.assertTrue((rng_d / "WebdynSun").is_dir(), f"Missing {rng_d}/WebdynSun")
@@ -322,8 +328,7 @@ class TestFoxESSP3H3Pro(unittest.TestCase):
         """Verify 32-bit offsets, CMD_ actions, scaling, reserve stripping, and SunSpec controls."""
         # 1. P3_H3_Smart_Common: 32-bit high-word alignment & writable control actions
         smart_csv = (
-            PROD_FOX_DIR
-            / "P3_H3_Smart_Common"
+            _foxess_range("P3_H3_Smart_Common")
             / "WebdynSunPM"
             / "INV_FoxESS_P3_H3_Smart_Common_Generic.csv"
         )
@@ -351,7 +356,7 @@ class TestFoxESSP3H3Pro(unittest.TestCase):
             ("H1_G2_P1", "INV_FoxESS_H1_G2_P1_Generic.csv"),
             ("H3", "INV_FoxESS_H3_Generic.csv"),
         ):
-            p = PROD_FOX_DIR / rng_name / "WebdynSunPM" / fname
+            p = _foxess_range(rng_name) / "WebdynSunPM" / fname
             with open(p, encoding="utf-8-sig", newline="") as fp:
                 rdict = {
                     (r[1], r[2].split("_")[0]): r for r in list(csv.reader(fp, delimiter=";"))[1:]
@@ -362,7 +367,7 @@ class TestFoxESSP3H3Pro(unittest.TestCase):
             self.assertEqual(rdict[("3", "32002")][3], "U16")
 
         # 3. R_Series: no CP1252 \x92, no '% quotes, fixed 40300 (0.10) & 701 VA/Var scaling
-        rs_csv = PROD_FOX_DIR / "R_Series" / "WebdynSunPM" / "INV_FoxESS_R_Series_Generic.csv"
+        rs_csv = _foxess_range("R_Series") / "WebdynSunPM" / "INV_FoxESS_R_Series_Generic.csv"
         self.assertNotIn(b"\x92", rs_csv.read_bytes())
         with open(rs_csv, encoding="utf-8-sig", newline="") as fp:
             rs_rows = list(csv.reader(fp, delimiter=";"))[1:]
@@ -377,8 +382,7 @@ class TestFoxESSP3H3Pro(unittest.TestCase):
 
         # 4. R_V_H3plus_GmaxPlus: Model 701 fixes & Model 704 + 43142=85 export control
         rv_csv = (
-            PROD_FOX_DIR
-            / "R_V_H3plus_GmaxPlus"
+            _foxess_range("R_V_H3plus_GmaxPlus")
             / "WebdynSunPM"
             / "INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv"
         )
@@ -399,17 +403,16 @@ class TestFoxESSP3H3Pro(unittest.TestCase):
 
         # 5. Battery_HV_ECS_EP_Mira & G_MAX: zero reserve rows, zero '%, no false CMD_ON / FC4 writes
         for p in (
-            PROD_FOX_DIR
-            / "Battery_HV_ECS_EP_Mira"
+            _foxess_range("Battery_HV_ECS_EP_Mira")
             / "WebdynSunPM"
             / "BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv",
-            PROD_FOX_DIR / "G_MAX" / "WebdynSunPM" / "BAT_FoxESS_G_MAX_Generic.csv",
+            _foxess_range("G_MAX") / "WebdynSunPM" / "BAT_FoxESS_G_MAX_Generic.csv",
         ):
             with open(p, encoding="utf-8-sig", newline="") as fp:
                 rows = list(csv.reader(fp, delimiter=";"))[1:]
             self.assertFalse(any(r[5].strip().lower() == "reserve" for r in rows), str(p))
             self.assertFalse(any(r[9].startswith("'") for r in rows), str(p))
-        gmax_csv = PROD_FOX_DIR / "G_MAX" / "WebdynSunPM" / "BAT_FoxESS_G_MAX_Generic.csv"
+        gmax_csv = _foxess_range("G_MAX") / "WebdynSunPM" / "BAT_FoxESS_G_MAX_Generic.csv"
         with open(gmax_csv, encoding="utf-8-sig", newline="") as fp:
             g_rows = list(csv.reader(fp, delimiter=";"))[1:]
         self.assertFalse(any(r[6] == "CMD_ON" for r in g_rows if r[2] == "763"))

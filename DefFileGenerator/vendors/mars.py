@@ -37,9 +37,13 @@ from DefFileGenerator.def_gen import Generator  # noqa: E402
 from DefFileGenerator.io_utils import staged_text_output  # noqa: E402
 from DefFileGenerator.knowledge_miner import is_canonical_sunpm_tag  # noqa: E402
 from DefFileGenerator.production_governor import verify_file_pillars  # noqa: E402
-from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
+from DefFileGenerator.project_layout import (  # noqa: E402
+    ProjectLayout,  # noqa: E402
+    find_manufacturer_range,
+    iter_manufacturer_ranges,
+)
 from DefFileGenerator.range_consolidator import _occupied_slots, is_legacy_range  # noqa: E402
-from DefFileGenerator.versioning import sync_versioning_for_range  # noqa: E402
+from DefFileGenerator.versioning import update_range_versions  # noqa: E402
 from DefFileGenerator.webdynsun_ini import (  # noqa: E402
     convert_sunpm_csv_to_webdynsun_ini,
     verify_webdynsun_ini,
@@ -926,7 +930,7 @@ def generate_mars_production_catalog(
 ) -> dict[str, Path]:
     """
     Generate the canonical MarsRenewable production catalog (`.csv`, `.ini`, `VERSIONS.json`)
-    under `<production_root>/MarsRenewable/<Range>/`.
+    under `<production_root>/MarsRenewable/<Category>/<Range>/`.
     """
     prod_root = Path(production_root)
     raw = parse_mars_workbook_all(xlsx_path)
@@ -1001,7 +1005,10 @@ def generate_mars_production_catalog(
 
     emitted: dict[str, Path] = {}
     for rng_name, prefix, category, model, regs in specs:
-        rng_dir = prod_root / "MarsRenewable" / rng_name
+        manufacturer_root = prod_root / "MarsRenewable"
+        rng_dir = find_manufacturer_range(manufacturer_root, rng_name)
+        if rng_dir is None:
+            rng_dir = manufacturer_root / category / rng_name
         wpm_dir = rng_dir / "WebdynSunPM"
         wsun_dir = rng_dir / "WebdynSun"
         wpm_dir.mkdir(parents=True, exist_ok=True)
@@ -1025,7 +1032,9 @@ def generate_mars_production_catalog(
         if not ok_ini:
             raise ValueError(f"MarsRenewable {rng_name} .ini invalid: {ini_issues}")
 
-        sync_versioning_for_range(rng_dir, update_readme=False)
+        update_range_versions(
+            rng_dir, category=rng_dir.parent.name if rng_dir.parent != manufacturer_root else None
+        )
         emitted[rng_name] = csv_path
 
     return emitted
@@ -1041,16 +1050,20 @@ def validate_mars_catalog(production_root: Path) -> list[str]:
     if not mars_root.is_dir():
         return errors + [f"missing MarsRenewable root: {mars_root}"]
 
-    actual = {p.name for p in mars_root.iterdir() if p.is_dir()}
-    for name in sorted(actual):
-        if is_legacy_range(mars_root / name):
+    actual: dict[str, Path] = {}
+    for path in iter_manufacturer_ranges(mars_root):
+        name = path.name
+        if name in actual:
+            errors.append(f"duplicate equipment range: {name}")
+        actual[name] = path
+        if is_legacy_range(path):
             errors.append(f"prohibited Legacy range present: {name}")
         elif name not in CANONICAL_MARS_RANGES:
             errors.append(f"unexpected non-canonical range: {name}")
 
     for range_name in CANONICAL_MARS_RANGES:
-        range_dir = mars_root / range_name
-        if range_name not in actual:
+        range_dir = actual.get(range_name)
+        if range_dir is None:
             errors.append(f"missing canonical range: {range_name}")
             continue
         csvs = sorted((range_dir / "WebdynSunPM").glob("*.csv"))
@@ -1131,14 +1144,14 @@ def _validate_mars_csv(range_name: str, csv_path: Path) -> list[str]:
 
 def main(argv: list[str] | None = None) -> None:
     """CLI entry point for generating Mars Renewable WebdynSunPM definitions."""
-    layout = ProjectLayout(REPO_ROOT)
+    layout = ProjectLayout(Path(__file__).resolve().parents[2])
     parser = argparse.ArgumentParser(description="Generate Mars Renewable WebdynSunPM definitions.")
     parser.add_argument("source", nargs="?", default="", help="Optional path to IO list workbook.")
     parser.add_argument("--out-dir", default=str(layout.production), help="Output directory.")
     parser.add_argument(
         "--production-root",
         default="",
-        help="Optional production catalog root to populate production/MarsRenewable/<Range>/ pairs.",
+        help="Optional production root for MarsRenewable/<Category>/<Range>/ pairs.",
     )
     args = parser.parse_args(argv)
 

@@ -23,8 +23,9 @@ from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.io_utils import staged_text_output
 from DefFileGenerator.knowledge_miner import infer_sunpm_tag
 from DefFileGenerator.production_governor import verify_file_pillars
+from DefFileGenerator.project_layout import find_manufacturer_range, iter_manufacturer_ranges
 from DefFileGenerator.range_consolidator import _occupied_slots, is_legacy_range
-from DefFileGenerator.versioning import sync_versioning_for_range
+from DefFileGenerator.versioning import update_range_versions
 from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini, verify_webdynsun_ini
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -127,15 +128,19 @@ def validate_foxess_catalog(production_root: Path) -> list[str]:
     errors: list[str] = []
     if not fox_root.is_dir():
         return [f"missing FoxESS root: {fox_root}"]
-    actual = {p.name for p in fox_root.iterdir() if p.is_dir()}
-    for name in sorted(actual):
-        if is_legacy_range(fox_root / name):
+    actual: dict[str, Path] = {}
+    for path in iter_manufacturer_ranges(fox_root):
+        name = path.name
+        if name in actual:
+            errors.append(f"duplicate equipment range: {name}")
+        actual[name] = path
+        if is_legacy_range(path):
             errors.append(f"prohibited Legacy range present: {name}")
         elif name not in CANONICAL_FOXESS_RANGES:
             errors.append(f"unexpected non-canonical range: {name}")
     for range_name in CANONICAL_FOXESS_RANGES:
-        range_dir = fox_root / range_name
-        if range_name not in actual:
+        range_dir = actual.get(range_name)
+        if range_dir is None:
             errors.append(f"missing canonical range: {range_name}")
             continue
         csvs = sorted((range_dir / "WebdynSunPM").glob("*.csv"))
@@ -473,9 +478,11 @@ def _pdf_rows_to_webdyn_rows(
 
 def _find_range_csv(target_roots: list[Path], range_name: str, filename: str) -> Path | None:
     for root in target_roots:
-        cand = root / "FoxESS" / range_name / "WebdynSunPM" / filename
-        if cand.is_file():
-            return cand
+        range_dir = find_manufacturer_range(root / "FoxESS", range_name)
+        if range_dir is not None:
+            candidate = range_dir / "WebdynSunPM" / filename
+            if candidate.is_file():
+                return candidate
     return None
 
 
@@ -938,7 +945,11 @@ def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
         if not root.exists():
             continue
         for rng_name, prefix, category, model, rows, _src_names in specs_to_emit:
-            rng_dir = root / "FoxESS" / rng_name
+            manufacturer_root = root / "FoxESS"
+            rng_dir = find_manufacturer_range(manufacturer_root, rng_name)
+            if rng_dir is None:
+                parent = manufacturer_root / category if root.name == "production" else manufacturer_root
+                rng_dir = parent / rng_name
             wpm_dir = rng_dir / "WebdynSunPM"
             wsun_dir = rng_dir / "WebdynSun"
             wpm_dir.mkdir(parents=True, exist_ok=True)
@@ -960,7 +971,9 @@ def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
             if not ok_ini:
                 raise RuntimeError(f"FoxESS range {rng_name} .ini invalid: {ini_issues}")
 
-            sync_versioning_for_range(rng_dir, update_readme=False)
+            update_range_versions(
+                rng_dir, category=rng_dir.parent.name if rng_dir.parent != manufacturer_root else None
+            )
             if rng_name not in emitted_primary:
                 emitted_primary[rng_name] = csv_path
 

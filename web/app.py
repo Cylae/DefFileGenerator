@@ -658,7 +658,7 @@ def _scan_definition_entries(root: Path) -> list[tuple[str, str, int, int]]:
         try:
             with os.scandir(current) as it:
                 for entry in it:
-                    if entry.name == "sources":
+                    if entry.name.casefold() == "sources":
                         continue
                     try:
                         if entry.is_dir(follow_symlinks=False):
@@ -705,10 +705,13 @@ def _get_directory_catalog(target_dir: str, source_name: str) -> list[LibraryIte
             parts = entry_name[:-4].split("_")
             mfg = parts[1] if len(parts) > 1 else "Unknown"
             model = "_".join(parts[2:]) if len(parts) > 2 else parts[-1]
+            relative_path = Path(filepath).relative_to(target_dir)
+            if source_name == "production" and _legacy_production_parts(relative_path.parts):
+                mfg, _, model, _, _ = relative_path.parts
             reg_count = _count_csv_registers(filepath)
             item = LibraryItem(
                 filename=entry_name,
-                relative_path=Path(filepath).relative_to(target_dir).as_posix(),
+                relative_path=relative_path.as_posix(),
                 prefix=prefix,
                 category=cat,
                 manufacturer=mfg,
@@ -1328,6 +1331,13 @@ def get_library(
 LibrarySource = Literal["production", "definitions"]
 
 
+def _legacy_production_parts(parts: tuple[str, ...]) -> tuple[str, ...]:
+    """Return the pre-category identity for a categorized CSV path."""
+    if len(parts) == 5 and parts[3] == "WebdynSunPM":
+        return (parts[0], *parts[2:])
+    return ()
+
+
 def _is_library_definition(path: Path, root: Path) -> bool:
     if any(part.casefold() == "sources" for part in path.relative_to(root).parts):
         return False
@@ -1340,6 +1350,28 @@ def _is_library_definition(path: Path, root: Path) -> bool:
         )
     except (OSError, RuntimeError):
         return False
+
+
+def _categorized_production_matches(root: Path, legacy_parts: tuple[str, ...]) -> list[Path]:
+    if len(legacy_parts) != 4 or legacy_parts[2] != "WebdynSunPM" or not root.is_dir():
+        return []
+    if any(part.casefold() == "sources" for part in legacy_parts):
+        return []
+    try:
+        manufacturer = next((path for path in root.iterdir() if path.name == legacy_parts[0]), None)
+        if manufacturer is None or manufacturer.resolve() != manufacturer:
+            return []
+    except (OSError, RuntimeError):
+        return []
+    matches: list[Path] = []
+    for filepath, name, _, _ in _scan_definition_entries(manufacturer):
+        if name != legacy_parts[-1]:
+            continue
+        candidate = Path(filepath)
+        if _legacy_production_parts(candidate.relative_to(root).parts) == legacy_parts:
+            if _is_library_definition(candidate, root):
+                matches.append(candidate)
+    return matches
 
 
 def _resolve_library_definition(
@@ -1368,6 +1400,12 @@ def _resolve_library_definition(
         candidate = root.joinpath(*parts)
         if _is_library_definition(candidate, root):
             return candidate
+        if source == "production":
+            matches = _categorized_production_matches(root, tuple(parts))
+            if len(matches) > 1:
+                raise HTTPException(status_code=409, detail="Select a specific catalog entry.")
+            if matches:
+                return matches[0]
     else:
         selected_roots = [roots[source]] if source else roots.values()
         for directory in selected_roots:
@@ -1719,7 +1757,15 @@ def _resolve_range_diagram_for_csv(file_path: Path) -> tuple[Path | None, str | 
     prod_root = layout.production.resolve()
     candidates: list[Path] = []
     if resolved.is_relative_to(prod_root):
-        candidates.append(resolved.relative_to(prod_root))
+        relative = resolved.relative_to(prod_root)
+        candidates.append(relative)
+        legacy_parts = _legacy_production_parts(relative.parts)
+        if (
+            legacy_parts
+            and not _is_library_definition(prod_root.joinpath(*legacy_parts), prod_root)
+            and _categorized_production_matches(prod_root, legacy_parts) == [resolved]
+        ):
+            candidates.append(Path(*legacy_parts))
     else:
         # Map definitions/<Manufacturer>/<Range>/WebdynSunPM/<file>.csv to equivalent production key
         defs_root = layout.definitions.resolve()

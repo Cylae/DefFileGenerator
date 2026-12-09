@@ -22,6 +22,7 @@ All invariants below are enforced by `DefFileGenerator/def_gen.py`, `DefFileGene
 - **Production Naming (`production/`)**: `<PREFIX>_<Manufacturer>_<Model>.csv`
   - Allowed `<PREFIX>`: `INV` (`Inverter`), `MET` (`Meter`), `SEN` (`Sensor`), `BAT` (`Battery`), `COM` (`Logger`), `OTH` (`Other`/`Io`/`Display`).
   - Forbidden: double underscores `__`, leading/trailing `_` on model, artifact suffixes (`_2.csv`, `_Test.csv`, `_draft.csv`, `_wip.csv`, `_old.csv`, `_copy.csv`).
+- **Production layout** uses `production/<Manufacturer>/<Category>/<Range>/WebdynSunPM/<file>.csv`, with a same-stem INI in the range's `WebdynSun/` directory. Each manufacturer, category, and range has a README. Keep `VERSIONS.json` in the range and the source originals in `sources/`. Run `python scripts/validate_production.py --check-layout` to verify the complete catalog.
 
 ### Header Row (Row 1 — 11 Columns)
 ```text

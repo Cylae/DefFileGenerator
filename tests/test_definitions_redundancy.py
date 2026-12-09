@@ -15,6 +15,7 @@ from pathlib import Path
 
 import pytest
 
+from DefFileGenerator.io_utils import iter_definition_csvs
 from DefFileGenerator.project_layout import ProjectLayout
 from scripts import import_and_organize_sources
 
@@ -27,11 +28,36 @@ def test_production_has_no_embedded_sources_and_pairs_all_ini() -> None:
         f"Unexpected embedded sources/ directories in production: {embedded_sources[:5]}"
     )
 
-    csvs = sorted(production.glob("*/*/WebdynSunPM/*.csv"))
+    csvs = iter_definition_csvs(production, "WebdynSunPM/*.csv")
     assert len(csvs) >= 600
     for csv_path in csvs:
         ini_path = csv_path.parent.parent / "WebdynSun" / csv_path.with_suffix(".ini").name
         assert ini_path.is_file(), f"Missing companion WebdynSun .ini for {csv_path}"
+
+
+@pytest.mark.parametrize("category_path", [(), ("Meter",)])
+def test_source_index_supports_both_production_layouts(
+    tmp_path: Path, category_path: tuple[str, ...]
+) -> None:
+    production = tmp_path / "production"
+    range_dir = (production / "Vendor").joinpath(*category_path, "Family")
+    range_dir.mkdir(parents=True)
+    definition = "MET_Vendor_Family_Generic.csv"
+    source_hash = hashlib.sha256(b"source register map").hexdigest()
+    (range_dir / "VERSIONS.json").write_text(
+        json.dumps(
+            {
+                "files": {f"WebdynSunPM/{definition}": {"target": "WebdynSunPM"}},
+                "sources": [{"filename": "protocol.pdf", "sha256": source_hash}],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    by_hash, by_name = import_and_organize_sources.build_versions_source_index(production)
+
+    assert by_hash == {source_hash: {definition}}
+    assert by_name == {("vendor", "protocol.pdf"): {definition}}
 
 
 def test_wiring_plates_present_without_committed_range_pngs() -> None:
@@ -46,7 +72,9 @@ def test_wiring_plates_present_without_committed_range_pngs() -> None:
             text=True,
             encoding="utf-8",
         ).strip()
-        assert tracked_ranges == "", f"Per-range PNGs must never be tracked in Git: {tracked_ranges}"
+        assert tracked_ranges == "", (
+            f"Per-range PNGs must never be tracked in Git: {tracked_ranges}"
+        )
 
 
 def test_sources_manifest_integrity_and_deduplication() -> None:

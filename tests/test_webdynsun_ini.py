@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 
+from DefFileGenerator.project_layout import iter_manufacturer_ranges
 from DefFileGenerator.range_consolidator import is_legacy_range
 from DefFileGenerator.webdynsun_ini import (
     convert_sunpm_csv_to_webdynsun_ini,
@@ -257,12 +258,14 @@ class TestWebdynSunIni(unittest.TestCase):
             "R_Series",
             "R_V_H3plus_GmaxPlus",
         }
-        actual_ranges = {d.name for d in fox_root.iterdir() if d.is_dir()}
-        historical = {name for name in actual_ranges if is_legacy_range(fox_root / name)}
+        range_dirs = iter_manufacturer_ranges(fox_root)
+        actual_ranges = {directory.name for directory in range_dirs}
+        historical = {directory.name for directory in range_dirs if is_legacy_range(directory)}
         self.assertEqual(historical, set())
+        self.assertEqual(len(range_dirs), len(actual_ranges), "Duplicate FoxESS range names")
         self.assertEqual(expected_ranges, actual_ranges)
-        for rng in actual_ranges:
-            rng_dir = fox_root / rng
+        for rng_dir in range_dirs:
+            rng = rng_dir.name
             wpm_dir = rng_dir / "WebdynSunPM"
             wsun_dir = rng_dir / "WebdynSun"
             self.assertTrue(wpm_dir.is_dir(), f"Missing WebdynSunPM/ in FoxESS/{rng}")

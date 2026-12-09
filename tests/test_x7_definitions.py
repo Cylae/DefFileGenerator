@@ -15,7 +15,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from DefFileGenerator.io_utils import find_definition_file
+from DefFileGenerator.io_utils import find_definition_file, iter_definition_csvs
 from DefFileGenerator.production_governor import verify_file_pillars
 from DefFileGenerator.vendors.x7 import parse_x7_workbook
 
@@ -44,7 +44,8 @@ def test_x7_source_document_and_manifest():
     assert doc["manufacturer"] == "X7"
     assert doc["sha256"] == sha
     expected_x7_defs = sorted(
-        p.name for p in (WORKSPACE_DIR / "production" / "X7").glob("*/WebdynSunPM/*.csv")
+        p.name
+        for p in iter_definition_csvs(WORKSPACE_DIR / "production" / "X7", "WebdynSunPM/*.csv")
     )
     assert "BAT_X7_X7_BESS_Generic.csv" in doc["definitions_generated"]
     assert sorted(doc["definitions_generated"]) == expected_x7_defs

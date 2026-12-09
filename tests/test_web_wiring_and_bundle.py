@@ -6,6 +6,7 @@ import io
 import zipfile
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 import web.app as web_app
@@ -17,6 +18,70 @@ client = TestClient(web_app.app)
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 SHELLY_FILENAME = "MET_Shelly_Pro_3EM_Generic.csv"
 SHELLY_REL_PATH = "Shelly/Pro_3EM/WebdynSunPM/MET_Shelly_Pro_3EM_Generic.csv"
+
+
+def test_legacy_production_selection_resolves_a_unique_categorized_definition(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    layout = ProjectLayout(tmp_path)
+    monkeypatch.setattr(web_app, "_library_layout", lambda: layout)
+    filename = "MET_Acme_Test_Meter_A_Generic.csv"
+    legacy_path = f"Acme_Test/Meter_A/WebdynSunPM/{filename}"
+    categorized_path = f"Acme_Test/Meter/Meter_A/WebdynSunPM/{filename}"
+    definition = layout.production / categorized_path
+    content = b"Modbus;Meter;Acme Test;Meter A;;;;;;;\r\n1;3;10;U16;;Power;;1;0;W;4\r\n"
+    definition.parent.mkdir(parents=True)
+    definition.write_bytes(content)
+    other_source = layout.definitions / legacy_path
+    other_source.parent.mkdir(parents=True)
+    other_source.write_bytes(content.replace(b"Power", b"From definitions"))
+
+    images = layout.root / "docs" / "images"
+    range_images = images / "ranges"
+    range_images.mkdir(parents=True)
+    legacy_diagram = web_app._range_wiring_filename(Path(legacy_path))
+    (range_images / legacy_diagram).write_bytes(PNG_SIGNATURE)
+    monkeypatch.setattr(web_app, "_wiring_images_root", lambda: images)
+
+    [item] = client.get("/api/library", params={"source": "production"}).json()
+    assert (item["manufacturer"], item["model"], item["relative_path"]) == (
+        "Acme_Test",
+        "Meter_A",
+        categorized_path,
+    )
+    route = f"/api/library/{filename}"
+    legacy_params = {"source": "production", "relative_path": legacy_path}
+    categorized_params = {"source": "production", "relative_path": categorized_path}
+
+    for params in (legacy_params, categorized_params):
+        response = client.get(route, params=params)
+        assert response.status_code == 200
+        assert response.content == content
+    wiring = client.get(f"{route}/wiring", params=categorized_params)
+    assert wiring.json()["range_image_filename"] == legacy_diagram
+
+    for wrong_path in (
+        legacy_path.replace(filename, filename.lower()),
+        legacy_path.replace("Meter_A/", "Wrong_Range/"),
+    ):
+        wrong_filename = wrong_path.rsplit("/", 1)[-1]
+        response = client.get(
+            f"/api/library/{wrong_filename}",
+            params={"source": "production", "relative_path": wrong_path},
+        )
+        assert response.status_code == 404
+
+    other = layout.production / categorized_path.replace("/Meter/", "/Other/")
+    other.parent.mkdir(parents=True)
+    other.write_bytes(content.replace(b"Power", b"Ambiguous"))
+    assert client.get(route, params=legacy_params).status_code == 409
+    assert client.get(route, params=categorized_params).content == content
+    wiring = client.get(f"{route}/wiring", params=categorized_params)
+    assert wiring.json()["range_image_filename"] is None
+    assert (
+        b"From definitions"
+        in client.get(route, params={**legacy_params, "source": "definitions"}).content
+    )
 
 
 def test_list_wiring_plates_catalog() -> None:

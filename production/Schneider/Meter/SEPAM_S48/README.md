@@ -13,5 +13,5 @@
 
 - [`Quick_start_Sepam_serie48.pdf`](../../../../sources/Schneider/Quick_start_Sepam_serie48.pdf)
 - [`Sepam série 48 Manuel d'utilisation 2017 SEPED303006FR.pdf`](../../../../sources/Schneider/Sepam%20s%C3%A9rie%2048%20Manuel%20d%27utilisation%202017%20SEPED303006FR.pdf)
-- `Sepam série 48 Manuel d_utilisation 2017 SEPED303006FR.pdf` (`f1c467e945530922f2a5ceb4c6098a4dab2e129ea37db187cb503209296c57f0`)
+- [`Sepam série 48 Manuel d_utilisation 2017 SEPED303006FR.pdf`](../../../../sources/Schneider/Sepam%20s%C3%A9rie%2048%20Manuel%20d%27utilisation%202017%20SEPED303006FR.pdf)
 - [`Sepam.pdf`](../../../../sources/Schneider/Sepam.pdf)

@@ -70,8 +70,8 @@ Les conventions de nommage `A / B` variant d'un constructeur à l'autre, respect
   - Fichier : `MET_Chint_DTSU666_Generic.csv` (48 registres).
 - **`LAN1 / LAN2` (`Modbus TCP Port 502`) — Équipements Haute Densité** :
   - **SMA Sunny Tripower X (`STP 50-80 / 60-80 / 125-70`)** : `INV_SMA_Sunny_Tripower_X_Generic.csv` (`1 431` registres, `FC 03/04`).
-  - **FoxESS `P3 Pro` / `H3 Pro`** : fichier unifié tout-en-un [`INV_FoxESS_P3_H3_Pro_Generic.csv`](../production/FoxESS/P3_H3_Pro/WebdynSunPM/INV_FoxESS_P3_H3_Pro_Generic.csv) (`1 280` reg. : onduleur 24 MPPT + Meter1/2 + CT1/2 + BMS1/2 + compteurs kWh).
-  - **FoxESS `P3` / `H3 Smart` / `EVO` / `KH`** : fichier unifié [`INV_FoxESS_P3_H3_Smart_Common_Generic.csv`](../production/FoxESS/P3_H3_Smart_Common/WebdynSunPM/INV_FoxESS_P3_H3_Smart_Common_Generic.csv).
+  - **FoxESS `P3 Pro` / `H3 Pro`** : fichier unifié tout-en-un [`INV_FoxESS_P3_H3_Pro_Generic.csv`](../production/FoxESS/Inverter/P3_H3_Pro/WebdynSunPM/INV_FoxESS_P3_H3_Pro_Generic.csv) (`1 280` reg. : onduleur 24 MPPT + Meter1/2 + CT1/2 + BMS1/2 + compteurs kWh).
+  - **FoxESS `P3` / `H3 Smart` / `EVO` / `KH`** : fichier unifié [`INV_FoxESS_P3_H3_Smart_Common_Generic.csv`](../production/FoxESS/Inverter/P3_H3_Smart_Common/WebdynSunPM/INV_FoxESS_P3_H3_Smart_Common_Generic.csv).
   - **Stockage C&I BESS** : `BAT_X7_X7_BESS_Generic.csv` (`794` reg., Port 502 `ID 1`, FC 02/03/04) et `BAT_Dyness_DH_Series_Generic.csv` (`1 024` reg.).
 
 ---

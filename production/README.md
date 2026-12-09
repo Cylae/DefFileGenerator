@@ -156,3 +156,74 @@ Contains **628 definition files** (`WebdynSunPM/*.csv`), **628 `.ini` companions
 | [`Zelec`](./Zelec/) | 2 | 2 | 2 | 268 | 40 |
 | [`ZeverSolar`](./ZeverSolar/) | 3 | 3 | 3 | 255 | 35 |
 | [`Zucchetti`](./Zucchetti/) | 2 | 2 | 2 | 2,806 | 41 |
+
+## Source Documents & Vendor Traceability
+
+Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbooks are archived locally under [`sources/`](../sources/) and sealed by SHA-256 digests in [`sources/MANIFEST.json`](../sources/MANIFEST.json).
+
+- **Full traceability matrix**: [`production/SOURCES.md`](./SOURCES.md)
+- **Machine-readable production catalog**: [`production/CATALOG.json`](./CATALOG.json)
+- **Hardware wiring guide**: [`docs/wiring-guide.md`](../docs/wiring-guide.md)
+
+| Manufacturer | Categories | Indexed Sources | Linked Definitions |
+|---|---|:---:|:---:|
+| **ABB** | Protocol | `16` | `33` |
+| **Acrel** | Protocol | `1` | `1` |
+| **Atmoce** | Protocol | `1` | `1` |
+| **Blet** | Protocol | `1` | `1` |
+| **CarloGavazzi** | Protocol | `11` | `8` |
+| **Cefem** | Protocol | `4` | `6` |
+| **Chint** | Meter, Protocol | `8` | `6` |
+| **Circutor** | Protocol | `1` | `1` |
+| **CyberPower** | Protocol | `1` | `0` |
+| **Delta** | Protocol | `11` | `22` |
+| **DeltaOhm** | Protocol | `1` | `1` |
+| **Deye** | Protocol | `2` | `2` |
+| **Dyness** | Battery, Protocol | `2` | `2` |
+| **Efacec** | Protocol | `4` | `5` |
+| **Elster** | Protocol | `1` | `1` |
+| **Enerfox** | Protocol | `1` | `1` |
+| **FoxESS** | Inverter, Protocol | `14` | `12` |
+| **Fronius** | Protocol | `26` | `35` |
+| **GoodWe** | Protocol | `14` | `9` |
+| **Greenheiss** | Protocol | `2` | `2` |
+| **Growatt** | Protocol | `1` | `1` |
+| **Huawei** | Protocol | `33` | `32` |
+| **Hukseflux** | Protocol | `4` | `7` |
+| **Hyxi** | Protocol | `2` | `2` |
+| **Inepro** | Protocol | `3` | `6` |
+| **IngenieurBuro** | Protocol | `7` | `37` |
+| **Ingeteam** | Protocol | `5` | `3` |
+| **Janitza** | Protocol | `6` | `12` |
+| **Jema** | Protocol | `2` | `2` |
+| **Kaco** | Protocol | `6` | `10` |
+| **Kehua** | Protocol | `8` | `17` |
+| **KippZonen** | Protocol | `9` | `26` |
+| **Kostal** | Protocol | `7` | `13` |
+| **Kstar** | Protocol | `3` | `1` |
+| **Legrand** | Protocol | `4` | `4` |
+| **Lettel** | Protocol | `11` | `23` |
+| **Lufft** | Protocol | `1` | `1` |
+| **MarsRenewable** | Protocol | `1` | `0` |
+| **MeierNT** | Protocol | `1` | `2` |
+| **Panasonic** | Protocol | `1` | `1` |
+| **PhoenixContact** | Protocol | `1` | `1` |
+| **Polier** | Protocol | `2` | `2` |
+| **Refusol** | Protocol | `1` | `2` |
+| **SAJ** | Protocol | `6` | `5` |
+| **SMA** | Inverter, Protocol | `21` | `24` |
+| **Schneider** | Protocol | `20` | `29` |
+| **Siel** | Protocol | `1` | `2` |
+| **Siemens** | Protocol | `3` | `5` |
+| **Smappee** | Protocol | `1` | `1` |
+| **Socomec** | Protocol | `28` | `88` |
+| **SofarSolar** | Protocol | `9` | `57` |
+| **SolaX** | Protocol | `3` | `4` |
+| **SolarEdge** | Protocol | `3` | `5` |
+| **Solis** | Protocol | `5` | `5` |
+| **Solplanet** | Protocol, Telemetry | `11` | `3` |
+| **Sungrow** | Protocol | `8` | `10` |
+| **Ticmaster** | Protocol | `4` | `4` |
+| **Victron** | Protocol | `3` | `9` |
+| **Webdyn** | Protocol | `1` | `1` |
+| **X7** | Protocol | `1` | `1` |

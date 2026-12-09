@@ -133,7 +133,7 @@ def test_huawei_generic_sunpm_telemetry_tags():
 
 
 def test_huawei_v4_phase_current_tags():
-    """Verify that production/Huawei/V4/WebdynSunPM/INV_Huawei_V4_Generic.csv has full 3-phase current tags."""
+    """Verify the canonical Huawei V4 definition has full three-phase current tags."""
     v4_path = find_definition_file(PRODUCTION_DIR, "INV_Huawei_V4_Generic.csv")
     with open(v4_path, encoding="utf-8") as fp:
         reader = csv.reader(fp, delimiter=";")

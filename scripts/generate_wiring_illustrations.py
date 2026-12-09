@@ -11,6 +11,7 @@ import csv
 import hashlib
 import os
 import re
+import sys
 import textwrap
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
@@ -19,6 +20,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from DefFileGenerator.io_utils import iter_definition_csvs  # noqa: E402
+
 PRODUCTION = ROOT / "production"
 OUTPUT = ROOT / "docs" / "images" / "ranges"
 SIZE = (1200, 700)
@@ -570,7 +575,7 @@ def _render_job(args: tuple[Path, Path]) -> None:
 
 def main() -> int:
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    files = sorted(PRODUCTION.glob("*/*/WebdynSunPM/*.csv"))
+    files = iter_definition_csvs(PRODUCTION, "WebdynSunPM/*.csv")
     expected_names: set[str] = set()
     jobs: list[tuple[Path, Path]] = []
     index: list[str] = [

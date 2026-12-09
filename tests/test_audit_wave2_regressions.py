@@ -9,8 +9,12 @@ import io
 import json
 import os
 import re
+import stat
 import time
 from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
 
 from DefFileGenerator.batch_parser import BatchModbusParser
 from DefFileGenerator.def_gen import Generator, GeneratorConfig, run_generator
@@ -35,6 +39,110 @@ from DefFileGenerator.knowledge_miner import (
 )
 from DefFileGenerator.production_governor import verify_file_pillars
 from DefFileGenerator.versioning import update_range_versions
+
+
+@pytest.mark.parametrize(
+    "destination",
+    (
+        r"\\WDN-FILES.WEBDYN.COM\OtherShare\output",
+        r"\\?\UNC\wdn-files.webdyn.com\Support\output",
+        "//WdN-Files.Webdyn.COM./Support/output",
+    ),
+)
+def test_wdn_generator_rejects_unc_outputs_before_resolving_them(
+    tmp_path: Path, destination: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from scripts import generate_from_wdn_share as wdn_gen
+
+    def unexpected_resolve(*args: object, **kwargs: object) -> Path:
+        pytest.fail("The generator resolved an untrusted destination.")
+
+    monkeypatch.setattr(Path, "resolve", unexpected_resolve)
+    with pytest.raises(ValueError, match="strictly read-only"):
+        wdn_gen.generate_from_source(tmp_path / "source", Path(destination), clean=True)
+    with pytest.raises(ValueError, match="strictly read-only"):
+        wdn_gen.main(["--_pdf-worker", str(tmp_path / "source.pdf"), destination])
+
+
+def test_wdn_generator_rejects_reparse_outputs_before_cleaning(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from scripts import generate_from_wdn_share as wdn_gen
+
+    output = tmp_path / "output"
+    subtree = output / "WebdynSunPM"
+    subtree.mkdir(parents=True)
+    marker = subtree / "keep.txt"
+    marker.write_text("keep", encoding="utf-8")
+    original_lstat = Path.lstat
+
+    def fake_lstat(path: Path) -> os.stat_result | SimpleNamespace:
+        if path == subtree:
+            return SimpleNamespace(
+                st_mode=stat.S_IFDIR, st_file_attributes=stat.FILE_ATTRIBUTE_REPARSE_POINT
+            )
+        return original_lstat(path)
+
+    monkeypatch.setattr(Path, "lstat", fake_lstat)
+    with pytest.raises(ValueError, match="reparse point"):
+        wdn_gen.generate_from_source(tmp_path / "source", output, clean=True)
+    assert marker.read_text(encoding="utf-8") == "keep"
+
+
+def test_wdn_generator_rejects_mapped_network_drive_before_io(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from scripts import generate_from_wdn_share as wdn_gen
+
+    def network_drive(root: str) -> int:
+        assert root == "Z:\\"
+        return 4
+
+    def unexpected_lstat(*args: object, **kwargs: object) -> os.stat_result:
+        pytest.fail("The generator accessed a network drive.")
+
+    kernel32 = SimpleNamespace(GetDriveTypeW=network_drive)
+    monkeypatch.setattr(wdn_gen, "sys", SimpleNamespace(platform="win32"))
+    monkeypatch.setattr(
+        wdn_gen, "ctypes", SimpleNamespace(windll=SimpleNamespace(kernel32=kernel32))
+    )
+    monkeypatch.setattr(Path, "lstat", unexpected_lstat)
+    with pytest.raises(ValueError, match="mapped network drive"):
+        wdn_gen.ensure_local_output_path(Path(r"Z:\definitions"))
+
+
+def test_wdn_generator_keeps_existing_output_when_source_is_unavailable(tmp_path: Path) -> None:
+    from scripts import generate_from_wdn_share as wdn_gen
+
+    output = tmp_path / "output"
+    marker = output / "WebdynSunPM" / "existing.csv"
+    marker.parent.mkdir(parents=True)
+    marker.write_bytes(b"existing")
+    with pytest.raises(FileNotFoundError, match="Source directory not found or unreachable"):
+        wdn_gen.generate_from_source(tmp_path / "missing", output, clean=True)
+    assert marker.read_bytes() == b"existing"
+
+
+def test_wdn_generator_rejects_output_overlapping_a_source_alias(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from scripts import generate_from_wdn_share as wdn_gen
+
+    alias = tmp_path / "source-alias"
+    actual = tmp_path / "source"
+    marker = actual / "WebdynSunPM" / "existing.csv"
+    marker.parent.mkdir(parents=True)
+    marker.write_bytes(b"existing")
+    original_resolve = Path.resolve
+
+    def resolve(path: Path) -> Path:
+        return actual if path == alias else original_resolve(path)
+
+    monkeypatch.setattr(Path, "resolve", resolve)
+    monkeypatch.setattr(wdn_gen, "scan_source_tree", lambda *args, **kwargs: ([], {}))
+    with pytest.raises(ValueError, match="overlapping source"):
+        wdn_gen.generate_from_source(alias, actual, clean=True)
+    assert marker.read_bytes() == b"existing"
 
 
 def test_discovery_exporter_string_bitfield_and_action3_pass_pillars(tmp_path: Path) -> None:
@@ -386,7 +494,7 @@ def test_identity_resolver_boundary_and_alarm_action_code_export() -> None:
 def test_production_catalog_zero_encoding_quote_and_semantic_defects() -> None:
     """Ensure all canonical production WebdynSunPM CSVs are free of encoding, quote, and tag/unit defects."""
     prod_root = Path(__file__).resolve().parent.parent / "production"
-    csv_files = sorted(prod_root.glob("*/*/WebdynSunPM/*.csv"))
+    csv_files = iter_definition_csvs(prod_root)
     assert len(csv_files) >= 600
 
     issues: list[str] = []

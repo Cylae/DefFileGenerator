@@ -17,6 +17,8 @@ Validates:
 """
 
 import csv
+import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -78,6 +80,41 @@ class TestSmaDefinitionsSuite(unittest.TestCase):
                 (fpath.parent.parent / "VERSIONS.json").is_file(),
                 f"Missing VERSIONS.json alongside {fname}",
             )
+
+    def test_sunny_tripower_se40_matches_archived_register_map(self) -> None:
+        """Verify the SE40 definition and its provenance against the archived Webdyn export."""
+        filename = "INV_SMA_Sunny_Tripower_SE40_Generic.csv"
+        definition = find_definition_file(PRODUCTION_DIR / "SMA", filename)
+        range_dir = PRODUCTION_DIR / "SMA" / "Inverter" / "Sunny_Tripower_SE40"
+        self.assertEqual(definition.parent.parent, range_dir)
+        self.assertTrue((range_dir / "WebdynSun" / definition.with_suffix(".ini").name).is_file())
+        self.assertTrue((range_dir / "README.md").is_file())
+
+        source = (
+            REPO_ROOT
+            / "sources"
+            / "SMA"
+            / "Inverter"
+            / "Sunny_Tripower_SE40"
+            / "INV_SMA_STP_5-10-SE40.csv"
+        )
+        with source.open(encoding="utf-8-sig", newline="") as stream:
+            original_rows = list(csv.reader(stream, delimiter=";"))
+        with definition.open(encoding="utf-8", newline="") as stream:
+            rebuilt_rows = list(csv.reader(stream, delimiter=";"))
+        self.assertEqual(rebuilt_rows[0], ["Modbus", *original_rows[0][1:]])
+        self.assertEqual(
+            [row[1:6] + row[7:] for row in rebuilt_rows[1:]],
+            [row[1:6] + row[7:] for row in original_rows[1:]],
+        )
+        self.assertEqual(
+            {row[2]: row[6] for row in rebuilt_rows[1:] if row[6]},
+            {"30775": "P_AC", "41203": "P_RATED"},
+        )
+
+        versions = json.loads((range_dir / "VERSIONS.json").read_text(encoding="utf-8"))
+        sources = {entry["filename"]: entry["sha256"] for entry in versions["sources"]}
+        self.assertEqual(sources[source.name], hashlib.sha256(source.read_bytes()).hexdigest())
 
     def test_five_apollo_pillars_compliance(self) -> None:
         """Verify each SMA file strictly complies with all 5 Apollo Pillars."""

@@ -65,6 +65,27 @@ Fetch one manufacturer's source directory with `git sparse-checkout add sources/
 
 The source archive accounts for most of a complete checkout. Git also retains the contents of earlier commits, including retired artifacts. A cleanup commit updates the files in the current tree. Partial clones download historical file contents on demand.
 
+### Local production catalog rebuild
+
+Use the complete checkout for a catalog rebuild. Copy applicable source documents from `\\WDN-FILES.WEBDYN.COM` to local storage in read-only mode. Keep canonical vendor originals under `sources/<Manufacturer>/`. Prepare any newly verified WebdynSunPM CSVs in a separate local override tree with paths in the form `<Manufacturer>/<Category>/<Range>/WebdynSunPM/<file>.csv`. For source-linked overrides, place the reviewed provenance in the range's `VERSIONS.json`.
+
+```powershell
+python scripts/rebuild_production.py --baseline production --output production-preview --sources sources
+python scripts/validate_production.py production-preview --check-layout
+```
+
+Add `--overrides <local-directory>` to include verified changes. Choose a destination that does not exist and whose parent already exists. The rebuild validates the gateway pairs and generates manufacturer, category, and range READMEs, per-range version ledgers, and the machine-readable catalog. The optional `--sources` path defaults to the `sources/` directory next to the baseline. A local `--range-categories <json-file>` can specify category exceptions by `Manufacturer/Range`.
+
+Keep the current catalog until the candidate passes validation and its changes have been reviewed. After replacing the local `production/` tree, refresh the indexes and check the final checkout.
+
+```powershell
+python scripts/dev_actions.py refresh-catalog
+python scripts/validate_production.py --check-layout
+python scripts/dev_actions.py docs-audit
+```
+
+New source-derived content requires explicit distribution approval before being sent to the public remote. [Storage and distribution policy](security.md#catalog-storage-and-distribution)
+
 ---
 
 ## 🛡️ Testing Strategy

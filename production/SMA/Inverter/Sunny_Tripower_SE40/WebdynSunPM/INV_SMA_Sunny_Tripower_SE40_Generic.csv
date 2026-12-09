@@ -202,7 +202,7 @@ Modbus;Inverter;SMA;STP5.0-3SE-40-STP6.0-3SE-40-STP8.0-3SE-40-STP10.0-3SE-40;;;;
 201;3;30949;U32;;GridMs.TotPFPrc;;0.001;0;;4
 202;3;30813;I32;;GridMs.TotVA;;1;0;;4
 203;3;31497;I32;;GridMs.TotVAr;;1;0;;4
-204;3;30775;I32;;GridMs.TotW;RealPower;1;0;;4
+204;3;30775;I32;;GridMs.TotW;P_AC;1;0;;4
 205;3;30815;I32;;GridMs.VA.phsA;;1;0;;4
 206;3;30817;I32;;GridMs.VA.phsB;;1;0;;4
 207;3;30819;I32;;GridMs.VA.phsC;;1;0;;4
@@ -364,7 +364,7 @@ Modbus;Inverter;SMA;STP5.0-3SE-40-STP6.0-3SE-40-STP8.0-3SE-40-STP10.0-3SE-40;;;;
 363;3;44021;U32;;Operation.ValRsIstl;;1;0;;4
 364;3;41217;U32;;PCC.WMax;;1;0;;4
 365;3;41199;U32;;PCC.WMaxNom;;1;0;%;4
-366;3;41203;U32;;Plnt.DcWRtg;NominalPower;1;0;W;4
+366;3;41203;U32;;Plnt.DcWRtg;P_RATED;1;0;W;4
 367;3;30001;U32;;Versionsnummer_SMA_Modbus_Prof;;1;0;;4
 368;3;30003;U32;;Nameplate.SusyId;;1;0;;4
 369;3;30005;U32;;Nameplate.SerNum_3;;1;0;;4

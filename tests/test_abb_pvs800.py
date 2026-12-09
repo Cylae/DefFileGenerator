@@ -24,12 +24,11 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from DefFileGenerator.def_gen import Generator  # noqa: E402
+from DefFileGenerator.io_utils import find_definition_file  # noqa: E402
 from DefFileGenerator.knowledge_miner import infer_sunpm_tag  # noqa: E402
 
 # This suite certifies the canonical ABB PVS800 range, including the embedded Mode-3 registers.
-REPO_DEF_PATH = (
-    REPO_ROOT / "production" / "ABB" / "PVS800" / "WebdynSunPM" / "INV_ABB_PVS800_Generic.csv"
-)
+REPO_DEF_PATH = find_definition_file(REPO_ROOT / "production" / "ABB", "INV_ABB_PVS800_Generic.csv")
 
 DEF_PATHS = [REPO_DEF_PATH]
 

@@ -63,5 +63,8 @@ jobs:
       - name: Verify 5-Pillar production catalog, manifest SHA-256 & source deduplication
         run: python scripts/dev_actions.py catalog
 
+      - name: Verify categorized catalog layout and profile pairing
+        run: python scripts/validate_production.py --check-layout
+
       - name: Verify zero personal workstation paths & zero broken local Markdown links
         run: python scripts/dev_actions.py docs-audit

@@ -7,7 +7,7 @@ register tables across all supported formats (existing Webdyn CSV, raw CSV/TSV, 
 XML, JSON, HTML/HTM, and PDF with bounded subprocess timeouts), validates every output against
 all 5 Apollo-Standard WebdynSunPM pillars, and compiles a 1:1 companion WebdynSun ``.ini`` file.
 
-Outputs are organized under ``<output>/WebdynSunPM/<Manufacturer>/<Range>/`` and
+Local outputs are organized under ``<output>/WebdynSunPM/<Manufacturer>/<Range>/`` and
 ``<output>/WebdynSun/<Manufacturer>/<Range>/`` along with ``GENERATION_REPORT.md`` and
 ``generation_manifest.json``.
 """
@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import ctypes
 import hashlib
 import io
 import json
@@ -23,6 +24,7 @@ import logging
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -33,7 +35,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from html.parser import HTMLParser
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -193,10 +195,51 @@ def _to_long_read_path(path_str: str) -> str:
     return path_str
 
 
-def _ensure_safe_output_path(source_root: Path, output_root: Path) -> None:
+def _nonlocal_volume(path: Path) -> str | None:
+    windows_path = str(path).replace("/", "\\")
+    drive = PureWindowsPath(windows_path.removeprefix("\\\\?\\")).drive
+    if windows_path.startswith("\\\\") and not re.fullmatch(r"[a-zA-Z]:", drive):
+        return "network or device path"
+    if sys.platform == "win32" and drive:
+        drive_remote = 4  # Windows GetDriveTypeW result for mapped network drives.
+        if ctypes.windll.kernel32.GetDriveTypeW(drive + "\\") == drive_remote:
+            return "mapped network drive"
+    return None
+
+
+def _require_local_volume(path: Path) -> None:
+    if kind := _nonlocal_volume(path):
+        raise ValueError(
+            f"The equipment share is strictly read-only. Choose a local output path. "
+            f"Refusing {kind} {path}."
+        )
+
+
+def ensure_local_output_path(output_path: Path) -> Path:
+    """Require a local destination with no symbolic link or reparse component."""
+    _require_local_volume(output_path)
+    absolute_path = output_path.absolute()
+    _require_local_volume(absolute_path)
+    for path in reversed((absolute_path, *absolute_path.parents)):
+        try:
+            metadata = path.lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISLNK(metadata.st_mode) or (
+            getattr(metadata, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+        ):
+            raise ValueError(f"Refusing symbolic link or reparse point in output path {path}.")
+    resolved = absolute_path.resolve()
+    _require_local_volume(resolved)
+    return resolved
+
+
+def _ensure_safe_output_path(source_root: Path, output_root: Path) -> Path:
     """Abort if output_root could mutate source_root or repository root itself."""
     src_res = Path(os.path.abspath(str(source_root)))
-    out_res = output_root.resolve()
+    out_res = ensure_local_output_path(output_root)
+    if _nonlocal_volume(src_res) is None:
+        src_res = src_res.resolve()
     if out_res == REPO_ROOT.resolve():
         raise ValueError("Refusing to use repository root directly as output directory.")
     if out_res == src_res or out_res.is_relative_to(src_res) or src_res.is_relative_to(out_res):
@@ -204,6 +247,7 @@ def _ensure_safe_output_path(source_root: Path, output_root: Path) -> None:
             f"Refusing overlapping source ({src_res}) and output ({out_res}) directories; "
             "source share must stay strictly read-only."
         )
+    return out_res
 
 
 def _slug_vendor(raw: str) -> str:
@@ -276,6 +320,7 @@ def _silence_noisy_loggers() -> None:
 
 def _run_pdf_worker(pdf_path: Path, out_json: Path) -> int:
     """Extract and clean register dicts from a single PDF in an isolated subprocess."""
+    out_json = _ensure_safe_output_path(pdf_path, out_json)
     _silence_noisy_loggers()
     extractor = Extractor()
     raw_tables = extractor.extract_from_pdf(str(pdf_path))
@@ -554,6 +599,7 @@ def scan_source_tree(
 def _process_single_candidate(
     candidate: SourceCandidate,
     pdf_timeout: int,
+    work_root: Path,
 ) -> tuple[SourceCandidate, str, str, bytes | None, str, str, str, str]:
     """Read source file bytes safely into local temp dir and generate verified WebdynSunPM bytes.
 
@@ -573,7 +619,7 @@ def _process_single_candidate(
     if inferred_mfg != "Manufacturer" and candidate.vendor_folder.lower() in {"generic", "general"}:
         vendor_name = inferred_mfg
 
-    with tempfile.TemporaryDirectory(prefix="dfg_wdn_") as work_str:
+    with tempfile.TemporaryDirectory(prefix="dfg_wdn_", dir=work_root) as work_str:
         work_dir = Path(work_str)
         local_src = work_dir / f"source{candidate.ext}"
         local_src.write_bytes(raw_bytes)
@@ -721,22 +767,11 @@ def generate_from_source(
     clean: bool = False,
 ) -> dict[str, Any]:
     """Generate WebdynSunPM and WebdynSun definitions from a read-only source directory."""
-    _ensure_safe_output_path(source_root, output_root)
+    output_root = _ensure_safe_output_path(source_root, output_root)
+    output_names = ("WebdynSunPM", "WebdynSun", "GENERATION_REPORT.md", "generation_manifest.json")
+    outputs = [ensure_local_output_path(output_root / name) for name in output_names]
     _silence_noisy_loggers()
     t_start = time.perf_counter()
-
-    if clean and output_root.exists():
-        for sub in ("WebdynSunPM", "WebdynSun", "GENERATION_REPORT.md", "generation_manifest.json"):
-            target = output_root / sub
-            if target.is_dir():
-                shutil.rmtree(target)
-            elif target.is_file():
-                target.unlink()
-
-    sunpm_root = output_root / "WebdynSunPM"
-    sun_root = output_root / "WebdynSun"
-    sunpm_root.mkdir(parents=True, exist_ok=True)
-    sun_root.mkdir(parents=True, exist_ok=True)
 
     candidates, scan_stats = scan_source_tree(
         source_root,
@@ -746,6 +781,17 @@ def generate_from_source(
     )
     if max_files > 0:
         candidates = candidates[:max_files]
+
+    if clean and output_root.exists():
+        for target in outputs:
+            if target.is_dir():
+                shutil.rmtree(target)
+            elif target.is_file():
+                target.unlink()
+
+    sunpm_root, sun_root, report_path, manifest_path = outputs
+    sunpm_root.mkdir(parents=True, exist_ok=True)
+    sun_root.mkdir(parents=True, exist_ok=True)
 
     seen_src_shas: dict[str, str] = {}
     seen_body_shas: dict[tuple[str, str], str] = {}
@@ -759,7 +805,8 @@ def generate_from_source(
 
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         future_map = {
-            pool.submit(_process_single_candidate, cand, pdf_timeout): cand for cand in candidates
+            pool.submit(_process_single_candidate, cand, pdf_timeout, output_root): cand
+            for cand in candidates
         }
         for fut in as_completed(future_map):
             cand, status, src_sha, csv_bytes, mfg_slug, model_slug, cat_raw, detail = fut.result()
@@ -831,8 +878,8 @@ def generate_from_source(
             used_rel_stems.add(stem_key)
             seen_body_shas[body_key] = f"{mfg_slug}/{final_model}/{stem}.csv"
 
-            csv_out = sunpm_root / mfg_slug / final_model / f"{stem}.csv"
-            ini_out = sun_root / mfg_slug / final_model / f"{stem}.ini"
+            csv_out = ensure_local_output_path(sunpm_root / mfg_slug / final_model / f"{stem}.csv")
+            ini_out = ensure_local_output_path(sun_root / mfg_slug / final_model / f"{stem}.ini")
             csv_out.parent.mkdir(parents=True, exist_ok=True)
             ini_out.parent.mkdir(parents=True, exist_ok=True)
 
@@ -910,7 +957,6 @@ def generate_from_source(
         "entries": [asdict(e) for e in entries],
     }
 
-    manifest_path = output_root / "generation_manifest.json"
     with staged_text_output(str(manifest_path), encoding="utf-8") as fp:
         json.dump(manifest, fp, indent=2, ensure_ascii=False)
         fp.write("\n")
@@ -942,7 +988,6 @@ def generate_from_source(
     for v_name, v_val in sorted(vendor_counts.items()):
         report_lines.append(f"| `{v_name}` | {v_val} |")
 
-    report_path = output_root / "GENERATION_REPORT.md"
     with staged_text_output(str(report_path), encoding="utf-8") as fp:
         fp.write("\n".join(report_lines) + "\n")
 
@@ -957,7 +1002,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--output",
         default=str(DEFAULT_OUTPUT_DIR),
-        help="Output root for WebdynSunPM/, WebdynSun/, and reports",
+        help="Local output root for WebdynSunPM/, WebdynSun/, and reports",
     )
     parser.add_argument("--workers", type=int, default=8, help="Concurrent worker count")
     parser.add_argument("--pdf-timeout", type=int, default=25, help="Per-PDF timeout in seconds")

@@ -7,6 +7,7 @@ Usage:
     Default: validates the entire `production/` directory.
 """
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -19,8 +20,14 @@ from DefFileGenerator.production_governor import verify_file_pillars  # noqa: E4
 from DefFileGenerator.webdynsun_ini import verify_webdynsun_ini  # noqa: E402
 
 
-def main():
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else WORKSPACE_DIR / "production"
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("target", nargs="?", type=Path, default=WORKSPACE_DIR / "production")
+    parser.add_argument(
+        "--check-layout", action="store_true", help="Require the categorized production layout"
+    )
+    args = parser.parse_args()
+    target = args.target
 
     if not target.exists():
         print(f"ERROR: Target '{target}' does not exist.")
@@ -31,6 +38,9 @@ def main():
         files_to_check.append(target)
     else:
         files_to_check = iter_definition_csvs(target)
+
+    if args.check_layout and not target.is_dir():
+        parser.error("--check-layout requires a production directory")
 
     print("=" * 80)
     print(f"APOLLO PRODUCTION 5-PILLAR VERIFIER: {len(files_to_check)} file(s)")
@@ -44,6 +54,8 @@ def main():
         sys.exit(1)
 
     gen = Generator()
+    expected_inis: set[Path] = set()
+    checked_ranges: set[Path] = set()
     for idx, f in enumerate(files_to_check, 1):
         is_valid, issues = verify_file_pillars(f, generator=gen, strict_crlf=True)
         if target.is_dir():
@@ -54,6 +66,17 @@ def main():
             else:
                 rng_dir = f.parent.parent
             ini_file = rng_dir / "WebdynSun" / f.with_suffix(".ini").name
+            expected_inis.add(ini_file)
+            if args.check_layout:
+                if len(f.relative_to(target).parts) != 5:
+                    issues.append("Expected <Manufacturer>/<Category>/<Range>/WebdynSunPM/<file>")
+                elif rng_dir not in checked_ranges:
+                    checked_ranges.add(rng_dir)
+                    for directory in (rng_dir, rng_dir.parent, rng_dir.parent.parent):
+                        if not (directory / "README.md").is_file():
+                            issues.append(f"Missing README.md: {directory}")
+                    if not (rng_dir / "VERSIONS.json").is_file():
+                        issues.append(f"Missing VERSIONS.json: {rng_dir}")
             if not ini_file.is_file():
                 is_valid = False
                 issues.append(f"Missing companion WebdynSun .ini file: {ini_file}")
@@ -62,7 +85,7 @@ def main():
                 if not ini_ok:
                     is_valid = False
                     issues.extend(ini_issues)
-        if is_valid:
+        if is_valid and not issues:
             passed_count += 1
             print(f"[{idx:03d}/{len(files_to_check)}] PASS: {f.name}")
         else:
@@ -76,7 +99,10 @@ def main():
     print(f"Failed : {len(failed_files)} / {len(files_to_check)}")
     print("=" * 80)
 
-    if failed_files:
+    orphan_inis = set(target.rglob("*.ini")) - expected_inis if args.check_layout else set()
+    for orphan in sorted(orphan_inis):
+        print(f"ERROR: Orphan WebdynSun INI: {orphan}")
+    if failed_files or orphan_inis:
         sys.exit(1)
     else:
         print("ALL PRODUCTION FILES COMPLY WITH THE 5 PILLARS (PASS 100%)")

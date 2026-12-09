@@ -235,7 +235,7 @@ def test_docs_audit_passes_repo_and_catches_broken_links_in_tmp(tmp_path: Path) 
 
     (tmp_path / "README.md").write_text(
         'See [missing](docs/does_not_exist.md), <a href="DOCS/Input.md">case</a>, '
-        'and `file:///C:/Users/alice.example/secret.txt`\n',
+        "and `file:///C:/Users/alice.example/secret.txt`\n",
         encoding="utf-8",
     )
     bad_paths, bad_links = dev_actions.audit_docs_and_paths(tmp_path)
@@ -249,7 +249,9 @@ def test_docs_audit_passes_repo_and_catches_broken_links_in_tmp(tmp_path: Path) 
         encoding="utf-8",
     )
     _, gh_broken = dev_actions.audit_docs_and_paths(tmp_path)
-    assert any("github.com/Cylae/DefFileGenerator/blob/main/docs/missing.md" in item for item in gh_broken)
+    assert any(
+        "github.com/Cylae/DefFileGenerator/blob/main/docs/missing.md" in item for item in gh_broken
+    )
 
 
 def test_audit_repo_hygiene_passes_repo_and_blocks_junk_and_oversized_fixtures(
@@ -276,6 +278,7 @@ def test_scaffold_range_creates_apollo_compliant_pair_and_blocks_traversal(tmp_p
         output_root=tmp_path,
         source_url="https://example.invalid/acme-x100.pdf",
     )
+    assert created == tmp_path / "AcmeTest" / "Meter" / "Meter_X100"
     csv_path = created / "WebdynSunPM" / "MET_AcmeTest_Meter_X100_Generic.csv"
     ini_path = created / "WebdynSun" / "MET_AcmeTest_Meter_X100_Generic.ini"
     assert csv_path.is_file()
@@ -287,6 +290,7 @@ def test_scaffold_range_creates_apollo_compliant_pair_and_blocks_traversal(tmp_p
     assert ok, f"Scaffolded CSV failed 5-pillar check: {issues}"
     ini_ok, ini_issues = verify_webdynsun_ini(ini_path)
     assert ini_ok, f"Scaffolded INI failed verification: {ini_issues}"
+    assert dev_actions.scaffold_range("AcmeTest", "Meter_X100", "MET", tmp_path) == created
 
     with pytest.raises(ValueError):
         dev_actions.scaffold_range("../escape", "Range1", "MET", output_root=tmp_path)

@@ -33,6 +33,7 @@ from pathlib import Path
 from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.io_utils import staged_text_output
 from DefFileGenerator.production_governor import VALID_ACTIONS, verify_file_pillars
+from DefFileGenerator.project_layout import find_manufacturer_range, iter_manufacturer_ranges
 from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini, verify_webdynsun_ini
 
 VALID_PREFIXES = ("INV", "MET", "SEN", "BAT", "COM", "OTH")
@@ -764,7 +765,7 @@ def collapse_exact_duplicate_ranges(root_dir: Path) -> int:
     for mfg_dir in sorted(d for d in root_dir.iterdir() if d.is_dir()):
         protected = PROTECTED_INTENTIONAL_RANGES.get(mfg_dir.name, frozenset())
         by_digest: dict[str, list[Path]] = defaultdict(list)
-        for rng_dir in sorted(d for d in mfg_dir.iterdir() if d.is_dir()):
+        for rng_dir in iter_manufacturer_ranges(mfg_dir):
             if is_legacy_range(rng_dir) or rng_dir.name in protected:
                 continue
             csvs = list((rng_dir / "WebdynSunPM").glob("*.csv"))
@@ -806,11 +807,10 @@ def consolidate_directory(
 
     def inside_legacy_range(path: Path) -> bool:
         relative = path.relative_to(root_dir)
-        return (
-            len(relative.parts) > 2 or (len(relative.parts) == 2 and path.is_dir())
-        ) and is_legacy_range(Path(relative.parts[1]))
+        parts = relative.parts if path.is_dir() else relative.parts[:-1]
+        return any(is_legacy_range(Path(part)) for part in parts[1:])
 
-    buckets: dict[tuple[str, str], list[Path]] = defaultdict(list)
+    buckets: dict[tuple[str, Path], list[Path]] = defaultdict(list)
     legacy_ranges: set[Path] = set()
     for csv_path in all_csvs:
         if inside_legacy_range(csv_path) and not _is_legacy_range_csv(csv_path):
@@ -836,7 +836,14 @@ def consolidate_directory(
         mfg = canonical_manufacturer(raw_mfg, hdr_mfg, csv_path.name)
         rng = canonical_range(mfg, csv_path.name, hdr_model)
 
-        dest_dir = root_dir / mfg / rng / "WebdynSunPM"
+        mfg_dir = root_dir / mfg
+        relative = csv_path.relative_to(root_dir)
+        if csv_path.parent.name == "WebdynSunPM" and len(relative.parts) == 5:
+            range_dir = csv_path.parent.parent
+            mfg = relative.parts[0]
+        else:
+            range_dir = find_manufacturer_range(mfg_dir, rng) or mfg_dir / rng
+        dest_dir = range_dir / "WebdynSunPM"
         dest_dir.mkdir(parents=True, exist_ok=True)
         dest_csv = dest_dir / csv_path.name
         if csv_path.resolve() != dest_csv.resolve():
@@ -854,7 +861,7 @@ def consolidate_directory(
             except OSError:
                 if not dest_csv.exists():
                     shutil.copy2(str(csv_path), str(dest_csv))
-        buckets[(mfg, rng)].append(dest_csv)
+        buckets[(mfg, range_dir)].append(dest_csv)
 
     stats["ranges"] = len(legacy_ranges)
 
@@ -888,8 +895,8 @@ def consolidate_directory(
 
     # Remove orphaned range directories lacking WebdynSunPM/*.csv (skip symlinks and preserve sources/)
     for mfg_dir in sorted(d for d in root_dir.iterdir() if d.is_dir() and not d.is_symlink()):
-        for rng_dir in sorted(d for d in mfg_dir.iterdir() if d.is_dir() and not d.is_symlink()):
-            if is_legacy_range(rng_dir):
+        for rng_dir in iter_manufacturer_ranges(mfg_dir):
+            if rng_dir.is_symlink() or is_legacy_range(rng_dir):
                 continue
             wpm_dir = rng_dir / "WebdynSunPM"
             src_dir = rng_dir / "sources"
@@ -917,9 +924,10 @@ def consolidate_directory(
         except OSError:
             pass
 
-    for (mfg, rng), files in sorted(buckets.items()):
-        range_dir = root_dir / mfg / rng
-        res = consolidate_range_csvs(files, range_dir, mfg, rng, generate_ini=generate_ini)
+    for (mfg, range_dir), files in sorted(buckets.items()):
+        res = consolidate_range_csvs(
+            files, range_dir, mfg, range_dir.name, generate_ini=generate_ini
+        )
         if res is None:
             continue
         stats["ranges"] += 1
@@ -1018,7 +1026,7 @@ def resolve_consolidated_source(
             if exact_hits:
                 return exact_hits[0]
             rng = canonical_range(mfg, safe_name)
-            wpm_dir = mfg_dir / rng / "WebdynSunPM"
+            wpm_dir = (find_manufacturer_range(mfg_dir, rng) or mfg_dir / rng) / "WebdynSunPM"
             if wpm_dir.is_dir() and not is_legacy_range(wpm_dir.parent):
                 cands = sorted(wpm_dir.glob("*.csv"))
                 if cands:

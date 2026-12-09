@@ -18,6 +18,6 @@
 - [`Conext-RL_installation-demarrage.pdf`](../../../../sources/Schneider/Conext-RL_installation-demarrage.pdf)
 - [`Conext-TL-Using-Modbus-Application-Note.pdf`](../../../../sources/Schneider/Conext-TL-Using-Modbus-Application-Note.pdf)
 - [`Onduleurs triphasés raccordés au réseau Conext CL Conext CL 20000E Conext CL 25000E.pdf`](../../../../sources/Schneider/Onduleurs%20triphas%C3%A9s%20raccord%C3%A9s%20au%20r%C3%A9seau%20Conext%20CL%20Conext%20CL%2020000E%20Conext%20CL%2025000E.pdf)
-- `Schneider-Conext-CL_Modbus-Registers-Map_Rev1.5(20-25kW).pdf` (`bfcf85406df277367a8c26d2dea5f26f6a7094bfb0cb7198cb1f871e716ce8c2`)
+- [`Schneider-Conext-CL_Modbus-Registers-Map_Rev1.5(20-25kW).pdf`](../../../../sources/Schneider/Conext-CL_Modbus-Registers-Map_Rev1.5.pdf)
 - [`TP20170101_Conext-Core-XC-Using-Modbus-App-NoteAP-XC-095.pdf`](../../../../sources/Schneider/TP20170101_Conext-Core-XC-Using-Modbus-App-NoteAP-XC-095.pdf)
 - [`ZZ4894_FicheConextRL.pdf`](../../../../sources/Schneider/ZZ4894_FicheConextRL.pdf)

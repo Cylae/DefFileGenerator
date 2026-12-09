@@ -18,6 +18,7 @@ import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from DefFileGenerator.io_utils import staged_text_output
 
@@ -87,7 +88,13 @@ def _atomic_write_json(target: Path, payload: dict[str, Any]) -> None:
         raise
 
 
-def update_range_versions(range_dir: Path) -> dict[str, Any]:
+def update_range_versions(
+    range_dir: Path,
+    *,
+    category: str | None = None,
+    archived_sources: list[dict[str, Any]] | None = None,
+    file_sources: dict[str, list[str]] | None = None,
+) -> dict[str, Any]:
     """
     Updates `<range_dir>/VERSIONS.json` idempotently for all WebdynSunPM (.csv) and
     WebdynSun (.ini) files in a `<Manufacturer>/<Range>` directory.
@@ -116,6 +123,14 @@ def update_range_versions(range_dir: Path) -> dict[str, Any]:
         except (OSError, json.JSONDecodeError):
             existing = {}
 
+    if category is None and (
+        existing.get("category") == range_dir.parent.name
+        or range_dir.parent.parent.parent.name.lower() == "production"
+    ):
+        category = range_dir.parent.name
+    if category is not None:
+        mfg = range_dir.parent.parent.name
+
     existing_files: dict[str, dict[str, Any]] = existing.get("files", {})
     if not isinstance(existing_files, dict):
         existing_files = {}
@@ -123,7 +138,9 @@ def update_range_versions(range_dir: Path) -> dict[str, Any]:
     sources_dir = range_dir / "sources"
     source_entries: list[dict[str, Any]] = []
     has_local_sources = sources_dir.is_dir()
-    if has_local_sources:
+    if archived_sources is not None:
+        source_entries = archived_sources
+    elif has_local_sources:
         for sf in sorted(sources_dir.iterdir()):
             if sf.is_file() and sf.name not in ("README.md", "NOTES.md"):
                 source_entries.append(
@@ -137,10 +154,17 @@ def update_range_versions(range_dir: Path) -> dict[str, Any]:
         prior_sources = existing.get("sources")
         if isinstance(prior_sources, list):
             source_entries = [dict(s) for s in prior_sources if isinstance(s, dict)]
-    source_names = [str(s["filename"]) for s in source_entries if isinstance(s.get("filename"), str)]
+    source_names = [
+        str(s["filename"]) for s in source_entries if isinstance(s.get("filename"), str)
+    ]
 
     now_iso = datetime.now(UTC).replace(microsecond=0).isoformat()
     new_files: dict[str, dict[str, Any]] = {}
+    identity_changed = (
+        existing.get("manufacturer") != mfg
+        or existing.get("category") != category
+        or existing.get("range") != rng
+    )
     changed = False
 
     targets: list[tuple[str, Path]] = []
@@ -171,7 +195,13 @@ def update_range_versions(range_dir: Path) -> dict[str, Any]:
             linked_sources = list(source_names)
 
         prev = existing_files.get(rel_key)
-        if not has_local_sources and isinstance(prev, dict) and isinstance(prev.get("sources"), list):
+        if file_sources is not None and rel_key in file_sources:
+            file_linked_sources = file_sources[rel_key]
+        elif (
+            not has_local_sources
+            and isinstance(prev, dict)
+            and isinstance(prev.get("sources"), list)
+        ):
             file_linked_sources = [str(s) for s in prev["sources"]]
         else:
             file_linked_sources = linked_sources
@@ -222,19 +252,22 @@ def update_range_versions(range_dir: Path) -> dict[str, Any]:
 
     if set(existing_files.keys()) != set(new_files.keys()):
         changed = True
-    if has_local_sources and existing.get("sources") != source_entries:
+    if (has_local_sources or archived_sources is not None) and existing.get(
+        "sources"
+    ) != source_entries:
         changed = True
 
     manifest: dict[str, Any] = {
         "schema_version": "1.0",
         "manufacturer": mfg,
+        **({"category": category} if category is not None else {}),
         "range": rng,
         "updated_at": now_iso if changed else existing.get("updated_at", now_iso),
         "sources": source_entries,
         "files": new_files,
     }
 
-    if changed or not versions_path.is_file():
+    if changed or identity_changed or not versions_path.is_file():
         _atomic_write_json(versions_path, manifest)
 
     return manifest
@@ -245,7 +278,6 @@ def write_range_sources_readme(
     manifest: dict[str, Any] | None = None,
 ) -> Path:
     """Writes/updates `<range_dir>/sources/README.md` with Source-to-Definition and File Versioning tables."""
-    mfg = range_dir.parent.name
     rng = range_dir.name
     sources_dir = range_dir / "sources"
     wpm_dir = range_dir / "WebdynSunPM"
@@ -253,6 +285,7 @@ def write_range_sources_readme(
 
     if manifest is None:
         manifest = update_range_versions(range_dir)
+    mfg = str(manifest["manufacturer"])
 
     csv_sorted = sorted(wpm_dir.glob("*.csv")) if wpm_dir.is_dir() else []
     ini_sorted = sorted(wsun_dir.glob("*.ini")) if wsun_dir.is_dir() else []
@@ -394,11 +427,6 @@ def generate_catalog_readme(
     from collections import defaultdict
 
     catalog_title = title or f"Webdyn Catalog (`{root_dir.name}/`)"
-    catalog_desc = description or (
-        "Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), "
-        "`WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`)."
-    )
-
     csv_files: list[Path] = []
     ini_files: list[Path] = []
     for dirpath, dirnames, filenames in os.walk(root_dir):
@@ -414,13 +442,23 @@ def generate_catalog_readme(
                     ini_files.append(cur / fn)
     csv_files.sort()
     ini_files.sort()
+    structure = (
+        "<Manufacturer>/<Category>/<Range>"
+        if any(len(path.relative_to(root_dir).parts) == 5 for path in csv_files)
+        else "<Manufacturer>/<Range>"
+    )
+    catalog_desc = description or (
+        f"Organized by `{structure}/` with `WebdynSunPM/` (`.csv`), "
+        "`WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`)."
+    )
 
     prefix_stats: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])  # files, regs, tags
     mfg_stats: dict[str, dict[str, Any]] = {}
 
     for csv_p in csv_files:
-        mfg = csv_p.parent.parent.parent.name
-        rng = csv_p.parent.parent.name
+        rel_parts = csv_p.relative_to(root_dir).parts
+        mfg = rel_parts[0] if len(rel_parts) >= 4 else csv_p.parent.parent.parent.name
+        rng = rel_parts[1:-2]
         pfx = csv_p.name.split("_", 1)[0].upper()
         if pfx not in {"INV", "MET", "BAT", "SEN", "COM", "OTH"}:
             pfx = "OTH"
@@ -448,7 +486,8 @@ def generate_catalog_readme(
         ms["tags"] += tag_cnt
 
     for ini_p in ini_files:
-        mfg = ini_p.parent.parent.parent.name
+        rel_parts = ini_p.relative_to(root_dir).parts
+        mfg = rel_parts[0] if len(rel_parts) >= 4 else ini_p.parent.parent.parent.name
         ms = mfg_stats.setdefault(
             mfg, {"ranges": set(), "csvs": 0, "inis": 0, "regs": 0, "tags": 0}
         )
@@ -490,8 +529,11 @@ def generate_catalog_readme(
     )
     for mfg in sorted(mfg_stats.keys()):
         ms = mfg_stats[mfg]
+        link = f"./{quote(mfg)}/"
+        if (root_dir / mfg / "README.md").is_file():
+            link += "README.md"
         lines.append(
-            f"| [`{mfg}`](./{mfg}/) | {len(ms['ranges'])} | {ms['csvs']} | {ms['inis']} | {ms['regs']:,} | {ms['tags']:,} |"
+            f"| [`{mfg}`]({link}) | {len(ms['ranges'])} | {ms['csvs']} | {ms['inis']} | {ms['regs']:,} | {ms['tags']:,} |"
         )
 
     readme_path = root_dir / "README.md"

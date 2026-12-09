@@ -9,10 +9,10 @@ DefFileGenerator runs **9 specialized GitHub Actions workflows** backed by one u
 | Workflow | File | Triggers | What It Verifies / Produces |
 |---|---|---|---|
 | **CI** | [`ci.yml`](../.github/workflows/ci.yml) | Push & PR to `main` | Python `3.11` / `3.12` / `3.13` Ubuntu matrix + Windows smoke: Ruff lint/format, Mypy, Bandit, CLI zero-warning startup, Production 5 Pillars, Web DOM parity, JS frontend contracts, wheel isolation smoke, full pytest + branch coverage (`>=70%`). |
-| **Catalog, Sources & Docs Integrity** | [`catalog-integrity.yml`](../.github/workflows/catalog-integrity.yml) | Push/PR on catalog/docs/scripts, weekly Mon `04:00 UTC`, manual | Validates production CSV/INI pairs, archived source hashes, checked-in wiring plates, FoxESS/X7 layouts, catalog metadata, and documentation paths. |
+| **Catalog, Sources & Docs Integrity** | [`catalog-integrity.yml`](../.github/workflows/catalog-integrity.yml) | Push/PR on catalog/docs/scripts, weekly Mon `04:00 UTC`, manual | Validates production CSV/INI pairs, categorized layout and README coverage, archived source hashes, wiring plates, FoxESS/X7 layouts, catalog metadata, and documentation paths. |
 | **Security, CodeQL & Supply Chain** | [`security-and-codeql.yml`](../.github/workflows/security-and-codeql.yml) | Push/PR on code/deps/workflows, weekly Mon `05:00 UTC`, manual | `uv lock --check --offline`, Bandit (`DefFileGenerator`, `web`, `scripts`), `pip-audit` dependency CVE scan, workflow security hygiene guard, and GitHub CodeQL analysis (`python` & `javascript-typescript`). |
-| **PR Impact & Governance Check** | [`pr-assistant.yml`](../.github/workflows/pr-assistant.yml) | PR opened/synchronized/reopened on `main` | Classifies touched domains, verifies `_version.py` ↔ `pyproject.toml` parity, checks companion `.ini` + `sources/README.md` when `production/` CSVs change, and writes a structured Job Summary. |
-| **On-Demand Catalog & Atlas Maintenance** | [`catalog-maintenance.yml`](../.github/workflows/catalog-maintenance.yml) | Manual (`workflow_dispatch`) | Runs `audit-and-duplicates-report`, `refresh-catalog`, or `refresh-wiring`. Uploads reports and generated range diagrams as workflow artifacts. A catalog refresh on `main` can optionally open a PR with the regenerated indexes (`open_pr=true`). |
+| **PR Impact & Governance Check** | [`pr-assistant.yml`](../.github/workflows/pr-assistant.yml) | PR opened/synchronized/reopened on `main` | Classifies touched domains, verifies `_version.py` ↔ `pyproject.toml` parity, checks the same-stem companion `.ini` when a definition CSV changes, and writes a job summary. |
+| **On-Demand Catalog & Atlas Maintenance** | [`catalog-maintenance.yml`](../.github/workflows/catalog-maintenance.yml) | Manual (`workflow_dispatch`) | Runs `audit-and-duplicates-report`, `refresh-catalog`, or `refresh-wiring` against the checked-in catalog. Uploads reports and generated range diagrams as workflow artifacts. A catalog refresh on `main` can open a PR with the regenerated top-level indexes (`open_pr=true`). |
 | **Stress, Fuzz & Performance Benchmarks** | [`performance-and-stress.yml`](../.github/workflows/performance-and-stress.yml) | Weekly Sun `03:00 UTC`, manual (`quick`/`full`) | Runs torture, gigantic (5,000-row), and synthetic stress batteries + `SemanticValidator` (1k & 4k) and 5-Pillar peak-memory benchmarks + Dyness definition & core optimization tests. |
 | **Release Candidate & Version Bump** | [`release-prepare.yml`](../.github/workflows/release-prepare.yml) | Manual (`workflow_dispatch`) | Validates SemVer, optionally bumps version across `_version.py` & `pyproject.toml`, builds wheel + sdist + `SHA256SUMS.txt`, runs packaging/regression checks, uploads artifacts, and optionally opens `release/vX.Y.Z` PR. |
 | **Build Windows Executables** | [`build-exe.yml`](../.github/workflows/build-exe.yml) | Push to `main`, tags `v*`, manual (`all`/`gui`/`cli`) | Builds standalone Windows x64 `DefFileGenerator-GUI.exe` + `deffilegen.exe` + ZIP + `SHA256SUMS.txt`, runs smoke tests, and publishes a GitHub Release on `v*` tags. |
@@ -56,23 +56,32 @@ Run any CI or maintenance action locally with one command:
 ### Adding a New Equipment Range (End-to-End Developer Playbook)
 
 ```powershell
-# 1. Scaffold an Apollo-compliant <Manufacturer>/<Range>/ directory
+# 1. Scaffold a local override directory
 .\.venv\Scripts\python.exe scripts/dev_actions.py scaffold-range `
   --manufacturer "Acme" --range "SmartMeter_X1" --category MET `
+  --output-root "build/verified-overrides" `
   --source-url "https://vendor.example/modbus-manual.pdf"
 
-# 2. Populate verified registers in production/Acme/SmartMeter_X1/WebdynSunPM/*.csv
-#    and record verified UART/TCP/endianness details in the range's NOTES.md
+# 2. Replace the sample CSV rows with verified registers and record the source provenance
+#    under build/verified-overrides/Acme/Meter/SmartMeter_X1/
 
-# 3. Rebuild indexes, manifest, vendor sources catalog & wiring diagrams
+# 3. Build and verify a local candidate before replacing production/
+.\.venv\Scripts\python.exe scripts/rebuild_production.py `
+  --baseline production --output production-preview --overrides build/verified-overrides --sources sources
+.\.venv\Scripts\python.exe scripts/validate_production.py production-preview --check-layout
+
+# 4. After local promotion, refresh the indexes and wiring diagrams
 .\.venv\Scripts\python.exe scripts/dev_actions.py refresh-catalog
 .\.venv\Scripts\python.exe scripts/dev_actions.py refresh-wiring
 
-# 4. Run full integrity verification before opening your PR
+# 5. Verify the promoted catalog and its documentation
 .\.venv\Scripts\python.exe scripts/dev_actions.py catalog
+.\.venv\Scripts\python.exe scripts/validate_production.py --check-layout
 .\.venv\Scripts\python.exe scripts/dev_actions.py docs-audit
 .\.venv\Scripts\python.exe scripts/dev_actions.py quick
 ```
+
+Run the rebuild locally. Use public GitHub workflows for content approved for distribution. Obtain explicit approval before pushing newly derived equipment content or uploading reports and diagrams that expose it. [Storage and distribution policy](security.md#catalog-storage-and-distribution)
 
 ### Preparing a New Release (`vX.Y.Z`)
 

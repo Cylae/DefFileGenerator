@@ -36,12 +36,11 @@ Consult these battle-tested guardrails before modifying tests, filesystem traver
 **Symptom**: Scanning `production/` or repo root with `Path.rglob("*.csv")` stalls for 40+ seconds traversing vendor manuals inside `sources/`.
 
 **Fix**:
-- Always prune `sources/` when scanning definition trees, or reuse `DefFileGenerator.io_utils`:
+- Use `DefFileGenerator.io_utils.iter_definition_csvs()` to prune source directories while traversing the categorized and original catalog layouts:
   ```python
-  from DefFileGenerator.io_utils import iter_definition_csvs, find_definition_file
+  from DefFileGenerator.io_utils import iter_definition_csvs
 
-  # Or explicitly:
-  csvs = sorted(p for p in root.rglob("*.csv") if "sources" not in p.parts)
+  csvs = iter_definition_csvs(root)
   ```
 
 ---
@@ -53,7 +52,7 @@ Consult these battle-tested guardrails before modifying tests, filesystem traver
 **Fix**:
 - **Never** probe `\\WDN-FILES.WEBDYN.COM` unconditionally in tests or startup paths.
 - Guard all network-share tests behind `os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1"` **before** checking `os.path.exists(...)`.
-- **Policy Law**: Treat `\\WDN-FILES.WEBDYN.COM` strictly as a read-only reference; never create, modify, overwrite, move, or delete files or folders on the shared network storage (`AGENTS.md`).
+- Copy sources to local storage and write catalog output locally. The user's explicit prior approval is required for any change on `\\WDN-FILES.WEBDYN.COM`. The catalog output guard rejects UNC paths, mapped network drives, symbolic links, and reparse points. [Repository policy](../../../AGENTS.md)
 
 ---
 
@@ -105,10 +104,11 @@ Consult these battle-tested guardrails before modifying tests, filesystem traver
 
 ## 8. Case-Insensitive Fallback in `find_definition_file()`
 
-**Symptom**: Nested `<Manufacturer>/<Range>/` directories break case-sensitive `if filename in files:` lookups across Windows and Linux (`MET_CHINT_DTSU666.csv` vs `MET_Chint_DTSU666.csv`, `INV_Goodwe_MT_Series.csv` vs `INV_GoodWe_MT_series.csv`).
+**Symptom**: Nested `<Manufacturer>/<Category>/<Range>/` and earlier catalog directories expose case differences in filename lookups across Windows and Linux (`MET_CHINT_DTSU666.csv` vs `MET_Chint_DTSU666.csv`, `INV_Goodwe_MT_Series.csv` vs `INV_GoodWe_MT_series.csv`).
 
 **Fix**:
 - Always check an exact filename match first, then fall back to a `casefold()` comparison across `files` inside `DefFileGenerator.io_utils.find_definition_file()` so lookups are deterministic on both case-sensitive Linux filesystems and Windows.
+- For a Web Studio request with a pinned `source` and historical `relative_path`, match the exact manufacturer, range, and filename within that source. Return `409` if multiple categorized entries have that identity.
 
 ---
 

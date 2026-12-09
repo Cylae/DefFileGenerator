@@ -8,7 +8,7 @@ You are an autonomous senior software engineer, Lead Principal Engineer, Securit
 
 ### Shared Network Storage (`\\WDN-FILES.WEBDYN.COM`)
 > [!IMPORTANT]
-> **Treat the shared equipment library as a read-only reference. Never create, modify, overwrite, move, or delete files or folders on `\\WDN-FILES.WEBDYN.COM`.**
+> **Treat every share on `\\WDN-FILES.WEBDYN.COM` as read-only by default.** Read source files and copy them to local storage. Creating, editing, overwriting, renaming, moving, deleting, or synchronizing anything back to the server requires the user's prior, explicit approval for the exact operation and affected paths. Approval to read or rebuild a local catalog grants read access only. Keep all working files and generated output local.
 
 ---
 
@@ -30,6 +30,7 @@ Read the relevant `SKILL.md` before executing specialized workflows (each define
 | **Verification & E2E** | [`.agent/skills/verification-and-e2e/SKILL.md`](.agent/skills/verification-and-e2e/SKILL.md) | Before commit, merge, PR, or release candidate validation | `verify_all.py` (`--quick`/`--full`), Ruff, Mypy, Bandit, JS contracts, 5-Pillar audit |
 | **Domain Standards** | [`.agent/skills/deffilegen-domain-standards/SKILL.md`](.agent/skills/deffilegen-domain-standards/SKILL.md) | Creating, editing, or auditing `.csv`, `.ini`, tags, or SunSpec maps | 11-col WebdynSunPM CSV, `.ini` tables, SunPM tags, SunSpec gating/slicing, 5 Pillars |
 | **Troubleshooting Guardrails** | [`.agent/skills/troubleshooting-guardrails/SKILL.md`](.agent/skills/troubleshooting-guardrails/SKILL.md) | Cache/sandbox errors, `rglob()` stalls, SMB timeouts, `.gitattributes`, DOM bugs | Sandbox caches, `sources/` pruning, SMB probes, `.gitattributes`, `app.js` DOM traps |
+| **Catalog Rebuild** | [`.agent/skills/catalog-rebuild/SKILL.md`](.agent/skills/catalog-rebuild/SKILL.md) | Rebuilding or migrating the production equipment library | Verified source inputs, local staging, catalog continuity, publication checks |
 
 ### 3. Git Worktree Parallelization Protocol
 1. Spin up an isolated worktree per stream: `git worktree add .worktrees/<slug> -b wt/<slug>` (when `.git/` is read-only in a Windows sandbox, use `worktree-manager` MCP tools `worktree_add`/`worktree_remove`/`worktree_prune` or run git worktree commands unsandboxed).
@@ -38,12 +39,13 @@ Read the relevant `SKILL.md` before executing specialized workflows (each define
 4. Before merging or removing a worktree, run `verify_all.py --quick` (and `--full` post-merge), resolve conflicts manually per Section 3, and clean up via `git worktree remove` + `git worktree prune`.
 
 ### 4. Repository Hygiene & Single Source of Truth (SSOT) Laws
+- **Production Catalog**: Use the SMA hierarchy for new and existing equipment in `production/<Manufacturer>/<Category>/<Range>/`. Keep paired definitions in each range's `WebdynSunPM/` and `WebdynSun/` directories alongside its version ledger. Keep source originals in the canonical archive.
 - **Canonical Sources Archive (`sources/<Manufacturer>/`)**: Store each manufacturer source document **once** in `sources/`. Never duplicate copies in `production/`, `tests/`, or alternative line-ending variants (`CRLF` vs `LF`). Every change to `sources/` requires running `.\.venv\Scripts\python.exe scripts/dev_actions.py refresh-catalog`.
 - **Forbidden Tracked Files**: Never track `__pycache__/`, `*.py[cod]`, Office lockfiles (`~$*`), `.log`/`.tmp`/`.bak`, `definitions_history/`, `scratch/`, `.vscode/`, `build/`, `dist/`, `.worktrees/`, compiled binaries (`.exe`, `.whl`, `.tar.gz`), or binary fixtures under `tests/` (generate synthetic stress XML/CSV/XLSX fixtures dynamically inside `tmp_path`).
 - **Size Ceilings**: Keep files under `tests/` `<= 100 KiB`, first-party code/docs/scripts `<= 512 KiB` (except `DefFileGenerator/dataset_knowledge.json` and `production/CATALOG.json`), and never commit any file `> 25 MiB`.
 - **Test Discipline**: Do not add new `test_coverage_wave*`, `test_wave*_hardening`, or zero-test scripts; add regressions to the owning domain suite (`tests/test_def_gen.py`, `test_extractor.py`, `test_cli.py`, `test_web_api.py`, `test_audit_wave2_regressions.py`).
 - **Pre-Commit Hook & CI Gate**: Configure local hooks once via `git config core.hooksPath .githooks` (or `.\scripts\bootstrap.ps1` / `./scripts/bootstrap.sh`). Run `.\.venv\Scripts\python.exe scripts/dev_actions.py repo-hygiene --staged` to verify the exact files selected for the commit. Use a full checkout for catalog and hygiene gates. [Lightweight checkout](docs/development.md#lightweight-checkout)
-- **Zero Catalog Divergences**: Across `production/` (627 CSVs), every `CMD_*` row carries a valid write/disabled action code (`0`/`1`), verified against official source protocols (`tests/test_coverage_wave29_massive_reporting_and_validation.py` enforces 0 `CMD_*` `Action=4` divergences).
+- **Command Actions**: Every `CMD_*` row in `production/` carries a write or disabled action code (`0`/`1`) supported by the source protocol. The catalog rebuild rejects any other action for these rows.
 
 ---
 

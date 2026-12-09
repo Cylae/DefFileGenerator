@@ -4,6 +4,26 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
+def iter_manufacturer_ranges(manufacturer_root: Path) -> list[Path]:
+    """List equipment ranges in the categorized and original catalog layouts."""
+    if not manufacturer_root.is_dir():
+        return []
+    ranges: set[Path] = set()
+    for pattern in ("*/WebdynSunPM", "*/*/WebdynSunPM", "*/VERSIONS.json", "*/*/VERSIONS.json"):
+        ranges.update(marker.parent for marker in manufacturer_root.glob(pattern))
+    return sorted(ranges)
+
+
+def find_manufacturer_range(manufacturer_root: Path, range_name: str) -> Path | None:
+    """Look up a range by its exact name, rejecting ambiguous identities."""
+    matches = [
+        path for path in iter_manufacturer_ranges(manufacturer_root) if path.name == range_name
+    ]
+    if len(matches) > 1:
+        raise ValueError(f"Ambiguous equipment range {range_name!r} in {manufacturer_root}")
+    return matches[0] if matches else None
+
+
 @dataclass(frozen=True)
 class ProjectLayout:
     """Resolve repository files relative to the owning checkout."""
@@ -26,9 +46,15 @@ class ProjectLayout:
     def tagged(self) -> Path:
         return self.root / "tagged_definitions"
 
-    def production_range(self, manufacturer: str, range_name: str) -> Path:
+    def production_range(
+        self, manufacturer: str, range_name: str, *, category: str | None = None
+    ) -> Path:
         """Return the canonical WebdynSunPM directory for one production range."""
-        return self.production / manufacturer / range_name / "WebdynSunPM"
+        manufacturer_root = self.production / manufacturer
+        if category is not None:
+            return manufacturer_root / category / range_name / "WebdynSunPM"
+        existing = find_manufacturer_range(manufacturer_root, range_name)
+        return (existing or manufacturer_root / range_name) / "WebdynSunPM"
 
     def production_definition(self, manufacturer: str, range_name: str, filename: str) -> Path:
         """Resolve one definition without callers rebuilding catalog paths."""

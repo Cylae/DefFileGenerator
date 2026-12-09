@@ -1001,7 +1001,7 @@ def generate_dyness_definitions(
 
 
 def main(argv: list[str] | None = None) -> None:
-    layout = ProjectLayout(REPO_ROOT)
+    layout = ProjectLayout(Path(__file__).resolve().parents[2])
     arg_parser = argparse.ArgumentParser(
         description="Generate Dyness DH-Series WebdynSunPM definition files."
     )

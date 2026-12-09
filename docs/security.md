@@ -19,6 +19,7 @@ DefFileGenerator treats all manufacturer documentation files, uploaded spreadshe
 - [💉 CSV Formula Injection Mitigation (DDE Defense)](#-csv-formula-injection-mitigation-dde-defense)
 - [📦 XML Entity & XXE Attack Protection](#-xml-entity--xxe-attack-protection)
 - [💾 Atomic Output Writes & Filesystem Resilience](#-atomic-output-writes--filesystem-resilience)
+- [Catalog Storage and Distribution](#catalog-storage-and-distribution)
 - [🧩 Bitfield Slice Integrity (`BITS`)](#-bitfield-slice-integrity-bits)
 - [🌐 Web API Ingestion Boundaries (FastAPI)](#-web-api-ingestion-boundaries-fastapi)
 - [🤖 Hardened Privileged GitHub Actions Automation](#-hardened-privileged-github-actions-automation)
@@ -32,6 +33,7 @@ DefFileGenerator treats all manufacturer documentation files, uploaded spreadshe
 | **CSV Formula Injection** | Apostrophe `'` prefix on trigger characters + Unicode normalization | `Generator.sanitize_csv_field` |
 | **XML External Entity (XXE)** | DTD and external entity parsing disabled via `defusedxml` | `Extractor.extract_from_xml` |
 | **Partial Output Corruption** | Staged sibling tempfile + validation + `os.fsync` + atomic `os.replace` | `Generator.write_output_csv`, `staged_text_output` |
+| **Writes to the equipment library** | Local catalog outputs reject UNC paths, mapped network drives, symbolic links, and reparse points | `scripts/rebuild_production.py`, `scripts/generate_from_wdn_share.py` |
 | **Memory Exhaustion Denial of Service** | 10 MiB upload cap, bounded register consumption, and Excel expansion limits | `web/app.py`, `Extractor.extract_from_excel` |
 | **Information Disclosure (CWE-209)** | Sanitized client error messages masking internal exception traces | `web/app.py` |
 | **CI Automation Spoofing** | Head repo, author, branch, and explicit PR body marker checks in Jules | `.github/workflows/` |
@@ -76,6 +78,16 @@ When generating an output file on disk:
 > The CLI, desktop GUI, and programmatic conversion API enable validation before replacement. Handled extraction, validation, and write failures preserve the previous destination and remove staging files. Abrupt termination can leave a staging file, but never replaces a target with an incomplete write.
 
 `run_generator` and `write_output_csv` return a boolean result. A failed write must not be treated as successful merely because a previous destination exists. Direct library callers can select strict or lenient validation with `GeneratorConfig.strict_validation`; its default `None` preserves the existing lower-level generation behavior. Configured conversions with no usable registers fail. Source and destination identity checks include symbolic links and hard links.
+
+---
+
+## Catalog Storage and Distribution
+
+Treat every share on `\\WDN-FILES.WEBDYN.COM` as read-only. Copy source files to local storage for catalog work. Any server-side creation, change, rename, move, or deletion requires the user's explicit prior approval for the exact operation and affected paths. [Repository policy](../AGENTS.md)
+
+The catalog rebuild takes local inputs and writes a new local tree. The share extraction tool reads its inputs in binary read mode and writes its working files only under the verified local output. Both workflows reject UNC destinations, mapped network drives on Windows, and paths containing symbolic links or reparse points. [Catalog rebuild](../scripts/rebuild_production.py) · [Share extraction](../scripts/generate_from_wdn_share.py)
+
+The GitHub repository is public. Keep newly copied sources and derived definitions, documentation, and reports local until the user explicitly approves their public distribution. This applies to Git pushes, pull requests, releases, and workflow artifacts.
 
 ---
 

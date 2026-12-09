@@ -3,7 +3,7 @@
   "manufacturer": "SMA",
   "category": "Inverter",
   "range": "Sunny_Tripower_SE40",
-  "updated_at": "2026-12-09T21:34:47+00:00",
+  "updated_at": "2026-12-09T21:38:39+00:00",
   "sources": [
     {
       "filename": "INV_SMA_STP_5-10-SE40.csv",
@@ -16,20 +16,20 @@
       "file": "WebdynSunPM/INV_SMA_Sunny_Tripower_SE40_Generic.csv",
       "target": "WebdynSunPM",
       "version": "1.0.0",
-      "sha256": "1e4dd614b4eb87d3cb8367f663f90a8ed381bdaac2c8db2a5b9b983677e7b10b",
-      "size_bytes": 20053,
+      "sha256": "ee3d1883e7ff4291750874d93b7becf4a70de4e7c95becadee9ed08a6f01be21",
+      "size_bytes": 20043,
       "register_count": 372,
-      "updated_at": "2026-12-09T21:34:47+00:00",
+      "updated_at": "2026-12-09T21:38:39+00:00",
       "sources": [
         "INV_SMA_STP_5-10-SE40.csv"
       ],
       "history": [
         {
           "version": "1.0.0",
-          "sha256": "1e4dd614b4eb87d3cb8367f663f90a8ed381bdaac2c8db2a5b9b983677e7b10b",
-          "size_bytes": 20053,
+          "sha256": "ee3d1883e7ff4291750874d93b7becf4a70de4e7c95becadee9ed08a6f01be21",
+          "size_bytes": 20043,
           "register_count": 372,
-          "updated_at": "2026-12-09T21:34:47+00:00",
+          "updated_at": "2026-12-09T21:38:39+00:00",
           "sources": [
             "INV_SMA_STP_5-10-SE40.csv"
           ]
@@ -43,7 +43,7 @@
       "sha256": "4e8d12efa5d36506b70ea57f5ccd5f6be9b2a99e6f03449265c13789605784c7",
       "size_bytes": 26781,
       "register_count": 360,
-      "updated_at": "2026-12-09T21:34:47+00:00",
+      "updated_at": "2026-12-09T21:38:39+00:00",
       "sources": [
         "INV_SMA_STP_5-10-SE40.csv"
       ],
@@ -53,7 +53,7 @@
           "sha256": "4e8d12efa5d36506b70ea57f5ccd5f6be9b2a99e6f03449265c13789605784c7",
           "size_bytes": 26781,
           "register_count": 360,
-          "updated_at": "2026-12-09T21:34:47+00:00",
+          "updated_at": "2026-12-09T21:38:39+00:00",
           "sources": [
             "INV_SMA_STP_5-10-SE40.csv"
           ]

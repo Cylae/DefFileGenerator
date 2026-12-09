@@ -681,14 +681,17 @@ def build_versions_source_index(
     if not root.is_dir():
         return sha_to_defs, name_to_defs
 
-    for versions_path in sorted(root.glob("*/*/VERSIONS.json")):
+    version_paths = sorted((*root.glob("*/*/VERSIONS.json"), *root.glob("*/*/*/VERSIONS.json")))
+    for versions_path in version_paths:
         try:
             payload = json.loads(versions_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
         if not isinstance(payload, dict):
             continue
-        mfg_key = str(payload.get("manufacturer") or versions_path.parent.parent.name).lower()
+        mfg_key = str(
+            payload.get("manufacturer") or versions_path.relative_to(root).parts[0]
+        ).lower()
         files_meta = payload.get("files") or {}
         if not isinstance(files_meta, dict):
             continue
@@ -1019,7 +1022,7 @@ def generate_documentation(documents: list, *, update_production_readme: bool = 
         "## Governance & Cryptographic Integrity",
         "",
         "> [!IMPORTANT]",
-        "> **Strict Read-Only Shared Library Rule**: Source documents located on `\\\\WDN-FILES.WEBDYN.COM\\Support\\Equipementiers` are strictly read-only. Never create, modify, move, or delete files on the shared network storage.",
+        "> The entire `\\\\WDN-FILES.WEBDYN.COM` host is a read-only reference. Creating, modifying, overwriting, renaming, moving, or deleting any file or directory on that host requires explicit, validated authorization for that operation. Catalog tools read the share and write to the local workspace.",
         "> Local documents under `sources/` are archived in a standardized hierarchy and sealed by SHA-256 digests in [`MANIFEST.json`](./MANIFEST.json).",
         "",
         "---",
@@ -1230,12 +1233,19 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Use the local archive without accessing the network share.",
     )
+    parser.add_argument(
+        "--update-production-readme",
+        action="store_true",
+        help="Update the production README traceability section when indexing locally.",
+    )
     args = parser.parse_args(argv)
     try:
         _require_complete_checkout()
         imported = args.index_only or copy_sources()
         documents = scan_and_index_sources()
-        generate_documentation(documents, update_production_readme=not args.index_only)
+        generate_documentation(
+            documents, update_production_readme=args.update_production_readme or not args.index_only
+        )
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"[FAIL] {error}", file=sys.stderr)
         return 1
