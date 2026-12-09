@@ -65,7 +65,6 @@ jobs:
                   domains.append((label, count))
 
           errors = []
-          warnings = []
 
           # 1. Verify _version.py and pyproject.toml remain synchronized
           ver_match = re.search(
@@ -83,7 +82,7 @@ jobs:
                   f"and pyproject.toml ({py_match.group(1) if py_match else 'missing'})."
               )
 
-          # 2. If production CSVs were added/edited, check companion .ini and wiring index sync
+          # 2. If production CSVs were added/edited, check companion .ini sync
           prod_csvs_changed = [
               p for p in changed if re.match(r"^production/[^/]+/[^/]+/WebdynSunPM/[^/]+\.csv$", p)
           ]
@@ -106,10 +105,6 @@ jobs:
           ]
           for label, count in domains:
               lines.append(f"| {label} | {count} |")
-          if warnings:
-              lines.append("\n#### Advisory Warnings")
-              for w in warnings:
-                  lines.append(f"- ⚠️ {w}")
           if errors:
               lines.append("\n#### Blocking Invariant Errors")
               for e in errors:

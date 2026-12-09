@@ -280,7 +280,11 @@ def main() -> int:
         # 5. Bandit security scan
         bandit_cmd = _resolve_tool("bandit") or [sys.executable, "-m", "bandit"]
         results.append(
-            _run_cmd("Bandit Security", [*bandit_cmd, "-r", "DefFileGenerator", "web", "-ll"], env)
+            _run_cmd(
+                "Bandit Security",
+                [*bandit_cmd, "-r", "DefFileGenerator", "web", "scripts", "-ll"],
+                env,
+            )
         )
 
         # 6. Targeted vs Full tests & production gates

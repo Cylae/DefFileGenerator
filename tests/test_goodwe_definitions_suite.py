@@ -78,8 +78,6 @@ class TestGoodweDefinitionsSuite(unittest.TestCase):
 
     def test_byte_identical_redundant_synchronization(self) -> None:
         """Verify canonical GoodWe files in production/ carry VERSIONS.json manifests."""
-        from DefFileGenerator.io_utils import find_definition_file
-
         for fname in EXPECTED_GOODWE_FILES:
             fpath = find_definition_file(PRODUCTION_DIR, fname)
             self.assertTrue(fpath.is_file(), f"Missing {fname} in production")
@@ -90,8 +88,6 @@ class TestGoodweDefinitionsSuite(unittest.TestCase):
 
     def test_five_apollo_pillars_compliance(self) -> None:
         """Verify each GoodWe file strictly complies with all 5 Apollo Pillars."""
-        from DefFileGenerator.io_utils import find_definition_file
-
         for fname in EXPECTED_GOODWE_FILES:
             fpath = find_definition_file(PRODUCTION_DIR, fname)
             is_valid, issues = verify_file_pillars(fpath)
@@ -102,8 +98,6 @@ class TestGoodweDefinitionsSuite(unittest.TestCase):
 
     def test_protocol_header_and_structure(self) -> None:
         """Verify protocol header begins with Modbus; and has 11 columns with canonical manufacturer GoodWe."""
-        from DefFileGenerator.io_utils import find_definition_file
-
         for fname in EXPECTED_GOODWE_FILES:
             fpath = find_definition_file(PRODUCTION_DIR, fname)
             with open(fpath, encoding="utf-8", newline="") as fp:

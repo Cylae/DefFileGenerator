@@ -16,6 +16,7 @@ from DefFileGenerator.batch_parser import BatchModbusParser
 from DefFileGenerator.def_gen import Generator, GeneratorConfig, run_generator
 from DefFileGenerator.discovery.definition_exporter import DefinitionExporter
 from DefFileGenerator.discovery.document_extractor import DocumentExtractor
+from DefFileGenerator.discovery.identity_resolver import IdentityResolver
 from DefFileGenerator.discovery.metadata_detector import detect_source_metadata
 from DefFileGenerator.discovery.models import (
     CanonicalEquipmentModel,
@@ -33,6 +34,7 @@ from DefFileGenerator.knowledge_miner import (
     infer_sunpm_tag,
 )
 from DefFileGenerator.production_governor import verify_file_pillars
+from DefFileGenerator.versioning import update_range_versions
 
 
 def test_discovery_exporter_string_bitfield_and_action3_pass_pillars(tmp_path: Path) -> None:
@@ -243,31 +245,142 @@ def test_iter_definition_csvs_prunes_sources_and_preserves_order(tmp_path: Path)
     assert os.fspath(src_csv) not in [os.fspath(p) for p in actual]
 
 
-def test_run_generator_streaming_utf8_boundary_65535(tmp_path: Path) -> None:
-    header = b"Address,Name,Type,Unit\n"
-    row2_prefix = b"101,Temp"  # 'é' in "Température" must straddle 65535..65536
-    row1_overhead = len(b"100,,U16,W\n")
-    pad_len = 65535 - len(header) - row1_overhead - len(row2_prefix)
-    assert pad_len > 0
-    row1 = b"100," + (b"a" * pad_len) + b",U16,W\n"
-    split_payload = header + row1 + row2_prefix + "érature,U16,C\n".encode()
-    assert split_payload[65535:65537] == b"\xc3\xa9"
-
-    in_csv = tmp_path / "split_utf8.csv"
-    in_csv.write_bytes(split_payload)
-    out_csv = tmp_path / "INV_Acme_SplitUtf8.csv"
+def test_run_generator_streaming_utf8_across_64k_boundary_and_late_cp1252(
+    tmp_path: Path,
+) -> None:
+    # 1. Place UTF-8 two-byte char '°' (C2 B0) straddling byte offset 65535/65536
+    header = b"Address,Name,Type,Unit\r\n"
+    pad_row = b"1,Voltage Sample,U16,V\r\n"
+    rows: list[bytes] = [header]
+    total = len(header)
+    addr = 1
+    while total + len(pad_row) < 65520:
+        r = f"{addr},Sample_{addr:04d},U16,V\r\n".encode("ascii")
+        rows.append(r)
+        total += len(r)
+        addr += 1
+    prefix = f"{addr},Temp_".encode("ascii")
+    # Put filler in Name column; total + len(prefix) + filler == 65529 + len(",U16,") == 65535 -> '°' (C2 B0) straddles 65535/65536
+    filler_len = 65535 - (total + len(prefix) + len(b",U16,"))
+    assert filler_len >= 0
+    split_row = prefix + b"X" * filler_len + b",U16," + "°C\r\n".encode()
+    split_bytes = b"".join(rows) + split_row
+    assert split_bytes[65535:65537] == "°".encode()
+    # Confirm '°' crosses byte index 65535 or sits past 64 KiB cleanly
+    utf8_in = tmp_path / "split_utf8.csv"
+    utf8_in.write_bytes(split_bytes)
+    utf8_out = tmp_path / "INV_Acme_SplitUtf8.csv"
     assert run_generator(
         GeneratorConfig(
-            input_file=str(in_csv),
-            output=str(out_csv),
+            input_file=str(utf8_in),
+            output=str(utf8_out),
             manufacturer="Acme",
             model="SplitUtf8",
             strict_validation=True,
         )
     )
-    out_text = out_csv.read_text(encoding="utf-8")
-    assert "Température" in out_text
-    assert "Ã©" not in out_text
+    out_text = utf8_out.read_text(encoding="utf-8")
+    assert "°C" in out_text
+    assert "Â°C" not in out_text
+
+    # 2. Pure ASCII before 64 KiB + CP1252 '°' (0xB0) past 64 KiB must decode as windows-1252
+    cp_rows = [b"Address,Name,Type,Unit\r\n"]
+    cur_len = len(cp_rows[0])
+    idx = 1
+    while cur_len < 66000:
+        line = f"{idx},Signal_{idx:05d},U16,V\r\n".encode("ascii")
+        cp_rows.append(line)
+        cur_len += len(line)
+        idx += 1
+    cp_rows.append(f"{idx},Ambient Temp,U16,".encode("ascii") + "°C\r\n".encode("cp1252"))
+    cp_in = tmp_path / "late_cp1252.csv"
+    cp_in.write_bytes(b"".join(cp_rows))
+    cp_out = tmp_path / "INV_Acme_LateCP1252.csv"
+    assert run_generator(
+        GeneratorConfig(
+            input_file=str(cp_in),
+            output=str(cp_out),
+            manufacturer="Acme",
+            model="LateCP1252",
+            strict_validation=True,
+        )
+    )
+    assert "°C" in cp_out.read_text(encoding="utf-8")
+
+
+def test_enrich_definition_preserves_later_explicit_canonical_tag(tmp_path: Path) -> None:
+    csv_p = tmp_path / "INV_Acme_Tags.csv"
+    csv_p.write_bytes(
+        b"Modbus;Inverter;Acme;Tags;;;;;;;\r\n"
+        b"1;3;100;U16;;Active Power;;1.000000;0.000000;W;4\r\n"
+        b"2;3;101;U16;;Total Active Power;P_AC;1.000000;0.000000;W;4\r\n"
+    )
+    enrich_definition_file(str(csv_p), str(csv_p))
+    rows = list(csv.reader(io.StringIO(csv_p.read_text(encoding="utf-8")), delimiter=";"))[1:]
+    # Row 2 must keep its explicit P_AC tag and Row 1 must not duplicate or wipe it
+    assert rows[1][6] == "P_AC"
+    assert rows[0][6] == ""
+
+
+def test_versioning_preserves_sources_provenance_without_local_sources_dir(tmp_path: Path) -> None:
+    range_dir = tmp_path / "Acme" / "M100"
+    (range_dir / "WebdynSunPM").mkdir(parents=True)
+    csv_p = range_dir / "WebdynSunPM" / "INV_Acme_M100_Generic.csv"
+    csv_p.write_bytes(
+        b"Modbus;Inverter;Acme;M100;;;;;;;\r\n"
+        b"1;3;100;U16;;Grid Voltage;U_AC_1;0.100000;0.000000;V;4\r\n"
+    )
+    (range_dir / "sources").mkdir()
+    manual = range_dir / "sources" / "Acme_M100_Modbus.pdf"
+    manual.write_bytes(b"%PDF-1.4 mock content")
+    first = update_range_versions(range_dir)
+    assert len(first["sources"]) == 1
+    saved_sha = first["sources"][0]["sha256"]
+
+    # Remove per-range sources/ mirror and re-run versioning: provenance must survive
+    manual.unlink()
+    (range_dir / "sources").rmdir()
+    second = update_range_versions(range_dir)
+    assert len(second["sources"]) == 1
+    assert second["sources"][0]["sha256"] == saved_sha
+    assert second["files"]["WebdynSunPM/INV_Acme_M100_Generic.csv"]["sources"] == [
+        "Acme_M100_Modbus.pdf"
+    ]
+
+
+def test_identity_resolver_boundary_and_alarm_action_code_export() -> None:
+    cands = IdentityResolver().resolve("SMA Sunny Tripower Smart Energy")
+    assert cands and cands[0].exact_model == "Sunny Tripower Smart Energy"
+
+    model = CanonicalEquipmentModel(
+        manufacturer="Acme",
+        model="Inverter1",
+        category="Inverter",
+        registers=[
+            CanonicalRegisterRecord(
+                id="r1",
+                name="Inverter Fault Alarm",
+                address=100,
+                read_fc=4,
+                data_type=RegisterDataType.U16,
+                action_code=1,
+                is_writable=False,
+            ),
+            CanonicalRegisterRecord(
+                id="r2",
+                name="Power Limit Setpoint",
+                address=101,
+                read_fc=3,
+                data_type=RegisterDataType.U16,
+                action_code=3,
+                is_writable=True,
+            ),
+        ],
+    )
+    csv_text = DefinitionExporter().export(model)
+    rows = list(csv.reader(io.StringIO(csv_text), delimiter=";"))[1:]
+    assert rows[0][10] == "9"  # Read-only alarm -> WebdynSunPM Alarm action 9
+    assert rows[1][10] == "1"  # Writable param -> WebdynSunPM Command action 1
 
 
 def test_production_catalog_zero_encoding_quote_and_semantic_defects() -> None:

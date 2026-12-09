@@ -152,20 +152,20 @@ def test_repo_hygiene_fails_closed_when_git_index_is_corrupt(tmp_path: Path) -> 
 
 def test_workflows_reference_existing_scripts_and_supported_python() -> None:
     script_ref_re = re.compile(r"\b(?:scripts/[A-Za-z0-9_./-]+\.py|build_exe\.py)\b")
-    test_ref_re = re.compile(r"\btests/test_[A-Za-z0-9_]+\.py\b")
+    test_ref_re = re.compile(r"\btests/[A-Za-z0-9_./-]+\.(?:py|js|json)\b")
     for wf in sorted(WORKFLOWS_DIR.glob("*.yml")):
         raw = wf.read_text(encoding="utf-8")
         data = yaml.safe_load(raw)
         assert isinstance(data, dict), f"{wf.name} did not parse as mapping"
 
-        # Every referenced local Python script or test must exist in the repository.
+        # Every referenced local Python script or test file must exist in the repository.
         for script_rel in script_ref_re.findall(raw):
             assert (REPO_ROOT / script_rel).is_file(), (
                 f"{wf.name} references missing script: {script_rel}"
             )
         for test_rel in test_ref_re.findall(raw):
             assert (REPO_ROOT / test_rel).is_file(), (
-                f"{wf.name} references missing test: {test_rel}"
+                f"{wf.name} references missing test file: {test_rel}"
             )
 
         # Verify every declared python-version is >= 3.11.
@@ -234,12 +234,38 @@ def test_docs_audit_passes_repo_and_catches_broken_links_in_tmp(tmp_path: Path) 
     assert broken_links == []
 
     (tmp_path / "README.md").write_text(
-        "See [missing](docs/does_not_exist.md) and `C:\\Users\\alexandre.calais\\secret.txt`\n",
+        'See [missing](docs/does_not_exist.md), <a href="DOCS/Input.md">case</a>, '
+        'and `file:///C:/Users/alice.example/secret.txt`\n',
         encoding="utf-8",
     )
     bad_paths, bad_links = dev_actions.audit_docs_and_paths(tmp_path)
     assert len(bad_paths) == 1
-    assert len(bad_links) == 1
+    assert len(bad_links) == 2
+
+    gh_dir = tmp_path / ".github" / "ISSUE_TEMPLATE"
+    gh_dir.mkdir(parents=True)
+    (gh_dir / "config.yml").write_text(
+        "url: https://github.com/Cylae/DefFileGenerator/blob/main/docs/missing.md\n",
+        encoding="utf-8",
+    )
+    _, gh_broken = dev_actions.audit_docs_and_paths(tmp_path)
+    assert any("github.com/Cylae/DefFileGenerator/blob/main/docs/missing.md" in item for item in gh_broken)
+
+
+def test_audit_repo_hygiene_passes_repo_and_blocks_junk_and_oversized_fixtures(
+    tmp_path: Path,
+) -> None:
+    assert dev_actions.audit_repo_hygiene(REPO_ROOT) == []
+
+    (tmp_path / "sources" / "Acme").mkdir(parents=True)
+    (tmp_path / "sources" / "Acme" / "~$lock.xlsx").write_bytes(b"lock")
+    (tmp_path / "dup_report.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "tests" / "fixtures").mkdir(parents=True)
+    (tmp_path / "tests" / "fixtures" / "huge.xml").write_bytes(b"x" * (300 * 1024))
+    issues = dev_actions.audit_repo_hygiene(tmp_path)
+    assert any("~$lock.xlsx" in item for item in issues)
+    assert any("dup_report.json" in item for item in issues)
+    assert any("Oversized test fixture" in item for item in issues)
 
 
 def test_scaffold_range_creates_apollo_compliant_pair_and_blocks_traversal(tmp_path: Path) -> None:

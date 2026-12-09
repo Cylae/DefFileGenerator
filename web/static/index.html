@@ -127,7 +127,7 @@
                 style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);">🧠
                 36,270+ variables</span>
             <span id="headerModelsBadge" class="header-badge">🏛️ Production library</span>
-            <div class="header-badge">v1.0.0 Apollo Edition</div>
+            <div class="header-badge">v0.5.0 Apollo Edition</div>
         </div>
     </header>
 
@@ -360,7 +360,7 @@
                         </label>
                         <div style="border-top: 1px dashed var(--border-color); padding-top: 10px;">
                             <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 6px;">Upload a local PDF with selectable text, Excel workbook, or CSV register map.</p>
-                            <input type="file" id="discoveryManualFileInput" accept=".pdf,.xlsx,.csv">
+                            <input type="file" id="discoveryManualFileInput" accept=".pdf,.xlsx,.xlsm,.csv,.tsv,.xml,.json">
                         </div>
                     </div>
                 </details>
@@ -514,7 +514,7 @@
             <section class="card">
                 <h2>Enrich Definition with Official Webdyn SunPM Tags</h2>
                 <p class="subtitle">Maps vendor registers to canonical SunPM supervisory tags (P_AC, Q_AC, E_TOT,
-                    U_AC_1...) based on a 36,270+ register semantic knowledge base.</p>
+                    U_AC_1...) based on a 36,200+ register semantic knowledge base.</p>
 
                 <div class="drop-zone" id="tagDropZone">
                     <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1191,7 +1191,7 @@
                             <button id="inspectCopyBtn" class="btn btn-secondary btn-sm">📋 Copy CSV</button>
                             <button id="inspectSaveBtn" class="btn btn-primary btn-sm hidden">💾 Save & Re-validate</button>
                             <a id="inspectDownloadLink" class="btn btn-success btn-sm" download>⬇️ Download CSV</a>
-                            <a id="inspectBundleLink" class="btn btn-primary btn-sm" download title="Download paired WebdynSunPM CSV + WebdynSun Classic INI + sources + wiring diagram">📦 Paired ZIP</a>
+                            <a id="inspectBundleLink" class="btn btn-primary btn-sm" download title="Download paired WebdynSunPM CSV + WebdynSun Classic INI bundle (with range notes/diagram if generated)">📦 Paired ZIP</a>
                         </div>
                     </div>
 

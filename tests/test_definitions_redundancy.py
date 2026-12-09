@@ -39,7 +39,14 @@ def test_wiring_plates_present_without_committed_range_pngs() -> None:
     images = root / "docs" / "images"
     plates = sorted(images.glob("*.png"))
     assert len(plates) == 21
-    assert not (images / "ranges").exists()
+    if (root / ".git").exists():
+        tracked_ranges = subprocess.check_output(
+            ["git", "ls-files", "docs/images/ranges"],
+            cwd=str(root),
+            text=True,
+            encoding="utf-8",
+        ).strip()
+        assert tracked_ranges == "", f"Per-range PNGs must never be tracked in Git: {tracked_ranges}"
 
 
 def test_sources_manifest_integrity_and_deduplication() -> None:

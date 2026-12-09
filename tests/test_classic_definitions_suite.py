@@ -3,13 +3,13 @@ Adversarial Verification Suite for Grand Classic Manufacturers:
 Huawei, CHINT, SMA, Solplanet, Sungrow, GoodWe, Growatt, Fronius, SolarEdge, Socomec, Schneider, and Carlo Gavazzi.
 
 Validates:
-1. All 18 grand classic definition files exist in production/ and Definitions/Classic/
+1. All 18 grand classic definition files exist in production/
 2. Exact 5 Apollo-Standard Pillars compliance for every single file
 3. Canonical SunPM tag uniqueness (no duplicate single-tags within a file)
 4. Strict sequential 1..N index matching row number
 5. Valid Modbus function codes (3, 4) and certified Webdyn action codes (0, 1, 4, 9, 10)
 6. 6-decimal coefficient formatting (e.g. 1.000000, 0.001000)
-7. Byte-identical synchronization across production, generated_definitions, tagged_definitions, and Definitions/Classic
+7. Companion WebdynSun .ini pairing and VERSIONS.json manifests in production/
 """
 
 import csv

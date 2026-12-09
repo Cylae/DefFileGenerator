@@ -37,6 +37,9 @@ packages_to_collect = [
     "xlrd",
     "lxml",
     "pydantic",
+    "httpx",
+    "anyio",
+    "certifi",
 ]
 
 collected_datas = []
@@ -187,6 +190,12 @@ if build_target in ("all", "gui"):
 # ==============================================================================
 if build_target in ("all", "cli"):
     cli_datas = list(datas_dedup)
+    docs_images_dir = os.path.join(REPO_ROOT, "docs", "images")
+    if os.path.isdir(docs_images_dir):
+        for fname in sorted(os.listdir(docs_images_dir)):
+            fpath = os.path.join(docs_images_dir, fname)
+            if os.path.isfile(fpath) and fname.lower().endswith(".png"):
+                cli_datas.append((fpath, os.path.join("docs", "images")))
     cli_binaries = list(binaries_dedup)
     cli_hiddenimports = list(hiddenimports_dedup) + ["web", "web.app"]
     for web_pkg in ("fastapi", "starlette", "uvicorn", "python_multipart", "multipart"):

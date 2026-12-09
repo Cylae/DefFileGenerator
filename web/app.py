@@ -1375,16 +1375,25 @@ def _resolve_library_definition(
             if not root.is_dir():
                 continue
             matches: list[Path] = []
+            ci_matches: list[Path] = []
+            target_cf = safe_filename.casefold()
             for dirpath, dirnames, filenames in os.walk(root):
-                dirnames[:] = sorted(d for d in dirnames if d != "sources")
+                dirnames[:] = sorted(d for d in dirnames if d.casefold() != "sources")
                 if safe_filename in filenames:
                     candidate = Path(dirpath) / safe_filename
                     if _is_library_definition(candidate, root):
                         matches.append(candidate)
-            if len(matches) > 1:
+                else:
+                    for fname in filenames:
+                        if fname.casefold() == target_cf:
+                            candidate = Path(dirpath) / fname
+                            if _is_library_definition(candidate, root):
+                                ci_matches.append(candidate)
+            chosen = matches if matches else ci_matches
+            if len(chosen) > 1:
                 raise HTTPException(status_code=409, detail="Select a specific catalog entry.")
-            if matches:
-                return matches[0]
+            if chosen:
+                return chosen[0]
 
     raise HTTPException(status_code=404, detail=f"Definition '{safe_filename}' not found.")
 
@@ -1852,8 +1861,13 @@ def _build_paired_bundle_bytes(file_path: Path) -> tuple[bytes, str]:
         ini_path = (file_path.parent.parent / "WebdynSun" / f"{stem}.ini").resolve()
         if ini_path.is_relative_to(layout_root) and ini_path.is_file():
             archive.write(ini_path, arcname=f"WebdynSun/{ini_path.name}")
+        range_notes = (file_path.parent.parent / "NOTES.md").resolve()
+        if range_notes.is_relative_to(layout_root) and range_notes.is_file():
+            archive.write(range_notes, arcname="sources/NOTES.md")
         src_dir = file_path.parent.parent / "sources"
         for doc_name in ("NOTES.md", "README.md"):
+            if doc_name == "NOTES.md" and range_notes.is_file():
+                continue
             doc_path = (src_dir / doc_name).resolve()
             if doc_path.is_relative_to(layout_root) and doc_path.is_file():
                 archive.write(doc_path, arcname=f"sources/{doc_name}")

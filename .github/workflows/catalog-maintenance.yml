@@ -60,7 +60,8 @@ jobs:
               ;;
             refresh-wiring)
               python scripts/dev_actions.py refresh-wiring
-              mv docs/images/ranges build/maintenance-reports/wiring-ranges
+              cp -r docs/images/ranges build/maintenance-reports/wiring-ranges
+              python -m pytest -p no:cacheprovider tests/test_definitions_redundancy.py -v
               ;;
             *)
               echo "Unknown maintenance task: $MAINT_TASK" >&2

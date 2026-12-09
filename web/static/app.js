@@ -965,7 +965,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <td><code>${escapeHtml(r.Address ?? '')}</code></td>
                 <td>${escapeHtml(r.Type || '')}</td>
                 <td>${escapeHtml(r.Unit || '')}</td>
-                <td>${escapeHtml(r.Action || '4')}</td>
+                <td>${escapeHtml(r.Action ?? '4')}</td>
             `;
             tagPreviewBody.appendChild(tr);
         });
@@ -1708,7 +1708,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     fd.modified_registers.forEach(m => {
                         const changes = m.changes || {};
                         const pills = Object.entries(changes).map(([k, [oldVal, newVal]]) => {
-                            return `<span class="diff-field-pill">${escapeHtml(k)}: <span class="val-old">${escapeHtml(oldVal || 'empty')}</span> ➔ <span class="val-new">${escapeHtml(newVal || 'empty')}</span></span>`;
+                            const oldText = (oldVal === null || oldVal === undefined || oldVal === '') ? 'empty' : oldVal;
+                            const newText = (newVal === null || newVal === undefined || newVal === '') ? 'empty' : newVal;
+                            return `<span class="diff-field-pill">${escapeHtml(k)}: <span class="val-old">${escapeHtml(oldText)}</span> ➔ <span class="val-new">${escapeHtml(newText)}</span></span>`;
                         }).join(' ');
 
                         regRows += `

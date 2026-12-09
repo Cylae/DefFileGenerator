@@ -189,8 +189,9 @@ class TestDocToWebdyn(unittest.TestCase):
     def test_doc_to_webdyn_valid_mapping(self):
         from doc_to_webdyn import main
 
-        mapping_file = "valid_mapping.json"
-        with open(mapping_file, "w") as f:
+        mapping_file = os.path.join(self.tmpdir, "valid_mapping.json")
+        out_def = os.path.join(self.tmpdir, "test_test_definition.csv")
+        with open(mapping_file, "w", encoding="utf-8") as f:
             json.dump({"Address": "Address"}, f)
         test_args = [
             "doc_to_webdyn.py",
@@ -204,9 +205,10 @@ class TestDocToWebdyn(unittest.TestCase):
         ]
         with patch.object(sys, "argv", test_args):
             main()
-        os.remove(mapping_file)
-        if os.path.exists("test_test_definition.csv"):
-            os.remove("test_test_definition.csv")
+        self.assertTrue(os.path.exists(out_def))
+        with open(out_def, encoding="utf-8") as f:
+            content = f.read()
+        self.assertIn(";100;", content)
 
     def test_doc_to_webdyn_excel(self):
         from doc_to_webdyn import main

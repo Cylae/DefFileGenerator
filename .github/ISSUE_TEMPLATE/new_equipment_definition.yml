@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         DefFileGenerator only certifies definitions grounded in **official manufacturer Modbus / SunSpec documentation** (zero guessed registers).
-        Check [`docs/MANUFACTURERS_SOURCES_CATALOG.md`](https://github.com/Cylae/DefFileGenerator/blob/main/docs/MANUFACTURERS_SOURCES_CATALOG.md) first to confirm the range is not already covered.
+        Check [`production/SOURCES.md`](https://github.com/Cylae/DefFileGenerator/blob/main/production/SOURCES.md) first to confirm the range is not already covered.
 
   - type: input
     id: manufacturer

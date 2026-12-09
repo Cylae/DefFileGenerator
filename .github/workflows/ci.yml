@@ -40,7 +40,7 @@ jobs:
       - name: Type check with mypy
         run: mypy DefFileGenerator web
       - name: Security audit with bandit
-        run: bandit -r DefFileGenerator web -ll
+        run: bandit -r DefFileGenerator web scripts -ll
       - name: Verify CLI entry point
         run: python -W error::RuntimeWarning -m DefFileGenerator.main --version
       - name: Verify repository hygiene

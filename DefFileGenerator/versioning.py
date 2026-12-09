@@ -122,7 +122,8 @@ def update_range_versions(range_dir: Path) -> dict[str, Any]:
 
     sources_dir = range_dir / "sources"
     source_entries: list[dict[str, Any]] = []
-    if sources_dir.is_dir():
+    has_local_sources = sources_dir.is_dir()
+    if has_local_sources:
         for sf in sorted(sources_dir.iterdir()):
             if sf.is_file() and sf.name not in ("README.md", "NOTES.md"):
                 source_entries.append(
@@ -132,7 +133,11 @@ def update_range_versions(range_dir: Path) -> dict[str, Any]:
                         "sha256": _sha256_file(sf),
                     }
                 )
-    source_names = [s["filename"] for s in source_entries]
+    else:
+        prior_sources = existing.get("sources")
+        if isinstance(prior_sources, list):
+            source_entries = [dict(s) for s in prior_sources if isinstance(s, dict)]
+    source_names = [str(s["filename"]) for s in source_entries if isinstance(s.get("filename"), str)]
 
     now_iso = datetime.now(UTC).replace(microsecond=0).isoformat()
     new_files: dict[str, dict[str, Any]] = {}
@@ -166,10 +171,14 @@ def update_range_versions(range_dir: Path) -> dict[str, Any]:
             linked_sources = list(source_names)
 
         prev = existing_files.get(rel_key)
+        if not has_local_sources and isinstance(prev, dict) and isinstance(prev.get("sources"), list):
+            file_linked_sources = [str(s) for s in prev["sources"]]
+        else:
+            file_linked_sources = linked_sources
         if isinstance(prev, dict) and prev.get("sha256") == file_sha:
             # Strict idempotency: preserve existing version and history when content is unchanged
             if (
-                prev.get("sources") != linked_sources
+                prev.get("sources") != file_linked_sources
                 or prev.get("size_bytes") != file_size
                 or prev.get("register_count") != reg_count
             ):
@@ -177,7 +186,7 @@ def update_range_versions(range_dir: Path) -> dict[str, Any]:
             entry = dict(prev)
             entry["size_bytes"] = file_size
             entry["register_count"] = reg_count
-            entry["sources"] = linked_sources
+            entry["sources"] = file_linked_sources
         else:
             changed = True
             if isinstance(prev, dict) and isinstance(prev.get("version"), str):
@@ -194,7 +203,7 @@ def update_range_versions(range_dir: Path) -> dict[str, Any]:
                     "size_bytes": file_size,
                     "register_count": reg_count,
                     "updated_at": now_iso,
-                    "sources": linked_sources,
+                    "sources": file_linked_sources,
                 }
             )
             history = history[-MAX_HISTORY_ENTRIES:]
@@ -206,14 +215,14 @@ def update_range_versions(range_dir: Path) -> dict[str, Any]:
                 "size_bytes": file_size,
                 "register_count": reg_count,
                 "updated_at": now_iso,
-                "sources": linked_sources,
+                "sources": file_linked_sources,
                 "history": history,
             }
         new_files[rel_key] = entry
 
     if set(existing_files.keys()) != set(new_files.keys()):
         changed = True
-    if existing.get("sources") != source_entries:
+    if has_local_sources and existing.get("sources") != source_entries:
         changed = True
 
     manifest: dict[str, Any] = {
@@ -382,7 +391,6 @@ def generate_catalog_readme(
     breakdown, and manufacturer inventory.
     """
     import csv as _csv
-    import os as _os
     from collections import defaultdict
 
     catalog_title = title or f"Webdyn Catalog (`{root_dir.name}/`)"
@@ -393,7 +401,7 @@ def generate_catalog_readme(
 
     csv_files: list[Path] = []
     ini_files: list[Path] = []
-    for dirpath, dirnames, filenames in _os.walk(root_dir):
+    for dirpath, dirnames, filenames in os.walk(root_dir):
         dirnames[:] = sorted(d for d in dirnames if d != "sources")
         cur = Path(dirpath)
         if cur.name == "WebdynSunPM":

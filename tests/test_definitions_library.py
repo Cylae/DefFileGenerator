@@ -1,11 +1,11 @@
 """
-Unit and integration tests for the organized Definitions library.
+Unit and integration tests for the canonical WebdynSunPM production/ library.
 
 Verifies:
 1. All definition files adhere to the canonical naming scheme (<PREFIX>_<Manufacturer>_<Model>.csv).
 2. Filename prefixes match the equipment types in the CSV headers.
 3. Every CSV file strictly satisfies the Webdyn definition schema and passes validation.
-4. Definitions catalog (Definitions/README.md) is present and accurately documents the library.
+4. Production catalog index (production/README.md) documents the library.
 """
 
 import csv
@@ -35,7 +35,7 @@ VALID_PREFIXES = {"INV", "MET", "SEN", "COM", "OTH", "BAT"}
 
 
 class TestDefinitionsLibrary(unittest.TestCase):
-    """Validation test suite for the Definitions/ library."""
+    """Validation test suite for the canonical production/ library."""
 
     generator: Generator
     csv_files: list[Path]
@@ -46,8 +46,8 @@ class TestDefinitionsLibrary(unittest.TestCase):
         cls.csv_files = iter_definition_csvs(DEFINITIONS_DIR)
 
     def test_definitions_directory_populated(self) -> None:
-        """Verify Definitions directory exists and contains expected files."""
-        self.assertTrue(DEFINITIONS_DIR.is_dir(), "Definitions directory must exist")
+        """Verify production directory exists and contains expected files."""
+        self.assertTrue(DEFINITIONS_DIR.is_dir(), "production directory must exist")
         self.assertGreaterEqual(
             len(self.csv_files),
             120,
@@ -94,7 +94,7 @@ class TestDefinitionsLibrary(unittest.TestCase):
             )
 
     def test_all_definitions_validate_successfully(self) -> None:
-        """Verify every definition file in Definitions/ passes Webdyn schema validation."""
+        """Verify every definition file in production/ passes Webdyn schema validation."""
         failures = []
         for csv_path in self.csv_files:
             report = self.generator.validate_csv_detailed(
