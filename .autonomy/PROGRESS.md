@@ -59,3 +59,10 @@ Ruff failures, and rerun the quick gate on the resulting worktree.
 
 - Requested Web auto-tagging and SunSpec evaluation/generation failures now abort with HTTP 400 instead of returning a successful conversion/revalidation response.
 - Regression suites: `54 passed` for Web extended/enhanced/lifecycle; the CLI deep suite remains green from the same validation wave.
+
+## 2026-12-13 — Virtual lab and hostile corpus
+
+- Added a bounded loopback Modbus TCP FC03 simulator with deterministic U16/F32/split-U64 registers and a real closed-loop CSV poll test.
+- Added `scripts/generate_hostile_manuals.py --count 50 --out <empty-local-dir>` with deterministic delimiter/encoding/reserved/collision/64-bit variants and atomic writes.
+- Observed: simulator self-test PASS; closed-loop and bomb regression `5 passed`; corpus generation with `--count 50` PASS.
+- Full/release gates remain pending until these new package artifacts are validated together in the final clean-room run.
