@@ -34,3 +34,10 @@ Ruff failures, and rerun the quick gate on the resulting worktree.
 - Focused regression tests: `4 passed`.
 - `scripts/validate_production.py`: `627/627` PASS.
 - `scripts/dev_actions.py catalog`: `24` catalog tests passed, `627` pairs, `137` manufacturers, `360` manifest documents, 0 hygiene violations.
+
+## 2026-12-13 — Runtime report hygiene
+
+- The second full gate exposed one failure: the generated ignored report contained an absolute workstation path.
+- Gatekeeper command serialization now stores repository-relative paths; documentation audit skips ignored runtime logs/reports.
+- Focused documentation regression and quick gate: `EXECUTED_PASS`; 108 targeted tests passed and all quick gates passed.
+- Full gate must be rerun once more to certify the integrated fix.

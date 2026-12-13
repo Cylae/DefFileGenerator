@@ -258,13 +258,17 @@ def audit_docs_and_paths(root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
         "definitions_history",
         ".worktrees",
         "scratch",
+        "logs",
     }
+    skip_files = {"last_report.json"}
     text_exts = {".md", ".json", ".txt", ".py", ".html", ".yml", ".yaml", ".toml"}
     path_hits: list[str] = []
 
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = sorted(d for d in dirnames if d not in skip_dirs)
         for fname in sorted(filenames):
+            if fname in skip_files:
+                continue
             candidate = Path(dirpath) / fname
             if candidate.suffix.lower() not in text_exts:
                 continue

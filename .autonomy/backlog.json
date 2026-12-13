@@ -56,6 +56,19 @@
       "created_at": "2026-12-13T10:54:18+01:00"
     },
     {
+      "id": "P0-005",
+      "title": "Keep runtime reports path-safe and documentation audits hermetic",
+      "phase": 0,
+      "depends_on": ["P0-001"],
+      "owner_agent": "Chief-Orchestrator-Agent",
+      "acceptance_cmd": "python .autonomy/gatekeeper --check audit-artifacts && python -m pytest -p no:cacheprovider tests/test_dev_actions_and_workflows.py::test_docs_audit_passes_repo_and_catches_broken_links_in_tmp",
+      "retries": 0,
+      "status": "VERIFIED",
+      "evidence": "Focused documentation audit passed; command paths in last_report.json are repository-relative and ignored runtime reports/logs are excluded",
+      "created_by": "full-gate-failure",
+      "created_at": "2026-12-13T10:34:55+01:00"
+    },
+    {
       "id": "P1-001",
       "title": "Complete the forensic architecture inventory",
       "phase": 1,

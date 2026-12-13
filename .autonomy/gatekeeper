@@ -40,6 +40,21 @@ def _safe_repo_path(relative: str) -> Path:
     return candidate
 
 
+def _display_command(command: list[str]) -> list[str]:
+    """Keep machine-readable reports free of workstation-specific absolute paths."""
+    displayed: list[str] = []
+    for argument in command:
+        candidate = Path(argument)
+        if candidate.is_absolute():
+            try:
+                displayed.append(candidate.resolve().relative_to(ROOT).as_posix())
+            except ValueError:
+                displayed.append(candidate.name or "<external>")
+        else:
+            displayed.append(argument)
+    return displayed
+
+
 def _write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
     """Persist a small report atomically on the same filesystem."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -80,7 +95,7 @@ def _run(command: list[str], *, name: str, log_path: Path) -> dict[str, Any]:
         print(output, end="")
         return {
             "name": name,
-            "command": command,
+            "command": _display_command(command),
             "exit_code": completed.returncode,
             "status": "PASS" if completed.returncode == 0 else "FAIL",
             "log": log_path.relative_to(ROOT).as_posix(),
@@ -91,7 +106,7 @@ def _run(command: list[str], *, name: str, log_path: Path) -> dict[str, Any]:
         print(output, end="", file=sys.stderr)
         return {
             "name": name,
-            "command": command,
+            "command": _display_command(command),
             "exit_code": 124,
             "status": "FAIL",
             "log": log_path.relative_to(ROOT).as_posix(),
