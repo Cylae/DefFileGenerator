@@ -190,3 +190,45 @@ def test_compressed_sheet_expansion_limit(tmp_path: Path, monkeypatch: pytest.Mo
     with pytest.raises(ExtractionError, match="expanded archive member"):
         _generate(source, output)
     assert not output.exists()
+
+
+@pytest.mark.parametrize("suffix", [".pdf", ".json", ".xml", ".txt"])
+def test_oversize_manual_aborts_before_parsing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, suffix: str
+) -> None:
+    source = tmp_path / f"oversize{suffix}"
+    with source.open("wb") as stream:
+        stream.truncate(8_388_609)
+    monkeypatch.setattr("DefFileGenerator.extractor.MAX_DOCUMENT_INPUT_BYTES", 8_388_608)
+    output = tmp_path / "INV_Virtual_Manual.csv"
+    with pytest.raises(ExtractionError, match="maximum input size"):
+        _generate(source, output)
+    assert not output.exists()
+
+
+@pytest.mark.parametrize("selection", ["1-9", "9-1", "1,2,1", [1, "2-1"]])
+def test_pdf_page_budget_is_checked_before_expansion(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, selection: str | list[int | str]
+) -> None:
+    source = tmp_path / "selection.pdf"
+    source.write_bytes(_pdf_manual())
+    monkeypatch.setattr("DefFileGenerator.extractor.MAX_PDF_PAGES", 2)
+    with pytest.raises(ExtractionError, match="page limit"):
+        list(Extractor().extract_from_pdf(str(source), selection))
+
+
+def test_oversize_merged_region_rejected_before_excel_load(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = tmp_path / "merged.xlsx"
+    workbook = Workbook()
+    workbook.active.merge_cells("B2:K11")
+    workbook.save(source)
+    monkeypatch.setattr("DefFileGenerator.extractor.MAX_EXCEL_SHEET_CELLS", 99)
+
+    def unexpected_load(*args, **kwargs):
+        pytest.fail("Workbook expansion began before merge dimensions were validated")
+
+    monkeypatch.setattr("openpyxl.load_workbook", unexpected_load)
+    with pytest.raises(ExtractionError, match="merged"):
+        _generate(source, tmp_path / "INV_Virtual_Manual.csv")

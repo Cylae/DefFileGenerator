@@ -2,7 +2,7 @@
 Batch Modbus Parser Module.
 
 Orchestrates batch extraction and definition generation across directories containing heterogeneous
-vendor documentation files (.xlsx, .xls, .pdf, .csv, .xml, .json).
+vendor documentation files (.xlsx, .pdf, .csv, .tsv, delimited .txt, .xml, .json).
 Features multi-worker concurrency, vendor/model metadata inference, error containment, and Markdown reporting.
 """
 
@@ -15,10 +15,11 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from DefFileGenerator.extractor import is_delimited_text
 from DefFileGenerator.report_generator import generate_directory_technical_report
 
 ALLOWED_EXTENSIONS: frozenset[str] = frozenset(
-    {".pdf", ".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".xml", ".json"}
+    {".pdf", ".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".tsv", ".txt", ".xml", ".json"}
 )
 
 # Optional hook for tests/callers to override the lazy DefFileGenerator.main import.
@@ -79,7 +80,10 @@ class BatchModbusParser:
         files = [
             f
             for f in sorted(p.iterdir())
-            if f.is_file() and f.suffix.lower() in ALLOWED_EXTENSIONS and not f.name.startswith("~")
+            if f.is_file()
+            and f.suffix.lower() in ALLOWED_EXTENSIONS
+            and not f.name.startswith("~")
+            and (f.suffix.lower() != ".txt" or is_delimited_text(f))
         ]
         return files
 

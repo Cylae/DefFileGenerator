@@ -6,7 +6,8 @@ This module provides high-throughput, memory-bounded extraction of tabular Modbu
 register maps from manufacturer documentation in diverse formats:
     - Microsoft Excel (.xlsx, .xlsm, .xltx, .xltm) via openpyxl
     - Adobe PDF (.pdf) via pdfplumber
-    - Delimited text (.csv, .tsv) via Python csv module and sniffer
+    - Delimited text (.csv, .tsv, .txt) via Python csv module and sniffer
+    - Structured register lists and named Modbus banks (.json)
     - Extensible Markup Language (.xml) via defusedxml
 
 Architecture & Pipeline:
@@ -32,12 +33,14 @@ import io
 import itertools
 import json
 import logging
+import math
 import os
 import re
 import sys
 import zipfile
 from collections.abc import Iterable, Iterator, Sequence
 from contextlib import nullcontext
+from functools import lru_cache
 from typing import Any, ClassVar
 
 try:
@@ -54,10 +57,34 @@ MAX_EXCEL_SHEET_CELLS = 2_000_000
 MAX_EXCEL_INPUT_BYTES = 128 * 1024 * 1024
 MAX_EXCEL_ARCHIVE_BYTES = 128 * 1024 * 1024
 MAX_EXCEL_ARCHIVE_MEMBER_BYTES = 64 * 1024 * 1024
+MAX_DOCUMENT_INPUT_BYTES = 128 * 1024 * 1024
+MAX_PDF_PAGES = 10_000
+MAX_HEADER_COLUMNS = 16_384
 
 
 class ExtractionError(RuntimeError):
     """Input parsing or resource limits prevented complete register extraction."""
+
+
+def _read_document_data(filepath: str) -> bytes:
+    """Bound reads on the opened file, even if it grows during extraction."""
+    data = io.BytesIO()
+    with open(filepath, "rb") as source:
+        while chunk := source.read(min(65536, MAX_DOCUMENT_INPUT_BYTES + 1 - data.tell())):
+            if data.tell() + len(chunk) > MAX_DOCUMENT_INPUT_BYTES:
+                raise ExtractionError(
+                    f"Document exceeds the maximum input size of {MAX_DOCUMENT_INPUT_BYTES} bytes."
+                )
+            data.write(chunk)
+    return data.getvalue()
+
+
+def is_delimited_text(path: str | os.PathLike[str]) -> bool:
+    """Recognize tabular TXT inputs without treating adjacent release notes as manuals."""
+    with open(path, "rb") as stream:
+        sample = stream.read(4096)
+    first_line = sample.split(b"\n", 1)[0]
+    return any(separator in first_line for separator in (b",", b";", b"\t"))
 
 
 def _read_excel_data(filepath: str) -> bytes:
@@ -86,6 +113,32 @@ def _check_excel_archive(data: bytes) -> None:
                 "Excel workbook exceeds the maximum expanded archive size "
                 f"of {MAX_EXCEL_ARCHIVE_BYTES} bytes."
             )
+        # openpyxl expands merged ranges before exposing worksheet dimensions.
+        # Validate those ranges on compressed input before allowing it to allocate cells.
+        for member in members:
+            if member.filename.startswith("xl/worksheets/") and member.filename.endswith(".xml"):
+                with archive.open(member) as sheet:
+                    _check_merged_ranges(sheet)
+
+
+def _check_merged_ranges(sheet: Any) -> None:
+    if not HAS_DEFUSEDXML:
+        raise ExtractionError("defusedxml is required to inspect Excel worksheet XML.")
+    total = 0
+    try:
+        for _, element in ET.iterparse(sheet, forbid_dtd=True):
+            if element.tag.rsplit("}", 1)[-1] == "mergeCell":
+                x1, y1, x2, y2 = openpyxl.utils.range_boundaries(element.attrib["ref"])
+                if None in (x1, x2, y1, y2) or x1 > x2 or y1 > y2:
+                    raise ExtractionError("Invalid merged Excel cell bounds.")
+                total += (x2 - x1 + 1) * (y2 - y1 + 1)
+                if total > MAX_EXCEL_SHEET_CELLS:
+                    raise ExtractionError(
+                        f"Excel merged regions exceed {MAX_EXCEL_SHEET_CELLS} cells."
+                    )
+            element.clear()
+    except (*SECURITY_EXCEPTIONS, *XML_PARSE_ERRORS, KeyError, ValueError, TypeError) as exc:
+        raise ExtractionError(f"Invalid worksheet XML or merged cell range: {exc}") from exc
 
 
 # -----------------------------------------------------------------------------
@@ -321,6 +374,75 @@ NON_ADDRESS_COLUMN_TERMS = frozenset(
         "firmware",
     }
 )
+
+
+@lru_cache(maxsize=2048)
+def _cached_header_score(source: str, patterns: tuple[str, ...]) -> float:
+    """Cache repeated vendor headings, never arbitrary register values or long descriptions."""
+    best = 0.0
+    for pattern in patterns:
+        compact = RE_HEADER_ALNUM.sub("", pattern.lower())
+        if len(compact) < 4:
+            continue
+        for candidate in (source, source[::-1]):
+            matcher = difflib.SequenceMatcher(None, candidate, compact)
+            if matcher.real_quick_ratio() > best and matcher.quick_ratio() > best:
+                best = max(best, matcher.ratio())
+    return best
+
+
+_JSON_FIELDS = {
+    "address": "Address",
+    "name": "Name",
+    "type": "Type",
+    "data_type": "Type",
+    "factor": "Factor",
+    "scale_factor": "Factor",
+    "scalefactor": "ScaleFactor",
+    "offset": "Offset",
+    "gain": "Gain",
+    "unit": "Unit",
+    "units": "Unit",
+    "access": "Action",
+    "action": "Action",
+    "registertype": "RegisterType",
+    "function_code": "RegisterType",
+    "tag": "Tag",
+    "length": "Length",
+}
+
+
+def _unique_json_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ExtractionError("Duplicate JSON field.")
+    return result
+
+
+def _json_register(item: Any, fc: str | None) -> dict[str, Any]:
+    """Resolve aliases per register, keeping source keys available for custom mappings."""
+    if not isinstance(item, dict):
+        raise ExtractionError("Expected a JSON register object.")
+    canonical: dict[str, Any] = {}
+    for key, value in item.items():
+        field = _JSON_FIELDS.get(key.strip().casefold())
+        if not field:
+            continue
+        if field in canonical and (
+            type(canonical[field]) is not type(value) or canonical[field] != value
+        ):
+            raise ExtractionError(f"Conflicting JSON fields for {field}.")
+        if isinstance(value, (bool, list, dict)) or (
+            isinstance(value, float) and not math.isfinite(value)
+        ):
+            raise ExtractionError(f"Invalid JSON register value for {field}.")
+        if field in {"Factor", "Gain", "Offset", "ScaleFactor"} and value not in (None, ""):
+            if not math.isfinite(Generator._parse_numeric(value, default=math.nan)):
+                raise ExtractionError(f"Invalid JSON numeric value for {field}.")
+        canonical[field] = value
+    if fc is not None:
+        canonical.setdefault("RegisterType", fc)
+    return {**canonical, **item}
 
 
 # -----------------------------------------------------------------------------
@@ -578,6 +700,13 @@ class Extractor:
             mapping: Optional explicit target-to-source column name mapping dictionary.
         """
         self.mapping = mapping or {}
+        self.diagnostics: list[dict[str, Any]] | None = None
+
+    def _report(self, line: int, code: str, field: str, message: str) -> None:
+        if self.diagnostics is not None:
+            self.diagnostics.append(
+                {"line": line, "code": code, "field": field, "message": message}
+            )
 
     @staticmethod
     def normalize_type(t: Any) -> str:
@@ -602,23 +731,9 @@ class Extractor:
         to reasonably long header labels to avoid treating short values as columns.
         """
         source_compact = RE_HEADER_ALNUM.sub("", source.lower())
-        if len(source_compact) < 4:
+        if not 4 <= len(source_compact) <= 256:
             return 0.0
-
-        candidates = (source_compact, source_compact[::-1])
-        best_score = 0.0
-        for pattern in patterns:
-            pattern_compact = RE_HEADER_ALNUM.sub("", pattern.lower())
-            if len(pattern_compact) < 4:
-                continue
-            for candidate in candidates:
-                if pattern_compact in candidate:
-                    best_score = max(best_score, len(pattern_compact) / len(candidate))
-                best_score = max(
-                    best_score,
-                    difflib.SequenceMatcher(None, candidate, pattern_compact).ratio(),
-                )
-        return best_score
+        return _cached_header_score(source_compact, tuple(patterns))
 
     @staticmethod
     def _fuzzy_header_matches(source: str, patterns: Iterable[str]) -> bool:
@@ -807,13 +922,13 @@ class Extractor:
         return has_addr and has_other
 
     @staticmethod
-    def _evaluate_formula_cell(val: Any, prev_val: Any = None) -> Any:
+    def _evaluate_formula_cell(val: Any, evaluated_rows: list[list[Any]]) -> Any:
         """
         Evaluates simple formulas embedded in spreadsheet cells (e.g. from openpyxl without cached values).
         Supports:
             - HEX2DEC formulas: =HEX2DEC("7530") -> 30000
             - Constant arithmetic: =40001+1 -> 40002
-            - Relative row arithmetic: =A2+1 -> prev_val + 1
+            - Arithmetic on previously read cells: =A2+1 -> value of A2 + 1
             - Quoted strings: ="Voltage" -> "Voltage"
         """
         if not isinstance(val, str) or not val.startswith("="):
@@ -825,14 +940,18 @@ class Extractor:
                 return int(m_hex.group(1), 16)
             except ValueError:
                 pass
-        m_rel = re.match(r"^[A-Za-z]+(\d+)\s*([+-])\s*(\d+)$", expr)
-        if m_rel and prev_val is not None:
+        m_rel = re.fullmatch(r"\$?([A-Za-z]{1,3})\$?([1-9]\d{0,6})\s*([+-])\s*(\d+)", expr)
+        if m_rel:
+            column = 0
+            for letter in m_rel[1].upper():
+                column = column * 26 + ord(letter) - ord("A") + 1
             try:
-                base = int(str(prev_val).strip(), 0)
-                delta = int(m_rel.group(3))
-                return base + delta if m_rel.group(2) == "+" else base - delta
-            except (ValueError, TypeError):
-                pass
+                referenced = evaluated_rows[int(m_rel[2]) - 1][column - 1]
+                base = int(str(referenced).strip(), 0)
+                delta = int(m_rel[4])
+                return base + delta if m_rel[3] == "+" else base - delta
+            except (ValueError, IndexError) as exc:
+                raise ExtractionError("Unresolved Excel arithmetic formula reference.") from exc
         m_arith = re.match(r"^(\d+)\s*([+-])\s*(\d+)$", expr)
         if m_arith:
             base = int(m_arith.group(1))
@@ -855,20 +974,15 @@ class Extractor:
         # Normalize float representations of integers (e.g. 1.0 -> 1) from openpyxl / xlrd
         # and evaluate simple formula strings
         evaluated_rows: list[list[Any]] = []
-        for r_idx, r in enumerate(rows):
+        for r in rows:
             new_r: list[Any] = []
-            for c_idx, c in enumerate(r):
-                prev_c = (
-                    evaluated_rows[r_idx - 1][c_idx]
-                    if r_idx > 0 and c_idx < len(evaluated_rows[r_idx - 1])
-                    else None
-                )
-                c_eval = Extractor._evaluate_formula_cell(c, prev_c)
+            evaluated_rows.append(new_r)
+            for c in r:
+                c_eval = Extractor._evaluate_formula_cell(c, evaluated_rows)
                 if isinstance(c_eval, float) and c_eval.is_integer():
                     new_r.append(int(c_eval))
                 else:
                     new_r.append(c_eval)
-            evaluated_rows.append(new_r)
         rows = evaluated_rows
 
         # Smart header detection: check up to first 15 rows for known Modbus columns
@@ -1131,23 +1245,25 @@ class Extractor:
                     if any(any(c is None for c in r) for r in rows):
                         try:
                             wb_raw = openpyxl.load_workbook(io.BytesIO(file_data), data_only=False)
-                            if name in wb_raw.sheetnames:
+                            try:
                                 ws_raw = wb_raw[name]
-                                if max_r * max_c > MAX_EXCEL_SHEET_CELLS:
-                                    rows_raw = list(
-                                        ws_raw.iter_rows(max_col=effective_cols, values_only=True)
-                                    )
-                                else:
-                                    rows_raw = list(ws_raw.iter_rows(values_only=True))
-                                for r_idx in range(min(len(rows), len(rows_raw))):
-                                    for c_idx in range(min(len(rows[r_idx]), len(rows_raw[r_idx]))):
-                                        if rows[r_idx][c_idx] is None:
-                                            raw_val = rows_raw[r_idx][c_idx]
-                                            if isinstance(raw_val, str) and raw_val.startswith("="):
-                                                rows[r_idx][c_idx] = raw_val
-                            wb_raw.close()
-                        except Exception:
-                            pass
+                                originals = ws_raw.iter_rows(
+                                    max_row=max_r, max_col=len(rows[0]), values_only=True
+                                )
+                                for row, original in zip(rows, originals, strict=True):
+                                    for idx, raw_val in enumerate(original):
+                                        if (
+                                            row[idx] is None
+                                            and isinstance(raw_val, str)
+                                            and raw_val.startswith("=")
+                                        ):
+                                            row[idx] = raw_val
+                            finally:
+                                wb_raw.close()
+                        except (OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
+                            raise ExtractionError(
+                                f"Excel formula recovery failed on sheet {name!r}."
+                            ) from exc
                     yield from Extractor._process_sheet_rows(rows)
 
                 yield sheet_generator()
@@ -1186,20 +1302,24 @@ class Extractor:
         def pdf_tables_generator() -> Iterator[Iterator[dict[str, Any]]]:
             yielded_tables = 0
             try:
-                with open(filepath, "rb") as f:
-                    file_data = f.read()
-                pdf_stream = io.BytesIO(file_data)
+                pdf_stream = io.BytesIO(_read_document_data(filepath))
                 with pdfplumber.open(pdf_stream) as pdf:
                     target_pages = []
+                    if len(pdf.pages) > MAX_PDF_PAGES:
+                        raise ExtractionError(f"PDF page limit of {MAX_PDF_PAGES} exceeded.")
                     if pages is None:
                         target_pages = pdf.pages
                     else:
                         raw_requested = pages if isinstance(pages, list) else [pages]
                         requested: list[str | int] = []
                         if isinstance(pages, str):
+                            if len(pages) > MAX_PDF_PAGES * 24:
+                                raise ExtractionError("PDF page limit exceeded by selection.")
                             raw_requested = [p.strip() for p in pages.split(",") if p.strip()]
 
                         for item in raw_requested:
+                            if len(requested) >= MAX_PDF_PAGES:
+                                raise ExtractionError("PDF page limit exceeded by selection.")
                             if isinstance(item, str) and "-" in item and not item.startswith("-"):
                                 parts = item.split("-")
                                 if (
@@ -1209,6 +1329,8 @@ class Extractor:
                                 ):
                                     start_p = int(parts[0].strip())
                                     end_p = int(parts[1].strip())
+                                    if abs(end_p - start_p) + 1 > MAX_PDF_PAGES - len(requested):
+                                        raise ExtractionError("PDF page limit exceeded by range.")
                                     step = 1 if start_p <= end_p else -1
                                     requested.extend(range(start_p, end_p + step, step))
                                 else:
@@ -1572,6 +1694,8 @@ class Extractor:
                             yielded_tables += 1
                             yield text_table_generator()
 
+            except ExtractionError:
+                raise
             except (OSError, *PDF_ERRORS) as e:  # type: ignore[misc]
                 logging.error(
                     f"File IO Error or PDF Syntax Error extracting from PDF {filepath}: {e}"
@@ -1602,8 +1726,7 @@ class Extractor:
         def csv_tables_generator() -> Iterator[Iterator[dict[str, Any]]]:
             def csv_table_generator() -> Iterator[dict[str, Any]]:
                 try:
-                    with open(filepath, "rb") as f:
-                        raw_bytes = f.read()
+                    raw_bytes = _read_document_data(filepath)
 
                     if raw_bytes.startswith((b"\xff\xfe", b"\xfe\xff")):
                         encoding = "utf-16"
@@ -1623,13 +1746,18 @@ class Extractor:
                     )
                     if "\x00" in text:
                         raise csv.Error("NUL characters are not valid in register CSV input.")
-                    lines = text.splitlines()
-                    if not lines:
+                    if not text:
                         return
 
-                    first_line = lines[0].strip()
-                    first_parts = [p.strip() for p in first_line.split(";")]
-                    if len(first_parts) >= 4 and first_parts[0].lower().startswith("modbus"):
+                    f_io = io.StringIO(text, newline="")
+                    first_line = f_io.readline(4096)
+                    f_io.seek(0)
+                    first_cell = first_line.partition(";")[0].strip().strip('"')
+                    if (
+                        first_cell
+                        and ";" in first_line
+                        and Generator.normalize_protocol(first_cell) == "Modbus"
+                    ):
                         webdyn_headers = [
                             "Index",
                             "RegisterType",
@@ -1643,12 +1771,17 @@ class Extractor:
                             "Unit",
                             "Action",
                         ]
-                        reader = csv.reader(lines[1:], delimiter=";")
+                        reader = csv.reader(f_io, delimiter=";", strict=True)
+                        if len(next(reader)) != len(webdyn_headers):
+                            raise csv.Error("Webdyn header must contain 11 fields.")
                         for row in reader:
-                            if len(row) >= 11 and any(cell.strip() for cell in row):
-                                yield dict(
-                                    zip(webdyn_headers, [c.strip() for c in row], strict=False)
+                            if not any(cell.strip() for cell in row):
+                                continue
+                            if len(row) != len(webdyn_headers):
+                                raise csv.Error(
+                                    f"Webdyn row {reader.line_num} must contain 11 fields."
                                 )
+                            yield dict(zip(webdyn_headers, [c.strip() for c in row], strict=True))
                         return
 
                     snippet = text[:2048]
@@ -1662,8 +1795,12 @@ class Extractor:
                                 delimiter = d
                                 break
 
-                    f_io = io.StringIO(text)
-                    dict_reader = csv.DictReader(f_io, delimiter=delimiter)
+                    dict_reader = csv.DictReader(f_io, delimiter=delimiter, strict=True)
+                    fields = [
+                        k.strip().casefold() for k in (dict_reader.fieldnames or []) if k.strip()
+                    ]
+                    if len(fields) != len(set(fields)):
+                        raise csv.Error("Duplicate CSV header fields are ambiguous.")
                     for d_row in dict_reader:
                         row_has_data = any(
                             (v.strip() if isinstance(v, str) else any(str(x).strip() for x in v))
@@ -1716,9 +1853,8 @@ class Extractor:
 
             def xml_generator() -> Iterator[dict[str, Any]]:
                 try:
-                    with open(filepath, "rb") as f:
-                        tree = ET.parse(f, forbid_dtd=True)
-                        root = tree.getroot()
+                    tree = ET.parse(io.BytesIO(_read_document_data(filepath)), forbid_dtd=True)
+                    root = tree.getroot()
 
                     seen = set()
                     for elem in root.iter():
@@ -1771,8 +1907,10 @@ class Extractor:
 
             def json_generator() -> Iterator[dict[str, Any]]:
                 try:
-                    with open(filepath, encoding="utf-8-sig") as f:
-                        data = json.load(f)
+                    data = json.loads(
+                        _read_document_data(filepath).decode("utf-8-sig"),
+                        object_pairs_hook=_unique_json_fields,
+                    )
 
                     section_map = [
                         ("holding_registers", "3"),
@@ -1780,45 +1918,29 @@ class Extractor:
                         ("coils", "1"),
                         ("discrete_inputs", "2"),
                     ]
-                    found_section = False
                     if isinstance(data, dict):
+                        found_section = False
                         for section_key, fc_code in section_map:
-                            regs = data.get(section_key)
-                            if isinstance(regs, list) and regs:
+                            regs = data.get(section_key, [])
+                            if not isinstance(regs, list):
+                                raise ExtractionError(
+                                    f"Expected a list in JSON field {section_key}."
+                                )
+                            if regs:
                                 found_section = True
                                 for item in regs:
-                                    if isinstance(item, dict):
-                                        row = dict(item)
-                                        if "RegisterType" not in row and "function_code" not in row:
-                                            row["RegisterType"] = fc_code
-                                        if "scale_factor" in row and "Factor" not in row:
-                                            row["Factor"] = row["scale_factor"]
-                                        if "data_type" in row and "Type" not in row:
-                                            row["Type"] = row["data_type"]
-                                        if "units" in row and "Unit" not in row:
-                                            row["Unit"] = row["units"]
-                                        if "access" in row and "Action" not in row:
-                                            row["Action"] = row["access"]
-                                        yield row
-
-                        if not found_section:
-                            regs_list = (
-                                data.get("registers")
-                                if isinstance(data.get("registers"), list)
-                                else None
-                            )
-                            if regs_list:
-                                for item in regs_list:
-                                    if isinstance(item, dict):
-                                        yield dict(item)
-                    elif isinstance(data, list):
-                        for item in data:
-                            if isinstance(item, dict):
-                                yield dict(item)
+                                    yield _json_register(item, fc_code)
+                        if found_section:
+                            return
+                        data = data.get("registers", [])
+                    if not isinstance(data, list):
+                        raise ExtractionError("Expected a JSON register list.")
+                    for item in data:
+                        yield _json_register(item, None)
                 except OSError as e:
                     logging.error(f"File IO Error extracting from JSON {filepath}: {e}")
                     raise ExtractionError(f"JSON reading failed in {filepath}: {e}") from e
-                except json.JSONDecodeError as e:
+                except (ValueError, RecursionError) as e:
                     logging.error(f"JSON Parsing Error in {filepath}: {e}")
                     raise ExtractionError(f"JSON parsing failed in {filepath}: {e}") from e
 
@@ -1859,6 +1981,7 @@ class Extractor:
             return
 
         assigned_tags: set[str] = set()
+        line = 1  # Logical data record, including the header at line one.
 
         for raw_table in tables:
             has_rows, table = peek_generator(raw_table)
@@ -1882,6 +2005,8 @@ class Extractor:
                     if col is not None and str(col).strip() != ""
                 )
             )
+            if len(all_keys) > MAX_HEADER_COLUMNS:
+                raise ExtractionError(f"Table exceeds {MAX_HEADER_COLUMNS} column headings.")
 
             col_map = {}
             used_src_cols = set()
@@ -2073,6 +2198,12 @@ class Extractor:
                 if "HighByte" in col_map and "LowByte" in col_map:
                     col_map["Address"] = "__high_low_combined__"
                 else:
+                    if self.diagnostics is not None:
+                        for _ in itertools.chain(buffer, iterator):
+                            line += 1
+                            self._report(
+                                line, "row_skipped", "Address", "No address column in table."
+                            )
                     continue
 
             length_src = str(col_map.get("Length", "")).lower()
@@ -2086,6 +2217,7 @@ class Extractor:
 
             def process_row(
                 r: dict[str, Any],
+                line: int,
                 col_map=col_map,
                 length_is_register_quantity=length_is_register_quantity,
             ) -> dict[str, Any] | None:
@@ -2124,9 +2256,9 @@ class Extractor:
 
                 new_row = {target: r.get(src_col) for target, src_col in col_map.items()}
                 if col_map.get("Address") == "__high_low_combined__":
-                    raw_hi = str(r.get(col_map["HighByte"], "") or "").strip()
-                    raw_lo = str(r.get(col_map["LowByte"], "") or "").strip()
-                    if raw_hi and raw_lo:
+                    raw_hi = str(r.get(col_map["HighByte"], "")).strip()
+                    raw_lo = str(r.get(col_map["LowByte"], "")).strip()
+                    if all(re.fullmatch(r"[a-fA-F0-9]{1,2}", part) for part in (raw_hi, raw_lo)):
                         addr_val = f"0x{raw_hi.zfill(2)}{raw_lo.zfill(2)}"
                     else:
                         return None
@@ -2301,11 +2433,12 @@ class Extractor:
                         assigned_tags.add(inferred_tag)
 
                 # Fallback to ReadWrite column or learned Action code
-                if not new_row.get("Action"):
+                if new_row.get("Action") in (None, ""):
                     rw_str = str(new_row.get("ReadWrite") or "").strip()
                     n_low = var_name.lower()
-                    if "reserve" in n_low or "reserved" in n_low or n_low in ("res", "res.", "nc"):
+                    if "reserve" in n_low or n_low in ("res", "res.", "nc", "padding", "dummy"):
                         new_row["Action"] = "0"
+                        self._report(line, "reserved", "Action", "Reserved entry disabled.")
                     elif rw_str:
                         new_row["Action"] = rw_str
                     elif var_name:
@@ -2326,7 +2459,23 @@ class Extractor:
                 return new_row
 
             for row in itertools.chain(buffer, iterator):
-                processed = process_row(row)
+                line += 1
+                processed = process_row(row, line)
+                if self.diagnostics is not None:
+                    if not processed:
+                        self._report(
+                            line,
+                            "row_skipped",
+                            "Address",
+                            "Invalid address, repeated header or empty record.",
+                        )
+                    else:
+                        for field, value in processed.items():
+                            source = row.get(col_map.get(field, field))
+                            if value is not None and str(source) != str(value):
+                                self._report(
+                                    line, "normalized", field, f"{field} normalized or inferred."
+                                )
                 if processed:
                     yield processed
 
@@ -2335,7 +2484,9 @@ def main() -> None:
     """Command-line entrypoint for the standalone extractor script."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
     parser = argparse.ArgumentParser(description="Extract register information from documentation.")
-    parser.add_argument("input_file", help="Path to input document (PDF, Excel, CSV, XML)")
+    parser.add_argument(
+        "input_file", help="Path to input document (PDF, Excel, CSV, TSV, delimited TXT, XML, JSON)"
+    )
     parser.add_argument("-o", "--output", help="Output simplified CSV destination")
     parser.add_argument("--mapping", help="Path to JSON column mapping file")
     parser.add_argument("--sheet", help="Target Excel sheet name")
@@ -2360,8 +2511,10 @@ def main() -> None:
         raw = extractor.extract_from_excel(args.input_file, args.sheet)
     elif ext == ".pdf":
         raw = extractor.extract_from_pdf(args.input_file, pages)
-    elif ext == ".csv":
+    elif ext in {".csv", ".txt", ".tsv"}:
         raw = extractor.extract_from_csv(args.input_file)
+    elif ext == ".json":
+        raw = extractor.extract_from_json(args.input_file)
     elif ext == ".xml":
         raw = extractor.extract_from_xml(args.input_file)
     else:

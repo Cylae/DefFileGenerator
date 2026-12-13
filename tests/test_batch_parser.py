@@ -19,6 +19,7 @@ import unittest
 from pathlib import Path
 
 import openpyxl
+import pytest
 
 from DefFileGenerator.batch_parser import BatchModbusParser, batch_parse
 from DefFileGenerator.pdf_parser import PDFModbusParser, parse_pdf_modbus
@@ -162,6 +163,27 @@ class TestBatchParserAndPDF(unittest.TestCase):
         res = batch_parse(input_dir, output_dir, protocol="modbusRTU", workers=1)
         self.assertEqual(res["total_files"], 1)
         self.assertEqual(res["successes"], 1)
+
+
+@pytest.mark.parametrize("workers", [False, 0, -1, 33, 1.5])
+def test_batch_worker_count_is_bounded(workers):
+    with pytest.raises(ValueError, match="workers"):
+        BatchModbusParser(workers=workers)
+
+
+@pytest.mark.parametrize("conflict", ["target", "report"])
+def test_batch_rejects_ambiguous_destinations_before_dispatch(tmp_path, conflict):
+    src, dest = tmp_path / "docs", tmp_path / "results"
+    src.mkdir()
+    manual = src / "Acme_Meter.csv"
+    text = "Address,Name,Type\n1,Power,U16\n"
+    manual.write_text(text, encoding="utf-8")
+    if conflict == "target":
+        (src / "Acme_Meter.json").write_text('[{"Address":1,"Name":"Temp","Type":"U16"}]', encoding="utf-8")
+    with pytest.raises(ValueError, match="Ambiguous"):
+        BatchModbusParser(force=True, workers=2).process_directory(src, dest, manual if conflict == "report" else None)
+    assert manual.read_text(encoding="utf-8") == text
+    assert not list(dest.glob("*.csv"))
 
 
 if __name__ == "__main__":
