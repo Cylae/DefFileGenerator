@@ -1,5 +1,47 @@
 {
-  "phase": 0,
-  "active_agent": "Codebase-Archaeologist-Agent",
-  "status": "BOOTSTRAPPING"
+  "schema_version": 1,
+  "active_phase": 0,
+  "branch": "autonomy/hardening-and-evolution",
+  "commit_hash": "127c7f17",
+  "status": "RUNNING",
+  "discovered_facts": {
+    "languages": ["Python", "JavaScript", "PowerShell", "Bash"],
+    "entry_points": [
+      "DefFileGenerator.main:main",
+      "DefFileGenerator.gui:main",
+      "web.app:run_server_cli",
+      "scripts/dev_actions.py",
+      ".agent/skills/verification-and-e2e/scripts/verify_all.py"
+    ],
+    "core_modules": [
+      "DefFileGenerator/def_gen.py",
+      "DefFileGenerator/extractor.py",
+      "DefFileGenerator/production_governor.py",
+      "DefFileGenerator/webdynsun_ini.py",
+      "DefFileGenerator/knowledge_miner.py",
+      "DefFileGenerator/sunspec/",
+      "web/app.py"
+    ],
+    "production_catalog": {
+      "csv_pairs": 627,
+      "ini_pairs": 627,
+      "manufacturers": 137,
+      "catalog_file": "production/CATALOG.json"
+    },
+    "test_count": 3573,
+    "packaging": {
+      "project_version": "0.5.0",
+      "build_backend": "setuptools",
+      "lockfile": "uv.lock"
+    },
+    "security_posture": {
+      "bandit_baseline": "PASS",
+      "frontend_contracts": "PASS",
+      "repo_hygiene": "PASS",
+      "quick_gate": "PASS"
+    }
+  },
+  "active_agents": [],
+  "retry_counts": {},
+  "last_gatekeeper_exit": 0
 }

@@ -60,9 +60,7 @@ UNSAFE_GH_EXPR_RE = re.compile(
 BLIND_GIT_ADD_RE = re.compile(r"(?m)(?:^|[;&|])\s*git\s+add\s+(?:-A|--all|\.)(?:\s|$)")
 MD_LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 HTML_LINK_RE = re.compile(r"""(?:href|src)=["']([^"']+)["']""", re.IGNORECASE)
-GH_BLOB_URL_RE = re.compile(
-    r"https://github\.com/Cylae/DefFileGenerator/blob/main/([^\s)\"'>#]+)"
-)
+GH_BLOB_URL_RE = re.compile(r"https://github\.com/Cylae/DefFileGenerator/blob/main/([^\s)\"'>#]+)")
 FORBIDDEN_TRACKED_PREFIXES = (
     "definitions_history/",
     "docs/images/ranges/",
@@ -245,65 +243,6 @@ def _exists_case_exact(base: Path, target_rel: str) -> bool:
     return cur.exists()
 
 
-def audit_repo_hygiene(root: Path = REPO_ROOT) -> list[str]:
-    """Verify tracked repository hygiene: forbidden paths/files, size ceilings, and fixture dedup."""
-    issues: list[str] = []
-    if (root / ".git").exists():
-        raw_out = subprocess.check_output(
-            ["git", "ls-files", "-z"],
-            cwd=str(root),
-        )
-        rel_paths = [p.decode("utf-8", errors="replace") for p in raw_out.split(b"\0") if p]
-    else:
-        rel_paths = [
-            p.relative_to(root).as_posix()
-            for p in sorted(root.rglob("*"))
-            if p.is_file() and ".git" not in p.parts
-        ]
-
-    fixture_hashes: dict[str, str] = {}
-    for rel in rel_paths:
-        norm = rel.replace("\\", "/")
-        fname = norm.rsplit("/", 1)[-1]
-        if fname.startswith(("~$", ".~lock.")) or fname in {
-            ".DS_Store",
-            "Thumbs.db",
-            "dup_report.json",
-        }:
-            issues.append(f"Forbidden junk/lock file tracked: {norm}")
-        if "__pycache__/" in norm or norm.endswith((".pyc", ".pyo")):
-            issues.append(f"Forbidden Python bytecode tracked: {norm}")
-        if any(norm.startswith(prefix) for prefix in FORBIDDEN_TRACKED_PREFIXES):
-            issues.append(f"Forbidden directory artifact tracked: {norm}")
-
-        fpath = root / norm
-        if not fpath.is_file():
-            continue
-        sz = fpath.stat().st_size
-        if norm.startswith("tests/fixtures/"):
-            if sz > MAX_FIXTURE_BYTES:
-                issues.append(
-                    f"Oversized test fixture ({sz} B > {MAX_FIXTURE_BYTES} B limit): {norm}"
-                )
-            digest = hashlib.sha256(fpath.read_bytes()).hexdigest()
-            if digest in fixture_hashes:
-                issues.append(
-                    f"Duplicate test fixture bytes: {norm} == {fixture_hashes[digest]}"
-                )
-            else:
-                fixture_hashes[digest] = norm
-        elif norm.startswith("sources/"):
-            if sz > MAX_SOURCE_FILE_BYTES:
-                issues.append(
-                    f"Oversized source file ({sz} B > {MAX_SOURCE_FILE_BYTES} B limit): {norm}"
-                )
-        elif sz > MAX_REPO_NON_SOURCE_BYTES:
-            issues.append(
-                f"Oversized non-source file ({sz} B > {MAX_REPO_NON_SOURCE_BYTES} B limit): {norm}"
-            )
-    return issues
-
-
 def audit_docs_and_paths(root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
     """Return (personal_path_hits, broken_local_md_links) across the repository."""
     skip_dirs = {
@@ -374,9 +313,7 @@ def audit_docs_and_paths(root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
         for blob_match in GH_BLOB_URL_RE.finditer(stripped):
             rel_repo = unquote(blob_match.group(1))
             if not _exists_case_exact(root, rel_repo):
-                broken.append(
-                    f"{md.relative_to(root).as_posix()} -> {blob_match.group(0)}"
-                )
+                broken.append(f"{md.relative_to(root).as_posix()} -> {blob_match.group(0)}")
 
     for gh_file in sorted((root / ".github").rglob("*.yml")):
         rel_gh = gh_file.relative_to(root).as_posix()
@@ -533,7 +470,9 @@ _FORBIDDEN_TRACKED_PARTS: frozenset[str] = frozenset(
         "stress_test_data",
     }
 )
-_FORBIDDEN_TRACKED_NAMES: frozenset[str] = frozenset({"Thumbs.db", ".DS_Store", "desktop.ini", "dup_report.json"})
+_FORBIDDEN_TRACKED_NAMES: frozenset[str] = frozenset(
+    {"Thumbs.db", ".DS_Store", "desktop.ini", "dup_report.json"}
+)
 _FORBIDDEN_TRACKED_EXTS: frozenset[str] = frozenset(
     {".pyc", ".pyo", ".pyd", ".log", ".tmp", ".bak", ".orig", ".swp", ".exe", ".whl"}
 )
@@ -1481,10 +1420,13 @@ def build_parser() -> argparse.ArgumentParser:
     stress.set_defaults(func=cmd_stress)
 
     sub.add_parser(
-        "refresh-catalog", help="Rebuild CATALOG.json, MANIFEST.json, SOURCES.md & production README"
+        "refresh-catalog",
+        help="Rebuild CATALOG.json, MANIFEST.json, SOURCES.md & production README",
     ).set_defaults(func=cmd_refresh_catalog)
 
-    wiring = sub.add_parser("refresh-wiring", help="Regenerate local per-range wiring illustrations")
+    wiring = sub.add_parser(
+        "refresh-wiring", help="Regenerate local per-range wiring illustrations"
+    )
     wiring.add_argument(
         "--plates", action="store_true", help="Also render the 6 flagship HD CAD plates via Chrome"
     )

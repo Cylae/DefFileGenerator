@@ -64,3 +64,10 @@ desktop.ini
 *.bak
 *.orig
 dup_report.json
+
+# Autonomous control-plane runtime artifacts
+.autonomy/logs/
+.autonomy/last_report.json
+.autonomy/__pycache__/
+.tmp/
+fuzz_corpus/

@@ -1,6 +1,241 @@
-#!/usr/bin/env bash
-set -e
-echo "Starting Master Gatekeeper Routine..."
-# TODO: Implement full verification pipeline (lint, test, fuzz, build)
-echo "Master Gatekeeper Routine completed successfully."
-exit 0
+#!/usr/bin/env python3
+"""Single entry point for the DefFileGenerator autonomous verification gates.
+
+The control plane delegates application checks to the repository's versioned
+verification runner. This wrapper adds bounded execution, durable logs, an
+auditable JSON report, and control-plane-only checks without pretending that a
+failed gate passed.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+
+ROOT = Path(__file__).resolve().parents[1]
+AUTONOMY = ROOT / ".autonomy"
+LOGS = AUTONOMY / "logs"
+REPORT = AUTONOMY / "last_report.json"
+MAX_OUTPUT_BYTES = 2_000_000
+
+
+def _utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def _safe_repo_path(relative: str) -> Path:
+    """Resolve a controlled path and ensure it remains inside the repository."""
+    candidate = (ROOT / relative).resolve()
+    if candidate != ROOT and ROOT not in candidate.parents:
+        raise RuntimeError(f"Refusing path outside repository: {relative}")
+    return candidate
+
+
+def _write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
+    """Persist a small report atomically on the same filesystem."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, raw_tmp = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    temp_path = Path(raw_tmp)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            json.dump(payload, handle, indent=2, ensure_ascii=False)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp_path, path)
+    finally:
+        if temp_path.exists():
+            temp_path.unlink()
+
+
+def _run(command: list[str], *, name: str, log_path: Path) -> dict[str, Any]:
+    """Run one bounded, argument-array command and capture its complete output."""
+    env = os.environ.copy()
+    env["PYTHONPATH"] = str(ROOT)
+    try:
+        completed = subprocess.run(
+            command,
+            cwd=ROOT,
+            env=env,
+            capture_output=True,
+            text=True,
+            errors="replace",
+            timeout=3600,
+            check=False,
+        )
+        output = (completed.stdout + completed.stderr).replace("\x00", "")
+        if len(output.encode("utf-8")) > MAX_OUTPUT_BYTES:
+            encoded = output.encode("utf-8")[:MAX_OUTPUT_BYTES]
+            output = encoded.decode("utf-8", errors="replace") + "\n[output truncated]\n"
+        log_path.write_text(output, encoding="utf-8", newline="\n")
+        print(output, end="")
+        return {
+            "name": name,
+            "command": command,
+            "exit_code": completed.returncode,
+            "status": "PASS" if completed.returncode == 0 else "FAIL",
+            "log": log_path.relative_to(ROOT).as_posix(),
+        }
+    except subprocess.TimeoutExpired as exc:
+        output = f"Command timed out after 3600 seconds: {exc}\n"
+        log_path.write_text(output, encoding="utf-8", newline="\n")
+        print(output, end="", file=sys.stderr)
+        return {
+            "name": name,
+            "command": command,
+            "exit_code": 124,
+            "status": "FAIL",
+            "log": log_path.relative_to(ROOT).as_posix(),
+            "error": "timeout",
+        }
+
+
+def _control_plane_check() -> dict[str, Any]:
+    """Validate required control-plane files and their machine-readable data."""
+    required = [
+        ".autonomy/backlog.json",
+        ".autonomy/state.json",
+        ".autonomy/RESUME.md",
+        ".autonomy/PROGRESS.md",
+        ".autonomy/README.md",
+        ".autonomy/gatekeeper",
+    ]
+    missing = [path for path in required if not _safe_repo_path(path).is_file()]
+    errors: list[str] = []
+    for relative in (".autonomy/backlog.json", ".autonomy/state.json"):
+        if not _safe_repo_path(relative).is_file():
+            continue
+        try:
+            value = json.loads(_safe_repo_path(relative).read_text(encoding="utf-8"))
+            if not isinstance(value, dict):
+                errors.append(f"{relative} must contain a JSON object")
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"{relative}: {exc}")
+    return {
+        "name": "Control Plane Artifacts",
+        "status": "PASS" if not missing and not errors else "FAIL",
+        "missing": missing,
+        "errors": errors,
+    }
+
+
+def _clean_room() -> list[str]:
+    """Remove explicitly named, repository-local cache/build artifacts."""
+    removed: list[str] = []
+    for relative in (".pytest_cache", ".mypy_cache", ".ruff_cache", "dist", "build"):
+        target = _safe_repo_path(relative)
+        if target.is_dir():
+            shutil.rmtree(target)
+            removed.append(relative)
+    for target in ROOT.rglob("__pycache__"):
+        if target.is_dir() and ROOT in target.resolve().parents:
+            shutil.rmtree(target)
+            removed.append(target.relative_to(ROOT).as_posix())
+    return removed
+
+
+def _parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--quick", action="store_true", help="Run the fast verification suite")
+    mode.add_argument("--full", action="store_true", help="Run the full verification suite")
+    mode.add_argument(
+        "--clean-room",
+        action="store_true",
+        help="Remove repository-local caches/build outputs, then run the full suite",
+    )
+    parser.add_argument(
+        "--check",
+        choices=("audit-artifacts", "sandbox", "security-fuzz"),
+        help="Run one focused control-plane check",
+    )
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = _parse_args()
+    LOGS.mkdir(parents=True, exist_ok=True)
+    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    checks: list[dict[str, Any]] = []
+    cleaned: list[str] = []
+
+    if args.clean_room:
+        cleaned = _clean_room()
+
+    if args.check == "audit-artifacts":
+        checks.append(_control_plane_check())
+    elif args.check == "sandbox":
+        checks.append(
+            _run(
+                [
+                    sys.executable,
+                    "-W",
+                    "error::RuntimeWarning",
+                    "-m",
+                    "DefFileGenerator.main",
+                    "--version",
+                ],
+                name="Sandbox CLI",
+                log_path=LOGS / f"{run_id}-sandbox.log",
+            )
+        )
+    elif args.check == "security-fuzz":
+        checks.append(
+            _run(
+                [
+                    sys.executable,
+                    "-m",
+                    "pytest",
+                    "-p",
+                    "no:cacheprovider",
+                    "tests/test_adversarial_security.py",
+                    "tests/test_bombs.py",
+                    "tests/test_swarm_adversarial_fuzzing.py",
+                ],
+                name="Security Fuzz Regression",
+                log_path=LOGS / f"{run_id}-security-fuzz.log",
+            )
+        )
+    else:
+        mode = "full" if args.full or args.clean_room else "quick"
+        checks.append(
+            _run(
+                [
+                    sys.executable,
+                    ".agent/skills/verification-and-e2e/scripts/verify_all.py",
+                    f"--{mode}",
+                ],
+                name=f"Verification {mode.upper()}",
+                log_path=LOGS / f"{run_id}-{mode}.log",
+            )
+        )
+
+    passed = all(check.get("status") == "PASS" for check in checks)
+    report: dict[str, Any] = {
+        "timestamp": _utc_now(),
+        "repository": ROOT.name,
+        "mode": "check"
+        if args.check
+        else ("clean-room" if args.clean_room else ("full" if args.full else "quick")),
+        "check": args.check,
+        "cleaned": cleaned,
+        "checks": checks,
+        "overall": passed,
+        "exit_code": 0 if passed else 1,
+    }
+    _write_json_atomic(REPORT, report)
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    return int(report["exit_code"])
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
