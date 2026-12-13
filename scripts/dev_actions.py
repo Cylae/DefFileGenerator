@@ -533,7 +533,7 @@ _FORBIDDEN_TRACKED_PARTS: frozenset[str] = frozenset(
         "stress_test_data",
     }
 )
-_FORBIDDEN_TRACKED_NAMES: frozenset[str] = frozenset({"Thumbs.db", ".DS_Store", "desktop.ini"})
+_FORBIDDEN_TRACKED_NAMES: frozenset[str] = frozenset({"Thumbs.db", ".DS_Store", "desktop.ini", "dup_report.json"})
 _FORBIDDEN_TRACKED_EXTS: frozenset[str] = frozenset(
     {".pyc", ".pyo", ".pyd", ".log", ".tmp", ".bak", ".orig", ".swp", ".exe", ".whl"}
 )
@@ -712,7 +712,7 @@ def _audit_repo_files(
             or (parts[0] == ".agent" and suffix in {".yml", ".yaml", ".py", ".md"})
         )
 
-        if name.startswith("~$"):
+        if name.startswith(("~$", ".~lock.")):
             issues.append(f"Office lockfile must never be tracked: {rel}")
         if any(p in _FORBIDDEN_TRACKED_PARTS or p.endswith(".egg-info") for p in parts):
             issues.append(f"Forbidden build/cache/history path tracked: {rel}")

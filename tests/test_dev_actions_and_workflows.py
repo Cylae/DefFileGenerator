@@ -265,7 +265,7 @@ def test_audit_repo_hygiene_passes_repo_and_blocks_junk_and_oversized_fixtures(
     issues = dev_actions.audit_repo_hygiene(tmp_path)
     assert any("~$lock.xlsx" in item for item in issues)
     assert any("dup_report.json" in item for item in issues)
-    assert any("Oversized test fixture" in item for item in issues)
+    assert any("Test asset exceeds 100 KiB limit" in item for item in issues)
 
 
 def test_scaffold_range_creates_apollo_compliant_pair_and_blocks_traversal(tmp_path: Path) -> None:

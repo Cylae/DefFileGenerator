@@ -1129,6 +1129,8 @@ def _validate_mars_csv(range_name: str, csv_path: Path) -> list[str]:
     return errors
 
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 def main(argv: list[str] | None = None) -> None:
     """CLI entry point for generating Mars Renewable WebdynSunPM definitions."""
     layout = ProjectLayout(REPO_ROOT)

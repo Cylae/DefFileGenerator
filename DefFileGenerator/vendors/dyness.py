@@ -1000,6 +1000,8 @@ def generate_dyness_definitions(
     return generator.generate_all()
 
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 def main(argv: list[str] | None = None) -> None:
     layout = ProjectLayout(REPO_ROOT)
     arg_parser = argparse.ArgumentParser(
