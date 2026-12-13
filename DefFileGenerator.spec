@@ -88,6 +88,8 @@ collected_hiddenimports = [
     "DefFileGenerator.sunspec.generator",
     "DefFileGenerator.sunspec.models_registry",
     "DefFileGenerator.sunspec.pics_parser",
+    "DefFileGenerator.virtual_lab",
+    "DefFileGenerator.virtual_lab.modbus_sim",
     "DefFileGenerator.vendors",
     "DefFileGenerator.vendors.abb",
     "DefFileGenerator.vendors.carlogavazzi",
