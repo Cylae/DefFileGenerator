@@ -952,7 +952,11 @@ def batch_process_file(
         strict,
         force,
     )
-    status = "success" if success else ("skipped" if detail.startswith("Destination exists.") else "failed")
+    status = (
+        "success"
+        if success
+        else ("skipped" if detail.startswith("Destination exists.") else "failed")
+    )
     return {
         "status": status,
         "name": doc_name,
@@ -1018,8 +1022,10 @@ def batch_command(args: argparse.Namespace) -> None:
         brand, model, _ = infer_metadata_from_filename(doc)
         target = Path(output_dir) / _get_default_output(mfg_override or brand, model)
         key = target.name.casefold()
-        if key in destinations or target.resolve() in inputs or (
-            report_path and paths_refer_to_same_file(str(target), report_path)
+        if (
+            key in destinations
+            or target.resolve() in inputs
+            or (report_path and paths_refer_to_same_file(str(target), report_path))
         ):
             logging.error("Ambiguous batch destination for %s: %s", doc, target)
             sys.exit(1)
@@ -1039,8 +1045,17 @@ def batch_command(args: argparse.Namespace) -> None:
 
     def convert(path: Path) -> tuple[bool, str, str | None, str]:
         return _convert_single_doc(
-            path, output_dir, protocol, category_override, mfg_override, do_tag,
-            strict, force, sunspec, sunspec_base, sunspec_ports,
+            path,
+            output_dir,
+            protocol,
+            category_override,
+            mfg_override,
+            do_tag,
+            strict,
+            force,
+            sunspec,
+            sunspec_base,
+            sunspec_ports,
         )
 
     def results() -> Iterator[tuple[bool, str, str | None, str]]:
@@ -1051,7 +1066,9 @@ def batch_command(args: argparse.Namespace) -> None:
         with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
             # At most one group of workers is outstanding on cancellation.
             for start in range(0, len(supported_files), jobs):
-                pending = {pool.submit(convert, doc): doc for doc in supported_files[start:start+jobs]}
+                pending = {
+                    pool.submit(convert, doc): doc for doc in supported_files[start : start + jobs]
+                }
                 for future in concurrent.futures.as_completed(pending):
                     try:
                         yield future.result()
