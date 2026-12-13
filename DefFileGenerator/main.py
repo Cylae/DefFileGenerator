@@ -41,6 +41,10 @@ from DefFileGenerator.io_utils import paths_refer_to_same_file, staged_text_outp
 ALLOWED_EXTENSIONS = frozenset(
     {".pdf", ".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".xml", ".json"}
 )
+# Batch conversion is deliberately bounded so a recursive scan cannot turn an
+# accidental path selection into an unbounded queue or worker explosion.
+MAX_BATCH_WORKERS = 16
+MAX_BATCH_FILES = 4096
 RE_SLUGIFY = re.compile(r"[^a-zA-Z0-9]")
 
 
@@ -986,7 +990,14 @@ def batch_command(args: argparse.Namespace) -> None:
     sunspec_ports = getattr(args, "sunspec_ports", None)
     report_path = getattr(args, "report", None)
     recursive = getattr(args, "recursive", False)
-    jobs = max(1, getattr(args, "jobs", 1) or 1)
+    requested_jobs = max(1, getattr(args, "jobs", 1) or 1)
+    jobs = min(MAX_BATCH_WORKERS, requested_jobs)
+    if jobs != requested_jobs:
+        logging.warning(
+            "Requested %d batch workers exceeds the safety limit; using %d.",
+            requested_jobs,
+            MAX_BATCH_WORKERS,
+        )
 
     p = Path(input_dir)
     if p.is_file():
@@ -998,6 +1009,14 @@ def batch_command(args: argparse.Namespace) -> None:
             for path in candidates
             if path.suffix.lower() in ALLOWED_EXTENSIONS and path.is_file()
         )
+
+    if len(supported_files) > MAX_BATCH_FILES:
+        logging.error(
+            "Batch input contains %d supported files; the maximum is %d.",
+            len(supported_files),
+            MAX_BATCH_FILES,
+        )
+        sys.exit(1)
 
     if not supported_files:
         logging.error(f"No supported documentation files found in '{input_dir}'.")

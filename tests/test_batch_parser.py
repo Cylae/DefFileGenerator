@@ -20,7 +20,7 @@ from pathlib import Path
 
 import openpyxl
 
-from DefFileGenerator.batch_parser import BatchModbusParser, batch_parse
+from DefFileGenerator.batch_parser import MAX_BATCH_WORKERS, BatchModbusParser, batch_parse
 from DefFileGenerator.pdf_parser import PDFModbusParser, parse_pdf_modbus
 
 
@@ -162,6 +162,12 @@ class TestBatchParserAndPDF(unittest.TestCase):
         res = batch_parse(input_dir, output_dir, protocol="modbusRTU", workers=1)
         self.assertEqual(res["total_files"], 1)
         self.assertEqual(res["successes"], 1)
+
+    def test_worker_count_is_bounded(self) -> None:
+        """The library batch API applies the same worker bound as the CLI."""
+        self.assertEqual(
+            BatchModbusParser(workers=MAX_BATCH_WORKERS + 100).workers, MAX_BATCH_WORKERS
+        )
 
 
 if __name__ == "__main__":

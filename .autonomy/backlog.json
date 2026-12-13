@@ -470,6 +470,32 @@
       "evidence": "Read-only audit counted 1493 CSV rows not representable by classic INI types",
       "created_by": "domain-audit",
       "created_at": "2026-12-13T10:54:18+01:00"
+    },
+    {
+      "id": "P1-019",
+      "title": "Bound Web request text and register payloads",
+      "phase": 1,
+      "depends_on": ["P1-001"],
+      "owner_agent": "Security-Red-Team-Agent",
+      "acceptance_cmd": "python -m pytest -p no:cacheprovider tests/test_web_enhanced_features.py tests/test_web_discovery.py tests/test_web_edge_cases.py",
+      "retries": 0,
+      "status": "VERIFIED",
+      "evidence": "Pydantic bounds reject oversized revalidation/discovery fields with HTTP 422; 21 focused Web tests and 55 related regressions passed",
+      "created_by": "security-remediation",
+      "created_at": "2026-12-13T12:00:00+01:00"
+    },
+    {
+      "id": "P1-020",
+      "title": "Bound batch worker and input-file fan-out",
+      "phase": 1,
+      "depends_on": ["P1-001"],
+      "owner_agent": "Parser-Pipeline-Agent",
+      "acceptance_cmd": "python -m pytest -p no:cacheprovider tests/test_batch_cli.py tests/test_batch_parser.py",
+      "retries": 0,
+      "status": "VERIFIED",
+      "evidence": "CLI and library batch APIs cap workers at 16 and reject more than 4096 supported files; 29 targeted tests passed",
+      "created_by": "security-remediation",
+      "created_at": "2026-12-13T12:00:00+01:00"
     }
   ]
 }

@@ -41,3 +41,10 @@ Ruff failures, and rerun the quick gate on the resulting worktree.
 - Gatekeeper command serialization now stores repository-relative paths; documentation audit skips ignored runtime logs/reports.
 - Focused documentation regression and quick gate: `EXECUTED_PASS`; 108 targeted tests passed and all quick gates passed.
 - Full gate must be rerun once more to certify the integrated fix.
+
+## 2026-12-13 — Bounded batch and Web inputs
+
+- Web request schemas now bound text fields, numeric text, register indexes, and register-array length before application code runs.
+- CLI and library batch conversion now cap workers at `16` and reject more than `4096` supported input files.
+- Targeted acceptance: `105 passed` across batch/Web/lifecycle/regression suites; Ruff and `git diff --check` passed.
+- These changes do not alter production CSV/INI artifacts.

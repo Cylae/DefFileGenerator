@@ -13,6 +13,8 @@ from pathlib import Path
 import pytest
 
 from DefFileGenerator.main import (
+    MAX_BATCH_FILES,
+    MAX_BATCH_WORKERS,
     batch_command,
     infer_metadata_from_filename,
     main,
@@ -333,3 +335,92 @@ class TestBatchCommand:
         assert exc.value.code == 1
         [definition] = output_dir.glob("*.csv")
         assert ";10;U16;;Current;" in definition.read_text(encoding="utf-8")
+
+
+def test_batch_worker_count_is_bounded(monkeypatch, tmp_path: Path) -> None:
+    """A hostile worker count cannot create an unbounded executor."""
+    source = tmp_path / "ABB_meter.csv"
+    source.write_text("Address,Name,Type\n10,Current,U16\n", encoding="utf-8")
+    (tmp_path / "ABB_meter_2.csv").write_text(
+        "Address,Name,Type\n11,Voltage,U16\n", encoding="utf-8"
+    )
+    output = tmp_path / "output"
+    observed: list[int] = []
+
+    class _Executor:
+        def __init__(self, max_workers: int) -> None:
+            observed.append(max_workers)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def submit(self, *args, **kwargs):
+            class _Future:
+                def result(self):
+                    return (True, "ABB_meter.csv", str(output / "out.csv"), "ok")
+
+            return _Future()
+
+    monkeypatch.setattr("DefFileGenerator.main.concurrent.futures.ThreadPoolExecutor", _Executor)
+    monkeypatch.setattr(
+        "DefFileGenerator.main.concurrent.futures.as_completed", lambda futures: futures
+    )
+    monkeypatch.setattr(
+        "DefFileGenerator.main._convert_single_doc",
+        lambda *args: (True, "ABB_meter.csv", str(output / "out.csv"), "ok"),
+    )
+
+    batch_command(
+        argparse.Namespace(
+            input_dir=str(tmp_path),
+            output_dir=str(output),
+            protocol="Modbus",
+            category=None,
+            manufacturer=None,
+            tag=False,
+            strict=False,
+            force=False,
+            report=None,
+            recursive=False,
+            jobs=MAX_BATCH_WORKERS + 100,
+            sunspec="off",
+            sunspec_base=None,
+            sunspec_ports=None,
+        )
+    )
+    assert observed == [MAX_BATCH_WORKERS]
+
+
+def test_batch_file_count_is_bounded(monkeypatch, tmp_path: Path) -> None:
+    """A recursive input cannot enqueue an unbounded number of files."""
+    source = tmp_path / "input"
+    source.mkdir()
+    monkeypatch.setattr(
+        Path,
+        "rglob",
+        lambda self, pattern: (source / f"file_{i}.csv" for i in range(MAX_BATCH_FILES + 1)),
+    )
+    monkeypatch.setattr(Path, "is_file", lambda self: self.name.startswith("file_"))
+    with pytest.raises(SystemExit) as exc:
+        batch_command(
+            argparse.Namespace(
+                input_dir=str(source),
+                output_dir=str(tmp_path / "output"),
+                protocol="Modbus",
+                category=None,
+                manufacturer=None,
+                tag=False,
+                strict=False,
+                force=False,
+                report=None,
+                recursive=True,
+                jobs=1,
+                sunspec="off",
+                sunspec_base=None,
+                sunspec_ports=None,
+            )
+        )
+    assert exc.value.code == 1

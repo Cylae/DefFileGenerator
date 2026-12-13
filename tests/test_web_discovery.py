@@ -17,7 +17,11 @@ from DefFileGenerator.discovery.models import (
     ValidationStatus,
 )
 from DefFileGenerator.discovery.orchestrator import AutonomousPipelineResult
-from web.app import app
+from web.app import (
+    MAX_WEB_DISCOVERY_QUERY_LENGTH,
+    MAX_WEB_DISCOVERY_TARGET_LENGTH,
+    app,
+)
 
 
 @pytest.mark.parametrize("endpoint", ["lookup", "upload"])
@@ -57,6 +61,26 @@ class TestWebDiscoveryEndpoints(unittest.TestCase):
         self.assertEqual(response.status_code, 400)
         data = response.json()
         self.assertIn("cannot be empty", data["detail"])
+
+    def test_lookup_rejects_oversized_text_fields(self):
+        """Verifies discovery lookup strings are bounded before orchestration is dispatched."""
+        oversized_fields = (
+            ("query", MAX_WEB_DISCOVERY_QUERY_LENGTH),
+            ("target", MAX_WEB_DISCOVERY_TARGET_LENGTH),
+            ("target_format", MAX_WEB_DISCOVERY_TARGET_LENGTH),
+        )
+        for field_name, maximum in oversized_fields:
+            with self.subTest(field=field_name):
+                response = self.client.post(
+                    "/api/discovery/lookup",
+                    json={
+                        "query": "ABB M4M",
+                        "target_format": "webdyn_sunpm",
+                        field_name: "x" * (maximum + 1),
+                    },
+                )
+                self.assertEqual(response.status_code, 422)
+                self.assertTrue(response.json()["detail"])
 
     @patch(
         "DefFileGenerator.discovery.orchestrator.WorkflowOrchestrator.run", new_callable=AsyncMock

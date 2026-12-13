@@ -13,7 +13,23 @@ import unittest
 
 from fastapi.testclient import TestClient
 
-from web.app import app
+from web.app import (
+    MAX_WEB_ACTION_LENGTH,
+    MAX_WEB_CATEGORY_LENGTH,
+    MAX_WEB_DATA_TYPE_LENGTH,
+    MAX_WEB_FILENAME_LENGTH,
+    MAX_WEB_MANUFACTURER_LENGTH,
+    MAX_WEB_MODEL_LENGTH,
+    MAX_WEB_NUMERIC_TEXT_LENGTH,
+    MAX_WEB_OPERATION_LENGTH,
+    MAX_WEB_PROTOCOL_LENGTH,
+    MAX_WEB_REGISTER_NAME_LENGTH,
+    MAX_WEB_REGISTER_TYPE_LENGTH,
+    MAX_WEB_REGISTERS,
+    MAX_WEB_TAG_LENGTH,
+    MAX_WEB_UNIT_LENGTH,
+    app,
+)
 
 
 class TestWebEnhancedFeatures(unittest.TestCase):
@@ -128,6 +144,86 @@ class TestWebEnhancedFeatures(unittest.TestCase):
         }
         response = self.client.post("/api/definition/revalidate", json=payload)
         self.assertEqual(response.status_code, 400)
+
+    def test_definition_revalidate_rejects_oversized_text_fields(self):
+        """Verifies top-level and nested definition strings are bounded by the request schema."""
+        base_payload = {
+            "filename": "INV_TestVendor_SmartInverter.csv",
+            "protocol": "Modbus",
+            "category": "Inverter",
+            "manufacturer": "TestVendor",
+            "model": "SmartInverter",
+            "registers": [
+                {
+                    "index": 1,
+                    "reg_type": "3",
+                    "address": 40001,
+                    "data_type": "U16",
+                    "operation": "",
+                    "name": "Grid Frequency",
+                    "tag": "F_AC",
+                    "factor": 0.01,
+                    "offset": 0.0,
+                    "unit": "Hz",
+                    "action": "4",
+                }
+            ],
+        }
+        oversized_fields = (
+            ("filename", MAX_WEB_FILENAME_LENGTH),
+            ("protocol", MAX_WEB_PROTOCOL_LENGTH),
+            ("category", MAX_WEB_CATEGORY_LENGTH),
+            ("manufacturer", MAX_WEB_MANUFACTURER_LENGTH),
+            ("model", MAX_WEB_MODEL_LENGTH),
+            ("reg_type", MAX_WEB_REGISTER_TYPE_LENGTH),
+            ("address", MAX_WEB_NUMERIC_TEXT_LENGTH),
+            ("data_type", MAX_WEB_DATA_TYPE_LENGTH),
+            ("operation", MAX_WEB_OPERATION_LENGTH),
+            ("name", MAX_WEB_REGISTER_NAME_LENGTH),
+            ("tag", MAX_WEB_TAG_LENGTH),
+            ("factor", MAX_WEB_NUMERIC_TEXT_LENGTH),
+            ("offset", MAX_WEB_NUMERIC_TEXT_LENGTH),
+            ("unit", MAX_WEB_UNIT_LENGTH),
+            ("action", MAX_WEB_ACTION_LENGTH),
+        )
+
+        for field_name, maximum in oversized_fields:
+            payload = {
+                **base_payload,
+                "registers": [dict(base_payload["registers"][0])],
+            }
+            if field_name in payload:
+                payload[field_name] = "x" * (maximum + 1)
+            else:
+                payload["registers"][0][field_name] = "x" * (maximum + 1)
+
+            with self.subTest(field=field_name):
+                response = self.client.post("/api/definition/revalidate", json=payload)
+                self.assertEqual(response.status_code, 422)
+                self.assertTrue(response.json()["detail"])
+
+    def test_definition_revalidate_register_limit_is_schema_validation(self):
+        """Verifies register arrays over MAX_WEB_REGISTERS are rejected with HTTP 422."""
+        register = {
+            "index": 1,
+            "reg_type": "3",
+            "address": 40001,
+            "data_type": "U16",
+            "name": "Grid Frequency",
+            "factor": 0.01,
+            "offset": 0.0,
+            "unit": "Hz",
+            "action": "4",
+        }
+        response = self.client.post(
+            "/api/definition/revalidate",
+            json={
+                "filename": "INV_TestVendor_SmartInverter.csv",
+                "registers": [register] * (MAX_WEB_REGISTERS + 1),
+            },
+        )
+        self.assertEqual(response.status_code, 422)
+        self.assertTrue(any("registers" in error["loc"] for error in response.json()["detail"]))
 
     def test_sunspec_evaluate_proprietary_skipped(self):
         """Verifies POST /api/sunspec/evaluate skips pure proprietary Modbus."""

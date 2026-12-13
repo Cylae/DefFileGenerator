@@ -21,7 +21,7 @@ import zipfile
 from dataclasses import dataclass
 from itertools import islice
 from pathlib import Path
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 # Inject parent directory to import core modules cleanly
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -32,7 +32,7 @@ from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 from fastapi.responses import FileResponse, JSONResponse, Response  # noqa: E402
 from fastapi.routing import APIRoute  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
-from pydantic import BaseModel  # noqa: E402
+from pydantic import BaseModel, Field  # noqa: E402
 from starlette.exceptions import HTTPException as StarletteHTTPException  # noqa: E402
 from starlette.formparsers import MultiPartException  # noqa: E402
 from starlette.types import ASGIApp, Message, Receive, Scope, Send  # noqa: E402
@@ -55,6 +55,21 @@ MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 UPLOAD_CHUNK_BYTES = 1024 * 1024
 MAX_WEB_REGISTERS = 65536
 MAX_MULTIPART_OVERHEAD_BYTES = 64 * 1024
+MAX_WEB_FILENAME_LENGTH = 255
+MAX_WEB_PROTOCOL_LENGTH = 32
+MAX_WEB_CATEGORY_LENGTH = 64
+MAX_WEB_MANUFACTURER_LENGTH = 128
+MAX_WEB_MODEL_LENGTH = 128
+MAX_WEB_REGISTER_TYPE_LENGTH = 16
+MAX_WEB_DATA_TYPE_LENGTH = 32
+MAX_WEB_OPERATION_LENGTH = 128
+MAX_WEB_REGISTER_NAME_LENGTH = 256
+MAX_WEB_TAG_LENGTH = 64
+MAX_WEB_NUMERIC_TEXT_LENGTH = 64
+MAX_WEB_UNIT_LENGTH = 64
+MAX_WEB_ACTION_LENGTH = 8
+MAX_WEB_DISCOVERY_QUERY_LENGTH = 512
+MAX_WEB_DISCOVERY_TARGET_LENGTH = 64
 _INVALID_FILENAME_CHARS = frozenset('<>:"|?*\x00')
 
 
@@ -310,26 +325,26 @@ class CompanionIniResponse(BaseModel):
 
 
 class RegisterEditItem(BaseModel):
-    index: int | None = None
-    reg_type: str = "3"
-    address: int | str
-    data_type: str = "U16"
-    operation: str = ""
-    name: str
-    tag: str = ""
-    factor: str | float = "1.000000"
-    offset: str | float = "0.000000"
-    unit: str = ""
-    action: str = "4"
+    index: int | None = Field(default=None, ge=1, le=MAX_WEB_REGISTERS)
+    reg_type: str = Field(default="3", max_length=MAX_WEB_REGISTER_TYPE_LENGTH)
+    address: int | Annotated[str, Field(max_length=MAX_WEB_NUMERIC_TEXT_LENGTH)]
+    data_type: str = Field(default="U16", max_length=MAX_WEB_DATA_TYPE_LENGTH)
+    operation: str = Field(default="", max_length=MAX_WEB_OPERATION_LENGTH)
+    name: str = Field(max_length=MAX_WEB_REGISTER_NAME_LENGTH)
+    tag: str = Field(default="", max_length=MAX_WEB_TAG_LENGTH)
+    factor: Annotated[str, Field(max_length=MAX_WEB_NUMERIC_TEXT_LENGTH)] | float = "1.000000"
+    offset: Annotated[str, Field(max_length=MAX_WEB_NUMERIC_TEXT_LENGTH)] | float = "0.000000"
+    unit: str = Field(default="", max_length=MAX_WEB_UNIT_LENGTH)
+    action: str = Field(default="4", max_length=MAX_WEB_ACTION_LENGTH)
 
 
 class RevalidateDefinitionRequest(BaseModel):
-    filename: str
-    protocol: str = "Modbus"
-    category: str = "Inverter"
-    manufacturer: str = "Vendor"
-    model: str = "Model"
-    registers: list[RegisterEditItem]
+    filename: str = Field(max_length=MAX_WEB_FILENAME_LENGTH)
+    protocol: str = Field(default="Modbus", max_length=MAX_WEB_PROTOCOL_LENGTH)
+    category: str = Field(default="Inverter", max_length=MAX_WEB_CATEGORY_LENGTH)
+    manufacturer: str = Field(default="Vendor", max_length=MAX_WEB_MANUFACTURER_LENGTH)
+    model: str = Field(default="Model", max_length=MAX_WEB_MODEL_LENGTH)
+    registers: list[RegisterEditItem] = Field(max_length=MAX_WEB_REGISTERS)
     auto_tag: bool = True
 
 
@@ -455,9 +470,9 @@ class LibraryItem(BaseModel):
 
 
 class DiscoveryLookupRequest(BaseModel):
-    query: str
-    target: str = "webdyn_sunpm"
-    target_format: str | None = None
+    query: str = Field(max_length=MAX_WEB_DISCOVERY_QUERY_LENGTH)
+    target: str = Field(default="webdyn_sunpm", max_length=MAX_WEB_DISCOVERY_TARGET_LENGTH)
+    target_format: str | None = Field(default=None, max_length=MAX_WEB_DISCOVERY_TARGET_LENGTH)
     enable_ocr: bool = True
     ocr_fallback: bool | None = None
 

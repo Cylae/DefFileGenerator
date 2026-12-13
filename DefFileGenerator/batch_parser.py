@@ -20,6 +20,8 @@ from DefFileGenerator.report_generator import generate_directory_technical_repor
 ALLOWED_EXTENSIONS: frozenset[str] = frozenset(
     {".pdf", ".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".xml", ".json"}
 )
+MAX_BATCH_WORKERS = 16
+MAX_BATCH_FILES = 4096
 
 # Optional hook for tests/callers to override the lazy DefFileGenerator.main import.
 batch_process_file: Callable[..., dict[str, Any]] | None = None
@@ -60,7 +62,8 @@ class BatchModbusParser:
         self.tag = tag
         self.strict = strict
         self.force = force
-        self.workers = max(1, workers)
+        requested_workers = max(1, workers)
+        self.workers = min(MAX_BATCH_WORKERS, requested_workers)
         self.consolidate = consolidate
 
     def discover_files(self, input_dir: str | Path) -> list[Path]:
@@ -81,6 +84,11 @@ class BatchModbusParser:
             for f in sorted(p.iterdir())
             if f.is_file() and f.suffix.lower() in ALLOWED_EXTENSIONS and not f.name.startswith("~")
         ]
+        if len(files) > MAX_BATCH_FILES:
+            raise ValueError(
+                f"Batch input contains {len(files)} supported files; "
+                f"the maximum is {MAX_BATCH_FILES}."
+            )
         return files
 
     @staticmethod
