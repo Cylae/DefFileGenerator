@@ -137,7 +137,9 @@ def update_range_versions(range_dir: Path) -> dict[str, Any]:
         prior_sources = existing.get("sources")
         if isinstance(prior_sources, list):
             source_entries = [dict(s) for s in prior_sources if isinstance(s, dict)]
-    source_names = [str(s["filename"]) for s in source_entries if isinstance(s.get("filename"), str)]
+    source_names = [
+        str(s["filename"]) for s in source_entries if isinstance(s.get("filename"), str)
+    ]
 
     now_iso = datetime.now(UTC).replace(microsecond=0).isoformat()
     new_files: dict[str, dict[str, Any]] = {}
@@ -171,7 +173,11 @@ def update_range_versions(range_dir: Path) -> dict[str, Any]:
             linked_sources = list(source_names)
 
         prev = existing_files.get(rel_key)
-        if not has_local_sources and isinstance(prev, dict) and isinstance(prev.get("sources"), list):
+        if (
+            not has_local_sources
+            and isinstance(prev, dict)
+            and isinstance(prev.get("sources"), list)
+        ):
             file_linked_sources = [str(s) for s in prev["sources"]]
         else:
             file_linked_sources = linked_sources
