@@ -21,7 +21,9 @@ import os
 import re
 import unicodedata
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -2498,6 +2500,8 @@ def audit_definition_file(
     strict_overlap: bool = False,
     strict_actions: bool = False,
     knowledge: DatasetKnowledge | None = None,
+    *,
+    _infer: Callable[[str, str], str] | None = None,
 ) -> DefinitionAuditReport:
     """
     Audits a WebdynSunPM definition CSV file for schema conformity, Modbus syntax,
@@ -2623,7 +2627,11 @@ def audit_definition_file(
                             )
                         )
                 else:
-                    inferred = infer_sunpm_tag(name, equipment_type=eq_type)
+                    inferred = (
+                        _infer(name, eq_type)
+                        if _infer is not None
+                        else infer_sunpm_tag(name, equipment_type=eq_type, knowledge=knowledge)
+                    )
                     if inferred:
                         issues.append(
                             DefinitionAuditIssue(
@@ -2735,12 +2743,20 @@ def audit_definitions_directory(
 
     from DefFileGenerator.io_utils import iter_definition_csvs
 
+    # Keep one snapshot per audit. Identical labels recur across many model variants.
+    snapshot = knowledge if knowledge is not None else get_active_knowledge()
+
+    @lru_cache(maxsize=16384)
+    def infer(name: str, equipment: str) -> str:
+        return infer_sunpm_tag(name, equipment_type=equipment, knowledge=snapshot)
+
     for csv_file in iter_definition_csvs(d_path):
         reports[str(csv_file)] = audit_definition_file(
             csv_file,
             strict_overlap=strict_overlap,
             strict_actions=strict_actions,
             knowledge=knowledge,
+            _infer=infer,
         )
 
     return reports

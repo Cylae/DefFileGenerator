@@ -20,6 +20,7 @@ import logging
 import os
 import re
 import sys
+import tempfile
 from collections.abc import Iterator
 from contextlib import nullcontext
 from pathlib import Path
@@ -812,11 +813,11 @@ def _convert_single_doc(
     model = model_inferred
     category = category_override or cat_inferred
 
-    out_name = (
-        f"{RE_SLUGIFY.sub('_', mfg).lower()}_{RE_SLUGIFY.sub('_', model).lower()}_definition.csv"
-    )
+    out_name = _get_default_output(mfg, model)
     out_file = os.path.join(output_dir, out_name)
 
+    if paths_refer_to_same_file(str(doc), out_file):
+        return False, doc.name, None, "Destination aliases the source document."
     if os.path.exists(out_file) and not force:
         return False, doc.name, None, "Destination exists. Use --force to overwrite."
 
@@ -846,38 +847,43 @@ def _convert_single_doc(
         if not has_mapped:
             return False, doc.name, None, "No registers mapped."
 
-        config = GeneratorConfig(
-            input_file=str(doc),
-            output=out_file,
-            manufacturer=mfg,
-            model=model,
-            protocol=protocol,
-            category=category,
-            strict_validation=strict,
-            encoding="utf-8",
-        )
-        ok = run_generator(config, input_data=mapped_peeked)
-        if not ok or not os.path.exists(out_file):
-            return False, doc.name, None, "Generation failed."
-
-        if do_tag:
-            from DefFileGenerator.knowledge_miner import enrich_definition_file
-
-            enrich_definition_file(out_file, out_file, equipment_type=category)
-
-        val_rep = generator.validate_csv_detailed(out_file, strict=strict)
-        if not val_rep.is_valid:
-            try:
-                if os.path.exists(out_file):
-                    os.unlink(out_file)
-            except OSError:
-                pass
-            return (
-                False,
-                doc.name,
-                None,
-                "Strict validation rejected definition." if strict else "Validation failed.",
+        # Keep the existing file intact through enrichment and final validation.
+        with tempfile.TemporaryDirectory(dir=output_dir, prefix=".batch-") as stage:
+            candidate = os.path.join(stage, out_name)
+            config = GeneratorConfig(
+                input_file=str(doc),
+                output=candidate,
+                manufacturer=mfg,
+                model=model,
+                protocol=protocol,
+                category=category,
+                strict_validation=strict,
+                encoding="utf-8",
             )
+            if not run_generator(config, input_data=mapped_peeked):
+                return False, doc.name, None, "Generation failed."
+
+            if do_tag:
+                from DefFileGenerator.knowledge_miner import enrich_definition_file
+
+                enrich_definition_file(candidate, candidate, equipment_type=category)
+
+            val_rep = generator.validate_csv_detailed(candidate, strict=strict)
+            if not val_rep.is_valid:
+                return (
+                    False,
+                    doc.name,
+                    None,
+                    "Strict validation rejected definition." if strict else "Validation failed.",
+                )
+            if force:
+                os.replace(candidate, out_file)
+            else:
+                # A second writer may have won the race during conversion.
+                try:
+                    os.link(candidate, out_file)
+                except FileExistsError:
+                    return False, doc.name, None, "Destination exists. Use --force to overwrite."
 
         if sunspec != "off":
             try:
@@ -946,7 +952,7 @@ def batch_process_file(
         strict,
         force,
     )
-    status = "success" if success else ("skipped" if "Destination exists" in detail else "failed")
+    status = "success" if success else ("skipped" if detail.startswith("Destination exists.") else "failed")
     return {
         "status": status,
         "name": doc_name,
@@ -986,7 +992,10 @@ def batch_command(args: argparse.Namespace) -> None:
     sunspec_ports = getattr(args, "sunspec_ports", None)
     report_path = getattr(args, "report", None)
     recursive = getattr(args, "recursive", False)
-    jobs = max(1, getattr(args, "jobs", 1) or 1)
+    jobs = getattr(args, "jobs", 1)
+    if type(jobs) is not int or not 1 <= jobs <= 32:
+        logging.error("--jobs must be between 1 and 32.")
+        sys.exit(1)
 
     p = Path(input_dir)
     if p.is_file():
@@ -1003,6 +1012,21 @@ def batch_command(args: argparse.Namespace) -> None:
         logging.error(f"No supported documentation files found in '{input_dir}'.")
         sys.exit(1)
 
+    destinations: dict[str, Path] = {}
+    inputs = {doc.resolve() for doc in supported_files}
+    for doc in supported_files:
+        brand, model, _ = infer_metadata_from_filename(doc)
+        target = Path(output_dir) / _get_default_output(mfg_override or brand, model)
+        key = target.name.casefold()
+        if key in destinations or target.resolve() in inputs or (
+            report_path and paths_refer_to_same_file(str(target), report_path)
+        ):
+            logging.error("Ambiguous batch destination for %s: %s", doc, target)
+            sys.exit(1)
+        if report_path:
+            _guard_source_output(str(doc), report_path)
+        destinations[key] = doc
+
     logging.info(
         f"Found {len(supported_files)} file(s) to process in '{input_dir}' "
         f"(recursive={recursive}, jobs={jobs})."
@@ -1013,69 +1037,38 @@ def batch_command(args: argparse.Namespace) -> None:
     fail_count = 0
     generated_paths: list[str] = []
 
-    if jobs > 1 and len(supported_files) > 1:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as executor:
-            future_to_doc = {
-                executor.submit(
-                    _convert_single_doc,
-                    doc,
-                    output_dir,
-                    protocol,
-                    category_override,
-                    mfg_override,
-                    do_tag,
-                    strict,
-                    force,
-                    sunspec,
-                    sunspec_base,
-                    sunspec_ports,
-                ): doc
-                for doc in supported_files
-            }
-            for idx, future in enumerate(concurrent.futures.as_completed(future_to_doc), start=1):
-                doc = future_to_doc[future]
-                try:
-                    success, doc_name, out_file, detail = future.result()
-                    if success and out_file:
-                        success_count += 1
-                        generated_paths.append(out_file)
-                        logging.info(f"[{idx}/{len(supported_files)}] {doc_name} -> {detail}")
-                    elif detail and "Destination exists" in detail:
-                        skip_count += 1
-                        logging.info(f"[{idx}/{len(supported_files)}] SKIPPED {doc_name}: {detail}")
-                    else:
-                        fail_count += 1
-                        logging.warning(
-                            f"[{idx}/{len(supported_files)}] {doc_name} failed: {detail}"
-                        )
-                except Exception as e:
-                    fail_count += 1
-                    logging.error(f"[{idx}/{len(supported_files)}] ERROR {doc.name}: {e}")
-    else:
-        for idx, doc in enumerate(supported_files, start=1):
-            success, doc_name, out_file, detail = _convert_single_doc(
-                doc,
-                output_dir,
-                protocol,
-                category_override,
-                mfg_override,
-                do_tag,
-                strict,
-                force,
-                sunspec,
-                sunspec_base,
-                sunspec_ports,
-            )
-            if success and out_file:
-                success_count += 1
-                generated_paths.append(out_file)
-                logging.info(f"[{idx}/{len(supported_files)}] OK: {doc_name} -> {detail}")
-            elif detail and "Destination exists" in detail:
-                skip_count += 1
-                logging.info(f"[{idx}/{len(supported_files)}] SKIPPED: {doc_name}: {detail}")
-            else:
-                fail_count += 1
-                logging.warning(f"[{idx}/{len(supported_files)}] {doc_name}: {detail}")
+    def convert(path: Path) -> tuple[bool, str, str | None, str]:
+        return _convert_single_doc(
+            path, output_dir, protocol, category_override, mfg_override, do_tag,
+            strict, force, sunspec, sunspec_base, sunspec_ports,
+        )
+
+    def results() -> Iterator[tuple[bool, str, str | None, str]]:
+        if jobs == 1 or len(supported_files) == 1:
+            for doc in supported_files:
+                yield convert(doc)
+            return
+        with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+            # At most one group of workers is outstanding on cancellation.
+            for start in range(0, len(supported_files), jobs):
+                pending = {pool.submit(convert, doc): doc for doc in supported_files[start:start+jobs]}
+                for future in concurrent.futures.as_completed(pending):
+                    try:
+                        yield future.result()
+                    except Exception as exc:
+                        yield False, pending[future].name, None, f"Exception: {exc}"
+
+    for idx, (success, doc_name, out_file, detail) in enumerate(results(), start=1):
+        if success and out_file:
+            success_count += 1
+            generated_paths.append(out_file)
+            logging.info(f"[{idx}/{len(supported_files)}] OK: {doc_name} -> {detail}")
+        elif detail.startswith("Destination exists."):
+            skip_count += 1
+            logging.info(f"[{idx}/{len(supported_files)}] SKIPPED: {doc_name}: {detail}")
+        else:
+            fail_count += 1
+            logging.warning(f"[{idx}/{len(supported_files)}] {doc_name}: {detail}")
 
     logging.info(
         f"Batch conversion completed: {success_count} succeeded, {skip_count} skipped, {fail_count} failed."
@@ -1810,7 +1803,7 @@ def _run_cli(argv: list[str] | None = None) -> None:
         "--jobs",
         type=int,
         default=1,
-        help="Number of parallel worker threads for batch conversion (default: 1)",
+        help="Parallel batch workers, 1 to 32 (default: 1)",
     )
     parser_batch.add_argument("--report", help="Path to generate batch Markdown technical report")
     parser_batch.add_argument(

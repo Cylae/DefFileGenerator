@@ -77,9 +77,6 @@ FORBIDDEN_TRACKED_PREFIXES = (
     "Dyness_DH_Series_Definitions/",
     "X7_Definitions/",
 )
-MAX_FIXTURE_BYTES = 256 * 1024
-MAX_REPO_NON_SOURCE_BYTES = int(2.5 * 1024 * 1024)
-MAX_SOURCE_FILE_BYTES = 25 * 1024 * 1024
 
 CATEGORY_METADATA: dict[str, tuple[str, str]] = {
     "INV": ("Inverter", "INV"),
@@ -288,7 +285,9 @@ def audit_docs_and_paths(root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
         root / "sources" / "README.md",
         root / "production" / "README.md",
         root / "production" / "SOURCES.md",
-        *sorted((root / "docs").glob("*.md")),
+        root / "PROGRESS.md",
+        root / ".autonomy" / "RESUME.md",
+        *sorted((root / "docs").rglob("*.md")),
         *sorted((root / ".agent" / "skills").glob("*/SKILL.md")),
     ]
     broken: list[str] = []
@@ -470,7 +469,9 @@ _FORBIDDEN_TRACKED_PARTS: frozenset[str] = frozenset(
         "stress_test_data",
     }
 )
-_FORBIDDEN_TRACKED_NAMES: frozenset[str] = frozenset({"Thumbs.db", ".DS_Store", "desktop.ini"})
+_FORBIDDEN_TRACKED_NAMES: frozenset[str] = frozenset(
+    {"Thumbs.db", ".DS_Store", "desktop.ini", "dup_report.json"}
+)
 _FORBIDDEN_TRACKED_EXTS: frozenset[str] = frozenset(
     {".pyc", ".pyo", ".pyd", ".log", ".tmp", ".bak", ".orig", ".swp", ".exe", ".whl"}
 )
@@ -649,9 +650,11 @@ def _audit_repo_files(
             or (parts[0] == ".agent" and suffix in {".yml", ".yaml", ".py", ".md"})
         )
 
-        if name.startswith("~$"):
+        if name.startswith(("~$", ".~lock.")):
             issues.append(f"Office lockfile must never be tracked: {rel}")
-        if any(p in _FORBIDDEN_TRACKED_PARTS or p.endswith(".egg-info") for p in parts):
+        if rel.startswith(FORBIDDEN_TRACKED_PREFIXES) or any(
+            p in _FORBIDDEN_TRACKED_PARTS or p.endswith(".egg-info") for p in parts
+        ):
             issues.append(f"Forbidden build/cache/history path tracked: {rel}")
         if (
             name in _FORBIDDEN_TRACKED_NAMES
@@ -673,6 +676,8 @@ def _audit_repo_files(
 
         if in_tests:
             if size > 100 * 1024:
+                if is_fixture:
+                    issues.append(f"Oversized test fixture ({size} B > 100 KiB): {rel}")
                 issues.append(f"Test asset exceeds 100 KiB limit ({size} B): {rel}")
                 continue
             if suffix in _FORBIDDEN_TEST_BINARY_EXTS:
