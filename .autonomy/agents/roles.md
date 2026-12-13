@@ -1,0 +1,3 @@
+# Work assignment
+
+The architecture owner maintains the fixed command registry, clean environment, audit and ADRs. CLI owns end-user command behavior and evidence export. Parser, Modbus and web owners work in disjoint worktrees and supply reproducing tests. The lab installs from the lock file and executes the installed command outside the repository. QA independently reviews the combined diff and runs the same acceptance gates. A failed gate creates a remediation task. Its maintainer reproduces it from logs and adds a regression before retry. Only a successful independent cold run can certify the graph.

@@ -1,0 +1,23 @@
+{
+  "phase": "Implement and verify domain, parser, CLI and web changes",
+  "branch": "autonomy/hardening-and-evolution",
+  "commit": "e140cd114889ad883cb74a5575d70796a73f5320",
+  "assignments": {
+    "web": "wt/auto-web",
+    "modbus": "wt/auto-modbus",
+    "parser": "wt/auto-parser",
+    "cli": "integration",
+    "architecture": "integration",
+    "qa": "independent verification"
+  },
+  "facts": [
+    "Python >=3.11, uv.lock, setuptools, pytest with branch coverage floor 70%",
+    "CLI, CustomTkinter and FastAPI share generator and extraction code",
+    "627 catalog CSVs, 625 initially paired by name",
+    "Classic request and variable tables are distinct from the 11-field SunPM format"
+  ],
+  "decisions": [
+    "docs/adr/0001-verification.md"
+  ],
+  "retries": {}
+}

@@ -64,3 +64,8 @@ desktop.ini
 *.bak
 *.orig
 dup_report.json
+
+# Local verification evidence and process locks
+/.autonomy/logs/
+/.autonomy/last_report.json
+/.autonomy/gatekeeper.lock

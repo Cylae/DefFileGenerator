@@ -1,0 +1,262 @@
+[
+  {
+    "id": "inventory",
+    "title": "Map CLI, API, catalog, entry points and build inputs",
+    "depends_on": [],
+    "owner_agent": "archaeology",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "IN_PROGRESS"
+  },
+  {
+    "id": "control",
+    "title": "Check DAG, atomic evidence, hooks, failure handling and CI",
+    "depends_on": [
+      "inventory"
+    ],
+    "owner_agent": "architecture",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "IN_PROGRESS"
+  },
+  {
+    "id": "cli-start",
+    "title": "Restore Dyness and Mars CLI startup",
+    "depends_on": [
+      "inventory"
+    ],
+    "owner_agent": "cli",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "IN_PROGRESS"
+  },
+  {
+    "id": "hygiene",
+    "title": "Remove shadowed audit, fix lint and formatting",
+    "depends_on": [
+      "inventory"
+    ],
+    "owner_agent": "architecture",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "IN_PROGRESS"
+  },
+  {
+    "id": "catalog",
+    "title": "Restore Chint and FoxESS CSV and INI pairs, verify hashes and index",
+    "depends_on": [
+      "inventory"
+    ],
+    "owner_agent": "domain",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "IN_PROGRESS"
+  },
+  {
+    "id": "golden",
+    "title": "Require successful CLI output across hash seeds",
+    "depends_on": [
+      "inventory"
+    ],
+    "owner_agent": "qa",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "IN_PROGRESS"
+  },
+  {
+    "id": "corpus",
+    "title": "Exercise synthetic manuals and bounded malformed inputs",
+    "depends_on": [
+      "inventory"
+    ],
+    "owner_agent": "parser",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "IN_PROGRESS"
+  },
+  {
+    "id": "web-lab",
+    "title": "Test live uploads, errors, concurrency and downloads",
+    "depends_on": [
+      "inventory"
+    ],
+    "owner_agent": "web",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "IN_PROGRESS"
+  },
+  {
+    "id": "docs",
+    "title": "Verify developer guide, ADRs, changelog and links",
+    "depends_on": [
+      "inventory"
+    ],
+    "owner_agent": "architecture",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "PENDING"
+  },
+  {
+    "id": "performance",
+    "title": "Avoid repeated tag inference during catalog audit",
+    "depends_on": [
+      "inventory"
+    ],
+    "owner_agent": "architecture",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "IN_PROGRESS"
+  },
+  {
+    "id": "packaging",
+    "title": "Install locked dependencies and smoke test an installed wheel outside checkout",
+    "depends_on": [
+      "control"
+    ],
+    "owner_agent": "lab",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "PENDING"
+  },
+  {
+    "id": "modbus",
+    "title": "Poll generated SunPM and Classic maps on isolated Modbus TCP",
+    "depends_on": [
+      "golden"
+    ],
+    "owner_agent": "modbus",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "IN_PROGRESS"
+  },
+  {
+    "id": "batch",
+    "title": "Protect prior batch outputs, reject filename collisions and bound scheduling",
+    "depends_on": [
+      "golden"
+    ],
+    "owner_agent": "cli",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "IN_PROGRESS"
+  },
+  {
+    "id": "document-limits",
+    "title": "Bound PDF pages and manual reads, surface workbook errors",
+    "depends_on": [
+      "corpus"
+    ],
+    "owner_agent": "parser",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "IN_PROGRESS"
+  },
+  {
+    "id": "mapping",
+    "title": "Resolve JSON aliases and Modbus Address headers consistently",
+    "depends_on": [
+      "corpus"
+    ],
+    "owner_agent": "parser",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "PENDING"
+  },
+  {
+    "id": "web-input",
+    "title": "Validate upload paths, request sizes and finite revalidation inputs",
+    "depends_on": [
+      "web-lab"
+    ],
+    "owner_agent": "web",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "PENDING"
+  },
+  {
+    "id": "web-output",
+    "title": "Preserve CRLF, avoid blocking upload writes and add response headers",
+    "depends_on": [
+      "web-lab"
+    ],
+    "owner_agent": "web",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "PENDING"
+  },
+  {
+    "id": "web-state",
+    "title": "Invalidate stale browser downloads and verify displayed catalog status",
+    "depends_on": [
+      "web-lab"
+    ],
+    "owner_agent": "web",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "IN_PROGRESS"
+  },
+  {
+    "id": "classic",
+    "title": "Expose 64-bit split mode and reject malformed INI tables",
+    "depends_on": [
+      "modbus"
+    ],
+    "owner_agent": "modbus",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "PENDING"
+  },
+  {
+    "id": "spans",
+    "title": "Bound overlap diagnostics and tighten strict validation",
+    "depends_on": [
+      "modbus"
+    ],
+    "owner_agent": "modbus",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "PENDING"
+  },
+  {
+    "id": "diagnostics",
+    "title": "Record generation, offset, conversion and rejection events",
+    "depends_on": [
+      "spans"
+    ],
+    "owner_agent": "cli",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "PENDING"
+  },
+  {
+    "id": "release",
+    "title": "Certify complete suite, lab, catalog, packaging and coverage in a cold environment",
+    "depends_on": [
+      "inventory",
+      "control",
+      "cli-start",
+      "hygiene",
+      "catalog",
+      "golden",
+      "modbus",
+      "corpus",
+      "web-lab",
+      "document-limits",
+      "mapping",
+      "classic",
+      "spans",
+      "diagnostics",
+      "web-input",
+      "web-output",
+      "packaging",
+      "docs",
+      "batch",
+      "performance",
+      "web-state"
+    ],
+    "owner_agent": "qa",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "PENDING"
+  }
+]
