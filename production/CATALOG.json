@@ -894,7 +894,7 @@
       "manufacturer": "Chint",
       "model": "DTSU666",
       "registers": 48,
-      "size_bytes": 3430
+      "size_bytes": 3391
     },
     {
       "filename": "MET_Chint_DTSU666_H_Generic.csv",
@@ -6539,7 +6539,7 @@
       "manufacturer": "Chint",
       "model": "DTSU666",
       "registers": 48,
-      "size_bytes": 3430
+      "size_bytes": 3391
     },
     {
       "filename": "MET_Chint_DTSU666_H_Generic.csv",

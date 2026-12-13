@@ -37,7 +37,7 @@ if __name__ == "__main__":
 
 from DefFileGenerator.def_gen import Generator  # noqa: E402
 from DefFileGenerator.knowledge_miner import infer_sunpm_tag, normalize_tag_to_sunpm  # noqa: E402
-from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
+from DefFileGenerator.project_layout import PROJECT_LAYOUT  # noqa: E402
 
 __all__ = [
     "DynessDefinitionGenerator",
@@ -1001,7 +1001,7 @@ def generate_dyness_definitions(
 
 
 def main(argv: list[str] | None = None) -> None:
-    layout = ProjectLayout(REPO_ROOT)
+    layout = PROJECT_LAYOUT
     arg_parser = argparse.ArgumentParser(
         description="Generate Dyness DH-Series WebdynSunPM definition files."
     )

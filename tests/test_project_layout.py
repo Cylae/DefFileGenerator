@@ -4,6 +4,15 @@ import pytest
 
 from DefFileGenerator.project_layout import ProjectLayout
 from DefFileGenerator.range_consolidator import canonical_manufacturer
+from DefFileGenerator.vendors import dyness, mars
+
+
+@pytest.mark.parametrize("vendor", [dyness, mars])
+def test_vendor_cli_resolves_default_paths_before_parsing(vendor, capsys) -> None:
+    with pytest.raises(SystemExit) as result:
+        vendor.main(["--help"])
+    assert result.value.code == 0
+    assert "--out-dir" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize(

@@ -46,7 +46,9 @@ def test_wiring_plates_present_without_committed_range_pngs() -> None:
             text=True,
             encoding="utf-8",
         ).strip()
-        assert tracked_ranges == "", f"Per-range PNGs must never be tracked in Git: {tracked_ranges}"
+        assert tracked_ranges == "", (
+            f"Per-range PNGs must never be tracked in Git: {tracked_ranges}"
+        )
 
 
 def test_sources_manifest_integrity_and_deduplication() -> None:
