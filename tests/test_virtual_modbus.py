@@ -287,3 +287,7 @@ def test_battery_counter_span_and_collision(tmp_path: Path, slave: int) -> None:
     )
     assert path.read_bytes() == golden
     assert not Generator.validate_address("65533", "U64")
+    ini = path.with_suffix(".ini")
+    assert convert_sunpm_csv_to_webdynsun_ini(path, ini, split_64bit=True) == (True, [])
+    halves = _poll_ini(ini, slave, 3)
+    assert (int(halves["Lifetime_HI"]) << 32) | int(halves["Lifetime_LO"]) == 0x123456789ABCDEF0

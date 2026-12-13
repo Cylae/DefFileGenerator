@@ -6,6 +6,10 @@ Tests for WebdynSun Classic (.ini) conversion, validation, and FoxESS
 
 from __future__ import annotations
 
+import json
+import struct
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -18,6 +22,125 @@ from DefFileGenerator.webdynsun_ini import (
     render_webdynsun_ini_from_rows,
     verify_webdynsun_ini,
 )
+
+
+@pytest.mark.parametrize("kind", ["U64", "I64", "F64"])
+@pytest.mark.parametrize("suffix", ["", "_W", "_B", "_WB"])
+def test_classic_atomic_split_and_diagnostics(kind: str, suffix: str) -> None:
+    from DefFileGenerator.webdynsun_ini import read_split_metadata, reassemble_split_value
+
+    rows = [
+        ["1", "3", "100", kind + suffix, "", "Energy", "", "0.001", "-40", "Wh", "1"],
+        ["2", "3", "104", "U16", "", "Voltage", "", "1", "0", "V", "4"],
+    ]
+    events = []
+    content, skipped = render_webdynsun_ini_from_rows(rows, split_64bit=True, diagnostics=events)
+    assert not skipped
+    assert "1;Req1;3;0;100;4;1;2;;" in content
+    first, second = ("LO", "HI") if "W" in suffix else ("HI", "LO")
+    assert f"1;1;Energy_{first};5;2;1;;;1;0;;4" in content
+    assert f"2;1;Energy_{second};5;2;3;;;1;0;;4" in content
+    assert "3;2;Voltage;3;2;1;;;1;0;V;4" in content
+    event = next(evt for evt in events if evt["code"] == "SPLIT64")
+    (metadata,) = read_split_metadata(content)
+    assert metadata == event["split"]
+    assert metadata["factor"] == "0.001" and metadata["offset"] == "-40"
+    assert metadata["unit"] == "Wh" and metadata["type"] == kind + suffix
+    assert not read_split_metadata(content.replace("1;Req1;3;0;100", "1;Req1;3;0;101"))
+    assert not read_split_metadata(content.replace("Energy_LO;5;2", "Energy_LO;7;1"))
+    assert not read_split_metadata("# SPLIT64 []\n# SPLIT64 invalid\n")
+    raw = {"U64": 0xFEDCBA9876543210, "I64": -12345678901234567, "F64": -128.125}[kind]
+    packed = struct.pack({"U64": ">Q", "I64": ">q", "F64": ">d"}[kind], raw)
+    words = [packed[i : i + 2] for i in range(0, 8, 2)]
+    if "B" in suffix:
+        words = [word[::-1] for word in words]
+    if "W" in suffix:
+        words.reverse()
+    wire = b"".join(words)
+    values = {
+        "Energy_" + first: int.from_bytes(wire[:4]),
+        "Energy_" + second: int.from_bytes(wire[4:]),
+    }
+    assert reassemble_split_value(metadata, values) == raw
+    with pytest.raises(ValueError):
+        reassemble_split_value(metadata, {**values, "Energy_LO": True})
+
+
+def test_classic_cli_rejects_bad_source_without_replacing_target(tmp_path: Path) -> None:
+    source = tmp_path / "source.csv"
+    target = tmp_path / "target.ini"
+    header = "Modbus;Meter;Lab;Test;;;;;;;\r\n"
+    source.write_bytes((header + "1;3;100;U64;;Energy;;1;0;Wh;4\r\n").encode())
+    args = [sys.executable, "-m", "DefFileGenerator.webdynsun_ini", str(source), str(target)]
+    result = subprocess.run(args, capture_output=True, text=True, timeout=20)
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout)["diagnostics"][0]["code"] == "SPLIT64"
+    original = target.read_bytes()
+    assert verify_webdynsun_ini(target) == (True, [])
+    with pytest.raises(ValueError, match="differ"):
+        convert_sunpm_csv_to_webdynsun_ini(source, source)
+    source.write_bytes((header + "1;3;65533;U64;;Energy;;1;0;Wh;4\r\n").encode())
+    result = subprocess.run(args, capture_output=True, text=True, timeout=20)
+    assert result.returncode == 1
+    assert json.loads(result.stdout)["diagnostics"][0]["code"] == "SKIPPED"
+    assert target.read_bytes() == original
+
+
+def test_split_keeps_disabled_halves_and_avoids_existing_names() -> None:
+    rows = [
+        ["1", "3", "100", "U64", "", "Energy", "", "1", "0", "Wh", "0"],
+        ["2", "3", "104", "U16", "", "Energy_HI", "", "1", "0", "V", "4"],
+    ]
+    text, skipped = render_webdynsun_ini_from_rows(rows, split_64bit=True)
+    assert not skipped
+    assert "1;1;Energy_1_HI;5;2;1;;;1;0;;0" in text
+    assert "2;1;Energy_1_LO;5;2;3;;;1;0;;0" in text
+
+
+@pytest.mark.parametrize(
+    ("old", "bad"),
+    [
+        (";;\r\n", ";\r\n"),
+        (";V;4", ";V;4;"),
+        (";V;4", ";V;4\r\n1;1;Other;3;2;1;;;1;0;V;4"),
+        (";3;0;100", ";3;16;100"),
+        (";3;2;1;", ";5;2;1;"),
+        (";;;1;0;", ";;;NaN;0;"),
+        ("}\r\n", "\r\n"),
+        ("\r\n", "\n"),
+    ],
+)
+def test_classic_verify_refuses_malformed_tables(tmp_path: Path, old: str, bad: str) -> None:
+    text, _ = render_webdynsun_ini_from_rows(
+        [["1", "3", "100", "U16", "", "Voltage", "", "1", "0", "V", "4"]]
+    )
+    path = tmp_path / "bad.ini"
+    path.write_bytes(text.replace(old, bad, 1).encode())
+    valid, issues = verify_webdynsun_ini(path)
+    assert not valid and issues
+
+
+@pytest.mark.parametrize(
+    ("address", "dtype"),
+    [
+        ("100_-1", "STRING"),
+        ("100_3", "RAW"),
+        ("100_15_2", "BITS"),
+        ("100_f", "STRING"),
+        ("100_1", "U16"),
+        ("65533", "F64"),
+        ("100", "STR" + "1" * 5000),
+    ],
+)
+def test_invalid_classic_rows_produce_diagnostics(address: str, dtype: str) -> None:
+    diagnostics = []
+    _, skipped = render_webdynsun_ini_from_rows(
+        [["1", "3", address, dtype, "", "Example", "", "1", "0", "", "4"]],
+        split_64bit=True,
+        diagnostics=diagnostics,
+    )
+    assert len(skipped) == 1
+    assert diagnostics[0]["code"] == "SKIPPED" and diagnostics[0]["line"] == 2
 
 
 def test_classic_conversion_preserves_scale_and_offset_precision() -> None:
