@@ -287,6 +287,40 @@ class TestWebEdgeCases:
             assert response.status_code == 400
             assert "Failed to enrich definition file" in response.json()["detail"]
 
+    def test_convert_tagging_failure_is_not_reported_as_success(self, client: TestClient) -> None:
+        """The optional tagging stage is still a failed operation when requested."""
+        from unittest.mock import patch
+
+        csv_data = "Address,Name,Type\n10,Power,U16\n"
+        with patch(
+            "DefFileGenerator.knowledge_miner.enrich_definition_file",
+            side_effect=RuntimeError("Boom"),
+        ):
+            response = client.post(
+                "/api/convert",
+                files={"file": ("sample.csv", io.BytesIO(csv_data.encode()), "text/csv")},
+                data={"manufacturer": "Vendor", "model": "Meter", "tag": "true"},
+            )
+        assert response.status_code == 400
+        assert "Failed to enrich generated definition" in response.json()["detail"]
+
+    def test_convert_sunspec_failure_is_not_reported_as_success(self, client: TestClient) -> None:
+        """A requested SunSpec evaluation failure must fail the conversion request."""
+        from unittest.mock import patch
+
+        csv_data = "Address,Name,Type\n10,Power,U16\n"
+        with patch(
+            "DefFileGenerator.sunspec.SunSpecRelevanceEvaluator.evaluate",
+            side_effect=RuntimeError("Boom"),
+        ):
+            response = client.post(
+                "/api/convert",
+                files={"file": ("sample.csv", io.BytesIO(csv_data.encode()), "text/csv")},
+                data={"manufacturer": "Vendor", "model": "Meter", "tag": "false"},
+            )
+        assert response.status_code == 400
+        assert "SunSpec evaluation or generation failed" in response.json()["detail"]
+
     def test_audit_document_exception_handling(self, client: TestClient) -> None:
         from unittest.mock import patch
 

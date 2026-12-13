@@ -145,6 +145,37 @@ class TestWebEnhancedFeatures(unittest.TestCase):
         response = self.client.post("/api/definition/revalidate", json=payload)
         self.assertEqual(response.status_code, 400)
 
+    def test_definition_revalidate_tagging_failure_is_not_success(self):
+        """A requested revalidation enrichment failure must not certify the payload."""
+        from unittest.mock import patch
+
+        payload = {
+            "filename": "INV_TestVendor_SmartInverter.csv",
+            "category": "Inverter",
+            "registers": [
+                {
+                    "index": 1,
+                    "reg_type": "3",
+                    "address": 40001,
+                    "data_type": "U16",
+                    "name": "Grid Frequency",
+                    "tag": "F_AC",
+                    "factor": 0.01,
+                    "offset": 0.0,
+                    "unit": "Hz",
+                    "action": "4",
+                }
+            ],
+            "auto_tag": True,
+        }
+        with patch(
+            "DefFileGenerator.knowledge_miner.enrich_definition_file",
+            side_effect=RuntimeError("Boom"),
+        ):
+            response = self.client.post("/api/definition/revalidate", json=payload)
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("Failed to enrich definition", response.json()["detail"])
+
     def test_definition_revalidate_rejects_oversized_text_fields(self):
         """Verifies top-level and nested definition strings are bounded by the request schema."""
         base_payload = {

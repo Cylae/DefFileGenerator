@@ -924,8 +924,12 @@ def _convert_document(
             from DefFileGenerator.knowledge_miner import enrich_definition_file
 
             enrich_definition_file(output_path, output_path, equipment_type=category)
-        except Exception as e:
-            logger.warning("Auto-tagging warning for %s: %s", safe_filename, e)
+        except Exception:
+            logger.exception("Auto-tagging failed for %s", safe_filename)
+            raise HTTPException(
+                status_code=400,
+                detail="Failed to enrich generated definition with canonical tags.",
+            ) from None
 
     try:
         report = Generator().validate_csv_detailed(output_path, strict=True)
@@ -1002,24 +1006,36 @@ def _convert_document(
                         pics_doc=decision.pics_doc,
                         force_overwrite=True,
                     )
-                    if gen_res.is_valid and gen_res.output_path.exists():
-                        with open(gen_res.output_path, encoding="utf-8-sig") as sf:
-                            s_content = sf.read()
-                        s_preview = definition_preview(s_content, limit=200)
-                        sunspec_files.append(
-                            {
-                                "filename": gen_res.output_path.name,
-                                "register_count": gen_res.register_count,
-                                "is_valid": gen_res.is_valid,
-                                "preview": s_preview,
-                                "csv_content": s_content,
-                                "profile": tgt.profile.value,
-                                "topology": tgt.topology.value,
-                            }
+                    if not gen_res.is_valid or not gen_res.output_path.exists():
+                        detail = (
+                            "; ".join(gen_res.issues)
+                            or "SunSpec generation produced no valid output."
                         )
-        except Exception as e:
-            logger.warning("SunSpec conditional generation evaluation error: %s", e)
-            sunspec_reason = f"SunSpec evaluation exception: {e}"
+                        raise HTTPException(status_code=400, detail=detail)
+                    with open(gen_res.output_path, encoding="utf-8-sig") as sf:
+                        s_content = sf.read()
+                    s_preview = definition_preview(s_content, limit=200)
+                    sunspec_files.append(
+                        {
+                            "filename": gen_res.output_path.name,
+                            "register_count": gen_res.register_count,
+                            "is_valid": gen_res.is_valid,
+                            "preview": s_preview,
+                            "csv_content": s_content,
+                            "profile": tgt.profile.value,
+                            "topology": tgt.topology.value,
+                        }
+                    )
+        except HTTPException:
+            raise
+        except Exception:
+            logger.exception(
+                "SunSpec conditional generation evaluation failed for %s", safe_filename
+            )
+            raise HTTPException(
+                status_code=400,
+                detail="SunSpec evaluation or generation failed.",
+            ) from None
 
     return {
         "success": True,
@@ -2047,8 +2063,12 @@ def revalidate_definition(
                 enrich_definition_file(temp_file, temp_file, equipment_type=payload.category)
                 with open(temp_file, encoding="utf-8-sig") as f:
                     csv_content = f.read()
-            except Exception as e:
-                logger.warning("Auto-tagging during revalidation error: %s", e)
+            except Exception:
+                logger.exception("Auto-tagging during revalidation failed")
+                raise HTTPException(
+                    status_code=400,
+                    detail="Failed to enrich definition with canonical tags.",
+                ) from None
 
         from DefFileGenerator.production_governor import verify_file_pillars
 

@@ -54,3 +54,8 @@ Ruff failures, and rerun the quick gate on the resulting worktree.
 - `verify_webdynsun_ini` now enforces CRLF, exact request/variable field counts, positive contiguous indexes, valid function/enable codes, closed/non-empty tables, and variable span bounds.
 - CSV-to-INI conversion now fails atomically when no register is representable by the classic WebdynSun format.
 - Regression suite: `19 passed`; `scripts/validate_production.py`: `627/627 PASS`.
+
+## 2026-12-13 — Honest optional-stage outcomes
+
+- Requested Web auto-tagging and SunSpec evaluation/generation failures now abort with HTTP 400 instead of returning a successful conversion/revalidation response.
+- Regression suites: `54 passed` for Web extended/enhanced/lifecycle; the CLI deep suite remains green from the same validation wave.
