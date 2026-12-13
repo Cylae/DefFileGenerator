@@ -346,6 +346,10 @@ def convert_sunpm_csv_to_webdynsun_ini(csv_path: Path, ini_path: Path) -> tuple[
     if not data_rows:
         raise ValueError(f"WebdynSunPM source contains no registers: {csv_path}")
     content, skipped = render_webdynsun_ini_from_rows(data_rows)
+    if not re.search(r"(?:^|\r?\n)\d+;Req\d+;", content):
+        raise ValueError(
+            f"WebdynSunPM source contains no WebdynSun-compatible registers: {csv_path}"
+        )
     with staged_text_output(str(ini_path), encoding="utf-8") as fp:
         fp.write(content)
     from DefFileGenerator.versioning import sync_versioning_for_output
@@ -368,13 +372,28 @@ def verify_webdynsun_ini(ini_path: Path) -> tuple[bool, list[str]]:
     except UnicodeDecodeError as exc:
         return False, [f"{ini_path.name}: invalid UTF-8 ({exc})"]
 
+    # The gateway consumes CRLF text. Rejecting mixed/bare line endings keeps a
+    # file that is valid in a desktop editor from becoming ambiguous on-device.
+    if b"\n" in raw.replace(b"\r\n", b""):
+        issues.append(f"{ini_path.name}: contains bare LF line endings")
+    if b"\r" in raw.replace(b"\r\n", b""):
+        issues.append(f"{ini_path.name}: contains bare CR line endings")
+    if raw and not raw.endswith(b"\r\n"):
+        issues.append(f"{ini_path.name}: must end with CRLF")
+
     if "Modbus_RequestsTables={" not in text or "Modbus_VariablesTables={" not in text:
         issues.append(f"{ini_path.name}: missing Modbus_RequestsTables or Modbus_VariablesTables")
         return False, issues
 
     req_indices: set[int] = set()
+    var_indices: set[int] = set()
+    request_meta: dict[int, tuple[int, int]] = {}
+    request_rows = 0
+    variable_rows = 0
     in_req = False
     in_var = False
+    seen_req_table = False
+    seen_var_table = False
 
     for line_no, line in enumerate(text.splitlines(), start=1):
         s = line.strip()
@@ -382,30 +401,49 @@ def verify_webdynsun_ini(ini_path: Path) -> tuple[bool, list[str]]:
             continue
         if s.startswith("Modbus_RequestsTables="):
             in_req, in_var = True, False
+            seen_req_table = True
             continue
         if s.startswith("Modbus_VariablesTables="):
             in_req, in_var = False, True
+            seen_var_table = True
             continue
         if s == "}":
             in_req = in_var = False
             continue
 
+        if not in_req and not in_var:
+            issues.append(f"{ini_path.name}:{line_no}: content outside a table")
+            continue
+
         cols = s.split(";")
         if in_req:
-            if len(cols) < 8:
-                issues.append(f"{ini_path.name}:{line_no}: request row < 8 fields")
+            request_rows += 1
+            if len(cols) != 10:
+                issues.append(f"{ini_path.name}:{line_no}: request row must have 10 fields")
                 continue
             try:
                 r_idx = int(cols[0])
                 r_fc = int(cols[2])
+                r_write_fc = int(cols[3])
                 r_start = int(cols[4])
                 r_nb = int(cols[5])
+                r_read = int(cols[6])
+                r_write = int(cols[7])
             except ValueError:
                 issues.append(f"{ini_path.name}:{line_no}: non-integer request field")
                 continue
+            if r_idx <= 0 or r_idx in req_indices:
+                issues.append(
+                    f"{ini_path.name}:{line_no}: request indexes must be unique and positive"
+                )
             req_indices.add(r_idx)
-            if r_fc not in {0, 1, 2, 3, 4}:
+            request_meta[r_idx] = (r_start, r_nb)
+            if r_fc not in {1, 2, 3, 4}:
                 issues.append(f"{ini_path.name}:{line_no}: invalid read FC {r_fc}")
+            if r_write_fc not in {0, 5, 6, 15, 16}:
+                issues.append(f"{ini_path.name}:{line_no}: invalid write FC {r_write_fc}")
+            if r_read not in {1, 2} or r_write not in {1, 2}:
+                issues.append(f"{ini_path.name}:{line_no}: request enable flags must be 1 or 2")
             if not (0 <= r_start <= 65535):
                 issues.append(f"{ini_path.name}:{line_no}: startRegister {r_start} out of bounds")
             if not (1 <= r_nb <= MAX_WEBDYNSUN_REQUEST_REGS):
@@ -416,10 +454,12 @@ def verify_webdynsun_ini(ini_path: Path) -> tuple[bool, list[str]]:
             if r_start + r_nb > 65536:
                 issues.append(f"{ini_path.name}:{line_no}: request spans beyond the address space")
         elif in_var:
-            if len(cols) < 12:
-                issues.append(f"{ini_path.name}:{line_no}: variable row < 12 fields")
+            variable_rows += 1
+            if len(cols) != 12:
+                issues.append(f"{ini_path.name}:{line_no}: variable row must have 12 fields")
                 continue
             try:
+                v_idx = int(cols[0])
                 v_req = int(cols[1])
                 v_type = int(cols[3])
                 v_sign = int(cols[4])
@@ -427,6 +467,11 @@ def verify_webdynsun_ini(ini_path: Path) -> tuple[bool, list[str]]:
             except ValueError:
                 issues.append(f"{ini_path.name}:{line_no}: non-integer variable field")
                 continue
+            if v_idx <= 0 or v_idx in var_indices:
+                issues.append(
+                    f"{ini_path.name}:{line_no}: variable indexes must be unique and positive"
+                )
+            var_indices.add(v_idx)
             if v_req not in req_indices:
                 issues.append(f"{ini_path.name}:{line_no}: unknown varReqIndex {v_req}")
             if v_type not in range(1, 11):
@@ -435,7 +480,27 @@ def verify_webdynsun_ini(ini_path: Path) -> tuple[bool, list[str]]:
                 issues.append(f"{ini_path.name}:{line_no}: invalid varSigned {v_sign}")
             if v_pos < 1:
                 issues.append(f"{ini_path.name}:{line_no}: invalid varPosition {v_pos}")
+            if v_req in request_meta:
+                _, req_count = request_meta[v_req]
+                max_position = req_count * 16 if v_type == 1 else req_count
+                if v_pos > max_position:
+                    issues.append(
+                        f"{ini_path.name}:{line_no}: varPosition {v_pos} exceeds request span"
+                    )
             if cols[11].strip() not in _VALID_SUN_ACTIONS:
                 issues.append(f"{ini_path.name}:{line_no}: invalid varAction '{cols[11]}'")
+
+    if not seen_req_table or not seen_var_table:
+        issues.append(f"{ini_path.name}: both Modbus tables are required")
+    if in_req or in_var:
+        issues.append(f"{ini_path.name}: table is not closed")
+    if request_rows == 0:
+        issues.append(f"{ini_path.name}: request table contains no rows")
+    if variable_rows == 0:
+        issues.append(f"{ini_path.name}: variable table contains no rows")
+    if req_indices and req_indices != set(range(1, max(req_indices) + 1)):
+        issues.append(f"{ini_path.name}: request indexes must be contiguous from 1")
+    if var_indices and var_indices != set(range(1, max(var_indices) + 1)):
+        issues.append(f"{ini_path.name}: variable indexes must be contiguous from 1")
 
     return len(issues) == 0, issues

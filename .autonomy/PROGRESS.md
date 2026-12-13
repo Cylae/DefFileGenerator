@@ -48,3 +48,9 @@ Ruff failures, and rerun the quick gate on the resulting worktree.
 - CLI and library batch conversion now cap workers at `16` and reject more than `4096` supported input files.
 - Targeted acceptance: `105 passed` across batch/Web/lifecycle/regression suites; Ruff and `git diff --check` passed.
 - These changes do not alter production CSV/INI artifacts.
+
+## 2026-12-13 — Strict WebdynSun INI boundary
+
+- `verify_webdynsun_ini` now enforces CRLF, exact request/variable field counts, positive contiguous indexes, valid function/enable codes, closed/non-empty tables, and variable span bounds.
+- CSV-to-INI conversion now fails atomically when no register is representable by the classic WebdynSun format.
+- Regression suite: `19 passed`; `scripts/validate_production.py`: `627/627 PASS`.

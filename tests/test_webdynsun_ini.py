@@ -222,6 +222,39 @@ class TestWebdynSunIni(unittest.TestCase):
             self.assertFalse(ok)
             self.assertGreaterEqual(len(issues), 4)
 
+    def test_verify_rejects_empty_lf_and_noncontiguous_tables(self) -> None:
+        """Malformed hand-edited INI files must not certify as gateway-ready."""
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "strict_bad.ini"
+            bad.write_bytes(
+                b"Modbus_RequestsTables={\n"
+                b"2;Req2;3;0;100;1;1;2;;\n"
+                b"}\n"
+                b"Modbus_VariablesTables={\n"
+                b"2;2;Var;3;2;1;;;1;0;;4\n"
+                b"}\n"
+            )
+            ok, issues = verify_webdynsun_ini(bad)
+
+        self.assertFalse(ok)
+        self.assertTrue(any("bare LF" in issue for issue in issues))
+        self.assertTrue(any("contiguous" in issue for issue in issues))
+
+    def test_convert_rejects_csv_with_no_classic_representable_rows(self) -> None:
+        """A CSV containing only unsupported types must not produce an empty successful INI."""
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "unsupported.csv"
+            target = Path(tmp) / "unsupported.ini"
+            source.write_text(
+                "Modbus;Inverter;Vendor;Model;;;;;;;\r\n1;3;100;U64;;Energy;;;;;4\r\n",
+                encoding="utf-8",
+                newline="",
+            )
+            target.write_bytes(b"previous")
+            with pytest.raises(ValueError, match="no WebdynSun-compatible registers"):
+                convert_sunpm_csv_to_webdynsun_ini(source, target)
+            self.assertEqual(target.read_bytes(), b"previous")
+
     def test_convert_csv_to_ini_roundtrip(self) -> None:
         """Verify atomic CSV -> INI export passes verify_webdynsun_ini with CRLF and no BOM."""
         with tempfile.TemporaryDirectory() as tmp:
