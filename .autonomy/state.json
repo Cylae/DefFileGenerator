@@ -38,10 +38,11 @@
       "bandit_baseline": "PASS",
       "frontend_contracts": "PASS",
       "repo_hygiene": "PASS",
-      "quick_gate": "PASS"
+      "quick_gate": "PASS",
+      "full_gate": "FAIL_4_CHINT_TESTS_BEFORE_FIX"
     }
   },
   "active_agents": [],
   "retry_counts": {},
-  "last_gatekeeper_exit": 0
+  "last_gatekeeper_exit": 1
 }

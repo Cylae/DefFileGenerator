@@ -20,3 +20,17 @@ Ruff failures, and rerun the quick gate on the resulting worktree.
 - Removed the dead duplicate `audit_repo_hygiene` definition while retaining the staged/index-aware implementation.
 - Ruff formatted six files and sorted the `generate_from_wdn_share.py` import block.
 - No production CSV/INI or source archive files were modified.
+
+## 2026-12-13 — Parallel audit findings
+
+- Security audit: Bandit and existing targeted tests passed, but the audit reproduced unbounded JSON/parser inputs, permissive mutation exposure, per-file restore replacement, and success reporting after optional-stage failures.
+- Domain audit: `scripts/validate_production.py` passed for `627/627` CSV/INI pairs; separate strict probes found catalog metadata drift, 824 overlap alerts across 20 files, permissive CSV/INI semantics, a write-action default for incomplete inputs, SunSpec gating gaps, and 1493 classic-INI-unrepresentable rows.
+- Each reproducible finding was appended to `.autonomy/backlog.json` as a distinct remediation task. None is marked verified.
+
+## 2026-12-13 — Chint catalog reconciliation
+
+- The full gate before reconciliation was `EXECUTED_FAIL`: 4 tests failed, 3560 passed, 9 skipped, coverage 75.26%.
+- The canonical Chint DTSU666 CSV/INI pair was reconciled with the already-recorded catalog and `VERSIONS.json` bytes.
+- Focused regression tests: `4 passed`.
+- `scripts/validate_production.py`: `627/627` PASS.
+- `scripts/dev_actions.py catalog`: `24` catalog tests passed, `627` pairs, `137` manufacturers, `360` manifest documents, 0 hygiene violations.
