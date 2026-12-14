@@ -6,6 +6,8 @@
 
 The catalog contains 180,663 CSV rows across 627 definitions. All 1,254 files matched the SHA-256 values in their range ledgers. Rebuilding every Classic file in memory with the compatibility renderer produced identical bytes. The paired catalog regression checks those properties, including the size and row count in the index.
 
+The additional isolated generation check ran twice for 71 vendor outputs across ABB, Carlo Gavazzi, Huawei, Kaco and Sungrow. Each pass produced the same bytes and passed all five format checks. These are vendor outputs before range consolidation.
+
 **Classic coverage.** The compatibility renderer omits 1,493 rows in 99 files. These include 753 I64, 707 U64, 26 U64_B, 2 U64_W, 3 IP and 2 MAC entries. Keep the published files for existing installations. To export paired counters into a separate file, use the command below. It rejects incomplete conversions and layouts that cannot be represented faithfully. Read both unsigned halves together. Use the embedded metadata and the Python helpers `read_split_metadata` and `reassemble_split_value` before applying the original factor and offset once.
 
 **Review before deployment.** The semantic audit also raised 824 overlap warnings and 8 legacy tag warnings across 24 files. An overlapping range may describe another view of a register. Check the function code, bit range and device revision against the manufacturer table. Do not shift all subsequent addresses to silence a warning.
@@ -13,6 +15,8 @@ The catalog contains 180,663 CSV rows across 627 definitions. All 1,254 files ma
 ## Français
 
 Les 627 définitions contiennent 180 663 lignes de données CSV. Les empreintes SHA-256 des 1 254 fichiers correspondent aux historiques de gamme. La régénération en mémoire des INI historiques reproduit exactement les octets publiés. Le test de cohérence vérifie aussi les tailles et les nombres de lignes de l’index.
+
+Un contrôle complémentaire a généré deux fois 71 sorties ABB, Carlo Gavazzi, Huawei, Kaco et Sungrow dans un dossier temporaire. Les octets sont identiques et les cinq contrôles de format passent. Ces sorties précèdent la consolidation par gamme.
 
 **Couverture Classic.** Dans 99 fichiers, la conversion historique omet 1 493 lignes, dont 753 I64, 707 U64, 26 U64_B, 2 U64_W, 3 IP et 2 MAC. Pour conserver la compatibilité des installations, les INI publiés restent inchangés. La première commande ci-dessous crée une sortie distincte et refuse les conversions incomplètes ou impossibles à représenter fidèlement. Lisez les deux moitiés non signées dans la même requête. Utilisez les métadonnées intégrées avec `read_split_metadata` puis `reassemble_split_value`. Appliquez le facteur et le décalage une seule fois après reconstruction.
 

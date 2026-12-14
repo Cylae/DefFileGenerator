@@ -10,3 +10,6 @@
 - A complete audit of 180,663 rows at revision 04b90f28 took 27.488 s. With per-audit caching it took 9.449 s on the same machine. Both reported zero errors, 832 warnings and 36,705 informational messages. Single runs are sensitive to machine load.
 - Reproduced 23 initial integration failures. Fixed offset validation, batch collisions and worker limits, disabled placeholder handling and download parity. Independent review identified JSON bank conflicts, precision loss, unsupported Classic layouts and final ledger synchronization. The follow-up parser, API, Classic, corpus and batch selection passed 190 tests. Two compatibility failures in the first full suite led to stricter handling of duplicate supplied tags and restoration of the helper signature.
 - [Bilingual manuals](docs/index.md) and [verification procedure](docs/verification.md).
+
+- The first cold invocation stopped because a CSV change was still pending. The next cold pass revealed that the FoxESS manual uses N/A for a gain that does not apply. Explicit N/A now emits a diagnostic, while zero and non-finite divisors remain errors.
+- Read-only SHA-256 verification matched all 360 manifest documents across 57 manufacturers. No source or knowledge dataset refresh was needed.

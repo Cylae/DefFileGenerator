@@ -1,7 +1,7 @@
 {
   "phase": "EXECUTED_FAIL",
   "branch": "autonomy/verified-hardening",
-  "commit": "33847e81da568785f1240714e45670836cfbcefc",
+  "commit": "3b236c3d0d0ef1836fae9f1a4488d65fb9455999",
   "assignments": {
     "web": "wt/auto-web",
     "modbus": "wt/auto-modbus",
@@ -20,6 +20,11 @@
     "docs/adr/0001-verification.md"
   ],
   "retries": {
-    "repair-cc5d3599b34f": 1
+    "repair-cc5d3599b34f": 1,
+    "repair-8641a770a8ce": 1,
+    "repair-f43d5af4e69d": 1,
+    "repair-900faa87d604": 1,
+    "repair-f606ca48241e": 1,
+    "repair-7bc2f17a8bbf": 1
   }
 }

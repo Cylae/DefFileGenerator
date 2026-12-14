@@ -104,7 +104,7 @@ def enqueue(tasks: list[JSON], finding: str) -> None:
     if task is None:
         task = dict(
             id=key,
-            title=finding,
+            title=finding[:240],
             depends_on=[],
             owner_agent="remediation",
             acceptance_cmd=COLD,

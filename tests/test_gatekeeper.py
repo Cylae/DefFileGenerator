@@ -91,3 +91,11 @@ def test_stale_commit_cannot_authorize_done(gate, monkeypatch):
     assert gate.Run("clean-room").execute() == 1
     assert not (gate.HERE / "DONE.json").exists()
     assert gate.read(gate.HERE / "backlog.json")[-1]["status"] == "BLOCKED"
+
+
+def test_large_failure_titles_are_bounded_and_distinguishable(gate):
+    tasks = gate.ordered(gate.read(gate.HERE / "backlog.json"))
+    for suffix in ("a", "b"):
+        gate.enqueue(tasks, "oversized" * 5000 + suffix)
+    issues = [t for t in tasks if t["title"].startswith("oversizedoversized")]
+    assert len(issues) == 2 and all(len(t["title"]) <= 240 for t in issues)

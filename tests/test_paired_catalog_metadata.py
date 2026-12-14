@@ -63,3 +63,32 @@ def test_every_catalog_pair_matches_ledger_and_classic_renderer():
         )
         content, _ = render_webdynsun_ini_from_rows(rows)
         assert content.encode("utf-8") == target.read_bytes(), target
+
+
+def test_vendor_meters_and_inverters_regenerate_in_isolation(tmp_path, monkeypatch):
+    from DefFileGenerator.production_governor import verify_file_pillars
+    from DefFileGenerator.vendors.abb import AbbDefinitionsEngine
+    from DefFileGenerator.vendors.carlogavazzi import CarloGavazziDefinitionsEngine
+    from DefFileGenerator.vendors.huawei import HuaweiDefinitionsEngine
+    from DefFileGenerator.vendors.kaco import KacoDefinitionsEngine
+    from DefFileGenerator.vendors.sungrow import SungrowDefinitionsEngine
+
+    monkeypatch.delenv("ENABLE_NETWORK_SHARE_TESTS", raising=False)
+    for engine in (
+        AbbDefinitionsEngine,
+        CarloGavazziDefinitionsEngine,
+        HuaweiDefinitionsEngine,
+        KacoDefinitionsEngine,
+        SungrowDefinitionsEngine,
+    ):
+        target = tmp_path / engine.__name__
+        paths = engine.generate_all(Path(__file__).resolve().parents[1], output_root=target)
+        assert paths
+        snapshots = {model: path.read_bytes() for model, path in paths.items()}
+        regenerated = engine.generate_all(Path(__file__).resolve().parents[1], output_root=target)
+        assert set(regenerated) == set(paths)
+        for model, path in regenerated.items():
+            assert path.is_relative_to(target)
+            assert path.read_bytes() == snapshots[model]
+            valid, issues = verify_file_pillars(path, strict_crlf=True)
+            assert valid, (path.name, issues)

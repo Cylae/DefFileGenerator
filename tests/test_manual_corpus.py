@@ -167,6 +167,7 @@ def test_json_fc_and_zero_factor_are_preserved(tmp_path: Path) -> None:
         (".json", b'{"registers":[{"address":10,"name":"A"},', ExtractionError),
         (".xml", b'<!DOCTYPE m [<!ENTITY x "x">]><m>&x;</m>', DTDForbidden),
     ],
+    ids=["broken-utf8", "embedded-nul", "oversized-field", "broken-json", "forbidden-dtd"],
 )
 def test_corrupt_manual_never_replaces_previous_output(
     tmp_path: Path, suffix: str, data: bytes, error: type[Exception]

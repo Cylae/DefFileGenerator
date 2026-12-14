@@ -556,3 +556,14 @@ def test_malformed_scaling_is_not_replaced_by_unity():
     for factor in ("NaN", "1/0", "1e-9999", "oops"):
         with pytest.raises(ExtractionError):
             list(Extractor().map_and_clean([[{"Address": 1, "Name": "Meter", "Factor": factor}]]))
+
+
+def test_explicit_not_applicable_gain_is_reported():
+    parser = Extractor()
+    parser.diagnostics = []
+    [row] = parser.map_and_clean([[{"Address": 0, "Name": "Serial", "Type": "U16", "Gain": "N/A"}]])
+    assert row["Address"] == "0"
+    assert any(
+        event["field"] == "Gain" and event["code"] == "NOT_APPLICABLE"
+        for event in parser.diagnostics
+    )

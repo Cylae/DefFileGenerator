@@ -40,7 +40,12 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from DefFileGenerator.def_gen import Generator, GeneratorConfig, peek_generator, run_generator  # noqa: E402
+from DefFileGenerator.def_gen import (  # noqa: E402
+    Generator,
+    GeneratorConfig,
+    peek_generator,
+    run_generator,
+)
 from DefFileGenerator.extractor import Extractor  # noqa: E402
 from DefFileGenerator.io_utils import staged_text_output  # noqa: E402
 from DefFileGenerator.knowledge_miner import auto_fix_definition_file  # noqa: E402

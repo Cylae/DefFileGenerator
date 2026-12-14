@@ -2418,6 +2418,11 @@ class Extractor:
                         f"{addr} shifted by {address_offset} to {new_row['Address']}",
                     )
 
+                if str(new_row.get("Gain", "")).strip().casefold() == "n/a":
+                    self._report(
+                        line, "NOT_APPLICABLE", "Gain", "No gain specified for this register"
+                    )
+                    new_row["Gain"] = ""
                 for numeric_field in ("Gain", "Offset", "ScaleFactor", "Factor"):
                     number = new_row.get(numeric_field)
                     if number is None or not str(number).strip():

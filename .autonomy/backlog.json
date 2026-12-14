@@ -18,6 +18,51 @@
     "status": "FAILED"
   },
   {
+    "id": "repair-8641a770a8ce",
+    "title": "Full verification",
+    "depends_on": [],
+    "owner_agent": "remediation",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 1,
+    "status": "FAILED"
+  },
+  {
+    "id": "repair-f43d5af4e69d",
+    "title": "Ruff Lint",
+    "depends_on": [],
+    "owner_agent": "remediation",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 1,
+    "status": "FAILED"
+  },
+  {
+    "id": "repair-900faa87d604",
+    "title": "Pytest Full + Coverage",
+    "depends_on": [],
+    "owner_agent": "remediation",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 1,
+    "status": "FAILED"
+  },
+  {
+    "id": "repair-f606ca48241e",
+    "title": "test_100_equipements_battery::test_live_extraction_foxess_industrial_pdf",
+    "depends_on": [],
+    "owner_agent": "remediation",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 1,
+    "status": "FAILED"
+  },
+  {
+    "id": "repair-7bc2f17a8bbf",
+    "title": "test_manual_corpus::test_corrupt_manual_never_replaces_previous_output[oversized-field] exceeded the Windows environment limit",
+    "depends_on": [],
+    "owner_agent": "remediation",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 1,
+    "status": "FAILED"
+  },
+  {
     "id": "control",
     "title": "Check DAG, atomic evidence, hooks, failure handling and CI",
     "depends_on": [
@@ -262,7 +307,12 @@
       "batch",
       "performance",
       "web-state",
-      "repair-cc5d3599b34f"
+      "repair-cc5d3599b34f",
+      "repair-8641a770a8ce",
+      "repair-f43d5af4e69d",
+      "repair-900faa87d604",
+      "repair-f606ca48241e",
+      "repair-7bc2f17a8bbf"
     ],
     "owner_agent": "qa",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
