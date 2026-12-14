@@ -43,7 +43,7 @@
   },
   {
     "id": "catalog",
-    "title": "Restore Chint and FoxESS CSV and INI pairs, verify hashes and index",
+    "title": "Verify 627 generated pairs, version hashes and byte-identical Classic rendering",
     "depends_on": [
       "inventory"
     ],
@@ -87,14 +87,14 @@
   },
   {
     "id": "docs",
-    "title": "Verify developer guide, ADRs, changelog and links",
+    "title": "Check English and French documentation, ADRs and catalog audit",
     "depends_on": [
       "inventory"
     ],
     "owner_agent": "architecture",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "PENDING"
+    "status": "IN_PROGRESS"
   },
   {
     "id": "performance",
@@ -131,7 +131,7 @@
   },
   {
     "id": "batch",
-    "title": "Protect prior batch outputs, reject filename collisions and bound scheduling",
+    "title": "Bound workers, reject collisions and update final version ledgers",
     "depends_on": [
       "golden"
     ],
@@ -153,14 +153,14 @@
   },
   {
     "id": "mapping",
-    "title": "Resolve JSON aliases and Modbus Address headers consistently",
+    "title": "Verify late JSON aliases, register banks and non-finite numeric rejection",
     "depends_on": [
       "corpus"
     ],
     "owner_agent": "parser",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "PENDING"
+    "status": "IN_PROGRESS"
   },
   {
     "id": "web-input",
@@ -171,7 +171,7 @@
     "owner_agent": "web",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "PENDING"
+    "status": "IN_PROGRESS"
   },
   {
     "id": "web-output",
@@ -182,7 +182,7 @@
     "owner_agent": "web",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "PENDING"
+    "status": "IN_PROGRESS"
   },
   {
     "id": "web-state",
@@ -204,7 +204,7 @@
     "owner_agent": "modbus",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "PENDING"
+    "status": "IN_PROGRESS"
   },
   {
     "id": "spans",
@@ -215,7 +215,7 @@
     "owner_agent": "modbus",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "PENDING"
+    "status": "IN_PROGRESS"
   },
   {
     "id": "diagnostics",
@@ -226,7 +226,7 @@
     "owner_agent": "cli",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "PENDING"
+    "status": "IN_PROGRESS"
   },
   {
     "id": "release",

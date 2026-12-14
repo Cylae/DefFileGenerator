@@ -1,7 +1,7 @@
 {
-  "phase": "Implement and verify domain, parser, CLI and web changes",
-  "branch": "autonomy/hardening-and-evolution",
-  "commit": "e140cd114889ad883cb74a5575d70796a73f5320",
+  "phase": "Integrated verification",
+  "branch": "autonomy/verified-hardening",
+  "commit": "4f311fc6f572069623e2866bc66adec2fa2b72e6",
   "assignments": {
     "web": "wt/auto-web",
     "modbus": "wt/auto-modbus",

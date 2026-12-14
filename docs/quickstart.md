@@ -1,5 +1,7 @@
 # Quick Start Cheatsheet & CLI Reference
 
+[Français](fr/quickstart.md) · [Diagnostics and verification](verification.md) · [Classic compatibility](catalog-audit.md)
+
 <p align="center">
   <a href="../README.md"><b>README</b></a> •
   <a href="input-format.md"><b>Input Formats</b></a> •
@@ -21,7 +23,7 @@ deffilegen run register_map.xlsx \
   -o huawei_definition.csv
 ```
 
-Supported input formats include **PDF, Excel (`.xlsx`, `.xlsm`, `.xltx`, `.xltm`), CSV, XML, and JSON**.
+Supported input formats include **PDF, Excel (`.xlsx`, `.xlsm`, `.xltx`, `.xltm`), CSV, TSV, delimited TXT, XML, and JSON**.
 
 ### 🔄 Multi-File Batch Conversion
 

@@ -13,6 +13,11 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+- Added a loopback Modbus lab, real Studio upload and browser checks, a synthetic document corpus and a locked verification environment.
+- Added JSON diagnostics, bounded batch conversion and explicit paired Classic counter exports. See [catalog compatibility](docs/catalog-audit.md).
+- Added [English and French guides](docs/index.md) covering document intake, gateway output and verification.
+
+
 ### Added
 - **Wave 1 Engineering Upgrades (`ACT-01`..`ACT-04` — Web Studio, Desktop GUI & Strict Typing)**:
   - **Interactive Wiring Diagram Viewer (`ACT-01`)**: Added `/api/wiring/plates`, `/api/wiring/image/{kind}/{image_name}` (strict PNG allowlist + path containment), and `/api/library/{filename}/wiring`, surfaced in the Web Studio Library Inspector **Wiring Diagram** sub-tab with matching HD CAD plates and native `<dialog closedby="any">` fullscreen zoom lightbox.

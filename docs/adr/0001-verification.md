@@ -9,3 +9,11 @@ An executable registry owns all command arguments. Test names and backlog entrie
 ## Catalog compatibility
 
 The last two CSV renames at `917b5b89` broke lookup by canonical filename, two INI pairs and the production index. Restore the names recorded by the version ledgers. Preserve the current Chint labels and register values. Reinstate six decimal places and the matching SunPM tags from the prior register map. Leave address 16424 untagged because its description indicates energy, while the older tag indicated instantaneous current. Regenerate the Classic companion and update the ledger and catalog. The short filenames from that commit are superseded by `MET_Chint_DTSU666_Generic.csv` and `INV_FoxESS_P3_H3_Pro_Generic.csv`.
+
+## Field and identity compatibility
+
+An initial carriage return or line feed before a formula now becomes a space. The old sanitizer preserved that physical record separator behind the apostrophe. The two regression checks require both a literal apostrophe and exactly one line. The downloaded Chint file must match every catalog byte, including the model DTSU666. The Generic suffix identifies the filename variant. Explicit duplicate tags still fail strict generation. Missing identifiers receive deterministic suffixes.
+
+## Compatibilité des champs et des identifiants
+
+Un retour chariot ou un saut de ligne initial devant une formule devient une espace. Les contrôles exigent à la fois une apostrophe et une seule ligne physique. Le téléchargement Chint doit reproduire chaque octet du catalogue. Le modèle est DTSU666 et le suffixe Generic désigne la variante du fichier. Deux tags explicites identiques font échouer la génération stricte. Les identifiants manquants reçoivent des suffixes déterministes.

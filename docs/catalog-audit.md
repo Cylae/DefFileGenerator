@@ -1,0 +1,151 @@
+# Catalog audit · Audit du catalogue
+
+[Documentation](index.md) · 2026-12-14
+
+## English
+
+The catalog contains 180,663 CSV rows across 627 definitions. All 1,254 files matched the SHA-256 values in their range ledgers. Rebuilding every Classic file in memory with the compatibility renderer produced identical bytes. The paired catalog regression checks those properties, including the size and row count in the index.
+
+**Classic coverage.** The compatibility renderer omits 1,493 rows in 99 files. These include 753 I64, 707 U64, 26 U64_B, 2 U64_W, 3 IP and 2 MAC entries. Keep the published files for existing installations. To export paired counters into a separate file, use the command below. It rejects incomplete conversions and layouts that cannot be represented faithfully. Read both unsigned halves together. Use the embedded metadata and the Python helpers `read_split_metadata` and `reassemble_split_value` before applying the original factor and offset once.
+
+**Review before deployment.** The semantic audit also raised 824 overlap warnings and 8 legacy tag warnings across 24 files. An overlapping range may describe another view of a register. Check the function code, bit range and device revision against the manufacturer table. Do not shift all subsequent addresses to silence a warning.
+
+## Français
+
+Les 627 définitions contiennent 180 663 lignes de données CSV. Les empreintes SHA-256 des 1 254 fichiers correspondent aux historiques de gamme. La régénération en mémoire des INI historiques reproduit exactement les octets publiés. Le test de cohérence vérifie aussi les tailles et les nombres de lignes de l’index.
+
+**Couverture Classic.** Dans 99 fichiers, la conversion historique omet 1 493 lignes, dont 753 I64, 707 U64, 26 U64_B, 2 U64_W, 3 IP et 2 MAC. Pour conserver la compatibilité des installations, les INI publiés restent inchangés. La première commande ci-dessous crée une sortie distincte et refuse les conversions incomplètes ou impossibles à représenter fidèlement. Lisez les deux moitiés non signées dans la même requête. Utilisez les métadonnées intégrées avec `read_split_metadata` puis `reassemble_split_value`. Appliquez le facteur et le décalage une seule fois après reconstruction.
+
+**Points à vérifier.** L’audit sémantique relève aussi 824 chevauchements et 8 anciens tags dans 24 fichiers. Une plage commune peut correspondre à deux vues d’une même mesure. Contrôlez le code fonction, les bits concernés et la révision du matériel avec la table constructeur avant toute modification.
+
+## Commands · Commandes
+
+```sh
+python -m DefFileGenerator.webdynsun_ini meter.csv meter-paired.ini
+python -m DefFileGenerator.main audit production --json > audit.json
+python -m pytest -p no:cacheprovider tests/test_paired_catalog_metadata.py
+```
+
+## Model details · Détail par modèle
+
+| CSV | Classic omissions / Lignes omises | Overlaps / Chevauchements | Legacy tags / Anciens tags |
+|---|---:|---:|---:|
+| [INV_ABB_LM1_SunSpec_Generic.csv](../production/ABB/LM1_SunSpec/WebdynSunPM/INV_ABB_LM1_SunSpec_Generic.csv) | 6 | 0 | 0 |
+| [INV_ABB_PVS-30-TL_Generic.csv](../production/ABB/PVS-30-TL/WebdynSunPM/INV_ABB_PVS-30-TL_Generic.csv) | 6 | 0 | 0 |
+| [INV_ABB_Velux_SunSpec_Generic.csv](../production/ABB/Velux_SunSpec/WebdynSunPM/INV_ABB_Velux_SunSpec_Generic.csv) | 6 | 0 | 0 |
+| [MET_ABB_B21_B23_B24_Generic.csv](../production/ABB/B21_B23_B24/WebdynSunPM/MET_ABB_B21_B23_B24_Generic.csv) | 60 | 0 | 0 |
+| [MET_AEberle_14178-PM_MODBUS_Generic.csv](../production/AEberle/14178-PM_MODBUS/WebdynSunPM/MET_AEberle_14178-PM_MODBUS_Generic.csv) | 30 | 0 | 0 |
+| [INV_AnswerDrives_Inverter_Generic.csv](../production/AnswerDrives/Inverter/WebdynSunPM/INV_AnswerDrives_Inverter_Generic.csv) | 0 | 82 | 0 |
+| [INV_AnswerDrives_Solargate_Generic.csv](../production/AnswerDrives/Solargate/WebdynSunPM/INV_AnswerDrives_Solargate_Generic.csv) | 0 | 82 | 0 |
+| [BAT_Atmoce_MC-MG_Generic.csv](../production/Atmoce/MC-MG/WebdynSunPM/BAT_Atmoce_MC-MG_Generic.csv) | 5 | 0 | 0 |
+| [COM_Atmoce_Gateway_V1.2_Generic.csv](../production/Atmoce/Gateway_V1.2/WebdynSunPM/COM_Atmoce_Gateway_V1.2_Generic.csv) | 5 | 0 | 0 |
+| [COM_Atmoce_MC100_MC100-T_Generic.csv](../production/Atmoce/MC100_MC100-T/WebdynSunPM/COM_Atmoce_MC100_MC100-T_Generic.csv) | 5 | 0 | 0 |
+| [MET_CarloGavazzi_EM11x_ET11x_Generic.csv](../production/CarloGavazzi/EM11x_ET11x/WebdynSunPM/MET_CarloGavazzi_EM11x_ET11x_Generic.csv) | 4 | 0 | 0 |
+| [MET_CarloGavazzi_EM24_EM300_Generic.csv](../production/CarloGavazzi/EM24_EM300/WebdynSunPM/MET_CarloGavazzi_EM24_EM300_Generic.csv) | 11 | 0 | 0 |
+| [MET_CarloGavazzi_EM3xx_ET3xx_Generic.csv](../production/CarloGavazzi/EM3xx_ET3xx/WebdynSunPM/MET_CarloGavazzi_EM3xx_ET3xx_Generic.csv) | 4 | 0 | 0 |
+| [MET_CarloGavazzi_EM530_EM540_Generic.csv](../production/CarloGavazzi/EM530_EM540/WebdynSunPM/MET_CarloGavazzi_EM530_EM540_Generic.csv) | 11 | 0 | 0 |
+| [MET_CarloGavazzi_WM20_Generic.csv](../production/CarloGavazzi/WM20/WebdynSunPM/MET_CarloGavazzi_WM20_Generic.csv) | 9 | 0 | 0 |
+| [INV_Delta_1043_Ur_Generic.csv](../production/Delta/1043_Ur/WebdynSunPM/INV_Delta_1043_Ur_Generic.csv) | 6 | 0 | 0 |
+| [INV_Delta_2962CASTELSOLTISNERATPM_Delta_Generic.csv](../production/Delta/2962CASTELSOLTISNERATPM_Delta/WebdynSunPM/INV_Delta_2962CASTELSOLTISNERATPM_Delta_Generic.csv) | 6 | 0 | 0 |
+| [INV_Delta_6409FORSANS_SunSpec_Generic.csv](../production/Delta/6409FORSANS_SunSpec/WebdynSunPM/INV_Delta_6409FORSANS_SunSpec_Generic.csv) | 6 | 0 | 0 |
+| [INV_Delta_866LABATJ173PM_Delta_Generic.csv](../production/Delta/866LABATJ173PM_Delta/WebdynSunPM/INV_Delta_866LABATJ173PM_Delta_Generic.csv) | 6 | 0 | 0 |
+| [INV_Delta_MARKET_SunSpec_Generic.csv](../production/Delta/MARKET_SunSpec/WebdynSunPM/INV_Delta_MARKET_SunSpec_Generic.csv) | 6 | 0 | 0 |
+| [INV_Delta_MODBUS_DELTA_Generic.csv](../production/Delta/MODBUS_DELTA/WebdynSunPM/INV_Delta_MODBUS_DELTA_Generic.csv) | 6 | 0 | 0 |
+| [INV_Delta_Sunspec_Generic.csv](../production/Delta/Sunspec/WebdynSunPM/INV_Delta_Sunspec_Generic.csv) | 6 | 0 | 0 |
+| [INV_Delta_SunSpec_Inverter_Generic.csv](../production/Delta/SunSpec_Inverter/WebdynSunPM/INV_Delta_SunSpec_Inverter_Generic.csv) | 6 | 0 | 0 |
+| [BAT_Dyness_DH_Series_Generic.csv](../production/Dyness/DH_Series/WebdynSunPM/BAT_Dyness_DH_Series_Generic.csv) | 0 | 0 | 1 |
+| [INV_Efacec_PV250HE_PV375HE_Generic.csv](../production/Efacec/PV250HE_PV375HE/WebdynSunPM/INV_Efacec_PV250HE_PV375HE_Generic.csv) | 0 | 53 | 0 |
+| [MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.csv](../production/Eflex4u/OTMETRIC_EFLEX4U/WebdynSunPM/MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.csv) | 145 | 0 | 0 |
+| [MET_Emu_EMUELECTRONIC_EMUPROFESSIONAL_Generic.csv](../production/Emu/EMUELECTRONIC_EMUPROFESSIONAL/WebdynSunPM/MET_Emu_EMUELECTRONIC_EMUPROFESSIONAL_Generic.csv) | 60 | 0 | 0 |
+| [MET_Emu_PROFESIONNAL-II_Generic.csv](../production/Emu/PROFESIONNAL-II/WebdynSunPM/MET_Emu_PROFESIONNAL-II_Generic.csv) | 164 | 0 | 0 |
+| [BAT_FoxESS_G_MAX_Generic.csv](../production/FoxESS/G_MAX/WebdynSunPM/BAT_FoxESS_G_MAX_Generic.csv) | 0 | 5 | 3 |
+| [INV_FoxESS_P3_H3_Pro_Generic.csv](../production/FoxESS/P3_H3_Pro/WebdynSunPM/INV_FoxESS_P3_H3_Pro_Generic.csv) | 0 | 25 | 0 |
+| [INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv](../production/FoxESS/R_V_H3plus_GmaxPlus/WebdynSunPM/INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv) | 1 | 0 | 0 |
+| [INV_Fronius_ECO_Series_Generic.csv](../production/Fronius/ECO_Series/WebdynSunPM/INV_Fronius_ECO_Series_Generic.csv) | 6 | 0 | 0 |
+| [INV_Fronius_Symo_Primo_Gen24_Generic.csv](../production/Fronius/Symo_Primo_Gen24/WebdynSunPM/INV_Fronius_Symo_Primo_Gen24_Generic.csv) | 18 | 0 | 0 |
+| [INV_Fronius_Tauro_ECO_Generic.csv](../production/Fronius/Tauro_ECO/WebdynSunPM/INV_Fronius_Tauro_ECO_Generic.csv) | 12 | 0 | 0 |
+| [INV_Fronius_Tauro_Inverter_Generic.csv](../production/Fronius/Tauro_Inverter/WebdynSunPM/INV_Fronius_Tauro_Inverter_Generic.csv) | 6 | 0 | 0 |
+| [INV_Fronius_Verto_Inverter_Generic.csv](../production/Fronius/Verto_Inverter/WebdynSunPM/INV_Fronius_Verto_Inverter_Generic.csv) | 6 | 0 | 0 |
+| [OTH_Fronius_Argeno_Register_Generic.csv](../production/Fronius/Argeno_Register/WebdynSunPM/OTH_Fronius_Argeno_Register_Generic.csv) | 44 | 0 | 0 |
+| [INV_GoodWe_ES_EM_Generic.csv](../production/GoodWe/ES_EM/WebdynSunPM/INV_GoodWe_ES_EM_Generic.csv) | 1 | 0 | 0 |
+| [INV_GoodWe_ET_EH_Generic.csv](../production/GoodWe/ET_EH/WebdynSunPM/INV_GoodWe_ET_EH_Generic.csv) | 12 | 0 | 0 |
+| [INV_Greenheiss_GH-I_Style_Generic.csv](../production/Greenheiss/GH-I_Style/WebdynSunPM/INV_Greenheiss_GH-I_Style_Generic.csv) | 2 | 0 | 0 |
+| [INV_Greenheiss_GH-IT_3-4-9M_Generic.csv](../production/Greenheiss/GH-IT_3-4-9M/WebdynSunPM/INV_Greenheiss_GH-IT_3-4-9M_Generic.csv) | 3 | 0 | 0 |
+| [INV_Growatt_W_Growatt_Generic.csv](../production/Growatt/W_Growatt/WebdynSunPM/INV_Growatt_W_Growatt_Generic.csv) | 0 | 2 | 0 |
+| [COM_Hoymiles_GENERIC_Generic.csv](../production/Hoymiles/GENERIC/WebdynSunPM/COM_Hoymiles_GENERIC_Generic.csv) | 2 | 0 | 0 |
+| [INV_Hoymiles_MICRO_Generic.csv](../production/Hoymiles/MICRO/WebdynSunPM/INV_Hoymiles_MICRO_Generic.csv) | 2 | 0 | 0 |
+| [COM_Huawei_SL3000_Generic.csv](../production/Huawei/SL3000/WebdynSunPM/COM_Huawei_SL3000_Generic.csv) | 1 | 0 | 0 |
+| [INV_Huawei_364233-A_Generic.csv](../production/Huawei/364233-A/WebdynSunPM/INV_Huawei_364233-A_Generic.csv) | 0 | 3 | 0 |
+| [INV_Huawei_364233-A_noBF_Generic.csv](../production/Huawei/364233-A_noBF/WebdynSunPM/INV_Huawei_364233-A_noBF_Generic.csv) | 0 | 3 | 0 |
+| [INV_Huawei_81012141820_Generic.csv](../production/Huawei/81012141820/WebdynSunPM/INV_Huawei_81012141820_Generic.csv) | 0 | 4 | 0 |
+| [INV_Huawei_Modbus_364233-A_Generic.csv](../production/Huawei/Modbus_364233-A/WebdynSunPM/INV_Huawei_Modbus_364233-A_Generic.csv) | 0 | 3 | 0 |
+| [INV_Huawei_MODBUS_60-HV_Generic.csv](../production/Huawei/MODBUS_60-HV/WebdynSunPM/INV_Huawei_MODBUS_60-HV_Generic.csv) | 0 | 4 | 0 |
+| [INV_Huawei_MODBUS_81012141820_Generic.csv](../production/Huawei/MODBUS_81012141820/WebdynSunPM/INV_Huawei_MODBUS_81012141820_Generic.csv) | 0 | 4 | 0 |
+| [INV_Huawei_SmartLogger_Generic.csv](../production/Huawei/SmartLogger/WebdynSunPM/INV_Huawei_SmartLogger_Generic.csv) | 7 | 0 | 0 |
+| [INV_Huawei_SUN2000_Generic.csv](../production/Huawei/SUN2000/WebdynSunPM/INV_Huawei_SUN2000_Generic.csv) | 0 | 15 | 0 |
+| [MET_Huawei_Power_Generic.csv](../production/Huawei/Power/WebdynSunPM/MET_Huawei_Power_Generic.csv) | 6 | 0 | 0 |
+| [OTH_Huawei_60-HV_Generic.csv](../production/Huawei/60-HV/WebdynSunPM/OTH_Huawei_60-HV_Generic.csv) | 0 | 4 | 0 |
+| [INV_Hyxi_100-120K_Generic.csv](../production/Hyxi/100-120K/WebdynSunPM/INV_Hyxi_100-120K_Generic.csv) | 1 | 0 | 0 |
+| [INV_Hyxi_8-50K_Generic.csv](../production/Hyxi/8-50K/WebdynSunPM/INV_Hyxi_8-50K_Generic.csv) | 1 | 0 | 0 |
+| [INV_Ingeteam_Modbus_PowerBlock_Generic.csv](../production/Ingeteam/Modbus_PowerBlock/WebdynSunPM/INV_Ingeteam_Modbus_PowerBlock_Generic.csv) | 0 | 1 | 0 |
+| [OTH_Ingeteam_MODBUS_INGETEAM_Generic.csv](../production/Ingeteam/MODBUS_INGETEAM/WebdynSunPM/OTH_Ingeteam_MODBUS_INGETEAM_Generic.csv) | 0 | 8 | 0 |
+| [MET_Janitza_UMG604PRO_COMPLET_Generic.csv](../production/Janitza/UMG604PRO_COMPLET/WebdynSunPM/MET_Janitza_UMG604PRO_COMPLET_Generic.csv) | 16 | 0 | 0 |
+| [INV_Kaco_95308-LOGNON_SunSpec_Generic.csv](../production/Kaco/95308-LOGNON_SunSpec/WebdynSunPM/INV_Kaco_95308-LOGNON_SunSpec_Generic.csv) | 6 | 0 | 0 |
+| [INV_Kaco_97636-CARTOUX_SunSpec_Generic.csv](../production/Kaco/97636-CARTOUX_SunSpec/WebdynSunPM/INV_Kaco_97636-CARTOUX_SunSpec_Generic.csv) | 6 | 0 | 0 |
+| [INV_Kaco_blueplanet_100_Generic.csv](../production/Kaco/blueplanet_100/WebdynSunPM/INV_Kaco_blueplanet_100_Generic.csv) | 6 | 0 | 0 |
+| [INV_Kaco_blueplanet_125_Generic.csv](../production/Kaco/blueplanet_125/WebdynSunPM/INV_Kaco_blueplanet_125_Generic.csv) | 6 | 0 | 0 |
+| [INV_Kaco_blueplanet_15.0_Generic.csv](../production/Kaco/blueplanet_15.0/WebdynSunPM/INV_Kaco_blueplanet_15.0_Generic.csv) | 6 | 0 | 0 |
+| [INV_Kaco_blueplanet_50.0_Generic.csv](../production/Kaco/blueplanet_50.0/WebdynSunPM/INV_Kaco_blueplanet_50.0_Generic.csv) | 6 | 0 | 0 |
+| [INV_Kaco_CHAZE_SunSpec_Generic.csv](../production/Kaco/CHAZE_SunSpec/WebdynSunPM/INV_Kaco_CHAZE_SunSpec_Generic.csv) | 6 | 0 | 0 |
+| [INV_Kaco_CHRISTIAENS_SunSpec_Generic.csv](../production/Kaco/CHRISTIAENS_SunSpec/WebdynSunPM/INV_Kaco_CHRISTIAENS_SunSpec_Generic.csv) | 6 | 0 | 0 |
+| [INV_Kaco_GOUSSARD_SunSpec_Generic.csv](../production/Kaco/GOUSSARD_SunSpec/WebdynSunPM/INV_Kaco_GOUSSARD_SunSpec_Generic.csv) | 6 | 0 | 0 |
+| [INV_Kaco_MOURLON_SunSpec_Generic.csv](../production/Kaco/MOURLON_SunSpec/WebdynSunPM/INV_Kaco_MOURLON_SunSpec_Generic.csv) | 6 | 0 | 0 |
+| [INV_Kaco_Powador_60.0_Generic.csv](../production/Kaco/Powador_60.0/WebdynSunPM/INV_Kaco_Powador_60.0_Generic.csv) | 6 | 0 | 0 |
+| [INV_Kaco_SunSpec_inverter_Generic.csv](../production/Kaco/SunSpec_inverter/WebdynSunPM/INV_Kaco_SunSpec_inverter_Generic.csv) | 6 | 0 | 0 |
+| [MET_Lettel_MAP4_345M_Generic.csv](../production/Lettel/MAP4_345M/WebdynSunPM/MET_Lettel_MAP4_345M_Generic.csv) | 1 | 0 | 0 |
+| [MET_Lettel_MCX4-34_Generic.csv](../production/Lettel/MCX4-34/WebdynSunPM/MET_Lettel_MCX4-34_Generic.csv) | 37 | 0 | 0 |
+| [MET_Lettel_MCX4_34V_Generic.csv](../production/Lettel/MCX4_34V/WebdynSunPM/MET_Lettel_MCX4_34V_Generic.csv) | 37 | 0 | 0 |
+| [MET_Lettel_W_Lettel_Generic.csv](../production/Lettel/W_Lettel/WebdynSunPM/MET_Lettel_W_Lettel_Generic.csv) | 37 | 0 | 0 |
+| [OTH_Monichek_CombinerBox_Generic.csv](../production/Monichek/CombinerBox/WebdynSunPM/OTH_Monichek_CombinerBox_Generic.csv) | 0 | 4 | 0 |
+| [MET_Polier_MTROGMOD_Generic.csv](../production/Polier/MTROGMOD/WebdynSunPM/MET_Polier_MTROGMOD_Generic.csv) | 40 | 0 | 0 |
+| [INV_Refusol_GENERIC_Generic.csv](../production/Refusol/Generic/WebdynSunPM/INV_Refusol_GENERIC_Generic.csv) | 11 | 0 | 0 |
+| [OTH_Refusol_REFU-Modbus_Protocol_Generic.csv](../production/Refusol/REFU-Modbus_Protocol/WebdynSunPM/OTH_Refusol_REFU-Modbus_Protocol_Generic.csv) | 1 | 0 | 0 |
+| [MET_Saci_MDL3-MID_M1DL3T-MID_Generic.csv](../production/Saci/MDL3-MID_M1DL3T-MID/WebdynSunPM/MET_Saci_MDL3-MID_M1DL3T-MID_Generic.csv) | 2 | 0 | 0 |
+| [MET_Schneider_Generic_Generic.csv](../production/Schneider/Generic/WebdynSunPM/MET_Schneider_Generic_Generic.csv) | 33 | 0 | 0 |
+| [MET_Schneider_IEM2050_Generic.csv](../production/Schneider/IEM2050/WebdynSunPM/MET_Schneider_IEM2050_Generic.csv) | 19 | 0 | 0 |
+| [MET_Schneider_iEM3400_3500_Generic.csv](../production/Schneider/iEM3400_3500/WebdynSunPM/MET_Schneider_iEM3400_3500_Generic.csv) | 30 | 0 | 0 |
+| [MET_Schneider_PM5xxx_Series_Generic.csv](../production/Schneider/PM5xxx_Series/WebdynSunPM/MET_Schneider_PM5xxx_Series_Generic.csv) | 51 | 0 | 0 |
+| [MET_Schneider_PM820_SERM_Generic.csv](../production/Schneider/PM820_SERM/WebdynSunPM/MET_Schneider_PM820_SERM_Generic.csv) | 4 | 0 | 0 |
+| [MET_Schneider_PMC_Generic.csv](../production/Schneider/PMC/WebdynSunPM/MET_Schneider_PMC_Generic.csv) | 33 | 0 | 0 |
+| [OTH_Schneider_ION9000_Modbus_Generic.csv](../production/Schneider/ION9000_Modbus/WebdynSunPM/OTH_Schneider_ION9000_Modbus_Generic.csv) | 100 | 0 | 0 |
+| [OTH_Schneider_PM8000_Modbus_Generic.csv](../production/Schneider/PM8000_Modbus/WebdynSunPM/OTH_Schneider_PM8000_Modbus_Generic.csv) | 100 | 0 | 0 |
+| [OTH_Schneider_SE_EVSE_Generic.csv](../production/Schneider/SE_EVSE/WebdynSunPM/OTH_Schneider_SE_EVSE_Generic.csv) | 2 | 0 | 0 |
+| [INV_Siemens_GAMESA_Proteus_Generic.csv](../production/Siemens/GAMESA_Proteus/WebdynSunPM/INV_Siemens_GAMESA_Proteus_Generic.csv) | 5 | 468 | 0 |
+| [OTH_Siemens_DCMonitor_Monichek_Generic.csv](../production/Siemens/DCMonitor_Monichek/WebdynSunPM/OTH_Siemens_DCMonitor_Monichek_Generic.csv) | 0 | 4 | 0 |
+| [INV_Sigenergy_Generic_Generic.csv](../production/Sigenergy/Generic/WebdynSunPM/INV_Sigenergy_Generic_Generic.csv) | 2 | 0 | 0 |
+| [COM_SMA_ClusterController_Generic.csv](../production/SMA/ClusterController/WebdynSunPM/COM_SMA_ClusterController_Generic.csv) | 5 | 0 | 0 |
+| [COM_SMA_ComGateway_Generic.csv](../production/SMA/ComGateway/WebdynSunPM/COM_SMA_ComGateway_Generic.csv) | 5 | 0 | 0 |
+| [COM_SMA_DataManager_M_Generic.csv](../production/SMA/DataManager_M/WebdynSunPM/COM_SMA_DataManager_M_Generic.csv) | 5 | 0 | 0 |
+| [INV_SMA_Generic_Generic.csv](../production/SMA/Generic/WebdynSunPM/INV_SMA_Generic_Generic.csv) | 14 | 0 | 1 |
+| [INV_SMA_Sunny_Boy_Generic.csv](../production/SMA/Sunny_Boy/WebdynSunPM/INV_SMA_Sunny_Boy_Generic.csv) | 4 | 0 | 0 |
+| [INV_SMA_Sunny_Central_Generic.csv](../production/SMA/SUNNY_CENTRAL/WebdynSunPM/INV_SMA_Sunny_Central_Generic.csv) | 4 | 0 | 0 |
+| [INV_SMA_Sunny_Central_Storage_Generic.csv](../production/SMA/Sunny_Central_Storage/WebdynSunPM/INV_SMA_Sunny_Central_Storage_Generic.csv) | 6 | 0 | 0 |
+| [INV_SMA_Sunny_Tripower_Core1_Generic.csv](../production/SMA/Sunny_Tripower_Core1/WebdynSunPM/INV_SMA_Sunny_Tripower_Core1_Generic.csv) | 4 | 0 | 0 |
+| [INV_SMA_Sunny_Tripower_Core2_Generic.csv](../production/SMA/Sunny_Tripower_Core2/WebdynSunPM/INV_SMA_Sunny_Tripower_Core2_Generic.csv) | 10 | 0 | 0 |
+| [INV_SMA_Sunny_Tripower_Generic.csv](../production/SMA/Sunny_Tripower/WebdynSunPM/INV_SMA_Sunny_Tripower_Generic.csv) | 24 | 0 | 2 |
+| [INV_SMA_Sunny_Tripower_SHP_Generic.csv](../production/SMA/Sunny_Tripower_SHP/WebdynSunPM/INV_SMA_Sunny_Tripower_SHP_Generic.csv) | 10 | 0 | 0 |
+| [INV_SMA_Sunny_Tripower_X_Generic.csv](../production/SMA/Sunny_Tripower_X/WebdynSunPM/INV_SMA_Sunny_Tripower_X_Generic.csv) | 13 | 0 | 0 |
+| [INV_SMA_SunnyIsland_Generic.csv](../production/SMA/SunnyIsland/WebdynSunPM/INV_SMA_SunnyIsland_Generic.csv) | 5 | 0 | 0 |
+| [INV_SMA_Webbox_Generic.csv](../production/SMA/Webbox/WebdynSunPM/INV_SMA_Webbox_Generic.csv) | 11 | 0 | 1 |
+| [MET_SMA_Energy_Generic.csv](../production/SMA/Energy/WebdynSunPM/MET_SMA_Energy_Generic.csv) | 5 | 0 | 0 |
+| [MET_Socomec_Countis_E2x_Generic.csv](../production/Socomec/Countis_E2x/WebdynSunPM/MET_Socomec_Countis_E2x_Generic.csv) | 1 | 0 | 0 |
+| [MET_Socomec_Countis_E5x_Generic.csv](../production/Socomec/Countis_E5x/WebdynSunPM/MET_Socomec_Countis_E5x_Generic.csv) | 1 | 0 | 0 |
+| [MET_Socomec_Diris_A_Generic.csv](../production/Socomec/Diris_A/WebdynSunPM/MET_Socomec_Diris_A_Generic.csv) | 1 | 0 | 0 |
+| [INV_SofarSolar_GENERIC_Generic.csv](../production/SofarSolar/GENERIC/WebdynSunPM/INV_SofarSolar_GENERIC_Generic.csv) | 2 | 0 | 0 |
+| [INV_SofarSolar_HYD_G3_Generic.csv](../production/SofarSolar/HYD_G3/WebdynSunPM/INV_SofarSolar_HYD_G3_Generic.csv) | 2 | 0 | 0 |
+| [INV_SofarSolar_HYDG3_Generic.csv](../production/SofarSolar/HYDG3/WebdynSunPM/INV_SofarSolar_HYDG3_Generic.csv) | 2 | 0 | 0 |
+| [INV_SofarSolar_Modbus_Generic.csv](../production/SofarSolar/Modbus/WebdynSunPM/INV_SofarSolar_Modbus_Generic.csv) | 10 | 0 | 0 |
+| [INV_SofarSolar_SOFAR_Modbus_Generic.csv](../production/SofarSolar/SOFAR_Modbus/WebdynSunPM/INV_SofarSolar_SOFAR_Modbus_Generic.csv) | 1 | 0 | 0 |
+| [INV_SolaX_EMS1000-PRO_Generic.csv](../production/SolaX/EMS1000-PRO/WebdynSunPM/INV_SolaX_EMS1000-PRO_Generic.csv) | 4 | 0 | 0 |
+| [SEN_Thies_Wind_Transmitter_Generic.csv](../production/Thies/Wind_Transmitter/WebdynSunPM/SEN_Thies_Wind_Transmitter_Generic.csv) | 1 | 0 | 0 |
+| [OTH_Webdyn_Sens_IO_Generic.csv](../production/Webdyn/Sens_IO/WebdynSunPM/OTH_Webdyn_Sens_IO_Generic.csv) | 0 | 50 | 0 |

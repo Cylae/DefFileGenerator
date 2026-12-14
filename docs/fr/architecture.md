@@ -1,0 +1,40 @@
+# Architecture de DefFileGenerator
+
+[English](../architecture.md) · [Développement](development.md) · [Sécurité](security.md) · [Intégration continue](ci-workflows.md)
+
+DefFileGenerator transforme une table de registres Modbus en une définition CSV pour WebdynSunPM. Le convertisseur Classic produit ensuite un fichier INI pour les valeurs prises en charge. La CLI, l’application de bureau et le Studio web partagent les mêmes composants de conversion.
+
+## Du manuel au catalogue
+
+1. Relever le constructeur, le modèle, la révision du matériel et le micrologiciel dans le document local ou dans [l’archive](../../sources/README.md).
+2. Extraire les tables, reconnaître les en-têtes et normaliser les lignes. Les modules propres à un constructeur appliquent les conventions de ses équipements. Le parcours [de découverte](discovery-specification.md) possède son propre modèle intermédiaire.
+3. Contrôler les adresses, la largeur des valeurs et les coefficients, puis écrire les définitions dans un répertoire de travail. La CLI peut écrire directement à l’emplacement demandé.
+4. Comparer les résultats au protocole du modèle. Après revue, publier la paire CSV et INI accompagnée de son historique dans le [catalogue](../../production/README.md).
+5. Le Studio lit le catalogue et expose les entrées via `/api/library`. Chaque sélection associe une bibliothèque et un chemin relatif pour distinguer les fichiers homonymes. Le catalogue sert aussi à constituer les lots de livraison.
+
+## Où intervenir
+
+| Responsabilité | Modules |
+|---|---|
+| Commandes et interfaces | [CLI](../../DefFileGenerator/main.py), [bureau](../../DefFileGenerator/gui.py), [API](../../web/app.py), [page du Studio](../../web/static/index.html) |
+| Lecture des documents | [Extracteur](../../DefFileGenerator/extractor.py), [Excel](../../DefFileGenerator/excel_modbus_extractor.py), [PDF](../../DefFileGenerator/pdf_parser.py) |
+| Types, adresses, coefficients et écriture CSV | [Générateur](../../DefFileGenerator/def_gen.py) |
+| Attribution des tags et règles par constructeur | [Connaissances](../../DefFileGenerator/knowledge_miner.py), [modules constructeurs](../../DefFileGenerator/vendors/) |
+| Requêtes et variables Classic | [Convertisseur INI](../../DefFileGenerator/webdynsun_ini.py) |
+| Évaluation des profils et lecture des classeurs PICS | [SunSpec](../../DefFileGenerator/sunspec/) |
+| Contrôle du catalogue et consolidation par gamme | [Règles de production](../../DefFileGenerator/production_governor.py), [consolidation](../../DefFileGenerator/range_consolidator.py) |
+| Résolution des chemins et versions | [Arborescence](../../DefFileGenerator/project_layout.py), [registres de versions](../../DefFileGenerator/versioning.py), [instantanés](../../DefFileGenerator/version_manager.py) |
+
+## Provenance et stockage
+
+Chaque manuel a une seule copie dans `sources/<Constructeur>/`. Son empreinte SHA-256 figure dans `sources/MANIFEST.json`. [L’index des sources](../../production/SOURCES.md) permet à plusieurs gammes de partager le même manuel. Conserver cette archive et la bibliothèque réseau en lecture seule pendant les contrôles.
+
+Chaque dossier `production/<Constructeur>/<Gamme>/` regroupe le CSV sous `WebdynSunPM/`, le fichier de même nom de base sous `WebdynSun/` et `VERSIONS.json`. Ce dernier consigne les empreintes et les versions successives. Les gammes `Legacy_*` sont exclues de la publication. La commande `python scripts/generate_definitions_catalog.py --production` reconstruit les index de production après une modification validée.
+
+Les commandes `deffilegen commit`, `history`, `diff` et `restore` gèrent les instantanés locaux dans `definitions_history/`. Le stockage identifie les contenus par empreinte. Choisir `restore --dry-run` avant une restauration. Les exemples réutilisables résident dans `examples/`, les tests dans `tests/` et les planches publiées dans `docs/images/`. Conserver hors Git les rapports de travail, les caches, les schémas générés par gamme et les gros jeux d’essai temporaires.
+
+## Vérification avant diffusion
+
+Exécuter `python scripts/validate_production.py`. Le contrôle porte sur l’encodage, les fins de ligne, les onze colonnes, l’indexation et la cohérence des champs, ainsi que sur les compagnons INI et les versions. Classic regroupe les lectures contiguës jusqu’à 32 unités. Une valeur individuelle peut demander davantage. La requête reste limitée à 125 unités et sa dernière adresse ne peut dépasser 65 535.
+
+Examiner les lignes omises pendant la conversion Classic. Le mode de découpage 64 bits représente une valeur par deux moitiés de 32 bits. Le consommateur doit les recomposer selon le type et l’ordre des mots. Vérifier également l’unité, le facteur et la base d’adressage sur le modèle réel avant diffusion. Les essais de boucle locale vérifient les échanges avec un simulateur.

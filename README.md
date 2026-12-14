@@ -1,5 +1,7 @@
 # WebdynSunPM DefFileGenerator & Documentation Parser
 
+[Français](README.fr.md) · [English and French manuals](docs/index.md) · [Catalog audit](docs/catalog-audit.md)
+
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/Platform-Windows%2011%20%7C%20Linux%20%7C%20macOS-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Platforms" />

@@ -1,5 +1,7 @@
 # Developer Guidelines & Engineering Practices
 
+[Français](fr/development.md) · [Cold verification](verification.md) · [Documentation](index.md)
+
 <p align="center">
   <a href="../README.md"><b>README</b></a> •
   <a href="quickstart.md"><b>Quickstart</b></a> •
