@@ -13,6 +13,7 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+- Fixed `web/app.py` formatting regression on `main`, unified library path containment across inspect/wiring/companion-ini/bundle helpers, switched vendor CSV writers (`classic`, `goodwe`, `sma`, `x7`) to atomic `staged_text_output`, and removed 3 duplicate legacy tags from `FoxESS/G_MAX`.
 - Keep nonzero sub-micro coefficients such as 1e-07 when six decimal places would erase the measurement. Reject zero gain divisors. Studio reports unsupported rows in the preview issues.
 
 - Added a loopback Modbus lab, real Studio upload and browser checks, a synthetic document corpus and a locked verification environment.

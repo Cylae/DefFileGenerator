@@ -292,6 +292,19 @@
     "evidence": "test_def_gen"
   },
   {
+    "id": "web-containment",
+    "title": "Enforce uniform library path containment and fix CI formatting on web/app.py",
+    "depends_on": [
+      "web-input",
+      "web-output"
+    ],
+    "owner_agent": "web",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "VERIFIED",
+    "evidence": "test_web_api"
+  },
+  {
     "id": "diagnostics",
     "title": "Record generation, offset, conversion and rejection events",
     "depends_on": [
@@ -304,19 +317,6 @@
     "evidence": "test_cli"
   },
   {
-    "id": "web-containment",
-    "title": "Enforce uniform library path containment and fix CI formatting on web/app.py",
-    "depends_on": [
-      "web-input",
-      "web-output"
-    ],
-    "owner_agent": "web",
-    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
-    "retries": 0,
-    "status": "IN_PROGRESS",
-    "evidence": "test_web_api"
-  },
-  {
     "id": "vendor-atomicity",
     "title": "Switch vendor CSV writers to atomic staged_text_output and clean FoxESS G_MAX legacy tags",
     "depends_on": [
@@ -326,7 +326,7 @@
     "owner_agent": "modbus",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS",
+    "status": "VERIFIED",
     "evidence": "test_audit_wave2_regressions"
   },
   {
@@ -366,7 +366,7 @@
     "owner_agent": "qa",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "PENDING",
+    "status": "VERIFIED",
     "evidence": "test_gatekeeper"
   }
 ]

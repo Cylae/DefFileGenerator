@@ -1,133 +1,133 @@
 {
   "mode": "clean-room",
-  "log": ".autonomy/logs/clean-room-1797222863241058000.log",
+  "log": ".autonomy/logs/clean-room-1797253972241081000.log",
   "status": "EXECUTED_PASS",
   "gates": [
     {
       "name": "Locked dependencies",
       "exit_code": 0,
-      "seconds": 18.62
+      "seconds": 21.08
     },
     {
       "name": "sdist to wheel",
       "exit_code": 0,
-      "seconds": 6.05
+      "seconds": 4.53
     },
     {
       "name": "Install wheel",
       "exit_code": 0,
-      "seconds": 0.61
+      "seconds": 0.58
     },
     {
       "name": "Dependency integrity",
       "exit_code": 0,
-      "seconds": 0.34
+      "seconds": 0.31
     },
     {
       "name": "Installed CLI",
       "exit_code": 0,
-      "seconds": 3.0
+      "seconds": 1.25
     },
     {
       "name": "Installed conversion",
       "exit_code": 0,
-      "seconds": 0.8
+      "seconds": 1.45
     },
     {
       "name": "Installed validation",
       "exit_code": 0,
-      "seconds": 0.64
+      "seconds": 1.27
     },
     {
       "name": "Documentation",
       "exit_code": 0,
-      "seconds": 3.75
+      "seconds": 4.69
     },
     {
       "name": "Gatekeeper lint",
       "exit_code": 0,
-      "seconds": 0.38
+      "seconds": 0.3
     },
     {
       "name": "Full verification",
       "exit_code": 0,
-      "seconds": 440.66
+      "seconds": 751.95
     }
   ],
-  "commit": "8381987b810000424292abbd51d6a09fe09fefac",
-  "branch": "autonomy/verified-hardening",
-  "wheel_sha256": "77b6cbfe48db8c2024dc726d38550b4c9bd12618a85e0967e0370cbf4bf19cba",
+  "commit": "64c2540b7803a383b06dcdc58141f78f39aad427",
+  "branch": "autonomy/hardening-evolution-v2",
+  "wheel_sha256": "b1948f5fd0d20d04631e0900d4ac8aa74601d9a6d4cddea60dbfe9b2c2cd1838",
   "checks": [
     {
       "name": "CLI Version",
       "passed": true,
-      "duration_s": 0.6879999999655411,
+      "duration_s": 1.0780000000377186,
       "detail": "PASS"
     },
     {
       "name": "Repo Hygiene",
       "passed": true,
-      "duration_s": 4.25,
+      "duration_s": 4.780999999959022,
       "detail": "PASS"
     },
     {
       "name": "Web DOM Parity",
       "passed": true,
-      "duration_s": 0.10899999999674037,
+      "duration_s": 0.0940000000409782,
       "detail": "PASS"
     },
     {
       "name": "Frontend JS Contracts",
       "passed": true,
-      "duration_s": 0.18700000003445894,
+      "duration_s": 0.17199999996228144,
       "detail": "PASS"
     },
     {
       "name": "Ruff Lint",
       "passed": true,
-      "duration_s": 0.17199999996228144,
+      "duration_s": 0.14100000000325963,
       "detail": "PASS"
     },
     {
       "name": "Ruff Format",
       "passed": true,
-      "duration_s": 0.18800000002374873,
+      "duration_s": 0.125,
       "detail": "PASS"
     },
     {
       "name": "Mypy Typecheck",
       "passed": true,
-      "duration_s": 11.875,
+      "duration_s": 11.312000000034459,
       "detail": "PASS"
     },
     {
       "name": "Bandit Security",
       "passed": true,
-      "duration_s": 4.2810000000172295,
+      "duration_s": 3.937999999965541,
       "detail": "PASS"
     },
     {
       "name": "UV Lock Check",
       "passed": true,
-      "duration_s": 0.2809999999590218,
+      "duration_s": 0.23399999999674037,
       "detail": "PASS"
     },
     {
       "name": "Production 5 Pillars",
       "passed": true,
-      "duration_s": 4.0310000000172295,
+      "duration_s": 4.2810000000172295,
       "detail": "PASS"
     },
     {
       "name": "Wheel Packaging",
       "passed": true,
-      "duration_s": 1.6570000000065193,
+      "duration_s": 1.9059999999590218,
       "detail": "PASS (def_file_generator-0.5.0-py3-none-any.whl)"
     },
     {
       "name": "Pytest Full + Coverage",
       "passed": true,
-      "duration_s": 411.655999999959,
+      "duration_s": 721.9839999999967,
       "detail": "PASS"
     }
   ],
@@ -141,7 +141,7 @@
     "test_adversarial_security": 8,
     "test_answer_drives_solargate": 6,
     "test_api_contracts": 8,
-    "test_audit_wave2_regressions": 12,
+    "test_audit_wave2_regressions": 13,
     "test_autonomous_hardening": 7,
     "test_batch_cli": 26,
     "test_batch_parser": 11,
@@ -270,7 +270,7 @@
     "test_wave8_hardening": 9,
     "test_wave9_hardening": 6,
     "test_web": 13,
-    "test_web_api": 35,
+    "test_web_api": 36,
     "test_web_catalog_cache": 14,
     "test_web_complete_harmony": 13,
     "test_web_complete_lifecycle": 14,
@@ -284,25 +284,25 @@
     "test_webdynsun_ini": 50,
     "test_x7_definitions": 8
   },
-  "passed": 3749,
+  "passed": 3751,
   "skipped": 7,
   "failed_tests": [],
   "coverage": {
-    "covered_lines": 13859,
-    "num_statements": 16330,
-    "percent_covered": 82.13329879996547,
+    "covered_lines": 13951,
+    "num_statements": 16348,
+    "percent_covered": 82.48663101604278,
     "percent_covered_display": "82",
-    "missing_lines": 2471,
+    "missing_lines": 2397,
     "excluded_lines": 0,
-    "percent_statements_covered": 84.8683404776485,
+    "percent_statements_covered": 85.33765598238317,
     "percent_statements_covered_display": "85",
-    "num_branches": 6836,
-    "num_partial_branches": 878,
-    "covered_branches": 5168,
-    "missing_branches": 1668,
-    "percent_branches_covered": 75.59976594499707,
+    "num_branches": 6840,
+    "num_partial_branches": 884,
+    "covered_branches": 5176,
+    "missing_branches": 1664,
+    "percent_branches_covered": 75.67251461988305,
     "percent_branches_covered_display": "76"
   },
   "failures": [],
-  "timestamp": "2026-12-14T04:42:22.551251+00:00"
+  "timestamp": "2026-12-14T13:26:04.816784+00:00"
 }
