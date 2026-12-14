@@ -2115,25 +2115,29 @@ def revalidate_definition(
     csv_content = buf.getvalue()
 
     with tempfile.TemporaryDirectory() as temp_dir:
-        temp_file = os.path.join(temp_dir, safe_filename)
-        with open(temp_file, "wb") as f:
+        temp_dir_real = os.path.realpath(temp_dir)
+        temp_file_real = os.path.realpath(os.path.join(temp_dir_real, safe_filename))
+        if os.path.commonpath([temp_dir_real, temp_file_real]) != temp_dir_real:
+            raise HTTPException(status_code=400, detail="Invalid filename provided.")
+
+        with open(temp_file_real, "wb") as f:
             f.write(csv_content.encode("utf-8"))
 
         if payload.auto_tag:
             try:
                 from DefFileGenerator.knowledge_miner import enrich_definition_file
 
-                enrich_definition_file(temp_file, temp_file, equipment_type=payload.category)
-                with open(temp_file, encoding="utf-8-sig", newline="") as f:
+                enrich_definition_file(temp_file_real, temp_file_real, equipment_type=payload.category)
+                with open(temp_file_real, encoding="utf-8-sig", newline="") as f:
                     csv_content = f.read()
             except Exception as e:
                 logger.warning("Auto-tagging during revalidation error: %s", e)
 
         from DefFileGenerator.production_governor import verify_file_pillars
 
-        pillars_valid, pillar_issues = verify_file_pillars(Path(temp_file))
+        pillars_valid, pillar_issues = verify_file_pillars(Path(temp_file_real))
 
-        report = Generator().validate_csv_detailed(temp_file, strict=True, strict_overlap=True)
+        report = Generator().validate_csv_detailed(temp_file_real, strict=True, strict_overlap=True)
         preview_rows = definition_preview(csv_content, limit=500)
 
         pillars_status = _classify_pillar_issues(pillar_issues)
