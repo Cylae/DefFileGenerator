@@ -332,3 +332,32 @@ def test_edit_coefficient_retains_small_measurements():
     assert float(_edit_coefficient("1e-8", "Factor", 1)) == 1e-8
     with pytest.raises(HTTPException):
         _edit_coefficient("1e-9999", "Factor", 1)
+
+
+def test_library_path_containment_rejects_escape_paths(tmp_path: Path) -> None:
+    """Verify all library helper entrypoints reject paths outside allowed catalog roots."""
+    import pytest
+    from fastapi import HTTPException
+
+    from web.app import (
+        _build_companion_ini_response,
+        _build_paired_bundle_bytes,
+        _build_wiring_range_response,
+        _ensure_library_path_contained,
+    )
+
+    outside_csv = tmp_path / "escape.csv"
+    outside_csv.write_text(
+        "Modbus;Inverter;Test;Escape;;;;;;;\r\n1;3;100;U16;;P;P_AC;1.000000;0.000000;W;4\r\n",
+        encoding="utf-8",
+    )
+
+    for helper in (
+        _ensure_library_path_contained,
+        _build_wiring_range_response,
+        _build_companion_ini_response,
+        _build_paired_bundle_bytes,
+    ):
+        with pytest.raises(HTTPException) as exc_info:
+            helper(outside_csv)
+        assert exc_info.value.status_code == 400

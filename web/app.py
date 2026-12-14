@@ -1484,17 +1484,23 @@ def _resolve_library_definition(
     raise HTTPException(status_code=404, detail=f"Definition '{safe_filename}' not found.")
 
 
+def _ensure_library_path_contained(file_path: Path) -> Path:
+    """Resolve *file_path* and verify it remains strictly within allowed library roots."""
+    resolved = file_path.resolve()
+    layout = _library_layout()
+    allowed_roots = (layout.production.resolve(), layout.definitions.resolve())
+    if not any(resolved.is_relative_to(root) for root in allowed_roots):
+        raise HTTPException(status_code=400, detail="Invalid definition path.")
+    return resolved
+
+
 @app.get("/api/library/{filename}/inspect", response_model=InspectResponse)
 def inspect_library_file(
     filename: str, source: LibrarySource | None = None, relative_path: str | None = None
 ) -> InspectResponse:
     """Returns parsed registers, 5 Pillars status, and metadata for in-browser inspection."""
     file_path = _resolve_library_definition(filename, source, relative_path)
-    resolved_file_path = file_path.resolve()
-    layout = _library_layout()
-    allowed_roots = [layout.production.resolve(), layout.definitions.resolve()]
-    if not any(resolved_file_path.is_relative_to(root) for root in allowed_roots):
-        raise HTTPException(status_code=400, detail="Invalid definition path.")
+    resolved_file_path = _ensure_library_path_contained(file_path)
 
     from DefFileGenerator.production_governor import verify_file_pillars
 
@@ -1824,6 +1830,7 @@ def _resolve_range_diagram_for_csv(file_path: Path) -> tuple[Path | None, str | 
 
 
 def _build_wiring_range_response(file_path: Path) -> WiringRangeResponse:
+    file_path = _ensure_library_path_contained(file_path)
     with open(file_path, encoding="utf-8-sig", errors="replace") as f:
         first_line = next((ln.strip() for ln in f if ln.strip()), "")
     cols = first_line.split(";")
@@ -1848,6 +1855,7 @@ def _build_wiring_range_response(file_path: Path) -> WiringRangeResponse:
 def _build_companion_ini_response(file_path: Path) -> CompanionIniResponse:
     from DefFileGenerator.webdynsun_ini import verify_webdynsun_ini
 
+    file_path = _ensure_library_path_contained(file_path)
     # Identify 64-bit registers in CSV that WebdynSun Classic omits
     omitted_64: list[dict[str, str]] = []
     with open(file_path, encoding="utf-8-sig", errors="replace", newline="") as handle:
@@ -1942,6 +1950,7 @@ def _build_companion_ini_response(file_path: Path) -> CompanionIniResponse:
 
 
 def _build_paired_bundle_bytes(file_path: Path) -> tuple[bytes, str]:
+    file_path = _ensure_library_path_contained(file_path)
     layout_root = _library_layout().root.resolve()
     stem = file_path.stem
     safe_stem = re.sub(r"[^A-Za-z0-9._-]+", "_", stem).strip("_") or "definition"
@@ -2127,7 +2136,9 @@ def revalidate_definition(
             try:
                 from DefFileGenerator.knowledge_miner import enrich_definition_file
 
-                enrich_definition_file(temp_file_real, temp_file_real, equipment_type=payload.category)
+                enrich_definition_file(
+                    temp_file_real, temp_file_real, equipment_type=payload.category
+                )
                 with open(temp_file_real, encoding="utf-8-sig", newline="") as f:
                     csv_content = f.read()
             except Exception as e:
