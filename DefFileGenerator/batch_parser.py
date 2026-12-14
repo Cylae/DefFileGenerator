@@ -2,7 +2,7 @@
 Batch Modbus Parser Module.
 
 Orchestrates batch extraction and definition generation across directories containing heterogeneous
-vendor documentation files (.xlsx, .xls, .pdf, .csv, .xml, .json).
+vendor documentation files (.xlsx, .pdf, .csv, .tsv, delimited .txt, .xml, .json).
 Features multi-worker concurrency, vendor/model metadata inference, error containment, and Markdown reporting.
 """
 
@@ -15,10 +15,11 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from DefFileGenerator.extractor import is_delimited_text
 from DefFileGenerator.report_generator import generate_directory_technical_report
 
 ALLOWED_EXTENSIONS: frozenset[str] = frozenset(
-    {".pdf", ".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".xml", ".json"}
+    {".pdf", ".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".tsv", ".txt", ".xml", ".json"}
 )
 
 # Optional hook for tests/callers to override the lazy DefFileGenerator.main import.
@@ -60,7 +61,9 @@ class BatchModbusParser:
         self.tag = tag
         self.strict = strict
         self.force = force
-        self.workers = max(1, workers)
+        if type(workers) is not int or not 1 <= workers <= 32:
+            raise ValueError("workers must be an integer in 1..32")
+        self.workers = workers
         self.consolidate = consolidate
 
     def discover_files(self, input_dir: str | Path) -> list[Path]:
@@ -79,7 +82,10 @@ class BatchModbusParser:
         files = [
             f
             for f in sorted(p.iterdir())
-            if f.is_file() and f.suffix.lower() in ALLOWED_EXTENSIONS and not f.name.startswith("~")
+            if f.is_file()
+            and f.suffix.lower() in ALLOWED_EXTENSIONS
+            and not f.name.startswith("~")
+            and (f.suffix.lower() != ".txt" or is_delimited_text(f))
         ]
         return files
 
@@ -164,6 +170,27 @@ class BatchModbusParser:
 
             process_fn = _main_batch_process_file
 
+        from DefFileGenerator.io_utils import paths_refer_to_same_file, staged_text_output
+        from DefFileGenerator.main import _get_default_output, infer_metadata_from_filename
+
+        seen: set[str] = set()
+        inputs = {doc.resolve() for doc in files}
+        for doc in files:
+            brand, model, _ = infer_metadata_from_filename(doc)
+            target = out_path / _get_default_output(self.manufacturer or brand, model)
+            if (
+                target.name.casefold() in seen
+                or target.resolve() in inputs
+                or (
+                    report_path
+                    and any(
+                        paths_refer_to_same_file(str(path), str(report_path))
+                        for path in (doc, target)
+                    )
+                )
+            ):
+                raise ValueError(f"Ambiguous destination for {doc}")
+            seen.add(target.name.casefold())
         tasks: list[dict[str, Any]] = []
         for file_path in files:
             task = {
@@ -180,27 +207,28 @@ class BatchModbusParser:
 
         if self.workers > 1:
             with concurrent.futures.ThreadPoolExecutor(max_workers=self.workers) as executor:
-                future_to_task = {
-                    executor.submit(
-                        process_fn,
-                        t["file_path"],
-                        t["output_dir"],
-                        t["protocol"],
-                        t["category"],
-                        t["manufacturer"],
-                        t["tag"],
-                        t["strict"],
-                        t["force"],
-                    ): t
-                    for t in tasks
-                }
-                for future in concurrent.futures.as_completed(future_to_task):
-                    t = future_to_task[future]
-                    fname = t["file_path"].name
-                    try:
-                        self._record_file_result(summary, fname, res=future.result())
-                    except Exception as exc:
-                        self._record_file_result(summary, fname, exc=exc)
+                for start in range(0, len(tasks), self.workers):
+                    future_to_task = {
+                        executor.submit(
+                            process_fn,
+                            t["file_path"],
+                            t["output_dir"],
+                            t["protocol"],
+                            t["category"],
+                            t["manufacturer"],
+                            t["tag"],
+                            t["strict"],
+                            t["force"],
+                        ): t
+                        for t in tasks[start : start + self.workers]
+                    }
+                    for future in concurrent.futures.as_completed(future_to_task):
+                        t = future_to_task[future]
+                        fname = t["file_path"].name
+                        try:
+                            self._record_file_result(summary, fname, res=future.result())
+                        except Exception as exc:
+                            self._record_file_result(summary, fname, exc=exc)
         else:
             for t in tasks:
                 fname = t["file_path"].name
@@ -229,9 +257,11 @@ class BatchModbusParser:
         if report_path:
             try:
                 rep_content = generate_directory_technical_report(out_path)
-                Path(report_path).write_text(rep_content, encoding="utf-8")
+                with staged_text_output(str(report_path)) as stream:
+                    stream.write(rep_content)
                 summary["report_path"] = str(report_path)
             except Exception as exc:
+                summary["errors"].append(str(exc))
                 logging.warning(f"Failed to generate technical report at {report_path}: {exc}")
 
         return summary

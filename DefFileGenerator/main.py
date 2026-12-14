@@ -36,11 +36,11 @@ from DefFileGenerator.def_gen import (
     peek_generator,
     run_generator,
 )
-from DefFileGenerator.extractor import Extractor
+from DefFileGenerator.extractor import Extractor, is_delimited_text
 from DefFileGenerator.io_utils import paths_refer_to_same_file, staged_text_output
 
 ALLOWED_EXTENSIONS = frozenset(
-    {".pdf", ".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".xml", ".json"}
+    {".pdf", ".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".tsv", ".txt", ".xml", ".json"}
 )
 RE_SLUGIFY = re.compile(r"[^a-zA-Z0-9]")
 
@@ -249,7 +249,7 @@ def _perform_extraction(args: argparse.Namespace) -> Iterator[dict[str, Any]]:
     ext = os.path.splitext(input_file)[1].lower()
     if ext not in ALLOWED_EXTENSIONS:
         logging.error(
-            f"Unsupported file type: {ext}. Supported formats are: .pdf, .xlsx, .xlsm, .xltx, .xltm, .csv, .xml, .json"
+            f"Unsupported file type: {ext}. Supported formats are: .pdf, .xlsx, .xlsm, .xltx, .xltm, .csv, .tsv, .txt, .xml, .json"
         )
         sys.exit(1)
 
@@ -263,7 +263,12 @@ def _perform_extraction(args: argparse.Namespace) -> Iterator[dict[str, Any]]:
             logging.error(f"Error reading mapping file: {e}")
             sys.exit(1)
 
+    if not isinstance(mapping, dict) or not all(
+        isinstance(value, str) and value.strip() for value in mapping.values()
+    ):
+        raise ValueError("Expected a mapping of field names to nonempty column names")
     extractor = Extractor(mapping)
+    extractor.diagnostics = getattr(args, "events", None)
     address_offset = getattr(args, "address_offset", 0)
     pages = getattr(args, "pages", None)
     sheet = getattr(args, "sheet", None)
@@ -272,7 +277,7 @@ def _perform_extraction(args: argparse.Namespace) -> Iterator[dict[str, Any]]:
         raw_data = extractor.extract_from_excel(input_file, sheet)
     elif ext == ".pdf":
         raw_data = extractor.extract_from_pdf(input_file, pages)
-    elif ext == ".csv":
+    elif ext in {".csv", ".txt", ".tsv"}:
         raw_data = extractor.extract_from_csv(input_file)
     elif ext == ".xml":
         raw_data = extractor.extract_from_xml(input_file)
@@ -355,6 +360,8 @@ def validate_command(args: argparse.Namespace) -> None:
     generator = Generator()
     strict = not getattr(args, "lenient", False)
     report = generator.validate_csv_detailed(input_file, strict=strict)
+    if getattr(args, "events", None) is not None:
+        args.events.extend(vars(issue) for issue in report.issues)
     if report.is_valid:
         logging.info(f"Validation successful: {input_file}")
     else:
@@ -615,6 +622,7 @@ def generate_command(args: argparse.Namespace) -> None:
         template_mode=template_mode,
         strict_validation=True,
         encoding=getattr(args, "encoding", "utf-8"),
+        diagnostics=getattr(args, "events", None),
     )
     if run_generator(config) is False:
         logging.error("Definition generation failed.")
@@ -725,6 +733,7 @@ def run_command(args: argparse.Namespace) -> None:
         template_mode=getattr(args, "template_mode", "input"),
         strict_validation=not getattr(args, "no_validate", False),
         encoding=getattr(args, "encoding", "utf-8"),
+        diagnostics=getattr(args, "events", None),
     )
     if run_generator(config, input_data=mapped_data) is False:
         logging.error("Definition generation failed.")
@@ -829,7 +838,7 @@ def _convert_single_doc(
             raw_data = extractor.extract_from_excel(str(doc))
         elif ext == ".pdf":
             raw_data = extractor.extract_from_pdf(str(doc))
-        elif ext == ".csv":
+        elif ext in {".csv", ".txt", ".tsv"}:
             raw_data = extractor.extract_from_csv(str(doc))
         elif ext == ".xml":
             raw_data = extractor.extract_from_xml(str(doc))
@@ -1009,7 +1018,9 @@ def batch_command(args: argparse.Namespace) -> None:
         supported_files = sorted(
             path
             for path in candidates
-            if path.suffix.lower() in ALLOWED_EXTENSIONS and path.is_file()
+            if path.suffix.lower() in ALLOWED_EXTENSIONS
+            and path.is_file()
+            and (path.suffix.lower() != ".txt" or is_delimited_text(path))
         )
 
     if not supported_files:
@@ -1179,6 +1190,8 @@ def discover_command(args: argparse.Namespace) -> None:
         clean_mdl = re.sub(r"[^a-zA-Z0-9_-]", "_", mdl)
         output_path = f"{prefix}_{clean_mfg}_{clean_mdl}.csv"
 
+    _guard_source_output(output_path, getattr(args, "report", None))
+    _guard_source_output(doc_arg, getattr(args, "report", None))
     if doc_arg:
         _guard_source_output(doc_arg, output_path)
     if os.path.exists(output_path) and not getattr(args, "force", False):
@@ -1273,6 +1286,9 @@ def report_command(args: argparse.Namespace) -> None:
 
     if os.path.isfile(target):
         out_report = output or f"{os.path.splitext(target)[0]}_report.md"
+        _guard_source_output(target, out_report)
+        _guard_source_output(target, json_path)
+        _guard_source_output(out_report, json_path)
         generate_single_definition_report(target, output_report_path=out_report)
         logging.info(f"Technical report generated: {out_report}")
         if json_path:
@@ -1976,6 +1992,12 @@ def _run_cli(argv: list[str] | None = None) -> None:
         "--json", action="store_true", help="Output consolidation stats as JSON"
     )
 
+    for sub in (parser_extract, parser_run, parser_generate, parser_validate):
+        sub.add_argument(
+            "--diagnostics",
+            metavar="PATH",
+            help="Save structured JSON events, including failed conversions",
+        )
     args = parser.parse_args(argv)
 
     if getattr(args, "gui", False) or args.command == "gui":
@@ -2017,14 +2039,48 @@ def _run_cli(argv: list[str] | None = None) -> None:
 
     if args.command == "discover":
         discover_command(args)
-    elif args.command == "extract":
-        extract_command(args)
-    elif args.command == "validate":
-        validate_command(args)
-    elif args.command == "generate":
-        generate_command(args)
-    elif args.command == "run":
-        run_command(args)
+    elif args.command in {"extract", "validate", "generate", "run"}:
+        handler = {
+            "extract": extract_command,
+            "validate": validate_command,
+            "generate": generate_command,
+            "run": run_command,
+        }[args.command]
+        dest = getattr(args, "output", None)
+        if (
+            not dest
+            and args.command == "run"
+            and not args.template
+            and args.manufacturer
+            and args.model
+        ):
+            dest = _get_default_output(args.manufacturer, args.model)
+        report = getattr(args, "report", None)
+        for source in (input_file, getattr(args, "mapping", None)):
+            for target in (dest, report, args.diagnostics):
+                _guard_source_output(source, target)
+        _guard_source_output(dest, report)
+        _guard_source_output(dest, args.diagnostics)
+        _guard_source_output(report, args.diagnostics)
+        if not args.diagnostics:
+            handler(args)
+            return
+        if os.path.exists(args.diagnostics) and not getattr(args, "force", False):
+            raise ValueError("Diagnostics destination already exists")
+        args.events = []
+        success = False
+        with staged_text_output(args.diagnostics) as stream:
+            try:
+                handler(args)
+                success = True
+            except (Exception, SystemExit) as exc:
+                args.events.append(
+                    dict(code="COMMAND_FAILED", message=str(exc), line=0, field="command")
+                )
+                failure = exc
+            json.dump(dict(success=success, events=args.events), stream, indent=2, allow_nan=False)
+        if not success:
+            raise failure
     elif args.command == "report":
         report_command(args)
     elif args.command == "tag":

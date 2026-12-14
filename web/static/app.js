@@ -282,6 +282,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const fileName = document.getElementById('fileName');
     const removeFileBtn = document.getElementById('removeFileBtn');
     const convertBtn = document.getElementById('convertBtn');
+    const convertLabel = convertBtn?.innerHTML;
     const resultsSection = document.getElementById('resultsSection');
     const previewBody = document.getElementById('previewBody');
     const registerBadge = document.getElementById('registerBadge');
@@ -310,6 +311,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pendingController) {
             pendingController.abort();
             pendingController = null;
+            convertBtn.disabled = !selectedFile;
+            convertBtn.innerHTML = convertLabel;
         }
         resetResults();
     }
@@ -373,7 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
             formData.append('sunspec_ports', sunspecPorts);
             if (forcedWrite) formData.append('forced_write', forcedWrite);
 
-            const convertLabel = convertBtn.innerHTML;
+            resetResults();
             convertBtn.disabled = true;
             convertBtn.textContent = 'Extracting & Converting...';
 
@@ -398,6 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     } catch (_) {
                         errorDetail = `HTTP ${response.status} Error: ${response.statusText}`;
                     }
+                    if (version !== requestVersion) return;
                     showToast(errorDetail, 'error');
                     if (convertErrorBox && convertErrorMessage) {
                         convertErrorMessage.textContent = errorDetail;
@@ -410,6 +414,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 const data = await response.json();
+                if (version !== requestVersion) return;
                 convertedCsvContent = data.csv_content;
                 convertedFilename = data.filename;
 
@@ -453,6 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             btn.className = `pill-btn ${idx === 0 ? 'active' : ''}`;
                             btn.textContent = `${fileObj.label} (${fileObj.register_count})`;
                             btn.addEventListener('click', () => {
+                                if (version !== requestVersion) return;
                                 pillsContainer.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
                                 btn.classList.add('active');
                                 convertedCsvContent = fileObj.csv_content;
@@ -1319,14 +1325,17 @@ document.addEventListener('DOMContentLoaded', () => {
         items.forEach(item => {
             const tr = document.createElement('tr');
             const sizeKb = item.size_kb != null ? item.size_kb : (item.size_bytes ? (item.size_bytes / 1024).toFixed(1) : '0.0');
-            const regCount = item.registers || '-';
+            const regCount = item.registers ?? '-';
+            const status = item.pillars_valid === true ? '✓ 5 Pillars PASS'
+                : item.pillars_valid === false ? '⚠ 5 Pillars Issues' : 'Not checked';
+            const statusClass = item.pillars_valid === true ? 'badge-success' : 'badge-warning';
             tr.innerHTML = `
                 <td><span class="badge badge-info">${escapeHtml(item.prefix || item.category || '')}</span></td>
                 <td><strong>${escapeHtml(item.manufacturer || '')}</strong></td>
                 <td><code>${escapeHtml(item.model || '')}</code></td>
-                <td><span class="badge" style="background: rgba(255,255,255,0.08);">${regCount} regs</span></td>
-                <td><span class="badge badge-success" style="font-size: 0.72rem;">✓ 5 Pillars PASS</span></td>
-                <td>${sizeKb} KB</td>
+                <td><span class="badge" style="background: rgba(255,255,255,0.08);">${escapeHtml(regCount)} regs</span></td>
+                <td><span class="badge ${statusClass}" style="font-size: 0.72rem;">${status}</span></td>
+                <td>${escapeHtml(sizeKb)} KB</td>
                 <td>
                     <div style="display: flex; gap: 6px;">
                         <button class="btn btn-secondary btn-sm inspect-lib-btn" data-file="${escapeHtml(item.filename)}"

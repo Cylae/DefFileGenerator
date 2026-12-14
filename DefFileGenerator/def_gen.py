@@ -95,6 +95,10 @@ _WORD_SWAP_RE = re.compile(
 )
 _BYTE_SWAP_RE = re.compile(r"(_b\b|_b$|\bbyte\s*swap\b|\bbyte-swap\b)")
 _TAG_BASE_RE = re.compile(r"[^a-z0-9_]")
+_VALID_IDENTIFIER = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
+_PLACEHOLDER_NAME = re.compile(
+    r"(?:reserve[d]?|pad(?:ding)?|dummy)(?:[\s_#-]*[0-9]+)?", re.IGNORECASE
+)
 _MULTI_UNDERSCORE_RE = re.compile(r"_+")
 _THOUSANDS_COMMA_RE = re.compile(r"^-?\d{1,3}(,\d{3})+$")
 _TRAILING_NON_DIGIT_RE = re.compile(r"[^\d_]+$")
@@ -360,6 +364,7 @@ class GeneratorConfig:
     address_offset: int = 0
     strict_validation: bool | None = None
     encoding: str = "utf-8"
+    diagnostics: list[dict[str, Any]] | None = None
 
     def __post_init__(self) -> None:
         if self.input_file is not None:
@@ -475,7 +480,9 @@ class Generator:
         allowed_actions: Set of permitted WebdynSunPM register action codes.
     """
 
-    def __init__(self, strict: bool = False) -> None:
+    def __init__(
+        self, strict: bool = False, *, diagnostics: list[dict[str, Any]] | None = None
+    ) -> None:
         """
         Initializes the Generator instance.
 
@@ -546,6 +553,17 @@ class Generator:
         }
         self.allowed_actions: list[str] = ["0", "1", "2", "4", "6", "7", "8", "9", "10"]
         self.strict = strict
+        self.diagnostics = diagnostics
+
+    def _record(self, line: int, code: str, field: str, message: str, **details: Any) -> None:
+        """Report transformations and discarded rows to the caller's own event stream."""
+        if self.diagnostics is not None:
+            self.diagnostics.append(
+                {"line": line, "code": code, "field": field, "message": message, **details}
+            )
+
+        if self.strict and (code.startswith("INVALID_") or code == "UNKNOWN_REGISTER_TYPE"):
+            raise ValueError(f"Line {line}: {message}")
 
     @staticmethod
     def sanitize_csv_field(val: Any) -> str:
@@ -592,9 +610,7 @@ class Generator:
 
         # Check for leading whitespace or zero-width triggers used in CSV injection payloads
         if s[0] in _CSV_PREFIX_TRIGGERS or s.startswith(_CSV_FULLWIDTH_TRIGGERS):
-            prefix = s[0]
-            rest = _strip_controls(s[1:])
-            return "'" + prefix + rest
+            return "'" + _strip_controls(s)
 
         s = _strip_controls(s)
         if not s:
@@ -768,7 +784,7 @@ class Generator:
 
         # Reject STR0 — zero-length strings are meaningless
         str_conv_match = RE_TYPE_STR_CONV.match(dtype_upper)
-        if str_conv_match and int(str_conv_match.group(1)) <= 0:
+        if str_conv_match and (len(str_conv_match[1]) > 10 or int(str_conv_match[1]) <= 0):
             return False
 
         norm_upper = Generator.normalize_type(dtype_upper)
@@ -1078,6 +1094,7 @@ class Generator:
         line_num: int,
         seen_names: dict[str, int],
         seen_tags: dict[str, int],
+        next_suffix: dict[str, int],
     ) -> str:
         """
         Generates and deduplicates the Webdyn variable Tag from the register Name.
@@ -1096,33 +1113,42 @@ class Generator:
         """
         if name:
             if name in seen_names:
+                self._record(
+                    line_num,
+                    "DUPLICATE_NAME",
+                    "Name",
+                    f"Name first used on line {seen_names[name]}",
+                )
                 logging.warning(
                     f"Line {line_num}: Duplicate Name '{name}' detected. Previous at line {seen_names[name]}."
                 )
             else:
                 seen_names[name] = line_num
 
-        if not tag and name:
-            normalized = unicodedata.normalize("NFKD", name)
+        if tag in seen_tags:
+            self._record(
+                line_num, "DUPLICATE_TAG", "Tag", f"Tag first used on line {seen_tags[tag]}"
+            )
+            logging.warning(
+                f"Line {line_num}: Duplicate Tag '{tag}' detected. Previous at line {seen_tags[tag]}."
+            )
+        if not _VALID_IDENTIFIER.fullmatch(tag):
+            normalized = unicodedata.normalize("NFKD", tag or name)
             ascii_name = "".join(ch for ch in normalized if not unicodedata.combining(ch))
             base_tag = _TAG_BASE_RE.sub("", ascii_name.lower().replace(" ", "_"))
             base_tag = _MULTI_UNDERSCORE_RE.sub("_", base_tag).strip("_")
             if not base_tag or not base_tag[0].isalpha():
                 base_tag = f"v_{base_tag}" if base_tag else "var"
             tag = base_tag
-            counter = 1
-            while tag in seen_tags:
+        if tag in seen_tags:
+            base_tag = tag
+            # At most len(seen_tags) existing suffixes can collide, even when supplied explicitly.
+            for counter in range(next_suffix.get(base_tag, 1), len(seen_tags) + 2):
                 tag = f"{base_tag}_{counter}"
-                counter += 1
-
-        if tag:
-            if tag in seen_tags:
-                logging.warning(
-                    f"Line {line_num}: Duplicate Tag '{tag}' detected. Previous at line {seen_tags[tag]}."
-                )
-            else:
-                seen_tags[tag] = line_num
-
+                if tag not in seen_tags:
+                    next_suffix[base_tag] = counter + 1
+                    break
+        seen_tags[tag] = line_num
         return tag
 
     def _determine_info1(self, reg_type_str: str, line_num: int = 0) -> str:
@@ -1139,6 +1165,11 @@ class Generator:
             return MODBUS_HOLDING
         lt = str(reg_type_str).lower().strip()
         if not lt:
+            return MODBUS_HOLDING
+        if re.fullmatch(r"fc\d{3,}", lt) and line_num:
+            self._record(
+                line_num, "UNKNOWN_REGISTER_TYPE", "RegisterType", "Malformed function code"
+            )
             return MODBUS_HOLDING
         if lt in self.register_type_map:
             return self.register_type_map[lt]
@@ -1168,6 +1199,12 @@ class Generator:
             return MODBUS_HOLDING
 
         if line_num:
+            self._record(
+                line_num,
+                "UNKNOWN_REGISTER_TYPE",
+                "RegisterType",
+                f"Unknown register type {reg_type_str!r}, using holding register",
+            )
             logging.warning(
                 f"Line {line_num}: Unknown RegisterType '{reg_type_str}'. Defaulting to {MODBUS_HOLDING}."
             )
@@ -1290,7 +1327,8 @@ class Generator:
                 bit_start, bit_end = current_bits
                 return max(bit_start, u_bit_start) <= min(bit_end, u_bit_end)
 
-            # Scan forward intervals
+            # Retain one conflicting witness per row. Keeping every pair makes
+            # repeated addresses consume quadratic memory and log volume.
             for j in range(idx, len(intervals)):
                 u_start, u_end, u_line, u_name, u_type, u_bit_start, u_bit_end = intervals[j]
                 if u_start > end_addr:
@@ -1306,9 +1344,10 @@ class Generator:
                                 f"Line {line_num_val}: Address overlap detected for '{name_val}' at {max(start_addr, u_start)}. Overlaps with '{u_name}' (Line {u_line})."
                             )
                         warned_lines.add(warn_key)
+                    break
 
             # Scan backward intervals within maximum span
-            for j in range(idx - 1, -1, -1):
+            for j in range(-1 if overlap_detected else idx - 1, -1, -1):
                 u_start, u_end, u_line, u_name, u_type, u_bit_start, u_bit_end = intervals[j]
                 if start_addr - u_start > max_len:
                     break
@@ -1323,6 +1362,7 @@ class Generator:
                                 f"Line {line_num_val}: Address overlap detected for '{name_val}' at {max(start_addr, u_start)}. Overlaps with '{u_name}' (Line {u_line})."
                             )
                         warned_lines.add(warn_key)
+                    break
 
             bit_start, bit_end = current_bits if current_bits is not None else (-1, -1)
             bisect.insort(
@@ -1346,7 +1386,7 @@ class Generator:
 
     @staticmethod
     def _calculate_coefficients(
-        factor_str: Any, offset_str: Any, scale_factor_str: Any
+        factor_str: Any, offset_str: Any, scale_factor_str: Any, *, reject_invalid: bool = False
     ) -> tuple[str, str]:
         """
         Calculates Webdyn linear scaling coefficients (CoefA and CoefB).
@@ -1361,23 +1401,48 @@ class Generator:
         Returns:
             tuple[str, str]: (CoefA, CoefB) formatted to 6 decimal places.
         """
-        factor = Generator._parse_numeric(factor_str, default=1.0)
-        offset = Generator._parse_numeric(offset_str, default=0.0)
+        factor = Generator._parse_numeric(
+            factor_str, default=math.nan if reject_invalid and factor_str else 1.0
+        )
+        offset = Generator._parse_numeric(
+            offset_str, default=math.nan if reject_invalid and offset_str else 0.0
+        )
+        if reject_invalid:
+            for raw, parsed in ((factor_str, factor), (offset_str, offset)):
+                if "/" in str(raw) and not math.isfinite(float(str(raw).split("/", 1)[1])):
+                    raise ValueError("Invalid denominator")
+                # Reject underflow (including a denominator that overflowed to infinity).
+                if not math.isfinite(parsed) or (
+                    parsed == 0
+                    and re.search(r"[1-9]", str(raw).split("/")[0].lower().split("e")[0])
+                ):
+                    raise ValueError("Non-finite or invalid scaling coefficient")
         try:
-            scale_val = int(float(scale_factor_str)) if scale_factor_str else 0
-            if abs(scale_val) > 100:
-                scale_val = 0
-        except (ValueError, OverflowError):
+            exponent = float(scale_factor_str or 0)
+            scale_val = int(exponent)
+            if abs(scale_val) > 100 or (reject_invalid and not exponent.is_integer()):
+                raise ValueError("ScaleFactor must be an integer in -100..100")
+        except (ValueError, OverflowError) as exc:
+            if reject_invalid:
+                raise ValueError("Invalid scale exponent") from exc
             scale_val = 0
 
         try:
             val_a = factor * (10**scale_val)
+            if reject_invalid and (not math.isfinite(val_a) or (val_a == 0 and factor != 0)):
+                raise ValueError("Scaling coefficient out of range")
             coef_a = "1.000000" if not math.isfinite(val_a) else f"{val_a:.6f}"
+            if val_a and float(coef_a) == 0:
+                coef_a = str(val_a)
         except (OverflowError, ValueError):
+            if reject_invalid:
+                raise
             coef_a = "1.000000"
 
         try:
             coef_b = "0.000000" if not math.isfinite(offset) else f"{offset:.6f}"
+            if offset and math.isfinite(offset) and float(coef_b) == 0:
+                coef_b = str(offset)
         except (OverflowError, ValueError):
             coef_b = "0.000000"
 
@@ -1408,11 +1473,13 @@ class Generator:
         """
         seen_names: dict[str, int] = {}
         seen_tags: dict[str, int] = {}
+        next_suffix: dict[str, int] = {}
         address_usage: dict[str, dict[str, Any]] = {}
         warned_lines: set[tuple[int, int]] = set()
 
         for line_num, row in enumerate(rows, start=2):
-            if not any(v for v in row.values() if v):
+            if not any(v is not None and v != "" for v in row.values()):
+                self._record(line_num, "EMPTY_ROW", "row", "Skipped empty row")
                 continue
             norm_row = {
                 (k.lower().strip() if k is not None else ""): (
@@ -1432,7 +1499,15 @@ class Generator:
             scale_factor_str = str(norm_row.get("scalefactor") or "").strip()
 
             if not name and not address:
+                self._record(line_num, "MISSING_IDENTITY", "row", "Missing Name and Address")
                 logging.warning(f"Line {line_num}: Skipping row with missing Name and Address.")
+                continue
+
+            if (
+                _PLACEHOLDER_NAME.fullmatch(name) and action != "0"
+            ) or dtype_raw.casefold() == "pad":
+                self._record(line_num, "RESERVED", "Name", "Skipped reserved or padding entry")
+                logging.info("Line %s: Skipping reserved or padding entry", line_num)
                 continue
 
             if not name:
@@ -1440,6 +1515,9 @@ class Generator:
 
             dtype = self.normalize_type(dtype_raw)
             if not self.validate_type(dtype):
+                self._record(
+                    line_num, "INVALID_TYPE", "Type", f"Skipped invalid type {dtype_raw!r}"
+                )
                 logging.warning(
                     f"Line {line_num}: Invalid Type '{dtype_raw}' (normalized to '{dtype}'). Skipping."
                 )
@@ -1447,33 +1525,69 @@ class Generator:
 
             match_str = RE_TYPE_STR_CONV.match(dtype)
             if match_str:
+                if "_" in address and address.partition("_")[2] != match_str.group(1):
+                    self._record(
+                        line_num, "INVALID_ADDRESS", "Address", "Conflicting string lengths"
+                    )
+                    continue
                 dtype = "STRING"
                 if "_" not in address:
                     address = f"{address}_{match_str.group(1)}"
             elif dtype == "BITS" and "_" not in address:
                 address = f"{address}_0_16"
 
+            original = address
             address = Generator.apply_address_offset(address, address_offset, line_num, name)
+            if address_offset:
+                self._record(
+                    line_num,
+                    "ADDRESS_OFFSET",
+                    "Address",
+                    "Applied address offset",
+                    source=original,
+                    offset=address_offset,
+                    address=address,
+                )
             if dtype == "STRING" and "_" in address:
                 address = _TRAILING_NON_DIGIT_RE.sub("", address)
 
             if not self.validate_address(address, dtype):
+                self._record(
+                    line_num, "INVALID_ADDRESS", "Address", f"Skipped invalid address {address!r}"
+                )
                 logging.warning(
                     f"Line {line_num}: Invalid Address '{address}' for Type '{dtype}'. Skipping."
                 )
                 continue
 
-            tag = self._process_name_and_tag(name, tag, line_num, seen_names, seen_tags)
-            info1 = self._determine_info1(reg_type_str, line_num)
-            self._check_address_overlap(
-                info1, address, dtype, name, line_num, address_usage, warned_lines
+            try:
+                coef_a, coef_b = self._calculate_coefficients(
+                    factor, offset, scale_factor_str, reject_invalid=True
+                )
+            except ValueError as exc:
+                self._record(line_num, "INVALID_SCALING", "Factor", str(exc))
+                logging.warning("Line %s: Skipping row: %s", line_num, exc)
+                continue
+            tag = self._process_name_and_tag(
+                name, tag, line_num, seen_names, seen_tags, next_suffix
             )
-            coef_a, coef_b = self._calculate_coefficients(factor, offset, scale_factor_str)
+            info1 = self._determine_info1(reg_type_str, line_num)
+            if self._check_address_overlap(
+                info1, address, dtype, name, line_num, address_usage, warned_lines
+            ):
+                self._record(
+                    line_num,
+                    "ADDRESS_OVERLAP",
+                    "Address",
+                    f"Address {address} overlaps an earlier entry in FC{info1}",
+                )
 
             # Action normalization with intelligent defaulting:
             # Inputs and Discrete Inputs default to Read-Only ("4"), Coils/Holding default to Write/RW ("1").
             # Official supervisory control commands (CMD_*) must always have Action 1 (Write/RW).
-            if tag.startswith("CMD_"):
+            if action == "0":
+                norm_action = "0"
+            elif tag.startswith("CMD_"):
                 norm_action = ACTION_WRITE_ONLY
             elif tag.startswith("ALARM_") or tag in ("FAULT_CODE", "ALARM"):
                 norm_action = "9"
@@ -1524,13 +1638,14 @@ class Generator:
                 elif act_str in self.allowed_actions:
                     norm_action = act_str
                 else:
+                    self._record(line_num, "INVALID_ACTION", "Action", "Unknown register action")
                     norm_action = (
                         ACTION_READ_ONLY
                         if info1 in (MODBUS_DISCRETE, MODBUS_INPUT)
                         else ACTION_WRITE_ONLY
                     )
 
-            yield {
+            processed = {
                 "Info1": info1,
                 "Info2": address,
                 "Info3": dtype.upper(),
@@ -1542,6 +1657,17 @@ class Generator:
                 "Unit": unit,
                 "Action": norm_action,
             }
+            if self.diagnostics is not None:
+                self._record(
+                    line_num,
+                    "NORMALIZED",
+                    "row",
+                    "Normalized SunPM register",
+                    output={
+                        key: self.sanitize_csv_field(value) for key, value in processed.items()
+                    },
+                )
+            yield processed
 
     def _validate_row_info1(
         self,
@@ -1794,9 +1920,14 @@ class Generator:
                             encoding = "utf-8"
 
             with open(filepath, encoding=encoding) as f:
-                reader = csv.reader(f, delimiter=";")
+                reader = csv.reader(f, delimiter=";", strict=strict)
                 header = next(reader, None)
-                if not header or len(header) < 2 or not any(header):
+                if (
+                    not header
+                    or len(header) < 2
+                    or not any(header)
+                    or (strict and header[0] == "Modbus" and len(header) != 11)
+                ):
                     msg = "Invalid WebdynSunPM header."
                     logging.error(msg)
                     return ValidationReport(
@@ -1835,6 +1966,17 @@ class Generator:
                         continue
 
                     total_registers += 1
+                    if strict and row[0] != str(total_registers):
+                        valid = False
+                        issues.append(
+                            ValidationIssue(
+                                line_num,
+                                "ERROR",
+                                "INVALID_INDEX",
+                                "Index",
+                                f"Expected one-based index {total_registers}",
+                            )
+                        )
                     # Webdyn format: Index;Info1;Info2;Info3;Info4;Name;Tag;CoefA;CoefB;Unit;Action
                     info1, info2, info3, name, tag = (
                         row[1],
@@ -2267,7 +2409,19 @@ def run_generator(
         logging.error("The output file must differ from the source file.")
         return False
 
-    generator = Generator()
+    generator = Generator(strict=config.strict_validation is True, diagnostics=config.diagnostics)
+    if type(config.address_offset) is not int or abs(config.address_offset) > 65535:
+        if config.diagnostics is not None:
+            config.diagnostics.append(
+                dict(
+                    line=0,
+                    code="INVALID_OFFSET",
+                    field="Address",
+                    message="Expected an integer in -65535..65535",
+                )
+            )
+        logging.error("Invalid address offset")
+        return False
     if config.template:
         mode = config.template_mode
         if input_data is not None:

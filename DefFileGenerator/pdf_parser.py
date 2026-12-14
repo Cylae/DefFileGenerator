@@ -25,6 +25,7 @@ except ImportError:
 
 from DefFileGenerator.extractor import (
     Extractor,
+    _read_document_data,
 )
 
 
@@ -69,9 +70,8 @@ class PDFModbusParser:
             return 0
 
         try:
-            with open(path_str, "rb") as f:
-                with pdfplumber.open(io.BytesIO(f.read())) as pdf:
-                    return len(pdf.pages)
+            with pdfplumber.open(io.BytesIO(_read_document_data(path_str))) as pdf:
+                return len(pdf.pages)
         except Exception as exc:
             logging.warning(f"Failed to read page count from {path_str}: {exc}")
             return 0
