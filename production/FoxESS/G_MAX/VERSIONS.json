@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "FoxESS",
   "range": "G_MAX",
-  "updated_at": "2026-12-08T11:30:55+00:00",
+  "updated_at": "2026-12-14T13:10:45+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/BAT_FoxESS_G_MAX_Generic.csv": {
       "file": "WebdynSunPM/BAT_FoxESS_G_MAX_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.2",
-      "sha256": "35fe515c8b6f10e3dbe7a42a95758f333ad15b3c55a99b4223c18ff45bf71c85",
-      "size_bytes": 159208,
+      "version": "1.0.3",
+      "sha256": "7f6b6b7a4a6f63a5a7d75ed1edaec2a3be89568df18429c4b5d4c2060ee725c3",
+      "size_bytes": 159180,
       "register_count": 1699,
-      "updated_at": "2026-12-08T11:30:55+00:00",
+      "updated_at": "2026-12-14T13:10:45+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +41,14 @@
           "size_bytes": 159208,
           "register_count": 1699,
           "updated_at": "2026-12-08T11:30:55+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "7f6b6b7a4a6f63a5a7d75ed1edaec2a3be89568df18429c4b5d4c2060ee725c3",
+          "size_bytes": 159180,
+          "register_count": 1699,
+          "updated_at": "2026-12-14T13:10:45+00:00",
           "sources": []
         }
       ]

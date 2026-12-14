@@ -1434,7 +1434,7 @@
       "manufacturer": "FoxESS",
       "model": "G_MAX",
       "registers": 1699,
-      "size_bytes": 159208
+      "size_bytes": 159180
     },
     {
       "filename": "INV_FoxESS_H1_G1_AC1_Generic.csv",
@@ -7079,7 +7079,7 @@
       "manufacturer": "FoxESS",
       "model": "G_MAX",
       "registers": 1699,
-      "size_bytes": 159208
+      "size_bytes": 159180
     },
     {
       "filename": "INV_FoxESS_H1_G1_AC1_Generic.csv",

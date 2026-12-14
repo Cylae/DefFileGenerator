@@ -497,3 +497,34 @@ def test_production_catalog_zero_encoding_quote_and_semantic_defects() -> None:
                 issues.append(f"{row_id}: tag/unit mismatch {t!r} vs {r[9]!r} ({r[5]!r})")
 
     assert not issues, f"Found {len(issues)} catalog defects:\n" + "\n".join(issues[:25])
+
+
+def test_vendor_writers_preserve_existing_file_on_midwrite_failure(tmp_path: Path) -> None:
+    """Verify vendor CSV writers use atomic staging so mid-write errors never corrupt existing output."""
+    import pytest
+
+    from DefFileGenerator.vendors.classic import write_certified_csv
+    from DefFileGenerator.vendors.goodwe import write_goodwe_csv
+    from DefFileGenerator.vendors.sma import write_sma_csv
+    from DefFileGenerator.vendors.x7 import write_definition_file
+
+    sentinel = b"Modbus;Inverter;KnownGood;Baseline;;;;;;;\r\n1;3;100;U16;;P;P_AC;1.000000;0.000000;W;4\r\n"
+    bad_rows: list[dict[str, object]] = [
+        {"fc": "3", "address": "100", "data_type": "U16", "name": "OK", "tag": "P_AC"},
+        {"fc": "3", "data_type": "U16", "name": "MissingAddress"},  # triggers KeyError mid-write
+    ]
+
+    writers = [
+        ("classic.csv", write_certified_csv),
+        ("goodwe.csv", write_goodwe_csv),
+        ("sma.csv", write_sma_csv),
+        ("x7.csv", write_definition_file),
+    ]
+    for fname, writer_fn in writers:
+        target = tmp_path / fname
+        target.write_bytes(sentinel)
+        with pytest.raises(KeyError):
+            writer_fn(target, "Inverter", "Acme", "AtomicTest", bad_rows)  # type: ignore[arg-type]
+        assert target.read_bytes() == sentinel, f"{fname} was corrupted after mid-write failure"
+        leftover_tmps = [p for p in tmp_path.iterdir() if p.suffix == ".tmp"]
+        assert not leftover_tmps, f"Leftover temp files after failure in {fname}: {leftover_tmps}"

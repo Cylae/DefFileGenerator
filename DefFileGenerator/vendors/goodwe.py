@@ -32,6 +32,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from DefFileGenerator.io_utils import staged_text_output
 from DefFileGenerator.production_governor import verify_file_pillars
 
 
@@ -46,7 +47,7 @@ def write_goodwe_csv(
     output_path.parent.mkdir(parents=True, exist_ok=True)
     header = ["Modbus", category, manufacturer, model, "", "", "", "", "", "", ""]
 
-    with open(output_path, "w", newline="", encoding="utf-8") as f:
+    with staged_text_output(str(output_path), encoding="utf-8") as f:
         writer = csv.writer(f, delimiter=";", lineterminator="\r\n")
         writer.writerow(header)
 

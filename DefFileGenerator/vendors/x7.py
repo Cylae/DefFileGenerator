@@ -21,6 +21,7 @@ from typing import Any
 import openpyxl
 
 from DefFileGenerator.def_gen import Generator
+from DefFileGenerator.io_utils import staged_text_output
 from DefFileGenerator.production_governor import verify_file_pillars
 
 # Mapping of raw units to clean Webdyn units
@@ -130,7 +131,7 @@ def write_definition_file(
     """
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    with open(output_path, "w", encoding="utf-8", newline="") as fp:
+    with staged_text_output(str(output_path), encoding="utf-8") as fp:
         writer = csv.writer(fp, delimiter=";", lineterminator="\r\n")
 
         # Header: Modbus;<Category>;<Manufacturer>;<Model>;;;;;;;

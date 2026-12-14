@@ -1592,7 +1592,7 @@ Modbus;Battery;FoxESS;G_MAX Generic;;;;;;;
 1591;4;55109;U16;;Phase A active power;phase_a_active_power;1.000000;0.000000;kw;4
 1592;4;55110;U16;;Phase B active power;phase_b_active_power;1.000000;0.000000;kw;4
 1593;4;55111;U16;;Phase C active power;phase_c_active_power;1.000000;0.000000;kw;4
-1594;4;55112;U16;;Total active power;RealPower;1.000000;0.000000;kw;4
+1594;4;55112;U16;;Total active power;;1.000000;0.000000;kw;4
 1595;4;55113;U16;;Phase A reactive power;phase_a_reactive_power;1.000000;0.000000;kvar;4
 1596;4;55114;U16;;B phase reactive power;b_phase_reactive_power;1.000000;0.000000;kvar;4
 1597;4;55115;U16;;Phase C reactive power;phase_c_reactive_power;1.000000;0.000000;kvar;4
@@ -1604,8 +1604,8 @@ Modbus;Battery;FoxESS;G_MAX Generic;;;;;;;
 1603;4;55121;U16;;Phase A power factor;phase_a_power_factor;100.000000;0.000000;;4
 1604;4;55122;U16;;Phase B power factor;phase_b_power_factor;100.000000;0.000000;;4
 1605;4;55123;U16;;Phase C power factor;phase_c_power_factor;100.000000;0.000000;;4
-1606;4;55124;U16;;Total power factor;CosPhi;100.000000;0.000000;;4
-1607;4;55125;U16;;frequency;GridFrequency;1.000000;0.000000;Hz;4
+1606;4;55124;U16;;Total power factor;;100.000000;0.000000;;4
+1607;4;55125;U16;;frequency;;1.000000;0.000000;Hz;4
 1608;4;55126;U16;;Current forward total peak active energy;current_forward_total_peak_active_energy;1.000000;0.000000;KWh;4
 1609;4;55127;U16;;Current total forward peak active energy;current_total_forward_peak_active_energy;1.000000;0.000000;KWh;4
 1610;4;55128;U16;;Current forward total active energy;current_forward_total_active_energy;1.000000;0.000000;KWh;4

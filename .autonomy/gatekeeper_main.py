@@ -43,6 +43,8 @@ SUITES = {
     "batch": "test_batch_cli",
     "performance": "test_dataset_learning_and_audit",
     "web-state": "test_live_web",
+    "web-containment": "test_web_api",
+    "vendor-atomicity": "test_audit_wave2_regressions",
     "release": "test_gatekeeper",
 }
 JSON = dict[str, Any]
