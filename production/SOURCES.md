@@ -146,9 +146,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## CyberPower
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: Modbus RTU / TCP (FC 03, 04, 06, 16)
+- **Baudrate & Framing**: 9600 bps / TCP 502 | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based (Holding Registers 40001..) | Word Order: Big-Endian
 - **Indexed Documents**: `1` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -214,6 +214,21 @@ Every production definition follows the five Apollo quality standards:
 |---|---|---|---|:---:|---|:---:|
 | `SRC-DYN-PROTOCOL-CSV` | Battery | **DH Series** | [Dyness_DH_Series_Modbus_Protocol_V2.2.csv](../sources/Dyness/Dyness_DH_Series_Modbus_Protocol_V2.2.csv) | `CSV` | [`BAT_Dyness_DH_Series_Generic.csv`](./Dyness/DH_Series/WebdynSunPM/BAT_Dyness_DH_Series_Generic.csv) | `5c477cfbe800333c...` |
 | `SRC-DYN-001` | Protocol | **Dyness_DH_Series_Modbus_Protocol_V2.2** | [Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx](../sources/Dyness/Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx) | `XLSX` | [`BAT_Dyness_DH_Series_Generic.csv`](./Dyness/DH_Series/WebdynSunPM/BAT_Dyness_DH_Series_Generic.csv) | `9055623d77daec8d...` |
+
+---
+
+## Efacec
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `4` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-EFA-001` | Protocol | **Exemplo de Mapeamento PV500 Reflexos** | [Exemplo de Mapeamento PV500 Reflexos.xlsx](../sources/Efacec/Exemplo%20de%20Mapeamento%20PV500%20Reflexos.xlsx) | `XLSX` | [`OTH_Efacec_Exemplo_de_Generic.csv`](./Efacec/Exemplo_de/WebdynSunPM/OTH_Efacec_Exemplo_de_Generic.csv)<br>[`OTH_Efacec_ntu-pv500.mbmap-0.2.3_Generic.csv`](./Efacec/ntu-pv500.mbmap-0.2.3/WebdynSunPM/OTH_Efacec_ntu-pv500.mbmap-0.2.3_Generic.csv) | `248a6311d1845b16...` |
+| `SRC-EFA-002` | Protocol | **PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028** | [PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028.pdf](../sources/Efacec/PV250HE_PV375HE_PV500HE%20-%20%20Communication%20Protocol_Mod.%20ESER%20100-10-09_20101028.pdf) | `PDF` | [`INV_Efacec_PV250HE_PV375HE_Generic.csv`](./Efacec/PV250HE_PV375HE/WebdynSunPM/INV_Efacec_PV250HE_PV375HE_Generic.csv) | `aee8b171990949f6...` |
+| `SRC-EFA-003` | Protocol | **PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08** | [PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08.pdf](../sources/Efacec/PV250HE_PV375HE_PV500HE_Operating%20Manual_Mod.%20ESER%2099-10-08.pdf) | `PDF` | [`INV_Efacec_PV250HE_PV375HE_Generic.csv`](./Efacec/PV250HE_PV375HE/WebdynSunPM/INV_Efacec_PV250HE_PV375HE_Generic.csv) | `070c0019afda9acf...` |
+| `SRC-EFA-004` | Protocol | **ntu-pv500.mbmap-0.2.3** | [ntu-pv500.mbmap-0.2.3.xlsx](../sources/Efacec/ntu-pv500.mbmap-0.2.3.xlsx) | `XLSX` | [`OTH_Efacec_ntu-pv500.mbmap-0.2.3_Generic.csv`](./Efacec/ntu-pv500.mbmap-0.2.3/WebdynSunPM/OTH_Efacec_ntu-pv500.mbmap-0.2.3_Generic.csv) | `e7af2a4c6ee74a44...` |
 
 ---
 
@@ -303,9 +318,9 @@ Every production definition follows the five Apollo quality standards:
 ---
 
 ## GoodWe
-- **Standard Protocol**: Modbus RTU / TCP
-- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
-- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Standard Protocol**: Modbus RTU / TCP / SunSpec (FC 03, 06, 16)
+- **Baudrate & Framing**: 9600 bps / TCP 502 | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / Register 0x0100.. / 0x8000.. | Word Order: Big-Endian
 - **Indexed Documents**: `14` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
@@ -651,6 +666,18 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## MeierNT
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-MEI-001` | Protocol | **ADL-SR_ModBus-Registers_Customer_EN** | [ADL-SR_ModBus-Registers_Customer_EN.pdf](../sources/MeierNT/ADL-SR_ModBus-Registers_Customer_EN.pdf) | `PDF` | [`SEN_MeierNT_ADL-SR_Generic.csv`](./MeierNT/ADL-SR/WebdynSunPM/SEN_MeierNT_ADL-SR_Generic.csv)<br>[`SEN_MeierNT_MEIER_ADL-SR_Generic.csv`](./MeierNT/MEIER_ADL-SR/WebdynSunPM/SEN_MeierNT_MEIER_ADL-SR_Generic.csv) | `ac5d5e2661e73065...` |
+
+---
+
 ## Panasonic
 - **Standard Protocol**: Modbus RTU / TCP
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
@@ -660,6 +687,18 @@ Every production definition follows the five Apollo quality standards:
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-PAN-001` | Protocol | **kw8m_akw8115_users_e** | [kw8m_akw8115_users_e.pdf](../sources/Panasonic/kw8m_akw8115_users_e.pdf) | `PDF` | [`MET_Panasonic_AKW8115_Generic.csv`](./Panasonic/AKW8115/WebdynSunPM/MET_Panasonic_AKW8115_Generic.csv) | `500ea117230b83b4...` |
+
+---
+
+## PhoenixContact
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-PHO-001` | Protocol | **Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual** | [Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf](../sources/PhoenixContact/Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf) | `PDF` | [`MET_PhoenixContact_EEM-MA600_Generic.csv`](./PhoenixContact/EEM-MA600/WebdynSunPM/MET_PhoenixContact_EEM-MA600_Generic.csv) | `ce5a4445617485a6...` |
 
 ---
 
