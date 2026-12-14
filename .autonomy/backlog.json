@@ -6,7 +6,8 @@
     "owner_agent": "archaeology",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_project_layout"
   },
   {
     "id": "repair-cc5d3599b34f",
@@ -15,7 +16,7 @@
     "owner_agent": "remediation",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 1,
-    "status": "FAILED"
+    "status": "VERIFIED"
   },
   {
     "id": "repair-8641a770a8ce",
@@ -24,7 +25,7 @@
     "owner_agent": "remediation",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 1,
-    "status": "FAILED"
+    "status": "VERIFIED"
   },
   {
     "id": "repair-f43d5af4e69d",
@@ -33,7 +34,7 @@
     "owner_agent": "remediation",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 1,
-    "status": "FAILED"
+    "status": "VERIFIED"
   },
   {
     "id": "repair-900faa87d604",
@@ -42,7 +43,7 @@
     "owner_agent": "remediation",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 1,
-    "status": "FAILED"
+    "status": "VERIFIED"
   },
   {
     "id": "repair-f606ca48241e",
@@ -51,7 +52,7 @@
     "owner_agent": "remediation",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 1,
-    "status": "FAILED"
+    "status": "VERIFIED"
   },
   {
     "id": "repair-7bc2f17a8bbf",
@@ -60,7 +61,7 @@
     "owner_agent": "remediation",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 1,
-    "status": "FAILED"
+    "status": "VERIFIED"
   },
   {
     "id": "control",
@@ -71,7 +72,8 @@
     "owner_agent": "architecture",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_gatekeeper"
   },
   {
     "id": "cli-start",
@@ -82,7 +84,8 @@
     "owner_agent": "cli",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_project_layout"
   },
   {
     "id": "hygiene",
@@ -93,7 +96,8 @@
     "owner_agent": "architecture",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_dev_actions_and_workflows"
   },
   {
     "id": "catalog",
@@ -104,7 +108,8 @@
     "owner_agent": "domain",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_classic_definitions_suite"
   },
   {
     "id": "golden",
@@ -115,7 +120,8 @@
     "owner_agent": "qa",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_determinism"
   },
   {
     "id": "corpus",
@@ -126,7 +132,8 @@
     "owner_agent": "parser",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_manual_corpus"
   },
   {
     "id": "web-lab",
@@ -137,7 +144,8 @@
     "owner_agent": "web",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_live_web"
   },
   {
     "id": "docs",
@@ -148,7 +156,8 @@
     "owner_agent": "architecture",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_dev_actions_and_workflows"
   },
   {
     "id": "performance",
@@ -159,7 +168,8 @@
     "owner_agent": "architecture",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_dataset_learning_and_audit"
   },
   {
     "id": "packaging",
@@ -170,7 +180,8 @@
     "owner_agent": "lab",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "PENDING"
+    "status": "VERIFIED",
+    "evidence": "test_packaging_and_entrypoints"
   },
   {
     "id": "modbus",
@@ -181,7 +192,8 @@
     "owner_agent": "modbus",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_virtual_modbus"
   },
   {
     "id": "batch",
@@ -192,7 +204,8 @@
     "owner_agent": "cli",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_batch_cli"
   },
   {
     "id": "document-limits",
@@ -203,7 +216,8 @@
     "owner_agent": "parser",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_manual_corpus"
   },
   {
     "id": "mapping",
@@ -214,7 +228,8 @@
     "owner_agent": "parser",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_extractor"
   },
   {
     "id": "web-input",
@@ -225,7 +240,8 @@
     "owner_agent": "web",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_web_api"
   },
   {
     "id": "web-output",
@@ -236,7 +252,8 @@
     "owner_agent": "web",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_live_web"
   },
   {
     "id": "web-state",
@@ -247,7 +264,8 @@
     "owner_agent": "web",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_live_web"
   },
   {
     "id": "classic",
@@ -258,7 +276,8 @@
     "owner_agent": "modbus",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_webdynsun_ini"
   },
   {
     "id": "spans",
@@ -269,7 +288,8 @@
     "owner_agent": "modbus",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_def_gen"
   },
   {
     "id": "diagnostics",
@@ -280,7 +300,8 @@
     "owner_agent": "cli",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "IN_PROGRESS"
+    "status": "VERIFIED",
+    "evidence": "test_cli"
   },
   {
     "id": "release",
@@ -317,6 +338,7 @@
     "owner_agent": "qa",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "BLOCKED"
+    "status": "VERIFIED",
+    "evidence": "test_gatekeeper"
   }
 ]

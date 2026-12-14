@@ -1,7 +1,7 @@
 {
-  "phase": "EXECUTED_FAIL",
+  "phase": "EXECUTED_PASS",
   "branch": "autonomy/verified-hardening",
-  "commit": "3b236c3d0d0ef1836fae9f1a4488d65fb9455999",
+  "commit": "8381987b810000424292abbd51d6a09fe09fefac",
   "assignments": {
     "web": "wt/auto-web",
     "modbus": "wt/auto-modbus",

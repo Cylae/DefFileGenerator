@@ -13,3 +13,21 @@
 
 - The first cold invocation stopped because a CSV change was still pending. The next cold pass revealed that the FoxESS manual uses N/A for a gain that does not apply. Explicit N/A now emits a diagnostic, while zero and non-finite divisors remain errors.
 - Read-only SHA-256 verification matched all 360 manifest documents across 57 manufacturers. No source or knowledge dataset refresh was needed.
+
+## Engineering report · Rapport de vérification
+
+[Candidate evidence](.autonomy/DONE.json) · [Decision record](docs/adr/0001-verification.md) · [Bilingual documentation](docs/index.md)
+
+Candidate `8381987b810000424292abbd51d6a09fe09fefac` · Windows · Python 3.12.10 · 2026-12-14
+
+| Command | Result | Observed output |
+|---|---|---|
+| `.venv/Scripts/python.exe .autonomy/gatekeeper --clean-room` | EXECUTED_PASS | Exit 0, 10 outer gates, 12 verification checks, 28 verified tasks |
+| `python .agent/skills/verification-and-e2e/scripts/verify_all.py --full` (cold runner with temporary JSON report) | EXECUTED_PASS | 3,749 passed, 7 skipped, 5 warnings in 408.73 s |
+| `python scripts/validate_production.py` | EXECUTED_PASS | 627 / 627 passed |
+| `python scripts/dev_actions.py docs-audit` | EXECUTED_PASS | PERSONAL_PATH_HITS=0, BROKEN_LOCAL_LINKS=0 |
+| `python -m pytest -p no:cacheprovider -q tests/test_gatekeeper.py tests/test_manual_corpus.py tests/test_extractor.py tests/test_100_equipements_battery.py::test_live_extraction_foxess_industrial_pdf tests/test_paired_catalog_metadata.py --tb=short` | EXECUTED_PASS | 92 passed in 21.94 s |
+
+**English.** Combined coverage reached 82.13%, including 5,168 of 6,836 branches (75.60%). The locked build installed successfully and converted and validated a meter outside the checkout. The previous cold run failed on the FoxESS gain marker, a Windows environment limit for an oversized pytest parameter ID and import formatting under the locked Ruff release. Short case names preserve the full hostile inputs. The final pass used a fresh environment. The seven optional tests requiring private manuals or shared directories were unavailable (EXTERNALLY_BLOCKED). Five warnings concerned test client deprecations and unsupported WMF drawings. Loopback simulation covers synthetic devices only. For an absent gain use JSON null or omit the field. Tabular manuals may use N/A. Zero gain is rejected.
+
+**Français.** La couverture globale atteint 82,13 %, avec 5 168 branches couvertes sur 6 836 (75,60 %). Le paquet installé a converti et validé un compteur hors du dépôt. La passe précédente avait échoué sur la mention FoxESS, la limite Windows de longueur des identifiants de test et le formatage des imports avec la version verrouillée de Ruff. Les identifiants courts conservent les entrées de test intégrales. La dernière passe utilise un nouvel environnement. Sept tests facultatifs nécessitaient des manuels privés ou des répertoires partagés indisponibles. Les cinq avertissements concernent des interfaces de test dépréciées et des illustrations WMF non prises en charge. La simulation en boucle locale utilise uniquement des appareils synthétiques. Pour un gain absent, utilisez null en JSON ou omettez le champ. Les tableaux acceptent N/A. Un gain nul est refusé.
