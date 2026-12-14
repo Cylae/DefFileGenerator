@@ -950,6 +950,23 @@ def _convert_document(
                 detail=f"Uploaded file contains more than {MAX_WEB_REGISTERS} registers, exceeding the maximum allowable limit of {MAX_WEB_REGISTERS}.",
             )
 
+        # Studio previews supported rows and reports the exclusions alongside the result.
+        excluded = []
+        supported = []
+        for line, row in enumerate(full_mapped, 2):
+            dtype = Generator.normalize_type(row.get("Type") or "")
+            if Generator.validate_type(dtype):
+                supported.append(row)
+            else:
+                excluded.append(
+                    dict(
+                        line=line,
+                        severity="WARNING",
+                        code="INVALID_TYPE",
+                        field="Type",
+                        message=f"Skipped unsupported type {dtype}",
+                    )
+                )
         config = GeneratorConfig(
             input_file=input_path,
             output=output_path,
@@ -961,7 +978,7 @@ def _convert_document(
             address_offset=0,
             strict_validation=True,
         )
-        if run_generator(config, input_data=full_mapped) is False:
+        if not supported or run_generator(config, input_data=supported) is False:
             raise HTTPException(
                 status_code=400,
                 detail="Core generator processing failed for uploaded file.",
@@ -1088,7 +1105,7 @@ def _convert_document(
         "extracted_count": len(full_mapped),
         "preview": preview_rows,
         "csv_content": csv_content,
-        "issues": _serialize_issues(report),
+        "issues": excluded + _serialize_issues(report),
         "stats": report.stats,
         "sunspec_generated": len(sunspec_files) > 0,
         "sunspec_files": sunspec_files,
