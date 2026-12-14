@@ -1490,12 +1490,17 @@ def inspect_library_file(
 ) -> InspectResponse:
     """Returns parsed registers, 5 Pillars status, and metadata for in-browser inspection."""
     file_path = _resolve_library_definition(filename, source, relative_path)
+    resolved_file_path = file_path.resolve()
+    layout = _library_layout()
+    allowed_roots = [layout.production.resolve(), layout.definitions.resolve()]
+    if not any(resolved_file_path.is_relative_to(root) for root in allowed_roots):
+        raise HTTPException(status_code=400, detail="Invalid definition path.")
 
     from DefFileGenerator.production_governor import verify_file_pillars
 
-    pillars_valid, pillar_issues = verify_file_pillars(Path(file_path), strict_crlf=True)
+    pillars_valid, pillar_issues = verify_file_pillars(resolved_file_path, strict_crlf=True)
 
-    with open(file_path, encoding="utf-8-sig", errors="replace", newline="") as f:
+    with open(resolved_file_path, encoding="utf-8-sig", errors="replace", newline="") as f:
         csv_content = f.read()
 
     rows = (row for row in csv.reader(io.StringIO(csv_content), delimiter=";") if row)
