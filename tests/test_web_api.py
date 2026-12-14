@@ -321,3 +321,14 @@ class TestWebApiAndStaticAssets(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_edit_coefficient_retains_small_measurements():
+    import pytest
+    from fastapi import HTTPException
+
+    from web.app import _edit_coefficient
+
+    assert float(_edit_coefficient("1e-8", "Factor", 1)) == 1e-8
+    with pytest.raises(HTTPException):
+        _edit_coefficient("1e-9999", "Factor", 1)

@@ -441,8 +441,16 @@ def _json_register(item: Any, fc: str | None) -> dict[str, Any]:
                 raise ExtractionError(f"Invalid JSON numeric value for {field}.")
         canonical[field] = value
     if fc is not None:
-        canonical.setdefault("RegisterType", fc)
-    return {**canonical, **item}
+        supplied = canonical.get("RegisterType")
+        if supplied not in (None, ""):
+            try:
+                actual = Generator(strict=True)._determine_info1(str(supplied), 1)
+            except ValueError as exc:
+                raise ExtractionError("Invalid JSON function code") from exc
+            if actual != fc:
+                raise ExtractionError("JSON function code conflicts with register bank")
+        canonical["RegisterType"] = fc
+    return {**canonical, **{key: value for key, value in item.items() if key not in canonical}}
 
 
 # -----------------------------------------------------------------------------
@@ -1919,6 +1927,8 @@ class Extractor:
                         ("discrete_inputs", "2"),
                     ]
                     if isinstance(data, dict):
+                        if data.get("registers") and any(data.get(k) for k, _ in section_map):
+                            raise ExtractionError("Cannot mix flat registers and named banks")
                         found_section = False
                         for section_key, fc_code in section_map:
                             regs = data.get(section_key, [])
@@ -1977,6 +1987,8 @@ class Extractor:
         Yields:
             dict[str, Any]: Normalized register dictionary ready for definition generation.
         """
+        if type(address_offset) is not int or abs(address_offset) > 65535:
+            raise ExtractionError("Invalid address offset")
         if not tables:
             return
 
@@ -2255,6 +2267,9 @@ class Extractor:
                         current_section_reg_type = "Holding Register"
 
                 new_row = {target: r.get(src_col) for target, src_col in col_map.items()}
+                for field in _JSON_FIELDS.values():
+                    if field in r and field not in self.mapping:
+                        new_row[field] = r[field]
                 if col_map.get("Address") == "__high_low_combined__":
                     raw_hi = str(r.get(col_map["HighByte"], "")).strip()
                     raw_lo = str(r.get(col_map["LowByte"], "")).strip()
@@ -2384,6 +2399,20 @@ class Extractor:
                         f"{addr} shifted by {address_offset} to {new_row['Address']}",
                     )
 
+                for numeric_field in ("Gain", "Offset", "ScaleFactor", "Factor"):
+                    number = new_row.get(numeric_field)
+                    if number is None or not str(number).strip():
+                        continue
+                    parsed = Generator._parse_numeric(number, default=math.nan)
+                    if (
+                        isinstance(number, bool)
+                        or not math.isfinite(parsed)
+                        or (numeric_field == "Gain" and parsed and not math.isfinite(1.0 / parsed))
+                    ):
+                        self._report(
+                            line, "INVALID_SCALING", numeric_field, "Invalid numeric value"
+                        )
+                        raise ExtractionError(f"Invalid {numeric_field} at row {line}")
                 # Gain column expresses a divisor (e.g. Huawei 10 -> 0.1 multiplier)
                 factor = new_row.get("Factor")
                 if factor is None or str(factor).strip() == "":
@@ -2412,7 +2441,13 @@ class Extractor:
                             pass
 
                 if new_row.get("Factor") is not None:
-                    new_row["Factor"] = str(Generator._parse_numeric(new_row["Factor"], 1.0))
+                    raw_factor = str(new_row["Factor"]).strip()
+                    try:
+                        Generator._calculate_coefficients(raw_factor, "", "", reject_invalid=True)
+                    except ValueError as exc:
+                        self._report(line, "INVALID_SCALING", "Factor", str(exc))
+                        raise ExtractionError(f"Invalid Factor at row {line}") from exc
+                    new_row["Factor"] = str(Generator._parse_numeric(raw_factor, 1.0))
 
                 var_name = str(new_row.get("Name") or "").strip()
                 if var_name in ("“", '"', "”", "«", "»") and last_valid_name:

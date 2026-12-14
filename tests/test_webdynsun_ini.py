@@ -473,3 +473,13 @@ class TestWebdynSunIni(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@pytest.mark.parametrize(
+    ("address", "dtype"), [("0_1", "U8"), ("0_1_2", "BITS"), ("0", "U32_B"), ("0", "U32_W")]
+)
+def test_complete_classic_export_rejects_unrepresentable_layouts(address, dtype):
+    _, skipped = render_webdynsun_ini_from_rows(
+        [["1", "3", address, dtype, "", "Reading", "", "1", "0", "", "4"]], split_64bit=True
+    )
+    assert len(skipped) == 1

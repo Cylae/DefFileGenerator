@@ -532,3 +532,25 @@ def test_unresolved_excel_formula_does_not_reuse_prior_row(tmp_path: Path) -> No
     parser = Extractor()
     with pytest.raises(ExtractionError, match="reference"):
         list(parser.map_and_clean(parser.extract_from_excel(str(source))))
+
+
+def test_json_sections_bind_function_codes():
+    import pytest
+
+    from DefFileGenerator.extractor import ExtractionError, _json_register
+
+    for value in (None, "", 4, "FC04"):
+        assert _json_register({"function_code": value}, "4")["RegisterType"] == "4"
+    for value in (3, "FC06", "invalid"):
+        with pytest.raises(ExtractionError):
+            _json_register({"function_code": value}, "4")
+
+
+def test_malformed_scaling_is_not_replaced_by_unity():
+    import pytest
+
+    from DefFileGenerator.extractor import ExtractionError, Extractor
+
+    for factor in ("NaN", "1/0", "1e-9999", "oops"):
+        with pytest.raises(ExtractionError):
+            list(Extractor().map_and_clean([[{"Address": 1, "Name": "Meter", "Factor": factor}]]))

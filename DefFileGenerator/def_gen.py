@@ -1094,7 +1094,7 @@ class Generator:
         line_num: int,
         seen_names: dict[str, int],
         seen_tags: dict[str, int],
-        next_suffix: dict[str, int],
+        next_suffix: dict[str, int] | None = None,
     ) -> str:
         """
         Generates and deduplicates the Webdyn variable Tag from the register Name.
@@ -1132,6 +1132,16 @@ class Generator:
             logging.warning(
                 f"Line {line_num}: Duplicate Tag '{tag}' detected. Previous at line {seen_tags[tag]}."
             )
+        if (
+            _VALID_IDENTIFIER.fullmatch(tag)
+            and tag in seen_tags
+            and (self.strict or next_suffix is None)
+        ):
+            if self.strict:
+                raise ValueError(f"Line {line_num}: duplicate explicit tag {tag}")
+            return tag
+        if next_suffix is None:
+            next_suffix = {}
         if not _VALID_IDENTIFIER.fullmatch(tag):
             normalized = unicodedata.normalize("NFKD", tag or name)
             ascii_name = "".join(ch for ch in normalized if not unicodedata.combining(ch))

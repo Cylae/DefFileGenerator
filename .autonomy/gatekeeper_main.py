@@ -171,7 +171,8 @@ class Run:
         return code == 0
 
     def checkpoint(self) -> None:
-        save(HERE / "last_report.json", self.report)
+        name = "last_report.json" if self.mode == "clean-room" else f"logs/{self.mode}-latest.json"
+        save(HERE / name, self.report)
 
     def cold(self, tmp: Path) -> None:
         venv = tmp / "env"

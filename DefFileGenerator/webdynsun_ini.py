@@ -302,6 +302,17 @@ def render_webdynsun_ini_from_rows(
         dtype_u = cols[3].strip().upper()
         name = _sanitize_ini_field(cols[5]) or f"Var_{row_num}"
         split = bool(split_64bit and _TYPE64.fullmatch(dtype_u) and fc in {3, 4})
+        if (
+            split_64bit
+            and not split
+            and (
+                "_" in dtype_u
+                or dtype_u in {"I8", "U8"}
+                or (dtype_u == "BITS" and (fc not in {1, 2} or not raw_addr.endswith("_0_1")))
+            )
+        ):
+            skip(row_num, f"Row {row_num}: Classic cannot preserve {dtype_u} layout at {raw_addr}")
+            continue
         meta = _parse_addr_and_meta(raw_addr, "U32" if split else dtype_u)
         if meta is None:
             skip(

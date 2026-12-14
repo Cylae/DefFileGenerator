@@ -366,3 +366,19 @@ class TestBatchCommand:
         assert exc.value.code == 1
         [definition] = output_dir.glob("*.csv")
         assert ";10;U16;;Current;" in definition.read_text(encoding="utf-8")
+
+
+def test_batch_updates_final_version_ledger(tmp_path):
+    import hashlib
+    import json
+
+    source = tmp_path / "ABB_Meter.csv"
+    source.write_text("Address,Name,Type\n1,Power,U16\n")
+    output = tmp_path / "Lab" / "Meter" / "WebdynSunPM"
+    main(["batch", str(source), "-o", str(output), "--sunspec", "off"])
+    [csv_path] = output.glob("*.csv")
+    files = json.loads((output.parent / "VERSIONS.json").read_bytes())["files"]
+    assert (
+        files["WebdynSunPM/" + csv_path.name]["sha256"]
+        == hashlib.sha256(csv_path.read_bytes()).hexdigest()
+    )

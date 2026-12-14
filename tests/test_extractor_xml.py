@@ -59,10 +59,14 @@ class TestSanitizeCsvFieldExtended(unittest.TestCase):
         self.assertEqual(self._s("\t=EVIL"), "'\t=EVIL")
 
     def test_cr_prefix(self):
-        self.assertEqual(self._s("\r=EVIL"), "'\r=EVIL")
+        result = self._s("\r=EVIL")
+        self.assertEqual(result, "' =EVIL")
+        self.assertEqual(result.splitlines(), [result])
 
     def test_lf_prefix(self):
-        self.assertEqual(self._s("\n=EVIL"), "'\n=EVIL")
+        result = self._s("\n=EVIL")
+        self.assertEqual(result, "' =EVIL")
+        self.assertEqual(result.splitlines(), [result])
 
     def test_nbsp_prefix(self):
         self.assertEqual(self._s("\u00a0=EVIL"), "'\u00a0=EVIL")

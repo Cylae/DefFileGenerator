@@ -424,12 +424,12 @@ class SunSpecGenerateRequest(BaseModel):
     manufacturer: str = "Generic"
     model: str = "SunSpec"
     category: str = "Inverter"
-    base_address: int = 40000
-    common_model_len: int = 65
+    base_address: StrictInt = 40000
+    common_model_len: StrictInt = 65
     profile: str = "DER700"
     topology: str = "ThreePhase"
-    model_ids: list[int] = []
-    mppt_ports: int = 0
+    model_ids: list[StrictInt] = []
+    mppt_ports: StrictInt = 0
 
 
 class SunSpecGenerateResponse(BaseModel):
@@ -829,14 +829,16 @@ async def convert_file(
     model: str = Form("Model"),
     protocol: str = Form("Modbus"),
     category: str = Form("Inverter"),
-    address_offset: int = Form(0),
+    address_offset: int = Form(0, ge=-65535, le=65535),
     forced_write: str = Form(""),
     tag: bool = Form(True),
     sunspec_mode: str = Form("auto"),
-    sunspec_base: int = Form(40000),
-    sunspec_ports: int = Form(0),
+    sunspec_base: int = Form(40000, ge=0, le=65535),
+    sunspec_ports: int = Form(0, ge=0, le=64),
 ) -> ConvertResponse:
     """Convert PDF, Excel, delimited text, XML or JSON to a WebdynSunPM definition CSV."""
+    if sunspec_mode not in {"auto", "force", "off"}:
+        raise HTTPException(400, "Invalid SunSpec mode")
     # Legacy clients send full names here. The on-disk input always has a fixed stem.
     safe_filename = _sanitize_upload_filename(file.filename, allow_basename=True)
 
@@ -2037,7 +2039,12 @@ def _edit_coefficient(value: str | float, field: str, index: int) -> str:
         numeric = math.nan
     if not math.isfinite(numeric):
         raise HTTPException(status_code=400, detail=f"Register {index} requires a finite {field}.")
-    return f"{numeric:.6f}"
+    if numeric == 0 and re.search(r"[1-9]", str(value).lower().split("e")[0]):
+        raise HTTPException(
+            status_code=400, detail=f"Register {index} has an out-of-range {field}."
+        )
+    formatted = f"{numeric:.6f}"
+    return formatted if float(formatted) == numeric else str(numeric)
 
 
 @app.post("/api/definition/revalidate", response_model=RevalidateDefinitionResponse)
@@ -2207,6 +2214,12 @@ def sunspec_generate(payload: SunSpecGenerateRequest) -> SunSpecGenerateResponse
     )
 
     prefix_map = {"Inverter": "INV", "Meter": "MET", "Battery": "BAT"}
+    if (
+        len(set(payload.model_ids)) != len(payload.model_ids)
+        or not 0 <= payload.base_address <= 65535
+        or not 0 <= payload.mppt_ports <= 64
+    ):
+        raise HTTPException(400, "Invalid SunSpec parameters")
     prefix = prefix_map.get(payload.category, "INV")
 
     def _normalize_enum_key(raw: str) -> str:

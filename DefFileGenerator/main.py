@@ -21,6 +21,7 @@ import os
 import re
 import sys
 import tempfile
+import threading
 from collections.abc import Iterator
 from contextlib import nullcontext
 from pathlib import Path
@@ -42,6 +43,7 @@ from DefFileGenerator.io_utils import paths_refer_to_same_file, staged_text_outp
 ALLOWED_EXTENSIONS = frozenset(
     {".pdf", ".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".tsv", ".txt", ".xml", ".json"}
 )
+_VERSION_LOCK = threading.Lock()
 RE_SLUGIFY = re.compile(r"[^a-zA-Z0-9]")
 
 
@@ -894,6 +896,10 @@ def _convert_single_doc(
                 except FileExistsError:
                     return False, doc.name, None, "Destination exists. Use --force to overwrite."
 
+        from DefFileGenerator.versioning import sync_versioning_for_output
+
+        with _VERSION_LOCK:
+            sync_versioning_for_output(out_file)
         if sunspec != "off":
             try:
                 from DefFileGenerator.sunspec import (
