@@ -26,7 +26,7 @@ class TestDeterministicOutput(unittest.TestCase):
         os.unlink(target)
         env = dict(os.environ, PYTHONPATH=REPO_ROOT, PYTHONHASHSEED=str(seed))
         try:
-            subprocess.run(
+            result = subprocess.run(
                 [
                     sys.executable,
                     CLI,
@@ -42,11 +42,12 @@ class TestDeterministicOutput(unittest.TestCase):
                     target,
                 ],
                 capture_output=True,
+                timeout=60,
                 env=env,
                 cwd=REPO_ROOT,
             )
-            if not os.path.exists(target):
-                return None
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertGreater(os.path.getsize(target), 0)
             with open(target, "rb") as f:
                 return hashlib.sha256(f.read()).hexdigest()
         finally:
@@ -55,8 +56,7 @@ class TestDeterministicOutput(unittest.TestCase):
 
     def test_output_is_stable_across_hash_seeds(self):
         for fixture in self.FIXTURES:
-            if not os.path.exists(os.path.join(REPO_ROOT, fixture)):
-                continue
+            self.assertTrue(os.path.isfile(os.path.join(REPO_ROOT, fixture)))
             with self.subTest(fixture=fixture):
                 digests = {self._digest(fixture, seed) for seed in range(4)}
                 self.assertEqual(
@@ -89,6 +89,8 @@ class TestDeterministicOutput(unittest.TestCase):
                     target,
                 ],
                 capture_output=True,
+                check=True,
+                timeout=60,
                 env=env,
                 cwd=REPO_ROOT,
             )

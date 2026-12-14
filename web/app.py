@@ -18,10 +18,14 @@ import sys
 import tempfile
 import threading
 import zipfile
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from itertools import islice
 from pathlib import Path
 from typing import Any, Literal
+
+import anyio
 
 # Inject parent directory to import core modules cleanly
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -32,7 +36,8 @@ from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 from fastapi.responses import FileResponse, JSONResponse, Response  # noqa: E402
 from fastapi.routing import APIRoute  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
-from pydantic import BaseModel  # noqa: E402
+from pydantic import BaseModel, StrictFloat, StrictInt  # noqa: E402
+from starlette.datastructures import Headers, MutableHeaders  # noqa: E402
 from starlette.exceptions import HTTPException as StarletteHTTPException  # noqa: E402
 from starlette.formparsers import MultiPartException  # noqa: E402
 from starlette.types import ASGIApp, Message, Receive, Scope, Send  # noqa: E402
@@ -55,17 +60,23 @@ MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 UPLOAD_CHUNK_BYTES = 1024 * 1024
 MAX_WEB_REGISTERS = 65536
 MAX_MULTIPART_OVERHEAD_BYTES = 64 * 1024
+MAX_EDIT_BYTES = MAX_WEB_REGISTERS * 512
 _INVALID_FILENAME_CHARS = frozenset('<>:"|?*\x00')
+_DEVICE_NAME = re.compile(r"(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|(?:COM|LPT)[0-9¹²³])", re.I)
 
 
-def _sanitize_upload_filename(raw_filename: str | None) -> str:
+def _sanitize_upload_filename(raw_filename: str | None, *, allow_basename: bool = False) -> str:
     """Validate and extract a safe basename free of traversal and OS-illegal characters."""
     if not raw_filename:
         raise HTTPException(status_code=400, detail="Uploaded file must have a filename.")
-    safe_filename = os.path.basename(raw_filename.replace("\\", "/").strip())
+    normalized = raw_filename.replace("\\", "/").strip()
+    safe_filename = normalized.rsplit("/", 1)[-1]
     if (
         not safe_filename
-        or safe_filename in (".", "..")
+        or (not allow_basename and normalized != safe_filename)
+        or safe_filename.endswith((".", " "))
+        or len(safe_filename.encode("utf-8")) > 255
+        or _DEVICE_NAME.fullmatch(safe_filename.partition(".")[0].rstrip())
         or any(ch in _INVALID_FILENAME_CHARS or ord(ch) < 32 for ch in safe_filename)
     ):
         raise HTTPException(status_code=400, detail="Invalid filename provided.")
@@ -127,26 +138,27 @@ UPLOAD_PATHS = frozenset(
 
 
 class UploadBodyLimitMiddleware:
-    """Bound bytes before multipart parsing can spool upload files."""
+    """Limit actual POST bytes before multipart spooling or JSON decoding."""
 
     def __init__(self, app: ASGIApp):
         self.app = app
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        if (
-            scope["type"] != "http"
-            or scope["method"] != "POST"
-            or scope["path"] not in UPLOAD_PATHS
-        ):
+        if scope["type"] != "http" or scope["method"] != "POST":
             await self.app(scope, receive, send)
             return
 
-        maximum = MAX_UPLOAD_BYTES + MAX_MULTIPART_OVERHEAD_BYTES
+        maximum = MAX_UPLOAD_BYTES
+        detail = f"Request exceeds the {maximum} byte limit."
+        if scope["path"] in UPLOAD_PATHS:
+            maximum += MAX_MULTIPART_OVERHEAD_BYTES
+            detail = f"Upload request exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MiB limit plus bounded multipart metadata."
+        elif scope["path"] == "/api/definition/revalidate":
+            maximum = MAX_EDIT_BYTES
+            detail = f"Definition exceeds the {maximum} byte limit."
         rejection = JSONResponse(
             status_code=413,
-            content={
-                "detail": f"Upload request exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MiB limit plus bounded multipart metadata."
-            },
+            content={"detail": detail},
         )
         for name, value in scope.get("headers", []):
             if name.lower() == b"content-length":
@@ -188,6 +200,45 @@ class UploadBodyLimitMiddleware:
             await rejection(scope, receive, send)
 
 
+class BrowserSecurityMiddleware:
+    """Protect Studio pages and prevent cross-origin browser writes to version history."""
+
+    def __init__(self, app: ASGIApp):
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        async def send_headers(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                headers = MutableHeaders(scope=message)
+                headers["X-Content-Type-Options"] = "nosniff"
+                headers["Referrer-Policy"] = "no-referrer"
+                headers["X-Frame-Options"] = "DENY"
+                policy = "frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
+                if scope["path"] in ("/", "/static/index.html"):
+                    policy += "; script-src 'self'; connect-src 'self'; img-src 'self' data:"
+                headers["Content-Security-Policy"] = policy
+            await send(message)
+
+        if scope["method"] == "POST" and scope["path"].startswith("/api/versions/"):
+            headers = Headers(scope=scope)
+            origin = headers.get("origin")
+            expected = f"{scope['scheme']}://{headers.get('host', '')}"
+            if (origin and origin != expected) or headers.get("sec-fetch-site") in (
+                "cross-site",
+                "same-site",
+            ):
+                await JSONResponse(
+                    status_code=403,
+                    content={"detail": "Cross-origin version changes are forbidden."},
+                )(scope, receive, send_headers)
+                return
+        await self.app(scope, receive, send_headers)
+
+
 class UploadRoute(APIRoute):
     """Apply file-count limits before FastAPI parses the same cached form."""
 
@@ -224,6 +275,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(BrowserSecurityMiddleware)
 
 
 class HealthResponse(BaseModel):
@@ -310,15 +362,15 @@ class CompanionIniResponse(BaseModel):
 
 
 class RegisterEditItem(BaseModel):
-    index: int | None = None
+    index: StrictInt | None = None
     reg_type: str = "3"
-    address: int | str
+    address: StrictInt | str
     data_type: str = "U16"
     operation: str = ""
     name: str
     tag: str = ""
-    factor: str | float = "1.000000"
-    offset: str | float = "0.000000"
+    factor: str | StrictFloat = "1.000000"
+    offset: str | StrictFloat = "0.000000"
     unit: str = ""
     action: str = "4"
 
@@ -372,12 +424,12 @@ class SunSpecGenerateRequest(BaseModel):
     manufacturer: str = "Generic"
     model: str = "SunSpec"
     category: str = "Inverter"
-    base_address: int = 40000
-    common_model_len: int = 65
+    base_address: StrictInt = 40000
+    common_model_len: StrictInt = 65
     profile: str = "DER700"
     topology: str = "ThreePhase"
-    model_ids: list[int] = []
-    mppt_ports: int = 0
+    model_ids: list[StrictInt] = []
+    mppt_ports: StrictInt = 0
 
 
 class SunSpecGenerateResponse(BaseModel):
@@ -503,11 +555,21 @@ class RestoreRequest(BaseModel):
     file_name: str | None = None
 
 
+@asynccontextmanager
+async def _upload_workspace() -> AsyncIterator[str]:
+    workspace = await run_in_threadpool(tempfile.TemporaryDirectory)
+    try:
+        yield workspace.name
+    finally:
+        with anyio.CancelScope(shield=True):
+            await run_in_threadpool(workspace.cleanup)
+
+
 async def _save_upload(file: UploadFile, destination: str) -> None:
     """Persist an upload in bounded chunks and reject oversized payloads."""
     total = 0
     try:
-        with open(destination, "wb") as output:
+        async with await anyio.open_file(destination, "wb") as output:
             while True:
                 chunk = await file.read(UPLOAD_CHUNK_BYTES)
                 if not chunk:
@@ -518,9 +580,10 @@ async def _save_upload(file: UploadFile, destination: str) -> None:
                         status_code=413,
                         detail=f"Uploaded file exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MiB limit.",
                     )
-                output.write(chunk)
+                await output.write(chunk)
     finally:
-        await file.close()
+        with anyio.CancelScope(shield=True):
+            await file.close()
 
 
 @dataclass(frozen=True)
@@ -658,7 +721,7 @@ def _scan_definition_entries(root: Path) -> list[tuple[str, str, int, int]]:
         try:
             with os.scandir(current) as it:
                 for entry in it:
-                    if entry.name == "sources":
+                    if entry.name.casefold() == "sources":
                         continue
                     try:
                         if entry.is_dir(follow_symlinks=False):
@@ -678,6 +741,8 @@ def _scan_definition_entries(root: Path) -> list[tuple[str, str, int, int]]:
 
 def _get_directory_catalog(target_dir: str, source_name: str) -> list[LibraryItem]:
     """Return cached LibraryItem entries for target_dir, recomputing only changed files."""
+    from DefFileGenerator.production_governor import verify_file_pillars
+
     resolved_key = os.path.normcase(os.path.realpath(target_dir))
     cache_key = (resolved_key, source_name)
     key_lock = _get_cache_key_lock(("catalog", resolved_key, source_name))
@@ -706,6 +771,7 @@ def _get_directory_catalog(target_dir: str, source_name: str) -> list[LibraryIte
             mfg = parts[1] if len(parts) > 1 else "Unknown"
             model = "_".join(parts[2:]) if len(parts) > 2 else parts[-1]
             reg_count = _count_csv_registers(filepath)
+            pillars_valid, _ = verify_file_pillars(Path(filepath), strict_crlf=True)
             item = LibraryItem(
                 filename=entry_name,
                 relative_path=Path(filepath).relative_to(target_dir).as_posix(),
@@ -715,7 +781,7 @@ def _get_directory_catalog(target_dir: str, source_name: str) -> list[LibraryIte
                 model=model,
                 size_kb=round(size_bytes / 1024, 1),
                 registers=reg_count,
-                pillars_valid=True,
+                pillars_valid=pillars_valid,
                 source=source_name,
             )
             new_files[filepath] = _CachedCatalogFile(
@@ -763,31 +829,39 @@ async def convert_file(
     model: str = Form("Model"),
     protocol: str = Form("Modbus"),
     category: str = Form("Inverter"),
-    address_offset: int = Form(0),
+    address_offset: int = Form(0, ge=-65535, le=65535),
     forced_write: str = Form(""),
     tag: bool = Form(True),
     sunspec_mode: str = Form("auto"),
-    sunspec_base: int = Form(40000),
-    sunspec_ports: int = Form(0),
+    sunspec_base: int = Form(40000, ge=0, le=65535),
+    sunspec_ports: int = Form(0, ge=0, le=64),
 ) -> ConvertResponse:
-    """Converts an uploaded documentation file (PDF, Excel, CSV, XML) to a WebdynSunPM definition CSV."""
-    if not file.filename:
-        raise HTTPException(status_code=400, detail="Uploaded file must have a filename.")
-
-    # Sanitize filename to prevent path traversal attack
-    safe_filename = os.path.basename(file.filename.replace("\\", "/").strip())
-    if not safe_filename or safe_filename in (".", ".."):
-        raise HTTPException(status_code=400, detail="Invalid filename provided.")
+    """Convert PDF, Excel, delimited text, XML or JSON to a WebdynSunPM definition CSV."""
+    if sunspec_mode not in {"auto", "force", "off"}:
+        raise HTTPException(400, "Invalid SunSpec mode")
+    # Legacy clients send full names here. The on-disk input always has a fixed stem.
+    safe_filename = _sanitize_upload_filename(file.filename, allow_basename=True)
 
     ext = os.path.splitext(safe_filename)[1].lower()
-    allowed_exts = {".pdf", ".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".xml", ".json"}
+    allowed_exts = {
+        ".pdf",
+        ".xlsx",
+        ".xlsm",
+        ".xltx",
+        ".xltm",
+        ".csv",
+        ".tsv",
+        ".txt",
+        ".xml",
+        ".json",
+    }
     if ext not in allowed_exts:
         raise HTTPException(
             status_code=400,
-            detail=f"Unsupported file format '{ext}'. Allowed: PDF, Excel, CSV, XML, JSON.",
+            detail=f"Unsupported file format '{ext}'. Allowed formats include PDF, Excel, CSV, TSV, TXT, XML and JSON.",
         )
 
-    with tempfile.TemporaryDirectory() as temp_dir:
+    async with _upload_workspace() as temp_dir:
         input_path = os.path.join(temp_dir, f"source_input{ext}")
         output_path = os.path.join(temp_dir, "generated_definition.csv")
 
@@ -836,7 +910,7 @@ def _convert_document(
             raw_data = extractor.extract_from_excel(input_path)
         elif ext == ".pdf":
             raw_data = extractor.extract_from_pdf(input_path)
-        elif ext == ".csv":
+        elif ext in {".csv", ".tsv", ".txt"}:
             raw_data = extractor.extract_from_csv(input_path)
         elif ext == ".xml":
             raw_data = extractor.extract_from_xml(input_path)
@@ -876,6 +950,23 @@ def _convert_document(
                 detail=f"Uploaded file contains more than {MAX_WEB_REGISTERS} registers, exceeding the maximum allowable limit of {MAX_WEB_REGISTERS}.",
             )
 
+        # Studio previews supported rows and reports the exclusions alongside the result.
+        excluded = []
+        supported = []
+        for line, row in enumerate(full_mapped, 2):
+            dtype = Generator.normalize_type(row.get("Type") or "")
+            if Generator.validate_type(dtype):
+                supported.append(row)
+            else:
+                excluded.append(
+                    dict(
+                        line=line,
+                        severity="WARNING",
+                        code="INVALID_TYPE",
+                        field="Type",
+                        message=f"Skipped unsupported type {dtype}",
+                    )
+                )
         config = GeneratorConfig(
             input_file=input_path,
             output=output_path,
@@ -887,7 +978,7 @@ def _convert_document(
             address_offset=0,
             strict_validation=True,
         )
-        if run_generator(config, input_data=full_mapped) is False:
+        if not supported or run_generator(config, input_data=supported) is False:
             raise HTTPException(
                 status_code=400,
                 detail="Core generator processing failed for uploaded file.",
@@ -927,7 +1018,7 @@ def _convert_document(
                 status_code=400,
                 detail=f"Generated definition failed strict validation: {sample}",
             )
-        with open(output_path, encoding="utf-8-sig") as generated:
+        with open(output_path, encoding="utf-8-sig", newline="") as generated:
             csv_content = generated.read()
     except HTTPException:
         raise
@@ -988,7 +1079,7 @@ def _convert_document(
                         force_overwrite=True,
                     )
                     if gen_res.is_valid and gen_res.output_path.exists():
-                        with open(gen_res.output_path, encoding="utf-8-sig") as sf:
+                        with open(gen_res.output_path, encoding="utf-8-sig", newline="") as sf:
                             s_content = sf.read()
                         s_preview = definition_preview(s_content, limit=200)
                         sunspec_files.append(
@@ -1014,7 +1105,7 @@ def _convert_document(
         "extracted_count": len(full_mapped),
         "preview": preview_rows,
         "csv_content": csv_content,
-        "issues": _serialize_issues(report),
+        "issues": excluded + _serialize_issues(report),
         "stats": report.stats,
         "sunspec_generated": len(sunspec_files) > 0,
         "sunspec_files": sunspec_files,
@@ -1055,12 +1146,7 @@ def _validate_document(input_path: str, safe_filename: str) -> dict[str, Any]:
 @app.post("/api/validate", response_model=ValidateResponse)
 async def validate_file(file: UploadFile = File(...)) -> ValidateResponse:
     """Validates an uploaded WebdynSunPM CSV definition file."""
-    if not file.filename:
-        raise HTTPException(status_code=400, detail="Uploaded file must have a filename.")
-
-    safe_filename = os.path.basename(file.filename.replace("\\", "/").strip())
-    if not safe_filename or safe_filename in (".", ".."):
-        raise HTTPException(status_code=400, detail="Invalid filename provided.")
+    safe_filename = _sanitize_upload_filename(file.filename, allow_basename=True)
 
     ext = os.path.splitext(safe_filename)[1].lower()
     if ext not in {".csv", ".txt"}:
@@ -1069,7 +1155,7 @@ async def validate_file(file: UploadFile = File(...)) -> ValidateResponse:
             detail=f"Unsupported file format '{ext}'. Validation requires a CSV definition file (.csv, .txt).",
         )
 
-    with tempfile.TemporaryDirectory() as temp_dir:
+    async with _upload_workspace() as temp_dir:
         input_path = os.path.join(temp_dir, f"source_input{ext}")
         await _save_upload(file, input_path)
 
@@ -1096,7 +1182,7 @@ def _tag_document(
             normalize_legacy=normalize_legacy,
         )
         report = Generator().validate_csv_detailed(output_path, strict=False)
-        with open(output_path, encoding="utf-8-sig") as f:
+        with open(output_path, encoding="utf-8-sig", newline="") as f:
             csv_content = f.read()
     except Exception:
         logger.exception("Tagging error for %s", safe_filename)
@@ -1192,7 +1278,7 @@ def _audit_document(
 
     if fix_stats:
         result["fix_applied"] = fix_stats
-        with open(target_path, encoding="utf-8-sig") as f:
+        with open(target_path, encoding="utf-8-sig", newline="") as f:
             content_fixed = f.read()
             result["csv_content"] = content_fixed
             result["fixed_csv_content"] = content_fixed
@@ -1215,11 +1301,11 @@ async def tag_file(
             detail=f"Unsupported file format '{ext}'. Tagging requires a CSV definition file (.csv, .txt).",
         )
 
-    with tempfile.TemporaryDirectory() as temp_dir:
+    async with _upload_workspace() as temp_dir:
         in_dir = os.path.join(temp_dir, "in")
         out_dir = os.path.join(temp_dir, "out")
-        os.makedirs(in_dir, exist_ok=True)
-        os.makedirs(out_dir, exist_ok=True)
+        await anyio.Path(in_dir).mkdir()
+        await anyio.Path(out_dir).mkdir()
         input_path = os.path.join(in_dir, safe_filename)
         output_path = os.path.join(out_dir, safe_filename)
         await _save_upload(file, input_path)
@@ -1251,11 +1337,11 @@ async def audit_file(
             detail=f"Unsupported file format '{ext}'. Auditing requires a CSV definition file (.csv, .txt).",
         )
 
-    with tempfile.TemporaryDirectory() as temp_dir:
+    async with _upload_workspace() as temp_dir:
         in_dir = os.path.join(temp_dir, "in")
         out_dir = os.path.join(temp_dir, "out")
-        os.makedirs(in_dir, exist_ok=True)
-        os.makedirs(out_dir, exist_ok=True)
+        await anyio.Path(in_dir).mkdir()
+        await anyio.Path(out_dir).mkdir()
         input_path = os.path.join(in_dir, safe_filename)
         output_path = os.path.join(out_dir, safe_filename)
         await _save_upload(file, input_path)
@@ -1404,27 +1490,31 @@ def inspect_library_file(
 ) -> InspectResponse:
     """Returns parsed registers, 5 Pillars status, and metadata for in-browser inspection."""
     file_path = _resolve_library_definition(filename, source, relative_path)
+    resolved_file_path = file_path.resolve()
+    layout = _library_layout()
+    allowed_roots = [layout.production.resolve(), layout.definitions.resolve()]
+    if not any(resolved_file_path.is_relative_to(root) for root in allowed_roots):
+        raise HTTPException(status_code=400, detail="Invalid definition path.")
 
     from DefFileGenerator.production_governor import verify_file_pillars
 
-    pillars_valid, pillar_issues = verify_file_pillars(Path(file_path))
+    pillars_valid, pillar_issues = verify_file_pillars(resolved_file_path, strict_crlf=True)
 
-    with open(file_path, encoding="utf-8-sig", errors="replace") as f:
+    with open(resolved_file_path, encoding="utf-8-sig", errors="replace", newline="") as f:
         csv_content = f.read()
 
-    lines = [ln.strip() for ln in csv_content.splitlines() if ln.strip()]
-    if not lines:
+    rows = (row for row in csv.reader(io.StringIO(csv_content), delimiter=";") if row)
+    header_cols = next(rows, None)
+    if not header_cols:
         raise HTTPException(status_code=400, detail="Empty definition file.")
 
-    header_cols = lines[0].split(";")
     protocol = header_cols[0] if len(header_cols) > 0 else "Modbus"
     category = header_cols[1] if len(header_cols) > 1 else "Inverter"
     mfg = header_cols[2] if len(header_cols) > 2 else "Unknown"
     model = header_cols[3] if len(header_cols) > 3 else "Unknown"
 
     registers: list[dict[str, Any]] = []
-    for line in lines[1:]:
-        cols = line.split(";")
+    for cols in rows:
         if len(cols) < 11:
             cols.extend([""] * (11 - len(cols)))
         registers.append(
@@ -1964,6 +2054,21 @@ def _sanitize_revalidate_field(val: Any) -> str:
     return sanitized.replace(";", " ").replace("\r", " ").replace("\n", " ")
 
 
+def _edit_coefficient(value: str | float, field: str, index: int) -> str:
+    try:
+        numeric = float(value)
+    except (ValueError, OverflowError):
+        numeric = math.nan
+    if not math.isfinite(numeric):
+        raise HTTPException(status_code=400, detail=f"Register {index} requires a finite {field}.")
+    if numeric == 0 and re.search(r"[1-9]", str(value).lower().split("e")[0]):
+        raise HTTPException(
+            status_code=400, detail=f"Register {index} has an out-of-range {field}."
+        )
+    formatted = f"{numeric:.6f}"
+    return formatted if float(formatted) == numeric else str(numeric)
+
+
 @app.post("/api/definition/revalidate", response_model=RevalidateDefinitionResponse)
 def revalidate_definition(
     payload: RevalidateDefinitionRequest,
@@ -1977,9 +2082,9 @@ def revalidate_definition(
             detail=f"Definition exceeds maximum allowed {MAX_WEB_REGISTERS} registers.",
         )
 
-    safe_filename = _sanitize_upload_filename(payload.filename)
+    safe_filename = _sanitize_upload_filename(payload.filename, allow_basename=True)
     if not safe_filename.lower().endswith(".csv"):
-        safe_filename += ".csv"
+        safe_filename = _sanitize_upload_filename(safe_filename + ".csv")
 
     protocol = _sanitize_revalidate_field(payload.protocol)
     category = _sanitize_revalidate_field(payload.category)
@@ -1991,17 +2096,6 @@ def revalidate_definition(
     writer.writerow([protocol, category, manufacturer, model, "", "", "", "", "", "", ""])
 
     for idx, reg in enumerate(payload.registers, start=1):
-        try:
-            f_val = float(reg.factor)
-            factor_str = f"{f_val:.6f}" if math.isfinite(f_val) else "1.000000"
-        except Exception:
-            factor_str = _sanitize_revalidate_field(reg.factor)
-        try:
-            o_val = float(reg.offset)
-            offset_str = f"{o_val:.6f}" if math.isfinite(o_val) else "0.000000"
-        except Exception:
-            offset_str = _sanitize_revalidate_field(reg.offset)
-
         writer.writerow(
             [
                 idx,
@@ -2011,8 +2105,8 @@ def revalidate_definition(
                 _sanitize_revalidate_field(reg.operation),
                 _sanitize_revalidate_field(reg.name),
                 _sanitize_revalidate_field(reg.tag),
-                factor_str,
-                offset_str,
+                _edit_coefficient(reg.factor, "factor", idx),
+                _edit_coefficient(reg.offset, "offset", idx),
                 _sanitize_revalidate_field(reg.unit),
                 _sanitize_revalidate_field(reg.action),
             ]
@@ -2021,25 +2115,29 @@ def revalidate_definition(
     csv_content = buf.getvalue()
 
     with tempfile.TemporaryDirectory() as temp_dir:
-        temp_file = os.path.join(temp_dir, safe_filename)
-        with open(temp_file, "wb") as f:
+        temp_dir_real = os.path.realpath(temp_dir)
+        temp_file_real = os.path.realpath(os.path.join(temp_dir_real, safe_filename))
+        if os.path.commonpath([temp_dir_real, temp_file_real]) != temp_dir_real:
+            raise HTTPException(status_code=400, detail="Invalid filename provided.")
+
+        with open(temp_file_real, "wb") as f:
             f.write(csv_content.encode("utf-8"))
 
         if payload.auto_tag:
             try:
                 from DefFileGenerator.knowledge_miner import enrich_definition_file
 
-                enrich_definition_file(temp_file, temp_file, equipment_type=payload.category)
-                with open(temp_file, encoding="utf-8-sig") as f:
+                enrich_definition_file(temp_file_real, temp_file_real, equipment_type=payload.category)
+                with open(temp_file_real, encoding="utf-8-sig", newline="") as f:
                     csv_content = f.read()
             except Exception as e:
                 logger.warning("Auto-tagging during revalidation error: %s", e)
 
         from DefFileGenerator.production_governor import verify_file_pillars
 
-        pillars_valid, pillar_issues = verify_file_pillars(Path(temp_file))
+        pillars_valid, pillar_issues = verify_file_pillars(Path(temp_file_real))
 
-        report = Generator().validate_csv_detailed(temp_file, strict=False)
+        report = Generator().validate_csv_detailed(temp_file_real, strict=True, strict_overlap=True)
         preview_rows = definition_preview(csv_content, limit=500)
 
         pillars_status = _classify_pillar_issues(pillar_issues)
@@ -2080,7 +2178,7 @@ async def sunspec_evaluate(
     if not (0 <= mppt_ports <= 64):
         raise HTTPException(status_code=400, detail="mppt_ports must be between 0 and 64.")
 
-    with tempfile.TemporaryDirectory() as temp_dir:
+    async with _upload_workspace() as temp_dir:
         if file and file.filename:
             safe_name = _sanitize_upload_filename(file.filename)
             input_path = os.path.join(temp_dir, safe_name)
@@ -2142,6 +2240,12 @@ def sunspec_generate(payload: SunSpecGenerateRequest) -> SunSpecGenerateResponse
     )
 
     prefix_map = {"Inverter": "INV", "Meter": "MET", "Battery": "BAT"}
+    if (
+        len(set(payload.model_ids)) != len(payload.model_ids)
+        or not 0 <= payload.base_address <= 65535
+        or not 0 <= payload.mppt_ports <= 64
+    ):
+        raise HTTPException(400, "Invalid SunSpec parameters")
     prefix = prefix_map.get(payload.category, "INV")
 
     def _normalize_enum_key(raw: str) -> str:
@@ -2227,7 +2331,7 @@ def sunspec_generate(payload: SunSpecGenerateRequest) -> SunSpecGenerateResponse
             )
             raise HTTPException(status_code=400, detail=detail)
 
-        with open(result.output_path, encoding="utf-8-sig") as f:
+        with open(result.output_path, encoding="utf-8-sig", newline="") as f:
             csv_content = f.read()
 
         preview_rows = definition_preview(csv_content, limit=500)
@@ -2267,7 +2371,7 @@ async def check_pillars(file: UploadFile = File(...)) -> PillarsResponse:
             detail=f"Unsupported file format '{ext}'. 5-Pillar check requires a CSV definition file (.csv, .txt).",
         )
 
-    with tempfile.TemporaryDirectory() as temp_dir:
+    async with _upload_workspace() as temp_dir:
         input_path = os.path.join(temp_dir, safe_filename)
         await _save_upload(file, input_path)
 

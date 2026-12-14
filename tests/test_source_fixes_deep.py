@@ -23,9 +23,10 @@ def test_scalefactor_ratio_divisor_and_overflow_protection():
     processed = list(gen.process_rows(cleaned))
     assert len(processed) == 4
 
-    # 1 / 10000000 = 0.0000001 (rounded to 6 decimals: 0.000000)
+    # 1 / 10000000 = 0.0000001 must survive serialization
     assert processed[0]["Name"] == "Latitude"
-    assert processed[0]["CoefA"] == "0.000000"
+    assert processed[0]["CoefA"] == "1e-07"
+    assert float(processed[0]["CoefA"]) * 10000000 == 1.0
 
     # 1 / 10000 = 0.0001
     assert processed[1]["Name"] == "TankCapacity"

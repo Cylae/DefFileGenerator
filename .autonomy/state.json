@@ -1,0 +1,30 @@
+{
+  "phase": "EXECUTED_PASS",
+  "branch": "autonomy/verified-hardening",
+  "commit": "8381987b810000424292abbd51d6a09fe09fefac",
+  "assignments": {
+    "web": "wt/auto-web",
+    "modbus": "wt/auto-modbus",
+    "parser": "wt/auto-parser",
+    "cli": "integration",
+    "architecture": "integration",
+    "qa": "independent verification"
+  },
+  "facts": [
+    "Python >=3.11, uv.lock, setuptools, pytest with branch coverage floor 70%",
+    "CLI, CustomTkinter and FastAPI share generator and extraction code",
+    "627 catalog CSVs, 625 initially paired by name",
+    "Classic request and variable tables are distinct from the 11-field SunPM format"
+  ],
+  "decisions": [
+    "docs/adr/0001-verification.md"
+  ],
+  "retries": {
+    "repair-cc5d3599b34f": 1,
+    "repair-8641a770a8ce": 1,
+    "repair-f43d5af4e69d": 1,
+    "repair-900faa87d604": 1,
+    "repair-f606ca48241e": 1,
+    "repair-7bc2f17a8bbf": 1
+  }
+}

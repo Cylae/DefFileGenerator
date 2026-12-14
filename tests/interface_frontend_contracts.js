@@ -205,6 +205,19 @@ async function main() {
     assert.equal(app.element('resultsSection').classList.contains('hidden'), true);
     assert.equal(app.element('downloadBtn').disabled, true);
 
+    // Edits can interrupt decoding a response after the initial fetch has resolved.
+    let finishBody;
+    app.context.fetch = async () => ({ ok: true, json: () => new Promise(resolve => { finishBody = resolve; }) });
+    const reading = app.element('convertBtn').fire('click');
+    await new Promise(resolve => setImmediate(resolve));
+    app.element('convertForm').fire('input');
+    finishBody(validResult);
+    await reading;
+    assert.equal(app.element('resultsSection').classList.contains('hidden'), true);
+    assert.equal(app.element('downloadBtn').disabled, true);
+    assert.equal(app.element('convertBtn').disabled, false);
+    assert.equal(app.element('convertBtn').innerHTML, 'Convert');
+
     // 2. Tab Navigation Contracts
     app.element('tabBtnTag').fire('click');
     assert.equal(app.element('tabBtnTag').classList.contains('active'), true);
@@ -272,7 +285,7 @@ async function main() {
 
     // 5. Equipment Library Flow (Tab 4)
     const sampleLibrary = [
-        { filename: 'INV_Huawei_SUN2000.csv', category: 'Inverter', manufacturer: 'Huawei', model: 'SUN2000', size_kb: 12.5 },
+        { filename: 'INV_Huawei_SUN2000.csv', category: 'Inverter', manufacturer: 'Huawei', model: 'SUN2000', size_kb: 12.5, pillars_valid: false },
         { filename: 'MET_ABB_B23.csv', category: 'Meter', manufacturer: 'ABB', model: 'B23', size_kb: 8.2,
             source: 'definitions', relative_path: 'ABB/B23/WebdynSunPM/MET_ABB_B23.csv' }
     ];
@@ -282,6 +295,8 @@ async function main() {
     await new Promise(r => setImmediate(r));
     assert.equal(app.element('libraryCountBadge').textContent, '2 models');
     assert.equal(app.element('libraryTableBody').children.length, 2);
+    assert.match(app.element('libraryTableBody').children[0].innerHTML, /5 Pillars Issues/);
+    assert.doesNotMatch(app.element('libraryTableBody').children[1].innerHTML, /5 Pillars PASS/);
 
     // Search filter
     app.element('librarySearchInput').value = 'ABB';

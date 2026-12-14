@@ -32,6 +32,28 @@ class TestDatasetLearningAndAudit(unittest.TestCase):
 
     _saved_knowledge: Any = None
 
+    def test_directory_audit_reuses_tags_only_within_the_same_knowledge_snapshot(self):
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as folder:
+            for idx in range(2):
+                (Path(folder) / f"{idx}.csv").write_text(
+                    "Modbus;Meter;A;B;;;;;;;\r\n1;3;0;U16;;Label;;1;0;;4\r\n",
+                    encoding="utf-8",
+                    newline="",
+                )
+            with patch(
+                "DefFileGenerator.knowledge_miner.infer_sunpm_tag", wraps=infer_sunpm_tag
+            ) as infer:
+                for expected in ("P_AC", "I_AC"):
+                    kb = DatasetKnowledge()
+                    kb.record_variable("Label", expected, "U16", "", "4")
+                    reports = audit_definitions_directory(folder, knowledge=kb)
+                    self.assertEqual(len(reports), 2)
+                    for report in reports.values():
+                        self.assertEqual([issue.suggestion for issue in report.infos], [expected])
+                self.assertEqual(infer.call_count, 2)
+
     @classmethod
     def setUpClass(cls) -> None:
         import DefFileGenerator.knowledge_miner as km

@@ -239,3 +239,45 @@ class TestCliEdgeCases(unittest.TestCase):
                     mock_warn.assert_called_once_with(
                         "--sheet is only applicable for Excel files. Ignoring."
                     )
+
+
+def test_diagnostics_offset_and_failed_conversion(tmp_path):
+    import json
+
+    import pytest
+
+    from DefFileGenerator.main import main
+
+    source = tmp_path / "table.tsv"
+    dest = tmp_path / "meter.csv"
+    log = tmp_path / "events.json"
+    source.write_text("Address\tName\tType\n1\tSensor\tU16\n", encoding="utf-8")
+    cmd = [
+        "run",
+        str(source),
+        "--manufacturer",
+        "Lab",
+        "--model",
+        "Meter",
+        "-o",
+        str(dest),
+        "--address-offset",
+        "-1",
+        "--force",
+        "--diagnostics",
+    ]
+    main([*cmd, str(log)])
+    data = json.loads(log.read_bytes())
+    assert data["success"] and {"ADDRESS_OFFSET", "NORMALIZED"} <= {
+        e["code"] for e in data["events"]
+    }
+    original = dest.read_bytes()
+    assert b";0;U16;" in original
+    for target in (source, dest):
+        with pytest.raises(SystemExit):
+            main([*cmd, str(target)])
+    source.write_bytes(b"")
+    with pytest.raises(SystemExit):
+        main([*cmd, str(log)])
+    assert not json.loads(log.read_bytes())["success"]
+    assert dest.read_bytes() == original

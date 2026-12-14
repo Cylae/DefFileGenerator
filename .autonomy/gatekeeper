@@ -1,0 +1,6 @@
+#!/usr/bin/env python3
+"""Run the same checks from a checkout, Git hooks or a new locked environment."""
+from gatekeeper_main import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())

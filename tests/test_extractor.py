@@ -1,6 +1,10 @@
+import json
 import os
 import tempfile
 import unittest
+from pathlib import Path
+
+import pytest
 
 try:
     from openpyxl import Workbook  # noqa: F401
@@ -18,7 +22,9 @@ try:
 except ImportError:
     HAS_REPORTLAB = False
 
-from DefFileGenerator.extractor import Extractor, peek_generator
+from DefFileGenerator.batch_parser import BatchModbusParser
+from DefFileGenerator.def_gen import Generator
+from DefFileGenerator.extractor import ExtractionError, Extractor, peek_generator
 
 
 class TestExtractor(unittest.TestCase):
@@ -325,3 +331,239 @@ class TestExtractorUncoveredEdgeCases(unittest.TestCase):
         self.assertEqual(Extractor.normalize_type("s32"), "I32")
         self.assertEqual(Extractor.normalize_type("u32 swap"), "U32_WB")
         self.assertEqual(Extractor.normalize_type("unsigned int 16"), "U16")
+
+
+def test_modbus_address_is_a_field_and_not_a_protocol_header(tmp_path: Path) -> None:
+    source = tmp_path / "registers.csv"
+    source.write_text("Modbus Address;Name;Type;Factor\n0;Meter;FLOAT;1.0\n", encoding="utf-8")
+    parser = Extractor()
+    rows = list(parser.map_and_clean(parser.extract_from_csv(str(source))))
+    assert [(r["Address"], r["Type"]) for r in rows] == [("0", "F32")]
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        "Modbus;Meter;Virtual;Manual;;;;;;;\n1;4;0;U16;;V;;1;0;V;4\n2;4;1;U16;;A;;1;0;A\n",
+        "Modbus;Meter;Virtual;Manual;;;;;;;\n1;4;0;U16;;V;;1;0;V;4;EXTRA\n",
+        'Address,Name,Type\n0,First,U16\n1,"broken,U16\n2,Last,U16\n',
+        "Address,Name,Type,Address\n0,First,U16,1\n",
+    ],
+)
+def test_malformed_csv_records_fail_closed(tmp_path: Path, content: str) -> None:
+    source = tmp_path / "registers.csv"
+    source.write_text(content, encoding="utf-8")
+    parser = Extractor()
+    with pytest.raises(ExtractionError, match="CSV parsing failed"):
+        list(parser.map_and_clean(parser.extract_from_csv(str(source))))
+
+
+@pytest.mark.parametrize("section", [None, "registers", "input_registers"])
+def test_mixed_json_aliases_keep_type_fc_and_scale(tmp_path: Path, section: str | None) -> None:
+    source = tmp_path / "registers.json"
+    records = [
+        {
+            "name": "First",
+            "address": 0,
+            "data_type": "I32",
+            "function_code": 4,
+            "scale_factor": 0.1,
+        },
+        {"Name": "Second", "Address": 2, "Type": "F32", "RegisterType": "4", "Factor": 3},
+    ]
+    source.write_text(json.dumps({section: records} if section else records), encoding="utf-8")
+    parser = Extractor()
+    rows = Generator().process_rows(parser.map_and_clean(parser.extract_from_json(str(source))))
+    assert [(r["Info1"], r["Info2"], r["Info3"], r["CoefA"]) for r in rows] == [
+        ("4", "0", "I32", "0.100000"),
+        ("4", "2", "F32", "3.000000"),
+    ]
+
+
+@pytest.mark.parametrize(
+    "item",
+    [
+        '{"address":1,"name":"A","Type":[]}',
+        '{"address":1,"name":"A","scale_factor":NaN}',
+        '{"address":1,"name":"A","factor":1e999}',
+        '{"address":1,"name":"A","factor":true}',
+        '{"address":1,"name":"A","address":2}',
+        '{"address":1,"name":"A","Address":2}',
+        '{"address":false,"name":"A"}',
+        "null",
+    ],
+)
+def test_json_invalid_values_abort_instead_of_defaulting(tmp_path: Path, item: str) -> None:
+    source = tmp_path / "registers.json"
+    source.write_text('[{"address":0,"name":"Good"},' + item + "]", encoding="utf-8")
+    parser = Extractor()
+    with pytest.raises(ExtractionError):
+        list(parser.map_and_clean(parser.extract_from_json(str(source))))
+
+
+@pytest.mark.parametrize(
+    ("high", "low", "expected"), [(0, 0, "0"), ("FF", 0, "65280"), (0, "0A", "10")]
+)
+def test_address_octets_preserve_numeric_zero(high, low, expected):
+    row = {"HighByte": high, "LowByte": low, "Name": "Meter", "Type": "U16"}
+    assert [r["Address"] for r in Extractor().map_and_clean([[row]])] == [expected]
+
+
+def test_excel_formula_pins_the_referenced_cell(tmp_path: Path) -> None:
+    source = tmp_path / "references.xlsx"
+    book = Workbook()
+    book.active.append(["Address", "Name", "Type", "Base"])
+    book.active.append([10, "A", "U16", 200])
+    book.active.append(["=D2+1", "B", "U16", 300])
+    book.active.append(["=A2+2", "C", "U16", 400])
+    book.save(source)
+    parser = Extractor()
+    rows = parser.map_and_clean(parser.extract_from_excel(str(source)))
+    assert [r["Address"] for r in rows] == ["10", "201", "12"]
+
+
+def test_excel_formula_recovery_error_is_not_silently_discarded(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import openpyxl
+
+    source = tmp_path / "uncached.xlsx"
+    book = Workbook()
+    book.active.append(["Address", "Name", "Type"])
+    book.active.append([10, "A", "U16"])
+    book.active.append(["=A2+1", "B", "U16"])
+    book.save(source)
+    load = openpyxl.load_workbook
+
+    def fail_formulas(*args, **kwargs):
+        if not kwargs.get("data_only"):
+            raise OSError("read failure")
+        return load(*args, **kwargs)
+
+    monkeypatch.setattr(openpyxl, "load_workbook", fail_formulas)
+    parser = Extractor()
+    with pytest.raises(ExtractionError, match="formula"):
+        list(parser.map_and_clean(parser.extract_from_excel(str(source))))
+
+
+def test_batch_accepts_delimited_text_but_ignores_notes(tmp_path: Path) -> None:
+    (tmp_path / "notes.txt").write_text("Notes only", encoding="utf-8")
+    for suffix in (".txt", ".tsv"):
+        (tmp_path / f"map{suffix}").write_text("Address\tName\tType\n0\tA\tU16", encoding="utf-16")
+    assert [p.name for p in BatchModbusParser().discover_files(tmp_path)] == ["map.tsv", "map.txt"]
+
+
+def test_diagnostics_cover_dropped_normalized_and_disabled_rows() -> None:
+    parser = Extractor()
+    parser.diagnostics = []
+    records = [
+        {"Address": "", "Name": "No address"},
+        {"Address": "0x0001", "Name": "Battery", "Type": "FLOAT", "Gain": "10"},
+        {"Address": "3", "Name": "Reserved", "Type": "U16"},
+    ]
+    assert [r["Address"] for r in parser.map_and_clean([records], address_offset=-1)] == ["0", "2"]
+    codes = {(d["line"], d["code"], d["field"]) for d in parser.diagnostics}
+    assert (2, "row_skipped", "Address") in codes
+    assert (3, "normalized", "Type") in codes
+    assert (3, "normalized", "Address") in codes
+    assert (3, "ADDRESS_OFFSET", "Address") in codes
+    assert (3, "normalized", "Factor") in codes
+    assert (4, "reserved", "Action") in codes
+    assert all(d["message"] for d in parser.diagnostics)
+
+
+def test_json_optional_fields_after_header_sample_are_preserved(tmp_path: Path) -> None:
+    source = tmp_path / "registers.json"
+    records = [{"address": i, "name": f"Signal {i}"} for i in range(50)]
+    records.append(
+        {"address": 50, "name": "Last", "data_type": "I32", "scale_factor": 0.1, "function_code": 4}
+    )
+    source.write_text(json.dumps(records), encoding="utf-8")
+    parser = Extractor()
+    row = list(parser.map_and_clean(parser.extract_from_json(str(source))))[-1]
+    assert (row["Address"], row["Type"], row["Factor"], row["RegisterType"]) == (
+        "50",
+        "I32",
+        "0.1",
+        4,
+    )
+
+
+def test_json_mixed_bank_and_flat_list_does_not_drop_registers(tmp_path: Path) -> None:
+    source = tmp_path / "registers.json"
+    source.write_text(
+        '{"coils":[{"Address":0,"Name":"A"}],"registers":[{"Address":1,"Name":"B"}]}',
+        encoding="utf-8",
+    )
+    parser = Extractor()
+    with pytest.raises(ExtractionError, match="mix"):
+        list(parser.map_and_clean(parser.extract_from_json(str(source))))
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("Gain", "NaN"),
+        ("Gain", "0"),
+        ("Gain", "1e-9999"),
+        ("ScaleFactor", "Infinity"),
+        ("Offset", "-inf"),
+        ("Factor", "1e999"),
+        ("Gain", "1e-320"),
+        ("Factor", True),
+    ],
+)
+def test_nonfinite_register_fields_cannot_default_to_unity(field, value):
+    with pytest.raises(ExtractionError, match=field):
+        list(Extractor().map_and_clean([[{"Address": 1, "Name": "Energy", field: value}]]))
+
+
+@pytest.mark.parametrize("offset", [True, 1.5, None, 65536, -65536])
+def test_extractor_rejects_invalid_address_offsets(offset):
+    with pytest.raises(ExtractionError, match="offset"):
+        list(Extractor().map_and_clean([[{"Address": 1, "Name": "Energy"}]], offset))
+
+
+def test_unresolved_excel_formula_does_not_reuse_prior_row(tmp_path: Path) -> None:
+    source = tmp_path / "unresolved.xlsx"
+    book = Workbook()
+    book.active.append(["Address", "Name", "Type"])
+    book.active.append([10, "A", "U16"])
+    book.active.append(["=D20+1", "B", "U16"])
+    book.save(source)
+    parser = Extractor()
+    with pytest.raises(ExtractionError, match="reference"):
+        list(parser.map_and_clean(parser.extract_from_excel(str(source))))
+
+
+def test_json_sections_bind_function_codes():
+    import pytest
+
+    from DefFileGenerator.extractor import ExtractionError, _json_register
+
+    for value in (None, "", 4, "FC04"):
+        assert _json_register({"function_code": value}, "4")["RegisterType"] == "4"
+    for value in (3, "FC06", "invalid"):
+        with pytest.raises(ExtractionError):
+            _json_register({"function_code": value}, "4")
+
+
+def test_malformed_scaling_is_not_replaced_by_unity():
+    import pytest
+
+    from DefFileGenerator.extractor import ExtractionError, Extractor
+
+    for factor in ("NaN", "1/0", "1e-9999", "oops"):
+        with pytest.raises(ExtractionError):
+            list(Extractor().map_and_clean([[{"Address": 1, "Name": "Meter", "Factor": factor}]]))
+
+
+def test_explicit_not_applicable_gain_is_reported():
+    parser = Extractor()
+    parser.diagnostics = []
+    [row] = parser.map_and_clean([[{"Address": 0, "Name": "Serial", "Type": "U16", "Gain": "N/A"}]])
+    assert row["Address"] == "0"
+    assert any(
+        event["field"] == "Gain" and event["code"] == "NOT_APPLICABLE"
+        for event in parser.diagnostics
+    )

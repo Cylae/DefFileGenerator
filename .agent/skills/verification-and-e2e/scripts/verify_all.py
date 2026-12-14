@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import json
 import os
 import shutil
 import subprocess
@@ -21,8 +22,10 @@ import sys
 import tempfile
 import time
 import zipfile
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
+
+from defusedxml.ElementTree import parse
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 
@@ -76,7 +79,7 @@ def _run_cmd(
     """Execute a subprocess check in REPO_ROOT and return structured outcome."""
     print(f"\n==> [{name}] {' '.join(cmd)}")
     start = time.monotonic()
-    proc = subprocess.run(cmd, cwd=str(REPO_ROOT), env=env, text=True)
+    proc = subprocess.run(cmd, cwd=str(REPO_ROOT), env=env, text=True, timeout=2700)
     elapsed = time.monotonic() - start
     passed = proc.returncode == 0
     detail = "PASS" if passed else f"FAIL (exit {proc.returncode})"
@@ -148,7 +151,9 @@ def _check_wheel(env: dict[str, str], temp_dir: Path) -> CheckResult:
 
     print(f"\n==> [{name}] {' '.join(cmd)}")
     start = time.monotonic()
-    proc = subprocess.run(cmd, cwd=str(stage_dir), env=env, capture_output=True, text=True)
+    proc = subprocess.run(
+        cmd, cwd=str(stage_dir), env=env, capture_output=True, text=True, timeout=180
+    )
     elapsed = time.monotonic() - start
     if proc.returncode != 0:
         print(proc.stdout)
@@ -187,6 +192,7 @@ def main() -> int:
         action="store_true",
         help="Run all quick checks plus production 5-pillar audit, wheel check, and full pytest.",
     )
+    parser.add_argument("--report", type=Path, help="Write gate and pytest evidence to JSON.")
     args = parser.parse_args()
     is_full = bool(args.full)
 
@@ -289,6 +295,8 @@ def main() -> int:
 
         # 6. Targeted vs Full tests & production gates
         pytest_basetemp = str(tmp_dir / "pytest_tmp")
+        junit = tmp_dir / "tests.xml"
+        coverage = tmp_dir / "coverage.json"
         if is_full:
             uv_cmd = _resolve_tool("uv")
             if uv_cmd is not None and (REPO_ROOT / "uv.lock").is_file():
@@ -318,6 +326,8 @@ def main() -> int:
                         "--cov=web",
                         "--cov-fail-under=70",
                         "--cov-report=term-missing",
+                        f"--cov-report=json:{coverage}",
+                        f"--junitxml={junit}",
                     ],
                     env,
                 )
@@ -350,6 +360,29 @@ def main() -> int:
                         env,
                     )
                 )
+
+        if args.report:
+            suites: dict[str, int] = {}
+            failed, skipped = [], 0
+            if junit.exists():
+                for case in parse(junit).iter("testcase"):
+                    module = case.get("classname", "").removeprefix("tests.").split(".")[0]
+                    if case.find("skipped") is not None:
+                        skipped += 1
+                    elif case.find("error") is not None or case.find("failure") is not None:
+                        failed.append(f"{module}::{case.get('name')}")
+                    else:
+                        suites[module] = suites.get(module, 0) + 1
+            totals = json.loads(coverage.read_bytes())["totals"] if coverage.exists() else {}
+            evidence = dict(
+                checks=[asdict(r) for r in results],
+                suites=suites,
+                passed=sum(suites.values()),
+                skipped=skipped,
+                failed_tests=failed,
+                coverage=totals,
+            )
+            args.report.write_text(json.dumps(evidence, indent=2), encoding="utf-8")
 
     print("\n" + "=" * 78)
     print(f"VERIFICATION SUMMARY ({'FULL' if is_full else 'QUICK'} MODE) - {REPO_ROOT.name}")

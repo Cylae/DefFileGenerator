@@ -20,6 +20,8 @@ import logging
 import os
 import re
 import sys
+import tempfile
+import threading
 from collections.abc import Iterator
 from contextlib import nullcontext
 from pathlib import Path
@@ -35,12 +37,13 @@ from DefFileGenerator.def_gen import (
     peek_generator,
     run_generator,
 )
-from DefFileGenerator.extractor import Extractor
+from DefFileGenerator.extractor import Extractor, is_delimited_text
 from DefFileGenerator.io_utils import paths_refer_to_same_file, staged_text_output
 
 ALLOWED_EXTENSIONS = frozenset(
-    {".pdf", ".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".xml", ".json"}
+    {".pdf", ".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".tsv", ".txt", ".xml", ".json"}
 )
+_VERSION_LOCK = threading.Lock()
 RE_SLUGIFY = re.compile(r"[^a-zA-Z0-9]")
 
 
@@ -248,7 +251,7 @@ def _perform_extraction(args: argparse.Namespace) -> Iterator[dict[str, Any]]:
     ext = os.path.splitext(input_file)[1].lower()
     if ext not in ALLOWED_EXTENSIONS:
         logging.error(
-            f"Unsupported file type: {ext}. Supported formats are: .pdf, .xlsx, .xlsm, .xltx, .xltm, .csv, .xml, .json"
+            f"Unsupported file type: {ext}. Supported formats are: .pdf, .xlsx, .xlsm, .xltx, .xltm, .csv, .tsv, .txt, .xml, .json"
         )
         sys.exit(1)
 
@@ -262,7 +265,12 @@ def _perform_extraction(args: argparse.Namespace) -> Iterator[dict[str, Any]]:
             logging.error(f"Error reading mapping file: {e}")
             sys.exit(1)
 
+    if not isinstance(mapping, dict) or not all(
+        isinstance(value, str) and value.strip() for value in mapping.values()
+    ):
+        raise ValueError("Expected a mapping of field names to nonempty column names")
     extractor = Extractor(mapping)
+    extractor.diagnostics = getattr(args, "events", None)
     address_offset = getattr(args, "address_offset", 0)
     pages = getattr(args, "pages", None)
     sheet = getattr(args, "sheet", None)
@@ -271,7 +279,7 @@ def _perform_extraction(args: argparse.Namespace) -> Iterator[dict[str, Any]]:
         raw_data = extractor.extract_from_excel(input_file, sheet)
     elif ext == ".pdf":
         raw_data = extractor.extract_from_pdf(input_file, pages)
-    elif ext == ".csv":
+    elif ext in {".csv", ".txt", ".tsv"}:
         raw_data = extractor.extract_from_csv(input_file)
     elif ext == ".xml":
         raw_data = extractor.extract_from_xml(input_file)
@@ -354,6 +362,8 @@ def validate_command(args: argparse.Namespace) -> None:
     generator = Generator()
     strict = not getattr(args, "lenient", False)
     report = generator.validate_csv_detailed(input_file, strict=strict)
+    if getattr(args, "events", None) is not None:
+        args.events.extend(vars(issue) for issue in report.issues)
     if report.is_valid:
         logging.info(f"Validation successful: {input_file}")
     else:
@@ -614,6 +624,7 @@ def generate_command(args: argparse.Namespace) -> None:
         template_mode=template_mode,
         strict_validation=True,
         encoding=getattr(args, "encoding", "utf-8"),
+        diagnostics=getattr(args, "events", None),
     )
     if run_generator(config) is False:
         logging.error("Definition generation failed.")
@@ -724,6 +735,7 @@ def run_command(args: argparse.Namespace) -> None:
         template_mode=getattr(args, "template_mode", "input"),
         strict_validation=not getattr(args, "no_validate", False),
         encoding=getattr(args, "encoding", "utf-8"),
+        diagnostics=getattr(args, "events", None),
     )
     if run_generator(config, input_data=mapped_data) is False:
         logging.error("Definition generation failed.")
@@ -812,11 +824,11 @@ def _convert_single_doc(
     model = model_inferred
     category = category_override or cat_inferred
 
-    out_name = (
-        f"{RE_SLUGIFY.sub('_', mfg).lower()}_{RE_SLUGIFY.sub('_', model).lower()}_definition.csv"
-    )
+    out_name = _get_default_output(mfg, model)
     out_file = os.path.join(output_dir, out_name)
 
+    if paths_refer_to_same_file(str(doc), out_file):
+        return False, doc.name, None, "Destination aliases the source document."
     if os.path.exists(out_file) and not force:
         return False, doc.name, None, "Destination exists. Use --force to overwrite."
 
@@ -828,7 +840,7 @@ def _convert_single_doc(
             raw_data = extractor.extract_from_excel(str(doc))
         elif ext == ".pdf":
             raw_data = extractor.extract_from_pdf(str(doc))
-        elif ext == ".csv":
+        elif ext in {".csv", ".txt", ".tsv"}:
             raw_data = extractor.extract_from_csv(str(doc))
         elif ext == ".xml":
             raw_data = extractor.extract_from_xml(str(doc))
@@ -846,39 +858,48 @@ def _convert_single_doc(
         if not has_mapped:
             return False, doc.name, None, "No registers mapped."
 
-        config = GeneratorConfig(
-            input_file=str(doc),
-            output=out_file,
-            manufacturer=mfg,
-            model=model,
-            protocol=protocol,
-            category=category,
-            strict_validation=strict,
-            encoding="utf-8",
-        )
-        ok = run_generator(config, input_data=mapped_peeked)
-        if not ok or not os.path.exists(out_file):
-            return False, doc.name, None, "Generation failed."
-
-        if do_tag:
-            from DefFileGenerator.knowledge_miner import enrich_definition_file
-
-            enrich_definition_file(out_file, out_file, equipment_type=category)
-
-        val_rep = generator.validate_csv_detailed(out_file, strict=strict)
-        if not val_rep.is_valid:
-            try:
-                if os.path.exists(out_file):
-                    os.unlink(out_file)
-            except OSError:
-                pass
-            return (
-                False,
-                doc.name,
-                None,
-                "Strict validation rejected definition." if strict else "Validation failed.",
+        # Keep the existing file intact through enrichment and final validation.
+        with tempfile.TemporaryDirectory(dir=output_dir, prefix=".batch-") as stage:
+            candidate = os.path.join(stage, out_name)
+            config = GeneratorConfig(
+                input_file=str(doc),
+                output=candidate,
+                manufacturer=mfg,
+                model=model,
+                protocol=protocol,
+                category=category,
+                strict_validation=strict,
+                encoding="utf-8",
             )
+            if not run_generator(config, input_data=mapped_peeked):
+                return False, doc.name, None, "Generation failed."
 
+            if do_tag:
+                from DefFileGenerator.knowledge_miner import enrich_definition_file
+
+                enrich_definition_file(candidate, candidate, equipment_type=category)
+
+            val_rep = generator.validate_csv_detailed(candidate, strict=strict)
+            if not val_rep.is_valid:
+                return (
+                    False,
+                    doc.name,
+                    None,
+                    "Strict validation rejected definition." if strict else "Validation failed.",
+                )
+            if force:
+                os.replace(candidate, out_file)
+            else:
+                # A second writer may have won the race during conversion.
+                try:
+                    os.link(candidate, out_file)
+                except FileExistsError:
+                    return False, doc.name, None, "Destination exists. Use --force to overwrite."
+
+        from DefFileGenerator.versioning import sync_versioning_for_output
+
+        with _VERSION_LOCK:
+            sync_versioning_for_output(out_file)
         if sunspec != "off":
             try:
                 from DefFileGenerator.sunspec import (
@@ -946,7 +967,11 @@ def batch_process_file(
         strict,
         force,
     )
-    status = "success" if success else ("skipped" if "Destination exists" in detail else "failed")
+    status = (
+        "success"
+        if success
+        else ("skipped" if detail.startswith("Destination exists.") else "failed")
+    )
     return {
         "status": status,
         "name": doc_name,
@@ -986,7 +1011,10 @@ def batch_command(args: argparse.Namespace) -> None:
     sunspec_ports = getattr(args, "sunspec_ports", None)
     report_path = getattr(args, "report", None)
     recursive = getattr(args, "recursive", False)
-    jobs = max(1, getattr(args, "jobs", 1) or 1)
+    jobs = getattr(args, "jobs", 1)
+    if type(jobs) is not int or not 1 <= jobs <= 32:
+        logging.error("--jobs must be between 1 and 32.")
+        sys.exit(1)
 
     p = Path(input_dir)
     if p.is_file():
@@ -996,12 +1024,31 @@ def batch_command(args: argparse.Namespace) -> None:
         supported_files = sorted(
             path
             for path in candidates
-            if path.suffix.lower() in ALLOWED_EXTENSIONS and path.is_file()
+            if path.suffix.lower() in ALLOWED_EXTENSIONS
+            and path.is_file()
+            and (path.suffix.lower() != ".txt" or is_delimited_text(path))
         )
 
     if not supported_files:
         logging.error(f"No supported documentation files found in '{input_dir}'.")
         sys.exit(1)
+
+    destinations: dict[str, Path] = {}
+    inputs = {doc.resolve() for doc in supported_files}
+    for doc in supported_files:
+        brand, model, _ = infer_metadata_from_filename(doc)
+        target = Path(output_dir) / _get_default_output(mfg_override or brand, model)
+        key = target.name.casefold()
+        if (
+            key in destinations
+            or target.resolve() in inputs
+            or (report_path and paths_refer_to_same_file(str(target), report_path))
+        ):
+            logging.error("Ambiguous batch destination for %s: %s", doc, target)
+            sys.exit(1)
+        if report_path:
+            _guard_source_output(str(doc), report_path)
+        destinations[key] = doc
 
     logging.info(
         f"Found {len(supported_files)} file(s) to process in '{input_dir}' "
@@ -1013,69 +1060,49 @@ def batch_command(args: argparse.Namespace) -> None:
     fail_count = 0
     generated_paths: list[str] = []
 
-    if jobs > 1 and len(supported_files) > 1:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as executor:
-            future_to_doc = {
-                executor.submit(
-                    _convert_single_doc,
-                    doc,
-                    output_dir,
-                    protocol,
-                    category_override,
-                    mfg_override,
-                    do_tag,
-                    strict,
-                    force,
-                    sunspec,
-                    sunspec_base,
-                    sunspec_ports,
-                ): doc
-                for doc in supported_files
-            }
-            for idx, future in enumerate(concurrent.futures.as_completed(future_to_doc), start=1):
-                doc = future_to_doc[future]
-                try:
-                    success, doc_name, out_file, detail = future.result()
-                    if success and out_file:
-                        success_count += 1
-                        generated_paths.append(out_file)
-                        logging.info(f"[{idx}/{len(supported_files)}] {doc_name} -> {detail}")
-                    elif detail and "Destination exists" in detail:
-                        skip_count += 1
-                        logging.info(f"[{idx}/{len(supported_files)}] SKIPPED {doc_name}: {detail}")
-                    else:
-                        fail_count += 1
-                        logging.warning(
-                            f"[{idx}/{len(supported_files)}] {doc_name} failed: {detail}"
-                        )
-                except Exception as e:
-                    fail_count += 1
-                    logging.error(f"[{idx}/{len(supported_files)}] ERROR {doc.name}: {e}")
-    else:
-        for idx, doc in enumerate(supported_files, start=1):
-            success, doc_name, out_file, detail = _convert_single_doc(
-                doc,
-                output_dir,
-                protocol,
-                category_override,
-                mfg_override,
-                do_tag,
-                strict,
-                force,
-                sunspec,
-                sunspec_base,
-                sunspec_ports,
-            )
-            if success and out_file:
-                success_count += 1
-                generated_paths.append(out_file)
-                logging.info(f"[{idx}/{len(supported_files)}] OK: {doc_name} -> {detail}")
-            elif detail and "Destination exists" in detail:
-                skip_count += 1
-                logging.info(f"[{idx}/{len(supported_files)}] SKIPPED: {doc_name}: {detail}")
-            else:
-                fail_count += 1
-                logging.warning(f"[{idx}/{len(supported_files)}] {doc_name}: {detail}")
+    def convert(path: Path) -> tuple[bool, str, str | None, str]:
+        return _convert_single_doc(
+            path,
+            output_dir,
+            protocol,
+            category_override,
+            mfg_override,
+            do_tag,
+            strict,
+            force,
+            sunspec,
+            sunspec_base,
+            sunspec_ports,
+        )
+
+    def results() -> Iterator[tuple[bool, str, str | None, str]]:
+        if jobs == 1 or len(supported_files) == 1:
+            for doc in supported_files:
+                yield convert(doc)
+            return
+        with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+            # At most one group of workers is outstanding on cancellation.
+            for start in range(0, len(supported_files), jobs):
+                pending = {
+                    pool.submit(convert, doc): doc for doc in supported_files[start : start + jobs]
+                }
+                for future in concurrent.futures.as_completed(pending):
+                    try:
+                        yield future.result()
+                    except Exception as exc:
+                        yield False, pending[future].name, None, f"Exception: {exc}"
+
+    for idx, (success, doc_name, out_file, detail) in enumerate(results(), start=1):
+        if success and out_file:
+            success_count += 1
+            generated_paths.append(out_file)
+            logging.info(f"[{idx}/{len(supported_files)}] OK: {doc_name} -> {detail}")
+        elif detail.startswith("Destination exists."):
+            skip_count += 1
+            logging.info(f"[{idx}/{len(supported_files)}] SKIPPED: {doc_name}: {detail}")
+        else:
+            fail_count += 1
+            logging.warning(f"[{idx}/{len(supported_files)}] {doc_name}: {detail}")
 
     logging.info(
         f"Batch conversion completed: {success_count} succeeded, {skip_count} skipped, {fail_count} failed."
@@ -1169,6 +1196,8 @@ def discover_command(args: argparse.Namespace) -> None:
         clean_mdl = re.sub(r"[^a-zA-Z0-9_-]", "_", mdl)
         output_path = f"{prefix}_{clean_mfg}_{clean_mdl}.csv"
 
+    _guard_source_output(output_path, getattr(args, "report", None))
+    _guard_source_output(doc_arg, getattr(args, "report", None))
     if doc_arg:
         _guard_source_output(doc_arg, output_path)
     if os.path.exists(output_path) and not getattr(args, "force", False):
@@ -1263,6 +1292,9 @@ def report_command(args: argparse.Namespace) -> None:
 
     if os.path.isfile(target):
         out_report = output or f"{os.path.splitext(target)[0]}_report.md"
+        _guard_source_output(target, out_report)
+        _guard_source_output(target, json_path)
+        _guard_source_output(out_report, json_path)
         generate_single_definition_report(target, output_report_path=out_report)
         logging.info(f"Technical report generated: {out_report}")
         if json_path:
@@ -1810,7 +1842,7 @@ def _run_cli(argv: list[str] | None = None) -> None:
         "--jobs",
         type=int,
         default=1,
-        help="Number of parallel worker threads for batch conversion (default: 1)",
+        help="Parallel batch workers, 1 to 32 (default: 1)",
     )
     parser_batch.add_argument("--report", help="Path to generate batch Markdown technical report")
     parser_batch.add_argument(
@@ -1966,6 +1998,12 @@ def _run_cli(argv: list[str] | None = None) -> None:
         "--json", action="store_true", help="Output consolidation stats as JSON"
     )
 
+    for sub in (parser_extract, parser_run, parser_generate, parser_validate):
+        sub.add_argument(
+            "--diagnostics",
+            metavar="PATH",
+            help="Save structured JSON events, including failed conversions",
+        )
     args = parser.parse_args(argv)
 
     if getattr(args, "gui", False) or args.command == "gui":
@@ -2007,14 +2045,48 @@ def _run_cli(argv: list[str] | None = None) -> None:
 
     if args.command == "discover":
         discover_command(args)
-    elif args.command == "extract":
-        extract_command(args)
-    elif args.command == "validate":
-        validate_command(args)
-    elif args.command == "generate":
-        generate_command(args)
-    elif args.command == "run":
-        run_command(args)
+    elif args.command in {"extract", "validate", "generate", "run"}:
+        handler = {
+            "extract": extract_command,
+            "validate": validate_command,
+            "generate": generate_command,
+            "run": run_command,
+        }[args.command]
+        dest = getattr(args, "output", None)
+        if (
+            not dest
+            and args.command == "run"
+            and not args.template
+            and args.manufacturer
+            and args.model
+        ):
+            dest = _get_default_output(args.manufacturer, args.model)
+        report = getattr(args, "report", None)
+        for source in (input_file, getattr(args, "mapping", None)):
+            for target in (dest, report, args.diagnostics):
+                _guard_source_output(source, target)
+        _guard_source_output(dest, report)
+        _guard_source_output(dest, args.diagnostics)
+        _guard_source_output(report, args.diagnostics)
+        if not args.diagnostics:
+            handler(args)
+            return
+        if os.path.exists(args.diagnostics) and not getattr(args, "force", False):
+            raise ValueError("Diagnostics destination already exists")
+        args.events = []
+        success = False
+        with staged_text_output(args.diagnostics) as stream:
+            try:
+                handler(args)
+                success = True
+            except (Exception, SystemExit) as exc:
+                args.events.append(
+                    dict(code="COMMAND_FAILED", message=str(exc), line=0, field="command")
+                )
+                failure = exc
+            json.dump(dict(success=success, events=args.events), stream, indent=2, allow_nan=False)
+        if not success:
+            raise failure
     elif args.command == "report":
         report_command(args)
     elif args.command == "tag":

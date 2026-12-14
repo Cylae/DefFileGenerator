@@ -235,7 +235,7 @@ def test_docs_audit_passes_repo_and_catches_broken_links_in_tmp(tmp_path: Path) 
 
     (tmp_path / "README.md").write_text(
         'See [missing](docs/does_not_exist.md), <a href="DOCS/Input.md">case</a>, '
-        'and `file:///C:/Users/alice.example/secret.txt`\n',
+        "and `file:///C:/Users/alice.example/secret.txt`\n",
         encoding="utf-8",
     )
     bad_paths, bad_links = dev_actions.audit_docs_and_paths(tmp_path)
@@ -249,7 +249,9 @@ def test_docs_audit_passes_repo_and_catches_broken_links_in_tmp(tmp_path: Path) 
         encoding="utf-8",
     )
     _, gh_broken = dev_actions.audit_docs_and_paths(tmp_path)
-    assert any("github.com/Cylae/DefFileGenerator/blob/main/docs/missing.md" in item for item in gh_broken)
+    assert any(
+        "github.com/Cylae/DefFileGenerator/blob/main/docs/missing.md" in item for item in gh_broken
+    )
 
 
 def test_audit_repo_hygiene_passes_repo_and_blocks_junk_and_oversized_fixtures(

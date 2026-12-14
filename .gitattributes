@@ -14,6 +14,7 @@
 *.js text eol=lf
 *.sh text eol=lf
 .githooks/* text eol=lf
+.autonomy/gatekeeper text eol=lf
 
 # Windows shell batch & PowerShell scripts
 *.bat text eol=crlf

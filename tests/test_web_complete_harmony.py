@@ -185,7 +185,13 @@ class TestWebCompleteHarmony:
         res = client.get("/api/library/MET_Chint_DTSU666_Generic.csv")
         assert res.status_code == 200
         content = res.text
-        assert content.startswith("Modbus;Meter;Chint;DTSU666 Generic;")
+        assert content.startswith("Modbus;Meter;Chint;DTSU666;")
+        assert (
+            res.content
+            == (
+                WORKSPACE_DIR / "production/Chint/DTSU666/WebdynSunPM/MET_Chint_DTSU666_Generic.csv"
+            ).read_bytes()
+        )
 
     def test_tagger_endpoint_enriches_csv(self):
         """Standalone tagger endpoint maps canonical SunPM tags."""

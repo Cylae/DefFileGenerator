@@ -74,6 +74,39 @@ class TestMetadataInference:
 class TestBatchCommand:
     """Integration tests for batch processing command."""
 
+    @pytest.mark.parametrize("jobs", [1, 2])
+    def test_batch_refuses_colliding_destinations_before_dispatch(self, tmp_path, jobs):
+        source = tmp_path / "source"
+        out = tmp_path / "out"
+        for folder in ("a", "b"):
+            (source / folder).mkdir(parents=True)
+            (source / folder / "SMA_STP.csv").write_text(
+                f"Address,Name,Type\n0,Sensor-{folder},U16\n", encoding="utf-8"
+            )
+        with pytest.raises(SystemExit) as failure:
+            main(["batch", str(source), "-r", "-o", str(out), "-j", str(jobs), "--force"])
+        assert failure.value.code == 1
+        assert not list(out.glob("*.csv"))
+
+    def test_failed_enrichment_preserves_existing_destination(self, tmp_path, monkeypatch):
+        from DefFileGenerator import knowledge_miner
+
+        def fail(*args, **kwargs):
+            raise OSError("tagging interrupted")
+
+        monkeypatch.setattr(knowledge_miner, "enrich_definition_file", fail)
+        source = tmp_path / "SMA_STP.csv"
+        source.write_text("Address,Name,Type\n10,Current,U16\n", encoding="utf-8")
+        out = tmp_path / "out"
+        out.mkdir()
+        target = out / "sma_stp_definition.csv"
+        target.write_bytes(b"prior")
+        with pytest.raises(SystemExit) as failure:
+            main(["batch", str(source), "-o", str(out), "--force", "--tag"])
+        assert failure.value.code == 1
+        assert target.read_bytes() == b"prior"
+        assert list(out.iterdir()) == [target]
+
     def test_batch_missing_directory(self) -> None:
         args = argparse.Namespace(input_dir="non_existent_directory_12345")
         with pytest.raises(SystemExit) as exc:
@@ -333,3 +366,19 @@ class TestBatchCommand:
         assert exc.value.code == 1
         [definition] = output_dir.glob("*.csv")
         assert ";10;U16;;Current;" in definition.read_text(encoding="utf-8")
+
+
+def test_batch_updates_final_version_ledger(tmp_path):
+    import hashlib
+    import json
+
+    source = tmp_path / "ABB_Meter.csv"
+    source.write_text("Address,Name,Type\n1,Power,U16\n")
+    output = tmp_path / "Lab" / "Meter" / "WebdynSunPM"
+    main(["batch", str(source), "-o", str(output), "--sunspec", "off"])
+    [csv_path] = output.glob("*.csv")
+    files = json.loads((output.parent / "VERSIONS.json").read_bytes())["files"]
+    assert (
+        files["WebdynSunPM/" + csv_path.name]["sha256"]
+        == hashlib.sha256(csv_path.read_bytes()).hexdigest()
+    )

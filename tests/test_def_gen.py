@@ -5,7 +5,190 @@ import tempfile
 import unittest
 from unittest.mock import MagicMock, patch
 
-from DefFileGenerator.def_gen import Generator
+import pytest
+
+from DefFileGenerator.def_gen import Generator, GeneratorConfig, run_generator
+
+
+def test_generation_records_diagnostics_and_filters_placeholders(tmp_path):
+    rows = [
+        {"Name": "Reserved 12", "Address": 100, "Type": "U32"},
+        {"Name": "Reserve power", "Address": 1, "Type": "IEEE754", "Action": "R"},
+        {"Name": "Dummy", "Address": 4, "Type": "U16"},
+        {"Name": "Gap", "Address": 5, "Type": "pad"},
+        {"Address": 0},
+        {"Name": "Invalid", "Address": 65535, "Type": "U32"},
+        {"Name": "Unsupported", "Address": 2, "Type": "garbage"},
+        {"Name": "Pad", "Address": 3, "Type": "U16"},
+    ]
+    events = []
+    path = tmp_path / "definition.csv"
+    assert run_generator(GeneratorConfig(output=str(path), diagnostics=events), rows)
+    with path.open(encoding="utf-8") as stream:
+        _, reserve, zero = csv.reader(stream, delimiter=";")
+    assert reserve[5] == "Reserve power" and reserve[3] == "F32"
+    assert zero[2] == "0"
+    assert {(e["line"], e["code"]) for e in events} >= {
+        (2, "RESERVED"),
+        (3, "NORMALIZED"),
+        (4, "RESERVED"),
+        (5, "RESERVED"),
+        (6, "NORMALIZED"),
+        (7, "INVALID_ADDRESS"),
+        (8, "INVALID_TYPE"),
+        (9, "RESERVED"),
+    }
+
+
+def test_generation_keeps_diagnostics_for_duplicate_names_and_addresses():
+    events = []
+    rows = [{"Address": 100, "Type": "U32", "Name": "Énergie", "Tag": "1;invalid"}] * 3
+    result = list(Generator(diagnostics=events).process_rows(rows))
+    assert len({row["Tag"] for row in result}) == 3
+    for row in result:
+        assert row["Tag"].isidentifier() and row["Tag"].isascii()
+    assert [event["line"] for event in events if event["code"] == "ADDRESS_OVERLAP"] == [3, 4]
+    assert [event["line"] for event in events if event["code"] == "DUPLICATE_NAME"] == [3, 4]
+
+
+def test_overlap_retains_one_witness_per_conflicting_row():
+    usage, warned = {}, set()
+    gen = Generator()
+    for i in range(500):
+        assert gen._check_address_overlap(
+            "3", "100", "U32", "Value", i, usage, warned, log_warnings=False
+        ) == (i > 0)
+    assert len(warned) == 499
+    assert gen._check_address_overlap(
+        "3", "101", "U16", "Next", 501, usage, warned, log_warnings=False
+    )
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("Factor", "nan"),
+        ("Offset", float("inf")),
+        ("ScaleFactor", 1.25),
+        ("Factor", "1/0"),
+        ("Factor", "1e-9999"),
+        ("Factor", True),
+        ("Type", "STR" + "1" * 5000),
+    ],
+)
+def test_malformed_scaling_and_extreme_lengths_never_authorize_output(tmp_path, field, value):
+    path = tmp_path / "definition.csv"
+    path.write_bytes(b"previous")
+    events = []
+    assert not run_generator(
+        GeneratorConfig(output=str(path), strict_validation=True, diagnostics=events),
+        [{"Name": "Value", "Address": 0, "Type": "U16", field: value}],
+    )
+    assert events and events[0]["code"] in {"INVALID_SCALING", "INVALID_TYPE"}
+    assert path.read_bytes() == b"previous"
+
+
+def test_sub_micro_scaling_survives_and_cmd_disable_wins():
+    row = {
+        "Name": "Setpoint",
+        "Address": 0,
+        "Type": "U16",
+        "Tag": "CMD_TEST",
+        "Action": 0,
+        "Factor": "0.0000001",
+        "Offset": "-0.0000002",
+    }
+    (processed,) = Generator().process_rows([row])
+    assert processed["Action"] == "0"
+    assert float(processed["CoefA"]) == 1e-7
+    assert float(processed["CoefB"]) == -2e-7
+
+
+def test_strict_index_and_header_integrity(tmp_path):
+    path = tmp_path / "definition.csv"
+    path.write_bytes(b"Modbus;Meter;Lab;Device;;;;;;;\r\n2;3;0;U16;;Value;v;1;0;V;4\r\n")
+    report = Generator().validate_csv_detailed(str(path), strict=True)
+    assert not report.is_valid and report.issues[0].code == "INVALID_INDEX"
+    path.write_bytes(b"Modbus;Meter;Lab;Device;;;;;;;;\r\n1;3;0;U16;;Value;v;1;0;V;4\r\n")
+    report = Generator().validate_csv_detailed(str(path), strict=True)
+    assert not report.is_valid and report.issues[0].code == "INVALID_HEADER"
+
+
+def test_leading_unicode_line_break_does_not_split_field():
+    for prefix in "\r\n\x85\u2028\u2029":
+        clean = Generator.sanitize_csv_field(prefix + "=SUM(A1)")
+        assert clean.startswith("'") and len(clean.splitlines()) == 1
+
+
+def test_offset_event_preserves_source_address_and_reports_rejected_result():
+    events = []
+    rows = [{"Address": "1_5_3", "Type": "BITS"}, {"Address": 0, "Type": "U16"}]
+    (normalized,) = Generator(diagnostics=events).process_rows(rows, address_offset=-1)
+    assert normalized["Info2"] == "0_5_3"
+    assert [
+        (e["line"], e["source"], e["offset"], e["address"])
+        for e in events
+        if e["code"] == "ADDRESS_OFFSET"
+    ] == [(2, "1_5_3", -1, "0_5_3"), (3, "0", -1, "-1")]
+    assert events[-1]["code"] == "INVALID_ADDRESS"
+
+
+@pytest.mark.parametrize("offset", [True, False, None, 1.0, float("nan"), 2**64])
+def test_invalid_offset_cannot_shift_records_into_an_output(tmp_path, offset):
+    dest = tmp_path / "previous.csv"
+    dest.write_bytes(b"previous")
+    events = []
+    config = GeneratorConfig(output=str(dest), address_offset=offset, diagnostics=events)
+    assert not run_generator(config, [{"Address": 0, "Name": "Frequency"}])
+    assert dest.read_bytes() == b"previous"
+    assert events[0]["code"] == "INVALID_OFFSET"
+
+
+@pytest.mark.parametrize(
+    "invalid",
+    [
+        {"RegisterType": "unknown"},
+        {"RegisterType": "fc030"},
+        {"Action": "invalid"},
+        {"Action": True},
+        {"Address": "8_2", "Type": "STR20"},
+        {"Factor": "0/inf"},
+        {"Factor": "NAN"},
+    ],
+)
+def test_strict_invalid_input_never_replaces_destination_with_partial_rows(tmp_path, invalid):
+    dest = tmp_path / "existing.csv"
+    dest.write_bytes(b"previous")
+    events = []
+    config = GeneratorConfig(output=str(dest), diagnostics=events, strict_validation=True)
+    assert not run_generator(config, [{"Address": 0}, {"Address": 8, **invalid}])
+    assert dest.read_bytes() == b"previous"
+    assert events[-1]["line"] == 3
+    assert events[-1]["code"] in {
+        "INVALID_ACTION",
+        "UNKNOWN_REGISTER_TYPE",
+        "INVALID_ADDRESS",
+        "INVALID_SCALING",
+    }
+
+
+def test_partial_word_conflicts_still_reserve_uncovered_bits():
+    gen = Generator()
+    usage, warned = {}, set()
+    slices = [
+        ("10_0_2", "BITS"),
+        ("10_1_10", "BITS"),
+        ("10_9_1", "BITS"),
+        ("10_11_1", "BITS"),
+        ("9", "F32"),
+    ]
+    assert [
+        gen._check_address_overlap(
+            "3", address, dtype, "Value", i, usage, warned, log_warnings=False
+        )
+        for i, (address, dtype) in enumerate(slices)
+    ] == [False, True, True, False, True]
+    assert len(warned) == 3
 
 
 class TestGenerator(unittest.TestCase):

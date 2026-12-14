@@ -13,15 +13,19 @@ Sections 10.3-10.6):
 
 from __future__ import annotations
 
+import argparse
 import csv
+import json
 import math
 import re
+import struct
+from collections.abc import Mapping
 from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from DefFileGenerator.io_utils import staged_text_output
+from DefFileGenerator.io_utils import paths_refer_to_same_file, staged_text_output
 
 # Coalescing limit for neighboring variables. Larger individual values may
 # use their own request within the 250-byte response limit.
@@ -70,6 +74,8 @@ _SUNPM_TO_SUN_TYPE: dict[str, tuple[int, int, int]] = {
 }
 
 _VALID_SUN_ACTIONS = frozenset({"0", "1", "2", "4", "8"})
+_TYPE64 = re.compile(r"[UIF]64(?:_(?:W|B|WB))?")
+_SPLIT_PREFIX = "# SPLIT64 "
 
 
 @dataclass
@@ -88,6 +94,7 @@ class _SunVar:
     coeff_b: str
     unit: str
     action: str
+    split: dict[str, Any] | None = None
 
 
 _INI_LINE_BREAK_RE = re.compile(r"[\r\n\x0b\x0c\x1c-\x1e\x85\u2028\u2029]+")
@@ -119,23 +126,22 @@ def _parse_addr_and_meta(
 ) -> tuple[int, int, int, int, int | None, bool] | None:
     """Resolve (start_addr, reg_count, var_type, var_signed, bit_offset, is_string)."""
     parts = raw_addr.strip().split("_")
-    try:
-        start_addr = int(parts[0])
-    except ValueError:
+    if not all(re.fullmatch(r"[0-9]{1,10}", part) for part in parts):
         return None
+    start_addr = int(parts[0])
     if not (0 <= start_addr <= 65535):
         return None
 
-    if dtype_u in {"STRING", "RAW"} or dtype_u.startswith("STR"):
-        byte_len = 16
-        if len(parts) > 1:
-            try:
-                byte_len = max(1, int(parts[1]))
-            except ValueError:
-                byte_len = 16
-        elif dtype_u.startswith("STR") and dtype_u[3:].isdigit():
-            byte_len = max(1, int(dtype_u[3:]))
-        reg_count = max(1, (byte_len + 1) // 2)
+    if dtype_u in {"STRING", "RAW"} or re.fullmatch(r"STR[0-9]{1,10}", dtype_u):
+        if len(parts) > 2:
+            return None
+        implied = None if dtype_u in {"STRING", "RAW"} else int(dtype_u[3:])
+        byte_len = int(parts[1]) if len(parts) == 2 else implied
+        if not byte_len or (dtype_u == "RAW" and byte_len % 2):
+            return None
+        if implied is not None and implied != byte_len:
+            return None
+        reg_count = (byte_len + 1) // 2
         return start_addr, reg_count, 9, 2, None, True
 
     spec = _SUNPM_TO_SUN_TYPE.get(dtype_u)
@@ -143,11 +149,14 @@ def _parse_addr_and_meta(
         return None
     var_type, var_signed, reg_count = spec
     bit_offset: int | None = None
-    if dtype_u == "BITS" and len(parts) >= 2:
-        try:
-            bit_offset = int(parts[1])
-        except ValueError:
-            bit_offset = 0
+    if dtype_u == "BITS":
+        if len(parts) != 3:
+            return None
+        bit_offset, width = int(parts[1]), int(parts[2])
+        if not width or bit_offset + width > 16:
+            return None
+    elif len(parts) > 1 and not (var_type == 2 and len(parts) == 2 and parts[1] in {"0", "1"}):
+        return None
     return start_addr, reg_count, var_type, var_signed, bit_offset, False
 
 
@@ -168,45 +177,158 @@ def _format_coeff(raw_val: str, default: str) -> str | None:
     return compact if Decimal(compact) == exact else s
 
 
-def render_webdynsun_ini_from_rows(rows: list[list[str]]) -> tuple[str, list[str]]:
+def _half_names(split: Mapping[str, Any]) -> tuple[str, str]:
+    """Names in ascending wire address order, independent of byte swap."""
+    high, low = split["high"], split["low"]
+    return (low, high) if "_W" in split["type"] else (high, low)
+
+
+def reassemble_split_value(split: Mapping[str, Any], values: Mapping[str, int]) -> int | float:
+    """Restore the raw value from two unsigned Classic values before applying A and B."""
+    dtype = split["type"]
+    if not isinstance(dtype, str) or not _TYPE64.fullmatch(dtype):
+        raise ValueError("Invalid 64-bit type")
+    halves = [values.get(name) for name in _half_names(split)]
+    data = bytearray()
+    for half in halves:
+        if type(half) is not int or not 0 <= half < (1 << 32):
+            raise ValueError("Expected two unsigned 32-bit halves")
+        data.extend(half.to_bytes(4, byteorder="big"))
+    words = [data[i : i + 2] for i in range(0, 8, 2)]
+    if "W" in dtype:
+        words.reverse()
+    if "B" in dtype:
+        words = [word[::-1] for word in words]
+    packed = b"".join(words)
+    if dtype.startswith("F"):
+        value = float(struct.unpack(">d", packed)[0])
+        if not math.isfinite(value):
+            raise ValueError("Non-finite floating point measurement")
+        return value
+    return int.from_bytes(packed, byteorder="big", signed=dtype.startswith("I"))
+
+
+def read_split_metadata(text: str) -> list[dict[str, Any]]:
+    """Only recognize pairs backed by a matching, read-only four-word request."""
+    requests: set[tuple[str, ...]] = set()
+    variables: set[tuple[str, ...]] = set()
+    notes: list[str] = []
+    section = ""
+    for line in text.splitlines():
+        if line.startswith(_SPLIT_PREFIX):
+            notes.append(line[len(_SPLIT_PREFIX) :])
+        elif line in {"Modbus_RequestsTables={", "Modbus_VariablesTables={", "}"}:
+            section = line
+        elif line and line[0].isdigit():
+            fields = tuple(line.split(";"))
+            if section == "Modbus_RequestsTables={" and len(fields) == 10:
+                requests.add((fields[0], *fields[2:8]))
+            elif section == "Modbus_VariablesTables={" and len(fields) == 12:
+                variables.add(fields[1:])
+    pairs = []
+    for note in notes:
+        try:
+            item = json.loads(note)
+        except (ValueError, RecursionError):
+            continue
+        if not isinstance(item, dict) or not all(
+            isinstance(item.get(key), str) and item[key]
+            for key in ("index", "type", "name", "high", "low", "factor", "offset", "request", "fc")
+        ):
+            continue
+        if (
+            not _TYPE64.fullmatch(item["type"])
+            or item["fc"] not in {"3", "4"}
+            or type(item.get("address")) is not int
+            or not 0 <= item["address"] <= 65532
+            or item.get("action") not in ("0", "4")
+            or not isinstance(item.get("unit"), str)
+            or item["high"] == item["low"]
+            or any(_format_coeff(item[k], "") is None for k in ("factor", "offset"))
+        ):
+            continue
+        req = item["request"]
+        if (req, item["fc"], "0", str(item["address"]), "4", "1", "2") not in requests:
+            continue
+        if all(
+            (req, name, "5", "2", pos, "", "", "1", "0", "", item["action"]) in variables
+            for name, pos in zip(_half_names(item), ("1", "3"), strict=True)
+        ):
+            pairs.append(item)
+    return pairs
+
+
+def render_webdynsun_ini_from_rows(
+    rows: list[list[str]],
+    *,
+    split_64bit: bool = False,
+    diagnostics: list[dict[str, Any]] | None = None,
+) -> tuple[str, list[str]]:
     """
     Build WebdynSun .ini content from WebdynSunPM 11-column data rows.
 
     Returns (ini_text, skipped_diagnostics). Invalid scaling raises ValueError.
+    With split_64bit, each counter gets one dedicated read and two raw U32 variables.
+    The JSON comment retains signedness, byte/word order and post-assembly scaling.
     """
     parsed_vars: list[_SunVar] = []
     skipped: list[str] = []
+    split_notes: list[str] = []
+    names = (
+        {_sanitize_ini_field(cols[5]) for cols in rows if len(cols) == 11} if split_64bit else set()
+    )
+
+    def skip(number: int, reason: str) -> None:
+        skipped.append(reason)
+        if diagnostics is not None:
+            diagnostics.append({"line": number + 1, "code": "SKIPPED", "message": reason})
 
     for row_num, cols in enumerate(rows, start=1):
         if len(cols) != 11:
-            skipped.append(f"Row {row_num}: expected 11 columns, got {len(cols)}")
+            skip(row_num, f"Row {row_num}: expected 11 columns, got {len(cols)}")
             continue
         orig_idx = cols[0].strip() or str(row_num)
         fc_raw = cols[1].strip()
         try:
             fc = int(fc_raw)
         except ValueError:
-            skipped.append(f"Row {row_num}: invalid function code '{fc_raw}'")
+            skip(row_num, f"Row {row_num}: invalid function code '{fc_raw}'")
             continue
         if fc not in {1, 2, 3, 4}:
-            skipped.append(f"Row {row_num}: unsupported function code '{fc}'")
+            skip(row_num, f"Row {row_num}: unsupported function code '{fc}'")
             continue
 
         raw_addr = cols[2].strip()
         dtype_u = cols[3].strip().upper()
         name = _sanitize_ini_field(cols[5]) or f"Var_{row_num}"
-        meta = _parse_addr_and_meta(raw_addr, dtype_u)
+        split = bool(split_64bit and _TYPE64.fullmatch(dtype_u) and fc in {3, 4})
+        if (
+            split_64bit
+            and not split
+            and (
+                "_" in dtype_u
+                or dtype_u in {"I8", "U8"}
+                or (dtype_u == "BITS" and (fc not in {1, 2} or not raw_addr.endswith("_0_1")))
+            )
+        ):
+            skip(row_num, f"Row {row_num}: Classic cannot preserve {dtype_u} layout at {raw_addr}")
+            continue
+        meta = _parse_addr_and_meta(raw_addr, "U32" if split else dtype_u)
         if meta is None:
-            skipped.append(
-                f"Skipped unsupported WebdynSun type/address: {name} | addr={raw_addr} | type={dtype_u}"
+            skip(
+                row_num,
+                f"Skipped unsupported WebdynSun type/address: {name} | addr={raw_addr} | type={dtype_u}",
             )
             continue
 
         start_addr, reg_count, var_type, var_signed, bit_offset, is_string = meta
+        if split:
+            reg_count = 4
         if start_addr + reg_count > 65536 or reg_count > MAX_WEBDYNSUN_REQUEST_REGS:
-            skipped.append(
+            skip(
+                row_num,
                 f"Skipped WebdynSun request outside address or size bounds: "
-                f"{name} | addr={raw_addr} | register count={reg_count}"
+                f"{name} | addr={raw_addr} | register count={reg_count}",
             )
             continue
 
@@ -216,6 +338,41 @@ def render_webdynsun_ini_from_rows(rows: list[list[str]]) -> tuple[str, list[str
             raise ValueError(f"Row {row_num}: invalid WebdynSun scaling coefficient")
 
         action = _map_action_to_webdynsun(cols[10])
+        unit = _sanitize_ini_field(cols[9])
+        metadata = None
+        if split:
+            high, low = name + "_HI", name + "_LO"
+            if high in names or low in names:
+                high, low = f"{name}_{row_num}_HI", f"{name}_{row_num}_LO"
+                if high in names or low in names:
+                    raise ValueError(f"Row {row_num}: ambiguous Classic half names")
+            names.update((high, low))
+            # Never grant a partial write or enable a previously disabled measurement.
+            action = "0" if action == "0" else "4"
+            metadata = {
+                "index": orig_idx,
+                "name": name,
+                "address": start_addr,
+                "fc": str(fc),
+                "type": dtype_u,
+                "high": high,
+                "low": low,
+                "factor": coeff_a,
+                "offset": coeff_b,
+                "unit": unit,
+                "action": action,
+            }
+        elif diagnostics is not None:
+            diagnostics.append(
+                {
+                    "line": row_num + 1,
+                    "code": "CONVERTED",
+                    "type": dtype_u,
+                    "name": name,
+                    "address": start_addr,
+                    "action": action,
+                }
+            )
         is_writable = action == "1" and fc in {1, 3}
         parsed_vars.append(
             _SunVar(
@@ -231,8 +388,9 @@ def render_webdynsun_ini_from_rows(rows: list[list[str]]) -> tuple[str, list[str
                 name=name,
                 coeff_a=coeff_a,
                 coeff_b=coeff_b,
-                unit=_sanitize_ini_field(cols[9]),
+                unit=unit,
                 action=action,
+                split=metadata,
             )
         )
 
@@ -261,8 +419,24 @@ def render_webdynsun_ini_from_rows(rows: list[list[str]]) -> tuple[str, list[str
                 f"{v.coeff_a};{v.coeff_b};{v.unit};{v.action}"
             )
 
-    for v_idx, item in enumerate(parsed_vars, start=1):
+    for item in parsed_vars:
+        v_idx = len(variables_lines) + 1 + (len(current_req["vars"]) if current_req else 0)
         item_end = item.start_addr + item.reg_count
+        if item.split is not None:
+            if current_req is not None:
+                _flush_req(current_req)
+                current_req = None
+            req_idx += 1
+            item.split["request"] = str(req_idx)
+            requests_lines.append(f"{req_idx};Req{req_idx};{item.fc};0;{item.start_addr};4;1;2;;")
+            for part, half_name in enumerate(_half_names(item.split)):
+                variables_lines.append(
+                    f"{v_idx + part};{req_idx};{half_name};5;2;{1 + part * 2};;;1;0;;{item.action}"
+                )
+            split_notes.append(_SPLIT_PREFIX + json.dumps(item.split, separators=(",", ":")))
+            if diagnostics is not None:
+                diagnostics.append({"code": "SPLIT64", "split": item.split})
+            continue
         if item.is_writable:
             if current_req is not None:
                 _flush_req(current_req)
@@ -313,13 +487,13 @@ def render_webdynsun_ini_from_rows(rows: list[list[str]]) -> tuple[str, list[str
     if current_req is not None:
         _flush_req(current_req)
 
-    header_notes = ""
+    header_notes = "".join(note + "\n" for note in split_notes)
     if skipped:
         safe_notes = [_INI_LINE_BREAK_RE.sub(" ", s).strip() for s in skipped[:25]]
         note_lines = "\n".join(f"# NOTE: {s}" for s in safe_notes)
         if len(skipped) > 25:
             note_lines += f"\n# NOTE: ... and {len(skipped) - 25} more skipped rows"
-        header_notes = note_lines + "\n"
+        header_notes += note_lines + "\n"
 
     content = (
         f"{header_notes}"
@@ -335,8 +509,16 @@ def render_webdynsun_ini_from_rows(rows: list[list[str]]) -> tuple[str, list[str
     return content.replace("\r\n", "\n").replace("\n", "\r\n"), skipped
 
 
-def convert_sunpm_csv_to_webdynsun_ini(csv_path: Path, ini_path: Path) -> tuple[bool, list[str]]:
+def convert_sunpm_csv_to_webdynsun_ini(
+    csv_path: Path,
+    ini_path: Path,
+    *,
+    split_64bit: bool = False,
+    diagnostics: list[dict[str, Any]] | None = None,
+) -> tuple[bool, list[str]]:
     """Convert a WebdynSunPM 11-column CSV file to a WebdynSun .ini file atomically."""
+    if paths_refer_to_same_file(str(csv_path), str(ini_path)):
+        raise ValueError("Destination must differ from the source CSV")
     with open(csv_path, encoding="utf-8-sig", newline="") as fp:
         reader = csv.reader(fp, delimiter=";", strict=True)
         header = next(reader, None)
@@ -345,7 +527,20 @@ def convert_sunpm_csv_to_webdynsun_ini(csv_path: Path, ini_path: Path) -> tuple[
         data_rows = [row for row in reader if any(field.strip() for field in row)]
     if not data_rows:
         raise ValueError(f"WebdynSunPM source contains no registers: {csv_path}")
-    content, skipped = render_webdynsun_ini_from_rows(data_rows)
+    content, skipped = render_webdynsun_ini_from_rows(
+        data_rows, split_64bit=split_64bit, diagnostics=diagnostics
+    )
+    if len(skipped) == len(data_rows) or (split_64bit and skipped):
+        raise ValueError("Classic conversion incomplete, destination preserved")
+    if split_64bit:
+        from DefFileGenerator.def_gen import Generator
+
+        validation = Generator().validate_csv_detailed(str(csv_path), strict=True)
+        if not validation.is_valid:
+            raise ValueError(validation.issues[0].message)
+    valid, issues = _verify_ini_content(ini_path, content.encode("utf-8"))
+    if not valid:
+        raise ValueError(issues[0])
     with staged_text_output(str(ini_path), encoding="utf-8") as fp:
         fp.write(content)
     from DefFileGenerator.versioning import sync_versioning_for_output
@@ -356,13 +551,20 @@ def convert_sunpm_csv_to_webdynsun_ini(csv_path: Path, ini_path: Path) -> tuple[
 
 def verify_webdynsun_ini(ini_path: Path) -> tuple[bool, list[str]]:
     """Validate structure and field invariants of a WebdynSun .ini definition file."""
-    issues: list[str] = []
     try:
         raw = ini_path.read_bytes()
     except OSError as exc:
         return False, [f"Cannot read {ini_path.name}: {exc}"]
+    return _verify_ini_content(ini_path, raw)
+
+
+def _verify_ini_content(ini_path: Path, raw: bytes) -> tuple[bool, list[str]]:
+    issues: list[str] = []
     if raw.startswith(b"\xef\xbb\xbf"):
         issues.append(f"{ini_path.name}: contains prohibited UTF-8 BOM")
+    remaining = raw.replace(b"\r\n", b"")
+    if b"\r" in remaining or b"\n" in remaining:
+        issues.append(f"{ini_path.name}: expected CRLF line endings")
     try:
         text = raw.decode("utf-8")
     except UnicodeDecodeError as exc:
@@ -372,7 +574,9 @@ def verify_webdynsun_ini(ini_path: Path) -> tuple[bool, list[str]]:
         issues.append(f"{ini_path.name}: missing Modbus_RequestsTables or Modbus_VariablesTables")
         return False, issues
 
-    req_indices: set[int] = set()
+    request_sizes: dict[int, int] = {}
+    variable_indices: set[int] = set()
+    seen_requests = seen_variables = False
     in_req = False
     in_var = False
 
@@ -380,30 +584,59 @@ def verify_webdynsun_ini(ini_path: Path) -> tuple[bool, list[str]]:
         s = line.strip()
         if not s or s.startswith("#"):
             continue
-        if s.startswith("Modbus_RequestsTables="):
+        if s == "Modbus_RequestsTables={":
+            if seen_requests or seen_variables:
+                issues.append(f"{ini_path.name}:{line_no}: duplicate or misplaced request table")
+            seen_requests = True
             in_req, in_var = True, False
             continue
-        if s.startswith("Modbus_VariablesTables="):
+        if s == "Modbus_VariablesTables={":
+            if not seen_requests or in_req or seen_variables:
+                issues.append(f"{ini_path.name}:{line_no}: unclosed, missing or duplicate table")
+            seen_variables = True
             in_req, in_var = False, True
             continue
         if s == "}":
+            if not (in_req or in_var):
+                issues.append(f"{ini_path.name}:{line_no}: unexpected closing brace")
             in_req = in_var = False
             continue
 
         cols = s.split(";")
         if in_req:
-            if len(cols) < 8:
-                issues.append(f"{ini_path.name}:{line_no}: request row < 8 fields")
+            if len(cols) != 10:
+                issues.append(f"{ini_path.name}:{line_no}: request row must have 10 fields")
                 continue
             try:
                 r_idx = int(cols[0])
                 r_fc = int(cols[2])
+                write_fc = int(cols[3])
                 r_start = int(cols[4])
                 r_nb = int(cols[5])
             except ValueError:
                 issues.append(f"{ini_path.name}:{line_no}: non-integer request field")
                 continue
-            req_indices.add(r_idx)
+            if r_idx <= 0 or r_idx in request_sizes:
+                issues.append(f"{ini_path.name}:{line_no}: invalid or duplicate request index")
+            request_sizes[r_idx] = r_nb
+            if cols[6] not in {"1", "2"} or cols[7] not in {"1", "2"}:
+                issues.append(f"{ini_path.name}:{line_no}: invalid request enable flag")
+            if (r_fc == 0 and cols[6] == "1") or (
+                (cols[7] == "2" and write_fc != 0)
+                or (
+                    cols[7] == "1"
+                    and (
+                        write_fc not in {5, 6, 15, 16}
+                        or (write_fc in {5, 6} and r_nb != 1)
+                        or (write_fc in {5, 15} and r_fc not in {0, 1})
+                        or (write_fc in {6, 16} and r_fc not in {0, 3})
+                        or (write_fc == 16 and r_nb > 123)
+                    )
+                )
+            ):
+                issues.append(
+                    f"{ini_path.name}:{line_no}: inconsistent read/write function or width"
+                )
             if r_fc not in {0, 1, 2, 3, 4}:
                 issues.append(f"{ini_path.name}:{line_no}: invalid read FC {r_fc}")
             if not (0 <= r_start <= 65535):
@@ -416,10 +649,11 @@ def verify_webdynsun_ini(ini_path: Path) -> tuple[bool, list[str]]:
             if r_start + r_nb > 65536:
                 issues.append(f"{ini_path.name}:{line_no}: request spans beyond the address space")
         elif in_var:
-            if len(cols) < 12:
-                issues.append(f"{ini_path.name}:{line_no}: variable row < 12 fields")
+            if len(cols) != 12:
+                issues.append(f"{ini_path.name}:{line_no}: variable row must have 12 fields")
                 continue
             try:
+                v_idx = int(cols[0])
                 v_req = int(cols[1])
                 v_type = int(cols[3])
                 v_sign = int(cols[4])
@@ -427,8 +661,15 @@ def verify_webdynsun_ini(ini_path: Path) -> tuple[bool, list[str]]:
             except ValueError:
                 issues.append(f"{ini_path.name}:{line_no}: non-integer variable field")
                 continue
-            if v_req not in req_indices:
+            if v_idx <= 0 or v_idx in variable_indices:
+                issues.append(f"{ini_path.name}:{line_no}: invalid or duplicate variable index")
+            variable_indices.add(v_idx)
+            if v_req not in request_sizes:
                 issues.append(f"{ini_path.name}:{line_no}: unknown varReqIndex {v_req}")
+            elif v_pos + int(v_type in {5, 6, 7, 8}) > request_sizes[v_req]:
+                issues.append(f"{ini_path.name}:{line_no}: variable exceeds request size")
+            if _format_coeff(cols[8], "1") is None or _format_coeff(cols[9], "0") is None:
+                issues.append(f"{ini_path.name}:{line_no}: invalid scaling coefficient")
             if v_type not in range(1, 11):
                 issues.append(f"{ini_path.name}:{line_no}: invalid varType {v_type}")
             if v_sign not in {1, 2}:
@@ -437,5 +678,37 @@ def verify_webdynsun_ini(ini_path: Path) -> tuple[bool, list[str]]:
                 issues.append(f"{ini_path.name}:{line_no}: invalid varPosition {v_pos}")
             if cols[11].strip() not in _VALID_SUN_ACTIONS:
                 issues.append(f"{ini_path.name}:{line_no}: invalid varAction '{cols[11]}'")
+        else:
+            issues.append(f"{ini_path.name}:{line_no}: unexpected content outside tables")
+    if in_req or in_var or not request_sizes or not variable_indices:
+        issues.append(f"{ini_path.name}: unclosed or empty table")
+    if _SPLIT_PREFIX in text and len(read_split_metadata(text)) != sum(
+        line.startswith(_SPLIT_PREFIX) for line in text.splitlines()
+    ):
+        issues.append(f"{ini_path.name}: invalid split register metadata")
 
     return len(issues) == 0, issues
+
+
+def main() -> int:
+    """Convert a complete SunPM file with the explicit, read-only Classic split policy."""
+    parser = argparse.ArgumentParser(
+        description="Convert a SunPM CSV to Classic INI with paired raw 64-bit halves."
+    )
+    parser.add_argument("source", type=Path)
+    parser.add_argument("target", type=Path)
+    args = parser.parse_args()
+    events: list[dict[str, Any]] = []
+    try:
+        convert_sunpm_csv_to_webdynsun_ini(
+            args.source, args.target, split_64bit=True, diagnostics=events
+        )
+    except (OSError, ValueError, csv.Error) as exc:
+        print(json.dumps({"success": False, "error": str(exc), "diagnostics": events}))
+        return 1
+    print(json.dumps({"success": True, "diagnostics": events}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

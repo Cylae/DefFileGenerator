@@ -37,7 +37,7 @@ from DefFileGenerator.def_gen import Generator  # noqa: E402
 from DefFileGenerator.io_utils import staged_text_output  # noqa: E402
 from DefFileGenerator.knowledge_miner import is_canonical_sunpm_tag  # noqa: E402
 from DefFileGenerator.production_governor import verify_file_pillars  # noqa: E402
-from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
+from DefFileGenerator.project_layout import PROJECT_LAYOUT  # noqa: E402
 from DefFileGenerator.range_consolidator import _occupied_slots, is_legacy_range  # noqa: E402
 from DefFileGenerator.versioning import sync_versioning_for_range  # noqa: E402
 from DefFileGenerator.webdynsun_ini import (  # noqa: E402
@@ -1131,7 +1131,7 @@ def _validate_mars_csv(range_name: str, csv_path: Path) -> list[str]:
 
 def main(argv: list[str] | None = None) -> None:
     """CLI entry point for generating Mars Renewable WebdynSunPM definitions."""
-    layout = ProjectLayout(REPO_ROOT)
+    layout = PROJECT_LAYOUT
     parser = argparse.ArgumentParser(description="Generate Mars Renewable WebdynSunPM definitions.")
     parser.add_argument("source", nargs="?", default="", help="Optional path to IO list workbook.")
     parser.add_argument("--out-dir", default=str(layout.production), help="Output directory.")

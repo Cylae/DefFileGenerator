@@ -3,16 +3,147 @@ Test suite for Web UI assets and FastAPI endpoints for Versions & Commits
 and Duplicates & Quality Dashboard.
 """
 
+import asyncio
+import io
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import httpx
+import pytest
+from fastapi import UploadFile
 from fastapi.testclient import TestClient
 
 import web.app as web_app_module
 from DefFileGenerator.version_manager import DefinitionVersionControl
 from web.app import app
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("factor", "NaN"),
+        ("factor", "-Infinity"),
+        ("offset", "1e9999"),
+        ("factor", True),
+        ("offset", False),
+        ("address", True),
+    ],
+)
+def test_revalidation_rejects_nonfinite_or_boolean_numbers(field, value):
+    row = {"name": "Power", "address": 0, field: value}
+    payload = {"filename": "INV_Lab_PV.csv", "registers": [row]}
+    with TestClient(app) as client:
+        result = client.post("/api/definition/revalidate", json=payload)
+        assert result.status_code in (400, 422)
+        assert "csv_content" not in result.json()
+
+
+@pytest.mark.parametrize(
+    "filename", ["NUL.csv", "COM1.csv", "LPT¹.csv", "é" * 130 + ".csv", "x:stream.csv"]
+)
+def test_invalid_cross_platform_upload_name(filename):
+    with TestClient(app) as client:
+        result = client.post(
+            "/api/convert", files={"file": (filename, b"Address,Name,Type\n1,Current,U16\n")}
+        )
+        assert result.status_code == 400
+        assert "Invalid filename" in result.json()["detail"]
+
+
+@pytest.mark.parametrize("ext", [".tsv", ".txt"])
+def test_conversion_of_tab_delimited_maps(ext):
+    with TestClient(app) as client:
+        result = client.post(
+            "/api/convert", files={"file": ("map" + ext, b"Address\tName\tType\n0\tPower\tU16\n")}
+        )
+        assert result.status_code == 200
+        assert ";3;0;U16;" in result.json()["csv_content"]
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [
+        ("sunspec_base", -1),
+        ("sunspec_base", 65536),
+        ("sunspec_ports", -1),
+        ("sunspec_ports", 65),
+        ("address_offset", 65536),
+        ("sunspec_mode", "typo"),
+    ],
+)
+def test_conversion_rejects_invalid_options_before_parsing(name, value):
+    with TestClient(app) as client, patch.object(web_app_module, "_convert_document") as convert:
+        result = client.post(
+            "/api/convert",
+            files={"file": ("map.csv", b"Address,Name,Type\n0,Power,U16\n")},
+            data={name: value},
+        )
+        convert.assert_not_called()
+        assert result.status_code in (400, 422)
+
+
+@pytest.mark.parametrize(
+    "bad_fields",
+    [
+        {"base_address": True},
+        {"mppt_ports": False},
+        {"model_ids": [True, 701]},
+        {"model_ids": [1, 701, 701]},
+    ],
+)
+def test_sunspec_rejects_invalid_numeric_options(bad_fields):
+    with TestClient(app) as client:
+        result = client.post("/api/sunspec/generate", json=bad_fields)
+        assert result.status_code in (400, 422)
+
+
+def test_upload_disk_io_off_event_loop(tmp_path):
+    class TrackedFile(io.BytesIO):
+        def write(self, data: bytes) -> int:
+            assert threading.get_ident() != caller
+            return super().write(data)
+
+    caller = threading.get_ident()
+    upload = UploadFile(file=io.BytesIO(b"abc"), filename="map.csv")
+    destination = tmp_path / "source.csv"
+    with patch("builtins.open", return_value=TrackedFile()) as mocked:
+        asyncio.run(web_app_module._save_upload(upload, str(destination)))
+        mocked.assert_called_once()
+    assert upload.file.closed
+
+
+def test_json_requests_are_size_limited_with_or_without_length():
+    async def send():
+        async def chunks():
+            yield b'{"query":"'
+            yield b' "}'
+
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app), base_url="http://test"
+        ) as client:
+            for content in (chunks(), b'{"query":" "}'):
+                result = await client.post(
+                    "/api/discovery/lookup",
+                    content=content,
+                    headers={"content-type": "application/json"},
+                )
+                assert result.status_code == 413
+
+    with patch.object(web_app_module, "MAX_UPLOAD_BYTES", 10):
+        asyncio.run(send())
+
+
+def test_cross_origin_browser_mutations_rejected_before_version_store_access():
+    with TestClient(app) as client, patch.object(web_app_module, "_get_version_control") as store:
+        for endpoint in ("restore", "commit"):
+            result = client.post(
+                f"/api/versions/{endpoint}", headers={"Origin": "https://example.invalid"}, json={}
+            )
+            assert result.status_code == 403
+        store.assert_not_called()
 
 
 class TestWebApiAndStaticAssets(unittest.TestCase):
@@ -190,3 +321,14 @@ class TestWebApiAndStaticAssets(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_edit_coefficient_retains_small_measurements():
+    import pytest
+    from fastapi import HTTPException
+
+    from web.app import _edit_coefficient
+
+    assert float(_edit_coefficient("1e-8", "Factor", 1)) == 1e-8
+    with pytest.raises(HTTPException):
+        _edit_coefficient("1e-9999", "Factor", 1)

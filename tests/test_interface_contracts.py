@@ -139,6 +139,9 @@ def test_conversion_preview_and_count_describe_downloaded_rows():
         rows = list(csv.reader(io.StringIO(result["csv_content"]), delimiter=";"))[1:]
         assert result["register_count"] == len(rows) == 2
         assert result["extracted_count"] == 3
+        assert any(
+            issue["code"] == "INVALID_TYPE" and issue["line"] == 3 for issue in result["issues"]
+        )
         assert result["preview"][0]["Factor"] == rows[0][7] == "0.010000"
         assert [row["Tag"] for row in result["preview"]] == [row[6] for row in rows]
         assert [row["Name"] for row in result["preview"]] == [row[5] for row in rows]
