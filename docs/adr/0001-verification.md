@@ -17,3 +17,7 @@ An initial carriage return or line feed before a formula now becomes a space. Th
 ## Compatibilité des champs et des identifiants
 
 Un retour chariot ou un saut de ligne initial devant une formule devient une espace. Les contrôles exigent à la fois une apostrophe et une seule ligne physique. Le téléchargement Chint doit reproduire chaque octet du catalogue. Le modèle est DTSU666 et le suffixe Generic désigne la variante du fichier. Deux tags explicites identiques font échouer la génération stricte. Les identifiants manquants reçoivent des suffixes déterministes.
+
+A latitude scale of 1/10000000 previously serialized as zero. The regression now checks the exact nonzero representation and recovers one unit from ten million raw counts. The compatibility renderer leaves existing catalog bytes unchanged.
+
+Un facteur de latitude de 1/10000000 devenait nul après arrondi. Le test exige maintenant une valeur exacte et vérifie que dix millions de points bruts restituent une unité. Le catalogue existant reste inchangé.

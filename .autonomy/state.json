@@ -1,7 +1,7 @@
 {
-  "phase": "Integrated verification",
+  "phase": "EXECUTED_FAIL",
   "branch": "autonomy/verified-hardening",
-  "commit": "4f311fc6f572069623e2866bc66adec2fa2b72e6",
+  "commit": "33847e81da568785f1240714e45670836cfbcefc",
   "assignments": {
     "web": "wt/auto-web",
     "modbus": "wt/auto-modbus",
@@ -19,5 +19,7 @@
   "decisions": [
     "docs/adr/0001-verification.md"
   ],
-  "retries": {}
+  "retries": {
+    "repair-cc5d3599b34f": 1
+  }
 }

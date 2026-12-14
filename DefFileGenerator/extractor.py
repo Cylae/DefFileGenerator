@@ -1808,7 +1808,26 @@ class Extractor:
                         k.strip().casefold() for k in (dict_reader.fieldnames or []) if k.strip()
                     ]
                     if len(fields) != len(set(fields)):
-                        raise csv.Error("Duplicate CSV header fields are ambiguous.")
+                        seen_headers: set[str] = set()
+                        headers = list(dict_reader.fieldnames or [])
+                        for index, header in enumerate(headers):
+                            key = header.strip().casefold()
+                            if key and key in seen_headers:
+                                if key != "description":
+                                    raise csv.Error("Duplicate CSV header fields are ambiguous.")
+                                # Keep the first label and preserve secondary descriptions separately.
+                                alias = f"Description ({index + 1})"
+                                if alias.casefold() in fields:
+                                    raise csv.Error("Duplicate description alias.")
+                                headers[index] = alias
+                                self._report(
+                                    1,
+                                    "DUPLICATE_DESCRIPTION",
+                                    "Description",
+                                    f"Retained column {index + 1} as {alias}",
+                                )
+                            seen_headers.add(key)
+                        dict_reader.fieldnames = headers
                     for d_row in dict_reader:
                         row_has_data = any(
                             (v.strip() if isinstance(v, str) else any(str(x).strip() for x in v))
@@ -2407,7 +2426,10 @@ class Extractor:
                     if (
                         isinstance(number, bool)
                         or not math.isfinite(parsed)
-                        or (numeric_field == "Gain" and parsed and not math.isfinite(1.0 / parsed))
+                        or (
+                            numeric_field == "Gain"
+                            and (not parsed or not math.isfinite(1.0 / parsed))
+                        )
                     ):
                         self._report(
                             line, "INVALID_SCALING", numeric_field, "Invalid numeric value"

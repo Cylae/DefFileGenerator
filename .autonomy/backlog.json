@@ -9,6 +9,15 @@
     "status": "IN_PROGRESS"
   },
   {
+    "id": "repair-cc5d3599b34f",
+    "title": "Verification interrupted (ValueError)",
+    "depends_on": [],
+    "owner_agent": "remediation",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 1,
+    "status": "FAILED"
+  },
+  {
     "id": "control",
     "title": "Check DAG, atomic evidence, hooks, failure handling and CI",
     "depends_on": [
@@ -252,11 +261,12 @@
       "docs",
       "batch",
       "performance",
-      "web-state"
+      "web-state",
+      "repair-cc5d3599b34f"
     ],
     "owner_agent": "qa",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "PENDING"
+    "status": "BLOCKED"
   }
 ]

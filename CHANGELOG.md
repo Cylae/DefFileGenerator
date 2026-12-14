@@ -13,6 +13,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+- Keep nonzero sub-micro coefficients such as 1e-07 when six decimal places would erase the measurement. Reject zero gain divisors. Studio reports unsupported rows in the preview issues.
+
 - Added a loopback Modbus lab, real Studio upload and browser checks, a synthetic document corpus and a locked verification environment.
 - Added JSON diagnostics, bounded batch conversion and explicit paired Classic counter exports. See [catalog compatibility](docs/catalog-audit.md).
 - Added [English and French guides](docs/index.md) covering document intake, gateway output and verification.

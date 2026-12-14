@@ -504,6 +504,8 @@ def test_json_mixed_bank_and_flat_list_does_not_drop_registers(tmp_path: Path) -
     ("field", "value"),
     [
         ("Gain", "NaN"),
+        ("Gain", "0"),
+        ("Gain", "1e-9999"),
         ("ScaleFactor", "Infinity"),
         ("Offset", "-inf"),
         ("Factor", "1e999"),
