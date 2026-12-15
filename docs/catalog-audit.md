@@ -22,6 +22,11 @@ Un contrôle complémentaire a généré deux fois 71 sorties ABB, Carlo Gavazzi
 
 **Points à vérifier.** L’audit sémantique relève aussi 824 chevauchements et 8 anciens tags dans 24 fichiers. Une plage commune peut correspondre à deux vues d’une même mesure. Contrôlez le code fonction, les bits concernés et la révision du matériel avec la table constructeur avant toute modification.
 
+## 2026-12-15 Expansion · Extension du catalogue
+
+- **English:** Added 10 certified definitions across 9 new manufacturers (`AdvancedEnergy`, `PDL`, `PQPlus`, `Pixii`, `Sinapsi`, `Tbox`, `Vectron`, `YaskawaSolectria`, `Zigor`), bringing `production/` to **637 definitions** (**1,274 files**, **185,353 CSV data rows**, **146 manufacturers**) and `sources/MANIFEST.json` to **379 documents** across **69 manufacturers** (`637 / 637` PASS in `scripts/validate_production.py`, zero `CMD_*` `Action=4` divergences).
+- **Français :** Ajout de 10 définitions certifiées pour 9 nouveaux fabricants, portant `production/` à **637 définitions** (**1 274 fichiers**, **185 353 lignes de données CSV**, **146 fabricants**) et `sources/MANIFEST.json` à **379 documents** répartis sur **69 fabricants** (`637 / 637` PASS via `scripts/validate_production.py`, zéro divergence `CMD_*` `Action=4`).
+
 ## Commands · Commandes
 
 ```sh
