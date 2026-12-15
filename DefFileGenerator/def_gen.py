@@ -21,6 +21,7 @@ import bisect
 import codecs
 import csv
 import functools
+import io
 import itertools
 import logging
 import math
@@ -32,7 +33,7 @@ import unicodedata
 from collections.abc import Iterable, Iterator
 from contextlib import nullcontext, suppress
 from dataclasses import dataclass, field
-from typing import Any
+from typing import IO, Any
 
 if __package__:
     from .io_utils import paths_refer_to_same_file, staged_text_output, version_ledger_path
@@ -149,6 +150,26 @@ TYPE_SYNONYMS_COMPILED: tuple[tuple[re.Pattern[str], str], ...] = (
     (
         re.compile(r"float32|float|\bf32\b|(?:32\s*[-_]?\s*bit\s*)?(?:ieee\s*[-_]?\s*754|fp\b)"),
         "F32",
+    ),
+    (re.compile(r"\b64\s*[-_]?\s*bits?\s+unsigned(?:\s+int(?:eger)?)?\b"), "U64"),
+    (
+        re.compile(r"\b64\s*[-_]?\s*bits?\s+(?:signed(?:\s+int(?:eger)?)?|int(?:eger)?)\b"),
+        "I64",
+    ),
+    (re.compile(r"\b32\s*[-_]?\s*bits?\s+unsigned(?:\s+int(?:eger)?)?\b"), "U32"),
+    (
+        re.compile(r"\b32\s*[-_]?\s*bits?\s+(?:signed(?:\s+int(?:eger)?)?|int(?:eger)?)\b"),
+        "I32",
+    ),
+    (re.compile(r"\b16\s*[-_]?\s*bits?\s+unsigned(?:\s+int(?:eger)?)?\b"), "U16"),
+    (
+        re.compile(r"\b16\s*[-_]?\s*bits?\s+(?:signed(?:\s+int(?:eger)?)?|int(?:eger)?)\b"),
+        "I16",
+    ),
+    (re.compile(r"\b8\s*[-_]?\s*bits?\s+unsigned(?:\s+int(?:eger)?)?\b"), "U8"),
+    (
+        re.compile(r"\b8\s*[-_]?\s*bits?\s+(?:signed(?:\s+int(?:eger)?)?|int(?:eger)?)\b"),
+        "I8",
     ),
     (
         re.compile(r"\b(bit32|bitmap32|bits32|bit16|bitmap16|bits16|bit|bits|bitmap)\b"),
@@ -718,6 +739,9 @@ class Generator:
         compact_t = _COLLAPSE_WHITESPACE_RE.sub("", t)
         if compact_t in ("str", "string"):
             return "STRING"
+        # Preserve explicit swap codes for validation, but never infer them from prose.
+        if compact_t in ("string_w", "string_b", "string_wb"):
+            return compact_t.upper()
         if compact_t in _CANONICAL_TYPE_SET:
             if compact_t.startswith("s"):
                 return f"I{compact_t[1:]}".upper()
@@ -745,15 +769,19 @@ class Generator:
         # Direct canonical shorthand matches
         base_shorthand = _SHORTHAND_TYPE_MAP.get(compact_t)
         if base_shorthand:
-            return f"{base_shorthand}{suffix}"
+            return (
+                f"{base_shorthand}{suffix}"
+                if base_shorthand in _COMMON_VALID_NUMERIC
+                else base_shorthand
+            )
 
         # Handle explicit string length notation (e.g. "string 20" -> "STR20", "ASCII (8 bytes)" -> "STR8")
         str_match = _STR_MATCH_RE.search(t)
         if str_match:
-            return f"STR{str_match.group(1)}{suffix}"
+            return f"STR{str_match.group(1)}"
         ascii_match = _ASCII_BYTES_RE.search(t)
         if ascii_match:
-            return f"STR{ascii_match.group(1)}{suffix}"
+            return f"STR{ascii_match.group(1)}"
 
         # Bare "str" maps to STRING; length is typically supplied via quantity column
         if t == "str":
@@ -763,19 +791,24 @@ class Generator:
         clean_bitfield_t = _ADDR_CLEAN_BITFIELD_RE.sub("", t).replace(" ", "")
         bitfield_match = _ADDR_BITFIELD_MATCH_RE.match(clean_bitfield_t)
         if bitfield_match:
-            return f"U{bitfield_match.group(1)}{suffix}"
+            base_bf = f"U{bitfield_match.group(1)}"
+            return f"{base_bf}{suffix}" if base_bf in _COMMON_VALID_NUMERIC else base_bf
 
         # Evaluate pre-compiled synonym patterns
         for pattern, replacement in TYPE_SYNONYMS_COMPILED:
             if pattern.search(t):
-                return f"{replacement}{suffix}"
+                return (
+                    f"{replacement}{suffix}"
+                    if replacement in _COMMON_VALID_NUMERIC
+                    else replacement
+                )
 
         str_pattern_match = _ADDR_STRING_MATCH_RE.match(t)
         if str_pattern_match:
             return f"STR{str_pattern_match.group(1)}"
 
         if "string" in t:
-            return f"STRING{suffix}"
+            return "STRING"
 
         if t.startswith("str") and t[3:].isdigit():
             return t.upper()
@@ -1103,7 +1136,17 @@ class Generator:
                     return norm
 
         parts = str(address).split("_")
-        norm_parts = [Generator.normalize_address_val(p) for p in parts]
+        norm_base = Generator.normalize_address_val(parts[0])
+        suffix_parts: list[str] = []
+        for part in parts[1:]:
+            p_clean = part.strip()
+            if p_clean.isascii() and p_clean.isdigit():
+                suffix_parts.append(p_clean.lstrip("0") or "0")
+            elif re.fullmatch(r"(?:0[xX][0-9A-Fa-f]+|[0-9A-Fa-f]+[hH])", p_clean):
+                suffix_parts.append(Generator.normalize_address_val(p_clean))
+            else:
+                suffix_parts.append(p_clean)
+        norm_parts = [norm_base, *suffix_parts]
         try:
             base_addr = int(norm_parts[0]) + offset
             if base_addr < 0:
@@ -1260,17 +1303,18 @@ class Generator:
         Returns:
             tuple[int, int] | None: Inclusive (start_bit, end_bit) slice, or None if not subword.
         """
-        dtype_u = dtype.upper()
+        dtype_u = dtype.strip().upper()
+        addr_clean = address.strip()
         if dtype_u == "BITS":
             try:
-                _, start, length = address.split("_")
+                _, start, length = addr_clean.split("_")
                 bit_start = int(start)
                 return bit_start, bit_start + int(length) - 1
             except (ValueError, IndexError):
                 return None
-        if dtype_u.startswith(("U8", "I8")) and "_" in address:
+        if dtype_u.startswith(("U8", "I8")) and "_" in addr_clean:
             try:
-                _, byte_idx = address.split("_")
+                _, byte_idx = addr_clean.split("_")
                 b = int(byte_idx)
                 if b == 0:
                     return 0, 7
@@ -1321,15 +1365,15 @@ class Generator:
                 address_usage = address
             if isinstance(dtype, set):
                 warned_lines = dtype
-            info1_val = entry.info1
-            address_val = entry.address
-            dtype_val = entry.dtype
+            info1_val = str(entry.info1).strip()
+            address_val = str(entry.address).strip()
+            dtype_val = str(entry.dtype).strip()
             name_val = entry.name
             line_num_val = entry.line_num
         else:
-            info1_val = str(info1)
-            address_val = str(address) if address is not None else ""
-            dtype_val = str(dtype)
+            info1_val = str(info1).strip()
+            address_val = str(address).strip() if address is not None else ""
+            dtype_val = str(dtype).strip()
             name_val = str(name)
             line_num_val = int(line_num)
 
@@ -1894,6 +1938,193 @@ class Generator:
                     valid = False
         return valid
 
+    def _validate_csv_stream(
+        self,
+        stream: IO[str],
+        *,
+        strict: bool = False,
+        strict_overlap: bool = False,
+        check_overlap: bool = True,
+        filename: str = "",
+    ) -> ValidationReport:
+        """Core validation routine shared by file-based and in-memory CSV validators."""
+        valid = True
+        issues: list[ValidationIssue] = []
+        seen_tags: dict[str, int] = {}
+        address_usage: dict[str, dict[str, Any]] = {}
+        warned_lines: set[tuple[int, int]] = set()
+        type_counts: dict[str, int] = {}
+        total_registers = 0
+
+        try:
+            reader = csv.reader(stream, delimiter=";", strict=strict)
+            header = next(reader, None)
+            if (
+                not header
+                or len(header) < 2
+                or not any(header)
+                or (strict and not self.valid_definition_header(header))
+            ):
+                msg = "Invalid WebdynSunPM header."
+                logging.error(msg)
+                return ValidationReport(
+                    is_valid=False,
+                    register_count=0,
+                    issues=[
+                        ValidationIssue(
+                            line=1,
+                            severity="ERROR",
+                            code="INVALID_HEADER",
+                            field="header",
+                            message=msg,
+                        )
+                    ],
+                    stats={"errors": 1, "warnings": 0, "types": {}, "registers": 0},
+                )
+
+            for line_num, row in enumerate(reader, start=2):
+                if not row or not any(row):
+                    continue
+                if len(row) != 11:
+                    column_issue = "INSUFFICIENT_COLUMNS" if len(row) < 11 else "EXCESS_COLUMNS"
+                    msg = f"Line {line_num}: Row must have exactly 11 columns ({len(row)}/11)."
+                    logging.warning(msg)
+                    issues.append(
+                        ValidationIssue(
+                            line=line_num,
+                            severity="ERROR" if strict else "WARNING",
+                            code=column_issue,
+                            field="row",
+                            message=msg,
+                        )
+                    )
+                    if strict:
+                        valid = False
+                    continue
+
+                total_registers += 1
+                if strict and row[0] != str(total_registers):
+                    valid = False
+                    issues.append(
+                        ValidationIssue(
+                            line_num,
+                            "ERROR",
+                            "INVALID_INDEX",
+                            "Index",
+                            f"Expected one-based index {total_registers}",
+                        )
+                    )
+                # Webdyn format: Index;Info1;Info2;Info3;Info4;Name;Tag;CoefA;CoefB;Unit;Action
+                info1, info2, info3, name, tag = (
+                    row[1],
+                    row[2],
+                    row[3],
+                    row[5],
+                    row[6],
+                )
+
+                info1_str, is_info1_valid = self._validate_row_info1(
+                    info1, line_num, strict, issues, type_counts
+                )
+                if not is_info1_valid:
+                    valid = False
+
+                if not self._validate_row_tag(tag, line_num, seen_tags, issues):
+                    valid = False
+
+                if not self._validate_row_type(info3, line_num, issues, strict=strict):
+                    valid = False
+
+                if not self._validate_row_address(info2, info3, line_num, strict, issues):
+                    valid = False
+
+                action_val = str(row[10]).strip()
+                if not self._validate_row_action(action_val, line_num, strict, issues, tag=tag):
+                    valid = False
+
+                if not self._validate_row_coefs(row, line_num, strict, issues):
+                    valid = False
+
+                if check_overlap:
+                    prev_warned = len(warned_lines)
+                    self._check_address_overlap(
+                        info1_str,
+                        info2,
+                        info3,
+                        name,
+                        line_num,
+                        address_usage,
+                        warned_lines,
+                        log_warnings=bool(strict_overlap),
+                    )
+                    if len(warned_lines) > prev_warned:
+                        issues.append(
+                            ValidationIssue(
+                                line=line_num,
+                                severity="ERROR" if strict_overlap else "WARNING",
+                                code="ADDRESS_OVERLAP",
+                                field="Info2",
+                                message=f"Line {line_num}: Address overlap detected for '{name}' at {info2}.",
+                            )
+                        )
+
+            if strict_overlap and warned_lines:
+                msg = "Address overlaps detected. Validation failed."
+                logging.error(msg)
+                valid = False
+
+            err_count = sum(1 for i in issues if i.severity == "ERROR")
+            warn_count = sum(1 for i in issues if i.severity == "WARNING")
+            stats = {
+                "errors": err_count,
+                "warnings": warn_count,
+                "types": type_counts,
+                "registers": total_registers,
+            }
+            return ValidationReport(
+                is_valid=valid,
+                register_count=total_registers,
+                issues=issues,
+                stats=stats,
+            )
+
+        except (OSError, csv.Error, UnicodeError) as e:
+            ctx = f" ({filename})" if filename else ""
+            msg = f"Error reading definition file{ctx}: {e}"
+            logging.error(msg)
+            return ValidationReport(
+                is_valid=False,
+                register_count=0,
+                issues=[
+                    ValidationIssue(
+                        line=0,
+                        severity="ERROR",
+                        code="IO_ERROR",
+                        field="file",
+                        message=msg,
+                    )
+                ],
+                stats={"errors": 1, "warnings": 0, "types": {}, "registers": 0},
+            )
+
+    def validate_csv_text_detailed(
+        self,
+        text: str,
+        filename: str = "",
+        strict: bool = False,
+        strict_overlap: bool = False,
+        *,
+        check_overlap: bool = True,
+    ) -> ValidationReport:
+        """Validate in-memory WebdynSunPM definition CSV text without disk I/O."""
+        return self._validate_csv_stream(
+            io.StringIO(text, newline=""),
+            strict=strict,
+            strict_overlap=strict_overlap,
+            check_overlap=check_overlap,
+            filename=filename,
+        )
+
     def validate_csv_detailed(
         self,
         filepath: str,
@@ -1945,170 +2176,37 @@ class Generator:
         if strict_overlap is None:
             strict_overlap = strict
 
-        valid = True
-        issues: list[ValidationIssue] = []
-        seen_tags: dict[str, int] = {}
-        address_usage: dict[str, dict[str, Any]] = {}
-        warned_lines: set[tuple[int, int]] = set()
-        type_counts: dict[str, int] = {}
-        total_registers = 0
-
         try:
             with open(filepath, "rb") as f:
                 header_bytes = f.read(4)
-            if header_bytes.startswith((b"\xff\xfe", b"\xfe\xff")):
-                encoding = "utf-16"
-            elif strict:
-                encoding = "utf-8"
-            else:
-                with open(filepath, "rb") as f:
-                    raw_data = f.read()
-                try:
-                    raw_data.decode("utf-8")
+                if header_bytes.startswith((b"\xff\xfe", b"\xfe\xff")):
+                    encoding = "utf-16"
+                elif strict:
                     encoding = "utf-8"
-                except UnicodeDecodeError:
+                else:
+                    raw_data = header_bytes + f.read()
                     try:
-                        raw_data.decode("utf-8-sig")
-                        encoding = "utf-8-sig"
+                        raw_data.decode("utf-8")
+                        encoding = "utf-8"
                     except UnicodeDecodeError:
                         try:
-                            raw_data.decode("windows-1252")
-                            encoding = "windows-1252"
+                            raw_data.decode("utf-8-sig")
+                            encoding = "utf-8-sig"
                         except UnicodeDecodeError:
-                            encoding = "utf-8"
+                            try:
+                                raw_data.decode("windows-1252")
+                                encoding = "windows-1252"
+                            except UnicodeDecodeError:
+                                encoding = "utf-8"
 
-            with open(filepath, encoding=encoding) as f:
-                reader = csv.reader(f, delimiter=";", strict=strict)
-                header = next(reader, None)
-                if (
-                    not header
-                    or len(header) < 2
-                    or not any(header)
-                    or (strict and not self.valid_definition_header(header))
-                ):
-                    msg = "Invalid WebdynSunPM header."
-                    logging.error(msg)
-                    return ValidationReport(
-                        is_valid=False,
-                        register_count=0,
-                        issues=[
-                            ValidationIssue(
-                                line=1,
-                                severity="ERROR",
-                                code="INVALID_HEADER",
-                                field="header",
-                                message=msg,
-                            )
-                        ],
-                        stats={"errors": 1, "warnings": 0, "types": {}, "registers": 0},
-                    )
-
-                for line_num, row in enumerate(reader, start=2):
-                    if not row or not any(row):
-                        continue
-                    if len(row) != 11:
-                        column_issue = "INSUFFICIENT_COLUMNS" if len(row) < 11 else "EXCESS_COLUMNS"
-                        msg = f"Line {line_num}: Row must have exactly 11 columns ({len(row)}/11)."
-                        logging.warning(msg)
-                        issues.append(
-                            ValidationIssue(
-                                line=line_num,
-                                severity="ERROR" if strict else "WARNING",
-                                code=column_issue,
-                                field="row",
-                                message=msg,
-                            )
-                        )
-                        if strict:
-                            valid = False
-                        continue
-
-                    total_registers += 1
-                    if strict and row[0] != str(total_registers):
-                        valid = False
-                        issues.append(
-                            ValidationIssue(
-                                line_num,
-                                "ERROR",
-                                "INVALID_INDEX",
-                                "Index",
-                                f"Expected one-based index {total_registers}",
-                            )
-                        )
-                    # Webdyn format: Index;Info1;Info2;Info3;Info4;Name;Tag;CoefA;CoefB;Unit;Action
-                    info1, info2, info3, name, tag = (
-                        row[1],
-                        row[2],
-                        row[3],
-                        row[5],
-                        row[6],
-                    )
-
-                    info1_str, is_info1_valid = self._validate_row_info1(
-                        info1, line_num, strict, issues, type_counts
-                    )
-                    if not is_info1_valid:
-                        valid = False
-
-                    if not self._validate_row_tag(tag, line_num, seen_tags, issues):
-                        valid = False
-
-                    if not self._validate_row_type(info3, line_num, issues, strict=strict):
-                        valid = False
-
-                    if not self._validate_row_address(info2, info3, line_num, strict, issues):
-                        valid = False
-
-                    action_val = str(row[10]).strip()
-                    if not self._validate_row_action(action_val, line_num, strict, issues, tag=tag):
-                        valid = False
-
-                    if not self._validate_row_coefs(row, line_num, strict, issues):
-                        valid = False
-
-                    if check_overlap:
-                        prev_warned = len(warned_lines)
-                        self._check_address_overlap(
-                            info1_str,
-                            info2,
-                            info3,
-                            name,
-                            line_num,
-                            address_usage,
-                            warned_lines,
-                            log_warnings=bool(strict_overlap),
-                        )
-                        if len(warned_lines) > prev_warned:
-                            issues.append(
-                                ValidationIssue(
-                                    line=line_num,
-                                    severity="ERROR" if strict_overlap else "WARNING",
-                                    code="ADDRESS_OVERLAP",
-                                    field="Info2",
-                                    message=f"Line {line_num}: Address overlap detected for '{name}' at {info2}.",
-                                )
-                            )
-
-            if strict_overlap and warned_lines:
-                msg = "Address overlaps detected. Validation failed."
-                logging.error(msg)
-                valid = False
-
-            err_count = sum(1 for i in issues if i.severity == "ERROR")
-            warn_count = sum(1 for i in issues if i.severity == "WARNING")
-            stats = {
-                "errors": err_count,
-                "warnings": warn_count,
-                "types": type_counts,
-                "registers": total_registers,
-            }
-            return ValidationReport(
-                is_valid=valid,
-                register_count=total_registers,
-                issues=issues,
-                stats=stats,
-            )
-
+            with open(filepath, encoding=encoding, newline="") as f:
+                return self._validate_csv_stream(
+                    f,
+                    strict=strict,
+                    strict_overlap=strict_overlap,
+                    check_overlap=check_overlap,
+                    filename=filepath,
+                )
         except (OSError, csv.Error, UnicodeError) as e:
             msg = f"Error reading definition file: {e}"
             logging.error(msg)
@@ -2339,7 +2437,7 @@ def generate_template(output_file: str | None, mode: str = "input") -> bool:
         - "definition": Generates a valid raw WebdynSunPM semicolon-delimited CSV.
 
     Args:
-        output_file: Path to destination file, or None to print to standard output.
+        output_file: Destination in an existing directory, or None for standard output.
         mode: "input" or "definition".
 
     Returns:
@@ -2430,6 +2528,10 @@ def generate_template(output_file: str | None, mode: str = "input") -> bool:
         delimiter = ","
 
     try:
+        if output_file:
+            parent = os.path.dirname(os.path.abspath(output_file))
+            if not os.path.isdir(parent):
+                raise NotADirectoryError(f"Template output directory unavailable: {parent}")
         encoding = "utf-8"
         output_context = (
             staged_text_output(output_file, encoding=encoding)

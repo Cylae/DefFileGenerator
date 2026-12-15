@@ -283,3 +283,106 @@ class TestPICSParserCsvAndJson:
         json_bad = tmp_path / "bad.json"
         json_bad.write_text("{not valid json", encoding="utf-8")
         assert PICSParser().parse_file(json_bad).has_models is False
+
+
+class TestSunSpecAddressAndPICSAnchoring:
+    """Regression tests for read_fc selection, pseudo-PICS address=0, and PICS anchoring."""
+
+    @pytest.mark.parametrize(
+        ("base_addr", "expected_fc"),
+        [(0, "3"), (40000, "3"), (40001, "3"), (50000, "3"), (30000, "4"), (39999, "4")],
+    )
+    def test_read_fc_by_base_address(self, base_addr: int, expected_fc: str) -> None:
+        from DefFileGenerator.sunspec.constants import SunSpecProfileGeneration, SunSpecTopology
+        from DefFileGenerator.sunspec.evaluator import SunSpecGenerationTarget
+        from DefFileGenerator.sunspec.generator import SunSpecDefinitionGenerator
+
+        target = SunSpecGenerationTarget(
+            prefix="INV",
+            manufacturer="TestMfg",
+            model_name="ModelA",
+            profile=SunSpecProfileGeneration.LEGACY,
+            topology=SunSpecTopology.THREE_PHASE,
+            model_ids=[1, 103],
+            base_address=base_addr,
+        )
+        rows, _ = SunSpecDefinitionGenerator()._compile_rows(target, pics_doc=None)
+        assert rows
+        assert all(row[1] == expected_fc for row in rows)
+
+    def test_plan_targets_from_models_uses_zero_pseudo_address(self) -> None:
+        from DefFileGenerator.sunspec.evaluator import SunSpecRelevanceEvaluator
+        from DefFileGenerator.sunspec.generator import SunSpecDefinitionGenerator
+
+        decision = SunSpecRelevanceEvaluator()._plan_targets_from_models(
+            models=[1, 103],
+            source_path=None,
+            manufacturer="Vendor",
+            model="M1",
+            category="Inverter",
+            forced_base_address=50000,
+            forced_ports=None,
+        )
+        assert decision.pics_doc is not None
+        assert decision.pics_doc.models[1].address == 0
+        assert decision.pics_doc.models[103].address == 0
+        rows, _ = SunSpecDefinitionGenerator()._compile_rows(decision.targets[0], decision.pics_doc)
+        m1_id = next(r for r in rows if "Model 1 ID" in r[5])
+        m103_id = next(r for r in rows if "Model 103 ID" in r[5])
+        assert m1_id[2] == "50002"
+        assert m103_id[2] == "50069"
+
+    def test_compile_rows_anchors_pics_addresses_and_chains_unanchored_successors(self) -> None:
+        from DefFileGenerator.sunspec.constants import SunSpecProfileGeneration, SunSpecTopology
+        from DefFileGenerator.sunspec.evaluator import SunSpecGenerationTarget
+        from DefFileGenerator.sunspec.generator import SunSpecDefinitionGenerator
+
+        pics = PICSDocument(
+            base_address=40000,
+            models={
+                1: PICSModel(model_id=1, address=40002, length=65),
+                103: PICSModel(model_id=103, address=40100, length=52),
+                # Model 120 omitted -> unanchored successor should chain using 40100 + 2 + 52 = 40154
+            },
+        )
+        target = SunSpecGenerationTarget(
+            prefix="INV",
+            manufacturer="Vendor",
+            model_name="M2",
+            profile=SunSpecProfileGeneration.LEGACY,
+            topology=SunSpecTopology.THREE_PHASE,
+            model_ids=[1, 103, 120],
+            base_address=40001,  # +1 offset relative to pics.base_address
+        )
+        rows, _ = SunSpecDefinitionGenerator()._compile_rows(target, pics_doc=pics)
+        m1_id = next(r for r in rows if "Model 1 ID" in r[5])
+        m103_id = next(r for r in rows if "Model 103 ID" in r[5])
+        m120_id = next(r for r in rows if "Model 120 ID" in r[5])
+        assert m1_id[2] == "40003"
+        assert m103_id[2] == "40101"
+        assert m120_id[2] == "40155"
+
+    def test_compile_rows_ignores_duplicate_model1_address_on_secondary_model(self) -> None:
+        from DefFileGenerator.sunspec.constants import SunSpecProfileGeneration, SunSpecTopology
+        from DefFileGenerator.sunspec.evaluator import SunSpecGenerationTarget
+        from DefFileGenerator.sunspec.generator import SunSpecDefinitionGenerator
+
+        pics = PICSDocument(
+            base_address=40000,
+            models={
+                1: PICSModel(model_id=1, address=40002, length=65),
+                103: PICSModel(model_id=103, address=40002, length=50),
+            },
+        )
+        target = SunSpecGenerationTarget(
+            prefix="INV",
+            manufacturer="Vendor",
+            model_name="M3",
+            profile=SunSpecProfileGeneration.LEGACY,
+            topology=SunSpecTopology.THREE_PHASE,
+            model_ids=[1, 103],
+            base_address=40000,
+        )
+        rows, _ = SunSpecDefinitionGenerator()._compile_rows(target, pics_doc=pics)
+        m103_id = next(r for r in rows if "Model 103 ID" in r[5])
+        assert m103_id[2] == "40069"

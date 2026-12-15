@@ -516,3 +516,81 @@ def test_classic_rejects_source_alias_to_implicit_ledger(tmp_path):
     with pytest.raises(ValueError, match="source"):
         convert_sunpm_csv_to_webdynsun_ini(source, target)
     assert target.read_bytes() == b"previous"
+
+
+def test_writable_width_bounds_enforced_in_both_modes(tmp_path):
+    # FC 3 writable string > 123 registers (248 bytes = 124 regs) must be skipped/rejected
+    rows_bad_fc3 = [
+        ["1", "3", "100_248", "STRING", "", "LongWrite", "", "1", "0", "", "1"],
+        ["2", "3", "400", "U16", "", "ValidRead", "", "1", "0", "V", "4"],
+    ]
+    ini_text, skipped = render_webdynsun_ini_from_rows(rows_bad_fc3, split_64bit=False)
+    assert len(skipped) == 1
+    assert "LongWrite" in skipped[0]
+    p = tmp_path / "fc3_width.ini"
+    p.write_text(ini_text, encoding="utf-8", newline="")
+    ok, issues = verify_webdynsun_ini(p)
+    assert ok, issues
+
+    csv_fc3 = tmp_path / "fc3_width.csv"
+    csv_fc3.write_text(
+        "Modbus;Inverter;Vendor;Model;;;;;;;\r\n1;3;100_248;STRING;;LongWrite;;1;0;;1\r\n",
+        encoding="utf-8",
+        newline="",
+    )
+    with pytest.raises(ValueError, match="incomplete"):
+        convert_sunpm_csv_to_webdynsun_ini(csv_fc3, tmp_path / "out_fc3.ini", split_64bit=True)
+
+    # FC 3 writable string == 123 registers (246 bytes) is valid
+    rows_ok_fc3 = [["1", "3", "100_246", "STRING", "", "MaxWrite", "", "1", "0", "", "1"]]
+    ini_ok, skipped_ok = render_webdynsun_ini_from_rows(rows_ok_fc3, split_64bit=False)
+    assert skipped_ok == []
+    p_ok = tmp_path / "fc3_ok.ini"
+    p_ok.write_text(ini_ok, encoding="utf-8", newline="")
+    assert verify_webdynsun_ini(p_ok)[0] is True
+
+    # Writable FC 1 with reg_count > 1 must be skipped/rejected
+    rows_bad_fc1 = [
+        ["1", "1", "10_4", "STRING", "", "CoilStr", "", "1", "0", "", "1"],
+        ["2", "1", "20_0_1", "BITS", "", "ValidCoil", "", "1", "0", "", "1"],
+    ]
+    ini_fc1, skipped_fc1 = render_webdynsun_ini_from_rows(rows_bad_fc1, split_64bit=False)
+    assert len(skipped_fc1) == 1
+    assert "CoilStr" in skipped_fc1[0]
+    p_fc1 = tmp_path / "fc1_ok.ini"
+    p_fc1.write_text(ini_fc1, encoding="utf-8", newline="")
+    assert verify_webdynsun_ini(p_fc1)[0] is True
+
+
+def test_fc1_fc2_bits_with_nonzero_offset_advance_address_and_enforce_bounds(tmp_path):
+    rows = [
+        ["1", "1", "10_2_1", "BITS", "", "CoilOffset", "", "1", "0", "", "1"],
+        ["2", "2", "20_3_1", "BITS", "", "DiscOffset", "", "1", "0", "", "4"],
+        ["3", "1", "65535_1_1", "BITS", "", "Over65535", "", "1", "0", "", "4"],
+    ]
+    ini_text, skipped = render_webdynsun_ini_from_rows(rows, split_64bit=False)
+    assert len(skipped) == 1
+    assert "Over65535" in skipped[0]
+    assert "1;Req1;1;5;12;1;1;1;;" in ini_text
+    assert "2;Req2;2;0;23;1;1;2;;" in ini_text
+    assert "1;1;CoilOffset;1;2;1;;;1;0;;1" in ini_text
+    assert "2;2;DiscOffset;1;2;1;;;1;0;;4" in ini_text
+
+    p = tmp_path / "bits_offset.ini"
+    p.write_text(ini_text, encoding="utf-8", newline="")
+    ok, issues = verify_webdynsun_ini(p)
+    assert ok, issues
+
+
+def test_default_mode_retains_fc3_fc4_bits_u8_and_endianness(tmp_path):
+    rows = [
+        ["1", "3", "100_3_2", "BITS", "", "StatusBits", "", "1", "0", "", "4"],
+        ["2", "4", "200_1", "U8", "", "ByteHi", "", "1", "0", "", "4"],
+        ["3", "3", "300", "U32_WB", "", "WordByteSwap", "", "1", "0", "", "4"],
+    ]
+    ini_text, skipped = render_webdynsun_ini_from_rows(rows, split_64bit=False)
+    assert skipped == []
+    p = tmp_path / "compat.ini"
+    p.write_text(ini_text, encoding="utf-8", newline="")
+    ok, issues = verify_webdynsun_ini(p)
+    assert ok, issues

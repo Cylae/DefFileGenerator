@@ -329,7 +329,14 @@ def render_webdynsun_ini_from_rows(
         start_addr, reg_count, var_type, var_signed, bit_offset, is_string = meta
         if split:
             reg_count = 4
-        if start_addr + reg_count > 65536 or reg_count > MAX_WEBDYNSUN_REQUEST_REGS:
+        elif fc in {1, 2} and var_type == 1 and bit_offset:
+            start_addr += bit_offset
+            bit_offset = 0
+        if (
+            not (0 <= start_addr <= 65535)
+            or start_addr + reg_count > 65536
+            or reg_count > MAX_WEBDYNSUN_REQUEST_REGS
+        ):
             skip(
                 row_num,
                 f"Skipped WebdynSun request outside address or size bounds: "
@@ -343,6 +350,14 @@ def render_webdynsun_ini_from_rows(
             raise ValueError(f"Row {row_num}: invalid WebdynSun scaling coefficient")
 
         action = _map_action_to_webdynsun(cols[10])
+        is_writable = not split and action == "1" and fc in {1, 3}
+        if is_writable and ((fc == 3 and reg_count > 123) or (fc == 1 and reg_count > 1)):
+            skip(
+                row_num,
+                f"Skipped writable WebdynSun request exceeding write width bounds: "
+                f"{name} | addr={raw_addr} | fc={fc} | register count={reg_count}",
+            )
+            continue
         unit = _sanitize_ini_field(cols[9])
         metadata = None
         if split:
@@ -378,7 +393,6 @@ def render_webdynsun_ini_from_rows(
                     "action": action,
                 }
             )
-        is_writable = action == "1" and fc in {1, 3}
         parsed_vars.append(
             _SunVar(
                 orig_idx=orig_idx,

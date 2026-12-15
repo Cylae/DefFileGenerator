@@ -584,7 +584,7 @@ class SunSpecRelevanceEvaluator:
 
                 doc.models[mid] = PICSModel(
                     model_id=mid,
-                    address=40002,
+                    address=0,
                     length=mdef.standard_length,
                 )
 

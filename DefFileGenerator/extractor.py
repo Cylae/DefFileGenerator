@@ -988,6 +988,18 @@ class Extractor:
                 return int(m_hex.group(1), 16)
             except ValueError:
                 pass
+        m_ref = re.fullmatch(r"\$?([A-Za-z]{1,3})\$?([1-9]\d{0,6})", expr)
+        if m_ref:
+            column = 0
+            for letter in m_ref[1].upper():
+                column = column * 26 + ord(letter) - ord("A") + 1
+            row_idx = int(m_ref[2]) - 1
+            col_idx = column - 1
+            if 0 <= row_idx < len(evaluated_rows) and 0 <= col_idx < len(evaluated_rows[row_idx]):
+                referenced = evaluated_rows[row_idx][col_idx]
+                if referenced is not None:
+                    return referenced
+            return val
         m_rel = re.fullmatch(r"\$?([A-Za-z]{1,3})\$?([1-9]\d{0,6})\s*([+-])\s*(\d+)", expr)
         if m_rel:
             column = 0
@@ -1008,7 +1020,7 @@ class Extractor:
         m_str = re.match(r"^[\"'](.*)[\"']$", expr)
         if m_str:
             return m_str.group(1)
-        return expr
+        return val
 
     @staticmethod
     def _process_sheet_rows(rows: Sequence[Sequence[Any]]) -> Iterator[dict[str, Any]]:
@@ -1128,6 +1140,175 @@ class Extractor:
                     row_dict[code_key] = current_reg_type
             yield row_dict
 
+    def _iter_excel_sheets(
+        self,
+        filepath: str,
+        sheet_name: str | None = None,
+    ) -> Iterator[tuple[str, Iterator[dict[str, Any]]]]:
+        """
+        Internal workbook reader yielding ``(sheet_name, rows_iterator)`` pairs while
+        opening and validating the Excel archive once per workbook.
+        """
+        if not os.path.exists(filepath):
+
+            def missing_file_gen() -> Iterator[dict[str, Any]]:
+                logging.error(f"Excel file not found: {filepath}")
+                yield from ()
+
+            yield ("", missing_file_gen())
+            return
+
+        def unreadable_workbook(exc: Exception) -> Iterator[dict[str, Any]]:
+            logging.error(f"File IO Error extracting from Excel {filepath}: {exc}")
+            yield from ()
+
+        try:
+            file_data = _read_excel_data(filepath)
+        except OSError as exc:
+            yield ("", unreadable_workbook(exc))
+            return
+
+        def legacy_sheets(workbook: Any) -> Iterator[tuple[str, Iterator[dict[str, Any]]]]:
+            names = workbook.sheet_names()
+            for name in [sheet_name] if sheet_name else names:
+
+                def sheet_generator_xls(name=name) -> Iterator[dict[str, Any]]:
+                    if name not in names:
+                        logging.error(f"Sheet '{name}' not found in {filepath}")
+                        return
+                    ws = workbook.sheet_by_name(name)
+                    effective_cols = ws.ncols
+                    if ws.nrows * effective_cols > MAX_EXCEL_SHEET_CELLS:
+                        raise ExtractionError(
+                            f"Sheet '{name}' exceeds the maximum expanded worksheet size "
+                            f"of {MAX_EXCEL_SHEET_CELLS} cells."
+                        )
+                    raw_rows = [
+                        [ws.cell_value(r, c) for c in range(effective_cols)]
+                        for r in range(ws.nrows)
+                    ]
+                    if raw_rows and effective_cols:
+                        for rlow, rhigh, clow, chigh in ws.merged_cells:
+                            if rlow >= len(raw_rows) or clow >= effective_cols:
+                                continue
+                            top_left = raw_rows[rlow][clow]
+                            if top_left is not None:
+                                for r in range(rlow, min(rhigh, len(raw_rows))):
+                                    for c in range(clow, min(chigh, effective_cols)):
+                                        if (
+                                            raw_rows[r][c] is None
+                                            or str(raw_rows[r][c]).strip() == ""
+                                        ):
+                                            raw_rows[r][c] = top_left
+                    yield from Extractor._process_sheet_rows(raw_rows)
+
+                yield (name, sheet_generator_xls())
+
+        try:
+            _check_excel_archive(file_data)
+        except zipfile.BadZipFile as exc:
+            if xlrd is None:
+                yield ("", unreadable_workbook(exc))
+                return
+            try:
+                workbook_xls = xlrd.open_workbook(file_contents=file_data)
+            except Exception as legacy_error:
+                yield ("", unreadable_workbook(legacy_error))
+                return
+            try:
+                yield from legacy_sheets(workbook_xls)
+            finally:
+                workbook_xls.release_resources()
+            return
+
+        try:
+            wb = openpyxl.load_workbook(io.BytesIO(file_data), data_only=True)
+        except Exception as exc:
+            yield ("", unreadable_workbook(exc))
+            return
+
+        wb_raw: Any = None
+        wb_closed = False
+        try:
+            sheet_names = [sheet_name] if sheet_name else wb.sheetnames
+
+            for sname in sheet_names:
+
+                def sheet_generator(name=sname) -> Iterator[dict[str, Any]]:
+                    nonlocal wb_raw
+                    if name not in wb.sheetnames:
+                        logging.error(f"Sheet '{name}' not found in {filepath}")
+                        return
+                    ws = wb[name]
+                    max_r = ws.max_row or 0
+                    max_c = ws.max_column or 0
+                    if max_r * max_c > MAX_EXCEL_SHEET_CELLS:
+                        # Clipping columns can drop scaling and access fields.
+                        raise ExtractionError(
+                            f"Sheet '{name}' exceeds the maximum expanded worksheet size "
+                            f"of {MAX_EXCEL_SHEET_CELLS} cells."
+                        )
+                    rows = [list(r) for r in ws.iter_rows(values_only=True)]
+                    # Recover uncached formulas BEFORE merged_cells propagation so merged
+                    # formula cells inherit the formula expression rather than None.
+                    if rows and any(any(c is None for c in r) for r in rows):
+                        local_raw: Any = None
+                        try:
+                            if wb_raw is None:
+                                loaded = openpyxl.load_workbook(
+                                    io.BytesIO(file_data), data_only=False
+                                )
+                                if wb_closed:
+                                    local_raw = loaded
+                                else:
+                                    wb_raw = loaded
+                            raw_book = local_raw if local_raw is not None else wb_raw
+                            ws_raw = raw_book[name]
+                            originals = ws_raw.iter_rows(
+                                max_row=max_r, max_col=len(rows[0]), values_only=True
+                            )
+                            for row, original in zip(rows, originals, strict=True):
+                                for idx, raw_val in enumerate(original):
+                                    if (
+                                        row[idx] is None
+                                        and isinstance(raw_val, str)
+                                        and raw_val.startswith("=")
+                                    ):
+                                        row[idx] = raw_val
+                        except (OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
+                            raise ExtractionError(
+                                f"Excel formula recovery failed on sheet {name!r}."
+                            ) from exc
+                        finally:
+                            if local_raw is not None:
+                                local_raw.close()
+
+                    if hasattr(ws, "merged_cells") and ws.merged_cells:
+                        for rng in list(ws.merged_cells.ranges):
+                            if rng.min_row <= len(rows) and rng.min_col <= (
+                                len(rows[0]) if rows else 0
+                            ):
+                                top_left = rows[rng.min_row - 1][rng.min_col - 1]
+                                if top_left is not None:
+                                    max_row_bound = min(rng.max_row, len(rows))
+                                    for r_idx in range(rng.min_row - 1, max_row_bound):
+                                        row_len = len(rows[r_idx])
+                                        max_col_bound = min(rng.max_col, row_len)
+                                        for c_idx in range(rng.min_col - 1, max_col_bound):
+                                            if (
+                                                rows[r_idx][c_idx] is None
+                                                or str(rows[r_idx][c_idx]).strip() == ""
+                                            ):
+                                                rows[r_idx][c_idx] = top_left
+                    yield from Extractor._process_sheet_rows(rows)
+
+                yield (sname, sheet_generator())
+        finally:
+            wb_closed = True
+            if wb_raw is not None:
+                wb_raw.close()
+            wb.close()
+
     def extract_from_excel(
         self,
         filepath: str,
@@ -1149,148 +1330,7 @@ class Extractor:
             logging.error("xlrd is required for legacy Excel extraction.")
             return iter([])
 
-        def excel_sheets_generator() -> Iterator[Iterator[dict[str, Any]]]:
-            if not os.path.exists(filepath):
-
-                def missing_file_gen():
-                    logging.error(f"Excel file not found: {filepath}")
-                    yield from ()
-
-                yield missing_file_gen()
-                return
-
-            def unreadable_workbook(exc: Exception) -> Iterator[dict[str, Any]]:
-                logging.error(f"File IO Error extracting from Excel {filepath}: {exc}")
-                yield from ()
-
-            try:
-                file_data = _read_excel_data(filepath)
-            except OSError as exc:
-                yield unreadable_workbook(exc)
-                return
-
-            def legacy_sheets(workbook: Any) -> Iterator[Iterator[dict[str, Any]]]:
-                names = workbook.sheet_names()
-                for name in [sheet_name] if sheet_name else names:
-
-                    def sheet_generator_xls(name=name) -> Iterator[dict[str, Any]]:
-                        if name not in names:
-                            logging.error(f"Sheet '{name}' not found in {filepath}")
-                            return
-                        ws = workbook.sheet_by_name(name)
-                        effective_cols = ws.ncols
-                        if ws.nrows * effective_cols > MAX_EXCEL_SHEET_CELLS:
-                            raise ExtractionError(
-                                f"Sheet '{name}' exceeds the maximum expanded worksheet size "
-                                f"of {MAX_EXCEL_SHEET_CELLS} cells."
-                            )
-                        raw_rows = [
-                            [ws.cell_value(r, c) for c in range(effective_cols)]
-                            for r in range(ws.nrows)
-                        ]
-                        if raw_rows and effective_cols:
-                            for rlow, rhigh, clow, chigh in ws.merged_cells:
-                                if rlow >= len(raw_rows) or clow >= effective_cols:
-                                    continue
-                                top_left = raw_rows[rlow][clow]
-                                if top_left is not None:
-                                    for r in range(rlow, min(rhigh, len(raw_rows))):
-                                        for c in range(clow, min(chigh, effective_cols)):
-                                            if (
-                                                raw_rows[r][c] is None
-                                                or str(raw_rows[r][c]).strip() == ""
-                                            ):
-                                                raw_rows[r][c] = top_left
-                        yield from Extractor._process_sheet_rows(raw_rows)
-
-                    yield sheet_generator_xls()
-
-            try:
-                _check_excel_archive(file_data)
-            except zipfile.BadZipFile as exc:
-                if xlrd is None:
-                    yield unreadable_workbook(exc)
-                    return
-                try:
-                    workbook_xls = xlrd.open_workbook(file_contents=file_data)
-                except Exception as legacy_error:
-                    yield unreadable_workbook(legacy_error)
-                    return
-                try:
-                    yield from legacy_sheets(workbook_xls)
-                finally:
-                    workbook_xls.release_resources()
-                return
-
-            try:
-                wb = openpyxl.load_workbook(io.BytesIO(file_data), data_only=True)
-            except Exception as exc:
-                yield unreadable_workbook(exc)
-                return
-
-            sheet_names = [sheet_name] if sheet_name else wb.sheetnames
-
-            for sname in sheet_names:
-
-                def sheet_generator(name=sname) -> Iterator[dict[str, Any]]:
-                    if name not in wb.sheetnames:
-                        logging.error(f"Sheet '{name}' not found in {filepath}")
-                        return
-                    ws = wb[name]
-                    max_r = ws.max_row or 0
-                    max_c = ws.max_column or 0
-                    if max_r * max_c > MAX_EXCEL_SHEET_CELLS:
-                        # Clipping columns can drop scaling and access fields.
-                        raise ExtractionError(
-                            f"Sheet '{name}' exceeds the maximum expanded worksheet size "
-                            f"of {MAX_EXCEL_SHEET_CELLS} cells."
-                        )
-                    rows = [list(r) for r in ws.iter_rows(values_only=True)]
-                    if hasattr(ws, "merged_cells") and ws.merged_cells:
-                        for rng in list(ws.merged_cells.ranges):
-                            if rng.min_row <= len(rows) and rng.min_col <= (
-                                len(rows[0]) if rows else 0
-                            ):
-                                top_left = rows[rng.min_row - 1][rng.min_col - 1]
-                                if top_left is not None:
-                                    max_row_bound = min(rng.max_row, len(rows))
-                                    for r_idx in range(rng.min_row - 1, max_row_bound):
-                                        row_len = len(rows[r_idx])
-                                        max_col_bound = min(rng.max_col, row_len)
-                                        for c_idx in range(rng.min_col - 1, max_col_bound):
-                                            if (
-                                                rows[r_idx][c_idx] is None
-                                                or str(rows[r_idx][c_idx]).strip() == ""
-                                            ):
-                                                rows[r_idx][c_idx] = top_left
-                    # If any cells are None, check if raw workbook has unevaluated formulas
-                    if any(any(c is None for c in r) for r in rows):
-                        try:
-                            wb_raw = openpyxl.load_workbook(io.BytesIO(file_data), data_only=False)
-                            try:
-                                ws_raw = wb_raw[name]
-                                originals = ws_raw.iter_rows(
-                                    max_row=max_r, max_col=len(rows[0]), values_only=True
-                                )
-                                for row, original in zip(rows, originals, strict=True):
-                                    for idx, raw_val in enumerate(original):
-                                        if (
-                                            row[idx] is None
-                                            and isinstance(raw_val, str)
-                                            and raw_val.startswith("=")
-                                        ):
-                                            row[idx] = raw_val
-                            finally:
-                                wb_raw.close()
-                        except (OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
-                            raise ExtractionError(
-                                f"Excel formula recovery failed on sheet {name!r}."
-                            ) from exc
-                    yield from Extractor._process_sheet_rows(rows)
-
-                yield sheet_generator()
-
-        return excel_sheets_generator()
+        return (rows for _, rows in self._iter_excel_sheets(filepath, sheet_name=sheet_name))
 
     def extract_from_pdf(
         self,
@@ -1658,15 +1698,63 @@ class Extractor:
                                                         ):
                                                             row_dict[addr_col_key] = val_cand
                                                             break
-                                    # Synthesize address if high/low byte columns exist
-                                    if not row_dict.get("Address"):
+                                    # Synthesize address only when NO header matches Address synonyms
+                                    # and genuine HighByte/LowByte headers are present.
+                                    addr_synonyms = tuple(
+                                        p
+                                        for p in Extractor.COLUMN_MAPPING["Address"]
+                                        if p not in Extractor.COLUMN_MAPPING["HighByte"]
+                                        and p not in Extractor.COLUMN_MAPPING["LowByte"]
+                                    )
+                                    addr_clean_synonyms = tuple(
+                                        RE_CLEAN_WHITESPACE.sub("", p) for p in addr_synonyms
+                                    )
+                                    has_addr_header = any(
+                                        (
+                                            h_low in addr_synonyms
+                                            or h_clean in addr_clean_synonyms
+                                            or (
+                                                any(p in h_low for p in addr_synonyms)
+                                                and not any(
+                                                    ind in h_low for ind in NAME_INDICATOR_TERMS
+                                                )
+                                                and not any(
+                                                    t in h_low for t in NON_ADDRESS_COLUMN_TERMS
+                                                )
+                                            )
+                                        )
+                                        for h in current_active_headers
+                                        for h_low in (h.lower().strip(),)
+                                        for h_clean in (RE_CLEAN_WHITESPACE.sub("", h_low),)
+                                        if h_low
+                                    )
+                                    if not has_addr_header and not row_dict.get("Address"):
+                                        excluded_hilo = (
+                                            "limit",
+                                            "alarm",
+                                            "threshold",
+                                            "range",
+                                            "min",
+                                            "max",
+                                        )
+                                        hi_patterns = Extractor.COLUMN_MAPPING["HighByte"]
+                                        hi_clean = tuple(
+                                            RE_CLEAN_WHITESPACE.sub("", p) for p in hi_patterns
+                                        )
+                                        lo_patterns = Extractor.COLUMN_MAPPING["LowByte"]
+                                        lo_clean = tuple(
+                                            RE_CLEAN_WHITESPACE.sub("", p) for p in lo_patterns
+                                        )
                                         hi_val = None
                                         lo_val = None
                                         for k, v in list(row_dict.items()):
-                                            k_low = k.lower()
-                                            if "high" in k_low:
+                                            k_low = k.lower().strip()
+                                            if any(ex in k_low for ex in excluded_hilo):
+                                                continue
+                                            k_clean = RE_CLEAN_WHITESPACE.sub("", k_low)
+                                            if k_low in hi_patterns or k_clean in hi_clean:
                                                 hi_val = str(v).strip()
-                                            elif "low" in k_low:
+                                            elif k_low in lo_patterns or k_clean in lo_clean:
                                                 lo_val = str(v).strip()
                                         if (
                                             hi_val
@@ -2370,6 +2458,7 @@ class Extractor:
                 line: int,
                 col_map=col_map,
                 length_is_register_quantity=length_is_register_quantity,
+                length_src=length_src,
             ) -> dict[str, Any] | None:
                 nonlocal current_section_reg_type, last_valid_name, last_emitted_addr
 
@@ -2486,6 +2575,13 @@ class Extractor:
                 if is_byte_length_type and slen.isdigit() and length_is_register_quantity:
                     # Convert 16-bit word length into Webdyn byte length (1 register = 2 bytes)
                     slen = str(int(slen) * 2)
+                elif (
+                    dtype.startswith("STR")
+                    and dtype[3:].isdigit()
+                    and slen.isdigit()
+                    and int(slen) == int(dtype[3:]) // 2
+                ):
+                    slen = dtype[3:]
 
                 if dtype == "BITS" and "_" not in addr:
                     if sbit != "":
@@ -2493,7 +2589,7 @@ class Extractor:
                             slen = "1"
                     else:
                         sbit = "0"
-                        if slen == "":
+                        if slen == "" or "bit" not in length_src:
                             slen = "16"
                     addr = f"{addr}_{sbit}_{slen}"
                 elif is_byte_length_type and "_" not in addr:

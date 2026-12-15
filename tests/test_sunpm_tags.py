@@ -359,6 +359,84 @@ class TestSunPMTags(unittest.TestCase):
             infer_sunpm_tag("Import active energy tariff T1", equipment_type="Meter"), "E_IMP"
         )
 
+    def test_horizontal_and_commit_false_positive_tightening(self) -> None:
+        self.assertEqual(
+            infer_sunpm_tag("Global Horizontal Irradiance", use_learned_dataset=False), "GHI"
+        )
+        self.assertEqual(
+            infer_sunpm_tag("Horizontal Pyranometer", use_learned_dataset=False), "GHI"
+        )
+        self.assertNotEqual(
+            infer_sunpm_tag("Tracker Horizontal Angle", use_learned_dataset=False), "GHI"
+        )
+
+        self.assertEqual(
+            infer_sunpm_tag("Commit Parameters Command", use_learned_dataset=False), "CMD_COMMIT"
+        )
+        for non_cmd in ("Git Commit Hash", "Firmware Commit SHA256", "Commit Timestamp"):
+            self.assertNotEqual(infer_sunpm_tag(non_cmd, use_learned_dataset=False), "CMD_COMMIT")
+
+    def test_dataset_knowledge_modal_voting_preserves_schema(self) -> None:
+        from DefFileGenerator.knowledge_miner import DatasetKnowledge
+
+        kb = DatasetKnowledge()
+        kb.learn_entry("Grid Power", "P_AC")
+        kb.learn_entry("Grid Power", "P_AC")
+        kb.learn_entry("Grid Power", "Q_AC")
+        assert kb.get_learned_tag("Grid Power") == "P_AC"
+        data = kb.to_dict()
+        assert data["name_to_tag"] == {"grid power": "P_AC"}
+
+    def test_enrich_and_autofix_cmd_gating_2pass_and_cp1252(self) -> None:
+        from DefFileGenerator.knowledge_miner import auto_fix_definition_file
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            # 1. CMD_* gating on FC in {1, 3} and Action in {0, 1}
+            csv_gate = Path(tmpdir) / "gate.csv"
+            rows = [
+                ["Modbus", "Inverter", "V", "M", "", "", "", "", "", "", ""],
+                ["1", "4", "100", "U16", "", "Start Inverter", "", "1", "0", "", "4"],
+                ["2", "3", "101", "U16", "", "Stop Inverter", "", "1", "0", "", "4"],
+                ["3", "3", "102", "U16", "", "Commit Parameters Command", "", "1", "0", "", "1"],
+            ]
+            with open(csv_gate, "w", encoding="utf-8", newline="") as f:
+                csv.writer(f, delimiter=";").writerows(rows)
+
+            out_enrich = Path(tmpdir) / "gate_enriched.csv"
+            enrich_definition_file(str(csv_gate), str(out_enrich))
+            with open(out_enrich, encoding="utf-8") as f:
+                enriched = list(csv.reader(f, delimiter=";"))
+            assert enriched[1][6] == ""
+            assert enriched[2][6] == ""
+            assert enriched[3][6] == "CMD_COMMIT"
+
+            out_fix = Path(tmpdir) / "gate_fixed.csv"
+            auto_fix_definition_file(csv_gate, out_fix)
+            with open(out_fix, encoding="utf-8") as f:
+                fixed = list(csv.reader(f, delimiter=";"))
+            assert fixed[1][6] == ""
+            assert fixed[2][6] == ""
+            assert fixed[3][6] == "CMD_COMMIT"
+
+            # 2. 2-pass explicit-tag preservation + windows-1252 decoding without dropping accents
+            csv_cp = Path(tmpdir) / "cp1252.csv"
+            cp_text = (
+                "Modbus;Inverter;V;M;;;;;;;\r\n"
+                "1;3;100;U16;;Température interne;;1;0;°C;4\r\n"
+                "2;3;101;U16;;Active Power;;1;0;W;4\r\n"
+                "3;3;102;U16;;Total Active Power;RealPower;1;0;W;4\r\n"
+            )
+            csv_cp.write_bytes(cp_text.encode("windows-1252"))
+            out_cp = Path(tmpdir) / "cp1252_fixed.csv"
+            auto_fix_definition_file(csv_cp, out_cp)
+            with open(out_cp, encoding="utf-8") as f:
+                cp_rows = list(csv.reader(f, delimiter=";"))
+            assert cp_rows[1][5] == "Température interne"
+            assert cp_rows[1][9] == "°C"
+            # Explicit RealPower on row 3 normalized to P_AC must not be stolen by untagged row 2
+            assert cp_rows[2][6] == ""
+            assert cp_rows[3][6] == "P_AC"
+
 
 if __name__ == "__main__":
     unittest.main()

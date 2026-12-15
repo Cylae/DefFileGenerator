@@ -739,3 +739,66 @@ def test_placeholder_units_strip_before_csv_sanitization():
         )
     )
     assert [r["Unit"] for r in rows] == ["", "", ""]
+
+
+def test_normalize_type_width_bit_integers_and_endianness_guard():
+    assert Generator.normalize_type("32-bit signed") == "I32"
+    assert Generator.normalize_type("32-bit unsigned") == "U32"
+    assert Generator.normalize_type("64-bit unsigned") == "U64"
+    assert Generator.normalize_type("16-bit signed") == "I16"
+    assert Generator.normalize_type("8-bit unsigned int") == "U8"
+    assert Generator.normalize_type("32-bit integer") == "I32"
+    assert Generator.normalize_type("32-bit signed big endian") == "I32_WB"
+    # BIT32/BITMAP32 guardrail
+    assert Generator.normalize_type("BIT32") == "BITS"
+    assert Generator.normalize_type("BITMAP32") == "BITS"
+    # Non-numeric types must not get endianness suffixes
+    assert Generator.normalize_type("string 16 big endian") == "STR16"
+    assert Generator.normalize_type("bitmap16 big endian") == "BITS"
+    assert Generator.normalize_type("ipv4 big endian") == "IP"
+    assert Generator.normalize_type("string big endian") == "STRING"
+
+
+def test_apply_address_offset_keeps_subfields_base10():
+    assert Generator.apply_address_offset("40001_08", 0) == "40001_8"
+    assert Generator.apply_address_offset("40001_010", 0) == "40001_10"
+    assert Generator.apply_address_offset("0x10_012", 1) == "17_12"
+    assert Generator.apply_address_offset("40001_0_016", -1) == "40000_0_16"
+    assert Generator.apply_address_offset("40001_A", 0) == "40001_A"
+
+
+def test_check_address_overlap_strips_info2_and_info3():
+    gen = Generator()
+    usage: dict = {}
+    warned: set = set()
+    assert not gen._check_address_overlap(" 3 ", " 40001_0_8 ", " BITS ", "Low", 2, usage, warned)
+    assert not gen._check_address_overlap(" 3 ", " 40001_8_8 ", " BITS ", "High", 3, usage, warned)
+    assert gen._check_address_overlap(" 3 ", " 40001_0_4 ", " BITS ", "Dup", 4, usage, warned)
+
+
+def test_validate_csv_text_detailed_matches_file_and_allows_ro_cmd(tmp_path):
+    text = (
+        "Modbus;Inverter;Vendor;Model;;;;;;;\r\n"
+        "1;4;100;U16;;ReadOnlyCmd;CMD_TEST;1.0;0.0;;1\r\n"
+        "2;3;101;U16;;Power;P_AC;1.0;0.0;W;4\r\n"
+    )
+    csv_path = tmp_path / "test_mem.csv"
+    csv_path.write_bytes(text.encode("utf-8"))
+
+    gen = Generator()
+    rep_text = gen.validate_csv_text_detailed(text, filename="test_mem.csv", strict=True)
+    rep_file = gen.validate_csv_detailed(str(csv_path), strict=True)
+    assert rep_text.is_valid is True
+    assert rep_file.is_valid is True
+    assert rep_text.register_count == rep_file.register_count == 2
+
+    dup_text = (
+        "Modbus;Inverter;Vendor;Model;;;;;;;\r\n"
+        "1;3;100;U16;;P1;P_AC;1.0;0.0;W;4\r\n"
+        "2;3;100;U16;;P2;P_AC;1.0;0.0;W;4\r\n"
+    )
+    rep_dup = gen.validate_csv_text_detailed(dup_text, strict=True, strict_overlap=True)
+    assert rep_dup.is_valid is False
+    codes = {issue.code for issue in rep_dup.issues}
+    assert "DUPLICATE_TAG" in codes
+    assert "ADDRESS_OVERLAP" in codes

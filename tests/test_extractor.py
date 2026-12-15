@@ -3,6 +3,7 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -693,3 +694,175 @@ def test_extractor_disambiguates_format_datatype_from_access_type() -> None:
     assert mapped[0]["Action"] == "R"
     assert mapped[1]["Type"] == "U16"
     assert mapped[1]["Action"] == "R/W"
+
+
+def test_map_and_clean_bits_ignores_register_length_and_str_n_handles_word_length() -> None:
+    ext = Extractor()
+    # BITS without StartBit ignores register-count Length -> _0_16
+    bits_rows = [[{"Address": "40001", "Name": "FaultWord", "Type": "BITS", "Length": "1"}]]
+    assert list(ext.map_and_clean(bits_rows))[0]["Address"] == "40001_0_16"
+
+    # BITS without StartBit but explicit Bit Length header honors bit count
+    bits_explicit = [[{"Address": "40001", "Name": "Slice", "Type": "BITS", "Bit Length": "8"}]]
+    assert list(ext.map_and_clean(bits_explicit))[0]["Address"] == "40001_0_8"
+
+    # Explicit STR16 with Length=8 (register count = 16 // 2) emits 40010_16
+    str_rows = [[{"Address": "40010", "Name": "Serial", "Type": "STR16", "Length": "8"}]]
+    assert list(ext.map_and_clean(str_rows))[0]["Address"] == "40010_16"
+
+    # Plain STRING + Length remains unchanged
+    plain_str = [[{"Address": "103", "Name": "Model", "Type": "STRING", "Length": "10"}]]
+    assert list(ext.map_and_clean(plain_str))[0]["Address"] == "103_10"
+
+
+def test_evaluate_formula_cell_direct_ref_and_preserves_unsupported() -> None:
+    evaluated = [
+        ["Address", "Name", "Notes"],
+        [100, "Voltage", "=SUM(A1:A2)"],
+        ["=A2", "Copy", "=B10"],
+        ["=$A$2", "AbsCopy", "=C2"],
+    ]
+    assert Extractor._evaluate_formula_cell("=A2", evaluated) == 100
+    assert Extractor._evaluate_formula_cell("=$A$2", evaluated) == 100
+    assert Extractor._evaluate_formula_cell("=SUM(A1:A2)", evaluated) == "=SUM(A1:A2)"
+    # Unresolved prose/out-of-bounds cell reference preserves leading '=' and does not raise
+    assert Extractor._evaluate_formula_cell("=B10", evaluated) == "=B10"
+
+
+def test_extract_from_excel_formula_before_merge_lazy_raw_and_closes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import openpyxl
+
+    source = tmp_path / "merged_formula.xlsx"
+    book = Workbook()
+    ws1 = book.active
+    ws1.title = "Sheet1"
+    ws1.append(["Address", "Name", "Type"])
+    ws1.append([100, "Base", "U16"])
+    ws1.append(["=A2+1", "Merged1", "U16"])
+    ws1.append([None, "Merged2", "U16"])
+    ws1.merge_cells("A3:A4")
+    ws2 = book.create_sheet("Sheet2")
+    ws2.append(["Address", "Name", "Type"])
+    ws2.append(["=A1", "HeaderRef", "U16"])
+    ws2.append([200, "Second", "U16"])
+    ws2.append(["=A3+1", "SecondNext", "U16"])
+    book.save(source)
+
+    real_load = openpyxl.load_workbook
+    opened_books: list[tuple[bool, Any]] = []
+    closed_count = 0
+
+    class TrackedBook:
+        def __init__(self, inner: Any) -> None:
+            self._inner = inner
+
+        def __getattr__(self, item: str) -> Any:
+            return getattr(self._inner, item)
+
+        def __getitem__(self, item: str) -> Any:
+            return self._inner[item]
+
+        def close(self) -> None:
+            nonlocal closed_count
+            closed_count += 1
+            self._inner.close()
+
+    def tracked_load(*args: Any, **kwargs: Any) -> Any:
+        wb = TrackedBook(real_load(*args, **kwargs))
+        opened_books.append((bool(kwargs.get("data_only")), wb))
+        return wb
+
+    monkeypatch.setattr(openpyxl, "load_workbook", tracked_load)
+
+    ext = Extractor()
+    cleaned = list(ext.map_and_clean(ext.extract_from_excel(str(source))))
+    assert [r["Address"] for r in cleaned] == ["100", "101", "101", "200", "201"]
+    # 1 data_only=True load + 1 lazy data_only=False load across 2 sheets
+    assert len(opened_books) == 2
+    assert closed_count == 2
+
+
+def test_extract_from_pdf_does_not_synthesize_address_from_limits(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import DefFileGenerator.extractor as ext_mod
+
+    class FakePage:
+        def __init__(self, tables: list[list[list[str]]]) -> None:
+            self._tables = tables
+
+        def extract_tables(self) -> list[list[list[str]]]:
+            return self._tables
+
+    class FakePDF:
+        def __init__(self, tables: list[list[list[str]]]) -> None:
+            self.pages = [FakePage(tables)]
+
+        def __enter__(self) -> "FakePDF":
+            return self
+
+        def __exit__(self, *args: Any) -> None:
+            return None
+
+    fake_pdf_path = tmp_path / "limits.pdf"
+    fake_pdf_path.write_bytes(b"%PDF-1.4")
+
+    tables = [
+        [
+            ["Register", "Name", "High Limit", "Low Limit"],
+            ["", "Voltage", "10", "00"],
+            ["40001", "Current", "20", "05"],
+        ],
+        [
+            ["Name", "High Byte", "Low Byte", "Type"],
+            ["Combined", "12", "34", "U16"],
+        ],
+    ]
+
+    class FakePlumber:
+        @staticmethod
+        def open(_stream: Any) -> FakePDF:
+            return FakePDF(tables)
+
+    monkeypatch.setattr(ext_mod, "HAS_PDFPLUMBER", True)
+    monkeypatch.setattr(ext_mod, "pdfplumber", FakePlumber)
+
+    extracted = [list(t) for t in Extractor().extract_from_pdf(str(fake_pdf_path))]
+    # Table 1 has Register (Address synonym) and Limit columns -> must NOT synthesize 0x1000
+    assert "Address" not in extracted[0][0]
+    # Table 2 has no Address header and genuine High Byte/Low Byte -> synthesizes 0x1234
+    assert extracted[1][0]["Address"] == "0x1234"
+
+
+def test_parse_workbook_opens_and_checks_archive_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import DefFileGenerator.excel_modbus_extractor as eme_mod
+    import DefFileGenerator.extractor as ext_mod
+    from DefFileGenerator.excel_modbus_extractor import ExcelModbusExtractor
+
+    source = tmp_path / "multisheet.xlsx"
+    book = Workbook()
+    for idx, name in enumerate(("S1", "S2", "S3"), start=1):
+        ws = book.active if idx == 1 else book.create_sheet(name)
+        ws.title = name
+        ws.append(["Address", "Name", "Type"])
+        ws.append([100 * idx, f"Reg{idx}", "U16"])
+    book.save(source)
+
+    check_calls = 0
+    real_check = ext_mod._check_excel_archive
+
+    def counted_check(data: bytes) -> None:
+        nonlocal check_calls
+        check_calls += 1
+        real_check(data)
+
+    monkeypatch.setattr(ext_mod, "_check_excel_archive", counted_check)
+    monkeypatch.setattr(eme_mod, "_check_excel_archive", counted_check)
+
+    parsed = ExcelModbusExtractor().parse_workbook(source)
+    assert set(parsed.keys()) == {"S1", "S2", "S3"}
+    assert check_calls == 1

@@ -26,11 +26,7 @@ from typing import Any
 from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.io_utils import paths_refer_to_same_file, staged_text_output
 from DefFileGenerator.production_governor import verify_file_pillars
-from DefFileGenerator.sunspec.constants import (
-    BASE_ADDRESS_0,
-    BASE_ADDRESS_1,
-    SENTINEL_VALUES,
-)
+from DefFileGenerator.sunspec.constants import SENTINEL_VALUES
 from DefFileGenerator.sunspec.evaluator import SunSpecGenerationTarget
 from DefFileGenerator.sunspec.models_registry import get_sunspec_model
 from DefFileGenerator.sunspec.pics_parser import PICSDocument
@@ -190,13 +186,25 @@ class SunSpecDefinitionGenerator:
         )  # Model 1 starts 2 registers after base address (SunS marker)
         l_common = target.common_model_length
 
-        read_fc = "3" if base_addr in (BASE_ADDRESS_0, BASE_ADDRESS_1) else "4"
+        read_fc = "4" if 30000 <= base_addr <= 39999 else "3"
 
         for mid in target.model_ids:
             mdef = get_sunspec_model(mid)
             if mdef is None:
                 warnings.append(f"Model ID {mid} is not registered in official registry. Skipping.")
                 continue
+
+            pics_model = pics_doc.models.get(mid) if pics_doc else None
+            m1_model = pics_doc.models.get(1) if pics_doc else None
+            if (
+                pics_doc is not None
+                and pics_model is not None
+                and pics_model.address > 0
+                and (mid == 1 or m1_model is None or pics_model.address != m1_model.address)
+            ):
+                current_model_addr = pics_model.address + (
+                    target.base_address - pics_doc.base_address
+                )
 
             num_repeats = target.repeating_counts.get(mid, 0)
             if type(num_repeats) is not int or not 0 <= num_repeats <= 64:
@@ -355,7 +363,10 @@ class SunSpecDefinitionGenerator:
                 rows.append(row)
 
             # Advance to next model start address in the chain
-            current_model_addr = current_model_addr + 2 + actual_l
+            chain_l = (
+                pics_model.length if pics_model is not None and pics_model.length > 0 else actual_l
+            )
+            current_model_addr = current_model_addr + 2 + chain_l
 
         meta = {
             "applied_fixed_sf": applied_fixed_sf,

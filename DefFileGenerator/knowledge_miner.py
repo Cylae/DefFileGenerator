@@ -16,6 +16,7 @@ Provides:
 from __future__ import annotations
 
 import csv
+import io
 import json
 import os
 import re
@@ -475,6 +476,7 @@ class DatasetKnowledge:
 
     def __init__(self) -> None:
         self.name_to_tag: dict[str, str] = {}
+        self._name_tag_votes: dict[str, Counter[str]] = defaultdict(Counter)
         self.tag_counts: Counter[str] = Counter()
         self.metric_units: dict[str, Counter[str]] = defaultdict(Counter)
         self.metric_types: dict[str, Counter[str]] = defaultdict(Counter)
@@ -499,7 +501,11 @@ class DatasetKnowledge:
         if tag:
             canonical_tag = normalize_tag_to_sunpm(tag)
             if canonical_tag:
-                self.name_to_tag[key] = canonical_tag
+                votes = self._name_tag_votes[key]
+                if not votes and key in self.name_to_tag:
+                    votes[self.name_to_tag[key]] += 1
+                votes[canonical_tag] += 1
+                self.name_to_tag[key] = votes.most_common(1)[0][0]
                 self.tag_counts[canonical_tag] += 1
                 if unit:
                     self.metric_units[canonical_tag][unit.strip()] += 1
@@ -1310,6 +1316,23 @@ def infer_sunpm_tag(
                         re.search(r"\b(?:kw|mw|w)\b", low)
                     ):
                         learned = ""
+            if learned == "GHI":
+                low = variable_name.lower()
+                if not re.search(r"\bghi\b", low) and not any(
+                    ctx in low
+                    for ctx in (
+                        "solar",
+                        "irradiance",
+                        "pyranometer",
+                        "radiation",
+                        "ensoleillement",
+                        "rayonn",
+                    )
+                ):
+                    learned = ""
+            if learned == "CMD_COMMIT":
+                if re.search(r"\b(?:git|hash|sha\d*|timestamp)\b", variable_name.lower()):
+                    learned = ""
             if learned and re.match(r"^[IUP]_DC_\d+$", learned):
                 low = variable_name.lower()
                 if re.search(r"\b(?:pv|string)\s*\d+", low):
@@ -1417,7 +1440,7 @@ def infer_sunpm_tag(
         or "cmdpf" in n_lower
     ):
         return "CMD_PF"
-    if "commit" in n_lower:
+    if "commit" in n_lower and not re.search(r"\b(?:git|hash|sha\d*|timestamp)\b", n_lower):
         return "CMD_COMMIT"
 
     # 1. AC Voltage (Phase to Phase: U_AC_L1L2, U_AC_L2L3, U_AC_L3L1)
@@ -2061,7 +2084,20 @@ def infer_sunpm_tag(
             return "TEMP_INT"
 
     # 14. Sensors & Meteorological
-    if any(k in n_lower for k in ("ghi", "horizontal irradiance", "horizontal")):
+    if re.search(r"\bghi\b", n_lower) or (
+        "horizontal" in n_lower
+        and any(
+            ctx in n_lower
+            for ctx in (
+                "solar",
+                "irradiance",
+                "pyranometer",
+                "radiation",
+                "ensoleillement",
+                "rayonn",
+            )
+        )
+    ):
         return "GHI"
     if any(
         k in n_lower
@@ -2235,6 +2271,23 @@ def enrich_definition_rows(
     return modified_count
 
 
+def _read_definition_csv_rows(path: Path) -> list[list[str]]:
+    """Read semicolon-delimited definition CSV rows using BOM/UTF-8/cp1252 detection."""
+    raw_bytes = path.read_bytes()
+    csv_encoding = "utf-8-sig"
+    if raw_bytes.startswith((b"\xff\xfe", b"\xfe\xff")):
+        csv_encoding = "utf-16"
+    else:
+        try:
+            raw_bytes.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            csv_encoding = "windows-1252"
+
+    text = raw_bytes.decode(csv_encoding, errors="replace")
+    reader = csv.reader(io.StringIO(text, newline=""), delimiter=";")
+    return [r for r in reader if r and any(r)]
+
+
 def enrich_definition_file(
     input_path: str,
     output_path: str | None = None,
@@ -2251,19 +2304,7 @@ def enrich_definition_file(
     in_p = Path(input_path)
     out_p = Path(output_path) if output_path else in_p
 
-    raw_bytes = in_p.read_bytes()
-    csv_encoding = "utf-8-sig"
-    if raw_bytes.startswith((b"\xff\xfe", b"\xfe\xff")):
-        csv_encoding = "utf-16"
-    else:
-        try:
-            raw_bytes.decode("utf-8-sig")
-        except UnicodeDecodeError:
-            csv_encoding = "windows-1252"
-
-    with open(in_p, encoding=csv_encoding, errors="replace", newline="") as f:
-        reader = csv.reader(f, delimiter=";")
-        lines = [r for r in reader if r and any(r)]
+    lines = _read_definition_csv_rows(in_p)
 
     if not lines:
         return 0
@@ -2311,6 +2352,8 @@ def enrich_definition_file(
         existing_tag = row[6].strip()
         if existing_tag and not overwrite_existing:
             continue
+        fc = row[1].strip() if len(row) > 1 else ""
+        action = row[10].strip() if len(row) > 10 else ""
         var_name = row[5].strip() if len(row) > 5 else ""
         inferred = infer_sunpm_tag(
             variable_name=var_name,
@@ -2318,6 +2361,8 @@ def enrich_definition_file(
             equipment_type=detected_type,
             normalize_existing=normalize_legacy,
         )
+        if inferred.startswith("CMD_") and not (fc in {"1", "3"} and action in {"0", "1"}):
+            inferred = ""
         target_tag = ""
         if inferred and inferred not in seen_tags:
             target_tag = inferred
@@ -2783,9 +2828,7 @@ def auto_fix_definition_file(
     in_p = Path(input_path)
     out_p = Path(output_path) if output_path else in_p
 
-    with open(in_p, encoding="utf-8-sig", errors="ignore") as f:
-        reader = csv.reader(f, delimiter=";")
-        lines = [r for r in reader if r and any(r)]
+    lines = _read_definition_csv_rows(in_p)
 
     if not lines:
         return {"tags_normalized": 0, "tags_inferred": 0, "duplicates_removed": 0}
@@ -2794,21 +2837,24 @@ def auto_fix_definition_file(
     detected_type = header[1].strip() if len(header) > 1 else "Inverter"
 
     counts = {"tags_normalized": 0, "tags_inferred": 0, "duplicates_removed": 0}
-    new_lines = [header]
+    new_lines: list[list[str]] = [header]
     seen_rows: set[tuple[str, str, str, str]] = set()
-
     seen_tags: set[str] = set()
+    untagged_rows: list[list[str]] = []
 
+    # Deduplicate first and preserve/normalize explicit tags (Pass 1) so untagged
+    # earlier rows cannot steal canonical tags belonging to later rows.
     for row in lines[1:]:
         if len(row) < 7:
-            new_lines.append(row)
+            new_lines.append(list(row))
             continue
 
-        fc = row[1].strip() if len(row) > 1 else ""
-        addr = row[2].strip() if len(row) > 2 else ""
-        dtype = row[3].strip().upper() if len(row) > 3 else ""
-        var_name = row[5].strip() if len(row) > 5 else ""
-        existing_tag = row[6].strip()
+        row_copy = list(row)
+        fc = row_copy[1].strip() if len(row_copy) > 1 else ""
+        addr = row_copy[2].strip() if len(row_copy) > 2 else ""
+        dtype = row_copy[3].strip().upper() if len(row_copy) > 3 else ""
+        var_name = row_copy[5].strip() if len(row_copy) > 5 else ""
+        existing_tag = row_copy[6].strip()
 
         row_key = (fc, addr, dtype, var_name)
         if deduplicate and row_key in seen_rows:
@@ -2816,35 +2862,42 @@ def auto_fix_definition_file(
             continue
         seen_rows.add(row_key)
 
-        target_tag = ""
         if existing_tag:
             norm = normalize_tag_to_sunpm(existing_tag) if normalize_legacy else existing_tag
-            if norm not in seen_tags:
-                target_tag = norm
-                seen_tags.add(target_tag)
+            if norm and norm not in seen_tags:
+                row_copy[6] = norm
+                seen_tags.add(norm)
                 if norm != existing_tag:
                     counts["tags_normalized"] += 1
+            elif existing_tag not in seen_tags:
+                row_copy[6] = existing_tag
+                seen_tags.add(existing_tag)
             else:
                 # Do not produce duplicate canonical tags within the same definition
-                target_tag = ""
-        elif auto_tag:
+                row_copy[6] = ""
+        else:
+            untagged_rows.append(row_copy)
+
+        new_lines.append(row_copy)
+
+    # Pass 2: infer tags only for originally untagged rows, gating CMD_* on writable FCs/actions.
+    if auto_tag:
+        for row_copy in untagged_rows:
+            fc = row_copy[1].strip() if len(row_copy) > 1 else ""
+            action = row_copy[10].strip() if len(row_copy) > 10 else ""
+            var_name = row_copy[5].strip() if len(row_copy) > 5 else ""
             inferred = infer_sunpm_tag(
                 variable_name=var_name,
                 existing_tag="",
                 equipment_type=detected_type,
                 normalize_existing=normalize_legacy,
             )
-            if (
-                inferred
-                and inferred not in seen_tags
-                and not (inferred.startswith("CMD_") and fc in {"2", "4"})
-            ):
-                target_tag = inferred
+            if inferred.startswith("CMD_") and not (fc in {"1", "3"} and action in {"0", "1"}):
+                inferred = ""
+            if inferred and inferred not in seen_tags:
+                row_copy[6] = inferred
                 seen_tags.add(inferred)
                 counts["tags_inferred"] += 1
-
-        row[6] = target_tag
-        new_lines.append(row)
 
     for seq_idx, row in enumerate(new_lines[1:], start=1):
         if row:
