@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "protocol": ".autonomy/CHALLENGE_PROTOCOL.md",
+  "updated": "2026-12-15",
+  "entries": [
+    {
+      "id": "CHG-2026-12-15-STREAM-A",
+      "stream": "Stream-A",
+      "scope": "Parser pipeline extraction, normalization & Modbus schema validation",
+      "builder": "parser-pipeline",
+      "challenger": "adversarial-qa",
+      "rounds": 3,
+      "status": "SIGNED_OFF",
+      "verdict": "PASS",
+      "candidate": "42c0c0d789d37664ac9d302cb142cf5c37f86f01102bda0084f1d86525869789",
+      "evidence": [
+        "Unified Red-Team Challenger Round 3 VERDICT: APPROVED across all 6 Challenge Rubric axes.",
+        "python -m pytest -p no:cacheprovider -q tests/test_sunspec*.py tests/test_def_gen*.py tests/test_webdynsun_ini.py tests/test_extractor.py tests/test_excel_modbus_extractor.py tests/test_sunpm_tags.py ... reported 476 passed.",
+        "python .agent/skills/verification-and-e2e/scripts/verify_all.py --quick passed all 9 gates (Ruff Lint, Ruff Format 289 files, Mypy 67 files, Bandit 0 high/medium, Fast Regression Tests 151 passed)."
+      ],
+      "findings": []
+    },
+    {
+      "id": "CHG-2026-12-15-STREAM-B",
+      "stream": "Stream-B",
+      "scope": "Vendor engines, atomic I/O, versioning locks, consolidator, Virtual Modbus TCP & fuzzing",
+      "builder": "virtual-lab",
+      "challenger": "modbus-validator",
+      "rounds": 3,
+      "status": "SIGNED_OFF",
+      "verdict": "PASS",
+      "candidate": "42c0c0d789d37664ac9d302cb142cf5c37f86f01102bda0084f1d86525869789",
+      "evidence": [
+        "Round 2 VETO 1 (BaseVendorDefinitionsEngine.VALID_ACTION_CODES vs ALLOWED_ACTIONS) fixed and verified in Round 3: Action=11 coerces to 4 and passes verify_file_pillars(..., strict_crlf=True).",
+        "All 20 vendor definition suites (tests/test_*definitions*.py, including test_schneider_definitions_suite.py) reported 131 passed.",
+        "python scripts/validate_production.py passed 637 / 637 files; python -m DefFileGenerator.virtual_lab.modbus_sim --self-test reported PASS (3 units, 346 signals)."
+      ],
+      "findings": []
+    },
+    {
+      "id": "CHG-2026-12-15-STREAM-C",
+      "stream": "Stream-C",
+      "scope": "CLI commands, FastAPI Web Studio routing, upload bounds, discovery security & path containment",
+      "builder": "cli-web-ux",
+      "challenger": "adversarial-qa",
+      "rounds": 3,
+      "status": "SIGNED_OFF",
+      "verdict": "PASS",
+      "candidate": "42c0c0d789d37664ac9d302cb142cf5c37f86f01102bda0084f1d86525869789",
+      "evidence": [
+        "Unified Red-Team Challenger Round 3 VERDICT: APPROVED; _confine_path forward-slash UNC // guard added and verified by tests/test_web_api.py.",
+        "python scripts/verify_web_dom.py verified all 212 DOM element IDs; node tests/interface_frontend_contracts.js web/static/app.js passed.",
+        "Stream C Web, Discovery, GUI & CLI regression suites passed (326 passed across targeted suites; 107 passed in Round 3 re-verification)."
+      ],
+      "findings": []
+    },
+    {
+      "id": "CHG-2026-12-15-STREAM-D",
+      "stream": "Stream-D",
+      "scope": "Permanent Builder<->Challenger governance, packaging SSOT parity & docs alignment",
+      "builder": "architect",
+      "challenger": "adversarial-qa",
+      "rounds": 3,
+      "status": "SIGNED_OFF",
+      "verdict": "PASS",
+      "candidate": "42c0c0d789d37664ac9d302cb142cf5c37f86f01102bda0084f1d86525869789",
+      "evidence": [
+        "Round 2 VETO 2 fixed and verified in Round 3: web/versions_discovery.py and web/wiring_bundle.py added to REQUIRED_WHEEL_FILES in scripts/dev_actions.py, verify_all.py, and .github/workflows/ci.yml, with dynamic web/*.py audit in audit_governance.",
+        "python scripts/dev_actions.py governance-audit -> GOVERNANCE_ISSUES=0; docs-audit -> PERSONAL_PATH_HITS=0, BROKEN_LOCAL_LINKS=0; repo-hygiene -> REPO_HYGIENE_ISSUES=0.",
+        "tests/test_gatekeeper.py, tests/test_dev_actions_and_workflows.py, and tests/test_build_exe.py verified in Round 3 (107 passed combined batch)."
+      ],
+      "findings": []
+    }
+  ]
+}
