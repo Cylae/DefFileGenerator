@@ -25,6 +25,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.io_utils import paths_refer_to_same_file, staged_text_output
 
 # Coalescing limit for neighboring variables. Larger individual values may
@@ -118,7 +119,7 @@ def _map_action_to_webdynsun(raw_action: str) -> str:
         return "8"  # Alarm on change of status
     if act in {"3", "5", "6", "7", "11", "12"}:
         return "4"  # Instantaneous measurement fallback
-    return "4"
+    raise ValueError(f"Invalid WebdynSunPM action: {act!r}")
 
 
 def _parse_addr_and_meta(
@@ -522,19 +523,22 @@ def convert_sunpm_csv_to_webdynsun_ini(
     with open(csv_path, encoding="utf-8-sig", newline="") as fp:
         reader = csv.reader(fp, delimiter=";", strict=True)
         header = next(reader, None)
-        if header is None or len(header) != 11:
+        if header is None or len(header) != 11 or not Generator.valid_definition_header(header):
             raise ValueError(f"WebdynSunPM source must have an 11-column header: {csv_path}")
         data_rows = [row for row in reader if any(field.strip() for field in row)]
     if not data_rows:
         raise ValueError(f"WebdynSunPM source contains no registers: {csv_path}")
+    for number, row in enumerate(data_rows, start=1):
+        if len(row) != 11 or row[0] != str(number):
+            raise ValueError(f"Row {number}: invalid WebdynSunPM row width or index")
+        if row[6].strip().startswith("CMD_") and row[10].strip() not in {"0", "1"}:
+            raise ValueError(f"Row {number}: invalid command action")
     content, skipped = render_webdynsun_ini_from_rows(
         data_rows, split_64bit=split_64bit, diagnostics=diagnostics
     )
     if len(skipped) == len(data_rows) or (split_64bit and skipped):
         raise ValueError("Classic conversion incomplete, destination preserved")
     if split_64bit:
-        from DefFileGenerator.def_gen import Generator
-
         validation = Generator().validate_csv_detailed(str(csv_path), strict=True)
         if not validation.is_valid:
             raise ValueError(validation.issues[0].message)

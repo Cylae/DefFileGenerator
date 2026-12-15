@@ -168,6 +168,27 @@ def test_classic_conversion_preserves_existing_ini_on_invalid_scale(
     assert target.read_bytes() == b"previous"
 
 
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("Modbus", "Other"),
+        (";;;;;;;", ";;unexpected;;;;;"),
+        ("1;3;0", "2;3;0"),
+        (";V;4", ";V;999"),
+        ("Value;;", "Value;CMD_ON;"),
+    ],
+)
+def test_classic_conversion_rejects_malformed_source_fields(tmp_path: Path, old, new) -> None:
+    source = tmp_path / "source.csv"
+    target = tmp_path / "target.ini"
+    content = "Modbus;Meter;Lab;Device;;;;;;;\r\n1;3;0;U16;;Value;;1;0;V;4\r\n"
+    source.write_bytes(content.replace(old, new).encode())
+    target.write_bytes(b"previous")
+    with pytest.raises(ValueError):
+        convert_sunpm_csv_to_webdynsun_ini(source, target)
+    assert target.read_bytes() == b"previous"
+
+
 def test_classic_conversion_preserves_existing_ini_on_header_only_input(tmp_path: Path) -> None:
     source = tmp_path / "source.csv"
     target = tmp_path / "target.ini"

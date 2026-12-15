@@ -63,6 +63,10 @@ ACTION_READ_ONLY = "4"
 
 # Allowed Action Codes accepted by WebdynSunPM firmware
 ALLOWED_ACTIONS = frozenset({"0", "1", "2", "4", "6", "7", "8", "9", "10"})
+_READ_ACTIONS = frozenset({"R", "READ", "RO", "READ-ONLY", "READ ONLY", "4"})
+_WRITE_ACTIONS = frozenset(
+    {"RW", "W", "WRITE", "READ/WRITE", "READ-WRITE", "R/W", "WO", "WRITE-ONLY", "WRITE ONLY", "1"}
+)
 
 # -----------------------------------------------------------------------------
 # Pre-compiled Regular Expressions (High-Throughput Parsing)
@@ -552,7 +556,7 @@ class Generator:
             "do": MODBUS_COIL,
             "di": MODBUS_DISCRETE,
         }
-        self.allowed_actions: list[str] = ["0", "1", "2", "4", "6", "7", "8", "9", "10"]
+        self.allowed_actions: list[str] = sorted(ALLOWED_ACTIONS, key=int)
         self.strict = strict
         self.diagnostics = diagnostics
 
@@ -664,6 +668,18 @@ class Generator:
         ):
             return "Modbus"
         return p
+
+    @staticmethod
+    def valid_definition_header(header: list[str]) -> bool:
+        """Check the SunPM header layout, accepting documented legacy Modbus aliases."""
+        if 2 <= len(header) < 11 and header[0].lower() in {"modbusrtu", "modbustcp"}:
+            return not any(header[5:])
+        return (
+            len(header) == 11
+            and bool(header[0].strip())
+            and Generator.normalize_protocol(header[0]) == "Modbus"
+            and not any(header[5:])
+        )
 
     @staticmethod
     @functools.lru_cache(maxsize=2048)
@@ -853,8 +869,9 @@ class Generator:
         if address is None:
             return False
         addr_str = str(address).strip()
-        dtype_upper = dtype.upper()
-        if RE_TYPE_STR_CONV.match(dtype_upper):
+        dtype_upper = dtype.strip().upper()
+        declared_length = RE_TYPE_STR_CONV.match(dtype_upper)
+        if declared_length:
             dtype_upper = "STRING"
 
         if dtype_upper in {"STRING", "RAW"}:
@@ -891,6 +908,8 @@ class Generator:
 
             if dtype_upper in {"STRING", "RAW"} and len(parts) > 1:
                 str_len = int(parts[1])
+                if declared_length and int(declared_length[1]) != str_len:
+                    return False
                 if str_len <= 0:
                     logging.warning(
                         f"{dtype_upper} address '{address}' must have positive byte length"
@@ -1425,7 +1444,7 @@ class Generator:
         if reject_invalid and not (math.isfinite(factor) and math.isfinite(offset)):
             raise ValueError("Non-finite or invalid scaling coefficient")
         try:
-            exponent = float(scale_factor_str or 0)
+            exponent = Generator._parse_numeric(scale_factor_str or 0, default=math.nan)
             scale_val = int(exponent)
             if abs(scale_val) > 100 or (reject_invalid and not exponent.is_integer()):
                 raise ValueError("ScaleFactor must be an integer in -100..100")
@@ -1494,6 +1513,32 @@ class Generator:
                 )
                 for k, v in row.items()
             }
+            # Callers may pass back complete rows emitted by process_rows().
+            info4 = ""
+            if (
+                "address" not in norm_row
+                and {
+                    "info1",
+                    "info2",
+                    "info3",
+                    "info4",
+                    "name",
+                    "tag",
+                    "coefa",
+                    "coefb",
+                    "unit",
+                    "action",
+                }
+                <= norm_row.keys()
+            ):
+                info4 = norm_row["info4"]
+                norm_row.update(
+                    registertype=norm_row["info1"],
+                    address=norm_row["info2"],
+                    type=norm_row["info3"],
+                    factor=norm_row["coefa"],
+                    offset=norm_row["coefb"],
+                )
             name = str(norm_row.get("name") or "").strip()
             tag = str(norm_row.get("tag") or "").strip()
             reg_type_str = str(norm_row.get("registertype") or "").strip()
@@ -1575,6 +1620,18 @@ class Generator:
                 self._record(line_num, "INVALID_SCALING", "Factor", str(exc))
                 logging.warning("Line %s: Skipping row: %s", line_num, exc)
                 continue
+            # Validate explicit access before inferring an action from a tag.
+            # A CMD_* label cannot promote a read-only or malformed input to a write.
+            act_str = action.upper()
+            if (
+                act_str
+                and act_str not in _READ_ACTIONS
+                and act_str not in _WRITE_ACTIONS
+                and act_str not in self.allowed_actions
+            ) or (tag.startswith("CMD_") and act_str != "0" and act_str not in _WRITE_ACTIONS):
+                self._record(line_num, "INVALID_ACTION", "Action", "Invalid register access")
+                logging.warning("Line %s: Skipping invalid register access", line_num)
+                continue
             tag = self._process_name_and_tag(
                 name, tag, line_num, seen_names, seen_tags, next_suffix
             )
@@ -1594,19 +1651,16 @@ class Generator:
             # Official supervisory control commands (CMD_*) must always have Action 1 (Write/RW).
             if action == "0":
                 norm_action = "0"
-            elif tag.startswith("CMD_"):
-                norm_action = ACTION_WRITE_ONLY
             elif tag.startswith("ALARM_") or tag in ("FAULT_CODE", "ALARM"):
                 norm_action = "9"
             else:
-                act_str = str(action).strip().upper()
                 if not act_str:
                     norm_action = (
                         ACTION_READ_ONLY
                         if info1 in (MODBUS_DISCRETE, MODBUS_INPUT)
                         else ACTION_WRITE_ONLY
                     )
-                elif act_str in ("R", "READ", "RO", "READ-ONLY", "READ ONLY", "4"):
+                elif act_str in _READ_ACTIONS:
                     if act_str != "4" and any(
                         k in name.lower()
                         for k in (
@@ -1629,34 +1683,16 @@ class Generator:
                         norm_action = "9"
                     else:
                         norm_action = ACTION_READ_ONLY
-                elif act_str in (
-                    "RW",
-                    "W",
-                    "WRITE",
-                    "READ/WRITE",
-                    "READ-WRITE",
-                    "R/W",
-                    "WO",
-                    "WRITE-ONLY",
-                    "WRITE ONLY",
-                    "1",
-                ):
+                elif act_str in _WRITE_ACTIONS:
                     norm_action = ACTION_WRITE_ONLY
-                elif act_str in self.allowed_actions:
-                    norm_action = act_str
                 else:
-                    self._record(line_num, "INVALID_ACTION", "Action", "Unknown register action")
-                    norm_action = (
-                        ACTION_READ_ONLY
-                        if info1 in (MODBUS_DISCRETE, MODBUS_INPUT)
-                        else ACTION_WRITE_ONLY
-                    )
+                    norm_action = act_str
 
             processed = {
                 "Info1": info1,
                 "Info2": address,
                 "Info3": dtype.upper(),
-                "Info4": "",
+                "Info4": info4,
                 "Name": name,
                 "Tag": tag,
                 "CoefA": coef_a,
@@ -1794,9 +1830,13 @@ class Generator:
         line_num: int,
         strict: bool,
         issues: list[ValidationIssue],
+        *,
+        tag: str = "",
     ) -> bool:
         """Validates the Action access permission code."""
-        if action_val and action_val not in self.allowed_actions:
+        if ((strict or action_val) and action_val not in self.allowed_actions) or (
+            tag.strip().startswith("CMD_") and action_val not in {"0", "1"}
+        ):
             msg = f"Line {line_num}: Invalid Action '{action_val}'."
             logging.warning(msg)
             issues.append(
@@ -1822,25 +1862,26 @@ class Generator:
         valid = True
         for coef_idx, coef_name in ((7, "CoefA"), (8, "CoefB")):
             c_val = str(row[coef_idx]).strip()
-            if c_val:
-                try:
-                    f_val = float(c_val)
-                    if not math.isfinite(f_val):
-                        raise ValueError()
-                except ValueError:
-                    msg = f"Line {line_num}: Non-numeric {coef_name} '{c_val}'."
-                    logging.warning(msg)
-                    issues.append(
-                        ValidationIssue(
-                            line=line_num,
-                            severity="ERROR" if strict else "WARNING",
-                            code="INVALID_COEF",
-                            field=coef_name,
-                            message=msg,
-                        )
+            if not c_val and not strict:
+                continue
+            if (
+                "," in c_val
+                or "/" in c_val
+                or not math.isfinite(self._parse_numeric(c_val, default=math.nan))
+            ):
+                msg = f"Line {line_num}: Non-numeric {coef_name} '{c_val}'."
+                logging.warning(msg)
+                issues.append(
+                    ValidationIssue(
+                        line=line_num,
+                        severity="ERROR" if strict else "WARNING",
+                        code="INVALID_COEF",
+                        field=coef_name,
+                        message=msg,
                     )
-                    if strict:
-                        valid = False
+                )
+                if strict:
+                    valid = False
         return valid
 
     def validate_csv_detailed(
@@ -1933,7 +1974,7 @@ class Generator:
                     not header
                     or len(header) < 2
                     or not any(header)
-                    or (strict and header[0] == "Modbus" and len(header) != 11)
+                    or (strict and not self.valid_definition_header(header))
                 ):
                     msg = "Invalid WebdynSunPM header."
                     logging.error(msg)
@@ -2009,7 +2050,7 @@ class Generator:
                         valid = False
 
                     action_val = str(row[10]).strip()
-                    if not self._validate_row_action(action_val, line_num, strict, issues):
+                    if not self._validate_row_action(action_val, line_num, strict, issues, tag=tag):
                         valid = False
 
                     if not self._validate_row_coefs(row, line_num, strict, issues):
@@ -2249,9 +2290,10 @@ class Generator:
 
                         sync_versioning_for_output(output)
                     else:
-                        with open(temp_path, encoding="utf-8", newline="") as staged:
+                        with open(temp_path, encoding=encoding_val, newline="") as staged:
                             while chunk := staged.read(65536):
-                                target_stream.write(chunk)
+                                if target_stream.write(chunk) != len(chunk):
+                                    raise OSError("Incomplete definition stream write")
 
             summary = ", ".join(
                 [f"{type_labels.get(str(k), str(k))}: {v}" for k, v in type_counts.items() if v > 0]
@@ -2461,7 +2503,7 @@ def run_generator(
                 config.output,
                 processed_rows,
                 hdr_cfg,
-                validation_strict=config.strict_validation,
+                validation_strict=generator.strict,
             )
         else:
             if not config.input_file:
@@ -2500,7 +2542,7 @@ def run_generator(
                     config.output,
                     processed_rows,
                     hdr_cfg,
-                    validation_strict=config.strict_validation,
+                    validation_strict=generator.strict,
                 )
     except Exception as e:
         logging.error(f"An error occurred during generation: {e}")

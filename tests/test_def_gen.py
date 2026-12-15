@@ -70,6 +70,7 @@ def test_overlap_retains_one_witness_per_conflicting_row():
         ("Factor", "nan"),
         ("Offset", float("inf")),
         ("ScaleFactor", 1.25),
+        ("ScaleFactor", "1e-9999"),
         ("Factor", "1/0"),
         ("Factor", "1e-9999"),
         ("Factor", True),
@@ -138,6 +139,27 @@ def test_strict_index_and_header_integrity(tmp_path):
     assert not report.is_valid and report.issues[0].code == "INVALID_HEADER"
 
 
+@pytest.mark.parametrize(
+    ("header", "row", "error"),
+    [
+        ("Other;Meter;Lab;Device;;;;;;;", "1;3;0;U16;;V;v;1;0;V;4", "INVALID_HEADER"),
+        ("Modbus;Meter;Lab;Device;;x;;;;;", "1;3;0;U16;;V;v;1;0;V;4", "INVALID_HEADER"),
+        ("Modbus;Meter;Lab;Device;;;;;;;", "1;3;65535_1;STR20;;V;v;1;0;V;4", "INVALID_ADDRESS"),
+        ("Modbus;Meter;Lab;Device;;;;;;;", "1;3;0;U16;;V;v;1e-9999;0;V;4", "INVALID_COEF"),
+        ("Modbus;Meter;Lab;Device;;;;;;;", "1;3;0;U16;;V;v;1;1_2;V;4", "INVALID_COEF"),
+        ("Modbus;Meter;Lab;Device;;;;;;;", "1;3;0;U16;;V;v;;0;V;4", "INVALID_COEF"),
+        ("Modbus;Meter;Lab;Device;;;;;;;", "1;3;0;U16;;V;v;1;0;V;", "INVALID_ACTION"),
+        ("Modbus;Meter;Lab;Device;;;;;;;", "1;3;0;U16;;V;CMD_ON;1;0;V;4", "INVALID_ACTION"),
+    ],
+)
+def test_strict_validation_rejects_malformed_serialized_fields(tmp_path, header, row, error):
+    dest = tmp_path / "test.csv"
+    dest.write_bytes(f"{header}\r\n{row}\r\n".encode())
+    report = Generator().validate_csv_detailed(str(dest), strict=True)
+    assert not report.is_valid
+    assert report.issues[0].code == error
+
+
 def test_leading_unicode_line_break_does_not_split_field():
     for prefix in "\r\n\x85\u2028\u2029":
         clean = Generator.sanitize_csv_field(prefix + "=SUM(A1)")
@@ -194,6 +216,56 @@ def test_strict_invalid_input_never_replaces_destination_with_partial_rows(tmp_p
         "INVALID_ADDRESS",
         "INVALID_SCALING",
     }
+
+
+@pytest.mark.parametrize(
+    ("tag", "action"), [("CMD_ON", True), ("CMD_ON", "R"), ("CMD_ON", "4"), ("ALARM_1", "bad")]
+)
+def test_tag_inference_cannot_override_rejected_access(tmp_path, tag, action):
+    dest = tmp_path / "previous.csv"
+    dest.write_bytes(b"previous")
+    row = {"Address": 12, "RegisterType": "3", "Tag": tag, "Action": action}
+    events = []
+    config = GeneratorConfig(output=str(dest), diagnostics=events, strict_validation=True)
+    assert not run_generator(config, [{"Address": 0}, row])
+    assert events[-1]["code"] == "INVALID_ACTION"
+    assert dest.read_bytes() == b"previous"
+    assert list(Generator().process_rows([row])) == []
+
+
+@pytest.mark.parametrize("rows", [[], [{"Address": 100, "Factor": "1/0"}]])
+def test_default_generation_preserves_output_when_no_valid_rows_remain(tmp_path, rows):
+    dest = tmp_path / "previous.csv"
+    dest.write_bytes(b"previous")
+    assert not run_generator(GeneratorConfig(output=str(dest)), rows)
+    assert dest.read_bytes() == b"previous"
+
+
+def test_preprocessed_row_keeps_register_identity_and_scaling(tmp_path):
+    dest = tmp_path / "roundtrip.csv"
+    row = {
+        "Info1": "4",
+        "Info2": "100",
+        "Info3": "I32_W",
+        "Info4": "1",
+        "Name": "Power",
+        "Tag": "P_AC",
+        "CoefA": "0.001",
+        "CoefB": "-1",
+        "Unit": "kW",
+        "Action": "4",
+    }
+    assert run_generator(GeneratorConfig(output=str(dest)), [row])
+    assert dest.read_bytes().endswith(b"1;4;100;I32_W;1;Power;P_AC;0.001000;-1.000000;kW;4\r\n")
+
+
+def test_staged_stream_copy_reports_a_short_write():
+    class ShortWriter:
+        def write(self, text):
+            return len(text) - 1
+
+    rows = Generator().process_rows([{"Address": 12}])
+    assert not Generator.write_output_csv(ShortWriter(), rows, validation_strict=True)
 
 
 def test_partial_word_conflicts_still_reserve_uncovered_bits():
