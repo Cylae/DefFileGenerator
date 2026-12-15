@@ -95,6 +95,51 @@ def test_leading_unicode_line_break_does_not_split_field():
         assert clean.startswith("'") and len(clean.splitlines())==1
 
 
+def test_offset_event_preserves_source_address_and_reports_rejected_result():
+    events = []
+    rows = [{"Address": "1_5_3", "Type": "BITS"}, {"Address": 0, "Type": "U16"}]
+    normalized, = Generator(diagnostics=events).process_rows(rows, address_offset=-1)
+    assert normalized["Info2"] == "0_5_3"
+    assert [(e["line"], e["source"], e["offset"], e["address"]) for e in events
+            if e["code"] == "ADDRESS_OFFSET"] == [(2, "1_5_3", -1, "0_5_3"), (3, "0", -1, "-1")]
+    assert events[-1]["code"] == "INVALID_ADDRESS"
+
+
+@pytest.mark.parametrize("offset", [True, False, None, 1.0, float("nan"), 2**64])
+def test_invalid_offset_cannot_shift_records_into_an_output(tmp_path, offset):
+    dest=tmp_path/"previous.csv"
+    dest.write_bytes(b"previous")
+    events=[]
+    config=GeneratorConfig(output=str(dest), address_offset=offset, diagnostics=events)
+    assert not run_generator(config, [{"Address": 0, "Name": "Frequency"}])
+    assert dest.read_bytes()==b"previous"
+    assert events[0]["code"]=="INVALID_OFFSET"
+
+
+@pytest.mark.parametrize("invalid", [
+    {"RegisterType":"unknown"}, {"RegisterType":"fc030"}, {"Action":"invalid"}, {"Action":True},
+    {"Address":"8_2","Type":"STR20"}, {"Factor":"0/inf"}, {"Factor":"NAN"},
+])
+def test_strict_invalid_input_never_replaces_destination_with_partial_rows(tmp_path, invalid):
+    dest=tmp_path/"existing.csv"
+    dest.write_bytes(b"previous")
+    events=[]
+    config=GeneratorConfig(output=str(dest), diagnostics=events, strict_validation=True)
+    assert not run_generator(config, [{"Address":0},{"Address":8,**invalid}])
+    assert dest.read_bytes()==b"previous"
+    assert events[-1]["line"]==3
+    assert events[-1]["code"] in {"INVALID_ACTION","UNKNOWN_REGISTER_TYPE","INVALID_ADDRESS","INVALID_SCALING"}
+
+
+def test_partial_word_conflicts_still_reserve_uncovered_bits():
+    gen=Generator()
+    usage, warned={}, set()
+    slices=[("10_0_2","BITS"),("10_1_10","BITS"),("10_9_1","BITS"),("10_11_1","BITS"),("9","F32")]
+    assert [gen._check_address_overlap("3",address,dtype,"Value",i,usage,warned,log_warnings=False)
+            for i,(address,dtype) in enumerate(slices)]==[False,True,True,False,True]
+    assert len(warned)==3
+
+
 class TestGenerator(unittest.TestCase):
     def setUp(self):
         self.generator = Generator()
