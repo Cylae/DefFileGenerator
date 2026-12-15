@@ -1,138 +1,138 @@
 {
   "mode": "clean-room",
-  "log": ".autonomy/logs/clean-room-1797306735013987200.log",
+  "log": ".autonomy/logs/clean-room-1797311290492253700.log",
   "status": "EXECUTED_PASS",
   "gates": [
     {
       "name": "Locked dependencies",
       "exit_code": 0,
-      "seconds": 16.91
+      "seconds": 26.83
     },
     {
       "name": "sdist to wheel",
       "exit_code": 0,
-      "seconds": 4.89
+      "seconds": 8.77
     },
     {
       "name": "Install wheel",
       "exit_code": 0,
-      "seconds": 0.48
+      "seconds": 1.02
     },
     {
       "name": "Dependency integrity",
       "exit_code": 0,
-      "seconds": 0.23
+      "seconds": 0.47
     },
     {
       "name": "Installed CLI",
       "exit_code": 0,
-      "seconds": 2.33
+      "seconds": 4.26
     },
     {
       "name": "Installed conversion",
       "exit_code": 0,
-      "seconds": 0.58
+      "seconds": 1.06
     },
     {
       "name": "Installed validation",
       "exit_code": 0,
-      "seconds": 0.53
+      "seconds": 1.0
     },
     {
       "name": "Virtual Modbus lab",
       "exit_code": 0,
-      "seconds": 4.64
+      "seconds": 4.66
     },
     {
       "name": "Documentation",
       "exit_code": 0,
-      "seconds": 2.45
+      "seconds": 6.3
     },
     {
       "name": "Gatekeeper lint",
       "exit_code": 0,
-      "seconds": 0.39
+      "seconds": 0.47
     },
     {
       "name": "Full verification",
       "exit_code": 0,
-      "seconds": 369.58
+      "seconds": 666.62
     }
   ],
-  "commit": "9562839c6d82368e75746b07caae4e37aafa93f0",
+  "commit": "1181a236033ee3be54f6cd81addb7af781012e6b",
   "branch": "autonomy/hardening-evolution-v2",
-  "wheel_sha256": "5bee03e6eb17e90e38314baab0c82197d5b58ddeed1c83334470435b6f784860",
+  "wheel_sha256": "49df2aba52a59cb3ed188e33b03cbc655c28a3bf0c8abd3df2bddaca4567bf72",
   "checks": [
     {
       "name": "CLI Version",
       "passed": true,
-      "duration_s": 0.4380000000237487,
+      "duration_s": 0.9849999999860302,
       "detail": "PASS"
     },
     {
       "name": "Repo Hygiene",
       "passed": true,
-      "duration_s": 3.625,
+      "duration_s": 7.76500000001397,
       "detail": "PASS"
     },
     {
       "name": "Web DOM Parity",
       "passed": true,
-      "duration_s": 0.0779999999795109,
+      "duration_s": 0.17199999996228144,
       "detail": "PASS"
     },
     {
       "name": "Frontend JS Contracts",
       "passed": true,
-      "duration_s": 0.15600000001722947,
+      "duration_s": 0.32800000003771856,
       "detail": "PASS"
     },
     {
       "name": "Ruff Lint",
       "passed": true,
-      "duration_s": 0.125,
+      "duration_s": 0.23499999998603016,
       "detail": "PASS"
     },
     {
       "name": "Ruff Format",
       "passed": true,
-      "duration_s": 0.14000000001396984,
+      "duration_s": 0.23399999999674037,
       "detail": "PASS"
     },
     {
       "name": "Mypy Typecheck",
       "passed": true,
-      "duration_s": 8.23499999998603,
+      "duration_s": 15.75,
       "detail": "PASS"
     },
     {
       "name": "Bandit Security",
       "passed": true,
-      "duration_s": 3.4679999999934807,
+      "duration_s": 5.922000000020489,
       "detail": "PASS"
     },
     {
       "name": "UV Lock Check",
       "passed": true,
-      "duration_s": 0.21899999998277053,
+      "duration_s": 0.4380000000237487,
       "detail": "PASS"
     },
     {
       "name": "Production 5 Pillars",
       "passed": true,
-      "duration_s": 2.7339999999967404,
+      "duration_s": 4.98399999999674,
       "detail": "PASS"
     },
     {
       "name": "Wheel Packaging",
       "passed": true,
-      "duration_s": 1.3910000000032596,
+      "duration_s": 2.1880000000237487,
       "detail": "PASS (def_file_generator-0.5.0-py3-none-any.whl)"
     },
     {
       "name": "Pytest Full + Coverage",
       "passed": true,
-      "duration_s": 347.85899999999674,
+      "duration_s": 625.3910000000033,
       "detail": "PASS"
     }
   ],
@@ -149,7 +149,7 @@
     "test_api_contracts": 8,
     "test_audit_wave2_regressions": 13,
     "test_autonomous_hardening": 7,
-    "test_batch_cli": 26,
+    "test_batch_cli": 32,
     "test_batch_parser": 11,
     "test_bombs": 3,
     "test_build_exe": 6,
@@ -157,7 +157,7 @@
     "test_chint_dtsu666_json": 4,
     "test_clarity_and_efficiency": 9,
     "test_classic_definitions_suite": 7,
-    "test_cli": 16,
+    "test_cli": 29,
     "test_cli_deep": 33,
     "test_cli_discovery": 8,
     "test_cli_ergonomics": 14,
@@ -188,9 +188,9 @@
     "test_coverage_wave7": 11,
     "test_cyberpower_definitions": 5,
     "test_dataset_learning_and_audit": 15,
-    "test_def_gen": 47,
+    "test_def_gen": 79,
     "test_def_gen_edge": 83,
-    "test_definition_version_control": 7,
+    "test_definition_version_control": 12,
     "test_definitions_library": 4,
     "test_definitions_redundancy": 10,
     "test_determinism": 2,
@@ -206,7 +206,7 @@
     "test_e2e_hardening": 26,
     "test_excel_modbus_extractor": 7,
     "test_extraction_contracts": 34,
-    "test_extractor": 61,
+    "test_extractor": 84,
     "test_extractor_deep": 35,
     "test_extractor_excel": 16,
     "test_extractor_xml": 34,
@@ -225,9 +225,9 @@
     "test_interface_contracts": 32,
     "test_io_utils": 10,
     "test_kaco_definitions_suite": 5,
-    "test_knowledge_miner_coverage": 14,
+    "test_knowledge_miner_coverage": 15,
     "test_live_web": 5,
-    "test_manual_corpus": 21,
+    "test_manual_corpus": 24,
     "test_mars_and_r_and_d_battery": 3,
     "test_mars_requested_definitions": 11,
     "test_mission_audit_contracts": 7,
@@ -236,13 +236,13 @@
     "test_official_spec_regressions": 5,
     "test_opt_core": 5,
     "test_overlap_advanced": 25,
-    "test_packaging_and_entrypoints": 8,
+    "test_packaging_and_entrypoints": 9,
     "test_paired_catalog_metadata": 3,
     "test_pdf_page_range": 6,
     "test_pdf_parser_unit": 4,
-    "test_production_batteries": 145,
-    "test_production_meters": 293,
-    "test_production_suite": 1257,
+    "test_production_batteries": 147,
+    "test_production_meters": 297,
+    "test_production_suite": 1277,
     "test_project_layout": 9,
     "test_report_generator": 7,
     "test_robustness": 5,
@@ -256,7 +256,7 @@
     "test_source_fixes_deep": 4,
     "test_sungrow_definitions_suite": 4,
     "test_sunpm_tags": 12,
-    "test_sunspec_engine": 31,
+    "test_sunspec_engine": 46,
     "test_sunspec_pics_unit": 7,
     "test_surgical_hardening": 9,
     "test_swarm_adversarial_fuzzing": 25,
@@ -276,7 +276,7 @@
     "test_wave8_hardening": 9,
     "test_wave9_hardening": 6,
     "test_web": 13,
-    "test_web_api": 36,
+    "test_web_api": 52,
     "test_web_catalog_cache": 14,
     "test_web_complete_harmony": 13,
     "test_web_complete_lifecycle": 14,
@@ -287,29 +287,29 @@
     "test_web_extended": 23,
     "test_web_pillars_and_features": 5,
     "test_web_wiring_and_bundle": 7,
-    "test_webdynsun_ini": 50,
+    "test_webdynsun_ini": 56,
     "test_x7_definitions": 8,
     "virtual_lab": 5
   },
-  "passed": 3760,
+  "passed": 3907,
   "skipped": 7,
   "failed_tests": [],
   "coverage": {
-    "covered_lines": 14279,
-    "num_statements": 16739,
-    "percent_covered": 82.40377724379242,
+    "covered_lines": 14365,
+    "num_statements": 16868,
+    "percent_covered": 82.43412797992472,
     "percent_covered_display": "82",
-    "missing_lines": 2460,
+    "missing_lines": 2503,
     "excluded_lines": 0,
-    "percent_statements_covered": 85.30378158790847,
+    "percent_statements_covered": 85.1612520749348,
     "percent_statements_covered_display": "85",
-    "num_branches": 6982,
-    "num_partial_branches": 916,
-    "covered_branches": 5268,
-    "missing_branches": 1714,
-    "percent_branches_covered": 75.45116012603839,
-    "percent_branches_covered_display": "75"
+    "num_branches": 7042,
+    "num_partial_branches": 921,
+    "covered_branches": 5345,
+    "missing_branches": 1697,
+    "percent_branches_covered": 75.90173246236864,
+    "percent_branches_covered_display": "76"
   },
   "failures": [],
-  "timestamp": "2026-12-15T03:59:02.046180+00:00"
+  "timestamp": "2026-12-15T05:20:18.666623+00:00"
 }

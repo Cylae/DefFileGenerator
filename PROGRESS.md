@@ -50,3 +50,11 @@ Candidate `9562839c6d82368e75746b07caae4e37aafa93f0` on `autonomy/hardening-evol
 - Implemented deterministic hostile-manual generator (`scripts/generate_hostile_manuals.py`, seeded SHA-256 mixing without `random` + deterministic XLSX `core.xml`/ZIP timestamps) and adversarial fuzz suite (`tests/fuzz/test_hostile_manuals_fuzz.py`).
 - Hardened `.autonomy/` control plane (`.autonomy/README.md`, 8 `.autonomy/agents/*.md` specs, `--full` and `--check {audit-artifacts,sandbox,security-fuzz}`, cold `Virtual Modbus lab` gate in `Run.cold()`, `32`-task `backlog.json`).
 - `.venv/Scripts/python.exe .autonomy/gatekeeper --clean-room`: `EXECUTED_PASS` (exit 0, 11/11 outer gates, 12/12 inner checks, 32/32 tasks `VERIFIED`, `3,760` passed, `7` skipped, `0` failed, `82.40%` combined / `75.45%` branch coverage, wheel SHA-256 `5bee03e6eb17e90e38314baab0c82197d5b58ddeed1c83334470435b6f784860`).
+
+## 2026-12-15 (Full Integration, 9 New Manufacturers / 637 Pairs & Clean-Room Release Gate)
+
+Candidate `1181a236033ee3be54f6cd81addb7af781012e6b` on `autonomy/hardening-evolution-v2` · Windows · Python 3.12.10:
+
+- Integrated 7 unmerged worktree fix commits covering Studio SunSpec target validation (`web/sunspec.py`), serialized snapshot locking (`DefFileGenerator/version_manager.py`), optional desktop deps (`--extra gui`), extraction bank preservation, ledger identity protection (`def_gen.py`, `webdynsun_ini.py`, `io_utils.py`, `main.py`), `32 bit FP` / `ASCII (N bytes)` type normalization, `Format`-vs-`Type` disambiguation (`extractor.py`), read-only FC02/FC04 `CMD_*` guard (`knowledge_miner.py`), and placeholder unit stripping (`-`, `N/A`, `--`).
+- Archived 13 manufacturer specifications under `sources/` (`379` documents across `69` manufacturers) and generated 10 certified SunPM/Classic definitions across 9 new manufacturers (`637` CSV/INI pairs / `146` manufacturers / `185,353` CSV data rows; `637 / 637` 5-Pillar PASS).
+- `.venv/Scripts/python.exe .autonomy/gatekeeper --clean-room`: `EXECUTED_PASS` (exit 0, 11/11 outer gates, 12/12 inner checks, 37/37 backlog tasks `VERIFIED`, `3,907` passed, `7` skipped, `0` failed, `82.43%` combined / `75.90%` branch coverage `5,345 / 7,042`, wheel SHA-256 `49df2aba52a59cb3ed188e33b03cbc655c28a3bf0c8abd3df2bddaca4567bf72`).
