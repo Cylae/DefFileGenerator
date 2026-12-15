@@ -26,7 +26,11 @@ from pathlib import Path
 from typing import Any
 
 from DefFileGenerator.def_gen import Generator
-from DefFileGenerator.io_utils import paths_refer_to_same_file, staged_text_output
+from DefFileGenerator.io_utils import (
+    paths_refer_to_same_file,
+    staged_text_output,
+    version_ledger_path,
+)
 
 # Coalescing limit for neighboring variables. Larger individual values may
 # use their own request within the 250-byte response limit.
@@ -518,8 +522,11 @@ def convert_sunpm_csv_to_webdynsun_ini(
     diagnostics: list[dict[str, Any]] | None = None,
 ) -> tuple[bool, list[str]]:
     """Convert a WebdynSunPM 11-column CSV file to a WebdynSun .ini file atomically."""
-    if paths_refer_to_same_file(str(csv_path), str(ini_path)):
-        raise ValueError("Destination must differ from the source CSV")
+    ledger = version_ledger_path(ini_path)
+    if paths_refer_to_same_file(str(csv_path), str(ini_path)) or (
+        ledger is not None and paths_refer_to_same_file(str(csv_path), str(ledger))
+    ):
+        raise ValueError("Destination and version ledger must differ from the source CSV")
     with open(csv_path, encoding="utf-8-sig", newline="") as fp:
         reader = csv.reader(fp, delimiter=";", strict=True)
         header = next(reader, None)

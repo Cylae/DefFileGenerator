@@ -707,3 +707,15 @@ class TestGeneratorUncoveredEdgeCases(unittest.TestCase):
 
         # Standalone C1 controls (not line separators) are stripped cleanly
         self.assertEqual(Generator.sanitize_csv_field("Temp\x80\x9fSensor"), "TempSensor")
+
+
+def test_generator_rejects_source_as_implicit_ledger(tmp_path):
+    source = tmp_path / "VERSIONS.json"
+    source.write_bytes(b'{"source":true}')
+    target = tmp_path / "WebdynSunPM" / "INV_A_B.csv"
+    target.parent.mkdir()
+    target.write_bytes(b"previous")
+    config = GeneratorConfig(input_file=str(source), output=str(target))
+    assert not run_generator(config, [{"Address": 1, "Name": "Power", "Type": "U16"}])
+    assert source.read_bytes() == b'{"source":true}'
+    assert target.read_bytes() == b"previous"

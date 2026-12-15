@@ -35,11 +35,12 @@ from dataclasses import dataclass, field
 from typing import Any
 
 if __package__:
-    from .io_utils import paths_refer_to_same_file, staged_text_output
+    from .io_utils import paths_refer_to_same_file, staged_text_output, version_ledger_path
 else:
     from io_utils import (  # type: ignore[import-not-found, no-redef]
         paths_refer_to_same_file,
         staged_text_output,
+        version_ledger_path,
     )
 
 # -----------------------------------------------------------------------------
@@ -2450,13 +2451,13 @@ def run_generator(
     Returns:
         bool: True after successful generation; False on input, output, or validation failure.
     """
-    if (
-        config.input_file
-        and config.output
-        and paths_refer_to_same_file(config.input_file, config.output)
-    ):
-        logging.error("The output file must differ from the source file.")
-        return False
+    if config.input_file and config.output:
+        ledger = version_ledger_path(config.output)
+        if paths_refer_to_same_file(config.input_file, config.output) or (
+            ledger is not None and paths_refer_to_same_file(config.input_file, str(ledger))
+        ):
+            logging.error("The output file and version ledger must differ from the source file.")
+            return False
 
     generator = Generator(strict=config.strict_validation is True, diagnostics=config.diagnostics)
     if type(config.address_offset) is not int or abs(config.address_offset) > 65535:

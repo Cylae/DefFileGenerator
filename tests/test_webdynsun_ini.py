@@ -504,3 +504,15 @@ def test_complete_classic_export_rejects_unrepresentable_layouts(address, dtype)
         [["1", "3", address, dtype, "", "Reading", "", "1", "0", "", "4"]], split_64bit=True
     )
     assert len(skipped) == 1
+
+
+def test_classic_rejects_source_alias_to_implicit_ledger(tmp_path):
+    source = tmp_path / "input.csv"
+    source.write_bytes(b"Modbus;Meter;A;B;;;;;;;\r\n1;3;0;U16;;Label;;1;0;;4\r\n")
+    (tmp_path / "VERSIONS.json").hardlink_to(source)
+    target = tmp_path / "WebdynSun" / "MET_A_B.ini"
+    target.parent.mkdir()
+    target.write_bytes(b"previous")
+    with pytest.raises(ValueError, match="source"):
+        convert_sunpm_csv_to_webdynsun_ini(source, target)
+    assert target.read_bytes() == b"previous"
