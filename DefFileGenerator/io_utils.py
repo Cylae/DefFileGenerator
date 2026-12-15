@@ -5,7 +5,8 @@ import fnmatch
 import io
 import os
 import tempfile
-from collections.abc import Iterator
+import threading
+from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
 from typing import TextIO
@@ -65,6 +66,46 @@ def paths_refer_to_same_file(source: str, destination: str) -> bool:
         return os.path.samefile(source, destination)
     except OSError:
         return False
+
+
+def version_ledger_path(output: str | Path) -> Path | None:
+    """Return the implicit range ledger for an atomically replaced output."""
+    directory = Path(output).parent.resolve()
+    if directory.name not in ("WebdynSunPM", "WebdynSun"):
+        return None
+    return directory.parent / "VERSIONS.json"
+
+
+class OutputPaths:
+    """Reserve distinct outputs against source names, links and concurrent jobs."""
+
+    def __init__(self, sources: Iterable[Path] = ()) -> None:
+        self._names: set[Path] = set()
+        self._identities: set[tuple[int, int]] = set()
+        self._lock = threading.Lock()
+        for path in sources:
+            self._record(path, output=False)
+
+    def _record(self, path: Path, *, output: bool) -> None:
+        resolved = path.resolve()
+        try:
+            info = path.stat()
+        except FileNotFoundError:
+            identity = None
+        else:
+            identity = (info.st_dev, info.st_ino)
+        if output and (
+            resolved in self._names or (identity is not None and identity in self._identities)
+        ):
+            raise ValueError(f"Ambiguous destination: {path}")
+        self._names.add(resolved)
+        if identity is not None:
+            self._identities.add(identity)
+
+    def reserve(self, path: str | Path | None) -> None:
+        if path:
+            with self._lock:
+                self._record(Path(path), output=True)
 
 
 def _get_field(row: list[str], idx: int, default: str = "") -> str:

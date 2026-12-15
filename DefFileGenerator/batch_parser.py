@@ -12,6 +12,7 @@ import concurrent.futures
 import logging
 import time
 from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -164,33 +165,17 @@ class BatchModbusParser:
             summary["duration_seconds"] = round(time.monotonic() - start_time, 3)
             return summary
 
+        from DefFileGenerator.io_utils import staged_text_output
+        from DefFileGenerator.main import _batch_destinations
+
+        reserved = _batch_destinations(
+            files, out_path, self.manufacturer, report_path, self.consolidate
+        )
         process_fn = batch_process_file
         if process_fn is None:
             from DefFileGenerator.main import batch_process_file as _main_batch_process_file
 
-            process_fn = _main_batch_process_file
-
-        from DefFileGenerator.io_utils import paths_refer_to_same_file, staged_text_output
-        from DefFileGenerator.main import _get_default_output, infer_metadata_from_filename
-
-        seen: set[str] = set()
-        inputs = {doc.resolve() for doc in files}
-        for doc in files:
-            brand, model, _ = infer_metadata_from_filename(doc)
-            target = out_path / _get_default_output(self.manufacturer or brand, model)
-            if (
-                target.name.casefold() in seen
-                or target.resolve() in inputs
-                or (
-                    report_path
-                    and any(
-                        paths_refer_to_same_file(str(path), str(report_path))
-                        for path in (doc, target)
-                    )
-                )
-            ):
-                raise ValueError(f"Ambiguous destination for {doc}")
-            seen.add(target.name.casefold())
+            process_fn = partial(_main_batch_process_file, _reserved=reserved)
         tasks: list[dict[str, Any]] = []
         for file_path in files:
             task = {
@@ -261,8 +246,9 @@ class BatchModbusParser:
                     stream.write(rep_content)
                 summary["report_path"] = str(report_path)
             except Exception as exc:
+                summary["failures"] += 1
                 summary["errors"].append(str(exc))
-                logging.warning(f"Failed to generate technical report at {report_path}: {exc}")
+                logging.error(f"Failed to generate technical report at {report_path}: {exc}")
 
         return summary
 

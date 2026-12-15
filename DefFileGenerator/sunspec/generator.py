@@ -17,12 +17,14 @@ definition files compliant with the Apollo 5 Pillars:
 from __future__ import annotations
 
 import logging
+import os
+import tempfile
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
 from DefFileGenerator.def_gen import Generator
-from DefFileGenerator.io_utils import staged_text_output
+from DefFileGenerator.io_utils import paths_refer_to_same_file, staged_text_output
 from DefFileGenerator.production_governor import verify_file_pillars
 from DefFileGenerator.sunspec.constants import (
     BASE_ADDRESS_0,
@@ -97,20 +99,38 @@ class SunSpecDefinitionGenerator:
         Returns:
             SunSpecGenerationResult with status, counts, and validation outcome.
         """
-        out_dir = Path(output_dir)
-        out_dir.mkdir(parents=True, exist_ok=True)
-
         filename = target.output_filename or target.get_default_filename()
+        if (
+            PureWindowsPath(filename).name != filename
+            or ":" in filename
+            or filename.endswith((" ", "."))
+        ):
+            raise ValueError("SunSpec output must be a single filename")
+        out_dir = Path(output_dir)
         out_file = out_dir / filename
+        if out_file.is_symlink() or (
+            pics_doc
+            and pics_doc.file_path
+            and paths_refer_to_same_file(str(pics_doc.file_path), str(out_file))
+        ):
+            raise ValueError("SunSpec destination is a link or aliases the source document")
+        check_filename = target.output_filename is None
 
-        if out_file.exists() and not force_overwrite:
+        def skipped() -> SunSpecGenerationResult:
             logger.info(f"Skipping existing SunSpec definition: {out_file.name}")
+            valid, errors = verify_file_pillars(
+                out_file, strict_crlf=True, check_filename=check_filename
+            )
             return SunSpecGenerationResult(
                 output_path=out_file,
                 register_count=0,
-                is_valid=True,
+                is_valid=valid,
+                issues=errors,
                 warnings=[f"File {out_file.name} already exists. Use force_overwrite=True."],
             )
+
+        if out_file.exists() and not force_overwrite:
+            return skipped()
 
         # 1. Compile register rows
         rows, meta = self._compile_rows(target, pics_doc)
@@ -118,13 +138,22 @@ class SunSpecDefinitionGenerator:
         if not rows:
             raise ValueError(f"No valid SunSpec registers could be compiled for target {filename}")
 
-        # 2. Write CSV atomically using staged_text_output
-        self._write_csv(out_file, target, rows)
-
-        # 3. Rigorous validation against Apollo 5 Pillars
-        is_valid, issues = verify_file_pillars(
-            out_file, strict_crlf=True, check_filename=(target.output_filename is None)
-        )
+        # Certify the exact bytes under their final basename before publication.
+        out_dir.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=out_dir, prefix=".sunspec-") as stage:
+            candidate = Path(stage) / filename
+            self._write_csv(candidate, target, rows)
+            is_valid, issues = verify_file_pillars(
+                candidate, strict_crlf=True, check_filename=check_filename
+            )
+            if is_valid:
+                if force_overwrite:
+                    os.replace(candidate, out_file)
+                else:
+                    try:
+                        os.link(candidate, out_file)
+                    except FileExistsError:
+                        return skipped()
         if not is_valid:
             logger.error(f"SunSpec generation validation failed for {out_file.name}: {issues}")
 
@@ -170,6 +199,8 @@ class SunSpecDefinitionGenerator:
                 continue
 
             num_repeats = target.repeating_counts.get(mid, 0)
+            if type(num_repeats) is not int or not 0 <= num_repeats <= 64:
+                raise ValueError("SunSpec repeating count must be an integer in 0..64")
             if num_repeats == 0 and mid == 160:
                 num_repeats = 2  # Default to 2 MPPT strings if not specified
             elif num_repeats == 0 and mid == 714:
@@ -256,16 +287,22 @@ class SunSpecDefinitionGenerator:
                 if pt.scale_factor_point:
                     if pt.scale_factor_point in model_fixed_sf:
                         sf_val = model_fixed_sf[pt.scale_factor_point]
-                        try:
-                            factor_float = 10.0 ** float(sf_val)
-                            if sf_val <= -7:
-                                decimals = min(abs(int(sf_val)), 12)
-                                factor_str = f"{factor_float:.{decimals}f}"
-                            else:
-                                factor_str = f"{factor_float:.6f}"
-                            applied_fixed_sf[f"{mid}.{pt.symbol}"] = factor_float
-                        except (ValueError, OverflowError):
-                            factor_str = "1.000000"
+                        # The serialized multiplier must stay finite and nonzero
+                        # when read as binary64, even for subnormal powers of ten.
+                        if (
+                            type(sf_val) not in (int, float)
+                            or not -323 <= sf_val <= 308
+                            or int(sf_val) != sf_val
+                        ):
+                            raise ValueError(f"Invalid fixed scale factor for {mid}.{pt.symbol}")
+                        exponent = int(sf_val)
+                        if exponent < -6:
+                            factor_str = "0." + "0" * (-exponent - 1) + "1"
+                        elif exponent > 0:
+                            factor_str = "1" + "0" * exponent + ".000000"
+                        else:
+                            factor_str = f"{10.0**exponent:.6f}"
+                        applied_fixed_sf[f"{mid}.{pt.symbol}"] = float(factor_str)
                     else:
                         # Dynamic scale factor: must be calculated at runtime from SF register
                         factor_str = "1.000000"

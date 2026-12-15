@@ -74,6 +74,74 @@ class TestMetadataInference:
 class TestBatchCommand:
     """Integration tests for batch processing command."""
 
+    @pytest.mark.parametrize("via_cli", [True, False])
+    @pytest.mark.parametrize("conflict", ["hardlink", "consolidation"])
+    def test_batch_protects_all_input_documents(self, tmp_path, via_cli, conflict):
+        from DefFileGenerator.batch_parser import BatchModbusParser
+
+        source = tmp_path / "docs"
+        source.mkdir()
+        consolidate = conflict == "consolidation"
+        dest = source if consolidate else tmp_path / "out"
+        dest.mkdir(exist_ok=True)
+        original = b"Address,Name,Type\n0,Current,U16\n"
+        for name in ("ABB_A.csv", "ABB_B.csv"):
+            (source / name).write_bytes(original)
+        link = dest / "abb_a_definition.csv"
+        if not consolidate:
+            link.hardlink_to(source / "ABB_B.csv")
+        if via_cli:
+            with pytest.raises(SystemExit) as failure:
+                main(
+                    [
+                        "batch",
+                        str(source),
+                        "-o",
+                        str(dest),
+                        "--force",
+                        "-j",
+                        "2",
+                        *(["--consolidate"] if consolidate else []),
+                    ]
+                )
+            assert failure.value.code == 1
+        else:
+            with pytest.raises(ValueError, match="Ambiguous"):
+                BatchModbusParser(workers=2, force=True, consolidate=consolidate).process_directory(
+                    source, dest
+                )
+        assert not (dest / "abb_b_definition.csv").exists()
+        assert (source / "ABB_A.csv").read_bytes() == original
+        assert (source / "ABB_B.csv").read_bytes() == original
+        if not consolidate:
+            assert link.samefile(source / "ABB_B.csv")
+
+    def test_batch_rejected_sunspec_is_not_success(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(
+            "DefFileGenerator.sunspec.generator.verify_file_pillars",
+            lambda *args, **kwargs: (False, ["invalid"]),
+        )
+        source = tmp_path / "ABB_A.csv"
+        source.write_text("Address,Name,Type\n0,Current,U16\n", encoding="utf-8")
+        dest = tmp_path / "results"
+        with pytest.raises(SystemExit) as failure:
+            main(["batch", str(source), "-o", str(dest), "--sunspec", "force"])
+        assert failure.value.code == 1
+        assert not list(dest.glob("*SunSpec*.csv"))
+
+    def test_batch_api_reports_failed_report_write(self, tmp_path):
+        from DefFileGenerator.batch_parser import BatchModbusParser
+
+        source = tmp_path / "ABB_A.csv"
+        source.write_text("Address,Name,Type\n0,Current,U16\n", encoding="utf-8")
+        dest = tmp_path / "results"
+        report = tmp_path / "unwritable"
+        report.mkdir()
+        result = BatchModbusParser().process_directory(tmp_path, dest, report_path=report)
+        assert result["failures"] == 1
+        assert "report_path" not in result
+        assert result["errors"] and report.is_dir()
+
     @pytest.mark.parametrize("jobs", [1, 2])
     def test_batch_refuses_colliding_destinations_before_dispatch(self, tmp_path, jobs):
         source = tmp_path / "source"

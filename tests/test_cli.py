@@ -6,6 +6,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import pytest
+
 
 class TestCliEntryPoints(unittest.TestCase):
     def setUp(self):
@@ -281,3 +283,127 @@ def test_diagnostics_offset_and_failed_conversion(tmp_path):
         main([*cmd, str(log)])
     assert not json.loads(log.read_bytes())["success"]
     assert dest.read_bytes() == original
+
+
+@pytest.mark.parametrize("command", ["report", "json", "both", "duplicates", "train", "ini"])
+def test_directory_exports_reject_aliased_inputs_before_writing(tmp_path, command):
+    from DefFileGenerator.main import main
+
+    root = tmp_path / "library"
+    nested = root / "Meter"
+    nested.mkdir(parents=True)
+    source = nested / ("device.ini" if command == "ini" else "device.csv")
+    original = b"Modbus;Meter;Lab;M;;;;;;;\r\n1;3;0;U16;;Signal;;1;0;;4\r\n"
+    source.write_bytes(original)
+    alias = tmp_path / "export.json"
+    alias.hardlink_to(source)
+    report = tmp_path / "report.md"
+    args = {
+        "report": ["report", root, "-o", source],
+        "json": ["report", root, "-o", report, "--json", alias],
+        "both": ["report", root, "-o", report, "--json", report],
+        "duplicates": ["duplicates", "--path", root, "--report-out", source],
+        "train": ["train", "--dir", root, "--export-json", source],
+        "ini": ["train", "--dir", root, "--include-ini", "--export-json", alias],
+    }[command]
+    with pytest.raises(SystemExit) as failure:
+        main(list(map(str, args)))
+    assert failure.value.code == 1
+    assert source.read_bytes() == original
+    assert alias.samefile(source)
+    assert not report.exists()
+
+
+@pytest.mark.parametrize("command", ["run", "generate"])
+def test_sunspec_output_cannot_replace_primary_definition(tmp_path, command):
+    from DefFileGenerator.main import main
+
+    source = tmp_path / "source.csv"
+    source.write_text("Address,Name,Type\n0,Voltage,U16\n", encoding="utf-8")
+    target = tmp_path / "INV_Lab_M_SunSpec_Legacy_ThreePhase.csv"
+    target.write_bytes(b"previous")
+    with pytest.raises(SystemExit) as failure:
+        main(
+            [
+                command,
+                str(source),
+                "-o",
+                str(target),
+                "--force",
+                "--manufacturer",
+                "Lab",
+                "--model",
+                "M",
+                "--sunspec",
+                "force",
+            ]
+        )
+    assert failure.value.code == 1
+    assert target.read_bytes() == b"previous"
+
+
+def test_sunspec_failure_reaches_cli_diagnostics(tmp_path, monkeypatch):
+    import json
+
+    from DefFileGenerator.main import main
+
+    monkeypatch.setattr(
+        "DefFileGenerator.sunspec.generator.verify_file_pillars",
+        lambda *args, **kwargs: (False, ["bad register"]),
+    )
+    source = tmp_path / "source.csv"
+    source.write_text("Address,Name,Type\n0,Voltage,U16\n", encoding="utf-8")
+    log = tmp_path / "events.json"
+    with pytest.raises(SystemExit) as failure:
+        main(
+            [
+                "run",
+                str(source),
+                "-o",
+                str(tmp_path / "meter.csv"),
+                "--manufacturer",
+                "Lab",
+                "--model",
+                "M",
+                "--sunspec",
+                "force",
+                "--diagnostics",
+                str(log),
+            ]
+        )
+    assert failure.value.code == 1
+    assert json.loads(log.read_bytes())["success"] is False
+    assert not list(tmp_path.glob("*SunSpec*.csv"))
+
+
+@pytest.mark.parametrize("role", ["source", "report", "diagnostics", "batch"])
+def test_implicit_version_ledger_is_reserved_before_any_write(tmp_path, role):
+    from DefFileGenerator.main import main
+
+    dest = tmp_path / "WebdynSunPM"
+    dest.mkdir()
+    ledger = tmp_path / "VERSIONS.json"
+    original = b'[{"Address": 1, "Name": "Sensor", "Type": "U16"}]'
+    ledger.write_bytes(original)
+    if role == "batch":
+        args = ["batch", str(ledger), "-o", str(dest)]
+    else:
+        source = ledger if role == "source" else tmp_path / "input.json"
+        source.write_bytes(original)
+        args = [
+            "run",
+            str(source),
+            "-o",
+            str(dest / "meter.csv"),
+            "--manufacturer",
+            "Lab",
+            "--model",
+            "Meter",
+        ]
+        if role != "source":
+            args.extend(["--" + role, str(ledger)])
+    with pytest.raises(SystemExit) as failure:
+        main([*args, "--force", "--sunspec", "off"])
+    assert failure.value.code == 1
+    assert ledger.read_bytes() == original
+    assert not list(dest.iterdir())

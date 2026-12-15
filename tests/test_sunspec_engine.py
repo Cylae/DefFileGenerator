@@ -182,6 +182,20 @@ class TestSunSpecRelevanceGate:
 class TestSunSpecProtocolExactness:
     """Verifies register offsets, chaining formulas, and scale factors."""
 
+    @pytest.mark.parametrize("scale", [309, -324, True, float("nan"), float("inf")])
+    def test_invalid_fixed_scale_never_publishes_guessed_factor(self, tmp_path, scale):
+        target = SunSpecRelevanceEvaluator().evaluate(cli_mode="force").targets[0]
+        pics = PICSDocument(fixed_scale_factors={(103, "W_SF"): scale})
+        with pytest.raises(ValueError, match="scale factor"):
+            SunSpecDefinitionGenerator().generate(target, tmp_path, pics)
+        assert not list(tmp_path.iterdir())
+
+    def test_small_fixed_scale_never_rounds_to_zero(self):
+        target = SunSpecRelevanceEvaluator().evaluate(cli_mode="force").targets[0]
+        pics = PICSDocument(fixed_scale_factors={(103, "W_SF"): -13})
+        rows, _ = SunSpecDefinitionGenerator()._compile_rows(target, pics)
+        assert next(row[7] for row in rows if row[6] == "P_AC") == "0.0000000000001"
+
     def test_common_model_chaining_length_65_vs_66(self):
         generator = SunSpecDefinitionGenerator()
 
@@ -443,6 +457,68 @@ class TestHostileAndBoundaryCases:
 # ==============================================================================
 class TestEndToEndCertification:
     """Verifies that generated definition files strictly pass verify_file_pillars."""
+
+    def test_rejection_preserves_previous_file(self, tmp_path, monkeypatch):
+        target = SunSpecRelevanceEvaluator().evaluate(cli_mode="force").targets[0]
+        destination = tmp_path / target.output_filename
+        destination.write_bytes(b"last good")
+        monkeypatch.setattr(
+            "DefFileGenerator.sunspec.generator.verify_file_pillars",
+            lambda *args, **kwargs: (False, ["invalid"]),
+        )
+        res = SunSpecDefinitionGenerator().generate(target, tmp_path, force_overwrite=True)
+        assert not res.is_valid and res.issues == ["invalid"]
+        assert destination.read_bytes() == b"last good"
+        assert list(tmp_path.iterdir()) == [destination]
+
+    def test_existing_file_is_checked_without_overwriting(self, tmp_path):
+        target = SunSpecRelevanceEvaluator().evaluate(cli_mode="force").targets[0]
+        destination = tmp_path / target.output_filename
+        destination.write_bytes(b"bad")
+        result = SunSpecDefinitionGenerator().generate(target, tmp_path)
+        assert not result.is_valid and result.issues
+        assert destination.read_bytes() == b"bad"
+
+    @pytest.mark.parametrize("alias", ["../outside.csv", r"..\outside.csv", "hardlink"])
+    def test_rejects_output_escape_and_source_alias(self, tmp_path, alias):
+        target = SunSpecRelevanceEvaluator().evaluate(cli_mode="force").targets[0]
+        dest = tmp_path / "dest"
+        dest.mkdir()
+        source = tmp_path / "source.csv"
+        source.write_bytes(b"manual")
+        if alias == "hardlink":
+            (dest / target.output_filename).hardlink_to(source)
+        else:
+            target.output_filename = alias
+        with pytest.raises(ValueError):
+            SunSpecDefinitionGenerator().generate(
+                target, dest, PICSDocument(file_path=source), True
+            )
+        assert source.read_bytes() == b"manual"
+        assert not (tmp_path / "outside.csv").exists()
+
+    def test_no_force_race_preserves_competing_writer(self, tmp_path, monkeypatch):
+        target = SunSpecRelevanceEvaluator().evaluate(cli_mode="force").targets[0]
+        destination = tmp_path / target.output_filename
+        gen = SunSpecDefinitionGenerator()
+        original = gen._compile_rows
+
+        def race(*args):
+            destination.write_bytes(b"another writer")
+            return original(*args)
+
+        monkeypatch.setattr(gen, "_compile_rows", race)
+        result = gen.generate(target, tmp_path)
+        assert not result.is_valid
+        assert destination.read_bytes() == b"another writer"
+
+    @pytest.mark.parametrize("count", [-1, 65, True])
+    def test_repeating_count_bound_matches_web(self, tmp_path, count):
+        target = SunSpecRelevanceEvaluator().evaluate(cli_mode="force").targets[0]
+        target.repeating_counts = {160: count}
+        with pytest.raises(ValueError, match="0.*64"):
+            SunSpecDefinitionGenerator().generate(target, tmp_path)
+        assert not list(tmp_path.iterdir())
 
     @pytest.mark.parametrize(
         "profile,topology,model_ids,prefix",

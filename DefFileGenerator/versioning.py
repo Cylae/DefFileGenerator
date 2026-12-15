@@ -19,7 +19,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from DefFileGenerator.io_utils import staged_text_output
+from DefFileGenerator.io_utils import staged_text_output, version_ledger_path
 
 MAX_HISTORY_ENTRIES = 50
 
@@ -376,10 +376,10 @@ def sync_versioning_for_output(output_path: Path | str) -> dict[str, Any] | None
     Dynamically updates versioning when a `.csv` or `.ini` file is written inside
     `<Manufacturer>/<Range>/WebdynSunPM/` or `<Manufacturer>/<Range>/WebdynSun/`.
     """
-    p = Path(output_path).resolve()
-    if p.parent.name not in ("WebdynSunPM", "WebdynSun"):
+    ledger = version_ledger_path(output_path)
+    if ledger is None:
         return None
-    range_dir = p.parent.parent
+    range_dir = ledger.parent
     if not range_dir.parent.exists():
         return None
     return sync_versioning_for_range(range_dir, update_readme=False)

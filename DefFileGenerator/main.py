@@ -22,7 +22,7 @@ import re
 import sys
 import tempfile
 import threading
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import nullcontext
 from pathlib import Path
 from typing import Any
@@ -38,7 +38,13 @@ from DefFileGenerator.def_gen import (
     run_generator,
 )
 from DefFileGenerator.extractor import Extractor, is_delimited_text
-from DefFileGenerator.io_utils import paths_refer_to_same_file, staged_text_output
+from DefFileGenerator.io_utils import (
+    OutputPaths,
+    iter_definition_csvs,
+    paths_refer_to_same_file,
+    staged_text_output,
+    version_ledger_path,
+)
 
 ALLOWED_EXTENSIONS = frozenset(
     {".pdf", ".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".tsv", ".txt", ".xml", ".json"}
@@ -473,8 +479,6 @@ def audit_command(args: argparse.Namespace) -> None:
     elif os.path.isdir(target):
         fix_summary = {"tags_normalized": 0, "tags_inferred": 0, "duplicates_removed": 0}
         if do_fix:
-            from DefFileGenerator.io_utils import iter_definition_csvs
-
             for p in iter_definition_csvs(Path(target)):
                 s = auto_fix_definition_file(p)
                 for k, v in s.items():
@@ -553,6 +557,21 @@ def train_command(args: argparse.Namespace) -> None:
         logging.error(f"Definitions directory not found: {definitions_dir}")
         sys.exit(1)
 
+    if export_json and os.path.exists(export_json):
+        patterns = ["*.csv"]
+        if include_excel:
+            patterns.extend(["*.xls", "*.xlsx"])
+        if include_ini:
+            patterns.append("*.ini")
+        if include_xml:
+            patterns.append("*.xml")
+        sources = (
+            path
+            for pattern in patterns
+            for path in iter_definition_csvs(Path(definitions_dir), pattern)
+        )
+        OutputPaths(sources).reserve(export_json)
+
     knowledge = train_knowledge_from_definitions(
         directories=definitions_dir,
         force_retrain=True,
@@ -579,6 +598,90 @@ def train_command(args: argparse.Namespace) -> None:
         with staged_text_output(export_json) as f:
             json.dump(data, f, indent=2)
         logging.info(f"Exported learned dataset knowledge to {export_json}")
+
+
+def _plan_sunspec(
+    source: str | Path | None,
+    output: str | None,
+    *,
+    mode: str,
+    manufacturer: str | None,
+    model: str | None,
+    category: str | None,
+    base: int | None,
+    ports: int | None,
+    force: bool,
+    raw_text: str | None = None,
+    protected: tuple[str | None, ...] = (),
+    reserved: OutputPaths | None = None,
+) -> Callable[[], None] | None:
+    """Reserve secondary destinations before publishing the primary definition."""
+    if mode == "off":
+        return None
+
+    from DefFileGenerator.sunspec import SunSpecDefinitionGenerator, SunSpecRelevanceEvaluator
+
+    decision = SunSpecRelevanceEvaluator().evaluate(
+        source_path=source,
+        raw_text=raw_text,
+        cli_mode=mode,
+        manufacturer=manufacturer,
+        model=model,
+        category=category,
+        forced_base_address=base,
+        forced_ports=ports,
+    )
+    if not decision.should_generate:
+        logging.info("SunSpec generation skipped: %s", decision.reason)
+        return None
+
+    out_dir = Path(output).parent if output else Path("generated_definitions")
+    paths = reserved or OutputPaths(Path(p) for p in (source, output, *protected) if p)
+    for target in decision.targets:
+        paths.reserve(out_dir / (target.output_filename or target.get_default_filename()))
+
+    def publish() -> None:
+        generator = SunSpecDefinitionGenerator()
+        for target in decision.targets:
+            result = generator.generate(
+                target,
+                output_dir=out_dir,
+                pics_doc=decision.pics_doc,
+                force_overwrite=force,
+            )
+            if not result.is_valid:
+                raise ValueError(
+                    f"SunSpec validation rejected {result.output_path}: {result.issues}"
+                )
+            if result.register_count:
+                logging.info(
+                    "SunSpec definition generated: %s (%d registers)",
+                    result.output_path.name,
+                    result.register_count,
+                )
+
+    return publish
+
+
+def _conversion_sunspec(args: argparse.Namespace, output: str | None) -> Callable[[], None] | None:
+    if getattr(args, "template", False):
+        return None
+    return _plan_sunspec(
+        args.input_file,
+        output,
+        mode=getattr(args, "sunspec", "auto"),
+        manufacturer=args.manufacturer,
+        model=args.model,
+        category=getattr(args, "category", "Inverter"),
+        base=getattr(args, "sunspec_base", None),
+        ports=getattr(args, "sunspec_ports", None),
+        force=getattr(args, "force", False),
+        protected=(
+            getattr(args, "mapping", None),
+            getattr(args, "report", None),
+            getattr(args, "diagnostics", None),
+        ),
+    )
 
 
 def generate_command(args: argparse.Namespace) -> None:
@@ -626,6 +729,7 @@ def generate_command(args: argparse.Namespace) -> None:
         encoding=getattr(args, "encoding", "utf-8"),
         diagnostics=getattr(args, "events", None),
     )
+    publish_sunspec = _conversion_sunspec(args, output)
     if run_generator(config) is False:
         logging.error("Definition generation failed.")
         sys.exit(1)
@@ -637,48 +741,8 @@ def generate_command(args: argparse.Namespace) -> None:
         generate_single_definition_report(output, output_report_path=report_path)
         logging.info(f"Technical report generated: {report_path}")
 
-    sunspec_mode = getattr(args, "sunspec", "auto")
-    if sunspec_mode != "off" and not template and input_file:
-        try:
-            from DefFileGenerator.sunspec import (
-                SunSpecDefinitionGenerator,
-                SunSpecRelevanceEvaluator,
-            )
-
-            evaluator = SunSpecRelevanceEvaluator()
-            decision = evaluator.evaluate(
-                source_path=input_file,
-                cli_mode=sunspec_mode,
-                manufacturer=m_name,
-                model=m_model,
-                category=getattr(args, "category", "Inverter"),
-                forced_base_address=getattr(args, "sunspec_base", None),
-                forced_ports=getattr(args, "sunspec_ports", None),
-            )
-            if decision.should_generate:
-                ss_gen = SunSpecDefinitionGenerator()
-                out_dir = os.path.dirname(output) if output else "generated_definitions"
-                out_dir = out_dir if out_dir else "."
-                for target in decision.targets:
-                    res = ss_gen.generate(
-                        target,
-                        output_dir=out_dir,
-                        pics_doc=decision.pics_doc,
-                        force_overwrite=getattr(args, "force", False),
-                    )
-                    if res.is_valid:
-                        logging.info(
-                            f"SunSpec definition generated: {res.output_path.name} "
-                            f"({res.register_count} registers)"
-                        )
-                    else:
-                        logging.warning(
-                            f"SunSpec definition validation rejected {res.output_path.name}: {res.issues}"
-                        )
-            else:
-                logging.info(f"SunSpec generation skipped: {decision.reason}")
-        except Exception as ss_err:
-            logging.warning(f"SunSpec conditional generation encountered error: {ss_err}")
+    if publish_sunspec:
+        publish_sunspec()
 
 
 def run_command(args: argparse.Namespace) -> None:
@@ -737,6 +801,7 @@ def run_command(args: argparse.Namespace) -> None:
         encoding=getattr(args, "encoding", "utf-8"),
         diagnostics=getattr(args, "events", None),
     )
+    publish_sunspec = _conversion_sunspec(args, output_file)
     if run_generator(config, input_data=mapped_data) is False:
         logging.error("Definition generation failed.")
         sys.exit(1)
@@ -755,48 +820,8 @@ def run_command(args: argparse.Namespace) -> None:
             logging.error("Post-generation validation failed.")
             sys.exit(1)
 
-    sunspec_mode = getattr(args, "sunspec", "auto")
-    if sunspec_mode != "off" and not template and input_file:
-        try:
-            from DefFileGenerator.sunspec import (
-                SunSpecDefinitionGenerator,
-                SunSpecRelevanceEvaluator,
-            )
-
-            evaluator = SunSpecRelevanceEvaluator()
-            decision = evaluator.evaluate(
-                source_path=input_file,
-                cli_mode=sunspec_mode,
-                manufacturer=m_name,
-                model=m_model,
-                category=getattr(args, "category", "Inverter"),
-                forced_base_address=getattr(args, "sunspec_base", None),
-                forced_ports=getattr(args, "sunspec_ports", None),
-            )
-            if decision.should_generate:
-                ss_gen = SunSpecDefinitionGenerator()
-                out_dir = os.path.dirname(output_file) if output_file else "generated_definitions"
-                out_dir = out_dir if out_dir else "."
-                for target in decision.targets:
-                    res = ss_gen.generate(
-                        target,
-                        output_dir=out_dir,
-                        pics_doc=decision.pics_doc,
-                        force_overwrite=getattr(args, "force", False),
-                    )
-                    if res.is_valid:
-                        logging.info(
-                            f"SunSpec definition generated: {res.output_path.name} "
-                            f"({res.register_count} registers)"
-                        )
-                    else:
-                        logging.warning(
-                            f"SunSpec definition validation rejected {res.output_path.name}: {res.issues}"
-                        )
-            else:
-                logging.info(f"SunSpec generation skipped: {decision.reason}")
-        except Exception as ss_err:
-            logging.warning(f"SunSpec conditional generation encountered error: {ss_err}")
+    if publish_sunspec:
+        publish_sunspec()
 
 
 def _convert_single_doc(
@@ -811,6 +836,7 @@ def _convert_single_doc(
     sunspec: str = "auto",
     sunspec_base: int | None = None,
     sunspec_ports: int | None = None,
+    reserved: OutputPaths | None = None,
 ) -> tuple[bool, str, str | None, str]:
     """
     Process a single document within the batch conversion pipeline.
@@ -829,6 +855,9 @@ def _convert_single_doc(
 
     if paths_refer_to_same_file(str(doc), out_file):
         return False, doc.name, None, "Destination aliases the source document."
+    ledger = version_ledger_path(out_file)
+    if ledger and paths_refer_to_same_file(str(doc), str(ledger)):
+        return False, doc.name, None, "Version ledger aliases the source document."
     if os.path.exists(out_file) and not force:
         return False, doc.name, None, "Destination exists. Use --force to overwrite."
 
@@ -887,6 +916,18 @@ def _convert_single_doc(
                     None,
                     "Strict validation rejected definition." if strict else "Validation failed.",
                 )
+            publish_sunspec = _plan_sunspec(
+                doc,
+                out_file,
+                mode=sunspec,
+                manufacturer=mfg,
+                model=model,
+                category=category,
+                base=sunspec_base,
+                ports=sunspec_ports,
+                force=force,
+                reserved=reserved,
+            )
             if force:
                 os.replace(candidate, out_file)
             else:
@@ -900,39 +941,8 @@ def _convert_single_doc(
 
         with _VERSION_LOCK:
             sync_versioning_for_output(out_file)
-        if sunspec != "off":
-            try:
-                from DefFileGenerator.sunspec import (
-                    SunSpecDefinitionGenerator,
-                    SunSpecRelevanceEvaluator,
-                )
-
-                evaluator = SunSpecRelevanceEvaluator()
-                decision = evaluator.evaluate(
-                    source_path=doc,
-                    cli_mode=sunspec,
-                    manufacturer=mfg,
-                    model=model,
-                    category=category,
-                    forced_base_address=sunspec_base,
-                    forced_ports=sunspec_ports,
-                )
-                if decision.should_generate:
-                    ss_gen = SunSpecDefinitionGenerator()
-                    for target in decision.targets:
-                        res = ss_gen.generate(
-                            target,
-                            output_dir=output_dir,
-                            pics_doc=decision.pics_doc,
-                            force_overwrite=force,
-                        )
-                        if res.is_valid:
-                            logging.info(
-                                f"Batch generated SunSpec definition: {res.output_path.name} "
-                                f"({res.register_count} registers)"
-                            )
-            except Exception as ss_err:
-                logging.debug(f"Batch SunSpec conversion skipped: {ss_err}")
+        if publish_sunspec:
+            publish_sunspec()
 
         return True, doc.name, out_file, f"OK: {val_rep.register_count} registers"
     except Exception as e:
@@ -948,6 +958,8 @@ def batch_process_file(
     do_tag: bool = True,
     strict: bool = False,
     force: bool = False,
+    *,
+    _reserved: OutputPaths | None = None,
 ) -> dict[str, Any]:
     """
     Process a single document within the batch conversion pipeline, returning a result dict.
@@ -966,6 +978,7 @@ def batch_process_file(
         do_tag,
         strict,
         force,
+        reserved=_reserved,
     )
     status = (
         "success"
@@ -979,6 +992,36 @@ def batch_process_file(
         "detail": detail,
         "error": detail if not success and status != "skipped" else None,
     }
+
+
+def _batch_destinations(
+    files: list[Path],
+    output_dir: Path,
+    manufacturer: str | None,
+    report: str | Path | None,
+    consolidate: bool,
+) -> OutputPaths:
+    """Preflight both batch entry points before any worker can publish."""
+    paths = OutputPaths(files)
+    paths.reserve(report)
+    paths.reserve(version_ledger_path(output_dir / "definition.csv"))
+    if report and Path(report).exists():
+        OutputPaths(iter_definition_csvs(output_dir)).reserve(report)
+    root = output_dir.resolve()
+    names: set[str] = set()
+    for doc in files:
+        # Consolidation can relocate or remove any CSV already in the output tree.
+        if consolidate and (
+            doc.resolve().is_relative_to(root) or doc.parent.resolve().is_relative_to(root)
+        ):
+            raise ValueError(f"Ambiguous consolidation directory contains input: {doc}")
+        brand, model, _ = infer_metadata_from_filename(doc)
+        name = _get_default_output(manufacturer or brand, model)
+        if name.casefold() in names:
+            raise ValueError(f"Ambiguous batch destination for {doc}: {name}")
+        paths.reserve(output_dir / name)
+        names.add(name.casefold())
+    return paths
 
 
 def batch_command(args: argparse.Namespace) -> None:
@@ -1033,22 +1076,17 @@ def batch_command(args: argparse.Namespace) -> None:
         logging.error(f"No supported documentation files found in '{input_dir}'.")
         sys.exit(1)
 
-    destinations: dict[str, Path] = {}
-    inputs = {doc.resolve() for doc in supported_files}
-    for doc in supported_files:
-        brand, model, _ = infer_metadata_from_filename(doc)
-        target = Path(output_dir) / _get_default_output(mfg_override or brand, model)
-        key = target.name.casefold()
-        if (
-            key in destinations
-            or target.resolve() in inputs
-            or (report_path and paths_refer_to_same_file(str(target), report_path))
-        ):
-            logging.error("Ambiguous batch destination for %s: %s", doc, target)
-            sys.exit(1)
-        if report_path:
-            _guard_source_output(str(doc), report_path)
-        destinations[key] = doc
+    try:
+        reserved = _batch_destinations(
+            supported_files,
+            Path(output_dir),
+            mfg_override,
+            report_path,
+            getattr(args, "consolidate", False),
+        )
+    except ValueError as exc:
+        logging.error("%s", exc)
+        sys.exit(1)
 
     logging.info(
         f"Found {len(supported_files)} file(s) to process in '{input_dir}' "
@@ -1073,6 +1111,7 @@ def batch_command(args: argparse.Namespace) -> None:
             sunspec,
             sunspec_base,
             sunspec_ports,
+            reserved,
         )
 
     def results() -> Iterator[tuple[bool, str, str | None, str]]:
@@ -1204,6 +1243,19 @@ def discover_command(args: argparse.Namespace) -> None:
         logging.error(f"Output file already exists: '{output_path}'. Use --force to overwrite.")
         sys.exit(1)
 
+    publish_sunspec = _plan_sunspec(
+        doc_arg,
+        output_path,
+        mode=getattr(args, "sunspec", "auto"),
+        manufacturer=result.identity.manufacturer if result.identity else None,
+        model=result.identity.exact_model if result.identity else None,
+        category=result.model.category if result.model else None,
+        base=getattr(args, "sunspec_base", None),
+        ports=getattr(args, "sunspec_ports", None),
+        force=getattr(args, "force", False),
+        raw_text=result.evidence_report,
+        protected=(getattr(args, "report", None),),
+    )
     out_parent = os.path.dirname(os.path.abspath(output_path))
     if out_parent:
         os.makedirs(out_parent, exist_ok=True)
@@ -1224,48 +1276,8 @@ def discover_command(args: argparse.Namespace) -> None:
             f.write(result.evidence_report)
         logging.info(f"Cryptographic evidence ledger saved to: {report_path}")
 
-    sunspec_mode = getattr(args, "sunspec", "auto")
-    if sunspec_mode != "off":
-        try:
-            from DefFileGenerator.sunspec import (
-                SunSpecDefinitionGenerator,
-                SunSpecRelevanceEvaluator,
-            )
-
-            evaluator = SunSpecRelevanceEvaluator()
-            decision = evaluator.evaluate(
-                source_path=doc_arg,
-                raw_text=result.evidence_report if result else None,
-                cli_mode=sunspec_mode,
-                manufacturer=result.identity.manufacturer if result.identity else None,
-                model=result.identity.exact_model if result.identity else None,
-                category=result.model.category if result.model else None,
-                forced_base_address=getattr(args, "sunspec_base", None),
-                forced_ports=getattr(args, "sunspec_ports", None),
-            )
-            if decision.should_generate:
-                ss_gen = SunSpecDefinitionGenerator()
-                out_dir = os.path.dirname(output_path) if output_path else "."
-                out_dir = out_dir if out_dir else "."
-                for target in decision.targets:
-                    res = ss_gen.generate(
-                        target,
-                        output_dir=out_dir,
-                        pics_doc=decision.pics_doc,
-                        force_overwrite=getattr(args, "force", False),
-                    )
-                    if res.is_valid:
-                        logging.info(
-                            f"SunSpec definition discovered and certified [{res.register_count} registers] -> {res.output_path}"
-                        )
-                    else:
-                        logging.warning(
-                            f"SunSpec definition validation rejected {res.output_path.name}: {res.issues}"
-                        )
-            else:
-                logging.info(f"SunSpec discovery skipped: {decision.reason}")
-        except Exception as ss_err:
-            logging.debug(f"SunSpec discovery evaluation skipped: {ss_err}")
+    if publish_sunspec:
+        publish_sunspec()
 
 
 def report_command(args: argparse.Namespace) -> None:
@@ -1305,6 +1317,9 @@ def report_command(args: argparse.Namespace) -> None:
             logging.info(f"Structured metrics exported: {json_path}")
     elif os.path.isdir(target):
         out_report = output or os.path.join(target, "RAPPORT_TECHNIQUE_GENERATION.md")
+        paths = OutputPaths(iter_definition_csvs(Path(target)))
+        paths.reserve(out_report)
+        paths.reserve(json_path)
         generate_directory_technical_report(target, output_report_path=out_report)
         logging.info(f"Directory technical report generated: {out_report}")
         if json_path:
@@ -1457,10 +1472,12 @@ def duplicates_command(args: argparse.Namespace) -> None:
     if not target_path.is_dir():
         logging.error(f"Target directory not found: {target_path}")
         sys.exit(1)
+    report_out = getattr(args, "report_out", None)
+    if report_out and os.path.exists(report_out):
+        OutputPaths(iter_definition_csvs(target_path)).reserve(report_out)
     detector = DuplicateDetector(path)
     report = detector.scan()
 
-    report_out = getattr(args, "report_out", None)
     if report_out:
         md_content = detector.format_markdown_report(report)
         rep_parent = os.path.dirname(os.path.abspath(report_out))
@@ -1594,6 +1611,8 @@ def _run_cli(argv: list[str] | None = None) -> None:
         p.add_argument(
             "--sunspec-ports",
             type=int,
+            choices=range(65),
+            metavar="0..64",
             default=None,
             help="Explicit number of MPPT strings or DC ports for repeating models 160 / 714",
         )
@@ -2062,6 +2081,17 @@ def _run_cli(argv: list[str] | None = None) -> None:
         ):
             dest = _get_default_output(args.manufacturer, args.model)
         report = getattr(args, "report", None)
+        if dest and args.command in {"run", "generate"} and not args.template:
+            ledger = version_ledger_path(dest)
+            if ledger:
+                for path in (
+                    input_file,
+                    getattr(args, "mapping", None),
+                    dest,
+                    report,
+                    args.diagnostics,
+                ):
+                    _guard_source_output(path, str(ledger))
         for source in (input_file, getattr(args, "mapping", None)):
             for target in (dest, report, args.diagnostics):
                 _guard_source_output(source, target)
