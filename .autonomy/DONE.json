@@ -1,90 +1,95 @@
 {
   "mode": "clean-room",
-  "log": ".autonomy/logs/clean-room-1797325158473799900.log",
+  "log": ".autonomy/logs/clean-room-1797348015152408800.log",
   "status": "EXECUTED_PASS",
   "gates": [
     {
       "name": "Locked dependencies",
       "exit_code": 0,
-      "seconds": 22.97
+      "seconds": 21.62
     },
     {
       "name": "sdist to wheel",
       "exit_code": 0,
-      "seconds": 5.95
+      "seconds": 5.8
     },
     {
       "name": "Install wheel",
       "exit_code": 0,
-      "seconds": 0.61
+      "seconds": 0.52
     },
     {
       "name": "Dependency integrity",
       "exit_code": 0,
-      "seconds": 0.31
+      "seconds": 0.3
     },
     {
       "name": "Installed CLI",
       "exit_code": 0,
-      "seconds": 3.03
+      "seconds": 2.76
     },
     {
       "name": "Installed conversion",
       "exit_code": 0,
-      "seconds": 0.86
+      "seconds": 0.97
     },
     {
       "name": "Installed validation",
       "exit_code": 0,
-      "seconds": 0.69
+      "seconds": 0.75
     },
     {
       "name": "Virtual Modbus lab",
       "exit_code": 0,
-      "seconds": 3.38
+      "seconds": 2.83
     },
     {
       "name": "Documentation",
       "exit_code": 0,
-      "seconds": 4.23
+      "seconds": 3.7
+    },
+    {
+      "name": "Governance audit",
+      "exit_code": 0,
+      "seconds": 0.2
     },
     {
       "name": "Gatekeeper lint",
       "exit_code": 0,
-      "seconds": 0.34
+      "seconds": 0.19
     },
     {
       "name": "Full verification",
       "exit_code": 0,
-      "seconds": 585.59
+      "seconds": 572.14
     }
   ],
-  "commit": "46c6868bf9118577405bc02f763eba59fdfea09c",
-  "branch": "main",
-  "wheel_sha256": "2ee250b169bcf01d1a0a66848821bef59b7ae863cee74a9e519c1de83c73b50e",
+  "commit": "3d31f77ab3e14d01009376ca4c0ec018d1bfdb04",
+  "branch": "feat/codex-agent-team",
+  "wheel_sha256": "7adfbb766a29aedca47de6a8527eb94e23b37e3addb97a313f85d3aee8c46740",
   "checks": [
     {
       "name": "CLI Version",
       "passed": true,
-      "duration_s": 0.6410000000032596,
+      "duration_s": 0.6089999999967404,
       "detail": "PASS"
     },
     {
       "name": "Repo Hygiene",
       "passed": true,
-      "duration_s": 5.0,
+      "duration_s": 5.813000000023749,
       "detail": "PASS"
     },
     {
       "name": "Web DOM Parity",
       "passed": true,
-      "duration_s": 0.10899999999674037,
+      "duration_s": 0.125,
       "detail": "PASS"
     },
     {
       "name": "Frontend JS Contracts",
       "passed": true,
-      "duration_s": 0.25,
+      "duration_s": 0.2809999999590218,
       "detail": "PASS"
     },
     {
@@ -96,43 +101,43 @@
     {
       "name": "Ruff Format",
       "passed": true,
-      "duration_s": 0.1559999999590218,
+      "duration_s": 0.15600000001722947,
       "detail": "PASS"
     },
     {
       "name": "Mypy Typecheck",
       "passed": true,
-      "duration_s": 13.438000000023749,
+      "duration_s": 11.827999999979511,
       "detail": "PASS"
     },
     {
       "name": "Bandit Security",
       "passed": true,
-      "duration_s": 6.10899999999674,
+      "duration_s": 5.73399999999674,
       "detail": "PASS"
     },
     {
       "name": "UV Lock Check",
       "passed": true,
-      "duration_s": 0.35899999999674037,
+      "duration_s": 0.3130000000237487,
       "detail": "PASS"
     },
     {
       "name": "Production 5 Pillars",
       "passed": true,
-      "duration_s": 6.35999999998603,
+      "duration_s": 4.952999999979511,
       "detail": "PASS"
     },
     {
       "name": "Wheel Packaging",
       "passed": true,
-      "duration_s": 2.1709999999729916,
+      "duration_s": 1.797000000020489,
       "detail": "PASS (def_file_generator-0.5.0-py3-none-any.whl)"
     },
     {
       "name": "Pytest Full + Coverage",
       "passed": true,
-      "duration_s": 548.6880000000237,
+      "duration_s": 537.0469999999623,
       "detail": "PASS"
     }
   ],
@@ -147,17 +152,17 @@
     "test_adversarial_security": 8,
     "test_answer_drives_solargate": 6,
     "test_api_contracts": 8,
-    "test_audit_wave2_regressions": 13,
+    "test_audit_wave2_regressions": 15,
     "test_autonomous_hardening": 7,
     "test_batch_cli": 32,
     "test_batch_parser": 11,
     "test_bombs": 3,
-    "test_build_exe": 6,
+    "test_build_exe": 7,
     "test_carlogavazzi_definitions_suite": 9,
     "test_chint_dtsu666_json": 4,
     "test_clarity_and_efficiency": 9,
     "test_classic_definitions_suite": 7,
-    "test_cli": 29,
+    "test_cli": 30,
     "test_cli_deep": 33,
     "test_cli_discovery": 8,
     "test_cli_ergonomics": 14,
@@ -188,32 +193,32 @@
     "test_coverage_wave7": 11,
     "test_cyberpower_definitions": 5,
     "test_dataset_learning_and_audit": 15,
-    "test_def_gen": 79,
+    "test_def_gen": 83,
     "test_def_gen_edge": 83,
     "test_definition_version_control": 12,
     "test_definitions_library": 4,
     "test_definitions_redundancy": 10,
     "test_determinism": 2,
-    "test_dev_actions_and_workflows": 14,
+    "test_dev_actions_and_workflows": 16,
     "test_discovery_audit_regressions": 19,
     "test_discovery_fetcher_and_identity": 9,
     "test_discovery_pipeline_integration": 3,
     "test_discovery_source_detection": 9,
-    "test_discovery_unit": 36,
+    "test_discovery_unit": 38,
     "test_doc_to_webdyn": 19,
     "test_duplicate_detector": 9,
     "test_dyness_definitions": 14,
     "test_e2e_hardening": 26,
     "test_excel_modbus_extractor": 7,
     "test_extraction_contracts": 34,
-    "test_extractor": 84,
+    "test_extractor": 89,
     "test_extractor_deep": 35,
     "test_extractor_excel": 16,
     "test_extractor_xml": 34,
     "test_foxess_layout_validator": 5,
     "test_foxess_p3_h3_pro": 9,
     "test_fronius_definitions_suite": 3,
-    "test_gatekeeper": 7,
+    "test_gatekeeper": 26,
     "test_generate_webdyn_def": 19,
     "test_generation_contracts": 44,
     "test_goodwe_definitions_suite": 6,
@@ -223,7 +228,7 @@
     "test_huawei_generic_definition": 5,
     "test_integration": 2,
     "test_interface_contracts": 32,
-    "test_io_utils": 10,
+    "test_io_utils": 11,
     "test_kaco_definitions_suite": 5,
     "test_knowledge_miner_coverage": 15,
     "test_live_web": 5,
@@ -255,9 +260,9 @@
     "test_solplanet_ailogger": 6,
     "test_source_fixes_deep": 4,
     "test_sungrow_definitions_suite": 4,
-    "test_sunpm_tags": 12,
+    "test_sunpm_tags": 15,
     "test_sunspec_engine": 46,
-    "test_sunspec_pics_unit": 7,
+    "test_sunspec_pics_unit": 16,
     "test_surgical_hardening": 9,
     "test_swarm_adversarial_fuzzing": 25,
     "test_template": 2,
@@ -266,9 +271,9 @@
     "test_validate": 7,
     "test_validation": 8,
     "test_validation_detailed": 7,
-    "test_vendor_base_engine": 4,
+    "test_vendor_base_engine": 5,
     "test_version_consistency": 3,
-    "test_versioning": 7,
+    "test_versioning": 8,
     "test_virtual_modbus": 4,
     "test_wave10_hardening": 5,
     "test_wave11_hardening": 3,
@@ -277,7 +282,7 @@
     "test_wave8_hardening": 9,
     "test_wave9_hardening": 6,
     "test_web": 13,
-    "test_web_api": 52,
+    "test_web_api": 53,
     "test_web_catalog_cache": 14,
     "test_web_complete_harmony": 13,
     "test_web_complete_lifecycle": 14,
@@ -288,29 +293,29 @@
     "test_web_extended": 23,
     "test_web_pillars_and_features": 5,
     "test_web_wiring_and_bundle": 7,
-    "test_webdynsun_ini": 56,
+    "test_webdynsun_ini": 59,
     "test_x7_definitions": 8,
     "virtual_lab": 5
   },
-  "passed": 3909,
-  "skipped": 9,
+  "passed": 3964,
+  "skipped": 10,
   "failed_tests": [],
   "coverage": {
-    "covered_lines": 13823,
-    "num_statements": 16238,
-    "percent_covered": 82.54263700112544,
+    "covered_lines": 14143,
+    "num_statements": 16610,
+    "percent_covered": 82.51591005515486,
     "percent_covered_display": "83",
-    "missing_lines": 2415,
-    "excluded_lines": 0,
-    "percent_statements_covered": 85.12747875354107,
+    "missing_lines": 2467,
+    "excluded_lines": 2,
+    "percent_statements_covered": 85.1475015051174,
     "percent_statements_covered_display": "85",
-    "num_branches": 6864,
-    "num_partial_branches": 878,
-    "covered_branches": 5246,
-    "missing_branches": 1618,
-    "percent_branches_covered": 76.42773892773893,
+    "num_branches": 6960,
+    "num_partial_branches": 902,
+    "covered_branches": 5306,
+    "missing_branches": 1654,
+    "percent_branches_covered": 76.23563218390805,
     "percent_branches_covered_display": "76"
   },
   "failures": [],
-  "timestamp": "2026-12-15T09:09:53.020568+00:00"
+  "timestamp": "2026-12-15T15:30:34.572325+00:00"
 }
