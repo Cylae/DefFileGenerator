@@ -275,8 +275,11 @@ Execute the following commands:
 # Upgrade pip to the latest release
 python -m pip install --upgrade pip
 
-# Install DefFileGenerator with both CLI and Windows Desktop GUI
+# Install the CLI alone on a headless system
 python -m pip install -e .
+
+# Install the themed Windows desktop application (requires Python with Tk)
+python -m pip install -e ".[gui]"
 
 # (Optional) If you also want the browser-based Web interface:
 python -m pip install -e ".[web]"
@@ -285,7 +288,7 @@ python -m pip install -e ".[web]"
 *Or using modern `uv` (recommended for ultra-fast setup):*
 ```powershell
 uv venv .venv
-uv pip install -e ".[dev,web]"
+uv pip install -e ".[dev,web,gui]"
 
 # Optional: configure repo Git hooks and verify repository hygiene
 .\scripts\bootstrap.ps1

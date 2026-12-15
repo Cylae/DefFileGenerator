@@ -142,5 +142,17 @@ class TestPackagingAndEntrypoints(unittest.TestCase):
             )
 
 
+def test_cli_install_keeps_desktop_dependencies_optional():
+    import tomllib
+    from pathlib import Path
+
+    project = tomllib.loads((Path(REPO_ROOT) / "pyproject.toml").read_text(encoding="utf-8"))[
+        "project"
+    ]
+    for name in ("customtkinter", "darkdetect"):
+        assert not any(dep.startswith(name) for dep in project["dependencies"])
+        assert any(dep.startswith(name) for dep in project["optional-dependencies"]["gui"])
+
+
 if __name__ == "__main__":
     unittest.main()

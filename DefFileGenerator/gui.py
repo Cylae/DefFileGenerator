@@ -36,9 +36,10 @@ from DefFileGenerator.def_gen import (
     Generator,
     GeneratorConfig,
     ValidationReport,
+    peek_generator,
     run_generator,
 )
-from DefFileGenerator.extractor import Extractor, peek_generator
+from DefFileGenerator.extractor import Extractor
 from DefFileGenerator.io_utils import (
     definition_preview,
     paths_refer_to_same_file,
@@ -48,7 +49,7 @@ from DefFileGenerator.io_utils import (
 # Optional CustomTkinter import
 HAS_CUSTOMTKINTER = False
 try:
-    import customtkinter as ctk  # type: ignore[import-untyped, import-not-found]
+    import customtkinter as ctk
 
     HAS_CUSTOMTKINTER = True
 except ImportError:
@@ -57,7 +58,7 @@ except ImportError:
 # Optional openpyxl import for Excel inspection
 HAS_OPENPYXL = False
 try:
-    import openpyxl  # type: ignore[import-untyped, import-not-found]
+    import openpyxl
 
     HAS_OPENPYXL = True
 except ImportError:
@@ -515,7 +516,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
 class QueueLogHandler(logging.Handler):
     """Thread-safe logging handler routing records into a queue for UI display."""
 
-    def __init__(self, log_queue: queue.Queue):
+    def __init__(self, log_queue: queue.Queue[tuple[str, str]]):
         super().__init__()
         self.log_queue = log_queue
 
@@ -1818,7 +1819,7 @@ class DefFileGenApp:
         if self.last_generated_file and os.path.exists(self.last_generated_file):
             try:
                 if sys.platform == "win32":
-                    os.startfile(self.last_generated_file)  # type: ignore[attr-defined] # nosec: B606
+                    os.startfile(self.last_generated_file)  # nosec: B606
                 elif sys.platform == "darwin":
                     subprocess.run(["/usr/bin/open", self.last_generated_file], check=False)  # nosec: B603
                 else:
@@ -1833,7 +1834,7 @@ class DefFileGenApp:
             folder = os.path.dirname(os.path.abspath(self.last_generated_file))
             try:
                 if sys.platform == "win32":
-                    os.startfile(folder)  # type: ignore[attr-defined] # nosec: B606
+                    os.startfile(folder)  # nosec: B606
                 elif sys.platform == "darwin":
                     subprocess.run(["/usr/bin/open", folder], check=False)  # nosec: B603
                 else:

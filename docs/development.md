@@ -23,7 +23,7 @@ source .venv/bin/activate  # On Windows: .\.venv\Scripts\Activate.ps1
 
 # 2. Install editable package with dev, web, and build extras
 pip install --upgrade pip
-pip install -e ".[dev,web,build]"
+pip install -e ".[dev,web,gui,build]"
 ```
 
 ---
@@ -47,7 +47,7 @@ All code modifications must pass the established quality gates with zero errors 
 
 ### Reproducible dependency installation
 
-The checked-in `uv.lock` records the resolved dependency versions. Use `uv sync --frozen --extra dev --extra web` to reproduce that environment, then run checks with `uv run --frozen`. The `build` extra adds PyInstaller for Windows executables.
+The checked-in `uv.lock` records the resolved dependency versions. Use `uv sync --frozen --extra dev --extra web` to reproduce that environment, then run checks with `uv run --frozen`. The `build` extra adds PyInstaller. Include `--extra gui` when building the themed desktop executable. The base CLI and the `web` extra work without CustomTkinter or darkdetect. Running the desktop command still requires Tk and uses standard Tk widgets when the `gui` extra is absent.
 
 When the operating-system temporary directory is unavailable, use a writable workspace directory with `pytest --basetemp=work/pytest-temp`. Pytest deletes that directory before use, so choose a dedicated disposable path.
 

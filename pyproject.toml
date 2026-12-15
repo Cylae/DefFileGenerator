@@ -12,8 +12,6 @@ license = "MIT"
 authors = [{name = "Cylae"}]
 dependencies = [
   "anyio>=4",
-  "customtkinter>=6.0",
-  "darkdetect>=0.8",
   "defusedxml>=0.7",
   "httpx>=0.27",
   "lxml>=4.9",
@@ -93,6 +91,12 @@ module = [
   "DefFileGenerator.def_gen",
   "DefFileGenerator.duplicate_detector",
   "DefFileGenerator.io_utils",
+  "DefFileGenerator.gui",
+  "DefFileGenerator.knowledge_miner",
+  "DefFileGenerator.pdf_parser",
+  "DefFileGenerator.version_manager",
+  "web",
+  "web.*",
   "DefFileGenerator.main",
   "DefFileGenerator.production_governor",
   "DefFileGenerator.project_layout",
