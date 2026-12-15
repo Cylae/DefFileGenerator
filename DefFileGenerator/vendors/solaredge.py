@@ -23,75 +23,25 @@ from __future__ import annotations
 
 import csv
 import math
-import os
-import re
-from dataclasses import dataclass
 from pathlib import Path
 
 from DefFileGenerator.def_gen import Generator
-from DefFileGenerator.io_utils import find_definition_file, staged_text_output
+from DefFileGenerator.vendors._base import (
+    BaseSearchVendorEngine,
+)
+from DefFileGenerator.vendors._base import (
+    ModbusRegisterDef as ModbusRegisterDef,
+)
 
 
-@dataclass(frozen=True)
-class ModbusRegisterDef:
-    """Specification of a Modbus register for a Webdyn definition file."""
-
-    fc: str
-    address: str
-    data_type: str
-    reserved: str
-    name: str
-    tag: str
-    coef_a: str
-    coef_b: str
-    unit: str
-    action: str
-
-
-class SolarEdgeDefinitionsEngine:
+class SolarEdgeDefinitionsEngine(BaseSearchVendorEngine):
     """Master engine for compiling certified SolarEdge equipment definitions."""
 
     MANUFACTURER: str = "SolarEdge"
-    PROTOCOL: str = "Modbus"
+    NETWORK_SHARE_SUBDIR: str = "SolarEdge"
+    CLEAN_RESERVED_CELL: bool = True
     VALID_FUNCTION_CODES = frozenset({"1", "2", "3", "4"})
     VALID_ACTION_CODES = frozenset({"0", "1", "2", "4", "6", "7", "8", "9", "10"})
-
-    @classmethod
-    def clean_cell(cls, val: str) -> str:
-        s = str(val).replace("\r", " ").replace("\n", " ").replace(";", " - ")
-        return re.sub(r"\s+", " ", s).strip()
-
-    @classmethod
-    def format_row(cls, index: int, reg: ModbusRegisterDef) -> str:
-        """Format a single register definition into an 11-column semicolon row."""
-        return (
-            f"{index};{reg.fc};{reg.address};{reg.data_type};{cls.clean_cell(reg.reserved)};"
-            f"{cls.clean_cell(reg.name)};{cls.clean_cell(reg.tag)};{cls.clean_cell(reg.coef_a)};"
-            f"{cls.clean_cell(reg.coef_b)};{cls.clean_cell(reg.unit)};{cls.clean_cell(reg.action)}"
-        )
-
-    @classmethod
-    def format_header(cls, category: str, model: str) -> str:
-        """Format the 11-column header for a Webdyn Modbus definition file."""
-        return f"{cls.PROTOCOL};{category};{cls.MANUFACTURER};{model};;;;;;;"
-
-    @classmethod
-    def write_definition_file(
-        cls,
-        output_path: Path,
-        category: str,
-        model: str,
-        registers: list[ModbusRegisterDef],
-    ) -> None:
-        """Write a definition file strictly adhering to the 5 Webdyn Pillars."""
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        lines = [cls.format_header(category, model)]
-        for idx, reg in enumerate(registers, 1):
-            lines.append(cls.format_row(idx, reg))
-
-        content = "\r\n".join(lines) + "\r\n"
-        with staged_text_output(str(output_path)) as output:
-            output.write(content)
 
     @classmethod
     def load_source_csv(cls, source_path: Path) -> list[ModbusRegisterDef]:
@@ -121,12 +71,6 @@ class SolarEdgeDefinitionsEngine:
                 unit = row[9] if row[9] not in ("None", "/", "-") else ""
                 action = row[10]
 
-                def _is_num(val: str) -> bool:
-                    try:
-                        return math.isfinite(float(val))
-                    except ValueError:
-                        return False
-
                 if fc not in cls.VALID_FUNCTION_CODES:
                     raise ValueError(
                         f"SolarEdge source line {line_number} has invalid function code {fc!r}"
@@ -143,7 +87,9 @@ class SolarEdgeDefinitionsEngine:
                     raise ValueError(
                         f"SolarEdge source line {line_number} has invalid action code {action!r}"
                     )
-                if not _is_num(raw_coef_a) or not _is_num(raw_coef_b):
+                if not (cls._is_numeric(raw_coef_a) and math.isfinite(float(raw_coef_a))) or not (
+                    cls._is_numeric(raw_coef_b) and math.isfinite(float(raw_coef_b))
+                ):
                     raise ValueError(
                         f"SolarEdge source line {line_number} has non-numeric coefficients or non-finite values"
                     )
@@ -167,33 +113,6 @@ class SolarEdgeDefinitionsEngine:
         if not regs:
             raise ValueError(f"SolarEdge source contains no registers: {source_path}")
         return regs
-
-    @classmethod
-    def _find_source(cls, repo_root: Path, filename: str) -> Path | None:
-        """Find source CSV file searching across standard project search paths."""
-        for sub in ("tagged_definitions", "Definitions", "production", "Definitions/Classic"):
-            cand = find_definition_file(repo_root / sub, filename)
-            if cand.is_file():
-                return cand
-        if repo_root.is_dir():
-            for dirpath, dirs, files in os.walk(repo_root):
-                dirs[:] = sorted(
-                    d for d in dirs if d not in ("sources", ".git", ".venv", ".worktrees")
-                )
-                if filename in files:
-                    cand = Path(dirpath) / filename
-                    if cand.is_file():
-                        return cand
-        from DefFileGenerator.range_consolidator import resolve_consolidated_source
-
-        consolidated = resolve_consolidated_source(repo_root, filename)
-        if consolidated is not None:
-            return consolidated
-        if os.environ.get("ENABLE_NETWORK_SHARE_TESTS") == "1":
-            net_path = Path(r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers\SolarEdge") / filename
-            if net_path.exists():
-                return net_path
-        return None
 
     def get_model_definitions(
         self, repo_root: Path

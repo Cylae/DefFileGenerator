@@ -25,40 +25,21 @@ Strictly enforces:
 from __future__ import annotations
 
 from collections.abc import Sequence
-from dataclasses import dataclass
 from pathlib import Path
 
-
-@dataclass(frozen=True)
-class ModbusRegisterDef:
-    """Specification of a Modbus register for a Webdyn definition file."""
-
-    fc: str
-    address: str
-    data_type: str
-    reserved: str
-    name: str
-    tag: str
-    coef_a: str
-    coef_b: str
-    unit: str
-    action: str
+from DefFileGenerator.vendors._base import (
+    BaseVendorDefinitionsEngine,
+)
+from DefFileGenerator.vendors._base import (
+    ModbusRegisterDef as ModbusRegisterDef,
+)
 
 
-class CarloGavazziDefinitionsEngine:
+class CarloGavazziDefinitionsEngine(BaseVendorDefinitionsEngine):
     """Master engine for compiling certified Carlo Gavazzi energy meter definitions."""
 
     MANUFACTURER: str = "CarloGavazzi"
     DEVICE_TYPE: str = "Meter"
-    PROTOCOL: str = "Modbus"
-
-    @classmethod
-    def format_row(cls, index: int, reg: ModbusRegisterDef) -> str:
-        """Format a single register definition into an 11-column semicolon row."""
-        return (
-            f"{index};{reg.fc};{reg.address};{reg.data_type};{reg.reserved};"
-            f"{reg.name};{reg.tag};{reg.coef_a};{reg.coef_b};{reg.unit};{reg.action}"
-        )
 
     @classmethod
     def format_header(cls, model: str) -> str:
@@ -73,13 +54,10 @@ class CarloGavazziDefinitionsEngine:
         registers: Sequence[ModbusRegisterDef],
     ) -> None:
         """Write a definition file strictly adhering to the 5 Webdyn Pillars."""
-        output_path.parent.mkdir(parents=True, exist_ok=True)
         lines = [cls.format_header(model)]
         for idx, reg in enumerate(registers, 1):
             lines.append(cls.format_row(idx, reg))
-
-        content = "\r\n".join(lines) + "\r\n"
-        output_path.write_bytes(content.encode("utf-8"))
+        cls._write_lines(output_path, lines)
 
     # =========================================================================
     # 1. EM210 & EM210_MV (1-based Modicom addressing, exact 115 registers)
