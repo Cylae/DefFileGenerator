@@ -6,9 +6,9 @@ import argparse
 import hashlib
 import io
 import json
+import re
 import sys
 import zipfile
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -40,9 +40,6 @@ def _seed_int(seed: int, index: int, salt: str, modulo: int) -> int:
 
 def _write_xlsx(path: Path, variant: int, token: str) -> None:
     wb = Workbook()
-    fixed_dt = datetime(2026, 1, 1, 0, 0, 0, tzinfo=UTC).replace(tzinfo=None)
-    wb.properties.created = fixed_dt
-    wb.properties.modified = fixed_dt
     ws = wb.active
     if ws is None:
         raise RuntimeError("Workbook missing active worksheet")
@@ -63,9 +60,16 @@ def _write_xlsx(path: Path, variant: int, token: str) -> None:
         zipfile.ZipFile(out_buf, "w", compression=zipfile.ZIP_DEFLATED) as zout,
     ):
         for info in sorted(zin.infolist(), key=lambda entry: entry.filename):
+            raw = zin.read(info.filename)
+            if info.filename == "docProps/core.xml":
+                raw = re.sub(
+                    rb"<dcterms:(created|modified)([^>]*)>[^<]*</dcterms:\1>",
+                    rb"<dcterms:\1\2>2026-01-01T00:00:00Z</dcterms:\1>",
+                    raw,
+                )
             fixed_info = zipfile.ZipInfo(info.filename, date_time=(2026, 1, 1, 0, 0, 0))
             fixed_info.compress_type = zipfile.ZIP_DEFLATED
-            zout.writestr(fixed_info, zin.read(info.filename))
+            zout.writestr(fixed_info, raw)
     path.write_bytes(out_buf.getvalue())
 
 
