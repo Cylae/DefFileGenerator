@@ -361,3 +361,98 @@ def test_library_path_containment_rejects_escape_paths(tmp_path: Path) -> None:
         with pytest.raises(HTTPException) as exc_info:
             helper(outside_csv)
         assert exc_info.value.status_code == 400
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"profile": "unrecognized"},
+        {"profile": "typo700"},
+        {"topology": "other"},
+        {"category": "MeteringTypo"},
+        {"model_ids": [1, 99999, 701]},
+        {"model_ids": [701, 1]},
+        {"model_ids": [1, 103], "profile": "DER700"},
+        {"model_ids": [1, 701], "profile": "Legacy"},
+        {"model_ids": [1, 101, 103], "profile": "Legacy"},
+    ],
+)
+def test_sunspec_no_silent_substitution(fields):
+    with TestClient(app) as client:
+        response = client.post("/api/sunspec/generate", json=fields)
+    assert response.status_code == 400
+    assert "csv_content" not in response.json()
+
+
+def test_sunspec_explicit_zero_and_invalid_mode():
+    with TestClient(app) as client:
+        response = client.post("/api/sunspec/evaluate", data={"mode": "force", "base_address": 0})
+        assert response.status_code == 200
+        assert response.json()["targets"][0]["base_address"] == 0
+        assert client.post("/api/sunspec/evaluate", data={"mode": "typo"}).status_code == 400
+        response = client.post(
+            "/api/sunspec/generate",
+            json={
+                "profile": "Legacy",
+                "topology": "1phase",
+                "base_address": 0,
+            },
+        )
+        assert response.status_code == 200
+        content = response.json()["csv_content"]
+        assert ";2;U16;;SunSpec Model 1 ID;" in content
+        assert "SunSpec Model 101 ID" in content
+        assert "SunSpec Model 103 ID" not in content
+
+
+@pytest.mark.parametrize("endpoint", ["convert", "definition/revalidate"])
+def test_failed_tagging_cannot_return_success(endpoint):
+    with (
+        TestClient(app) as client,
+        patch(
+            "DefFileGenerator.knowledge_miner.enrich_definition_file",
+            side_effect=OSError("private path"),
+        ),
+    ):
+        if endpoint == "convert":
+            res = client.post(
+                "/api/convert", files={"file": ("map.csv", b"Address,Name,Type\n0,Power,U16\n")}
+            )
+        else:
+            res = client.post(
+                "/api/definition/revalidate",
+                json={
+                    "filename": "INV_Lab_Test.csv",
+                    "registers": [{"name": "Power", "address": 0}],
+                },
+            )
+    assert res.status_code == 400
+    assert "private path" not in res.text
+    assert "csv_content" not in res.json()
+
+
+@pytest.mark.parametrize("failure", ["invalid", "exception"])
+@pytest.mark.parametrize("endpoint", ["convert", "sunspec/generate"])
+def test_failed_sunspec_cannot_return_success(failure, endpoint, tmp_path):
+    with (
+        TestClient(app) as client,
+        patch("DefFileGenerator.sunspec.SunSpecDefinitionGenerator.generate") as generate,
+    ):
+        if failure == "invalid":
+            generate.return_value.is_valid = False
+            generate.return_value.output_path = tmp_path / "invalid.csv"
+            generate.return_value.output_path.write_text("invalid", encoding="utf-8")
+        else:
+            generate.side_effect = OSError("private path")
+        if endpoint == "convert":
+            res = client.post(
+                "/api/convert",
+                files={"file": ("map.csv", b"Address,Name,Type\n0,Power,U16\n")},
+                data={"sunspec_mode": "force"},
+            )
+        else:
+            res = client.post("/api/sunspec/generate", json={})
+    assert generate.called
+    assert res.status_code == 400
+    assert "private path" not in res.text
+    assert "csv_content" not in res.json()

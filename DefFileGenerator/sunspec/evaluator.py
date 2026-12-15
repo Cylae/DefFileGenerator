@@ -123,7 +123,7 @@ class SunSpecRelevanceEvaluator:
             manufacturer: Manufacturer override.
             model: Equipment model override.
             category: Equipment category override ("Inverter", "Meter", "Battery").
-            forced_base_address: Force Base 40000 or 40001.
+            forced_base_address: Override the Modbus base address, including zero.
             forced_ports: Force number of MPPT strings or DC ports.
 
         Returns:
@@ -573,7 +573,7 @@ class SunSpecRelevanceEvaluator:
             manufacturer=manufacturer or "Generic",
             model_name=model or "Device",
             category=category or "Inverter",
-            base_address=forced_base_address or BASE_ADDRESS_0,
+            base_address=forced_base_address if forced_base_address is not None else BASE_ADDRESS_0,
         )
         for mid in models:
             from DefFileGenerator.sunspec.models_registry import get_sunspec_model
@@ -612,7 +612,9 @@ class SunSpecRelevanceEvaluator:
         mdl = model or (pics_doc.model_name if pics_doc else None) or "SunSpec-Device"
         cat = category or (pics_doc.category if pics_doc else None) or "Inverter"
         base_addr = (
-            forced_base_address or (pics_doc.base_address if pics_doc else None) or BASE_ADDRESS_0
+            forced_base_address
+            if forced_base_address is not None
+            else (pics_doc.base_address if pics_doc else BASE_ADDRESS_0)
         )
         l_common = pics_doc.common_model_length if pics_doc else COMMON_MODEL_LEN_STANDARD
 

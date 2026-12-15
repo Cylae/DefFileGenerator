@@ -18,7 +18,7 @@ import sys
 import tempfile
 import threading
 import zipfile
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable, Coroutine
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from itertools import islice
@@ -47,12 +47,16 @@ from DefFileGenerator.def_gen import (  # noqa: E402
     Generator,
     GeneratorConfig,
     ValidationReport,
+    peek_generator,
     run_generator,
 )
 from DefFileGenerator.discovery.models import ExportTarget  # noqa: E402
-from DefFileGenerator.extractor import Extractor, peek_generator  # noqa: E402
+from DefFileGenerator.extractor import Extractor  # noqa: E402
 from DefFileGenerator.io_utils import definition_preview, iter_definition_csvs  # noqa: E402
 from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
+from DefFileGenerator.sunspec import SunSpecGenerationResult  # noqa: E402
+from DefFileGenerator.version_manager import DefinitionVersionControl  # noqa: E402
+from web.sunspec import SunSpecGenerateRequest  # noqa: E402
 
 logger = logging.getLogger("DefFileGenerator.web")
 
@@ -242,10 +246,10 @@ class BrowserSecurityMiddleware:
 class UploadRoute(APIRoute):
     """Apply file-count limits before FastAPI parses the same cached form."""
 
-    def get_route_handler(self):
+    def get_route_handler(self) -> Callable[[Request], Coroutine[Any, Any, Response]]:
         original_handler = super().get_route_handler()
 
-        async def handler(request: Request):
+        async def handler(request: Request) -> Response:
             if request.method == "POST" and request.url.path in UPLOAD_PATHS:
                 try:
                     await request.form(max_files=1, max_fields=10)
@@ -418,18 +422,6 @@ class SunSpecEvaluateResponse(BaseModel):
     detected_models: list[int] = []
     detected_profiles: list[str] = []
     targets: list[SunSpecTargetItem] = []
-
-
-class SunSpecGenerateRequest(BaseModel):
-    manufacturer: str = "Generic"
-    model: str = "SunSpec"
-    category: str = "Inverter"
-    base_address: StrictInt = 40000
-    common_model_len: StrictInt = 65
-    profile: str = "DER700"
-    topology: str = "ThreePhase"
-    model_ids: list[StrictInt] = []
-    mppt_ports: StrictInt = 0
 
 
 class SunSpecGenerateResponse(BaseModel):
@@ -886,6 +878,13 @@ async def convert_file(
         return ConvertResponse(**result)
 
 
+def _read_sunspec_output(result: SunSpecGenerationResult) -> str:
+    if not result.is_valid or not result.output_path.is_file():
+        raise HTTPException(400, "SunSpec generation produced no valid output.")
+    with result.output_path.open(encoding="utf-8-sig", newline="") as stream:
+        return stream.read()
+
+
 def _convert_document(
     input_path: str,
     output_path: str,
@@ -1000,8 +999,9 @@ def _convert_document(
             from DefFileGenerator.knowledge_miner import enrich_definition_file
 
             enrich_definition_file(output_path, output_path, equipment_type=category)
-        except Exception as e:
-            logger.warning("Auto-tagging warning for %s: %s", safe_filename, e)
+        except Exception:
+            logger.exception("Auto-tagging failed for %s", safe_filename)
+            raise HTTPException(400, "Failed to enrich definition with canonical tags.") from None
 
     try:
         report = Generator().validate_csv_detailed(output_path, strict=True)
@@ -1051,11 +1051,7 @@ def _convert_document(
             )
 
             evaluator = SunSpecRelevanceEvaluator()
-            mode_enum = (
-                SunSpecCliMode(sunspec_mode.lower())
-                if sunspec_mode in ("auto", "force", "off")
-                else SunSpecCliMode.AUTO
-            )
+            mode_enum = SunSpecCliMode(sunspec_mode)
             decision = evaluator.evaluate(
                 source_path=input_path,
                 raw_text=None,
@@ -1068,6 +1064,8 @@ def _convert_document(
                 forced_ports=sunspec_ports if sunspec_ports > 0 else None,
             )
             sunspec_reason = decision.reason
+            if decision.should_generate and not decision.targets:
+                raise HTTPException(400, "SunSpec evaluation produced no targets.")
             if decision.should_generate:
                 generator = SunSpecDefinitionGenerator()
                 out_dir = os.path.dirname(output_path)
@@ -1078,24 +1076,24 @@ def _convert_document(
                         pics_doc=decision.pics_doc,
                         force_overwrite=True,
                     )
-                    if gen_res.is_valid and gen_res.output_path.exists():
-                        with open(gen_res.output_path, encoding="utf-8-sig", newline="") as sf:
-                            s_content = sf.read()
-                        s_preview = definition_preview(s_content, limit=200)
-                        sunspec_files.append(
-                            {
-                                "filename": gen_res.output_path.name,
-                                "register_count": gen_res.register_count,
-                                "is_valid": gen_res.is_valid,
-                                "preview": s_preview,
-                                "csv_content": s_content,
-                                "profile": tgt.profile.value,
-                                "topology": tgt.topology.value,
-                            }
-                        )
-        except Exception as e:
-            logger.warning("SunSpec conditional generation evaluation error: %s", e)
-            sunspec_reason = f"SunSpec evaluation exception: {e}"
+                    s_content = _read_sunspec_output(gen_res)
+                    s_preview = definition_preview(s_content, limit=200)
+                    sunspec_files.append(
+                        {
+                            "filename": gen_res.output_path.name,
+                            "register_count": gen_res.register_count,
+                            "is_valid": gen_res.is_valid,
+                            "preview": s_preview,
+                            "csv_content": s_content,
+                            "profile": tgt.profile.value,
+                            "topology": tgt.topology.value,
+                        }
+                    )
+        except HTTPException:
+            raise
+        except Exception:
+            logger.exception("SunSpec evaluation or generation failed for %s", safe_filename)
+            raise HTTPException(400, "SunSpec evaluation or generation failed.") from None
 
     return {
         "success": True,
@@ -2141,8 +2139,11 @@ def revalidate_definition(
                 )
                 with open(temp_file_real, encoding="utf-8-sig", newline="") as f:
                     csv_content = f.read()
-            except Exception as e:
-                logger.warning("Auto-tagging during revalidation error: %s", e)
+            except Exception:
+                logger.exception("Auto-tagging during revalidation failed")
+                raise HTTPException(
+                    400, "Failed to enrich definition with canonical tags."
+                ) from None
 
         from DefFileGenerator.production_governor import verify_file_pillars
 
@@ -2184,6 +2185,10 @@ async def sunspec_evaluate(
     input_path = None
     raw_text = query.strip() if query.strip() else None
 
+    try:
+        mode_enum = SunSpecCliMode(mode.lower())
+    except ValueError:
+        raise HTTPException(400, "Invalid SunSpec mode.") from None
     if not (0 <= base_address <= 65535):
         raise HTTPException(status_code=400, detail="base_address must be between 0 and 65535.")
     if not (0 <= mppt_ports <= 64):
@@ -2195,11 +2200,6 @@ async def sunspec_evaluate(
             input_path = os.path.join(temp_dir, safe_name)
             await _save_upload(file, input_path)
 
-        mode_enum = (
-            SunSpecCliMode(mode.lower())
-            if mode in ("auto", "force", "off")
-            else SunSpecCliMode.AUTO
-        )
         decision = await run_in_threadpool(
             evaluator.evaluate,
             source_path=input_path,
@@ -2243,107 +2243,16 @@ async def sunspec_evaluate(
 @app.post("/api/sunspec/generate", response_model=SunSpecGenerateResponse)
 def sunspec_generate(payload: SunSpecGenerateRequest) -> SunSpecGenerateResponse:
     """Generates a certified 5-Pillars WebdynSunPM definition from SunSpec models."""
-    from DefFileGenerator.sunspec import (
-        SunSpecDefinitionGenerator,
-        SunSpecGenerationTarget,
-        SunSpecProfileGeneration,
-        SunSpecTopology,
-    )
+    from DefFileGenerator.sunspec import SunSpecDefinitionGenerator
 
-    prefix_map = {"Inverter": "INV", "Meter": "MET", "Battery": "BAT"}
-    if (
-        len(set(payload.model_ids)) != len(payload.model_ids)
-        or not 0 <= payload.base_address <= 65535
-        or not 0 <= payload.mppt_ports <= 64
-    ):
-        raise HTTPException(400, "Invalid SunSpec parameters")
-    prefix = prefix_map.get(payload.category, "INV")
-
-    def _normalize_enum_key(raw: str) -> str:
-        return raw.strip().lower().replace("_", "").replace("-", "").replace(" ", "")
-
-    profile_map = {
-        _normalize_enum_key(key): prof
-        for prof in SunSpecProfileGeneration
-        for key in (prof.value, prof.name)
-    }
-    profile_key = _normalize_enum_key(payload.profile)
-    if profile_key in profile_map:
-        profile_enum = profile_map[profile_key]
-    elif "700" in profile_key:
-        profile_enum = SunSpecProfileGeneration.DER700
-    else:
-        profile_enum = SunSpecProfileGeneration.LEGACY
-
-    topology_map: dict[str, SunSpecTopology] = {
-        _normalize_enum_key(key): topo
-        for topo in SunSpecTopology
-        for key in (topo.value, topo.name)
-    }
-    topology_map.update(
-        {
-            "single": SunSpecTopology.SINGLE_PHASE,
-            "1phase": SunSpecTopology.SINGLE_PHASE,
-            "split": SunSpecTopology.SPLIT_PHASE,
-            "2phase": SunSpecTopology.SPLIT_PHASE,
-            "three": SunSpecTopology.THREE_PHASE,
-            "3phase": SunSpecTopology.THREE_PHASE,
-            "delta": SunSpecTopology.THREE_PHASE_DELTA,
-            "3phasedelta": SunSpecTopology.THREE_PHASE_DELTA,
-        }
-    )
-    topology_key = _normalize_enum_key(payload.topology)
-    topology_enum = topology_map.get(topology_key, SunSpecTopology.THREE_PHASE)
-
-    if not (0 <= payload.base_address <= 65535):
-        raise HTTPException(status_code=400, detail="base_address must be between 0 and 65535.")
-    if payload.common_model_len not in (65, 66):
-        raise HTTPException(status_code=400, detail="common_model_len must be 65 or 66.")
-    if not (0 <= payload.mppt_ports <= 64):
-        raise HTTPException(status_code=400, detail="mppt_ports must be between 0 and 64.")
-    if len(payload.model_ids) > 32:
-        raise HTTPException(status_code=400, detail="Too many SunSpec model_ids (max 32).")
-
-    models = payload.model_ids
-    if not models:
-        models = [1, 701, 702] if profile_enum == SunSpecProfileGeneration.DER700 else [1, 103]
-    if 103 in models and 701 in models:
-        raise HTTPException(
-            status_code=400,
-            detail="Conflicting SunSpec profiles: Model 103 (Legacy) and Model 701 (DER700) cannot be mixed in one file.",
-        )
-
-    target = SunSpecGenerationTarget(
-        prefix=prefix,
-        manufacturer=payload.manufacturer,
-        model_name=payload.model,
-        profile=profile_enum,
-        topology=topology_enum,
-        model_ids=models,
-        base_address=payload.base_address,
-        common_model_length=payload.common_model_len,
-        repeating_counts={160: payload.mppt_ports, 714: payload.mppt_ports}
-        if payload.mppt_ports > 0
-        else {},
-    )
-
+    target = payload.target()
     with tempfile.TemporaryDirectory() as temp_dir:
         generator = SunSpecDefinitionGenerator()
         try:
             result = generator.generate(target, output_dir=temp_dir, force_overwrite=True)
-        except ValueError as exc:
-            raise HTTPException(status_code=400, detail=str(exc)) from None
-
-        if not result.output_path.is_file():
-            detail = (
-                "; ".join(result.issues)
-                if result.issues
-                else "SunSpec generation produced no output."
-            )
-            raise HTTPException(status_code=400, detail=detail)
-
-        with open(result.output_path, encoding="utf-8-sig", newline="") as f:
-            csv_content = f.read()
+            csv_content = _read_sunspec_output(result)
+        except (ValueError, OSError):
+            raise HTTPException(400, "SunSpec generation failed.") from None
 
         preview_rows = definition_preview(csv_content, limit=500)
 
@@ -2386,7 +2295,7 @@ async def check_pillars(file: UploadFile = File(...)) -> PillarsResponse:
         input_path = os.path.join(temp_dir, safe_filename)
         await _save_upload(file, input_path)
 
-        def _verify():
+        def _verify() -> dict[str, Any]:
             from pathlib import Path
 
             from DefFileGenerator.production_governor import verify_file_pillars
@@ -2498,9 +2407,7 @@ def _validate_commit_id(commit_id: str) -> str:
     return commit_id
 
 
-def _get_version_control():
-    from DefFileGenerator.version_manager import DefinitionVersionControl
-
+def _get_version_control() -> DefinitionVersionControl:
     return DefinitionVersionControl(repo_root=_WORKSPACE_ROOT)
 
 
@@ -2767,8 +2674,8 @@ if os.path.exists(static_dir):
     app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
 
-@app.get("/")
-def read_root():
+@app.get("/", response_model=None)
+def read_root() -> FileResponse | dict[str, str]:
     index_path = os.path.join(static_dir, "index.html")
     if os.path.exists(index_path):
         return FileResponse(index_path)
