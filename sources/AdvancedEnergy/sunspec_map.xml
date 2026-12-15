@@ -1,0 +1,551 @@
+<aeModels v="1">
+    <!-- modbus map definition for SunSpec compatible mapping -->
+    <!-- latest update: 8/11/14 10:16:15 brandle -->
+  <model conv="msw" id="1" vers="1">
+    <block base="40000" len="70" pcount="10">
+      <!-- registers at offset 0 - 69 are the SunSpec common model -->
+      <point id="SID" offset="0" type="uint32" value="0x53756e53" />
+      <point id="ID" offset="2" type="uint16" value="1" />
+      <point id="L" offset="3" type="uint16" value="66" />
+      <point id="Mn" offset="4" type="string" len="16" value="AEI" />
+      <point id="Md" offset="20" type="string" len="16" value="AE1000NX" />
+      <point id="Opt" offset="36" type="string" len="8" value="0" />
+      <point id="Vr" offset="44" type="string" len="8" value="A00" />
+      <point id="SN" offset="52" type="string" len="16" value="0000" />
+      <point id="DA" offset="68" type="uint16" value="65535" />
+      <point id="Pad" offset="69" type="uint16" value="65535" />
+    </block>
+  </model>
+  
+  <model conv="msw" id="103" vers="1">
+    <block base="40070" len="52" pcount="45">
+      <!-- 103: inverter -->
+      <!-- registers at offset 0 - 1 are the SunSpec header for this model -->
+      <point id="ID" offset="0" type="uint16" value="103" />
+      <point id="L" offset="1" type="uint16" value="50" />
+      <point id="A" offset="2" type="uint16" />
+      <point id="AphA" offset="3" type="uint16" />
+      <point id="AphB" offset="4" type="uint16" />
+      <point id="AphC" offset="5" type="uint16" />
+      <point id="A_SF" offset="6" type="sunssf" />
+      <point id="PPVphAB" offset="7" type="uint16" />
+      <point id="PPVphBC" offset="8" type="uint16" />
+      <point id="PPVphCA" offset="9" type="uint16" />
+      <point id="PhVphA" offset="10" type="uint16" />
+      <point id="PhVphB" offset="11" type="uint16" />
+      <point id="PhVphC" offset="12" type="uint16" />
+      <point id="V_SF" offset="13" type="sunssf" />
+      <point id="W" offset="14" type="int16" />
+      <point id="W_SF" offset="15" type="sunssf" />
+      <point id="Hz" offset="16" type="uint16" />
+      <point id="Hz_SF" offset="17" type="sunssf" />
+      <point id="VA" offset="18" type="int16" />
+      <point id="VA_SF" offset="19" type="sunssf" />
+      <point id="VAr" offset="20" type="int16" />
+      <point id="VAr_SF" offset="21" type="sunssf" />
+      <point id="PF" offset="22" type="int16" />
+      <point id="PF_SF" offset="23" type="sunssf" />
+      <point id="WH" offset="24" type="acc32" />
+      <point id="WH_SF" offset="26" type="sunssf" />
+      <point id="DCA" offset="27" type="uint16" />
+      <point id="DCA_SF" offset="28" type="sunssf" />
+      <point id="DCV" offset="29" type="uint16" />
+      <point id="DCV_SF" offset="30" type="sunssf" />
+      <point id="DCW" offset="31" type="int16" />
+      <point id="DCW_SF" offset="32" type="sunssf" />
+      <point id="TmpCab" offset="33" type="int16" />
+      <point id="TmpSnk" offset="34" type="int16" />
+      <point id="TmpTrns" offset="35" type="int16" />
+      <point id="TmpOt" offset="36" type="int16" />
+      <point id="Tmp_SF" offset="37" type="sunssf" />
+      <point id="St" offset="38" type="enum16" >
+        <symbol id="OFF">1</symbol>
+        <symbol id="SLEEPING">2</symbol>
+        <symbol id="STARTING">3</symbol>
+        <symbol id="MPPT">4</symbol>
+        <symbol id="THROTTLED">5</symbol>
+        <symbol id="SHUTTING_DOWN">6</symbol>
+        <symbol id="FAULT">7</symbol>
+        <symbol id="STANDBY">8</symbol>
+      </point>
+      <point id="StVnd" offset="39" type="enum16" />
+      <point id="Evt1" offset="40" type="bitfield32" >
+        <symbol id="GROUND_FAULT">0</symbol>
+        <symbol id="DC_OVER_VOLT">1</symbol>
+        <symbol id="AC_DISCONNECT">2</symbol>
+        <symbol id="DC_DISCONNECT">3</symbol>
+        <symbol id="GRID_DISCONNECT">4</symbol>
+        <symbol id="CABINET_OPEN">5</symbol>
+        <symbol id="MANUAL_SHUTDOWN">6</symbol>
+        <symbol id="OVER_TEMP">7</symbol>
+        <symbol id="OVER_FREQUENCY">8</symbol>
+        <symbol id="UNDER_FREQUENCY">9</symbol>
+        <symbol id="AC_OVER_VOLT">10</symbol>
+        <symbol id="AC_UNDER_VOLT">11</symbol>
+        <symbol id="BLOWN_STRING_FUSE">12</symbol>
+        <symbol id="UNDER_TEMP">13</symbol>
+        <symbol id="MEMORY_LOSS">14</symbol>
+        <symbol id="HW_TEST_FAILURE">15</symbol>
+      </point>
+      <point id="Evt2" offset="42" type="bitfield32" />
+      <point id="EvtVnd1" offset="44" type="bitfield32" />
+      <point id="EvtVnd2" offset="46" type="bitfield32" />
+      <point id="EvtVnd3" offset="48" type="bitfield32" />
+      <point id="EvtVnd4" offset="50" type="bitfield32" />
+    </block>
+  </model>
+  
+  <model conv="msw" id="120" vers="1">
+    <block base="40122" len="2" pcount="2">
+      <!-- 120 Sunspec nameplate model -->
+      <point id="ID" offset="0" type="uint16" value="120" />
+      <point id="L" offset="1" type="uint16" value="26" />
+      <point id="WRtg" offset="3" type="uint16" />
+      <point id="WRtg_SF" offset="4" type="sunssf" />
+      <point id="VARtg" offset="5" type="uint16" />
+      <point id="VARtg_SF" offset="6" type="sunssf" />
+      <point id="VARtgQ1" offset="7" type="int16" />
+      <point id="VARtgQ2" offset="8" type="int16" />
+      <point id="VARtgQ3" offset="9" type="int16" />
+      <point id="VARtgQ4" offset="10" type="int16" />
+      <point id="VArRtg_SF" offset="11" type="sunssf" />
+      <point id="ARtg" offset="12" type="uint16" />
+      <point id="ARtg_SF" offset="13" type="sunssf" />
+      <point id="PFRtgQ1" offset="14" type="int16" />
+      <point id="PFRtgQ2" offset="15" type="int16" />
+      <point id="PFRtgQ3" offset="16" type="int16" />
+      <point id="PFRtgQ4" offset="17" type="int16" />
+      <point id="PFRtg_SF" offset="18" type="sunssf" />
+      <point id="WHRtg" offset="19" type="uint16" />
+      <point id="WHRtg_SF" offset="20" type="sunssf" />
+      <point id="AhrRtg" offset="21" type="uint16" />
+      <point id="AhrRtg_SF" offset="22" type="sunssf" />
+      <point id="MaxChaRtg" offset="23" type="uint16" />
+      <point id="MaxChaRtg_SF" offset="24" type="sunssf" />
+      <point id="MaxDisChaRtg" offset="25" type="uint16" />
+      <point id="MaxDisChaRtg_SF" offset="26" type="sunssf" />
+      <point id="Pad" offset="27" type="pad" value="65535" />
+    </block>
+  </model>
+  
+  <model conv="msw" id="121" vers="1">
+    <block base="40150" len="32" pcount="32">
+      <!-- 121 Sunspec nameplate model -->
+      <point id="ID" offset="0" type="uint16" value="121" />
+      <point id="L" offset="1" type="uint16" value="30" />
+	  <point id="WMax" offset="2" type="uint16" access = "rw"/>
+      <point id="VRef" offset="3" type="uint16" />
+      <point id="VRefOfs" offset="4" type="int16" />
+      <point id="VMax" offset="5" type="uint16" />
+      <point id="VMin" offset="6" type="uint16" />
+      <point id="VAMax" offset="7" type="uint16" />  
+      <point id="VArMaxQ1" offset="8" type="int16" access = "rw"/>
+      <point id="VArMaxQ2" offset="9" type="int16" access = "rw"/>
+      <point id="VArMaxQ3" offset="10" type="int16" />
+      <point id="VArMaxQ4" offset="11" type="int16" />  
+      <point id="WGra" offset="12" type="uint16" />
+      <point id="PFMinQ1" offset="13" type="int16" />
+      <point id="PFMinQ2" offset="14" type="int16" />
+      <point id="PFMinQ3" offset="15" type="int16" />
+      <point id="PFMinQ4" offset="16" type="int16" />
+      <point id="VArAct" offset="17" type="uint16" />
+      <point id="ClcTotVA" offset="18" type="uint16" />
+      <point id="MaxRmpRte" offset="19" type="uint16" />
+      <point id="ECPNomHz" offset="20" type="uint16" />
+      <point id="ConnPh" offset="21" type="uint16" />
+      <point id="WMax_SF" offset="22" type="int16" />
+      <point id="VRef_SF" offset="23" type="int16" />
+      <point id="VRefOfs_SF" offset="24" type="int16" />
+      <point id="VMinMax_SF" offset="25" type="int16" />
+      <point id="VAMax_SF" offset="26" type="int16" />
+      <point id="VArMax_SF" offset="27" type="int16" />
+	  <point id="WGra_SF" offset="28" type="int16" />
+	  <point id="PFMin_SF" offset="29" type="int16" />
+	  <point id="MaxRmpRte_SF" offset="30" type="int16" />
+	  <point id="ECPNomHz_SF" offset="31" type="int16" />
+    </block>
+  </model>
+  
+  <model conv="msw" id="123" vers="1">
+    <block base="40182" len="26" pcount="26">
+      <!-- 121 Sunspec nameplate model -->
+      <point id="ID" offset="0" type="uint16" value="123" />
+      <point id="L" offset="1" type="uint16" value="24" />	  
+	  <point id="Conn_WinTms" offset="2" type="uint16" />
+      <point id="Conn_RvrtTms" offset="3" type="uint16" />
+      <point id="Conn" offset="4" type="uint16" />
+      <point id="WMaxLimPct" offset="5" type="uint16" access = "rw"/>
+      <point id="WMaxLimPct_WinTms" offset="6" type="uint16" />
+      <point id="WMaxLimPct_RvrtTms" offset="7" type="uint16" />  
+      <point id="WMaxLimPct_RmpTms" offset="8" type="uint16" />
+      <point id="WMaxLim_Ena" offset="9" type="uint16" />
+      <point id="OutPFSet" offset="10" type="int16" />
+      <point id="OutPFSet_WinTms" offset="11" type="uint16" />  
+	  <point id="OutPFSet_RvrtTms" offset="12" type="uint16" />
+      <point id="OutPFSet_RmpTms" offset="13" type="uint16" />
+      <point id="OutPFSet_Ena" offset="14" type="uint16" />
+      <point id="VArWMaxPct" offset="15" type="int16" />
+      <point id="VArMaxPct" offset="16" type="int16" access = "rw"/>
+      <point id="VArAvalPct" offset="17" type="int16" />
+      <point id="VArPct_WinTms" offset="18" type="uint16" />
+      <point id="VArPct_RvrtTms" offset="19" type="uint16" />
+      <point id="VArPct_RmpTms" offset="20" type="uint16" />
+      <point id="VArPct_Mod" offset="21" type="uint16" />
+      <point id="VArPct_Ena" offset="22" type="uint16" />
+      <point id="WMaxLimPct_SF" offset="23" type="int16" />
+      <point id="OutPFSet_SF" offset="24" type="int16" />
+      <point id="VArPct_SF" offset="25" type="int16" />
+    </block>
+  </model> 
+  
+  <model conv="msw" id="64107" vers="1">
+    <block base="40208" len="62" pcount="62">
+      <!-- 64107 AE string inverter -->
+      <point id="ID" offset="0" type="uint16" value="64107" />
+      <point id="L" offset="1" type="uint16" value="54" />
+      <point id="TempCRight" offset="2" type="int16" />
+      <point id="TempCLeft" offset="3" type="int16" />
+      <point id="TempIRight" offset="4" type="int16" />
+      <point id="TempILeft" offset="5" type="int16" />
+      <point id="Temp_SF" offset="6" type="sunssf" />
+      <point id="IsoMeasRestNZK" offset="7" type="int32" />
+      <point id="IsoMeasRestPZK" offset="9" type="int32" />
+      <point id="IsoMeas_SF" offset="11" type="sunssf" />
+      <point id="ReactivePwSp" offset="12" type="float32" />
+      <point id="ReactivePwMx" offset="14" type="float32" />
+      <point id="Desired RPW" offset="16" type="int32" access = "rw" />
+      <point id="DesRPW_SF" offset="18" type="sunssf" />
+      <point id="DesiredCosPhi" offset="19" type="uint16" access = "rw" />
+      <point id="DesCosPhi_SF" offset="20" type="sunssf" />
+      <point id="ActivePwOut" offset="21" type="float32" />
+      <point id="RemoteMaxPw" offset="23" type="uint16" access = "rw" />
+      <point id="RemMaxPw_SF" offset="24" type="sunssf" />
+      <point id="IrradiationEn" offset="25" type="uint32"  />
+      <point id="IrradiationEn_SF" offset="27" type="sunssf" />
+
+      <point id="TransStateTime" offset="28" type="uint16" />
+      <point id="TransStateDC" offset="29" type="enum16" >
+        <symbol id="OK">0</symbol>
+        <symbol id="OK Waiting">1</symbol>
+        <symbol id="UnderVoltage">2</symbol>
+        <symbol id="OverVoltage">3</symbol>
+      </point>
+      <point id="TransStateAC" offset="30" type="enum16" >
+        <symbol id="OK">0</symbol>
+        <symbol id="OK Waiting">1</symbol>
+        <symbol id="UnderVoltage">2</symbol>
+        <symbol id="OverVoltage">3</symbol>
+        <symbol id="UnderFrequency">4</symbol>
+        <symbol id="OverFrequency">5</symbol>
+        <symbol id="LowPower">6</symbol>
+      </point>
+      <point id="UserClr" offset="31" type="enum32" >
+        <symbol id="UserBlocked">0</symbol>
+        <symbol id="normalActivation">1</symbol>
+      </point>
+      <point id="PortalRwCmd" offset="33" type="uint32" access = "rw" />
+      <point id="ClrPerstFail" offset="35" type="uint32" access = "rw" />
+      <point id="LatestErrId" offset="37" type="uint32" />
+
+      <point id="OpTime" offset="53" type="uint32" />
+      <point id="ExtSens1" offset="55" type="int16" />
+      <point id="ExtSens2" offset="56" type="int16" />
+      <point id="DailyEnergy" offset="57" type="int16" />
+      <point id="DailyEnergySF" offset="59" type="int16" />
+      <point id="StartUpdate" offset="60" type="int16" access = "rw"/>
+      <point id="UpdProgress" offset="61" type="int16" />
+    </block>
+  </model>
+
+  <model conv="msw" id="65535" vers="1">
+    <block base="40270" len="2" pcount="2">
+      <!-- SunSpec termination signature -->
+      <point id="ID" offset="0" type="uint16" value="65535" />
+      <point id="L" offset="1" type="uint16" value="0" />
+    </block>
+  </model>
+
+  <!-- strings are used only in the UI - not Modbus -->
+  <strings id="103" locale="en">
+    <model>
+      <label>Inverter (Three Phase)</label>
+      <description>Include this model for three phase inverter monitoring</description>
+      <notes></notes>
+    </model>
+    <point id="A">
+      <label>Amps</label>
+      <description>AC Current</description>
+      <notes>Sum of active phases</notes>
+    </point>
+    <point id="AphA">
+      <label>Amps PhaseA</label>
+      <description>Phase A Current</description>
+      <notes>Connected Phase</notes>
+    </point>
+    <point id="AphB">
+      <label>Amps PhaseB</label>
+      <description>Phase B Current</description>
+      <notes>Connected Phase</notes>
+    </point>
+    <point id="AphC">
+      <label>Amps PhaseC</label>
+      <description>Phase C Current</description>
+      <notes>Connected Phase</notes>
+    </point>
+    <point id="PPVphAB">
+      <label>Phase Voltage AB</label>
+      <description>Phase Voltage AB</description>
+      <notes></notes>
+    </point>
+    <point id="PPVphBC">
+      <label>Phase Voltage BC</label>
+      <description>Phase Voltage BC</description>
+      <notes></notes>
+    </point>
+    <point id="PPVphCA">
+      <label>Phase Voltage CA</label>
+      <description>Phase Voltage CA</description>
+      <notes></notes>
+    </point>
+    <point id="PhVphA">
+      <label>Phase Voltage AN</label>
+      <description>Phase Voltage AN</description>
+      <notes></notes>
+    </point>
+    <point id="PhVphB">
+      <label>Phase Voltage BN</label>
+      <description>Phase Voltage BN</description>
+      <notes></notes>
+    </point>
+    <point id="PhVphC">
+      <label>Phase Voltage CN</label>
+      <description>Phase Voltage CN</description>
+      <notes></notes>
+    </point>
+    <point id="W">
+      <label>Watts</label>
+      <description>AC Power</description>
+      <notes></notes>
+    </point>
+    <point id="Hz">
+      <label>Hz</label>
+      <description>Line Frequency</description>
+      <notes></notes>
+    </point>
+    <point id="VA">
+      <label>VA</label>
+      <description>AC Apparent Power</description>
+      <notes></notes>
+    </point>
+    <point id="VAr">
+      <label>VAr</label>
+      <description>AC Reactive Power</description>
+      <notes></notes>
+    </point>
+    <point id="PF">
+      <label>PF</label>
+      <description>AC Power Factor</description>
+      <notes></notes>
+    </point>
+    <point id="WH">
+      <label>WattHours</label>
+      <description>AC Energy</description>
+      <notes></notes>
+    </point>
+    <point id="DCA">
+      <label>DC Amps</label>
+      <description>DC Current</description>
+      <notes></notes>
+    </point>
+    <point id="DCV">
+      <label>DC Voltage</label>
+      <description>DC Voltage</description>
+      <notes></notes>
+    </point>
+    <point id="DCW">
+      <label>DC Watts</label>
+      <description>DC Power</description>
+      <notes></notes>
+    </point>
+    <point id="TmpCab">
+      <label>Cabinet Temperature</label>
+      <description>Cabinet Temperature</description>
+      <notes></notes>
+    </point>
+    <point id="TmpSnk">
+      <label>Heat Sink Temperature</label>
+      <description>Heat Sink Temperature</description>
+      <notes></notes>
+    </point>
+    <point id="TmpTrns">
+      <label>Transformer Temperature</label>
+      <description>Transformer Temperature</description>
+      <notes></notes>
+    </point>
+    <point id="TmpOt">
+      <label>Other Temperature</label>
+      <description>Other Temperature</description>
+      <notes></notes>
+    </point>
+    <point id="St">
+      <label>Operating State</label>
+      <description>Enumerated value.  Operating state</description>
+      <notes></notes>
+      <symbol id="OFF">
+        <label>Off</label>
+        <description>Device is not operating</description>
+        <notes></notes>
+      </symbol>
+      <symbol id="SLEEPING">
+        <label>Sleeping</label>
+        <description>Device is sleeping / auto-shudown</description>
+        <notes></notes>
+      </symbol>
+      <symbol id="STARTING">
+        <label>Starting</label>
+        <description>Device is staring up</description>
+        <notes></notes>
+      </symbol>
+      <symbol id="MPPT">
+        <label>MPPT</label>
+        <description>Device is auto tracking maximum power point</description>
+        <notes></notes>
+      </symbol>
+      <symbol id="THROTTLED">
+        <label>Throttled</label>
+        <description>Device is operating at reduced power output</description>
+        <notes></notes>
+      </symbol>
+      <symbol id="SHUTTING_DOWN">
+        <label>Shutting down</label>
+        <description>Device is shutting down</description>
+        <notes></notes>
+      </symbol>
+      <symbol id="FAULT">
+        <label>Fault</label>
+        <description>One or more faults exist</description>
+        <notes></notes>
+      </symbol>
+      <symbol id="STANDBY">
+        <label>Standby</label>
+        <description>Device is in standby mode</description>
+        <notes></notes>
+      </symbol>
+    </point>
+    <point id="StVnd">
+      <label>Vendor Operating State</label>
+      <description>Vendor specific operating state code</description>
+      <notes></notes>
+    </point>
+    <point id="Evt1">
+      <label>Event1</label>
+      <description>Bitmask value. Event fields</description>
+      <notes></notes>
+      <symbol id="GROUND_FAULT">
+        <label>Ground fault</label>
+        <description></description>
+        <notes></notes>
+      </symbol>
+      <symbol id="DC_OVER_VOLT">
+        <label>DC over voltage</label>
+        <description></description>
+        <notes></notes>
+      </symbol>
+      <symbol id="AC_DISCONNECT">
+        <label>AC disconnect open</label>
+        <description></description>
+        <notes></notes>
+      </symbol>
+      <symbol id="DC_DISCONNECT">
+        <label>DC disconnect open</label>
+        <description></description>
+        <notes></notes>
+      </symbol>
+      <symbol id="GRID_DISCONNECT">
+        <label>Grid shutdown</label>
+        <description></description>
+        <notes></notes>
+      </symbol>
+      <symbol id="CABINET_OPEN">
+        <label>Cabinet open</label>
+        <description></description>
+        <notes></notes>
+      </symbol>
+      <symbol id="MANUAL_SHUTDOWN">
+        <label>Manual shutdown</label>
+        <description></description>
+        <notes></notes>
+      </symbol>
+      <symbol id="OVER_TEMP">
+        <label>Over temperature</label>
+        <description></description>
+        <notes></notes>
+      </symbol>
+      <symbol id="OVER_FREQUENCY">
+        <label>Frequency above limit</label>
+        <description></description>
+        <notes></notes>
+      </symbol>
+      <symbol id="UNDER_FREQUENCY">
+        <label>Frequency under limit</label>
+        <description></description>
+        <notes></notes>
+      </symbol>
+      <symbol id="AC_OVER_VOLT">
+        <label>AC Voltage above limit</label>
+        <description></description>
+        <notes></notes>
+      </symbol>
+      <symbol id="AC_UNDER_VOLT">
+        <label>AC Voltage under limit</label>
+        <description></description>
+        <notes></notes>
+      </symbol>
+      <symbol id="BLOWN_STRING_FUSE">
+        <label>Blown String fuse on input</label>
+        <description></description>
+        <notes></notes>
+      </symbol>
+      <symbol id="UNDER_TEMP">
+        <label>Under temperature</label>
+        <description></description>
+        <notes></notes>
+      </symbol>
+      <symbol id="MEMORY_LOSS">
+        <label>Generic Memory or Communication error (internal)</label>
+        <description></description>
+        <notes></notes>
+      </symbol>
+      <symbol id="HW_TEST_FAILURE">
+        <label>Hardware test failure</label>
+        <description></description>
+        <notes></notes>
+      </symbol>
+    </point>
+    <point id="Evt2">
+      <label>Event Bitfield 2</label>
+      <description>Reserved for future use</description>
+      <notes></notes>
+    </point>
+    <point id="EvtVnd1">
+      <label>Vendor Event Bitfield 1</label>
+      <description>Vendor defined events</description>
+      <notes></notes>
+    </point>
+    <point id="EvtVnd2">
+      <label>Vendor Event Bitfield 2</label>
+      <description>Vendor defined events</description>
+      <notes></notes>
+    </point>
+    <point id="EvtVnd3">
+      <label>Vendor Event Bitfield 3</label>
+      <description>Vendor defined events</description>
+      <notes></notes>
+    </point>
+    <point id="EvtVnd4">
+      <label>Vendor Event Bitfield 4</label>
+      <description>Vendor defined events</description>
+      <notes></notes>
+    </point>
+  </strings>
+</aeModels>

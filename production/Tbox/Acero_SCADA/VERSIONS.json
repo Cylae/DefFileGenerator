@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Tbox",
+  "range": "Acero_SCADA",
+  "updated_at": "2026-12-15T04:44:26+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/COM_Tbox_Acero_SCADA_Generic.csv": {
+      "file": "WebdynSunPM/COM_Tbox_Acero_SCADA_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "d7690b5983492aff38d75a258454520e00b5ef306e2930756fff053bc0c047a5",
+      "size_bytes": 35608,
+      "register_count": 359,
+      "updated_at": "2026-12-15T04:44:26+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d7690b5983492aff38d75a258454520e00b5ef306e2930756fff053bc0c047a5",
+          "size_bytes": 35608,
+          "register_count": 359,
+          "updated_at": "2026-12-15T04:44:26+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/COM_Tbox_Acero_SCADA_Generic.ini": {
+      "file": "WebdynSun/COM_Tbox_Acero_SCADA_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e214a387abd729d5aea6a9314dc97b53109a32671a6654e2715910ec96ac5d5e",
+      "size_bytes": 22090,
+      "register_count": 354,
+      "updated_at": "2026-12-15T04:44:26+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e214a387abd729d5aea6a9314dc97b53109a32671a6654e2715910ec96ac5d5e",
+          "size_bytes": 22090,
+          "register_count": 354,
+          "updated_at": "2026-12-15T04:44:26+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

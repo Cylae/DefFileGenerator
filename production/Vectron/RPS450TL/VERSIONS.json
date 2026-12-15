@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Vectron",
+  "range": "RPS450TL",
+  "updated_at": "2026-12-15T04:44:23+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Vectron_RPS450TL_Generic.csv": {
+      "file": "WebdynSunPM/INV_Vectron_RPS450TL_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0a2fb748b2ff2bc35a9778e5eae7bbfadf41955a3180b303e608762b68ade0cc",
+      "size_bytes": 5139,
+      "register_count": 83,
+      "updated_at": "2026-12-15T04:44:23+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0a2fb748b2ff2bc35a9778e5eae7bbfadf41955a3180b303e608762b68ade0cc",
+          "size_bytes": 5139,
+          "register_count": 83,
+          "updated_at": "2026-12-15T04:44:23+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Vectron_RPS450TL_Generic.ini": {
+      "file": "WebdynSun/INV_Vectron_RPS450TL_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2ab5fd50406f88cd2eb19355e67f56024086708d8948bb4ae7fe5cc2dbbda00b",
+      "size_bytes": 4865,
+      "register_count": 83,
+      "updated_at": "2026-12-15T04:44:23+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2ab5fd50406f88cd2eb19355e67f56024086708d8948bb4ae7fe5cc2dbbda00b",
+          "size_bytes": 4865,
+          "register_count": 83,
+          "updated_at": "2026-12-15T04:44:23+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

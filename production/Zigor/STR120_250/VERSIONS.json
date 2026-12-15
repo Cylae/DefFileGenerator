@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Zigor",
+  "range": "STR120_250",
+  "updated_at": "2026-12-15T04:44:23+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_Zigor_STR120_250_Generic.csv": {
+      "file": "WebdynSunPM/INV_Zigor_STR120_250_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "58fcb19979492db96b835e14c4f260c003d719f809a0952f558cffe05bf739c2",
+      "size_bytes": 161804,
+      "register_count": 2608,
+      "updated_at": "2026-12-15T04:44:23+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "58fcb19979492db96b835e14c4f260c003d719f809a0952f558cffe05bf739c2",
+          "size_bytes": 161804,
+          "register_count": 2608,
+          "updated_at": "2026-12-15T04:44:23+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_Zigor_STR120_250_Generic.ini": {
+      "file": "WebdynSun/INV_Zigor_STR120_250_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6385e0986ac702076a1175e20c73a64aed430abe691debcfe1a0e9530e2a4386",
+      "size_bytes": 130465,
+      "register_count": 2608,
+      "updated_at": "2026-12-15T04:44:23+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6385e0986ac702076a1175e20c73a64aed430abe691debcfe1a0e9530e2a4386",
+          "size_bytes": 130465,
+          "register_count": 2608,
+          "updated_at": "2026-12-15T04:44:23+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

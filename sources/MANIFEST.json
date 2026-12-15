@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-14T13:10:51.510467+00:00",
-  "total_documents": 366,
-  "total_manufacturers": 60,
+  "last_updated": "2026-12-15T04:45:11.733118+00:00",
+  "total_documents": 379,
+  "total_manufacturers": 69,
   "documents": [
     {
       "document_id": "SRC-ABB-001",
@@ -460,6 +460,58 @@
         "MET_Acrel_DTSD1352_Generic.csv"
       ],
       "indexed_at": "2026-12-08T01:31:29.112211+00:00"
+    },
+    {
+      "document_id": "SRC-ADV-001",
+      "manufacturer": "AdvancedEnergy",
+      "category": "Protocol",
+      "range_or_family": "AE_Unified_SunSpec_Map_v1.1",
+      "title": "AE Unified SunSpec Map v1.1",
+      "filename": "AE_Unified_SunSpec_Map_v1.1.pdf",
+      "relative_path": "sources/AdvancedEnergy/AE_Unified_SunSpec_Map_v1.1.pdf",
+      "file_format": "PDF",
+      "size_bytes": 513211,
+      "sha256": "f4a7f5f65e06895e3ccd52ea0d623184da4d42e9f9b059292d690cf7755469b0",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "AE Unified SunSpec Map v1.1"
+      ],
+      "definitions_generated": [
+        "INV_AdvancedEnergy_AE1000NX_SunSpec_Generic.csv"
+      ],
+      "indexed_at": "2026-12-15T04:45:11.733118+00:00"
+    },
+    {
+      "document_id": "SRC-ADV-002",
+      "manufacturer": "AdvancedEnergy",
+      "category": "Protocol",
+      "range_or_family": "sunspec_map",
+      "title": "sunspec map",
+      "filename": "sunspec_map.xml",
+      "relative_path": "sources/AdvancedEnergy/sunspec_map.xml",
+      "file_format": "XML",
+      "size_bytes": 22338,
+      "sha256": "97fd75b4ec3acc5544fa4799b2f3338cbbca632df0735f308a888982734cf3e2",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "sunspec map"
+      ],
+      "definitions_generated": [
+        "INV_AdvancedEnergy_AE1000NX_SunSpec_Generic.csv"
+      ],
+      "indexed_at": "2026-12-15T04:45:11.733118+00:00"
     },
     {
       "document_id": "SRC-ATM-001",
@@ -6159,6 +6211,82 @@
       "indexed_at": "2026-12-14T13:10:51.510467+00:00"
     },
     {
+      "document_id": "SRC-PDL-001",
+      "manufacturer": "PDL",
+      "category": "Protocol",
+      "range_or_family": "Elite_440_Modbus_Mapping",
+      "title": "Elite 440 Modbus Mapping",
+      "filename": "Elite_440_Modbus_Mapping.xlsx",
+      "relative_path": "sources/PDL/Elite_440_Modbus_Mapping.xlsx",
+      "file_format": "XLSX",
+      "size_bytes": 98123,
+      "sha256": "ed3b14d783a9b631d004270e5fdf197fa48d369080b16785b71bca444ed4ba31",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Elite 440 Modbus Mapping"
+      ],
+      "definitions_generated": [
+        "MET_PDL_Elite440_Generic.csv"
+      ],
+      "indexed_at": "2026-12-15T04:45:11.733118+00:00"
+    },
+    {
+      "document_id": "SRC-PQP-001",
+      "manufacturer": "PQPlus",
+      "category": "Protocol",
+      "range_or_family": "14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96",
+      "title": "14178 PM MODBUS RTU CPT PQPLUS UMD96",
+      "filename": "14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv",
+      "relative_path": "sources/PQPlus/14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv",
+      "file_format": "CSV",
+      "size_bytes": 7027,
+      "sha256": "e20ce8c459407b27023cb4c66c918281c3ba1077edb9d68506b9be6211d346d8",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "14178-PM MODBUS RTU CPT PQPLUS UMD96"
+      ],
+      "definitions_generated": [
+        "MET_PQPlus_UMD96_Generic.csv"
+      ],
+      "indexed_at": "2026-12-15T04:45:11.733118+00:00"
+    },
+    {
+      "document_id": "SRC-PQP-002",
+      "manufacturer": "PQPlus",
+      "category": "Protocol",
+      "range_or_family": "pqplus-com-protokoll-modbus_3_0",
+      "title": "pqplus com protokoll modbus 3 0",
+      "filename": "pqplus-com-protokoll-modbus_3_0.pdf",
+      "relative_path": "sources/PQPlus/pqplus-com-protokoll-modbus_3_0.pdf",
+      "file_format": "PDF",
+      "size_bytes": 2396383,
+      "sha256": "766db730562de0938b507364be73dd8e2de3284744648b30a7342349e00f5098",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "pqplus-com-protokoll-modbus 3 0"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-15T04:45:11.733118+00:00"
+    },
+    {
       "document_id": "SRC-PAN-001",
       "manufacturer": "Panasonic",
       "category": "Protocol",
@@ -6209,6 +6337,32 @@
         "MET_PhoenixContact_EEM-MA600_Generic.csv"
       ],
       "indexed_at": "2026-12-14T13:10:51.510467+00:00"
+    },
+    {
+      "document_id": "SRC-PIX-001",
+      "manufacturer": "Pixii",
+      "category": "Protocol",
+      "range_or_family": "U8022_06ENG_2v20_Configuration_Guide_Pixii_Powershaper_Modbus_Mapping",
+      "title": "U8022 06ENG 2v20 Configuration Guide Pixii Powershaper Modbus Mapping",
+      "filename": "U8022_06ENG_2v20_Configuration_Guide_Pixii_Powershaper_Modbus_Mapping.pdf",
+      "relative_path": "sources/Pixii/U8022_06ENG_2v20_Configuration_Guide_Pixii_Powershaper_Modbus_Mapping.pdf",
+      "file_format": "PDF",
+      "size_bytes": 895800,
+      "sha256": "bc3f9d3e7e35f201efca237c37a3790e1a6128c417910b7a4a5aac88aac94667",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "U8022 06ENG 2v20 Configuration Guide Pixii Powershaper Modbus Mapping"
+      ],
+      "definitions_generated": [
+        "BAT_Pixii_PowerShaper_Generic.csv"
+      ],
+      "indexed_at": "2026-12-15T04:45:11.733118+00:00"
     },
     {
       "document_id": "SRC-POL-001",
@@ -7588,6 +7742,32 @@
         "OTH_Siemens_DCMonitor_Monichek_Generic.csv"
       ],
       "indexed_at": "2026-12-08T01:31:30.098858+00:00"
+    },
+    {
+      "document_id": "SRC-SIN-001",
+      "manufacturer": "Sinapsi",
+      "category": "Protocol",
+      "range_or_family": "MOD_05_B_OF_TCP_MODBUS_SERVER_SL_Rev2",
+      "title": "MOD 05 B OF TCP MODBUS SERVER SL Rev2",
+      "filename": "MOD_05_B_OF_TCP_MODBUS_SERVER_SL_Rev2.pdf",
+      "relative_path": "sources/Sinapsi/MOD_05_B_OF_TCP_MODBUS_SERVER_SL_Rev2.pdf",
+      "file_format": "PDF",
+      "size_bytes": 351950,
+      "sha256": "faf0da906e043412a7994861793a3b45998dab91ab692f76affc79c52fa42178",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "MOD 05 B OF TCP MODBUS SERVER SL Rev2"
+      ],
+      "definitions_generated": [
+        "COM_Sinapsi_TCP_Modbus_Server_Generic.csv"
+      ],
+      "indexed_at": "2026-12-15T04:45:11.733118+00:00"
     },
     {
       "document_id": "SRC-SMA-021",
@@ -9451,6 +9631,32 @@
       "indexed_at": "2026-12-08T01:31:30.367009+00:00"
     },
     {
+      "document_id": "SRC-TBO-001",
+      "manufacturer": "Tbox",
+      "category": "Protocol",
+      "range_or_family": "Acero_Dondish_SCADA_Gateway_Modbus_Registers",
+      "title": "Acero Dondish SCADA Gateway Modbus Registers",
+      "filename": "Acero_Dondish_SCADA_Gateway_Modbus_Registers.xlsx",
+      "relative_path": "sources/Tbox/Acero_Dondish_SCADA_Gateway_Modbus_Registers.xlsx",
+      "file_format": "XLSX",
+      "size_bytes": 54098,
+      "sha256": "c4abe9f537a2bef01432d2e6440613b4e370bd98b0a90b396dd093de0fe5e3a6",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Acero Dondish SCADA Gateway Modbus Registers"
+      ],
+      "definitions_generated": [
+        "COM_Tbox_Acero_SCADA_Generic.csv"
+      ],
+      "indexed_at": "2026-12-15T04:45:11.733118+00:00"
+    },
+    {
       "document_id": "SRC-TIC-001",
       "manufacturer": "Ticmaster",
       "category": "Protocol",
@@ -9553,6 +9759,30 @@
         "OTH_Ticmaster_Mapping_-_Generic.csv"
       ],
       "indexed_at": "2026-12-08T01:31:30.375196+00:00"
+    },
+    {
+      "document_id": "SRC-VEC-001",
+      "manufacturer": "Vectron",
+      "category": "Protocol",
+      "range_or_family": "Modbus_Vectron",
+      "title": "Modbus Vectron",
+      "filename": "Modbus_Vectron.csv",
+      "relative_path": "sources/Vectron/Modbus_Vectron.csv",
+      "file_format": "CSV",
+      "size_bytes": 4013,
+      "sha256": "1c13f044f609c6190f85a19e96ff5652bf15ee2f4621d2a62a00163ea789abd9",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Modbus Vectron"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-15T04:45:11.733118+00:00"
     },
     {
       "document_id": "SRC-VIC-001",
@@ -9689,6 +9919,111 @@
         "BAT_X7_X7_BESS_Generic.csv"
       ],
       "indexed_at": "2026-12-08T06:01:57.504930+00:00"
+    },
+    {
+      "document_id": "SRC-YAS-001",
+      "manufacturer": "YaskawaSolectria",
+      "category": "Protocol",
+      "range_or_family": "docr-070999-a_solectria_xgi_1000_modbus_map",
+      "title": "docr 070999 a solectria xgi 1000 modbus map",
+      "filename": "docr-070999-a_solectria_xgi_1000_modbus_map.pdf",
+      "relative_path": "sources/YaskawaSolectria/docr-070999-a_solectria_xgi_1000_modbus_map.pdf",
+      "file_format": "PDF",
+      "size_bytes": 613008,
+      "sha256": "62c4fd843914316db0c4fd9f70c1eef5d140dfc2f9ed9972176b97e73f1d98dc",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "docr-070999-a solectria xgi 1000 modbus map"
+      ],
+      "definitions_generated": [
+        "INV_YaskawaSolectria_XGI_1000_Generic.csv"
+      ],
+      "indexed_at": "2026-12-15T04:45:11.733118+00:00"
+    },
+    {
+      "document_id": "SRC-ZIG-001",
+      "manufacturer": "Zigor",
+      "category": "Protocol",
+      "range_or_family": "WPM_Inverter_ZIGOR_STR120-250",
+      "title": "WPM Inverter ZIGOR STR120 250",
+      "filename": "WPM_Inverter_ZIGOR_STR120-250.csv",
+      "relative_path": "sources/Zigor/WPM_Inverter_ZIGOR_STR120-250.csv",
+      "file_format": "CSV",
+      "size_bytes": 130950,
+      "sha256": "440450d08b589c3a99f36ca56086d0d7f4fb564376ad750faa00ae5245e5b7f9",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "WPM Inverter ZIGOR STR120-250"
+      ],
+      "definitions_generated": [
+        "INV_Zigor_STR120_250_Generic.csv"
+      ],
+      "indexed_at": "2026-12-15T04:45:11.733118+00:00"
+    },
+    {
+      "document_id": "SRC-ZIG-002",
+      "manufacturer": "Zigor",
+      "category": "Protocol",
+      "range_or_family": "WPM_Inverter_ZIGOR_STR20-50",
+      "title": "WPM Inverter ZIGOR STR20 50",
+      "filename": "WPM_Inverter_ZIGOR_STR20-50.csv",
+      "relative_path": "sources/Zigor/WPM_Inverter_ZIGOR_STR20-50.csv",
+      "file_format": "CSV",
+      "size_bytes": 7107,
+      "sha256": "5b33edb0aea593ab7626ae621dd8960165a3bfe090b4f0c53b895ef255f4bbe2",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "WPM Inverter ZIGOR STR20-50"
+      ],
+      "definitions_generated": [
+        "INV_Zigor_STR20_50_Generic.csv"
+      ],
+      "indexed_at": "2026-12-15T04:45:11.733118+00:00"
+    },
+    {
+      "document_id": "SRC-ZIG-003",
+      "manufacturer": "Zigor",
+      "category": "Protocol",
+      "range_or_family": "ZIGOR_ZGR_SOLAR_STR_Modbus_221207",
+      "title": "ZIGOR ZGR SOLAR STR Modbus 221207",
+      "filename": "ZIGOR_ZGR_SOLAR_STR_Modbus_221207.pdf",
+      "relative_path": "sources/Zigor/ZIGOR_ZGR_SOLAR_STR_Modbus_221207.pdf",
+      "file_format": "PDF",
+      "size_bytes": 576281,
+      "sha256": "cdf06659a22572e9722f85bd0e9f94ab0a66d538efa54466958b57f89f8c920e",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "ZIGOR ZGR SOLAR STR Modbus 221207"
+      ],
+      "definitions_generated": [
+        "INV_Zigor_STR120_250_Generic.csv",
+        "INV_Zigor_STR20_50_Generic.csv"
+      ],
+      "indexed_at": "2026-12-15T04:45:11.733118+00:00"
     }
   ]
 }

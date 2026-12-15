@@ -2,16 +2,16 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **627 definition files** (`WebdynSunPM/*.csv`), **627 `.ini` companions** (`WebdynSun/*.ini`), across **137 manufacturers**.
+Contains **637 definition files** (`WebdynSunPM/*.csv`), **637 `.ini` companions** (`WebdynSun/*.ini`), across **146 manufacturers**.
 
 ## Prefix Breakdown
 
 | Prefix | Category | Files | Registers | Active Tags |
 |---|---|---:|---:|---:|
-| `BAT_` | Battery | 23 | 12,184 | 2,210 |
-| `COM_` | Logger / Gateway | 16 | 10,358 | 1,741 |
-| `INV_` | Inverter | 307 | 95,349 | 11,346 |
-| `MET_` | Meter | 143 | 25,105 | 2,114 |
+| `BAT_` | Battery | 24 | 12,571 | 2,597 |
+| `COM_` | Logger / Gateway | 18 | 10,751 | 2,134 |
+| `INV_` | Inverter | 312 | 98,705 | 11,980 |
+| `MET_` | Meter | 145 | 25,659 | 2,550 |
 | `OTH_` | Other / IO | 93 | 36,434 | 2,411 |
 | `SEN_` | Sensor | 45 | 1,233 | 121 |
 
@@ -23,6 +23,7 @@ Contains **627 definition files** (`WebdynSunPM/*.csv`), **627 `.ini` companions
 | [`AEberle`](./AEberle/) | 2 | 2 | 2 | 216 | 30 |
 | [`APsystems`](./APsystems/) | 1 | 1 | 1 | 113 | 33 |
 | [`Acrel`](./Acrel/) | 1 | 1 | 1 | 257 | 16 |
+| [`AdvancedEnergy`](./AdvancedEnergy/) | 1 | 1 | 1 | 173 | 173 |
 | [`Advantech`](./Advantech/) | 1 | 1 | 1 | 36 | 1 |
 | [`Alan`](./Alan/) | 1 | 1 | 1 | 75 | 1 |
 | [`Algodue`](./Algodue/) | 2 | 2 | 2 | 108 | 7 |
@@ -104,8 +105,11 @@ Contains **627 definition files** (`WebdynSunPM/*.csv`), **627 `.ini` companions
 | [`Monichek`](./Monichek/) | 1 | 1 | 1 | 524 | 56 |
 | [`Nidec`](./Nidec/) | 1 | 1 | 1 | 73 | 12 |
 | [`OG`](./OG/) | 1 | 1 | 1 | 96 | 14 |
+| [`PDL`](./PDL/) | 1 | 1 | 1 | 428 | 428 |
+| [`PQPlus`](./PQPlus/) | 1 | 1 | 1 | 126 | 8 |
 | [`Panasonic`](./Panasonic/) | 1 | 1 | 1 | 28 | 4 |
 | [`PhoenixContact`](./PhoenixContact/) | 1 | 1 | 1 | 174 | 7 |
+| [`Pixii`](./Pixii/) | 1 | 1 | 1 | 387 | 387 |
 | [`Polier`](./Polier/) | 3 | 3 | 3 | 462 | 76 |
 | [`PowerElectronics`](./PowerElectronics/) | 3 | 3 | 3 | 522 | 28 |
 | [`Refusol`](./Refusol/) | 2 | 2 | 2 | 680 | 53 |
@@ -129,6 +133,7 @@ Contains **627 definition files** (`WebdynSunPM/*.csv`), **627 `.ini` companions
 | [`Siel`](./Siel/) | 11 | 11 | 11 | 235 | 4 |
 | [`Siemens`](./Siemens/) | 3 | 3 | 3 | 7,522 | 59 |
 | [`Sigenergy`](./Sigenergy/) | 2 | 2 | 2 | 218 | 72 |
+| [`Sinapsi`](./Sinapsi/) | 1 | 1 | 1 | 34 | 34 |
 | [`Sineng`](./Sineng/) | 2 | 2 | 2 | 485 | 34 |
 | [`Smappee`](./Smappee/) | 1 | 1 | 1 | 207 | 17 |
 | [`Socomec`](./Socomec/) | 15 | 15 | 15 | 1,376 | 144 |
@@ -142,19 +147,23 @@ Contains **627 definition files** (`WebdynSunPM/*.csv`), **627 `.ini` companions
 | [`Sungrow`](./Sungrow/) | 18 | 18 | 18 | 10,090 | 2,264 |
 | [`TMEIC`](./TMEIC/) | 1 | 1 | 1 | 59 | 31 |
 | [`Tata`](./Tata/) | 1 | 1 | 1 | 20 | 2 |
+| [`Tbox`](./Tbox/) | 1 | 1 | 1 | 359 | 359 |
 | [`Termasgard`](./Termasgard/) | 1 | 1 | 1 | 5 | 0 |
 | [`Thermokon`](./Thermokon/) | 1 | 1 | 1 | 132 | 4 |
 | [`Thies`](./Thies/) | 2 | 2 | 2 | 203 | 11 |
 | [`Ticmaster`](./Ticmaster/) | 5 | 5 | 5 | 122 | 19 |
 | [`Trackso`](./Trackso/) | 1 | 1 | 1 | 2 | 0 |
 | [`Universal`](./Universal/) | 1 | 1 | 1 | 206 | 28 |
+| [`Vectron`](./Vectron/) | 1 | 1 | 1 | 83 | 30 |
 | [`Victron`](./Victron/) | 5 | 5 | 5 | 1,357 | 108 |
 | [`Waaree`](./Waaree/) | 1 | 1 | 1 | 92 | 5 |
 | [`Webdyn`](./Webdyn/) | 6 | 6 | 6 | 202 | 18 |
 | [`Weidmuller`](./Weidmuller/) | 2 | 2 | 2 | 277 | 58 |
 | [`X7`](./X7/) | 1 | 1 | 1 | 794 | 746 |
+| [`YaskawaSolectria`](./YaskawaSolectria/) | 1 | 1 | 1 | 349 | 349 |
 | [`Zelec`](./Zelec/) | 2 | 2 | 2 | 268 | 40 |
 | [`ZeverSolar`](./ZeverSolar/) | 3 | 3 | 3 | 255 | 35 |
+| [`Zigor`](./Zigor/) | 2 | 2 | 2 | 2,751 | 82 |
 | [`Zucchetti`](./Zucchetti/) | 2 | 2 | 2 | 2,806 | 41 |
 
 ## Source Documents & Vendor Traceability
@@ -169,6 +178,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 |---|---|:---:|:---:|
 | **ABB** | Protocol | `16` | `33` |
 | **Acrel** | Protocol | `1` | `1` |
+| **AdvancedEnergy** | Protocol | `2` | `2` |
 | **Atmoce** | Protocol | `1` | `1` |
 | **Blet** | Protocol | `1` | `1` |
 | **CarloGavazzi** | Protocol | `11` | `8` |
@@ -206,8 +216,11 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Lufft** | Protocol | `1` | `1` |
 | **MarsRenewable** | Protocol | `1` | `0` |
 | **MeierNT** | Protocol | `1` | `2` |
+| **PDL** | Protocol | `1` | `1` |
+| **PQPlus** | Protocol | `2` | `1` |
 | **Panasonic** | Protocol | `1` | `1` |
 | **PhoenixContact** | Protocol | `1` | `1` |
+| **Pixii** | Protocol | `1` | `1` |
 | **Polier** | Protocol | `2` | `2` |
 | **Refusol** | Protocol | `1` | `2` |
 | **SAJ** | Protocol | `6` | `5` |
@@ -215,6 +228,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Schneider** | Protocol | `20` | `29` |
 | **Siel** | Protocol | `1` | `2` |
 | **Siemens** | Protocol | `3` | `5` |
+| **Sinapsi** | Protocol | `1` | `1` |
 | **Smappee** | Protocol | `1` | `1` |
 | **Socomec** | Protocol | `28` | `88` |
 | **SofarSolar** | Protocol | `9` | `57` |
@@ -223,7 +237,11 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Solis** | Protocol | `5` | `5` |
 | **Solplanet** | Protocol, Telemetry | `11` | `3` |
 | **Sungrow** | Protocol | `8` | `10` |
+| **Tbox** | Protocol | `1` | `1` |
 | **Ticmaster** | Protocol | `4` | `4` |
+| **Vectron** | Protocol | `1` | `0` |
 | **Victron** | Protocol | `3` | `9` |
 | **Webdyn** | Protocol | `1` | `1` |
 | **X7** | Protocol | `1` | `1` |
+| **YaskawaSolectria** | Protocol | `1` | `1` |
+| **Zigor** | Protocol | `3` | `4` |

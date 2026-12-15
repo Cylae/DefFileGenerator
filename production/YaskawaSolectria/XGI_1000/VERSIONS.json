@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "YaskawaSolectria",
+  "range": "XGI_1000",
+  "updated_at": "2026-12-15T04:44:18+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_YaskawaSolectria_XGI_1000_Generic.csv": {
+      "file": "WebdynSunPM/INV_YaskawaSolectria_XGI_1000_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "0ca0e5789b5667958c7d2ba2eaa70bebfe4ca84d0f793eee6ebdea1551469c94",
+      "size_bytes": 22805,
+      "register_count": 349,
+      "updated_at": "2026-12-15T04:44:18+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8cabc5b5b45bcf3f9e7615f8f874b3577d0163a07b7daf854e2f0e58cbb8a31c",
+          "size_bytes": 30583,
+          "register_count": 447,
+          "updated_at": "2026-12-15T04:44:18+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "0ca0e5789b5667958c7d2ba2eaa70bebfe4ca84d0f793eee6ebdea1551469c94",
+          "size_bytes": 22805,
+          "register_count": 349,
+          "updated_at": "2026-12-15T04:44:18+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_YaskawaSolectria_XGI_1000_Generic.ini": {
+      "file": "WebdynSun/INV_YaskawaSolectria_XGI_1000_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "035218a990dd3fdbc6b9059bc64be7b1f3ef8387f07a3e2f4a9a9ff9d0149007",
+      "size_bytes": 23287,
+      "register_count": 345,
+      "updated_at": "2026-12-15T04:44:18+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "035218a990dd3fdbc6b9059bc64be7b1f3ef8387f07a3e2f4a9a9ff9d0149007",
+          "size_bytes": 23287,
+          "register_count": 345,
+          "updated_at": "2026-12-15T04:44:18+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

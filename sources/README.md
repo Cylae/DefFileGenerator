@@ -25,10 +25,10 @@ sources/
 
 ---
 
-## Archive Summary (366 Indexed Documents)
+## Archive Summary (379 Indexed Documents)
 
-- **Indexed source documents**: `366`
-- **Manufacturers covered**: `60`
+- **Indexed source documents**: `379`
+- **Manufacturers covered**: `69`
 - **Formats**: PDF, XLSX, XLS, CSV, HTML
 - **Integrity**: 100% SHA-256 verified against `MANIFEST.json`
 
@@ -55,6 +55,8 @@ sources/
 | **ABB** | Protocol | Ultra - ModBus RTU revELV33 | [Ultra - ModBus RTU revELV33.pdf](./ABB/Ultra%20-%20ModBus%20RTU%20revELV33.pdf) | Modbus RTU / TCP / SunSpec (FC 03, 04, 06, 16) | `INV_ABB_Modbus_Ultra_Generic.csv`<br>`INV_ABB_Ultra_Inverter_Generic.csv` | `d2c1ce6dcdfc...` |
 | **ABB** | Protocol | VSN700 Data Logger Product Manual_EN | [VSN700 Data Logger Product Manual_EN.pdf](./ABB/VSN700%20Data%20Logger%20Product%20Manual_EN.pdf) | Modbus RTU / TCP / SunSpec (FC 03, 04, 06, 16) | *Manufacturer reference* | `386dfc931fa7...` |
 | **Acrel** | Protocol | DTSD1352-Manual | [DTSD1352-Manual.pdf](./Acrel/DTSD1352-Manual.pdf) | Modbus RTU (FC 03) | `MET_Acrel_DTSD1352_Generic.csv` | `c625318b4b99...` |
+| **AdvancedEnergy** | Protocol | AE_Unified_SunSpec_Map_v1.1 | [AE_Unified_SunSpec_Map_v1.1.pdf](./AdvancedEnergy/AE_Unified_SunSpec_Map_v1.1.pdf) | Modbus RTU / TCP | `INV_AdvancedEnergy_AE1000NX_SunSpec_Generic.csv` | `f4a7f5f65e06...` |
+| **AdvancedEnergy** | Protocol | sunspec_map | [sunspec_map.xml](./AdvancedEnergy/sunspec_map.xml) | Modbus RTU / TCP | `INV_AdvancedEnergy_AE1000NX_SunSpec_Generic.csv` | `97fd75b4ec3a...` |
 | **Atmoce** | Protocol | Atmoce Gateway Modbus_Protocol Interface Description 1.2 | [Atmoce Gateway Modbus_Protocol Interface Description 1.2.pdf](./Atmoce/Atmoce%20Gateway%20Modbus_Protocol%20Interface%20Description%201.2.pdf) | Modbus RTU / TCP | `COM_Atmoce_Gateway_V1.2_Generic.csv` | `a566ea4c8a23...` |
 | **Blet** | Protocol | BLET - ANEH5-US4MBP Ultrasonic Anemometer Modbus 4-20mA SUPER COMPACT | [BLET - ANEH5-US4MBP Ultrasonic Anemometer Modbus 4-20mA SUPER COMPACT.pdf](./Blet/BLET%20-%20ANEH5-US4MBP%20Ultrasonic%20Anemometer%20Modbus%204-20mA%20SUPER%20COMPACT.pdf) | Modbus RTU / TCP | `SEN_Blet_WINDSENSOR_ANEH5-US4MBP_Generic.csv` | `48a273910579...` |
 | **CarloGavazzi** | Protocol | EM21 COMMUNICATION PROTOCOL_V1r2 2010 | [EM21 COMMUNICATION PROTOCOL_V1r2 2010.pdf](./CarloGavazzi/EM21%20COMMUNICATION%20PROTOCOL_V1r2%202010.pdf) | Modbus RTU (FC 03, 04, 06, 16) | `MET_CarloGavazzi_EM21_Generic.csv` | `7333c41ab946...` |
@@ -272,8 +274,12 @@ sources/
 | **Lufft** | Protocol | Manual_WS10_FR | [Manual_WS10_FR.pdf](./Lufft/Manual_WS10_FR.pdf) | Modbus RTU / TCP | `SEN_Lufft_WS10_Generic.csv` | `4bc233e2f52a...` |
 | **MarsRenewable** | Protocol | MarsLocalController_IO List_ModbusTCP_V7.0 | [MarsLocalController_IO List_ModbusTCP_V7.0.xlsx](./MarsRenewable/MarsLocalController_IO%20List_ModbusTCP_V7.0.xlsx) | Modbus TCP (FC 03, 04, 06, 16) | *Manufacturer reference* | `a76046303553...` |
 | **MeierNT** | Protocol | ADL-SR_ModBus-Registers_Customer_EN | [ADL-SR_ModBus-Registers_Customer_EN.pdf](./MeierNT/ADL-SR_ModBus-Registers_Customer_EN.pdf) | Modbus RTU / TCP | `SEN_MeierNT_ADL-SR_Generic.csv`<br>`SEN_MeierNT_MEIER_ADL-SR_Generic.csv` | `ac5d5e2661e7...` |
+| **PDL** | Protocol | Elite_440_Modbus_Mapping | [Elite_440_Modbus_Mapping.xlsx](./PDL/Elite_440_Modbus_Mapping.xlsx) | Modbus RTU / TCP | `MET_PDL_Elite440_Generic.csv` | `ed3b14d783a9...` |
+| **PQPlus** | Protocol | 14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96 | [14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv](./PQPlus/14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv) | Modbus RTU / TCP | `MET_PQPlus_UMD96_Generic.csv` | `e20ce8c45940...` |
+| **PQPlus** | Protocol | pqplus-com-protokoll-modbus_3_0 | [pqplus-com-protokoll-modbus_3_0.pdf](./PQPlus/pqplus-com-protokoll-modbus_3_0.pdf) | Modbus RTU / TCP | *Manufacturer reference* | `766db730562d...` |
 | **Panasonic** | Protocol | kw8m_akw8115_users_e | [kw8m_akw8115_users_e.pdf](./Panasonic/kw8m_akw8115_users_e.pdf) | Modbus RTU / TCP | `MET_Panasonic_AKW8115_Generic.csv` | `500ea117230b...` |
 | **PhoenixContact** | Protocol | Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual | [Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf](./PhoenixContact/Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf) | Modbus RTU / TCP | `MET_PhoenixContact_EEM-MA600_Generic.csv` | `ce5a44456174...` |
+| **Pixii** | Protocol | U8022_06ENG_2v20_Configuration_Guide_Pixii_Powershaper_Modbus_Mapping | [U8022_06ENG_2v20_Configuration_Guide_Pixii_Powershaper_Modbus_Mapping.pdf](./Pixii/U8022_06ENG_2v20_Configuration_Guide_Pixii_Powershaper_Modbus_Mapping.pdf) | Modbus RTU / TCP | `BAT_Pixii_PowerShaper_Generic.csv` | `bc3f9d3e7e35...` |
 | **Polier** | Protocol | mtr5lmod-compteur-electrique-polier | [mtr5lmod-compteur-electrique-polier.pdf](./Polier/mtr5lmod-compteur-electrique-polier.pdf) | Modbus RTU / TCP | `MET_Polier_MTR5LMOD_Generic.csv` | `aa546ee4cafb...` |
 | **Polier** | Protocol | mtr5lmod-table-modbus-1 | [mtr5lmod-table-modbus-1.xlsx](./Polier/mtr5lmod-table-modbus-1.xlsx) | Modbus RTU / TCP | `MET_Polier_MTR5LMOD_Generic.csv` | `6f914d15652b...` |
 | **Refusol** | Protocol | Datasheet REFU 100K | [Datasheet REFU 100K.pdf](./Refusol/Datasheet%20REFU%20100K.pdf) | Modbus RTU / TCP | `INV_Refusol_GENERIC_Generic.csv`<br>`OTH_Refusol_REFU-Modbus_Protocol_Generic.csv` | `267293817bab...` |
@@ -327,6 +333,7 @@ sources/
 | **Siemens** | Protocol | GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING | [GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.pdf](./Siemens/GD458914_R6_PROTEUS%20PV-INV-EN-ICD%20MONITORING.pdf) | Modbus RTU / TCP | `INV_Siemens_GAMESA_Proteus_Generic.csv`<br>`OTH_Siemens_GD458914_R6_Generic.csv` | `ac4eb86300da...` |
 | **Siemens** | Protocol | GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING | [GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.xlsx](./Siemens/GD458914_R6_PROTEUS%20PV-INV-EN-ICD%20MONITORING.xlsx) | Modbus RTU / TCP | `INV_Siemens_GAMESA_Proteus_Generic.csv`<br>`OTH_Siemens_GD458914_R6_Generic.csv` | `fcbc35fbb292...` |
 | **Siemens** | Protocol | Manual Monichek_EN | [Manual Monichek_EN.pdf](./Siemens/Manual%20Monichek_EN.pdf) | Modbus RTU / TCP | `OTH_Siemens_DCMonitor_Monichek_Generic.csv` | `44d50356188f...` |
+| **Sinapsi** | Protocol | MOD_05_B_OF_TCP_MODBUS_SERVER_SL_Rev2 | [MOD_05_B_OF_TCP_MODBUS_SERVER_SL_Rev2.pdf](./Sinapsi/MOD_05_B_OF_TCP_MODBUS_SERVER_SL_Rev2.pdf) | Modbus RTU / TCP | `COM_Sinapsi_TCP_Modbus_Server_Generic.csv` | `faf0da906e04...` |
 | **Smappee** | Protocol | Smappee Infinity Modbus energy meter registers | [Smappee Infinity Modbus energy meter registers.xlsx](./Smappee/Smappee%20Infinity%20Modbus%20energy%20meter%20registers.xlsx) | Modbus RTU / TCP | `MET_Smappee_Infinity_Generic.csv` | `94ef9fea4ac8...` |
 | **Socomec** | Protocol | 542520b_QS_diris_b30 | [542520b_QS_diris_b30.pdf](./Socomec/542520b_QS_diris_b30.pdf) | JBUS / Modbus RTU / TCP (FC 03) | `MET_Socomec_B30_Generic.csv`<br>`MET_Socomec_Diris_A_Generic.csv`<br>`MET_Socomec_Diris_B_Generic.csv`<br>*(+1 more)* | `452b51456e6f...` |
 | **Socomec** | Protocol | 542522a_QS_diris_mod_option | [542522a_QS_diris_mod_option.pdf](./Socomec/542522a_QS_diris_mod_option.pdf) | JBUS / Modbus RTU / TCP (FC 03) | `MET_Socomec_Diris_A_Generic.csv`<br>`MET_Socomec_Diris_B_Generic.csv`<br>`MET_Socomec_Diris_Digiware_Generic.csv` | `7878898aa904...` |
@@ -395,12 +402,18 @@ sources/
 | **Sungrow** | Protocol | TI_20251013_LC300_IEC104 Communication Protocol_V9_EN | [TI_20251013_LC300_IEC104 Communication Protocol_V9_EN.xlsx](./Sungrow/TI_20251013_LC300_IEC104%20Communication%20Protocol_V9_EN.xlsx) | Modbus RTU / TCP (FC 03, 04, 06, 16) | `BAT_Sungrow_LC3000_Generic.csv`<br>`COM_Sungrow_LC300_Generic.csv`<br>`COM_Sungrow_TI_20251013_Generic.csv` | `2b48b8628879...` |
 | **Sungrow** | Protocol | TI_20251013_LC300_Modbus Communication Protocol_V8_EN | [TI_20251013_LC300_Modbus Communication Protocol_V8_EN.xlsx](./Sungrow/TI_20251013_LC300_Modbus%20Communication%20Protocol_V8_EN.xlsx) | Modbus RTU / TCP (FC 03, 04, 06, 16) | `BAT_Sungrow_LC3000_Generic.csv`<br>`COM_Sungrow_LC300_Generic.csv`<br>`COM_Sungrow_TI_20251013_Generic.csv` | `0dce73521533...` |
 | **Sungrow** | Protocol | Value work state alarms | [Value work state alarms.xlsx](./Sungrow/Value%20work%20state%20alarms.xlsx) | Modbus RTU / TCP (FC 03, 04, 06, 16) | `INV_Sungrow_WORK_MODBUS_Generic.csv` | `c91918dcfaef...` |
+| **Tbox** | Protocol | Acero_Dondish_SCADA_Gateway_Modbus_Registers | [Acero_Dondish_SCADA_Gateway_Modbus_Registers.xlsx](./Tbox/Acero_Dondish_SCADA_Gateway_Modbus_Registers.xlsx) | Modbus RTU / TCP | `COM_Tbox_Acero_SCADA_Generic.csv` | `c4abe9f537a2...` |
 | **Ticmaster** | Protocol | Copie de TicMaster-Mapping - FW41.39+ (006) | [Copie de TicMaster-Mapping - FW41.39+ (006).xlsx](./Ticmaster/Copie%20de%20TicMaster-Mapping%20-%20FW41.39%2B%20%28006%29.xlsx) | Modbus RTU / TCP | `OTH_Ticmaster_Mapping_-_Generic.csv` | `fad4ab8c3e31...` |
 | **Ticmaster** | Protocol | TicMaster-Mapping - FW41.48+ | [TicMaster-Mapping - FW41.48+.xlsx](./Ticmaster/TicMaster-Mapping%20-%20FW41.48%2B.xlsx) | Modbus RTU / TCP | `OTH_Ticmaster_Mapping_-_Generic.csv` | `1a5251868221...` |
 | **Ticmaster** | Protocol | TicMaster-Mapping - FW41.60 | [TicMaster-Mapping - FW41.60.xlsx](./Ticmaster/TicMaster-Mapping%20-%20FW41.60.xlsx) | Modbus RTU / TCP | `OTH_Ticmaster_Mapping_-_Generic.csv` | `b6e4c872b000...` |
 | **Ticmaster** | Protocol | TicMaster-Mapping-FW41.22 | [TicMaster-Mapping-FW41.22.xlsx](./Ticmaster/TicMaster-Mapping-FW41.22.xlsx) | Modbus RTU / TCP | `OTH_Ticmaster_Mapping_-_Generic.csv` | `492f419c45ee...` |
+| **Vectron** | Protocol | Modbus_Vectron | [Modbus_Vectron.csv](./Vectron/Modbus_Vectron.csv) | Modbus RTU / TCP | *Manufacturer reference* | `1c13f044f609...` |
 | **Victron** | Protocol | CCGX-Modbus-TCP-register-list-2.07 | [CCGX-Modbus-TCP-register-list-2.07.xlsx](./Victron/CCGX-Modbus-TCP-register-list-2.07.xlsx) | Modbus RTU / TCP | `OTH_Victron_CCGX-Modbus-TCP-register-list-2.07_Generic.csv`<br>`OTH_Victron_CCGX-Modbus-TCP-register-list-2.23_Generic.csv`<br>`OTH_Victron_CCGX-Modbus-TCP-register-list-2.80_Generic.csv` | `42fd5cab2291...` |
 | **Victron** | Protocol | CCGX-Modbus-TCP-register-list-2.23 | [CCGX-Modbus-TCP-register-list-2.23.xlsx](./Victron/CCGX-Modbus-TCP-register-list-2.23.xlsx) | Modbus RTU / TCP | `OTH_Victron_CCGX-Modbus-TCP-register-list-2.07_Generic.csv`<br>`OTH_Victron_CCGX-Modbus-TCP-register-list-2.23_Generic.csv`<br>`OTH_Victron_CCGX-Modbus-TCP-register-list-2.80_Generic.csv` | `44ea87e36a23...` |
 | **Victron** | Protocol | CCGX-Modbus-TCP-register-list-2.80 | [CCGX-Modbus-TCP-register-list-2.80.xlsx](./Victron/CCGX-Modbus-TCP-register-list-2.80.xlsx) | Modbus RTU / TCP | `OTH_Victron_CCGX-Modbus-TCP-register-list-2.07_Generic.csv`<br>`OTH_Victron_CCGX-Modbus-TCP-register-list-2.23_Generic.csv`<br>`OTH_Victron_CCGX-Modbus-TCP-register-list-2.80_Generic.csv` | `3ab649efbe18...` |
 | **Webdyn** | Protocol | Webdyn - Sens'RF WM-Bus - User Manual_EN | [Webdyn - Sens'RF WM-Bus - User Manual_EN.pdf](./Webdyn/Webdyn%20-%20Sens%27RF%20WM-Bus%20-%20User%20Manual_EN.pdf) | Modbus RTU / TCP | `OTH_Webdyn_Sens_IO-8AI_Generic.csv` | `2bce33a65e0f...` |
 | **X7** | Protocol | X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta | [X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta.xlsx](./X7/X7-ModbusTcp-PORT502-20261105-V1.0.6-Beta.xlsx) | Modbus TCP (FC 03, 04, 06, 16) | `BAT_X7_X7_BESS_Generic.csv` | `17630570efc9...` |
+| **YaskawaSolectria** | Protocol | docr-070999-a_solectria_xgi_1000_modbus_map | [docr-070999-a_solectria_xgi_1000_modbus_map.pdf](./YaskawaSolectria/docr-070999-a_solectria_xgi_1000_modbus_map.pdf) | Modbus RTU / TCP | `INV_YaskawaSolectria_XGI_1000_Generic.csv` | `62c4fd843914...` |
+| **Zigor** | Protocol | WPM_Inverter_ZIGOR_STR120-250 | [WPM_Inverter_ZIGOR_STR120-250.csv](./Zigor/WPM_Inverter_ZIGOR_STR120-250.csv) | Modbus RTU / TCP | `INV_Zigor_STR120_250_Generic.csv` | `440450d08b58...` |
+| **Zigor** | Protocol | WPM_Inverter_ZIGOR_STR20-50 | [WPM_Inverter_ZIGOR_STR20-50.csv](./Zigor/WPM_Inverter_ZIGOR_STR20-50.csv) | Modbus RTU / TCP | `INV_Zigor_STR20_50_Generic.csv` | `5b33edb0aea5...` |
+| **Zigor** | Protocol | ZIGOR_ZGR_SOLAR_STR_Modbus_221207 | [ZIGOR_ZGR_SOLAR_STR_Modbus_221207.pdf](./Zigor/ZIGOR_ZGR_SOLAR_STR_Modbus_221207.pdf) | Modbus RTU / TCP | `INV_Zigor_STR120_250_Generic.csv`<br>`INV_Zigor_STR20_50_Generic.csv` | `cdf06659a225...` |

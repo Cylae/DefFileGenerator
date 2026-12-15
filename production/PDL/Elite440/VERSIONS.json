@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "PDL",
+  "range": "Elite440",
+  "updated_at": "2026-12-15T04:44:26+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_PDL_Elite440_Generic.csv": {
+      "file": "WebdynSunPM/MET_PDL_Elite440_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0e3ae264f67f663a6e20b27fa45fa8f0f699a079f3754704000c1575e85ab35e",
+      "size_bytes": 26897,
+      "register_count": 428,
+      "updated_at": "2026-12-15T04:44:26+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0e3ae264f67f663a6e20b27fa45fa8f0f699a079f3754704000c1575e85ab35e",
+          "size_bytes": 26897,
+          "register_count": 428,
+          "updated_at": "2026-12-15T04:44:26+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_PDL_Elite440_Generic.ini": {
+      "file": "WebdynSun/MET_PDL_Elite440_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c4d8510f0349bdca59a0031a66002138fef502d3e6f987330ee2bb0a75434f36",
+      "size_bytes": 22099,
+      "register_count": 428,
+      "updated_at": "2026-12-15T04:44:26+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c4d8510f0349bdca59a0031a66002138fef502d3e6f987330ee2bb0a75434f36",
+          "size_bytes": 22099,
+          "register_count": 428,
+          "updated_at": "2026-12-15T04:44:26+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

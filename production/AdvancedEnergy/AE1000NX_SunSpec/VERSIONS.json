@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "AdvancedEnergy",
+  "range": "AE1000NX_SunSpec",
+  "updated_at": "2026-12-15T04:44:26+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/INV_AdvancedEnergy_AE1000NX_SunSpec_Generic.csv": {
+      "file": "WebdynSunPM/INV_AdvancedEnergy_AE1000NX_SunSpec_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5f9176515a034257c0cfa8c552829abad1b685545341d4f725c713c18f5f8384",
+      "size_bytes": 11479,
+      "register_count": 173,
+      "updated_at": "2026-12-15T04:44:26+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5f9176515a034257c0cfa8c552829abad1b685545341d4f725c713c18f5f8384",
+          "size_bytes": 11479,
+          "register_count": 173,
+          "updated_at": "2026-12-15T04:44:26+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/INV_AdvancedEnergy_AE1000NX_SunSpec_Generic.ini": {
+      "file": "WebdynSun/INV_AdvancedEnergy_AE1000NX_SunSpec_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f634967f9a4564700da3cdfd4c217d88cfda0cf165a7d4f58346aaac92fe9e6c",
+      "size_bytes": 7496,
+      "register_count": 173,
+      "updated_at": "2026-12-15T04:44:26+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f634967f9a4564700da3cdfd4c217d88cfda0cf165a7d4f58346aaac92fe9e6c",
+          "size_bytes": 7496,
+          "register_count": 173,
+          "updated_at": "2026-12-15T04:44:26+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

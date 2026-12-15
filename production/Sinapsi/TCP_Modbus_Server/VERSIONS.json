@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Sinapsi",
+  "range": "TCP_Modbus_Server",
+  "updated_at": "2026-12-15T04:44:22+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/COM_Sinapsi_TCP_Modbus_Server_Generic.csv": {
+      "file": "WebdynSunPM/COM_Sinapsi_TCP_Modbus_Server_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "cceb98521d3045e6c6b40ba7e42a94ea3be97a7ed3a399522a201c61800eb761",
+      "size_bytes": 1805,
+      "register_count": 34,
+      "updated_at": "2026-12-15T04:44:22+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cceb98521d3045e6c6b40ba7e42a94ea3be97a7ed3a399522a201c61800eb761",
+          "size_bytes": 1805,
+          "register_count": 34,
+          "updated_at": "2026-12-15T04:44:22+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/COM_Sinapsi_TCP_Modbus_Server_Generic.ini": {
+      "file": "WebdynSun/COM_Sinapsi_TCP_Modbus_Server_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "06779e49da578f7834e3f4338d6627160d584a8adec488d3f068684aec3aff61",
+      "size_bytes": 2152,
+      "register_count": 34,
+      "updated_at": "2026-12-15T04:44:22+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "06779e49da578f7834e3f4338d6627160d584a8adec488d3f068684aec3aff61",
+          "size_bytes": 2152,
+          "register_count": 34,
+          "updated_at": "2026-12-15T04:44:22+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

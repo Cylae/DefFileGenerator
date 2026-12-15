@@ -1,0 +1,360 @@
+Modbus;Logger;Tbox;Acero_SCADA;;;;;;;
+1;3;11600;U32;;Inverter-1 - Active power/Real time power;inverter1_active_powerreal_time_power;0.001000;0.000000;kW;4
+2;3;11602;U32;;Inverter-1 - Total   DC   output power;inverter1_total_dc_output_power;0.001000;0.000000;kW;4
+3;3;11604;U32;;Inverter-1 - Total energy;inverter1_total_energy;1.000000;0.000000;kWh;4
+4;3;11606;U32;;Inverter-1 - Energy this month;inverter1_energy_this_month;1.000000;0.000000;kWh;4
+5;3;11608;U32;;Inverter-1 - Energy last month;inverter1_energy_last_month;1.000000;0.000000;kWh;4
+6;3;11610;U16;;Inverter-1 - Energy today;inverter1_energy_today;1.000000;0.000000;kWh;4
+7;3;11611;U16;;Inverter-1 - Energy last day;inverter1_energy_last_day;1.000000;0.000000;kWh;4
+8;3;11612;U32;;Inverter-1 - Energy this year;inverter1_energy_this_year;1.000000;0.000000;kWh;4
+9;3;11614;U32;;Inverter-1 - Energy last year;inverter1_energy_last_year;1.000000;0.000000;kWh;4
+10;3;11616;U16;;Inverter-1 - DC Bus Bar voltage;inverter1_dc_bus_bar_voltage;0.100000;0.000000;V;4
+11;3;11617;U16;;Inverter-1 - DC Half Bus Bar voltage;inverter1_dc_half_bus_bar_voltage;0.100000;0.000000;V;4
+12;3;11618;U16;;Inverter-1 - AB  line  voltage;inverter1_ab_line_voltage;0.100000;0.000000;V;4
+13;3;11619;U16;;Inverter-1 - BC  line  voltage;inverter1_bc_line_voltage;0.100000;0.000000;V;4
+14;3;11620;U16;;Inverter-1 - A phase current;inverter1_a_phase_current;0.100000;0.000000;A;4
+15;3;11621;U16;;Inverter-1 - B phase current;inverter1_b_phase_current;0.100000;0.000000;A;4
+16;3;11622;U16;;Inverter-1 - C phase current;inverter1_c_phase_current;0.100000;0.000000;A;4
+17;3;11623;U16;;Inverter-1 - Inverter temperature;inverter1_inverter_temperature;0.100000;0.000000;°C;4
+18;3;11624;U16;;Inverter-1 - Grid Frequency;inverter1_grid_frequency;0.100000;0.000000;Hz;4
+19;3;11625;U16;;Inverter-1 - Inverter status;inverter1_inverter_status;1.000000;0.000000;;4
+20;3;11626;U16;;Inverter-1 - On Off Mode;inverter1_on_off_mode;1.000000;0.000000;;4
+21;3;11627;U16;;Inverter-1 - Power Limit Mode;inverter1_power_limit_mode;1.000000;0.000000;;4
+22;3;11628;U16;;Inverter-1 - Working Mode;inverter1_working_mode;1.000000;0.000000;;4
+23;3;11629;U16;;Inverter-1 - Power Limit;inverter1_power_limit;0.010000;0.000000;%;4
+24;3;11630;U16;;Inverter-1 - CA  line  voltage;inverter1_ca_line_voltage;0.100000;0.000000;V;4
+25;3;11631;U16;;Inverter-1 - DC Current - String 1;inverter1_dc_current_string_1;0.100000;0.000000;A;4
+26;3;11632;U16;;Inverter-1 - DC Current - String 2;inverter1_dc_current_string_2;0.100000;0.000000;A;4
+27;3;11633;U16;;Inverter-1 - DC Current - String 3;inverter1_dc_current_string_3;0.100000;0.000000;A;4
+28;3;11634;U16;;Inverter-1 - DC Current - String 4;inverter1_dc_current_string_4;0.100000;0.000000;A;4
+29;3;11635;U16;;Inverter-1 - DC Current - String 5;inverter1_dc_current_string_5;0.100000;0.000000;A;4
+30;3;11636;U16;;Inverter-1 - DC Current - String 6;inverter1_dc_current_string_6;0.100000;0.000000;A;4
+31;3;11637;U16;;Inverter-1 - DC Current - String 7;inverter1_dc_current_string_7;0.100000;0.000000;A;4
+32;3;11638;U16;;Inverter-1 - DC Current - String 8;inverter1_dc_current_string_8;0.100000;0.000000;A;4
+33;3;11639;U16;;Inverter-1 - DC Current - String 9;inverter1_dc_current_string_9;0.100000;0.000000;A;4
+34;3;11640;U16;;Inverter-1 - DC Current - String 10;inverter1_dc_current_string_10;0.100000;0.000000;A;4
+35;3;11641;U16;;Inverter-1 - DC Current - String 11;inverter1_dc_current_string_11;0.100000;0.000000;A;4
+36;3;11642;U16;;Inverter-1 - DC Current - String 12;inverter1_dc_current_string_12;0.100000;0.000000;A;4
+37;3;11643;U16;;Inverter-1 - DC Current - String 13;inverter1_dc_current_string_13;0.100000;0.000000;A;4
+38;3;11644;U16;;Inverter-1 - DC Current - String 14;inverter1_dc_current_string_14;0.100000;0.000000;A;4
+39;3;11645;U16;;Inverter-1 - DC Current - String 15;inverter1_dc_current_string_15;0.100000;0.000000;A;4
+40;3;11661;U16;;Inverter-1 - DC Current - String 16;inverter1_dc_current_string_16;0.100000;0.000000;A;4
+41;3;11662;U16;;Inverter-1 - DC Current - String 17;inverter1_dc_current_string_17;0.100000;0.000000;A;4
+42;3;11663;U16;;Inverter-1 - DC Current - String 18;inverter1_dc_current_string_18;0.100000;0.000000;A;4
+43;3;11664;U16;;Inverter-1 - DC Current - String 19;inverter1_dc_current_string_19;0.100000;0.000000;A;4
+44;3;11665;U16;;Inverter-1 - DC Current - String 20;inverter1_dc_current_string_20;0.100000;0.000000;A;4
+45;3;11646;U16;;Inverter-1 - DC Voltage - String 1;inverter1_dc_voltage_string_1;0.100000;0.000000;V;4
+46;3;11647;U16;;Inverter-1 - DC Voltage - String 2;inverter1_dc_voltage_string_2;0.100000;0.000000;V;4
+47;3;11648;U16;;Inverter-1 - DC Voltage - String 3;inverter1_dc_voltage_string_3;0.100000;0.000000;V;4
+48;3;11649;U16;;Inverter-1 - DC Voltage - String 4;inverter1_dc_voltage_string_4;0.100000;0.000000;V;4
+49;3;11650;U16;;Inverter-1 - DC Voltage - String 5;inverter1_dc_voltage_string_5;0.100000;0.000000;V;4
+50;3;11651;U16;;Inverter-1 - DC Voltage - String 6;inverter1_dc_voltage_string_6;0.100000;0.000000;V;4
+51;3;11652;U16;;Inverter-1 - DC Voltage - String 7;inverter1_dc_voltage_string_7;0.100000;0.000000;V;4
+52;3;11653;U16;;Inverter-1 - DC Voltage - String 8;inverter1_dc_voltage_string_8;0.100000;0.000000;V;4
+53;3;11654;U16;;Inverter-1 - DC Voltage - String 9;inverter1_dc_voltage_string_9;0.100000;0.000000;V;4
+54;3;11655;U16;;Inverter-1 - DC Voltage - String 10;inverter1_dc_voltage_string_10;0.100000;0.000000;V;4
+55;3;11900;U16;;Inverter-1 - On Off Mode Target;inverter1_on_off_mode_target;1.000000;0.000000;;4
+56;3;11901;U16;;Inverter-1 - Power limit mode Target;inverter1_power_limit_mode_target;1.000000;0.000000;;4
+57;3;11902;U16;;Inverter-1 - Working Mode Target;inverter1_working_mode_target;1.000000;0.000000;;4
+58;3;11903;U16;;Inverter-1 - Power Limit Target;inverter1_power_limit_target;0.010000;0.000000;%;4
+59;3;12600;U32;;Inverter-2 - Active power/Real time power;inverter2_active_powerreal_time_power;0.001000;0.000000;kW;4
+60;3;12602;U32;;Inverter-2 - Total   DC   output power;inverter2_total_dc_output_power;0.001000;0.000000;kW;4
+61;3;12604;U32;;Inverter-2 - Total energy;inverter2_total_energy;1.000000;0.000000;kWh;4
+62;3;12606;U32;;Inverter-2 - Energy this month;inverter2_energy_this_month;1.000000;0.000000;kWh;4
+63;3;12608;U32;;Inverter-2 - Energy last month;inverter2_energy_last_month;1.000000;0.000000;kWh;4
+64;3;12610;U16;;Inverter-2 - Energy today;inverter2_energy_today;1.000000;0.000000;kWh;4
+65;3;12611;U16;;Inverter-2 - Energy last day;inverter2_energy_last_day;1.000000;0.000000;kWh;4
+66;3;12612;U32;;Inverter-2 - Energy this year;inverter2_energy_this_year;1.000000;0.000000;kWh;4
+67;3;12614;U32;;Inverter-2 - Energy last year;inverter2_energy_last_year;1.000000;0.000000;kWh;4
+68;3;12616;U16;;Inverter-2 - DC Bus Bar voltage;inverter2_dc_bus_bar_voltage;0.100000;0.000000;V;4
+69;3;12617;U16;;Inverter-2 - DC Half Bus Bar voltage;inverter2_dc_half_bus_bar_voltage;0.100000;0.000000;V;4
+70;3;12618;U16;;Inverter-2 - AB  line  voltage;inverter2_ab_line_voltage;0.100000;0.000000;V;4
+71;3;12619;U16;;Inverter-2 - BC  line  voltage;inverter2_bc_line_voltage;0.100000;0.000000;V;4
+72;3;12620;U16;;Inverter-2 - A phase current;inverter2_a_phase_current;0.100000;0.000000;A;4
+73;3;12621;U16;;Inverter-2 - B phase current;inverter2_b_phase_current;0.100000;0.000000;A;4
+74;3;12622;U16;;Inverter-2 - C phase current;inverter2_c_phase_current;0.100000;0.000000;A;4
+75;3;12623;U16;;Inverter-2 - Inverter temperature;inverter2_inverter_temperature;0.100000;0.000000;°C;4
+76;3;12624;U16;;Inverter-2 - Grid Frequency;inverter2_grid_frequency;0.100000;0.000000;Hz;4
+77;3;12625;U16;;Inverter-2 - Inverter status;inverter2_inverter_status;1.000000;0.000000;;4
+78;3;12626;U16;;Inverter-2 - On Off Mode;inverter2_on_off_mode;1.000000;0.000000;;4
+79;3;12627;U16;;Inverter-2 - Power Limit Mode;inverter2_power_limit_mode;1.000000;0.000000;;4
+80;3;12628;U16;;Inverter-2 - Working Mode;inverter2_working_mode;1.000000;0.000000;;4
+81;3;12629;U16;;Inverter-2 - Power Limit;inverter2_power_limit;0.010000;0.000000;%;4
+82;3;12630;U16;;Inverter-2 - CA  line  voltage;inverter2_ca_line_voltage;0.100000;0.000000;V;4
+83;3;12631;U16;;Inverter-2 - DC Current - String 1;inverter2_dc_current_string_1;0.100000;0.000000;A;4
+84;3;12632;U16;;Inverter-2 - DC Current - String 2;inverter2_dc_current_string_2;0.100000;0.000000;A;4
+85;3;12633;U16;;Inverter-2 - DC Current - String 3;inverter2_dc_current_string_3;0.100000;0.000000;A;4
+86;3;12634;U16;;Inverter-2 - DC Current - String 4;inverter2_dc_current_string_4;0.100000;0.000000;A;4
+87;3;12635;U16;;Inverter-2 - DC Current - String 5;inverter2_dc_current_string_5;0.100000;0.000000;A;4
+88;3;12636;U16;;Inverter-2 - DC Current - String 6;inverter2_dc_current_string_6;0.100000;0.000000;A;4
+89;3;12637;U16;;Inverter-2 - DC Current - String 7;inverter2_dc_current_string_7;0.100000;0.000000;A;4
+90;3;12638;U16;;Inverter-2 - DC Current - String 8;inverter2_dc_current_string_8;0.100000;0.000000;A;4
+91;3;12639;U16;;Inverter-2 - DC Current - String 9;inverter2_dc_current_string_9;0.100000;0.000000;A;4
+92;3;12640;U16;;Inverter-2 - DC Current - String 10;inverter2_dc_current_string_10;0.100000;0.000000;A;4
+93;3;12641;U16;;Inverter-2 - DC Current - String 11;inverter2_dc_current_string_11;0.100000;0.000000;A;4
+94;3;12642;U16;;Inverter-2 - DC Current - String 12;inverter2_dc_current_string_12;0.100000;0.000000;A;4
+95;3;12643;U16;;Inverter-2 - DC Current - String 13;inverter2_dc_current_string_13;0.100000;0.000000;A;4
+96;3;12644;U16;;Inverter-2 - DC Current - String 14;inverter2_dc_current_string_14;0.100000;0.000000;A;4
+97;3;12645;U16;;Inverter-2 - DC Current - String 15;inverter2_dc_current_string_15;0.100000;0.000000;A;4
+98;3;12661;U16;;Inverter-2 - DC Current - String 16;inverter2_dc_current_string_16;0.100000;0.000000;A;4
+99;3;12662;U16;;Inverter-2 - DC Current - String 17;inverter2_dc_current_string_17;0.100000;0.000000;A;4
+100;3;12663;U16;;Inverter-2 - DC Current - String 18;inverter2_dc_current_string_18;0.100000;0.000000;A;4
+101;3;12664;U16;;Inverter-2 - DC Current - String 19;inverter2_dc_current_string_19;0.100000;0.000000;A;4
+102;3;12665;U16;;Inverter-2 - DC Current - String 20;inverter2_dc_current_string_20;0.100000;0.000000;A;4
+103;3;12646;U16;;Inverter-2 - DC Voltage - String 1;inverter2_dc_voltage_string_1;0.100000;0.000000;V;4
+104;3;12647;U16;;Inverter-2 - DC Voltage - String 2;inverter2_dc_voltage_string_2;0.100000;0.000000;V;4
+105;3;12648;U16;;Inverter-2 - DC Voltage - String 3;inverter2_dc_voltage_string_3;0.100000;0.000000;V;4
+106;3;12649;U16;;Inverter-2 - DC Voltage - String 4;inverter2_dc_voltage_string_4;0.100000;0.000000;V;4
+107;3;12650;U16;;Inverter-2 - DC Voltage - String 5;inverter2_dc_voltage_string_5;0.100000;0.000000;V;4
+108;3;12651;U16;;Inverter-2 - DC Voltage - String 6;inverter2_dc_voltage_string_6;0.100000;0.000000;V;4
+109;3;12652;U16;;Inverter-2 - DC Voltage - String 7;inverter2_dc_voltage_string_7;0.100000;0.000000;V;4
+110;3;12653;U16;;Inverter-2 - DC Voltage - String 8;inverter2_dc_voltage_string_8;0.100000;0.000000;V;4
+111;3;12654;U16;;Inverter-2 - DC Voltage - String 9;inverter2_dc_voltage_string_9;0.100000;0.000000;V;4
+112;3;12655;U16;;Inverter-2 - DC Voltage - String 10;inverter2_dc_voltage_string_10;0.100000;0.000000;V;4
+113;3;12900;U16;;Inverter-2 - On Off Mode Target;inverter2_on_off_mode_target;1.000000;0.000000;;4
+114;3;12901;U16;;Inverter-2 - Power limit mode Target;inverter2_power_limit_mode_target;1.000000;0.000000;;4
+115;3;12902;U16;;Inverter-2 - Working Mode Target;inverter2_working_mode_target;1.000000;0.000000;;4
+116;3;12903;U16;;Inverter-2 - Power Limit Target;inverter2_power_limit_target;0.010000;0.000000;%;4
+117;3;13600;U32;;Inverter-3 - Active power/Real time power;inverter3_active_powerreal_time_power;0.001000;0.000000;kW;4
+118;3;13602;U32;;Inverter-3 - Total   DC   output power;inverter3_total_dc_output_power;0.001000;0.000000;kW;4
+119;3;13604;U32;;Inverter-3 - Total energy;inverter3_total_energy;1.000000;0.000000;kWh;4
+120;3;13606;U32;;Inverter-3 - Energy this month;inverter3_energy_this_month;1.000000;0.000000;kWh;4
+121;3;13608;U32;;Inverter-3 - Energy last month;inverter3_energy_last_month;1.000000;0.000000;kWh;4
+122;3;13610;U16;;Inverter-3 - Energy today;inverter3_energy_today;1.000000;0.000000;kWh;4
+123;3;13611;U16;;Inverter-3 - Energy last day;inverter3_energy_last_day;1.000000;0.000000;kWh;4
+124;3;13612;U32;;Inverter-3 - Energy this year;inverter3_energy_this_year;1.000000;0.000000;kWh;4
+125;3;13614;U32;;Inverter-3 - Energy last year;inverter3_energy_last_year;1.000000;0.000000;kWh;4
+126;3;13616;U16;;Inverter-3 - DC Bus Bar voltage;inverter3_dc_bus_bar_voltage;0.100000;0.000000;V;4
+127;3;13617;U16;;Inverter-3 - DC Half Bus Bar voltage;inverter3_dc_half_bus_bar_voltage;0.100000;0.000000;V;4
+128;3;13618;U16;;Inverter-3 - AB  line  voltage;inverter3_ab_line_voltage;0.100000;0.000000;V;4
+129;3;13619;U16;;Inverter-3 - BC  line  voltage;inverter3_bc_line_voltage;0.100000;0.000000;V;4
+130;3;13620;U16;;Inverter-3 - A phase current;inverter3_a_phase_current;0.100000;0.000000;A;4
+131;3;13621;U16;;Inverter-3 - B phase current;inverter3_b_phase_current;0.100000;0.000000;A;4
+132;3;13622;U16;;Inverter-3 - C phase current;inverter3_c_phase_current;0.100000;0.000000;A;4
+133;3;13623;U16;;Inverter-3 - Inverter temperature;inverter3_inverter_temperature;0.100000;0.000000;°C;4
+134;3;13624;U16;;Inverter-3 - Grid Frequency;inverter3_grid_frequency;0.100000;0.000000;Hz;4
+135;3;13625;U16;;Inverter-3 - Inverter status;inverter3_inverter_status;1.000000;0.000000;;4
+136;3;13626;U16;;Inverter-3 - On Off Mode;inverter3_on_off_mode;1.000000;0.000000;;4
+137;3;13627;U16;;Inverter-3 - Power Limit Mode;inverter3_power_limit_mode;1.000000;0.000000;;4
+138;3;13628;U16;;Inverter-3 - Working Mode;inverter3_working_mode;1.000000;0.000000;;4
+139;3;13629;U16;;Inverter-3 - Power Limit;inverter3_power_limit;0.010000;0.000000;%;4
+140;3;13630;U16;;Inverter-3 - CA  line  voltage;inverter3_ca_line_voltage;0.100000;0.000000;V;4
+141;3;13631;U16;;Inverter-3 - DC Current - String 1;inverter3_dc_current_string_1;0.100000;0.000000;A;4
+142;3;13632;U16;;Inverter-3 - DC Current - String 2;inverter3_dc_current_string_2;0.100000;0.000000;A;4
+143;3;13633;U16;;Inverter-3 - DC Current - String 3;inverter3_dc_current_string_3;0.100000;0.000000;A;4
+144;3;13634;U16;;Inverter-3 - DC Current - String 4;inverter3_dc_current_string_4;0.100000;0.000000;A;4
+145;3;13635;U16;;Inverter-3 - DC Current - String 5;inverter3_dc_current_string_5;0.100000;0.000000;A;4
+146;3;13636;U16;;Inverter-3 - DC Current - String 6;inverter3_dc_current_string_6;0.100000;0.000000;A;4
+147;3;13637;U16;;Inverter-3 - DC Current - String 7;inverter3_dc_current_string_7;0.100000;0.000000;A;4
+148;3;13638;U16;;Inverter-3 - DC Current - String 8;inverter3_dc_current_string_8;0.100000;0.000000;A;4
+149;3;13639;U16;;Inverter-3 - DC Current - String 9;inverter3_dc_current_string_9;0.100000;0.000000;A;4
+150;3;13640;U16;;Inverter-3 - DC Current - String 10;inverter3_dc_current_string_10;0.100000;0.000000;A;4
+151;3;13641;U16;;Inverter-3 - DC Current - String 11;inverter3_dc_current_string_11;0.100000;0.000000;A;4
+152;3;13642;U16;;Inverter-3 - DC Current - String 12;inverter3_dc_current_string_12;0.100000;0.000000;A;4
+153;3;13643;U16;;Inverter-3 - DC Current - String 13;inverter3_dc_current_string_13;0.100000;0.000000;A;4
+154;3;13644;U16;;Inverter-3 - DC Current - String 14;inverter3_dc_current_string_14;0.100000;0.000000;A;4
+155;3;13645;U16;;Inverter-3 - DC Current - String 15;inverter3_dc_current_string_15;0.100000;0.000000;A;4
+156;3;13661;U16;;Inverter-3 - DC Current - String 16;inverter3_dc_current_string_16;0.100000;0.000000;A;4
+157;3;13662;U16;;Inverter-3 - DC Current - String 17;inverter3_dc_current_string_17;0.100000;0.000000;A;4
+158;3;13663;U16;;Inverter-3 - DC Current - String 18;inverter3_dc_current_string_18;0.100000;0.000000;A;4
+159;3;13664;U16;;Inverter-3 - DC Current - String 19;inverter3_dc_current_string_19;0.100000;0.000000;A;4
+160;3;13665;U16;;Inverter-3 - DC Current - String 20;inverter3_dc_current_string_20;0.100000;0.000000;A;4
+161;3;13646;U16;;Inverter-3 - DC Voltage - String 1;inverter3_dc_voltage_string_1;0.100000;0.000000;V;4
+162;3;13647;U16;;Inverter-3 - DC Voltage - String 2;inverter3_dc_voltage_string_2;0.100000;0.000000;V;4
+163;3;13648;U16;;Inverter-3 - DC Voltage - String 3;inverter3_dc_voltage_string_3;0.100000;0.000000;V;4
+164;3;13649;U16;;Inverter-3 - DC Voltage - String 4;inverter3_dc_voltage_string_4;0.100000;0.000000;V;4
+165;3;13650;U16;;Inverter-3 - DC Voltage - String 5;inverter3_dc_voltage_string_5;0.100000;0.000000;V;4
+166;3;13651;U16;;Inverter-3 - DC Voltage - String 6;inverter3_dc_voltage_string_6;0.100000;0.000000;V;4
+167;3;13652;U16;;Inverter-3 - DC Voltage - String 7;inverter3_dc_voltage_string_7;0.100000;0.000000;V;4
+168;3;13653;U16;;Inverter-3 - DC Voltage - String 8;inverter3_dc_voltage_string_8;0.100000;0.000000;V;4
+169;3;13654;U16;;Inverter-3 - DC Voltage - String 9;inverter3_dc_voltage_string_9;0.100000;0.000000;V;4
+170;3;13655;U16;;Inverter-3 - DC Voltage - String 10;inverter3_dc_voltage_string_10;0.100000;0.000000;V;4
+171;3;13900;U16;;Inverter-3 - On Off Mode Target;inverter3_on_off_mode_target;1.000000;0.000000;;4
+172;3;13901;U16;;Inverter-3 - Power limit mode Target;inverter3_power_limit_mode_target;1.000000;0.000000;;4
+173;3;13902;U16;;Inverter-3 - Working Mode Target;inverter3_working_mode_target;1.000000;0.000000;;4
+174;3;13903;U16;;Inverter-3 - Power Limit Target;inverter3_power_limit_target;0.010000;0.000000;%;4
+175;3;14600;U32;;Inverter-4 - Active power/Real time power;inverter4_active_powerreal_time_power;0.001000;0.000000;kW;4
+176;3;14602;U32;;Inverter-4 - Total   DC   output power;inverter4_total_dc_output_power;0.001000;0.000000;kW;4
+177;3;14604;U32;;Inverter-4 - Total energy;inverter4_total_energy;1.000000;0.000000;kWh;4
+178;3;14606;U32;;Inverter-4 - Energy this month;inverter4_energy_this_month;1.000000;0.000000;kWh;4
+179;3;14608;U32;;Inverter-4 - Energy last month;inverter4_energy_last_month;1.000000;0.000000;kWh;4
+180;3;14610;U16;;Inverter-4 - Energy today;inverter4_energy_today;1.000000;0.000000;kWh;4
+181;3;14611;U16;;Inverter-4 - Energy last day;inverter4_energy_last_day;1.000000;0.000000;kWh;4
+182;3;14612;U32;;Inverter-4 - Energy this year;inverter4_energy_this_year;1.000000;0.000000;kWh;4
+183;3;14614;U32;;Inverter-4 - Energy last year;inverter4_energy_last_year;1.000000;0.000000;kWh;4
+184;3;14616;U16;;Inverter-4 - DC Bus Bar voltage;inverter4_dc_bus_bar_voltage;0.100000;0.000000;V;4
+185;3;14617;U16;;Inverter-4 - DC Half Bus Bar voltage;inverter4_dc_half_bus_bar_voltage;0.100000;0.000000;V;4
+186;3;14618;U16;;Inverter-4 - AB  line  voltage;inverter4_ab_line_voltage;0.100000;0.000000;V;4
+187;3;14619;U16;;Inverter-4 - BC  line  voltage;inverter4_bc_line_voltage;0.100000;0.000000;V;4
+188;3;14620;U16;;Inverter-4 - A phase current;inverter4_a_phase_current;0.100000;0.000000;A;4
+189;3;14621;U16;;Inverter-4 - B phase current;inverter4_b_phase_current;0.100000;0.000000;A;4
+190;3;14622;U16;;Inverter-4 - C phase current;inverter4_c_phase_current;0.100000;0.000000;A;4
+191;3;14623;U16;;Inverter-4 - Inverter temperature;inverter4_inverter_temperature;0.100000;0.000000;°C;4
+192;3;14624;U16;;Inverter-4 - Grid Frequency;inverter4_grid_frequency;0.100000;0.000000;Hz;4
+193;3;14625;U16;;Inverter-4 - Inverter status;inverter4_inverter_status;1.000000;0.000000;;4
+194;3;14626;U16;;Inverter-4 - On Off Mode;inverter4_on_off_mode;1.000000;0.000000;;4
+195;3;14627;U16;;Inverter-4 - Power Limit Mode;inverter4_power_limit_mode;1.000000;0.000000;;4
+196;3;14628;U16;;Inverter-4 - Working Mode;inverter4_working_mode;1.000000;0.000000;;4
+197;3;14629;U16;;Inverter-4 - Power Limit;inverter4_power_limit;0.010000;0.000000;%;4
+198;3;14630;U16;;Inverter-4 - CA  line  voltage;inverter4_ca_line_voltage;0.100000;0.000000;V;4
+199;3;14631;U16;;Inverter-4 - DC Current - String 1;inverter4_dc_current_string_1;0.100000;0.000000;A;4
+200;3;14632;U16;;Inverter-4 - DC Current - String 2;inverter4_dc_current_string_2;0.100000;0.000000;A;4
+201;3;14633;U16;;Inverter-4 - DC Current - String 3;inverter4_dc_current_string_3;0.100000;0.000000;A;4
+202;3;14634;U16;;Inverter-4 - DC Current - String 4;inverter4_dc_current_string_4;0.100000;0.000000;A;4
+203;3;14635;U16;;Inverter-4 - DC Current - String 5;inverter4_dc_current_string_5;0.100000;0.000000;A;4
+204;3;14636;U16;;Inverter-4 - DC Current - String 6;inverter4_dc_current_string_6;0.100000;0.000000;A;4
+205;3;14637;U16;;Inverter-4 - DC Current - String 7;inverter4_dc_current_string_7;0.100000;0.000000;A;4
+206;3;14638;U16;;Inverter-4 - DC Current - String 8;inverter4_dc_current_string_8;0.100000;0.000000;A;4
+207;3;14639;U16;;Inverter-4 - DC Current - String 9;inverter4_dc_current_string_9;0.100000;0.000000;A;4
+208;3;14640;U16;;Inverter-4 - DC Current - String 10;inverter4_dc_current_string_10;0.100000;0.000000;A;4
+209;3;14641;U16;;Inverter-4 - DC Current - String 11;inverter4_dc_current_string_11;0.100000;0.000000;A;4
+210;3;14642;U16;;Inverter-4 - DC Current - String 12;inverter4_dc_current_string_12;0.100000;0.000000;A;4
+211;3;14643;U16;;Inverter-4 - DC Current - String 13;inverter4_dc_current_string_13;0.100000;0.000000;A;4
+212;3;14644;U16;;Inverter-4 - DC Current - String 14;inverter4_dc_current_string_14;0.100000;0.000000;A;4
+213;3;14645;U16;;Inverter-4 - DC Current - String 15;inverter4_dc_current_string_15;0.100000;0.000000;A;4
+214;3;14661;U16;;Inverter-4 - DC Current - String 16;inverter4_dc_current_string_16;0.100000;0.000000;A;4
+215;3;14662;U16;;Inverter-4 - DC Current - String 17;inverter4_dc_current_string_17;0.100000;0.000000;A;4
+216;3;14663;U16;;Inverter-4 - DC Current - String 18;inverter4_dc_current_string_18;0.100000;0.000000;A;4
+217;3;14664;U16;;Inverter-4 - DC Current - String 19;inverter4_dc_current_string_19;0.100000;0.000000;A;4
+218;3;14665;U16;;Inverter-4 - DC Current - String 20;inverter4_dc_current_string_20;0.100000;0.000000;A;4
+219;3;14646;U16;;Inverter-4 - DC Voltage - String 1;inverter4_dc_voltage_string_1;0.100000;0.000000;V;4
+220;3;14647;U16;;Inverter-4 - DC Voltage - String 2;inverter4_dc_voltage_string_2;0.100000;0.000000;V;4
+221;3;14648;U16;;Inverter-4 - DC Voltage - String 3;inverter4_dc_voltage_string_3;0.100000;0.000000;V;4
+222;3;14649;U16;;Inverter-4 - DC Voltage - String 4;inverter4_dc_voltage_string_4;0.100000;0.000000;V;4
+223;3;14650;U16;;Inverter-4 - DC Voltage - String 5;inverter4_dc_voltage_string_5;0.100000;0.000000;V;4
+224;3;14651;U16;;Inverter-4 - DC Voltage - String 6;inverter4_dc_voltage_string_6;0.100000;0.000000;V;4
+225;3;14652;U16;;Inverter-4 - DC Voltage - String 7;inverter4_dc_voltage_string_7;0.100000;0.000000;V;4
+226;3;14653;U16;;Inverter-4 - DC Voltage - String 8;inverter4_dc_voltage_string_8;0.100000;0.000000;V;4
+227;3;14654;U16;;Inverter-4 - DC Voltage - String 9;inverter4_dc_voltage_string_9;0.100000;0.000000;V;4
+228;3;14655;U16;;Inverter-4 - DC Voltage - String 10;inverter4_dc_voltage_string_10;0.100000;0.000000;V;4
+229;3;14900;U16;;Inverter-4 - On Off Mode Target;inverter4_on_off_mode_target;1.000000;0.000000;;4
+230;3;14901;U16;;Inverter-4 - Power limit mode Target;inverter4_power_limit_mode_target;1.000000;0.000000;;4
+231;3;14902;U16;;Inverter-4 - Working Mode Target;inverter4_working_mode_target;1.000000;0.000000;;4
+232;3;14903;U16;;Inverter-4 - Power Limit Target;inverter4_power_limit_target;0.010000;0.000000;%;4
+233;3;15600;U32;;Inverter-5 - Active power/Real time power;inverter5_active_powerreal_time_power;0.001000;0.000000;kW;4
+234;3;15602;U32;;Inverter-5 - Total   DC   output power;inverter5_total_dc_output_power;0.001000;0.000000;kW;4
+235;3;15604;U32;;Inverter-5 - Total energy;inverter5_total_energy;1.000000;0.000000;kWh;4
+236;3;15606;U32;;Inverter-5 - Energy this month;inverter5_energy_this_month;1.000000;0.000000;kWh;4
+237;3;15608;U32;;Inverter-5 - Energy last month;inverter5_energy_last_month;1.000000;0.000000;kWh;4
+238;3;15610;U16;;Inverter-5 - Energy today;inverter5_energy_today;1.000000;0.000000;kWh;4
+239;3;15611;U16;;Inverter-5 - Energy last day;inverter5_energy_last_day;1.000000;0.000000;kWh;4
+240;3;15612;U32;;Inverter-5 - Energy this year;inverter5_energy_this_year;1.000000;0.000000;kWh;4
+241;3;15614;U32;;Inverter-5 - Energy last year;inverter5_energy_last_year;1.000000;0.000000;kWh;4
+242;3;15616;U16;;Inverter-5 - DC Bus Bar voltage;inverter5_dc_bus_bar_voltage;0.100000;0.000000;V;4
+243;3;15617;U16;;Inverter-5 - DC Half Bus Bar voltage;inverter5_dc_half_bus_bar_voltage;0.100000;0.000000;V;4
+244;3;15618;U16;;Inverter-5 - AB  line  voltage;inverter5_ab_line_voltage;0.100000;0.000000;V;4
+245;3;15619;U16;;Inverter-5 - BC  line  voltage;inverter5_bc_line_voltage;0.100000;0.000000;V;4
+246;3;15620;U16;;Inverter-5 - A phase current;inverter5_a_phase_current;0.100000;0.000000;A;4
+247;3;15621;U16;;Inverter-5 - B phase current;inverter5_b_phase_current;0.100000;0.000000;A;4
+248;3;15622;U16;;Inverter-5 - C phase current;inverter5_c_phase_current;0.100000;0.000000;A;4
+249;3;15623;U16;;Inverter-5 - Inverter temperature;inverter5_inverter_temperature;0.100000;0.000000;°C;4
+250;3;15624;U16;;Inverter-5 - Grid Frequency;inverter5_grid_frequency;0.100000;0.000000;Hz;4
+251;3;15625;U16;;Inverter-5 - Inverter status;inverter5_inverter_status;1.000000;0.000000;;4
+252;3;15626;U16;;Inverter-5 - On Off Mode;inverter5_on_off_mode;1.000000;0.000000;;4
+253;3;15627;U16;;Inverter-5 - Power Limit Mode;inverter5_power_limit_mode;1.000000;0.000000;;4
+254;3;15628;U16;;Inverter-5 - Working Mode;inverter5_working_mode;1.000000;0.000000;;4
+255;3;15629;U16;;Inverter-5 - Power Limit;inverter5_power_limit;0.010000;0.000000;%;4
+256;3;15630;U16;;Inverter-5 - CA  line  voltage;inverter5_ca_line_voltage;0.100000;0.000000;V;4
+257;3;15631;U16;;Inverter-5 - DC Current - String 1;inverter5_dc_current_string_1;0.100000;0.000000;A;4
+258;3;15632;U16;;Inverter-5 - DC Current - String 2;inverter5_dc_current_string_2;0.100000;0.000000;A;4
+259;3;15633;U16;;Inverter-5 - DC Current - String 3;inverter5_dc_current_string_3;0.100000;0.000000;A;4
+260;3;15634;U16;;Inverter-5 - DC Current - String 4;inverter5_dc_current_string_4;0.100000;0.000000;A;4
+261;3;15635;U16;;Inverter-5 - DC Current - String 5;inverter5_dc_current_string_5;0.100000;0.000000;A;4
+262;3;15636;U16;;Inverter-5 - DC Current - String 6;inverter5_dc_current_string_6;0.100000;0.000000;A;4
+263;3;15637;U16;;Inverter-5 - DC Current - String 7;inverter5_dc_current_string_7;0.100000;0.000000;A;4
+264;3;15638;U16;;Inverter-5 - DC Current - String 8;inverter5_dc_current_string_8;0.100000;0.000000;A;4
+265;3;15639;U16;;Inverter-5 - DC Current - String 9;inverter5_dc_current_string_9;0.100000;0.000000;A;4
+266;3;15640;U16;;Inverter-5 - DC Current - String 10;inverter5_dc_current_string_10;0.100000;0.000000;A;4
+267;3;15641;U16;;Inverter-5 - DC Current - String 11;inverter5_dc_current_string_11;0.100000;0.000000;A;4
+268;3;15642;U16;;Inverter-5 - DC Current - String 12;inverter5_dc_current_string_12;0.100000;0.000000;A;4
+269;3;15643;U16;;Inverter-5 - DC Current - String 13;inverter5_dc_current_string_13;0.100000;0.000000;A;4
+270;3;15644;U16;;Inverter-5 - DC Current - String 14;inverter5_dc_current_string_14;0.100000;0.000000;A;4
+271;3;15645;U16;;Inverter-5 - DC Current - String 15;inverter5_dc_current_string_15;0.100000;0.000000;A;4
+272;3;15661;U16;;Inverter-5 - DC Current - String 16;inverter5_dc_current_string_16;0.100000;0.000000;A;4
+273;3;15662;U16;;Inverter-5 - DC Current - String 17;inverter5_dc_current_string_17;0.100000;0.000000;A;4
+274;3;15663;U16;;Inverter-5 - DC Current - String 18;inverter5_dc_current_string_18;0.100000;0.000000;A;4
+275;3;15664;U16;;Inverter-5 - DC Current - String 19;inverter5_dc_current_string_19;0.100000;0.000000;A;4
+276;3;15665;U16;;Inverter-5 - DC Current - String 20;inverter5_dc_current_string_20;0.100000;0.000000;A;4
+277;3;15646;U16;;Inverter-5 - DC Voltage - String 1;inverter5_dc_voltage_string_1;0.100000;0.000000;V;4
+278;3;15647;U16;;Inverter-5 - DC Voltage - String 2;inverter5_dc_voltage_string_2;0.100000;0.000000;V;4
+279;3;15648;U16;;Inverter-5 - DC Voltage - String 3;inverter5_dc_voltage_string_3;0.100000;0.000000;V;4
+280;3;15649;U16;;Inverter-5 - DC Voltage - String 4;inverter5_dc_voltage_string_4;0.100000;0.000000;V;4
+281;3;15650;U16;;Inverter-5 - DC Voltage - String 5;inverter5_dc_voltage_string_5;0.100000;0.000000;V;4
+282;3;15651;U16;;Inverter-5 - DC Voltage - String 6;inverter5_dc_voltage_string_6;0.100000;0.000000;V;4
+283;3;15652;U16;;Inverter-5 - DC Voltage - String 7;inverter5_dc_voltage_string_7;0.100000;0.000000;V;4
+284;3;15653;U16;;Inverter-5 - DC Voltage - String 8;inverter5_dc_voltage_string_8;0.100000;0.000000;V;4
+285;3;15654;U16;;Inverter-5 - DC Voltage - String 9;inverter5_dc_voltage_string_9;0.100000;0.000000;V;4
+286;3;15655;U16;;Inverter-5 - DC Voltage - String 10;inverter5_dc_voltage_string_10;0.100000;0.000000;V;4
+287;3;15900;U16;;Inverter-5 - On Off Mode Target;inverter5_on_off_mode_target;1.000000;0.000000;;4
+288;3;15901;U16;;Inverter-5 - Power limit mode Target;inverter5_power_limit_mode_target;1.000000;0.000000;;4
+289;3;15902;U16;;Inverter-5 - Working Mode Target;inverter5_working_mode_target;1.000000;0.000000;;4
+290;3;15903;U16;;Inverter-5 - Power Limit Target;inverter5_power_limit_target;0.010000;0.000000;%;4
+291;3;3600;F32;;Meter-1 - A phase current;meter1_a_phase_current;1.000000;0.000000;A;4
+292;3;3602;F32;;Meter-1 - B phase current;meter1_b_phase_current;1.000000;0.000000;A;4
+293;3;3604;F32;;Meter-1 - C phase current;meter1_c_phase_current;1.000000;0.000000;A;4
+294;3;3606;F32;;Meter-1 - A-B  line  voltage;meter1_ab_line_voltage;1.000000;0.000000;V;4
+295;3;3608;F32;;Meter-1 - B-C  line  voltage;meter1_bc_line_voltage;1.000000;0.000000;V;4
+296;3;3610;F32;;Meter-1 - C-A  line  voltage;meter1_ca_line_voltage;1.000000;0.000000;V;4
+297;3;3612;F32;;Meter-1 - Real Power;meter1_real_power;1.000000;0.000000;;4
+298;3;3614;F32;;Meter-1 - Reactive Power;meter1_reactive_power;1.000000;0.000000;;4
+299;3;3616;I64;;Meter-1 - Total Energy;meter1_total_energy;1.000000;0.000000;;4
+300;3;3620;F32;;Meter-1 - Total Energy (Float);meter1_total_energy_float;1.000000;0.000000;;4
+301;3;3622;F32;;Meter-1 - Power Factor;meter1_power_factor;1.000000;0.000000;;4
+302;3;4600;F32;;Meter-2 - A phase current;meter2_a_phase_current;1.000000;0.000000;A;4
+303;3;4602;F32;;Meter-2 - B phase current;meter2_b_phase_current;1.000000;0.000000;A;4
+304;3;4604;F32;;Meter-2 - C phase current;meter2_c_phase_current;1.000000;0.000000;A;4
+305;3;4606;F32;;Meter-2 - A-B  line  voltage;meter2_ab_line_voltage;1.000000;0.000000;V;4
+306;3;4608;F32;;Meter-2 - B-C  line  voltage;meter2_bc_line_voltage;1.000000;0.000000;V;4
+307;3;4610;F32;;Meter-2 - C-A  line  voltage;meter2_ca_line_voltage;1.000000;0.000000;V;4
+308;3;4612;F32;;Meter-2 - Real Power;meter2_real_power;1.000000;0.000000;;4
+309;3;4614;F32;;Meter-2 - Reactive Power;meter2_reactive_power;1.000000;0.000000;;4
+310;3;4616;I64;;Meter-2 - Total Energy;meter2_total_energy;1.000000;0.000000;;4
+311;3;4620;F32;;Meter-2 - Total Energy (Float);meter2_total_energy_float;1.000000;0.000000;;4
+312;3;4622;F32;;Meter-2 - Power Factor;meter2_power_factor;1.000000;0.000000;;4
+313;3;5600;F32;;Meter-3 - A phase current;meter3_a_phase_current;1.000000;0.000000;A;4
+314;3;5602;F32;;Meter-3 - B phase current;meter3_b_phase_current;1.000000;0.000000;A;4
+315;3;5604;F32;;Meter-3 - C phase current;meter3_c_phase_current;1.000000;0.000000;A;4
+316;3;5606;F32;;Meter-3 - A-B  line  voltage;meter3_ab_line_voltage;1.000000;0.000000;V;4
+317;3;5608;F32;;Meter-3 - B-C  line  voltage;meter3_bc_line_voltage;1.000000;0.000000;V;4
+318;3;5610;F32;;Meter-3 - C-A  line  voltage;meter3_ca_line_voltage;1.000000;0.000000;V;4
+319;3;5612;F32;;Meter-3 - Real Power;meter3_real_power;1.000000;0.000000;;4
+320;3;5614;F32;;Meter-3 - Reactive Power;meter3_reactive_power;1.000000;0.000000;;4
+321;3;5616;I64;;Meter-3 - Total Energy;meter3_total_energy;1.000000;0.000000;;4
+322;3;5620;F32;;Meter-3 - Total Energy (Float);meter3_total_energy_float;1.000000;0.000000;;4
+323;3;5622;F32;;Meter-3 - Power Factor;meter3_power_factor;1.000000;0.000000;;4
+324;3;6600;F32;;Meter-4 - A phase current;meter4_a_phase_current;1.000000;0.000000;A;4
+325;3;6602;F32;;Meter-4 - B phase current;meter4_b_phase_current;1.000000;0.000000;A;4
+326;3;6604;F32;;Meter-4 - C phase current;meter4_c_phase_current;1.000000;0.000000;A;4
+327;3;6606;F32;;Meter-4 - A-B  line  voltage;meter4_ab_line_voltage;1.000000;0.000000;V;4
+328;3;6608;F32;;Meter-4 - B-C  line  voltage;meter4_bc_line_voltage;1.000000;0.000000;V;4
+329;3;6610;F32;;Meter-4 - C-A  line  voltage;meter4_ca_line_voltage;1.000000;0.000000;V;4
+330;3;6612;F32;;Meter-4 - Real Power;meter4_real_power;1.000000;0.000000;;4
+331;3;6614;F32;;Meter-4 - Reactive Power;meter4_reactive_power;1.000000;0.000000;;4
+332;3;6616;I64;;Meter-4 - Total Energy;meter4_total_energy;1.000000;0.000000;;4
+333;3;6620;F32;;Meter-4 - Total Energy (Float);meter4_total_energy_float;1.000000;0.000000;;4
+334;3;6622;F32;;Meter-4 - Power Factor;meter4_power_factor;1.000000;0.000000;;4
+335;3;7600;F32;;Meter-5 - A phase current;meter5_a_phase_current;1.000000;0.000000;A;4
+336;3;7602;F32;;Meter-5 - B phase current;meter5_b_phase_current;1.000000;0.000000;A;4
+337;3;7604;F32;;Meter-5 - C phase current;meter5_c_phase_current;1.000000;0.000000;A;4
+338;3;7606;F32;;Meter-5 - A-B  line  voltage;meter5_ab_line_voltage;1.000000;0.000000;V;4
+339;3;7608;F32;;Meter-5 - B-C  line  voltage;meter5_bc_line_voltage;1.000000;0.000000;V;4
+340;3;7610;F32;;Meter-5 - C-A  line  voltage;meter5_ca_line_voltage;1.000000;0.000000;V;4
+341;3;7612;F32;;Meter-5 - Real Power;meter5_real_power;1.000000;0.000000;;4
+342;3;7614;F32;;Meter-5 - Reactive Power;meter5_reactive_power;1.000000;0.000000;;4
+343;3;7616;I64;;Meter-5 - Total Energy;meter5_total_energy;1.000000;0.000000;;4
+344;3;7620;F32;;Meter-5 - Total Energy (Float);meter5_total_energy_float;1.000000;0.000000;;4
+345;3;7622;F32;;Meter-5 - Power Factor;meter5_power_factor;1.000000;0.000000;;4
+346;3;1600;U16;;Met-1 - Measured radiation;met1_measured_radiation;1.000000;0.000000;;4
+347;3;1601;U16;;Met-1 - Half-cell radiation 1;met1_halfcell_radiation_1;1.000000;0.000000;;4
+348;3;1602;U16;;Met-1 - Half-cell radiation 2;met1_halfcell_radiation_2;1.000000;0.000000;;4
+349;3;1603;U16;;Met-1 - Wind speed;met1_wind_speed;0.100000;0.000000;;4
+350;3;1604;U32;;Met-1 - Peak Sun Hours Totalizer;met1_peak_sun_hours_totalizer;0.010000;0.000000;;4
+351;3;1606;I16;;Met-1 - Room Temp;met1_room_temp;0.050000;0.000000;°C;4
+352;3;1607;I16;;Met-1 - Panel Temp;met1_panel_temp;0.050000;0.000000;°C;4
+353;3;2600;U16;;Met-2 - Measured radiation;met2_measured_radiation;1.000000;0.000000;;4
+354;3;2601;U16;;Met-2 - Half-cell radiation 1;met2_halfcell_radiation_1;1.000000;0.000000;;4
+355;3;2602;U16;;Met-2 - Half-cell radiation 2;met2_halfcell_radiation_2;1.000000;0.000000;;4
+356;3;2603;U16;;Met-2 - Wind speed;met2_wind_speed;0.100000;0.000000;;4
+357;3;2604;U32;;Met-2 - Peak Sun Hours Totalizer;met2_peak_sun_hours_totalizer;0.010000;0.000000;;4
+358;3;2606;I16;;Met-2 - Room Temp;met2_room_temp;0.050000;0.000000;°C;4
+359;3;2607;I16;;Met-2 - Panel Temp;met2_panel_temp;0.050000;0.000000;°C;4

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "PQPlus",
+  "range": "UMD96",
+  "updated_at": "2026-12-15T04:44:22+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_PQPlus_UMD96_Generic.csv": {
+      "file": "WebdynSunPM/MET_PQPlus_UMD96_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0052b109dc65ae13b444b821ffdd441e2aa08ba2d2db83be33d9fb1d076387e3",
+      "size_bytes": 8898,
+      "register_count": 126,
+      "updated_at": "2026-12-15T04:44:22+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0052b109dc65ae13b444b821ffdd441e2aa08ba2d2db83be33d9fb1d076387e3",
+          "size_bytes": 8898,
+          "register_count": 126,
+          "updated_at": "2026-12-15T04:44:22+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_PQPlus_UMD96_Generic.ini": {
+      "file": "WebdynSun/MET_PQPlus_UMD96_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b637a09bb6a29d758ee828b974724d96ae24655c87dcf2ab1b4067658ce6b1a0",
+      "size_bytes": 7322,
+      "register_count": 80,
+      "updated_at": "2026-12-15T04:44:22+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b637a09bb6a29d758ee828b974724d96ae24655c87dcf2ab1b4067658ce6b1a0",
+          "size_bytes": 7322,
+          "register_count": 80,
+          "updated_at": "2026-12-15T04:44:22+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

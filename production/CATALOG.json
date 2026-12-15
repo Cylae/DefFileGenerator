@@ -1,14 +1,14 @@
 {
-  "total_files": 627,
+  "total_files": 637,
   "prefixes": {
-    "BAT": 23,
-    "COM": 16,
-    "INV": 307,
-    "MET": 143,
+    "BAT": 24,
+    "COM": 18,
+    "INV": 312,
+    "MET": 145,
     "OTH": 93,
     "SEN": 45
   },
-  "manufacturers_count": 137,
+  "manufacturers_count": 146,
   "manufacturers": {
     "Schneider": 32,
     "ABB": 31,
@@ -94,8 +94,10 @@
     "Thies": 2,
     "Weidmuller": 2,
     "Zelec": 2,
+    "Zigor": 2,
     "Zucchetti": 2,
     "Acrel": 1,
+    "AdvancedEnergy": 1,
     "Advantech": 1,
     "Alan": 1,
     "Anexo": 1,
@@ -127,7 +129,10 @@
     "Nidec": 1,
     "OG": 1,
     "Panasonic": 1,
+    "PDL": 1,
     "PhoenixContact": 1,
+    "Pixii": 1,
+    "PQPlus": 1,
     "Riello": 1,
     "Saci": 1,
     "Salgueirinha": 1,
@@ -136,17 +141,21 @@
     "SESAutomation": 1,
     "Shelly": 1,
     "Siebert": 1,
+    "Sinapsi": 1,
     "Smappee": 1,
     "SNEF": 1,
     "SRegeltechnik": 1,
     "Tata": 1,
+    "Tbox": 1,
     "Termasgard": 1,
     "Thermokon": 1,
     "TMEIC": 1,
     "Trackso": 1,
     "Universal": 1,
+    "Vectron": 1,
     "Waaree": 1,
-    "X7": 1
+    "X7": 1,
+    "YaskawaSolectria": 1
   },
   "items": [
     {
@@ -436,6 +445,15 @@
       "model": "DTSD1352",
       "registers": 257,
       "size_bytes": 18025
+    },
+    {
+      "filename": "INV_AdvancedEnergy_AE1000NX_SunSpec_Generic.csv",
+      "path": "AdvancedEnergy/AE1000NX_SunSpec/WebdynSunPM/INV_AdvancedEnergy_AE1000NX_SunSpec_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "AdvancedEnergy",
+      "model": "AE1000NX_SunSpec",
+      "registers": 173,
+      "size_bytes": 11479
     },
     {
       "filename": "OTH_Advantech_6224_Generic.csv",
@@ -3642,6 +3660,15 @@
       "size_bytes": 1503
     },
     {
+      "filename": "MET_PDL_Elite440_Generic.csv",
+      "path": "PDL/Elite440/WebdynSunPM/MET_PDL_Elite440_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "PDL",
+      "model": "Elite440",
+      "registers": 428,
+      "size_bytes": 26897
+    },
+    {
       "filename": "MET_PhoenixContact_EEM-MA600_Generic.csv",
       "path": "PhoenixContact/EEM-MA600/WebdynSunPM/MET_PhoenixContact_EEM-MA600_Generic.csv",
       "prefix": "MET",
@@ -3649,6 +3676,15 @@
       "model": "EEM-MA600",
       "registers": 174,
       "size_bytes": 10328
+    },
+    {
+      "filename": "BAT_Pixii_PowerShaper_Generic.csv",
+      "path": "Pixii/PowerShaper/WebdynSunPM/BAT_Pixii_PowerShaper_Generic.csv",
+      "prefix": "BAT",
+      "manufacturer": "Pixii",
+      "model": "PowerShaper",
+      "registers": 387,
+      "size_bytes": 26638
     },
     {
       "filename": "MET_Polier_MTR5LMOD_Generic.csv",
@@ -3703,6 +3739,15 @@
       "model": "Freesun_POWER",
       "registers": 246,
       "size_bytes": 15202
+    },
+    {
+      "filename": "MET_PQPlus_UMD96_Generic.csv",
+      "path": "PQPlus/UMD96/WebdynSunPM/MET_PQPlus_UMD96_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "PQPlus",
+      "model": "UMD96",
+      "registers": 126,
+      "size_bytes": 8898
     },
     {
       "filename": "INV_Refusol_GENERIC_Generic.csv",
@@ -4387,6 +4432,15 @@
       "model": "Generic",
       "registers": 194,
       "size_bytes": 13171
+    },
+    {
+      "filename": "COM_Sinapsi_TCP_Modbus_Server_Generic.csv",
+      "path": "Sinapsi/TCP_Modbus_Server/WebdynSunPM/COM_Sinapsi_TCP_Modbus_Server_Generic.csv",
+      "prefix": "COM",
+      "manufacturer": "Sinapsi",
+      "model": "TCP_Modbus_Server",
+      "registers": 34,
+      "size_bytes": 1805
     },
     {
       "filename": "INV_Sineng_HYBRID_Generic.csv",
@@ -5487,6 +5541,15 @@
       "size_bytes": 1183
     },
     {
+      "filename": "COM_Tbox_Acero_SCADA_Generic.csv",
+      "path": "Tbox/Acero_SCADA/WebdynSunPM/COM_Tbox_Acero_SCADA_Generic.csv",
+      "prefix": "COM",
+      "manufacturer": "Tbox",
+      "model": "Acero_SCADA",
+      "registers": 359,
+      "size_bytes": 35608
+    },
+    {
       "filename": "SEN_Termasgard_RTM1_Generic.csv",
       "path": "Termasgard/RTM1/WebdynSunPM/SEN_Termasgard_RTM1_Generic.csv",
       "prefix": "SEN",
@@ -5593,6 +5656,15 @@
       "model": "Algodue_UPM209",
       "registers": 206,
       "size_bytes": 13219
+    },
+    {
+      "filename": "INV_Vectron_RPS450TL_Generic.csv",
+      "path": "Vectron/RPS450TL/WebdynSunPM/INV_Vectron_RPS450TL_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "Vectron",
+      "model": "RPS450TL",
+      "registers": 83,
+      "size_bytes": 5139
     },
     {
       "filename": "INV_Victron_Generic_Generic.csv",
@@ -5730,6 +5802,15 @@
       "size_bytes": 68100
     },
     {
+      "filename": "INV_YaskawaSolectria_XGI_1000_Generic.csv",
+      "path": "YaskawaSolectria/XGI_1000/WebdynSunPM/INV_YaskawaSolectria_XGI_1000_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "YaskawaSolectria",
+      "model": "XGI_1000",
+      "registers": 349,
+      "size_bytes": 22805
+    },
+    {
       "filename": "MET_Zelec_EM3100PURSM_Generic.csv",
       "path": "Zelec/EM3100PURSM/WebdynSunPM/MET_Zelec_EM3100PURSM_Generic.csv",
       "prefix": "MET",
@@ -5773,6 +5854,24 @@
       "model": "ZeverSolar",
       "registers": 98,
       "size_bytes": 3977
+    },
+    {
+      "filename": "INV_Zigor_STR120_250_Generic.csv",
+      "path": "Zigor/STR120_250/WebdynSunPM/INV_Zigor_STR120_250_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "Zigor",
+      "model": "STR120_250",
+      "registers": 2608,
+      "size_bytes": 161804
+    },
+    {
+      "filename": "INV_Zigor_STR20_50_Generic.csv",
+      "path": "Zigor/STR20_50/WebdynSunPM/INV_Zigor_STR20_50_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "Zigor",
+      "model": "STR20_50",
+      "registers": 143,
+      "size_bytes": 9152
     },
     {
       "filename": "INV_Zucchetti_Azzuro-3PH_Generic.csv",
@@ -6083,6 +6182,15 @@
       "size_bytes": 18025
     },
     {
+      "filename": "INV_AdvancedEnergy_AE1000NX_SunSpec_Generic.csv",
+      "path": "AdvancedEnergy/AE1000NX_SunSpec/WebdynSunPM/INV_AdvancedEnergy_AE1000NX_SunSpec_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "AdvancedEnergy",
+      "model": "AE1000NX_SunSpec",
+      "registers": 173,
+      "size_bytes": 11479
+    },
+    {
       "filename": "OTH_Advantech_6224_Generic.csv",
       "path": "Advantech/6224/WebdynSunPM/OTH_Advantech_6224_Generic.csv",
       "prefix": "OTH",
@@ -9287,6 +9395,15 @@
       "size_bytes": 1503
     },
     {
+      "filename": "MET_PDL_Elite440_Generic.csv",
+      "path": "PDL/Elite440/WebdynSunPM/MET_PDL_Elite440_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "PDL",
+      "model": "Elite440",
+      "registers": 428,
+      "size_bytes": 26897
+    },
+    {
       "filename": "MET_PhoenixContact_EEM-MA600_Generic.csv",
       "path": "PhoenixContact/EEM-MA600/WebdynSunPM/MET_PhoenixContact_EEM-MA600_Generic.csv",
       "prefix": "MET",
@@ -9294,6 +9411,15 @@
       "model": "EEM-MA600",
       "registers": 174,
       "size_bytes": 10328
+    },
+    {
+      "filename": "BAT_Pixii_PowerShaper_Generic.csv",
+      "path": "Pixii/PowerShaper/WebdynSunPM/BAT_Pixii_PowerShaper_Generic.csv",
+      "prefix": "BAT",
+      "manufacturer": "Pixii",
+      "model": "PowerShaper",
+      "registers": 387,
+      "size_bytes": 26638
     },
     {
       "filename": "MET_Polier_MTR5LMOD_Generic.csv",
@@ -9348,6 +9474,15 @@
       "model": "Freesun_POWER",
       "registers": 246,
       "size_bytes": 15202
+    },
+    {
+      "filename": "MET_PQPlus_UMD96_Generic.csv",
+      "path": "PQPlus/UMD96/WebdynSunPM/MET_PQPlus_UMD96_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "PQPlus",
+      "model": "UMD96",
+      "registers": 126,
+      "size_bytes": 8898
     },
     {
       "filename": "INV_Refusol_GENERIC_Generic.csv",
@@ -10032,6 +10167,15 @@
       "model": "Generic",
       "registers": 194,
       "size_bytes": 13171
+    },
+    {
+      "filename": "COM_Sinapsi_TCP_Modbus_Server_Generic.csv",
+      "path": "Sinapsi/TCP_Modbus_Server/WebdynSunPM/COM_Sinapsi_TCP_Modbus_Server_Generic.csv",
+      "prefix": "COM",
+      "manufacturer": "Sinapsi",
+      "model": "TCP_Modbus_Server",
+      "registers": 34,
+      "size_bytes": 1805
     },
     {
       "filename": "INV_Sineng_HYBRID_Generic.csv",
@@ -11132,6 +11276,15 @@
       "size_bytes": 1183
     },
     {
+      "filename": "COM_Tbox_Acero_SCADA_Generic.csv",
+      "path": "Tbox/Acero_SCADA/WebdynSunPM/COM_Tbox_Acero_SCADA_Generic.csv",
+      "prefix": "COM",
+      "manufacturer": "Tbox",
+      "model": "Acero_SCADA",
+      "registers": 359,
+      "size_bytes": 35608
+    },
+    {
       "filename": "SEN_Termasgard_RTM1_Generic.csv",
       "path": "Termasgard/RTM1/WebdynSunPM/SEN_Termasgard_RTM1_Generic.csv",
       "prefix": "SEN",
@@ -11238,6 +11391,15 @@
       "model": "Algodue_UPM209",
       "registers": 206,
       "size_bytes": 13219
+    },
+    {
+      "filename": "INV_Vectron_RPS450TL_Generic.csv",
+      "path": "Vectron/RPS450TL/WebdynSunPM/INV_Vectron_RPS450TL_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "Vectron",
+      "model": "RPS450TL",
+      "registers": 83,
+      "size_bytes": 5139
     },
     {
       "filename": "INV_Victron_Generic_Generic.csv",
@@ -11375,6 +11537,15 @@
       "size_bytes": 68100
     },
     {
+      "filename": "INV_YaskawaSolectria_XGI_1000_Generic.csv",
+      "path": "YaskawaSolectria/XGI_1000/WebdynSunPM/INV_YaskawaSolectria_XGI_1000_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "YaskawaSolectria",
+      "model": "XGI_1000",
+      "registers": 349,
+      "size_bytes": 22805
+    },
+    {
       "filename": "MET_Zelec_EM3100PURSM_Generic.csv",
       "path": "Zelec/EM3100PURSM/WebdynSunPM/MET_Zelec_EM3100PURSM_Generic.csv",
       "prefix": "MET",
@@ -11418,6 +11589,24 @@
       "model": "ZeverSolar",
       "registers": 98,
       "size_bytes": 3977
+    },
+    {
+      "filename": "INV_Zigor_STR120_250_Generic.csv",
+      "path": "Zigor/STR120_250/WebdynSunPM/INV_Zigor_STR120_250_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "Zigor",
+      "model": "STR120_250",
+      "registers": 2608,
+      "size_bytes": 161804
+    },
+    {
+      "filename": "INV_Zigor_STR20_50_Generic.csv",
+      "path": "Zigor/STR20_50/WebdynSunPM/INV_Zigor_STR20_50_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "Zigor",
+      "model": "STR20_50",
+      "registers": 143,
+      "size_bytes": 9152
     },
     {
       "filename": "INV_Zucchetti_Azzuro-3PH_Generic.csv",
