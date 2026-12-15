@@ -18,7 +18,7 @@ import sys
 import tempfile
 import threading
 import zipfile
-from collections.abc import AsyncIterator, Callable, Coroutine
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from itertools import islice
@@ -30,17 +30,11 @@ import anyio
 # Inject parent directory to import core modules cleanly
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile  # noqa: E402
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile  # noqa: E402
 from fastapi.concurrency import run_in_threadpool  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
-from fastapi.responses import FileResponse, JSONResponse, Response  # noqa: E402
-from fastapi.routing import APIRoute  # noqa: E402
+from fastapi.responses import FileResponse, Response  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
-from pydantic import BaseModel, StrictFloat, StrictInt  # noqa: E402
-from starlette.datastructures import Headers, MutableHeaders  # noqa: E402
-from starlette.exceptions import HTTPException as StarletteHTTPException  # noqa: E402
-from starlette.formparsers import MultiPartException  # noqa: E402
-from starlette.types import ASGIApp, Message, Receive, Scope, Send  # noqa: E402
 
 from DefFileGenerator import version_manager as _version_manager  # noqa: E402
 from DefFileGenerator._version import __version__  # noqa: E402
@@ -56,213 +50,111 @@ from DefFileGenerator.extractor import Extractor  # noqa: E402
 from DefFileGenerator.io_utils import definition_preview, iter_definition_csvs  # noqa: E402
 from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
 from DefFileGenerator.sunspec import SunSpecGenerationResult  # noqa: E402
+from web.middleware import (  # noqa: E402
+    MAX_EDIT_BYTES as MAX_EDIT_BYTES,
+)
+from web.middleware import (  # noqa: E402
+    MAX_MULTIPART_OVERHEAD_BYTES as MAX_MULTIPART_OVERHEAD_BYTES,
+)
+from web.middleware import (  # noqa: E402
+    MAX_UPLOAD_BYTES as MAX_UPLOAD_BYTES,
+)
+from web.middleware import (  # noqa: E402
+    MAX_WEB_REGISTERS as MAX_WEB_REGISTERS,
+)
+from web.middleware import (  # noqa: E402
+    UPLOAD_CHUNK_BYTES as UPLOAD_CHUNK_BYTES,
+)
+from web.middleware import (  # noqa: E402
+    UPLOAD_PATHS as UPLOAD_PATHS,
+)
+from web.middleware import (  # noqa: E402
+    BrowserSecurityMiddleware as BrowserSecurityMiddleware,
+)
+from web.middleware import (  # noqa: E402
+    UploadBodyLimitMiddleware as UploadBodyLimitMiddleware,
+)
+from web.middleware import (  # noqa: E402
+    UploadRoute as UploadRoute,
+)
+from web.middleware import (  # noqa: E402
+    _classify_pillar_issues as _classify_pillar_issues,
+)
+from web.middleware import (  # noqa: E402
+    _sanitize_upload_filename as _sanitize_upload_filename,
+)
+from web.schemas import (  # noqa: E402
+    AuditResponse as AuditResponse,
+)
+from web.schemas import (  # noqa: E402
+    CommitRequest as CommitRequest,
+)
+from web.schemas import (  # noqa: E402
+    CompanionIniResponse as CompanionIniResponse,
+)
+from web.schemas import (  # noqa: E402
+    ConvertResponse as ConvertResponse,
+)
+from web.schemas import (  # noqa: E402
+    DiscoveryLookupRequest as DiscoveryLookupRequest,
+)
+from web.schemas import (  # noqa: E402
+    DiscoveryResponse as DiscoveryResponse,
+)
+from web.schemas import (  # noqa: E402
+    HealthResponse as HealthResponse,
+)
+from web.schemas import (  # noqa: E402
+    InspectResponse as InspectResponse,
+)
+from web.schemas import (  # noqa: E402
+    LibraryItem as LibraryItem,
+)
+from web.schemas import (  # noqa: E402
+    PillarsResponse as PillarsResponse,
+)
+from web.schemas import (  # noqa: E402
+    RegisterEditItem as RegisterEditItem,
+)
+from web.schemas import (  # noqa: E402
+    RestoreRequest as RestoreRequest,
+)
+from web.schemas import (  # noqa: E402
+    RevalidateDefinitionRequest as RevalidateDefinitionRequest,
+)
+from web.schemas import (  # noqa: E402
+    RevalidateDefinitionResponse as RevalidateDefinitionResponse,
+)
+from web.schemas import (  # noqa: E402
+    SunSpecEvaluateResponse as SunSpecEvaluateResponse,
+)
+from web.schemas import (  # noqa: E402
+    SunSpecGenerateResponse as SunSpecGenerateResponse,
+)
+from web.schemas import (  # noqa: E402
+    SunSpecTargetItem as SunSpecTargetItem,
+)
+from web.schemas import (  # noqa: E402
+    TagResponse as TagResponse,
+)
+from web.schemas import (  # noqa: E402
+    ValidateResponse as ValidateResponse,
+)
+from web.schemas import (  # noqa: E402
+    ValidationIssueItem as ValidationIssueItem,
+)
+from web.schemas import (  # noqa: E402
+    WiringPlateItem as WiringPlateItem,
+)
+from web.schemas import (  # noqa: E402
+    WiringPlatesCatalogResponse as WiringPlatesCatalogResponse,
+)
+from web.schemas import (  # noqa: E402
+    WiringRangeResponse as WiringRangeResponse,
+)
 from web.sunspec import SunSpecGenerateRequest  # noqa: E402
 
 logger = logging.getLogger("DefFileGenerator.web")
-
-MAX_UPLOAD_BYTES = 10 * 1024 * 1024
-UPLOAD_CHUNK_BYTES = 1024 * 1024
-MAX_WEB_REGISTERS = 65536
-MAX_MULTIPART_OVERHEAD_BYTES = 64 * 1024
-MAX_EDIT_BYTES = MAX_WEB_REGISTERS * 512
-_INVALID_FILENAME_CHARS = frozenset('<>:"|?*\x00')
-_DEVICE_NAME = re.compile(r"(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|(?:COM|LPT)[0-9¹²³])", re.I)
-
-
-def _sanitize_upload_filename(raw_filename: str | None, *, allow_basename: bool = False) -> str:
-    """Validate and extract a safe basename free of traversal and OS-illegal characters."""
-    if not raw_filename:
-        raise HTTPException(status_code=400, detail="Uploaded file must have a filename.")
-    normalized = raw_filename.replace("\\", "/").strip()
-    safe_filename = normalized.rsplit("/", 1)[-1]
-    if (
-        not safe_filename
-        or (not allow_basename and normalized != safe_filename)
-        or safe_filename.endswith((".", " "))
-        or len(safe_filename.encode("utf-8")) > 255
-        or _DEVICE_NAME.fullmatch(safe_filename.partition(".")[0].rstrip())
-        or any(ch in _INVALID_FILENAME_CHARS or ord(ch) < 32 for ch in safe_filename)
-    ):
-        raise HTTPException(status_code=400, detail="Invalid filename provided.")
-    return safe_filename
-
-
-def _classify_pillar_issues(issues: list[str]) -> dict[str, bool]:
-    """Map Apollo 5-Pillar diagnostic messages to structured UI pillar booleans."""
-    naming_ok = not any(
-        token in iss.lower() for iss in issues for token in ("filename", "prefix", "underscore")
-    )
-    addressing_ok = not any("address" in iss.lower() for iss in issues)
-    fc_ok = not any("function code" in iss.lower() for iss in issues)
-    action_ok = not any("action code" in iss.lower() for iss in issues)
-    tags_ok = not any("tag" in iss.lower() for iss in issues)
-    encoding_ok = not any(
-        token in iss.lower()
-        for iss in issues
-        for token in (
-            "bom",
-            "utf-8",
-            "columns",
-            "header",
-            "protocol",
-            "empty",
-            "no register rows",
-            "bare lf",
-            "double cr",
-            "index mismatch",
-            "data type",
-            "schema",
-            "delimiter",
-            "unable to read",
-        )
-    )
-    if issues and all((naming_ok, addressing_ok, fc_ok, action_ok, tags_ok, encoding_ok)):
-        encoding_ok = False
-    return {
-        "naming": naming_ok,
-        "addressing": addressing_ok,
-        "function_codes": fc_ok,
-        "action_codes": action_ok,
-        "tags": tags_ok,
-        "encoding_schema": encoding_ok,
-    }
-
-
-UPLOAD_PATHS = frozenset(
-    {
-        "/api/convert",
-        "/api/validate",
-        "/api/tag",
-        "/api/audit",
-        "/api/pillars",
-        "/api/discovery/upload",
-        "/api/sunspec/evaluate",
-    }
-)
-
-
-class UploadBodyLimitMiddleware:
-    """Limit actual POST bytes before multipart spooling or JSON decoding."""
-
-    def __init__(self, app: ASGIApp):
-        self.app = app
-
-    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        if scope["type"] != "http" or scope["method"] != "POST":
-            await self.app(scope, receive, send)
-            return
-
-        maximum = MAX_UPLOAD_BYTES
-        detail = f"Request exceeds the {maximum} byte limit."
-        if scope["path"] in UPLOAD_PATHS:
-            maximum += MAX_MULTIPART_OVERHEAD_BYTES
-            detail = f"Upload request exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MiB limit plus bounded multipart metadata."
-        elif scope["path"] == "/api/definition/revalidate":
-            maximum = MAX_EDIT_BYTES
-            detail = f"Definition exceeds the {maximum} byte limit."
-        rejection = JSONResponse(
-            status_code=413,
-            content={"detail": detail},
-        )
-        for name, value in scope.get("headers", []):
-            if name.lower() == b"content-length":
-                try:
-                    too_large = int(value) > maximum
-                except ValueError:
-                    too_large = (
-                        False  # The actual-byte limit also covers malformed or absent lengths.
-                    )
-                if too_large:
-                    await rejection(scope, receive, send)
-                    return
-
-        total = 0
-        exceeded = False
-
-        async def bounded_receive() -> Message:
-            nonlocal total, exceeded
-            message = await receive()
-            if message["type"] == "http.request":
-                total += len(message.get("body", b""))
-                if total > maximum:
-                    exceeded = True
-                    # This exception is recognized by all supported Starlette multipart
-                    # parsers, which close partial spool files before propagating it.
-                    raise MultiPartException("Upload request body exceeds its maximum size.")
-            return message
-
-        async def bounded_send(message: Message) -> None:
-            if not exceeded:
-                await send(message)
-
-        try:
-            await self.app(scope, bounded_receive, bounded_send)
-        except MultiPartException:
-            if not exceeded:
-                raise
-        if exceeded:
-            await rejection(scope, receive, send)
-
-
-class BrowserSecurityMiddleware:
-    """Protect Studio pages and prevent cross-origin browser writes to version history."""
-
-    def __init__(self, app: ASGIApp):
-        self.app = app
-
-    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        if scope["type"] != "http":
-            await self.app(scope, receive, send)
-            return
-
-        async def send_headers(message: Message) -> None:
-            if message["type"] == "http.response.start":
-                headers = MutableHeaders(scope=message)
-                headers["X-Content-Type-Options"] = "nosniff"
-                headers["Referrer-Policy"] = "no-referrer"
-                headers["X-Frame-Options"] = "DENY"
-                policy = "frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
-                if scope["path"] in ("/", "/static/index.html"):
-                    policy += "; script-src 'self'; connect-src 'self'; img-src 'self' data:"
-                headers["Content-Security-Policy"] = policy
-            await send(message)
-
-        if scope["method"] == "POST" and scope["path"].startswith("/api/versions/"):
-            headers = Headers(scope=scope)
-            origin = headers.get("origin")
-            expected = f"{scope['scheme']}://{headers.get('host', '')}"
-            if (origin and origin != expected) or headers.get("sec-fetch-site") in (
-                "cross-site",
-                "same-site",
-            ):
-                await JSONResponse(
-                    status_code=403,
-                    content={"detail": "Cross-origin version changes are forbidden."},
-                )(scope, receive, send_headers)
-                return
-        await self.app(scope, receive, send_headers)
-
-
-class UploadRoute(APIRoute):
-    """Apply file-count limits before FastAPI parses the same cached form."""
-
-    def get_route_handler(self) -> Callable[[Request], Coroutine[Any, Any, Response]]:
-        original_handler = super().get_route_handler()
-
-        async def handler(request: Request) -> Response:
-            if request.method == "POST" and request.url.path in UPLOAD_PATHS:
-                try:
-                    await request.form(max_files=1, max_fields=10)
-                except StarletteHTTPException as exc:
-                    if "Too many files" in str(exc.detail):
-                        raise HTTPException(
-                            status_code=413, detail="Only one uploaded file is allowed."
-                        ) from None
-                    raise
-            return await original_handler(request)
-
-        return handler
-
 
 app = FastAPI(
     title="WebdynSunPM Definition Generator API",
@@ -270,7 +162,12 @@ app = FastAPI(
     version=__version__,
 )
 app.router.route_class = UploadRoute
-app.add_middleware(UploadBodyLimitMiddleware)
+app.add_middleware(
+    UploadBodyLimitMiddleware,
+    max_upload_bytes_getter=lambda: MAX_UPLOAD_BYTES,
+    max_edit_bytes_getter=lambda: MAX_EDIT_BYTES,
+    max_multipart_overhead_bytes_getter=lambda: MAX_MULTIPART_OVERHEAD_BYTES,
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -280,271 +177,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.add_middleware(BrowserSecurityMiddleware)
-
-
-class HealthResponse(BaseModel):
-    status: str
-    version: str
-    stats: dict[str, Any] = {}
-
-
-class ValidationIssueItem(BaseModel):
-    line: int
-    severity: str
-    code: str
-    field: str
-    message: str
-
-
-class ConvertResponse(BaseModel):
-    success: bool
-    is_valid: bool
-    filename: str
-    register_count: int
-    extracted_count: int
-    preview: list[dict[str, Any]]
-    csv_content: str
-    issues: list[ValidationIssueItem]
-    stats: dict[str, Any]
-    sunspec_generated: bool = False
-    sunspec_files: list[dict[str, Any]] = []
-    sunspec_reason: str | None = None
-
-
-class InspectResponse(BaseModel):
-    success: bool
-    filename: str
-    category: str
-    manufacturer: str
-    model: str
-    size_kb: float
-    register_count: int
-    pillars_valid: bool
-    pillar_issues: list[str] = []
-    header: dict[str, str] = {}
-    registers: list[dict[str, Any]] = []
-    csv_content: str = ""
-
-
-class WiringPlateItem(BaseModel):
-    filename: str
-    title: str
-    category: str
-    image_url: str
-
-
-class WiringPlatesCatalogResponse(BaseModel):
-    success: bool
-    count: int
-    plates: list[WiringPlateItem] = []
-
-
-class WiringRangeResponse(BaseModel):
-    success: bool
-    filename: str
-    manufacturer: str
-    model: str
-    range_image_url: str | None = None
-    range_image_filename: str | None = None
-    has_range_diagram: bool = False
-    hd_plates: list[WiringPlateItem] = []
-
-
-class CompanionIniResponse(BaseModel):
-    success: bool
-    filename: str
-    exists: bool
-    ini_filename: str | None = None
-    verified: bool = False
-    issues: list[str] = []
-    request_count: int = 0
-    variable_count: int = 0
-    requests: list[dict[str, str]] = []
-    variables: list[dict[str, str]] = []
-    omitted_64bit_registers: list[dict[str, str]] = []
-    raw_preview: str = ""
-
-
-class RegisterEditItem(BaseModel):
-    index: StrictInt | None = None
-    reg_type: str = "3"
-    address: StrictInt | str
-    data_type: str = "U16"
-    operation: str = ""
-    name: str
-    tag: str = ""
-    factor: str | StrictFloat = "1.000000"
-    offset: str | StrictFloat = "0.000000"
-    unit: str = ""
-    action: str = "4"
-
-
-class RevalidateDefinitionRequest(BaseModel):
-    filename: str
-    protocol: str = "Modbus"
-    category: str = "Inverter"
-    manufacturer: str = "Vendor"
-    model: str = "Model"
-    registers: list[RegisterEditItem]
-    auto_tag: bool = True
-
-
-class RevalidateDefinitionResponse(BaseModel):
-    success: bool
-    is_valid: bool
-    filename: str
-    register_count: int
-    issues: list[str] = []
-    pillars: dict[str, bool] = {}
-    csv_content: str
-    preview: list[dict[str, Any]] = []
-
-
-class SunSpecTargetItem(BaseModel):
-    prefix: str
-    manufacturer: str
-    model_name: str
-    profile: str
-    topology: str
-    model_ids: list[int]
-    base_address: int
-    common_model_length: int
-    functional_scope: str
-    filename: str
-
-
-class SunSpecEvaluateResponse(BaseModel):
-    success: bool
-    should_generate: bool
-    is_skipped: bool
-    is_forced: bool
-    reason: str
-    detected_models: list[int] = []
-    detected_profiles: list[str] = []
-    targets: list[SunSpecTargetItem] = []
-
-
-class SunSpecGenerateResponse(BaseModel):
-    success: bool
-    filename: str
-    register_count: int
-    is_valid: bool
-    issues: list[str] = []
-    csv_content: str
-    preview: list[dict[str, Any]] = []
-
-
-class ValidateResponse(BaseModel):
-    filename: str
-    valid: bool
-    register_count: int
-    issues: list[ValidationIssueItem]
-    stats: dict[str, Any]
-
-
-class TagResponse(BaseModel):
-    success: bool
-    filename: str
-    tags_updated: int
-    updated_count: int
-    register_count: int
-    total_registers: int
-    preview: list[dict[str, Any]]
-    csv_content: str
-    stats: dict[str, Any]
-
-
-class AuditResponse(BaseModel):
-    success: bool
-    filename: str
-    valid: bool
-    is_valid: bool
-    register_count: int
-    stats: dict[str, Any]
-    error_count: int
-    warning_count: int
-    info_count: int
-    errors: list[dict[str, Any]]
-    warnings: list[dict[str, Any]]
-    infos: list[dict[str, Any]]
-    issues: list[dict[str, Any]]
-    fix_applied: dict[str, Any] | None = None
-    csv_content: str | None = None
-    fixed_csv_content: str | None = None
-    pillars_valid: bool = True
-    pillar_issues: list[str] = []
-
-
-class PillarsResponse(BaseModel):
-    success: bool
-    filename: str
-    is_valid: bool
-    issues: list[str]
-    pillars: dict[str, bool]
-    register_count: int
-    stats: dict[str, Any]
-
-
-class LibraryItem(BaseModel):
-    filename: str
-    relative_path: str
-    prefix: str
-    category: str
-    manufacturer: str
-    model: str
-    size_kb: float
-    registers: int = 0
-    pillars_valid: bool = True
-    source: str = "production"
-
-
-class DiscoveryLookupRequest(BaseModel):
-    query: str
-    target: str = "webdyn_sunpm"
-    target_format: str | None = None
-    enable_ocr: bool = True
-    ocr_fallback: bool | None = None
-
-    def get_target(self) -> str:
-        return self.target_format or self.target
-
-    def get_enable_ocr(self) -> bool:
-        if self.ocr_fallback is not None:
-            return self.ocr_fallback
-        return self.enable_ocr
-
-
-class DiscoveryResponse(BaseModel):
-    success: bool
-    status: str
-    query: str
-    manufacturer: str | None = None
-    model: str | None = None
-    document_title: str | None = None
-    document_url: str | None = None
-    document_sha256: str | None = None
-    register_count: int = 0
-    csv_content: str | None = None
-    evidence_report: str | None = None
-    error_message: str | None = None
-    preview: list[dict[str, Any]] = []
-    identity: dict[str, Any] | None = None
-    document: dict[str, Any] | None = None
-    fetch: dict[str, Any] | None = None
-    validation: dict[str, Any] | None = None
-
-
-class CommitRequest(BaseModel):
-    message: str
-    author: str | None = None
-    path: str = "production"
-    tag: str | None = None
-
-
-class RestoreRequest(BaseModel):
-    commit_id: str
-    target_dir: str = "production"
-    file_name: str | None = None
 
 
 @asynccontextmanager
