@@ -2834,7 +2834,11 @@ def auto_fix_definition_file(
                 equipment_type=detected_type,
                 normalize_existing=normalize_legacy,
             )
-            if inferred and inferred not in seen_tags:
+            if (
+                inferred
+                and inferred not in seen_tags
+                and not (inferred.startswith("CMD_") and fc in {"2", "4"})
+            ):
                 target_tag = inferred
                 seen_tags.add(inferred)
                 counts["tags_inferred"] += 1

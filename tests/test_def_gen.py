@@ -719,3 +719,9 @@ def test_generator_rejects_source_as_implicit_ledger(tmp_path):
     assert not run_generator(config, [{"Address": 1, "Name": "Power", "Type": "U16"}])
     assert source.read_bytes() == b'{"source":true}'
     assert target.read_bytes() == b"previous"
+
+
+def test_normalize_type_handles_32bit_fp_and_ascii_bytes():
+    assert Generator.normalize_type("32 bit FP") == "F32"
+    assert Generator.normalize_type("64 bit FP") == "F64"
+    assert Generator.normalize_type("ASCII (8 bytes)") == "STR8"

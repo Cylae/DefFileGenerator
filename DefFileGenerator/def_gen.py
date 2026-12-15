@@ -109,6 +109,7 @@ _GROUPED_US_RE = re.compile(r"[+-]?[1-9][0-9]{0,2}(?:,[0-9]{3})+(?:\.[0-9]+)?(?:
 _GROUPED_EU_RE = re.compile(r"[+-]?[1-9][0-9]{0,2}(?:\.[0-9]{3})+,[0-9]+(?:[eE][+-]?[0-9]+)?")
 _TRAILING_NON_DIGIT_RE = re.compile(r"[^\d_]+$")
 _STR_MATCH_RE = re.compile(r"string\s*(\d+)")
+_ASCII_BYTES_RE = re.compile(r"\bascii\s*\(\s*(\d+)\s*bytes?\s*\)")
 
 # Pre-compiled Type Synonyms Table (ordered by specificity)
 TYPE_SYNONYMS_COMPILED: tuple[tuple[re.Pattern[str], str], ...] = (
@@ -144,8 +145,11 @@ TYPE_SYNONYMS_COMPILED: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"^(?:32\s*[-_]?\s*bit\s*)hex$|^hex32$"), "U32"),
     (re.compile(r"^(?:16\s*[-_]?\s*bit\s*)?hex(?:16)?$"), "U16"),
     (re.compile(r"\bdouble\s*word\b|\bdoubleword\b|word\s*-\s*double\s*word"), "U32"),
-    (re.compile(r"float64|double|\bf64\b|64\s*[-_]?\s*bit\s*ieee\s*[-_]?\s*754"), "F64"),
-    (re.compile(r"float32|float|\bf32\b|(?:32\s*[-_]?\s*bit\s*)?ieee\s*[-_]?\s*754"), "F32"),
+    (re.compile(r"float64|double|\bf64\b|64\s*[-_]?\s*bit\s*(?:ieee\s*[-_]?\s*754|fp\b)"), "F64"),
+    (
+        re.compile(r"float32|float|\bf32\b|(?:32\s*[-_]?\s*bit\s*)?(?:ieee\s*[-_]?\s*754|fp\b)"),
+        "F32",
+    ),
     (
         re.compile(r"\b(bit32|bitmap32|bits32|bit16|bitmap16|bits16|bit|bits|bitmap)\b"),
         "BITS",
@@ -743,10 +747,13 @@ class Generator:
         if base_shorthand:
             return f"{base_shorthand}{suffix}"
 
-        # Handle explicit string length notation (e.g. "string 20" -> "STR20")
+        # Handle explicit string length notation (e.g. "string 20" -> "STR20", "ASCII (8 bytes)" -> "STR8")
         str_match = _STR_MATCH_RE.search(t)
         if str_match:
             return f"STR{str_match.group(1)}{suffix}"
+        ascii_match = _ASCII_BYTES_RE.search(t)
+        if ascii_match:
+            return f"STR{ascii_match.group(1)}{suffix}"
 
         # Bare "str" maps to STRING; length is typically supplied via quantity column
         if t == "str":

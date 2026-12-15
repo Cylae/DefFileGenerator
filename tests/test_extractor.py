@@ -665,3 +665,31 @@ def test_failed_pdf_table_cannot_produce_a_partial_document(monkeypatch) -> None
     monkeypatch.setattr(parser, "extract_from_pdf", lambda *args, **kwargs: iter(tables))
     with pytest.raises(ExtractionError, match="incomplete table"):
         parser.extract_tables("manual.pdf")
+
+
+def test_extractor_disambiguates_format_datatype_from_access_type() -> None:
+    ext = Extractor()
+    rows = [
+        {
+            "MODBUS Register": "40100",
+            "Parameter": "V1",
+            "Description": "Phase 1 Voltage",
+            "Format": "32 bit FP",
+            "Type": "R",
+            "Units": "V",
+        },
+        {
+            "MODBUS Register": "40102",
+            "Parameter": "P_Limit",
+            "Description": "Power Limit",
+            "Format": "Unsigned 16 bits",
+            "Type": "R/W",
+            "Units": "W",
+        },
+    ]
+    mapped = list(ext.map_and_clean([rows]))
+    assert len(mapped) == 2
+    assert mapped[0]["Type"] == "F32"
+    assert mapped[0]["Action"] == "R"
+    assert mapped[1]["Type"] == "U16"
+    assert mapped[1]["Action"] == "R/W"

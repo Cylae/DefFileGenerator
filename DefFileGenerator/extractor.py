@@ -2184,6 +2184,40 @@ class Extractor:
                         fc_indicators += 1
                 return total_non_empty > 0 and (fc_indicators / total_non_empty) >= 0.5
 
+            def _is_access_mode_column(
+                col_name: str,
+                rows_buf: list[dict[str, Any]],
+                keys: list[Any],
+            ) -> bool:
+                has_format_col = any(
+                    str(k).lower().strip() in {"format", "data format", "data type", "datatype"}
+                    and k != col_name
+                    for k in keys
+                )
+                if not has_format_col:
+                    return False
+                vals = [str(r.get(col_name, "") or "").strip().lower() for r in rows_buf]
+                non_empty = [v for v in vals if v]
+                if not non_empty:
+                    return False
+                return all(
+                    v
+                    in {
+                        "r",
+                        "w",
+                        "rw",
+                        "r/w",
+                        "ro",
+                        "wo",
+                        "read",
+                        "write",
+                        "read/write",
+                        "read-only",
+                        "write-only",
+                    }
+                    for v in non_empty
+                )
+
             # Stage 1: Exact target-name match (case-insensitive and space-normalized)
             for target in detection_order:
                 if target in col_map:
@@ -2202,6 +2236,12 @@ class Extractor:
                     if target == "Name" and ("function" in src_clean or "fonction" in src_clean):
                         if _is_genuine_fc_column(src_col, buffer):
                             continue
+                    if (
+                        target == "Type"
+                        and src_clean == "type"
+                        and _is_access_mode_column(src_col, buffer, all_keys)
+                    ):
+                        continue
                     if src_str == target_low or src_clean == target_low:
                         col_map[target] = src_col
                         used_src_cols.add(src_col)
@@ -2226,6 +2266,20 @@ class Extractor:
                     if target == "Name" and ("function" in src_clean or "fonction" in src_clean):
                         if _is_genuine_fc_column(src_col, buffer):
                             continue
+                    if (
+                        target == "Type"
+                        and src_clean == "type"
+                        and _is_access_mode_column(src_col, buffer, all_keys)
+                    ):
+                        continue
+                    if (
+                        target == "ReadWrite"
+                        and src_clean == "type"
+                        and _is_access_mode_column(src_col, buffer, all_keys)
+                    ):
+                        col_map[target] = src_col
+                        used_src_cols.add(src_col)
+                        break
                     if src_str in patterns or src_clean in clean_patterns:
                         col_map[target] = src_col
                         used_src_cols.add(src_col)
@@ -2321,7 +2375,7 @@ class Extractor:
 
                 new_row = {target: r.get(src_col) for target, src_col in col_map.items()}
                 for field in _JSON_FIELDS.values():
-                    if field in r and field not in self.mapping:
+                    if field in r and field not in self.mapping and field not in col_map:
                         new_row[field] = r[field]
                 if col_map.get("Address") == "__high_low_combined__":
                     raw_hi = str(r.get(col_map["HighByte"], "")).strip()

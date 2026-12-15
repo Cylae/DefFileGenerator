@@ -484,6 +484,22 @@ class TestEnrichmentPipelineRoundtrip(unittest.TestCase):
             self.assertEqual(reader[3][6], "E_IMP")
             self.assertEqual(reader[4][6], "E_EXP")
 
+    def test_auto_fix_never_assigns_cmd_tag_to_readonly_fc(self) -> None:
+        from DefFileGenerator.knowledge_miner import auto_fix_definition_file
+
+        with tempfile.TemporaryDirectory() as tmp:
+            csv_in = Path(tmp) / "ro.csv"
+            csv_in.write_text(
+                "Modbus;Inverter;Zigor;STR20-50;;;;;;;\r\n"
+                "1;4;3123;U16;;Remote Control Enable;;1.000000;0.000000;;4\r\n"
+                "2;2;10;BITS;;Power Limitation Enable;;1.000000;0.000000;;4\r\n",
+                encoding="utf-8",
+            )
+            auto_fix_definition_file(str(csv_in))
+            rows = list(csv.reader(csv_in.open(encoding="utf-8"), delimiter=";"))
+            assert not rows[1][6].startswith("CMD_")
+            assert not rows[2][6].startswith("CMD_")
+
 
 if __name__ == "__main__":
     unittest.main()
