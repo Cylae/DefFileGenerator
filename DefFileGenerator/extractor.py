@@ -412,6 +412,16 @@ _JSON_FIELDS = {
 }
 
 
+def _json_float(token: str) -> float:
+    # Preserve the distinction between an explicit zero and numeric underflow.
+    number = float(token)
+    if not math.isfinite(number) or (
+        number == 0 and re.search(r"[1-9]", token.lower().partition("e")[0])
+    ):
+        raise ExtractionError("JSON numeric value outside the supported range.")
+    return number
+
+
 def _unique_json_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     result = dict(pairs)
     if len(result) != len(pairs):
@@ -456,6 +466,36 @@ def _json_register(item: Any, fc: str | None) -> dict[str, Any]:
 # -----------------------------------------------------------------------------
 # Extractor Class
 # -----------------------------------------------------------------------------
+
+
+_REGISTER_TYPES = {
+    "1": "Coil",
+    "2": "Discrete Input",
+    "3": "Holding Register",
+    "4": "Input Register",
+}
+_SECTION_CODE = re.compile(
+    r"\b(?:function(?:\s+code)?|code\s+fonction|fc)\s*(?:[:=]\s*)?"
+    r"(0x(?:0[1-6f]|1[056])|0?[1-6]|1[056])\b",
+    re.IGNORECASE,
+)
+_SECTION_LABEL = re.compile(
+    r"\b(?:read coils?|write coils?|multiple coils?|single coils?|discrete inputs?|"
+    r"input registers?|holding registers?)\b",
+    re.IGNORECASE,
+)
+_CODE_ALIASES = Generator().register_type_map
+
+
+def _section_register_type(text: str) -> str | None:
+    """Only explicit section labels may establish a default function code."""
+    code = _SECTION_CODE.search(text)
+    if code:
+        token = code[1].casefold()
+        return _REGISTER_TYPES[_CODE_ALIASES["15" if token == "0x0f" else token]]
+    if _SECTION_LABEL.search(text):
+        return _REGISTER_TYPES[parse_function_code_from_text(text)]
+    return None
 
 
 class Extractor:
@@ -1047,47 +1087,19 @@ class Extractor:
         headers = [str(h).strip() if h is not None else "" for h in header_row]
         current_reg_type = ""
         for pre_row in rows[:best_idx]:
-            pre_non_empty = [c for c in pre_row if c is not None and str(c).strip()]
-            if pre_non_empty:
-                pre_text = " ".join(str(c) for c in pre_non_empty)
-                fc_code = parse_function_code_from_text(pre_text)
-                if (
-                    "function code" in pre_text.lower()
-                    or "code fonction" in pre_text.lower()
-                    or "fc" in pre_text.lower()
-                    or "registre" in pre_text.lower()
-                    or "register" in pre_text.lower()
-                ):
-                    if fc_code == "1":
-                        current_reg_type = "Coil"
-                    elif fc_code == "2":
-                        current_reg_type = "Discrete Input"
-                    elif fc_code == "4":
-                        current_reg_type = "Input Register"
-                    elif fc_code == "3":
-                        current_reg_type = "Holding Register"
+            pre_text = " ".join(str(c) for c in pre_row if c is not None)
+            current_reg_type = _section_register_type(pre_text) or current_reg_type
 
         for row in data_rows:
-            if not any(cell is not None and str(cell).strip() for cell in row):
+            row_non_empty = [str(c).strip() for c in row if c is not None and str(c).strip()]
+            if not row_non_empty:
                 continue
-            row_non_empty = [c for c in row if c is not None and str(c).strip()]
-            # Check if this row is a section banner (e.g. Function Code 0x04 / 0x03)
-            if len(row_non_empty) <= 2:
-                row_text = " ".join(str(c) for c in row_non_empty)
-                fc_code = parse_function_code_from_text(row_text)
-                if (
-                    "function code" in row_text.lower()
-                    or "registre" in row_text.lower()
-                    or "register" in row_text.lower()
-                ):
-                    if fc_code == "1":
-                        current_reg_type = "Coil"
-                    elif fc_code == "2":
-                        current_reg_type = "Discrete Input"
-                    elif fc_code == "4":
-                        current_reg_type = "Input Register"
-                    elif fc_code == "3":
-                        current_reg_type = "Holding Register"
+            if len(row_non_empty) <= 2 and not any(
+                RE_FIRST_ADDR_CANDIDATE.fullmatch(c) for c in row_non_empty
+            ):
+                current_reg_type = (
+                    _section_register_type(" ".join(row_non_empty)) or current_reg_type
+                )
 
             # Check if this row is a secondary table header row
             if Extractor._is_secondary_header_row(row):
@@ -1102,8 +1114,18 @@ class Extractor:
             row_dict = {
                 headers[i]: cell for i, cell in enumerate(row) if i < len(headers) and headers[i]
             }
-            if current_reg_type and not row_dict.get("RegisterType"):
-                row_dict["RegisterType"] = current_reg_type
+            if current_reg_type:
+                # A synthesized RegisterType would mask an explicit FC alias in map_and_clean.
+                code_key = next(
+                    (
+                        k
+                        for k in row_dict
+                        if k.casefold() in Extractor.COLUMN_MAPPING["RegisterType"]
+                    ),
+                    "RegisterType",
+                )
+                if row_dict.get(code_key) in (None, ""):
+                    row_dict[code_key] = current_reg_type
             yield row_dict
 
     def extract_from_excel(
@@ -1147,9 +1169,7 @@ class Extractor:
                 yield unreadable_workbook(exc)
                 return
 
-            def legacy_sheets(
-                workbook: Any, max_columns: int | None
-            ) -> Iterator[Iterator[dict[str, Any]]]:
+            def legacy_sheets(workbook: Any) -> Iterator[Iterator[dict[str, Any]]]:
                 names = workbook.sheet_names()
                 for name in [sheet_name] if sheet_name else names:
 
@@ -1158,7 +1178,7 @@ class Extractor:
                             logging.error(f"Sheet '{name}' not found in {filepath}")
                             return
                         ws = workbook.sheet_by_name(name)
-                        effective_cols = min(ws.ncols, max_columns) if max_columns else ws.ncols
+                        effective_cols = ws.ncols
                         if ws.nrows * effective_cols > MAX_EXCEL_SHEET_CELLS:
                             raise ExtractionError(
                                 f"Sheet '{name}' exceeds the maximum expanded worksheet size "
@@ -1196,9 +1216,8 @@ class Extractor:
                 except Exception as legacy_error:
                     yield unreadable_workbook(legacy_error)
                     return
-                max_columns = 100 if filepath.lower().endswith(".xls") else None
                 try:
-                    yield from legacy_sheets(workbook_xls, max_columns)
+                    yield from legacy_sheets(workbook_xls)
                 finally:
                     workbook_xls.release_resources()
                 return
@@ -1221,17 +1240,12 @@ class Extractor:
                     max_r = ws.max_row or 0
                     max_c = ws.max_column or 0
                     if max_r * max_c > MAX_EXCEL_SHEET_CELLS:
-                        effective_cols = min(max_c, 100)
-                        if max_r * effective_cols > MAX_EXCEL_SHEET_CELLS:
-                            raise ExtractionError(
-                                f"Sheet '{name}' exceeds the maximum expanded worksheet size "
-                                f"of {MAX_EXCEL_SHEET_CELLS} cells."
-                            )
-                        rows = [
-                            list(r) for r in ws.iter_rows(max_col=effective_cols, values_only=True)
-                        ]
-                    else:
-                        rows = [list(r) for r in ws.iter_rows(values_only=True)]
+                        # Clipping columns can drop scaling and access fields.
+                        raise ExtractionError(
+                            f"Sheet '{name}' exceeds the maximum expanded worksheet size "
+                            f"of {MAX_EXCEL_SHEET_CELLS} cells."
+                        )
+                    rows = [list(r) for r in ws.iter_rows(values_only=True)]
                     if hasattr(ws, "merged_cells") and ws.merged_cells:
                         for rng in list(ws.merged_cells.ranges):
                             if rng.min_row <= len(rows) and rng.min_col <= (
@@ -1747,11 +1761,8 @@ class Extractor:
                         except UnicodeDecodeError:
                             encoding = "cp1252"
 
-                    # A BOM declares a Unicode encoding; replacing malformed code
-                    # units could corrupt a final record while retaining earlier rows.
-                    text = raw_bytes.decode(
-                        encoding, errors="replace" if encoding == "cp1252" else "strict"
-                    )
+                    # Never replace undecodable bytes in a register name or value.
+                    text = raw_bytes.decode(encoding)
                     if "\x00" in text:
                         raise csv.Error("NUL characters are not valid in register CSV input.")
                     if not text:
@@ -1835,6 +1846,10 @@ class Extractor:
                             if k is not None and v is not None
                         )
                         if row_has_data:
+                            if any(k and k.strip() and v is None for k, v in d_row.items()):
+                                raise csv.Error(
+                                    f"Missing field in CSV record ending on line {dict_reader.line_num}."
+                                )
                             yield {str(k): v for k, v in d_row.items() if k is not None}
                 except OSError as e:
                     logging.error(f"File IO Error extracting from CSV {filepath}: {e}")
@@ -1886,9 +1901,15 @@ class Extractor:
                     seen = set()
                     for elem in root.iter():
                         row = {}
+                        fields: dict[str, str] = {}
                         for child in elem:
                             if len(child) == 0 and child.text:
-                                row[child.tag] = child.text.strip()
+                                value = child.text.strip()
+                                key = child.tag.rsplit("}", 1)[-1].casefold()
+                                field = _JSON_FIELDS.get(key)
+                                if field and fields.setdefault(field, value) != value:
+                                    raise ExtractionError(f"Conflicting XML fields for {field}.")
+                                row[child.tag] = value
                         if len(row) >= 2:
                             js = json.dumps(row, sort_keys=True)
                             if js not in seen:
@@ -1937,6 +1958,7 @@ class Extractor:
                     data = json.loads(
                         _read_document_data(filepath).decode("utf-8-sig"),
                         object_pairs_hook=_unique_json_fields,
+                        parse_float=_json_float,
                     )
 
                     section_map = [
@@ -1976,6 +1998,49 @@ class Extractor:
             yield json_generator()
 
         return json_tables_generator()
+
+    def _normalize_scaling(self, row: dict[str, Any], line: int) -> None:
+        """Validate raw scaling inputs before resolving multiplier and divisor precedence."""
+        if str(row.get("Gain", "")).strip().casefold() == "n/a":
+            self._report(line, "NOT_APPLICABLE", "Gain", "No gain specified for this register")
+            row["Gain"] = ""
+        values: dict[str, float] = {}
+        for field in ("Gain", "Offset", "ScaleFactor", "Factor"):
+            raw = row.get(field)
+            if raw is None or not str(raw).strip():
+                continue
+            parsed = Generator._parse_numeric(raw, default=math.nan)
+            try:
+                if isinstance(raw, bool) or not math.isfinite(parsed):
+                    raise ValueError("Invalid numeric value")
+                if parsed == 0:
+                    # Check underflow and non-finite denominators before zero can be
+                    # interpreted as a literal multiplier or a neutral exponent.
+                    Generator._calculate_coefficients(str(raw), "", "", reject_invalid=True)
+                if field == "Gain" and (not parsed or not math.isfinite(1.0 / parsed)):
+                    raise ValueError("Invalid gain divisor")
+            except ValueError as exc:
+                self._report(line, "INVALID_SCALING", field, str(exc))
+                raise ExtractionError(f"Invalid {field} at row {line}") from exc
+            values[field] = parsed
+
+        if "Factor" in values:
+            row["Factor"] = str(values["Factor"])
+        elif "Gain" in values:
+            row["Factor"] = str(1.0 / values["Gain"])
+        elif "ScaleFactor" in values:
+            scale = values["ScaleFactor"]
+            token = str(row["ScaleFactor"]).strip()
+            if -6 <= scale <= 6 and scale.is_integer() and not any(c in token for c in ".,/"):
+                row["Factor"] = str(10.0 ** int(scale))
+            elif scale and math.isfinite(1.0 / scale):
+                row["Factor"] = str(1.0 / scale)
+            elif scale == 0:
+                row["Factor"] = "1.0"
+            else:
+                self._report(line, "INVALID_SCALING", "ScaleFactor", "Invalid scale divisor")
+                raise ExtractionError(f"Invalid ScaleFactor at row {line}")
+            row["ScaleFactor"] = "0"
 
     def map_and_clean(
         self,
@@ -2254,37 +2319,6 @@ class Extractor:
             ) -> dict[str, Any] | None:
                 nonlocal current_section_reg_type, last_valid_name, last_emitted_addr
 
-                # Check if row is a section banner containing Function Code / Register Type
-                row_str_values = " ".join(str(v) for v in r.values() if v is not None)
-                row_str_low = row_str_values.lower()
-                if any(
-                    k in row_str_low
-                    for k in ("function code", "function", "fonction", "modbus addr", "fc0", "fc1")
-                ):
-                    if (
-                        "0x01" in row_str_low
-                        or "0x05" in row_str_low
-                        or "0x0f" in row_str_low
-                        or "write coil" in row_str_low
-                        or "multiple coil" in row_str_low
-                        or "single coil" in row_str_low
-                        or "read coils" in row_str_low
-                        or "read coil status" in row_str_low
-                    ):
-                        current_section_reg_type = "Coil"
-                    elif "0x02" in row_str_low or "discrete inputs" in row_str_low:
-                        current_section_reg_type = "Discrete Input"
-                    elif "0x04" in row_str_low or "input registers" in row_str_low:
-                        current_section_reg_type = "Input Register"
-                    elif (
-                        "0x03" in row_str_low
-                        or "0x16" in row_str_low
-                        or "0x06" in row_str_low
-                        or "0x10" in row_str_low
-                        or "holding" in row_str_low
-                    ):
-                        current_section_reg_type = "Holding Register"
-
                 new_row = {target: r.get(src_col) for target, src_col in col_map.items()}
                 for field in _JSON_FIELDS.values():
                     if field in r and field not in self.mapping:
@@ -2299,8 +2333,15 @@ class Extractor:
                 else:
                     raw_address = new_row.get("Address")
                     addr_val = str(raw_address).strip() if raw_address is not None else ""
-                if not addr_val:
-                    return None
+                if not addr_val or addr_val.casefold().startswith(
+                    ("function", "fonction", "code fonction", "fc", "modbus addr")
+                ):
+                    banner = " ".join(str(v) for v in r.values() if v is not None)
+                    current_section_reg_type = (
+                        _section_register_type(banner) or current_section_reg_type
+                    )
+                    if not addr_val:
+                        return None
 
                 # Drop phantom wrapped rows where all other descriptive cells are empty
                 other_non_empty = [
@@ -2336,14 +2377,14 @@ class Extractor:
                 # Collapse whitespace in addresses caused by fragmented font rendering in PDFs
                 compact_addr = RE_CLEAN_WHITESPACE.sub("", addr_val)
                 if "," in compact_addr:
-                    if re.match(r"^\d{1,3},\d{3}$", compact_addr):
-                        clean_num = compact_addr.replace(",", "")
-                    else:
-                        first_addr_tok = compact_addr.split(",")[0].strip()
-                        clean_num = RE_CLEAN_WHITESPACE.sub("", first_addr_tok)
-                        compact_addr = clean_num
-                else:
-                    clean_num = compact_addr
+                    if not re.fullmatch(r"\d{1,3},\d{3}(?:_\d+){0,2}", compact_addr):
+                        self._report(
+                            line, "INVALID_ADDRESS", "Address", "Ambiguous comma in address"
+                        )
+                        raise ExtractionError(f"Ambiguous register address at row {line}")
+                    compact_addr = compact_addr.replace(",", "")
+                    addr_val = compact_addr
+                clean_num = compact_addr
 
                 if clean_num.endswith(".0"):
                     clean_num = clean_num[:-2]
@@ -2418,63 +2459,7 @@ class Extractor:
                         f"{addr} shifted by {address_offset} to {new_row['Address']}",
                     )
 
-                if str(new_row.get("Gain", "")).strip().casefold() == "n/a":
-                    self._report(
-                        line, "NOT_APPLICABLE", "Gain", "No gain specified for this register"
-                    )
-                    new_row["Gain"] = ""
-                for numeric_field in ("Gain", "Offset", "ScaleFactor", "Factor"):
-                    number = new_row.get(numeric_field)
-                    if number is None or not str(number).strip():
-                        continue
-                    parsed = Generator._parse_numeric(number, default=math.nan)
-                    if (
-                        isinstance(number, bool)
-                        or not math.isfinite(parsed)
-                        or (
-                            numeric_field == "Gain"
-                            and (not parsed or not math.isfinite(1.0 / parsed))
-                        )
-                    ):
-                        self._report(
-                            line, "INVALID_SCALING", numeric_field, "Invalid numeric value"
-                        )
-                        raise ExtractionError(f"Invalid {numeric_field} at row {line}")
-                # Gain column expresses a divisor (e.g. Huawei 10 -> 0.1 multiplier)
-                factor = new_row.get("Factor")
-                if factor is None or str(factor).strip() == "":
-                    gain_str = str(new_row.get("Gain", "")).strip()
-                    compact_gain = RE_CLEAN_WHITESPACE.sub("", gain_str)
-                    if compact_gain.isdigit():
-                        gain_str = compact_gain
-                    if gain_str:
-                        gain_val = Generator._parse_numeric(gain_str, default=0.0)
-                        if gain_val:
-                            new_row["Factor"] = str(1.0 / gain_val)
-                    elif (
-                        new_row.get("ScaleFactor") is not None
-                        and str(new_row.get("ScaleFactor", "")).strip() != ""
-                    ):
-                        try:
-                            sf_raw = str(new_row["ScaleFactor"]).strip()
-                            sf_num = float(sf_raw)
-                            if -6 <= sf_num <= 6 and sf_num.is_integer() and "." not in sf_raw:
-                                new_row["Factor"] = str(10.0 ** int(sf_num))
-                                new_row["ScaleFactor"] = "0"
-                            elif sf_num != 0:
-                                new_row["Factor"] = str(1.0 / sf_num)
-                                new_row["ScaleFactor"] = "0"
-                        except (ValueError, OverflowError):
-                            pass
-
-                if new_row.get("Factor") is not None:
-                    raw_factor = str(new_row["Factor"]).strip()
-                    try:
-                        Generator._calculate_coefficients(raw_factor, "", "", reject_invalid=True)
-                    except ValueError as exc:
-                        self._report(line, "INVALID_SCALING", "Factor", str(exc))
-                        raise ExtractionError(f"Invalid Factor at row {line}") from exc
-                    new_row["Factor"] = str(Generator._parse_numeric(raw_factor, 1.0))
+                self._normalize_scaling(new_row, line)
 
                 var_name = str(new_row.get("Name") or "").strip()
                 if var_name in ("“", '"', "”", "«", "»") and last_valid_name:
@@ -2514,15 +2499,19 @@ class Extractor:
                         fc_val = str(new_row.get("RegisterType") or "4").strip()
                         new_row["Action"] = infer_action_code(var_name, fc=fc_val, rw_field=rw_str)
 
-                if not new_row.get("RegisterType"):
-                    new_row["RegisterType"] = (
-                        r.get("RegisterType") or current_section_reg_type or "Holding Register"
+                register_type = new_row.get("RegisterType")
+                code_token = str(register_type).strip().casefold()
+                if isinstance(register_type, bool) or (
+                    (
+                        isinstance(register_type, (int, float))
+                        or re.fullmatch(r"(?:fc|0x)?[0-9]+", code_token)
                     )
-                elif current_section_reg_type and new_row.get("RegisterType") in (
-                    "Holding Register",
-                    "",
+                    and code_token not in _CODE_ALIASES
                 ):
-                    new_row["RegisterType"] = current_section_reg_type
+                    self._report(line, "INVALID_FC", "RegisterType", "Invalid function code")
+                    raise ExtractionError(f"Invalid function code at row {line}")
+                if register_type is None or not code_token:
+                    new_row["RegisterType"] = current_section_reg_type or "Holding Register"
 
                 last_emitted_addr = addr_val
                 return new_row

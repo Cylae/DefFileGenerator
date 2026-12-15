@@ -140,7 +140,7 @@ class ExcelModbusExtractor:
         category: str | None = None,
     ) -> dict[str, list[dict[str, Any]]]:
         """
-        Parses all sheets in an Excel workbook and returns registers keyed by sheet name.
+        Parse all sheets and propagate extraction errors instead of returning a partial workbook.
 
         Args:
             filepath: Path to the Excel workbook.
@@ -156,18 +156,15 @@ class ExcelModbusExtractor:
         results: dict[str, list[dict[str, Any]]] = {}
 
         for sname in sheet_names:
-            try:
-                registers = self.extract_and_clean(
-                    path_str,
-                    sheet_name=sname,
-                    address_offset=address_offset,
-                    manufacturer=manufacturer,
-                    category=category,
-                )
-                if registers:
-                    results[sname] = registers
-            except Exception as exc:
-                logging.warning(f"Error parsing sheet '{sname}' in {path_str}: {exc}")
+            registers = self.extract_and_clean(
+                path_str,
+                sheet_name=sname,
+                address_offset=address_offset,
+                manufacturer=manufacturer,
+                category=category,
+            )
+            if registers:
+                results[sname] = registers
 
         return results
 

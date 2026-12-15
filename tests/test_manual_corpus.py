@@ -233,3 +233,23 @@ def test_oversize_merged_region_rejected_before_excel_load(
     monkeypatch.setattr("openpyxl.load_workbook", unexpected_load)
     with pytest.raises(ExtractionError, match="merged"):
         _generate(source, tmp_path / "INV_Virtual_Manual.csv")
+
+
+@pytest.mark.parametrize(
+    ("suffix", "data"),
+    [
+        (".csv", b"Address,Name,Type,Factor\n0,Good,U16,1\n1,Missing,U16"),
+        (".csv", b"Address,Name,Type\n0,Good,U16\n1,\x81,U16"),
+        (".xml", b"<register><Address>0</Address><Address>1</Address><Name>A</Name></register>"),
+    ],
+)
+def test_incomplete_or_ambiguous_records_preserve_output(
+    tmp_path: Path, suffix: str, data: bytes
+) -> None:
+    source = tmp_path / f"ambiguous{suffix}"
+    source.write_bytes(data)
+    target = tmp_path / "INV_Virtual_Manual.csv"
+    target.write_bytes(b"prior definition")
+    with pytest.raises(ExtractionError):
+        _generate(source, target)
+    assert target.read_bytes() == b"prior definition"

@@ -24,6 +24,7 @@ except ImportError:
     HAS_PDFPLUMBER = False
 
 from DefFileGenerator.extractor import (
+    ExtractionError,
     Extractor,
     _read_document_data,
 )
@@ -112,10 +113,14 @@ class PDFModbusParser:
         for table_gen in self.extract_from_pdf(filepath, pages=pages):
             try:
                 rows = list(table_gen)
-                if rows:
-                    tables.append(rows)
-            except Exception as exc:
-                logging.warning(f"Error iterating table generator in {filepath}: {exc}")
+            except ExtractionError:
+                raise
+            except RuntimeError as exc:
+                # The raw table preview supports best-effort third-party iterators.
+                logging.warning("Error iterating table generator in %s: %s", filepath, exc)
+                continue
+            if rows:
+                tables.append(rows)
         return tables
 
     def extract_and_clean(

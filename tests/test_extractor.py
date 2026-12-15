@@ -567,3 +567,101 @@ def test_explicit_not_applicable_gain_is_reported():
         event["field"] == "Gain" and event["code"] == "NOT_APPLICABLE"
         for event in parser.diagnostics
     )
+
+
+def test_register_data_never_changes_section_function_code() -> None:
+    table = [
+        {"Address": "", "Name": "Function Code 0x04"},
+        {"Address": "0x0102", "Name": "Function state", "Type": "U16"},
+        {"Address": 43, "Name": "Explicit", "RegisterType": "Holding Register"},
+        {"Address": 44, "Name": "Last"},
+    ]
+    rows = Generator(strict=True).process_rows(Extractor().map_and_clean([table]))
+    assert [(r["Info1"], r["Info2"]) for r in rows] == [("4", "258"), ("3", "43"), ("4", "44")]
+
+
+@pytest.mark.parametrize("heading", ["FC", "Function Code", "Register Type"])
+def test_excel_section_is_only_a_default_for_blank_codes(tmp_path: Path, heading: str) -> None:
+    source = tmp_path / "section.xlsx"
+    book = Workbook()
+    book.active.append(["Function Code 0x04 - Input Registers"])
+    book.active.append(["Address", "Name", "Type", heading])
+    book.active.append([0, "First", "U16", 3])
+    book.active.append([1, "Second", "U16", None])
+    book.save(source)
+    parser = Extractor()
+    rows = parser.map_and_clean(parser.extract_from_excel(str(source)))
+    assert [r["Info1"] for r in Generator(strict=True).process_rows(rows)] == ["3", "4"]
+
+
+@pytest.mark.parametrize("code", [0, "0", False, True, 99, "FC00", "0x0400"])
+def test_invalid_fc_cannot_inherit_a_register_bank(code) -> None:
+    with pytest.raises(ExtractionError, match="function code"):
+        list(Extractor().map_and_clean([[{"Address": 0, "Name": "A", "FC": code}]]))
+
+
+@pytest.mark.parametrize("address", ["10,5", "1,2,3", "12,foo"])
+def test_ambiguous_register_addresses_are_not_truncated(address: str) -> None:
+    with pytest.raises(ExtractionError, match="address"):
+        list(Extractor().map_and_clean([[{"Address": address, "Name": "A"}]]))
+
+
+def test_decimal_comma_divisor_matches_decimal_point() -> None:
+    table = [
+        {"Address": n, "Name": f"M{n}", "ScaleFactor": s} for n, s in enumerate(["0,1", "0.1"])
+    ]
+    rows = Generator(strict=True).process_rows(Extractor().map_and_clean([table]))
+    assert [r["CoefA"] for r in rows] == ["10.000000", "10.000000"]
+
+
+@pytest.mark.parametrize("value", ["1e-9999", "1e-320", "1/Infinity"])
+def test_invalid_scale_divisors_cannot_turn_into_unity(value: str) -> None:
+    with pytest.raises(ExtractionError, match="ScaleFactor"):
+        list(Extractor().map_and_clean([[{"Address": 0, "Name": "A", "ScaleFactor": value}]]))
+
+
+def test_json_underflow_cannot_become_explicit_zero(tmp_path: Path) -> None:
+    source = tmp_path / "underflow.json"
+    source.write_text('[{"address":1,"name":"A","factor":1e-9999}]', encoding="utf-8")
+    parser = Extractor()
+    with pytest.raises(ExtractionError, match="numeric"):
+        list(parser.map_and_clean(parser.extract_from_json(str(source))))
+
+
+def test_oversized_sheet_does_not_discard_trailing_gain(tmp_path: Path, monkeypatch) -> None:
+    source = tmp_path / "wide.xlsx"
+    book = Workbook()
+    book.active.append(["Address", "Name", "Type"] + [None] * 97 + ["Gain"])
+    book.active.append([0, "First", "U16"] + [None] * 97 + [10])
+    book.save(source)
+    monkeypatch.setattr("DefFileGenerator.extractor.MAX_EXCEL_SHEET_CELLS", 200)
+    parser = Extractor()
+    with pytest.raises(ExtractionError, match="maximum expanded worksheet size"):
+        list(parser.map_and_clean(parser.extract_from_excel(str(source))))
+
+
+def test_failed_sheet_cannot_produce_a_partial_workbook(tmp_path: Path) -> None:
+    from DefFileGenerator.excel_modbus_extractor import ExcelModbusExtractor
+
+    source = tmp_path / "bad-gain.xlsx"
+    book = Workbook()
+    for sheet, gain in [(book.active, 10), (book.create_sheet(), 0)]:
+        sheet.append(["Address", "Name", "Type", "Gain"])
+        sheet.append([0, "First", "U16", gain])
+    book.save(source)
+    with pytest.raises(ExtractionError, match="Gain"):
+        ExcelModbusExtractor().parse_workbook(source)
+
+
+def test_failed_pdf_table_cannot_produce_a_partial_document(monkeypatch) -> None:
+    from DefFileGenerator.pdf_parser import PDFModbusParser
+
+    def broken():
+        yield {"Address": "1", "Name": "Second"}
+        raise ExtractionError("incomplete table")
+
+    parser = PDFModbusParser()
+    tables = [iter([{"Address": "0", "Name": "First"}]), broken()]
+    monkeypatch.setattr(parser, "extract_from_pdf", lambda *args, **kwargs: iter(tables))
+    with pytest.raises(ExtractionError, match="incomplete table"):
+        parser.extract_tables("manual.pdf")
