@@ -952,7 +952,7 @@ def _convert_single_doc(
 def batch_process_file(
     doc: Path | str,
     output_dir: str | Path,
-    protocol: str = "modbusRTU",
+    protocol: str = "Modbus",
     category_override: str | None = None,
     mfg_override: str | None = None,
     do_tag: bool = True,
@@ -1604,7 +1604,8 @@ def _run_cli(argv: list[str] | None = None) -> None:
         p.add_argument(
             "--sunspec-base",
             type=int,
-            choices=[40000, 40001, 30000],
+            choices=range(65536),
+            metavar="0..65535",
             default=None,
             help="Modbus base address for SunSpec models (default: auto-detected, 40000)",
         )
@@ -1658,7 +1659,7 @@ def _run_cli(argv: list[str] | None = None) -> None:
     )
     parser_discover.add_argument(
         "--target",
-        choices=["webdyn_sunpm", "webdyn_classic"],
+        choices=["webdyn_sunpm"],
         default="webdyn_sunpm",
         help="Target output format (default: webdyn_sunpm)",
     )

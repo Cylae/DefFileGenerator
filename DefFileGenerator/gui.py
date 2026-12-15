@@ -87,7 +87,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "U16",
                 "",
                 "Grid Voltage",
-                "grid_voltage",
+                "U_AC_1",
                 "0.100000",
                 "0.000000",
                 "V",
@@ -100,7 +100,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "U16",
                 "",
                 "Grid Frequency",
-                "grid_freq",
+                "FREQ",
                 "0.010000",
                 "0.000000",
                 "Hz",
@@ -113,7 +113,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "U32_WB",
                 "",
                 "Active Power",
-                "active_power",
+                "P_AC",
                 "1.000000",
                 "0.000000",
                 "W",
@@ -126,7 +126,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "U32_WB",
                 "",
                 "Total Energy",
-                "total_energy",
+                "E_TOT",
                 "0.001000",
                 "0.000000",
                 "kWh",
@@ -139,7 +139,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "U16",
                 "",
                 "Internal Temp",
-                "inv_temp",
+                "TEMP_INT",
                 "0.100000",
                 "0.000000",
                 "°C",
@@ -152,7 +152,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "U16",
                 "",
                 "Inverter State",
-                "inv_state",
+                "STATE",
                 "1.000000",
                 "0.000000",
                 "",
@@ -170,7 +170,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "F32_WB",
                 "",
                 "Voltage L1-N",
-                "volt_l1",
+                "U_AC_1",
                 "1.000000",
                 "0.000000",
                 "V",
@@ -183,7 +183,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "F32_WB",
                 "",
                 "Voltage L2-N",
-                "volt_l2",
+                "U_AC_2",
                 "1.000000",
                 "0.000000",
                 "V",
@@ -196,7 +196,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "F32_WB",
                 "",
                 "Voltage L3-N",
-                "volt_l3",
+                "U_AC_3",
                 "1.000000",
                 "0.000000",
                 "V",
@@ -209,7 +209,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "F32_WB",
                 "",
                 "Current Total",
-                "current_tot",
+                "I_AC",
                 "1.000000",
                 "0.000000",
                 "A",
@@ -222,7 +222,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "F32_WB",
                 "",
                 "Total Active Power",
-                "power_tot",
+                "P_AC",
                 "1.000000",
                 "0.000000",
                 "kW",
@@ -235,7 +235,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "F32_WB",
                 "",
                 "Total Active Energy",
-                "energy_tot",
+                "E_TOT",
                 "1.000000",
                 "0.000000",
                 "kWh",
@@ -253,7 +253,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "F32_WB",
                 "",
                 "Solar Irradiance",
-                "irradiance",
+                "GHI",
                 "1.000000",
                 "0.000000",
                 "W/m²",
@@ -266,7 +266,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "F32_WB",
                 "",
                 "Sensor Temperature",
-                "sensor_temp",
+                "TEMP_CELL",
                 "1.000000",
                 "0.000000",
                 "°C",
@@ -279,7 +279,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "F32_WB",
                 "",
                 "Ambient Temperature",
-                "ambient_temp",
+                "TEMP_AMB",
                 "1.000000",
                 "0.000000",
                 "°C",
@@ -292,7 +292,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "U16",
                 "",
                 "Sensor Status",
-                "sensor_status",
+                "STATE",
                 "1.000000",
                 "0.000000",
                 "",
@@ -310,7 +310,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "U16",
                 "",
                 "State of Charge",
-                "bess_soc",
+                "SOC",
                 "0.100000",
                 "0.000000",
                 "%",
@@ -323,7 +323,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "U16",
                 "",
                 "State of Health",
-                "bess_soh",
+                "SOH",
                 "0.100000",
                 "0.000000",
                 "%",
@@ -336,7 +336,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "U16",
                 "",
                 "DC Battery Voltage",
-                "bess_voltage",
+                "U_DC",
                 "0.100000",
                 "0.000000",
                 "V",
@@ -349,7 +349,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "I16",
                 "",
                 "DC Battery Current",
-                "bess_current",
+                "I_DC",
                 "0.100000",
                 "0.000000",
                 "A",
@@ -362,7 +362,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "I16",
                 "",
                 "DC Battery Power",
-                "bess_power",
+                "P_DC",
                 "1.000000",
                 "0.000000",
                 "kW",
@@ -375,7 +375,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "I16",
                 "",
                 "Battery Max Temp",
-                "bess_max_temp",
+                "TEMP_MAX",
                 "0.100000",
                 "0.000000",
                 "°C",
@@ -393,7 +393,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "U16",
                 "",
                 "Global Horizontal Irradiance",
-                "ghi",
+                "GHI",
                 "1.000000",
                 "0.000000",
                 "W/m²",
@@ -406,7 +406,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "U16",
                 "",
                 "Plane of Array Irradiance",
-                "poa",
+                "POA",
                 "1.000000",
                 "0.000000",
                 "W/m²",
@@ -419,7 +419,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "U16",
                 "",
                 "Wind Speed",
-                "wind_speed",
+                "WIND_SPEED",
                 "0.100000",
                 "0.000000",
                 "m/s",
@@ -432,7 +432,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "U16",
                 "",
                 "Wind Direction",
-                "wind_dir",
+                "WIND_BEARING",
                 "1.000000",
                 "0.000000",
                 "°",
@@ -445,7 +445,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "I16",
                 "",
                 "Ambient Temp",
-                "weather_temp",
+                "TEMP_AMB",
                 "0.100000",
                 "0.000000",
                 "°C",
@@ -458,7 +458,7 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
                 "U16",
                 "",
                 "Relative Humidity",
-                "weather_humidity",
+                "HUMIDITY",
                 "0.100000",
                 "0.000000",
                 "%",
@@ -469,45 +469,9 @@ EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
     "Generic": {
         "description": "Generic Modbus RTU / TCP Device Template",
         "registers": [
-            (
-                "1",
-                "3",
-                "1",
-                "U16",
-                "",
-                "Sample Variable 1",
-                "sample_var_1",
-                "1.000000",
-                "0.000000",
-                "",
-                "4",
-            ),
-            (
-                "2",
-                "3",
-                "2",
-                "U16",
-                "",
-                "Sample Variable 2",
-                "sample_var_2",
-                "1.000000",
-                "0.000000",
-                "",
-                "4",
-            ),
-            (
-                "3",
-                "3",
-                "3",
-                "U32_WB",
-                "",
-                "Sample Counter 3",
-                "sample_cnt_3",
-                "1.000000",
-                "0.000000",
-                "",
-                "4",
-            ),
+            ("1", "3", "1", "U16", "", "Sample Variable 1", "", "1.000000", "0.000000", "", "4"),
+            ("2", "3", "2", "U16", "", "Sample Variable 2", "", "1.000000", "0.000000", "", "4"),
+            ("3", "3", "3", "U32_WB", "", "Sample Counter 3", "", "1.000000", "0.000000", "", "4"),
         ],
     },
 }
@@ -1587,16 +1551,14 @@ class DefFileGenApp:
                 preview_rows = definition_preview(generated.read(), limit=1000)
 
             if not self._closing:
-                with contextlib.suppress(RuntimeError, tk.TclError):
-                    self.root.after(
-                        0, self._on_conversion_success, output_path, preview_rows, report
-                    )
+                self._enqueue_ui_call(
+                    self._on_conversion_success, output_path, preview_rows, report
+                )
 
         except Exception as exc:
             logger.exception("Conversion failed")
             if not self._closing:
-                with contextlib.suppress(RuntimeError, tk.TclError):
-                    self.root.after(0, self._on_conversion_error, str(exc))
+                self._enqueue_ui_call(self._on_conversion_error, str(exc))
 
     def _on_conversion_success(
         self, output_path: str, mapped_rows: list[dict[str, Any]], report: ValidationReport
@@ -2001,6 +1963,8 @@ class DefFileGenApp:
 
     def _start_validation_thread(self) -> threading.Thread | None:
         """Runs CSV validation in a background daemon thread without blocking the UI loop."""
+        if getattr(self, "_is_validating", False):
+            return None
         filepath = self.entry_val_file.get().strip()
         if not filepath or not os.path.exists(filepath):
             messagebox.showwarning("File not found", "Please select an existing CSV file.")
@@ -2277,10 +2241,18 @@ class DefFileGenApp:
         )
         tmpl_data = EQUIPMENT_TEMPLATES.get(category, EQUIPMENT_TEMPLATES["Inverter"])
 
+        prefix = {
+            "Inverter": "INV",
+            "Meter": "MET",
+            "Sensor": "SEN",
+            "Battery": "BAT",
+            "WeatherStation": "SEN",
+            "Generic": "OTH",
+        }.get(category, "OTH")
         save_path = filedialog.asksaveasfilename(
             title=f"Save template {category}",
             defaultextension=".csv",
-            initialfile=f"webdyn_template_{category.lower()}.csv",
+            initialfile=f"{prefix}_Example_{category}.csv",
             filetypes=[("WebdynSunPM CSV Definition File", "*.csv")],
         )
         if not save_path:

@@ -12,6 +12,7 @@ import logging
 import math
 import socket
 
+import anyio
 import httpx
 from anyio import fail_after, to_thread
 
@@ -31,6 +32,8 @@ MAX_DOWNLOAD_BYTES = 25 * 1024 * 1024  # 25 MB maximum
 MAX_REDIRECTS = 5
 DEFAULT_TIMEOUT_SEC = 30.0
 ALLOWED_SCHEMES = frozenset({"http", "https"})
+ALLOWED_PORTS = frozenset({80, 443, 8080, 8443})
+_DNS_LIMITER = anyio.CapacityLimiter(4)
 
 
 def is_ip_allowed(ip_str: str) -> bool:
@@ -70,8 +73,8 @@ def validate_target_url(url: str) -> tuple[bool, str, list[str]]:
     hostname = parsed.raw_host.decode("ascii")
     if not hostname:
         return False, "URL contains no valid hostname.", []
-    if parsed.userinfo or (parsed.port is not None and not 1 <= parsed.port <= 65535):
-        return False, "Source URL contains credentials or an invalid port.", []
+    if parsed.userinfo or (parsed.port is not None and parsed.port not in ALLOWED_PORTS):
+        return False, "Source URL contains credentials or a restricted port.", []
 
     # Check for localhost / loopback aliases
     if hostname.lower() in ("localhost", "127.0.0.1", "::1", "metadata.google.internal"):
@@ -152,7 +155,10 @@ class DocumentFetcher:
         while redirects_followed <= self.max_redirects:
             # 1. Pre-flight SSRF check on target URL
             is_valid, reason, addresses = await to_thread.run_sync(
-                validate_target_url, current_url, abandon_on_cancel=True
+                validate_target_url,
+                current_url,
+                abandon_on_cancel=True,
+                limiter=_DNS_LIMITER,
             )
             if not is_valid or not addresses:
                 logger.warning("SSRF destination check rejected a document URL: %s", reason)
@@ -163,7 +169,6 @@ class DocumentFetcher:
                 )
 
             target = httpx.URL(current_url)
-            pinned_url = target.copy_with(host=addresses[0])
             request_headers = httpx.Headers(headers)
             if custom_headers:
                 request_headers.update(custom_headers)
@@ -171,114 +176,145 @@ class DocumentFetcher:
             request_headers["Accept-Encoding"] = "identity"
 
             # Each redirect gets a separate validated connection with the original TLS name.
-            try:
-                async with httpx.AsyncClient(
-                    verify=True,
-                    timeout=httpx.Timeout(self.timeout_sec, connect=10.0),
-                    follow_redirects=False,
-                    trust_env=False,
-                ) as client:
-                    async with client.stream(
-                        "GET",
-                        pinned_url,
-                        headers=request_headers,
-                        extensions={"sni_hostname": target.raw_host.decode("ascii")},
-                    ) as resp:
-                        # Check redirects
-                        if resp.is_redirect:
-                            location = resp.headers.get("location")
-                            if not location:
+            redirect_next: str | None = None
+            last_connect_error: Exception | None = None
+            for ip_addr in addresses:
+                pinned_url = target.copy_with(host=ip_addr)
+                try:
+                    async with httpx.AsyncClient(
+                        verify=True,
+                        timeout=httpx.Timeout(self.timeout_sec, connect=10.0),
+                        follow_redirects=False,
+                        trust_env=False,
+                    ) as client:
+                        async with client.stream(
+                            "GET",
+                            pinned_url,
+                            headers=request_headers,
+                            extensions={"sni_hostname": target.raw_host.decode("ascii")},
+                        ) as resp:
+                            # Check redirects
+                            if resp.is_redirect:
+                                location = resp.headers.get("location")
+                                if not location:
+                                    return FetchResult(
+                                        outcome=FetchOutcome.ACCESS_RESTRICTED,
+                                        final_url=current_url,
+                                        error_message="Redirect received without Location header.",
+                                    )
+                                redirect = target.join(location)
+                                if (
+                                    target.scheme.lower() == "https"
+                                    and redirect.scheme.lower() == "http"
+                                ):
+                                    return FetchResult(
+                                        outcome=FetchOutcome.BLOCKED_SSRF,
+                                        final_url=str(redirect),
+                                        error_message="SSRF guard violation: HTTPS to HTTP redirect downgrade is forbidden.",
+                                    )
+                                if (redirect.scheme, redirect.raw_host, redirect.port) != (
+                                    target.scheme,
+                                    target.raw_host,
+                                    target.port,
+                                ):
+                                    custom_headers = None
+                                redirect_next = str(redirect)
+                                break
+
+                            if resp.status_code == 429:
+                                return FetchResult(
+                                    outcome=FetchOutcome.RATE_LIMITED,
+                                    final_url=current_url,
+                                    error_message="Source server returned HTTP 429 Rate Limited.",
+                                )
+                            if resp.status_code in (401, 403):
                                 return FetchResult(
                                     outcome=FetchOutcome.ACCESS_RESTRICTED,
                                     final_url=current_url,
-                                    error_message="Redirect received without Location header.",
+                                    error_message=f"HTTP {resp.status_code} Access Restricted.",
                                 )
-                            redirect = target.join(location)
-                            if (redirect.scheme, redirect.raw_host, redirect.port) != (
-                                target.scheme,
-                                target.raw_host,
-                                target.port,
+                            if resp.status_code != 200:
+                                return FetchResult(
+                                    outcome=FetchOutcome.ACCESS_RESTRICTED,
+                                    final_url=current_url,
+                                    error_message=f"HTTP {resp.status_code} returned by host.",
+                                )
+
+                            if (
+                                resp.headers.get("content-encoding", "identity").lower()
+                                != "identity"
                             ):
-                                custom_headers = None
-                            current_url = str(redirect)
-                            redirects_followed += 1
-                            continue
-
-                        if resp.status_code == 429:
-                            return FetchResult(
-                                outcome=FetchOutcome.RATE_LIMITED,
-                                final_url=current_url,
-                                error_message="Source server returned HTTP 429 Rate Limited.",
-                            )
-                        if resp.status_code in (401, 403):
-                            return FetchResult(
-                                outcome=FetchOutcome.ACCESS_RESTRICTED,
-                                final_url=current_url,
-                                error_message=f"HTTP {resp.status_code} Access Restricted.",
-                            )
-                        if resp.status_code != 200:
-                            return FetchResult(
-                                outcome=FetchOutcome.ACCESS_RESTRICTED,
-                                final_url=current_url,
-                                error_message=f"HTTP {resp.status_code} returned by host.",
-                            )
-
-                        if resp.headers.get("content-encoding", "identity").lower() != "identity":
-                            return FetchResult(
-                                outcome=FetchOutcome.CORRUPT_DOCUMENT,
-                                final_url=current_url,
-                                error_message="Unsupported encoded response body.",
-                            )
-
-                        # Content-Length header guard
-                        content_length = resp.headers.get("content-length")
-                        if content_length and content_length.isdigit():
-                            if int(content_length) > self.max_bytes:
                                 return FetchResult(
-                                    outcome=FetchOutcome.OVERSPEC_BYTES,
+                                    outcome=FetchOutcome.CORRUPT_DOCUMENT,
                                     final_url=current_url,
-                                    error_message=f"Content-Length {content_length} exceeds max allowed {self.max_bytes} bytes.",
+                                    error_message="Unsupported encoded response body.",
                                 )
 
-                        # Stream content with byte accumulator and live hash computation
-                        chunks: list[bytes] = []
-                        total_bytes = 0
-                        hasher = hashlib.sha256()
+                            # Content-Length header guard
+                            content_length = resp.headers.get("content-length")
+                            if content_length and content_length.isdigit():
+                                if int(content_length) > self.max_bytes:
+                                    return FetchResult(
+                                        outcome=FetchOutcome.OVERSPEC_BYTES,
+                                        final_url=current_url,
+                                        error_message=f"Content-Length {content_length} exceeds max allowed {self.max_bytes} bytes.",
+                                    )
 
-                        async for chunk in resp.aiter_raw(chunk_size=65536):
-                            total_bytes += len(chunk)
-                            if total_bytes > self.max_bytes:
-                                return FetchResult(
-                                    outcome=FetchOutcome.OVERSPEC_BYTES,
-                                    final_url=current_url,
-                                    error_message=f"Download stream exceeded {self.max_bytes} bytes.",
-                                )
-                            chunks.append(chunk)
-                            hasher.update(chunk)
+                            # Stream content with byte accumulator and live hash computation
+                            chunks: list[bytes] = []
+                            total_bytes = 0
+                            hasher = hashlib.sha256()
 
-                        full_bytes = b"".join(chunks)
-                        content_type = resp.headers.get("content-type", "application/octet-stream")
-                        sha256_hash = hasher.hexdigest()
+                            async for chunk in resp.aiter_raw(chunk_size=65536):
+                                total_bytes += len(chunk)
+                                if total_bytes > self.max_bytes:
+                                    return FetchResult(
+                                        outcome=FetchOutcome.OVERSPEC_BYTES,
+                                        final_url=current_url,
+                                        error_message=f"Download stream exceeded {self.max_bytes} bytes.",
+                                    )
+                                chunks.append(chunk)
+                                hasher.update(chunk)
 
-                        return FetchResult(
-                            outcome=FetchOutcome.SUCCESS,
-                            file_bytes=full_bytes,
-                            sha256=sha256_hash,
-                            content_type=content_type,
-                            final_url=current_url,
-                        )
+                            full_bytes = b"".join(chunks)
+                            content_type = resp.headers.get(
+                                "content-type", "application/octet-stream"
+                            )
+                            sha256_hash = hasher.hexdigest()
 
-            except httpx.TimeoutException as e:
-                return FetchResult(
-                    outcome=FetchOutcome.NETWORK_TIMEOUT,
-                    final_url=current_url,
-                    error_message=f"Network timeout ({self.timeout_sec}s): {e}",
-                )
-            except (httpx.HTTPError, httpx.InvalidURL, ValueError) as e:
+                            return FetchResult(
+                                outcome=FetchOutcome.SUCCESS,
+                                file_bytes=full_bytes,
+                                sha256=sha256_hash,
+                                content_type=content_type,
+                                final_url=current_url,
+                            )
+
+                except httpx.TimeoutException as e:
+                    return FetchResult(
+                        outcome=FetchOutcome.NETWORK_TIMEOUT,
+                        final_url=current_url,
+                        error_message=f"Network timeout ({self.timeout_sec}s): {e}",
+                    )
+                except httpx.ConnectError as e:
+                    last_connect_error = e
+                    continue
+                except (httpx.HTTPError, httpx.InvalidURL, ValueError) as e:
+                    return FetchResult(
+                        outcome=FetchOutcome.ACCESS_RESTRICTED,
+                        final_url=current_url,
+                        error_message=f"Network error during retrieval: {e}",
+                    )
+
+            if redirect_next is not None:
+                current_url = redirect_next
+                redirects_followed += 1
+                continue
+            if last_connect_error is not None:
                 return FetchResult(
                     outcome=FetchOutcome.ACCESS_RESTRICTED,
                     final_url=current_url,
-                    error_message=f"Network error during retrieval: {e}",
+                    error_message=f"Network error during retrieval: {last_connect_error}",
                 )
 
         return FetchResult(

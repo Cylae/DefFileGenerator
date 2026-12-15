@@ -193,7 +193,9 @@ class BrowserSecurityMiddleware:
                 headers["Content-Security-Policy"] = policy
             await send(message)
 
-        if scope["method"] == "POST" and scope["path"].startswith("/api/versions/"):
+        if scope["method"] == "POST" and (
+            scope["path"].startswith("/api/versions/") or scope["path"] == "/api/discovery/lookup"
+        ):
             headers = Headers(scope=scope)
             origin = headers.get("origin")
             expected = f"{scope['scheme']}://{headers.get('host', '')}"
@@ -201,9 +203,14 @@ class BrowserSecurityMiddleware:
                 "cross-site",
                 "same-site",
             ):
+                detail = (
+                    "Cross-origin version changes are forbidden."
+                    if scope["path"].startswith("/api/versions/")
+                    else "Cross-origin discovery lookup requests are forbidden."
+                )
                 await JSONResponse(
                     status_code=403,
-                    content={"detail": "Cross-origin version changes are forbidden."},
+                    content={"detail": detail},
                 )(scope, receive, send_headers)
                 return
         await self.app(scope, receive, send_headers)

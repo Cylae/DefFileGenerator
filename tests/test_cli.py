@@ -407,3 +407,20 @@ def test_implicit_version_ledger_is_reserved_before_any_write(tmp_path, role):
     assert failure.value.code == 1
     assert ledger.read_bytes() == original
     assert not list(dest.iterdir())
+
+
+def test_cli_defaults_and_sunspec_base_range() -> None:
+    """batch_process_file defaults to Modbus, --sunspec-base accepts 50000, and unimplemented target fails."""
+    import inspect
+
+    from DefFileGenerator.main import batch_process_file, main
+
+    assert inspect.signature(batch_process_file).parameters["protocol"].default == "Modbus"
+
+    with patch("DefFileGenerator.main.run_command") as mock_run:
+        main(["run", "in.csv", "--sunspec-base", "50000"])
+        assert mock_run.call_args.args[0].sunspec_base == 50000
+
+    with pytest.raises(SystemExit) as bad_target:
+        main(["discover", "Inverter", "--target", "webdyn_classic"])
+    assert bad_target.value.code == 2

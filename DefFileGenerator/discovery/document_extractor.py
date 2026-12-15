@@ -398,6 +398,7 @@ class DocumentExtractor:
             _check_excel_archive(xlsx_bytes)
             wb = openpyxl.load_workbook(io.BytesIO(xlsx_bytes), data_only=True, read_only=True)
             sheet_names = list(wb.sheetnames)
+            total_cells = 0
             for sheet_name in sheet_names:
                 ws = wb[sheet_name]
                 if ws.max_row and ws.max_column:
@@ -411,7 +412,7 @@ class DocumentExtractor:
                         )
                         continue
                 effective_max_row = min(int(ws.max_row), max_rows) if ws.max_row else max_rows
-                effective_max_col = min(int(ws.max_column), max_cols) if ws.max_column else None
+                effective_max_col = min(int(ws.max_column), max_cols) if ws.max_column else max_cols
                 rows = list(
                     ws.iter_rows(
                         max_row=effective_max_row,
@@ -419,8 +420,13 @@ class DocumentExtractor:
                         values_only=True,
                     )
                 )
-                if effective_max_col is None:
-                    rows = [row[:max_cols] for row in rows]
+                total_cells += sum(len(r) for r in rows)
+                if total_cells > MAX_EXCEL_SHEET_CELLS:
+                    logger.warning(
+                        "Truncating Excel extraction after reaching %d cell ceiling.",
+                        MAX_EXCEL_SHEET_CELLS,
+                    )
+                    break
                 if not rows or len(rows) < 2:
                     continue
 

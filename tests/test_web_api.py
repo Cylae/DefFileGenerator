@@ -456,3 +456,35 @@ def test_failed_sunspec_cannot_return_success(failure, endpoint, tmp_path):
     assert res.status_code == 400
     assert "private path" not in res.text
     assert "csv_content" not in res.json()
+
+
+def test_security_hardening_version_filename_duplicates_and_discovery_origin() -> None:
+    """Reject traversal filenames (400), raw OS temp duplicate walks (403), and cross-site discovery POSTs."""
+    import tempfile
+
+    with TestClient(app) as client:
+        hist = client.get("/api/versions", params={"file_name": "../secret.csv"})
+        assert hist.status_code == 400
+
+        diff = client.get("/api/versions/abc123/diff", params={"file_name": "../secret.csv"})
+        assert diff.status_code == 400
+
+        dup_temp = client.get("/api/duplicates", params={"path": tempfile.gettempdir()})
+        assert dup_temp.status_code == 403
+
+        unc_slash = client.get("/api/duplicates", params={"path": "//127.0.0.1/c$/Windows"})
+        assert unc_slash.status_code == 400
+
+        bad_commit = client.post(
+            "/api/versions/commit",
+            json={"path": "nonexistent_dir_xyz", "message": "test"},
+        )
+        assert bad_commit.status_code in (400, 404)
+        assert str(web_app_module._WORKSPACE_ROOT) not in bad_commit.text
+
+        cross_origin = client.post(
+            "/api/discovery/lookup",
+            json={"query": "Huawei SUN2000"},
+            headers={"Origin": "https://evil.example"},
+        )
+        assert cross_origin.status_code == 403

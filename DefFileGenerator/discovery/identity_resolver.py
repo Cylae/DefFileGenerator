@@ -54,6 +54,10 @@ CATEGORY_KEYWORDS: dict[str, str] = {
 }
 
 
+_CATALOG_CACHE_LOCK = __import__("threading").Lock()
+_CATALOG_CACHE: dict[str, tuple[int, int, dict[str, list[str]]]] = {}
+
+
 class IdentityResolver:
     """Resolves and tokenizes equipment references into validated identity candidates."""
 
@@ -68,14 +72,30 @@ class IdentityResolver:
     def _load_catalog(self) -> None:
         if isinstance(self.catalog_path, (str, Path)) and os.path.exists(self.catalog_path):
             try:
-                with open(self.catalog_path, encoding="utf-8") as f:
+                resolved = os.path.realpath(self.catalog_path)
+                st = os.stat(resolved)
+                with _CATALOG_CACHE_LOCK:
+                    cached = _CATALOG_CACHE.get(resolved)
+                    if (
+                        cached is not None
+                        and cached[0] == st.st_mtime_ns
+                        and cached[1] == st.st_size
+                    ):
+                        self._known_models_by_mfg = {k: list(v) for k, v in cached[2].items()}
+                        return
+
+                with open(resolved, encoding="utf-8") as f:
                     data = json.load(f)
                 items = data.get("items", []) or data.get("definitions", [])
+                loaded: dict[str, list[str]] = {}
                 for entry in items:
                     mfg = entry.get("manufacturer", "").strip()
                     model = entry.get("model", "").strip()
                     if mfg and model:
-                        self._known_models_by_mfg.setdefault(mfg.lower(), []).append(model)
+                        loaded.setdefault(mfg.lower(), []).append(model)
+                with _CATALOG_CACHE_LOCK:
+                    _CATALOG_CACHE[resolved] = (st.st_mtime_ns, st.st_size, loaded)
+                self._known_models_by_mfg = {k: list(v) for k, v in loaded.items()}
             except Exception:
                 pass
 

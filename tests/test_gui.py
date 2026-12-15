@@ -573,6 +573,23 @@ class TestDefFileGenAppFallbackTkinter(unittest.TestCase):
         self.assertEqual(str(self.app.btn_open_folder["state"]), "normal")
         self.assertEqual(str(self.app.btn_copy_csv["state"]), "normal")
 
+    def test_templates_use_canonical_tags_and_validation_guard_prevents_reentry(self) -> None:
+        """Templates expose canonical SunPM tags and _start_validation_thread prevents concurrent re-entry."""
+        from DefFileGenerator.knowledge_miner import is_canonical_sunpm_tag
+
+        for category, tmpl in gui_module.EQUIPMENT_TEMPLATES.items():
+            for row in tmpl["registers"]:
+                tag = row[6]
+                if tag:
+                    self.assertTrue(
+                        is_canonical_sunpm_tag(tag),
+                        f"Template {category} emitted non-canonical tag {tag!r}",
+                    )
+
+        self.app._is_validating = True
+        self.assertIsNone(self.app._start_validation_thread())
+        self.app._is_validating = False
+
 
 if __name__ == "__main__":
     unittest.main()

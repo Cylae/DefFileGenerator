@@ -163,7 +163,7 @@ class WorkflowOrchestrator:
         # 1. Identity Resolution (deferred to document extraction in auto_identity_mode)
         identity: IdentityCandidate | None = None
         if not auto_identity_mode:
-            candidates = self.resolver.resolve(clean_query)
+            candidates = await to_thread.run_sync(self.resolver.resolve, clean_query)
             if not candidates:
                 return AutonomousPipelineResult(
                     success=False,

@@ -1,17 +1,27 @@
-"""Translate Studio settings to a single validated SunSpec generation target."""
+"""Translate Studio settings and SunSpec API routes to validated SunSpec definitions."""
 
-from fastapi import HTTPException
+from __future__ import annotations
+
+import os
+import tempfile
+
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, StrictInt
 
+from DefFileGenerator.io_utils import definition_preview
 from DefFileGenerator.sunspec import (
     DER_700_MODELS,
     LEGACY_INVERTER_MODELS,
     METER_MODELS,
+    SunSpecGenerationResult,
     SunSpecGenerationTarget,
     SunSpecProfileGeneration,
     SunSpecTopology,
     get_sunspec_model,
 )
+from web.middleware import UploadRoute, _sanitize_upload_filename
+from web.schemas import SunSpecEvaluateResponse, SunSpecGenerateResponse, SunSpecTargetItem
 
 
 def _key(value: str) -> str:
@@ -123,3 +133,123 @@ class SunSpecGenerateRequest(BaseModel):
                 mid: self.mppt_ports for mid in models if mid in (160, 714) and self.mppt_ports
             },
         )
+
+
+def _read_sunspec_output(result: SunSpecGenerationResult) -> str:
+    if not result.is_valid or not result.output_path.is_file():
+        raise HTTPException(400, "SunSpec generation produced no valid output.")
+    with result.output_path.open(encoding="utf-8-sig", newline="") as stream:
+        return stream.read()
+
+
+router = APIRouter(route_class=UploadRoute)
+
+
+@router.post("/api/sunspec/evaluate", response_model=SunSpecEvaluateResponse)
+async def sunspec_evaluate(
+    file: UploadFile | None = File(None),
+    query: str = Form(""),
+    mode: str = Form("auto"),
+    manufacturer: str = Form(""),
+    model: str = Form(""),
+    category: str = Form("Inverter"),
+    base_address: int = Form(40000),
+    mppt_ports: int = Form(0),
+) -> SunSpecEvaluateResponse:
+    """Evaluates whether an equipment or documentation qualifies for SunSpec generation."""
+    import web.app as web_app
+    from DefFileGenerator.sunspec import SunSpecCliMode, SunSpecRelevanceEvaluator
+
+    evaluator = SunSpecRelevanceEvaluator()
+    input_path = None
+    raw_text = query.strip() if query.strip() else None
+
+    try:
+        mode_enum = SunSpecCliMode(mode.lower())
+    except ValueError:
+        raise HTTPException(400, "Invalid SunSpec mode.") from None
+    if not (0 <= base_address <= 65535):
+        raise HTTPException(status_code=400, detail="base_address must be between 0 and 65535.")
+    if not (0 <= mppt_ports <= 64):
+        raise HTTPException(status_code=400, detail="mppt_ports must be between 0 and 64.")
+
+    async with web_app._upload_workspace() as temp_dir:
+        if file and file.filename:
+            safe_name = _sanitize_upload_filename(file.filename)
+            input_path = os.path.join(temp_dir, safe_name)
+            await web_app._save_upload(file, input_path)
+
+        decision = await run_in_threadpool(
+            evaluator.evaluate,
+            source_path=input_path,
+            raw_text=raw_text,
+            cli_mode=mode_enum,
+            manufacturer=manufacturer or None,
+            model=model or None,
+            category=category or None,
+            forced_base_address=base_address,
+            forced_ports=mppt_ports if mppt_ports > 0 else None,
+        )
+
+        target_items = [
+            SunSpecTargetItem(
+                prefix=t.prefix,
+                manufacturer=t.manufacturer,
+                model_name=t.model_name,
+                profile=t.profile.value,
+                topology=t.topology.value,
+                model_ids=t.model_ids,
+                base_address=t.base_address,
+                common_model_length=t.common_model_length,
+                functional_scope=t.functional_scope,
+                filename=t.output_filename or t.get_default_filename(),
+            )
+            for t in decision.targets
+        ]
+
+        return SunSpecEvaluateResponse(
+            success=True,
+            should_generate=decision.should_generate,
+            is_skipped=decision.is_skipped,
+            is_forced=decision.is_forced,
+            reason=decision.reason,
+            detected_models=decision.detected_models,
+            detected_profiles=[p.value for p in decision.detected_profiles],
+            targets=target_items,
+        )
+
+
+@router.post("/api/sunspec/generate", response_model=SunSpecGenerateResponse)
+def sunspec_generate(payload: SunSpecGenerateRequest) -> SunSpecGenerateResponse:
+    """Generates a certified 5-Pillars WebdynSunPM definition from SunSpec models."""
+    from DefFileGenerator.sunspec import SunSpecDefinitionGenerator
+
+    target = payload.target()
+    with tempfile.TemporaryDirectory() as temp_dir:
+        generator = SunSpecDefinitionGenerator()
+        try:
+            result = generator.generate(target, output_dir=temp_dir, force_overwrite=True)
+            csv_content = _read_sunspec_output(result)
+        except (ValueError, OSError):
+            raise HTTPException(400, "SunSpec generation failed.") from None
+
+        preview_rows = definition_preview(csv_content, limit=500)
+
+        return SunSpecGenerateResponse(
+            success=True,
+            filename=result.output_path.name,
+            register_count=result.register_count,
+            is_valid=result.is_valid,
+            issues=result.issues,
+            csv_content=csv_content,
+            preview=preview_rows,
+        )
+
+
+__all__ = [
+    "SunSpecGenerateRequest",
+    "_read_sunspec_output",
+    "router",
+    "sunspec_evaluate",
+    "sunspec_generate",
+]

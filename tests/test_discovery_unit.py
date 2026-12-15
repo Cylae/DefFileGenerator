@@ -621,3 +621,26 @@ class TestDocumentFetcherOffline:
 
     def test_unused_sys_import_clean(self) -> None:
         assert sys.version_info >= (3, 11)
+
+    def test_validate_target_url_blocks_restricted_ports(self) -> None:
+        valid, reason, _ = validate_target_url("https://example.com:6379/map.pdf")
+        assert valid is False
+        assert "port" in reason.lower()
+
+    @pytest.mark.anyio
+    async def test_fetch_blocks_https_to_http_redirect_downgrade(self) -> None:
+        fetcher = DocumentFetcher()
+        redirect_resp = MagicMock(
+            is_redirect=True,
+            headers={"location": "http://example.com/downgraded.pdf"},
+        )
+        with (
+            patch(
+                "DefFileGenerator.discovery.document_fetcher.validate_target_url",
+                return_value=(True, "", ["93.184.216.34"]),
+            ),
+            patch("httpx.AsyncClient", return_value=_mock_async_client(redirect_resp)),
+        ):
+            res = await fetcher.fetch("https://example.com/map.pdf")
+        assert res.outcome == FetchOutcome.BLOCKED_SSRF
+        assert "downgrade" in (res.error_message or "").lower()

@@ -7,7 +7,6 @@ and validating definition files, completely decoupled from the core generator.
 """
 
 import csv
-import hashlib
 import io
 import json
 import logging
@@ -17,7 +16,8 @@ import re
 import sys
 import tempfile
 import threading
-import zipfile
+import weakref
+from collections import deque
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
@@ -33,7 +33,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile  # noqa: E402
 from fastapi.concurrency import run_in_threadpool  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
-from fastapi.responses import FileResponse, Response  # noqa: E402
+from fastapi.responses import FileResponse  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 
 from DefFileGenerator import version_manager as _version_manager  # noqa: E402
@@ -45,11 +45,9 @@ from DefFileGenerator.def_gen import (  # noqa: E402
     peek_generator,
     run_generator,
 )
-from DefFileGenerator.discovery.models import ExportTarget  # noqa: E402
 from DefFileGenerator.extractor import Extractor  # noqa: E402
 from DefFileGenerator.io_utils import definition_preview, iter_definition_csvs  # noqa: E402
 from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
-from DefFileGenerator.sunspec import SunSpecGenerationResult  # noqa: E402
 from web.middleware import (  # noqa: E402
     MAX_EDIT_BYTES as MAX_EDIT_BYTES,
 )
@@ -152,7 +150,105 @@ from web.schemas import (  # noqa: E402
 from web.schemas import (  # noqa: E402
     WiringRangeResponse as WiringRangeResponse,
 )
-from web.sunspec import SunSpecGenerateRequest  # noqa: E402
+from web.sunspec import (  # noqa: E402
+    SunSpecGenerateRequest as SunSpecGenerateRequest,
+)
+from web.sunspec import (  # noqa: E402
+    _read_sunspec_output as _read_sunspec_output,
+)
+from web.sunspec import (  # noqa: E402
+    router as sunspec_router,
+)
+from web.sunspec import (  # noqa: E402
+    sunspec_evaluate as sunspec_evaluate,
+)
+from web.sunspec import (  # noqa: E402
+    sunspec_generate as sunspec_generate,
+)
+from web.versions_discovery import (  # noqa: E402
+    _build_discovery_response as _build_discovery_response,
+)
+from web.versions_discovery import (  # noqa: E402
+    _confine_path as _confine_path,
+)
+from web.versions_discovery import (  # noqa: E402
+    _parse_discovery_target as _parse_discovery_target,
+)
+from web.versions_discovery import (  # noqa: E402
+    _validate_commit_id as _validate_commit_id,
+)
+from web.versions_discovery import (  # noqa: E402
+    _validate_version_filename as _validate_version_filename,
+)
+from web.versions_discovery import (  # noqa: E402
+    create_version_commit as create_version_commit,
+)
+from web.versions_discovery import (  # noqa: E402
+    discovery_lookup as discovery_lookup,
+)
+from web.versions_discovery import (  # noqa: E402
+    discovery_upload as discovery_upload,
+)
+from web.versions_discovery import (  # noqa: E402
+    get_duplicates_report as get_duplicates_report,
+)
+from web.versions_discovery import (  # noqa: E402
+    get_version_commit as get_version_commit,
+)
+from web.versions_discovery import (  # noqa: E402
+    get_version_diff as get_version_diff,
+)
+from web.versions_discovery import (  # noqa: E402
+    get_version_history as get_version_history,
+)
+from web.versions_discovery import (  # noqa: E402
+    restore_version_commit as restore_version_commit,
+)
+from web.versions_discovery import (  # noqa: E402
+    router as versions_discovery_router,
+)
+from web.wiring_bundle import (  # noqa: E402
+    _HD_WIRING_PLATES_META as _HD_WIRING_PLATES_META,
+)
+from web.wiring_bundle import (  # noqa: E402
+    _WIRING_IMAGE_NAME_RE as _WIRING_IMAGE_NAME_RE,
+)
+from web.wiring_bundle import (  # noqa: E402
+    _build_companion_ini_response as _build_companion_ini_response,
+)
+from web.wiring_bundle import (  # noqa: E402
+    _build_paired_bundle_bytes as _build_paired_bundle_bytes,
+)
+from web.wiring_bundle import (  # noqa: E402
+    _build_wiring_range_response as _build_wiring_range_response,
+)
+from web.wiring_bundle import (  # noqa: E402
+    _match_hd_plates as _match_hd_plates,
+)
+from web.wiring_bundle import (  # noqa: E402
+    _range_wiring_filename as _range_wiring_filename,
+)
+from web.wiring_bundle import (  # noqa: E402
+    _resolve_range_diagram_for_csv as _resolve_range_diagram_for_csv,
+)
+from web.wiring_bundle import (  # noqa: E402
+    download_library_bundle as download_library_bundle,
+)
+from web.wiring_bundle import (  # noqa: E402
+    get_wiring_image as get_wiring_image,
+)
+from web.wiring_bundle import (  # noqa: E402
+    inspect_library_companion_ini as inspect_library_companion_ini,
+)
+from web.wiring_bundle import (  # noqa: E402
+    inspect_library_wiring as inspect_library_wiring,
+)
+from web.wiring_bundle import (  # noqa: E402
+    list_wiring_plates as list_wiring_plates,
+)
+from web.wiring_bundle import (  # noqa: E402
+    router as wiring_bundle_router,
+)
 
 logger = logging.getLogger("DefFileGenerator.web")
 
@@ -177,6 +273,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.add_middleware(BrowserSecurityMiddleware)
+app.include_router(wiring_bundle_router)
+app.include_router(sunspec_router)
+app.include_router(versions_discovery_router)
 
 
 @asynccontextmanager
@@ -239,9 +338,12 @@ _LIBRARY_CATEGORY_MAP = {
 }
 
 _LIBRARY_CACHE_LOCK = threading.Lock()
-_LIBRARY_KEY_LOCKS: dict[tuple[str, ...], threading.Lock] = {}
+_LIBRARY_KEY_LOCKS: weakref.WeakValueDictionary[tuple[str, ...], threading.Lock] = (
+    weakref.WeakValueDictionary()
+)
 _LIBRARY_CATALOG_CACHE: dict[tuple[str, str], _DirectoryCatalogSnapshot] = {}
 _DIR_COUNT_CACHE: dict[str, _DirectoryCountSnapshot] = {}
+_KNOWLEDGE_STATS_CACHE: dict[str, tuple[int, int, dict[str, Any]]] = {}
 
 
 def _get_cache_key_lock(lock_key: tuple[str, ...]) -> threading.Lock:
@@ -508,13 +610,6 @@ async def convert_file(
             sunspec_ports,
         )
         return ConvertResponse(**result)
-
-
-def _read_sunspec_output(result: SunSpecGenerationResult) -> str:
-    if not result.is_valid or not result.output_path.is_file():
-        raise HTTPException(400, "SunSpec generation produced no valid output.")
-    with result.output_path.open(encoding="utf-8-sig", newline="") as stream:
-        return stream.read()
 
 
 def _convert_document(
@@ -1169,11 +1264,11 @@ def inspect_library_file(
             }
         )
 
-    size_kb = round(os.path.getsize(file_path) / 1024, 1)
+    size_kb = round(os.path.getsize(resolved_file_path) / 1024, 1)
 
     return InspectResponse(
         success=True,
-        filename=file_path.name,
+        filename=resolved_file_path.name,
         category=category,
         manufacturer=mfg,
         model=model,
@@ -1192,494 +1287,8 @@ def inspect_library_file(
     )
 
 
-_WIRING_IMAGE_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+\.png$")
-
-_HD_WIRING_PLATES_META: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
-    (
-        "webdynsunpm_pv_plant_architecture.png",
-        "Sheet 1 — WebdynSunPM PV & BESS Plant Architecture",
-        "Architecture",
-        ("webdyn", "gateway", "plant", "architecture"),
-    ),
-    (
-        "wiring_webdynsunpm_rs485_pinout.png",
-        "Sheet 2 — WebdynSunPM RS-485 2-Wire Pinout & Jumpers",
-        "RS-485",
-        ("webdyn", "rs485", "serial", "pinout"),
-    ),
-    (
-        "webdynsunpm_kippzonen_smp10_wiring.png",
-        "Sheet 3 — Kipp & Zonen SMP10 Smart Pyranometer",
-        "Sensor",
-        ("kippzonen", "smp10", "smp12", "pyranometer", "sensor"),
-    ),
-    (
-        "wiring_webdynsunpm_kippzonen_rt1.png",
-        "Sheet 4 — Kipp & Zonen RT1 Reference Cell & NTC",
-        "Sensor",
-        ("kippzonen", "rt1", "ntc", "sensor"),
-    ),
-    (
-        "wiring_webdynsunpm_daisy_chain_bus.png",
-        "Sheet 5 — Multi-Bus EIA-485 Daisy-Chain Rules",
-        "RS-485",
-        ("rs485", "bus", "daisy", "serial"),
-    ),
-    (
-        "webdynsunpm_deffilegenerator_pipeline.png",
-        "Pipeline — DefFileGenerator to WebdynSunPM Flow",
-        "Architecture",
-        ("pipeline", "webdyn"),
-    ),
-    (
-        "wiring_meters_chint_huawei_abb.png",
-        "Sheet 6 — Smart Meters I (Chint, Huawei, ABB)",
-        "Meter",
-        ("chint", "dtsu666", "huawei", "abb", "b21", "b23", "b24", "m4m", "meter"),
-    ),
-    (
-        "wiring_meters_industrial_europe.png",
-        "Sheet 7 — Industrial Sub-Meters EU (Circutor, Panasonic, Inepro, Schneider)",
-        "Meter",
-        ("circutor", "panasonic", "akw", "kw8m", "inepro", "pro380", "schneider", "iem", "meter"),
-    ),
-    (
-        "wiring_meters_analyzers_gavazzi_janitza_socomec_acrel.png",
-        "Sheet 8 — Analyzers (Carlo Gavazzi, Janitza, Socomec, Acrel, Enerfox)",
-        "Meter",
-        ("carlogavazzi", "gavazzi", "janitza", "umg", "socomec", "diris", "acrel", "enerfox"),
-    ),
-    (
-        "wiring_sensors_hukseflux_blet_lufft_deltaohm.png",
-        "Sheet 9 — Weather Sensors (Hukseflux, Blet, Lufft, IngenieurBuro, DeltaOhm)",
-        "Sensor",
-        ("hukseflux", "blet", "lufft", "ingenieurburo", "deltaohm", "sensor"),
-    ),
-    (
-        "wiring_inverters_solax_foxess_jema_kostal.png",
-        "Sheet 10 — Precision Pinouts (SolaX, FoxESS, Jema, Kostal 8N2)",
-        "Inverter",
-        ("solax", "foxess", "jema", "kostal", "pikoci", "plenticore"),
-    ),
-    (
-        "wiring_inverters_huawei_abb_schneider_sofar_solis.png",
-        "Sheet 11 — String & Central Inverters (Huawei, Schneider, ABB, Sofar, Solis, GoodWe)",
-        "Inverter",
-        (
-            "huawei",
-            "schneider",
-            "abb",
-            "sofar",
-            "solis",
-            "kehua",
-            "kstar",
-            "hyxi",
-            "goodwe",
-            "solplanet",
-        ),
-    ),
-    (
-        "wiring_tcp_gateways_bess_lan.png",
-        "Sheet 12 — Ethernet TCP :502 Gateways & BESS Dual-LAN",
-        "Gateway / BESS",
-        (
-            "sungrow",
-            "solplanet",
-            "sma",
-            "huawei",
-            "smartlogger",
-            "abb",
-            "x7",
-            "dyness",
-            "marsrenewable",
-            "marsenergy",
-        ),
-    ),
-    (
-        "wiring_meters_protection_eu_suite.png",
-        "Sheet 13 — EU Sub-Meters & Protection (Eastron, Legrand, Socomec, Lettel, Polier, Siemens)",
-        "Meter",
-        ("eastron", "sdm630", "legrand", "socomec", "lettel", "polier", "siemens", "monichek"),
-    ),
-    (
-        "wiring_inverters_eu_asia_wmbus.png",
-        "Sheet 14 — Extended Inverters, Combiners & WM-Bus (Fronius, Siel, Deye, Delta, Cefem)",
-        "Inverter",
-        (
-            "fronius",
-            "siel",
-            "deye",
-            "delta",
-            "goodwe",
-            "cefem",
-            "greenheiss",
-            "refusol",
-            "gamesa",
-            "webdyn",
-        ),
-    ),
-    (
-        "wiring_bess_dyness_mars_x7_foxess.png",
-        "Sheet 15 — Utility & C&I BESS Blueprint (Dyness, MarsRenewable, X7, FoxESS, Sigenergy)",
-        "Battery / BESS",
-        (
-            "dyness",
-            "marsrenewable",
-            "marsenergy",
-            "x7",
-            "foxess",
-            "g_max",
-            "sigenergy",
-            "sigenstor",
-            "battery",
-            "bess",
-        ),
-    ),
-    (
-        "wiring_inverters_sma_sungrow_plant.png",
-        "Sheet 16 — SMA & Sungrow Commercial/Utility PV Plants",
-        "Inverter",
-        ("sma", "sungrow", "logger1000", "logger3000", "lc300", "tripower", "core1", "datamanager"),
-    ),
-    (
-        "wiring_inverters_solaredge_growatt_kaco_cyberpower.png",
-        "Sheet 17 — String Inverters (SolarEdge 115200, Growatt, KACO SunSpec, CyberPower)",
-        "Inverter",
-        ("solaredge", "growatt", "kaco", "blueplanet", "cyberpower", "cpspv"),
-    ),
-    (
-        "wiring_sensors_kippzonen_dustiq_weather_bus.png",
-        "Sheet 18 — Kipp & Zonen Complete Weather & DustIQ Soiling Bus",
-        "Sensor",
-        ("kippzonen", "dustiq", "smp10", "smp12", "rt1", "soiling", "sensor"),
-    ),
-    (
-        "wiring_evse_smartmeters_io_ct_safety.png",
-        "Sheet 19 — EV Chargers (ABB Terra, KEBA P30, HYC), Smart Meters (Shelly, Smappee, Eastron), I/O & CT Safety",
-        "EVSE / Meter",
-        (
-            "abb",
-            "terra",
-            "keba",
-            "kecontact",
-            "hypercharger",
-            "alpitronic",
-            "eastron",
-            "shelly",
-            "smappee",
-            "fronius",
-            "smartmeter",
-            "webdyn",
-            "sens_io",
-            "icpdas",
-        ),
-    ),
-    (
-        "wiring_webdynsunpm_commissioning_master_matrix.png",
-        "Sheet 20 — WebdynSunPM Complete Multi-Bus Commissioning Master Matrix",
-        "Reference",
-        ("master", "matrix", "commissioning", "webdyn"),
-    ),
-)
-
-
 def _wiring_images_root() -> Path:
     return (_library_layout().root / "docs" / "images").resolve()
-
-
-def _range_wiring_filename(rel_to_production: Path) -> str:
-    value = "__".join(rel_to_production.with_suffix("").parts)
-    value = re.sub(r"[^A-Za-z0-9._-]+", "_", value)
-    digest = hashlib.sha1(value.encode("utf-8"), usedforsecurity=False).hexdigest()[:10]
-    return f"{value[:90].rstrip('_')}_{digest}.png"
-
-
-def _match_hd_plates(
-    manufacturer: str, model: str, category: str, images_root: Path
-) -> list[WiringPlateItem]:
-    haystack = re.sub(r"[^a-z0-9]+", " ", f"{manufacturer} {model} {category}".lower())
-    mfg_compact = re.sub(r"[^a-z0-9]+", "", manufacturer.lower())
-    scored: list[tuple[int, WiringPlateItem]] = []
-    for fname, title, plate_cat, keywords in _HD_WIRING_PLATES_META:
-        if not (images_root / fname).is_file():
-            continue
-        score = 0
-        for kw in keywords:
-            if mfg_compact and kw == mfg_compact:
-                score += 6
-            elif kw in haystack:
-                score += 3
-        if score > 0:
-            scored.append(
-                (
-                    score,
-                    WiringPlateItem(
-                        filename=fname,
-                        title=title,
-                        category=plate_cat,
-                        image_url=f"/api/wiring/image/plate/{fname}",
-                    ),
-                )
-            )
-    scored.sort(key=lambda item: (-item[0], item[1].filename))
-    selected = [item for _, item in scored[:3]]
-    master_fname = "wiring_webdynsunpm_commissioning_master_matrix.png"
-    if (images_root / master_fname).is_file() and all(p.filename != master_fname for p in selected):
-        selected.append(
-            WiringPlateItem(
-                filename=master_fname,
-                title="Sheet 20 — WebdynSunPM Complete Multi-Bus Commissioning Master Matrix",
-                category="Reference",
-                image_url=f"/api/wiring/image/plate/{master_fname}",
-            )
-        )
-    return selected
-
-
-def _resolve_range_diagram_for_csv(file_path: Path) -> tuple[Path | None, str | None]:
-    layout = _library_layout()
-    images_ranges_dir = (_wiring_images_root() / "ranges").resolve()
-    if not images_ranges_dir.is_dir():
-        return None, None
-    resolved = file_path.resolve()
-    prod_root = layout.production.resolve()
-    candidates: list[Path] = []
-    if resolved.is_relative_to(prod_root):
-        candidates.append(resolved.relative_to(prod_root))
-    else:
-        # Map definitions/<Manufacturer>/<Range>/WebdynSunPM/<file>.csv to equivalent production key
-        defs_root = layout.definitions.resolve()
-        if resolved.is_relative_to(defs_root):
-            candidates.append(resolved.relative_to(defs_root))
-    for rel in candidates:
-        png_name = _range_wiring_filename(rel)
-        png_path = (images_ranges_dir / png_name).resolve()
-        if png_path.is_relative_to(images_ranges_dir) and png_path.is_file():
-            return png_path, png_name
-    return None, None
-
-
-def _build_wiring_range_response(file_path: Path) -> WiringRangeResponse:
-    file_path = _ensure_library_path_contained(file_path)
-    with open(file_path, encoding="utf-8-sig", errors="replace") as f:
-        first_line = next((ln.strip() for ln in f if ln.strip()), "")
-    cols = first_line.split(";")
-    category = cols[1] if len(cols) > 1 and cols[1] else "Other"
-    manufacturer = cols[2] if len(cols) > 2 and cols[2] else "Unknown"
-    model = cols[3] if len(cols) > 3 and cols[3] else file_path.stem
-
-    png_path, png_name = _resolve_range_diagram_for_csv(file_path)
-    hd_plates = _match_hd_plates(manufacturer, model, category, _wiring_images_root())
-    return WiringRangeResponse(
-        success=True,
-        filename=file_path.name,
-        manufacturer=manufacturer,
-        model=model,
-        range_image_url=f"/api/wiring/image/range/{png_name}" if png_name else None,
-        range_image_filename=png_name,
-        has_range_diagram=png_path is not None,
-        hd_plates=hd_plates,
-    )
-
-
-def _build_companion_ini_response(file_path: Path) -> CompanionIniResponse:
-    from DefFileGenerator.webdynsun_ini import verify_webdynsun_ini
-
-    file_path = _ensure_library_path_contained(file_path)
-    # Identify 64-bit registers in CSV that WebdynSun Classic omits
-    omitted_64: list[dict[str, str]] = []
-    with open(file_path, encoding="utf-8-sig", errors="replace", newline="") as handle:
-        reader = csv.reader(handle, delimiter=";")
-        next(reader, None)
-        for row in reader:
-            if len(row) >= 6 and row[3].strip().upper().startswith(("U64", "I64", "F64")):
-                omitted_64.append(
-                    {
-                        "index": row[0].strip(),
-                        "fc": row[1].strip(),
-                        "address": row[2].strip(),
-                        "data_type": row[3].strip(),
-                        "name": row[5].strip(),
-                    }
-                )
-
-    layout_root = _library_layout().root.resolve()
-    ini_path = (file_path.parent.parent / "WebdynSun" / f"{file_path.stem}.ini").resolve()
-    if not ini_path.is_relative_to(layout_root) or not ini_path.is_file():
-        return CompanionIniResponse(
-            success=True,
-            filename=file_path.name,
-            exists=False,
-            omitted_64bit_registers=omitted_64[:100],
-        )
-
-    verified, issues = verify_webdynsun_ini(ini_path)
-    raw_text = ini_path.read_text(encoding="utf-8-sig", errors="replace")
-
-    requests_rows: list[dict[str, str]] = []
-    variables_rows: list[dict[str, str]] = []
-    section = ""
-    for line in raw_text.splitlines():
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#"):
-            continue
-        if stripped == "}":
-            section = ""
-            continue
-        if stripped.endswith("={"):
-            section = stripped[:-2].strip()
-            continue
-        if stripped.startswith("[") and stripped.endswith("]"):
-            section = stripped[1:-1].strip()
-            continue
-        parts = stripped.split(";")
-        if section == "Modbus_RequestsTables" and len(parts) >= 8 and parts[0].isdigit():
-            requests_rows.append(
-                {
-                    "reqIndex": parts[0],
-                    "reqName": parts[1],
-                    "reqReadFctCode": parts[2],
-                    "reqWriteFctCode": parts[3],
-                    "reqStartRegister": parts[4],
-                    "reqNbRegisters": parts[5],
-                    "reqEnableReading": parts[6],
-                    "reqEnableWriting": parts[7],
-                }
-            )
-        elif section == "Modbus_VariablesTables" and len(parts) >= 12 and parts[0].isdigit():
-            variables_rows.append(
-                {
-                    "varIndex": parts[0],
-                    "varReqIndex": parts[1],
-                    "varName": parts[2],
-                    "varType": parts[3],
-                    "varSigned": parts[4],
-                    "varPosition": parts[5],
-                    "coeffA": parts[8],
-                    "coeffB": parts[9],
-                    "unit": parts[10],
-                    "varAction": parts[11],
-                }
-            )
-
-    preview_lines = raw_text.splitlines()[:120]
-    return CompanionIniResponse(
-        success=True,
-        filename=file_path.name,
-        exists=True,
-        ini_filename=ini_path.name,
-        verified=verified,
-        issues=issues[:100],
-        request_count=len(requests_rows),
-        variable_count=len(variables_rows),
-        requests=requests_rows[:250],
-        variables=variables_rows[:250],
-        omitted_64bit_registers=omitted_64[:100],
-        raw_preview="\n".join(preview_lines),
-    )
-
-
-def _build_paired_bundle_bytes(file_path: Path) -> tuple[bytes, str]:
-    file_path = _ensure_library_path_contained(file_path)
-    layout_root = _library_layout().root.resolve()
-    stem = file_path.stem
-    safe_stem = re.sub(r"[^A-Za-z0-9._-]+", "_", stem).strip("_") or "definition"
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, mode="w", compression=zipfile.ZIP_DEFLATED) as archive:
-        archive.write(file_path, arcname=f"WebdynSunPM/{file_path.name}")
-        ini_path = (file_path.parent.parent / "WebdynSun" / f"{stem}.ini").resolve()
-        if ini_path.is_relative_to(layout_root) and ini_path.is_file():
-            archive.write(ini_path, arcname=f"WebdynSun/{ini_path.name}")
-        range_notes = (file_path.parent.parent / "NOTES.md").resolve()
-        if range_notes.is_relative_to(layout_root) and range_notes.is_file():
-            archive.write(range_notes, arcname="sources/NOTES.md")
-        src_dir = file_path.parent.parent / "sources"
-        for doc_name in ("NOTES.md", "README.md"):
-            if doc_name == "NOTES.md" and range_notes.is_file():
-                continue
-            doc_path = (src_dir / doc_name).resolve()
-            if doc_path.is_relative_to(layout_root) and doc_path.is_file():
-                archive.write(doc_path, arcname=f"sources/{doc_name}")
-        png_path, _ = _resolve_range_diagram_for_csv(file_path)
-        if png_path is not None and png_path.is_file():
-            archive.write(png_path, arcname=f"wiring/{safe_stem}_wiring.png")
-    return buf.getvalue(), f"{safe_stem}_webdyn_bundle.zip"
-
-
-@app.get("/api/wiring/plates", response_model=WiringPlatesCatalogResponse)
-async def list_wiring_plates() -> WiringPlatesCatalogResponse:
-    """Lists all high-resolution CAD hardware wiring plates available in docs/images/."""
-
-    def _collect() -> WiringPlatesCatalogResponse:
-        images_root = _wiring_images_root()
-        items = [
-            WiringPlateItem(
-                filename=fname,
-                title=title,
-                category=category,
-                image_url=f"/api/wiring/image/plate/{fname}",
-            )
-            for fname, title, category, _ in _HD_WIRING_PLATES_META
-            if (images_root / fname).is_file()
-        ]
-        return WiringPlatesCatalogResponse(success=True, count=len(items), plates=items)
-
-    return await run_in_threadpool(_collect)
-
-
-@app.get("/api/wiring/image/{kind}/{image_name}")
-def get_wiring_image(kind: Literal["range", "plate"], image_name: str) -> FileResponse:
-    """Safely serves a verified PNG wiring diagram from docs/images/ or docs/images/ranges/."""
-    if ".." in image_name or not _WIRING_IMAGE_NAME_RE.fullmatch(image_name):
-        raise HTTPException(status_code=400, detail="Invalid wiring diagram image filename.")
-    images_root = _wiring_images_root()
-    base_dir = (images_root / "ranges").resolve() if kind == "range" else images_root
-    candidate = (base_dir / image_name).resolve()
-    if not candidate.is_relative_to(base_dir) or not candidate.is_file():
-        raise HTTPException(status_code=404, detail="Wiring diagram image not found.")
-    return FileResponse(
-        candidate,
-        media_type="image/png",
-        headers={"Cache-Control": "public, max-age=3600"},
-    )
-
-
-@app.get("/api/library/{filename}/wiring", response_model=WiringRangeResponse)
-async def inspect_library_wiring(
-    filename: str, source: LibrarySource | None = None, relative_path: str | None = None
-) -> WiringRangeResponse:
-    """Returns per-range wiring topology diagram metadata and matching HD CAD atlas plates."""
-    file_path = await run_in_threadpool(
-        _resolve_library_definition, filename, source, relative_path
-    )
-    return await run_in_threadpool(_build_wiring_range_response, file_path)
-
-
-@app.get("/api/library/{filename}/companion-ini", response_model=CompanionIniResponse)
-async def inspect_library_companion_ini(
-    filename: str, source: LibrarySource | None = None, relative_path: str | None = None
-) -> CompanionIniResponse:
-    """Returns parsed WebdynSun Classic .ini request/variable tables and 64-bit omission diagnostics."""
-    file_path = await run_in_threadpool(
-        _resolve_library_definition, filename, source, relative_path
-    )
-    return await run_in_threadpool(_build_companion_ini_response, file_path)
-
-
-@app.get("/api/library/{filename}/bundle")
-async def download_library_bundle(
-    filename: str, source: LibrarySource | None = None, relative_path: str | None = None
-) -> Response:
-    """Downloads a paired deployment ZIP (.csv + companion .ini + sources notes + wiring overview)."""
-    file_path = await run_in_threadpool(
-        _resolve_library_definition, filename, source, relative_path
-    )
-    zip_bytes, zip_name = await run_in_threadpool(_build_paired_bundle_bytes, file_path)
-    return Response(
-        content=zip_bytes,
-        media_type="application/zip",
-        headers={"Content-Disposition": f'attachment; filename="{zip_name}"'},
-    )
 
 
 def _sanitize_revalidate_field(val: Any) -> str:
@@ -1799,106 +1408,6 @@ def revalidate_definition(
         )
 
 
-@app.post("/api/sunspec/evaluate", response_model=SunSpecEvaluateResponse)
-async def sunspec_evaluate(
-    file: UploadFile | None = File(None),
-    query: str = Form(""),
-    mode: str = Form("auto"),
-    manufacturer: str = Form(""),
-    model: str = Form(""),
-    category: str = Form("Inverter"),
-    base_address: int = Form(40000),
-    mppt_ports: int = Form(0),
-) -> SunSpecEvaluateResponse:
-    """Evaluates whether an equipment or documentation qualifies for SunSpec generation."""
-    from DefFileGenerator.sunspec import SunSpecCliMode, SunSpecRelevanceEvaluator
-
-    evaluator = SunSpecRelevanceEvaluator()
-    input_path = None
-    raw_text = query.strip() if query.strip() else None
-
-    try:
-        mode_enum = SunSpecCliMode(mode.lower())
-    except ValueError:
-        raise HTTPException(400, "Invalid SunSpec mode.") from None
-    if not (0 <= base_address <= 65535):
-        raise HTTPException(status_code=400, detail="base_address must be between 0 and 65535.")
-    if not (0 <= mppt_ports <= 64):
-        raise HTTPException(status_code=400, detail="mppt_ports must be between 0 and 64.")
-
-    async with _upload_workspace() as temp_dir:
-        if file and file.filename:
-            safe_name = _sanitize_upload_filename(file.filename)
-            input_path = os.path.join(temp_dir, safe_name)
-            await _save_upload(file, input_path)
-
-        decision = await run_in_threadpool(
-            evaluator.evaluate,
-            source_path=input_path,
-            raw_text=raw_text,
-            cli_mode=mode_enum,
-            manufacturer=manufacturer or None,
-            model=model or None,
-            category=category or None,
-            forced_base_address=base_address,
-            forced_ports=mppt_ports if mppt_ports > 0 else None,
-        )
-
-        target_items = [
-            SunSpecTargetItem(
-                prefix=t.prefix,
-                manufacturer=t.manufacturer,
-                model_name=t.model_name,
-                profile=t.profile.value,
-                topology=t.topology.value,
-                model_ids=t.model_ids,
-                base_address=t.base_address,
-                common_model_length=t.common_model_length,
-                functional_scope=t.functional_scope,
-                filename=t.output_filename or t.get_default_filename(),
-            )
-            for t in decision.targets
-        ]
-
-        return SunSpecEvaluateResponse(
-            success=True,
-            should_generate=decision.should_generate,
-            is_skipped=decision.is_skipped,
-            is_forced=decision.is_forced,
-            reason=decision.reason,
-            detected_models=decision.detected_models,
-            detected_profiles=[p.value for p in decision.detected_profiles],
-            targets=target_items,
-        )
-
-
-@app.post("/api/sunspec/generate", response_model=SunSpecGenerateResponse)
-def sunspec_generate(payload: SunSpecGenerateRequest) -> SunSpecGenerateResponse:
-    """Generates a certified 5-Pillars WebdynSunPM definition from SunSpec models."""
-    from DefFileGenerator.sunspec import SunSpecDefinitionGenerator
-
-    target = payload.target()
-    with tempfile.TemporaryDirectory() as temp_dir:
-        generator = SunSpecDefinitionGenerator()
-        try:
-            result = generator.generate(target, output_dir=temp_dir, force_overwrite=True)
-            csv_content = _read_sunspec_output(result)
-        except (ValueError, OSError):
-            raise HTTPException(400, "SunSpec generation failed.") from None
-
-        preview_rows = definition_preview(csv_content, limit=500)
-
-        return SunSpecGenerateResponse(
-            success=True,
-            filename=result.output_path.name,
-            register_count=result.register_count,
-            is_valid=result.is_valid,
-            issues=result.issues,
-            csv_content=csv_content,
-            preview=preview_rows,
-        )
-
-
 @app.get("/api/library/{filename}")
 def download_library_file(
     filename: str, source: LibrarySource | None = None, relative_path: str | None = None
@@ -1968,13 +1477,13 @@ def get_audit_trail(limit: int = 50) -> list[dict[str, Any]]:
     if not os.path.exists(log_path):
         return []
 
-    events: list[dict[str, Any]] = []
+    events: deque[dict[str, Any]] = deque(maxlen=safe_limit)
     try:
         with open(log_path, encoding="utf-8") as f:
             for line in f:
                 if line.strip():
                     events.append(json.loads(line))
-        return list(reversed(events[-safe_limit:]))
+        return list(reversed(events))
     except Exception as e:
         logger.warning("Could not read audit log: %s", e)
         return []
@@ -1982,7 +1491,7 @@ def get_audit_trail(limit: int = 50) -> list[dict[str, Any]]:
 
 @app.get("/api/knowledge-stats")
 def get_knowledge_stats() -> dict[str, Any]:
-    """Returns statistics from the semantic dataset knowledge base."""
+    """Returns statistics from the semantic dataset knowledge base (cached by mtime/size)."""
     kb_path = os.path.abspath(
         os.path.join(os.path.dirname(__file__), "..", "DefFileGenerator", "dataset_knowledge.json")
     )
@@ -1990,16 +1499,26 @@ def get_knowledge_stats() -> dict[str, Any]:
         return {"total_mappings": 0, "unique_tags": 0}
 
     try:
-        with open(kb_path, encoding="utf-8") as f:
+        resolved_kb = os.path.realpath(kb_path)
+        st = os.stat(resolved_kb)
+        with _LIBRARY_CACHE_LOCK:
+            cached = _KNOWLEDGE_STATS_CACHE.get(resolved_kb)
+            if cached is not None and cached[0] == st.st_mtime_ns and cached[1] == st.st_size:
+                return dict(cached[2])
+
+        with open(resolved_kb, encoding="utf-8") as f:
             data = json.load(f)
         mappings = data.get("name_to_tag", {})
         unique_tags = set(mappings.values())
-        return {
+        payload = {
             "total_mappings": len(mappings),
             "unique_tags": len(unique_tags),
             "schema_version": data.get("schema_version", "1.0.0"),
             "last_updated": data.get("last_updated", ""),
         }
+        with _LIBRARY_CACHE_LOCK:
+            _KNOWLEDGE_STATS_CACHE[resolved_kb] = (st.st_mtime_ns, st.st_size, payload)
+        return dict(payload)
     except Exception as e:
         logger.warning("Could not read knowledge stats: %s", e)
         return {"total_mappings": 0, "unique_tags": 0}
@@ -2008,296 +1527,8 @@ def get_knowledge_stats() -> dict[str, Any]:
 _WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
 
 
-def _confine_path(raw_path: str, *, allow_temp: bool = False) -> str:
-    """Resolve raw_path and ensure it stays within WORKSPACE_DIR (or temp dir if allowed)."""
-    if (
-        not raw_path
-        or "\x00" in raw_path
-        or raw_path.startswith("\\\\")
-        or ".." in Path(raw_path).parts
-    ):
-        raise HTTPException(status_code=400, detail="Invalid or unsafe path.")
-    candidate = Path(raw_path)
-    if not candidate.is_absolute():
-        candidate = _WORKSPACE_ROOT / candidate
-    resolved = candidate.resolve()
-    allowed_roots = [_WORKSPACE_ROOT.resolve()]
-    if allow_temp:
-        allowed_roots.append(Path(tempfile.gettempdir()).resolve())
-    if not any(resolved == root or root in resolved.parents for root in allowed_roots):
-        raise HTTPException(status_code=403, detail="Path outside allowed workspace boundaries.")
-    return str(resolved)
-
-
-def _validate_commit_id(commit_id: str) -> str:
-    if (
-        not commit_id
-        or any(c in commit_id for c in "/\\..\x00")
-        or not commit_id.replace("-", "").replace("_", "").isalnum()
-    ):
-        raise HTTPException(status_code=400, detail="Invalid commit identifier.")
-    return commit_id
-
-
 def _get_version_control() -> _version_manager.DefinitionVersionControl:
     return _version_manager.DefinitionVersionControl(repo_root=_WORKSPACE_ROOT)
-
-
-@app.get("/api/versions")
-def get_version_history(limit: int = 50, file_name: str | None = None) -> list[dict[str, Any]]:
-    """Returns the version control commit history log."""
-    if limit <= 0:
-        return []
-    safe_limit = min(limit, 1000)
-    vc = _get_version_control()
-    return vc.log(limit=safe_limit, file_name=file_name)
-
-
-@app.get("/api/versions/{commit_id}")
-def get_version_commit(commit_id: str) -> dict[str, Any]:
-    """Returns detailed metadata and file manifest for a specific commit."""
-    _validate_commit_id(commit_id)
-    vc = _get_version_control()
-    try:
-        commit = vc.get_commit(commit_id)
-        return commit.to_dict()
-    except KeyError:
-        raise HTTPException(status_code=404, detail=f"Commit {commit_id} not found") from None
-
-
-@app.get("/api/versions/{commit_id}/diff")
-def get_version_diff(
-    commit_id: str, target: str | None = None, file_name: str | None = None
-) -> dict[str, Any]:
-    """Returns semantic diff of registers between commits."""
-    _validate_commit_id(commit_id)
-    if target is not None:
-        _validate_commit_id(target)
-    vc = _get_version_control()
-    try:
-        return vc.diff(commit_id_a=commit_id, commit_id_b=target, file_name=file_name)
-    except KeyError as e:
-        raise HTTPException(status_code=404, detail=str(e)) from e
-
-
-@app.post("/api/versions/commit")
-def create_version_commit(payload: CommitRequest) -> dict[str, Any]:
-    """Creates a new version commit snapshot."""
-    safe_path = _confine_path(payload.path, allow_temp=True)
-    vc = _get_version_control()
-    tags = [t.strip() for t in payload.tag.split(",") if t.strip()] if payload.tag else None
-    try:
-        commit = vc.commit(
-            source_dir=safe_path,
-            message=payload.message,
-            author=payload.author or "Web API User",
-            tags=tags,
-        )
-        return commit.to_dict()
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e)) from e
-
-
-@app.post("/api/versions/restore")
-def restore_version_commit(payload: RestoreRequest) -> dict[str, Any]:
-    """Restores definitions from a past commit."""
-    _validate_commit_id(payload.commit_id)
-    safe_target = _confine_path(payload.target_dir, allow_temp=True)
-    vc = _get_version_control()
-    try:
-        restored = vc.restore(
-            commit_id=payload.commit_id,
-            target_dir=safe_target,
-            file_name=payload.file_name,
-        )
-        return {
-            "success": True,
-            "commit_id": payload.commit_id,
-            "target_dir": payload.target_dir,
-            "restored_count": len(restored),
-            "restored_files": [f.name for f in restored[:100]],
-        }
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=str(e)) from e
-
-
-@app.get("/api/duplicates")
-def get_duplicates_report(path: str = "production") -> dict[str, Any]:
-    """Returns comprehensive duplicate detection analysis."""
-    safe_path = _confine_path(path, allow_temp=True)
-    from DefFileGenerator.duplicate_detector import DuplicateDetector
-
-    detector = DuplicateDetector(safe_path)
-    report = detector.scan()
-    return report.to_dict()
-
-
-@app.post("/api/discovery/lookup", response_model=DiscoveryResponse)
-async def discovery_lookup(payload: DiscoveryLookupRequest) -> DiscoveryResponse:
-    """
-    Executes autonomous equipment Modbus discovery, document acquisition,
-    table extraction, semantic normalization, and target CSV generation.
-    """
-    clean_query = payload.query.strip()
-    if not clean_query:
-        raise HTTPException(status_code=400, detail="Equipment query cannot be empty.")
-
-    from DefFileGenerator.discovery.orchestrator import WorkflowOrchestrator
-
-    target_enum = _parse_discovery_target(payload.get_target())
-    orchestrator = WorkflowOrchestrator()
-
-    result = await orchestrator.run(
-        query=clean_query,
-        target=target_enum,
-        enable_ocr=payload.get_enable_ocr(),
-    )
-
-    preview_rows: list[dict[str, Any]] = []
-    if result.model and result.model.registers:
-        for reg in result.model.registers[:100]:
-            preview_rows.append(
-                {
-                    "Address": reg.address,
-                    "Name": reg.name,
-                    "Tag": reg.canonical_sunpm_tag or "",
-                    "Type": reg.data_type.value,
-                    "Factor": reg.factor,
-                    "Offset": reg.offset,
-                    "Unit": reg.unit,
-                    "Action": reg.action_code,
-                }
-            )
-
-    return DiscoveryResponse(
-        success=result.success,
-        status=result.status.value,
-        query=result.query,
-        manufacturer=result.identity.manufacturer if result.identity else None,
-        model=result.identity.exact_model if result.identity else None,
-        document_title=result.document.title if result.document else None,
-        document_url=result.document.source_url if result.document else None,
-        document_sha256=result.fetch.sha256 if result.fetch else None,
-        register_count=len(result.model.registers) if result.model else 0,
-        csv_content=result.csv_content,
-        evidence_report=result.evidence_report,
-        error_message=result.error_message,
-        preview=preview_rows,
-        identity=result.identity.model_dump() if result.identity else None,
-        document=result.document.model_dump() if result.document else None,
-        fetch={"sha256": result.fetch.sha256, "outcome": result.fetch.outcome.value}
-        if result.fetch
-        else None,
-        validation={
-            "status": result.validation.status.value,
-            "pillar_statuses": result.validation.pillar_statuses,
-        }
-        if result.validation
-        else None,
-    )
-
-
-@app.post("/api/discovery/upload", response_model=DiscoveryResponse)
-async def discovery_upload(
-    file: UploadFile = File(...),
-    query: str = Form(""),
-    target: str = Form("webdyn_sunpm"),
-    target_format: str = Form(""),
-    enable_ocr: bool = Form(True),
-    ocr_fallback: bool | None = Form(None),
-) -> DiscoveryResponse:
-    """
-    Manual document upload fallback for the autonomous discovery pipeline.
-    """
-    safe_filename = _sanitize_upload_filename(file.filename)
-    ext = os.path.splitext(safe_filename)[1].lower()
-    allowed_exts = {".pdf", ".xlsx", ".xlsm", ".csv", ".tsv", ".xml", ".json"}
-    if ext not in allowed_exts:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Unsupported file type '{ext}'. Allowed: PDF, Excel, CSV, TSV, XML, JSON.",
-        )
-
-    target_enum = _parse_discovery_target(target_format or target)
-    chunks = bytearray()
-    try:
-        while True:
-            chunk = await file.read(UPLOAD_CHUNK_BYTES)
-            if not chunk:
-                break
-            if len(chunks) + len(chunk) > MAX_UPLOAD_BYTES:
-                raise HTTPException(
-                    status_code=413,
-                    detail=f"Uploaded file exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MiB limit.",
-                )
-            chunks.extend(chunk)
-    finally:
-        await file.close()
-    file_bytes = bytes(chunks)
-    effective_query = query.strip()
-    effective_ocr = ocr_fallback if ocr_fallback is not None else enable_ocr
-
-    from DefFileGenerator.discovery.orchestrator import WorkflowOrchestrator
-
-    orchestrator = WorkflowOrchestrator()
-
-    result = await orchestrator.run(
-        query=effective_query,
-        target=target_enum,
-        enable_ocr=effective_ocr,
-        override_file_bytes=file_bytes,
-        override_filename=safe_filename,
-    )
-
-    preview_rows: list[dict[str, Any]] = []
-    if result.model and result.model.registers:
-        for reg in result.model.registers[:100]:
-            preview_rows.append(
-                {
-                    "Address": reg.address,
-                    "Name": reg.name,
-                    "Tag": reg.canonical_sunpm_tag or "",
-                    "Type": reg.data_type.value,
-                    "Factor": reg.factor,
-                    "Offset": reg.offset,
-                    "Unit": reg.unit,
-                    "Action": reg.action_code,
-                }
-            )
-
-    return DiscoveryResponse(
-        success=result.success,
-        status=result.status.value,
-        query=result.query,
-        manufacturer=result.identity.manufacturer if result.identity else None,
-        model=result.identity.exact_model if result.identity else None,
-        document_title=result.document.title if result.document else None,
-        document_url=result.document.source_url if result.document else None,
-        document_sha256=result.fetch.sha256 if result.fetch else None,
-        register_count=len(result.model.registers) if result.model else 0,
-        csv_content=result.csv_content,
-        evidence_report=result.evidence_report,
-        error_message=result.error_message,
-        preview=preview_rows,
-        identity=result.identity.model_dump() if result.identity else None,
-        document=result.document.model_dump() if result.document else None,
-        fetch={"sha256": result.fetch.sha256, "outcome": result.fetch.outcome.value}
-        if result.fetch
-        else None,
-        validation={
-            "status": result.validation.status.value,
-            "pillar_statuses": result.validation.pillar_statuses,
-        }
-        if result.validation
-        else None,
-    )
-
-
-def _parse_discovery_target(target: str) -> ExportTarget:
-    try:
-        return ExportTarget(target)
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail="Unknown discovery target.") from exc
 
 
 # Serve static web frontend assets
