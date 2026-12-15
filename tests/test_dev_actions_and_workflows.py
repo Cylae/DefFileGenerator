@@ -418,3 +418,90 @@ def test_wdn_share_generator_normalizes_legacy_webdyn_csv_quirks(tmp_path: Path)
     assert "12289_1;U8" in body
     assert "12290_0;U8" in body
     assert "30769;I32" in body
+
+
+def test_docs_audit_validates_same_file_anchors_and_ignores_external_links(tmp_path: Path) -> None:
+    (tmp_path / "README.md").write_text(
+        "# Main Title\n\n"
+        "## Valid Section\n\n"
+        "- [Good](#valid-section)\n"
+        "- [External](https://example.invalid/#not-a-local-heading)\n"
+        "- [Broken](#missing-section)\n",
+        encoding="utf-8",
+    )
+    bad_paths, bad_links = dev_actions.audit_docs_and_paths(tmp_path)
+    assert bad_paths == []
+    assert bad_links == ["README.md -> #missing-section"]
+
+
+def test_governance_audit_passes_repo_and_detects_violations(tmp_path: Path) -> None:
+    assert dev_actions.audit_governance(REPO_ROOT) == []
+
+    # Build a synthetic workspace with deliberate governance & SSOT violations.
+    autonomy = tmp_path / ".autonomy"
+    (autonomy / "agents").mkdir(parents=True)
+    (autonomy / "CHALLENGE_PROTOCOL.md").write_text("# Protocol\n", encoding="utf-8")
+    (autonomy / "agents" / "roles.md").write_text("# Roles\n", encoding="utf-8")
+    (autonomy / "gatekeeper_main.py").write_text(
+        (REPO_ROOT / ".autonomy" / "gatekeeper_main.py").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    for agent_id in dev_actions.CANONICAL_AGENT_IDS:
+        body = "\n".join(dev_actions.MANDATORY_AGENT_HEADINGS) + "\n"
+        if agent_id == "cli-web-ux":
+            body += "Dead ref: `DefFileGenerator/cli.py`\n"
+        if agent_id == "architect":
+            body = "## Scope & Owned Paths\n"
+        (autonomy / "agents" / f"{agent_id}.md").write_text(body, encoding="utf-8")
+
+    (autonomy / "backlog.json").write_text(
+        '[{"id": "release", "title": "Release", "depends_on": [], '
+        '"owner_agent": "architect", "challenger_agent": "architect", '
+        '"acceptance_cmd": "python .autonomy/gatekeeper --clean-room", '
+        '"retries": 0, "status": "VERIFIED"}]\n',
+        encoding="utf-8",
+    )
+    (autonomy / "challenge_ledger.json").write_text(
+        '{"entries": [{"id": "C1", "builder": "architect", "challenger": "architect", '
+        '"status": "OPEN", "verdict": "BAD_VERDICT"}]}\n',
+        encoding="utf-8",
+    )
+    (tmp_path / "DefFileGenerator" / "sub").mkdir(parents=True)
+    (tmp_path / "DefFileGenerator" / "sub" / "mod.py").write_text("", encoding="utf-8")
+    (tmp_path / "web").mkdir(parents=True)
+    (tmp_path / "web" / "app.py").write_text("", encoding="utf-8")
+    (tmp_path / "web" / "extra_router.py").write_text("", encoding="utf-8")
+    (tmp_path / "DefFileGenerator.spec").write_text(
+        'collected_hiddenimports = ["DefFileGenerator.main"]\nCLI_WEB_HIDDENIMPORTS = ["web"]\n',
+        encoding="utf-8",
+    )
+    (tmp_path / "scripts").mkdir(parents=True)
+    (tmp_path / "scripts" / "dev_actions.py").write_text(
+        'REQUIRED_WHEEL_FILES = {"web/app.py"}\n', encoding="utf-8"
+    )
+    verify_dir = tmp_path / ".agent" / "skills" / "verification-and-e2e" / "scripts"
+    verify_dir.mkdir(parents=True)
+    (verify_dir / "verify_all.py").write_text(
+        'REQUIRED_WHEEL_FILES = {"web/other.py"}\n', encoding="utf-8"
+    )
+    wf_dir = tmp_path / ".github" / "workflows"
+    wf_dir.mkdir(parents=True)
+    (wf_dir / "ci.yml").write_text(
+        'run: |\n  required = {\n      "web/app.py",\n  }\n', encoding="utf-8"
+    )
+
+    issues = dev_actions.audit_governance(tmp_path)
+    joined = "\n".join(issues)
+    assert "missing mandatory section" in joined
+    assert "non-existent Python module DefFileGenerator/cli.py" in joined
+    assert "owner_agent == challenger_agent" in joined
+    assert "builder == challenger" in joined
+    assert "invalid verdict" in joined
+    assert "collected_hiddenimports missing modules" in joined
+    assert "CLI_WEB_HIDDENIMPORTS missing modules" in joined
+    assert "REQUIRED_WHEEL_FILES drift" in joined
+    assert "missing critical runtime modules" in joined
+    assert "web/extra_router.py" in joined
+    assert {"web/versions_discovery.py", "web/wiring_bundle.py"}.issubset(
+        dev_actions.REQUIRED_WHEEL_FILES
+    )

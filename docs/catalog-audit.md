@@ -1,31 +1,35 @@
 # Catalog audit · Audit du catalogue
 
-[Documentation](index.md) · 2026-12-14
+[Documentation](index.md) · 2026-12-15
 
 ## English
 
-The catalog contains 180,663 CSV rows across 627 definitions. All 1,254 files matched the SHA-256 values in their range ledgers. Rebuilding every Classic file in memory with the compatibility renderer produced identical bytes. The paired catalog regression checks those properties, including the size and row count in the index.
+The production catalog contains **185,353 CSV data rows** across **637 definitions** (**1,274 CSV/INI files** across **146 manufacturers**, passing `637 / 637` in `scripts/validate_production.py` with zero `CMD_*` `Action=4` divergences), backed by **379 SHA-256 archived documents** across **69 manufacturers** in `sources/MANIFEST.json`.
 
-The additional isolated generation check ran twice for 71 vendor outputs across ABB, Carlo Gavazzi, Huawei, Kaco and Sungrow. Each pass produced the same bytes and passed all five format checks. These are vendor outputs before range consolidation.
+All **1,274 files** match the SHA-256 values recorded in their range `VERSIONS.json` ledgers, and rebuilding every Classic `.ini` file in memory with the compatibility renderer reproduces identical bytes. The paired catalog regression (`tests/test_paired_catalog_metadata.py`) verifies those properties, including file sizes and row counts in `production/CATALOG.json`.
 
-**Classic coverage.** The compatibility renderer omits 1,493 rows in 99 files. These include 753 I64, 707 U64, 26 U64_B, 2 U64_W, 3 IP and 2 MAC entries. Keep the published files for existing installations. To export paired counters into a separate file, use the command below. It rejects incomplete conversions and layouts that cannot be represented faithfully. Read both unsigned halves together. Use the embedded metadata and the Python helpers `read_split_metadata` and `reassemble_split_value` before applying the original factor and offset once.
+The additional isolated generation check ran twice for 71 vendor outputs across ABB, Carlo Gavazzi, Huawei, Kaco and Sungrow (from the 627-definition / 1,254-file / 180,663-row baseline prior to the 2026-12-15 expansion). Each pass produced the same bytes and passed all five format checks. These are vendor outputs before range consolidation.
 
-**Review before deployment.** The semantic audit also raised 824 overlap warnings and 8 legacy tag warnings across 24 files. An overlapping range may describe another view of a register. Check the function code, bit range and device revision against the manufacturer table. Do not shift all subsequent addresses to silence a warning.
+**Classic coverage.** In the 2026-12-14 baseline audit, the compatibility renderer omitted 1,493 rows in 99 files (753 `I64`, 707 `U64`, 26 `U64_B`, 2 `U64_W`, 3 `IP`, and 2 `MAC` entries). Keep the published files for existing installations. To export paired counters into a separate file, use the command below. It rejects incomplete conversions and layouts that cannot be represented faithfully. Read both unsigned halves together. Use the embedded metadata and the Python helpers `read_split_metadata` and `reassemble_split_value` before applying the original factor and offset once.
+
+**Review before deployment.** The 2026-12-14 semantic audit also raised 824 overlap warnings and 8 legacy tag warnings across 24 files (3 legacy tag warnings on `BAT_FoxESS_G_MAX_Generic.csv` were subsequently cleared). An overlapping range may describe another view of a register. Check the function code, bit range and device revision against the manufacturer table. Do not shift all subsequent addresses to silence a warning.
 
 ## Français
 
-Les 627 définitions contiennent 180 663 lignes de données CSV. Les empreintes SHA-256 des 1 254 fichiers correspondent aux historiques de gamme. La régénération en mémoire des INI historiques reproduit exactement les octets publiés. Le test de cohérence vérifie aussi les tailles et les nombres de lignes de l’index.
+Le catalogue de production contient **185 353 lignes de données CSV** réparties sur **637 définitions** (**1 274 fichiers CSV/INI** pour **146 fabricants**, validés `637 / 637` par `scripts/validate_production.py` avec zéro divergence `CMD_*` `Action=4`), appuyés par **379 documents archivés SHA-256** sur **69 fabricants** dans `sources/MANIFEST.json`.
 
-Un contrôle complémentaire a généré deux fois 71 sorties ABB, Carlo Gavazzi, Huawei, Kaco et Sungrow dans un dossier temporaire. Les octets sont identiques et les cinq contrôles de format passent. Ces sorties précèdent la consolidation par gamme.
+Les empreintes SHA-256 des **1 274 fichiers** correspondent aux historiques `VERSIONS.json` de gamme, et la régénération en mémoire des INI historiques reproduit exactement les octets publiés. Le test de cohérence (`tests/test_paired_catalog_metadata.py`) vérifie aussi les tailles et les nombres de lignes de l’index `production/CATALOG.json`.
 
-**Couverture Classic.** Dans 99 fichiers, la conversion historique omet 1 493 lignes, dont 753 I64, 707 U64, 26 U64_B, 2 U64_W, 3 IP et 2 MAC. Pour conserver la compatibilité des installations, les INI publiés restent inchangés. La première commande ci-dessous crée une sortie distincte et refuse les conversions incomplètes ou impossibles à représenter fidèlement. Lisez les deux moitiés non signées dans la même requête. Utilisez les métadonnées intégrées avec `read_split_metadata` puis `reassemble_split_value`. Appliquez le facteur et le décalage une seule fois après reconstruction.
+Un contrôle complémentaire a généré deux fois 71 sorties ABB, Carlo Gavazzi, Huawei, Kaco et Sungrow dans un dossier temporaire (sur la base antérieure de 627 définitions / 1 254 fichiers / 180 663 lignes avant l’extension du 2026-12-15). Les octets sont identiques et les cinq contrôles de format passent. Ces sorties précèdent la consolidation par gamme.
 
-**Points à vérifier.** L’audit sémantique relève aussi 824 chevauchements et 8 anciens tags dans 24 fichiers. Une plage commune peut correspondre à deux vues d’une même mesure. Contrôlez le code fonction, les bits concernés et la révision du matériel avec la table constructeur avant toute modification.
+**Couverture Classic.** Lors de l’audit de référence du 2026-12-14, la conversion historique omettait 1 493 lignes dans 99 fichiers, dont 753 `I64`, 707 `U64`, 26 `U64_B`, 2 `U64_W`, 3 `IP` et 2 `MAC`. Pour conserver la compatibilité des installations, les INI publiés restent inchangés. La première commande ci-dessous crée une sortie distincte et refuse les conversions incomplètes ou impossibles à représenter fidèlement. Lisez les deux moitiés non signées dans la même requête. Utilisez les métadonnées intégrées avec `read_split_metadata` puis `reassemble_split_value`. Appliquez le facteur et le décalage une seule fois après reconstruction.
+
+**Points à vérifier.** L’audit sémantique du 2026-12-14 relevait aussi 824 chevauchements et 8 anciens tags dans 24 fichiers (3 anciens tags sur `BAT_FoxESS_G_MAX_Generic.csv` ont depuis été nettoyés). Une plage commune peut correspondre à deux vues d’une même mesure. Contrôlez le code fonction, les bits concernés et la révision du matériel avec la table constructeur avant toute modification.
 
 ## 2026-12-15 Expansion · Extension du catalogue
 
-- **English:** Added 10 certified definitions across 9 new manufacturers (`AdvancedEnergy`, `PDL`, `PQPlus`, `Pixii`, `Sinapsi`, `Tbox`, `Vectron`, `YaskawaSolectria`, `Zigor`), bringing `production/` to **637 definitions** (**1,274 files**, **185,353 CSV data rows**, **146 manufacturers**) and `sources/MANIFEST.json` to **379 documents** across **69 manufacturers** (`637 / 637` PASS in `scripts/validate_production.py`, zero `CMD_*` `Action=4` divergences).
-- **Français :** Ajout de 10 définitions certifiées pour 9 nouveaux fabricants, portant `production/` à **637 définitions** (**1 274 fichiers**, **185 353 lignes de données CSV**, **146 fabricants**) et `sources/MANIFEST.json` à **379 documents** répartis sur **69 fabricants** (`637 / 637` PASS via `scripts/validate_production.py`, zéro divergence `CMD_*` `Action=4`).
+- **English:** Added 10 certified definitions across 9 new manufacturers (`AdvancedEnergy`, `PDL`, `PQPlus`, `Pixii`, `Sinapsi`, `Tbox`, `Vectron`, `YaskawaSolectria`, `Zigor`), expanding the catalog from 627 definitions (1,254 files, 180,663 CSV data rows, 137 manufacturers) to **637 definitions** (**1,274 files**, **185,353 CSV data rows**, **146 manufacturers**) and `sources/MANIFEST.json` to **379 documents** across **69 manufacturers** (`637 / 637` PASS in `scripts/validate_production.py`, zero `CMD_*` `Action=4` divergences).
+- **Français :** Ajout de 10 définitions certifiées pour 9 nouveaux fabricants, portant `production/` de 627 définitions (1 254 fichiers, 180 663 lignes CSV, 137 fabricants) à **637 définitions** (**1 274 fichiers**, **185 353 lignes de données CSV**, **146 fabricants**) et `sources/MANIFEST.json` à **379 documents** répartis sur **69 fabricants** (`637 / 637` PASS via `scripts/validate_production.py`, zéro divergence `CMD_*` `Action=4`).
 
 ## Commands · Commandes
 
@@ -35,7 +39,7 @@ python -m DefFileGenerator.main audit production --json > audit.json
 python -m pytest -p no:cacheprovider tests/test_paired_catalog_metadata.py
 ```
 
-## Model details · Détail par modèle
+## Model details (2026-12-14 baseline) · Détail par modèle (base 2026-12-14)
 
 | CSV | Classic omissions / Lignes omises | Overlaps / Chevauchements | Legacy tags / Anciens tags |
 |---|---:|---:|---:|

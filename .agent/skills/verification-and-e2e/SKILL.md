@@ -9,7 +9,7 @@ Every change in `DefFileGenerator` must be verified against the active worktree 
 
 - **Trigger**: Before any commit, merge, PR, or release candidate check (`--quick` for inner loop, `--full` for complete release gates).
 - **Inputs**: Active repository or worktree root, `.venv` Python interpreter, and `PYTHONPATH` pinned to the target root.
-- **Expected Result**: Exit code `0` across CLI version, Web DOM parity, JS contracts, Ruff lint/format, Mypy strict typecheck, Bandit, 5-Pillar production audit (`627/627`), wheel/sdist checks, and pytest suite.
+- **Expected Result**: Exit code `0` across CLI version, Web DOM parity, JS contracts, Ruff lint/format, Mypy strict typecheck, Bandit, 5-Pillar production audit (`637/637`), wheel/sdist checks, and pytest suite (`>= 75%` branch coverage).
 - **Failure Recovery**: Inspect the failing gate's log output, verify `PYTHONPATH` points to the active worktree, use sandbox-safe cache flags (`-p no:cacheprovider`, `--no-cache`, `--no-incremental --cache-dir`), and re-run the isolated gate after fixing the root cause.
 
 ---
@@ -49,11 +49,12 @@ Assume current directory is the repo or worktree root and `PYTHONPATH` is set to
 | **Ruff Lint** | `ruff check --no-cache .` |
 | **Ruff Format** | `ruff format --check --no-cache .` *(also checks Python fenced blocks in `.md` files)* |
 | **Mypy Strict Check** | `mypy --no-incremental --cache-dir "$env:TEMP\mypy_cache" DefFileGenerator web` *(POSIX: `"${TMPDIR:-/tmp}/mypy_cache"`)* |
-| **Bandit Security** | `bandit -r DefFileGenerator web -ll` |
+| **Bandit Security** | `bandit -r DefFileGenerator web scripts -ll` |
 | **Frontend JS Contracts** | `node tests/interface_frontend_contracts.js web/static/app.js` |
 | **5-Pillar Production Audit** | `python scripts/validate_production.py` |
+| **Governance & Docs Audits** | `python scripts/dev_actions.py governance-audit` / `python scripts/dev_actions.py docs-audit` |
 | **Fast Targeted Pytest** | `python -m pytest -p no:cacheprovider tests/test_version_consistency.py tests/test_build_exe.py tests/test_definitions_library.py tests/test_webdynsun_ini.py tests/test_5pillars_strict_certification.py` |
-| **Full Suite + Coverage** | `python -m pytest -p no:cacheprovider --cov=DefFileGenerator --cov=web --cov-fail-under=70 --cov-report=term-missing` |
+| **Full Suite + Coverage** | `python -m pytest -p no:cacheprovider --cov=DefFileGenerator --cov=web --cov-fail-under=75 --cov-report=term-missing` |
 
 ---
 

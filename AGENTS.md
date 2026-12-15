@@ -48,13 +48,15 @@ Read the relevant `SKILL.md` before executing specialized workflows (each define
 ---
 
 ## 2. UNLIMITED PARALLEL MULTI-AGENT SWARM PROTOCOL
-Maximize engineering speed and depth by spawning as many concurrent sub-agents and parallel tool calls as the runtime allows:
+Maximize engineering speed and depth under the permanent **Builder <-> Challenger** system defined in [`.autonomy/CHALLENGE_PROTOCOL.md`](.autonomy/CHALLENGE_PROTOCOL.md) and tracked in [`.autonomy/challenge_ledger.json`](.autonomy/challenge_ledger.json):
+The coordinator must spawn the relevant project profiles from [.codex/agents](.codex/agents) for each substantive task. Follow the [dispatch procedure](.autonomy/README.md#dispatch-a-review). Assign a named Builder and a separate read-only Challenger before implementation. Only the coordinator writes the ledger from explicit reviewer reports. Delegated agents must not delegate again.
+
 1. **Parallel Reconnaissance**: Partition file reads across Explorer agents so 100% of relevant source files, scripts, schemas, and tests are read in full—never rely on grep snippets alone.
-2. **Isolated Write Boundaries**: Run parallel Implementation agents only on disjoint file sets or isolated git worktrees so concurrent edits never collide.
-3. **Simultaneous Red-Team / Blue-Team**: Pair every implementation stream with a concurrent Adversarial/Test agent that builds hostile boundary, fuzz, fault-injection, and regression tests against the target contract.
-4. **Parallel Validation**: Run linters, type checks, unit shards, integration suites, security audits, and benchmarks concurrently using isolated temp directories, ports, and state stores.
-5. **Fresh-Context Peer Review**: Before finalizing any non-trivial change, dispatch an unbiased Reviewer agent with fresh context to audit the unified `git diff` for regressions, security flaws, and silent fallbacks.
-6. **Lead Orchestrator Verification**: Never trust a sub-agent claim without inspecting its diff and running the integrated verification suite on the merged state.
+2. **Isolated Write Boundaries**: Run parallel Implementation (Builder) agents only on disjoint file sets or isolated git worktrees so concurrent edits never collide.
+3. **Adversarial Builder <-> Challenger Pairing**: Pair every Builder stream with an independent Challenger (`owner_agent != challenger_agent`) per [`.autonomy/agents/roles.md`](.autonomy/agents/roles.md). Challengers execute the 3-round loop (Builder Evidence Packet -> Hostile Attack on the 6-Axis Challenge Rubric + Falsifiable Reproducer -> Verified Fix + Independent Sign-Off) and hold veto power.
+4. **3-Retry Escalation**: Any ticket reaching `retries >= 3` escalates to `architect` (`"architecture"`) and requires an ADR in `docs/adr/`.
+5. **Parallel Validation**: Run linters, type checks, unit shards, integration suites, security audits, `governance-audit`, and benchmarks concurrently using isolated temp directories, ports, and state stores.
+6. **Lead Orchestrator Verification**: Never trust a sub-agent claim without inspecting its diff, verifying Challenger sign-off, and running the integrated verification suite on the merged state.
 
 ---
 
@@ -111,7 +113,8 @@ Verify and enforce these invariants across every touched or audited code path:
 ## 7. DEFINITION OF DONE (COMPLETION GATES)
 No task is complete until verified against the final code state:
 1. All affected first-party files and callers are inspected in full and updated consistently.
-2. Full validation passes: dependency check, linter/formatter, strict type check, build/packaging, security scan, and test suite with branch coverage meeting or exceeding repository floors.
-3. Performance-sensitive paths are benchmarked before/after, and long-running loops are checked for memory/handle leaks.
-4. Documentation (`README`, help texts, schemas, examples) matches the actual implementation, with zero personal workstation paths or broken links (`docs-audit`).
-5. Every verification claim is classified honestly (`EXECUTED_PASS`, `EXECUTED_FAIL`, `EXTERNALLY_BLOCKED`, or `NOT_APPLICABLE`) with exact commands and observed outputs.
+2. Full validation passes: dependency check, linter/formatter, strict type check, build/packaging, security scan, `python scripts/dev_actions.py governance-audit`, and test suite with branch coverage meeting or exceeding the `75%` repository floor.
+3. Independent Builder <-> Challenger sign-off (`owner_agent != challenger_agent`) is recorded per [`.autonomy/CHALLENGE_PROTOCOL.md`](.autonomy/CHALLENGE_PROTOCOL.md) with zero open vetoes.
+4. Performance-sensitive paths are benchmarked before/after, and long-running loops are checked for memory/handle leaks.
+5. Documentation (`README`, help texts, schemas, examples) matches the actual implementation, with zero personal workstation paths or broken links (`docs-audit`).
+6. Every verification claim is classified honestly (`EXECUTED_PASS`, `EXECUTED_FAIL`, `EXTERNALLY_BLOCKED`, or `NOT_APPLICABLE`) with exact commands and observed outputs.

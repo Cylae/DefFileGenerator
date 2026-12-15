@@ -3,21 +3,26 @@
   "branch": "main",
   "commit": "46c6868bf9118577405bc02f763eba59fdfea09c",
   "assignments": {
-    "web": "wt/auto-web",
-    "modbus": "wt/auto-modbus",
-    "parser": "wt/auto-parser",
-    "cli": "integration",
-    "architecture": "integration",
-    "qa": "independent verification"
+    "archaeologist": "discovery",
+    "architect": "integration",
+    "parser-pipeline": "wt/auto-parser",
+    "modbus-validator": "wt/auto-modbus",
+    "cli-web-ux": "wt/auto-web",
+    "virtual-lab": "integration",
+    "adversarial-qa": "independent verification",
+    "remediation-debugger": "integration"
   },
   "facts": [
-    "Python >=3.11, uv.lock, setuptools, pytest with branch coverage floor 70%",
+    "Python >=3.11, uv.lock, setuptools, pytest with branch coverage floor 75%",
     "CLI, CustomTkinter and FastAPI share generator and extraction code",
-    "627 catalog CSVs, 625 initially paired by name",
-    "Classic request and variable tables are distinct from the 11-field SunPM format"
+    "637 certified CSV/INI pairs across 146 manufacturers in production/",
+    "379 SHA-256 archived source documents across 69 manufacturers in sources/MANIFEST.json",
+    "Classic request and variable tables are distinct from the 11-field SunPM format",
+    "Permanent Builder<->Challenger protocol enforced via .autonomy/CHALLENGE_PROTOCOL.md and governance-audit"
   ],
   "decisions": [
-    "docs/adr/0001-verification.md"
+    "docs/adr/0001-verification.md",
+    "docs/adr/0002-virtual-modbus-lab-and-fuzz-corpus.md"
   ],
   "retries": {
     "repair-cc5d3599b34f": 1,

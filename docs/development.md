@@ -38,9 +38,11 @@ All code modifications must pass the established quality gates with zero errors 
 | **Formatting** | Ruff | `ruff format --check .` | Verifies adherence to Black/Ruff styling conventions |
 | **Auto-Format** | Ruff | `ruff format .` | Automatically formats all Python code |
 | **Type Checking** | Mypy | `mypy DefFileGenerator web` | Strict static type verification |
-| **Security Audit** | Bandit | `bandit -r DefFileGenerator web -ll` | Static security scanner for high/medium vulnerabilities |
+| **Security Audit** | Bandit | `bandit -r DefFileGenerator web scripts -ll` | Static security scanner for high/medium vulnerabilities |
+| **Governance Audit** | Dev Actions | `python scripts/dev_actions.py governance-audit` | Verifies Builder <-> Challenger protocol, specs, backlog & packaging parity |
+| **Docs Audit** | Dev Actions | `python scripts/dev_actions.py docs-audit` | Checks zero workstation paths and zero broken local/anchor Markdown links |
 | **Test Suite** | Pytest | `pytest` | Runs the automated test suite; an optional equipment corpus requires local manufacturer fixtures |
-| **Test Coverage** | Pytest-Cov | `pytest --cov=DefFileGenerator --cov=web` | Measures runtime code; test modules are excluded from the coverage denominator |
+| **Test Coverage** | Pytest-Cov | `pytest --cov=DefFileGenerator --cov=web --cov-fail-under=75` | Measures runtime code (75% branch floor); test modules are excluded from the denominator |
 | **Wheel Build** | Build / UV | `uv build` (or `python -m build`) | Verifies packaging contract and asset inclusions |
 
 ---
@@ -60,7 +62,7 @@ Start a new checkout for work on the application code. The partial clone keeps t
 ```bash
 git clone --filter=blob:none --sparse --single-branch https://github.com/Cylae/DefFileGenerator.git
 cd DefFileGenerator
-git sparse-checkout set DefFileGenerator web docs examples scripts tests .agent .github .githooks
+git sparse-checkout set DefFileGenerator web docs examples scripts tests .agent .autonomy .github .githooks
 ```
 
 Fetch one manufacturer's source directory with `git sparse-checkout add sources/FoxESS`. Run `git sparse-checkout disable` before catalog maintenance, the full test suite, or the repository hygiene check. Those checks use the entire inventory, including `sources/` and `production/`.

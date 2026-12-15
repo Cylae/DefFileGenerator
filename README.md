@@ -23,7 +23,7 @@
 - [🌟 What's New in v0.5.0](#-whats-new-in-v050)
 - [🚀 A-to-Z Installation Guide (Absolute Beginner Friendly)](#-a-to-z-installation-guide-absolute-beginner-friendly)
   - [Method 1 — Ready-to-use Standalone Executable (Recommended for Windows)](#method-1--ready-to-use-standalone-executable-recommended-for-windows)
-  - [Method 2 — Express Start via `launch_gui.bat` Script](#method-2--express-start-via-launch_guibat-script)
+  - [Method 2 — Express Start via `scripts/launch_gui.bat` Script](#method-2--express-start-via-scriptslaunch_guibat-script)
   - [Method 3 — Complete Step-by-Step Python Installation (The Ultimate Walkthrough)](#method-3--complete-step-by-step-python-installation-the-ultimate-walkthrough)
   - [Method 4 — For macOS and Linux Users](#method-4--for-macos-and-linux-users)
 - [⚡ Quick Start in 3 Minutes (First Conversion Walkthrough)](#-quick-start-in-3-minutes-first-conversion-walkthrough)
@@ -36,10 +36,10 @@
   - [3. Industrial Web Studio & REST API (FastAPI Browser App)](#3-industrial-web-studio--rest-api-fastapi-browser-app)
   - [4. Python Programmatic API](#4-python-programmatic-api)
 - [🧠 Semantic Knowledge Miner & SunPM Tagging Engine](#-semantic-knowledge-miner--sunpm-tagging-engine)
-- [☀️ SunSpec Alliance Conditional Generation Engine](#-sunspec-alliance-conditional-generation-engine)
+- [☀️ SunSpec Alliance Conditional Generation Engine](#️-sunspec-alliance-conditional-generation-engine)
 - [📊 Technical Audit & Quality Reporting Engine](#-technical-audit--quality-reporting-engine)
 - [🔋 Industrial Equipment Suites (Mars Renewable, FoxESS & Dyness BESS)](#-industrial-equipment-suites-mars-renewable-foxess--dyness-bess)
-- [🏛️ Apollo-Standard Engineering Architecture & Ledgers](#️-apollo-standard-engineering-architecture--ledgers)
+- [🏛️ Apollo-Standard Engineering Constitution](#️-apollo-standard-engineering-constitution)
 - [📊 System Architecture & Pipeline](#-system-architecture--pipeline)
 - [📑 Supported Input Formats & Modbus Semantics](#-supported-input-formats--modbus-semantics)
 - [🚨 Beginner SOS & Troubleshooting FAQ](#-beginner-sos--troubleshooting-faq)
@@ -80,9 +80,9 @@ The **v0.5.0** release delivers full runtime optimization, zero-warning CLI exec
   - Replaced unpruned `.rglob(...)` traversals with `iter_definition_csvs` / `find_definition_file` across core engines, scripts, tests, and `web/app.py`, accelerating `scripts/validate_production.py` across the production catalog (**637 production CSV/INI pairs across 146 manufacturers**) with zero log spam.
   - Added thread-safe, mtime-validated in-memory catalog caching in `web/app.py` (`~6–8.5x` faster warm `/api/library` responses).
 - 📦 **Hardened PyInstaller Bundling, Dependency Security & Test Coverage**:
-  - Updated `DefFileGenerator.spec` to include all **54** runtime modules, `web`/`web.app`, `web/static`, `lxml`, and `pydantic` with automated AST regression tests (`test_build_exe.py`).
+  - Updated `DefFileGenerator.spec` to include all **60** runtime modules under `DefFileGenerator/`, `CLI_WEB_HIDDENIMPORTS` (`web.*`), `web/static`, `lxml`, and `pydantic` with automated AST regression tests (`test_build_exe.py`).
   - Upgraded `pillow==13.0.0`, `certifi==2026.11.20`, and `setuptools==84.2.1` on Python `>=3.11` (`3.11–3.13` CI matrix) with zero open Dependabot alerts.
-  - Test suite expanded to **5,100+ collected automated tests** (verify exact live count via `pytest --collect-only -q`).
+  - Test suite expanded to **3,900+ collected automated tests** (`3,918` collected; verify exact live count via `pytest --collect-only -q`) with a `75%` branch coverage floor.
 - 🧠 **SMA STP-X Semantic Retraining & French Telemetry Harmonization (FIND-029)**:
   - Unicode `NFKD` accent normalization in semantic vocabulary matching (`réseau` -> `reseau`, `température` -> `temperature`, `réactive` -> `reactive`).
   - Native French Modbus register inference for phase-to-phase voltages (`l1 et l2`, `l2 contre l3` -> `U_AC_L1L2`, `U_AC_L2L3`), grid current (`courant du reseau` -> `I_AC`), per-phase active power (`Puissance L1/L2/L3` -> `P_AC_1/2/3`), internal cabinet temperature (`interieure`/`intérieure` -> `TEMP_INT`), and DC intermediate bus voltage (`circuit intermediaire` -> `U_DC`).
@@ -341,10 +341,10 @@ Validate your installation immediately using the sample files provided in the re
 
 ### Case A: Using the Windows Desktop GUI
 
-1. Launch the application by double-clicking **`DefFileGenerator-GUI.exe`** or **`launch_gui.bat`** (or execute `deffilegen-gui` in your activated terminal).
+1. Launch the application by double-clicking **`DefFileGenerator-GUI.exe`** or **`scripts/launch_gui.bat`** (or execute `deffilegen-gui` in your activated terminal).
 2. The modern Windows 11 application window opens.
 3. Click **Browse** on the *Source Document* row and select the included sample file:  
-   `sample_inverter_registers.xlsx`. You can also create a CSV template with `deffilegen generate --template -o template.csv`.
+   `examples/sample_inverter_registers.xlsx`. You can also create a CSV template with `deffilegen generate --template -o template.csv`.
 4. Notice that **Manufacturer** and **Model** fields auto-fill if detected from the filename.
 5. Set your destination CSV file path (or keep the suggested default).
 6. Click the green **Generate Definition File** button.
@@ -359,7 +359,7 @@ Open your terminal in the project directory and run your first conversion:
 
 ```powershell
 # Direct conversion of the bundled sample Excel register map
-deffilegen run sample_inverter_registers.xlsx --manufacturer "MyBrand" --model "Inverter-5000" -o my_inverter.csv
+deffilegen run examples/sample_inverter_registers.xlsx --manufacturer "MyBrand" --model "Inverter-5000" -o my_inverter.csv
 
 # Immediate audit of the generated CSV file
 deffilegen validate my_inverter.csv
@@ -397,7 +397,7 @@ uvicorn web.app:app --host 127.0.0.1 --port 8000
 
 | Interface | Best For | Key Strengths | How to Launch |
 |---|---|---|---|
-| **Windows Desktop GUI** | Everyone / Beginners | Visual interface, live table preview, dark/light mode, equipment templates | `DefFileGenerator-GUI.exe` or `launch_gui.bat` |
+| **Windows Desktop GUI** | Everyone / Beginners | Visual interface, live table preview, dark/light mode, equipment templates | `DefFileGenerator-GUI.exe` or `scripts/launch_gui.bat` |
 | **Command Line (CLI)** | Engineers & Automation | Fully scriptable, fast, selective PDF pages and Excel worksheet targeting | `deffilegen run ...` |
 | **Local Web Interface** | Cross-platform / Browsers | Drag-and-drop web UI, responsive preview, OpenAPI `/docs` endpoints | `deffilegen web --open` or `uvicorn web.app:app` |
 | **Python Programmatic API** | Integrators & Developers | Clean functional Python API for data ingestion pipelines | `from generate_webdyn_def import generate_webdyn_definition` |
@@ -417,7 +417,7 @@ Built using **CustomTkinter** to provide a seamless, modern desktop experience:
 # Commands to launch the GUI:
 deffilegen-gui
 deffilegen gui
-launch_gui.bat
+.\scripts\launch_gui.bat
 ```
 
 ---
@@ -804,11 +804,11 @@ The codebase is protected by automated unit, integration, frontend contract, and
 .\.venv\Scripts\python.exe .agent/skills/verification-and-e2e/scripts/verify_all.py --quick
 .\.venv\Scripts\python.exe .agent/skills/verification-and-e2e/scripts/verify_all.py --full
 
-# Run the test suite with branch coverage
-uv run pytest --cov=DefFileGenerator --cov=web
+# Run the test suite with branch coverage (75% floor)
+uv run pytest --cov=DefFileGenerator --cov=web --cov-fail-under=75
 
 # 2. Run the entire test suite with branch coverage:
-.\.venv\Scripts\python.exe -m pytest -p no:cacheprovider --cov=DefFileGenerator --cov=web
+.\.venv\Scripts\python.exe -m pytest -p no:cacheprovider --cov=DefFileGenerator --cov=web --cov-fail-under=75
 
 # 3. Check code style and formatting:
 .\.venv\Scripts\ruff.exe check --no-cache .
@@ -821,10 +821,12 @@ uv run mypy DefFileGenerator web
 .\.venv\Scripts\mypy.exe --no-incremental --cache-dir "$env:TEMP\mypy_cache" DefFileGenerator web
 
 # 5. Security vulnerability scan:
-.\.venv\Scripts\bandit.exe -r DefFileGenerator web -ll
+.\.venv\Scripts\bandit.exe -r DefFileGenerator web scripts -ll
 
-# 6. Production 5-Pillar audit & Web Frontend JS contracts:
+# 6. Production 5-Pillar audit, governance parity, docs audit & Web Frontend JS contracts:
 .\.venv\Scripts\python.exe scripts/validate_production.py
+.\.venv\Scripts\python.exe scripts/dev_actions.py docs-audit
+.\.venv\Scripts\python.exe scripts/dev_actions.py governance-audit
 node tests/interface_frontend_contracts.js web/static/app.js
 
 # 7. Build distribution package:
@@ -849,7 +851,7 @@ node tests/interface_frontend_contracts.js web/static/app.js
 | 🛡️ **[`docs/security.md`](docs/security.md)** | In-depth security model, CSV injection defense, and automation protections. |
 | 📑 **[`docs/tags-reference.md`](docs/tags-reference.md)** | Official SunPM tag dictionary & supervisory telemetry reference. |
 | 🛠️ **[`scripts/README.md`](scripts/README.md)** | Maintenance, validation, catalog generation, and launcher scripts reference. |
-| 📜 **[`AGENTS.md`](AGENTS.md)** | Apollo-Standard Autonomous Engineering Constitution. |
+| 📜 **[`AGENTS.md`](AGENTS.md)** | Apollo-Standard Autonomous Engineering Constitution & [Builder <-> Challenger protocol](.autonomy/CHALLENGE_PROTOCOL.md). |
 | 📝 **[`CHANGELOG.md`](CHANGELOG.md)** | Chronological history of releases, performance improvements, and fixes. |
 
 ---
@@ -861,7 +863,7 @@ Each canonical equipment range sits once in `production/<Manufacturer>/<Range>/`
 ```text
 DefFileGenerator/
 ├── DefFileGenerator/               # Core Python package
-│   ├── vendors/                    # 18 manufacturer-specific generators & engines
+│   ├── vendors/                    # 18 manufacturer-specific engines & shared `_base.py`
 │   ├── sunspec/                    # SunSpec PICS/model tooling
 │   ├── discovery/                  # Modbus discovery & evidence scaffold
 │   └── ...                         # Extractor, normalizer, validator, versioning, CLI & GUI

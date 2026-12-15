@@ -29,7 +29,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -e ".[dev,web]"
 
-# Optional: initialize docs/audit/ ledgers if missing
+# Configure Git hooks (.githooks), verify CLI startup, and run repo-hygiene
 .\scripts\bootstrap.ps1
 ```
 
@@ -39,7 +39,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip
 .venv/bin/python -m pip install -e ".[dev,web]"
 
-# Optional: initialize docs/audit/ ledgers if missing
+# Configure Git hooks (.githooks), verify CLI startup, and run repo-hygiene
 ./scripts/bootstrap.sh
 ```
 

@@ -32,7 +32,8 @@ DefFileGenerator treats all manufacturer documentation files, uploaded spreadshe
 | **CSV Formula Injection** | Apostrophe `'` prefix on trigger characters + Unicode normalization | `Generator.sanitize_csv_field` |
 | **XML External Entity (XXE)** | DTD and external entity parsing disabled via `defusedxml` | `Extractor.extract_from_xml` |
 | **Partial Output Corruption** | Staged sibling tempfile + validation + `os.fsync` + atomic `os.replace` | `Generator.write_output_csv`, `staged_text_output` |
-| **Memory Exhaustion Denial of Service** | 10 MiB upload cap, bounded register consumption, and Excel expansion limits | `web/app.py`, `Extractor.extract_from_excel` |
+| **Memory Exhaustion Denial of Service** | 128 MiB local / 10,000-page PDF / 10 MiB upload / 32 MiB JSON caps and Excel expansion limits | `web/app.py`, `web/middleware.py`, `DefFileGenerator/extractor.py` |
+| **HTTP Framing, Sniffing & Cross-Origin Defense** | Security response headers (`X-Frame-Options`, `X-Content-Type-Options`), library containment, and foreign-`Origin` rejection on history mutations | `web/app.py`, `web/middleware.py` |
 | **Information Disclosure (CWE-209)** | Sanitized client error messages masking internal exception traces | `web/app.py` |
 | **CI Automation Spoofing** | Head repo, author, branch, and explicit PR body marker checks in Jules | `.github/workflows/` |
 
@@ -86,23 +87,29 @@ A `BITS` slice (`address_startbit_length`) must strictly fit within a single 16-
 - `length` $\ge 1$
 - `startbit + length` $\le 16$
 
-The interval checks verify that multiple bitfield slices on the same base register address occupy disjoint bit ranges. Bisect lookup is logarithmic; insertion into the sorted Python list can be linear.
+The interval checks verify that multiple bitfield slices on the same base register address occupy disjoint bit ranges. A 32-bit register at address `100` also occupies address `101` in the same Modbus space. Bisect lookup is logarithmic; insertion into the sorted Python list can be linear.
 
 ---
 
 ## 🌐 Web API Ingestion Boundaries (FastAPI)
 
 The FastAPI web backend enforces defensive boundaries:
-- **Maximum File Size**: Capped at **10 MiB**. Oversized payloads are rejected immediately with HTTP `413 Request Entity Too Large`.
-- **Chunk-Based Streaming**: Uploads are processed in 1 MiB chunks.
-- **Multipart Boundary**: Conversion and validation requests are capped before multipart parsing at 10 MiB plus 64 KiB of form overhead, using both the declared content length and actual received bytes. At most one file and ten metadata fields are accepted; rejected partial uploads are closed.
-- **Register Ceiling**: Conversions consume at most 65,537 mapped rows before rejecting files exceeding the 65,536-register limit.
-- **Excel Expansion Limits**: Before loading a workbook, ZIP metadata is checked against a 128 MiB total uncompressed-size limit and a 64 MiB per-member limit. Columns are clamped to at most 100 columns (`min(max_c, 100)`), and any worksheet whose `max_r * min(max_c, 100)` exceeds 2,000,000 expanded cells is rejected before row iteration; this also bounds sparse sheets with distant formatted cells. These limits apply to local conversion as well as uploads.
-- **Incomplete Documents**: Malformed BOM-declared Unicode, CSV parser failures, and PDF failures after successful table extraction propagate as extraction errors; a partially parsed document is never published as a complete conversion.
-- **Responsive Requests**: Synchronous conversion and validation run in a worker thread. Generated register counts and previews describe the serialized definition, and strict validation errors prevent a successful conversion response.
+- **Local Binding & Shared Deployment**: Launch `deffilegen web --host 127.0.0.1 --port 8000` for local use. Any shared deployment must sit behind upstream authentication and encrypted transport (TLS).
+- **Input Size & Bounds Summary**:
 
-Intermediate CSVs written by `deffilegen extract` also escape formula-triggering values; genuine signed numeric literals remain unchanged. Downstream CSV readers see the protective apostrophe for escaped text.
-- **Sanitized Client Errors**: Internal stack traces and server file paths are logged server-side and never returned to clients.
+| Input Surface | Enforced Ceiling |
+|---|---|
+| Local document in general extractor | 128 MiB max size, 10,000 PDF pages max |
+| Compressed Excel workbook | 128 MiB total uncompressed, 64 MiB per ZIP member |
+| Excel worksheet expansion | 2,000,000 evaluated cells (`max_r * min(max_c, 100)`), with merged-cell pre-checks |
+| Studio file upload | 10 MiB per file, streamed in 1 MiB chunks |
+| Studio multipart form | 1 file, 10 metadata fields, 64 KiB envelope overhead |
+| Studio web conversion | 65,536 registers maximum |
+| Studio JSON revalidation | 32 MiB request body ceiling |
+
+- **Incomplete Documents**: Malformed BOM-declared Unicode, CSV parser failures, and PDF failures after successful table extraction propagate as extraction errors; a partially parsed document is never published as a complete conversion.
+- **Responsive Requests & Containment**: Synchronous conversion and validation run in a worker thread. Generated register counts and previews describe the serialized definition, and strict validation errors prevent a successful conversion response. Library filenames and relative paths are strictly contained within the selected library root, HTTP security headers block framing and content-type sniffing, and cross-origin mutating requests to history endpoints are rejected.
+- **Intermediate CSV Sanitization & Logs**: Intermediate CSVs written by `deffilegen extract` also escape formula-triggering values while leaving genuine signed numeric literals unchanged; downstream CSV readers see the protective apostrophe for escaped text. Internal stack traces and server file paths are stored only in protected server logs and never returned to clients.
 
 ---
 

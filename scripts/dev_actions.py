@@ -11,6 +11,7 @@ Usage:
     python scripts/dev_actions.py repo-hygiene [--staged]
     python scripts/dev_actions.py catalog
     python scripts/dev_actions.py docs-audit
+    python scripts/dev_actions.py governance-audit
     python scripts/dev_actions.py security
     python scripts/dev_actions.py stress [--json-out build/bench.json]
     python scripts/dev_actions.py refresh-catalog
@@ -23,6 +24,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import importlib.util
 import json
@@ -33,8 +35,10 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import textwrap
 import time
 import tracemalloc
+import unicodedata
 import zipfile
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
@@ -94,6 +98,10 @@ ACTION_DESCRIPTIONS: list[tuple[str, str]] = [
     ("repo-hygiene", "Verify SSOT sources, size caps, zero tracked junk, and test hygiene"),
     ("catalog", "Verify 5-Pillar production catalog, deduplicated sources & manifest"),
     ("docs-audit", "Check 0 personal workstation paths and 0 broken local Markdown links"),
+    (
+        "governance-audit",
+        "Verify Builder<->Challenger protocol, agent specs, backlog, ledger, spec & wheel SSOT",
+    ),
     ("security", "Run Bandit security scan, pip check, and GitHub workflow security hygiene"),
     ("stress", "Run Generator & SemanticValidator throughput benchmarks + 5-Pillar catalog timing"),
     ("refresh-catalog", "Rebuild CATALOG.json, MANIFEST.json, SOURCES.md & verify production"),
@@ -102,6 +110,46 @@ ACTION_DESCRIPTIONS: list[tuple[str, str]] = [
     ("bump-version", "Atomically synchronize package version across _version.py & pyproject.toml"),
     ("release-check", "Build wheel+sdist, run isolated clean-venv smoke test & SHA-256 report"),
 ]
+
+REQUIRED_WHEEL_FILES = {
+    "generate_webdyn_def.py",
+    "doc_to_webdyn.py",
+    "DefFileGenerator/io_utils.py",
+    "DefFileGenerator/dataset_knowledge.json",
+    "DefFileGenerator/vendors/__init__.py",
+    "DefFileGenerator/vendors/_base.py",
+    "DefFileGenerator/virtual_lab/modbus_sim.py",
+    "web/__init__.py",
+    "web/app.py",
+    "web/middleware.py",
+    "web/schemas.py",
+    "web/sunspec.py",
+    "web/versions_discovery.py",
+    "web/wiring_bundle.py",
+    "web/static/app.js",
+    "web/static/index.html",
+    "web/static/styles.css",
+}
+
+CANONICAL_AGENT_IDS: tuple[str, ...] = (
+    "archaeologist",
+    "architect",
+    "parser-pipeline",
+    "modbus-validator",
+    "cli-web-ux",
+    "virtual-lab",
+    "adversarial-qa",
+    "remediation-debugger",
+)
+MANDATORY_AGENT_HEADINGS: tuple[str, ...] = (
+    "## Scope & Owned Paths",
+    "## Builder Deliverables",
+    "## Paired Challenger & Attack Surface",
+    "## Mandatory Challenge Rubric",
+    "## Veto & Escalation Rules",
+    "## Verification Commands",
+)
+AGENT_PY_REF_RE = re.compile(r"\b(?:DefFileGenerator|web|scripts)/[A-Za-z0-9_./-]+\.py\b")
 
 
 def _append_github_summary(markdown: str) -> None:
@@ -279,6 +327,7 @@ def audit_docs_and_paths(root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
 
     md_files = [
         root / "README.md",
+        root / "README.fr.md",
         root / "AGENTS.md",
         root / "CHANGELOG.md",
         root / "scripts" / "README.md",
@@ -286,10 +335,38 @@ def audit_docs_and_paths(root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
         root / "production" / "README.md",
         root / "production" / "SOURCES.md",
         root / "PROGRESS.md",
+        root / ".autonomy" / "README.md",
+        root / ".autonomy" / "CHALLENGE_PROTOCOL.md",
         root / ".autonomy" / "RESUME.md",
+        *sorted((root / ".autonomy" / "agents").glob("*.md")),
         *sorted((root / "docs").rglob("*.md")),
         *sorted((root / ".agent" / "skills").glob("*/SKILL.md")),
     ]
+
+    def _github_heading_anchors(markdown_text: str) -> set[str]:
+        anchors: set[str] = set()
+        counts: dict[str, int] = {}
+        for line in markdown_text.splitlines():
+            heading_match = re.match(r"^#{1,6}\s+(.*)$", line)
+            if not heading_match:
+                continue
+            heading_text = re.sub(r"\s+#+$", "", heading_match.group(1)).strip()
+            heading_text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", heading_text)
+            heading_text = re.sub(r"<[^>]+>", "", heading_text).replace("`", "")
+            chars: list[str] = []
+            for ch in heading_text.lower():
+                cat = unicodedata.category(ch)
+                if ch in " -_" or cat[0] in ("L", "N", "M"):
+                    chars.append(ch)
+            base = "".join(chars).replace(" ", "-")
+            if base in counts:
+                counts[base] += 1
+                anchors.add(f"{base}-{counts[base]}")
+            else:
+                counts[base] = 0
+                anchors.add(base)
+        return anchors
+
     broken: list[str] = []
     for md in md_files:
         if not md.is_file():
@@ -299,10 +376,16 @@ def audit_docs_and_paths(root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
         if md.name == "CHANGELOG.md" and "## [0.5.0]" in raw:
             raw = raw.split("## [0.5.0]", 1)[0]
         stripped = re.sub(r"```.*?```", "", raw, flags=re.DOTALL)
+        anchors = _github_heading_anchors(stripped)
         targets = [m.group(1).strip().split()[0] for m in MD_LINK_RE.finditer(stripped)]
         targets.extend(m.group(1).strip() for m in HTML_LINK_RE.finditer(stripped))
         for target in targets:
-            if target.startswith(("http://", "https://", "mailto:", "#", "file://", "data:")):
+            if target.startswith(("http://", "https://", "mailto:", "file://", "data:")):
+                continue
+            if target.startswith("#"):
+                frag = unquote(target[1:])
+                if frag and frag not in anchors:
+                    broken.append(f"{md.relative_to(root).as_posix()} -> {target}")
                 continue
             path_part = unquote(target.split("#", 1)[0])
             if not path_part:
@@ -340,6 +423,291 @@ def cmd_docs_audit(_args: argparse.Namespace) -> int:
         f"- Broken local Markdown links: **{len(broken_links)}**\n"
     )
     return 0 if (not path_hits and not broken_links) else 1
+
+
+def _discover_python_modules(package_root: Path) -> set[str]:
+    modules: set[str] = set()
+    if not package_root.is_dir():
+        return modules
+    for dirpath, dirnames, filenames in os.walk(package_root):
+        dirnames[:] = sorted(d for d in dirnames if d not in ("tests", "__pycache__"))
+        rel_dir = Path(dirpath).relative_to(package_root.parent)
+        for fname in sorted(filenames):
+            if not fname.endswith(".py"):
+                continue
+            stem = fname[:-3]
+            if stem == "__init__":
+                modules.add(".".join(rel_dir.parts))
+            else:
+                modules.add(".".join((*rel_dir.parts, stem)))
+    return modules
+
+
+def _extract_ast_string_sequence(source_text: str, var_name: str, *, filename: str) -> set[str]:
+    tree = ast.parse(source_text, filename=filename)
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            targets = node.targets
+            value = node.value
+        elif isinstance(node, ast.AnnAssign) and node.value is not None:
+            targets = [node.target]
+            value = node.value
+        else:
+            continue
+        if any(isinstance(t, ast.Name) and t.id == var_name for t in targets) and isinstance(
+            value, (ast.List, ast.Set, ast.Tuple)
+        ):
+            return {
+                elt.value
+                for elt in value.elts
+                if isinstance(elt, ast.Constant) and isinstance(elt.value, str)
+            }
+    raise ValueError(f"{var_name} literal list/set not found in {filename}")
+
+
+def audit_governance(root: Path = REPO_ROOT) -> list[str]:
+    """Audit Builder<->Challenger protocol, agent specs, backlog, ledger, spec, and wheel SSOT."""
+    issues: list[str] = []
+    autonomy = root / ".autonomy"
+    protocol_path = autonomy / "CHALLENGE_PROTOCOL.md"
+    roles_path = autonomy / "agents" / "roles.md"
+    for required_doc in (protocol_path, roles_path):
+        if not required_doc.is_file():
+            issues.append(
+                f"Missing governance document: {required_doc.relative_to(root).as_posix()}"
+            )
+
+    agent_files: list[Path] = [p for p in (protocol_path, roles_path) if p.is_file()]
+    for agent_id in CANONICAL_AGENT_IDS:
+        spec_path = autonomy / "agents" / f"{agent_id}.md"
+        if not spec_path.is_file():
+            issues.append(f"Missing agent spec: {spec_path.relative_to(root).as_posix()}")
+            continue
+        agent_files.append(spec_path)
+        spec_text = spec_path.read_text(encoding="utf-8", errors="ignore")
+        for heading in MANDATORY_AGENT_HEADINGS:
+            if heading not in spec_text:
+                issues.append(
+                    f"{spec_path.relative_to(root).as_posix()}: missing mandatory section {heading!r}"
+                )
+
+    for doc_path in agent_files:
+        doc_text = doc_path.read_text(encoding="utf-8", errors="ignore")
+        rel_doc = doc_path.relative_to(root).as_posix()
+        for match in AGENT_PY_REF_RE.finditer(doc_text):
+            rel_py = match.group(0)
+            if not (root / rel_py).is_file():
+                issues.append(f"{rel_doc}: references non-existent Python module {rel_py}")
+
+    registry: frozenset[str] = frozenset(CANONICAL_AGENT_IDS)
+    aliases: dict[str, str] = {}
+    gk_path = autonomy / "gatekeeper_main.py"
+    gk_module: Any = None
+    if gk_path.is_file():
+        spec = importlib.util.spec_from_file_location("dfg_governance_gk", gk_path)
+        if spec and spec.loader:
+            gk_module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(gk_module)
+            registry = frozenset(getattr(gk_module, "AGENT_REGISTRY", CANONICAL_AGENT_IDS))
+            aliases = dict(getattr(gk_module, "LEGACY_AGENT_ALIASES", {}))
+    else:
+        issues.append("Missing .autonomy/gatekeeper_main.py")
+
+    def _resolve(agent_id: object) -> str:
+        if not isinstance(agent_id, str):
+            return ""
+        return aliases.get(agent_id, agent_id)
+
+    backlog_path = autonomy / "backlog.json"
+    if not backlog_path.is_file():
+        issues.append("Missing .autonomy/backlog.json")
+    else:
+        try:
+            tasks = json.loads(backlog_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            issues.append(f".autonomy/backlog.json: invalid JSON ({exc})")
+            tasks = None
+        if not isinstance(tasks, list) or not tasks:
+            issues.append(".autonomy/backlog.json: must be a non-empty task list")
+        else:
+            if gk_module is not None:
+                try:
+                    gk_module.ordered(tasks)
+                except Exception as exc:
+                    issues.append(f".autonomy/backlog.json: DAG validation failed ({exc})")
+            for task in tasks:
+                tid = task.get("id", "<unknown>")
+                owner = task.get("owner_agent")
+                challenger = task.get("challenger_agent")
+                if owner not in registry:
+                    issues.append(
+                        f".autonomy/backlog.json ({tid}): non-canonical owner_agent {owner!r}"
+                    )
+                if challenger not in registry:
+                    issues.append(
+                        f".autonomy/backlog.json ({tid}): missing or non-canonical challenger_agent {challenger!r}"
+                    )
+                elif _resolve(owner) == _resolve(challenger):
+                    issues.append(
+                        f".autonomy/backlog.json ({tid}): owner_agent == challenger_agent ({owner!r})"
+                    )
+
+    ledger_path = autonomy / "challenge_ledger.json"
+    if not ledger_path.is_file():
+        issues.append("Missing .autonomy/challenge_ledger.json")
+    else:
+        try:
+            ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            issues.append(f".autonomy/challenge_ledger.json: invalid JSON ({exc})")
+            ledger = None
+        if (
+            not isinstance(ledger, dict)
+            or not isinstance(ledger.get("entries"), list)
+            or not ledger["entries"]
+        ):
+            issues.append(
+                ".autonomy/challenge_ledger.json: must contain a non-empty 'entries' list"
+            )
+        else:
+            if gk_module is not None:
+                issues.extend(gk_module.review_issues(ledger, certify=False))
+            valid_statuses = ("OPEN", "IN_REVIEW", "CHALLENGED", "RESOLVED", "SIGNED_OFF")
+            valid_verdicts = ("PENDING", "PASS", "VETO", "ESCALATED")
+            for entry in ledger["entries"]:
+                if not isinstance(entry, dict):
+                    issues.append(".autonomy/challenge_ledger.json: entry must be an object")
+                    continue
+                eid = entry.get("id", "<unknown>")
+                builder = entry.get("builder")
+                challenger = entry.get("challenger")
+                if (
+                    not isinstance(builder, str)
+                    or not isinstance(challenger, str)
+                    or builder not in registry
+                    or challenger not in registry
+                ):
+                    issues.append(
+                        f".autonomy/challenge_ledger.json ({eid}): invalid builder={builder!r} or challenger={challenger!r}"
+                    )
+                elif _resolve(builder) == _resolve(challenger):
+                    issues.append(
+                        f".autonomy/challenge_ledger.json ({eid}): builder == challenger ({builder!r})"
+                    )
+                if entry.get("status") not in valid_statuses:
+                    issues.append(
+                        f".autonomy/challenge_ledger.json ({eid}): invalid status {entry.get('status')!r}"
+                    )
+                if entry.get("verdict") not in valid_verdicts:
+                    issues.append(
+                        f".autonomy/challenge_ledger.json ({eid}): invalid verdict {entry.get('verdict')!r}"
+                    )
+
+    spec_file = root / "DefFileGenerator.spec"
+    if not spec_file.is_file():
+        issues.append("Missing DefFileGenerator.spec")
+    else:
+        spec_text = spec_file.read_text(encoding="utf-8")
+        try:
+            spec_core = _extract_ast_string_sequence(
+                spec_text, "collected_hiddenimports", filename=str(spec_file)
+            )
+            missing_core = sorted(_discover_python_modules(root / "DefFileGenerator") - spec_core)
+            if missing_core:
+                issues.append(
+                    f"DefFileGenerator.spec collected_hiddenimports missing modules: {missing_core}"
+                )
+        except ValueError as exc:
+            issues.append(str(exc))
+        try:
+            spec_web = _extract_ast_string_sequence(
+                spec_text, "CLI_WEB_HIDDENIMPORTS", filename=str(spec_file)
+            )
+            missing_web = sorted(_discover_python_modules(root / "web") - spec_web)
+            if missing_web:
+                issues.append(
+                    f"DefFileGenerator.spec CLI_WEB_HIDDENIMPORTS missing modules: {missing_web}"
+                )
+        except ValueError as exc:
+            issues.append(str(exc))
+
+    dev_actions_path = root / "scripts" / "dev_actions.py"
+    verify_all_path = (
+        root / ".agent" / "skills" / "verification-and-e2e" / "scripts" / "verify_all.py"
+    )
+    ci_path = root / ".github" / "workflows" / "ci.yml"
+    wheel_sets: dict[str, set[str]] = {}
+    for label, fpath, var_name in (
+        ("scripts/dev_actions.py", dev_actions_path, "REQUIRED_WHEEL_FILES"),
+        ("verify_all.py", verify_all_path, "REQUIRED_WHEEL_FILES"),
+    ):
+        if not fpath.is_file():
+            issues.append(f"Missing wheel SSOT file: {label}")
+            continue
+        try:
+            wheel_sets[label] = _extract_ast_string_sequence(
+                fpath.read_text(encoding="utf-8"), var_name, filename=label
+            )
+        except ValueError as exc:
+            issues.append(str(exc))
+
+    if not ci_path.is_file():
+        issues.append("Missing .github/workflows/ci.yml")
+    else:
+        ci_text = ci_path.read_text(encoding="utf-8")
+        ci_match = re.search(r"(?m)^\s*(required\s*=\s*\{.*?\})", ci_text, flags=re.DOTALL)
+        if not ci_match:
+            issues.append(".github/workflows/ci.yml: missing required = {...} wheel set")
+        else:
+            try:
+                wheel_sets["ci.yml"] = _extract_ast_string_sequence(
+                    textwrap.dedent(ci_match.group(1)), "required", filename="ci.yml"
+                )
+            except (ValueError, SyntaxError) as exc:
+                issues.append(f".github/workflows/ci.yml: unable to parse wheel set ({exc})")
+
+    if len(wheel_sets) == 3:
+        baseline = wheel_sets["scripts/dev_actions.py"]
+        for label, other in wheel_sets.items():
+            if other != baseline:
+                issues.append(
+                    f"Wheel REQUIRED_WHEEL_FILES drift in {label}: "
+                    f"missing={sorted(baseline - other)}, extra={sorted(other - baseline)}"
+                )
+        mandatory_wheel_entries = {
+            "web/app.py",
+            "web/middleware.py",
+            "web/schemas.py",
+            "web/sunspec.py",
+            "web/versions_discovery.py",
+            "web/wiring_bundle.py",
+            "DefFileGenerator/vendors/_base.py",
+            "DefFileGenerator/virtual_lab/modbus_sim.py",
+        }
+        web_dir = root / "web"
+        if web_dir.is_dir():
+            mandatory_wheel_entries.update(
+                f"web/{py_file.name}" for py_file in sorted(web_dir.glob("*.py"))
+            )
+        missing_mandatory = sorted(mandatory_wheel_entries - baseline)
+        if missing_mandatory:
+            issues.append(
+                f"REQUIRED_WHEEL_FILES missing critical runtime modules: {missing_mandatory}"
+            )
+
+    return issues
+
+
+def cmd_governance_audit(_args: argparse.Namespace) -> int:
+    issues = audit_governance(REPO_ROOT)
+    print(f"GOVERNANCE_ISSUES={len(issues)}")
+    for item in issues[:25]:
+        print(f"  [GOVERNANCE] {item}", file=sys.stderr)
+    _append_github_summary(
+        "### Builder <-> Challenger Governance & Packaging Audit\n\n"
+        f"- Governance / SSOT parity violations: **{len(issues)}**\n"
+    )
+    return 0 if not issues else 1
 
 
 def audit_github_workflows(root: Path = REPO_ROOT) -> list[str]:
@@ -1265,20 +1633,9 @@ def cmd_release_check(args: argparse.Namespace) -> int:
             print(f"[FAIL] Expected 1 wheel in {out_dir}", file=sys.stderr)
             return 1
 
-        required = {
-            "generate_webdyn_def.py",
-            "doc_to_webdyn.py",
-            "DefFileGenerator/io_utils.py",
-            "DefFileGenerator/dataset_knowledge.json",
-            "web/__init__.py",
-            "web/app.py",
-            "web/static/app.js",
-            "web/static/index.html",
-            "web/static/styles.css",
-        }
         with zipfile.ZipFile(wheels[0]) as zf:
             names = set(zf.namelist())
-            missing = sorted(required - names)
+            missing = sorted(REQUIRED_WHEEL_FILES - names)
             if missing:
                 print(f"[FAIL] Wheel missing required runtime files: {missing}", file=sys.stderr)
                 return 1
@@ -1411,6 +1768,10 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser(
         "docs-audit", help="Verify zero personal paths and zero broken local/HTML/GitHub links"
     ).set_defaults(func=cmd_docs_audit)
+    sub.add_parser(
+        "governance-audit",
+        help="Verify Builder<->Challenger protocol, agent specs, backlog, ledger, spec & wheel SSOT",
+    ).set_defaults(func=cmd_governance_audit)
 
     sec = sub.add_parser("security", help="Run Bandit, pip check, and workflow security hygiene")
     sec.add_argument(

@@ -65,6 +65,10 @@ jobs:
         run: python -W error::RuntimeWarning -m DefFileGenerator.main --version
       - name: Verify repository hygiene
         run: python scripts/dev_actions.py repo-hygiene
+      - name: Verify documentation and anchor hygiene
+        run: python scripts/dev_actions.py docs-audit
+      - name: Verify Builder-Challenger governance and packaging parity
+        run: python scripts/dev_actions.py governance-audit
       - name: Validate Production 5 Pillars
         run: python scripts/validate_production.py
       - name: Verify Web DOM Parity
@@ -97,8 +101,16 @@ jobs:
               "doc_to_webdyn.py",
               "DefFileGenerator/io_utils.py",
               "DefFileGenerator/dataset_knowledge.json",
+              "DefFileGenerator/vendors/__init__.py",
+              "DefFileGenerator/vendors/_base.py",
+              "DefFileGenerator/virtual_lab/modbus_sim.py",
               "web/__init__.py",
               "web/app.py",
+              "web/middleware.py",
+              "web/schemas.py",
+              "web/sunspec.py",
+              "web/versions_discovery.py",
+              "web/wiring_bundle.py",
               "web/static/app.js",
               "web/static/index.html",
               "web/static/styles.css",
@@ -128,7 +140,7 @@ jobs:
           )
           rm -rf "$WHEEL_DIR"
       - name: Run tests and publish coverage baseline
-        run: python -m pytest --cov=DefFileGenerator --cov=web --cov-fail-under=70 --cov-report=term-missing --cov-report=xml
+        run: python -m pytest --cov=DefFileGenerator --cov=web --cov-fail-under=75 --cov-report=term-missing --cov-report=xml
       - name: Upload coverage artifact
         uses: actions/upload-artifact@v7
         if: always()

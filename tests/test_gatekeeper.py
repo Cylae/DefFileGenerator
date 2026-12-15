@@ -81,6 +81,8 @@ def test_failed_and_timed_out_steps_are_never_passes(gate, monkeypatch):
 
 
 def test_stale_commit_cannot_authorize_done(gate, monkeypatch):
+    monkeypatch.setattr(gate, "review_issues", lambda *args, **kwargs: [])
+    gate.save(gate.HERE / "challenge_ledger.json", {})
     revisions = iter(("before", "after"))
 
     def revision(*args):
@@ -120,4 +122,144 @@ def test_gatekeeper_supports_virtual_lab_and_check_modes(gate, monkeypatch):
     assert any("repo-hygiene" in cmd for cmd in calls)
     assert any("docs-audit" in cmd for cmd in calls)
 
+    calls.clear()
+    rc_gov = gate.Run("check", check="governance").execute()
+    assert rc_gov == 0
+    assert any("governance-audit" in cmd for cmd in calls)
+
     assert gate.Run("check", check="invalid-check").execute() == 1
+
+
+def test_ordered_enforces_registry_and_disjoint_challenger(gate) -> None:
+    tasks = gate.ordered(gate.read(gate.HERE / "backlog.json"))
+    assert all(
+        t["owner_agent"] in gate.AGENT_REGISTRY
+        and t["challenger_agent"] in gate.AGENT_REGISTRY
+        and t["owner_agent"] != t["challenger_agent"]
+        for t in tasks
+    )
+
+    bad_owner = [dict(t) for t in tasks]
+    bad_owner[0]["owner_agent"] = "unknown-agent"
+    with pytest.raises(ValueError, match="unknown owner_agent"):
+        gate.ordered(bad_owner)
+
+    same_via_alias = [dict(t) for t in tasks]
+    same_via_alias[0]["owner_agent"] = "architecture"
+    same_via_alias[0]["challenger_agent"] = "architect"
+    with pytest.raises(ValueError, match="challenger_agent"):
+        gate.ordered(same_via_alias)
+
+    same_empty = [dict(t) for t in tasks]
+    same_empty[0]["challenger_agent"] = ""
+    with pytest.raises(ValueError, match="challenger_agent"):
+        gate.ordered(same_empty)
+
+
+def test_enqueue_keeps_disjoint_challenger_on_escalation(gate) -> None:
+    tasks = gate.ordered(gate.read(gate.HERE / "backlog.json"))
+    gate.enqueue(tasks, "Escalation challenger rotation check")
+    [issue] = [t for t in tasks if t["title"] == "Escalation challenger rotation check"]
+    assert issue["owner_agent"] == "remediation-debugger"
+    assert issue["challenger_agent"] == "adversarial-qa"
+
+    # Simulate an assignment where challenger was architect prior to 3rd-retry escalation.
+    issue["challenger_agent"] = "architect"
+    gate.enqueue(tasks, "Escalation challenger rotation check")
+    gate.enqueue(tasks, "Escalation challenger rotation check")
+    assert issue["retries"] == 3
+    assert issue["owner_agent"] == "architecture"
+    assert gate.resolve_agent_id(issue["challenger_agent"]) != "architect"
+    assert gate.ordered(tasks)
+
+
+@pytest.mark.parametrize("verdict", ["VETO", "PENDING", "ESCALATED", "PASS"])
+def test_cold_certification_requires_independent_review(gate, monkeypatch, verdict):
+    monkeypatch.setattr(gate, "git", lambda *args: "" if args[0] == "status" else "abc")
+    monkeypatch.setattr(
+        gate.Run, "cold", lambda self, tmp: self.report.update(checks=[{"passed": True}])
+    )
+    entry = dict(
+        candidate=gate.review_digest(),
+        id="review",
+        builder="architect",
+        challenger="adversarial-qa",
+        status="SIGNED_OFF" if verdict == "PASS" else "CHALLENGED",
+        verdict=verdict,
+        rounds=3,
+        evidence=["pytest: 1 passed"],
+        findings=[],
+    )
+    gate.save(gate.HERE / "challenge_ledger.json", {"entries": [entry]})
+    approved = verdict == "PASS"
+    assert gate.Run("clean-room").execute() == (0 if approved else 1)
+    assert (gate.HERE / "DONE.json").exists() == approved
+    if not approved:
+        assert gate.read(gate.HERE / "backlog.json")[-1]["status"] == "BLOCKED"
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"rounds": True},
+        {"rounds": 2},
+        {"candidate": "stale"},
+        {"evidence": [" "]},
+        {"challenger": "architect"},
+        {"challenger": "architecture"},
+        {"findings": ["unresolved"]},
+        {"verdict": "PENDING"},
+        {"status": "IN_REVIEW"},
+        {"builder": []},
+    ],
+)
+def test_review_rejects_incomplete_approval(gate, changes, monkeypatch):
+    monkeypatch.setattr(gate, "review_digest", lambda: "current")
+    entry = dict(
+        id="review",
+        builder="architect",
+        challenger="adversarial-qa",
+        status="SIGNED_OFF",
+        verdict="PASS",
+        rounds=3,
+        candidate="current",
+        evidence=["pytest: 1 passed"],
+        findings=[],
+    )
+    assert gate.review_issues({"entries": [entry, entry]}, certify=True)
+    assert gate.review_issues({"entries": [entry | changes]}, certify=True)
+
+
+def test_codex_profiles_match_registry(gate):
+    import tomllib
+
+    profiles = HERE.parent / ".codex" / "agents"
+    assert {path.stem for path in profiles.glob("*.toml")} == gate.AGENT_REGISTRY
+    for role in gate.AGENT_REGISTRY:
+        profile = tomllib.loads((profiles / f"{role}.toml").read_text(encoding="utf-8"))
+        assert profile["name"] == role and profile["description"].strip()
+        instructions = profile["developer_instructions"]
+        assert f".autonomy/agents/{role}.md" in instructions
+        assert "As Challenger, stay read-only" in instructions
+        assert "VETO" in instructions and "PENDING" in instructions
+
+
+def test_working_review_allows_pending_but_blocks_veto(gate):
+    entry = dict(
+        id="review",
+        builder="architect",
+        challenger="adversarial-qa",
+        status="IN_REVIEW",
+        verdict="PENDING",
+        rounds=1,
+    )
+    assert not gate.review_issues({"entries": [entry]}, certify=False)
+    entry.update(status="CHALLENGED", verdict="VETO")
+    assert gate.review_issues({"entries": [entry]}, certify=False)
+
+
+def test_digest_cannot_bypass_signoff(gate, monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["gatekeeper", "--check", "signoff", "--review-digest"])
+    with pytest.raises(SystemExit) as exc:
+        gate.main()
+    assert exc.value.code == 2

@@ -86,20 +86,25 @@ def test_workflow_file_syntax() -> None:
     assert "actions/upload-artifact" in content
 
 
-def _extract_spec_hiddenimports(spec_content: str) -> set[str]:
-    """Extract string entries from collected_hiddenimports in DefFileGenerator.spec via AST."""
+def _extract_spec_list(spec_content: str, var_name: str) -> set[str]:
+    """Extract string entries from a top-level list assignment in DefFileGenerator.spec via AST."""
     tree = ast.parse(spec_content, filename=str(SPEC_FILE))
     for node in tree.body:
         if isinstance(node, ast.Assign):
             for target in node.targets:
-                if isinstance(target, ast.Name) and target.id == "collected_hiddenimports":
+                if isinstance(target, ast.Name) and target.id == var_name:
                     if isinstance(node.value, ast.List):
                         return {
                             elt.value
                             for elt in node.value.elts
                             if isinstance(elt, ast.Constant) and isinstance(elt.value, str)
                         }
-    raise AssertionError("collected_hiddenimports list not found in DefFileGenerator.spec")
+    raise AssertionError(f"{var_name} list not found in DefFileGenerator.spec")
+
+
+def _extract_spec_hiddenimports(spec_content: str) -> set[str]:
+    """Extract string entries from collected_hiddenimports in DefFileGenerator.spec via AST."""
+    return _extract_spec_list(spec_content, "collected_hiddenimports")
 
 
 def _discover_runtime_modules(package_root: Path) -> set[str]:
@@ -135,6 +140,24 @@ def test_spec_covers_all_runtime_modules_and_assets() -> None:
     assert "lxml" in content
     assert "pydantic" in content
     assert 'web", "static"' in content or "web/static" in content
+
+
+def test_spec_covers_all_web_modules_in_cli_hiddenimports() -> None:
+    """Verify CLI_WEB_HIDDENIMPORTS covers every runtime module under web/ plus modular targets."""
+    content = SPEC_FILE.read_text(encoding="utf-8")
+    cli_web = _extract_spec_list(content, "CLI_WEB_HIDDENIMPORTS")
+    discovered_web = _discover_runtime_modules(REPO_ROOT / "web")
+    missing_web = sorted(discovered_web - cli_web)
+    assert not missing_web, f"Web modules missing from CLI_WEB_HIDDENIMPORTS: {missing_web}"
+    assert {
+        "web",
+        "web.app",
+        "web.middleware",
+        "web.schemas",
+        "web.sunspec",
+        "web.versions_discovery",
+        "web.wiring_bundle",
+    }.issubset(cli_web)
 
 
 def test_verify_build_cli_smoke_timeout_and_diagnostics(tmp_path: Path, capsys) -> None:

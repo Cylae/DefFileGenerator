@@ -72,16 +72,16 @@ deffilegen validate sma_def.csv --lenient
 deffilegen tag sma_def.csv --category Inverter
 
 # Audit definitions for Modbus address overlaps and tag coherence
-deffilegen audit Definitions/ --strict-overlap
+deffilegen audit production/ --strict-overlap
 
 # Automatically repair and sanitize defective definitions
 deffilegen audit defective.csv --fix -o repaired.csv
 
 # Generate structured technical Markdown and JSON audit reports
-deffilegen report Definitions/ -o AUDIT_REPORT.md --json metrics.json
+deffilegen report production/ -o AUDIT_REPORT.md --json metrics.json
 
 # Train the knowledge base from a directory of definition files
-deffilegen train --dir Definitions/ --summary --export-json knowledge.json
+deffilegen train --dir production/ --summary --export-json knowledge.json
 
 ```
 
@@ -132,8 +132,8 @@ deffilegen generate --template --template-mode definition -o template_definition
 ## 🧪 Quality Gates & Validation Suite
 
 ```bash
-# Run the complete automated test suite with coverage
-uv run pytest --cov=DefFileGenerator --cov=web
+# Run the complete automated test suite with coverage (75% branch floor)
+uv run pytest --cov=DefFileGenerator --cov=web --cov-fail-under=75
 
 # Code formatting and linting
 uv run ruff check .
@@ -143,7 +143,7 @@ uv run ruff format --check .
 uv run mypy DefFileGenerator web
 
 # Security scanning
-uv run bandit -r DefFileGenerator web -ll
+uv run bandit -r DefFileGenerator web scripts -ll
 
 # Packaging verification
 uv build --offline

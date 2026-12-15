@@ -54,7 +54,7 @@ jobs:
           fi
           if [[ -n "$RANGE" ]]; then
             CHANGED=$(git diff --name-only "$RANGE")
-            NON_DOC=$(echo "$CHANGED" | grep -vE '^(docs/[^/]+\.md$|README\.md$|CHANGELOG\.md$|AGENTS\.md$|\.agent/|sources/README\.md$)' || true)
+            NON_DOC=$(echo "$CHANGED" | grep -vE '^(docs/.*\.md$|README\.md$|README\.fr\.md$|CHANGELOG\.md$|PROGRESS\.md$|AGENTS\.md$|\.agent/|\.autonomy/.*\.md$|sources/README\.md$)' || true)
             if [[ -z "$NON_DOC" ]]; then
               echo "Documentation-only push to main; skipping executable build."
               echo "should_build=false" >> "$GITHUB_OUTPUT"
@@ -130,6 +130,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+
+      - name: Require independent review of the tagged tree
+        run: python3 .autonomy/gatekeeper --check signoff
 
       - name: Verify release tag matches package version
         shell: bash

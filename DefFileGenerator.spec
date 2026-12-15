@@ -120,6 +120,16 @@ collected_hiddenimports = [
     "darkdetect",
 ]
 
+CLI_WEB_HIDDENIMPORTS = [
+    "web",
+    "web.app",
+    "web.middleware",
+    "web.schemas",
+    "web.sunspec",
+    "web.versions_discovery",
+    "web.wiring_bundle",
+]
+
 for package_name in packages_to_collect:
     try:
         pkg_datas, pkg_binaries, pkg_hiddenimports = collect_all(package_name)
@@ -200,7 +210,7 @@ if build_target in ("all", "cli"):
             if os.path.isfile(fpath) and fname.lower().endswith(".png"):
                 cli_datas.append((fpath, os.path.join("docs", "images")))
     cli_binaries = list(binaries_dedup)
-    cli_hiddenimports = list(hiddenimports_dedup) + ["web", "web.app"]
+    cli_hiddenimports = list(hiddenimports_dedup) + CLI_WEB_HIDDENIMPORTS
     for web_pkg in ("fastapi", "starlette", "uvicorn", "python_multipart", "multipart"):
         try:
             w_datas, w_binaries, w_hidden = collect_all(web_pkg)

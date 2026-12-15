@@ -27,6 +27,7 @@ The diagram shows the maintenance workflow. CLI generators and manufacturer engi
 | SunSpec PICS relevance evaluation and generation | `DefFileGenerator/sunspec/` |
 | Modbus discovery, retrieval and offline export | `DefFileGenerator/discovery/` and the `discover` CLI command |
 | Catalog validation, consolidation and maintenance | `DefFileGenerator/production_governor.py`, `DefFileGenerator/range_consolidator.py` and `scripts/` |
+| Autonomous Builder <-> Challenger governance | [`.autonomy/CHALLENGE_PROTOCOL.md`](../.autonomy/CHALLENGE_PROTOCOL.md), [`.autonomy/gatekeeper_main.py`](../.autonomy/gatekeeper_main.py), [`.autonomy/challenge_ledger.json`](../.autonomy/challenge_ledger.json) and [agent specs](../.autonomy/agents/roles.md) |
 | Content hashes and version history | `DefFileGenerator/versioning.py` for range ledgers and `DefFileGenerator/version_manager.py` for snapshots |
 
 ## Storage and provenance
@@ -50,5 +51,7 @@ Keep small, intentional sample inputs in `examples/` or `tests/fixtures/`. Tests
 - Review the CSV and INI against the model, register space, scaling, firmware and source evidence before publication. Structural validation addresses the serialized format; [the wiring guide](wiring-guide.md) documents physical deployment rules and field adapters.
 - The [discovery specification](discovery-specification.md) documents the offline scaffold, constraints, and roadmap in `DefFileGenerator/discovery/`.
 - `python scripts/dev_actions.py repo-hygiene` checks the repository's tracked files against its source deduplication, artifact, size, and test rules. The pre-commit hook uses `--staged` to check the versions selected for the commit. [Pre-commit hook](../.githooks/pre-commit)
+- `python scripts/dev_actions.py governance-audit` verifies the permanent Builder <-> Challenger protocol, 8-agent specs, `owner_agent != challenger_agent` separation, `DefFileGenerator.spec` module coverage, and `REQUIRED_WHEEL_FILES` parity across packaging scripts and CI.
+- `python scripts/dev_actions.py docs-audit` verifies zero personal workstation paths and zero broken local/anchor Markdown links.
 
-Tests live under [`tests/`](../tests/). CI runs lint, formatting, type checks, catalog integrity, security scans, and the test suite. [CI workflows guide](ci-workflows.md) · [CI workflow](../.github/workflows/ci.yml)
+Tests live under [`tests/`](../tests/). CI runs lint, formatting, type checks, catalog integrity, governance and documentation audits, security scans, and the test suite (`>= 75%` branch coverage). [CI workflows guide](ci-workflows.md) · [CI workflow](../.github/workflows/ci.yml)

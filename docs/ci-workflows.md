@@ -8,10 +8,10 @@ DefFileGenerator runs **9 specialized GitHub Actions workflows** backed by one u
 
 | Workflow | File | Triggers | What It Verifies / Produces |
 |---|---|---|---|
-| **CI** | [`ci.yml`](../.github/workflows/ci.yml) | Push & PR to `main` | Python `3.11` / `3.12` / `3.13` Ubuntu matrix + Windows smoke: Ruff lint/format, Mypy, Bandit, CLI zero-warning startup, Production 5 Pillars, Web DOM parity, JS frontend contracts, wheel isolation smoke, full pytest + branch coverage (`>=70%`). |
-| **Catalog, Sources & Docs Integrity** | [`catalog-integrity.yml`](../.github/workflows/catalog-integrity.yml) | Push/PR on catalog/docs/scripts, weekly Mon `04:00 UTC`, manual | Validates production CSV/INI pairs, archived source hashes, checked-in wiring plates, FoxESS/X7 layouts, catalog metadata, and documentation paths. |
+| **CI** | [`ci.yml`](../.github/workflows/ci.yml) | Push & PR to `main` | Python `3.11` / `3.12` / `3.13` Ubuntu matrix + Windows smoke: Ruff lint/format, Mypy, Bandit, CLI zero-warning startup, `repo-hygiene`, `docs-audit`, `governance-audit`, Production 5 Pillars, Web DOM parity, JS frontend contracts, wheel isolation smoke, full pytest + branch coverage (`>=75%`). |
+| **Catalog, Sources & Docs Integrity** | [`catalog-integrity.yml`](../.github/workflows/catalog-integrity.yml) | Push/PR on catalog/docs/scripts/autonomy, weekly Mon `04:00 UTC`, manual | Validates production CSV/INI pairs, archived source hashes, checked-in wiring plates, FoxESS/X7 layouts, catalog metadata, and documentation paths. |
 | **Security, CodeQL & Supply Chain** | [`security-and-codeql.yml`](../.github/workflows/security-and-codeql.yml) | Push/PR on code/deps/workflows, weekly Mon `05:00 UTC`, manual | `uv lock --check --offline`, Bandit (`DefFileGenerator`, `web`, `scripts`), `pip-audit` dependency CVE scan, workflow security hygiene guard, and GitHub CodeQL analysis (`python` & `javascript-typescript`). |
-| **PR Impact & Governance Check** | [`pr-assistant.yml`](../.github/workflows/pr-assistant.yml) | PR opened/synchronized/reopened on `main` | Classifies touched domains, verifies `_version.py` ↔ `pyproject.toml` parity, checks companion `.ini` + `sources/README.md` when `production/` CSVs change, and writes a structured Job Summary. |
+| **PR Impact & Governance Check** | [`pr-assistant.yml`](../.github/workflows/pr-assistant.yml) | PR opened/synchronized/reopened on `main` | Classifies touched domains, verifies `_version.py` <-> `pyproject.toml` parity, verifies companion `.ini` existence (`WebdynSun/<stem>.ini`) when `production/` CSVs change, and writes a structured Job Summary. |
 | **On-Demand Catalog & Atlas Maintenance** | [`catalog-maintenance.yml`](../.github/workflows/catalog-maintenance.yml) | Manual (`workflow_dispatch`) | Runs `audit-and-duplicates-report`, `refresh-catalog`, or `refresh-wiring`. Uploads reports and generated range diagrams as workflow artifacts. A catalog refresh on `main` can optionally open a PR with the regenerated indexes (`open_pr=true`). |
 | **Stress, Fuzz & Performance Benchmarks** | [`performance-and-stress.yml`](../.github/workflows/performance-and-stress.yml) | Weekly Sun `03:00 UTC`, manual (`quick`/`full`) | Runs torture, gigantic (5,000-row), and synthetic stress batteries + `SemanticValidator` (1k & 4k) and 5-Pillar peak-memory benchmarks + Dyness definition & core optimization tests. |
 | **Release Candidate & Version Bump** | [`release-prepare.yml`](../.github/workflows/release-prepare.yml) | Manual (`workflow_dispatch`) | Validates SemVer, optionally bumps version across `_version.py` & `pyproject.toml`, builds wheel + sdist + `SHA256SUMS.txt`, runs packaging/regression checks, uploads artifacts, and optionally opens `release/vX.Y.Z` PR. |
@@ -45,6 +45,9 @@ Run any CI or maintenance action locally with one command:
 
 # Verify 0 personal paths and 0 broken local Markdown links
 .\.venv\Scripts\python.exe scripts/dev_actions.py docs-audit
+
+# Verify Builder <-> Challenger governance, agent specs, backlog, ledger, spec & wheel SSOT
+.\.venv\Scripts\python.exe scripts/dev_actions.py governance-audit
 
 # Security scan (Bandit + pip check + GitHub workflow security guard)
 .\.venv\Scripts\python.exe scripts/dev_actions.py security

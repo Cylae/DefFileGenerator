@@ -21,6 +21,40 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 VERIFY = ".agent/skills/verification-and-e2e/scripts/verify_all.py"
 COLD = "python .autonomy/gatekeeper --clean-room"
+AGENT_REGISTRY: frozenset[str] = frozenset(
+    {
+        "archaeologist",
+        "architect",
+        "parser-pipeline",
+        "modbus-validator",
+        "cli-web-ux",
+        "virtual-lab",
+        "adversarial-qa",
+        "remediation-debugger",
+    }
+)
+LEGACY_AGENT_ALIASES: dict[str, str] = {
+    "archaeology": "archaeologist",
+    "architecture": "architect",
+    "parser": "parser-pipeline",
+    "modbus": "modbus-validator",
+    "domain": "modbus-validator",
+    "cli": "cli-web-ux",
+    "web": "cli-web-ux",
+    "lab": "virtual-lab",
+    "qa": "adversarial-qa",
+    "remediation": "remediation-debugger",
+}
+DEFAULT_CHALLENGER: dict[str, str] = {
+    "archaeologist": "architect",
+    "architect": "adversarial-qa",
+    "parser-pipeline": "adversarial-qa",
+    "modbus-validator": "virtual-lab",
+    "cli-web-ux": "adversarial-qa",
+    "virtual-lab": "modbus-validator",
+    "adversarial-qa": "architect",
+    "remediation-debugger": "adversarial-qa",
+}
 SUITES = {
     "inventory": "test_project_layout",
     "control": "test_gatekeeper",
@@ -76,6 +110,10 @@ def read(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def resolve_agent_id(agent_id: str) -> str:
+    return LEGACY_AGENT_ALIASES.get(agent_id, agent_id)
+
+
 def ordered(tasks: list[JSON]) -> list[JSON]:
     by_id = {task["id"]: task for task in tasks}
     if len(by_id) != len(tasks) or "release" not in by_id:
@@ -85,11 +123,20 @@ def ordered(tasks: list[JSON]) -> list[JSON]:
     ):
         raise ValueError("Release dependencies must include every task")
     for task in tasks:
+        owner = task.get("owner_agent")
+        challenger = task.get("challenger_agent")
+        if not isinstance(owner, str) or resolve_agent_id(owner) not in AGENT_REGISTRY:
+            raise ValueError(f"Invalid task {task['id']}: unknown owner_agent")
+        if (
+            not isinstance(challenger, str)
+            or resolve_agent_id(challenger) not in AGENT_REGISTRY
+            or resolve_agent_id(challenger) == resolve_agent_id(owner)
+        ):
+            raise ValueError(f"Invalid task {task['id']}: missing or conflicting challenger_agent")
         if (
             not re.fullmatch(r"[a-z0-9-]+", task["id"])
             or (task["id"] not in SUITES and not re.fullmatch(r"repair-[0-9a-f]{12}", task["id"]))
             or task["acceptance_cmd"] != COLD
-            or not task["owner_agent"]
             or not task["title"]
             or task["status"] not in {"PENDING", "IN_PROGRESS", "BLOCKED", "FAILED", "VERIFIED"}
             or type(task["retries"]) is not int
@@ -110,7 +157,8 @@ def enqueue(tasks: list[JSON], finding: str) -> None:
             id=key,
             title=finding[:240],
             depends_on=[],
-            owner_agent="remediation",
+            owner_agent="remediation-debugger",
+            challenger_agent=DEFAULT_CHALLENGER["remediation-debugger"],
             acceptance_cmd=COLD,
             retries=0,
         )
@@ -120,10 +168,71 @@ def enqueue(tasks: list[JSON], finding: str) -> None:
     task["status"] = "FAILED"
     if task["retries"] >= 3:
         task["owner_agent"] = "architecture"
+    canonical_owner = resolve_agent_id(str(task["owner_agent"]))
+    current_challenger = task.get("challenger_agent")
+    if (
+        not isinstance(current_challenger, str)
+        or not current_challenger
+        or resolve_agent_id(current_challenger) not in AGENT_REGISTRY
+        or resolve_agent_id(current_challenger) == canonical_owner
+    ):
+        task["challenger_agent"] = DEFAULT_CHALLENGER[canonical_owner]
 
 
 def git(*args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=ROOT, timeout=30, text=True).strip()
+
+
+def review_digest() -> str:
+    """Bind approvals to tracked content while allowing the ledger itself to change."""
+    tree = git("-c", "core.quotePath=true", "ls-tree", "-r", "HEAD")
+    lines = [
+        line for line in tree.splitlines() if not line.endswith("\t.autonomy/challenge_ledger.json")
+    ]
+    return hashlib.sha256("\n".join(lines).encode()).hexdigest()
+
+
+def review_issues(ledger: Any, *, certify: bool) -> list[str]:
+    entries = ledger.get("entries") if isinstance(ledger, dict) else None
+    if not isinstance(entries, list) or not entries:
+        return ["Missing challenge entries"]
+    digest = review_digest() if certify else None
+    seen: set[str] = set()
+    issues = []
+    for entry in entries:
+        key = entry.get("id") if isinstance(entry, dict) else None
+        if not isinstance(key, str) or not key.strip() or key in seen:
+            issues.append("Missing or duplicate review ID")
+            continue
+        seen.add(key)
+        pair = [entry.get(field) for field in ("builder", "challenger")]
+        if (
+            not all(isinstance(role, str) and role in AGENT_REGISTRY for role in pair)
+            or pair[0] == pair[1]
+        ):
+            issues.append(f"{key}: invalid review pair")
+        status, verdict = entry.get("status"), entry.get("verdict")
+        signed = status == "SIGNED_OFF" and verdict == "PASS"
+        if verdict in ("VETO", "ESCALATED") or (
+            not signed and (certify or status == "SIGNED_OFF" or verdict == "PASS")
+        ):
+            issues.append(f"{key}: review blocked ({status}/{verdict})")
+        rounds = entry.get("rounds")
+        evidence = entry.get("evidence")
+        if type(rounds) is not int or rounds < (3 if signed else 0):
+            issues.append(f"{key}: invalid review rounds")
+        if signed:
+            if (
+                not isinstance(evidence, list)
+                or not evidence
+                or not all(isinstance(item, str) and item.strip() for item in evidence)
+            ):
+                issues.append(f"{key}: missing review evidence")
+            if entry.get("findings") != []:
+                issues.append(f"{key}: unresolved findings")
+            if certify and entry.get("candidate") != digest:
+                issues.append(f"{key}: stale or missing candidate digest")
+    return issues
 
 
 class Run:
@@ -269,6 +378,7 @@ class Run:
             tmp,
         )
         self.step("Documentation", [python, "scripts/dev_actions.py", "docs-audit"])
+        self.step("Governance audit", [python, "scripts/dev_actions.py", "governance-audit"])
         self.step(
             "Gatekeeper lint",
             [
@@ -294,7 +404,7 @@ class Run:
         for suite in sorted(set(SUITES.values())):
             if not checks["suites"].get(suite):
                 self.failures.append(f"No passing tests from {suite}")
-        if not checks["coverage"].get("num_branches") or checks["coverage"]["percent_covered"] < 70:
+        if not checks["coverage"].get("num_branches") or checks["coverage"]["percent_covered"] < 75:
             self.failures.append("Branch coverage missing or below floor")
 
     def execute(self) -> int:
@@ -303,7 +413,13 @@ class Run:
         self.report.update(commit=git("rev-parse", "HEAD"), branch=git("branch", "--show-current"))
         self.checkpoint()
         try:
-            if self.mode == "staged":
+            if self.mode == "check" and self.check == "signoff":
+                if git("status", "--porcelain"):
+                    raise ValueError("Commit the review candidate first")
+                self.failures.extend(
+                    review_issues(read(HERE / "challenge_ledger.json"), certify=True)
+                )
+            elif self.mode == "staged":
                 self.step(
                     "Index hygiene",
                     [sys.executable, "scripts/dev_actions.py", "repo-hygiene", "--staged"],
@@ -378,13 +494,22 @@ class Run:
                             "tests/virtual_lab/test_closed_loop.py",
                         ],
                     )
+                elif self.check == "governance":
+                    self.step(
+                        "Governance audit",
+                        [sys.executable, "scripts/dev_actions.py", "governance-audit"],
+                    )
                 else:
                     raise ValueError(f"Unsupported check target: {self.check}")
             else:
                 if git("status", "--porcelain"):
                     raise ValueError("Commit the candidate before cold verification")
-                with tempfile.TemporaryDirectory(prefix="dfg_") as folder:
-                    self.cold(Path(folder))
+                self.failures.extend(
+                    review_issues(read(HERE / "challenge_ledger.json"), certify=True)
+                )
+                if not self.failures:
+                    with tempfile.TemporaryDirectory(prefix="dfg_") as folder:
+                        self.cold(Path(folder))
                 if not self.failures and not self.report.get("checks"):
                     self.failures.append("Missing full gate evidence")
                 if (
@@ -411,7 +536,7 @@ class Run:
                     task["status"] = "VERIFIED"
                     if task["id"] in SUITES:
                         task["evidence"] = SUITES[task["id"]]
-                elif task["id"] == "release":
+                elif task["id"] == "release" or task["status"] == "VERIFIED":
                     task["status"] = "BLOCKED"
             state.update(
                 phase=self.report["status"],
@@ -425,6 +550,7 @@ class Run:
                 save(HERE / "DONE.json", self.report)
         print(f"{self.report['status']}  {self.log}")
         if self.failures:
+            print(*self.failures, sep="\n", file=sys.stderr)
             with self.log.open("rb") as stream:
                 stream.seek(max(0, self.log.stat().st_size - 4000))
                 print(stream.read().decode("utf-8", errors="replace"))
@@ -434,14 +560,20 @@ class Run:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--review-digest", action="store_true", help="Print the committed review candidate digest"
+    )
     for flag in ("staged", "quick", "full", "clean-room"):
         mode.add_argument("--" + flag, dest="mode", action="store_const", const=flag)
     mode.add_argument(
         "--check",
-        choices=("audit-artifacts", "sandbox", "security-fuzz"),
-        help="Run a targeted hygiene, sandbox, or security-fuzz gatekeeper check.",
+        choices=("audit-artifacts", "sandbox", "security-fuzz", "governance", "signoff"),
+        help="Run a targeted hygiene, sandbox, security-fuzz, or governance gatekeeper check.",
     )
     args = parser.parse_args()
+    if args.review_digest:
+        print(review_digest())
+        return 0
     run_mode = "check" if args.check else (args.mode or "clean-room")
     with (HERE / "gatekeeper.lock").open("a+b") as lock:
         if os.name == "nt":

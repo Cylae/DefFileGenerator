@@ -29,4 +29,4 @@ Le fichier JSON contient le résultat de la commande et les événements par lig
 
 Les documents d’origine sont dans `sources/`. Les définitions publiées et leurs historiques sont dans `production/<fabricant>/<gamme>/`. Les sorties de travail restent dans `generated_definitions/` ou un dossier temporaire. Le code de conversion est dans `DefFileGenerator/`, le serveur dans `web/`, les routines dans `scripts/` et les tests dans `tests/`.
 
-Pour contribuer, lisez le [guide de développement](docs/fr/development.md) et la [procédure de vérification](docs/verification.md). Le laboratoire utilise des données synthétiques et la boucle locale.
+Pour contribuer, lisez le [guide de développement](docs/fr/development.md), la [procédure de vérification](docs/verification.md) et le [protocole Builder <-> Challenger](.autonomy/CHALLENGE_PROTOCOL.md) (`python scripts/dev_actions.py governance-audit`). Le laboratoire utilise des données synthétiques et la boucle locale.

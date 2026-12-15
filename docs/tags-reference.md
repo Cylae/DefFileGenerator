@@ -233,19 +233,19 @@ When parsing or upgrading older definition files, `DefFileGenerator` automatical
 
 ```bash
 # Enrich an existing definition CSV with inferred SunPM tags
-deffilegen tag Definitions/INV_GoodWe_SMT_Series.csv -o enriched.csv
+deffilegen tag production/GoodWe/SMT/WebdynSunPM/INV_GoodWe_SMT_Generic.csv -o enriched.csv
 
 # Audit a definition file for address overlaps, invalid tags, and unit mismatches
-deffilegen audit Definitions/INV_CyberPower_GENERIC.csv --strict-overlap
+deffilegen audit production/CyberPower/GENERIC/WebdynSunPM/INV_CyberPower_GENERIC_Generic.csv --strict-overlap
 
 # Batch audit all definitions in a directory
-deffilegen audit Definitions/
+deffilegen audit production/
 
 # Automatically repair legacy tags, infer missing tags, and eliminate duplicates
 deffilegen audit defective_definition.csv --fix -o repaired_definition.csv
 
 # Train semantic knowledge base from definition datasets
-deffilegen train --dir Definitions/ --summary --export-json dataset_knowledge.json
+deffilegen train --dir production/ --summary --export-json dataset_knowledge.json
 ```
 
 ### Python API
@@ -269,13 +269,16 @@ canonical = normalize_tag_to_sunpm("RealPower")
 # Returns: "P_AC"
 
 # 3. Train knowledge base dynamically from definition files
-knowledge = train_knowledge_from_definitions("Definitions")
+knowledge = train_knowledge_from_definitions("production")
 print(
     f"Mined {knowledge.total_registers_mined} registers across {knowledge.total_definitions_mined} files"
 )
 
 # 4. Audit definition file
-report = audit_definition_file("Definitions/INV_CyberPower_GENERIC.csv", strict_overlap=True)
+report = audit_definition_file(
+    "production/CyberPower/GENERIC/WebdynSunPM/INV_CyberPower_GENERIC_Generic.csv",
+    strict_overlap=True,
+)
 if report.is_valid:
     print("Zero errors detected!")
 
