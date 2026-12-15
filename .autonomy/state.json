@@ -1,7 +1,7 @@
 {
-  "phase": "EXECUTED_PASS",
+  "phase": "EXECUTED_FAIL",
   "branch": "autonomy/hardening-evolution-v2",
-  "commit": "9562839c6d82368e75746b07caae4e37aafa93f0",
+  "commit": "548269efc0b836ac6e39a75729ea45b4467788a3",
   "assignments": {
     "web": "wt/auto-web",
     "modbus": "wt/auto-modbus",
@@ -21,10 +21,15 @@
   ],
   "retries": {
     "repair-cc5d3599b34f": 1,
-    "repair-8641a770a8ce": 1,
+    "repair-8641a770a8ce": 2,
     "repair-f43d5af4e69d": 1,
-    "repair-900faa87d604": 1,
+    "repair-900faa87d604": 2,
     "repair-f606ca48241e": 1,
-    "repair-7bc2f17a8bbf": 1
+    "repair-7bc2f17a8bbf": 1,
+    "repair-afa0279a67d7": 1,
+    "repair-00e992338448": 1,
+    "repair-8a84d300da07": 1,
+    "repair-f92ce4b4f789": 1,
+    "repair-9a0a13604e2d": 1
   }
 }

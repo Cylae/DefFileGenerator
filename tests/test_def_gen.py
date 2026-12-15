@@ -725,3 +725,17 @@ def test_normalize_type_handles_32bit_fp_and_ascii_bytes():
     assert Generator.normalize_type("32 bit FP") == "F32"
     assert Generator.normalize_type("64 bit FP") == "F64"
     assert Generator.normalize_type("ASCII (8 bytes)") == "STR8"
+
+
+def test_placeholder_units_strip_before_csv_sanitization():
+    gen = Generator()
+    rows = list(
+        gen.process_rows(
+            [
+                {"Address": "100", "Name": "Reg1", "Type": "U16", "Unit": "-"},
+                {"Address": "101", "Name": "Reg2", "Type": "U16", "Unit": "N/A"},
+                {"Address": "102", "Name": "Reg3", "Type": "U16", "Unit": "--"},
+            ]
+        )
+    )
+    assert [r["Unit"] for r in rows] == ["", "", ""]

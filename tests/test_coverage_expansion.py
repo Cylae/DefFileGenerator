@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from DefFileGenerator.extractor import Extractor, peek_generator
+from DefFileGenerator.extractor import ExtractionError, Extractor, peek_generator
 from DefFileGenerator.main import (
     _perform_extraction,
     extract_command,
@@ -92,7 +92,8 @@ class TestExtractorEdgeCases(unittest.TestCase):
             extractor = Extractor()
             tables = list(extractor.extract_from_csv(tmp_path))
             self.assertEqual(len(tables), 1)
-            self.assertEqual(list(tables[0]), [])
+            with self.assertRaises(ExtractionError):
+                list(tables[0])
         finally:
             if os.path.exists(tmp_path):
                 os.remove(tmp_path)

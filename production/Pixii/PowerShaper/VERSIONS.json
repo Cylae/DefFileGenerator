@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Pixii",
   "range": "PowerShaper",
-  "updated_at": "2026-12-15T04:44:13+00:00",
+  "updated_at": "2026-12-15T05:04:13+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/BAT_Pixii_PowerShaper_Generic.csv": {
       "file": "WebdynSunPM/BAT_Pixii_PowerShaper_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "ca4da91983d3248b96bb3eeabcbc644cf9760f38836c3c33a134750f91ee643e",
-      "size_bytes": 26638,
+      "version": "1.0.3",
+      "sha256": "ee0cfc74bdbee558ba60bbd6ad1d17d19aa6f73c85f955ca682fd900805a6669",
+      "size_bytes": 26586,
       "register_count": 387,
-      "updated_at": "2026-12-15T04:44:13+00:00",
+      "updated_at": "2026-12-15T05:04:13+00:00",
       "sources": [],
       "history": [
         {
@@ -30,17 +30,33 @@
           "register_count": 387,
           "updated_at": "2026-12-15T04:44:13+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "e1a1016084650ec557ccb67235f14c1b4da5949667174b078eee320b913a20ec",
+          "size_bytes": 28087,
+          "register_count": 407,
+          "updated_at": "2026-12-15T05:04:13+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "ee0cfc74bdbee558ba60bbd6ad1d17d19aa6f73c85f955ca682fd900805a6669",
+          "size_bytes": 26586,
+          "register_count": 387,
+          "updated_at": "2026-12-15T05:04:13+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/BAT_Pixii_PowerShaper_Generic.ini": {
       "file": "WebdynSun/BAT_Pixii_PowerShaper_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "ea6bb44a1dd8b9bfe049564941a4f71678c974e56e59820b259c5fbfb29995d9",
-      "size_bytes": 26847,
+      "version": "1.0.1",
+      "sha256": "b8431f17a6db177d01e80bb1c6ec99d64e17c26edaa7e19db5819c37201f51ce",
+      "size_bytes": 26795,
       "register_count": 387,
-      "updated_at": "2026-12-15T04:44:13+00:00",
+      "updated_at": "2026-12-15T05:04:13+00:00",
       "sources": [],
       "history": [
         {
@@ -49,6 +65,14 @@
           "size_bytes": 26847,
           "register_count": 387,
           "updated_at": "2026-12-15T04:44:13+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "b8431f17a6db177d01e80bb1c6ec99d64e17c26edaa7e19db5819c37201f51ce",
+          "size_bytes": 26795,
+          "register_count": 387,
+          "updated_at": "2026-12-15T05:04:13+00:00",
           "sources": []
         }
       ]

@@ -42,6 +42,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException  # noqa
 from starlette.formparsers import MultiPartException  # noqa: E402
 from starlette.types import ASGIApp, Message, Receive, Scope, Send  # noqa: E402
 
+from DefFileGenerator import version_manager as _version_manager  # noqa: E402
 from DefFileGenerator._version import __version__  # noqa: E402
 from DefFileGenerator.def_gen import (  # noqa: E402
     Generator,
@@ -55,7 +56,6 @@ from DefFileGenerator.extractor import Extractor  # noqa: E402
 from DefFileGenerator.io_utils import definition_preview, iter_definition_csvs  # noqa: E402
 from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
 from DefFileGenerator.sunspec import SunSpecGenerationResult  # noqa: E402
-from DefFileGenerator.version_manager import DefinitionVersionControl  # noqa: E402
 from web.sunspec import SunSpecGenerateRequest  # noqa: E402
 
 logger = logging.getLogger("DefFileGenerator.web")
@@ -2407,8 +2407,8 @@ def _validate_commit_id(commit_id: str) -> str:
     return commit_id
 
 
-def _get_version_control() -> DefinitionVersionControl:
-    return DefinitionVersionControl(repo_root=_WORKSPACE_ROOT)
+def _get_version_control() -> _version_manager.DefinitionVersionControl:
+    return _version_manager.DefinitionVersionControl(repo_root=_WORKSPACE_ROOT)
 
 
 @app.get("/api/versions")

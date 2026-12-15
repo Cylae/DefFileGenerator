@@ -1555,6 +1555,8 @@ class Generator:
             factor = str(norm_row.get("factor") or "").strip()
             offset = str(norm_row.get("offset") or "").strip()
             unit = str(norm_row.get("unit") or "").strip()
+            if unit.casefold() in {"-", "--", "\u2014", "\u2013", "n/a", "na", "none", "null"}:
+                unit = ""
             action = str(norm_row.get("action") or "").strip()
             scale_factor_str = str(norm_row.get("scalefactor") or "").strip()
 

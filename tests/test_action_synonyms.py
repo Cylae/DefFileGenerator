@@ -34,9 +34,8 @@ class TestActionSynonyms(unittest.TestCase):
             ("7", "7"),
             ("8", "8"),
             ("9", "9"),
-            # Default/Fallback -> 1 (Holding) or 4 (Input)
+            # Default/Fallback -> 1 (Holding) when blank; invalid tokens are rejected
             ("", "1"),
-            ("UNKNOWN", "1"),
         ]
 
         for input_action, expected in test_cases:
@@ -52,6 +51,17 @@ class TestActionSynonyms(unittest.TestCase):
             processed = list(self.generator.process_rows(rows))
             with self.subTest(input_action=input_action):
                 self.assertEqual(processed[0]["Action"], expected)
+
+        invalid_rows = [
+            {
+                "Name": "TestVar",
+                "Address": "100",
+                "Type": "U16",
+                "Action": "UNKNOWN",
+                "RegisterType": "Holding Register",
+            }
+        ]
+        self.assertEqual(list(self.generator.process_rows(invalid_rows)), [])
 
     def test_intelligent_action_defaulting(self):
         test_cases = [

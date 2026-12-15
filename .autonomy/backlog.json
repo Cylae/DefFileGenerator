@@ -24,8 +24,8 @@
     "depends_on": [],
     "owner_agent": "remediation",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
-    "retries": 1,
-    "status": "VERIFIED"
+    "retries": 2,
+    "status": "FAILED"
   },
   {
     "id": "repair-f43d5af4e69d",
@@ -42,8 +42,8 @@
     "depends_on": [],
     "owner_agent": "remediation",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
-    "retries": 1,
-    "status": "VERIFIED"
+    "retries": 2,
+    "status": "FAILED"
   },
   {
     "id": "repair-f606ca48241e",
@@ -62,6 +62,51 @@
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 1,
     "status": "VERIFIED"
+  },
+  {
+    "id": "repair-afa0279a67d7",
+    "title": "test_action_synonyms::test_action_normalization_extended",
+    "depends_on": [],
+    "owner_agent": "remediation",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 1,
+    "status": "FAILED"
+  },
+  {
+    "id": "repair-00e992338448",
+    "title": "test_audit_wave2_regressions::test_production_catalog_zero_encoding_quote_and_semantic_defects",
+    "depends_on": [],
+    "owner_agent": "remediation",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 1,
+    "status": "FAILED"
+  },
+  {
+    "id": "repair-8a84d300da07",
+    "title": "test_coverage_expansion::test_extractor_csv_unicode_error",
+    "depends_on": [],
+    "owner_agent": "remediation",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 1,
+    "status": "FAILED"
+  },
+  {
+    "id": "repair-f92ce4b4f789",
+    "title": "test_web_complete_lifecycle::test_versions_endpoints_lifecycle",
+    "depends_on": [],
+    "owner_agent": "remediation",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 1,
+    "status": "FAILED"
+  },
+  {
+    "id": "repair-9a0a13604e2d",
+    "title": "test_web_wiring_and_bundle::test_library_wiring_endpoint_returns_matching_plates_and_handles_local_ranges",
+    "depends_on": [],
+    "owner_agent": "remediation",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 1,
+    "status": "FAILED"
   },
   {
     "id": "control",
@@ -389,12 +434,17 @@
       "repair-f606ca48241e",
       "repair-7bc2f17a8bbf",
       "virtual-lab",
-      "fuzz-corpus"
+      "fuzz-corpus",
+      "repair-afa0279a67d7",
+      "repair-00e992338448",
+      "repair-8a84d300da07",
+      "repair-f92ce4b4f789",
+      "repair-9a0a13604e2d"
     ],
     "owner_agent": "qa",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_gatekeeper"
   }
 ]

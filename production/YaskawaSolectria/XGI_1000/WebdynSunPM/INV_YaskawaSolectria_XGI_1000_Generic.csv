@@ -28,46 +28,46 @@ Modbus;Inverter;YaskawaSolectria;XGI_1000;;;;;;;
 27;3;40044;U16;;Inverter version;inverter_version;1.000000;0.000000;;1
 28;3;40052;U16;;Inverter serial number;inverter_serial_number;1.000000;0.000000;;1
 29;3;40068;U16;;Modbus device address;modbus_device_address;1.000000;0.000000;;1
-30;3;40070;U16;;uint16;uint16;1.000000;0.000000;'-;1
-31;3;40071;U16;;uint16;uint16_1;1.000000;0.000000;'-;1
+30;3;40070;U16;;uint16;uint16;1.000000;0.000000;;1
+31;3;40071;U16;;uint16;uint16_1;1.000000;0.000000;;1
 32;3;40072;U16;;uint16;uint16_2;1.000000;0.000000;A;1
 33;3;40073;U16;;uint16;uint16_3;1.000000;0.000000;A;1
 34;3;40074;U16;;uint16;uint16_4;1.000000;0.000000;A;1
 35;3;40075;U16;;uint16;uint16_5;1.000000;0.000000;A;1
-36;3;40076;U16;;uint16;uint16_6;1.000000;0.000000;'-;1
+36;3;40076;U16;;uint16;uint16_6;1.000000;0.000000;;1
 37;3;40077;U16;;uint16;uint16_7;1.000000;0.000000;V;1
 38;3;40078;U16;;uint16;uint16_8;1.000000;0.000000;V;1
 39;3;40079;U16;;uint16;uint16_9;1.000000;0.000000;V;1
 40;3;40080;U16;;uint16;uint16_10;1.000000;0.000000;V;1
 41;3;40081;U16;;uint16;uint16_11;1.000000;0.000000;V;1
 42;3;40082;U16;;uint16;uint16_12;1.000000;0.000000;V;1
-43;3;40083;U16;;uint16;uint16_13;1.000000;0.000000;'-;1
+43;3;40083;U16;;uint16;uint16_13;1.000000;0.000000;;1
 44;3;40084;U16;;uint16;uint16_14;1.000000;0.000000;W;1
-45;3;40085;U16;;uint16;uint16_15;1.000000;0.000000;'-;1
+45;3;40085;U16;;uint16;uint16_15;1.000000;0.000000;;1
 46;3;40086;U16;;uint16;uint16_16;1.000000;0.000000;Hz;1
-47;3;40087;U16;;uint16;uint16_17;1.000000;0.000000;'-;1
+47;3;40087;U16;;uint16;uint16_17;1.000000;0.000000;;1
 48;3;40088;U16;;uint16;uint16_18;1.000000;0.000000;VA;1
-49;3;40089;U16;;uint16;uint16_19;1.000000;0.000000;'-;1
+49;3;40089;U16;;uint16;uint16_19;1.000000;0.000000;;1
 50;3;40090;U16;;uint16;uint16_20;1.000000;0.000000;VAr;1
-51;3;40091;U16;;uint16;uint16_21;1.000000;0.000000;'-;1
+51;3;40091;U16;;uint16;uint16_21;1.000000;0.000000;;1
 52;3;40092;U16;;uint16;uint16_22;1.000000;0.000000;PF;1
-53;3;40093;U16;;uint16;uint16_23;1.000000;0.000000;'-;1
+53;3;40093;U16;;uint16;uint16_23;1.000000;0.000000;;1
 54;3;40094;U16;;uint16;uint16_24;1.000000;0.000000;Wh;1
-55;3;40096;U16;;uint16;uint16_25;1.000000;0.000000;'-;1
+55;3;40096;U16;;uint16;uint16_25;1.000000;0.000000;;1
 56;3;40097;U16;;uint16;uint16_26;1.000000;0.000000;DCA;1
-57;3;40098;U16;;uint16;uint16_27;1.000000;0.000000;'-;1
+57;3;40098;U16;;uint16;uint16_27;1.000000;0.000000;;1
 58;3;40099;U16;;uint16;uint16_28;1.000000;0.000000;DCV;1
-59;3;40100;U16;;uint16;uint16_29;1.000000;0.000000;'-;1
+59;3;40100;U16;;uint16;uint16_29;1.000000;0.000000;;1
 60;3;40101;U16;;uint16;uint16_30;1.000000;0.000000;DCW;1
-61;3;40102;U16;;uint16;uint16_31;1.000000;0.000000;'-;1
-62;3;40103;U16;;'-;var;1.000000;0.000000;'-;1
+61;3;40102;U16;;uint16;uint16_31;1.000000;0.000000;;1
+62;3;40103;U16;;'-;var;1.000000;0.000000;;1
 63;3;40106;U16;;uint16;uint16_32;1.000000;0.000000;C;1
-64;3;40107;U16;;uint16;uint16_33;1.000000;0.000000;'-;1
-65;3;40108;U16;;enum16;enum16;1.000000;0.000000;'-;1
+64;3;40107;U16;;uint16;uint16_33;1.000000;0.000000;;1
+65;3;40108;U16;;enum16;enum16;1.000000;0.000000;;1
 66;3;40109;U16;;enum16;enum16_1;1.000000;0.000000;;1
-67;3;40110;U16;;bitfield32;bitfield32;1.000000;0.000000;'-;1
-68;3;40112;U16;;'-;var_1;1.000000;0.000000;'-;1
-69;3;40114;U16;;bitfield32;bitfield32_1;1.000000;0.000000;'-;1
+67;3;40110;U16;;bitfield32;bitfield32;1.000000;0.000000;;1
+68;3;40112;U16;;'-;var_1;1.000000;0.000000;;1
+69;3;40114;U16;;bitfield32;bitfield32_1;1.000000;0.000000;;1
 70;3;40116;U32;;EvtVnd2;evtvnd2;1.000000;0.000000;;1
 71;3;40118;U32;;EvtVnd3;evtvnd3;1.000000;0.000000;;1
 72;3;0;U16;;Ground fault;ground_fault;1.000000;0.000000;;1
@@ -117,8 +117,8 @@ Modbus;Inverter;YaskawaSolectria;XGI_1000;;;;;;;
 116;3;31;U16;;Invalid configuration request;invalid_configuration_request;1.000000;0.000000;;1
 117;3;1;U16;;Power derating – temperature;power_derating_temperature;1.000000;0.000000;;1
 118;3;2;U16;;Power derating – customer command;power_derating_customer_command;1.000000;0.000000;;1
-119;3;40122;U16;;uint16;uint16_34;1.000000;0.000000;'-;1
-120;3;40123;U16;;uint16;uint16_35;1.000000;0.000000;'-;1
+119;3;40122;U16;;uint16;uint16_34;1.000000;0.000000;;1
+120;3;40123;U16;;uint16;uint16_35;1.000000;0.000000;;1
 121;3;40124;U16;;float32;float32;1.000000;0.000000;A;1
 122;3;40126;U16;;float32;float32_1;1.000000;0.000000;A;1
 123;3;40128;U16;;float32;float32_2;1.000000;0.000000;A;1
@@ -138,25 +138,25 @@ Modbus;Inverter;YaskawaSolectria;XGI_1000;;;;;;;
 137;3;40156;U16;;float32;float32_16;1.000000;0.000000;A;1
 138;3;40158;U16;;float32;float32_17;1.000000;0.000000;V;1
 139;3;40160;U16;;float32;float32_18;1.000000;0.000000;W;1
-140;3;40162;U16;;'-;var_2;1.000000;0.000000;'-;1
+140;3;40162;U16;;'-;var_2;1.000000;0.000000;;1
 141;3;40168;U16;;float32;float32_19;1.000000;0.000000;C;1
-142;3;40170;U16;;enum16;enum16_2;1.000000;0.000000;'-;1
-143;3;40171;U16;;enum16;enum16_3;1.000000;0.000000;'-;1
-144;3;40172;U16;;bitfield32;bitfield32_2;1.000000;0.000000;'-;1
-145;3;40174;U16;;'-;var_3;1.000000;0.000000;'-;1
-146;3;40176;U16;;bitfield32;bitfield32_3;1.000000;0.000000;'-;1
-147;3;40178;U16;;bitfield32;bitfield32_4;1.000000;0.000000;'-;1
-148;3;40180;U16;;bitfield32;bitfield32_5;1.000000;0.000000;'-;1
-149;3;40182;U16;;'-;var_4;1.000000;0.000000;'-;1
-150;3;40186;U16;;Model number;model_number_1;1.000000;0.000000;'-;1
-151;3;40185;U16;;Model length;model_length_1;1.000000;0.000000;'-;1
-152;3;40186;U16;;Type of DER device, see DERTyp Enumerated;type_of_der_device_see_dertyp_enumerated;1.000000;0.000000;'-;1
+142;3;40170;U16;;enum16;enum16_2;1.000000;0.000000;;1
+143;3;40171;U16;;enum16;enum16_3;1.000000;0.000000;;1
+144;3;40172;U16;;bitfield32;bitfield32_2;1.000000;0.000000;;1
+145;3;40174;U16;;'-;var_3;1.000000;0.000000;;1
+146;3;40176;U16;;bitfield32;bitfield32_3;1.000000;0.000000;;1
+147;3;40178;U16;;bitfield32;bitfield32_4;1.000000;0.000000;;1
+148;3;40180;U16;;bitfield32;bitfield32_5;1.000000;0.000000;;1
+149;3;40182;U16;;'-;var_4;1.000000;0.000000;;1
+150;3;40186;U16;;Model number;model_number_1;1.000000;0.000000;;1
+151;3;40185;U16;;Model length;model_length_1;1.000000;0.000000;;1
+152;3;40186;U16;;Type of DER device, see DERTyp Enumerated;type_of_der_device_see_dertyp_enumerated;1.000000;0.000000;;1
 153;3;40187;U16;;Continuous output power capability of the inverter;continuous_output_power_capability_of_the_inverter;1.000000;0.000000;W;1
-154;3;40188;U16;;Scale factor – output power rating;scale_factor_output_power_rating;1.000000;0.000000;'-;1
+154;3;40188;U16;;Scale factor – output power rating;scale_factor_output_power_rating;1.000000;0.000000;;1
 155;3;40189;U16;;Continuous output Volt- Ampere capability of the inverter;continuous_output_volt_ampere_capability_of_the_inverter;1.000000;0.000000;VA;1
-156;3;40190;U16;;Scale factor – output Volt- Ampere rating;scale_factor_output_volt_ampere_rating;1.000000;0.000000;'-;1
+156;3;40190;U16;;Scale factor – output Volt- Ampere rating;scale_factor_output_volt_ampere_rating;1.000000;0.000000;;1
 157;3;40196;U16;;Continuous output current capability of the inverter;continuous_output_current_capability_of_the_inverter;1.000000;0.000000;A;1
-158;3;40197;U16;;Scale factor – output current rating;scale_factor_output_current_rating;1.000000;0.000000;'-;1
+158;3;40197;U16;;Scale factor – output current rating;scale_factor_output_current_rating;1.000000;0.000000;;1
 159;3;40212;U16;;Register_40212;register_40212;1.000000;0.000000;;1
 160;3;40213;U16;;Register_40213;register_40213;1.000000;0.000000;;1
 161;3;40214;U16;;Register_40214;register_40214;1.000000;0.000000;;1

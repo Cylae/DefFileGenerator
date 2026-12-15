@@ -3684,7 +3684,7 @@
       "manufacturer": "Pixii",
       "model": "PowerShaper",
       "registers": 387,
-      "size_bytes": 26638
+      "size_bytes": 26586
     },
     {
       "filename": "MET_Polier_MTR5LMOD_Generic.csv",
@@ -5808,7 +5808,7 @@
       "manufacturer": "YaskawaSolectria",
       "model": "XGI_1000",
       "registers": 349,
-      "size_bytes": 22805
+      "size_bytes": 22733
     },
     {
       "filename": "MET_Zelec_EM3100PURSM_Generic.csv",
@@ -5862,7 +5862,7 @@
       "manufacturer": "Zigor",
       "model": "STR120_250",
       "registers": 2608,
-      "size_bytes": 161804
+      "size_bytes": 161820
     },
     {
       "filename": "INV_Zigor_STR20_50_Generic.csv",
@@ -5871,7 +5871,7 @@
       "manufacturer": "Zigor",
       "model": "STR20_50",
       "registers": 143,
-      "size_bytes": 9152
+      "size_bytes": 9161
     },
     {
       "filename": "INV_Zucchetti_Azzuro-3PH_Generic.csv",
@@ -9419,7 +9419,7 @@
       "manufacturer": "Pixii",
       "model": "PowerShaper",
       "registers": 387,
-      "size_bytes": 26638
+      "size_bytes": 26586
     },
     {
       "filename": "MET_Polier_MTR5LMOD_Generic.csv",
@@ -11543,7 +11543,7 @@
       "manufacturer": "YaskawaSolectria",
       "model": "XGI_1000",
       "registers": 349,
-      "size_bytes": 22805
+      "size_bytes": 22733
     },
     {
       "filename": "MET_Zelec_EM3100PURSM_Generic.csv",
@@ -11597,7 +11597,7 @@
       "manufacturer": "Zigor",
       "model": "STR120_250",
       "registers": 2608,
-      "size_bytes": 161804
+      "size_bytes": 161820
     },
     {
       "filename": "INV_Zigor_STR20_50_Generic.csv",
@@ -11606,7 +11606,7 @@
       "manufacturer": "Zigor",
       "model": "STR20_50",
       "registers": 143,
-      "size_bytes": 9152
+      "size_bytes": 9161
     },
     {
       "filename": "INV_Zucchetti_Azzuro-3PH_Generic.csv",
