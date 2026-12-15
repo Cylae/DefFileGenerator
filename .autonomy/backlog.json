@@ -292,6 +292,19 @@
     "evidence": "test_def_gen"
   },
   {
+    "id": "fuzz-corpus",
+    "title": "Verify deterministic hostile-manual corpus and fuzzing resilience",
+    "depends_on": [
+      "corpus",
+      "mapping"
+    ],
+    "owner_agent": "adversarial-qa",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "VERIFIED",
+    "evidence": "fuzz"
+  },
+  {
     "id": "web-containment",
     "title": "Enforce uniform library path containment and fix CI formatting on web/app.py",
     "depends_on": [
@@ -339,19 +352,8 @@
     "owner_agent": "virtual-lab",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "PENDING"
-  },
-  {
-    "id": "fuzz-corpus",
-    "title": "Verify deterministic hostile-manual corpus and fuzzing resilience",
-    "depends_on": [
-      "corpus",
-      "mapping"
-    ],
-    "owner_agent": "adversarial-qa",
-    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
-    "retries": 0,
-    "status": "PENDING"
+    "status": "VERIFIED",
+    "evidence": "virtual_lab"
   },
   {
     "id": "release",
@@ -392,7 +394,7 @@
     "owner_agent": "qa",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "PENDING",
+    "status": "VERIFIED",
     "evidence": "test_gatekeeper"
   }
 ]

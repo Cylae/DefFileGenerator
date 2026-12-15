@@ -41,3 +41,12 @@ Candidate `64c2540b7803a383b06dcdc58141f78f39aad427` on `autonomy/hardening-evol
 - Replaced in-place `open(..., "w")` writes with atomic `staged_text_output` in `DefFileGenerator/vendors/{classic,goodwe,sma,x7}.py` and added mid-write failure preservation tests in `tests/test_audit_wave2_regressions.py`.
 - Cleared 3 duplicate legacy camelCase tags (`RealPower`, `CosPhi`, `GridFrequency`) in `BAT_FoxESS_G_MAX_Generic.csv` and synchronized companion `.ini`, `VERSIONS.json`, `CATALOG.json`, and `MANIFEST.json`.
 - `.venv/Scripts/python.exe .autonomy/gatekeeper --clean-room`: `EXECUTED_PASS` (exit 0, 10/10 outer gates, 12/12 inner checks, 30/30 backlog tasks `VERIFIED`, 3,751 passed, 7 skipped, 82.49% combined coverage / 75.67% branch coverage, 627/627 5-pillar PASS).
+
+## 2026-12-15 (v2.0 Edition — Virtual Modbus TCP Lab, Hostile-Manual Fuzz Corpus & Control-Plane Hardening)
+
+Candidate `9562839c6d82368e75746b07caae4e37aafa93f0` on `autonomy/hardening-evolution-v2` · Windows · Python 3.12.10 ([ADR-0002](docs/adr/0002-virtual-modbus-lab-and-fuzz-corpus.md)):
+
+- Implemented loopback `VirtualModbusServer` (`DefFileGenerator/virtual_lab/modbus_sim.py` + lazy package init) modeling Unit 1 Inverter (`STATUS`, `F32 P_AC`, `U64 E_TOT` + Classic `.ini` `split_64bit=True`), Unit 2 Smart Meter (`I16` SF, `F32` voltage, scaled `U16`, `address_offset=-1`), and Unit 3 Flagship BESS (`260` FC04 cell voltages + `80` offset temperatures), registered in `DefFileGenerator.spec` and `pyproject.toml`, verified by `tests/virtual_lab/test_closed_loop.py`.
+- Implemented deterministic hostile-manual generator (`scripts/generate_hostile_manuals.py`, seeded SHA-256 mixing without `random` + deterministic XLSX `core.xml`/ZIP timestamps) and adversarial fuzz suite (`tests/fuzz/test_hostile_manuals_fuzz.py`).
+- Hardened `.autonomy/` control plane (`.autonomy/README.md`, 8 `.autonomy/agents/*.md` specs, `--full` and `--check {audit-artifacts,sandbox,security-fuzz}`, cold `Virtual Modbus lab` gate in `Run.cold()`, `32`-task `backlog.json`).
+- `.venv/Scripts/python.exe .autonomy/gatekeeper --clean-room`: `EXECUTED_PASS` (exit 0, 11/11 outer gates, 12/12 inner checks, 32/32 tasks `VERIFIED`, `3,760` passed, `7` skipped, `0` failed, `82.40%` combined / `75.45%` branch coverage, wheel SHA-256 `5bee03e6eb17e90e38314baab0c82197d5b58ddeed1c83334470435b6f784860`).

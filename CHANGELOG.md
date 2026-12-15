@@ -13,6 +13,7 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+- Added in-package loopback `DefFileGenerator/virtual_lab/modbus_sim.py` (Inverter, Meter `address_offset=-1`, BESS 260-cell/80-temp FC04 profiles, CSV/INI closed-loop pollers, `--self-test`), deterministic hostile-manual generator (`scripts/generate_hostile_manuals.py`) with fuzz suite (`tests/fuzz/test_hostile_manuals_fuzz.py`), gatekeeper `--full` / `--check` modes, agent role specs, and [ADR-0002](docs/adr/0002-virtual-modbus-lab-and-fuzz-corpus.md).
 - Fixed `web/app.py` formatting regression on `main`, unified library path containment across inspect/wiring/companion-ini/bundle helpers, switched vendor CSV writers (`classic`, `goodwe`, `sma`, `x7`) to atomic `staged_text_output`, and removed 3 duplicate legacy tags from `FoxESS/G_MAX`.
 - Keep nonzero sub-micro coefficients such as 1e-07 when six decimal places would erase the measurement. Reject zero gain divisors. Studio reports unsupported rows in the preview issues.
 
