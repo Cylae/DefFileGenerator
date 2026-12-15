@@ -152,17 +152,25 @@ class ExcelModbusExtractor:
             dict[str, list[dict[str, Any]]]: Sheet name mapped to normalized register records.
         """
         path_str = str(filepath)
-        sheet_names = self.get_sheet_names(path_str)
-        results: dict[str, list[dict[str, Any]]] = {}
+        if not os.path.exists(path_str):
+            logging.error(f"Excel file not found: {path_str}")
+            return {}
+        if path_str.lower().endswith(".xls") and xlrd is None:
+            raise ExtractionError("Legacy Excel format (.xls) requires 'xlrd'.")
+        if not path_str.lower().endswith(".xls") and not HAS_OPENPYXL:
+            raise ExtractionError("openpyxl is required to read modern Excel workbooks.")
 
-        for sname in sheet_names:
-            registers = self.extract_and_clean(
-                path_str,
-                sheet_name=sname,
-                address_offset=address_offset,
-                manufacturer=manufacturer,
-                category=category,
+        results: dict[str, list[dict[str, Any]]] = {}
+        for sname, raw_rows in self._extractor._iter_excel_sheets(path_str):
+            registers = list(
+                self._extractor.map_and_clean([raw_rows], address_offset=address_offset)
             )
+            if manufacturer or category:
+                for r in registers:
+                    if manufacturer and "Manufacturer" not in r:
+                        r["Manufacturer"] = manufacturer
+                    if category and "Category" not in r:
+                        r["Category"] = category
             if registers:
                 results[sname] = registers
 
