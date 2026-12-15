@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
 import json
 import math
 import re
@@ -168,7 +169,8 @@ def _validate_foxess_csv(range_name: str, csv_path: Path) -> list[str]:
     """Validate the register-level contract before accepting a FoxESS map."""
     errors: list[str] = []
     try:
-        rows = list(csv.reader(csv_path.open(encoding="utf-8-sig", newline=""), delimiter=";"))
+        with csv_path.open(encoding="utf-8-sig", newline="") as fp:
+            rows = list(csv.reader(fp, delimiter=";"))
     except (OSError, UnicodeError) as exc:
         return [f"{range_name}: cannot read CSV ({exc})"]
     if not rows or len(rows[0]) != 11:
@@ -251,15 +253,16 @@ def _rows_to_csv_text(
     model_name: str,
     rows: list[list[str]],
 ) -> str:
-    header = ";".join(
+    buf = io.StringIO()
+    writer = csv.writer(buf, delimiter=";", lineterminator="\r\n")
+    writer.writerow(
         ["Modbus", category, "FoxESS", Generator.sanitize_csv_field(model_name)] + [""] * 7
     )
-    lines = [header]
     for idx, r in enumerate(rows, 1):
         row = list(r)
         row[0] = str(idx)
-        lines.append(";".join(row))
-    return "\r\n".join(lines) + "\r\n"
+        writer.writerow(row)
+    return buf.getvalue()
 
 
 def _build_rows_from_upstream(

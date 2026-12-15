@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 from DefFileGenerator.io_utils import (
+    atomic_copy_file,
     definition_preview,
     find_definition_file,
     iter_definition_csvs,
@@ -221,6 +222,24 @@ class TestIOUtils(unittest.TestCase):
             resolved_valid = find_definition_file(root, "INV_Valid.csv")
             self.assertEqual(resolved_valid, in_prod)
             self.assertEqual(resolved_valid.parent, in_prod.parent)
+
+    def test_find_definition_file_blocks_parent_traversal_and_atomic_copy(self) -> None:
+        """Path traversal outside root is rejected while atomic_copy_file copies bytes safely."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            base = Path(tmpdir)
+            root = base / "catalog"
+            root.mkdir()
+            outside = base / "secret.csv"
+            outside.write_text("outside", encoding="utf-8")
+
+            with self.assertRaises(ValueError):
+                find_definition_file(root, "../secret.csv")
+
+            src = base / "src.bin"
+            dst = root / "nested" / "dst.bin"
+            src.write_bytes(b"\x00\x01\x02hello\r\n")
+            atomic_copy_file(src, dst)
+            self.assertEqual(dst.read_bytes(), b"\x00\x01\x02hello\r\n")
 
 
 if __name__ == "__main__":

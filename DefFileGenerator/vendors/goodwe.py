@@ -28,11 +28,10 @@ from __future__ import annotations
 
 import csv
 import re
-import shutil
 from pathlib import Path
 from typing import Any
 
-from DefFileGenerator.io_utils import staged_text_output
+from DefFileGenerator.io_utils import atomic_copy_file, staged_text_output
 from DefFileGenerator.production_governor import verify_file_pillars
 
 
@@ -4458,7 +4457,6 @@ def get_all_goodwe_targets(
             "MT",
             get_source_or_default("INV_Goodwe_MT.csv", smt_mt_rows),
         ),
-        ("INV_Goodwe_MT_series.csv", "Inverter", mfg, "MT-Series", smt_mt_rows),
         ("INV_Goodwe_MT-Series_ModbusRTU.csv", "Inverter", mfg, "MT-Series-ModbusRTU", smt_mt_rows),
         # Utility & Large Scale
         (
@@ -4522,7 +4520,6 @@ def get_all_goodwe_targets(
         # Communication Gateways & Smart Controllers
         ("COM_Goodwe_EzLogger_Pro.csv", "Logger", mfg, "EzLogger-Pro", ezlogger_rows),
         ("COM_Goodwe_Ezlogger3000.csv", "Logger", mfg, "Ezlogger3000", ezlogger_rows),
-        ("COM_GoodWe_Ezlogger3000.csv", "Logger", mfg, "Ezlogger3000", ezlogger_rows),
         ("COM_Goodwe_SCB3000.csv", "Logger", mfg, "SCB3000", scb3000_rows),
         # Smart Energy Meters
         ("MET_Goodwe_GM1000_GM3000.csv", "Meter", mfg, "GM1000-GM3000", meter_rows),
@@ -4556,12 +4553,15 @@ def generate_all_goodwe_definitions(workspace_dir: Path | str) -> dict[str, Path
     generated: dict[str, Path] = {}
 
     for fname, cat, mfg, model, rows in targets:
-        # 1. Primary write into production/
+        # 1. Primary write and validation into production/
         prod_path = prod_dir / fname
         write_goodwe_csv(prod_path, cat, mfg, model, rows)
+        is_valid, issues = verify_file_pillars(prod_path, strict_crlf=True)
+        if not is_valid:
+            raise ValueError(f"Pillar violation at {prod_path}:\n" + "\n".join(issues))
         generated[fname] = prod_path
 
-        # 2. Synchronize byte-identical copies
+        # 2. Synchronize atomic byte-identical copies
         sync_targets = [gw_dir, gen_dir, tag_dir]
         # Mirror to Definitions/ root for legacy test suite compatibility
         sync_targets.append(defs_dir)
@@ -4571,9 +4571,6 @@ def generate_all_goodwe_definitions(workspace_dir: Path | str) -> dict[str, Path
 
         for target_dir in sync_targets:
             dest = target_dir / fname
-            shutil.copy2(prod_path, dest)
-            is_valid, issues = verify_file_pillars(dest)
-            if not is_valid:
-                raise ValueError(f"Pillar violation at {dest}:\n" + "\n".join(issues))
+            atomic_copy_file(prod_path, dest)
 
     return generated

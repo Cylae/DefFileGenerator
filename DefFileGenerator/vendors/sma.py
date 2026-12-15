@@ -26,12 +26,11 @@ from __future__ import annotations
 
 import csv
 import re
-import shutil
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
-from DefFileGenerator.io_utils import staged_text_output
+from DefFileGenerator.io_utils import atomic_copy_file, staged_text_output
 from DefFileGenerator.knowledge_miner import infer_sunpm_tag, is_canonical_sunpm_tag
 from DefFileGenerator.production_governor import verify_file_pillars
 
@@ -3128,22 +3127,31 @@ def generate_all_sma_definitions(
     targets = get_all_sma_targets(ws)
     generated: dict[str, Path] = {}
 
+    def _ini_dest(csv_path: Path) -> Path:
+        if csv_path.parent.name == "WebdynSunPM":
+            return csv_path.parent.parent / "WebdynSun" / csv_path.with_suffix(".ini").name
+        return csv_path.with_suffix(".ini")
+
     for fname, cat, mfg, model, rows in targets:
         # 1. Primary write into production/ (preserving <Manufacturer>/<Range>/ layout if present)
         prod_path = find_definition_file(prod_dir, fname)
         write_sma_csv(prod_path, cat, mfg, model, rows)
-        convert_sunpm_csv_to_webdynsun_ini(prod_path, prod_path.with_suffix(".ini"))
+        is_valid, issues = verify_file_pillars(prod_path, strict_crlf=True)
+        if not is_valid:
+            raise ValueError(f"Pillar violation at {prod_path}:\n" + "\n".join(issues))
+        prod_ini = _ini_dest(prod_path)
+        prod_ini.parent.mkdir(parents=True, exist_ok=True)
+        convert_sunpm_csv_to_webdynsun_ini(prod_path, prod_ini)
         generated[fname] = prod_path
 
-        # 2. Synchronize byte-identical copies
+        # 2. Synchronize atomic byte-identical copies
         sync_targets = [defs_dir, gen_dir, tag_dir]
 
         for target_dir in sync_targets:
             dest = find_definition_file(target_dir, fname)
-            shutil.copy2(prod_path, dest)
-            convert_sunpm_csv_to_webdynsun_ini(dest, dest.with_suffix(".ini"))
-            is_valid, issues = verify_file_pillars(dest)
-            if not is_valid:
-                raise ValueError(f"Pillar violation at {dest}:\n" + "\n".join(issues))
+            atomic_copy_file(prod_path, dest)
+            dest_ini = _ini_dest(dest)
+            dest_ini.parent.mkdir(parents=True, exist_ok=True)
+            atomic_copy_file(prod_ini, dest_ini)
 
     return generated

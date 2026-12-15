@@ -24,6 +24,7 @@ from __future__ import annotations
 import csv
 import math
 from pathlib import Path
+from typing import ClassVar
 
 from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.vendors._base import (
@@ -40,8 +41,14 @@ class SolarEdgeDefinitionsEngine(BaseSearchVendorEngine):
     MANUFACTURER: str = "SolarEdge"
     NETWORK_SHARE_SUBDIR: str = "SolarEdge"
     CLEAN_RESERVED_CELL: bool = True
-    VALID_FUNCTION_CODES = frozenset({"1", "2", "3", "4"})
-    VALID_ACTION_CODES = frozenset({"0", "1", "2", "4", "6", "7", "8", "9", "10"})
+    VALID_FUNCTION_CODES: ClassVar[frozenset[str]] = frozenset({"1", "2", "3", "4"})
+    VALID_ACTION_CODES: ClassVar[frozenset[str]] = frozenset(
+        {"0", "1", "2", "4", "6", "7", "8", "9", "10"}
+    )
+
+    @classmethod
+    def _model_header_name(cls, model: str) -> str:
+        return "SE-Series" if model == "SE_Series" else model
 
     @classmethod
     def load_source_csv(cls, source_path: Path) -> list[ModbusRegisterDef]:
@@ -118,8 +125,6 @@ class SolarEdgeDefinitionsEngine(BaseSearchVendorEngine):
         self, repo_root: Path
     ) -> dict[str, tuple[str, str, list[ModbusRegisterDef]]]:
         """Compile and return all SolarEdge model definitions."""
-        models: dict[str, tuple[str, str, list[ModbusRegisterDef]]] = {}
-
         specs = [
             (
                 "SE33.3K_SunSpec",
@@ -211,34 +216,4 @@ class SolarEdgeDefinitionsEngine(BaseSearchVendorEngine):
             ),
         ]
 
-        for model_key, category, out_name, src_name in specs:
-            src = self._find_source(repo_root, src_name)
-            if src and src.exists():
-                regs = self.load_source_csv(src)
-                models[model_key] = (category, out_name, regs)
-
-        return models
-
-    def generate_all(self, repo_root: Path, output_root: Path | None = None) -> list[Path]:
-        """Generate all certified SolarEdge definitions into output directories."""
-        generated: list[Path] = []
-        models = self.get_model_definitions(repo_root)
-        out_root = output_root if output_root is not None else repo_root
-
-        output_dirs = [
-            out_root / "Definitions" / "SolarEdge",
-            out_root / "production",
-            out_root / "Definitions",
-            out_root / "generated_definitions",
-            out_root / "tagged_definitions",
-        ]
-
-        for model_key, (category, out_name, regs) in models.items():
-            model_header = "SE-Series" if model_key == "SE_Series" else model_key
-            for out_dir in output_dirs:
-                dest = out_dir / out_name
-                self.write_definition_file(dest, category, model_header, regs)
-                if out_dir == out_root / "Definitions" / "SolarEdge":
-                    generated.append(dest)
-
-        return generated
+        return self._load_specs(repo_root, specs)

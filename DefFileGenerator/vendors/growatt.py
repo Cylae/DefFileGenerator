@@ -37,12 +37,14 @@ class GrowattDefinitionsEngine(BaseSearchVendorEngine):
     MANUFACTURER: str = "Growatt"
     NETWORK_SHARE_SUBDIR: str = "Growatt"
 
+    @classmethod
+    def _model_header_name(cls, model: str) -> str:
+        return "MAX-Series" if model == "MAX_Series" else model
+
     def get_model_definitions(
         self, repo_root: Path
     ) -> dict[str, tuple[str, str, list[ModbusRegisterDef]]]:
         """Compile and return all Growatt model definitions."""
-        models: dict[str, tuple[str, str, list[ModbusRegisterDef]]] = {}
-
         specs = [
             (
                 "MAX1500V_MAX-XLV_Series",
@@ -94,34 +96,4 @@ class GrowattDefinitionsEngine(BaseSearchVendorEngine):
             ),
         ]
 
-        for model_key, category, out_name, src_name in specs:
-            src = self._find_source(repo_root, src_name)
-            if src and src.exists():
-                regs = self.load_source_csv(src)
-                models[model_key] = (category, out_name, regs)
-
-        return models
-
-    def generate_all(self, repo_root: Path, output_root: Path | None = None) -> list[Path]:
-        """Generate all certified Growatt definitions into output directories."""
-        generated: list[Path] = []
-        models = self.get_model_definitions(repo_root)
-        out_root = output_root if output_root is not None else repo_root
-
-        output_dirs = [
-            out_root / "Definitions" / "Growatt",
-            out_root / "production",
-            out_root / "Definitions",
-            out_root / "generated_definitions",
-            out_root / "tagged_definitions",
-        ]
-
-        for model_key, (category, out_name, regs) in models.items():
-            model_header = "MAX-Series" if model_key == "MAX_Series" else model_key
-            for out_dir in output_dirs:
-                dest = out_dir / out_name
-                self.write_definition_file(dest, category, model_header, regs)
-                if out_dir == out_root / "Definitions" / "Growatt":
-                    generated.append(dest)
-
-        return generated
+        return self._load_specs(repo_root, specs)

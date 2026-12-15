@@ -13,8 +13,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
-import tempfile
+import threading
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -22,6 +23,19 @@ from typing import Any
 from DefFileGenerator.io_utils import staged_text_output, version_ledger_path
 
 MAX_HISTORY_ENTRIES = 50
+_RANGE_LOCKS_GUARD = threading.Lock()
+_RANGE_LOCKS: dict[Path, threading.RLock] = {}
+
+
+def _get_range_lock(range_dir: Path) -> threading.RLock:
+    """Return a per-range re-entrant lock keyed by resolved range directory."""
+    key = range_dir.resolve()
+    with _RANGE_LOCKS_GUARD:
+        lock = _RANGE_LOCKS.get(key)
+        if lock is None:
+            lock = threading.RLock()
+            _RANGE_LOCKS[key] = lock
+        return lock
 
 
 def _sha256_file(path: Path) -> str:
@@ -71,20 +85,9 @@ def _bump_patch(version: str) -> str:
 
 
 def _atomic_write_json(target: Path, payload: dict[str, Any]) -> None:
-    target.parent.mkdir(parents=True, exist_ok=True)
     data = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
-    fd, tmp_name = tempfile.mkstemp(prefix=".versions_", suffix=".tmp", dir=str(target.parent))
-    tmp_path = Path(tmp_name)
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
-            f.write(data)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(tmp_path, target)
-    except Exception:
-        if tmp_path.exists():
-            tmp_path.unlink(missing_ok=True)
-        raise
+    with staged_text_output(target, encoding="utf-8") as fp:
+        fp.write(data)
 
 
 def update_range_versions(range_dir: Path) -> dict[str, Any]:
@@ -94,6 +97,11 @@ def update_range_versions(range_dir: Path) -> dict[str, Any]:
 
     Returns the resulting version manifest dictionary.
     """
+    with _get_range_lock(range_dir):
+        return _update_range_versions_locked(range_dir)
+
+
+def _update_range_versions_locked(range_dir: Path) -> dict[str, Any]:
     mfg = range_dir.parent.name
     rng = range_dir.name
     versions_path = range_dir / "VERSIONS.json"
@@ -113,7 +121,10 @@ def update_range_versions(range_dir: Path) -> dict[str, Any]:
             loaded = json.loads(versions_path.read_text(encoding="utf-8-sig"))
             if isinstance(loaded, dict):
                 existing = loaded
-        except (OSError, json.JSONDecodeError):
+            else:
+                logging.warning("Ignoring non-object VERSIONS manifest at %s", versions_path)
+        except (OSError, json.JSONDecodeError) as exc:
+            logging.warning("Corrupt or unreadable VERSIONS manifest at %s: %s", versions_path, exc)
             existing = {}
 
     existing_files: dict[str, dict[str, Any]] = existing.get("files", {})
@@ -285,13 +296,31 @@ def write_range_sources_readme(
         "| Source Document | Size (bytes) | SHA-256 | Generated WebdynSunPM (`.csv`) | Generated WebdynSun (`.ini`) |",
         "|---|---:|---|---|---|",
     ]
-    if copied_sources:
+    manifest_sources: dict[str, dict[str, Any]] = {
+        str(s["filename"]): s
+        for s in manifest.get("sources", [])
+        if isinstance(s, dict) and isinstance(s.get("filename"), str)
+    }
+    source_rows: list[tuple[str, int, str]] = []
+    for sf in copied_sources:
+        meta = manifest_sources.get(sf.name)
+        if meta is not None and isinstance(meta.get("sha256"), str):
+            raw_size = meta.get("size_bytes")
+            size_bytes = int(raw_size) if isinstance(raw_size, int) else sf.stat().st_size
+            sha_hex = str(meta["sha256"])
+        else:
+            size_bytes = sf.stat().st_size
+            sha_hex = _sha256_file(sf)
+        source_rows.append((sf.name, size_bytes, sha_hex))
+
+    if source_rows:
         s4e_csvs = [f for f in csv_sorted if "_S4E" in f.stem]
         s4e_inis = [f for f in ini_sorted if "_S4E" in f.stem]
         gen_csvs = [f for f in csv_sorted if "_S4E" not in f.stem]
         gen_inis = [f for f in ini_sorted if "_S4E" not in f.stem]
-        for sf in copied_sources:
-            if "_S4E" in sf.stem and s4e_csvs:
+        for sname, ssize, ssha in source_rows:
+            sstem = Path(sname).stem
+            if "_S4E" in sstem and s4e_csvs:
                 row_csv = ", ".join(f"`WebdynSunPM/{f.name}`" for f in s4e_csvs)
                 row_ini = ", ".join(f"`WebdynSun/{f.name}`" for f in s4e_inis) or "_None_"
             elif gen_csvs:
@@ -300,9 +329,7 @@ def write_range_sources_readme(
             else:
                 row_csv = csv_links
                 row_ini = ini_links
-            lines.append(
-                f"| `{sf.name}` | {sf.stat().st_size} | `{_sha256_file(sf)}` | {row_csv} | {row_ini} |"
-            )
+            lines.append(f"| `{sname}` | {ssize} | `{ssha}` | {row_csv} | {row_ini} |")
     else:
         lines.append(
             f"| `Webdyn Manufacturer Baseline / SunSpec Profile` | - | - | {csv_links} | {ini_links} |"
@@ -335,11 +362,11 @@ def write_range_sources_readme(
             "",
         ]
     )
-    if copied_sources:
+    if source_rows:
         lines.append("| File | Size (bytes) | SHA-256 |")
         lines.append("|---|---:|---|")
-        for sf in copied_sources:
-            lines.append(f"| `{sf.name}` | {sf.stat().st_size} | `{_sha256_file(sf)}` |")
+        for sname, ssize, ssha in source_rows:
+            lines.append(f"| `{sname}` | {ssize} | `{ssha}` |")
     else:
         lines.extend(
             [
@@ -425,8 +452,10 @@ def generate_catalog_readme(
     mfg_stats: dict[str, dict[str, Any]] = {}
 
     for csv_p in csv_files:
-        mfg = csv_p.parent.parent.parent.name
-        rng = csv_p.parent.parent.name
+        rel_parts = csv_p.relative_to(root_dir).parts
+        if len(rel_parts) < 4:
+            continue
+        mfg, rng = rel_parts[0], rel_parts[1]
         pfx = csv_p.name.split("_", 1)[0].upper()
         if pfx not in {"INV", "MET", "BAT", "SEN", "COM", "OTH"}:
             pfx = "OTH"
@@ -454,7 +483,10 @@ def generate_catalog_readme(
         ms["tags"] += tag_cnt
 
     for ini_p in ini_files:
-        mfg = ini_p.parent.parent.parent.name
+        rel_parts = ini_p.relative_to(root_dir).parts
+        if len(rel_parts) < 4:
+            continue
+        mfg = rel_parts[0]
         ms = mfg_stats.setdefault(
             mfg, {"ranges": set(), "csvs": 0, "inis": 0, "regs": 0, "tags": 0}
         )

@@ -26,12 +26,17 @@ import os
 import re
 import shutil
 import stat
+import sys
+import threading
 from collections import defaultdict
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from DefFileGenerator.def_gen import Generator
-from DefFileGenerator.io_utils import staged_text_output
+from DefFileGenerator.io_utils import DefinitionIndex, iter_definition_csvs, staged_text_output
 from DefFileGenerator.production_governor import VALID_ACTIONS, verify_file_pillars
 from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini, verify_webdynsun_ini
 
@@ -129,31 +134,56 @@ MANUFACTURER_ALIASES: dict[str, str] = {
     "cefem": "Cefem",
 }
 
-CRITICAL_SINGLETON_TAGS: frozenset[str] = frozenset(
-    {
-        "MODEL",
-        "SERIAL",
-        "MANUFACTURER",
-        "FW_VER",
-        "P_RATED",
-        "P_AC",
-        "Q_AC",
-        "S_AC",
-        "P_DC",
-        "FREQ",
-        "PF",
-        "SOC",
-        "SOH",
-        "TEMP",
-        "TEMP_AMB",
-        "TEMP_INT",
-        "U_DC",
-        "I_DC",
-        "R_ISO",
-        "E_TOT",
-        "E_DAY",
-    }
-)
+
+_SUPPRESS_TLS = threading.local()
+_FILTER_LOCK = threading.Lock()
+_FILTER_INSTALLED = False
+
+
+class _ThreadLocalSuppressFilter(logging.Filter):
+    def filter(self, record: logging.LogRecord) -> bool:
+        return not getattr(_SUPPRESS_TLS, "active", False)
+
+
+@contextmanager
+def _suppress_thread_logs() -> Iterator[None]:
+    global _FILTER_INSTALLED
+    if not _FILTER_INSTALLED:
+        with _FILTER_LOCK:
+            if not _FILTER_INSTALLED:
+                logging.getLogger().addFilter(_ThreadLocalSuppressFilter())
+                _FILTER_INSTALLED = True
+    prev = getattr(_SUPPRESS_TLS, "active", False)
+    _SUPPRESS_TLS.active = True
+    try:
+        yield
+    finally:
+        _SUPPRESS_TLS.active = prev
+
+
+def _handle_remove_readonly(func: Callable[[str], Any], path: str, exc: BaseException) -> None:
+    if isinstance(exc, PermissionError):
+        os.chmod(path, stat.S_IWRITE)
+        func(path)
+        return
+    raise exc
+
+
+def _rmtree_safe(target: Path) -> bool:
+    """Remove *target* recursively with Windows read-only recovery; return True if removed."""
+    try:
+        if sys.version_info >= (3, 12):
+            shutil.rmtree(target, onexc=_handle_remove_readonly)
+        else:
+            shutil.rmtree(
+                target,
+                onerror=lambda func, path, info: _handle_remove_readonly(func, path, info[1]),
+            )
+    except FileNotFoundError:
+        return True
+    except OSError as exc:
+        logging.warning("Failed to remove directory %s: %s", target, exc)
+    return not target.exists()
 
 
 @dataclass(slots=True)
@@ -429,65 +459,71 @@ def _parse_addr_int(addr_part: str) -> int | None:
     return int(norm)
 
 
-def _parse_addr_slots(addr_str: str, dtype: str) -> tuple[str, int] | None:
-    """Return (base_addr_int, word_width) or bit/string key for overlap checks."""
-    s = addr_str.strip()
-    if not s:
-        return None
-    if "_" in s:
-        base_s, extra_s = s.split("_", 1)
-        base_i = _parse_addr_int(base_s)
-        if base_i is None:
-            return None
-        if dtype.upper() in ("STRING", "STR", "RAW"):
-            try:
-                byte_len = max(1, int(extra_s))
-                return ("WORD", base_i * 100000 + max(1, (byte_len + 1) // 2))
-            except ValueError:
-                return ("WORD", base_i * 100000 + 1)
-        return ("BIT", hash((base_i, extra_s)))
-    base_i = _parse_addr_int(s)
-    if base_i is None:
-        return None
-    width = Generator.get_register_count(dtype, s)
-    return ("RANGE", base_i * 100 + width)
-
-
-def _occupied_slots(fc: str, addr_str: str, dtype: str) -> set[tuple[str, ...]]:
-    """Compute exact bit-level non-overlapping slot keys for a register row."""
+def _occupied_bitmasks(fc: str, addr_str: str, dtype: str) -> dict[tuple[str, int], int]:
+    """Compute compact bitmask slots keyed by ``(fc, word_addr)`` for overlap detection."""
     s = addr_str.strip()
     if "_" in s:
         base_s, extra_s = s.split("_", 1)
         base_i = _parse_addr_int(base_s)
         if base_i is None:
-            return set()
+            return {}
         if dtype.upper() in ("STRING", "STR", "RAW"):
             try:
                 word_cnt = max(1, (max(1, int(extra_s)) + 1) // 2)
             except ValueError:
                 word_cnt = 1
-            return {
-                ("BIT", fc, str(base_i + off), str(bit))
-                for off in range(word_cnt)
-                for bit in range(16)
-            }
+            return {(fc, base_i + off): 0xFFFF for off in range(word_cnt)}
         parts = extra_s.split("_")
         if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit():
             start_bit = int(parts[0])
             bit_len = max(1, int(parts[1]))
-            return {
-                ("BIT", fc, str(base_i), str(bit))
-                for bit in range(start_bit, min(64, start_bit + bit_len))
-            }
+            mask = 0
+            for bit in range(start_bit, min(64, start_bit + bit_len)):
+                mask |= 1 << bit
+            return {(fc, base_i): mask} if mask else {}
         if len(parts) == 1 and parts[0] in ("0", "1"):
             byte_start = int(parts[0]) * 8
-            return {("BIT", fc, str(base_i), str(bit)) for bit in range(byte_start, byte_start + 8)}
-        return {("B", fc, str(base_i), extra_s)}
+            return {(fc, base_i): 0xFF << byte_start}
+        return {(f"B:{fc}:{extra_s}", base_i): 1}
     base_i = _parse_addr_int(s)
     if base_i is None:
-        return set()
+        return {}
     width = Generator.get_register_count(dtype, s)
-    return {("BIT", fc, str(base_i + off), str(bit)) for off in range(width) for bit in range(16)}
+    return {(fc, base_i + off): 0xFFFF for off in range(width)}
+
+
+def _bitmasks_overlap(
+    occupied: dict[tuple[str, int], int], candidate: dict[tuple[str, int], int]
+) -> bool:
+    for key, mask in candidate.items():
+        if occupied.get(key, 0) & mask:
+            return True
+    return False
+
+
+def _merge_bitmasks(
+    occupied: dict[tuple[str, int], int], candidate: dict[tuple[str, int], int]
+) -> None:
+    for key, mask in candidate.items():
+        occupied[key] = occupied.get(key, 0) | mask
+
+
+def _occupied_slots(fc: str, addr_str: str, dtype: str) -> set[tuple[str, ...]]:
+    """Compute exact bit-level non-overlapping slot keys for a register row."""
+    masks = _occupied_bitmasks(fc, addr_str, dtype)
+    slots: set[tuple[str, ...]] = set()
+    for (key_fc, word_addr), mask in masks.items():
+        if key_fc.startswith("B:"):
+            _, orig_fc, extra_s = key_fc.split(":", 2)
+            slots.add(("B", orig_fc, str(word_addr), extra_s))
+            continue
+        rem = mask
+        while rem:
+            lsb = rem & -rem
+            bit = lsb.bit_length() - 1
+            slots.add(("BIT", key_fc, str(word_addr), str(bit)))
+            rem ^= lsb
+    return slots
 
 
 def _read_csv_rows(path: Path) -> tuple[list[str], list[list[str]]]:
@@ -504,13 +540,8 @@ def _read_csv_rows(path: Path) -> tuple[list[str], list[list[str]]]:
 
 
 def _score_csv_candidate(path: Path, rows: list[list[str]]) -> float:
-    root_logger = logging.getLogger()
-    prev_level = root_logger.level
-    root_logger.setLevel(logging.CRITICAL)
-    try:
+    with _suppress_thread_logs():
         ok_pillars, _ = verify_file_pillars(path, strict_crlf=False)
-    finally:
-        root_logger.setLevel(prev_level)
     score = 1000.0 if ok_pillars else 0.0
     stem_u = path.stem.upper()
     prefix = stem_u.split("_", 1)[0]
@@ -623,7 +654,7 @@ def consolidate_range_csvs(
         best_prefix = cat_map.get(cat_raw, "OTH")
     category = PREFIX_TO_CATEGORY[best_prefix]
 
-    occupied: set[tuple[str, ...]] = set()
+    occupied: dict[tuple[str, int], int] = {}
     seen_tags: set[str] = set()
     merged_rows: list[list[str]] = []
     extra_merged = 0
@@ -637,15 +668,15 @@ def consolidate_range_csvs(
             norm_dt = Generator.normalize_type(raw_dt) or raw_dt.upper() or "U16"
             if fc not in ("1", "2", "3", "4") or not addr:
                 continue
-            slots = _occupied_slots(fc, addr, norm_dt)
-            if not slots or (slots & occupied):
+            masks = _occupied_bitmasks(fc, addr, norm_dt)
+            if not masks or _bitmasks_overlap(occupied, masks):
                 if idx_file > 0:
                     skipped_conflicts += 1
                 continue
             norm = _normalize_row(raw_row, seen_tags)
             if norm is None:
                 continue
-            occupied.update(slots)
+            _merge_bitmasks(occupied, masks)
             merged_rows.append(norm)
             if idx_file > 0:
                 extra_merged += 1
@@ -777,8 +808,8 @@ def collapse_exact_duplicate_ranges(root_dir: Path) -> int:
                 continue
             dirs.sort(key=lambda d: (0 if "Generic" in d.name else 1, len(d.name), d.name))
             for dup_dir in dirs[1:]:
-                shutil.rmtree(dup_dir, ignore_errors=True)
-                removed += 1
+                if _rmtree_safe(dup_dir):
+                    removed += 1
     return removed
 
 
@@ -798,8 +829,6 @@ def consolidate_directory(
     }
     if not root_dir.exists():
         return stats
-
-    from DefFileGenerator.io_utils import iter_definition_csvs
 
     all_csvs = iter_definition_csvs(root_dir)
     stats["input_csvs"] = len(all_csvs)
@@ -842,13 +871,15 @@ def consolidate_directory(
         if csv_path.resolve() != dest_csv.resolve():
             if dest_csv.exists():
                 # Keep colliding input CSV under a unique staging name so its registers are merged
-                suffix_idx = 2
-                while True:
+                for suffix_idx in range(2, 10_000):
                     alt_dest = dest_dir / f"{csv_path.stem}__merge{suffix_idx}{csv_path.suffix}"
                     if not alt_dest.exists():
                         dest_csv = alt_dest
                         break
-                    suffix_idx += 1
+                else:
+                    raise RuntimeError(
+                        f"Exceeded merge collision suffix limit for {dest_dir / csv_path.name}"
+                    )
             try:
                 shutil.move(str(csv_path), str(dest_csv))
             except OSError:
@@ -858,7 +889,22 @@ def consolidate_directory(
 
     stats["ranges"] = len(legacy_ranges)
 
-    # Clean old misplaced .ini files and empty directories without descending into sources/
+    from DefFileGenerator.versioning import sync_versioning_for_range
+
+    for (mfg, rng), files in sorted(buckets.items()):
+        range_dir = root_dir / mfg / rng
+        res = consolidate_range_csvs(files, range_dir, mfg, rng, generate_ini=generate_ini)
+        if res is None:
+            continue
+        stats["ranges"] += 1
+        stats["output_csvs"] += 1
+        if res.output_ini is not None:
+            ok_ini, _ = verify_webdynsun_ini(res.output_ini)
+            if ok_ini:
+                stats["ini_valid"] += 1
+        sync_versioning_for_range(range_dir, update_readme=False)
+
+    # Defer destructive cleanup until range consolidation succeeds
     ini_candidates: list[Path] = []
     for dirpath, dirnames, filenames in os.walk(root_dir):
         dirnames[:] = sorted(d for d in dirnames if d != "sources")
@@ -897,7 +943,7 @@ def consolidate_directory(
                 p.is_file() and p.name != "README.md" for p in src_dir.iterdir()
             )
             if (not wpm_dir.is_dir() or not any(wpm_dir.glob("*.csv"))) and not has_real_sources:
-                shutil.rmtree(rng_dir, ignore_errors=True)
+                _rmtree_safe(rng_dir)
         if not any(mfg_dir.iterdir()):
             mfg_dir.rmdir()
 
@@ -916,21 +962,6 @@ def consolidate_directory(
                 d.rmdir()
         except OSError:
             pass
-
-    for (mfg, rng), files in sorted(buckets.items()):
-        range_dir = root_dir / mfg / rng
-        res = consolidate_range_csvs(files, range_dir, mfg, rng, generate_ini=generate_ini)
-        if res is None:
-            continue
-        stats["ranges"] += 1
-        stats["output_csvs"] += 1
-        if res.output_ini is not None:
-            ok_ini, _ = verify_webdynsun_ini(res.output_ini)
-            if ok_ini:
-                stats["ini_valid"] += 1
-        from DefFileGenerator.versioning import sync_versioning_for_range
-
-        sync_versioning_for_range(range_dir, update_readme=False)
 
     if dedup_cross_range:
         stats["cross_range_removed"] = collapse_exact_duplicate_ranges(root_dir)
@@ -982,10 +1013,13 @@ def resolve_consolidated_source(
     then fuzzy token matches under the canonical manufacturer directory before *network_path*.
     Standalone legacy model profiles are published assets and are excluded from generation inputs.
     """
-    from DefFileGenerator.io_utils import iter_definition_csvs
-
-    safe_name = Path(filename).name
-    if not safe_name:
+    if not filename or "/" in filename or "\\" in filename:
+        return None
+    raw_path = Path(filename)
+    if raw_path.is_absolute() or raw_path.anchor or ".." in raw_path.parts:
+        return None
+    safe_name = raw_path.name
+    if not safe_name or safe_name in (".", ".."):
         return None
     parts = Path(safe_name).stem.split("_")
     req_prefix = (
@@ -994,32 +1028,52 @@ def resolve_consolidated_source(
     raw_mfg = parts[1] if len(parts) > 1 else ""
     mfg_candidates: list[str] = []
     for candidate in (canonical_manufacturer(raw_mfg, filename=safe_name), raw_mfg):
-        if candidate and candidate not in mfg_candidates:
+        if (
+            candidate
+            and candidate not in (".", "..")
+            and "/" not in candidate
+            and "\\" not in candidate
+            and candidate not in mfg_candidates
+        ):
             mfg_candidates.append(candidate)
     if raw_mfg.lower() == "ginlong" and "Solis" not in mfg_candidates:
         mfg_candidates.insert(0, "Solis")
+
+    mfg_indexes: dict[Path, DefinitionIndex] = {}
+
+    def _get_mfg_index(mfg_dir: Path) -> DefinitionIndex:
+        idx = mfg_indexes.get(mfg_dir)
+        if idx is None:
+            idx = DefinitionIndex(mfg_dir)
+            mfg_indexes[mfg_dir] = idx
+        return idx
 
     for sub in preferred_subdirs:
         root = repo_root / sub
         if not root.is_dir():
             continue
+        root_resolved = root.resolve()
         direct = root / safe_name
-        if direct.is_file():
+        if direct.is_file() and direct.resolve().is_relative_to(root_resolved):
             return direct
         for mfg in mfg_candidates:
             mfg_dir = root / mfg
-            if not mfg_dir.is_dir():
+            if not mfg_dir.is_dir() or not mfg_dir.resolve().is_relative_to(root_resolved):
                 continue
             exact_hits = [
                 p
-                for p in iter_definition_csvs(mfg_dir, safe_name)
+                for p in _get_mfg_index(mfg_dir).iter_csvs(safe_name)
                 if p.name == safe_name and not _is_legacy_range_csv(p)
             ]
             if exact_hits:
                 return exact_hits[0]
             rng = canonical_range(mfg, safe_name)
             wpm_dir = mfg_dir / rng / "WebdynSunPM"
-            if wpm_dir.is_dir() and not is_legacy_range(wpm_dir.parent):
+            if (
+                wpm_dir.is_dir()
+                and wpm_dir.resolve().is_relative_to(root_resolved)
+                and not is_legacy_range(wpm_dir.parent)
+            ):
                 cands = sorted(wpm_dir.glob("*.csv"))
                 if cands:
                     if req_prefix:
@@ -1031,7 +1085,7 @@ def resolve_consolidated_source(
                     return cands[0]
 
     target_tokens = _extract_model_tokens(
-        filename, (mfg_candidates[0] if mfg_candidates else "").lower()
+        safe_name, (mfg_candidates[0] if mfg_candidates else "").lower()
     )
     best_score = 0
     best_path: Path | None = None
@@ -1039,11 +1093,12 @@ def resolve_consolidated_source(
         sub_dir = repo_root / sub
         if not sub_dir.is_dir():
             continue
+        sub_resolved = sub_dir.resolve()
         for mfg in mfg_candidates:
             mfg_dir = sub_dir / mfg
-            if not mfg_dir.is_dir():
+            if not mfg_dir.is_dir() or not mfg_dir.resolve().is_relative_to(sub_resolved):
                 continue
-            for csv_path in iter_definition_csvs(mfg_dir):
+            for csv_path in _get_mfg_index(mfg_dir).iter_csvs():
                 if _is_legacy_range_csv(csv_path):
                     continue
                 cand_tokens = _extract_model_tokens(

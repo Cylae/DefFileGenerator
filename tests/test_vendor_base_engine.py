@@ -112,3 +112,28 @@ def test_load_source_csv_sanitizes_cells_units_and_defaults(tmp_path: Path) -> N
     assert regs[1].coef_a == "0.100000"
     assert regs[1].unit == "C"
     assert regs[1].action == "1"
+
+
+def test_load_source_csv_preserves_valid_actions_and_sanitizes_nan_inf(tmp_path: Path) -> None:
+    """Action=8/10 survive intact, unsupported actions like 11 coerce to 4, and NaN/Inf fall back."""
+    from DefFileGenerator.production_governor import verify_file_pillars
+
+    src = tmp_path / "actions_and_nan.csv"
+    src.write_bytes(
+        b"Modbus;Inverter;TestVendor;M1;;;;;;;\r\n"
+        b"1;3;40001;U16;;Counter;E_TOT;1.000000;0.000000;Wh;10\r\n"
+        b"2;3;40002;U16;;Switch;STATE;NaN;Infinity;W;8\r\n"
+        b"3;3;40003;U16;;Current;I_AC;1.000000;0.000000;A;11\r\n"
+    )
+    regs = BaseVendorDefinitionsEngine.load_source_csv(src)
+    assert len(regs) == 3
+    assert regs[0].action == "10"
+    assert regs[1].action == "8"
+    assert regs[1].coef_a == "1.000000"
+    assert regs[1].coef_b == "0.000000"
+    assert regs[2].action == "4"
+
+    out = tmp_path / "INV_TestVendor_M1.csv"
+    _SampleRawEngine.write_definition_file(out, "Inverter", "M1", regs)
+    ok, issues = verify_file_pillars(out, strict_crlf=True)
+    assert ok, f"Expected clean 5-pillar pass after action coercion, got: {issues}"

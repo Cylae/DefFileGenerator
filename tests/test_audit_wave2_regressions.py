@@ -528,3 +528,32 @@ def test_vendor_writers_preserve_existing_file_on_midwrite_failure(tmp_path: Pat
         assert target.read_bytes() == sentinel, f"{fname} was corrupted after mid-write failure"
         leftover_tmps = [p for p in tmp_path.iterdir() if p.suffix == ".tmp"]
         assert not leftover_tmps, f"Leftover temp files after failure in {fname}: {leftover_tmps}"
+
+
+def test_x7_compute_coefficients_rejects_nan_and_infinity() -> None:
+    """Non-finite scale inputs must fall back safely to (1.0, 0.0)."""
+    from DefFileGenerator.vendors.x7 import compute_coefficients
+
+    assert compute_coefficients("nan") == (1.0, 0.0)
+    assert compute_coefficients("inf") == (1.0, 0.0)
+    assert compute_coefficients("-inf") == (1.0, 0.0)
+    assert compute_coefficients("0") == (1.0, 0.0)
+
+
+def test_sma_nested_webdynsunpm_routes_companion_ini_to_sibling_webdynsun(tmp_path: Path) -> None:
+    """When SMA production resolves inside WebdynSunPM/, companion .ini goes into ../WebdynSun/."""
+    from DefFileGenerator.vendors.sma import generate_all_sma_definitions
+
+    repo_root = Path(__file__).resolve().parent.parent
+    nested_wpm = tmp_path / "production" / "SMA" / "SunnyBoy" / "WebdynSunPM"
+    nested_wpm.mkdir(parents=True, exist_ok=True)
+    # Seed one canonical CSV target inside nested WebdynSunPM/
+    csv_target = nested_wpm / "INV_SMA_SunnyBoy.csv"
+    csv_target.write_bytes(
+        b"Modbus;Inverter;SMA;SB;;;;;;;\r\n1;3;30001;U16;;P;P_AC;1.0;0.0;W;4\r\n"
+    )
+
+    generate_all_sma_definitions(repo_root, output_root=tmp_path)
+    expected_ini = nested_wpm.parent / "WebdynSun" / "INV_SMA_SunnyBoy.ini"
+    assert expected_ini.is_file()
+    assert not csv_target.with_suffix(".ini").exists()

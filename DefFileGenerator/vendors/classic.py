@@ -14,12 +14,11 @@ Strictly aligned with WebdynSunPM specifications:
 from __future__ import annotations
 
 import csv
-import shutil
 from pathlib import Path
 from typing import Any
 
 from DefFileGenerator.def_gen import Generator
-from DefFileGenerator.io_utils import staged_text_output
+from DefFileGenerator.io_utils import atomic_copy_file, staged_text_output
 from DefFileGenerator.production_governor import verify_file_pillars
 
 
@@ -5457,17 +5456,17 @@ def generate_all_classic_definitions(
     generated: dict[str, Path] = {}
 
     for fname, cat, mfg, model, rows in targets:
-        # 1. Primary write into production/
+        # 1. Primary write and validation into production/
         prod_path = prod_dir / fname
         write_certified_csv(prod_path, cat, mfg, model, rows)
+        is_valid, issues = verify_file_pillars(prod_path, strict_crlf=True)
+        if not is_valid:
+            raise ValueError(f"Pillar violation at {prod_path}:\n" + "\n".join(issues))
         generated[fname] = prod_path
 
-        # 2. Synchronize byte-identical copies across all redundant directories
+        # 2. Synchronize atomic byte-identical copies across target directories
         for target_dir in (gen_dir, tag_dir, def_classic_dir):
             dest = target_dir / fname
-            shutil.copy2(prod_path, dest)
-            is_valid, issues = verify_file_pillars(dest)
-            if not is_valid:
-                raise ValueError(f"Pillar violation at {dest}:\n" + "\n".join(issues))
+            atomic_copy_file(prod_path, dest)
 
     return generated

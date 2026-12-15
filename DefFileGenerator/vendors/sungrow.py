@@ -26,6 +26,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from DefFileGenerator.io_utils import DefinitionIndex
 from DefFileGenerator.vendors._base import (
     BaseProductionVendorEngine,
 )
@@ -41,17 +42,23 @@ class SungrowDefinitionsEngine(BaseProductionVendorEngine):
     NETWORK_SHARE_SUBDIR: str = "Sungrow"
 
     @classmethod
+    def _model_header_name(cls, model: str) -> str:
+        return "SG-Series" if model == "SG_Series" else model
+
+    @classmethod
     def get_model_definitions(
         cls, repo_root: Path
     ) -> dict[str, tuple[str, str, list[ModbusRegisterDef]]]:
         """Return certified Sungrow model definitions mapped to (Category, Filename, Registers)."""
         models: dict[str, tuple[str, str, list[ModbusRegisterDef]]] = {}
+        prod_index = DefinitionIndex(repo_root / "production")
 
         # 1. PowerStack ST255CS Liquid-Cooled BESS
         src = cls._find_source(
             repo_root,
             "BAT_Sungrow_v3.csv",
             "Modbus/Battery/Sungrow_Battery_v3.csv",
+            prod_index=prod_index,
         )
         if src:
             models["PowerStack_ST255CS"] = (
@@ -65,6 +72,7 @@ class SungrowDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "BAT_Sungrow_LC3000.csv",
             "Modbus/Battery/LC3000.csv",
+            prod_index=prod_index,
         )
         if src:
             models["LC3000"] = ("Battery", "BAT_Sungrow_LC3000.csv", cls.load_source_csv(src))
@@ -74,6 +82,7 @@ class SungrowDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "BAT_Sungrow_v2.csv",
             "Modbus/Battery/Sungrow_Battery_v2.csv",
+            prod_index=prod_index,
         )
         if src:
             models["FullMap_v2"] = (
@@ -87,6 +96,7 @@ class SungrowDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "BAT_Sungrow_Battery.csv",
             "Modbus/Battery/Sungrow_Battery.csv",
+            prod_index=prod_index,
         )
         if src:
             models["Battery"] = ("Battery", "BAT_Sungrow_Battery.csv", cls.load_source_csv(src))
@@ -96,6 +106,7 @@ class SungrowDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Sungrow_GENERIC_V.1.1.58.csv",
             "Modbus/old/INV_SUNGROW_GENERIC_V.1.1.58.csv",
+            prod_index=prod_index,
         )
         if src:
             models["SG_Series_Generic"] = (
@@ -109,6 +120,7 @@ class SungrowDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Sungrow_SG_Series.csv",
             "Modbus/Inverter/INV_SUNGROW_GENERIC.csv",
+            prod_index=prod_index,
         )
         if src:
             models["SG_Series"] = (
@@ -122,6 +134,7 @@ class SungrowDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Sungrow_Generic.csv",
             "Modbus/Inverter/INV_SUNGROW_GENERIC.csv",
+            prod_index=prod_index,
         )
         if src:
             models["Generic"] = ("Inverter", "INV_Sungrow_Generic.csv", cls.load_source_csv(src))
@@ -131,6 +144,7 @@ class SungrowDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "COM_Sungrow_MODBUS_SUNGROW_Logger1000-3000.csv",
             "Modbus/Logger/MODBUS_SUNGROW_Logger1000-3000.csv",
+            prod_index=prod_index,
         )
         if src:
             models["Logger1000_3000"] = (
@@ -144,6 +158,7 @@ class SungrowDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "COM_Sungrow_TI_20241202_EMS300CP_IEC104_Modbus_Communication_Protocol_P014_software_version_CN_EN.csv",
             "Modbus/Battery/Sources/TI_20241202_EMS300CP_IEC104&Modbus Communication Protocol（P014 software version）_CN&EN.xlsx",
+            prod_index=prod_index,
         )
         if src:
             models["EMS300CP"] = ("Logger", "COM_Sungrow_EMS300CP.csv", cls.load_source_csv(src))
@@ -153,6 +168,7 @@ class SungrowDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "COM_Sungrow_TI_20251013_LC300_Modbus_Communication_Protocol_V8_EN.csv",
             "Modbus/Battery/Sources/TI_20251013_LC300_Modbus Communication Protocol_V8_EN.xlsx",
+            prod_index=prod_index,
         )
         if src:
             models["LC300_Modbus"] = (
@@ -166,6 +182,7 @@ class SungrowDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Sungrow_PVCombinerBox.csv",
             "Modbus/PV Combiner box with 24 inputs/SUNGROW_PVCombinerBox.csv",
+            prod_index=prod_index,
         )
         if src:
             models["PVCombinerBox"] = (
@@ -175,36 +192,3 @@ class SungrowDefinitionsEngine(BaseProductionVendorEngine):
             )
 
         return models
-
-    @classmethod
-    def generate_all(cls, repo_root: Path, output_root: Path | None = None) -> dict[str, Path]:
-        """
-        Generate and synchronize all certified Sungrow definitions across the repository.
-        Returns a mapping of model name to generated production file path.
-        """
-        models = cls.get_model_definitions(repo_root)
-        output_paths: dict[str, Path] = {}
-        out_root = output_root if output_root is not None else repo_root
-
-        prod_dir = out_root / "production"
-        def_dir = out_root / "Definitions"
-        sungrow_def_dir = out_root / "Definitions" / "Sungrow"
-        gen_dir = out_root / "generated_definitions"
-        tag_dir = out_root / "tagged_definitions"
-
-        target_dirs = [prod_dir, def_dir, sungrow_def_dir, gen_dir, tag_dir]
-        for d in target_dirs:
-            d.mkdir(parents=True, exist_ok=True)
-
-        for model, (cat, filename, regs) in models.items():
-            model_header = "SG-Series" if model == "SG_Series" else model
-            prod_file = prod_dir / filename
-            cls.write_definition_file(prod_file, cat, model_header, regs)
-            output_paths[model] = prod_file
-
-            # Mirror to target synchronization directories
-            for target_dir in [sungrow_def_dir, def_dir, gen_dir, tag_dir]:
-                mirror_file = target_dir / filename
-                mirror_file.write_bytes(prod_file.read_bytes())
-
-        return output_paths

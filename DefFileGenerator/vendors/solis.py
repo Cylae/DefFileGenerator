@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from DefFileGenerator.io_utils import DefinitionIndex
 from DefFileGenerator.vendors._base import (
     BaseSearchVendorEngine,
 )
@@ -73,37 +74,17 @@ class SolisDefinitionsEngine(BaseSearchVendorEngine):
             ),
         ]
 
+        index_cache: dict[str, DefinitionIndex] = {}
         for model_key, category, out_name, src_name in specs:
             src = (
-                self._find_source(repo_root, src_name)
-                or self._find_source(repo_root, out_name)
-                or self._find_source(repo_root, f"{out_name[:-4]}_Generic.csv")
+                self._find_source(repo_root, src_name, index_cache=index_cache)
+                or self._find_source(repo_root, out_name, index_cache=index_cache)
+                or self._find_source(
+                    repo_root, f"{out_name[:-4]}_Generic.csv", index_cache=index_cache
+                )
             )
             if src and src.exists():
                 regs = self.load_source_csv(src)
                 models[model_key] = (category, out_name, regs)
 
         return models
-
-    def generate_all(self, repo_root: Path, output_root: Path | None = None) -> list[Path]:
-        """Generate all certified Solis definitions into output directories."""
-        generated: list[Path] = []
-        models = self.get_model_definitions(repo_root)
-        out_root = output_root if output_root is not None else repo_root
-
-        output_dirs = [
-            out_root / "Definitions" / "Solis",
-            out_root / "production",
-            out_root / "Definitions",
-            out_root / "generated_definitions",
-            out_root / "tagged_definitions",
-        ]
-
-        for model_key, (category, out_name, regs) in models.items():
-            for out_dir in output_dirs:
-                dest = out_dir / out_name
-                self.write_definition_file(dest, category, model_key, regs)
-                if out_dir == out_root / "Definitions" / "Solis":
-                    generated.append(dest)
-
-        return generated

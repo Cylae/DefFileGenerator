@@ -27,6 +27,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from DefFileGenerator.io_utils import DefinitionIndex
 from DefFileGenerator.vendors._base import (
     BaseProductionVendorEngine,
 )
@@ -47,12 +48,14 @@ class KacoDefinitionsEngine(BaseProductionVendorEngine):
     ) -> dict[str, tuple[str, str, list[ModbusRegisterDef]]]:
         """Return certified Kaco model definitions mapped to (Category, Filename, Registers)."""
         models: dict[str, tuple[str, str, list[ModbusRegisterDef]]] = {}
+        prod_index = DefinitionIndex(repo_root / "production")
 
         # 1. blueplanet 125 NX3 M10 SunSpec
         src = cls._find_source(
             repo_root,
             "INV_Kaco_95308-LOGNON_SunSpec_inverter_KACO_new_energy_blueplanet_125_NX3_M10_IEC_5.0.3.3-ec484f_modbusRTU.csv",
             "Modbus/95308-LOGNON_SunSpec_inverter_KACO_new_energy_blueplanet_125_NX3_M10_IEC_5.0.3.3-ec484f_modbusRTU.csv",
+            prod_index=prod_index,
         )
         if src:
             models["blueplanet_125_NX3_M10"] = (
@@ -66,6 +69,7 @@ class KacoDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Kaco_SunSpec_inverter_KACO_new_energy_blueplanet_100_NX3_M8_IEC_5.0.3.3-ec484f_modbusRTU.csv",
             "Modbus/SunSpec_inverter_KACO_new_energy_blueplanet_100_NX3_M8_IEC_5.0.3.3-ec484f_modbusRTU.csv",
+            prod_index=prod_index,
         )
         if src:
             models["blueplanet_100_NX3_M8"] = (
@@ -79,6 +83,7 @@ class KacoDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Kaco_blueplanet_125_TL3.csv",
             "Modbus/WPM00D3FF_SunSpec_inverter_KACO_new_energy_blueplanet_125_TL3_02.37-17d56298_modbusTCP.csv",
+            prod_index=prod_index,
         )
         if src:
             models["blueplanet_125_TL3"] = (
@@ -92,6 +97,7 @@ class KacoDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Kaco_GOUSSARD_SunSpec_inverter_KACO_new_energy_blueplanet_50.0_TL3_WM_V5.24_modbusTCP.csv",
             "Modbus/GOUSSARD_SunSpec_inverter_KACO_new_energy_blueplanet_50.0_TL3_WM_V5.24_modbusTCP.csv",
+            prod_index=prod_index,
         )
         if src:
             models["blueplanet_50.0_TL3"] = (
@@ -105,6 +111,7 @@ class KacoDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Kaco_blueplanet_50.0_NX3_M5.csv",
             "Modbus/WPM016888_SunSpec_inverter_KACO_new_energy_bp_50.0_NX3_M5_V610-03030-04__modbusRTU.csv",
+            prod_index=prod_index,
         )
         if src:
             models["blueplanet_50.0_NX3_M5"] = (
@@ -118,6 +125,7 @@ class KacoDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Kaco_MOURLON_SunSpec_inverter_KACO_new_energy_blueplanet_20.0_TL3_V5.20_modbusTCP_1.csv",
             "Modbus/MOURLON_SunSpec_inverter_KACO_new_energy_blueplanet_20.0_TL3_V5.20_modbusTCP__1.csv",
+            prod_index=prod_index,
         )
         if src:
             models["blueplanet_20.0_TL3"] = (
@@ -131,6 +139,7 @@ class KacoDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Kaco_CHRISTIANS_SunSpec_inverter_KACO_new_energy_blueplanet_15.0_TL3_V5.20_modbusTCP_1.csv",
             "Modbus/CHRISTIANS_SunSpec_inverter_KACO_new_energy_blueplanet_15.0_TL3_V5.20_modbusTCP__1.csv",
+            prod_index=prod_index,
         )
         if src:
             models["blueplanet_15.0_TL3"] = (
@@ -144,6 +153,7 @@ class KacoDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Kaco_NX1.csv",
             "Modbus/KACO_NX1.csv",
+            prod_index=prod_index,
         )
         if src:
             models["blueplanet_NX1"] = (
@@ -157,6 +167,7 @@ class KacoDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Kaco_NX1-NX3_ModbusRTU.csv",
             "Modbus/Kaco_NX1-NX3_ModbusRTU.csv",
+            prod_index=prod_index,
         )
         if src:
             models["blueplanet_NX3"] = (
@@ -170,6 +181,7 @@ class KacoDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Kaco_CHRISTIAENS_SunSpec_inverter_KACO_new_energy_Powador_60.0_TL3_V3.52_modbusTCP.csv",
             "Modbus/CHRISTIAENS_SunSpec_inverter_KACO_new_energy_Powador_60.0_TL3_V3.52_modbusTCP.csv",
+            prod_index=prod_index,
         )
         if src:
             models["Powador_60.0_TL3"] = (
@@ -179,35 +191,3 @@ class KacoDefinitionsEngine(BaseProductionVendorEngine):
             )
 
         return models
-
-    @classmethod
-    def generate_all(cls, repo_root: Path, output_root: Path | None = None) -> dict[str, Path]:
-        """
-        Generate and synchronize all certified Kaco definitions across the repository.
-        Returns a mapping of model name to generated production file path.
-        """
-        models = cls.get_model_definitions(repo_root)
-        output_paths: dict[str, Path] = {}
-        out_root = output_root if output_root is not None else repo_root
-
-        prod_dir = out_root / "production"
-        def_dir = out_root / "Definitions"
-        kaco_def_dir = out_root / "Definitions" / "Kaco"
-        gen_dir = out_root / "generated_definitions"
-        tag_dir = out_root / "tagged_definitions"
-
-        target_dirs = [prod_dir, def_dir, kaco_def_dir, gen_dir, tag_dir]
-        for d in target_dirs:
-            d.mkdir(parents=True, exist_ok=True)
-
-        for model, (cat, filename, regs) in models.items():
-            prod_file = prod_dir / filename
-            cls.write_definition_file(prod_file, cat, model, regs)
-            output_paths[model] = prod_file
-
-            # Mirror to target synchronization directories
-            for target_dir in [kaco_def_dir, def_dir, gen_dir, tag_dir]:
-                mirror_file = target_dir / filename
-                mirror_file.write_bytes(prod_file.read_bytes())
-
-        return output_paths

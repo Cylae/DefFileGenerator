@@ -287,3 +287,30 @@ def test_notes_md_injected_into_sources_readme_and_excluded_from_binaries(tmp_pa
     readme_txt = (src / "README.md").read_text(encoding="utf-8")
     assert "## Technical Notes" in readme_txt
     assert "19200 baud 8E1" in readme_txt
+
+
+def test_update_range_versions_concurrent_calls_preserve_history(tmp_path: Path) -> None:
+    """Concurrent update_range_versions calls on one range never clobber version history."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    rng_dir = tmp_path / "Acme" / "Concurrent"
+    wpm = rng_dir / "WebdynSunPM"
+    wsun = rng_dir / "WebdynSun"
+    wpm.mkdir(parents=True, exist_ok=True)
+    wsun.mkdir(parents=True, exist_ok=True)
+    (wpm / "INV_Acme_Concurrent_Generic.csv").write_text(
+        "Modbus;Inverter;Acme;Concurrent Generic;;;;;;;\r\n"
+        "1;3;100;U16;;Power;P_AC;1.000000;0.000000;W;4\r\n",
+        encoding="utf-8",
+    )
+    (wsun / "INV_Acme_Concurrent_Generic.ini").write_text(
+        "Modbus_VariablesTables={\r\n}\r\n", encoding="utf-8"
+    )
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(lambda _: update_range_versions(rng_dir), range(8)))
+
+    assert len(results) == 8
+    final = json.loads((rng_dir / "VERSIONS.json").read_text(encoding="utf-8"))
+    assert "WebdynSunPM/INV_Acme_Concurrent_Generic.csv" in final["files"]
+    assert "WebdynSun/INV_Acme_Concurrent_Generic.ini" in final["files"]

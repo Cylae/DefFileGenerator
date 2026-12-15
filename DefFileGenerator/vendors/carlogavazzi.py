@@ -27,6 +27,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from pathlib import Path
 
+from DefFileGenerator.io_utils import atomic_copy_file
 from DefFileGenerator.vendors._base import (
     BaseVendorDefinitionsEngine,
 )
@@ -3742,7 +3743,6 @@ class CarloGavazziDefinitionsEngine(BaseVendorDefinitionsEngine):
 
             # Mirror to target synchronization directories
             for target_dir in [cg_def_dir, def_dir, gen_dir, tag_dir]:
-                mirror_file = target_dir / filename
-                mirror_file.write_bytes(prod_file.read_bytes())
+                atomic_copy_file(prod_file, target_dir / filename)
 
         return output_paths

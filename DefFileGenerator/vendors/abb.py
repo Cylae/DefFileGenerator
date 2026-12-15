@@ -30,6 +30,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from DefFileGenerator.io_utils import DefinitionIndex
 from DefFileGenerator.vendors._base import (
     BaseProductionVendorEngine,
 )
@@ -55,6 +56,7 @@ class AbbDefinitionsEngine(BaseProductionVendorEngine):
         from DefFileGenerator.range_consolidator import resolve_consolidated_source
 
         models: dict[str, tuple[str, str, list[ModbusRegisterDef]]] = {}
+        prod_index = DefinitionIndex(repo_root / "production")
 
         direct_specs = [
             (
@@ -123,6 +125,7 @@ class AbbDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_ABB_PVS-30-TL.csv",
             "Sunspec/Fichiers PM/Gamme PVS 30/LM1_SunSpec_inverter_FIMER_PVS-30-TL_2117E_modbusTCP.csv",
+            prod_index=prod_index,
         )
         if src_pvs30:
             models["PVS-30-TL"] = (
@@ -136,6 +139,7 @@ class AbbDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_ABB_AURORA_CENTRAL.csv",
             "Modbus/Central/INV_ABB_AURORA_CENTRAL_TEST.csv",
+            prod_index=prod_index,
         )
         if src_aurora:
             models["AURORA_Central"] = (
@@ -149,6 +153,7 @@ class AbbDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_ABB_PVI-10.0_12.5.csv",
             "Modbus/Fichiers PM/Gamme PVI/10.0 et 12.5 ABB_PVIMODBUS.csv",
+            prod_index=prod_index,
         )
         if src_pvi10:
             models["PVI-10.0_12.5"] = (
@@ -158,35 +163,3 @@ class AbbDefinitionsEngine(BaseProductionVendorEngine):
             )
 
         return models
-
-    @classmethod
-    def generate_all(cls, repo_root: Path, output_root: Path | None = None) -> dict[str, Path]:
-        """
-        Generate and synchronize all certified ABB definitions across the repository.
-        Returns a mapping of model name to generated production file path.
-        """
-        models = cls.get_model_definitions(repo_root)
-        output_paths: dict[str, Path] = {}
-        out_root = output_root if output_root is not None else repo_root
-
-        prod_dir = out_root / "production"
-        def_dir = out_root / "Definitions"
-        abb_def_dir = out_root / "Definitions" / "ABB"
-        gen_dir = out_root / "generated_definitions"
-        tag_dir = out_root / "tagged_definitions"
-
-        target_dirs = [prod_dir, def_dir, abb_def_dir, gen_dir, tag_dir]
-        for d in target_dirs:
-            d.mkdir(parents=True, exist_ok=True)
-
-        for model, (cat, filename, regs) in models.items():
-            prod_file = prod_dir / filename
-            cls.write_definition_file(prod_file, cat, model, regs)
-            output_paths[model] = prod_file
-
-            # Mirror to target synchronization directories
-            for target_dir in [abb_def_dir, def_dir, gen_dir, tag_dir]:
-                mirror_file = target_dir / filename
-                mirror_file.write_bytes(prod_file.read_bytes())
-
-        return output_paths

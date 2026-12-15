@@ -126,8 +126,16 @@ class TestDefGenWave21(unittest.TestCase):
                 os.unlink(tf_path)
 
     def test_generate_template_invalid_path(self) -> None:
-        res = generate_template("/invalid_dir_9999/test_template.csv")
-        self.assertFalse(res)
+        with tempfile.TemporaryDirectory() as folder:
+            missing = os.path.join(folder, "missing")
+            self.assertFalse(generate_template(os.path.join(missing, "test_template.csv")))
+            self.assertFalse(os.path.exists(missing))
+            parent = os.path.join(folder, "file-not-directory")
+            with open(parent, "xb") as stream:
+                stream.write(b"preserve")
+            self.assertFalse(generate_template(os.path.join(parent, "test_template.csv")))
+            with open(parent, "rb") as stream:
+                self.assertEqual(stream.read(), b"preserve")
 
     def test_run_generator_missing_input_file(self) -> None:
         cfg = GeneratorConfig(input_file="non_existent_file_9999.csv", output="out.csv")

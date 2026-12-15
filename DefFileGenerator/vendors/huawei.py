@@ -30,6 +30,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from DefFileGenerator.io_utils import DefinitionIndex
 from DefFileGenerator.vendors._base import (
     BaseProductionVendorEngine,
 )
@@ -50,12 +51,14 @@ class HuaweiDefinitionsEngine(BaseProductionVendorEngine):
     ) -> dict[str, tuple[str, str, list[ModbusRegisterDef]]]:
         """Return certified Huawei model definitions mapped to (Category, Filename, Registers)."""
         models: dict[str, tuple[str, str, list[ModbusRegisterDef]]] = {}
+        prod_index = DefinitionIndex(repo_root / "production")
 
         # 1. SUN2000-V4 Generic
         src = cls._find_source(
             repo_root,
             "INV_Huawei_ModbusV4.csv",
             "Inverter/HUAWEI_V4.csv",
+            prod_index=prod_index,
         )
         if src:
             models["SUN2000-V4_Generic"] = (
@@ -69,6 +72,7 @@ class HuaweiDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Huawei_MODBUS_2345.csv",
             "Inverter/OLD/1/Huawei_2345.csv",
+            prod_index=prod_index,
         )
         if src:
             models["SUN2000-2_5KTL"] = (
@@ -82,6 +86,7 @@ class HuaweiDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Huawei_MODBUS_81012141820.csv",
             "Inverter/OLD/1/Huawei_81012141820_Test.csv",
+            prod_index=prod_index,
         )
         if src:
             models["SUN2000-8_20KTL"] = (
@@ -95,6 +100,7 @@ class HuaweiDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Huawei_SUN2000-M3.csv",
             "Inverter/SunSpec/WPM015E12_modbusRTU_Inverter_Huawei_SUN2000-30KTL-M3_DV3LZV3H4Q.csv",
+            prod_index=prod_index,
         )
         if src:
             models["SUN2000-30_40KTL-M3"] = (
@@ -108,6 +114,7 @@ class HuaweiDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Huawei_364233-A.csv",
             "Inverter/OLD/1/Huawei_364233-A.csv",
+            prod_index=prod_index,
         )
         if src:
             models["SUN2000-33A_36_42KTL"] = (
@@ -121,6 +128,7 @@ class HuaweiDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Huawei_7550606570-M0.csv",
             "Inverter/OLD/1/Huawei_7550606570-M0.csv",
+            prod_index=prod_index,
         )
         if src:
             models["SUN2000-50_70KTL-M0"] = (
@@ -134,6 +142,7 @@ class HuaweiDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Huawei_MODBUS_60-HV.csv",
             "Inverter/OLD/1/Huawei_60-HV.csv",
+            prod_index=prod_index,
         )
         if src:
             models["SUN2000-60KTL-HV"] = (
@@ -147,6 +156,7 @@ class HuaweiDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Huawei_MODBUS_9095100105.csv",
             "Inverter/OLD/1/Huawei_9095100105.csv",
+            prod_index=prod_index,
         )
         if src:
             models["SUN2000-90_105KTL"] = (
@@ -160,6 +170,7 @@ class HuaweiDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Huawei_ModbusV3.csv",
             "Inverter/OLD/3/HUAWEI_V3.csv",
+            prod_index=prod_index,
         )
         if src:
             models["SUN2000-V3"] = (
@@ -173,6 +184,7 @@ class HuaweiDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "INV_Huawei_Modbus_All_V3.csv",
             "Inverter/OLD/0/HUAWEI (SUN2000C00).csv",
+            prod_index=prod_index,
         )
         if src:
             models["SUN2000-All_V3"] = (
@@ -186,6 +198,7 @@ class HuaweiDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "BAT_Huawei_Luna2000.csv",
             "Battery_Luna2000/HUAWEI_Luna_2000.csv",
+            prod_index=prod_index,
         )
         if src:
             models["LUNA2000"] = ("Battery", "BAT_Huawei_LUNA2000.csv", cls.load_source_csv(src))
@@ -195,6 +208,7 @@ class HuaweiDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "BAT_Huawei_INV_STORAGE.csv",
             "Inverter/HUAWEI_INV_STORAGE.csv",
+            prod_index=prod_index,
         )
         if src:
             models["LUNA2000_Storage"] = (
@@ -208,6 +222,7 @@ class HuaweiDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "COM_Huawei_SmartLogger3000.csv",
             "SmartLogger/SL3000/HUAWEI_SmartLogger3000.csv",
+            prod_index=prod_index,
         )
         if src:
             models["SmartLogger3000"] = (
@@ -221,6 +236,7 @@ class HuaweiDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "COM_Huawei_DEF_HUAWEI_SmartLogger_VSeries.csv",
             "SmartLogger/V Series/DEF_HUAWEI_SmartLogger_VSeries.csv",
+            prod_index=prod_index,
         )
         if src:
             models["SmartLogger_VSeries"] = (
@@ -234,40 +250,9 @@ class HuaweiDefinitionsEngine(BaseProductionVendorEngine):
             repo_root,
             "MET_Huawei_PowerMeter.csv",
             "Meter/HUAWEI_PowerMeter.csv",
+            prod_index=prod_index,
         )
         if src:
             models["PowerMeter"] = ("Meter", "MET_Huawei_PowerMeter.csv", cls.load_source_csv(src))
 
         return models
-
-    @classmethod
-    def generate_all(cls, repo_root: Path, output_root: Path | None = None) -> dict[str, Path]:
-        """
-        Generate and synchronize all certified Huawei definitions across the repository.
-        Returns a mapping of model name to generated production file path.
-        """
-        models = cls.get_model_definitions(repo_root)
-        output_paths: dict[str, Path] = {}
-        out_root = output_root if output_root is not None else repo_root
-
-        prod_dir = out_root / "production"
-        def_dir = out_root / "Definitions"
-        huawei_def_dir = out_root / "Definitions" / "Huawei"
-        gen_dir = out_root / "generated_definitions"
-        tag_dir = out_root / "tagged_definitions"
-
-        target_dirs = [prod_dir, def_dir, huawei_def_dir, gen_dir, tag_dir]
-        for d in target_dirs:
-            d.mkdir(parents=True, exist_ok=True)
-
-        for model, (cat, filename, regs) in models.items():
-            prod_file = prod_dir / filename
-            cls.write_definition_file(prod_file, cat, model, regs)
-            output_paths[model] = prod_file
-
-            # Mirror to target synchronization directories
-            for target_dir in [huawei_def_dir, def_dir, gen_dir, tag_dir]:
-                mirror_file = target_dir / filename
-                mirror_file.write_bytes(prod_file.read_bytes())
-
-        return output_paths

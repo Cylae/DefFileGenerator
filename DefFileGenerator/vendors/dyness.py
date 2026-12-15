@@ -859,7 +859,7 @@ class DynessDefinitionGenerator:
 
         # 2.5 Resolve and eliminate any address collisions (O(N) interval tracking)
         clean_registers: list[dict[str, Any]] = []
-        occupied_spans: dict[int, list[tuple[int, int, str]]] = {}
+        max_end_by_info1: dict[int, int] = {}
 
         for rec in deduped:
             try:
@@ -872,18 +872,9 @@ class DynessDefinitionGenerator:
             start_addr = base_addr
             end_addr = base_addr + max(1, reg_count) - 1
 
-            if info1 not in occupied_spans:
-                occupied_spans[info1] = []
-
-            # Check overlap with already accepted registers in this info1 space
-            overlap = False
-            for prev_start, prev_end, _prev_name in occupied_spans[info1]:
-                if max(start_addr, prev_start) <= min(end_addr, prev_end):
-                    overlap = True
-                    break
-
-            if not overlap:
-                occupied_spans[info1].append((start_addr, end_addr, rec["name"]))
+            prev_end = max_end_by_info1.get(info1)
+            if prev_end is None or start_addr > prev_end:
+                max_end_by_info1[info1] = end_addr
                 clean_registers.append(rec)
 
         # 3. Assign SunPM canonical tags with strict tag uniqueness

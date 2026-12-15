@@ -17,6 +17,7 @@ import json
 import math
 import re
 import sys
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
@@ -223,6 +224,7 @@ def write_definition_file(
 ) -> tuple[bool, Any]:
     """Writes a strictly compliant WebdynSunPM definition file in UTF-8 without BOM."""
     out_path = Path(output_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     norm_proto = Generator.normalize_protocol(protocol)
     with staged_text_output(str(out_path), encoding="utf-8") as f:
         writer = csv.writer(f, delimiter=";", lineterminator="\r\n")
@@ -253,7 +255,12 @@ def write_definition_file(
 
 def parse_mars_workbook_all(xlsx_path: str | Path) -> dict[str, list[dict[str, Any]]]:
     """Parses all required sheets from the Mars Local Controller V7.0 workbook."""
-    wb = openpyxl.load_workbook(str(xlsx_path), data_only=True)
+    with closing(openpyxl.load_workbook(str(xlsx_path), data_only=True)) as wb:
+        return _parse_mars_workbook_sheets(wb)
+
+
+def _parse_mars_workbook_sheets(wb: openpyxl.Workbook) -> dict[str, list[dict[str, Any]]]:
+    """Extract Mars register definitions from an open openpyxl workbook."""
 
     # 1. Sheet: LC Information
     ws_lc = wb["LC Information"]
@@ -818,7 +825,7 @@ def generate_mars_requested_definitions(
 
     p4_1unit = out_dir / "MarsRenewable_LC-AC_1Unit.csv"
     lc_ac_1unit = _build_ac_regs(raw, num_units=1) + _build_lc_cooling_regs(raw, num_units=1)
-    write_definition_file(
+    valid, rep = write_definition_file(
         p4_1unit,
         "Modbus",
         "Inverter",
@@ -827,6 +834,8 @@ def generate_mars_requested_definitions(
         lc_ac_1unit,
         strict_overlap=True,
     )
+    if not valid:
+        raise ValueError(f"Validation failed for {p4_1unit.name}: {rep.issues}")
     generated["MarsRenewable_LC-AC_1Unit.csv"] = p4_1unit
 
     p4_lc = out_dir / "MarsRenewable_LC.csv"
@@ -844,7 +853,7 @@ def generate_mars_requested_definitions(
     generated["MarsRenewable_LC.csv"] = p4_lc
 
     p4_lc_alias = out_dir / "MarsRenewable_LiquidCooling.csv"
-    write_definition_file(
+    valid, rep = write_definition_file(
         p4_lc_alias,
         "Modbus",
         "Inverter",
@@ -853,10 +862,12 @@ def generate_mars_requested_definitions(
         lc_cool_regs,
         strict_overlap=True,
     )
+    if not valid:
+        raise ValueError(f"Validation failed for {p4_lc_alias.name}: {rep.issues}")
     generated["MarsRenewable_LiquidCooling.csv"] = p4_lc_alias
 
     p4_lc_1u = out_dir / "MarsRenewable_LC_1Unit.csv"
-    write_definition_file(
+    valid, rep = write_definition_file(
         p4_lc_1u,
         "Modbus",
         "Inverter",
@@ -865,6 +876,8 @@ def generate_mars_requested_definitions(
         _build_lc_cooling_regs(raw, num_units=1),
         strict_overlap=True,
     )
+    if not valid:
+        raise ValueError(f"Validation failed for {p4_lc_1u.name}: {rep.issues}")
     generated["MarsRenewable_LC_1Unit.csv"] = p4_lc_1u
 
     p4_ac = out_dir / "MarsRenewable_AC.csv"
@@ -876,7 +889,7 @@ def generate_mars_requested_definitions(
     generated["MarsRenewable_AC.csv"] = p4_ac
 
     p4_ac_alias = out_dir / "MarsRenewable_AirCooling.csv"
-    write_definition_file(
+    valid, rep = write_definition_file(
         p4_ac_alias,
         "Modbus",
         "Inverter",
@@ -885,10 +898,12 @@ def generate_mars_requested_definitions(
         ac_regs,
         strict_overlap=True,
     )
+    if not valid:
+        raise ValueError(f"Validation failed for {p4_ac_alias.name}: {rep.issues}")
     generated["MarsRenewable_AirCooling.csv"] = p4_ac_alias
 
     p4_ac_1u = out_dir / "MarsRenewable_AC_1Unit.csv"
-    write_definition_file(
+    valid, rep = write_definition_file(
         p4_ac_1u,
         "Modbus",
         "Inverter",
@@ -897,6 +912,8 @@ def generate_mars_requested_definitions(
         _build_ac_regs(raw, num_units=1),
         strict_overlap=True,
     )
+    if not valid:
+        raise ValueError(f"Validation failed for {p4_ac_1u.name}: {rep.issues}")
     generated["MarsRenewable_AC_1Unit.csv"] = p4_ac_1u
 
     meter_regs = _build_meter1_regs(raw)
@@ -1083,7 +1100,8 @@ def _validate_mars_csv(range_name: str, csv_path: Path) -> list[str]:
     """Validate register-level MarsRenewable invariants cleanly."""
     errors: list[str] = []
     try:
-        rows = list(csv.reader(csv_path.open(encoding="utf-8-sig", newline=""), delimiter=";"))
+        with csv_path.open(encoding="utf-8-sig", newline="") as fp:
+            rows = list(csv.reader(fp, delimiter=";"))
     except (OSError, UnicodeError) as exc:
         return [f"{range_name}: cannot read CSV ({exc})"]
     if not rows or len(rows[0]) != 11:

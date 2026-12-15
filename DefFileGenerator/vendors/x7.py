@@ -14,14 +14,15 @@ Strictly aligned with Apollo-Standard specifications:
 from __future__ import annotations
 
 import csv
-import shutil
+import math
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
 import openpyxl
 
 from DefFileGenerator.def_gen import Generator
-from DefFileGenerator.io_utils import staged_text_output
+from DefFileGenerator.io_utils import atomic_copy_file, staged_text_output
 from DefFileGenerator.production_governor import verify_file_pillars
 
 # Mapping of raw units to clean Webdyn units
@@ -111,6 +112,8 @@ def compute_coefficients(scale: Any) -> tuple[float, float]:
         return 1.0, 0.0
     try:
         val = float(scale_str)
+        if not math.isfinite(val) or val == 0.0:
+            return 1.0, 0.0
         if val > 1.0:
             return 1.0 / val, 0.0
         return val, 0.0
@@ -183,7 +186,12 @@ def parse_x7_workbook(xlsx_path: Path | str) -> dict[str, list[dict[str, Any]]]:
     if not xlsx_path.is_file():
         raise FileNotFoundError(f"X7 workbook not found at: {xlsx_path}")
 
-    wb = openpyxl.load_workbook(str(xlsx_path), data_only=True)
+    with closing(openpyxl.load_workbook(str(xlsx_path), data_only=True)) as wb:
+        return _parse_x7_workbook_sheets(wb)
+
+
+def _parse_x7_workbook_sheets(wb: openpyxl.Workbook) -> dict[str, list[dict[str, Any]]]:
+    """Extract X7 register definitions from an open openpyxl workbook."""
 
     # Structure to hold parsed registers per subsystem
     parsed: dict[str, list[dict[str, Any]]] = {
@@ -1095,8 +1103,4 @@ def deploy_redundant_definitions(
             dest = d / fname
             if src_file.resolve() == dest.resolve():
                 continue
-            shutil.copy2(src_file, dest)
-            # Re-verify destination
-            is_valid, issues = verify_file_pillars(dest)
-            if not is_valid:
-                raise ValueError(f"Pillar violation at {dest}:\n" + "\n".join(issues))
+            atomic_copy_file(src_file, dest)

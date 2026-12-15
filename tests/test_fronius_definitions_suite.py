@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from DefFileGenerator.def_gen import ALLOWED_ACTIONS
 from DefFileGenerator.vendors.fronius import FroniusDefinitionsEngine
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -70,7 +71,7 @@ def test_fronius_5_pillars_certification(fronius_models: dict, tmp_path: Path) -
             assert len(cols) == 11, f"Row {idx} in {out_filename} has {len(cols)} cols"
             assert cols[0] == str(idx), f"Index mismatch at row {idx}"
             assert cols[1] in ("1", "2", "3", "4"), f"Invalid FC {cols[1]} at row {idx}"
-            assert cols[10] in ("0", "1", "2", "4", "9"), f"Invalid Action {cols[10]} at row {idx}"
+            assert cols[10] in ALLOWED_ACTIONS, f"Invalid Action {cols[10]} at row {idx}"
 
 
 def test_fronius_generation(fronius_engine: FroniusDefinitionsEngine, tmp_path: Path) -> None:

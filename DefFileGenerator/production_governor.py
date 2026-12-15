@@ -3,7 +3,7 @@ Production Suite Governor and Continuous Ingestion Engine.
 Guarantees that any definition file added to `production/` strictly satisfies:
   1. Readable naming convention (<PREFIX>_<Manufacturer>_<Model>.csv)
   2. Modbus addressing within bounds (0..65535 or string addr_len)
-  3. Action codes (0, 1, 2, 4, 8, 9, 10)
+  3. Action codes (0..12)
   4. Function codes (1, 2, 3, 4)
   5. Canonical SunPM tags without fatal duplicates
   6. Strict UTF-8 without BOM and 11-column semicolon CSV schema
@@ -93,7 +93,7 @@ def verify_file_pillars(
                     break  # one diagnostic is sufficient
             if b"\r\r\n" in file_bytes:
                 issues.append(f"File '{filename}' contains corrupted double CR (\\r\\r\\n)")
-    except Exception as e:
+    except OSError as e:
         issues.append(f"Cannot read file '{filename}': {e}")
         return False, issues
 
@@ -147,53 +147,10 @@ def verify_file_pillars(
             addr = row[2].strip()
             if not addr:
                 issues.append(f"Line {idx} in '{filename}': empty address")
-            else:
-                if dtype == "STRING":
-                    if "_" not in addr:
-                        issues.append(
-                            f"Line {idx} in '{filename}': STRING address '{addr}' missing length suffix"
-                        )
-                    else:
-                        base_str, len_str = addr.split("_", 1)
-                        if not (base_str.isascii() and base_str.isdigit()) or not (
-                            len_str.isascii() and len_str.isdigit()
-                        ):
-                            issues.append(
-                                f"Line {idx} in '{filename}': invalid STRING address '{addr}'"
-                            )
-                        else:
-                            iaddr = int(base_str)
-                            byte_len = int(len_str)
-                            if not (0 <= iaddr <= 65535):
-                                issues.append(
-                                    f"Line {idx} in '{filename}': address '{addr}' out of 16-bit range"
-                                )
-                            elif byte_len < 1:
-                                issues.append(
-                                    f"Line {idx} in '{filename}': STRING byte length must be >= 1 in '{addr}'"
-                                )
-                            else:
-                                end_addr = iaddr + ((byte_len + 1) // 2) - 1
-                                if end_addr > 65535:
-                                    issues.append(
-                                        f"Line {idx} in '{filename}': address span {iaddr}-{end_addr} exceeds 16-bit range"
-                                    )
-                else:
-                    base_addr = addr.split("_")[0]
-                    if not (base_addr.isascii() and base_addr.isdigit()):
-                        issues.append(f"Line {idx} in '{filename}': non-numeric address '{addr}'")
-                    else:
-                        iaddr = int(base_addr)
-                        reg_count = Generator.get_register_count(dtype, addr)
-                        end_addr = iaddr + reg_count - 1
-                        if not (0 <= iaddr <= 65535):
-                            issues.append(
-                                f"Line {idx} in '{filename}': address '{addr}' out of 16-bit range"
-                            )
-                        elif end_addr > 65535:
-                            issues.append(
-                                f"Line {idx} in '{filename}': address span {iaddr}-{end_addr} exceeds 16-bit range"
-                            )
+            elif not Generator.validate_address(addr, dtype, strict=True):
+                issues.append(
+                    f"Line {idx} in '{filename}': invalid address '{addr}' for type '{dtype}'"
+                )
 
             # Action Code
             action = row[10].strip()
@@ -221,14 +178,14 @@ def verify_file_pillars(
                         )
                     seen_single_tags.add(tag)
 
-    except Exception as e:
+    except (csv.Error, ValueError, TypeError) as e:
         issues.append(f"Error parsing CSV '{filename}': {e}")
         return False, issues
 
-    # 4. Webdyn Generator Detailed Validation
+    # 4. Webdyn Generator Detailed Validation (reuse already-decoded text to avoid 2 extra opens)
     gen = generator if generator is not None else _DEFAULT_GENERATOR
-    val_rep = gen.validate_csv_detailed(
-        str(file_path), strict=True, strict_overlap=False, check_overlap=False
+    val_rep = gen.validate_csv_text_detailed(
+        text, filename=filename, strict=True, strict_overlap=False, check_overlap=False
     )
     if not val_rep.is_valid:
         for iss in val_rep.issues:
