@@ -111,13 +111,13 @@ def test_gatekeeper_supports_virtual_lab_and_check_modes(gate, monkeypatch):
 
     def fake_run(cmd, **_kwargs):
         calls.append(list(cmd))
-        return SimpleNamespace(returncode=0)
+        return SimpleNamespace(returncode=0, stdout="deadbeef\n")
 
+    monkeypatch.setattr(gate, "git", lambda *_args: "deadbeef")
     monkeypatch.setattr(gate.subprocess, "run", fake_run)
     rc = gate.Run("check", check="audit-artifacts").execute()
     assert rc == 0
     assert any("repo-hygiene" in cmd for cmd in calls)
     assert any("docs-audit" in cmd for cmd in calls)
 
-    with pytest.raises(ValueError, match="Unsupported check target"):
-        gate.Run("check", check="invalid-check").execute()
+    assert gate.Run("check", check="invalid-check").execute() == 1
