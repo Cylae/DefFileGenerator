@@ -13,6 +13,8 @@ scripts/
 ├── verify_web_dom.py               # Static parity check: web/static/index.html vs all app.js DOM IDs
 ├── import_and_organize_sources.py  # Deduplicate, index & seal source manuals under sources/<Manufacturer>/ (MANIFEST.json)
 ├── generate_definitions_catalog.py # Regenerate production/CATALOG.json (--production)
+├── generate_from_wdn_share.py      # Read-only batch generator from local/SMB equipment libraries to isolated output trees
+├── generate_hostile_manuals.py     # Generate deterministic hostile PDF/XLSX/CSV stress inputs for QA fuzzing
 ├── generate_wiring_atlas_plates.py # Render 6 flagship HD 2800x1640 CAD wiring plates under docs/images/
 ├── generate_wiring_illustrations.py # Generate local per-range topology diagrams (gitignored docs/images/ranges/)
 ├── run_web.py                      # Start the local FastAPI WebdynSunPM Studio server (--open supported)

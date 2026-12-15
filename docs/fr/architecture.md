@@ -16,10 +16,10 @@ DefFileGenerator transforme une table de registres Modbus en une définition CSV
 
 | Responsabilité | Modules |
 |---|---|
-| Commandes et interfaces | [CLI](../../DefFileGenerator/main.py), [bureau](../../DefFileGenerator/gui.py), [API](../../web/app.py), [page du Studio](../../web/static/index.html) |
+| Commandes et interfaces | [CLI](../../DefFileGenerator/main.py), [bureau](../../DefFileGenerator/gui.py), [API](../../web/app.py), [middleware](../../web/middleware.py), [schémas](../../web/schemas.py), [SunSpec Web](../../web/sunspec.py), [page du Studio](../../web/static/index.html) |
 | Lecture des documents | [Extracteur](../../DefFileGenerator/extractor.py), [Excel](../../DefFileGenerator/excel_modbus_extractor.py), [PDF](../../DefFileGenerator/pdf_parser.py) |
 | Types, adresses, coefficients et écriture CSV | [Générateur](../../DefFileGenerator/def_gen.py) |
-| Attribution des tags et règles par constructeur | [Connaissances](../../DefFileGenerator/knowledge_miner.py), [modules constructeurs](../../DefFileGenerator/vendors/) |
+| Attribution des tags et règles par constructeur | [Connaissances](../../DefFileGenerator/knowledge_miner.py), [socle constructeur](../../DefFileGenerator/vendors/_base.py) (`BaseVendorDefinitionsEngine`, `ModbusRegisterDef`, écriture atomique), [modules constructeurs](../../DefFileGenerator/vendors/) |
 | Requêtes et variables Classic | [Convertisseur INI](../../DefFileGenerator/webdynsun_ini.py) |
 | Évaluation des profils et lecture des classeurs PICS | [SunSpec](../../DefFileGenerator/sunspec/) |
 | Contrôle du catalogue et consolidation par gamme | [Règles de production](../../DefFileGenerator/production_governor.py), [consolidation](../../DefFileGenerator/range_consolidator.py) |
