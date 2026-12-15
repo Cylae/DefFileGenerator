@@ -1,7 +1,7 @@
 {
   "phase": "EXECUTED_PASS",
-  "branch": "autonomy/hardening-evolution-v2",
-  "commit": "1181a236033ee3be54f6cd81addb7af781012e6b",
+  "branch": "main",
+  "commit": "46c6868bf9118577405bc02f763eba59fdfea09c",
   "assignments": {
     "web": "wt/auto-web",
     "modbus": "wt/auto-modbus",
