@@ -100,7 +100,8 @@ _PLACEHOLDER_NAME = re.compile(
     r"(?:reserve[d]?|pad(?:ding)?|dummy)(?:[\s_#-]*[0-9]+)?", re.IGNORECASE
 )
 _MULTI_UNDERSCORE_RE = re.compile(r"_+")
-_THOUSANDS_COMMA_RE = re.compile(r"^-?\d{1,3}(,\d{3})+$")
+_GROUPED_US_RE = re.compile(r"[+-]?[1-9][0-9]{0,2}(?:,[0-9]{3})+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?")
+_GROUPED_EU_RE = re.compile(r"[+-]?[1-9][0-9]{0,2}(?:\.[0-9]{3})+,[0-9]+(?:[eE][+-]?[0-9]+)?")
 _TRAILING_NON_DIGIT_RE = re.compile(r"[^\d_]+$")
 _STR_MATCH_RE = re.compile(r"string\s*(\d+)")
 
@@ -1010,28 +1011,32 @@ class Generator:
             return default
         s = str(val).strip()
 
-        # Parse fractions (e.g. 1/10, 1/100)
-        if "/" in s:
-            try:
-                parts = s.split("/")
-                if len(parts) != 2:
-                    return default
-                res = float(parts[0]) / float(parts[1])
-                return res if math.isfinite(res) else default
-            except (ValueError, ZeroDivisionError, IndexError):
+        if not s.isascii() or "_" in s:
+            return default
+        if "," in s:
+            # A leading zero is never a thousands group (0,001 means one thousandth).
+            if _GROUPED_US_RE.fullmatch(s):
+                s = s.replace(",", "")
+            elif _GROUPED_EU_RE.fullmatch(s):
+                s = s.replace(".", "").replace(",", ".")
+            elif "." not in s and "/" not in s:
+                s = s.replace(",", ".")
+            else:
                 return default
 
-        if "," in s and "." in s:
-            if s.find(",") < s.find("."):
-                s = s.replace(",", "")
-            else:
-                s = s.replace(".", "").replace(",", ".")
-        elif "," in s:
-            s = s.replace(",", "") if _THOUSANDS_COMMA_RE.match(s) else s.replace(",", ".")
-
         try:
-            res = float(s)
-            return res if math.isfinite(res) else default
+            numerator, slash, denominator = s.partition("/")
+            res = float(numerator)
+            if slash:
+                divisor = float(denominator)
+                if divisor == 0 or not math.isfinite(divisor):
+                    return default
+                res /= divisor
+            if not math.isfinite(res) or (
+                res == 0 and re.search(r"[1-9]", numerator.lower().partition("e")[0])
+            ):
+                return default
+            return res
         except ValueError:
             return default
 
@@ -1417,16 +1422,8 @@ class Generator:
         offset = Generator._parse_numeric(
             offset_str, default=math.nan if reject_invalid and offset_str else 0.0
         )
-        if reject_invalid:
-            for raw, parsed in ((factor_str, factor), (offset_str, offset)):
-                if "/" in str(raw) and not math.isfinite(float(str(raw).split("/", 1)[1])):
-                    raise ValueError("Invalid denominator")
-                # Reject underflow (including a denominator that overflowed to infinity).
-                if not math.isfinite(parsed) or (
-                    parsed == 0
-                    and re.search(r"[1-9]", str(raw).split("/")[0].lower().split("e")[0])
-                ):
-                    raise ValueError("Non-finite or invalid scaling coefficient")
+        if reject_invalid and not (math.isfinite(factor) and math.isfinite(offset)):
+            raise ValueError("Non-finite or invalid scaling coefficient")
         try:
             exponent = float(scale_factor_str or 0)
             scale_val = int(exponent)

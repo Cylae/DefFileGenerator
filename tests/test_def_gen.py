@@ -88,6 +88,30 @@ def test_malformed_scaling_and_extreme_lengths_never_authorize_output(tmp_path, 
     assert path.read_bytes() == b"previous"
 
 
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("0,001", "0.001000"),
+        ("-0,125", "-0.125000"),
+        ("+0,010", "0.010000"),
+        ("1,000", "1000.000000"),
+        ("1.234,56", "1234.560000"),
+        ("1,234.56", "1234.560000"),
+    ],
+)
+def test_decimal_comma_scaling_preserves_fractional_units(raw, expected):
+    row = {"Address": 0, "Type": "U16", "Factor": raw, "Offset": raw}
+    (processed,) = Generator(strict=True).process_rows([row])
+    assert processed["CoefA"] == processed["CoefB"] == expected
+
+
+@pytest.mark.parametrize("raw", ["1/inf", "0/1e9999", "1.2.3,4", "1,23.4", "1_2", "1e-9999"])
+def test_invalid_scaling_never_normalizes_to_a_number(raw):
+    assert Generator._parse_numeric(raw, default=-99.0) == -99.0
+    with pytest.raises(ValueError):
+        list(Generator(strict=True).process_rows([{"Address": 0, "Factor": raw}]))
+
+
 def test_sub_micro_scaling_survives_and_cmd_disable_wins():
     row = {
         "Name": "Setpoint",
