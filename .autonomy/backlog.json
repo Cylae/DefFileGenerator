@@ -330,6 +330,30 @@
     "evidence": "test_audit_wave2_regressions"
   },
   {
+    "id": "virtual-lab",
+    "title": "Verify closed-loop CSV and INI polling against simulated Modbus TCP equipment",
+    "depends_on": [
+      "spans",
+      "classic"
+    ],
+    "owner_agent": "virtual-lab",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "PENDING"
+  },
+  {
+    "id": "fuzz-corpus",
+    "title": "Verify deterministic hostile-manual corpus and fuzzing resilience",
+    "depends_on": [
+      "corpus",
+      "mapping"
+    ],
+    "owner_agent": "adversarial-qa",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 0,
+    "status": "PENDING"
+  },
+  {
     "id": "release",
     "title": "Certify complete suite, lab, catalog, packaging and coverage in a cold environment",
     "depends_on": [
@@ -361,12 +385,14 @@
       "repair-f43d5af4e69d",
       "repair-900faa87d604",
       "repair-f606ca48241e",
-      "repair-7bc2f17a8bbf"
+      "repair-7bc2f17a8bbf",
+      "virtual-lab",
+      "fuzz-corpus"
     ],
     "owner_agent": "qa",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "PENDING",
     "evidence": "test_gatekeeper"
   }
 ]

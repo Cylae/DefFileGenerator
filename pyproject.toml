@@ -98,6 +98,8 @@ module = [
   "DefFileGenerator.project_layout",
   "DefFileGenerator.range_consolidator",
   "DefFileGenerator.versioning",
+  "DefFileGenerator.virtual_lab",
+  "DefFileGenerator.virtual_lab.modbus_sim",
   "DefFileGenerator.webdynsun_ini",
   "DefFileGenerator.discovery",
   "DefFileGenerator.discovery.*",

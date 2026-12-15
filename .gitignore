@@ -69,3 +69,6 @@ dup_report.json
 /.autonomy/logs/
 /.autonomy/last_report.json
 /.autonomy/gatekeeper.lock
+/.autonomy/__pycache__/
+.tmp/
+fuzz_corpus/

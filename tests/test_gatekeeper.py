@@ -99,3 +99,25 @@ def test_large_failure_titles_are_bounded_and_distinguishable(gate):
         gate.enqueue(tasks, "oversized" * 5000 + suffix)
     issues = [t for t in tasks if t["title"].startswith("oversizedoversized")]
     assert len(issues) == 2 and all(len(t["title"]) <= 240 for t in issues)
+
+
+def test_gatekeeper_supports_virtual_lab_and_check_modes(gate, monkeypatch):
+    from types import SimpleNamespace
+
+    assert gate.SUITES["virtual-lab"] == "virtual_lab"
+    assert gate.SUITES["fuzz-corpus"] == "fuzz"
+
+    calls: list[list[str]] = []
+
+    def fake_run(cmd, **_kwargs):
+        calls.append(list(cmd))
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(gate.subprocess, "run", fake_run)
+    rc = gate.Run("check", check="audit-artifacts").execute()
+    assert rc == 0
+    assert any("repo-hygiene" in cmd for cmd in calls)
+    assert any("docs-audit" in cmd for cmd in calls)
+
+    with pytest.raises(ValueError, match="Unsupported check target"):
+        gate.Run("check", check="invalid-check").execute()

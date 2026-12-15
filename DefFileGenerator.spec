@@ -109,6 +109,8 @@ collected_hiddenimports = [
     "DefFileGenerator.vendors.x7",
     "DefFileGenerator.version_manager",
     "DefFileGenerator.versioning",
+    "DefFileGenerator.virtual_lab",
+    "DefFileGenerator.virtual_lab.modbus_sim",
     "DefFileGenerator.webdynsun_ini",
     "tkinter",
     "tkinter.ttk",

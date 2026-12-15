@@ -45,6 +45,8 @@ SUITES = {
     "web-state": "test_live_web",
     "web-containment": "test_web_api",
     "vendor-atomicity": "test_audit_wave2_regressions",
+    "virtual-lab": "virtual_lab",
+    "fuzz-corpus": "fuzz",
     "release": "test_gatekeeper",
 }
 JSON = dict[str, Any]
@@ -125,8 +127,9 @@ def git(*args: str) -> str:
 
 
 class Run:
-    def __init__(self, mode: str):
+    def __init__(self, mode: str, check: str | None = None):
         self.mode = mode
+        self.check = check
         self.env = {**os.environ, "PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1"}
         for name in (
             "PYTHONPATH",
@@ -173,7 +176,12 @@ class Run:
         return code == 0
 
     def checkpoint(self) -> None:
-        name = "last_report.json" if self.mode == "clean-room" else f"logs/{self.mode}-latest.json"
+        if self.mode == "clean-room":
+            name = "last_report.json"
+        elif self.mode == "check" and self.check:
+            name = f"logs/check-{self.check}-latest.json"
+        else:
+            name = f"logs/{self.mode}-latest.json"
         save(HERE / name, self.report)
 
     def cold(self, tmp: Path) -> None:
@@ -255,6 +263,11 @@ class Run:
             tmp,
         )
         self.step("Installed validation", [cli, "validate", "meter.csv"], tmp)
+        self.step(
+            "Virtual Modbus lab",
+            [python, "-m", "DefFileGenerator.virtual_lab.modbus_sim", "--self-test"],
+            tmp,
+        )
         self.step("Documentation", [python, "scripts/dev_actions.py", "docs-audit"])
         self.step(
             "Gatekeeper lint",
@@ -297,6 +310,76 @@ class Run:
                 )
             elif self.mode == "quick":
                 self.step("Quick verification", [sys.executable, VERIFY, "--quick"], timeout=900)
+            elif self.mode == "full":
+                self.step(
+                    "Virtual Modbus lab",
+                    [
+                        sys.executable,
+                        "-m",
+                        "DefFileGenerator.virtual_lab.modbus_sim",
+                        "--self-test",
+                    ],
+                )
+                with tempfile.TemporaryDirectory(prefix="dfg_full_") as folder:
+                    result = Path(folder) / "checks.json"
+                    self.step(
+                        "Full verification",
+                        [sys.executable, VERIFY, "--full", "--report", str(result)],
+                        timeout=3600,
+                    )
+                    if result.is_file():
+                        self.report.update(read(result))
+            elif self.mode == "check":
+                if self.check == "audit-artifacts":
+                    self.step(
+                        "Repository hygiene",
+                        [sys.executable, "scripts/dev_actions.py", "repo-hygiene"],
+                    )
+                    self.step(
+                        "Documentation audit",
+                        [sys.executable, "scripts/dev_actions.py", "docs-audit"],
+                    )
+                elif self.check == "sandbox":
+                    with tempfile.TemporaryDirectory(prefix="dfg_sandbox_") as folder:
+                        self.step(
+                            "Virtual Modbus lab",
+                            [
+                                sys.executable,
+                                "-m",
+                                "DefFileGenerator.virtual_lab.modbus_sim",
+                                "--self-test",
+                            ],
+                            Path(folder),
+                        )
+                elif self.check == "security-fuzz":
+                    self.step(
+                        "Bandit security scan",
+                        [
+                            sys.executable,
+                            "-m",
+                            "bandit",
+                            "-r",
+                            "DefFileGenerator",
+                            "web",
+                            "scripts",
+                            "-ll",
+                        ],
+                    )
+                    self.step(
+                        "Fuzz & virtual lab suites",
+                        [
+                            sys.executable,
+                            "-m",
+                            "pytest",
+                            "-p",
+                            "no:cacheprovider",
+                            "-q",
+                            "tests/fuzz/test_hostile_manuals_fuzz.py",
+                            "tests/virtual_lab/test_closed_loop.py",
+                        ],
+                    )
+                else:
+                    raise ValueError(f"Unsupported check target: {self.check}")
             else:
                 if git("status", "--porcelain"):
                     raise ValueError("Commit the candidate before cold verification")
@@ -351,9 +434,15 @@ class Run:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    for flag in ("staged", "quick", "clean-room"):
+    for flag in ("staged", "quick", "full", "clean-room"):
         mode.add_argument("--" + flag, dest="mode", action="store_const", const=flag)
+    mode.add_argument(
+        "--check",
+        choices=("audit-artifacts", "sandbox", "security-fuzz"),
+        help="Run a targeted hygiene, sandbox, or security-fuzz gatekeeper check.",
+    )
     args = parser.parse_args()
+    run_mode = "check" if args.check else (args.mode or "clean-room")
     with (HERE / "gatekeeper.lock").open("a+b") as lock:
         if os.name == "nt":
             import msvcrt
@@ -363,4 +452,4 @@ def main() -> int:
             import fcntl
 
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        return Run(args.mode or "clean-room").execute()
+        return Run(run_mode, check=args.check).execute()
