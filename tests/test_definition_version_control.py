@@ -14,6 +14,7 @@ Tests:
 from __future__ import annotations
 
 import csv
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -74,6 +75,61 @@ class TestDefinitionVersionControl(unittest.TestCase):
             writer = csv.writer(fp, delimiter=";")
             writer.writerows(rows)
         return p
+
+    def test_bad_head_never_authorizes_a_new_commit(self):
+        for bad in (False, 0, [], "", "../other"):
+            with self.subTest(head=bad):
+                self.vc.index_file.write_text(
+                    json.dumps({"head": bad, "commits": []}), encoding="utf-8"
+                )
+                with self.assertRaises(ValueError):
+                    self.vc.commit(self.work_dir, "invalid state")
+
+    def test_missing_selected_input_leaves_history_unchanged(self):
+        self._create_sample_file("A.csv")
+        with self.assertRaises(FileNotFoundError):
+            self.vc.commit(self.work_dir, "missing", files=["A.csv", "missing.csv"])
+        self.assertIsNone(self.vc.get_head())
+
+    def test_snapshot_rejects_duplicate_basenames_before_publishing(self):
+        self._create_sample_file("A.csv")
+        (self.work_dir / "nested").mkdir()
+        self._create_sample_file("nested/a.csv", model="Other")
+        with self.assertRaisesRegex(ValueError, "Ambiguous"):
+            self.vc.commit(self.work_dir, "ambiguous")
+        self.assertIsNone(self.vc.get_head())
+        self.assertFalse(any(self.vc.blobs_dir.iterdir()))
+
+    def test_commit_identity_is_checked_before_restore(self):
+        self._create_sample_file("A.csv")
+        commit = self.vc.commit(self.work_dir, "source")
+        metadata = self.vc.commits_dir / f"{commit.commit_id}.json"
+        data = json.loads(metadata.read_bytes())
+        data["commit_id"] = "other"
+        metadata.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            self.vc.restore(commit.commit_id, self.root / "restored")
+        self.assertFalse((self.root / "restored").exists())
+
+    def test_simultaneous_writers_share_history(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+
+        self._create_sample_file("A.csv")
+        start = Barrier(4, timeout=10)
+
+        def save(index):
+            store = DefinitionVersionControl(repo_root=self.root, store_dir=self.store_dir)
+            start.wait()
+            return store.commit(self.work_dir, str(index)).commit_id
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            commits = set(pool.map(save, range(4), timeout=30))
+        history = self.vc.log()
+        self.assertEqual(len(history), 4)
+        self.assertEqual({entry["commit_id"] for entry in history}, commits)
+        for current, parent in zip(history[:-1], history[1:], strict=True):
+            self.assertEqual(current["parent_id"], parent["commit_id"])
 
     def test_repository_initialization(self) -> None:
         """Verify storage folders and index.json are created."""

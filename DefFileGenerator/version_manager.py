@@ -24,8 +24,14 @@ import threading
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
+from weakref import WeakValueDictionary
 
 from DefFileGenerator.io_utils import iter_definition_csvs
+
+# Studio constructs a version controller per request. Serialize mutations to the
+# same store across those instances without retaining inactive workspaces.
+_STORE_LOCKS: WeakValueDictionary[Path, threading.RLock] = WeakValueDictionary()
+_STORE_GUARD = threading.Lock()
 
 _COMMIT_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -106,9 +112,10 @@ class DefinitionVersionControl:
         self.blobs_dir = self.store_dir / "blobs"
         self.tags_dir = self.store_dir / "tags"
         self.index_file = self.store_dir / "index.json"
-        self._lock = threading.RLock()
-
-        self._ensure_storage_structure()
+        with _STORE_GUARD:
+            self._lock = _STORE_LOCKS.setdefault(self.store_dir, threading.RLock())
+        with self._lock:
+            self._ensure_storage_structure()
 
     def _ensure_storage_structure(self) -> None:
         """Initializes repository directories and index file."""
@@ -199,7 +206,25 @@ class DefinitionVersionControl:
                 return None
             with open(self.index_file, encoding="utf-8") as f:
                 data = json.load(f)
-            return data.get("head")
+            if (
+                not isinstance(data, dict)
+                or "head" not in data
+                or not isinstance(data.get("commits"), list)
+            ):
+                raise ValueError("Invalid history index")
+            head = data["head"]
+            entries = data["commits"]
+            if head is None and not entries:
+                return None
+            if (
+                not isinstance(head, str)
+                or not _COMMIT_ID_RE.fullmatch(head)
+                or not entries
+                or not isinstance(entries[-1], dict)
+                or entries[-1].get("commit_id") != head
+            ):
+                raise ValueError("Invalid history head")
+            return head
 
     def _parse_definition_metadata(
         self, file_path: Path, raw_bytes: bytes
@@ -262,10 +287,20 @@ class DefinitionVersionControl:
             prev_manifest = prev_commit.manifest if prev_commit else {}
 
             target_files = (
-                iter_definition_csvs(src)
-                if files is None
-                else [src / f for f in sorted(files) if (src / f).is_file()]
+                iter_definition_csvs(src) if files is None else [src / f for f in sorted(files)]
             )
+
+            # The public manifest is keyed by basename, including on Windows.
+            seen: set[str] = set()
+            for candidate in target_files:
+                key = candidate.name.casefold()
+                if key in seen:
+                    raise ValueError(f"Ambiguous definition filename: {candidate.name}")
+                seen.add(key)
+                if candidate.is_symlink() or not candidate.resolve().is_relative_to(src):
+                    raise ValueError(f"Path traversal detected in definition: {candidate.name}")
+                if not candidate.is_file():
+                    raise FileNotFoundError(f"Missing definition: {candidate.name}")
 
             current_manifest: dict[str, FileManifestItem] = {}
             total_regs = 0
@@ -388,6 +423,8 @@ class DefinitionVersionControl:
             with open(commit_file, encoding="utf-8") as f:
                 data = json.load(f)
 
+        if not isinstance(data, dict) or data.get("commit_id") != commit_id:
+            raise ValueError("Snapshot identifier does not match the requested commit")
         manifest_objs = {k: FileManifestItem(**v) for k, v in data.get("manifest", {}).items()}
         data["manifest"] = manifest_objs
         return CommitInfo(**data)
