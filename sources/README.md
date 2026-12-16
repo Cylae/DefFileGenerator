@@ -25,10 +25,10 @@ sources/
 
 ---
 
-## Archive Summary (381 Indexed Documents)
+## Archive Summary (384 Indexed Documents)
 
-- **Indexed source documents**: `381`
-- **Manufacturers covered**: `71`
+- **Indexed source documents**: `384`
+- **Manufacturers covered**: `72`
 - **Formats**: PDF, XLSX, XLS, CSV, HTML
 - **Integrity**: 100% SHA-256 verified against `MANIFEST.json`
 
@@ -81,6 +81,8 @@ sources/
 | **Chint** | Protocol | DTSU666Manual | [DTSU666Manual.pdf](./Chint/DTSU666Manual.pdf) | Modbus RTU (FC 03, 04, 06, 16) | `MET_Chint_DTSU666_Generic.csv`<br>`MET_Chint_DTSU666_H_Generic.csv` | `ee99f721c542...` |
 | **Chint** | Protocol | Manual-Chint-DTSU666-D-Vico-Export-Solar-Energy | [Manual-Chint-DTSU666-D-Vico-Export-Solar-Energy.pdf](./Chint/Manual-Chint-DTSU666-D-Vico-Export-Solar-Energy.pdf) | Modbus RTU (FC 03, 04, 06, 16) | `MET_Chint_DTSU666_Generic.csv`<br>`MET_Chint_DTSU666_H_Generic.csv` | `b1149f855742...` |
 | **Chint** | Protocol | NM8N Electronic type MCCB Communication Protocal-V1.8 | [NM8N Electronic type MCCB Communication Protocal-V1.8.pdf](./Chint/NM8N%20Electronic%20type%20MCCB%20Communication%20Protocal-V1.8.pdf) | Modbus RTU (FC 03, 04, 06, 16) | `OTH_Chint_NM8N_MCCB_Generic.csv` | `261c80a3a38d...` |
+| **Circutor** | Protocol | Circutor_CEM_C31_Manual | [Circutor_CEM_C31_Manual.pdf](./Circutor/Circutor_CEM_C31_Manual.pdf) | Modbus RTU / TCP | `MET_Circutor_CEM_C31_Generic.csv` | `9277cb72737d...` |
+| **Circutor** | Protocol | Circutor_CVM_C10_Manual | [Circutor_CVM_C10_Manual.pdf](./Circutor/Circutor_CVM_C10_Manual.pdf) | Modbus RTU / TCP | `MET_Circutor_CVME3MINI_Generic.csv`<br>`MET_Circutor_CVM_C10_Generic.csv` | `b250148172b7...` |
 | **Circutor** | Protocol | Manual_CVM-E3-MINI_V19D_FR | [Manual_CVM-E3-MINI_V19D_FR.pdf](./Circutor/Manual_CVM-E3-MINI_V19D_FR.pdf) | Modbus RTU / TCP | `MET_Circutor_CVME3MINI_Generic.csv` | `981c05d367e5...` |
 | **CyberPower** | Protocol | CyberPower Grid_tied PV Inverter Modbus Protocol(V0104) 1 | [CyberPower Grid_tied PV Inverter Modbus Protocol(V0104) 1.pdf](./CyberPower/CyberPower%20Grid_tied%20PV%20Inverter%20Modbus%20Protocol%28V0104%29%201.pdf) | Modbus RTU / TCP (FC 03, 04, 06, 16) | *Manufacturer reference* | `53a807570b4b...` |
 | **Delta** | Protocol | DELTA Modbus Definition_RPI-M6A_M10A_M15A_M20A_M30A_M50A_M88H_3 Phase (V01.05 20180314) | [DELTA Modbus Definition_RPI-M6A_M10A_M15A_M20A_M30A_M50A_M88H_3 Phase (V01.05 20180314).pdf](./Delta/DELTA%20Modbus%20Definition_RPI-M6A_M10A_M15A_M20A_M30A_M50A_M88H_3%20Phase%20%28V01.05%2020180314%29.pdf) | Modbus RTU / SunSpec (FC 03, 04, 06, 16) | `OTH_Delta_M15A-flex_COM115_Generic.csv`<br>`OTH_Delta_M30A_COM147_Generic.csv`<br>`OTH_Delta_M50A_COM139_Generic.csv` | `b78de3334b36...` |
@@ -99,6 +101,7 @@ sources/
 | **Deye** | Protocol | Sunspec-PICS-DEYE-SUN-0820 | [Sunspec-PICS-DEYE-SUN-0820.xlsx](./Deye/Sunspec-PICS-DEYE-SUN-0820.xlsx) | Modbus RTU / TCP | `OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv` | `d72e01f8a1ad...` |
 | **Dyness** | Battery | DH Series | [Dyness_DH_Series_Modbus_Protocol_V2.2.csv](./Dyness/Dyness_DH_Series_Modbus_Protocol_V2.2.csv) | Modbus RTU / TCP (FC 03, 04, 06, 16) | `BAT_Dyness_DH_Series_Generic.csv` | `5c477cfbe800...` |
 | **Dyness** | Protocol | Dyness_DH_Series_Modbus_Protocol_V2.2 | [Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx](./Dyness/Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx) | Modbus RTU / TCP (FC 03, 04, 06, 16) | `BAT_Dyness_DH_Series_Generic.csv` | `9055623d77da...` |
+| **Eastron** | Protocol | Eastron_SDM120_Modbus_Protocol_V2.4 | [Eastron_SDM120_Modbus_Protocol_V2.4.pdf](./Eastron/Eastron_SDM120_Modbus_Protocol_V2.4.pdf) | Modbus RTU / TCP | `MET_Eastron_SDM120_Modbus_Generic.csv` | `9353b6813b2d...` |
 | **Efacec** | Protocol | Exemplo de Mapeamento PV500 Reflexos | [Exemplo de Mapeamento PV500 Reflexos.xlsx](./Efacec/Exemplo%20de%20Mapeamento%20PV500%20Reflexos.xlsx) | Modbus RTU / TCP | `OTH_Efacec_Exemplo_de_Generic.csv`<br>`OTH_Efacec_ntu-pv500.mbmap-0.2.3_Generic.csv` | `248a6311d184...` |
 | **Efacec** | Protocol | PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028 | [PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028.pdf](./Efacec/PV250HE_PV375HE_PV500HE%20-%20%20Communication%20Protocol_Mod.%20ESER%20100-10-09_20101028.pdf) | Modbus RTU / TCP | `INV_Efacec_PV250HE_PV375HE_Generic.csv` | `aee8b1719909...` |
 | **Efacec** | Protocol | PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08 | [PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08.pdf](./Efacec/PV250HE_PV375HE_PV500HE_Operating%20Manual_Mod.%20ESER%2099-10-08.pdf) | Modbus RTU / TCP | `INV_Efacec_PV250HE_PV375HE_Generic.csv` | `070c0019afda...` |

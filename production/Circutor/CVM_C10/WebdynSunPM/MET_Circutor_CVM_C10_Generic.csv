@@ -1,0 +1,47 @@
+Modbus;Meter;Circutor;CVM_C10;;;;;;;
+1;4;0;U32;;L1 Phase Voltage;U_AC_1;0.100000;0.000000;V;4
+2;4;2;U32;;L1 Current;I_AC_1;0.001000;0.000000;A;4
+3;4;4;I32;;L1 Active Power;P_AC_1;1.000000;0.000000;W;4
+4;4;6;I32;;L1 Inductive Reactive Power;;1.000000;0.000000;var;4
+5;4;8;I32;;L1 Capacitive Reactive Power;;1.000000;0.000000;var;4
+6;4;10;U32;;L1 Apparent Power;;1.000000;0.000000;VA;4
+7;4;12;I32;;L1 Power Factor;;0.010000;0.000000;;4
+8;4;14;I32;;L1 Cos Phi;;0.010000;0.000000;;4
+9;4;16;U32;;L2 Phase Voltage;U_AC_2;0.100000;0.000000;V;4
+10;4;18;U32;;L2 Current;I_AC_2;0.001000;0.000000;A;4
+11;4;20;I32;;L2 Active Power;P_AC_2;1.000000;0.000000;W;4
+12;4;22;I32;;L2 Inductive Reactive Power;;1.000000;0.000000;var;4
+13;4;24;I32;;L2 Capacitive Reactive Power;;1.000000;0.000000;var;4
+14;4;26;U32;;L2 Apparent Power;;1.000000;0.000000;VA;4
+15;4;28;I32;;L2 Power Factor;;0.010000;0.000000;;4
+16;4;30;I32;;L2 Cos Phi;;0.010000;0.000000;;4
+17;4;32;U32;;L3 Phase Voltage;U_AC_3;0.100000;0.000000;V;4
+18;4;34;U32;;L3 Current;I_AC_3;0.001000;0.000000;A;4
+19;4;36;I32;;L3 Active Power;P_AC_3;1.000000;0.000000;W;4
+20;4;38;I32;;L3 Inductive Reactive Power;;1.000000;0.000000;var;4
+21;4;40;I32;;L3 Capacitive Reactive Power;;1.000000;0.000000;var;4
+22;4;42;U32;;L3 Apparent Power;;1.000000;0.000000;VA;4
+23;4;44;I32;;L3 Power Factor;;0.010000;0.000000;;4
+24;4;46;I32;;L3 Cos Phi;;0.010000;0.000000;;4
+25;4;48;I32;;Active Three-phase Power;P_AC;1.000000;0.000000;W;4
+26;4;50;I32;;Inductive Three-phase Power;;1.000000;0.000000;var;4
+27;4;52;I32;;Capacitive Three-phase Power;;1.000000;0.000000;var;4
+28;4;54;U32;;Apparent Three-phase Power;S_AC;1.000000;0.000000;VA;4
+29;4;56;I32;;Three-phase Power Factor;PF;0.010000;0.000000;;4
+30;4;58;I32;;Three-phase Cos Phi;;0.010000;0.000000;;4
+31;4;60;U32;;Frequency;FREQ;0.010000;0.000000;Hz;4
+32;4;62;U32;;L1-L2 Voltage;U_AC_12;0.100000;0.000000;V;4
+33;4;64;U32;;L2-L3 Voltage;U_AC_23;0.100000;0.000000;V;4
+34;4;66;U32;;L3-L1 Voltage;U_AC_31;0.100000;0.000000;V;4
+35;4;68;U32;;Neutral Current;;0.001000;0.000000;A;4
+36;4;70;U32;;L1 Voltage THD;;0.100000;0.000000;%;4
+37;4;72;U32;;L2 Voltage THD;;0.100000;0.000000;%;4
+38;4;74;U32;;L3 Voltage THD;;0.100000;0.000000;%;4
+39;4;76;U32;;L1 Current THD;;0.100000;0.000000;%;4
+40;4;78;U32;;L2 Current THD;;0.100000;0.000000;%;4
+41;4;80;U32;;L3 Current THD;;0.100000;0.000000;%;4
+42;4;220;U32;;Consumed Active Energy Total;E_TOT;1.000000;0.000000;kWh;4
+43;4;224;U32;;Consumed Inductive Reactive Energy Total;;1.000000;0.000000;kvarh;4
+44;4;228;U32;;Consumed Capacitive Reactive Energy Total;;1.000000;0.000000;kvarh;4
+45;4;232;U32;;Consumed Apparent Energy Total;;1.000000;0.000000;kVAh;4
+46;4;240;U32;;Generated Active Energy Total;;1.000000;0.000000;kWh;4

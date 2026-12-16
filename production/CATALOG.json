@@ -1,10 +1,10 @@
 {
-  "total_files": 640,
+  "total_files": 643,
   "prefixes": {
     "BAT": 24,
     "COM": 18,
     "INV": 312,
-    "MET": 147,
+    "MET": 150,
     "OTH": 93,
     "SEN": 46
   },
@@ -51,6 +51,7 @@
     "Ticmaster": 5,
     "Victron": 5,
     "Chint": 4,
+    "Circutor": 4,
     "Generic": 4,
     "Hoymiles": 4,
     "Hukseflux": 4,
@@ -61,6 +62,7 @@
     "Atmoce": 3,
     "Bonfiglioli": 3,
     "ChauvinArnoux": 3,
+    "Eastron": 3,
     "MCI": 3,
     "Polier": 3,
     "PowerElectronics": 3,
@@ -70,9 +72,7 @@
     "AEberle": 2,
     "Algodue": 2,
     "Autarco": 2,
-    "Circutor": 2,
     "DeltaOhm": 2,
-    "Eastron": 2,
     "EcoAdapt": 2,
     "EKO": 2,
     "Emu": 2,
@@ -935,6 +935,24 @@
       "size_bytes": 2160
     },
     {
+      "filename": "MET_Circutor_CEM_C31_Generic.csv",
+      "path": "Circutor/CEM_C31/WebdynSunPM/MET_Circutor_CEM_C31_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Circutor",
+      "model": "CEM_C31",
+      "registers": 33,
+      "size_bytes": 2057
+    },
+    {
+      "filename": "MET_Circutor_CVM_C10_Generic.csv",
+      "path": "Circutor/CVM_C10/WebdynSunPM/MET_Circutor_CVM_C10_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Circutor",
+      "model": "CVM_C10",
+      "registers": 46,
+      "size_bytes": 2776
+    },
+    {
       "filename": "MET_Circutor_CVME3MINI_Generic.csv",
       "path": "Circutor/CVME3MINI/WebdynSunPM/MET_Circutor_CVME3MINI_Generic.csv",
       "prefix": "MET",
@@ -1284,6 +1302,15 @@
       "model": "SMART-X96-5E",
       "registers": 147,
       "size_bytes": 9659
+    },
+    {
+      "filename": "MET_Eastron_SDM120_Modbus_Generic.csv",
+      "path": "Eastron/SDM120_Modbus/WebdynSunPM/MET_Eastron_SDM120_Modbus_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Eastron",
+      "model": "SDM120_Modbus",
+      "registers": 26,
+      "size_bytes": 1562
     },
     {
       "filename": "MET_Eastron_SDM630_Modbus_V2_Generic.csv",
@@ -6697,6 +6724,24 @@
       "size_bytes": 2160
     },
     {
+      "filename": "MET_Circutor_CEM_C31_Generic.csv",
+      "path": "Circutor/CEM_C31/WebdynSunPM/MET_Circutor_CEM_C31_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Circutor",
+      "model": "CEM_C31",
+      "registers": 33,
+      "size_bytes": 2057
+    },
+    {
+      "filename": "MET_Circutor_CVM_C10_Generic.csv",
+      "path": "Circutor/CVM_C10/WebdynSunPM/MET_Circutor_CVM_C10_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Circutor",
+      "model": "CVM_C10",
+      "registers": 46,
+      "size_bytes": 2776
+    },
+    {
       "filename": "MET_Circutor_CVME3MINI_Generic.csv",
       "path": "Circutor/CVME3MINI/WebdynSunPM/MET_Circutor_CVME3MINI_Generic.csv",
       "prefix": "MET",
@@ -7046,6 +7091,15 @@
       "model": "SMART-X96-5E",
       "registers": 147,
       "size_bytes": 9659
+    },
+    {
+      "filename": "MET_Eastron_SDM120_Modbus_Generic.csv",
+      "path": "Eastron/SDM120_Modbus/WebdynSunPM/MET_Eastron_SDM120_Modbus_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Eastron",
+      "model": "SDM120_Modbus",
+      "registers": 26,
+      "size_bytes": 1562
     },
     {
       "filename": "MET_Eastron_SDM630_Modbus_V2_Generic.csv",

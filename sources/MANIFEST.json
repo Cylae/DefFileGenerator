@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T05:25:49.349826+00:00",
-  "total_documents": 381,
-  "total_manufacturers": 71,
+  "last_updated": "2026-12-16T05:37:05.667079+00:00",
+  "total_documents": 384,
+  "total_manufacturers": 72,
   "documents": [
     {
       "document_id": "SRC-ABB-001",
@@ -1131,6 +1131,59 @@
       "document_id": "SRC-CIR-001",
       "manufacturer": "Circutor",
       "category": "Protocol",
+      "range_or_family": "Circutor_CEM_C31_Manual",
+      "title": "Circutor CEM C31 Manual",
+      "filename": "Circutor_CEM_C31_Manual.pdf",
+      "relative_path": "sources/Circutor/Circutor_CEM_C31_Manual.pdf",
+      "file_format": "PDF",
+      "size_bytes": 11074427,
+      "sha256": "9277cb72737d553cc45542c4628d8f48931109ec5f45db60b4b89a79c000e87e",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Circutor CEM C31 Manual"
+      ],
+      "definitions_generated": [
+        "MET_Circutor_CEM_C31_Generic.csv"
+      ],
+      "indexed_at": "2026-12-16T05:37:05.667079+00:00"
+    },
+    {
+      "document_id": "SRC-CIR-002",
+      "manufacturer": "Circutor",
+      "category": "Protocol",
+      "range_or_family": "Circutor_CVM_C10_Manual",
+      "title": "Circutor CVM C10 Manual",
+      "filename": "Circutor_CVM_C10_Manual.pdf",
+      "relative_path": "sources/Circutor/Circutor_CVM_C10_Manual.pdf",
+      "file_format": "PDF",
+      "size_bytes": 7321672,
+      "sha256": "b250148172b72495b82c22e4ff6b41c35fe0f806e38084cd5d91cc8abb575b60",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Circutor CVM C10 Manual"
+      ],
+      "definitions_generated": [
+        "MET_Circutor_CVME3MINI_Generic.csv",
+        "MET_Circutor_CVM_C10_Generic.csv"
+      ],
+      "indexed_at": "2026-12-16T05:37:05.667079+00:00"
+    },
+    {
+      "document_id": "SRC-CIR-003",
+      "manufacturer": "Circutor",
+      "category": "Protocol",
       "range_or_family": "Manual_CVM-E3-MINI_V19D_FR",
       "title": "Manual CVM E3 MINI V19D FR",
       "filename": "Manual_CVM-E3-MINI_V19D_FR.pdf",
@@ -1151,7 +1204,7 @@
       "definitions_generated": [
         "MET_Circutor_CVME3MINI_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.171718+00:00"
+      "indexed_at": "2026-12-16T05:37:05.667079+00:00"
     },
     {
       "document_id": "SRC-CYB-001",
@@ -1605,6 +1658,32 @@
         "BAT_Dyness_DH_Series_Generic.csv"
       ],
       "indexed_at": "2026-12-08T01:31:29.203676+00:00"
+    },
+    {
+      "document_id": "SRC-EAS-001",
+      "manufacturer": "Eastron",
+      "category": "Protocol",
+      "range_or_family": "Eastron_SDM120_Modbus_Protocol_V2.4",
+      "title": "Eastron SDM120 Modbus Protocol V2.4",
+      "filename": "Eastron_SDM120_Modbus_Protocol_V2.4.pdf",
+      "relative_path": "sources/Eastron/Eastron_SDM120_Modbus_Protocol_V2.4.pdf",
+      "file_format": "PDF",
+      "size_bytes": 238378,
+      "sha256": "9353b6813b2de3bcc85414988c93dee3177d655168123ff5ee194908b30d3f0c",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Eastron SDM120 Modbus Protocol V2.4"
+      ],
+      "definitions_generated": [
+        "MET_Eastron_SDM120_Modbus_Generic.csv"
+      ],
+      "indexed_at": "2026-12-16T05:37:05.667079+00:00"
     },
     {
       "document_id": "SRC-EFA-001",

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Circutor",
+  "range": "CVM_C10",
+  "updated_at": "2026-12-16T05:36:52+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Circutor_CVM_C10_Generic.csv": {
+      "file": "WebdynSunPM/MET_Circutor_CVM_C10_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e3aca14d95a3b396bb2d3ca0c7318ac9f1a15b836126d8a3695dcb8f3553c1b1",
+      "size_bytes": 2776,
+      "register_count": 46,
+      "updated_at": "2026-12-16T05:36:52+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e3aca14d95a3b396bb2d3ca0c7318ac9f1a15b836126d8a3695dcb8f3553c1b1",
+          "size_bytes": 2776,
+          "register_count": 46,
+          "updated_at": "2026-12-16T05:36:52+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Circutor_CVM_C10_Generic.ini": {
+      "file": "WebdynSun/MET_Circutor_CVM_C10_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4b4f83668cdc5976d21f4dc7622bc1116b139039bde228f25b4061d2ddb2792c",
+      "size_bytes": 2549,
+      "register_count": 46,
+      "updated_at": "2026-12-16T05:36:52+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4b4f83668cdc5976d21f4dc7622bc1116b139039bde228f25b4061d2ddb2792c",
+          "size_bytes": 2549,
+          "register_count": 46,
+          "updated_at": "2026-12-16T05:36:52+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

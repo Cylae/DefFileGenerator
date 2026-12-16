@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Circutor",
+  "range": "CEM_C31",
+  "updated_at": "2026-12-16T05:36:52+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Circutor_CEM_C31_Generic.csv": {
+      "file": "WebdynSunPM/MET_Circutor_CEM_C31_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e40ccea3388796d1fc3459fee06b24f4a72cc180b5ae853cfbea07bcdd04b96f",
+      "size_bytes": 2057,
+      "register_count": 33,
+      "updated_at": "2026-12-16T05:36:52+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e40ccea3388796d1fc3459fee06b24f4a72cc180b5ae853cfbea07bcdd04b96f",
+          "size_bytes": 2057,
+          "register_count": 33,
+          "updated_at": "2026-12-16T05:36:52+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Circutor_CEM_C31_Generic.ini": {
+      "file": "WebdynSun/MET_Circutor_CEM_C31_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "0accf01dec0ef0d42c4809ace22a1300fcff2860fb8d803610746900bc021926",
+      "size_bytes": 1906,
+      "register_count": 33,
+      "updated_at": "2026-12-16T05:36:52+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0accf01dec0ef0d42c4809ace22a1300fcff2860fb8d803610746900bc021926",
+          "size_bytes": 1906,
+          "register_count": 33,
+          "updated_at": "2026-12-16T05:36:52+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

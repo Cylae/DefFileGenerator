@@ -150,11 +150,13 @@ Every production definition follows the five Apollo quality standards:
 - **Standard Protocol**: Modbus RTU / TCP
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
 - **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
-- **Indexed Documents**: `1` source(s)
+- **Indexed Documents**: `3` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-CIR-001` | Protocol | **Manual_CVM-E3-MINI_V19D_FR** | [Manual_CVM-E3-MINI_V19D_FR.pdf](../sources/Circutor/Manual_CVM-E3-MINI_V19D_FR.pdf) | `PDF` | [`MET_Circutor_CVME3MINI_Generic.csv`](./Circutor/CVME3MINI/WebdynSunPM/MET_Circutor_CVME3MINI_Generic.csv) | `981c05d367e5d00e...` |
+| `SRC-CIR-001` | Protocol | **Circutor_CEM_C31_Manual** | [Circutor_CEM_C31_Manual.pdf](../sources/Circutor/Circutor_CEM_C31_Manual.pdf) | `PDF` | [`MET_Circutor_CEM_C31_Generic.csv`](./Circutor/CEM_C31/WebdynSunPM/MET_Circutor_CEM_C31_Generic.csv) | `9277cb72737d553c...` |
+| `SRC-CIR-002` | Protocol | **Circutor_CVM_C10_Manual** | [Circutor_CVM_C10_Manual.pdf](../sources/Circutor/Circutor_CVM_C10_Manual.pdf) | `PDF` | [`MET_Circutor_CVME3MINI_Generic.csv`](./Circutor/CVME3MINI/WebdynSunPM/MET_Circutor_CVME3MINI_Generic.csv)<br>[`MET_Circutor_CVM_C10_Generic.csv`](./Circutor/CVM_C10/WebdynSunPM/MET_Circutor_CVM_C10_Generic.csv) | `b250148172b72495...` |
+| `SRC-CIR-003` | Protocol | **Manual_CVM-E3-MINI_V19D_FR** | [Manual_CVM-E3-MINI_V19D_FR.pdf](../sources/Circutor/Manual_CVM-E3-MINI_V19D_FR.pdf) | `PDF` | [`MET_Circutor_CVME3MINI_Generic.csv`](./Circutor/CVME3MINI/WebdynSunPM/MET_Circutor_CVME3MINI_Generic.csv) | `981c05d367e5d00e...` |
 
 ---
 
@@ -227,6 +229,18 @@ Every production definition follows the five Apollo quality standards:
 |---|---|---|---|:---:|---|:---:|
 | `SRC-DYN-PROTOCOL-CSV` | Battery | **DH Series** | [Dyness_DH_Series_Modbus_Protocol_V2.2.csv](../sources/Dyness/Dyness_DH_Series_Modbus_Protocol_V2.2.csv) | `CSV` | [`BAT_Dyness_DH_Series_Generic.csv`](./Dyness/DH_Series/WebdynSunPM/BAT_Dyness_DH_Series_Generic.csv) | `5c477cfbe800333c...` |
 | `SRC-DYN-001` | Protocol | **Dyness_DH_Series_Modbus_Protocol_V2.2** | [Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx](../sources/Dyness/Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx) | `XLSX` | [`BAT_Dyness_DH_Series_Generic.csv`](./Dyness/DH_Series/WebdynSunPM/BAT_Dyness_DH_Series_Generic.csv) | `9055623d77daec8d...` |
+
+---
+
+## Eastron
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-EAS-001` | Protocol | **Eastron_SDM120_Modbus_Protocol_V2.4** | [Eastron_SDM120_Modbus_Protocol_V2.4.pdf](../sources/Eastron/Eastron_SDM120_Modbus_Protocol_V2.4.pdf) | `PDF` | [`MET_Eastron_SDM120_Modbus_Generic.csv`](./Eastron/SDM120_Modbus/WebdynSunPM/MET_Eastron_SDM120_Modbus_Generic.csv) | `9353b6813b2de3bc...` |
 
 ---
 

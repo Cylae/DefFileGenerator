@@ -2,7 +2,7 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **640 definition files** (`WebdynSunPM/*.csv`), **640 `.ini` companions** (`WebdynSun/*.ini`), across **148 manufacturers**.
+Contains **643 definition files** (`WebdynSunPM/*.csv`), **643 `.ini` companions** (`WebdynSun/*.ini`), across **148 manufacturers**.
 
 ## Prefix Breakdown
 
@@ -11,7 +11,7 @@ Contains **640 definition files** (`WebdynSunPM/*.csv`), **640 `.ini` companions
 | `BAT_` | Battery | 24 | 12,571 | 2,597 |
 | `COM_` | Logger / Gateway | 18 | 10,751 | 2,134 |
 | `INV_` | Inverter | 312 | 98,705 | 11,980 |
-| `MET_` | Meter | 147 | 25,701 | 2,580 |
+| `MET_` | Meter | 150 | 25,806 | 2,622 |
 | `OTH_` | Other / IO | 93 | 36,434 | 2,411 |
 | `SEN_` | Sensor | 46 | 1,248 | 127 |
 
@@ -44,7 +44,7 @@ Contains **640 definition files** (`WebdynSunPM/*.csv`), **640 `.ini` companions
 | [`Cefem`](./Cefem/) | 5 | 5 | 5 | 216 | 56 |
 | [`ChauvinArnoux`](./ChauvinArnoux/) | 3 | 3 | 3 | 168 | 37 |
 | [`Chint`](./Chint/) | 4 | 4 | 4 | 119 | 82 |
-| [`Circutor`](./Circutor/) | 2 | 2 | 2 | 65 | 8 |
+| [`Circutor`](./Circutor/) | 4 | 4 | 4 | 144 | 42 |
 | [`CyberPower`](./CyberPower/) | 7 | 7 | 7 | 907 | 448 |
 | [`Delta`](./Delta/) | 21 | 21 | 21 | 13,295 | 624 |
 | [`DeltaOhm`](./DeltaOhm/) | 2 | 2 | 2 | 16 | 0 |
@@ -52,7 +52,7 @@ Contains **640 definition files** (`WebdynSunPM/*.csv`), **640 `.ini` companions
 | [`Dyness`](./Dyness/) | 1 | 1 | 1 | 1,024 | 54 |
 | [`EDMI`](./EDMI/) | 1 | 1 | 1 | 118 | 6 |
 | [`EKO`](./EKO/) | 2 | 2 | 2 | 96 | 8 |
-| [`Eastron`](./Eastron/) | 2 | 2 | 2 | 184 | 59 |
+| [`Eastron`](./Eastron/) | 3 | 3 | 3 | 210 | 67 |
 | [`EcoAdapt`](./EcoAdapt/) | 2 | 2 | 2 | 663 | 7 |
 | [`EcsOptec`](./EcsOptec/) | 1 | 1 | 1 | 44 | 8 |
 | [`Efacec`](./Efacec/) | 5 | 5 | 5 | 735 | 78 |
@@ -186,12 +186,13 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **CarloGavazzi** | Protocol | `11` | `8` |
 | **Cefem** | Protocol | `4` | `6` |
 | **Chint** | Protocol | `7` | `5` |
-| **Circutor** | Protocol | `1` | `1` |
+| **Circutor** | Protocol | `3` | `4` |
 | **CyberPower** | Protocol | `1` | `0` |
 | **Delta** | Protocol | `11` | `22` |
 | **DeltaOhm** | Protocol | `1` | `1` |
 | **Deye** | Protocol | `2` | `2` |
 | **Dyness** | Battery, Protocol | `2` | `2` |
+| **Eastron** | Protocol | `1` | `1` |
 | **Efacec** | Protocol | `4` | `5` |
 | **Elster** | Protocol | `1` | `1` |
 | **Enerfox** | Protocol | `1` | `1` |
