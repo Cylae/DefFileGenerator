@@ -12,7 +12,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "f60b4c9b4244275a7f2a032288b5e407c6d9fd9de58b43fa61c6dbe031d3c52a",
+      "candidate": "348963300c670f914add25b846f8bfa09bfa0fe7b99fdb3a8698f4da86941bef",
       "evidence": [
         "Unified Red-Team Challenger Round 3 VERDICT: APPROVED across all 6 Challenge Rubric axes.",
         "python -m pytest -p no:cacheprovider -q tests/test_sunspec*.py tests/test_def_gen*.py tests/test_webdynsun_ini.py tests/test_extractor.py tests/test_excel_modbus_extractor.py tests/test_sunpm_tags.py ... reported 476 passed.",
@@ -29,7 +29,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "f60b4c9b4244275a7f2a032288b5e407c6d9fd9de58b43fa61c6dbe031d3c52a",
+      "candidate": "348963300c670f914add25b846f8bfa09bfa0fe7b99fdb3a8698f4da86941bef",
       "evidence": [
         "Round 2 VETO 1 (BaseVendorDefinitionsEngine.VALID_ACTION_CODES vs ALLOWED_ACTIONS) fixed and verified in Round 3: Action=11 coerces to 4 and passes verify_file_pillars(..., strict_crlf=True).",
         "All 20 vendor definition suites (tests/test_*definitions*.py, including test_schneider_definitions_suite.py) reported 131 passed.",
@@ -46,7 +46,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "f60b4c9b4244275a7f2a032288b5e407c6d9fd9de58b43fa61c6dbe031d3c52a",
+      "candidate": "348963300c670f914add25b846f8bfa09bfa0fe7b99fdb3a8698f4da86941bef",
       "evidence": [
         "Unified Red-Team Challenger Round 3 VERDICT: APPROVED; _confine_path forward-slash UNC // guard added and verified by tests/test_web_api.py.",
         "python scripts/verify_web_dom.py verified all 212 DOM element IDs; node tests/interface_frontend_contracts.js web/static/app.js passed.",
@@ -63,7 +63,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "f60b4c9b4244275a7f2a032288b5e407c6d9fd9de58b43fa61c6dbe031d3c52a",
+      "candidate": "348963300c670f914add25b846f8bfa09bfa0fe7b99fdb3a8698f4da86941bef",
       "evidence": [
         "Round 2 VETO 2 fixed and verified in Round 3: web/versions_discovery.py and web/wiring_bundle.py added to REQUIRED_WHEEL_FILES in scripts/dev_actions.py, verify_all.py, and .github/workflows/ci.yml, with dynamic web/*.py audit in audit_governance.",
         "python scripts/dev_actions.py governance-audit -> GOVERNANCE_ISSUES=0; docs-audit -> PERSONAL_PATH_HITS=0, BROKEN_LOCAL_LINKS=0; repo-hygiene -> REPO_HYGIENE_ISSUES=0.",
