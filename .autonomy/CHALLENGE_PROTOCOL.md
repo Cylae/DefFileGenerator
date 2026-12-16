@@ -36,5 +36,5 @@ Any Challenger rejection **must** include a concrete **Falsifiable Reproducer** 
 ## 3. Veto Power & 3-Retry Escalation
 
 - **Challenger Veto**: Any open `VETO` in [`.autonomy/challenge_ledger.json`](challenge_ledger.json) blocks the task from transitioning to `VERIFIED` and blocks the `release` gate.
-- **3-Retry Escalation (`retries >= 3`)**: When a repair ticket reaches `retries >= 3`, `.autonomy/gatekeeper_main.py` automatically escalates `owner_agent` to `"architecture"` (canonical ID `architect`) while keeping `challenger_agent != "architect"` (paired with `adversarial-qa`).
+- **3-Retry Escalation (`retries >= 3`)**: When a repair ticket reaches `retries >= 3`, `.autonomy/gatekeeper_main.py` automatically escalates `owner_agent` to canonical `"architect"` (legacy alias `"architecture"` remains supported via `LEGACY_AGENT_ALIASES`) while keeping `challenger_agent != "architect"` (paired with `adversarial-qa`).
 - **Mandatory ADR**: Any escalated root cause (`retries >= 3`) or structural boundary change requires an Architectural Decision Record under `docs/adr/` (following [`docs/adr/0001-verification.md`](../docs/adr/0001-verification.md) and [`docs/adr/0002-virtual-modbus-lab-and-fuzz-corpus.md`](../docs/adr/0002-virtual-modbus-lab-and-fuzz-corpus.md)).

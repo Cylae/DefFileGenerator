@@ -34,7 +34,7 @@ def test_repeated_failure_creates_one_dependency_and_escalates(gate):
         gate.enqueue(tasks, "Unexpected test failure")
     [issue] = [t for t in tasks if t["title"] == "Unexpected test failure"]
     assert issue["retries"] == 3 and issue["status"] == "FAILED"
-    assert issue["owner_agent"] == "architecture"
+    assert issue["owner_agent"] == "architect"
     assert gate.ordered(tasks)[-1]["depends_on"].count(issue["id"]) == 1
 
 
@@ -168,7 +168,7 @@ def test_enqueue_keeps_disjoint_challenger_on_escalation(gate) -> None:
     gate.enqueue(tasks, "Escalation challenger rotation check")
     gate.enqueue(tasks, "Escalation challenger rotation check")
     assert issue["retries"] == 3
-    assert issue["owner_agent"] == "architecture"
+    assert issue["owner_agent"] == "architect"
     assert gate.resolve_agent_id(issue["challenger_agent"]) != "architect"
     assert gate.ordered(tasks)
 

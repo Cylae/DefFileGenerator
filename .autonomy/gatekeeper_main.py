@@ -167,7 +167,7 @@ def enqueue(tasks: list[JSON], finding: str) -> None:
     task["retries"] += 1
     task["status"] = "FAILED"
     if task["retries"] >= 3:
-        task["owner_agent"] = "architecture"
+        task["owner_agent"] = "architect"
     canonical_owner = resolve_agent_id(str(task["owner_agent"]))
     current_challenger = task.get("challenger_agent")
     if (

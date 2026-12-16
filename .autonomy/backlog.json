@@ -24,9 +24,9 @@
     "id": "repair-8641a770a8ce",
     "title": "Full verification",
     "depends_on": [],
-    "owner_agent": "architecture",
+    "owner_agent": "architect",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
-    "retries": 3,
+    "retries": 4,
     "status": "FAILED",
     "challenger_agent": "adversarial-qa"
   },
@@ -44,9 +44,9 @@
     "id": "repair-900faa87d604",
     "title": "Pytest Full + Coverage",
     "depends_on": [],
-    "owner_agent": "architecture",
+    "owner_agent": "architect",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
-    "retries": 3,
+    "retries": 4,
     "status": "FAILED",
     "challenger_agent": "adversarial-qa"
   },
@@ -123,6 +123,36 @@
   {
     "id": "repair-b2ce821b625d",
     "title": "test_packaging_and_entrypoints::test_mypy_typecheck_passes",
+    "depends_on": [],
+    "owner_agent": "remediation-debugger",
+    "challenger_agent": "adversarial-qa",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 1,
+    "status": "FAILED"
+  },
+  {
+    "id": "repair-a58c3a31bffa",
+    "title": "Governance audit",
+    "depends_on": [],
+    "owner_agent": "remediation-debugger",
+    "challenger_agent": "adversarial-qa",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 1,
+    "status": "FAILED"
+  },
+  {
+    "id": "repair-a1dbb5ccce70",
+    "title": "test_dev_actions_and_workflows::test_governance_audit_passes_repo_and_detects_violations",
+    "depends_on": [],
+    "owner_agent": "remediation-debugger",
+    "challenger_agent": "adversarial-qa",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 1,
+    "status": "FAILED"
+  },
+  {
+    "id": "repair-44fbe166f606",
+    "title": "test_gatekeeper::test_ordered_enforces_registry_and_disjoint_challenger",
     "depends_on": [],
     "owner_agent": "remediation-debugger",
     "challenger_agent": "adversarial-qa",
@@ -486,7 +516,10 @@
       "repair-8a84d300da07",
       "repair-f92ce4b4f789",
       "repair-9a0a13604e2d",
-      "repair-b2ce821b625d"
+      "repair-b2ce821b625d",
+      "repair-a58c3a31bffa",
+      "repair-a1dbb5ccce70",
+      "repair-44fbe166f606"
     ],
     "owner_agent": "adversarial-qa",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
