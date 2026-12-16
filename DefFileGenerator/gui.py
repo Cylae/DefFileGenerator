@@ -1063,7 +1063,9 @@ class DefFileGenApp:
             )
             self.btn_reset.pack(side="left", padx=(0, 10))
 
-            self.progress_bar = ctk.CTkProgressBar(action_frame, mode="indeterminate", width=200)
+            self.progress_bar: Any = ctk.CTkProgressBar(
+                action_frame, mode="indeterminate", width=200
+            )
             self.progress_bar.pack(side="right", padx=4)
             self.progress_bar.set(0)
         else:
@@ -1893,7 +1895,7 @@ class DefFileGenApp:
         self.banner_frame.pack(fill="x", padx=12, pady=(0, 8))
 
         if HAS_CUSTOMTKINTER:
-            self.lbl_val_status = ctk.CTkLabel(
+            self.lbl_val_status: Any = ctk.CTkLabel(
                 self.banner_frame,
                 text="No file validated. Select a WebdynSunPM definition above.",
                 font=ctk.CTkFont(size=13, weight="bold"),

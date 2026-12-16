@@ -18,7 +18,7 @@ import tempfile
 import threading
 import weakref
 from collections import deque
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from itertools import islice
@@ -291,7 +291,7 @@ app.include_router(versions_discovery_router)
 
 
 @asynccontextmanager
-async def _upload_workspace() -> AsyncIterator[str]:
+async def _upload_workspace() -> AsyncGenerator[str, None]:
     workspace = await run_in_threadpool(tempfile.TemporaryDirectory)
     try:
         yield str(workspace.name)

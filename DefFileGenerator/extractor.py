@@ -128,9 +128,11 @@ def _check_merged_ranges(sheet: Any) -> None:
         raise ExtractionError("openpyxl is required to inspect Excel worksheet XML.")
     total = 0
     try:
+        from openpyxl.utils import range_boundaries
+
         for _, element in ET.iterparse(sheet, forbid_dtd=True):
             if element.tag.rsplit("}", 1)[-1] == "mergeCell":
-                x1, y1, x2, y2 = openpyxl.utils.range_boundaries(element.attrib["ref"])
+                x1, y1, x2, y2 = range_boundaries(element.attrib["ref"])
                 if None in (x1, x2, y1, y2) or x1 > x2 or y1 > y2:
                     raise ExtractionError("Invalid merged Excel cell bounds.")
                 total += (x2 - x1 + 1) * (y2 - y1 + 1)
@@ -1374,7 +1376,8 @@ class Extractor:
         Yields:
             Iterator[dict[str, Any]]: Generator yielding dictionary rows for each table.
         """
-        if not HAS_PDFPLUMBER or pdfplumber is None:
+        plumber = pdfplumber
+        if not HAS_PDFPLUMBER or plumber is None:
             logging.error("pdfplumber is required for PDF extraction.")
             return iter([])
 
@@ -1383,10 +1386,11 @@ class Extractor:
             return iter([])
 
         def pdf_tables_generator() -> Iterator[Iterator[dict[str, Any]]]:
+            assert plumber is not None
             yielded_tables = 0
             try:
                 pdf_stream = io.BytesIO(_read_document_data(filepath))
-                with pdfplumber.open(pdf_stream) as pdf:
+                with plumber.open(pdf_stream) as pdf:
                     target_pages = []
                     if len(pdf.pages) > MAX_PDF_PAGES:
                         raise ExtractionError(f"PDF page limit of {MAX_PDF_PAGES} exceeded.")
