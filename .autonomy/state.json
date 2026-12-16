@@ -1,7 +1,7 @@
 {
   "phase": "EXECUTED_PASS",
-  "branch": "feat/codex-agent-team",
-  "commit": "3d31f77ab3e14d01009376ca4c0ec018d1bfdb04",
+  "branch": "main",
+  "commit": "55df896653f3c67fd66505bf6c08ccea83f1fc3a",
   "assignments": {
     "archaeologist": "discovery",
     "architect": "integration",
