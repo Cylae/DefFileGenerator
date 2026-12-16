@@ -1,119 +1,119 @@
 {
   "mode": "clean-room",
-  "log": ".autonomy/logs/clean-room-1797401680279009500.log",
+  "log": ".autonomy/logs/clean-room-1797403143909609300.log",
   "status": "EXECUTED_PASS",
   "gates": [
     {
       "name": "Locked dependencies",
       "exit_code": 0,
-      "seconds": 17.97
+      "seconds": 19.61
     },
     {
       "name": "sdist to wheel",
       "exit_code": 0,
-      "seconds": 6.53
+      "seconds": 5.03
     },
     {
       "name": "Install wheel",
       "exit_code": 0,
-      "seconds": 0.75
+      "seconds": 0.48
     },
     {
       "name": "Dependency integrity",
       "exit_code": 0,
-      "seconds": 0.27
+      "seconds": 0.25
     },
     {
       "name": "Installed CLI",
       "exit_code": 0,
-      "seconds": 2.38
+      "seconds": 2.41
     },
     {
       "name": "Installed conversion",
       "exit_code": 0,
-      "seconds": 0.56
+      "seconds": 0.58
     },
     {
       "name": "Installed validation",
       "exit_code": 0,
-      "seconds": 0.48
+      "seconds": 0.47
     },
     {
       "name": "Virtual Modbus lab",
       "exit_code": 0,
-      "seconds": 2.28
+      "seconds": 3.0
     },
     {
       "name": "Documentation",
       "exit_code": 0,
-      "seconds": 2.48
+      "seconds": 2.55
     },
     {
       "name": "Governance audit",
       "exit_code": 0,
-      "seconds": 0.22
+      "seconds": 0.17
     },
     {
       "name": "Gatekeeper lint",
       "exit_code": 0,
-      "seconds": 0.33
+      "seconds": 0.45
     },
     {
       "name": "Full verification",
       "exit_code": 0,
-      "seconds": 404.45
+      "seconds": 415.52
     }
   ],
-  "commit": "883873ed4723e2e974962bbeb44207979812d397",
+  "commit": "ab5284ece43c6154f76efea692b01dff47adb80d",
   "branch": "main",
-  "wheel_sha256": "da6ce88d09db5810a28e8de757e694fb438b5625d5ee3a760f0f65e00765b6f9",
+  "wheel_sha256": "7d4fb147f88d6f64070dd9e3c355b42335572061cd693b9147c5695b3c226ade",
   "checks": [
     {
       "name": "CLI Version",
       "passed": true,
-      "duration_s": 0.5,
+      "duration_s": 0.5309999999590218,
       "detail": "PASS"
     },
     {
       "name": "Repo Hygiene",
       "passed": true,
-      "duration_s": 3.75,
+      "duration_s": 4.062999999965541,
       "detail": "PASS"
     },
     {
       "name": "Web DOM Parity",
       "passed": true,
-      "duration_s": 0.0779999999795109,
+      "duration_s": 0.10900000005494803,
       "detail": "PASS"
     },
     {
       "name": "Frontend JS Contracts",
       "passed": true,
-      "duration_s": 0.18700000003445894,
+      "duration_s": 0.1720000000204891,
       "detail": "PASS"
     },
     {
       "name": "Ruff Lint",
       "passed": true,
-      "duration_s": 0.125,
+      "duration_s": 0.2029999999795109,
       "detail": "PASS"
     },
     {
       "name": "Ruff Format",
       "passed": true,
-      "duration_s": 0.14099999994505197,
+      "duration_s": 0.1559999999590218,
       "detail": "PASS"
     },
     {
       "name": "Mypy Typecheck",
       "passed": true,
-      "duration_s": 8.344000000040978,
+      "duration_s": 9.594000000040978,
       "detail": "PASS"
     },
     {
       "name": "Bandit Security",
       "passed": true,
-      "duration_s": 4.047000000020489,
+      "duration_s": 4.155999999959022,
       "detail": "PASS"
     },
     {
@@ -125,19 +125,19 @@
     {
       "name": "Production 5 Pillars",
       "passed": true,
-      "duration_s": 3.25,
+      "duration_s": 3.85999999998603,
       "detail": "PASS"
     },
     {
       "name": "Wheel Packaging",
       "passed": true,
-      "duration_s": 1.609000000054948,
+      "duration_s": 1.812999999965541,
       "detail": "PASS (def_file_generator-0.5.0-py3-none-any.whl)"
     },
     {
       "name": "Pytest Full + Coverage",
       "passed": true,
-      "duration_s": 380.60999999998603,
+      "duration_s": 389.155999999959,
       "detail": "PASS"
     }
   ],
@@ -159,6 +159,7 @@
     "test_bombs": 3,
     "test_build_exe": 7,
     "test_carlogavazzi_definitions_suite": 9,
+    "test_catalog_service": 7,
     "test_chint_dtsu666_json": 4,
     "test_clarity_and_efficiency": 9,
     "test_classic_definitions_suite": 7,
@@ -223,7 +224,7 @@
     "test_generation_contracts": 44,
     "test_goodwe_definitions_suite": 6,
     "test_growatt_definitions_suite": 3,
-    "test_gui": 20,
+    "test_gui": 17,
     "test_huawei_definitions_suite": 4,
     "test_huawei_generic_definition": 5,
     "test_integration": 2,
@@ -245,9 +246,9 @@
     "test_paired_catalog_metadata": 3,
     "test_pdf_page_range": 6,
     "test_pdf_parser_unit": 4,
-    "test_production_batteries": 149,
-    "test_production_meters": 313,
-    "test_production_suite": 1295,
+    "test_production_batteries": 151,
+    "test_production_meters": 315,
+    "test_production_suite": 1299,
     "test_project_layout": 9,
     "test_report_generator": 7,
     "test_robustness": 5,
@@ -297,25 +298,25 @@
     "test_x7_definitions": 8,
     "virtual_lab": 5
   },
-  "passed": 4005,
-  "skipped": 7,
+  "passed": 4017,
+  "skipped": 10,
   "failed_tests": [],
   "coverage": {
-    "covered_lines": 14160,
-    "num_statements": 16632,
-    "percent_covered": 82.50847457627118,
-    "percent_covered_display": "83",
-    "missing_lines": 2472,
+    "covered_lines": 14527,
+    "num_statements": 17083,
+    "percent_covered": 82.38164151333471,
+    "percent_covered_display": "82",
+    "missing_lines": 2556,
     "excluded_lines": 2,
-    "percent_statements_covered": 85.13708513708514,
+    "percent_statements_covered": 85.03775683427969,
     "percent_statements_covered_display": "85",
-    "num_branches": 6968,
-    "num_partial_branches": 904,
-    "covered_branches": 5312,
-    "missing_branches": 1656,
-    "percent_branches_covered": 76.23421354764638,
+    "num_branches": 7102,
+    "num_partial_branches": 941,
+    "covered_branches": 5397,
+    "missing_branches": 1705,
+    "percent_branches_covered": 75.99267811883976,
     "percent_branches_covered_display": "76"
   },
   "failures": [],
-  "timestamp": "2026-12-16T06:22:03.580388+00:00"
+  "timestamp": "2026-12-16T06:46:39.335436+00:00"
 }
