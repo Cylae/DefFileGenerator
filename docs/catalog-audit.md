@@ -4,9 +4,9 @@
 
 ## English
 
-The production catalog contains **185,515 CSV data rows** across **643 definitions** (**1,286 CSV/INI files** across **148 manufacturers**, passing `643 / 643` in `scripts/validate_production.py` with zero `CMD_*` `Action=4` divergences), backed by **384 SHA-256 archived documents** across **72 manufacturers** in `sources/MANIFEST.json`.
+The production catalog contains **185,629 CSV data rows** across **646 definitions** (**1,292 CSV/INI files** across **148 manufacturers**, passing `646 / 646` in `scripts/validate_production.py` with zero `CMD_*` `Action=4` divergences), backed by **385 SHA-256 archived documents** across **72 manufacturers** in `sources/MANIFEST.json`.
 
-All **1,286 files** match the SHA-256 values recorded in their range `VERSIONS.json` ledgers, and rebuilding every Classic `.ini` file in memory with the compatibility renderer reproduces identical bytes. The paired catalog regression (`tests/test_paired_catalog_metadata.py`) verifies those properties, including file sizes and row counts in `production/CATALOG.json`.
+All **1,292 files** match the SHA-256 values recorded in their range `VERSIONS.json` ledgers, and rebuilding every Classic `.ini` file in memory with the compatibility renderer reproduces identical bytes. The paired catalog regression (`tests/test_paired_catalog_metadata.py`) verifies those properties, including file sizes and row counts in `production/CATALOG.json`.
 
 The additional isolated generation check ran twice for 71 vendor outputs across ABB, Carlo Gavazzi, Huawei, Kaco and Sungrow (from the 627-definition / 1,254-file / 180,663-row baseline prior to the 2026-12-15 expansion). Each pass produced the same bytes and passed all five format checks. These are vendor outputs before range consolidation.
 
@@ -16,9 +16,9 @@ The additional isolated generation check ran twice for 71 vendor outputs across 
 
 ## Français
 
-Le catalogue de production contient **185 515 lignes de données CSV** réparties sur **643 définitions** (**1 286 fichiers CSV/INI** pour **148 fabricants**, validés `643 / 643` par `scripts/validate_production.py` avec zéro divergence `CMD_*` `Action=4`), appuyés par **384 documents archivés SHA-256** sur **72 fabricants** dans `sources/MANIFEST.json`.
+Le catalogue de production contient **185 629 lignes de données CSV** réparties sur **646 définitions** (**1 292 fichiers CSV/INI** pour **148 fabricants**, validés `646 / 646` par `scripts/validate_production.py` avec zéro divergence `CMD_*` `Action=4`), appuyés par **385 documents archivés SHA-256** sur **72 fabricants** dans `sources/MANIFEST.json`.
 
-Les empreintes SHA-256 des **1 286 fichiers** correspondent aux historiques `VERSIONS.json` de gamme, et la régénération en mémoire des INI historiques reproduit exactement les octets publiés. Le test de cohérence (`tests/test_paired_catalog_metadata.py`) vérifie aussi les tailles et les nombres de lignes de l’index `production/CATALOG.json`.
+Les empreintes SHA-256 des **1 292 fichiers** correspondent aux historiques `VERSIONS.json` de gamme, et la régénération en mémoire des INI historiques reproduit exactement les octets publiés. Le test de cohérence (`tests/test_paired_catalog_metadata.py`) vérifie aussi les tailles et les nombres de lignes de l’index `production/CATALOG.json`.
 
 Un contrôle complémentaire a généré deux fois 71 sorties ABB, Carlo Gavazzi, Huawei, Kaco et Sungrow dans un dossier temporaire (sur la base antérieure de 627 définitions / 1 254 fichiers / 180 663 lignes avant l’extension du 2026-12-15). Les octets sont identiques et les cinq contrôles de format passent. Ces sorties précèdent la consolidation par gamme.
 
@@ -33,8 +33,8 @@ Un contrôle complémentaire a généré deux fois 71 sorties ABB, Carlo Gavazzi
 
 ## 2026-12-16 Expansion · Extension du catalogue
 
-- **English:** Archived 5 official manufacturer manuals (`Vaisala_WXT530_Modbus_M212248EN.pdf`, `Finder_7M24_7M38_Modbus.pdf`, `Eastron_SDM120_Modbus_Protocol_V2.4.pdf`, `Circutor_CVM_C10_Manual.pdf`, `Circutor_CEM_C31_Manual.pdf`) under `sources/` (**384 documents**, **72 manufacturers**) and added 6 certified SunPM/Classic definitions (`Vaisala/WXT530`, `Finder/7M24`, `Finder/7M38`, `Eastron/SDM120_Modbus`, `Circutor/CVM_C10`, `Circutor/CEM_C31`), bringing `production/` to **643 definitions** (**1,286 files**, **185,515 CSV data rows**, **148 manufacturers**; `643 / 643` PASS in `scripts/validate_production.py`).
-- **Français :** Archivage de 5 manuels constructeurs officiels sous `sources/` (**384 documents**, **72 fabricants**) et ajout de 6 définitions certifiées SunPM/Classic (`Vaisala/WXT530`, `Finder/7M24`, `Finder/7M38`, `Eastron/SDM120_Modbus`, `Circutor/CVM_C10`, `Circutor/CEM_C31`), portant `production/` à **643 définitions** (**1 286 fichiers**, **185 515 lignes de données CSV**, **148 fabricants** ; `643 / 643` PASS via `scripts/validate_production.py`).
+- **English:** Archived 6 official manufacturer manuals (`Vaisala_WXT530_Modbus_M212248EN.pdf`, `Finder_7M24_7M38_Modbus.pdf`, `Eastron_SDM120_Modbus_Protocol_V2.4.pdf`, `Circutor_CVM_C10_Manual.pdf`, `Circutor_CEM_C31_Manual.pdf`, `Janitza_UMG96-PA_Modbus_Address_List.pdf`) under `sources/` (**385 documents**, **72 manufacturers**) and added 9 certified SunPM/Classic definitions (`Vaisala/WXT530`, `Finder/7M24`, `Finder/7M38`, `Eastron/SDM120_Modbus`, `Circutor/CVM_C10`, `Circutor/CEM_C31`, `Janitza/UMG96-PA`, `Janitza/UMG96RM`, `Janitza/UMG104`), bringing `production/` to **646 definitions** (**1,292 files**, **185,629 CSV data rows**, **148 manufacturers**; `646 / 646` PASS in `scripts/validate_production.py`).
+- **Français :** Archivage de 6 manuels constructeurs officiels sous `sources/` (**385 documents**, **72 fabricants**) et ajout de 9 définitions certifiées SunPM/Classic (`Vaisala/WXT530`, `Finder/7M24`, `Finder/7M38`, `Eastron/SDM120_Modbus`, `Circutor/CVM_C10`, `Circutor/CEM_C31`, `Janitza/UMG96-PA`, `Janitza/UMG96RM`, `Janitza/UMG104`), portant `production/` à **646 définitions** (**1 292 fichiers**, **185 629 lignes de données CSV**, **148 fabricants** ; `646 / 646` PASS via `scripts/validate_production.py`).
 
 ## Commands · Commandes
 

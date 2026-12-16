@@ -2,7 +2,7 @@
 
 [English](README.md) · [Documentation bilingue](docs/index.md) · [Audit du catalogue](docs/catalog-audit.md)
 
-DefFileGenerator extrait les registres Modbus des documents constructeur et génère des définitions pour les passerelles Webdyn. Le catalogue contient 643 couples CSV et INI répartis entre 148 fabricants. Commencez par chercher la référence exacte dans le [catalogue](production/README.md). Vérifiez la variante, le micrologiciel et le décalage d’adresse avant de retenir un modèle générique.
+DefFileGenerator extrait les registres Modbus des documents constructeur et génère des définitions pour les passerelles Webdyn. Le catalogue contient 646 couples CSV et INI répartis entre 148 fabricants. Commencez par chercher la référence exacte dans le [catalogue](production/README.md). Vérifiez la variante, le micrologiciel et le décalage d’adresse avant de retenir un modèle générique.
 
 ## Première conversion
 
