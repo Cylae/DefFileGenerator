@@ -1,52 +1,52 @@
 {
   "mode": "clean-room",
-  "log": ".autonomy/logs/clean-room-1797399555303907900.log",
+  "log": ".autonomy/logs/clean-room-1797401680279009500.log",
   "status": "EXECUTED_PASS",
   "gates": [
     {
       "name": "Locked dependencies",
       "exit_code": 0,
-      "seconds": 17.42
+      "seconds": 17.97
     },
     {
       "name": "sdist to wheel",
       "exit_code": 0,
-      "seconds": 5.16
+      "seconds": 6.53
     },
     {
       "name": "Install wheel",
       "exit_code": 0,
-      "seconds": 0.53
+      "seconds": 0.75
     },
     {
       "name": "Dependency integrity",
       "exit_code": 0,
-      "seconds": 0.31
+      "seconds": 0.27
     },
     {
       "name": "Installed CLI",
       "exit_code": 0,
-      "seconds": 2.44
+      "seconds": 2.38
     },
     {
       "name": "Installed conversion",
       "exit_code": 0,
-      "seconds": 0.66
+      "seconds": 0.56
     },
     {
       "name": "Installed validation",
       "exit_code": 0,
-      "seconds": 0.55
+      "seconds": 0.48
     },
     {
       "name": "Virtual Modbus lab",
       "exit_code": 0,
-      "seconds": 2.67
+      "seconds": 2.28
     },
     {
       "name": "Documentation",
       "exit_code": 0,
-      "seconds": 2.55
+      "seconds": 2.48
     },
     {
       "name": "Governance audit",
@@ -56,46 +56,46 @@
     {
       "name": "Gatekeeper lint",
       "exit_code": 0,
-      "seconds": 0.34
+      "seconds": 0.33
     },
     {
       "name": "Full verification",
       "exit_code": 0,
-      "seconds": 420.8
+      "seconds": 404.45
     }
   ],
-  "commit": "55df896653f3c67fd66505bf6c08ccea83f1fc3a",
+  "commit": "883873ed4723e2e974962bbeb44207979812d397",
   "branch": "main",
-  "wheel_sha256": "4c5d88076c81f85de4b5ebda0ffd88ab95b1175a5c7564d9087e84cf213642bc",
+  "wheel_sha256": "da6ce88d09db5810a28e8de757e694fb438b5625d5ee3a760f0f65e00765b6f9",
   "checks": [
     {
       "name": "CLI Version",
       "passed": true,
-      "duration_s": 0.5929999999934807,
+      "duration_s": 0.5,
       "detail": "PASS"
     },
     {
       "name": "Repo Hygiene",
       "passed": true,
-      "duration_s": 4.094000000040978,
+      "duration_s": 3.75,
       "detail": "PASS"
     },
     {
       "name": "Web DOM Parity",
       "passed": true,
-      "duration_s": 0.0940000000409782,
+      "duration_s": 0.0779999999795109,
       "detail": "PASS"
     },
     {
       "name": "Frontend JS Contracts",
       "passed": true,
-      "duration_s": 0.17199999990407377,
+      "duration_s": 0.18700000003445894,
       "detail": "PASS"
     },
     {
       "name": "Ruff Lint",
       "passed": true,
-      "duration_s": 0.15600000007543713,
+      "duration_s": 0.125,
       "detail": "PASS"
     },
     {
@@ -107,37 +107,37 @@
     {
       "name": "Mypy Typecheck",
       "passed": true,
-      "duration_s": 9.484000000054948,
+      "duration_s": 8.344000000040978,
       "detail": "PASS"
     },
     {
       "name": "Bandit Security",
       "passed": true,
-      "duration_s": 4.077999999979511,
+      "duration_s": 4.047000000020489,
       "detail": "PASS"
     },
     {
       "name": "UV Lock Check",
       "passed": true,
-      "duration_s": 0.23499999998603016,
+      "duration_s": 0.25,
       "detail": "PASS"
     },
     {
       "name": "Production 5 Pillars",
       "passed": true,
-      "duration_s": 3.109000000054948,
+      "duration_s": 3.25,
       "detail": "PASS"
     },
     {
       "name": "Wheel Packaging",
       "passed": true,
-      "duration_s": 1.672000000020489,
+      "duration_s": 1.609000000054948,
       "detail": "PASS (def_file_generator-0.5.0-py3-none-any.whl)"
     },
     {
       "name": "Pytest Full + Coverage",
       "passed": true,
-      "duration_s": 395.48499999998603,
+      "duration_s": 380.60999999998603,
       "detail": "PASS"
     }
   ],
@@ -246,8 +246,8 @@
     "test_pdf_page_range": 6,
     "test_pdf_parser_unit": 4,
     "test_production_batteries": 149,
-    "test_production_meters": 307,
-    "test_production_suite": 1289,
+    "test_production_meters": 313,
+    "test_production_suite": 1295,
     "test_project_layout": 9,
     "test_report_generator": 7,
     "test_robustness": 5,
@@ -297,17 +297,17 @@
     "test_x7_definitions": 8,
     "virtual_lab": 5
   },
-  "passed": 3993,
+  "passed": 4005,
   "skipped": 7,
   "failed_tests": [],
   "coverage": {
-    "covered_lines": 14157,
-    "num_statements": 16626,
-    "percent_covered": 82.51674154446046,
+    "covered_lines": 14160,
+    "num_statements": 16632,
+    "percent_covered": 82.50847457627118,
     "percent_covered_display": "83",
-    "missing_lines": 2469,
+    "missing_lines": 2472,
     "excluded_lines": 2,
-    "percent_statements_covered": 85.14976542764344,
+    "percent_statements_covered": 85.13708513708514,
     "percent_statements_covered_display": "85",
     "num_branches": 6968,
     "num_partial_branches": 904,
@@ -317,5 +317,5 @@
     "percent_branches_covered_display": "76"
   },
   "failures": [],
-  "timestamp": "2026-12-16T05:46:53.484377+00:00"
+  "timestamp": "2026-12-16T06:22:03.580388+00:00"
 }
