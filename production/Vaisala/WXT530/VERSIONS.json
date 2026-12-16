@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Vaisala",
+  "range": "WXT530",
+  "updated_at": "2026-12-16T05:25:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Vaisala_WXT530_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Vaisala_WXT530_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7889de9c7c3709739028bedb716723e6908b1eae2c58d31489ae45373cf7057c",
+      "size_bytes": 960,
+      "register_count": 15,
+      "updated_at": "2026-12-16T05:25:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7889de9c7c3709739028bedb716723e6908b1eae2c58d31489ae45373cf7057c",
+          "size_bytes": 960,
+          "register_count": 15,
+          "updated_at": "2026-12-16T05:25:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Vaisala_WXT530_Generic.ini": {
+      "file": "WebdynSun/SEN_Vaisala_WXT530_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "24674299be9c5f7bed8480d928d976e5f218e7f0873b5a743d0abc04bfa40bfb",
+      "size_bytes": 1222,
+      "register_count": 15,
+      "updated_at": "2026-12-16T05:25:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "24674299be9c5f7bed8480d928d976e5f218e7f0873b5a743d0abc04bfa40bfb",
+          "size_bytes": 1222,
+          "register_count": 15,
+          "updated_at": "2026-12-16T05:25:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

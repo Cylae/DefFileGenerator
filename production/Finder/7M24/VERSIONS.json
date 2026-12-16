@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Finder",
+  "range": "7M24",
+  "updated_at": "2026-12-16T05:25:36+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Finder_7M24_Generic.csv": {
+      "file": "WebdynSunPM/MET_Finder_7M24_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "1283ce09f5ec39be872fbfc94cd6533d703bf90ea0ad9a0e4a6dd7691d2fc5cc",
+      "size_bytes": 1133,
+      "register_count": 17,
+      "updated_at": "2026-12-16T05:25:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1283ce09f5ec39be872fbfc94cd6533d703bf90ea0ad9a0e4a6dd7691d2fc5cc",
+          "size_bytes": 1133,
+          "register_count": 17,
+          "updated_at": "2026-12-16T05:25:36+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Finder_7M24_Generic.ini": {
+      "file": "WebdynSun/MET_Finder_7M24_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9e512daaebce9619dfd17a211c1d09e1f453ec7aacc5125305451aaccd4e0473",
+      "size_bytes": 1351,
+      "register_count": 17,
+      "updated_at": "2026-12-16T05:25:36+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9e512daaebce9619dfd17a211c1d09e1f453ec7aacc5125305451aaccd4e0473",
+          "size_bytes": 1351,
+          "register_count": 17,
+          "updated_at": "2026-12-16T05:25:36+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}
