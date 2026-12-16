@@ -70,7 +70,7 @@ class ExcelModbusExtractor:
                 raise ExtractionError("Legacy Excel format (.xls) requires 'xlrd'.")
             wb = xlrd.open_workbook(file_contents=file_data)
             try:
-                return wb.sheet_names()
+                return [str(s) for s in wb.sheet_names()]
             finally:
                 wb.release_resources()
 

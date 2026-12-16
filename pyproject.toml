@@ -90,6 +90,8 @@ module = [
   "DefFileGenerator.batch_parser",
   "DefFileGenerator.def_gen",
   "DefFileGenerator.duplicate_detector",
+  "DefFileGenerator.excel_modbus_extractor",
+  "DefFileGenerator.extractor",
   "DefFileGenerator.io_utils",
   "DefFileGenerator.gui",
   "DefFileGenerator.knowledge_miner",

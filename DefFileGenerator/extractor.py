@@ -44,7 +44,7 @@ from functools import lru_cache
 from typing import Any, ClassVar
 
 try:
-    import xlrd  # type: ignore[import-untyped]
+    import xlrd as xlrd  # type: ignore[import-untyped]
 except ImportError:
     xlrd = None
 
@@ -148,7 +148,7 @@ def _check_merged_ranges(sheet: Any) -> None:
 # -----------------------------------------------------------------------------
 
 try:
-    import openpyxl
+    import openpyxl as openpyxl
 
     HAS_OPENPYXL = True
 except ImportError:
@@ -211,9 +211,9 @@ try:
         parse_function_code_from_text,
     )
 except ImportError:
-    from .def_gen import Generator, peek_generator  # type: ignore[no-redef]
-    from .io_utils import staged_text_output  # type: ignore[no-redef]
-    from .knowledge_miner import (  # type: ignore[no-redef]
+    from .def_gen import Generator, peek_generator
+    from .io_utils import staged_text_output
+    from .knowledge_miner import (
         infer_action_code,
         infer_webdyn_tag,
         parse_function_code_from_text,
@@ -1174,7 +1174,7 @@ class Extractor:
             names = workbook.sheet_names()
             for name in [sheet_name] if sheet_name else names:
 
-                def sheet_generator_xls(name=name) -> Iterator[dict[str, Any]]:
+                def sheet_generator_xls(name: str = name) -> Iterator[dict[str, Any]]:
                     if name not in names:
                         logging.error(f"Sheet '{name}' not found in {filepath}")
                         return
@@ -1245,7 +1245,7 @@ class Extractor:
 
             for sname in sheet_names:
 
-                def sheet_generator(name=sname) -> Iterator[dict[str, Any]]:
+                def sheet_generator(name: str = sname) -> Iterator[dict[str, Any]]:
                     nonlocal wb_raw
                     if name not in wb.sheetnames:
                         logging.error(f"Sheet '{name}' not found in {filepath}")
@@ -1464,7 +1464,7 @@ class Extractor:
                                     continue
 
                             def table_generator(
-                                current_table=table,
+                                current_table: list[list[Any]] = table,
                             ) -> Iterator[dict[str, Any]]:
                                 nonlocal last_headers
 
@@ -1809,7 +1809,9 @@ class Extractor:
                                     )
                         if text_rows:
 
-                            def text_table_generator(rows=text_rows) -> Iterator[dict[str, Any]]:
+                            def text_table_generator(
+                                rows: list[dict[str, Any]] = text_rows,
+                            ) -> Iterator[dict[str, Any]]:
                                 yield from rows
 
                             yielded_tables += 1
@@ -1985,7 +1987,7 @@ class Extractor:
         def xml_tables_generator() -> Iterator[Iterator[dict[str, Any]]]:
             if not os.path.exists(filepath):
 
-                def missing_xml_gen():
+                def missing_xml_gen() -> Iterator[dict[str, Any]]:
                     logging.error(f"XML file not found: {filepath}")
                     yield from ()
 
@@ -2045,7 +2047,7 @@ class Extractor:
         def json_tables_generator() -> Iterator[Iterator[dict[str, Any]]]:
             if not os.path.exists(filepath):
 
-                def missing_json_gen():
+                def missing_json_gen() -> Iterator[dict[str, Any]]:
                     logging.error(f"JSON file not found: {filepath}")
                     yield from ()
 
@@ -2471,9 +2473,9 @@ class Extractor:
             def process_row(
                 r: dict[str, Any],
                 line: int,
-                col_map=col_map,
-                length_is_register_quantity=length_is_register_quantity,
-                length_src=length_src,
+                col_map: dict[str, Any] = col_map,
+                length_is_register_quantity: bool = length_is_register_quantity,
+                length_src: str = length_src,
             ) -> dict[str, Any] | None:
                 nonlocal current_section_reg_type, last_valid_name, last_emitted_addr
 
