@@ -802,3 +802,10 @@ def test_validate_csv_text_detailed_matches_file_and_allows_ro_cmd(tmp_path):
     codes = {issue.code for issue in rep_dup.issues}
     assert "DUPLICATE_TAG" in codes
     assert "ADDRESS_OVERLAP" in codes
+
+
+def test_normalize_type_supports_finder_t_float_and_t_str():
+    assert Generator.normalize_type("T_float") == "F32"
+    assert Generator.normalize_type("T_ float") == "F32"
+    assert Generator.normalize_type("T_STR16") == "STR16"
+    assert Generator.normalize_type("T_Str6") == "STR6"

@@ -241,6 +241,34 @@ class TestIOUtils(unittest.TestCase):
             atomic_copy_file(src, dst)
             self.assertEqual(dst.read_bytes(), b"\x00\x01\x02hello\r\n")
 
+    def test_atomic_replace_retries_transient_windows_permission_error(self) -> None:
+        """Transient PermissionError during Windows os.replace retries and succeeds cleanly."""
+        from unittest.mock import patch
+
+        from DefFileGenerator import io_utils
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            target = os.path.join(tmpdir, "retry.txt")
+            real_replace = os.replace
+            calls = {"count": 0}
+
+            def flaky_replace(src: str, dst: str) -> None:
+                calls["count"] += 1
+                if calls["count"] <= 2:
+                    raise PermissionError(13, "Transient AV lock")
+                real_replace(src, dst)
+
+            with (
+                patch.object(io_utils.os, "name", "nt"),
+                patch.object(io_utils.os, "replace", side_effect=flaky_replace),
+                patch.object(io_utils.time, "sleep"),
+            ):
+                with staged_text_output(target) as out:
+                    out.write("resilient\n")
+
+            self.assertEqual(calls["count"], 3)
+            self.assertEqual(Path(target).read_text(encoding="utf-8"), "resilient\n")
+
 
 if __name__ == "__main__":
     unittest.main()

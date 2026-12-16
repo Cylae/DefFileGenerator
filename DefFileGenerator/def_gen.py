@@ -109,7 +109,7 @@ _MULTI_UNDERSCORE_RE = re.compile(r"_+")
 _GROUPED_US_RE = re.compile(r"[+-]?[1-9][0-9]{0,2}(?:,[0-9]{3})+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?")
 _GROUPED_EU_RE = re.compile(r"[+-]?[1-9][0-9]{0,2}(?:\.[0-9]{3})+,[0-9]+(?:[eE][+-]?[0-9]+)?")
 _TRAILING_NON_DIGIT_RE = re.compile(r"[^\d_]+$")
-_STR_MATCH_RE = re.compile(r"string\s*(\d+)")
+_STR_MATCH_RE = re.compile(r"(?:string|t_str)\s*(\d+)")
 _ASCII_BYTES_RE = re.compile(r"\bascii\s*\(\s*(\d+)\s*bytes?\s*\)")
 
 # Pre-compiled Type Synonyms Table (ordered by specificity)
@@ -284,6 +284,7 @@ _SHORTHAND_TYPE_MAP: dict[str, str] = {
     "enum16": "U16",
     "e32": "U32",
     "enum32": "U32",
+    "t_float": "F32",
 }
 
 _CANONICAL_TYPE_SET: frozenset[str] = frozenset(

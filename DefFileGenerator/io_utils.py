@@ -7,6 +7,7 @@ import os
 import shutil
 import tempfile
 import threading
+import time
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
@@ -214,6 +215,19 @@ def definition_preview(csv_content: str, limit: int) -> list[dict[str, str]]:
     return rows
 
 
+def _atomic_replace(staging_path: str, target: str) -> None:
+    """Replace *target* atomically, retrying transient Windows AV/indexer PermissionError."""
+    max_attempts = 6 if os.name == "nt" else 1
+    for attempt in range(max_attempts):
+        try:
+            os.replace(staging_path, target)
+            return
+        except PermissionError:
+            if attempt + 1 >= max_attempts:
+                raise
+            time.sleep(0.01 * (2**attempt))
+
+
 @contextmanager
 def _staged_descriptor(destination: str | os.PathLike[str]) -> Iterator[tuple[int, str, str]]:
     """Create a temporary staging file beside *destination* and atomically replace on exit."""
@@ -226,7 +240,7 @@ def _staged_descriptor(destination: str | os.PathLike[str]) -> Iterator[tuple[in
     )
     try:
         yield descriptor, staging_path, target
-        os.replace(staging_path, target)
+        _atomic_replace(staging_path, target)
     finally:
         try:
             os.unlink(staging_path)
