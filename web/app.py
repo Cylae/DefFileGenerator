@@ -85,6 +85,18 @@ from web.schemas import (  # noqa: E402
     AuditResponse as AuditResponse,
 )
 from web.schemas import (  # noqa: E402
+    CatalogEntryItem as CatalogEntryItem,
+)
+from web.schemas import (  # noqa: E402
+    CatalogSearchResponse as CatalogSearchResponse,
+)
+from web.schemas import (  # noqa: E402
+    CatalogVerifyIssueItem as CatalogVerifyIssueItem,
+)
+from web.schemas import (  # noqa: E402
+    CatalogVerifyResponse as CatalogVerifyResponse,
+)
+from web.schemas import (  # noqa: E402
     CommitRequest as CommitRequest,
 )
 from web.schemas import (  # noqa: E402
@@ -1134,6 +1146,71 @@ def get_library(
             continue
         catalog.append(item)
     return catalog
+
+
+@app.get("/api/catalog/search", response_model=CatalogSearchResponse)
+async def api_catalog_search(
+    q: str = "",
+    manufacturer: str = "",
+    prefix: str = "",
+    min_registers: int = 0,
+    limit: int | None = None,
+) -> CatalogSearchResponse:
+    """Search the canonical production catalog with companion INI and source provenance metadata."""
+    from DefFileGenerator.catalog_service import search_catalog
+
+    layout = _library_layout()
+    target_dir = layout.production if layout.production.is_dir() else layout.definitions
+    sources_dir = layout.root / "sources"
+    try:
+        result = await run_in_threadpool(
+            search_catalog,
+            target_dir,
+            sources_dir=sources_dir if sources_dir.is_dir() else None,
+            query=q,
+            manufacturer=manufacturer,
+            prefix=prefix,
+            min_registers=min_registers,
+            limit=limit,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from None
+    return CatalogSearchResponse(
+        catalog_dir=result.catalog_dir,
+        total_definitions=result.total_definitions,
+        matched_count=result.matched_count,
+        manufacturers_count=result.manufacturers_count,
+        entries=[CatalogEntryItem(**entry.to_dict()) for entry in result.entries],
+    )
+
+
+@app.get("/api/catalog/verify", response_model=CatalogVerifyResponse)
+async def api_catalog_verify(
+    strict_crlf: bool = True,
+    check_ini_parity: bool = True,
+) -> CatalogVerifyResponse:
+    """Verify the canonical production catalog against the 5 Pillars and Classic INI parity."""
+    from DefFileGenerator.catalog_service import verify_catalog
+
+    layout = _library_layout()
+    target_dir = layout.production if layout.production.is_dir() else layout.definitions
+    result = await run_in_threadpool(
+        verify_catalog,
+        target_dir,
+        strict_crlf=strict_crlf,
+        check_ini_parity=check_ini_parity,
+    )
+    return CatalogVerifyResponse(
+        catalog_dir=result.catalog_dir,
+        total_csvs=result.total_csvs,
+        valid_csvs=result.valid_csvs,
+        invalid_csvs=result.invalid_csvs,
+        missing_inis=result.missing_inis,
+        stale_inis=result.stale_inis,
+        invalid_inis=result.invalid_inis,
+        passed=result.passed,
+        issues=[CatalogVerifyIssueItem(**issue.to_dict()) for issue in result.issues],
+    )
 
 
 LibrarySource = Literal["production", "definitions"]

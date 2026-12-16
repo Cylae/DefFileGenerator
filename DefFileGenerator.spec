@@ -57,6 +57,7 @@ collected_hiddenimports = [
     "DefFileGenerator.__main__",
     "DefFileGenerator._version",
     "DefFileGenerator.batch_parser",
+    "DefFileGenerator.catalog_service",
     "DefFileGenerator.def_gen",
     "DefFileGenerator.discovery",
     "DefFileGenerator.discovery.definition_exporter",

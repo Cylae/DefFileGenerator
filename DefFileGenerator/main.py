@@ -1538,6 +1538,99 @@ def consolidate_command(args: argparse.Namespace) -> None:
     print(f"[OK] Consolidated {target}: {stats}")
 
 
+def catalog_command(args: argparse.Namespace) -> None:
+    """Subcommand handler for 'catalog': search, verify, or regenerate Classic INI companions."""
+    from DefFileGenerator.catalog_service import (
+        regenerate_catalog_inis,
+        search_catalog,
+        verify_catalog,
+    )
+
+    action = getattr(args, "catalog_action", None)
+    target = Path(getattr(args, "path", "production"))
+    if not target.is_dir():
+        logging.error(f"Catalog directory not found: {target}")
+        sys.exit(1)
+
+    as_json = bool(getattr(args, "json", False))
+
+    if action == "search":
+        sources_arg = getattr(args, "sources_dir", None)
+        try:
+            search_res = search_catalog(
+                target,
+                sources_dir=Path(sources_arg) if sources_arg else None,
+                query=getattr(args, "query", "") or "",
+                manufacturer=getattr(args, "manufacturer", "") or "",
+                prefix=getattr(args, "prefix", "") or "",
+                min_registers=int(getattr(args, "min_registers", 0) or 0),
+                limit=getattr(args, "limit", None),
+            )
+        except ValueError as exc:
+            logging.error(str(exc))
+            sys.exit(2)
+        if as_json:
+            print(json.dumps(search_res.to_dict(), indent=2, ensure_ascii=False))
+            return
+        print(
+            f"[CATALOG] {search_res.matched_count}/{search_res.total_definitions} definitions "
+            f"across {search_res.manufacturers_count} manufacturers ({search_res.catalog_dir})"
+        )
+        for entry in search_res.entries:
+            ini_flag = "INI" if entry.has_ini else "NO-INI"
+            src_flag = f"sources={len(entry.source_documents)}"
+            print(
+                f"  [{entry.prefix}] {entry.manufacturer} / {entry.model} "
+                f"({entry.registers} regs, {ini_flag}, {src_flag}) -> {entry.relative_path}"
+            )
+        return
+
+    if action == "verify":
+        verify_res = verify_catalog(
+            target,
+            strict_crlf=not bool(getattr(args, "no_strict_crlf", False)),
+            check_ini_parity=not bool(getattr(args, "no_ini_parity", False)),
+        )
+        if as_json:
+            print(json.dumps(verify_res.to_dict(), indent=2, ensure_ascii=False))
+        else:
+            status_tag = "PASS" if verify_res.passed else "FAIL"
+            print(
+                f"[{status_tag}] Catalog verify: {verify_res.valid_csvs}/{verify_res.total_csvs} "
+                f"valid CSVs | missing_ini={verify_res.missing_inis} | "
+                f"stale_ini={verify_res.stale_inis} | invalid_ini={verify_res.invalid_inis}"
+            )
+            for issue in verify_res.issues[:25]:
+                combined = list(issue.pillar_issues) + list(issue.ini_issues)
+                print(f"  - {issue.relative_path}: {'; '.join(combined[:3])}")
+        if not verify_res.passed:
+            sys.exit(1)
+        return
+
+    if action == "regenerate-ini":
+        check_only = bool(getattr(args, "check", False))
+        regen_res = regenerate_catalog_inis(target, check_only=check_only)
+        if as_json:
+            print(json.dumps(regen_res.to_dict(), indent=2, ensure_ascii=False))
+        else:
+            mode_label = "CHECK" if check_only else "REGEN"
+            print(
+                f"[{mode_label}] Companion INIs: total={regen_res.total_csvs} | "
+                f"up_to_date={regen_res.up_to_date} | updated={regen_res.updated} | "
+                f"stale={regen_res.stale} | errors={regen_res.errors}"
+            )
+            for rel in regen_res.changed_files[:25]:
+                print(f"  * {rel}")
+            for err in regen_res.error_files[:25]:
+                print(f"  ! {err}")
+        if regen_res.errors > 0 or (check_only and regen_res.stale > 0):
+            sys.exit(1)
+        return
+
+    logging.error("Specify a catalog sub-action: search, verify, or regenerate-ini.")
+    sys.exit(2)
+
+
 def _run_cli(argv: list[str] | None = None) -> None:
     """
     Parses CLI arguments and dispatches to the corresponding command handler.
@@ -2018,6 +2111,63 @@ def _run_cli(argv: list[str] | None = None) -> None:
         "--json", action="store_true", help="Output consolidation stats as JSON"
     )
 
+    # Catalog Subparser (canonical search, 5-Pillar + INI verify, deterministic INI regeneration)
+    parser_catalog = subparsers.add_parser(
+        "catalog",
+        help="Search, verify, and synchronize WebdynSunPM (.csv) & Classic (.ini) catalogs",
+    )
+    add_common_flags(parser_catalog)
+    catalog_subparsers = parser_catalog.add_subparsers(dest="catalog_action", help="Catalog action")
+
+    parser_cat_search = catalog_subparsers.add_parser(
+        "search", help="Search and filter catalog definitions with source provenance"
+    )
+    add_common_flags(parser_cat_search)
+    parser_cat_search.add_argument(
+        "--path", default="production", help="Catalog directory to search (default: production)"
+    )
+    parser_cat_search.add_argument(
+        "--sources-dir", help="Optional official sources directory (default: sibling sources/)"
+    )
+    parser_cat_search.add_argument("--query", default="", help="Free-text substring filter")
+    parser_cat_search.add_argument("-m", "--manufacturer", default="", help="Manufacturer filter")
+    parser_cat_search.add_argument(
+        "-p", "--prefix", default="", help="Category prefix filter (INV, MET, SEN, BAT, COM, OTH)"
+    )
+    parser_cat_search.add_argument(
+        "--min-registers", type=int, default=0, help="Minimum register row count"
+    )
+    parser_cat_search.add_argument("--limit", type=int, help="Maximum entries to return")
+    parser_cat_search.add_argument("--json", action="store_true", help="Output result as JSON")
+
+    parser_cat_verify = catalog_subparsers.add_parser(
+        "verify", help="Audit all catalog CSVs (5 Pillars) and WebdynSun Classic INI parity"
+    )
+    add_common_flags(parser_cat_verify)
+    parser_cat_verify.add_argument(
+        "--path", default="production", help="Catalog directory to verify (default: production)"
+    )
+    parser_cat_verify.add_argument(
+        "--no-strict-crlf", action="store_true", help="Disable strict CRLF line-ending check"
+    )
+    parser_cat_verify.add_argument(
+        "--no-ini-parity", action="store_true", help="Skip companion .ini byte-parity audit"
+    )
+    parser_cat_verify.add_argument("--json", action="store_true", help="Output report as JSON")
+
+    parser_cat_regen = catalog_subparsers.add_parser(
+        "regenerate-ini",
+        help="Deterministically regenerate (or dry-run check) companion WebdynSun Classic INIs",
+    )
+    add_common_flags(parser_cat_regen)
+    parser_cat_regen.add_argument(
+        "--path", default="production", help="Catalog directory (default: production)"
+    )
+    parser_cat_regen.add_argument(
+        "--check", action="store_true", help="Dry-run audit; exit 1 if any INI is missing or stale"
+    )
+    parser_cat_regen.add_argument("--json", action="store_true", help="Output summary as JSON")
+
     for sub in (parser_extract, parser_run, parser_generate, parser_validate):
         sub.add_argument(
             "--diagnostics",
@@ -2140,6 +2290,8 @@ def _run_cli(argv: list[str] | None = None) -> None:
         duplicates_command(args)
     elif args.command == "consolidate":
         consolidate_command(args)
+    elif args.command == "catalog":
+        catalog_command(args)
 
 
 def main(args: list[str] | None = None) -> None:

@@ -88,6 +88,7 @@ disallow_untyped_defs = false
 module = [
   "DefFileGenerator._version",
   "DefFileGenerator.batch_parser",
+  "DefFileGenerator.catalog_service",
   "DefFileGenerator.def_gen",
   "DefFileGenerator.duplicate_detector",
   "DefFileGenerator.excel_modbus_extractor",

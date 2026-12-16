@@ -272,8 +272,52 @@ class RestoreRequest(BaseModel):
     file_name: str | None = None
 
 
+class CatalogEntryItem(BaseModel):
+    manufacturer: str
+    model: str
+    prefix: str
+    category: str
+    filename: str
+    relative_path: str
+    ini_relative_path: str | None = None
+    has_ini: bool = False
+    registers: int = 0
+    size_kb: float = 0.0
+    source_documents: list[str] = []
+
+
+class CatalogSearchResponse(BaseModel):
+    catalog_dir: str
+    total_definitions: int
+    matched_count: int
+    manufacturers_count: int
+    entries: list[CatalogEntryItem]
+
+
+class CatalogVerifyIssueItem(BaseModel):
+    relative_path: str
+    pillar_issues: list[str] = []
+    ini_issues: list[str] = []
+
+
+class CatalogVerifyResponse(BaseModel):
+    catalog_dir: str
+    total_csvs: int
+    valid_csvs: int
+    invalid_csvs: int
+    missing_inis: int
+    stale_inis: int
+    invalid_inis: int
+    passed: bool
+    issues: list[CatalogVerifyIssueItem] = []
+
+
 __all__ = [
     "AuditResponse",
+    "CatalogEntryItem",
+    "CatalogSearchResponse",
+    "CatalogVerifyIssueItem",
+    "CatalogVerifyResponse",
     "CommitRequest",
     "CompanionIniResponse",
     "ConvertResponse",

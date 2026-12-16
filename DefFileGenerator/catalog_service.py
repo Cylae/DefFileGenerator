@@ -1,0 +1,564 @@
+"""Canonical catalog search, provenance, verification, and INI regeneration service.
+
+Shared single source of truth used by both the CLI (`deffilegen catalog`) and
+Web Studio API (`/api/catalog/*`) to query, audit, and synchronize WebdynSunPM
+(`.csv`) and WebdynSun Classic (`.ini`) production definition catalogs.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import os
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from DefFileGenerator.def_gen import Generator
+from DefFileGenerator.io_utils import iter_definition_csvs
+from DefFileGenerator.production_governor import VALID_PREFIXES, verify_file_pillars
+from DefFileGenerator.webdynsun_ini import (
+    convert_sunpm_csv_to_webdynsun_ini,
+    render_webdynsun_ini_from_rows,
+    verify_webdynsun_ini,
+)
+
+CATEGORY_BY_PREFIX: dict[str, str] = {
+    "INV": "Inverter",
+    "MET": "Meter",
+    "SEN": "Sensor",
+    "BAT": "Battery",
+    "COM": "Communication",
+    "OTH": "Other",
+}
+
+_NORM_RE = re.compile(r"[^a-z0-9]+")
+_MAX_MANIFEST_BYTES = 16 * 1024 * 1024  # 16 MiB safety cap
+
+
+def _normalize_key(text: str) -> str:
+    return _NORM_RE.sub("", text.strip().casefold())
+
+
+def resolve_companion_ini_path(csv_path: Path) -> Path:
+    """Resolve the paired WebdynSun Classic `.ini` path for a SunPM `.csv` file."""
+    if csv_path.parent.name.casefold() == "webdynsunpm":
+        return csv_path.parent.parent / "WebdynSun" / f"{csv_path.stem}.ini"
+    return csv_path.with_suffix(".ini")
+
+
+def _read_csv_header_and_count(csv_path: Path) -> tuple[list[str], int]:
+    """Return (header_row, data_row_count) for a definition CSV without loading all rows."""
+    try:
+        with csv_path.open("r", encoding="utf-8-sig", errors="replace", newline="") as handle:
+            reader = csv.reader(handle, delimiter=";")
+            header = next(reader, None)
+            if not header:
+                return [], 0
+            count = sum(1 for row in reader if any(cell.strip() for cell in row))
+            return header, count
+    except OSError:
+        return [], 0
+
+
+def _infer_entry_metadata(csv_path: Path, catalog_dir: Path) -> tuple[str, str, str, str, int]:
+    """Infer (prefix, category, manufacturer, model, register_count) from CSV header & path."""
+    header, reg_count = _read_csv_header_and_count(csv_path)
+    parts = csv_path.stem.split("_")
+    prefix = parts[0].upper() if parts and parts[0].upper() in VALID_PREFIXES else "OTH"
+    category = CATEGORY_BY_PREFIX.get(prefix, "Other")
+
+    manufacturer = header[2].strip() if len(header) > 2 and header[2].strip() else ""
+    model = header[3].strip() if len(header) > 3 and header[3].strip() else ""
+    header_cat = header[1].strip() if len(header) > 1 and header[1].strip() else ""
+    if header_cat:
+        category = header_cat
+
+    if not manufacturer:
+        try:
+            rel_parts = csv_path.relative_to(catalog_dir).parts
+            if len(rel_parts) >= 2:
+                manufacturer = rel_parts[0]
+        except ValueError:
+            pass
+    if not manufacturer and len(parts) >= 2:
+        manufacturer = parts[1]
+    if not manufacturer:
+        manufacturer = "Unknown"
+
+    if not model:
+        if len(parts) >= 3:
+            model = "_".join(parts[2:])
+        else:
+            model = csv_path.stem
+
+    return prefix, category, manufacturer, model, reg_count
+
+
+def load_sources_index(
+    sources_dir: Path | None,
+) -> tuple[dict[str, tuple[str, ...]], dict[str, tuple[str, ...]]]:
+    """Load archived official source mappings from `sources/MANIFEST.json`.
+
+    Returns ``(by_definition_filename, by_manufacturer_key)``.
+    """
+    if sources_dir is None:
+        return {}, {}
+    manifest_path = sources_dir / "MANIFEST.json"
+    if not manifest_path.is_file():
+        return {}, {}
+    try:
+        if manifest_path.stat().st_size > _MAX_MANIFEST_BYTES:
+            return {}, {}
+        payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}, {}
+
+    by_def: dict[str, list[str]] = {}
+    by_mfg: dict[str, list[str]] = {}
+    if isinstance(payload, dict):
+        for list_key in ("documents", "files"):
+            entries = payload.get(list_key)
+            if not isinstance(entries, list):
+                continue
+            for item in entries:
+                if not isinstance(item, dict):
+                    continue
+                mfg = str(item.get("manufacturer", "")).strip()
+                rel_path = str(item.get("relative_path") or item.get("path") or "").strip()
+                if not rel_path:
+                    continue
+                if not mfg and "/" in rel_path:
+                    parts = rel_path.split("/")
+                    mfg = (
+                        parts[1]
+                        if parts[0].casefold() == "sources" and len(parts) > 1
+                        else parts[0]
+                    )
+                key = _normalize_key(mfg)
+                if key:
+                    by_mfg.setdefault(key, []).append(rel_path)
+                defs_gen = item.get("definitions_generated")
+                if isinstance(defs_gen, list):
+                    for def_name in defs_gen:
+                        if isinstance(def_name, str) and def_name.strip():
+                            by_def.setdefault(def_name.strip().casefold(), []).append(rel_path)
+
+    return (
+        {key: tuple(sorted(set(paths))) for key, paths in by_def.items()},
+        {key: tuple(sorted(set(paths))) for key, paths in by_mfg.items()},
+    )
+
+
+def load_sources_by_manufacturer(sources_dir: Path | None) -> dict[str, tuple[str, ...]]:
+    """Load archived official manufacturer source paths from `sources/MANIFEST.json`."""
+    _by_def, by_mfg = load_sources_index(sources_dir)
+    return by_mfg
+
+
+def _expected_ini_bytes(csv_path: Path) -> tuple[bytes | None, list[str]]:
+    """Render deterministic expected WebdynSun Classic INI bytes for *csv_path*."""
+    try:
+        with csv_path.open("r", encoding="utf-8-sig", newline="") as handle:
+            reader = csv.reader(handle, delimiter=";", strict=True)
+            header = next(reader, None)
+            if header is None or len(header) != 11 or not Generator.valid_definition_header(header):
+                return None, [f"Invalid 11-column header in {csv_path.name}"]
+            data_rows = [row for row in reader if any(cell.strip() for cell in row)]
+    except (OSError, csv.Error) as exc:
+        return None, [f"Cannot parse {csv_path.name}: {exc}"]
+
+    if not data_rows:
+        return None, [f"No register rows in {csv_path.name}"]
+
+    try:
+        content, _skipped = render_webdynsun_ini_from_rows(data_rows, split_64bit=False)
+    except Exception as exc:
+        return None, [f"INI render failed for {csv_path.name}: {exc}"]
+
+    return content.encode("utf-8"), []
+
+
+@dataclass(frozen=True)
+class CatalogEntry:
+    manufacturer: str
+    model: str
+    prefix: str
+    category: str
+    filename: str
+    relative_path: str
+    ini_relative_path: str | None
+    has_ini: bool
+    registers: int
+    size_kb: float
+    source_documents: tuple[str, ...] = ()
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "manufacturer": self.manufacturer,
+            "model": self.model,
+            "prefix": self.prefix,
+            "category": self.category,
+            "filename": self.filename,
+            "relative_path": self.relative_path,
+            "ini_relative_path": self.ini_relative_path,
+            "has_ini": self.has_ini,
+            "registers": self.registers,
+            "size_kb": self.size_kb,
+            "source_documents": list(self.source_documents),
+        }
+
+
+@dataclass(frozen=True)
+class CatalogSearchResult:
+    catalog_dir: str
+    total_definitions: int
+    matched_count: int
+    manufacturers_count: int
+    entries: tuple[CatalogEntry, ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "catalog_dir": self.catalog_dir,
+            "total_definitions": self.total_definitions,
+            "matched_count": self.matched_count,
+            "manufacturers_count": self.manufacturers_count,
+            "entries": [entry.to_dict() for entry in self.entries],
+        }
+
+
+@dataclass(frozen=True)
+class CatalogVerifyIssue:
+    relative_path: str
+    pillar_issues: tuple[str, ...]
+    ini_issues: tuple[str, ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "relative_path": self.relative_path,
+            "pillar_issues": list(self.pillar_issues),
+            "ini_issues": list(self.ini_issues),
+        }
+
+
+@dataclass(frozen=True)
+class CatalogVerifyResult:
+    catalog_dir: str
+    total_csvs: int
+    valid_csvs: int
+    invalid_csvs: int
+    missing_inis: int
+    stale_inis: int
+    invalid_inis: int
+    passed: bool
+    issues: tuple[CatalogVerifyIssue, ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "catalog_dir": self.catalog_dir,
+            "total_csvs": self.total_csvs,
+            "valid_csvs": self.valid_csvs,
+            "invalid_csvs": self.invalid_csvs,
+            "missing_inis": self.missing_inis,
+            "stale_inis": self.stale_inis,
+            "invalid_inis": self.invalid_inis,
+            "passed": self.passed,
+            "issues": [issue.to_dict() for issue in self.issues],
+        }
+
+
+@dataclass(frozen=True)
+class CatalogIniRegenResult:
+    catalog_dir: str
+    total_csvs: int
+    up_to_date: int
+    updated: int
+    stale: int
+    errors: int
+    check_only: bool
+    changed_files: tuple[str, ...]
+    error_files: tuple[str, ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "catalog_dir": self.catalog_dir,
+            "total_csvs": self.total_csvs,
+            "up_to_date": self.up_to_date,
+            "updated": self.updated,
+            "stale": self.stale,
+            "errors": self.errors,
+            "check_only": self.check_only,
+            "changed_files": list(self.changed_files),
+            "error_files": list(self.error_files),
+        }
+
+
+def search_catalog(
+    catalog_dir: Path,
+    *,
+    sources_dir: Path | None = None,
+    query: str = "",
+    manufacturer: str = "",
+    prefix: str = "",
+    min_registers: int = 0,
+    limit: int | None = None,
+) -> CatalogSearchResult:
+    """Search and filter a definition catalog with optional official source provenance."""
+    resolved_dir = catalog_dir.resolve()
+    if prefix:
+        normalized_prefix = prefix.strip().upper()
+        if normalized_prefix not in VALID_PREFIXES:
+            valid_list = ", ".join(sorted(VALID_PREFIXES))
+            raise ValueError(f"Invalid prefix '{prefix}'. Expected one of: {valid_list}")
+    else:
+        normalized_prefix = ""
+
+    if min_registers < 0:
+        raise ValueError("min_registers must be >= 0")
+    if limit is not None and limit <= 0:
+        raise ValueError("limit must be > 0")
+
+    csv_files = iter_definition_csvs(resolved_dir)
+    total_definitions = len(csv_files)
+
+    effective_sources = sources_dir
+    if effective_sources is None:
+        candidate_sources = resolved_dir.parent / "sources"
+        if candidate_sources.is_dir():
+            effective_sources = candidate_sources
+    sources_by_def, sources_by_mfg = load_sources_index(effective_sources)
+
+    query_cf = query.strip().casefold()
+    mfg_cf = manufacturer.strip().casefold()
+
+    matched: list[CatalogEntry] = []
+    manufacturers_seen: set[str] = set()
+
+    for csv_path in csv_files:
+        item_prefix, category, mfg, model, reg_count = _infer_entry_metadata(csv_path, resolved_dir)
+        manufacturers_seen.add(mfg.casefold())
+
+        if normalized_prefix and item_prefix != normalized_prefix:
+            continue
+        if mfg_cf and mfg_cf not in mfg.casefold():
+            continue
+        if reg_count < min_registers:
+            continue
+
+        rel_csv = csv_path.relative_to(resolved_dir).as_posix()
+        if query_cf:
+            haystack = f"{mfg} {model} {category} {csv_path.name} {rel_csv}".casefold()
+            if query_cf not in haystack:
+                continue
+
+        ini_path = resolve_companion_ini_path(csv_path)
+        has_ini = ini_path.is_file()
+        ini_rel: str | None = None
+        if has_ini:
+            try:
+                ini_rel = ini_path.relative_to(resolved_dir).as_posix()
+            except ValueError:
+                ini_rel = ini_path.name
+
+        try:
+            size_kb = round(os.path.getsize(csv_path) / 1024, 1)
+        except OSError:
+            size_kb = 0.0
+
+        # Resolve exact file provenance first, then manufacturer-level fallback
+        folder_mfg = rel_csv.split("/", 1)[0] if "/" in rel_csv else mfg
+        src_docs = (
+            sources_by_def.get(csv_path.name.casefold())
+            or sources_by_mfg.get(_normalize_key(mfg))
+            or sources_by_mfg.get(_normalize_key(folder_mfg), ())
+        )
+
+        matched.append(
+            CatalogEntry(
+                manufacturer=mfg,
+                model=model,
+                prefix=item_prefix,
+                category=category,
+                filename=csv_path.name,
+                relative_path=rel_csv,
+                ini_relative_path=ini_rel,
+                has_ini=has_ini,
+                registers=reg_count,
+                size_kb=size_kb,
+                source_documents=src_docs,
+            )
+        )
+
+    matched_count = len(matched)
+    if limit is not None:
+        matched = matched[:limit]
+
+    return CatalogSearchResult(
+        catalog_dir=str(resolved_dir),
+        total_definitions=total_definitions,
+        matched_count=matched_count,
+        manufacturers_count=len(manufacturers_seen),
+        entries=tuple(matched),
+    )
+
+
+def verify_catalog(
+    catalog_dir: Path,
+    *,
+    strict_crlf: bool = True,
+    check_ini_parity: bool = True,
+) -> CatalogVerifyResult:
+    """Verify every CSV definition against the 5 Pillars and optional Classic INI parity."""
+    resolved_dir = catalog_dir.resolve()
+    csv_files = iter_definition_csvs(resolved_dir)
+    generator = Generator()
+
+    valid_csvs = 0
+    invalid_csvs = 0
+    missing_inis = 0
+    stale_inis = 0
+    invalid_inis = 0
+    issues: list[CatalogVerifyIssue] = []
+
+    for csv_path in csv_files:
+        rel_csv = csv_path.relative_to(resolved_dir).as_posix()
+        csv_ok, pillar_issues = verify_file_pillars(
+            csv_path,
+            strict_crlf=strict_crlf,
+            generator=generator,
+        )
+        if csv_ok:
+            valid_csvs += 1
+        else:
+            invalid_csvs += 1
+
+        ini_issues: list[str] = []
+        if check_ini_parity:
+            ini_path = resolve_companion_ini_path(csv_path)
+            if not ini_path.is_file():
+                missing_inis += 1
+                ini_issues.append(f"Missing companion INI: {ini_path.name}")
+            else:
+                ini_ok, ini_err = verify_webdynsun_ini(ini_path)
+                if not ini_ok:
+                    invalid_inis += 1
+                    ini_issues.extend(ini_err)
+                else:
+                    expected_bytes, render_errs = _expected_ini_bytes(csv_path)
+                    if render_errs:
+                        invalid_inis += 1
+                        ini_issues.extend(render_errs)
+                    elif expected_bytes is not None:
+                        try:
+                            actual_bytes = ini_path.read_bytes()
+                        except OSError as exc:
+                            invalid_inis += 1
+                            ini_issues.append(f"Cannot read INI {ini_path.name}: {exc}")
+                        else:
+                            if actual_bytes != expected_bytes:
+                                stale_inis += 1
+                                ini_issues.append(
+                                    f"Companion INI {ini_path.name} is stale relative to {csv_path.name}"
+                                )
+
+        if pillar_issues or ini_issues:
+            issues.append(
+                CatalogVerifyIssue(
+                    relative_path=rel_csv,
+                    pillar_issues=tuple(pillar_issues),
+                    ini_issues=tuple(ini_issues),
+                )
+            )
+
+    passed = (
+        len(csv_files) > 0
+        and invalid_csvs == 0
+        and missing_inis == 0
+        and stale_inis == 0
+        and invalid_inis == 0
+    )
+
+    return CatalogVerifyResult(
+        catalog_dir=str(resolved_dir),
+        total_csvs=len(csv_files),
+        valid_csvs=valid_csvs,
+        invalid_csvs=invalid_csvs,
+        missing_inis=missing_inis,
+        stale_inis=stale_inis,
+        invalid_inis=invalid_inis,
+        passed=passed,
+        issues=tuple(issues),
+    )
+
+
+def regenerate_catalog_inis(
+    catalog_dir: Path,
+    *,
+    check_only: bool = False,
+) -> CatalogIniRegenResult:
+    """Deterministically regenerate (or dry-run audit) all companion WebdynSun Classic INIs."""
+    resolved_dir = catalog_dir.resolve()
+    csv_files = iter_definition_csvs(resolved_dir)
+
+    up_to_date = 0
+    updated = 0
+    stale = 0
+    errors = 0
+    changed_files: list[str] = []
+    error_files: list[str] = []
+
+    for csv_path in csv_files:
+        rel_csv = csv_path.relative_to(resolved_dir).as_posix()
+        ini_path = resolve_companion_ini_path(csv_path)
+        expected_bytes, render_errs = _expected_ini_bytes(csv_path)
+        if render_errs or expected_bytes is None:
+            errors += 1
+            error_files.append(f"{rel_csv}: {'; '.join(render_errs)}")
+            continue
+
+        actual_bytes: bytes | None = None
+        if ini_path.is_file():
+            try:
+                actual_bytes = ini_path.read_bytes()
+            except OSError as exc:
+                errors += 1
+                error_files.append(f"{rel_csv}: {exc}")
+                continue
+
+        if actual_bytes == expected_bytes:
+            up_to_date += 1
+            continue
+
+        try:
+            ini_rel = ini_path.relative_to(resolved_dir).as_posix()
+        except ValueError:
+            ini_rel = str(ini_path)
+
+        if check_only:
+            stale += 1
+            changed_files.append(ini_rel)
+            continue
+
+        try:
+            ini_path.parent.mkdir(parents=True, exist_ok=True)
+            convert_sunpm_csv_to_webdynsun_ini(csv_path, ini_path, split_64bit=False)
+        except Exception as exc:
+            errors += 1
+            error_files.append(f"{rel_csv}: {exc}")
+            continue
+
+        updated += 1
+        changed_files.append(ini_rel)
+
+    return CatalogIniRegenResult(
+        catalog_dir=str(resolved_dir),
+        total_csvs=len(csv_files),
+        up_to_date=up_to_date,
+        updated=updated,
+        stale=stale,
+        errors=errors,
+        check_only=check_only,
+        changed_files=tuple(changed_files),
+        error_files=tuple(error_files),
+    )
