@@ -203,20 +203,30 @@ except ImportError:
 
 # Import core generator utilities
 try:
-    from DefFileGenerator.def_gen import Generator, peek_generator
-    from DefFileGenerator.io_utils import staged_text_output
+    from DefFileGenerator.def_gen import Generator as Generator
+    from DefFileGenerator.def_gen import peek_generator as peek_generator
+    from DefFileGenerator.io_utils import staged_text_output as staged_text_output
     from DefFileGenerator.knowledge_miner import (
-        infer_action_code,
-        infer_webdyn_tag,
-        parse_function_code_from_text,
+        infer_action_code as infer_action_code,
+    )
+    from DefFileGenerator.knowledge_miner import (
+        infer_webdyn_tag as infer_webdyn_tag,
+    )
+    from DefFileGenerator.knowledge_miner import (
+        parse_function_code_from_text as parse_function_code_from_text,
     )
 except ImportError:
-    from .def_gen import Generator, peek_generator
-    from .io_utils import staged_text_output
+    from .def_gen import Generator as Generator
+    from .def_gen import peek_generator as peek_generator
+    from .io_utils import staged_text_output as staged_text_output
     from .knowledge_miner import (
-        infer_action_code,
-        infer_webdyn_tag,
-        parse_function_code_from_text,
+        infer_action_code as infer_action_code,
+    )
+    from .knowledge_miner import (
+        infer_webdyn_tag as infer_webdyn_tag,
+    )
+    from .knowledge_miner import (
+        parse_function_code_from_text as parse_function_code_from_text,
     )
 
 # -----------------------------------------------------------------------------

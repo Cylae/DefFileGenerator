@@ -6,7 +6,7 @@
     "owner_agent": "archaeologist",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_project_layout",
     "challenger_agent": "architect"
   },
@@ -17,17 +17,17 @@
     "owner_agent": "remediation-debugger",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 1,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "challenger_agent": "adversarial-qa"
   },
   {
     "id": "repair-8641a770a8ce",
     "title": "Full verification",
     "depends_on": [],
-    "owner_agent": "remediation-debugger",
+    "owner_agent": "architecture",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
-    "retries": 2,
-    "status": "VERIFIED",
+    "retries": 3,
+    "status": "FAILED",
     "challenger_agent": "adversarial-qa"
   },
   {
@@ -37,17 +37,17 @@
     "owner_agent": "remediation-debugger",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 1,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "challenger_agent": "adversarial-qa"
   },
   {
     "id": "repair-900faa87d604",
     "title": "Pytest Full + Coverage",
     "depends_on": [],
-    "owner_agent": "remediation-debugger",
+    "owner_agent": "architecture",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
-    "retries": 2,
-    "status": "VERIFIED",
+    "retries": 3,
+    "status": "FAILED",
     "challenger_agent": "adversarial-qa"
   },
   {
@@ -57,7 +57,7 @@
     "owner_agent": "remediation-debugger",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 1,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "challenger_agent": "adversarial-qa"
   },
   {
@@ -67,7 +67,7 @@
     "owner_agent": "remediation-debugger",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 1,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "challenger_agent": "adversarial-qa"
   },
   {
@@ -77,7 +77,7 @@
     "owner_agent": "remediation-debugger",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 1,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "challenger_agent": "adversarial-qa"
   },
   {
@@ -87,7 +87,7 @@
     "owner_agent": "remediation-debugger",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 1,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "challenger_agent": "adversarial-qa"
   },
   {
@@ -97,7 +97,7 @@
     "owner_agent": "remediation-debugger",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 1,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "challenger_agent": "adversarial-qa"
   },
   {
@@ -107,7 +107,7 @@
     "owner_agent": "remediation-debugger",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 1,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "challenger_agent": "adversarial-qa"
   },
   {
@@ -117,8 +117,18 @@
     "owner_agent": "remediation-debugger",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 1,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "challenger_agent": "adversarial-qa"
+  },
+  {
+    "id": "repair-b2ce821b625d",
+    "title": "test_packaging_and_entrypoints::test_mypy_typecheck_passes",
+    "depends_on": [],
+    "owner_agent": "remediation-debugger",
+    "challenger_agent": "adversarial-qa",
+    "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
+    "retries": 1,
+    "status": "FAILED"
   },
   {
     "id": "control",
@@ -129,7 +139,7 @@
     "owner_agent": "architect",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_gatekeeper",
     "challenger_agent": "adversarial-qa"
   },
@@ -142,7 +152,7 @@
     "owner_agent": "cli-web-ux",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_project_layout",
     "challenger_agent": "adversarial-qa"
   },
@@ -155,7 +165,7 @@
     "owner_agent": "architect",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_dev_actions_and_workflows",
     "challenger_agent": "adversarial-qa"
   },
@@ -168,7 +178,7 @@
     "owner_agent": "modbus-validator",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_classic_definitions_suite",
     "challenger_agent": "virtual-lab"
   },
@@ -181,7 +191,7 @@
     "owner_agent": "adversarial-qa",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_determinism",
     "challenger_agent": "architect"
   },
@@ -194,7 +204,7 @@
     "owner_agent": "parser-pipeline",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_manual_corpus",
     "challenger_agent": "adversarial-qa"
   },
@@ -207,7 +217,7 @@
     "owner_agent": "cli-web-ux",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_live_web",
     "challenger_agent": "adversarial-qa"
   },
@@ -220,7 +230,7 @@
     "owner_agent": "architect",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_dev_actions_and_workflows",
     "challenger_agent": "adversarial-qa"
   },
@@ -233,7 +243,7 @@
     "owner_agent": "architect",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_dataset_learning_and_audit",
     "challenger_agent": "adversarial-qa"
   },
@@ -246,7 +256,7 @@
     "owner_agent": "virtual-lab",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_packaging_and_entrypoints",
     "challenger_agent": "modbus-validator"
   },
@@ -259,7 +269,7 @@
     "owner_agent": "modbus-validator",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_virtual_modbus",
     "challenger_agent": "virtual-lab"
   },
@@ -272,7 +282,7 @@
     "owner_agent": "cli-web-ux",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_batch_cli",
     "challenger_agent": "adversarial-qa"
   },
@@ -285,7 +295,7 @@
     "owner_agent": "parser-pipeline",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_manual_corpus",
     "challenger_agent": "adversarial-qa"
   },
@@ -298,7 +308,7 @@
     "owner_agent": "parser-pipeline",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_extractor",
     "challenger_agent": "adversarial-qa"
   },
@@ -311,7 +321,7 @@
     "owner_agent": "cli-web-ux",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_web_api",
     "challenger_agent": "adversarial-qa"
   },
@@ -324,7 +334,7 @@
     "owner_agent": "cli-web-ux",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_live_web",
     "challenger_agent": "adversarial-qa"
   },
@@ -337,7 +347,7 @@
     "owner_agent": "cli-web-ux",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_live_web",
     "challenger_agent": "adversarial-qa"
   },
@@ -350,7 +360,7 @@
     "owner_agent": "modbus-validator",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_webdynsun_ini",
     "challenger_agent": "virtual-lab"
   },
@@ -363,7 +373,7 @@
     "owner_agent": "modbus-validator",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_def_gen",
     "challenger_agent": "virtual-lab"
   },
@@ -377,7 +387,7 @@
     "owner_agent": "adversarial-qa",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "fuzz",
     "challenger_agent": "architect"
   },
@@ -391,7 +401,7 @@
     "owner_agent": "cli-web-ux",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_web_api",
     "challenger_agent": "adversarial-qa"
   },
@@ -404,7 +414,7 @@
     "owner_agent": "cli-web-ux",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_cli",
     "challenger_agent": "adversarial-qa"
   },
@@ -418,7 +428,7 @@
     "owner_agent": "modbus-validator",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_audit_wave2_regressions",
     "challenger_agent": "virtual-lab"
   },
@@ -432,7 +442,7 @@
     "owner_agent": "virtual-lab",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "virtual_lab",
     "challenger_agent": "modbus-validator"
   },
@@ -475,12 +485,13 @@
       "repair-00e992338448",
       "repair-8a84d300da07",
       "repair-f92ce4b4f789",
-      "repair-9a0a13604e2d"
+      "repair-9a0a13604e2d",
+      "repair-b2ce821b625d"
     ],
     "owner_agent": "adversarial-qa",
     "acceptance_cmd": "python .autonomy/gatekeeper --clean-room",
     "retries": 0,
-    "status": "VERIFIED",
+    "status": "BLOCKED",
     "evidence": "test_gatekeeper",
     "challenger_agent": "architect"
   }
