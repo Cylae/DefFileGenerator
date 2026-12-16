@@ -2,7 +2,7 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **646 definition files** (`WebdynSunPM/*.csv`), **646 `.ini` companions** (`WebdynSun/*.ini`), across **148 manufacturers**.
+Contains **648 definition files** (`WebdynSunPM/*.csv`), **648 `.ini` companions** (`WebdynSun/*.ini`), across **148 manufacturers**.
 
 ## Prefix Breakdown
 
@@ -11,9 +11,9 @@ Contains **646 definition files** (`WebdynSunPM/*.csv`), **646 `.ini` companions
 | `BAT_` | Battery | 24 | 12,571 | 2,597 |
 | `COM_` | Logger / Gateway | 18 | 10,751 | 2,134 |
 | `INV_` | Inverter | 312 | 98,705 | 11,980 |
-| `MET_` | Meter | 153 | 25,920 | 2,691 |
+| `MET_` | Meter | 154 | 25,987 | 2,715 |
 | `OTH_` | Other / IO | 93 | 36,434 | 2,411 |
-| `SEN_` | Sensor | 46 | 1,248 | 127 |
+| `SEN_` | Sensor | 47 | 1,302 | 134 |
 
 ## Manufacturers Inventory
 
@@ -98,7 +98,7 @@ Contains **646 definition files** (`WebdynSunPM/*.csv`), **646 `.ini` companions
 | [`Lacecal`](./Lacecal/) | 1 | 1 | 1 | 134 | 0 |
 | [`Legrand`](./Legrand/) | 11 | 11 | 11 | 1,946 | 181 |
 | [`Lettel`](./Lettel/) | 10 | 10 | 10 | 2,185 | 219 |
-| [`Lufft`](./Lufft/) | 2 | 2 | 2 | 65 | 4 |
+| [`Lufft`](./Lufft/) | 3 | 3 | 3 | 119 | 11 |
 | [`MCI`](./MCI/) | 3 | 3 | 3 | 155 | 46 |
 | [`MarsRenewable`](./MarsRenewable/) | 8 | 8 | 8 | 395 | 147 |
 | [`Maximet`](./Maximet/) | 1 | 1 | 1 | 22 | 11 |
@@ -132,7 +132,7 @@ Contains **646 definition files** (`WebdynSunPM/*.csv`), **646 `.ini` companions
 | [`Shelly`](./Shelly/) | 1 | 1 | 1 | 23 | 20 |
 | [`Siebert`](./Siebert/) | 1 | 1 | 1 | 3 | 3 |
 | [`Siel`](./Siel/) | 11 | 11 | 11 | 235 | 4 |
-| [`Siemens`](./Siemens/) | 3 | 3 | 3 | 7,522 | 59 |
+| [`Siemens`](./Siemens/) | 4 | 4 | 4 | 7,589 | 83 |
 | [`Sigenergy`](./Sigenergy/) | 2 | 2 | 2 | 218 | 72 |
 | [`Sinapsi`](./Sinapsi/) | 1 | 1 | 1 | 34 | 34 |
 | [`Sineng`](./Sineng/) | 2 | 2 | 2 | 485 | 34 |
@@ -217,7 +217,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Kstar** | Protocol | `3` | `1` |
 | **Legrand** | Protocol | `4` | `4` |
 | **Lettel** | Protocol | `11` | `23` |
-| **Lufft** | Protocol | `1` | `1` |
+| **Lufft** | Protocol | `2` | `3` |
 | **MarsRenewable** | Protocol | `1` | `0` |
 | **MeierNT** | Protocol | `1` | `2` |
 | **PDL** | Protocol | `1` | `1` |
@@ -231,7 +231,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **SMA** | Protocol | `20` | `23` |
 | **Schneider** | Protocol | `20` | `29` |
 | **Siel** | Protocol | `1` | `2` |
-| **Siemens** | Protocol | `3` | `5` |
+| **Siemens** | Protocol | `4` | `6` |
 | **Sinapsi** | Protocol | `1` | `1` |
 | **Smappee** | Protocol | `1` | `1` |
 | **Socomec** | Protocol | `28` | `88` |

@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T05:53:00.944142+00:00",
-  "total_documents": 385,
+  "last_updated": "2026-12-16T06:35:03.599305+00:00",
+  "total_documents": 387,
   "total_manufacturers": 72,
   "documents": [
     {
@@ -6274,6 +6274,33 @@
       "document_id": "SRC-LUF-001",
       "manufacturer": "Lufft",
       "category": "Protocol",
+      "range_or_family": "Lufft_WS200_WS600_UMB_Operating_Manual_EN",
+      "title": "Lufft WS200 WS600 UMB Operating Manual EN",
+      "filename": "Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf",
+      "relative_path": "sources/Lufft/Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf",
+      "file_format": "PDF",
+      "size_bytes": 4747702,
+      "sha256": "43f8504f76014f8a4a04b757382d840a695949e98d20faac0f446b11fd684d8b",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Lufft WS200 WS600 UMB Operating Manual EN"
+      ],
+      "definitions_generated": [
+        "MET_Lufft_WS600_Generic.csv",
+        "SEN_Lufft_WS501_UMB_Generic.csv"
+      ],
+      "indexed_at": "2026-12-16T06:35:03.599305+00:00"
+    },
+    {
+      "document_id": "SRC-LUF-002",
+      "manufacturer": "Lufft",
+      "category": "Protocol",
       "range_or_family": "Manual_WS10_FR",
       "title": "Manual WS10 FR",
       "filename": "Manual_WS10_FR.pdf",
@@ -6294,7 +6321,7 @@
       "definitions_generated": [
         "SEN_Lufft_WS10_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.901612+00:00"
+      "indexed_at": "2026-12-16T06:35:03.599305+00:00"
     },
     {
       "document_id": "SRC-MAR-001",
@@ -7879,6 +7906,32 @@
         "OTH_Siemens_DCMonitor_Monichek_Generic.csv"
       ],
       "indexed_at": "2026-12-08T01:31:30.098858+00:00"
+    },
+    {
+      "document_id": "SRC-SIE-005",
+      "manufacturer": "Siemens",
+      "category": "Protocol",
+      "range_or_family": "Siemens_SENTRON_PAC4200_System_Manual_A5E02316180B-03",
+      "title": "Siemens SENTRON PAC4200 System Manual A5E02316180B 03",
+      "filename": "Siemens_SENTRON_PAC4200_System_Manual_A5E02316180B-03.pdf",
+      "relative_path": "sources/Siemens/Siemens_SENTRON_PAC4200_System_Manual_A5E02316180B-03.pdf",
+      "file_format": "PDF",
+      "size_bytes": 9312022,
+      "sha256": "32191cd4394b525dc7db5602241e7bd5e700303b67d8e644c023d39c49e4815b",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Siemens SENTRON PAC4200 System Manual A5E02316180B-03"
+      ],
+      "definitions_generated": [
+        "MET_Siemens_SENTRON_PAC4200_Generic.csv"
+      ],
+      "indexed_at": "2026-12-16T06:35:03.599305+00:00"
     },
     {
       "document_id": "SRC-SIN-001",

@@ -1,12 +1,12 @@
 {
-  "total_files": 646,
+  "total_files": 648,
   "prefixes": {
     "BAT": 24,
     "COM": 18,
     "INV": 312,
-    "MET": 153,
+    "MET": 154,
     "OTH": 93,
-    "SEN": 46
+    "SEN": 47
   },
   "manufacturers_count": 148,
   "manufacturers": {
@@ -58,15 +58,16 @@
     "IME": 4,
     "Jema": 4,
     "Seven": 4,
+    "Siemens": 4,
     "AnswerDrives": 3,
     "Atmoce": 3,
     "Bonfiglioli": 3,
     "ChauvinArnoux": 3,
     "Eastron": 3,
+    "Lufft": 3,
     "MCI": 3,
     "Polier": 3,
     "PowerElectronics": 3,
-    "Siemens": 3,
     "SolarLog": 3,
     "ZeverSolar": 3,
     "AEberle": 2,
@@ -84,7 +85,6 @@
     "INVT": 2,
     "Kerneli": 2,
     "LSI": 2,
-    "Lufft": 2,
     "MeierNT": 2,
     "Refusol": 2,
     "Robestec": 2,
@@ -3572,6 +3572,15 @@
       "size_bytes": 1526
     },
     {
+      "filename": "SEN_Lufft_WS501_UMB_Generic.csv",
+      "path": "Lufft/WS501_UMB/WebdynSunPM/SEN_Lufft_WS501_UMB_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Lufft",
+      "model": "WS501_UMB",
+      "registers": 54,
+      "size_bytes": 3384
+    },
+    {
       "filename": "BAT_MarsRenewable_LocalController_PCS_Bank_Generic.csv",
       "path": "MarsRenewable/LocalController_PCS_Bank/WebdynSunPM/BAT_MarsRenewable_LocalController_PCS_Bank_Generic.csv",
       "prefix": "BAT",
@@ -4470,6 +4479,15 @@
       "model": "GAMESA_Proteus",
       "registers": 728,
       "size_bytes": 49579
+    },
+    {
+      "filename": "MET_Siemens_SENTRON_PAC4200_Generic.csv",
+      "path": "Siemens/SENTRON_PAC4200/WebdynSunPM/MET_Siemens_SENTRON_PAC4200_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Siemens",
+      "model": "SENTRON_PAC4200",
+      "registers": 67,
+      "size_bytes": 4085
     },
     {
       "filename": "OTH_Siemens_DCMonitor_Monichek_Generic.csv",
@@ -9388,6 +9406,15 @@
       "size_bytes": 1526
     },
     {
+      "filename": "SEN_Lufft_WS501_UMB_Generic.csv",
+      "path": "Lufft/WS501_UMB/WebdynSunPM/SEN_Lufft_WS501_UMB_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Lufft",
+      "model": "WS501_UMB",
+      "registers": 54,
+      "size_bytes": 3384
+    },
+    {
       "filename": "BAT_MarsRenewable_LocalController_PCS_Bank_Generic.csv",
       "path": "MarsRenewable/LocalController_PCS_Bank/WebdynSunPM/BAT_MarsRenewable_LocalController_PCS_Bank_Generic.csv",
       "prefix": "BAT",
@@ -10286,6 +10313,15 @@
       "model": "GAMESA_Proteus",
       "registers": 728,
       "size_bytes": 49579
+    },
+    {
+      "filename": "MET_Siemens_SENTRON_PAC4200_Generic.csv",
+      "path": "Siemens/SENTRON_PAC4200/WebdynSunPM/MET_Siemens_SENTRON_PAC4200_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Siemens",
+      "model": "SENTRON_PAC4200",
+      "registers": 67,
+      "size_bytes": 4085
     },
     {
       "filename": "OTH_Siemens_DCMonitor_Monichek_Generic.csv",

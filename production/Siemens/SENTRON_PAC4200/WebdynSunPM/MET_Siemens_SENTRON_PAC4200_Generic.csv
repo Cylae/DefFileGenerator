@@ -1,0 +1,68 @@
+Modbus;Meter;Siemens;SENTRON PAC4200;;;;;;;
+1;3;1;F32;;Voltage L1-N;U_AC_1;1.000000;0.000000;V;4
+2;3;3;F32;;Voltage L2-N;U_AC_2;1.000000;0.000000;V;4
+3;3;5;F32;;Voltage L3-N;U_AC_3;1.000000;0.000000;V;4
+4;3;7;F32;;Voltage L1-L2;U_AC_12;1.000000;0.000000;V;4
+5;3;9;F32;;Voltage L2-L3;U_AC_23;1.000000;0.000000;V;4
+6;3;11;F32;;Voltage L3-L1;U_AC_31;1.000000;0.000000;V;4
+7;3;13;F32;;Current L1;I_AC_1;1.000000;0.000000;A;4
+8;3;15;F32;;Current L2;I_AC_2;1.000000;0.000000;A;4
+9;3;17;F32;;Current L3;I_AC_3;1.000000;0.000000;A;4
+10;3;19;F32;;Apparent Power L1;S_AC_1;1.000000;0.000000;VA;4
+11;3;21;F32;;Apparent Power L2;S_AC_2;1.000000;0.000000;VA;4
+12;3;23;F32;;Apparent Power L3;S_AC_3;1.000000;0.000000;VA;4
+13;3;25;F32;;Active Power L1;P_AC_1;1.000000;0.000000;W;4
+14;3;27;F32;;Active Power L2;P_AC_2;1.000000;0.000000;W;4
+15;3;29;F32;;Active Power L3;P_AC_3;1.000000;0.000000;W;4
+16;3;31;F32;;Reactive Power L1 (VARn);Q_AC_1;1.000000;0.000000;var;4
+17;3;33;F32;;Reactive Power L2 (VARn);Q_AC_2;1.000000;0.000000;var;4
+18;3;35;F32;;Reactive Power L3 (VARn);Q_AC_3;1.000000;0.000000;var;4
+19;3;37;F32;;Power Factor L1;;1.000000;0.000000;;4
+20;3;39;F32;;Power Factor L2;;1.000000;0.000000;;4
+21;3;41;F32;;Power Factor L3;;1.000000;0.000000;;4
+22;3;43;F32;;THD Voltage L1-L2;;1.000000;0.000000;%;4
+23;3;45;F32;;THD Voltage L2-L3;;1.000000;0.000000;%;4
+24;3;47;F32;;THD Voltage L3-L1;;1.000000;0.000000;%;4
+25;3;55;F32;;Line Frequency;FREQ;1.000000;0.000000;Hz;4
+26;3;57;F32;;3-Phase Average Voltage L-N;;1.000000;0.000000;V;4
+27;3;59;F32;;3-Phase Average Voltage L-L;;1.000000;0.000000;V;4
+28;3;61;F32;;3-Phase Average Current;;1.000000;0.000000;A;4
+29;3;63;F32;;Total Apparent Power;S_AC;1.000000;0.000000;VA;4
+30;3;65;F32;;Total Active Power;P_AC;1.000000;0.000000;W;4
+31;3;67;F32;;Total Reactive Power (VARn);Q_AC;1.000000;0.000000;var;4
+32;3;69;F32;;Total Power Factor;COS_PHI;1.000000;0.000000;;4
+33;3;71;F32;;Amplitude Unbalance Voltage;;1.000000;0.000000;%;4
+34;3;73;F32;;Amplitude Unbalance Current;;1.000000;0.000000;%;4
+35;3;203;U32;;Limit Violations;;1.000000;0.000000;;4
+36;3;205;U32;;PMD Diagnostics and Status;;1.000000;0.000000;;4
+37;3;207;U32;;Digital Outputs Status;;1.000000;0.000000;;4
+38;3;209;U32;;Digital Inputs Status;;1.000000;0.000000;;4
+39;3;211;U32;;Active Tariff;;1.000000;0.000000;;4
+40;3;213;U32;;Operating Hours Counter;;1.000000;0.000000;s;4
+41;3;243;F32;;Cos Phi L1;;1.000000;0.000000;;4
+42;3;245;F32;;Cos Phi L2;;1.000000;0.000000;;4
+43;3;247;F32;;Cos Phi L3;;1.000000;0.000000;;4
+44;3;261;F32;;THD Voltage L1;;1.000000;0.000000;%;4
+45;3;263;F32;;THD Voltage L2;;1.000000;0.000000;%;4
+46;3;265;F32;;THD Voltage L3;;1.000000;0.000000;%;4
+47;3;267;F32;;THD Current L1;;1.000000;0.000000;%;4
+48;3;269;F32;;THD Current L2;;1.000000;0.000000;%;4
+49;3;271;F32;;THD Current L3;;1.000000;0.000000;%;4
+50;3;291;F32;;Unbalance Voltage;;1.000000;0.000000;%;4
+51;3;293;F32;;Unbalance Current;;1.000000;0.000000;%;4
+52;3;295;F32;;Neutral Current;;1.000000;0.000000;A;4
+53;3;297;F32;;Total Reactive Power (VARtot);;1.000000;0.000000;var;4
+54;3;299;F32;;Total Reactive Power (VAR1);;1.000000;0.000000;var;4
+55;3;2801;F32;;Active Energy Import Tariff 1;E_TOT;1.000000;0.000000;Wh;4
+56;3;2803;F32;;Active Energy Import Tariff 2;;1.000000;0.000000;Wh;4
+57;3;2805;F32;;Active Energy Export Tariff 1;;1.000000;0.000000;Wh;4
+58;3;2807;F32;;Active Energy Export Tariff 2;;1.000000;0.000000;Wh;4
+59;3;2809;F32;;Reactive Energy Import Tariff 1;;1.000000;0.000000;varh;4
+60;3;2811;F32;;Reactive Energy Import Tariff 2;;1.000000;0.000000;varh;4
+61;3;2813;F32;;Reactive Energy Export Tariff 1;;1.000000;0.000000;varh;4
+62;3;2815;F32;;Reactive Energy Export Tariff 2;;1.000000;0.000000;varh;4
+63;3;2817;F32;;Apparent Energy Tariff 1;;1.000000;0.000000;VAh;4
+64;3;2819;F32;;Apparent Energy Tariff 2;;1.000000;0.000000;VAh;4
+65;3;2821;F32;;Process Active Energy;;1.000000;0.000000;Wh;4
+66;3;2823;F32;;Process Reactive Energy;;1.000000;0.000000;varh;4
+67;3;2825;F32;;Process Apparent Energy;;1.000000;0.000000;VAh;4

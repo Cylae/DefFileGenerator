@@ -25,9 +25,9 @@ sources/
 
 ---
 
-## Archive Summary (385 Indexed Documents)
+## Archive Summary (387 Indexed Documents)
 
-- **Indexed source documents**: `385`
+- **Indexed source documents**: `387`
 - **Manufacturers covered**: `72`
 - **Formats**: PDF, XLSX, XLS, CSV, HTML
 - **Integrity**: 100% SHA-256 verified against `MANIFEST.json`
@@ -276,6 +276,7 @@ sources/
 | **Lettel** | Protocol | mcx2_table_modbus_fr | [mcx2_table_modbus_fr.pdf](./Lettel/mcx2_table_modbus_fr.pdf) | Modbus RTU / TCP | `MET_Lettel_MCX2_Generic.csv` | `8f636d57c284...` |
 | **Lettel** | Protocol | mcx4-34v_table_modbus_en | [mcx4-34v_table_modbus_en.pdf](./Lettel/mcx4-34v_table_modbus_en.pdf) | Modbus RTU / TCP | `MET_Lettel_MCX4-34V_Generic.csv`<br>`MET_Lettel_MCX4-34_Generic.csv` | `694c4b619ae9...` |
 | **Lettel** | Protocol | mcx4-34v_table_modbus_fr | [mcx4-34v_table_modbus_fr.pdf](./Lettel/mcx4-34v_table_modbus_fr.pdf) | Modbus RTU / TCP | `MET_Lettel_MCX4-34V_Generic.csv`<br>`MET_Lettel_MCX4-34_Generic.csv` | `59fb6837e9ff...` |
+| **Lufft** | Protocol | Lufft_WS200_WS600_UMB_Operating_Manual_EN | [Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf](./Lufft/Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf) | Modbus RTU / TCP | `MET_Lufft_WS600_Generic.csv`<br>`SEN_Lufft_WS501_UMB_Generic.csv` | `43f8504f7601...` |
 | **Lufft** | Protocol | Manual_WS10_FR | [Manual_WS10_FR.pdf](./Lufft/Manual_WS10_FR.pdf) | Modbus RTU / TCP | `SEN_Lufft_WS10_Generic.csv` | `4bc233e2f52a...` |
 | **MarsRenewable** | Protocol | MarsLocalController_IO List_ModbusTCP_V7.0 | [MarsLocalController_IO List_ModbusTCP_V7.0.xlsx](./MarsRenewable/MarsLocalController_IO%20List_ModbusTCP_V7.0.xlsx) | Modbus TCP (FC 03, 04, 06, 16) | *Manufacturer reference* | `a76046303553...` |
 | **MeierNT** | Protocol | ADL-SR_ModBus-Registers_Customer_EN | [ADL-SR_ModBus-Registers_Customer_EN.pdf](./MeierNT/ADL-SR_ModBus-Registers_Customer_EN.pdf) | Modbus RTU / TCP | `SEN_MeierNT_ADL-SR_Generic.csv`<br>`SEN_MeierNT_MEIER_ADL-SR_Generic.csv` | `ac5d5e2661e7...` |
@@ -338,6 +339,7 @@ sources/
 | **Siemens** | Protocol | GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING | [GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.pdf](./Siemens/GD458914_R6_PROTEUS%20PV-INV-EN-ICD%20MONITORING.pdf) | Modbus RTU / TCP | `INV_Siemens_GAMESA_Proteus_Generic.csv`<br>`OTH_Siemens_GD458914_R6_Generic.csv` | `ac4eb86300da...` |
 | **Siemens** | Protocol | GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING | [GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.xlsx](./Siemens/GD458914_R6_PROTEUS%20PV-INV-EN-ICD%20MONITORING.xlsx) | Modbus RTU / TCP | `INV_Siemens_GAMESA_Proteus_Generic.csv`<br>`OTH_Siemens_GD458914_R6_Generic.csv` | `fcbc35fbb292...` |
 | **Siemens** | Protocol | Manual Monichek_EN | [Manual Monichek_EN.pdf](./Siemens/Manual%20Monichek_EN.pdf) | Modbus RTU / TCP | `OTH_Siemens_DCMonitor_Monichek_Generic.csv` | `44d50356188f...` |
+| **Siemens** | Protocol | Siemens_SENTRON_PAC4200_System_Manual_A5E02316180B-03 | [Siemens_SENTRON_PAC4200_System_Manual_A5E02316180B-03.pdf](./Siemens/Siemens_SENTRON_PAC4200_System_Manual_A5E02316180B-03.pdf) | Modbus RTU / TCP | `MET_Siemens_SENTRON_PAC4200_Generic.csv` | `32191cd4394b...` |
 | **Sinapsi** | Protocol | MOD_05_B_OF_TCP_MODBUS_SERVER_SL_Rev2 | [MOD_05_B_OF_TCP_MODBUS_SERVER_SL_Rev2.pdf](./Sinapsi/MOD_05_B_OF_TCP_MODBUS_SERVER_SL_Rev2.pdf) | Modbus RTU / TCP | `COM_Sinapsi_TCP_Modbus_Server_Generic.csv` | `faf0da906e04...` |
 | **Smappee** | Protocol | Smappee Infinity Modbus energy meter registers | [Smappee Infinity Modbus energy meter registers.xlsx](./Smappee/Smappee%20Infinity%20Modbus%20energy%20meter%20registers.xlsx) | Modbus RTU / TCP | `MET_Smappee_Infinity_Generic.csv` | `94ef9fea4ac8...` |
 | **Socomec** | Protocol | 542520b_QS_diris_b30 | [542520b_QS_diris_b30.pdf](./Socomec/542520b_QS_diris_b30.pdf) | JBUS / Modbus RTU / TCP (FC 03) | `MET_Socomec_B30_Generic.csv`<br>`MET_Socomec_Diris_A_Generic.csv`<br>`MET_Socomec_Diris_B_Generic.csv`<br>*(+1 more)* | `452b51456e6f...` |

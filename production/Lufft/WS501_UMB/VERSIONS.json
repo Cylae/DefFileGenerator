@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Lufft",
+  "range": "WS501_UMB",
+  "updated_at": "2026-12-16T06:34:47+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Lufft_WS501_UMB_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Lufft_WS501_UMB_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6fd69249e3ac9b95055794bcdd3ff83a8c4c0ff2fdd2c57bd910e2918057cacb",
+      "size_bytes": 3384,
+      "register_count": 54,
+      "updated_at": "2026-12-16T06:34:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6fd69249e3ac9b95055794bcdd3ff83a8c4c0ff2fdd2c57bd910e2918057cacb",
+          "size_bytes": 3384,
+          "register_count": 54,
+          "updated_at": "2026-12-16T06:34:47+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Lufft_WS501_UMB_Generic.ini": {
+      "file": "WebdynSun/SEN_Lufft_WS501_UMB_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1d1cf4b9e8f1f64628b2c0ffc8b7d224605afd5b1de02bf948351e2580daf19d",
+      "size_bytes": 3202,
+      "register_count": 54,
+      "updated_at": "2026-12-16T06:34:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1d1cf4b9e8f1f64628b2c0ffc8b7d224605afd5b1de02bf948351e2580daf19d",
+          "size_bytes": 3202,
+          "register_count": 54,
+          "updated_at": "2026-12-16T06:34:47+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

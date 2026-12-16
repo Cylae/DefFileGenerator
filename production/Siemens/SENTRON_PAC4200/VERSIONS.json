@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Siemens",
+  "range": "SENTRON_PAC4200",
+  "updated_at": "2026-12-16T06:34:47+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Siemens_SENTRON_PAC4200_Generic.csv": {
+      "file": "WebdynSunPM/MET_Siemens_SENTRON_PAC4200_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4c6310a22ae316e0ddaf03cc08b199bd12bb7be00d8997af5d1d7cdfe07ea874",
+      "size_bytes": 4085,
+      "register_count": 67,
+      "updated_at": "2026-12-16T06:34:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4c6310a22ae316e0ddaf03cc08b199bd12bb7be00d8997af5d1d7cdfe07ea874",
+          "size_bytes": 4085,
+          "register_count": 67,
+          "updated_at": "2026-12-16T06:34:47+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Siemens_SENTRON_PAC4200_Generic.ini": {
+      "file": "WebdynSun/MET_Siemens_SENTRON_PAC4200_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9e98c8489211f823b5758d8c85924efc6b2d5575d8a43d96ebc53e8472012d4f",
+      "size_bytes": 3391,
+      "register_count": 67,
+      "updated_at": "2026-12-16T06:34:47+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9e98c8489211f823b5758d8c85924efc6b2d5575d8a43d96ebc53e8472012d4f",
+          "size_bytes": 3391,
+          "register_count": 67,
+          "updated_at": "2026-12-16T06:34:47+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

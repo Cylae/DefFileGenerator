@@ -686,11 +686,12 @@ Every production definition follows the five Apollo quality standards:
 - **Standard Protocol**: Modbus RTU / TCP
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
 - **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
-- **Indexed Documents**: `1` source(s)
+- **Indexed Documents**: `2` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-LUF-001` | Protocol | **Manual_WS10_FR** | [Manual_WS10_FR.pdf](../sources/Lufft/Manual_WS10_FR.pdf) | `PDF` | [`SEN_Lufft_WS10_Generic.csv`](./Lufft/WS10/WebdynSunPM/SEN_Lufft_WS10_Generic.csv) | `4bc233e2f52aa95b...` |
+| `SRC-LUF-001` | Protocol | **Lufft_WS200_WS600_UMB_Operating_Manual_EN** | [Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf](../sources/Lufft/Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf) | `PDF` | [`MET_Lufft_WS600_Generic.csv`](./Lufft/WS600/WebdynSunPM/MET_Lufft_WS600_Generic.csv)<br>[`SEN_Lufft_WS501_UMB_Generic.csv`](./Lufft/WS501_UMB/WebdynSunPM/SEN_Lufft_WS501_UMB_Generic.csv) | `43f8504f76014f8a...` |
+| `SRC-LUF-002` | Protocol | **Manual_WS10_FR** | [Manual_WS10_FR.pdf](../sources/Lufft/Manual_WS10_FR.pdf) | `PDF` | [`SEN_Lufft_WS10_Generic.csv`](./Lufft/WS10/WebdynSunPM/SEN_Lufft_WS10_Generic.csv) | `4bc233e2f52aa95b...` |
 
 ---
 
@@ -899,13 +900,14 @@ Every production definition follows the five Apollo quality standards:
 - **Standard Protocol**: Modbus RTU / TCP
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
 - **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
-- **Indexed Documents**: `3` source(s)
+- **Indexed Documents**: `4` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-SIE-002` | Protocol | **GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING** | [GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.pdf](../sources/Siemens/GD458914_R6_PROTEUS%20PV-INV-EN-ICD%20MONITORING.pdf) | `PDF` | [`INV_Siemens_GAMESA_Proteus_Generic.csv`](./Siemens/GAMESA_Proteus/WebdynSunPM/INV_Siemens_GAMESA_Proteus_Generic.csv)<br>[`OTH_Siemens_GD458914_R6_Generic.csv`](./Siemens/GD458914_R6/WebdynSunPM/OTH_Siemens_GD458914_R6_Generic.csv) | `ac4eb86300da92f8...` |
 | `SRC-SIE-003` | Protocol | **GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING** | [GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.xlsx](../sources/Siemens/GD458914_R6_PROTEUS%20PV-INV-EN-ICD%20MONITORING.xlsx) | `XLSX` | [`INV_Siemens_GAMESA_Proteus_Generic.csv`](./Siemens/GAMESA_Proteus/WebdynSunPM/INV_Siemens_GAMESA_Proteus_Generic.csv)<br>[`OTH_Siemens_GD458914_R6_Generic.csv`](./Siemens/GD458914_R6/WebdynSunPM/OTH_Siemens_GD458914_R6_Generic.csv) | `fcbc35fbb2928e4f...` |
 | `SRC-SIE-004` | Protocol | **Manual Monichek_EN** | [Manual Monichek_EN.pdf](../sources/Siemens/Manual%20Monichek_EN.pdf) | `PDF` | [`OTH_Siemens_DCMonitor_Monichek_Generic.csv`](./Siemens/DCMonitor_Monichek/WebdynSunPM/OTH_Siemens_DCMonitor_Monichek_Generic.csv) | `44d50356188fede4...` |
+| `SRC-SIE-005` | Protocol | **Siemens_SENTRON_PAC4200_System_Manual_A5E02316180B-03** | [Siemens_SENTRON_PAC4200_System_Manual_A5E02316180B-03.pdf](../sources/Siemens/Siemens_SENTRON_PAC4200_System_Manual_A5E02316180B-03.pdf) | `PDF` | [`MET_Siemens_SENTRON_PAC4200_Generic.csv`](./Siemens/SENTRON_PAC4200/WebdynSunPM/MET_Siemens_SENTRON_PAC4200_Generic.csv) | `32191cd4394b525d...` |
 
 ---
 

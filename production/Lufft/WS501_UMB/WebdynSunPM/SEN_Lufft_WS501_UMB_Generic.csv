@@ -1,0 +1,55 @@
+Modbus;Sensor;Lufft;WS501-UMB;;;;;;;
+1;4;0;U16;;Identification;;1.000000;0.000000;;4
+2;4;1;U16;;Device Status;;1.000000;0.000000;;4
+3;4;2;U16;;Sensor Status 1;;1.000000;0.000000;;4
+4;4;3;U16;;Sensor Status 2;;1.000000;0.000000;;4
+5;4;4;U16;;Sensor Status 3;;1.000000;0.000000;;4
+6;4;5;U16;;Sensor Status 4;;1.000000;0.000000;;4
+7;4;6;U16;;Sensor Status 5;;1.000000;0.000000;;4
+8;4;10;I16;;Relative Humidity (act);HUMIDITY;0.100000;0.000000;%;4
+9;4;11;I16;;Relative Humidity (min);;0.100000;0.000000;%;4
+10;4;12;I16;;Relative Humidity (max);;0.100000;0.000000;%;4
+11;4;13;I16;;Relative Humidity (avg);;0.100000;0.000000;%;4
+12;4;14;I16;;Relative Air Pressure (act);PRESSURE;0.100000;0.000000;hPa;4
+13;4;15;I16;;Relative Air Pressure (min);;0.100000;0.000000;hPa;4
+14;4;16;I16;;Relative Air Pressure (max);;0.100000;0.000000;hPa;4
+15;4;17;I16;;Relative Air Pressure (avg);;0.100000;0.000000;hPa;4
+16;4;18;I16;;Wind Direction (act);WIND_BEARING;0.100000;0.000000;deg;4
+17;4;19;I16;;Wind Direction (min);;0.100000;0.000000;deg;4
+18;4;20;I16;;Wind Direction (max);;0.100000;0.000000;deg;4
+19;4;21;I16;;Wind Direction (vct);;0.100000;0.000000;deg;4
+20;4;22;I16;;Wind Direction (fast);;0.100000;0.000000;deg;4
+21;4;23;I16;;Wind Direction Compass Corrected;;0.100000;0.000000;deg;4
+22;4;24;I16;;Compass;;0.100000;0.000000;deg;4
+23;4;26;U16;;Wind Measurement Quality;;1.000000;0.000000;%;4
+24;4;27;I16;;Global Radiation (act);IRRADIANCE;0.100000;0.000000;W/m2;4
+25;4;28;I16;;Global Radiation (min);;0.100000;0.000000;W/m2;4
+26;4;29;I16;;Global Radiation (max);;0.100000;0.000000;W/m2;4
+27;4;30;I16;;Global Radiation (avg);;0.100000;0.000000;W/m2;4
+28;4;31;I16;;Air Temperature C (act);TEMP_AMBIENT;0.100000;0.000000;degC;4
+29;4;32;I16;;Air Temperature C (min);;0.100000;0.000000;degC;4
+30;4;33;I16;;Air Temperature C (max);;0.100000;0.000000;degC;4
+31;4;34;I16;;Air Temperature C (avg);;0.100000;0.000000;degC;4
+32;4;35;I16;;Dew Point C (act);;0.100000;0.000000;degC;4
+33;4;36;I16;;Dew Point C (min);;0.100000;0.000000;degC;4
+34;4;37;I16;;Dew Point C (max);;0.100000;0.000000;degC;4
+35;4;38;I16;;Dew Point C (avg);;0.100000;0.000000;degC;4
+36;4;39;I16;;Wind Chill Temperature C;;0.100000;0.000000;degC;4
+37;4;40;I16;;Heating Temperature Wind C;;0.100000;0.000000;degC;4
+38;4;42;I16;;Wind Speed m/s (act);WIND_SPEED;0.100000;0.000000;m/s;4
+39;4;43;I16;;Wind Speed m/s (min);;0.100000;0.000000;m/s;4
+40;4;44;I16;;Wind Speed m/s (max);;0.100000;0.000000;m/s;4
+41;4;45;I16;;Wind Speed m/s (avg);;0.100000;0.000000;m/s;4
+42;4;46;I16;;Wind Speed m/s (vct);;0.100000;0.000000;m/s;4
+43;4;47;I16;;Wind Speed fast m/s;;0.100000;0.000000;m/s;4
+44;4;71;I16;;Absolute Humidity (act);;0.100000;0.000000;g/m3;4
+45;4;75;I16;;Mixing Ratio (act);;0.100000;0.000000;g/kg;4
+46;4;79;I16;;Absolute Air Pressure (act);;0.100000;0.000000;hPa;4
+47;4;83;I16;;Wind Speed km/h (act);;0.100000;0.000000;km/h;4
+48;4;95;I16;;Wind Speed Std Dev m/s;;0.010000;0.000000;m/s;4
+49;4;97;I16;;Wind Direction Std Dev;;0.010000;0.000000;deg;4
+50;4;98;I16;;Wet Bulb Temperature C (act);;0.100000;0.000000;degC;4
+51;4;100;I16;;Specific Enthalpy (act);;0.100000;0.000000;kJ/kg;4
+52;4;101;I16;;Air Density (act);;0.001000;0.000000;kg/m3;4
+53;4;107;I16;;External Temperature C (act);TEMP_MODULE;0.100000;0.000000;degC;4
+54;4;109;U16;;Wind Value Quality (fast);;1.000000;0.000000;%;4
