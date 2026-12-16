@@ -136,6 +136,9 @@ from web.schemas import (  # noqa: E402
     RevalidateDefinitionResponse as RevalidateDefinitionResponse,
 )
 from web.schemas import (  # noqa: E402
+    SourcesVerifyResponse as SourcesVerifyResponse,
+)
+from web.schemas import (  # noqa: E402
     SunSpecEvaluateResponse as SunSpecEvaluateResponse,
 )
 from web.schemas import (  # noqa: E402
@@ -1210,6 +1213,27 @@ async def api_catalog_verify(
         invalid_inis=result.invalid_inis,
         passed=result.passed,
         issues=[CatalogVerifyIssueItem(**issue.to_dict()) for issue in result.issues],
+    )
+
+
+@app.get("/api/catalog/sources-verify", response_model=SourcesVerifyResponse)
+async def api_catalog_sources_verify() -> SourcesVerifyResponse:
+    """Verify sources/MANIFEST.json SHA-256 fixity and catalog linkage."""
+    from DefFileGenerator.catalog_service import verify_sources_manifest
+
+    layout = _library_layout()
+    sources_dir = layout.root / "sources"
+    catalog_dir = layout.production if layout.production.is_dir() else layout.definitions
+    result = await run_in_threadpool(verify_sources_manifest, sources_dir, catalog_dir)
+    return SourcesVerifyResponse(
+        sources_dir=result.sources_dir,
+        manifest_documents=result.manifest_documents,
+        verified_documents=result.verified_documents,
+        missing_files=list(result.missing_files),
+        hash_mismatches=list(result.hash_mismatches),
+        unindexed_files=list(result.unindexed_files),
+        missing_definitions=list(result.missing_definitions),
+        passed=result.passed,
     )
 
 

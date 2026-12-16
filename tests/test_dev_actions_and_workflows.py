@@ -505,3 +505,15 @@ def test_governance_audit_passes_repo_and_detects_violations(tmp_path: Path) -> 
     assert {"web/versions_discovery.py", "web/wiring_bundle.py"}.issubset(
         dev_actions.REQUIRED_WHEEL_FILES
     )
+
+
+def test_audit_secrets_passes_repo_and_flags_synthetic_secret(tmp_path: Path) -> None:
+    assert dev_actions.audit_secrets(REPO_ROOT) == []
+
+    (tmp_path / "leak.txt").write_text(
+        "url=" + "https://deploy:" + "s3cr3tpass@internal.example.com/repo\n",
+        encoding="utf-8",
+    )
+    issues = dev_actions.audit_secrets(tmp_path)
+    assert len(issues) == 1
+    assert "url_credentials" in issues[0]

@@ -312,6 +312,17 @@ class CatalogVerifyResponse(BaseModel):
     issues: list[CatalogVerifyIssueItem] = []
 
 
+class SourcesVerifyResponse(BaseModel):
+    sources_dir: str
+    manifest_documents: int
+    verified_documents: int
+    missing_files: list[str] = []
+    hash_mismatches: list[str] = []
+    unindexed_files: list[str] = []
+    missing_definitions: list[str] = []
+    passed: bool
+
+
 __all__ = [
     "AuditResponse",
     "CatalogEntryItem",
@@ -331,6 +342,7 @@ __all__ = [
     "RestoreRequest",
     "RevalidateDefinitionRequest",
     "RevalidateDefinitionResponse",
+    "SourcesVerifyResponse",
     "SunSpecEvaluateResponse",
     "SunSpecGenerateResponse",
     "SunSpecTargetItem",

@@ -448,10 +448,16 @@ def _normalize_address_cached(s: str) -> str:
     is_neg = addr_part.startswith("-")
     clean_addr = addr_part[1:] if is_neg else addr_part
 
-    # Check explicit hexadecimal prefix or suffix
+    # Check explicit hexadecimal prefix or suffix before 0o/0b so e.g. '0BA1h' is parsed as hex.
     if clean_addr.lower().startswith("0x"):
         try:
             val = int(clean_addr, 16)
+            return str(-val if is_neg else val)
+        except ValueError:
+            return addr_part
+    elif clean_addr.lower().endswith("h"):
+        try:
+            val = int(clean_addr[:-1], 16)
             return str(-val if is_neg else val)
         except ValueError:
             return addr_part
@@ -464,12 +470,6 @@ def _normalize_address_cached(s: str) -> str:
     elif clean_addr.lower().startswith("0b"):
         try:
             val = int(clean_addr, 2)
-            return str(-val if is_neg else val)
-        except ValueError:
-            return addr_part
-    elif clean_addr.lower().endswith("h"):
-        try:
-            val = int(clean_addr[:-1], 16)
             return str(-val if is_neg else val)
         except ValueError:
             return addr_part

@@ -8,6 +8,7 @@ Web Studio API (`/api/catalog/*`) to query, audit, and synchronize WebdynSunPM
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import os
 import re
@@ -294,6 +295,30 @@ class CatalogIniRegenResult:
         }
 
 
+@dataclass(frozen=True)
+class SourcesVerifyResult:
+    sources_dir: str
+    manifest_documents: int
+    verified_documents: int
+    missing_files: tuple[str, ...]
+    hash_mismatches: tuple[str, ...]
+    unindexed_files: tuple[str, ...]
+    missing_definitions: tuple[str, ...]
+    passed: bool
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "sources_dir": self.sources_dir,
+            "manifest_documents": self.manifest_documents,
+            "verified_documents": self.verified_documents,
+            "missing_files": list(self.missing_files),
+            "hash_mismatches": list(self.hash_mismatches),
+            "unindexed_files": list(self.unindexed_files),
+            "missing_definitions": list(self.missing_definitions),
+            "passed": self.passed,
+        }
+
+
 def search_catalog(
     catalog_dir: Path,
     *,
@@ -561,4 +586,118 @@ def regenerate_catalog_inis(
         check_only=check_only,
         changed_files=tuple(changed_files),
         error_files=tuple(error_files),
+    )
+
+
+def verify_sources_manifest(
+    sources_dir: Path,
+    catalog_dir: Path | None = None,
+) -> SourcesVerifyResult:
+    """Verify ``sources/MANIFEST.json`` SHA-256 fixity, unindexed orphans, and catalog links."""
+    resolved_sources = sources_dir.resolve()
+    manifest_path = resolved_sources / "MANIFEST.json"
+    if not manifest_path.is_file():
+        return SourcesVerifyResult(
+            sources_dir=str(resolved_sources),
+            manifest_documents=0,
+            verified_documents=0,
+            missing_files=("MANIFEST.json",),
+            hash_mismatches=(),
+            unindexed_files=(),
+            missing_definitions=(),
+            passed=False,
+        )
+
+    payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+    docs = payload.get("documents", []) if isinstance(payload, dict) else []
+
+    known_defs: set[str] | None = None
+    if catalog_dir is not None and catalog_dir.is_dir():
+        known_defs = {p.name for p in iter_definition_csvs(catalog_dir)}
+
+    indexed_rel_paths: set[str] = set()
+    missing_files: list[str] = []
+    hash_mismatches: list[str] = []
+    missing_definitions: list[str] = []
+    verified = 0
+
+    for entry in docs:
+        if not isinstance(entry, dict):
+            continue
+        raw_rel = str(entry.get("relative_path", "")).strip()
+        if not raw_rel:
+            continue
+        rel_under_sources = raw_rel[8:] if raw_rel.startswith("sources/") else raw_rel
+        indexed_rel_paths.add(rel_under_sources)
+
+        target = (resolved_sources / rel_under_sources).resolve()
+        if not target.is_relative_to(resolved_sources) or not target.is_file():
+            missing_files.append(raw_rel)
+            continue
+
+        expected_sha = str(entry.get("sha256", "")).strip().lower()
+        expected_size = entry.get("size_bytes")
+        actual_bytes = target.read_bytes()
+        actual_sha = hashlib.sha256(actual_bytes).hexdigest().lower()
+        if expected_sha and actual_sha != expected_sha:
+            hash_mismatches.append(f"{raw_rel}: sha256 {actual_sha[:12]} != {expected_sha[:12]}")
+            continue
+        if isinstance(expected_size, int) and len(actual_bytes) != expected_size:
+            hash_mismatches.append(f"{raw_rel}: size {len(actual_bytes)} != {expected_size}")
+            continue
+
+        if known_defs is not None:
+            for def_name in entry.get("definitions_generated") or []:
+                if isinstance(def_name, str) and def_name and def_name not in known_defs:
+                    missing_definitions.append(f"{raw_rel} -> {def_name}")
+
+        verified += 1
+
+    supported_exts = {
+        ".pdf",
+        ".xlsx",
+        ".xls",
+        ".xlsm",
+        ".csv",
+        ".html",
+        ".htm",
+        ".xml",
+        ".json",
+        ".png",
+    }
+    viewer_asset_dirs = {"images", "scripts", "licence"}
+    unindexed_files: list[str] = []
+    for disk_file in sorted(resolved_sources.rglob("*")):
+        if not disk_file.is_file():
+            continue
+        rel_parts = disk_file.relative_to(resolved_sources).parts
+        if len(rel_parts) <= 1:
+            continue
+        if any(part in viewer_asset_dirs for part in rel_parts[:-1]):
+            continue
+        if (
+            disk_file.name.startswith(("~$", ".~lock.", "."))
+            or disk_file.suffix.lower() not in supported_exts
+        ):
+            continue
+        rel = disk_file.relative_to(resolved_sources).as_posix()
+        if rel not in indexed_rel_paths:
+            unindexed_files.append(f"sources/{rel}")
+
+    passed = (
+        len(docs) > 0
+        and not missing_files
+        and not hash_mismatches
+        and not unindexed_files
+        and not missing_definitions
+    )
+    return SourcesVerifyResult(
+        sources_dir=str(resolved_sources),
+        manifest_documents=len(docs),
+        verified_documents=verified,
+        missing_files=tuple(missing_files),
+        hash_mismatches=tuple(hash_mismatches),
+        unindexed_files=tuple(unindexed_files),
+        missing_definitions=tuple(missing_definitions),
+        passed=passed,
     )

@@ -197,7 +197,11 @@ def test_cli_catalog_subcommands_end_to_end(
 def test_web_api_catalog_matches_cli_core_interoperability(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    prod, _sources = _build_sample_catalog(tmp_path)
+    prod, sources = _build_sample_catalog(tmp_path)
+    (sources / "Acme").mkdir(parents=True, exist_ok=True)
+    (sources / "Helio").mkdir(parents=True, exist_ok=True)
+    (sources / "Acme" / "Acme_M100_Manual.pdf").write_bytes(b"%PDF-1.4\nacme")
+    (sources / "Helio" / "Helio_S50_Datasheet.pdf").write_bytes(b"%PDF-1.4\nhelio")
     from DefFileGenerator.project_layout import ProjectLayout
 
     monkeypatch.setattr(web_app_module, "_library_layout", lambda: ProjectLayout(root=tmp_path))
@@ -220,3 +224,44 @@ def test_web_api_catalog_matches_cli_core_interoperability(
     assert vpayload["passed"] is True
     assert vpayload["total_csvs"] == 2
     assert vpayload["stale_inis"] == 0
+
+    resp_src = client.get("/api/catalog/sources-verify")
+    assert resp_src.status_code == 200
+    spayload = resp_src.json()
+    assert spayload["passed"] is True
+    assert spayload["verified_documents"] == 2
+
+
+def test_verify_sources_manifest_detects_drift_orphans_and_missing_defs(tmp_path: Path) -> None:
+    from DefFileGenerator.catalog_service import verify_sources_manifest
+
+    prod, sources = _build_sample_catalog(tmp_path)
+    (sources / "Acme").mkdir(parents=True, exist_ok=True)
+    (sources / "Helio").mkdir(parents=True, exist_ok=True)
+    (sources / "Acme" / "Acme_M100_Manual.pdf").write_bytes(b"%PDF-1.4\nacme")
+    (sources / "Helio" / "Helio_S50_Datasheet.pdf").write_bytes(b"%PDF-1.4\nhelio")
+    ok_res = verify_sources_manifest(sources, prod)
+    assert ok_res.passed is True
+    assert ok_res.verified_documents == 2
+
+    # Unindexed PDF in sources/ should fail
+    orphan = sources / "Acme" / "Unindexed_Manual.pdf"
+    orphan.write_bytes(b"%PDF-1.4\norphan")
+    orphan_res = verify_sources_manifest(sources, prod)
+    assert orphan_res.passed is False
+    assert "sources/Acme/Unindexed_Manual.pdf" in orphan_res.unindexed_files
+    orphan.unlink()
+
+    # Hash drift on an indexed PDF should fail when sha256 is recorded
+    import hashlib
+
+    manifest_path = sources / "MANIFEST.json"
+    manifest_data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest_data["documents"][0]["sha256"] = hashlib.sha256(b"%PDF-1.4\nacme").hexdigest()
+    manifest_path.write_text(json.dumps(manifest_data), encoding="utf-8")
+
+    acme_pdf = sources / "Acme" / "Acme_M100_Manual.pdf"
+    acme_pdf.write_bytes(b"%PDF-1.4\ntampered")
+    drift_res = verify_sources_manifest(sources, prod)
+    assert drift_res.passed is False
+    assert len(drift_res.hash_mismatches) == 1

@@ -72,6 +72,7 @@ collected_hiddenimports = [
     "DefFileGenerator.discovery.semantic_validator",
     "DefFileGenerator.discovery.source_discovery",
     "DefFileGenerator.duplicate_detector",
+    "DefFileGenerator.error_codes",
     "DefFileGenerator.excel_modbus_extractor",
     "DefFileGenerator.extractor",
     "DefFileGenerator.gui",

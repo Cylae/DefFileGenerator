@@ -115,6 +115,7 @@ REQUIRED_WHEEL_FILES = {
     "generate_webdyn_def.py",
     "doc_to_webdyn.py",
     "DefFileGenerator/catalog_service.py",
+    "DefFileGenerator/error_codes.py",
     "DefFileGenerator/io_utils.py",
     "DefFileGenerator/dataset_knowledge.json",
     "DefFileGenerator/vendors/__init__.py",
@@ -1187,6 +1188,36 @@ def cmd_repo_hygiene(args: argparse.Namespace) -> int:
     return 0 if not issues else 1
 
 
+SECRET_SCAN_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("private_key", re.compile(r"-----BEGIN (?:RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----")),
+    ("github_token", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,}\b")),
+    ("aws_access_key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+    ("url_credentials", re.compile(r"https?://[^/\s:@]+:[^/\s:@]+@[^/\s]+")),
+)
+
+
+def audit_secrets(root: Path = REPO_ROOT) -> list[str]:
+    """Scan tracked text files for accidental secrets, private keys, or credentialed URLs."""
+    issues: list[str] = []
+    try:
+        tracked = _git_output(root, "ls-files", "-z").decode("utf-8", "replace").split("\0")
+    except (OSError, subprocess.SubprocessError):
+        tracked = _walk_repo_files(root)
+
+    skip_exts = {".pdf", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".xlsx", ".xlsm", ".xls", ".zip"}
+    for rel in tracked:
+        if not rel or rel == "scripts/dev_actions.py":
+            continue
+        p = root / rel
+        if not p.is_file() or p.suffix.lower() in skip_exts or p.stat().st_size > 2 * 1024 * 1024:
+            continue
+        text = p.read_text(encoding="utf-8", errors="ignore")
+        for label, pattern in SECRET_SCAN_PATTERNS:
+            if pattern.search(text):
+                issues.append(f"Potential secret ({label}) detected in {rel}")
+    return issues
+
+
 def cmd_security(args: argparse.Namespace) -> int:
     wf_issues = audit_github_workflows(REPO_ROOT)
     if wf_issues:
@@ -1221,6 +1252,13 @@ def cmd_security(args: argparse.Namespace) -> int:
             print(f"[REPO-HYGIENE] {issue}", file=sys.stderr)
         return 1
     print("[REPO-HYGIENE] Zero forbidden tracked files, lock files, or oversized fixtures.")
+
+    secret_issues = audit_secrets(REPO_ROOT)
+    if secret_issues:
+        for issue in secret_issues[:25]:
+            print(f"[SECRETS] {issue}", file=sys.stderr)
+        return 1
+    print("[SECRETS] Zero secrets, private keys, or credentialed URLs detected.")
 
     if args.pip_audit:
         audit_cmd = _resolve_tool("pip-audit")
