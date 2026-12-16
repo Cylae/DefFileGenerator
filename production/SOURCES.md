@@ -269,6 +269,18 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## Finder
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-FIN-001` | Protocol | **Finder_7M24_7M38_Modbus** | [Finder_7M24_7M38_Modbus.pdf](../sources/Finder/Finder_7M24_7M38_Modbus.pdf) | `PDF` | [`MET_Finder_7M24_Generic.csv`](./Finder/7M24/WebdynSunPM/MET_Finder_7M24_Generic.csv)<br>[`MET_Finder_7M38_Generic.csv`](./Finder/7M38/WebdynSunPM/MET_Finder_7M38_Generic.csv) | `7c7c1fb3c8e2f709...` |
+
+---
+
 ## FoxESS
 - **Standard Protocol**: Modbus RTU (FC 03, 04, 06, 16)
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
@@ -1074,6 +1086,18 @@ Every production definition follows the five Apollo quality standards:
 | `SRC-TIC-002` | Protocol | **TicMaster-Mapping - FW41.48+** | [TicMaster-Mapping - FW41.48+.xlsx](../sources/Ticmaster/TicMaster-Mapping%20-%20FW41.48%2B.xlsx) | `XLSX` | [`OTH_Ticmaster_Mapping_-_Generic.csv`](./Ticmaster/Mapping_-/WebdynSunPM/OTH_Ticmaster_Mapping_-_Generic.csv) | `1a5251868221159e...` |
 | `SRC-TIC-003` | Protocol | **TicMaster-Mapping - FW41.60** | [TicMaster-Mapping - FW41.60.xlsx](../sources/Ticmaster/TicMaster-Mapping%20-%20FW41.60.xlsx) | `XLSX` | [`OTH_Ticmaster_Mapping_-_Generic.csv`](./Ticmaster/Mapping_-/WebdynSunPM/OTH_Ticmaster_Mapping_-_Generic.csv) | `b6e4c872b000e79b...` |
 | `SRC-TIC-004` | Protocol | **TicMaster-Mapping-FW41.22** | [TicMaster-Mapping-FW41.22.xlsx](../sources/Ticmaster/TicMaster-Mapping-FW41.22.xlsx) | `XLSX` | [`OTH_Ticmaster_Mapping_-_Generic.csv`](./Ticmaster/Mapping_-/WebdynSunPM/OTH_Ticmaster_Mapping_-_Generic.csv) | `492f419c45eea8b5...` |
+
+---
+
+## Vaisala
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-VAI-001` | Protocol | **Vaisala_WXT530_Modbus_M212248EN** | [Vaisala_WXT530_Modbus_M212248EN.pdf](../sources/Vaisala/Vaisala_WXT530_Modbus_M212248EN.pdf) | `PDF` | [`SEN_Vaisala_WXT530_Generic.csv`](./Vaisala/WXT530/WebdynSunPM/SEN_Vaisala_WXT530_Generic.csv) | `c10108fd51cc9cdf...` |
 
 ---
 

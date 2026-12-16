@@ -1,0 +1,18 @@
+Modbus;Meter;Finder;7M24;;;;;;;
+1;4;2480;F32;;Run Time;;1.000000;0.000000;s;4
+2;4;2500;F32;;Voltage Phase L1;U_AC_1;1.000000;0.000000;V;4
+3;4;2516;F32;;Current Phase L1;I_AC_1;1.000000;0.000000;A;4
+4;4;2530;F32;;Active Power Phase L1;P_AC_1;1.000000;0.000000;W;4
+5;4;2536;F32;;Active Power Total;P_AC;1.000000;0.000000;W;4
+6;4;2538;F32;;Reactive Power Phase L1;Q_AC_1;1.000000;0.000000;var;4
+7;4;2544;F32;;Reactive Power Total;Q_AC;1.000000;0.000000;var;4
+8;4;2546;F32;;Apparent Power Phase L1;;1.000000;0.000000;VA;4
+9;4;2552;F32;;Apparent Power Total;S_AC;1.000000;0.000000;VA;4
+10;4;2554;F32;;Power Factor Phase L1;;1.000000;0.000000;;4
+11;4;2560;F32;;Power Factor Total;PF;1.000000;0.000000;;4
+12;4;2584;F32;;Frequency;FREQ;1.000000;0.000000;Hz;4
+13;4;2638;F32;;Energy Counter n1 Active Import;E_TOT;1.000000;0.000000;Wh;4
+14;4;2640;F32;;Energy Counter n2 Reactive Import;;1.000000;0.000000;varh;4
+15;4;2642;F32;;Energy Counter n3 Active Export;;1.000000;0.000000;Wh;4
+16;4;2644;F32;;Energy Counter n4 Reactive Export;;1.000000;0.000000;varh;4
+17;4;2658;F32;;Internal Temperature;TEMP_INT;1.000000;0.000000;C;4

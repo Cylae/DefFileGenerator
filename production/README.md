@@ -2,7 +2,7 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **637 definition files** (`WebdynSunPM/*.csv`), **637 `.ini` companions** (`WebdynSun/*.ini`), across **146 manufacturers**.
+Contains **640 definition files** (`WebdynSunPM/*.csv`), **640 `.ini` companions** (`WebdynSun/*.ini`), across **148 manufacturers**.
 
 ## Prefix Breakdown
 
@@ -11,9 +11,9 @@ Contains **637 definition files** (`WebdynSunPM/*.csv`), **637 `.ini` companions
 | `BAT_` | Battery | 24 | 12,571 | 2,597 |
 | `COM_` | Logger / Gateway | 18 | 10,751 | 2,134 |
 | `INV_` | Inverter | 312 | 98,705 | 11,980 |
-| `MET_` | Meter | 145 | 25,659 | 2,550 |
+| `MET_` | Meter | 147 | 25,701 | 2,580 |
 | `OTH_` | Other / IO | 93 | 36,434 | 2,411 |
-| `SEN_` | Sensor | 45 | 1,233 | 121 |
+| `SEN_` | Sensor | 46 | 1,248 | 127 |
 
 ## Manufacturers Inventory
 
@@ -60,6 +60,7 @@ Contains **637 definition files** (`WebdynSunPM/*.csv`), **637 `.ini` companions
 | [`Elster`](./Elster/) | 1 | 1 | 1 | 98 | 10 |
 | [`Emu`](./Emu/) | 2 | 2 | 2 | 545 | 38 |
 | [`Enerfox`](./Enerfox/) | 1 | 1 | 1 | 64 | 24 |
+| [`Finder`](./Finder/) | 2 | 2 | 2 | 42 | 30 |
 | [`FoxESS`](./FoxESS/) | 9 | 9 | 9 | 4,358 | 1,549 |
 | [`Fronius`](./Fronius/) | 13 | 13 | 13 | 3,989 | 369 |
 | [`Gamesa`](./Gamesa/) | 1 | 1 | 1 | 17 | 0 |
@@ -154,6 +155,7 @@ Contains **637 definition files** (`WebdynSunPM/*.csv`), **637 `.ini` companions
 | [`Ticmaster`](./Ticmaster/) | 5 | 5 | 5 | 122 | 19 |
 | [`Trackso`](./Trackso/) | 1 | 1 | 1 | 2 | 0 |
 | [`Universal`](./Universal/) | 1 | 1 | 1 | 206 | 28 |
+| [`Vaisala`](./Vaisala/) | 1 | 1 | 1 | 15 | 6 |
 | [`Vectron`](./Vectron/) | 1 | 1 | 1 | 83 | 30 |
 | [`Victron`](./Victron/) | 5 | 5 | 5 | 1,357 | 108 |
 | [`Waaree`](./Waaree/) | 1 | 1 | 1 | 92 | 5 |
@@ -193,6 +195,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Efacec** | Protocol | `4` | `5` |
 | **Elster** | Protocol | `1` | `1` |
 | **Enerfox** | Protocol | `1` | `1` |
+| **Finder** | Protocol | `1` | `2` |
 | **FoxESS** | Protocol | `13` | `11` |
 | **Fronius** | Protocol | `26` | `35` |
 | **GoodWe** | Protocol | `14` | `9` |
@@ -239,6 +242,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Sungrow** | Protocol | `8` | `10` |
 | **Tbox** | Protocol | `1` | `1` |
 | **Ticmaster** | Protocol | `4` | `4` |
+| **Vaisala** | Protocol | `1` | `1` |
 | **Vectron** | Protocol | `1` | `0` |
 | **Victron** | Protocol | `3` | `9` |
 | **Webdyn** | Protocol | `1` | `1` |

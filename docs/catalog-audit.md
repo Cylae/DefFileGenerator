@@ -4,7 +4,7 @@
 
 ## English
 
-The production catalog contains **185,353 CSV data rows** across **637 definitions** (**1,274 CSV/INI files** across **146 manufacturers**, passing `637 / 637` in `scripts/validate_production.py` with zero `CMD_*` `Action=4` divergences), backed by **379 SHA-256 archived documents** across **69 manufacturers** in `sources/MANIFEST.json`.
+The production catalog contains **185,410 CSV data rows** across **640 definitions** (**1,280 CSV/INI files** across **148 manufacturers**, passing `640 / 640` in `scripts/validate_production.py` with zero `CMD_*` `Action=4` divergences), backed by **381 SHA-256 archived documents** across **71 manufacturers** in `sources/MANIFEST.json`.
 
 All **1,274 files** match the SHA-256 values recorded in their range `VERSIONS.json` ledgers, and rebuilding every Classic `.ini` file in memory with the compatibility renderer reproduces identical bytes. The paired catalog regression (`tests/test_paired_catalog_metadata.py`) verifies those properties, including file sizes and row counts in `production/CATALOG.json`.
 
@@ -16,7 +16,7 @@ The additional isolated generation check ran twice for 71 vendor outputs across 
 
 ## Français
 
-Le catalogue de production contient **185 353 lignes de données CSV** réparties sur **637 définitions** (**1 274 fichiers CSV/INI** pour **146 fabricants**, validés `637 / 637` par `scripts/validate_production.py` avec zéro divergence `CMD_*` `Action=4`), appuyés par **379 documents archivés SHA-256** sur **69 fabricants** dans `sources/MANIFEST.json`.
+Le catalogue de production contient **185 410 lignes de données CSV** réparties sur **640 définitions** (**1 280 fichiers CSV/INI** pour **148 fabricants**, validés `640 / 640` par `scripts/validate_production.py` avec zéro divergence `CMD_*` `Action=4`), appuyés par **381 documents archivés SHA-256** sur **71 fabricants** dans `sources/MANIFEST.json`.
 
 Les empreintes SHA-256 des **1 274 fichiers** correspondent aux historiques `VERSIONS.json` de gamme, et la régénération en mémoire des INI historiques reproduit exactement les octets publiés. Le test de cohérence (`tests/test_paired_catalog_metadata.py`) vérifie aussi les tailles et les nombres de lignes de l’index `production/CATALOG.json`.
 

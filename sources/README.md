@@ -25,10 +25,10 @@ sources/
 
 ---
 
-## Archive Summary (379 Indexed Documents)
+## Archive Summary (381 Indexed Documents)
 
-- **Indexed source documents**: `379`
-- **Manufacturers covered**: `69`
+- **Indexed source documents**: `381`
+- **Manufacturers covered**: `71`
 - **Formats**: PDF, XLSX, XLS, CSV, HTML
 - **Integrity**: 100% SHA-256 verified against `MANIFEST.json`
 
@@ -105,6 +105,7 @@ sources/
 | **Efacec** | Protocol | ntu-pv500.mbmap-0.2.3 | [ntu-pv500.mbmap-0.2.3.xlsx](./Efacec/ntu-pv500.mbmap-0.2.3.xlsx) | Modbus RTU / TCP | `OTH_Efacec_ntu-pv500.mbmap-0.2.3_Generic.csv` | `e7af2a4c6ee7...` |
 | **Elster** | Protocol | A1800 meter comunication PG42-1012A | [A1800 meter comunication PG42-1012A.pdf](./Elster/A1800%20meter%20comunication%20PG42-1012A.pdf) | Modbus RTU / TCP | `MET_Elster_A1800_Generic.csv` | `4fc474c98d35...` |
 | **Enerfox** | Protocol | table-modbus-fxm-210-xxx | [table-modbus-fxm-210-xxx.pdf](./Enerfox/table-modbus-fxm-210-xxx.pdf) | Modbus RTU / TCP | `MET_Enerfox_FXM-210-XXX_Generic.csv` | `b86faef26607...` |
+| **Finder** | Protocol | Finder_7M24_7M38_Modbus | [Finder_7M24_7M38_Modbus.pdf](./Finder/Finder_7M24_7M38_Modbus.pdf) | Modbus RTU / TCP | `MET_Finder_7M24_Generic.csv`<br>`MET_Finder_7M38_Generic.csv` | `7c7c1fb3c8e2...` |
 | **FoxESS** | Protocol | EN-Mini-Qube-datasheet-V1.1-20250523-2 | [EN-Mini-Qube-datasheet-V1.1-20250523-2.pdf](./FoxESS/EN-Mini-Qube-datasheet-V1.1-20250523-2.pdf) | Modbus RTU (FC 03, 04, 06, 16) | *Manufacturer reference* | `82313f3005e1...` |
 | **FoxESS** | Protocol | EN-V-VL-Series-User-Manual-V1.3 | [EN-V-VL-Series-User-Manual-V1.3.pdf](./FoxESS/EN-V-VL-Series-User-Manual-V1.3.pdf) | Modbus RTU (FC 03, 04, 06, 16) | *Manufacturer reference* | `f095aa9552d3...` |
 | **FoxESS** | Protocol | FR-R-Series-Datasheet-4.20 | [FR-R-Series-Datasheet-4.20.pdf](./FoxESS/FR-R-Series-Datasheet-4.20.pdf) | Modbus RTU (FC 03, 04, 06, 16) | *Manufacturer reference* | `7386c63d3c15...` |
@@ -407,6 +408,7 @@ sources/
 | **Ticmaster** | Protocol | TicMaster-Mapping - FW41.48+ | [TicMaster-Mapping - FW41.48+.xlsx](./Ticmaster/TicMaster-Mapping%20-%20FW41.48%2B.xlsx) | Modbus RTU / TCP | `OTH_Ticmaster_Mapping_-_Generic.csv` | `1a5251868221...` |
 | **Ticmaster** | Protocol | TicMaster-Mapping - FW41.60 | [TicMaster-Mapping - FW41.60.xlsx](./Ticmaster/TicMaster-Mapping%20-%20FW41.60.xlsx) | Modbus RTU / TCP | `OTH_Ticmaster_Mapping_-_Generic.csv` | `b6e4c872b000...` |
 | **Ticmaster** | Protocol | TicMaster-Mapping-FW41.22 | [TicMaster-Mapping-FW41.22.xlsx](./Ticmaster/TicMaster-Mapping-FW41.22.xlsx) | Modbus RTU / TCP | `OTH_Ticmaster_Mapping_-_Generic.csv` | `492f419c45ee...` |
+| **Vaisala** | Protocol | Vaisala_WXT530_Modbus_M212248EN | [Vaisala_WXT530_Modbus_M212248EN.pdf](./Vaisala/Vaisala_WXT530_Modbus_M212248EN.pdf) | Modbus RTU / TCP | `SEN_Vaisala_WXT530_Generic.csv` | `c10108fd51cc...` |
 | **Vectron** | Protocol | Modbus_Vectron | [Modbus_Vectron.csv](./Vectron/Modbus_Vectron.csv) | Modbus RTU / TCP | *Manufacturer reference* | `1c13f044f609...` |
 | **Victron** | Protocol | CCGX-Modbus-TCP-register-list-2.07 | [CCGX-Modbus-TCP-register-list-2.07.xlsx](./Victron/CCGX-Modbus-TCP-register-list-2.07.xlsx) | Modbus RTU / TCP | `OTH_Victron_CCGX-Modbus-TCP-register-list-2.07_Generic.csv`<br>`OTH_Victron_CCGX-Modbus-TCP-register-list-2.23_Generic.csv`<br>`OTH_Victron_CCGX-Modbus-TCP-register-list-2.80_Generic.csv` | `42fd5cab2291...` |
 | **Victron** | Protocol | CCGX-Modbus-TCP-register-list-2.23 | [CCGX-Modbus-TCP-register-list-2.23.xlsx](./Victron/CCGX-Modbus-TCP-register-list-2.23.xlsx) | Modbus RTU / TCP | `OTH_Victron_CCGX-Modbus-TCP-register-list-2.07_Generic.csv`<br>`OTH_Victron_CCGX-Modbus-TCP-register-list-2.23_Generic.csv`<br>`OTH_Victron_CCGX-Modbus-TCP-register-list-2.80_Generic.csv` | `44ea87e36a23...` |

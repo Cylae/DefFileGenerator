@@ -1,14 +1,14 @@
 {
-  "total_files": 637,
+  "total_files": 640,
   "prefixes": {
     "BAT": 24,
     "COM": 18,
     "INV": 312,
-    "MET": 145,
+    "MET": 147,
     "OTH": 93,
-    "SEN": 45
+    "SEN": 46
   },
-  "manufacturers_count": 146,
+  "manufacturers_count": 148,
   "manufacturers": {
     "Schneider": 32,
     "ABB": 31,
@@ -76,6 +76,7 @@
     "EcoAdapt": 2,
     "EKO": 2,
     "Emu": 2,
+    "Finder": 2,
     "Greenheiss": 2,
     "ICPDAS": 2,
     "Imesys": 2,
@@ -152,6 +153,7 @@
     "TMEIC": 1,
     "Trackso": 1,
     "Universal": 1,
+    "Vaisala": 1,
     "Vectron": 1,
     "Waaree": 1,
     "X7": 1,
@@ -1435,6 +1437,24 @@
       "model": "FXM-210-XXX",
       "registers": 64,
       "size_bytes": 4304
+    },
+    {
+      "filename": "MET_Finder_7M24_Generic.csv",
+      "path": "Finder/7M24/WebdynSunPM/MET_Finder_7M24_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Finder",
+      "model": "7M24",
+      "registers": 17,
+      "size_bytes": 1133
+    },
+    {
+      "filename": "MET_Finder_7M38_Generic.csv",
+      "path": "Finder/7M38/WebdynSunPM/MET_Finder_7M38_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Finder",
+      "model": "7M38",
+      "registers": 25,
+      "size_bytes": 1675
     },
     {
       "filename": "BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv",
@@ -5656,6 +5676,15 @@
       "model": "Algodue_UPM209",
       "registers": 206,
       "size_bytes": 13219
+    },
+    {
+      "filename": "SEN_Vaisala_WXT530_Generic.csv",
+      "path": "Vaisala/WXT530/WebdynSunPM/SEN_Vaisala_WXT530_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Vaisala",
+      "model": "WXT530",
+      "registers": 15,
+      "size_bytes": 960
     },
     {
       "filename": "INV_Vectron_RPS450TL_Generic.csv",
@@ -7172,6 +7201,24 @@
       "size_bytes": 4304
     },
     {
+      "filename": "MET_Finder_7M24_Generic.csv",
+      "path": "Finder/7M24/WebdynSunPM/MET_Finder_7M24_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Finder",
+      "model": "7M24",
+      "registers": 17,
+      "size_bytes": 1133
+    },
+    {
+      "filename": "MET_Finder_7M38_Generic.csv",
+      "path": "Finder/7M38/WebdynSunPM/MET_Finder_7M38_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Finder",
+      "model": "7M38",
+      "registers": 25,
+      "size_bytes": 1675
+    },
+    {
       "filename": "BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv",
       "path": "FoxESS/Battery_HV_ECS_EP_Mira/WebdynSunPM/BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv",
       "prefix": "BAT",
@@ -11391,6 +11438,15 @@
       "model": "Algodue_UPM209",
       "registers": 206,
       "size_bytes": 13219
+    },
+    {
+      "filename": "SEN_Vaisala_WXT530_Generic.csv",
+      "path": "Vaisala/WXT530/WebdynSunPM/SEN_Vaisala_WXT530_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Vaisala",
+      "model": "WXT530",
+      "registers": 15,
+      "size_bytes": 960
     },
     {
       "filename": "INV_Vectron_RPS450TL_Generic.csv",

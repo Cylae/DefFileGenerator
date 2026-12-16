@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T04:45:11.733118+00:00",
-  "total_documents": 379,
-  "total_manufacturers": 69,
+  "last_updated": "2026-12-16T05:25:49.349826+00:00",
+  "total_documents": 381,
+  "total_manufacturers": 71,
   "documents": [
     {
       "document_id": "SRC-ABB-001",
@@ -1762,6 +1762,33 @@
         "MET_Enerfox_FXM-210-XXX_Generic.csv"
       ],
       "indexed_at": "2026-12-08T01:31:29.206917+00:00"
+    },
+    {
+      "document_id": "SRC-FIN-001",
+      "manufacturer": "Finder",
+      "category": "Protocol",
+      "range_or_family": "Finder_7M24_7M38_Modbus",
+      "title": "Finder 7M24 7M38 Modbus",
+      "filename": "Finder_7M24_7M38_Modbus.pdf",
+      "relative_path": "sources/Finder/Finder_7M24_7M38_Modbus.pdf",
+      "file_format": "PDF",
+      "size_bytes": 861095,
+      "sha256": "7c7c1fb3c8e2f709ebb755b58069a4a21067f6a1d1c6ef2b6ab3b9f916ecef80",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Finder 7M24 7M38 Modbus"
+      ],
+      "definitions_generated": [
+        "MET_Finder_7M24_Generic.csv",
+        "MET_Finder_7M38_Generic.csv"
+      ],
+      "indexed_at": "2026-12-16T05:25:49.349826+00:00"
     },
     {
       "document_id": "SRC-FOX-001",
@@ -9759,6 +9786,32 @@
         "OTH_Ticmaster_Mapping_-_Generic.csv"
       ],
       "indexed_at": "2026-12-08T01:31:30.375196+00:00"
+    },
+    {
+      "document_id": "SRC-VAI-001",
+      "manufacturer": "Vaisala",
+      "category": "Protocol",
+      "range_or_family": "Vaisala_WXT530_Modbus_M212248EN",
+      "title": "Vaisala WXT530 Modbus M212248EN",
+      "filename": "Vaisala_WXT530_Modbus_M212248EN.pdf",
+      "relative_path": "sources/Vaisala/Vaisala_WXT530_Modbus_M212248EN.pdf",
+      "file_format": "PDF",
+      "size_bytes": 394733,
+      "sha256": "c10108fd51cc9cdf45adbfddff104b0e83ba06b7ff84ef613543ad3dc3928333",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Vaisala WXT530 Modbus M212248EN"
+      ],
+      "definitions_generated": [
+        "SEN_Vaisala_WXT530_Generic.csv"
+      ],
+      "indexed_at": "2026-12-16T05:25:49.349826+00:00"
     },
     {
       "document_id": "SRC-VEC-001",
