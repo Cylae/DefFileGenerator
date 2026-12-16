@@ -66,7 +66,7 @@ class PDFModbusParser:
         if not os.path.exists(path_str):
             logging.error(f"PDF file not found: {path_str}")
             return 0
-        if not HAS_PDFPLUMBER:
+        if not HAS_PDFPLUMBER or pdfplumber is None:
             logging.error("pdfplumber is required to parse PDF files.")
             return 0
 

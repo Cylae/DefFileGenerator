@@ -124,6 +124,8 @@ def _check_excel_archive(data: bytes) -> None:
 def _check_merged_ranges(sheet: Any) -> None:
     if not HAS_DEFUSEDXML:
         raise ExtractionError("defusedxml is required to inspect Excel worksheet XML.")
+    if not HAS_OPENPYXL or openpyxl is None:
+        raise ExtractionError("openpyxl is required to inspect Excel worksheet XML.")
     total = 0
     try:
         for _, element in ET.iterparse(sheet, forbid_dtd=True):
@@ -1221,6 +1223,15 @@ class Extractor:
                 workbook_xls.release_resources()
             return
 
+        if not HAS_OPENPYXL or openpyxl is None:
+            yield (
+                "",
+                unreadable_workbook(
+                    ExtractionError("openpyxl is required to extract modern Excel workbooks.")
+                ),
+            )
+            return
+
         try:
             wb = openpyxl.load_workbook(io.BytesIO(file_data), data_only=True)
         except Exception as exc:
@@ -1254,7 +1265,7 @@ class Extractor:
                     if rows and any(any(c is None for c in r) for r in rows):
                         local_raw: Any = None
                         try:
-                            if wb_raw is None:
+                            if wb_raw is None and openpyxl is not None:
                                 loaded = openpyxl.load_workbook(
                                     io.BytesIO(file_data), data_only=False
                                 )
@@ -1353,7 +1364,7 @@ class Extractor:
         Yields:
             Iterator[dict[str, Any]]: Generator yielding dictionary rows for each table.
         """
-        if not HAS_PDFPLUMBER:
+        if not HAS_PDFPLUMBER or pdfplumber is None:
             logging.error("pdfplumber is required for PDF extraction.")
             return iter([])
 
@@ -2119,7 +2130,11 @@ class Extractor:
         elif "ScaleFactor" in values:
             scale = values["ScaleFactor"]
             token = str(row["ScaleFactor"]).strip()
-            if -6 <= scale <= 6 and scale.is_integer() and not any(c in token for c in ".,/"):
+            if (
+                -6 <= scale <= 6
+                and float(scale).is_integer()
+                and not any(c in token for c in ".,/")
+            ):
                 row["Factor"] = str(10.0 ** int(scale))
             elif scale and math.isfinite(1.0 / scale):
                 row["Factor"] = str(1.0 / scale)

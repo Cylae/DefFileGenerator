@@ -282,7 +282,7 @@ app.include_router(versions_discovery_router)
 async def _upload_workspace() -> AsyncIterator[str]:
     workspace = await run_in_threadpool(tempfile.TemporaryDirectory)
     try:
-        yield workspace.name
+        yield str(workspace.name)
     finally:
         with anyio.CancelScope(shield=True):
             await run_in_threadpool(workspace.cleanup)

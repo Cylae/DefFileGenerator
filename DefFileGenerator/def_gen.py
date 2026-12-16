@@ -1423,7 +1423,9 @@ class Generator:
                     if not slices_overlap(u_type, u_start, u_bit_start, u_bit_end):
                         continue
                     overlap_detected = True
-                    warn_key = tuple(sorted((line_num_val, u_line)))
+                    warn_key = (
+                        (line_num_val, u_line) if line_num_val <= u_line else (u_line, line_num_val)
+                    )
                     if warn_key not in warned_lines:
                         if log_warnings:
                             logging.warning(
@@ -1441,7 +1443,9 @@ class Generator:
                     if not slices_overlap(u_type, u_start, u_bit_start, u_bit_end):
                         continue
                     overlap_detected = True
-                    warn_key = tuple(sorted((line_num_val, u_line)))
+                    warn_key = (
+                        (line_num_val, u_line) if line_num_val <= u_line else (u_line, line_num_val)
+                    )
                     if warn_key not in warned_lines:
                         if log_warnings:
                             logging.warning(
@@ -1498,7 +1502,7 @@ class Generator:
         try:
             exponent = Generator._parse_numeric(scale_factor_str or 0, default=math.nan)
             scale_val = int(exponent)
-            if abs(scale_val) > 100 or (reject_invalid and not exponent.is_integer()):
+            if abs(scale_val) > 100 or (reject_invalid and not float(exponent).is_integer()):
                 raise ValueError("ScaleFactor must be an integer in -100..100")
         except (ValueError, OverflowError) as exc:
             if reject_invalid:

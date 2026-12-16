@@ -74,7 +74,7 @@ class ExcelModbusExtractor:
             finally:
                 wb.release_resources()
 
-        if not HAS_OPENPYXL:
+        if not HAS_OPENPYXL or openpyxl is None:
             raise ExtractionError("openpyxl is required to read modern Excel workbooks.")
 
         _check_excel_archive(file_data)
