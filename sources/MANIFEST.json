@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T05:37:05.667079+00:00",
-  "total_documents": 384,
+  "last_updated": "2026-12-16T05:53:00.944142+00:00",
+  "total_documents": 385,
   "total_manufacturers": 72,
   "documents": [
     {
@@ -4758,11 +4758,40 @@
       "models_covered": [
         "Janitza-Manual-UMG104-Modbus-address-and-formulary-en"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-08T01:31:29.695025+00:00"
+      "definitions_generated": [
+        "MET_Janitza_UMG104_Generic.csv"
+      ],
+      "indexed_at": "2026-12-16T05:53:00.944142+00:00"
     },
     {
       "document_id": "SRC-JAN-002",
+      "manufacturer": "Janitza",
+      "category": "Protocol",
+      "range_or_family": "Janitza_UMG96-PA_Modbus_Address_List",
+      "title": "Janitza UMG96 PA Modbus Address List",
+      "filename": "Janitza_UMG96-PA_Modbus_Address_List.pdf",
+      "relative_path": "sources/Janitza/Janitza_UMG96-PA_Modbus_Address_List.pdf",
+      "file_format": "PDF",
+      "size_bytes": 826507,
+      "sha256": "42bce9f68af46685c7e2b0fbd979cbb40802b2bdfe1a58ba2c3ac117b872a261",
+      "protocol_details": {
+        "baud_rate": "19200, 38400, 115200 bps / TCP 502",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP (FC 03, 04)",
+        "address_base": "0-based (Registers 19000.. / 200..)",
+        "word_order": "Big-Endian (Float32)"
+      },
+      "models_covered": [
+        "Janitza UMG96-PA Modbus Address List"
+      ],
+      "definitions_generated": [
+        "MET_Janitza_UMG96-PA_Generic.csv",
+        "MET_Janitza_UMG96RM_Generic.csv"
+      ],
+      "indexed_at": "2026-12-16T05:53:00.944142+00:00"
+    },
+    {
+      "document_id": "SRC-JAN-003",
       "manufacturer": "Janitza",
       "category": "Protocol",
       "range_or_family": "Modbus Adress-list and formulary UMG96RM",
@@ -4782,11 +4811,13 @@
       "models_covered": [
         "Modbus Adress-list and formulary UMG96RM"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-08T01:31:29.698185+00:00"
+      "definitions_generated": [
+        "MET_Janitza_UMG96RM_Generic.csv"
+      ],
+      "indexed_at": "2026-12-16T05:53:00.944142+00:00"
     },
     {
-      "document_id": "SRC-JAN-003",
+      "document_id": "SRC-JAN-004",
       "manufacturer": "Janitza",
       "category": "Protocol",
       "range_or_family": "UMG604_PRO_Modbus_adresses_02_2026",
@@ -4811,10 +4842,10 @@
         "MET_Janitza_UMG604PRO_COMPLET_Generic.csv",
         "MET_Janitza_UMG604_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.712064+00:00"
+      "indexed_at": "2026-12-16T05:53:00.944142+00:00"
     },
     {
-      "document_id": "SRC-JAN-004",
+      "document_id": "SRC-JAN-005",
       "manufacturer": "Janitza",
       "category": "Protocol",
       "range_or_family": "UMG604_PRO_Modbus_adresses_07_2025",
@@ -4839,10 +4870,10 @@
         "MET_Janitza_UMG604PRO_COMPLET_Generic.csv",
         "MET_Janitza_UMG604_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.715408+00:00"
+      "indexed_at": "2026-12-16T05:53:00.944142+00:00"
     },
     {
-      "document_id": "SRC-JAN-005",
+      "document_id": "SRC-JAN-006",
       "manufacturer": "Janitza",
       "category": "Protocol",
       "range_or_family": "janitza-bhb-umg604pro-en",
@@ -4867,10 +4898,10 @@
         "MET_Janitza_UMG604PRO_COMPLET_Generic.csv",
         "MET_Janitza_UMG604_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.722490+00:00"
+      "indexed_at": "2026-12-16T05:53:00.944142+00:00"
     },
     {
-      "document_id": "SRC-JAN-006",
+      "document_id": "SRC-JAN-007",
       "manufacturer": "Janitza",
       "category": "Protocol",
       "range_or_family": "jmodbusanitza-mal-umg604pro-en",
@@ -4895,7 +4926,7 @@
         "MET_Janitza_UMG604PRO_COMPLET_Generic.csv",
         "MET_Janitza_UMG604_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.726533+00:00"
+      "indexed_at": "2026-12-16T05:53:00.944142+00:00"
     },
     {
       "document_id": "SRC-JEM-001",

@@ -2,7 +2,7 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **643 definition files** (`WebdynSunPM/*.csv`), **643 `.ini` companions** (`WebdynSun/*.ini`), across **148 manufacturers**.
+Contains **646 definition files** (`WebdynSunPM/*.csv`), **646 `.ini` companions** (`WebdynSun/*.ini`), across **148 manufacturers**.
 
 ## Prefix Breakdown
 
@@ -11,7 +11,7 @@ Contains **643 definition files** (`WebdynSunPM/*.csv`), **643 `.ini` companions
 | `BAT_` | Battery | 24 | 12,571 | 2,597 |
 | `COM_` | Logger / Gateway | 18 | 10,751 | 2,134 |
 | `INV_` | Inverter | 312 | 98,705 | 11,980 |
-| `MET_` | Meter | 150 | 25,806 | 2,622 |
+| `MET_` | Meter | 153 | 25,920 | 2,691 |
 | `OTH_` | Other / IO | 93 | 36,434 | 2,411 |
 | `SEN_` | Sensor | 46 | 1,248 | 127 |
 
@@ -85,7 +85,7 @@ Contains **643 definition files** (`WebdynSunPM/*.csv`), **643 `.ini` companions
 | [`IngenieurBuro`](./IngenieurBuro/) | 7 | 7 | 7 | 45 | 10 |
 | [`Ingeteam`](./Ingeteam/) | 12 | 12 | 12 | 824 | 199 |
 | [`Intelec`](./Intelec/) | 1 | 1 | 1 | 10 | 0 |
-| [`Janitza`](./Janitza/) | 6 | 6 | 6 | 6,135 | 112 |
+| [`Janitza`](./Janitza/) | 9 | 9 | 9 | 6,249 | 181 |
 | [`Jema`](./Jema/) | 4 | 4 | 4 | 303 | 66 |
 | [`KEBA`](./KEBA/) | 1 | 1 | 1 | 27 | 15 |
 | [`Kaco`](./Kaco/) | 20 | 20 | 20 | 9,296 | 620 |
@@ -208,7 +208,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Inepro** | Protocol | `3` | `6` |
 | **IngenieurBuro** | Protocol | `7` | `37` |
 | **Ingeteam** | Protocol | `5` | `3` |
-| **Janitza** | Protocol | `6` | `12` |
+| **Janitza** | Protocol | `7` | `16` |
 | **Jema** | Protocol | `2` | `2` |
 | **Kaco** | Protocol | `6` | `10` |
 | **Kehua** | Protocol | `8` | `17` |

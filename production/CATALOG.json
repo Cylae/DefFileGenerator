@@ -1,10 +1,10 @@
 {
-  "total_files": 643,
+  "total_files": 646,
   "prefixes": {
     "BAT": 24,
     "COM": 18,
     "INV": 312,
-    "MET": 150,
+    "MET": 153,
     "OTH": 93,
     "SEN": 46
   },
@@ -31,6 +31,7 @@
     "Lettel": 10,
     "SAJ": 10,
     "FoxESS": 9,
+    "Janitza": 9,
     "Kehua": 9,
     "SofarSolar": 9,
     "Solplanet": 9,
@@ -39,7 +40,6 @@
     "CyberPower": 7,
     "IngenieurBuro": 7,
     "KippZonen": 7,
-    "Janitza": 6,
     "Kostal": 6,
     "Kstar": 6,
     "Webdyn": 6,
@@ -2780,6 +2780,15 @@
       "size_bytes": 290
     },
     {
+      "filename": "MET_Janitza_UMG104_Generic.csv",
+      "path": "Janitza/UMG104/WebdynSunPM/MET_Janitza_UMG104_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Janitza",
+      "model": "UMG104",
+      "registers": 40,
+      "size_bytes": 2553
+    },
+    {
       "filename": "MET_Janitza_UMG604-PRO_Generic.csv",
       "path": "Janitza/UMG604-PRO/WebdynSunPM/MET_Janitza_UMG604-PRO_Generic.csv",
       "prefix": "MET",
@@ -2805,6 +2814,24 @@
       "model": "UMG604PRO_COMPLET",
       "registers": 5877,
       "size_bytes": 432404
+    },
+    {
+      "filename": "MET_Janitza_UMG96-PA_Generic.csv",
+      "path": "Janitza/UMG96-PA/WebdynSunPM/MET_Janitza_UMG96-PA_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Janitza",
+      "model": "UMG96-PA",
+      "registers": 34,
+      "size_bytes": 2165
+    },
+    {
+      "filename": "MET_Janitza_UMG96RM_Generic.csv",
+      "path": "Janitza/UMG96RM/WebdynSunPM/MET_Janitza_UMG96RM_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Janitza",
+      "model": "UMG96RM",
+      "registers": 40,
+      "size_bytes": 2554
     },
     {
       "filename": "MET_Janitza_W_Janitza_Generic.csv",
@@ -8569,6 +8596,15 @@
       "size_bytes": 290
     },
     {
+      "filename": "MET_Janitza_UMG104_Generic.csv",
+      "path": "Janitza/UMG104/WebdynSunPM/MET_Janitza_UMG104_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Janitza",
+      "model": "UMG104",
+      "registers": 40,
+      "size_bytes": 2553
+    },
+    {
       "filename": "MET_Janitza_UMG604-PRO_Generic.csv",
       "path": "Janitza/UMG604-PRO/WebdynSunPM/MET_Janitza_UMG604-PRO_Generic.csv",
       "prefix": "MET",
@@ -8594,6 +8630,24 @@
       "model": "UMG604PRO_COMPLET",
       "registers": 5877,
       "size_bytes": 432404
+    },
+    {
+      "filename": "MET_Janitza_UMG96-PA_Generic.csv",
+      "path": "Janitza/UMG96-PA/WebdynSunPM/MET_Janitza_UMG96-PA_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Janitza",
+      "model": "UMG96-PA",
+      "registers": 34,
+      "size_bytes": 2165
+    },
+    {
+      "filename": "MET_Janitza_UMG96RM_Generic.csv",
+      "path": "Janitza/UMG96RM/WebdynSunPM/MET_Janitza_UMG96RM_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Janitza",
+      "model": "UMG96RM",
+      "registers": 40,
+      "size_bytes": 2554
     },
     {
       "filename": "MET_Janitza_W_Janitza_Generic.csv",

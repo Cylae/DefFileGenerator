@@ -25,9 +25,9 @@ sources/
 
 ---
 
-## Archive Summary (384 Indexed Documents)
+## Archive Summary (385 Indexed Documents)
 
-- **Indexed source documents**: `384`
+- **Indexed source documents**: `385`
 - **Manufacturers covered**: `72`
 - **Formats**: PDF, XLSX, XLS, CSV, HTML
 - **Integrity**: 100% SHA-256 verified against `MANIFEST.json`
@@ -219,8 +219,9 @@ sources/
 | **Ingeteam** | Protocol | AAS1100IMB08_I_Protocole Modbus | [AAS1100IMB08_I_Protocole Modbus.pdf](./Ingeteam/AAS1100IMB08_I_Protocole%20Modbus.pdf) | Modbus RTU / TCP (FC 03, 04, 06, 16) | *Manufacturer reference* | `8d4f87e9af7a...` |
 | **Ingeteam** | Protocol | Modbus_Map_Rapid_Fusion_EN | [Modbus_Map_Rapid_Fusion_EN.xlsx](./Ingeteam/Modbus_Map_Rapid_Fusion_EN.xlsx) | Modbus RTU / TCP (FC 03, 04, 06, 16) | *Manufacturer reference* | `d13aae6a3efa...` |
 | **Ingeteam** | Protocol | Protocole_Entrées monitorées-Ingecon Sun Power Max | [Protocole_Entrées monitorées-Ingecon Sun Power Max.pdf](./Ingeteam/Protocole_Entr%C3%A9es%20monitor%C3%A9es-Ingecon%20Sun%20Power%20Max.pdf) | Modbus RTU / TCP (FC 03, 04, 06, 16) | `INV_Ingeteam_Modbus_PowerMax_Generic.csv` | `73fda92bfa7a...` |
-| **Janitza** | Protocol | Janitza-Manual-UMG104-Modbus-address-and-formulary-en | [Janitza-Manual-UMG104-Modbus-address-and-formulary-en.pdf](./Janitza/Janitza-Manual-UMG104-Modbus-address-and-formulary-en.pdf) | Modbus RTU / TCP (FC 03, 04) | *Manufacturer reference* | `eda9a1061136...` |
-| **Janitza** | Protocol | Modbus Adress-list and formulary UMG96RM | [Modbus Adress-list and formulary UMG96RM.pdf](./Janitza/Modbus%20Adress-list%20and%20formulary%20UMG96RM.pdf) | Modbus RTU / TCP (FC 03, 04) | *Manufacturer reference* | `957a88730287...` |
+| **Janitza** | Protocol | Janitza-Manual-UMG104-Modbus-address-and-formulary-en | [Janitza-Manual-UMG104-Modbus-address-and-formulary-en.pdf](./Janitza/Janitza-Manual-UMG104-Modbus-address-and-formulary-en.pdf) | Modbus RTU / TCP (FC 03, 04) | `MET_Janitza_UMG104_Generic.csv` | `eda9a1061136...` |
+| **Janitza** | Protocol | Janitza_UMG96-PA_Modbus_Address_List | [Janitza_UMG96-PA_Modbus_Address_List.pdf](./Janitza/Janitza_UMG96-PA_Modbus_Address_List.pdf) | Modbus RTU / TCP (FC 03, 04) | `MET_Janitza_UMG96-PA_Generic.csv`<br>`MET_Janitza_UMG96RM_Generic.csv` | `42bce9f68af4...` |
+| **Janitza** | Protocol | Modbus Adress-list and formulary UMG96RM | [Modbus Adress-list and formulary UMG96RM.pdf](./Janitza/Modbus%20Adress-list%20and%20formulary%20UMG96RM.pdf) | Modbus RTU / TCP (FC 03, 04) | `MET_Janitza_UMG96RM_Generic.csv` | `957a88730287...` |
 | **Janitza** | Protocol | UMG604_PRO_Modbus_adresses_02_2026 | [UMG604_PRO_Modbus_adresses_02_2026.pdf](./Janitza/UMG604_PRO_Modbus_adresses_02_2026.pdf) | Modbus RTU / TCP (FC 03, 04) | `MET_Janitza_UMG604-PRO_Generic.csv`<br>`MET_Janitza_UMG604PRO_COMPLET_Generic.csv`<br>`MET_Janitza_UMG604_Generic.csv` | `2c88c28fbd88...` |
 | **Janitza** | Protocol | UMG604_PRO_Modbus_adresses_07_2025 | [UMG604_PRO_Modbus_adresses_07_2025.pdf](./Janitza/UMG604_PRO_Modbus_adresses_07_2025.pdf) | Modbus RTU / TCP (FC 03, 04) | `MET_Janitza_UMG604-PRO_Generic.csv`<br>`MET_Janitza_UMG604PRO_COMPLET_Generic.csv`<br>`MET_Janitza_UMG604_Generic.csv` | `568e2cd93494...` |
 | **Janitza** | Protocol | janitza-bhb-umg604pro-en | [janitza-bhb-umg604pro-en.pdf](./Janitza/janitza-bhb-umg604pro-en.pdf) | Modbus RTU / TCP (FC 03, 04) | `MET_Janitza_UMG604-PRO_Generic.csv`<br>`MET_Janitza_UMG604PRO_COMPLET_Generic.csv`<br>`MET_Janitza_UMG604_Generic.csv` | `02273a51b868...` |
