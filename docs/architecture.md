@@ -26,7 +26,7 @@ The diagram shows the maintenance workflow. CLI generators and manufacturer engi
 | WebdynSun companion generation and structural checks | `DefFileGenerator/webdynsun_ini.py` |
 | SunSpec PICS relevance evaluation and generation | `DefFileGenerator/sunspec/` |
 | Modbus discovery, retrieval and offline export | `DefFileGenerator/discovery/` and the `discover` CLI command |
-| Catalog validation, consolidation and maintenance | `DefFileGenerator/production_governor.py`, `DefFileGenerator/range_consolidator.py` and `scripts/` |
+| Catalog search, provenance, verification & INI sync | `DefFileGenerator/catalog_service.py` (shared canonical core behind `deffilegen catalog {search,verify,regenerate-ini}` and `/api/catalog/{search,verify}`), `DefFileGenerator/production_governor.py`, `DefFileGenerator/range_consolidator.py` and `scripts/` |
 | Autonomous Builder <-> Challenger governance | [`.autonomy/CHALLENGE_PROTOCOL.md`](../.autonomy/CHALLENGE_PROTOCOL.md), [`.autonomy/gatekeeper_main.py`](../.autonomy/gatekeeper_main.py), [`.autonomy/challenge_ledger.json`](../.autonomy/challenge_ledger.json) and [agent specs](../.autonomy/agents/roles.md) |
 | Content hashes and version history | `DefFileGenerator/versioning.py` for range ledgers and `DefFileGenerator/version_manager.py` for snapshots |
 

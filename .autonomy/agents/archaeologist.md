@@ -21,7 +21,7 @@
 
 1. **Input & Boundary Gatekeeping**: Verify every reported count, path, and entry point is backed by observed file/command output.
 2. **Identity & Path Containment**: Verify `project_layout.py` containment and read-only `\\WDN-FILES.WEBDYN.COM` boundaries.
-3. **Protocol, Numeric & Encoding Precision**: Verify catalog counts (`646` pairs, `148` manufacturers, `385` manifest docs) match disk truth.
+3. **Protocol, Numeric & Encoding Precision**: Verify catalog counts (`648` pairs, `148` manufacturers, `387` manifest docs) match disk truth.
 4. **Honest Outcomes & Side-Effect Isolation**: Ensure read-only reconnaissance emits zero working-tree mutations.
 5. **Resource Bounds & Concurrency/Atomicity**: Verify inventory scans prune `sources/` via `DefFileGenerator/io_utils.py` (`iter_definition_csvs`) to prevent traversal stalls.
 6. **Packaging, Docs & Regression Falsifiability**: Cross-check discovered modules against `DefFileGenerator.spec` and `tests/test_project_layout.py`.

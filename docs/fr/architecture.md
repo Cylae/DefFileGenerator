@@ -22,7 +22,7 @@ DefFileGenerator transforme une table de registres Modbus en une définition CSV
 | Attribution des tags et règles par constructeur | [Connaissances](../../DefFileGenerator/knowledge_miner.py), [socle constructeur](../../DefFileGenerator/vendors/_base.py) (`BaseVendorDefinitionsEngine`, `ModbusRegisterDef`, écriture atomique), [modules constructeurs](../../DefFileGenerator/vendors/) |
 | Requêtes et variables Classic | [Convertisseur INI](../../DefFileGenerator/webdynsun_ini.py) |
 | Évaluation des profils et lecture des classeurs PICS | [SunSpec](../../DefFileGenerator/sunspec/) |
-| Contrôle du catalogue et consolidation par gamme | [Règles de production](../../DefFileGenerator/production_governor.py), [consolidation](../../DefFileGenerator/range_consolidator.py) |
+| Contrôle, recherche, provenance et synchronisation du catalogue | [Service catalogue canonique](../../DefFileGenerator/catalog_service.py) (`deffilegen catalog` et `/api/catalog/*`), [Règles de production](../../DefFileGenerator/production_governor.py), [consolidation](../../DefFileGenerator/range_consolidator.py) |
 | Gouvernance Builder <-> Challenger | [Protocole](../../.autonomy/CHALLENGE_PROTOCOL.md), [registres](../../.autonomy/challenge_ledger.json), [gatekeeper](../../.autonomy/gatekeeper_main.py) et [rôles](../../.autonomy/agents/roles.md) |
 | Résolution des chemins et versions | [Arborescence](../../DefFileGenerator/project_layout.py), [registres de versions](../../DefFileGenerator/versioning.py), [instantanés](../../DefFileGenerator/version_manager.py) |
 
@@ -36,6 +36,6 @@ Les commandes `deffilegen commit`, `history`, `diff` et `restore` gèrent les in
 
 ## Vérification avant diffusion
 
-Exécuter `python scripts/validate_production.py` (`646 / 646` couples CSV/INI sur `148` fabricants) ainsi que `python scripts/dev_actions.py governance-audit` et `python scripts/dev_actions.py docs-audit`. Le contrôle porte sur l’encodage, les fins de ligne, les onze colonnes, l’indexation et la cohérence des champs, ainsi que sur les compagnons INI, les versions et le plancher de couverture des branches à `75 %`. Classic regroupe les lectures contiguës jusqu’à 32 unités. Une valeur individuelle peut demander davantage. La requête reste limitée à 125 unités et sa dernière adresse ne peut dépasser 65 535.
+Exécuter `python scripts/validate_production.py` (`648 / 648` couples CSV/INI sur `148` fabricants) et `deffilegen catalog verify`, ainsi que `python scripts/dev_actions.py governance-audit` et `python scripts/dev_actions.py docs-audit`. Le contrôle porte sur l’encodage, les fins de ligne, les onze colonnes, l’indexation et la cohérence des champs, ainsi que sur les compagnons INI, les versions et le plancher de couverture des branches à `75 %`. Classic regroupe les lectures contiguës jusqu’à 32 unités. Une valeur individuelle peut demander davantage. La requête reste limitée à 125 unités et sa dernière adresse ne peut dépasser 65 535.
 
 Examiner les lignes omises pendant la conversion Classic. Le mode de découpage 64 bits représente une valeur par deux moitiés de 32 bits. Le consommateur doit les recomposer selon le type et l’ordre des mots. Vérifier également l’unité, le facteur et la base d’adressage sur le modèle réel avant diffusion. Les essais de boucle locale vérifient les échanges avec un simulateur.

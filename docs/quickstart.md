@@ -83,6 +83,15 @@ deffilegen report production/ -o AUDIT_REPORT.md --json metrics.json
 # Train the knowledge base from a directory of definition files
 deffilegen train --dir production/ --summary --export-json knowledge.json
 
+# Search the production catalog with source provenance (or --json)
+deffilegen catalog search --manufacturer Siemens --prefix MET
+
+# Verify all 5 Pillars + WebdynSun Classic INI byte-parity across production/
+deffilegen catalog verify
+
+# Dry-run check or deterministically regenerate all companion Classic .ini files
+deffilegen catalog regenerate-ini --check
+
 ```
 
 ## Equipment lookup and manual evidence

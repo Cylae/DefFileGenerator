@@ -24,7 +24,7 @@
 3. **Protocol, Numeric & Encoding Precision**: Guarantee UTF-8 without BOM, CRLF line endings, exact `Decimal` conversion in `.ini` tables, and canonical SunPM tags.
 4. **Honest Outcomes & Side-Effect Isolation**: Never replace an existing `.csv` or `.ini` when strict validation fails; never emit `CMD_*` with `Action=4` in `production/`.
 5. **Resource Bounds & Concurrency/Atomicity**: Enforce 125-unit Classic request count ceiling, bounded overlap diagnostics, and atomic file replacement.
-6. **Packaging, Docs & Regression Falsifiability**: Prove `646/646` production 5-Pillar compliance and end-to-end wire decoding via `virtual-lab`.
+6. **Packaging, Docs & Regression Falsifiability**: Prove `648/648` production 5-Pillar compliance and end-to-end wire decoding via `virtual-lab`.
 
 ## Veto & Escalation Rules
 
