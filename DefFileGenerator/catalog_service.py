@@ -42,11 +42,51 @@ def _normalize_key(text: str) -> str:
     return _NORM_RE.sub("", text.strip().casefold())
 
 
+def _companion(csv_path: Path) -> tuple[Path, str | None]:
+    """Resolve legacy layouts or a hash-pinned, read-only supplementary mapping."""
+    folder = csv_path.parent
+    if folder.name.casefold() == "webdynsunpm":
+        return folder.parent / "WebdynSun" / f"{csv_path.stem}.ini", None
+    index = folder / "definitions.index.json"
+    if not index.exists() and not index.is_symlink():
+        return csv_path.with_suffix(".ini"), None
+    if index.is_symlink() or not index.is_file() or index.stat().st_size > _MAX_MANIFEST_BYTES:
+        raise ValueError("Invalid catalog index")
+    try:
+        payload = json.loads(index.read_bytes())
+    except (ValueError, RecursionError) as exc:
+        raise ValueError("Unreadable catalog index") from exc
+    if not isinstance(payload, dict) or not isinstance(payload.get("models"), list):
+        raise ValueError("Invalid model list")
+    source = payload.get("source")
+    if not isinstance(source, str) or not re.fullmatch(r"https://[A-Za-z0-9.-]+/[^\s]+", source):
+        raise ValueError("Invalid source URL")
+    matches = [
+        item["files"]
+        for item in payload["models"]
+        if isinstance(item, dict)
+        and isinstance(item.get("files"), dict)
+        and csv_path.name in item["files"]
+    ]
+    if len(matches) != 1 or len(matches[0]) != 2:
+        raise ValueError("Missing or ambiguous indexed pair")
+    files = matches[0]
+    name = next(key for key in files if key != csv_path.name)
+    if not re.fullmatch(r"(?:SEN|MET|INV|BAT|COM|OTH)_[A-Za-z0-9_.-]+[.]ini", name):
+        raise ValueError("Invalid indexed INI filename")
+    ini = folder / name
+    for path in (csv_path, ini):
+        if path.is_symlink() or not path.is_file() or path.resolve().parent != folder.resolve():
+            raise ValueError(f"Missing or unsafe indexed file: {path.name}")
+        with path.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != files[path.name]:
+                raise ValueError(f"Indexed digest mismatch: {path.name}")
+    return ini, source
+
+
 def resolve_companion_ini_path(csv_path: Path) -> Path:
-    """Resolve the paired WebdynSun Classic `.ini` path for a SunPM `.csv` file."""
-    if csv_path.parent.name.casefold() == "webdynsunpm":
-        return csv_path.parent.parent / "WebdynSun" / f"{csv_path.stem}.ini"
-    return csv_path.with_suffix(".ini")
+    """Resolve the paired WebdynSun Classic definition."""
+    return _companion(csv_path)[0]
 
 
 def _read_csv_header_and_count(csv_path: Path) -> tuple[list[str], int]:
@@ -377,7 +417,7 @@ def search_catalog(
             if query_cf not in haystack:
                 continue
 
-        ini_path = resolve_companion_ini_path(csv_path)
+        ini_path, indexed_source = _companion(csv_path)
         has_ini = ini_path.is_file()
         ini_rel: str | None = None
         if has_ini:
@@ -411,7 +451,7 @@ def search_catalog(
                 has_ini=has_ini,
                 registers=reg_count,
                 size_kb=size_kb,
-                source_documents=src_docs,
+                source_documents=(indexed_source,) if indexed_source else src_docs,
             )
         )
 
@@ -453,6 +493,12 @@ def verify_catalog(
             strict_crlf=strict_crlf,
             generator=generator,
         )
+        try:
+            ini_path = resolve_companion_ini_path(csv_path)
+        except (ValueError, OSError) as exc:
+            invalid_csvs += 1
+            issues.append(CatalogVerifyIssue(rel_csv, tuple(pillar_issues) + (str(exc),), ()))
+            continue
         if csv_ok:
             valid_csvs += 1
         else:
@@ -460,7 +506,6 @@ def verify_catalog(
 
         ini_issues: list[str] = []
         if check_ini_parity:
-            ini_path = resolve_companion_ini_path(csv_path)
             if not ini_path.is_file():
                 missing_inis += 1
                 ini_issues.append(f"Missing companion INI: {ini_path.name}")
@@ -535,7 +580,12 @@ def regenerate_catalog_inis(
 
     for csv_path in csv_files:
         rel_csv = csv_path.relative_to(resolved_dir).as_posix()
-        ini_path = resolve_companion_ini_path(csv_path)
+        try:
+            ini_path, indexed_source = _companion(csv_path)
+        except (ValueError, OSError) as exc:
+            errors += 1
+            error_files.append(f"{rel_csv}: {exc}")
+            continue
         expected_bytes, render_errs = _expected_ini_bytes(csv_path)
         if render_errs or expected_bytes is None:
             errors += 1
@@ -565,9 +615,19 @@ def regenerate_catalog_inis(
             changed_files.append(ini_rel)
             continue
 
+        if indexed_source:
+            errors += 1
+            error_files.append(f"{rel_csv}: regenerate the indexed set from its source")
+            continue
         try:
             ini_path.parent.mkdir(parents=True, exist_ok=True)
-            convert_sunpm_csv_to_webdynsun_ini(csv_path, ini_path, split_64bit=False)
+            ok, conversion_errors = convert_sunpm_csv_to_webdynsun_ini(
+                csv_path, ini_path, split_64bit=False
+            )
+            if not ok:
+                errors += 1
+                error_files.append(f"{rel_csv}: {conversion_errors}")
+                continue
         except Exception as exc:
             errors += 1
             error_files.append(f"{rel_csv}: {exc}")

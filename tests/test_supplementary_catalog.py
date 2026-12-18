@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1] / "catalog"
 @pytest.mark.parametrize(("vendor", "count"), [("Gill", 19), ("IMT", 5)])
 def test_supplementary_catalog(vendor: str, count: int, tmp_path: Path) -> None:
     root = ROOT / vendor
-    index = json.loads((root / "index.json").read_text(encoding="utf-8"))
+    index = json.loads((root / "definitions.index.json").read_text(encoding="utf-8"))
     models = index["models"]
     assert len(models) == len({item["model"] for item in models}) == count
     referenced = set()
@@ -68,3 +68,71 @@ def check_gill(csv: Path, ini: Path, model: str, firmware: str) -> None:
         assert 1 <= size <= 32
         actual.extend(range(start, start + size))
     assert actual == words
+
+
+def test_shared_ini_resolution() -> None:
+    from DefFileGenerator.catalog_service import (
+        regenerate_catalog_inis,
+        search_catalog,
+        verify_catalog,
+    )
+
+    result = verify_catalog(ROOT)
+    assert result.passed and result.total_csvs == 24
+    entries = search_catalog(ROOT).entries
+    assert len(entries) == 24
+    assert all(entry.has_ini and entry.source_documents for entry in entries)
+    assert regenerate_catalog_inis(ROOT, check_only=True).up_to_date == 24
+
+
+@pytest.mark.parametrize("name", ["../outside.ini", "C:outside.ini", "outside.ini", "NUL.ini"])
+def test_invalid_index_cannot_redirect_regeneration(tmp_path: Path, name: str) -> None:
+    from DefFileGenerator.catalog_service import regenerate_catalog_inis, verify_catalog
+
+    root = tmp_path / "vendor"
+    root.mkdir()
+    original = next((ROOT / "IMT").glob("*T_Tm*.csv"))
+    (root / original.name).write_bytes(original.read_bytes())
+    index = json.loads((ROOT / "IMT/definitions.index.json").read_text(encoding="utf-8"))
+    item = next(m for m in index["models"] if original.name in m["files"])
+    item["files"] = {original.name: item["files"][original.name], name: "0" * 64}
+    (root / "definitions.index.json").write_text(json.dumps(index), encoding="utf-8")
+    assert not verify_catalog(root).passed
+    assert regenerate_catalog_inis(root).errors == 1
+    assert not list(tmp_path.rglob("*.ini"))
+
+
+def test_indexed_stale_alias_cannot_overwrite_shared_ini(tmp_path: Path) -> None:
+    from DefFileGenerator.catalog_service import regenerate_catalog_inis, verify_catalog
+
+    source = ROOT / "IMT"
+    index = json.loads((source / "definitions.index.json").read_text(encoding="utf-8"))
+    item = index["models"][0]
+    csv, _ = item["files"]
+    _, ini = index["models"][1]["files"]
+    for name in (csv, ini):
+        (tmp_path / name).write_bytes((source / name).read_bytes())
+    original = (tmp_path / ini).read_bytes()
+    item["files"] = {csv: item["files"][csv], ini: hashlib.sha256(original).hexdigest()}
+    (tmp_path / "definitions.index.json").write_text(json.dumps(index), encoding="utf-8")
+    assert verify_catalog(tmp_path).stale_inis == 1
+    assert regenerate_catalog_inis(tmp_path).errors == 1
+    assert (tmp_path / ini).read_bytes() == original
+
+
+def test_failed_classic_conversion_is_not_an_update(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from DefFileGenerator import catalog_service
+
+    original = next((ROOT / "IMT").glob("*.csv"))
+    (tmp_path / original.name).write_bytes(original.read_bytes())
+    (tmp_path / "index.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(
+        catalog_service,
+        "convert_sunpm_csv_to_webdynsun_ini",
+        lambda *args, **kwargs: (False, ["failed write"]),
+    )
+    result = catalog_service.regenerate_catalog_inis(tmp_path)
+    assert result.updated == 0 and result.errors == 1
+    assert "failed write" in result.error_files[0]

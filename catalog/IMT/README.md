@@ -2,7 +2,7 @@
 
 Match the serial prefix before importing a definition. These files use read-only FC04 and zero-based addresses. The measurement table on page 1 and active registers on page 5 of the [January 2026 instruction sheet](https://imt-technology.com/fileadmin/docs/en/products/Si-RS485_Modbus_SPEC_EN.pdf) apply. Page 2 lists compatibility registers that are deliberately excluded. Unsupported optional channels can return zero.
 
-The 2T and T-Tm models share a Classic mapping. See the [index](index.json) for file and source hashes.
+The 2T and T-Tm models share a Classic mapping. See the [index](definitions.index.json) for file and source hashes.
 
 | Serial prefix | Model | Active addresses | WebdynSunPM | WebdynSun |
 |---|---|---|---|---|

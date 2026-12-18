@@ -2,7 +2,7 @@
 
 Use the factory Modbus table for the exact GPS option and firmware shown below, serial number 24260001 onwards. A custom MetSet layout requires a separate definition. Directions and GPS coordinates use degrees. The Classic file is shared when mappings are identical.
 
-[Gill manual, issue 14](https://gillinstruments.com/wp-content/uploads/2026/10/1957-ps-021-maximet-manual-iss14.pdf) covers applicability on page 1, coordinates on pages 58 and 113, FC03 and high word first on pages 119–124, and default tables in Appendix F. See the [index](index.json) for SHA-256 hashes.
+[Gill manual, issue 14](https://gillinstruments.com/wp-content/uploads/2026/10/1957-ps-021-maximet-manual-iss14.pdf) covers applicability on page 1, coordinates on pages 58 and 113, FC03 and high word first on pages 119–124, and default tables in Appendix F. See the [index](definitions.index.json) for SHA-256 hashes.
 
 | Model | Firmware | Page | WebdynSunPM | WebdynSun |
 |---|---|---|---|---|

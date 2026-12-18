@@ -10,7 +10,7 @@ from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini, v
 
 def test_imt_active_channels(tmp_path: Path) -> None:
     root = Path(__file__).resolve().parents[1] / "catalog" / "IMT"
-    index = json.loads((root / "index.json").read_text(encoding="utf-8"))
+    index = json.loads((root / "definitions.index.json").read_text(encoding="utf-8"))
     expected = {
         "T": [0, 7],
         "2T": [0, 7, 8],
