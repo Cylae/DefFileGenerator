@@ -488,3 +488,26 @@ def test_security_hardening_version_filename_duplicates_and_discovery_origin() -
             headers={"Origin": "https://evil.example"},
         )
         assert cross_origin.status_code == 403
+
+
+def test_editor_preserves_forced_write_header(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(web_app_module, "__file__", str(tmp_path / "web/app.py"))
+    definition = tmp_path / "production/MET_Lab_Test.csv"
+    definition.parent.mkdir()
+    content = b"Modbus;Meter;Lab;Test;3;;;;;;\r\n1;3;0;U16;;Signal;;1.000000;0.000000;V;4\r\n"
+    definition.write_bytes(content)
+    with TestClient(app) as client:
+        inspected = client.get("/api/library/MET_Lab_Test.csv/inspect").json()
+        assert inspected["header"]["forced_write"] == "3"
+        payload = dict(
+            inspected["header"],
+            filename=definition.name,
+            registers=inspected["registers"],
+            auto_tag=False,
+        )
+        response = client.post("/api/definition/revalidate", json=payload)
+        assert response.status_code == 200
+        assert response.json()["csv_content"].encode() == content
+    assert definition.read_bytes() == content

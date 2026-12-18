@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, StrictFloat, StrictInt
+
+LibrarySource = Literal["production", "definitions", "supplementary"]
 
 
 class HealthResponse(BaseModel):
@@ -106,6 +108,7 @@ class RegisterEditItem(BaseModel):
 
 class RevalidateDefinitionRequest(BaseModel):
     filename: str
+    forced_write: str = ""
     protocol: str = "Modbus"
     category: str = "Inverter"
     manufacturer: str = "Vendor"

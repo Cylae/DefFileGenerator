@@ -237,6 +237,8 @@ class TestWebCatalogCaching:
         fallback_items = client.get("/api/library?source=production").json()
         assert [item["filename"] for item in fallback_items] == ["MET_VendorD_M2.csv"]
         assert fallback_items[0]["source"] == "definitions"
+        strict = client.get("/api/library?source=production&strict_source=true")
+        assert strict.status_code == 200 and strict.json() == []
 
     @pytest.mark.parametrize(
         "raw_filename",

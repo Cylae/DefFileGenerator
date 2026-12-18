@@ -219,3 +219,40 @@ def test_companion_ini_detects_omitted_64bit_registers_and_missing_ini(
     assert bundle_resp.status_code == 200
     with zipfile.ZipFile(io.BytesIO(bundle_resp.content), "r") as zf:
         assert zf.namelist() == ["WebdynSunPM/INV_VendorB_Solo.csv"]
+
+
+def test_supplementary_library_end_to_end() -> None:
+    params = {"source": "supplementary"}
+    entries = client.get("/api/library", params={**params, "q": "GMX552_GPS"}).json()
+    assert len(entries) == 1
+    item = entries[0]
+    assert item["source"] == "supplementary"
+    params["relative_path"] = item["relative_path"]
+    url = "/api/library/" + item["filename"]
+    csv = client.get(url, params=params)
+    assert csv.status_code == 200
+    assert client.get(url + "/inspect", params=params).json()["register_count"] == item["registers"]
+    ini = client.get(url + "/companion-ini", params=params).json()
+    assert ini["verified"] and "GMX500_GPS" in ini["ini_filename"]
+    with zipfile.ZipFile(io.BytesIO(client.get(url + "/bundle", params=params).content)) as bundle:
+        assert bundle.read("WebdynSunPM/" + item["filename"]) == csv.content
+        assert bundle.read("WebdynSun/" + ini["ini_filename"]).startswith(b"Modbus_RequestsTables")
+    assert client.get(url, params={**params, "source": "production"}).status_code == 404
+    assert client.get("/api/library?source=unknown").status_code == 422
+    assert client.get("/api/catalog/verify?source=supplementary").json()["passed"]
+    assert client.get("/api/catalog/search?source=supplementary").json()["matched_count"] == 24
+
+
+def test_supplementary_drift_blocks_downloads(tmp_path: Path, monkeypatch) -> None:
+    import shutil
+
+    root = tmp_path / "catalog" / "IMT"
+    shutil.copytree(Path(__file__).resolve().parents[1] / "catalog" / "IMT", root)
+    monkeypatch.setattr(web_app, "_library_layout", lambda: ProjectLayout(tmp_path))
+    csv = next(root.glob("*T_Tm*.csv"))
+    params = {"source": "supplementary", "relative_path": "IMT/" + csv.name}
+    url = "/api/library/" + csv.name
+    assert client.get(url, params=params).status_code == 200
+    next(root.glob("*_2T_MB_*.ini")).write_bytes(b"stale")
+    for suffix in ("", "/inspect", "/bundle", "/companion-ini"):
+        assert client.get(url + suffix, params=params).status_code == 409
