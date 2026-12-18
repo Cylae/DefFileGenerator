@@ -32,3 +32,6 @@ production/**/*.ini text eol=crlf
 sources/** -text
 sources/MANIFEST.json text eol=lf
 sources/README.md text eol=lf
+
+catalog/**/*.csv text eol=crlf
+catalog/**/*.ini text eol=crlf

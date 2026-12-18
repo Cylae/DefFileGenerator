@@ -1,0 +1,3 @@
+Modbus;Sensor;IMT;Si_RS485TC_T_MB;;;;;;;
+1;4;0;U16;;Irradiance;irradiance;0.100000;0.000000;W/m2;4
+2;4;7;I16;;Cell Temperature;cell_temperature;0.100000;0.000000;°C;4
