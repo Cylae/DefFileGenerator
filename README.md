@@ -1,5 +1,7 @@
 # WebdynSunPM DefFileGenerator & Documentation Parser
 
+[Supplementary catalog](catalog/README.md) provides 24 verified Gill and IMT configurations with firmware requirements and direct CSV and INI links.
+
 [Français](README.fr.md) · [English and French manuals](docs/index.md) · [Catalog audit](docs/catalog-audit.md)
 
 <p align="center">
