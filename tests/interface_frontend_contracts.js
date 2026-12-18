@@ -283,6 +283,24 @@ async function main() {
     await new Promise(r => setImmediate(r));
     assert.equal(app.copied.includes('repaired_csv_content'), true);
 
+    for (const [action, remove, result] of [
+        ['tagProcessBtn', 'tagRemoveFileBtn', 'tagResultsSection'],
+        ['auditPillarsBtn', 'auditRemoveFileBtn', 'pillarsResultsSection'],
+        ['auditProcessBtn', 'auditRemoveFileBtn', 'auditResultsSection'],
+    ]) {
+        if (action.startsWith('audit')) {
+            app.element('auditFileInput').fire('change', { target: { files: [{name:'pending.csv', size:20}] } });
+        }
+        let finish;
+        app.context.fetch = () => new Promise(resolve => { finish = resolve; });
+        const pending = app.element(action).fire('click');
+        app.element(remove).fire('click');
+        finish(response({success: true, is_valid: true, csv_content: 'obsolete'}));
+        await pending;
+        assert.equal(app.element(result).classList.contains('hidden'), true);
+        assert.equal(app.element(action).disabled, true);
+    }
+
     // 5. Equipment Library Flow (Tab 4)
     const sampleLibrary = [
         { filename: 'INV_Huawei_SUN2000.csv', category: 'Inverter', manufacturer: 'Huawei', model: 'SUN2000', size_kb: 12.5, pillars_valid: false },
@@ -304,6 +322,18 @@ async function main() {
     assert.equal(app.element('libraryTableBody').children.length, 1);
     const pinnedUrl = '/api/library/MET_ABB_B23.csv?source=definitions&relative_path=ABB%2FB23%2FWebdynSunPM%2FMET_ABB_B23.csv';
     assert.ok(app.element('libraryTableBody').children[0].innerHTML.includes(pinnedUrl.replace('&', '&amp;')));
+
+    assert.equal(app.element('libraryCountBadge').textContent, '1 model');
+    let completeSlow;
+    app.context.fetch = () => new Promise(resolve => { completeSlow = resolve; });
+    app.element('sourceProductionBtn').fire('click');
+    app.context.fetch = async () => response(sampleLibrary);
+    app.element('sourceSupplementaryBtn').fire('click');
+    await new Promise(r => setImmediate(r));
+    completeSlow(response([]));
+    await new Promise(r => setImmediate(r));
+    assert.equal(app.element('libraryTableBody').children.length, 1);
+    assert.equal(app.element('libraryCountBadge').textContent, '1 model');
 
     let inspectedUrl;
     app.context.fetch = async url => {
@@ -437,7 +467,7 @@ async function main() {
         size_kb: 1.5,
         register_count: 3,
         pillars_valid: true,
-        header: { protocol: 'Modbus' },
+        header: { protocol: 'Modbus', forced_write: '3' },
         registers: [
             { index: 1, reg_type: '3', address: 0, data_type: 'U16', operation: '', name: 'ZeroAddressReg', tag: 'V_AC', factor: 0, offset: 0, unit: 'V', action: 4 },
             { index: 2, reg_type: '3', address: 40001, data_type: 'U16', operation: '', name: 'TargetReg', tag: 'P_AC', factor: '1.000000', offset: '0.000000', unit: 'W', action: '4' },
@@ -485,12 +515,22 @@ async function main() {
         });
     };
     await app.element('inspectSaveBtn').fire('click');
+    assert.equal(savedRevalidateBody.forced_write, '3');
     assert.equal(savedRevalidateBody.registers.length, 3);
     assert.equal(savedRevalidateBody.registers[0].address, 0);
     assert.equal(savedRevalidateBody.registers[0].name, 'ZeroAddressReg');
     assert.equal(savedRevalidateBody.registers[1].name, 'TargetRegEdited');
     assert.equal(savedRevalidateBody.registers[2].name, 'TailReg');
     assert.deepEqual(savedRevalidateBody.registers.map(r => r.index), [1, 2, 3]);
+
+    let finishSave;
+    app.context.fetch = () => new Promise(resolve => { finishSave = resolve; });
+    const slowSave = app.element('inspectSaveBtn').fire('click');
+    filteredRow.fire('input', {target: {name: 'name', value: 'Newer edit'}});
+    finishSave(response({is_valid: true, csv_content: 'obsolete'}));
+    await slowSave;
+    assert.equal(app.element('inspectDownloadLink').classList.contains('hidden'), true);
+    assert.equal(app.element('inspectCopyBtn').disabled, true);
 
     // Also verify > 1000 registers are not truncated on Save
     const largeRegs = Array.from({ length: 1005 }, (_, i) => ({
@@ -611,6 +651,17 @@ async function main() {
     await app.element('sunspecTargetsList').children[0].querySelector('.gen-target-btn').fire('click');
     assert.equal(sunspecGenPayloads[2].mppt_ports, 4);
 
+    const beforeStaleTarget = app.blobs.length;
+    const targetButton = app.element('sunspecTargetsList').children[0].querySelector('.gen-target-btn');
+    let completeGeneration;
+    app.context.fetch = () => new Promise(resolve => { completeGeneration = resolve; });
+    const pendingGeneration = targetButton.fire('click');
+    app.element('sunspecQueryInput').fire('input');
+    completeGeneration(response({ success: true, filename: 'old.csv', csv_content: 'old' }));
+    await pendingGeneration;
+    assert.equal(app.blobs.length, beforeStaleTarget);
+    assert.equal(app.element('sunspecResultsSection').classList.contains('hidden'), true);
+
     // 9. Inspector Companion .ini, Wiring Viewer, Paired ZIP Link & Stale-Response Guard
     app.context.fetch = async url => {
         if (url.includes('/inspect')) {
@@ -704,4 +755,8 @@ async function main() {
     assert.equal(app.element('wiringZoomImg').src, '/api/wiring/image/range/Shelly__Pro_3EM.png');
 }
 
-main().catch(error => { console.error(error); process.exitCode = 1; });
+const timeout = setTimeout(() => {
+    console.error('Frontend contracts did not finish');
+    process.exitCode = 1;
+}, 30000);
+main().catch(error => { console.error(error); process.exitCode = 1; }).finally(() => clearTimeout(timeout));
