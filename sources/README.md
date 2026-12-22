@@ -25,9 +25,9 @@ sources/
 
 ---
 
-## Archive Summary (388 Indexed Documents)
+## Archive Summary (390 Indexed Documents)
 
-- **Indexed source documents**: `388`
+- **Indexed source documents**: `390`
 - **Manufacturers covered**: `73`
 - **Formats**: PDF, XLSX, XLS, CSV, HTML
 - **Integrity**: 100% SHA-256 verified against `MANIFEST.json`
@@ -102,6 +102,8 @@ sources/
 | **Dyness** | Battery | DH Series | [Dyness_DH_Series_Modbus_Protocol_V2.2.csv](./Dyness/Dyness_DH_Series_Modbus_Protocol_V2.2.csv) | Modbus RTU / TCP (FC 03, 04, 06, 16) | `BAT_Dyness_DH_Series_Generic.csv` | `5c477cfbe800...` |
 | **Dyness** | Protocol | Dyness_DH_Series_Modbus_Protocol_V2.2 | [Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx](./Dyness/Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx) | Modbus RTU / TCP (FC 03, 04, 06, 16) | `BAT_Dyness_DH_Series_Generic.csv` | `9055623d77da...` |
 | **Eastron** | Protocol | Eastron_SDM120_Modbus_Protocol_V2.4 | [Eastron_SDM120_Modbus_Protocol_V2.4.pdf](./Eastron/Eastron_SDM120_Modbus_Protocol_V2.4.pdf) | Modbus RTU / TCP | `MET_Eastron_SDM120_Modbus_Generic.csv` | `9353b6813b2d...` |
+| **Eastron** | Protocol | Eastron_SDM230_Modbus_Protocol | [Eastron_SDM230_Modbus_Protocol.pdf](./Eastron/Eastron_SDM230_Modbus_Protocol.pdf) | Modbus RTU / TCP | `MET_Eastron_SDM230_Modbus_Generic.csv` | `054df0b07ea3...` |
+| **Eastron** | Protocol | Eastron_SDM72D_M_Modbus_Protocol | [Eastron_SDM72D_M_Modbus_Protocol.pdf](./Eastron/Eastron_SDM72D_M_Modbus_Protocol.pdf) | Modbus RTU / TCP | `MET_Eastron_SDM72D_M_Generic.csv` | `1b4c18526485...` |
 | **Efacec** | Protocol | Exemplo de Mapeamento PV500 Reflexos | [Exemplo de Mapeamento PV500 Reflexos.xlsx](./Efacec/Exemplo%20de%20Mapeamento%20PV500%20Reflexos.xlsx) | Modbus RTU / TCP | `OTH_Efacec_Exemplo_de_Generic.csv`<br>`OTH_Efacec_ntu-pv500.mbmap-0.2.3_Generic.csv` | `248a6311d184...` |
 | **Efacec** | Protocol | PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028 | [PV250HE_PV375HE_PV500HE -  Communication Protocol_Mod. ESER 100-10-09_20101028.pdf](./Efacec/PV250HE_PV375HE_PV500HE%20-%20%20Communication%20Protocol_Mod.%20ESER%20100-10-09_20101028.pdf) | Modbus RTU / TCP | `INV_Efacec_PV250HE_PV375HE_Generic.csv` | `aee8b1719909...` |
 | **Efacec** | Protocol | PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08 | [PV250HE_PV375HE_PV500HE_Operating Manual_Mod. ESER 99-10-08.pdf](./Efacec/PV250HE_PV375HE_PV500HE_Operating%20Manual_Mod.%20ESER%2099-10-08.pdf) | Modbus RTU / TCP | `INV_Efacec_PV250HE_PV375HE_Generic.csv` | `070c0019afda...` |

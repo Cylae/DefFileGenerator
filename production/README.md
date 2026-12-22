@@ -2,7 +2,7 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **648 definition files** (`WebdynSunPM/*.csv`), **648 `.ini` companions** (`WebdynSun/*.ini`), across **148 manufacturers**.
+Contains **651 definition files** (`WebdynSunPM/*.csv`), **651 `.ini` companions** (`WebdynSun/*.ini`), across **148 manufacturers**.
 
 ## Prefix Breakdown
 
@@ -11,7 +11,7 @@ Contains **648 definition files** (`WebdynSunPM/*.csv`), **648 `.ini` companions
 | `BAT_` | Battery | 24 | 12,558 | 2,592 |
 | `COM_` | Logger / Gateway | 18 | 10,751 | 2,134 |
 | `INV_` | Inverter | 312 | 98,668 | 11,980 |
-| `MET_` | Meter | 154 | 26,033 | 2,764 |
+| `MET_` | Meter | 157 | 26,139 | 2,870 |
 | `OTH_` | Other / IO | 93 | 36,384 | 2,411 |
 | `SEN_` | Sensor | 47 | 1,301 | 134 |
 
@@ -52,7 +52,7 @@ Contains **648 definition files** (`WebdynSunPM/*.csv`), **648 `.ini` companions
 | [`Dyness`](./Dyness/) | 1 | 1 | 1 | 1,024 | 54 |
 | [`EDMI`](./EDMI/) | 1 | 1 | 1 | 118 | 6 |
 | [`EKO`](./EKO/) | 2 | 2 | 2 | 96 | 8 |
-| [`Eastron`](./Eastron/) | 3 | 3 | 3 | 210 | 67 |
+| [`Eastron`](./Eastron/) | 5 | 5 | 5 | 277 | 134 |
 | [`EcoAdapt`](./EcoAdapt/) | 2 | 2 | 2 | 663 | 7 |
 | [`EcsOptec`](./EcsOptec/) | 1 | 1 | 1 | 44 | 8 |
 | [`Efacec`](./Efacec/) | 5 | 5 | 5 | 734 | 78 |
@@ -129,7 +129,7 @@ Contains **648 definition files** (`WebdynSunPM/*.csv`), **648 `.ini` companions
 | [`Schneider`](./Schneider/) | 32 | 32 | 32 | 10,648 | 519 |
 | [`Secure`](./Secure/) | 1 | 1 | 1 | 198 | 4 |
 | [`Seven`](./Seven/) | 4 | 4 | 4 | 135 | 28 |
-| [`Shelly`](./Shelly/) | 1 | 1 | 1 | 69 | 69 |
+| [`Shelly`](./Shelly/) | 2 | 2 | 2 | 108 | 108 |
 | [`Siebert`](./Siebert/) | 1 | 1 | 1 | 3 | 3 |
 | [`Siel`](./Siel/) | 11 | 11 | 11 | 235 | 4 |
 | [`Siemens`](./Siemens/) | 4 | 4 | 4 | 7,540 | 83 |
@@ -192,7 +192,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **DeltaOhm** | Protocol | `1` | `1` |
 | **Deye** | Protocol | `2` | `2` |
 | **Dyness** | Battery, Protocol | `2` | `2` |
-| **Eastron** | Protocol | `1` | `1` |
+| **Eastron** | Protocol | `3` | `3` |
 | **Efacec** | Protocol | `4` | `5` |
 | **Elster** | Protocol | `1` | `1` |
 | **Enerfox** | Protocol | `1` | `1` |

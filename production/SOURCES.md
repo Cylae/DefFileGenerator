@@ -236,11 +236,13 @@ Every production definition follows the five Apollo quality standards:
 - **Standard Protocol**: Modbus RTU / TCP
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
 - **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
-- **Indexed Documents**: `1` source(s)
+- **Indexed Documents**: `3` source(s)
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-EAS-001` | Protocol | **Eastron_SDM120_Modbus_Protocol_V2.4** | [Eastron_SDM120_Modbus_Protocol_V2.4.pdf](../sources/Eastron/Eastron_SDM120_Modbus_Protocol_V2.4.pdf) | `PDF` | [`MET_Eastron_SDM120_Modbus_Generic.csv`](./Eastron/SDM120_Modbus/WebdynSunPM/MET_Eastron_SDM120_Modbus_Generic.csv) | `9353b6813b2de3bc...` |
+| `SRC-EAS-002` | Protocol | **Eastron_SDM230_Modbus_Protocol** | [Eastron_SDM230_Modbus_Protocol.pdf](../sources/Eastron/Eastron_SDM230_Modbus_Protocol.pdf) | `PDF` | [`MET_Eastron_SDM230_Modbus_Generic.csv`](./Eastron/SDM230_Modbus/WebdynSunPM/MET_Eastron_SDM230_Modbus_Generic.csv) | `054df0b07ea30a3a...` |
+| `SRC-EAS-003` | Protocol | **Eastron_SDM72D_M_Modbus_Protocol** | [Eastron_SDM72D_M_Modbus_Protocol.pdf](../sources/Eastron/Eastron_SDM72D_M_Modbus_Protocol.pdf) | `PDF` | [`MET_Eastron_SDM72D_M_Generic.csv`](./Eastron/SDM72D_M/WebdynSunPM/MET_Eastron_SDM72D_M_Generic.csv) | `1b4c18526485422b...` |
 
 ---
 

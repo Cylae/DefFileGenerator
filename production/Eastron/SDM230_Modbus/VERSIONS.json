@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Eastron",
+  "range": "SDM230_Modbus",
+  "updated_at": "2026-12-22T11:08:39+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Eastron_SDM230_Modbus_Generic.csv": {
+      "file": "WebdynSunPM/MET_Eastron_SDM230_Modbus_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "94860e41ca14983853b4c40a71f5a47bfd5a96802dbedf9796fcca021ce8997c",
+      "size_bytes": 2169,
+      "register_count": 27,
+      "updated_at": "2026-12-22T11:08:39+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "94860e41ca14983853b4c40a71f5a47bfd5a96802dbedf9796fcca021ce8997c",
+          "size_bytes": 2169,
+          "register_count": 27,
+          "updated_at": "2026-12-22T11:08:39+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Eastron_SDM230_Modbus_Generic.ini": {
+      "file": "WebdynSun/MET_Eastron_SDM230_Modbus_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b568455a16d83fc4eb5dd3cd563ebb33ca9c58ffbb000dda9c25281f3984a292",
+      "size_bytes": 1941,
+      "register_count": 27,
+      "updated_at": "2026-12-22T11:08:39+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b568455a16d83fc4eb5dd3cd563ebb33ca9c58ffbb000dda9c25281f3984a292",
+          "size_bytes": 1941,
+          "register_count": 27,
+          "updated_at": "2026-12-22T11:08:39+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

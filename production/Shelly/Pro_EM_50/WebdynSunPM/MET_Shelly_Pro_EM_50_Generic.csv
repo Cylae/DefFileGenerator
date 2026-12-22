@@ -1,0 +1,40 @@
+Modbus;Meter;Shelly;Pro EM-50 Generic;;;;;;;
+1;4;30000_12;STRING;;Device MAC;device_mac;1.000000;0.000000;;4
+2;4;30006_20;STRING;;Device Model;MODEL;1.000000;0.000000;;4
+3;4;30016_64;STRING;;Device Name;device_name;1.000000;0.000000;;4
+4;4;32000;U32_W;;EM1 Ch1 Last Update Timestamp;em1_ch1_last_update_timestamp;1.000000;0.000000;s;4
+5;4;32002;U16;;EM1 Ch1 Error;em1_ch1_error;1.000000;0.000000;;9
+6;4;32003;F32_W;;EM1 Ch1 Voltage;U_AC_1;1.000000;0.000000;V;4
+7;4;32005;F32_W;;EM1 Ch1 Current;I_AC_1;1.000000;0.000000;A;4
+8;4;32007;F32_W;;EM1 Ch1 Active Power;P_AC_1;1.000000;0.000000;W;4
+9;4;32009;F32_W;;EM1 Ch1 Apparent Power;S_AC_1;1.000000;0.000000;VA;4
+10;4;32011;F32_W;;EM1 Ch1 Power Factor;PF_1;1.000000;0.000000;;4
+11;4;32013;U16;;EM1 Ch1 Overpower Error;em1_ch1_overpower_error;1.000000;0.000000;;9
+12;4;32014;U16;;EM1 Ch1 Overvoltage Error;em1_ch1_overvoltage_error;1.000000;0.000000;;9
+13;4;32015;U16;;EM1 Ch1 Overcurrent Error;em1_ch1_overcurrent_error;1.000000;0.000000;;9
+14;4;32016;F32_W;;EM1 Ch1 Frequency;FREQ;1.000000;0.000000;Hz;4
+15;4;32020;U32_W;;EM1 Ch2 Last Update Timestamp;em1_ch2_last_update_timestamp;1.000000;0.000000;s;4
+16;4;32022;U16;;EM1 Ch2 Error;em1_ch2_error;1.000000;0.000000;;9
+17;4;32023;F32_W;;EM1 Ch2 Voltage;U_AC_2;1.000000;0.000000;V;4
+18;4;32025;F32_W;;EM1 Ch2 Current;I_AC_2;1.000000;0.000000;A;4
+19;4;32027;F32_W;;EM1 Ch2 Active Power;P_AC_2;1.000000;0.000000;W;4
+20;4;32029;F32_W;;EM1 Ch2 Apparent Power;S_AC_2;1.000000;0.000000;VA;4
+21;4;32031;F32_W;;EM1 Ch2 Power Factor;PF_2;1.000000;0.000000;;4
+22;4;32033;U16;;EM1 Ch2 Overpower Error;em1_ch2_overpower_error;1.000000;0.000000;;9
+23;4;32034;U16;;EM1 Ch2 Overvoltage Error;em1_ch2_overvoltage_error;1.000000;0.000000;;9
+24;4;32035;U16;;EM1 Ch2 Overcurrent Error;em1_ch2_overcurrent_error;1.000000;0.000000;;9
+25;4;32036;F32_W;;EM1 Ch2 Frequency;em1_ch2_frequency;1.000000;0.000000;Hz;4
+26;4;32300;U32_W;;EM1Data Ch1 Last Update Timestamp;em1data_ch1_last_update_timestamp;1.000000;0.000000;s;4
+27;4;32302;F32_W;;EM1Data Ch1 Total Active Energy;E_IMP;1.000000;0.000000;Wh;4
+28;4;32304;F32_W;;EM1Data Ch1 Total Active Returned Energy;E_EXP;1.000000;0.000000;Wh;4
+29;4;32306;F32_W;;EM1Data Ch1 Lagging Reactive Energy;em1data_ch1_lagging_reactive_energy;1.000000;0.000000;varh;4
+30;4;32308;F32_W;;EM1Data Ch1 Leading Reactive Energy;em1data_ch1_leading_reactive_energy;1.000000;0.000000;varh;4
+31;4;32310;F32_W;;EM1Data Ch1 Total Active Energy (Perpetual);em1data_ch1_total_active_energy_perpetual;1.000000;0.000000;Wh;4
+32;4;32312;F32_W;;EM1Data Ch1 Total Active Returned Energy (Perpetual);em1data_ch1_total_active_returned_energy_perpetual;1.000000;0.000000;Wh;4
+33;4;32320;U32_W;;EM1Data Ch2 Last Update Timestamp;em1data_ch2_last_update_timestamp;1.000000;0.000000;s;4
+34;4;32322;F32_W;;EM1Data Ch2 Total Active Energy;em1data_ch2_total_active_energy;1.000000;0.000000;Wh;4
+35;4;32324;F32_W;;EM1Data Ch2 Total Active Returned Energy;em1data_ch2_total_active_returned_energy;1.000000;0.000000;Wh;4
+36;4;32326;F32_W;;EM1Data Ch2 Lagging Reactive Energy;em1data_ch2_lagging_reactive_energy;1.000000;0.000000;varh;4
+37;4;32328;F32_W;;EM1Data Ch2 Leading Reactive Energy;em1data_ch2_leading_reactive_energy;1.000000;0.000000;varh;4
+38;4;32330;F32_W;;EM1Data Ch2 Total Active Energy (Perpetual);em1data_ch2_total_active_energy_perpetual;1.000000;0.000000;Wh;4
+39;4;32332;F32_W;;EM1Data Ch2 Total Active Returned Energy (Perpetual);em1data_ch2_total_active_returned_energy_perpetual;1.000000;0.000000;Wh;4

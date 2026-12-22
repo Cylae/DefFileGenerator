@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Shelly",
+  "range": "Pro_EM_50",
+  "updated_at": "2026-12-22T11:08:40+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Shelly_Pro_EM_50_Generic.csv": {
+      "file": "WebdynSunPM/MET_Shelly_Pro_EM_50_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "515e388b8c27b64ef148531005936d92b75cd4335aa9f27419bb26d569daa959",
+      "size_bytes": 3542,
+      "register_count": 39,
+      "updated_at": "2026-12-22T11:08:39+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "515e388b8c27b64ef148531005936d92b75cd4335aa9f27419bb26d569daa959",
+          "size_bytes": 3542,
+          "register_count": 39,
+          "updated_at": "2026-12-22T11:08:39+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Shelly_Pro_EM_50_Generic.ini": {
+      "file": "WebdynSun/MET_Shelly_Pro_EM_50_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b35e4895b7a299ef8200dd378c7e76f7964184258134a66c3d4e678130f02000",
+      "size_bytes": 2433,
+      "register_count": 39,
+      "updated_at": "2026-12-22T11:08:40+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b35e4895b7a299ef8200dd378c7e76f7964184258134a66c3d4e678130f02000",
+          "size_bytes": 2433,
+          "register_count": 39,
+          "updated_at": "2026-12-22T11:08:40+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

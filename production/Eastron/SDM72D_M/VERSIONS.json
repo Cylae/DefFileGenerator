@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Eastron",
+  "range": "SDM72D_M",
+  "updated_at": "2026-12-22T11:08:39+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Eastron_SDM72D_M_Generic.csv": {
+      "file": "WebdynSunPM/MET_Eastron_SDM72D_M_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "643370c4cdc4c3902195b569316b36db0ea863bfcb0d2b838aecda1899ae6e5c",
+      "size_bytes": 2763,
+      "register_count": 40,
+      "updated_at": "2026-12-22T11:08:39+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "643370c4cdc4c3902195b569316b36db0ea863bfcb0d2b838aecda1899ae6e5c",
+          "size_bytes": 2763,
+          "register_count": 40,
+          "updated_at": "2026-12-22T11:08:39+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Eastron_SDM72D_M_Generic.ini": {
+      "file": "WebdynSun/MET_Eastron_SDM72D_M_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6ecf052ff3152df43913864574381e54f1bbc40bf1d7a9291c8107b65fcda9c5",
+      "size_bytes": 2449,
+      "register_count": 40,
+      "updated_at": "2026-12-22T11:08:39+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6ecf052ff3152df43913864574381e54f1bbc40bf1d7a9291c8107b65fcda9c5",
+          "size_bytes": 2449,
+          "register_count": 40,
+          "updated_at": "2026-12-22T11:08:39+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

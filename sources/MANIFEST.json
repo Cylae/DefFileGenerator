@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T11:05:38.559725+00:00",
-  "total_documents": 388,
+  "last_updated": "2026-12-22T11:08:46.378896+00:00",
+  "total_documents": 390,
   "total_manufacturers": 73,
   "documents": [
     {
@@ -1684,6 +1684,58 @@
         "MET_Eastron_SDM120_Modbus_Generic.csv"
       ],
       "indexed_at": "2026-12-16T05:37:05.667079+00:00"
+    },
+    {
+      "document_id": "SRC-EAS-002",
+      "manufacturer": "Eastron",
+      "category": "Protocol",
+      "range_or_family": "Eastron_SDM230_Modbus_Protocol",
+      "title": "Eastron SDM230 Modbus Protocol",
+      "filename": "Eastron_SDM230_Modbus_Protocol.pdf",
+      "relative_path": "sources/Eastron/Eastron_SDM230_Modbus_Protocol.pdf",
+      "file_format": "PDF",
+      "size_bytes": 338322,
+      "sha256": "054df0b07ea30a3a20748c00fe68b50a470daee11a8c027651bfa15203d213f2",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Eastron SDM230 Modbus Protocol"
+      ],
+      "definitions_generated": [
+        "MET_Eastron_SDM230_Modbus_Generic.csv"
+      ],
+      "indexed_at": "2026-12-22T11:08:46.378896+00:00"
+    },
+    {
+      "document_id": "SRC-EAS-003",
+      "manufacturer": "Eastron",
+      "category": "Protocol",
+      "range_or_family": "Eastron_SDM72D_M_Modbus_Protocol",
+      "title": "Eastron SDM72D M Modbus Protocol",
+      "filename": "Eastron_SDM72D_M_Modbus_Protocol.pdf",
+      "relative_path": "sources/Eastron/Eastron_SDM72D_M_Modbus_Protocol.pdf",
+      "file_format": "PDF",
+      "size_bytes": 146436,
+      "sha256": "1b4c18526485422b4a796d17521f3f9c0a65fb76396c13b790070b62343d680a",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Eastron SDM72D M Modbus Protocol"
+      ],
+      "definitions_generated": [
+        "MET_Eastron_SDM72D_M_Generic.csv"
+      ],
+      "indexed_at": "2026-12-22T11:08:46.378896+00:00"
     },
     {
       "document_id": "SRC-EFA-001",
