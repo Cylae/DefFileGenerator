@@ -29,6 +29,8 @@ from __future__ import annotations
 import argparse
 import csv
 import difflib
+import importlib
+import importlib.util
 import io
 import itertools
 import json
@@ -147,30 +149,38 @@ def _check_merged_ranges(sheet: Any) -> None:
 # Optional Dependencies and Safe Parser Fallbacks
 # -----------------------------------------------------------------------------
 
-try:
-    import openpyxl as openpyxl
 
-    HAS_OPENPYXL = True
-except ImportError:
-    HAS_OPENPYXL = False
-    openpyxl = None
+class _LazyModule:
+    """Defer a heavy optional import (~0.2 s each) until its first attribute access.
 
-PDF_ERRORS: tuple[type[BaseException], ...]
-try:
-    import pdfplumber
+    Keeps CLI start-up fast for commands that never read Excel or PDF documents,
+    while preserving the module-level names that callers and tests rely on.
+    """
 
-    HAS_PDFPLUMBER = True
+    def __init__(self, name: str) -> None:
+        self._name = name
+
+    def __getattr__(self, attr: str) -> Any:
+        module = importlib.import_module(self._name)
+        return getattr(module, attr)
+
+
+HAS_OPENPYXL = importlib.util.find_spec("openpyxl") is not None
+openpyxl: Any = _LazyModule("openpyxl") if HAS_OPENPYXL else None
+
+HAS_PDFPLUMBER = importlib.util.find_spec("pdfplumber") is not None
+pdfplumber: Any = _LazyModule("pdfplumber") if HAS_PDFPLUMBER else None
+
+
+def _pdf_errors() -> tuple[type[BaseException], ...]:
+    """Exception types raised by the PDF backend for malformed documents."""
     try:
         from pdfminer.pdfparser import PDFSyntaxError
         from pdfplumber.utils.exceptions import PdfminerException
-
-        PDF_ERRORS = (PDFSyntaxError, PdfminerException)
     except ImportError:
-        PDF_ERRORS = (Exception,)
-except ImportError:
-    pdfplumber = None  # type: ignore[assignment]
-    HAS_PDFPLUMBER = False
-    PDF_ERRORS = (Exception,)
+        return (Exception,)
+    return (PDFSyntaxError, PdfminerException)
+
 
 SECURITY_EXCEPTIONS: tuple[type[BaseException], ...]
 try:
@@ -1829,7 +1839,7 @@ class Extractor:
 
             except ExtractionError:
                 raise
-            except (OSError, *PDF_ERRORS) as e:  # type: ignore[misc]
+            except (OSError, *_pdf_errors()) as e:  # type: ignore[misc]
                 logging.error(
                     f"File IO Error or PDF Syntax Error extracting from PDF {filepath}: {e}"
                 )
