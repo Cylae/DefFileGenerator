@@ -3,6 +3,6 @@ contact_links:
   - name: Hardware Wiring Guide & HD Plates
     url: https://github.com/Cylae/DefFileGenerator/blob/main/docs/wiring-guide.md
     about: Consult verified RS-485, Modbus TCP :502, and BESS wiring sheets before opening an issue.
-  - name: 146-Manufacturer Sources Traceability Matrix
+  - name: 152-Manufacturer Sources Traceability Matrix
     url: https://github.com/Cylae/DefFileGenerator/blob/main/production/SOURCES.md
     about: Check whether an official vendor Modbus protocol manual is already indexed.
