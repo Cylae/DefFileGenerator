@@ -18,12 +18,11 @@ from DefFileGenerator.project_layout import ProjectLayout
 from web.middleware import UploadRoute
 from web.schemas import (
     CompanionIniResponse,
+    LibrarySource,
     WiringPlateItem,
     WiringPlatesCatalogResponse,
     WiringRangeResponse,
 )
-
-LibrarySource = Literal["production", "definitions"]
 
 _WIRING_IMAGE_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+\.png$")
 
@@ -276,6 +275,9 @@ def _owning_catalog_root(file_path: Path, layout: ProjectLayout) -> Path:
         return prod_root
     if resolved.is_relative_to(defs_root):
         return defs_root
+    supplementary = layout.root.resolve() / "catalog"
+    if resolved.is_relative_to(supplementary):
+        return supplementary
     raise HTTPException(status_code=400, detail="Invalid definition path.")
 
 
@@ -362,7 +364,9 @@ def _build_companion_ini_response(file_path: Path) -> CompanionIniResponse:
     layout = web_app._library_layout()
     catalog_root = _owning_catalog_root(file_path, layout)
     range_dir = _resolve_range_dir(file_path, catalog_root)
-    if range_dir is None:
+    if catalog_root == layout.root.resolve() / "catalog":
+        ini_path = web_app._indexed_ini(file_path)
+    elif range_dir is None:
         return CompanionIniResponse(
             success=True,
             filename=file_path.name,
@@ -370,7 +374,8 @@ def _build_companion_ini_response(file_path: Path) -> CompanionIniResponse:
             omitted_64bit_registers=omitted_64[:100],
         )
 
-    ini_path = (range_dir / "WebdynSun" / f"{file_path.stem}.ini").resolve()
+    else:
+        ini_path = (range_dir / "WebdynSun" / f"{file_path.stem}.ini").resolve()
     if not ini_path.is_relative_to(catalog_root) or not ini_path.is_file():
         return CompanionIniResponse(
             success=True,
@@ -458,7 +463,10 @@ def _build_paired_bundle_bytes(file_path: Path) -> tuple[bytes, str]:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, mode="w", compression=zipfile.ZIP_DEFLATED) as archive:
         archive.write(file_path, arcname=f"WebdynSunPM/{file_path.name}")
-        if range_dir is not None:
+        if catalog_root == layout.root.resolve() / "catalog":
+            ini_path = web_app._indexed_ini(file_path)
+            archive.write(ini_path, arcname=f"WebdynSun/{ini_path.name}")
+        elif range_dir is not None:
             ini_path = (range_dir / "WebdynSun" / f"{stem}.ini").resolve()
             if ini_path.is_relative_to(catalog_root) and ini_path.is_file():
                 archive.write(ini_path, arcname=f"WebdynSun/{ini_path.name}")

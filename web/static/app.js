@@ -112,6 +112,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================================================
     // Utilities: Toast, Clipboard, and HTML Escaping
     // =========================================================================
+    function errorDetailText(detail, fallback) {
+        if (typeof detail === 'string' && detail.trim()) return detail;
+        if (!Array.isArray(detail)) return fallback;
+        return detail.slice(0, 3).map(issue => {
+            const field = Array.isArray(issue?.loc) ? issue.loc.slice(1).join('.') : '';
+            return [field, issue?.msg].filter(Boolean).join(': ');
+        }).filter(Boolean).join(' · ') || fallback;
+    }
+
     function showToast(message, type = 'info') {
         const container = document.getElementById('toastContainer');
         if (container && container.appendChild) {
@@ -227,15 +236,19 @@ document.addEventListener('DOMContentLoaded', () => {
     // Theme Toggle (Light / Dark Mode)
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     if (themeToggleBtn) {
-        const hasStorage = typeof localStorage !== 'undefined';
-        if (hasStorage && localStorage.getItem('webdyn_theme') === 'light') {
-            document.body.classList.add('light-theme');
+        try {
+            if (localStorage.getItem('webdyn_theme') === 'light') document.body.classList.add('light-theme');
+        } catch {
+            themeToggleBtn.title = 'Theme preference is available for this session only';
         }
         themeToggleBtn.addEventListener('click', () => {
             document.body.classList.toggle('light-theme');
             const isLight = document.body.classList.contains('light-theme');
-            if (hasStorage) {
+            try {
                 localStorage.setItem('webdyn_theme', isLight ? 'light' : 'dark');
+            } catch {
+                showToast('Theme changed for this session only.', 'info');
+                return;
             }
             showToast(`Theme switched to ${isLight ? 'Light' : 'Dark'} mode`, 'info');
         });
@@ -244,8 +257,32 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================================================
     // Helper: Wire Drag & Drop for a Zone
     // =========================================================================
+    // Each operation owns its response until its input is removed or replaced.
+    function requestSlot() {
+        let active;
+        return {
+            start() {
+                active?.abort();
+                active = new AbortController();
+                return active.signal;
+            },
+            cancel() { active?.abort(); }
+        };
+    }
+
     function setupDropZone(dropZoneEl, fileInputEl, onFileSelected) {
         if (!dropZoneEl || !dropZoneEl.addEventListener) return;
+        dropZoneEl.setAttribute('role', 'button');
+        dropZoneEl.setAttribute('tabindex', '0');
+        dropZoneEl.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                fileInputEl?.click();
+            }
+        });
+        dropZoneEl.addEventListener('click', event => {
+            if (event.target !== fileInputEl && !event.target.closest('label')) fileInputEl?.click();
+        });
         ['dragenter', 'dragover'].forEach(eventName => {
             dropZoneEl.addEventListener(eventName, (e) => {
                 if (e && e.preventDefault) e.preventDefault();
@@ -347,6 +384,7 @@ document.addEventListener('DOMContentLoaded', () => {
         convertBtn.addEventListener('click', async () => {
             if (!selectedFile) return;
 
+            if (convertForm?.reportValidity && !convertForm.reportValidity()) return;
             const mfg = (document.getElementById('mfgInput').value || '').trim() || 'Manufacturer';
             const model = (document.getElementById('modelInput').value || '').trim() || 'Model';
             const protocol = document.getElementById('protocolSelect').value || 'Modbus';
@@ -397,7 +435,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     let errorDetail = 'Error during conversion';
                     try {
                         const err = await response.json();
-                        errorDetail = err.detail || errorDetail;
+                        errorDetail = errorDetailText(err.detail, errorDetail);
                     } catch (_) {
                         errorDetail = `HTTP ${response.status} Error: ${response.statusText}`;
                     }
@@ -604,7 +642,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const validationStatus = data.validation?.status || data.status || '';
-        const isCompliant = validationStatus === 'VALIDATED_OFFLINE';
+        const isCompliant = data.success === true && validationStatus === 'VALIDATED_OFFLINE';
+        if (!isCompliant) currentDiscoveryCsv = '';
+        if (discoveryDownloadBtn) discoveryDownloadBtn.disabled = !currentDiscoveryCsv;
+        if (discoveryCopyBtn) discoveryCopyBtn.disabled = !currentDiscoveryCsv;
         if (discoveryPillarsBadge) {
             if (isCompliant) {
                 discoveryPillarsBadge.textContent = '5 Pillars Compliant';
@@ -663,6 +704,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    const discoveryRequest = requestSlot();
+    function invalidateDiscovery() {
+        discoveryRequest.cancel();
+        currentDiscoveryCsv = '';
+        currentDiscoveryEvidence = '';
+        discoveryResultsSection?.classList.add('hidden');
+        if (discoveryRunBtn) discoveryRunBtn.disabled = false;
+    }
+    discoveryQueryInput?.addEventListener('input', invalidateDiscovery);
+    discoveryTargetSelect?.addEventListener('change', invalidateDiscovery);
     const discoveryQuickPills = document.getElementById('discoveryQuickPills');
     if (discoveryQuickPills && discoveryQuickPills.addEventListener) {
         discoveryQuickPills.addEventListener('click', (e) => {
@@ -670,6 +721,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!btn) return;
             const q = btn.getAttribute ? btn.getAttribute('data-query') : null;
             if (q && discoveryQueryInput) {
+                invalidateDiscovery();
                 discoveryQueryInput.value = q;
                 if (discoveryQueryInput.focus) discoveryQueryInput.focus();
             }
@@ -694,6 +746,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            invalidateDiscovery();
+            const signal = discoveryRequest.start();
             const targetFormat = discoveryTargetSelect ? discoveryTargetSelect.value : 'webdyn_sunpm';
             const ocrFallback = discoveryEnableOcr ? discoveryEnableOcr.checked : true;
 
@@ -706,6 +760,7 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 const res = await fetch('/api/discovery/lookup', {
                     method: 'POST',
+                    signal,
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         query: query,
@@ -716,12 +771,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (!res.ok) {
                     const err = await res.json().catch(() => ({ detail: 'HTTP Error ' + res.status }));
+                    if (signal.aborted) return;
                     updateDiscoveryStatus('Discovery failed', 'Error', 'badge-error', err.detail || 'Error during discovery query.');
                     showToast(err.detail || 'Error during discovery', 'error');
                     return;
                 }
 
                 const data = await res.json();
+                if (signal.aborted) return;
                 const regCount = getDiscoveryRegisterCount(data);
                 if (data.success) {
                     updateDiscoveryStatus(
@@ -741,10 +798,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     showToast(errMsg, 'error');
                 }
             } catch (err) {
+                if (signal.aborted) return;
                 updateDiscoveryStatus('Connection error', 'Error', 'badge-error', `Network error: ${err.message}`);
                 showToast(`Network error: ${err.message}`, 'error');
             } finally {
-                discoveryRunBtn.disabled = false;
+                if (!signal.aborted) discoveryRunBtn.disabled = false;
             }
         });
     }
@@ -755,6 +813,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!files || files.length === 0) return;
             const file = files[0];
 
+            invalidateDiscovery();
+            const signal = discoveryRequest.start();
             const targetFormat = discoveryTargetSelect ? discoveryTargetSelect.value : 'webdyn_sunpm';
             const ocrFallback = discoveryEnableOcr ? discoveryEnableOcr.checked : true;
             const query = discoveryQueryInput ? discoveryQueryInput.value.trim() : '';
@@ -774,17 +834,20 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 const res = await fetch('/api/discovery/upload', {
                     method: 'POST',
+                    signal,
                     body: formData
                 });
 
                 if (!res.ok) {
                     const err = await res.json().catch(() => ({ detail: 'HTTP Error ' + res.status }));
+                    if (signal.aborted) return;
                     updateDiscoveryStatus('Extraction failed', 'Error', 'badge-error', err.detail || 'Error processing file.');
                     showToast(err.detail || 'Error during processing', 'error');
                     return;
                 }
 
                 const data = await res.json();
+                if (signal.aborted) return;
                 const regCount = getDiscoveryRegisterCount(data);
                 if (data.success) {
                     updateDiscoveryStatus(
@@ -804,11 +867,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     showToast(errMsg, 'error');
                 }
             } catch (err) {
+                if (signal.aborted) return;
                 updateDiscoveryStatus('Processing error', 'Error', 'badge-error', `Network error: ${err.message}`);
                 showToast(`Network error: ${err.message}`, 'error');
             } finally {
-                if (discoveryRunBtn) discoveryRunBtn.disabled = false;
-                if (discoveryManualFileInput) discoveryManualFileInput.value = '';
+                if (!signal.aborted && discoveryRunBtn) discoveryRunBtn.disabled = false;
+                if (!signal.aborted && discoveryManualFileInput) discoveryManualFileInput.value = '';
             }
         });
     }
@@ -865,11 +929,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const tagCategorySelect = document.getElementById('tagCategorySelect');
     const tagOverwriteCheck = document.getElementById('tagOverwriteCheck');
 
+    const tagRequest = requestSlot();
+    const auditRequest = requestSlot();
+    const pillarsRequest = requestSlot();
     let tagSelectedFile = null;
     let taggedCsvContent = null;
     let taggedFilename = 'definition_tagged.csv';
 
+    function resetTagRequests() {
+        tagRequest.cancel();
+        taggedCsvContent = null;
+        tagProcessBtn.textContent = 'Apply Canonical SunPM Tags';
+    }
+
     setupDropZone(tagDropZone, tagFileInput, (file) => {
+        resetTagRequests();
         tagSelectedFile = file;
         tagFileName.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
         tagDropZone.classList.add('hidden');
@@ -882,6 +956,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (tagRemoveFileBtn && tagRemoveFileBtn.addEventListener) {
         tagRemoveFileBtn.addEventListener('click', () => {
+            resetTagRequests();
             tagSelectedFile = null;
             if (tagFileInput) tagFileInput.value = '';
             tagDropZone.classList.remove('hidden');
@@ -901,6 +976,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const category = tagCategorySelect ? tagCategorySelect.value : '';
             const overwrite = tagOverwriteCheck ? tagOverwriteCheck.checked : false;
 
+            const signal = tagRequest.start();
             const formData = new FormData();
             formData.append('file', tagSelectedFile);
             if (category) formData.append('category', category);
@@ -918,16 +994,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 const response = await fetch('/api/tag', {
                     method: 'POST',
                     body: formData,
+                    signal,
                 });
 
                 if (!response.ok) {
                     let errDetail = 'Error during tagging';
                     try {
                         const err = await response.json();
-                        errDetail = err.detail || errDetail;
+                        errDetail = errorDetailText(err.detail, errDetail);
                     } catch (_) {
                         errDetail = `HTTP Error ${response.status}: ${response.statusText}`;
                     }
+                    if (signal.aborted) return;
                     showToast(errDetail, 'error');
                     if (tagErrorBox && tagErrorMessage) {
                         tagErrorMessage.textContent = errDetail;
@@ -937,6 +1015,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 const data = await response.json();
+                if (signal.aborted) return;
                 taggedCsvContent = data.csv_content;
                 taggedFilename = data.filename;
 
@@ -947,6 +1026,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 tagResultsSection.classList.remove('hidden');
                 showToast(`Tagging complete: ${data.tags_updated ?? 0} tags updated!`, 'success');
             } catch (err) {
+                if (signal.aborted) return;
                 const msg = `Network error: ${err.message}`;
                 showToast(msg, 'error');
                 if (tagErrorBox && tagErrorMessage) {
@@ -954,8 +1034,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     tagErrorBox.classList.remove('hidden');
                 }
             } finally {
-                tagProcessBtn.disabled = false;
-                tagProcessBtn.textContent = 'Apply Canonical SunPM Tags';
+                if (!signal.aborted) tagProcessBtn.disabled = false;
+                if (!signal.aborted) tagProcessBtn.textContent = 'Apply Canonical SunPM Tags';
             }
         });
     }
@@ -1023,7 +1103,16 @@ document.addEventListener('DOMContentLoaded', () => {
     let auditFixedCsvContent = null;
     let auditFixedFilename = 'definition_repaired.csv';
 
+    function resetAuditRequests() {
+        auditRequest.cancel();
+        pillarsRequest.cancel();
+        auditFixedCsvContent = null;
+        auditProcessBtn.textContent = 'Run Syntax & Overlap Audit';
+        if (auditPillarsBtn) auditPillarsBtn.textContent = 'Verify Apollo 5 Pillars';
+    }
+
     setupDropZone(auditDropZone, auditFileInput, (file) => {
+        resetAuditRequests();
         auditSelectedFile = file;
         auditFileName.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
         auditDropZone.classList.add('hidden');
@@ -1037,6 +1126,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (auditRemoveFileBtn && auditRemoveFileBtn.addEventListener) {
         auditRemoveFileBtn.addEventListener('click', () => {
+            resetAuditRequests();
             auditSelectedFile = null;
             if (auditFileInput) auditFileInput.value = '';
             auditDropZone.classList.remove('hidden');
@@ -1055,6 +1145,7 @@ document.addEventListener('DOMContentLoaded', () => {
         auditPillarsBtn.addEventListener('click', async () => {
             if (!auditSelectedFile) return;
 
+            const signal = pillarsRequest.start();
             const formData = new FormData();
             formData.append('file', auditSelectedFile);
 
@@ -1066,16 +1157,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 const response = await fetch('/api/pillars', {
                     method: 'POST',
                     body: formData,
+                    signal,
                 });
 
                 if (!response.ok) {
                     let errDetail = 'Error verifying 5 Pillars';
                     try {
                         const err = await response.json();
-                        errDetail = err.detail || errDetail;
+                        errDetail = errorDetailText(err.detail, errDetail);
                     } catch (_) {
                         errDetail = `HTTP Error ${response.status}: ${response.statusText}`;
                     }
+                    if (signal.aborted) return;
                     showToast(errDetail, 'error');
                     if (auditErrorBox && auditErrorMessage) {
                         auditErrorMessage.textContent = errDetail;
@@ -1085,9 +1178,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 const data = await response.json();
+                if (signal.aborted) return;
                 renderPillarsReport(data);
                 if (pillarsResultsSection) pillarsResultsSection.classList.remove('hidden');
             } catch (err) {
+                if (signal.aborted) return;
                 const msg = `Network error: ${err.message}`;
                 showToast(msg, 'error');
                 if (auditErrorBox && auditErrorMessage) {
@@ -1095,8 +1190,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     auditErrorBox.classList.remove('hidden');
                 }
             } finally {
-                auditPillarsBtn.disabled = false;
-                auditPillarsBtn.textContent = 'Verify Apollo 5 Pillars';
+                if (!signal.aborted) auditPillarsBtn.disabled = false;
+                if (!signal.aborted) auditPillarsBtn.textContent = 'Verify Apollo 5 Pillars';
             }
         });
     }
@@ -1115,7 +1210,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ];
 
         pillarsMeta.forEach(p => {
-            const pass = data.pillars && data.pillars[p.id] !== false;
+            const pass = data.pillars?.[p.id] === true;
             const card = document.createElement('div');
             card.className = `pillar-card ${pass ? 'pass' : 'fail'}`;
             card.innerHTML = `
@@ -1157,6 +1252,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const strictOverlap = auditStrictOverlapCheck ? auditStrictOverlapCheck.checked : true;
             const autoFix = auditAutoFixCheck ? auditAutoFixCheck.checked : false;
 
+            const signal = auditRequest.start();
             const formData = new FormData();
             formData.append('file', auditSelectedFile);
             formData.append('strict_overlap', strictOverlap ? 'true' : 'false');
@@ -1170,16 +1266,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 const response = await fetch('/api/audit', {
                     method: 'POST',
                     body: formData,
+                    signal,
                 });
 
                 if (!response.ok) {
                     let errDetail = 'Error during audit';
                     try {
                         const err = await response.json();
-                        errDetail = err.detail || errDetail;
+                        errDetail = errorDetailText(err.detail, errDetail);
                     } catch (_) {
                         errDetail = `HTTP Error ${response.status}: ${response.statusText}`;
                     }
+                    if (signal.aborted) return;
                     showToast(errDetail, 'error');
                     if (auditErrorBox && auditErrorMessage) {
                         auditErrorMessage.textContent = errDetail;
@@ -1189,6 +1287,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 const data = await response.json();
+                if (signal.aborted) return;
                 auditStatusBadge.textContent = data.valid ? 'Valid' : 'Issues Found';
                 auditStatusBadge.className = `badge ${data.valid ? 'badge-success' : 'badge-error'}`;
                 auditRegistersBadge.textContent = `${data.register_count || 0} registers`;
@@ -1236,6 +1335,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (auditResultsSection) auditResultsSection.classList.remove('hidden');
             } catch (err) {
+                if (signal.aborted) return;
                 const msg = `Server error: ${err.message}`;
                 showToast(msg, 'error');
                 if (auditErrorBox && auditErrorMessage) {
@@ -1243,8 +1343,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     auditErrorBox.classList.remove('hidden');
                 }
             } finally {
-                auditProcessBtn.disabled = false;
-                auditProcessBtn.textContent = 'Run Syntax & Overlap Audit';
+                if (!signal.aborted) auditProcessBtn.disabled = false;
+                if (!signal.aborted) auditProcessBtn.textContent = 'Run Syntax & Overlap Audit';
             }
         });
     }
@@ -1285,32 +1385,50 @@ document.addEventListener('DOMContentLoaded', () => {
         return `/api/library/${encodeURIComponent(filename)}${suffix}${query ? `?${query}` : ''}`;
     }
 
+    const sourceSupplementaryBtn = document.getElementById('sourceSupplementaryBtn');
+    const libraryRequest = requestSlot();
+
+    function filterLibrary() {
+        const normalize = value => String(value ?? '').toLowerCase().replace(/[-_ ]+/g, ' ');
+        const query = normalize(librarySearchInput?.value.trim());
+        const visible = libraryItems.filter(item => !query ||
+            [item.manufacturer, item.model, item.category, item.prefix, item.filename]
+                .some(value => normalize(value).includes(query)));
+        if (libraryCountBadge) {
+            libraryCountBadge.textContent = visible.length === 1 ? '1 model' : `${visible.length} models`;
+        }
+        renderLibraryTable(visible);
+    }
+
     async function loadLibrary(source = currentLibrarySource) {
         if (!libraryTableBody) return;
+        const signal = libraryRequest.start();
         currentLibrarySource = source;
-
-        if (sourceProductionBtn && sourceDefinitionsBtn) {
-            sourceProductionBtn.className = `btn btn-sm ${source === 'production' ? 'btn-primary' : 'btn-secondary'}`;
-            sourceDefinitionsBtn.className = `btn btn-sm ${source === 'definitions' ? 'btn-primary' : 'btn-secondary'}`;
+        libraryLoaded = false;
+        libraryItems = [];
+        libraryTableBody.innerHTML = '<tr><td colspan="7">Loading definitions…</td></tr>';
+        if (libraryCountBadge) libraryCountBadge.textContent = 'Loading…';
+        for (const [name, button] of [['production', sourceProductionBtn],
+            ['definitions', sourceDefinitionsBtn], ['supplementary', sourceSupplementaryBtn]]) {
+            if (!button) continue;
+            button.className = `btn btn-sm ${source === name ? 'btn-primary' : 'btn-secondary'}`;
+            button.setAttribute('aria-pressed', String(source === name));
         }
-
         try {
-            const url = `/api/library?source=${encodeURIComponent(source)}${currentCategoryFilter ? `&category=${encodeURIComponent(currentCategoryFilter)}` : ''}`;
-            const response = await fetch(url);
-            if (!response.ok) {
-                libraryTableBody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #ef4444;">Failed to load catalog.</td></tr>`;
-                return;
-            }
+            const url = `/api/library?source=${encodeURIComponent(source)}&strict_source=true${currentCategoryFilter ? `&category=${encodeURIComponent(currentCategoryFilter)}` : ''}`;
+            const response = await fetch(url, { signal });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const data = await response.json();
-            libraryItems = Array.isArray(data) ? data : (data.definitions || []);
+            if (signal.aborted) return;
+            const items = Array.isArray(data) ? data : data.definitions;
+            if (!Array.isArray(items)) throw new Error('Invalid catalog response');
+            libraryItems = items;
             libraryLoaded = true;
-            const modelCount = data.count ?? libraryItems.length;
-            if (libraryCountBadge) {
-                libraryCountBadge.textContent = `${modelCount} models`;
-            }
-            renderLibraryTable(libraryItems);
+            filterLibrary();
         } catch (err) {
-            libraryTableBody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #ef4444;">Network error: ${escapeHtml(err.message)}</td></tr>`;
+            if (signal.aborted) return;
+            if (libraryCountBadge) libraryCountBadge.textContent = 'Unavailable';
+            libraryTableBody.innerHTML = `<tr><td colspan="7">Could not load catalog (${escapeHtml(err.message)}). Select a source to retry.</td></tr>`;
         }
     }
 
@@ -1370,24 +1488,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if (librarySearchInput && librarySearchInput.addEventListener) {
-        librarySearchInput.addEventListener('input', () => {
-            const query = librarySearchInput.value.trim().toLowerCase();
-            if (!query) {
-                renderLibraryTable(libraryItems);
-                return;
-            }
-
-            const filtered = libraryItems.filter(item => {
-                return (item.manufacturer && item.manufacturer.toLowerCase().includes(query)) ||
-                    (item.model && item.model.toLowerCase().includes(query)) ||
-                    (item.category && item.category.toLowerCase().includes(query)) ||
-                    (item.prefix && item.prefix.toLowerCase().includes(query)) ||
-                    (item.filename && item.filename.toLowerCase().includes(query));
-            });
-            renderLibraryTable(filtered);
-        });
-    }
+    sourceSupplementaryBtn?.addEventListener('click', () => loadLibrary('supplementary'));
+    librarySearchInput?.addEventListener('input', () => {
+        if (libraryLoaded) filterLibrary();
+    });
 
     // =========================================================================
     // TAB 5: Immutable Audit Trail Viewer
@@ -1397,18 +1501,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const auditTrailSearchInput = document.getElementById('auditTrailSearchInput');
     let auditTrailItems = [];
 
+    const trailRequest = requestSlot();
     async function loadAuditTrail() {
         if (!auditTrailBody) return;
+        const signal = trailRequest.start();
         try {
-            const response = await fetch('/api/audit-trail?limit=100');
+            const response = await fetch('/api/audit-trail?limit=100', {signal});
+            if (signal.aborted) return;
             if (!response.ok) {
                 auditTrailBody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #ef4444;">Failed to load audit trail.</td></tr>`;
                 return;
             }
-            auditTrailItems = await response.json();
+            const events = await response.json();
+            if (signal.aborted) return;
+            auditTrailItems = events;
             auditTrailLoaded = true;
             renderAuditTrailTable(auditTrailItems);
         } catch (err) {
+            if (signal.aborted) return;
             auditTrailBody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #ef4444;">Network error: ${escapeHtml(err.message)}</td></tr>`;
         }
     }
@@ -1510,21 +1620,26 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentDiffData = null;
     let pendingRestoreCommit = null;
 
+    const historyRequest = requestSlot();
     async function loadVersions() {
+        const signal = historyRequest.start();
         if (!versionsTableBody) return;
         try {
             versionsTableBody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-secondary);">Loading commit history...</td></tr>`;
-            const res = await fetch('/api/versions?limit=50');
+            const res = await fetch('/api/versions?limit=50', {signal});
             if (!res.ok) {
                 throw new Error(`HTTP ${res.status}: ${res.statusText}`);
             }
-            versionsList = await res.json();
+            const snapshots = await res.json();
+            if (signal.aborted) return;
+            versionsList = snapshots;
             versionsLoaded = true;
             if (versionsCountBadge) {
                 versionsCountBadge.textContent = `${versionsList.length} snapshot${versionsList.length > 1 ? 's' : ''}`;
             }
             renderVersionsTable(versionsList);
         } catch (err) {
+            if (signal.aborted) return;
             versionsTableBody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #ef4444;">Error loading commits: ${escapeHtml(err.message)}</td></tr>`;
             showToast(`Commit history error: ${err.message}`, 'error');
         }
@@ -1543,10 +1658,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const shortId = (commit.commit_id || '').substring(0, 10);
             const ts = (commit.timestamp || '').replace('T', ' ').substring(0, 19);
             const tagsHtml = (commit.tags || []).map(t => `<span class="tag-pill">🏷️ ${escapeHtml(t)}</span>`).join('') || '<span style="color: var(--text-secondary);">-</span>';
-            const fileCount = commit.files_count ?? 0;
+            const fileCount = escapeHtml(commit.files_count ?? 0);
             const regCountHtml = commit.total_registers != null
-                ? `<span class="badge" style="background: rgba(255,255,255,0.08);">${commit.total_registers} regs</span>`
-                : (commit.changes ? `<span class="badge" style="background: rgba(255,255,255,0.08);">+${commit.changes.added || 0} ~${commit.changes.modified || 0} -${commit.changes.deleted || 0}</span>` : '');
+                ? `<span class="badge" style="background: rgba(255,255,255,0.08);">${escapeHtml(commit.total_registers)} regs</span>`
+                : (commit.changes ? `<span class="badge" style="background: rgba(255,255,255,0.08);">+${escapeHtml(commit.changes.added || 0)} ~${escapeHtml(commit.changes.modified || 0)} -${escapeHtml(commit.changes.deleted || 0)}</span>` : '');
 
             tr.innerHTML = `
                 <td><code style="color: var(--accent); cursor: pointer;" title="Inspect this commit">${escapeHtml(shortId)}</code></td>
@@ -1571,8 +1686,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const commitRequest = requestSlot();
     async function inspectCommit(commitId) {
         if (!versionDetailSection) return;
+        const signal = commitRequest.start();
+        currentCommitData = null;
+        currentDiffData = null;
+        if (detailRestoreBtn) detailRestoreBtn.disabled = true;
+        if (diffContainer) diffContainer.textContent = '';
+        if (manifestTableBody) manifestTableBody.textContent = '';
+        if (diffFileSelect) diffFileSelect.innerHTML = '';
         try {
             showToast(`Loading commit ${commitId.substring(0, 8)}...`, 'info');
             versionDetailSection.classList.remove('hidden');
@@ -1580,13 +1703,18 @@ document.addEventListener('DOMContentLoaded', () => {
             if (detailMetaSummary) detailMetaSummary.innerHTML = 'Loading metadata and diff...';
 
             const [commitRes, diffRes] = await Promise.all([
-                fetch(`/api/versions/${encodeURIComponent(commitId)}`),
-                fetch(`/api/versions/${encodeURIComponent(commitId)}/diff`)
+                fetch(`/api/versions/${encodeURIComponent(commitId)}`, {signal}),
+                fetch(`/api/versions/${encodeURIComponent(commitId)}/diff`, {signal})
             ]);
 
             if (!commitRes.ok) throw new Error(`Failed to load commit: ${commitRes.status}`);
-            currentCommitData = await commitRes.json();
-            currentDiffData = diffRes.ok ? await diffRes.json() : null;
+            if (!diffRes.ok) throw new Error(`Failed to load differences: ${diffRes.status}`);
+            const [commit, diff] = await Promise.all([commitRes.json(), diffRes.json()]);
+            if (signal.aborted) return;
+            if (commit.commit_id !== commitId) throw new Error('Snapshot identity mismatch');
+            currentCommitData = commit;
+            currentDiffData = diff;
+            if (detailRestoreBtn) detailRestoreBtn.disabled = false;
 
             const ts = (currentCommitData.timestamp || '').replace('T', ' ').substring(0, 19);
             const parentShort = currentCommitData.parent_id ? currentCommitData.parent_id.substring(0, 10) : 'none (initial)';
@@ -1622,6 +1750,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             versionDetailSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } catch (err) {
+            if (signal.aborted) return;
             showToast(`Inspection error: ${err.message}`, 'error');
             if (detailMetaSummary) detailMetaSummary.innerHTML = `<span style="color: #ef4444;">Error: ${escapeHtml(err.message)}</span>`;
         }
@@ -1823,6 +1952,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (closeDetailBtn && versionDetailSection) {
         closeDetailBtn.addEventListener('click', () => {
+            commitRequest.cancel();
+            currentCommitData = null;
             versionDetailSection.classList.add('hidden');
         });
     }
@@ -1854,8 +1985,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Modal restore helpers
+    let restoring = false;
     function openRestoreModal(commit) {
-        if (!restoreModal) return;
+        if (!restoreModal || restoring) return;
+        if (restoreSpecificFile) restoreSpecificFile.value = '';
+        if (restoreTargetDir) restoreTargetDir.value = 'restored_definitions';
         pendingRestoreCommit = commit;
         if (modalCommitId) modalCommitId.textContent = commit.commit_id;
         if (modalAuthor) modalAuthor.textContent = commit.author || 'Unknown';
@@ -1876,13 +2010,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         restoreModal.classList.remove('hidden');
+        restoreTargetDir?.focus?.();
     }
 
     function closeRestoreModal() {
+        if (restoring) return;
         if (restoreModal) restoreModal.classList.add('hidden');
         pendingRestoreCommit = null;
     }
 
+    restoreModal?.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeRestoreModal();
+    });
     if (closeRestoreModalBtn) closeRestoreModalBtn.addEventListener('click', closeRestoreModal);
     if (cancelRestoreBtn) cancelRestoreBtn.addEventListener('click', closeRestoreModal);
     if (detailRestoreBtn) {
@@ -1893,11 +2032,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (confirmRestoreBtn) {
         confirmRestoreBtn.addEventListener('click', async () => {
-            if (!pendingRestoreCommit) return;
-            const targetDir = (restoreTargetDir ? restoreTargetDir.value.trim() : '') || 'production';
+            if (!pendingRestoreCommit || restoring) return;
+            const targetDir = restoreTargetDir?.value.trim();
+            if (!targetDir) {
+                showToast('Choose a destination directory before restoring.', 'error');
+                return;
+            }
+            const commitId = pendingRestoreCommit.commit_id;
             const fileName = restoreSpecificFile && restoreSpecificFile.value.trim() ? restoreSpecificFile.value.trim() : null;
 
-            confirmRestoreBtn.disabled = true;
+            const restoreControls = [confirmRestoreBtn, closeRestoreModalBtn, cancelRestoreBtn, restoreTargetDir, restoreSpecificFile].filter(Boolean);
+            restoring = true;
+            restoreControls.forEach(control => { control.disabled = true; });
             confirmRestoreBtn.textContent = 'Restoring in progress...';
 
             try {
@@ -1905,7 +2051,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        commit_id: pendingRestoreCommit.commit_id,
+                        commit_id: commitId,
                         target_dir: targetDir,
                         file_name: fileName
                     })
@@ -1917,6 +2063,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 const data = await res.json();
+                if (!data.success || data.commit_id !== commitId || data.target_dir !== targetDir ||
+                    !Number.isSafeInteger(data.restored_count) || data.restored_count < 1) {
+                    throw new Error('Could not confirm the restored files. Check the destination before retrying.');
+                }
+                restoring = false;
                 showToast(`Restore successful! ${data.restored_count} file(s) restored into ${data.target_dir}.`, 'success');
                 closeRestoreModal();
 
@@ -1927,7 +2078,8 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch (err) {
                 showToast(`Restore failed: ${err.message}`, 'error');
             } finally {
-                confirmRestoreBtn.disabled = false;
+                restoring = false;
+                restoreControls.forEach(control => { control.disabled = false; });
                 confirmRestoreBtn.textContent = 'Confirm Restore';
             }
         });
@@ -1956,9 +2108,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const hardwareFamilyBody = document.getElementById('hardwareFamilyBody');
 
     let duplicatesReport = null;
+    const duplicateRequest = requestSlot();
 
     async function loadDuplicates(path = 'production') {
         if (!categoryConflictBody) return;
+        const signal = duplicateRequest.start();
         try {
             if (scanDuplicatesBtn) {
                 scanDuplicatesBtn.disabled = true;
@@ -1970,24 +2124,29 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const target = path || (dupPathInput ? dupPathInput.value.trim() : 'production') || 'production';
-            const res = await fetch(`/api/duplicates?path=${encodeURIComponent(target)}`);
+            const res = await fetch(`/api/duplicates?path=${encodeURIComponent(target)}`, {signal});
             if (!res.ok) {
                 const errData = await res.json().catch(() => ({}));
-                throw new Error(errData.detail || `HTTP ${res.status}`);
+                throw new Error(errorDetailText(errData.detail, `HTTP ${res.status}`));
             }
 
-            duplicatesReport = await res.json();
+            const report = await res.json();
+            if (signal.aborted) return;
+            duplicatesReport = report;
             duplicatesLoaded = true;
             renderDuplicates(duplicatesReport);
-            showToast('Duplicates scan completed successfully', 'success');
         } catch (err) {
+            if (signal.aborted) return;
+            duplicatesLoaded = false;
+            duplicatesReport = null;
+            renderDuplicates({});
             showToast(`Error scanning duplicates: ${err.message}`, 'error');
             if (dupGlobalStatusBadge) {
                 dupGlobalStatusBadge.className = 'badge badge-error';
                 dupGlobalStatusBadge.textContent = 'Scan failed';
             }
         } finally {
-            if (scanDuplicatesBtn) {
+            if (!signal.aborted && scanDuplicatesBtn) {
                 scanDuplicatesBtn.disabled = false;
                 scanDuplicatesBtn.textContent = '🔄 Scan Duplicates';
             }
@@ -2024,7 +2183,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (dupGlobalStatusBadge) {
-            if (catClusters.length === 0 && aliasClusters.length === 0) {
+            if (scanned === 0) {
+                dupGlobalStatusBadge.className = 'badge badge-warning';
+                dupGlobalStatusBadge.textContent = 'No files scanned';
+            } else if (catClusters.length === 0 && aliasClusters.length === 0 && totalDupes === 0) {
                 dupGlobalStatusBadge.className = 'badge badge-success';
                 dupGlobalStatusBadge.textContent = '✅ Compliant (0 OTH_ conflicts)';
             } else {
@@ -2033,6 +2195,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
+        if (!scanned) {
+            for (const body of [categoryConflictBody, aliasBody, hardwareFamilyBody]) {
+                if (body) body.innerHTML = '<tr><td colspan="5">No files to compare in this directory.</td></tr>';
+            }
+            return;
+        }
         renderCategoryConflicts(catClusters);
         renderAliasClusters(aliasClusters);
         renderHardwareFamilies(bodyClusters);
@@ -2427,9 +2595,26 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    let returnFocus;
+    let editRevision = 0;
+    function invalidateEditedCsv() {
+        editRevision++;
+        currentInspectData.dirty = true;
+        currentInspectData.csv_content = '';
+        if (inspectCopyBtn) inspectCopyBtn.disabled = true;
+        if (inspectBundleLink) inspectBundleLink.classList.add('hidden');
+        if (inspectDownloadLink) inspectDownloadLink.classList.add('hidden');
+        if (inspectPillarsBadge) {
+            inspectPillarsBadge.textContent = 'Re-validation required';
+            inspectPillarsBadge.className = 'badge badge-warning';
+        }
+        inspectAlertBox?.classList.add('hidden');
+    }
+
     function closeInspectModal() {
         inspectSelection += 1;
         if (inspectModal) inspectModal.classList.add('hidden');
+        returnFocus?.focus?.();
         currentInspectData = null;
         currentInspectTarget = null;
         currentIniLoadedSelection = -1;
@@ -2437,6 +2622,17 @@ document.addEventListener('DOMContentLoaded', () => {
         currentIniRawText = '';
         isInspectEditMode = false;
     }
+    inspectModal?.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeInspectModal();
+        if (event.key !== 'Tab') return;
+        const controls = [...inspectModal.querySelectorAll('button:not(:disabled), input, a[href], select')]
+            .filter(control => control.getClientRects().length);
+        const first = controls[0], last = controls[controls.length - 1];
+        if (document.activeElement === (event.shiftKey ? first : last)) {
+            event.preventDefault();
+            (event.shiftKey ? last : first)?.focus();
+        }
+    });
     if (closeInspectModalBtn) closeInspectModalBtn.addEventListener('click', closeInspectModal);
     if (closeInspectModalFooterBtn) closeInspectModalFooterBtn.addEventListener('click', closeInspectModal);
 
@@ -2462,6 +2658,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (inspectAddRowBtn) {
         inspectAddRowBtn.addEventListener('click', () => {
             if (!currentInspectData) return;
+            invalidateEditedCsv();
             const newIndex = (currentInspectData.registers.length || 0) + 1;
             currentInspectData.registers.push({
                 index: newIndex,
@@ -2500,12 +2697,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!currentInspectData) return;
             const selection = inspectSelection;
 
+            const revision = editRevision;
+            const restoreSaveFocus = document.activeElement === inspectSaveBtn;
             inspectSaveBtn.disabled = true;
             inspectSaveBtn.textContent = 'Re-validating...';
 
             try {
                 const payload = {
                     filename: currentInspectData.filename,
+                    forced_write: currentInspectData.header?.forced_write || '',
                     protocol: currentInspectData.header ? currentInspectData.header.protocol : 'Modbus',
                     category: currentInspectData.category || 'Inverter',
                     manufacturer: currentInspectData.manufacturer || 'Vendor',
@@ -2522,7 +2722,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 const data = await res.json();
                 if (selection !== inspectSelection) return;
 
-                currentInspectData.csv_content = data.csv_content;
+                if (revision !== editRevision) return;
+                if (data.is_valid !== true) invalidateEditedCsv();
+                currentInspectData.dirty = data.is_valid !== true;
+                currentInspectData.csv_content = data.is_valid ? data.csv_content : '';
+                if (inspectCopyBtn) inspectCopyBtn.disabled = currentInspectData.dirty;
+                inspectDownloadLink?.classList.toggle('hidden', currentInspectData.dirty);
+                inspectBundleLink?.classList.add('hidden');
                 currentInspectData.register_count = data.register_count;
                 currentInspectData.pillars_valid = data.is_valid;
                 currentInspectData.isEdited = true;
@@ -2552,6 +2758,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } finally {
                 if (selection === inspectSelection) {
                     inspectSaveBtn.disabled = false;
+                    if (restoreSaveFocus && document.activeElement === document.body) inspectSaveBtn.focus();
                     inspectSaveBtn.textContent = '💾 Save & Re-validate';
                 }
             }
@@ -2568,18 +2775,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const maxDisplay = 1000;
         const displayList = registers.slice(0, maxDisplay);
+        const indexes = new Map(currentInspectData?.registers.map((reg, index) => [reg, index]));
 
         displayList.forEach((reg, i) => {
             const tr = document.createElement('tr');
-            const origIdx = currentInspectData && Array.isArray(currentInspectData.registers)
-                ? currentInspectData.registers.indexOf(reg)
-                : i;
+            const origIdx = indexes.get(reg) ?? i;
             tr.setAttribute('data-idx', i);
             tr.setAttribute('data-orig-idx', origIdx);
 
             if (isInspectEditMode) {
                 tr.innerHTML = `
-                    <td style="color: var(--text-secondary); font-size: 0.75rem;">${i + 1}</td>
+                    <td style="color: var(--text-secondary); font-size: 0.75rem;">${origIdx + 1}</td>
                     <td><input type="text" name="reg_type" class="cell-input" value="${escapeHtml(reg.reg_type ?? '3')}" style="width: 38px;"></td>
                     <td><input type="text" name="address" class="cell-input" value="${escapeHtml(reg.address ?? '')}" style="width: 70px;"></td>
                     <td><input type="text" name="data_type" class="cell-input" value="${escapeHtml(reg.data_type || 'U16')}" style="width: 65px;"></td>
@@ -2592,7 +2798,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     <td><button type="button" class="btn-text del-row-btn" style="color: #ef4444; font-size: 1rem;">&times;</button></td>
                 `;
                 tr.addEventListener('input', ({ target }) => {
-                    if (editableRegisterFields.has(target.name)) {
+                    if (editableRegisterFields.has(target.name) && currentInspectData?.registers.includes(reg)) {
+                        invalidateEditedCsv();
                         reg[target.name] = target.value.trim();
                     }
                 });
@@ -2601,6 +2808,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     delBtn.addEventListener('click', () => {
                         const targetIdx = currentInspectData.registers.indexOf(reg);
                         if (targetIdx !== -1) {
+                            invalidateEditedCsv();
                             currentInspectData.registers.splice(targetIdx, 1);
                             applyInspectFilter();
                             if (inspectCountBadge) {
@@ -2612,7 +2820,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 const tagBadge = reg.tag ? `<span class="tag-pill">${escapeHtml(reg.tag)}</span>` : '<span style="color: var(--text-secondary);">-</span>';
                 tr.innerHTML = `
-                    <td style="color: var(--text-secondary); font-size: 0.75rem;">${i + 1}</td>
+                    <td style="color: var(--text-secondary); font-size: 0.75rem;">${origIdx + 1}</td>
                     <td><code>${escapeHtml(reg.reg_type ?? '3')}</code></td>
                     <td><strong>${escapeHtml(reg.address ?? '')}</strong></td>
                     <td><span class="badge" style="background: rgba(255,255,255,0.06); font-size: 0.75rem;">${escapeHtml(reg.data_type || '')}</span></td>
@@ -2637,13 +2845,23 @@ document.addEventListener('DOMContentLoaded', () => {
     async function openInspectModal(filename, source, relativePath) {
         if (!inspectModal) return;
         const selection = ++inspectSelection;
+        returnFocus = document.activeElement;
+        inspectBundleLink?.classList.remove('hidden');
+        inspectDownloadLink?.classList.remove('hidden');
+        if (inspectCopyBtn) inspectCopyBtn.disabled = false;
         currentInspectTarget = { filename, source, relativePath };
         currentIniLoadedSelection = -1;
         currentWiringLoadedSelection = -1;
         currentIniRawText = '';
         setInspectSubTab('registers');
         inspectModal.classList.remove('hidden');
+        closeInspectModalBtn?.focus?.();
         if (inspectModalFilename) inspectModalFilename.textContent = filename;
+        if (inspectCountBadge) inspectCountBadge.textContent = 'Loading…';
+        if (inspectPillarsBadge) {
+            inspectPillarsBadge.textContent = 'Not checked';
+            inspectPillarsBadge.className = 'badge';
+        }
         if (inspectModalMeta) inspectModalMeta.textContent = 'Loading definition metadata...';
         if (inspectTableBody) inspectTableBody.innerHTML = '<tr><td colspan="11" style="text-align: center; color: var(--text-secondary);">Loading registers...</td></tr>';
         if (inspectDownloadLink) {
@@ -2686,6 +2904,8 @@ document.addEventListener('DOMContentLoaded', () => {
             renderInspectRows(data.registers);
         } catch (err) {
             if (selection === inspectSelection && inspectTableBody) {
+                if (inspectModalMeta) inspectModalMeta.textContent = 'Definition unavailable';
+                if (inspectCountBadge) inspectCountBadge.textContent = '—';
                 inspectTableBody.innerHTML = `<tr><td colspan="11" style="text-align: center; color: #ef4444;">Failed to load definition: ${escapeHtml(err.message)}</td></tr>`;
             }
         }
@@ -2709,6 +2929,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (inspectDownloadLink && inspectDownloadLink.addEventListener) {
         inspectDownloadLink.addEventListener('click', (e) => {
+            if (currentInspectData?.dirty) {
+                e.preventDefault();
+                return;
+            }
             if (currentInspectData && currentInspectData.isEdited && currentInspectData.csv_content) {
                 if (e && e.preventDefault) e.preventDefault();
                 triggerDownload(currentInspectData.csv_content, currentInspectData.filename || 'definition.csv');
@@ -2749,9 +2973,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const sunspecErrorBox = document.getElementById('sunspecErrorBox');
     const sunspecErrorMessage = document.getElementById('sunspecErrorMessage');
 
+    const sunSpecRequest = requestSlot();
     let sunspecSelectedFile = null;
+    function invalidateSunSpec() {
+        sunSpecRequest.cancel();
+        sunspecResultsSection?.classList.add('hidden');
+        if (sunspecEvaluateBtn) sunspecEvaluateBtn.disabled = false;
+        if (sunspecGenerateBtn) sunspecGenerateBtn.disabled = false;
+    }
+    for (const id of ['sunspecQueryInput', 'sunspecGateModeSelect', 'sunspecStudioBaseSelect', 'sunspecStudioPortsInput']) {
+        document.getElementById(id)?.addEventListener('input', invalidateSunSpec);
+    }
 
     setupDropZone(sunspecDropZone, sunspecFileInput, (file) => {
+        invalidateSunSpec();
         sunspecSelectedFile = file;
         sunspecFileName.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
         sunspecDropZone.classList.add('hidden');
@@ -2760,6 +2995,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (sunspecRemoveFileBtn) {
         sunspecRemoveFileBtn.addEventListener('click', () => {
+            invalidateSunSpec();
             sunspecSelectedFile = null;
             if (sunspecFileInput) sunspecFileInput.value = '';
             sunspecDropZone.classList.remove('hidden');
@@ -2768,11 +3004,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function runSunSpecEvaluation(autoGenerate = false) {
+        invalidateSunSpec();
+        const signal = sunSpecRequest.start();
         const query = (document.getElementById('sunspecQueryInput')?.value || '').trim();
         const mode = document.getElementById('sunspecGateModeSelect')?.value || 'auto';
         const base = document.getElementById('sunspecStudioBaseSelect')?.value || '40000';
         const ports = document.getElementById('sunspecStudioPortsInput')?.value || '0';
 
+        if (!Number.isInteger(Number(ports)) || Number(ports) < 0 || Number(ports) > 64) {
+            showToast('Enter a whole number of MPPT ports from 0 to 64.', 'error');
+            return;
+        }
         if (!sunspecSelectedFile && !query) {
             showToast('Please upload a PICS document or enter an equipment query', 'warning');
             return;
@@ -2792,27 +3034,30 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const res = await fetch('/api/sunspec/evaluate', {
                 method: 'POST',
+                signal,
                 body: formData
             });
             if (!res.ok) {
                 const errData = await res.json().catch(() => ({}));
-                throw new Error(errData.detail || `HTTP ${res.status}`);
+                throw new Error(errorDetailText(errData.detail, `HTTP ${res.status}`));
             }
             const data = await res.json();
-            renderSunSpecResults(data, autoGenerate);
+            if (signal.aborted) return;
+            renderSunSpecResults(data, autoGenerate, signal);
         } catch (err) {
+            if (signal.aborted) return;
             showToast(`SunSpec evaluation error: ${err.message}`, 'error');
             if (sunspecErrorBox && sunspecErrorMessage) {
                 sunspecErrorMessage.textContent = err.message;
                 sunspecErrorBox.classList.remove('hidden');
             }
         } finally {
-            if (sunspecEvaluateBtn) sunspecEvaluateBtn.disabled = false;
-            if (sunspecGenerateBtn) sunspecGenerateBtn.disabled = false;
+            if (!signal.aborted && sunspecEvaluateBtn) sunspecEvaluateBtn.disabled = false;
+            if (!signal.aborted && sunspecGenerateBtn) sunspecGenerateBtn.disabled = false;
         }
     }
 
-    function renderSunSpecResults(data, autoGenerate) {
+    function renderSunSpecResults(data, autoGenerate, signal) {
         if (!sunspecResultsSection) return;
         sunspecResultsSection.classList.remove('hidden');
 
@@ -2868,7 +3113,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (sunspecTargetsList) {
             sunspecTargetsList.innerHTML = '';
-            if (!data.targets || data.targets.length === 0) {
+            if (data.success !== true || data.should_generate !== true || !Array.isArray(data.targets) || data.targets.length === 0) {
                 sunspecTargetsList.innerHTML = '<span style="color: var(--text-secondary); font-size: 0.85rem;">No SunSpec targets planned for generation.</span>';
             } else {
                 data.targets.forEach(tgt => {
@@ -2888,7 +3133,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const btn = card.querySelector('.gen-target-btn');
                     if (btn) {
                         btn.addEventListener('click', async () => {
-                            await generateSingleSunSpecTarget(tgt);
+                            await generateSingleSunSpecTarget(tgt, signal);
                         });
                     }
                     sunspecTargetsList.appendChild(card);
@@ -2896,14 +3141,16 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        if (autoGenerate && data.targets && data.targets.length > 0) {
-            data.targets.forEach(tgt => generateSingleSunSpecTarget(tgt));
+        if (data.success === true && data.should_generate === true && autoGenerate && Array.isArray(data.targets)) {
+            data.targets.forEach(tgt => generateSingleSunSpecTarget(tgt, signal));
         }
     }
 
-    async function generateSingleSunSpecTarget(tgt) {
+    async function generateSingleSunSpecTarget(tgt, signal) {
+        if (signal.aborted) return;
         try {
-            const rawPorts = parseInt(document.getElementById('sunspecStudioPortsInput')?.value || '0', 10);
+            const rawPorts = Number(document.getElementById('sunspecStudioPortsInput')?.value || '0');
+            if (!Number.isInteger(rawPorts) || rawPorts < 0 || rawPorts > 64) throw new Error('Invalid MPPT port count');
             const configuredPorts = Number.isFinite(rawPorts) && rawPorts > 0 ? rawPorts : 4;
             const modelIds = Array.isArray(tgt.model_ids) ? tgt.model_ids : [];
             const payload = {
@@ -2919,14 +3166,18 @@ document.addEventListener('DOMContentLoaded', () => {
             };
             const res = await fetch('/api/sunspec/generate', {
                 method: 'POST',
+                signal,
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const data = await res.json();
+            if (signal.aborted) return;
+            if (data.success !== true || !data.csv_content || !data.filename) throw new Error('No generated definition returned');
             triggerDownload(data.csv_content, data.filename);
             showToast(`Generated & downloaded ${data.filename} (${data.register_count} registers)`, 'success');
         } catch (err) {
+            if (signal.aborted) return;
             showToast(`Generation failed: ${err.message}`, 'error');
         }
     }

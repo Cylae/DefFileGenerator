@@ -1,5 +1,7 @@
 # WebdynSunPM DefFileGenerator & Documentation Parser
 
+[Supplementary catalog](catalog/README.md) provides 24 verified Gill and IMT configurations with firmware requirements and direct CSV and INI links.
+
 [Français](README.fr.md) · [English and French manuals](docs/index.md) · [Catalog audit](docs/catalog-audit.md)
 
 <p align="center">
@@ -486,8 +488,11 @@ The built-in Web Studio provides conversion, discovery, tagging, audit, library,
 1. **Convert Datasheet**: Drag-and-drop ingestion of PDF, XLSX, XLSM, CSV, or XML documents, interactive configuration (manufacturer, model, protocol, category), and real-time tabular preview with one-click CSV export.
 2. **SunPM Tagger**: Upload an existing or newly generated definition to automatically enrich and align register tags with canonical Webdyn SunPM semantics (`P_AC`, `Q_AC`, `E_TOT`, etc.) with phase inference and category override.
 3. **Validator & Auditor**: In-depth rule validation checking syntax, 11-column integrity, Modbus interval address collisions/overlaps, and providing a 1-click automatic remediation download.
-4. **Equipment Library**. Search production or reference definitions. Inspection and download use the selected entry's catalog and relative path. The editor keeps unshown rows and operation fields when revalidating edits.
-5. **Autonomous Discovery**. Resolve a catalog reference or upload a source for offline semantic and WebdynSunPM profile checks.
+4. **Library**. Choose Production, Supplementary or Archives. Supplementary contains the [Gill and IMT profiles](catalog/README.md). Select Inspect to review registers, Classic requests and wiring. Paired ZIP includes the indexed INI even when several devices share it. Editing hides the original ZIP and disables CSV export until revalidation passes. Revalidation preserves forced write, operation fields and filtered rows. It never writes back to the library.
+5. **Discovery**. Resolve a catalog reference or upload a source for offline semantic and WebdynSunPM profile checks.
+6. **SunSpec Studio**. Evaluate a reference or document before generating a profile. Changing the input invalidates pending downloads.
+7. **Versions & Commits**. Review the snapshot and destination before restoring. The browser defaults to `restored_definitions`. The snapshot list shows stored files, not a simulation of filesystem changes.
+8. **Duplicates & Quality** and **Audit trail**. Review duplicate groups and past operations. A scan of an empty directory provides no compliance evidence.
 
 ```powershell
 # Recommended CLI entrypoint (after pip install -e ".[web]"):
@@ -502,7 +507,8 @@ uvicorn web.app:app --host 127.0.0.1 --port 8000
   - `POST /api/validate`: Structural and syntax validator.
   - `POST /api/tag`: SunPM semantic tag enrichment engine.
   - `POST /api/audit`: Comprehensive audit and automatic remediation engine.
-  - `GET /api/library`: Equipment definition catalog metadata provider.
+  - `GET /api/library` accepts `source=production`, `source=definitions` or `source=supplementary`. Web Studio sets `strict_source=true` to avoid fallback between production and archives. Older clients retain fallback by default.
+  - `GET /api/catalog/search?source=supplementary` and `GET /api/catalog/verify?source=supplementary` expose the indexed catalog. A mismatched file hash blocks the corresponding library download with HTTP 409.
   - `GET /api/library/{filename}` and `GET /api/library/{filename}/inspect` accept the catalog entry's `source` and `relative_path` parameters.
   - `POST /api/discovery/lookup` checks a catalog reference. `POST /api/discovery/upload` accepts a manual register source.
 

@@ -91,6 +91,7 @@ module = [
   "DefFileGenerator.catalog_service",
   "DefFileGenerator.def_gen",
   "DefFileGenerator.duplicate_detector",
+  "DefFileGenerator.error_codes",
   "DefFileGenerator.excel_modbus_extractor",
   "DefFileGenerator.extractor",
   "DefFileGenerator.io_utils",

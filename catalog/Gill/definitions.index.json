@@ -1,0 +1,186 @@
+{
+  "manufacturer": "Gill Instruments",
+  "title": "MaxiMet Compact Weather Station User Manual",
+  "revision": "1957-PS-021 Issue 14",
+  "source": "https://gillinstruments.com/wp-content/uploads/2026/10/1957-ps-021-maximet-manual-iss14.pdf",
+  "sha256": "30d38e0ee7b94700ddbc2ac86aa7ec54e87f2e7aa86c49ca4917c13500f38942",
+  "retrieved": "2026-12-16",
+  "serial_min": "24260001",
+  "targets": [
+    "WebdynSunPM",
+    "WebdynSun"
+  ],
+  "models": [
+    {
+      "model": "GMX200",
+      "firmware": "2.26.04",
+      "page": 125,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX200_Generic.csv": "a02c0548c2957714c11f2dceb72ed0891fcd0293bd67841f06dddc840cf20062",
+        "SEN_Gill_MaxiMet_GMX200_Generic.ini": "eb694988a9a1a4d3dead984a07173e5961662ee084becae5411b99812dfa6985"
+      }
+    },
+    {
+      "model": "GMX200 GPS",
+      "firmware": "2.26.04",
+      "page": 125,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX200_GPS_Generic.csv": "2f2aaeeb16fbd258dd301fb7ca1ef90cf00271bcc318ad8602e6da3a95d3469f",
+        "SEN_Gill_MaxiMet_GMX200_GPS_Generic.ini": "a9f6999ff8cf3e89366449f7ba04c60160899e9c41dac1e55844baf56f1cb2ea"
+      }
+    },
+    {
+      "model": "GMX240 GPS",
+      "firmware": "2.26.04",
+      "page": 127,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX240_GPS_Generic.csv": "1c304d96e2c10431324cb6fa47b60214e8d97e366fa115aa054e9aae0ec5c430",
+        "SEN_Gill_MaxiMet_GMX240_GPS_Generic.ini": "951cdea291fef786bfb7310f50219ebcdf0ebf74ef9be1e02af595500e14c789"
+      }
+    },
+    {
+      "model": "GMX300",
+      "firmware": "2.26.04",
+      "page": 128,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX300_Generic.csv": "73f890b4a0c86c2015897f8a01780ad12b9444c461ef88700c66eae39722a8f6",
+        "SEN_Gill_MaxiMet_GMX300_Generic.ini": "31463d4876b776450bdb689e0353d8b9e9b36bcc2991c6e4a15b6f2bb08094a2"
+      }
+    },
+    {
+      "model": "GMX301",
+      "firmware": "2.26.04",
+      "page": 128,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX301_Generic.csv": "dfce1c7c52910574adcf4790ed5098f8231dc8754d5a9adce613154e4cfb8992",
+        "SEN_Gill_MaxiMet_GMX301_Generic.ini": "eb0d6d36a00d8aefa554174c2cd80361d9ced3022c94a273aed996991db14399"
+      }
+    },
+    {
+      "model": "GMX500",
+      "firmware": "2.26.04",
+      "page": 129,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX500_Generic.csv": "d6b7fd8301ed92720ed66e340526d1738aa078cbfd22df77a7a4170c53c3616e",
+        "SEN_Gill_MaxiMet_GMX500_Generic.ini": "3ea5ac7efbc7f78842c2cb03af1ae87614c02503d112ce2ce5fbdb35c16ea206"
+      }
+    },
+    {
+      "model": "GMX500 GPS",
+      "firmware": "2.26.04",
+      "page": 130,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX500_GPS_Generic.csv": "5dffe82a615fdbb36a15092ba0f2dd9009fb263079e41ea4c79c13be48d113c8",
+        "SEN_Gill_MaxiMet_GMX500_GPS_Generic.ini": "efcea6a21ed9adb06d8ebf65b2ff855f1941ed3f2467a015b4b52e16c54c2c98"
+      }
+    },
+    {
+      "model": "GMX501",
+      "firmware": "2.26.04",
+      "page": 131,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX501_Generic.csv": "0a8a7c0915f3763ab888ba53c130ecb2fbda69eac4417b0932c9851e7ffb6e72",
+        "SEN_Gill_MaxiMet_GMX501_Generic.ini": "62dd898cbf776ea586a917d3f3f3c057e971f9309edc8eea6e2ee0557448219d"
+      }
+    },
+    {
+      "model": "GMX501 GPS",
+      "firmware": "2.26.04",
+      "page": 132,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX501_GPS_Generic.csv": "0e85f5a693d175abf54af232a85a114a0aa38435d6390d6cd63b14f100c1c3cc",
+        "SEN_Gill_MaxiMet_GMX501_GPS_Generic.ini": "a9acb71a60109136e8728ab45cf3baae7a35f66be96b607925a08ccb307dc55b"
+      }
+    },
+    {
+      "model": "GMX551",
+      "firmware": "2.26.04",
+      "page": 133,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX551_Generic.csv": "c913fe972b623da4337c81ee5912652d82a2d28249ad0c6cb7c9886a075940bf",
+        "SEN_Gill_MaxiMet_GMX551_Generic.ini": "6fc14fee72637a6ae3615df144c09f6ddb32b85e7898173ccc391c1d87487529"
+      }
+    },
+    {
+      "model": "GMX551 GPS",
+      "firmware": "2.26.04",
+      "page": 134,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX551_GPS_Generic.csv": "ca89e82dce58e8cdea2de931d1a7d118954d9431cdc51c0283c2499959607003",
+        "SEN_Gill_MaxiMet_GMX551_GPS_Generic.ini": "1cae5bef44066173dd8ad3c9400ff899f06004dbeb0f099e6aa0a47cd9f9e165"
+      }
+    },
+    {
+      "model": "GMX552",
+      "firmware": "2.29.08",
+      "page": 135,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX552_Generic.csv": "026cca14f483d1342a8a45f517e3b3718308d2ebfae77115a7e0ebfb15470657",
+        "SEN_Gill_MaxiMet_GMX500_Generic.ini": "3ea5ac7efbc7f78842c2cb03af1ae87614c02503d112ce2ce5fbdb35c16ea206"
+      }
+    },
+    {
+      "model": "GMX552 GPS",
+      "firmware": "2.29.08",
+      "page": 136,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX552_GPS_Generic.csv": "ce92d9f68e97f735ad5a0a53aced2498b9c2c67d99d57974e4ae8f9e74d06eef",
+        "SEN_Gill_MaxiMet_GMX500_GPS_Generic.ini": "efcea6a21ed9adb06d8ebf65b2ff855f1941ed3f2467a015b4b52e16c54c2c98"
+      }
+    },
+    {
+      "model": "GMX550",
+      "firmware": "2.26.04",
+      "page": 137,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX550_Generic.csv": "4fcfea94bafbef76efd392d766f63eb4b4d8c6c0bc8f6994b5fe2fd09c6d7800",
+        "SEN_Gill_MaxiMet_GMX550_Generic.ini": "e7362378fa903da4408abdaac7cfab0f27065715fc299028d1ab2198b0c5b2df"
+      }
+    },
+    {
+      "model": "GMX600",
+      "firmware": "2.26.04",
+      "page": 137,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX600_Generic.csv": "8900ccd03309f886727489abb2e91d80b1e691fa349050fc09d7d1fc68fbcfd2",
+        "SEN_Gill_MaxiMet_GMX550_Generic.ini": "e7362378fa903da4408abdaac7cfab0f27065715fc299028d1ab2198b0c5b2df"
+      }
+    },
+    {
+      "model": "GMX603",
+      "firmware": "2.26.04",
+      "page": 137,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX603_Generic.csv": "5881166a79e1bcda7c23bdc4ad2fb46fb5231200129688090d59be58b73c074a",
+        "SEN_Gill_MaxiMet_GMX550_Generic.ini": "e7362378fa903da4408abdaac7cfab0f27065715fc299028d1ab2198b0c5b2df"
+      }
+    },
+    {
+      "model": "GMX550 GPS",
+      "firmware": "2.26.04",
+      "page": 138,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX550_GPS_Generic.csv": "675f1dc22c13efdde880e52021e4fe6a0d80465776c21b8b228fb69df100dfc4",
+        "SEN_Gill_MaxiMet_GMX550_GPS_Generic.ini": "5dddd27681fd293a66506ba65f1386a119669a46fed6bf4ab835e98370f6f412"
+      }
+    },
+    {
+      "model": "GMX600 GPS",
+      "firmware": "2.26.04",
+      "page": 138,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX600_GPS_Generic.csv": "5d2168746cc0d63715db6aa7cf0fd62bde85200ac8d66b9f51a96cbf99ded823",
+        "SEN_Gill_MaxiMet_GMX550_GPS_Generic.ini": "5dddd27681fd293a66506ba65f1386a119669a46fed6bf4ab835e98370f6f412"
+      }
+    },
+    {
+      "model": "GMX603 GPS",
+      "firmware": "2.26.04",
+      "page": 138,
+      "files": {
+        "SEN_Gill_MaxiMet_GMX603_GPS_Generic.csv": "472a2ea78503681f2bdd66b32d5d915c03f3bb8d2c918982cd2f2585522179f7",
+        "SEN_Gill_MaxiMet_GMX550_GPS_Generic.ini": "5dddd27681fd293a66506ba65f1386a119669a46fed6bf4ab835e98370f6f412"
+      }
+    }
+  ]
+}

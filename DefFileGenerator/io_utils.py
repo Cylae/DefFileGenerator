@@ -8,7 +8,8 @@ import shutil
 import tempfile
 import threading
 import time
-from collections.abc import Iterable, Iterator
+from collections.abc import Generator as AbcGenerator
+from collections.abc import Iterable
 from contextlib import contextmanager
 from pathlib import Path
 from typing import BinaryIO, TextIO
@@ -229,7 +230,9 @@ def _atomic_replace(staging_path: str, target: str) -> None:
 
 
 @contextmanager
-def _staged_descriptor(destination: str | os.PathLike[str]) -> Iterator[tuple[int, str, str]]:
+def _staged_descriptor(
+    destination: str | os.PathLike[str],
+) -> AbcGenerator[tuple[int, str, str], None, None]:
     """Create a temporary staging file beside *destination* and atomically replace on exit."""
     target = os.path.abspath(os.fspath(destination))
     parent = os.path.dirname(target)
@@ -251,7 +254,7 @@ def _staged_descriptor(destination: str | os.PathLike[str]) -> Iterator[tuple[in
 @contextmanager
 def staged_text_output(
     destination: str | os.PathLike[str], encoding: str = "utf-8"
-) -> Iterator[TextIO]:
+) -> AbcGenerator[TextIO, None, None]:
     """Replace a text file only after the complete write and disk sync succeed."""
     with _staged_descriptor(destination) as (descriptor, _staging_path, _target):
         try:
@@ -266,7 +269,9 @@ def staged_text_output(
 
 
 @contextmanager
-def staged_bytes_output(destination: str | os.PathLike[str]) -> Iterator[BinaryIO]:
+def staged_bytes_output(
+    destination: str | os.PathLike[str],
+) -> AbcGenerator[BinaryIO, None, None]:
     """Replace a binary file only after the complete write and disk sync succeed."""
     with _staged_descriptor(destination) as (descriptor, _staging_path, _target):
         try:

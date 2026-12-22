@@ -29,7 +29,8 @@ import stat
 import sys
 import threading
 from collections import defaultdict
-from collections.abc import Callable, Iterator
+from collections.abc import Callable
+from collections.abc import Generator as AbcGenerator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -146,7 +147,7 @@ class _ThreadLocalSuppressFilter(logging.Filter):
 
 
 @contextmanager
-def _suppress_thread_logs() -> Iterator[None]:
+def _suppress_thread_logs() -> AbcGenerator[None, None, None]:
     global _FILTER_INSTALLED
     if not _FILTER_INSTALLED:
         with _FILTER_LOCK:

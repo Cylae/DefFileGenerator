@@ -1,0 +1,19 @@
+Modbus;Sensor;Gill;MaxiMet_GMX550_GPS;;;;;;;
+1;3;0_4;STRING;;Node;node;1.000000;0.000000;;4
+2;3;2;F32;;Direction;direction;1.000000;0.000000;°;4
+3;3;4;F32;;Speed;speed;1.000000;0.000000;m/s;4
+4;3;6;F32;;Corrected Direction;corrected_direction;1.000000;0.000000;°;4
+5;3;8;F32;;Corrected Speed;corrected_speed;1.000000;0.000000;m/s;4
+6;3;10;F32;;Pressure;pressure;1.000000;0.000000;hPa;4
+7;3;12;F32;;Relative Humidity;relative_humidity;1.000000;0.000000;%;4
+8;3;14;F32;;Temperature;temperature;1.000000;0.000000;°C;4
+9;3;16;F32;;Dewpoint;dewpoint;1.000000;0.000000;°C;4
+10;3;18;F32;;Total Precipitation;total_precipitation;1.000000;0.000000;mm;4
+11;3;20;F32;;Precipitation Intensity;precipitation_intensity;1.000000;0.000000;mm/h;4
+12;3;22;F32;;GPS Latitude;gps_latitude;1.000000;0.000000;°;4
+13;3;24;F32;;GPS Longitude;gps_longitude;1.000000;0.000000;°;4
+14;3;26;F32;;GPS Height;gps_height;1.000000;0.000000;m;4
+15;3;28_16;STRING;;Date;date;1.000000;0.000000;;4
+16;3;36_16;STRING;;Time;time;1.000000;0.000000;;4
+17;3;44;F32;;Supply Voltage;supply_voltage;1.000000;0.000000;V;4
+18;3;46;U32;;Status;status;1.000000;0.000000;;4

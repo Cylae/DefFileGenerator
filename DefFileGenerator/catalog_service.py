@@ -8,6 +8,7 @@ Web Studio API (`/api/catalog/*`) to query, audit, and synchronize WebdynSunPM
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import os
 import re
@@ -41,11 +42,51 @@ def _normalize_key(text: str) -> str:
     return _NORM_RE.sub("", text.strip().casefold())
 
 
+def _companion(csv_path: Path) -> tuple[Path, str | None]:
+    """Resolve legacy layouts or a hash-pinned, read-only supplementary mapping."""
+    folder = csv_path.parent
+    if folder.name.casefold() == "webdynsunpm":
+        return folder.parent / "WebdynSun" / f"{csv_path.stem}.ini", None
+    index = folder / "definitions.index.json"
+    if not index.exists() and not index.is_symlink():
+        return csv_path.with_suffix(".ini"), None
+    if index.is_symlink() or not index.is_file() or index.stat().st_size > _MAX_MANIFEST_BYTES:
+        raise ValueError("Invalid catalog index")
+    try:
+        payload = json.loads(index.read_bytes())
+    except (ValueError, RecursionError) as exc:
+        raise ValueError("Unreadable catalog index") from exc
+    if not isinstance(payload, dict) or not isinstance(payload.get("models"), list):
+        raise ValueError("Invalid model list")
+    source = payload.get("source")
+    if not isinstance(source, str) or not re.fullmatch(r"https://[A-Za-z0-9.-]+/[^\s]+", source):
+        raise ValueError("Invalid source URL")
+    matches = [
+        item["files"]
+        for item in payload["models"]
+        if isinstance(item, dict)
+        and isinstance(item.get("files"), dict)
+        and csv_path.name in item["files"]
+    ]
+    if len(matches) != 1 or len(matches[0]) != 2:
+        raise ValueError("Missing or ambiguous indexed pair")
+    files = matches[0]
+    name = next(key for key in files if key != csv_path.name)
+    if not re.fullmatch(r"(?:SEN|MET|INV|BAT|COM|OTH)_[A-Za-z0-9_.-]+[.]ini", name):
+        raise ValueError("Invalid indexed INI filename")
+    ini = folder / name
+    for path in (csv_path, ini):
+        if path.is_symlink() or not path.is_file() or path.resolve().parent != folder.resolve():
+            raise ValueError(f"Missing or unsafe indexed file: {path.name}")
+        with path.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != files[path.name]:
+                raise ValueError(f"Indexed digest mismatch: {path.name}")
+    return ini, source
+
+
 def resolve_companion_ini_path(csv_path: Path) -> Path:
-    """Resolve the paired WebdynSun Classic `.ini` path for a SunPM `.csv` file."""
-    if csv_path.parent.name.casefold() == "webdynsunpm":
-        return csv_path.parent.parent / "WebdynSun" / f"{csv_path.stem}.ini"
-    return csv_path.with_suffix(".ini")
+    """Resolve the paired WebdynSun Classic definition."""
+    return _companion(csv_path)[0]
 
 
 def _read_csv_header_and_count(csv_path: Path) -> tuple[list[str], int]:
@@ -294,6 +335,30 @@ class CatalogIniRegenResult:
         }
 
 
+@dataclass(frozen=True)
+class SourcesVerifyResult:
+    sources_dir: str
+    manifest_documents: int
+    verified_documents: int
+    missing_files: tuple[str, ...]
+    hash_mismatches: tuple[str, ...]
+    unindexed_files: tuple[str, ...]
+    missing_definitions: tuple[str, ...]
+    passed: bool
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "sources_dir": self.sources_dir,
+            "manifest_documents": self.manifest_documents,
+            "verified_documents": self.verified_documents,
+            "missing_files": list(self.missing_files),
+            "hash_mismatches": list(self.hash_mismatches),
+            "unindexed_files": list(self.unindexed_files),
+            "missing_definitions": list(self.missing_definitions),
+            "passed": self.passed,
+        }
+
+
 def search_catalog(
     catalog_dir: Path,
     *,
@@ -352,7 +417,7 @@ def search_catalog(
             if query_cf not in haystack:
                 continue
 
-        ini_path = resolve_companion_ini_path(csv_path)
+        ini_path, indexed_source = _companion(csv_path)
         has_ini = ini_path.is_file()
         ini_rel: str | None = None
         if has_ini:
@@ -386,7 +451,7 @@ def search_catalog(
                 has_ini=has_ini,
                 registers=reg_count,
                 size_kb=size_kb,
-                source_documents=src_docs,
+                source_documents=(indexed_source,) if indexed_source else src_docs,
             )
         )
 
@@ -428,6 +493,12 @@ def verify_catalog(
             strict_crlf=strict_crlf,
             generator=generator,
         )
+        try:
+            ini_path = resolve_companion_ini_path(csv_path)
+        except (ValueError, OSError) as exc:
+            invalid_csvs += 1
+            issues.append(CatalogVerifyIssue(rel_csv, tuple(pillar_issues) + (str(exc),), ()))
+            continue
         if csv_ok:
             valid_csvs += 1
         else:
@@ -435,7 +506,6 @@ def verify_catalog(
 
         ini_issues: list[str] = []
         if check_ini_parity:
-            ini_path = resolve_companion_ini_path(csv_path)
             if not ini_path.is_file():
                 missing_inis += 1
                 ini_issues.append(f"Missing companion INI: {ini_path.name}")
@@ -510,7 +580,12 @@ def regenerate_catalog_inis(
 
     for csv_path in csv_files:
         rel_csv = csv_path.relative_to(resolved_dir).as_posix()
-        ini_path = resolve_companion_ini_path(csv_path)
+        try:
+            ini_path, indexed_source = _companion(csv_path)
+        except (ValueError, OSError) as exc:
+            errors += 1
+            error_files.append(f"{rel_csv}: {exc}")
+            continue
         expected_bytes, render_errs = _expected_ini_bytes(csv_path)
         if render_errs or expected_bytes is None:
             errors += 1
@@ -540,9 +615,19 @@ def regenerate_catalog_inis(
             changed_files.append(ini_rel)
             continue
 
+        if indexed_source:
+            errors += 1
+            error_files.append(f"{rel_csv}: regenerate the indexed set from its source")
+            continue
         try:
             ini_path.parent.mkdir(parents=True, exist_ok=True)
-            convert_sunpm_csv_to_webdynsun_ini(csv_path, ini_path, split_64bit=False)
+            ok, conversion_errors = convert_sunpm_csv_to_webdynsun_ini(
+                csv_path, ini_path, split_64bit=False
+            )
+            if not ok:
+                errors += 1
+                error_files.append(f"{rel_csv}: {conversion_errors}")
+                continue
         except Exception as exc:
             errors += 1
             error_files.append(f"{rel_csv}: {exc}")
@@ -561,4 +646,118 @@ def regenerate_catalog_inis(
         check_only=check_only,
         changed_files=tuple(changed_files),
         error_files=tuple(error_files),
+    )
+
+
+def verify_sources_manifest(
+    sources_dir: Path,
+    catalog_dir: Path | None = None,
+) -> SourcesVerifyResult:
+    """Verify ``sources/MANIFEST.json`` SHA-256 fixity, unindexed orphans, and catalog links."""
+    resolved_sources = sources_dir.resolve()
+    manifest_path = resolved_sources / "MANIFEST.json"
+    if not manifest_path.is_file():
+        return SourcesVerifyResult(
+            sources_dir=str(resolved_sources),
+            manifest_documents=0,
+            verified_documents=0,
+            missing_files=("MANIFEST.json",),
+            hash_mismatches=(),
+            unindexed_files=(),
+            missing_definitions=(),
+            passed=False,
+        )
+
+    payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+    docs = payload.get("documents", []) if isinstance(payload, dict) else []
+
+    known_defs: set[str] | None = None
+    if catalog_dir is not None and catalog_dir.is_dir():
+        known_defs = {p.name for p in iter_definition_csvs(catalog_dir)}
+
+    indexed_rel_paths: set[str] = set()
+    missing_files: list[str] = []
+    hash_mismatches: list[str] = []
+    missing_definitions: list[str] = []
+    verified = 0
+
+    for entry in docs:
+        if not isinstance(entry, dict):
+            continue
+        raw_rel = str(entry.get("relative_path", "")).strip()
+        if not raw_rel:
+            continue
+        rel_under_sources = raw_rel[8:] if raw_rel.startswith("sources/") else raw_rel
+        indexed_rel_paths.add(rel_under_sources)
+
+        target = (resolved_sources / rel_under_sources).resolve()
+        if not target.is_relative_to(resolved_sources) or not target.is_file():
+            missing_files.append(raw_rel)
+            continue
+
+        expected_sha = str(entry.get("sha256", "")).strip().lower()
+        expected_size = entry.get("size_bytes")
+        actual_bytes = target.read_bytes()
+        actual_sha = hashlib.sha256(actual_bytes).hexdigest().lower()
+        if expected_sha and actual_sha != expected_sha:
+            hash_mismatches.append(f"{raw_rel}: sha256 {actual_sha[:12]} != {expected_sha[:12]}")
+            continue
+        if isinstance(expected_size, int) and len(actual_bytes) != expected_size:
+            hash_mismatches.append(f"{raw_rel}: size {len(actual_bytes)} != {expected_size}")
+            continue
+
+        if known_defs is not None:
+            for def_name in entry.get("definitions_generated") or []:
+                if isinstance(def_name, str) and def_name and def_name not in known_defs:
+                    missing_definitions.append(f"{raw_rel} -> {def_name}")
+
+        verified += 1
+
+    supported_exts = {
+        ".pdf",
+        ".xlsx",
+        ".xls",
+        ".xlsm",
+        ".csv",
+        ".html",
+        ".htm",
+        ".xml",
+        ".json",
+        ".png",
+    }
+    viewer_asset_dirs = {"images", "scripts", "licence"}
+    unindexed_files: list[str] = []
+    for disk_file in sorted(resolved_sources.rglob("*")):
+        if not disk_file.is_file():
+            continue
+        rel_parts = disk_file.relative_to(resolved_sources).parts
+        if len(rel_parts) <= 1:
+            continue
+        if any(part in viewer_asset_dirs for part in rel_parts[:-1]):
+            continue
+        if (
+            disk_file.name.startswith(("~$", ".~lock.", "."))
+            or disk_file.suffix.lower() not in supported_exts
+        ):
+            continue
+        rel = disk_file.relative_to(resolved_sources).as_posix()
+        if rel not in indexed_rel_paths:
+            unindexed_files.append(f"sources/{rel}")
+
+    passed = (
+        len(docs) > 0
+        and not missing_files
+        and not hash_mismatches
+        and not unindexed_files
+        and not missing_definitions
+    )
+    return SourcesVerifyResult(
+        sources_dir=str(resolved_sources),
+        manifest_documents=len(docs),
+        verified_documents=verified,
+        missing_files=tuple(missing_files),
+        hash_mismatches=tuple(hash_mismatches),
+        unindexed_files=tuple(unindexed_files),
+        missing_definitions=tuple(missing_definitions),
+        passed=passed,
     )

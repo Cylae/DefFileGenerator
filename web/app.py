@@ -18,12 +18,12 @@ import tempfile
 import threading
 import weakref
 from collections import deque
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from itertools import islice
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any
 
 import anyio
 
@@ -120,6 +120,9 @@ from web.schemas import (  # noqa: E402
 from web.schemas import (  # noqa: E402
     LibraryItem as LibraryItem,
 )
+from web.schemas import (
+    LibrarySource as LibrarySource,
+)
 from web.schemas import (  # noqa: E402
     PillarsResponse as PillarsResponse,
 )
@@ -134,6 +137,9 @@ from web.schemas import (  # noqa: E402
 )
 from web.schemas import (  # noqa: E402
     RevalidateDefinitionResponse as RevalidateDefinitionResponse,
+)
+from web.schemas import (  # noqa: E402
+    SourcesVerifyResponse as SourcesVerifyResponse,
 )
 from web.schemas import (  # noqa: E402
     SunSpecEvaluateResponse as SunSpecEvaluateResponse,
@@ -291,7 +297,7 @@ app.include_router(versions_discovery_router)
 
 
 @asynccontextmanager
-async def _upload_workspace() -> AsyncIterator[str]:
+async def _upload_workspace() -> AsyncGenerator[str, None]:
     workspace = await run_in_threadpool(tempfile.TemporaryDirectory)
     try:
         yield str(workspace.name)
@@ -1094,19 +1100,54 @@ async def audit_file(
         return AuditResponse(**result)
 
 
+def _supplementary_root(layout: ProjectLayout) -> Path:
+    root = layout.root / "catalog"
+    if root.resolve() != layout.root.resolve() / "catalog":
+        raise HTTPException(status_code=409, detail="Invalid supplementary catalog root.")
+    return root
+
+
+def _catalog_root(layout: ProjectLayout, source: LibrarySource | None) -> Path:
+    if source == "supplementary":
+        return _supplementary_root(layout)
+    if source == "definitions":
+        return layout.definitions
+    return layout.production if source or layout.production.is_dir() else layout.definitions
+
+
+def _indexed_ini(path: Path) -> Path:
+    from DefFileGenerator.catalog_service import resolve_companion_ini_path
+
+    try:
+        if path.resolve() != path or not (path.parent / "definitions.index.json").is_file():
+            raise ValueError("Missing or redirected index")
+        ini = resolve_companion_ini_path(path)
+        if ini.parent != path.parent or not ini.is_file():
+            raise ValueError("Invalid pair")
+        return ini
+    except (OSError, RuntimeError, ValueError) as exc:
+        raise HTTPException(
+            status_code=409, detail="Supplementary catalog integrity check failed."
+        ) from exc
+
+
 @app.get("/api/library", response_model=list[LibraryItem])
 def get_library(
-    source: str = "production",
+    source: LibrarySource = "production",
     category: str | None = None,
     manufacturer: str | None = None,
     q: str | None = None,
+    strict_source: bool = False,
 ) -> list[LibraryItem]:
     """Lists definitions from the selected local catalog."""
     layout = _library_layout()
     definitions_dir = str(layout.definitions)
     production_dir = str(layout.production)
 
-    if source == "production":
+    if source == "supplementary":
+        target_dir = str(_supplementary_root(layout))
+        source_name: LibrarySource = source
+    elif source == "production":
         if os.path.exists(production_dir):
             target_dir = production_dir
             source_name = "production"
@@ -1123,7 +1164,12 @@ def get_library(
         source_name = "production"
     else:
         return []
+    if strict_source and source != source_name:
+        return []
     all_items = _get_directory_catalog(target_dir, source_name)
+    if source == "supplementary":
+        for entry in all_items:
+            _indexed_ini(Path(target_dir) / entry.relative_path)
 
     query_str = q.lower().strip() if q else None
     cat_filter = category.upper().strip() if category else None
@@ -1155,18 +1201,19 @@ async def api_catalog_search(
     prefix: str = "",
     min_registers: int = 0,
     limit: int | None = None,
+    source: LibrarySource | None = None,
 ) -> CatalogSearchResponse:
-    """Search the canonical production catalog with companion INI and source provenance metadata."""
+    """Search a local catalog with companion INI and source provenance metadata."""
     from DefFileGenerator.catalog_service import search_catalog
 
     layout = _library_layout()
-    target_dir = layout.production if layout.production.is_dir() else layout.definitions
+    target_dir = await run_in_threadpool(_catalog_root, layout, source)
     sources_dir = layout.root / "sources"
     try:
         result = await run_in_threadpool(
             search_catalog,
             target_dir,
-            sources_dir=sources_dir if sources_dir.is_dir() else None,
+            sources_dir=None if source == "supplementary" else sources_dir,
             query=q,
             manufacturer=manufacturer,
             prefix=prefix,
@@ -1188,12 +1235,13 @@ async def api_catalog_search(
 async def api_catalog_verify(
     strict_crlf: bool = True,
     check_ini_parity: bool = True,
+    source: LibrarySource | None = None,
 ) -> CatalogVerifyResponse:
-    """Verify the canonical production catalog against the 5 Pillars and Classic INI parity."""
+    """Verify the selected catalog against the 5 Pillars and Classic INI parity."""
     from DefFileGenerator.catalog_service import verify_catalog
 
     layout = _library_layout()
-    target_dir = layout.production if layout.production.is_dir() else layout.definitions
+    target_dir = await run_in_threadpool(_catalog_root, layout, source)
     result = await run_in_threadpool(
         verify_catalog,
         target_dir,
@@ -1213,7 +1261,25 @@ async def api_catalog_verify(
     )
 
 
-LibrarySource = Literal["production", "definitions"]
+@app.get("/api/catalog/sources-verify", response_model=SourcesVerifyResponse)
+async def api_catalog_sources_verify() -> SourcesVerifyResponse:
+    """Verify sources/MANIFEST.json SHA-256 fixity and catalog linkage."""
+    from DefFileGenerator.catalog_service import verify_sources_manifest
+
+    layout = _library_layout()
+    sources_dir = layout.root / "sources"
+    catalog_dir = layout.production if layout.production.is_dir() else layout.definitions
+    result = await run_in_threadpool(verify_sources_manifest, sources_dir, catalog_dir)
+    return SourcesVerifyResponse(
+        sources_dir=result.sources_dir,
+        manifest_documents=result.manifest_documents,
+        verified_documents=result.verified_documents,
+        missing_files=list(result.missing_files),
+        hash_mismatches=list(result.hash_mismatches),
+        unindexed_files=list(result.unindexed_files),
+        missing_definitions=list(result.missing_definitions),
+        passed=result.passed,
+    )
 
 
 def _is_library_definition(path: Path, root: Path) -> bool:
@@ -1243,6 +1309,8 @@ def _resolve_library_definition(
 
     layout = _library_layout()
     roots = {"production": layout.production, "definitions": layout.definitions}
+    if source == "supplementary":
+        roots[source] = _supplementary_root(layout)
     if relative_path is not None:
         parts = relative_path.split("/")
         if (
@@ -1255,6 +1323,8 @@ def _resolve_library_definition(
         root = roots[source].resolve()
         candidate = root.joinpath(*parts)
         if _is_library_definition(candidate, root):
+            if source == "supplementary":
+                _indexed_ini(candidate)
             return candidate
     else:
         selected_roots = [roots[source]] if source else roots.values()
@@ -1281,6 +1351,8 @@ def _resolve_library_definition(
             if len(chosen) > 1:
                 raise HTTPException(status_code=409, detail="Select a specific catalog entry.")
             if chosen:
+                if source == "supplementary":
+                    _indexed_ini(chosen[0])
                 return chosen[0]
 
     raise HTTPException(status_code=404, detail=f"Definition '{safe_filename}' not found.")
@@ -1290,7 +1362,11 @@ def _ensure_library_path_contained(file_path: Path) -> Path:
     """Resolve *file_path* and verify it remains strictly within allowed library roots."""
     resolved = file_path.resolve()
     layout = _library_layout()
-    allowed_roots = (layout.production.resolve(), layout.definitions.resolve())
+    allowed_roots = (
+        layout.production.resolve(),
+        layout.definitions.resolve(),
+        layout.root.resolve() / "catalog",
+    )
     if not any(resolved.is_relative_to(root) for root in allowed_roots):
         raise HTTPException(status_code=400, detail="Invalid definition path.")
     return resolved
@@ -1355,6 +1431,7 @@ def inspect_library_file(
         pillar_issues=pillar_issues,
         header={
             "protocol": protocol,
+            "forced_write": header_cols[4] if len(header_cols) > 4 else "",
             "category": category,
             "manufacturer": mfg,
             "model": model,
@@ -1418,7 +1495,21 @@ def revalidate_definition(
 
     buf = io.StringIO()
     writer = csv.writer(buf, delimiter=";", lineterminator="\r\n")
-    writer.writerow([protocol, category, manufacturer, model, "", "", "", "", "", "", ""])
+    writer.writerow(
+        [
+            protocol,
+            category,
+            manufacturer,
+            model,
+            _sanitize_revalidate_field(payload.forced_write),
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+        ]
+    )
 
     for idx, reg in enumerate(payload.registers, start=1):
         writer.writerow(

@@ -1544,6 +1544,7 @@ def catalog_command(args: argparse.Namespace) -> None:
         regenerate_catalog_inis,
         search_catalog,
         verify_catalog,
+        verify_sources_manifest,
     )
 
     action = getattr(args, "catalog_action", None)
@@ -1627,7 +1628,34 @@ def catalog_command(args: argparse.Namespace) -> None:
             sys.exit(1)
         return
 
-    logging.error("Specify a catalog sub-action: search, verify, or regenerate-ini.")
+    if action == "check-sources":
+        sources_arg = getattr(args, "sources", None) or "sources"
+        sources_dir = Path(sources_arg)
+        catalog_arg = getattr(args, "path", None)
+        catalog_dir = Path(catalog_arg) if catalog_arg else None
+        src_res = verify_sources_manifest(sources_dir, catalog_dir=catalog_dir)
+        if as_json:
+            print(json.dumps(src_res.to_dict(), indent=2, ensure_ascii=False))
+        else:
+            status_tag = "PASS" if src_res.passed else "FAIL"
+            print(
+                f"[{status_tag}] Sources manifest: {src_res.verified_documents}/"
+                f"{src_res.manifest_documents} verified | missing={len(src_res.missing_files)} | "
+                f"drift={len(src_res.hash_mismatches)} | unindexed={len(src_res.unindexed_files)} | "
+                f"missing_defs={len(src_res.missing_definitions)}"
+            )
+            for item in (
+                list(src_res.missing_files[:10])
+                + list(src_res.hash_mismatches[:10])
+                + list(src_res.unindexed_files[:10])
+                + list(src_res.missing_definitions[:10])
+            ):
+                print(f"  ! {item}")
+        if not src_res.passed:
+            sys.exit(1)
+        return
+
+    logging.error("Specify a catalog sub-action: search, verify, regenerate-ini, or check-sources.")
     sys.exit(2)
 
 
@@ -2167,6 +2195,21 @@ def _run_cli(argv: list[str] | None = None) -> None:
         "--check", action="store_true", help="Dry-run audit; exit 1 if any INI is missing or stale"
     )
     parser_cat_regen.add_argument("--json", action="store_true", help="Output summary as JSON")
+
+    parser_cat_sources = catalog_subparsers.add_parser(
+        "check-sources",
+        help="Verify sources/MANIFEST.json SHA-256 fixity, orphan files, and catalog links",
+    )
+    add_common_flags(parser_cat_sources)
+    parser_cat_sources.add_argument(
+        "--sources", default="sources", help="Official sources directory (default: sources)"
+    )
+    parser_cat_sources.add_argument(
+        "--path",
+        default="production",
+        help="Catalog directory to cross-check (default: production)",
+    )
+    parser_cat_sources.add_argument("--json", action="store_true", help="Output summary as JSON")
 
     for sub in (parser_extract, parser_run, parser_generate, parser_validate):
         sub.add_argument(

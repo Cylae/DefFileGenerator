@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, StrictFloat, StrictInt
+
+LibrarySource = Literal["production", "definitions", "supplementary"]
 
 
 class HealthResponse(BaseModel):
@@ -106,6 +108,7 @@ class RegisterEditItem(BaseModel):
 
 class RevalidateDefinitionRequest(BaseModel):
     filename: str
+    forced_write: str = ""
     protocol: str = "Modbus"
     category: str = "Inverter"
     manufacturer: str = "Vendor"
@@ -312,6 +315,17 @@ class CatalogVerifyResponse(BaseModel):
     issues: list[CatalogVerifyIssueItem] = []
 
 
+class SourcesVerifyResponse(BaseModel):
+    sources_dir: str
+    manifest_documents: int
+    verified_documents: int
+    missing_files: list[str] = []
+    hash_mismatches: list[str] = []
+    unindexed_files: list[str] = []
+    missing_definitions: list[str] = []
+    passed: bool
+
+
 __all__ = [
     "AuditResponse",
     "CatalogEntryItem",
@@ -331,6 +345,7 @@ __all__ = [
     "RestoreRequest",
     "RevalidateDefinitionRequest",
     "RevalidateDefinitionResponse",
+    "SourcesVerifyResponse",
     "SunSpecEvaluateResponse",
     "SunSpecGenerateResponse",
     "SunSpecTargetItem",

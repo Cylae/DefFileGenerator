@@ -1,0 +1,66 @@
+{
+  "manufacturer": "IMT Technology",
+  "firmware": "2.03",
+  "source": "https://imt-technology.com/fileadmin/docs/en/products/Si-RS485_Modbus_SPEC_EN.pdf",
+  "sha256": "9d5928289883ec15b04ae1e9e5e595c39d43ecd9bafb0131cd35b6a0101fa960",
+  "revision": "January 2026",
+  "retrieved": "2026-12-16",
+  "pages": [
+    1,
+    2,
+    5
+  ],
+  "targets": [
+    "WebdynSunPM",
+    "WebdynSun"
+  ],
+  "models": [
+    {
+      "model": "Si-RS485TC-T-MB",
+      "prefix": "485-1",
+      "active": "0, 7",
+      "files": {
+        "SEN_IMT_Si_RS485TC_T_MB_Generic.csv": "39479b87fa379142ce487825ac75d61e3e4e52d1fff316776390ec66becfb998",
+        "SEN_IMT_Si_RS485TC_T_MB_Generic.ini": "59d13c87d7335f8a5cced96d8fb0c7675e04ecf118d87e45a4d9409669b80716"
+      }
+    },
+    {
+      "model": "Si-RS485TC-2T-MB",
+      "prefix": "485-2",
+      "active": "0, 7, 8",
+      "files": {
+        "SEN_IMT_Si_RS485TC_2T_MB_Generic.csv": "90c61b93b7797ca345d762b92fe1dae75d60f1dd1f6389f33f7ecb6306c9a4bc",
+        "SEN_IMT_Si_RS485TC_2T_MB_Generic.ini": "82bb48e3a14e3c7a7add38ea595b217c2105ca3aa92baba4a1779ef3d07f931e"
+      }
+    },
+    {
+      "model": "Si-RS485TC-2T-v-MB",
+      "prefix": "485-3",
+      "active": "0, 3, 7, 8",
+      "files": {
+        "SEN_IMT_Si_RS485TC_2T_v_MB_Generic.csv": "0483ff75069cca85509dc7005fe38b49ae0123af83d3d3befefc1c568eb8af7e",
+        "SEN_IMT_Si_RS485TC_2T_v_MB_Generic.ini": "607fde6066d99d3029b9f028f7a35b3664680d32b658247da2102b42b3b2d54b"
+      }
+    },
+    {
+      "model": "Si-RS485TC-T-Tm-MB",
+      "prefix": "485-4",
+      "active": "0, 7, 8",
+      "files": {
+        "SEN_IMT_Si_RS485TC_T_Tm_MB_Generic.csv": "173b426381957195a2aa86fcfbad690fdf5e3337cdbadb23ef7377d704cebe9e",
+        "SEN_IMT_Si_RS485TC_2T_MB_Generic.ini": "82bb48e3a14e3c7a7add38ea595b217c2105ca3aa92baba4a1779ef3d07f931e"
+      }
+    },
+    {
+      "model": "Si-RS485TC-3T-MB",
+      "prefix": "485-5",
+      "active": "0, 7, 8, 9",
+      "files": {
+        "SEN_IMT_Si_RS485TC_3T_MB_Generic.csv": "051ce60a6a050e530bc95242d7e48fb1896ec43642799229c979f1c237fd087d",
+        "SEN_IMT_Si_RS485TC_3T_MB_Generic.ini": "9d69c885085948efc509ac16a7967f5dd56f1f4a81ac0982e0ad212305caacc7"
+      }
+    }
+  ],
+  "title": "Modbus Specification for Irradiance Sensors Si-RS485\u2026-MB",
+  "category": "Irradiance sensor"
+}

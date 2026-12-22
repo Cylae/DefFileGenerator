@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WebdynSunPM Studio & Apollo Definition Generator</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2338bdf8' d='M13 1L2 15h8l-1 8 13-14h-9z'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="/static/styles.css">
     <style>
         /* Modals */
@@ -122,10 +123,10 @@
             <h1>WebdynSunPM <span>DefGen Studio</span></h1>
         </div>
         <div class="header-badges" style="display: flex; gap: 8px; align-items: center;">
-            <button id="themeToggleBtn" class="btn btn-secondary btn-sm" style="padding: 4px 10px; font-size: 0.8rem; border-radius: 20px;" title="Toggle Light / Dark mode">🌓 Theme</button>
+            <button id="themeToggleBtn" class="btn btn-secondary btn-sm" style="padding: 4px 10px; font-size: 0.8rem; border-radius: 20px;" title="Toggle Light / Dark mode">◐ Theme</button>
             <span id="knowledgePill" class="header-badge"
                 style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);">🧠
-                36,270+ variables</span>
+                Knowledge base</span>
             <span id="headerModelsBadge" class="header-badge">🏛️ Production library</span>
             <div class="header-badge">v0.5.0 Apollo Edition</div>
         </div>
@@ -135,23 +136,23 @@
         <!-- Tab Navigation Bar -->
         <nav class="nav-tabs" id="navTabs" role="tablist" aria-label="Studio Modules">
             <button class="nav-tab active" id="tabBtnConvert" data-tab="tab-convert" role="tab" aria-selected="true"
-                aria-controls="tab-convert" tabindex="0">📁 Convert Datasheet</button>
+                aria-controls="tab-convert" tabindex="0"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Convert datasheet</button>
             <button class="nav-tab" id="tabBtnDiscovery" data-tab="tab-discovery" role="tab" aria-selected="false"
-                aria-controls="tab-discovery" tabindex="-1">🌐 Autonomous Discovery</button>
+                aria-controls="tab-discovery" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg>Discovery</button>
             <button class="nav-tab" id="tabBtnSunspec" data-tab="tab-sunspec" role="tab" aria-selected="false"
-                aria-controls="tab-sunspec" tabindex="-1">☀️ SunSpec Studio</button>
+                aria-controls="tab-sunspec" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg>SunSpec Studio</button>
             <button class="nav-tab" id="tabBtnTag" data-tab="tab-tag" role="tab" aria-selected="false"
-                aria-controls="tab-tag" tabindex="-1">🏷️ SunPM Tagger</button>
+                aria-controls="tab-tag" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h9l9 9-9 9-9-9zM8 8h.1"/></svg>SunPM tagger</button>
             <button class="nav-tab" id="tabBtnAudit" data-tab="tab-audit" role="tab" aria-selected="false"
-                aria-controls="tab-audit" tabindex="-1">🛡️ 5 Pillars & Auditor</button>
+                aria-controls="tab-audit" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l9 4v5q0 7-9 11Q3 18 3 11V6zM8 12l3 3 5-6"/></svg>Audit & validate</button>
             <button class="nav-tab" id="tabBtnLibrary" data-tab="tab-library" role="tab" aria-selected="false"
-                aria-controls="tab-library" tabindex="-1">📚 Production Library <span id="navLibraryCountBadge"></span></button>
+                aria-controls="tab-library" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 4l5 16"/></svg>Library <span id="navLibraryCountBadge"></span></button>
             <button class="nav-tab" id="tabBtnVersions" data-tab="tab-versions" role="tab" aria-selected="false"
-                aria-controls="tab-versions" tabindex="-1">🕒 Versions & Commits</button>
+                aria-controls="tab-versions" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6M12 7v5l3 2"/></svg>Versions & Commits</button>
             <button class="nav-tab" id="tabBtnDuplicates" data-tab="tab-duplicates" role="tab" aria-selected="false"
-                aria-controls="tab-duplicates" tabindex="-1">🔍 Duplicates & Quality</button>
+                aria-controls="tab-duplicates" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg>Duplicates & Quality</button>
             <button class="nav-tab" id="tabBtnAuditTrail" data-tab="tab-audit-trail" role="tab" aria-selected="false"
-                aria-controls="tab-audit-trail" tabindex="-1">📜 Audit Trail</button>
+                aria-controls="tab-audit-trail" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></svg>Audit trail</button>
         </nav>
 
         <!-- ======================================================== -->
@@ -159,7 +160,7 @@
         <!-- ======================================================== -->
         <div id="tab-convert" class="tab-pane active" role="tabpanel" aria-labelledby="tabBtnConvert">
             <section class="card upload-card">
-                <h2>1. Upload Register Map / Vendor Datasheet</h2>
+                <h2>1. Upload a register map</h2>
                 <p class="subtitle">Supports PDF datasheets, Excel workbooks, delimited text maps, XML and JSON.</p>
 
                 <div class="drop-zone" id="dropZone">
@@ -180,7 +181,7 @@
             </section>
 
             <section class="card config-card">
-                <h2>2. Generator Metadata Configuration</h2>
+                <h2>2. Configure the definition</h2>
                 <form id="convertForm" class="config-grid">
                     <div class="form-group">
                         <label for="mfgInput">Manufacturer Name *</label>
@@ -355,7 +356,7 @@
                     <summary style="cursor: pointer; font-weight: 500; color: var(--text-secondary);">⚙️ Advanced Options & Manual Fallback</summary>
                     <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px;">
                         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                            <input type="checkbox" id="discoveryEnableOcr" checked>
+                            <input type="checkbox" id="discoveryEnableOcr" disabled>
                             <span>Request OCR (currently unavailable)</span>
                         </label>
                         <div style="border-top: 1px dashed var(--border-color); padding-top: 10px;">
@@ -729,15 +730,16 @@
             <section class="card">
                 <div class="results-header" style="margin-bottom: 12px;">
                     <div>
-                        <h2>Certified Production Definition Library</h2>
-                        <span id="libraryCountBadge" class="badge badge-success">... models</span>
+                        <h2>Definition library</h2>
+                        <span id="libraryCountBadge" aria-live="polite" class="badge badge-success">Loading…</span>
                     </div>
-                    <div style="display: flex; gap: 8px;">
-                        <button id="sourceProductionBtn" class="btn btn-primary btn-sm">Production Directory (<span id="sourceProdCount">—</span>)</button>
-                        <button id="sourceDefinitionsBtn" class="btn btn-secondary btn-sm">Historical Archives (<span id="sourceDefsCount">—</span>)</button>
+                    <div class="library-sources" role="group" aria-label="Catalog source">
+                        <button id="sourceProductionBtn" class="btn btn-primary btn-sm">Production (<span id="sourceProdCount">—</span>)</button>
+                        <button id="sourceSupplementaryBtn" class="btn btn-secondary btn-sm">Supplementary</button>
+                        <button id="sourceDefinitionsBtn" class="btn btn-secondary btn-sm">Archives (<span id="sourceDefsCount">—</span>)</button>
                     </div>
                 </div>
-                <p class="subtitle">Certified Apollo 5-Pillar repository across 137 industrial manufacturers (Huawei, Solplanet, Sungrow, SMA, Dyness, FoxESS, ABB...).</p>
+                <p class="subtitle">Choose a catalog and filter by equipment type. Inspect a definition to review its registers and download the paired files.</p>
 
                 <!-- Category Pills Filter -->
                 <div id="categoryPills" class="category-pills"
@@ -752,7 +754,7 @@
                 </div>
 
                 <div class="search-bar">
-                    <input type="text" id="librarySearchInput"
+                    <input type="text" id="librarySearchInput" aria-label="Search definitions"
                         placeholder="🔍 Search by manufacturer, model, or prefix (e.g. Solplanet, Huawei, SUN2000, SDM630)...">
                 </div>
 
@@ -1113,7 +1115,7 @@
             <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px;">
                 <div style="background: rgba(2, 132, 199, 0.1); border: 1px solid rgba(2, 132, 199, 0.3); border-radius: 6px; padding: 12px;">
                     <div style="font-size: 0.85rem; color: var(--accent); font-weight: 600; margin-bottom: 4px;">Snapshot Information:</div>
-                    <div style="font-size: 0.85rem; color: #fff;">
+                    <div style="font-size: 0.85rem; color: var(--text-primary);">
                         <div><strong>Commit:</strong> <code id="modalCommitId"></code></div>
                         <div><strong>Author:</strong> <span id="modalAuthor"></span></div>
                         <div><strong>Date:</strong> <span id="modalTimestamp"></span></div>
@@ -1123,7 +1125,7 @@
 
                 <div>
                     <label for="restoreTargetDir" style="display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 4px;">Destination Directory:</label>
-                    <input type="text" id="restoreTargetDir" value="production" style="width: 100%; box-sizing: border-box; background: var(--bg-surface); border: 1px solid var(--border); color: #fff; padding: 8px; border-radius: 4px; font-size: 0.85rem;">
+                    <input type="text" id="restoreTargetDir" value="restored_definitions" style="width: 100%; box-sizing: border-box; background: var(--bg-surface); border: 1px solid var(--border); color: #fff; padding: 8px; border-radius: 4px; font-size: 0.85rem;">
                 </div>
 
                 <div>
@@ -1134,7 +1136,7 @@
                 <!-- Dry-Run Preview Area -->
                 <div id="restorePreviewArea" style="background: var(--bg-surface); border: 1px solid var(--border); border-radius: 6px; padding: 12px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                        <span style="font-weight: 600; font-size: 0.85rem;">Dry-Run Preview:</span>
+                        <span style="font-weight: 600; font-size: 0.85rem;">Snapshot contents</span>
                         <span id="restorePreviewCountBadge" class="badge badge-info">0 files</span>
                     </div>
                     <div id="restorePreviewList" style="max-height: 120px; overflow-y: auto; font-family: monospace; font-size: 0.75rem; color: var(--text-secondary);">
@@ -1143,7 +1145,7 @@
                 </div>
 
                 <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 6px; padding: 10px; font-size: 0.8rem; color: #fbbf24;">
-                    ⚠️ Notice: This operation will restore files from this commit into the target directory.
+                    Existing files with matching names may be overwritten. Check the destination before restoring.
                 </div>
             </div>
             <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 14px; border-top: 1px solid var(--border);">
@@ -1166,6 +1168,7 @@
                     </h3>
                     <div id="inspectModalMeta" style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px;"></div>
                 </div>
+                <a id="inspectBundleLink" class="btn btn-primary btn-sm" download title="Download paired WebdynSunPM CSV + WebdynSun Classic INI bundle (with range notes/diagram if generated)">📦 Paired ZIP</a>
                 <button id="closeInspectModalBtn" class="btn-text" style="font-size: 1.2rem; line-height: 1;" title="Close">✕</button>
             </div>
             <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px;">
@@ -1191,7 +1194,6 @@
                             <button id="inspectCopyBtn" class="btn btn-secondary btn-sm">📋 Copy CSV</button>
                             <button id="inspectSaveBtn" class="btn btn-primary btn-sm hidden">💾 Save & Re-validate</button>
                             <a id="inspectDownloadLink" class="btn btn-success btn-sm" download>⬇️ Download CSV</a>
-                            <a id="inspectBundleLink" class="btn btn-primary btn-sm" download title="Download paired WebdynSunPM CSV + WebdynSun Classic INI bundle (with range notes/diagram if generated)">📦 Paired ZIP</a>
                         </div>
                     </div>
 
