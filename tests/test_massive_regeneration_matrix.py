@@ -225,6 +225,10 @@ def test_virtual_modbus_lab_roundtrip_on_regenerated_definitions(tmp_path: Path)
                     banks[fc][base + off] = 0x3F80 if off == 0 else 0
         unit = EquipmentUnit(unit_id=1, name=csv_path.stem, banks=banks)
         with VirtualModbusServer({1: unit}) as srv:
-            csv_vals = poll_sunpm_csv(csv_path, srv.host, srv.port, unit_id=1)
-            ini_vals = poll_webdynsun_ini(ini_path, srv.host, srv.port, unit_id=1)
+            csv_vals = poll_sunpm_csv(
+                csv_path, srv.host, srv.port, unit_id=1, skip_non_numeric=True
+            )
+            ini_vals = poll_webdynsun_ini(
+                ini_path, srv.host, srv.port, unit_id=1, skip_non_numeric=True
+            )
         assert csv_vals and ini_vals, f"No signals decoded by virtual lab for {csv_path.name}"

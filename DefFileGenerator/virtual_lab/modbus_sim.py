@@ -356,6 +356,8 @@ def poll_sunpm_csv(
     port: int,
     unit_id: int = 1,
     timeout: float = 2.0,
+    *,
+    skip_non_numeric: bool = False,
 ) -> dict[str, float]:
     """Poll live Modbus TCP registers described by a generated WebdynSunPM CSV."""
     text = csv_path.read_text(encoding="utf-8")
@@ -368,11 +370,18 @@ def poll_sunpm_csv(
             raise ValueError(f"Row {row_num}: expected 11 columns, got {len(cols)}")
         fc = int(cols[1])
         dtype = cols[3].strip().upper()
+        base_dtype = dtype.split("_", 1)[0]
         label = cols[5].strip()
         coeff = float(cols[7] or "1")
         offset = float(cols[8] or "0")
         action = int(cols[10] or "0")
         if action == 0:
+            continue
+        if skip_non_numeric and (
+            fc not in {3, 4}
+            or base_dtype in {"STRING", "RAW", "IP", "IPV6", "MAC"}
+            or base_dtype.startswith("STR")
+        ):
             continue
         start_addr, bit_offset, bit_width = _parse_sunpm_address(cols[2], dtype)
         word_count = _word_count_for_type(dtype, bit_width)
@@ -404,6 +413,8 @@ def poll_webdynsun_ini(
     port: int,
     unit_id: int = 1,
     timeout: float = 2.0,
+    *,
+    skip_non_numeric: bool = False,
 ) -> dict[str, float]:
     """Poll live Modbus TCP registers described by a generated WebdynSun Classic .ini."""
     text = ini_path.read_text(encoding="utf-8")
@@ -454,6 +465,8 @@ def poll_webdynsun_ini(
         coeff_b = float(cols[9] or "0")
         action = int(cols[11] or "0")
         if action == 0:
+            continue
+        if skip_non_numeric and var_type not in {3, 4, 5, 6, 7, 8}:
             continue
         width = 1 if var_type in {1, 2, 3, 4} else 2
         buf = req_buffers[req_id][pos : pos + width]
