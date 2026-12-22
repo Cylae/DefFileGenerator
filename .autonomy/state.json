@@ -1,7 +1,7 @@
 {
   "phase": "EXECUTED_PASS",
   "branch": "chore/repo-cleanup",
-  "commit": "e2a02209",
+  "commit": "c7836221",
   "assignments": {
     "archaeologist": "discovery",
     "architect": "integration",
@@ -15,8 +15,8 @@
   "facts": [
     "Python >=3.11, uv.lock, setuptools, pytest with branch coverage floor 75%",
     "CLI, CustomTkinter and FastAPI share generator and extraction code",
-    "648 certified CSV/INI pairs across 148 manufacturers in production/",
-    "387 SHA-256 archived source documents across 72 manufacturers in sources/MANIFEST.json",
+    "655 certified CSV/INI pairs across 152 manufacturers in production/",
+    "394 SHA-256 archived source documents across 77 manufacturers in sources/MANIFEST.json",
     "Classic request and variable tables are distinct from the 11-field SunPM format",
     "Permanent Builder<->Challenger protocol enforced via .autonomy/CHALLENGE_PROTOCOL.md and governance-audit"
   ],
@@ -41,7 +41,7 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Audit: run pytest -q --tb=short and gatekeeper --quick; evaluate pre-existing uncommitted lazy-import change in DefFileGenerator/extractor.py",
+  "next_micro_task": "Run full post-final-edit verification suite, bind challenge_ledger.json, and verify gatekeeper --check signoff",
   "work_log": [
     {
       "done": "Governance: AGENTS.md section 8 (micro-commit/push, Modbus sourcing, Webdyn conformity, token economy), CLAUDE.md pointer, state.json tracking keys",
@@ -52,12 +52,42 @@
       "done": "Wave 4 CI/docs hardening: fixed catalog-maintenance.yml CLI flags, added uv setup to release-prepare.yml, added catalog verify and oracle/fuzz tests to ci.yml, expanded catalog-integrity.yml triggers, adopted staged_text_output in catalog/stress writers, added CLAUDE.md to docs-audit, synchronized state.json",
       "sources": [],
       "date": "2026-12-22"
+    },
+    {
+      "done": "Massive regeneration matrix (18 vendor engines double-pass, 655 production INI, 24 catalog/ pairs, 394 source hashes), Shelly Pro_3EM online enrichment (23->69 regs), and 7 new certified definitions (Eastron SDM230/SDM72D-M, Shelly Pro EM-50, Lovato DMG_Series, Lambrecht uSonic_Modbus, Moxa ioLogik_E1242, Teltonika RUTX11)",
+      "sources": [
+        "https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Modbus/",
+        "https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/EM/",
+        "https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/EMData/",
+        "https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/EM1/",
+        "https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/EM1Data/",
+        "https://wiki.teltonika-networks.com/view/Monitoring_via_Modbus"
+      ],
+      "date": "2026-12-22"
     }
   ],
   "vendor_watch": {
-    "added": [],
-    "skipped": []
+    "added": [
+      "Shelly/Pro_3EM (enriched 23->69 regs)",
+      "Shelly/Pro_EM_50 (39 regs)",
+      "Eastron/SDM230_Modbus (27 regs)",
+      "Eastron/SDM72D_M (40 regs)",
+      "Lovato/DMG_Series (35 regs)",
+      "Lambrecht/uSonic_Modbus (11 regs)",
+      "Moxa/ioLogik_E1242 (29 regs)",
+      "Teltonika/RUTX11 (17 regs)"
+    ],
+    "skipped": [
+      {
+        "target": "Alfen/Eve_Pro_Line",
+        "reason": "Installation PDF lacks slave register map; third-party mirror returned HTTP 403 Forbidden"
+      },
+      {
+        "target": "DEIF/AGC_150",
+        "reason": "Designer's handbook 4189341315D delegates Modbus address list to a separate unavailable document"
+      }
+    ]
   },
-  "commit_hash": "e2a02209",
-  "updated_at": "2026-12-22T10:20:00+00:00"
+  "commit_hash": "c7836221",
+  "updated_at": "2026-12-22T11:15:00+00:00"
 }
