@@ -450,6 +450,8 @@ def poll_webdynsun_ini(
 
     req_buffers: dict[int, list[int]] = {}
     for req_id, (fc, start_addr, reg_count) in requests_by_id.items():
+        if skip_non_numeric and fc not in {3, 4}:
+            continue
         req_buffers[req_id] = read_registers(
             host, port, unit_id, fc, start_addr, reg_count, timeout=timeout
         )
@@ -457,6 +459,8 @@ def poll_webdynsun_ini(
     values: dict[str, float] = {}
     for cols in raw_vars:
         req_id = int(cols[1])
+        if skip_non_numeric and req_id not in req_buffers:
+            continue
         name = cols[2]
         var_type = int(cols[3])
         var_signed = int(cols[4])
