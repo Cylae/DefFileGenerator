@@ -495,15 +495,20 @@ class QueueLogHandler(logging.Handler):
                 self.log_queue.put_nowait((record.levelname, msg))
 
 
+def _has_meta_token(text: str, kw: str) -> bool:
+    return bool(re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])", text))
+
+
 def infer_metadata_from_path(file_path: str) -> dict[str, str]:
     """
     User-friendly heuristic auto-detection of Manufacturer, Model, Category,
     Protocol, and suggested canonical Webdyn filename from file and parent folder names.
     """
     base_name = os.path.splitext(os.path.basename(file_path))[0]
-    full_path_lower = file_path.lower()
+    parent_name = os.path.basename(os.path.dirname(file_path))
+    path_context = f"{parent_name} {base_name}".lower()
 
-    # 1. Manufacturer detection
+    # 1. Manufacturer detection (word-boundary / token match on parent + filename)
     mfg_patterns = [
         (
             "MarsRenewable",
@@ -524,7 +529,7 @@ def infer_metadata_from_path(file_path: str) -> dict[str, str]:
         ("Kaco", ["kaco", "blueplanet"]),
         ("Fronius", ["fronius", "symo"]),
         ("Alro Solar", ["alro", "alrosolar"]),
-        ("AP Systems", ["ap system", "apsystem", "altenergy", "yc600", "ds3"]),
+        ("AP Systems", ["ap system", "apsystem", "apsystems", "altenergy", "yc600", "ds3"]),
         ("Schneider", ["schneider", "iem3", "iem2"]),
         ("Socomec", ["socomec", "diris"]),
         ("Janitza", ["janitza", "umg"]),
@@ -536,52 +541,53 @@ def infer_metadata_from_path(file_path: str) -> dict[str, str]:
 
     detected_mfg = ""
     for name, keywords in mfg_patterns:
-        if any(kw in full_path_lower for kw in keywords):
+        if any(_has_meta_token(path_context, kw) for kw in keywords):
             detected_mfg = name
             break
 
     if not detected_mfg:
-        parent = os.path.basename(os.path.dirname(file_path))
-        if parent and parent.lower() not in (
+        if parent_name and parent_name.lower() not in (
             "sources",
             "source",
             "downloads",
             "desktop",
             "documents",
         ):
-            detected_mfg = parent
+            detected_mfg = parent_name
         else:
             parts = re.split(r"[_\-\s]+", base_name)
             detected_mfg = parts[0].capitalize() if parts else "Equipment"
 
-    # 2. Category detection
-    if any(
-        k in full_path_lower
+    # 2. Category detection (check tracker before rack, using token boundaries)
+    if any(_has_meta_token(path_context, k) for k in ["tracker", "suiveur"]):
+        category = "Tracker"
+    elif detected_mfg == "MarsRenewable" or any(
+        _has_meta_token(path_context, k)
         for k in ["bess", "battery", "batterie", "rack", "cell", "bms", "ems", "mars"]
     ):
         category = "Battery"
     elif any(
-        k in full_path_lower for k in ["meter", "compteur", "mtr", "janitza", "socomec", "iem"]
+        _has_meta_token(path_context, k)
+        for k in ["meter", "compteur", "mtr", "janitza", "socomec", "iem"]
     ):
         category = "Meter"
     elif any(
-        k in full_path_lower
+        _has_meta_token(path_context, k)
         for k in ["sensor", "capteur", "pyranometre", "hukseflux", "weather", "meteo"]
     ):
         category = "Sensor"
-    elif any(k in full_path_lower for k in ["tracker", "suiveur"]):
-        category = "Tracker"
     elif any(
-        k in full_path_lower for k in ["inverter", "onduleur", "inv", "sun2000", "sunny", "flex"]
+        _has_meta_token(path_context, k)
+        for k in ["inverter", "onduleur", "inv", "sun2000", "sunny", "flex"]
     ):
         category = "Inverter"
     else:
         category = "Inverter"
 
     # 3. Protocol detection
-    if "tcp" in full_path_lower:
+    if "tcp" in path_context:
         protocol = "modbusTCP"
-    elif "rtu" in full_path_lower:
+    elif "rtu" in path_context:
         protocol = "modbusRTU"
     else:
         protocol = "Modbus"

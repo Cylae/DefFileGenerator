@@ -187,7 +187,10 @@ class TestNormalizerAndAutoPipeline:
         )
         assert model.category == "Meter"
         assert len(model.registers) == 3
-        r_str, r_fp, r_coil = model.registers
+        by_name = {r.name: r for r in model.registers}
+        r_str = by_name["Firmware Serial"]
+        r_fp = by_name["Active Power"]
+        r_coil = by_name["Relay Status"]
         assert r_str.address == 10
         assert r_str.read_fc == 3
         assert r_str.data_type == RegisterDataType.STRING

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import logging
 import re
 from collections import Counter
 from dataclasses import asdict, dataclass, field
@@ -23,6 +24,8 @@ from pathlib import Path
 from typing import Any
 
 from DefFileGenerator.io_utils import iter_definition_csvs
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -77,7 +80,7 @@ class DuplicateDetector:
         raw_bytes = file_path.read_bytes()
         raw_hash = hashlib.sha256(raw_bytes).hexdigest()
 
-        text = file_path.read_text(encoding="utf-8", errors="replace")
+        text = raw_bytes.decode("utf-8", errors="replace")
         lines = text.splitlines()
         header = lines[0] if lines else ""
         body = "\n".join(lines[1:])
@@ -87,8 +90,8 @@ class DuplicateDetector:
         try:
             reader = csv.reader(lines, delimiter=";")
             parsed_rows = [r for r in reader if r and any(cell.strip() for cell in r)]
-        except Exception:
-            pass
+        except csv.Error as exc:
+            logger.warning("Failed to parse CSV rows in %s: %s", file_path, exc)
 
         return raw_hash, header, body_hash, parsed_rows
 
@@ -169,8 +172,6 @@ class DuplicateDetector:
         exact_body_clusters: list[DuplicateCluster] = []
         category_conflict_clusters: list[DuplicateCluster] = []
         alias_clusters: list[DuplicateCluster] = []
-
-        seen_in_body_clusters: set[str] = set()
 
         for bh, flist in exact_body_groups.items():
             # Exclude exact SHA-256 byte duplicates so they never bleed into body clusters
@@ -262,8 +263,6 @@ class DuplicateDetector:
                         action_recommendation="keep_hardware_family_models",
                     )
                 )
-
-            seen_in_body_clusters.update(flist)
 
         exact_hash_clusters.sort(key=lambda c: c.canonical_file.lower())
         category_conflict_clusters.sort(key=lambda c: c.canonical_file.lower())

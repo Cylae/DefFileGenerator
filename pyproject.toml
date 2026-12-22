@@ -98,6 +98,7 @@ module = [
   "DefFileGenerator.gui",
   "DefFileGenerator.knowledge_miner",
   "DefFileGenerator.pdf_parser",
+  "DefFileGenerator.report_generator",
   "DefFileGenerator.version_manager",
   "web",
   "web.*",

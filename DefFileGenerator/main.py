@@ -15,15 +15,17 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import csv
+import errno
 import json
 import logging
 import os
 import re
+import shutil
 import sys
 import tempfile
 import threading
 from collections.abc import Callable, Iterator
-from contextlib import nullcontext
+from contextlib import nullcontext, suppress
 from pathlib import Path
 from typing import Any
 
@@ -40,6 +42,7 @@ from DefFileGenerator.def_gen import (
 from DefFileGenerator.extractor import Extractor, is_delimited_text
 from DefFileGenerator.io_utils import (
     OutputPaths,
+    _atomic_replace,
     iter_definition_csvs,
     paths_refer_to_same_file,
     staged_text_output,
@@ -149,10 +152,10 @@ def infer_metadata_from_filename(filepath: str | Path) -> tuple[str, str, str]:
     stem = path_obj.stem
     full_str = f"{path_obj.parent.name} {stem}".lower()
 
-    # 1. Infer Manufacturer
+    # 1. Infer Manufacturer (word-boundary match, longest first to avoid prefix collisions)
     matched_mfg = "Manufacturer"
-    for mfg in KNOWN_MANUFACTURERS:
-        if mfg.lower() in full_str:
+    for mfg in sorted(KNOWN_MANUFACTURERS, key=len, reverse=True):
+        if re.search(rf"(?<![a-z0-9]){re.escape(mfg.lower())}(?![a-z0-9])", full_str):
             matched_mfg = mfg
             break
     if matched_mfg == "AnswerDrives":
@@ -929,13 +932,38 @@ def _convert_single_doc(
                 reserved=reserved,
             )
             if force:
-                os.replace(candidate, out_file)
+                _atomic_replace(str(candidate), str(out_file))
             else:
                 # A second writer may have won the race during conversion.
                 try:
                     os.link(candidate, out_file)
                 except FileExistsError:
                     return False, doc.name, None, "Destination exists. Use --force to overwrite."
+                except OSError as link_exc:
+                    if link_exc.errno not in (
+                        errno.EPERM,
+                        errno.EXDEV,
+                        errno.ENOTSUP,
+                        errno.EOPNOTSUPP,
+                        errno.EINVAL,
+                    ):
+                        raise
+                    try:
+                        fd = os.open(out_file, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o666)
+                    except FileExistsError:
+                        return (
+                            False,
+                            doc.name,
+                            None,
+                            "Destination exists. Use --force to overwrite.",
+                        )
+                    try:
+                        with open(candidate, "rb") as src_f, os.fdopen(fd, "wb") as dst_f:
+                            shutil.copyfileobj(src_f, dst_f)
+                    except Exception:
+                        with suppress(OSError):
+                            os.unlink(out_file)
+                        raise
 
         from DefFileGenerator.versioning import sync_versioning_for_output
 

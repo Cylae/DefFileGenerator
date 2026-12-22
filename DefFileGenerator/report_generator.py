@@ -495,20 +495,51 @@ def generate_directory_technical_report(
             "",
             "## 5. Focus Systèmes Complexes & Découpage Modulaire",
             "",
-            "### A. Écosystème Fox ESS (Onduleurs Hybrides, Batteries & Compteurs)",
-            "Conformément aux exigences de découpage d'équipements multi-fonctions, la gamme Fox ESS a été découpée en fichiers spécialisés indépendants :",
-            "- **Partie Onduleur** : `INV_Fox_ESS_FOXESS_P3_H3_PRO_INVERTER.csv` (Télémesures MPPT, tensions/courants AC triphasés, fréquence, état réseau).",
-            "- **Partie Batterie** : `BAT_FoxESS_P3_H3_PRO.csv` (**893 registres** - BMS1 & BMS2, tensions unitaires de cellules, températures min/max, SOC, SOH, alertes de préchauffage).",
-            "- **Partie Compteur d'Énergie** : `MET_FoxESS_P3_H3_PRO.csv` (**61 registres** - Télémétrie CT1/Meter1 et CT2/Meter2 pour tensions V, courants I, puissances P/Q/S, fréquence et facteur de puissance triphasés).",
-            "- **Gamme R-Series** : `BAT_FoxESS_RSeries.csv` (Batterie 49 registres SunSpec DER Modèle 702/703) et `INV_Fox_ESS_FOXESS_RSERIESINVERTER.csv` (Onduleur).",
-            "",
-            "### B. Architecture BESS Mars Renewable Local Controller V7.0",
-            "Le contrôleur BESS multi-esclaves Mars Renewable est articulé en 4 profils dédiés :",
-            "1. **`MarsLocalController_V7.0_webdyn.csv` (Esclave 1 - Concentrateur BESS Principal)** : 11 704 registres consolidant les PCS, banques batteries, climatiseurs, compteurs et automates DIO.",
-            "2. **`MarsLocalController_V7.0_EMS_Slave247.csv` (Esclave 247 - Consignes EMS)** : 12 registres de commande de puissance avec `Action = 1` automatique.",
-            "3. **`MarsLocalController_V7.0_RackCell_SlaveN.csv` (Esclave N - Suivi Cellules)** : 5 030 registres surveillant jusqu'à 1 000 cellules individuelles.",
-            "4. **`MarsLocalController_V7.0_AllInOne.csv` (Univers Complet)** : 16 746 registres pour archivage universel.",
-            "",
+        ]
+    )
+
+    has_foxess = any(
+        "fox" in fs.manufacturer.lower() or "foxess" in fs.filename.lower()
+        for fs in stats.file_stats
+    )
+    has_mars = any(
+        "mars" in fs.manufacturer.lower() or "mars" in fs.filename.lower()
+        for fs in stats.file_stats
+    )
+    if has_foxess:
+        lines.extend(
+            [
+                "### A. Écosystème Fox ESS (Onduleurs Hybrides, Batteries & Compteurs)",
+                "Conformément aux exigences de découpage d'équipements multi-fonctions, la gamme Fox ESS a été découpée en fichiers spécialisés indépendants :",
+                "- **Partie Onduleur** : `INV_Fox_ESS_FOXESS_P3_H3_PRO_INVERTER.csv` (Télémesures MPPT, tensions/courants AC triphasés, fréquence, état réseau).",
+                "- **Partie Batterie** : `BAT_FoxESS_P3_H3_PRO.csv` (**893 registres** - BMS1 & BMS2, tensions unitaires de cellules, températures min/max, SOC, SOH, alertes de préchauffage).",
+                "- **Partie Compteur d'Énergie** : `MET_FoxESS_P3_H3_PRO.csv` (**61 registres** - Télémétrie CT1/Meter1 et CT2/Meter2 pour tensions V, courants I, puissances P/Q/S, fréquence et facteur de puissance triphasés).",
+                "- **Gamme R-Series** : `BAT_FoxESS_RSeries.csv` (Batterie 49 registres SunSpec DER Modèle 702/703) et `INV_Fox_ESS_FOXESS_RSERIESINVERTER.csv` (Onduleur).",
+                "",
+            ]
+        )
+    if has_mars:
+        lines.extend(
+            [
+                "### B. Architecture BESS Mars Renewable Local Controller V7.0",
+                "Le contrôleur BESS multi-esclaves Mars Renewable est articulé en 4 profils dédiés :",
+                "1. **`MarsLocalController_V7.0_webdyn.csv` (Esclave 1 - Concentrateur BESS Principal)** : 11 704 registres consolidant les PCS, banques batteries, climatiseurs, compteurs et automates DIO.",
+                "2. **`MarsLocalController_V7.0_EMS_Slave247.csv` (Esclave 247 - Consignes EMS)** : 12 registres de commande de puissance avec `Action = 1` automatique.",
+                "3. **`MarsLocalController_V7.0_RackCell_SlaveN.csv` (Esclave N - Suivi Cellules)** : 5 030 registres surveillant jusqu'à 1 000 cellules individuelles.",
+                "4. **`MarsLocalController_V7.0_AllInOne.csv` (Univers Complet)** : 16 746 registres pour archivage universel.",
+                "",
+            ]
+        )
+    if not has_foxess and not has_mars:
+        lines.extend(
+            [
+                f"Le répertoire analysé regroupe **{stats.total_files}** définition(s) couvrant **{len(stats.category_counts)}** catégorie(s) et **{len(stats.manufacturer_counts)}** constructeur(s), sans profil modulaire Fox ESS ou Mars Renewable détecté.",
+                "",
+            ]
+        )
+
+    lines.extend(
+        [
             "---",
             "",
             "## 6. Audit Qualité & Conformité Webdyn Schema",

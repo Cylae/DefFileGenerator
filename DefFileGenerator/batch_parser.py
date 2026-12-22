@@ -247,7 +247,7 @@ class BatchModbusParser:
                 summary["report_path"] = str(report_path)
             except Exception as exc:
                 summary["failures"] += 1
-                summary["errors"].append(str(exc))
+                summary["errors"].append({"name": str(report_path), "error": str(exc)})
                 logging.error(f"Failed to generate technical report at {report_path}: {exc}")
 
         return summary

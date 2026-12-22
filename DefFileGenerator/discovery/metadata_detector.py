@@ -211,6 +211,10 @@ def _match_manufacturer(text: str) -> str | None:
     return None
 
 
+def _has_word(text: str, term: str) -> bool:
+    return bool(re.search(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])", text))
+
+
 def _detect_category(
     combined_text: str, register_names: list[str] | None
 ) -> tuple[str | None, list[str]]:
@@ -220,23 +224,24 @@ def _detect_category(
 
     for category, weighted_keywords in CATEGORY_SIGNAL_WEIGHTS.items():
         for kw, weight in weighted_keywords:
-            if kw in lower_text:
+            if _has_word(lower_text, kw):
                 scores[category] += weight
                 signals.append(f"cat:{category}={kw}")
 
     if register_names:
         joined_regs = " ".join(register_names[:200]).lower()
-        if any(k in joined_regs for k in ("mppt", "pv1", "pv2", "string1")):
+        if any(_has_word(joined_regs, k) for k in ("mppt", "pv1", "pv2", "string1")):
             scores["Inverter"] += 3
             signals.append("regs:Inverter=mppt/pv")
-        if any(k in joined_regs for k in ("soc", "soh", "cell voltage", "bms")):
+        if any(_has_word(joined_regs, k) for k in ("soc", "soh", "cell voltage", "bms")):
             scores["Battery"] += 3
             signals.append("regs:Battery=soc/bms")
-        if any(k in joined_regs for k in ("irradiance", "pyranometer", "wind speed")):
+        if any(_has_word(joined_regs, k) for k in ("irradiance", "pyranometer", "wind speed")):
             scores["Sensor"] += 3
             signals.append("regs:Sensor=irradiance/wind")
         if any(
-            k in joined_regs for k in ("total active energy", "import active energy", "ct ratio")
+            _has_word(joined_regs, k)
+            for k in ("total active energy", "import active energy", "ct ratio")
         ):
             scores["Meter"] += 2
             signals.append("regs:Meter=energy/ct")
@@ -259,7 +264,8 @@ def detect_source_metadata(
     from document text, filename, worksheet names, and register names.
     """
     bounded_text = text_sample[:MAX_SCAN_CHARS]
-    clean_filename = re.sub(r"[_\-]+", " ", filename.rsplit(".", 1)[0]) if filename else ""
+    raw_stem = filename.rsplit(".", 1)[0] if filename else ""
+    clean_filename = re.sub(r"[_\-]+", " ", raw_stem) if raw_stem else ""
     sheets_text = " ".join(sheet_names or [])
     combined_text = "\n".join(part for part in (clean_filename, bounded_text, sheets_text) if part)
 
@@ -272,10 +278,10 @@ def detect_source_metadata(
     if manufacturer:
         signals.append(f"manufacturer:{manufacturer}")
 
-    # 2. Model detection
+    # 2. Model detection (check raw filename stem before replacing hyphens with spaces)
     model: str | None = None
     for pat in MODEL_PATTERNS:
-        m = pat.search(bounded_text) or pat.search(clean_filename)
+        m = pat.search(bounded_text) or pat.search(raw_stem) or pat.search(clean_filename)
         if m:
             model = re.sub(r"\s+", "-", m.group(1).strip())
             signals.append(f"model:{model}")

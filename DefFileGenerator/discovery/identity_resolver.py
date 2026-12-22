@@ -7,12 +7,15 @@ and flags model ambiguities requiring variant clarification.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 from pathlib import Path
 
 from DefFileGenerator.discovery.metadata_detector import MANUFACTURER_ALIASES
 from DefFileGenerator.discovery.models import IdentityCandidate
+
+logger = logging.getLogger(__name__)
 
 CATEGORY_CODE_TO_NAME: dict[str, str] = {
     "COM": "Logger",
@@ -92,12 +95,14 @@ class IdentityResolver:
                     mfg = entry.get("manufacturer", "").strip()
                     model = entry.get("model", "").strip()
                     if mfg and model:
-                        loaded.setdefault(mfg.lower(), []).append(model)
+                        models_list = loaded.setdefault(mfg.lower(), [])
+                        if model not in models_list:
+                            models_list.append(model)
                 with _CATALOG_CACHE_LOCK:
                     _CATALOG_CACHE[resolved] = (st.st_mtime_ns, st.st_size, loaded)
                 self._known_models_by_mfg = {k: list(v) for k, v in loaded.items()}
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Failed to load catalog %s: %s", self.catalog_path, exc)
 
     def resolve(self, query: str) -> list[IdentityCandidate]:
         """
@@ -116,9 +121,9 @@ class IdentityResolver:
         matched_mfg: str | None = None
         lower_query = raw_query.lower()
 
-        # Check multi-word manufacturer aliases first
+        # Check multi-word manufacturer aliases first using word boundaries
         for alias, canon in sorted(MANUFACTURER_ALIASES.items(), key=lambda x: -len(x[0])):
-            if lower_query.startswith(alias) or f" {alias} " in f" {lower_query} ":
+            if re.search(rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z0-9])", lower_query):
                 matched_mfg = canon
                 break
 
@@ -142,11 +147,15 @@ class IdentityResolver:
 
         # 3. Check for model ambiguities against catalog
         known_models = self._known_models_by_mfg.get(matched_mfg.lower(), [])
-        matching_known = [
-            m
-            for m in known_models
-            if model_clean.lower() in m.lower() or m.lower() in model_clean.lower()
-        ]
+        exact_matches = [m for m in known_models if m.lower() == model_clean.lower()]
+        if exact_matches:
+            matching_known = exact_matches
+        else:
+            matching_known = [
+                m
+                for m in known_models
+                if model_clean.lower() in m.lower() or m.lower() in model_clean.lower()
+            ]
 
         # Distinguish hardware revisions or variant suffixes (e.g., G2, Pro, Plus, HV)
         is_ambiguous = False
@@ -154,11 +163,8 @@ class IdentityResolver:
         candidates: list[IdentityCandidate] = []
 
         if len(matching_known) > 1:
-            # Check if matching models represent different series
-            distinct_series = {re.sub(r"[\d\-_]", "", m) for m in matching_known}
-            if len(distinct_series) > 1 or len(matching_known) >= 2:
-                is_ambiguous = True
-                distinguishing_factors = matching_known[:5]
+            is_ambiguous = True
+            distinguishing_factors = matching_known[:5]
 
         # 4. Infer category from query keywords when present
         detected_category: str | None = None

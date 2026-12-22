@@ -7,9 +7,11 @@ detects multi-register overlaps, checks address ranges, and assigns acceptance s
 from __future__ import annotations
 
 import logging
+import math
 
 from DefFileGenerator.discovery.models import (
     CanonicalEquipmentModel,
+    CanonicalRegisterRecord,
     ValidationOutcome,
     ValidationStatus,
 )
@@ -32,6 +34,7 @@ class SemanticValidator:
         # Pillar 2: Addressing bounds and overlap detection
         pillar_addressing = True
         occupied_spans: dict[int, tuple[int, int, str]] = {}
+        single_word_at_addr: dict[tuple[int, int], list[CanonicalRegisterRecord]] = {}
         ordered = sorted(model.registers, key=lambda reg: (reg.read_fc, reg.address))
 
         for reg in ordered:
@@ -46,17 +49,39 @@ class SemanticValidator:
             previous = occupied_spans.get(reg.read_fc)
             if previous is not None:
                 prev_start, prev_end, prev_name = previous
-                if start_addr <= prev_end and not start_addr == end_addr == prev_start == prev_end:
-                    blocking_issues.append(
-                        f"Illegal address overlap in FC{reg.read_fc:02} between '{reg.name}' "
-                        f"[{start_addr}..{end_addr}] and '{prev_name}' [{prev_start}..{prev_end}]"
-                    )
-                    pillar_addressing = False
+                if start_addr <= prev_end:
+                    if start_addr == end_addr == prev_start == prev_end:
+                        priors = single_word_at_addr.get((reg.read_fc, start_addr), [])
+                        for prior in priors:
+                            disjoint_bits = bool(
+                                reg.bit_allocations
+                                and prior.bit_allocations
+                                and set(reg.bit_allocations.values()).isdisjoint(
+                                    set(prior.bit_allocations.values())
+                                )
+                            )
+                            if not disjoint_bits:
+                                blocking_issues.append(
+                                    f"Duplicate single-word register in FC{reg.read_fc:02} at "
+                                    f"address {start_addr} between '{reg.name}' and '{prior.name}' "
+                                    "without disjoint bit_allocations"
+                                )
+                                pillar_addressing = False
+                                break
+                    else:
+                        blocking_issues.append(
+                            f"Illegal address overlap in FC{reg.read_fc:02} between '{reg.name}' "
+                            f"[{start_addr}..{end_addr}] and '{prev_name}' [{prev_start}..{prev_end}]"
+                        )
+                        pillar_addressing = False
+
+            if start_addr == end_addr:
+                single_word_at_addr.setdefault((reg.read_fc, start_addr), []).append(reg)
 
             if previous is None or end_addr > previous[1]:
                 occupied_spans[reg.read_fc] = (start_addr, end_addr, reg.name)
 
-        # Pillar 3: Function code & Action code validation
+        # Pillar 3: Function code, Action code & Scaling validation
         pillar_fc = True
         pillar_action = True
         for reg in model.registers:
@@ -66,6 +91,10 @@ class SemanticValidator:
             if reg.action_code not in (1, 2, 3, 4):
                 blocking_issues.append(f"Invalid action code {reg.action_code} for '{reg.name}'")
                 pillar_action = False
+            if not math.isfinite(reg.factor) or reg.factor == 0:
+                blocking_issues.append(f"Invalid scaling factor {reg.factor!r} for '{reg.name}'")
+            if not math.isfinite(reg.offset):
+                blocking_issues.append(f"Invalid offset {reg.offset!r} for '{reg.name}'")
 
         # Pillar 4: Telemetry completeness
         pillar_tags = True

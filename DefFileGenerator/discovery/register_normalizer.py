@@ -249,8 +249,12 @@ class RegisterNormalizer:
                     "reg count",
                     "word count",
                     "words",
-                    "length",
                     "registers",
+                    "byte length",
+                    "bytes",
+                    "length (bytes)",
+                    "size (bytes)",
+                    "length",
                     "size",
                 ],
             )
@@ -262,10 +266,17 @@ class RegisterNormalizer:
                 )
                 continue
 
-            protocol_address = headers[addr_col] in PROTOCOL_ADDRESS_HEADERS or (
+            is_explicit_protocol_header = headers[addr_col] in PROTOCOL_ADDRESS_HEADERS
+            protocol_address = is_explicit_protocol_header or (
                 metadata is not None and metadata.address_base_hint == "0-based"
             )
+            one_based_address = (
+                not is_explicit_protocol_header
+                and metadata is not None
+                and metadata.address_base_hint == "1-based"
+            )
             scale_header = headers[scale_col] if scale_col is not None else ""
+            length_header = headers[length_col] if length_col is not None else ""
             for row in table.rows:
                 if len(row) <= max(addr_col, name_col):
                     canonical_model.unresolved_rows.append(
@@ -295,7 +306,9 @@ class RegisterNormalizer:
                     disambiguate_ocr_token(raw_addr, is_address=True) if table.is_ocr else raw_addr
                 )
                 parsed_addr, addr_base_prov = self._parse_address(
-                    cleaned_addr_str, protocol_address=protocol_address
+                    cleaned_addr_str,
+                    protocol_address=protocol_address,
+                    one_based=one_based_address,
                 )
                 if parsed_addr is None or parsed_addr < 0 or parsed_addr > 65535:
                     canonical_model.unresolved_rows.append(
@@ -316,9 +329,17 @@ class RegisterNormalizer:
                 dtype, endianness, reg_count = parsed_type
                 if length_col is not None and len(row) > length_col:
                     raw_len = row[length_col].strip()
-                    max_len = 125 if dtype == RegisterDataType.STRING else 4
-                    if raw_len.isdigit() and 1 <= int(raw_len) <= max_len:
-                        reg_count = int(raw_len)
+                    if raw_len.isdigit():
+                        len_val = int(raw_len)
+                        is_byte_header = "byte" in length_header
+                        is_reg_word_header = "reg" in length_header or "word" in length_header
+                        if dtype == RegisterDataType.STRING:
+                            if is_byte_header and 1 <= len_val <= 250:
+                                reg_count = max(1, (len_val + 1) // 2)
+                            elif not is_byte_header and 1 <= len_val <= 125:
+                                reg_count = len_val
+                        elif is_reg_word_header and len_val == reg_count:
+                            reg_count = len_val
 
                 # 3. Scaling / Factor & Unit Parsing
                 raw_scale = (
@@ -344,12 +365,13 @@ class RegisterNormalizer:
                 read_fc = 3
                 if fc_col is not None:
                     raw_fc = row[fc_col].strip() if len(row) > fc_col else ""
-                    if not re.fullmatch(r"0?[1-4]", raw_fc):
+                    parsed_fc = self._parse_read_fc(raw_fc)
+                    if parsed_fc is None:
                         canonical_model.unresolved_rows.append(
                             {"row": row, "reason": f"Unresolved read function code '{raw_fc}'"}
                         )
                         continue
-                    read_fc = int(raw_fc)
+                    read_fc = parsed_fc
                 elif area_col is not None and len(row) > area_col:
                     read_fc = self._infer_fc_from_area(row[area_col])
                 raw_action = (
@@ -427,8 +449,8 @@ class RegisterNormalizer:
                             {"row": row, "reason": f"Conflicting records at address {parsed_addr}"}
                         )
 
-        # Sort registers by address ascending
-        canonical_model.registers.sort(key=lambda r: r.address)
+        # Sort registers deterministically by (read_fc, address, name)
+        canonical_model.registers.sort(key=lambda r: (r.read_fc, r.address, r.name))
         canonical_model.total_registers = len(canonical_model.registers)
 
         return canonical_model
@@ -471,7 +493,7 @@ class RegisterNormalizer:
         return UNIT_NORMALIZATION_MAP.get(cleaned.lower(), cleaned)
 
     def _parse_address(
-        self, addr_str: str, *, protocol_address: bool = False
+        self, addr_str: str, *, protocol_address: bool = False, one_based: bool = False
     ) -> tuple[int | None, str]:
         addr_clean = addr_str.strip()
         # Check hex notation (0x... or ...H)
@@ -492,18 +514,49 @@ class RegisterNormalizer:
         val = int(addr_clean)
         if not protocol_address and 30001 <= val <= 49999:
             return None, "ambiguous_plc_reference"
+        if one_based and not protocol_address and val >= 1:
+            return val - 1, "documented_1_based_shifted"
         return val, "explicit_protocol_address" if protocol_address else "manual_address_convention"
+
+    def _parse_read_fc(self, raw_fc: str) -> int | None:
+        cleaned = raw_fc.strip()
+        if not cleaned:
+            return None
+        normalized = re.sub(r"\bfc[\s\-_:]*", "FC", cleaned, flags=re.IGNORECASE)
+        tokens = [t for t in re.split(r"[,;/|&\s]+", normalized) if t]
+        if not tokens:
+            return None
+        parsed_fcs: list[int] = []
+        for token in tokens:
+            tok = re.sub(r"^fc", "", token, flags=re.IGNORECASE)
+            if re.fullmatch(r"0x[0-9a-fA-F]+", tok, re.IGNORECASE):
+                fc_val = int(tok, 16)
+            elif re.fullmatch(r"[0-9a-fA-F]+h", tok, re.IGNORECASE):
+                fc_val = int(tok[:-1], 16)
+            elif re.fullmatch(r"[0-9]+", tok):
+                fc_val = int(tok)
+            else:
+                return None
+            parsed_fcs.append(fc_val)
+        for fc_val in parsed_fcs:
+            if fc_val in (1, 2, 3, 4):
+                return fc_val
+        return None
 
     def _parse_type(
         self, raw_type: str, default_endianness: Endianness | None = None
     ) -> tuple[RegisterDataType, Endianness, int] | None:
         cleaned = re.sub(r"\s+", " ", raw_type.lower().strip())
+        len_match = re.search(r"[\(\[]\s*(\d+)\s*[\)\]]$", cleaned)
+        explicit_len = int(len_match.group(1)) if len_match else None
         # Strip array/length suffixes like STRING(16), CHAR[8], U16[2]
         cleaned = re.sub(r"[\(\[]\s*\d+\s*[\)\]]$", "", cleaned).strip()
         resolved = TYPE_MAP.get(cleaned)
         if resolved is None:
             return None
         dtype, endianness, reg_count = resolved
+        if dtype == RegisterDataType.STRING and explicit_len is not None and explicit_len >= 1:
+            reg_count = min(125, max(1, (explicit_len + 1) // 2))
         explicit_endian = cleaned.endswith(("_w", "_le", "_be"))
         if (
             not explicit_endian
@@ -529,7 +582,7 @@ class RegisterNormalizer:
                     return None
         except (ValueError, ZeroDivisionError):
             return None
-        if not math.isfinite(value):
+        if not math.isfinite(value) or value == 0.0:
             return None
         return value, 0.0
 

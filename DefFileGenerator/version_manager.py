@@ -17,16 +17,14 @@ import csv
 import datetime
 import hashlib
 import json
-import os
 import re
-import tempfile
 import threading
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 from weakref import WeakValueDictionary
 
-from DefFileGenerator.io_utils import iter_definition_csvs
+from DefFileGenerator.io_utils import iter_definition_csvs, staged_bytes_output
 
 # Studio constructs a version controller per request. Serialize mutations to the
 # same store across those instances without retaining inactive workspaces.
@@ -132,20 +130,9 @@ class DefinitionVersionControl:
             self._write_json_atomic(self.index_file, initial_index)
 
     def _write_bytes_atomic(self, target_path: Path, data: bytes) -> None:
-        """Writes bytes atomically using mkstemp, flush/fsync, and os.replace."""
-        target_path.parent.mkdir(parents=True, exist_ok=True)
-        fd, tmp_name = tempfile.mkstemp(
-            prefix=f".{target_path.name}.", suffix=".tmp", dir=str(target_path.parent)
-        )
-        try:
-            with os.fdopen(fd, "wb") as f:
-                f.write(data)
-                f.flush()
-                os.fsync(f.fileno())
-            os.replace(tmp_name, target_path)
-        finally:
-            if os.path.exists(tmp_name):
-                os.unlink(tmp_name)
+        """Writes bytes atomically using staged_bytes_output."""
+        with staged_bytes_output(str(target_path)) as f:
+            f.write(data)
 
     def _write_json_atomic(self, target_path: Path, data: dict[str, Any]) -> None:
         """Writes JSON to disk atomically using temporary file rename and fsync."""
@@ -391,6 +378,8 @@ class DefinitionVersionControl:
                     "author": author,
                     "message": message,
                     "files_count": len(current_manifest),
+                    "total_registers": total_regs,
+                    "tags": tags or [],
                     "changes": changes,
                 }
             )
@@ -747,7 +736,7 @@ class DefinitionVersionControl:
         tags: dict[str, str] = {}
         with self._lock:
             if not self.tags_dir.exists():
-                return tags
+                return dict(sorted(tags.items()))
 
             for f in self.tags_dir.glob("*.json"):
                 try:
@@ -756,4 +745,4 @@ class DefinitionVersionControl:
                         tags[data["name"]] = data["commit_id"]
                 except Exception:
                     continue
-        return tags
+        return dict(sorted(tags.items()))

@@ -19,12 +19,13 @@ import threading
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from weakref import WeakValueDictionary
 
 from DefFileGenerator.io_utils import staged_text_output, version_ledger_path
 
 MAX_HISTORY_ENTRIES = 50
 _RANGE_LOCKS_GUARD = threading.Lock()
-_RANGE_LOCKS: dict[Path, threading.RLock] = {}
+_RANGE_LOCKS: WeakValueDictionary[Path, threading.RLock] = WeakValueDictionary()
 
 
 def _get_range_lock(range_dir: Path) -> threading.RLock:
@@ -464,7 +465,11 @@ def generate_catalog_readme(
         tag_cnt = 0
         try:
             with open(csv_p, encoding="utf-8-sig", errors="replace", newline="") as fp:
-                rows = list(_csv.reader(fp, delimiter=";"))[1:]
+                rows = [
+                    r
+                    for r in list(_csv.reader(fp, delimiter=";"))[1:]
+                    if any(cell.strip() for cell in r)
+                ]
                 reg_cnt = len(rows)
                 tag_cnt = sum(1 for r in rows if len(r) > 6 and r[6].strip())
         except OSError:

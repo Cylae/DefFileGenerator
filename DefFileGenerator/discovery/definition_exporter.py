@@ -88,7 +88,10 @@ class DefinitionExporter:
                 byte_len = max(2, reg.register_count * 2)
                 addr_str = f"{reg.address}_{byte_len}"
             if reg.is_writable:
-                export_action = "1" if reg.action_code == 3 else "2"
+                is_cmd_tag = bool(
+                    reg.canonical_sunpm_tag and reg.canonical_sunpm_tag.startswith("CMD_")
+                )
+                export_action = "1" if (reg.action_code == 3 or is_cmd_tag) else "2"
             else:
                 export_action = {1: "9", 2: "4", 3: "8", 4: "4"}.get(reg.action_code, "4")
 
@@ -148,6 +151,6 @@ class DefinitionExporter:
             return "U32"
         base = SIGNED_FLOAT_TYPES.get(dtype, dtype.value)
         if endianness in (Endianness.LITTLE_ENDIAN, Endianness.MID_LITTLE_ENDIAN):
-            if base in ("U32", "I32", "F32"):
+            if base in ("U32", "I32", "F32", "U64", "I64", "F64"):
                 return f"{base}_W"
         return base
