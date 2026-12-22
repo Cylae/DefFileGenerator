@@ -12,7 +12,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "c32be06ad6961cb4bb3a60d2f78477e8ee87379e220e57e608db3686776e687b",
+      "candidate": "d7aab4f78ea3c6d8a973a0d99132c0b77408cbcf68e7dd6ce16f2ed7322b52f7",
       "evidence": [
         "Unified Red-Team Challenger Round 3 VERDICT: APPROVED across all 6 Challenge Rubric axes.",
         "python -m pytest -p no:cacheprovider -q tests/test_sunspec*.py tests/test_def_gen*.py tests/test_webdynsun_ini.py tests/test_extractor.py tests/test_excel_modbus_extractor.py tests/test_sunpm_tags.py ... reported 476 passed.",
@@ -29,7 +29,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "c32be06ad6961cb4bb3a60d2f78477e8ee87379e220e57e608db3686776e687b",
+      "candidate": "d7aab4f78ea3c6d8a973a0d99132c0b77408cbcf68e7dd6ce16f2ed7322b52f7",
       "evidence": [
         "Round 2 VETO 1 (BaseVendorDefinitionsEngine.VALID_ACTION_CODES vs ALLOWED_ACTIONS) fixed and verified in Round 3: Action=11 coerces to 4 and passes verify_file_pillars(..., strict_crlf=True).",
         "All 20 vendor definition suites (tests/test_*definitions*.py, including test_schneider_definitions_suite.py) reported 131 passed.",
@@ -46,7 +46,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "c32be06ad6961cb4bb3a60d2f78477e8ee87379e220e57e608db3686776e687b",
+      "candidate": "d7aab4f78ea3c6d8a973a0d99132c0b77408cbcf68e7dd6ce16f2ed7322b52f7",
       "evidence": [
         "Unified Red-Team Challenger Round 3 VERDICT: APPROVED; _confine_path forward-slash UNC // guard added and verified by tests/test_web_api.py.",
         "python scripts/verify_web_dom.py verified all 212 DOM element IDs; node tests/interface_frontend_contracts.js web/static/app.js passed.",
@@ -63,7 +63,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "c32be06ad6961cb4bb3a60d2f78477e8ee87379e220e57e608db3686776e687b",
+      "candidate": "d7aab4f78ea3c6d8a973a0d99132c0b77408cbcf68e7dd6ce16f2ed7322b52f7",
       "evidence": [
         "Round 2 VETO 2 fixed and verified in Round 3: web/versions_discovery.py and web/wiring_bundle.py added to REQUIRED_WHEEL_FILES in scripts/dev_actions.py, verify_all.py, and .github/workflows/ci.yml, with dynamic web/*.py audit in audit_governance.",
         "python scripts/dev_actions.py governance-audit -> GOVERNANCE_ISSUES=0; docs-audit -> PERSONAL_PATH_HITS=0, BROKEN_LOCAL_LINKS=0; repo-hygiene -> REPO_HYGIENE_ISSUES=0.",
@@ -80,7 +80,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "c32be06ad6961cb4bb3a60d2f78477e8ee87379e220e57e608db3686776e687b",
+      "candidate": "d7aab4f78ea3c6d8a973a0d99132c0b77408cbcf68e7dd6ce16f2ed7322b52f7",
       "evidence": [
         "verify_all.py --full passed all 12 gates: CLI Version, Repo Hygiene (0 issues), Web DOM Parity (213 IDs), Frontend JS Contracts, Ruff Lint, Ruff Format (304 files), Mypy (69 files, 0 issues), Bandit (0 medium/high), UV Lock Check, Production 5 Pillars (648/648), Wheel Packaging (def_file_generator-0.5.0-py3-none-any.whl), Pytest Full + Coverage (4067 passed, 0 failed, 7 external-env skipped, 82.49% branch coverage).",
         "Independent oracle (tests/test_independent_oracle.py), catalog verify (648/648), catalog regenerate-ini --check (648/648 up_to_date), virtual_lab.modbus_sim --self-test (PASS, 3 units, 346 signals), docs-audit (0), governance-audit (0), release-check (PASS), and PYTHONHASHSEED=1 vs 42 determinism check all passed.",
@@ -97,7 +97,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "c32be06ad6961cb4bb3a60d2f78477e8ee87379e220e57e608db3686776e687b",
+      "candidate": "d7aab4f78ea3c6d8a973a0d99132c0b77408cbcf68e7dd6ce16f2ed7322b52f7",
       "evidence": [
         "tests/test_massive_regeneration_matrix.py verified double-pass byte-for-byte determinism, 5-Pillars, Independent CSV/INI Oracle, and Virtual Modbus Lab roundtrip across all 18 vendor engines, 655 production/ INIs, 24 catalog/ pairs, and 394 sources/MANIFEST.json SHA-256 archives.",
         "Shelly/Pro_3EM enriched (23->69 regs) and 7 new definitions certified (Eastron/SDM230_Modbus 27, Eastron/SDM72D_M 40, Shelly/Pro_EM_50 39, Lovato/DMG_Series 35, Lambrecht/uSonic_Modbus 11, Moxa/ioLogik_E1242 29, Teltonika/RUTX11 17); verified by tests/test_catalog_expansion_web_sourced.py.",
@@ -114,11 +114,28 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "c32be06ad6961cb4bb3a60d2f78477e8ee87379e220e57e608db3686776e687b",
+      "candidate": "d7aab4f78ea3c6d8a973a0d99132c0b77408cbcf68e7dd6ce16f2ed7322b52f7",
       "evidence": [
         "scripts/dev_actions.py refresh-wiring generated 655/655 unique PNGs (655 unique SHA-256 hashes, stamped with CSV SHA-256 prefix) in gitignored docs/images/ranges/; web/wiring_bundle.py renders missing range diagrams on demand; verified by tests/test_web_wiring_and_bundle.py and tests/test_definitions_redundancy.py (20 passed).",
         "Documentation updated and synced to 655/152 across production/README.md (versioning.py), README.md, README.fr.md, docs/index.md, docs/wiring-guide.md, docs/wiring-guide.en.md, and docs/fr/architecture.md.",
         "verify_all.py --full passed all 12 gates (4124 passed, 7 env-optional skipped, 0 failed, 84.65% branch coverage; 655/655 Production 5 Pillars; Ruff 306 files; Mypy 69 files; Bandit 0 medium/high), docs-audit (PERSONAL_PATH_HITS=0, BROKEN_LOCAL_LINKS=0), governance-audit (GOVERNANCE_ISSUES=0), and catalog verify --json (655/655 valid_csvs, 0 invalid/missing/stale) all passed."
+      ],
+      "findings": []
+    },
+    {
+      "id": "CHG-2026-12-22-PROJECT-POLISH",
+      "stream": "Full-Project-Polish-And-Cleanup",
+      "scope": "Project-wide consistency pass: HD commissioning atlas plates & issue template synced to 655/152, docs/architecture.md, docs/catalog-audit.md, scripts/README.md, CHANGELOG.md, PROGRESS.md & .gitignore (.venv*/) updated, stale .worktrees/mission & disposable caches removed",
+      "builder": "architect",
+      "challenger": "adversarial-qa",
+      "rounds": 3,
+      "status": "SIGNED_OFF",
+      "verdict": "PASS",
+      "candidate": "d7aab4f78ea3c6d8a973a0d99132c0b77408cbcf68e7dd6ce16f2ed7322b52f7",
+      "evidence": [
+        "scripts/generate_wiring_atlas_plates.py regenerated all 6 HD CAD plates under docs/images/ synced to 152 Manufacturers / 655 Certified Production CSV/INI Pairs; .github/ISSUE_TEMPLATE/config.yml updated to 152-Manufacturer Sources Traceability Matrix.",
+        "Removed stale .worktrees/mission worktree and disposable untracked caches/artifacts (.mypy_cache, .pytest_cache, .ruff_cache, def_file_generator.egg-info, .venv316, .autonomy/baseline.json/rive_report.md/swarm_*) while preserving all 655 unique wiring PNGs in docs/images/ranges/.",
+        "verify_all.py --full passed all 12 gates (4121 passed, 10 env-optional skipped, 0 failed, 84.64% branch coverage; 655/655 Production 5 Pillars; Ruff 306 files; Mypy 69 files; Bandit 0 medium/high), docs-audit (0), governance-audit (0), catalog verify (655/655), regenerate-ini --check (655/655 up_to_date), virtual_lab.modbus_sim --self-test (PASS), and release-check (PASS) all passed."
       ],
       "findings": []
     }
