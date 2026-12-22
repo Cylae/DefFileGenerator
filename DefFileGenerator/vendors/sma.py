@@ -30,6 +30,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
+from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.io_utils import atomic_copy_file, staged_text_output
 from DefFileGenerator.knowledge_miner import infer_sunpm_tag, is_canonical_sunpm_tag
 from DefFileGenerator.production_governor import verify_file_pillars
@@ -67,6 +68,14 @@ def normalize_sma_unit(unit: str) -> str:
     return u
 
 
+def _sanitize_sma_csv_field(value: Any) -> str:
+    """Sanitize a CSV field for formula injection and embedded delimiters/newlines."""
+    if value is None:
+        return ""
+    cleaned = str(value).replace("\r", " ").replace("\n", " ").replace(";", " ").strip()
+    return Generator.sanitize_csv_field(cleaned)
+
+
 def write_sma_csv(
     output_path: Path,
     category: str,
@@ -76,7 +85,19 @@ def write_sma_csv(
 ) -> None:
     """Writes a certified WebdynSunPM CSV definition file with strict 5-pillar adherence."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    header = ["Modbus", category, manufacturer, model, "", "", "", "", "", "", ""]
+    header = [
+        "Modbus",
+        _sanitize_sma_csv_field(category),
+        _sanitize_sma_csv_field(manufacturer),
+        _sanitize_sma_csv_field(model),
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+    ]
 
     with staged_text_output(str(output_path), encoding="utf-8") as f:
         writer = csv.writer(f, delimiter=";", lineterminator="\r\n")
@@ -86,8 +107,8 @@ def write_sma_csv(
             fc = str(row.get("fc", "3")).strip()
             addr = str(row["address"]).strip()
             dtype = str(row.get("data_type", "U32")).strip()
-            name = str(row.get("name", "")).strip()
-            tag = str(row.get("tag", "")).strip()
+            name = _sanitize_sma_csv_field(row.get("name", ""))
+            tag = _sanitize_sma_csv_field(row.get("tag", ""))
             try:
                 coef_a = f"{float(row.get('coef_a', 1.0)):.6f}"
             except (ValueError, TypeError):
@@ -96,7 +117,7 @@ def write_sma_csv(
                 coef_b = f"{float(row.get('coef_b', 0.0)):.6f}"
             except (ValueError, TypeError):
                 coef_b = "0.000000"
-            unit = str(row.get("unit", "")).strip()
+            unit = _sanitize_sma_csv_field(row.get("unit", ""))
             action = str(row.get("action", "4")).strip()
             if tag.startswith("CMD_") and action not in ("0", "1"):
                 action = "1"

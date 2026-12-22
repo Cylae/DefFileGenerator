@@ -284,11 +284,12 @@ class BaseSearchVendorEngine(BaseCategoryVendorEngine):
                 if cand.is_file():
                     return cand
             else:
+                resolved_root = repo_root.resolve()
                 for dirpath, dirs, files in os.walk(repo_root):
                     dirs[:] = sorted(d for d in dirs if d not in cls._IGNORED_WALK_DIRS)
                     if filename in files:
                         cand = Path(dirpath) / filename
-                        if cand.is_file():
+                        if cand.resolve().is_relative_to(resolved_root) and cand.is_file():
                             return cand
         from DefFileGenerator.range_consolidator import resolve_consolidated_source
 

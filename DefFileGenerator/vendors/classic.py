@@ -40,7 +40,21 @@ def write_certified_csv(
 
         # Header: Modbus;<Category>;<Manufacturer>;<Model>;;;;;;;
         norm_proto = Generator.normalize_protocol("Modbus")
-        writer.writerow([norm_proto, category, manufacturer, model, "", "", "", "", "", "", ""])
+        writer.writerow(
+            [
+                norm_proto,
+                Generator.sanitize_csv_field(category),
+                Generator.sanitize_csv_field(manufacturer),
+                Generator.sanitize_csv_field(model),
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+            ]
+        )
 
         # Data rows
         for idx, reg in enumerate(registers, start=1):
@@ -48,10 +62,10 @@ def write_certified_csv(
             addr = str(reg["address"]).strip()
             dtype = str(reg["data_type"]).strip()
             name = Generator.sanitize_csv_field(str(reg["name"]).strip())
-            tag = str(reg.get("tag", "")).strip()
+            tag = Generator.sanitize_csv_field(str(reg.get("tag", "")).strip())
             coef_a = f"{float(reg.get('coef_a', 1.0)):.6f}"
             coef_b = f"{float(reg.get('coef_b', 0.0)):.6f}"
-            unit = str(reg.get("unit", "")).strip()
+            unit = Generator.sanitize_csv_field(str(reg.get("unit", "")).strip())
             action = str(reg.get("action", "4")).strip()
 
             writer.writerow(

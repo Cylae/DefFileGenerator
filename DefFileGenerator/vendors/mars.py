@@ -13,6 +13,7 @@ Strictly adheres to WebdynSunPM standard specification and user instructions:
 import argparse
 import csv
 import hashlib
+import io
 import json
 import math
 import re
@@ -35,6 +36,7 @@ except ModuleNotFoundError as exc:
     ) from exc
 
 from DefFileGenerator.def_gen import Generator  # noqa: E402
+from DefFileGenerator.extractor import _check_excel_archive, _read_excel_data  # noqa: E402
 from DefFileGenerator.io_utils import staged_text_output  # noqa: E402
 from DefFileGenerator.knowledge_miner import is_canonical_sunpm_tag  # noqa: E402
 from DefFileGenerator.production_governor import verify_file_pillars  # noqa: E402
@@ -255,7 +257,9 @@ def write_definition_file(
 
 def parse_mars_workbook_all(xlsx_path: str | Path) -> dict[str, list[dict[str, Any]]]:
     """Parses all required sheets from the Mars Local Controller V7.0 workbook."""
-    with closing(openpyxl.load_workbook(str(xlsx_path), data_only=True)) as wb:
+    raw_bytes = _read_excel_data(str(xlsx_path))
+    _check_excel_archive(raw_bytes)
+    with closing(openpyxl.load_workbook(io.BytesIO(raw_bytes), data_only=True)) as wb:
         return _parse_mars_workbook_sheets(wb)
 
 

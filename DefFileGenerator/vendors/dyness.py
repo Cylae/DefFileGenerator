@@ -944,7 +944,7 @@ class DynessDefinitionGenerator:
                     final_tag,
                     coef_a,
                     coef_b,
-                    str(rec["unit"]),
+                    Generator.sanitize_csv_field(str(rec["unit"])),
                     str(rec["action"]),
                 ]
             )

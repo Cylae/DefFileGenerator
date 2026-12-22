@@ -2950,163 +2950,161 @@ class CarloGavazziDefinitionsEngine(BaseVendorDefinitionsEngine):
         # IEEE 754 Real-Time Instantaneous Variables (FLOAT / F32)
         regs.append(
             ModbusRegisterDef(
-                "3", "81", "FLOAT", "", "V L1-N", "U_AC_1", "1.000000", "0.000000", "V", "4"
+                "3", "81", "F32", "", "V L1-N", "U_AC_1", "1.000000", "0.000000", "V", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "83", "FLOAT", "", "V L2-N", "U_AC_2", "1.000000", "0.000000", "V", "4"
+                "3", "83", "F32", "", "V L2-N", "U_AC_2", "1.000000", "0.000000", "V", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "85", "FLOAT", "", "V L3-N", "U_AC_3", "1.000000", "0.000000", "V", "4"
+                "3", "85", "F32", "", "V L3-N", "U_AC_3", "1.000000", "0.000000", "V", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "87", "FLOAT", "", "V L-N sys", "U_AC", "1.000000", "0.000000", "V", "4"
+                "3", "87", "F32", "", "V L-N sys", "U_AC", "1.000000", "0.000000", "V", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "89", "FLOAT", "", "V L1-L2", "U_AC_L1L2", "1.000000", "0.000000", "V", "4"
+                "3", "89", "F32", "", "V L1-L2", "U_AC_L1L2", "1.000000", "0.000000", "V", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "91", "FLOAT", "", "V L2-L3", "U_AC_L2L3", "1.000000", "0.000000", "V", "4"
+                "3", "91", "F32", "", "V L2-L3", "U_AC_L2L3", "1.000000", "0.000000", "V", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "93", "FLOAT", "", "V L3-L1", "U_AC_L3L1", "1.000000", "0.000000", "V", "4"
+                "3", "93", "F32", "", "V L3-L1", "U_AC_L3L1", "1.000000", "0.000000", "V", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "95", "FLOAT", "", "V L-L sys", "", "1.000000", "0.000000", "V", "4"
-            )
-        )
-
-        regs.append(
-            ModbusRegisterDef(
-                "3", "97", "FLOAT", "", "A L1", "I_AC_1", "1.000000", "0.000000", "A", "4"
-            )
-        )
-        regs.append(
-            ModbusRegisterDef(
-                "3", "99", "FLOAT", "", "A L2", "I_AC_2", "1.000000", "0.000000", "A", "4"
-            )
-        )
-        regs.append(
-            ModbusRegisterDef(
-                "3", "101", "FLOAT", "", "A L3", "I_AC_3", "1.000000", "0.000000", "A", "4"
-            )
-        )
-        regs.append(
-            ModbusRegisterDef(
-                "3", "103", "FLOAT", "", "A N", "I_AC_N", "1.000000", "0.000000", "A", "4"
+                "3", "95", "F32", "", "V L-L sys", "", "1.000000", "0.000000", "V", "4"
             )
         )
 
         regs.append(
             ModbusRegisterDef(
-                "3", "105", "FLOAT", "", "W L1", "P_AC_1", "1.000000", "0.000000", "W", "4"
+                "3", "97", "F32", "", "A L1", "I_AC_1", "1.000000", "0.000000", "A", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "107", "FLOAT", "", "W L2", "P_AC_2", "1.000000", "0.000000", "W", "4"
+                "3", "99", "F32", "", "A L2", "I_AC_2", "1.000000", "0.000000", "A", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "109", "FLOAT", "", "W L3", "P_AC_3", "1.000000", "0.000000", "W", "4"
+                "3", "101", "F32", "", "A L3", "I_AC_3", "1.000000", "0.000000", "A", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "111", "FLOAT", "", "W sys", "P_AC", "1.000000", "0.000000", "W", "4"
-            )
-        )
-
-        regs.append(
-            ModbusRegisterDef(
-                "3", "113", "FLOAT", "", "VA L1", "S_AC_1", "1.000000", "0.000000", "VA", "4"
-            )
-        )
-        regs.append(
-            ModbusRegisterDef(
-                "3", "115", "FLOAT", "", "VA L2", "S_AC_2", "1.000000", "0.000000", "VA", "4"
-            )
-        )
-        regs.append(
-            ModbusRegisterDef(
-                "3", "117", "FLOAT", "", "VA L3", "S_AC_3", "1.000000", "0.000000", "VA", "4"
-            )
-        )
-        regs.append(
-            ModbusRegisterDef(
-                "3", "119", "FLOAT", "", "VA sys", "S_AC", "1.000000", "0.000000", "VA", "4"
+                "3", "103", "F32", "", "A N", "I_AC_N", "1.000000", "0.000000", "A", "4"
             )
         )
 
         regs.append(
             ModbusRegisterDef(
-                "3", "121", "FLOAT", "", "VAR L1", "Q_AC_1", "1.000000", "0.000000", "var", "4"
+                "3", "105", "F32", "", "W L1", "P_AC_1", "1.000000", "0.000000", "W", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "123", "FLOAT", "", "VAR L2", "Q_AC_2", "1.000000", "0.000000", "var", "4"
+                "3", "107", "F32", "", "W L2", "P_AC_2", "1.000000", "0.000000", "W", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "125", "FLOAT", "", "VAR L3", "Q_AC_3", "1.000000", "0.000000", "var", "4"
+                "3", "109", "F32", "", "W L3", "P_AC_3", "1.000000", "0.000000", "W", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "127", "FLOAT", "", "VAR sys", "Q_AC", "1.000000", "0.000000", "var", "4"
+                "3", "111", "F32", "", "W sys", "P_AC", "1.000000", "0.000000", "W", "4"
             )
         )
 
         regs.append(
             ModbusRegisterDef(
-                "3", "129", "FLOAT", "", "PF L1", "PF_1", "1.000000", "0.000000", "", "4"
+                "3", "113", "F32", "", "VA L1", "S_AC_1", "1.000000", "0.000000", "VA", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "131", "FLOAT", "", "PF L2", "PF_2", "1.000000", "0.000000", "", "4"
+                "3", "115", "F32", "", "VA L2", "S_AC_2", "1.000000", "0.000000", "VA", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "133", "FLOAT", "", "PF L3", "PF_3", "1.000000", "0.000000", "", "4"
+                "3", "117", "F32", "", "VA L3", "S_AC_3", "1.000000", "0.000000", "VA", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "135", "FLOAT", "", "PF sys", "PF", "1.000000", "0.000000", "", "4"
+                "3", "119", "F32", "", "VA sys", "S_AC", "1.000000", "0.000000", "VA", "4"
+            )
+        )
+
+        regs.append(
+            ModbusRegisterDef(
+                "3", "121", "F32", "", "VAR L1", "Q_AC_1", "1.000000", "0.000000", "var", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "137", "FLOAT", "", "Hz", "FREQ", "1.000000", "0.000000", "Hz", "4"
+                "3", "123", "F32", "", "VAR L2", "Q_AC_2", "1.000000", "0.000000", "var", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "143", "FLOAT", "", "Phase sequence", "", "1.000000", "0.000000", "", "4"
+                "3", "125", "F32", "", "VAR L3", "Q_AC_3", "1.000000", "0.000000", "var", "4"
             )
         )
         regs.append(
             ModbusRegisterDef(
-                "3", "145", "FLOAT", "", "A sys", "", "1.000000", "0.000000", "A", "4"
+                "3", "127", "F32", "", "VAR sys", "Q_AC", "1.000000", "0.000000", "var", "4"
             )
+        )
+
+        regs.append(
+            ModbusRegisterDef(
+                "3", "129", "F32", "", "PF L1", "PF_1", "1.000000", "0.000000", "", "4"
+            )
+        )
+        regs.append(
+            ModbusRegisterDef(
+                "3", "131", "F32", "", "PF L2", "PF_2", "1.000000", "0.000000", "", "4"
+            )
+        )
+        regs.append(
+            ModbusRegisterDef(
+                "3", "133", "F32", "", "PF L3", "PF_3", "1.000000", "0.000000", "", "4"
+            )
+        )
+        regs.append(
+            ModbusRegisterDef(
+                "3", "135", "F32", "", "PF sys", "PF", "1.000000", "0.000000", "", "4"
+            )
+        )
+        regs.append(
+            ModbusRegisterDef(
+                "3", "137", "F32", "", "Hz", "FREQ", "1.000000", "0.000000", "Hz", "4"
+            )
+        )
+        regs.append(
+            ModbusRegisterDef(
+                "3", "143", "F32", "", "Phase sequence", "", "1.000000", "0.000000", "", "4"
+            )
+        )
+        regs.append(
+            ModbusRegisterDef("3", "145", "F32", "", "A sys", "", "1.000000", "0.000000", "A", "4")
         )
 
         # Energy Totalizers (UINT64, in Wh or varh, converted with 0.001 to kWh / kvarh)

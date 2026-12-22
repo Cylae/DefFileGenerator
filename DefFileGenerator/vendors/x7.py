@@ -14,7 +14,9 @@ Strictly aligned with Apollo-Standard specifications:
 from __future__ import annotations
 
 import csv
+import io
 import math
+import tempfile
 from contextlib import closing
 from pathlib import Path
 from typing import Any
@@ -22,6 +24,7 @@ from typing import Any
 import openpyxl
 
 from DefFileGenerator.def_gen import Generator
+from DefFileGenerator.extractor import _check_excel_archive, _read_excel_data
 from DefFileGenerator.io_utils import atomic_copy_file, staged_text_output
 from DefFileGenerator.production_governor import verify_file_pillars
 
@@ -86,7 +89,7 @@ def normalize_datatype(raw_type: Any, is_string: bool = False) -> str:
     if t_str in ("INT32", "I32"):
         return "I32"
     if t_str in ("FLOAT32", "FLOAT", "F32"):
-        return "FLOAT32"
+        return "F32"
     return "U16"
 
 
@@ -134,47 +137,64 @@ def write_definition_file(
     """
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    with staged_text_output(str(output_path), encoding="utf-8") as fp:
-        writer = csv.writer(fp, delimiter=";", lineterminator="\r\n")
+    with tempfile.TemporaryDirectory(dir=output_path.parent) as tmp_dir:
+        staged_path = Path(tmp_dir) / output_path.name
+        with staged_text_output(str(staged_path), encoding="utf-8") as fp:
+            writer = csv.writer(fp, delimiter=";", lineterminator="\r\n")
 
-        # Header: Modbus;<Category>;<Manufacturer>;<Model>;;;;;;;
-        norm_proto = Generator.normalize_protocol("Modbus")
-        writer.writerow([norm_proto, category, manufacturer, model, "", "", "", "", "", "", ""])
-
-        # Data rows
-        for idx, reg in enumerate(registers, start=1):
-            fc = str(reg["fc"]).strip()
-            addr = str(reg["address"]).strip()
-            dtype = str(reg["data_type"]).strip()
-            name = Generator.sanitize_csv_field(str(reg["name"]).strip())
-            tag = str(reg.get("tag", "")).strip()
-            coef_a = f"{float(reg.get('coef_a', 1.0)):.6f}"
-            coef_b = f"{float(reg.get('coef_b', 0.0)):.6f}"
-            unit = normalize_unit(reg.get("unit", ""))
-            action = str(reg.get("action", "4")).strip()
-
+            # Header: Modbus;<Category>;<Manufacturer>;<Model>;;;;;;;
+            norm_proto = Generator.normalize_protocol("Modbus")
             writer.writerow(
                 [
-                    str(idx),
-                    fc,
-                    addr,
-                    dtype,
+                    norm_proto,
+                    Generator.sanitize_csv_field(category),
+                    Generator.sanitize_csv_field(manufacturer),
+                    Generator.sanitize_csv_field(model),
                     "",
-                    name,
-                    tag,
-                    coef_a,
-                    coef_b,
-                    unit,
-                    action,
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
                 ]
             )
 
-    # Validate against 5 Apollo Pillars
-    is_valid, issues = verify_file_pillars(output_path)
-    if not is_valid:
-        raise ValueError(
-            f"Validation failed for generated file {output_path.name}:\n" + "\n".join(issues)
-        )
+            # Data rows
+            for idx, reg in enumerate(registers, start=1):
+                fc = str(reg["fc"]).strip()
+                addr = str(reg["address"]).strip()
+                dtype = str(reg["data_type"]).strip()
+                name = Generator.sanitize_csv_field(str(reg["name"]).strip())
+                tag = Generator.sanitize_csv_field(str(reg.get("tag", "")).strip())
+                coef_a = f"{float(reg.get('coef_a', 1.0)):.6f}"
+                coef_b = f"{float(reg.get('coef_b', 0.0)):.6f}"
+                unit = Generator.sanitize_csv_field(normalize_unit(reg.get("unit", "")))
+                action = str(reg.get("action", "4")).strip()
+
+                writer.writerow(
+                    [
+                        str(idx),
+                        fc,
+                        addr,
+                        dtype,
+                        "",
+                        name,
+                        tag,
+                        coef_a,
+                        coef_b,
+                        unit,
+                        action,
+                    ]
+                )
+
+        # Validate against 5 Apollo Pillars before replacing output_path
+        is_valid, issues = verify_file_pillars(staged_path)
+        if not is_valid:
+            raise ValueError(
+                f"Validation failed for generated file {output_path.name}:\n" + "\n".join(issues)
+            )
+        atomic_copy_file(staged_path, output_path)
 
 
 def parse_x7_workbook(xlsx_path: Path | str) -> dict[str, list[dict[str, Any]]]:
@@ -186,7 +206,9 @@ def parse_x7_workbook(xlsx_path: Path | str) -> dict[str, list[dict[str, Any]]]:
     if not xlsx_path.is_file():
         raise FileNotFoundError(f"X7 workbook not found at: {xlsx_path}")
 
-    with closing(openpyxl.load_workbook(str(xlsx_path), data_only=True)) as wb:
+    raw_bytes = _read_excel_data(str(xlsx_path))
+    _check_excel_archive(raw_bytes)
+    with closing(openpyxl.load_workbook(io.BytesIO(raw_bytes), data_only=True)) as wb:
         return _parse_x7_workbook_sheets(wb)
 
 

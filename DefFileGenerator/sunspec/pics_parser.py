@@ -11,12 +11,18 @@ and repeating block counts (Model 160 MPPT strings, Model 714 DC ports) from:
 
 from __future__ import annotations
 
+import io
 import logging
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from DefFileGenerator.extractor import (
+    _check_excel_archive,
+    _read_document_data,
+    _read_excel_data,
+)
 from DefFileGenerator.sunspec.constants import (
     BASE_ADDRESS_0,
     BASE_ADDRESS_1,
@@ -154,7 +160,9 @@ class PICSParser:
         doc = PICSDocument(file_path=file_path)
 
         try:
-            wb = openpyxl.load_workbook(file_path, data_only=True, read_only=True)
+            raw_bytes = _read_excel_data(str(file_path))
+            _check_excel_archive(raw_bytes)
+            wb = openpyxl.load_workbook(io.BytesIO(raw_bytes), data_only=True, read_only=True)
         except Exception as e:
             logger.warning(f"Could not open workbook {file_path}: {e}")
             return doc
@@ -403,8 +411,8 @@ class PICSParser:
         """Parses CSV representations of PICS or register mappings."""
         doc = PICSDocument(file_path=file_path)
         try:
-            with open(file_path, encoding="utf-8", errors="replace") as f:
-                lines = f.readlines()
+            raw_bytes = _read_document_data(str(file_path))
+            lines = raw_bytes.decode("utf-8", errors="replace").splitlines()
         except Exception as e:
             logger.warning(f"Failed to read CSV {file_path}: {e}")
             return doc
@@ -424,8 +432,8 @@ class PICSParser:
 
         doc = PICSDocument(file_path=file_path)
         try:
-            with open(file_path, encoding="utf-8") as f:
-                data = json.load(f)
+            raw_bytes = _read_document_data(str(file_path))
+            data = json.loads(raw_bytes.decode("utf-8"))
         except Exception as e:
             logger.warning(f"Failed to read JSON {file_path}: {e}")
             return doc
@@ -438,10 +446,15 @@ class PICSParser:
             if "models" in data and isinstance(data["models"], list):
                 for m in data["models"]:
                     if isinstance(m, dict) and "id" in m:
-                        mid = int(m["id"])
+                        try:
+                            mid = int(m["id"])
+                            addr = int(m.get("address", 40002))
+                            length = int(m.get("length", 0))
+                        except (ValueError, TypeError):
+                            continue
                         doc.models[mid] = PICSModel(
                             model_id=mid,
-                            address=int(m.get("address", 40002)),
-                            length=int(m.get("length", 0)),
+                            address=addr,
+                            length=length,
                         )
         return doc
