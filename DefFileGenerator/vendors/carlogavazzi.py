@@ -3689,7 +3689,9 @@ class CarloGavazziDefinitionsEngine(BaseVendorDefinitionsEngine):
     # =========================================================================
 
     @classmethod
-    def get_model_definitions(cls) -> dict[str, list[ModbusRegisterDef]]:
+    def get_model_definitions(
+        cls, repo_root: Path | None = None
+    ) -> dict[str, list[ModbusRegisterDef]]:
         """Return all certified Carlo Gavazzi models mapped to their register definitions."""
         return {
             "EM210_MV": cls.get_em210_registers(is_mv=True),
