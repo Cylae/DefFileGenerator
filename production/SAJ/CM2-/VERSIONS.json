@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "SAJ",
   "range": "CM2-",
-  "updated_at": "2026-11-26T09:21:00+00:00",
+  "updated_at": "2026-12-22T10:14:00+00:00",
   "sources": [
     {
       "filename": "CM2 Smart CI BESS Datasheet-New-EN.pdf",
@@ -19,11 +19,11 @@
     "WebdynSunPM/OTH_SAJ_CM2-_Generic.csv": {
       "file": "WebdynSunPM/OTH_SAJ_CM2-_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "bbc9ac06cc3f53997c08517679d193e0cfdc3b580c33d7056fbb5195df9e91be",
-      "size_bytes": 3659,
-      "register_count": 66,
-      "updated_at": "2026-11-26T09:21:00+00:00",
+      "version": "1.0.1",
+      "sha256": "caf432abe536e217a25df780af4809a96ce530fa1d6d2edb29aa5a733c71a36c",
+      "size_bytes": 3612,
+      "register_count": 65,
+      "updated_at": "2026-12-22T10:14:00+00:00",
       "sources": [
         "CM2 Smart CI BESS Datasheet-New-EN.pdf",
         "Modbus protocol for SAJ CM2-EMS Module-EN-2026.02.xlsx"
@@ -39,17 +39,28 @@
             "CM2 Smart CI BESS Datasheet-New-EN.pdf",
             "Modbus protocol for SAJ CM2-EMS Module-EN-2026.02.xlsx"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "caf432abe536e217a25df780af4809a96ce530fa1d6d2edb29aa5a733c71a36c",
+          "size_bytes": 3612,
+          "register_count": 65,
+          "updated_at": "2026-12-22T10:14:00+00:00",
+          "sources": [
+            "CM2 Smart CI BESS Datasheet-New-EN.pdf",
+            "Modbus protocol for SAJ CM2-EMS Module-EN-2026.02.xlsx"
+          ]
         }
       ]
     },
     "WebdynSun/OTH_SAJ_CM2-_Generic.ini": {
       "file": "WebdynSun/OTH_SAJ_CM2-_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "f0c630078470a448dde50d6275922920152ddb454bac369b3be0a2dd88432624",
-      "size_bytes": 3170,
-      "register_count": 66,
-      "updated_at": "2026-11-26T09:21:00+00:00",
+      "version": "1.0.1",
+      "sha256": "e7d9e58207567547b3937199c85be62af8f8bc6639455a90d8cb1ae0c9684316",
+      "size_bytes": 3139,
+      "register_count": 65,
+      "updated_at": "2026-12-22T10:14:00+00:00",
       "sources": [
         "CM2 Smart CI BESS Datasheet-New-EN.pdf",
         "Modbus protocol for SAJ CM2-EMS Module-EN-2026.02.xlsx"
@@ -61,6 +72,17 @@
           "size_bytes": 3170,
           "register_count": 66,
           "updated_at": "2026-11-26T09:21:00+00:00",
+          "sources": [
+            "CM2 Smart CI BESS Datasheet-New-EN.pdf",
+            "Modbus protocol for SAJ CM2-EMS Module-EN-2026.02.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e7d9e58207567547b3937199c85be62af8f8bc6639455a90d8cb1ae0c9684316",
+          "size_bytes": 3139,
+          "register_count": 65,
+          "updated_at": "2026-12-22T10:14:00+00:00",
           "sources": [
             "CM2 Smart CI BESS Datasheet-New-EN.pdf",
             "Modbus protocol for SAJ CM2-EMS Module-EN-2026.02.xlsx"

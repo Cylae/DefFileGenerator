@@ -1372,8 +1372,8 @@
       "prefix": "INV",
       "manufacturer": "Efacec",
       "model": "PV250HE_PV375HE",
-      "registers": 143,
-      "size_bytes": 8792
+      "registers": 142,
+      "size_bytes": 8738
     },
     {
       "filename": "INV_Efacec_PV550_Efacec_Generic.csv",
@@ -1696,8 +1696,8 @@
       "prefix": "INV",
       "manufacturer": "Generic",
       "model": "Generic",
-      "registers": 98,
-      "size_bytes": 5146
+      "registers": 96,
+      "size_bytes": 5050
     },
     {
       "filename": "MET_Generic_modbus_meter_Generic.csv",
@@ -2002,8 +2002,8 @@
       "prefix": "INV",
       "manufacturer": "Growatt",
       "model": "PM_5",
-      "registers": 203,
-      "size_bytes": 12912
+      "registers": 202,
+      "size_bytes": 12866
     },
     {
       "filename": "INV_Growatt_PV_Inverter_Generic.csv",
@@ -3830,7 +3830,7 @@
       "manufacturer": "PQPlus",
       "model": "UMD96",
       "registers": 126,
-      "size_bytes": 8898
+      "size_bytes": 8894
     },
     {
       "filename": "INV_Refusol_GENERIC_Generic.csv",
@@ -3964,8 +3964,8 @@
       "prefix": "OTH",
       "manufacturer": "SAJ",
       "model": "CM2-",
-      "registers": 66,
-      "size_bytes": 3659
+      "registers": 65,
+      "size_bytes": 3612
     },
     {
       "filename": "OTH_SAJ_Modbus_protocol_Generic.csv",
@@ -4324,8 +4324,8 @@
       "prefix": "SEN",
       "manufacturer": "Seven",
       "model": "3S-IS_8.0",
-      "registers": 42,
-      "size_bytes": 2894
+      "registers": 41,
+      "size_bytes": 2846
     },
     {
       "filename": "SEN_Seven_3S-IS_8_Generic.csv",
@@ -4504,8 +4504,8 @@
       "prefix": "OTH",
       "manufacturer": "Siemens",
       "model": "GD458914_R6",
-      "registers": 502,
-      "size_bytes": 29059
+      "registers": 453,
+      "size_bytes": 26756
     },
     {
       "filename": "BAT_Sigenergy_SigenStor_Plant_ESS_Generic.csv",
@@ -5206,8 +5206,8 @@
       "prefix": "INV",
       "manufacturer": "SolaX",
       "model": "EMS1000-PRO",
-      "registers": 356,
-      "size_bytes": 21259
+      "registers": 355,
+      "size_bytes": 21214
     },
     {
       "filename": "INV_SolaX_FORTH-MEGA_Generic.csv",
@@ -5278,8 +5278,8 @@
       "prefix": "INV",
       "manufacturer": "Solis",
       "model": "50_25",
-      "registers": 46,
-      "size_bytes": 2677
+      "registers": 45,
+      "size_bytes": 2630
     },
     {
       "filename": "INV_Solis_GENERIC_Generic.csv",
@@ -5323,8 +5323,8 @@
       "prefix": "INV",
       "manufacturer": "Solis",
       "model": "Modbus",
-      "registers": 57,
-      "size_bytes": 3255
+      "registers": 45,
+      "size_bytes": 2691
     },
     {
       "filename": "INV_Solis_MODBUS_solis_Generic.csv",
@@ -5332,8 +5332,8 @@
       "prefix": "INV",
       "manufacturer": "Solis",
       "model": "MODBUS_solis",
-      "registers": 46,
-      "size_bytes": 2684
+      "registers": 45,
+      "size_bytes": 2637
     },
     {
       "filename": "INV_Solis_SOLIS_Generic.csv",
@@ -5404,8 +5404,8 @@
       "prefix": "INV",
       "manufacturer": "Solplanet",
       "model": "v0.1",
-      "registers": 491,
-      "size_bytes": 28226
+      "registers": 490,
+      "size_bytes": 28178
     },
     {
       "filename": "INV_Solplanet_v0.2_Generic.csv",
@@ -5467,8 +5467,8 @@
       "prefix": "BAT",
       "manufacturer": "Sungrow",
       "model": "FullMap",
-      "registers": 801,
-      "size_bytes": 45298
+      "registers": 793,
+      "size_bytes": 44906
     },
     {
       "filename": "BAT_Sungrow_LC3000_Generic.csv",
@@ -5539,8 +5539,8 @@
       "prefix": "INV",
       "manufacturer": "Sungrow",
       "model": "Battery",
-      "registers": 172,
-      "size_bytes": 11002
+      "registers": 164,
+      "size_bytes": 10610
     },
     {
       "filename": "INV_Sungrow_Generic_Generic.csv",
@@ -5602,8 +5602,8 @@
       "prefix": "INV",
       "manufacturer": "Sungrow",
       "model": "Updated",
-      "registers": 76,
-      "size_bytes": 5204
+      "registers": 75,
+      "size_bytes": 5156
     },
     {
       "filename": "INV_Sungrow_v2_Generic.csv",
@@ -5611,8 +5611,8 @@
       "prefix": "INV",
       "manufacturer": "Sungrow",
       "model": "v2",
-      "registers": 1356,
-      "size_bytes": 76626
+      "registers": 1348,
+      "size_bytes": 76226
     },
     {
       "filename": "INV_Sungrow_WORK_MODBUS_Generic.csv",
@@ -7206,8 +7206,8 @@
       "prefix": "INV",
       "manufacturer": "Efacec",
       "model": "PV250HE_PV375HE",
-      "registers": 143,
-      "size_bytes": 8792
+      "registers": 142,
+      "size_bytes": 8738
     },
     {
       "filename": "INV_Efacec_PV550_Efacec_Generic.csv",
@@ -7530,8 +7530,8 @@
       "prefix": "INV",
       "manufacturer": "Generic",
       "model": "Generic",
-      "registers": 98,
-      "size_bytes": 5146
+      "registers": 96,
+      "size_bytes": 5050
     },
     {
       "filename": "MET_Generic_modbus_meter_Generic.csv",
@@ -7836,8 +7836,8 @@
       "prefix": "INV",
       "manufacturer": "Growatt",
       "model": "PM_5",
-      "registers": 203,
-      "size_bytes": 12912
+      "registers": 202,
+      "size_bytes": 12866
     },
     {
       "filename": "INV_Growatt_PV_Inverter_Generic.csv",
@@ -9664,7 +9664,7 @@
       "manufacturer": "PQPlus",
       "model": "UMD96",
       "registers": 126,
-      "size_bytes": 8898
+      "size_bytes": 8894
     },
     {
       "filename": "INV_Refusol_GENERIC_Generic.csv",
@@ -9798,8 +9798,8 @@
       "prefix": "OTH",
       "manufacturer": "SAJ",
       "model": "CM2-",
-      "registers": 66,
-      "size_bytes": 3659
+      "registers": 65,
+      "size_bytes": 3612
     },
     {
       "filename": "OTH_SAJ_Modbus_protocol_Generic.csv",
@@ -10158,8 +10158,8 @@
       "prefix": "SEN",
       "manufacturer": "Seven",
       "model": "3S-IS_8.0",
-      "registers": 42,
-      "size_bytes": 2894
+      "registers": 41,
+      "size_bytes": 2846
     },
     {
       "filename": "SEN_Seven_3S-IS_8_Generic.csv",
@@ -10338,8 +10338,8 @@
       "prefix": "OTH",
       "manufacturer": "Siemens",
       "model": "GD458914_R6",
-      "registers": 502,
-      "size_bytes": 29059
+      "registers": 453,
+      "size_bytes": 26756
     },
     {
       "filename": "BAT_Sigenergy_SigenStor_Plant_ESS_Generic.csv",
@@ -11040,8 +11040,8 @@
       "prefix": "INV",
       "manufacturer": "SolaX",
       "model": "EMS1000-PRO",
-      "registers": 356,
-      "size_bytes": 21259
+      "registers": 355,
+      "size_bytes": 21214
     },
     {
       "filename": "INV_SolaX_FORTH-MEGA_Generic.csv",
@@ -11112,8 +11112,8 @@
       "prefix": "INV",
       "manufacturer": "Solis",
       "model": "50_25",
-      "registers": 46,
-      "size_bytes": 2677
+      "registers": 45,
+      "size_bytes": 2630
     },
     {
       "filename": "INV_Solis_GENERIC_Generic.csv",
@@ -11157,8 +11157,8 @@
       "prefix": "INV",
       "manufacturer": "Solis",
       "model": "Modbus",
-      "registers": 57,
-      "size_bytes": 3255
+      "registers": 45,
+      "size_bytes": 2691
     },
     {
       "filename": "INV_Solis_MODBUS_solis_Generic.csv",
@@ -11166,8 +11166,8 @@
       "prefix": "INV",
       "manufacturer": "Solis",
       "model": "MODBUS_solis",
-      "registers": 46,
-      "size_bytes": 2684
+      "registers": 45,
+      "size_bytes": 2637
     },
     {
       "filename": "INV_Solis_SOLIS_Generic.csv",
@@ -11238,8 +11238,8 @@
       "prefix": "INV",
       "manufacturer": "Solplanet",
       "model": "v0.1",
-      "registers": 491,
-      "size_bytes": 28226
+      "registers": 490,
+      "size_bytes": 28178
     },
     {
       "filename": "INV_Solplanet_v0.2_Generic.csv",
@@ -11301,8 +11301,8 @@
       "prefix": "BAT",
       "manufacturer": "Sungrow",
       "model": "FullMap",
-      "registers": 801,
-      "size_bytes": 45298
+      "registers": 793,
+      "size_bytes": 44906
     },
     {
       "filename": "BAT_Sungrow_LC3000_Generic.csv",
@@ -11373,8 +11373,8 @@
       "prefix": "INV",
       "manufacturer": "Sungrow",
       "model": "Battery",
-      "registers": 172,
-      "size_bytes": 11002
+      "registers": 164,
+      "size_bytes": 10610
     },
     {
       "filename": "INV_Sungrow_Generic_Generic.csv",
@@ -11436,8 +11436,8 @@
       "prefix": "INV",
       "manufacturer": "Sungrow",
       "model": "Updated",
-      "registers": 76,
-      "size_bytes": 5204
+      "registers": 75,
+      "size_bytes": 5156
     },
     {
       "filename": "INV_Sungrow_v2_Generic.csv",
@@ -11445,8 +11445,8 @@
       "prefix": "INV",
       "manufacturer": "Sungrow",
       "model": "v2",
-      "registers": 1356,
-      "size_bytes": 76626
+      "registers": 1348,
+      "size_bytes": 76226
     },
     {
       "filename": "INV_Sungrow_WORK_MODBUS_Generic.csv",

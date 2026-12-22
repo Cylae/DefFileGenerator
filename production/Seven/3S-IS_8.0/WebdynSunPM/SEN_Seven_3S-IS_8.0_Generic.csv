@@ -28,16 +28,15 @@ Modbus;Sensor;Seven;3S-IS_8.0 Generic;;;;;;;
 27;3;30036;I16;;Rainfall Intensity (Hour);RAIN;1.000000;0.000000;mm/h;4
 28;3;30037;I16;;Rainfall Intensity (Minute);;1.000000;0.000000;mm/min;4
 29;3;30038;I16;;Rainfall Intensity (Second);;1.000000;0.000000;mm/sec;4
-30;3;30040;I16;;Reserved;;1.000000;0.000000;;4
-31;3;30042;I16;;Instant Soiling Ratio;;0.010000;0.000000;;4
-32;3;30043;I16;;Daily Average Soiling Ratio;;0.010000;0.000000;;4
-33;3;30044;I16;;Instant Soiling Level;;0.010000;0.000000;;4
-34;3;30045;I16;;Daily Average Soiling Level;;0.010000;0.000000;;4
-35;3;30046;I16;;Instant Soiling Level Percentage;;0.100000;0.000000;%;4
-36;3;30047;I16;;Daily Average Soiling Level Percentage;;0.100000;0.000000;%;4
-37;3;30048;I16;;Soiling Rate;;0.100000;0.000000;%;4
-38;3;30050;I16;;Wash Tank Status;;1.000000;0.000000;;4
-39;3;30052;I16;;Wind Direction;WIND_BEARING;0.100000;0.000000;Deg;4
-40;3;30053;I16;;Wind Speed (m/s);WIND_SPEED;0.010000;0.000000;m/s;4
-41;3;30054;I16;;Wind Speed (knots);;0.010000;0.000000;knots;4
-42;3;30055;I16;;Wind Speed (km/h);;0.010000;0.000000;km/h;4
+30;3;30042;I16;;Instant Soiling Ratio;;0.010000;0.000000;;4
+31;3;30043;I16;;Daily Average Soiling Ratio;;0.010000;0.000000;;4
+32;3;30044;I16;;Instant Soiling Level;;0.010000;0.000000;;4
+33;3;30045;I16;;Daily Average Soiling Level;;0.010000;0.000000;;4
+34;3;30046;I16;;Instant Soiling Level Percentage;;0.100000;0.000000;%;4
+35;3;30047;I16;;Daily Average Soiling Level Percentage;;0.100000;0.000000;%;4
+36;3;30048;I16;;Soiling Rate;;0.100000;0.000000;%;4
+37;3;30050;I16;;Wash Tank Status;;1.000000;0.000000;;4
+38;3;30052;I16;;Wind Direction;WIND_BEARING;0.100000;0.000000;Deg;4
+39;3;30053;I16;;Wind Speed (m/s);WIND_SPEED;0.010000;0.000000;m/s;4
+40;3;30054;I16;;Wind Speed (knots);;0.010000;0.000000;knots;4
+41;3;30055;I16;;Wind Speed (km/h);;0.010000;0.000000;km/h;4

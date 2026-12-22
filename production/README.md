@@ -8,12 +8,12 @@ Contains **648 definition files** (`WebdynSunPM/*.csv`), **648 `.ini` companions
 
 | Prefix | Category | Files | Registers | Active Tags |
 |---|---|---:|---:|---:|
-| `BAT_` | Battery | 24 | 12,566 | 2,592 |
+| `BAT_` | Battery | 24 | 12,558 | 2,592 |
 | `COM_` | Logger / Gateway | 18 | 10,751 | 2,134 |
-| `INV_` | Inverter | 312 | 98,705 | 11,980 |
+| `INV_` | Inverter | 312 | 98,668 | 11,980 |
 | `MET_` | Meter | 154 | 25,987 | 2,715 |
-| `OTH_` | Other / IO | 93 | 36,434 | 2,411 |
-| `SEN_` | Sensor | 47 | 1,302 | 134 |
+| `OTH_` | Other / IO | 93 | 36,384 | 2,411 |
+| `SEN_` | Sensor | 47 | 1,301 | 134 |
 
 ## Manufacturers Inventory
 
@@ -55,7 +55,7 @@ Contains **648 definition files** (`WebdynSunPM/*.csv`), **648 `.ini` companions
 | [`Eastron`](./Eastron/) | 3 | 3 | 3 | 210 | 67 |
 | [`EcoAdapt`](./EcoAdapt/) | 2 | 2 | 2 | 663 | 7 |
 | [`EcsOptec`](./EcsOptec/) | 1 | 1 | 1 | 44 | 8 |
-| [`Efacec`](./Efacec/) | 5 | 5 | 5 | 735 | 78 |
+| [`Efacec`](./Efacec/) | 5 | 5 | 5 | 734 | 78 |
 | [`Eflex4u`](./Eflex4u/) | 1 | 1 | 1 | 405 | 9 |
 | [`Elster`](./Elster/) | 1 | 1 | 1 | 98 | 10 |
 | [`Emu`](./Emu/) | 2 | 2 | 2 | 545 | 38 |
@@ -64,10 +64,10 @@ Contains **648 definition files** (`WebdynSunPM/*.csv`), **648 `.ini` companions
 | [`FoxESS`](./FoxESS/) | 9 | 9 | 9 | 4,353 | 1,544 |
 | [`Fronius`](./Fronius/) | 13 | 13 | 13 | 3,989 | 369 |
 | [`Gamesa`](./Gamesa/) | 1 | 1 | 1 | 17 | 0 |
-| [`Generic`](./Generic/) | 4 | 4 | 4 | 199 | 51 |
+| [`Generic`](./Generic/) | 4 | 4 | 4 | 197 | 51 |
 | [`GoodWe`](./GoodWe/) | 22 | 22 | 22 | 2,878 | 986 |
 | [`Greenheiss`](./Greenheiss/) | 2 | 2 | 2 | 820 | 18 |
-| [`Growatt`](./Growatt/) | 12 | 12 | 12 | 3,973 | 1,574 |
+| [`Growatt`](./Growatt/) | 12 | 12 | 12 | 3,972 | 1,574 |
 | [`Hager`](./Hager/) | 1 | 1 | 1 | 102 | 4 |
 | [`Hitachi`](./Hitachi/) | 1 | 1 | 1 | 220 | 28 |
 | [`Hopewind`](./Hopewind/) | 1 | 1 | 1 | 78 | 68 |
@@ -116,7 +116,7 @@ Contains **648 definition files** (`WebdynSunPM/*.csv`), **648 `.ini` companions
 | [`Refusol`](./Refusol/) | 2 | 2 | 2 | 680 | 53 |
 | [`Riello`](./Riello/) | 1 | 1 | 1 | 48 | 17 |
 | [`Robestec`](./Robestec/) | 2 | 2 | 2 | 3,180 | 34 |
-| [`SAJ`](./SAJ/) | 10 | 10 | 10 | 2,581 | 196 |
+| [`SAJ`](./SAJ/) | 10 | 10 | 10 | 2,580 | 196 |
 | [`SESAutomation`](./SESAutomation/) | 1 | 1 | 1 | 10 | 3 |
 | [`SLEnergy`](./SLEnergy/) | 11 | 11 | 11 | 3,289 | 801 |
 | [`SMA`](./SMA/) | 18 | 18 | 18 | 6,808 | 977 |
@@ -128,11 +128,11 @@ Contains **648 definition files** (`WebdynSunPM/*.csv`), **648 `.ini` companions
 | [`Satcon`](./Satcon/) | 2 | 2 | 2 | 191 | 14 |
 | [`Schneider`](./Schneider/) | 32 | 32 | 32 | 10,648 | 519 |
 | [`Secure`](./Secure/) | 1 | 1 | 1 | 198 | 4 |
-| [`Seven`](./Seven/) | 4 | 4 | 4 | 136 | 28 |
+| [`Seven`](./Seven/) | 4 | 4 | 4 | 135 | 28 |
 | [`Shelly`](./Shelly/) | 1 | 1 | 1 | 23 | 20 |
 | [`Siebert`](./Siebert/) | 1 | 1 | 1 | 3 | 3 |
 | [`Siel`](./Siel/) | 11 | 11 | 11 | 235 | 4 |
-| [`Siemens`](./Siemens/) | 4 | 4 | 4 | 7,589 | 83 |
+| [`Siemens`](./Siemens/) | 4 | 4 | 4 | 7,540 | 83 |
 | [`Sigenergy`](./Sigenergy/) | 2 | 2 | 2 | 218 | 72 |
 | [`Sinapsi`](./Sinapsi/) | 1 | 1 | 1 | 34 | 34 |
 | [`Sineng`](./Sineng/) | 2 | 2 | 2 | 485 | 34 |
@@ -140,12 +140,12 @@ Contains **648 definition files** (`WebdynSunPM/*.csv`), **648 `.ini` companions
 | [`Socomec`](./Socomec/) | 15 | 15 | 15 | 1,376 | 144 |
 | [`Socorel`](./Socorel/) | 2 | 2 | 2 | 1,384 | 16 |
 | [`SofarSolar`](./SofarSolar/) | 9 | 9 | 9 | 2,632 | 156 |
-| [`SolaX`](./SolaX/) | 8 | 8 | 8 | 1,473 | 91 |
+| [`SolaX`](./SolaX/) | 8 | 8 | 8 | 1,472 | 91 |
 | [`SolarEdge`](./SolarEdge/) | 12 | 12 | 12 | 819 | 217 |
 | [`SolarLog`](./SolarLog/) | 3 | 3 | 3 | 396 | 66 |
-| [`Solis`](./Solis/) | 11 | 11 | 11 | 3,923 | 319 |
-| [`Solplanet`](./Solplanet/) | 9 | 9 | 9 | 3,362 | 554 |
-| [`Sungrow`](./Sungrow/) | 18 | 18 | 18 | 10,090 | 2,264 |
+| [`Solis`](./Solis/) | 11 | 11 | 11 | 3,909 | 319 |
+| [`Solplanet`](./Solplanet/) | 9 | 9 | 9 | 3,361 | 554 |
+| [`Sungrow`](./Sungrow/) | 18 | 18 | 18 | 10,065 | 2,264 |
 | [`TMEIC`](./TMEIC/) | 1 | 1 | 1 | 59 | 31 |
 | [`Tata`](./Tata/) | 1 | 1 | 1 | 20 | 2 |
 | [`Tbox`](./Tbox/) | 1 | 1 | 1 | 359 | 359 |
