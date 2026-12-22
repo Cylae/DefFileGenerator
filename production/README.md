@@ -1,8 +1,17 @@
 # Webdyn Production Definitions Library (`production/`)
 
+[README](../README.md) · [Guide de câblage](../docs/wiring-guide.md) · [Sources](./SOURCES.md) · [Catalogue complémentaire](../catalog/README.md)
+
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
 Contains **655 definition files** (`WebdynSunPM/*.csv`), **655 `.ini` companions** (`WebdynSun/*.ini`), across **152 manufacturers**.
+
+## Quick Lookup / Recherche rapide
+
+- **WebdynSunPM** : importer le fichier `WebdynSunPM/<PREFIX>_<Fabricant>_<Gamme>_Generic.csv`.
+- **WebdynSun Classic** : importer le compagnon `WebdynSun/<PREFIX>_<Fabricant>_<Gamme>_Generic.ini`.
+- **Recherche CLI** : `deffilegen catalog search --manufacturer <Nom> --prefix <INV|MET|BAT|SEN|COM|OTH>`
+- **Illustrations de câblage (1 par matériel)** : `python scripts/dev_actions.py refresh-wiring` (ou onglet *Library* dans Web Studio).
 
 ## Prefix Breakdown
 
