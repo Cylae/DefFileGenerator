@@ -111,7 +111,7 @@
       "scope": "Unique per-equipment/reference wiring illustrations (655/655 unique PNGs + on-demand Web Studio rendering) and bilingual documentation readability/navigation refresh across README, docs, and production catalog",
       "builder": "cli-web-ux",
       "challenger": "adversarial-qa",
-      "rounds": 1,
+      "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
       "candidate": "c32be06ad6961cb4bb3a60d2f78477e8ee87379e220e57e608db3686776e687b",
