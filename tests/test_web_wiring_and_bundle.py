@@ -76,8 +76,9 @@ def test_library_wiring_endpoint_returns_matching_plates_and_handles_local_range
     data = resp.json()
     assert data["success"] is True
     assert data["filename"] == SHELLY_FILENAME
-    assert data["has_range_diagram"] is False
-    assert data["range_image_url"] is None
+    assert data["has_range_diagram"] is True
+    assert data["range_image_filename"].startswith("Shelly__Pro_3EM__")
+    assert data["range_image_url"] == f"/api/wiring/image/range/{data['range_image_filename']}"
 
     plate_names = [plate["filename"] for plate in data["hd_plates"]]
     assert "wiring_evse_smartmeters_io_ct_safety.png" in plate_names
@@ -218,7 +219,10 @@ def test_companion_ini_detects_omitted_64bit_registers_and_missing_ini(
     )
     assert bundle_resp.status_code == 200
     with zipfile.ZipFile(io.BytesIO(bundle_resp.content), "r") as zf:
-        assert zf.namelist() == ["WebdynSunPM/INV_VendorB_Solo.csv"]
+        assert zf.namelist() == [
+            "WebdynSunPM/INV_VendorB_Solo.csv",
+            "wiring/INV_VendorB_Solo_wiring.png",
+        ]
 
 
 def test_supplementary_library_end_to_end() -> None:
@@ -256,3 +260,49 @@ def test_supplementary_drift_blocks_downloads(tmp_path: Path, monkeypatch) -> No
     next(root.glob("*_2T_MB_*.ini")).write_bytes(b"stale")
     for suffix in ("", "/inspect", "/bundle", "/companion-ini"):
         assert client.get(url + suffix, params=params).status_code == 409
+
+
+def test_wiring_illustrations_are_unique_per_reference_and_render_on_demand(
+    tmp_path: Path, monkeypatch
+) -> None:
+    import hashlib
+
+    from scripts.generate_wiring_illustrations import VENDOR_NOTES, render, safe_name
+
+    for vendor in ("lovato", "lambrecht", "moxa", "teltonika", "shelly", "eastron"):
+        assert vendor in VENDOR_NOTES
+
+    root = Path(__file__).resolve().parents[1] / "production"
+    csv_a = (
+        root / "Eastron" / "SDM120_Modbus" / "WebdynSunPM" / "MET_Eastron_SDM120_Modbus_Generic.csv"
+    )
+    csv_b = (
+        root / "Eastron" / "SDM230_Modbus" / "WebdynSunPM" / "MET_Eastron_SDM230_Modbus_Generic.csv"
+    )
+    png_a = tmp_path / "rendered" / safe_name(csv_a.relative_to(root))
+    png_b = tmp_path / "rendered" / safe_name(csv_b.relative_to(root))
+    assert png_a.name != png_b.name
+
+    render(csv_a, png_a)
+    render(csv_b, png_b)
+    assert png_a.is_file() and png_b.is_file()
+    assert (
+        hashlib.sha256(png_a.read_bytes()).hexdigest()
+        != hashlib.sha256(png_b.read_bytes()).hexdigest()
+    )
+
+    # Empty images_root -> Web Studio renders the range PNG on demand
+    empty_images = tmp_path / "empty_images"
+    empty_images.mkdir()
+    monkeypatch.setattr(web_app, "_wiring_images_root", lambda: empty_images)
+    resp = client.get(
+        f"/api/library/{SHELLY_FILENAME}/wiring",
+        params={"source": "production", "relative_path": SHELLY_REL_PATH},
+    )
+    assert resp.status_code == 200
+    payload = resp.json()
+    assert payload["has_range_diagram"] is True
+    assert (
+        payload["range_image_url"] == f"/api/wiring/image/range/{payload['range_image_filename']}"
+    )
+    assert (empty_images / "ranges" / payload["range_image_filename"]).is_file()

@@ -40,6 +40,8 @@ TCP_VENDORS = {
     "elgris",
     "meteocontrol",
     "enphase",
+    "teltonika",
+    "moxa",
 }
 
 TCP_MODEL_HINTS = (
@@ -78,6 +80,9 @@ TCP_MODEL_HINTS = (
     "umg509",
     "umg512",
     "sicam",
+    "pro_em_50",
+    "e1242",
+    "rutx11",
 )
 
 # Verified commissioning notes drawn directly from archived manuals & official vendor docs.
@@ -90,6 +95,7 @@ VENDOR_NOTES: dict[str, str] = {
     "deltaohm": "19200 bps 8E1 (shared weather bus) · RS-485 2-wire + 12-24 VDC PSU.",
     "dyness": "Isolate Port 502 on WebdynSunPM LAN1 OT VLAN · RTU 9600/19200 8N1 option.",
     "eastron": "RS-485 9600 8N1 · Pin 14=A(+), 13=B(-), 12=GND · FC 04 IEEE 754 F32 ABCD.",
+    "finder": "7M24/7M38: RS-485 9600/19200 8N1 · Verify CT ratio & terminal polarity.",
     "foxess": "G-MAX: TCP :502 FC 02/03/04 · P3/H3 Pro: RS-485 9600 8N1 or Ethernet TCP.",
     "fronius": "SunSpec TCP :502 (Meter ID 240 / Inv ID 1) or RS-485 9600 8N1 · Big-Endian.",
     "goodwe": "RS-485 9600 8N1 daisy-chain (120 Ohm EOL) or LAN1 TCP :502 via SEC1000/EzLogger.",
@@ -103,9 +109,12 @@ VENDOR_NOTES: dict[str, str] = {
     "keba": "LAN1 TCP :502 · Unit ID 255 · Set DIP DSW1.3=ON & reboot · Poll interval >0.5s.",
     "kippzonen": "19200 bps 8E1 · Yellow=B(+), Grey=A(-) · Assign unique IDs before bus wiring!",
     "kostal": "PIKO CI requires 19200 bps 8N2 (2 stop bits!) — isolate from 8N1 devices!",
+    "lambrecht": "RS-485 19200 8E1 · Big-Endian FC 04 (30001+) & FC 03 (40050+) · -9999=Error.",
     "legrand": "RS-485 9600/19200 8N1 · Set Modbus timeout >=500 ms on CS141M / EMDX3.",
+    "lovato": "DMG: RS-485 9600/19200 8N1 or TCP :502 · Wire addr = Table Hex - 1 · FC 04.",
     "lufft": "19200 bps 8N1 · Dedicated 24 VDC DIN PSU (>=35 W required for heated WS10).",
     "marsrenewable": "LAN1 OT VLAN TCP :502 · Configure separate devices per Slave ID (247 / 1 / 2..N).",
+    "moxa": "ioLogik E1242: LAN1 TCP :502 · FC 01/02/04 · AI_scaled F32_W, DI_cnt U32_B.",
     "panasonic": "KW8M: Pin 10 (E) is NOT GND — jumper 10<->9 ONLY for 120 Ohm EOL termination!",
     "schneider": "Verify exact UART framing (9600/19200, 8E1 vs 8N1) & parity per meter/inverter.",
     "shelly": "LAN1 Ethernet TCP :502 · FC 04 EM (31000+) · CRITICAL: CDAB Word-Swap F32_W/U32_W!",
@@ -120,6 +129,8 @@ VENDOR_NOTES: dict[str, str] = {
     "solis": "RS-485 9600 8N1 · Mandatory >300 ms inter-frame gap between WebdynSunPM polls!",
     "solplanet": "Ai-Logger LAN1 TCP :502 or Inverter RS-485 9600 8N1 · Static LAN1 IP recommended.",
     "sungrow": "Logger1000/3000 TCP :502 (ID 247) or RS-485 9600 8N1 · Do NOT poll iHomeManager.",
+    "teltonika": "RUTX11: LAN1 TCP :502 · FC 03 0-based addr · 32-bit Big-Endian & STR32 blocks.",
+    "vaisala": "WXT530: RS-485 19200 8N1 (or 8E1) · Verify SDI-12/Modbus mode & heater PSU.",
     "webdyn": "WebdynSunPM / Sens'IO: 2-wire RS-485 requires Tx+<->Rx+ and Tx-<->Rx- jumpers.",
     "x7": "LAN1 OT VLAN TCP :502 · Slave ID 1 · FC 02 cabinet safety DI + FC 03/04 BMS.",
 }
@@ -354,7 +365,7 @@ def _draw_rs485_corridor(draw: ImageDraw.ImageDraw, include_power: bool) -> None
     )
 
 
-def render(csv_path: Path, output: Path) -> None:
+def render(csv_path: Path, output: Path, production_root: Path | None = None) -> None:
     with csv_path.open("r", encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.reader(handle, delimiter=";"))
     header = rows[0] if rows else []
@@ -376,7 +387,11 @@ def render(csv_path: Path, output: Path) -> None:
     tagged_count = sum(1 for row in registers if len(row) > 6 and row[6].strip())
     has_ini = (csv_path.parent.parent / "WebdynSun" / f"{csv_path.stem}.ini").is_file()
 
-    rel_posix = csv_path.relative_to(PRODUCTION).as_posix()
+    root_dir = production_root if production_root is not None else PRODUCTION
+    try:
+        rel_posix = csv_path.relative_to(root_dir).as_posix()
+    except ValueError:
+        rel_posix = csv_path.name
     transport = _detect_transport(manufacturer, model, device_type, rows, rel_posix)
     transport_label = (
         "Modbus TCP / Ethernet (:502)"
@@ -517,8 +532,12 @@ def render(csv_path: Path, output: Path) -> None:
     )
     short_rel = rel_posix if len(rel_posix) <= 44 else f"...{rel_posix[-41:]}"
     draw.text((62, 628), short_rel, fill="#475569", font=font(12))
+    csv_sha12 = hashlib.sha256(csv_path.read_bytes()).hexdigest()[:12]
     draw.text(
-        (62, 648), "Apollo 5-Pillar validated · Strict CRLF", fill="#047857", font=font(12, True)
+        (62, 648),
+        f"Apollo 5-Pillar · Strict CRLF · SHA {csv_sha12}",
+        fill="#047857",
+        font=font(12, True),
     )
 
     # 2. Center Vendor Commissioning Card

@@ -296,8 +296,6 @@ def _resolve_range_diagram_for_csv(file_path: Path) -> tuple[Path | None, str | 
 
     layout = web_app._library_layout()
     images_ranges_dir = (web_app._wiring_images_root() / "ranges").resolve()
-    if not images_ranges_dir.is_dir():
-        return None, None
     resolved = file_path.resolve()
     prod_root = layout.production.resolve()
     candidates: list[Path] = []
@@ -310,8 +308,20 @@ def _resolve_range_diagram_for_csv(file_path: Path) -> tuple[Path | None, str | 
     for rel in candidates:
         png_name = _range_wiring_filename(rel)
         png_path = (images_ranges_dir / png_name).resolve()
-        if png_path.is_relative_to(images_ranges_dir) and png_path.is_file():
+        if not png_path.is_relative_to(images_ranges_dir):
+            continue
+        if png_path.is_file():
             return png_path, png_name
+        if resolved.is_relative_to(prod_root) and resolved.is_file():
+            try:
+                from scripts.generate_wiring_illustrations import render as render_wiring_png
+
+                images_ranges_dir.mkdir(parents=True, exist_ok=True)
+                render_wiring_png(resolved, png_path, production_root=prod_root)
+                if png_path.is_file():
+                    return png_path, png_name
+            except OSError:
+                return None, None
     return None, None
 
 
