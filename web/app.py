@@ -1194,6 +1194,14 @@ def get_library(
     return catalog
 
 
+def _relative_catalog_label(catalog_dir: str | Path, layout: ProjectLayout) -> str:
+    resolved = Path(catalog_dir).resolve()
+    try:
+        return resolved.relative_to(layout.root.resolve()).as_posix()
+    except ValueError:
+        return resolved.name or "catalog"
+
+
 @app.get("/api/catalog/search", response_model=CatalogSearchResponse)
 async def api_catalog_search(
     q: str = "",
@@ -1223,7 +1231,7 @@ async def api_catalog_search(
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from None
     return CatalogSearchResponse(
-        catalog_dir=result.catalog_dir,
+        catalog_dir=_relative_catalog_label(result.catalog_dir, layout),
         total_definitions=result.total_definitions,
         matched_count=result.matched_count,
         manufacturers_count=result.manufacturers_count,
@@ -1249,7 +1257,7 @@ async def api_catalog_verify(
         check_ini_parity=check_ini_parity,
     )
     return CatalogVerifyResponse(
-        catalog_dir=result.catalog_dir,
+        catalog_dir=_relative_catalog_label(result.catalog_dir, layout),
         total_csvs=result.total_csvs,
         valid_csvs=result.valid_csvs,
         invalid_csvs=result.invalid_csvs,
@@ -1556,7 +1564,7 @@ def revalidate_definition(
 
         from DefFileGenerator.production_governor import verify_file_pillars
 
-        pillars_valid, pillar_issues = verify_file_pillars(Path(temp_file_real))
+        pillars_valid, pillar_issues = verify_file_pillars(Path(temp_file_real), strict_crlf=True)
 
         report = Generator().validate_csv_detailed(temp_file_real, strict=True, strict_overlap=True)
         preview_rows = definition_preview(csv_content, limit=500)

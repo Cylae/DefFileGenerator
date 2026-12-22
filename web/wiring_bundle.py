@@ -237,7 +237,7 @@ def _match_hd_plates(
         for kw in keywords:
             if mfg_compact and kw == mfg_compact:
                 score += 6
-            elif kw in haystack:
+            elif re.search(rf"\b{re.escape(kw)}\b", haystack):
                 score += 3
         if score > 0:
             scored.append(

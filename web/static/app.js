@@ -633,7 +633,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const cleanMfg = mfg.replace(/[^a-zA-Z0-9_-]/g, '_');
         const cleanMdl = mdl.replace(/[^a-zA-Z0-9_-]/g, '_');
         const cat = modelObj?.category || data.identity?.category || '';
-        const prefix = (cat === 'Meter') ? 'MET' : (cat === 'Battery') ? 'BAT' : (cat === 'Logger') ? 'COM' : (cat === 'Sensor') ? 'SEN' : 'INV';
+        const prefix = (cat === 'Meter') ? 'MET' : (cat === 'Battery') ? 'BAT' : (cat === 'Logger') ? 'COM' : (cat === 'Sensor') ? 'SEN' : (cat === 'Other' || cat === 'IO') ? 'OTH' : 'INV';
         currentDiscoveryFilename = `${prefix}_${cleanMfg}_${cleanMdl}.csv`;
 
         const regCount = getDiscoveryRegisterCount(data);
@@ -2159,6 +2159,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // KPIs
         const scanned = report.total_files_scanned ?? 0;
         const totalDupes = report.total_duplicate_files ?? 0;
+        const exactHashClusters = report.exact_hash_clusters || [];
         const catClusters = report.category_conflict_clusters || [];
         const aliasClusters = report.alias_clusters || [];
         const bodyClusters = report.exact_body_clusters || [];
@@ -2183,15 +2184,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (dupGlobalStatusBadge) {
+            const totalIssueClusters = exactHashClusters.length + catClusters.length + aliasClusters.length;
             if (scanned === 0) {
                 dupGlobalStatusBadge.className = 'badge badge-warning';
                 dupGlobalStatusBadge.textContent = 'No files scanned';
-            } else if (catClusters.length === 0 && aliasClusters.length === 0 && totalDupes === 0) {
+            } else if (exactHashClusters.length === 0 && catClusters.length === 0 && aliasClusters.length === 0) {
                 dupGlobalStatusBadge.className = 'badge badge-success';
                 dupGlobalStatusBadge.textContent = '✅ Compliant (0 OTH_ conflicts)';
             } else {
                 dupGlobalStatusBadge.className = 'badge badge-warning';
-                dupGlobalStatusBadge.textContent = `⚠️ ${totalDupes} Duplicates Detected`;
+                dupGlobalStatusBadge.textContent = `⚠️ ${totalDupes || totalIssueClusters} Duplicates Detected`;
             }
         }
 
@@ -2201,18 +2203,33 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             return;
         }
-        renderCategoryConflicts(catClusters);
+        renderCategoryConflicts(catClusters, exactHashClusters);
         renderAliasClusters(aliasClusters);
         renderHardwareFamilies(bodyClusters);
     }
 
-    function renderCategoryConflicts(clusters) {
+    function renderCategoryConflicts(clusters, exactHashClusters = []) {
         if (!categoryConflictBody) return;
         categoryConflictBody.innerHTML = '';
-        if (clusters.length === 0) {
+        if (clusters.length === 0 && exactHashClusters.length === 0) {
             categoryConflictBody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #10b981; padding: 16px;">✅ No OTH_ category conflicts detected. All definition files are typed according to the 5 Pillars.</td></tr>`;
             return;
         }
+
+        exactHashClusters.forEach(c => {
+            const tr = document.createElement('tr');
+            const dupes = (c.duplicate_files || []).map(d => `<code style="color: #f87171;">${escapeHtml(d)}</code>`).join('<br>');
+            const model = (c.models && c.models.length) ? c.models[0] : '-';
+
+            tr.innerHTML = `
+                <td><code style="color: #34d399; font-weight: 600;">${escapeHtml(c.canonical_file)}</code></td>
+                <td>${dupes}</td>
+                <td><strong>${escapeHtml(model)}</strong></td>
+                <td><span class="badge badge-info">${escapeHtml(c.register_count ?? 0)} regs</span></td>
+                <td><span class="badge badge-error">Exact SHA-256 Duplicate</span></td>
+            `;
+            categoryConflictBody.appendChild(tr);
+        });
 
         clusters.forEach(c => {
             const tr = document.createElement('tr');

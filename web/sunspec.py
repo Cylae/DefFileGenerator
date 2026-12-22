@@ -46,6 +46,9 @@ _TOPOLOGIES.update(
     }
 )
 _PREFIXES = {"inverter": "INV", "meter": "MET", "battery": "BAT", "storage": "BAT"}
+_SUNSPEC_EVALUATE_ALLOWED_EXTENSIONS = frozenset(
+    {".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".json"}
+)
 _INVERTERS = {
     SunSpecTopology.SINGLE_PHASE: 101,
     SunSpecTopology.SPLIT_PHASE: 102,
@@ -176,6 +179,11 @@ async def sunspec_evaluate(
     async with web_app._upload_workspace() as temp_dir:
         if file and file.filename:
             safe_name = _sanitize_upload_filename(file.filename)
+            if os.path.splitext(safe_name)[1].lower() not in _SUNSPEC_EVALUATE_ALLOWED_EXTENSIONS:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Unsupported file extension for SunSpec evaluation.",
+                )
             input_path = os.path.join(temp_dir, safe_name)
             await web_app._save_upload(file, input_path)
 

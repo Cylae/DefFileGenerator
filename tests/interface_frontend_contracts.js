@@ -753,6 +753,55 @@ async function main() {
     app.element('inspectWiringRangeImg').fire('click');
     assert.equal(zoomOpened, true);
     assert.equal(app.element('wiringZoomImg').src, '/api/wiring/image/range/Shelly__Pro_3EM.png');
+
+    // Exact hash clusters must prevent Compliant status and render in duplicates table
+    app.context.fetch = async url => {
+        if (url.includes('/api/duplicates')) {
+            return response({
+                total_files_scanned: 10,
+                total_duplicate_files: 1,
+                exact_hash_clusters: [
+                    {
+                        canonical_file: 'MET_Acme_M100.csv',
+                        duplicate_files: ['MET_Acme_M100_copy.csv'],
+                        models: ['M100'],
+                        register_count: 12,
+                    },
+                ],
+                category_conflict_clusters: [],
+                alias_clusters: [],
+                exact_body_clusters: [],
+            });
+        }
+        return response({});
+    };
+    app.element('scanDuplicatesBtn').fire('click');
+    await new Promise(r => setImmediate(r));
+    assert.equal(app.element('dupGlobalStatusBadge').className, 'badge badge-warning');
+    assert.match(app.element('dupGlobalStatusBadge').textContent, /Duplicates Detected/);
+    assert.equal(app.element('categoryConflictBody').children.length, 1);
+    assert.match(app.element('categoryConflictBody').children[0].innerHTML, /MET_Acme_M100_copy\.csv/);
+
+    // Discovery Other / IO categories map to OTH_ filename prefix
+    app.context.fetch = async () => response({
+        success: true,
+        status: 'VALIDATED_OFFLINE',
+        identity: { manufacturer: 'Advantech', exact_model: 'ADAM6050', category: 'IO' },
+        csv_content: 'Modbus;IO;Advantech;ADAM6050;;;;;;;\r\n',
+        preview: [{ Address: 0, Name: 'DI0', Tag: '', Type: 'U16', Factor: 1, Offset: 0, Unit: '', Action: 4 }],
+    });
+    app.element('discoveryQueryInput').value = 'Advantech ADAM6050';
+    await app.element('discoveryRunBtn').fire('click');
+    const origCreateElement = app.context.document.createElement;
+    const createdElements = [];
+    app.context.document.createElement = tag => {
+        const el = origCreateElement(tag);
+        createdElements.push(el);
+        return el;
+    };
+    app.element('discoveryDownloadBtn').fire('click');
+    assert.equal(createdElements.at(-1).getAttribute('download'), 'OTH_Advantech_ADAM6050.csv');
+    app.context.document.createElement = origCreateElement;
 }
 
 const timeout = setTimeout(() => {

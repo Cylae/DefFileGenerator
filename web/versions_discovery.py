@@ -26,7 +26,16 @@ if TYPE_CHECKING:
 logger = logging.getLogger("DefFileGenerator.web")
 
 _SENSITIVE_REPO_TREES = frozenset(
-    {".git", ".venv", "web", "deffilegenerator", "scripts", "sources", "tests"}
+    {
+        "definitions_history",
+        "deffilegenerator",
+        "docs",
+        "examples",
+        "scripts",
+        "sources",
+        "tests",
+        "web",
+    }
 )
 
 router = APIRouter(route_class=UploadRoute)
@@ -62,7 +71,8 @@ def _confine_path(raw_path: str, *, allow_temp: bool = False) -> str:
     if in_workspace_subdir:
         rel_parts = resolved.relative_to(workspace_root).parts
         if rel_parts and (
-            rel_parts[0].casefold() in _SENSITIVE_REPO_TREES
+            rel_parts[0].startswith(".")
+            or rel_parts[0].casefold() in _SENSITIVE_REPO_TREES
             or any(part.casefold() == "sources" for part in rel_parts)
         ):
             raise HTTPException(
