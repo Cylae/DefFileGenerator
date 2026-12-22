@@ -2235,7 +2235,7 @@ class Generator:
                                 ValidationIssue(
                                     line=0,
                                     severity="ERROR",
-                                    code="UTF16_BOM",
+                                    code="IO_ERROR",
                                     field="encoding",
                                     message=msg,
                                 )
@@ -2254,7 +2254,7 @@ class Generator:
                                 ValidationIssue(
                                     line=0,
                                     severity="ERROR",
-                                    code="UTF8_BOM",
+                                    code="IO_ERROR",
                                     field="encoding",
                                     message=msg,
                                 )
@@ -2413,8 +2413,6 @@ class Generator:
                 assert output_path_str is not None
                 target_path = os.path.abspath(output_path_str)
                 target_dir = os.path.dirname(target_path)
-                if target_dir:
-                    os.makedirs(target_dir, exist_ok=True)
                 fd, temp_path = tempfile.mkstemp(
                     prefix=f".{os.path.basename(target_path)}.",
                     suffix=".tmp",
