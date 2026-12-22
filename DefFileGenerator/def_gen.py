@@ -1598,13 +1598,28 @@ class Generator:
                 )
             name = str(norm_row.get("name") or "").strip()
             tag = str(norm_row.get("tag") or "").strip()
-            reg_type_str = str(norm_row.get("registertype") or "").strip()
+            reg_type_str = str(
+                norm_row.get("registertype")
+                or norm_row.get("function")
+                or norm_row.get("functioncode")
+                or norm_row.get("fc")
+                or ""
+            ).strip()
             address = str(norm_row.get("address") or "").strip()
             dtype_raw = str(norm_row.get("type") or "").strip()
             factor = str(norm_row.get("factor") or "").strip()
             offset = str(norm_row.get("offset") or "").strip()
             unit = str(norm_row.get("unit") or "").strip()
-            if unit.casefold() in {"-", "--", "\u2014", "\u2013", "n/a", "na", "none", "null"}:
+            if re.sub(r"\s+", "", unit.casefold()) in {
+                "-",
+                "--",
+                "\u2014",
+                "\u2013",
+                "n/a",
+                "na",
+                "none",
+                "null",
+            }:
                 unit = ""
             action = str(norm_row.get("action") or "").strip()
             scale_factor_str = str(norm_row.get("scalefactor") or "").strip()

@@ -735,10 +735,26 @@ def test_placeholder_units_strip_before_csv_sanitization():
                 {"Address": "100", "Name": "Reg1", "Type": "U16", "Unit": "-"},
                 {"Address": "101", "Name": "Reg2", "Type": "U16", "Unit": "N/A"},
                 {"Address": "102", "Name": "Reg3", "Type": "U16", "Unit": "--"},
+                {"Address": "103", "Name": "Reg4", "Type": "U16", "Unit": "N / A"},
+                {"Address": "104", "Name": "Reg5", "Type": "U16", "Unit": " - "},
             ]
         )
     )
-    assert [r["Unit"] for r in rows] == ["", "", ""]
+    assert [r["Unit"] for r in rows] == ["", "", "", "", ""]
+
+
+def test_process_rows_accepts_function_code_aliases():
+    gen = Generator()
+    rows = list(
+        gen.process_rows(
+            [
+                {"Address": "100", "Name": "R1", "Type": "U16", "function": "4"},
+                {"Address": "101", "Name": "R2", "Type": "U16", "functioncode": "Input Register"},
+                {"Address": "102", "Name": "R3", "Type": "U16", "fc": "2"},
+            ]
+        )
+    )
+    assert [r["Info1"] for r in rows] == ["4", "4", "2"]
 
 
 def test_normalize_type_width_bit_integers_and_endianness_guard():
