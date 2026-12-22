@@ -517,3 +517,16 @@ def test_audit_secrets_passes_repo_and_flags_synthetic_secret(tmp_path: Path) ->
     issues = dev_actions.audit_secrets(tmp_path)
     assert len(issues) == 1
     assert "url_credentials" in issues[0]
+
+
+def test_ci_and_maintenance_workflows_enforce_catalog_and_oracle_contracts() -> None:
+    maint = (WORKFLOWS_DIR / "catalog-maintenance.yml").read_text(encoding="utf-8")
+    assert (
+        "duplicates --path production/ --report-out build/maintenance-reports/PRODUCTION_DUPLICATES.md"
+        in maint
+    )
+
+    ci = (WORKFLOWS_DIR / "ci.yml").read_text(encoding="utf-8")
+    assert "python -m DefFileGenerator.main catalog verify --json" in ci
+    assert "tests/test_independent_oracle.py" in ci
+    assert "tests/fuzz/test_hostile_manuals_fuzz.py" in ci

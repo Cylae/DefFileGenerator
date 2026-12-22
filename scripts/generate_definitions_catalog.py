@@ -11,7 +11,7 @@ from pathlib import Path
 WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WORKSPACE_ROOT))
 
-from DefFileGenerator.io_utils import iter_definition_csvs  # noqa: E402
+from DefFileGenerator.io_utils import iter_definition_csvs, staged_text_output  # noqa: E402
 from DefFileGenerator.versioning import generate_catalog_readme  # noqa: E402
 
 
@@ -58,7 +58,7 @@ def write_production_machine_catalog(prod_dir: Path) -> Path:
         "definitions": items,
     }
     out_file = prod_dir / "CATALOG.json"
-    with open(out_file, "w", encoding="utf-8", newline="\n") as handle:
+    with staged_text_output(out_file, encoding="utf-8") as handle:
         json.dump(payload, handle, indent=2, ensure_ascii=False)
         handle.write("\n")
     return out_file

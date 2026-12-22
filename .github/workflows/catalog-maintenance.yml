@@ -53,7 +53,7 @@ jobs:
           case "$MAINT_TASK" in
             audit-and-duplicates-report)
               python -m DefFileGenerator.main report production/ -o build/maintenance-reports/PRODUCTION_AUDIT_REPORT.md --json build/maintenance-reports/production_metrics.json
-              python -m DefFileGenerator.main duplicates production/ --report build/maintenance-reports/PRODUCTION_DUPLICATES.md
+              python -m DefFileGenerator.main duplicates --path production/ --report-out build/maintenance-reports/PRODUCTION_DUPLICATES.md
               ;;
             refresh-catalog)
               python scripts/dev_actions.py refresh-catalog

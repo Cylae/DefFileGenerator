@@ -15,9 +15,16 @@ on:
       - ".agent/skills/**"
       - ".autonomy/**"
       - ".github/ISSUE_TEMPLATE/**"
+      - "DefFileGenerator/catalog_service.py"
+      - "DefFileGenerator/versioning.py"
+      - "DefFileGenerator/vendors/dyness.py"
       - "DefFileGenerator/vendors/foxess.py"
+      - "DefFileGenerator/vendors/mars.py"
+      - "DefFileGenerator/vendors/sma.py"
+      - "DefFileGenerator/vendors/x7.py"
       - "DefFileGenerator/production_governor.py"
       - "DefFileGenerator/webdynsun_ini.py"
+      - "PROGRESS.md"
       - ".github/workflows/catalog-integrity.yml"
   pull_request:
     branches: [main]
@@ -33,9 +40,16 @@ on:
       - ".agent/skills/**"
       - ".autonomy/**"
       - ".github/ISSUE_TEMPLATE/**"
+      - "DefFileGenerator/catalog_service.py"
+      - "DefFileGenerator/versioning.py"
+      - "DefFileGenerator/vendors/dyness.py"
       - "DefFileGenerator/vendors/foxess.py"
+      - "DefFileGenerator/vendors/mars.py"
+      - "DefFileGenerator/vendors/sma.py"
+      - "DefFileGenerator/vendors/x7.py"
       - "DefFileGenerator/production_governor.py"
       - "DefFileGenerator/webdynsun_ini.py"
+      - "PROGRESS.md"
       - ".github/workflows/catalog-integrity.yml"
   schedule:
     # Weekly integrity audit every Monday at 04:00 UTC

@@ -331,6 +331,7 @@ def audit_docs_and_paths(root: Path = REPO_ROOT) -> tuple[list[str], list[str]]:
         root / "README.md",
         root / "README.fr.md",
         root / "AGENTS.md",
+        root / "CLAUDE.md",
         root / "CHANGELOG.md",
         root / "scripts" / "README.md",
         root / "sources" / "README.md",
@@ -1279,6 +1280,7 @@ def cmd_stress(args: argparse.Namespace) -> int:
         ValidationStatus,
     )
     from DefFileGenerator.discovery.semantic_validator import SemanticValidator
+    from DefFileGenerator.io_utils import staged_text_output
     from DefFileGenerator.production_governor import verify_file_pillars
 
     metrics: dict[str, Any] = {}
@@ -1376,7 +1378,8 @@ def cmd_stress(args: argparse.Namespace) -> int:
     if args.json_out:
         out_path = Path(args.json_out)
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
+        with staged_text_output(out_path, encoding="utf-8") as handle:
+            handle.write(json.dumps(metrics, indent=2) + "\n")
         print(f"[BENCH] Wrote metrics JSON to {out_path}")
 
     summary_lines = [

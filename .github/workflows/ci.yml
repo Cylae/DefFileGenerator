@@ -71,6 +71,10 @@ jobs:
         run: python scripts/dev_actions.py governance-audit
       - name: Validate Production 5 Pillars
         run: python scripts/validate_production.py
+      - name: Verify production catalog integrity
+        run: python -m DefFileGenerator.main catalog verify --json
+      - name: Run independent oracle and hostile manual fuzz tests
+        run: python -m pytest -p no:cacheprovider tests/test_independent_oracle.py tests/fuzz/test_hostile_manuals_fuzz.py
       - name: Verify Web DOM Parity
         run: python scripts/verify_web_dom.py
       - name: Verify Web Frontend JS Contracts
