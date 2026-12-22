@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "FoxESS",
   "range": "G_MAX",
-  "updated_at": "2026-12-14T13:10:45+00:00",
+  "updated_at": "2026-12-22T09:54:18+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/BAT_FoxESS_G_MAX_Generic.csv": {
       "file": "WebdynSunPM/BAT_FoxESS_G_MAX_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.3",
-      "sha256": "7f6b6b7a4a6f63a5a7d75ed1edaec2a3be89568df18429c4b5d4c2060ee725c3",
-      "size_bytes": 159180,
-      "register_count": 1699,
-      "updated_at": "2026-12-14T13:10:45+00:00",
+      "version": "1.0.4",
+      "sha256": "ad1980abc9ebd0b36d8e8f551b24e89c6d1025c7a3d23e72bcdd08d0b9a2d7bb",
+      "size_bytes": 158786,
+      "register_count": 1694,
+      "updated_at": "2026-12-22T09:54:18+00:00",
       "sources": [],
       "history": [
         {
@@ -50,17 +50,25 @@
           "register_count": 1699,
           "updated_at": "2026-12-14T13:10:45+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "ad1980abc9ebd0b36d8e8f551b24e89c6d1025c7a3d23e72bcdd08d0b9a2d7bb",
+          "size_bytes": 158786,
+          "register_count": 1694,
+          "updated_at": "2026-12-22T09:54:18+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/BAT_FoxESS_G_MAX_Generic.ini": {
       "file": "WebdynSun/BAT_FoxESS_G_MAX_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.5",
-      "sha256": "a86318da41a75769e08dcda0542b79911dec932efa1919af18a3af2afd4fe9fd",
-      "size_bytes": 127183,
-      "register_count": 1699,
-      "updated_at": "2026-12-08T11:30:55+00:00",
+      "version": "1.0.6",
+      "sha256": "e5bc3f595df408dc03e07c8c48e699da587d075efc4111bd423025604ebb62be",
+      "size_bytes": 126971,
+      "register_count": 1694,
+      "updated_at": "2026-12-22T09:54:18+00:00",
       "sources": [],
       "history": [
         {
@@ -119,6 +127,14 @@
           "size_bytes": 127183,
           "register_count": 1699,
           "updated_at": "2026-12-08T11:30:55+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.6",
+          "sha256": "e5bc3f595df408dc03e07c8c48e699da587d075efc4111bd423025604ebb62be",
+          "size_bytes": 126971,
+          "register_count": 1694,
+          "updated_at": "2026-12-22T09:54:18+00:00",
           "sources": []
         }
       ]

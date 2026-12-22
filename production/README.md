@@ -8,7 +8,7 @@ Contains **648 definition files** (`WebdynSunPM/*.csv`), **648 `.ini` companions
 
 | Prefix | Category | Files | Registers | Active Tags |
 |---|---|---:|---:|---:|
-| `BAT_` | Battery | 24 | 12,571 | 2,597 |
+| `BAT_` | Battery | 24 | 12,566 | 2,592 |
 | `COM_` | Logger / Gateway | 18 | 10,751 | 2,134 |
 | `INV_` | Inverter | 312 | 98,705 | 11,980 |
 | `MET_` | Meter | 154 | 25,987 | 2,715 |
@@ -61,7 +61,7 @@ Contains **648 definition files** (`WebdynSunPM/*.csv`), **648 `.ini` companions
 | [`Emu`](./Emu/) | 2 | 2 | 2 | 545 | 38 |
 | [`Enerfox`](./Enerfox/) | 1 | 1 | 1 | 64 | 24 |
 | [`Finder`](./Finder/) | 2 | 2 | 2 | 42 | 30 |
-| [`FoxESS`](./FoxESS/) | 9 | 9 | 9 | 4,358 | 1,549 |
+| [`FoxESS`](./FoxESS/) | 9 | 9 | 9 | 4,353 | 1,544 |
 | [`Fronius`](./Fronius/) | 13 | 13 | 13 | 3,989 | 369 |
 | [`Gamesa`](./Gamesa/) | 1 | 1 | 1 | 17 | 0 |
 | [`Generic`](./Generic/) | 4 | 4 | 4 | 199 | 51 |

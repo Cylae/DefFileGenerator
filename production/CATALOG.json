@@ -1498,8 +1498,8 @@
       "prefix": "BAT",
       "manufacturer": "FoxESS",
       "model": "G_MAX",
-      "registers": 1699,
-      "size_bytes": 159180
+      "registers": 1694,
+      "size_bytes": 158786
     },
     {
       "filename": "INV_FoxESS_H1_G1_AC1_Generic.csv",
@@ -7332,8 +7332,8 @@
       "prefix": "BAT",
       "manufacturer": "FoxESS",
       "model": "G_MAX",
-      "registers": 1699,
-      "size_bytes": 159180
+      "registers": 1694,
+      "size_bytes": 158786
     },
     {
       "filename": "INV_FoxESS_H1_G1_AC1_Generic.csv",
