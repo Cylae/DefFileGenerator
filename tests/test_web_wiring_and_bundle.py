@@ -107,13 +107,13 @@ def test_library_companion_ini_endpoint_parses_tables_for_production_entry() -> 
     assert data["ini_filename"] == "MET_Shelly_Pro_3EM_Generic.ini"
     assert data["verified"] is True
     assert data["issues"] == []
-    assert data["request_count"] == 7
-    assert data["variable_count"] == 23
+    assert data["request_count"] == 11
+    assert data["variable_count"] == 69
     assert len(data["requests"]) == data["request_count"]
     assert len(data["variables"]) == data["variable_count"]
     assert data["requests"][0]["reqName"] == "Req1"
-    assert data["requests"][0]["reqStartRegister"] == "31000"
-    assert data["variables"][0]["varName"] == "EM Last Update Timestamp"
+    assert data["requests"][0]["reqStartRegister"] == "30000"
+    assert data["variables"][0]["varName"] == "Device MAC"
     assert "Modbus_RequestsTables={" in data["raw_preview"]
     assert "Modbus_VariablesTables={" in data["raw_preview"]
 
