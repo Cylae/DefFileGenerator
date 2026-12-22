@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T06:35:03.599305+00:00",
-  "total_documents": 387,
-  "total_manufacturers": 72,
+  "last_updated": "2026-12-22T11:05:38.559725+00:00",
+  "total_documents": 388,
+  "total_manufacturers": 73,
   "documents": [
     {
       "document_id": "SRC-ABB-001",
@@ -7799,6 +7799,30 @@
         "MET_Schneider_IEM2050_Generic.csv"
       ],
       "indexed_at": "2026-12-08T01:31:30.075338+00:00"
+    },
+    {
+      "document_id": "SRC-SHE-001",
+      "manufacturer": "Shelly",
+      "category": "Protocol",
+      "range_or_family": "Shelly_Gen2_Modbus_EM_EM1_Official_Docs",
+      "title": "Shelly Gen2 Modbus EM EM1 Official Docs",
+      "filename": "Shelly_Gen2_Modbus_EM_EM1_Official_Docs.html",
+      "relative_path": "sources/Shelly/Shelly_Gen2_Modbus_EM_EM1_Official_Docs.html",
+      "file_format": "HTML",
+      "size_bytes": 2546,
+      "sha256": "a7beeaf79754cfd3a74f297d1341faae23c4fed935d55dfec4da51a290354252",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Shelly Gen2 Modbus EM EM1 Official Docs"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-22T11:05:38.559725+00:00"
     },
     {
       "document_id": "SRC-SIE-001",

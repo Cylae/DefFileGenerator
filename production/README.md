@@ -11,7 +11,7 @@ Contains **648 definition files** (`WebdynSunPM/*.csv`), **648 `.ini` companions
 | `BAT_` | Battery | 24 | 12,558 | 2,592 |
 | `COM_` | Logger / Gateway | 18 | 10,751 | 2,134 |
 | `INV_` | Inverter | 312 | 98,668 | 11,980 |
-| `MET_` | Meter | 154 | 25,987 | 2,715 |
+| `MET_` | Meter | 154 | 26,033 | 2,764 |
 | `OTH_` | Other / IO | 93 | 36,384 | 2,411 |
 | `SEN_` | Sensor | 47 | 1,301 | 134 |
 
@@ -129,7 +129,7 @@ Contains **648 definition files** (`WebdynSunPM/*.csv`), **648 `.ini` companions
 | [`Schneider`](./Schneider/) | 32 | 32 | 32 | 10,648 | 519 |
 | [`Secure`](./Secure/) | 1 | 1 | 1 | 198 | 4 |
 | [`Seven`](./Seven/) | 4 | 4 | 4 | 135 | 28 |
-| [`Shelly`](./Shelly/) | 1 | 1 | 1 | 23 | 20 |
+| [`Shelly`](./Shelly/) | 1 | 1 | 1 | 69 | 69 |
 | [`Siebert`](./Siebert/) | 1 | 1 | 1 | 3 | 3 |
 | [`Siel`](./Siel/) | 11 | 11 | 11 | 235 | 4 |
 | [`Siemens`](./Siemens/) | 4 | 4 | 4 | 7,540 | 83 |
@@ -230,6 +230,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **SAJ** | Protocol | `6` | `5` |
 | **SMA** | Protocol | `20` | `23` |
 | **Schneider** | Protocol | `20` | `29` |
+| **Shelly** | Protocol | `1` | `0` |
 | **Siel** | Protocol | `1` | `2` |
 | **Siemens** | Protocol | `4` | `6` |
 | **Sinapsi** | Protocol | `1` | `1` |

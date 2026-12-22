@@ -25,10 +25,10 @@ sources/
 
 ---
 
-## Archive Summary (387 Indexed Documents)
+## Archive Summary (388 Indexed Documents)
 
-- **Indexed source documents**: `387`
-- **Manufacturers covered**: `72`
+- **Indexed source documents**: `388`
+- **Manufacturers covered**: `73`
 - **Formats**: PDF, XLSX, XLS, CSV, HTML
 - **Integrity**: 100% SHA-256 verified against `MANIFEST.json`
 
@@ -335,6 +335,7 @@ sources/
 | **Schneider** | Protocol | TP20170101_Conext-Core-XC-Using-Modbus-App-NoteAP-XC-095 | [TP20170101_Conext-Core-XC-Using-Modbus-App-NoteAP-XC-095.pdf](./Schneider/TP20170101_Conext-Core-XC-Using-Modbus-App-NoteAP-XC-095.pdf) | Modbus RTU / TCP (FC 03, 04) | `INV_Schneider_CONEXT_CORE_Generic.csv`<br>`INV_Schneider_Conext_CL_Generic.csv` | `e1a57359fdd4...` |
 | **Schneider** | Protocol | ZZ4894_FicheConextRL | [ZZ4894_FicheConextRL.pdf](./Schneider/ZZ4894_FicheConextRL.pdf) | Modbus RTU / TCP (FC 03, 04) | `INV_Schneider_CONEXT_CORE_Generic.csv`<br>`INV_Schneider_Conext_CL_Generic.csv` | `b6128da1340d...` |
 | **Schneider** | Protocol | iem2050_series_user_manual_table | [iem2050_series_user_manual_table.pdf](./Schneider/iem2050_series_user_manual_table.pdf) | Modbus RTU / TCP (FC 03, 04) | `MET_Schneider_IEM2050_Generic.csv` | `3c7f0cb6621c...` |
+| **Shelly** | Protocol | Shelly_Gen2_Modbus_EM_EM1_Official_Docs | [Shelly_Gen2_Modbus_EM_EM1_Official_Docs.html](./Shelly/Shelly_Gen2_Modbus_EM_EM1_Official_Docs.html) | Modbus RTU / TCP | *Manufacturer reference* | `a7beeaf79754...` |
 | **Siel** | Protocol | IV346E REV10 D Instruction Manual SOLEIL DSPX | [IV346E REV10 D Instruction Manual SOLEIL DSPX.pdf](./Siel/IV346E%20REV10%20D%20Instruction%20Manual%20SOLEIL%20DSPX.pdf) | Modbus RTU / TCP | `INV_Siel_DSP-DSPX_Generic.csv`<br>`INV_Siel_DSPX_Generic.csv` | `18e5c0277022...` |
 | **Siemens** | Protocol | GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING | [GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.pdf](./Siemens/GD458914_R6_PROTEUS%20PV-INV-EN-ICD%20MONITORING.pdf) | Modbus RTU / TCP | `INV_Siemens_GAMESA_Proteus_Generic.csv`<br>`OTH_Siemens_GD458914_R6_Generic.csv` | `ac4eb86300da...` |
 | **Siemens** | Protocol | GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING | [GD458914_R6_PROTEUS PV-INV-EN-ICD MONITORING.xlsx](./Siemens/GD458914_R6_PROTEUS%20PV-INV-EN-ICD%20MONITORING.xlsx) | Modbus RTU / TCP | `INV_Siemens_GAMESA_Proteus_Generic.csv`<br>`OTH_Siemens_GD458914_R6_Generic.csv` | `fcbc35fbb292...` |

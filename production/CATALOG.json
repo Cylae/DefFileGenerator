@@ -4360,8 +4360,8 @@
       "prefix": "MET",
       "manufacturer": "Shelly",
       "model": "Pro_3EM",
-      "registers": 23,
-      "size_bytes": 1636
+      "registers": 69,
+      "size_bytes": 6254
     },
     {
       "filename": "OTH_Siebert_XC4XX_Generic.csv",
@@ -10194,8 +10194,8 @@
       "prefix": "MET",
       "manufacturer": "Shelly",
       "model": "Pro_3EM",
-      "registers": 23,
-      "size_bytes": 1636
+      "registers": 69,
+      "size_bytes": 6254
     },
     {
       "filename": "OTH_Siebert_XC4XX_Generic.csv",

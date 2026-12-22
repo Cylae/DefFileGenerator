@@ -884,6 +884,18 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## Shelly
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-SHE-001` | Protocol | **Shelly_Gen2_Modbus_EM_EM1_Official_Docs** | [Shelly_Gen2_Modbus_EM_EM1_Official_Docs.html](../sources/Shelly/Shelly_Gen2_Modbus_EM_EM1_Official_Docs.html) | `HTML` | *Manufacturer reference* | `a7beeaf79754cfd3...` |
+
+---
+
 ## Siel
 - **Standard Protocol**: Modbus RTU / TCP
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit

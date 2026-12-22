@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shelly Gen2+ Modbus-TCP Official Reference (EM / EMData / EM1 / EM1Data)</title>
+</head>
+<body>
+  <h1>Shelly Gen2+ Modbus-TCP Official Reference (EM / EMData / EM1 / EM1Data)</h1>
+  <p><strong>Retrieved:</strong> 2026-12-22</p>
+  <ul>
+    <li><a href="https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Modbus/">https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Modbus/</a></li>
+    <li><a href="https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/EM/">https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/EM/</a></li>
+    <li><a href="https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/EMData/">https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/EMData/</a></li>
+    <li><a href="https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/EM1/">https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/EM1/</a></li>
+    <li><a href="https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/EM1Data/">https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/EM1Data/</a></li>
+  </ul>
+  <p><strong>Transport:</strong> Modbus-TCP port 502, Input Registers (FC 4), 32-bit word-swapped (F32_W / U32_W).</p>
+  <h2>Device Info (30000..30016)</h2>
+  <ul>
+    <li>30000: Device MAC (ASCII string, 6 registers / 12 bytes)</li>
+    <li>30006: Device model (ASCII string, 10 registers / 20 bytes zero padded)</li>
+    <li>30016: Device name (ASCII string, 32 registers / 64 bytes zero padded)</li>
+  </ul>
+  <h2>EM Component (Shelly Pro 3EM, base 31000) &amp; EMData (base 31160)</h2>
+  <p>31000 uint32 timestamp; 31002..31006 error flags; 31007 float Neutral current (A); 31009..31010 neutral flags; 31011..31015 totals (I, P, S); 31020..31073 Phase A/B/C (V, A, W, VA, PF, alarms, Hz); 31160..31224 EMData perpetual &amp; per-phase Wh/VARh.</p>
+  <h2>EM1 Component (Shelly Pro EM-50: em1:0 at 32000, em1:1 at 32020) &amp; EM1Data (32300, 32320)</h2>
+  <p>+0 uint32 timestamp; +2 boolean EM1 error; +3 float Voltage (V); +5 float Current (A); +7 float Active power (W); +9 float Apparent power (VA); +11 float Power factor; +13..15 boolean Overpower/Overvoltage/Overcurrent error; +16 float Frequency (Hz). EM1Data: +0 timestamp; +2 Total active energy (Wh); +4 Total active returned energy (Wh); +6 Lagging reactive energy (VARh); +8 Leading reactive energy (VARh); +10 Total active energy - perpetual (Wh); +12 Total active returned energy - perpetual (Wh).</p>
+</body>
+</html>
