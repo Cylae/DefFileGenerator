@@ -36,6 +36,22 @@ Each serial port uses one set of framing settings. For example, a group configur
 | FoxESS inverters | [P3/H3 Pro](../production/FoxESS/P3_H3_Pro/WebdynSunPM/INV_FoxESS_P3_H3_Pro_Generic.csv), [P3/H3 Smart](../production/FoxESS/P3_H3_Smart_Common/WebdynSunPM/INV_FoxESS_P3_H3_Smart_Common_Generic.csv) | Match the device family, installed trackers, external meters and battery interfaces |
 | Storage and other equipment | [Commissioning matrix](images/wiring_webdynsunpm_commissioning_master_matrix.png), [drawing library](images/) | Confirm the target controller, installed racks and supported register groups |
 
+### Two wiring illustration layers
+
+1. **21 shared HD CAD plates** (`docs/images/`): reference pinouts by bus family (RS-485 2-wire/4-wire, Ethernet/Modbus TCP, 120 Ω termination, WebdynSunPM commissioning).
+2. **655 unique per-equipment / per-reference illustrations** (1 unique PNG per CSV/INI pair across **152 manufacturers**, stamped with the CSV `SHA` prefix): generated locally via `python scripts/dev_actions.py refresh-wiring` (into gitignored `docs/images/ranges/`) or rendered on-demand in **Web Studio** (`web/wiring_bundle.py`).
+
+### Commissioning quick-reference (recently certified ranges)
+
+| Equipment / Range | Bus | Default settings / Wiring notes |
+|---|---|---|
+| **Lovato DMG Series** | RS-485 | Modbus RTU (`9600`/`19200` baud, `8N1`/`8E1` per EXP module) — wire `A+`/`B-` and GND reference |
+| **Lambrecht uSonic Modbus** | RS-485 | Ultrasonic weather sensor — Modbus RTU (`19200` baud, `8E1`, default unit ID `1`) |
+| **Moxa ioLogik E1242** | Ethernet / TCP | Modbus TCP port `502` — RJ45 to gateway switch/LAN, static IP recommended |
+| **Teltonika RUTX11** | Ethernet / TCP | Modbus TCP port `502` — enable *Modbus TCP Server* in RutOS |
+| **Shelly Pro 3EM / Pro EM-50** | Ethernet / TCP | Modbus TCP port `502` — enable Modbus in network/RPC settings |
+| **Eastron SDM120 / SDM230 / SDM72D-M / SDM630** | RS-485 | Modbus RTU (`9600` baud, `8N1`, unit ID `1`) — terminals `A+` / `B-` |
+
 ## Check and deploy the definition
 
 ![Document extraction and validation workflow](images/webdynsunpm_deffilegenerator_pipeline.png)

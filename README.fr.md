@@ -2,7 +2,17 @@
 
 [English](README.md) · [Documentation bilingue](docs/index.md) · [Audit du catalogue](docs/catalog-audit.md)
 
-DefFileGenerator extrait les registres Modbus des documents constructeur et génère des définitions pour les passerelles Webdyn. Le catalogue contient 648 couples CSV et INI répartis entre 148 fabricants. Commencez par chercher la référence exacte dans le [catalogue](production/README.md) ou via `deffilegen catalog search`. Vérifiez la variante, le micrologiciel et le décalage d’adresse avant de retenir un modèle générique.
+DefFileGenerator extrait les registres Modbus des documents constructeur et génère des définitions pour les passerelles Webdyn. Le catalogue contient **655 couples CSV et INI** (**1 310 fichiers**, **185 893 lignes CSV**) répartis entre **152 fabricants**, appuyés par **394 documents sources** archivés sur **77 fabricants**. Commencez par chercher la référence exacte dans le [catalogue](production/README.md) ou via `deffilegen catalog search`. Vérifiez la variante, le micrologiciel et le décalage d’adresse avant de retenir un modèle générique.
+
+## Accès rapide par besoin
+
+| Besoin | Ressource | Détails |
+| --- | --- | --- |
+| **Trouver une définition prête à l'emploi** | [`production/README.md`](production/README.md) · [`catalog/README.md`](catalog/README.md) | 655 couples certifiés (152 fabricants) + 24 configurations complémentaires |
+| **Câbler un équipement** | [`docs/wiring-guide.md`](docs/wiring-guide.md) | 21 planches CAD HD + **655 illustrations uniques par matériel/référence** (`python scripts/dev_actions.py refresh-wiring` ou Web Studio) |
+| **Tous les manuels (FR / EN)** | [`docs/index.md`](docs/index.md) | Index complet des guides utilisateur, architecture et référence |
+| **Codes d'erreur & diagnostic** | [`docs/error-codes.md`](docs/error-codes.md) | Codes de sortie CLI et diagnostic des parseurs |
+| **English documentation** | [`README.md`](README.md) | Full English README |
 
 ## Première conversion
 
