@@ -314,3 +314,27 @@ def test_update_range_versions_concurrent_calls_preserve_history(tmp_path: Path)
     final = json.loads((rng_dir / "VERSIONS.json").read_text(encoding="utf-8"))
     assert "WebdynSunPM/INV_Acme_Concurrent_Generic.csv" in final["files"]
     assert "WebdynSun/INV_Acme_Concurrent_Generic.ini" in final["files"]
+
+
+def test_update_range_versions_16_thread_stress(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    rng_dir = tmp_path / "Acme" / "Stress16"
+    pm_dir = rng_dir / "WebdynSunPM"
+    ini_dir = rng_dir / "WebdynSun"
+    pm_dir.mkdir(parents=True)
+    ini_dir.mkdir(parents=True)
+    (pm_dir / "INV_Acme_Stress16_Generic.csv").write_text(
+        "Modbus;Inverter;Acme;Stress16;;;;;;;\r\n1;3;0;U16;;P;P_AC;1.0;0.0;W;4\r\n",
+        encoding="utf-8",
+    )
+    (ini_dir / "INV_Acme_Stress16_Generic.ini").write_text(
+        "Modbus_RequestsTables={\r\n1;R1;3;0;0;1;1;2;0;0\r\n}\r\nModbus_VariablesTables={\r\n}\r\n",
+        encoding="utf-8",
+    )
+
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        results = list(pool.map(lambda _: update_range_versions(rng_dir), range(16)))
+    assert len(results) == 16
+    final = json.loads((rng_dir / "VERSIONS.json").read_text(encoding="utf-8"))
+    assert "WebdynSunPM/INV_Acme_Stress16_Generic.csv" in final["files"]

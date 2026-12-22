@@ -866,3 +866,18 @@ def test_parse_workbook_opens_and_checks_archive_once(
     parsed = ExcelModbusExtractor().parse_workbook(source)
     assert set(parsed.keys()) == {"S1", "S2", "S3"}
     assert check_calls == 1
+
+
+def test_excel_archive_zip_bomb_member_count_guard(tmp_path):
+    import zipfile
+
+    import DefFileGenerator.extractor as ext_mod
+
+    bomb = tmp_path / "many_members.xlsx"
+    with zipfile.ZipFile(bomb, "w") as zf:
+        zf.writestr("[Content_Types].xml", "<Types/>")
+        for idx in range(ext_mod.MAX_EXCEL_ARCHIVE_MEMBERS + 1):
+            zf.writestr(f"xl/junk/{idx}.txt", b"x")
+
+    with pytest.raises(ext_mod.ExtractionError, match="maximum archive member count"):
+        ext_mod._check_excel_archive(bomb.read_bytes())

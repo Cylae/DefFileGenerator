@@ -825,3 +825,140 @@ def test_normalize_type_supports_finder_t_float_and_t_str():
     assert Generator.normalize_type("T_ float") == "F32"
     assert Generator.normalize_type("T_STR16") == "STR16"
     assert Generator.normalize_type("T_Str6") == "STR6"
+
+
+def test_canonical_type_and_validate_row_type_strict_vs_non_strict():
+    assert Generator.is_canonical_type("U16")
+    assert Generator.is_canonical_type("F32_WB")
+    assert Generator.is_canonical_type("STR16")
+    assert Generator.is_canonical_type("BITS")
+    for non_canon in ("FLOAT", "FLOAT32", "UINT16", "INT16", "S32", "STR0", "", "  "):
+        assert not Generator.is_canonical_type(non_canon)
+
+    gen = Generator()
+    issues_strict = []
+    assert not gen._validate_row_type("FLOAT32", 1, issues_strict, strict=True)
+    assert any(i.code == "INVALID_TYPE" and i.severity == "ERROR" for i in issues_strict)
+
+    issues_lenient = []
+    assert gen._validate_row_type("", 2, issues_lenient, strict=False)
+    assert any(i.code == "EMPTY_TYPE" and i.severity == "WARNING" for i in issues_lenient)
+
+
+def test_bom_handling_utf8_and_utf16_in_extract_and_validate(tmp_path):
+    gen = Generator()
+    csv_body = "Modbus;Meter;Mfg;Mod;;;;;;;\r\n1;3;0;U16;;Volt;U_AC;1.0;0.0;V;4\r\n"
+
+    # UTF-8 BOM rejected by validate_csv_text_detailed when passed as BOM-prefixed text
+    rep_bom = gen.validate_csv_text_detailed("\ufeff" + csv_body, strict=True)
+    assert not rep_bom.is_valid
+
+    # UTF-16LE BOM file extracted via run_generator
+    utf16_path = tmp_path / "utf16_regs.csv"
+    utf16_path.write_bytes("Address;Name;Type;Unit\n0;Voltage;U16;V\n".encode("utf-16"))
+    out_csv = tmp_path / "INV_Utf16_Test.csv"
+    assert run_generator(GeneratorConfig(input_file=str(utf16_path), output=str(out_csv)))
+    parsed = list(csv.reader(out_csv.open(encoding="utf-8"), delimiter=";"))
+    assert parsed[1][5] == "Voltage"
+
+
+def test_write_output_csv_pathlike_and_atomic_replace_on_failure(tmp_path):
+    from pathlib import Path
+
+    gen = Generator()
+    out_path = Path(tmp_path) / "INV_Mfg_Model.csv"
+    good_rows = gen.process_rows([{"Name": "Power", "Address": 0, "Type": "U16", "Tag": "P_AC"}])
+    assert gen.write_output_csv(out_path, good_rows, "Mfg", "Model", validation_strict=True)
+    golden = out_path.read_bytes()
+
+    bad_rows = [
+        {
+            "Info1": "99",
+            "Info2": "70000",
+            "Info3": "FLOAT32",
+            "Info4": "",
+            "Name": "Bad",
+            "Tag": "",
+            "CoefA": "1.0",
+            "CoefB": "0.0",
+            "Unit": "W",
+            "Action": "4",
+        }
+    ]
+    assert not gen.write_output_csv(out_path, bad_rows, "Mfg", "Model", validation_strict=True)
+    assert out_path.read_bytes() == golden
+
+
+def test_run_generator_nul_and_offset_bounds(tmp_path):
+    bad_offset = GeneratorConfig(output=str(tmp_path / "out.csv"), address_offset=65536)
+    assert not run_generator(bad_offset, [{"Name": "V", "Address": 0, "Type": "U16"}])
+
+    bad_nul = GeneratorConfig(output=str(tmp_path / "bad\x00.csv"))
+    assert not run_generator(bad_nul, [{"Name": "V", "Address": 0, "Type": "U16"}])
+
+
+def test_production_governor_bare_cr_header_reserved_and_non_canonical(tmp_path):
+    from pathlib import Path
+
+    from DefFileGenerator.production_governor import verify_file_pillars
+
+    p_bare = Path(tmp_path) / "MET_Mfg_Model.csv"
+    p_bare.write_bytes(b"Modbus;Meter;Mfg;Model;;EXTRA;;;;;\r\n1;3;0;U16;;Volt\rX;;1.0;0.0;V;4\r\n")
+    ok, issues = verify_file_pillars(p_bare, strict_crlf=True)
+    joined = " | ".join(issues)
+    assert not ok
+    assert "bare CR or LF" in joined
+    assert "non-empty reserved columns" in joined
+
+    p_noncanon = Path(tmp_path) / "MET_Mfg_Model2.csv"
+    p_noncanon.write_bytes(b"Modbus;Meter;Mfg;Model;;;;;;;\r\n1;3;0;FLOAT32;;Volt;;1.0;0.0;V;4\r\n")
+    ok2, issues2 = verify_file_pillars(p_noncanon, strict_crlf=True)
+    assert not ok2
+    assert "invalid Webdyn data type" in " | ".join(issues2)
+
+
+def test_modbus_boundary_values_and_nan_inf(tmp_path):
+    valid_rows = [
+        {"Name": "Zero", "Address": 0, "Type": "U16"},
+        {"Name": "One", "Address": 1, "Type": "U16"},
+        {"Name": "Max16", "Address": 65535, "Type": "U16"},
+        {"Name": "NanScale", "Address": 10, "Type": "U16", "CoefA": float("nan")},
+        {"Name": "InfOffset", "Address": 11, "Type": "U16", "CoefB": float("inf")},
+    ]
+    out = tmp_path / "INV_Bound_Test.csv"
+    assert run_generator(GeneratorConfig(output=str(out), strict_validation=True), valid_rows)
+    parsed = list(csv.reader(out.open(encoding="utf-8"), delimiter=";"))[1:]
+    names = [r[5] for r in parsed]
+    assert "Zero" in names and "One" in names and "Max16" in names
+    for r in parsed:
+        if r[5] in ("NanScale", "InfOffset"):
+            assert r[7] != "nan" and r[8] != "inf"
+
+    # Strict validation rejects out-of-range 65536 and negative addresses
+    assert not run_generator(
+        GeneratorConfig(output=str(tmp_path / "INV_Overflow.csv"), strict_validation=True),
+        [{"Name": "Overflow16", "Address": 65536, "Type": "U16"}],
+    )
+    assert not run_generator(
+        GeneratorConfig(output=str(tmp_path / "INV_Neg.csv"), strict_validation=True),
+        [{"Name": "NegAddr", "Address": -1, "Type": "U16"}],
+    )
+
+
+def test_parallel_16_thread_generation_stress(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    def _worker(idx: int) -> bool:
+        out = tmp_path / f"INV_Thread_M{idx}.csv"
+        rows = [
+            {"Name": f"Power_{idx}", "Address": idx * 2, "Type": "U32", "Tag": "P_AC"},
+            {"Name": f"Volt_{idx}", "Address": idx * 2 + 100, "Type": "U16", "Unit": "V"},
+        ]
+        cfg = GeneratorConfig(
+            output=str(out), manufacturer="Thread", model=f"M{idx}", strict_validation=True
+        )
+        return run_generator(cfg, rows) and out.is_file()
+
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        results = list(pool.map(_worker, range(16)))
+    assert all(results)

@@ -644,3 +644,96 @@ class TestDocumentFetcherOffline:
             res = await fetcher.fetch("https://example.com/map.pdf")
         assert res.outcome == FetchOutcome.BLOCKED_SSRF
         assert "downgrade" in (res.error_message or "").lower()
+
+
+def test_discovery_wave_regressions_string_1based_factor_dup_cmd_and_tracker(tmp_path):
+    from DefFileGenerator.discovery.definition_exporter import DefinitionExporter
+    from DefFileGenerator.discovery.metadata_detector import (
+        DocumentMetadata,
+        detect_source_metadata,
+    )
+    from DefFileGenerator.discovery.models import (
+        IdentityCandidate,
+        ProvenanceRecord,
+        RegisterDataType,
+    )
+    from DefFileGenerator.discovery.register_normalizer import RegisterNormalizer
+
+    # 1. STRING(N) -> reg_count = ceil(N/2) and 1-based address hint (-1)
+    norm = RegisterNormalizer()
+    table = ExtractedTable(
+        headers=["Address", "Name", "Type", "Unit"],
+        rows=[["100", "Serial", "STRING(16)", ""]],
+        source_format="pdf",
+    )
+    identity = IdentityCandidate(
+        manufacturer="Acme",
+        model_family="M0",
+        exact_model="M0",
+        category="Inverter",
+        confidence=0.95,
+    )
+    meta = DocumentMetadata(address_base_hint="1-based")
+    model = norm.normalize([table], identity, metadata=meta)
+    assert len(model.registers) == 1
+    assert model.registers[0].address == 99
+    assert model.registers[0].register_count == 8
+
+    # 2. Duplicate scalar registers flagged by SemanticValidator
+    prov = ProvenanceRecord(
+        document_sha256="deadbeef",
+        document_title="test.pdf",
+        page_number=1,
+        row_index=1,
+    )
+    dup_regs = [
+        CanonicalRegisterRecord(
+            id="r1",
+            address=100,
+            name="V1",
+            data_type=RegisterDataType.U16,
+            read_fc=3,
+            provenance=prov,
+        ),
+        CanonicalRegisterRecord(
+            id="r2",
+            address=100,
+            name="V2",
+            data_type=RegisterDataType.U16,
+            read_fc=3,
+            provenance=prov,
+        ),
+    ]
+    model_dup = CanonicalEquipmentModel(
+        manufacturer="Acme", model="M1", category="Inverter", registers=dup_regs
+    )
+    val_rep = SemanticValidator().validate(model_dup)
+    assert any("Duplicate single-word register" in iss for iss in val_rep.blocking_issues)
+
+    # 3. factor == 0.0 exported cleanly as 0.000000 without underflow error, and CMD_ gets action=1
+    cmd_reg = CanonicalRegisterRecord(
+        id="r3",
+        address=200,
+        name="Reset Command",
+        canonical_sunpm_tag="CMD_RESET",
+        data_type=RegisterDataType.U16,
+        read_fc=3,
+        factor=0.0,
+        offset=0.0,
+        action_code=3,
+        is_writable=True,
+        provenance=prov,
+    )
+    model_cmd = CanonicalEquipmentModel(
+        manufacturer="Acme", model="M2", category="Inverter", registers=[cmd_reg]
+    )
+    csv_text = DefinitionExporter().export(model_cmd)
+    lines = csv_text.splitlines()
+    assert lines[1].endswith(";0.000000;0.000000;;1")
+
+    # 4. "tracker" must not be misclassified as Battery ("rack")
+    meta_tracker = detect_source_metadata(
+        filename="tracker.pdf",
+        text_sample="Solar single-axis tracker controller Modbus map",
+    )
+    assert meta_tracker.category != "Battery"

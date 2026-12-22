@@ -137,3 +137,16 @@ def test_load_source_csv_preserves_valid_actions_and_sanitizes_nan_inf(tmp_path:
     _SampleRawEngine.write_definition_file(out, "Inverter", "M1", regs)
     ok, issues = verify_file_pillars(out, strict_crlf=True)
     assert ok, f"Expected clean 5-pillar pass after action coercion, got: {issues}"
+
+
+def test_vendor_base_engine_rejects_non_canonical_type(tmp_path):
+    from DefFileGenerator.production_governor import verify_file_pillars
+
+    bad_regs = [
+        ModbusRegisterDef("3", "0", "FLOAT32", "", "Voltage", "U_AC", "1.0", "0.0", "V", "4")
+    ]
+    out = tmp_path / "INV_TestVendor_BadType.csv"
+    _SampleRawEngine.write_definition_file(out, "Inverter", "BadType", bad_regs)
+    ok, issues = verify_file_pillars(out, strict_crlf=True)
+    assert not ok
+    assert any("invalid Webdyn data type" in i for i in issues)

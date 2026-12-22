@@ -594,3 +594,32 @@ def test_default_mode_retains_fc3_fc4_bits_u8_and_endianness(tmp_path):
     p.write_text(ini_text, encoding="utf-8", newline="")
     ok, issues = verify_webdynsun_ini(p)
     assert ok, issues
+
+
+def test_read_split_metadata_rejects_duplicate_split64_entries():
+    from DefFileGenerator.webdynsun_ini import read_split_metadata
+
+    note1 = (
+        '# SPLIT64 {"index":"1","type":"U64","name":"Energy","high":"Energy_HI","low":"Energy_LO",'
+        '"factor":"1","offset":"0","request":"1","fc":"3","address":100,"action":"4","unit":"Wh"}'
+    )
+    note2 = (
+        '# SPLIT64 {"index":"2","type":"U64","name":"Energy","high":"Energy_HI","low":"Energy_LO",'
+        '"factor":"1","offset":"0","request":"1","fc":"3","address":100,"action":"4","unit":"Wh"}'
+    )
+    ini_text = "\r\n".join(
+        [
+            note1,
+            note2,
+            "Modbus_RequestsTables={",
+            "1;Req1;3;0;100;4;1;2;0;0",
+            "}",
+            "Modbus_VariablesTables={",
+            "1;1;Energy_HI;5;2;1;;;1;0;;4",
+            "2;1;Energy_LO;5;2;3;;;1;0;;4",
+            "}",
+        ]
+    )
+    parsed = read_split_metadata(ini_text)
+    assert len(parsed) == 1
+    assert parsed[0]["index"] == "1"

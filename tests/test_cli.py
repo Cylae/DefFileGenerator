@@ -424,3 +424,15 @@ def test_cli_defaults_and_sunspec_base_range() -> None:
     with pytest.raises(SystemExit) as bad_target:
         main(["discover", "Inverter", "--target", "webdyn_classic"])
     assert bad_target.value.code == 2
+
+
+def test_cli_validate_rejects_non_canonical_type_and_bom(tmp_path):
+    from DefFileGenerator.main import main
+
+    bad_csv = tmp_path / "INV_Cli_Bad.csv"
+    bad_csv.write_bytes(
+        b"\xef\xbb\xbfModbus;Inverter;Cli;Bad;;;;;;;\r\n1;3;0;FLOAT32;;Volt;;1.0;0.0;V;4\r\n"
+    )
+    with pytest.raises(SystemExit) as exc:
+        main(["validate", str(bad_csv)])
+    assert exc.value.code != 0

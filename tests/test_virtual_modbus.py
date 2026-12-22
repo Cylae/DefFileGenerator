@@ -291,3 +291,26 @@ def test_battery_counter_span_and_collision(tmp_path: Path, slave: int) -> None:
     assert convert_sunpm_csv_to_webdynsun_ini(path, ini, split_64bit=True) == (True, [])
     halves = _poll_ini(ini, slave, 3)
     assert (int(halves["Lifetime_HI"]) << 32) | int(halves["Lifetime_LO"]) == 0x123456789ABCDEF0
+
+
+def test_virtual_modbus_64bit_reassembly_and_u8_i8_byte_selection():
+    from DefFileGenerator.virtual_lab.modbus_sim import (
+        decode_registers,
+        encode_f64,
+        encode_i64,
+        encode_u64,
+    )
+
+    # 64-bit reassembly (U64, I64, F64)
+    assert decode_registers(encode_u64(0x0001020304050607), "U64") == 0x0001020304050607
+    assert decode_registers(encode_i64(-123456789012345), "I64") == -123456789012345
+    assert decode_registers(encode_f64(3.141592653589793), "F64") == pytest.approx(
+        3.141592653589793
+    )
+
+    # U8 / I8 _0 (big-endian byte 0 / high byte) and _1 (byte 1 / low byte) selection
+    # 0xFE05 -> byte 0 is 0xFE (254 unsigned / -2 signed), byte 1 is 0x05 (5 unsigned / 5 signed)
+    assert decode_registers([0xFE05], "U8", bit_offset=0) == 0xFE
+    assert decode_registers([0xFE05], "U8", bit_offset=1) == 0x05
+    assert decode_registers([0xFE05], "I8", bit_offset=0) == -2
+    assert decode_registers([0xFE05], "I8", bit_offset=1) == 5

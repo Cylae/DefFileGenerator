@@ -144,6 +144,44 @@ class TestAdversarialSecurity(unittest.TestCase):
             f.write("modbusRTU;Inverter;Mfg;Model;;;;;;;\n1;3;1000;U16;;V1;tag1;NOT_NUM;0.0;V;4\n")
         self.assertFalse(gen.validate_csv(bad_coef, strict=True))
 
+    def test_iter_definition_csvs_symlink_escape_containment(self):
+        from pathlib import Path
+
+        from DefFileGenerator.io_utils import iter_definition_csvs
+
+        root = Path(self.temp_dir.name) / "contained"
+        outside = Path(self.temp_dir.name) / "outside"
+        root.mkdir()
+        outside.mkdir()
+        safe_csv = root / "INV_Safe_M1.csv"
+        safe_csv.write_text("Modbus;Inverter;Safe;M1;;;;;;;\n", encoding="utf-8")
+        secret_csv = outside / "INV_Secret_M2.csv"
+        secret_csv.write_text("Modbus;Inverter;Secret;M2;;;;;;;\n", encoding="utf-8")
+
+        link_path = root / "escape.csv"
+        try:
+            os.symlink(secret_csv, link_path)
+        except OSError:
+            return  # Windows without Developer Mode / SeCreateSymbolicLinkPrivilege
+
+        found = iter_definition_csvs(root)
+        resolved = {p.resolve() for p in found}
+        self.assertIn(safe_csv.resolve(), resolved)
+        self.assertNotIn(secret_csv.resolve(), resolved)
+
+    def test_zip_bomb_decompression_ratio_bypass_rejected(self):
+        import io
+        import zipfile
+
+        from DefFileGenerator.extractor import ExtractionError, _check_excel_archive
+
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            # Highly compressible payload exceeding MAX_EXCEL_UNCOMPRESSED_BYTES
+            zf.writestr("xl/worksheets/sheet1.xml", b"A" * (60 * 1024 * 1024))
+        with self.assertRaises(ExtractionError):
+            _check_excel_archive(buf.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -511,3 +511,31 @@ def test_editor_preserves_forced_write_header(
         assert response.status_code == 200
         assert response.json()["csv_content"].encode() == content
     assert definition.read_bytes() == content
+
+
+def test_web_confine_path_dot_dirs_catalog_dir_redaction_and_sunspec_ext(tmp_path):
+    from fastapi import HTTPException
+
+    from web.app import _library_layout, _relative_catalog_label
+    from web.versions_discovery import _confine_path
+
+    # _confine_path rejects dot-directories like .git / .env / .agent
+    for dot_target in (".git/config", ".env", ".agent/skills/foo"):
+        with pytest.raises(HTTPException) as exc_info:
+            _confine_path(dot_target)
+        assert exc_info.value.status_code == 403
+
+    # _relative_catalog_label never leaks absolute filesystem paths
+    label = _relative_catalog_label(tmp_path / "outside" / "catalog", _library_layout())
+    assert not label.startswith(("/", "\\"))
+    assert ":" not in label
+
+    # /api/sunspec/evaluate enforces extension allowlist
+    with TestClient(app) as client:
+        resp = client.post(
+            "/api/sunspec/evaluate",
+            files={"file": ("payload.exe", b"MZ\x90\x00", "application/octet-stream")},
+            data={"mode": "auto"},
+        )
+        assert resp.status_code == 400
+        assert "Unsupported file extension" in resp.json()["detail"]

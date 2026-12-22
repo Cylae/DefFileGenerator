@@ -238,3 +238,13 @@ def test_x7_bms_meter_pcs_and_pv_tag_unit_alignment() -> None:
         assert u_row[6] == f"U_DC_PV{pv}" and u_row[9] == "V"
         assert i_row[6] == f"I_DC_PV{pv}" and i_row[9] == "A"
         assert p_row[6] == f"P_DC_PV{pv}" and p_row[9] == "kW"
+
+
+def test_x7_and_carlogavazzi_normalize_float_to_canonical_f32():
+    from DefFileGenerator.vendors import carlogavazzi, x7
+
+    assert x7.normalize_datatype("FLOAT") == "F32"
+    assert x7.normalize_datatype("FLOAT32") == "F32"
+    wm20_regs = carlogavazzi.CarloGavazziDefinitionsEngine.get_wm20_wm50_registers("WM20")
+    assert any(r.data_type == "F32" for r in wm20_regs)
+    assert all(r.data_type != "FLOAT" for r in wm20_regs)
