@@ -12,7 +12,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "ae3db488e9725c0ab6226caa1775899e82fdaefd192c0c907146f0213a5959cd",
+      "candidate": "1d25c9bbbdba8732007ccba57fdba10a9ab063a4dec4f6e5cd035858ec1d402b",
       "evidence": [
         "Unified Red-Team Challenger Round 3 VERDICT: APPROVED across all 6 Challenge Rubric axes.",
         "python -m pytest -p no:cacheprovider -q tests/test_sunspec*.py tests/test_def_gen*.py tests/test_webdynsun_ini.py tests/test_extractor.py tests/test_excel_modbus_extractor.py tests/test_sunpm_tags.py ... reported 476 passed.",
@@ -29,7 +29,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "ae3db488e9725c0ab6226caa1775899e82fdaefd192c0c907146f0213a5959cd",
+      "candidate": "1d25c9bbbdba8732007ccba57fdba10a9ab063a4dec4f6e5cd035858ec1d402b",
       "evidence": [
         "Round 2 VETO 1 (BaseVendorDefinitionsEngine.VALID_ACTION_CODES vs ALLOWED_ACTIONS) fixed and verified in Round 3: Action=11 coerces to 4 and passes verify_file_pillars(..., strict_crlf=True).",
         "All 20 vendor definition suites (tests/test_*definitions*.py, including test_schneider_definitions_suite.py) reported 131 passed.",
@@ -46,7 +46,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "ae3db488e9725c0ab6226caa1775899e82fdaefd192c0c907146f0213a5959cd",
+      "candidate": "1d25c9bbbdba8732007ccba57fdba10a9ab063a4dec4f6e5cd035858ec1d402b",
       "evidence": [
         "Unified Red-Team Challenger Round 3 VERDICT: APPROVED; _confine_path forward-slash UNC // guard added and verified by tests/test_web_api.py.",
         "python scripts/verify_web_dom.py verified all 212 DOM element IDs; node tests/interface_frontend_contracts.js web/static/app.js passed.",
@@ -63,7 +63,7 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "ae3db488e9725c0ab6226caa1775899e82fdaefd192c0c907146f0213a5959cd",
+      "candidate": "1d25c9bbbdba8732007ccba57fdba10a9ab063a4dec4f6e5cd035858ec1d402b",
       "evidence": [
         "Round 2 VETO 2 fixed and verified in Round 3: web/versions_discovery.py and web/wiring_bundle.py added to REQUIRED_WHEEL_FILES in scripts/dev_actions.py, verify_all.py, and .github/workflows/ci.yml, with dynamic web/*.py audit in audit_governance.",
         "python scripts/dev_actions.py governance-audit -> GOVERNANCE_ISSUES=0; docs-audit -> PERSONAL_PATH_HITS=0, BROKEN_LOCAL_LINKS=0; repo-hygiene -> REPO_HYGIENE_ISSUES=0.",
@@ -80,11 +80,28 @@
       "rounds": 3,
       "status": "SIGNED_OFF",
       "verdict": "PASS",
-      "candidate": "ae3db488e9725c0ab6226caa1775899e82fdaefd192c0c907146f0213a5959cd",
+      "candidate": "1d25c9bbbdba8732007ccba57fdba10a9ab063a4dec4f6e5cd035858ec1d402b",
       "evidence": [
         "verify_all.py --full passed all 12 gates: CLI Version, Repo Hygiene (0 issues), Web DOM Parity (213 IDs), Frontend JS Contracts, Ruff Lint, Ruff Format (304 files), Mypy (69 files, 0 issues), Bandit (0 medium/high), UV Lock Check, Production 5 Pillars (648/648), Wheel Packaging (def_file_generator-0.5.0-py3-none-any.whl), Pytest Full + Coverage (4067 passed, 0 failed, 7 external-env skipped, 82.49% branch coverage).",
         "Independent oracle (tests/test_independent_oracle.py), catalog verify (648/648), catalog regenerate-ini --check (648/648 up_to_date), virtual_lab.modbus_sim --self-test (PASS, 3 units, 346 signals), docs-audit (0), governance-audit (0), release-check (PASS), and PYTHONHASHSEED=1 vs 42 determinism check all passed.",
         "Independent read-only diff audit over f518abfc..HEAD reported NO MATERIAL FINDINGS."
+      ],
+      "findings": []
+    },
+    {
+      "id": "CHG-2026-12-22-CATALOG-EXPANSION",
+      "stream": "Catalog-Regeneration-And-Web-Sourcing",
+      "scope": "Full 18-vendor-engine double-pass regeneration matrix, online cross-verification of Shelly Pro_3EM & archived definitions, and 7 new certified definitions from official manufacturer sources",
+      "builder": "modbus-validator",
+      "challenger": "adversarial-qa",
+      "rounds": 3,
+      "status": "SIGNED_OFF",
+      "verdict": "PASS",
+      "candidate": "1d25c9bbbdba8732007ccba57fdba10a9ab063a4dec4f6e5cd035858ec1d402b",
+      "evidence": [
+        "tests/test_massive_regeneration_matrix.py verified double-pass byte-for-byte determinism, 5-Pillars, Independent CSV/INI Oracle, and Virtual Modbus Lab roundtrip across all 18 vendor engines, 655 production/ INIs, 24 catalog/ pairs, and 394 sources/MANIFEST.json SHA-256 archives.",
+        "Shelly/Pro_3EM enriched (23->69 regs) and 7 new definitions certified (Eastron/SDM230_Modbus 27, Eastron/SDM72D_M 40, Shelly/Pro_EM_50 39, Lovato/DMG_Series 35, Lambrecht/uSonic_Modbus 11, Moxa/ioLogik_E1242 29, Teltonika/RUTX11 17); verified by tests/test_catalog_expansion_web_sourced.py.",
+        "verify_all.py --full passed all 12 gates (4120 passed, 0 failed, 10 env-optional skipped); catalog verify (655/655 production, 24/24 catalog), regenerate-ini --check (655/655, 24/24), virtual_lab.modbus_sim --self-test (PASS), docs-audit (0), governance-audit (0), and stress (655/655 in 10.971s) all passed."
       ],
       "findings": []
     }
