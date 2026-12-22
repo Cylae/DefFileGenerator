@@ -1,6 +1,6 @@
 # Catalog audit · Audit du catalogue
 
-[Documentation](index.md) · 2026-12-16
+[Documentation](index.md) · 2026-12-22
 
 ## English
 

@@ -19,7 +19,7 @@ The diagram shows the maintenance workflow. CLI generators and manufacturer engi
 
 | Responsibility | Entry point or implementation |
 |---|---|
-| CLI, desktop and web interfaces | `DefFileGenerator/main.py`, `DefFileGenerator/gui.py`, `web/app.py`, `web/middleware.py`, `web/schemas.py`, `web/sunspec.py` and `web/static/` |
+| CLI, desktop and web interfaces | `DefFileGenerator/main.py`, `DefFileGenerator/gui.py`, `web/app.py`, `web/middleware.py`, `web/schemas.py`, `web/sunspec.py`, `web/versions_discovery.py`, `web/wiring_bundle.py` and `web/static/` |
 | Document extraction | `DefFileGenerator/extractor.py` and `DefFileGenerator/excel_modbus_extractor.py` |
 | SunPM field normalization, CSV generation and schema checks | `DefFileGenerator/def_gen.py` |
 | SunPM tag attribution and manufacturer-specific register maps | `DefFileGenerator/knowledge_miner.py`, `DefFileGenerator/vendors/_base.py` (`BaseVendorDefinitionsEngine`, `ModbusRegisterDef` with atomic `staged_text_output` writes) and `DefFileGenerator/vendors/*.py` |

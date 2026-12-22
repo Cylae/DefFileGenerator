@@ -8,7 +8,7 @@ This directory centralizes operational scripts, validation utilities, web launch
 
 ```text
 scripts/
-├── dev_actions.py                  # Unified local & CI developer action runner (quick, full, repo-hygiene, catalog, docs-audit, security, stress, scaffold-range, bump-version, release-check)
+├── dev_actions.py                  # Unified local & CI developer action runner (quick, full, repo-hygiene, governance-audit, catalog, docs-audit, refresh-catalog, refresh-wiring, security, stress, scaffold-range, bump-version, release-check)
 ├── validate_production.py          # Strict Apollo 5-Pillar + CRLF + WebdynSun .ini validation on production/
 ├── verify_web_dom.py               # Static parity check: web/static/index.html vs all app.js DOM IDs
 ├── import_and_organize_sources.py  # Deduplicate, index & seal source manuals under sources/<Manufacturer>/ (MANIFEST.json)
@@ -17,6 +17,7 @@ scripts/
 ├── generate_hostile_manuals.py     # Generate deterministic hostile PDF/XLSX/CSV stress inputs for QA fuzzing
 ├── generate_wiring_atlas_plates.py # Render 6 flagship HD 2800x1640 CAD wiring plates under docs/images/
 ├── generate_wiring_illustrations.py # Generate local per-range topology diagrams (gitignored docs/images/ranges/)
+├── mutation_audit.py               # Targeted mutation testing runner for critical parser/validator/security paths
 ├── run_web.py                      # Start the local FastAPI WebdynSunPM Studio server (--open supported)
 ├── build_exe.bat                   # Windows wrapper calling build_exe.py
 ├── launch_gui.bat                  # Windows launcher for pythonw -m DefFileGenerator.gui
