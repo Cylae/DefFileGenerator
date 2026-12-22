@@ -99,13 +99,16 @@ def _reorder_words(words: Sequence[int], swap_suffix: str) -> bytes:
     return raw
 
 
-def _parse_sunpm_address(raw_addr: str) -> tuple[int, int | None, int | None]:
+def _parse_sunpm_address(raw_addr: str, dtype: str = "") -> tuple[int, int | None, int | None]:
     clean = raw_addr.strip()
     bit_match = re.fullmatch(r"(\d+)_(\d+)_(\d+)", clean)
     if bit_match:
         return int(bit_match.group(1)), int(bit_match.group(2)), int(bit_match.group(3))
     len_match = re.fullmatch(r"(\d+)_(\d+)", clean)
     if len_match:
+        base = dtype.strip().upper().split("_", 1)[0]
+        if base in {"U8", "I8"}:
+            return int(len_match.group(1)), int(len_match.group(2)), None
         return int(len_match.group(1)), None, None
     return int(clean), None, None
 
@@ -139,9 +142,16 @@ def decode_registers(
             return float((val >> bit_offset) & mask)
         return float(val)
     if base == "U8":
-        return float(raw[-1])
+        if bit_offset not in (None, 0, 1):
+            raise ValueError(f"Invalid U8 byte selector: {bit_offset}")
+        idx = 0 if bit_offset == 0 else -1
+        return float(raw[idx])
     if base == "I8":
-        return float(struct.unpack(">b", raw[-1:])[0])
+        if bit_offset not in (None, 0, 1):
+            raise ValueError(f"Invalid I8 byte selector: {bit_offset}")
+        idx = 0 if bit_offset == 0 else -1
+        byte_slice = raw[0:1] if idx == 0 else raw[-1:]
+        return float(struct.unpack(">b", byte_slice)[0])
     if base == "U16":
         return float(struct.unpack(">H", raw)[0])
     if base == "I16":
@@ -364,7 +374,7 @@ def poll_sunpm_csv(
         action = int(cols[10] or "0")
         if action == 0:
             continue
-        start_addr, bit_offset, bit_width = _parse_sunpm_address(cols[2])
+        start_addr, bit_offset, bit_width = _parse_sunpm_address(cols[2], dtype)
         word_count = _word_count_for_type(dtype, bit_width)
         words = read_registers(host, port, unit_id, fc, start_addr, word_count, timeout=timeout)
         raw_val = decode_registers(words, dtype, bit_offset=bit_offset, bit_width=bit_width)
@@ -449,10 +459,12 @@ def poll_webdynsun_ini(
         buf = req_buffers[req_id][pos : pos + width]
         values[name] = _decode_ini_variable(buf, var_type, var_signed) * coeff_a + coeff_b
 
+    from DefFileGenerator.webdynsun_ini import reassemble_split_value
+
     for note in split_notes:
         hi = int(values[note["high"]])
         lo = int(values[note["low"]])
-        raw64 = (hi << 32) | lo
+        raw64 = reassemble_split_value(note, {note["high"]: hi, note["low"]: lo})
         factor = float(note.get("factor", "1") or "1")
         offset = float(note.get("offset", "0") or "0")
         values[note["name"]] = raw64 * factor + offset

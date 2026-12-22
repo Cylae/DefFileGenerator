@@ -39,6 +39,7 @@ import math
 import os
 import re
 import sys
+import threading
 import zipfile
 from collections.abc import Iterable, Iterator, Sequence
 from contextlib import nullcontext
@@ -59,6 +60,7 @@ MAX_EXCEL_SHEET_CELLS = 2_000_000
 MAX_EXCEL_INPUT_BYTES = 128 * 1024 * 1024
 MAX_EXCEL_ARCHIVE_BYTES = 128 * 1024 * 1024
 MAX_EXCEL_ARCHIVE_MEMBER_BYTES = 64 * 1024 * 1024
+MAX_EXCEL_ARCHIVE_MEMBERS = 4096
 MAX_DOCUMENT_INPUT_BYTES = 128 * 1024 * 1024
 MAX_PDF_PAGES = 10_000
 MAX_HEADER_COLUMNS = 16_384
@@ -102,9 +104,50 @@ def _read_excel_data(filepath: str) -> bytes:
     return data
 
 
+class _BoundedZipStream:
+    """File-like wrapper that bounds decompressed bytes read from a ZipExtFile."""
+
+    def __init__(
+        self,
+        stream: Any,
+        member_limit: int,
+        total_remaining: int,
+    ) -> None:
+        self._stream = stream
+        self._member_limit = member_limit
+        self._total_remaining = total_remaining
+        self.bytes_read = 0
+
+    def read(self, size: int = -1) -> bytes:
+        max_allowed = min(
+            self._member_limit - self.bytes_read,
+            self._total_remaining - self.bytes_read,
+        )
+        if size is None or size < 0:
+            chunk: bytes = self._stream.read(max_allowed + 1)
+        else:
+            chunk = self._stream.read(min(size, max_allowed + 1))
+        self.bytes_read += len(chunk)
+        if self.bytes_read > self._member_limit:
+            raise ExtractionError(
+                "Excel workbook exceeds the maximum expanded archive member size "
+                f"of {MAX_EXCEL_ARCHIVE_MEMBER_BYTES} bytes."
+            )
+        if self.bytes_read > self._total_remaining:
+            raise ExtractionError(
+                "Excel workbook exceeds the maximum expanded archive size "
+                f"of {MAX_EXCEL_ARCHIVE_BYTES} bytes."
+            )
+        return chunk
+
+
 def _check_excel_archive(data: bytes) -> None:
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         members = archive.infolist()
+        if len(members) > MAX_EXCEL_ARCHIVE_MEMBERS:
+            raise ExtractionError(
+                f"Excel workbook exceeds the maximum archive member count of {MAX_EXCEL_ARCHIVE_MEMBERS}."
+            )
         if any(member.file_size > MAX_EXCEL_ARCHIVE_MEMBER_BYTES for member in members):
             raise ExtractionError(
                 "Excel workbook exceeds the maximum expanded archive member size "
@@ -116,11 +159,24 @@ def _check_excel_archive(data: bytes) -> None:
                 f"of {MAX_EXCEL_ARCHIVE_BYTES} bytes."
             )
         # openpyxl expands merged ranges before exposing worksheet dimensions.
-        # Validate those ranges on compressed input before allowing it to allocate cells.
+        # Validate those ranges on compressed input before allowing it to allocate cells,
+        # and bound actual decompressed bytes across all members against spoofed headers.
+        total_decompressed = 0
         for member in members:
-            if member.filename.startswith("xl/worksheets/") and member.filename.endswith(".xml"):
-                with archive.open(member) as sheet:
-                    _check_merged_ranges(sheet)
+            with archive.open(member) as raw_member:
+                bounded = _BoundedZipStream(
+                    raw_member,
+                    MAX_EXCEL_ARCHIVE_MEMBER_BYTES,
+                    MAX_EXCEL_ARCHIVE_BYTES - total_decompressed,
+                )
+                if member.filename.startswith("xl/worksheets/") and member.filename.endswith(
+                    ".xml"
+                ):
+                    _check_merged_ranges(bounded)
+                else:
+                    while bounded.read(65536):
+                        pass
+                total_decompressed += bounded.bytes_read
 
 
 def _check_merged_ranges(sheet: Any) -> None:
@@ -161,10 +217,15 @@ class _LazyModule:
 
     def __init__(self, name: str) -> None:
         self._name = name
+        self._module: Any = None
+        self._lock = threading.Lock()
 
     def __getattr__(self, attr: str) -> Any:
-        module = importlib.import_module(self._name)
-        return getattr(module, attr)
+        if self._module is None:
+            with self._lock:
+                if self._module is None:
+                    self._module = importlib.import_module(self._name)
+        return getattr(self._module, attr)
 
 
 HAS_OPENPYXL = importlib.util.find_spec("openpyxl") is not None
@@ -174,6 +235,7 @@ HAS_PDFPLUMBER = importlib.util.find_spec("pdfplumber") is not None
 pdfplumber: Any = _LazyModule("pdfplumber") if HAS_PDFPLUMBER else None
 
 
+@lru_cache(maxsize=1)
 def _pdf_errors() -> tuple[type[BaseException], ...]:
     """Exception types raised by the PDF backend for malformed documents."""
     try:
@@ -217,6 +279,7 @@ except ImportError:
 try:
     from DefFileGenerator.def_gen import Generator as Generator
     from DefFileGenerator.def_gen import peek_generator as peek_generator
+    from DefFileGenerator.io_utils import paths_refer_to_same_file as paths_refer_to_same_file
     from DefFileGenerator.io_utils import staged_text_output as staged_text_output
     from DefFileGenerator.knowledge_miner import (
         infer_action_code as infer_action_code,
@@ -230,6 +293,7 @@ try:
 except ImportError:
     from .def_gen import Generator as Generator
     from .def_gen import peek_generator as peek_generator
+    from .io_utils import paths_refer_to_same_file as paths_refer_to_same_file
     from .io_utils import staged_text_output as staged_text_output
     from .knowledge_miner import (
         infer_action_code as infer_action_code,
@@ -2748,10 +2812,18 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    mapping = {}
+    if args.output and paths_refer_to_same_file(args.input_file, args.output):
+        logging.error("The output file must differ from the source file.")
+        sys.exit(1)
+
+    mapping: dict[str, Any] = {}
     if args.mapping:
         with open(args.mapping, encoding="utf-8") as f:
-            mapping = json.load(f)
+            loaded_mapping = json.load(f)
+        if not isinstance(loaded_mapping, dict):
+            logging.error("Mapping file must contain a JSON object.")
+            sys.exit(1)
+        mapping = loaded_mapping
     extractor = Extractor(mapping)
     ext = os.path.splitext(args.input_file)[1].lower()
     pages = args.pages
@@ -2772,26 +2844,32 @@ def main() -> None:
 
     mapped = list(extractor.map_and_clean(raw, args.address_offset))
 
+    fieldnames = [
+        "Name",
+        "Tag",
+        "RegisterType",
+        "Address",
+        "Type",
+        "Factor",
+        "Offset",
+        "Unit",
+        "Action",
+        "ScaleFactor",
+    ]
+    sanitized_rows = [
+        {key: Generator.sanitize_csv_field(row.get(key, "")) for key in fieldnames}
+        for row in mapped
+    ]
+
     output_context = staged_text_output(args.output) if args.output else nullcontext(sys.stdout)
     with output_context as out:
         writer = csv.DictWriter(
             out,
-            fieldnames=[
-                "Name",
-                "Tag",
-                "RegisterType",
-                "Address",
-                "Type",
-                "Factor",
-                "Offset",
-                "Unit",
-                "Action",
-                "ScaleFactor",
-            ],
+            fieldnames=fieldnames,
             extrasaction="ignore",
         )
         writer.writeheader()
-        writer.writerows(mapped)
+        writer.writerows(sanitized_rows)
 
 
 if __name__ == "__main__":

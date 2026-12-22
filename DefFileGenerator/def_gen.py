@@ -36,9 +36,15 @@ from dataclasses import dataclass, field
 from typing import IO, Any
 
 if __package__:
-    from .io_utils import paths_refer_to_same_file, staged_text_output, version_ledger_path
+    from .io_utils import (
+        _atomic_replace,
+        paths_refer_to_same_file,
+        staged_text_output,
+        version_ledger_path,
+    )
 else:
     from io_utils import (  # type: ignore[import-not-found, no-redef]
+        _atomic_replace,
         paths_refer_to_same_file,
         staged_text_output,
         version_ledger_path,
@@ -58,6 +64,7 @@ MODBUS_INPUT = "4"  # Read-Only 16-bit Input Register (Modbus FC 04)
 MIN_MODBUS_ADDRESS = 0
 MAX_MODBUS_ADDRESS = 65535
 DEFAULT_BITS_REGISTER_WIDTH = 16  # Modbus registers are 16-bit words
+MAX_DOCUMENT_INPUT_BYTES = 128 * 1024 * 1024
 
 # WebdynSunPM Action Permissions (Field 11)
 ACTION_WRITE_ONLY = "1"
@@ -817,6 +824,23 @@ class Generator:
         # Fallback: strip unexpected punctuation and return uppercase
         t = _CLEAN_TYPE_RE.sub("", t)
         return t.upper() if t else "U16"
+
+    @staticmethod
+    def is_canonical_type(dtype: str) -> bool:
+        """Return True only if *dtype* is a canonical WebdynSunPM type code."""
+        if not dtype or not isinstance(dtype, str):
+            return False
+        dtype_upper = dtype.strip().upper()
+        if not dtype_upper:
+            return False
+        if dtype_upper in _VALID_SPECIAL_TYPES:
+            return True
+        if RE_TYPE_NUMERIC.match(dtype_upper):
+            return True
+        str_match = RE_TYPE_STR_CONV.match(dtype_upper)
+        if str_match:
+            return len(str_match[1]) <= 10 and int(str_match[1]) > 0
+        return False
 
     @staticmethod
     def validate_type(dtype: str) -> bool:
@@ -1859,7 +1883,8 @@ class Generator:
                 )
             )
             return True
-        if not self.validate_type(info3_str):
+        type_valid = self.is_canonical_type(info3_str) if strict else self.validate_type(info3_str)
+        if not type_valid:
             msg = f"Line {line_num}: Invalid Type '{info3}'."
             logging.warning(msg)
             issues.append(
@@ -2200,7 +2225,43 @@ class Generator:
             with open(filepath, "rb") as f:
                 header_bytes = f.read(4)
                 if header_bytes.startswith((b"\xff\xfe", b"\xfe\xff")):
+                    if strict:
+                        msg = f"UTF-16 BOM is prohibited in strict mode: {filepath}"
+                        logging.error(msg)
+                        return ValidationReport(
+                            is_valid=False,
+                            register_count=0,
+                            issues=[
+                                ValidationIssue(
+                                    line=0,
+                                    severity="ERROR",
+                                    code="UTF16_BOM",
+                                    field="encoding",
+                                    message=msg,
+                                )
+                            ],
+                            stats={"errors": 1, "warnings": 0, "types": {}, "registers": 0},
+                        )
                     encoding = "utf-16"
+                elif header_bytes.startswith(b"\xef\xbb\xbf"):
+                    if strict:
+                        msg = f"UTF-8 BOM is prohibited in strict mode: {filepath}"
+                        logging.error(msg)
+                        return ValidationReport(
+                            is_valid=False,
+                            register_count=0,
+                            issues=[
+                                ValidationIssue(
+                                    line=0,
+                                    severity="ERROR",
+                                    code="UTF8_BOM",
+                                    field="encoding",
+                                    message=msg,
+                                )
+                            ],
+                            stats={"errors": 1, "warnings": 0, "types": {}, "registers": 0},
+                        )
+                    encoding = "utf-8-sig"
                 elif strict:
                     encoding = "utf-8"
                 else:
@@ -2267,7 +2328,7 @@ class Generator:
 
     @staticmethod
     def write_output_csv(
-        output: str | Any | None,
+        output: str | os.PathLike[str] | Any | None,
         processed_rows: Iterable[dict[str, Any]],
         config: CSVHeaderConfig | GeneratorConfig | str | None = None,
         *args: Any,
@@ -2333,20 +2394,31 @@ class Generator:
             "3": "Holding",
             "4": "Input",
         }
+        is_path_output = isinstance(output, (str, os.PathLike))
+        if isinstance(output, str):
+            output_path_str: str | None = output
+        elif isinstance(output, os.PathLike):
+            output_path_str = os.fsdecode(os.fspath(output))
+        else:
+            output_path_str = None
+
         outfile: Any = None
         temp_path: str | None = None
-        stream_staging = not isinstance(output, str) and validation_strict is not None
-        owns_output = isinstance(output, str) or stream_staging
+        stream_staging = not is_path_output and validation_strict is not None
+        owns_output = is_path_output or stream_staging
         target_stream: Any = sys.stdout if output is None else output
 
         try:
-            if isinstance(output, str):
-                target_path = os.path.abspath(output)
+            if is_path_output:
+                assert output_path_str is not None
+                target_path = os.path.abspath(output_path_str)
                 target_dir = os.path.dirname(target_path)
+                if target_dir:
+                    os.makedirs(target_dir, exist_ok=True)
                 fd, temp_path = tempfile.mkstemp(
                     prefix=f".{os.path.basename(target_path)}.",
                     suffix=".tmp",
-                    dir=target_dir,
+                    dir=target_dir or None,
                 )
                 outfile = os.fdopen(fd, "w", newline="", encoding=encoding_val)
             elif stream_staging:
@@ -2411,12 +2483,13 @@ class Generator:
                     ):
                         logging.error("Output definition failed validation; destination preserved.")
                         return False
-                    if isinstance(output, str):
-                        os.replace(temp_path, os.path.abspath(output))
+                    if is_path_output:
+                        assert output_path_str is not None
+                        _atomic_replace(temp_path, os.path.abspath(output_path_str))
                         temp_path = None
                         from DefFileGenerator.versioning import sync_versioning_for_output
 
-                        sync_versioning_for_output(output)
+                        sync_versioning_for_output(output_path_str)
                     else:
                         with open(temp_path, encoding=encoding_val, newline="") as staged:
                             while chunk := staged.read(65536):
@@ -2644,21 +2717,64 @@ def run_generator(
             if not os.path.exists(config.input_file):
                 logging.error(f"Input file not found: {config.input_file}")
                 return False
+            if os.path.getsize(config.input_file) > MAX_DOCUMENT_INPUT_BYTES:
+                logging.error(
+                    f"Input file exceeds maximum size of {MAX_DOCUMENT_INPUT_BYTES} bytes."
+                )
+                return False
             encoding = "utf-8-sig"
+            total_bytes = 0
             with open(config.input_file, mode="rb") as f:
                 first_chunk = f.read(65536)
+                total_bytes += len(first_chunk)
+                if total_bytes > MAX_DOCUMENT_INPUT_BYTES:
+                    logging.error(
+                        f"Input file exceeds maximum size of {MAX_DOCUMENT_INPUT_BYTES} bytes."
+                    )
+                    return False
                 if first_chunk.startswith((b"\xff\xfe", b"\xfe\xff")):
                     encoding = "utf-16"
+                    chunk = first_chunk
+                    while chunk:
+                        chunk = f.read(65536)
+                        total_bytes += len(chunk)
+                        if total_bytes > MAX_DOCUMENT_INPUT_BYTES:
+                            logging.error(
+                                f"Input file exceeds maximum size of {MAX_DOCUMENT_INPUT_BYTES} bytes."
+                            )
+                            return False
                 else:
+                    if b"\x00" in first_chunk:
+                        logging.error("Input CSV contains prohibited NUL bytes.")
+                        return False
                     decoder = codecs.getincrementaldecoder("utf-8-sig")(errors="strict")
                     try:
                         chunk = first_chunk
                         while chunk:
                             decoder.decode(chunk, final=False)
                             chunk = f.read(65536)
+                            total_bytes += len(chunk)
+                            if total_bytes > MAX_DOCUMENT_INPUT_BYTES:
+                                logging.error(
+                                    f"Input file exceeds maximum size of {MAX_DOCUMENT_INPUT_BYTES} bytes."
+                                )
+                                return False
+                            if b"\x00" in chunk:
+                                logging.error("Input CSV contains prohibited NUL bytes.")
+                                return False
                         decoder.decode(b"", final=True)
                     except UnicodeDecodeError:
                         encoding = "windows-1252"
+                        while chunk := f.read(65536):
+                            total_bytes += len(chunk)
+                            if total_bytes > MAX_DOCUMENT_INPUT_BYTES:
+                                logging.error(
+                                    f"Input file exceeds maximum size of {MAX_DOCUMENT_INPUT_BYTES} bytes."
+                                )
+                                return False
+                            if b"\x00" in chunk:
+                                logging.error("Input CSV contains prohibited NUL bytes.")
+                                return False
 
             with open(config.input_file, encoding=encoding, newline="") as csvfile:
                 snippet = csvfile.read(2048)

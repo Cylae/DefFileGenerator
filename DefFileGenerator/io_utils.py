@@ -84,17 +84,24 @@ def iter_definition_csvs(root: Path, pattern: str = "*.csv") -> list[Path]:
     """List definition CSV files under *root*, traversing subdirectories and skipping ``sources/``."""
     if not root.is_dir():
         return []
+    root_resolved = root.resolve()
     has_sep = "/" in pattern or "\\" in pattern
     results: list[Path] = []
     for dirpath, dirs, files in os.walk(root):
         dirs[:] = sorted(d for d in dirs if d != "sources")
         for fname in sorted(files):
-            if has_sep:
-                candidate = Path(dirpath) / fname
-                if candidate.relative_to(root).match(pattern):
-                    results.append(candidate)
-            elif fnmatch.fnmatch(fname, pattern):
-                results.append(Path(dirpath) / fname)
+            candidate = Path(dirpath) / fname
+            matched = (
+                candidate.relative_to(root).match(pattern)
+                if has_sep
+                else fnmatch.fnmatch(fname, pattern)
+            )
+            if (
+                matched
+                and candidate.is_file()
+                and candidate.resolve().is_relative_to(root_resolved)
+            ):
+                results.append(candidate)
     return sorted(results, key=lambda p: p.as_posix())
 
 
@@ -151,14 +158,14 @@ class OutputPaths:
     """Reserve distinct outputs against source names, links and concurrent jobs."""
 
     def __init__(self, sources: Iterable[Path] = ()) -> None:
-        self._names: set[Path] = set()
+        self._names: set[str] = set()
         self._identities: set[tuple[int, int]] = set()
         self._lock = threading.Lock()
         for path in sources:
             self._record(path, output=False)
 
     def _record(self, path: Path, *, output: bool) -> None:
-        resolved = path.resolve()
+        resolved = os.path.normcase(os.fspath(path.resolve()))
         try:
             info = path.stat()
         except FileNotFoundError:

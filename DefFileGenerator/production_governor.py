@@ -81,18 +81,11 @@ def verify_file_pillars(
             issues.append(f"File '{filename}' is not valid UTF-8: {e}")
 
         if strict_crlf:
-            # Check EVERY line ending strictly: reject bare \n without preceding \r
-            raw_lines = file_bytes.split(b"\n")
-            for line_idx, raw_line in enumerate(
-                raw_lines[:-1]
-            ):  # skip last segment (after final \n)
-                if not raw_line.endswith(b"\r"):
-                    issues.append(
-                        f"File '{filename}' line {line_idx + 1}: bare LF without CR (must use CRLF)"
-                    )
-                    break  # one diagnostic is sufficient
             if b"\r\r\n" in file_bytes:
                 issues.append(f"File '{filename}' contains corrupted double CR (\\r\\r\\n)")
+            remaining = file_bytes.replace(b"\r\n", b"")
+            if b"\r" in remaining or b"\n" in remaining:
+                issues.append(f"File '{filename}': bare CR or LF without CRLF (must use CRLF)")
     except OSError as e:
         issues.append(f"Cannot read file '{filename}': {e}")
         return False, issues
@@ -109,6 +102,8 @@ def verify_file_pillars(
             return False, issues
         if len(header) != 11:
             issues.append(f"Header in '{filename}' has {len(header)} columns instead of 11")
+        elif any(c.strip() for c in header[5:]):
+            issues.append(f"Header in '{filename}' has non-empty reserved columns (columns 6-11)")
         proto_val = header[0].strip()
         if proto_val.lower() in ("modbusrtu", "modbustcp", "modbus_rtu", "modbus_tcp"):
             issues.append(
@@ -140,7 +135,7 @@ def verify_file_pillars(
 
             # Data Type
             dtype = row[3].strip()
-            if not Generator.validate_type(dtype):
+            if not Generator.is_canonical_type(dtype):
                 issues.append(f"Line {idx} in '{filename}': invalid Webdyn data type '{dtype}'")
 
             # Address

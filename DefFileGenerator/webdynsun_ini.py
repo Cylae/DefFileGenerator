@@ -231,6 +231,8 @@ def read_split_metadata(text: str) -> list[dict[str, Any]]:
             elif section == "Modbus_VariablesTables={" and len(fields) == 12:
                 variables.add(fields[1:])
     pairs = []
+    seen_names: set[str] = set()
+    seen_halves: set[str] = set()
     for note in notes:
         try:
             item = json.loads(note)
@@ -255,10 +257,23 @@ def read_split_metadata(text: str) -> list[dict[str, Any]]:
         req = item["request"]
         if (req, item["fc"], "0", str(item["address"]), "4", "1", "2") not in requests:
             continue
+        high_name, low_name = _half_names(item)
+        if (
+            item["name"] in seen_names
+            or high_name in seen_halves
+            or low_name in seen_halves
+            or item["name"] in seen_halves
+            or high_name in seen_names
+            or low_name in seen_names
+        ):
+            continue
         if all(
             (req, name, "5", "2", pos, "", "", "1", "0", "", item["action"]) in variables
-            for name, pos in zip(_half_names(item), ("1", "3"), strict=True)
+            for name, pos in zip((high_name, low_name), ("1", "3"), strict=True)
         ):
+            seen_names.add(item["name"])
+            seen_halves.add(high_name)
+            seen_halves.add(low_name)
             pairs.append(item)
     return pairs
 
