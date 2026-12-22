@@ -25,10 +25,10 @@ sources/
 
 ---
 
-## Archive Summary (390 Indexed Documents)
+## Archive Summary (394 Indexed Documents)
 
-- **Indexed source documents**: `390`
-- **Manufacturers covered**: `73`
+- **Indexed source documents**: `394`
+- **Manufacturers covered**: `77`
 - **Formats**: PDF, XLSX, XLS, CSV, HTML
 - **Integrity**: 100% SHA-256 verified against `MANIFEST.json`
 
@@ -263,6 +263,7 @@ sources/
 | **Kstar** | Protocol | 3_KSG1－250KInverterModbusCommunicationProtocol3.6 | [3_KSG1－250KInverterModbusCommunicationProtocol3.6.pdf](./Kstar/3_KSG1%EF%BC%8D250KInverterModbusCommunicationProtocol3.6.pdf) | Modbus RTU / TCP | *Manufacturer reference* | `e10931717484...` |
 | **Kstar** | Protocol | KSG1_250K inverter MODBUS communication protocol V3.7 standard 20240614 (English) | [KSG1_250K inverter MODBUS communication protocol V3.7 standard 20240614 (English).pdf](./Kstar/KSG1_250K%20inverter%20MODBUS%20communication%20protocol%20V3.7%20standard%2020240614%20%28English%29.pdf) | Modbus RTU / TCP | `INV_Kstar_KIG1-250K_Generic.csv` | `546181135533...` |
 | **Kstar** | Protocol | KSTAR_KSG1－60K Inverter Modbus Communication Protocol | [KSTAR_KSG1－60K Inverter Modbus Communication Protocol.pdf](./Kstar/KSTAR_KSG1%EF%BC%8D60K%20Inverter%20Modbus%20Communication%20Protocol.pdf) | Modbus RTU / TCP | *Manufacturer reference* | `96dd4162f60f...` |
+| **Lambrecht** | Protocol | Lambrecht_uSonic_Modbus_Manual | [Lambrecht_uSonic_Modbus_Manual.pdf](./Lambrecht/Lambrecht_uSonic_Modbus_Manual.pdf) | Modbus RTU / TCP | `SEN_Lambrecht_uSonic_Modbus_Generic.csv` | `d32b7acdb77f...` |
 | **Legrand** | Protocol | F02226EN-00(table de registres) | [F02226EN-00(table de registres).pdf](./Legrand/F02226EN-00%28table%20de%20registres%29.pdf) | Modbus RTU (FC 03, 04) | *Manufacturer reference* | `e3c886875323...` |
 | **Legrand** | Protocol | ModbusTable_EMS_414922-24-25-27_3PN | [ModbusTable_EMS_414922-24-25-27_3PN.pdf](./Legrand/ModbusTable_EMS_414922-24-25-27_3PN.pdf) | Modbus RTU (FC 03, 04) | `MET_Legrand_EMSCX3_Generic.csv`<br>`MET_Legrand_EMS_414922-24-25-27_Generic.csv` | `dfca7a22cf81...` |
 | **Legrand** | Protocol | cs141_modbus -UPS LEGRAND-TRIMOD_webdyn | [cs141_modbus -UPS LEGRAND-TRIMOD_webdyn.pdf](./Legrand/cs141_modbus%20-UPS%20LEGRAND-TRIMOD_webdyn.pdf) | Modbus RTU (FC 03, 04) | `INV_Legrand_Trimod_Generic.csv` | `45be8954cf91...` |
@@ -278,10 +279,12 @@ sources/
 | **Lettel** | Protocol | mcx2_table_modbus_fr | [mcx2_table_modbus_fr.pdf](./Lettel/mcx2_table_modbus_fr.pdf) | Modbus RTU / TCP | `MET_Lettel_MCX2_Generic.csv` | `8f636d57c284...` |
 | **Lettel** | Protocol | mcx4-34v_table_modbus_en | [mcx4-34v_table_modbus_en.pdf](./Lettel/mcx4-34v_table_modbus_en.pdf) | Modbus RTU / TCP | `MET_Lettel_MCX4-34V_Generic.csv`<br>`MET_Lettel_MCX4-34_Generic.csv` | `694c4b619ae9...` |
 | **Lettel** | Protocol | mcx4-34v_table_modbus_fr | [mcx4-34v_table_modbus_fr.pdf](./Lettel/mcx4-34v_table_modbus_fr.pdf) | Modbus RTU / TCP | `MET_Lettel_MCX4-34V_Generic.csv`<br>`MET_Lettel_MCX4-34_Generic.csv` | `59fb6837e9ff...` |
+| **Lovato** | Protocol | Lovato_DMG_Series_Modbus_I317 | [Lovato_DMG_Series_Modbus_I317.pdf](./Lovato/Lovato_DMG_Series_Modbus_I317.pdf) | Modbus RTU / TCP | `MET_Lovato_DMG_Series_Generic.csv` | `08fcb9a2d473...` |
 | **Lufft** | Protocol | Lufft_WS200_WS600_UMB_Operating_Manual_EN | [Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf](./Lufft/Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf) | Modbus RTU / TCP | `MET_Lufft_WS600_Generic.csv`<br>`SEN_Lufft_WS501_UMB_Generic.csv` | `43f8504f7601...` |
 | **Lufft** | Protocol | Manual_WS10_FR | [Manual_WS10_FR.pdf](./Lufft/Manual_WS10_FR.pdf) | Modbus RTU / TCP | `SEN_Lufft_WS10_Generic.csv` | `4bc233e2f52a...` |
 | **MarsRenewable** | Protocol | MarsLocalController_IO List_ModbusTCP_V7.0 | [MarsLocalController_IO List_ModbusTCP_V7.0.xlsx](./MarsRenewable/MarsLocalController_IO%20List_ModbusTCP_V7.0.xlsx) | Modbus TCP (FC 03, 04, 06, 16) | *Manufacturer reference* | `a76046303553...` |
 | **MeierNT** | Protocol | ADL-SR_ModBus-Registers_Customer_EN | [ADL-SR_ModBus-Registers_Customer_EN.pdf](./MeierNT/ADL-SR_ModBus-Registers_Customer_EN.pdf) | Modbus RTU / TCP | `SEN_MeierNT_ADL-SR_Generic.csv`<br>`SEN_MeierNT_MEIER_ADL-SR_Generic.csv` | `ac5d5e2661e7...` |
+| **Moxa** | Protocol | Moxa_ioLogik_E1200_User_Manual | [Moxa_ioLogik_E1200_User_Manual.pdf](./Moxa/Moxa_ioLogik_E1200_User_Manual.pdf) | Modbus RTU / TCP | `OTH_Moxa_ioLogik_E1242_Generic.csv` | `eb88ec09f6ed...` |
 | **PDL** | Protocol | Elite_440_Modbus_Mapping | [Elite_440_Modbus_Mapping.xlsx](./PDL/Elite_440_Modbus_Mapping.xlsx) | Modbus RTU / TCP | `MET_PDL_Elite440_Generic.csv` | `ed3b14d783a9...` |
 | **PQPlus** | Protocol | 14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96 | [14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv](./PQPlus/14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv) | Modbus RTU / TCP | `MET_PQPlus_UMD96_Generic.csv` | `e20ce8c45940...` |
 | **PQPlus** | Protocol | pqplus-com-protokoll-modbus_3_0 | [pqplus-com-protokoll-modbus_3_0.pdf](./PQPlus/pqplus-com-protokoll-modbus_3_0.pdf) | Modbus RTU / TCP | *Manufacturer reference* | `766db730562d...` |
@@ -413,6 +416,7 @@ sources/
 | **Sungrow** | Protocol | TI_20251013_LC300_Modbus Communication Protocol_V8_EN | [TI_20251013_LC300_Modbus Communication Protocol_V8_EN.xlsx](./Sungrow/TI_20251013_LC300_Modbus%20Communication%20Protocol_V8_EN.xlsx) | Modbus RTU / TCP (FC 03, 04, 06, 16) | `BAT_Sungrow_LC3000_Generic.csv`<br>`COM_Sungrow_LC300_Generic.csv`<br>`COM_Sungrow_TI_20251013_Generic.csv` | `0dce73521533...` |
 | **Sungrow** | Protocol | Value work state alarms | [Value work state alarms.xlsx](./Sungrow/Value%20work%20state%20alarms.xlsx) | Modbus RTU / TCP (FC 03, 04, 06, 16) | `INV_Sungrow_WORK_MODBUS_Generic.csv` | `c91918dcfaef...` |
 | **Tbox** | Protocol | Acero_Dondish_SCADA_Gateway_Modbus_Registers | [Acero_Dondish_SCADA_Gateway_Modbus_Registers.xlsx](./Tbox/Acero_Dondish_SCADA_Gateway_Modbus_Registers.xlsx) | Modbus RTU / TCP | `COM_Tbox_Acero_SCADA_Generic.csv` | `c4abe9f537a2...` |
+| **Teltonika** | Protocol | Teltonika_RUTX11_Monitoring_via_Modbus | [Teltonika_RUTX11_Monitoring_via_Modbus.html](./Teltonika/Teltonika_RUTX11_Monitoring_via_Modbus.html) | Modbus RTU / TCP | `COM_Teltonika_RUTX11_Generic.csv` | `04153dc7a803...` |
 | **Ticmaster** | Protocol | Copie de TicMaster-Mapping - FW41.39+ (006) | [Copie de TicMaster-Mapping - FW41.39+ (006).xlsx](./Ticmaster/Copie%20de%20TicMaster-Mapping%20-%20FW41.39%2B%20%28006%29.xlsx) | Modbus RTU / TCP | `OTH_Ticmaster_Mapping_-_Generic.csv` | `fad4ab8c3e31...` |
 | **Ticmaster** | Protocol | TicMaster-Mapping - FW41.48+ | [TicMaster-Mapping - FW41.48+.xlsx](./Ticmaster/TicMaster-Mapping%20-%20FW41.48%2B.xlsx) | Modbus RTU / TCP | `OTH_Ticmaster_Mapping_-_Generic.csv` | `1a5251868221...` |
 | **Ticmaster** | Protocol | TicMaster-Mapping - FW41.60 | [TicMaster-Mapping - FW41.60.xlsx](./Ticmaster/TicMaster-Mapping%20-%20FW41.60.xlsx) | Modbus RTU / TCP | `OTH_Ticmaster_Mapping_-_Generic.csv` | `b6e4c872b000...` |

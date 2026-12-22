@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Lambrecht",
+  "range": "uSonic_Modbus",
+  "updated_at": "2026-12-22T11:10:44+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/SEN_Lambrecht_uSonic_Modbus_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Lambrecht_uSonic_Modbus_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "8e1c6ca9b8645e01085f81f6edf369ea342c0c6b0358a0accb75b4dafb4ee1e3",
+      "size_bytes": 887,
+      "register_count": 11,
+      "updated_at": "2026-12-22T11:10:44+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8e1c6ca9b8645e01085f81f6edf369ea342c0c6b0358a0accb75b4dafb4ee1e3",
+          "size_bytes": 887,
+          "register_count": 11,
+          "updated_at": "2026-12-22T11:10:44+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/SEN_Lambrecht_uSonic_Modbus_Generic.ini": {
+      "file": "WebdynSun/SEN_Lambrecht_uSonic_Modbus_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "0d9873cd65861dc6855c89f68e3d4cfb973315d81599a76162ddb21bea6d6a0c",
+      "size_bytes": 916,
+      "register_count": 11,
+      "updated_at": "2026-12-22T11:10:44+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0d9873cd65861dc6855c89f68e3d4cfb973315d81599a76162ddb21bea6d6a0c",
+          "size_bytes": 916,
+          "register_count": 11,
+          "updated_at": "2026-12-22T11:10:44+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

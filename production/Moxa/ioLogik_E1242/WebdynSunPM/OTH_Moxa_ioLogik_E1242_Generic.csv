@@ -1,0 +1,30 @@
+Modbus;Other;Moxa;ioLogik E1242;;;;;;;
+1;2;0;U16;;DI-00 Status;di00_status;1.000000;0.000000;;4
+2;2;1;U16;;DI-01 Status;di01_status;1.000000;0.000000;;4
+3;2;2;U16;;DI-02 Status;di02_status;1.000000;0.000000;;4
+4;2;3;U16;;DI-03 Status;di03_status;1.000000;0.000000;;4
+5;2;4;U16;;DI-04 Status;di04_status;1.000000;0.000000;;4
+6;2;5;U16;;DI-05 Status;di05_status;1.000000;0.000000;;4
+7;2;6;U16;;DI-06 Status;di06_status;1.000000;0.000000;;4
+8;2;7;U16;;DI-07 Status;di07_status;1.000000;0.000000;;4
+9;1;0;U16;;DO-00 Status;do00_status;1.000000;0.000000;;1
+10;1;1;U16;;DO-01 Status;do01_status;1.000000;0.000000;;1
+11;1;2;U16;;DO-02 Status;do02_status;1.000000;0.000000;;1
+12;1;3;U16;;DO-03 Status;do03_status;1.000000;0.000000;;1
+13;4;512;U16;;AI-00 Raw Value;ai00_raw_value;1.000000;0.000000;;4
+14;4;513;U16;;AI-01 Raw Value;ai01_raw_value;1.000000;0.000000;;4
+15;4;514;U16;;AI-02 Raw Value;ai02_raw_value;1.000000;0.000000;;4
+16;4;515;U16;;AI-03 Raw Value;ai03_raw_value;1.000000;0.000000;;4
+17;4;520;F32_W;;AI-00 Scaled Value;ai00_scaled_value;1.000000;0.000000;;4
+18;4;522;F32_W;;AI-01 Scaled Value;ai01_scaled_value;1.000000;0.000000;;4
+19;4;524;F32_W;;AI-02 Scaled Value;ai02_scaled_value;1.000000;0.000000;;4
+20;4;526;F32_W;;AI-03 Scaled Value;ai03_scaled_value;1.000000;0.000000;;4
+21;4;576;U16;;AI-00 Status;ai00_status;1.000000;0.000000;;9
+22;4;577;U16;;AI-01 Status;ai01_status;1.000000;0.000000;;9
+23;4;578;U16;;AI-02 Status;ai02_status;1.000000;0.000000;;9
+24;4;579;U16;;AI-03 Status;ai03_status;1.000000;0.000000;;9
+25;4;5000_20;STRING;;Model Name;MODEL;1.000000;0.000000;;4
+26;4;5020;U32;;Device Uptime;device_uptime;1.000000;0.000000;s;4
+27;4;5024;MAC;;LAN MAC Address;lan_mac_address;1.000000;0.000000;;4
+28;4;5027;IP;;LAN IP Address;lan_ip_address;1.000000;0.000000;;4
+29;4;5040_60;STRING;;Device Name;device_name;1.000000;0.000000;;4

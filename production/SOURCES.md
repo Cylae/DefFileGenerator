@@ -647,6 +647,18 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## Lambrecht
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-LAM-001` | Protocol | **Lambrecht_uSonic_Modbus_Manual** | [Lambrecht_uSonic_Modbus_Manual.pdf](../sources/Lambrecht/Lambrecht_uSonic_Modbus_Manual.pdf) | `PDF` | [`SEN_Lambrecht_uSonic_Modbus_Generic.csv`](./Lambrecht/uSonic_Modbus/WebdynSunPM/SEN_Lambrecht_uSonic_Modbus_Generic.csv) | `d32b7acdb77f9a52...` |
+
+---
+
 ## Legrand
 - **Standard Protocol**: Modbus RTU (FC 03, 04)
 - **Baudrate & Framing**: 19200 bps | 8 data bits, None/Even parity, 1 stop bit
@@ -684,6 +696,18 @@ Every production definition follows the five Apollo quality standards:
 
 ---
 
+## Lovato
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-LOV-001` | Protocol | **Lovato_DMG_Series_Modbus_I317** | [Lovato_DMG_Series_Modbus_I317.pdf](../sources/Lovato/Lovato_DMG_Series_Modbus_I317.pdf) | `PDF` | [`MET_Lovato_DMG_Series_Generic.csv`](./Lovato/DMG_Series/WebdynSunPM/MET_Lovato_DMG_Series_Generic.csv) | `08fcb9a2d4737647...` |
+
+---
+
 ## Lufft
 - **Standard Protocol**: Modbus RTU / TCP
 - **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
@@ -718,6 +742,18 @@ Every production definition follows the five Apollo quality standards:
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-MEI-001` | Protocol | **ADL-SR_ModBus-Registers_Customer_EN** | [ADL-SR_ModBus-Registers_Customer_EN.pdf](../sources/MeierNT/ADL-SR_ModBus-Registers_Customer_EN.pdf) | `PDF` | [`SEN_MeierNT_ADL-SR_Generic.csv`](./MeierNT/ADL-SR/WebdynSunPM/SEN_MeierNT_ADL-SR_Generic.csv)<br>[`SEN_MeierNT_MEIER_ADL-SR_Generic.csv`](./MeierNT/MEIER_ADL-SR/WebdynSunPM/SEN_MeierNT_MEIER_ADL-SR_Generic.csv) | `ac5d5e2661e73065...` |
+
+---
+
+## Moxa
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-MOX-001` | Protocol | **Moxa_ioLogik_E1200_User_Manual** | [Moxa_ioLogik_E1200_User_Manual.pdf](../sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf) | `PDF` | [`OTH_Moxa_ioLogik_E1242_Generic.csv`](./Moxa/ioLogik_E1242/WebdynSunPM/OTH_Moxa_ioLogik_E1242_Generic.csv) | `eb88ec09f6ed7a74...` |
 
 ---
 
@@ -1102,6 +1138,18 @@ Every production definition follows the five Apollo quality standards:
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-TBO-001` | Protocol | **Acero_Dondish_SCADA_Gateway_Modbus_Registers** | [Acero_Dondish_SCADA_Gateway_Modbus_Registers.xlsx](../sources/Tbox/Acero_Dondish_SCADA_Gateway_Modbus_Registers.xlsx) | `XLSX` | [`COM_Tbox_Acero_SCADA_Generic.csv`](./Tbox/Acero_SCADA/WebdynSunPM/COM_Tbox_Acero_SCADA_Generic.csv) | `c4abe9f537a2bef0...` |
+
+---
+
+## Teltonika
+- **Standard Protocol**: Modbus RTU / TCP
+- **Baudrate & Framing**: 9600 bps | 8 data bits, None parity, 1 stop bit
+- **Addressing & Endianness**: 0-based / 1-based | Word Order: Big-Endian
+- **Indexed Documents**: `1` source(s)
+
+| Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
+|---|---|---|---|:---:|---|:---:|
+| `SRC-TEL-001` | Protocol | **Teltonika_RUTX11_Monitoring_via_Modbus** | [Teltonika_RUTX11_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUTX11_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUTX11_Generic.csv`](./Teltonika/RUTX11/WebdynSunPM/COM_Teltonika_RUTX11_Generic.csv) | `04153dc7a8033c5c...` |
 
 ---
 

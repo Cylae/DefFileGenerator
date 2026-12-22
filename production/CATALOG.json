@@ -1,14 +1,14 @@
 {
-  "total_files": 651,
+  "total_files": 655,
   "prefixes": {
     "BAT": 24,
-    "COM": 18,
+    "COM": 19,
     "INV": 312,
-    "MET": 157,
-    "OTH": 93,
-    "SEN": 47
+    "MET": 158,
+    "OTH": 94,
+    "SEN": 48
   },
-  "manufacturers_count": 148,
+  "manufacturers_count": 152,
   "manufacturers": {
     "Schneider": 32,
     "ABB": 31,
@@ -126,8 +126,11 @@
     "Intelec": 1,
     "KEBA": 1,
     "Lacecal": 1,
+    "Lambrecht": 1,
+    "Lovato": 1,
     "Maximet": 1,
     "Monichek": 1,
+    "Moxa": 1,
     "Nidec": 1,
     "OG": 1,
     "Panasonic": 1,
@@ -148,6 +151,7 @@
     "SRegeltechnik": 1,
     "Tata": 1,
     "Tbox": 1,
+    "Teltonika": 1,
     "Termasgard": 1,
     "Thermokon": 1,
     "TMEIC": 1,
@@ -3365,6 +3369,15 @@
       "size_bytes": 6390
     },
     {
+      "filename": "SEN_Lambrecht_uSonic_Modbus_Generic.csv",
+      "path": "Lambrecht/uSonic_Modbus/WebdynSunPM/SEN_Lambrecht_uSonic_Modbus_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Lambrecht",
+      "model": "uSonic_Modbus",
+      "registers": 11,
+      "size_bytes": 887
+    },
+    {
       "filename": "INV_Legrand_Trimod_Generic.csv",
       "path": "Legrand/Trimod/WebdynSunPM/INV_Legrand_Trimod_Generic.csv",
       "prefix": "INV",
@@ -3554,6 +3567,15 @@
       "size_bytes": 23983
     },
     {
+      "filename": "MET_Lovato_DMG_Series_Generic.csv",
+      "path": "Lovato/DMG_Series/WebdynSunPM/MET_Lovato_DMG_Series_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Lovato",
+      "model": "DMG_Series",
+      "registers": 35,
+      "size_bytes": 2304
+    },
+    {
       "filename": "SEN_LSI_DPA870_873_Generic.csv",
       "path": "LSI/DPA870_873/WebdynSunPM/SEN_LSI_DPA870_873_Generic.csv",
       "prefix": "SEN",
@@ -3732,6 +3754,15 @@
       "model": "CombinerBox",
       "registers": 524,
       "size_bytes": 38545
+    },
+    {
+      "filename": "OTH_Moxa_ioLogik_E1242_Generic.csv",
+      "path": "Moxa/ioLogik_E1242/WebdynSunPM/OTH_Moxa_ioLogik_E1242_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1242",
+      "registers": 29,
+      "size_bytes": 1879
     },
     {
       "filename": "INV_Nidec_Solargate_Generic.csv",
@@ -5667,6 +5698,15 @@
       "model": "Acero_SCADA",
       "registers": 359,
       "size_bytes": 35608
+    },
+    {
+      "filename": "COM_Teltonika_RUTX11_Generic.csv",
+      "path": "Teltonika/RUTX11/WebdynSunPM/COM_Teltonika_RUTX11_Generic.csv",
+      "prefix": "COM",
+      "manufacturer": "Teltonika",
+      "model": "RUTX11",
+      "registers": 17,
+      "size_bytes": 1439
     },
     {
       "filename": "SEN_Termasgard_RTM1_Generic.csv",
@@ -9226,6 +9266,15 @@
       "size_bytes": 6390
     },
     {
+      "filename": "SEN_Lambrecht_uSonic_Modbus_Generic.csv",
+      "path": "Lambrecht/uSonic_Modbus/WebdynSunPM/SEN_Lambrecht_uSonic_Modbus_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Lambrecht",
+      "model": "uSonic_Modbus",
+      "registers": 11,
+      "size_bytes": 887
+    },
+    {
       "filename": "INV_Legrand_Trimod_Generic.csv",
       "path": "Legrand/Trimod/WebdynSunPM/INV_Legrand_Trimod_Generic.csv",
       "prefix": "INV",
@@ -9415,6 +9464,15 @@
       "size_bytes": 23983
     },
     {
+      "filename": "MET_Lovato_DMG_Series_Generic.csv",
+      "path": "Lovato/DMG_Series/WebdynSunPM/MET_Lovato_DMG_Series_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Lovato",
+      "model": "DMG_Series",
+      "registers": 35,
+      "size_bytes": 2304
+    },
+    {
       "filename": "SEN_LSI_DPA870_873_Generic.csv",
       "path": "LSI/DPA870_873/WebdynSunPM/SEN_LSI_DPA870_873_Generic.csv",
       "prefix": "SEN",
@@ -9593,6 +9651,15 @@
       "model": "CombinerBox",
       "registers": 524,
       "size_bytes": 38545
+    },
+    {
+      "filename": "OTH_Moxa_ioLogik_E1242_Generic.csv",
+      "path": "Moxa/ioLogik_E1242/WebdynSunPM/OTH_Moxa_ioLogik_E1242_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1242",
+      "registers": 29,
+      "size_bytes": 1879
     },
     {
       "filename": "INV_Nidec_Solargate_Generic.csv",
@@ -11528,6 +11595,15 @@
       "model": "Acero_SCADA",
       "registers": 359,
       "size_bytes": 35608
+    },
+    {
+      "filename": "COM_Teltonika_RUTX11_Generic.csv",
+      "path": "Teltonika/RUTX11/WebdynSunPM/COM_Teltonika_RUTX11_Generic.csv",
+      "prefix": "COM",
+      "manufacturer": "Teltonika",
+      "model": "RUTX11",
+      "registers": 17,
+      "size_bytes": 1439
     },
     {
       "filename": "SEN_Termasgard_RTM1_Generic.csv",

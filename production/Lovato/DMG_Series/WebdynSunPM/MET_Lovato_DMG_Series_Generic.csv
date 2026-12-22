@@ -1,0 +1,36 @@
+Modbus;Meter;Lovato;DMG Series;;;;;;;
+1;4;1;U32;;L1 Phase Voltage;U_AC_1;0.010000;0.000000;V;4
+2;4;3;U32;;L2 Phase Voltage;U_AC_2;0.010000;0.000000;V;4
+3;4;5;U32;;L3 Phase Voltage;U_AC_3;0.010000;0.000000;V;4
+4;4;7;U32;;L1 Current;I_AC_1;0.000100;0.000000;A;4
+5;4;9;U32;;L2 Current;I_AC_2;0.000100;0.000000;A;4
+6;4;11;U32;;L3 Current;I_AC_3;0.000100;0.000000;A;4
+7;4;13;U32;;L1-L2 Voltage;U_AC_L1L2;0.010000;0.000000;V;4
+8;4;15;U32;;L2-L3 Voltage;U_AC_L2L3;0.010000;0.000000;V;4
+9;4;17;U32;;L3-L1 Voltage;U_AC_L3L1;0.010000;0.000000;V;4
+10;4;19;I32;;L1 Active Power;P_AC_1;0.010000;0.000000;W;4
+11;4;21;I32;;L2 Active Power;P_AC_2;0.010000;0.000000;W;4
+12;4;23;I32;;L3 Active Power;P_AC_3;0.010000;0.000000;W;4
+13;4;25;I32;;L1 Reactive Power;Q_AC_1;0.010000;0.000000;var;4
+14;4;27;I32;;L2 Reactive Power;Q_AC_2;0.010000;0.000000;var;4
+15;4;29;I32;;L3 Reactive Power;Q_AC_3;0.010000;0.000000;var;4
+16;4;31;U32;;L1 Apparent Power;S_AC_1;0.010000;0.000000;VA;4
+17;4;33;U32;;L2 Apparent Power;S_AC_2;0.010000;0.000000;VA;4
+18;4;35;U32;;L3 Apparent Power;S_AC_3;0.010000;0.000000;VA;4
+19;4;37;I32;;L1 Power Factor;PF_1;0.000100;0.000000;;4
+20;4;39;I32;;L2 Power Factor;PF_2;0.000100;0.000000;;4
+21;4;41;I32;;L3 Power Factor;PF_3;0.000100;0.000000;;4
+22;4;49;U32;;Frequency;FREQ;0.001000;0.000000;Hz;4
+23;4;51;U32;;Equivalent Phase Voltage;U_AC;0.010000;0.000000;V;4
+24;4;55;U32;;Equivalent Current;I_AC;0.000100;0.000000;A;4
+25;4;57;I32;;Equivalent Active Power;P_AC;0.010000;0.000000;W;4
+26;4;59;I32;;Equivalent Reactive Power;Q_AC;0.010000;0.000000;var;4
+27;4;61;U32;;Equivalent Apparent Power;S_AC;0.010000;0.000000;VA;4
+28;4;63;I32;;Equivalent Power Factor;PF;0.000100;0.000000;;4
+29;4;71;U32;;Neutral Current;neutral_current;0.000100;0.000000;A;4
+30;4;6687;U32;;Total Imported Active Energy;E_IMP;0.010000;0.000000;kWh;4
+31;4;6689;U32;;Total Exported Active Energy;E_EXP;0.010000;0.000000;kWh;4
+32;4;6691;U32;;Total Imported Reactive Energy;total_imported_reactive_energy;0.010000;0.000000;kvarh;4
+33;4;6693;U32;;Total Exported Reactive Energy;total_exported_reactive_energy;0.010000;0.000000;kvarh;4
+34;4;6695;U32;;Total Apparent Energy;total_apparent_energy;0.010000;0.000000;kVAh;4
+35;4;6943;U64;;Total Imported Active Energy (64-bit);E_TOT;0.010000;0.000000;kWh;4

@@ -1,0 +1,12 @@
+Modbus;Sensor;Lambrecht;u[sonic] Modbus;;;;;;;
+1;4;30001;I16;;Wind speed;WIND_SPEED;0.100000;0.000000;m/s;4
+2;4;30002;I16;;Wind speed average;wind_speed_average;0.100000;0.000000;m/s;4
+3;4;30003;I16;;Wind speed maximum;wind_speed_maximum;0.100000;0.000000;m/s;4
+4;4;30004;I16;;Wind speed minimum;wind_speed_minimum;0.100000;0.000000;m/s;4
+5;4;30201;I16;;Wind direction;WIND_DIR;0.100000;0.000000;deg;4
+6;4;30202;I16;;Wind direction average;wind_direction_average;0.100000;0.000000;deg;4
+7;4;30203;I16;;Wind direction maximum;wind_direction_maximum;0.100000;0.000000;deg;4
+8;4;30204;I16;;Wind direction minimum;wind_direction_minimum;0.100000;0.000000;deg;4
+9;3;40050_16;STRING;;Device identification number;MODEL;1.000000;0.000000;;4
+10;3;40100_12;STRING;;Serial number;SERIAL;1.000000;0.000000;;4
+11;3;40150_26;STRING;;Firmware version;firmware_version;1.000000;0.000000;;4

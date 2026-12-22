@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Lovato",
+  "range": "DMG_Series",
+  "updated_at": "2026-12-22T11:10:44+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/MET_Lovato_DMG_Series_Generic.csv": {
+      "file": "WebdynSunPM/MET_Lovato_DMG_Series_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "20e27d216f42dcc3ded6783497b09821a843291fc344e44a00ca7a67c00305f5",
+      "size_bytes": 2304,
+      "register_count": 35,
+      "updated_at": "2026-12-22T11:10:44+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "20e27d216f42dcc3ded6783497b09821a843291fc344e44a00ca7a67c00305f5",
+          "size_bytes": 2304,
+          "register_count": 35,
+          "updated_at": "2026-12-22T11:10:44+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/MET_Lovato_DMG_Series_Generic.ini": {
+      "file": "WebdynSun/MET_Lovato_DMG_Series_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5550afa65bf21da0f19d735b3c27e44aa78423313c7d2346b70759c13e0536a9",
+      "size_bytes": 2105,
+      "register_count": 34,
+      "updated_at": "2026-12-22T11:10:44+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5550afa65bf21da0f19d735b3c27e44aa78423313c7d2346b70759c13e0536a9",
+          "size_bytes": 2105,
+          "register_count": 34,
+          "updated_at": "2026-12-22T11:10:44+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

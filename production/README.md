@@ -2,18 +2,18 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **651 definition files** (`WebdynSunPM/*.csv`), **651 `.ini` companions** (`WebdynSun/*.ini`), across **148 manufacturers**.
+Contains **655 definition files** (`WebdynSunPM/*.csv`), **655 `.ini` companions** (`WebdynSun/*.ini`), across **152 manufacturers**.
 
 ## Prefix Breakdown
 
 | Prefix | Category | Files | Registers | Active Tags |
 |---|---|---:|---:|---:|
 | `BAT_` | Battery | 24 | 12,558 | 2,592 |
-| `COM_` | Logger / Gateway | 18 | 10,751 | 2,134 |
+| `COM_` | Logger / Gateway | 19 | 10,768 | 2,151 |
 | `INV_` | Inverter | 312 | 98,668 | 11,980 |
-| `MET_` | Meter | 157 | 26,139 | 2,870 |
-| `OTH_` | Other / IO | 93 | 36,384 | 2,411 |
-| `SEN_` | Sensor | 47 | 1,301 | 134 |
+| `MET_` | Meter | 158 | 26,174 | 2,905 |
+| `OTH_` | Other / IO | 94 | 36,413 | 2,440 |
+| `SEN_` | Sensor | 48 | 1,312 | 145 |
 
 ## Manufacturers Inventory
 
@@ -96,14 +96,17 @@ Contains **651 definition files** (`WebdynSunPM/*.csv`), **651 `.ini` companions
 | [`Kstar`](./Kstar/) | 6 | 6 | 6 | 806 | 113 |
 | [`LSI`](./LSI/) | 2 | 2 | 2 | 90 | 1 |
 | [`Lacecal`](./Lacecal/) | 1 | 1 | 1 | 134 | 0 |
+| [`Lambrecht`](./Lambrecht/) | 1 | 1 | 1 | 11 | 11 |
 | [`Legrand`](./Legrand/) | 11 | 11 | 11 | 1,946 | 181 |
 | [`Lettel`](./Lettel/) | 10 | 10 | 10 | 2,185 | 219 |
+| [`Lovato`](./Lovato/) | 1 | 1 | 1 | 35 | 35 |
 | [`Lufft`](./Lufft/) | 3 | 3 | 3 | 119 | 11 |
 | [`MCI`](./MCI/) | 3 | 3 | 3 | 155 | 46 |
 | [`MarsRenewable`](./MarsRenewable/) | 8 | 8 | 8 | 395 | 147 |
 | [`Maximet`](./Maximet/) | 1 | 1 | 1 | 22 | 11 |
 | [`MeierNT`](./MeierNT/) | 2 | 2 | 2 | 47 | 5 |
 | [`Monichek`](./Monichek/) | 1 | 1 | 1 | 524 | 56 |
+| [`Moxa`](./Moxa/) | 1 | 1 | 1 | 29 | 29 |
 | [`Nidec`](./Nidec/) | 1 | 1 | 1 | 73 | 12 |
 | [`OG`](./OG/) | 1 | 1 | 1 | 96 | 14 |
 | [`PDL`](./PDL/) | 1 | 1 | 1 | 428 | 428 |
@@ -149,6 +152,7 @@ Contains **651 definition files** (`WebdynSunPM/*.csv`), **651 `.ini` companions
 | [`TMEIC`](./TMEIC/) | 1 | 1 | 1 | 59 | 31 |
 | [`Tata`](./Tata/) | 1 | 1 | 1 | 20 | 2 |
 | [`Tbox`](./Tbox/) | 1 | 1 | 1 | 359 | 359 |
+| [`Teltonika`](./Teltonika/) | 1 | 1 | 1 | 17 | 17 |
 | [`Termasgard`](./Termasgard/) | 1 | 1 | 1 | 5 | 0 |
 | [`Thermokon`](./Thermokon/) | 1 | 1 | 1 | 132 | 4 |
 | [`Thies`](./Thies/) | 2 | 2 | 2 | 203 | 11 |
@@ -215,11 +219,14 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **KippZonen** | Protocol | `9` | `26` |
 | **Kostal** | Protocol | `7` | `13` |
 | **Kstar** | Protocol | `3` | `1` |
+| **Lambrecht** | Protocol | `1` | `1` |
 | **Legrand** | Protocol | `4` | `4` |
 | **Lettel** | Protocol | `11` | `23` |
+| **Lovato** | Protocol | `1` | `1` |
 | **Lufft** | Protocol | `2` | `3` |
 | **MarsRenewable** | Protocol | `1` | `0` |
 | **MeierNT** | Protocol | `1` | `2` |
+| **Moxa** | Protocol | `1` | `1` |
 | **PDL** | Protocol | `1` | `1` |
 | **PQPlus** | Protocol | `2` | `1` |
 | **Panasonic** | Protocol | `1` | `1` |
@@ -243,6 +250,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Solplanet** | Protocol, Telemetry | `11` | `3` |
 | **Sungrow** | Protocol | `8` | `10` |
 | **Tbox** | Protocol | `1` | `1` |
+| **Teltonika** | Protocol | `1` | `1` |
 | **Ticmaster** | Protocol | `4` | `4` |
 | **Vaisala** | Protocol | `1` | `1` |
 | **Vectron** | Protocol | `1` | `0` |

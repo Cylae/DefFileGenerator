@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Teltonika",
+  "range": "RUTX11",
+  "updated_at": "2026-12-22T11:10:44+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/COM_Teltonika_RUTX11_Generic.csv": {
+      "file": "WebdynSunPM/COM_Teltonika_RUTX11_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "ae85bd767345c4d04d3e75e1caa3ee1ad5592f5d43d8f2380f40783059be700c",
+      "size_bytes": 1439,
+      "register_count": 17,
+      "updated_at": "2026-12-22T11:10:44+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ae85bd767345c4d04d3e75e1caa3ee1ad5592f5d43d8f2380f40783059be700c",
+          "size_bytes": 1439,
+          "register_count": 17,
+          "updated_at": "2026-12-22T11:10:44+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/COM_Teltonika_RUTX11_Generic.ini": {
+      "file": "WebdynSun/COM_Teltonika_RUTX11_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "fe69fd9e0a2edef9695166c4a2ffb366391a435c5990fddc269c69cf129baab2",
+      "size_bytes": 1345,
+      "register_count": 17,
+      "updated_at": "2026-12-22T11:10:44+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "fe69fd9e0a2edef9695166c4a2ffb366391a435c5990fddc269c69cf129baab2",
+          "size_bytes": 1345,
+          "register_count": 17,
+          "updated_at": "2026-12-22T11:10:44+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}

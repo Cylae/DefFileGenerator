@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T11:08:46.378896+00:00",
-  "total_documents": 390,
-  "total_manufacturers": 73,
+  "last_updated": "2026-12-22T11:10:49.879960+00:00",
+  "total_documents": 394,
+  "total_manufacturers": 77,
   "documents": [
     {
       "document_id": "SRC-ABB-001",
@@ -5922,6 +5922,32 @@
       "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
+      "document_id": "SRC-LAM-001",
+      "manufacturer": "Lambrecht",
+      "category": "Protocol",
+      "range_or_family": "Lambrecht_uSonic_Modbus_Manual",
+      "title": "Lambrecht uSonic Modbus Manual",
+      "filename": "Lambrecht_uSonic_Modbus_Manual.pdf",
+      "relative_path": "sources/Lambrecht/Lambrecht_uSonic_Modbus_Manual.pdf",
+      "file_format": "PDF",
+      "size_bytes": 2554532,
+      "sha256": "d32b7acdb77f9a526a34acad5d509b7bfed93205148354ea4d851a79405f596d",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Lambrecht uSonic Modbus Manual"
+      ],
+      "definitions_generated": [
+        "SEN_Lambrecht_uSonic_Modbus_Generic.csv"
+      ],
+      "indexed_at": "2026-12-22T11:10:49.879960+00:00"
+    },
+    {
       "document_id": "SRC-LEG-001",
       "manufacturer": "Legrand",
       "category": "Protocol",
@@ -6323,6 +6349,32 @@
       "indexed_at": "2026-12-08T15:11:40.815901+00:00"
     },
     {
+      "document_id": "SRC-LOV-001",
+      "manufacturer": "Lovato",
+      "category": "Protocol",
+      "range_or_family": "Lovato_DMG_Series_Modbus_I317",
+      "title": "Lovato DMG Series Modbus I317",
+      "filename": "Lovato_DMG_Series_Modbus_I317.pdf",
+      "relative_path": "sources/Lovato/Lovato_DMG_Series_Modbus_I317.pdf",
+      "file_format": "PDF",
+      "size_bytes": 923113,
+      "sha256": "08fcb9a2d47376476d25f1d6e398fdc9331cb0c4eeb45628e30fb164f90649f9",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Lovato DMG Series Modbus I317"
+      ],
+      "definitions_generated": [
+        "MET_Lovato_DMG_Series_Generic.csv"
+      ],
+      "indexed_at": "2026-12-22T11:10:49.879960+00:00"
+    },
+    {
       "document_id": "SRC-LUF-001",
       "manufacturer": "Lufft",
       "category": "Protocol",
@@ -6425,6 +6477,32 @@
         "SEN_MeierNT_MEIER_ADL-SR_Generic.csv"
       ],
       "indexed_at": "2026-12-14T13:10:51.510467+00:00"
+    },
+    {
+      "document_id": "SRC-MOX-001",
+      "manufacturer": "Moxa",
+      "category": "Protocol",
+      "range_or_family": "Moxa_ioLogik_E1200_User_Manual",
+      "title": "Moxa ioLogik E1200 User Manual",
+      "filename": "Moxa_ioLogik_E1200_User_Manual.pdf",
+      "relative_path": "sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf",
+      "file_format": "PDF",
+      "size_bytes": 8721534,
+      "sha256": "eb88ec09f6ed7a74677fdb5a30280eb239d823fbaa265965427bb162a3548b03",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Moxa ioLogik E1200 User Manual"
+      ],
+      "definitions_generated": [
+        "OTH_Moxa_ioLogik_E1242_Generic.csv"
+      ],
+      "indexed_at": "2026-12-22T11:10:49.879960+00:00"
     },
     {
       "document_id": "SRC-PDL-001",
@@ -9921,6 +9999,32 @@
         "COM_Tbox_Acero_SCADA_Generic.csv"
       ],
       "indexed_at": "2026-12-15T04:45:11.733118+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-001",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "range_or_family": "Teltonika_RUTX11_Monitoring_via_Modbus",
+      "title": "Teltonika RUTX11 Monitoring via Modbus",
+      "filename": "Teltonika_RUTX11_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_RUTX11_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 100542,
+      "sha256": "04153dc7a8033c5cfed167e6aa61a172c5deb716fec96ddb9d6b1b1a49ab2f19",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika RUTX11 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_RUTX11_Generic.csv"
+      ],
+      "indexed_at": "2026-12-22T11:10:49.879960+00:00"
     },
     {
       "document_id": "SRC-TIC-001",

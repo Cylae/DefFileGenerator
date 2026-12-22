@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Moxa",
+  "range": "ioLogik_E1242",
+  "updated_at": "2026-12-22T11:10:44+00:00",
+  "sources": [],
+  "files": {
+    "WebdynSunPM/OTH_Moxa_ioLogik_E1242_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Moxa_ioLogik_E1242_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b083aaf2114c0823255a6484734ccd710ee0c593c998e845236afe79acd25351",
+      "size_bytes": 1879,
+      "register_count": 29,
+      "updated_at": "2026-12-22T11:10:44+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b083aaf2114c0823255a6484734ccd710ee0c593c998e845236afe79acd25351",
+          "size_bytes": 1879,
+          "register_count": 29,
+          "updated_at": "2026-12-22T11:10:44+00:00",
+          "sources": []
+        }
+      ]
+    },
+    "WebdynSun/OTH_Moxa_ioLogik_E1242_Generic.ini": {
+      "file": "WebdynSun/OTH_Moxa_ioLogik_E1242_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3de6247ef193d7afc360ef1a04882656e37f700abac6e646c688154b6a7e4b44",
+      "size_bytes": 1702,
+      "register_count": 27,
+      "updated_at": "2026-12-22T11:10:44+00:00",
+      "sources": [],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3de6247ef193d7afc360ef1a04882656e37f700abac6e646c688154b6a7e4b44",
+          "size_bytes": 1702,
+          "register_count": 27,
+          "updated_at": "2026-12-22T11:10:44+00:00",
+          "sources": []
+        }
+      ]
+    }
+  }
+}
