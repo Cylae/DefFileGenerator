@@ -623,3 +623,26 @@ def test_read_split_metadata_rejects_duplicate_split64_entries():
     parsed = read_split_metadata(ini_text)
     assert len(parsed) == 1
     assert parsed[0]["index"] == "1"
+
+
+def test_split_64bit_disambiguates_duplicate_register_names(tmp_path):
+    from DefFileGenerator.webdynsun_ini import (
+        convert_sunpm_csv_to_webdynsun_ini,
+        read_split_metadata,
+        verify_webdynsun_ini,
+    )
+
+    src = tmp_path / "dup64.csv"
+    dst = tmp_path / "dup64.ini"
+    src.write_bytes(
+        b"Modbus;Inverter;Lab;Model;;;;;;;\r\n"
+        b"1;3;100;U64;;Energy;E_TOT;1;0;Wh;4\r\n"
+        b"2;3;104;U64;;Energy;;1;0;Wh;4\r\n"
+    )
+    ok, skipped = convert_sunpm_csv_to_webdynsun_ini(src, dst, split_64bit=True)
+    assert ok and not skipped
+    valid, issues = verify_webdynsun_ini(dst)
+    assert valid, issues
+    meta = read_split_metadata(dst.read_text(encoding="utf-8"))
+    assert [m["name"] for m in meta] == ["Energy", "Energy_2"]
+    assert [m["high"] for m in meta] == ["Energy_HI", "Energy_2_HI"]

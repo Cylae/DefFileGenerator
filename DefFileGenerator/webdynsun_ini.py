@@ -294,6 +294,7 @@ def render_webdynsun_ini_from_rows(
     parsed_vars: list[_SunVar] = []
     skipped: list[str] = []
     split_notes: list[str] = []
+    split_names: set[str] = set()
     names = (
         {_sanitize_ini_field(cols[5]) for cols in rows if len(cols) == 11} if split_64bit else set()
     )
@@ -376,17 +377,20 @@ def render_webdynsun_ini_from_rows(
         unit = _sanitize_ini_field(cols[9])
         metadata = None
         if split:
-            high, low = name + "_HI", name + "_LO"
-            if high in names or low in names:
-                high, low = f"{name}_{row_num}_HI", f"{name}_{row_num}_LO"
-                if high in names or low in names:
+            split_name = name
+            high, low = f"{split_name}_HI", f"{split_name}_LO"
+            if split_name in split_names or high in names or low in names:
+                split_name = f"{name}_{row_num}"
+                high, low = f"{split_name}_HI", f"{split_name}_LO"
+                if split_name in split_names or high in names or low in names:
                     raise ValueError(f"Row {row_num}: ambiguous Classic half names")
+            split_names.add(split_name)
             names.update((high, low))
             # Never grant a partial write or enable a previously disabled measurement.
             action = "0" if action == "0" else "4"
             metadata = {
                 "index": orig_idx,
-                "name": name,
+                "name": split_name,
                 "address": start_addr,
                 "fc": str(fc),
                 "type": dtype_u,

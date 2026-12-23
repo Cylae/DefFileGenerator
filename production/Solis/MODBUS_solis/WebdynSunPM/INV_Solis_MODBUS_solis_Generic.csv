@@ -22,25 +22,22 @@ Modbus;Inverter;Solis;MODBUS_solis Generic;;;;;;;
 21;4;3026;U16;;DC current 3;;1.000000;0.000000;A;4
 22;4;3027;U16;;DC voltage 4;;0.100000;0.000000;V;4
 23;4;3028;U16;;DC current 4;;1.000000;0.000000;A;4
-24;4;3030;U16;;Reserved_1;;1.000000;0.000000;;4
-25;4;3031;U16;;DC busbar voltage;;1.000000;0.000000;V;4
-26;4;3032;U16;;DC half-busbar voltage;;1.000000;0.000000;V;4
-27;4;3033;U16;;AB line voltage / A phase voltage;;1.000000;0.000000;V;4
-28;4;3034;U16;;BC line voltage / B phase voltage;;1.000000;0.000000;V;4
-29;4;3035;U16;;CA line voltage / C phase voltage;;1.000000;0.000000;V;4
-30;4;3036;U16;;A phase current;I_AC_1;1.000000;0.000000;A;4
-31;4;3037;U16;;B phase current;;1.000000;0.000000;A;4
-32;4;3038;U16;;C phase current;;1.000000;0.000000;A;4
-33;4;3039;U16;;Reserved_2;;1.000000;0.000000;;4
-34;4;3040;U16;;Reserved_3;;1.000000;0.000000;;4
-35;4;3041;U16;;Inverter temperature;TEMP_INT;1.000000;0.000000;°C;4
-36;4;3042;U16;;Grid Frequency;FREQ;1.000000;0.000000;Hz;4
-37;4;3043;U16;;Inverter status;;1.000000;0.000000;;8
-38;4;3049;U16;;Reduced Percentage;;1.000000;0.000000;%;4
-39;4;3055;U32;;Reactive power;Q_AC;1.000000;0.000000;Var;4
-40;4;3057;U32;;Apparent power;S_AC;1.000000;0.000000;VA;4
-41;4;3059;U16;;Real time power factor;PF;1.000000;0.000000;;4
-42;4;3060;U16;;Inverter SN_1;;1.000000;0.000000;;4
-43;4;3061;U16;;Inverter SN_2;;1.000000;0.000000;;4
-44;4;3062;U16;;Inverter SN_3;;1.000000;0.000000;;4
-45;4;3063;U16;;Inverter SN_4;;1.000000;0.000000;;4
+24;4;3031;U16;;DC busbar voltage;;1.000000;0.000000;V;4
+25;4;3032;U16;;DC half-busbar voltage;;1.000000;0.000000;V;4
+26;4;3033;U16;;AB line voltage / A phase voltage;;1.000000;0.000000;V;4
+27;4;3034;U16;;BC line voltage / B phase voltage;;1.000000;0.000000;V;4
+28;4;3035;U16;;CA line voltage / C phase voltage;;1.000000;0.000000;V;4
+29;4;3036;U16;;A phase current;I_AC_1;1.000000;0.000000;A;4
+30;4;3037;U16;;B phase current;;1.000000;0.000000;A;4
+31;4;3038;U16;;C phase current;;1.000000;0.000000;A;4
+32;4;3041;U16;;Inverter temperature;TEMP_INT;1.000000;0.000000;°C;4
+33;4;3042;U16;;Grid Frequency;FREQ;1.000000;0.000000;Hz;4
+34;4;3043;U16;;Inverter status;;1.000000;0.000000;;8
+35;4;3049;U16;;Reduced Percentage;;1.000000;0.000000;%;4
+36;4;3055;U32;;Reactive power;Q_AC;1.000000;0.000000;Var;4
+37;4;3057;U32;;Apparent power;S_AC;1.000000;0.000000;VA;4
+38;4;3059;U16;;Real time power factor;PF;1.000000;0.000000;;4
+39;4;3060;U16;;Inverter SN_1;;1.000000;0.000000;;4
+40;4;3061;U16;;Inverter SN_2;;1.000000;0.000000;;4
+41;4;3062;U16;;Inverter SN_3;;1.000000;0.000000;;4
+42;4;3063;U16;;Inverter SN_4;;1.000000;0.000000;;4

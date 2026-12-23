@@ -1,0 +1,12 @@
+Modbus;Other;Victron;GX_fuelcell_2.80_3.81;;;;;;;
+1;4;4000;U16;;Battery voltage;;0.01;0;V DC;4
+2;4;4001;I16;;Battery current;;0.1;0;A;4
+3;4;4002;U16;;Auxiliary voltage;;0.01;0;V DC;4
+4;4;4003;I16;;Temperature;;0.1;0;Degrees celsius;4
+5;4;4004;U32;;Total energy produced;;0.01;0;kWh;4
+6;4;4006;U16;;Low voltage alarm;;1;0;;4
+7;4;4007;U16;;High voltage alarm;;1;0;;4
+8;4;4008;U16;;Low auxiliary voltage alarm;;1;0;;4
+9;4;4009;U16;;High auxiliary voltage alarm;;1;0;;4
+10;4;4010;U16;;Low temperature alarm;;1;0;;4
+11;4;4011;U16;;High temperature alarm;;1;0;;4

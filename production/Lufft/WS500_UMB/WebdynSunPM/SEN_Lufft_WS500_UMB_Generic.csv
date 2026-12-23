@@ -1,0 +1,53 @@
+Modbus;Sensor;Lufft;WS500-UMB;;;;;;;
+1;4;0;U16;;Device identification;;1.000000;0.000000;;4
+2;4;1;U16;;Device status;;1.000000;0.000000;;4
+3;4;2;U16;;Temperature and dew point status;;1.000000;0.000000;;4
+4;4;3;U16;;Humidity status;;1.000000;0.000000;;4
+5;4;4;U16;;Mixing ratio and pressure status;;1.000000;0.000000;;4
+6;4;5;U16;;Wind and precipitation status;;1.000000;0.000000;;4
+7;4;10;I16;;Relative humidity;HUMIDITY;0.100000;0.000000;%;4
+8;4;11;I16;;Relative humidity minimum;;0.100000;0.000000;%;4
+9;4;12;I16;;Relative humidity maximum;;0.100000;0.000000;%;4
+10;4;13;I16;;Relative humidity average;;0.100000;0.000000;%;4
+11;4;14;I16;;Relative air pressure;PRESSURE;0.100000;0.000000;hPa;4
+12;4;15;I16;;Relative air pressure minimum;;0.100000;0.000000;hPa;4
+13;4;16;I16;;Relative air pressure maximum;;0.100000;0.000000;hPa;4
+14;4;17;I16;;Relative air pressure average;;0.100000;0.000000;hPa;4
+15;4;18;I16;;Wind direction;WIND_BEARING;0.100000;0.000000;deg;4
+16;4;19;I16;;Direction at minimum wind speed;;0.100000;0.000000;deg;4
+17;4;20;I16;;Direction at maximum wind speed;;0.100000;0.000000;deg;4
+18;4;21;I16;;Wind direction vector average;;0.100000;0.000000;deg;4
+19;4;22;I16;;Wind direction fast;;0.100000;0.000000;deg;4
+20;4;26;U16;;Wind measurement quality;;1.000000;0.000000;%;4
+21;4;31;I16;;Air temperature;TEMP_AMB;0.100000;0.000000;degC;4
+22;4;32;I16;;Air temperature minimum;;0.100000;0.000000;degC;4
+23;4;33;I16;;Air temperature maximum;;0.100000;0.000000;degC;4
+24;4;34;I16;;Air temperature average;;0.100000;0.000000;degC;4
+25;4;35;I16;;Dew point;;0.100000;0.000000;degC;4
+26;4;36;I16;;Dew point minimum;;0.100000;0.000000;degC;4
+27;4;37;I16;;Dew point maximum;;0.100000;0.000000;degC;4
+28;4;38;I16;;Dew point average;;0.100000;0.000000;degC;4
+29;4;39;I16;;Wind chill temperature;;0.100000;0.000000;degC;4
+30;4;40;I16;;Wind sensor heating temperature;;0.100000;0.000000;degC;4
+31;4;42;I16;;Wind speed;WIND_SPEED;0.100000;0.000000;m/s;4
+32;4;43;I16;;Wind speed minimum;;0.100000;0.000000;m/s;4
+33;4;44;I16;;Wind speed maximum;;0.100000;0.000000;m/s;4
+34;4;45;I16;;Wind speed average;;0.100000;0.000000;m/s;4
+35;4;46;I16;;Wind speed vector average;;0.100000;0.000000;m/s;4
+36;4;47;I16;;Wind speed fast;;0.100000;0.000000;m/s;4
+37;4;71;I16;;Absolute humidity;;0.100000;0.000000;g/m3;4
+38;4;72;I16;;Absolute humidity minimum;;0.100000;0.000000;g/m3;4
+39;4;73;I16;;Absolute humidity maximum;;0.100000;0.000000;g/m3;4
+40;4;74;I16;;Absolute humidity average;;0.100000;0.000000;g/m3;4
+41;4;75;I16;;Mixing ratio;;0.100000;0.000000;g/kg;4
+42;4;76;I16;;Mixing ratio minimum;;0.100000;0.000000;g/kg;4
+43;4;77;I16;;Mixing ratio maximum;;0.100000;0.000000;g/kg;4
+44;4;78;I16;;Mixing ratio average;;0.100000;0.000000;g/kg;4
+45;4;79;I16;;Absolute air pressure;;0.100000;0.000000;hPa;4
+46;4;80;I16;;Absolute air pressure minimum;;0.100000;0.000000;hPa;4
+47;4;81;I16;;Absolute air pressure maximum;;0.100000;0.000000;hPa;4
+48;4;82;I16;;Absolute air pressure average;;0.100000;0.000000;hPa;4
+49;4;98;I16;;Wet bulb temperature;;0.100000;0.000000;degC;4
+50;4;100;I16;;Specific enthalpy;;0.100000;0.000000;kJ/kg;4
+51;4;101;I16;;Air density;;0.001000;0.000000;kg/m3;4
+52;4;109;U16;;Wind measurement quality fast;;1.000000;0.000000;%;4

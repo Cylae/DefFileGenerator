@@ -1,0 +1,14 @@
+Modbus;Other;Victron;GX_dcsystem_3.81;;;;;;;
+1;4;4400;U16;;Battery voltage;;0.01;0;V DC;4
+2;4;4401;I16;;Battery current;;0.1;0;A;4
+3;4;4402;U16;;Auxiliary voltage;;0.01;0;V DC;4
+4;4;4403;I16;;Temperature;;0.1;0;Degrees celsius;4
+5;4;4404;U32;;Total energy produced;;0.01;0;kWh;4
+6;4;4406;U32;;Total energy consumed;;0.01;0;kWh;4
+7;4;4408;U16;;Low voltage alarm;;1;0;;4
+8;4;4409;U16;;High voltage alarm;;1;0;;4
+9;4;4410;U16;;Low auxiliary voltage alarm;;1;0;;4
+10;4;4411;U16;;High auxiliary voltage alarm;;1;0;;4
+11;4;4412;U16;;Low temperature alarm;;1;0;;4
+12;4;4413;U16;;High temperature alarm;;1;0;;4
+13;4;4420_16;STRING;;Custom Name;;1;0;;4

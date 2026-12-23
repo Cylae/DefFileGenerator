@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Delta",
   "range": "M100A_280",
-  "updated_at": "2026-11-26T09:20:57+00:00",
+  "updated_at": "2026-12-23T04:41:23+00:00",
   "sources": [
     {
       "filename": "M100A_280_COM1.15.xlsx",
@@ -14,11 +14,11 @@
     "WebdynSunPM/OTH_Delta_M100A_280_Generic.csv": {
       "file": "WebdynSunPM/OTH_Delta_M100A_280_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "9c81a0ea5b613a914f8c7ed4d2951ae16f662125dee17cf90045e54cd4fe333a",
-      "size_bytes": 52057,
-      "register_count": 1019,
-      "updated_at": "2026-11-26T09:20:57+00:00",
+      "version": "1.0.1",
+      "sha256": "5df6a2d963350d99cbf7d1021298366a221ef1eb0b56bfd0123bbb523b57835b",
+      "size_bytes": 51652,
+      "register_count": 1010,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [
         "M100A_280_COM1.15.xlsx"
       ],
@@ -32,17 +32,27 @@
           "sources": [
             "M100A_280_COM1.15.xlsx"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "5df6a2d963350d99cbf7d1021298366a221ef1eb0b56bfd0123bbb523b57835b",
+          "size_bytes": 51652,
+          "register_count": 1010,
+          "updated_at": "2026-12-23T04:41:23+00:00",
+          "sources": [
+            "M100A_280_COM1.15.xlsx"
+          ]
         }
       ]
     },
     "WebdynSun/OTH_Delta_M100A_280_Generic.ini": {
       "file": "WebdynSun/OTH_Delta_M100A_280_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "d4771e507d9dbebfc774231d444f12c45fb9ca6b6d09cb7f1781350534bfddab",
-      "size_bytes": 43332,
-      "register_count": 1019,
-      "updated_at": "2026-11-26T09:20:57+00:00",
+      "version": "1.0.1",
+      "sha256": "a588030c72a051afe7405b8f646ab8c33ca951b233ed267cc8ebef8329ace7a9",
+      "size_bytes": 43245,
+      "register_count": 1010,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [
         "M100A_280_COM1.15.xlsx"
       ],
@@ -53,6 +63,16 @@
           "size_bytes": 43332,
           "register_count": 1019,
           "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "M100A_280_COM1.15.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "a588030c72a051afe7405b8f646ab8c33ca951b233ed267cc8ebef8329ace7a9",
+          "size_bytes": 43245,
+          "register_count": 1010,
+          "updated_at": "2026-12-23T04:41:23+00:00",
           "sources": [
             "M100A_280_COM1.15.xlsx"
           ]

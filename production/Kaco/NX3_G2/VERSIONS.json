@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Kaco",
   "range": "NX3_G2",
-  "updated_at": "2026-11-26T09:20:59+00:00",
+  "updated_at": "2026-12-23T04:41:24+00:00",
   "sources": [
     {
       "filename": "SUNSPEC_NX3_G2_G3_1xx_7xx.xlsx",
@@ -14,11 +14,11 @@
     "WebdynSunPM/INV_Kaco_NX3_G2_Generic.csv": {
       "file": "WebdynSunPM/INV_Kaco_NX3_G2_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "8c88b7469a30185bd635dc928d09035fd11efc7816e4b97bdecd0a75c206ec48",
-      "size_bytes": 22977,
-      "register_count": 458,
-      "updated_at": "2026-11-26T09:20:59+00:00",
+      "version": "1.0.1",
+      "sha256": "dbab820718a791e2ae6c59570a59367a49d780c3fef531f51ef260ac6c6fac89",
+      "size_bytes": 22889,
+      "register_count": 456,
+      "updated_at": "2026-12-23T04:41:24+00:00",
       "sources": [
         "SUNSPEC_NX3_G2_G3_1xx_7xx.xlsx"
       ],
@@ -32,17 +32,27 @@
           "sources": [
             "SUNSPEC_NX3_G2_G3_1xx_7xx.xlsx"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "dbab820718a791e2ae6c59570a59367a49d780c3fef531f51ef260ac6c6fac89",
+          "size_bytes": 22889,
+          "register_count": 456,
+          "updated_at": "2026-12-23T04:41:24+00:00",
+          "sources": [
+            "SUNSPEC_NX3_G2_G3_1xx_7xx.xlsx"
+          ]
         }
       ]
     },
     "WebdynSun/INV_Kaco_NX3_G2_Generic.ini": {
       "file": "WebdynSun/INV_Kaco_NX3_G2_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "ee89588b8188211d0d39f0b3a5510be4489a8495b2acc2dfb22184a9c9000515",
-      "size_bytes": 20171,
-      "register_count": 458,
-      "updated_at": "2026-11-26T09:20:59+00:00",
+      "version": "1.0.1",
+      "sha256": "4eaf32834cb4c11eed4bcd5bc0a812205923d5de287b7292f9e0f2137532d79f",
+      "size_bytes": 20152,
+      "register_count": 456,
+      "updated_at": "2026-12-23T04:41:24+00:00",
       "sources": [
         "SUNSPEC_NX3_G2_G3_1xx_7xx.xlsx"
       ],
@@ -53,6 +63,16 @@
           "size_bytes": 20171,
           "register_count": 458,
           "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "SUNSPEC_NX3_G2_G3_1xx_7xx.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "4eaf32834cb4c11eed4bcd5bc0a812205923d5de287b7292f9e0f2137532d79f",
+          "size_bytes": 20152,
+          "register_count": 456,
+          "updated_at": "2026-12-23T04:41:24+00:00",
           "sources": [
             "SUNSPEC_NX3_G2_G3_1xx_7xx.xlsx"
           ]

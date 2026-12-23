@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Deye",
   "range": "Sunspec-PICS-DEYE-SUN-0820",
-  "updated_at": "2026-11-26T09:20:57+00:00",
+  "updated_at": "2026-12-23T04:41:23+00:00",
   "sources": [
     {
       "filename": "SUN 30-60K-G03 user manual.pdf",
@@ -19,11 +19,11 @@
     "WebdynSunPM/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv": {
       "file": "WebdynSunPM/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "88f7944577c24e63d8e1d48f1c862afb932102ec7bf6ed28ae4ad016f2867d82",
-      "size_bytes": 17799,
-      "register_count": 367,
-      "updated_at": "2026-11-26T09:20:57+00:00",
+      "version": "1.0.1",
+      "sha256": "93d0504a04ff21c2f194ef1c80b12ecaa7b42509593f4cdaa36eb89f501d85ed",
+      "size_bytes": 17579,
+      "register_count": 362,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [
         "SUN 30-60K-G03 user manual.pdf",
         "Sunspec-PICS-DEYE-SUN-0820.xlsx"
@@ -39,17 +39,28 @@
             "SUN 30-60K-G03 user manual.pdf",
             "Sunspec-PICS-DEYE-SUN-0820.xlsx"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "93d0504a04ff21c2f194ef1c80b12ecaa7b42509593f4cdaa36eb89f501d85ed",
+          "size_bytes": 17579,
+          "register_count": 362,
+          "updated_at": "2026-12-23T04:41:23+00:00",
+          "sources": [
+            "SUN 30-60K-G03 user manual.pdf",
+            "Sunspec-PICS-DEYE-SUN-0820.xlsx"
+          ]
         }
       ]
     },
     "WebdynSun/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.ini": {
       "file": "WebdynSun/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "ab06bbb42d681683a8fe25296339cb913338cf701b88e946e4e2c2379a2dc9b4",
-      "size_bytes": 12637,
-      "register_count": 367,
-      "updated_at": "2026-11-26T09:20:57+00:00",
+      "version": "1.0.1",
+      "sha256": "cf16983d8a4611c9fe50d5f7ac8dc5b0fbd69f7b65dfdd99199ccc83cebe2b15",
+      "size_bytes": 12566,
+      "register_count": 362,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [
         "SUN 30-60K-G03 user manual.pdf",
         "Sunspec-PICS-DEYE-SUN-0820.xlsx"
@@ -61,6 +72,17 @@
           "size_bytes": 12637,
           "register_count": 367,
           "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "SUN 30-60K-G03 user manual.pdf",
+            "Sunspec-PICS-DEYE-SUN-0820.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "cf16983d8a4611c9fe50d5f7ac8dc5b0fbd69f7b65dfdd99199ccc83cebe2b15",
+          "size_bytes": 12566,
+          "register_count": 362,
+          "updated_at": "2026-12-23T04:41:23+00:00",
           "sources": [
             "SUN 30-60K-G03 user manual.pdf",
             "Sunspec-PICS-DEYE-SUN-0820.xlsx"

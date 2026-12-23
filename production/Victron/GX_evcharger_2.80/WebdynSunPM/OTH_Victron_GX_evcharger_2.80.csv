@@ -1,0 +1,17 @@
+Modbus;Other;Victron;GX_evcharger_2.80;;;;;;;
+1;4;3800;U16;;Product ID;;1;0;;4
+2;4;3802;U32;;Firmware version;;1;0;;4
+3;4;3804_12;STRING;;Serial;;1;0;;4
+4;4;3810_8;STRING;;Model;;1;0;;4
+5;4;3814;U16;;Maximum charge current;;1;0;A;4
+6;4;3815;U16;;Mode;;1;0;;4
+7;4;3816;U32;;Energy consumed by charger;;0.01;0;kWh;4
+8;4;3818;U16;;L1 Power;;1;0;W;4
+9;4;3819;U16;;L2 Power;;1;0;W;4
+10;4;3820;U16;;L3 Power;;1;0;W;4
+11;4;3821;U16;;Total power;;1;0;W;4
+12;4;3822;U16;;Charging time;;100;0;seconds;4
+13;4;3823;U16;;Charge current;;1;0;A;4
+14;4;3824;U16;;Status;;1;0;;4
+15;4;3825;U16;;Set charge current (manual mode);;1;0;A;4
+16;4;3826;U16;;Start/stop charging (manual mode);;1;0;;4

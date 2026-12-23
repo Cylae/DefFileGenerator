@@ -1,0 +1,23 @@
+Modbus;Inverter;Victron;GX_pvinverter_3.81;;;;;;;
+1;4;1026;U16;;Position;;1;0;;4
+2;4;1027;U16;;L1 Voltage;;0.1;0;V AC;4
+3;4;1028;I16;;L1 Current;;0.1;0;A AC;4
+4;4;1029;U16;;L1 Power (1029);;1;0;W;4
+5;4;1031;U16;;L2 Voltage;;0.1;0;V AC;4
+6;4;1032;I16;;L2 Current;;0.1;0;A AC;4
+7;4;1033;U16;;L2 Power (1033);;1;0;W;4
+8;4;1035;U16;;L3 Voltage;;0.1;0;V AC;4
+9;4;1036;I16;;L3 Current;;0.1;0;A AC;4
+10;4;1037;U16;;L3 Power (1037);;1;0;W;4
+11;4;1039_14;STRING;;Serial;;1;0;;4
+12;4;1046;U32;;L1 Energy;;0.01;0;kWh;4
+13;4;1048;U32;;L2 Energy;;0.01;0;kWh;4
+14;4;1050;U32;;L3 Energy;;0.01;0;kWh;4
+15;4;1052;I32;;Total Power;;1;0;W;4
+16;4;1054;U32;;Maximum Power Capacity;;1;0;W;4
+17;4;1056;U32;;Power limit;;1;0;W;4
+18;4;1058;U32;;L1 Power (1058);;1;0;W;4
+19;4;1060;U32;;L2 Power (1060);;1;0;W;4
+20;4;1062;U32;;L3 Power (1062);;1;0;W;4
+21;4;1064;U16;;AC Frequency;;0.01;0;Hz;4
+22;4;1070_16;STRING;;Custom Name;;1;0;;4

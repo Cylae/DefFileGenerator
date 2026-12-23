@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Gen24_Symo_IntSF",
+  "updated_at": "2026-12-23T04:29:37+00:00",
+  "sources": [
+    {
+      "filename": "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx",
+      "size_bytes": 33762,
+      "sha256": "902414a1f1a3ab05f767a6aebf8b2303bde2bb47fc73d0c26cbb838e0434f2a7"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Fronius_Gen24_Symo_IntSF.csv": {
+      "file": "WebdynSunPM/INV_Fronius_Gen24_Symo_IntSF.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4dfc7dce7060d8e5c0d4e5d0384eacd52b3b816c1a7bd11d174c21e133bab597",
+      "size_bytes": 6402,
+      "register_count": 117,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4dfc7dce7060d8e5c0d4e5d0384eacd52b3b816c1a7bd11d174c21e133bab597",
+          "size_bytes": 6402,
+          "register_count": 117,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_Gen24_Symo_IntSF.ini": {
+      "file": "WebdynSun/INV_Fronius_Gen24_Symo_IntSF.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "865dd49f3ac8161d7a60c99243b99fcaba98db35ea2896089353d2da4d2d366a",
+      "size_bytes": 5180,
+      "register_count": 117,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "865dd49f3ac8161d7a60c99243b99fcaba98db35ea2896089353d2da4d2d366a",
+          "size_bytes": 5180,
+          "register_count": 117,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

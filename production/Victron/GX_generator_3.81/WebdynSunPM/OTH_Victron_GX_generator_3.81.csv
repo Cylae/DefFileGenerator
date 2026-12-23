@@ -1,0 +1,12 @@
+Modbus;Other;Victron;GX_generator_3.81;;;;;;;
+1;4;3500;U16;;Manual Start;;1;0;;4
+2;4;3501;U16;;Condition that started the generator;;1;0;;4
+3;4;3502;U16;;Runtime in seconds (3502);;1;0;seconds;4
+4;4;3503;U16;;Quiet hours active;;1;0;;4
+5;4;3504;U32;;Runtime in seconds (3504);;1;0;seconds;4
+6;4;3506;U16;;Generator start/stop state;;1;0;;4
+7;4;3507;U16;;Generator remote error;;1;0;;4
+8;4;3508;U16;;Generator not detected at AC input alarm;;1;0;;4
+9;4;3509;U16;;Auto start enabled/disabled;;1;0;;4
+10;4;3510;U32;;Service countdown counter;;1;0;;4
+11;4;3512;U16;;Service countdown reset;;1;0;;4

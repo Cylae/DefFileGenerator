@@ -77,14 +77,14 @@ class BaseVendorDefinitionsEngine:
                 f"{index};{reg.fc};{reg.address};{reg.data_type};{reserved};"
                 f"{cls.clean_cell(reg.name)};{cls.clean_cell(reg.tag)};"
                 f"{cls.clean_cell(reg.coef_a)};{cls.clean_cell(reg.coef_b)};"
-                f"{cls.clean_cell(reg.unit)};{cls.clean_cell(reg.action)}"
+                f"{Generator.sanitize_unit(reg.unit.replace(';', ' - ').strip())};{cls.clean_cell(reg.action)}"
             )
         return (
             f"{index};{reg.fc};{reg.address};{reg.data_type};{reserved};"
             f"{Generator.sanitize_csv_field(reg.name)};"
             f"{Generator.sanitize_csv_field(reg.tag)};"
             f"{reg.coef_a};{reg.coef_b};"
-            f"{Generator.sanitize_csv_field(reg.unit)};{reg.action}"
+            f"{Generator.sanitize_unit(reg.unit)};{reg.action}"
         )
 
     @classmethod
@@ -124,9 +124,7 @@ class BaseVendorDefinitionsEngine:
                 raw_coef_a = row[7] if len(row) > 7 and row[7] else "1.000000"
                 raw_coef_b = row[8] if len(row) > 8 and row[8] else "0.000000"
                 raw_unit = row[9] if len(row) > 9 else ""
-                unit = (
-                    "" if raw_unit in ("None", "/", "-") else Generator.sanitize_csv_field(raw_unit)
-                )
+                unit = "" if raw_unit in ("None", "/", "-") else Generator.sanitize_unit(raw_unit)
                 action = row[10] if len(row) > 10 and row[10] in cls.VALID_ACTION_CODES else "4"
 
                 coef_a = raw_coef_a if cls._is_numeric(raw_coef_a) else "1.000000"

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Lufft",
+  "range": "WS300_UMB",
+  "updated_at": "2026-12-23T04:29:38+00:00",
+  "sources": [
+    {
+      "filename": "Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf",
+      "size_bytes": 4747702,
+      "sha256": "43f8504f76014f8a4a04b757382d840a695949e98d20faac0f446b11fd684d8b"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_Lufft_WS300_UMB_Generic.csv": {
+      "file": "WebdynSunPM/SEN_Lufft_WS300_UMB_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4e5d08e314bffa86bc72a48f5d98a00cd806c77aacf461bc21c7e927db321f98",
+      "size_bytes": 2265,
+      "register_count": 36,
+      "updated_at": "2026-12-23T04:29:38+00:00",
+      "sources": [
+        "Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4e5d08e314bffa86bc72a48f5d98a00cd806c77aacf461bc21c7e927db321f98",
+          "size_bytes": 2265,
+          "register_count": 36,
+          "updated_at": "2026-12-23T04:29:38+00:00",
+          "sources": [
+            "Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_Lufft_WS300_UMB_Generic.ini": {
+      "file": "WebdynSun/SEN_Lufft_WS300_UMB_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2f1fcc9ccaa708b62b5505b522f277d5c455917229be18e563bfb9aba76a4761",
+      "size_bytes": 2183,
+      "register_count": 36,
+      "updated_at": "2026-12-23T04:29:38+00:00",
+      "sources": [
+        "Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2f1fcc9ccaa708b62b5505b522f277d5c455917229be18e563bfb9aba76a4761",
+          "size_bytes": 2183,
+          "register_count": 36,
+          "updated_at": "2026-12-23T04:29:38+00:00",
+          "sources": [
+            "Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

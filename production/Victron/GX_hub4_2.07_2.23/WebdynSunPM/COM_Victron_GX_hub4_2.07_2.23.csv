@@ -1,0 +1,5 @@
+Modbus;Logger;Victron;GX_hub4_2.07_2.23;;;;;;;
+1;4;2700;I16;;ESS control loop setpoint (2700);;1;0;W;4
+2;4;2701;U16;;ESS max charge current (fractional);;1;0;%;4
+3;4;2702;U16;;ESS max discharge current (fractional);;1;0;%;4
+4;4;2703;I16;;ESS control loop setpoint (2703);;100;0;W;4

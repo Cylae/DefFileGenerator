@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Fronius",
   "range": "Symo_Primo_Gen24",
-  "updated_at": "2026-12-04T14:37:25+00:00",
+  "updated_at": "2026-12-23T04:41:23+00:00",
   "sources": [
     {
       "filename": "EvtVnd1-4_Primo.csv",
@@ -49,11 +49,11 @@
     "WebdynSunPM/INV_Fronius_Symo_Primo_Gen24_Generic.csv": {
       "file": "WebdynSunPM/INV_Fronius_Symo_Primo_Gen24_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "3269f4a4c422c95d9d4f3d6c90b34fea22a589f58c8fdcc8f369330c45598e3e",
-      "size_bytes": 27441,
-      "register_count": 520,
-      "updated_at": "2026-11-27T12:59:45+00:00",
+      "version": "1.0.2",
+      "sha256": "31be0973e64a46c3b31b9d4fa1ac6aed4664f1eeb3b606c495bdf35dcaab8a74",
+      "size_bytes": 27397,
+      "register_count": 519,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [
         "EvtVnd1-4_Primo.csv",
         "EvtVnd1-4_Symo.csv",
@@ -98,17 +98,34 @@
             "Primo_State_Codes.csv",
             "Symo_State_Codes.csv"
           ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "31be0973e64a46c3b31b9d4fa1ac6aed4664f1eeb3b606c495bdf35dcaab8a74",
+          "size_bytes": 27397,
+          "register_count": 519,
+          "updated_at": "2026-12-23T04:41:23+00:00",
+          "sources": [
+            "EvtVnd1-4_Primo.csv",
+            "EvtVnd1-4_Symo.csv",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Float_storage.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx",
+            "Primo_State_Codes.csv",
+            "Symo_State_Codes.csv"
+          ]
         }
       ]
     },
     "WebdynSun/INV_Fronius_Symo_Primo_Gen24_Generic.ini": {
       "file": "WebdynSun/INV_Fronius_Symo_Primo_Gen24_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "017c0ac419b8e985e29be9e8541cdcc9d292fed25527fa1074be9823ef7cf454",
-      "size_bytes": 21825,
-      "register_count": 502,
-      "updated_at": "2026-11-27T12:59:45+00:00",
+      "version": "1.0.2",
+      "sha256": "a5b2be2a92a3b3028b1d990e0ad9ade0fe6df9a71c1fb5a8687c90c855cedd03",
+      "size_bytes": 21793,
+      "register_count": 501,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [
         "EvtVnd1-4_Primo.csv",
         "EvtVnd1-4_Symo.csv",
@@ -143,6 +160,23 @@
           "size_bytes": 21825,
           "register_count": 502,
           "updated_at": "2026-11-27T12:59:45+00:00",
+          "sources": [
+            "EvtVnd1-4_Primo.csv",
+            "EvtVnd1-4_Symo.csv",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Float_storage.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx",
+            "Primo_State_Codes.csv",
+            "Symo_State_Codes.csv"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "a5b2be2a92a3b3028b1d990e0ad9ade0fe6df9a71c1fb5a8687c90c855cedd03",
+          "size_bytes": 21793,
+          "register_count": 501,
+          "updated_at": "2026-12-23T04:41:23+00:00",
           "sources": [
             "EvtVnd1-4_Primo.csv",
             "EvtVnd1-4_Symo.csv",

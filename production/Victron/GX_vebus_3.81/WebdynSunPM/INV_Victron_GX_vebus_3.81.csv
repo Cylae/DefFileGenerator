@@ -1,0 +1,135 @@
+Modbus;Inverter;Victron;GX_vebus_3.81;;;;;;;
+1;4;3;U16;;Input voltage phase 1;U_AC_1;0.1;0;V AC;4
+2;4;4;U16;;Input voltage phase 2;U_AC_2;0.1;0;V AC;4
+3;4;5;U16;;Input voltage phase 3;U_AC_3;0.1;0;V AC;4
+4;4;6;I16;;Input current phase 1;I_AC_1;0.1;0;A AC;4
+5;4;7;I16;;Input current phase 2;I_AC_2;0.1;0;A AC;4
+6;4;8;I16;;Input current phase 3;I_AC_3;0.1;0;A AC;4
+7;4;9;I16;;Input frequency 1;FREQ;0.01;0;Hz;4
+8;4;10;I16;;Input frequency 2;;0.01;0;Hz;4
+9;4;11;I16;;Input frequency 3;;0.01;0;Hz;4
+10;4;12;I16;;Input power 1;;10;0;W;4
+11;4;13;I16;;Input power 2;;10;0;W;4
+12;4;14;I16;;Input power 3;;10;0;W;4
+13;4;15;U16;;Output voltage phase 1;;0.1;0;V AC;4
+14;4;16;U16;;Output voltage phase 2;;0.1;0;V AC;4
+15;4;17;U16;;Output voltage phase 3;;0.1;0;V AC;4
+16;4;18;I16;;Output current phase 1;;0.1;0;A AC;4
+17;4;19;I16;;Output current phase 2;;0.1;0;A AC;4
+18;4;20;I16;;Output current phase 3;;0.1;0;A AC;4
+19;4;21;I16;;Output frequency;;0.01;0;Hz;4
+20;4;22;I16;;Active input current limit;;0.1;0;A;4
+21;4;23;I16;;Output power 1;;10;0;W;4
+22;4;24;I16;;Output power 2;;10;0;W;4
+23;4;25;I16;;Output power 3;;10;0;W;4
+24;4;26;U16;;Battery voltage;;0.01;0;V DC;4
+25;4;27;I16;;Battery current;;0.1;0;A DC;4
+26;4;28;U16;;Phase count;;1;0;count;4
+27;4;29;U16;;Active input;;1;0;;4
+28;4;30;U16;;VE.Bus state of charge;;0.1;0;%;4
+29;4;31;U16;;VE.Bus state;;1;0;;4
+30;4;32;U16;;VE.Bus Error;;1;0;;4
+31;4;33;U16;;Switch Position;;1;0;;4
+32;4;34;U16;;Temperature alarm;;1;0;;4
+33;4;35;U16;;Low battery alarm;;1;0;;4
+34;4;36;U16;;Overload alarm;;1;0;;4
+35;4;37;I16;;ESS power setpoint phase 1 (37);;1;0;W;4
+36;4;38;U16;;ESS disable charge flag phase;;1;0;;4
+37;4;39;U16;;ESS disable feedback flag phase;;1;0;;4
+38;4;40;I16;;ESS power setpoint phase 2 (40);;1;0;W;4
+39;4;41;I16;;ESS power setpoint phase 3 (41);;1;0;W;4
+40;4;42;U16;;Temperatur sensor alarm;;1;0;;4
+41;4;43;U16;;Voltage sensor alarm;;1;0;;4
+42;4;44;U16;;Temperature alarm L1;;1;0;;4
+43;4;45;U16;;Low battery alarm L1;;1;0;;4
+44;4;46;U16;;Overload alarm L1;;1;0;;4
+45;4;47;U16;;Ripple alarm L1;;1;0;;4
+46;4;48;U16;;Temperature alarm L2;;1;0;;4
+47;4;49;U16;;Low battery alarm L2;;1;0;;4
+48;4;50;U16;;Overload alarm L2;;1;0;;4
+49;4;51;U16;;Ripple alarm L2;;1;0;;4
+50;4;52;U16;;Temperature alarm L3;;1;0;;4
+51;4;53;U16;;Low battery alarm L3;;1;0;;4
+52;4;54;U16;;Overload alarm L3;;1;0;;4
+53;4;55;U16;;Ripple alarm L3;;1;0;;4
+54;4;56;U16;;Disable PV inverter;;1;0;;4
+55;4;57;U16;;VE.Bus BMS allows battery to be charged;;1;0;;4
+56;4;58;U16;;VE.Bus BMS allows battery to be discharged;;1;0;;4
+57;4;59;U16;;VE.Bus BMS is expected;;1;0;;4
+58;4;60;U16;;VE.Bus BMS error;;1;0;;4
+59;4;61;I16;;Battery temperature;;0.1;0;Degrees celsius;4
+60;4;62;U16;;VE.Bus Reset;;1;0;;4
+61;4;63;U16;;Phase rotation warning;;1;0;;4
+62;4;64;U16;;Grid lost alarm;;1;0;;4
+63;4;65;U16;;Feed DC overvoltage into grid;;1;0;;4
+64;4;66;U16;;Maximum overvoltage feed-in power L1;;100;0;W;4
+65;4;67;U16;;Maximum overvoltage feed-in power L2;;100;0;W;4
+66;4;68;U16;;Maximum overvoltage feed-in power L3;;100;0;W;4
+67;4;69;U16;;AC input 1 ignored;;1;0;;4
+68;4;70;U16;;AC input 2 ignored;;1;0;;4
+69;4;71;U16;;AcPowerSetpoint acts as feed-in limit;;1;0;;4
+70;4;72;U16;;Solar offset voltage;;1;0;;4
+71;4;73;U16;;Sustain active;;1;0;;4
+72;4;74;U32;;Energy from AC-In 1 to AC-out;;0.01;0;kWh;4
+73;4;76;U32;;Energy from AC-In 1 to battery;;0.01;0;kWh;4
+74;4;78;U32;;Energy from AC-In 2 to AC-out;;0.01;0;kWh;4
+75;4;80;U32;;Energy from AC-In 2 to battery;;0.01;0;kWh;4
+76;4;82;U32;;Energy from AC-out to AC-in 1 (reverse fed PV);;0.01;0;kWh;4
+77;4;84;U32;;Energy from AC-out to AC-in 2 (reverse fed PV);;0.01;0;kWh;4
+78;4;86;U32;;Energy from battery to AC-in 1;;0.01;0;kWh;4
+79;4;88;U32;;Energy from battery to AC-in 2;;0.01;0;kWh;4
+80;4;90;U32;;Energy from battery to AC-out;;0.01;0;kWh;4
+81;4;92;U32;;Energy from AC-out to battery (typically from PV-inverter);;0.01;0;kWh;4
+82;4;94;U16;;Low cell voltage imminent;;1;0;;4
+83;4;95;U16;;Charge state;;1;0;;4
+84;4;96;I32;;ESS power setpoint phase 1 (96);;1;0;W;4
+85;4;98;I32;;ESS power setpoint phase 2 (98);;1;0;W;4
+86;4;100;I32;;ESS power setpoint phase 3 (100);;1;0;W;4
+87;4;102;U16;;Prefer Renewable Energy;;1;0;;4
+88;4;103;U16;;Select Remote Generator;;1;0;;4
+89;4;104;U16;;Remote generator selected;;1;0;;4
+90;4;105;U16;;Redetect VE.Bus system;;1;0;;4
+91;4;106;U16;;Power Assist boost factor;;0.01;0;;4
+92;4;107;U16;;Configured output voltage;;0.01;0;V AC;4
+93;4;108;U16;;PowerAssist enabled;;1;0;;4
+94;4;109;U16;;UPS function enabled;;1;0;;4
+95;4;110;U16;;Relay test OK, VE.Bus unit L1 master;;1;0;;4
+96;4;111;U16;;Relay test OK, VE.Bus unit L2 master;;1;0;;4
+97;4;112;U16;;Relay test OK, VE.Bus unit L3 master;;1;0;;4
+98;4;113;U16;;Relay test OK, VE.Bus unit L1 parallel unit 1;;1;0;;4
+99;4;114;U16;;Relay test OK, VE.Bus unit L2 parallel unit 1;;1;0;;4
+100;4;115;U16;;Relay test OK, VE.Bus unit L3 parallel unit 1;;1;0;;4
+101;4;116;U16;;Relay test OK, VE.Bus unit L1 parallel unit 2;;1;0;;4
+102;4;117;U16;;Relay test OK, VE.Bus unit L2 parallel unit 2;;1;0;;4
+103;4;118;U16;;Relay test OK, VE.Bus unit L3 parallel unit 2;;1;0;;4
+104;4;119;U16;;Relay test OK, VE.Bus unit L1 parallel unit 3;;1;0;;4
+105;4;120;U16;;Relay test OK, VE.Bus unit L2 parallel unit 3;;1;0;;4
+106;4;121;U16;;Relay test OK, VE.Bus unit L3 parallel unit 3;;1;0;;4
+107;4;129;U16;;Weak AC input setting;;1;0;;4
+108;4;130;U32;;Nominal inverter power – Total;;1;0;W;4
+109;4;132;U32;;Nominal inverter power – L1;;1;0;W;4
+110;4;134;U32;;Nominal inverter power – L2;;1;0;W;4
+111;4;136;U32;;Nominal inverter power – L3;;1;0;W;4
+112;4;140_16;STRING;;Custom Name;;1;0;;4
+113;4;200;U16;;Micro grid mode;;1;0;;4
+114;4;201;I16;;Reference frequency f0;;0.01;0;Hz;4
+115;4;202;I16;;Reference power P0;;0.01;0;%;4
+116;4;203;I16;;Minimum active power;;0.01;0;%;4
+117;4;204;I16;;Maximum active power;;0.01;0;%;4
+118;4;205;U16;;Frequency droop value;;0.01;0;%;4
+119;4;206;I16;;Reference reactive power Q0;;0.01;0;%;4
+120;4;207;I16;;Minimum reactive power;;0.01;0;%;4
+121;4;208;I16;;Maximum reactive power;;0.01;0;%;4
+122;4;209;U16;;Voltage droop slope;;0.01;0;%;4
+123;4;210;U16;;Reference voltage U0;;0.01;0;V;4
+124;4;211;U16;;Activate droop mode parameters;;1;0;;4
+125;4;230;U16;;Keep Grid-following or Grid-forming mode alive;;1;0;;4
+126;4;231;U16;;Microgrid error;;1;0;;4
+127;4;232;U16;;Microgrid operation;;1;0;;4
+128;4;233;U16;;Operation change requires reset;;1;0;;4
+129;4;234;U16;;Operation can be changed through modbus;;1;0;;4
+130;4;235;U16;;Microgrid black start allowed;;1;0;;4
+131;4;240;U32;;Microgrid hybrid droop active power reference (100%);;1;0;W;4
+132;4;242;U32;;Microgrid hybrid droop reactive power reference (100%);;1;0;W;4
+133;4;244;U32;;Grid-following (P-Q) active power reference (100%);;1;0;W;4
+134;4;246;U32;;Grid-following (P-Q) reactive power reference (100%);;1;0;W;4

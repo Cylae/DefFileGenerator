@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "AlroSolar",
   "range": "PCS_Definition",
-  "updated_at": "2026-11-27T12:59:43+00:00",
+  "updated_at": "2026-12-23T04:41:23+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/OTH_AlroSolar_PCS_Definition_Generic.csv": {
       "file": "WebdynSunPM/OTH_AlroSolar_PCS_Definition_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "cd394017b3fe9f31e28ab148bfd0faa243dacf61ec01f230cd7cfa98982dd6b9",
-      "size_bytes": 60347,
-      "register_count": 838,
-      "updated_at": "2026-11-27T12:59:43+00:00",
+      "version": "1.0.2",
+      "sha256": "959e5b155abe3b8289420af7ac7f7e010e3cac781e95046520248fcab4a9c064",
+      "size_bytes": 60059,
+      "register_count": 832,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [],
       "history": [
         {
@@ -30,17 +30,25 @@
           "register_count": 838,
           "updated_at": "2026-11-27T12:59:43+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "959e5b155abe3b8289420af7ac7f7e010e3cac781e95046520248fcab4a9c064",
+          "size_bytes": 60059,
+          "register_count": 832,
+          "updated_at": "2026-12-23T04:41:23+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/OTH_AlroSolar_PCS_Definition_Generic.ini": {
       "file": "WebdynSun/OTH_AlroSolar_PCS_Definition_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "f234a8307f0610b674be20d91a03d610ab0f45bec3ec54e8b43a5af5a7d0394c",
-      "size_bytes": 48582,
-      "register_count": 838,
-      "updated_at": "2026-11-27T12:59:43+00:00",
+      "version": "1.0.2",
+      "sha256": "c6279531b56bd1aa35545b24086775791ddfdea3ae2f180bd399886c36dea0fb",
+      "size_bytes": 48556,
+      "register_count": 832,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [],
       "history": [
         {
@@ -57,6 +65,14 @@
           "size_bytes": 48582,
           "register_count": 838,
           "updated_at": "2026-11-27T12:59:43+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "c6279531b56bd1aa35545b24086775791ddfdea3ae2f180bd399886c36dea0fb",
+          "size_bytes": 48556,
+          "register_count": 832,
+          "updated_at": "2026-12-23T04:41:23+00:00",
           "sources": []
         }
       ]

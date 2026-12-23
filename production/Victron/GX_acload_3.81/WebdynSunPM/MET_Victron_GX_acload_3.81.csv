@@ -1,0 +1,20 @@
+Modbus;Meter;Victron;GX_acload_3.81;;;;;;;
+1;4;3900;U16;;L1 Power (3900);;1;0;W;4
+2;4;3901;U16;;L2 Power (3901);;1;0;W;4
+3;4;3902;U16;;L3 Power (3902);;1;0;W;4
+4;4;3903_14;STRING;;Serial number;;1;0;;4
+5;4;3910;U16;;L1 Voltage;;0.1;0;V AC;4
+6;4;3912;U16;;L2 Voltage;;0.1;0;V AC;4
+7;4;3914;U16;;L3 Voltage;;0.1;0;V AC;4
+8;4;3916;U32;;L1 Energy;;0.01;0;kWh;4
+9;4;3918;U32;;L2 Energy;;0.01;0;kWh;4
+10;4;3920;U32;;L3 Energy;;0.01;0;kWh;4
+11;4;3922;U16;;AC Frequency;;0.01;0;Hz;4
+12;4;3924;I32;;L1 Power (3924);;1;0;W;4
+13;4;3926;I32;;L2 Power (3926);;1;0;W;4
+14;4;3928;I32;;L3 Power (3928);;1;0;W;4
+15;4;3930;I16;;L1 Power Factor;;0.001;0;;4
+16;4;3931;I16;;L2 Power Factor;;0.001;0;;4
+17;4;3932;I16;;L3 Power Factor;;0.001;0;;4
+18;4;3933;I16;;Total Power Factor;;0.001;0;;4
+19;4;3940_16;STRING;;Custom Name;;1;0;;4

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Kostal",
   "range": "SunSpecInformationModelReference",
-  "updated_at": "2026-11-26T09:20:59+00:00",
+  "updated_at": "2026-12-23T04:41:24+00:00",
   "sources": [
     {
       "filename": "KOSTAL_SunSpecInformationModelReference.xlsx",
@@ -14,11 +14,11 @@
     "WebdynSunPM/OTH_Kostal_SunSpecInformationModelReference_Generic.csv": {
       "file": "WebdynSunPM/OTH_Kostal_SunSpecInformationModelReference_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "f248e043961bf5842fd67c15148d7b9be3e2c082a8d26c50e23b882c854dbf4d",
-      "size_bytes": 4983,
-      "register_count": 107,
-      "updated_at": "2026-11-26T09:20:59+00:00",
+      "version": "1.0.1",
+      "sha256": "3ddbf1ed75e82bc6338813fb54e7a58b2331497c8b970ad6dc3aaab155a9eaf7",
+      "size_bytes": 4855,
+      "register_count": 104,
+      "updated_at": "2026-12-23T04:41:24+00:00",
       "sources": [
         "KOSTAL_SunSpecInformationModelReference.xlsx"
       ],
@@ -32,17 +32,27 @@
           "sources": [
             "KOSTAL_SunSpecInformationModelReference.xlsx"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "3ddbf1ed75e82bc6338813fb54e7a58b2331497c8b970ad6dc3aaab155a9eaf7",
+          "size_bytes": 4855,
+          "register_count": 104,
+          "updated_at": "2026-12-23T04:41:24+00:00",
+          "sources": [
+            "KOSTAL_SunSpecInformationModelReference.xlsx"
+          ]
         }
       ]
     },
     "WebdynSun/OTH_Kostal_SunSpecInformationModelReference_Generic.ini": {
       "file": "WebdynSun/OTH_Kostal_SunSpecInformationModelReference_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "098b463969bf08f4972668f0699823adb1d52d2ffa48b1cc6544fd58e041197d",
-      "size_bytes": 5529,
-      "register_count": 107,
-      "updated_at": "2026-11-26T09:20:59+00:00",
+      "version": "1.0.1",
+      "sha256": "ce6431f408744d86a4c589681d08838a42a936b6c5db2f8bdf3b99ea10f0bb9c",
+      "size_bytes": 5394,
+      "register_count": 104,
+      "updated_at": "2026-12-23T04:41:24+00:00",
       "sources": [
         "KOSTAL_SunSpecInformationModelReference.xlsx"
       ],
@@ -53,6 +63,16 @@
           "size_bytes": 5529,
           "register_count": 107,
           "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "KOSTAL_SunSpecInformationModelReference.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "ce6431f408744d86a4c589681d08838a42a936b6c5db2f8bdf3b99ea10f0bb9c",
+          "size_bytes": 5394,
+          "register_count": 104,
+          "updated_at": "2026-12-23T04:41:24+00:00",
           "sources": [
             "KOSTAL_SunSpecInformationModelReference.xlsx"
           ]

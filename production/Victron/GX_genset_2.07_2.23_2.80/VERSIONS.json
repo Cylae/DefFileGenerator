@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Victron",
+  "range": "GX_genset_2.07_2.23_2.80",
+  "updated_at": "2026-12-23T04:29:32+00:00",
+  "sources": [
+    {
+      "filename": "CCGX-Modbus-TCP-register-list-2.07.xlsx",
+      "size_bytes": 36677,
+      "sha256": "42fd5cab2291c0198880a98433e972b09c985655db5a339b6cfbcc88231fea35"
+    },
+    {
+      "filename": "CCGX-Modbus-TCP-register-list-2.23.xlsx",
+      "size_bytes": 33706,
+      "sha256": "44ea87e36a237e046a7073af41b1402906bf2236ced415416c287de87c058827"
+    },
+    {
+      "filename": "CCGX-Modbus-TCP-register-list-2.80.xlsx",
+      "size_bytes": 48463,
+      "sha256": "3ab649efbe1866debaee70214a9d122e8db9b9f2f70104efd8dea283754ad490"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Victron_GX_genset_2.07_2.23_2.80.csv": {
+      "file": "WebdynSunPM/OTH_Victron_GX_genset_2.07_2.23_2.80.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "519d9f5bcde4886cf6e527ddea076a365e43b89b86d745b0cf5447cfb2037f9a",
+      "size_bytes": 1133,
+      "register_count": 24,
+      "updated_at": "2026-12-23T04:29:32+00:00",
+      "sources": [
+        "CCGX-Modbus-TCP-register-list-2.07.xlsx",
+        "CCGX-Modbus-TCP-register-list-2.23.xlsx",
+        "CCGX-Modbus-TCP-register-list-2.80.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "519d9f5bcde4886cf6e527ddea076a365e43b89b86d745b0cf5447cfb2037f9a",
+          "size_bytes": 1133,
+          "register_count": 24,
+          "updated_at": "2026-12-23T04:29:32+00:00",
+          "sources": [
+            "CCGX-Modbus-TCP-register-list-2.07.xlsx",
+            "CCGX-Modbus-TCP-register-list-2.23.xlsx",
+            "CCGX-Modbus-TCP-register-list-2.80.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Victron_GX_genset_2.07_2.23_2.80.ini": {
+      "file": "WebdynSun/OTH_Victron_GX_genset_2.07_2.23_2.80.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "21adf129d6589b2ca05147d85156d3cabe43950c0ef1ff6f644236c19fd3ccb2",
+      "size_bytes": 1359,
+      "register_count": 24,
+      "updated_at": "2026-12-23T04:29:32+00:00",
+      "sources": [
+        "CCGX-Modbus-TCP-register-list-2.07.xlsx",
+        "CCGX-Modbus-TCP-register-list-2.23.xlsx",
+        "CCGX-Modbus-TCP-register-list-2.80.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "21adf129d6589b2ca05147d85156d3cabe43950c0ef1ff6f644236c19fd3ccb2",
+          "size_bytes": 1359,
+          "register_count": 24,
+          "updated_at": "2026-12-23T04:29:32+00:00",
+          "sources": [
+            "CCGX-Modbus-TCP-register-list-2.07.xlsx",
+            "CCGX-Modbus-TCP-register-list-2.23.xlsx",
+            "CCGX-Modbus-TCP-register-list-2.80.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

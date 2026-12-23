@@ -245,7 +245,7 @@ def write_definition_file(
                     Generator.sanitize_csv_field(str(reg.get("Tag", ""))),
                     f"{float(reg['CoefA']):.6f}",
                     f"{float(reg['CoefB']):.6f}",
-                    Generator.sanitize_csv_field(str(reg.get("Unit", ""))),
+                    Generator.sanitize_unit(str(reg.get("Unit", ""))),
                     str(reg["Action"]),
                 ]
             )

@@ -1,0 +1,6 @@
+Modbus;Sensor;Victron;GX_tank_2.07;;;;;;;
+1;4;3000;U16;;Product ID;;1;0;;4
+2;4;3001;U32;;Tank capacity;;0.0001;0;m3;4
+3;4;3003;U16;;Tank fluid type;;1;0;;4
+4;4;3004;U16;;Tank level;;0.1;0;%;4
+5;4;3005;U32;;Tank remaining fluid;;0.0001;0;m3;4

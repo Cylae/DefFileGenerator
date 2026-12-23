@@ -10,6 +10,32 @@ import pytest
 from DefFileGenerator.def_gen import Generator, GeneratorConfig, run_generator
 
 
+@pytest.mark.parametrize("unit", ["% VRef", "%/min", "%/s"])
+def test_percent_units_survive_rebuild_without_relaxing_formula_guards(unit):
+    import io
+
+    def render(value):
+        stream = io.StringIO(newline="")
+        row = dict(
+            Info1="4",
+            Info2="0",
+            Info3="U16",
+            Info4="",
+            Name=value,
+            Tag="",
+            CoefA="1",
+            CoefB="0",
+            Unit=value,
+            Action="4",
+        )
+        assert Generator.write_output_csv(stream, [row])
+        return list(csv.reader(io.StringIO(stream.getvalue()), delimiter=";"))[1]
+
+    assert render(unit)[9] == unit
+    assert render(unit)[5] == "'" + unit
+    assert render(unit + "=1")[9] == "'" + unit + "=1"
+
+
 def test_generation_records_diagnostics_and_filters_placeholders(tmp_path):
     rows = [
         {"Name": "Reserved 12", "Address": 100, "Type": "U32"},

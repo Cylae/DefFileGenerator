@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Gen24_Primo_IntSF",
+  "updated_at": "2026-12-23T04:29:37+00:00",
+  "sources": [
+    {
+      "filename": "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx",
+      "size_bytes": 33762,
+      "sha256": "902414a1f1a3ab05f767a6aebf8b2303bde2bb47fc73d0c26cbb838e0434f2a7"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Fronius_Gen24_Primo_IntSF.csv": {
+      "file": "WebdynSunPM/INV_Fronius_Gen24_Primo_IntSF.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c9c46a387257136c454142049b41e0ea6f3fb440f00c0befe50d56bfe42f284a",
+      "size_bytes": 5982,
+      "register_count": 110,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c9c46a387257136c454142049b41e0ea6f3fb440f00c0befe50d56bfe42f284a",
+          "size_bytes": 5982,
+          "register_count": 110,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_Gen24_Primo_IntSF.ini": {
+      "file": "WebdynSun/INV_Fronius_Gen24_Primo_IntSF.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e2b8612f9722352f09e11e084d305597b7932c42a97f5bffe2fa30bce294be9e",
+      "size_bytes": 5025,
+      "register_count": 110,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e2b8612f9722352f09e11e084d305597b7932c42a97f5bffe2fa30bce294be9e",
+          "size_bytes": 5025,
+          "register_count": 110,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

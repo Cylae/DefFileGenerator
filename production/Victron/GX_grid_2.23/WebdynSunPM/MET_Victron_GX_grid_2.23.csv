@@ -1,0 +1,23 @@
+Modbus;Meter;Victron;GX_grid_2.23;;;;;;;
+1;4;2600;I16;;Grid L1 - Power;;1;0;W;4
+2;4;2601;I16;;Grid L2 - Power;;1;0;W;4
+3;4;2602;I16;;Grid L3 - Power;;1;0;W;4
+4;4;2603;U16;;Grid L1 - Energy from net (2603);;0.01;0;kWh;4
+5;4;2604;U16;;Grid L2 - Energy from net (2604);;0.01;0;kWh;4
+6;4;2605;U16;;Grid L3 - Energy from net (2605);;0.01;0;kWh;4
+7;4;2606;U16;;Grid L1 - Energy to net (2606);;0.01;0;kWh;4
+8;4;2607;U16;;Grid L2 - Energy to net (2607);;0.01;0;kWh;4
+9;4;2608;U16;;Grid L3 - Energy to net (2608);;0.01;0;kWh;4
+10;4;2609_14;STRING;;Serial;;1;0;;4
+11;4;2616;U16;;Grid L1 – Voltage;;0.1;0;V AC;4
+12;4;2617;I16;;Grid L1 – Current;;0.1;0;A AC;4
+13;4;2618;U16;;Grid L2 – Voltage;;0.1;0;V AC;4
+14;4;2619;I16;;Grid L2 – Current;;0.1;0;A AC;4
+15;4;2620;U16;;Grid L3 – Voltage;;0.1;0;V AC;4
+16;4;2621;I16;;Grid L3 – Current;;0.1;0;A AC;4
+17;4;2622;U32;;Grid L1 - Energy from net (2622);;0.01;0;kWh;4
+18;4;2624;U32;;Grid L2 - Energy from net (2624);;0.01;0;kWh;4
+19;4;2626;U32;;Grid L3 - Energy from net (2626);;0.01;0;kWh;4
+20;4;2628;U32;;Grid L1 - Energy to net (2628);;0.01;0;kWh;4
+21;4;2630;U32;;Grid L2 - Energy to net (2630);;0.01;0;kWh;4
+22;4;2632;U32;;Grid L3 - Energy to net (2632);;0.01;0;kWh;4

@@ -1,0 +1,11 @@
+Modbus;Meter;Victron;GX_grid_2.07;;;;;;;
+1;4;2600;I16;;Grid L1 - Power;;1;0;W;4
+2;4;2601;I16;;Grid L2 - Power;;1;0;W;4
+3;4;2602;I16;;Grid L3 - Power;;1;0;W;4
+4;4;2603;U16;;Grid L1 - Energy from net;;0.01;0;kWh;4
+5;4;2604;U16;;Grid L2 - Energy from net;;0.01;0;kWh;4
+6;4;2605;U16;;Grid L3 - Energy from net;;0.01;0;kWh;4
+7;4;2606;U16;;Grid L1 - Energy to net;;0.01;0;kWh;4
+8;4;2607;U16;;Grid L2 - Energy to net;;0.01;0;kWh;4
+9;4;2608;U16;;Grid L3 - Energy to net;;0.01;0;kWh;4
+10;4;2609_14;STRING;;Serial;;1;0;;4

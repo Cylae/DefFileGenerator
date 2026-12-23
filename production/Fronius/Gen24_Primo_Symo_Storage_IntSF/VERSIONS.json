@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Gen24_Primo_Symo_Storage_IntSF",
+  "updated_at": "2026-12-23T04:29:37+00:00",
+  "sources": [
+    {
+      "filename": "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx",
+      "size_bytes": 40261,
+      "sha256": "485341911bb3644d222c2f6c998c835bf9ec57535e54bcddd08244cb48c00080"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Fronius_Gen24_Primo_Symo_Storage_IntSF.csv": {
+      "file": "WebdynSunPM/INV_Fronius_Gen24_Primo_Symo_Storage_IntSF.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "8a398cb6a5c142d85b431e454dfb6692e3662fe624b4de6ec24f86559ddd4fe4",
+      "size_bytes": 2621,
+      "register_count": 45,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8a398cb6a5c142d85b431e454dfb6692e3662fe624b4de6ec24f86559ddd4fe4",
+          "size_bytes": 2621,
+          "register_count": 45,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_Gen24_Primo_Symo_Storage_IntSF.ini": {
+      "file": "WebdynSun/INV_Fronius_Gen24_Primo_Symo_Storage_IntSF.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2024975701fda6ebf7c7dca7781364fc5bfa2fbdb64e8e92460df22ef36775b4",
+      "size_bytes": 2537,
+      "register_count": 45,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2024975701fda6ebf7c7dca7781364fc5bfa2fbdb64e8e92460df22ef36775b4",
+          "size_bytes": 2537,
+          "register_count": 45,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -31,15 +31,11 @@ Modbus;Inverter;Ingeteam;1play_ABF1000 Generic;;;;;;;
 30;4;35;I16;;Output reactive power;Q_AC;1.000000;0.000000;Var;4
 31;4;36;I16;;Cosine of Phi;;1000.000000;0.000000;;4
 32;4;37;I16;;PV current;I_DC;100.000000;0.000000;Amps;4
-33;4;38;I16;;Reserved;;1.000000;0.000000;;0
-34;4;39;I16;;PV voltage;U_DC;1.000000;0.000000;Vdc;4
-35;4;40;I16;;Reserved_1;;1.000000;0.000000;;0
-36;4;41;I16;;PV power;P_DC;1.000000;0.000000;Wat;4
-37;4;42;I16;;Reserved_2;;1.000000;0.000000;;0
-38;4;43;I16;;Reserved_3;;1.000000;0.000000;;0
-39;4;44;U16;;Isolation resistance of PV field;R_ISO;1.000000;0.000000;kOhm;4
-40;4;45;I16;;Wattmeter measurement (Self-Consumption mode);;1.000000;0.000000;Watt;4
-41;4;46;U16;;Active Power Reduction rate;;1.000000;0.000000;%;4
-42;4;47;U16;;Active Power Reduction Reason;;1.000000;0.000000;Reason;4
-43;4;48;U16;;Reactive Power Reference type;;1.000000;0.000000;Reason;4
-44;4;49;U32;;Daily energy value;E_DAY;100.000000;0.000000;KWh;4
+33;4;39;I16;;PV voltage;U_DC;1.000000;0.000000;Vdc;4
+34;4;41;I16;;PV power;P_DC;1.000000;0.000000;Wat;4
+35;4;44;U16;;Isolation resistance of PV field;R_ISO;1.000000;0.000000;kOhm;4
+36;4;45;I16;;Wattmeter measurement (Self-Consumption mode);;1.000000;0.000000;Watt;4
+37;4;46;U16;;Active Power Reduction rate;;1.000000;0.000000;%;4
+38;4;47;U16;;Active Power Reduction Reason;;1.000000;0.000000;Reason;4
+39;4;48;U16;;Reactive Power Reference type;;1.000000;0.000000;Reason;4
+40;4;49;U32;;Daily energy value;E_DAY;100.000000;0.000000;KWh;4

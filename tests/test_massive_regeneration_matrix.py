@@ -33,6 +33,41 @@ CATALOG_DIR = REPO_ROOT / "catalog"
 SOURCES_MANIFEST = REPO_ROOT / "sources" / "MANIFEST.json"
 
 
+def test_victron_gx_workbooks_keep_native_address_sign_and_divisor():
+    from DefFileGenerator.vendors.victron import VictronEngine
+
+    models = VictronEngine.get_model_definitions(REPO_ROOT)
+    for rev in ("2.07", "2.23", "2.80"):
+        key = f"CCGX-Modbus-TCP-register-list-{rev}"
+        regs = {reg.address: reg for reg in models[key][2]}
+        assert regs["3"].data_type == "U16"
+        assert 2302 * float(regs["3"].coef_a) == pytest.approx(230.2)
+        assert regs["6"].data_type == "I16"
+        assert regs["265"].coef_a == "-0.1"
+        assert regs["2800"].data_type == "I32"
+        assert regs["2800"].coef_a == "0.0000001"
+        assert regs["2609_14"].data_type == "STRING"
+        assert not {"267", "276", "277", "297", "298", "299", "300", "781"} & regs.keys()
+        assert all(r.fc == "4" and r.action == "4" for r in regs.values())
+    assert not {"3725", "3902", "3911", "3913", "3915"} & regs.keys()
+    assert len([k for k in models if k.startswith("GX_") and "3.81" in k]) == 33
+    clock = {r.address: r for r in models["GX_system_3.81"][2]}
+    assert clock["830"].data_type == clock["832"].data_type == "U32"
+    assert "5209" not in {r.address for r in models["GX_dcgenset_3.81"][2]}
+    for hardware in ("V1", "V2"):
+        direct = {r.address: r for r in models[f"EVCS_{hardware}_3.9"][2]}
+        assert all(r.fc == "3" for r in direct.values())
+        assert direct["5023"].data_type == "U32" and direct["5023"].coef_a == "0.01"
+        assert "5024" not in direct and "5009" not in direct
+        assert ("5121" in direct) == (hardware == "V2")
+    for key, (_, filename, registers) in models.items():
+        path = PRODUCTION_DIR / "Victron" / key / "WebdynSunPM" / filename
+        assert path.is_file(), key
+        assert Generator().validate_csv_detailed(str(path), strict=True).is_valid
+        assert all(r.action == "4" for r in registers)
+        assert all(r.name.upper() != "RESERVED" and float(r.coef_a) != 0 for r in registers)
+
+
 def _to_csv_map(res: Any) -> dict[str, Path]:
     if isinstance(res, dict):
         return {str(k): Path(v) for k, v in res.items() if Path(v).suffix == ".csv"}

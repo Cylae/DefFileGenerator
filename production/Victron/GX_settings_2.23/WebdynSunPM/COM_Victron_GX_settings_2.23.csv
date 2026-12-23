@@ -1,0 +1,3 @@
+Modbus;Logger;Victron;GX_settings_2.23;;;;;;;
+1;4;2900;U16;;ESS BatteryLife state;;1;0;;4
+2;4;2901;U16;;ESS Minimum SoC (unless grid fails);;0.1;0;%;4

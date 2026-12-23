@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "SunSpec_Controls_IntSF",
+  "updated_at": "2026-12-23T04:29:37+00:00",
+  "sources": [
+    {
+      "filename": "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx",
+      "size_bytes": 33762,
+      "sha256": "902414a1f1a3ab05f767a6aebf8b2303bde2bb47fc73d0c26cbb838e0434f2a7"
+    },
+    {
+      "filename": "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx",
+      "size_bytes": 40261,
+      "sha256": "485341911bb3644d222c2f6c998c835bf9ec57535e54bcddd08244cb48c00080"
+    },
+    {
+      "filename": "Tauro_ECO_Inverter_Register_Map_Int&SF.xlsx",
+      "size_bytes": 32484,
+      "sha256": "46bce055866baaf23f7595f5e36da74dab8cfc3f65b454570dd4172c82ef21b2"
+    },
+    {
+      "filename": "Tauro_Inverter_Register_Map_Int&SF.xlsx",
+      "size_bytes": 34506,
+      "sha256": "3f70872a5a6cc5b1c0dd794b31c2130f1f1f20a8b1cad998fc84c1ccb7def6e3"
+    },
+    {
+      "filename": "Verto_Inverter_Register_Map_3MPPT_Int&SF.xlsx",
+      "size_bytes": 34577,
+      "sha256": "516557e0e6c0f791fc13c21f39b6a1f2d6edb154f61e3821e584a7ddca809eb7"
+    },
+    {
+      "filename": "Verto_Inverter_Register_Map_3MPPT_Int&SF_storage.xlsx",
+      "size_bytes": 41098,
+      "sha256": "893d621d0ec8275305a6ca22034fb9c0838867c9f3fe41ca541b1e7596cbd58a"
+    },
+    {
+      "filename": "Verto_Inverter_Register_Map_4MPPT_Int&SF.xlsx",
+      "size_bytes": 35517,
+      "sha256": "84e7474767238ef007be7c274d7c8527e778e856d60f5d94ffa9cfc60612da14"
+    },
+    {
+      "filename": "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx",
+      "size_bytes": 42044,
+      "sha256": "368f752b56e1d4d9e887b12ad944a559973c4bb16ccb1fabe027f281700b55cd"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Fronius_SunSpec_Controls_IntSF.csv": {
+      "file": "WebdynSunPM/INV_Fronius_SunSpec_Controls_IntSF.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "dda99e01af2cbd73b80c5b6ba7e9d818144f2d7453eb439e79775d8f42eeaca6",
+      "size_bytes": 1440,
+      "register_count": 24,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx",
+        "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx",
+        "Tauro_ECO_Inverter_Register_Map_Int&SF.xlsx",
+        "Tauro_Inverter_Register_Map_Int&SF.xlsx",
+        "Verto_Inverter_Register_Map_3MPPT_Int&SF.xlsx",
+        "Verto_Inverter_Register_Map_3MPPT_Int&SF_storage.xlsx",
+        "Verto_Inverter_Register_Map_4MPPT_Int&SF.xlsx",
+        "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "dda99e01af2cbd73b80c5b6ba7e9d818144f2d7453eb439e79775d8f42eeaca6",
+          "size_bytes": 1440,
+          "register_count": 24,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx",
+            "Tauro_ECO_Inverter_Register_Map_Int&SF.xlsx",
+            "Tauro_Inverter_Register_Map_Int&SF.xlsx",
+            "Verto_Inverter_Register_Map_3MPPT_Int&SF.xlsx",
+            "Verto_Inverter_Register_Map_3MPPT_Int&SF_storage.xlsx",
+            "Verto_Inverter_Register_Map_4MPPT_Int&SF.xlsx",
+            "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_SunSpec_Controls_IntSF.ini": {
+      "file": "WebdynSun/INV_Fronius_SunSpec_Controls_IntSF.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3049514d5c0d2dfaea95b1a6f6bf8753736949ea0798c35ada058c70e15ffac7",
+      "size_bytes": 1356,
+      "register_count": 24,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx",
+        "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx",
+        "Tauro_ECO_Inverter_Register_Map_Int&SF.xlsx",
+        "Tauro_Inverter_Register_Map_Int&SF.xlsx",
+        "Verto_Inverter_Register_Map_3MPPT_Int&SF.xlsx",
+        "Verto_Inverter_Register_Map_3MPPT_Int&SF_storage.xlsx",
+        "Verto_Inverter_Register_Map_4MPPT_Int&SF.xlsx",
+        "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3049514d5c0d2dfaea95b1a6f6bf8753736949ea0798c35ada058c70e15ffac7",
+          "size_bytes": 1356,
+          "register_count": 24,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF.xlsx",
+            "Gen24_Primo_Symo_Inverter_Register_Map_Int&SF_storage.xlsx",
+            "Tauro_ECO_Inverter_Register_Map_Int&SF.xlsx",
+            "Tauro_Inverter_Register_Map_Int&SF.xlsx",
+            "Verto_Inverter_Register_Map_3MPPT_Int&SF.xlsx",
+            "Verto_Inverter_Register_Map_3MPPT_Int&SF_storage.xlsx",
+            "Verto_Inverter_Register_Map_4MPPT_Int&SF.xlsx",
+            "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

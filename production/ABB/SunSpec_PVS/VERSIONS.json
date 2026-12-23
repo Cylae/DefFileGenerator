@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "ABB",
   "range": "SunSpec_PVS",
-  "updated_at": "2026-12-04T14:57:45+00:00",
+  "updated_at": "2026-12-23T04:41:22+00:00",
   "sources": [
     {
       "filename": "SUNSPEC_PVS-100_120_PICS_Rev_005.xlsx",
@@ -29,11 +29,11 @@
     "WebdynSunPM/OTH_ABB_SunSpec_PVS_Generic.csv": {
       "file": "WebdynSunPM/OTH_ABB_SunSpec_PVS_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.3",
-      "sha256": "df363fb80f6f47a064624db32de89e155872567607032b0cd8355712c8a18c80",
-      "size_bytes": 47418,
-      "register_count": 981,
-      "updated_at": "2026-12-04T14:57:45+00:00",
+      "version": "1.0.4",
+      "sha256": "09b4ce8210aaee2c88ece19ce53d62da437558fa16bf0d167ce27662a5bbdc2b",
+      "size_bytes": 47110,
+      "register_count": 974,
+      "updated_at": "2026-12-23T04:41:22+00:00",
       "sources": [
         "SUNSPEC_PVS-100_120_PICS_Rev_005.xlsx",
         "SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.xlsx",
@@ -92,17 +92,30 @@
             "SUNSPEC_PVS-175_PICS_Rev_003.xlsx",
             "SUNSPEC_PVS-50_60_PICS_Rev_3.xlsx"
           ]
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "09b4ce8210aaee2c88ece19ce53d62da437558fa16bf0d167ce27662a5bbdc2b",
+          "size_bytes": 47110,
+          "register_count": 974,
+          "updated_at": "2026-12-23T04:41:22+00:00",
+          "sources": [
+            "SUNSPEC_PVS-100_120_PICS_Rev_005.xlsx",
+            "SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.xlsx",
+            "SUNSPEC_PVS-175_PICS_Rev_003.xlsx",
+            "SUNSPEC_PVS-50_60_PICS_Rev_3.xlsx"
+          ]
         }
       ]
     },
     "WebdynSun/OTH_ABB_SunSpec_PVS_Generic.ini": {
       "file": "WebdynSun/OTH_ABB_SunSpec_PVS_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.3",
-      "sha256": "a05123b43824b6b01863a0243cf9752db2bbc603ed78394ca52a3d57c09bc039",
-      "size_bytes": 33365,
-      "register_count": 981,
-      "updated_at": "2026-12-04T14:57:45+00:00",
+      "version": "1.0.4",
+      "sha256": "d930b0d1b41c37db7740ea66d9e75a549088f544da8efaa44922c64c883445de",
+      "size_bytes": 33272,
+      "register_count": 974,
+      "updated_at": "2026-12-23T04:41:22+00:00",
       "sources": [
         "SUNSPEC_PVS-100_120_PICS_Rev_005.xlsx",
         "SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.xlsx",
@@ -155,6 +168,19 @@
           "size_bytes": 33365,
           "register_count": 981,
           "updated_at": "2026-12-04T14:57:45+00:00",
+          "sources": [
+            "SUNSPEC_PVS-100_120_PICS_Rev_005.xlsx",
+            "SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.xlsx",
+            "SUNSPEC_PVS-175_PICS_Rev_003.xlsx",
+            "SUNSPEC_PVS-50_60_PICS_Rev_3.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "d930b0d1b41c37db7740ea66d9e75a549088f544da8efaa44922c64c883445de",
+          "size_bytes": 33272,
+          "register_count": 974,
+          "updated_at": "2026-12-23T04:41:22+00:00",
           "sources": [
             "SUNSPEC_PVS-100_120_PICS_Rev_005.xlsx",
             "SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.xlsx",

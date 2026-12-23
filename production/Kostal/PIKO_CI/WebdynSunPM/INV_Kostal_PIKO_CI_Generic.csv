@@ -79,4 +79,3 @@ Modbus;Inverter;Kostal;PIKO_CI Generic;;;;;;;
 78;3;579;I16;;Energy Scale Factor;;1.000000;0.000000;;4
 79;4;4126;U16;;High DC component of output current;I_DC;1.000000;0.000000;;4
 80;4;4127;U16;;Grid over voltage;;1.000000;0.000000;;4
-81;4;4128;U16;;Reserved;;1.000000;0.000000;;0

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Victron",
+  "range": "GX_battery_3.81",
+  "updated_at": "2026-12-23T04:29:34+00:00",
+  "sources": [
+    {
+      "filename": "CCGX-Modbus-TCP-register-list-3.81.xlsx",
+      "size_bytes": 75950,
+      "sha256": "5a81fbf8226bd1f35cfa681a438322766633f958d5a55a65a60ee2eff888110d"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/BAT_Victron_GX_battery_3.81.csv": {
+      "file": "WebdynSunPM/BAT_Victron_GX_battery_3.81.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b581b92dc69f0b18abf8760f6136ee625bd3e26d90a0dcd4153b179c2cdfbe3a",
+      "size_bytes": 5145,
+      "register_count": 99,
+      "updated_at": "2026-12-23T04:29:34+00:00",
+      "sources": [
+        "CCGX-Modbus-TCP-register-list-3.81.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b581b92dc69f0b18abf8760f6136ee625bd3e26d90a0dcd4153b179c2cdfbe3a",
+          "size_bytes": 5145,
+          "register_count": 99,
+          "updated_at": "2026-12-23T04:29:34+00:00",
+          "sources": [
+            "CCGX-Modbus-TCP-register-list-3.81.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/BAT_Victron_GX_battery_3.81.ini": {
+      "file": "WebdynSun/BAT_Victron_GX_battery_3.81.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6a375f79e302371d5a69cfac28c116134fac3505f32f55c589c0ae6cc23c2cab",
+      "size_bytes": 5501,
+      "register_count": 99,
+      "updated_at": "2026-12-23T04:29:34+00:00",
+      "sources": [
+        "CCGX-Modbus-TCP-register-list-3.81.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6a375f79e302371d5a69cfac28c116134fac3505f32f55c589c0ae6cc23c2cab",
+          "size_bytes": 5501,
+          "register_count": 99,
+          "updated_at": "2026-12-23T04:29:34+00:00",
+          "sources": [
+            "CCGX-Modbus-TCP-register-list-3.81.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

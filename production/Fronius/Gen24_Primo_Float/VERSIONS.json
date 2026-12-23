@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Gen24_Primo_Float",
+  "updated_at": "2026-12-23T04:29:37+00:00",
+  "sources": [
+    {
+      "filename": "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx",
+      "size_bytes": 32507,
+      "sha256": "bcea32ab7dfcc5b2437547a2b1b29cad2df8420b843c329b9fba424cf8e88862"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Fronius_Gen24_Primo_Float.csv": {
+      "file": "WebdynSunPM/INV_Fronius_Gen24_Primo_Float.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b360d005aa954cea76273a67db9fa0c308db90e9f410005c538d3c1db601c187",
+      "size_bytes": 5472,
+      "register_count": 100,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b360d005aa954cea76273a67db9fa0c308db90e9f410005c538d3c1db601c187",
+          "size_bytes": 5472,
+          "register_count": 100,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_Gen24_Primo_Float.ini": {
+      "file": "WebdynSun/INV_Fronius_Gen24_Primo_Float.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b781a097575fd4d574e6ba3c99fb8740d102805dd166ae7ca33002c7e816cbe1",
+      "size_bytes": 4650,
+      "register_count": 100,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b781a097575fd4d574e6ba3c99fb8740d102805dd166ae7ca33002c7e816cbe1",
+          "size_bytes": 4650,
+          "register_count": 100,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

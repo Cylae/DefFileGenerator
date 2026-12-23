@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Verto_4MPPT_Storage_IntSF",
+  "updated_at": "2026-12-23T04:29:38+00:00",
+  "sources": [
+    {
+      "filename": "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx",
+      "size_bytes": 42044,
+      "sha256": "368f752b56e1d4d9e887b12ad944a559973c4bb16ccb1fabe027f281700b55cd"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Fronius_Verto_4MPPT_Storage_IntSF.csv": {
+      "file": "WebdynSunPM/INV_Fronius_Verto_4MPPT_Storage_IntSF.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "459e5111fa79f5cc871c900c29a04119ae2fdb44f1054a522686fcb776977dc4",
+      "size_bytes": 2616,
+      "register_count": 45,
+      "updated_at": "2026-12-23T04:29:38+00:00",
+      "sources": [
+        "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "459e5111fa79f5cc871c900c29a04119ae2fdb44f1054a522686fcb776977dc4",
+          "size_bytes": 2616,
+          "register_count": 45,
+          "updated_at": "2026-12-23T04:29:38+00:00",
+          "sources": [
+            "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_Verto_4MPPT_Storage_IntSF.ini": {
+      "file": "WebdynSun/INV_Fronius_Verto_4MPPT_Storage_IntSF.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "72a9a812d7badf05a3e5510703b3d587ebe05ea20255f7c469c67c1810c81f23",
+      "size_bytes": 2537,
+      "register_count": 45,
+      "updated_at": "2026-12-23T04:29:38+00:00",
+      "sources": [
+        "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "72a9a812d7badf05a3e5510703b3d587ebe05ea20255f7c469c67c1810c81f23",
+          "size_bytes": 2537,
+          "register_count": 45,
+          "updated_at": "2026-12-23T04:29:38+00:00",
+          "sources": [
+            "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

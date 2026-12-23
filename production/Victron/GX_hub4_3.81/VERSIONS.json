@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Victron",
+  "range": "GX_hub4_3.81",
+  "updated_at": "2026-12-23T04:29:34+00:00",
+  "sources": [
+    {
+      "filename": "CCGX-Modbus-TCP-register-list-3.81.xlsx",
+      "size_bytes": 75950,
+      "sha256": "5a81fbf8226bd1f35cfa681a438322766633f958d5a55a65a60ee2eff888110d"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/COM_Victron_GX_hub4_3.81.csv": {
+      "file": "WebdynSunPM/COM_Victron_GX_hub4_3.81.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6007e59113d59288ceddddc8938e227ead1ca6381926668862a0990d0320c00e",
+      "size_bytes": 224,
+      "register_count": 3,
+      "updated_at": "2026-12-23T04:29:34+00:00",
+      "sources": [
+        "CCGX-Modbus-TCP-register-list-3.81.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6007e59113d59288ceddddc8938e227ead1ca6381926668862a0990d0320c00e",
+          "size_bytes": 224,
+          "register_count": 3,
+          "updated_at": "2026-12-23T04:29:34+00:00",
+          "sources": [
+            "CCGX-Modbus-TCP-register-list-3.81.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/COM_Victron_GX_hub4_3.81.ini": {
+      "file": "WebdynSun/COM_Victron_GX_hub4_3.81.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3329b27ac867a48cd8ed49b4678260964669310b5edec9bbc17047f06ecb4c07",
+      "size_bytes": 558,
+      "register_count": 3,
+      "updated_at": "2026-12-23T04:29:34+00:00",
+      "sources": [
+        "CCGX-Modbus-TCP-register-list-3.81.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3329b27ac867a48cd8ed49b4678260964669310b5edec9bbc17047f06ecb4c07",
+          "size_bytes": 558,
+          "register_count": 3,
+          "updated_at": "2026-12-23T04:29:34+00:00",
+          "sources": [
+            "CCGX-Modbus-TCP-register-list-3.81.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

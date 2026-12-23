@@ -1,0 +1,8 @@
+Modbus;Other;Victron;GX_heatpump_3.81;;;;;;;
+1;4;5500;U16;;Product ID;;1;0;;4
+2;4;5501;U16;;Heatpump state;;1;0;;4
+3;4;5502;U32;;Power consumed by heatpump;;1;0;W;4
+4;4;5504;U32;;Total energy consumed;;0.01;0;kWh;4
+5;4;5506;I16;;Current temperature of medium (room, water);;0.1;0;Degrees celsius;4
+6;4;5507;I16;;Target temperature of medium;;0.1;0;Degrees celsius;4
+7;4;5510_16;STRING;;Custom Name;;1;0;;4

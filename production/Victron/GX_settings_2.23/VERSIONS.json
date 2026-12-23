@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Victron",
+  "range": "GX_settings_2.23",
+  "updated_at": "2026-12-23T04:29:33+00:00",
+  "sources": [
+    {
+      "filename": "CCGX-Modbus-TCP-register-list-2.23.xlsx",
+      "size_bytes": 33706,
+      "sha256": "44ea87e36a237e046a7073af41b1402906bf2236ced415416c287de87c058827"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/COM_Victron_GX_settings_2.23.csv": {
+      "file": "WebdynSunPM/COM_Victron_GX_settings_2.23.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "fb8cdb0046a5f9a4c05911f22e992d4ac46c0c06fcb2e1d260075ff7e71e4be8",
+      "size_bytes": 154,
+      "register_count": 2,
+      "updated_at": "2026-12-23T04:29:33+00:00",
+      "sources": [
+        "CCGX-Modbus-TCP-register-list-2.23.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "fb8cdb0046a5f9a4c05911f22e992d4ac46c0c06fcb2e1d260075ff7e71e4be8",
+          "size_bytes": 154,
+          "register_count": 2,
+          "updated_at": "2026-12-23T04:29:33+00:00",
+          "sources": [
+            "CCGX-Modbus-TCP-register-list-2.23.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/COM_Victron_GX_settings_2.23.ini": {
+      "file": "WebdynSun/COM_Victron_GX_settings_2.23.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4f645e326acfeb1da1c7d44fd3851269c5c3880961ade9d840c5396a3ffe4743",
+      "size_bytes": 437,
+      "register_count": 2,
+      "updated_at": "2026-12-23T04:29:33+00:00",
+      "sources": [
+        "CCGX-Modbus-TCP-register-list-2.23.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4f645e326acfeb1da1c7d44fd3851269c5c3880961ade9d840c5396a3ffe4743",
+          "size_bytes": 437,
+          "register_count": 2,
+          "updated_at": "2026-12-23T04:29:33+00:00",
+          "sources": [
+            "CCGX-Modbus-TCP-register-list-2.23.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

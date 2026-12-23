@@ -1,0 +1,7 @@
+Modbus;Sensor;Victron;GX_gps_2.07_2.23;;;;;;;
+1;4;2800;I32;;Latitude;;0.0000001;0;Decimal degrees;4
+2;4;2802;I32;;Longitude;;0.0000001;0;Decimal degrees;4
+3;4;2804;U16;;Course;;0.01;0;Degrees;4
+4;4;2805;U16;;Speed;;0.01;0;m/s;4
+5;4;2806;U16;;GPS fix;;1;0;;4
+6;4;2807;U16;;GPS number of satellites;;1;0;;4

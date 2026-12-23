@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Gen24_Symo_Float",
+  "updated_at": "2026-12-23T04:29:37+00:00",
+  "sources": [
+    {
+      "filename": "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx",
+      "size_bytes": 32507,
+      "sha256": "bcea32ab7dfcc5b2437547a2b1b29cad2df8420b843c329b9fba424cf8e88862"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Fronius_Gen24_Symo_Float.csv": {
+      "file": "WebdynSunPM/INV_Fronius_Gen24_Symo_Float.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "07bff316fa1e412b7e4dca9b82acebefb78d98abb5bec1d5a0c76f131e4ad1d5",
+      "size_bytes": 5892,
+      "register_count": 107,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "07bff316fa1e412b7e4dca9b82acebefb78d98abb5bec1d5a0c76f131e4ad1d5",
+          "size_bytes": 5892,
+          "register_count": 107,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_Gen24_Symo_Float.ini": {
+      "file": "WebdynSun/INV_Fronius_Gen24_Symo_Float.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "bc57337e1fa3f5d4b1a64521bd1a44c7d3f6964245fe45e4b73495db21b476ce",
+      "size_bytes": 4870,
+      "register_count": 107,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bc57337e1fa3f5d4b1a64521bd1a44c7d3f6964245fe45e4b73495db21b476ce",
+          "size_bytes": 4870,
+          "register_count": 107,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Gen24_Primo_Symo_Inverter_Register_Map_Float.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

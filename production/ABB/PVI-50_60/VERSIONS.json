@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "ABB",
   "range": "PVI-50_60",
-  "updated_at": "2026-12-08T15:08:33+00:00",
+  "updated_at": "2026-12-23T04:41:22+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_ABB_PVI-50_60_Generic.csv": {
       "file": "WebdynSunPM/INV_ABB_PVI-50_60_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.4",
-      "sha256": "3d14eff59cc02d95a8d2b8305942ab5217cbd6888af0a1d7d0aebe29030222c3",
-      "size_bytes": 54283,
-      "register_count": 1060,
-      "updated_at": "2026-12-08T15:08:33+00:00",
+      "version": "1.0.5",
+      "sha256": "11dbd35578da217118ee36502959bfbab4f5616b14a2e9a9f86e659703fa76bf",
+      "size_bytes": 53968,
+      "register_count": 1053,
+      "updated_at": "2026-12-23T04:41:22+00:00",
       "sources": [],
       "history": [
         {
@@ -54,17 +54,25 @@
           "register_count": 1060,
           "updated_at": "2026-12-08T15:08:33+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.5",
+          "sha256": "11dbd35578da217118ee36502959bfbab4f5616b14a2e9a9f86e659703fa76bf",
+          "size_bytes": 53968,
+          "register_count": 1053,
+          "updated_at": "2026-12-23T04:41:22+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_ABB_PVI-50_60_Generic.ini": {
       "file": "WebdynSun/INV_ABB_PVI-50_60_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.4",
-      "sha256": "c37fe73cb9b1085ac76a4fc0eb944d953015114f19db3f18e4b168cfcd3f9f85",
-      "size_bytes": 41194,
-      "register_count": 1060,
-      "updated_at": "2026-12-08T15:08:33+00:00",
+      "version": "1.0.5",
+      "sha256": "a5ca50f5869b03c267cf43758d26bba6d2bcef5195d97902474dd32b1ed696ea",
+      "size_bytes": 41112,
+      "register_count": 1053,
+      "updated_at": "2026-12-23T04:41:22+00:00",
       "sources": [],
       "history": [
         {
@@ -105,6 +113,14 @@
           "size_bytes": 41194,
           "register_count": 1060,
           "updated_at": "2026-12-08T15:08:33+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.5",
+          "sha256": "a5ca50f5869b03c267cf43758d26bba6d2bcef5195d97902474dd32b1ed696ea",
+          "size_bytes": 41112,
+          "register_count": 1053,
+          "updated_at": "2026-12-23T04:41:22+00:00",
           "sources": []
         }
       ]

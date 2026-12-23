@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Ingeteam",
   "range": "Modbus_PowerMax",
-  "updated_at": "2026-11-26T09:20:59+00:00",
+  "updated_at": "2026-12-23T04:41:24+00:00",
   "sources": [
     {
       "filename": "Protocole_Entrées monitorées-Ingecon Sun Power Max.pdf",
@@ -14,11 +14,11 @@
     "WebdynSunPM/INV_Ingeteam_Modbus_PowerMax_Generic.csv": {
       "file": "WebdynSunPM/INV_Ingeteam_Modbus_PowerMax_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "b460b495451405e8fa060a56de799d9c978f25c9c37ebb75a1930a5f056d822e",
-      "size_bytes": 1727,
-      "register_count": 31,
-      "updated_at": "2026-11-26T09:20:59+00:00",
+      "version": "1.0.1",
+      "sha256": "b965b4965b211cf5e99daccf07a1498bcfd8e98cebb01d2f9fd32225312546e2",
+      "size_bytes": 1635,
+      "register_count": 29,
+      "updated_at": "2026-12-23T04:41:24+00:00",
       "sources": [
         "Protocole_Entrées monitorées-Ingecon Sun Power Max.pdf"
       ],
@@ -32,17 +32,27 @@
           "sources": [
             "Protocole_Entrées monitorées-Ingecon Sun Power Max.pdf"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "b965b4965b211cf5e99daccf07a1498bcfd8e98cebb01d2f9fd32225312546e2",
+          "size_bytes": 1635,
+          "register_count": 29,
+          "updated_at": "2026-12-23T04:41:24+00:00",
+          "sources": [
+            "Protocole_Entrées monitorées-Ingecon Sun Power Max.pdf"
+          ]
         }
       ]
     },
     "WebdynSun/INV_Ingeteam_Modbus_PowerMax_Generic.ini": {
       "file": "WebdynSun/INV_Ingeteam_Modbus_PowerMax_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "b7cb9302c5ef417f6c7b70e380d96974d556c92f34d4e0b694a6f5e394c57f39",
-      "size_bytes": 1542,
-      "register_count": 31,
-      "updated_at": "2026-11-26T09:20:59+00:00",
+      "version": "1.0.1",
+      "sha256": "9749e8ec6994d72b3bec21b25e24e8cdacb02a765e9f629094f10f6962b27cb4",
+      "size_bytes": 1494,
+      "register_count": 29,
+      "updated_at": "2026-12-23T04:41:24+00:00",
       "sources": [
         "Protocole_Entrées monitorées-Ingecon Sun Power Max.pdf"
       ],
@@ -53,6 +63,16 @@
           "size_bytes": 1542,
           "register_count": 31,
           "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "Protocole_Entrées monitorées-Ingecon Sun Power Max.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "9749e8ec6994d72b3bec21b25e24e8cdacb02a765e9f629094f10f6962b27cb4",
+          "size_bytes": 1494,
+          "register_count": 29,
+          "updated_at": "2026-12-23T04:41:24+00:00",
           "sources": [
             "Protocole_Entrées monitorées-Ingecon Sun Power Max.pdf"
           ]

@@ -1,0 +1,26 @@
+Modbus;Other;Victron;GX_dcgenset_3.81;;;;;;;
+1;4;5200;U16;;Genset Product ID;;1;0;;4
+2;4;5201;U16;;Status;;1;0;;4
+3;4;5202;U16;;Error;;1;0;;4
+4;4;5203;U16;;Auto start enabled;;1;0;;4
+5;4;5204;U16;;Start generator;;1;0;;4
+6;4;5205;U16;;DC voltage;;0.01;0;DC V;4
+7;4;5206;I16;;DC current;;0.1;0;DC A;4
+8;4;5207;U16;;Engine load;;1;0;%;4
+9;4;5208;U16;;Heatsink temperature (5208);;1;0;RPM;4
+10;4;5210;I16;;Engine coolant temperature;;0.1;0;Degrees celsius;4
+11;4;5211;I16;;Internal winding temperature;;0.1;0;Degrees celsius;4
+12;4;5212;I16;;Engine exhaust temperature;;0.1;0;Degrees celsius;4
+13;4;5213;U16;;Starter battery voltage;;0.01;0;DC V;4
+14;4;5214;I16;;Oil pressure;;1;0;kPa;4
+15;4;5215;I16;;Heatsink temperature (5215);;0.1;0;Degrees celsius;4
+16;4;5216;I16;;Engine oil temperature;;1;0;Degrees celsius;4
+17;4;5218_32;STRING;;1st Error string (for third party gensets);;1;0;;4
+18;4;5234_32;STRING;;2nd Error string (for third party gensets);;1;0;;4
+19;4;5250_32;STRING;;3rd Error string (for third party gensets);;1;0;;4
+20;4;5266_32;STRING;;4th Error string (for third party gensets);;1;0;;4
+21;4;5282_32;STRING;;5th Error string (for third party gensets);;1;0;;4
+22;4;5298_32;STRING;;6th Error string (for third party gensets);;1;0;;4
+23;4;5314_32;STRING;;7th Error string (for third party gensets);;1;0;;4
+24;4;5330_32;STRING;;8th Error string (for third party gensets);;1;0;;4
+25;4;5350_16;STRING;;Custom Name;;1;0;;4

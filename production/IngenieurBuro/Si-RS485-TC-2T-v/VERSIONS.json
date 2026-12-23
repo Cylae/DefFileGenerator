@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "IngenieurBuro",
   "range": "Si-RS485-TC-2T-v",
-  "updated_at": "2026-11-26T09:20:59+00:00",
+  "updated_at": "2026-12-23T04:41:23+00:00",
   "sources": [
     {
       "filename": "MODBUS_Si-RS485-TC-2T-v.csv",
@@ -44,11 +44,11 @@
     "WebdynSunPM/SEN_IngenieurBuro_Si-RS485-TC-2T-v_Generic.csv": {
       "file": "WebdynSunPM/SEN_IngenieurBuro_Si-RS485-TC-2T-v_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "2b5987de2a4032e42362f5d846fa8a4b02f9f3eff6988c53ac9058cd415dc168",
-      "size_bytes": 485,
-      "register_count": 7,
-      "updated_at": "2026-11-26T09:20:59+00:00",
+      "version": "1.0.1",
+      "sha256": "79bd49a2f734c429ee91c6c7a45d82fed9f2aa7b98dbe3df0d3e1c734fe649a3",
+      "size_bytes": 442,
+      "register_count": 6,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [
         "MODBUS_Si-RS485-TC-2T-v.csv",
         "Si-RS485-Selection.pdf",
@@ -74,17 +74,33 @@
             "Specification_Tx-RS485_MT.pdf",
             "Tx-RS485-Modbus_SPEC_EN.pdf"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "79bd49a2f734c429ee91c6c7a45d82fed9f2aa7b98dbe3df0d3e1c734fe649a3",
+          "size_bytes": 442,
+          "register_count": 6,
+          "updated_at": "2026-12-23T04:41:23+00:00",
+          "sources": [
+            "MODBUS_Si-RS485-TC-2T-v.csv",
+            "Si-RS485-Selection.pdf",
+            "Si-Sensoren_RS485_E.pdf",
+            "Specification_Si-RS485_MODBUS_FW152_20150824.pdf",
+            "Specification_Tx-RS485_MODBUS.pdf",
+            "Specification_Tx-RS485_MT.pdf",
+            "Tx-RS485-Modbus_SPEC_EN.pdf"
+          ]
         }
       ]
     },
     "WebdynSun/SEN_IngenieurBuro_Si-RS485-TC-2T-v_Generic.ini": {
       "file": "WebdynSun/SEN_IngenieurBuro_Si-RS485-TC-2T-v_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "84a3248ae2cf62c145512e4bd32757bbcac2d890a8e9f76c842e6c31a49a72f0",
-      "size_bytes": 637,
-      "register_count": 7,
-      "updated_at": "2026-11-26T09:20:59+00:00",
+      "version": "1.0.1",
+      "sha256": "a10f786a42b3a6c21cae8c3002ed5c22adcf9568be8fca5c5bd77d7e98c10b9f",
+      "size_bytes": 630,
+      "register_count": 6,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [
         "MODBUS_Si-RS485-TC-2T-v.csv",
         "Si-RS485-Selection.pdf",
@@ -101,6 +117,22 @@
           "size_bytes": 637,
           "register_count": 7,
           "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "MODBUS_Si-RS485-TC-2T-v.csv",
+            "Si-RS485-Selection.pdf",
+            "Si-Sensoren_RS485_E.pdf",
+            "Specification_Si-RS485_MODBUS_FW152_20150824.pdf",
+            "Specification_Tx-RS485_MODBUS.pdf",
+            "Specification_Tx-RS485_MT.pdf",
+            "Tx-RS485-Modbus_SPEC_EN.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "a10f786a42b3a6c21cae8c3002ed5c22adcf9568be8fca5c5bd77d7e98c10b9f",
+          "size_bytes": 630,
+          "register_count": 6,
+          "updated_at": "2026-12-23T04:41:23+00:00",
           "sources": [
             "MODBUS_Si-RS485-TC-2T-v.csv",
             "Si-RS485-Selection.pdf",

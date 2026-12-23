@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Verto_4MPPT_Float",
+  "updated_at": "2026-12-23T04:29:37+00:00",
+  "sources": [
+    {
+      "filename": "Verto_Inverter_Register_Map_4MPPT_Float.xlsx",
+      "size_bytes": 34329,
+      "sha256": "b20a280d50b25fc7fe461c55711c9fb3064b778c0541bd8ab38d9c364c66f8f9"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Fronius_Verto_4MPPT_Float.csv": {
+      "file": "WebdynSunPM/INV_Fronius_Verto_4MPPT_Float.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5802e156784db531a28e6b5b8f9a369adbdccd8c54eeaeb1d29627e660a063ca",
+      "size_bytes": 6757,
+      "register_count": 121,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Verto_Inverter_Register_Map_4MPPT_Float.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5802e156784db531a28e6b5b8f9a369adbdccd8c54eeaeb1d29627e660a063ca",
+          "size_bytes": 6757,
+          "register_count": 121,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Verto_Inverter_Register_Map_4MPPT_Float.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_Verto_4MPPT_Float.ini": {
+      "file": "WebdynSun/INV_Fronius_Verto_4MPPT_Float.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "bb37ca2ecab039fb1dd1d48dd85eb2e9957bcce7d9b02c96e31edb23047e8731",
+      "size_bytes": 5586,
+      "register_count": 121,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Verto_Inverter_Register_Map_4MPPT_Float.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bb37ca2ecab039fb1dd1d48dd85eb2e9957bcce7d9b02c96e31edb23047e8731",
+          "size_bytes": 5586,
+          "register_count": 121,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Verto_Inverter_Register_Map_4MPPT_Float.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

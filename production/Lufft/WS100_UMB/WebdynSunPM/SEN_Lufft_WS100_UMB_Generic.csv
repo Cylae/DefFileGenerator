@@ -1,0 +1,13 @@
+Modbus;Sensor;Lufft;WS100-UMB;;;;;;;
+1;4;0;U16;;Device identification;;1.000000;0.000000;;4
+2;4;1;U16;;Device status;;1.000000;0.000000;;4
+3;4;5;U16;;Wind and precipitation status;;1.000000;0.000000;;4
+4;4;25;I16;;Precipitation type;;1.000000;0.000000;;4
+5;4;41;I16;;Precipitation sensor heating temperature;;0.100000;0.000000;degC;4
+6;4;48;U16;;Accumulated precipitation;;0.010000;0.000000;mm;4
+7;4;50;U16;;Precipitation intensity;;0.010000;0.000000;mm/h;4
+8;4;102;U16;;Precipitation intensity per minute;;0.000100;0.000000;mm/min;4
+9;4;149;I16;;Unshielded service temperature;;0.100000;0.000000;degC;4
+10;4;150;I16;;Unshielded service temperature minimum;;0.100000;0.000000;degC;4
+11;4;151;I16;;Unshielded service temperature maximum;;0.100000;0.000000;degC;4
+12;4;152;I16;;Unshielded service temperature average;;0.100000;0.000000;degC;4

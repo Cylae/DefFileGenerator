@@ -131,7 +131,7 @@ class DefinitionExporter:
                 Generator.sanitize_csv_field(tag_str),
                 coef_a_str,
                 coef_b_str,
-                Generator.sanitize_csv_field(reg.unit or ""),
+                Generator.sanitize_unit(reg.unit or ""),
                 export_action,
             ]
             writer.writerow(row)

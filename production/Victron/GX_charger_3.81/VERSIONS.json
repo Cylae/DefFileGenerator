@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Victron",
+  "range": "GX_charger_3.81",
+  "updated_at": "2026-12-23T04:29:34+00:00",
+  "sources": [
+    {
+      "filename": "CCGX-Modbus-TCP-register-list-3.81.xlsx",
+      "size_bytes": 75950,
+      "sha256": "5a81fbf8226bd1f35cfa681a438322766633f958d5a55a65a60ee2eff888110d"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Victron_GX_charger_3.81.csv": {
+      "file": "WebdynSunPM/OTH_Victron_GX_charger_3.81.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "739263e9fe32b57b0bd0d0ac42f956b937d10973d1b838b031b3d23540baa564",
+      "size_bytes": 805,
+      "register_count": 17,
+      "updated_at": "2026-12-23T04:29:34+00:00",
+      "sources": [
+        "CCGX-Modbus-TCP-register-list-3.81.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "739263e9fe32b57b0bd0d0ac42f956b937d10973d1b838b031b3d23540baa564",
+          "size_bytes": 805,
+          "register_count": 17,
+          "updated_at": "2026-12-23T04:29:34+00:00",
+          "sources": [
+            "CCGX-Modbus-TCP-register-list-3.81.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Victron_GX_charger_3.81.ini": {
+      "file": "WebdynSun/OTH_Victron_GX_charger_3.81.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c4a1fa758d49ce0013106ec88f9a8fde96a29f268f395dc2dca7240a82c0467e",
+      "size_bytes": 1072,
+      "register_count": 17,
+      "updated_at": "2026-12-23T04:29:34+00:00",
+      "sources": [
+        "CCGX-Modbus-TCP-register-list-3.81.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c4a1fa758d49ce0013106ec88f9a8fde96a29f268f395dc2dca7240a82c0467e",
+          "size_bytes": 1072,
+          "register_count": 17,
+          "updated_at": "2026-12-23T04:29:34+00:00",
+          "sources": [
+            "CCGX-Modbus-TCP-register-list-3.81.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+Modbus;Logger;Victron;GX_hub4_3.81;;;;;;;
+1;4;2709;I16;;Grid limiting status;;1;0;;4
+2;4;2716;I32;;AC grid setpoint (volatile, in memory);;1;0;W;4
+3;4;2724;U16;;Disable PV inverter generation (set limit to zero);;1;0;;4

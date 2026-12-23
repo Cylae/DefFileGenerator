@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-22T11:10:49.879960+00:00",
-  "total_documents": 394,
+  "last_updated": "2026-12-23T04:41:29.569140+00:00",
+  "total_documents": 396,
   "total_manufacturers": 77,
   "documents": [
     {
@@ -2398,9 +2398,12 @@
         "Gen24 Primo Symo Inverter Register Map Float"
       ],
       "definitions_generated": [
+        "INV_Fronius_Gen24_Primo_Float.csv",
+        "INV_Fronius_Gen24_Symo_Float.csv",
+        "INV_Fronius_SunSpec_Controls_Float.csv",
         "INV_Fronius_Symo_Primo_Gen24_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.312182+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-FRO-007",
@@ -2424,9 +2427,11 @@
         "Gen24 Primo Symo Inverter Register Map Float storage"
       ],
       "definitions_generated": [
+        "INV_Fronius_Gen24_Primo_Symo_Storage_Float.csv",
+        "INV_Fronius_SunSpec_Controls_Float.csv",
         "INV_Fronius_Symo_Primo_Gen24_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.315199+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-FRO-008",
@@ -2450,9 +2455,12 @@
         "Gen24 Primo Symo Inverter Register Map Int&SF"
       ],
       "definitions_generated": [
+        "INV_Fronius_Gen24_Primo_IntSF.csv",
+        "INV_Fronius_Gen24_Symo_IntSF.csv",
+        "INV_Fronius_SunSpec_Controls_IntSF.csv",
         "INV_Fronius_Symo_Primo_Gen24_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.315199+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-FRO-009",
@@ -2476,9 +2484,11 @@
         "Gen24 Primo Symo Inverter Register Map Int&SF storage"
       ],
       "definitions_generated": [
+        "INV_Fronius_Gen24_Primo_Symo_Storage_IntSF.csv",
+        "INV_Fronius_SunSpec_Controls_IntSF.csv",
         "INV_Fronius_Symo_Primo_Gen24_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.317219+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-FRO-010",
@@ -2502,9 +2512,18 @@
         "IG Sensor Card Register Map Float and Int&SF v1.0"
       ],
       "definitions_generated": [
+        "INV_Fronius_Gen24_Primo_Float.csv",
+        "INV_Fronius_Gen24_Primo_Symo_Storage_Float.csv",
+        "INV_Fronius_Gen24_Symo_Float.csv",
+        "INV_Fronius_SunSpec_Controls_Float.csv",
+        "INV_Fronius_Tauro_ECO_Float.csv",
+        "INV_Fronius_Tauro_Verto_3MPPT_Float.csv",
+        "INV_Fronius_Verto_3MPPT_Storage_Float.csv",
+        "INV_Fronius_Verto_4MPPT_Float.csv",
+        "INV_Fronius_Verto_4MPPT_Storage_Float.csv",
         "SEN_Fronius_Card_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.317219+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-FRO-011",
@@ -2632,11 +2651,13 @@
         "Tauro ECO Inverter Register Map Float"
       ],
       "definitions_generated": [
+        "INV_Fronius_SunSpec_Controls_Float.csv",
         "INV_Fronius_Tauro_50-3-D_Generic.csv",
+        "INV_Fronius_Tauro_ECO_Float.csv",
         "INV_Fronius_Tauro_ECO_Generic.csv",
         "INV_Fronius_Tauro_Inverter_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.321828+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-FRO-016",
@@ -2660,11 +2681,13 @@
         "Tauro ECO Inverter Register Map Int&SF"
       ],
       "definitions_generated": [
+        "INV_Fronius_SunSpec_Controls_IntSF.csv",
         "INV_Fronius_Tauro_50-3-D_Generic.csv",
         "INV_Fronius_Tauro_ECO_Generic.csv",
+        "INV_Fronius_Tauro_ECO_IntSF.csv",
         "INV_Fronius_Tauro_Inverter_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.323854+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-FRO-017",
@@ -2688,11 +2711,13 @@
         "Tauro Inverter Register Map Float"
       ],
       "definitions_generated": [
+        "INV_Fronius_SunSpec_Controls_Float.csv",
         "INV_Fronius_Tauro_50-3-D_Generic.csv",
         "INV_Fronius_Tauro_ECO_Generic.csv",
-        "INV_Fronius_Tauro_Inverter_Generic.csv"
+        "INV_Fronius_Tauro_Inverter_Generic.csv",
+        "INV_Fronius_Tauro_Verto_3MPPT_Float.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.327110+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-FRO-018",
@@ -2716,11 +2741,13 @@
         "Tauro Inverter Register Map Int&SF"
       ],
       "definitions_generated": [
+        "INV_Fronius_SunSpec_Controls_IntSF.csv",
         "INV_Fronius_Tauro_50-3-D_Generic.csv",
         "INV_Fronius_Tauro_ECO_Generic.csv",
-        "INV_Fronius_Tauro_Inverter_Generic.csv"
+        "INV_Fronius_Tauro_Inverter_Generic.csv",
+        "INV_Fronius_Tauro_Verto_3MPPT_IntSF.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.327110+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-FRO-019",
@@ -2744,9 +2771,11 @@
         "Verto Inverter Register Map 3MPPT Float"
       ],
       "definitions_generated": [
+        "INV_Fronius_SunSpec_Controls_Float.csv",
+        "INV_Fronius_Tauro_Verto_3MPPT_Float.csv",
         "INV_Fronius_Verto_Inverter_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.329271+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-FRO-020",
@@ -2770,9 +2799,11 @@
         "Verto Inverter Register Map 3MPPT Float storage"
       ],
       "definitions_generated": [
+        "INV_Fronius_SunSpec_Controls_Float.csv",
+        "INV_Fronius_Verto_3MPPT_Storage_Float.csv",
         "INV_Fronius_Verto_Inverter_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.330531+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-FRO-021",
@@ -2796,9 +2827,11 @@
         "Verto Inverter Register Map 3MPPT Int&SF"
       ],
       "definitions_generated": [
+        "INV_Fronius_SunSpec_Controls_IntSF.csv",
+        "INV_Fronius_Tauro_Verto_3MPPT_IntSF.csv",
         "INV_Fronius_Verto_Inverter_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.330531+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-FRO-022",
@@ -2822,9 +2855,11 @@
         "Verto Inverter Register Map 3MPPT Int&SF storage"
       ],
       "definitions_generated": [
+        "INV_Fronius_SunSpec_Controls_IntSF.csv",
+        "INV_Fronius_Verto_3MPPT_Storage_IntSF.csv",
         "INV_Fronius_Verto_Inverter_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.332563+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-FRO-023",
@@ -2848,9 +2883,11 @@
         "Verto Inverter Register Map 4MPPT Float"
       ],
       "definitions_generated": [
+        "INV_Fronius_SunSpec_Controls_Float.csv",
+        "INV_Fronius_Verto_4MPPT_Float.csv",
         "INV_Fronius_Verto_Inverter_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.333962+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-FRO-024",
@@ -2874,9 +2911,11 @@
         "Verto Inverter Register Map 4MPPT Float storage"
       ],
       "definitions_generated": [
+        "INV_Fronius_SunSpec_Controls_Float.csv",
+        "INV_Fronius_Verto_4MPPT_Storage_Float.csv",
         "INV_Fronius_Verto_Inverter_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.334515+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-FRO-025",
@@ -2900,9 +2939,11 @@
         "Verto Inverter Register Map 4MPPT Int&SF"
       ],
       "definitions_generated": [
+        "INV_Fronius_SunSpec_Controls_IntSF.csv",
+        "INV_Fronius_Verto_4MPPT_IntSF.csv",
         "INV_Fronius_Verto_Inverter_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.336533+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-FRO-026",
@@ -2926,9 +2967,11 @@
         "Verto Inverter Register Map 4MPPT Int&SF storage"
       ],
       "definitions_generated": [
+        "INV_Fronius_SunSpec_Controls_IntSF.csv",
+        "INV_Fronius_Verto_4MPPT_Storage_IntSF.csv",
         "INV_Fronius_Verto_Inverter_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.337560+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-GOO-001",
@@ -6397,9 +6440,19 @@
       ],
       "definitions_generated": [
         "MET_Lufft_WS600_Generic.csv",
-        "SEN_Lufft_WS501_UMB_Generic.csv"
+        "SEN_Lufft_WS100_UMB_Generic.csv",
+        "SEN_Lufft_WS200_UMB_Generic.csv",
+        "SEN_Lufft_WS300_UMB_Generic.csv",
+        "SEN_Lufft_WS301_UMB_Generic.csv",
+        "SEN_Lufft_WS400_UMB_Generic.csv",
+        "SEN_Lufft_WS401_UMB_Generic.csv",
+        "SEN_Lufft_WS500_UMB_Generic.csv",
+        "SEN_Lufft_WS501_UMB_Generic.csv",
+        "SEN_Lufft_WS601_UMB_Generic.csv",
+        "SEN_Lufft_WS700_UMB_Generic.csv",
+        "SEN_Lufft_WS800_UMB_Generic.csv"
       ],
-      "indexed_at": "2026-12-16T06:35:03.599305+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-LUF-002",
@@ -10202,11 +10255,23 @@
         "CCGX-Modbus-TCP-register-list-2.07"
       ],
       "definitions_generated": [
+        "BAT_Victron_GX_battery_2.07.csv",
+        "COM_Victron_GX_hub4_2.07_2.23.csv",
+        "COM_Victron_GX_settings_2.07.csv",
+        "COM_Victron_GX_system_2.07.csv",
+        "INV_Victron_GX_inverter_2.07_2.23.csv",
+        "INV_Victron_GX_pvinverter_2.07_2.23.csv",
+        "INV_Victron_GX_vebus_2.07.csv",
+        "MET_Victron_GX_grid_2.07.csv",
         "OTH_Victron_CCGX-Modbus-TCP-register-list-2.07_Generic.csv",
-        "OTH_Victron_CCGX-Modbus-TCP-register-list-2.23_Generic.csv",
-        "OTH_Victron_CCGX-Modbus-TCP-register-list-2.80_Generic.csv"
+        "OTH_Victron_GX_charger_2.07_2.23_2.80.csv",
+        "OTH_Victron_GX_genset_2.07_2.23_2.80.csv",
+        "OTH_Victron_GX_motordrive_2.07_2.23_2.80_3.81.csv",
+        "OTH_Victron_GX_solarcharger_2.07_2.23.csv",
+        "SEN_Victron_GX_gps_2.07_2.23.csv",
+        "SEN_Victron_GX_tank_2.07.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.379133+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-VIC-002",
@@ -10230,11 +10295,26 @@
         "CCGX-Modbus-TCP-register-list-2.23"
       ],
       "definitions_generated": [
-        "OTH_Victron_CCGX-Modbus-TCP-register-list-2.07_Generic.csv",
+        "BAT_Victron_GX_battery_2.23_2.80.csv",
+        "COM_Victron_GX_hub4_2.07_2.23.csv",
+        "COM_Victron_GX_settings_2.23.csv",
+        "COM_Victron_GX_system_2.23_2.80.csv",
+        "INV_Victron_GX_inverter_2.07_2.23.csv",
+        "INV_Victron_GX_pvinverter_2.07_2.23.csv",
+        "INV_Victron_GX_vebus_2.23.csv",
+        "MET_Victron_GX_grid_2.23.csv",
+        "MET_Victron_GX_pulsemeter_2.23_2.80.csv",
         "OTH_Victron_CCGX-Modbus-TCP-register-list-2.23_Generic.csv",
-        "OTH_Victron_CCGX-Modbus-TCP-register-list-2.80_Generic.csv"
+        "OTH_Victron_GX_charger_2.07_2.23_2.80.csv",
+        "OTH_Victron_GX_genset_2.07_2.23_2.80.csv",
+        "OTH_Victron_GX_motordrive_2.07_2.23_2.80_3.81.csv",
+        "OTH_Victron_GX_solarcharger_2.07_2.23.csv",
+        "SEN_Victron_GX_digitalinput_2.23_2.80.csv",
+        "SEN_Victron_GX_gps_2.07_2.23.csv",
+        "SEN_Victron_GX_tank_2.23_2.80.csv",
+        "SEN_Victron_GX_temperature_2.23_2.80.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.380588+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-VIC-003",
@@ -10258,11 +10338,121 @@
         "CCGX-Modbus-TCP-register-list-2.80"
       ],
       "definitions_generated": [
-        "OTH_Victron_CCGX-Modbus-TCP-register-list-2.07_Generic.csv",
-        "OTH_Victron_CCGX-Modbus-TCP-register-list-2.23_Generic.csv",
-        "OTH_Victron_CCGX-Modbus-TCP-register-list-2.80_Generic.csv"
+        "BAT_Victron_GX_battery_2.23_2.80.csv",
+        "COM_Victron_GX_hub4_2.80.csv",
+        "COM_Victron_GX_settings_2.80.csv",
+        "COM_Victron_GX_system_2.23_2.80.csv",
+        "INV_Victron_GX_inverter_2.80.csv",
+        "INV_Victron_GX_multi_2.80.csv",
+        "INV_Victron_GX_pvinverter_2.80.csv",
+        "INV_Victron_GX_vebus_2.80.csv",
+        "MET_Victron_GX_acload_2.80.csv",
+        "MET_Victron_GX_grid_2.80.csv",
+        "MET_Victron_GX_pulsemeter_2.23_2.80.csv",
+        "OTH_Victron_CCGX-Modbus-TCP-register-list-2.80_Generic.csv",
+        "OTH_Victron_GX_alternator_2.80.csv",
+        "OTH_Victron_GX_charger_2.07_2.23_2.80.csv",
+        "OTH_Victron_GX_dcload_2.80.csv",
+        "OTH_Victron_GX_dcsource_2.80.csv",
+        "OTH_Victron_GX_dcsystem_2.80.csv",
+        "OTH_Victron_GX_evcharger_2.80.csv",
+        "OTH_Victron_GX_fuelcell_2.80_3.81.csv",
+        "OTH_Victron_GX_generator_2.80.csv",
+        "OTH_Victron_GX_genset_2.07_2.23_2.80.csv",
+        "OTH_Victron_GX_motordrive_2.07_2.23_2.80_3.81.csv",
+        "OTH_Victron_GX_solarcharger_2.80.csv",
+        "SEN_Victron_GX_digitalinput_2.23_2.80.csv",
+        "SEN_Victron_GX_gps_2.80.csv",
+        "SEN_Victron_GX_meteo_2.80.csv",
+        "SEN_Victron_GX_tank_2.23_2.80.csv",
+        "SEN_Victron_GX_temperature_2.23_2.80.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.380588+00:00"
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
+    },
+    {
+      "document_id": "SRC-VIC-004",
+      "manufacturer": "Victron",
+      "category": "Protocol",
+      "range_or_family": "CCGX-Modbus-TCP-register-list-3.81",
+      "title": "CCGX Modbus TCP register list 3.81",
+      "filename": "CCGX-Modbus-TCP-register-list-3.81.xlsx",
+      "relative_path": "sources/Victron/CCGX-Modbus-TCP-register-list-3.81.xlsx",
+      "file_format": "XLSX",
+      "size_bytes": 75950,
+      "sha256": "5a81fbf8226bd1f35cfa681a438322766633f958d5a55a65a60ee2eff888110d",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "CCGX-Modbus-TCP-register-list-3.81"
+      ],
+      "definitions_generated": [
+        "BAT_Victron_GX_battery_3.81.csv",
+        "COM_Victron_GX_hub4_3.81.csv",
+        "COM_Victron_GX_platform_3.81.csv",
+        "COM_Victron_GX_settings_3.81.csv",
+        "COM_Victron_GX_system_3.81.csv",
+        "INV_Victron_GX_inverter_3.81.csv",
+        "INV_Victron_GX_multi_3.81.csv",
+        "INV_Victron_GX_pvinverter_3.81.csv",
+        "INV_Victron_GX_vebus_3.81.csv",
+        "MET_Victron_GX_acload_3.81.csv",
+        "MET_Victron_GX_grid_3.81.csv",
+        "MET_Victron_GX_pulsemeter_3.81.csv",
+        "OTH_Victron_GX_acsystem_3.81.csv",
+        "OTH_Victron_GX_alternator_3.81.csv",
+        "OTH_Victron_GX_charger_3.81.csv",
+        "OTH_Victron_GX_dcdc_3.81.csv",
+        "OTH_Victron_GX_dcgenset_3.81.csv",
+        "OTH_Victron_GX_dcload_3.81.csv",
+        "OTH_Victron_GX_dcsource_3.81.csv",
+        "OTH_Victron_GX_dcsystem_3.81.csv",
+        "OTH_Victron_GX_evcharger_3.81.csv",
+        "OTH_Victron_GX_fuelcell_2.80_3.81.csv",
+        "OTH_Victron_GX_generator_3.81.csv",
+        "OTH_Victron_GX_genset_3.81.csv",
+        "OTH_Victron_GX_heatpump_3.81.csv",
+        "OTH_Victron_GX_motordrive_2.07_2.23_2.80_3.81.csv",
+        "OTH_Victron_GX_pump_3.81.csv",
+        "OTH_Victron_GX_solarcharger_3.81.csv",
+        "SEN_Victron_GX_digitalinput_3.81.csv",
+        "SEN_Victron_GX_gps_3.81.csv",
+        "SEN_Victron_GX_meteo_3.81.csv",
+        "SEN_Victron_GX_tank_3.81.csv",
+        "SEN_Victron_GX_temperature_3.81.csv"
+      ],
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
+    },
+    {
+      "document_id": "SRC-VIC-005",
+      "manufacturer": "Victron",
+      "category": "Protocol",
+      "range_or_family": "EVCS-Modbus-TCP-register-list-v3.9",
+      "title": "EVCS Modbus TCP register list v3.9",
+      "filename": "EVCS-Modbus-TCP-register-list-v3.9.xlsx",
+      "relative_path": "sources/Victron/EVCS-Modbus-TCP-register-list-v3.9.xlsx",
+      "file_format": "XLSX",
+      "size_bytes": 71875,
+      "sha256": "7ec6fd16d65438d62d00d832cabbb5c15b7ef3416d6a6106d4bd6ee004f190f2",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "EVCS-Modbus-TCP-register-list-v3.9"
+      ],
+      "definitions_generated": [
+        "OTH_Victron_EVCS_V1_3.9.csv",
+        "OTH_Victron_EVCS_V2_3.9.csv"
+      ],
+      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
       "document_id": "SRC-WEB-001",

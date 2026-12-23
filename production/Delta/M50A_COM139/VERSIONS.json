@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Delta",
   "range": "M50A_COM139",
-  "updated_at": "2026-11-26T09:20:57+00:00",
+  "updated_at": "2026-12-23T04:41:23+00:00",
   "sources": [
     {
       "filename": "DELTA Modbus Definition_RPI-M6A_M10A_M15A_M20A_M30A_M50A_M88H_3 Phase (V01.05 20180314).pdf",
@@ -24,11 +24,11 @@
     "WebdynSunPM/OTH_Delta_M50A_COM139_Generic.csv": {
       "file": "WebdynSunPM/OTH_Delta_M50A_COM139_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "620921a3cf57de33567a5aad269f884584bedd8d8e5a31948949c16bd62f0ac3",
-      "size_bytes": 34379,
-      "register_count": 726,
-      "updated_at": "2026-11-26T09:20:57+00:00",
+      "version": "1.0.1",
+      "sha256": "cf2de2dbc22a6cec467c37e27e44a0b07a439dd40350b69ba2d57898610fff23",
+      "size_bytes": 33895,
+      "register_count": 715,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [
         "DELTA Modbus Definition_RPI-M6A_M10A_M15A_M20A_M30A_M50A_M88H_3 Phase (V01.05 20180314).pdf",
         "M50A-flex_COM114.xlsx",
@@ -46,17 +46,29 @@
             "M50A-flex_COM114.xlsx",
             "M50A_COM139.xlsx"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "cf2de2dbc22a6cec467c37e27e44a0b07a439dd40350b69ba2d57898610fff23",
+          "size_bytes": 33895,
+          "register_count": 715,
+          "updated_at": "2026-12-23T04:41:23+00:00",
+          "sources": [
+            "DELTA Modbus Definition_RPI-M6A_M10A_M15A_M20A_M30A_M50A_M88H_3 Phase (V01.05 20180314).pdf",
+            "M50A-flex_COM114.xlsx",
+            "M50A_COM139.xlsx"
+          ]
         }
       ]
     },
     "WebdynSun/OTH_Delta_M50A_COM139_Generic.ini": {
       "file": "WebdynSun/OTH_Delta_M50A_COM139_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "3aedc067d54fa19341e32265b23ec2f7fc9ea5a3ccc968b9bb517e52cadb5338",
-      "size_bytes": 23920,
-      "register_count": 726,
-      "updated_at": "2026-11-26T09:20:57+00:00",
+      "version": "1.0.1",
+      "sha256": "8b108786bae3ad6249d6a410e98f02338cfbaff4e81e409d63df2b5847574710",
+      "size_bytes": 23801,
+      "register_count": 715,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [
         "DELTA Modbus Definition_RPI-M6A_M10A_M15A_M20A_M30A_M50A_M88H_3 Phase (V01.05 20180314).pdf",
         "M50A-flex_COM114.xlsx",
@@ -69,6 +81,18 @@
           "size_bytes": 23920,
           "register_count": 726,
           "updated_at": "2026-11-26T09:20:57+00:00",
+          "sources": [
+            "DELTA Modbus Definition_RPI-M6A_M10A_M15A_M20A_M30A_M50A_M88H_3 Phase (V01.05 20180314).pdf",
+            "M50A-flex_COM114.xlsx",
+            "M50A_COM139.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "8b108786bae3ad6249d6a410e98f02338cfbaff4e81e409d63df2b5847574710",
+          "size_bytes": 23801,
+          "register_count": 715,
+          "updated_at": "2026-12-23T04:41:23+00:00",
           "sources": [
             "DELTA Modbus Definition_RPI-M6A_M10A_M15A_M20A_M30A_M50A_M88H_3 Phase (V01.05 20180314).pdf",
             "M50A-flex_COM114.xlsx",

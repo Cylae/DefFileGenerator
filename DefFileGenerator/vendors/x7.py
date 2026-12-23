@@ -169,7 +169,7 @@ def write_definition_file(
                 tag = Generator.sanitize_csv_field(str(reg.get("tag", "")).strip())
                 coef_a = f"{float(reg.get('coef_a', 1.0)):.6f}"
                 coef_b = f"{float(reg.get('coef_b', 0.0)):.6f}"
-                unit = Generator.sanitize_csv_field(normalize_unit(reg.get("unit", "")))
+                unit = Generator.sanitize_unit(normalize_unit(reg.get("unit", "")))
                 action = str(reg.get("action", "4")).strip()
 
                 writer.writerow(

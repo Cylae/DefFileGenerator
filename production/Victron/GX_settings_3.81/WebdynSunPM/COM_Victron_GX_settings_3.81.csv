@@ -1,0 +1,38 @@
+Modbus;Logger;Victron;GX_settings_3.81;;;;;;;
+1;4;2700;I16;;ESS control loop setpoint (2700);;1;0;W;4
+2;4;2701;U16;;ESS max charge current (fractional);;1;0;%;4
+3;4;2702;U16;;ESS max discharge current (fractional);;1;0;%;4
+4;4;2703;I16;;ESS control loop setpoint (2703);;100;0;W;4
+5;4;2704;I16;;ESS max discharge current (2704);;10;0;W;4
+6;4;2705;I16;;DVCC system max charge current;;1;0;A DC;4
+7;4;2706;I16;;Maximum System Grid Feed In (2706);;100;0;W;4
+8;4;2707;I16;;Feed excess DC-coupled PV into grid;;1;0;;4
+9;4;2708;I16;;Don’t feed excess AC-coupled PV into grid;;1;0;;4
+10;4;2710;U16;;Limit managed battery voltage;;0.1;0;V DC;4
+11;4;2711;U16;;AC input 1 source (for VE.Bus inverter/chargers);;1;0;;4
+12;4;2712;U16;;AC input 2 source (for VE.Bus inverter/chargers);;1;0;;4
+13;4;2713;I16;;AC export limit when peakshaving;;1;0;;4
+14;4;2714;I16;;AC import limit when peakshaving;;1;0;;4
+15;4;2715;U16;;Mode for peakshaving;;1;0;;4
+16;4;2718;U16;;Grid metering;;1;0;;4
+17;4;2720;I32;;ESS max discharge current (2720);;1;0;W;4
+18;4;2722;I32;;Maximum System Grid Feed In (2722);;1;0;W;4
+19;4;2900;U16;;ESS BatteryLife state;;1;0;;4
+20;4;2901;U16;;ESS Minimum SoC (unless grid fails);;0.1;0;%;4
+21;4;2902;U16;;ESS Mode;;1;0;;4
+22;4;2903;U16;;ESS BatteryLife SoC limit (read only);;0.1;0;%;4
+23;4;4701;U16;;Auto start enabled;;1;0;;4
+24;4;4702;U16;;Mode;;1;0;;4
+25;4;4703;U16;;Start value;;1;0;%;4
+26;4;4704;U16;;Stop value;;1;0;%;4
+27;4;5420;U16;;Battery capacity;;0.1;0;kWh;4
+28;4;5421;U16;;Full battery charge duration;;1;0;hour;4
+29;4;5422;U16;;Full battery charge interval;;1;0;day;4
+30;4;5423;U16;;Dynamic ESS mode;;1;0;;4
+31;4;5424;U16;;Allow grid feed-in during this schedule;;1;0;;4
+32;4;5425;U16;;Duration for this schedule;;1;0;Seconds;4
+33;4;5426;U16;;Active restrictions for this schedule;;1;0;;4
+34;4;5427;U16;;Target SOC for this schedule;;1;0;%;4
+35;4;5428;I32;;Unix timestamp when this schedule starts;;1;0;;4
+36;4;5430;U16;;Used strategy for this schedule;;1;0;;4
+37;4;5700_16;STRING;;GX device System Name;;1;0;;4

@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "APsystems",
   "range": "Altenergy_Power",
-  "updated_at": "2026-11-26T09:20:56+00:00",
+  "updated_at": "2026-12-23T04:41:22+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_APsystems_Altenergy_Power_Generic.csv": {
       "file": "WebdynSunPM/INV_APsystems_Altenergy_Power_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "fef3eba6699244664ba4689561bb02d499a528ded3df0865d2b48de91e555d5e",
-      "size_bytes": 6548,
-      "register_count": 113,
-      "updated_at": "2026-11-26T09:20:56+00:00",
+      "version": "1.0.1",
+      "sha256": "804d18dec9182cc33a0ea6fb314207c4c6912482777a0c379bd2fd18eaa9a95d",
+      "size_bytes": 6504,
+      "register_count": 112,
+      "updated_at": "2026-12-23T04:41:22+00:00",
       "sources": [],
       "history": [
         {
@@ -22,17 +22,25 @@
           "register_count": 113,
           "updated_at": "2026-11-26T09:20:56+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "804d18dec9182cc33a0ea6fb314207c4c6912482777a0c379bd2fd18eaa9a95d",
+          "size_bytes": 6504,
+          "register_count": 112,
+          "updated_at": "2026-12-23T04:41:22+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_APsystems_Altenergy_Power_Generic.ini": {
       "file": "WebdynSun/INV_APsystems_Altenergy_Power_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "a5de229eb9163ef6afb22e6b5250f8d37fcdd41a9a3913d8782c3f507b01b13e",
-      "size_bytes": 5768,
-      "register_count": 113,
-      "updated_at": "2026-11-26T09:20:56+00:00",
+      "version": "1.0.1",
+      "sha256": "95d759e37778bbe0308c849dcc1699e8e747516779a57c500ea6cf3e959bccd0",
+      "size_bytes": 5769,
+      "register_count": 112,
+      "updated_at": "2026-12-23T04:41:22+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +49,14 @@
           "size_bytes": 5768,
           "register_count": 113,
           "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "95d759e37778bbe0308c849dcc1699e8e747516779a57c500ea6cf3e959bccd0",
+          "size_bytes": 5769,
+          "register_count": 112,
+          "updated_at": "2026-12-23T04:41:22+00:00",
           "sources": []
         }
       ]

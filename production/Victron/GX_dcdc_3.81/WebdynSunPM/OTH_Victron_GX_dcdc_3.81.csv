@@ -1,0 +1,13 @@
+Modbus;Other;Victron;GX_dcdc_3.81;;;;;;;
+1;4;4800;U16;;Product ID;;1;0;;4
+2;4;4801;U32;;Firmware version;;1;0;;4
+3;4;4803;U16;;Error code;;1;0;;4
+4;4;4804;U16;;Battery voltage;;0.01;0;V DC;4
+5;4;4805;I16;;Battery current;;0.1;0;A DC;4
+6;4;4806;I16;;Battery temperature;;0.1;0;Degrees celsius;4
+7;4;4807;U16;;Switch position;;1;0;;4
+8;4;4808;U16;;Charge state;;1;0;;4
+9;4;4809;U16;;Input voltage (before DC/DC converter);;0.01;0;V DC;4
+10;4;4810;U16;;Input power;;1;0;W;4
+11;4;4811;U16;;Accumulated Ah converted;;0.1;0;Ah;4
+12;4;4820_16;STRING;;Custom Name;;1;0;;4

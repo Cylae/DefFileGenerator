@@ -1,0 +1,18 @@
+Modbus;Other;Victron;GX_charger_3.81;;;;;;;
+1;4;2307;U16;;Output 1 - voltage;;0.01;0;V DC;4
+2;4;2308;I16;;Output 1 - current;;0.1;0;A DC;4
+3;4;2309;I16;;Output 1 - temperature;;0.1;0;Degrees celsius;4
+4;4;2310;U16;;Output 2 - voltage;;0.01;0;V DC;4
+5;4;2311;I16;;Output 2 - current;;0.1;0;A DC;4
+6;4;2312;U16;;Output 3 - voltage;;0.01;0;V DC;4
+7;4;2313;I16;;Output 3 - current;;0.1;0;A DC;4
+8;4;2314;I16;;AC Current;;0.1;0;A AC;4
+9;4;2315;U16;;AC Power;;1;0;W DC;4
+10;4;2316;I16;;AC Current limit;;0.1;0;A AC;4
+11;4;2317;U16;;Charger on/off;;1;0;;4
+12;4;2318;U16;;Charge state;;1;0;;4
+13;4;2319;U16;;Error code;;1;0;;4
+14;4;2320;U16;;Relay on the charger;;1;0;;4
+15;4;2321;U16;;Low voltage alarm;;1;0;;4
+16;4;2322;U16;;High voltage alarm;;1;0;;4
+17;4;2330_16;STRING;;Custom Name;;1;0;;4

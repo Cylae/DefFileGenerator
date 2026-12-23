@@ -1,0 +1,3 @@
+Modbus;Meter;Victron;GX_pulsemeter_2.23_2.80;;;;;;;
+1;4;3400;U32;;Aggregate (measured value);;1;0;m3;4
+2;4;3402;U32;;Count (number of pulses on meter);;1;0;;4

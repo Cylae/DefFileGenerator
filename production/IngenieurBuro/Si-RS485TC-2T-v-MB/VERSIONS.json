@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "IngenieurBuro",
   "range": "Si-RS485TC-2T-v-MB",
-  "updated_at": "2026-11-26T09:20:59+00:00",
+  "updated_at": "2026-12-23T04:41:23+00:00",
   "sources": [
     {
       "filename": "MODBUS_Si-RS485-TC-2T-v.csv",
@@ -14,11 +14,11 @@
     "WebdynSunPM/SEN_IngenieurBuro_Si-RS485TC-2T-v-MB_Generic.csv": {
       "file": "WebdynSunPM/SEN_IngenieurBuro_Si-RS485TC-2T-v-MB_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "c39df602432bfe7b8b112a245daac8093082c9e99550ab8fb4d235a5a2dc57f0",
-      "size_bytes": 469,
-      "register_count": 7,
-      "updated_at": "2026-11-26T09:20:59+00:00",
+      "version": "1.0.1",
+      "sha256": "d3230c0affec25a9e65fd552ec4e0dce971c6f39ce0e8b74c3ac4c7968897aa5",
+      "size_bytes": 426,
+      "register_count": 6,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [
         "MODBUS_Si-RS485-TC-2T-v.csv"
       ],
@@ -32,17 +32,27 @@
           "sources": [
             "MODBUS_Si-RS485-TC-2T-v.csv"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "d3230c0affec25a9e65fd552ec4e0dce971c6f39ce0e8b74c3ac4c7968897aa5",
+          "size_bytes": 426,
+          "register_count": 6,
+          "updated_at": "2026-12-23T04:41:23+00:00",
+          "sources": [
+            "MODBUS_Si-RS485-TC-2T-v.csv"
+          ]
         }
       ]
     },
     "WebdynSun/SEN_IngenieurBuro_Si-RS485TC-2T-v-MB_Generic.ini": {
       "file": "WebdynSun/SEN_IngenieurBuro_Si-RS485TC-2T-v-MB_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "851515ad2d514cb7028ae31cfa15319ed329b3220bc577b1f21b3f10e4ae6928",
-      "size_bytes": 647,
-      "register_count": 7,
-      "updated_at": "2026-11-26T09:20:59+00:00",
+      "version": "1.0.1",
+      "sha256": "5e7076f8f888f792b204c144219ca4857bd2978d3bf6df4cd2212c9399e4473b",
+      "size_bytes": 640,
+      "register_count": 6,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [
         "MODBUS_Si-RS485-TC-2T-v.csv"
       ],
@@ -53,6 +63,16 @@
           "size_bytes": 647,
           "register_count": 7,
           "updated_at": "2026-11-26T09:20:59+00:00",
+          "sources": [
+            "MODBUS_Si-RS485-TC-2T-v.csv"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "5e7076f8f888f792b204c144219ca4857bd2978d3bf6df4cd2212c9399e4473b",
+          "size_bytes": 640,
+          "register_count": 6,
+          "updated_at": "2026-12-23T04:41:23+00:00",
           "sources": [
             "MODBUS_Si-RS485-TC-2T-v.csv"
           ]

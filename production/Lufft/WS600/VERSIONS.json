@@ -2,18 +2,26 @@
   "schema_version": "1.0",
   "manufacturer": "Lufft",
   "range": "WS600",
-  "updated_at": "2026-11-26T09:21:00+00:00",
-  "sources": [],
+  "updated_at": "2026-12-23T04:30:30+00:00",
+  "sources": [
+    {
+      "filename": "Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf",
+      "size_bytes": 4747702,
+      "sha256": "43f8504f76014f8a4a04b757382d840a695949e98d20faac0f446b11fd684d8b"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_Lufft_WS600_Generic.csv": {
       "file": "WebdynSunPM/MET_Lufft_WS600_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "a1ce11e993fc5bd4215ed996a4e1799f9b01385137250ca60a821bffc514f98c",
-      "size_bytes": 2632,
-      "register_count": 42,
-      "updated_at": "2026-11-26T09:21:00+00:00",
-      "sources": [],
+      "version": "1.0.1",
+      "sha256": "a9c8887b436c72e05af5d4092da635cae16bc9fb6ab96849fd198f46da6a342d",
+      "size_bytes": 3820,
+      "register_count": 60,
+      "updated_at": "2026-12-23T04:30:30+00:00",
+      "sources": [
+        "Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf"
+      ],
       "history": [
         {
           "version": "1.0.0",
@@ -22,18 +30,30 @@
           "register_count": 42,
           "updated_at": "2026-11-26T09:21:00+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "a9c8887b436c72e05af5d4092da635cae16bc9fb6ab96849fd198f46da6a342d",
+          "size_bytes": 3820,
+          "register_count": 60,
+          "updated_at": "2026-12-23T04:30:30+00:00",
+          "sources": [
+            "Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf"
+          ]
         }
       ]
     },
     "WebdynSun/MET_Lufft_WS600_Generic.ini": {
       "file": "WebdynSun/MET_Lufft_WS600_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "a7908cbcf82a644e824a7f3585bc2f510a66753bfb4935987048c2ee45dc3fe9",
-      "size_bytes": 2779,
-      "register_count": 42,
-      "updated_at": "2026-11-26T09:21:00+00:00",
-      "sources": [],
+      "version": "1.0.1",
+      "sha256": "45da51657051ee404a867dac09f48fb4bd439902ff646fdf1ecc4134ded81d51",
+      "size_bytes": 3533,
+      "register_count": 60,
+      "updated_at": "2026-12-23T04:30:30+00:00",
+      "sources": [
+        "Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf"
+      ],
       "history": [
         {
           "version": "1.0.0",
@@ -42,6 +62,16 @@
           "register_count": 42,
           "updated_at": "2026-11-26T09:21:00+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "45da51657051ee404a867dac09f48fb4bd439902ff646fdf1ecc4134ded81d51",
+          "size_bytes": 3533,
+          "register_count": 60,
+          "updated_at": "2026-12-23T04:30:30+00:00",
+          "sources": [
+            "Lufft_WS200_WS600_UMB_Operating_Manual_EN.pdf"
+          ]
         }
       ]
     }

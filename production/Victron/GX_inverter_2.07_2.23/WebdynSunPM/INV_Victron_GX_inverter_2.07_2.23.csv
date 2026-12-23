@@ -1,0 +1,16 @@
+Modbus;Inverter;Victron;GX_inverter_2.07_2.23;;;;;;;
+1;4;3100;I16;;Output current;;0.1;0;A AC;4
+2;4;3101;U16;;Output voltage;;0.1;0;V AC;4
+3;4;3105;U16;;Battery voltage;;0.01;0;V DC;4
+4;4;3110;U16;;High temperature alarm;;1;0;;4
+5;4;3111;U16;;High battery voltage alarm;;1;0;;4
+6;4;3112;U16;;High AC-Out voltage alarm;;1;0;;4
+7;4;3113;U16;;Low temperature alarm;;1;0;;4
+8;4;3114;U16;;Low battery voltage alarm;;1;0;;4
+9;4;3115;U16;;Low AC-Out voltage alarm;;1;0;;4
+10;4;3116;U16;;Overload alarm;;1;0;;4
+11;4;3117;U16;;Ripple alarm;;1;0;;4
+12;4;3125;U16;;Firmware version;;1;0;;4
+13;4;3126;U16;;Inverter on/off/eco;;1;0;;4
+14;4;3127;U16;;Inverter model;;1;0;;4
+15;4;3128;U16;;Inverter state;;1;0;;4

@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "SofarSolar",
   "range": "SOFAR_Modbus",
-  "updated_at": "2026-12-08T15:08:38+00:00",
+  "updated_at": "2026-12-23T04:41:24+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_SofarSolar_SOFAR_Modbus_Generic.csv": {
       "file": "WebdynSunPM/INV_SofarSolar_SOFAR_Modbus_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "530e82f30925e2c7d5c6144dd2e2e9641b0eb8aad7e164b5d02305e369336c77",
-      "size_bytes": 17578,
-      "register_count": 145,
-      "updated_at": "2026-12-08T15:08:38+00:00",
+      "version": "1.0.2",
+      "sha256": "f3a5f9850f5d0d3487f0b559cebac20b098095baae759a256e99832ca238d736",
+      "size_bytes": 17530,
+      "register_count": 144,
+      "updated_at": "2026-12-23T04:41:24+00:00",
       "sources": [],
       "history": [
         {
@@ -30,17 +30,25 @@
           "register_count": 145,
           "updated_at": "2026-12-08T15:08:38+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "f3a5f9850f5d0d3487f0b559cebac20b098095baae759a256e99832ca238d736",
+          "size_bytes": 17530,
+          "register_count": 144,
+          "updated_at": "2026-12-23T04:41:24+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_SofarSolar_SOFAR_Modbus_Generic.ini": {
       "file": "WebdynSun/INV_SofarSolar_SOFAR_Modbus_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "a69b98744494ad33b504dab3a580ae2c051459288b962fc33aa074f12cc071c4",
-      "size_bytes": 18631,
-      "register_count": 144,
-      "updated_at": "2026-12-08T15:08:38+00:00",
+      "version": "1.0.2",
+      "sha256": "e036478f1e0bcbbda9317874ded72aca869c00b5dc0704292cbf8f98bdca33a2",
+      "size_bytes": 18568,
+      "register_count": 143,
+      "updated_at": "2026-12-23T04:41:24+00:00",
       "sources": [],
       "history": [
         {
@@ -57,6 +65,14 @@
           "size_bytes": 18631,
           "register_count": 144,
           "updated_at": "2026-12-08T15:08:38+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "e036478f1e0bcbbda9317874ded72aca869c00b5dc0704292cbf8f98bdca33a2",
+          "size_bytes": 18568,
+          "register_count": 143,
+          "updated_at": "2026-12-23T04:41:24+00:00",
           "sources": []
         }
       ]

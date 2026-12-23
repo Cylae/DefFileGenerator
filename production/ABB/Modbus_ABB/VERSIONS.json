@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "ABB",
   "range": "Modbus_ABB",
-  "updated_at": "2026-12-04T14:57:45+00:00",
+  "updated_at": "2026-12-23T04:41:22+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_ABB_Modbus_ABB_Generic.csv": {
       "file": "WebdynSunPM/INV_ABB_Modbus_ABB_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.3",
-      "sha256": "2906f2c9f5bf167f73986ade8910948f462db2e9ece4fb3f9c229868228cff30",
-      "size_bytes": 52191,
-      "register_count": 1076,
-      "updated_at": "2026-12-04T14:57:45+00:00",
+      "version": "1.0.4",
+      "sha256": "7fa528c946ef28c3948b72eb4e89b1b4d89f2c2739f136fd2fed9de8ff462e02",
+      "size_bytes": 51831,
+      "register_count": 1068,
+      "updated_at": "2026-12-23T04:41:22+00:00",
       "sources": [],
       "history": [
         {
@@ -46,17 +46,25 @@
           "register_count": 1076,
           "updated_at": "2026-12-04T14:57:45+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "7fa528c946ef28c3948b72eb4e89b1b4d89f2c2739f136fd2fed9de8ff462e02",
+          "size_bytes": 51831,
+          "register_count": 1068,
+          "updated_at": "2026-12-23T04:41:22+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_ABB_Modbus_ABB_Generic.ini": {
       "file": "WebdynSun/INV_ABB_Modbus_ABB_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.3",
-      "sha256": "1b3bfff969abec5d6514ebf018f3cb3af30162f06485ab96b0d3214e694c92f4",
-      "size_bytes": 37386,
-      "register_count": 1076,
-      "updated_at": "2026-12-04T14:57:45+00:00",
+      "version": "1.0.4",
+      "sha256": "38a11408c55745f5ac9a7ead9dce6d324ef4c46165cbee4139b94af9179216f6",
+      "size_bytes": 37327,
+      "register_count": 1068,
+      "updated_at": "2026-12-23T04:41:22+00:00",
       "sources": [],
       "history": [
         {
@@ -89,6 +97,14 @@
           "size_bytes": 37386,
           "register_count": 1076,
           "updated_at": "2026-12-04T14:57:45+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "38a11408c55745f5ac9a7ead9dce6d324ef4c46165cbee4139b94af9179216f6",
+          "size_bytes": 37327,
+          "register_count": 1068,
+          "updated_at": "2026-12-23T04:41:22+00:00",
           "sources": []
         }
       ]

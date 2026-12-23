@@ -1,0 +1,7 @@
+Modbus;Sensor;Victron;GX_meteo_3.81;;;;;;;
+1;4;3600;U16;;Solar irradiance;;0.1;0;W/m^2;4
+2;4;3601;U16;;Wind speed;;0.1;0;m/s;4
+3;4;3602;I16;;Cell temperature of sensor;;0.1;0;Degrees celsius;4
+4;4;3603;I16;;External temperature;;0.1;0;Degrees celsius;4
+5;4;3604;I16;;External temperature – second sensor;;0.1;0;Degrees celsius;4
+6;4;3610_16;STRING;;Custom Name;;1;0;;4

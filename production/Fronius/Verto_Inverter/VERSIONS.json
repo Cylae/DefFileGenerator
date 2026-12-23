@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Fronius",
   "range": "Verto_Inverter",
-  "updated_at": "2026-11-27T12:59:45+00:00",
+  "updated_at": "2026-12-23T04:41:23+00:00",
   "sources": [
     {
       "filename": "Verto_Inverter_Register_Map_3MPPT_Float.xlsx",
@@ -49,11 +49,11 @@
     "WebdynSunPM/INV_Fronius_Verto_Inverter_Generic.csv": {
       "file": "WebdynSunPM/INV_Fronius_Verto_Inverter_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "b9ddf5349e503bee1cafa548c642137abdaa1323dc77a97e593083d16b320c92",
-      "size_bytes": 16489,
-      "register_count": 319,
-      "updated_at": "2026-11-27T12:59:45+00:00",
+      "version": "1.0.2",
+      "sha256": "47ca0a6a7f1f3a4d1ea57948f6c8595f453124e64caa32f36f6fed4131eb08e5",
+      "size_bytes": 16445,
+      "register_count": 318,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [
         "Verto_Inverter_Register_Map_3MPPT_Float.xlsx",
         "Verto_Inverter_Register_Map_3MPPT_Float_storage.xlsx",
@@ -98,17 +98,34 @@
             "Verto_Inverter_Register_Map_4MPPT_Int&SF.xlsx",
             "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx"
           ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "47ca0a6a7f1f3a4d1ea57948f6c8595f453124e64caa32f36f6fed4131eb08e5",
+          "size_bytes": 16445,
+          "register_count": 318,
+          "updated_at": "2026-12-23T04:41:23+00:00",
+          "sources": [
+            "Verto_Inverter_Register_Map_3MPPT_Float.xlsx",
+            "Verto_Inverter_Register_Map_3MPPT_Float_storage.xlsx",
+            "Verto_Inverter_Register_Map_3MPPT_Int&SF.xlsx",
+            "Verto_Inverter_Register_Map_3MPPT_Int&SF_storage.xlsx",
+            "Verto_Inverter_Register_Map_4MPPT_Float.xlsx",
+            "Verto_Inverter_Register_Map_4MPPT_Float_storage.xlsx",
+            "Verto_Inverter_Register_Map_4MPPT_Int&SF.xlsx",
+            "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx"
+          ]
         }
       ]
     },
     "WebdynSun/INV_Fronius_Verto_Inverter_Generic.ini": {
       "file": "WebdynSun/INV_Fronius_Verto_Inverter_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "4addfa5e0add40ccbc65f673d9755a018553efcb8c62d55a3eafac8cc01a359a",
-      "size_bytes": 12875,
-      "register_count": 313,
-      "updated_at": "2026-11-27T12:59:45+00:00",
+      "version": "1.0.2",
+      "sha256": "25d4f0c458d4ec0323037d245ce83b99c6459d75bc6e5b6ecd7adae1c7fc4b95",
+      "size_bytes": 12843,
+      "register_count": 312,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [
         "Verto_Inverter_Register_Map_3MPPT_Float.xlsx",
         "Verto_Inverter_Register_Map_3MPPT_Float_storage.xlsx",
@@ -143,6 +160,23 @@
           "size_bytes": 12875,
           "register_count": 313,
           "updated_at": "2026-11-27T12:59:45+00:00",
+          "sources": [
+            "Verto_Inverter_Register_Map_3MPPT_Float.xlsx",
+            "Verto_Inverter_Register_Map_3MPPT_Float_storage.xlsx",
+            "Verto_Inverter_Register_Map_3MPPT_Int&SF.xlsx",
+            "Verto_Inverter_Register_Map_3MPPT_Int&SF_storage.xlsx",
+            "Verto_Inverter_Register_Map_4MPPT_Float.xlsx",
+            "Verto_Inverter_Register_Map_4MPPT_Float_storage.xlsx",
+            "Verto_Inverter_Register_Map_4MPPT_Int&SF.xlsx",
+            "Verto_Inverter_Register_Map_4MPPT_Int&SF_storage.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "25d4f0c458d4ec0323037d245ce83b99c6459d75bc6e5b6ecd7adae1c7fc4b95",
+          "size_bytes": 12843,
+          "register_count": 312,
+          "updated_at": "2026-12-23T04:41:23+00:00",
           "sources": [
             "Verto_Inverter_Register_Map_3MPPT_Float.xlsx",
             "Verto_Inverter_Register_Map_3MPPT_Float_storage.xlsx",

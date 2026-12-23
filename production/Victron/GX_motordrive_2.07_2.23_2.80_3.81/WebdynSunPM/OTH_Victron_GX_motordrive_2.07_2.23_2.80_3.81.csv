@@ -1,0 +1,7 @@
+Modbus;Other;Victron;GX_motordrive_2.07_2.23_2.80_3.81;;;;;;;
+1;4;2048;I16;;Motor RPM;;1;0;RPM;4
+2;4;2049;I16;;Motor temperature;;0.1;0;Degrees celsius;4
+3;4;2050;U16;;Controller DC Voltage;;0.01;0;V DC;4
+4;4;2051;I16;;Controller DC Current;;0.1;0;A DC;4
+5;4;2052;I16;;Controller DC Power;;0.1;0;W;4
+6;4;2053;I16;;Controller Temperature;;0.1;0;Degrees celsius;4

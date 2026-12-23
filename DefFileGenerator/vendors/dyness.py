@@ -35,7 +35,7 @@ if __name__ == "__main__":
     if str(_repo_root) not in sys.path:
         sys.path.insert(0, str(_repo_root))
 
-from DefFileGenerator.def_gen import Generator  # noqa: E402
+from DefFileGenerator.def_gen import _PLACEHOLDER_NAME, Generator  # noqa: E402
 from DefFileGenerator.knowledge_miner import infer_sunpm_tag, normalize_tag_to_sunpm  # noqa: E402
 from DefFileGenerator.project_layout import PROJECT_LAYOUT  # noqa: E402
 
@@ -312,6 +312,10 @@ class DynessProtocolParser:
             return None
         if desc.lower() == "reserved" or var_name.lower() == "reserved":
             return None
+        if _PLACEHOLDER_NAME.fullmatch(var_name.strip()) or _PLACEHOLDER_NAME.fullmatch(
+            desc.strip()
+        ):
+            return None
 
         is_ascii = (
             dtype == "ASCII"
@@ -425,6 +429,10 @@ class DynessProtocolParser:
             "reserved",
             "resever",
             "reseved",
+        ):
+            return None
+        if _PLACEHOLDER_NAME.fullmatch(var_name.strip()) or _PLACEHOLDER_NAME.fullmatch(
+            desc.strip()
         ):
             return None
 
@@ -944,7 +952,7 @@ class DynessDefinitionGenerator:
                     final_tag,
                     coef_a,
                     coef_b,
-                    Generator.sanitize_csv_field(str(rec["unit"])),
+                    Generator.sanitize_unit(str(rec["unit"])),
                     str(rec["action"]),
                 ]
             )

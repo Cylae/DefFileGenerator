@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Verto_3MPPT_Storage_Float",
+  "updated_at": "2026-12-23T04:29:37+00:00",
+  "sources": [
+    {
+      "filename": "Verto_Inverter_Register_Map_3MPPT_Float_storage.xlsx",
+      "size_bytes": 39917,
+      "sha256": "466e7dfeaebf0a97fdc10a858b8b357747507577fb9779f29b06e5c7701c69bd"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Fronius_Verto_3MPPT_Storage_Float.csv": {
+      "file": "WebdynSunPM/INV_Fronius_Verto_3MPPT_Storage_Float.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "84771315746c8e072c861b3c39a42420f7e2d447890140fa73dd412a909fb60b",
+      "size_bytes": 2616,
+      "register_count": 45,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Verto_Inverter_Register_Map_3MPPT_Float_storage.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "84771315746c8e072c861b3c39a42420f7e2d447890140fa73dd412a909fb60b",
+          "size_bytes": 2616,
+          "register_count": 45,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Verto_Inverter_Register_Map_3MPPT_Float_storage.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_Verto_3MPPT_Storage_Float.ini": {
+      "file": "WebdynSun/INV_Fronius_Verto_3MPPT_Storage_Float.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c1a3aed1b5790d5fbb975cfe734b3d045f0fa955f85186c1fb55e80f810675c2",
+      "size_bytes": 2537,
+      "register_count": 45,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Verto_Inverter_Register_Map_3MPPT_Float_storage.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c1a3aed1b5790d5fbb975cfe734b3d045f0fa955f85186c1fb55e80f810675c2",
+          "size_bytes": 2537,
+          "register_count": 45,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Verto_Inverter_Register_Map_3MPPT_Float_storage.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

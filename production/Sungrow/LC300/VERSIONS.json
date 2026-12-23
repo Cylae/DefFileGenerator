@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Sungrow",
   "range": "LC300",
-  "updated_at": "2026-12-08T15:08:39+00:00",
+  "updated_at": "2026-12-23T04:41:24+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/COM_Sungrow_LC300_Generic.csv": {
       "file": "WebdynSunPM/COM_Sungrow_LC300_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "4af1c22126f1d75e9d9f0e96710ef8244029d29dde0ad816b9ae085f38380ad8",
-      "size_bytes": 68704,
-      "register_count": 738,
-      "updated_at": "2026-12-08T15:08:39+00:00",
+      "version": "1.0.2",
+      "sha256": "3351d1e61aac6dd0f2fe7ceb717b19e8f4a5028feec22f75fe81be24048a80a3",
+      "size_bytes": 68602,
+      "register_count": 736,
+      "updated_at": "2026-12-23T04:41:24+00:00",
       "sources": [],
       "history": [
         {
@@ -33,17 +33,25 @@
           "register_count": 738,
           "updated_at": "2026-12-08T15:08:39+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "3351d1e61aac6dd0f2fe7ceb717b19e8f4a5028feec22f75fe81be24048a80a3",
+          "size_bytes": 68602,
+          "register_count": 736,
+          "updated_at": "2026-12-23T04:41:24+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/COM_Sungrow_LC300_Generic.ini": {
       "file": "WebdynSun/COM_Sungrow_LC300_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "77eb1c18cc8f18de146f5b3f6f75f4966cfa7d98890309f6e09dde4889ec6cf9",
-      "size_bytes": 47979,
-      "register_count": 738,
-      "updated_at": "2026-12-08T15:08:39+00:00",
+      "version": "1.0.2",
+      "sha256": "9c977bf70caf49c349c1c3cc540770000798b0ad6a32e8b72cc1133d238a5a88",
+      "size_bytes": 47967,
+      "register_count": 736,
+      "updated_at": "2026-12-23T04:41:24+00:00",
       "sources": [],
       "history": [
         {
@@ -63,6 +71,14 @@
           "size_bytes": 47979,
           "register_count": 738,
           "updated_at": "2026-12-08T15:08:39+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "9c977bf70caf49c349c1c3cc540770000798b0ad6a32e8b72cc1133d238a5a88",
+          "size_bytes": 47967,
+          "register_count": 736,
+          "updated_at": "2026-12-23T04:41:24+00:00",
           "sources": []
         }
       ]

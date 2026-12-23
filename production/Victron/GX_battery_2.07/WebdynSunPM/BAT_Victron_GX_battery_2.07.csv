@@ -1,0 +1,71 @@
+Modbus;Battery;Victron;GX_battery_2.07;;;;;;;
+1;4;259;U16;;Battery voltage;;0.01;0;V DC;4
+2;4;260;U16;;Starter battery voltage;;0.01;0;V DC;4
+3;4;261;I16;;Current;;0.1;0;A DC;4
+4;4;262;I16;;Battery temperature;;0.1;0;Degrees celsius;4
+5;4;263;U16;;Mid-point voltage of the battery bank;;0.01;0;V DC;4
+6;4;264;U16;;Mid-point deviation of the battery bank;;0.01;0;%;4
+7;4;265;U16;;Consumed Amphours;;-0.1;0;Ah;4
+8;4;266;U16;;State of charge;;0.1;0;%;4
+9;4;268;U16;;Low voltage alarm;;1;0;;4
+10;4;269;U16;;High voltage alarm;;1;0;;4
+11;4;270;U16;;Low starter-voltage alarm;;1;0;;4
+12;4;271;U16;;High starter-voltage alarm;;1;0;;4
+13;4;272;U16;;Low State-of-charge alarm;;1;0;;4
+14;4;273;U16;;Low temperature alarm;;1;0;;4
+15;4;274;U16;;High temperature alarm;;1;0;;4
+16;4;275;U16;;Mid-voltage alarm;;1;0;;4
+17;4;278;U16;;Fuse blown alarm;;1;0;;4
+18;4;279;U16;;High internal-temperature alarm;;1;0;;4
+19;4;280;U16;;Relay status;;1;0;;4
+20;4;281;U16;;Deepest discharge;;-0.1;0;Ah;4
+21;4;282;U16;;Last discharge;;-0.1;0;Ah;4
+22;4;283;U16;;Average discharge;;-0.1;0;Ah;4
+23;4;284;U16;;Charge cycles;;1;0;count;4
+24;4;285;U16;;Full discharges;;1;0;count;4
+25;4;286;U16;;Total Ah drawn;;-0.1;0;Ah;4
+26;4;287;U16;;Minimum voltage;;0.01;0;V DC;4
+27;4;288;U16;;Maximum voltage;;0.01;0;V DC;4
+28;4;289;U16;;Time since last full charge;;100;0;seconds;4
+29;4;290;U16;;Automatic syncs;;1;0;count;4
+30;4;291;U16;;Low voltage alarms;;1;0;count;4
+31;4;292;U16;;High voltage alarms;;1;0;count;4
+32;4;293;U16;;Low starter voltage alarms;;1;0;count;4
+33;4;294;U16;;High starter voltage alarms;;1;0;count;4
+34;4;295;U16;;Minimum starter voltage;;0.01;0;V DC;4
+35;4;296;U16;;Maximum starter voltage;;0.01;0;V DC;4
+36;4;301;U16;;Discharged Energy;;0.1;0;kWh;4
+37;4;302;U16;;Charged Energy;;0.1;0;kWh;4
+38;4;303;U16;;Time to go;;100;0;seconds;4
+39;4;304;U16;;State of health;;0.1;0;%;4
+40;4;305;U16;;Max charge voltage;;0.1;0;V DC;4
+41;4;306;U16;;Min discharge voltage;;0.1;0;V DC;4
+42;4;307;U16;;Max charge current;;0.1;0;A DC;4
+43;4;308;U16;;Max discharge current;;0.1;0;A DC;4
+44;4;309;U16;;Capacity;;0.1;0;Ah;4
+45;4;310;I32;;Diagnostics - 1st last error timestamp;;1;0;;4
+46;4;312;I32;;Diagnostics - 2nd last error timestamp;;1;0;;4
+47;4;314;I32;;Diagnostics - 3rd last error timestamp;;1;0;;4
+48;4;316;I32;;Diagnostics - 4th last error timestamp;;1;0;;4
+49;4;318;I16;;Minimum cell temperature;;0.1;0;Degrees celsius;4
+50;4;319;I16;;Maximum cell temperature;;0.1;0;Degrees celsius;4
+51;4;1282;U16;;State;;1;0;;4
+52;4;1283;U16;;Error;;1;0;;4
+53;4;1284;U16;;System-switch;;1;0;;4
+54;4;1285;U16;;Balancing;;1;0;;4
+55;4;1286;U16;;System - number of batteries;;1;0;count;4
+56;4;1287;U16;;System - batteries parallel;;1;0;count;4
+57;4;1288;U16;;System - batteries series;;1;0;count;4
+58;4;1289;U16;;System - number of cells per battery;;1;0;count;4
+59;4;1290;U16;;System - minimum cell voltage;;0.01;0;V DC;4
+60;4;1291;U16;;System - maximum cell voltage;;0.01;0;V DC;4
+61;4;1292;U16;;Diagnostics - shutdowns due to error;;1;0;count;4
+62;4;1293;U16;;Diagnostics - 1st last error;;1;0;;4
+63;4;1294;U16;;Diagnostics - 2nd last error;;1;0;;4
+64;4;1295;U16;;Diagnostics - 3rd last error;;1;0;;4
+65;4;1296;U16;;Diagnostics - 4th last error;;1;0;;4
+66;4;1297;U16;;IO - allow to charge;;1;0;;4
+67;4;1298;U16;;IO - allow to discharge;;1;0;;4
+68;4;1299;U16;;IO - external relay;;1;0;;4
+69;4;1300;U16;;History - Min cell-voltage;;0.01;0;V DC;4
+70;4;1301;U16;;History - Max cell-voltage;;0.01;0;V DC;4

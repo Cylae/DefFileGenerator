@@ -1,0 +1,59 @@
+Modbus;Inverter;Victron;GX_vebus_2.07;;;;;;;
+1;4;3;U16;;Input voltage phase 1;U_AC_1;0.1;0;V AC;4
+2;4;4;U16;;Input voltage phase 2;U_AC_2;0.1;0;V AC;4
+3;4;5;U16;;Input voltage phase 3;U_AC_3;0.1;0;V AC;4
+4;4;6;I16;;Input current phase 1;I_AC_1;0.1;0;A AC;4
+5;4;7;I16;;Input current phase 2;I_AC_2;0.1;0;A AC;4
+6;4;8;I16;;Input current phase 3;I_AC_3;0.1;0;A AC;4
+7;4;9;I16;;Input frequency 1;FREQ;0.01;0;Hz;4
+8;4;10;I16;;Input frequency 2;;0.01;0;Hz;4
+9;4;11;I16;;Input frequency 3;;0.01;0;Hz;4
+10;4;12;I16;;Input power 1;;10;0;VA or Watts;4
+11;4;13;I16;;Input power 2;;10;0;VA or Watts;4
+12;4;14;I16;;Input power 3;;10;0;VA or Watts;4
+13;4;15;U16;;Output voltage phase 1;;0.1;0;V AC;4
+14;4;16;U16;;Output voltage phase 2;;0.1;0;V AC;4
+15;4;17;U16;;Output voltage phase 3;;0.1;0;V AC;4
+16;4;18;I16;;Output current phase 1;;0.1;0;A AC;4
+17;4;19;I16;;Output current phase 2;;0.1;0;A AC;4
+18;4;20;I16;;Output current phase 3;;0.1;0;A AC;4
+19;4;21;I16;;Output frequency;;0.01;0;Hz;4
+20;4;22;I16;;Active input current limit;;0.1;0;A;4
+21;4;23;I16;;Output power 1;;10;0;VA or Watts;4
+22;4;24;I16;;Output power 2;;10;0;VA or Watts;4
+23;4;25;I16;;Output power 3;;10;0;VA or Watts;4
+24;4;26;U16;;Battery voltage;;0.01;0;V DC;4
+25;4;27;I16;;Battery current;;0.1;0;A DC;4
+26;4;28;U16;;Phase count;;1;0;count;4
+27;4;29;U16;;Active input;;1;0;;4
+28;4;30;U16;;VE.Bus state of charge;;0.1;0;%;4
+29;4;31;U16;;VE.Bus state;;1;0;;4
+30;4;32;U16;;VE.Bus Error;;1;0;;4
+31;4;33;U16;;Switch Position;;1;0;;4
+32;4;34;U16;;Temperature alarm;;1;0;;4
+33;4;35;U16;;Low battery alarm;;1;0;;4
+34;4;36;U16;;Overload alarm;;1;0;;4
+35;4;37;I16;;Hub4 power setpoint phase 1;;1;0;W;4
+36;4;38;U16;;Hub4 disable charge flag phase;;1;0;;4
+37;4;39;U16;;Hub4 disable feedback flag phase;;1;0;;4
+38;4;40;I16;;Hub4 power setpoint phase 2;;1;0;W;4
+39;4;41;I16;;Hub4 power setpoint phase 3;;1;0;W;4
+40;4;42;U16;;Temperatur sensor alarm;;1;0;;4
+41;4;43;U16;;Voltage sensor alarm;;1;0;;4
+42;4;44;U16;;Temperature alarm L1;;1;0;;4
+43;4;45;U16;;Low battery alarm L1;;1;0;;4
+44;4;46;U16;;Overload alarm L1;;1;0;;4
+45;4;47;U16;;Ripple alarm L1;;1;0;;4
+46;4;48;U16;;Temperature alarm L2;;1;0;;4
+47;4;49;U16;;Low battery alarm L2;;1;0;;4
+48;4;50;U16;;Overload alarm L2;;1;0;;4
+49;4;51;U16;;Ripple alarm L2;;1;0;;4
+50;4;52;U16;;Temperature alarm L3;;1;0;;4
+51;4;53;U16;;Low battery alarm L3;;1;0;;4
+52;4;54;U16;;Overload alarm L3;;1;0;;4
+53;4;55;U16;;Ripple alarm L3;;1;0;;4
+54;4;56;U16;;Disable PV inverter;;1;0;;4
+55;4;57;U16;;VE.Bus BMS allows battery to be charged;;1;0;;4
+56;4;58;U16;;VE.Bus BMS allows battery to be discharged;;1;0;;4
+57;4;59;U16;;VE.Bus BMS is expected;;1;0;;4
+58;4;60;U16;;VE.Bus BMS error;;1;0;;4

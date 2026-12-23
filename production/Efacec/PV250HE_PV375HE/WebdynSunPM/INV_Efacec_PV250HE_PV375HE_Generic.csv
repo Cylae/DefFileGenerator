@@ -114,30 +114,26 @@ Modbus;Inverter;Efacec;PV250HE_PV375HE Generic;;;;;;;
 113;3;41837;I32;;Real power phase 1 +/-;P_AC_1;1.000000;0.000000;;4
 114;3;41839;I32;;Real power phase 2;P_AC_2;1.000000;0.000000;;4
 115;3;41841;I32;;Real power phase 3;P_AC_3;1.000000;0.000000;;4
-116;3;41843;I32;;Reserved1;;1.000000;0.000000;;4
-117;3;41845;I32;;Reserved2;;1.000000;0.000000;;4
-118;3;41847;I32;;Reactive power phase 1;Q_AC_1;1.000000;0.000000;;4
-119;3;41849;I32;;Reactive power phase 2;Q_AC_2;1.000000;0.000000;;4
-120;3;41851;I32;;Reactive power phase 3;Q_AC_3;1.000000;0.000000;;4
-121;3;41853;I32;;Apparent power phase 1;S_AC_1;1.000000;0.000000;;4
-122;3;41855;I32;;Apparent power phase 2;S_AC_2;1.000000;0.000000;;4
-123;3;41857;I32;;Apparent power phase 3;S_AC_3;1.000000;0.000000;;4
-124;3;41859;I32;;Reserved3;;1.000000;0.000000;;4
-125;3;41861;I32;;Reserved4;;1.000000;0.000000;;4
-126;3;41863;I32;;Operating Hours Counter;;1.000000;0.000000;;4
-127;3;41865;I32;;Conductor voltage (1-2);;1.000000;0.000000;;4
-128;3;41867;I32;;Conductor voltage (2-3);;1.000000;0.000000;;4
-129;3;41869;I32;;Conductor voltage (3-1);;1.000000;0.000000;;4
-130;3;41871;I32;;Conductor voltage 1 to N;;1.000000;0.000000;;4
-131;3;41873;I32;;Conductor voltage 2 to N;;1.000000;0.000000;;4
-132;3;41875;I32;;Conductor voltage 3 to N;;1.000000;0.000000;;4
-133;3;41877;I32;;Frequency;;1.000000;0.000000;;4
-134;3;41879;I32;;Current phase 1;I_AC_1;1.000000;0.000000;;4
-135;3;41881;I32;;Current phase 2;I_AC_2;1.000000;0.000000;;4
-136;3;41883;I32;;Current phase 3;I_AC_3;1.000000;0.000000;;4
-137;3;41885;I32;;Current neutral;;1.000000;0.000000;;4
-138;3;41887;I32;;Total power factor;;1.000000;0.000000;;4
-139;3;41889;I32;;Power factor phase 1;PF_1;1.000000;0.000000;;4
-140;3;41891;I32;;Power factor phase 2;PF_2;1.000000;0.000000;;4
-141;3;41893;I32;;Power factor phase 3;PF_3;1.000000;0.000000;;4
-142;3;41959;F32;;[optionalGFDI] GND_Ins (last_valid_measure);;1.000000;0.000000;kOhm;0
+116;3;41847;I32;;Reactive power phase 1;Q_AC_1;1.000000;0.000000;;4
+117;3;41849;I32;;Reactive power phase 2;Q_AC_2;1.000000;0.000000;;4
+118;3;41851;I32;;Reactive power phase 3;Q_AC_3;1.000000;0.000000;;4
+119;3;41853;I32;;Apparent power phase 1;S_AC_1;1.000000;0.000000;;4
+120;3;41855;I32;;Apparent power phase 2;S_AC_2;1.000000;0.000000;;4
+121;3;41857;I32;;Apparent power phase 3;S_AC_3;1.000000;0.000000;;4
+122;3;41863;I32;;Operating Hours Counter;;1.000000;0.000000;;4
+123;3;41865;I32;;Conductor voltage (1-2);;1.000000;0.000000;;4
+124;3;41867;I32;;Conductor voltage (2-3);;1.000000;0.000000;;4
+125;3;41869;I32;;Conductor voltage (3-1);;1.000000;0.000000;;4
+126;3;41871;I32;;Conductor voltage 1 to N;;1.000000;0.000000;;4
+127;3;41873;I32;;Conductor voltage 2 to N;;1.000000;0.000000;;4
+128;3;41875;I32;;Conductor voltage 3 to N;;1.000000;0.000000;;4
+129;3;41877;I32;;Frequency;;1.000000;0.000000;;4
+130;3;41879;I32;;Current phase 1;I_AC_1;1.000000;0.000000;;4
+131;3;41881;I32;;Current phase 2;I_AC_2;1.000000;0.000000;;4
+132;3;41883;I32;;Current phase 3;I_AC_3;1.000000;0.000000;;4
+133;3;41885;I32;;Current neutral;;1.000000;0.000000;;4
+134;3;41887;I32;;Total power factor;;1.000000;0.000000;;4
+135;3;41889;I32;;Power factor phase 1;PF_1;1.000000;0.000000;;4
+136;3;41891;I32;;Power factor phase 2;PF_2;1.000000;0.000000;;4
+137;3;41893;I32;;Power factor phase 3;PF_3;1.000000;0.000000;;4
+138;3;41959;F32;;[optionalGFDI] GND_Ins (last_valid_measure);;1.000000;0.000000;kOhm;0

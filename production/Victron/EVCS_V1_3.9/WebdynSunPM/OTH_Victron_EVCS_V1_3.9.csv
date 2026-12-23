@@ -1,0 +1,31 @@
+Modbus;Other;Victron;EVCS_V1_3.9;;;;;;;
+1;3;5000;U16;;Product ID;;1;0;;4
+2;3;5001_12;STRING;;Serial Id;SERIAL;1;0;;4
+3;3;5007;U16;;FW version H;;1;0;;4
+4;3;5008;U16;;FW version L;;1;0;;4
+5;3;5011;U16;;L1 power used;;1;0;W;4
+6;3;5012;U16;;L2 power used;;1;0;W;4
+7;3;5013;U16;;L3 power used;;1;0;W;4
+8;3;5014;U16;;Total power;P_AC;1;0;W;4
+9;3;5015;U16;;Charger status;;1;0;;4
+10;3;5018;U16;;Charging current actual;;0.1;0;A;4
+11;3;5019;U32;;Session charging time;;1;0;s;4
+12;3;5021;U16;;Session energy;;0.01;0;kWh;4
+13;3;5022;U16;;Session cost;;0.01;0;currency;4
+14;3;5023;U32;;Total energy;E_TOT;0.01;0;kWh;4
+15;3;5025;U16;;CP voltage;;0.01;0;V;4
+16;3;5061;U16;;CP Calibration status;;1;0;;4
+17;3;5094;U16;;EVCS errors L;;1;0;;4
+18;3;5095;U16;;EVCS errors H;;1;0;;4
+19;3;5096;U16;;EVCS warnings L;;1;0;;4
+20;3;5097;U16;;EVCS warnings H;;1;0;;4
+21;3;5098;U16;;EVCS notification code;;1;0;;4
+22;3;5109;U16;;Detected car phases;;1;0;;4
+23;3;5111;U32;;UP-time;;1;0;s;4
+24;3;5113;U16;;Reboot counter;;1;0;;4
+25;3;5114;U16;;Last reboot reason code;;1;0;;4
+26;3;5115;U16;;Sys watchdog reboot counter;;1;0;;4
+27;3;5116;U16;;Sys watchdog last reboot reason code;;1;0;;4
+28;3;5117;U16;;Relays statuses;;1;0;;4
+29;3;5127;U16;;Power supply temperature;;0.1;0;°C;4
+30;3;5141;U16;;Session saved cost;;0.01;0;currency;4

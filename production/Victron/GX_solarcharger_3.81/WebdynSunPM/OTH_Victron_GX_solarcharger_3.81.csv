@@ -1,0 +1,55 @@
+Modbus;Other;Victron;GX_solarcharger_3.81;;;;;;;
+1;4;771;U16;;Battery voltage;;0.01;0;V DC;4
+2;4;772;I16;;Battery current;;0.1;0;A DC;4
+3;4;773;I16;;Battery temperature;;0.1;0;Degrees celsius;4
+4;4;774;U16;;Charger on/off;;1;0;;4
+5;4;775;U16;;Charge state;;1;0;;4
+6;4;776;U16;;PV voltage;;0.01;0;V DC;4
+7;4;777;I16;;PV current;;0.1;0;A DC;4
+8;4;778;U16;;Equalization pending;;1;0;;4
+9;4;779;U16;;Equalization time remaining;;0.1;0;seconds;4
+10;4;780;U16;;Relay on the charger;;1;0;;4
+11;4;784;U16;;Yield today;;0.1;0;kWh;4
+12;4;785;U16;;Maximum charge power today;;1;0;W;4
+13;4;786;U16;;Yield yesterday;;0.1;0;kWh;4
+14;4;787;U16;;Maximum charge power yesterday;;1;0;W;4
+15;4;788;U16;;Error code;;1;0;;4
+16;4;789;U16;;PV power (789);;0.1;0;W;4
+17;4;790;U16;;User yield (790);;0.1;0;kWh;4
+18;4;791;U16;;MPP operation mode;;1;0;;4
+19;4;792;U32;;PV power (792);;1;0;W;4
+20;4;3700;U16;;PV voltage for tracker 0;;0.01;0;V DC;4
+21;4;3701;U16;;PV voltage for tracker 1;;0.01;0;V DC;4
+22;4;3702;U16;;PV voltage for tracker 2;;0.01;0;V DC;4
+23;4;3703;U16;;PV voltage for tracker 3;;0.01;0;V DC;4
+24;4;3708;U16;;Yield today for tracker 0;;0.1;0;kWh;4
+25;4;3709;U16;;Yield today for tracker 1;;0.1;0;kWh;4
+26;4;3710;U16;;Yield today for tracker 2;;0.1;0;kWh;4
+27;4;3711;U16;;Yield today for tracker 3;;0.1;0;kWh;4
+28;4;3712;U16;;Yield yesterday for tracker 0;;0.1;0;kWh;4
+29;4;3713;U16;;Yield yesterday for tracker 1;;0.1;0;kWh;4
+30;4;3714;U16;;Yield yesterday for tracker 2;;0.1;0;kWh;4
+31;4;3715;U16;;Yield yesterday for tracker 3;;0.1;0;kWh;4
+32;4;3716;U16;;Maximum charge power today for tracker 0;;1;0;W;4
+33;4;3717;U16;;Maximum charge power today for tracker 1;;1;0;W;4
+34;4;3718;U16;;Maximum charge power today for tracker 2;;1;0;W;4
+35;4;3719;U16;;Maximum charge power today for tracker 3;;1;0;W;4
+36;4;3720;U16;;Maximum charge power yesterday tracker 0;;1;0;W;4
+37;4;3721;U16;;Maximum charge power yesterday tracker 1;;1;0;W;4
+38;4;3722;U16;;Maximum charge power yesterday tracker 2;;1;0;W;4
+39;4;3723;U16;;Maximum charge power yesterday tracker 3;;1;0;W;4
+40;4;3724;U16;;PV power for tracker 0;;1;0;W;4
+41;4;3725;U16;;PV power for tracker 1;;1;0;W;4
+42;4;3726;U16;;PV power for tracker 2;;1;0;W;4
+43;4;3727;U16;;PV power for tracker 3;;1;0;W;4
+44;4;3728;U32;;User yield (3728);;1;0;kWh;4
+45;4;3730;U16;;PV power (3730);;1;0;W;4
+46;4;3731;U16;;MPP operation mode tracker 1;;1;0;;4
+47;4;3732;U16;;MPP operation mode tracker 2;;1;0;;4
+48;4;3733;U16;;MPP operation mode tracker 3;;1;0;;4
+49;4;3734;U16;;MPP operation mode tracker 4;;1;0;;4
+50;4;3735;U16;;Tracker 1 enabled;;1;0;;4
+51;4;3736;U16;;Tracker 2 enabled;;1;0;;4
+52;4;3737;U16;;Tracker 3 enabled;;1;0;;4
+53;4;3738;U16;;Tracker 4 enabled;;1;0;;4
+54;4;3740_16;STRING;;Custom Name;;1;0;;4

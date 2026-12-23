@@ -1,0 +1,47 @@
+Modbus;Inverter;Victron;GX_inverter_2.80;;;;;;;
+1;4;3100;I16;;Output current;;0.1;0;A AC;4
+2;4;3101;U16;;Output voltage;;0.1;0;V AC;4
+3;4;3102;I16;;Output power;;10;0;W AC;4
+4;4;3105;U16;;Battery voltage;;0.01;0;V DC;4
+5;4;3106;I16;;Battery current;;0.1;0;A DC;4
+6;4;3110;U16;;High temperature alarm;;1;0;;4
+7;4;3111;U16;;High battery voltage alarm;;1;0;;4
+8;4;3112;U16;;High AC-Out voltage alarm;;1;0;;4
+9;4;3113;U16;;Low temperature alarm;;1;0;;4
+10;4;3114;U16;;Low battery voltage alarm;;1;0;;4
+11;4;3115;U16;;Low AC-Out voltage alarm;;1;0;;4
+12;4;3116;U16;;Overload alarm;;1;0;;4
+13;4;3117;U16;;Ripple alarm;;1;0;;4
+14;4;3125;U16;;Firmware version;;1;0;;4
+15;4;3126;U16;;Inverter on/off/eco;;1;0;;4
+16;4;3127;U16;;Inverter model;;1;0;;4
+17;4;3128;U16;;Inverter state;;1;0;;4
+18;4;3130;U32;;Energy from battery to AC-out;;0.01;0;kWh;4
+19;4;3132;U32;;Energy from AC-out to battery;;0.01;0;kWh;4
+20;4;3134;U32;;Energy from solar to AC-out;;0.01;0;kWh;4
+21;4;3136;U32;;Energy from solar to battery;;0.01;0;kWh;4
+22;4;3138;U16;;PV voltage (for single tracker units);;0.1;0;V DC;4
+23;4;3140;U16;;PV voltage for tracker 0;;0.1;0;V DC;4
+24;4;3141;U16;;PV voltage for tracker 1;;0.1;0;V DC;4
+25;4;3142;U16;;PV voltage for tracker 2;;0.1;0;V DC;4
+26;4;3143;U16;;PV voltage for tracker 3;;0.1;0;V DC;4
+27;4;3148;U16;;Yield today for today on tracker 0;;0.1;0;kWh;4
+28;4;3149;U16;;Yield today for today on tracker 1;;0.1;0;kWh;4
+29;4;3150;U16;;Yield today for today on tracker 2;;0.1;0;kWh;4
+30;4;3151;U16;;Yield today for today on tracker 3;;0.1;0;kWh;4
+31;4;3152;U16;;Yield today for yesterday on tracker 0;;0.1;0;kWh;4
+32;4;3153;U16;;Yield today for yesterday on tracker 1;;0.1;0;kWh;4
+33;4;3154;U16;;Yield today for yesterday on tracker 2;;0.1;0;kWh;4
+34;4;3155;U16;;Yield today for yesterday on tracker 3;;0.1;0;kWh;4
+35;4;3156;U16;;Maximum power for today on tracker 0;;1;0;W;4
+36;4;3157;U16;;Maximum power for today on tracker 1;;1;0;W;4
+37;4;3158;U16;;Maximum power for today on tracker 2;;1;0;W;4
+38;4;3159;U16;;Maximum power for today on tracker 3;;1;0;W;4
+39;4;3160;U16;;Maximum power for yesterday on tracker 0;;1;0;W;4
+40;4;3161;U16;;Maximum power for yesterday on tracker 1;;1;0;W;4
+41;4;3162;U16;;Maximum power for yesterday on tracker 2;;1;0;W;4
+42;4;3163;U16;;Maximum power for yesterday on tracker 3;;1;0;W;4
+43;4;3164;U16;;PV power for tracker 0;;1;0;W;4
+44;4;3165;U16;;PV power for tracker 1;;1;0;W;4
+45;4;3166;U16;;PV power for tracker 2;;1;0;W;4
+46;4;3167;U16;;PV power for tracker 3;;1;0;W;4

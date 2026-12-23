@@ -679,6 +679,13 @@ class Generator:
         return s
 
     @staticmethod
+    def sanitize_unit(value: Any) -> str:
+        """Preserve exact engineering symbols only in the unit column."""
+        if isinstance(value, str) and value in ("% VRef", "%/min", "%/s"):
+            return value
+        return Generator.sanitize_csv_field(value)
+
+    @staticmethod
     def normalize_protocol(protocol_str: Any) -> str:
         """
         Normalizes protocol string. ModbusRTU and ModbusTCP are deprecated and consolidated
@@ -2459,7 +2466,7 @@ class Generator:
                         Generator.sanitize_csv_field(row["Tag"]),
                         Generator.sanitize_csv_field(row["CoefA"]),
                         Generator.sanitize_csv_field(row["CoefB"]),
-                        Generator.sanitize_csv_field(row["Unit"]),
+                        Generator.sanitize_unit(row["Unit"]),
                         Generator.sanitize_csv_field(row["Action"]),
                     ]
                 )

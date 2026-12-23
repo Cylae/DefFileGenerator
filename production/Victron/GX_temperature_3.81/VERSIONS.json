@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Victron",
+  "range": "GX_temperature_3.81",
+  "updated_at": "2026-12-23T04:29:35+00:00",
+  "sources": [
+    {
+      "filename": "CCGX-Modbus-TCP-register-list-3.81.xlsx",
+      "size_bytes": 75950,
+      "sha256": "5a81fbf8226bd1f35cfa681a438322766633f958d5a55a65a60ee2eff888110d"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_Victron_GX_temperature_3.81.csv": {
+      "file": "WebdynSunPM/SEN_Victron_GX_temperature_3.81.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "66b4154cb2489f0680cea80e8007d0b3ac823efce712823247f68fd6130e15fc",
+      "size_bytes": 707,
+      "register_count": 14,
+      "updated_at": "2026-12-23T04:29:35+00:00",
+      "sources": [
+        "CCGX-Modbus-TCP-register-list-3.81.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "66b4154cb2489f0680cea80e8007d0b3ac823efce712823247f68fd6130e15fc",
+          "size_bytes": 707,
+          "register_count": 14,
+          "updated_at": "2026-12-23T04:29:35+00:00",
+          "sources": [
+            "CCGX-Modbus-TCP-register-list-3.81.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_Victron_GX_temperature_3.81.ini": {
+      "file": "WebdynSun/SEN_Victron_GX_temperature_3.81.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "0170c0ff1ad4d3a841d04feaa5103fc83443a5ab3fe251a239fdbba55509e53a",
+      "size_bytes": 997,
+      "register_count": 14,
+      "updated_at": "2026-12-23T04:29:35+00:00",
+      "sources": [
+        "CCGX-Modbus-TCP-register-list-3.81.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0170c0ff1ad4d3a841d04feaa5103fc83443a5ab3fe251a239fdbba55509e53a",
+          "size_bytes": 997,
+          "register_count": 14,
+          "updated_at": "2026-12-23T04:29:35+00:00",
+          "sources": [
+            "CCGX-Modbus-TCP-register-list-3.81.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

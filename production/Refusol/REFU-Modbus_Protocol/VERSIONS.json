@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Refusol",
   "range": "REFU-Modbus_Protocol",
-  "updated_at": "2026-12-08T15:08:36+00:00",
+  "updated_at": "2026-12-23T04:41:24+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/OTH_Refusol_REFU-Modbus_Protocol_Generic.csv": {
       "file": "WebdynSunPM/OTH_Refusol_REFU-Modbus_Protocol_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "c5e12ac727aeff59013bcff2771b11a2ec5b7258b5bf9786473e9b6f3211e896",
-      "size_bytes": 17522,
-      "register_count": 144,
-      "updated_at": "2026-12-08T15:08:36+00:00",
+      "version": "1.0.2",
+      "sha256": "9e76dd18ea004369ad1929fda03f3e71ffe00ff9e59cf7c23c50d282e8da201e",
+      "size_bytes": 17474,
+      "register_count": 143,
+      "updated_at": "2026-12-23T04:41:24+00:00",
       "sources": [],
       "history": [
         {
@@ -32,17 +32,25 @@
           "register_count": 144,
           "updated_at": "2026-12-08T15:08:36+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "9e76dd18ea004369ad1929fda03f3e71ffe00ff9e59cf7c23c50d282e8da201e",
+          "size_bytes": 17474,
+          "register_count": 143,
+          "updated_at": "2026-12-23T04:41:24+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/OTH_Refusol_REFU-Modbus_Protocol_Generic.ini": {
       "file": "WebdynSun/OTH_Refusol_REFU-Modbus_Protocol_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "ce50a4a8ca628fda97aa3773aefb4d381764cfe42953b4cd6e344d57f8f40693",
-      "size_bytes": 18558,
-      "register_count": 143,
-      "updated_at": "2026-12-08T15:08:36+00:00",
+      "version": "1.0.2",
+      "sha256": "df9642b97952525bfb7ad6b49b60d01750ed0628eac995daa769487240c9aa3d",
+      "size_bytes": 18493,
+      "register_count": 142,
+      "updated_at": "2026-12-23T04:41:24+00:00",
       "sources": [],
       "history": [
         {
@@ -61,6 +69,14 @@
           "size_bytes": 18558,
           "register_count": 143,
           "updated_at": "2026-12-08T15:08:36+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "df9642b97952525bfb7ad6b49b60d01750ed0628eac995daa769487240c9aa3d",
+          "size_bytes": 18493,
+          "register_count": 142,
+          "updated_at": "2026-12-23T04:41:24+00:00",
           "sources": []
         }
       ]

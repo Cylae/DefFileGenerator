@@ -1,0 +1,7 @@
+Modbus;Sensor;Victron;GX_temperature_2.23_2.80;;;;;;;
+1;4;3300;U16;;Product ID;;1;0;;4
+2;4;3301;U16;;Temperature scale factor;;0.01;0;;4
+3;4;3302;I16;;Temperature offset;;0.01;0;;4
+4;4;3303;U16;;Temperature type;;1;0;;4
+5;4;3304;I16;;Temperature;;0.01;0;Degrees celsius;4
+6;4;3305;U16;;Temperature status;;1;0;;4

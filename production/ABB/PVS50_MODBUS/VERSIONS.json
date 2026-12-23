@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "ABB",
   "range": "PVS50_MODBUS",
-  "updated_at": "2026-11-26T09:20:56+00:00",
+  "updated_at": "2026-12-23T04:41:22+00:00",
   "sources": [
     {
       "filename": "SUNSPEC_PVS-50_60_PICS_Rev_3.xlsx",
@@ -14,11 +14,11 @@
     "WebdynSunPM/INV_ABB_PVS50_MODBUS_Generic.csv": {
       "file": "WebdynSunPM/INV_ABB_PVS50_MODBUS_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "313a997ef7994614bf630e55551fb16d0384663ae970c6f7023c8a02b47b91cd",
-      "size_bytes": 3817,
-      "register_count": 76,
-      "updated_at": "2026-11-26T09:20:56+00:00",
+      "version": "1.0.1",
+      "sha256": "c02fd369ce511ecb0f2d9c4532c47aacd78a05a60301b3e8d6c93061f243fdac",
+      "size_bytes": 3774,
+      "register_count": 75,
+      "updated_at": "2026-12-23T04:41:22+00:00",
       "sources": [
         "SUNSPEC_PVS-50_60_PICS_Rev_3.xlsx"
       ],
@@ -32,17 +32,27 @@
           "sources": [
             "SUNSPEC_PVS-50_60_PICS_Rev_3.xlsx"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "c02fd369ce511ecb0f2d9c4532c47aacd78a05a60301b3e8d6c93061f243fdac",
+          "size_bytes": 3774,
+          "register_count": 75,
+          "updated_at": "2026-12-23T04:41:22+00:00",
+          "sources": [
+            "SUNSPEC_PVS-50_60_PICS_Rev_3.xlsx"
+          ]
         }
       ]
     },
     "WebdynSun/INV_ABB_PVS50_MODBUS_Generic.ini": {
       "file": "WebdynSun/INV_ABB_PVS50_MODBUS_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "0d6f8cc338f2c1ef450c7daa3f457e9138656853f213bdb78926d79058e438cd",
-      "size_bytes": 3044,
-      "register_count": 76,
-      "updated_at": "2026-11-26T09:20:56+00:00",
+      "version": "1.0.1",
+      "sha256": "af13d48dfea1d677d75126b38749f611da42bbc801c0753d1fdaed564943eb40",
+      "size_bytes": 3059,
+      "register_count": 75,
+      "updated_at": "2026-12-23T04:41:22+00:00",
       "sources": [
         "SUNSPEC_PVS-50_60_PICS_Rev_3.xlsx"
       ],
@@ -53,6 +63,16 @@
           "size_bytes": 3044,
           "register_count": 76,
           "updated_at": "2026-11-26T09:20:56+00:00",
+          "sources": [
+            "SUNSPEC_PVS-50_60_PICS_Rev_3.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "af13d48dfea1d677d75126b38749f611da42bbc801c0753d1fdaed564943eb40",
+          "size_bytes": 3059,
+          "register_count": 75,
+          "updated_at": "2026-12-23T04:41:22+00:00",
           "sources": [
             "SUNSPEC_PVS-50_60_PICS_Rev_3.xlsx"
           ]

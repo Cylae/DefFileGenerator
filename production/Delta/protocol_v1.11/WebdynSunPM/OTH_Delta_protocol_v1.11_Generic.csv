@@ -33,22 +33,21 @@ Modbus;Other;Delta;protocol_v1.11 Generic;;;;;;;
 32;3;64;U16;;RmpIncTmm;;1.000000;52.000000;'% ref_value/min;1
 33;3;65;U16;;ReadOnly;;1.000000;53.000000;;4
 34;3;66;U16;;DA;;1.000000;64.000000;;1
-35;3;67;U16;;Pad;;1.000000;65.000000;;4
-36;3;168;U32;;Event_Time[0..29];WIND_SPEED;1.000000;166.000000;second;4
-37;3;228;U32;;Nouse_U32[0..119];;1.000000;226.000000;;4
-38;3;246;U16;;Day_Energy[0..365];;1.000000;244.000000;Wh;4
-39;3;468;U32;;Current event - Int Fan Fail;;1.000000;0.000000;;9
-40;3;470;U32;;Current event - Ext Fan Fail;;1.000000;2.000000;;9
-41;3;472;U16;;NoUse[0..7];;1.000000;0.000000;;4
-42;3;479;U16;;Derating Records Occur Flags;;1.000000;0.000000;;4
-43;3;480;U32;;Derating Records for Thermal;;1.000000;1.000000;second;4
-44;3;528;U32;;Derating Records for OPV;;1.000000;49.000000;second;4
-45;3;576;U32;;Derating Records for Vin;;1.000000;97.000000;second;4
-46;3;612;I16;;Month_Log_Wh_SF;;1.000000;610.000000;;4
-47;3;613;I16;;Day_Log_Wh_SF;;1.000000;611.000000;;4
-48;3;614;U16;;NoUse64041;;1.000000;610.000000;;4
-49;3;624;U32;;Derating Records for OPV_Lo;;1.000000;145.000000;second;4
-50;3;672;U32;;Derating Records for PM;;1.000000;193.000000;second;4
-51;3;720;U32;;Derating Records for PF;;1.000000;241.000000;second;4
-52;3;768;U32;;Derating Records for RampUp;;1.000000;289.000000;second;4
-53;3;816;U32;;Derating Records for Others;;1.000000;337.000000;second;4
+35;3;168;U32;;Event_Time[0..29];WIND_SPEED;1.000000;166.000000;second;4
+36;3;228;U32;;Nouse_U32[0..119];;1.000000;226.000000;;4
+37;3;246;U16;;Day_Energy[0..365];;1.000000;244.000000;Wh;4
+38;3;468;U32;;Current event - Int Fan Fail;;1.000000;0.000000;;9
+39;3;470;U32;;Current event - Ext Fan Fail;;1.000000;2.000000;;9
+40;3;472;U16;;NoUse[0..7];;1.000000;0.000000;;4
+41;3;479;U16;;Derating Records Occur Flags;;1.000000;0.000000;;4
+42;3;480;U32;;Derating Records for Thermal;;1.000000;1.000000;second;4
+43;3;528;U32;;Derating Records for OPV;;1.000000;49.000000;second;4
+44;3;576;U32;;Derating Records for Vin;;1.000000;97.000000;second;4
+45;3;612;I16;;Month_Log_Wh_SF;;1.000000;610.000000;;4
+46;3;613;I16;;Day_Log_Wh_SF;;1.000000;611.000000;;4
+47;3;614;U16;;NoUse64041;;1.000000;610.000000;;4
+48;3;624;U32;;Derating Records for OPV_Lo;;1.000000;145.000000;second;4
+49;3;672;U32;;Derating Records for PM;;1.000000;193.000000;second;4
+50;3;720;U32;;Derating Records for PF;;1.000000;241.000000;second;4
+51;3;768;U32;;Derating Records for RampUp;;1.000000;289.000000;second;4
+52;3;816;U32;;Derating Records for Others;;1.000000;337.000000;second;4

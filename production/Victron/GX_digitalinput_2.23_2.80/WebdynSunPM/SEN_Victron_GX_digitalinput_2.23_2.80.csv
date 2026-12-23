@@ -1,0 +1,5 @@
+Modbus;Sensor;Victron;GX_digitalinput_2.23_2.80;;;;;;;
+1;4;3420;U32;;Count;;1;0;;4
+2;4;3422;U16;;State;;1;0;;4
+3;4;3423;U16;;Alarm;;1;0;;4
+4;4;3424;U16;;Type;;1;0;;4

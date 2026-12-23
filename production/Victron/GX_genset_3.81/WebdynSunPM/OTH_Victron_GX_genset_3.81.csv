@@ -1,0 +1,41 @@
+Modbus;Other;Victron;GX_genset_3.81;;;;;;;
+1;4;3200;U16;;Phase 1 voltage;;0.1;0;V AC;4
+2;4;3201;U16;;Phase 2 voltage;;0.1;0;V AC;4
+3;4;3202;U16;;Phase 3 voltage;;0.1;0;V AC;4
+4;4;3203;I16;;Phase 1 current;;0.1;0;A AC;4
+5;4;3204;I16;;Phase 2 current;;0.1;0;A AC;4
+6;4;3205;I16;;Phase 3 current;;0.1;0;A AC;4
+7;4;3206;I16;;Phase 1 power (3206);;1;0;W;4
+8;4;3207;I16;;Phase 2 power (3207);;1;0;W;4
+9;4;3208;I16;;Phase 3 power (3208);;1;0;W;4
+10;4;3209;U16;;AC Frequency;;0.01;0;Hz;4
+11;4;3212;U16;;Generator model;;1;0;;4
+12;4;3213;U16;;Status;;1;0;;4
+13;4;3214;U16;;Error;;1;0;;4
+14;4;3215;U16;;Auto start;;1;0;;4
+15;4;3216;U16;;Engine load;;1;0;%;4
+16;4;3217;U16;;Engine speed;;1;0;RPM;4
+17;4;3218;U16;;Engine operating hours;;100;0;s;4
+18;4;3219;I16;;Engine coolant temperature;;0.1;0;Degrees celsius;4
+19;4;3220;I16;;Engine winding temperature;;0.1;0;Degrees celsius;4
+20;4;3221;I16;;Engine exhaust temperature;;0.1;0;Degrees celsius;4
+21;4;3222;U16;;Starter voltage;;0.01;0;V DC;4
+22;4;3223;U16;;Start generator;;1;0;;4
+23;4;3224;I16;;Oil pressure;;1;0;kPa;4
+24;4;3228;I16;;Engine oil temperature;;1;0;Degrees celsius;4
+25;4;3230;I32;;Phase 1 power (3230);;1;0;W;4
+26;4;3232;I32;;Phase 2 power (3232);;1;0;W;4
+27;4;3234;I32;;Phase 3 power (3234);;1;0;W;4
+28;4;3236;I16;;L1 Power Factor;;0.001;0;;4
+29;4;3237;I16;;L2 Power Factor;;0.001;0;;4
+30;4;3238;I16;;L3 Power Factor;;0.001;0;;4
+31;4;3239;I16;;Total Power Factor;;0.001;0;;4
+32;4;3250_16;STRING;;Custom Name;;1;0;;4
+33;4;5000_32;STRING;;1st Error string (for third party gensets);;1;0;;4
+34;4;5016_32;STRING;;2nd Error string (for third party gensets);;1;0;;4
+35;4;5032_32;STRING;;3rd Error string (for third party gensets);;1;0;;4
+36;4;5048_32;STRING;;4th Error string (for third party gensets);;1;0;;4
+37;4;5064_32;STRING;;5th Error string (for third party gensets);;1;0;;4
+38;4;5080_32;STRING;;6th Error string (for third party gensets);;1;0;;4
+39;4;5096_32;STRING;;7th Error string (for third party gensets);;1;0;;4
+40;4;5112_32;STRING;;8th Error string (for third party gensets);;1;0;;4

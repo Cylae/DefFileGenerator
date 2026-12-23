@@ -1,0 +1,7 @@
+Modbus;Logger;Victron;GX_platform_3.81;;;;;;;
+1;4;5800;U16;;Index of configuration to restore, starting with 0 (5800);;1;0;;4
+2;4;5801;U16;;Start restore (5801);;1;0;;4
+3;4;5802;U16;;Notify when restore is complete (5802);;1;0;;4
+4;4;5810;U16;;Index of configuration to restore, starting with 0 (5810);;1;0;;4
+5;4;5811;U16;;Start restore (5811);;1;0;;4
+6;4;5812;U16;;Notify when restore is complete (5812);;1;0;;4

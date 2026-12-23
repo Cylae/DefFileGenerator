@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Delta",
   "range": "protocol_v1",
-  "updated_at": "2026-11-27T12:59:44+00:00",
+  "updated_at": "2026-12-23T04:41:23+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/OTH_Delta_protocol_v1_Generic.csv": {
       "file": "WebdynSunPM/OTH_Delta_protocol_v1_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "74c59e8f00864ddc16bc5cdc73cbafd82007d5f887a8d41179ea45f91ddf339d",
-      "size_bytes": 1656,
-      "register_count": 35,
-      "updated_at": "2026-11-27T12:59:44+00:00",
+      "version": "1.0.2",
+      "sha256": "9452189784e2d95aca5fd5016d87f8ae276610a98b7a616260d63cec971995b5",
+      "size_bytes": 1615,
+      "register_count": 34,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [],
       "history": [
         {
@@ -30,17 +30,25 @@
           "register_count": 35,
           "updated_at": "2026-11-27T12:59:44+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "9452189784e2d95aca5fd5016d87f8ae276610a98b7a616260d63cec971995b5",
+          "size_bytes": 1615,
+          "register_count": 34,
+          "updated_at": "2026-12-23T04:41:23+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/OTH_Delta_protocol_v1_Generic.ini": {
       "file": "WebdynSun/OTH_Delta_protocol_v1_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.1",
-      "sha256": "38d9d7a8419e392626b958ebdfc21e4f7cd3eba43d9203894692e0b50cd1f976",
-      "size_bytes": 1714,
-      "register_count": 35,
-      "updated_at": "2026-11-27T12:59:44+00:00",
+      "version": "1.0.2",
+      "sha256": "f65c9f61bc45e11555cba27975c3b8904a43bbba3c281727053bb082498cdce1",
+      "size_bytes": 1662,
+      "register_count": 34,
+      "updated_at": "2026-12-23T04:41:23+00:00",
       "sources": [],
       "history": [
         {
@@ -57,6 +65,14 @@
           "size_bytes": 1714,
           "register_count": 35,
           "updated_at": "2026-11-27T12:59:44+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "f65c9f61bc45e11555cba27975c3b8904a43bbba3c281727053bb082498cdce1",
+          "size_bytes": 1662,
+          "register_count": 34,
+          "updated_at": "2026-12-23T04:41:23+00:00",
           "sources": []
         }
       ]

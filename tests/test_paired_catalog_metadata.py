@@ -65,6 +65,21 @@ def test_every_catalog_pair_matches_ledger_and_classic_renderer():
         assert content.encode("utf-8") == target.read_bytes(), target
 
 
+def test_published_maps_exclude_placeholder_registers():
+    import csv
+
+    from DefFileGenerator.def_gen import _PLACEHOLDER_NAME
+
+    root = Path(__file__).resolve().parents[1]
+    for folder in ("production", "catalog"):
+        for path in (root / folder).rglob("*.csv"):
+            with path.open(encoding="utf-8", newline="") as stream:
+                reader = csv.reader(stream, delimiter=";")
+                next(reader)
+                for row in reader:
+                    assert not _PLACEHOLDER_NAME.fullmatch(row[5].strip()), (path, row)
+
+
 def test_vendor_meters_and_inverters_regenerate_in_isolation(tmp_path, monkeypatch):
     from DefFileGenerator.production_governor import verify_file_pillars
     from DefFileGenerator.vendors.abb import AbbDefinitionsEngine

@@ -1,0 +1,107 @@
+Modbus;Inverter;Victron;GX_multi_3.81;;;;;;;
+1;4;4500;U16;;Input voltage phase 1;;0.1;0;V AC;4
+2;4;4501;U16;;Input voltage phase 2;;0.1;0;V AC;4
+3;4;4502;U16;;Input voltage phase 3;;0.1;0;V AC;4
+4;4;4503;I16;;Input current phase 1;;0.1;0;A AC;4
+5;4;4504;I16;;Input current phase 2;;0.1;0;A AC;4
+6;4;4505;I16;;Input current phase 3;;0.1;0;A AC;4
+7;4;4506;I16;;Input power phase 1;;10;0;W;4
+8;4;4507;I16;;Input power phase 2;;10;0;W;4
+9;4;4508;I16;;Input power phase 3;;10;0;W;4
+10;4;4509;U16;;Input frequency;;0.01;0;Hz;4
+11;4;4510;U16;;Output voltage phase 1;;0.1;0;V AC;4
+12;4;4511;U16;;Output voltage phase 2;;0.1;0;V AC;4
+13;4;4512;U16;;Output voltage phase 3;;0.1;0;V AC;4
+14;4;4513;I16;;Output current phase 1;;0.1;0;A AC;4
+15;4;4514;I16;;Output current phase 2;;0.1;0;A AC;4
+16;4;4515;I16;;Output current phase 3;;0.1;0;A AC;4
+17;4;4516;I16;;Output power phase 1;;10;0;W;4
+18;4;4517;I16;;Output power phase 2;;10;0;W;4
+19;4;4518;I16;;Output power phase 3;;10;0;W;4
+20;4;4519;U16;;Output frequency;;0.01;0;Hz;4
+21;4;4520;U16;;AC input 1 source type;;1;0;;4
+22;4;4521;U16;;AC input 2 source type;;1;0;;4
+23;4;4522;U16;;Ac input 1 current limit;;0.1;0;A;4
+24;4;4523;U16;;Ac input 2 current limit;;0.1;0;A;4
+25;4;4524;U16;;Phase count;;1;0;count;4
+26;4;4525;U16;;Active AC input;;1;0;;4
+27;4;4526;U16;;Battery voltage;;0.01;0;V DC;4
+28;4;4527;I16;;Battery current;;0.1;0;A DC;4
+29;4;4528;I16;;Battery temperature;;0.1;0;Degrees celsius;4
+30;4;4529;U16;;Battery State of Charge;;0.1;0;%;4
+31;4;4530;U16;;Inverter/Charger state;;1;0;;4
+32;4;4531;U16;;Switch position;;1;0;;4
+33;4;4532;U16;;Temperature alarm;;1;0;;4
+34;4;4533;U16;;High voltage alarm;;1;0;;4
+35;4;4534;U16;;High AC-Out voltage alarm;;1;0;;4
+36;4;4535;U16;;Low battery temperature alarm;;1;0;;4
+37;4;4536;U16;;Low voltage alarm;;1;0;;4
+38;4;4537;U16;;Low AC-Out voltage alarm;;1;0;;4
+39;4;4538;U16;;Overload alarm;;1;0;;4
+40;4;4539;U16;;High DC ripple alarm;;1;0;;4
+41;4;4540;U16;;PV power;;1;0;W;4
+42;4;4541;U16;;User yield (4541);;0.1;0;kWh;4
+43;4;4542;U16;;Relay on the Multi RS;;1;0;;4
+44;4;4543;U16;;MPP operation mode;;1;0;;4
+45;4;4544;U16;;PV voltage;;0.1;0;V DC;4
+46;4;4545;U16;;Error code;;1;0;;4
+47;4;4546;U32;;Energy from AC-in-1 to AC-out;;0.01;0;kWh;4
+48;4;4548;U32;;Energy from AC-in-1 to battery;;0.01;0;kWh;4
+49;4;4550;U32;;Energy from AC-in-2 to AC-out;;0.01;0;kWh;4
+50;4;4552;U32;;Energy from AC-in-2 to battery;;0.01;0;kWh;4
+51;4;4554;U32;;Energy from AC-out to AC-in-1;;0.01;0;kWh;4
+52;4;4556;U32;;Energy from AC-out to AC-in-2;;0.01;0;kWh;4
+53;4;4558;U32;;Energy from battery to AC-in-1;;0.01;0;kWh;4
+54;4;4560;U32;;Energy from battery to AC-in-2;;0.01;0;kWh;4
+55;4;4562;U32;;Energy from battery to AC-out;;0.01;0;kWh;4
+56;4;4564;U32;;Energy from AC-out to battery;;0.01;0;kWh;4
+57;4;4566;U32;;Energy from solar to AC-in-1;;0.01;0;kWh;4
+58;4;4568;U32;;Energy from solar to AC-in-2;;0.01;0;kWh;4
+59;4;4570;U32;;Energy from solar to AC-out;;0.01;0;kWh;4
+60;4;4572;U32;;Energy from solar to battery;;0.01;0;kWh;4
+61;4;4574;U16;;Yield today;;0.1;0;kWh;4
+62;4;4575;U16;;Maximum charge power today;;1;0;W;4
+63;4;4576;U16;;Yield yesterday;;0.1;0;kWh;4
+64;4;4577;U16;;Maximum charge power yesterday;;1;0;W;4
+65;4;4578;U16;;Yield today for tracker 0;;0.1;0;kWh;4
+66;4;4579;U16;;Yield today for tracker 1;;0.1;0;kWh;4
+67;4;4580;U16;;Yield today for tracker 2;;0.1;0;kWh;4
+68;4;4581;U16;;Yield today for tracker 3;;0.1;0;kWh;4
+69;4;4582;U16;;Yield yesterday for tracker 0;;0.1;0;kWh;4
+70;4;4583;U16;;Yield yesterday for tracker 1;;0.1;0;kWh;4
+71;4;4584;U16;;Yield yesterday for tracker 2;;0.1;0;kWh;4
+72;4;4585;U16;;Yield yesterday for tracker 3;;0.1;0;kWh;4
+73;4;4586;U16;;Maximum charge power today for tracker 0;;1;0;W;4
+74;4;4587;U16;;Maximum charge power today for tracker 1;;1;0;W;4
+75;4;4588;U16;;Maximum charge power today for tracker 2;;1;0;W;4
+76;4;4589;U16;;Maximum charge power today for tracker 3;;1;0;W;4
+77;4;4590;U16;;Maximum charge power yesterday tracker 0;;1;0;W;4
+78;4;4591;U16;;Maximum charge power yesterday tracker 1;;1;0;W;4
+79;4;4592;U16;;Maximum charge power yesterday tracker 2;;1;0;W;4
+80;4;4593;U16;;Maximum charge power yesterday tracker 3;;1;0;W;4
+81;4;4594;U16;;PV voltage for tracker 0;;0.1;0;V DC;4
+82;4;4595;U16;;PV voltage for tracker 1;;0.1;0;V DC;4
+83;4;4596;U16;;PV voltage for tracker 2;;0.1;0;V DC;4
+84;4;4597;U16;;PV voltage for tracker 3;;0.1;0;V DC;4
+85;4;4598;U16;;PV power for tracker 0;;1;0;W;4
+86;4;4599;U16;;PV power for tracker 1;;1;0;W;4
+87;4;4600;U16;;PV power for tracker 2;;1;0;W;4
+88;4;4601;U16;;PV power for tracker 3;;1;0;W;4
+89;4;4602;U16;;Low SOC alarm;;1;0;;4
+90;4;4603;U32;;User yield (4603);;1;0;kWh;4
+91;4;4605;U16;;MPP operation mode tracker 1;;1;0;;4
+92;4;4606;U16;;MPP operation mode tracker 2;;1;0;;4
+93;4;4607;U16;;MPP operation mode tracker 3;;1;0;;4
+94;4;4608;U16;;MPP operation mode tracker 4;;1;0;;4
+95;4;4609;U16;;ESS mode;;1;0;;4
+96;4;4610;I32;;ESS power setpoint;;1;0;W;4
+97;4;4612;U16;;Disable Feed-in;;1;0;;4
+98;4;4613;U16;;Disable charge;;1;0;;4
+99;4;4614;U16;;ESS Minimum SOC Limit;;1;0;%;4
+100;4;4615;U16;;Sustain active;;1;0;;4
+101;4;4620;U16;;Short Circuit Alarm;;1;0;;4
+102;4;4622_16;STRING;;Custom Name;;1;0;;4
+103;4;4630;U16;;Tracker 1 enabled;;1;0;;4
+104;4;4631;U16;;Tracker 2 enabled;;1;0;;4
+105;4;4632;U16;;Tracker 3 enabled;;1;0;;4
+106;4;4633;U16;;Tracker 4 enabled;;1;0;;4

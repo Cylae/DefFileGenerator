@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Tauro_Verto_3MPPT_Float",
+  "updated_at": "2026-12-23T04:29:37+00:00",
+  "sources": [
+    {
+      "filename": "Tauro_Inverter_Register_Map_Float.xlsx",
+      "size_bytes": 33317,
+      "sha256": "b80541884da817c0e67b85e50ecbaeda8227e3acb5b6d54d2355730df0dcd339"
+    },
+    {
+      "filename": "Verto_Inverter_Register_Map_3MPPT_Float.xlsx",
+      "size_bytes": 33389,
+      "sha256": "bbf3e7fb209716eeccb36b9aeae03c85efe9d61f87979de37332522754280e9c"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Fronius_Tauro_Verto_3MPPT_Float.csv": {
+      "file": "WebdynSunPM/INV_Fronius_Tauro_Verto_3MPPT_Float.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "71de1700850f260f70fd047471335b3ecb5a7572017bc2797440d6af2d7c6a87",
+      "size_bytes": 6331,
+      "register_count": 114,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Tauro_Inverter_Register_Map_Float.xlsx",
+        "Verto_Inverter_Register_Map_3MPPT_Float.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "71de1700850f260f70fd047471335b3ecb5a7572017bc2797440d6af2d7c6a87",
+          "size_bytes": 6331,
+          "register_count": 114,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Tauro_Inverter_Register_Map_Float.xlsx",
+            "Verto_Inverter_Register_Map_3MPPT_Float.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_Tauro_Verto_3MPPT_Float.ini": {
+      "file": "WebdynSun/INV_Fronius_Tauro_Verto_3MPPT_Float.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "221b15c6385f7fc991df5281a999c8fe666b6baa424fb1a67c8d4d7701ddf3b0",
+      "size_bytes": 5228,
+      "register_count": 114,
+      "updated_at": "2026-12-23T04:29:37+00:00",
+      "sources": [
+        "Tauro_Inverter_Register_Map_Float.xlsx",
+        "Verto_Inverter_Register_Map_3MPPT_Float.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "221b15c6385f7fc991df5281a999c8fe666b6baa424fb1a67c8d4d7701ddf3b0",
+          "size_bytes": 5228,
+          "register_count": 114,
+          "updated_at": "2026-12-23T04:29:37+00:00",
+          "sources": [
+            "Tauro_Inverter_Register_Map_Float.xlsx",
+            "Verto_Inverter_Register_Map_3MPPT_Float.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}
