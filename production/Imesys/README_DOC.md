@@ -1,0 +1,15 @@
+# Imesys — Traçabilité des Fichiers de Définition (`README_DOC.md`)
+
+Répertoire de traçabilité reliant chaque fichier de définition certifié sous [`production/Imesys/`](./) à sa documentation constructeur officielle archivée.
+
+- **Équipementier** : `Imesys`
+- **Gammes / modèles** : `2`
+- **Définitions WebdynSunPM (`.csv`)** : `2`
+- **Matrice globale** : [`production/SOURCES.md`](../SOURCES.md) · [`production/CATALOG.json`](../CATALOG.json)
+
+---
+
+| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|---|---|:---:|---|
+| **NEMO_96HDLe** | [`MET_Imesys_NEMO_96HDLe_Generic.csv`](./NEMO_96HDLe/WebdynSunPM/MET_Imesys_NEMO_96HDLe_Generic.csv) | [`MET_Imesys_NEMO_96HDLe_Generic.ini`](./NEMO_96HDLe/WebdynSun/MET_Imesys_NEMO_96HDLe_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **PR139FR** | [`OTH_Imesys_PR139FR_Generic.csv`](./PR139FR/WebdynSunPM/OTH_Imesys_PR139FR_Generic.csv) | [`OTH_Imesys_PR139FR_Generic.ini`](./PR139FR/WebdynSun/OTH_Imesys_PR139FR_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

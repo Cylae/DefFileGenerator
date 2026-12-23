@@ -1,0 +1,10 @@
+Modbus;Sensor;EE_Elektronik;EE210_Float32;;;;;;;
+1;3;25;F32;CDAB;Temperature;TEMP_AMB;1;0;degC;0
+2;3;27;F32;CDAB;Relative humidity;HUMIDITY;1;0;%;0
+3;3;29;F32;CDAB;Water vapour partial pressure;;1;0;mbar;0
+4;3;31;F32;CDAB;Dew point temperature;;1;0;degC;0
+5;3;33;F32;CDAB;Wet bulb temperature;;1;0;degC;0
+6;3;35;F32;CDAB;Absolute humidity;;1;0;g/m3;0
+7;3;37;F32;CDAB;Mixing ratio;;1;0;g/kg;0
+8;3;39;F32;CDAB;Specific enthalpy;;1;0;kJ/kg;0
+9;3;41;F32;CDAB;Frost point temperature;;1;0;degC;0

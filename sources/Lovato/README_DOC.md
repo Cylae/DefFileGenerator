@@ -1,0 +1,24 @@
+# Lovato — Documentation Sources & Traçabilité (`README_DOC.md`)
+
+Ce fichier recense toutes les documentations officielles archivées sous [`sources/Lovato/`](./) et indique exactement quels fichiers de définition WebdynSunPM / WebdynSun ont été générés à partir de chaque source.
+
+- **Équipementier** : `Lovato`
+- **Sources officielles archivées** : `1`
+- **Protocole standard** : Modbus RTU / TCP
+- **Paramètres série / réseau** : 9600 bps | 8 data bits, None parity, 1 stop bit | 0-based / 1-based | Word Order: Big-Endian
+- **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)
+- **Catalogue de production** : [`production/Lovato/README_DOC.md`](../../production/Lovato/README_DOC.md)
+
+---
+
+## 1. Sources archivées → Fichiers de définition créés
+
+| ID Source | Document source officiel | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
+|---|---|:---:|---:|:---:|---|
+| `SRC-LOV-001` | [Lovato_DMG_Series_Modbus_I317.pdf](./Lovato_DMG_Series_Modbus_I317.pdf) | `PDF` | 901.5 KiB | `08fcb9a2d4737647...` | [`MET_Lovato_DMG_Series_Generic.csv`](../../production/Lovato/DMG_Series/WebdynSunPM/MET_Lovato_DMG_Series_Generic.csv) ([`.ini`](../../production/Lovato/DMG_Series/WebdynSun/MET_Lovato_DMG_Series_Generic.ini)) |
+
+## 2. Index inverse : Fichier de définition → Source officielle
+
+| Fichier de définition | Source officielle utilisée |
+|---|---|
+| [`MET_Lovato_DMG_Series_Generic.csv`](../../production/Lovato/DMG_Series/WebdynSunPM/MET_Lovato_DMG_Series_Generic.csv) | [Lovato_DMG_Series_Modbus_I317.pdf](./Lovato_DMG_Series_Modbus_I317.pdf) |

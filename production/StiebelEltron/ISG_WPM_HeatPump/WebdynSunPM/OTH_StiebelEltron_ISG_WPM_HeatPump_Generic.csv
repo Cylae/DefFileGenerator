@@ -1,0 +1,368 @@
+Modbus;Other;StiebelEltron;ISG_WPM_HeatPump;;;;;;;
+1;3;1500;U16;;OPERATING MODE;;1;0;;0
+2;3;1501;I16;;COMFORT TEMPERATURE x x x Heating circuit;;0.1;0;degC;0
+3;3;1502;I16;;ECO TEMPERATURE x x x Heating circuit;;0.1;0;degC;0
+4;3;1503;I16;;HEATING CURVE RISE x x x Heating circuit;;0.01;0;;0
+5;3;1504;I16;;COMFORT TEMPERATURE x x x Heating circuit_1504;;0.1;0;degC;0
+6;3;1505;I16;;ECO TEMPERATURE x x x Heating circuit_1505;;0.1;0;degC;0
+7;3;1506;I16;;HEATING CURVE RISE x x x Heating circuit_1506;;0.01;0;;0
+8;3;1507;I16;;FIXED VALUE OPERATION x x x (*);;0.1;0;degC;0
+9;3;1508;I16;;DUAL MODE TEMP HZG x x Observe appli-;;0.1;0;degC;0
+10;3;1509;I16;;COMFORT TEMPERATURE x x x DHW;;0.1;0;degC;0
+11;3;1510;I16;;ECO TEMPERATURE x x x DHW;;0.1;0;degC;0
+12;3;1511;U16;;DHW STAGES x x Please note:;;1;0;;0
+13;3;1512;I16;;DUAL MODE TEMP WW x x x DHW tempera-;;0.1;0;degC;0
+14;3;1513;I16;;SET FLOW TEMPERATURE x x Area cooling;;0.1;0;degC;0
+15;3;1514;I16;;FLOW TEMP HYSTERESIS x x Cooling;;0.1;0;K;0
+16;3;1515;I16;;SET ROOM TEMPERATURE x x x Area cooling;;0.1;0;degC;0
+17;3;1516;I16;;SET FLOW TEMPERATURE x x x Fan cooling;;0.1;0;degC;0
+18;3;1517;I16;;FLOW TEMP HYSTERESIS x x Fan cooling;;0.1;0;K;0
+19;3;1518;I16;;SET ROOM TEMPERATURE x x x Fan cooling;;0.1;0;degC;0
+20;3;1519;U16;;RESET x x x Please note:;;1;0;;0
+21;3;1520;U16;;RESTART ISG;;1;0;;0
+22;3;4000;U16;;SWITCH SG READY ON AND OFF activate/;;1;0;;0
+23;3;4001;U16;;SG READY INPUT;;1;0;;0
+24;3;4002;U16;;SG READY INPUT_4002;;1;0;;0
+25;3;5000;U16;;1: Heating system must not start. Frost pro-;;1;0;;0
+26;4;500;I16;;ACTUAL TEMPERATURE FE7;;0.1;0;degC;0
+27;4;501;I16;;SET TEMPERATURE FE7;;0.1;0;degC;0
+28;4;502;I16;;ACTUAL TEMPERATURE FEK;;0.1;0;degC;0
+29;4;503;I16;;SET TEMPERATURE FEK;;0.1;0;degC;0
+30;4;504;I16;;RELATIVE HUMIDITY;;0.1;0;%;0
+31;4;505;I16;;DEW POINT TEMPERATURE;;0.1;0;degC;0
+32;4;506;I16;;OUTSIDE TEMPERATURE;TEMP_AMB;0.1;0;degC;0
+33;4;507;I16;;ACTUAL TEMPERATURE HK;;0.1;0;degC;0
+34;4;508;I16;;SET TEMPERATURE HK;;0.1;0;degC;0
+35;4;509;I16;;SET TEMPERATURE HK_509;;0.1;0;degC;0
+36;4;510;I16;;ACTUAL TEMPERATURE HK_510;;0.1;0;degC;0
+37;4;511;I16;;SET TEMPERATURE HK_511;;0.1;0;degC;0
+38;4;512;I16;;ACTUAL FLOW TEMPERATURE WP x x x MFG, if available;;0.1;0;degC;0
+39;4;513;I16;;ACTUAL FLOW TEMPERATURE NHZ x x x MFG, if available;;0.1;0;degC;0
+40;4;514;I16;;ACTUAL FLOW TEMPERATURE;;0.1;0;degC;0
+41;4;515;I16;;ACTUAL RETURN TEMPERATURE;;0.1;0;degC;0
+42;4;516;I16;;SET FIXED TEMPERATURE;;0.1;0;degC;0
+43;4;517;I16;;ACTUAL BUFFER TEMPERATURE;;0.1;0;degC;0
+44;4;518;I16;;SET BUFFER TEMPERATURE;;0.1;0;degC;0
+45;4;519;I16;;HEATING PRESSURE x x x MFG, if available;;0.01;0;bar;0
+46;4;520;I16;;FLOW RATE x x x MFG, if available;;0.1;0;l/min;0
+47;4;521;I16;;ACTUAL TEMPERATURE x x x DHW;;0.1;0;degC;0
+48;4;522;I16;;SET TEMPERATURE x x x DHW;;0.1;0;degC;0
+49;4;523;I16;;ACTUAL TEMPERATURE FAN x x x Cooling;;0.1;0;K;0
+50;4;524;I16;;SET TEMPERATURE FAN x x x Cooling;;0.1;0;K;0
+51;4;525;I16;;ACTUAL TEMPERATURE AREA x x x Cooling;;0.1;0;K;0
+52;4;526;I16;;SET TEMPERATURE AREA x x x Cooling;;0.1;0;K;0
+53;4;527;I16;;COLLECTOR TEMPERATURE x Solar thermal;;0.1;0;degC;0
+54;4;528;I16;;CYLINDER TEMPERATURE x Solar thermal;;0.1;0;degC;0
+55;4;529;U16;;RUNTIME x Solar thermal;;1;0;h;0
+56;4;530;I16;;ACTUAL TEMPERATURE x x External heat source;;0.1;0;degC;0
+57;4;531;I16;;SET TEMPERATURE x x External heat source;;0.1;0;K;0
+58;4;532;I16;;APPLICATION LIMIT HZG x x x Lower heating limit;;0.1;0;degC;0
+59;4;533;I16;;APPLICATION LIMIT WW x x x Lower DHW limit;;0.1;0;degC;0
+60;4;534;U16;;RUNTIME x x External heat source;;1;0;h;0
+61;4;535;I16;;SOURCE TEMPERATURE;;0.1;0;degC;0
+62;4;536;I16;;MIN SOURCE TEMPERATURE;;0.1;0;degC;0
+63;4;537;I16;;SOURCE PRESSURE;;0.01;0;bar;0
+64;4;538;I16;;HOT GAS TEMPERATURE;;0.1;0;degC;0
+65;4;539;I16;;HIGH PRESSURE;;0.1;0;bar;0
+66;4;540;I16;;LOW PRESSURE;;0.1;0;bar;0
+67;4;541;I16;;RETURN TEMPERATURE x x Heat pump;;0.1;0;degC;0
+68;4;542;I16;;FLOW TEMPERATURE x x Heat pump;;0.1;0;degC;0
+69;4;543;I16;;HOT GAS TEMPERATURE x x Heat pump;;0.1;0;degC;0
+70;4;544;I16;;LOW PRESSURE x x Heat pump;;0.01;0;bar;0
+71;4;545;I16;;MEAN PRESSURE x x Heat pump;;0.01;0;bar;0
+72;4;546;I16;;HIGH PRESSURE x x Heat pump;;0.01;0;bar;0
+73;4;547;I16;;WP WATER FLOW RATE x x Heat pump;;0.1;0;l/min;0
+74;4;548;I16;;RETURN TEMPERATURE x x Heat pump_548;;0.1;0;degC;0
+75;4;549;I16;;FLOW TEMPERATURE x x Heat pump_549;;0.1;0;degC;0
+76;4;550;I16;;HOT GAS TEMPERATURE x x Heat pump_550;;0.1;0;degC;0
+77;4;551;I16;;LOW PRESSURE x x Heat pump_551;;0.01;0;bar;0
+78;4;552;I16;;MEAN PRESSURE x x Heat pump_552;;0.01;0;bar;0
+79;4;553;I16;;HIGH PRESSURE x x Heat pump_553;;0.01;0;bar;0
+80;4;554;I16;;WP WATER FLOW RATE x x Heat pump_554;;0.1;0;l/min;0
+81;4;555;I16;;RETURN TEMPERATURE x x Heat pump_555;;0.1;0;degC;0
+82;4;556;I16;;FLOW TEMPERATURE x x Heat pump_556;;0.1;0;degC;0
+83;4;557;I16;;HOT GAS TEMPERATURE x x Heat pump_557;;0.1;0;degC;0
+84;4;558;I16;;LOW PRESSURE x x Heat pump_558;;0.01;0;bar;0
+85;4;559;I16;;MEAN PRESSURE x x Heat pump_559;;0.01;0;bar;0
+86;4;560;I16;;HIGH PRESSURE x x Heat pump_560;;0.01;0;bar;0
+87;4;561;I16;;WP WATER FLOW RATE x x Heat pump_561;;0.1;0;l/min;0
+88;4;562;I16;;RETURN TEMPERATURE x x Heat pump_562;;0.1;0;degC;0
+89;4;563;I16;;FLOW TEMPERATURE x x Heat pump_563;;0.1;0;degC;0
+90;4;564;I16;;HOT GAS TEMPERATURE x x Heat pump_564;;0.1;0;degC;0
+91;4;565;I16;;LOW PRESSURE x x Heat pump_565;;0.01;0;bar;0
+92;4;566;I16;;MEAN PRESSURE x x Heat pump_566;;0.01;0;bar;0
+93;4;567;I16;;HIGH PRESSURE x x Heat pump_567;;0.01;0;bar;0
+94;4;568;I16;;WP WATER FLOW RATE x x Heat pump_568;;0.1;0;l/min;0
+95;4;569;I16;;RETURN TEMPERATURE x x Heat pump_569;;0.1;0;degC;0
+96;4;570;I16;;FLOW TEMPERATURE x x Heat pump_570;;0.1;0;degC;0
+97;4;571;I16;;HOT GAS TEMPERATURE x x Heat pump_571;;0.1;0;degC;0
+98;4;572;I16;;LOW PRESSURE x x Heat pump_572;;0.01;0;bar;0
+99;4;573;I16;;MEAN PRESSURE x x Heat pump_573;;0.01;0;bar;0
+100;4;574;I16;;HIGH PRESSURE x x Heat pump_574;;0.01;0;bar;0
+101;4;575;I16;;WP WATER FLOW RATE x x Heat pump_575;;0.1;0;l/min;0
+102;4;576;I16;;RETURN TEMPERATURE x x Heat pump_576;;0.1;0;degC;0
+103;4;577;I16;;FLOW TEMPERATURE x x Heat pump_577;;0.1;0;degC;0
+104;4;578;I16;;HOT GAS TEMPERATURE x x Heat pump_578;;0.1;0;degC;0
+105;4;579;I16;;LOW PRESSURE x x Heat pump_579;;0.01;0;bar;0
+106;4;580;I16;;MEAN PRESSURE x x Heat pump_580;;0.01;0;bar;0
+107;4;581;I16;;HIGH PRESSURE x x Heat pump_581;;0.01;0;bar;0
+108;4;582;I16;;WP WATER FLOW RATE x x Heat pump_582;;0.1;0;l/min;0
+109;4;583;I16;;ACTUAL TEMPERATURE x heating circuit;;0.1;0;degC;0
+110;4;584;I16;;SET TEMPERATURE x heating circuit;;0.1;0;degC;0
+111;4;585;I16;;RELATIVE HUMIDITY x Heating circuit;;0.1;0;%;0
+112;4;586;I16;;DEW POINT TEMPERATURE x Heating circuit;;0.1;0;degC;0
+113;4;587;I16;;ACTUAL TEMPERATURE x heating circuit_587;;0.1;0;degC;0
+114;4;588;I16;;SET TEMPERATURE x heating circuit_588;;0.1;0;degC;0
+115;4;589;I16;;RELATIVE HUMIDITY x Heating circuit_589;;0.1;0;%;0
+116;4;590;I16;;DEW POINT TEMPERATURE x Heating circuit_590;;0.1;0;degC;0
+117;4;591;I16;;ACTUAL TEMPERATURE x heating circuit_591;;0.1;0;degC;0
+118;4;592;I16;;SET TEMPERATURE x heating circuit_592;;0.1;0;degC;0
+119;4;593;I16;;RELATIVE HUMIDITY x Heating circuit_593;;0.1;0;%;0
+120;4;594;I16;;DEW POINT TEMPERATURE x Heating circuit_594;;0.1;0;degC;0
+121;4;595;I16;;ACTUAL TEMPERATURE x heating circuit_595;;0.1;0;degC;0
+122;4;596;I16;;SET TEMPERATURE x heating circuit_596;;0.1;0;degC;0
+123;4;597;I16;;RELATIVE HUMIDITY x Heating circuit_597;;0.1;0;%;0
+124;4;598;I16;;DEW POINT TEMPERATURE x Heating circuit_598;;0.1;0;degC;0
+125;4;599;I16;;ACTUAL TEMPERATURE x heating circuit_599;;0.1;0;degC;0
+126;4;600;I16;;SET TEMPERATURE x heating circuit_600;;0.1;0;degC;0
+127;4;601;I16;;RELATIVE HUMIDITY x Heating circuit_601;;0.1;0;%;0
+128;4;602;I16;;DEW POINT TEMPERATURE x Heating circuit_602;;0.1;0;degC;0
+129;4;603;I16;;SET TEMPERATURE x cooling circuit;;0.1;0;degC;0
+130;4;604;I16;;SET TEMPERATURE x cooling circuit_604;;0.1;0;degC;0
+131;4;605;I16;;SET TEMPERATURE x cooling circuit_605;;0.1;0;degC;0
+132;4;606;I16;;SET TEMPERATURE x cooling circuit_606;;0.1;0;degC;0
+133;4;607;I16;;SET TEMPERATURE x cooling circuit_607;;0.1;0;degC;0
+134;4;2500;U16;;OPERATING STATUS x x x bit-coded, WPM 3i;;1;0;;0
+135;4;2501;U16;;POWER-OFF x x x bit-coded;;1;0;;0
+136;4;2502;U16;;OPERATING STATUS x bit-coded;;1;0;;0
+137;4;2503;U16;;FAULT STATUS x x x System fault;;1;0;;0
+138;4;2504;U16;;BUS-STATUS;;1;0;;0
+139;4;2505;U16;;DEFROST INITIATED x x defrost initiated;;1;0;;0
+140;4;2506;U16;;active error x x x Fault number;;1;0;;0
+141;4;2507;U16;;Message number x Message number;;1;0;;0
+142;4;2508;U16;;PUMP 1 x WPM status;;1;0;;0
+143;4;2509;U16;;PUMP 2 x WPM status;;1;0;;0
+144;4;2510;U16;;PUMP 3 x WPM status;;1;0;;0
+145;4;2511;U16;;PUMP 1 x WPM status_2511;;1;0;;0
+146;4;2512;U16;;PUMP 2 x WPM status_2512;;1;0;;0
+147;4;2513;U16;;PUMP x WPM status;;1;0;;0
+148;4;2514;U16;;SOURCE PUMP x WPM status;;1;0;;0
+149;4;2515;U16;;FAULT OUTPUT x WPM status;;1;0;;0
+150;4;2516;U16;;PUMP x WPM status_2516;;1;0;;0
+151;4;2517;U16;;WE 2 DHW x WPM status;;1;0;;0
+152;4;2518;U16;;WE 2 HEATING x WPM status;;1;0;;0
+153;4;2519;U16;;COOLING MODE x WPM status;;1;0;;0
+154;4;2520;U16;;CIRCUIT 2 x WPM status;;1;0;;0
+155;4;2521;U16;;CIRCUIT 2 x WPM status_2521;;1;0;;0
+156;4;2522;U16;;CIRCUIT 3 x WPM status;;1;0;;0
+157;4;2523;U16;;CIRCUIT 3 x WPM status_2523;;1;0;;0
+158;4;2524;U16;;NHZ 1 x WPM status;;1;0;;0
+159;4;2525;U16;;NHZ 2 x WPM status;;1;0;;0
+160;4;2526;U16;;NHZ 1/2 x WPM status;;1;0;;0
+161;4;2527;U16;;PUMP 4 x WPE status;;1;0;;0
+162;4;2528;U16;;PUMP 5 x WPE status;;1;0;;0
+163;4;2529;U16;;PUMP 3 x WPE status;;1;0;;0
+164;4;2530;U16;;PUMP 4 x WPE status_2530;;1;0;;0
+165;4;2531;U16;;PUMP 5 x WPE status_2531;;1;0;;0
+166;4;2532;U16;;PUMP 6 x WPE status;;1;0;;0
+167;4;2533;U16;;PUMP 1 x WPE status;;1;0;;0
+168;4;2534;U16;;PUMP 2 x WPE status;;1;0;;0
+169;4;2535;U16;;MARY x WPE status;;1;0;;0
+170;4;2536;U16;;ONDARY x WPE status;;1;0;;0
+171;4;2537;U16;;CIRCUIT 4 x WPE status;;1;0;;0
+172;4;2538;U16;;CIRCUIT 4 x WPE status_2538;;1;0;;0
+173;4;2539;U16;;CIRCUIT 5 x WPE status;;1;0;;0
+174;4;2540;U16;;CIRCUIT 5 x WPE status_2540;;1;0;;0
+175;4;2541;U16;;COMPRESSOR 1 x Heat pump status;;1;0;;0
+176;4;2542;U16;;COMPRESSOR 2 x Heat pump status;;1;0;;0
+177;4;2543;U16;;COMPRESSOR 3 x Heat pump status;;1;0;;0
+178;4;2544;U16;;COMPRESSOR 4 x Heat pump status;;1;0;;0
+179;4;2545;U16;;COMPRESSOR 5 x Heat pump status;;1;0;;0
+180;4;2546;U16;;COMPRESSOR 6 x Heat pump status;;1;0;;0
+181;4;3000;U16;;HEAT METER HTG DAY;;1;0;kWh;0
+182;4;3001;U16;;HEAT METER HTG TTL;;1;0;kWh;0
+183;4;3002;U16;;HEAT METER HTG TTL_3002;;1;0;MWh;0
+184;4;3003;U16;;HEAT METER DHW DAY;;1;0;kWh;0
+185;4;3004;U16;;HEAT METER DHW TTL;;1;0;kWh;0
+186;4;3005;U16;;HEAT METER DHW TTL_3005;;1;0;MWh;0
+187;4;3006;U16;;HEAT M BOOST HTG TTL;;1;0;kWh;0
+188;4;3007;U16;;HEAT M BOOST HTG TTL_3007;;1;0;MWh;0
+189;4;3008;U16;;HEAT M BOOST DHW TTL;;1;0;kWh;0
+190;4;3009;U16;;HEAT M BOOST DHW TTL_3009;;1;0;MWh;0
+191;4;3010;U16;;HEAT M RECOVERY DAY;;1;0;kWh;0
+192;4;3011;U16;;HEAT M RECOVERY TTL;;1;0;kWh;0
+193;4;3012;U16;;HEAT M RECOVERY TTL_3012;;1;0;MWh;0
+194;4;3013;U16;;HM SOLAR HTG DAY (x) only for LWZ with solar capability;;1;0;kWh;0
+195;4;3014;U16;;HM SOLAR HTG TOTAL (x) only for LWZ with solar capability;;1;0;kWh;0
+196;4;3015;U16;;HM SOLAR HTG TOTAL (x) only for LWZ with solar capabili_3015;;1;0;MWh;0
+197;4;3016;U16;;HM SOLAR DHW DAY (x) only for LWZ with solar capability;;1;0;kWh;0
+198;4;3017;U16;;HM SOLAR DWH TOTAL (x) only for LWZ with solar capability;;1;0;kWh;0
+199;4;3018;U16;;HM SOLAR DWH TOTAL (x) only for LWZ with solar capabili_3018;;1;0;MWh;0
+200;4;3019;U16;;HM COOLING TOTAL (x) only for LWZ with cooling capacity;;1;0;kWh;0
+201;4;3020;U16;;HM COOLING TOTAL (x) only for LWZ with cooling capacity_3020;;1;0;MWh;0
+202;4;3021;U16;;PWR CON HTG DAY;;1;0;kWh;0
+203;4;3022;U16;;PWR CON HTG TTL;;1;0;kWh;0
+204;4;3023;U16;;PWR CON HTG TTL_3023;;1;0;MWh;0
+205;4;3024;U16;;PWR CON DHW DAY;;1;0;kWh;0
+206;4;3025;U16;;PWR CON DHW TTL;;1;0;kWh;0
+207;4;3026;U16;;PWR CON DHW TTL_3026;;1;0;MWh;0
+208;4;3027;U16;;COMPRESSOR HEATING;;1;0;h;0
+209;4;3028;U16;;COMPRESSOR COOLING (x) only for LWZ with cooling capacity;;1;0;h;0
+210;4;3029;U16;;COMPRESSOR DHW;;1;0;h;0
+211;4;3030;U16;;ELEC BOOSTER HEATING;;1;0;h;0
+212;4;3031;U16;;ELEC BOOSTER DHW;;1;0;h;0
+213;4;3500;U16;;VD HEATING DAY x x x Amount of heat - all heat pumps;;1;0;kWh;0
+214;4;3501;U16;;VD HEATING TOTAL x x x Amount of heat - all heat pumps;;1;0;kWh;0
+215;4;3502;U16;;VD HEATING TOTAL x x x Amount of heat - all heat pumps_3502;;1;0;MWh;0
+216;4;3503;U16;;VD DHW DAY x x x Amount of heat - all heat pumps;;1;0;kWh;0
+217;4;3504;U16;;VD DHW TOTAL x x x Amount of heat - all heat pumps;;1;0;kWh;0
+218;4;3505;U16;;VD DHW TOTAL x x x Amount of heat - all heat pumps_3505;;1;0;MWh;0
+219;4;3506;U16;;NHZ HEATING TOTAL x x x Amount of heat - all heat pumps;;1;0;kWh;0
+220;4;3507;U16;;NHZ HEATING TOTAL x x x Amount of heat - all heat pumps_3507;;1;0;MWh;0
+221;4;3508;U16;;NHZ DHW TOTAL x x x Amount of heat - all heat pumps;;1;0;kWh;0
+222;4;3509;U16;;NHZ DHW TOTAL x x x Amount of heat - all heat pumps_3509;;1;0;MWh;0
+223;4;3510;U16;;VD HEATING DAY x x x Power consumption - all heat pumps;;1;0;kWh;0
+224;4;3511;U16;;VD HEATING TOTAL x x x Power consumption - all heat pumps;;1;0;kWh;0
+225;4;3512;U16;;VD HEATING TOTAL x x x Power consumption - all heat pum_3512;;1;0;MWh;0
+226;4;3513;U16;;VD DHW DAY x x x Power consumption - all heat pumps;;1;0;kWh;0
+227;4;3514;U16;;VD DHW TOTAL x x x Power consumption - all heat pumps;;1;0;kWh;0
+228;4;3515;U16;;VD DHW TOTAL x x x Power consumption - all heat pumps_3515;;1;0;MWh;0
+229;4;3516;U16;;VD HEATING x Runtime;;1;0;h;0
+230;4;3517;U16;;VD DHW x Runtime;;1;0;h;0
+231;4;3518;U16;;VD COOLING x Runtime;;1;0;h;0
+232;4;3519;U16;;NHZ 1 x Runtime;;1;0;h;0
+233;4;3520;U16;;NHZ 2 x Runtime;;1;0;h;0
+234;4;3521;U16;;NHZ 1/2 x Runtime;;1;0;h;0
+235;4;3522;U16;;VD HEATING DAY x x Amount of heat HP;;1;0;kWh;0
+236;4;3523;U16;;VD HEATING TOTAL x x Amount of heat HP;;1;0;kWh;0
+237;4;3524;U16;;VD HEATING TOTAL x x Amount of heat HP_3524;;1;0;MWh;0
+238;4;3525;U16;;VD DHW DAY x x Amount of heat HP;;1;0;kWh;0
+239;4;3526;U16;;VD DHW TOTAL x x Amount of heat HP;;1;0;kWh;0
+240;4;3527;U16;;VD DHW TOTAL x x Amount of heat HP_3527;;1;0;MWh;0
+241;4;3528;U16;;NHZ HEATING TOTAL x x Amount of heat HP;;1;0;kWh;0
+242;4;3529;U16;;NHZ HEATING TOTAL x x Amount of heat HP_3529;;1;0;MWh;0
+243;4;3530;U16;;NHZ DHW TOTAL x x Amount of heat HP;;1;0;kWh;0
+244;4;3531;U16;;NHZ DHW TOTAL x x Amount of heat HP_3531;;1;0;MWh;0
+245;4;3532;U16;;VD HEATING DAY x x Power consumption HP;;1;0;kWh;0
+246;4;3533;U16;;VD HEATING TOTAL x x Power consumption HP;;1;0;kWh;0
+247;4;3534;U16;;VD HEATING TOTAL x x Power consumption HP_3534;;1;0;MWh;0
+248;4;3535;U16;;VD DHW DAY x x Power consumption HP;;1;0;kWh;0
+249;4;3536;U16;;VD DHW TOTAL x x Power consumption HP;;1;0;kWh;0
+250;4;3537;U16;;VD DHW TOTAL x x Power consumption HP_3537;;1;0;MWh;0
+251;4;3538;U16;;VD 1 HEATING x x Runtime HP;;1;0;h;0
+252;4;3539;U16;;VD 2 HEATING x x Runtime HP;;1;0;h;0
+253;4;3540;U16;;VD 1/2 HEATING x x Runtime HP;;1;0;h;0
+254;4;3541;U16;;VD 1 DHW x x Runtime HP;;1;0;h;0
+255;4;3542;U16;;VD 2 DHW x x Runtime HP;;1;0;h;0
+256;4;3543;U16;;VD 1/2 DHW x x Runtime HP;;1;0;h;0
+257;4;3544;U16;;VD COOLING x x Runtime HP;;1;0;h;0
+258;4;3545;U16;;NHZ 1 x x Runtime reheating stage;;1;0;h;0
+259;4;3546;U16;;NHZ 2 x x Runtime reheating stage;;1;0;h;0
+260;4;3547;U16;;NHZ 1/2 x x Runtime reheating stage;;1;0;h;0
+261;4;3548;U16;;VD HEATING DAY x x Amount of heat HP_3548;;1;0;kWh;0
+262;4;3549;U16;;VD HEATING TOTAL x x Amount of heat HP_3549;;1;0;kWh;0
+263;4;3550;U16;;VD HEATING TOTAL x x Amount of heat HP_3550;;1;0;MWh;0
+264;4;3551;U16;;VD DHW DAY x x Amount of heat HP_3551;;1;0;kWh;0
+265;4;3552;U16;;VD DHW TOTAL x x Amount of heat HP_3552;;1;0;kWh;0
+266;4;3553;U16;;VD DHW TOTAL x x Amount of heat HP_3553;;1;0;MWh;0
+267;4;3554;U16;;VD HEATING DAY x x Power consumption HP_3554;;1;0;kWh;0
+268;4;3555;U16;;VD HEATING TOTAL x x Power consumption HP_3555;;1;0;kWh;0
+269;4;3556;U16;;VD HEATING TOTAL x x Power consumption HP_3556;;1;0;MWh;0
+270;4;3557;U16;;VD DHW DAY x x Power consumption HP_3557;;1;0;kWh;0
+271;4;3558;U16;;VD DHW TOTAL x x Power consumption HP_3558;;1;0;kWh;0
+272;4;3559;U16;;VD DHW TOTAL x x Power consumption HP_3559;;1;0;MWh;0
+273;4;3560;U16;;VD 1 HEATING x x Runtime HP_3560;;1;0;h;0
+274;4;3561;U16;;VD 2 HEATING x x Runtime HP_3561;;1;0;h;0
+275;4;3562;U16;;VD 1/2 HEATING x x Runtime HP_3562;;1;0;h;0
+276;4;3563;U16;;VD 1 DHW x x Runtime HP_3563;;1;0;h;0
+277;4;3564;U16;;VD 2 DHW x x Runtime HP_3564;;1;0;h;0
+278;4;3565;U16;;VD 1/2 DHW x x Runtime HP_3565;;1;0;h;0
+279;4;3566;U16;;VD COOLING x x Runtime HP_3566;;1;0;h;0
+280;4;3567;U16;;VD HEATING DAY x x Amount of heat HP_3567;;1;0;kWh;0
+281;4;3568;U16;;VD HEATING TOTAL x x Amount of heat HP_3568;;1;0;kWh;0
+282;4;3569;U16;;VD HEATING TOTAL x x Amount of heat HP_3569;;1;0;MWh;0
+283;4;3570;U16;;VD DHW DAY x x Amount of heat HP_3570;;1;0;kWh;0
+284;4;3571;U16;;VD DHW TOTAL x x Amount of heat HP_3571;;1;0;kWh;0
+285;4;3572;U16;;VD DHW TOTAL x x Amount of heat HP_3572;;1;0;MWh;0
+286;4;3573;U16;;VD HEATING DAY x x Power consumption HP_3573;;1;0;kWh;0
+287;4;3574;U16;;VD HEATING TOTAL x x Power consumption HP_3574;;1;0;kWh;0
+288;4;3575;U16;;VD HEATING TOTAL x x Power consumption HP_3575;;1;0;MWh;0
+289;4;3576;U16;;VD DHW DAY x x Power consumption HP_3576;;1;0;kWh;0
+290;4;3577;U16;;VD DHW TOTAL x x Power consumption HP_3577;;1;0;kWh;0
+291;4;3578;U16;;VD DHW TOTAL x x Power consumption HP_3578;;1;0;MWh;0
+292;4;3579;U16;;VD 1 HEATING x x Runtime HP_3579;;1;0;h;0
+293;4;3580;U16;;VD 2 HEATING x x Runtime HP_3580;;1;0;h;0
+294;4;3581;U16;;VD 1/2 HEATING x x Runtime HP_3581;;1;0;h;0
+295;4;3582;U16;;VD 1 DHW x x Runtime HP_3582;;1;0;h;0
+296;4;3583;U16;;VD 2 DHW x x Runtime HP_3583;;1;0;h;0
+297;4;3584;U16;;VD 1/2 DHW x x Runtime HP_3584;;1;0;h;0
+298;4;3585;U16;;VD COOLING x x Runtime HP_3585;;1;0;h;0
+299;4;3586;U16;;VD HEATING DAY x x Amount of heat HP_3586;;1;0;kWh;0
+300;4;3587;U16;;VD HEATING TOTAL x x Amount of heat HP_3587;;1;0;kWh;0
+301;4;3588;U16;;VD HEATING TOTAL x x Amount of heat HP_3588;;1;0;MWh;0
+302;4;3589;U16;;VD DHW DAY x x Amount of heat HP_3589;;1;0;kWh;0
+303;4;3590;U16;;VD DHW TOTAL x x Amount of heat HP_3590;;1;0;kWh;0
+304;4;3591;U16;;VD DHW TOTAL x x Amount of heat HP_3591;;1;0;MWh;0
+305;4;3592;U16;;VD HEATING DAY x x Power consumption HP_3592;;1;0;kWh;0
+306;4;3593;U16;;VD HEATING TOTAL x x Power consumption HP_3593;;1;0;kWh;0
+307;4;3594;U16;;VD HEATING TOTAL x x Power consumption HP_3594;;1;0;MWh;0
+308;4;3595;U16;;VD DHW DAY x x Power consumption HP_3595;;1;0;kWh;0
+309;4;3596;U16;;VD DHW TOTAL x x Power consumption HP_3596;;1;0;kWh;0
+310;4;3597;U16;;VD DHW TOTAL x x Power consumption HP_3597;;1;0;MWh;0
+311;4;3598;U16;;VD 1 HEATING x x Runtime HP_3598;;1;0;h;0
+312;4;3599;U16;;VD 2 HEATING x x Runtime HP_3599;;1;0;h;0
+313;4;3600;U16;;VD 1/2 HEATING x x Runtime HP_3600;;1;0;h;0
+314;4;3601;U16;;VD 1 DHW x x Runtime HP_3601;;1;0;h;0
+315;4;3602;U16;;VD 2 DHW x x Runtime HP_3602;;1;0;h;0
+316;4;3603;U16;;VD 1/2 DHW x x Runtime HP_3603;;1;0;h;0
+317;4;3604;U16;;VD COOLING x x Runtime HP_3604;;1;0;h;0
+318;4;3605;U16;;VD HEATING DAY x x Amount of heat HP_3605;;1;0;kWh;0
+319;4;3606;U16;;VD HEATING TOTAL x x Amount of heat HP_3606;;1;0;kWh;0
+320;4;3607;U16;;VD HEATING TOTAL x x Amount of heat HP_3607;;1;0;MWh;0
+321;4;3608;U16;;VD DHW DAY x x Amount of heat HP_3608;;1;0;kWh;0
+322;4;3609;U16;;VD DHW TOTAL x x Amount of heat HP_3609;;1;0;kWh;0
+323;4;3610;U16;;VD DHW TOTAL x x Amount of heat HP_3610;;1;0;MWh;0
+324;4;3611;U16;;VD HEATING DAY x x Power consumption HP_3611;;1;0;kWh;0
+325;4;3612;U16;;VD HEATING TOTAL x x Power consumption HP_3612;;1;0;kWh;0
+326;4;3613;U16;;VD HEATING TOTAL x x Power consumption HP_3613;;1;0;MWh;0
+327;4;3614;U16;;VD DHW DAY x x Power consumption HP_3614;;1;0;kWh;0
+328;4;3615;U16;;VD DHW TOTAL x x Power consumption HP_3615;;1;0;kWh;0
+329;4;3616;U16;;VD DHW TOTAL x x Power consumption HP_3616;;1;0;MWh;0
+330;4;3617;U16;;VD 1 HEATING x x Runtime HP_3617;;1;0;h;0
+331;4;3618;U16;;VD 2 HEATING x x Runtime HP_3618;;1;0;h;0
+332;4;3619;U16;;VD 1/2 HEATING x x Runtime HP_3619;;1;0;h;0
+333;4;3620;U16;;VD 1 DHW x x Runtime HP_3620;;1;0;h;0
+334;4;3621;U16;;VD 2 DHW x x Runtime HP_3621;;1;0;h;0
+335;4;3622;U16;;VD 1/2 DHW x x Runtime HP_3622;;1;0;h;0
+336;4;3623;U16;;VD COOLING x x Runtime HP_3623;;1;0;h;0
+337;4;3624;U16;;VD HEATING DAY x x Amount of heat HP_3624;;1;0;kWh;0
+338;4;3625;U16;;VD HEATING TOTAL x x Amount of heat HP_3625;;1;0;kWh;0
+339;4;3626;U16;;VD HEATING TOTAL x x Amount of heat HP_3626;;1;0;MWh;0
+340;4;3627;U16;;VD DHW DAY x x Amount of heat HP_3627;;1;0;kWh;0
+341;4;3628;U16;;VD DHW TOTAL x x Amount of heat HP_3628;;1;0;kWh;0
+342;4;3629;U16;;VD DHW TOTAL x x Amount of heat HP_3629;;1;0;MWh;0
+343;4;3630;U16;;VD HEATING DAY x x Power consumption HP_3630;;1;0;kWh;0
+344;4;3631;U16;;VD HEATING TOTAL x x Power consumption HP_3631;;1;0;kWh;0
+345;4;3632;U16;;VD HEATING TOTAL x x Power consumption HP_3632;;1;0;MWh;0
+346;4;3633;U16;;VD DHW DAY x x Power consumption HP_3633;;1;0;kWh;0
+347;4;3634;U16;;VD DHW TOTAL x x Power consumption HP_3634;;1;0;kWh;0
+348;4;3635;U16;;VD DHW TOTAL x x Power consumption HP_3635;;1;0;MWh;0
+349;4;3636;U16;;VD 1 HEATING x x Runtime HP_3636;;1;0;h;0
+350;4;3637;U16;;VD 2 HEATING x x Runtime HP_3637;;1;0;h;0
+351;4;3638;U16;;VD 1/2 HEATING x x Runtime HP_3638;;1;0;h;0
+352;4;3639;U16;;VD 1 DHW x x Runtime HP_3639;;1;0;h;0
+353;4;3640;U16;;VD 2 DHW x x Runtime HP_3640;;1;0;h;0
+354;4;3641;U16;;VD 1/2 DHW x x Runtime HP_3641;;1;0;h;0
+355;4;3642;U16;;VD COOLING x x Runtime HP_3642;;1;0;h;0
+356;4;3643;U16;;VD HEATING x Runtime HP;;1;0;h;0
+357;4;3644;U16;;VD DHW x Runtime HP;;1;0;h;0
+358;4;3645;U16;;VD HEATING x Runtime HP_3645;;1;0;h;0
+359;4;3646;U16;;VD DHW x Runtime HP_3646;;1;0;h;0
+360;4;3647;U16;;VD HEATING x Runtime HP_3647;;1;0;h;0
+361;4;3648;U16;;VD DHW x Runtime HP_3648;;1;0;h;0
+362;4;3649;U16;;VD HEATING x Runtime HP_3649;;1;0;h;0
+363;4;3650;U16;;VD DHW x Runtime HP_3650;;1;0;h;0
+364;4;3651;U16;;VD HEATING x Runtime HP_3651;;1;0;h;0
+365;4;3652;U16;;VD DHW x Runtime HP_3652;;1;0;h;0
+366;4;3653;U16;;VD HEATING x Runtime HP_3653;;1;0;h;0
+367;4;3654;U16;;VD DHW x Runtime HP_3654;;1;0;h;0

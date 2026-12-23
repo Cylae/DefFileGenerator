@@ -4,7 +4,7 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **796 definition files** (`WebdynSunPM/*.csv`), **796 `.ini` companions** (`WebdynSun/*.ini`), across **152 manufacturers**.
+Contains **805 definition files** (`WebdynSunPM/*.csv`), **805 `.ini` companions** (`WebdynSun/*.ini`), across **156 manufacturers**.
 
 ## Quick Lookup / Recherche rapide
 
@@ -18,11 +18,11 @@ Contains **796 definition files** (`WebdynSunPM/*.csv`), **796 `.ini` companions
 | Prefix | Category | Files | Registers | Active Tags |
 |---|---|---:|---:|---:|
 | `BAT_` | Battery | 27 | 12,799 | 2,592 |
-| `COM_` | Logger / Gateway | 30 | 10,539 | 2,163 |
+| `COM_` | Logger / Gateway | 31 | 10,581 | 2,164 |
 | `INV_` | Inverter | 377 | 103,541 | 13,077 |
 | `MET_` | Meter | 168 | 26,387 | 2,935 |
-| `OTH_` | Other / IO | 123 | 36,833 | 2,406 |
-| `SEN_` | Sensor | 71 | 1,825 | 189 |
+| `OTH_` | Other / IO | 129 | 37,850 | 2,412 |
+| `SEN_` | Sensor | 73 | 1,843 | 193 |
 
 ## Manufacturers Inventory
 
@@ -60,6 +60,7 @@ Contains **796 definition files** (`WebdynSunPM/*.csv`), **796 `.ini` companions
 | [`Deye`](./Deye/) | 7 | 7 | 7 | 1,158 | 85 |
 | [`Dyness`](./Dyness/) | 1 | 1 | 1 | 1,019 | 54 |
 | [`EDMI`](./EDMI/) | 1 | 1 | 1 | 118 | 6 |
+| [`EE_Elektronik`](./EE_Elektronik/) | 2 | 2 | 2 | 18 | 4 |
 | [`EKO`](./EKO/) | 2 | 2 | 2 | 96 | 8 |
 | [`Eastron`](./Eastron/) | 5 | 5 | 5 | 277 | 134 |
 | [`EcoAdapt`](./EcoAdapt/) | 2 | 2 | 2 | 663 | 7 |
@@ -116,6 +117,7 @@ Contains **796 definition files** (`WebdynSunPM/*.csv`), **796 `.ini` companions
 | [`MeierNT`](./MeierNT/) | 2 | 2 | 2 | 47 | 5 |
 | [`Monichek`](./Monichek/) | 1 | 1 | 1 | 524 | 56 |
 | [`Moxa`](./Moxa/) | 1 | 1 | 1 | 29 | 29 |
+| [`NIBE`](./NIBE/) | 3 | 3 | 3 | 155 | 3 |
 | [`Nidec`](./Nidec/) | 1 | 1 | 1 | 73 | 12 |
 | [`OG`](./OG/) | 1 | 1 | 1 | 96 | 14 |
 | [`PDL`](./PDL/) | 1 | 1 | 1 | 428 | 428 |
@@ -157,7 +159,9 @@ Contains **796 definition files** (`WebdynSunPM/*.csv`), **796 `.ini` companions
 | [`SolarLog`](./SolarLog/) | 3 | 3 | 3 | 396 | 66 |
 | [`Solis`](./Solis/) | 13 | 13 | 13 | 3,988 | 339 |
 | [`Solplanet`](./Solplanet/) | 9 | 9 | 9 | 3,361 | 554 |
+| [`StiebelEltron`](./StiebelEltron/) | 3 | 3 | 3 | 624 | 3 |
 | [`Sungrow`](./Sungrow/) | 18 | 18 | 18 | 9,621 | 2,264 |
+| [`Systemair`](./Systemair/) | 1 | 1 | 1 | 280 | 1 |
 | [`TMEIC`](./TMEIC/) | 1 | 1 | 1 | 59 | 31 |
 | [`Tata`](./Tata/) | 1 | 1 | 1 | 20 | 2 |
 | [`Tbox`](./Tbox/) | 1 | 1 | 1 | 359 | 359 |
@@ -194,6 +198,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **ABB** | Protocol | `16` | `40` |
 | **Acrel** | Protocol | `1` | `1` |
 | **AdvancedEnergy** | Protocol | `2` | `2` |
+| **AlphaESS** | Protocol | `1` | `0` |
 | **Atmoce** | Protocol | `1` | `1` |
 | **Blet** | Protocol | `1` | `1` |
 | **CarloGavazzi** | Protocol | `11` | `8` |
@@ -201,16 +206,19 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Chint** | Protocol | `7` | `5` |
 | **Circutor** | Protocol | `3` | `4` |
 | **CyberPower** | Protocol | `1` | `0` |
+| **DENT** | Protocol | `1` | `0` |
+| **Danfoss** | Protocol | `1` | `0` |
 | **Delta** | Protocol | `11` | `51` |
 | **DeltaOhm** | Protocol | `1` | `1` |
 | **Deye** | Protocol | `2` | `4` |
 | **Dyness** | Battery, Protocol | `2` | `2` |
-| **Eastron** | Protocol | `3` | `3` |
+| **EE_Elektronik** | Protocol | `1` | `2` |
+| **Eastron** | Protocol | `4` | `4` |
 | **Efacec** | Protocol | `4` | `5` |
 | **Elster** | Protocol | `1` | `1` |
 | **Enerfox** | Protocol | `1` | `1` |
 | **Finder** | Protocol | `1` | `2` |
-| **FoxESS** | Protocol | `13` | `11` |
+| **FoxESS** | Protocol | `14` | `12` |
 | **Fronius** | Protocol | `26` | `76` |
 | **GoodWe** | Protocol | `14` | `11` |
 | **Greenheiss** | Protocol | `2` | `2` |
@@ -236,6 +244,8 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **MarsRenewable** | Protocol | `1` | `0` |
 | **MeierNT** | Protocol | `1` | `2` |
 | **Moxa** | Protocol | `1` | `1` |
+| **NIBE** | Protocol | `1` | `3` |
+| **ORNO** | Protocol | `1` | `0` |
 | **PDL** | Protocol | `1` | `1` |
 | **PQPlus** | Protocol | `2` | `1` |
 | **Panasonic** | Protocol | `1` | `1` |
@@ -246,7 +256,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **SAJ** | Protocol | `6` | `5` |
 | **SMA** | Protocol | `20` | `25` |
 | **Schneider** | Protocol | `20` | `29` |
-| **Shelly** | Protocol | `1` | `0` |
+| **Shelly** | Protocol | `4` | `0` |
 | **Siel** | Protocol | `1` | `2` |
 | **Siemens** | Protocol | `4` | `6` |
 | **Sinapsi** | Protocol | `1` | `1` |
@@ -257,14 +267,18 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **SolarEdge** | Protocol | `3` | `5` |
 | **Solis** | Protocol | `5` | `7` |
 | **Solplanet** | Protocol, Telemetry | `11` | `3` |
+| **StiebelEltron** | Protocol | `1` | `3` |
 | **Sungrow** | Protocol | `8` | `10` |
+| **Systemair** | Protocol | `2` | `2` |
 | **Tbox** | Protocol | `1` | `1` |
-| **Teltonika** | Protocol | `1` | `1` |
+| **Teltonika** | Protocol | `4` | `1` |
 | **Ticmaster** | Protocol | `4` | `4` |
 | **Vaisala** | Protocol | `1` | `1` |
 | **Vectron** | Protocol | `1` | `0` |
 | **Victron** | Protocol | `5` | `96` |
+| **Waveshare** | Protocol | `5` | `0` |
 | **Webdyn** | Protocol | `1` | `1` |
 | **X7** | Protocol | `1` | `1` |
 | **YaskawaSolectria** | Protocol | `1` | `1` |
 | **Zigor** | Protocol | `3` | `4` |
+| **go-e** | Protocol | `1` | `0` |

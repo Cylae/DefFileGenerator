@@ -1,0 +1,160 @@
+Modbus;Other;StiebelEltron;ISG_WPM_G_HeatPump;;;;;;;
+1;3;7000;U16;;Activate booster heater (without compressor);;1;0;;0
+2;3;7001;U16;;Activate external booster heater for pool;;1;0;;0
+3;3;7002;U16;;Activate internal booster heater for pool;;1;0;;0
+4;3;7003;U16;;Activate internal booster heater;;1;0;;0
+5;3;7004;U16;;Activate external booster heater;;1;0;;0
+6;3;7005;U16;;Activate DHW hot gas mode;;1;0;;0
+7;3;7007;U16;;Activate hot gas pump;;1;0;;0
+8;3;7011;U16;;Activate DHW circulation pump;;1;0;;0
+9;3;7012;U16;;Activate cooling mode for mixing valve 1;;1;0;;0
+10;3;7013;U16;;Activate energy meter;;1;0;;0
+11;3;7014;I16;;Min. outside temperature for passive cooling;;1;0;degC;0
+12;3;7015;U16;;Activate DHW heating;;1;0;;0
+13;3;7016;U16;;Activate heating mode;;1;0;;0
+14;3;7017;U16;;Activate current limiting;;1;0;;0
+15;3;7018;U16;;Activate pasteurisation function;;1;0;;0
+16;3;7019;U16;;Activate cooling mode (secondary heat pump);;1;0;;0
+17;3;7020;U16;;Activate pool;;1;0;;0
+18;3;7021;U16;;Activate season end for cooling mode?;;1;0;;0
+19;3;7022;U16;;Activate passive cooling;;1;0;;0
+20;3;7023;I16;;Maximum temperature;;0.01;0;degC;0
+21;3;7024;I16;;Minimum temperature;;0.01;0;degC;0
+22;3;7028;I16;;Heating curve set value 1 (highest value);;0.01;0;degC;0
+23;3;7029;I16;;Heating curve set value 2;;0.01;0;degC;0
+24;3;7030;I16;;Heating curve set value 3;;0.01;0;degC;0
+25;3;7031;I16;;Heating curve set value 4;;0.01;0;degC;0
+26;3;7032;I16;;Heating curve set value 5;;0.01;0;degC;0
+27;3;7033;I16;;Heating curve set value 6;;0.01;0;degC;0
+28;3;7034;I16;;Heating curve set value 7 (lowest value);;0.01;0;degC;0
+29;3;7035;I16;;Heating circuit 1 maximum temperature;;0.01;0;degC;0
+30;3;7036;I16;;Heating circuit 1 minimum temperature;;0.01;0;degC;0
+31;3;7037;I16;;Heating circuit 1 heating curve set value 1;;0.01;0;degC;0
+32;3;7038;I16;;Heating circuit 1 heating curve set value 2;;0.01;0;degC;0
+33;3;7039;I16;;Heating circuit 1 heating curve set value 3;;0.01;0;degC;0
+34;3;7040;I16;;Heating circuit 1 heating curve set value 4;;0.01;0;degC;0
+35;3;7041;I16;;Heating circuit 1 heating curve set value 5;;0.01;0;degC;0
+36;3;7042;I16;;Heating circuit 1 heating curve set value 6;;0.01;0;degC;0
+37;3;7043;I16;;Heating circuit 1 heating curve set value 7;;0.01;0;degC;0
+38;3;7044;I16;;Heating circuit 2 maximum temperature;;0.01;0;degC;0
+39;3;7045;I16;;Heating circuit 2 heating curve set value 1;;0.01;0;degC;0
+40;3;7046;I16;;Heating circuit 2 heating curve set value 2;;0.01;0;degC;0
+41;3;7047;I16;;Heating circuit 2 heating curve set value 3;;0.01;0;degC;0
+42;3;7048;I16;;Heating circuit 2 heating curve set value 4;;0.01;0;degC;0
+43;3;7049;I16;;Heating circuit 2 heating curve set value 5;;0.01;0;degC;0
+44;3;7050;I16;;Heating circuit 2 heating curve set value 6;;0.01;0;degC;0
+45;3;7051;I16;;Heating circuit 2 heating curve set value 7;;0.01;0;degC;0
+46;3;7052;I16;;Heating circuit 3 maximum temperature;;0.01;0;degC;0
+47;3;7053;I16;;Heating circuit 3 minimum temperature;;0.01;0;degC;0
+48;3;7054;I16;;Heating circuit 3 heating curve set value 1;;0.01;0;degC;0
+49;3;7055;I16;;Heating circuit 3 heating curve set value 2;;0.01;0;degC;0
+50;3;7056;I16;;Heating circuit 3 heating curve set value 3;;0.01;0;degC;0
+51;3;7057;I16;;Heating circuit 3 heating curve set value 4;;0.01;0;degC;0
+52;3;7058;I16;;Heating circuit 3 heating curve set value 5;;0.01;0;degC;0
+53;3;7059;I16;;Heating circuit 3 heating curve set value 6;;0.01;0;degC;0
+54;3;7060;I16;;Heating circuit 3 heating curve set value 7;;0.01;0;degC;0
+55;3;7061;I16;;Heating circuit 4 maximum temperature;;0.01;0;degC;0
+56;3;7062;I16;;Heating circuit 4 minimum temperature;;0.01;0;degC;0
+57;3;7063;I16;;Heating circuit 4 heating curve set value 1;;0.01;0;degC;0
+58;3;7064;I16;;Heating circuit 4 heating curve set value 2;;0.01;0;degC;0
+59;3;7065;I16;;Heating circuit 4 heating curve set value 3;;0.01;0;degC;0
+60;3;7066;I16;;Heating circuit 4 heating curve set value 4;;0.01;0;degC;0
+61;3;7067;I16;;Heating circuit 4 heating curve set value 5;;0.01;0;degC;0
+62;3;7068;I16;;Heating circuit 4 heating curve set value 6;;0.01;0;degC;0
+63;3;7069;I16;;Heating circuit 4 heating curve set value 7;;0.01;0;degC;0
+64;3;7070;I16;;Heating circuit 5 maximum temperature;;0.01;0;degC;0
+65;3;7071;I16;;Heating circuit 5 minimum temperature;;0.01;0;degC;0
+66;3;7072;I16;;Heating circuit 5 heating curve set value 1;;0.01;0;degC;0
+67;3;7073;I16;;Heating circuit 5 heating curve set value 2;;0.01;0;degC;0
+68;3;7074;I16;;Heating circuit 5 heating curve set value 3;;0.01;0;degC;0
+69;3;7075;I16;;Heating circuit 5 heating curve set value 4;;0.01;0;degC;0
+70;3;7076;I16;;Heating circuit 5 heating curve set value 5;;0.01;0;degC;0
+71;3;7077;I16;;Heating circuit 5 heating curve set value 6;;0.01;0;degC;0
+72;3;7078;I16;;Heating circuit 5 heating curve set value 7;;0.01;0;degC;0
+73;3;7079;I16;;Heating limit, summer mode;;0.01;0;degC;0
+74;3;7080;I16;;DHW start temperature;;0.01;0;degC;0
+75;3;7081;I16;;DHW stop temperature;;0.01;0;degC;0
+76;3;7082;I16;;Minimum output stage, heating;;1;0;;0
+77;3;7083;I16;;Maximum output stage, heating;;1;0;;0
+78;3;7084;I16;;Maximum output stage, DHW;;1;0;;0
+79;3;7085;I16;;Minimum output stage, DHW;;1;0;;0
+80;3;7086;I16;;Set cooling temperature;;0.01;0;degC;0
+81;3;7087;I16;;DHW start temperature, booster heater;;0.01;0;degC;0
+82;3;7088;I16;;DHW start delay, booster heater;;0.01;0;degC;0
+83;3;7089;I16;;DHW stop temperature, booster heater;;0.01;0;degC;0
+84;3;7090;I16;;Set pool temperature;;0.01;0;degC;0
+85;3;7091;I16;;Minimum output stage, pool;;1;0;;0
+86;3;7092;I16;;Maximum output stage, pool;;1;0;;0
+87;3;7093;I16;;Minimum output stage, cooling mode;;1;0;;0
+88;3;7094;I16;;Maximum output stage, cooling mode;;1;0;;0
+89;3;7095;I16;;Cooling mode start temperature;;0.01;0;degC;0
+90;3;7096;I16;;Cooling mode stop temperature;;0.01;0;degC;0
+91;3;7097;I16;;Pool set return temperature;;0.01;0;degC;0
+92;3;7098;I16;;Pool hysteresis;;0.01;0;K;0
+93;3;7199;U16;;Reset all alarms;;1;0;;0
+94;4;6033;U16;;External start, brine pump;;1;0;;0
+95;4;6034;I16;;Electrical energy kWh, total (LSW);;0.1;0;kWh;0
+96;4;6035;I16;;Electrical energy kWh, total (MSW);;0.1;0;kWh;0
+97;4;6049;I16;;Hours run, compressor (LSW);;1;0;h;0
+98;4;6050;I16;;Hours run, compressor (MSW);;1;0;h;0
+99;4;6051;I16;;Hours run, booster heater (LSW);;1;0;h;0
+100;4;6052;I16;;Hours run, booster heater (MSW);;1;0;h;0
+101;4;6053;I16;;Hours run, DHW heating (LSW);;1;0;h;0
+102;4;6054;I16;;Hours run, DHW heating (MSW);;1;0;h;0
+103;4;6099;I16;;Outside temperature, averaged;TEMP_AMB;0.01;0;degC;0
+104;4;6100;I16;;DHW temperature, weighted;;0.01;0;degC;0
+105;4;6101;I16;;Evaporation temperature in high pressure;;0.01;0;degC;0
+106;4;6102;I16;;Condensation temperature in high pressure;;0.01;0;degC;0
+107;4;6103;I16;;Condensation temperature in low pressure;;0.01;0;degC;0
+108;4;6104;I16;;Superheating;;0.01;0;K;0
+109;4;6105;I16;;Supercooling;;0.01;0;K;0
+110;4;6106;I16;;Pressure, low pressure side;;0.01;0;bar;0
+111;4;6107;I16;;Pressure, high pressure side;;0.01;0;bar;0
+112;4;6108;I16;;L1 current;;0.01;0;A;0
+113;4;6109;I16;;L2 current;;0.01;0;A;0
+114;4;6110;I16;;L3 current;;0.01;0;A;0
+115;4;6111;I16;;L1-N voltage;;0.01;0;V;0
+116;4;6112;I16;;L2-N voltage;;0.01;0;V;0
+117;4;6113;I16;;L3-N voltage;;0.01;0;V;0
+118;4;6114;I16;;L1-L2 voltage;;0.1;0;V;0
+119;4;6115;I16;;L2-L3 voltage;;0.1;0;V;0
+120;4;6116;I16;;L3-L1 voltage;;0.1;0;V;0
+121;4;6117;I16;;L1 power consumption;;1;0;W;0
+122;4;6118;I16;;L2 power consumption;;1;0;W;0
+123;4;6119;I16;;L3 power consumption;;1;0;W;0
+124;4;6120;I16;;Energy, total;;1;0;kWh;0
+125;4;6121;U16;;Comfort mode;;1;0;;0
+126;4;6122;I16;;Room dew point temperature;;0.01;0;degC;0
+127;4;6123;I16;;Set buffer cylinder temperature;;0.01;0;degC;0
+128;4;6124;U16;;Start delay active;;1;0;;0
+129;4;6125;I16;;Current output stage, compressor;;1;0;;0
+130;4;6126;I16;;Current output stage, internal booster heater;;1;0;;0
+131;4;6127;I16;;Percentage compressor speed;;1;0;;0
+132;4;7499;U16;;Control signal, external booster heater;;1;0;;0
+133;4;7500;U16;;Control signal, internal booster heater, stage;;1;0;;0
+134;4;7501;U16;;Control signal, heating circuit 1, circulation;;1;0;;0
+135;4;7502;U16;;Control signal, condenser;;1;0;;0
+136;4;7503;U16;;Control signal, internal booster heater, stage_7503;;1;0;;0
+137;4;7504;U16;;Control signal, hot gas circulation pump;;1;0;;0
+138;4;7505;U16;;Control signal, brine pump;;1;0;;0
+139;4;7506;U16;;Control signal, external booster heater, DHW;;1;0;;0
+140;4;7507;U16;;Control signal, external relay for brine pump;;1;0;;0
+141;4;7599;U16;;Feedback, external booster heater;;1;0;;0
+142;4;7600;U16;;Feedback, internal booster heater;;1;0;;0
+143;4;7601;U16;;Control signal, hot gas control;;1;0;;0
+144;4;7602;U16;;Heat pump OFF;;1;0;;0
+145;4;7603;U16;;Heat pump ready to start;;1;0;;0
+146;4;7649;U16;;Control signal, DHW draw-off control, flow,;;1;0;;0
+147;4;7650;U16;;Control signal, DHW charging system control;;1;0;;0
+148;4;7651;U16;;Control signal, DHW charging system, DHW;;1;0;;0
+149;4;7652;U16;;Control signal, DHW draw-off control, cylin-;;1;0;;0
+150;4;7654;U16;;Control signal, cooling circuit, DHW circula-;;1;0;;0
+151;4;7655;U16;;Control signal, pool, DHW circulation pump;;1;0;;0
+152;4;7656;U16;;Control signal, cooling circuit control;;1;0;;0
+153;4;7659;U16;;Control signal, pool control;;1;0;;0
+154;4;7660;U16;;Note, if mixing valve used for passive cooling;;1;0;;0
+155;4;7662;U16;;Control signal, compressor;;1;0;;0
+156;4;7699;U16;;Compressor cannot start;;1;0;;0
+157;4;7700;U16;;Compressor, available output stages;;1;0;;0
+158;4;7701;U16;;Compressor speed;;1;0;;0
+159;4;8999;U16;;Level 1 notification;;1;0;;0

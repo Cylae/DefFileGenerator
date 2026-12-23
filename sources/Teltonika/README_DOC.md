@@ -1,0 +1,27 @@
+# Teltonika — Documentation Sources & Traçabilité (`README_DOC.md`)
+
+Ce fichier recense toutes les documentations officielles archivées sous [`sources/Teltonika/`](./) et indique exactement quels fichiers de définition WebdynSunPM / WebdynSun ont été générés à partir de chaque source.
+
+- **Équipementier** : `Teltonika`
+- **Sources officielles archivées** : `4`
+- **Protocole standard** : Modbus RTU / TCP
+- **Paramètres série / réseau** : 9600 bps | 8 data bits, None parity, 1 stop bit | 0-based / 1-based | Word Order: Big-Endian
+- **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)
+- **Catalogue de production** : [`production/Teltonika/README_DOC.md`](../../production/Teltonika/README_DOC.md)
+
+---
+
+## 1. Sources archivées → Fichiers de définition créés
+
+| ID Source | Document source officiel | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
+|---|---|:---:|---:|:---:|---|
+| `SRC-TEL-001` | [Teltonika_RUT241_Monitoring_via_Modbus.html](./Teltonika_RUT241_Monitoring_via_Modbus.html) | `HTML` | 105.1 KiB | `4dcbd3319e158444...` | *Référence constructeur* |
+| `SRC-TEL-002` | [Teltonika_RUT956_Monitoring_via_Modbus.html](./Teltonika_RUT956_Monitoring_via_Modbus.html) | `HTML` | 112.9 KiB | `e2c02830f823c7fc...` | *Référence constructeur* |
+| `SRC-TEL-003` | [Teltonika_RUTX11_Monitoring_via_Modbus.html](./Teltonika_RUTX11_Monitoring_via_Modbus.html) | `HTML` | 98.2 KiB | `04153dc7a8033c5c...` | [`COM_Teltonika_RUTX11_Generic.csv`](../../production/Teltonika/RUTX11/WebdynSunPM/COM_Teltonika_RUTX11_Generic.csv) ([`.ini`](../../production/Teltonika/RUTX11/WebdynSun/COM_Teltonika_RUTX11_Generic.ini)) |
+| `SRC-TEL-004` | [Teltonika_TRB145_Monitoring_via_Modbus.html](./Teltonika_TRB145_Monitoring_via_Modbus.html) | `HTML` | 104.5 KiB | `2ea6577659928955...` | *Référence constructeur* |
+
+## 2. Index inverse : Fichier de définition → Source officielle
+
+| Fichier de définition | Source officielle utilisée |
+|---|---|
+| [`COM_Teltonika_RUTX11_Generic.csv`](../../production/Teltonika/RUTX11/WebdynSunPM/COM_Teltonika_RUTX11_Generic.csv) | [Teltonika_RUTX11_Monitoring_via_Modbus.html](./Teltonika_RUTX11_Monitoring_via_Modbus.html) |

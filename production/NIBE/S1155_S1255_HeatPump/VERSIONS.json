@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "NIBE",
+  "range": "S1155_S1255_HeatPump",
+  "updated_at": "2026-12-23T05:21:01+00:00",
+  "sources": [
+    {
+      "filename": "NIBE_Modbus_S_Series_M12676EN.pdf",
+      "size_bytes": 1165491,
+      "sha256": "132820fb83849019ecd60bca7bf5e9133de8cfb36ad0746a99c6356aeb22e650"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_NIBE_S1155_S1255_HeatPump_Generic.csv": {
+      "file": "WebdynSunPM/OTH_NIBE_S1155_S1255_HeatPump_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f50dd1b1eef928df0227f0e821a836f30cdce35dcfc16ed278467f9774a2e01a",
+      "size_bytes": 2629,
+      "register_count": 54,
+      "updated_at": "2026-12-23T05:21:01+00:00",
+      "sources": [
+        "NIBE_Modbus_S_Series_M12676EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f50dd1b1eef928df0227f0e821a836f30cdce35dcfc16ed278467f9774a2e01a",
+          "size_bytes": 2629,
+          "register_count": 54,
+          "updated_at": "2026-12-23T05:21:01+00:00",
+          "sources": [
+            "NIBE_Modbus_S_Series_M12676EN.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_NIBE_S1155_S1255_HeatPump_Generic.ini": {
+      "file": "WebdynSun/OTH_NIBE_S1155_S1255_HeatPump_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f82ddc8865618c4aca07b19f1932a1b872617f60b0e532d97be7f6fcdabf4ed9",
+      "size_bytes": 3775,
+      "register_count": 54,
+      "updated_at": "2026-12-23T05:21:01+00:00",
+      "sources": [
+        "NIBE_Modbus_S_Series_M12676EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f82ddc8865618c4aca07b19f1932a1b872617f60b0e532d97be7f6fcdabf4ed9",
+          "size_bytes": 3775,
+          "register_count": 54,
+          "updated_at": "2026-12-23T05:21:01+00:00",
+          "sources": [
+            "NIBE_Modbus_S_Series_M12676EN.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

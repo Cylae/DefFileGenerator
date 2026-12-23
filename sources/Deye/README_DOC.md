@@ -1,0 +1,28 @@
+# Deye — Documentation Sources & Traçabilité (`README_DOC.md`)
+
+Ce fichier recense toutes les documentations officielles archivées sous [`sources/Deye/`](./) et indique exactement quels fichiers de définition WebdynSunPM / WebdynSun ont été générés à partir de chaque source.
+
+- **Équipementier** : `Deye`
+- **Sources officielles archivées** : `2`
+- **Protocole standard** : Modbus RTU / TCP
+- **Paramètres série / réseau** : 9600 bps | 8 data bits, None parity, 1 stop bit | 0-based / 1-based | Word Order: Big-Endian
+- **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)
+- **Catalogue de production** : [`production/Deye/README_DOC.md`](../../production/Deye/README_DOC.md)
+
+---
+
+## 1. Sources archivées → Fichiers de définition créés
+
+| ID Source | Document source officiel | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
+|---|---|:---:|---:|:---:|---|
+| `SRC-DEY-001` | [SUN 30-60K-G03 user manual.pdf](./SUN%2030-60K-G03%20user%20manual.pdf) | `PDF` | 3021.5 KiB | `a37a8ec2d8a41bff...` | [`OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv`](../../production/Deye/Sunspec-PICS-DEYE-SUN-0820/WebdynSunPM/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv) ([`.ini`](../../production/Deye/Sunspec-PICS-DEYE-SUN-0820/WebdynSun/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.ini)) |
+| `SRC-DEY-002` | [Sunspec-PICS-DEYE-SUN-0820.xlsx](./Sunspec-PICS-DEYE-SUN-0820.xlsx) | `XLSX` | 34.2 KiB | `d72e01f8a1ad5a9b...` | [`INV_Deye_SUN_0820_Controls.csv`](../../production/Deye/SUN_0820_Controls/WebdynSunPM/INV_Deye_SUN_0820_Controls.csv) ([`.ini`](../../production/Deye/SUN_0820_Controls/WebdynSun/INV_Deye_SUN_0820_Controls.ini))<br>[`INV_Deye_SUN_0820_SunSpec.csv`](../../production/Deye/SUN_0820_SunSpec/WebdynSunPM/INV_Deye_SUN_0820_SunSpec.csv) ([`.ini`](../../production/Deye/SUN_0820_SunSpec/WebdynSun/INV_Deye_SUN_0820_SunSpec.ini))<br>[`OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv`](../../production/Deye/Sunspec-PICS-DEYE-SUN-0820/WebdynSunPM/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv) ([`.ini`](../../production/Deye/Sunspec-PICS-DEYE-SUN-0820/WebdynSun/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.ini)) |
+
+## 2. Index inverse : Fichier de définition → Source officielle
+
+| Fichier de définition | Source officielle utilisée |
+|---|---|
+| [`INV_Deye_SUN_0820_Controls.csv`](../../production/Deye/SUN_0820_Controls/WebdynSunPM/INV_Deye_SUN_0820_Controls.csv) | [Sunspec-PICS-DEYE-SUN-0820.xlsx](./Sunspec-PICS-DEYE-SUN-0820.xlsx) |
+| [`INV_Deye_SUN_0820_SunSpec.csv`](../../production/Deye/SUN_0820_SunSpec/WebdynSunPM/INV_Deye_SUN_0820_SunSpec.csv) | [Sunspec-PICS-DEYE-SUN-0820.xlsx](./Sunspec-PICS-DEYE-SUN-0820.xlsx) |
+| [`OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv`](../../production/Deye/Sunspec-PICS-DEYE-SUN-0820/WebdynSunPM/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv) | [SUN 30-60K-G03 user manual.pdf](./SUN%2030-60K-G03%20user%20manual.pdf) |
+| [`OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv`](../../production/Deye/Sunspec-PICS-DEYE-SUN-0820/WebdynSunPM/OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv) | [Sunspec-PICS-DEYE-SUN-0820.xlsx](./Sunspec-PICS-DEYE-SUN-0820.xlsx) |

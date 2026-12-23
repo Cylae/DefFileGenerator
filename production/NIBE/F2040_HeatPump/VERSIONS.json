@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "NIBE",
+  "range": "F2040_HeatPump",
+  "updated_at": "2026-12-23T05:21:02+00:00",
+  "sources": [
+    {
+      "filename": "NIBE_Modbus_S_Series_M12676EN.pdf",
+      "size_bytes": 1165491,
+      "sha256": "132820fb83849019ecd60bca7bf5e9133de8cfb36ad0746a99c6356aeb22e650"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_NIBE_F2040_HeatPump_Generic.csv": {
+      "file": "WebdynSunPM/OTH_NIBE_F2040_HeatPump_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "fcb67060131df4b56deb1e62c8b29911c2abcd030c6712c663678b1809872344",
+      "size_bytes": 2898,
+      "register_count": 59,
+      "updated_at": "2026-12-23T05:21:02+00:00",
+      "sources": [
+        "NIBE_Modbus_S_Series_M12676EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "fcb67060131df4b56deb1e62c8b29911c2abcd030c6712c663678b1809872344",
+          "size_bytes": 2898,
+          "register_count": 59,
+          "updated_at": "2026-12-23T05:21:02+00:00",
+          "sources": [
+            "NIBE_Modbus_S_Series_M12676EN.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_NIBE_F2040_HeatPump_Generic.ini": {
+      "file": "WebdynSun/OTH_NIBE_F2040_HeatPump_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e0821e6dd64281c50afc3253a22154ced63dd3e8a63fe3a459e12c7f7a5cb83c",
+      "size_bytes": 4111,
+      "register_count": 59,
+      "updated_at": "2026-12-23T05:21:02+00:00",
+      "sources": [
+        "NIBE_Modbus_S_Series_M12676EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e0821e6dd64281c50afc3253a22154ced63dd3e8a63fe3a459e12c7f7a5cb83c",
+          "size_bytes": 4111,
+          "register_count": 59,
+          "updated_at": "2026-12-23T05:21:02+00:00",
+          "sources": [
+            "NIBE_Modbus_S_Series_M12676EN.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

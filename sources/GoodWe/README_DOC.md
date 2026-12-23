@@ -1,0 +1,47 @@
+# GoodWe — Documentation Sources & Traçabilité (`README_DOC.md`)
+
+Ce fichier recense toutes les documentations officielles archivées sous [`sources/GoodWe/`](./) et indique exactement quels fichiers de définition WebdynSunPM / WebdynSun ont été générés à partir de chaque source.
+
+- **Équipementier** : `GoodWe`
+- **Sources officielles archivées** : `14`
+- **Protocole standard** : Modbus RTU / TCP / SunSpec (FC 03, 06, 16)
+- **Paramètres série / réseau** : 9600 bps / TCP 502 | 8 data bits, None parity, 1 stop bit | 0-based / Register 0x0100.. / 0x8000.. | Word Order: Big-Endian
+- **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)
+- **Catalogue de production** : [`production/GoodWe/README_DOC.md`](../../production/GoodWe/README_DOC.md)
+
+---
+
+## 1. Sources archivées → Fichiers de définition créés
+
+| ID Source | Document source officiel | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
+|---|---|:---:|---:|:---:|---|
+| `SRC-GOO-001` | [20220125_SCB3000-IEC104 data list_20220223.xlsx](./20220125_SCB3000-IEC104%20data%20list_20220223.xlsx) | `XLSX` | 39.8 KiB | `2df72e8904e56c01...` | [`COM_GoodWe_SCB3000_Generic.csv`](../../production/GoodWe/SCB3000/WebdynSunPM/COM_GoodWe_SCB3000_Generic.csv) ([`.ini`](../../production/GoodWe/SCB3000/WebdynSun/COM_GoodWe_SCB3000_Generic.ini)) |
+| `SRC-GOO-002` | [EzLogger Pro RS485 104 Protocol Instruction.pdf](./EzLogger%20Pro%20RS485%20104%20Protocol%20Instruction.pdf) | `PDF` | 655.5 KiB | `28015e0f15531c4e...` | [`COM_GoodWe_EzLogger_Pro_Generic.csv`](../../production/GoodWe/EzLogger_Pro/WebdynSunPM/COM_GoodWe_EzLogger_Pro_Generic.csv) ([`.ini`](../../production/GoodWe/EzLogger_Pro/WebdynSun/COM_GoodWe_EzLogger_Pro_Generic.ini)) |
+| `SRC-GOO-003` | [Ezlogger MODBUS Interface Description 0306.pdf](./Ezlogger%20MODBUS%20Interface%20Description%200306.pdf) | `PDF` | 1253.2 KiB | `a43212a6265c8e3f...` | [`COM_GoodWe_EzLogger_Pro_Generic.csv`](../../production/GoodWe/EzLogger_Pro/WebdynSunPM/COM_GoodWe_EzLogger_Pro_Generic.csv) ([`.ini`](../../production/GoodWe/EzLogger_Pro/WebdynSun/COM_GoodWe_EzLogger_Pro_Generic.ini)) |
+| `SRC-GOO-004` | [Ezlogger3000 MODBUS Interface Description V1 (002)_old.pdf](./Ezlogger3000%20MODBUS%20Interface%20Description%20V1%20%28002%29_old.pdf) | `PDF` | 560.2 KiB | `28b8326439183f3c...` | [`COM_GoodWe_EzLogger_Pro_Generic.csv`](../../production/GoodWe/EzLogger_Pro/WebdynSunPM/COM_GoodWe_EzLogger_Pro_Generic.csv) ([`.ini`](../../production/GoodWe/EzLogger_Pro/WebdynSun/COM_GoodWe_EzLogger_Pro_Generic.ini)) |
+| `SRC-GOO-005` | [Ezlogger3000_Modbustcp_Ezlogger_MODBUS_Interface_Description.pdf](./Ezlogger3000_Modbustcp_Ezlogger_MODBUS_Interface_Description.pdf) | `PDF` | 1306.9 KiB | `dfc43ff9c13d9a99...` | [`COM_GoodWe_EzLogger_Pro_Generic.csv`](../../production/GoodWe/EzLogger_Pro/WebdynSunPM/COM_GoodWe_EzLogger_Pro_Generic.csv) ([`.ini`](../../production/GoodWe/EzLogger_Pro/WebdynSun/COM_GoodWe_EzLogger_Pro_Generic.ini)) |
+| `SRC-GOO-006` | [GOODWE_three_phase_grid-tied_inverter_PICS.xlsx](./GOODWE_three_phase_grid-tied_inverter_PICS.xlsx) | `XLSX` | 57.4 KiB | `4a83942ca18b183f...` | [`INV_GoodWe_ThreePhase_Controls.csv`](../../production/GoodWe/ThreePhase_Controls/WebdynSunPM/INV_GoodWe_ThreePhase_Controls.csv) ([`.ini`](../../production/GoodWe/ThreePhase_Controls/WebdynSun/INV_GoodWe_ThreePhase_Controls.ini))<br>[`INV_GoodWe_ThreePhase_Generic.csv`](../../production/GoodWe/ThreePhase/WebdynSunPM/INV_GoodWe_ThreePhase_Generic.csv) ([`.ini`](../../production/GoodWe/ThreePhase/WebdynSun/INV_GoodWe_ThreePhase_Generic.ini))<br>[`INV_GoodWe_ThreePhase_SunSpec.csv`](../../production/GoodWe/ThreePhase_SunSpec/WebdynSunPM/INV_GoodWe_ThreePhase_SunSpec.csv) ([`.ini`](../../production/GoodWe/ThreePhase_SunSpec/WebdynSun/INV_GoodWe_ThreePhase_SunSpec.ini)) |
+| `SRC-GOO-007` | [GW_Ezlogger Pro_User Manual-EN.pdf](./GW_Ezlogger%20Pro_User%20Manual-EN.pdf) | `PDF` | 2468.5 KiB | `3c55a5a4bc9901a1...` | [`COM_GoodWe_EzLogger_Pro_Generic.csv`](../../production/GoodWe/EzLogger_Pro/WebdynSunPM/COM_GoodWe_EzLogger_Pro_Generic.csv) ([`.ini`](../../production/GoodWe/EzLogger_Pro/WebdynSun/COM_GoodWe_EzLogger_Pro_Generic.ini)) |
+| `SRC-GOO-008` | [GoodWe grid-tied HT-series Modbus Protocol-customer version_V1.3.pdf](./GoodWe%20grid-tied%20HT-series%20Modbus%20Protocol-customer%20version_V1.3.pdf) | `PDF` | 1165.1 KiB | `f9ff45d92ff20def...` | *Référence constructeur* |
+| `SRC-GOO-009` | [GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Ver1.6.pdf](./GoodWe%20grid-tied%20MTG2SMTSDTG2MSDNSXS%20Series%20Modbus%20Protocol-Costomer%20Ver1.6.pdf) | `PDF` | 1265.0 KiB | `162292750f5e1c1b...` | *Référence constructeur* |
+| `SRC-GOO-010` | [GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Version_V1.1 230301 (5).pdf](./GoodWe%20grid-tied%20MTG2SMTSDTG2MSDNSXS%20Series%20Modbus%20Protocol-Costomer%20Version_V1.1%20230301%20%285%29.pdf) | `PDF` | 2839.4 KiB | `ba3540286013d581...` | *Référence constructeur* |
+| `SRC-GOO-011` | [GoodWe grid-tied SMT60K-G2 SMT80K  GT-series Modubus Protocol-customer version_V1.2_Malik Ding_20251013.pdf](./GoodWe%20grid-tied%20SMT60K-G2%20SMT80K%20%20GT-series%20Modubus%20Protocol-customer%20version_V1.2_Malik%20Ding_20251013.pdf) | `PDF` | 563.9 KiB | `895823e1dc7ec13a...` | [`INV_GoodWe_SMT50K_SMT60K_Generic.csv`](../../production/GoodWe/SMT50K_SMT60K/WebdynSunPM/INV_GoodWe_SMT50K_SMT60K_Generic.csv) ([`.ini`](../../production/GoodWe/SMT50K_SMT60K/WebdynSun/INV_GoodWe_SMT50K_SMT60K_Generic.ini)) |
+| `SRC-GOO-012` | [Modbus_Protocol_Hybrid_(ARM105)_V2.5_(ES,EM,SBP,BP).pdf](./Modbus_Protocol_Hybrid_%28ARM105%29_V2.5_%28ES%2CEM%2CSBP%2CBP%29.pdf) | `PDF` | 2230.6 KiB | `888b1547a59c9cf1...` | [`INV_GoodWe_ES-EM-SBP-BP_Generic.csv`](../../production/GoodWe/ES-EM-SBP-BP/WebdynSunPM/INV_GoodWe_ES-EM-SBP-BP_Generic.csv) ([`.ini`](../../production/GoodWe/ES-EM-SBP-BP/WebdynSun/INV_GoodWe_ES-EM-SBP-BP_Generic.ini)) |
+| `SRC-GOO-013` | [Modbus_Protocol_Hybrid_(ARM205)_V1.9(ET,EH,BT,BH,EHB,AES,ABP,BTC) 20210726.pdf](./Modbus_Protocol_Hybrid_%28ARM205%29_V1.9%28ET%2CEH%2CBT%2CBH%2CEHB%2CAES%2CABP%2CBTC%29%2020210726.pdf) | `PDF` | 763.3 KiB | `9d2e03a1cb44b6b6...` | *Référence constructeur* |
+| `SRC-GOO-014` | [on grid errormassage(SMT,MT G2,HT).xlsx](./on%20grid%20errormassage%28SMT%2CMT%20G2%2CHT%29.xlsx) | `XLSX` | 35.8 KiB | `720e9584f924302b...` | *Référence constructeur* |
+
+## 2. Index inverse : Fichier de définition → Source officielle
+
+| Fichier de définition | Source officielle utilisée |
+|---|---|
+| [`COM_GoodWe_EzLogger_Pro_Generic.csv`](../../production/GoodWe/EzLogger_Pro/WebdynSunPM/COM_GoodWe_EzLogger_Pro_Generic.csv) | [EzLogger Pro RS485 104 Protocol Instruction.pdf](./EzLogger%20Pro%20RS485%20104%20Protocol%20Instruction.pdf) |
+| [`COM_GoodWe_EzLogger_Pro_Generic.csv`](../../production/GoodWe/EzLogger_Pro/WebdynSunPM/COM_GoodWe_EzLogger_Pro_Generic.csv) | [Ezlogger MODBUS Interface Description 0306.pdf](./Ezlogger%20MODBUS%20Interface%20Description%200306.pdf) |
+| [`COM_GoodWe_EzLogger_Pro_Generic.csv`](../../production/GoodWe/EzLogger_Pro/WebdynSunPM/COM_GoodWe_EzLogger_Pro_Generic.csv) | [Ezlogger3000 MODBUS Interface Description V1 (002)_old.pdf](./Ezlogger3000%20MODBUS%20Interface%20Description%20V1%20%28002%29_old.pdf) |
+| [`COM_GoodWe_EzLogger_Pro_Generic.csv`](../../production/GoodWe/EzLogger_Pro/WebdynSunPM/COM_GoodWe_EzLogger_Pro_Generic.csv) | [Ezlogger3000_Modbustcp_Ezlogger_MODBUS_Interface_Description.pdf](./Ezlogger3000_Modbustcp_Ezlogger_MODBUS_Interface_Description.pdf) |
+| [`COM_GoodWe_EzLogger_Pro_Generic.csv`](../../production/GoodWe/EzLogger_Pro/WebdynSunPM/COM_GoodWe_EzLogger_Pro_Generic.csv) | [GW_Ezlogger Pro_User Manual-EN.pdf](./GW_Ezlogger%20Pro_User%20Manual-EN.pdf) |
+| [`COM_GoodWe_SCB3000_Generic.csv`](../../production/GoodWe/SCB3000/WebdynSunPM/COM_GoodWe_SCB3000_Generic.csv) | [20220125_SCB3000-IEC104 data list_20220223.xlsx](./20220125_SCB3000-IEC104%20data%20list_20220223.xlsx) |
+| [`INV_GoodWe_ES-EM-SBP-BP_Generic.csv`](../../production/GoodWe/ES-EM-SBP-BP/WebdynSunPM/INV_GoodWe_ES-EM-SBP-BP_Generic.csv) | [Modbus_Protocol_Hybrid_(ARM105)_V2.5_(ES,EM,SBP,BP).pdf](./Modbus_Protocol_Hybrid_%28ARM105%29_V2.5_%28ES%2CEM%2CSBP%2CBP%29.pdf) |
+| [`INV_GoodWe_SMT50K_SMT60K_Generic.csv`](../../production/GoodWe/SMT50K_SMT60K/WebdynSunPM/INV_GoodWe_SMT50K_SMT60K_Generic.csv) | [GoodWe grid-tied SMT60K-G2 SMT80K  GT-series Modubus Protocol-customer version_V1.2_Malik Ding_20251013.pdf](./GoodWe%20grid-tied%20SMT60K-G2%20SMT80K%20%20GT-series%20Modubus%20Protocol-customer%20version_V1.2_Malik%20Ding_20251013.pdf) |
+| [`INV_GoodWe_ThreePhase_Controls.csv`](../../production/GoodWe/ThreePhase_Controls/WebdynSunPM/INV_GoodWe_ThreePhase_Controls.csv) | [GOODWE_three_phase_grid-tied_inverter_PICS.xlsx](./GOODWE_three_phase_grid-tied_inverter_PICS.xlsx) |
+| [`INV_GoodWe_ThreePhase_Generic.csv`](../../production/GoodWe/ThreePhase/WebdynSunPM/INV_GoodWe_ThreePhase_Generic.csv) | [GOODWE_three_phase_grid-tied_inverter_PICS.xlsx](./GOODWE_three_phase_grid-tied_inverter_PICS.xlsx) |
+| [`INV_GoodWe_ThreePhase_SunSpec.csv`](../../production/GoodWe/ThreePhase_SunSpec/WebdynSunPM/INV_GoodWe_ThreePhase_SunSpec.csv) | [GOODWE_three_phase_grid-tied_inverter_PICS.xlsx](./GOODWE_three_phase_grid-tied_inverter_PICS.xlsx) |

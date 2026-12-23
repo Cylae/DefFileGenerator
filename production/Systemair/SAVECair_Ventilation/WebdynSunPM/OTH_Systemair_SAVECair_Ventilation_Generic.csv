@@ -1,0 +1,281 @@
+Modbus;Other;Systemair;SAVECair_Ventilation;;;;;;;
+1;3;1032;U16;;REG_DEMC_RH_SETTINGS_SP_SUMMER: SetpointsettingforRHdemandcontro;;1;0;;0
+2;3;1033;U16;;REG_DEMC_RH_SETTINGS_SP_WINTER: SetpointsettingforRHdemandcontro;;1;0;;0
+3;3;1042;U16;;REG_DEMC_CO2_SETTINGS_SP: SetpointsettingforCO2demandcontrol;;1;0;ppm;0
+4;3;1100;U16;;REG_USERMODE_HOLIDAY_TIME: ActivetimeforusermodeHoliday;;1;0;;0
+5;3;1101;U16;;REG_USERMODE_AWAY_TIME: ActivetimeforusermodeAway;;1;0;;0
+6;3;1102;U16;;REG_USERMODE_FIREPLACE_TIME: ActivetimeforusermodeFirePlace;;1;0;;0
+7;3;1103;U16;;REG_USERMODE_REFRESH_TIME: ActivetimeforusermodeRefresh;;1;0;;0
+8;3;1104;U16;;REG_USERMODE_CROWDED_TIME: ActivetimeforusermodeCrowded;;1;0;;0
+9;3;1130;U16;;REG_USERMODE_MANUAL_AIRFLOW_ LEVEL_SAF: FanspeedlevelformodeManu;;1;0;;0
+10;3;1161;U16;;REG_USERMODE_HMI_CHANGE_REQUEST: Changingofactiveusermode;;1;0;;0
+11;3;1251;U16;;REG_FAN_OUTDOOR_COMP_MAX_VALUE: Compensationvalueatlowesttempera;;1;0;;0
+12;3;1253;I16;;REG_FAN_OUTDOOR_COMP_MAX_TEMP: Temperatureatwhichhighestcompensa;;0.1;0;degC;0
+13;3;1273;U16;;REG_FAN_REGULATION_UNIT: Typeoffanspeedregulation.;;1;0;;0
+14;3;1352;U16;;REG_FAN_MANUAL_STOP_ALLOWED: 0:Manualstopnotallowed1:Manualstop;;1;0;;0
+15;3;2000;U16;;REG_TC_SP: Temperaturesetpointforthesupplyair temperature;;0.1;0;;0
+16;3;2012;U16;;REG_TC_CASCADE_SP: Setpointsettingforregulatingthesetpoint forth;;0.1;0;;0
+17;3;2020;U16;;REG_TC_CASCADE_SP_MIN: MinimumtemperaturesetpointfortheSATC;;0.1;0;;0
+18;3;2021;U16;;REG_TC_CASCADE_SP_MAX: MaximumtemperaturesetpointfortheSATC;;0.1;0;;0
+19;3;2030;U16;;REG_TC_CONTROL_MODE: 0:Supply1:Room2:Extract;;1;0;;0
+20;3;2112;U16;;REG_HEATER_CIRC_PUMP_START_T: Temperatureatwhichthepumpisstarted;;0.1;0;;0
+21;3;2121;U16;;REG_HEATER_CIRC_PUMP_STOP_DELAY: Extratimewhenstopconditionsfort;;1;0;;0
+22;3;2133;U16;;REG_HEAT_EXCHANGER_COOLING_ RECOVERY_ON_OFF: Enablingofcoolingre;;1;0;;0
+23;3;2162;U16;;REG_WARM_KEEPING_SET_PI_SP: SetpointvalueforthewarmkeepingPI reg;;0.1;0;;0
+24;3;2182;U16;;REG_FROST_PROTECTION_SET_PI_SP: Setpointvalueforthefrostprotecti;;0.1;0;;0
+25;3;2202;U16;;REG_ROTOR_RH_TRANSFER_CTRL_SETPOINT: SetpointsettingforRHtransfe;;1;0;;0
+26;3;2314;U16;;REG_COOLER_RECOVERY_LIMIT_T: TemperaturedifferencebetweenEATand;;0.1;0;;0
+27;3;2315;U16;;REG_COOLER_OAT_INTERLOCK_T: Temperatureatwhichcoolingisinterlock;;0.1;0;;0
+28;3;2316;U16;;REG_COOLER_CIRC_PUMP_STOP_DELAY: Extratimewhenstopconditionsfort;;1;0;;0
+29;3;2402;I16;;REG_EXTRA_CONTROLLER_SET_PI_SETPOINT: Setpointvaluefortheextraco;;0.1;0;;0
+30;3;2403;U16;;REG_EXTRA_CONTROLLER_CIRC_PUMP_ START_T: Starttemperatureforcirc;;0.1;0;;0
+31;3;2404;U16;;REG_EXTRA_CONTROLLER_CIRC_PUMP_ STOP_DELAY: Temperatureatwhichth;;1;0;;0
+32;3;2450;U16;;REG_CHANGE_OVER_CIRC_PUMP_START_T: Starttemperatureforcirculatio;;1;0;;0
+33;3;2451;U16;;REG_CHANGE_OVER_CIRC_PUMP_STOP_ DELAY: Temperatureatwhichthepump;;1;0;;0
+34;3;2503;U16;;REG_ECO_T_Y1_OFFSET: TemperatureoffsetforheatingduringEco mode;;0.1;0;;0
+35;3;2504;U16;;REG_ECO_MODE_ON_OFF: Enablingofecomode;;1;0;;0
+36;3;4100;U16;;REG_FREE_COOLING_ON_OFF: Indicatesiffreecoolingisenabled;;1;0;;0
+37;3;5000;I16;;REG_WS_T_OFFSET_ACTIVE: Temperatureoffsetduringactiveweek schedu;;0.1;0;;0
+38;3;5001;I16;;REG_WS_T_OFFSET_INACTIVE: Temperatureoffsetduringinactiveweek sc;;0.1;0;;0
+39;3;5002;U16;;REG_WS_DAY1_PRD1_START_H: Monday,Period1,start;;1;0;;0
+40;3;5003;U16;;REG_WS_DAY1_PRD1_START_M;;1;0;;0
+41;3;5004;U16;;REG_WS_DAY1_PRD1_END_H: Monday,Period1,end;;1;0;;0
+42;3;5005;U16;;REG_WS_DAY1_PRD1_END_M;;1;0;;0
+43;3;5006;U16;;REG_WS_DAY1_PRD2_START_H: Monday,Period2,start;;1;0;;0
+44;3;5007;U16;;REG_WS_DAY1_PRD2_START_M;;1;0;;0
+45;3;5008;U16;;REG_WS_DAY1_PRD2_END_H: Monday,Period2,end;;1;0;;0
+46;3;5009;U16;;REG_WS_DAY1_PRD2_END_M;;1;0;;0
+47;3;5010;U16;;REG_WS_DAY2_PRD1_START_H: Tuesday,Period1,start;;1;0;;0
+48;3;5011;U16;;REG_WS_DAY2_PRD1_START_M;;1;0;;0
+49;3;5012;U16;;REG_WS_DAY2_PRD1_END_H: Tuesday,Period1,end;;1;0;;0
+50;3;5013;U16;;REG_WS_DAY2_PRD1_END_M;;1;0;;0
+51;3;5014;U16;;REG_WS_DAY2_PRD2_START_H: Tuesday,Period2,start;;1;0;;0
+52;3;5015;U16;;REG_WS_DAY2_PRD2_START_M;;1;0;;0
+53;3;5016;U16;;REG_WS_DAY2_PRD2_END_H: Tuesday,Period2,end;;1;0;;0
+54;3;5017;U16;;REG_WS_DAY2_PRD2_END_M;;1;0;;0
+55;3;5018;U16;;REG_WS_DAY3_PRD1_START_H: Wednesday,Period1,start;;1;0;;0
+56;3;5019;U16;;REG_WS_DAY3_PRD1_START_M;;1;0;;0
+57;3;5020;U16;;REG_WS_DAY3_PRD1_END_H: Wednesday,Period1,end;;1;0;;0
+58;3;5021;U16;;REG_WS_DAY3_PRD1_END_M;;1;0;;0
+59;3;5022;U16;;REG_WS_DAY3_PRD2_START_H: Wednesday,Period2,start;;1;0;;0
+60;3;5023;U16;;REG_WS_DAY3_PRD2_START_M;;1;0;;0
+61;3;5024;U16;;REG_WS_DAY3_PRD2_END_H: Wednesday,Period2,end;;1;0;;0
+62;3;5025;U16;;REG_WS_DAY3_PRD2_END_M;;1;0;;0
+63;3;5026;U16;;REG_WS_DAY4_PRD1_START_H: Thursday,Period1,start;;1;0;;0
+64;3;5027;U16;;REG_WS_DAY4_PRD1_START_M;;1;0;;0
+65;3;5028;U16;;REG_WS_DAY4_PRD1_END_H: Thursday,Period1,end;;1;0;;0
+66;3;5029;U16;;REG_WS_DAY4_PRD1_END_M;;1;0;;0
+67;3;5030;U16;;REG_WS_DAY4_PRD2_START_H: Thursday,Period2,start;;1;0;;0
+68;3;5031;U16;;REG_WS_DAY4_PRD2_START_M;;1;0;;0
+69;3;5032;U16;;REG_WS_DAY4_PRD2_END_H: Thursday,Period2,end;;1;0;;0
+70;3;5033;U16;;REG_WS_DAY4_PRD2_END_M;;1;0;;0
+71;3;5034;U16;;REG_WS_DAY5_PRD1_START_H: Friday,Period1,start;;1;0;;0
+72;3;5035;U16;;REG_WS_DAY5_PRD1_START_M;;1;0;;0
+73;3;5036;U16;;REG_WS_DAY5_PRD1_END_H: Friday,Period1,end;;1;0;;0
+74;3;5037;U16;;REG_WS_DAY5_PRD1_END_M;;1;0;;0
+75;3;5038;U16;;REG_WS_DAY5_PRD2_START_H: Friday,Period2,start;;1;0;;0
+76;3;5039;U16;;REG_WS_DAY5_PRD2_START_M;;1;0;;0
+77;3;5040;U16;;REG_WS_DAY5_PRD2_END_H: Friday,Period2,end;;1;0;;0
+78;3;5041;U16;;REG_WS_DAY5_PRD2_END_M;;1;0;;0
+79;3;5042;U16;;REG_WS_DAY6_PRD1_START_H: Saturday,Period1,start;;1;0;;0
+80;3;5043;U16;;REG_WS_DAY6_PRD1_START_M;;1;0;;0
+81;3;5044;U16;;REG_WS_DAY6_PRD1_END_H: Saturday,Period1,end;;1;0;;0
+82;3;5045;U16;;REG_WS_DAY6_PRD1_END_M;;1;0;;0
+83;3;5046;U16;;REG_WS_DAY6_PRD2_START_H: Saturday,Period2,start;;1;0;;0
+84;3;5047;U16;;REG_WS_DAY6_PRD2_START_M;;1;0;;0
+85;3;5048;U16;;REG_WS_DAY6_PRD2_END_H: Saturday,Period2,end;;1;0;;0
+86;3;5049;U16;;REG_WS_DAY6_PRD2_END_M;;1;0;;0
+87;3;5050;U16;;REG_WS_DAY7_PRD1_START_H: Sunday,Period1,start;;1;0;;0
+88;3;5051;U16;;REG_WS_DAY7_PRD1_START_M;;1;0;;0
+89;3;5052;U16;;REG_WS_DAY7_PRD1_END_H: Sunday,Period1,end;;1;0;;0
+90;3;5053;U16;;REG_WS_DAY7_PRD1_END_M;;1;0;;0
+91;3;5054;U16;;REG_WS_DAY7_PRD2_START_H: Sunday,Period2,start;;1;0;;0
+92;3;5055;U16;;REG_WS_DAY7_PRD2_START_M;;1;0;;0
+93;3;5056;U16;;REG_WS_DAY7_PRD2_END_H: Sunday,Period2,end;;1;0;;0
+94;3;5057;U16;;REG_WS_DAY7_PRD2_END_M;;1;0;;0
+95;3;5059;U16;;REG_WS_FAN_LEVEL_SCHEDULED: FanspeedlevelsforSAFandEAFduring act;;1;0;;0
+96;3;5060;U16;;REG_WS_FAN_LEVEL_UNSCHEDULED: FanspeedlevelsforSAFandEAFduring i;;1;0;;0
+97;3;5062;U16;;REG_WS_ON_OFF: Notused;;1;0;;0
+98;3;5100;U16;;REG_WS_DAY1_PRD1_ENABLED: Flagindicatingifthisperiodisenabled.;;1;0;;0
+99;3;5101;U16;;REG_WS_DAY1_PRD2_ENABLED: Flagindicatingifthisperiodisenabled.;;1;0;;0
+100;3;5102;U16;;REG_WS_DAY2_PRD1_ENABLED: Flagindicatingifthisperiodisenabled.;;1;0;;0
+101;3;5103;U16;;REG_WS_DAY2_PRD2_ENABLED: Flagindicatingifthisperiodisenabled.;;1;0;;0
+102;3;5104;U16;;REG_WS_DAY3_PRD1_ENABLED: Flagindicatingifthisperiodisenabled.;;1;0;;0
+103;3;5105;U16;;REG_WS_DAY3_PRD2_ENABLED: Flagindicatingifthisperiodisenabled.;;1;0;;0
+104;3;5106;U16;;REG_WS_DAY4_PRD1_ENABLED: Flagindicatingifthisperiodisenabled.;;1;0;;0
+105;3;5107;U16;;REG_WS_DAY4_PRD2_ENABLED: Flagindicatingifthisperiodisenabled.;;1;0;;0
+106;3;5108;U16;;REG_WS_DAY5_PRD1_ENABLED: Flagindicatingifthisperiodisenabled.;;1;0;;0
+107;3;5109;U16;;REG_WS_DAY5_PRD2_ENABLED: Flagindicatingifthisperiodisenabled.;;1;0;;0
+108;3;5110;U16;;REG_WS_DAY6_PRD1_ENABLED: Flagindicatingifthisperiodisenabled.;;1;0;;0
+109;3;5111;U16;;REG_WS_DAY6_PRD2_ENABLED: Flagindicatingifthisperiodisenabled.;;1;0;;0
+110;3;5112;U16;;REG_WS_DAY7_PRD1_ENABLED: Flagindicatingifthisperiodisenabled.;;1;0;;0
+111;3;5113;U16;;REG_WS_DAY7_PRD2_ENABLED: Flagindicatingifthisperiodisenabled.;;1;0;;0
+112;3;6000;U16;;REG_TIME_YEAR: Currenttime;;1;0;;0
+113;3;6001;U16;;REG_TIME_MONTH: Currenttime;;1;0;;0
+114;3;6002;U16;;REG_TIME_DAY: Currenttime;;1;0;;0
+115;3;6003;U16;;REG_TIME_HOUR: Currenttime;;1;0;;0
+116;3;6004;U16;;REG_TIME_MINUTE: Currenttime;;1;0;;0
+117;3;6005;U16;;REG_TIME_SECOND: Currenttime;;1;0;;0
+118;3;6006;U16;;REG_TIME_AUTO_SUM_WIN: FlagindicatingifDSTisenabled;;1;0;;0
+119;3;6007;U16;;REG_HOUR_FORMAT: IndicatiesthepresentationoftimeintheHMI;;1;0;;0
+120;3;7000;U16;;REG_FILTER_PERIOD: Filterreplacementtimeinmonths;;1;0;;0
+121;3;7001;U16;;REG_FILTER_REPLACEMENT_TIME_L: Timestampoflatestfilterreplcement;;1;0;;0
+122;3;7002;U16;;REG_FILTER_REPLACEMENT_TIME_H: Timestampoflatestfilterreplcement;;1;0;;0
+123;3;12112;U16;;REG_SENSOR_MODBUS_CO2;;1;0;ppm;0
+124;3;12113;U16;;REG_SENSOR_MODBUS_RHS;;1;0;%;0
+125;3;15002;U16;;REG_ALARM_SAF_CTRL_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+126;3;15009;U16;;REG_ALARM_EAF_CTRL_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+127;3;15016;U16;;REG_ALARM_FROST_PROT_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+128;3;15023;U16;;REG_ALARM_DEFROSTING_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+129;3;15030;U16;;REG_ALARM_SAF_RPM_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+130;3;15037;U16;;REG_ALARM_EAF_RPM_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+131;3;15058;U16;;REG_ALARM_FPT_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+132;3;15065;U16;;REG_ALARM_OAT_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+133;3;15072;U16;;REG_ALARM_SAT_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+134;3;15079;U16;;REG_ALARM_RAT_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+135;3;15086;U16;;REG_ALARM_EAT_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+136;3;15093;U16;;REG_ALARM_ECT_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+137;3;15100;U16;;REG_ALARM_EFT_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+138;3;15107;U16;;REG_ALARM_OHT_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+139;3;15114;U16;;REG_ALARM_EMT_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+140;3;15121;U16;;REG_ALARM_RGS_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+141;3;15128;U16;;REG_ALARM_BYS_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+142;3;15135;U16;;REG_ALARM_SECONDARY_AIR_CLEAR_ ALARM: Signaltoclearthealarm;;1;0;;0
+143;3;15142;U16;;REG_ALARM_FILTER_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+144;3;15149;U16;;REG_ALARM_EXTRA_CONTROLLER_CLEAR_ ALARM: Signaltoclearthealarm;;1;0;;0
+145;3;15156;U16;;REG_ALARM_EXTERNAL_STOP_CLEAR_ ALARM: Signaltoclearthealarm;;1;0;;0
+146;3;15163;U16;;REG_ALARM_RH_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+147;3;15170;U16;;REG_ALARM_CO2_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+148;3;15177;U16;;REG_ALARM_LOW_SAT_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+149;3;15502;U16;;REG_ALARM_MANUAL_OVERRIDE_ OUTPUTS_CLEAR_ALARM: Signaltoclearthe;;1;0;;0
+150;3;15509;U16;;REG_ALARM_PDM_RHS_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+151;3;15516;U16;;REG_ALARM_PDM_EAT_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+152;3;15523;U16;;REG_ALARM_MANUAL_FAN_STOP_CLEAR_ ALARM: Signaltoclearthealarm;;1;0;;0
+153;3;15530;U16;;REG_ALARM_OVERHEAT_TEMPERATURE_ CLEAR_ALARM: Signaltocleartheala;;1;0;degC;0
+154;3;15537;U16;;REG_ALARM_FIRE_ALARM_CLEAR_ALARM: Signaltoclearthealarm;;1;0;;0
+155;4;1000;U16;;REG_DEMC_RH_HIGHEST: HighestvalueofallvalidRHsensors;;1;0;%;0
+156;4;1001;U16;;REG_DEMC_CO2_HIGHEST: HighestvalueofallvalidCO2sensors;;1;0;ppm;0
+157;4;1002;U16;;REG_DEMC_FAN_SPEED: FanspeeddesiredbyDemandcontrol;;1;0;;0
+158;4;1003;U16;;REG_DEMC_ACTIVE_CONTROLLER: RHorCO2usedfordemandcontrol;;1;0;;0
+159;4;1038;U16;;REG_SUMMER_WINTER: Indicationofwhichseasonisactive, dependingonO;;1;0;;0
+160;4;1110;U16;;REG_USERMODE_REMAINING_TIME_L: RemainingtimeforthestateHoliday/A;;1;0;;0
+161;4;1122;U16;;REG_IAQ_LEVEL: DeterminesIAQlevelindoors;;1;0;;0
+162;4;1200;U16;;REG_SPEED_MANUAL_SAF: SAFspeedvalueforusermodeManual;;1;0;;0
+163;4;1201;U16;;REG_SPEED_MANUAL_EAF: EAFspeedvalueforusermodeManual;;1;0;;0
+164;4;1202;U16;;REG_SPEED_AUTO_SAF: SAFspeedvalueforusermodeAuto;;1;0;;0
+165;4;1203;U16;;REG_SPEED_AUTO_EAF: EAFspeedvalueforusermodeAuto;;1;0;;0
+166;4;1204;U16;;REG_SPEED_CROWDED_SAF: SAFspeedvalueforusermodeCrowded;;1;0;;0
+167;4;1205;U16;;REG_SPEED_CROWDED_EAF: EAFspeedvalueforusermodeCrowded;;1;0;;0
+168;4;1206;U16;;REG_SPEED_REFRESH_SAF: SAFspeedvalueforusermodeRefersh;;1;0;;0
+169;4;1207;U16;;REG_SPEED_REFRESH_EAF: EAFspeedvalueforusermodeRefresh;;1;0;;0
+170;4;1208;U16;;REG_SPEED_FIREPLACE_SAF: SAFspeedvalueforusermodeFirePlace;;1;0;;0
+171;4;1209;U16;;REG_SPEED_FIREPLACE_EAF: EAFspeedvalueforusermodeFirePlace;;1;0;;0
+172;4;1210;U16;;REG_SPEED_AWAY_SAF: SAFspeedvalueforusermodeAway;;1;0;;0
+173;4;1211;U16;;REG_SPEED_AWAY_EAF: EAFspeedvalueforusermodeAway;;1;0;;0
+174;4;1212;U16;;REG_SPEED_HOLIDAY_SAF: SAFspeedvalueforusermodeHoliday;;1;0;;0
+175;4;1213;U16;;REG_SPEED_HOLIDAY_EAF: EAFspeedvalueforusermodeHoliday;;1;0;;0
+176;4;1214;U16;;REG_SPEED_COOKERHOOD_SAF: SAFspeedvalueformodeCookerHood;;1;0;;0
+177;4;1215;U16;;REG_SPEED_COOKERHOOD_EAF: EAFspeedvalueformodeCookerHood;;1;0;;0
+178;4;1216;U16;;REG_SPEED_VACUUMCLEANER_SAF: SAFspeedvalueformodeVacuumCleaner;;1;0;;0
+179;4;1217;U16;;REG_SPEED_VACUUMCLEANER_EAF: EAFspeedvalueformodeVacuumCleaner;;1;0;;0
+180;4;1218;U16;;REG_SPEED_LOW_SPEED_SAF: SAFspeedvalueforlowfanspeed;;1;0;;0
+181;4;1219;U16;;REG_SPEED_LOW_SPEED_EAF: EAFspeedvalueforlowfanspeed;;1;0;;0
+182;4;1230;U16;;REG_SPEED_FOR_USER_MODE_SAF: SAFspeedvaluefortheactiveusermode;;1;0;;0
+183;4;1231;U16;;REG_SPEED_FOR_USER_MODE_EAF: EAFspeedvaluefortheactiveusermode;;1;0;;0
+184;4;1254;U16;;REG_FAN_OUTDOOR_COMP_RESULT;;1;0;;0
+185;4;1353;U16;;REG_SPEED_ELECTRICAL_HEATER_HOT: Indicatesiftheelectricalheateri;;1;0;;0
+186;4;1354;U16;;REG_SAF_STOPPED: IndicatesifthecontrolsignaltotheSAFis0;;1;0;;0
+187;4;1355;U16;;REG_EAF_STOPPED: IndicatesifthecontrolsignaltotheEAFis0;;1;0;;0
+188;4;1356;U16;;REG_SPEED_ELECTRICAL_HEATER_HOT_ COUNTER: Indicatesifthecontrols;;1;0;;0
+189;4;2100;U16;;REG_INPUT_EXTERNAL_CTRL_SAF: ValuefromExternalControllerInput,SA;;1;0;;0
+190;4;2101;U16;;REG_INPUT_EXTERNAL_CTRL_EAF: ValuefromExternalControllerInput,EA;;1;0;;0
+191;4;2140;U16;;REG_HEAT_EXCHANGER_FROM_SATC: Heatexchangersignal;;1;0;;0
+192;4;2210;U16;;REG_ROTOR_EA_SPEC_HUMIDITY: CalculatedspecifichumidityoftheExtra;;1;0;;0
+193;4;2211;U16;;REG_ROTOR_OA_SPEC_HUMIDITY: CalculatedspecifichumidityoftheOutdo;;1;0;;0
+194;4;2212;U16;;REG_ROTOR_EA_SPEC_HUMIDITY_SETPOINT: Calculatedspecifichumidityo;;1;0;;0
+195;4;2317;U16;;REG_COOLER_CIRC_PUMP_COUNTER;;1;0;;0
+196;4;2418;U16;;REG_EXTRA_CONTROLLER_CIRC_PUMP_ COUNTER;;1;0;;0
+197;4;2452;U16;;REG_CHANGE_OVER_CIRC_PUMP_COUNTER;;1;0;;0
+198;4;4110;U16;;REG_FREE_COOLING_ACTIVE: Indicatesiffreecoolingisbeingperformed;;1;0;;0
+199;4;7004;U16;;REG_FILTER_REMAINING_TIME_L: Remainingfiltertimeinseconds,lower1;;1;0;;0
+200;4;7005;U16;;REG_FILTER_REMAINING_TIME_H: Remainingfiltertimeinseconds,higher;;1;0;;0
+201;4;12100;I16;;REG_SENSOR_FPT: FrostProtectionTemperaturesensor;;0.1;0;degC;0
+202;4;12101;I16;;REG_SENSOR_OAT: OutdoorAirTemperaturesensor;TEMP_AMB;0.1;0;degC;0
+203;4;12102;I16;;REG_SENSOR_SAT: SupplyAirTemperaturesensor;;0.1;0;degC;0
+204;4;12103;I16;;REG_SENSOR_RAT: RoomAirTemperaturesensor;;0.1;0;degC;0
+205;4;12104;I16;;REG_SENSOR_EAT: ExtractAirTemperaturesensor;;0.1;0;degC;0
+206;4;12105;I16;;REG_SENSOR_ECT: ExtraControllerTemperaturesensor;;0.1;0;degC;0
+207;4;12106;I16;;REG_SENSOR_EFT: Efficiencytemperaturesensor;;0.1;0;degC;0
+208;4;12107;I16;;REG_SENSOR_OHT: OverHeatTemperaturesensor;;0.1;0;degC;0
+209;4;12108;U16;;REG_SENSOR_RHS: RelativeHumiditySensor;;1;0;%;0
+210;4;12109;U16;;REG_SENSOR_BYS: Bypassdamperinput;;1;0;;0
+211;4;12110;U16;;REG_SENSOR_EMT: Emergencythermostatinput;;1;0;;0
+212;4;12111;U16;;REG_SENSOR_RGS: RotatingguardSensorinput;;1;0;;0
+213;4;12114;U16;;REG_SENSOR_CO2S;;1;0;ppm;0
+214;4;12135;U16;;REG_SENSOR_RHS_PDM: PDMRHSsensorvalue.;;1;0;;0
+215;4;12150;U16;;REG_SENSOR_CO2S_1;;1;0;ppm;0
+216;4;12151;U16;;REG_SENSOR_CO2S_2;;1;0;ppm;0
+217;4;12152;U16;;REG_SENSOR_CO2S_3;;1;0;ppm;0
+218;4;12153;U16;;REG_SENSOR_CO2S_4;;1;0;ppm;0
+219;4;12154;U16;;REG_SENSOR_CO2S_5;;1;0;ppm;0
+220;4;12160;U16;;REG_SENSOR_RHS_1;;1;0;;0
+221;4;12161;U16;;REG_SENSOR_RHS_2;;1;0;;0
+222;4;12162;U16;;REG_SENSOR_RHS_3;;1;0;;0
+223;4;12163;U16;;REG_SENSOR_RHS_4;;1;0;;0
+224;4;12164;U16;;REG_SENSOR_RHS_5;;1;0;;0
+225;4;12200;U16;;REG_SENSOR_P_SAF;;1;0;;0
+226;4;12201;U16;;REG_SENSOR_P_EAF;;1;0;;0
+227;4;12202;U16;;REG_SENSOR_FLOW_SAF;;1;0;;0
+228;4;12203;U16;;REG_SENSOR_FLOW_EAF;;1;0;;0
+229;4;12300;U16;;REG_SENSOR_DI_AWAY: Awayinputsvalue;;1;0;;0
+230;4;12301;U16;;REG_SENSOR_DI_HOLIDAY: Holidayinputvalue;;1;0;;0
+231;4;12302;U16;;REG_SENSOR_DI_FIREPLACE: FirePlaceinputvalue;;1;0;;0
+232;4;12303;U16;;REG_SENSOR_DI_REHRESH: Refreshinputvalue;;1;0;;0
+233;4;12304;U16;;REG_SENSOR_DI_CROWDED: Crowdedinputvalue;;1;0;;0
+234;4;12305;U16;;REG_SENSOR_DI_COOKERHOOD: CookerHoodinputvalue;;1;0;;0
+235;4;12306;U16;;REG_SENSOR_DI_VACUUMCLEANER: VacuumCleanerinputvalue;;1;0;;0
+236;4;12307;U16;;REG_SENSOR_DI_EXTERNAL_STOP: ExternalStopinputvalue;;1;0;;0
+237;4;12308;U16;;REG_SENSOR_DI_LOAD_DETECTED: LoadDetectedinputvalue;;1;0;;0
+238;4;12309;U16;;REG_SENSOR_DI_EXTRA_CONTROLLER_EMT: ExtraControllerEmergencyTher;;1;0;;0
+239;4;12310;U16;;REG_SENSOR_DI_FIRE_ALARM: FireAlarminputvalue;;1;0;;0
+240;4;12311;U16;;REG_SENSOR_DI_CHANGE_OVER_FEEDBACK;;1;0;;0
+241;4;12400;U16;;REG_SENSOR_RPM_SAF: SAFrpmvalue;;1;0;;0
+242;4;12401;U16;;REG_SENSOR_RPM_EAF: EAFrpmvalue;;1;0;;0
+243;4;12543;U16;;REG_SENSOR_PDM_EAT_VALUE: PDMEATvalue;;0.1;0;;0
+244;4;14000;U16;;REG_OUTPUT_SAF: SAFfanspeed;;1;0;;0
+245;4;14001;U16;;REG_OUTPUT_EAF: EAFfanspeed;;1;0;;0
+246;4;14002;U16;;REG_OUTPUT_ALARM: 0:Outputnotactive1:Outputactive;;1;0;;0
+247;4;14003;U16;;REG_OUTPUT_OUTDOOR_EXTRACT_DAMPER;;1;0;;0
+248;4;14100;U16;;REG_OUTPUT_Y1_ANALOG: Y1Heatinganalogoutput;;1;0;;0
+249;4;14101;U16;;REG_OUTPUT_Y1_DIGITAL: 0:Outputnotactive1:Outputactive;;1;0;;0
+250;4;14380;U16;;REG_OUTPUT_TRIAC;;1;0;;0
+251;4;15001;U16;;REG_ALARM_SAF_CTRL_ALARM: Alarmactive/inactive;;1;0;;0
+252;4;15008;U16;;REG_ALARM_EAF_CTRL_ALARM: Alarmactive/inactive;;1;0;;0
+253;4;15015;U16;;REG_ALARM_FROST_PROT_ALARM: Alarmactive/inactive;;1;0;;0
+254;4;15022;U16;;REG_ALARM_DEFROSTING_ALARM: Alarmactive/inactive;;1;0;;0
+255;4;15029;U16;;REG_ALARM_SAF_RPM_ALARM: Alarmactive/inactive;;1;0;;0
+256;4;15036;U16;;REG_ALARM_EAF_RPM_ALARM: Alarmactive/inactive;;1;0;;0
+257;4;15057;U16;;REG_ALARM_FPT_ALARM: Alarmactive/inactive;;1;0;;0
+258;4;15064;U16;;REG_ALARM_OAT_ALARM: Alarmactive/inactive;;1;0;;0
+259;4;15071;U16;;REG_ALARM_SAT_ALARM: Alarmactive/inactive;;1;0;;0
+260;4;15078;U16;;REG_ALARM_RAT_ALARM: Alarmactive/inactive;;1;0;;0
+261;4;15085;U16;;REG_ALARM_EAT_ALARM: Alarmactive/inactive;;1;0;;0
+262;4;15092;U16;;REG_ALARM_ECT_ALARM: Alarmactive/inactive;;1;0;;0
+263;4;15099;U16;;REG_ALARM_EFT_ALARM: Alarmactive/inactive;;1;0;;0
+264;4;15106;U16;;REG_ALARM_OHT_ALARM: Alarmactive/inactive;;1;0;;0
+265;4;15113;U16;;REG_ALARM_EMT_ALARM: Alarmactive/inactive;;1;0;;0
+266;4;15120;U16;;REG_ALARM_RGS_ALARM: Alarmactive/inactive;;1;0;;0
+267;4;15127;U16;;REG_ALARM_BYS_ALARM: Alarmactive/inactive;;1;0;;0
+268;4;15134;U16;;REG_ALARM_SECONDARY_AIR_ALARM: Alarmactive/inactive;;1;0;;0
+269;4;15141;U16;;REG_ALARM_FILTER_ALARM: Alarmactive/inactive;;1;0;;0
+270;4;15148;U16;;REG_ALARM_EXTRA_CONTROLLER_ALARM: Alarmactive/inactive;;1;0;;0
+271;4;15155;U16;;REG_ALARM_EXTERNAL_STOP_ALARM: Alarmactive/inactive;;1;0;;0
+272;4;15162;U16;;REG_ALARM_RH_ALARM: Alarmactive/inactive;;1;0;;0
+273;4;15169;U16;;REG_ALARM_CO2_ALARM: Alarmactive/inactive;;1;0;;0
+274;4;15176;U16;;REG_ALARM_LOW_SAT_ALARM: Alarmactive/inactive;;1;0;;0
+275;4;15501;U16;;REG_ALARM_MANUAL_OVERRIDE_ OUTPUTS_ALARM: Alarmactive/inactive;;1;0;;0
+276;4;15508;U16;;REG_ALARM_PDM_RHS_ALARM: Alarmactive/inactive;;1;0;;0
+277;4;15515;U16;;REG_ALARM_PDM_EAT_ALARM: Alarmactive/inactive;;1;0;;0
+278;4;15522;U16;;REG_ALARM_MANUAL_FAN_STOP_ALARM: Alarmactive/inactive;;1;0;;0
+279;4;15529;U16;;REG_ALARM_OVERHEAT_TEMPERATURE_ ALARM: Alarmactive/inactive;;1;0;degC;0
+280;4;15536;U16;;REG_ALARM_FIRE_ALARM_ALARM: Alarmactive/inactive;;1;0;;0

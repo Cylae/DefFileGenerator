@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "EE_Elektronik",
+  "range": "EE210_Float32",
+  "updated_at": "2026-12-23T05:21:05+00:00",
+  "sources": [
+    {
+      "filename": "EE210_User_Manual.pdf",
+      "size_bytes": 3902310,
+      "sha256": "8a8a48229ebf53ba5e3c441c758e0181311069384e8e102c067314a180f9f8ce"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_EE_Elektronik_EE210_Float32_Generic.csv": {
+      "file": "WebdynSunPM/SEN_EE_Elektronik_EE210_Float32_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "ddc238de6f9d777524688374e384bc54aac544002af5522f1c1d451413ce0d16",
+      "size_bytes": 501,
+      "register_count": 9,
+      "updated_at": "2026-12-23T05:21:05+00:00",
+      "sources": [
+        "EE210_User_Manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ddc238de6f9d777524688374e384bc54aac544002af5522f1c1d451413ce0d16",
+          "size_bytes": 501,
+          "register_count": 9,
+          "updated_at": "2026-12-23T05:21:05+00:00",
+          "sources": [
+            "EE210_User_Manual.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_EE_Elektronik_EE210_Float32_Generic.ini": {
+      "file": "WebdynSun/SEN_EE_Elektronik_EE210_Float32_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a9c58309d454b4409f8ce1f5036b26fcaef6684ce01e78737a5ed0e0653d0605",
+      "size_bytes": 729,
+      "register_count": 9,
+      "updated_at": "2026-12-23T05:21:05+00:00",
+      "sources": [
+        "EE210_User_Manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a9c58309d454b4409f8ce1f5036b26fcaef6684ce01e78737a5ed0e0653d0605",
+          "size_bytes": 729,
+          "register_count": 9,
+          "updated_at": "2026-12-23T05:21:05+00:00",
+          "sources": [
+            "EE210_User_Manual.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

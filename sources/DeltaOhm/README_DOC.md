@@ -1,0 +1,24 @@
+# DeltaOhm — Documentation Sources & Traçabilité (`README_DOC.md`)
+
+Ce fichier recense toutes les documentations officielles archivées sous [`sources/DeltaOhm/`](./) et indique exactement quels fichiers de définition WebdynSunPM / WebdynSun ont été générés à partir de chaque source.
+
+- **Équipementier** : `DeltaOhm`
+- **Sources officielles archivées** : `1`
+- **Protocole standard** : Modbus RTU / TCP
+- **Paramètres série / réseau** : 9600 bps | 8 data bits, None parity, 1 stop bit | 0-based / 1-based | Word Order: Big-Endian
+- **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)
+- **Catalogue de production** : [`production/DeltaOhm/README_DOC.md`](../../production/DeltaOhm/README_DOC.md)
+
+---
+
+## 1. Sources archivées → Fichiers de définition créés
+
+| ID Source | Document source officiel | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
+|---|---|:---:|---:|:---:|---|
+| `SRC-DEL-012` | [DeltaOHM_HD52.3D_manual_ENG.pdf](./DeltaOHM_HD52.3D_manual_ENG.pdf) | `PDF` | 63.1 KiB | `e01b120ab01e94ea...` | [`SEN_DeltaOhm_HD523D_Generic.csv`](../../production/DeltaOhm/HD523D/WebdynSunPM/SEN_DeltaOhm_HD523D_Generic.csv) ([`.ini`](../../production/DeltaOhm/HD523D/WebdynSun/SEN_DeltaOhm_HD523D_Generic.ini)) |
+
+## 2. Index inverse : Fichier de définition → Source officielle
+
+| Fichier de définition | Source officielle utilisée |
+|---|---|
+| [`SEN_DeltaOhm_HD523D_Generic.csv`](../../production/DeltaOhm/HD523D/WebdynSunPM/SEN_DeltaOhm_HD523D_Generic.csv) | [DeltaOHM_HD52.3D_manual_ENG.pdf](./DeltaOHM_HD52.3D_manual_ENG.pdf) |

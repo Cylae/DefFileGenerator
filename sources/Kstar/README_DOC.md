@@ -1,0 +1,26 @@
+# Kstar — Documentation Sources & Traçabilité (`README_DOC.md`)
+
+Ce fichier recense toutes les documentations officielles archivées sous [`sources/Kstar/`](./) et indique exactement quels fichiers de définition WebdynSunPM / WebdynSun ont été générés à partir de chaque source.
+
+- **Équipementier** : `Kstar`
+- **Sources officielles archivées** : `3`
+- **Protocole standard** : Modbus RTU / TCP
+- **Paramètres série / réseau** : 9600 bps | 8 data bits, None parity, 1 stop bit | 0-based / 1-based | Word Order: Big-Endian
+- **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)
+- **Catalogue de production** : [`production/Kstar/README_DOC.md`](../../production/Kstar/README_DOC.md)
+
+---
+
+## 1. Sources archivées → Fichiers de définition créés
+
+| ID Source | Document source officiel | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
+|---|---|:---:|---:|:---:|---|
+| `SRC-KST-001` | [3_KSG1－250KInverterModbusCommunicationProtocol3.6.pdf](./3_KSG1%EF%BC%8D250KInverterModbusCommunicationProtocol3.6.pdf) | `PDF` | 1287.5 KiB | `e10931717484d843...` | *Référence constructeur* |
+| `SRC-KST-002` | [KSG1_250K inverter MODBUS communication protocol V3.7 standard 20240614 (English).pdf](./KSG1_250K%20inverter%20MODBUS%20communication%20protocol%20V3.7%20standard%2020240614%20%28English%29.pdf) | `PDF` | 698.3 KiB | `546181135533b0d2...` | [`INV_Kstar_KIG1-250K_Generic.csv`](../../production/Kstar/KIG1-250K/WebdynSunPM/INV_Kstar_KIG1-250K_Generic.csv) ([`.ini`](../../production/Kstar/KIG1-250K/WebdynSun/INV_Kstar_KIG1-250K_Generic.ini)) |
+| `SRC-KST-003` | [KSTAR_KSG1－60K Inverter Modbus Communication Protocol.pdf](./KSTAR_KSG1%EF%BC%8D60K%20Inverter%20Modbus%20Communication%20Protocol.pdf) | `PDF` | 189.1 KiB | `96dd4162f60f15bd...` | *Référence constructeur* |
+
+## 2. Index inverse : Fichier de définition → Source officielle
+
+| Fichier de définition | Source officielle utilisée |
+|---|---|
+| [`INV_Kstar_KIG1-250K_Generic.csv`](../../production/Kstar/KIG1-250K/WebdynSunPM/INV_Kstar_KIG1-250K_Generic.csv) | [KSG1_250K inverter MODBUS communication protocol V3.7 standard 20240614 (English).pdf](./KSG1_250K%20inverter%20MODBUS%20communication%20protocol%20V3.7%20standard%2020240614%20%28English%29.pdf) |

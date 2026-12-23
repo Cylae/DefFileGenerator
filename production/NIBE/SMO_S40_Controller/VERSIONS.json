@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "NIBE",
+  "range": "SMO_S40_Controller",
+  "updated_at": "2026-12-23T05:21:03+00:00",
+  "sources": [
+    {
+      "filename": "NIBE_Modbus_S_Series_M12676EN.pdf",
+      "size_bytes": 1165491,
+      "sha256": "132820fb83849019ecd60bca7bf5e9133de8cfb36ad0746a99c6356aeb22e650"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/COM_NIBE_SMO_S40_Controller_Generic.csv": {
+      "file": "WebdynSunPM/COM_NIBE_SMO_S40_Controller_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "920e207e0191e1f8c28a71becc979e951bd5a5f95a5914ba5e2976c153cee8bc",
+      "size_bytes": 2061,
+      "register_count": 42,
+      "updated_at": "2026-12-23T05:21:03+00:00",
+      "sources": [
+        "NIBE_Modbus_S_Series_M12676EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "920e207e0191e1f8c28a71becc979e951bd5a5f95a5914ba5e2976c153cee8bc",
+          "size_bytes": 2061,
+          "register_count": 42,
+          "updated_at": "2026-12-23T05:21:03+00:00",
+          "sources": [
+            "NIBE_Modbus_S_Series_M12676EN.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/COM_NIBE_SMO_S40_Controller_Generic.ini": {
+      "file": "WebdynSun/COM_NIBE_SMO_S40_Controller_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "65cb13b50f08365da197c8771dcd66a4d37d937c0d5af68849fa3991e3ce5551",
+      "size_bytes": 3056,
+      "register_count": 42,
+      "updated_at": "2026-12-23T05:21:03+00:00",
+      "sources": [
+        "NIBE_Modbus_S_Series_M12676EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "65cb13b50f08365da197c8771dcd66a4d37d937c0d5af68849fa3991e3ce5551",
+          "size_bytes": 3056,
+          "register_count": 42,
+          "updated_at": "2026-12-23T05:21:03+00:00",
+          "sources": [
+            "NIBE_Modbus_S_Series_M12676EN.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

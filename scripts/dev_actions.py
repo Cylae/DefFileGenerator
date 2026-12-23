@@ -858,6 +858,13 @@ _SOURCE_INDEX_PATHS = {"sources/MANIFEST.json", "sources/README.md"}
 _FILE_SIZE_CAP = 25 * 1024 * 1024
 
 
+def _is_source_index_path(rel: str) -> bool:
+    if rel in _SOURCE_INDEX_PATHS:
+        return True
+    parts = Path(rel).parts
+    return len(parts) == 3 and parts[0] == "sources" and parts[2] == "README_DOC.md"
+
+
 def _git_output(root: Path, *args: str, input_bytes: bytes | None = None) -> bytes:
     return subprocess.run(
         ["git", *args],
@@ -1010,7 +1017,7 @@ def _audit_repo_files(
         name = path.name
         suffix = path.suffix.lower()
         in_sources = rel.startswith("sources/")
-        is_source = in_sources and rel not in _SOURCE_INDEX_PATHS
+        is_source = in_sources and not _is_source_index_path(rel)
         in_tests = rel.startswith("tests/")
         is_test = in_tests and name.startswith("test_") and suffix == ".py"
         is_fixture = rel.startswith("tests/fixtures/")

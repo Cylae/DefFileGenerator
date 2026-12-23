@@ -723,8 +723,10 @@ def verify_sources_manifest(
         ".htm",
         ".xml",
         ".json",
+        ".md",
         ".png",
     }
+    generated_source_docs = {"README.md", "README_DOC.md", "SOURCES.md"}
     viewer_asset_dirs = {"images", "scripts", "licence"}
     unindexed_files: list[str] = []
     for disk_file in sorted(resolved_sources.rglob("*")):
@@ -736,7 +738,8 @@ def verify_sources_manifest(
         if any(part in viewer_asset_dirs for part in rel_parts[:-1]):
             continue
         if (
-            disk_file.name.startswith(("~$", ".~lock.", "."))
+            disk_file.name in generated_source_docs
+            or disk_file.name.startswith(("~$", ".~lock.", "."))
             or disk_file.suffix.lower() not in supported_exts
         ):
             continue

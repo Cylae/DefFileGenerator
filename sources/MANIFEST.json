@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T04:41:29.569140+00:00",
-  "total_documents": 396,
-  "total_manufacturers": 77,
+  "last_updated": "2026-12-23T05:18:46.122279+00:00",
+  "total_documents": 419,
+  "total_manufacturers": 87,
   "documents": [
     {
       "document_id": "SRC-ABB-001",
@@ -52,9 +52,10 @@
         "ABB TRIO-50.0-TM-OUTD SunSpec RTU PICS"
       ],
       "definitions_generated": [
-        "INV_ABB_TRIO_50_Generic.csv"
+        "INV_ABB_TRIO_50_Generic.csv",
+        "INV_ABB_TRIO_50_SunSpec.csv"
       ],
-      "indexed_at": "2026-12-08T15:11:40.815901+00:00"
+      "indexed_at": "2026-12-23T04:57:31.707941+00:00"
     },
     {
       "document_id": "SRC-ABB-003",
@@ -288,10 +289,12 @@
         "INV_ABB_PVS-175_Generic.csv",
         "INV_ABB_PVS-30-TL_Generic.csv",
         "INV_ABB_PVS100_120_Generic.csv",
+        "INV_ABB_PVS_100_120_Strings.csv",
+        "INV_ABB_PVS_100_120_SunSpec.csv",
         "INV_ABB_PVS_100_Generic.csv",
         "OTH_ABB_SunSpec_PVS_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.096310+00:00"
+      "indexed_at": "2026-12-23T04:57:31.707941+00:00"
     },
     {
       "document_id": "SRC-ABB-012",
@@ -319,9 +322,11 @@
         "INV_ABB_PVS-175_Generic.csv",
         "INV_ABB_PVS-30-TL_Generic.csv",
         "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_PVS_10_33_SunSpec.csv",
+        "INV_ABB_SunSpec_Controls.csv",
         "OTH_ABB_SunSpec_PVS_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.096310+00:00"
+      "indexed_at": "2026-12-23T04:57:31.707941+00:00"
     },
     {
       "document_id": "SRC-ABB-013",
@@ -349,9 +354,10 @@
         "INV_ABB_PVS-175_Generic.csv",
         "INV_ABB_PVS-30-TL_Generic.csv",
         "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_PVS_175_SunSpec.csv",
         "OTH_ABB_SunSpec_PVS_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.096310+00:00"
+      "indexed_at": "2026-12-23T04:57:31.707941+00:00"
     },
     {
       "document_id": "SRC-ABB-014",
@@ -380,9 +386,10 @@
         "INV_ABB_PVS-30-TL_Generic.csv",
         "INV_ABB_PVS50_MODBUS_Generic.csv",
         "INV_ABB_PVS_100_Generic.csv",
+        "INV_ABB_PVS_50_60_SunSpec.csv",
         "OTH_ABB_SunSpec_PVS_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.101190+00:00"
+      "indexed_at": "2026-12-23T04:57:31.707941+00:00"
     },
     {
       "document_id": "SRC-ABB-015",
@@ -512,6 +519,30 @@
         "INV_AdvancedEnergy_AE1000NX_SunSpec_Generic.csv"
       ],
       "indexed_at": "2026-12-15T04:45:11.733118+00:00"
+    },
+    {
+      "document_id": "SRC-ALP-001",
+      "manufacturer": "AlphaESS",
+      "category": "Protocol",
+      "range_or_family": "AlphaESS_SMILET30_Modbus_RTU_V123",
+      "title": "AlphaESS SMILET30 Modbus RTU V123",
+      "filename": "AlphaESS_SMILET30_Modbus_RTU_V123.pdf",
+      "relative_path": "sources/AlphaESS/AlphaESS_SMILET30_Modbus_RTU_V123.pdf",
+      "file_format": "PDF",
+      "size_bytes": 1854092,
+      "sha256": "3911c2b307bc4f1e78c621e0e47966332e60aa3ba2712985ca928b1cb2caa2b8",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "AlphaESS SMILET30 Modbus RTU V123"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
     },
     {
       "document_id": "SRC-ATM-001",
@@ -1231,6 +1262,54 @@
       "indexed_at": "2026-12-14T13:10:51.510467+00:00"
     },
     {
+      "document_id": "SRC-DEN-001",
+      "manufacturer": "DENT",
+      "category": "Protocol",
+      "range_or_family": "DENT_PS3037_Manual",
+      "title": "DENT PS3037 Manual",
+      "filename": "DENT_PS3037_Manual.pdf",
+      "relative_path": "sources/DENT/DENT_PS3037_Manual.pdf",
+      "file_format": "PDF",
+      "size_bytes": 3085120,
+      "sha256": "f15e3b6ca3859f5281c988b633b5e714187541262e86d687051143e1c962d12f",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "DENT PS3037 Manual"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
+      "document_id": "SRC-DAN-001",
+      "manufacturer": "Danfoss",
+      "category": "Protocol",
+      "range_or_family": "Danfoss_VLT_Modbus_RTU_MG92B102",
+      "title": "Danfoss VLT Modbus RTU MG92B102",
+      "filename": "Danfoss_VLT_Modbus_RTU_MG92B102.pdf",
+      "relative_path": "sources/Danfoss/Danfoss_VLT_Modbus_RTU_MG92B102.pdf",
+      "file_format": "PDF",
+      "size_bytes": 1052190,
+      "sha256": "0d1331e3b6bcb306b0d7fed6f09562b514028961dcb404364238dbca94702e7d",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Danfoss VLT Modbus RTU MG92B102"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
       "document_id": "SRC-DEL-001",
       "manufacturer": "Delta",
       "category": "Protocol",
@@ -1280,15 +1359,22 @@
         "Delta-Sunspec protocol v1.23 20220906"
       ],
       "definitions_generated": [
-        "INV_Delta_6409FORSANS_SunSpec_Generic.csv",
-        "INV_Delta_MARKET_SunSpec_Generic.csv",
-        "INV_Delta_SunSpec_Inverter_Generic.csv",
-        "INV_Delta_Sunspec_Generic.csv",
-        "INV_Delta_Sunspec_Light_Generic.csv",
-        "OTH_Delta_Sunspec_forM30-50AandM88H_Generic.csv",
-        "OTH_Delta_Sunspec_protocol_Generic.csv"
+        "INV_Delta_M100A_280_Strings.csv",
+        "INV_Delta_M100A_280_SunSpec.csv",
+        "INV_Delta_M15A_Flex_Strings.csv",
+        "INV_Delta_M15A_M30A_Flex_SunSpec.csv",
+        "INV_Delta_M30A_Flex_Strings.csv",
+        "INV_Delta_M50A_Flex_Strings.csv",
+        "INV_Delta_M50A_Flex_SunSpec.csv",
+        "INV_Delta_M70A_Flex_SunSpec.csv",
+        "INV_Delta_M70A_Strings.csv",
+        "INV_Delta_M70A_SunSpec.csv",
+        "INV_Delta_M_Series_Controls.csv",
+        "INV_Delta_RPI_M30A_SunSpec.csv",
+        "INV_Delta_RPI_M50A_Controls.csv",
+        "INV_Delta_RPI_M50A_SunSpec.csv"
       ],
-      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
+      "indexed_at": "2026-12-23T04:47:20.212105+00:00"
     },
     {
       "document_id": "SRC-DEL-003",
@@ -1312,10 +1398,13 @@
         "M100A 280 COM1.15"
       ],
       "definitions_generated": [
+        "INV_Delta_M100A_280_Strings.csv",
+        "INV_Delta_M100A_280_SunSpec.csv",
+        "INV_Delta_M_Series_Controls.csv",
         "OTH_Delta_M100A_280_Generic.csv",
         "OTH_Delta_M15A-flex_COM115_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.183899+00:00"
+      "indexed_at": "2026-12-23T04:47:20.212105+00:00"
     },
     {
       "document_id": "SRC-DEL-004",
@@ -1339,9 +1428,12 @@
         "M15A-flex COM115"
       ],
       "definitions_generated": [
+        "INV_Delta_M15A_Flex_Strings.csv",
+        "INV_Delta_M15A_M30A_Flex_SunSpec.csv",
+        "INV_Delta_M_Series_Controls.csv",
         "OTH_Delta_M15A-flex_COM115_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.185919+00:00"
+      "indexed_at": "2026-12-23T04:47:20.212105+00:00"
     },
     {
       "document_id": "SRC-DEL-005",
@@ -1365,10 +1457,13 @@
         "M30A-flex COM117"
       ],
       "definitions_generated": [
+        "INV_Delta_M15A_M30A_Flex_SunSpec.csv",
+        "INV_Delta_M30A_Flex_Strings.csv",
+        "INV_Delta_M_Series_Controls.csv",
         "OTH_Delta_M15A-flex_COM115_Generic.csv",
         "OTH_Delta_M30A_COM147_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.186935+00:00"
+      "indexed_at": "2026-12-23T04:47:20.212105+00:00"
     },
     {
       "document_id": "SRC-DEL-006",
@@ -1392,9 +1487,11 @@
         "M30A COM147"
       ],
       "definitions_generated": [
+        "INV_Delta_M_Series_Controls.csv",
+        "INV_Delta_RPI_M30A_SunSpec.csv",
         "OTH_Delta_M30A_COM147_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.186935+00:00"
+      "indexed_at": "2026-12-23T04:47:20.212105+00:00"
     },
     {
       "document_id": "SRC-DEL-007",
@@ -1418,10 +1515,13 @@
         "M50A-flex COM114"
       ],
       "definitions_generated": [
+        "INV_Delta_M50A_Flex_Strings.csv",
+        "INV_Delta_M50A_Flex_SunSpec.csv",
+        "INV_Delta_M_Series_Controls.csv",
         "OTH_Delta_M15A-flex_COM115_Generic.csv",
         "OTH_Delta_M50A_COM139_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.186935+00:00"
+      "indexed_at": "2026-12-23T04:47:20.212105+00:00"
     },
     {
       "document_id": "SRC-DEL-008",
@@ -1445,9 +1545,11 @@
         "M50A COM139"
       ],
       "definitions_generated": [
+        "INV_Delta_RPI_M50A_Controls.csv",
+        "INV_Delta_RPI_M50A_SunSpec.csv",
         "OTH_Delta_M50A_COM139_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.186935+00:00"
+      "indexed_at": "2026-12-23T04:47:20.212105+00:00"
     },
     {
       "document_id": "SRC-DEL-009",
@@ -1471,9 +1573,12 @@
         "M70AFLEX COM01.28"
       ],
       "definitions_generated": [
+        "INV_Delta_M70A_Flex_SunSpec.csv",
+        "INV_Delta_M70A_Strings.csv",
+        "INV_Delta_M_Series_Controls.csv",
         "OTH_Delta_M70A_COM01.20_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.186935+00:00"
+      "indexed_at": "2026-12-23T04:47:20.212105+00:00"
     },
     {
       "document_id": "SRC-DEL-010",
@@ -1497,9 +1602,12 @@
         "M70A COM01.20"
       ],
       "definitions_generated": [
+        "INV_Delta_M70A_Strings.csv",
+        "INV_Delta_M70A_SunSpec.csv",
+        "INV_Delta_M_Series_Controls.csv",
         "OTH_Delta_M70A_COM01.20_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.186935+00:00"
+      "indexed_at": "2026-12-23T04:47:20.212105+00:00"
     },
     {
       "document_id": "SRC-DEL-011",
@@ -1601,9 +1709,11 @@
         "Sunspec-PICS-DEYE-SUN-0820"
       ],
       "definitions_generated": [
+        "INV_Deye_SUN_0820_Controls.csv",
+        "INV_Deye_SUN_0820_SunSpec.csv",
         "OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.200782+00:00"
+      "indexed_at": "2026-12-23T04:57:31.707941+00:00"
     },
     {
       "document_id": "SRC-DYN-PROTOCOL-CSV",
@@ -1658,6 +1768,33 @@
         "BAT_Dyness_DH_Series_Generic.csv"
       ],
       "indexed_at": "2026-12-08T01:31:29.203676+00:00"
+    },
+    {
+      "document_id": "SRC-EE_-001",
+      "manufacturer": "EE_Elektronik",
+      "category": "Protocol",
+      "range_or_family": "EE210_User_Manual",
+      "title": "EE210 User Manual",
+      "filename": "EE210_User_Manual.pdf",
+      "relative_path": "sources/EE_Elektronik/EE210_User_Manual.pdf",
+      "file_format": "PDF",
+      "size_bytes": 3902310,
+      "sha256": "8a8a48229ebf53ba5e3c441c758e0181311069384e8e102c067314a180f9f8ce",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "EE210 User Manual"
+      ],
+      "definitions_generated": [
+        "SEN_EE_Elektronik_EE210_Float32_Generic.csv",
+        "SEN_EE_Elektronik_EE210_Int16_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
     },
     {
       "document_id": "SRC-EAS-001",
@@ -1736,6 +1873,32 @@
         "MET_Eastron_SDM72D_M_Generic.csv"
       ],
       "indexed_at": "2026-12-22T11:08:46.378896+00:00"
+    },
+    {
+      "document_id": "SRC-EAS-004",
+      "manufacturer": "Eastron",
+      "category": "Protocol",
+      "range_or_family": "SDM630-Modbus_Protocol",
+      "title": "SDM630 Modbus Protocol",
+      "filename": "SDM630-Modbus_Protocol.pdf",
+      "relative_path": "sources/Eastron/SDM630-Modbus_Protocol.pdf",
+      "file_format": "PDF",
+      "size_bytes": 468774,
+      "sha256": "3d52dbcc452ffc9f3b35950977b9603958dc51ad5cea1a4f77657df6589d0495",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SDM630-Modbus Protocol"
+      ],
+      "definitions_generated": [
+        "MET_Eastron_SDM630_Modbus_V2_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
     },
     {
       "document_id": "SRC-EFA-001",
@@ -2178,6 +2341,32 @@
       "document_id": "SRC-FOX-011",
       "manufacturer": "FoxESS",
       "category": "Protocol",
+      "range_or_family": "RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO",
+      "title": "RAPPORT TECHNIQUE FOXESS P3 H3 PRO",
+      "filename": "RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md",
+      "relative_path": "sources/FoxESS/RAPPORT_TECHNIQUE_FOXESS_P3_H3_PRO.md",
+      "file_format": "MD",
+      "size_bytes": 5311,
+      "sha256": "9fb69927dda4a1a4678b3ead23d0b738440010dffde2386016136ee6bf41887c",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU (FC 03, 04, 06, 16)",
+        "address_base": "0-based (Holding Registers 30000.. / 40000..)",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "RAPPORT TECHNIQUE FOXESS P3 H3 PRO"
+      ],
+      "definitions_generated": [
+        "INV_FoxESS_P3_H3_Pro_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
+      "document_id": "SRC-FOX-012",
+      "manufacturer": "FoxESS",
+      "category": "Protocol",
       "range_or_family": "RSeries - Sunspec_Modbus_FOXESS_V1.06",
       "title": "RSeries   Sunspec Modbus FOXESS V1.06",
       "filename": "RSeries - Sunspec_Modbus_FOXESS_V1.06.pdf",
@@ -2196,10 +2385,10 @@
         "RSeries - Sunspec Modbus FOXESS V1.06"
       ],
       "definitions_generated": [],
-      "indexed_at": "2026-12-08T11:33:32.272855+00:00"
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
     },
     {
-      "document_id": "SRC-FOX-012",
+      "document_id": "SRC-FOX-013",
       "manufacturer": "FoxESS",
       "category": "Protocol",
       "range_or_family": "RVH3plus- Sunspec_Modbus_FOXESS_V1.07(20250909)",
@@ -2220,10 +2409,10 @@
         "RVH3plus- Sunspec Modbus FOXESS V1.07(20250909)"
       ],
       "definitions_generated": [],
-      "indexed_at": "2026-12-08T11:33:32.272855+00:00"
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
     },
     {
-      "document_id": "SRC-FOX-013",
+      "document_id": "SRC-FOX-014",
       "manufacturer": "FoxESS",
       "category": "Protocol",
       "range_or_family": "foxess_modbus_upstream_reference",
@@ -2244,7 +2433,7 @@
         "foxess modbus upstream reference"
       ],
       "definitions_generated": [],
-      "indexed_at": "2026-12-08T11:33:32.272855+00:00"
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
     },
     {
       "document_id": "SRC-FRO-001",
@@ -2268,9 +2457,13 @@
         "Argeno Register Map"
       ],
       "definitions_generated": [
+        "INV_Fronius_Argeno_Controls.csv",
+        "INV_Fronius_Argeno_DER_700.csv",
+        "INV_Fronius_Argeno_SunSpec_Float.csv",
+        "INV_Fronius_Argeno_SunSpec_IntSF.csv",
         "OTH_Fronius_Argeno_Register_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.273799+00:00"
+      "indexed_at": "2026-12-23T04:52:10.339521+00:00"
     },
     {
       "document_id": "SRC-FRO-002",
@@ -2512,18 +2705,9 @@
         "IG Sensor Card Register Map Float and Int&SF v1.0"
       ],
       "definitions_generated": [
-        "INV_Fronius_Gen24_Primo_Float.csv",
-        "INV_Fronius_Gen24_Primo_Symo_Storage_Float.csv",
-        "INV_Fronius_Gen24_Symo_Float.csv",
-        "INV_Fronius_SunSpec_Controls_Float.csv",
-        "INV_Fronius_Tauro_ECO_Float.csv",
-        "INV_Fronius_Tauro_Verto_3MPPT_Float.csv",
-        "INV_Fronius_Verto_3MPPT_Storage_Float.csv",
-        "INV_Fronius_Verto_4MPPT_Float.csv",
-        "INV_Fronius_Verto_4MPPT_Storage_Float.csv",
-        "SEN_Fronius_Card_Generic.csv"
+        "SEN_Fronius_IG_Sensor_Card_SunSpec.csv"
       ],
-      "indexed_at": "2026-12-23T04:41:29.569140+00:00"
+      "indexed_at": "2026-12-23T04:52:10.339521+00:00"
     },
     {
       "document_id": "SRC-FRO-011",
@@ -2547,9 +2731,10 @@
         "IG String Control Register Map Float and Int&SF v1.0"
       ],
       "definitions_generated": [
+        "OTH_Fronius_IG_String_Control_SunSpec.csv",
         "OTH_Fronius_IG_String_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.319237+00:00"
+      "indexed_at": "2026-12-23T04:52:10.339521+00:00"
     },
     {
       "document_id": "SRC-FRO-012",
@@ -2599,9 +2784,11 @@
         "Smart Meter Register Map Float"
       ],
       "definitions_generated": [
-        "MET_Fronius_SmartMeter_TS_Generic.csv"
+        "MET_Fronius_SmartMeter_TS_Generic.csv",
+        "MET_Fronius_Smart_Meter_1Ph_Float.csv",
+        "MET_Fronius_Smart_Meter_3Ph_Float.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.321828+00:00"
+      "indexed_at": "2026-12-23T04:52:10.339521+00:00"
     },
     {
       "document_id": "SRC-FRO-014",
@@ -3125,9 +3312,11 @@
         "GOODWE three phase grid-tied inverter PICS"
       ],
       "definitions_generated": [
-        "INV_GoodWe_ThreePhase_Generic.csv"
+        "INV_GoodWe_ThreePhase_Controls.csv",
+        "INV_GoodWe_ThreePhase_Generic.csv",
+        "INV_GoodWe_ThreePhase_SunSpec.csv"
       ],
-      "indexed_at": "2026-12-14T13:10:51.510467+00:00"
+      "indexed_at": "2026-12-23T04:57:31.707941+00:00"
     },
     {
       "document_id": "SRC-GOO-007",
@@ -5177,10 +5366,12 @@
       "definitions_generated": [
         "INV_Kaco_NX1-NX3_Modbus_Generic.csv",
         "INV_Kaco_NX1-NX3_Series_Generic.csv",
+        "INV_Kaco_NX3_G2_G3_Controls.csv",
+        "INV_Kaco_NX3_G2_G3_SunSpec.csv",
         "INV_Kaco_NX3_G2_Generic.csv",
         "OTH_Kaco_SUNSPEC_NX3_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.745133+00:00"
+      "indexed_at": "2026-12-23T04:57:31.707941+00:00"
     },
     {
       "document_id": "SRC-KAC-005",
@@ -6558,6 +6749,58 @@
       "indexed_at": "2026-12-22T11:10:49.879960+00:00"
     },
     {
+      "document_id": "SRC-NIB-001",
+      "manufacturer": "NIBE",
+      "category": "Protocol",
+      "range_or_family": "NIBE_Modbus_S_Series_M12676EN",
+      "title": "NIBE Modbus S Series M12676EN",
+      "filename": "NIBE_Modbus_S_Series_M12676EN.pdf",
+      "relative_path": "sources/NIBE/NIBE_Modbus_S_Series_M12676EN.pdf",
+      "file_format": "PDF",
+      "size_bytes": 1165491,
+      "sha256": "132820fb83849019ecd60bca7bf5e9133de8cfb36ad0746a99c6356aeb22e650",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "NIBE Modbus S Series M12676EN"
+      ],
+      "definitions_generated": [
+        "COM_NIBE_SMO_S40_Controller_Generic.csv",
+        "OTH_NIBE_F2040_HeatPump_Generic.csv",
+        "OTH_NIBE_S1155_S1255_HeatPump_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
+      "document_id": "SRC-ORN-001",
+      "manufacturer": "ORNO",
+      "category": "Protocol",
+      "range_or_family": "ORNO_OR-WE-514_515_Modbus",
+      "title": "ORNO OR WE 514 515 Modbus",
+      "filename": "ORNO_OR-WE-514_515_Modbus.pdf",
+      "relative_path": "sources/ORNO/ORNO_OR-WE-514_515_Modbus.pdf",
+      "file_format": "PDF",
+      "size_bytes": 64683,
+      "sha256": "6a9d42d0ea28a40d0fe5811f544c222a054d6d907cf3c66c9075d66b9c3dab66",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "ORNO OR-WE-514 515 Modbus"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
       "document_id": "SRC-PDL-001",
       "manufacturer": "PDL",
       "category": "Protocol",
@@ -6965,9 +7208,11 @@
         "CORE2 STP 110-60 Sunspec Modbus Model PICS Overview V12"
       ],
       "definitions_generated": [
+        "INV_SMA_CORE2_STP_110_60_Controls.csv",
+        "INV_SMA_CORE2_STP_110_60_SunSpec.csv",
         "INV_SMA_Sunny_Tripower_Core2_Generic.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:29.933463+00:00"
+      "indexed_at": "2026-12-23T04:57:31.707941+00:00"
     },
     {
       "document_id": "SRC-SMA-002",
@@ -7987,6 +8232,30 @@
       "document_id": "SRC-SHE-001",
       "manufacturer": "Shelly",
       "category": "Protocol",
+      "range_or_family": "Shelly_Gen2_Cover_Official_Docs",
+      "title": "Shelly Gen2 Cover Official Docs",
+      "filename": "Shelly_Gen2_Cover_Official_Docs.html",
+      "relative_path": "sources/Shelly/Shelly_Gen2_Cover_Official_Docs.html",
+      "file_format": "HTML",
+      "size_bytes": 254386,
+      "sha256": "d1c00c229f72a05b49f4111d65d8d43f4d57b09fc61e6b31cebc4254b49dfe85",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Shelly Gen2 Cover Official Docs"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
+      "document_id": "SRC-SHE-002",
+      "manufacturer": "Shelly",
+      "category": "Protocol",
       "range_or_family": "Shelly_Gen2_Modbus_EM_EM1_Official_Docs",
       "title": "Shelly Gen2 Modbus EM EM1 Official Docs",
       "filename": "Shelly_Gen2_Modbus_EM_EM1_Official_Docs.html",
@@ -8005,7 +8274,55 @@
         "Shelly Gen2 Modbus EM EM1 Official Docs"
       ],
       "definitions_generated": [],
-      "indexed_at": "2026-12-22T11:05:38.559725+00:00"
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
+      "document_id": "SRC-SHE-003",
+      "manufacturer": "Shelly",
+      "category": "Protocol",
+      "range_or_family": "Shelly_Gen2_PM1_Official_Docs",
+      "title": "Shelly Gen2 PM1 Official Docs",
+      "filename": "Shelly_Gen2_PM1_Official_Docs.html",
+      "relative_path": "sources/Shelly/Shelly_Gen2_PM1_Official_Docs.html",
+      "file_format": "HTML",
+      "size_bytes": 150850,
+      "sha256": "20122287fd3dded2ffaff375bfe159b801a7c21d840d819e887c97579a04d4e2",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Shelly Gen2 PM1 Official Docs"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
+      "document_id": "SRC-SHE-004",
+      "manufacturer": "Shelly",
+      "category": "Protocol",
+      "range_or_family": "Shelly_Gen2_Switch_Official_Docs",
+      "title": "Shelly Gen2 Switch Official Docs",
+      "filename": "Shelly_Gen2_Switch_Official_Docs.html",
+      "relative_path": "sources/Shelly/Shelly_Gen2_Switch_Official_Docs.html",
+      "file_format": "HTML",
+      "size_bytes": 281767,
+      "sha256": "c7d4c575b08472425168b7e1d6b2911ac97be046365877f5158e0c681abab5b6",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Shelly Gen2 Switch Official Docs"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
     },
     {
       "document_id": "SRC-SIE-001",
@@ -9519,9 +9836,10 @@
         "[Without Control Grid-Tied EN 2021.5.26]RS485 MODBUS"
       ],
       "definitions_generated": [
-        "INV_Solis_GENERIC_GridTied_Generic.csv"
+        "INV_Solis_GENERIC_GridTied_Generic.csv",
+        "INV_Solis_Solis_25_66K_Controls.csv"
       ],
-      "indexed_at": "2026-12-08T01:31:30.324000+00:00"
+      "indexed_at": "2026-12-23T04:57:31.707941+00:00"
     },
     {
       "document_id": "SRC-SOL-011",
@@ -9545,9 +9863,10 @@
         "sunspec-pics-solis-25-66k-us-001-for-white-labeling 1 2 updated 7-15"
       ],
       "definitions_generated": [
-        "INV_Solis_SunSpec_25_Generic.csv"
+        "INV_Solis_Solis_25_66K_Controls.csv",
+        "INV_Solis_Solis_25_66K_SunSpec.csv"
       ],
-      "indexed_at": "2026-12-08T06:01:57.504930+00:00"
+      "indexed_at": "2026-12-23T04:57:31.707941+00:00"
     },
     {
       "document_id": "SRC-SOL-012",
@@ -9820,6 +10139,34 @@
       "indexed_at": "2026-12-08T01:31:30.351061+00:00"
     },
     {
+      "document_id": "SRC-STI-001",
+      "manufacturer": "StiebelEltron",
+      "category": "Protocol",
+      "range_or_family": "StiebelEltron_ISG_Modbus",
+      "title": "StiebelEltron ISG Modbus",
+      "filename": "StiebelEltron_ISG_Modbus.pdf",
+      "relative_path": "sources/StiebelEltron/StiebelEltron_ISG_Modbus.pdf",
+      "file_format": "PDF",
+      "size_bytes": 5091367,
+      "sha256": "626542e93db20296a5215d5a1fbd7e895d00fb3b2732d107dee42b77eda5a2fc",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "StiebelEltron ISG Modbus"
+      ],
+      "definitions_generated": [
+        "OTH_StiebelEltron_ISG_LWZ_Ventilation_Generic.csv",
+        "OTH_StiebelEltron_ISG_WPM_G_HeatPump_Generic.csv",
+        "OTH_StiebelEltron_ISG_WPM_HeatPump_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
       "document_id": "SRC-SUN-001",
       "manufacturer": "Sungrow",
       "category": "Protocol",
@@ -10028,6 +10375,58 @@
       "indexed_at": "2026-12-08T01:31:30.367009+00:00"
     },
     {
+      "document_id": "SRC-SYS-001",
+      "manufacturer": "Systemair",
+      "category": "Protocol",
+      "range_or_family": "Systemair_SAVECair_Modbus_Variable_List",
+      "title": "Systemair SAVECair Modbus Variable List",
+      "filename": "Systemair_SAVECair_Modbus_Variable_List.pdf",
+      "relative_path": "sources/Systemair/Systemair_SAVECair_Modbus_Variable_List.pdf",
+      "file_format": "PDF",
+      "size_bytes": 170622,
+      "sha256": "c845c0f67d462315f655d03174c0ac33e3f101ecfac693340f7c136253164c32",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Systemair SAVECair Modbus Variable List"
+      ],
+      "definitions_generated": [
+        "OTH_Systemair_SAVECair_Ventilation_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
+      "document_id": "SRC-SYS-002",
+      "manufacturer": "Systemair",
+      "category": "Protocol",
+      "range_or_family": "Systemair_SAVE_Modbus_Variable_List",
+      "title": "Systemair SAVE Modbus Variable List",
+      "filename": "Systemair_SAVE_Modbus_Variable_List.pdf",
+      "relative_path": "sources/Systemair/Systemair_SAVE_Modbus_Variable_List.pdf",
+      "file_format": "PDF",
+      "size_bytes": 1255162,
+      "sha256": "c51d15c1c2dd58ac151e19745710d3625d1886eff1fda037629658f39b2ac8e5",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Systemair SAVE Modbus Variable List"
+      ],
+      "definitions_generated": [
+        "OTH_Systemair_SAVECair_Ventilation_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
       "document_id": "SRC-TBO-001",
       "manufacturer": "Tbox",
       "category": "Protocol",
@@ -10057,6 +10456,54 @@
       "document_id": "SRC-TEL-001",
       "manufacturer": "Teltonika",
       "category": "Protocol",
+      "range_or_family": "Teltonika_RUT241_Monitoring_via_Modbus",
+      "title": "Teltonika RUT241 Monitoring via Modbus",
+      "filename": "Teltonika_RUT241_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_RUT241_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 107668,
+      "sha256": "4dcbd3319e15844479f8d518322212c6463b536b49613a464eb95bf638fd19a9",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika RUT241 Monitoring via Modbus"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-002",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "range_or_family": "Teltonika_RUT956_Monitoring_via_Modbus",
+      "title": "Teltonika RUT956 Monitoring via Modbus",
+      "filename": "Teltonika_RUT956_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_RUT956_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 115645,
+      "sha256": "e2c02830f823c7fc94f3ae507a9f6963d4d1d32ffa03802b4c622afaea3984cd",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika RUT956 Monitoring via Modbus"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-003",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
       "range_or_family": "Teltonika_RUTX11_Monitoring_via_Modbus",
       "title": "Teltonika RUTX11 Monitoring via Modbus",
       "filename": "Teltonika_RUTX11_Monitoring_via_Modbus.html",
@@ -10077,7 +10524,31 @@
       "definitions_generated": [
         "COM_Teltonika_RUTX11_Generic.csv"
       ],
-      "indexed_at": "2026-12-22T11:10:49.879960+00:00"
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-004",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "range_or_family": "Teltonika_TRB145_Monitoring_via_Modbus",
+      "title": "Teltonika TRB145 Monitoring via Modbus",
+      "filename": "Teltonika_TRB145_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_TRB145_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 107050,
+      "sha256": "2ea657765992895528bcb65594249c64e26f5cfd013d93a274679c4989951706",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika TRB145 Monitoring via Modbus"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
     },
     {
       "document_id": "SRC-TIC-001",
@@ -10455,6 +10926,126 @@
       "indexed_at": "2026-12-23T04:41:29.569140+00:00"
     },
     {
+      "document_id": "SRC-WAV-001",
+      "manufacturer": "Waveshare",
+      "category": "Protocol",
+      "range_or_family": "Waveshare_Modbus_RTU_Analog_Input_8CH",
+      "title": "Waveshare Modbus RTU Analog Input 8CH",
+      "filename": "Waveshare_Modbus_RTU_Analog_Input_8CH.html",
+      "relative_path": "sources/Waveshare/Waveshare_Modbus_RTU_Analog_Input_8CH.html",
+      "file_format": "HTML",
+      "size_bytes": 72009,
+      "sha256": "09b457da7d52009c1e5f78cd71e0a8805333715c6b1c00c4060cbffbeaa27401",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Waveshare Modbus RTU Analog Input 8CH"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
+      "document_id": "SRC-WAV-002",
+      "manufacturer": "Waveshare",
+      "category": "Protocol",
+      "range_or_family": "Waveshare_Modbus_RTU_IO_8CH",
+      "title": "Waveshare Modbus RTU IO 8CH",
+      "filename": "Waveshare_Modbus_RTU_IO_8CH.html",
+      "relative_path": "sources/Waveshare/Waveshare_Modbus_RTU_IO_8CH.html",
+      "file_format": "HTML",
+      "size_bytes": 95891,
+      "sha256": "a6dbc0dcc9cf0d0e9329a22697239466b1368fd9d8333c6ca16fbd2492c56bed",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Waveshare Modbus RTU IO 8CH"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
+      "document_id": "SRC-WAV-003",
+      "manufacturer": "Waveshare",
+      "category": "Protocol",
+      "range_or_family": "Waveshare_Modbus_RTU_Relay",
+      "title": "Waveshare Modbus RTU Relay",
+      "filename": "Waveshare_Modbus_RTU_Relay.html",
+      "relative_path": "sources/Waveshare/Waveshare_Modbus_RTU_Relay.html",
+      "file_format": "HTML",
+      "size_bytes": 82914,
+      "sha256": "0583e2cc19f00c9293da62799d4cf9eff203f06679ba3a85a99e9cd60337ffc9",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Waveshare Modbus RTU Relay"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
+      "document_id": "SRC-WAV-004",
+      "manufacturer": "Waveshare",
+      "category": "Protocol",
+      "range_or_family": "Waveshare_Modbus_RTU_Relay_16CH",
+      "title": "Waveshare Modbus RTU Relay 16CH",
+      "filename": "Waveshare_Modbus_RTU_Relay_16CH.html",
+      "relative_path": "sources/Waveshare/Waveshare_Modbus_RTU_Relay_16CH.html",
+      "file_format": "HTML",
+      "size_bytes": 79775,
+      "sha256": "8dcb88f4ef002d72355eefd98bfb8ca5e84ddd3a739ccc9dca2480956744a209",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Waveshare Modbus RTU Relay 16CH"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
+      "document_id": "SRC-WAV-005",
+      "manufacturer": "Waveshare",
+      "category": "Protocol",
+      "range_or_family": "Waveshare_Modbus_RTU_Relay_32CH",
+      "title": "Waveshare Modbus RTU Relay 32CH",
+      "filename": "Waveshare_Modbus_RTU_Relay_32CH.html",
+      "relative_path": "sources/Waveshare/Waveshare_Modbus_RTU_Relay_32CH.html",
+      "file_format": "HTML",
+      "size_bytes": 80067,
+      "sha256": "95ddce838f9a88ccfbf039d910b49010791b37dd3769dfa36b55dd3f769681b3",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Waveshare Modbus RTU Relay 32CH"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
+    },
+    {
       "document_id": "SRC-WEB-001",
       "manufacturer": "Webdyn",
       "category": "Protocol",
@@ -10610,6 +11201,30 @@
         "INV_Zigor_STR20_50_Generic.csv"
       ],
       "indexed_at": "2026-12-15T04:45:11.733118+00:00"
+    },
+    {
+      "document_id": "SRC-GO--001",
+      "manufacturer": "go-e",
+      "category": "Protocol",
+      "range_or_family": "go-eCharger_API_v2_modbus-en",
+      "title": "go eCharger API v2 modbus en",
+      "filename": "go-eCharger_API_v2_modbus-en.md",
+      "relative_path": "sources/go-e/go-eCharger_API_v2_modbus-en.md",
+      "file_format": "MD",
+      "size_bytes": 17247,
+      "sha256": "6e5451840cd0ef124de3410d648722d347a8a017e0e5c47d4192ab9d1c94831c",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "go-eCharger API v2 modbus-en"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:18:46.122279+00:00"
     }
   ]
 }

@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html class="client-nojs vector-feature-language-in-header-enabled vector-feature-language-in-main-menu-disabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-enabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-0 vector-feature-appearance-pinned-clientpref-1 skin-theme-clientpref-day vector-sticky-header-enabled vector-toc-available skin-thumbsize-clientpref-standard skin-underline-clientpref-browser" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>RUT241 Monitoring via Modbus - Teltonika Networks Wiki</title>
+<script>(function(){var className="client-js vector-feature-language-in-header-enabled vector-feature-language-in-main-menu-disabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-enabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-0 vector-feature-appearance-pinned-clientpref-1 skin-theme-clientpref-day vector-sticky-header-enabled vector-toc-available skin-thumbsize-clientpref-standard skin-underline-clientpref-browser";var cookie=document.cookie.match(/(?:^|; )wiki_networks_prodmwclientpreferences=([^;]+)/);if(cookie){cookie[1].split('%2C').forEach(function(pref){className=className.replace(new RegExp('(^| )'+pref.replace(/-clientpref-\w+$|[^\w-]+/g,'')+'-clientpref-\\w+( |$)'),'$1'+pref+'$2');});}document.documentElement.className=className;}());RLCONF={"wgBreakFrames":false,"wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgRequestId":"bf7140362e00bc0188f953af","wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"RUT241_Monitoring_via_Modbus","wgTitle":"RUT241 Monitoring via Modbus","wgCurRevisionId":107147,"wgRevisionId":107147,"wgArticleId":26995,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["RUT241 Configuration Examples"],"wgPageViewLanguage":"en","wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgRelevantPageName":"RUT241_Monitoring_via_Modbus","wgRelevantArticleId":26995,"wgIsProbablyEditable":false,"wgRelevantPageIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"simpleBatchUploadMaxFilesPerBatch":{"*":1000},"wgConfirmEditCaptchaNeededForGenericEdit":false,"wgConfirmEditForceShowCaptcha":false,"wgVisualEditor":{"pageLanguageCode":"en","pageLanguageDir":"ltr","pageVariantFallbacks":"en"},"wgParsoidHtmlVersion":"2.8.0","wgEditSubmitButtonLabelPublish":false,"wgVisualEditorPageIsDisambiguation":false,"wgEditLatestRevision":true};
+RLSTATE={"site.styles":"ready","user.styles":"ready","user":"ready","user.options":"loading","ext.ApprovedRevs":"ready","skins.vector.search.codex.styles":"ready","skins.vector.styles":"ready","skins.vector.icons":"ready","ext.visualEditor.desktopArticleTarget.noscript":"ready","ext.embedVideo.styles":"ready","ext.categoryTree.styles":"ready"};RLPAGEMODULES=["site","mediawiki.page.ready","mediawiki.toc","skins.vector.js","zzz.scrollbar","scroll.to.top","categorytree.links","ext.visualEditor.desktopArticleTarget.init","ext.embedVideo.overlay","ext.categoryTree"];</script>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.loader.impl(function(){return["user.options@12s5i",function($,jQuery,require,module){mw.user.tokens.set({"patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});
+}];});});</script>
+<link rel="stylesheet" href="/load.php?lang=en&amp;modules=ext.ApprovedRevs%7Cext.categoryTree.styles%7Cext.embedVideo.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cskins.vector.icons%2Cstyles%7Cskins.vector.search.codex.styles&amp;only=styles&amp;skin=vector-2022">
+<script async="" src="/load.php?lang=en&amp;modules=startup&amp;only=scripts&amp;raw=1&amp;skin=vector-2022"></script>
+<link rel="stylesheet" href="/skins/googletranslate.css?efb02">
+<meta name="ResourceLoaderDynamicStyles" content="">
+<link rel="stylesheet" href="/load.php?lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=vector-2022">
+<meta name="generator" content="MediaWiki 1.47.0">
+<meta name="robots" content="max-image-preview:standard">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0">
+<link rel="icon" href="/skins/favicon.png">
+<link rel="search" type="application/opensearchdescription+xml" href="/rest.php/v1/search" title="Teltonika Networks Wiki (en)">
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.teltonika-networks.com/api.php?action=rsd">
+<link rel="alternate" type="application/atom+xml" title="Teltonika Networks Wiki Atom feed" href="/index.php?title=Special:RecentChanges&amp;feed=atom">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+<meta name="google-site-verification" content="t98-IXl8uTsjsNOxP5cUqzY6kDamrvcwu--51-1Nesg" />
+<script></script>
+</head>
+<body class="skin--responsive skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-RUT241_Monitoring_via_Modbus rootpage-RUT241_Monitoring_via_Modbus skin-vector-2022 action-view approvedRevs-approved">
+<div id="mw-aria-live-region" class="mw-aria-live-region" aria-live="polite"></div><!-- Modified for Teltonika: custom Teltonika skin template -->
+
+<a class="mw-jump-link" href="#bodyContent">Jump to content</a>
+<div class="header-container-background">
+    <div class="vector-header-container">
+        <!-- Modified for Teltonika: custom Teltonika header -->
+        
+        <header class="vector-header mw-header no-font-mode-scale">
+            <div class="vector-header-start">
+                <nav class="vector-main-menu-landmark" aria-label="Site">
+                    
+<div id="vector-main-menu-dropdown" class="vector-dropdown vector-main-menu-dropdown vector-button-flush-left vector-button-flush-right"  title="Main menu" >
+	<input type="checkbox" id="vector-main-menu-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-main-menu-dropdown" class="vector-dropdown-checkbox "  aria-label="Main menu"   >
+	<label id="vector-main-menu-dropdown-label" for="vector-main-menu-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-menu mw-ui-icon-wikimedia-menu cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Main menu</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+            	<div id="vector-main-menu-unpinned-container" class="vector-unpinned-container">
+		
+            	</div>
+
+	</div>
+</div>
+
+        </nav>
+                
+<a href="/view/Main_Page" class="mw-logo">
+	<span class="mw-logo-container skin-invert">
+		<img class="mw-logo-wordmark" alt="Teltonika Networks Wiki" src="/skins/TELTONIKA-LOGO-WHITE-RGB.png" style="width: 9.625em; height: 1.875em;">
+	</span>
+</a>
+
+            </div>
+            <div class="vector-header-end">
+                
+<div id="p-search" role="search" class="vector-search-box-vue  vector-search-box-collapses vector-search-box-show-thumbnail vector-search-box-auto-expand-width vector-search-box">
+	<a href="/view/Special:Search" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only search-toggle" title="Search Teltonika Networks Wiki [f]" accesskey="f"><span class="vector-icon mw-ui-icon-search mw-ui-icon-wikimedia-search cdx-button__icon"></span>
+
+<span>Search</span>
+	</a>
+	<div class="vector-typeahead-search-container">
+		<div class="cdx-typeahead-search cdx-typeahead-search--show-thumbnail cdx-typeahead-search--auto-expand-width">
+			<form action="/index.php" id="searchform" class="cdx-search-input cdx-search-input--has-end-button">
+				<div id="simpleSearch" class="cdx-search-input__input-wrapper"  data-search-loc="header-moved">
+					<div class="cdx-text-input cdx-text-input--has-start-icon">
+						<input
+							class="cdx-text-input__input mw-searchInput" autocomplete="off"
+							 type="search" name="search" placeholder="Search Teltonika Networks Wiki" aria-label="Search Teltonika Networks Wiki" autocapitalize="none" spellcheck="false" title="Search Teltonika Networks Wiki [f]" accesskey="f" id="searchInput"
+							>
+						<span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
+					</div>
+					<input type="hidden" name="title" value="Special:Search">
+				</div>
+				<button class="cdx-button cdx-search-input__end-button">Search</button>
+			</form>
+		</div>
+	</div>
+</div>
+
+                <nav class="vector-user-links vector-user-links-wide" aria-label="Personal tools">
+	<div class="vector-user-links-main">
+	
+<div id="p-vector-user-menu-preferences" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-vector-user-menu-userpage" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	<nav class="vector-appearance-landmark" aria-label="Appearance">
+		
+<div id="vector-appearance-dropdown" class="vector-dropdown "  title="Change the appearance of the page&#039;s font size, width, and color" >
+	<input type="checkbox" id="vector-appearance-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-appearance-dropdown" class="vector-dropdown-checkbox "  aria-label="Appearance"   >
+	<label id="vector-appearance-dropdown-label" for="vector-appearance-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-appearance mw-ui-icon-wikimedia-appearance cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Appearance</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+			<div id="vector-appearance-unpinned-container" class="vector-unpinned-container">
+				
+			</div>
+		
+	</div>
+</div>
+
+	</nav>
+	
+<div id="p-vector-user-menu-notifications" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-vector-user-menu-overflow" class="vector-menu mw-portlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="pt-login-2" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/index.php?title=Special:UserLogin&amp;returnto=RUT241+Monitoring+via+Modbus" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o" class=""><span>Log in</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+	</div>
+	
+<div id="vector-user-links-dropdown" class="vector-dropdown vector-user-menu vector-button-flush-right vector-user-menu-logged-out vector-user-links-dropdown--collapsible"  title="More options" >
+	<input type="checkbox" id="vector-user-links-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-user-links-dropdown" class="vector-dropdown-checkbox "  aria-label="Personal tools"   >
+	<label id="vector-user-links-dropdown-label" for="vector-user-links-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-ellipsis-invert mw-ui-icon-wikimedia-ellipsis-invert cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Personal tools</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+		
+<div id="p-personal" class="vector-menu mw-portlet mw-portlet-personal"  title="User menu" >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="pt-login" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/index.php?title=Special:UserLogin&amp;returnto=RUT241+Monitoring+via+Modbus" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o" class=""><span class="vector-icon mw-ui-icon-logIn mw-ui-icon-wikimedia-logIn cdx-button__icon"></span>
+
+<span>Log in</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+	</div>
+</div>
+
+</nav>
+
+                <div id="google_translate_element" style="display:none;"></div>
+                <ul class="tlt-page-links desktop-menu">
+                    <li class="navigation-title tlt-hasMenu notranslate" onclick="">
+                        <span id="default-language-placement" class="notranslate">EN</span>
+                        <nav class="inner-nav">
+                            <div class="tlt-container">
+                                <ul class="inner-nav-section">
+                                    <li class="nav-section-heading translate notranslate">
+                                        <span id="en-flag" data-lang="English" data-class="en">English</span>
+                                    </li>
+                                    <li class="nav-section-heading translate notranslate">
+                                        <span id="lt-flag" data-lang="Lithuanian" data-class="lt">Lietuvių</span>
+                                    </li>
+                                    <li class="nav-section-heading translate notranslate">
+                                        <span id="de-flag" data-lang="German" data-class="de">Deutsch</span>
+                                    </li>
+                                    <li class="nav-section-heading translate notranslate">
+                                        <span id="it-flag" data-lang="Italian" data-class="it">Italiano</span>
+                                    </li>
+                                    <li class="nav-section-heading translate notranslate">
+                                        <span id="es-flag" data-lang="Spanish" data-class="es">Español</span>
+                                    </li>
+                                    <li class="nav-section-heading translate notranslate">
+                                        <span id="fr-flag" data-lang="French" data-class="fr">Français</span>
+                                    </li>
+                                    <li class="nav-section-heading translate notranslate">
+                                        <span id="ru-flag" data-lang="Russian" data-class="ru">Русский</span>
+                                    </li>
+                                    <li class="nav-section-heading translate notranslate">
+                                        <span id="pl-flag" data-lang="Polish" data-class="pl">Polski</span>
+                                    </li>
+                                    <li class="nav-section-heading translate notranslate">
+                                        <span id="pt-flag" data-lang="Portuguese" data-class="pt">Português</span>
+                                    </li>
+                                    <li class="nav-section-heading translate notranslate">
+                                        <span id="ja-flag" data-lang="Japanese" data-class="ja">日本語</span>
+                                    </li>
+                                    <li class="nav-section-heading translate notranslate">
+                                        <span id="tr-flag" data-lang="Turkish" data-class="tr">Türkçe</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </nav>
+                    </li>
+                </ul>
+            </div>
+        </header>
+        
+    </div>
+</div>
+<div class="mw-page-container">
+	<div class="mw-page-container-inner">
+		<div class="vector-sitenotice-container">
+			<div id="siteNotice"></div>
+		</div>
+		<div class="vector-column-start">
+			<div class="vector-main-menu-container">
+		<div id="mw-navigation">
+			<nav id="mw-panel" class="vector-main-menu-landmark" aria-label="Site">
+				<div id="vector-main-menu-pinned-container" class="vector-pinned-container">
+				
+<div id="vector-main-menu" class="vector-main-menu vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-main-menu-pinnable-header vector-pinnable-header-pinned"
+	data-feature-name="main-menu-pinned"
+	data-pinnable-element-id="vector-main-menu"
+	data-pinned-container-id="vector-main-menu-pinned-container"
+	data-unpinned-container-id="vector-main-menu-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Main menu</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-main-menu.pin" aria-label="Move Main menu to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-main-menu.unpin" aria-label="Hide Main menu">hide</button>
+</div>
+
+	
+<div id="p-NAVIGATION" class="vector-menu mw-portlet mw-portlet-NAVIGATION"  >
+	<div class="vector-menu-heading">
+		NAVIGATION
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="n-Recent-changes" class="mw-list-item"><a href="/view/Special:RecentChanges"><span>Recent changes</span></a></li><li id="n-whatlinkshere" class="mw-list-item"><a href="/view/Special:WhatLinksHere/RUT241_Monitoring_via_Modbus"><span>What links here</span></a></li><li id="n-upload" class="mw-list-item"><a href="/view/Special:Upload"><span>Upload file</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-categorytree-portlet" class="vector-menu mw-portlet mw-portlet-categorytree-portlet"  >
+	<div class="vector-menu-heading">
+		Categories
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		<div class="after-portlet after-portlet-categorytree-portlet"><div class="CategoryTreeTag" data-ct-options="{&quot;mode&quot;:&quot;categories&quot;,&quot;hideprefix&quot;:&quot;categories&quot;,&quot;showcount&quot;:false,&quot;namespaces&quot;:false,&quot;notranslations&quot;:false}"><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="ALTOS_Routers" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:ALTOS_Routers" title="Category:ALTOS Routers">ALTOS Routers</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="ATRM_Routers" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:ATRM_Routers" title="Category:ATRM Routers">ATRM Routers</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="BAT_Uninterruptible_Power_Supplies" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:BAT_Uninterruptible_Power_Supplies" title="Category:BAT Uninterruptible Power Supplies">BAT Uninterruptible Power Supplies</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="CALYX" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:CALYX" title="Category:CALYX">CALYX</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="DAP_Industrial_Access_Points" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:DAP_Industrial_Access_Points" title="Category:DAP Industrial Access Points">DAP Industrial Access Points</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeEmptyBullet"></span> <bdi dir="ltr"><a href="/view/Category:Downloads" title="Category:Downloads">Downloads</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="EOL_Products" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:EOL_Products" title="Category:EOL Products">EOL Products</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="FAQ" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:FAQ" title="Category:FAQ">FAQ</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="General_Information" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:General_Information" title="Category:General Information">General Information</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="IoT_Platforms" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:IoT_Platforms" title="Category:IoT Platforms">IoT Platforms</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="NTP_Servers" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:NTP_Servers" title="Category:NTP Servers">NTP Servers</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="OTD_Outdoor_routers" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:OTD_Outdoor_routers" title="Category:OTD Outdoor routers">OTD Outdoor routers</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="OXA" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:OXA" title="Category:OXA">OXA</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="RUT_Routers" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:RUT_Routers" title="Category:RUT Routers">RUT Routers</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="RUTC_Routers" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:RUTC_Routers" title="Category:RUTC Routers">RUTC Routers</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="RUTM_Routers" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:RUTM_Routers" title="Category:RUTM Routers">RUTM Routers</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="RUTX_Routers" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:RUTX_Routers" title="Category:RUTX Routers">RUTX Routers</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="SWM_Switches" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:SWM_Switches" title="Category:SWM Switches">SWM Switches</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="TAP_Access_Points" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:TAP_Access_Points" title="Category:TAP Access Points">TAP Access Points</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="TCR_Routers" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:TCR_Routers" title="Category:TCR Routers">TCR Routers</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="TEG_Gateways" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:TEG_Gateways" title="Category:TEG Gateways">TEG Gateways</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="TRB_Gateways" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:TRB_Gateways" title="Category:TRB Gateways">TRB Gateways</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="TRM_Modems" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:TRM_Modems" title="Category:TRM Modems">TRM Modems</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="TSF_Switches" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:TSF_Switches" title="Category:TSF Switches">TSF Switches</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div><div class="CategoryTreeSection"><div class="CategoryTreeItem"><span class="CategoryTreeBullet"><a class="CategoryTreeToggle" data-mw-interface="" data-ct-title="TSW_Switches" aria-expanded="false"></a> </span> <bdi dir="ltr"><a href="/view/Category:TSW_Switches" title="Category:TSW Switches">TSW Switches</a></bdi></div><div class="CategoryTreeChildren" style="display:none"></div></div></div></div>
+	</div>
+</div>
+
+</div>
+
+				</div>
+		</nav>
+		</div>
+	</div>
+	<div class="vector-sticky-pinned-container">
+				<nav id="mw-panel-toc" aria-label="Contents" data-event-name="ui.sidebar-toc" class="mw-table-of-contents-container vector-toc-landmark">
+					<div id="vector-toc-pinned-container" class="vector-pinned-container">
+					<div id="vector-toc" class="vector-toc vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-toc-pinnable-header vector-pinnable-header-pinned"
+	data-feature-name="toc-pinned"
+	data-pinnable-element-id="vector-toc"
+	data-pinned-container-id="vector-toc-pinned-container"
+	data-unpinned-container-id="vector-toc-unpinned-container"
+>
+	<h2 class="vector-pinnable-header-label">Contents</h2>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-toc.pin" aria-label="Move Contents to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-toc.unpin" aria-label="Hide Contents">hide</button>
+</div>
+
+
+	<ul class="vector-toc-contents" id="mw-panel-toc-list">
+		<li id="toc-mw-content-text"
+			class="vector-toc-list-item vector-toc-level-1">
+			<a href="#" class="vector-toc-link">
+				<div class="vector-toc-text">Beginning</div>
+			</a>
+		</li>
+		<li id="toc-Introduction"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Introduction">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">1</span>
+				<span>Introduction</span>
+			</div>
+		</a>
+		
+		<ul id="toc-Introduction-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Configuring_the_router"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Configuring_the_router">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">2</span>
+				<span>Configuring the router</span>
+			</div>
+		</a>
+		
+		<ul id="toc-Configuring_the_router-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Installing_the_necessary_software"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Installing_the_necessary_software">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">3</span>
+				<span>Installing the necessary software</span>
+			</div>
+		</a>
+		
+		<ul id="toc-Installing_the_necessary_software-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Getting_router_parameters"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Getting_router_parameters">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">4</span>
+				<span>Getting router parameters</span>
+			</div>
+		</a>
+		
+			<button aria-controls="toc-Getting_router_parameters-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle Getting router parameters subsection</span>
+			</button>
+		
+		<ul id="toc-Getting_router_parameters-sublist" class="vector-toc-list">
+			<li id="toc-Get_Parameters"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Get_Parameters">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">4.1</span>
+					<span>Get Parameters</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Get_Parameters-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Modbus_read"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Modbus_read">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">4.2</span>
+					<span>Modbus read</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Modbus_read-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+	</li>
+	<li id="toc-Interpreting_the_response"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Interpreting_the_response">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">5</span>
+				<span>Interpreting the response</span>
+			</div>
+		</a>
+		
+			<button aria-controls="toc-Interpreting_the_response-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle Interpreting the response subsection</span>
+			</button>
+		
+		<ul id="toc-Interpreting_the_response-sublist" class="vector-toc-list">
+			<li id="toc-WAN_IP_address"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#WAN_IP_address">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">5.1</span>
+					<span>WAN IP address</span>
+				</div>
+			</a>
+			
+			<ul id="toc-WAN_IP_address-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Signal_strength"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Signal_strength">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">5.2</span>
+					<span>Signal strength</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Signal_strength-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Text"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Text">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">5.3</span>
+					<span>Text</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Text-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+	</li>
+	<li id="toc-Setting_router_values"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Setting_router_values">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">6</span>
+				<span>Setting router values</span>
+			</div>
+		</a>
+		
+			<button aria-controls="toc-Setting_router_values-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle Setting router values subsection</span>
+			</button>
+		
+		<ul id="toc-Setting_router_values-sublist" class="vector-toc-list">
+			<li id="toc-Set_Parameters"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Set_Parameters">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">6.1</span>
+					<span>Set Parameters</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Set_Parameters-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-APN"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#APN">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">6.2</span>
+					<span>APN</span>
+				</div>
+			</a>
+			
+			<ul id="toc-APN-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Send_SMS_message"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Send_SMS_message">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">6.3</span>
+					<span>Send SMS message</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Send_SMS_message-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+	</li>
+	<li id="toc-External_links"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#External_links">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">7</span>
+				<span>External links</span>
+			</div>
+		</a>
+		
+		<ul id="toc-External_links-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+</ul>
+</div>
+
+					</div>
+		</nav>
+			</div>
+		</div>
+		<div class="mw-content-container">
+			<main id="content" class="mw-body">
+				<header class="mw-body-header vector-page-titlebar no-font-mode-scale">
+					<nav aria-label="Contents" class="vector-toc-landmark">
+						
+<div id="vector-page-titlebar-toc" class="vector-dropdown vector-page-titlebar-toc vector-button-flush-left"  title="Table of Contents" >
+	<input type="checkbox" id="vector-page-titlebar-toc-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-page-titlebar-toc" class="vector-dropdown-checkbox "  aria-label="Toggle the table of contents"   >
+	<label id="vector-page-titlebar-toc-label" for="vector-page-titlebar-toc-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-listBullet mw-ui-icon-wikimedia-listBullet cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Toggle the table of contents</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+							<div id="vector-page-titlebar-toc-unpinned-container" class="vector-unpinned-container">
+			</div>
+		
+	</div>
+</div>
+
+					</nav>
+					<h1 id="firstHeading" class="firstHeading mw-first-heading"><span lang="en" dir="ltr"><span class="mw-page-title-main">RUT241 Monitoring via Modbus</span></span></h1>
+	</header>
+				<div class="vector-page-toolbar">
+					<div class="vector-page-toolbar-container">
+						<div id="left-navigation">
+							<nav aria-label="Namespaces">
+								
+<div id="p-associated-pages" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-associated-pages"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="ca-nstab-main" class="selected mw-list-item vector-tab-noicon"><a data-mw-interface  href="/view/RUT241_Monitoring_via_Modbus" title="View the content page [c]" accesskey="c" class=""><span>Page</span></a>
+</li>
+<li id="ca-talk" class="new mw-list-item vector-tab-noicon"><a data-mw-interface  href="/index.php?title=Talk:RUT241_Monitoring_via_Modbus&amp;action=edit&amp;redlink=1" rel="discussion" class="new" title="Discussion about the content page (page does not exist) [t]" accesskey="t"><span>Discussion</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+								
+<div id="vector-variants-dropdown" class="vector-dropdown emptyPortlet"  >
+	<input type="checkbox" id="vector-variants-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-variants-dropdown" class="vector-dropdown-checkbox " aria-label="Change language variant"    >
+	<label id="vector-variants-dropdown-label" for="vector-variants-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" aria-hidden="true"  ><span class="vector-dropdown-label-text">English</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+					
+<div id="p-variants" class="vector-menu mw-portlet mw-portlet-variants emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+				
+	</div>
+</div>
+
+							</nav>
+						</div>
+						<div id="right-navigation" class="vector-collapsible">
+							<nav aria-label="Views">
+			    
+<div id="p-views" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-views"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="ca-view" class="selected mw-list-item vector-menu-item--collapsible vector-tab-noicon"><a data-mw-interface  href="/view/RUT241_Monitoring_via_Modbus" class=""><span>Read</span></a>
+</li>
+<li id="ca-viewsource" class="mw-list-item vector-menu-item--collapsible vector-tab-noicon"><a data-mw-interface  href="/index.php?title=RUT241_Monitoring_via_Modbus&amp;action=edit" title="This page is protected.
+You can view its source [e]" accesskey="e" class=""><span>View source</span></a>
+</li>
+<li id="ca-history" class="mw-list-item vector-menu-item--collapsible vector-tab-noicon"><a data-mw-interface  href="/index.php?title=RUT241_Monitoring_via_Modbus&amp;action=history" title="Past revisions of this page [h]" accesskey="h" class=""><span>View history</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+			</nav>
+
+							<nav class="vector-page-tools-landmark" aria-label="Page tools">
+								
+<div id="vector-page-tools-dropdown" class="vector-dropdown vector-page-tools-dropdown"  >
+	<input type="checkbox" id="vector-page-tools-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-page-tools-dropdown" class="vector-dropdown-checkbox "  aria-label="Tools"   >
+	<label id="vector-page-tools-dropdown-label" for="vector-page-tools-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-verticalEllipsis mw-ui-icon-wikimedia-verticalEllipsis cdx-button__icon"></span>
+
+<span class="vector-dropdown-label-text">Tools</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+									<div id="vector-page-tools-unpinned-container" class="vector-unpinned-container">
+						
+<div id="vector-page-tools" class="vector-page-tools vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-page-tools-pinnable-header vector-pinnable-header-unpinned"
+	data-feature-name="page-tools-pinned"
+	data-pinnable-element-id="vector-page-tools"
+	data-pinned-container-id="vector-page-tools-pinned-container"
+	data-unpinned-container-id="vector-page-tools-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Tools</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-page-tools.pin" aria-label="Move Tools to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-page-tools.unpin" aria-label="Hide Tools">hide</button>
+</div>
+
+	
+<div id="p-cactions" class="vector-menu mw-portlet mw-portlet-cactions emptyPortlet vector-has-collapsible-items"  >
+	<div class="vector-menu-heading">
+		Actions
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="ca-view-more" class="selected mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/view/RUT241_Monitoring_via_Modbus" class=""><span class="vector-icon mw-ui-icon-eye mw-ui-icon-wikimedia-eye cdx-button__icon"></span>
+
+<span>Read</span></a>
+</li>
+<li id="ca-viewsource-more" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/index.php?title=RUT241_Monitoring_via_Modbus&amp;action=edit" title="This page is protected.
+You can view its source [e]" accesskey="e" class=""><span class="vector-icon mw-ui-icon-editLock mw-ui-icon-wikimedia-editLock cdx-button__icon"></span>
+
+<span>View source</span></a>
+</li>
+<li id="ca-history-more" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="/index.php?title=RUT241_Monitoring_via_Modbus&amp;action=history" title="Past revisions of this page [h]" accesskey="h" class=""><span class="vector-icon mw-ui-icon-history mw-ui-icon-wikimedia-history cdx-button__icon"></span>
+
+<span>View history</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+<div id="p-tb" class="vector-menu mw-portlet mw-portlet-tb"  >
+	<div class="vector-menu-heading">
+		General
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="t-whatlinkshere" class="mw-list-item"><a href="/view/Special:WhatLinksHere/RUT241_Monitoring_via_Modbus" title="A list of all wiki pages that link here [j]" accesskey="j"><span>What links here</span></a></li><li id="t-recentchangeslinked" class="mw-list-item"><a href="/view/Special:RecentChangesLinked/RUT241_Monitoring_via_Modbus" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k"><span>Related changes</span></a></li><li id="t-print" class="mw-list-item"><a href="javascript:print();" rel="alternate" title="Printable version of this page [p]" accesskey="p"><span>Printable version</span></a></li><li id="t-permalink" class="mw-list-item"><a href="/index.php?title=RUT241_Monitoring_via_Modbus&amp;oldid=107147" title="Permanent link to this revision of this page"><span>Permanent link</span></a></li><li id="t-info" class="mw-list-item"><a href="/index.php?title=RUT241_Monitoring_via_Modbus&amp;action=info" title="More information about this page"><span>Page information</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+</div>
+
+									</div>
+				
+	</div>
+</div>
+
+							</nav>
+						</div>
+					</div>
+				</div>
+				<div class="vector-column-end no-font-mode-scale">
+					<div class="vector-sticky-pinned-container">
+						<nav class="vector-page-tools-landmark" aria-label="Page tools">
+							<div id="vector-page-tools-pinned-container" class="vector-pinned-container">
+				
+							</div>
+		</nav>
+						<nav class="vector-appearance-landmark" aria-label="Appearance">
+							<div id="vector-appearance-pinned-container" class="vector-pinned-container">
+				<div id="vector-appearance" class="vector-appearance vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-appearance-pinnable-header vector-pinnable-header-pinned"
+	data-feature-name="appearance-pinned"
+	data-pinnable-element-id="vector-appearance"
+	data-pinned-container-id="vector-appearance-pinned-container"
+	data-unpinned-container-id="vector-appearance-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Appearance</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-appearance.pin" aria-label="Move Appearance to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-appearance.unpin" aria-label="Hide Appearance">hide</button>
+</div>
+
+
+</div>
+
+							</div>
+		</nav>
+					</div>
+				</div>
+				<div id="bodyContent" class="vector-body" aria-labelledby="firstHeading" data-mw-ve-target-container>
+					<div class="vector-body-before-content">
+							<div class="mw-indicators">
+		</div>
+
+						<div id="siteSub" class="noprint">From Teltonika Networks Wiki</div>
+						<div id="contentSub"><div id="mw-content-subtitle"></div></div>
+						
+					</div>
+					
+					<div id="mw-content-text" class="mw-body-content"><small><a href="https://wiki.teltonika-networks.com/view/RUT241_Configuration_Examples">RUT241 Configuration Examples</a> > <b>RUT241 Monitoring via Modbus</b></small><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr" data-mw-parsoid-version="0.24.2.0" data-mw-html-version="2.8.0"><section data-mw-section-id="0" about="#mwt2" typeof="mw:Transclusion" id="mwAQ" data-mw='{"parts":[{"template":{"target":{"wt":"Template: Networking_rutos_monitoring_via_modbus\n","href":"./Template:Networking_rutos_monitoring_via_modbus"},"params":{"name":{"wt":"RUT241"},"series":{"wt":"RUT2M"},"wifi":{"wt":"1"},"mobile":{"wt":"1"}},"i":0}}]}'><p about="#mwt1" typeof="mw:Transclusion" id="mwAg" data-mw='{"parts":[{"template":{"target":{"wt":"Template: Networking_rutos_monitoring_via_modbus\n","href":"./Template:Networking_rutos_monitoring_via_modbus"},"params":{"name":{"wt":"RUT241"},"series":{"wt":"RUT2M"},"wifi":{"wt":"1"},"mobile":{"wt":"1"}},"i":0}}]}'>Router monitoring via Modbus TCP Linux guide applies to RUT241 devices.</p><figure class="mw-halign-right" typeof="mw:File" about="#mwt1"><a href="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_logo.png" class="mw-file-description"><img resource="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_logo.png" src="/images/thumb/4/4d/Configuration_examples_modbus_logo.png/300px-Configuration_examples_modbus_logo.png" decoding="async" loading="lazy" srcset="/images/thumb/4/4d/Configuration_examples_modbus_logo.png/600px-Configuration_examples_modbus_logo.png 2x" data-file-width="1024" data-file-height="326" data-file-type="bitmap" height="96" width="300" class="mw-file-element"/></a><figcaption></figcaption></figure><span about="#mwt1">
+
+</span><meta property="mw:PageProp/toc" about="#mwt1" data-mw='{"autoGenerated":true}'/></section><section data-mw-section-id="-1" about="#mwt2" id="mwAw" aria-labelledby="Introduction"><div class="mw-heading mw-heading2"><h2 about="#mwt1" id="Introduction">Introduction</h2></div><span about="#mwt1" id="mwBA">
+
+</span><p about="#mwt1" id="mwBQ"><b id="mwBg">Modbus</b> is a serial communications protocol originally published by Modicon (now Schneider Electric) in 1979 for use with its programmable logic controllers (PLCs). Modbus has become a de facto standard communication protocol and is now a commonly available means of connecting industrial electronic devices. The main reasons for the use of Modbus in the industrial environment are:</p><span about="#mwt1" id="mwBw">
+
+</span><ul about="#mwt1" id="mwCA"><li id="mwCQ">developed with industrial applications in mind,</li>
+<li id="mwCg">openly published and royalty-free,</li>
+<li id="mwCw">easy to deploy and maintain,</li>
+<li id="mwDA">moves raw bits or words without placing many restrictions on vendors.</li></ul><span about="#mwt1" id="mwDQ">
+
+</span><p about="#mwt1" id="mwDg">Modbus enables communication among many devices connected to the same network, for example, a system that measures temperature and humidity and communicates the results to a computer. Modbus is often used to connect a supervisory computer with a remote terminal unit (RTU) in supervisory control and data acquisition (SCADA) systems. Many of the data types are named from its use in driving relays: a single-bit physical output is called a coil, and a single-bit physical input is called a discrete input or a contact.</p><span about="#mwt1" id="mwDw">
+
+</span><p about="#mwt1" id="mwEA">This article provides a guide on how to use Modbus TCP to monitor RUT241 routers with a PC using a Linux Operating System.</p><span about="#mwt1" id="mwEQ">
+</span></section><section data-mw-section-id="-1" about="#mwt2" id="mwEg" aria-labelledby="Configuring_the_router"><div class="mw-heading mw-heading2"><h2 about="#mwt1" id="Configuring_the_router">Configuring the router</h2></div><span about="#mwt1" id="mwEw">
+
+</span><p about="#mwt1" id="mwFA">In order to start using Modbus TCP, we must first configure the router. Modbus TCP configuration from the router's side is very simple. All you need to do is log in to the router's WebUI, go to <b id="mwFQ">Services → Modbus</b>, <b id="mwFg">Enable</b> the Modbus TCP service, enter a <b id="mwFw">Port</b> number through which the Modbus TCP communication will take place and <b id="mwGA">Allow remote access</b> if you wish to connect to the router remotely (from WAN).</p><span about="#mwt1" id="mwGQ">
+
+</span><p about="#mwt1" id="mwGg"><span class="mw-default-size mw-image-border tlt-border" typeof="mw:File" id="mwGw"><a href="https://wiki.teltonika-networks.com/view/File:Networking_rutos_manual_modbus_modbus_tcp_server.png" class="mw-file-description" id="mwHA"><img resource="https://wiki.teltonika-networks.com/view/File:Networking_rutos_manual_modbus_modbus_tcp_server.png" src="/images/e/ea/Networking_rutos_manual_modbus_modbus_tcp_server.png" decoding="async" loading="lazy" data-file-width="965" data-file-height="609" data-file-type="bitmap" height="609" width="965" class="mw-file-element" id="mwHQ"/></a></span></p><span about="#mwt1" id="mwHg">
+
+</span></section><section data-mw-section-id="-1" about="#mwt2" id="mwHw" aria-labelledby="Installing_the_necessary_software"><div class="mw-heading mw-heading2"><h2 about="#mwt1" id="Installing_the_necessary_software">Installing the necessary software</h2></div><span about="#mwt1" id="mwIA">
+
+</span><p about="#mwt1" id="mwIQ">Next you'll need software capable of communicating via Modbus. The software that we'll be using for this guide is called <b id="mwIg">modbus-cli</b>. To get it you'll first have to install <b id="mwIw">ruby</b>. To do so, open the <b id="mwJA">Terminal</b> app and enter these commands.</p><span about="#mwt1" id="mwJQ">
+
+</span><pre about="#mwt1" id="mwJg">$ sudo apt-get install ruby
+$ sudo gem install modbus-cli</pre><span about="#mwt1" id="mwJw">
+
+</span></section><section data-mw-section-id="-1" about="#mwt2" id="mwKA" aria-labelledby="Getting_router_parameters"><div class="mw-heading mw-heading2"><h2 about="#mwt1" id="Getting_router_parameters">Getting router parameters</h2></div><span about="#mwt1" id="mwKQ">
+
+</span><p about="#mwt1" id="mwKg">Modbus TCP can be used to both <b id="mwKw">get</b> and <b id="mwLA">set</b> certain router parameters. First lets do an overview of how to obtain parameters via Modbus TCP. Please keep in mind that in order to get routers parameters when using <b id="mwLQ"><a rel="mw:ExtLink nofollow" href="https://wiki.teltonika-networks.com/view/RUT241_Modbus#Requests_configuration" class="external text" target="_blank" id="mwLg">Request Configuration</a></b> you need to use <b id="mwLw">Register Number</b> instead of <b id="mwMA">Register Address</b>.</p><span about="#mwt1" id="mwMQ">
+
+</span><section data-mw-section-id="-1" id="mwMg" aria-labelledby="Get_Parameters"><div class="mw-heading mw-heading3"><h3 about="#mwt1" id="Get_Parameters">Get Parameters</h3></div><span about="#mwt1" id="mwMw">
+</span><hr about="#mwt1" id="mwNA"/><span about="#mwt1" id="mwNQ">
+</span><p about="#mwt1" id="mwNg">Modbus parameters are held within <b id="mwNw">registers</b>. Each register contains 2 bytes of information. For simplification, the number of registers for storing numbers is 2 (4 bytes), while the number of registers for storing text information is 16 (32 bytes). </p><span about="#mwt1" id="mwOA">
+
+</span><p about="#mwt1" id="mwOQ">The register numbers and corresponding system values are described in the table below:
+<br id="mwOg"/> <br id="mwOw"/></p><span about="#mwt1" id="mwPA">
+</span><table class="nd-othertables" about="#mwt1" id="mwPQ">
+    <tbody id="mwPg"><tr id="mwPw">
+        <th width="546" id="mwQA">required value</th>
+       	<th width="200" id="mwQQ">register address</th>
+        <th width="200" id="mwQg">register number</th>
+       	<th width="200" id="mwQw">number of registers</th>
+       	<th width="200" id="mwRA">representation</th>
+    </tr>
+    <tr id="mwRQ">
+      	<td id="mwRg">System uptime</td>
+       	<td id="mwRw">1</td>
+        <td id="mwSA">2</td>
+       	<td id="mwSQ">2</td>
+        <td id="mwSg">32 bit unsigned integer</td>
+    </tr><tr id="mwSw">
+      	<td id="mwTA">Mobile signal strength (<a rel="mw:WikiLink" href="https://wiki.teltonika-networks.com/view/RSSI" title="RSSI" id="mwTQ">RSSI</a> in dBm)</td>
+       	<td id="mwTg">3</td>
+        <td id="mwTw">4</td>   
+       	<td id="mwUA">2</td>
+        <td id="mwUQ">32 bit integer</td>
+    </tr>
+    <tr id="mwUg">
+      	<td id="mwUw">Temperature (in 0.1 °C)</td>
+       	<td id="mwVA">5</td>
+        <td id="mwVQ">6</td>
+       	<td id="mwVg">2</td>
+        <td id="mwVw">32 bit integer</td>
+    </tr>
+    <tr id="mwWA">
+      	<td id="mwWQ">System hostname</td>
+       	<td id="mwWg">7</td>
+        <td id="mwWw">8</td>
+       	<td id="mwXA">16</td>
+        <td id="mwXQ">ASCII</td>
+    </tr><tr id="mwXg">
+      	<td id="mwXw">GSM operator name</td>
+       	<td id="mwYA">23</td>
+        <td id="mwYQ">24</td>
+       	<td id="mwYg">16</td>
+        <td id="mwYw">ASCII</td>
+    </tr>
+    <tr id="mwZA">
+      	<td id="mwZQ">Serial number</td>
+       	<td id="mwZg">39</td>
+        <td id="mwZw">40</td>
+       	<td id="mwaA">16</td>
+        <td id="mwaQ">ASCII</td>
+    </tr>
+    <tr id="mwag">
+      	<td id="mwaw">Device name</td>
+       	<td id="mwbA">71</td>
+        <td id="mwbQ">72</td>
+       	<td id="mwbg">16</td>
+        <td id="mwbw">ASCII</td>
+    </tr><tr id="mwcA">
+      	<td id="mwcQ">Active SIM card</td>
+       	<td id="mwcg">87</td>
+        <td id="mwcw">88</td>
+       	<td id="mwdA">16</td>
+        <td id="mwdQ">ASCII</td>
+    </tr>
+    <tr id="mwdg">
+      	<td id="mwdw">Network registration info</td>
+       	<td id="mweA">103</td>
+        <td id="mweQ">104</td> 
+       	<td id="mweg">16</td>
+        <td id="mwew">ASCII</td>
+    </tr>
+    <tr id="mwfA">
+      	<td id="mwfQ">Network type</td>
+       	<td id="mwfg">119</td>
+        <td id="mwfw">120</td>
+       	<td id="mwgA">16</td>
+        <td id="mwgQ">ASCII</td>
+    </tr>
+    <tr id="mwgg">
+      	<td id="mwgw">WAN IP address</td>
+       	<td id="mwhA">139</td>
+        <td id="mwhQ">140</td>
+       	<td id="mwhg">2</td>
+        <td id="mwhw">8 bit unsigned integer</td>
+    </tr><tr id="mwiA">
+       <td id="mwiQ">Mobile data received this day (SIM1)</td>
+       <td id="mwig">185</td>
+       <td id="mwiw">186</td>
+       <td id="mwjA">2</td>
+       <td id="mwjQ">32 bit unsigned integer</td>
+    </tr>
+    <tr id="mwjg">
+       <td id="mwjw">Mobile data sent this day (SIM1)</td>
+       <td id="mwkA">187</td>
+       <td id="mwkQ">188</td>
+       <td id="mwkg">2</td>
+       <td id="mwkw">32 bit unsigned integer</td>
+    </tr>
+    <tr id="mwlA">
+       <td id="mwlQ">Mobile data received this week (SIM1)</td>
+       <td id="mwlg">189</td>
+       <td id="mwlw">190</td>
+       <td id="mwmA">2</td>
+       <td id="mwmQ">32 bit unsigned integer</td>
+    </tr>
+    <tr id="mwmg">
+       <td id="mwmw">Mobile data sent this week (SIM1)</td>
+       <td id="mwnA">191</td>
+       <td id="mwnQ">192</td>
+       <td id="mwng">2</td>
+       <td id="mwnw">32 bit unsigned integer</td>
+     </tr>
+     <tr id="mwoA">
+       <td id="mwoQ">Mobile data received this month (SIM1)</td>
+       <td id="mwog">193</td>
+       <td id="mwow">194</td>
+       <td id="mwpA">2</td>
+       <td id="mwpQ">32 bit unsigned integer</td>
+     </tr>
+     <tr id="mwpg">
+       <td id="mwpw">Mobile data sent this month (SIM1)</td>
+       <td id="mwqA">195</td>
+       <td id="mwqQ">196</td>
+       <td id="mwqg">2</td>
+       <td id="mwqw">32 bit unsigned integer</td>
+     </tr>
+     <tr id="mwrA">
+        <td id="mwrQ">Mobile data received last 24h (SIM1)</td>
+        <td id="mwrg">197</td>
+        <td id="mwrw">198</td>
+        <td id="mwsA">2</td>
+        <td id="mwsQ">32 bit unsigned integer</td>
+     </tr>
+     <tr id="mwsg">
+        <td id="mwsw">Mobile data sent last 24h (SIM1)</td>
+        <td id="mwtA">199</td>
+        <td id="mwtQ">200</td>
+        <td id="mwtg">2</td>
+        <td id="mwtw">32 bit unsigned integer</td>
+     </tr><tr id="mwuA">
+         <td id="mwuQ">Active SIM card (Reading returns current sim card index)</td>
+         <td id="mwug">205</td>
+         <td id="mwuw">206</td>
+         <td id="mwvA">1</td>
+         <td id="mwvQ">16 bit unsigned integer</td>
+      </tr>
+      <tr id="mwvg">
+         <td id="mwvw">Mobile data received last 7 days (SIM1)</td>
+         <td id="mwwA">292</td>
+         <td id="mwwQ">293</td>
+         <td id="mwwg">2</td>
+         <td id="mwww">32 bit unsigned integer</td>
+      </tr>
+      <tr id="mwxA">
+         <td id="mwxQ">Mobile data sent last 7 days (SIM1)</td>
+         <td id="mwxg">294</td>
+         <td id="mwxw">295</td>
+         <td id="mwyA">2</td>
+         <td id="mwyQ">32 bit unsigned integer</td>
+       </tr>
+       <tr id="mwyg">
+         <td id="mwyw">Mobile data received last 30 days (SIM1)</td>
+         <td id="mwzA">296</td>
+         <td id="mwzQ">297</td>
+         <td id="mwzg">2</td>
+         <td id="mwzw">32 bit unsigned integer</td>
+       </tr>
+       <tr id="mw0A">
+         <td id="mw0Q">Mobile data sent last 30 days (SIM1)</td>
+         <td id="mw0g">298</td>
+         <td id="mw0w">299</td>
+         <td id="mw1A">2</td>
+         <td id="mw1Q">32 bit unsigned integer</td>
+       </tr><tr id="mw1g">
+      <td id="mw1w">Modem ID</td>
+      <td id="mw2A">328</td>
+      <td id="mw2Q">329</td>
+      <td id="mw2g">8</td>
+      <td id="mw2w">ASCII</td>
+   </tr><tr id="mw3A">
+      <td id="mw3Q">IMSI</td>
+      <td id="mw3g">348</td>
+      <td id="mw3w">349</td>
+      <td id="mw4A">16</td>
+      <td id="mw4Q">ASCII</td>
+   </tr>
+   <tr id="mw4g">
+      <td id="mw4w">Unix timestamp</td>
+      <td id="mw5A">364</td>
+      <td id="mw5Q">365</td>
+      <td id="mw5g">2</td>
+      <td id="mw5w">32 bit unsigned integer</td>
+   </tr>
+   <tr id="mw6A">
+      <td id="mw6Q">Local ISO time</td>
+      <td id="mw6g">366</td>
+      <td id="mw6w">367</td>
+      <td id="mw7A">12</td>
+      <td id="mw7Q">ASCII</td>
+   </tr>
+   <tr id="mw7g">
+      <td id="mw7w">UTC time</td>
+      <td id="mw8A">378</td>
+      <td id="mw8Q">379</td>
+      <td id="mw8g">12</td>
+      <td id="mw8w">ASCII</td>
+   </tr>
+   <tr id="mw9A">
+      <td id="mw9Q">LAN IP</td>
+      <td id="mw9g">394</td>
+      <td id="mw9w">395</td>
+      <td id="mw-A">2</td>
+      <td id="mw-Q">32 bit unsigned integer</td>
+   </tr><tr id="mw-g">
+      <td id="mw-w">Add SMS</td>
+      <td id="mw_A">397</td>
+      <td id="mw_Q">398</td>
+      <td id="mw_g">90</td>
+      <td id="mw_w">ASCII</td>
+   </tr><tr id="mwAQA">
+        <td id="mwAQE">Mobile data received last month (SIM1)</td>
+        <td id="mwAQI">487</td>
+        <td id="mwAQM">488</td>
+        <td id="mwAQQ">4</td>
+        <td id="mwAQU">32 bit unsigned integer</td>
+    </tr>
+    <tr id="mwAQY">
+        <td id="mwAQc">Mobile data sent last month (SIM1)</td>
+        <td id="mwAQg">491</td>
+        <td id="mwAQk">492</td>
+        <td id="mwAQo">4</td>
+        <td id="mwAQs">32 bit unsigned integer</td>
+    </tr><tr id="mwAQw">
+        <td id="mwAQ0">Mobile data received last week (SIM1)</td>
+        <td id="mwAQ4">503</td>
+        <td id="mwAQ8">504</td>
+        <td id="mwARA">4</td>
+        <td id="mwARE">32 bit unsigned integer</td>
+    </tr>
+    <tr id="mwARI">
+        <td id="mwARM">Mobile data sent last week (SIM1)</td>
+        <td id="mwARQ">507</td>
+        <td id="mwARU">508</td>
+        <td id="mwARY">4</td>
+        <td id="mwARc">32 bit unsigned integer</td>
+    </tr>
+</tbody></table><span about="#mwt1" id="mwARg">
+
+</span></section><section data-mw-section-id="-1" id="mwARk" aria-labelledby="Modbus_read"><div class="mw-heading mw-heading3"><h3 about="#mwt1" id="Modbus_read">Modbus read</h3></div><span about="#mwt1" id="mwARo">
+</span><hr about="#mwt1" id="mwARs"/><span about="#mwt1" id="mwARw">
+</span><p about="#mwt1" id="mwAR0">To obtain parameters from the system, the <b id="mwAR4">modbus read</b> command is used. The syntax for this command is:</p><span about="#mwt1" id="mwAR8">
+
+</span><pre about="#mwt1" id="mwASA">$ modbus read [OPTIONS] HOST_NAME REGISTER_ADDRESS NUMBER_OF_REGISTERS</pre><span about="#mwt1" id="mwASE">
+
+</span><p about="#mwt1" id="mwASI"><b id="mwASM">OPTIONS</b> can describe things like data type, port number, type of addressing, etc. </p><span about="#mwt1" id="mwASQ">
+
+</span><p about="#mwt1" id="mwASU"><b id="mwASY">HOST_NAME</b> is the router's hostname or IP address (WAN IP, if you are connecting remotely).</p><span about="#mwt1" id="mwASc">
+
+</span><p about="#mwt1" id="mwASg"><b id="mwASk">REGISTER_ADDRESS</b> specifies the register that you wish to read.</p><span about="#mwt1" id="mwASo">
+
+</span><p about="#mwt1" id="mwASs"><b id="mwASw">NUMBER_OF_REGISTERS</b> specifies how many registers should be read starting from the register specified in <b id="mwAS0">REGISTER_ADDRESS</b>.</p><span about="#mwt1" id="mwAS4">
+
+</span><p about="#mwt1" id="mwAS8"><b id="mwATA">Note:</b> all of this information and more can be viewed by executing these commands in The Linux Terminal: <b id="mwATE">modbus read -h</b> or <b id="mwATI">modbus read --help</b>.</p><span about="#mwt1" id="mwATM">
+
+</span><p about="#mwt1" id="mwATQ">For the first example, lets use a modbus read command to attempt to obtain the router's uptime value in seconds. If you look back at the table above, you will see that the uptime value is stored in two registers starting from the first register, therefore:</p><span about="#mwt1" id="mwATU">
+
+</span><pre about="#mwt1" id="mwATY">$ modbus read -w -p 12345 192.168.1.1 %MW001 2</pre><span about="#mwt1" id="mwATc">
+
+</span><p about="#mwt1" id="mwATg"><b id="mwATk">-w</b> specifies the data type. In this case, unsigned 16 bit integers.</p><span about="#mwt1" id="mwATo">
+
+</span><p about="#mwt1" id="mwATs"><b id="mwATw">-p</b> specifies the port number.</p><span about="#mwt1" id="mwAT0">
+
+</span><p about="#mwt1" id="mwAT4"><b id="mwAT8">192.168.1.1</b> - the router's LAN IP address.</p><span about="#mwt1" id="mwAUA">
+
+</span><p about="#mwt1" id="mwAUE"><b id="mwAUI">%MW001</b> specifies the register address.</p><span about="#mwt1" id="mwAUM">
+
+</span><p about="#mwt1" id="mwAUQ"><b id="mwAUU">2</b> - specifies how many registers should be read.</p><span about="#mwt1" id="mwAUY">
+</span><p about="#mwt1" id="mwAUc">
+<br id="mwAUg"/>
+<span class="mw-default-size" typeof="mw:File" id="mwAUk"><a href="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_uptime_example.png" class="mw-file-description" id="mwAUo"><img resource="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_uptime_example.png" src="/images/9/9a/Configuration_examples_modbus_uptime_example.png" decoding="async" loading="lazy" data-file-width="704" data-file-height="518" data-file-type="bitmap" height="518" width="704" class="mw-file-element" id="mwAUs"/></a></span></p><span about="#mwt1" id="mwAUw">
+
+</span><p about="#mwt1" id="mwAU0">As you can see from the example above, the router returns the values stored in two registers: the first one and the second one. The values returned are presented in <b id="mwAU4">decimal</b> form.</p><span about="#mwt1" id="mwAU8">
+
+</span></section></section><section data-mw-section-id="-1" about="#mwt2" id="mwAVA" aria-labelledby="Interpreting_the_response"><div class="mw-heading mw-heading2"><h2 about="#mwt1" id="Interpreting_the_response">Interpreting the response</h2></div><span about="#mwt1" id="mwAVE">
+
+</span><p about="#mwt1" id="mwAVI">The values are returned in decimal and, if you add <b id="mwAVM">-D</b> to the command, hexadecimal forms. Sometimes the answer is self-explanatory as in the example above. But, since a register only hold 2 bytes (16 bits) of information, the value stored in a register can't be higher than <b id="mwAVQ">65535 (2<sup id="mwAVU">16</sup> -1)</b>. So what happens if the router's uptime is higher than that? Lets examine another example where the router's uptime is higher than 65535: </p><span about="#mwt1" id="mwAVY">
+
+</span><p about="#mwt1" id="mwAVc"><span class="mw-default-size" typeof="mw:File" id="mwAVg"><a href="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_higher_uptime_example_v2.png" class="mw-file-description" id="mwAVk"><img resource="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_higher_uptime_example_v2.png" src="/images/6/6a/Configuration_examples_modbus_higher_uptime_example_v2.png" decoding="async" loading="lazy" data-file-width="690" data-file-height="484" data-file-type="bitmap" height="484" width="690" class="mw-file-element" id="mwAVo"/></a></span></p><span about="#mwt1" id="mwAVs">
+
+</span><p about="#mwt1" id="mwAVw">When the value climbs over 65535 the counter resets and the value held by the first register increases by 1. So one way to interpret the results would be to multiply the value in the first register by 65536 (2<sup id="mwAV0">16</sup>) and add it to the value of the second register: <b id="mwAV4">%MW1 * 65536 + %MW2</b>. Which, following from the example above, would be: <b id="mwAV8">1 * 65536 + 3067 = 68603 s</b> or <b id="mwAWA">19 hours 3 minutes 23 seconds</b>. </p><span about="#mwt1" id="mwAWE">
+
+</span><p about="#mwt1" id="mwAWI">However, while this works when calculating uptime values, it will not work for all parameters. The correct way to calculate the final values would be to first convert them to <b id="mwAWM">binary</b>. As mentioned earlier in this chapter, a register holds 16 bits of information, which can be represented by a 16-digit long binary number. Following from the example above, the first register's value of 1 converted to binary would be <b id="mwAWQ">0000 0000 0000 0001</b> and the second register's value of 3067 would be <b id="mwAWU">0000 1011 1111 1011</b>. You can easily convert numbers from one numeral system to another using any online conversion tool:</p><span about="#mwt1" id="mwAWY">
+
+</span><p about="#mwt1" id="mwAWc"><span class="mw-default-size" typeof="mw:File" id="mwAWg"><a href="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_decimal_to_binary.png" class="mw-file-description" id="mwAWk"><img resource="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_decimal_to_binary.png" src="/images/d/d5/Configuration_examples_modbus_decimal_to_binary.png" decoding="async" loading="lazy" data-file-width="782" data-file-height="140" data-file-type="bitmap" height="140" width="782" class="mw-file-element" id="mwAWo"/></a></span></p><span about="#mwt1" id="mwAWs">
+
+</span><p about="#mwt1" id="mwAWw">The zeros at the beginning are added to represent the fact that the numbers are expressed in a 16-bit format. The next step is to add the two values, but not in the traditional sense. Instead, the value of the second register should act as an extension of the value of the first register or, to put it more simply, the values should be added up as if they were strings, i.e., <b id="mwAW0">0000 0000 0000 0001 + 0000 1011 1111 1011 = 0000 0000 0000 0001 0000 1011 1111 1011</b>. What happens here is that in this sum the first register's value of 1 shouldn't be considered as 1, but instead as <b id="mwAW4">65536 (2<sup id="mwAW8">16</sup>)</b> , which is the value of the 17th digit of a 32-bit long binary number. If you convert this value back to decimal, you will see that we get the same answer:</p><span about="#mwt1" id="mwAXA">
+
+</span><p about="#mwt1" id="mwAXE"><span class="mw-default-size" typeof="mw:File" id="mwAXI"><a href="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_binary_to_decimal.png" class="mw-file-description" id="mwAXM"><img resource="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_binary_to_decimal.png" src="/images/9/9b/Configuration_examples_modbus_binary_to_decimal.png" decoding="async" loading="lazy" data-file-width="780" data-file-height="156" data-file-type="bitmap" height="156" width="780" class="mw-file-element" id="mwAXQ"/></a></span></p><span about="#mwt1" id="mwAXU">
+
+</span><section data-mw-section-id="-1" id="mwAXY" aria-labelledby="WAN_IP_address"><div class="mw-heading mw-heading3"><h3 about="#mwt1" id="WAN_IP_address">WAN IP address</h3></div><span about="#mwt1" id="mwAXc">
+</span><hr about="#mwt1" id="mwAXg"/><span about="#mwt1" id="mwAXk">
+</span><p about="#mwt1" id="mwAXo">Lets examine a different, more complex example by issuing a request for the router's <b id="mwAXs">WAN IP address</b>. If you look at the <b id="mwAXw"><a rel="mw:WikiLink" href="https://wiki.teltonika-networks.com/view/Monitoring_via_Modbus#List_of_parameters" title="Monitoring via Modbus" id="mwAX0">table</a></b> above, you will see that the WAN IP address value is contained within the 139th and 140th registers. Therefore, we should specify the 139th address and read 2 registers from that address:</p><span about="#mwt1" id="mwAX4">
+
+</span><pre about="#mwt1" id="mwAX8">$ modbus read -w -p 12345 192.168.1.1 %MW139 2</pre><span about="#mwt1" id="mwAYA">
+
+</span><p about="#mwt1" id="mwAYE"><span class="mw-default-size" typeof="mw:File" id="mwAYI"><a href="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_wan_ip_v2.png" class="mw-file-description" id="mwAYM"><img resource="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_wan_ip_v2.png" src="/images/9/9b/Configuration_examples_modbus_wan_ip_v2.png" decoding="async" loading="lazy" data-file-width="813" data-file-height="482" data-file-type="bitmap" height="482" width="813" class="mw-file-element" id="mwAYQ"/></a></span></p><span about="#mwt1" id="mwAYU">
+
+</span><p about="#mwt1" id="mwAYY">An IPv4 address is divided into 4 segments. Each segment contains <b id="mwAYc">8 bits</b> (or 1 byte) of information:</p><span about="#mwt1" id="mwAYg">
+</span><p about="#mwt1" id="mwAYk">
+<br id="mwAYo"/>
+<span class="mw-default-size mw-image-border tlt-border" typeof="mw:File" id="mwAYs"><a href="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_binary_ip_v2.png" class="mw-file-description" id="mwAYw"><img resource="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_binary_ip_v2.png" src="/images/8/80/Configuration_examples_modbus_binary_ip_v2.png" decoding="async" loading="lazy" data-file-width="588" data-file-height="185" data-file-type="bitmap" height="185" width="588" class="mw-file-element" id="mwAY0"/></a></span></p><span about="#mwt1" id="mwAY4">
+</span><p about="#mwt1" id="mwAY8">
+<br id="mwAZA"/>
+So in order to get the WAN IP address from the response received, we'll need to convert the values of both registers to binary and split them into <b id="mwAZE">8-bit segments</b>. Lets do that with the values from the last example:</p><span about="#mwt1" id="mwAZI">
+
+</span><p about="#mwt1" id="mwAZM"><b id="mwAZQ">%MW139   2692</b> and <b id="mwAZU">%MW140   30404</b>, which converted to binary would be: <b id="mwAZY">2692 → 0000 1010 1000 0100</b><span typeof="mw:DisplaySpace" id="mwAZc"> </span>; <b id="mwAZg">30404 → 0111 0110 1100 0100</b>.</p><span about="#mwt1" id="mwAZk">
+
+</span><p about="#mwt1" id="mwAZo">As discussed earlier, we'll need to separate the two numbers into 8-bit segments to get the IP address:</p><span about="#mwt1" id="mwAZs">
+</span><p about="#mwt1" id="mwAZw">
+<br id="mwAZ0"/>
+<span class="mw-default-size mw-image-border tlt-border" typeof="mw:File" id="mwAZ4"><a href="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_ip_reconstruction.png" class="mw-file-description" id="mwAZ8"><img resource="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_ip_reconstruction.png" src="/images/f/f6/Configuration_examples_modbus_ip_reconstruction.png" decoding="async" loading="lazy" data-file-width="692" data-file-height="178" data-file-type="bitmap" height="178" width="692" class="mw-file-element" id="mwAaA"/></a></span></p><span about="#mwt1" id="mwAaE">
+</span></section><section data-mw-section-id="-1" id="mwAaI" aria-labelledby="Signal_strength"><div class="mw-heading mw-heading3"><h3 about="#mwt1" id="Signal_strength">Signal strength</h3></div><span about="#mwt1" id="mwAaM">
+</span><hr about="#mwt1" id="mwAaQ"/><span about="#mwt1" id="mwAaU">
+</span><p about="#mwt1" id="mwAaY">Yet another different example is <b id="mwAac">Signal strength</b> values, because they are negative. Lets examine an example of this to see how the values should be interpreted:</p><span about="#mwt1" id="mwAag">
+</span><p about="#mwt1" id="mwAak">
+<br id="mwAao"/>
+<span class="mw-default-size" typeof="mw:File" id="mwAas"><a href="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_signal_strength.png" class="mw-file-description" id="mwAaw"><img resource="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_signal_strength.png" src="/images/e/e2/Configuration_examples_modbus_signal_strength.png" decoding="async" loading="lazy" data-file-width="813" data-file-height="482" data-file-type="bitmap" height="482" width="813" class="mw-file-element" id="mwAa0"/></a></span></p><span about="#mwt1" id="mwAa4">
+</span><p about="#mwt1" id="mwAa8">
+<br id="mwAbA"/>
+To change the <b id="mwAbE">sing</b> of a binary number you must invert it add 1 to it. In the case of signal strength, you don't need both register values to do so, only the second one (register 4), which is, in our example, 65477. When converted to binary it's: <b id="mwAbI">65447 → 1111 1111 1100 0101</b>. Next, we'll to invert it and add 1:</p><span about="#mwt1" id="mwAbM">
+</span><p about="#mwt1" id="mwAbQ">
+<br id="mwAbU"/>
+<span class="mw-default-size mw-image-border tlt-border" typeof="mw:File" id="mwAbY"><a href="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_negative_binary.png" class="mw-file-description" id="mwAbc"><img resource="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_negative_binary.png" src="/images/f/f5/Configuration_examples_modbus_negative_binary.png" decoding="async" loading="lazy" data-file-width="165" data-file-height="67" data-file-type="bitmap" height="67" width="165" class="mw-file-element" id="mwAbg"/></a></span></p><span about="#mwt1" id="mwAbk">
+</span><p about="#mwt1" id="mwAbo">
+<br id="mwAbs"/>
+The value we got is <b id="mwAbw">0000 0000 0011 1011</b>. When converted to decimal it becomes <b id="mwAb0">59</b>, so the final value is <b id="mwAb4">- 59</b></p><span about="#mwt1" id="mwAb8">
+</span></section><section data-mw-section-id="-1" id="mwAcA" aria-labelledby="Text"><div class="mw-heading mw-heading3"><h3 about="#mwt1" id="Text">Text</h3></div><span about="#mwt1" id="mwAcE">
+</span><hr about="#mwt1" id="mwAcI"/><span about="#mwt1" id="mwAcM">
+</span><p about="#mwt1" id="mwAcQ">Some values like Hostname, Router name, Network type are represented as text in their original form, but are stored in registers as numbers. You can interpret these values the same way as all discussed before (by converting them to binary and then to text), but a simpler way would be to get them in <b id="mwAcU">hexadecimal</b> form and then convert them to text. To do so, we'll have to add the <b id="mwAcY">-D</b> parameter to the command. Lets do it by asking for the router's Hostname:</p><span about="#mwt1" id="mwAcc">
+
+</span><pre about="#mwt1" id="mwAcg">$ modbus read -D -w -p 12345 192.168.1.1 %MW007 16</pre><span about="#mwt1" id="mwAck">
+
+</span><p about="#mwt1" id="mwAco"><span class="mw-default-size" typeof="mw:File" id="mwAcs"><a href="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_hostname_example_v2.png" class="mw-file-description" id="mwAcw"><img resource="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_hostname_example_v2.png" src="/images/2/25/Configuration_examples_modbus_hostname_example_v2.png" decoding="async" loading="lazy" data-file-width="831" data-file-height="436" data-file-type="bitmap" height="436" width="831" class="mw-file-element" id="mwAc0"/></a></span></p><span about="#mwt1" id="mwAc4">
+
+</span><p about="#mwt1" id="mwAc8">Ignore the first 9 segments and the last segments that contain only zeroes (highlighted in red). Copy the response (highlighted in green) and paste it into a hexadecimal to text (ASCII) converter:</p><span about="#mwt1" id="mwAdA">
+
+</span><p about="#mwt1" id="mwAdE"><span class="mw-default-size mw-image-border tlt-border" typeof="mw:File" id="mwAdI"><a href="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_hex_to_text.png" class="mw-file-description" id="mwAdM"><img resource="https://wiki.teltonika-networks.com/view/File:Configuration_examples_modbus_hex_to_text.png" src="/images/6/66/Configuration_examples_modbus_hex_to_text.png" decoding="async" loading="lazy" data-file-width="852" data-file-height="551" data-file-type="bitmap" height="551" width="852" class="mw-file-element" id="mwAdQ"/></a></span></p><span about="#mwt1" id="mwAdU">
+
+</span></section></section><section data-mw-section-id="-1" about="#mwt2" id="mwAdY" aria-labelledby="Setting_router_values"><div class="mw-heading mw-heading2"><h2 about="#mwt1" id="Setting_router_values">Setting router values</h2></div><span about="#mwt1" id="mwAdc">
+
+</span><p about="#mwt1" id="mwAdg">The Modbus daemon also supports the setting of some system parameters. To accomplish this task the <b id="mwAdk">modbus write</b> command is used. System related parameters and how to use them are described below. The register address specifies from which register to start writing the required values. All commands, except “Change APN”, accepts only one input parameter (more on changing APN can be found below). </p><span about="#mwt1" id="mwAdo">
+</span><section data-mw-section-id="-1" id="mwAds" aria-labelledby="Set_Parameters"><div class="mw-heading mw-heading3"><h3 about="#mwt1" id="Set_Parameters">Set Parameters</h3></div><span about="#mwt1" id="mwAdw">
+</span><hr about="#mwt1" id="mwAd0"/><span about="#mwt1" id="mwAd4">
+</span><p about="#mwt1" id="mwAd8">The Modbus daemon can also set some device parameters.
+<br id="mwAeA"/> <br id="mwAeE"/></p><span about="#mwt1" id="mwAeI">
+</span><table class="nd-othertables" about="#mwt1" id="mwAeM">
+    <tbody id="mwAeQ"><tr id="mwAeU">
+        <th width="546" id="mwAeY">value to set</th>
+       	<th width="200" id="mwAec">register address</th>
+       	<th width="200" id="mwAeg">register number</th>
+       	<th width="200" id="mwAek">register value</th>
+       	<th width="200" id="mwAeo">description</th>
+    </tr>
+        <tr id="mwAes">
+      	<td id="mwAew">Hostname</td>
+       	<td id="mwAe0">7</td>
+       	<td id="mwAe4">8</td>
+       	<td id="mwAe8">Hostname (in decimal form)</td>
+        <td id="mwAfA">Changes hostname</td>
+    </tr>
+    <tr id="mwAfE">
+      	<td id="mwAfI">Device name</td>
+       	<td id="mwAfM">71</td>
+       	<td id="mwAfQ">72</td>
+       	<td id="mwAfU">Device name (in decimal form)</td>
+        <td id="mwAfY">Changes device name</td>
+    </tr><tr id="mwAfc">
+      	 <td id="mwAfg">Switch WiFi ON/OFF</td>
+       	 <td id="mwAfk">203</td>
+       	 <td id="mwAfo">204</td>
+       	 <td id="mwAfs">1 | 0</td>
+         <td id="mwAfw">Turns WiFi ON or OFF</td>
+      </tr><tr id="mwAf0">
+         <td id="mwAf4">Switch mobile data connection (ON/OFF<span class="asterisk" id="mwAf8">*</span>)</td>
+         <td id="mwAgA">204</td>
+         <td id="mwAgE">205</td>
+         <td id="mwAgI">1 | 0</td>
+         <td id="mwAgM">Turns mobile data connection ON or OFF</td>
+      </tr>
+       <tr id="mwAgQ">
+    	   <td id="mwAgU">Reboot</td>
+           <td id="mwAgY">206</td>
+       	   <td id="mwAgc">207</td>
+           <td id="mwAgg">1</td>
+           <td id="mwAgk">Reboots the router</td>
+       </tr><tr id="mwAgo">
+    	<td id="mwAgs">Change APN</td>
+        <td id="mwAgw">207</td>
+       	<td id="mwAg0">208</td>
+        <td id="mwAg4">APN code</td>
+        <td id="mwAg8">Changes APN. <br id="mwAhA"/> The number of input registers may vary depending on the length of the APN, but the very first byte of the set APN command denotes the number of the SIM card for which to set the APN. This byte should be set to:
+            <ul id="mwAhE">
+                <li id="mwAhI">1 - to set APN for SIM1</li>
+                <li id="mwAhM">2 - to set APN for SIM2</li>
+            </ul>
+        </td>
+    </tr><tr id="mwAhQ">
+      	<td id="mwAhU">Switch 2.4GHz WiFi ON/OFF</td>
+       	<td id="mwAhY">390</td>
+       	<td id="mwAhc">391</td>
+       	<td id="mwAhg">1 | 0</td>
+        <td id="mwAhk">Turns 2.4GHz WiFi ON or OFF</td>
+    </tr>
+    <tr id="mwAho">
+      <td id="mwAhs">Change LAN IP</td>
+      <td id="mwAhw">394</td>
+      <td id="mwAh0">395</td>
+      <td id="mwAh4">IPv4 (in decimal form)</td>
+      <td id="mwAh8">Changes device LAN IP</td>
+   </tr><tr id="mwAiA">
+      <td id="mwAiE">Send SMS</td>
+      <td id="mwAiI">396</td>
+      <td id="mwAiM">397</td>
+      <td id="mwAiQ">1 | 0</td>
+      <td id="mwAiU">Sends an SMS with content defined in Add SMS (397) register</td>
+   </tr>
+    <tr id="mwAiY">
+      <td id="mwAic">Add SMS</td>
+      <td id="mwAig">397</td>
+      <td id="mwAik">398</td>
+      <td id="mwAio">Message (in decimal form)</td>
+      <td id="mwAis">Define SMS content which will be sent using Send SMS (396) register.<br id="mwAiw"/>The register array is split into two parts that represent the recipient's "phone number" (first 10 registers) and the "SMS message contents" (remaining 80 registers).</td>
+   </tr>
+</tbody></table><span about="#mwt1" id="mwAi0">
+</span><p about="#mwt1" id="mwAi4">As you can see most of the values are <b id="mwAi8">0</b> and <b id="mwAjA">1</b>, 0 meaning OFF and 1 meaning ON. For example, if you want to turn <b id="mwAjE">WiFi OFF</b>, this command should be used:</p><span about="#mwt1" id="mwAjI">
+
+</span><pre about="#mwt1" id="mwAjM">$ modbus write -w -p 12345 192.168.1.1 %MW203 0</pre><span about="#mwt1" id="mwAjQ">
+
+</span><p about="#mwt1" id="mwAjU">If you want to turn <b id="mwAjY">WiFi ON</b>, use this command instead:</p><span about="#mwt1" id="mwAjc">
+
+</span><pre about="#mwt1" id="mwAjg">$ modbus write -w -p 12345 192.168.1.1 %MW203 1</pre><span about="#mwt1" id="mwAjk">
+</span><p about="#mwt1" id="mwAjo">As you can see, the only difference is the digit at the end - <b id="mwAjs">0 for OFF</b>, <b id="mwAjw">1 for ON</b>. The same is true for all other parameters that accept only two input values.</p><span about="#mwt1" id="mwAj0">
+
+</span><p about="#mwt1" id="mwAj4">In the case of <b id="mwAj8">SIM switch</b> there are three values - <b id="mwAkA">0</b>, <b id="mwAkE">1</b> and <b id="mwAkI">2</b>. 1 makes the first SIM card slot in use, 2 makes the second SIM card slot in use and 0 initiates a switc from the SIM card in use to the opposite SIM card. For example, to initiate a switch to the second SIM card the command should look like this:</p><span about="#mwt1" id="mwAkM">
+
+</span><pre about="#mwt1" id="mwAkQ">$ modbus write -w -p 12345 192.168.1.1 %MW205 2</pre><span about="#mwt1" id="mwAkU">
+
+</span><p about="#mwt1" id="mwAkY">The <b id="mwAkc">reboot</b> function only takes one value: <b id="mwAkg">1</b>. It simply reboots the router. To initiate a reboot, use this command:</p><span about="#mwt1" id="mwAkk">
+
+</span><pre about="#mwt1" id="mwAko">$ modbus write -w -p 12345 192.168.1.1 %MW206 1</pre><span about="#mwt1" id="mwAks">
+
+</span></section><section data-mw-section-id="-1" id="mwAkw" aria-labelledby="APN"><div class="mw-heading mw-heading3"><h3 about="#mwt1" id="APN">APN</h3></div><span about="#mwt1" id="mwAk0">
+</span><hr about="#mwt1" id="mwAk4"/><span about="#mwt1" id="mwAk8">
+</span><p about="#mwt1" id="mwAlA">APN is the only parameter that can accept more than one input value. For the APN parameter the number of input registers may vary. The very first byte of an APN command denotes the number of the SIM card for which the APN will be set. This byte should be set to 1 (in order to set the APN for SIM card number 1) or to 2 (in order to set the APN for SIM card number 2). The rest of the string should be entered one symbol at a time. Each symbol should be converted from ASCII (regular text) to decimal.</p><span about="#mwt1" id="mwAlE">
+
+</span><p about="#mwt1" id="mwAlI">As an example lets try to change the router's first SIM card's APN to <b id="mwAlM">gprs.fix-ip.omnitel1.net</b>:</p><span about="#mwt1" id="mwAlQ">
+
+</span><pre about="#mwt1" id="mwAlU">$ modbus write -w -D -p 12345 192.168.1.1 %MW207 <span style="color:blue" id="mwAlY"><b id="mwAlc">1</b></span> <span style="color:green" id="mwAlg"><b id="mwAlk">103 112 114 115 46 102 105 120 45 105 112 46 111 109 110 105 116 101 108 49 46 110 101 116</b></span></pre><span about="#mwt1" id="mwAlo">
+
+</span><p about="#mwt1" id="mwAls">The value of the first byte is highlighted in <span style="color:blue" id="mwAlw"><b id="mwAl0">blue</b></span> and, in this case, it denotes that the APN value should be changed for the first SIM card. The value of the APN string itself is highlighted in <span style="color:green" id="mwAl4"><b id="mwAl8">green</b></span>. Use an ASCII to Decimal online converter to convert individual letters to Decimal code.</p><span about="#mwt1" id="mwAmA">
+
+</span></section><section data-mw-section-id="-1" id="mwAmE" aria-labelledby="Send_SMS_message"><div class="mw-heading mw-heading3"><h3 about="#mwt1" id="Send_SMS_message">Send SMS message</h3></div><span about="#mwt1" id="mwAmI">
+</span><hr about="#mwt1" id="mwAmM"/><span about="#mwt1" id="mwAmQ">
+</span><p about="#mwt1" id="mwAmU">To send an SMS message from the router using Modbus, first, we would need to specify the recipient‘s number and the message itself. This information should be stored in register address <b id="mwAmY">397</b>, of which the first <b id="mwAmc">10</b> registers are dedicated to a phone number while the remaining <b id="mwAmg">80</b> registers – are for message content. Afterward, we would need to set the <b id="mwAmk">396</b> register to a value of 1.</p><span about="#mwt1" id="mwAmo">
+
+</span><ul about="#mwt1" id="mwAms"><li id="mwAmw">Phone number:</li></ul><span about="#mwt1" id="mwAm0">
+
+</span><p about="#mwt1" id="mwAm4">Let’s say we have the following phone number, which would be used as a recipient <b id="mwAm8">0011123456789</b> (where 00 is a substitute for a plus sign and 111 represents the country code). This number’s representation in hexadecimal format would be 30 30 31 31 31 32 33 34 35 36 37 38 39, but since <b id="mwAnA">10</b> registers are reserved for a phone number, the remaining spaces should be filled with zeroes, resulting in the following phone number representation: </p><span about="#mwt1" id="mwAnE">
+</span><pre about="#mwt1" id="mwAnI">0x3030 0x3131 0x3132 0x3334 0x3536 0x3738 0x3900 0 0 0</pre><span about="#mwt1" id="mwAnM">
+
+</span><p about="#mwt1" id="mwAnQ">Here 0x characters are needed for the modbus-cli application to treat input as hexadecimal values.</p><span about="#mwt1" id="mwAnU">
+</span><hr about="#mwt1" id="mwAnY"/><ul about="#mwt1" id="mwAnc"><li id="mwAng">Message:</li></ul><span about="#mwt1" id="mwAnk">
+
+</span><p about="#mwt1" id="mwAno">If we would want to send <b id="mwAns">Hello, this is a test SMS message</b>, this message’s representation in hexadecimal format would be </p><span about="#mwt1" id="mwAnw">
+</span><pre about="#mwt1" id="mwAn0">0x4865 0x6C6C 0x6F2C 0x2074 0x6869 0x7320 0x6973 0x2061 0x2074 0x6573 0x7400</pre><span about="#mwt1" id="mwAn4">
+</span><hr about="#mwt1" id="mwAn8"/><ul about="#mwt1" id="mwAoA"><li id="mwAoE">Full command:</li></ul><span about="#mwt1" id="mwAoI">
+
+</span><p about="#mwt1" id="mwAoM">Executing the following two modbus-cli commands would allow us to send SMS message:</p><span about="#mwt1" id="mwAoQ">
+</span><pre about="#mwt1" id="mwAoU">$ modbus write -D -p 502 192.168.1.1 %MW397 0x3030 0x3131 0x3132 0x3334 0x3536 0x3738 0x3900 0 0 0 0x4865 0x6C6C 0x6F2C 0x2074 0x6869 0x7320 0x6973 0x2061 0x2074 0x6573 0x7400
+$ modbus write -D -p 502 192.168.1.1 %MW396 1</pre><span about="#mwt1" id="mwAoY">
+
+</span></section></section><section data-mw-section-id="-1" about="#mwt2" id="mwAoc" aria-labelledby="External_links"><div class="mw-heading mw-heading2"><h2 about="#mwt1" id="External_links">External links</h2></div><span about="#mwt1" id="mwAog">
+
+</span><ul about="#mwt1" id="mwAok"><li id="mwAoo">Online unit converters:
+<ul id="mwAos"><li id="mwAow"><a rel="mw:ExtLink nofollow" href="http://www.unit-conversion.info/" class="external free" target="_blank" id="mwAo0">http://www.unit-conversion.info/</a></li>
+<li id="mwAo4"><a rel="mw:ExtLink nofollow" href="http://www.binaryhexconverter.com/" class="external free" target="_blank" id="mwAo8">http://www.binaryhexconverter.com/</a>
+
+<link rel="mw:PageProp/Category" href="./Category:RUT241_Configuration_Examples" id="mwApA"/></li></ul></li></ul></section>
+<!-- 
+NewPP limit report
+Cached time: 20261223050221
+Cache expiry: 86400
+Reduced expiry: false
+Complications: [show‐toc, use‐parsoid]
+CPU time usage: 0.148 seconds
+Real time usage: 0.172 seconds
+Preprocessor visited node count: 325/1000000
+Revision size: 118/2097152 bytes
+Post‐expand include size: 42207/2097152 bytes
+Template argument size: 284/2097152 bytes
+Highest expansion depth: 6/100
+Expensive parser function count: 0/100
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 0/5000000 bytes
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%   11.071      1 Template:Networking_rutos_monitoring_via_modbus
+100.00%   11.071      1 -total
+ 34.36%    3.804      1 Template:Networking_rutos_manual_modbus_modbus_tcp_get_parameters_table
+ 31.44%    3.481      1 Template:Networking_rutos_manual_modbus_modbus_tcp_set_parameters_table
+-->
+
+<!-- Render ID 08b3b55b-fe8e-11f1-8d38-23752f10d736 -->
+
+<!-- Parsoid 0.24.2.0 -->
+</div><!--
+Post‐processing cache key wiki_networks_prod:postproc‐pcache:26995:|%23|:idhash:enableSectionEditLinks=0!injectTOC=0!postproc=1!skin=vector‐2022!useParsoid=1, generated at 20261223050221
+-->
+<div class="printfooter" data-nosnippet="">Retrieved from "<a dir="ltr" href="https://wiki.teltonika-networks.com/index.php?title=RUT241_Monitoring_via_Modbus&amp;oldid=107147">https://wiki.teltonika-networks.com/index.php?title=RUT241_Monitoring_via_Modbus&amp;oldid=107147</a>"</div></div>
+					<div id="catlinks" class="catlinks" data-mw-interface=""><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/view/Special:Categories" title="Special:Categories">Category</a>: <ul><li><a href="/index.php?title=Category:RUT241_Configuration_Examples&amp;action=edit&amp;redlink=1" class="new" title="Category:RUT241 Configuration Examples (page does not exist)">RUT241 Configuration Examples</a></li></ul></div></div>
+				</div>
+			</main>
+			
+        </div>
+	</div> 
+</div> 
+
+<div class="mw-footer-container">
+    <!-- Modified for Teltonika: custom Teltonika footer -->
+    
+    <div id="footer" class="qam-footer-box">
+        <div class="tlt-footer-background"></div>
+        <footer class="tlt-footer">
+            <div class="tlt-container">
+                <nav class="tlt-sitemap tlt-white-text">
+                    <ul class="tlt-section">
+                        <li class="tlt-links-title"><a target="_blank" href="https://teltonika-networks.com/use-cases">Use Cases</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/use-cases/industrial-automation">Industrial & automation</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/use-cases/energy-utilities">Energy & utilities</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/use-cases/smart-city">Smart city</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/use-cases/transportation">Transportation</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/use-cases/enterprise">Enterprise</li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/use-cases/retail">Retail</a></li>
+                    </ul>
+                    <ul class="tlt-section">
+                        <li class="tlt-links-title"><a target="_blank" href="https://teltonika-networks.com/products">Products</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/products/rms">Remote Management System</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/products/routers">Routers</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/products/gateways">Gateways</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/products/switches">Switches</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/products/modems">Modems</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/products/access-points">Access points</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/products/accessories">Accessories</a></li>
+                    </ul>
+                    <ul class="tlt-section">
+                        <li class="tlt-links-title"><a target="_blank" href="https://teltonika-networks.com/support/">Support</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/support/product-support" rel="noreferrer">Product support</a></li>
+                        <li><a target="_blank" href="https://community.teltonika.lt/" rel="noreferrer">Crowd support forum</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/support/warranty-repair">Warranty & repair</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/support/eol-products">EOL products</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/support/security-center">Security center</a></li>
+                    </ul>
+                    <!-- <ul class="tlt-section">
+                <li class="tlt-links-title"><a target="_blank" href="https://teltonika-networks.com/resources/">Resources</a></li>
+                <li><a target="_blank" href="https://teltonika-networks.com/resources/webinars/">Webinars</a></li>
+                <li><a target="_blank" href="https://teltonika-networks.com/resources/video-archive/">Video Archive</a></li>
+                <li><a target="_blank" href="https://teltonika-networks.com/resources/articles-archive/">Articles Archive</a></li>
+                <li><a target="_blank" href="https://teltonika-networks.com/subscribe/">Newsletter</a></li>
+            </ul> -->
+                    <ul class="tlt-section">
+                        <li class="tlt-links-title"><a target="_blank" href="https://teltonika-networks.com/about-us/who-we-are">About us</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/about-us/who-we-are">Who we are</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/about-us/mission-vision-values">Mission, vision & values</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/about-us/career">Career</a></li>
+                        <li><a target="_blank" href="https://teltonika-networks.com/about-us/contacts">Contacts</a></li>
+                    </ul>
+                    <ul class="tlt-section">
+                        <li class="tlt-subfooter tlt-flex-row">
+                            <div>
+                                <div class="tlt-policies">
+                                    <ul>
+                                        <li><a target="_blank" href="https://teltonika-networks.com/policies-certificates/privacy-policy/">Privacy</a></li>
+                                        <li><a target="_blank" href="https://teltonika-networks.com/policies/">All Policies</a></li>
+                                        <li><a target="_blank" href="https://teltonika-networks.com/about-us/policies-certificates/cookies-policy">Cookies</a></li>
+                                    </ul>
+                                </div>
+                                <small class="tlt-copyright">Copyright © 2026, Teltonika</small>
+                            </div>
+                            <div>
+                                <!-- <div class="tlt-newsletter tlt-ta-right">
+                                    <label class="tlt-links-title" for="newsletter">Newsletter</label>
+                                    <form class="newsletter-form" name="newsletter-form">
+                                        <input class="tlt-input-field" id="newsletter" name="newsletter" pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" placeholder="Email Address" required="" type="email">
+                                        <button class="tlt-btn btn-newsletter" id="newsletter_btn" type="submit">Subscribe</button>
+                                    </form>
+                                </div> -->
+                                <a class="tlt-newsletter-button" target="_blank" href="https://teltonika-networks.com/subscribe">
+                                    <div class="tlt-newsletter-button__text">Subscribe to newsletter</div>
+                                </a>
+                                <div class="tlt-social tlt-flex-row">
+                                    <h4 class="tlt-links-title">Connect</h4>
+                                    <div class="social-icon-container">
+                                        <a target="_blank" href="https://www.facebook.com/teltonikanetworks/"><img alt="facebook" src="/skins/facebook.svg"></a>
+                                        <a target="_blank" href="https://www.linkedin.com/company/teltonika-networks/"><img alt="linkedin" src="/skins/linkedin.svg"></a>
+                                        <a target="_blank" href="https://twitter.com/TeltonikaNET"><img alt="twitter" src="/skins/twitter.svg"></a>
+                                        <a target="_blank" href="https://www.youtube.com/TeltonikaNetworks"><img alt="youtube" src="/skins/youtube.svg"></a>
+                                        <a target="_blank" href="https://www.instagram.com/teltonikanetworksofficial/"><img alt="instagram" src="/skins/instagram.svg"></a>
+                                    </div>
+                                </div>
+                                <div class="tlt-rutos-app tlt-flex-row">
+                                    <h4 class="tlt-links-title">Get RUTOS App</h4>
+                                    <div class="social-icon-container">
+                                        <a target="_blank" rel="noreferrer" href="https://play.google.com/store/apps/details?id=com.teltonika.rut.os&amp;pli=1"><img alt="Get RUTOS on Google Play" src="/skins/android.svg"></a>
+                                        <a target="_blank" rel="noreferrer" href="https://apps.apple.com/pl/app/teltonika-rutos/id1617861201"><img alt="Get RUTOS on App Store" src="/skins/apple.svg"></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<div class="mw-portlet mw-portlet-dock-bottom emptyPortlet" id="p-dock-bottom">
+	<ul>
+		
+	</ul>
+</div>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":297,"wgPageParseReport":{"limitreport":{"cputime":"0.148","walltime":"0.172","ppvisitednodes":{"value":325,"limit":1000000},"revisionsize":{"value":118,"limit":2097152},"postexpandincludesize":{"value":42207,"limit":2097152},"templateargumentsize":{"value":284,"limit":2097152},"expansiondepth":{"value":6,"limit":100},"expensivefunctioncount":{"value":0,"limit":100},"unstrip-depth":{"value":0,"limit":20},"unstrip-size":{"value":0,"limit":5000000},"timingprofile":["100.00%   11.071      1 Template:Networking_rutos_monitoring_via_modbus","100.00%   11.071      1 -total"," 34.36%    3.804      1 Template:Networking_rutos_manual_modbus_modbus_tcp_get_parameters_table"," 31.44%    3.481      1 Template:Networking_rutos_manual_modbus_modbus_tcp_set_parameters_table"]},"cachereport":{"timestamp":"20261223050221","ttl":86400,"transientcontent":false}}});});</script>
+
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+	<script defer>
+			function googleTranslateElementInit() {
+			    new google.translate.TranslateElement({
+			        pageLanguage: 'en',
+			        includedLanguages: 'lt,de,it,es,fr,ru,pl,pt,ja,tr',
+			        layout: google.translate.TranslateElement,
+                    autoDisplay: false,
+			    }, 'google_translate_element');
+			}
+
+            function waitjQuery(method) {
+			    if (window.jQuery) {
+			        method();
+			    } else {
+			        setTimeout(function() {
+			            waitjQuery(method);
+			        }, 100);
+			    }
+            }
+
+            function addCloseListener() {
+			    if (document.getElementById(':1.container')?.contentWindow.document.getElementById(':1.close')) {
+			        document.getElementById(':1.container')?.contentWindow.document.getElementById(':1.close').addEventListener('click', updatePlacement)
+			    } else {
+			        setTimeout(function() {
+			            addCloseListener()
+			        }, 100)
+			    }
+            }
+
+            waitjQuery(function() {
+                $(document).ready(updatePlacement);
+                // Listener for google navbar close button (reset placement to EN)
+                addCloseListener()
+            });
+
+            function readCookie(name) {
+                var nameEQ = name + "=";
+                var ca = document.cookie.split(';');
+                for(var i=0;i < ca.length;i++) {
+                    var c = ca[i];
+                    while (c.charAt(0)==' ') c = c.substring(1,c.length);
+                    if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
+                }
+                return null;
+            }
+
+            function fireEvent(element, event) {
+                var evt = document.createEvent("HTMLEvents");
+                evt.initEvent(event, false, true);
+                return !element.dispatchEvent(evt);
+            }
+
+            function updatePlacement() {
+                var cookieLang = readCookie('googtrans');
+                var lang = cookieLang ? cookieLang.split('/')[2] : 'en';
+                document.documentElement.setAttribute('lang', lang);
+                $('#default-language-placement').html(lang.toUpperCase());
+                hideDownloadPDF(lang !== 'en');
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                document.querySelectorAll('.translate').forEach(function(el) {
+                    el.addEventListener('click', function() {
+                        var lang = el.children[0].getAttribute('data-class');
+
+                        $('#default-language-placement').html(lang.toUpperCase());
+
+                        if (lang == 'en') {
+                            document.getElementById(':1.container')?.contentWindow.document.getElementById(':1.close').click()
+                        } else {
+                            var jObj = $('.goog-te-combo');
+                            jObj.val(lang);
+                            fireEvent(jObj.get(0), 'change');
+                        }
+
+                        setTimeout(updatePlacement, 100)
+                    }, false);
+                });
+			});
+
+			function hideDownloadPDF(hide) {
+			    if (document.getElementById('ca-pdf')) {
+			        if (hide) {
+			            document.getElementById('ca-pdf').style.display = 'none';
+			        } else {
+			            document.getElementById('ca-pdf').removeAttribute('style');
+			        }
+			    }
+			}
+	</script>
+    
+</body>
+</html>

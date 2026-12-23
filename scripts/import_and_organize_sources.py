@@ -801,8 +801,10 @@ def scan_and_index_sources():
         ".htm",
         ".xml",
         ".json",
+        ".md",
         ".png",
     }
+    generated_source_docs = {"README.md", "README_DOC.md", "SOURCES.md"}
     viewer_asset_dirs = {"images", "scripts", "licence"}
     dyness_path = ProjectLayout(WORKSPACE_DIR).dyness_protocol
     dyness_resolved = dyness_path.resolve() if dyness_path.exists() else None
@@ -817,7 +819,7 @@ def scan_and_index_sources():
             continue
 
         for f in sorted(files):
-            if f.startswith("~$") or f.startswith(".~lock."):
+            if f in generated_source_docs or f.startswith("~$") or f.startswith(".~lock."):
                 continue
             ext = os.path.splitext(f)[1].lower()
             if ext not in supported_exts:
@@ -1033,6 +1035,7 @@ def generate_documentation(documents: list, *, update_production_readme: bool = 
         "├── MANIFEST.json          # Cryptographic SHA-256 ledger (sizes, protocols, mappings)",
         "├── README.md              # Source archive guide and full inventory",
         "└── <Manufacturer>/        # Deduplicated canonical vendor manuals, tables & specs",
+        "    └── README_DOC.md      # Per-manufacturer source -> definition traceability guide",
         "```",
         "",
         "---",
@@ -1041,15 +1044,15 @@ def generate_documentation(documents: list, *, update_production_readme: bool = 
         "",
         f"- **Indexed source documents**: `{len(documents)}`",
         f"- **Manufacturers covered**: `{len(by_mfg)}`",
-        "- **Formats**: PDF, XLSX, XLS, CSV, HTML",
+        "- **Formats**: PDF, XLSX, XLS, CSV, HTML, MD",
         "- **Integrity**: 100% SHA-256 verified against `MANIFEST.json`",
         "",
         "---",
         "",
         "## Complete Inventory by Manufacturer",
         "",
-        "| Manufacturer | Category | Range / Family | Source Document | Protocol | Linked Production Definitions | SHA-256 |",
-        "|---|---|---|---|---|---|:---:|",
+        "| Manufacturer | Guide | Category | Range / Family | Source Document | Protocol | Linked Production Definitions | SHA-256 |",
+        "|---|---|---|---|---|---|---|:---:|",
     ]
 
     for d in documents:
@@ -1070,8 +1073,9 @@ def generate_documentation(documents: list, *, update_production_readme: bool = 
 
         rel_from_sources = rpath.removeprefix("sources/")
         file_link = f"[{fn}](./{_safe_md_url(rel_from_sources)})"
+        doc_guide_link = f"[`README_DOC.md`](./{_safe_md_url(mfg + '/README_DOC.md')})"
         readme_lines.append(
-            f"| **{mfg}** | {cat} | {fam} | {file_link} | {proto} | {defs_sample} | `{sha_short}` |"
+            f"| **{mfg}** | {doc_guide_link} | {cat} | {fam} | {file_link} | {proto} | {defs_sample} | `{sha_short}` |"
         )
 
     readme_path = SOURCES_DIR / "README.md"
@@ -1193,6 +1197,202 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
             updated_content = prod_readme_content.rstrip() + "\n\n" + new_sources_section
 
         _update_documentation(readme_prod_path, updated_content)
+
+    # 4. Generate per-manufacturer README_DOC.md in sources/<Manufacturer>/ and production/<Manufacturer>/
+    doc_by_rel = {d["relative_path"]: d for d in documents}
+    doc_by_mfg_name = {
+        (d["manufacturer"].lower(), d["filename"].lower()): d for d in documents
+    }
+
+    for mfg_dir in sorted(p for p in SOURCES_DIR.iterdir() if p.is_dir()):
+        mfg = mfg_dir.name
+        docs = sorted(
+            by_mfg.get(mfg, []),
+            key=lambda item: (item["category"], item["range_or_family"], item["filename"]),
+        )
+        prod_mfg_dir = PRODUCTION_DIR / mfg
+        has_prod = prod_mfg_dir.is_dir()
+        proto_info = docs[0].get("protocol_details") or {} if docs else {}
+
+        src_readme = [
+            f"# {mfg} — Documentation Sources & Traçabilité (`README_DOC.md`)",
+            "",
+            f"Ce fichier recense toutes les documentations officielles archivées sous [`sources/{mfg}/`](./) et indique exactement quels fichiers de définition WebdynSunPM / WebdynSun ont été générés à partir de chaque source.",
+            "",
+            f"- **Équipementier** : `{mfg}`",
+            f"- **Sources officielles archivées** : `{len(docs)}`",
+            f"- **Protocole standard** : {proto_info.get('protocol', 'Modbus RTU / TCP')}",
+            f"- **Paramètres série / réseau** : {proto_info.get('baud_rate', '9600 bps')} | {proto_info.get('data_format', '8N1')} | {proto_info.get('address_base', '0-based / 1-based')} | Word Order: {proto_info.get('word_order', 'Big-Endian')}",
+            "- **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)",
+        ]
+        if has_prod:
+            src_readme.append(
+                f"- **Catalogue de production** : [`production/{mfg}/README_DOC.md`](../../production/{_safe_md_url(mfg)}/README_DOC.md)"
+            )
+        src_readme.extend(
+            [
+                "",
+                "---",
+                "",
+                "## 1. Sources archivées → Fichiers de définition créés",
+                "",
+                "| ID Source | Document source officiel | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |",
+                "|---|---|:---:|---:|:---:|---|",
+            ]
+        )
+
+        reverse_rows: list[tuple[str, str, str, str]] = []
+        for d in docs:
+            doc_id = d["document_id"]
+            fn = d["filename"]
+            rpath = d["relative_path"]
+            fmt = d["file_format"]
+            size_kb = f"{d['size_bytes'] / 1024:.1f} KiB"
+            sha_short = d["sha256"][:16]
+            rel_under_mfg = rpath.removeprefix(f"sources/{mfg}/")
+            src_link = f"[{fn}](./{_safe_md_url(rel_under_mfg)})"
+            defs = d.get("definitions_generated", [])
+            def_links: list[str] = []
+            for df in defs:
+                nested_rel = name_to_relpath.get(df) or name_to_relpath.get(df.lower())
+                if nested_rel:
+                    csv_rel = f"../../production/{_safe_md_url(nested_rel)}"
+                    ini_candidate = PRODUCTION_DIR / (
+                        nested_rel.replace("/WebdynSunPM/", "/WebdynSun/").removesuffix(".csv")
+                        + ".ini"
+                    )
+                    if ini_candidate.is_file():
+                        ini_rel = f"../../production/{_safe_md_url(ini_candidate.relative_to(PRODUCTION_DIR).as_posix())}"
+                        def_links.append(f"[`{df}`]({csv_rel}) ([`.ini`]({ini_rel}))")
+                    else:
+                        def_links.append(f"[`{df}`]({csv_rel})")
+                    reverse_rows.append((df, csv_rel, fn, f"./{_safe_md_url(rel_under_mfg)}"))
+                else:
+                    def_links.append(f"`{df}`")
+                    reverse_rows.append((df, "", fn, f"./{_safe_md_url(rel_under_mfg)}"))
+
+            defs_cell = "<br>".join(def_links) if def_links else "*Référence constructeur*"
+            src_readme.append(
+                f"| `{doc_id}` | {src_link} | `{fmt}` | {size_kb} | `{sha_short}...` | {defs_cell} |"
+            )
+
+        if reverse_rows:
+            src_readme.extend(
+                [
+                    "",
+                    "## 2. Index inverse : Fichier de définition → Source officielle",
+                    "",
+                    "| Fichier de définition | Source officielle utilisée |",
+                    "|---|---|",
+                ]
+            )
+            seen_rev: set[tuple[str, str]] = set()
+            for df, csv_rel, fn, s_link in sorted(reverse_rows):
+                if (df, fn) in seen_rev:
+                    continue
+                seen_rev.add((df, fn))
+                df_cell = f"[`{df}`]({csv_rel})" if csv_rel else f"`{df}`"
+                src_readme.append(f"| {df_cell} | [{fn}]({s_link}) |")
+
+        _update_documentation(mfg_dir / "README_DOC.md", "\n".join(src_readme) + "\n")
+
+    for prod_mfg_dir in sorted(p for p in PRODUCTION_DIR.iterdir() if p.is_dir()):
+        mfg = prod_mfg_dir.name
+        src_mfg_dir = SOURCES_DIR / mfg
+        range_dirs = sorted(p for p in prod_mfg_dir.iterdir() if p.is_dir())
+        csv_files = sorted(iter_definition_csvs(prod_mfg_dir))
+
+        prod_doc = [
+            f"# {mfg} — Traçabilité des Fichiers de Définition (`README_DOC.md`)",
+            "",
+            f"Répertoire de traçabilité reliant chaque fichier de définition certifié sous [`production/{mfg}/`](./) à sa documentation constructeur officielle archivée.",
+            "",
+            f"- **Équipementier** : `{mfg}`",
+            f"- **Gammes / modèles** : `{len(range_dirs)}`",
+            f"- **Définitions WebdynSunPM (`.csv`)** : `{len(csv_files)}`",
+            "- **Matrice globale** : [`production/SOURCES.md`](../SOURCES.md) · [`production/CATALOG.json`](../CATALOG.json)",
+        ]
+        if src_mfg_dir.is_dir():
+            prod_doc.append(
+                f"- **Archive des sources** : [`sources/{mfg}/README_DOC.md`](../../sources/{_safe_md_url(mfg)}/README_DOC.md)"
+            )
+        prod_doc.extend(
+            [
+                "",
+                "---",
+                "",
+                "| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |",
+                "|---|---|---|---|:---:|---|",
+            ]
+        )
+
+        for rdir in range_dirs:
+            r_csvs = sorted((rdir / "WebdynSunPM").glob("*.csv")) if (rdir / "WebdynSunPM").is_dir() else []
+            v_file = rdir / "VERSIONS.json"
+            v_sources: list[dict[str, str]] = []
+            if v_file.is_file():
+                try:
+                    v_payload = json.loads(v_file.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
+                    v_payload = {}
+                for s_item in v_payload.get("sources") or []:
+                    if isinstance(s_item, str):
+                        d_match = doc_by_rel.get(s_item)
+                        if d_match:
+                            v_sources.append(d_match)
+                        else:
+                            v_sources.append({"relative_path": s_item, "filename": Path(s_item).name, "sha256": ""})
+                    elif isinstance(s_item, dict):
+                        s_rel = str(s_item.get("relative_path") or s_item.get("path") or "")
+                        s_name = str(s_item.get("filename") or (Path(s_rel).name if s_rel else ""))
+                        s_sha = str(s_item.get("sha256") or "")
+                        d_match = doc_by_rel.get(s_rel) or doc_by_mfg_name.get((mfg.lower(), s_name.lower()))
+                        if d_match:
+                            v_sources.append(d_match)
+                        elif s_name:
+                            v_sources.append({"relative_path": s_rel, "filename": s_name, "sha256": s_sha})
+
+            for csv_p in r_csvs:
+                ini_p = rdir / "WebdynSun" / f"{csv_p.stem}.ini"
+                csv_rel = f"./{_safe_md_url(csv_p.relative_to(prod_mfg_dir).as_posix())}"
+                csv_cell = f"[`{csv_p.name}`]({csv_rel})"
+                if ini_p.is_file():
+                    ini_rel = f"./{_safe_md_url(ini_p.relative_to(prod_mfg_dir).as_posix())}"
+                    ini_cell = f"[`{ini_p.name}`]({ini_rel})"
+                else:
+                    ini_cell = "—"
+
+                matched_docs = list(v_sources)
+                if not matched_docs:
+                    for d in documents:
+                        if csv_p.name in (d.get("definitions_generated") or []):
+                            matched_docs.append(d)
+
+                if matched_docs:
+                    src_links = []
+                    shas = []
+                    for md in matched_docs:
+                        rp = md.get("relative_path", "")
+                        fn = md.get("filename", "")
+                        if rp and (WORKSPACE_DIR / rp).is_file():
+                            src_links.append(f"[{fn}](../../{_safe_md_url(rp)})")
+                        elif fn:
+                            src_links.append(f"`{fn}`")
+                        if md.get("sha256"):
+                            shas.append(f"`{md['sha256'][:12]}...`")
+                    src_cell = "<br>".join(dict.fromkeys(src_links))
+                    sha_cell = "<br>".join(dict.fromkeys(shas)) if shas else "—"
+                    prov_cell = "Archive locale vérifiée"
+                else:
+                    src_cell = "*Non archivée localement (catalogue historique)*"
+                    sha_cell = "—"
+                    prov_cell = "Historique"
+
+                prod_doc.append(
+                    f"| **{rdir.name}** | {csv_cell} | {ini_cell} | {src_cell} | {sha_cell} | {prov_cell} |"
+                )
+
+        _update_documentation(prod_mfg_dir / "README_DOC.md", "\n".join(prod_doc) + "\n")
 
 
 def _require_complete_checkout() -> None:

@@ -1,14 +1,14 @@
 {
-  "total_files": 796,
+  "total_files": 805,
   "prefixes": {
     "BAT": 27,
-    "COM": 30,
+    "COM": 31,
     "INV": 377,
     "MET": 168,
-    "OTH": 123,
-    "SEN": 71
+    "OTH": 129,
+    "SEN": 73
   },
-  "manufacturers_count": 152,
+  "manufacturers_count": 156,
   "manufacturers": {
     "Victron": 79,
     "Fronius": 39,
@@ -66,15 +66,18 @@
     "Bonfiglioli": 3,
     "ChauvinArnoux": 3,
     "MCI": 3,
+    "NIBE": 3,
     "Polier": 3,
     "PowerElectronics": 3,
     "SolarLog": 3,
+    "StiebelEltron": 3,
     "ZeverSolar": 3,
     "AEberle": 2,
     "Algodue": 2,
     "Autarco": 2,
     "DeltaOhm": 2,
     "EcoAdapt": 2,
+    "EE_Elektronik": 2,
     "EKO": 2,
     "Emu": 2,
     "Finder": 2,
@@ -149,6 +152,7 @@
     "Smappee": 1,
     "SNEF": 1,
     "SRegeltechnik": 1,
+    "Systemair": 1,
     "Tata": 1,
     "Tbox": 1,
     "Teltonika": 1,
@@ -1585,6 +1589,24 @@
       "model": "Mk6",
       "registers": 118,
       "size_bytes": 6504
+    },
+    {
+      "filename": "SEN_EE_Elektronik_EE210_Float32_Generic.csv",
+      "path": "EE_Elektronik/EE210_Float32/WebdynSunPM/SEN_EE_Elektronik_EE210_Float32_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "EE_Elektronik",
+      "model": "EE210_Float32",
+      "registers": 9,
+      "size_bytes": 501
+    },
+    {
+      "filename": "SEN_EE_Elektronik_EE210_Int16_Generic.csv",
+      "path": "EE_Elektronik/EE210_Int16/WebdynSunPM/SEN_EE_Elektronik_EE210_Int16_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "EE_Elektronik",
+      "model": "EE210_Int16",
+      "registers": 9,
+      "size_bytes": 499
     },
     {
       "filename": "INV_Efacec_Efasolar_Generic.csv",
@@ -4332,6 +4354,33 @@
       "size_bytes": 1879
     },
     {
+      "filename": "COM_NIBE_SMO_S40_Controller_Generic.csv",
+      "path": "NIBE/SMO_S40_Controller/WebdynSunPM/COM_NIBE_SMO_S40_Controller_Generic.csv",
+      "prefix": "COM",
+      "manufacturer": "NIBE",
+      "model": "SMO_S40_Controller",
+      "registers": 42,
+      "size_bytes": 2061
+    },
+    {
+      "filename": "OTH_NIBE_F2040_HeatPump_Generic.csv",
+      "path": "NIBE/F2040_HeatPump/WebdynSunPM/OTH_NIBE_F2040_HeatPump_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "NIBE",
+      "model": "F2040_HeatPump",
+      "registers": 59,
+      "size_bytes": 2898
+    },
+    {
+      "filename": "OTH_NIBE_S1155_S1255_HeatPump_Generic.csv",
+      "path": "NIBE/S1155_S1255_HeatPump/WebdynSunPM/OTH_NIBE_S1155_S1255_HeatPump_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "NIBE",
+      "model": "S1155_S1255_HeatPump",
+      "registers": 54,
+      "size_bytes": 2629
+    },
+    {
       "filename": "INV_Nidec_Solargate_Generic.csv",
       "path": "Nidec/Solargate/WebdynSunPM/INV_Nidec_Solargate_Generic.csv",
       "prefix": "INV",
@@ -6123,6 +6172,33 @@
       "size_bytes": 558
     },
     {
+      "filename": "OTH_StiebelEltron_ISG_LWZ_Ventilation_Generic.csv",
+      "path": "StiebelEltron/ISG_LWZ_Ventilation/WebdynSunPM/OTH_StiebelEltron_ISG_LWZ_Ventilation_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "StiebelEltron",
+      "model": "ISG_LWZ_Ventilation",
+      "registers": 98,
+      "size_bytes": 5811
+    },
+    {
+      "filename": "OTH_StiebelEltron_ISG_WPM_G_HeatPump_Generic.csv",
+      "path": "StiebelEltron/ISG_WPM_G_HeatPump/WebdynSunPM/OTH_StiebelEltron_ISG_WPM_G_HeatPump_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "StiebelEltron",
+      "model": "ISG_WPM_G_HeatPump",
+      "registers": 159,
+      "size_bytes": 9769
+    },
+    {
+      "filename": "OTH_StiebelEltron_ISG_WPM_HeatPump_Generic.csv",
+      "path": "StiebelEltron/ISG_WPM_HeatPump/WebdynSunPM/OTH_StiebelEltron_ISG_WPM_HeatPump_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "StiebelEltron",
+      "model": "ISG_WPM_HeatPump",
+      "registers": 367,
+      "size_bytes": 22648
+    },
+    {
       "filename": "BAT_Sungrow_FullMap_Generic.csv",
       "path": "Sungrow/FullMap/WebdynSunPM/BAT_Sungrow_FullMap_Generic.csv",
       "prefix": "BAT",
@@ -6283,6 +6359,15 @@
       "model": "WORK_MODBUS",
       "registers": 14,
       "size_bytes": 647
+    },
+    {
+      "filename": "OTH_Systemair_SAVECair_Ventilation_Generic.csv",
+      "path": "Systemair/SAVECair_Ventilation/WebdynSunPM/OTH_Systemair_SAVECair_Ventilation_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Systemair",
+      "model": "SAVECair_Ventilation",
+      "registers": 280,
+      "size_bytes": 20284
     },
     {
       "filename": "INV_Tata_Generic_Generic.csv",
@@ -8753,6 +8838,24 @@
       "size_bytes": 6504
     },
     {
+      "filename": "SEN_EE_Elektronik_EE210_Float32_Generic.csv",
+      "path": "EE_Elektronik/EE210_Float32/WebdynSunPM/SEN_EE_Elektronik_EE210_Float32_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "EE_Elektronik",
+      "model": "EE210_Float32",
+      "registers": 9,
+      "size_bytes": 501
+    },
+    {
+      "filename": "SEN_EE_Elektronik_EE210_Int16_Generic.csv",
+      "path": "EE_Elektronik/EE210_Int16/WebdynSunPM/SEN_EE_Elektronik_EE210_Int16_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "EE_Elektronik",
+      "model": "EE210_Int16",
+      "registers": 9,
+      "size_bytes": 499
+    },
+    {
       "filename": "INV_Efacec_Efasolar_Generic.csv",
       "path": "Efacec/Efasolar/WebdynSunPM/INV_Efacec_Efasolar_Generic.csv",
       "prefix": "INV",
@@ -11498,6 +11601,33 @@
       "size_bytes": 1879
     },
     {
+      "filename": "COM_NIBE_SMO_S40_Controller_Generic.csv",
+      "path": "NIBE/SMO_S40_Controller/WebdynSunPM/COM_NIBE_SMO_S40_Controller_Generic.csv",
+      "prefix": "COM",
+      "manufacturer": "NIBE",
+      "model": "SMO_S40_Controller",
+      "registers": 42,
+      "size_bytes": 2061
+    },
+    {
+      "filename": "OTH_NIBE_F2040_HeatPump_Generic.csv",
+      "path": "NIBE/F2040_HeatPump/WebdynSunPM/OTH_NIBE_F2040_HeatPump_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "NIBE",
+      "model": "F2040_HeatPump",
+      "registers": 59,
+      "size_bytes": 2898
+    },
+    {
+      "filename": "OTH_NIBE_S1155_S1255_HeatPump_Generic.csv",
+      "path": "NIBE/S1155_S1255_HeatPump/WebdynSunPM/OTH_NIBE_S1155_S1255_HeatPump_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "NIBE",
+      "model": "S1155_S1255_HeatPump",
+      "registers": 54,
+      "size_bytes": 2629
+    },
+    {
       "filename": "INV_Nidec_Solargate_Generic.csv",
       "path": "Nidec/Solargate/WebdynSunPM/INV_Nidec_Solargate_Generic.csv",
       "prefix": "INV",
@@ -13289,6 +13419,33 @@
       "size_bytes": 558
     },
     {
+      "filename": "OTH_StiebelEltron_ISG_LWZ_Ventilation_Generic.csv",
+      "path": "StiebelEltron/ISG_LWZ_Ventilation/WebdynSunPM/OTH_StiebelEltron_ISG_LWZ_Ventilation_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "StiebelEltron",
+      "model": "ISG_LWZ_Ventilation",
+      "registers": 98,
+      "size_bytes": 5811
+    },
+    {
+      "filename": "OTH_StiebelEltron_ISG_WPM_G_HeatPump_Generic.csv",
+      "path": "StiebelEltron/ISG_WPM_G_HeatPump/WebdynSunPM/OTH_StiebelEltron_ISG_WPM_G_HeatPump_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "StiebelEltron",
+      "model": "ISG_WPM_G_HeatPump",
+      "registers": 159,
+      "size_bytes": 9769
+    },
+    {
+      "filename": "OTH_StiebelEltron_ISG_WPM_HeatPump_Generic.csv",
+      "path": "StiebelEltron/ISG_WPM_HeatPump/WebdynSunPM/OTH_StiebelEltron_ISG_WPM_HeatPump_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "StiebelEltron",
+      "model": "ISG_WPM_HeatPump",
+      "registers": 367,
+      "size_bytes": 22648
+    },
+    {
       "filename": "BAT_Sungrow_FullMap_Generic.csv",
       "path": "Sungrow/FullMap/WebdynSunPM/BAT_Sungrow_FullMap_Generic.csv",
       "prefix": "BAT",
@@ -13449,6 +13606,15 @@
       "model": "WORK_MODBUS",
       "registers": 14,
       "size_bytes": 647
+    },
+    {
+      "filename": "OTH_Systemair_SAVECair_Ventilation_Generic.csv",
+      "path": "Systemair/SAVECair_Ventilation/WebdynSunPM/OTH_Systemair_SAVECair_Ventilation_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Systemair",
+      "model": "SAVECair_Ventilation",
+      "registers": 280,
+      "size_bytes": 20284
     },
     {
       "filename": "INV_Tata_Generic_Generic.csv",

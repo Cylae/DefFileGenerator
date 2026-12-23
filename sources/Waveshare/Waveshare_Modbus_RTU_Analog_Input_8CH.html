@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html class="client-nojs" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<title>Modbus RTU Analog Input 8CH - Waveshare Wiki</title>
+<script>document.documentElement.className="client-js";RLCONF={"wgBreakFrames":!1,"wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgRequestId":"4645e2c279173d80b0a3eac5","wgCSPNonce":!1,"wgCanonicalNamespace":"","wgCanonicalSpecialPageName":!1,"wgNamespaceNumber":0,"wgPageName":"Modbus_RTU_Analog_Input_8CH","wgTitle":"Modbus RTU Analog Input 8CH","wgCurRevisionId":110988,"wgRevisionId":110988,"wgArticleId":17306,"wgIsArticle":!0,"wgIsRedirect":!1,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":[],"wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgRelevantPageName":"Modbus_RTU_Analog_Input_8CH","wgRelevantArticleId":17306,"wgIsProbablyEditable":!1,"wgRelevantPageIsProbablyEditable":!1,"wgRestrictionEdit":[],"wgRestrictionMove":[]};RLSTATE={"ext.gadget.tabber":
+"ready","site.styles":"ready","noscript":"ready","user.styles":"ready","user":"ready","user.options":"loading","mediawiki.toc.styles":"ready","skins.tweeki.styles":"ready","skins.tweeki.bootstraptheme.styles":"ready","skins.tweeki.externallinks.styles":"ready","skins.tweeki.awesome.styles":"ready"};RLPAGEMODULES=["site","mediawiki.page.startup","mediawiki.page.ready","mediawiki.toc","ext.FancyBoxThumbs","ext.HighlightjsIntegration","skins.tweeki.messages","skins.tweeki.scripts"];</script>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.loader.implement("user.options@1hzgi",function($,jQuery,require,module){/*@nomin*/mw.user.tokens.set({"patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});
+});});</script>
+<link rel="stylesheet" href="/w/Uy8Yw0y/aAdkk0o.php?lang=en&amp;modules=mediawiki.toc.styles%7Cskins.tweeki.awesome.styles%7Cskins.tweeki.bootstraptheme.styles%7Cskins.tweeki.externallinks.styles%7Cskins.tweeki.styles&amp;only=styles&amp;skin=tweeki"/>
+<script async="" src="/w/Uy8Yw0y/aAdkk0o.php?lang=en&amp;modules=startup&amp;only=scripts&amp;raw=1&amp;skin=tweeki"></script>
+<meta name="ResourceLoaderDynamicStyles" content=""/>
+<link rel="stylesheet" href="/w/Uy8Yw0y/aAdkk0o.php?lang=en&amp;modules=ext.gadget.tabber&amp;only=styles&amp;skin=tweeki"/>
+<link rel="stylesheet" href="/w/Uy8Yw0y/aAdkk0o.php?lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=tweeki"/>
+<meta name="generator" content="MediaWiki 1.35.5"/>
+<meta property="og:image" content="https://www.waveshare.com/w/upload/4/4b/Modbus_RTU_Analog_Input_8CH.jpg"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="shortcut icon" href="/w/favicon.ico"/>
+<link rel="search" type="application/opensearchdescription+xml" href="/w/opensearch_desc.php" title="Waveshare Wiki (en)"/>
+<link rel="EditURI" type="application/rsd+xml" href="https://www.waveshare.com/w/api.php?action=rsd"/>
+<link rel="alternate" type="application/atom+xml" title="Waveshare Wiki Atom feed" href="/w/index.php?title=Special:RecentChanges&amp;feed=atom"/>
+<!--[if lt IE 9]><script src="/w/resources/lib/html5shiv/html5shiv.js"></script><![endif]-->
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-Modbus_RTU_Analog_Input_8CH rootpage-Modbus_RTU_Analog_Input_8CH skin-tweeki action-view tweeki-animateLayout tweeki-non-advanced tweeki-user-anon">			<!-- navbar -->
+			<div id="mw-navigation" class="navbar navbar-default navbar-fixed-top navbar-expand-lg fixed-top navbar-light bg-light" role="navigation">
+				<h2>Navigation menu</h2>
+				<div id="mw-head" class="navbar-inner">
+					<div class="container">
+
+						<div class="navbar-header">
+							<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+								<span class="sr-only">Toggle navigation</span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+							</button>
+
+							<a href="/wiki/Main_Page" class="navbar-brand"><img src="https://www.waveshare.com/w/upload/a/a7/Ws-watermark-en.svg" alt="Waveshare Wiki" /></a>
+						</div>
+
+						<div id="navbar" class="navbar-collapse collapse">
+													<ul class="nav navbar-nav">
+							<li class="nav"><a href="#" id="n-raspberry-pi" class="dropdown-toggle" data-toggle="dropdown">Raspberry Pi <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523rpi-boards"><a href="/wiki/Main_Page#RPi-Boards" tabindex="-1">Boards/Kits</a></li><li id="n-main_page.2523rpi-displays"><a href="/wiki/Main_Page#RPi-Displays" tabindex="-1">Displays</a></li><li id="n-main_page.2523rpi-cameras"><a href="/wiki/Main_Page#RPi-Cameras" tabindex="-1">Cameras</a></li><li id="n-main_page.2523rpi-expansions"><a href="/wiki/Main_Page#RPi-Expansions" tabindex="-1">Expansions</a></li><li id="n-main_page.2523rpi-laptops"><a href="/wiki/Main_Page#RPi-Laptops" tabindex="-1">All-in-one</a></li><li id="n-main_page.2523rpi-robots"><a href="/wiki/Main_Page#RPi-Robots" tabindex="-1">Robots</a></li><li id="n-main_page.2523rpi-games"><a href="/wiki/Main_Page#RPi-Games" tabindex="-1">Portable Gaming</a></li><li id="n-main_page.2523rpi-acces"><a href="/wiki/Main_Page#RPi-Acces" tabindex="-1">Accessories</a></li><li id="n-main_page.2523android-linux-boards"><a href="/wiki/Main_Page#Android-Linux-Boards" tabindex="-1">Other Android/Linux Boards</a></li></ul></li><li class="nav"><a href="#" id="n-ai" class="dropdown-toggle" data-toggle="dropdown">AI <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523jetson-ai-boards"><a href="/wiki/Main_Page#Jetson-AI-Boards" tabindex="-1">Boards/Kits</a></li><li id="n-main_page.2523jetson-ai-displays"><a href="/wiki/Main_Page#Jetson-AI-Displays" tabindex="-1">Displays</a></li><li id="n-main_page.2523jetson-ai-cameras"><a href="/wiki/Main_Page#Jetson-AI-Cameras" tabindex="-1">Cameras</a></li><li id="n-main_page.2523jetson-ai-hat"><a href="/wiki/Main_Page#Jetson-AI-HAT" tabindex="-1">Expansions</a></li><li id="n-main_page.2523jetson-ai-robots"><a href="/wiki/Main_Page#Jetson-AI-Robots" tabindex="-1">Robots</a></li></ul></li><li class="nav"><a href="#" id="n-displays" class="dropdown-toggle" data-toggle="dropdown">Displays <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523display-lcd-oleds"><a href="/wiki/Main_Page#Display-LCD-OLEDs" tabindex="-1">LCD/OLED</a></li><li id="n-main_page.2523display-e-paper"><a href="/wiki/Main_Page#Display-e-Paper" tabindex="-1">e-Paper</a></li></ul></li><li class="nav"><a href="#" id="n-iot" class="dropdown-toggle" data-toggle="dropdown">IoT <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523long-range-wireless-comm"><a href="/wiki/Main_Page#Long-range-wireless-comm" tabindex="-1">Long Range Wireless</a></li><li id="n-main_page.2523short-range-wireless-comm"><a href="/wiki/Main_Page#Short-range-wireless-comm" tabindex="-1">Short Range Wireless</a></li><li id="n-main_page.2523wired-communication"><a href="/wiki/Main_Page#Wired-communication" tabindex="-1">Wired Comm / Converter</a></li><li id="n-main_page.2523misc-cameras-av"><a href="/wiki/Main_Page#Misc-cameras-av" tabindex="-1">Cameras / Audio / Video</a></li><li id="n-main_page.2523misc-sensor-modules"><a href="/wiki/Main_Page#Misc-sensor-modules" tabindex="-1">Sensors</a></li><li id="n-main_page.2523misc-servos-motors"><a href="/wiki/Main_Page#Misc-servos-motors" tabindex="-1">Motors / Servos</a></li><li id="n-main_page.2523misc-other-modules"><a href="/wiki/Main_Page#Misc-other-modules" tabindex="-1">others</a></li></ul></li><li class="nav"><a href="#" id="n-robotics" class="dropdown-toggle" data-toggle="dropdown">Robotics <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523robotics-cars"><a href="/wiki/Main_Page#Robotics-cars" tabindex="-1">Mobile Robots</a></li><li id="n-main_page.2523dog-like-robots"><a href="/wiki/Main_Page#Dog-like-Robots" tabindex="-1">Dog-like Robots</a></li><li id="n-main_page.2523robotics-drivers-sensors"><a href="/wiki/Main_Page#Robotics-drivers-sensors" tabindex="-1">Drivers / Sensors</a></li><li id="n-main_page.2523robotics-robot-arms"><a href="/wiki/Main_Page#Robotics-robot-arms" tabindex="-1">Robot Arm / Control</a></li></ul></li><li class="nav"><a href="#" id="n-mcu.252Ffpga" class="dropdown-toggle" data-toggle="dropdown">MCU/FPGA <b class="caret"></b></a><ul class="dropdown-menu " role="menu"><li id="n-main_page.2523arduino-main-boards"><a href="/wiki/Main_Page#Arduino-main-boards" tabindex="-1">Arduino</a></li><li id="n-main_page.2523micro.253Abit"><a href="/wiki/Main_Page#micro:bit" tabindex="-1">micro:bit</a></li><li id="n-main_page.2523mcu.2farm" class="LPC"><a href="/wiki/Main_Page#MCU.2FARM" tabindex="-1">STM32</a></li><li id="n-main_page.2523fpga"><a href="/wiki/Main_Page#FPGA" tabindex="-1">FPGA</a></li></ul></li><li class="nav"><a href="https://service.waveshare.com" id="n-https.253A.252F.252Fservice.waveshare.com" rel="nofollow" target="_blank">Support</a></li>							</ul>
+						
+													<ul class="nav navbar-nav navbar-right">
+							</ul>
+				<form class="navbar-form navbar-right" action="/w/index.php" id="searchform">
+					<div class="form-group"><input type="search" name="search" placeholder="Product name search" title="Search Waveshare Wiki [f]" accesskey="f" id="searchInput" class="search-query form-control"/><input type="submit" name="go" value="Go" title="Go to a page with this exact name if it exists" id="mw-searchButton" class="searchButton btn hidden"/>
+					</div>
+				</form><ul class="nav navbar-nav navbar-right">							</ul>
+						</div>
+						
+					</div>
+				</div>
+			</div>
+			<!-- /navbar -->
+					<div id="mw-page-base"></div>
+			<div id="mw-head-base"></div>
+			<a id="top"></a>
+
+			<!-- content -->
+			<div id="contentwrapper" class="user-loggedout not-editable container with-navbar with-navbar-fixed">
+
+				
+				<div class="row">
+					<div class="col-md-offset-2 col-md-10" role="main">
+								<div class="mw-body" id="content">
+			<div id="mw-js-message" style="display:none;"></div>
+									<h1 id="firstHeading" class="firstHeading page-header" lang="en"><span dir="auto">Modbus RTU Analog Input 8CH</span></h1>
+									<!-- bodyContent -->
+			<div id="bodyContent">
+								<div id="siteSub">From Waveshare Wiki</div>
+								<div id="contentSub"></div>
+												<div id="jump-to-nav" class="mw-jump">
+					Jump to:					<a href="#mw-navigation">navigation</a>, 					<a href="#p-search">search</a>
+				</div>
+				<div id="mw-content-text" lang="en" dir="ltr" class="mw-content-ltr"><div class="mw-parser-output"><div class="wiki-pages jet-green-color">
+<table id="infotable" class="a-r at-c roundy bgd-green bl-white" style="margin-left: 5px; margin-bottom: 5px; width: 30%;">
+
+<tbody><tr>
+<td>
+<table class="at-c roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>Modbus RTU Analog Input 8CH</b>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><a href="https://www.waveshare.com/modbus-rtu-analog-input-8ch.htm" target="_blank" rel="nofollow noreferrer noopener"><img alt="Modbus RTU Analog Input 8CH.jpg" src="/w/upload/thumb/4/4b/Modbus_RTU_Analog_Input_8CH.jpg/300px-Modbus_RTU_Analog_Input_8CH.jpg" decoding="async" loading="lazy" width="300" height="225" srcset="/w/upload/4/4b/Modbus_RTU_Analog_Input_8CH.jpg 1.5x" /></a><br /><br /><small>RS485</small>
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>{{{name2}}}</b>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><br />
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>{{{name3}}}</b>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><br />
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>{{{name4}}}</b>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><br />
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>{{{name5}}}</b>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><br />
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="roundy" style="background: transparent;width:100%;">
+
+<tbody><tr>
+<td class="at-c textwhite"><b>{{{name6}}}</b>
+</td></tr>
+<tr>
+<td class="at-c bgwhite" style="margin:5px;"><br />
+</td></tr></tbody></table>
+</td></tr>
+<tr>
+<td>
+<table class="roundy" style="display:none;">
+<tbody><tr>
+<td style="width:2%;">
+</td>
+<td style="width:3%;">
+</td>
+<th colspan="2" width="90%" class="at-c roundytop bgl-white">Primary Attribute
+</th>
+<td style="width:3%;">
+</td>
+<td style="width:2%;">
+</td></tr>
+<tr>
+<td colspan="6" width="90px" class="at-c roundytl roundytr bgwhite b-green" style="border-width: 0 0 1px 0;"><b>Category:</b>
+</td></tr>
+<tr style="display:none;">
+<th colspan="3" width="90px" class="at-r bgwhite b-green" style="border-width: 0 0 1px 0;">{{{userDefinedInfo}}}:
+</th>
+<td colspan="3" class="at-l b-green bgwhite" style="border-width: 0 0 1px 0;">{{{userdefinedvalue}}}
+</td></tr>
+<tr style="display:none;">
+<td colspan="6" width="90px" class="at-c roundybl roundybr bgwhite"><b>Brand:</b> Waveshare
+</td></tr></tbody></table>
+</td></tr>
+<tr>
+<td>
+<table class="a-r roundy" style="display:none;">
+<tbody><tr>
+<td style="width:2%;">
+</td>
+<td style="width:3%;">
+</td>
+<th colspan="2" width="90%" class="at-c roundytop bgl-white">Website
+</th>
+<td style="width:3%;">
+</td>
+<td style="width:2%;">
+</td></tr>
+<tr>
+<td colspan="6" width="90px" class="at-c roundytl roundytr bgwhite b-green" style="border-width: 0 0 1px 0;"><b>International:</b> <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.waveshare.com/modbus-rtu-analog-input-8ch.htm">Website</a>
+</td></tr>
+<tr>
+<td colspan="6" width="90px" class="at-c roundybl roundybr bgwhite"><b>Chinese:</b> <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.waveshare.com/modbus-rtu-analog-input-8ch.htm">官网</a>
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="a-r roundy" style="background: transparent; border-collapse:collapse;width:100%;display:none;">
+<tbody><tr>
+<td style="width:2%;">
+</td>
+<td style="width:3%;">
+</td>
+<th colspan="2" width="90%" class="at-c roundytop bgl-white">Onboard Interfaces
+</th>
+<td style="width:3%;">
+</td>
+<td style="width:2%;">
+</td></tr>
+<tr>
+<td colspan="6" width="90px" class="at-l roundy bgwhite b-green" style="border-width: 0 0 1px 0;">
+<table class="roundy bgwhite fulltable" style="text-align:center;">
+
+<tbody><tr>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td></tr>
+<tr>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td></tr>
+<tr>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td></tr>
+<tr>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td></tr>
+<tr>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td>
+<td class="roundy bl-gray bw-1" style="width:25%;display:none;"><small></small>
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+</td></tr>
+<tr style="display:none;">
+<td>
+<table class="a-r roundy" style="background: transparent; border-collapse:collapse;width:100%;;display:none;">
+<tbody><tr>
+<td style="width:2%;">
+</td>
+<td style="width:3%;">
+</td>
+<th colspan="2" width="90%" class="at-c roundytop bgl-white">Related Products
+</th>
+<td style="width:3%;">
+</td>
+<td style="width:2%;">
+</td></tr>
+<tr>
+<td colspan="6" width="90px" class="at-l roundy bgwhite b-green" style="border-width: 0 0 1px 0;">
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+<div id="toc" class="toc" role="navigation" aria-labelledby="mw-toc-heading"><input type="checkbox" role="button" id="toctogglecheckbox" class="toctogglecheckbox" style="display:none" /><div class="toctitle" lang="en" dir="ltr"><h2 id="mw-toc-heading">Contents</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#Overview"><span class="tocnumber">1</span> <span class="toctext">Overview</span></a>
+<ul>
+<li class="toclevel-2 tocsection-2"><a href="#Hardware_Description"><span class="tocnumber">1.1</span> <span class="toctext">Hardware Description</span></a>
+<ul>
+<li class="toclevel-3 tocsection-3"><a href="#Version_Comparision"><span class="tocnumber">1.1.1</span> <span class="toctext">Version Comparision</span></a></li>
+<li class="toclevel-3 tocsection-4"><a href="#Hardware_Connection"><span class="tocnumber">1.1.2</span> <span class="toctext">Hardware Connection</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-5"><a href="#Software_Test"><span class="tocnumber">1.2</span> <span class="toctext">Software Test</span></a>
+<ul>
+<li class="toclevel-3 tocsection-6"><a href="#SSCOM_Serial_Port_Debugging_Assistant"><span class="tocnumber">1.2.1</span> <span class="toctext">SSCOM Serial Port Debugging Assistant</span></a></li>
+<li class="toclevel-3 tocsection-7"><a href="#Modbus_Poll_Software"><span class="tocnumber">1.2.2</span> <span class="toctext">Modbus Poll Software</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-8"><a href="#Demo_Test"><span class="tocnumber">1.3</span> <span class="toctext">Demo Test</span></a>
+<ul>
+<li class="toclevel-3 tocsection-9"><a href="#Raspberry_Pi"><span class="tocnumber">1.3.1</span> <span class="toctext">Raspberry Pi</span></a></li>
+<li class="toclevel-3 tocsection-10"><a href="#STM32"><span class="tocnumber">1.3.2</span> <span class="toctext">STM32</span></a></li>
+<li class="toclevel-3 tocsection-11"><a href="#Arduino"><span class="tocnumber">1.3.3</span> <span class="toctext">Arduino</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Development_Protocol_V2"><span class="tocnumber">2</span> <span class="toctext">Development Protocol V2</span></a>
+<ul>
+<li class="toclevel-2"><a href="#Function_Code_Introduction"><span class="tocnumber">2.1</span> <span class="toctext">Function Code Introduction</span></a></li>
+<li class="toclevel-2"><a href="#Register_Address_Introduction"><span class="tocnumber">2.2</span> <span class="toctext">Register Address Introduction</span></a></li>
+<li class="toclevel-2"><a href="#Operation_Command_Introduction"><span class="tocnumber">2.3</span> <span class="toctext">Operation Command Introduction</span></a>
+<ul>
+<li class="toclevel-3"><a href="#Read_Analog_Input_Command"><span class="tocnumber">2.3.1</span> <span class="toctext">Read Analog Input Command</span></a></li>
+<li class="toclevel-3"><a href="#Read_Channel_Data_Type_Command"><span class="tocnumber">2.3.2</span> <span class="toctext">Read Channel Data Type Command</span></a></li>
+<li class="toclevel-3"><a href="#Set_Single-channel_Data_Type_Command"><span class="tocnumber">2.3.3</span> <span class="toctext">Set Single-channel Data Type Command</span></a></li>
+<li class="toclevel-3"><a href="#Set_Multi-channel_Data_Type_Command"><span class="tocnumber">2.3.4</span> <span class="toctext">Set Multi-channel Data Type Command</span></a></li>
+<li class="toclevel-3"><a href="#Set_Baudrate_Command"><span class="tocnumber">2.3.5</span> <span class="toctext">Set Baudrate Command</span></a></li>
+<li class="toclevel-3"><a href="#Set_Device_Address_Command"><span class="tocnumber">2.3.6</span> <span class="toctext">Set Device Address Command</span></a></li>
+<li class="toclevel-3"><a href="#Read_Device_Address_Command"><span class="tocnumber">2.3.7</span> <span class="toctext">Read Device Address Command</span></a></li>
+<li class="toclevel-3"><a href="#Read_Software_Version_Command"><span class="tocnumber">2.3.8</span> <span class="toctext">Read Software Version Command</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2"><a href="#Exception_Function_Code"><span class="tocnumber">2.4</span> <span class="toctext">Exception Function Code</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="#Resources"><span class="tocnumber">3</span> <span class="toctext">Resources</span></a>
+<ul>
+<li class="toclevel-2 tocsection-12"><a href="#Demo"><span class="tocnumber">3.1</span> <span class="toctext">Demo</span></a></li>
+<li class="toclevel-2 tocsection-13"><a href="#Software"><span class="tocnumber">3.2</span> <span class="toctext">Software</span></a></li>
+<li class="toclevel-2 tocsection-14"><a href="#Related_Resources"><span class="tocnumber">3.3</span> <span class="toctext">Related Resources</span></a></li>
+<li class="toclevel-2 tocsection-15"><a href="#Project_Resources"><span class="tocnumber">3.4</span> <span class="toctext">Project Resources</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-16"><a href="#FAQ"><span class="tocnumber">4</span> <span class="toctext">FAQ</span></a></li>
+<li class="toclevel-1 tocsection-17"><a href="#Support"><span class="tocnumber">5</span> <span class="toctext">Support</span></a></li>
+</ul>
+</div>
+
+<h1><span class="mw-headline" id="Overview">Overview</span></h1>
+<h2><span class="mw-headline" id="Hardware_Description">Hardware Description</span></h2>
+<ul><li>Each channel can be individually configured for its range, making it more convenient for users. <br />"AIN+" is the positive input, and "AIN-" is the negative input. The module supports both differential and single-ended input. When used as a single-ended input, "AIN-" is connected to the ground. <br /></li></ul>
+<p><a href="/wiki/File:Modbus-RTU-AI-8CH-06-1.jpg" class="image"><img alt="Modbus-RTU-AI-8CH-06-1.jpg" src="/w/upload/4/4c/Modbus-RTU-AI-8CH-06-1.jpg" decoding="async" loading="lazy" width="600" height="521" /></a><br />
+<font color="#FF0000">
+Note: When inputting the different powers, it is important to connect the ground wire to establish a common ground. Otherwise, the collected data may be inaccurate.
+</font>
+</p>
+<ul><li>Opening the device case, you can see jumpers are near the device terminals, corresponding to the eight channels AI1~AI8. You need to select the jumper mode based on the measurement signal; otherwise, the measurement data will be inaccurate.
+<ul><li>When measuring voltage signals, the jumper wire for the corresponding channel should be disconnected.</li>
+<li>When measuring current signals, the jumper wire for the corresponding channel should be connected.</li></ul></li></ul>
+<p><a href="/wiki/File:Modbus_RTU_Analog_Input_8CH-Overview.png" class="image"><img alt="Modbus RTU Analog Input 8CH-Overview.png" src="/w/upload/a/ae/Modbus_RTU_Analog_Input_8CH-Overview.png" decoding="async" loading="lazy" width="600" height="316" /></a><br />
+</p>
+<ul><li>Modbus RTU Analog Input 8CH defaults to current mode with the jumper wire connected. Modbus RTU Analog Input 8CH (B) defaults to voltage mode with the jumper wire disconnected.</li></ul>
+<h3><span class="mw-headline" id="Version_Comparision">Version Comparision</span></h3>
+<ul><li>Currently, there are two versions of the analog input series, one defaults to current input, and the other defaults to voltage input. <br /></li></ul>
+<p><a href="/wiki/File:Modbus-RTU-Analog-Input-AB-Compare-01.jpg" class="image"><img alt="Modbus-RTU-Analog-Input-AB-Compare-01.jpg" src="/w/upload/0/01/Modbus-RTU-Analog-Input-AB-Compare-01.jpg" decoding="async" loading="lazy" width="886" height="908" /></a>
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Version</th>
+<th>Modbus RTU Analog Input 8CH</th>
+<th>Modbus RTU Analog Input 8CH (B)
+</th></tr>
+<tr>
+<td>Default mode</td>
+<td>8-ch current mode, 0~20mA</td>
+<td>8-ch voltage mode, 0~10V
+</td></tr>
+<tr>
+<td>Measurement range</td>
+<td>0~5V/1~5V<br />0~20mA/4~20mA</td>
+<td>0~10V/2~10V<br />0~20mA/4~20mA
+</td></tr>
+<tr>
+<td>Resolution</td>
+<td>12-bit</td>
+<td>12-bit
+</td></tr>
+<tr>
+<td>Current sampling resistance</td>
+<td>249Ω</td>
+<td>499Ω
+</td></tr>
+<tr>
+<td>Operational amplifier ratio</td>
+<td>32.4/49.9</td>
+<td>10/32.4
+</td></tr>
+<tr>
+<td>Channel</td>
+<td>8-AI</td>
+<td>8-AI
+</td></tr></tbody></table>
+<ul><li>Each version has five range modes from 0 to 4.</li></ul>
+<table class="wikitable">
+<tbody><tr>
+<th>Mode</th>
+<th>Modbus RTU Analog Input 8CH</th>
+<th>Modbus RTU Analog Input 8CH (B)
+</th></tr>
+<tr>
+<td>0</td>
+<td>0~5V voltage mode</td>
+<td>0~10V voltage mode
+</td></tr>
+<tr>
+<td>1</td>
+<td>1~5V voltage mode</td>
+<td>2~10V voltage mode
+</td></tr>
+<tr>
+<td>2</td>
+<td>0~20mA current mode</td>
+<td>0~20mA current mode
+</td></tr>
+<tr>
+<td>3</td>
+<td>4~20mA current mode</td>
+<td>4~20mA current mode
+</td></tr>
+<tr>
+<td>4</td>
+<td>4096-scale code mode</td>
+<td>4096-scale code mode
+</td></tr></tbody></table>
+<ul><li>The scale code is the data collected by the AD converter and needs to undergo a linear transformation to obtain voltage or current data. The conversion formula is as follows.
+<ul><li>Voltage = Scale Code * 3300/4095/Operational Amplifier Ratio</li>
+<li>Current = Voltage/Sampling Resistor</li></ul></li></ul>
+<h3><span class="mw-headline" id="Hardware_Connection">Hardware Connection</span></h3>
+<ul><li>Connect the USB TO 485 to the target boards via cables, A-A and B-B connected as shown below:<br /></li></ul>
+<p><a href="/wiki/File:Modbus_RTU_Analog_Input_8CH-03.jpg" class="image"><img alt="Modbus RTU Analog Input 8CH-03.jpg" src="/w/upload/b/b3/Modbus_RTU_Analog_Input_8CH-03.jpg" decoding="async" loading="lazy" width="652" height="566" /></a>
+</p>
+<h2><span class="mw-headline" id="Software_Test">Software Test</span></h2>
+<h3><span class="mw-headline" id="SSCOM_Serial_Port_Debugging_Assistant">SSCOM Serial Port Debugging Assistant</span></h3>
+<ul><li>Download <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://files.waveshare.com/wiki/common/Sscom5.13.1.zip">SSCOM serial port debugging assistant</a> and open it on the computer. Open the corresponding port number, set the baud rate as 9600, and select SendHEX and HEXshow. <br />Send the following command, and it will return the 8-channel analog input data normally. <br /></li></ul>
+<pre>01 04 00 00 00 08 F1 CC
+</pre>
+<p><a href="/wiki/File:Modbus-RTU-Analog-Input-SSCOM-test-01.jpg" class="image"><img alt="Modbus-RTU-Analog-Input-SSCOM-test-01.jpg" src="/w/upload/thumb/1/1f/Modbus-RTU-Analog-Input-SSCOM-test-01.jpg/600px-Modbus-RTU-Analog-Input-SSCOM-test-01.jpg" decoding="async" loading="lazy" width="600" height="455" srcset="/w/upload/1/1f/Modbus-RTU-Analog-Input-SSCOM-test-01.jpg 1.5x" /></a><br />
+</p>
+<ul><li>If you need to send other commands, choose SendHEX. For checksum validation, select ModbusCRC16. After entering the first six bytes of the command, clicking SEND will automatically add the CRC check code. For example, send the following command, you can set channel 1 to 4-20mA current input mode. <br /></li></ul>
+<pre>01 06 10 00 00 03
+</pre>
+<p><a href="/wiki/File:Modbus-RTU-Analog-Input-SSCOM-test-02.jpg" class="image"><img alt="Modbus-RTU-Analog-Input-SSCOM-test-02.jpg" src="/w/upload/thumb/4/49/Modbus-RTU-Analog-Input-SSCOM-test-02.jpg/600px-Modbus-RTU-Analog-Input-SSCOM-test-02.jpg" decoding="async" loading="lazy" width="600" height="455" srcset="/w/upload/4/49/Modbus-RTU-Analog-Input-SSCOM-test-02.jpg 1.5x" /></a><br />
+</p>
+<ul><li>For more control commands, you can refer to the development protocol. <br /></li></ul>
+<h3><span class="mw-headline" id="Modbus_Poll_Software">Modbus Poll Software</span></h3>
+<ul><li>It is not convenient to use the SSCOM software for observing the data, you can select <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.modbustools.com/download.html">Modbus Poll software</a> to read the data. Download and install the Modbus Poll software.</li>
+<li>Open the software, select Setup -&gt; Read/Write Definition. Select the actual device address for Slave ID, 04 Read Input Registers (3x) for Function, and 8 channels for Quantity, and click "OK" to confirm.</li></ul>
+<p><a href="/wiki/File:Modbus_Poll-1.png" class="image"><img alt="Modbus Poll-1.png" src="/w/upload/4/45/Modbus_Poll-1.png" decoding="async" loading="lazy" width="600" height="516" /></a>
+</p>
+<ul><li>Select Connection-&gt;Connect..., choose the corresponding serial port, set the baud rate to 9600, and select 8 Data bits and None Parity. Click OK to connect.</li></ul>
+<p><a href="/wiki/File:Modbus-RTU-Analog-Input-3.png" class="image"><img alt="Modbus-RTU-Analog-Input-3.png" src="/w/upload/thumb/8/8d/Modbus-RTU-Analog-Input-3.png/600px-Modbus-RTU-Analog-Input-3.png" decoding="async" loading="lazy" width="600" height="516" srcset="/w/upload/8/8d/Modbus-RTU-Analog-Input-3.png 1.5x" /></a>
+</p>
+<ul><li>After successful connection, it can display the analog input data for channels 1-8.</li></ul>
+<p><a href="/wiki/File:Modbus_Poll-3.png" class="image"><img alt="Modbus Poll-3.png" src="/w/upload/1/15/Modbus_Poll-3.png" decoding="async" loading="lazy" width="600" height="517" /></a>
+</p>
+<ul><li>Modbus RTU Analog Input 8CH (A) displays the current by default, and the unit is uA. Modbus RTU Analog Input 8CH (B) displays the voltage by default, and the unit is mV.</li>
+<li>Choose File-&gt;New to create a new window, select Setup-&gt;Read/Write Definition. Select the actual device address for Slave ID, 16 Write Multiple Registers for Function, Hex for Address Mode, 1000 for Address, and 8 channels for Quantity, and then click "OK" to confirm.</li></ul>
+<p><a href="/wiki/File:Modbus_Poll-4.png" class="image"><img alt="Modbus Poll-4.png" src="/w/upload/7/7d/Modbus_Poll-4.png" decoding="async" loading="lazy" width="600" height="461" /></a>
+</p>
+<ul><li>The new window 2 can set up the measuring modes for different channels. For example, you can set the channel 1 mode as 2, that is, 0~20mA current mode. And channel 1 of the window 1 will display the current.</li></ul>
+<p><font color="#FF0000">
+Note: The internal jumper wires should be modified when changing the current and voltage mode, otherwise, the measurement data will not be accurate. <br />
+<a href="/wiki/File:Modbus_Poll-5.png" class="image"><img alt="Modbus Poll-5.png" src="/w/upload/f/f5/Modbus_Poll-5.png" decoding="async" loading="lazy" width="600" height="461" /></a>
+</font>
+</p>
+<h2><span class="mw-headline" id="Demo_Test">Demo Test</span></h2>
+<p>Note: RS485 can not be directly connected to the serial port of the Raspberry Pi, otherwise it may burn the device, you need to add 485 level conversion. For Raspberry Pi, it is recommended to work with the RS485 CAN HAT module. For NUCLEO-F103RB and Arduino, it is recommended to work with the RS485 CAN Shield module.<br />
+</p>
+<h3><span class="mw-headline" id="Raspberry_Pi">Raspberry Pi</span></h3>
+<p>Open the Raspberry Pi terminal and enter the following command to enter the configuration interface <br />
+</p>
+<pre>sudo raspi-config
+Select Interfacing Options -&gt; Serial, disable shell access, and enable the hardware serial port
+</pre>
+<div class="center"><div class="floatnone"><a href="/wiki/File:L76X_GPS_Module_rpi_serial.png" class="image"><img alt="L76X GPS Module rpi serial.png" src="/w/upload/3/31/L76X_GPS_Module_rpi_serial.png" decoding="async" loading="lazy" width="1200" height="412" /></a></div></div><br />
+<p>Then restart Raspberry Pi:<br />
+</p>
+<pre>sudo reboot
+</pre>
+<p>Open the /boot/config.txt file, find the following configuration statement to enable the serial port, if not, you can add it to the end of the file. <br />
+</p>
+<pre>enable_uart=1
+</pre>
+<p>For Raspberry Pi 3B users, the serial port is used for Bluetooth and needs to be commented out:<br />
+</p>
+<pre>#dtoverlay=pi3-miniuart-bt
+</pre>
+<p>Then restart Raspberry Pi:<br />
+</p>
+<pre>sudo reboot
+</pre>
+<p>Insert the RS485 CAN HAT into the Raspberry Pi, and connect the Modbus RTU Relay module to the RS485 CAN HAT through A and B.<br />
+If you are using other 485 devices, make sure to connect A-A, B-B.<br />
+Run the following commands to run the demo:
+</p>
+<pre>sudo apt-get install unzip
+sudo apt-get install python3-pip
+pip install modbus_tk
+wget https://files.waveshare.com/wiki/Modbus-RTU-Analog-Input-8CH/Modbus_RTU_Analog_Input_Code.zip
+unzip Modbus_RTU_Analog_Input_Code.zip
+cd Modbus_RTU_Analog_Input_Code/Python3
+sudo python3 modbus.py
+</pre>
+<h3><span class="mw-headline" id="STM32">STM32</span></h3>
+<p>Note: The STM32 demo is based on the NUCLEO-F103RB and RS485 CAN Shield module. <br />
+</p><p>1. Download <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://files.waveshare.com/wiki/Modbus-RTU-Analog-Input-8CH/Modbus_RTU_Analog_Input_Code.zip">Demo</a>, find the STM32 project file Modbus.uvprojx in the path Modbus_RTU_Analog_Input_Code\STM32\MDK-ARM, and double-click to open the STM32 project file. Note that you should ensure Keil5 software is installed on your computer before using it.<br />
+<a href="/wiki/File:600px-Modbus-RTU-Relay-stm32-6.png" class="image"><img alt="600px-Modbus-RTU-Relay-stm32-6.png" src="/w/upload/8/87/600px-Modbus-RTU-Relay-stm32-6.png" decoding="async" loading="lazy" width="600" height="322" /></a><br />
+2. ​​Connect the STM32 to a computer via the STM32 download and debug probe.​ Compile and download the program to the development board. <br />
+<a href="/wiki/File:600px-Modbus-RTU-Relay-stm32-2.png" class="image"><img alt="600px-Modbus-RTU-Relay-stm32-2.png" src="/w/upload/6/69/600px-Modbus-RTU-Relay-stm32-2.png" decoding="async" loading="lazy" width="600" height="330" /></a><br />
+3. Install the RS485 CAN Shield module on the STM32. Connect the RS485_A on the RS485 CAN Shield module to the RS485_A on the Modbus RTU Analog Input 8CH via a wire, and connect the RS485_B on the RS485 CAN Shield module to the RS485_B on the Modbus RTU Analog Input 8CH via a wire. Then power on the Modbus RTU Analog Input 8CH and the STM32 sequentially. <br />
+</p><p>4. After the program runs normally, you can observe through the serial port assistant that the device prints the collected results<br />
+<a href="/wiki/File:600px-Modbus-RTU-Relay-stm32-7.png" class="image"><img alt="600px-Modbus-RTU-Relay-stm32-7.png" src="/w/upload/a/ad/600px-Modbus-RTU-Relay-stm32-7.png" decoding="async" loading="lazy" width="600" height="472" /></a><br />
+</p>
+<h3><span class="mw-headline" id="Arduino">Arduino</span></h3>
+<p>Note: The Arduino demo is based on the UNO PLUS and RS485 CAN Shield module. <br />
+</p><p>1. Download <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://files.waveshare.com/wiki/Modbus-RTU-Analog-Input-8CH/Modbus_RTU_Analog_Input_Code.zip">Demo</a>, find the Arduino project file Modbus_RTU_Analog_Input.ino in the path Modbus_RTU_Analog_Input_Code\Arduino\Modbus_RTU_Analog_Input, and double-click to open the Arduino project file. Note that you should ensure Arduino IDE software is installed on your computer before using it.<br /> <br />
+<a href="/wiki/File:600px-Modbus-RTU-Relay-arduino-6.png" class="image"><img alt="600px-Modbus-RTU-Relay-arduino-6.png" src="/w/upload/5/50/600px-Modbus-RTU-Relay-arduino-6.png" decoding="async" loading="lazy" width="600" height="320" /></a><br />
+</p><p>2. Connect the Arduino to the computer via a USB cable. In the Arduino IDE software, select the Arduino board model under Tools-&gt;Board. Choose the COM port that the Arduino is connected to under Tools-&gt;Port. <br />
+3. After seeing the prompt to connect to the computer in the lower right corner, click to compile and flash the program, and wait for the flashing to complete.<br />
+<a href="/wiki/File:600px-Modbus-RTU-Relay-arduino-7.png" class="image"><img alt="600px-Modbus-RTU-Relay-arduino-7.png" src="/w/upload/b/b2/600px-Modbus-RTU-Relay-arduino-7.png" decoding="async" loading="lazy" width="600" height="426" /></a><br />
+</p><p>4. Install the RS485 CAN Shield module on the Arduino. Connect the RS485_A on the RS485 CAN Shield module to the RS485_A on the Modbus RTU Analog Input 8CH via a wire, and connect the RS485_B on the RS485 CAN Shield module to the RS485_B on the Modbus RTU Analog Input 8CH via a wire. Then power on the Modbus RTU Analog Input 8CH and the Arduino sequentially. <br />
+</p><p>5. After the program runs normally, you can observe through the serial port assistant that the device prints the collected results<br />
+<a href="/wiki/File:600px-Modbus-RTU-Relay-arduino-8.png" class="image"><img alt="600px-Modbus-RTU-Relay-arduino-8.png" src="/w/upload/3/3a/600px-Modbus-RTU-Relay-arduino-8.png" decoding="async" loading="lazy" width="600" height="471" /></a><br />
+</p>
+</div>
+<div class="wiki-pages jet-green-color">
+<h1><span class="mw-headline" id="Development_Protocol_V2">Development Protocol V2</span></h1>
+<div class="wiki-pages jet-green-color">
+<h2><span class="mw-headline" id="Function_Code_Introduction">Function Code Introduction</span></h2>
+<table class="wikitable">
+<tbody><tr>
+<th>Function Code</th>
+<th>Description
+</th></tr>
+<tr>
+<td>03</td>
+<td>Read holding register
+</td></tr>
+<tr>
+<td>04</td>
+<td>Read input register
+</td></tr>
+<tr>
+<td>06</td>
+<td>Write single holding register
+</td></tr>
+<tr>
+<td>10</td>
+<td>Write multiple holding register
+</td></tr></tbody></table>
+<h2><span class="mw-headline" id="Register_Address_Introduction">Register Address Introduction</span></h2>
+<table class="wikitable">
+<tbody><tr>
+<th>Address (HEX)</th>
+<th>Address storage content</th>
+<th>Register value</th>
+<th>Permission</th>
+<th>Modbus Function Code
+</th></tr>
+<tr>
+<td>3x0000<br />……<br />3x0007</td>
+<td>Channels 1~8 input data</td>
+<td>Read values as unsigned hexadecimal</td>
+<td>Read</td>
+<td>0x04
+</td></tr>
+<tr>
+<td>4x1000<br />……<br />4x1007</td>
+<td>Channels 1~8 data types</td>
+<td>0x0000~0x0004 five ranges</td>
+<td>Read/Write</td>
+<td>0x03,0x06,0x10
+</td></tr>
+<tr>
+<td>4x2000</td>
+<td>UART Parameter</td>
+<td>The high eight bits indicate the parity mode: 0x00~0x02<br />The low eight bits indicate the baud rate mode: 0x00~0x07</td>
+<td>Read/Write</td>
+<td>0x03, 0x06
+</td></tr>
+<tr>
+<td>4x4000</td>
+<td>Device Address</td>
+<td>Directly store Modbus address<br />Device address: 0x0001-0x00FF</td>
+<td>Read/Write</td>
+<td>0x03, 0x06
+</td></tr>
+<tr>
+<td>4x8000</td>
+<td>Software Version</td>
+<td>Converting to decimal and then shifting the decimal point two places to the left will represent the software version<br />0x0064 = 100 = V1.00</td>
+<td>Read</td>
+<td>0x03
+</td></tr></tbody></table>
+<h2><span class="mw-headline" id="Operation_Command_Introduction">Operation Command Introduction</span></h2>
+<h3><span class="mw-headline" id="Read_Analog_Input_Command">Read Analog Input Command</span></h3>
+<p>Send code: 01 04 00 00 00 08 F1 CC
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Field</th>
+<th>Description</th>
+<th>Note
+</th></tr>
+<tr>
+<td>01</td>
+<td>Device Address</td>
+<td>0x00 indicates the broadcast address, 0x01-0xFF indicates the device address
+</td></tr>
+<tr>
+<td>04</td>
+<td>04 command</td>
+<td>Read input register
+</td></tr>
+<tr>
+<td>00 00</td>
+<td>Register Start Address</td>
+<td>0x0000 - 0x0007 correspond to 1~8 input channels
+</td></tr>
+<tr>
+<td>00 08</td>
+<td>Register Number</td>
+<td>The number of the registers to be read, which must not exceed the maximum number of the channels
+</td></tr>
+<tr>
+<td>F1 CC</td>
+<td>CRC16</td>
+<td>The CRC16 checksum of the first 6 bytes of data
+</td></tr></tbody></table>
+<p>Return code: 01 04 10 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 55 2C
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Field</th>
+<th>Description</th>
+<th>Note
+</th></tr>
+<tr>
+<td>01</td>
+<td>Device Address</td>
+<td>0x00 indicates the broadcast address, 0x01-0xFF indicates the device address
+</td></tr>
+<tr>
+<td>04</td>
+<td>04 command</td>
+<td>Read input register
+</td></tr>
+<tr>
+<td>10</td>
+<td>Byte Number</td>
+<td>Data length
+</td></tr>
+<tr>
+<td>00 00 <br />……<br />00 00<br /></td>
+<td>Register data</td>
+<td>Indicates the values of analog inputs from channels 0 - 7<br />An unsigned 16-bit identifier for a channel, with the higher bits first and the lower bits last<br />The data range is determined by the output data type<br />
+</td></tr>
+<tr>
+<td>55 2C</td>
+<td>CRC16</td>
+<td>The CRC16 checksum of the first 6 bytes of data
+</td></tr></tbody></table>
+<p>For example: [Address 1 device]
+</p>
+<pre>Read 1-8 channels&#160;: 01 04 00 00 00 08 F1 CC
+Read 1 channel&#160;: 01 04 00 00 00 01 31 CA
+Read 2 channel&#160;: 01 04 00 01 00 01 60 0A
+Read 3-5 channels&#160;: 01 04 00 02 00 03 11 CB
+</pre>
+<h3><span class="mw-headline" id="Read_Channel_Data_Type_Command">Read Channel Data Type Command</span></h3>
+<p>Send code: 01 03 10 00 00 08 40 CC
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Field</th>
+<th>Description</th>
+<th>Note
+</th></tr>
+<tr>
+<td>01</td>
+<td>Device Address</td>
+<td>0x00 indicates the broadcast address, 0x01-0xFF indicates the device address
+</td></tr>
+<tr>
+<td>03</td>
+<td>03 Command</td>
+<td>Read holding register
+</td></tr>
+<tr>
+<td>10 00</td>
+<td>Register Start Address</td>
+<td>0x1000 - 0x1007 correspond to 1~8 input channels
+</td></tr>
+<tr>
+<td>00 08</td>
+<td>Register Number</td>
+<td>The number of the registers to be read, which must not exceed the maximum number of the channels
+</td></tr>
+<tr>
+<td>40 CC</td>
+<td>CRC16</td>
+<td>The CRC16 checksum of the first 6 bytes of data
+</td></tr></tbody></table>
+<p>Return code: 01 03 10 00 02 00 02 00 02 00 02 00 02 00 02 00 02 00 02 09 C3
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Field</th>
+<th>Description</th>
+<th>Note
+</th></tr>
+<tr>
+<td>01</td>
+<td>Device Address</td>
+<td>0x00 indicates the broadcast address, 0x01-0xFF indicates the device address
+</td></tr>
+<tr>
+<td>03</td>
+<td>03 Command</td>
+<td>Read holding register
+</td></tr>
+<tr>
+<td>10</td>
+<td>Byte Number</td>
+<td>The number of all bytes of the returned status information
+</td></tr>
+<tr>
+<td>00 02 <br />……<br />00 02<br /></td>
+<td>Data Type</td>
+<td>Indicates data types of 0-7 channels, 0x0000~0x0004 represents five ranges<br />0x0000: Range 0~5V, output range 0~5000 or 0~10000, unit mV;<br />0x0001: Range 1~5V, output range 1000~5000 or 2~10V, output range 2000~10000, unit mV;<br />0x0002: Range 0~20mA, output range 0~20000, unit uA;<br />0x0003: Range 4~20mA, output range 4000~20000, unit uA;<br />0x0004: Direct output of numerical code, output range 0~4096, requires linear conversion to obtain actual measured voltage and current;<br />
+</td></tr>
+<tr>
+<td>09 C3</td>
+<td>CRC16</td>
+<td>The CRC16 checksum of the first 6 bytes of data
+</td></tr></tbody></table>
+<p>For example: [Address 1 device]
+</p>
+<pre>Read data types for channels 1-8&#160;: 01 03 10 00 00 08 40 CC
+Read data type for channel 1&#160;: 01 03 10 00 00 01 80 CA
+Read data type for channel 2&#160;: 01 03 10 01 00 01 D1 0A
+Read data type for channels 3-5&#160;: 01 03 10 02 00 03 A0 CB
+</pre>
+<h3><span class="mw-headline" id="Set_Single-channel_Data_Type_Command">Set Single-channel Data Type Command</span></h3>
+<p>Send code: 01 06 10 00 00 03 CD 0B
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Field</th>
+<th>Description</th>
+<th>Note
+</th></tr>
+<tr>
+<td>01</td>
+<td>Device Address</td>
+<td>0x00 indicates the broadcast address, 0x01-0xFF indicates the device address
+</td></tr>
+<tr>
+<td>06</td>
+<td>06 Command</td>
+<td>Write single register
+</td></tr>
+<tr>
+<td>10 00</td>
+<td>Register Start Address</td>
+<td>0x1000 - 0x1007 correspond to data types of 1~8 input channels
+</td></tr>
+<tr>
+<td>00 03</td>
+<td>Channel Data Type</td>
+<td>Channel data types, 0x0000~0x0004 represents five ranges<br />0x0000: Range 0~5V, output range 0~5000 or 0~10000, unit mV;<br />0x0001: Range 1~5V, output range 1000~5000 or 2~10V, output range 2000~10000, unit mV;<br />0x0002: Range 0~20mA, output range 0~20000, unit uA;<br />0x0003: Range 4~20mA, output range 4000~20000, unit uA;<br />0x0004: Direct output of numerical code, output range 0~4096, requires linear conversion to obtain actual measured voltage and current;<br />
+</td></tr>
+<tr>
+<td>CD 0B</td>
+<td>CRC16</td>
+<td>The CRC16 checksum of the first 6 bytes of data
+</td></tr></tbody></table>
+<p>Return code: 01 06 10 00 00 03 CD 0B
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Field</th>
+<th>Description</th>
+<th>Note
+</th></tr>
+<tr>
+<td>01</td>
+<td>Device Address</td>
+<td>0x00 indicates the broadcast address, 0x01-0xFF indicates the device address
+</td></tr>
+<tr>
+<td>06</td>
+<td>06 Command</td>
+<td>Write single register
+</td></tr>
+<tr>
+<td>10 00</td>
+<td>Channel Data Type Address</td>
+<td>0x1000 - 0x1007 correspond to data types of 1~8 input channels
+</td></tr>
+<tr>
+<td>00 03</td>
+<td>Channel Data Type</td>
+<td>Channel data type, 0x0000~0x0004 represents five ranges
+</td></tr>
+<tr>
+<td>CD 0B</td>
+<td>CRC16</td>
+<td>The CRC16 checksum of the first 6 bytes of data
+</td></tr></tbody></table>
+<p>For example: [Address 1 device]
+</p>
+<pre>Set data type to 0~20mA for channel 1&#160;: 01 06 10 00 00 02 0C CB
+Read data type 4~20mA for channel 2: 01 06 10 01 00 03 9C CB
+</pre>
+<h3><span class="mw-headline" id="Set_Multi-channel_Data_Type_Command">Set Multi-channel Data Type Command</span></h3>
+<p>Send code: 01 10 10 00 00 08 10 00 03 00 03 00 03 00 03 00 03 00 03 00 03 00 03 91 2B
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Field</th>
+<th>Description</th>
+<th>Note
+</th></tr>
+<tr>
+<td>01</td>
+<td>Device Address</td>
+<td>0x00 indicates the broadcast address, 0x01-0xFF indicates the device address
+</td></tr>
+<tr>
+<td>10</td>
+<td>10 Command</td>
+<td>Write multiple registers
+</td></tr>
+<tr>
+<td>10 00</td>
+<td>Register Start Address</td>
+<td>0x1000 - 0x1007 correspond to data types of 1~8 input channels
+</td></tr>
+<tr>
+<td>00 08</td>
+<td>Register Number</td>
+<td>Set register number, which must not exceed the maximum number of the channels
+</td></tr>
+<tr>
+<td>10</td>
+<td>Byte Number</td>
+<td>Set the number of bytes to be output
+</td></tr>
+<tr>
+<td>00 03 <br />……<br />00 03<br /></td>
+<td>Command</td>
+<td>Corresponding to data types of 0-7 channels, 0x0000~0x0004 represents five ranges<br />0x0000: Range 0~5V, output range 0~5000 or 0~10000, unit mV;<br />0x0001: Range 1~5V, output range 1000~5000 or 2~10V, output range 2000~10000, unit mV;<br />0x0002: Range 0~20mA, output range 0~20000, unit uA;<br />0x0003: Range 4~20mA, output range 4000~20000, unit uA;<br />0x0004: Direct output of numerical code, output range 0~4096, requires linear conversion to obtain actual measured voltage and current;<br />
+</td></tr>
+<tr>
+<td>91 2B</td>
+<td>CRC16</td>
+<td>The CRC16 checksum of the first 6 bytes of data
+</td></tr></tbody></table>
+<p>Return code: 01 10 10 00 00 08 C5 0F
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Field</th>
+<th>Description</th>
+<th>Note
+</th></tr>
+<tr>
+<td>01</td>
+<td>Device Address</td>
+<td>0x00 indicates the broadcast address, 0x01-0xFF indicates the device address
+</td></tr>
+<tr>
+<td>10</td>
+<td>10 Command</td>
+<td>Write multiple registers
+</td></tr>
+<tr>
+<td>10 00</td>
+<td>Register Start Address</td>
+<td>0x1000 - 0x1007 correspond to data types of 1~8 input channels
+</td></tr>
+<tr>
+<td>00 08</td>
+<td>Register Number</td>
+<td>Set register number, which must not exceed the maximum number of the channels
+</td></tr>
+<tr>
+<td>C5 0F</td>
+<td>CRC16</td>
+<td>The CRC16 checksum of the first 6 bytes of data
+</td></tr></tbody></table>
+<p>For example: [Address 1 device]
+</p>
+<pre>Read data type 4~20mA for channels 1-8: 01 10 10 00 00 08 10 00 03 00 03 00 03 00 03 00 03 00 03 00 03 00 03 91 2B
+Read data type 1~5V for channels 3-5&#160;: 01 10 10 02 00 03 06 00 01 00 01 00 01 BE 4A
+</pre>
+<h3><span class="mw-headline" id="Set_Baudrate_Command">Set Baudrate Command</span></h3>
+<p>Send code: 00 06 20 00 00 05 43 D8
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Field</th>
+<th>Description</th>
+<th>Note
+</th></tr>
+<tr>
+<td>00</td>
+<td>Device Address</td>
+<td>0x00 indicates the broadcast address, 0x01-0xFF indicates the device address
+</td></tr>
+<tr>
+<td>06</td>
+<td>06 command</td>
+<td>Set the baud rate and device address
+</td></tr>
+<tr>
+<td>20 00</td>
+<td>Command Register</td>
+<td>0x2000: set the baud rate; 0x4000: set the device address
+</td></tr>
+<tr>
+<td>00</td>
+<td>Parity Method</td>
+<td>0x00: no parity, 0x01: even parity; 0x02: odd parity
+</td></tr>
+<tr>
+<td>05</td>
+<td>Baud Rate Value</td>
+<td>Correspondence of baud rate values<br />0x00: 4800<br />0x01: 9600<br />0x02: 19200<br />0x03: 38400<br />0x04: 57600<br />0x05: 115200<br />0x06: 128000<br />0x07: 256000<br />
+</td></tr>
+<tr>
+<td>43 D8</td>
+<td>CRC16</td>
+<td>The CRC16 checksum of the first 6 bytes of data
+</td></tr></tbody></table>
+<p>Return code: 00 06 20 00 00 05 43 D8
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Field</th>
+<th>Description</th>
+<th>Note
+</th></tr>
+<tr>
+<td>00</td>
+<td>Device Address</td>
+<td>0x00 indicates the broadcast address, 0x01-0xFF indicates the device address
+</td></tr>
+<tr>
+<td>06</td>
+<td>06 command</td>
+<td>Set the baud rate and device address
+</td></tr>
+<tr>
+<td>20 00</td>
+<td>Command Register</td>
+<td>0x2000: set the baud rate; 0x4000: set the device address
+</td></tr>
+<tr>
+<td>00</td>
+<td>Parity Method</td>
+<td>0x00: no parity, 0x01: odd parity; 0x02: even parity
+</td></tr>
+<tr>
+<td>05</td>
+<td>Baud Rate</td>
+<td>Correspondence of baud rate values<br />0x00: 4800<br />0x01: 9600<br />0x02: 19200<br />0x03: 38400<br />0x04: 57600<br />0x05: 115200<br />0x06: 128000<br />0x07: 256000<br />
+</td></tr>
+<tr>
+<td>43 D8</td>
+<td>CRC16</td>
+<td>The CRC16 checksum of the first 6 bytes of data
+</td></tr></tbody></table>
+<p>For example: [Address 1 device]
+</p>
+<pre>Set the baud rate as 4800: 00 06 20 00 00 00 83 DB
+Set the baud rate as 9600: 00 06 20 00 00 01 42 1B
+Set the baud rate as 115200: 00 06 20 00 00 05 43 D8
+</pre>
+<h3><span class="mw-headline" id="Set_Device_Address_Command">Set Device Address Command</span></h3>
+<p>Send code: 00 06 40 00 00 01 5C 1B
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Field</th>
+<th>Description</th>
+<th>Note
+</th></tr>
+<tr>
+<td>00</td>
+<td>Device Address</td>
+<td>0x00 indicates the broadcast address, 0x01-0xFF indicates the device address
+</td></tr>
+<tr>
+<td>06</td>
+<td>06 command</td>
+<td>Set the baud rate and device address
+</td></tr>
+<tr>
+<td>40 00</td>
+<td>Command Register</td>
+<td>0x2000: set the baud rate; 0x4000: set the device address
+</td></tr>
+<tr>
+<td>00 01</td>
+<td>Device Address</td>
+<td>Set the device address, 0x0001-0x00FF
+</td></tr>
+<tr>
+<td>5C 1B</td>
+<td>CRC16</td>
+<td>The CRC16 checksum of the first 6 bytes of data
+</td></tr></tbody></table>
+<p>Return code: 00 06 40 00 00 01 5C 1B
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Field</th>
+<th>Description</th>
+<th>Note
+</th></tr>
+<tr>
+<td>00</td>
+<td>Device Address</td>
+<td>0x00 indicates the broadcast address, 0x01-0xFF indicates the device address
+</td></tr>
+<tr>
+<td>06</td>
+<td>06 command</td>
+<td>Set the baud rate and device address
+</td></tr>
+<tr>
+<td>40 00</td>
+<td>Command Register</td>
+<td>0x2000: set the baud rate; 0x4000: set the device address
+</td></tr>
+<tr>
+<td>00 01</td>
+<td>Device Address</td>
+<td>Set the device address, 0x0001-0x00FF
+</td></tr>
+<tr>
+<td>5C 1B</td>
+<td>CRC16</td>
+<td>The CRC16 checksum of the first 6 bytes of data
+</td></tr></tbody></table>
+<p>For example: [Address 1 device]
+</p>
+<pre>Set the device address as 0x01: 00 06 40 00 00 01 5C 1B
+Set the device address as 0x02: 00 06 40 00 00 02 1C 1A
+Set the device address as 0x03: 00 06 40 00 00 03 DD DA
+</pre>
+<h3><span class="mw-headline" id="Read_Device_Address_Command">Read Device Address Command</span></h3>
+<p>Send code: 00 03 40 00 00 01 90 1B
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Field</th>
+<th>Description</th>
+<th>Note
+</th></tr>
+<tr>
+<td>00</td>
+<td>Device Address</td>
+<td>0x00 indicates the broadcast address, 0x01-0xFF indicates the device address
+</td></tr>
+<tr>
+<td>03</td>
+<td>03 Command</td>
+<td>Read the device address
+</td></tr>
+<tr>
+<td>40 00</td>
+<td>Command register</td>
+<td>0x4000: read the device address, 0x8000: read software version
+</td></tr>
+<tr>
+<td>00 01</td>
+<td>Byte Number</td>
+<td>Fixed 0x0001
+</td></tr>
+<tr>
+<td>90 1B</td>
+<td>CRC16</td>
+<td>The CRC16 checksum of the first 6 bytes of data
+</td></tr></tbody></table>
+<p>Return code: 01 03 02 00 01 79 84
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Field</th>
+<th>Description</th>
+<th>Note
+</th></tr>
+<tr>
+<td>01</td>
+<td>Device Address</td>
+<td>0x00 indicates the broadcast address, 0x01-0xFF indicates the device address
+</td></tr>
+<tr>
+<td>03</td>
+<td>03 Command</td>
+<td>Read the software version and device address
+</td></tr>
+<tr>
+<td>02</td>
+<td>Byte Number</td>
+<td>The number of bytes returned
+</td></tr>
+<tr>
+<td>00 01</td>
+<td>Device Address</td>
+<td>Set the device address, 0x0001-0x00FF
+</td></tr>
+<tr>
+<td>79 84</td>
+<td>CRC16</td>
+<td>The CRC16 checksum of the first 6 bytes of data
+</td></tr></tbody></table>
+<p>For example: [Address 2 device]
+</p>
+<pre>Send: 00 03 40 00 00 01 90 1B
+Return&#160;: 02 03 02 00 02 7D 85     // Address 0x02
+</pre>
+<h3><span class="mw-headline" id="Read_Software_Version_Command">Read Software Version Command</span></h3>
+<p>Send code: 00 03 80 00 00 01 AC 1B
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Field</th>
+<th>Description</th>
+<th>Note
+</th></tr>
+<tr>
+<td>00</td>
+<td>Device Address</td>
+<td>0x00 indicates the broadcast address, 0x01-0xFF indicates the device address
+</td></tr>
+<tr>
+<td>03</td>
+<td>03 Command</td>
+<td>Read the software version and device address
+</td></tr>
+<tr>
+<td>80 00</td>
+<td>Command register</td>
+<td>0x4000: read the device address, 0x8000: read software version
+</td></tr>
+<tr>
+<td>00 01</td>
+<td>Byte Number</td>
+<td>Fixed 0x0001
+</td></tr>
+<tr>
+<td>AC 1B</td>
+<td>CRC16</td>
+<td>The CRC16 checksum of the first 6 bytes of data
+</td></tr></tbody></table>
+<p>Return code: 01 03 02 00 64 B9 AF
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Field</th>
+<th>Description</th>
+<th>Note
+</th></tr>
+<tr>
+<td>01</td>
+<td>Device Address</td>
+<td>0x00 indicates the broadcast address, 0x01-0xFF indicates the device address
+</td></tr>
+<tr>
+<td>03</td>
+<td>03 Command</td>
+<td>Read the software version and device address
+</td></tr>
+<tr>
+<td>02</td>
+<td>Byte Number</td>
+<td>The number of bytes returned
+</td></tr>
+<tr>
+<td>00 64</td>
+<td>Software Version</td>
+<td>Converting to decimal and then shifting the decimal point two places to the left will represent the software version<br />0x0064 = 100 = V1.00
+</td></tr>
+<tr>
+<td>B9 AF</td>
+<td>CRC16</td>
+<td>The CRC16 checksum of the first 6 bytes of data
+</td></tr></tbody></table>
+<p>For example:
+</p>
+<pre>Send: 00 03 80 00 00 01 AC 1B
+Return: 01 03 02 00 64 B9 AF       //0x0064 = 100 =V1.00
+</pre>
+<h2><span class="mw-headline" id="Exception_Function_Code">Exception Function Code</span></h2>
+<p>When the received command is incorrect or the device is abnormal, an exception response will be returned in the following format:
+</p><p>Return: 01 85 03 02 91
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Field</th>
+<th>Description</th>
+<th>Note
+</th></tr>
+<tr>
+<td>01</td>
+<td>Device Address</td>
+<td>0x00 indicates the broadcast address, 0x01-0xFF indicates the device address
+</td></tr>
+<tr>
+<td>85</td>
+<td>Exception Function Code</td>
+<td>Exception function code = Request function code + 0x80
+</td></tr>
+<tr>
+<td>03</td>
+<td>Byte Number</td>
+<td>Exception Code
+</td></tr>
+<tr>
+<td>02 91</td>
+<td>CRC16</td>
+<td>The CRC16 checksum of the first 6 bytes of data
+</td></tr></tbody></table>
+<p>An exception code is a single-byte value that indicates the type of error. Several commonly used exception codes defined by the Modbus protocol:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Exception Code</th>
+<th>Name</th>
+<th>Description
+</th></tr>
+<tr>
+<td>0x01</td>
+<td>Illegal Function</td>
+<td>The requested function code is not supported
+</td></tr>
+<tr>
+<td>0x02</td>
+<td>Illegal Data Address</td>
+<td>The requested data address is incorrect
+</td></tr>
+<tr>
+<td>0x03</td>
+<td>Illegal Data Value</td>
+<td>The requested data value or operation cannot be executed
+</td></tr>
+<tr>
+<td>0x04</td>
+<td>Server Failure</td>
+<td>Server equipment failure
+</td></tr>
+<tr>
+<td>0x05</td>
+<td>Response</td>
+<td>The request has been received and is being processed
+</td></tr>
+<tr>
+<td>0x06</td>
+<td>Device Busy</td>
+<td>The device is currently busy and cannot perform the requested operation
+</td></tr></tbody></table>
+<h1><span class="mw-headline" id="Resources">Resources</span></h1>
+<h3><span class="mw-headline" id="Demo">Demo</span></h3>
+<ul><li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://files.waveshare.com/wiki/Modbus-RTU-Analog-Input-8CH/Modbus_RTU_Analog_Input_Code.zip">Demo</a></li></ul>
+<h3><span class="mw-headline" id="Software">Software</span></h3>
+<ul><li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://files.waveshare.com/wiki/common/Sscom5.13.1.zip">Sscom serial port debugging assistant</a></li>
+<li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.modbustools.com/download.html">Modbus Poll software</a></li>
+<li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://files.waveshare.com/wiki/common/SecureCRT.7z">SecureCRT software</a></li></ul>
+<h3><span class="mw-headline" id="Related_Resources">Related Resources</span></h3>
+<ul><li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.waveshare.com/wiki/Modbus_Protocol_Specification">Modbus Protocol Specification</a></li>
+<li><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.waveshare.com/wiki/Modbus_Series_BootLoader_Description">Modbus Series BootLoader Description</a></li></ul>
+</div>
+<h3><span class="mw-headline" id="Project_Resources">Project Resources</span></h3>
+<p>This section features third - party project resources. We merely provide links and bear no responsibility for content updates or maintenance. Thank you for your understanding.<br />
+</p><p><b>Miroslav Hrbka - Modbus Analog Input Monitor</b><br />
+</p>
+<ul><li>Live demo: <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://orimslav.github.io/modbus_8ch_ai_waveshare/modbus_8ch_ai_interactive_demo.html">https://orimslav.github.io/modbus_8ch_ai_waveshare/modbus_8ch_ai_interactive_demo.html</a></li>
+<li>GitHub: <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://github.com/Orimslav/modbus_8ch_ai_waveshare">https://github.com/Orimslav/modbus_8ch_ai_waveshare</a></li></ul>
+<h1><span class="mw-headline" id="FAQ">FAQ</span></h1>
+<div class="panel-group">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" href="#accordion1">
+								Question:  Where can I download the driver for my device? 
+							</a>
+						</h4>
+					</div>
+					<div id="accordion1" class="panel-collapse collapse in">
+						<div class="panel-body">
+<div>&#160;<b>Answer:</b></div>
+<div>
+<p>The device does not require an additional driver download. You can control the device relay's on/off or query the relay status by sending Modbus commands through the device's 485 interface.
+</p>
+</div>
+<div style="display:none;"></div>
+<div style="display:none;"></div>
+<p><font color="red" style="display:none;">{{{5}}}</font>
+</p>
+						</div>
+					</div>
+				</div>
+</div>
+<p><br />
+</p>
+<div class="panel-group">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" href="#accordion2">
+								Question:  Can the slave address be set by a DIP switch? 
+							</a>
+						</h4>
+					</div>
+					<div id="accordion2" class="panel-collapse collapse in">
+						<div class="panel-body">
+<div>&#160;<b>Answer:</b></div>
+<div>
+<p>There is no DIP switch, it can only be set through commands
+</p>
+</div>
+<div style="display:none;"></div>
+<div style="display:none;"></div>
+<p><font color="red" style="display:none;">{{{5}}}</font>
+</p>
+						</div>
+					</div>
+				</div>
+</div>
+<p><br />
+</p>
+<div class="panel-group">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" href="#accordion3">
+								Question:  What should I do if I forget the communication parameters of the 485? 
+							</a>
+						</h4>
+					</div>
+					<div id="accordion3" class="panel-collapse collapse in">
+						<div class="panel-body">
+<div>&#160;<b>Answer:</b></div>
+<div>
+<p>Please refer to
+<a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.waveshare.com/wiki/Modbus_Series_BootLoader_Description">Modbus Series BootLoader Description</a>
+to enter the boot mode, then you can select option 3 to read communication parameters or select option 2 to reset communication parameters
+</p>
+</div>
+<div style="display:none;"></div>
+<div style="display:none;"></div>
+<p><font color="red" style="display:none;">{{{5}}}</font>
+</p>
+						</div>
+					</div>
+				</div>
+</div>
+<p><br />
+</p>
+<div class="panel-group">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" href="#accordion4">
+								Question:  What should I do if SecureCRT is garbled when entering boot mode? 
+							</a>
+						</h4>
+					</div>
+					<div id="accordion4" class="panel-collapse collapse in">
+						<div class="panel-body">
+<div>&#160;<b>Answer:</b></div>
+<div>
+<p>Check if the 485 bus is reversed. If not, connect a 120 Ω terminal resistor across the A and B cables
+</p>
+</div>
+<div style="display:none;"></div>
+<div style="display:none;"></div>
+<p><font color="red" style="display:none;">{{{5}}}</font>
+</p>
+						</div>
+					</div>
+				</div>
+</div>
+<p><br />
+</p>
+<div class="panel-group">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" href="#accordion5">
+								Question:  What is the power consumption of the device? 
+							</a>
+						</h4>
+					</div>
+					<div id="accordion5" class="panel-collapse collapse in">
+						<div class="panel-body">
+<div>&#160;<b>Answer:</b></div>
+<div>
+<p>Under 5V power supply, the reference power consumption when in standby mode: 0.395W. Please refer to actual conditions for specific power consumption
+</p>
+</div>
+<div style="display:none;"></div>
+<div style="display:none;"></div>
+<p><font color="red" style="display:none;">{{{5}}}</font>
+</p>
+						</div>
+					</div>
+				</div>
+</div>
+<p><br />
+</p>
+<div class="panel-group">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" href="#accordion6">
+								Question:  What is the reference value for the upper limit of voltage and current input? 
+							</a>
+						</h4>
+					</div>
+					<div id="accordion6" class="panel-collapse collapse in">
+						<div class="panel-body">
+<div>&#160;<b>Answer:</b></div>
+<div>
+<p>For the Modbus RTU Analog Input 8CH module, it is recommended that the maximum input value does not exceed 5V 20mA, and actual operation should be within this range.
+</p>
+</div>
+<div style="display:none;"></div>
+<div style="display:none;"></div>
+<p><font color="red" style="display:none;">{{{5}}}</font>
+</p>
+						</div>
+					</div>
+				</div>
+</div>
+<p><br />
+</p>
+<div class="panel-group">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h4 class="panel-title">
+							<a data-toggle="collapse" data-parent="#accordion" href="#accordion7">
+								Question: I sent a command to control the relay, but it didn't respond. What could be the issue??
+
+							</a>
+						</h4>
+					</div>
+					<div id="accordion7" class="panel-collapse collapse in">
+						<div class="panel-body">
+<div>&#160;<b>Answer:</b></div>
+<div>The command must be sent in hex format with a CRC checksum.<br />
+<p>1. If the module does not respond to the command, verify that the baud rate and device ID are correct. You may also try <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://www.waveshare.com/wiki/Template:Modbus_Series_Products:_Factory_Reset_and_Firmware_Upgrade_Guide">Restoring the factory settings</a>.<br />
+2. If the above steps do not resolve the issue, please submit a <a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://service.waveshare.com/">ticket</a> to contact the Waveshare technical support team.
+</p>
+</div>
+<div style="display:none;"></div>
+<div style="display:none;"></div>
+<p><font color="red" style="display:none;">{{{5}}}</font>
+</p>
+						</div>
+					</div>
+				</div>
+</div>
+<p><br />
+</p>
+<h1><span class="mw-headline" id="Support">Support</span></h1>
+<p><br />
+<br />
+</p>
+<div style="background:linear-gradient(to bottom right,#91C942,#7DB036); border-radius:15px; width:100%;min-width:750px;">
+<div style="display:flex;flex-direction: row;align-items: flex-start;">
+<div style="flex:l; font-size:15px; width:70%; margin-top:20px; margin-bottom:20px; margin-right:40px;padding-left:40px;">
+<p style="font-size:20px; font-weight:bold;">
+Technical Support
+</p>
+<p>
+If you need technical support or have any feedback/review, please click the <b>Submit Now</b> button to submit a ticket, Our support team will check and reply to you within 1 to 2 working days. Please be patient as we make every effort to help you to resolve the issue. 
+<br /> 
+Working Time: 9 AM - 6 PM GMT+8 (Monday to Friday)
+</p>
+</div>
+<div style="margin-top:94px;">
+<div id="service" style="display:flex; flex:r; background-color:#393939; color:white; text-align:center; font-size:20px; border-radius:20px;">
+<p><a target="_blank" rel="nofollow noreferrer noopener" class="external text" href="https://service.waveshare.com/">Submit Now</a>
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 
+NewPP limit report
+Cached time: 20261223050211
+Cache expiry: 0
+Dynamic content: true
+Complications: []
+CPU time usage: 0.193 seconds
+Real time usage: 0.275 seconds
+Preprocessor visited node count: 825/1000000
+Post‐expand include size: 22060/2097152 bytes
+Template argument size: 3662/2097152 bytes
+Highest expansion depth: 8/40
+Expensive parser function count: 0/100
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 6416/5000000 bytes
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%   96.297      1 -total
+ 37.61%   36.213      1 Template:Infobox_item
+ 29.08%   28.001      7 Template:FAQ
+ 18.10%   17.427      1 Template:Amazon_nolink
+ 17.30%   16.659      1 Template:Servicebox1
+ 12.96%   12.480      1 Template:Modbus_RTU_Analog_Input_8CH_Protocol_V2
+-->
+</div></div>								<div class="printfooter">
+				Retrieved from "<a dir="ltr" href="https://www.waveshare.com/w/index.php?title=Modbus_RTU_Analog_Input_8CH&amp;oldid=110988">https://www.waveshare.com/w/index.php?title=Modbus_RTU_Analog_Input_8CH&amp;oldid=110988</a>"				</div>
+												<div id="catlinks" class="catlinks catlinks-allhidden" data-mw="interface"></div>												<div class="visualClear"></div>
+							</div>
+			<!-- /bodyContent -->
+		</div>
+						</div>
+				</div>
+			</div>
+			<!-- /content -->
+
+			<!-- sidebar-left -->
+			<div class="sidebar-wrapper sidebar-left-wrapper">
+				<div class="sidebar-container container">
+					<div class="row">
+						<div id="sidebar-left" class="col-md-2 col-md-offset-0">
+							<div id="tweekiTOC"></div>						</div>
+					</div>
+				</div>
+			</div>
+			<!-- /sidebar-left -->
+					<!-- footer -->
+			<div id="footer" role="contentinfo" class="footer container footer-sticky bg-light">
+			<ul id="footer-custom"><li class="dropup"><a href="/w/index.php?title=Special:UserLogin&amp;returnto=Modbus+RTU+Analog+Input+8CH" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o">Login / Create Account</a></li></ul><div style="clear:both"></div>			</div>
+			<!-- /footer -->
+		
+<script>
+var fbtFancyBoxOptions = {};
+</script>
+
+<script>(RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgPageParseReport":{"limitreport":{"cputime":"0.193","walltime":"0.275","ppvisitednodes":{"value":825,"limit":1000000},"postexpandincludesize":{"value":22060,"limit":2097152},"templateargumentsize":{"value":3662,"limit":2097152},"expansiondepth":{"value":8,"limit":40},"expensivefunctioncount":{"value":0,"limit":100},"unstrip-depth":{"value":0,"limit":20},"unstrip-size":{"value":6416,"limit":5000000},"timingprofile":["100.00%   96.297      1 -total"," 37.61%   36.213      1 Template:Infobox_item"," 29.08%   28.001      7 Template:FAQ"," 18.10%   17.427      1 Template:Amazon_nolink"," 17.30%   16.659      1 Template:Servicebox1"," 12.96%   12.480      1 Template:Modbus_RTU_Analog_Input_8CH_Protocol_V2"]},"cachereport":{"timestamp":"20261223050211","ttl":0,"transientcontent":true}}});mw.config.set({"wgBackendResponseTime":853});});</script>	<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6e4d0042964c395',t:'MTc5ODAwMjEzMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e4d0042964c395',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

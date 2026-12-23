@@ -1,0 +1,10 @@
+Modbus;Sensor;EE_Elektronik;EE210_Int16;;;;;;;
+1;3;300;I16;;Temperature;TEMP_AMB;0.01;0;degC;0
+2;3;301;I16;;Relative humidity;HUMIDITY;0.01;0;%;0
+3;3;302;I16;;Water vapour partial pressure;;0.01;0;mbar;0
+4;3;303;I16;;Dew point temperature;;0.01;0;degC;0
+5;3;304;I16;;Wet bulb temperature;;0.01;0;degC;0
+6;3;305;I16;;Absolute humidity;;0.01;0;g/m3;0
+7;3;306;I16;;Mixing ratio;;0.01;0;g/kg;0
+8;3;307;I16;;Specific enthalpy;;0.01;0;kJ/kg;0
+9;3;308;I16;;Frost point temperature;;0.01;0;degC;0

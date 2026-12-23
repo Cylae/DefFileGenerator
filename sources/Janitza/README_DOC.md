@@ -1,0 +1,45 @@
+# Janitza — Documentation Sources & Traçabilité (`README_DOC.md`)
+
+Ce fichier recense toutes les documentations officielles archivées sous [`sources/Janitza/`](./) et indique exactement quels fichiers de définition WebdynSunPM / WebdynSun ont été générés à partir de chaque source.
+
+- **Équipementier** : `Janitza`
+- **Sources officielles archivées** : `7`
+- **Protocole standard** : Modbus RTU / TCP (FC 03, 04)
+- **Paramètres série / réseau** : 19200, 38400, 115200 bps / TCP 502 | 8 data bits, None parity, 1 stop bit | 0-based (Registers 19000.. / 200..) | Word Order: Big-Endian (Float32)
+- **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)
+- **Catalogue de production** : [`production/Janitza/README_DOC.md`](../../production/Janitza/README_DOC.md)
+
+---
+
+## 1. Sources archivées → Fichiers de définition créés
+
+| ID Source | Document source officiel | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
+|---|---|:---:|---:|:---:|---|
+| `SRC-JAN-001` | [Janitza-Manual-UMG104-Modbus-address-and-formulary-en.pdf](./Janitza-Manual-UMG104-Modbus-address-and-formulary-en.pdf) | `PDF` | 947.9 KiB | `eda9a10611368828...` | [`MET_Janitza_UMG104_Generic.csv`](../../production/Janitza/UMG104/WebdynSunPM/MET_Janitza_UMG104_Generic.csv) ([`.ini`](../../production/Janitza/UMG104/WebdynSun/MET_Janitza_UMG104_Generic.ini)) |
+| `SRC-JAN-002` | [Janitza_UMG96-PA_Modbus_Address_List.pdf](./Janitza_UMG96-PA_Modbus_Address_List.pdf) | `PDF` | 807.1 KiB | `42bce9f68af46685...` | [`MET_Janitza_UMG96-PA_Generic.csv`](../../production/Janitza/UMG96-PA/WebdynSunPM/MET_Janitza_UMG96-PA_Generic.csv) ([`.ini`](../../production/Janitza/UMG96-PA/WebdynSun/MET_Janitza_UMG96-PA_Generic.ini))<br>[`MET_Janitza_UMG96RM_Generic.csv`](../../production/Janitza/UMG96RM/WebdynSunPM/MET_Janitza_UMG96RM_Generic.csv) ([`.ini`](../../production/Janitza/UMG96RM/WebdynSun/MET_Janitza_UMG96RM_Generic.ini)) |
+| `SRC-JAN-003` | [Modbus Adress-list and formulary UMG96RM.pdf](./Modbus%20Adress-list%20and%20formulary%20UMG96RM.pdf) | `PDF` | 890.9 KiB | `957a8873028748b0...` | [`MET_Janitza_UMG96RM_Generic.csv`](../../production/Janitza/UMG96RM/WebdynSunPM/MET_Janitza_UMG96RM_Generic.csv) ([`.ini`](../../production/Janitza/UMG96RM/WebdynSun/MET_Janitza_UMG96RM_Generic.ini)) |
+| `SRC-JAN-004` | [UMG604_PRO_Modbus_adresses_02_2026.pdf](./UMG604_PRO_Modbus_adresses_02_2026.pdf) | `PDF` | 8785.8 KiB | `2c88c28fbd88ed0c...` | [`MET_Janitza_UMG604-PRO_Generic.csv`](../../production/Janitza/UMG604-PRO/WebdynSunPM/MET_Janitza_UMG604-PRO_Generic.csv) ([`.ini`](../../production/Janitza/UMG604-PRO/WebdynSun/MET_Janitza_UMG604-PRO_Generic.ini))<br>[`MET_Janitza_UMG604PRO_COMPLET_Generic.csv`](../../production/Janitza/UMG604PRO_COMPLET/WebdynSunPM/MET_Janitza_UMG604PRO_COMPLET_Generic.csv) ([`.ini`](../../production/Janitza/UMG604PRO_COMPLET/WebdynSun/MET_Janitza_UMG604PRO_COMPLET_Generic.ini))<br>[`MET_Janitza_UMG604_Generic.csv`](../../production/Janitza/UMG604/WebdynSunPM/MET_Janitza_UMG604_Generic.csv) ([`.ini`](../../production/Janitza/UMG604/WebdynSun/MET_Janitza_UMG604_Generic.ini)) |
+| `SRC-JAN-005` | [UMG604_PRO_Modbus_adresses_07_2025.pdf](./UMG604_PRO_Modbus_adresses_07_2025.pdf) | `PDF` | 838.8 KiB | `568e2cd93494edfa...` | [`MET_Janitza_UMG604-PRO_Generic.csv`](../../production/Janitza/UMG604-PRO/WebdynSunPM/MET_Janitza_UMG604-PRO_Generic.csv) ([`.ini`](../../production/Janitza/UMG604-PRO/WebdynSun/MET_Janitza_UMG604-PRO_Generic.ini))<br>[`MET_Janitza_UMG604PRO_COMPLET_Generic.csv`](../../production/Janitza/UMG604PRO_COMPLET/WebdynSunPM/MET_Janitza_UMG604PRO_COMPLET_Generic.csv) ([`.ini`](../../production/Janitza/UMG604PRO_COMPLET/WebdynSun/MET_Janitza_UMG604PRO_COMPLET_Generic.ini))<br>[`MET_Janitza_UMG604_Generic.csv`](../../production/Janitza/UMG604/WebdynSunPM/MET_Janitza_UMG604_Generic.csv) ([`.ini`](../../production/Janitza/UMG604/WebdynSun/MET_Janitza_UMG604_Generic.ini)) |
+| `SRC-JAN-006` | [janitza-bhb-umg604pro-en.pdf](./janitza-bhb-umg604pro-en.pdf) | `PDF` | 3766.8 KiB | `02273a51b868c020...` | [`MET_Janitza_UMG604-PRO_Generic.csv`](../../production/Janitza/UMG604-PRO/WebdynSunPM/MET_Janitza_UMG604-PRO_Generic.csv) ([`.ini`](../../production/Janitza/UMG604-PRO/WebdynSun/MET_Janitza_UMG604-PRO_Generic.ini))<br>[`MET_Janitza_UMG604PRO_COMPLET_Generic.csv`](../../production/Janitza/UMG604PRO_COMPLET/WebdynSunPM/MET_Janitza_UMG604PRO_COMPLET_Generic.csv) ([`.ini`](../../production/Janitza/UMG604PRO_COMPLET/WebdynSun/MET_Janitza_UMG604PRO_COMPLET_Generic.ini))<br>[`MET_Janitza_UMG604_Generic.csv`](../../production/Janitza/UMG604/WebdynSunPM/MET_Janitza_UMG604_Generic.csv) ([`.ini`](../../production/Janitza/UMG604/WebdynSun/MET_Janitza_UMG604_Generic.ini)) |
+| `SRC-JAN-007` | [jmodbusanitza-mal-umg604pro-en.pdf](./jmodbusanitza-mal-umg604pro-en.pdf) | `PDF` | 908.5 KiB | `90a28c00aeb6300e...` | [`MET_Janitza_UMG604-PRO_Generic.csv`](../../production/Janitza/UMG604-PRO/WebdynSunPM/MET_Janitza_UMG604-PRO_Generic.csv) ([`.ini`](../../production/Janitza/UMG604-PRO/WebdynSun/MET_Janitza_UMG604-PRO_Generic.ini))<br>[`MET_Janitza_UMG604PRO_COMPLET_Generic.csv`](../../production/Janitza/UMG604PRO_COMPLET/WebdynSunPM/MET_Janitza_UMG604PRO_COMPLET_Generic.csv) ([`.ini`](../../production/Janitza/UMG604PRO_COMPLET/WebdynSun/MET_Janitza_UMG604PRO_COMPLET_Generic.ini))<br>[`MET_Janitza_UMG604_Generic.csv`](../../production/Janitza/UMG604/WebdynSunPM/MET_Janitza_UMG604_Generic.csv) ([`.ini`](../../production/Janitza/UMG604/WebdynSun/MET_Janitza_UMG604_Generic.ini)) |
+
+## 2. Index inverse : Fichier de définition → Source officielle
+
+| Fichier de définition | Source officielle utilisée |
+|---|---|
+| [`MET_Janitza_UMG104_Generic.csv`](../../production/Janitza/UMG104/WebdynSunPM/MET_Janitza_UMG104_Generic.csv) | [Janitza-Manual-UMG104-Modbus-address-and-formulary-en.pdf](./Janitza-Manual-UMG104-Modbus-address-and-formulary-en.pdf) |
+| [`MET_Janitza_UMG604-PRO_Generic.csv`](../../production/Janitza/UMG604-PRO/WebdynSunPM/MET_Janitza_UMG604-PRO_Generic.csv) | [UMG604_PRO_Modbus_adresses_02_2026.pdf](./UMG604_PRO_Modbus_adresses_02_2026.pdf) |
+| [`MET_Janitza_UMG604-PRO_Generic.csv`](../../production/Janitza/UMG604-PRO/WebdynSunPM/MET_Janitza_UMG604-PRO_Generic.csv) | [UMG604_PRO_Modbus_adresses_07_2025.pdf](./UMG604_PRO_Modbus_adresses_07_2025.pdf) |
+| [`MET_Janitza_UMG604-PRO_Generic.csv`](../../production/Janitza/UMG604-PRO/WebdynSunPM/MET_Janitza_UMG604-PRO_Generic.csv) | [janitza-bhb-umg604pro-en.pdf](./janitza-bhb-umg604pro-en.pdf) |
+| [`MET_Janitza_UMG604-PRO_Generic.csv`](../../production/Janitza/UMG604-PRO/WebdynSunPM/MET_Janitza_UMG604-PRO_Generic.csv) | [jmodbusanitza-mal-umg604pro-en.pdf](./jmodbusanitza-mal-umg604pro-en.pdf) |
+| [`MET_Janitza_UMG604PRO_COMPLET_Generic.csv`](../../production/Janitza/UMG604PRO_COMPLET/WebdynSunPM/MET_Janitza_UMG604PRO_COMPLET_Generic.csv) | [UMG604_PRO_Modbus_adresses_02_2026.pdf](./UMG604_PRO_Modbus_adresses_02_2026.pdf) |
+| [`MET_Janitza_UMG604PRO_COMPLET_Generic.csv`](../../production/Janitza/UMG604PRO_COMPLET/WebdynSunPM/MET_Janitza_UMG604PRO_COMPLET_Generic.csv) | [UMG604_PRO_Modbus_adresses_07_2025.pdf](./UMG604_PRO_Modbus_adresses_07_2025.pdf) |
+| [`MET_Janitza_UMG604PRO_COMPLET_Generic.csv`](../../production/Janitza/UMG604PRO_COMPLET/WebdynSunPM/MET_Janitza_UMG604PRO_COMPLET_Generic.csv) | [janitza-bhb-umg604pro-en.pdf](./janitza-bhb-umg604pro-en.pdf) |
+| [`MET_Janitza_UMG604PRO_COMPLET_Generic.csv`](../../production/Janitza/UMG604PRO_COMPLET/WebdynSunPM/MET_Janitza_UMG604PRO_COMPLET_Generic.csv) | [jmodbusanitza-mal-umg604pro-en.pdf](./jmodbusanitza-mal-umg604pro-en.pdf) |
+| [`MET_Janitza_UMG604_Generic.csv`](../../production/Janitza/UMG604/WebdynSunPM/MET_Janitza_UMG604_Generic.csv) | [UMG604_PRO_Modbus_adresses_02_2026.pdf](./UMG604_PRO_Modbus_adresses_02_2026.pdf) |
+| [`MET_Janitza_UMG604_Generic.csv`](../../production/Janitza/UMG604/WebdynSunPM/MET_Janitza_UMG604_Generic.csv) | [UMG604_PRO_Modbus_adresses_07_2025.pdf](./UMG604_PRO_Modbus_adresses_07_2025.pdf) |
+| [`MET_Janitza_UMG604_Generic.csv`](../../production/Janitza/UMG604/WebdynSunPM/MET_Janitza_UMG604_Generic.csv) | [janitza-bhb-umg604pro-en.pdf](./janitza-bhb-umg604pro-en.pdf) |
+| [`MET_Janitza_UMG604_Generic.csv`](../../production/Janitza/UMG604/WebdynSunPM/MET_Janitza_UMG604_Generic.csv) | [jmodbusanitza-mal-umg604pro-en.pdf](./jmodbusanitza-mal-umg604pro-en.pdf) |
+| [`MET_Janitza_UMG96-PA_Generic.csv`](../../production/Janitza/UMG96-PA/WebdynSunPM/MET_Janitza_UMG96-PA_Generic.csv) | [Janitza_UMG96-PA_Modbus_Address_List.pdf](./Janitza_UMG96-PA_Modbus_Address_List.pdf) |
+| [`MET_Janitza_UMG96RM_Generic.csv`](../../production/Janitza/UMG96RM/WebdynSunPM/MET_Janitza_UMG96RM_Generic.csv) | [Janitza_UMG96-PA_Modbus_Address_List.pdf](./Janitza_UMG96-PA_Modbus_Address_List.pdf) |
+| [`MET_Janitza_UMG96RM_Generic.csv`](../../production/Janitza/UMG96RM/WebdynSunPM/MET_Janitza_UMG96RM_Generic.csv) | [Modbus Adress-list and formulary UMG96RM.pdf](./Modbus%20Adress-list%20and%20formulary%20UMG96RM.pdf) |

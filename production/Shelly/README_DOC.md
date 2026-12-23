@@ -1,0 +1,16 @@
+# Shelly — Traçabilité des Fichiers de Définition (`README_DOC.md`)
+
+Répertoire de traçabilité reliant chaque fichier de définition certifié sous [`production/Shelly/`](./) à sa documentation constructeur officielle archivée.
+
+- **Équipementier** : `Shelly`
+- **Gammes / modèles** : `2`
+- **Définitions WebdynSunPM (`.csv`)** : `2`
+- **Matrice globale** : [`production/SOURCES.md`](../SOURCES.md) · [`production/CATALOG.json`](../CATALOG.json)
+- **Archive des sources** : [`sources/Shelly/README_DOC.md`](../../sources/Shelly/README_DOC.md)
+
+---
+
+| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|---|---|:---:|---|
+| **Pro_3EM** | [`MET_Shelly_Pro_3EM_Generic.csv`](./Pro_3EM/WebdynSunPM/MET_Shelly_Pro_3EM_Generic.csv) | [`MET_Shelly_Pro_3EM_Generic.ini`](./Pro_3EM/WebdynSun/MET_Shelly_Pro_3EM_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **Pro_EM_50** | [`MET_Shelly_Pro_EM_50_Generic.csv`](./Pro_EM_50/WebdynSunPM/MET_Shelly_Pro_EM_50_Generic.csv) | [`MET_Shelly_Pro_EM_50_Generic.ini`](./Pro_EM_50/WebdynSun/MET_Shelly_Pro_EM_50_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
