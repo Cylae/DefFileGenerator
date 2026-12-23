@@ -121,6 +121,7 @@ def _verify_source(root: Path, spec: SolarProfileSpec) -> Path:
 def _dedupe_and_sort(points: list[SolarPoint]) -> tuple[SolarPoint, ...]:
     by_fc_addr: dict[tuple[int, int], SolarPoint] = {}
     used_names: set[str] = set()
+    used_tags: set[str] = set()
     for pt in sorted(points, key=lambda p: (p.fc, p.address, p.name)):
         if pt.address < 0 or pt.address > 65535:
             continue
@@ -137,7 +138,13 @@ def _dedupe_and_sort(points: list[SolarPoint]) -> tuple[SolarPoint, ...]:
         if name in used_names:
             name = f"{name[:55]}_{pt.address}"
         used_names.add(name)
-        by_fc_addr[(pt.fc, pt.address)] = pt._replace(name=name)
+        tag = pt.tag
+        if tag:
+            if tag in used_tags:
+                tag = ""
+            else:
+                used_tags.add(tag)
+        by_fc_addr[(pt.fc, pt.address)] = pt._replace(name=name, tag=tag)
     return tuple(by_fc_addr.values())
 
 
@@ -195,14 +202,13 @@ def _parse_alphaess_smile_t30(pdf_path: Path) -> tuple[SolarPoint, ...]:
                         unit = "%"
 
                     tag = ""
-                    low = name.lower()
-                    if low.startswith("battery soc"):
+                    if addr == 0x0102:
                         tag = "SOC"
-                    elif low.startswith("battery voltage"):
+                    elif addr == 0x0100:
                         tag = "U_BAT"
-                    elif low.startswith("battery current"):
+                    elif addr == 0x0101:
                         tag = "I_BAT"
-                    elif low.startswith("battery power"):
+                    elif addr == 0x0126:
                         tag = "P_BAT"
 
                     points.append(

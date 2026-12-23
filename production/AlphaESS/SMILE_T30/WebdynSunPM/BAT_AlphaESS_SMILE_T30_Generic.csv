@@ -62,7 +62,7 @@ Modbus;Battery;AlphaESS;SMILE_T30;;;;;;;
 61;3;300;U16;;Battery Max charge power;;1;0;W/bit;0
 62;3;301;U16;;Battery Max Discharge power;;1;0;W/bit;0
 63;3;302;U16;;Battery MOS Control;;1;0;;0
-64;3;303;U16;;Battery SOC Calibration;SOC;1;0;%;0
+64;3;303;U16;;Battery SOC Calibration;;1;0;%;0
 65;3;304;U16;;Battery Single cut error code;;1;0;;0
 66;3;1024;U16;;Inverter_Voltage_L1 WR-Spannung L1;;0.1;0;V/bit;0
 67;3;1025;U16;;Inverter _Voltage_L2 WR-Spannung L2;;0.1;0;V/bit;0
