@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **Inverter100KW** | [`INV_Gamesa_Inverter100KW_Generic.csv`](./Inverter100KW/WebdynSunPM/INV_Gamesa_Inverter100KW_Generic.csv) | [`INV_Gamesa_Inverter100KW_Generic.ini`](./Inverter100KW/WebdynSun/INV_Gamesa_Inverter100KW_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **Inverter100KW** | `INV` | `0` | [`INV_Gamesa_Inverter100KW_Generic.csv`](./Inverter100KW/WebdynSunPM/INV_Gamesa_Inverter100KW_Generic.csv) | [`INV_Gamesa_Inverter100KW_Generic.ini`](./Inverter100KW/WebdynSun/INV_Gamesa_Inverter100KW_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

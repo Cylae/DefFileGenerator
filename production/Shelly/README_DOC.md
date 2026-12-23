@@ -10,7 +10,7 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **Pro_3EM** | [`MET_Shelly_Pro_3EM_Generic.csv`](./Pro_3EM/WebdynSunPM/MET_Shelly_Pro_3EM_Generic.csv) | [`MET_Shelly_Pro_3EM_Generic.ini`](./Pro_3EM/WebdynSun/MET_Shelly_Pro_3EM_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **Pro_EM_50** | [`MET_Shelly_Pro_EM_50_Generic.csv`](./Pro_EM_50/WebdynSunPM/MET_Shelly_Pro_EM_50_Generic.csv) | [`MET_Shelly_Pro_EM_50_Generic.ini`](./Pro_EM_50/WebdynSun/MET_Shelly_Pro_EM_50_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **Pro_3EM** | `MET` | `0` | [`MET_Shelly_Pro_3EM_Generic.csv`](./Pro_3EM/WebdynSunPM/MET_Shelly_Pro_3EM_Generic.csv) | [`MET_Shelly_Pro_3EM_Generic.ini`](./Pro_3EM/WebdynSun/MET_Shelly_Pro_3EM_Generic.ini) | [Shelly_Gen2_Modbus_EM_EM1_Official_Docs.html](../../sources/Shelly/Shelly_Gen2_Modbus_EM_EM1_Official_Docs.html) | `a7beeaf79754...` | Archive locale vérifiée |
+| **Pro_EM_50** | `MET` | `0` | [`MET_Shelly_Pro_EM_50_Generic.csv`](./Pro_EM_50/WebdynSunPM/MET_Shelly_Pro_EM_50_Generic.csv) | [`MET_Shelly_Pro_EM_50_Generic.ini`](./Pro_EM_50/WebdynSun/MET_Shelly_Pro_EM_50_Generic.ini) | [Shelly_Gen2_Modbus_EM_EM1_Official_Docs.html](../../sources/Shelly/Shelly_Gen2_Modbus_EM_EM1_Official_Docs.html) | `a7beeaf79754...` | Archive locale vérifiée |

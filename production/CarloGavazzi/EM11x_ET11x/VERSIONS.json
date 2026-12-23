@@ -3,7 +3,13 @@
   "manufacturer": "CarloGavazzi",
   "range": "EM11x_ET11x",
   "updated_at": "2026-11-26T09:20:56+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "em111_em112_et112_cp.pdf",
+      "size_bytes": 512239,
+      "sha256": "293e703256661673c2cc2c59aa8cf170cb9e0aac7f13ce96645106ee876bb573"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_CarloGavazzi_EM11x_ET11x_Generic.csv": {
       "file": "WebdynSunPM/MET_CarloGavazzi_EM11x_ET11x_Generic.csv",

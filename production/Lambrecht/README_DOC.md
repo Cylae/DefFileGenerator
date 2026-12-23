@@ -10,6 +10,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **uSonic_Modbus** | [`SEN_Lambrecht_uSonic_Modbus_Generic.csv`](./uSonic_Modbus/WebdynSunPM/SEN_Lambrecht_uSonic_Modbus_Generic.csv) | [`SEN_Lambrecht_uSonic_Modbus_Generic.ini`](./uSonic_Modbus/WebdynSun/SEN_Lambrecht_uSonic_Modbus_Generic.ini) | [Lambrecht_uSonic_Modbus_Manual.pdf](../../sources/Lambrecht/Lambrecht_uSonic_Modbus_Manual.pdf) | `d32b7acdb77f...` | Archive locale vérifiée |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **uSonic_Modbus** | `SEN` | `0` | [`SEN_Lambrecht_uSonic_Modbus_Generic.csv`](./uSonic_Modbus/WebdynSunPM/SEN_Lambrecht_uSonic_Modbus_Generic.csv) | [`SEN_Lambrecht_uSonic_Modbus_Generic.ini`](./uSonic_Modbus/WebdynSun/SEN_Lambrecht_uSonic_Modbus_Generic.ini) | [Lambrecht_uSonic_Modbus_Manual.pdf](../../sources/Lambrecht/Lambrecht_uSonic_Modbus_Manual.pdf) | `d32b7acdb77f...` | Archive locale vérifiée |

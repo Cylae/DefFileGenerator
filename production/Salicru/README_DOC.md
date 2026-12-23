@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **EQUINOX2** | [`INV_Salicru_EQUINOX2_Generic.csv`](./EQUINOX2/WebdynSunPM/INV_Salicru_EQUINOX2_Generic.csv) | [`INV_Salicru_EQUINOX2_Generic.ini`](./EQUINOX2/WebdynSun/INV_Salicru_EQUINOX2_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **EQUINOX2** | `INV` | `0` | [`INV_Salicru_EQUINOX2_Generic.csv`](./EQUINOX2/WebdynSunPM/INV_Salicru_EQUINOX2_Generic.csv) | [`INV_Salicru_EQUINOX2_Generic.ini`](./EQUINOX2/WebdynSun/INV_Salicru_EQUINOX2_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

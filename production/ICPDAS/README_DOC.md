@@ -9,7 +9,7 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **M-7000** | [`OTH_ICPDAS_M-7000_Generic.csv`](./M-7000/WebdynSunPM/OTH_ICPDAS_M-7000_Generic.csv) | [`OTH_ICPDAS_M-7000_Generic.ini`](./M-7000/WebdynSun/OTH_ICPDAS_M-7000_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **M7028** | [`OTH_ICPDAS_M7028_Generic.csv`](./M7028/WebdynSunPM/OTH_ICPDAS_M7028_Generic.csv) | [`OTH_ICPDAS_M7028_Generic.ini`](./M7028/WebdynSun/OTH_ICPDAS_M7028_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **M-7000** | `OTH` | `0` | [`OTH_ICPDAS_M-7000_Generic.csv`](./M-7000/WebdynSunPM/OTH_ICPDAS_M-7000_Generic.csv) | [`OTH_ICPDAS_M-7000_Generic.ini`](./M-7000/WebdynSun/OTH_ICPDAS_M-7000_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **M7028** | `OTH` | `0` | [`OTH_ICPDAS_M7028_Generic.csv`](./M7028/WebdynSunPM/OTH_ICPDAS_M7028_Generic.csv) | [`OTH_ICPDAS_M7028_Generic.ini`](./M7028/WebdynSun/OTH_ICPDAS_M7028_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

@@ -10,6 +10,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **DH_Series** | [`BAT_Dyness_DH_Series_Generic.csv`](./DH_Series/WebdynSunPM/BAT_Dyness_DH_Series_Generic.csv) | [`BAT_Dyness_DH_Series_Generic.ini`](./DH_Series/WebdynSun/BAT_Dyness_DH_Series_Generic.ini) | [Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx](../../sources/Dyness/Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx) | `9055623d77da...` | Archive locale vérifiée |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **DH_Series** | `BAT` | `0` | [`BAT_Dyness_DH_Series_Generic.csv`](./DH_Series/WebdynSunPM/BAT_Dyness_DH_Series_Generic.csv) | [`BAT_Dyness_DH_Series_Generic.ini`](./DH_Series/WebdynSun/BAT_Dyness_DH_Series_Generic.ini) | [Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx](../../sources/Dyness/Dyness_DH_Series_Modbus_Protocol_V2.2.xlsx) | `9055623d77da...` | Archive locale vérifiée |

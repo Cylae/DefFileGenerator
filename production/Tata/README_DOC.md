@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **Generic** | [`INV_Tata_Generic_Generic.csv`](./Generic/WebdynSunPM/INV_Tata_Generic_Generic.csv) | [`INV_Tata_Generic_Generic.ini`](./Generic/WebdynSun/INV_Tata_Generic_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **Generic** | `INV` | `0` | [`INV_Tata_Generic_Generic.csv`](./Generic/WebdynSunPM/INV_Tata_Generic_Generic.csv) | [`INV_Tata_Generic_Generic.ini`](./Generic/WebdynSun/INV_Tata_Generic_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

@@ -781,6 +781,31 @@ def match_definitions(
     return sorted(set(token_matched))
 
 
+def _classify_document_role(rel_path: str, filename: str, category: str) -> str:
+    """Classify an archived source document into a canonical provenance role."""
+    low_rel = rel_path.lower()
+    low_name = filename.lower()
+    if category.lower() == "telemetry" or "/telemetry/" in low_rel:
+        return "telemetry"
+    if "pics" in low_name or "sunspec" in low_name or low_name == "sunspec_map.xml":
+        return "sunspec_pics"
+    ref_tokens = (
+        "datasheet",
+        "quick installation",
+        "oswiadczenie",
+        "errormassage",
+        "datamanager",
+        "data logger product manual",
+        "_ds.pdf",
+        "upstream_reference",
+        "user-manual",
+        "operating manual",
+    )
+    if any(tok in low_name for tok in ref_tokens):
+        return "datasheet_reference"
+    return "primary_spec"
+
+
 def scan_and_index_sources():
     """Index all source documents into manifest and documentation."""
     print("=== STEP 2: Scanning sources and computing cryptographic hashes ===")
@@ -891,6 +916,7 @@ def scan_and_index_sources():
                 "document_id": doc_id,
                 "manufacturer": mfg,
                 "category": category,
+                "document_role": _classify_document_role(rel_path, f, category),
                 "range_or_family": model,
                 "title": title.strip(),
                 "filename": f,
@@ -915,6 +941,7 @@ def scan_and_index_sources():
                 "document_id": "SRC-DYN-PROTOCOL-CSV",
                 "manufacturer": "Dyness",
                 "category": "Battery",
+                "document_role": "primary_spec",
                 "range_or_family": "DH Series",
                 "title": "Dyness DH Series Modbus Protocol V2.2 CSV",
                 "filename": dyness.name,
@@ -1203,6 +1230,19 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
     doc_by_mfg_name = {
         (d["manufacturer"].lower(), d["filename"].lower()): d for d in documents
     }
+    catalog_meta_by_csv: dict[str, tuple[str, int]] = {}
+    catalog_json_path = PRODUCTION_DIR / "CATALOG.json"
+    if catalog_json_path.is_file():
+        try:
+            cat_payload = json.loads(catalog_json_path.read_text(encoding="utf-8"))
+            for item in cat_payload.get("entries") or []:
+                if isinstance(item, dict) and item.get("file"):
+                    catalog_meta_by_csv[str(item["file"])] = (
+                        str(item.get("category") or "OTH"),
+                        int(item.get("register_count") or 0),
+                    )
+        except (OSError, json.JSONDecodeError, ValueError):
+            pass
 
     for mfg_dir in sorted(p for p in SOURCES_DIR.iterdir() if p.is_dir()):
         mfg = mfg_dir.name
@@ -1214,13 +1254,20 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
         has_prod = prod_mfg_dir.is_dir()
         proto_info = docs[0].get("protocol_details") or {} if docs else {}
 
+        spec_docs = [
+            d for d in docs if d.get("document_role", "primary_spec") in {"primary_spec", "sunspec_pics"}
+        ]
+        supporting_docs = [
+            d for d in docs if d.get("document_role", "primary_spec") not in {"primary_spec", "sunspec_pics"}
+        ]
+
         src_readme = [
             f"# {mfg} — Documentation Sources & Traçabilité (`README_DOC.md`)",
             "",
             f"Ce fichier recense toutes les documentations officielles archivées sous [`sources/{mfg}/`](./) et indique exactement quels fichiers de définition WebdynSunPM / WebdynSun ont été générés à partir de chaque source.",
             "",
             f"- **Équipementier** : `{mfg}`",
-            f"- **Sources officielles archivées** : `{len(docs)}`",
+            f"- **Sources officielles archivées** : `{len(docs)}` (`{len(spec_docs)}` spécification(s) Modbus/SunSpec, `{len(supporting_docs)}` document(s) complémentaire(s))",
             f"- **Protocole standard** : {proto_info.get('protocol', 'Modbus RTU / TCP')}",
             f"- **Paramètres série / réseau** : {proto_info.get('baud_rate', '9600 bps')} | {proto_info.get('data_format', '8N1')} | {proto_info.get('address_base', '0-based / 1-based')} | Word Order: {proto_info.get('word_order', 'Big-Endian')}",
             "- **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)",
@@ -1234,18 +1281,19 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
                 "",
                 "---",
                 "",
-                "## 1. Sources archivées → Fichiers de définition créés",
+                "## 1. Spécifications Modbus / SunSpec → Fichiers de définition générés",
                 "",
-                "| ID Source | Document source officiel | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |",
-                "|---|---|:---:|---:|:---:|---|",
+                "| ID Source | Document source officiel | Rôle | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |",
+                "|---|---|:---:|:---:|---:|:---:|---|",
             ]
         )
 
         reverse_rows: list[tuple[str, str, str, str]] = []
-        for d in docs:
+        for d in (spec_docs or docs):
             doc_id = d["document_id"]
             fn = d["filename"]
             rpath = d["relative_path"]
+            role = d.get("document_role", "primary_spec")
             fmt = d["file_format"]
             size_kb = f"{d['size_bytes'] / 1024:.1f} KiB"
             sha_short = d["sha256"][:16]
@@ -1273,7 +1321,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 
             defs_cell = "<br>".join(def_links) if def_links else "*Référence constructeur*"
             src_readme.append(
-                f"| `{doc_id}` | {src_link} | `{fmt}` | {size_kb} | `{sha_short}...` | {defs_cell} |"
+                f"| `{doc_id}` | {src_link} | `{role}` | `{fmt}` | {size_kb} | `{sha_short}...` | {defs_cell} |"
             )
 
         if reverse_rows:
@@ -1293,6 +1341,24 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
                 seen_rev.add((df, fn))
                 df_cell = f"[`{df}`]({csv_rel})" if csv_rel else f"`{df}`"
                 src_readme.append(f"| {df_cell} | [{fn}]({s_link}) |")
+
+        if supporting_docs and spec_docs:
+            src_readme.extend(
+                [
+                    "",
+                    "## 3. Documentation complémentaire, datasheets & télémétrie",
+                    "",
+                    "| ID Source | Document | Rôle | Format | Taille | SHA-256 |",
+                    "|---|---|:---:|:---:|---:|:---:|",
+                ]
+            )
+            for d in supporting_docs:
+                rel_under_mfg = d["relative_path"].removeprefix(f"sources/{mfg}/")
+                src_link = f"[{d['filename']}](./{_safe_md_url(rel_under_mfg)})"
+                size_kb = f"{d['size_bytes'] / 1024:.1f} KiB"
+                src_readme.append(
+                    f"| `{d['document_id']}` | {src_link} | `{d.get('document_role', 'datasheet_reference')}` | `{d['file_format']}` | {size_kb} | `{d['sha256'][:16]}...` |"
+                )
 
         _update_documentation(mfg_dir / "README_DOC.md", "\n".join(src_readme) + "\n")
 
@@ -1321,8 +1387,8 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
                 "",
                 "---",
                 "",
-                "| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |",
-                "|---|---|---|---|:---:|---|",
+                "| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |",
+                "|---|---|:---:|---|---|---|:---:|---|",
             ]
         )
 
@@ -1356,6 +1422,9 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
                 ini_p = rdir / "WebdynSun" / f"{csv_p.stem}.ini"
                 csv_rel = f"./{_safe_md_url(csv_p.relative_to(prod_mfg_dir).as_posix())}"
                 csv_cell = f"[`{csv_p.name}`]({csv_rel})"
+                cat_label, reg_count = catalog_meta_by_csv.get(
+                    csv_p.name, (csv_p.name.split("_", 1)[0], 0)
+                )
                 if ini_p.is_file():
                     ini_rel = f"./{_safe_md_url(ini_p.relative_to(prod_mfg_dir).as_posix())}"
                     ini_cell = f"[`{ini_p.name}`]({ini_rel})"
@@ -1389,7 +1458,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
                     prov_cell = "Historique"
 
                 prod_doc.append(
-                    f"| **{rdir.name}** | {csv_cell} | {ini_cell} | {src_cell} | {sha_cell} | {prov_cell} |"
+                    f"| **{rdir.name}** | `{cat_label}` | `{reg_count}` | {csv_cell} | {ini_cell} | {src_cell} | {sha_cell} | {prov_cell} |"
                 )
 
         _update_documentation(prod_mfg_dir / "README_DOC.md", "\n".join(prod_doc) + "\n")

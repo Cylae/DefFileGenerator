@@ -10,6 +10,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **FXM-210-XXX** | [`MET_Enerfox_FXM-210-XXX_Generic.csv`](./FXM-210-XXX/WebdynSunPM/MET_Enerfox_FXM-210-XXX_Generic.csv) | [`MET_Enerfox_FXM-210-XXX_Generic.ini`](./FXM-210-XXX/WebdynSun/MET_Enerfox_FXM-210-XXX_Generic.ini) | [table-modbus-fxm-210-xxx.pdf](../../sources/Enerfox/table-modbus-fxm-210-xxx.pdf) | `b86faef26607...` | Archive locale vérifiée |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **FXM-210-XXX** | `MET` | `0` | [`MET_Enerfox_FXM-210-XXX_Generic.csv`](./FXM-210-XXX/WebdynSunPM/MET_Enerfox_FXM-210-XXX_Generic.csv) | [`MET_Enerfox_FXM-210-XXX_Generic.ini`](./FXM-210-XXX/WebdynSun/MET_Enerfox_FXM-210-XXX_Generic.ini) | [table-modbus-fxm-210-xxx.pdf](../../sources/Enerfox/table-modbus-fxm-210-xxx.pdf) | `b86faef26607...` | Archive locale vérifiée |

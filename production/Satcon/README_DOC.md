@@ -9,7 +9,7 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **Generic** | [`INV_Satcon_Generic_Generic.csv`](./Generic/WebdynSunPM/INV_Satcon_Generic_Generic.csv) | [`INV_Satcon_Generic_Generic.ini`](./Generic/WebdynSun/INV_Satcon_Generic_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **PowerGate** | [`INV_Satcon_PowerGate_Generic.csv`](./PowerGate/WebdynSunPM/INV_Satcon_PowerGate_Generic.csv) | [`INV_Satcon_PowerGate_Generic.ini`](./PowerGate/WebdynSun/INV_Satcon_PowerGate_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **Generic** | `INV` | `0` | [`INV_Satcon_Generic_Generic.csv`](./Generic/WebdynSunPM/INV_Satcon_Generic_Generic.csv) | [`INV_Satcon_Generic_Generic.ini`](./Generic/WebdynSun/INV_Satcon_Generic_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **PowerGate** | `INV` | `0` | [`INV_Satcon_PowerGate_Generic.csv`](./PowerGate/WebdynSunPM/INV_Satcon_PowerGate_Generic.csv) | [`INV_Satcon_PowerGate_Generic.ini`](./PowerGate/WebdynSun/INV_Satcon_PowerGate_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

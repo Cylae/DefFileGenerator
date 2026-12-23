@@ -3,7 +3,13 @@
   "manufacturer": "Huawei",
   "range": "Luna_2000",
   "updated_at": "2026-12-08T15:08:35+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "LUNA2000C Modbus Port Definitions.pdf",
+      "size_bytes": 740946,
+      "sha256": "e41c774e2e645eb1e4a3aa559f3d90f67e2301ae2d44e3c5d0cb64d36db824f4"
+    }
+  ],
   "files": {
     "WebdynSunPM/BAT_Huawei_Luna_2000_Generic.csv": {
       "file": "WebdynSunPM/BAT_Huawei_Luna_2000_Generic.csv",

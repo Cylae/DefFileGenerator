@@ -3,7 +3,13 @@
   "manufacturer": "Ingeteam",
   "range": "Modbus_Map",
   "updated_at": "2026-11-26T09:20:59+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "AAS1100IMB08_I_Protocole Modbus.pdf",
+      "size_bytes": 433374,
+      "sha256": "8d4f87e9af7ae8847d445f5b807c3378b7a8a3ca77bb255d3f526f56e34898d2"
+    }
+  ],
   "files": {
     "WebdynSunPM/OTH_Ingeteam_Modbus_Map_Generic.csv": {
       "file": "WebdynSunPM/OTH_Ingeteam_Modbus_Map_Generic.csv",

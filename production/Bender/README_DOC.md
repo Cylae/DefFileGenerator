@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **ISO** | [`MET_Bender_ISO_Generic.csv`](./ISO/WebdynSunPM/MET_Bender_ISO_Generic.csv) | [`MET_Bender_ISO_Generic.ini`](./ISO/WebdynSun/MET_Bender_ISO_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **ISO** | `MET` | `0` | [`MET_Bender_ISO_Generic.csv`](./ISO/WebdynSunPM/MET_Bender_ISO_Generic.csv) | [`MET_Bender_ISO_Generic.ini`](./ISO/WebdynSun/MET_Bender_ISO_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

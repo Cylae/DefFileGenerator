@@ -10,6 +10,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **A1800** | [`MET_Elster_A1800_Generic.csv`](./A1800/WebdynSunPM/MET_Elster_A1800_Generic.csv) | [`MET_Elster_A1800_Generic.ini`](./A1800/WebdynSun/MET_Elster_A1800_Generic.ini) | [A1800 meter comunication PG42-1012A.pdf](../../sources/Elster/A1800%20meter%20comunication%20PG42-1012A.pdf) | `4fc474c98d35...` | Archive locale vérifiée |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **A1800** | `MET` | `0` | [`MET_Elster_A1800_Generic.csv`](./A1800/WebdynSunPM/MET_Elster_A1800_Generic.csv) | [`MET_Elster_A1800_Generic.ini`](./A1800/WebdynSun/MET_Elster_A1800_Generic.ini) | [A1800 meter comunication PG42-1012A.pdf](../../sources/Elster/A1800%20meter%20comunication%20PG42-1012A.pdf) | `4fc474c98d35...` | Archive locale vérifiée |

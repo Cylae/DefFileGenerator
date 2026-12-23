@@ -9,8 +9,8 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **Freesun_INV** | [`INV_PowerElectronics_Freesun_INV_Generic.csv`](./Freesun_INV/WebdynSunPM/INV_PowerElectronics_Freesun_INV_Generic.csv) | [`INV_PowerElectronics_Freesun_INV_Generic.ini`](./Freesun_INV/WebdynSun/INV_PowerElectronics_Freesun_INV_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **Freesun_MODBUS** | [`INV_PowerElectronics_Freesun_MODBUS_Generic.csv`](./Freesun_MODBUS/WebdynSunPM/INV_PowerElectronics_Freesun_MODBUS_Generic.csv) | [`INV_PowerElectronics_Freesun_MODBUS_Generic.ini`](./Freesun_MODBUS/WebdynSun/INV_PowerElectronics_Freesun_MODBUS_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **Freesun_POWER** | [`INV_PowerElectronics_Freesun_POWER_Generic.csv`](./Freesun_POWER/WebdynSunPM/INV_PowerElectronics_Freesun_POWER_Generic.csv) | [`INV_PowerElectronics_Freesun_POWER_Generic.ini`](./Freesun_POWER/WebdynSun/INV_PowerElectronics_Freesun_POWER_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **Freesun_INV** | `INV` | `0` | [`INV_PowerElectronics_Freesun_INV_Generic.csv`](./Freesun_INV/WebdynSunPM/INV_PowerElectronics_Freesun_INV_Generic.csv) | [`INV_PowerElectronics_Freesun_INV_Generic.ini`](./Freesun_INV/WebdynSun/INV_PowerElectronics_Freesun_INV_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **Freesun_MODBUS** | `INV` | `0` | [`INV_PowerElectronics_Freesun_MODBUS_Generic.csv`](./Freesun_MODBUS/WebdynSunPM/INV_PowerElectronics_Freesun_MODBUS_Generic.csv) | [`INV_PowerElectronics_Freesun_MODBUS_Generic.ini`](./Freesun_MODBUS/WebdynSun/INV_PowerElectronics_Freesun_MODBUS_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **Freesun_POWER** | `INV` | `0` | [`INV_PowerElectronics_Freesun_POWER_Generic.csv`](./Freesun_POWER/WebdynSunPM/INV_PowerElectronics_Freesun_POWER_Generic.csv) | [`INV_PowerElectronics_Freesun_POWER_Generic.ini`](./Freesun_POWER/WebdynSun/INV_PowerElectronics_Freesun_POWER_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

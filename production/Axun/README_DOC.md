@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **SunSpecInformationModelReference** | [`OTH_Axun_SunSpecInformationModelReference_Generic.csv`](./SunSpecInformationModelReference/WebdynSunPM/OTH_Axun_SunSpecInformationModelReference_Generic.csv) | [`OTH_Axun_SunSpecInformationModelReference_Generic.ini`](./SunSpecInformationModelReference/WebdynSun/OTH_Axun_SunSpecInformationModelReference_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **SunSpecInformationModelReference** | `OTH` | `0` | [`OTH_Axun_SunSpecInformationModelReference_Generic.csv`](./SunSpecInformationModelReference/WebdynSunPM/OTH_Axun_SunSpecInformationModelReference_Generic.csv) | [`OTH_Axun_SunSpecInformationModelReference_Generic.ini`](./SunSpecInformationModelReference/WebdynSun/OTH_Axun_SunSpecInformationModelReference_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

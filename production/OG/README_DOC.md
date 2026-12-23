@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **NHEOBOX_OG** | [`MET_OG_NHEOBOX_OG_Generic.csv`](./NHEOBOX_OG/WebdynSunPM/MET_OG_NHEOBOX_OG_Generic.csv) | [`MET_OG_NHEOBOX_OG_Generic.ini`](./NHEOBOX_OG/WebdynSun/MET_OG_NHEOBOX_OG_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **NHEOBOX_OG** | `MET` | `0` | [`MET_OG_NHEOBOX_OG_Generic.csv`](./NHEOBOX_OG/WebdynSunPM/MET_OG_NHEOBOX_OG_Generic.csv) | [`MET_OG_NHEOBOX_OG_Generic.ini`](./NHEOBOX_OG/WebdynSun/MET_OG_NHEOBOX_OG_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

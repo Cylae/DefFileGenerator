@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **DATASOLMET** | [`SEN_Atersa_DATASOLMET_Generic.csv`](./DATASOLMET/WebdynSunPM/SEN_Atersa_DATASOLMET_Generic.csv) | [`SEN_Atersa_DATASOLMET_Generic.ini`](./DATASOLMET/WebdynSun/SEN_Atersa_DATASOLMET_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **DATASOLMET** | `SEN` | `0` | [`SEN_Atersa_DATASOLMET_Generic.csv`](./DATASOLMET/WebdynSunPM/SEN_Atersa_DATASOLMET_Generic.csv) | [`SEN_Atersa_DATASOLMET_Generic.ini`](./DATASOLMET/WebdynSun/SEN_Atersa_DATASOLMET_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

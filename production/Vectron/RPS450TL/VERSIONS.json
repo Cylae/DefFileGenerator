@@ -3,7 +3,13 @@
   "manufacturer": "Vectron",
   "range": "RPS450TL",
   "updated_at": "2026-12-15T04:44:23+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "Modbus_Vectron.csv",
+      "size_bytes": 4013,
+      "sha256": "1c13f044f609c6190f85a19e96ff5652bf15ee2f4621d2a62a00163ea789abd9"
+    }
+  ],
   "files": {
     "WebdynSunPM/INV_Vectron_RPS450TL_Generic.csv": {
       "file": "WebdynSunPM/INV_Vectron_RPS450TL_Generic.csv",

@@ -10,6 +10,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **ioLogik_E1242** | [`OTH_Moxa_ioLogik_E1242_Generic.csv`](./ioLogik_E1242/WebdynSunPM/OTH_Moxa_ioLogik_E1242_Generic.csv) | [`OTH_Moxa_ioLogik_E1242_Generic.ini`](./ioLogik_E1242/WebdynSun/OTH_Moxa_ioLogik_E1242_Generic.ini) | [Moxa_ioLogik_E1200_User_Manual.pdf](../../sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf) | `eb88ec09f6ed...` | Archive locale vérifiée |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **ioLogik_E1242** | `OTH` | `0` | [`OTH_Moxa_ioLogik_E1242_Generic.csv`](./ioLogik_E1242/WebdynSunPM/OTH_Moxa_ioLogik_E1242_Generic.csv) | [`OTH_Moxa_ioLogik_E1242_Generic.ini`](./ioLogik_E1242/WebdynSun/OTH_Moxa_ioLogik_E1242_Generic.ini) | [Moxa_ioLogik_E1200_User_Manual.pdf](../../sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf) | `eb88ec09f6ed...` | Archive locale vérifiée |

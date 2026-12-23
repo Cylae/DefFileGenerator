@@ -3,7 +3,13 @@
   "manufacturer": "MarsRenewable",
   "range": "LocalController_EMS",
   "updated_at": "2026-12-08T11:39:45+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "MarsLocalController_IO List_ModbusTCP_V7.0.xlsx",
+      "size_bytes": 67198,
+      "sha256": "a7604630355335c47c2f48e9d8b028770e507b1389c604b3cd3c2313a9fcd835"
+    }
+  ],
   "files": {
     "WebdynSunPM/COM_MarsRenewable_LocalController_EMS_Generic.csv": {
       "file": "WebdynSunPM/COM_MarsRenewable_LocalController_EMS_Generic.csv",

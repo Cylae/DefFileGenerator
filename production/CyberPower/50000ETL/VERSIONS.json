@@ -3,7 +3,13 @@
   "manufacturer": "CyberPower",
   "range": "50000ETL",
   "updated_at": "2026-11-26T09:20:57+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "CyberPower Grid_tied PV Inverter Modbus Protocol(V0104) 1.pdf",
+      "size_bytes": 1602998,
+      "sha256": "53a807570b4bb742d455652dba1dd88337737f1d1a4811ef4bdee82846bed4c9"
+    }
+  ],
   "files": {
     "WebdynSunPM/INV_CyberPower_50000ETL_Generic.csv": {
       "file": "WebdynSunPM/INV_CyberPower_50000ETL_Generic.csv",

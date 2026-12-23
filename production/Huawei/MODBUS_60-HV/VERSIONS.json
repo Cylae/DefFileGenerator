@@ -3,7 +3,13 @@
   "manufacturer": "Huawei",
   "range": "MODBUS_60-HV",
   "updated_at": "2026-12-08T15:08:35+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "SUN2000HA (60KTL-HV) MODBUS Interface Definitions.pdf",
+      "size_bytes": 589033,
+      "sha256": "8f62fe1535f7486cf642ed664b9437a4c74bf78349ae48b014c4767b1ad2b42e"
+    }
+  ],
   "files": {
     "WebdynSunPM/INV_Huawei_MODBUS_60-HV_Generic.csv": {
       "file": "WebdynSunPM/INV_Huawei_MODBUS_60-HV_Generic.csv",

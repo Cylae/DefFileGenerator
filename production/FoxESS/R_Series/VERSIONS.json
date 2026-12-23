@@ -3,7 +3,13 @@
   "manufacturer": "FoxESS",
   "range": "R_Series",
   "updated_at": "2026-12-08T11:33:27+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "RSeries - Sunspec_Modbus_FOXESS_V1.06.pdf",
+      "size_bytes": 533339,
+      "sha256": "4c347d2a950f2b602653b9118b2f32e3c4a726aad8d03ccdaccd263a19c43a04"
+    }
+  ],
   "files": {
     "WebdynSunPM/INV_FoxESS_R_Series_Generic.csv": {
       "file": "WebdynSunPM/INV_FoxESS_R_Series_Generic.csv",

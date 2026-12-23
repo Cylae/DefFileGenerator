@@ -9,7 +9,7 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **NEMO_96HDLe** | [`MET_Imesys_NEMO_96HDLe_Generic.csv`](./NEMO_96HDLe/WebdynSunPM/MET_Imesys_NEMO_96HDLe_Generic.csv) | [`MET_Imesys_NEMO_96HDLe_Generic.ini`](./NEMO_96HDLe/WebdynSun/MET_Imesys_NEMO_96HDLe_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **PR139FR** | [`OTH_Imesys_PR139FR_Generic.csv`](./PR139FR/WebdynSunPM/OTH_Imesys_PR139FR_Generic.csv) | [`OTH_Imesys_PR139FR_Generic.ini`](./PR139FR/WebdynSun/OTH_Imesys_PR139FR_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **NEMO_96HDLe** | `MET` | `0` | [`MET_Imesys_NEMO_96HDLe_Generic.csv`](./NEMO_96HDLe/WebdynSunPM/MET_Imesys_NEMO_96HDLe_Generic.csv) | [`MET_Imesys_NEMO_96HDLe_Generic.ini`](./NEMO_96HDLe/WebdynSun/MET_Imesys_NEMO_96HDLe_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **PR139FR** | `OTH` | `0` | [`OTH_Imesys_PR139FR_Generic.csv`](./PR139FR/WebdynSunPM/OTH_Imesys_PR139FR_Generic.csv) | [`OTH_Imesys_PR139FR_Generic.ini`](./PR139FR/WebdynSun/OTH_Imesys_PR139FR_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

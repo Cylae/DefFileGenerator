@@ -10,6 +10,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **EEM-MA600** | [`MET_PhoenixContact_EEM-MA600_Generic.csv`](./EEM-MA600/WebdynSunPM/MET_PhoenixContact_EEM-MA600_Generic.csv) | [`MET_PhoenixContact_EEM-MA600_Generic.ini`](./EEM-MA600/WebdynSun/MET_PhoenixContact_EEM-MA600_Generic.ini) | [Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf](../../sources/PhoenixContact/Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf) | `ce5a44456174...` | Archive locale vérifiée |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **EEM-MA600** | `MET` | `0` | [`MET_PhoenixContact_EEM-MA600_Generic.csv`](./EEM-MA600/WebdynSunPM/MET_PhoenixContact_EEM-MA600_Generic.csv) | [`MET_PhoenixContact_EEM-MA600_Generic.ini`](./EEM-MA600/WebdynSun/MET_PhoenixContact_EEM-MA600_Generic.ini) | [Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf](../../sources/PhoenixContact/Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf) | `ce5a44456174...` | Archive locale vérifiée |

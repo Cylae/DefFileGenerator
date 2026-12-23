@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **MODBUS_Inaccess** | [`OTH_Inaccess_MODBUS_Inaccess_Generic.csv`](./MODBUS_Inaccess/WebdynSunPM/OTH_Inaccess_MODBUS_Inaccess_Generic.csv) | [`OTH_Inaccess_MODBUS_Inaccess_Generic.ini`](./MODBUS_Inaccess/WebdynSun/OTH_Inaccess_MODBUS_Inaccess_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **MODBUS_Inaccess** | `OTH` | `0` | [`OTH_Inaccess_MODBUS_Inaccess_Generic.csv`](./MODBUS_Inaccess/WebdynSunPM/OTH_Inaccess_MODBUS_Inaccess_Generic.csv) | [`OTH_Inaccess_MODBUS_Inaccess_Generic.ini`](./MODBUS_Inaccess/WebdynSun/OTH_Inaccess_MODBUS_Inaccess_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

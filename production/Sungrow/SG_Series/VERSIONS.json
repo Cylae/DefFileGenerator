@@ -3,7 +3,13 @@
   "manufacturer": "Sungrow",
   "range": "SG_Series",
   "updated_at": "2026-11-26T09:21:02+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "TI_20240929_Communication Protocol of Residential & Commercial PV Grid-Connected Inverters_V1.1.73_EN.pdf",
+      "size_bytes": 1242660,
+      "sha256": "0d179bc361f315cc2c1ac6a8d42a57e6687b29922722a46eda081d52317edd4b"
+    }
+  ],
   "files": {
     "WebdynSunPM/INV_Sungrow_SG_Series_Generic.csv": {
       "file": "WebdynSunPM/INV_Sungrow_SG_Series_Generic.csv",

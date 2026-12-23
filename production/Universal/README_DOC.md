@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **Algodue_UPM209** | [`MET_Universal_Algodue_UPM209_Generic.csv`](./Algodue_UPM209/WebdynSunPM/MET_Universal_Algodue_UPM209_Generic.csv) | [`MET_Universal_Algodue_UPM209_Generic.ini`](./Algodue_UPM209/WebdynSun/MET_Universal_Algodue_UPM209_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **Algodue_UPM209** | `MET` | `0` | [`MET_Universal_Algodue_UPM209_Generic.csv`](./Algodue_UPM209/WebdynSunPM/MET_Universal_Algodue_UPM209_Generic.csv) | [`MET_Universal_Algodue_UPM209_Generic.ini`](./Algodue_UPM209/WebdynSun/MET_Universal_Algodue_UPM209_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

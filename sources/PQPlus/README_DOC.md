@@ -3,7 +3,7 @@
 Ce fichier recense toutes les documentations officielles archivées sous [`sources/PQPlus/`](./) et indique exactement quels fichiers de définition WebdynSunPM / WebdynSun ont été générés à partir de chaque source.
 
 - **Équipementier** : `PQPlus`
-- **Sources officielles archivées** : `2`
+- **Sources officielles archivées** : `2` (`2` spécification(s) Modbus/SunSpec, `0` document(s) complémentaire(s))
 - **Protocole standard** : Modbus RTU / TCP
 - **Paramètres série / réseau** : 9600 bps | 8 data bits, None parity, 1 stop bit | 0-based / 1-based | Word Order: Big-Endian
 - **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)
@@ -11,15 +11,16 @@ Ce fichier recense toutes les documentations officielles archivées sous [`sourc
 
 ---
 
-## 1. Sources archivées → Fichiers de définition créés
+## 1. Spécifications Modbus / SunSpec → Fichiers de définition générés
 
-| ID Source | Document source officiel | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
-|---|---|:---:|---:|:---:|---|
-| `SRC-PQP-001` | [14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv](./14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv) | `CSV` | 6.9 KiB | `e20ce8c459407b27...` | [`MET_PQPlus_UMD96_Generic.csv`](../../production/PQPlus/UMD96/WebdynSunPM/MET_PQPlus_UMD96_Generic.csv) ([`.ini`](../../production/PQPlus/UMD96/WebdynSun/MET_PQPlus_UMD96_Generic.ini)) |
-| `SRC-PQP-002` | [pqplus-com-protokoll-modbus_3_0.pdf](./pqplus-com-protokoll-modbus_3_0.pdf) | `PDF` | 2340.2 KiB | `766db730562de093...` | *Référence constructeur* |
+| ID Source | Document source officiel | Rôle | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
+|---|---|:---:|:---:|---:|:---:|---|
+| `SRC-PQP-001` | [14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv](./14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv) | `primary_spec` | `CSV` | 6.9 KiB | `e20ce8c459407b27...` | [`MET_PQPlus_UMD96_Generic.csv`](../../production/PQPlus/UMD96/WebdynSunPM/MET_PQPlus_UMD96_Generic.csv) ([`.ini`](../../production/PQPlus/UMD96/WebdynSun/MET_PQPlus_UMD96_Generic.ini)) |
+| `SRC-PQP-002` | [pqplus-com-protokoll-modbus_3_0.pdf](./pqplus-com-protokoll-modbus_3_0.pdf) | `primary_spec` | `PDF` | 2340.2 KiB | `766db730562de093...` | [`MET_PQPlus_UMD96_Generic.csv`](../../production/PQPlus/UMD96/WebdynSunPM/MET_PQPlus_UMD96_Generic.csv) ([`.ini`](../../production/PQPlus/UMD96/WebdynSun/MET_PQPlus_UMD96_Generic.ini)) |
 
 ## 2. Index inverse : Fichier de définition → Source officielle
 
 | Fichier de définition | Source officielle utilisée |
 |---|---|
 | [`MET_PQPlus_UMD96_Generic.csv`](../../production/PQPlus/UMD96/WebdynSunPM/MET_PQPlus_UMD96_Generic.csv) | [14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv](./14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv) |
+| [`MET_PQPlus_UMD96_Generic.csv`](../../production/PQPlus/UMD96/WebdynSunPM/MET_PQPlus_UMD96_Generic.csv) | [pqplus-com-protokoll-modbus_3_0.pdf](./pqplus-com-protokoll-modbus_3_0.pdf) |

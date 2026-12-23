@@ -9,8 +9,8 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **2009_WebdynSunPM** | [`INV_AnswerDrives_2009_WebdynSunPM_Generic.csv`](./2009_WebdynSunPM/WebdynSunPM/INV_AnswerDrives_2009_WebdynSunPM_Generic.csv) | [`INV_AnswerDrives_2009_WebdynSunPM_Generic.ini`](./2009_WebdynSunPM/WebdynSun/INV_AnswerDrives_2009_WebdynSunPM_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **Inverter** | [`INV_AnswerDrives_Inverter_Generic.csv`](./Inverter/WebdynSunPM/INV_AnswerDrives_Inverter_Generic.csv) | [`INV_AnswerDrives_Inverter_Generic.ini`](./Inverter/WebdynSun/INV_AnswerDrives_Inverter_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **Solargate** | [`INV_AnswerDrives_Solargate_Generic.csv`](./Solargate/WebdynSunPM/INV_AnswerDrives_Solargate_Generic.csv) | [`INV_AnswerDrives_Solargate_Generic.ini`](./Solargate/WebdynSun/INV_AnswerDrives_Solargate_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **2009_WebdynSunPM** | `INV` | `0` | [`INV_AnswerDrives_2009_WebdynSunPM_Generic.csv`](./2009_WebdynSunPM/WebdynSunPM/INV_AnswerDrives_2009_WebdynSunPM_Generic.csv) | [`INV_AnswerDrives_2009_WebdynSunPM_Generic.ini`](./2009_WebdynSunPM/WebdynSun/INV_AnswerDrives_2009_WebdynSunPM_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **Inverter** | `INV` | `0` | [`INV_AnswerDrives_Inverter_Generic.csv`](./Inverter/WebdynSunPM/INV_AnswerDrives_Inverter_Generic.csv) | [`INV_AnswerDrives_Inverter_Generic.ini`](./Inverter/WebdynSun/INV_AnswerDrives_Inverter_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **Solargate** | `INV` | `0` | [`INV_AnswerDrives_Solargate_Generic.csv`](./Solargate/WebdynSunPM/INV_AnswerDrives_Solargate_Generic.csv) | [`INV_AnswerDrives_Solargate_Generic.ini`](./Solargate/WebdynSun/INV_AnswerDrives_Solargate_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

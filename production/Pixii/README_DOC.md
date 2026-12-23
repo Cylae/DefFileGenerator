@@ -10,6 +10,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **PowerShaper** | [`BAT_Pixii_PowerShaper_Generic.csv`](./PowerShaper/WebdynSunPM/BAT_Pixii_PowerShaper_Generic.csv) | [`BAT_Pixii_PowerShaper_Generic.ini`](./PowerShaper/WebdynSun/BAT_Pixii_PowerShaper_Generic.ini) | [U8022_06ENG_2v20_Configuration_Guide_Pixii_Powershaper_Modbus_Mapping.pdf](../../sources/Pixii/U8022_06ENG_2v20_Configuration_Guide_Pixii_Powershaper_Modbus_Mapping.pdf) | `bc3f9d3e7e35...` | Archive locale vérifiée |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **PowerShaper** | `BAT` | `0` | [`BAT_Pixii_PowerShaper_Generic.csv`](./PowerShaper/WebdynSunPM/BAT_Pixii_PowerShaper_Generic.csv) | [`BAT_Pixii_PowerShaper_Generic.ini`](./PowerShaper/WebdynSun/BAT_Pixii_PowerShaper_Generic.ini) | [U8022_06ENG_2v20_Configuration_Guide_Pixii_Powershaper_Modbus_Mapping.pdf](../../sources/Pixii/U8022_06ENG_2v20_Configuration_Guide_Pixii_Powershaper_Modbus_Mapping.pdf) | `bc3f9d3e7e35...` | Archive locale vérifiée |

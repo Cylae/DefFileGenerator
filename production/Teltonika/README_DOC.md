@@ -10,6 +10,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **RUTX11** | [`COM_Teltonika_RUTX11_Generic.csv`](./RUTX11/WebdynSunPM/COM_Teltonika_RUTX11_Generic.csv) | [`COM_Teltonika_RUTX11_Generic.ini`](./RUTX11/WebdynSun/COM_Teltonika_RUTX11_Generic.ini) | [Teltonika_RUTX11_Monitoring_via_Modbus.html](../../sources/Teltonika/Teltonika_RUTX11_Monitoring_via_Modbus.html) | `04153dc7a803...` | Archive locale vérifiée |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **RUTX11** | `COM` | `0` | [`COM_Teltonika_RUTX11_Generic.csv`](./RUTX11/WebdynSunPM/COM_Teltonika_RUTX11_Generic.csv) | [`COM_Teltonika_RUTX11_Generic.ini`](./RUTX11/WebdynSun/COM_Teltonika_RUTX11_Generic.ini) | [Teltonika_RUTX11_Monitoring_via_Modbus.html](../../sources/Teltonika/Teltonika_RUTX11_Monitoring_via_Modbus.html) | `04153dc7a803...` | Archive locale vérifiée |

@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **FUEL_SENSOR** | [`SEN_BD_FUEL_SENSOR_Generic.csv`](./FUEL_SENSOR/WebdynSunPM/SEN_BD_FUEL_SENSOR_Generic.csv) | [`SEN_BD_FUEL_SENSOR_Generic.ini`](./FUEL_SENSOR/WebdynSun/SEN_BD_FUEL_SENSOR_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **FUEL_SENSOR** | `SEN` | `0` | [`SEN_BD_FUEL_SENSOR_Generic.csv`](./FUEL_SENSOR/WebdynSunPM/SEN_BD_FUEL_SENSOR_Generic.csv) | [`SEN_BD_FUEL_SENSOR_Generic.ini`](./FUEL_SENSOR/WebdynSun/SEN_BD_FUEL_SENSOR_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

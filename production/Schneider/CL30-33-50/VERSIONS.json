@@ -3,7 +3,13 @@
   "manufacturer": "Schneider",
   "range": "CL30-33-50",
   "updated_at": "2026-11-26T09:21:00+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "CL-Series-Modbus-Interface-Guide_990-91443.pdf",
+      "size_bytes": 439162,
+      "sha256": "dc7110da7aa536d62c2fb14bbcb2b256c2792f5fa888f508d237f16b3a121d9f"
+    }
+  ],
   "files": {
     "WebdynSunPM/INV_Schneider_CL30-33-50_Generic.csv": {
       "file": "WebdynSunPM/INV_Schneider_CL30-33-50_Generic.csv",

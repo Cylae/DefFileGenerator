@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **AGS55** | [`SEN_Thermokon_AGS55_Generic.csv`](./AGS55/WebdynSunPM/SEN_Thermokon_AGS55_Generic.csv) | [`SEN_Thermokon_AGS55_Generic.ini`](./AGS55/WebdynSun/SEN_Thermokon_AGS55_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **AGS55** | `SEN` | `0` | [`SEN_Thermokon_AGS55_Generic.csv`](./AGS55/WebdynSunPM/SEN_Thermokon_AGS55_Generic.csv) | [`SEN_Thermokon_AGS55_Generic.ini`](./AGS55/WebdynSun/SEN_Thermokon_AGS55_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

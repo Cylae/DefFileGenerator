@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **Generic** | [`MET_Hager_Generic_Generic.csv`](./Generic/WebdynSunPM/MET_Hager_Generic_Generic.csv) | [`MET_Hager_Generic_Generic.ini`](./Generic/WebdynSun/MET_Hager_Generic_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **Generic** | `MET` | `0` | [`MET_Hager_Generic_Generic.csv`](./Generic/WebdynSunPM/MET_Hager_Generic_Generic.csv) | [`MET_Hager_Generic_Generic.ini`](./Generic/WebdynSun/MET_Hager_Generic_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

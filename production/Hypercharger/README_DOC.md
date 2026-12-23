@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **by_alpitronic** | [`OTH_Hypercharger_by_alpitronic_Generic.csv`](./by_alpitronic/WebdynSunPM/OTH_Hypercharger_by_alpitronic_Generic.csv) | [`OTH_Hypercharger_by_alpitronic_Generic.ini`](./by_alpitronic/WebdynSun/OTH_Hypercharger_by_alpitronic_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **by_alpitronic** | `OTH` | `0` | [`OTH_Hypercharger_by_alpitronic_Generic.csv`](./by_alpitronic/WebdynSunPM/OTH_Hypercharger_by_alpitronic_Generic.csv) | [`OTH_Hypercharger_by_alpitronic_Generic.ini`](./by_alpitronic/WebdynSun/OTH_Hypercharger_by_alpitronic_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

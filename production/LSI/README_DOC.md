@@ -9,7 +9,7 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **DPA870_873** | [`SEN_LSI_DPA870_873_Generic.csv`](./DPA870_873/WebdynSunPM/SEN_LSI_DPA870_873_Generic.csv) | [`SEN_LSI_DPA870_873_Generic.ini`](./DPA870_873/WebdynSun/SEN_LSI_DPA870_873_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **SRL_LSILASTEM** | [`SEN_LSI_SRL_LSILASTEM_Generic.csv`](./SRL_LSILASTEM/WebdynSunPM/SEN_LSI_SRL_LSILASTEM_Generic.csv) | [`SEN_LSI_SRL_LSILASTEM_Generic.ini`](./SRL_LSILASTEM/WebdynSun/SEN_LSI_SRL_LSILASTEM_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **DPA870_873** | `SEN` | `0` | [`SEN_LSI_DPA870_873_Generic.csv`](./DPA870_873/WebdynSunPM/SEN_LSI_DPA870_873_Generic.csv) | [`SEN_LSI_DPA870_873_Generic.ini`](./DPA870_873/WebdynSun/SEN_LSI_DPA870_873_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **SRL_LSILASTEM** | `SEN` | `0` | [`SEN_LSI_SRL_LSILASTEM_Generic.csv`](./SRL_LSILASTEM/WebdynSunPM/SEN_LSI_SRL_LSILASTEM_Generic.csv) | [`SEN_LSI_SRL_LSILASTEM_Generic.ini`](./SRL_LSILASTEM/WebdynSun/SEN_LSI_SRL_LSILASTEM_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

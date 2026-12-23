@@ -10,7 +10,7 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **ADL-SR** | [`SEN_MeierNT_ADL-SR_Generic.csv`](./ADL-SR/WebdynSunPM/SEN_MeierNT_ADL-SR_Generic.csv) | [`SEN_MeierNT_ADL-SR_Generic.ini`](./ADL-SR/WebdynSun/SEN_MeierNT_ADL-SR_Generic.ini) | [ADL-SR_ModBus-Registers_Customer_EN.pdf](../../sources/MeierNT/ADL-SR_ModBus-Registers_Customer_EN.pdf) | `ac5d5e2661e7...` | Archive locale vérifiée |
-| **MEIER_ADL-SR** | [`SEN_MeierNT_MEIER_ADL-SR_Generic.csv`](./MEIER_ADL-SR/WebdynSunPM/SEN_MeierNT_MEIER_ADL-SR_Generic.csv) | [`SEN_MeierNT_MEIER_ADL-SR_Generic.ini`](./MEIER_ADL-SR/WebdynSun/SEN_MeierNT_MEIER_ADL-SR_Generic.ini) | [ADL-SR_ModBus-Registers_Customer_EN.pdf](../../sources/MeierNT/ADL-SR_ModBus-Registers_Customer_EN.pdf) | `ac5d5e2661e7...` | Archive locale vérifiée |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **ADL-SR** | `SEN` | `0` | [`SEN_MeierNT_ADL-SR_Generic.csv`](./ADL-SR/WebdynSunPM/SEN_MeierNT_ADL-SR_Generic.csv) | [`SEN_MeierNT_ADL-SR_Generic.ini`](./ADL-SR/WebdynSun/SEN_MeierNT_ADL-SR_Generic.ini) | [ADL-SR_ModBus-Registers_Customer_EN.pdf](../../sources/MeierNT/ADL-SR_ModBus-Registers_Customer_EN.pdf) | `ac5d5e2661e7...` | Archive locale vérifiée |
+| **MEIER_ADL-SR** | `SEN` | `0` | [`SEN_MeierNT_MEIER_ADL-SR_Generic.csv`](./MEIER_ADL-SR/WebdynSunPM/SEN_MeierNT_MEIER_ADL-SR_Generic.csv) | [`SEN_MeierNT_MEIER_ADL-SR_Generic.ini`](./MEIER_ADL-SR/WebdynSun/SEN_MeierNT_MEIER_ADL-SR_Generic.ini) | [ADL-SR_ModBus-Registers_Customer_EN.pdf](../../sources/MeierNT/ADL-SR_ModBus-Registers_Customer_EN.pdf) | `ac5d5e2661e7...` | Archive locale vérifiée |

@@ -3,7 +3,13 @@
   "manufacturer": "GoodWe",
   "range": "ET_Series",
   "updated_at": "2026-11-27T12:59:45+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "Modbus_Protocol_Hybrid_(ARM205)_V1.9(ET,EH,BT,BH,EHB,AES,ABP,BTC) 20210726.pdf",
+      "size_bytes": 781603,
+      "sha256": "9d2e03a1cb44b6b631c8ca81393fd33a185bae4c2e9fb3c1620cadb586391c55"
+    }
+  ],
   "files": {
     "WebdynSunPM/INV_GoodWe_ET_Series_Generic.csv": {
       "file": "WebdynSunPM/INV_GoodWe_ET_Series_Generic.csv",

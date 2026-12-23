@@ -3,7 +3,13 @@
   "manufacturer": "Schneider",
   "range": "iEM3X00",
   "updated_at": "2026-11-26T09:21:00+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "Energy-Meters_A9MEM3555 table de registre.pdf",
+      "size_bytes": 2502042,
+      "sha256": "0bc0683f8b42e2770c782289a16721995cc2732b9bef63285831a1d2c0f781b4"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_Schneider_iEM3X00_Generic.csv": {
       "file": "WebdynSunPM/MET_Schneider_iEM3X00_Generic.csv",

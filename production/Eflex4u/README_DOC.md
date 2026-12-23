@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **OTMETRIC_EFLEX4U** | [`MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.csv`](./OTMETRIC_EFLEX4U/WebdynSunPM/MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.csv) | [`MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.ini`](./OTMETRIC_EFLEX4U/WebdynSun/MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **OTMETRIC_EFLEX4U** | `MET` | `0` | [`MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.csv`](./OTMETRIC_EFLEX4U/WebdynSunPM/MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.csv) | [`MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.ini`](./OTMETRIC_EFLEX4U/WebdynSun/MET_Eflex4u_OTMETRIC_EFLEX4U_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

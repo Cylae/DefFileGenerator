@@ -3,7 +3,13 @@
   "manufacturer": "SAJ",
   "range": "R6",
   "updated_at": "2026-11-27T12:59:48+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "SAJ_MODBUS-communication protocol-R5R6C6 V7.2 (004).pdf",
+      "size_bytes": 1068205,
+      "sha256": "05f83b64cf6a23f118716dd1dc43ff5a8027561833645f2f203b28aaee8c0daf"
+    }
+  ],
   "files": {
     "WebdynSunPM/INV_SAJ_R6_Generic.csv": {
       "file": "WebdynSunPM/INV_SAJ_R6_Generic.csv",

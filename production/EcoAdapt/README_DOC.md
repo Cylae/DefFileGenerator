@@ -9,7 +9,7 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **MODBUS_PowerElec6** | [`MET_EcoAdapt_MODBUS_PowerElec6_Generic.csv`](./MODBUS_PowerElec6/WebdynSunPM/MET_EcoAdapt_MODBUS_PowerElec6_Generic.csv) | [`MET_EcoAdapt_MODBUS_PowerElec6_Generic.ini`](./MODBUS_PowerElec6/WebdynSun/MET_EcoAdapt_MODBUS_PowerElec6_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **POWERELEC_6** | [`MET_EcoAdapt_POWERELEC_6_Generic.csv`](./POWERELEC_6/WebdynSunPM/MET_EcoAdapt_POWERELEC_6_Generic.csv) | [`MET_EcoAdapt_POWERELEC_6_Generic.ini`](./POWERELEC_6/WebdynSun/MET_EcoAdapt_POWERELEC_6_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **MODBUS_PowerElec6** | `MET` | `0` | [`MET_EcoAdapt_MODBUS_PowerElec6_Generic.csv`](./MODBUS_PowerElec6/WebdynSunPM/MET_EcoAdapt_MODBUS_PowerElec6_Generic.csv) | [`MET_EcoAdapt_MODBUS_PowerElec6_Generic.ini`](./MODBUS_PowerElec6/WebdynSun/MET_EcoAdapt_MODBUS_PowerElec6_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **POWERELEC_6** | `MET` | `0` | [`MET_EcoAdapt_POWERELEC_6_Generic.csv`](./POWERELEC_6/WebdynSunPM/MET_EcoAdapt_POWERELEC_6_Generic.csv) | [`MET_EcoAdapt_POWERELEC_6_Generic.ini`](./POWERELEC_6/WebdynSun/MET_EcoAdapt_POWERELEC_6_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

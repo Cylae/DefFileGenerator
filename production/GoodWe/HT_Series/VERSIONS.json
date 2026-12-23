@@ -3,7 +3,13 @@
   "manufacturer": "GoodWe",
   "range": "HT_Series",
   "updated_at": "2026-12-08T15:08:35+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "GoodWe grid-tied HT-series Modbus Protocol-customer version_V1.3.pdf",
+      "size_bytes": 1193066,
+      "sha256": "f9ff45d92ff20def4b5d4044f456f33419f112b51bd11e82699047024c6e359b"
+    }
+  ],
   "files": {
     "WebdynSunPM/INV_GoodWe_HT_Series_Generic.csv": {
       "file": "WebdynSunPM/INV_GoodWe_HT_Series_Generic.csv",

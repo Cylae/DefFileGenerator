@@ -23,6 +23,11 @@
       "filename": "WPM01DC8D_SMA_STPX_S4E.csv",
       "size_bytes": 32099,
       "sha256": "259dd9b4576239d57168dbcffe89bffee3a37b501e7001aede8eafaedc9638e0"
+    },
+    {
+      "filename": "parameterlist_fr_STP50-41.html",
+      "size_bytes": 498413,
+      "sha256": "5d42a221a5a79f5d8fa1665bb72c987cede6db3df220dc206971c60830e8b8da"
     }
   ],
   "files": {

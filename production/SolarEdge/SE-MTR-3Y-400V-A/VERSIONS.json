@@ -3,7 +3,13 @@
   "manufacturer": "SolarEdge",
   "range": "SE-MTR-3Y-400V-A",
   "updated_at": "2026-11-26T09:21:02+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "SolarEdge WND Modbus Meter_DS.pdf",
+      "size_bytes": 542758,
+      "sha256": "40dadd87248449d73f35a3ea4cd3e2e8122b056bf512f11414b010874e67f310"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_SolarEdge_SE-MTR-3Y-400V-A_Generic.csv": {
       "file": "WebdynSunPM/MET_SolarEdge_SE-MTR-3Y-400V-A_Generic.csv",

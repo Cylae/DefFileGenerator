@@ -9,7 +9,7 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **EM3100PURSM** | [`MET_Zelec_EM3100PURSM_Generic.csv`](./EM3100PURSM/WebdynSunPM/MET_Zelec_EM3100PURSM_Generic.csv) | [`MET_Zelec_EM3100PURSM_Generic.ini`](./EM3100PURSM/WebdynSun/MET_Zelec_EM3100PURSM_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **EM35TCPURS** | [`MET_Zelec_EM35TCPURS_Generic.csv`](./EM35TCPURS/WebdynSunPM/MET_Zelec_EM35TCPURS_Generic.csv) | [`MET_Zelec_EM35TCPURS_Generic.ini`](./EM35TCPURS/WebdynSun/MET_Zelec_EM35TCPURS_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **EM3100PURSM** | `MET` | `0` | [`MET_Zelec_EM3100PURSM_Generic.csv`](./EM3100PURSM/WebdynSunPM/MET_Zelec_EM3100PURSM_Generic.csv) | [`MET_Zelec_EM3100PURSM_Generic.ini`](./EM3100PURSM/WebdynSun/MET_Zelec_EM3100PURSM_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **EM35TCPURS** | `MET` | `0` | [`MET_Zelec_EM35TCPURS_Generic.csv`](./EM35TCPURS/WebdynSunPM/MET_Zelec_EM35TCPURS_Generic.csv) | [`MET_Zelec_EM35TCPURS_Generic.ini`](./EM35TCPURS/WebdynSun/MET_Zelec_EM35TCPURS_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

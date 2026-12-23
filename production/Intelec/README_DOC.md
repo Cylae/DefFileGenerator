@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **annunciator_Annunciator** | [`OTH_Intelec_annunciator_Annunciator_Generic.csv`](./annunciator_Annunciator/WebdynSunPM/OTH_Intelec_annunciator_Annunciator_Generic.csv) | [`OTH_Intelec_annunciator_Annunciator_Generic.ini`](./annunciator_Annunciator/WebdynSun/OTH_Intelec_annunciator_Annunciator_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **annunciator_Annunciator** | `OTH` | `0` | [`OTH_Intelec_annunciator_Annunciator_Generic.csv`](./annunciator_Annunciator/WebdynSunPM/OTH_Intelec_annunciator_Annunciator_Generic.csv) | [`OTH_Intelec_annunciator_Annunciator_Generic.ini`](./annunciator_Annunciator/WebdynSun/OTH_Intelec_annunciator_Annunciator_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

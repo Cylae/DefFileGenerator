@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **Solargate** | [`INV_Nidec_Solargate_Generic.csv`](./Solargate/WebdynSunPM/INV_Nidec_Solargate_Generic.csv) | [`INV_Nidec_Solargate_Generic.ini`](./Solargate/WebdynSun/INV_Nidec_Solargate_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **Solargate** | `INV` | `0` | [`INV_Nidec_Solargate_Generic.csv`](./Solargate/WebdynSunPM/INV_Nidec_Solargate_Generic.csv) | [`INV_Nidec_Solargate_Generic.ini`](./Solargate/WebdynSun/INV_Nidec_Solargate_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **GMX600** | [`SEN_Maximet_GMX600_Generic.csv`](./GMX600/WebdynSunPM/SEN_Maximet_GMX600_Generic.csv) | [`SEN_Maximet_GMX600_Generic.ini`](./GMX600/WebdynSun/SEN_Maximet_GMX600_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **GMX600** | `SEN` | `0` | [`SEN_Maximet_GMX600_Generic.csv`](./GMX600/WebdynSunPM/SEN_Maximet_GMX600_Generic.csv) | [`SEN_Maximet_GMX600_Generic.ini`](./GMX600/WebdynSun/SEN_Maximet_GMX600_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

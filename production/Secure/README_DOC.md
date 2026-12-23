@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **Elite_440-** | [`OTH_Secure_Elite_440-_Generic.csv`](./Elite_440-/WebdynSunPM/OTH_Secure_Elite_440-_Generic.csv) | [`OTH_Secure_Elite_440-_Generic.ini`](./Elite_440-/WebdynSun/OTH_Secure_Elite_440-_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **Elite_440-** | `OTH` | `0` | [`OTH_Secure_Elite_440-_Generic.csv`](./Elite_440-/WebdynSunPM/OTH_Secure_Elite_440-_Generic.csv) | [`OTH_Secure_Elite_440-_Generic.ini`](./Elite_440-/WebdynSun/OTH_Secure_Elite_440-_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

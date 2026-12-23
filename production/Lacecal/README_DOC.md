@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **ITR2_0** | [`MET_Lacecal_ITR2_0_Generic.csv`](./ITR2_0/WebdynSunPM/MET_Lacecal_ITR2_0_Generic.csv) | [`MET_Lacecal_ITR2_0_Generic.ini`](./ITR2_0/WebdynSun/MET_Lacecal_ITR2_0_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **ITR2_0** | `MET` | `0` | [`MET_Lacecal_ITR2_0_Generic.csv`](./ITR2_0/WebdynSunPM/MET_Lacecal_ITR2_0_Generic.csv) | [`MET_Lacecal_ITR2_0_Generic.ini`](./ITR2_0/WebdynSun/MET_Lacecal_ITR2_0_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

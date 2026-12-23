@@ -3,7 +3,13 @@
   "manufacturer": "GoodWe",
   "range": "SDT_G2",
   "updated_at": "2026-11-26T09:20:58+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Ver1.6.pdf",
+      "size_bytes": 1295330,
+      "sha256": "162292750f5e1c1bed43b7740bddc2cd2df6c1761a0732b0961cbb3a6ec826e3"
+    }
+  ],
   "files": {
     "WebdynSunPM/INV_GoodWe_SDT_G2_Generic.csv": {
       "file": "WebdynSunPM/INV_GoodWe_SDT_G2_Generic.csv",

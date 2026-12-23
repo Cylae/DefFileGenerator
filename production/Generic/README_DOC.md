@@ -9,9 +9,9 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **Generic** | [`INV_Generic_Generic_Generic.csv`](./Generic/WebdynSunPM/INV_Generic_Generic_Generic.csv) | [`INV_Generic_Generic_Generic.ini`](./Generic/WebdynSun/INV_Generic_Generic_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **modbus_meter** | [`MET_Generic_modbus_meter_Generic.csv`](./modbus_meter/WebdynSunPM/MET_Generic_modbus_meter_Generic.csv) | [`MET_Generic_modbus_meter_Generic.ini`](./modbus_meter/WebdynSun/MET_Generic_modbus_meter_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **One** | [`OTH_Generic_One_Generic.csv`](./One/WebdynSunPM/OTH_Generic_One_Generic.csv) | [`OTH_Generic_One_Generic.ini`](./One/WebdynSun/OTH_Generic_One_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **star** | [`OTH_Generic_star_Generic.csv`](./star/WebdynSunPM/OTH_Generic_star_Generic.csv) | [`OTH_Generic_star_Generic.ini`](./star/WebdynSun/OTH_Generic_star_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **Generic** | `INV` | `0` | [`INV_Generic_Generic_Generic.csv`](./Generic/WebdynSunPM/INV_Generic_Generic_Generic.csv) | [`INV_Generic_Generic_Generic.ini`](./Generic/WebdynSun/INV_Generic_Generic_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **modbus_meter** | `MET` | `0` | [`MET_Generic_modbus_meter_Generic.csv`](./modbus_meter/WebdynSunPM/MET_Generic_modbus_meter_Generic.csv) | [`MET_Generic_modbus_meter_Generic.ini`](./modbus_meter/WebdynSun/MET_Generic_modbus_meter_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **One** | `OTH` | `0` | [`OTH_Generic_One_Generic.csv`](./One/WebdynSunPM/OTH_Generic_One_Generic.csv) | [`OTH_Generic_One_Generic.ini`](./One/WebdynSun/OTH_Generic_One_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **star** | `OTH` | `0` | [`OTH_Generic_star_Generic.csv`](./star/WebdynSunPM/OTH_Generic_star_Generic.csv) | [`OTH_Generic_star_Generic.ini`](./star/WebdynSun/OTH_Generic_star_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

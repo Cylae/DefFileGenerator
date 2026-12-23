@@ -3,7 +3,13 @@
   "manufacturer": "Shelly",
   "range": "Pro_3EM",
   "updated_at": "2026-12-22T11:03:27+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "Shelly_Gen2_Modbus_EM_EM1_Official_Docs.html",
+      "size_bytes": 2546,
+      "sha256": "a7beeaf79754cfd3a74f297d1341faae23c4fed935d55dfec4da51a290354252"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_Shelly_Pro_3EM_Generic.csv": {
       "file": "WebdynSunPM/MET_Shelly_Pro_3EM_Generic.csv",

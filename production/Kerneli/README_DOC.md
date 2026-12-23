@@ -9,7 +9,7 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **Sistemi_ST1** | [`OTH_Kerneli_Sistemi_ST1_Generic.csv`](./Sistemi_ST1/WebdynSunPM/OTH_Kerneli_Sistemi_ST1_Generic.csv) | [`OTH_Kerneli_Sistemi_ST1_Generic.ini`](./Sistemi_ST1/WebdynSun/OTH_Kerneli_Sistemi_ST1_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **Sistemi_ST124-22** | [`INV_Kerneli_Sistemi_ST124-22_Generic.csv`](./Sistemi_ST124-22/WebdynSunPM/INV_Kerneli_Sistemi_ST124-22_Generic.csv) | [`INV_Kerneli_Sistemi_ST124-22_Generic.ini`](./Sistemi_ST124-22/WebdynSun/INV_Kerneli_Sistemi_ST124-22_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **Sistemi_ST1** | `OTH` | `0` | [`OTH_Kerneli_Sistemi_ST1_Generic.csv`](./Sistemi_ST1/WebdynSunPM/OTH_Kerneli_Sistemi_ST1_Generic.csv) | [`OTH_Kerneli_Sistemi_ST1_Generic.ini`](./Sistemi_ST1/WebdynSun/OTH_Kerneli_Sistemi_ST1_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **Sistemi_ST124-22** | `INV` | `0` | [`INV_Kerneli_Sistemi_ST124-22_Generic.csv`](./Sistemi_ST124-22/WebdynSunPM/INV_Kerneli_Sistemi_ST124-22_Generic.csv) | [`INV_Kerneli_Sistemi_ST124-22_Generic.ini`](./Sistemi_ST124-22/WebdynSun/INV_Kerneli_Sistemi_ST124-22_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

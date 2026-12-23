@@ -3,7 +3,13 @@
   "manufacturer": "Solplanet",
   "range": "Ai_Logger",
   "updated_at": "2026-11-26T09:21:02+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "Ailogger modbus TCP user manual V1.2 202404.pdf",
+      "size_bytes": 5963239,
+      "sha256": "40a9ba06b5198685ea443e4fd4e02a0e49dd3b7c37d2836ae7d671bb7725f2b2"
+    }
+  ],
   "files": {
     "WebdynSunPM/INV_Solplanet_Ai_Logger_Generic.csv": {
       "file": "WebdynSunPM/INV_Solplanet_Ai_Logger_Generic.csv",

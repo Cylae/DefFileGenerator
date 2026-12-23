@@ -3,7 +3,13 @@
   "manufacturer": "Eastron",
   "range": "SDM630_Modbus_V2",
   "updated_at": "2026-12-05T11:52:50+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "SDM630-Modbus_Protocol.pdf",
+      "size_bytes": 468774,
+      "sha256": "3d52dbcc452ffc9f3b35950977b9603958dc51ad5cea1a4f77657df6589d0495"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_Eastron_SDM630_Modbus_V2_Generic.csv": {
       "file": "WebdynSunPM/MET_Eastron_SDM630_Modbus_V2_Generic.csv",

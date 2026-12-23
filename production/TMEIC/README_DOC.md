@@ -9,6 +9,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 ---
 
-| Gamme / Modèle | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
-|---|---|---|---|:---:|---|
-| **PVL_L1000E** | [`INV_TMEIC_PVL_L1000E_Generic.csv`](./PVL_L1000E/WebdynSunPM/INV_TMEIC_PVL_L1000E_Generic.csv) | [`INV_TMEIC_PVL_L1000E_Generic.ini`](./PVL_L1000E/WebdynSun/INV_TMEIC_PVL_L1000E_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
+|---|---|:---:|---|---|---|:---:|---|
+| **PVL_L1000E** | `INV` | `0` | [`INV_TMEIC_PVL_L1000E_Generic.csv`](./PVL_L1000E/WebdynSunPM/INV_TMEIC_PVL_L1000E_Generic.csv) | [`INV_TMEIC_PVL_L1000E_Generic.ini`](./PVL_L1000E/WebdynSun/INV_TMEIC_PVL_L1000E_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
