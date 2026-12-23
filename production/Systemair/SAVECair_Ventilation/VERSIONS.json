@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Systemair",
   "range": "SAVECair_Ventilation",
-  "updated_at": "2026-12-23T05:21:05+00:00",
+  "updated_at": "2026-12-23T06:19:50+00:00",
   "sources": [
     {
       "filename": "Systemair_SAVECair_Modbus_Variable_List.pdf",
@@ -18,7 +18,7 @@
       "sha256": "1a005a242d36be46ec9d0b8b84b86ef05837c9916e06a2bb37ff9861c5743c7c",
       "size_bytes": 20284,
       "register_count": 280,
-      "updated_at": "2026-12-23T05:21:05+00:00",
+      "updated_at": "2026-12-23T06:19:50+00:00",
       "sources": [
         "Systemair_SAVECair_Modbus_Variable_List.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "1a005a242d36be46ec9d0b8b84b86ef05837c9916e06a2bb37ff9861c5743c7c",
           "size_bytes": 20284,
           "register_count": 280,
-          "updated_at": "2026-12-23T05:21:05+00:00",
+          "updated_at": "2026-12-23T06:19:50+00:00",
           "sources": [
             "Systemair_SAVECair_Modbus_Variable_List.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "97ea8a9031eaeaf7aeb20345b45fb0dc77aaed5f75664c01d954998e8fd9fa2a",
       "size_bytes": 23275,
       "register_count": 280,
-      "updated_at": "2026-12-23T05:21:05+00:00",
+      "updated_at": "2026-12-23T06:19:50+00:00",
       "sources": [
         "Systemair_SAVECair_Modbus_Variable_List.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "97ea8a9031eaeaf7aeb20345b45fb0dc77aaed5f75664c01d954998e8fd9fa2a",
           "size_bytes": 23275,
           "register_count": 280,
-          "updated_at": "2026-12-23T05:21:05+00:00",
+          "updated_at": "2026-12-23T06:19:50+00:00",
           "sources": [
             "Systemair_SAVECair_Modbus_Variable_List.pdf"
           ]

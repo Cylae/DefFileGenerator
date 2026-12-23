@@ -512,7 +512,7 @@ class IoEvseUpsEngine:
         target_root = output_root or (self.root / "production")
         generated: dict[str, Path] = {}
         gen = Generator()
-        category_map = {"SEN": "Sensor", "COM": "Gateway", "MET": "Meter", "OTH": "Other"}
+        category_map = {"SEN": "Sensor", "COM": "Logger", "MET": "Meter", "OTH": "Other"}
 
         for spec in IO_EVSE_SPECS:
             points = extract_profile_points(self.root, spec)

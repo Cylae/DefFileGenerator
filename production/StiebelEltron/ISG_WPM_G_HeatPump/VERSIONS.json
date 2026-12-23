@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "StiebelEltron",
   "range": "ISG_WPM_G_HeatPump",
-  "updated_at": "2026-12-23T05:21:00+00:00",
+  "updated_at": "2026-12-23T06:19:43+00:00",
   "sources": [
     {
       "filename": "StiebelEltron_ISG_Modbus.pdf",
@@ -18,7 +18,7 @@
       "sha256": "c8b8d7c48e6bdff6e28377e6c604745415e7aa17e30a7d86800e80c166566a61",
       "size_bytes": 9769,
       "register_count": 159,
-      "updated_at": "2026-12-23T05:21:00+00:00",
+      "updated_at": "2026-12-23T06:19:43+00:00",
       "sources": [
         "StiebelEltron_ISG_Modbus.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "c8b8d7c48e6bdff6e28377e6c604745415e7aa17e30a7d86800e80c166566a61",
           "size_bytes": 9769,
           "register_count": 159,
-          "updated_at": "2026-12-23T05:21:00+00:00",
+          "updated_at": "2026-12-23T06:19:43+00:00",
           "sources": [
             "StiebelEltron_ISG_Modbus.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "fda518920f45c747aedddd11ebfc78c10410d09b66ca8c48eed729a3ee77c08b",
       "size_bytes": 10141,
       "register_count": 159,
-      "updated_at": "2026-12-23T05:21:00+00:00",
+      "updated_at": "2026-12-23T06:19:43+00:00",
       "sources": [
         "StiebelEltron_ISG_Modbus.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "fda518920f45c747aedddd11ebfc78c10410d09b66ca8c48eed729a3ee77c08b",
           "size_bytes": 10141,
           "register_count": 159,
-          "updated_at": "2026-12-23T05:21:00+00:00",
+          "updated_at": "2026-12-23T06:19:43+00:00",
           "sources": [
             "StiebelEltron_ISG_Modbus.pdf"
           ]

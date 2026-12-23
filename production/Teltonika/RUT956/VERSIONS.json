@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Teltonika",
   "range": "RUT956",
-  "updated_at": "2026-12-23T05:58:20+00:00",
+  "updated_at": "2026-12-23T06:19:51+00:00",
   "sources": [
     {
       "filename": "Teltonika_RUT956_Monitoring_via_Modbus.html",
@@ -15,20 +15,20 @@
       "file": "WebdynSunPM/COM_Teltonika_RUT956_Generic.csv",
       "target": "WebdynSunPM",
       "version": "1.0.0",
-      "sha256": "e458aa61ab0dc8b15354e7fe1cd64ca1c762ed8da525b3cf1a2b9604be420e94",
-      "size_bytes": 2091,
+      "sha256": "ea344059c55c39ebb763d2686e84b484d38f1e664923230f5ca8d5f4119acfbc",
+      "size_bytes": 2090,
       "register_count": 39,
-      "updated_at": "2026-12-23T05:58:20+00:00",
+      "updated_at": "2026-12-23T06:19:51+00:00",
       "sources": [
         "Teltonika_RUT956_Monitoring_via_Modbus.html"
       ],
       "history": [
         {
           "version": "1.0.0",
-          "sha256": "e458aa61ab0dc8b15354e7fe1cd64ca1c762ed8da525b3cf1a2b9604be420e94",
-          "size_bytes": 2091,
+          "sha256": "ea344059c55c39ebb763d2686e84b484d38f1e664923230f5ca8d5f4119acfbc",
+          "size_bytes": 2090,
           "register_count": 39,
-          "updated_at": "2026-12-23T05:58:20+00:00",
+          "updated_at": "2026-12-23T06:19:51+00:00",
           "sources": [
             "Teltonika_RUT956_Monitoring_via_Modbus.html"
           ]
@@ -42,7 +42,7 @@
       "sha256": "6e3b1a70cbc7cdb2b252079ec5a084fafc1dc7650996183ce95174b038166f72",
       "size_bytes": 2477,
       "register_count": 39,
-      "updated_at": "2026-12-23T05:58:20+00:00",
+      "updated_at": "2026-12-23T06:19:51+00:00",
       "sources": [
         "Teltonika_RUT956_Monitoring_via_Modbus.html"
       ],
@@ -52,7 +52,7 @@
           "sha256": "6e3b1a70cbc7cdb2b252079ec5a084fafc1dc7650996183ce95174b038166f72",
           "size_bytes": 2477,
           "register_count": 39,
-          "updated_at": "2026-12-23T05:58:20+00:00",
+          "updated_at": "2026-12-23T06:19:51+00:00",
           "sources": [
             "Teltonika_RUT956_Monitoring_via_Modbus.html"
           ]

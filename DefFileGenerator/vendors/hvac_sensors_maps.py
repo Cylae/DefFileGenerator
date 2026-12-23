@@ -634,7 +634,7 @@ class HvacSensorsEngine:
                         "Action": "0",
                     }
                 )
-            category_map = {"SEN": "Sensor", "COM": "Gateway", "OTH": "Other"}
+            category_map = {"SEN": "Sensor", "COM": "Logger", "OTH": "Other"}
             cfg = CSVHeaderConfig(
                 manufacturer=spec.vendor,
                 model=spec.range_name,

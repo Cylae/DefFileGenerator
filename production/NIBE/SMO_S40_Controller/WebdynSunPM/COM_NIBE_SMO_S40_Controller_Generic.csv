@@ -1,4 +1,4 @@
-Modbus;Gateway;NIBE;SMO_S40_Controller;;;;;;;
+Modbus;Logger;NIBE;SMO_S40_Controller;;;;;;;
 1;3;18;I16;;Degreeminutes;;0.1;0;;0
 2;3;20;I16;;Degreeminutescooling;;1;0;;0
 3;3;22;U16;;Resetalarm;;1;0;;0

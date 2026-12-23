@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Waveshare",
   "range": "Modbus_RTU_Analog_Input_8CH",
-  "updated_at": "2026-12-23T05:58:20+00:00",
+  "updated_at": "2026-12-23T06:19:51+00:00",
   "sources": [
     {
       "filename": "Waveshare_Modbus_RTU_Analog_Input_8CH.html",
@@ -18,7 +18,7 @@
       "sha256": "ae174bee3dab180b5be41bda3275551f112befd1d27a8bbf4bafce54f6369201",
       "size_bytes": 980,
       "register_count": 19,
-      "updated_at": "2026-12-23T05:58:20+00:00",
+      "updated_at": "2026-12-23T06:19:51+00:00",
       "sources": [
         "Waveshare_Modbus_RTU_Analog_Input_8CH.html"
       ],
@@ -28,7 +28,7 @@
           "sha256": "ae174bee3dab180b5be41bda3275551f112befd1d27a8bbf4bafce54f6369201",
           "size_bytes": 980,
           "register_count": 19,
-          "updated_at": "2026-12-23T05:58:20+00:00",
+          "updated_at": "2026-12-23T06:19:51+00:00",
           "sources": [
             "Waveshare_Modbus_RTU_Analog_Input_8CH.html"
           ]
@@ -42,7 +42,7 @@
       "sha256": "b91e3ba274bf19c6f67b81b6c561e65c89469077b1c57ec33e2cc6b278deb3fd",
       "size_bytes": 1320,
       "register_count": 19,
-      "updated_at": "2026-12-23T05:58:20+00:00",
+      "updated_at": "2026-12-23T06:19:51+00:00",
       "sources": [
         "Waveshare_Modbus_RTU_Analog_Input_8CH.html"
       ],
@@ -52,7 +52,7 @@
           "sha256": "b91e3ba274bf19c6f67b81b6c561e65c89469077b1c57ec33e2cc6b278deb3fd",
           "size_bytes": 1320,
           "register_count": 19,
-          "updated_at": "2026-12-23T05:58:20+00:00",
+          "updated_at": "2026-12-23T06:19:51+00:00",
           "sources": [
             "Waveshare_Modbus_RTU_Analog_Input_8CH.html"
           ]

@@ -4593,7 +4593,7 @@
       "manufacturer": "NIBE",
       "model": "SMO_S40_Controller",
       "registers": 42,
-      "size_bytes": 2061
+      "size_bytes": 2060
     },
     {
       "filename": "OTH_NIBE_F2040_HeatPump_Generic.csv",
@@ -6861,7 +6861,7 @@
       "manufacturer": "Teltonika",
       "model": "RUT241",
       "registers": 19,
-      "size_bytes": 1072
+      "size_bytes": 1071
     },
     {
       "filename": "COM_Teltonika_RUT956_Generic.csv",
@@ -6870,7 +6870,7 @@
       "manufacturer": "Teltonika",
       "model": "RUT956",
       "registers": 39,
-      "size_bytes": 2091
+      "size_bytes": 2090
     },
     {
       "filename": "COM_Teltonika_RUTX11_Generic.csv",
@@ -6888,7 +6888,7 @@
       "manufacturer": "Teltonika",
       "model": "TRB145",
       "registers": 19,
-      "size_bytes": 1072
+      "size_bytes": 1071
     },
     {
       "filename": "SEN_Termasgard_RTM1_Generic.csv",
@@ -12371,7 +12371,7 @@
       "manufacturer": "NIBE",
       "model": "SMO_S40_Controller",
       "registers": 42,
-      "size_bytes": 2061
+      "size_bytes": 2060
     },
     {
       "filename": "OTH_NIBE_F2040_HeatPump_Generic.csv",
@@ -14639,7 +14639,7 @@
       "manufacturer": "Teltonika",
       "model": "RUT241",
       "registers": 19,
-      "size_bytes": 1072
+      "size_bytes": 1071
     },
     {
       "filename": "COM_Teltonika_RUT956_Generic.csv",
@@ -14648,7 +14648,7 @@
       "manufacturer": "Teltonika",
       "model": "RUT956",
       "registers": 39,
-      "size_bytes": 2091
+      "size_bytes": 2090
     },
     {
       "filename": "COM_Teltonika_RUTX11_Generic.csv",
@@ -14666,7 +14666,7 @@
       "manufacturer": "Teltonika",
       "model": "TRB145",
       "registers": 19,
-      "size_bytes": 1072
+      "size_bytes": 1071
     },
     {
       "filename": "SEN_Termasgard_RTM1_Generic.csv",

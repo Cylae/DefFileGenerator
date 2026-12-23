@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Moxa",
   "range": "ioLogik_E1214",
-  "updated_at": "2026-12-23T05:58:27+00:00",
+  "updated_at": "2026-12-23T06:20:03+00:00",
   "sources": [
     {
       "filename": "Moxa_ioLogik_E1200_User_Manual.pdf",
@@ -18,7 +18,7 @@
       "sha256": "a81c20b8845e5439dbfb71d8d9c62bc97e2c4af2473dd7e25ec763037e768df1",
       "size_bytes": 939,
       "register_count": 23,
-      "updated_at": "2026-12-23T05:58:27+00:00",
+      "updated_at": "2026-12-23T06:20:03+00:00",
       "sources": [
         "Moxa_ioLogik_E1200_User_Manual.pdf"
       ],
@@ -28,7 +28,7 @@
           "sha256": "a81c20b8845e5439dbfb71d8d9c62bc97e2c4af2473dd7e25ec763037e768df1",
           "size_bytes": 939,
           "register_count": 23,
-          "updated_at": "2026-12-23T05:58:27+00:00",
+          "updated_at": "2026-12-23T06:20:03+00:00",
           "sources": [
             "Moxa_ioLogik_E1200_User_Manual.pdf"
           ]
@@ -42,7 +42,7 @@
       "sha256": "35f3dfa511565da4c036534fe971f6fd01ca2ac8d246903fe7ad6848ea3992a6",
       "size_bytes": 1758,
       "register_count": 23,
-      "updated_at": "2026-12-23T05:58:27+00:00",
+      "updated_at": "2026-12-23T06:20:03+00:00",
       "sources": [
         "Moxa_ioLogik_E1200_User_Manual.pdf"
       ],
@@ -52,7 +52,7 @@
           "sha256": "35f3dfa511565da4c036534fe971f6fd01ca2ac8d246903fe7ad6848ea3992a6",
           "size_bytes": 1758,
           "register_count": 23,
-          "updated_at": "2026-12-23T05:58:27+00:00",
+          "updated_at": "2026-12-23T06:20:03+00:00",
           "sources": [
             "Moxa_ioLogik_E1200_User_Manual.pdf"
           ]

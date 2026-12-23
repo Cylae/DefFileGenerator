@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Waveshare",
   "range": "Modbus_RTU_Relay_32CH",
-  "updated_at": "2026-12-23T05:58:20+00:00",
+  "updated_at": "2026-12-23T06:19:51+00:00",
   "sources": [
     {
       "filename": "Waveshare_Modbus_RTU_Relay_32CH.html",
@@ -18,7 +18,7 @@
       "sha256": "0c3c4f54f63219fc5fa3bf5ff06f454f54538bd8002b5229d299f6c2837eee09",
       "size_bytes": 1970,
       "register_count": 35,
-      "updated_at": "2026-12-23T05:58:20+00:00",
+      "updated_at": "2026-12-23T06:19:51+00:00",
       "sources": [
         "Waveshare_Modbus_RTU_Relay_32CH.html"
       ],
@@ -28,7 +28,7 @@
           "sha256": "0c3c4f54f63219fc5fa3bf5ff06f454f54538bd8002b5229d299f6c2837eee09",
           "size_bytes": 1970,
           "register_count": 35,
-          "updated_at": "2026-12-23T05:58:20+00:00",
+          "updated_at": "2026-12-23T06:19:51+00:00",
           "sources": [
             "Waveshare_Modbus_RTU_Relay_32CH.html"
           ]
@@ -42,7 +42,7 @@
       "sha256": "cb10bbdada16f0c590beda67fc4ef2facb327089a0a7117cd60242dc370f6eb0",
       "size_bytes": 2318,
       "register_count": 35,
-      "updated_at": "2026-12-23T05:58:20+00:00",
+      "updated_at": "2026-12-23T06:19:51+00:00",
       "sources": [
         "Waveshare_Modbus_RTU_Relay_32CH.html"
       ],
@@ -52,7 +52,7 @@
           "sha256": "cb10bbdada16f0c590beda67fc4ef2facb327089a0a7117cd60242dc370f6eb0",
           "size_bytes": 2318,
           "register_count": 35,
-          "updated_at": "2026-12-23T05:58:20+00:00",
+          "updated_at": "2026-12-23T06:19:51+00:00",
           "sources": [
             "Waveshare_Modbus_RTU_Relay_32CH.html"
           ]

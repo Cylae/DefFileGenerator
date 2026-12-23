@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "go-e",
   "range": "go_eController",
-  "updated_at": "2026-12-23T05:58:40+00:00",
+  "updated_at": "2026-12-23T06:20:12+00:00",
   "sources": [
     {
       "filename": "go-eController_modbus-en.md",
@@ -18,7 +18,7 @@
       "sha256": "32aec7861e3a446e7d5476412a15e00bff229e3c2a58a64146ad16bcd0f6af11",
       "size_bytes": 8442,
       "register_count": 167,
-      "updated_at": "2026-12-23T05:58:40+00:00",
+      "updated_at": "2026-12-23T06:20:12+00:00",
       "sources": [
         "go-eController_modbus-en.md"
       ],
@@ -28,7 +28,7 @@
           "sha256": "32aec7861e3a446e7d5476412a15e00bff229e3c2a58a64146ad16bcd0f6af11",
           "size_bytes": 8442,
           "register_count": 167,
-          "updated_at": "2026-12-23T05:58:40+00:00",
+          "updated_at": "2026-12-23T06:20:12+00:00",
           "sources": [
             "go-eController_modbus-en.md"
           ]
@@ -42,7 +42,7 @@
       "sha256": "a8f3bd0cd69ae1c5d408512cd4cda4e32cb737d1b63a546d0dceac7a647c1123",
       "size_bytes": 8165,
       "register_count": 103,
-      "updated_at": "2026-12-23T05:58:40+00:00",
+      "updated_at": "2026-12-23T06:20:12+00:00",
       "sources": [
         "go-eController_modbus-en.md"
       ],
@@ -52,7 +52,7 @@
           "sha256": "a8f3bd0cd69ae1c5d408512cd4cda4e32cb737d1b63a546d0dceac7a647c1123",
           "size_bytes": 8165,
           "register_count": 103,
-          "updated_at": "2026-12-23T05:58:40+00:00",
+          "updated_at": "2026-12-23T06:20:12+00:00",
           "sources": [
             "go-eController_modbus-en.md"
           ]

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Ingeteam",
   "range": "Rapid_Fusion_EVSE",
-  "updated_at": "2026-12-23T05:58:40+00:00",
+  "updated_at": "2026-12-23T06:20:12+00:00",
   "sources": [
     {
       "filename": "Modbus_Map_Rapid_Fusion_EN.xlsx",
@@ -18,7 +18,7 @@
       "sha256": "2da39a88e33c4bffdf42242a4cc9de8a9ee4cd2b06ae195f5427c4011eb7382e",
       "size_bytes": 3949,
       "register_count": 98,
-      "updated_at": "2026-12-23T05:58:40+00:00",
+      "updated_at": "2026-12-23T06:20:12+00:00",
       "sources": [
         "Modbus_Map_Rapid_Fusion_EN.xlsx"
       ],
@@ -28,7 +28,7 @@
           "sha256": "2da39a88e33c4bffdf42242a4cc9de8a9ee4cd2b06ae195f5427c4011eb7382e",
           "size_bytes": 3949,
           "register_count": 98,
-          "updated_at": "2026-12-23T05:58:40+00:00",
+          "updated_at": "2026-12-23T06:20:12+00:00",
           "sources": [
             "Modbus_Map_Rapid_Fusion_EN.xlsx"
           ]
@@ -42,7 +42,7 @@
       "sha256": "d9861e0178cb7e48608dd7f59ac7f4cd2aae038eee2c4aadec521d6d55901a90",
       "size_bytes": 4299,
       "register_count": 98,
-      "updated_at": "2026-12-23T05:58:40+00:00",
+      "updated_at": "2026-12-23T06:20:12+00:00",
       "sources": [
         "Modbus_Map_Rapid_Fusion_EN.xlsx"
       ],
@@ -52,7 +52,7 @@
           "sha256": "d9861e0178cb7e48608dd7f59ac7f4cd2aae038eee2c4aadec521d6d55901a90",
           "size_bytes": 4299,
           "register_count": 98,
-          "updated_at": "2026-12-23T05:58:40+00:00",
+          "updated_at": "2026-12-23T06:20:12+00:00",
           "sources": [
             "Modbus_Map_Rapid_Fusion_EN.xlsx"
           ]

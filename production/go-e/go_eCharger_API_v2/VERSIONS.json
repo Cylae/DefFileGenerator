@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "go-e",
   "range": "go_eCharger_API_v2",
-  "updated_at": "2026-12-23T05:58:40+00:00",
+  "updated_at": "2026-12-23T06:20:12+00:00",
   "sources": [
     {
       "filename": "go-eCharger_API_v2_modbus-en.md",
@@ -18,7 +18,7 @@
       "sha256": "02e617fff54842a1840a4e6c82a693cd9d321fb7f6149a770f7615807143c17d",
       "size_bytes": 1171,
       "register_count": 32,
-      "updated_at": "2026-12-23T05:58:40+00:00",
+      "updated_at": "2026-12-23T06:20:12+00:00",
       "sources": [
         "go-eCharger_API_v2_modbus-en.md"
       ],
@@ -28,7 +28,7 @@
           "sha256": "02e617fff54842a1840a4e6c82a693cd9d321fb7f6149a770f7615807143c17d",
           "size_bytes": 1171,
           "register_count": 32,
-          "updated_at": "2026-12-23T05:58:40+00:00",
+          "updated_at": "2026-12-23T06:20:12+00:00",
           "sources": [
             "go-eCharger_API_v2_modbus-en.md"
           ]
@@ -42,7 +42,7 @@
       "sha256": "ac119b3c84a3a0d1bce4b873514cfce0e3720ed6142aa326f12a0ba6f97120b2",
       "size_bytes": 1652,
       "register_count": 31,
-      "updated_at": "2026-12-23T05:58:40+00:00",
+      "updated_at": "2026-12-23T06:20:12+00:00",
       "sources": [
         "go-eCharger_API_v2_modbus-en.md"
       ],
@@ -52,7 +52,7 @@
           "sha256": "ac119b3c84a3a0d1bce4b873514cfce0e3720ed6142aa326f12a0ba6f97120b2",
           "size_bytes": 1652,
           "register_count": 31,
-          "updated_at": "2026-12-23T05:58:40+00:00",
+          "updated_at": "2026-12-23T06:20:12+00:00",
           "sources": [
             "go-eCharger_API_v2_modbus-en.md"
           ]

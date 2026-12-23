@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Teltonika",
   "range": "RUT241",
-  "updated_at": "2026-12-23T05:58:20+00:00",
+  "updated_at": "2026-12-23T06:19:51+00:00",
   "sources": [
     {
       "filename": "Teltonika_RUT241_Monitoring_via_Modbus.html",
@@ -15,20 +15,20 @@
       "file": "WebdynSunPM/COM_Teltonika_RUT241_Generic.csv",
       "target": "WebdynSunPM",
       "version": "1.0.0",
-      "sha256": "a3d5143686be1ef3f3af5fef0484b82896023c3d391cf8dab49906e186327fb1",
-      "size_bytes": 1072,
+      "sha256": "ae8ae9003604ff39934da58b6871c8f1a164a2ca87eadc72ec48e246b8a53955",
+      "size_bytes": 1071,
       "register_count": 19,
-      "updated_at": "2026-12-23T05:58:20+00:00",
+      "updated_at": "2026-12-23T06:19:51+00:00",
       "sources": [
         "Teltonika_RUT241_Monitoring_via_Modbus.html"
       ],
       "history": [
         {
           "version": "1.0.0",
-          "sha256": "a3d5143686be1ef3f3af5fef0484b82896023c3d391cf8dab49906e186327fb1",
-          "size_bytes": 1072,
+          "sha256": "ae8ae9003604ff39934da58b6871c8f1a164a2ca87eadc72ec48e246b8a53955",
+          "size_bytes": 1071,
           "register_count": 19,
-          "updated_at": "2026-12-23T05:58:20+00:00",
+          "updated_at": "2026-12-23T06:19:51+00:00",
           "sources": [
             "Teltonika_RUT241_Monitoring_via_Modbus.html"
           ]
@@ -42,7 +42,7 @@
       "sha256": "db2f3a607f6e163bfe7212fd4715d7467d6fa6e17db6678466d82c1fac129b33",
       "size_bytes": 1481,
       "register_count": 19,
-      "updated_at": "2026-12-23T05:58:20+00:00",
+      "updated_at": "2026-12-23T06:19:51+00:00",
       "sources": [
         "Teltonika_RUT241_Monitoring_via_Modbus.html"
       ],
@@ -52,7 +52,7 @@
           "sha256": "db2f3a607f6e163bfe7212fd4715d7467d6fa6e17db6678466d82c1fac129b33",
           "size_bytes": 1481,
           "register_count": 19,
-          "updated_at": "2026-12-23T05:58:20+00:00",
+          "updated_at": "2026-12-23T06:19:51+00:00",
           "sources": [
             "Teltonika_RUT241_Monitoring_via_Modbus.html"
           ]
