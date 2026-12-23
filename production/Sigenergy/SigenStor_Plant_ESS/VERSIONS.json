@@ -3,7 +3,13 @@
   "manufacturer": "Sigenergy",
   "range": "SigenStor_Plant_ESS",
   "updated_at": "2026-12-05T11:52:50+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "Sigenergy_Modbus_Protocol_EN_V2.9.pdf",
+      "size_bytes": 935013,
+      "sha256": "1e4306bcf46735f8432fcec0dae83938fa49107790d02beaf702285961a5d0d8"
+    }
+  ],
   "files": {
     "WebdynSunPM/BAT_Sigenergy_SigenStor_Plant_ESS_Generic.csv": {
       "file": "WebdynSunPM/BAT_Sigenergy_SigenStor_Plant_ESS_Generic.csv",

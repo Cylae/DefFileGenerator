@@ -6,6 +6,7 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 - **Gammes / modèles** : `1`
 - **Définitions WebdynSunPM (`.csv`)** : `1`
 - **Matrice globale** : [`production/SOURCES.md`](../SOURCES.md) · [`production/CATALOG.json`](../CATALOG.json)
+- **Archive des sources** : [`sources/Hager/README_DOC.md`](../../sources/Hager/README_DOC.md)
 
 ---
 

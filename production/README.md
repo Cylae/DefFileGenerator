@@ -195,7 +195,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 
 | Manufacturer | Categories | Indexed Sources | Linked Definitions |
 |---|---|:---:|:---:|
-| **ABB** | Protocol | `16` | `40` |
+| **ABB** | Protocol | `17` | `40` |
 | **Acrel** | Protocol | `1` | `1` |
 | **AdvancedEnergy** | Protocol | `2` | `2` |
 | **AlphaESS** | Protocol | `1` | `0` |
@@ -223,15 +223,19 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **GoodWe** | Protocol | `14` | `20` |
 | **Greenheiss** | Protocol | `2` | `2` |
 | **Growatt** | Protocol | `1` | `1` |
+| **Hager** | Protocol | `1` | `0` |
 | **Huawei** | Protocol | `33` | `36` |
 | **Hukseflux** | Protocol | `4` | `7` |
 | **Hyxi** | Protocol | `2` | `2` |
+| **ICPDAS** | Protocol | `1` | `1` |
 | **Inepro** | Protocol | `3` | `6` |
 | **IngenieurBuro** | Protocol | `7` | `37` |
 | **Ingeteam** | Protocol | `5` | `4` |
 | **Janitza** | Protocol | `7` | `16` |
 | **Jema** | Protocol | `2` | `2` |
+| **KEBA** | Protocol | `1` | `1` |
 | **Kaco** | Protocol | `6` | `12` |
+| **Kamstrup** | Protocol | `1` | `0` |
 | **Kehua** | Protocol | `8` | `17` |
 | **KippZonen** | Protocol | `9` | `26` |
 | **Kostal** | Protocol | `7` | `13` |
@@ -243,6 +247,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Lufft** | Protocol | `2` | `13` |
 | **MarsRenewable** | Protocol | `1` | `1` |
 | **MeierNT** | Protocol | `1` | `2` |
+| **MitsubishiElectric** | Protocol | `1` | `0` |
 | **Moxa** | Protocol | `1` | `1` |
 | **NIBE** | Protocol | `1` | `3` |
 | **ORNO** | Protocol | `1` | `0` |
@@ -259,11 +264,12 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Shelly** | Protocol | `4` | `2` |
 | **Siel** | Protocol | `1` | `2` |
 | **Siemens** | Protocol | `4` | `6` |
+| **Sigenergy** | Protocol | `1` | `1` |
 | **Sinapsi** | Protocol | `1` | `1` |
 | **Smappee** | Protocol | `1` | `1` |
 | **Socomec** | Protocol | `28` | `88` |
 | **SofarSolar** | Protocol | `9` | `57` |
-| **SolaX** | Protocol | `3` | `4` |
+| **SolaX** | Protocol | `4` | `5` |
 | **SolarEdge** | Protocol | `3` | `6` |
 | **Solis** | Protocol | `5` | `7` |
 | **Solplanet** | Protocol, Telemetry | `11` | `4` |
@@ -281,4 +287,4 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **X7** | Protocol | `1` | `1` |
 | **YaskawaSolectria** | Protocol | `1` | `1` |
 | **Zigor** | Protocol | `3` | `4` |
-| **go-e** | Protocol | `1` | `0` |
+| **go-e** | Protocol | `2` | `0` |

@@ -3,7 +3,13 @@
   "manufacturer": "SolaX",
   "range": "X1-X3",
   "updated_at": "2026-11-27T12:59:49+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf",
+      "size_bytes": 4073761,
+      "sha256": "f5f778d3e1c05569d0d2619f5be0bf2d9011bdef40e868d1da67c537caee3d1c"
+    }
+  ],
   "files": {
     "WebdynSunPM/INV_SolaX_X1-X3_Generic.csv": {
       "file": "WebdynSunPM/INV_SolaX_X1-X3_Generic.csv",

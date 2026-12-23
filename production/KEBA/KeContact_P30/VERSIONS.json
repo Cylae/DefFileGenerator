@@ -3,7 +3,13 @@
   "manufacturer": "KEBA",
   "range": "KeContact_P30",
   "updated_at": "2026-12-05T11:52:50+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "KEBA_KeContact_P30_Modbus_Guide.pdf",
+      "size_bytes": 754773,
+      "sha256": "b54ff1dd2036d69b28cf418eb2e640c67c449af97c35e07a0e5f852b10d7f686"
+    }
+  ],
   "files": {
     "WebdynSunPM/OTH_KEBA_KeContact_P30_Generic.csv": {
       "file": "WebdynSunPM/OTH_KEBA_KeContact_P30_Generic.csv",

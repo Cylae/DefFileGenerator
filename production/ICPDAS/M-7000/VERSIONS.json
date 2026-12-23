@@ -3,7 +3,13 @@
   "manufacturer": "ICPDAS",
   "range": "M-7000",
   "updated_at": "2026-12-05T11:45:20+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "ICPDAS_M7000_Modbus_DIO_Manual.pdf",
+      "size_bytes": 500468,
+      "sha256": "1890243e678ba400ae656ab7612342ecf8572b35eb1abeeb8f7f4246a2f2fd85"
+    }
+  ],
   "files": {
     "WebdynSunPM/OTH_ICPDAS_M-7000_Generic.csv": {
       "file": "WebdynSunPM/OTH_ICPDAS_M-7000_Generic.csv",

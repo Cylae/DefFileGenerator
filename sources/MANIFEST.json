@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T05:27:10.541248+00:00",
-  "total_documents": 419,
-  "total_manufacturers": 87,
+  "last_updated": "2026-12-23T05:31:08.089638+00:00",
+  "total_documents": 428,
+  "total_manufacturers": 93,
   "documents": [
     {
       "document_id": "SRC-ABB-001",
@@ -35,6 +35,31 @@
       "document_id": "SRC-ABB-002",
       "manufacturer": "ABB",
       "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "ABB_ACS580_Firmware_Manual",
+      "title": "ABB ACS580 Firmware Manual",
+      "filename": "ABB_ACS580_Firmware_Manual.pdf",
+      "relative_path": "sources/ABB/ABB_ACS580_Firmware_Manual.pdf",
+      "file_format": "PDF",
+      "size_bytes": 11199645,
+      "sha256": "8d1b3a25cac85e7d03b181e1490c0533ee5312633781c1b52d728a76459487b6",
+      "protocol_details": {
+        "baud_rate": "9600, 19200 bps",
+        "data_format": "8 data bits, None/Even parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP / SunSpec (FC 03, 04, 06, 16)",
+        "address_base": "0-based and SunSpec 40001+ offset",
+        "word_order": "Big-Endian / SunSpec Float32"
+      },
+      "models_covered": [
+        "ABB ACS580 Firmware Manual"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
+    },
+    {
+      "document_id": "SRC-ABB-003",
+      "manufacturer": "ABB",
+      "category": "Protocol",
       "document_role": "sunspec_pics",
       "range_or_family": "ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS",
       "title": "ABB TRIO 50.0 TM OUTD SunSpec RTU PICS",
@@ -57,10 +82,10 @@
         "INV_ABB_TRIO_50_Generic.csv",
         "INV_ABB_TRIO_50_SunSpec.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-ABB-003",
+      "document_id": "SRC-ABB-004",
       "manufacturer": "ABB",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -84,10 +109,10 @@
       "definitions_generated": [
         "OTH_ABB_Terra_AC_Charger_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-ABB-004",
+      "document_id": "SRC-ABB-005",
       "manufacturer": "ABB",
       "category": "Protocol",
       "document_role": "datasheet_reference",
@@ -109,10 +134,10 @@
         "FIMER VSN800 Quick Installation Guide EN RevD"
       ],
       "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-ABB-005",
+      "document_id": "SRC-ABB-006",
       "manufacturer": "ABB",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -136,10 +161,10 @@
       "definitions_generated": [
         "MET_ABB_M4M_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-ABB-006",
+      "document_id": "SRC-ABB-007",
       "manufacturer": "ABB",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -163,10 +188,10 @@
       "definitions_generated": [
         "MET_ABB_M4M_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-ABB-007",
+      "document_id": "SRC-ABB-008",
       "manufacturer": "ABB",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -190,10 +215,10 @@
       "definitions_generated": [
         "MET_ABB_B21_B23_B24_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-ABB-008",
+      "document_id": "SRC-ABB-009",
       "manufacturer": "ABB",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -217,10 +242,10 @@
       "definitions_generated": [
         "INV_ABB_TRIO_50_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-ABB-009",
+      "document_id": "SRC-ABB-010",
       "manufacturer": "ABB",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -244,10 +269,10 @@
       "definitions_generated": [
         "INV_ABB_TRIO_50_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-ABB-010",
+      "document_id": "SRC-ABB-011",
       "manufacturer": "ABB",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -271,10 +296,10 @@
       "definitions_generated": [
         "INV_ABB_PVS800_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-ABB-011",
+      "document_id": "SRC-ABB-012",
       "manufacturer": "ABB",
       "category": "Protocol",
       "document_role": "sunspec_pics",
@@ -305,10 +330,10 @@
         "INV_ABB_PVS_100_Generic.csv",
         "OTH_ABB_SunSpec_PVS_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-ABB-012",
+      "document_id": "SRC-ABB-013",
       "manufacturer": "ABB",
       "category": "Protocol",
       "document_role": "sunspec_pics",
@@ -338,10 +363,10 @@
         "INV_ABB_SunSpec_Controls.csv",
         "OTH_ABB_SunSpec_PVS_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-ABB-013",
+      "document_id": "SRC-ABB-014",
       "manufacturer": "ABB",
       "category": "Protocol",
       "document_role": "sunspec_pics",
@@ -370,10 +395,10 @@
         "INV_ABB_PVS_175_SunSpec.csv",
         "OTH_ABB_SunSpec_PVS_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-ABB-014",
+      "document_id": "SRC-ABB-015",
       "manufacturer": "ABB",
       "category": "Protocol",
       "document_role": "sunspec_pics",
@@ -403,10 +428,10 @@
         "INV_ABB_PVS_50_60_SunSpec.csv",
         "OTH_ABB_SunSpec_PVS_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-ABB-015",
+      "document_id": "SRC-ABB-016",
       "manufacturer": "ABB",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -431,10 +456,10 @@
         "INV_ABB_Modbus_Ultra_Generic.csv",
         "INV_ABB_Ultra_Inverter_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-ABB-016",
+      "document_id": "SRC-ABB-017",
       "manufacturer": "ABB",
       "category": "Protocol",
       "document_role": "datasheet_reference",
@@ -456,7 +481,7 @@
         "VSN700 Data Logger Product Manual EN"
       ],
       "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
       "document_id": "SRC-ACR-001",
@@ -3753,6 +3778,31 @@
       "indexed_at": "2026-12-23T05:27:10.541248+00:00"
     },
     {
+      "document_id": "SRC-HAG-001",
+      "manufacturer": "Hager",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Hager_Modbus_Table_Summary",
+      "title": "Hager Modbus Table Summary",
+      "filename": "Hager_Modbus_Table_Summary.pdf",
+      "relative_path": "sources/Hager/Hager_Modbus_Table_Summary.pdf",
+      "file_format": "PDF",
+      "size_bytes": 856177,
+      "sha256": "28bb221edf8be0e19d9c9a86116c9bc67cea9b3047d323108013e1e61b5b4c48",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Hager Modbus Table Summary"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
+    },
+    {
       "document_id": "SRC-HUA-001",
       "manufacturer": "Huawei",
       "category": "Protocol",
@@ -4806,6 +4856,33 @@
       "indexed_at": "2026-12-23T05:27:10.541248+00:00"
     },
     {
+      "document_id": "SRC-ICP-001",
+      "manufacturer": "ICPDAS",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "ICPDAS_M7000_Modbus_DIO_Manual",
+      "title": "ICPDAS M7000 Modbus DIO Manual",
+      "filename": "ICPDAS_M7000_Modbus_DIO_Manual.pdf",
+      "relative_path": "sources/ICPDAS/ICPDAS_M7000_Modbus_DIO_Manual.pdf",
+      "file_format": "PDF",
+      "size_bytes": 500468,
+      "sha256": "1890243e678ba400ae656ab7612342ecf8572b35eb1abeeb8f7f4246a2f2fd85",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "ICPDAS M7000 Modbus DIO Manual"
+      ],
+      "definitions_generated": [
+        "OTH_ICPDAS_M-7000_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
+    },
+    {
       "document_id": "SRC-INE-001",
       "manufacturer": "Inepro",
       "category": "Protocol",
@@ -5494,6 +5571,33 @@
       "indexed_at": "2026-12-23T05:27:10.541248+00:00"
     },
     {
+      "document_id": "SRC-KEB-001",
+      "manufacturer": "KEBA",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "KEBA_KeContact_P30_Modbus_Guide",
+      "title": "KEBA KeContact P30 Modbus Guide",
+      "filename": "KEBA_KeContact_P30_Modbus_Guide.pdf",
+      "relative_path": "sources/KEBA/KEBA_KeContact_P30_Modbus_Guide.pdf",
+      "file_format": "PDF",
+      "size_bytes": 754773,
+      "sha256": "b54ff1dd2036d69b28cf418eb2e640c67c449af97c35e07a0e5f852b10d7f686",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "KEBA KeContact P30 Modbus Guide"
+      ],
+      "definitions_generated": [
+        "OTH_KEBA_KeContact_P30_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
+    },
+    {
       "document_id": "SRC-KAC-001",
       "manufacturer": "Kaco",
       "category": "Protocol",
@@ -5659,6 +5763,31 @@
         "INV_Kaco_sunspec_information_Generic.csv"
       ],
       "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+    },
+    {
+      "document_id": "SRC-KAM-001",
+      "manufacturer": "Kamstrup",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Kamstrup_MULTICAL_Modbus_Datagrams",
+      "title": "Kamstrup MULTICAL Modbus Datagrams",
+      "filename": "Kamstrup_MULTICAL_Modbus_Datagrams.pdf",
+      "relative_path": "sources/Kamstrup/Kamstrup_MULTICAL_Modbus_Datagrams.pdf",
+      "file_format": "PDF",
+      "size_bytes": 3146066,
+      "sha256": "cae0674c5e956f737b7dac266a223a957a5ad4e09688630b50243d1e27ca400d",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Kamstrup MULTICAL Modbus Datagrams"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
       "document_id": "SRC-KEH-001",
@@ -7009,6 +7138,31 @@
         "SEN_MeierNT_MEIER_ADL-SR_Generic.csv"
       ],
       "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+    },
+    {
+      "document_id": "SRC-MIT-001",
+      "manufacturer": "MitsubishiElectric",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Mitsubishi_FR_E800_Communication_Manual",
+      "title": "Mitsubishi FR E800 Communication Manual",
+      "filename": "Mitsubishi_FR_E800_Communication_Manual.pdf",
+      "relative_path": "sources/MitsubishiElectric/Mitsubishi_FR_E800_Communication_Manual.pdf",
+      "file_format": "PDF",
+      "size_bytes": 5220123,
+      "sha256": "b36cc84b3913680fb43094e6b486c3439f826f985177c711f9fa84265a23b8a5",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Mitsubishi FR E800 Communication Manual"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
       "document_id": "SRC-MOX-001",
@@ -8833,6 +8987,33 @@
       "indexed_at": "2026-12-23T05:27:10.541248+00:00"
     },
     {
+      "document_id": "SRC-SIG-001",
+      "manufacturer": "Sigenergy",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Sigenergy_Modbus_Protocol_EN_V2.9",
+      "title": "Sigenergy Modbus Protocol EN V2.9",
+      "filename": "Sigenergy_Modbus_Protocol_EN_V2.9.pdf",
+      "relative_path": "sources/Sigenergy/Sigenergy_Modbus_Protocol_EN_V2.9.pdf",
+      "file_format": "PDF",
+      "size_bytes": 935013,
+      "sha256": "1e4306bcf46735f8432fcec0dae83938fa49107790d02beaf702285961a5d0d8",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Sigenergy Modbus Protocol EN V2.9"
+      ],
+      "definitions_generated": [
+        "BAT_Sigenergy_SigenStor_Plant_ESS_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
+    },
+    {
       "document_id": "SRC-SIN-001",
       "manufacturer": "Sinapsi",
       "category": "Protocol",
@@ -10025,6 +10206,33 @@
       "manufacturer": "SolaX",
       "category": "Protocol",
       "document_role": "primary_spec",
+      "range_or_family": "SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36",
+      "title": "SolaX Hybrid X1X3 G4 ModbusTCPRTU V3.36",
+      "filename": "SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf",
+      "relative_path": "sources/SolaX/SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf",
+      "file_format": "PDF",
+      "size_bytes": 4073761,
+      "sha256": "f5f778d3e1c05569d0d2619f5be0bf2d9011bdef40e868d1da67c537caee3d1c",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SolaX Hybrid X1X3 G4 ModbusTCPRTU V3.36"
+      ],
+      "definitions_generated": [
+        "INV_SolaX_X1-X3_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
+    },
+    {
+      "document_id": "SRC-SOL-003",
+      "manufacturer": "SolaX",
+      "category": "Protocol",
+      "document_role": "primary_spec",
       "range_or_family": "Solax MIC-G2 & PRO-G2 three phase inverter Modbus-RTU comms protocol V2.9",
       "title": "Solax MIC G2 & PRO G2 three phase inverter Modbus RTU comms protocol V2.9",
       "filename": "Solax MIC-G2 & PRO-G2 three phase inverter Modbus-RTU comms protocol V2.9.pdf",
@@ -10046,10 +10254,10 @@
         "INV_SolaX_EMS1000-PRO_Generic.csv",
         "INV_SolaX_MICG2-PROG2_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-003",
+      "document_id": "SRC-SOL-004",
       "manufacturer": "SolaX",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -10073,10 +10281,10 @@
       "definitions_generated": [
         "INV_SolaX_FORTH-MEGA_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-004",
+      "document_id": "SRC-SOL-005",
       "manufacturer": "SolarEdge",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -10102,10 +10310,10 @@
         "INV_SolarEdge_EnhancedPowerControlBlock_Generic.csv",
         "INV_SolarEdge_EnhancedPowerControl_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-005",
+      "document_id": "SRC-SOL-006",
       "manufacturer": "SolarEdge",
       "category": "Protocol",
       "document_role": "datasheet_reference",
@@ -10129,10 +10337,10 @@
       "definitions_generated": [
         "MET_SolarEdge_SE-MTR-3Y-400V-A_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-006",
+      "document_id": "SRC-SOL-007",
       "manufacturer": "SolarEdge",
       "category": "Protocol",
       "document_role": "sunspec_pics",
@@ -10157,10 +10365,10 @@
         "INV_SolarEdge_SE33.3K_SunSpec_Generic.csv",
         "INV_SolarEdge_STEPGUIDEL_SunSpec_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-007",
+      "document_id": "SRC-SOL-008",
       "manufacturer": "Solis",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -10185,10 +10393,10 @@
         "INV_Solis_GENERIC_GridTied_Generic.csv",
         "INV_Solis_Inverter_Standard_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-008",
+      "document_id": "SRC-SOL-009",
       "manufacturer": "Solis",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -10210,10 +10418,10 @@
         "RS485 Solis HybridInverters"
       ],
       "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-009",
+      "document_id": "SRC-SOL-010",
       "manufacturer": "Solis",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -10237,10 +10445,10 @@
       "definitions_generated": [
         "INV_Solis_GENERIC_GridTied_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-010",
+      "document_id": "SRC-SOL-011",
       "manufacturer": "Solis",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -10265,10 +10473,10 @@
         "INV_Solis_GENERIC_GridTied_Generic.csv",
         "INV_Solis_Solis_25_66K_Controls.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-011",
+      "document_id": "SRC-SOL-012",
       "manufacturer": "Solis",
       "category": "Protocol",
       "document_role": "sunspec_pics",
@@ -10293,10 +10501,10 @@
         "INV_Solis_Solis_25_66K_Controls.csv",
         "INV_Solis_Solis_25_66K_SunSpec.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-012",
+      "document_id": "SRC-SOL-013",
       "manufacturer": "Solplanet",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -10320,10 +10528,10 @@
       "definitions_generated": [
         "OTH_Solplanet_AISWEIModbusProtocol_-_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-013",
+      "document_id": "SRC-SOL-014",
       "manufacturer": "Solplanet",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -10347,10 +10555,10 @@
       "definitions_generated": [
         "INV_Solplanet_Ai_Logger_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-014",
+      "document_id": "SRC-SOL-015",
       "manufacturer": "Solplanet",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -10374,10 +10582,10 @@
       "definitions_generated": [
         "INV_Solplanet_ASW_Series_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-015",
+      "document_id": "SRC-SOL-016",
       "manufacturer": "Solplanet",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -10401,10 +10609,10 @@
       "definitions_generated": [
         "INV_Solplanet_ASW_Series_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-016",
+      "document_id": "SRC-SOL-017",
       "manufacturer": "Solplanet",
       "category": "Telemetry",
       "document_role": "telemetry",
@@ -10426,10 +10634,10 @@
         "telemetry"
       ],
       "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-017",
+      "document_id": "SRC-SOL-018",
       "manufacturer": "Solplanet",
       "category": "Telemetry",
       "document_role": "telemetry",
@@ -10451,10 +10659,10 @@
         "telemetry"
       ],
       "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-018",
+      "document_id": "SRC-SOL-019",
       "manufacturer": "Solplanet",
       "category": "Telemetry",
       "document_role": "telemetry",
@@ -10476,10 +10684,10 @@
         "telemetry"
       ],
       "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-019",
+      "document_id": "SRC-SOL-020",
       "manufacturer": "Solplanet",
       "category": "Telemetry",
       "document_role": "telemetry",
@@ -10501,10 +10709,10 @@
         "telemetry"
       ],
       "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-020",
+      "document_id": "SRC-SOL-021",
       "manufacturer": "Solplanet",
       "category": "Telemetry",
       "document_role": "telemetry",
@@ -10526,10 +10734,10 @@
         "telemetry"
       ],
       "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-021",
+      "document_id": "SRC-SOL-022",
       "manufacturer": "Solplanet",
       "category": "Telemetry",
       "document_role": "telemetry",
@@ -10551,10 +10759,10 @@
         "telemetry"
       ],
       "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
-      "document_id": "SRC-SOL-022",
+      "document_id": "SRC-SOL-023",
       "manufacturer": "Solplanet",
       "category": "Telemetry",
       "document_role": "telemetry",
@@ -10576,7 +10784,7 @@
         "telemetry"
       ],
       "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     },
     {
       "document_id": "SRC-STI-001",
@@ -11708,6 +11916,31 @@
       ],
       "definitions_generated": [],
       "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+    },
+    {
+      "document_id": "SRC-GO--002",
+      "manufacturer": "go-e",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "go-eController_modbus-en",
+      "title": "go eController modbus en",
+      "filename": "go-eController_modbus-en.md",
+      "relative_path": "sources/go-e/go-eController_modbus-en.md",
+      "file_format": "MD",
+      "size_bytes": 32219,
+      "sha256": "291a66cdf785961525236903d4b26f7c7d6165d45a8033c55be9b9af7ce3f1ea",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "go-eController modbus-en"
+      ],
+      "definitions_generated": [],
+      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
     }
   ]
 }
