@@ -50,7 +50,12 @@ def test_argeno_smart_meter_sensor_and_string_profiles(maps):
 
     sensor = maps["IG_Sensor_Card_SunSpec"]
     assert sensor["M302_GHI"].unit == "W / m2"
+    assert sensor["M302_GHI"].tag == "GHI"
+    assert sensor["M303_TmpBOM"].coef_a == "0.100000"
+    assert sensor["M303_TmpBOM"].tag == "TEMP_MOD"
     assert sensor["M307_TmpAmb"].coef_a == "0.100000"
+    assert sensor["M307_TmpAmb"].tag == "TEMP_AMB"
+    assert sensor["M307_WndSpd"].tag == "WIND_SPEED"
 
     string_ctrl = maps["IG_String_Control_SunSpec"]
     assert string_ctrl["M403_InDCA_1"].coef_a == "0.001000"

@@ -22,7 +22,7 @@ Contains **779 definition files** (`WebdynSunPM/*.csv`), **779 `.ini` companions
 | `INV_` | Inverter | 360 | 102,206 | 12,748 |
 | `MET_` | Meter | 168 | 26,387 | 2,935 |
 | `OTH_` | Other / IO | 123 | 36,833 | 2,406 |
-| `SEN_` | Sensor | 71 | 1,825 | 185 |
+| `SEN_` | Sensor | 71 | 1,825 | 189 |
 
 ## Manufacturers Inventory
 
@@ -71,7 +71,7 @@ Contains **779 definition files** (`WebdynSunPM/*.csv`), **779 `.ini` companions
 | [`Enerfox`](./Enerfox/) | 1 | 1 | 1 | 64 | 24 |
 | [`Finder`](./Finder/) | 2 | 2 | 2 | 42 | 30 |
 | [`FoxESS`](./FoxESS/) | 9 | 9 | 9 | 4,353 | 1,544 |
-| [`Fronius`](./Fronius/) | 39 | 39 | 39 | 6,396 | 848 |
+| [`Fronius`](./Fronius/) | 39 | 39 | 39 | 6,396 | 852 |
 | [`Gamesa`](./Gamesa/) | 1 | 1 | 1 | 17 | 0 |
 | [`Generic`](./Generic/) | 4 | 4 | 4 | 189 | 51 |
 | [`GoodWe`](./GoodWe/) | 22 | 22 | 22 | 2,878 | 986 |

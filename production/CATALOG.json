@@ -2061,7 +2061,7 @@
       "manufacturer": "Fronius",
       "model": "IG_Sensor_Card_SunSpec",
       "registers": 19,
-      "size_bytes": 1039
+      "size_bytes": 1068
     },
     {
       "filename": "INV_Gamesa_Inverter100KW_Generic.csv",
@@ -9074,7 +9074,7 @@
       "manufacturer": "Fronius",
       "model": "IG_Sensor_Card_SunSpec",
       "registers": 19,
-      "size_bytes": 1039
+      "size_bytes": 1068
     },
     {
       "filename": "INV_Gamesa_Inverter100KW_Generic.csv",

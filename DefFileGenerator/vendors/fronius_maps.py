@@ -146,7 +146,7 @@ def _read_map(path: Path, digest: str) -> list[_Point]:
                     name,
                     kind.casefold() if isinstance(kind, str) else kind,
                     unit or "",
-                    sf or "",
+                    str(sf) if sf is not None else "",
                     str(value) if value is not None else "",
                 )
             )
@@ -355,20 +355,22 @@ def _accessory_models(
     # 2. IG Sensor Card (1, 302, 303, 307)
     sensor_fn = "IG_Sensor_Card_Register_Map_Float_and_Int&SF_v1.0.xlsx"
     sensor_pts = _read_map(source / "Fronius" / sensor_fn, hashes[f"sources/Fronius/{sensor_fn}"])
-    sensor_scales = {
-        "302": {"Irr": "1.000000"},
-        "303": {"Tmp": "0.100000"},
-        "307": {"TmpAmb": "0.100000", "Hum": "1.000000", "WndSpd": "1.000000"},
+    sensor_tags = {
+        "GHI": "GHI",
+        "TmpBOM": "TEMP_MOD",
+        "TmpAmb": "TEMP_AMB",
+        "WndSpd": "WIND_SPEED",
     }
     sensor_regs: list[ModbusRegisterDef] = []
     for p in sensor_pts:
         if p.block == "0xFFFF":
             continue
         label = "SunS" if p.block == "SunS" else f"M{p.block}_{p.name}"
-        factor = sensor_scales.get(p.block, {}).get(p.name, "1.000000")
-        _append_reg(
-            sensor_regs, p.address, p.words, p.kind, label, _TAGS.get(p.name, ""), factor, p.unit
+        factor = (
+            _coefficient(p.scale) if p.scale in {"-3", "-2", "-1", "0", "1", "2"} else "1.000000"
         )
+        tag = sensor_tags.get(p.name, _TAGS.get(p.name, ""))
+        _append_reg(sensor_regs, p.address, p.words, p.kind, label, tag, factor, p.unit)
     models["IG_Sensor_Card_SunSpec"] = (
         "Sensor",
         "SEN_Fronius_IG_Sensor_Card_SunSpec.csv",

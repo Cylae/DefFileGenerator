@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Fronius",
   "range": "IG_Sensor_Card_SunSpec",
-  "updated_at": "2026-12-23T04:52:04+00:00",
+  "updated_at": "2026-12-23T04:54:37+00:00",
   "sources": [
     {
       "filename": "IG_Sensor_Card_Register_Map_Float_and_Int&SF_v1.0.xlsx",
@@ -14,11 +14,11 @@
     "WebdynSunPM/SEN_Fronius_IG_Sensor_Card_SunSpec.csv": {
       "file": "WebdynSunPM/SEN_Fronius_IG_Sensor_Card_SunSpec.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "048bbd6e0253fd0fdd375d701678438b305122fedfa888b669df57ab15cfc2aa",
-      "size_bytes": 1039,
+      "version": "1.0.1",
+      "sha256": "aa39fb2ae2ff97f8c768b565608741e2d985aacfd647fc5395f432f831b76467",
+      "size_bytes": 1068,
       "register_count": 19,
-      "updated_at": "2026-12-23T04:52:04+00:00",
+      "updated_at": "2026-12-23T04:54:37+00:00",
       "sources": [
         "IG_Sensor_Card_Register_Map_Float_and_Int&SF_v1.0.xlsx"
       ],
@@ -32,17 +32,27 @@
           "sources": [
             "IG_Sensor_Card_Register_Map_Float_and_Int&SF_v1.0.xlsx"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "aa39fb2ae2ff97f8c768b565608741e2d985aacfd647fc5395f432f831b76467",
+          "size_bytes": 1068,
+          "register_count": 19,
+          "updated_at": "2026-12-23T04:54:37+00:00",
+          "sources": [
+            "IG_Sensor_Card_Register_Map_Float_and_Int&SF_v1.0.xlsx"
+          ]
         }
       ]
     },
     "WebdynSun/SEN_Fronius_IG_Sensor_Card_SunSpec.ini": {
       "file": "WebdynSun/SEN_Fronius_IG_Sensor_Card_SunSpec.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "eea28f570d3420bb653a6c1f7185a75240aa941fb6dd53b3cabf36562c32e57c",
-      "size_bytes": 1163,
+      "version": "1.0.1",
+      "sha256": "68e0d605697a1dc25b84c4f6a99921a490e017fde72e4215335e80171f7c5cea",
+      "size_bytes": 1165,
       "register_count": 19,
-      "updated_at": "2026-12-23T04:52:04+00:00",
+      "updated_at": "2026-12-23T04:54:37+00:00",
       "sources": [
         "IG_Sensor_Card_Register_Map_Float_and_Int&SF_v1.0.xlsx"
       ],
@@ -53,6 +63,16 @@
           "size_bytes": 1163,
           "register_count": 19,
           "updated_at": "2026-12-23T04:52:04+00:00",
+          "sources": [
+            "IG_Sensor_Card_Register_Map_Float_and_Int&SF_v1.0.xlsx"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "68e0d605697a1dc25b84c4f6a99921a490e017fde72e4215335e80171f7c5cea",
+          "size_bytes": 1165,
+          "register_count": 19,
+          "updated_at": "2026-12-23T04:54:37+00:00",
           "sources": [
             "IG_Sensor_Card_Register_Map_Float_and_Int&SF_v1.0.xlsx"
           ]
