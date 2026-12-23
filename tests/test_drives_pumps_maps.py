@@ -17,22 +17,35 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 def test_drives_pumps_anchor_registers_match_primary_sources() -> None:
     by_key = {f"{s.vendor}/{s.range_name}": s for s in DRIVE_SPECS}
 
-    dan_pts = {(p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["Danfoss/VLT_FC_Series"])}
+    dan_pts = {
+        (p.fc, p.address): p
+        for p in extract_profile_points(REPO_ROOT, by_key["Danfoss/VLT_FC_Series"])
+    }
     assert dan_pts[(3, 2810)].dtype == "U16"
     assert dan_pts[(3, 16139)].dtype == "U32"
 
-    abb_pts = {(p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["ABB/ACS580_Drive"])}
+    abb_pts = {
+        (p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["ABB/ACS580_Drive"])
+    }
     assert abb_pts[(3, 0)].dtype == "U16"
     assert abb_pts[(3, 3)].dtype == "U16"
 
-    mits_pts = {(p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["MitsubishiElectric/FR_E800_VFD"])}
+    mits_pts = {
+        (p.fc, p.address): p
+        for p in extract_profile_points(REPO_ROOT, by_key["MitsubishiElectric/FR_E800_VFD"])
+    }
     assert mits_pts[(3, 200)].gain == 0.01
 
-    save_pts = {(p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["Systemair/SAVE_Classic_Ventilation"])}
+    save_pts = {
+        (p.fc, p.address): p
+        for p in extract_profile_points(REPO_ROOT, by_key["Systemair/SAVE_Classic_Ventilation"])
+    }
     assert len(save_pts) >= 120
     assert (4, 12111) in save_pts
 
-    chint_pts = {(p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["Chint/CPS_50_60K"])}
+    chint_pts = {
+        (p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["Chint/CPS_50_60K"])
+    }
     assert len(chint_pts) >= 40
 
 

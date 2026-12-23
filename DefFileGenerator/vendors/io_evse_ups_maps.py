@@ -51,25 +51,147 @@ class IoProfileSpec(NamedTuple):
 
 
 IO_EVSE_SPECS: tuple[IoProfileSpec, ...] = (
-    IoProfileSpec("Waveshare", "Modbus_RTU_Relay_8CH", "OTH", "sources/Waveshare/Waveshare_Modbus_RTU_Relay.html", "Waveshare 8-CH Modbus RTU Relay Module"),
-    IoProfileSpec("Waveshare", "Modbus_RTU_Analog_Input_8CH", "SEN", "sources/Waveshare/Waveshare_Modbus_RTU_Analog_Input_8CH.html", "Waveshare 8-CH Modbus RTU Analog Input Module"),
-    IoProfileSpec("Waveshare", "Modbus_RTU_IO_8CH", "OTH", "sources/Waveshare/Waveshare_Modbus_RTU_IO_8CH.html", "Waveshare 8-CH Modbus RTU Digital I/O Module"),
-    IoProfileSpec("Waveshare", "Modbus_RTU_Relay_16CH", "OTH", "sources/Waveshare/Waveshare_Modbus_RTU_Relay_16CH.html", "Waveshare 16-CH Modbus RTU Relay Module"),
-    IoProfileSpec("Waveshare", "Modbus_RTU_Relay_32CH", "OTH", "sources/Waveshare/Waveshare_Modbus_RTU_Relay_32CH.html", "Waveshare 32-CH Modbus RTU Relay Module"),
-    IoProfileSpec("Teltonika", "RUT241", "COM", "sources/Teltonika/Teltonika_RUT241_Monitoring_via_Modbus.html", "Teltonika RUT241 Industrial Cellular Router (Modbus TCP)"),
-    IoProfileSpec("Teltonika", "RUT956", "COM", "sources/Teltonika/Teltonika_RUT956_Monitoring_via_Modbus.html", "Teltonika RUT956 Industrial Cellular Router (Modbus TCP)"),
-    IoProfileSpec("Teltonika", "TRB145", "COM", "sources/Teltonika/Teltonika_TRB145_Monitoring_via_Modbus.html", "Teltonika TRB145 Industrial LTE Gateway (Modbus RTU/TCP)"),
-    IoProfileSpec("Moxa", "ioLogik_E1210", "OTH", "sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf", "Moxa ioLogik E1210 16-DI Remote Ethernet I/O", model_hint="E1210"),
-    IoProfileSpec("Moxa", "ioLogik_E1212", "OTH", "sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf", "Moxa ioLogik E1212 8-DI 8-DIO Remote Ethernet I/O", model_hint="E1212"),
-    IoProfileSpec("Moxa", "ioLogik_E1213", "OTH", "sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf", "Moxa ioLogik E1213 8-DI 4-DO 4-DIO Remote Ethernet I/O", model_hint="E1213"),
-    IoProfileSpec("Moxa", "ioLogik_E1214", "OTH", "sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf", "Moxa ioLogik E1214 6-DI 6-Relay Remote Ethernet I/O", model_hint="E1214"),
-    IoProfileSpec("Moxa", "ioLogik_E1240", "OTH", "sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf", "Moxa ioLogik E1240 8-AI Remote Ethernet I/O", model_hint="E1240"),
-    IoProfileSpec("Moxa", "ioLogik_E1241", "OTH", "sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf", "Moxa ioLogik E1241 4-AO Remote Ethernet I/O", model_hint="E1241"),
-    IoProfileSpec("Moxa", "ioLogik_E1260", "OTH", "sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf", "Moxa ioLogik E1260 6-RTD Remote Ethernet I/O", model_hint="E1260"),
-    IoProfileSpec("Moxa", "ioLogik_E1262", "OTH", "sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf", "Moxa ioLogik E1262 8-Thermocouple Remote Ethernet I/O", model_hint="E1262"),
-    IoProfileSpec("go-e", "go_eCharger_API_v2", "OTH", "sources/go-e/go-eCharger_API_v2_modbus-en.md", "go-eCharger V3/V4/Pro Modbus TCP API v2 (FC 03/04/16)"),
-    IoProfileSpec("go-e", "go_eController", "MET", "sources/go-e/go-eController_modbus-en.md", "go-eController Energy Meter Modbus TCP (FC 03/04)"),
-    IoProfileSpec("Ingeteam", "Rapid_Fusion_EVSE", "OTH", "sources/Ingeteam/Modbus_Map_Rapid_Fusion_EN.xlsx", "Ingeteam Rapid Fusion DC Fast Charger EVSE"),
+    IoProfileSpec(
+        "Waveshare",
+        "Modbus_RTU_Relay_8CH",
+        "OTH",
+        "sources/Waveshare/Waveshare_Modbus_RTU_Relay.html",
+        "Waveshare 8-CH Modbus RTU Relay Module",
+    ),
+    IoProfileSpec(
+        "Waveshare",
+        "Modbus_RTU_Analog_Input_8CH",
+        "SEN",
+        "sources/Waveshare/Waveshare_Modbus_RTU_Analog_Input_8CH.html",
+        "Waveshare 8-CH Modbus RTU Analog Input Module",
+    ),
+    IoProfileSpec(
+        "Waveshare",
+        "Modbus_RTU_IO_8CH",
+        "OTH",
+        "sources/Waveshare/Waveshare_Modbus_RTU_IO_8CH.html",
+        "Waveshare 8-CH Modbus RTU Digital I/O Module",
+    ),
+    IoProfileSpec(
+        "Waveshare",
+        "Modbus_RTU_Relay_16CH",
+        "OTH",
+        "sources/Waveshare/Waveshare_Modbus_RTU_Relay_16CH.html",
+        "Waveshare 16-CH Modbus RTU Relay Module",
+    ),
+    IoProfileSpec(
+        "Waveshare",
+        "Modbus_RTU_Relay_32CH",
+        "OTH",
+        "sources/Waveshare/Waveshare_Modbus_RTU_Relay_32CH.html",
+        "Waveshare 32-CH Modbus RTU Relay Module",
+    ),
+    IoProfileSpec(
+        "Teltonika",
+        "RUT241",
+        "COM",
+        "sources/Teltonika/Teltonika_RUT241_Monitoring_via_Modbus.html",
+        "Teltonika RUT241 Industrial Cellular Router (Modbus TCP)",
+    ),
+    IoProfileSpec(
+        "Teltonika",
+        "RUT956",
+        "COM",
+        "sources/Teltonika/Teltonika_RUT956_Monitoring_via_Modbus.html",
+        "Teltonika RUT956 Industrial Cellular Router (Modbus TCP)",
+    ),
+    IoProfileSpec(
+        "Teltonika",
+        "TRB145",
+        "COM",
+        "sources/Teltonika/Teltonika_TRB145_Monitoring_via_Modbus.html",
+        "Teltonika TRB145 Industrial LTE Gateway (Modbus RTU/TCP)",
+    ),
+    IoProfileSpec(
+        "Moxa",
+        "ioLogik_E1210",
+        "OTH",
+        "sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf",
+        "Moxa ioLogik E1210 16-DI Remote Ethernet I/O",
+        model_hint="E1210",
+    ),
+    IoProfileSpec(
+        "Moxa",
+        "ioLogik_E1212",
+        "OTH",
+        "sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf",
+        "Moxa ioLogik E1212 8-DI 8-DIO Remote Ethernet I/O",
+        model_hint="E1212",
+    ),
+    IoProfileSpec(
+        "Moxa",
+        "ioLogik_E1213",
+        "OTH",
+        "sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf",
+        "Moxa ioLogik E1213 8-DI 4-DO 4-DIO Remote Ethernet I/O",
+        model_hint="E1213",
+    ),
+    IoProfileSpec(
+        "Moxa",
+        "ioLogik_E1214",
+        "OTH",
+        "sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf",
+        "Moxa ioLogik E1214 6-DI 6-Relay Remote Ethernet I/O",
+        model_hint="E1214",
+    ),
+    IoProfileSpec(
+        "Moxa",
+        "ioLogik_E1240",
+        "OTH",
+        "sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf",
+        "Moxa ioLogik E1240 8-AI Remote Ethernet I/O",
+        model_hint="E1240",
+    ),
+    IoProfileSpec(
+        "Moxa",
+        "ioLogik_E1241",
+        "OTH",
+        "sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf",
+        "Moxa ioLogik E1241 4-AO Remote Ethernet I/O",
+        model_hint="E1241",
+    ),
+    IoProfileSpec(
+        "Moxa",
+        "ioLogik_E1260",
+        "OTH",
+        "sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf",
+        "Moxa ioLogik E1260 6-RTD Remote Ethernet I/O",
+        model_hint="E1260",
+    ),
+    IoProfileSpec(
+        "Moxa",
+        "ioLogik_E1262",
+        "OTH",
+        "sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf",
+        "Moxa ioLogik E1262 8-Thermocouple Remote Ethernet I/O",
+        model_hint="E1262",
+    ),
+    IoProfileSpec(
+        "go-e",
+        "go_eCharger_API_v2",
+        "OTH",
+        "sources/go-e/go-eCharger_API_v2_modbus-en.md",
+        "go-eCharger V3/V4/Pro Modbus TCP API v2 (FC 03/04/16)",
+    ),
+    IoProfileSpec(
+        "go-e",
+        "go_eController",
+        "MET",
+        "sources/go-e/go-eController_modbus-en.md",
+        "go-eController Energy Meter Modbus TCP (FC 03/04)",
+    ),
+    IoProfileSpec(
+        "Ingeteam",
+        "Rapid_Fusion_EVSE",
+        "OTH",
+        "sources/Ingeteam/Modbus_Map_Rapid_Fusion_EN.xlsx",
+        "Ingeteam Rapid Fusion DC Fast Charger EVSE",
+    ),
 )
 
 
@@ -189,7 +311,9 @@ def _parse_waveshare(html_path: Path) -> tuple[IoPoint, ...]:
                 if 0 <= start <= end and (end - start) <= 64:
                     for offset in range(end - start + 1):
                         points.append(
-                            IoPoint(start + offset, fc, _clean_name(f"{desc} CH{offset + 1}"), "U16")
+                            IoPoint(
+                                start + offset, fc, _clean_name(f"{desc} CH{offset + 1}"), "U16"
+                            )
                         )
                 continue
 
@@ -236,7 +360,7 @@ def _parse_moxa_e1200(pdf_path: Path, model_hint: str) -> tuple[IoPoint, ...]:
             txt = pdf.pages[pno].extract_text() or ""
             m_hdr = re.search(r"ioLogik (E12\d{2}) Modbus Address and Register", txt)
             if m_hdr:
-                collecting = (m_hdr.group(1) == model_hint)
+                collecting = m_hdr.group(1) == model_hint
             elif "ioLogik E1200 EtherNet/IP Map" in txt:
                 collecting = False
             if not collecting:
@@ -259,12 +383,20 @@ def _parse_moxa_e1200(pdf_path: Path, model_hint: str) -> tuple[IoPoint, ...]:
                     elif "HOLDING" in pt_type:
                         fc = 3
                         len_raw = _clean_cell(row[5]).lower()
-                        size = 2 if ("2 word" in len_raw or "dword" in len_raw or "float" in len_raw) else 1
+                        size = (
+                            2
+                            if ("2 word" in len_raw or "dword" in len_raw or "float" in len_raw)
+                            else 1
+                        )
                         dtype = "U32" if size == 2 else "U16"
                     elif "INPUT" in pt_type:
                         fc = 4
                         len_raw = _clean_cell(row[5]).lower()
-                        size = 2 if ("2 word" in len_raw or "dword" in len_raw or "float" in len_raw) else 1
+                        size = (
+                            2
+                            if ("2 word" in len_raw or "dword" in len_raw or "float" in len_raw)
+                            else 1
+                        )
                         dtype = "U32" if size == 2 else "U16"
                     else:
                         continue

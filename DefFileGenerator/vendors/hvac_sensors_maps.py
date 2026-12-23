@@ -485,7 +485,9 @@ def _parse_systemair_savecair(pdf_path: Path) -> tuple[HvacPoint, ...]:
                 if not any("symbolic" in h for h in hdr):
                     continue
                 idx_name = 0
-                idx_reg = next((i for i, h in enumerate(hdr) if "register" in h and "number" in h), 1)
+                idx_reg = next(
+                    (i for i, h in enumerate(hdr) if "register" in h and "number" in h), 1
+                )
                 idx_type = next((i for i, h in enumerate(hdr) if "modbus" in h), 2)
                 idx_min = next((i for i, h in enumerate(hdr) if h == "min"), 3)
                 idx_desc = next((i for i, h in enumerate(hdr) if "description" in h), None)
@@ -514,14 +516,28 @@ def _parse_systemair_savecair(pdf_path: Path) -> tuple[HvacPoint, ...]:
                         gain = float(fac_raw) if fac_raw else 1.0
                     except ValueError:
                         gain = 1.0
-                    desc = _clean_cell(row[idx_desc]) if idx_desc is not None and idx_desc < len(row) else ""
+                    desc = (
+                        _clean_cell(row[idx_desc])
+                        if idx_desc is not None and idx_desc < len(row)
+                        else ""
+                    )
                     label = desc if desc and len(desc) >= 6 else sym
                     unit = ""
-                    if sym.endswith(("OAT", "SAT", "RAT", "EAT", "FPT", "ECT", "EFT", "OHT")) or "_TEMP" in sym or "temperature sensor" in label.lower():
+                    if (
+                        sym.endswith(("OAT", "SAT", "RAT", "EAT", "FPT", "ECT", "EFT", "OHT"))
+                        or "_TEMP" in sym
+                        or "temperature sensor" in label.lower()
+                    ):
                         unit = "degC"
-                    elif sym.endswith(("RHS", "RH_HIGHEST")) or "relative humidity" in label.lower():
+                    elif (
+                        sym.endswith(("RHS", "RH_HIGHEST")) or "relative humidity" in label.lower()
+                    ):
                         unit = "%"
-                    elif "co2" in sym.lower() and ("sensor" in label.lower() or "highest" in label.lower() or "sp" in sym.lower()):
+                    elif "co2" in sym.lower() and (
+                        "sensor" in label.lower()
+                        or "highest" in label.lower()
+                        or "sp" in sym.lower()
+                    ):
                         unit = "ppm"
                     tag = "TEMP_AMB" if sym == "REG_SENSOR_OAT" else ""
                     points.append(

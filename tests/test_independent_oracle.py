@@ -419,7 +419,7 @@ def oracle_validate_classic_ini(path: Path) -> list[str]:
 
 def test_independent_oracle_agrees_on_entire_production_catalog() -> None:
     csvs = sorted(p for p in PRODUCTION_DIR.rglob("*.csv") if "sources" not in p.parts)
-    assert len(csvs) >= 648
+    assert len(csvs) >= 864
     failures: list[str] = []
     for csv_path in csvs:
         errs = oracle_validate_sunpm_csv(csv_path)

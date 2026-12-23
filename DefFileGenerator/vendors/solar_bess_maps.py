@@ -66,23 +66,176 @@ SOLAR_BESS_SPECS: tuple[SolarProfileSpec, ...] = (
         source_bytes=_ALPHAESS_BYTES,
         description="AlphaESS STORION SMILE + T30 BESS (Modbus RTU V1.23)",
     ),
-    SolarProfileSpec("SMA", "STP_nn000TL_10", "INV", _SMA_XLSX, _SMA_SHA256, _SMA_BYTES, "STP nn000TL-10, PKG 2.65", "SMA Sunny Tripower nn000TL-10 (PKG 2.65)"),
-    SolarProfileSpec("SMA", "SB_nn00TL_21", "INV", _SMA_XLSX, _SMA_SHA256, _SMA_BYTES, "SB nn00TL-21, PKG 2.81", "SMA Sunny Boy nn00TL-21 (PKG 2.81)"),
-    SolarProfileSpec("SMA", "SB_n000TL_JP_22", "INV", _SMA_XLSX, _SMA_SHA256, _SMA_BYTES, "SB n000TL-JP-22, PKG 2.62", "SMA Sunny Boy n000TL-JP-22 (PKG 2.62)"),
-    SolarProfileSpec("SMA", "STP_nn000TLEE_10", "INV", _SMA_XLSX, _SMA_SHA256, _SMA_BYTES, "STP nn000TLEE-10, PKG 2.5", "SMA Sunny Tripower nn000TLEE-10 (PKG 2.5)"),
-    SolarProfileSpec("SMA", "SB_nn00TLST_21", "INV", _SMA_XLSX, _SMA_SHA256, _SMA_BYTES, "SB nn00TLST-21, PKG 2.80", "SMA Sunny Boy nn00TLST-21 (PKG 2.80)"),
-    SolarProfileSpec("SMA", "STP_nn000TL_US_10", "INV", _SMA_XLSX, _SMA_SHA256, _SMA_BYTES, "STP nn000TL-US-10, PKG 2.82", "SMA Sunny Tripower nn000TL-US-10 (PKG 2.82)"),
-    SolarProfileSpec("SMA", "SB_n000TL_US_22", "INV", _SMA_XLSX, _SMA_SHA256, _SMA_BYTES, "SB n000TL-US-22, PKG 2.65", "SMA Sunny Boy n000TL-US-22 (PKG 2.65)"),
-    SolarProfileSpec("SMA", "SI_30_80H_11", "BAT", _SMA_XLSX, _SMA_SHA256, _SMA_BYTES, "SI 6.0-8.0H-11, PKG 3.1", "SMA Sunny Island 3.0M/4.4M/6.0H/8.0H-11 (PKG 3.1/3.2)"),
-    SolarProfileSpec("SMA", "SB_3600_5000SE_10", "BAT", _SMA_XLSX, _SMA_SHA256, _SMA_BYTES, "SB 3600-5000SE-10, PKG 2.4", "SMA Sunny Boy Smart Energy 3600-5000SE-10 (PKG 2.4)"),
-    SolarProfileSpec("SMA", "STP_nn000TLEE_JP10_11", "INV", _SMA_XLSX, _SMA_SHA256, _SMA_BYTES, "STP nn000TLEE-JP10_11, PKG 2.63", "SMA Sunny Tripower nn000TLEE-JP10_11 (PKG 2.63)"),
-    SolarProfileSpec("SMA", "STP_nn000TL_30", "INV", _SMA_XLSX, _SMA_SHA256, _SMA_BYTES, "STP nn000TL-30, PKG 2.80", "SMA Sunny Tripower nn000TL-30 (PKG 2.80)"),
-    SolarProfileSpec("SMA", "SBn_n_1VL_40", "INV", _SMA_XLSX, _SMA_SHA256, _SMA_BYTES, "SBn.n-1VL-40, PKG 2.05", "SMA Sunny Boy n.n-1VL-40 (PKG 2.05)"),
-    SolarProfileSpec("SMA", "STP_nn000TL_JP_30", "INV", _SMA_XLSX, _SMA_SHA256, _SMA_BYTES, "STP nn000TL-JP-30, PKG 1.00", "SMA Sunny Tripower nn000TL-JP-30 (PKG 1.00)"),
-    SolarProfileSpec("SMA", "SBn_n_1SP_US_40", "INV", _SMA_XLSX, _SMA_SHA256, _SMA_BYTES, "SBn.n-1SP-US-40, PKG 2.02", "SMA Sunny Boy n.n-1SP-US-40 (PKG 2.02)"),
-    SolarProfileSpec("SMA", "SBS2_5_1VL_40", "BAT", _SMA_XLSX, _SMA_SHA256, _SMA_BYTES, "SBS2.5-1VL-40, PKG 2.04", "SMA Sunny Boy Storage 2.5-1VL-40 (PKG 2.04)"),
-    SolarProfileSpec("SMA", "STP_nn000TL_20", "INV", _SMA_XLSX, _SMA_SHA256, _SMA_BYTES, "STP nn000TL-20, PKG 2.56", "SMA Sunny Tripower nn000TL-20 (PKG 2.56)"),
-    SolarProfileSpec("SMA", "SBn_n_1AV_40", "INV", _SMA_XLSX, _SMA_SHA256, _SMA_BYTES, "SBn.n-1AV-40, PKG 1.02", "SMA Sunny Boy n.n-1AV-40 (PKG 1.02)"),
+    SolarProfileSpec(
+        "SMA",
+        "STP_nn000TL_10",
+        "INV",
+        _SMA_XLSX,
+        _SMA_SHA256,
+        _SMA_BYTES,
+        "STP nn000TL-10, PKG 2.65",
+        "SMA Sunny Tripower nn000TL-10 (PKG 2.65)",
+    ),
+    SolarProfileSpec(
+        "SMA",
+        "SB_nn00TL_21",
+        "INV",
+        _SMA_XLSX,
+        _SMA_SHA256,
+        _SMA_BYTES,
+        "SB nn00TL-21, PKG 2.81",
+        "SMA Sunny Boy nn00TL-21 (PKG 2.81)",
+    ),
+    SolarProfileSpec(
+        "SMA",
+        "SB_n000TL_JP_22",
+        "INV",
+        _SMA_XLSX,
+        _SMA_SHA256,
+        _SMA_BYTES,
+        "SB n000TL-JP-22, PKG 2.62",
+        "SMA Sunny Boy n000TL-JP-22 (PKG 2.62)",
+    ),
+    SolarProfileSpec(
+        "SMA",
+        "STP_nn000TLEE_10",
+        "INV",
+        _SMA_XLSX,
+        _SMA_SHA256,
+        _SMA_BYTES,
+        "STP nn000TLEE-10, PKG 2.5",
+        "SMA Sunny Tripower nn000TLEE-10 (PKG 2.5)",
+    ),
+    SolarProfileSpec(
+        "SMA",
+        "SB_nn00TLST_21",
+        "INV",
+        _SMA_XLSX,
+        _SMA_SHA256,
+        _SMA_BYTES,
+        "SB nn00TLST-21, PKG 2.80",
+        "SMA Sunny Boy nn00TLST-21 (PKG 2.80)",
+    ),
+    SolarProfileSpec(
+        "SMA",
+        "STP_nn000TL_US_10",
+        "INV",
+        _SMA_XLSX,
+        _SMA_SHA256,
+        _SMA_BYTES,
+        "STP nn000TL-US-10, PKG 2.82",
+        "SMA Sunny Tripower nn000TL-US-10 (PKG 2.82)",
+    ),
+    SolarProfileSpec(
+        "SMA",
+        "SB_n000TL_US_22",
+        "INV",
+        _SMA_XLSX,
+        _SMA_SHA256,
+        _SMA_BYTES,
+        "SB n000TL-US-22, PKG 2.65",
+        "SMA Sunny Boy n000TL-US-22 (PKG 2.65)",
+    ),
+    SolarProfileSpec(
+        "SMA",
+        "SI_30_80H_11",
+        "BAT",
+        _SMA_XLSX,
+        _SMA_SHA256,
+        _SMA_BYTES,
+        "SI 6.0-8.0H-11, PKG 3.1",
+        "SMA Sunny Island 3.0M/4.4M/6.0H/8.0H-11 (PKG 3.1/3.2)",
+    ),
+    SolarProfileSpec(
+        "SMA",
+        "SB_3600_5000SE_10",
+        "BAT",
+        _SMA_XLSX,
+        _SMA_SHA256,
+        _SMA_BYTES,
+        "SB 3600-5000SE-10, PKG 2.4",
+        "SMA Sunny Boy Smart Energy 3600-5000SE-10 (PKG 2.4)",
+    ),
+    SolarProfileSpec(
+        "SMA",
+        "STP_nn000TLEE_JP10_11",
+        "INV",
+        _SMA_XLSX,
+        _SMA_SHA256,
+        _SMA_BYTES,
+        "STP nn000TLEE-JP10_11, PKG 2.63",
+        "SMA Sunny Tripower nn000TLEE-JP10_11 (PKG 2.63)",
+    ),
+    SolarProfileSpec(
+        "SMA",
+        "STP_nn000TL_30",
+        "INV",
+        _SMA_XLSX,
+        _SMA_SHA256,
+        _SMA_BYTES,
+        "STP nn000TL-30, PKG 2.80",
+        "SMA Sunny Tripower nn000TL-30 (PKG 2.80)",
+    ),
+    SolarProfileSpec(
+        "SMA",
+        "SBn_n_1VL_40",
+        "INV",
+        _SMA_XLSX,
+        _SMA_SHA256,
+        _SMA_BYTES,
+        "SBn.n-1VL-40, PKG 2.05",
+        "SMA Sunny Boy n.n-1VL-40 (PKG 2.05)",
+    ),
+    SolarProfileSpec(
+        "SMA",
+        "STP_nn000TL_JP_30",
+        "INV",
+        _SMA_XLSX,
+        _SMA_SHA256,
+        _SMA_BYTES,
+        "STP nn000TL-JP-30, PKG 1.00",
+        "SMA Sunny Tripower nn000TL-JP-30 (PKG 1.00)",
+    ),
+    SolarProfileSpec(
+        "SMA",
+        "SBn_n_1SP_US_40",
+        "INV",
+        _SMA_XLSX,
+        _SMA_SHA256,
+        _SMA_BYTES,
+        "SBn.n-1SP-US-40, PKG 2.02",
+        "SMA Sunny Boy n.n-1SP-US-40 (PKG 2.02)",
+    ),
+    SolarProfileSpec(
+        "SMA",
+        "SBS2_5_1VL_40",
+        "BAT",
+        _SMA_XLSX,
+        _SMA_SHA256,
+        _SMA_BYTES,
+        "SBS2.5-1VL-40, PKG 2.04",
+        "SMA Sunny Boy Storage 2.5-1VL-40 (PKG 2.04)",
+    ),
+    SolarProfileSpec(
+        "SMA",
+        "STP_nn000TL_20",
+        "INV",
+        _SMA_XLSX,
+        _SMA_SHA256,
+        _SMA_BYTES,
+        "STP nn000TL-20, PKG 2.56",
+        "SMA Sunny Tripower nn000TL-20 (PKG 2.56)",
+    ),
+    SolarProfileSpec(
+        "SMA",
+        "SBn_n_1AV_40",
+        "INV",
+        _SMA_XLSX,
+        _SMA_SHA256,
+        _SMA_BYTES,
+        "SBn.n-1AV-40, PKG 1.02",
+        "SMA Sunny Boy n.n-1AV-40 (PKG 1.02)",
+    ),
 )
 
 
@@ -101,9 +254,26 @@ def _clean_name(raw: str, max_len: int = 64) -> str:
 
 def _norm_unit(raw: str) -> str:
     txt = raw.strip()
-    if txt in {"", "-", "--", "—", "/", "ENUM", "RAW", "FW", "HW", "REV", "DT", "TM", "IP4", "Duration"}:
+    if txt in {
+        "",
+        "-",
+        "--",
+        "—",
+        "/",
+        "ENUM",
+        "RAW",
+        "FW",
+        "HW",
+        "REV",
+        "DT",
+        "TM",
+        "IP4",
+        "Duration",
+    }:
         return ""
-    txt = txt.replace("°C", "degC").replace("°F", "degF").replace("W/m²", "W/m2").replace("m²", "m2")
+    txt = (
+        txt.replace("°C", "degC").replace("°F", "degF").replace("W/m²", "W/m2").replace("m²", "m2")
+    )
     return Generator.sanitize_unit(txt)
 
 
@@ -114,7 +284,9 @@ def _verify_source(root: Path, spec: SolarProfileSpec) -> Path:
     raw = path.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     if digest != spec.source_sha256:
-        raise ValueError(f"SHA-256 mismatch for {spec.source_rel}: {digest} != {spec.source_sha256}")
+        raise ValueError(
+            f"SHA-256 mismatch for {spec.source_rel}: {digest} != {spec.source_sha256}"
+        )
     return path
 
 
@@ -179,7 +351,9 @@ def _parse_alphaess_smile_t30(pdf_path: Path) -> tuple[SolarPoint, ...]:
                     model_raw = _clean_cell(row[4]).lower()
                     unit_note = _clean_cell(row[5])
 
-                    is_signed = "unsigned" not in model_raw and ("short" in model_raw or "int" in model_raw)
+                    is_signed = "unsigned" not in model_raw and (
+                        "short" in model_raw or "int" in model_raw
+                    )
                     if "4 byte" in fmt_raw or ("int" in model_raw and "short" not in model_raw):
                         dtype = "I32" if is_signed else "U32"
                         size = 2

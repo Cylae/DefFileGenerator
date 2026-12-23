@@ -298,7 +298,9 @@ def _parse_orno(pdf_path: Path) -> tuple[MeterPoint, ...]:
                     if not row or len(row) < 5:
                         continue
                     addr_cell = _clean_cell(row[0]).upper()
-                    m_span = re.fullmatch(r"([0-9A-F]{2,4})H(?:\s*-\s*([0-9A-F]{2,4})H)?", addr_cell)
+                    m_span = re.fullmatch(
+                        r"([0-9A-F]{2,4})H(?:\s*-\s*([0-9A-F]{2,4})H)?", addr_cell
+                    )
                     if not m_span:
                         continue
                     addr = int(m_span.group(1), 16)
@@ -307,12 +309,18 @@ def _parse_orno(pdf_path: Path) -> tuple[MeterPoint, ...]:
                     if not name or "reserve" in name.lower():
                         continue
                     raw_row = " ".join(_clean_cell(c) for c in row)
-                    if "ULONG" in raw_row.upper() or "LONG" in raw_row.upper() or end_addr == addr + 1:
+                    if (
+                        "ULONG" in raw_row.upper()
+                        or "LONG" in raw_row.upper()
+                        or end_addr == addr + 1
+                    ):
                         dtype, size = "U32", 2
                     else:
                         dtype, size = "U16", 1
                     gain, unit = 1.0, ""
-                    m_u = re.search(r"(\d+(?:\.\d+)?)\s*(Hz|V|A|kw|kvar|kva|kwh|kvarh)\b", raw_row, re.I)
+                    m_u = re.search(
+                        r"(\d+(?:\.\d+)?)\s*(Hz|V|A|kw|kvar|kva|kwh|kvarh)\b", raw_row, re.I
+                    )
                     if m_u:
                         gain = float(m_u.group(1))
                         unit = _norm_unit(m_u.group(2))
@@ -390,8 +398,17 @@ def _parse_dent_ps3037(pdf_path: Path) -> tuple[MeterPoint, ...]:
 def _parse_hager(pdf_path: Path, profile: str) -> tuple[MeterPoint, ...]:
     points: list[MeterPoint] = []
     # Pages 7-15 (indices 6..14) hold Instantaneous Measures + Energies
-    row_re = re.compile(r"^(\d{5})\s+([0-9A-F]{4})\s+([124])\s+(.+?)\s+(U16|S16|I16|U32|S32|I32)\b(.*)$")
-    dt_map = {"U16": ("U16", 1), "S16": ("I16", 1), "I16": ("I16", 1), "U32": ("U32", 2), "S32": ("I32", 2), "I32": ("I32", 2)}
+    row_re = re.compile(
+        r"^(\d{5})\s+([0-9A-F]{4})\s+([124])\s+(.+?)\s+(U16|S16|I16|U32|S32|I32)\b(.*)$"
+    )
+    dt_map = {
+        "U16": ("U16", 1),
+        "S16": ("I16", 1),
+        "I16": ("I16", 1),
+        "U32": ("U32", 2),
+        "S32": ("I32", 2),
+        "I32": ("I32", 2),
+    }
     with pdfplumber.open(str(pdf_path)) as pdf:
         for pno in range(6, 15):
             if pno >= len(pdf.pages):
@@ -424,13 +441,28 @@ def _parse_hager(pdf_path: Path, profile: str) -> tuple[MeterPoint, ...]:
                             gain = 1.0 / int(div_str)
                             unit = _norm_unit(u_base)
                             mid = name_part
-                    elif unit_part in {"kWh", "kvarh", "kVAh", "W", "var", "VA", "A", "V", "Hz", "-"}:
+                    elif unit_part in {
+                        "kWh",
+                        "kvarh",
+                        "kVAh",
+                        "W",
+                        "var",
+                        "VA",
+                        "A",
+                        "V",
+                        "Hz",
+                        "-",
+                    }:
                         unit = _norm_unit(unit_part)
                         mid = name_part
                 # Skip single-phase non-applicable L2/L3/L-L lines for 1P_40
-                if profile == "ECR140D_1P" and any(k in mid for k in ("(L2", "(L3", "L1-L2", "L2-L3", "L3-L1")):
+                if profile == "ECR140D_1P" and any(
+                    k in mid for k in ("(L2", "(L3", "L1-L2", "L2-L3", "L3-L1")
+                ):
                     continue
-                points.append(MeterPoint(addr, 3, _clean_name(mid), dtype, size=size, gain=gain, unit=unit))
+                points.append(
+                    MeterPoint(addr, 3, _clean_name(mid), dtype, size=size, gain=gain, unit=unit)
+                )
     return _dedupe_and_sort(points)
 
 
@@ -439,8 +471,17 @@ def _parse_hager(pdf_path: Path, profile: str) -> tuple[MeterPoint, ...]:
 # ---------------------------------------------------------------------------
 def _parse_phoenix_em375(pdf_path: Path) -> tuple[MeterPoint, ...]:
     points: list[MeterPoint] = []
-    dt_map = {"uint32": ("U32", 2), "sint32": ("I32", 2), "uint16": ("U16", 1), "sint16": ("I16", 1), "float": ("F32", 2)}
-    row_re = re.compile(r"^(\d{5})\s+0x[0-9A-Fa-f]{4}\s+([12])\s+(.+?)\s+(\d+)\s+(UInt32|SInt32|UInt16|SInt16|Float)$", re.I)
+    dt_map = {
+        "uint32": ("U32", 2),
+        "sint32": ("I32", 2),
+        "uint16": ("U16", 1),
+        "sint16": ("I16", 1),
+        "float": ("F32", 2),
+    }
+    row_re = re.compile(
+        r"^(\d{5})\s+0x[0-9A-Fa-f]{4}\s+([12])\s+(.+?)\s+(\d+)\s+(UInt32|SInt32|UInt16|SInt16|Float)$",
+        re.I,
+    )
     with pdfplumber.open(str(pdf_path)) as pdf:
         for pno in range(67, min(83, len(pdf.pages))):
             for raw_ln in (pdf.pages[pno].extract_text() or "").splitlines():
@@ -455,10 +496,25 @@ def _parse_phoenix_em375(pdf_path: Path) -> tuple[MeterPoint, ...]:
                 gain = 1.0 / factor if factor > 0 else 1.0
                 unit = ""
                 parts = mid.rsplit(" ", 1)
-                if len(parts) == 2 and parts[1] in {"h", "V", "A", "W", "var", "VA", "kWh", "kvarh", "kVAh", "Hz", "1", "%"}:
+                if len(parts) == 2 and parts[1] in {
+                    "h",
+                    "V",
+                    "A",
+                    "W",
+                    "var",
+                    "VA",
+                    "kWh",
+                    "kvarh",
+                    "kVAh",
+                    "Hz",
+                    "1",
+                    "%",
+                }:
                     mid = parts[0].strip()
                     unit = _norm_unit(parts[1])
-                points.append(MeterPoint(addr, 3, _clean_name(mid), dtype, size=size, gain=gain, unit=unit))
+                points.append(
+                    MeterPoint(addr, 3, _clean_name(mid), dtype, size=size, gain=gain, unit=unit)
+                )
     return _dedupe_and_sort(points)
 
 
@@ -467,7 +523,9 @@ def _parse_phoenix_em375(pdf_path: Path) -> tuple[MeterPoint, ...]:
 # ---------------------------------------------------------------------------
 def _parse_cg_wm50(pdf_path: Path) -> tuple[MeterPoint, ...]:
     points: list[MeterPoint] = []
-    row_re = re.compile(r"^3\d{5}\s+([0-9A-Fa-f]{4})h\s+([12])\s+(.+?)\s+(32 bit IEEE 754|32 bit|16 bit)\b", re.I)
+    row_re = re.compile(
+        r"^3\d{5}\s+([0-9A-Fa-f]{4})h\s+([12])\s+(.+?)\s+(32 bit IEEE 754|32 bit|16 bit)\b", re.I
+    )
     with pdfplumber.open(str(pdf_path)) as pdf:
         for pno in range(3, min(25, len(pdf.pages))):
             for raw_ln in (pdf.pages[pno].extract_text() or "").splitlines():

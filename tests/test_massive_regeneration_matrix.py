@@ -1,5 +1,5 @@
-"""Massive Phase-1 regeneration & cross-verification matrix across all 18 vendor engines,
-648 production CSV/INI pairs, 24 supplementary catalog pairs, 387 archived sources,
+"""Massive Phase-1 regeneration & cross-verification matrix across all 23 vendor engines,
+864 production CSV/INI pairs, 24 supplementary catalog pairs, 426 archived sources,
 and Virtual Modbus Lab roundtrip decoding.
 """
 
@@ -263,7 +263,7 @@ def test_all_production_inis_regenerate_byte_identical_and_catalog_pairs_pass(
     tmp_path: Path,
 ) -> None:
     prod_csvs = sorted(PRODUCTION_DIR.rglob("WebdynSunPM/*.csv"))
-    assert len(prod_csvs) >= 648
+    assert len(prod_csvs) >= 864
     for csv_path in prod_csvs:
         ini_path = csv_path.parent.parent / "WebdynSun" / csv_path.with_suffix(".ini").name
         assert ini_path.is_file(), f"Missing companion INI for {csv_path}"

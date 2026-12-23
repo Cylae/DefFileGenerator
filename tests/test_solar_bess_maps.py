@@ -28,8 +28,7 @@ def test_solar_bess_anchor_registers_match_primary_sources() -> None:
     assert alpha_pts[(3, 0x0102)].tag == "SOC"
 
     sma_pts = {
-        (p.fc, p.address): p
-        for p in extract_profile_points(REPO_ROOT, by_key["SMA/SB_nn00TL_21"])
+        (p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["SMA/SB_nn00TL_21"])
     }
     assert len(sma_pts) >= 150
     assert sma_pts[(3, 30513)].dtype == "U64"

@@ -17,22 +17,36 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 def test_io_evse_anchor_registers_match_primary_sources() -> None:
     by_key = {f"{s.vendor}/{s.range_name}": s for s in IO_EVSE_SPECS}
 
-    ws_ai = {(p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["Waveshare/Modbus_RTU_Analog_Input_8CH"])}
+    ws_ai = {
+        (p.fc, p.address): p
+        for p in extract_profile_points(REPO_ROOT, by_key["Waveshare/Modbus_RTU_Analog_Input_8CH"])
+    }
     assert len(ws_ai) >= 8
     assert (4, 0) in ws_ai
 
-    rut956 = {(p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["Teltonika/RUT956"])}
+    rut956 = {
+        (p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["Teltonika/RUT956"])
+    }
     assert len(rut956) >= 20
     assert rut956[(3, 1)].dtype == "U32"
 
-    e1240 = {(p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["Moxa/ioLogik_E1240"])}
+    e1240 = {
+        (p.fc, p.address): p
+        for p in extract_profile_points(REPO_ROOT, by_key["Moxa/ioLogik_E1240"])
+    }
     assert len(e1240) >= 8
 
-    goe = {(p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["go-e/go_eCharger_API_v2"])}
+    goe = {
+        (p.fc, p.address): p
+        for p in extract_profile_points(REPO_ROOT, by_key["go-e/go_eCharger_API_v2"])
+    }
     assert len(goe) >= 15
     assert (3, 200) in goe
 
-    ing = {(p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["Ingeteam/Rapid_Fusion_EVSE"])}
+    ing = {
+        (p.fc, p.address): p
+        for p in extract_profile_points(REPO_ROOT, by_key["Ingeteam/Rapid_Fusion_EVSE"])
+    }
     assert len(ing) >= 10
 
 

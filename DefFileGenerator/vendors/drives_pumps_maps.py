@@ -240,9 +240,17 @@ def _parse_systemair_save(pdf_path: Path) -> tuple[DrivePoint, ...]:
                     addr = int(adr_raw) - 1
                     reg_type = _clean_cell(row[idx_type]).lower()
                     fc = 4 if "input" in reg_type or "04" in reg_type else 3
-                    min_raw = _clean_cell(row[idx_min]) if idx_min is not None and idx_min < len(row) else ""
+                    min_raw = (
+                        _clean_cell(row[idx_min])
+                        if idx_min is not None and idx_min < len(row)
+                        else ""
+                    )
                     dtype = "I16" if min_raw.startswith("-") else "U16"
-                    desc = _clean_cell(row[idx_desc]) if idx_desc is not None and idx_desc < len(row) else ""
+                    desc = (
+                        _clean_cell(row[idx_desc])
+                        if idx_desc is not None and idx_desc < len(row)
+                        else ""
+                    )
                     label = _clean_name(f"{sym}: {desc}" if desc and desc != sym else sym)
                     points.append(DrivePoint(addr, fc, label, dtype, size=1))
     return _dedupe_and_sort(points)
@@ -267,7 +275,11 @@ def _parse_chint_cps(pdf_path: Path) -> tuple[DrivePoint, ...]:
                     end_raw = _clean_cell(row[1]).lower()
                     m_end = re.fullmatch(r"0x([0-9a-f]{4})", end_raw)
                     size_raw = _clean_cell(row[2])
-                    size = int(size_raw) if size_raw.isdigit() else (int(m_end.group(1), 16) - addr + 1 if m_end else 1)
+                    size = (
+                        int(size_raw)
+                        if size_raw.isdigit()
+                        else (int(m_end.group(1), 16) - addr + 1 if m_end else 1)
+                    )
                     if size not in (1, 2):
                         continue
                     rw = _clean_cell(row[3]).upper()
@@ -280,7 +292,9 @@ def _parse_chint_cps(pdf_path: Path) -> tuple[DrivePoint, ...]:
                     if "float" in t_raw:
                         dtype = "F32"
                         size = 2
-                    elif "sint32" in t_raw or "int32" in t_raw or (size == 2 and "uint" not in t_raw):
+                    elif (
+                        "sint32" in t_raw or "int32" in t_raw or (size == 2 and "uint" not in t_raw)
+                    ):
                         dtype = "I32" if ("sint" in t_raw or t_raw == "int32") else "U32"
                     elif "sint16" in t_raw or t_raw == "int16":
                         dtype = "I16"
@@ -290,7 +304,9 @@ def _parse_chint_cps(pdf_path: Path) -> tuple[DrivePoint, ...]:
                         size = 1
                     scale_raw = _clean_cell(row[6])
                     try:
-                        gain = float(scale_raw) if re.fullmatch(r"\d+(?:\.\d+)?", scale_raw) else 1.0
+                        gain = (
+                            float(scale_raw) if re.fullmatch(r"\d+(?:\.\d+)?", scale_raw) else 1.0
+                        )
                     except ValueError:
                         gain = 1.0
                     unit = _norm_unit(_clean_cell(row[7]))

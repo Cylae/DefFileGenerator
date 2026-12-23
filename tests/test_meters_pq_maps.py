@@ -17,27 +17,42 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 def test_meters_pq_anchor_registers_match_primary_sources() -> None:
     by_key = {f"{s.vendor}/{s.range_name}": s for s in METER_SPECS}
 
-    orno_pts = {(p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["ORNO/OR_WE_514_515"])}
+    orno_pts = {
+        (p.fc, p.address): p
+        for p in extract_profile_points(REPO_ROOT, by_key["ORNO/OR_WE_514_515"])
+    }
     assert len(orno_pts) >= 20
     assert orno_pts[(3, 0x130)].gain == 0.01
 
-    kam_pts = {(p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["Kamstrup/MULTICAL_403_603_803"])}
+    kam_pts = {
+        (p.fc, p.address): p
+        for p in extract_profile_points(REPO_ROOT, by_key["Kamstrup/MULTICAL_403_603_803"])
+    }
     assert len(kam_pts) >= 40
     assert kam_pts[(3, 0x0030)].dtype == "F32"
 
-    hager_pts = {(p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["Hager/ECR380D_3P"])}
+    hager_pts = {
+        (p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["Hager/ECR380D_3P"])
+    }
     assert len(hager_pts) >= 40
     assert hager_pts[(3, 45056)].gain == 0.01
 
-    em375_pts = {(p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["PhoenixContact/EEM_EM375"])}
+    em375_pts = {
+        (p.fc, p.address): p
+        for p in extract_profile_points(REPO_ROOT, by_key["PhoenixContact/EEM_EM375"])
+    }
     assert len(em375_pts) >= 40
     assert em375_pts[(3, 50514)].dtype == "U32"
 
-    shelly_pts = {(p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["Shelly/Pro_Switch"])}
+    shelly_pts = {
+        (p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["Shelly/Pro_Switch"])
+    }
     assert len(shelly_pts) == 12
     assert shelly_pts[(4, 33001)].dtype == "F32"
 
-    diris_pts = {(p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["Socomec/DIRIS_A40"])}
+    diris_pts = {
+        (p.fc, p.address): p for p in extract_profile_points(REPO_ROOT, by_key["Socomec/DIRIS_A40"])
+    }
     assert len(diris_pts) >= 80
 
 
