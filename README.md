@@ -56,7 +56,7 @@
 ## ⚡ 3-Step Quick Start
 
 > [!TIP]
-> Always check if your device is already in [`production/README.md`](production/README.md) first using `deffilegen catalog search <keyword>` before parsing a manual from scratch.
+> Before parsing a manual, look for your device in [the production catalog](production/README.md) with `deffilegen catalog search --query <keyword>`.
 
 ```sh
 # 1. Install dependencies (Python 3.11+ and uv)
@@ -108,7 +108,7 @@ uv run --no-sync deffilegen web --host 127.0.0.1 --port 8000
 - **WebdynSun Classic (`.ini`)**: Strict `[Modbus_RequestsTables]` & `[Modbus_VariablesTables]`, deterministic byte-identical regeneration (`deffilegen catalog regenerate-ini --check`). Native 64-bit registers (`U64`/`I64`/`F64`) can be exported as lossless 32-bit split pairs (`python -m DefFileGenerator.webdynsun_ini meter.csv meter-paired.ini`).
 
 ```sh
-deffilegen catalog search "Kamstrup"
+deffilegen catalog search --query "Kamstrup"
 deffilegen catalog verify --json
 deffilegen catalog regenerate-ini --check --json
 python scripts/dev_actions.py refresh-wiring

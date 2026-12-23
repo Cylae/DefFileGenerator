@@ -6,6 +6,7 @@ import io
 import zipfile
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 import web.app as web_app
@@ -258,8 +259,117 @@ def test_supplementary_drift_blocks_downloads(tmp_path: Path, monkeypatch) -> No
     url = "/api/library/" + csv.name
     assert client.get(url, params=params).status_code == 200
     next(root.glob("*_2T_MB_*.ini")).write_bytes(b"stale")
-    for suffix in ("", "/inspect", "/bundle", "/companion-ini"):
+    for suffix in ("", "/inspect", "/bundle", "/companion-ini", "/wiring"):
         assert client.get(url + suffix, params=params).status_code == 409
+
+
+@pytest.mark.parametrize(
+    "relative",
+    [
+        "Gill/SEN_Gill_MaxiMet_GMX200_Generic.csv",
+        "Gill/SEN_Gill_MaxiMet_GMX552_GPS_Generic.csv",
+        "IMT/SEN_IMT_Si_RS485TC_T_Tm_MB_Generic.csv",
+    ],
+)
+def test_wiring_displays_indexed_companion(relative: str, tmp_path: Path, monkeypatch) -> None:
+    """A shared Classic map is still a valid companion on the rendered card."""
+    from PIL import ImageDraw
+
+    from scripts.generate_wiring_illustrations import render
+
+    labels = []
+    draw_text = ImageDraw.ImageDraw.text
+
+    def record_text(draw, xy, text, *args, **kwargs):
+        labels.append(text)
+        return draw_text(draw, xy, text, *args, **kwargs)
+
+    monkeypatch.setattr(ImageDraw.ImageDraw, "text", record_text)
+    root = Path(__file__).resolve().parents[1]
+    render(root / "catalog" / relative, tmp_path / "diagram.png", production_root=root)
+    assert any(label.endswith("Paired .ini + .csv") for label in labels)
+
+
+def test_wiring_cache_tracks_library_and_csv_content(tmp_path: Path, monkeypatch) -> None:
+    """Two libraries may use the same relative path for different equipment."""
+    layout = ProjectLayout(tmp_path)
+    monkeypatch.setattr(web_app, "_library_layout", lambda: layout)
+    relative = "Acme/Weather/WebdynSunPM/SEN_Acme_Weather.csv"
+    url = "/api/library/SEN_Acme_Weather.csv"
+
+    def bundle_png(source: str, root: Path, model: str) -> bytes:
+        csv_path = root / relative
+        csv_path.parent.mkdir(parents=True, exist_ok=True)
+        csv_path.write_bytes(
+            f"Modbus;Sensor;Acme;{model};;;;;;;\r\n1;4;100;U16;;Temp;;1;0;C;4\r\n".encode()
+        )
+        params = {"source": source, "relative_path": relative}
+        response = client.get(url + "/bundle", params=params)
+        assert response.status_code == 200
+        with zipfile.ZipFile(io.BytesIO(response.content)) as bundle:
+            png = bundle.read("wiring/SEN_Acme_Weather_wiring.png")
+        image_url = client.get(url + "/wiring", params=params).json()["range_image_url"]
+        assert client.get(image_url).content == png
+        return png
+
+    first = bundle_png("production", layout.production, "One")
+    cached = next((tmp_path / "docs/images/ranges").glob("*.png"))
+    cached.touch()
+    last_write = cached.stat().st_mtime_ns
+    assert bundle_png("production", layout.production, "One") == first
+    assert cached.stat().st_mtime_ns == last_write
+    for broken in (b"partial", first[:-4]):
+        cached.write_bytes(broken)
+        assert bundle_png("production", layout.production, "One") == first
+    ini = layout.production / "Acme/Weather/WebdynSun/SEN_Acme_Weather.ini"
+    ini.parent.mkdir()
+    assert convert_sunpm_csv_to_webdynsun_ini(layout.production / relative, ini)[0]
+    assert bundle_png("production", layout.production, "One") != first
+    second = bundle_png("definitions", layout.definitions, "Two")
+    assert first != second
+    assert len(list((tmp_path / "docs/images/ranges").glob("*.png"))) == 2
+    assert bundle_png("production", layout.production, "Three") not in (first, second)
+
+
+def test_wiring_rejects_oversized_profile(tmp_path: Path, monkeypatch) -> None:
+    from DefFileGenerator import wiring_illustrations
+
+    layout = ProjectLayout(tmp_path)
+    monkeypatch.setattr(web_app, "_library_layout", lambda: layout)
+    monkeypatch.setattr(wiring_illustrations, "_MAX_REGISTERS", 1)
+    source = layout.production / SHELLY_REL_PATH
+    source.parent.mkdir(parents=True)
+    source.write_bytes(
+        b"Modbus;Meter;Shelly;Test;;;;;;;\r\n1;3;0;U16;;A;;1;0;;4\r\n2;3;1;U16;;B;;1;0;;4\r\n"
+    )
+    params = {"source": "production", "relative_path": SHELLY_REL_PATH}
+    for suffix in ("wiring", "bundle"):
+        response = client.get(f"/api/library/{SHELLY_FILENAME}/{suffix}", params=params)
+        assert response.status_code == 409
+    assert not list(tmp_path.rglob("*.png"))
+
+
+def test_wiring_failed_save_preserves_previous_png(tmp_path: Path, monkeypatch) -> None:
+    from PIL import Image
+
+    from scripts.generate_wiring_illustrations import render
+
+    def fail_save(_image, output, **kwargs):
+        if isinstance(output, Path):
+            output.write_bytes(b"partial")
+        else:
+            output.write(b"partial")
+        raise OSError("disk full")
+
+    destination = tmp_path / "cached.png"
+    source = Path(__file__).resolve().parents[1] / "production" / SHELLY_REL_PATH
+    render(source, destination)
+    previous = destination.read_bytes()
+    monkeypatch.setattr(Image.Image, "save", fail_save)
+    with pytest.raises(OSError, match="disk full"):
+        render(source, destination)
+    assert destination.read_bytes() == previous
+    assert list(tmp_path.iterdir()) == [destination]
 
 
 def test_wiring_illustrations_are_unique_per_reference_and_render_on_demand(
@@ -268,6 +378,10 @@ def test_wiring_illustrations_are_unique_per_reference_and_render_on_demand(
     import hashlib
 
     from scripts.generate_wiring_illustrations import VENDOR_NOTES, render, safe_name
+
+    assert safe_name(Path("A B/M.csv")) != safe_name(Path("A_B/M.csv"))
+    assert safe_name(Path("A__B/M.csv")) != safe_name(Path("A/B/M.csv"))
+    assert safe_name(Path("A_/B/M.csv")) != safe_name(Path("A/_B/M.csv"))
 
     for vendor in ("lovato", "lambrecht", "moxa", "teltonika", "shelly", "eastron"):
         assert vendor in VENDOR_NOTES

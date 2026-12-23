@@ -121,6 +121,7 @@ REQUIRED_WHEEL_FILES = {
     "DefFileGenerator/vendors/__init__.py",
     "DefFileGenerator/vendors/_base.py",
     "DefFileGenerator/virtual_lab/modbus_sim.py",
+    "DefFileGenerator/wiring_illustrations.py",
     "web/__init__.py",
     "web/app.py",
     "web/middleware.py",
@@ -686,6 +687,7 @@ def audit_governance(root: Path = REPO_ROOT) -> list[str]:
             "web/wiring_bundle.py",
             "DefFileGenerator/vendors/_base.py",
             "DefFileGenerator/virtual_lab/modbus_sim.py",
+            "DefFileGenerator/wiring_illustrations.py",
         }
         web_dir = root / "web"
         if web_dir.is_dir():

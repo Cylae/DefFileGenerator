@@ -125,6 +125,7 @@ collected_hiddenimports = [
     "DefFileGenerator.virtual_lab",
     "DefFileGenerator.virtual_lab.modbus_sim",
     "DefFileGenerator.webdynsun_ini",
+    "DefFileGenerator.wiring_illustrations",
     "tkinter",
     "tkinter.ttk",
     "tkinter.filedialog",

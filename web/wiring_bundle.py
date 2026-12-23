@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import csv
-import hashlib
 import io
 import re
 import zipfile
@@ -15,6 +14,8 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, Response
 
 from DefFileGenerator.project_layout import ProjectLayout
+from DefFileGenerator.wiring_illustrations import render as render_wiring_png
+from DefFileGenerator.wiring_illustrations import safe_name as _range_wiring_filename
 from web.middleware import UploadRoute
 from web.schemas import (
     CompanionIniResponse,
@@ -260,13 +261,6 @@ _HD_WIRING_PLATES_META: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
 router = APIRouter(route_class=UploadRoute)
 
 
-def _range_wiring_filename(rel_to_production: Path) -> str:
-    value = "__".join(rel_to_production.with_suffix("").parts)
-    value = re.sub(r"[^A-Za-z0-9._-]+", "_", value)
-    digest = hashlib.sha1(value.encode("utf-8"), usedforsecurity=False).hexdigest()[:10]
-    return f"{value[:90].rstrip('_')}_{digest}.png"
-
-
 def _match_hd_plates(
     manufacturer: str, model: str, category: str, images_root: Path
 ) -> list[WiringPlateItem]:
@@ -340,34 +334,23 @@ def _resolve_range_diagram_for_csv(file_path: Path) -> tuple[Path | None, str | 
     layout = web_app._library_layout()
     images_ranges_dir = (web_app._wiring_images_root() / "ranges").resolve()
     resolved = file_path.resolve()
-    prod_root = layout.production.resolve()
-    defs_root = layout.definitions.resolve()
-    cat_root = (layout.root / "catalog").resolve()
-    candidates: list[tuple[Path, Path]] = []
-    if resolved.is_relative_to(prod_root):
-        candidates.append((resolved.relative_to(prod_root), prod_root))
-    elif resolved.is_relative_to(defs_root):
-        candidates.append((resolved.relative_to(defs_root), defs_root))
-    elif resolved.is_relative_to(cat_root):
-        candidates.append((Path("catalog") / resolved.relative_to(cat_root), layout.root.resolve()))
-    for rel, base_root in candidates:
-        png_name = _range_wiring_filename(rel)
-        png_path = (images_ranges_dir / png_name).resolve()
-        if not png_path.is_relative_to(images_ranges_dir):
-            continue
-        if png_path.is_file():
-            return png_path, png_name
-        if resolved.is_file():
-            try:
-                from scripts.generate_wiring_illustrations import render as render_wiring_png
-
-                images_ranges_dir.mkdir(parents=True, exist_ok=True)
-                render_wiring_png(resolved, png_path, production_root=base_root)
-                if png_path.is_file():
-                    return png_path, png_name
-            except OSError:
-                return None, None
-    return None, None
+    catalog_root = _owning_catalog_root(resolved, layout)
+    # Keep production filenames compatible with refresh-wiring. Include the
+    # source folder for catalog/ and Definitions/ to isolate identical paths.
+    base_root = (
+        catalog_root if catalog_root == layout.production.resolve() else layout.root.resolve()
+    )
+    png_name = _range_wiring_filename(resolved.relative_to(base_root))
+    png_path = images_ranges_dir / png_name
+    if png_path.is_symlink() or not png_path.resolve().is_relative_to(images_ranges_dir):
+        return None, None
+    try:
+        render_wiring_png(resolved, png_path, production_root=base_root, reuse_cached=True)
+    except OSError:
+        return None, None
+    except (ValueError, csv.Error) as exc:
+        raise HTTPException(status_code=409, detail="Invalid wiring profile.") from exc
+    return png_path, png_name
 
 
 def _build_wiring_range_response(file_path: Path) -> WiringRangeResponse:
@@ -580,7 +563,7 @@ def get_wiring_image(kind: Literal["range", "plate"], image_name: str) -> FileRe
     return FileResponse(
         candidate,
         media_type="image/png",
-        headers={"Cache-Control": "public, max-age=3600"},
+        headers={"Cache-Control": "no-cache" if kind == "range" else "public, max-age=3600"},
     )
 
 

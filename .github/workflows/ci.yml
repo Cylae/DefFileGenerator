@@ -110,6 +110,7 @@ jobs:
               "DefFileGenerator/vendors/__init__.py",
               "DefFileGenerator/vendors/_base.py",
               "DefFileGenerator/virtual_lab/modbus_sim.py",
+              "DefFileGenerator/wiring_illustrations.py",
               "web/__init__.py",
               "web/app.py",
               "web/middleware.py",

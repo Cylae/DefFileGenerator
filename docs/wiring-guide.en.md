@@ -41,6 +41,8 @@ Each serial port uses one set of framing settings. For example, a group configur
 1. **21 shared HD CAD plates** (`docs/images/`): reference pinouts by bus family (RS-485 2-wire/4-wire, Ethernet/Modbus TCP, 120 Ω termination, WebdynSunPM commissioning).
 2. **888 unique per-equipment / per-reference illustrations** (1 unique PNG per equipment definition: **864** `production/` + **24** `catalog/` across **164+ manufacturers**, stamped with the CSV `SHA` prefix): generated locally via `python scripts/dev_actions.py refresh-wiring` (into gitignored `docs/images/ranges/`) or rendered on-demand in **Web Studio** (`web/wiring_bundle.py`).
 
+Web Studio and `refresh-wiring` use the [same renderer](../DefFileGenerator/wiring_illustrations.py). For Gill and IMT, the catalog index identifies the companion INI even when multiple models share it. Web Studio keeps each library's diagrams separate and refreshes the PNG when the CSV or the availability of its INI changes. The Python wheel includes the renderer. The catalogs and HD plates are distributed separately.
+
 ### Commissioning quick-reference (recently certified ranges)
 
 | Equipment / Range | Bus | Default settings / Wiring notes |

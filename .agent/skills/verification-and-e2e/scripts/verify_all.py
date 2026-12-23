@@ -47,6 +47,7 @@ REQUIRED_WHEEL_FILES = {
     "DefFileGenerator/vendors/__init__.py",
     "DefFileGenerator/vendors/_base.py",
     "DefFileGenerator/virtual_lab/modbus_sim.py",
+    "DefFileGenerator/wiring_illustrations.py",
     "web/__init__.py",
     "web/app.py",
     "web/middleware.py",
@@ -58,6 +59,39 @@ REQUIRED_WHEEL_FILES = {
     "web/static/index.html",
     "web/static/styles.css",
 }
+
+
+# Import directly from the newly built wheel. A developer checkout can otherwise
+# hide a runtime dependency on scripts/ when rendering the first diagram.
+WHEEL_WIRING_PROBE = r"""
+import sys
+from pathlib import Path
+
+wheel = Path(sys.argv[1]).resolve()
+sys.path.insert(0, str(wheel))
+sys.modules["scripts"] = None
+from PIL import Image
+from DefFileGenerator import wiring_illustrations
+from DefFileGenerator.project_layout import ProjectLayout
+from web import app, wiring_bundle
+
+for module in (app, wiring_bundle, wiring_illustrations):
+    if not Path(module.__file__).is_relative_to(wheel):
+        raise RuntimeError(f"Expected a wheel import, got {module.__file__}")
+
+root = Path.cwd()
+app._library_layout = lambda: ProjectLayout(root)
+csv = root / "production/Example/M1/WebdynSunPM/MET_Example_M1_Generic.csv"
+csv.parent.mkdir(parents=True)
+csv.write_bytes(b"Modbus;Meter;Example;M1;;;;;;;\r\n1;3;0;U16;;Value;value;1;0;;4\r\n")
+png, _ = wiring_bundle._resolve_range_diagram_for_csv(csv)
+if png is None:
+    raise RuntimeError("Missing wiring image")
+with Image.open(png) as image:
+    if image.format != "PNG" or image.size != (1200, 700):
+        raise RuntimeError("Unexpected wiring image")
+    image.verify()
+"""
 
 
 @dataclass
@@ -185,6 +219,15 @@ def _check_wheel(env: dict[str, str], temp_dir: Path) -> CheckResult:
         return CheckResult(
             name, False, elapsed, f"FAIL (unexpected test files: {bundled_tests[:3]})"
         )
+    smoke = subprocess.run(
+        [sys.executable, "-I", "-c", WHEEL_WIRING_PROBE, str(wheels[0])],
+        cwd=temp_dir,
+        env=env,
+        timeout=60,
+    )
+    elapsed = time.monotonic() - start
+    if smoke.returncode:
+        return CheckResult(name, False, elapsed, "FAIL (wheel wiring probe)")
     return CheckResult(name, True, elapsed, f"PASS ({wheels[0].name})")
 
 

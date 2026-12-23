@@ -502,9 +502,12 @@ def test_governance_audit_passes_repo_and_detects_violations(tmp_path: Path) -> 
     assert "REQUIRED_WHEEL_FILES drift" in joined
     assert "missing critical runtime modules" in joined
     assert "web/extra_router.py" in joined
-    assert {"web/versions_discovery.py", "web/wiring_bundle.py"}.issubset(
-        dev_actions.REQUIRED_WHEEL_FILES
-    )
+    assert "DefFileGenerator/wiring_illustrations.py" in joined
+    assert {
+        "web/versions_discovery.py",
+        "web/wiring_bundle.py",
+        "DefFileGenerator/wiring_illustrations.py",
+    }.issubset(dev_actions.REQUIRED_WHEEL_FILES)
 
 
 def test_audit_secrets_passes_repo_and_flags_synthetic_secret(tmp_path: Path) -> None:

@@ -1,7 +1,7 @@
 {
   "phase": "EXECUTED_PASS",
   "branch": "feature/catalog-rebuild-20261223",
-  "commit": "82c34952",
+  "commit": "232d7855",
   "assignments": {
     "archaeologist": "discovery",
     "architect": "integration",
@@ -15,8 +15,8 @@
   "facts": [
     "Python >=3.11, uv.lock, setuptools, pytest with branch coverage floor 75%",
     "CLI, CustomTkinter and FastAPI share generator and extraction code",
-    "655 certified CSV/INI pairs across 152 manufacturers in production/",
     "864 certified CSV/INI pairs across 164 manufacturers in production/ (205,521 CSV data rows)",
+    "24 indexed Gill and IMT profiles use 17 distinct Classic INIs. All 888 equipment profiles have distinct wiring diagrams.",
     "426 SHA-256 archived source documents across 93 manufacturers in sources/MANIFEST.json",
     "257 per-manufacturer README_DOC.md provenance guides (93 in sources/ + 164 in production/)",
     "Classic request and variable tables are distinct from the 11-field SunPM format",
@@ -43,7 +43,7 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Run full post-final-edit verification suite, bind challenge_ledger.json, and verify gatekeeper --check signoff",
+  "next_micro_task": "Compare the signoff and clean-room reports with HEAD. If both pass for the same commit, prepare the catalog rebuild for integration into main. Preserve the 864 production and 24 supplementary definitions.",
   "work_log": [
     {
       "done": "Governance: AGENTS.md section 8 (micro-commit/push, Modbus sourcing, Webdyn conformity, token economy), CLAUDE.md pointer, state.json tracking keys",
@@ -89,6 +89,15 @@
     {
       "done": "Full codebase audit, script typing fix (rebuild_definitions.py), pixel-perfect wiring generator fixes (normalized keys, zero pill clipping, exact terminal Y wire alignment, LOGGER/OTH sub-labels, 888 unique PNGs across 864 production + 24 catalog), Web Studio catalog wiring support, and verify_all.py --full (12/12 PASS, 4710 passed, 7 skipped, 85.37% coverage)",
       "sources": [],
+      "date": "2026-12-23"
+    },
+    {
+      "done": "Resumed from signed commit 232d7855. Packaged the wiring renderer, corrected the seven shared INI labels, isolated library caches, and verified atomic PNG replacement. Checked 888 distinct PNGs, 864 production INIs in check-only mode, and all 24 supplementary bundles via 120 HTTP responses from an isolated wheel installation.",
+      "sources": [
+        "catalog/Gill/definitions.index.json",
+        "catalog/IMT/definitions.index.json",
+        "production/CATALOG.json"
+      ],
       "date": "2026-12-23"
     }
   ],
@@ -137,6 +146,6 @@
       }
     ]
   },
-  "commit_hash": "82c34952",
-  "updated_at": "2026-12-23T08:11:00+00:00"
+  "commit_hash": "232d7855",
+  "updated_at": "2026-12-23T09:55:33+00:00"
 }
