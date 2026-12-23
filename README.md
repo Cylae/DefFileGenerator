@@ -171,14 +171,14 @@ Every manufacturer folder contains its own **`README_DOC.md`**:
 
 ```text
 DefFileGenerator/
-├── DefFileGenerator/   # Core engine, 23 vendor modules, SunSpec, discovery, CLI, GUI & virtual_lab
-├── web/                # FastAPI Web Studio backend & static frontend (`web/static/`)
+├── DefFileGenerator/   # Modular V2 packages: core/, semantics/, extractors/, cli/, gui_parts/, sunspec/ (+ data/), vendors/ (+ data/), discovery/ & virtual_lab/
+├── web/                # FastAPI Web Studio backend (app.py, services/) & modular frontend (frontend/ -> static/app.js)
 ├── production/         # 864 certified CSV/INI pairs across 164 manufacturers (`<Mfg>/<Range>/`) + README_DOC.md
 ├── sources/            # 426 SHA-256 archived primary manuals across 93 vendors (`MANIFEST.json`) + README_DOC.md
 ├── catalog/            # 24 supplementary Gill & IMT pairs
-├── scripts/            # Unified dev_actions.py, rebuild_definitions.py, wiring & validation scripts
-├── tests/              # 4,100+ unit, oracle, fuzz, matrix & E2E tests
-└── docs/               # Bilingual EN/FR manuals & 21 HD CAD wiring plates (`docs/images/`)
+├── scripts/            # Unified dev_actions.py, rebuild_definitions.py, build_web_frontend.py, wiring & validation scripts
+├── tests/              # 4,700+ unit, oracle, fuzz, matrix & E2E tests
+└── docs/               # Bilingual EN/FR manuals, ADRs & 21 HD CAD wiring plates (`docs/images/`)
 ```
 
 Licensed under the **MIT License**. See [`docs/index.md`](docs/index.md) for all bilingual manuals and [`CHANGELOG.md`](CHANGELOG.md) for release history.

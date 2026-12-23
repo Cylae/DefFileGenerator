@@ -28,22 +28,22 @@ if __name__ == "__main__":
         sys.path.insert(0, str(_repo_root))
 
 try:
-    import openpyxl  # noqa: E402
+    import openpyxl
 except ModuleNotFoundError as exc:
     raise ModuleNotFoundError(
         "No module named 'openpyxl'. Please run this script with the virtual environment "
         "(e.g. .venv\\Scripts\\python.exe) or install openpyxl via 'pip install openpyxl'."
     ) from exc
 
-from DefFileGenerator.def_gen import Generator  # noqa: E402
-from DefFileGenerator.extractor import _check_excel_archive, _read_excel_data  # noqa: E402
-from DefFileGenerator.io_utils import staged_text_output  # noqa: E402
-from DefFileGenerator.knowledge_miner import is_canonical_sunpm_tag  # noqa: E402
-from DefFileGenerator.production_governor import verify_file_pillars  # noqa: E402
-from DefFileGenerator.project_layout import PROJECT_LAYOUT  # noqa: E402
-from DefFileGenerator.range_consolidator import _occupied_slots, is_legacy_range  # noqa: E402
-from DefFileGenerator.versioning import sync_versioning_for_range  # noqa: E402
-from DefFileGenerator.webdynsun_ini import (  # noqa: E402
+from DefFileGenerator.def_gen import Generator
+from DefFileGenerator.extractor import _check_excel_archive, _read_excel_data
+from DefFileGenerator.io_utils import staged_text_output
+from DefFileGenerator.knowledge_miner import is_canonical_sunpm_tag
+from DefFileGenerator.production_governor import verify_file_pillars
+from DefFileGenerator.project_layout import PROJECT_LAYOUT
+from DefFileGenerator.range_consolidator import _occupied_slots, is_legacy_range
+from DefFileGenerator.versioning import sync_versioning_for_range
+from DefFileGenerator.webdynsun_ini import (
     convert_sunpm_csv_to_webdynsun_ini,
     verify_webdynsun_ini,
 )

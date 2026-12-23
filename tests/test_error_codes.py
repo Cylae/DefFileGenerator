@@ -15,7 +15,11 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_def_gen_issue_codes_registered_in_catalog() -> None:
-    def_gen_text = (REPO_ROOT / "DefFileGenerator" / "def_gen.py").read_text(encoding="utf-8")
+    core_files = [
+        REPO_ROOT / "DefFileGenerator" / "def_gen.py",
+        *sorted((REPO_ROOT / "DefFileGenerator" / "core").glob("*.py")),
+    ]
+    def_gen_text = "\n".join(path.read_text(encoding="utf-8") for path in core_files)
     emitted_codes = set(re.findall(r'code=["\']([A-Z0-9_]+)["\']', def_gen_text))
     assert emitted_codes
     missing = emitted_codes - set(ERROR_CODE_CATALOG)

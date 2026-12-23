@@ -24,153 +24,153 @@ if not __package__:
     if _pkg_parent not in sys.path:
         sys.path.insert(0, _pkg_parent)
 
-from DefFileGenerator.def_gen import Generator as Generator  # noqa: E402
-from DefFileGenerator.def_gen import peek_generator as peek_generator  # noqa: E402
-from DefFileGenerator.extractors import columns as _columns  # noqa: E402
-from DefFileGenerator.extractors import excel as _excel  # noqa: E402
-from DefFileGenerator.extractors import mapper as _mapper  # noqa: E402
-from DefFileGenerator.extractors import pdf as _pdf  # noqa: E402
-from DefFileGenerator.extractors import security as _security  # noqa: E402
-from DefFileGenerator.extractors import structured as _structured  # noqa: E402
-from DefFileGenerator.extractors.columns import (  # noqa: E402
+from DefFileGenerator.def_gen import Generator as Generator
+from DefFileGenerator.def_gen import peek_generator as peek_generator
+from DefFileGenerator.extractors import columns as _columns
+from DefFileGenerator.extractors import excel as _excel
+from DefFileGenerator.extractors import mapper as _mapper
+from DefFileGenerator.extractors import pdf as _pdf
+from DefFileGenerator.extractors import security as _security
+from DefFileGenerator.extractors import structured as _structured
+from DefFileGenerator.extractors.columns import (
     COLUMN_MAPPING as _DEFAULT_COLUMN_MAPPING,
 )
-from DefFileGenerator.extractors.columns import (  # noqa: E402
+from DefFileGenerator.extractors.columns import (
     MODBUS_HEADER_KEYWORDS as MODBUS_HEADER_KEYWORDS,
 )
-from DefFileGenerator.extractors.columns import (  # noqa: E402
+from DefFileGenerator.extractors.columns import (
     NAME_INDICATOR_TERMS as NAME_INDICATOR_TERMS,
 )
-from DefFileGenerator.extractors.columns import (  # noqa: E402
+from DefFileGenerator.extractors.columns import (
     NON_ADDRESS_COLUMN_TERMS as NON_ADDRESS_COLUMN_TERMS,
 )
-from DefFileGenerator.extractors.columns import (  # noqa: E402
+from DefFileGenerator.extractors.columns import (
     PDF_COMM_KEYWORDS as PDF_COMM_KEYWORDS,
 )
-from DefFileGenerator.extractors.columns import (  # noqa: E402
+from DefFileGenerator.extractors.columns import (
     PDF_METADATA_KEYWORDS as PDF_METADATA_KEYWORDS,
 )
-from DefFileGenerator.extractors.columns import (  # noqa: E402
+from DefFileGenerator.extractors.columns import (
     RE_ADDR_RANGE as RE_ADDR_RANGE,
 )
-from DefFileGenerator.extractors.columns import (  # noqa: E402
+from DefFileGenerator.extractors.columns import (
     RE_CLEAN_WHITESPACE as RE_CLEAN_WHITESPACE,
 )
-from DefFileGenerator.extractors.columns import (  # noqa: E402
+from DefFileGenerator.extractors.columns import (
     RE_COMPACT_DIGITS as RE_COMPACT_DIGITS,
 )
-from DefFileGenerator.extractors.columns import (  # noqa: E402
+from DefFileGenerator.extractors.columns import (
     RE_FIRST_ADDR_CANDIDATE as RE_FIRST_ADDR_CANDIDATE,
 )
-from DefFileGenerator.extractors.columns import (  # noqa: E402
+from DefFileGenerator.extractors.columns import (
     RE_HEADER_ALNUM as RE_HEADER_ALNUM,
 )
-from DefFileGenerator.extractors.columns import (  # noqa: E402
+from DefFileGenerator.extractors.columns import (
     RE_HEURISTIC_RW as RE_HEURISTIC_RW,
 )
-from DefFileGenerator.extractors.columns import (  # noqa: E402
+from DefFileGenerator.extractors.columns import (
     RE_HEURISTIC_TYPE as RE_HEURISTIC_TYPE,
 )
-from DefFileGenerator.extractors.columns import (  # noqa: E402
+from DefFileGenerator.extractors.columns import (
     RE_HEURISTIC_UNIT as RE_HEURISTIC_UNIT,
 )
-from DefFileGenerator.extractors.columns import (  # noqa: E402
+from DefFileGenerator.extractors.columns import (
     RE_HEX_OR_DEC as RE_HEX_OR_DEC,
 )
-from DefFileGenerator.extractors.columns import (  # noqa: E402
+from DefFileGenerator.extractors.columns import (
     _cached_header_score as _cached_header_score,
 )
-from DefFileGenerator.extractors.columns import (  # noqa: E402
+from DefFileGenerator.extractors.columns import (
     _section_register_type as _section_register_type,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     ET as ET,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     HAS_DEFUSEDXML as HAS_DEFUSEDXML,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     HAS_OPENPYXL as HAS_OPENPYXL,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     HAS_PDFPLUMBER as HAS_PDFPLUMBER,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     MAX_DOCUMENT_INPUT_BYTES as MAX_DOCUMENT_INPUT_BYTES,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     MAX_EXCEL_ARCHIVE_BYTES as MAX_EXCEL_ARCHIVE_BYTES,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     MAX_EXCEL_ARCHIVE_MEMBER_BYTES as MAX_EXCEL_ARCHIVE_MEMBER_BYTES,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     MAX_EXCEL_ARCHIVE_MEMBERS as MAX_EXCEL_ARCHIVE_MEMBERS,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     MAX_EXCEL_INPUT_BYTES as MAX_EXCEL_INPUT_BYTES,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     MAX_EXCEL_SHEET_CELLS as MAX_EXCEL_SHEET_CELLS,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     MAX_HEADER_COLUMNS as MAX_HEADER_COLUMNS,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     MAX_PDF_PAGES as MAX_PDF_PAGES,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     SECURITY_EXCEPTIONS as SECURITY_EXCEPTIONS,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     XML_PARSE_ERRORS as XML_PARSE_ERRORS,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     ExtractionError as ExtractionError,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     _BoundedZipStream as _BoundedZipStream,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     _LazyModule as _LazyModule,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     _pdf_errors as _pdf_errors,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     _read_document_data as _read_document_data,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     _read_excel_data as _read_excel_data,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     is_delimited_text as is_delimited_text,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     logger as logger,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     openpyxl as openpyxl,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     pdfplumber as pdfplumber,
 )
-from DefFileGenerator.extractors.security import (  # noqa: E402
+from DefFileGenerator.extractors.security import (
     xlrd as xlrd,
 )
-from DefFileGenerator.extractors.structured import (  # noqa: E402
+from DefFileGenerator.extractors.structured import (
     _json_float as _json_float,
 )
-from DefFileGenerator.extractors.structured import (  # noqa: E402
+from DefFileGenerator.extractors.structured import (
     _json_register as _json_register,
 )
-from DefFileGenerator.extractors.structured import (  # noqa: E402
+from DefFileGenerator.extractors.structured import (
     _unique_json_fields as _unique_json_fields,
 )
-from DefFileGenerator.io_utils import (  # noqa: E402
+from DefFileGenerator.io_utils import (
     paths_refer_to_same_file as paths_refer_to_same_file,
 )
-from DefFileGenerator.io_utils import (  # noqa: E402
+from DefFileGenerator.io_utils import (
     staged_text_output as staged_text_output,
 )
 
@@ -220,6 +220,7 @@ class Extractor:
 
     @staticmethod
     def normalize_type(t: Any) -> str:
+        """Normalize a raw Modbus type token using Generator normalization."""
         return _columns.normalize_type(t)
 
     @staticmethod
@@ -267,6 +268,7 @@ class Extractor:
     def extract_from_excel(
         self, filepath: str, sheet_name: str | None = None
     ) -> Iterator[Iterator[dict[str, Any]]]:
+        """Extract register tables from an Excel (.xlsx/.xlsm/.xls) workbook."""
         if not filepath.lower().endswith(".xls") and not HAS_OPENPYXL:
             logging.error("openpyxl is required for Excel extraction.")
             return iter([])
@@ -280,6 +282,7 @@ class Extractor:
         filepath: str,
         pages: int | list[int | str] | str | None = None,
     ) -> Iterator[Iterator[dict[str, Any]]]:
+        """Extract bounded register tables from a PDF document."""
         return _pdf.extract_from_pdf(
             filepath,
             pages,
@@ -288,6 +291,7 @@ class Extractor:
         )
 
     def extract_from_csv(self, filepath: str) -> Iterator[Iterator[dict[str, Any]]]:
+        """Extract register rows from delimited CSV, TSV, or TXT files."""
         return _structured.extract_from_csv(
             filepath,
             csv_mod=csv,
@@ -295,6 +299,7 @@ class Extractor:
         )
 
     def extract_from_xml(self, filepath: str) -> Iterator[Iterator[dict[str, Any]]]:
+        """Extract register rows from an XML file using defusedxml."""
         return _structured.extract_from_xml(
             filepath,
             has_defusedxml=HAS_DEFUSEDXML,
@@ -302,6 +307,7 @@ class Extractor:
         )
 
     def extract_from_json(self, filepath: str) -> Iterator[Iterator[dict[str, Any]]]:
+        """Extract register rows from a structured Modbus JSON file."""
         return _structured.extract_from_json(filepath)
 
     def _normalize_scaling(self, row: dict[str, Any], line: int) -> None:
@@ -312,6 +318,7 @@ class Extractor:
         tables: Iterable[Iterable[dict[str, Any]]] | None,
         address_offset: int = 0,
     ) -> Iterator[dict[str, Any]]:
+        """Map extracted tables to canonical Webdyn fields and normalize register rows."""
         return _mapper.map_and_clean(
             tables,
             address_offset,

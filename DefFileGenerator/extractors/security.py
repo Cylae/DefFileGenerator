@@ -8,6 +8,7 @@ import importlib.util
 import io
 import logging
 import os
+import sys
 import threading
 import zipfile
 from functools import lru_cache
@@ -36,12 +37,18 @@ class ExtractionError(RuntimeError):
 
 def _read_document_data(filepath: str) -> bytes:
     """Bound reads on the opened file, even if it grows during extraction."""
+    ext_mod = sys.modules.get("DefFileGenerator.extractor")
+    max_bytes = int(
+        getattr(ext_mod, "MAX_DOCUMENT_INPUT_BYTES", MAX_DOCUMENT_INPUT_BYTES)
+        if ext_mod is not None
+        else MAX_DOCUMENT_INPUT_BYTES
+    )
     data = io.BytesIO()
     with open(filepath, "rb") as source:
-        while chunk := source.read(min(65536, MAX_DOCUMENT_INPUT_BYTES + 1 - data.tell())):
-            if data.tell() + len(chunk) > MAX_DOCUMENT_INPUT_BYTES:
+        while chunk := source.read(min(65536, max_bytes + 1 - data.tell())):
+            if data.tell() + len(chunk) > max_bytes:
                 raise ExtractionError(
-                    f"Document exceeds the maximum input size of {MAX_DOCUMENT_INPUT_BYTES} bytes."
+                    f"Document exceeds the maximum input size of {max_bytes} bytes."
                 )
             data.write(chunk)
     return data.getvalue()

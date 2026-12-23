@@ -57,7 +57,7 @@ include = ["DefFileGenerator*", "web*"]
 exclude = ["tests*"]
 
 [tool.setuptools.package-data]
-DefFileGenerator = ["dataset_knowledge.json"]
+DefFileGenerator = ["dataset_knowledge.json", "sunspec/data/*.json", "vendors/data/*.json"]
 web = ["static/*"]
 
 [tool.pytest.ini_options]
@@ -75,7 +75,7 @@ line-length = 100
 exclude = ["scratch", ".worktrees"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B"]
+select = ["E", "F", "I", "UP", "B", "RUF100"]
 ignore = ["E501", "B008"]
 
 [tool.mypy]

@@ -14,6 +14,7 @@ Strictly aligned with WebdynSunPM specifications:
 from __future__ import annotations
 
 import csv
+import importlib.resources
 import json
 from functools import lru_cache
 from pathlib import Path
@@ -94,14 +95,14 @@ def write_certified_csv(
         )
 
 
-_CLASSIC_DATA_PATH = Path(__file__).resolve().parent / "data" / "classic.json"
-
-
 @lru_cache(maxsize=1)
 def _load_classic_data() -> dict[str, list[dict[str, Any]]]:
-    data: dict[str, list[dict[str, Any]]] = json.loads(
-        _CLASSIC_DATA_PATH.read_text(encoding="utf-8")
+    raw = (
+        importlib.resources.files(__package__ or "DefFileGenerator.vendors")
+        .joinpath("data/classic.json")
+        .read_text(encoding="utf-8")
     )
+    data: dict[str, list[dict[str, Any]]] = json.loads(raw)
     return data
 
 

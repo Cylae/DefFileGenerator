@@ -14,9 +14,9 @@ References:
 
 from __future__ import annotations
 
+import importlib.resources
 import json
 from dataclasses import dataclass, field
-from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -116,8 +116,11 @@ class SunSpecModelDef:
         return result
 
 
-_DATA_PATH = Path(__file__).resolve().parent / "data" / "models.json"
-_RAW_DATA = json.loads(_DATA_PATH.read_text(encoding="utf-8"))
+_RAW_DATA = json.loads(
+    importlib.resources.files(__package__ or "DefFileGenerator.sunspec")
+    .joinpath("data/models.json")
+    .read_text(encoding="utf-8")
+)
 
 _POINT_CONSTANTS: dict[str, list[SunSpecPoint]] = {
     name: [SunSpecPoint(**pt) for pt in pts] for name, pts in _RAW_DATA["point_constants"].items()

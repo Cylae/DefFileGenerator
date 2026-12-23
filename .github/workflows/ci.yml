@@ -75,6 +75,8 @@ jobs:
         run: python -m DefFileGenerator.main catalog verify --json
       - name: Run independent oracle and hostile manual fuzz tests
         run: python -m pytest -p no:cacheprovider tests/test_independent_oracle.py tests/fuzz/test_hostile_manuals_fuzz.py
+      - name: Verify Web Frontend Bundle Sync
+        run: python scripts/build_web_frontend.py --check
       - name: Verify Web DOM Parity
         run: python scripts/verify_web_dom.py
       - name: Verify Web Frontend JS Contracts
@@ -174,6 +176,7 @@ jobs:
         run: |
           python -W error::RuntimeWarning -m DefFileGenerator.main --version
           python scripts/dev_actions.py repo-hygiene
+          python scripts/build_web_frontend.py --check
           python scripts/verify_web_dom.py
           node tests/interface_frontend_contracts.js web/static/app.js
           python scripts/validate_production.py

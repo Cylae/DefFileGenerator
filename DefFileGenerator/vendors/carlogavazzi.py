@@ -60,15 +60,20 @@ class CarloGavazziDefinitionsEngine(BaseVendorDefinitionsEngine):
             lines.append(cls.format_row(idx, reg))
         cls._write_lines(output_path, lines)
 
-    _DATA_PATH = Path(__file__).resolve().parent / "data" / "carlogavazzi.json"
     _DATA_CACHE: dict[str, list[dict[str, str]]] | None = None
 
     @classmethod
     def _load_registers(cls, key: str) -> list[ModbusRegisterDef]:
         if cls._DATA_CACHE is None:
+            import importlib.resources
             import json
 
-            cls._DATA_CACHE = json.loads(cls._DATA_PATH.read_text(encoding="utf-8"))
+            raw = (
+                importlib.resources.files(__package__ or "DefFileGenerator.vendors")
+                .joinpath("data/carlogavazzi.json")
+                .read_text(encoding="utf-8")
+            )
+            cls._DATA_CACHE = json.loads(raw)
         return [ModbusRegisterDef(**row) for row in cls._DATA_CACHE[key]]
 
     @classmethod

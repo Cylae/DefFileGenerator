@@ -9,6 +9,7 @@ backward compatibility for all callers, CLI scripts, and unit tests.
 from __future__ import annotations
 
 import argparse
+import csv as csv
 import logging
 import os
 import re
@@ -23,7 +24,7 @@ if not __package__:
     if _repo_root not in sys.path:
         sys.path.insert(0, _repo_root)
 
-from DefFileGenerator.core.csv_writer import (  # noqa: E402
+from DefFileGenerator.core.csv_writer import (
     generate_template as _core_generate_template,
 )
 from DefFileGenerator.core.csv_writer import (
@@ -32,7 +33,7 @@ from DefFileGenerator.core.csv_writer import (
 from DefFileGenerator.core.csv_writer import (
     write_output_csv as _core_write_output_csv,
 )
-from DefFileGenerator.core.models import (  # noqa: E402
+from DefFileGenerator.core.models import (
     _PLACEHOLDER_NAME,
     _READ_ACTIONS,
     _TRAILING_NON_DIGIT_RE,
@@ -57,7 +58,7 @@ from DefFileGenerator.core.models import (  # noqa: E402
     _normalize_address_cached,
     peek_generator,
 )
-from DefFileGenerator.core.sanitization import (  # noqa: E402
+from DefFileGenerator.core.sanitization import (
     calculate_coefficients as _core_calculate_coefficients,
 )
 from DefFileGenerator.core.sanitization import (
@@ -75,7 +76,7 @@ from DefFileGenerator.core.sanitization import (
 from DefFileGenerator.core.sanitization import (
     valid_definition_header as _core_valid_definition_header,
 )
-from DefFileGenerator.core.types_and_addresses import (  # noqa: E402
+from DefFileGenerator.core.types_and_addresses import (
     DEFAULT_REGISTER_TYPE_MAP,
 )
 from DefFileGenerator.core.types_and_addresses import (
@@ -111,7 +112,7 @@ from DefFileGenerator.core.types_and_addresses import (
 from DefFileGenerator.core.types_and_addresses import (
     validate_type as _core_validate_type,
 )
-from DefFileGenerator.core.validator import (  # noqa: E402
+from DefFileGenerator.core.validator import (
     validate_csv_detailed as _core_validate_csv_detailed,
 )
 from DefFileGenerator.core.validator import (
@@ -138,7 +139,7 @@ from DefFileGenerator.core.validator import (
 from DefFileGenerator.core.validator import (
     validate_row_type as _core_validate_row_type,
 )
-from DefFileGenerator.io_utils import (  # noqa: E402
+from DefFileGenerator.io_utils import (
     _atomic_replace,
     paths_refer_to_same_file,
     staged_text_output,
@@ -167,42 +168,52 @@ class Generator:
 
     @staticmethod
     def sanitize_csv_field(val: Any) -> str:
+        """Sanitize a CSV field value against formula injection and delimiter issues."""
         return _core_sanitize_csv_field(val)
 
     @staticmethod
     def sanitize_unit(value: Any) -> str:
+        """Sanitize an engineering unit string."""
         return _core_sanitize_unit(value)
 
     @staticmethod
     def normalize_protocol(protocol_str: Any) -> str:
+        """Normalize a protocol name into its canonical WebdynSunPM identifier."""
         return _core_normalize_protocol(protocol_str)
 
     @staticmethod
     def valid_definition_header(header: list[str]) -> bool:
+        """Check whether a CSV header row conforms to the 11-column WebdynSunPM format."""
         return _core_valid_definition_header(header)
 
     @staticmethod
     def normalize_type(dtype: Any) -> str:
+        """Normalize a Modbus data type into its canonical WebdynSunPM type code."""
         return _core_normalize_type(dtype)
 
     @staticmethod
     def is_canonical_type(dtype: str) -> bool:
+        """Return True if dtype is already a canonical WebdynSunPM type code."""
         return _core_is_canonical_type(dtype)
 
     @staticmethod
     def validate_type(dtype: str) -> bool:
+        """Validate whether dtype is a supported canonical WebdynSunPM data type."""
         return _core_validate_type(dtype)
 
     @staticmethod
     def normalize_address_val(addr_part: Any) -> str:
+        """Normalize a raw Modbus register address token."""
         return _core_normalize_address_val(addr_part)
 
     @staticmethod
     def validate_address(address: Any, dtype: str, strict: bool = True) -> bool:
+        """Validate a register address or bit-sliced address against its data type."""
         return _core_validate_address(address, dtype, strict=strict)
 
     @staticmethod
     def get_register_count(dtype: str, address: str) -> int:
+        """Return the number of 16-bit Modbus registers occupied by dtype."""
         return _core_get_register_count(dtype, address)
 
     @staticmethod
@@ -216,6 +227,7 @@ class Generator:
         line_num: int | None = None,
         name: str | None = None,
     ) -> str:
+        """Apply an integer address offset to a decimal or bit-sliced register address."""
         return _core_apply_address_offset(address, offset, line_num=line_num, name=name)
 
     def _process_name_and_tag(
@@ -600,6 +612,7 @@ class Generator:
         *,
         check_overlap: bool = True,
     ) -> ValidationReport:
+        """Validate WebdynSunPM CSV text content and return a structured ValidationReport."""
         return _core_validate_csv_text_detailed(
             text,
             filename=filename,
@@ -618,6 +631,7 @@ class Generator:
         *,
         check_overlap: bool = True,
     ) -> ValidationReport:
+        """Validate a WebdynSunPM CSV file on disk and return a structured ValidationReport."""
         return _core_validate_csv_detailed(
             filepath,
             strict=strict,
@@ -633,6 +647,7 @@ class Generator:
         strict: bool = False,
         strict_overlap: bool | None = None,
     ) -> bool:
+        """Validate a WebdynSunPM CSV file and return True if it passes all checks."""
         report = self.validate_csv_detailed(filepath, strict=strict, strict_overlap=strict_overlap)
         return report.is_valid
 
@@ -645,6 +660,7 @@ class Generator:
         validation_strict: bool | None = None,
         **kwargs: Any,
     ) -> bool:
+        """Write processed register rows to an atomic WebdynSunPM 11-column semicolon CSV."""
         return _core_write_output_csv(
             output,
             processed_rows,

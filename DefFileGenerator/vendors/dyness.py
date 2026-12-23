@@ -35,9 +35,9 @@ if __name__ == "__main__":
     if str(_repo_root) not in sys.path:
         sys.path.insert(0, str(_repo_root))
 
-from DefFileGenerator.def_gen import _PLACEHOLDER_NAME, Generator  # noqa: E402
-from DefFileGenerator.knowledge_miner import infer_sunpm_tag, normalize_tag_to_sunpm  # noqa: E402
-from DefFileGenerator.project_layout import PROJECT_LAYOUT  # noqa: E402
+from DefFileGenerator.def_gen import _PLACEHOLDER_NAME, Generator
+from DefFileGenerator.knowledge_miner import infer_sunpm_tag, normalize_tag_to_sunpm
+from DefFileGenerator.project_layout import PROJECT_LAYOUT
 
 __all__ = [
     "DynessDefinitionGenerator",

@@ -23,239 +23,239 @@ import anyio
 # Inject parent directory to import core modules cleanly
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile  # noqa: E402
-from fastapi.concurrency import run_in_threadpool  # noqa: E402
-from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
-from fastapi.responses import FileResponse  # noqa: E402
-from fastapi.staticfiles import StaticFiles  # noqa: E402
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.concurrency import run_in_threadpool
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
-from DefFileGenerator._version import __version__  # noqa: E402
-from DefFileGenerator.def_gen import (  # noqa: E402
+from DefFileGenerator._version import __version__
+from DefFileGenerator.def_gen import (
     Generator,
     run_generator,
 )
-from DefFileGenerator.extractor import Extractor  # noqa: E402
-from DefFileGenerator.io_utils import (  # noqa: E402
+from DefFileGenerator.extractor import Extractor
+from DefFileGenerator.io_utils import (
     definition_preview,
     iter_definition_csvs,
 )
-from web.middleware import (  # noqa: E402
+from web.middleware import (
     MAX_EDIT_BYTES as MAX_EDIT_BYTES,
 )
-from web.middleware import (  # noqa: E402
+from web.middleware import (
     MAX_MULTIPART_OVERHEAD_BYTES as MAX_MULTIPART_OVERHEAD_BYTES,
 )
-from web.middleware import (  # noqa: E402
+from web.middleware import (
     MAX_UPLOAD_BYTES as MAX_UPLOAD_BYTES,
 )
-from web.middleware import (  # noqa: E402
+from web.middleware import (
     MAX_WEB_REGISTERS as MAX_WEB_REGISTERS,
 )
-from web.middleware import (  # noqa: E402
+from web.middleware import (
     UPLOAD_CHUNK_BYTES as UPLOAD_CHUNK_BYTES,
 )
-from web.middleware import (  # noqa: E402
+from web.middleware import (
     UPLOAD_PATHS as UPLOAD_PATHS,
 )
-from web.middleware import (  # noqa: E402
+from web.middleware import (
     BrowserSecurityMiddleware as BrowserSecurityMiddleware,
 )
-from web.middleware import (  # noqa: E402
+from web.middleware import (
     UploadBodyLimitMiddleware as UploadBodyLimitMiddleware,
 )
-from web.middleware import (  # noqa: E402
+from web.middleware import (
     UploadRoute as UploadRoute,
 )
-from web.middleware import (  # noqa: E402
+from web.middleware import (
     _classify_pillar_issues as _classify_pillar_issues,
 )
-from web.middleware import (  # noqa: E402
+from web.middleware import (
     _sanitize_upload_filename as _sanitize_upload_filename,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     AuditResponse as AuditResponse,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     CatalogEntryItem as CatalogEntryItem,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     CatalogSearchResponse as CatalogSearchResponse,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     CatalogVerifyIssueItem as CatalogVerifyIssueItem,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     CatalogVerifyResponse as CatalogVerifyResponse,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     CommitRequest as CommitRequest,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     CompanionIniResponse as CompanionIniResponse,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     ConvertResponse as ConvertResponse,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     DiscoveryLookupRequest as DiscoveryLookupRequest,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     DiscoveryResponse as DiscoveryResponse,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     HealthResponse as HealthResponse,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     InspectResponse as InspectResponse,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     LibraryItem as LibraryItem,
 )
 from web.schemas import (
     LibrarySource as LibrarySource,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     PillarsResponse as PillarsResponse,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     RegisterEditItem as RegisterEditItem,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     RestoreRequest as RestoreRequest,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     RevalidateDefinitionRequest as RevalidateDefinitionRequest,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     RevalidateDefinitionResponse as RevalidateDefinitionResponse,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     SourcesVerifyResponse as SourcesVerifyResponse,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     SunSpecEvaluateResponse as SunSpecEvaluateResponse,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     SunSpecGenerateResponse as SunSpecGenerateResponse,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     SunSpecTargetItem as SunSpecTargetItem,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     TagResponse as TagResponse,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     ValidateResponse as ValidateResponse,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     ValidationIssueItem as ValidationIssueItem,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     WiringPlateItem as WiringPlateItem,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     WiringPlatesCatalogResponse as WiringPlatesCatalogResponse,
 )
-from web.schemas import (  # noqa: E402
+from web.schemas import (
     WiringRangeResponse as WiringRangeResponse,
 )
-from web.sunspec import (  # noqa: E402
+from web.sunspec import (
     SunSpecGenerateRequest as SunSpecGenerateRequest,
 )
-from web.sunspec import (  # noqa: E402
+from web.sunspec import (
     _read_sunspec_output as _read_sunspec_output,
 )
-from web.sunspec import (  # noqa: E402
+from web.sunspec import (
     router as sunspec_router,
 )
-from web.sunspec import (  # noqa: E402
+from web.sunspec import (
     sunspec_evaluate as sunspec_evaluate,
 )
-from web.sunspec import (  # noqa: E402
+from web.sunspec import (
     sunspec_generate as sunspec_generate,
 )
-from web.versions_discovery import (  # noqa: E402
+from web.versions_discovery import (
     _build_discovery_response as _build_discovery_response,
 )
-from web.versions_discovery import (  # noqa: E402
+from web.versions_discovery import (
     _confine_path as _confine_path,
 )
-from web.versions_discovery import (  # noqa: E402
+from web.versions_discovery import (
     _parse_discovery_target as _parse_discovery_target,
 )
-from web.versions_discovery import (  # noqa: E402
+from web.versions_discovery import (
     _validate_commit_id as _validate_commit_id,
 )
-from web.versions_discovery import (  # noqa: E402
+from web.versions_discovery import (
     _validate_version_filename as _validate_version_filename,
 )
-from web.versions_discovery import (  # noqa: E402
+from web.versions_discovery import (
     create_version_commit as create_version_commit,
 )
-from web.versions_discovery import (  # noqa: E402
+from web.versions_discovery import (
     discovery_lookup as discovery_lookup,
 )
-from web.versions_discovery import (  # noqa: E402
+from web.versions_discovery import (
     discovery_upload as discovery_upload,
 )
-from web.versions_discovery import (  # noqa: E402
+from web.versions_discovery import (
     get_duplicates_report as get_duplicates_report,
 )
-from web.versions_discovery import (  # noqa: E402
+from web.versions_discovery import (
     get_version_commit as get_version_commit,
 )
-from web.versions_discovery import (  # noqa: E402
+from web.versions_discovery import (
     get_version_diff as get_version_diff,
 )
-from web.versions_discovery import (  # noqa: E402
+from web.versions_discovery import (
     get_version_history as get_version_history,
 )
-from web.versions_discovery import (  # noqa: E402
+from web.versions_discovery import (
     restore_version_commit as restore_version_commit,
 )
-from web.versions_discovery import (  # noqa: E402
+from web.versions_discovery import (
     router as versions_discovery_router,
 )
-from web.wiring_bundle import (  # noqa: E402
+from web.wiring_bundle import (
     _HD_WIRING_PLATES_META as _HD_WIRING_PLATES_META,
 )
-from web.wiring_bundle import (  # noqa: E402
+from web.wiring_bundle import (
     _WIRING_IMAGE_NAME_RE as _WIRING_IMAGE_NAME_RE,
 )
-from web.wiring_bundle import (  # noqa: E402
+from web.wiring_bundle import (
     _build_companion_ini_response as _build_companion_ini_response,
 )
-from web.wiring_bundle import (  # noqa: E402
+from web.wiring_bundle import (
     _build_paired_bundle_bytes as _build_paired_bundle_bytes,
 )
-from web.wiring_bundle import (  # noqa: E402
+from web.wiring_bundle import (
     _build_wiring_range_response as _build_wiring_range_response,
 )
-from web.wiring_bundle import (  # noqa: E402
+from web.wiring_bundle import (
     _match_hd_plates as _match_hd_plates,
 )
-from web.wiring_bundle import (  # noqa: E402
+from web.wiring_bundle import (
     _range_wiring_filename as _range_wiring_filename,
 )
-from web.wiring_bundle import (  # noqa: E402
+from web.wiring_bundle import (
     _resolve_range_diagram_for_csv as _resolve_range_diagram_for_csv,
 )
-from web.wiring_bundle import (  # noqa: E402
+from web.wiring_bundle import (
     download_library_bundle as download_library_bundle,
 )
-from web.wiring_bundle import (  # noqa: E402
+from web.wiring_bundle import (
     get_wiring_image as get_wiring_image,
 )
-from web.wiring_bundle import (  # noqa: E402
+from web.wiring_bundle import (
     inspect_library_companion_ini as inspect_library_companion_ini,
 )
-from web.wiring_bundle import (  # noqa: E402
+from web.wiring_bundle import (
     inspect_library_wiring as inspect_library_wiring,
 )
-from web.wiring_bundle import (  # noqa: E402
+from web.wiring_bundle import (
     list_wiring_plates as list_wiring_plates,
 )
-from web.wiring_bundle import (  # noqa: E402
+from web.wiring_bundle import (
     router as wiring_bundle_router,
 )
 

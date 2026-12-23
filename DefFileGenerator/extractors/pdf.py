@@ -7,6 +7,7 @@ import io
 import logging
 import os
 import re
+import sys
 from collections.abc import Iterator
 from typing import Any
 
@@ -71,25 +72,31 @@ def extract_from_pdf(
 
     def pdf_tables_generator() -> Iterator[Iterator[dict[str, Any]]]:
         assert plumber is not None
+        ext_mod = sys.modules.get("DefFileGenerator.extractor")
+        max_pdf_pages = int(
+            getattr(ext_mod, "MAX_PDF_PAGES", MAX_PDF_PAGES)
+            if ext_mod is not None
+            else MAX_PDF_PAGES
+        )
         yielded_tables = 0
         try:
             pdf_stream = io.BytesIO(_read_document_data(filepath))
             with plumber.open(pdf_stream) as pdf:
                 target_pages = []
-                if len(pdf.pages) > MAX_PDF_PAGES:
-                    raise ExtractionError(f"PDF page limit of {MAX_PDF_PAGES} exceeded.")
+                if len(pdf.pages) > max_pdf_pages:
+                    raise ExtractionError(f"PDF page limit of {max_pdf_pages} exceeded.")
                 if pages is None:
                     target_pages = pdf.pages
                 else:
                     raw_requested = pages if isinstance(pages, list) else [pages]
                     requested: list[str | int] = []
                     if isinstance(pages, str):
-                        if len(pages) > MAX_PDF_PAGES * 24:
+                        if len(pages) > max_pdf_pages * 24:
                             raise ExtractionError("PDF page limit exceeded by selection.")
                         raw_requested = [p.strip() for p in pages.split(",") if p.strip()]
 
                     for item in raw_requested:
-                        if len(requested) >= MAX_PDF_PAGES:
+                        if len(requested) >= max_pdf_pages:
                             raise ExtractionError("PDF page limit exceeded by selection.")
                         if isinstance(item, str) and "-" in item and not item.startswith("-"):
                             parts = item.split("-")
@@ -100,7 +107,7 @@ def extract_from_pdf(
                             ):
                                 start_p = int(parts[0].strip())
                                 end_p = int(parts[1].strip())
-                                if abs(end_p - start_p) + 1 > MAX_PDF_PAGES - len(requested):
+                                if abs(end_p - start_p) + 1 > max_pdf_pages - len(requested):
                                     raise ExtractionError("PDF page limit exceeded by range.")
                                 step = 1 if start_p <= end_p else -1
                                 requested.extend(range(start_p, end_p + step, step))

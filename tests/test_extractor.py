@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 
 try:
-    from openpyxl import Workbook  # noqa: F401
+    from openpyxl import Workbook
 
     HAS_OPENPYXL = True
 except ImportError:

@@ -112,7 +112,8 @@ def write_output_csv(
         else:
             outfile = output
 
-        writer = csv.writer(outfile, delimiter=";", lineterminator="\r\n")
+        csv_mod = getattr(sys.modules.get("DefFileGenerator.def_gen"), "csv", csv)
+        writer = csv_mod.writer(outfile, delimiter=";", lineterminator="\r\n")
         writer.writerow(
             [
                 sanitize_csv_field(protocol_val),
