@@ -1,0 +1,20 @@
+Modbus;Other;Waveshare;Modbus_RTU_Relay_16CH;;;;;;;
+1;1;0;U16;;Channel 1~16 relay address CH1;;1;0;;0
+2;1;1;U16;;Channel 1~16 relay address CH2;;1;0;;0
+3;1;2;U16;;Channel 1~16 relay address CH3;;1;0;;0
+4;1;3;U16;;Channel 1~16 relay address CH4;;1;0;;0
+5;1;4;U16;;Channel 1~16 relay address CH5;;1;0;;0
+6;1;5;U16;;Channel 1~16 relay address CH6;;1;0;;0
+7;1;6;U16;;Channel 1~16 relay address CH7;;1;0;;0
+8;1;7;U16;;Channel 1~16 relay address CH8;;1;0;;0
+9;1;8;U16;;Channel 1~16 relay address CH9;;1;0;;0
+10;1;9;U16;;Channel 1~16 relay address CH10;;1;0;;0
+11;1;10;U16;;Channel 1~16 relay address CH11;;1;0;;0
+12;1;11;U16;;Channel 1~16 relay address CH12;;1;0;;0
+13;1;12;U16;;Channel 1~16 relay address CH13;;1;0;;0
+14;1;13;U16;;Channel 1~16 relay address CH14;;1;0;;0
+15;1;14;U16;;Channel 1~16 relay address CH15;;1;0;;0
+16;1;15;U16;;Channel 1~16 relay address CH16;;1;0;;0
+17;3;8192;U16;;UART Parameter;;1;0;;0
+18;3;16384;U16;;Device Address;;1;0;;0
+19;3;32768;U16;;Software Version;;1;0;;0

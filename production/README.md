@@ -4,7 +4,7 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **845 definition files** (`WebdynSunPM/*.csv`), **845 `.ini` companions** (`WebdynSun/*.ini`), across **162 manufacturers**.
+Contains **864 definition files** (`WebdynSunPM/*.csv`), **864 `.ini` companions** (`WebdynSun/*.ini`), across **164 manufacturers**.
 
 ## Quick Lookup / Recherche rapide
 
@@ -18,11 +18,11 @@ Contains **845 definition files** (`WebdynSunPM/*.csv`), **845 `.ini` companions
 | Prefix | Category | Files | Registers | Active Tags |
 |---|---|---:|---:|---:|
 | `BAT_` | Battery | 31 | 14,290 | 2,596 |
-| `COM_` | Logger / Gateway | 31 | 10,581 | 2,164 |
+| `COM_` | Logger / Gateway | 34 | 10,658 | 2,164 |
 | `INV_` | Inverter | 394 | 107,061 | 13,077 |
-| `MET_` | Meter | 182 | 32,740 | 2,935 |
-| `OTH_` | Other / IO | 134 | 38,394 | 2,412 |
-| `SEN_` | Sensor | 73 | 1,843 | 193 |
+| `MET_` | Meter | 183 | 32,907 | 2,935 |
+| `OTH_` | Other / IO | 148 | 38,743 | 2,412 |
+| `SEN_` | Sensor | 74 | 1,862 | 193 |
 
 ## Manufacturers Inventory
 
@@ -96,7 +96,7 @@ Contains **845 definition files** (`WebdynSunPM/*.csv`), **845 `.ini` companions
 | [`Inaccess`](./Inaccess/) | 1 | 1 | 1 | 1,098 | 2 |
 | [`Inepro`](./Inepro/) | 2 | 2 | 2 | 72 | 13 |
 | [`IngenieurBuro`](./IngenieurBuro/) | 7 | 7 | 7 | 39 | 10 |
-| [`Ingeteam`](./Ingeteam/) | 12 | 12 | 12 | 818 | 199 |
+| [`Ingeteam`](./Ingeteam/) | 13 | 13 | 13 | 916 | 199 |
 | [`Intelec`](./Intelec/) | 1 | 1 | 1 | 10 | 0 |
 | [`Janitza`](./Janitza/) | 9 | 9 | 9 | 6,249 | 181 |
 | [`Jema`](./Jema/) | 4 | 4 | 4 | 303 | 66 |
@@ -121,7 +121,7 @@ Contains **845 definition files** (`WebdynSunPM/*.csv`), **845 `.ini` companions
 | [`MeierNT`](./MeierNT/) | 2 | 2 | 2 | 47 | 5 |
 | [`MitsubishiElectric`](./MitsubishiElectric/) | 1 | 1 | 1 | 17 | 0 |
 | [`Monichek`](./Monichek/) | 1 | 1 | 1 | 524 | 56 |
-| [`Moxa`](./Moxa/) | 1 | 1 | 1 | 29 | 29 |
+| [`Moxa`](./Moxa/) | 9 | 9 | 9 | 156 | 29 |
 | [`NIBE`](./NIBE/) | 3 | 3 | 3 | 155 | 3 |
 | [`Nidec`](./Nidec/) | 1 | 1 | 1 | 73 | 12 |
 | [`OG`](./OG/) | 1 | 1 | 1 | 96 | 14 |
@@ -171,7 +171,7 @@ Contains **845 definition files** (`WebdynSunPM/*.csv`), **845 `.ini` companions
 | [`TMEIC`](./TMEIC/) | 1 | 1 | 1 | 59 | 31 |
 | [`Tata`](./Tata/) | 1 | 1 | 1 | 20 | 2 |
 | [`Tbox`](./Tbox/) | 1 | 1 | 1 | 359 | 359 |
-| [`Teltonika`](./Teltonika/) | 1 | 1 | 1 | 17 | 17 |
+| [`Teltonika`](./Teltonika/) | 4 | 4 | 4 | 94 | 17 |
 | [`Termasgard`](./Termasgard/) | 1 | 1 | 1 | 5 | 0 |
 | [`Thermokon`](./Thermokon/) | 1 | 1 | 1 | 132 | 4 |
 | [`Thies`](./Thies/) | 2 | 2 | 2 | 203 | 11 |
@@ -182,6 +182,7 @@ Contains **845 definition files** (`WebdynSunPM/*.csv`), **845 `.ini` companions
 | [`Vectron`](./Vectron/) | 1 | 1 | 1 | 83 | 30 |
 | [`Victron`](./Victron/) | 79 | 79 | 79 | 3,168 | 109 |
 | [`Waaree`](./Waaree/) | 1 | 1 | 1 | 92 | 5 |
+| [`Waveshare`](./Waveshare/) | 5 | 5 | 5 | 111 | 0 |
 | [`Webdyn`](./Webdyn/) | 6 | 6 | 6 | 202 | 18 |
 | [`Weidmuller`](./Weidmuller/) | 2 | 2 | 2 | 277 | 58 |
 | [`X7`](./X7/) | 1 | 1 | 1 | 794 | 746 |
@@ -190,6 +191,7 @@ Contains **845 definition files** (`WebdynSunPM/*.csv`), **845 `.ini` companions
 | [`ZeverSolar`](./ZeverSolar/) | 3 | 3 | 3 | 255 | 35 |
 | [`Zigor`](./Zigor/) | 2 | 2 | 2 | 2,751 | 82 |
 | [`Zucchetti`](./Zucchetti/) | 2 | 2 | 2 | 2,806 | 41 |
+| [`go-e`](./go-e/) | 2 | 2 | 2 | 199 | 0 |
 
 ## Source Documents & Vendor Traceability
 
@@ -236,7 +238,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **ICPDAS** | Protocol | `1` | `1` |
 | **Inepro** | Protocol | `3` | `6` |
 | **IngenieurBuro** | Protocol | `7` | `37` |
-| **Ingeteam** | Protocol | `5` | `4` |
+| **Ingeteam** | Protocol | `5` | `5` |
 | **Janitza** | Protocol | `7` | `16` |
 | **Jema** | Protocol | `2` | `2` |
 | **KEBA** | Protocol | `1` | `1` |
@@ -254,7 +256,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **MarsRenewable** | Protocol | `1` | `1` |
 | **MeierNT** | Protocol | `1` | `2` |
 | **MitsubishiElectric** | Protocol | `1` | `1` |
-| **Moxa** | Protocol | `1` | `1` |
+| **Moxa** | Protocol | `1` | `8` |
 | **NIBE** | Protocol | `1` | `3` |
 | **ORNO** | Protocol | `1` | `1` |
 | **PDL** | Protocol | `1` | `1` |
@@ -283,14 +285,14 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Sungrow** | Protocol | `8` | `11` |
 | **Systemair** | Protocol | `2` | `2` |
 | **Tbox** | Protocol | `1` | `1` |
-| **Teltonika** | Protocol | `4` | `1` |
+| **Teltonika** | Protocol | `4` | `4` |
 | **Ticmaster** | Protocol | `4` | `4` |
 | **Vaisala** | Protocol | `1` | `1` |
 | **Vectron** | Protocol | `1` | `1` |
 | **Victron** | Protocol | `5` | `96` |
-| **Waveshare** | Protocol | `5` | `0` |
+| **Waveshare** | Protocol | `5` | `5` |
 | **Webdyn** | Protocol | `1` | `1` |
 | **X7** | Protocol | `1` | `1` |
 | **YaskawaSolectria** | Protocol | `1` | `1` |
 | **Zigor** | Protocol | `3` | `4` |
-| **go-e** | Protocol | `2` | `0` |
+| **go-e** | Protocol | `2` | `2` |

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Waveshare",
+  "range": "Modbus_RTU_IO_8CH",
+  "updated_at": "2026-12-23T05:58:20+00:00",
+  "sources": [
+    {
+      "filename": "Waveshare_Modbus_RTU_IO_8CH.html",
+      "size_bytes": 95891,
+      "sha256": "a6dbc0dcc9cf0d0e9329a22697239466b1368fd9d8333c6ca16fbd2492c56bed"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "be48fdd81590079feb806b71fbdeb2ad04ea22dbe0083a551a3f25d9ffe5fc29",
+      "size_bytes": 1521,
+      "register_count": 27,
+      "updated_at": "2026-12-23T05:58:20+00:00",
+      "sources": [
+        "Waveshare_Modbus_RTU_IO_8CH.html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "be48fdd81590079feb806b71fbdeb2ad04ea22dbe0083a551a3f25d9ffe5fc29",
+          "size_bytes": 1521,
+          "register_count": 27,
+          "updated_at": "2026-12-23T05:58:20+00:00",
+          "sources": [
+            "Waveshare_Modbus_RTU_IO_8CH.html"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.ini": {
+      "file": "WebdynSun/OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5daad990d2d3698ef1fba7c4ed36652cd4ce1057f61eb5889e02e77d2740224e",
+      "size_bytes": 1894,
+      "register_count": 27,
+      "updated_at": "2026-12-23T05:58:20+00:00",
+      "sources": [
+        "Waveshare_Modbus_RTU_IO_8CH.html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5daad990d2d3698ef1fba7c4ed36652cd4ce1057f61eb5889e02e77d2740224e",
+          "size_bytes": 1894,
+          "register_count": 27,
+          "updated_at": "2026-12-23T05:58:20+00:00",
+          "sources": [
+            "Waveshare_Modbus_RTU_IO_8CH.html"
+          ]
+        }
+      ]
+    }
+  }
+}

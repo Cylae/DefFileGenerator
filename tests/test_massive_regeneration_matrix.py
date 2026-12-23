@@ -135,6 +135,17 @@ def test_drives_pumps_models_double_pass_determinism_and_production_parity():
         assert Generator().validate_csv_detailed(str(path), strict=True).is_valid
 
 
+def test_io_evse_models_double_pass_determinism_and_production_parity():
+    from DefFileGenerator.vendors.io_evse_ups_maps import IO_EVSE_SPECS
+
+    assert len(IO_EVSE_SPECS) == 19
+    for spec in IO_EVSE_SPECS:
+        csv_name = f"{spec.eq_type}_{spec.vendor}_{spec.range_name}_Generic.csv"
+        path = PRODUCTION_DIR / spec.vendor / spec.range_name / "WebdynSunPM" / csv_name
+        assert path.is_file(), f"Missing materialized I/O/EVSE profile: {path}"
+        assert Generator().validate_csv_detailed(str(path), strict=True).is_valid
+
+
 def _to_csv_map(res: Any) -> dict[str, Path]:
     if isinstance(res, dict):
         return {str(k): Path(v) for k, v in res.items() if Path(v).suffix == ".csv"}

@@ -1,0 +1,8 @@
+Modbus;Other;Moxa;ioLogik_E1210;;;;;;;
+1;1;256;U16;;DI_counterStatus;;1;0;;0
+2;1;272;U16;;DI_counterReset;;1;0;;0
+3;1;288;U16;;DI_counterOverflowFl agClear;;1;0;;0
+4;2;0;U16;;DI_status;;1;0;;0
+5;2;1000;U16;;DI_counterOverflowFl ag;;1;0;;0
+6;4;16;U16;;DI_counterValue;;1;0;;0
+7;4;48;U16;;DI-all_statusFromDI- 00;;1;0;;0

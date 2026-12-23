@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Ingeteam",
+  "range": "Rapid_Fusion_EVSE",
+  "updated_at": "2026-12-23T05:58:40+00:00",
+  "sources": [
+    {
+      "filename": "Modbus_Map_Rapid_Fusion_EN.xlsx",
+      "size_bytes": 16587,
+      "sha256": "d13aae6a3efaacd1cf2b82b0e291097e64d5b75b8ab2f9db14976dfb6507452f"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Ingeteam_Rapid_Fusion_EVSE_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Ingeteam_Rapid_Fusion_EVSE_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "2da39a88e33c4bffdf42242a4cc9de8a9ee4cd2b06ae195f5427c4011eb7382e",
+      "size_bytes": 3949,
+      "register_count": 98,
+      "updated_at": "2026-12-23T05:58:40+00:00",
+      "sources": [
+        "Modbus_Map_Rapid_Fusion_EN.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2da39a88e33c4bffdf42242a4cc9de8a9ee4cd2b06ae195f5427c4011eb7382e",
+          "size_bytes": 3949,
+          "register_count": 98,
+          "updated_at": "2026-12-23T05:58:40+00:00",
+          "sources": [
+            "Modbus_Map_Rapid_Fusion_EN.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Ingeteam_Rapid_Fusion_EVSE_Generic.ini": {
+      "file": "WebdynSun/OTH_Ingeteam_Rapid_Fusion_EVSE_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "d9861e0178cb7e48608dd7f59ac7f4cd2aae038eee2c4aadec521d6d55901a90",
+      "size_bytes": 4299,
+      "register_count": 98,
+      "updated_at": "2026-12-23T05:58:40+00:00",
+      "sources": [
+        "Modbus_Map_Rapid_Fusion_EN.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d9861e0178cb7e48608dd7f59ac7f4cd2aae038eee2c4aadec521d6d55901a90",
+          "size_bytes": 4299,
+          "register_count": 98,
+          "updated_at": "2026-12-23T05:58:40+00:00",
+          "sources": [
+            "Modbus_Map_Rapid_Fusion_EN.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

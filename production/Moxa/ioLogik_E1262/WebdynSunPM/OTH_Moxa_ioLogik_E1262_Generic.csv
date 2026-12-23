@@ -1,0 +1,18 @@
+Modbus;Other;Moxa;ioLogik_E1262;;;;;;;
+1;1;4177;U16;;TC_resetMinValue;;1;0;;0
+2;1;4185;U16;;TC_resetMaxValue;;1;0;;0
+3;1;4193;U16;;TC CJC;;1;0;;0
+4;3;5000;U16;;modelName;;1;0;;0
+5;4;2048;U16;;TC_multipliedEnginee ringValue;;1;0;;0
+6;4;2064;U16;;TC_scaledValue;;1;0;;0
+7;4;2080;U16;;TC_multipliedEnginee ringValueMin;;1;0;;0
+8;4;2096;U16;;TC_multipliedEnginee ringValueMax;;1;0;;0
+9;4;2112;U16;;TC_scaledValueMin;;1;0;;0
+10;4;2128;U16;;TC_scaledValueMax;;1;0;;0
+11;4;5000;U16;;modelName_5000;;1;0;;0
+12;4;5020;U16;;deviceUpTime;;1;0;;0
+13;4;5024;U16;;lanMac;;1;0;;0
+14;4;5027;U16;;lanIp;;1;0;;0
+15;4;5029;U16;;firmwareVersion;;1;0;;0
+16;4;5031;U16;;firmwareBuildDate;;1;0;;0
+17;4;5040;U16;;deviceName;;1;0;;0

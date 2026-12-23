@@ -3,8 +3,8 @@
 Répertoire de traçabilité reliant chaque fichier de définition certifié sous [`production/Ingeteam/`](./) à sa documentation constructeur officielle archivée.
 
 - **Équipementier** : `Ingeteam`
-- **Gammes / modèles** : `12`
-- **Définitions WebdynSunPM (`.csv`)** : `12`
+- **Gammes / modèles** : `13`
+- **Définitions WebdynSunPM (`.csv`)** : `13`
 - **Matrice globale** : [`production/SOURCES.md`](../SOURCES.md) · [`production/CATALOG.json`](../CATALOG.json)
 - **Archive des sources** : [`sources/Ingeteam/README_DOC.md`](../../sources/Ingeteam/README_DOC.md)
 
@@ -24,3 +24,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 | **Modbus_PowerBlock** | `INV` | `0` | [`INV_Ingeteam_Modbus_PowerBlock_Generic.csv`](./Modbus_PowerBlock/WebdynSunPM/INV_Ingeteam_Modbus_PowerBlock_Generic.csv) | [`INV_Ingeteam_Modbus_PowerBlock_Generic.ini`](./Modbus_PowerBlock/WebdynSun/INV_Ingeteam_Modbus_PowerBlock_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
 | **Modbus_PowerMax** | `INV` | `0` | [`INV_Ingeteam_Modbus_PowerMax_Generic.csv`](./Modbus_PowerMax/WebdynSunPM/INV_Ingeteam_Modbus_PowerMax_Generic.csv) | [`INV_Ingeteam_Modbus_PowerMax_Generic.ini`](./Modbus_PowerMax/WebdynSun/INV_Ingeteam_Modbus_PowerMax_Generic.ini) | [Protocole_Entrées monitorées-Ingecon Sun Power Max.pdf](../../sources/Ingeteam/Protocole_Entr%C3%A9es%20monitor%C3%A9es-Ingecon%20Sun%20Power%20Max.pdf) | `73fda92bfa7a...` | Archive locale vérifiée |
 | **PowerBlock_ABK1000** | `INV` | `0` | [`INV_Ingeteam_PowerBlock_ABK1000_Generic.csv`](./PowerBlock_ABK1000/WebdynSunPM/INV_Ingeteam_PowerBlock_ABK1000_Generic.csv) | [`INV_Ingeteam_PowerBlock_ABK1000_Generic.ini`](./PowerBlock_ABK1000/WebdynSun/INV_Ingeteam_PowerBlock_ABK1000_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **Rapid_Fusion_EVSE** | `OTH` | `0` | [`OTH_Ingeteam_Rapid_Fusion_EVSE_Generic.csv`](./Rapid_Fusion_EVSE/WebdynSunPM/OTH_Ingeteam_Rapid_Fusion_EVSE_Generic.csv) | [`OTH_Ingeteam_Rapid_Fusion_EVSE_Generic.ini`](./Rapid_Fusion_EVSE/WebdynSun/OTH_Ingeteam_Rapid_Fusion_EVSE_Generic.ini) | [Modbus_Map_Rapid_Fusion_EN.xlsx](../../sources/Ingeteam/Modbus_Map_Rapid_Fusion_EN.xlsx) | `d13aae6a3efa...` | Archive locale vérifiée |

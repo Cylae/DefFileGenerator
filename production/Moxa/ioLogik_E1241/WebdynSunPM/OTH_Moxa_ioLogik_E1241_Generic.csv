@@ -1,0 +1,14 @@
+Modbus;Other;Moxa;ioLogik_E1241;;;;;;;
+1;1;4128;U16;;AO_p2pSafeModeFlag Clear;;1;0;;0
+2;1;4144;U16;;watchdogAlarmFlag;;1;0;;0
+3;2;4096;U16;;AO_p2pStatus;;1;0;;0
+4;2;4112;U16;;AO_p2pSafeModeFlag;;1;0;;0
+5;3;0;U16;;AO_scaledValue;;1;0;;0
+6;3;1024;U16;;AO_rawValue;;1;0;;0
+7;4;5000;U16;;modelName;;1;0;;0
+8;4;5020;U16;;deviceUpTime;;1;0;;0
+9;4;5024;U16;;lanMac;;1;0;;0
+10;4;5027;U16;;lanIp;;1;0;;0
+11;4;5029;U16;;firmwareVersion;;1;0;;0
+12;4;5031;U16;;firmwareBuildDate;;1;0;;0
+13;4;5040;U16;;deviceName;;1;0;;0

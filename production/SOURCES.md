@@ -598,7 +598,7 @@ Every production definition follows the five Apollo quality standards:
 | `SRC-ING-008` | Protocol | **AAA0030IMB02_G** | [AAA0030IMB02_G.pdf](../sources/Ingeteam/AAA0030IMB02_G.pdf) | `PDF` | [`INV_Ingeteam_AAA0030IMB02_Generic.csv`](./Ingeteam/AAA0030IMB02/WebdynSunPM/INV_Ingeteam_AAA0030IMB02_Generic.csv) | `3766eb2e574e5914...` |
 | `SRC-ING-009` | Protocol | **AAA0030IMB02_O** | [AAA0030IMB02_O.pdf](../sources/Ingeteam/AAA0030IMB02_O.pdf) | `PDF` | [`INV_Ingeteam_AAA0030IMB02_Generic.csv`](./Ingeteam/AAA0030IMB02/WebdynSunPM/INV_Ingeteam_AAA0030IMB02_Generic.csv) | `59d6e8a9bbfac7c2...` |
 | `SRC-ING-010` | Protocol | **AAS1100IMB08_I_Protocole Modbus** | [AAS1100IMB08_I_Protocole Modbus.pdf](../sources/Ingeteam/AAS1100IMB08_I_Protocole%20Modbus.pdf) | `PDF` | [`OTH_Ingeteam_Modbus_Map_Generic.csv`](./Ingeteam/Modbus_Map/WebdynSunPM/OTH_Ingeteam_Modbus_Map_Generic.csv) | `8d4f87e9af7ae884...` |
-| `SRC-ING-011` | Protocol | **Modbus_Map_Rapid_Fusion_EN** | [Modbus_Map_Rapid_Fusion_EN.xlsx](../sources/Ingeteam/Modbus_Map_Rapid_Fusion_EN.xlsx) | `XLSX` | *Manufacturer reference* | `d13aae6a3efaacd1...` |
+| `SRC-ING-011` | Protocol | **Modbus_Map_Rapid_Fusion_EN** | [Modbus_Map_Rapid_Fusion_EN.xlsx](../sources/Ingeteam/Modbus_Map_Rapid_Fusion_EN.xlsx) | `XLSX` | [`OTH_Ingeteam_Rapid_Fusion_EVSE_Generic.csv`](./Ingeteam/Rapid_Fusion_EVSE/WebdynSunPM/OTH_Ingeteam_Rapid_Fusion_EVSE_Generic.csv) | `d13aae6a3efaacd1...` |
 | `SRC-ING-012` | Protocol | **Protocole_Entrées monitorées-Ingecon Sun Power Max** | [Protocole_Entrées monitorées-Ingecon Sun Power Max.pdf](../sources/Ingeteam/Protocole_Entr%C3%A9es%20monitor%C3%A9es-Ingecon%20Sun%20Power%20Max.pdf) | `PDF` | [`INV_Ingeteam_Modbus_PowerMax_Generic.csv`](./Ingeteam/Modbus_PowerMax/WebdynSunPM/INV_Ingeteam_Modbus_PowerMax_Generic.csv) | `73fda92bfa7a693e...` |
 
 ---
@@ -864,7 +864,7 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-MOX-001` | Protocol | **Moxa_ioLogik_E1200_User_Manual** | [Moxa_ioLogik_E1200_User_Manual.pdf](../sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf) | `PDF` | [`OTH_Moxa_ioLogik_E1242_Generic.csv`](./Moxa/ioLogik_E1242/WebdynSunPM/OTH_Moxa_ioLogik_E1242_Generic.csv) | `eb88ec09f6ed7a74...` |
+| `SRC-MOX-001` | Protocol | **Moxa_ioLogik_E1200_User_Manual** | [Moxa_ioLogik_E1200_User_Manual.pdf](../sources/Moxa/Moxa_ioLogik_E1200_User_Manual.pdf) | `PDF` | [`OTH_Moxa_ioLogik_E1210_Generic.csv`](./Moxa/ioLogik_E1210/WebdynSunPM/OTH_Moxa_ioLogik_E1210_Generic.csv)<br>[`OTH_Moxa_ioLogik_E1212_Generic.csv`](./Moxa/ioLogik_E1212/WebdynSunPM/OTH_Moxa_ioLogik_E1212_Generic.csv)<br>[`OTH_Moxa_ioLogik_E1213_Generic.csv`](./Moxa/ioLogik_E1213/WebdynSunPM/OTH_Moxa_ioLogik_E1213_Generic.csv)<br>[`OTH_Moxa_ioLogik_E1214_Generic.csv`](./Moxa/ioLogik_E1214/WebdynSunPM/OTH_Moxa_ioLogik_E1214_Generic.csv)<br>[`OTH_Moxa_ioLogik_E1240_Generic.csv`](./Moxa/ioLogik_E1240/WebdynSunPM/OTH_Moxa_ioLogik_E1240_Generic.csv)<br>*(+3 more files)* | `eb88ec09f6ed7a74...` |
 
 ---
 
@@ -1323,10 +1323,10 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-TEL-001` | Protocol | **Teltonika_RUT241_Monitoring_via_Modbus** | [Teltonika_RUT241_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUT241_Monitoring_via_Modbus.html) | `HTML` | *Manufacturer reference* | `4dcbd3319e158444...` |
-| `SRC-TEL-002` | Protocol | **Teltonika_RUT956_Monitoring_via_Modbus** | [Teltonika_RUT956_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUT956_Monitoring_via_Modbus.html) | `HTML` | *Manufacturer reference* | `e2c02830f823c7fc...` |
+| `SRC-TEL-001` | Protocol | **Teltonika_RUT241_Monitoring_via_Modbus** | [Teltonika_RUT241_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUT241_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUT241_Generic.csv`](./Teltonika/RUT241/WebdynSunPM/COM_Teltonika_RUT241_Generic.csv) | `4dcbd3319e158444...` |
+| `SRC-TEL-002` | Protocol | **Teltonika_RUT956_Monitoring_via_Modbus** | [Teltonika_RUT956_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUT956_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUT956_Generic.csv`](./Teltonika/RUT956/WebdynSunPM/COM_Teltonika_RUT956_Generic.csv) | `e2c02830f823c7fc...` |
 | `SRC-TEL-003` | Protocol | **Teltonika_RUTX11_Monitoring_via_Modbus** | [Teltonika_RUTX11_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_RUTX11_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_RUTX11_Generic.csv`](./Teltonika/RUTX11/WebdynSunPM/COM_Teltonika_RUTX11_Generic.csv) | `04153dc7a8033c5c...` |
-| `SRC-TEL-004` | Protocol | **Teltonika_TRB145_Monitoring_via_Modbus** | [Teltonika_TRB145_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_TRB145_Monitoring_via_Modbus.html) | `HTML` | *Manufacturer reference* | `2ea6577659928955...` |
+| `SRC-TEL-004` | Protocol | **Teltonika_TRB145_Monitoring_via_Modbus** | [Teltonika_TRB145_Monitoring_via_Modbus.html](../sources/Teltonika/Teltonika_TRB145_Monitoring_via_Modbus.html) | `HTML` | [`COM_Teltonika_TRB145_Generic.csv`](./Teltonika/TRB145/WebdynSunPM/COM_Teltonika_TRB145_Generic.csv) | `2ea6577659928955...` |
 
 ---
 
@@ -1393,11 +1393,11 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-WAV-001` | Protocol | **Waveshare_Modbus_RTU_Analog_Input_8CH** | [Waveshare_Modbus_RTU_Analog_Input_8CH.html](../sources/Waveshare/Waveshare_Modbus_RTU_Analog_Input_8CH.html) | `HTML` | *Manufacturer reference* | `09b457da7d52009c...` |
-| `SRC-WAV-002` | Protocol | **Waveshare_Modbus_RTU_IO_8CH** | [Waveshare_Modbus_RTU_IO_8CH.html](../sources/Waveshare/Waveshare_Modbus_RTU_IO_8CH.html) | `HTML` | *Manufacturer reference* | `a6dbc0dcc9cf0d0e...` |
-| `SRC-WAV-003` | Protocol | **Waveshare_Modbus_RTU_Relay** | [Waveshare_Modbus_RTU_Relay.html](../sources/Waveshare/Waveshare_Modbus_RTU_Relay.html) | `HTML` | *Manufacturer reference* | `0583e2cc19f00c92...` |
-| `SRC-WAV-004` | Protocol | **Waveshare_Modbus_RTU_Relay_16CH** | [Waveshare_Modbus_RTU_Relay_16CH.html](../sources/Waveshare/Waveshare_Modbus_RTU_Relay_16CH.html) | `HTML` | *Manufacturer reference* | `8dcb88f4ef002d72...` |
-| `SRC-WAV-005` | Protocol | **Waveshare_Modbus_RTU_Relay_32CH** | [Waveshare_Modbus_RTU_Relay_32CH.html](../sources/Waveshare/Waveshare_Modbus_RTU_Relay_32CH.html) | `HTML` | *Manufacturer reference* | `95ddce838f9a88cc...` |
+| `SRC-WAV-001` | Protocol | **Waveshare_Modbus_RTU_Analog_Input_8CH** | [Waveshare_Modbus_RTU_Analog_Input_8CH.html](../sources/Waveshare/Waveshare_Modbus_RTU_Analog_Input_8CH.html) | `HTML` | [`SEN_Waveshare_Modbus_RTU_Analog_Input_8CH_Generic.csv`](./Waveshare/Modbus_RTU_Analog_Input_8CH/WebdynSunPM/SEN_Waveshare_Modbus_RTU_Analog_Input_8CH_Generic.csv) | `09b457da7d52009c...` |
+| `SRC-WAV-002` | Protocol | **Waveshare_Modbus_RTU_IO_8CH** | [Waveshare_Modbus_RTU_IO_8CH.html](../sources/Waveshare/Waveshare_Modbus_RTU_IO_8CH.html) | `HTML` | [`OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv`](./Waveshare/Modbus_RTU_IO_8CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv) | `a6dbc0dcc9cf0d0e...` |
+| `SRC-WAV-003` | Protocol | **Waveshare_Modbus_RTU_Relay** | [Waveshare_Modbus_RTU_Relay.html](../sources/Waveshare/Waveshare_Modbus_RTU_Relay.html) | `HTML` | [`OTH_Waveshare_Modbus_RTU_Relay_8CH_Generic.csv`](./Waveshare/Modbus_RTU_Relay_8CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_8CH_Generic.csv) | `0583e2cc19f00c92...` |
+| `SRC-WAV-004` | Protocol | **Waveshare_Modbus_RTU_Relay_16CH** | [Waveshare_Modbus_RTU_Relay_16CH.html](../sources/Waveshare/Waveshare_Modbus_RTU_Relay_16CH.html) | `HTML` | [`OTH_Waveshare_Modbus_RTU_Relay_16CH_Generic.csv`](./Waveshare/Modbus_RTU_Relay_16CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_16CH_Generic.csv) | `8dcb88f4ef002d72...` |
+| `SRC-WAV-005` | Protocol | **Waveshare_Modbus_RTU_Relay_32CH** | [Waveshare_Modbus_RTU_Relay_32CH.html](../sources/Waveshare/Waveshare_Modbus_RTU_Relay_32CH.html) | `HTML` | [`OTH_Waveshare_Modbus_RTU_Relay_32CH_Generic.csv`](./Waveshare/Modbus_RTU_Relay_32CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_32CH_Generic.csv) | `95ddce838f9a88cc...` |
 
 ---
 
@@ -1459,8 +1459,8 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-GO--001` | Protocol | **go-eCharger_API_v2_modbus-en** | [go-eCharger_API_v2_modbus-en.md](../sources/go-e/go-eCharger_API_v2_modbus-en.md) | `MD` | *Manufacturer reference* | `6e5451840cd0ef12...` |
-| `SRC-GO--002` | Protocol | **go-eController_modbus-en** | [go-eController_modbus-en.md](../sources/go-e/go-eController_modbus-en.md) | `MD` | *Manufacturer reference* | `291a66cdf7859615...` |
+| `SRC-GO--001` | Protocol | **go-eCharger_API_v2_modbus-en** | [go-eCharger_API_v2_modbus-en.md](../sources/go-e/go-eCharger_API_v2_modbus-en.md) | `MD` | [`OTH_go-e_go_eCharger_API_v2_Generic.csv`](./go-e/go_eCharger_API_v2/WebdynSunPM/OTH_go-e_go_eCharger_API_v2_Generic.csv) | `6e5451840cd0ef12...` |
+| `SRC-GO--002` | Protocol | **go-eController_modbus-en** | [go-eController_modbus-en.md](../sources/go-e/go-eController_modbus-en.md) | `MD` | [`MET_go-e_go_eController_Generic.csv`](./go-e/go_eController/WebdynSunPM/MET_go-e_go_eController_Generic.csv) | `291a66cdf7859615...` |
 
 ---
 

@@ -98,6 +98,7 @@ collected_hiddenimports = [
     "DefFileGenerator.vendors.delta_maps",
     "DefFileGenerator.vendors.drives_pumps_maps",
     "DefFileGenerator.vendors.hvac_sensors_maps",
+    "DefFileGenerator.vendors.io_evse_ups_maps",
     "DefFileGenerator.vendors.solar_bess_maps",
     "DefFileGenerator.vendors.dyness",
     "DefFileGenerator.vendors.foxess",

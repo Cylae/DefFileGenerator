@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Moxa",
+  "range": "ioLogik_E1213",
+  "updated_at": "2026-12-23T05:58:25+00:00",
+  "sources": [
+    {
+      "filename": "Moxa_ioLogik_E1200_User_Manual.pdf",
+      "size_bytes": 8721534,
+      "sha256": "eb88ec09f6ed7a74677fdb5a30280eb239d823fbaa265965427bb162a3548b03"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Moxa_ioLogik_E1213_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Moxa_ioLogik_E1213_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b4d48761508be5c13ff162ccc18fcc80dbe2bda8a55603d4fe391d38dbb4b10e",
+      "size_bytes": 813,
+      "register_count": 20,
+      "updated_at": "2026-12-23T05:58:25+00:00",
+      "sources": [
+        "Moxa_ioLogik_E1200_User_Manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b4d48761508be5c13ff162ccc18fcc80dbe2bda8a55603d4fe391d38dbb4b10e",
+          "size_bytes": 813,
+          "register_count": 20,
+          "updated_at": "2026-12-23T05:58:25+00:00",
+          "sources": [
+            "Moxa_ioLogik_E1200_User_Manual.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Moxa_ioLogik_E1213_Generic.ini": {
+      "file": "WebdynSun/OTH_Moxa_ioLogik_E1213_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "70e89a4dd9a71c4282f839a24477115aec869de18fccf1152ec08e7c624566ac",
+      "size_bytes": 1557,
+      "register_count": 20,
+      "updated_at": "2026-12-23T05:58:25+00:00",
+      "sources": [
+        "Moxa_ioLogik_E1200_User_Manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "70e89a4dd9a71c4282f839a24477115aec869de18fccf1152ec08e7c624566ac",
+          "size_bytes": 1557,
+          "register_count": 20,
+          "updated_at": "2026-12-23T05:58:25+00:00",
+          "sources": [
+            "Moxa_ioLogik_E1200_User_Manual.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Waveshare",
+  "range": "Modbus_RTU_Relay_16CH",
+  "updated_at": "2026-12-23T05:58:20+00:00",
+  "sources": [
+    {
+      "filename": "Waveshare_Modbus_RTU_Relay_16CH.html",
+      "size_bytes": 79775,
+      "sha256": "8dcb88f4ef002d72355eefd98bfb8ca5e84ddd3a739ccc9dca2480956744a209"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_16CH_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_16CH_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "3840b46601b0db39e9b0f2155ae9e9ef0fd9ae6fc5ca0897526f36ca8ccdb365",
+      "size_bytes": 1010,
+      "register_count": 19,
+      "updated_at": "2026-12-23T05:58:20+00:00",
+      "sources": [
+        "Waveshare_Modbus_RTU_Relay_16CH.html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3840b46601b0db39e9b0f2155ae9e9ef0fd9ae6fc5ca0897526f36ca8ccdb365",
+          "size_bytes": 1010,
+          "register_count": 19,
+          "updated_at": "2026-12-23T05:58:20+00:00",
+          "sources": [
+            "Waveshare_Modbus_RTU_Relay_16CH.html"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Waveshare_Modbus_RTU_Relay_16CH_Generic.ini": {
+      "file": "WebdynSun/OTH_Waveshare_Modbus_RTU_Relay_16CH_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "448b61d36be93d9c57bd199ff54cf4cc36a3d28b0c79b82526db97bb9ad47b24",
+      "size_bytes": 1358,
+      "register_count": 19,
+      "updated_at": "2026-12-23T05:58:20+00:00",
+      "sources": [
+        "Waveshare_Modbus_RTU_Relay_16CH.html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "448b61d36be93d9c57bd199ff54cf4cc36a3d28b0c79b82526db97bb9ad47b24",
+          "size_bytes": 1358,
+          "register_count": 19,
+          "updated_at": "2026-12-23T05:58:20+00:00",
+          "sources": [
+            "Waveshare_Modbus_RTU_Relay_16CH.html"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+Modbus;Gateway;Teltonika;TRB145;;;;;;;
+1;3;1;U32;;System uptime;;1;0;;0
+2;3;3;U32;;Mobile signal strength (RSSI in dBm);;1;0;;0
+3;3;5;U32;;Temperature (in 0.1 °C);;1;0;;0
+4;3;139;U32;;WAN IP address;;1;0;;0
+5;3;185;U32;;Mobile data received this day (SIM1);;1;0;;0
+6;3;187;U32;;Mobile data sent this day (SIM1);;1;0;;0
+7;3;189;U32;;Mobile data received this week (SIM1);;1;0;;0
+8;3;191;U32;;Mobile data sent this week (SIM1);;1;0;;0
+9;3;193;U32;;Mobile data received this month (SIM1);;1;0;;0
+10;3;195;U32;;Mobile data sent this month (SIM1);;1;0;;0
+11;3;197;U32;;Mobile data received last 24h (SIM1);;1;0;;0
+12;3;199;U32;;Mobile data sent last 24h (SIM1);;1;0;;0
+13;3;205;U16;;Active SIM card (Reading returns current sim card index);;1;0;;0
+14;3;292;U32;;Mobile data received last 7 days (SIM1);;1;0;;0
+15;3;294;U32;;Mobile data sent last 7 days (SIM1);;1;0;;0
+16;3;296;U32;;Mobile data received last 30 days (SIM1);;1;0;;0
+17;3;298;U32;;Mobile data sent last 30 days (SIM1);;1;0;;0
+18;3;364;U32;;Unix timestamp;;1;0;;0
+19;3;394;U32;;LAN IP;;1;0;;0

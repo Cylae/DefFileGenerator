@@ -1,0 +1,20 @@
+Modbus;Sensor;Waveshare;Modbus_RTU_Analog_Input_8CH;;;;;;;
+1;3;4096;U16;;Channels 1~8 data types CH1;;1;0;;0
+2;3;4097;U16;;Channels 1~8 data types CH2;;1;0;;0
+3;3;4098;U16;;Channels 1~8 data types CH3;;1;0;;0
+4;3;4099;U16;;Channels 1~8 data types CH4;;1;0;;0
+5;3;4100;U16;;Channels 1~8 data types CH5;;1;0;;0
+6;3;4101;U16;;Channels 1~8 data types CH6;;1;0;;0
+7;3;4102;U16;;Channels 1~8 data types CH7;;1;0;;0
+8;3;4103;U16;;Channels 1~8 data types CH8;;1;0;;0
+9;3;8192;U16;;UART Parameter;;1;0;;0
+10;3;16384;U16;;Device Address;;1;0;;0
+11;3;32768;U16;;Software Version;;1;0;;0
+12;4;0;U16;;Channels 1~8 input data CH1;;1;0;;0
+13;4;1;U16;;Channels 1~8 input data CH2;;1;0;;0
+14;4;2;U16;;Channels 1~8 input data CH3;;1;0;;0
+15;4;3;U16;;Channels 1~8 input data CH4;;1;0;;0
+16;4;4;U16;;Channels 1~8 input data CH5;;1;0;;0
+17;4;5;U16;;Channels 1~8 input data CH6;;1;0;;0
+18;4;6;U16;;Channels 1~8 input data CH7;;1;0;;0
+19;4;7;U16;;Channels 1~8 input data CH8;;1;0;;0

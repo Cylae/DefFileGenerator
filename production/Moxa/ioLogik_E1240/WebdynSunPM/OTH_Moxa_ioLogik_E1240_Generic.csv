@@ -1,0 +1,10 @@
+Modbus;Other;Moxa;ioLogik_E1240;;;;;;;
+1;1;4145;U16;;AI_resetMinValue;;1;0;;0
+2;1;4153;U16;;AI_resetMaxValue;;1;0;;0
+3;4;0;U16;;AI_rawValue;;1;0;;0
+4;4;8;U16;;AI_scaledValue;;1;0;;0
+5;4;24;U16;;AI_rawValueMin;;1;0;;0
+6;4;32;U16;;AI_rawValueMax;;1;0;;0
+7;4;60;U16;;AI_status;;1;0;;0
+8;4;109;U16;;AI_scaledValueMin;;1;0;;0
+9;4;125;U16;;AI_scaledValueMax;;1;0;;0

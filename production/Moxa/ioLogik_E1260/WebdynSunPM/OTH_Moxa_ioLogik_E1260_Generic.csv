@@ -1,0 +1,15 @@
+Modbus;Other;Moxa;ioLogik_E1260;;;;;;;
+1;1;4144;U16;;watchdogAlarmFlag;;1;0;;0
+2;1;4161;U16;;RTD_resetMinValue;;1;0;;0
+3;1;4169;U16;;RTD_resetMaxValue;;1;0;;0
+4;4;1536;U16;;RTD_multipliedEngine eringValue;;1;0;;0
+5;4;1548;U16;;RTD_scaledValue;;1;0;;0
+6;4;1560;U16;;RTD_multipliedEngine eringValueMin;;1;0;;0
+7;4;1572;U16;;RTD_multipliedEngine eringValueMax;;1;0;;0
+8;4;1584;U16;;RTD_scaledValueMin;;1;0;;0
+9;4;1596;U16;;RTD_scaledValueMax;;1;0;;0
+10;4;5020;U16;;deviceUpTime;;1;0;;0
+11;4;5027;U16;;lanIp;;1;0;;0
+12;4;5029;U16;;firmwareVersion;;1;0;;0
+13;4;5031;U16;;firmwareBuildDate;;1;0;;0
+14;4;5040;U16;;deviceName;;1;0;;0

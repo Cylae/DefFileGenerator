@@ -7,6 +7,7 @@ Ce fichier recense toutes les documentations officielles archivées sous [`sourc
 - **Protocole standard** : Modbus RTU / TCP
 - **Paramètres série / réseau** : 9600 bps | 8 data bits, None parity, 1 stop bit | 0-based / 1-based | Word Order: Big-Endian
 - **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)
+- **Catalogue de production** : [`production/go-e/README_DOC.md`](../../production/go-e/README_DOC.md)
 
 ---
 
@@ -14,5 +15,12 @@ Ce fichier recense toutes les documentations officielles archivées sous [`sourc
 
 | ID Source | Document source officiel | Rôle | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
 |---|---|:---:|:---:|---:|:---:|---|
-| `SRC-GO--001` | [go-eCharger_API_v2_modbus-en.md](./go-eCharger_API_v2_modbus-en.md) | `primary_spec` | `MD` | 16.8 KiB | `6e5451840cd0ef12...` | *Référence constructeur* |
-| `SRC-GO--002` | [go-eController_modbus-en.md](./go-eController_modbus-en.md) | `primary_spec` | `MD` | 31.5 KiB | `291a66cdf7859615...` | *Référence constructeur* |
+| `SRC-GO--001` | [go-eCharger_API_v2_modbus-en.md](./go-eCharger_API_v2_modbus-en.md) | `primary_spec` | `MD` | 16.8 KiB | `6e5451840cd0ef12...` | [`OTH_go-e_go_eCharger_API_v2_Generic.csv`](../../production/go-e/go_eCharger_API_v2/WebdynSunPM/OTH_go-e_go_eCharger_API_v2_Generic.csv) ([`.ini`](../../production/go-e/go_eCharger_API_v2/WebdynSun/OTH_go-e_go_eCharger_API_v2_Generic.ini)) |
+| `SRC-GO--002` | [go-eController_modbus-en.md](./go-eController_modbus-en.md) | `primary_spec` | `MD` | 31.5 KiB | `291a66cdf7859615...` | [`MET_go-e_go_eController_Generic.csv`](../../production/go-e/go_eController/WebdynSunPM/MET_go-e_go_eController_Generic.csv) ([`.ini`](../../production/go-e/go_eController/WebdynSun/MET_go-e_go_eController_Generic.ini)) |
+
+## 2. Index inverse : Fichier de définition → Source officielle
+
+| Fichier de définition | Source officielle utilisée |
+|---|---|
+| [`MET_go-e_go_eController_Generic.csv`](../../production/go-e/go_eController/WebdynSunPM/MET_go-e_go_eController_Generic.csv) | [go-eController_modbus-en.md](./go-eController_modbus-en.md) |
+| [`OTH_go-e_go_eCharger_API_v2_Generic.csv`](../../production/go-e/go_eCharger_API_v2/WebdynSunPM/OTH_go-e_go_eCharger_API_v2_Generic.csv) | [go-eCharger_API_v2_modbus-en.md](./go-eCharger_API_v2_modbus-en.md) |

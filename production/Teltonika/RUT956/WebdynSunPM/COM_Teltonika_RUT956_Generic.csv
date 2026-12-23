@@ -1,0 +1,40 @@
+Modbus;Gateway;Teltonika;RUT956;;;;;;;
+1;3;1;U32;;System uptime;;1;0;;0
+2;3;3;U32;;Mobile signal strength (RSSI in dBm);;1;0;;0
+3;3;5;U32;;Temperature (in 0.1 °C);;1;0;;0
+4;3;139;U32;;WAN IP address;;1;0;;0
+5;3;141;U32;;Analog input;;1;0;;0
+6;3;143;U32;;GPS latitude;;1;0;;0
+7;3;145;U32;;GPS longitude;;1;0;;0
+8;3;179;U32;;GPS speed;;1;0;;0
+9;3;181;U32;;GPS satellite count;;1;0;;0
+10;3;183;U32;;GPS accuracy;;1;0;;0
+11;3;185;U32;;Mobile data received this day (SIM1);;1;0;;0
+12;3;187;U32;;Mobile data sent this day (SIM1);;1;0;;0
+13;3;189;U32;;Mobile data received this week (SIM1);;1;0;;0
+14;3;191;U32;;Mobile data sent this week (SIM1);;1;0;;0
+15;3;193;U32;;Mobile data received this month (SIM1);;1;0;;0
+16;3;195;U32;;Mobile data sent this month (SIM1);;1;0;;0
+17;3;197;U32;;Mobile data received last 24h (SIM1);;1;0;;0
+18;3;199;U32;;Mobile data sent last 24h (SIM1);;1;0;;0
+19;3;201;U16;;Isolated output status;;1;0;;0
+20;3;202;U16;;Relay status;;1;0;;0
+21;3;205;U16;;Active SIM card (Reading returns current sim card index);;1;0;;0
+22;3;292;U32;;Mobile data received last 7 days (SIM1);;1;0;;0
+23;3;294;U32;;Mobile data sent last 7 days (SIM1);;1;0;;0
+24;3;296;U32;;Mobile data received last 30 days (SIM1);;1;0;;0
+25;3;298;U32;;Mobile data sent last 30 days (SIM1);;1;0;;0
+26;3;300;U32;;Mobile data received this day (SIM2);;1;0;;0
+27;3;302;U32;;Mobile data sent this day (SIM2);;1;0;;0
+28;3;304;U32;;Mobile data received this week (SIM2);;1;0;;0
+29;3;306;U32;;Mobile data sent this week (SIM2);;1;0;;0
+30;3;308;U32;;Mobile data received this month (SIM2);;1;0;;0
+31;3;310;U32;;Mobile data sent this month (SIM2);;1;0;;0
+32;3;312;U32;;Mobile data received last 24h (SIM2);;1;0;;0
+33;3;314;U32;;Mobile data sent last 24h (SIM2);;1;0;;0
+34;3;316;U32;;Mobile data received last 7 days (SIM2);;1;0;;0
+35;3;318;U32;;Mobile data sent last 7 days (SIM2);;1;0;;0
+36;3;320;U32;;Mobile data received last 30 days (SIM2);;1;0;;0
+37;3;322;U32;;Mobile data sent last 30 days (SIM2);;1;0;;0
+38;3;364;U32;;Unix timestamp;;1;0;;0
+39;3;394;U32;;LAN IP;;1;0;;0

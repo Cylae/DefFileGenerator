@@ -1,0 +1,24 @@
+Modbus;Other;Moxa;ioLogik_E1214;;;;;;;
+1;1;0;U16;;RLY_status;;1;0;;0
+2;1;16;U16;;RLY_pulseStatus;;1;0;;0
+3;1;48;U16;;RLY_currentCountRes et;;1;0;;0
+4;1;256;U16;;DI_counterStatus;;1;0;;0
+5;1;272;U16;;DI_counterReset;;1;0;;0
+6;1;288;U16;;DI_counterOverflowFl agClear;;1;0;;0
+7;1;4128;U16;;RLY_p2pSafeModeFlag Celar;;1;0;;0
+8;1;4144;U16;;watchdogAlarmFlag;;1;0;;0
+9;2;0;U16;;DI_status;;1;0;;0
+10;2;1000;U16;;DI_counterOverflowFl ag;;1;0;;0
+11;2;4096;U16;;RLY_p2pStatus;;1;0;;0
+12;2;4112;U16;;RLY_p2pSafeModeFlag;;1;0;;0
+13;4;16;U16;;DI_counterValue;;1;0;;0
+14;4;48;U16;;DI-all_statusFromDI- 00;;1;0;;0
+15;4;64;U16;;RLY_TotalCount;;1;0;;0
+16;4;96;U16;;RLY_currentCount;;1;0;;0
+17;4;5000;U16;;modelName;;1;0;;0
+18;4;5020;U16;;deviceUpTime;;1;0;;0
+19;4;5024;U16;;lanMac;;1;0;;0
+20;4;5027;U16;;lanIp;;1;0;;0
+21;4;5029;U16;;firmwareVersion;;1;0;;0
+22;4;5031;U16;;firmwareBuildDate;;1;0;;0
+23;4;5040;U16;;deviceName;;1;0;;0

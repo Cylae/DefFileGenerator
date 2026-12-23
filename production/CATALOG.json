@@ -1,14 +1,14 @@
 {
-  "total_files": 845,
+  "total_files": 864,
   "prefixes": {
     "BAT": 31,
-    "COM": 31,
+    "COM": 34,
     "INV": 394,
-    "MET": 182,
-    "OTH": 134,
-    "SEN": 73
+    "MET": 183,
+    "OTH": 148,
+    "SEN": 74
   },
-  "manufacturers_count": 162,
+  "manufacturers_count": 164,
   "manufacturers": {
     "Victron": 79,
     "ABB": 39,
@@ -21,10 +21,10 @@
     "Kaco": 22,
     "Socomec": 20,
     "Sungrow": 18,
+    "Ingeteam": 13,
     "Lufft": 13,
     "Solis": 13,
     "Growatt": 12,
-    "Ingeteam": 12,
     "SolarEdge": 12,
     "CarloGavazzi": 11,
     "Legrand": 11,
@@ -35,6 +35,7 @@
     "FoxESS": 9,
     "Janitza": 9,
     "Kehua": 9,
+    "Moxa": 9,
     "SofarSolar": 9,
     "Solplanet": 9,
     "MarsRenewable": 8,
@@ -53,6 +54,7 @@
     "Efacec": 5,
     "Hyxi": 5,
     "Ticmaster": 5,
+    "Waveshare": 5,
     "Circutor": 4,
     "Generic": 4,
     "Hager": 4,
@@ -62,6 +64,7 @@
     "Jema": 4,
     "Seven": 4,
     "Siemens": 4,
+    "Teltonika": 4,
     "AnswerDrives": 3,
     "Atmoce": 3,
     "Bonfiglioli": 3,
@@ -83,6 +86,7 @@
     "EKO": 2,
     "Emu": 2,
     "Finder": 2,
+    "go-e": 2,
     "Greenheiss": 2,
     "ICPDAS": 2,
     "Imesys": 2,
@@ -140,7 +144,6 @@
     "Maximet": 1,
     "MitsubishiElectric": 1,
     "Monichek": 1,
-    "Moxa": 1,
     "Nidec": 1,
     "OG": 1,
     "ORNO": 1,
@@ -161,7 +164,6 @@
     "SRegeltechnik": 1,
     "Tata": 1,
     "Tbox": 1,
-    "Teltonika": 1,
     "Termasgard": 1,
     "Thermokon": 1,
     "TMEIC": 1,
@@ -2290,6 +2292,24 @@
       "size_bytes": 2400
     },
     {
+      "filename": "MET_go-e_go_eController_Generic.csv",
+      "path": "go-e/go_eController/WebdynSunPM/MET_go-e_go_eController_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "go-e",
+      "model": "go_eController",
+      "registers": 167,
+      "size_bytes": 8442
+    },
+    {
+      "filename": "OTH_go-e_go_eCharger_API_v2_Generic.csv",
+      "path": "go-e/go_eCharger_API_v2/WebdynSunPM/OTH_go-e_go_eCharger_API_v2_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "go-e",
+      "model": "go_eCharger_API_v2",
+      "registers": 32,
+      "size_bytes": 1171
+    },
+    {
       "filename": "BAT_GoodWe_Lynx_Home_Generic.csv",
       "path": "GoodWe/Lynx_Home/WebdynSunPM/BAT_GoodWe_Lynx_Home_Generic.csv",
       "prefix": "BAT",
@@ -3341,6 +3361,15 @@
       "model": "Modbus_Map",
       "registers": 98,
       "size_bytes": 4858
+    },
+    {
+      "filename": "OTH_Ingeteam_Rapid_Fusion_EVSE_Generic.csv",
+      "path": "Ingeteam/Rapid_Fusion_EVSE/WebdynSunPM/OTH_Ingeteam_Rapid_Fusion_EVSE_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Ingeteam",
+      "model": "Rapid_Fusion_EVSE",
+      "registers": 98,
+      "size_bytes": 3949
     },
     {
       "filename": "OTH_Intelec_annunciator_Annunciator_Generic.csv",
@@ -4477,6 +4506,60 @@
       "size_bytes": 38545
     },
     {
+      "filename": "OTH_Moxa_ioLogik_E1210_Generic.csv",
+      "path": "Moxa/ioLogik_E1210/WebdynSunPM/OTH_Moxa_ioLogik_E1210_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1210",
+      "registers": 7,
+      "size_bytes": 327
+    },
+    {
+      "filename": "OTH_Moxa_ioLogik_E1212_Generic.csv",
+      "path": "Moxa/ioLogik_E1212/WebdynSunPM/OTH_Moxa_ioLogik_E1212_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1212",
+      "registers": 24,
+      "size_bytes": 972
+    },
+    {
+      "filename": "OTH_Moxa_ioLogik_E1213_Generic.csv",
+      "path": "Moxa/ioLogik_E1213/WebdynSunPM/OTH_Moxa_ioLogik_E1213_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1213",
+      "registers": 20,
+      "size_bytes": 813
+    },
+    {
+      "filename": "OTH_Moxa_ioLogik_E1214_Generic.csv",
+      "path": "Moxa/ioLogik_E1214/WebdynSunPM/OTH_Moxa_ioLogik_E1214_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1214",
+      "registers": 23,
+      "size_bytes": 939
+    },
+    {
+      "filename": "OTH_Moxa_ioLogik_E1240_Generic.csv",
+      "path": "Moxa/ioLogik_E1240/WebdynSunPM/OTH_Moxa_ioLogik_E1240_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1240",
+      "registers": 9,
+      "size_bytes": 370
+    },
+    {
+      "filename": "OTH_Moxa_ioLogik_E1241_Generic.csv",
+      "path": "Moxa/ioLogik_E1241/WebdynSunPM/OTH_Moxa_ioLogik_E1241_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1241",
+      "registers": 13,
+      "size_bytes": 523
+    },
+    {
       "filename": "OTH_Moxa_ioLogik_E1242_Generic.csv",
       "path": "Moxa/ioLogik_E1242/WebdynSunPM/OTH_Moxa_ioLogik_E1242_Generic.csv",
       "prefix": "OTH",
@@ -4484,6 +4567,24 @@
       "model": "ioLogik_E1242",
       "registers": 29,
       "size_bytes": 1879
+    },
+    {
+      "filename": "OTH_Moxa_ioLogik_E1260_Generic.csv",
+      "path": "Moxa/ioLogik_E1260/WebdynSunPM/OTH_Moxa_ioLogik_E1260_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1260",
+      "registers": 14,
+      "size_bytes": 641
+    },
+    {
+      "filename": "OTH_Moxa_ioLogik_E1262_Generic.csv",
+      "path": "Moxa/ioLogik_E1262/WebdynSunPM/OTH_Moxa_ioLogik_E1262_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1262",
+      "registers": 17,
+      "size_bytes": 726
     },
     {
       "filename": "COM_NIBE_SMO_S40_Controller_Generic.csv",
@@ -6754,6 +6855,24 @@
       "size_bytes": 35608
     },
     {
+      "filename": "COM_Teltonika_RUT241_Generic.csv",
+      "path": "Teltonika/RUT241/WebdynSunPM/COM_Teltonika_RUT241_Generic.csv",
+      "prefix": "COM",
+      "manufacturer": "Teltonika",
+      "model": "RUT241",
+      "registers": 19,
+      "size_bytes": 1072
+    },
+    {
+      "filename": "COM_Teltonika_RUT956_Generic.csv",
+      "path": "Teltonika/RUT956/WebdynSunPM/COM_Teltonika_RUT956_Generic.csv",
+      "prefix": "COM",
+      "manufacturer": "Teltonika",
+      "model": "RUT956",
+      "registers": 39,
+      "size_bytes": 2091
+    },
+    {
       "filename": "COM_Teltonika_RUTX11_Generic.csv",
       "path": "Teltonika/RUTX11/WebdynSunPM/COM_Teltonika_RUTX11_Generic.csv",
       "prefix": "COM",
@@ -6761,6 +6880,15 @@
       "model": "RUTX11",
       "registers": 17,
       "size_bytes": 1439
+    },
+    {
+      "filename": "COM_Teltonika_TRB145_Generic.csv",
+      "path": "Teltonika/TRB145/WebdynSunPM/COM_Teltonika_TRB145_Generic.csv",
+      "prefix": "COM",
+      "manufacturer": "Teltonika",
+      "model": "TRB145",
+      "registers": 19,
+      "size_bytes": 1072
     },
     {
       "filename": "SEN_Termasgard_RTM1_Generic.csv",
@@ -7607,6 +7735,51 @@
       "model": "new",
       "registers": 92,
       "size_bytes": 4437
+    },
+    {
+      "filename": "OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv",
+      "path": "Waveshare/Modbus_RTU_IO_8CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Waveshare",
+      "model": "Modbus_RTU_IO_8CH",
+      "registers": 27,
+      "size_bytes": 1521
+    },
+    {
+      "filename": "OTH_Waveshare_Modbus_RTU_Relay_16CH_Generic.csv",
+      "path": "Waveshare/Modbus_RTU_Relay_16CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_16CH_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Waveshare",
+      "model": "Modbus_RTU_Relay_16CH",
+      "registers": 19,
+      "size_bytes": 1010
+    },
+    {
+      "filename": "OTH_Waveshare_Modbus_RTU_Relay_32CH_Generic.csv",
+      "path": "Waveshare/Modbus_RTU_Relay_32CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_32CH_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Waveshare",
+      "model": "Modbus_RTU_Relay_32CH",
+      "registers": 35,
+      "size_bytes": 1970
+    },
+    {
+      "filename": "OTH_Waveshare_Modbus_RTU_Relay_8CH_Generic.csv",
+      "path": "Waveshare/Modbus_RTU_Relay_8CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_8CH_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Waveshare",
+      "model": "Modbus_RTU_Relay_8CH",
+      "registers": 11,
+      "size_bytes": 596
+    },
+    {
+      "filename": "SEN_Waveshare_Modbus_RTU_Analog_Input_8CH_Generic.csv",
+      "path": "Waveshare/Modbus_RTU_Analog_Input_8CH/WebdynSunPM/SEN_Waveshare_Modbus_RTU_Analog_Input_8CH_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Waveshare",
+      "model": "Modbus_RTU_Analog_Input_8CH",
+      "registers": 19,
+      "size_bytes": 980
     },
     {
       "filename": "OTH_Webdyn_Sens_IO-8AI_Generic.csv",
@@ -9897,6 +10070,24 @@
       "size_bytes": 2400
     },
     {
+      "filename": "MET_go-e_go_eController_Generic.csv",
+      "path": "go-e/go_eController/WebdynSunPM/MET_go-e_go_eController_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "go-e",
+      "model": "go_eController",
+      "registers": 167,
+      "size_bytes": 8442
+    },
+    {
+      "filename": "OTH_go-e_go_eCharger_API_v2_Generic.csv",
+      "path": "go-e/go_eCharger_API_v2/WebdynSunPM/OTH_go-e_go_eCharger_API_v2_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "go-e",
+      "model": "go_eCharger_API_v2",
+      "registers": 32,
+      "size_bytes": 1171
+    },
+    {
       "filename": "BAT_GoodWe_Lynx_Home_Generic.csv",
       "path": "GoodWe/Lynx_Home/WebdynSunPM/BAT_GoodWe_Lynx_Home_Generic.csv",
       "prefix": "BAT",
@@ -10948,6 +11139,15 @@
       "model": "Modbus_Map",
       "registers": 98,
       "size_bytes": 4858
+    },
+    {
+      "filename": "OTH_Ingeteam_Rapid_Fusion_EVSE_Generic.csv",
+      "path": "Ingeteam/Rapid_Fusion_EVSE/WebdynSunPM/OTH_Ingeteam_Rapid_Fusion_EVSE_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Ingeteam",
+      "model": "Rapid_Fusion_EVSE",
+      "registers": 98,
+      "size_bytes": 3949
     },
     {
       "filename": "OTH_Intelec_annunciator_Annunciator_Generic.csv",
@@ -12084,6 +12284,60 @@
       "size_bytes": 38545
     },
     {
+      "filename": "OTH_Moxa_ioLogik_E1210_Generic.csv",
+      "path": "Moxa/ioLogik_E1210/WebdynSunPM/OTH_Moxa_ioLogik_E1210_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1210",
+      "registers": 7,
+      "size_bytes": 327
+    },
+    {
+      "filename": "OTH_Moxa_ioLogik_E1212_Generic.csv",
+      "path": "Moxa/ioLogik_E1212/WebdynSunPM/OTH_Moxa_ioLogik_E1212_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1212",
+      "registers": 24,
+      "size_bytes": 972
+    },
+    {
+      "filename": "OTH_Moxa_ioLogik_E1213_Generic.csv",
+      "path": "Moxa/ioLogik_E1213/WebdynSunPM/OTH_Moxa_ioLogik_E1213_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1213",
+      "registers": 20,
+      "size_bytes": 813
+    },
+    {
+      "filename": "OTH_Moxa_ioLogik_E1214_Generic.csv",
+      "path": "Moxa/ioLogik_E1214/WebdynSunPM/OTH_Moxa_ioLogik_E1214_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1214",
+      "registers": 23,
+      "size_bytes": 939
+    },
+    {
+      "filename": "OTH_Moxa_ioLogik_E1240_Generic.csv",
+      "path": "Moxa/ioLogik_E1240/WebdynSunPM/OTH_Moxa_ioLogik_E1240_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1240",
+      "registers": 9,
+      "size_bytes": 370
+    },
+    {
+      "filename": "OTH_Moxa_ioLogik_E1241_Generic.csv",
+      "path": "Moxa/ioLogik_E1241/WebdynSunPM/OTH_Moxa_ioLogik_E1241_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1241",
+      "registers": 13,
+      "size_bytes": 523
+    },
+    {
       "filename": "OTH_Moxa_ioLogik_E1242_Generic.csv",
       "path": "Moxa/ioLogik_E1242/WebdynSunPM/OTH_Moxa_ioLogik_E1242_Generic.csv",
       "prefix": "OTH",
@@ -12091,6 +12345,24 @@
       "model": "ioLogik_E1242",
       "registers": 29,
       "size_bytes": 1879
+    },
+    {
+      "filename": "OTH_Moxa_ioLogik_E1260_Generic.csv",
+      "path": "Moxa/ioLogik_E1260/WebdynSunPM/OTH_Moxa_ioLogik_E1260_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1260",
+      "registers": 14,
+      "size_bytes": 641
+    },
+    {
+      "filename": "OTH_Moxa_ioLogik_E1262_Generic.csv",
+      "path": "Moxa/ioLogik_E1262/WebdynSunPM/OTH_Moxa_ioLogik_E1262_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Moxa",
+      "model": "ioLogik_E1262",
+      "registers": 17,
+      "size_bytes": 726
     },
     {
       "filename": "COM_NIBE_SMO_S40_Controller_Generic.csv",
@@ -14361,6 +14633,24 @@
       "size_bytes": 35608
     },
     {
+      "filename": "COM_Teltonika_RUT241_Generic.csv",
+      "path": "Teltonika/RUT241/WebdynSunPM/COM_Teltonika_RUT241_Generic.csv",
+      "prefix": "COM",
+      "manufacturer": "Teltonika",
+      "model": "RUT241",
+      "registers": 19,
+      "size_bytes": 1072
+    },
+    {
+      "filename": "COM_Teltonika_RUT956_Generic.csv",
+      "path": "Teltonika/RUT956/WebdynSunPM/COM_Teltonika_RUT956_Generic.csv",
+      "prefix": "COM",
+      "manufacturer": "Teltonika",
+      "model": "RUT956",
+      "registers": 39,
+      "size_bytes": 2091
+    },
+    {
       "filename": "COM_Teltonika_RUTX11_Generic.csv",
       "path": "Teltonika/RUTX11/WebdynSunPM/COM_Teltonika_RUTX11_Generic.csv",
       "prefix": "COM",
@@ -14368,6 +14658,15 @@
       "model": "RUTX11",
       "registers": 17,
       "size_bytes": 1439
+    },
+    {
+      "filename": "COM_Teltonika_TRB145_Generic.csv",
+      "path": "Teltonika/TRB145/WebdynSunPM/COM_Teltonika_TRB145_Generic.csv",
+      "prefix": "COM",
+      "manufacturer": "Teltonika",
+      "model": "TRB145",
+      "registers": 19,
+      "size_bytes": 1072
     },
     {
       "filename": "SEN_Termasgard_RTM1_Generic.csv",
@@ -15214,6 +15513,51 @@
       "model": "new",
       "registers": 92,
       "size_bytes": 4437
+    },
+    {
+      "filename": "OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv",
+      "path": "Waveshare/Modbus_RTU_IO_8CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_IO_8CH_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Waveshare",
+      "model": "Modbus_RTU_IO_8CH",
+      "registers": 27,
+      "size_bytes": 1521
+    },
+    {
+      "filename": "OTH_Waveshare_Modbus_RTU_Relay_16CH_Generic.csv",
+      "path": "Waveshare/Modbus_RTU_Relay_16CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_16CH_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Waveshare",
+      "model": "Modbus_RTU_Relay_16CH",
+      "registers": 19,
+      "size_bytes": 1010
+    },
+    {
+      "filename": "OTH_Waveshare_Modbus_RTU_Relay_32CH_Generic.csv",
+      "path": "Waveshare/Modbus_RTU_Relay_32CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_32CH_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Waveshare",
+      "model": "Modbus_RTU_Relay_32CH",
+      "registers": 35,
+      "size_bytes": 1970
+    },
+    {
+      "filename": "OTH_Waveshare_Modbus_RTU_Relay_8CH_Generic.csv",
+      "path": "Waveshare/Modbus_RTU_Relay_8CH/WebdynSunPM/OTH_Waveshare_Modbus_RTU_Relay_8CH_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Waveshare",
+      "model": "Modbus_RTU_Relay_8CH",
+      "registers": 11,
+      "size_bytes": 596
+    },
+    {
+      "filename": "SEN_Waveshare_Modbus_RTU_Analog_Input_8CH_Generic.csv",
+      "path": "Waveshare/Modbus_RTU_Analog_Input_8CH/WebdynSunPM/SEN_Waveshare_Modbus_RTU_Analog_Input_8CH_Generic.csv",
+      "prefix": "SEN",
+      "manufacturer": "Waveshare",
+      "model": "Modbus_RTU_Analog_Input_8CH",
+      "registers": 19,
+      "size_bytes": 980
     },
     {
       "filename": "OTH_Webdyn_Sens_IO-8AI_Generic.csv",
