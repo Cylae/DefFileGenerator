@@ -90,6 +90,8 @@ module = [
   "DefFileGenerator._version",
   "DefFileGenerator.batch_parser",
   "DefFileGenerator.catalog_service",
+  "DefFileGenerator.cli",
+  "DefFileGenerator.cli.*",
   "DefFileGenerator.core",
   "DefFileGenerator.core.*",
   "DefFileGenerator.def_gen",
