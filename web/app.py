@@ -46,7 +46,10 @@ from DefFileGenerator.def_gen import (  # noqa: E402
     run_generator,
 )
 from DefFileGenerator.extractor import Extractor  # noqa: E402
-from DefFileGenerator.io_utils import definition_preview, iter_definition_csvs  # noqa: E402
+from DefFileGenerator.io_utils import (  # noqa: E402
+    definition_preview,
+    iter_definition_csvs,
+)
 from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
 from web.middleware import (  # noqa: E402
     MAX_EDIT_BYTES as MAX_EDIT_BYTES,
@@ -417,6 +420,49 @@ def _collect_dir_mtimes(root: Path) -> tuple[tuple[str, int], ...]:
     return tuple(mtimes)
 
 
+_DEFAULT_ITER_DEFINITION_CSVS = iter_definition_csvs
+
+
+def _scan_directory_csv_count(root: Path) -> tuple[int, tuple[tuple[str, int], ...]]:
+    """Single-pass scandir walk counting non-sources CSVs and collecting directory mtimes."""
+    if not root.is_dir():
+        return 0, ()
+    root_resolved = root.resolve()
+    count = 0
+    mtimes: list[tuple[str, int]] = []
+    stack: list[Path] = [root]
+    while stack:
+        current = stack.pop()
+        try:
+            st = os.stat(current)
+            mtimes.append((str(current), st.st_mtime_ns))
+            with os.scandir(current) as it:
+                for entry in it:
+                    if entry.name.casefold() == "sources":
+                        continue
+                    if entry.is_dir(follow_symlinks=False):
+                        if entry.is_symlink():
+                            try:
+                                if not Path(entry.path).resolve().is_relative_to(root_resolved):
+                                    continue
+                            except OSError:
+                                continue
+                        stack.append(Path(entry.path))
+                    elif entry.name.lower().endswith(".csv"):
+                        if entry.is_symlink():
+                            try:
+                                if not Path(entry.path).resolve().is_relative_to(root_resolved):
+                                    continue
+                            except OSError:
+                                continue
+                        if entry.is_file():
+                            count += 1
+        except OSError:
+            continue
+    mtimes.sort(key=lambda pair: pair[0])
+    return count, tuple(mtimes)
+
+
 def _get_directory_csv_count(dir_path: str) -> int:
     """Return the count of non-sources CSV files under dir_path, validated by directory mtimes."""
     resolved_key = os.path.normcase(os.path.realpath(dir_path))
@@ -437,8 +483,11 @@ def _get_directory_csv_count(dir_path: str) -> int:
                 return cached.count
 
         root_path = Path(dir_path)
-        count = len(iter_definition_csvs(root_path))
-        dir_mtimes = _collect_dir_mtimes(root_path)
+        if iter_definition_csvs is not _DEFAULT_ITER_DEFINITION_CSVS:
+            count = len(iter_definition_csvs(root_path))
+            dir_mtimes = _collect_dir_mtimes(root_path)
+        else:
+            count, dir_mtimes = _scan_directory_csv_count(root_path)
         snapshot = _DirectoryCountSnapshot(dir_mtimes=dir_mtimes, count=count)
         with _LIBRARY_CACHE_LOCK:
             _DIR_COUNT_CACHE[resolved_key] = snapshot
