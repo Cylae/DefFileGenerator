@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Danfoss",
+  "range": "VLT_FC_Series",
+  "updated_at": "2026-12-23T05:45:20+00:00",
+  "sources": [
+    {
+      "filename": "Danfoss_VLT_Modbus_RTU_MG92B102.pdf",
+      "size_bytes": 1052190,
+      "sha256": "0d1331e3b6bcb306b0d7fed6f09562b514028961dcb404364238dbca94702e7d"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Danfoss_VLT_FC_Series_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Danfoss_VLT_FC_Series_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "9cd443a4cb033248a1f522b082f63e24d017efb4542909e5cd7d1623a2e3204b",
+      "size_bytes": 980,
+      "register_count": 17,
+      "updated_at": "2026-12-23T05:45:20+00:00",
+      "sources": [
+        "Danfoss_VLT_Modbus_RTU_MG92B102.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9cd443a4cb033248a1f522b082f63e24d017efb4542909e5cd7d1623a2e3204b",
+          "size_bytes": 980,
+          "register_count": 17,
+          "updated_at": "2026-12-23T05:45:20+00:00",
+          "sources": [
+            "Danfoss_VLT_Modbus_RTU_MG92B102.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Danfoss_VLT_FC_Series_Generic.ini": {
+      "file": "WebdynSun/OTH_Danfoss_VLT_FC_Series_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f32f559272b42e4c1abebab0735d4d000f782bbc2c86268e1eb01df89ebef546",
+      "size_bytes": 1590,
+      "register_count": 17,
+      "updated_at": "2026-12-23T05:45:20+00:00",
+      "sources": [
+        "Danfoss_VLT_Modbus_RTU_MG92B102.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f32f559272b42e4c1abebab0735d4d000f782bbc2c86268e1eb01df89ebef546",
+          "size_bytes": 1590,
+          "register_count": 17,
+          "updated_at": "2026-12-23T05:45:20+00:00",
+          "sources": [
+            "Danfoss_VLT_Modbus_RTU_MG92B102.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

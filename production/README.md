@@ -4,7 +4,7 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **838 definition files** (`WebdynSunPM/*.csv`), **838 `.ini` companions** (`WebdynSun/*.ini`), across **160 manufacturers**.
+Contains **845 definition files** (`WebdynSunPM/*.csv`), **845 `.ini` companions** (`WebdynSun/*.ini`), across **162 manufacturers**.
 
 ## Quick Lookup / Recherche rapide
 
@@ -19,16 +19,16 @@ Contains **838 definition files** (`WebdynSunPM/*.csv`), **838 `.ini` companions
 |---|---|---:|---:|---:|
 | `BAT_` | Battery | 31 | 14,290 | 2,596 |
 | `COM_` | Logger / Gateway | 31 | 10,581 | 2,164 |
-| `INV_` | Inverter | 391 | 106,195 | 13,077 |
+| `INV_` | Inverter | 394 | 107,061 | 13,077 |
 | `MET_` | Meter | 182 | 32,740 | 2,935 |
-| `OTH_` | Other / IO | 130 | 37,862 | 2,412 |
+| `OTH_` | Other / IO | 134 | 38,394 | 2,412 |
 | `SEN_` | Sensor | 73 | 1,843 | 193 |
 
 ## Manufacturers Inventory
 
 | Manufacturer | Ranges | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Registers | Active Tags |
 |---|---:|---:|---:|---:|---:|
-| [`ABB`](./ABB/) | 38 | 38 | 38 | 20,750 | 878 |
+| [`ABB`](./ABB/) | 39 | 39 | 39 | 20,775 | 878 |
 | [`AEberle`](./AEberle/) | 2 | 2 | 2 | 216 | 30 |
 | [`APsystems`](./APsystems/) | 1 | 1 | 1 | 112 | 33 |
 | [`Acrel`](./Acrel/) | 1 | 1 | 1 | 257 | 16 |
@@ -53,10 +53,11 @@ Contains **838 definition files** (`WebdynSunPM/*.csv`), **838 `.ini` companions
 | [`CarloGavazzi`](./CarloGavazzi/) | 11 | 11 | 11 | 1,148 | 217 |
 | [`Cefem`](./Cefem/) | 5 | 5 | 5 | 216 | 56 |
 | [`ChauvinArnoux`](./ChauvinArnoux/) | 3 | 3 | 3 | 168 | 37 |
-| [`Chint`](./Chint/) | 4 | 4 | 4 | 119 | 82 |
+| [`Chint`](./Chint/) | 7 | 7 | 7 | 985 | 82 |
 | [`Circutor`](./Circutor/) | 4 | 4 | 4 | 144 | 42 |
 | [`CyberPower`](./CyberPower/) | 7 | 7 | 7 | 907 | 448 |
 | [`DENT`](./DENT/) | 1 | 1 | 1 | 151 | 0 |
+| [`Danfoss`](./Danfoss/) | 1 | 1 | 1 | 17 | 0 |
 | [`Delta`](./Delta/) | 35 | 35 | 35 | 13,994 | 923 |
 | [`DeltaOhm`](./DeltaOhm/) | 2 | 2 | 2 | 16 | 0 |
 | [`Deye`](./Deye/) | 7 | 7 | 7 | 1,158 | 85 |
@@ -118,6 +119,7 @@ Contains **838 definition files** (`WebdynSunPM/*.csv`), **838 `.ini` companions
 | [`MarsRenewable`](./MarsRenewable/) | 8 | 8 | 8 | 395 | 147 |
 | [`Maximet`](./Maximet/) | 1 | 1 | 1 | 22 | 11 |
 | [`MeierNT`](./MeierNT/) | 2 | 2 | 2 | 47 | 5 |
+| [`MitsubishiElectric`](./MitsubishiElectric/) | 1 | 1 | 1 | 17 | 0 |
 | [`Monichek`](./Monichek/) | 1 | 1 | 1 | 524 | 56 |
 | [`Moxa`](./Moxa/) | 1 | 1 | 1 | 29 | 29 |
 | [`NIBE`](./NIBE/) | 3 | 3 | 3 | 155 | 3 |
@@ -165,7 +167,7 @@ Contains **838 definition files** (`WebdynSunPM/*.csv`), **838 `.ini` companions
 | [`Solplanet`](./Solplanet/) | 9 | 9 | 9 | 3,361 | 554 |
 | [`StiebelEltron`](./StiebelEltron/) | 3 | 3 | 3 | 624 | 3 |
 | [`Sungrow`](./Sungrow/) | 18 | 18 | 18 | 9,621 | 2,264 |
-| [`Systemair`](./Systemair/) | 1 | 1 | 1 | 280 | 1 |
+| [`Systemair`](./Systemair/) | 2 | 2 | 2 | 753 | 1 |
 | [`TMEIC`](./TMEIC/) | 1 | 1 | 1 | 59 | 31 |
 | [`Tata`](./Tata/) | 1 | 1 | 1 | 20 | 2 |
 | [`Tbox`](./Tbox/) | 1 | 1 | 1 | 359 | 359 |
@@ -199,7 +201,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 
 | Manufacturer | Categories | Indexed Sources | Linked Definitions |
 |---|---|:---:|:---:|
-| **ABB** | Protocol | `17` | `40` |
+| **ABB** | Protocol | `17` | `41` |
 | **Acrel** | Protocol | `1` | `1` |
 | **AdvancedEnergy** | Protocol | `2` | `2` |
 | **AlphaESS** | Protocol | `1` | `1` |
@@ -207,11 +209,11 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Blet** | Protocol | `1` | `1` |
 | **CarloGavazzi** | Protocol | `11` | `11` |
 | **Cefem** | Protocol | `4` | `6` |
-| **Chint** | Protocol | `7` | `5` |
+| **Chint** | Protocol | `7` | `11` |
 | **Circutor** | Protocol | `3` | `4` |
 | **CyberPower** | Protocol | `1` | `2` |
 | **DENT** | Protocol | `1` | `1` |
-| **Danfoss** | Protocol | `1` | `0` |
+| **Danfoss** | Protocol | `1` | `1` |
 | **Delta** | Protocol | `11` | `51` |
 | **DeltaOhm** | Protocol | `1` | `1` |
 | **Deye** | Protocol | `2` | `4` |
@@ -251,7 +253,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Lufft** | Protocol | `2` | `13` |
 | **MarsRenewable** | Protocol | `1` | `1` |
 | **MeierNT** | Protocol | `1` | `2` |
-| **MitsubishiElectric** | Protocol | `1` | `0` |
+| **MitsubishiElectric** | Protocol | `1` | `1` |
 | **Moxa** | Protocol | `1` | `1` |
 | **NIBE** | Protocol | `1` | `3` |
 | **ORNO** | Protocol | `1` | `1` |

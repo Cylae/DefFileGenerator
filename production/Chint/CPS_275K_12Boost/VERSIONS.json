@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Chint",
+  "range": "CPS_275K_12Boost",
+  "updated_at": "2026-12-23T05:45:49+00:00",
+  "sources": [
+    {
+      "filename": "Chint-275kW_12Boost-CPS-Inverter-Model-Data-Mapping-Specification-403X.pdf",
+      "size_bytes": 979353,
+      "sha256": "65a73b62485066cc42a30f4c6ed1d368109921a3c6fc0845ab89177c596f4c62"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Chint_CPS_275K_12Boost_Generic.csv": {
+      "file": "WebdynSunPM/INV_Chint_CPS_275K_12Boost_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "917a96f70807b53a7f7efee4c589e53f9720ddc9608a9323a0c25dd1f94d6581",
+      "size_bytes": 16641,
+      "register_count": 425,
+      "updated_at": "2026-12-23T05:45:49+00:00",
+      "sources": [
+        "Chint-275kW_12Boost-CPS-Inverter-Model-Data-Mapping-Specification-403X.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "917a96f70807b53a7f7efee4c589e53f9720ddc9608a9323a0c25dd1f94d6581",
+          "size_bytes": 16641,
+          "register_count": 425,
+          "updated_at": "2026-12-23T05:45:49+00:00",
+          "sources": [
+            "Chint-275kW_12Boost-CPS-Inverter-Model-Data-Mapping-Specification-403X.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Chint_CPS_275K_12Boost_Generic.ini": {
+      "file": "WebdynSun/INV_Chint_CPS_275K_12Boost_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8b4a1c1e43d74d789c224adf4b99cee4fa56aaea554605da22ef9465d630c9ba",
+      "size_bytes": 17182,
+      "register_count": 425,
+      "updated_at": "2026-12-23T05:45:49+00:00",
+      "sources": [
+        "Chint-275kW_12Boost-CPS-Inverter-Model-Data-Mapping-Specification-403X.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8b4a1c1e43d74d789c224adf4b99cee4fa56aaea554605da22ef9465d630c9ba",
+          "size_bytes": 17182,
+          "register_count": 425,
+          "updated_at": "2026-12-23T05:45:49+00:00",
+          "sources": [
+            "Chint-275kW_12Boost-CPS-Inverter-Model-Data-Mapping-Specification-403X.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

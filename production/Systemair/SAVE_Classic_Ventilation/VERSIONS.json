@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Systemair",
+  "range": "SAVE_Classic_Ventilation",
+  "updated_at": "2026-12-23T05:45:24+00:00",
+  "sources": [
+    {
+      "filename": "Systemair_SAVE_Modbus_Variable_List.pdf",
+      "size_bytes": 1255162,
+      "sha256": "c51d15c1c2dd58ac151e19745710d3625d1886eff1fda037629658f39b2ac8e5"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Systemair_SAVE_Classic_Ventilation_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Systemair_SAVE_Classic_Ventilation_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e3a03d609c49223af69fbdddcb1236b5ce62117c3560ccff16830edd0bea678d",
+      "size_bytes": 37491,
+      "register_count": 473,
+      "updated_at": "2026-12-23T05:45:24+00:00",
+      "sources": [
+        "Systemair_SAVE_Modbus_Variable_List.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e3a03d609c49223af69fbdddcb1236b5ce62117c3560ccff16830edd0bea678d",
+          "size_bytes": 37491,
+          "register_count": 473,
+          "updated_at": "2026-12-23T05:45:24+00:00",
+          "sources": [
+            "Systemair_SAVE_Modbus_Variable_List.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Systemair_SAVE_Classic_Ventilation_Generic.ini": {
+      "file": "WebdynSun/OTH_Systemair_SAVE_Classic_Ventilation_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "cf52121d713ee95e86c529b2d3db801c8c57dc7a5cdb321d06352ca71186eb30",
+      "size_bytes": 41663,
+      "register_count": 473,
+      "updated_at": "2026-12-23T05:45:24+00:00",
+      "sources": [
+        "Systemair_SAVE_Modbus_Variable_List.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cf52121d713ee95e86c529b2d3db801c8c57dc7a5cdb321d06352ca71186eb30",
+          "size_bytes": 41663,
+          "register_count": 473,
+          "updated_at": "2026-12-23T05:45:24+00:00",
+          "sources": [
+            "Systemair_SAVE_Modbus_Variable_List.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "ACS580_Drive",
+  "updated_at": "2026-12-23T05:45:20+00:00",
+  "sources": [
+    {
+      "filename": "ABB_ACS580_Firmware_Manual.pdf",
+      "size_bytes": 11199645,
+      "sha256": "8d1b3a25cac85e7d03b181e1490c0533ee5312633781c1b52d728a76459487b6"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_ABB_ACS580_Drive_Generic.csv": {
+      "file": "WebdynSunPM/OTH_ABB_ACS580_Drive_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "8dbaec944591196ecdf29ae2358b8cf785bcdb836fa7d19f513b2d0e73a70ee3",
+      "size_bytes": 1212,
+      "register_count": 25,
+      "updated_at": "2026-12-23T05:45:20+00:00",
+      "sources": [
+        "ABB_ACS580_Firmware_Manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8dbaec944591196ecdf29ae2358b8cf785bcdb836fa7d19f513b2d0e73a70ee3",
+          "size_bytes": 1212,
+          "register_count": 25,
+          "updated_at": "2026-12-23T05:45:20+00:00",
+          "sources": [
+            "ABB_ACS580_Firmware_Manual.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_ABB_ACS580_Drive_Generic.ini": {
+      "file": "WebdynSun/OTH_ABB_ACS580_Drive_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "cce628d149412a98bcbc0f4cdde90f3a4aba295383f33b77cfe39ece0b44b6df",
+      "size_bytes": 1524,
+      "register_count": 25,
+      "updated_at": "2026-12-23T05:45:20+00:00",
+      "sources": [
+        "ABB_ACS580_Firmware_Manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cce628d149412a98bcbc0f4cdde90f3a4aba295383f33b77cfe39ece0b44b6df",
+          "size_bytes": 1524,
+          "register_count": 25,
+          "updated_at": "2026-12-23T05:45:20+00:00",
+          "sources": [
+            "ABB_ACS580_Firmware_Manual.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

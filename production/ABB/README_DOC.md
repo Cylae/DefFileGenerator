@@ -3,8 +3,8 @@
 Répertoire de traçabilité reliant chaque fichier de définition certifié sous [`production/ABB/`](./) à sa documentation constructeur officielle archivée.
 
 - **Équipementier** : `ABB`
-- **Gammes / modèles** : `38`
-- **Définitions WebdynSunPM (`.csv`)** : `38`
+- **Gammes / modèles** : `39`
+- **Définitions WebdynSunPM (`.csv`)** : `39`
 - **Matrice globale** : [`production/SOURCES.md`](../SOURCES.md) · [`production/CATALOG.json`](../CATALOG.json)
 - **Archive des sources** : [`sources/ABB/README_DOC.md`](../../sources/ABB/README_DOC.md)
 
@@ -13,6 +13,7 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
 | **10.5** | `INV` | `0` | [`INV_ABB_10.5_Generic.csv`](./10.5/WebdynSunPM/INV_ABB_10.5_Generic.csv) | [`INV_ABB_10.5_Generic.ini`](./10.5/WebdynSun/INV_ABB_10.5_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **ACS580_Drive** | `OTH` | `0` | [`OTH_ABB_ACS580_Drive_Generic.csv`](./ACS580_Drive/WebdynSunPM/OTH_ABB_ACS580_Drive_Generic.csv) | [`OTH_ABB_ACS580_Drive_Generic.ini`](./ACS580_Drive/WebdynSun/OTH_ABB_ACS580_Drive_Generic.ini) | [ABB_ACS580_Firmware_Manual.pdf](../../sources/ABB/ABB_ACS580_Firmware_Manual.pdf) | `8d1b3a25cac8...` | Archive locale vérifiée |
 | **AURORA_CENTRAL** | `INV` | `0` | [`INV_ABB_AURORA_CENTRAL_Generic.csv`](./AURORA_CENTRAL/WebdynSunPM/INV_ABB_AURORA_CENTRAL_Generic.csv) | [`INV_ABB_AURORA_CENTRAL_Generic.ini`](./AURORA_CENTRAL/WebdynSun/INV_ABB_AURORA_CENTRAL_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
 | **B21_B23_B24** | `MET` | `0` | [`MET_ABB_B21_B23_B24_Generic.csv`](./B21_B23_B24/WebdynSunPM/MET_ABB_B21_B23_B24_Generic.csv) | [`MET_ABB_B21_B23_B24_Generic.ini`](./B21_B23_B24/WebdynSun/MET_ABB_B21_B23_B24_Generic.ini) | [2CMC485003M0201_Ctemp_en_B23_B24_User_Manual.pdf](../../sources/ABB/2CMC485003M0201_Ctemp_en_B23_B24_User_Manual.pdf)<br>[Modbus mapping Meter ABB B21.xlsx](../../sources/ABB/Modbus%20mapping%20Meter%20ABB%20B21.xlsx) | `02d9207cf9a1...`<br>`b56393e2bb1d...` | Archive locale vérifiée |
 | **LM1_SunSpec** | `INV` | `0` | [`INV_ABB_LM1_SunSpec_Generic.csv`](./LM1_SunSpec/WebdynSunPM/INV_ABB_LM1_SunSpec_Generic.csv) | [`INV_ABB_LM1_SunSpec_Generic.ini`](./LM1_SunSpec/WebdynSun/INV_ABB_LM1_SunSpec_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

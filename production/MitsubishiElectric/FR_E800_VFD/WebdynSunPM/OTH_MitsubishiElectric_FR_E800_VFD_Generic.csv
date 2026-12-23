@@ -1,0 +1,18 @@
+Modbus;Other;MitsubishiElectric;FR_E800_VFD;;;;;;;
+1;3;7;U16;;Inverter status / control input command (extended);;1;0;;0
+2;3;8;U16;;Inverter status / control input command;;1;0;;0
+3;3;9;U16;;Operation mode;;1;0;;0
+4;3;13;U16;;Running frequency (RAM/EEPROM);;0.01;0;Hz;0
+5;3;200;U16;;Monitor: Output frequency;;0.01;0;Hz;0
+6;3;201;U16;;Monitor: Output current;;0.01;0;A;0
+7;3;202;U16;;Monitor: Output voltage;;0.1;0;V;0
+8;3;204;U16;;Monitor: Frequency setting;;0.01;0;Hz;0
+9;3;205;U16;;Monitor: Running speed;;1;0;rpm;0
+10;3;207;U16;;Monitor: Converter output voltage;;0.1;0;V;0
+11;3;213;U16;;Monitor: Output power;;0.01;0;kW;0
+12;3;214;U16;;Monitor: Input power;;0.01;0;kW;0
+13;3;224;U16;;Monitor: Cumulative energization time;;1;0;h;0
+14;3;225;U16;;Monitor: Actual operation time;;1;0;h;0
+15;3;250;U16;;Monitor: Cumulative power;;1;0;kWh;0
+16;3;500;U16;;Fault history 1;;1;0;;0
+17;3;501;U16;;Fault history 2;;1;0;;0

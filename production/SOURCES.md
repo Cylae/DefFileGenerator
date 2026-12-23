@@ -24,7 +24,7 @@ Every production definition follows the five Apollo quality standards:
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-ABB-001` | Protocol | **2CMC485003M0201_Ctemp_en_B23_B24_User_Manual** | [2CMC485003M0201_Ctemp_en_B23_B24_User_Manual.pdf](../sources/ABB/2CMC485003M0201_Ctemp_en_B23_B24_User_Manual.pdf) | `PDF` | [`MET_ABB_B21_B23_B24_Generic.csv`](./ABB/B21_B23_B24/WebdynSunPM/MET_ABB_B21_B23_B24_Generic.csv) | `02d9207cf9a154e5...` |
-| `SRC-ABB-002` | Protocol | **ABB_ACS580_Firmware_Manual** | [ABB_ACS580_Firmware_Manual.pdf](../sources/ABB/ABB_ACS580_Firmware_Manual.pdf) | `PDF` | *Manufacturer reference* | `8d1b3a25cac85e7d...` |
+| `SRC-ABB-002` | Protocol | **ABB_ACS580_Firmware_Manual** | [ABB_ACS580_Firmware_Manual.pdf](../sources/ABB/ABB_ACS580_Firmware_Manual.pdf) | `PDF` | [`OTH_ABB_ACS580_Drive_Generic.csv`](./ABB/ACS580_Drive/WebdynSunPM/OTH_ABB_ACS580_Drive_Generic.csv) | `8d1b3a25cac85e7d...` |
 | `SRC-ABB-003` | Protocol | **ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS** | [ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.xlsx](../sources/ABB/ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.xlsx) | `XLSX` | [`INV_ABB_TRIO_50_Generic.csv`](./ABB/TRIO_50/WebdynSunPM/INV_ABB_TRIO_50_Generic.csv)<br>[`INV_ABB_TRIO_50_SunSpec.csv`](./ABB/TRIO_50_SunSpec/WebdynSunPM/INV_ABB_TRIO_50_SunSpec.csv) | `fddd40aa431d3370...` |
 | `SRC-ABB-004` | Protocol | **ABB_Terra_AC_Charger_ModbusCommunication_v1.7** | [ABB_Terra_AC_Charger_ModbusCommunication_v1.7.pdf](../sources/ABB/ABB_Terra_AC_Charger_ModbusCommunication_v1.7.pdf) | `PDF` | [`OTH_ABB_Terra_AC_Charger_Generic.csv`](./ABB/Terra_AC_Charger/WebdynSunPM/OTH_ABB_Terra_AC_Charger_Generic.csv) | `2c149197516379c1...` |
 | `SRC-ABB-005` | Protocol | **FIMER_VSN800_Quick Installation Guide_EN_RevD** | [FIMER_VSN800_Quick Installation Guide_EN_RevD.pdf](../sources/ABB/FIMER_VSN800_Quick%20Installation%20Guide_EN_RevD.pdf) | `PDF` | *Manufacturer reference* | `11ed0246ed885853...` |
@@ -149,10 +149,10 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-CHI-001` | Protocol | **Chint-100kW125kW_1500V-CPS** | [Chint-100kW125kW_1500V-CPS.pdf](../sources/Chint/Chint-100kW125kW_1500V-CPS.pdf) | `PDF` | *Manufacturer reference* | `c4c34cea7404f14f...` |
-| `SRC-CHI-002` | Protocol | **Chint-275kW_12Boost-CPS-Inverter-Model-Data-Mapping-Specification-403X** | [Chint-275kW_12Boost-CPS-Inverter-Model-Data-Mapping-Specification-403X.pdf](../sources/Chint/Chint-275kW_12Boost-CPS-Inverter-Model-Data-Mapping-Specification-403X.pdf) | `PDF` | *Manufacturer reference* | `65a73b62485066cc...` |
-| `SRC-CHI-003` | Protocol | **Chint-50-60kW-Modbus-Map-Spec** | [Chint-50-60kW-Modbus-Map-Spec.pdf](../sources/Chint/Chint-50-60kW-Modbus-Map-Spec.pdf) | `PDF` | *Manufacturer reference* | `82330bea650eb1c2...` |
-| `SRC-CHI-004` | Protocol | **Chint-CPS-Modbus-Comm-User-Manual** | [Chint-CPS-Modbus-Comm-User-Manual.pdf](../sources/Chint/Chint-CPS-Modbus-Comm-User-Manual.pdf) | `PDF` | *Manufacturer reference* | `2effef605950294a...` |
+| `SRC-CHI-001` | Protocol | **Chint-100kW125kW_1500V-CPS** | [Chint-100kW125kW_1500V-CPS.pdf](../sources/Chint/Chint-100kW125kW_1500V-CPS.pdf) | `PDF` | [`INV_Chint_CPS_100_125K_Generic.csv`](./Chint/CPS_100_125K/WebdynSunPM/INV_Chint_CPS_100_125K_Generic.csv) | `c4c34cea7404f14f...` |
+| `SRC-CHI-002` | Protocol | **Chint-275kW_12Boost-CPS-Inverter-Model-Data-Mapping-Specification-403X** | [Chint-275kW_12Boost-CPS-Inverter-Model-Data-Mapping-Specification-403X.pdf](../sources/Chint/Chint-275kW_12Boost-CPS-Inverter-Model-Data-Mapping-Specification-403X.pdf) | `PDF` | [`INV_Chint_CPS_275K_12Boost_Generic.csv`](./Chint/CPS_275K_12Boost/WebdynSunPM/INV_Chint_CPS_275K_12Boost_Generic.csv) | `65a73b62485066cc...` |
+| `SRC-CHI-003` | Protocol | **Chint-50-60kW-Modbus-Map-Spec** | [Chint-50-60kW-Modbus-Map-Spec.pdf](../sources/Chint/Chint-50-60kW-Modbus-Map-Spec.pdf) | `PDF` | [`INV_Chint_CPS_50_60K_Generic.csv`](./Chint/CPS_50_60K/WebdynSunPM/INV_Chint_CPS_50_60K_Generic.csv) | `82330bea650eb1c2...` |
+| `SRC-CHI-004` | Protocol | **Chint-CPS-Modbus-Comm-User-Manual** | [Chint-CPS-Modbus-Comm-User-Manual.pdf](../sources/Chint/Chint-CPS-Modbus-Comm-User-Manual.pdf) | `PDF` | [`INV_Chint_CPS_100_125K_Generic.csv`](./Chint/CPS_100_125K/WebdynSunPM/INV_Chint_CPS_100_125K_Generic.csv)<br>[`INV_Chint_CPS_275K_12Boost_Generic.csv`](./Chint/CPS_275K_12Boost/WebdynSunPM/INV_Chint_CPS_275K_12Boost_Generic.csv)<br>[`INV_Chint_CPS_50_60K_Generic.csv`](./Chint/CPS_50_60K/WebdynSunPM/INV_Chint_CPS_50_60K_Generic.csv) | `2effef605950294a...` |
 | `SRC-CHI-005` | Protocol | **DTSU666Manual** | [DTSU666Manual.pdf](../sources/Chint/DTSU666Manual.pdf) | `PDF` | [`MET_Chint_DTSU666_Generic.csv`](./Chint/DTSU666/WebdynSunPM/MET_Chint_DTSU666_Generic.csv)<br>[`MET_Chint_DTSU666_H_Generic.csv`](./Chint/DTSU666_H/WebdynSunPM/MET_Chint_DTSU666_H_Generic.csv) | `ee99f721c5429e94...` |
 | `SRC-CHI-006` | Protocol | **Manual-Chint-DTSU666-D-Vico-Export-Solar-Energy** | [Manual-Chint-DTSU666-D-Vico-Export-Solar-Energy.pdf](../sources/Chint/Manual-Chint-DTSU666-D-Vico-Export-Solar-Energy.pdf) | `PDF` | [`MET_Chint_DTSU666_Generic.csv`](./Chint/DTSU666/WebdynSunPM/MET_Chint_DTSU666_Generic.csv)<br>[`MET_Chint_DTSU666_H_Generic.csv`](./Chint/DTSU666_H/WebdynSunPM/MET_Chint_DTSU666_H_Generic.csv) | `b1149f8557428563...` |
 | `SRC-CHI-007` | Protocol | **NM8N Electronic type MCCB Communication Protocal-V1.8** | [NM8N Electronic type MCCB Communication Protocal-V1.8.pdf](../sources/Chint/NM8N%20Electronic%20type%20MCCB%20Communication%20Protocal-V1.8.pdf) | `PDF` | [`OTH_Chint_NM8N_MCCB_Generic.csv`](./Chint/NM8N_MCCB/WebdynSunPM/OTH_Chint_NM8N_MCCB_Generic.csv) | `261c80a3a38d2a6c...` |
@@ -205,7 +205,7 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-DAN-001` | Protocol | **Danfoss_VLT_Modbus_RTU_MG92B102** | [Danfoss_VLT_Modbus_RTU_MG92B102.pdf](../sources/Danfoss/Danfoss_VLT_Modbus_RTU_MG92B102.pdf) | `PDF` | *Manufacturer reference* | `0d1331e3b6bcb306...` |
+| `SRC-DAN-001` | Protocol | **Danfoss_VLT_Modbus_RTU_MG92B102** | [Danfoss_VLT_Modbus_RTU_MG92B102.pdf](../sources/Danfoss/Danfoss_VLT_Modbus_RTU_MG92B102.pdf) | `PDF` | [`OTH_Danfoss_VLT_FC_Series_Generic.csv`](./Danfoss/VLT_FC_Series/WebdynSunPM/OTH_Danfoss_VLT_FC_Series_Generic.csv) | `0d1331e3b6bcb306...` |
 
 ---
 
@@ -852,7 +852,7 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-MIT-001` | Protocol | **Mitsubishi_FR_E800_Communication_Manual** | [Mitsubishi_FR_E800_Communication_Manual.pdf](../sources/MitsubishiElectric/Mitsubishi_FR_E800_Communication_Manual.pdf) | `PDF` | *Manufacturer reference* | `b36cc84b3913680f...` |
+| `SRC-MIT-001` | Protocol | **Mitsubishi_FR_E800_Communication_Manual** | [Mitsubishi_FR_E800_Communication_Manual.pdf](../sources/MitsubishiElectric/Mitsubishi_FR_E800_Communication_Manual.pdf) | `PDF` | [`OTH_MitsubishiElectric_FR_E800_VFD_Generic.csv`](./MitsubishiElectric/FR_E800_VFD/WebdynSunPM/OTH_MitsubishiElectric_FR_E800_VFD_Generic.csv) | `b36cc84b3913680f...` |
 
 ---
 
@@ -1299,7 +1299,7 @@ Every production definition follows the five Apollo quality standards:
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
 | `SRC-SYS-001` | Protocol | **Systemair_SAVECair_Modbus_Variable_List** | [Systemair_SAVECair_Modbus_Variable_List.pdf](../sources/Systemair/Systemair_SAVECair_Modbus_Variable_List.pdf) | `PDF` | [`OTH_Systemair_SAVECair_Ventilation_Generic.csv`](./Systemair/SAVECair_Ventilation/WebdynSunPM/OTH_Systemair_SAVECair_Ventilation_Generic.csv) | `c845c0f67d462315...` |
-| `SRC-SYS-002` | Protocol | **Systemair_SAVE_Modbus_Variable_List** | [Systemair_SAVE_Modbus_Variable_List.pdf](../sources/Systemair/Systemair_SAVE_Modbus_Variable_List.pdf) | `PDF` | [`OTH_Systemair_SAVECair_Ventilation_Generic.csv`](./Systemair/SAVECair_Ventilation/WebdynSunPM/OTH_Systemair_SAVECair_Ventilation_Generic.csv) | `c51d15c1c2dd58ac...` |
+| `SRC-SYS-002` | Protocol | **Systemair_SAVE_Modbus_Variable_List** | [Systemair_SAVE_Modbus_Variable_List.pdf](../sources/Systemair/Systemair_SAVE_Modbus_Variable_List.pdf) | `PDF` | [`OTH_Systemair_SAVE_Classic_Ventilation_Generic.csv`](./Systemair/SAVE_Classic_Ventilation/WebdynSunPM/OTH_Systemair_SAVE_Classic_Ventilation_Generic.csv) | `c51d15c1c2dd58ac...` |
 
 ---
 

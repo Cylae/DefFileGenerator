@@ -1,0 +1,18 @@
+Modbus;Other;Danfoss;VLT_FC_Series;;;;;;;
+1;3;2810;U16;;PCD Write Control Word (CTW);;1;0;;0
+2;3;2811;I16;;PCD Write Bus Reference (REF);;1;0;;0
+3;3;2910;U16;;PCD Read Status Word (STW);;1;0;;0
+4;3;2911;I16;;PCD Read Main Actual Value (MAV);;1;0;;0
+5;3;16029;U16;;Parameter 16-03 Status Word;;1;0;;0
+6;3;16049;I16;;Parameter 16-05 Main Actual Value;;0.01;0;%;0
+7;3;16099;U32;;Parameter 16-10 Power (kW);;0.01;0;kW;0
+8;3;16119;U16;;Parameter 16-12 Motor Voltage;;0.1;0;V;0
+9;3;16129;U16;;Parameter 16-13 Frequency;;0.1;0;Hz;0
+10;3;16139;U32;;Parameter 16-14 Motor Current;;0.01;0;A;0
+11;3;16159;I16;;Parameter 16-16 Torque;;0.1;0;Nm;0
+12;3;16169;I32;;Parameter 16-17 Speed (RPM);;1;0;rpm;0
+13;3;16299;U16;;Parameter 16-30 DC Link Voltage;;1;0;V;0
+14;3;16339;I16;;Parameter 16-34 Heatsink Temp;;1;0;degC;0
+15;3;16599;U16;;Parameter 16-60 Digital Input;;1;0;;0
+16;3;16899;U32;;Parameter 16-90 Alarm Word;;1;0;;0
+17;3;16919;U32;;Parameter 16-92 Warning Word;;1;0;;0

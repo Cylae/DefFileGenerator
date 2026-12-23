@@ -7,6 +7,7 @@ Ce fichier recense toutes les documentations officielles archivées sous [`sourc
 - **Protocole standard** : Modbus RTU / TCP
 - **Paramètres série / réseau** : 9600 bps | 8 data bits, None parity, 1 stop bit | 0-based / 1-based | Word Order: Big-Endian
 - **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)
+- **Catalogue de production** : [`production/Danfoss/README_DOC.md`](../../production/Danfoss/README_DOC.md)
 
 ---
 
@@ -14,4 +15,10 @@ Ce fichier recense toutes les documentations officielles archivées sous [`sourc
 
 | ID Source | Document source officiel | Rôle | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
 |---|---|:---:|:---:|---:|:---:|---|
-| `SRC-DAN-001` | [Danfoss_VLT_Modbus_RTU_MG92B102.pdf](./Danfoss_VLT_Modbus_RTU_MG92B102.pdf) | `primary_spec` | `PDF` | 1027.5 KiB | `0d1331e3b6bcb306...` | *Référence constructeur* |
+| `SRC-DAN-001` | [Danfoss_VLT_Modbus_RTU_MG92B102.pdf](./Danfoss_VLT_Modbus_RTU_MG92B102.pdf) | `primary_spec` | `PDF` | 1027.5 KiB | `0d1331e3b6bcb306...` | [`OTH_Danfoss_VLT_FC_Series_Generic.csv`](../../production/Danfoss/VLT_FC_Series/WebdynSunPM/OTH_Danfoss_VLT_FC_Series_Generic.csv) ([`.ini`](../../production/Danfoss/VLT_FC_Series/WebdynSun/OTH_Danfoss_VLT_FC_Series_Generic.ini)) |
+
+## 2. Index inverse : Fichier de définition → Source officielle
+
+| Fichier de définition | Source officielle utilisée |
+|---|---|
+| [`OTH_Danfoss_VLT_FC_Series_Generic.csv`](../../production/Danfoss/VLT_FC_Series/WebdynSunPM/OTH_Danfoss_VLT_FC_Series_Generic.csv) | [Danfoss_VLT_Modbus_RTU_MG92B102.pdf](./Danfoss_VLT_Modbus_RTU_MG92B102.pdf) |

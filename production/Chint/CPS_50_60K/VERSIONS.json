@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Chint",
+  "range": "CPS_50_60K",
+  "updated_at": "2026-12-23T05:45:32+00:00",
+  "sources": [
+    {
+      "filename": "Chint-50-60kW-Modbus-Map-Spec.pdf",
+      "size_bytes": 829533,
+      "sha256": "82330bea650eb1c285dd520c6cd2b468928f7a06742d963124a5defd88da45b2"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Chint_CPS_50_60K_Generic.csv": {
+      "file": "WebdynSunPM/INV_Chint_CPS_50_60K_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0cef2d2861736301eb2486ba6dbb53dc659b73080e430cde60eef80b2e873018",
+      "size_bytes": 4786,
+      "register_count": 129,
+      "updated_at": "2026-12-23T05:45:32+00:00",
+      "sources": [
+        "Chint-50-60kW-Modbus-Map-Spec.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0cef2d2861736301eb2486ba6dbb53dc659b73080e430cde60eef80b2e873018",
+          "size_bytes": 4786,
+          "register_count": 129,
+          "updated_at": "2026-12-23T05:45:32+00:00",
+          "sources": [
+            "Chint-50-60kW-Modbus-Map-Spec.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Chint_CPS_50_60K_Generic.ini": {
+      "file": "WebdynSun/INV_Chint_CPS_50_60K_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e26cac08d3109df3ec5e3bf9afbe3fb995d17ca278dcbf88279318093b92b806",
+      "size_bytes": 5169,
+      "register_count": 129,
+      "updated_at": "2026-12-23T05:45:32+00:00",
+      "sources": [
+        "Chint-50-60kW-Modbus-Map-Spec.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e26cac08d3109df3ec5e3bf9afbe3fb995d17ca278dcbf88279318093b92b806",
+          "size_bytes": 5169,
+          "register_count": 129,
+          "updated_at": "2026-12-23T05:45:32+00:00",
+          "sources": [
+            "Chint-50-60kW-Modbus-Map-Spec.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

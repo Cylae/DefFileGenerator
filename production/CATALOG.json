@@ -1,18 +1,18 @@
 {
-  "total_files": 838,
+  "total_files": 845,
   "prefixes": {
     "BAT": 31,
     "COM": 31,
-    "INV": 391,
+    "INV": 394,
     "MET": 182,
-    "OTH": 130,
+    "OTH": 134,
     "SEN": 73
   },
-  "manufacturers_count": 160,
+  "manufacturers_count": 162,
   "manufacturers": {
     "Victron": 79,
+    "ABB": 39,
     "Fronius": 39,
-    "ABB": 38,
     "SMA": 37,
     "Delta": 35,
     "Schneider": 32,
@@ -39,6 +39,7 @@
     "Solplanet": 9,
     "MarsRenewable": 8,
     "SolaX": 8,
+    "Chint": 7,
     "CyberPower": 7,
     "Deye": 7,
     "IngenieurBuro": 7,
@@ -52,7 +53,6 @@
     "Efacec": 5,
     "Hyxi": 5,
     "Ticmaster": 5,
-    "Chint": 4,
     "Circutor": 4,
     "Generic": 4,
     "Hager": 4,
@@ -99,6 +99,7 @@
     "Sigenergy": 2,
     "Sineng": 2,
     "Socorel": 2,
+    "Systemair": 2,
     "Thies": 2,
     "Weidmuller": 2,
     "Zelec": 2,
@@ -118,6 +119,7 @@
     "Bender": 1,
     "Blet": 1,
     "BlueSun": 1,
+    "Danfoss": 1,
     "DENT": 1,
     "Dyness": 1,
     "EcsOptec": 1,
@@ -136,6 +138,7 @@
     "Lambrecht": 1,
     "Lovato": 1,
     "Maximet": 1,
+    "MitsubishiElectric": 1,
     "Monichek": 1,
     "Moxa": 1,
     "Nidec": 1,
@@ -156,7 +159,6 @@
     "Smappee": 1,
     "SNEF": 1,
     "SRegeltechnik": 1,
-    "Systemair": 1,
     "Tata": 1,
     "Tbox": 1,
     "Teltonika": 1,
@@ -495,6 +497,15 @@
       "model": "M4M",
       "registers": 830,
       "size_bytes": 51054
+    },
+    {
+      "filename": "OTH_ABB_ACS580_Drive_Generic.csv",
+      "path": "ABB/ACS580_Drive/WebdynSunPM/OTH_ABB_ACS580_Drive_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "ABB",
+      "model": "ACS580_Drive",
+      "registers": 25,
+      "size_bytes": 1212
     },
     {
       "filename": "OTH_ABB_SunSpec_PVS_Generic.csv",
@@ -992,6 +1003,33 @@
       "size_bytes": 977
     },
     {
+      "filename": "INV_Chint_CPS_100_125K_Generic.csv",
+      "path": "Chint/CPS_100_125K/WebdynSunPM/INV_Chint_CPS_100_125K_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "Chint",
+      "model": "CPS_100_125K",
+      "registers": 312,
+      "size_bytes": 12198
+    },
+    {
+      "filename": "INV_Chint_CPS_275K_12Boost_Generic.csv",
+      "path": "Chint/CPS_275K_12Boost/WebdynSunPM/INV_Chint_CPS_275K_12Boost_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "Chint",
+      "model": "CPS_275K_12Boost",
+      "registers": 425,
+      "size_bytes": 16641
+    },
+    {
+      "filename": "INV_Chint_CPS_50_60K_Generic.csv",
+      "path": "Chint/CPS_50_60K/WebdynSunPM/INV_Chint_CPS_50_60K_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "Chint",
+      "model": "CPS_50_60K",
+      "registers": 129,
+      "size_bytes": 4786
+    },
+    {
       "filename": "MET_Chint_DDSU666_Generic.csv",
       "path": "Chint/DDSU666/WebdynSunPM/MET_Chint_DDSU666_Generic.csv",
       "prefix": "MET",
@@ -1125,6 +1163,15 @@
       "model": "Cyberpower3Ph_50000ETL",
       "registers": 80,
       "size_bytes": 4685
+    },
+    {
+      "filename": "OTH_Danfoss_VLT_FC_Series_Generic.csv",
+      "path": "Danfoss/VLT_FC_Series/WebdynSunPM/OTH_Danfoss_VLT_FC_Series_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Danfoss",
+      "model": "VLT_FC_Series",
+      "registers": 17,
+      "size_bytes": 980
     },
     {
       "filename": "INV_Delta_1043_Ur_Generic.csv",
@@ -4412,6 +4459,15 @@
       "size_bytes": 1999
     },
     {
+      "filename": "OTH_MitsubishiElectric_FR_E800_VFD_Generic.csv",
+      "path": "MitsubishiElectric/FR_E800_VFD/WebdynSunPM/OTH_MitsubishiElectric_FR_E800_VFD_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "MitsubishiElectric",
+      "model": "FR_E800_VFD",
+      "registers": 17,
+      "size_bytes": 935
+    },
+    {
       "filename": "OTH_Monichek_CombinerBox_Generic.csv",
       "path": "Monichek/CombinerBox/WebdynSunPM/OTH_Monichek_CombinerBox_Generic.csv",
       "prefix": "OTH",
@@ -6660,6 +6716,15 @@
       "model": "WORK_MODBUS",
       "registers": 14,
       "size_bytes": 647
+    },
+    {
+      "filename": "OTH_Systemair_SAVE_Classic_Ventilation_Generic.csv",
+      "path": "Systemair/SAVE_Classic_Ventilation/WebdynSunPM/OTH_Systemair_SAVE_Classic_Ventilation_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Systemair",
+      "model": "SAVE_Classic_Ventilation",
+      "registers": 473,
+      "size_bytes": 37491
     },
     {
       "filename": "OTH_Systemair_SAVECair_Ventilation_Generic.csv",
@@ -8041,6 +8106,15 @@
       "size_bytes": 51054
     },
     {
+      "filename": "OTH_ABB_ACS580_Drive_Generic.csv",
+      "path": "ABB/ACS580_Drive/WebdynSunPM/OTH_ABB_ACS580_Drive_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "ABB",
+      "model": "ACS580_Drive",
+      "registers": 25,
+      "size_bytes": 1212
+    },
+    {
       "filename": "OTH_ABB_SunSpec_PVS_Generic.csv",
       "path": "ABB/SunSpec_PVS/WebdynSunPM/OTH_ABB_SunSpec_PVS_Generic.csv",
       "prefix": "OTH",
@@ -8536,6 +8610,33 @@
       "size_bytes": 977
     },
     {
+      "filename": "INV_Chint_CPS_100_125K_Generic.csv",
+      "path": "Chint/CPS_100_125K/WebdynSunPM/INV_Chint_CPS_100_125K_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "Chint",
+      "model": "CPS_100_125K",
+      "registers": 312,
+      "size_bytes": 12198
+    },
+    {
+      "filename": "INV_Chint_CPS_275K_12Boost_Generic.csv",
+      "path": "Chint/CPS_275K_12Boost/WebdynSunPM/INV_Chint_CPS_275K_12Boost_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "Chint",
+      "model": "CPS_275K_12Boost",
+      "registers": 425,
+      "size_bytes": 16641
+    },
+    {
+      "filename": "INV_Chint_CPS_50_60K_Generic.csv",
+      "path": "Chint/CPS_50_60K/WebdynSunPM/INV_Chint_CPS_50_60K_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "Chint",
+      "model": "CPS_50_60K",
+      "registers": 129,
+      "size_bytes": 4786
+    },
+    {
       "filename": "MET_Chint_DDSU666_Generic.csv",
       "path": "Chint/DDSU666/WebdynSunPM/MET_Chint_DDSU666_Generic.csv",
       "prefix": "MET",
@@ -8669,6 +8770,15 @@
       "model": "Cyberpower3Ph_50000ETL",
       "registers": 80,
       "size_bytes": 4685
+    },
+    {
+      "filename": "OTH_Danfoss_VLT_FC_Series_Generic.csv",
+      "path": "Danfoss/VLT_FC_Series/WebdynSunPM/OTH_Danfoss_VLT_FC_Series_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Danfoss",
+      "model": "VLT_FC_Series",
+      "registers": 17,
+      "size_bytes": 980
     },
     {
       "filename": "INV_Delta_1043_Ur_Generic.csv",
@@ -11956,6 +12066,15 @@
       "size_bytes": 1999
     },
     {
+      "filename": "OTH_MitsubishiElectric_FR_E800_VFD_Generic.csv",
+      "path": "MitsubishiElectric/FR_E800_VFD/WebdynSunPM/OTH_MitsubishiElectric_FR_E800_VFD_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "MitsubishiElectric",
+      "model": "FR_E800_VFD",
+      "registers": 17,
+      "size_bytes": 935
+    },
+    {
       "filename": "OTH_Monichek_CombinerBox_Generic.csv",
       "path": "Monichek/CombinerBox/WebdynSunPM/OTH_Monichek_CombinerBox_Generic.csv",
       "prefix": "OTH",
@@ -14204,6 +14323,15 @@
       "model": "WORK_MODBUS",
       "registers": 14,
       "size_bytes": 647
+    },
+    {
+      "filename": "OTH_Systemair_SAVE_Classic_Ventilation_Generic.csv",
+      "path": "Systemair/SAVE_Classic_Ventilation/WebdynSunPM/OTH_Systemair_SAVE_Classic_Ventilation_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Systemair",
+      "model": "SAVE_Classic_Ventilation",
+      "registers": 473,
+      "size_bytes": 37491
     },
     {
       "filename": "OTH_Systemair_SAVECair_Ventilation_Generic.csv",

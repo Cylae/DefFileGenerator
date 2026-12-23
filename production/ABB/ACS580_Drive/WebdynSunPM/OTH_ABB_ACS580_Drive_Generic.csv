@@ -1,0 +1,26 @@
+Modbus;Other;ABB;ACS580_Drive;;;;;;;
+1;3;0;U16;;EFB Control Word (CW 16bit);;1;0;;0
+2;3;1;I16;;EFB Reference 1 (Ref1 16bit);;1;0;;0
+3;3;2;I16;;EFB Reference 2 (Ref2 16bit);;1;0;;0
+4;3;3;U16;;EFB Status Word (SW 16bit);;1;0;;0
+5;3;4;I16;;EFB Actual Value 1 (Act1 16bit);;1;0;;0
+6;3;5;I16;;EFB Actual Value 2 (Act2 16bit);;1;0;;0
+7;3;6;I16;;EFB Data I/O 7;;1;0;;0
+8;3;7;I16;;EFB Data I/O 8;;1;0;;0
+9;3;8;I16;;EFB Data I/O 9;;1;0;;0
+10;3;9;I16;;EFB Data I/O 10;;1;0;;0
+11;3;10;I16;;EFB Data I/O 11;;1;0;;0
+12;3;11;I16;;EFB Data I/O 12;;1;0;;0
+13;3;12;I16;;EFB Data I/O 13;;1;0;;0
+14;3;13;I16;;EFB Data I/O 14;;1;0;;0
+15;3;89;U16;;EFB Error Code Register 400090;;1;0;;0
+16;3;90;U16;;EFB Error Code Register 400091;;1;0;;0
+17;3;91;U16;;EFB Error Code Register 400092;;1;0;;0
+18;3;92;U16;;EFB Error Code Register 400093;;1;0;;0
+19;3;93;U16;;EFB Error Code Register 400094;;1;0;;0
+20;3;94;U16;;EFB Error Code Register 400095;;1;0;;0
+21;3;95;U16;;EFB Error Code Register 400096;;1;0;;0
+22;3;96;U16;;EFB Error Code Register 400097;;1;0;;0
+23;3;97;U16;;EFB Error Code Register 400098;;1;0;;0
+24;3;98;U16;;EFB Error Code Register 400099;;1;0;;0
+25;3;99;U16;;EFB Error Code Register 400100;;1;0;;0

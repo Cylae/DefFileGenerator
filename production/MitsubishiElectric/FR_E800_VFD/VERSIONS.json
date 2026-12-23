@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "MitsubishiElectric",
+  "range": "FR_E800_VFD",
+  "updated_at": "2026-12-23T05:45:20+00:00",
+  "sources": [
+    {
+      "filename": "Mitsubishi_FR_E800_Communication_Manual.pdf",
+      "size_bytes": 5220123,
+      "sha256": "b36cc84b3913680fb43094e6b486c3439f826f985177c711f9fa84265a23b8a5"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_MitsubishiElectric_FR_E800_VFD_Generic.csv": {
+      "file": "WebdynSunPM/OTH_MitsubishiElectric_FR_E800_VFD_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "579c7da20e7c31f735a6ccf26cf616a8b6a1e98bf2b1bf9e52a4b8592cc1c428",
+      "size_bytes": 935,
+      "register_count": 17,
+      "updated_at": "2026-12-23T05:45:20+00:00",
+      "sources": [
+        "Mitsubishi_FR_E800_Communication_Manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "579c7da20e7c31f735a6ccf26cf616a8b6a1e98bf2b1bf9e52a4b8592cc1c428",
+          "size_bytes": 935,
+          "register_count": 17,
+          "updated_at": "2026-12-23T05:45:20+00:00",
+          "sources": [
+            "Mitsubishi_FR_E800_Communication_Manual.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_MitsubishiElectric_FR_E800_VFD_Generic.ini": {
+      "file": "WebdynSun/OTH_MitsubishiElectric_FR_E800_VFD_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c4b1498e475064d18a685515356c114bf92891a47927abe3c4e8cd3d7e8d8321",
+      "size_bytes": 1380,
+      "register_count": 17,
+      "updated_at": "2026-12-23T05:45:20+00:00",
+      "sources": [
+        "Mitsubishi_FR_E800_Communication_Manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c4b1498e475064d18a685515356c114bf92891a47927abe3c4e8cd3d7e8d8321",
+          "size_bytes": 1380,
+          "register_count": 17,
+          "updated_at": "2026-12-23T05:45:20+00:00",
+          "sources": [
+            "Mitsubishi_FR_E800_Communication_Manual.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

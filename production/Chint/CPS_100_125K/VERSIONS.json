@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Chint",
+  "range": "CPS_100_125K",
+  "updated_at": "2026-12-23T05:45:39+00:00",
+  "sources": [
+    {
+      "filename": "Chint-100kW125kW_1500V-CPS.pdf",
+      "size_bytes": 910121,
+      "sha256": "c4c34cea7404f14f3e54f625f55acf3defd3e0e4092b206865968970f6ed5017"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Chint_CPS_100_125K_Generic.csv": {
+      "file": "WebdynSunPM/INV_Chint_CPS_100_125K_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7ddd7e2cad6dfb1aa43db94e6e074b9c4ac3a538e13d2138c836bb0f72f95b32",
+      "size_bytes": 12198,
+      "register_count": 312,
+      "updated_at": "2026-12-23T05:45:39+00:00",
+      "sources": [
+        "Chint-100kW125kW_1500V-CPS.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7ddd7e2cad6dfb1aa43db94e6e074b9c4ac3a538e13d2138c836bb0f72f95b32",
+          "size_bytes": 12198,
+          "register_count": 312,
+          "updated_at": "2026-12-23T05:45:39+00:00",
+          "sources": [
+            "Chint-100kW125kW_1500V-CPS.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Chint_CPS_100_125K_Generic.ini": {
+      "file": "WebdynSun/INV_Chint_CPS_100_125K_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b8951a3c6fbbfcc9d138198b3c93c3682075298b9304e199a9522069c8ac0f9e",
+      "size_bytes": 12920,
+      "register_count": 312,
+      "updated_at": "2026-12-23T05:45:39+00:00",
+      "sources": [
+        "Chint-100kW125kW_1500V-CPS.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b8951a3c6fbbfcc9d138198b3c93c3682075298b9304e199a9522069c8ac0f9e",
+          "size_bytes": 12920,
+          "register_count": 312,
+          "updated_at": "2026-12-23T05:45:39+00:00",
+          "sources": [
+            "Chint-100kW125kW_1500V-CPS.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T05:39:13.251005+00:00",
+  "last_updated": "2026-12-23T05:45:58.170857+00:00",
   "total_documents": 426,
   "total_manufacturers": 93,
   "documents": [
@@ -53,8 +53,10 @@
       "models_covered": [
         "ABB ACS580 Firmware Manual"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
+      "definitions_generated": [
+        "OTH_ABB_ACS580_Drive_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:45:58.170857+00:00"
     },
     {
       "document_id": "SRC-ABB-003",
@@ -1074,8 +1076,10 @@
       "models_covered": [
         "Chint-100kW125kW 1500V-CPS"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "INV_Chint_CPS_100_125K_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:45:58.170857+00:00"
     },
     {
       "document_id": "SRC-CHI-002",
@@ -1099,8 +1103,10 @@
       "models_covered": [
         "Chint-275kW 12Boost-CPS-Inverter-Model-Data-Mapping-Specification-403X"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "INV_Chint_CPS_275K_12Boost_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:45:58.170857+00:00"
     },
     {
       "document_id": "SRC-CHI-003",
@@ -1124,8 +1130,10 @@
       "models_covered": [
         "Chint-50-60kW-Modbus-Map-Spec"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "INV_Chint_CPS_50_60K_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:45:58.170857+00:00"
     },
     {
       "document_id": "SRC-CHI-004",
@@ -1149,8 +1157,12 @@
       "models_covered": [
         "Chint-CPS-Modbus-Comm-User-Manual"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "INV_Chint_CPS_100_125K_Generic.csv",
+        "INV_Chint_CPS_275K_12Boost_Generic.csv",
+        "INV_Chint_CPS_50_60K_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:45:58.170857+00:00"
     },
     {
       "document_id": "SRC-CHI-005",
@@ -1394,8 +1406,10 @@
       "models_covered": [
         "Danfoss VLT Modbus RTU MG92B102"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "OTH_Danfoss_VLT_FC_Series_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:45:58.170857+00:00"
     },
     {
       "document_id": "SRC-DEL-001",
@@ -7174,8 +7188,10 @@
       "models_covered": [
         "Mitsubishi FR E800 Communication Manual"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
+      "definitions_generated": [
+        "OTH_MitsubishiElectric_FR_E800_VFD_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:45:58.170857+00:00"
     },
     {
       "document_id": "SRC-MOX-001",
@@ -11073,9 +11089,9 @@
         "Systemair SAVE Modbus Variable List"
       ],
       "definitions_generated": [
-        "OTH_Systemair_SAVECair_Ventilation_Generic.csv"
+        "OTH_Systemair_SAVE_Classic_Ventilation_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:45:58.170857+00:00"
     },
     {
       "document_id": "SRC-TBO-001",
