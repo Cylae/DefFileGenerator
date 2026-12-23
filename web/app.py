@@ -10,18 +10,11 @@ import csv
 import io
 import json
 import logging
-import math
 import os
-import re
 import sys
 import tempfile
 import threading
-import weakref
 from collections import deque
-from collections.abc import AsyncGenerator
-from contextlib import asynccontextmanager
-from dataclasses import dataclass
-from itertools import islice
 from pathlib import Path
 from typing import Any
 
@@ -36,13 +29,9 @@ from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 from fastapi.responses import FileResponse  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 
-from DefFileGenerator import version_manager as _version_manager  # noqa: E402
 from DefFileGenerator._version import __version__  # noqa: E402
 from DefFileGenerator.def_gen import (  # noqa: E402
     Generator,
-    GeneratorConfig,
-    ValidationReport,
-    peek_generator,
     run_generator,
 )
 from DefFileGenerator.extractor import Extractor  # noqa: E402
@@ -50,7 +39,6 @@ from DefFileGenerator.io_utils import (  # noqa: E402
     definition_preview,
     iter_definition_csvs,
 )
-from DefFileGenerator.project_layout import ProjectLayout  # noqa: E402
 from web.middleware import (  # noqa: E402
     MAX_EDIT_BYTES as MAX_EDIT_BYTES,
 )
@@ -299,302 +287,143 @@ app.include_router(sunspec_router)
 app.include_router(versions_discovery_router)
 
 
-@asynccontextmanager
-async def _upload_workspace() -> AsyncGenerator[str, None]:
-    workspace = await run_in_threadpool(tempfile.TemporaryDirectory)
-    try:
-        yield str(workspace.name)
-    finally:
-        with anyio.CancelScope(shield=True):
-            await run_in_threadpool(workspace.cleanup)
-
-
-async def _save_upload(file: UploadFile, destination: str) -> None:
-    """Persist an upload in bounded chunks and reject oversized payloads."""
-    total = 0
-    try:
-        async with await anyio.open_file(destination, "wb") as output:
-            while True:
-                chunk = await file.read(UPLOAD_CHUNK_BYTES)
-                if not chunk:
-                    break
-                total += len(chunk)
-                if total > MAX_UPLOAD_BYTES:
-                    raise HTTPException(
-                        status_code=413,
-                        detail=f"Uploaded file exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MiB limit.",
-                    )
-                await output.write(chunk)
-    finally:
-        with anyio.CancelScope(shield=True):
-            await file.close()
-
-
-@dataclass(frozen=True)
-class _CachedCatalogFile:
-    mtime_ns: int
-    size: int
-    item: LibraryItem
-
-
-@dataclass
-class _DirectoryCatalogSnapshot:
-    files: dict[str, _CachedCatalogFile]
-    items: list[LibraryItem]
-
-
-@dataclass(frozen=True)
-class _DirectoryCountSnapshot:
-    dir_mtimes: tuple[tuple[str, int], ...]
-    count: int
-
-
-_LIBRARY_CATEGORY_MAP = {
-    "INV": "Inverter",
-    "MET": "Meter",
-    "SEN": "Sensor",
-    "BAT": "Battery",
-    "COM": "Communication",
-    "OTH": "Other",
-}
-
-_LIBRARY_CACHE_LOCK = threading.Lock()
-_LIBRARY_KEY_LOCKS: weakref.WeakValueDictionary[tuple[str, ...], threading.Lock] = (
-    weakref.WeakValueDictionary()
+from web.services import documents as _documents  # noqa: E402
+from web.services import library_cache as _library_cache  # noqa: E402
+from web.services.documents import (  # noqa: E402
+    _audit_document as _audit_document,
 )
-_LIBRARY_CATALOG_CACHE: dict[tuple[str, str], _DirectoryCatalogSnapshot] = {}
-_DIR_COUNT_CACHE: dict[str, _DirectoryCountSnapshot] = {}
-_KNOWLEDGE_STATS_CACHE: dict[str, tuple[int, int, dict[str, Any]]] = {}
-
-
-def _get_cache_key_lock(lock_key: tuple[str, ...]) -> threading.Lock:
-    """Return a dedicated lock for a cache key to serialize concurrent cold-cache builds."""
-    with _LIBRARY_CACHE_LOCK:
-        lock = _LIBRARY_KEY_LOCKS.get(lock_key)
-        if lock is None:
-            lock = threading.Lock()
-            _LIBRARY_KEY_LOCKS[lock_key] = lock
-        return lock
-
-
-def clear_library_cache() -> None:
-    """Clear cached library catalog entries and health directory counts."""
-    with _LIBRARY_CACHE_LOCK:
-        _LIBRARY_CATALOG_CACHE.clear()
-        _DIR_COUNT_CACHE.clear()
-
-
-def get_library_cache_stats() -> dict[str, Any]:
-    """Return a thread-safe snapshot of current library cache sizes."""
-    with _LIBRARY_CACHE_LOCK:
-        return {
-            "catalog_roots": len(_LIBRARY_CATALOG_CACHE),
-            "catalog_entries": {
-                f"{source}:{root}": len(snapshot.items)
-                for (root, source), snapshot in _LIBRARY_CATALOG_CACHE.items()
-            },
-            "count_roots": len(_DIR_COUNT_CACHE),
-        }
-
-
-def _collect_dir_mtimes(root: Path) -> tuple[tuple[str, int], ...]:
-    """Collect (dir_path, st_mtime_ns) for root and all non-sources subdirectories."""
-    if not root.is_dir():
-        return ()
-    mtimes: list[tuple[str, int]] = []
-    stack: list[Path] = [root]
-    while stack:
-        current = stack.pop()
-        try:
-            st = os.stat(current)
-            mtimes.append((str(current), st.st_mtime_ns))
-            with os.scandir(current) as it:
-                for entry in it:
-                    if entry.name.casefold() == "sources":
-                        continue
-                    if entry.is_dir(follow_symlinks=False):
-                        stack.append(Path(entry.path))
-        except OSError:
-            continue
-    mtimes.sort(key=lambda pair: pair[0])
-    return tuple(mtimes)
-
-
-_DEFAULT_ITER_DEFINITION_CSVS = iter_definition_csvs
-
-
-def _scan_directory_csv_count(root: Path) -> tuple[int, tuple[tuple[str, int], ...]]:
-    """Single-pass scandir walk counting non-sources CSVs and collecting directory mtimes."""
-    if not root.is_dir():
-        return 0, ()
-    root_resolved = root.resolve()
-    count = 0
-    mtimes: list[tuple[str, int]] = []
-    stack: list[Path] = [root]
-    while stack:
-        current = stack.pop()
-        try:
-            st = os.stat(current)
-            mtimes.append((str(current), st.st_mtime_ns))
-            with os.scandir(current) as it:
-                for entry in it:
-                    if entry.name.casefold() == "sources":
-                        continue
-                    if entry.is_dir(follow_symlinks=False):
-                        if entry.is_symlink():
-                            try:
-                                if not Path(entry.path).resolve().is_relative_to(root_resolved):
-                                    continue
-                            except OSError:
-                                continue
-                        stack.append(Path(entry.path))
-                    elif entry.name.lower().endswith(".csv"):
-                        if entry.is_symlink():
-                            try:
-                                if not Path(entry.path).resolve().is_relative_to(root_resolved):
-                                    continue
-                            except OSError:
-                                continue
-                        if entry.is_file():
-                            count += 1
-        except OSError:
-            continue
-    mtimes.sort(key=lambda pair: pair[0])
-    return count, tuple(mtimes)
+from web.services.documents import (  # noqa: E402
+    _edit_coefficient as _edit_coefficient,
+)
+from web.services.documents import (  # noqa: E402
+    _sanitize_revalidate_field as _sanitize_revalidate_field,
+)
+from web.services.documents import (  # noqa: E402
+    _serialize_issues as _serialize_issues,
+)
+from web.services.documents import (  # noqa: E402
+    _tag_document as _tag_document,
+)
+from web.services.library_cache import (  # noqa: E402
+    _KNOWLEDGE_STATS_CACHE as _KNOWLEDGE_STATS_CACHE,
+)
+from web.services.library_cache import (  # noqa: E402
+    _LIBRARY_CACHE_LOCK as _LIBRARY_CACHE_LOCK,
+)
+from web.services.library_cache import (  # noqa: E402
+    _LIBRARY_CATEGORY_MAP as _LIBRARY_CATEGORY_MAP,
+)
+from web.services.library_cache import (  # noqa: E402
+    _WORKSPACE_ROOT as _WORKSPACE_ROOT,
+)
+from web.services.library_cache import (  # noqa: E402
+    _CachedCatalogFile as _CachedCatalogFile,
+)
+from web.services.library_cache import (  # noqa: E402
+    _catalog_root as _catalog_root,
+)
+from web.services.library_cache import (  # noqa: E402
+    _collect_dir_mtimes as _collect_dir_mtimes,
+)
+from web.services.library_cache import (  # noqa: E402
+    _count_csv_registers as _count_csv_registers,
+)
+from web.services.library_cache import (  # noqa: E402
+    _DirectoryCatalogSnapshot as _DirectoryCatalogSnapshot,
+)
+from web.services.library_cache import (  # noqa: E402
+    _DirectoryCountSnapshot as _DirectoryCountSnapshot,
+)
+from web.services.library_cache import (  # noqa: E402
+    _ensure_library_path_contained as _ensure_library_path_contained,
+)
+from web.services.library_cache import (  # noqa: E402
+    _get_version_control as _get_version_control,
+)
+from web.services.library_cache import (  # noqa: E402
+    _indexed_ini as _indexed_ini,
+)
+from web.services.library_cache import (  # noqa: E402
+    _is_library_definition as _is_library_definition,
+)
+from web.services.library_cache import (  # noqa: E402
+    _library_layout as _library_layout,
+)
+from web.services.library_cache import (  # noqa: E402
+    _relative_catalog_label as _relative_catalog_label,
+)
+from web.services.library_cache import (  # noqa: E402
+    _resolve_library_definition as _resolve_library_definition,
+)
+from web.services.library_cache import (  # noqa: E402
+    _save_upload as _save_upload,
+)
+from web.services.library_cache import (  # noqa: E402
+    _supplementary_root as _supplementary_root,
+)
+from web.services.library_cache import (  # noqa: E402
+    _upload_workspace as _upload_workspace,
+)
+from web.services.library_cache import (  # noqa: E402
+    _wiring_images_root as _wiring_images_root,
+)
+from web.services.library_cache import (  # noqa: E402
+    clear_library_cache as clear_library_cache,
+)
+from web.services.library_cache import (  # noqa: E402
+    get_library_cache_stats as get_library_cache_stats,
+)
 
 
 def _get_directory_csv_count(dir_path: str) -> int:
-    """Return the count of non-sources CSV files under dir_path, validated by directory mtimes."""
-    resolved_key = os.path.normcase(os.path.realpath(dir_path))
-    key_lock = _get_cache_key_lock(("count", resolved_key))
-    with key_lock:
-        with _LIBRARY_CACHE_LOCK:
-            cached = _DIR_COUNT_CACHE.get(resolved_key)
-        if cached is not None and cached.dir_mtimes:
-            is_valid = True
-            try:
-                for d_path, expected_mtime in cached.dir_mtimes:
-                    if os.stat(d_path).st_mtime_ns != expected_mtime:
-                        is_valid = False
-                        break
-            except OSError:
-                is_valid = False
-            if is_valid:
-                return cached.count
-
-        root_path = Path(dir_path)
-        if iter_definition_csvs is not _DEFAULT_ITER_DEFINITION_CSVS:
-            count = len(iter_definition_csvs(root_path))
-            dir_mtimes = _collect_dir_mtimes(root_path)
-        else:
-            count, dir_mtimes = _scan_directory_csv_count(root_path)
-        snapshot = _DirectoryCountSnapshot(dir_mtimes=dir_mtimes, count=count)
-        with _LIBRARY_CACHE_LOCK:
-            _DIR_COUNT_CACHE[resolved_key] = snapshot
-        return count
+    return _library_cache._get_directory_csv_count(dir_path, iter_csvs_fn=iter_definition_csvs)
 
 
-def _count_csv_registers(filepath: str) -> int:
-    """Count non-empty data rows (excluding header) in a definition CSV file."""
-    try:
-        with open(filepath, encoding="utf-8", errors="ignore") as fp:
-            return max(0, sum(1 for line in fp if line.strip()) - 1)
-    except Exception:
-        return 0
+def _get_directory_catalog(dir_path: str, source_label: str) -> list[LibraryItem]:
+    return _library_cache._get_directory_catalog(
+        dir_path, source_label, count_regs_fn=_count_csv_registers
+    )
 
 
-def _scan_definition_entries(root: Path) -> list[tuple[str, str, int, int]]:
-    """Walk root via os.scandir skipping sources/ and return sorted (path, name, mtime_ns, size)."""
-    if not root.is_dir():
-        return []
-    entries: list[tuple[str, str, int, int]] = []
-    stack: list[Path] = [root]
-    while stack:
-        current = stack.pop()
-        try:
-            with os.scandir(current) as it:
-                for entry in it:
-                    if entry.name.casefold() == "sources":
-                        continue
-                    try:
-                        if entry.is_dir(follow_symlinks=False):
-                            stack.append(Path(entry.path))
-                        elif entry.is_file(follow_symlinks=False) and entry.name.lower().endswith(
-                            ".csv"
-                        ):
-                            st = entry.stat(follow_symlinks=False)
-                            entries.append((entry.path, entry.name, st.st_mtime_ns, st.st_size))
-                    except OSError:
-                        continue
-        except OSError:
-            continue
-    entries.sort(key=lambda row: Path(row[0]))
-    return entries
+def _convert_document(
+    input_path: str,
+    output_path: str,
+    ext: str,
+    safe_filename: str,
+    manufacturer: str,
+    model: str,
+    protocol: str,
+    category: str,
+    address_offset: int,
+    forced_write: str,
+    tag: bool = True,
+    sunspec_mode: str = "auto",
+    sunspec_base: int = 40000,
+    sunspec_ports: int = 0,
+) -> dict[str, Any]:
+    return _documents._convert_document(
+        input_path,
+        output_path,
+        ext,
+        safe_filename,
+        manufacturer,
+        model,
+        protocol,
+        category,
+        address_offset,
+        forced_write,
+        tag,
+        sunspec_mode,
+        sunspec_base,
+        sunspec_ports,
+        extractor_cls=Extractor,
+        generator_cls=Generator,
+        run_generator_fn=run_generator,
+    )
 
 
-def _get_directory_catalog(target_dir: str, source_name: str) -> list[LibraryItem]:
-    """Return cached LibraryItem entries for target_dir, recomputing only changed files."""
-    from DefFileGenerator.production_governor import verify_file_pillars
-
-    resolved_key = os.path.normcase(os.path.realpath(target_dir))
-    cache_key = (resolved_key, source_name)
-    key_lock = _get_cache_key_lock(("catalog", resolved_key, source_name))
-    with key_lock:
-        scanned = _scan_definition_entries(Path(target_dir))
-        with _LIBRARY_CACHE_LOCK:
-            prev_snapshot = _LIBRARY_CATALOG_CACHE.get(cache_key)
-            prev_files = prev_snapshot.files if prev_snapshot is not None else {}
-
-        new_files: dict[str, _CachedCatalogFile] = {}
-        items: list[LibraryItem] = []
-        for filepath, entry_name, mtime_ns, size_bytes in scanned:
-            cached_entry = prev_files.get(filepath)
-            if (
-                cached_entry is not None
-                and cached_entry.mtime_ns == mtime_ns
-                and cached_entry.size == size_bytes
-            ):
-                new_files[filepath] = cached_entry
-                items.append(cached_entry.item)
-                continue
-
-            prefix = entry_name[:3].upper()
-            cat = _LIBRARY_CATEGORY_MAP.get(prefix, "Other")
-            parts = entry_name[:-4].split("_")
-            mfg = parts[1] if len(parts) > 1 else "Unknown"
-            model = "_".join(parts[2:]) if len(parts) > 2 else parts[-1]
-            reg_count = _count_csv_registers(filepath)
-            pillars_valid, _ = verify_file_pillars(Path(filepath), strict_crlf=True)
-            item = LibraryItem(
-                filename=entry_name,
-                relative_path=Path(filepath).relative_to(target_dir).as_posix(),
-                prefix=prefix,
-                category=cat,
-                manufacturer=mfg,
-                model=model,
-                size_kb=round(size_bytes / 1024, 1),
-                registers=reg_count,
-                pillars_valid=pillars_valid,
-                source=source_name,
-            )
-            new_files[filepath] = _CachedCatalogFile(
-                mtime_ns=mtime_ns,
-                size=size_bytes,
-                item=item,
-            )
-            items.append(item)
-
-        with _LIBRARY_CACHE_LOCK:
-            _LIBRARY_CATALOG_CACHE[cache_key] = _DirectoryCatalogSnapshot(
-                files=new_files,
-                items=items,
-            )
-        return items
-
-
-def _library_layout() -> ProjectLayout:
-    """Locate the catalogs in the checkout serving this Web Studio instance."""
-    return ProjectLayout(Path(__file__).resolve().parents[1])
+def _validate_document(input_path: str, safe_filename: str) -> dict[str, Any]:
+    return _documents._validate_document(input_path, safe_filename, generator_cls=Generator)
 
 
 @app.get("/api/health", response_model=HealthResponse)
@@ -679,262 +508,6 @@ async def convert_file(
         return ConvertResponse(**result)
 
 
-def _convert_document(
-    input_path: str,
-    output_path: str,
-    ext: str,
-    safe_filename: str,
-    manufacturer: str,
-    model: str,
-    protocol: str,
-    category: str,
-    address_offset: int,
-    forced_write: str,
-    tag: bool = True,
-    sunspec_mode: str = "auto",
-    sunspec_base: int = 40000,
-    sunspec_ports: int = 0,
-) -> dict[str, Any]:
-    """Process the complete document outside the request event loop."""
-    protocol = Generator.normalize_protocol(protocol)
-    extractor = Extractor()
-    try:
-        if ext in [".xlsx", ".xlsm", ".xltx", ".xltm"]:
-            raw_data = extractor.extract_from_excel(input_path)
-        elif ext == ".pdf":
-            raw_data = extractor.extract_from_pdf(input_path)
-        elif ext in {".csv", ".tsv", ".txt"}:
-            raw_data = extractor.extract_from_csv(input_path)
-        elif ext == ".xml":
-            raw_data = extractor.extract_from_xml(input_path)
-        elif ext == ".json":
-            raw_data = extractor.extract_from_json(input_path)
-        else:
-            raise HTTPException(status_code=400, detail=f"Unsupported file format '{ext}'.")
-    except HTTPException:
-        raise
-    except Exception:
-        logger.exception("Extraction error for %s", safe_filename)
-        raise HTTPException(
-            status_code=400,
-            detail="Failed to extract registers from uploaded file.",
-        ) from None
-
-    try:
-        has_data, raw_data_peeked = peek_generator(raw_data)
-        if not has_data:
-            raise HTTPException(
-                status_code=400,
-                detail="No readable register tables found in uploaded file.",
-            )
-
-        mapped_gen = extractor.map_and_clean(raw_data_peeked, address_offset)
-        has_regs, mapped_peeked = peek_generator(mapped_gen)
-        if not has_regs:
-            raise HTTPException(
-                status_code=400,
-                detail="No valid registers mapped after field cleaning step.",
-            )
-
-        full_mapped = list(islice(mapped_peeked, MAX_WEB_REGISTERS + 1))
-        if len(full_mapped) > MAX_WEB_REGISTERS:
-            raise HTTPException(
-                status_code=400,
-                detail=f"Uploaded file contains more than {MAX_WEB_REGISTERS} registers, exceeding the maximum allowable limit of {MAX_WEB_REGISTERS}.",
-            )
-
-        # Studio previews supported rows and reports the exclusions alongside the result.
-        excluded = []
-        supported = []
-        for line, row in enumerate(full_mapped, 2):
-            dtype = Generator.normalize_type(row.get("Type") or "")
-            if Generator.validate_type(dtype):
-                supported.append(row)
-            else:
-                excluded.append(
-                    dict(
-                        line=line,
-                        severity="WARNING",
-                        code="INVALID_TYPE",
-                        field="Type",
-                        message=f"Skipped unsupported type {dtype}",
-                    )
-                )
-        config = GeneratorConfig(
-            input_file=input_path,
-            output=output_path,
-            manufacturer=manufacturer,
-            model=model,
-            protocol=protocol,
-            category=category,
-            forced_write=forced_write,
-            address_offset=0,
-            strict_validation=True,
-        )
-        if not supported or run_generator(config, input_data=supported) is False:
-            raise HTTPException(
-                status_code=400,
-                detail="Core generator processing failed for uploaded file.",
-            )
-    except HTTPException:
-        raise
-    except Exception:
-        logger.exception("Core engine processing failed for %s", safe_filename)
-        raise HTTPException(
-            status_code=400,
-            detail="Core generator processing failed for uploaded file.",
-        ) from None
-
-    if not os.path.exists(output_path):
-        raise HTTPException(status_code=500, detail="Failed to generate output CSV definition.")
-
-    if tag:
-        try:
-            from DefFileGenerator.knowledge_miner import enrich_definition_file
-
-            enrich_definition_file(output_path, output_path, equipment_type=category)
-        except Exception:
-            logger.exception("Auto-tagging failed for %s", safe_filename)
-            raise HTTPException(400, "Failed to enrich definition with canonical tags.") from None
-
-    try:
-        report = Generator().validate_csv_detailed(output_path, strict=True)
-        if not report.is_valid:
-            error_items = [
-                f"Line {iss.line} [{iss.field or 'syntax'}]: {iss.message}"
-                for iss in report.issues
-                if iss.severity == "ERROR"
-            ]
-            sample = " | ".join(error_items[:5])
-            if len(error_items) > 5:
-                sample += f" (+{len(error_items) - 5} more)"
-            raise HTTPException(
-                status_code=400,
-                detail=f"Generated definition failed strict validation: {sample}",
-            )
-        with open(output_path, encoding="utf-8-sig", newline="") as generated:
-            csv_content = generated.read()
-    except HTTPException:
-        raise
-    except Exception:
-        logger.exception("Validation check encountered an error on generated CSV")
-        raise HTTPException(
-            status_code=400, detail="Failed to validate generated definition CSV."
-        ) from None
-
-    preview_rows = definition_preview(csv_content, limit=500)
-
-    mfg_clean = "".join(
-        c for c in manufacturer.lower().replace(" ", "_") if c.isalnum() or c == "_"
-    )[:50]
-    filename_mfg = mfg_clean or "manufacturer"
-    model_clean = "".join(c for c in model.lower().replace(" ", "_") if c.isalnum() or c == "_")[
-        :50
-    ]
-    filename_model = model_clean or "model"
-    out_filename = f"{filename_mfg}_{filename_model}_definition.csv"
-
-    sunspec_files: list[dict[str, Any]] = []
-    sunspec_reason = None
-    if sunspec_mode != "off":
-        try:
-            from DefFileGenerator.sunspec import (
-                SunSpecCliMode,
-                SunSpecDefinitionGenerator,
-                SunSpecRelevanceEvaluator,
-            )
-
-            evaluator = SunSpecRelevanceEvaluator()
-            mode_enum = SunSpecCliMode(sunspec_mode)
-            decision = evaluator.evaluate(
-                source_path=input_path,
-                raw_text=None,
-                intermediate_rows=full_mapped,
-                cli_mode=mode_enum,
-                manufacturer=manufacturer,
-                model=model,
-                category=category,
-                forced_base_address=sunspec_base,
-                forced_ports=sunspec_ports if sunspec_ports > 0 else None,
-            )
-            sunspec_reason = decision.reason
-            if decision.should_generate and not decision.targets:
-                raise HTTPException(400, "SunSpec evaluation produced no targets.")
-            if decision.should_generate:
-                generator = SunSpecDefinitionGenerator()
-                out_dir = os.path.dirname(output_path)
-                for tgt in decision.targets:
-                    gen_res = generator.generate(
-                        target=tgt,
-                        output_dir=out_dir,
-                        pics_doc=decision.pics_doc,
-                        force_overwrite=True,
-                    )
-                    s_content = _read_sunspec_output(gen_res)
-                    s_preview = definition_preview(s_content, limit=200)
-                    sunspec_files.append(
-                        {
-                            "filename": gen_res.output_path.name,
-                            "register_count": gen_res.register_count,
-                            "is_valid": gen_res.is_valid,
-                            "preview": s_preview,
-                            "csv_content": s_content,
-                            "profile": tgt.profile.value,
-                            "topology": tgt.topology.value,
-                        }
-                    )
-        except HTTPException:
-            raise
-        except Exception:
-            logger.exception("SunSpec evaluation or generation failed for %s", safe_filename)
-            raise HTTPException(400, "SunSpec evaluation or generation failed.") from None
-
-    return {
-        "success": True,
-        "is_valid": report.is_valid,
-        "filename": out_filename,
-        "register_count": report.register_count,
-        "extracted_count": len(full_mapped),
-        "preview": preview_rows,
-        "csv_content": csv_content,
-        "issues": excluded + _serialize_issues(report),
-        "stats": report.stats,
-        "sunspec_generated": len(sunspec_files) > 0,
-        "sunspec_files": sunspec_files,
-        "sunspec_reason": sunspec_reason,
-    }
-
-
-def _serialize_issues(report: ValidationReport) -> list[dict[str, Any]]:
-    return [
-        {
-            "line": issue.line,
-            "severity": issue.severity,
-            "code": issue.code,
-            "field": issue.field,
-            "message": issue.message,
-        }
-        for issue in report.issues[:1000]
-    ]
-
-
-def _validate_document(input_path: str, safe_filename: str) -> dict[str, Any]:
-    try:
-        report = Generator().validate_csv_detailed(input_path, strict=True)
-    except Exception:
-        logger.exception("Validation error for %s", safe_filename)
-        raise HTTPException(
-            status_code=400, detail="Failed to validate uploaded definition CSV."
-        ) from None
-    return {
-        "filename": safe_filename,
-        "valid": report.is_valid,
-        "register_count": report.register_count,
-        "issues": _serialize_issues(report),
-        "stats": report.stats,
-    }
-
-
 @app.post("/api/validate", response_model=ValidateResponse)
 async def validate_file(file: UploadFile = File(...)) -> ValidateResponse:
     """Validates an uploaded WebdynSunPM CSV definition file."""
@@ -953,128 +526,6 @@ async def validate_file(file: UploadFile = File(...)) -> ValidateResponse:
 
         result = await run_in_threadpool(_validate_document, input_path, safe_filename)
         return ValidateResponse(**result)
-
-
-def _tag_document(
-    input_path: str,
-    output_path: str,
-    safe_filename: str,
-    category: str,
-    overwrite: bool,
-    normalize_legacy: bool,
-) -> dict[str, Any]:
-    from DefFileGenerator.knowledge_miner import enrich_definition_file
-
-    try:
-        count = enrich_definition_file(
-            input_path=input_path,
-            output_path=output_path,
-            equipment_type=category,
-            overwrite_existing=overwrite,
-            normalize_legacy=normalize_legacy,
-        )
-        report = Generator().validate_csv_detailed(output_path, strict=False)
-        with open(output_path, encoding="utf-8-sig", newline="") as f:
-            csv_content = f.read()
-    except Exception:
-        logger.exception("Tagging error for %s", safe_filename)
-        raise HTTPException(
-            status_code=400, detail="Failed to enrich definition file with SunPM tags."
-        ) from None
-
-    preview_rows = definition_preview(csv_content, limit=500)
-    return {
-        "success": True,
-        "filename": safe_filename,
-        "tags_updated": count,
-        "updated_count": count,
-        "register_count": report.register_count,
-        "total_registers": report.register_count,
-        "preview": preview_rows,
-        "csv_content": csv_content,
-        "stats": report.stats,
-    }
-
-
-def _audit_document(
-    input_path: str,
-    output_path: str,
-    safe_filename: str,
-    strict_overlap: bool,
-    auto_fix: bool,
-) -> dict[str, Any]:
-    from dataclasses import asdict
-
-    from DefFileGenerator.knowledge_miner import (
-        audit_definition_file,
-        auto_fix_definition_file,
-    )
-
-    fix_stats = None
-    target_path = input_path
-    try:
-        if auto_fix:
-            fix_stats = auto_fix_definition_file(input_path, output_path=output_path)
-            target_path = output_path
-        report = audit_definition_file(target_path, strict_overlap=strict_overlap)
-    except Exception:
-        logger.exception("Audit error for %s", safe_filename)
-        raise HTTPException(status_code=400, detail="Failed to audit definition file.") from None
-
-    errors_list = [asdict(e) for e in report.errors]
-    warnings_list = [asdict(w) for w in report.warnings]
-    infos_list = [asdict(i) for i in report.infos]
-
-    issues_list: list[dict[str, Any]] = []
-    for item in errors_list:
-        entry = dict(item)
-        entry["level"] = "error"
-        issues_list.append(entry)
-    for item in warnings_list:
-        entry = dict(item)
-        entry["level"] = "warning"
-        issues_list.append(entry)
-    for item in infos_list:
-        entry = dict(item)
-        entry["level"] = "info"
-        issues_list.append(entry)
-
-    result: dict[str, Any] = {
-        "success": True,
-        "filename": safe_filename,
-        "valid": report.is_valid,
-        "is_valid": report.is_valid,
-        "register_count": report.register_count,
-        "stats": report.stats,
-        "error_count": len(errors_list),
-        "warning_count": len(warnings_list),
-        "info_count": len(infos_list),
-        "errors": errors_list,
-        "warnings": warnings_list,
-        "infos": infos_list,
-        "issues": issues_list,
-    }
-
-    try:
-        from pathlib import Path
-
-        from DefFileGenerator.production_governor import verify_file_pillars
-
-        pillars_valid, pillar_issues = verify_file_pillars(Path(target_path))
-        result["pillars_valid"] = pillars_valid
-        result["pillar_issues"] = pillar_issues
-    except Exception as e:
-        logger.warning("Pillars check error: %s", e)
-        result["pillars_valid"] = False
-        result["pillar_issues"] = [str(e)]
-
-    if fix_stats:
-        result["fix_applied"] = fix_stats
-        with open(target_path, encoding="utf-8-sig", newline="") as f:
-            content_fixed = f.read()
-            result["csv_content"] = content_fixed
-            result["fixed_csv_content"] = content_fixed
-    return result
 
 
 @app.post("/api/tag", response_model=TagResponse)
@@ -1149,37 +600,6 @@ async def audit_file(
         return AuditResponse(**result)
 
 
-def _supplementary_root(layout: ProjectLayout) -> Path:
-    root = layout.root / "catalog"
-    if root.resolve() != layout.root.resolve() / "catalog":
-        raise HTTPException(status_code=409, detail="Invalid supplementary catalog root.")
-    return root
-
-
-def _catalog_root(layout: ProjectLayout, source: LibrarySource | None) -> Path:
-    if source == "supplementary":
-        return _supplementary_root(layout)
-    if source == "definitions":
-        return layout.definitions
-    return layout.production if source or layout.production.is_dir() else layout.definitions
-
-
-def _indexed_ini(path: Path) -> Path:
-    from DefFileGenerator.catalog_service import resolve_companion_ini_path
-
-    try:
-        if path.resolve() != path or not (path.parent / "definitions.index.json").is_file():
-            raise ValueError("Missing or redirected index")
-        ini = resolve_companion_ini_path(path)
-        if ini.parent != path.parent or not ini.is_file():
-            raise ValueError("Invalid pair")
-        return ini
-    except (OSError, RuntimeError, ValueError) as exc:
-        raise HTTPException(
-            status_code=409, detail="Supplementary catalog integrity check failed."
-        ) from exc
-
-
 @app.get("/api/library", response_model=list[LibraryItem])
 def get_library(
     source: LibrarySource = "production",
@@ -1241,14 +661,6 @@ def get_library(
             continue
         catalog.append(item)
     return catalog
-
-
-def _relative_catalog_label(catalog_dir: str | Path, layout: ProjectLayout) -> str:
-    resolved = Path(catalog_dir).resolve()
-    try:
-        return resolved.relative_to(layout.root.resolve()).as_posix()
-    except ValueError:
-        return resolved.name or "catalog"
 
 
 @app.get("/api/catalog/search", response_model=CatalogSearchResponse)
@@ -1339,96 +751,6 @@ async def api_catalog_sources_verify() -> SourcesVerifyResponse:
     )
 
 
-def _is_library_definition(path: Path, root: Path) -> bool:
-    if any(part.casefold() == "sources" for part in path.relative_to(root).parts):
-        return False
-    try:
-        resolved = path.resolve()
-        return (
-            resolved.is_relative_to(root)
-            and all(part.casefold() != "sources" for part in resolved.relative_to(root).parts)
-            and resolved.is_file()
-        )
-    except (OSError, RuntimeError):
-        return False
-
-
-def _resolve_library_definition(
-    filename: str, source: LibrarySource | None, relative_path: str | None
-) -> Path:
-    safe_filename = filename.strip()
-    if (
-        not safe_filename
-        or not safe_filename.lower().endswith(".csv")
-        or any(c in safe_filename for c in "/\\:*?[]\x00")
-    ):
-        raise HTTPException(status_code=400, detail="Invalid definition filename.")
-
-    layout = _library_layout()
-    roots = {"production": layout.production, "definitions": layout.definitions}
-    if source == "supplementary":
-        roots[source] = _supplementary_root(layout)
-    if relative_path is not None:
-        parts = relative_path.split("/")
-        if (
-            source is None
-            or parts[-1] != safe_filename
-            or any(part in ("", ".", "..") for part in parts)
-            or any(c in relative_path for c in "\\:\x00")
-        ):
-            raise HTTPException(status_code=400, detail="Invalid library selection.")
-        root = roots[source].resolve()
-        candidate = root.joinpath(*parts)
-        if _is_library_definition(candidate, root):
-            if source == "supplementary":
-                _indexed_ini(candidate)
-            return candidate
-    else:
-        selected_roots = [roots[source]] if source else roots.values()
-        for directory in selected_roots:
-            root = directory.resolve()
-            if not root.is_dir():
-                continue
-            matches: list[Path] = []
-            ci_matches: list[Path] = []
-            target_cf = safe_filename.casefold()
-            for dirpath, dirnames, filenames in os.walk(root):
-                dirnames[:] = sorted(d for d in dirnames if d.casefold() != "sources")
-                if safe_filename in filenames:
-                    candidate = Path(dirpath) / safe_filename
-                    if _is_library_definition(candidate, root):
-                        matches.append(candidate)
-                else:
-                    for fname in filenames:
-                        if fname.casefold() == target_cf:
-                            candidate = Path(dirpath) / fname
-                            if _is_library_definition(candidate, root):
-                                ci_matches.append(candidate)
-            chosen = matches if matches else ci_matches
-            if len(chosen) > 1:
-                raise HTTPException(status_code=409, detail="Select a specific catalog entry.")
-            if chosen:
-                if source == "supplementary":
-                    _indexed_ini(chosen[0])
-                return chosen[0]
-
-    raise HTTPException(status_code=404, detail=f"Definition '{safe_filename}' not found.")
-
-
-def _ensure_library_path_contained(file_path: Path) -> Path:
-    """Resolve *file_path* and verify it remains strictly within allowed library roots."""
-    resolved = file_path.resolve()
-    layout = _library_layout()
-    allowed_roots = (
-        layout.production.resolve(),
-        layout.definitions.resolve(),
-        layout.root.resolve() / "catalog",
-    )
-    if not any(resolved.is_relative_to(root) for root in allowed_roots):
-        raise HTTPException(status_code=400, detail="Invalid definition path.")
-    return resolved
-
-
 @app.get("/api/library/{filename}/inspect", response_model=InspectResponse)
 def inspect_library_file(
     filename: str, source: LibrarySource | None = None, relative_path: str | None = None
@@ -1496,36 +818,6 @@ def inspect_library_file(
         registers=registers,
         csv_content=csv_content,
     )
-
-
-def _wiring_images_root() -> Path:
-    return (_library_layout().root / "docs" / "images").resolve()
-
-
-def _sanitize_revalidate_field(val: Any) -> str:
-    """Sanitize user-edited definition fields against formula injection and CSV delimiter corruption."""
-    if val is None:
-        return ""
-    if isinstance(val, (int, float)):
-        return Generator.sanitize_csv_field(val)
-    flat = str(val).replace(";", " ").replace("\r\n", " ").replace("\r", " ").replace("\n", " ")
-    sanitized = Generator.sanitize_csv_field(flat)
-    return sanitized.replace(";", " ").replace("\r", " ").replace("\n", " ")
-
-
-def _edit_coefficient(value: str | float, field: str, index: int) -> str:
-    try:
-        numeric = float(value)
-    except (ValueError, OverflowError):
-        numeric = math.nan
-    if not math.isfinite(numeric):
-        raise HTTPException(status_code=400, detail=f"Register {index} requires a finite {field}.")
-    if numeric == 0 and re.search(r"[1-9]", str(value).lower().split("e")[0]):
-        raise HTTPException(
-            status_code=400, detail=f"Register {index} has an out-of-range {field}."
-        )
-    formatted = f"{numeric:.6f}"
-    return formatted if float(formatted) == numeric else str(numeric)
 
 
 @app.post("/api/definition/revalidate", response_model=RevalidateDefinitionResponse)
@@ -1749,14 +1041,6 @@ def get_knowledge_stats() -> dict[str, Any]:
         return {"total_mappings": 0, "unique_tags": 0}
 
 
-_WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
-
-
-def _get_version_control() -> _version_manager.DefinitionVersionControl:
-    return _version_manager.DefinitionVersionControl(repo_root=_WORKSPACE_ROOT)
-
-
-# Serve static web frontend assets
 static_dir = os.path.join(os.path.dirname(__file__), "static")
 if os.path.exists(static_dir):
     app.mount("/static", StaticFiles(directory=static_dir), name="static")
@@ -1779,7 +1063,6 @@ def run_server(host: str = "127.0.0.1", port: int = 8000, open_browser: bool = F
         port: Port number to listen on (default: 8000).
         open_browser: Whether to automatically launch the default browser.
     """
-    import threading
     import webbrowser
 
     import uvicorn
@@ -1814,7 +1097,3 @@ def run_server_cli() -> None:
     )
     args = parser.parse_args()
     run_server(host=args.host, port=args.port, open_browser=args.open)
-
-
-if __name__ == "__main__":
-    run_server_cli()

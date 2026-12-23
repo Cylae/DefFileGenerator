@@ -5,9 +5,10 @@ from __future__ import annotations
 import csv
 import io
 import re
+import sys
 import zipfile
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 from fastapi import APIRouter, HTTPException
 from fastapi.concurrency import run_in_threadpool
@@ -24,6 +25,19 @@ from web.schemas import (
     WiringPlatesCatalogResponse,
     WiringRangeResponse,
 )
+from web.services.library_cache import (
+    _ensure_library_path_contained,
+    _indexed_ini,
+    _library_layout,
+    _resolve_library_definition,
+    _wiring_images_root,
+)
+
+
+def _app_override(name: str, default: Any) -> Any:
+    web_app = sys.modules.get("web.app")
+    return getattr(web_app, name, default) if web_app is not None else default
+
 
 _WIRING_IMAGE_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+\.png$")
 
@@ -329,10 +343,11 @@ def _resolve_range_dir(file_path: Path, catalog_root: Path) -> Path | None:
 
 
 def _resolve_range_diagram_for_csv(file_path: Path) -> tuple[Path | None, str | None]:
-    import web.app as web_app
 
-    layout = web_app._library_layout()
-    images_ranges_dir = (web_app._wiring_images_root() / "ranges").resolve()
+    layout = _app_override("_library_layout", _library_layout)()
+    images_ranges_dir = (
+        _app_override("_wiring_images_root", _wiring_images_root)() / "ranges"
+    ).resolve()
     resolved = file_path.resolve()
     catalog_root = _owning_catalog_root(resolved, layout)
     # Keep production filenames compatible with refresh-wiring. Include the
@@ -354,9 +369,10 @@ def _resolve_range_diagram_for_csv(file_path: Path) -> tuple[Path | None, str | 
 
 
 def _build_wiring_range_response(file_path: Path) -> WiringRangeResponse:
-    import web.app as web_app
 
-    file_path = web_app._ensure_library_path_contained(file_path)
+    file_path = _app_override("_ensure_library_path_contained", _ensure_library_path_contained)(
+        file_path
+    )
     with open(file_path, encoding="utf-8-sig", errors="replace") as f:
         first_line = next((ln.strip() for ln in f if ln.strip()), "")
     cols = first_line.split(";")
@@ -365,7 +381,9 @@ def _build_wiring_range_response(file_path: Path) -> WiringRangeResponse:
     model = cols[3] if len(cols) > 3 and cols[3] else file_path.stem
 
     png_path, png_name = _resolve_range_diagram_for_csv(file_path)
-    hd_plates = _match_hd_plates(manufacturer, model, category, web_app._wiring_images_root())
+    hd_plates = _match_hd_plates(
+        manufacturer, model, category, _app_override("_wiring_images_root", _wiring_images_root)()
+    )
     return WiringRangeResponse(
         success=True,
         filename=file_path.name,
@@ -379,10 +397,11 @@ def _build_wiring_range_response(file_path: Path) -> WiringRangeResponse:
 
 
 def _build_companion_ini_response(file_path: Path) -> CompanionIniResponse:
-    import web.app as web_app
     from DefFileGenerator.webdynsun_ini import verify_webdynsun_ini
 
-    file_path = web_app._ensure_library_path_contained(file_path)
+    file_path = _app_override("_ensure_library_path_contained", _ensure_library_path_contained)(
+        file_path
+    )
     omitted_64: list[dict[str, str]] = []
     with open(file_path, encoding="utf-8-sig", errors="replace", newline="") as handle:
         reader = csv.reader(handle, delimiter=";")
@@ -399,11 +418,11 @@ def _build_companion_ini_response(file_path: Path) -> CompanionIniResponse:
                     }
                 )
 
-    layout = web_app._library_layout()
+    layout = _app_override("_library_layout", _library_layout)()
     catalog_root = _owning_catalog_root(file_path, layout)
     range_dir = _resolve_range_dir(file_path, catalog_root)
     if catalog_root == layout.root.resolve() / "catalog":
-        ini_path = web_app._indexed_ini(file_path)
+        ini_path = _app_override("_indexed_ini", _indexed_ini)(file_path)
     elif range_dir is None:
         return CompanionIniResponse(
             success=True,
@@ -489,10 +508,11 @@ def _build_companion_ini_response(file_path: Path) -> CompanionIniResponse:
 
 
 def _build_paired_bundle_bytes(file_path: Path) -> tuple[bytes, str]:
-    import web.app as web_app
 
-    file_path = web_app._ensure_library_path_contained(file_path)
-    layout = web_app._library_layout()
+    file_path = _app_override("_ensure_library_path_contained", _ensure_library_path_contained)(
+        file_path
+    )
+    layout = _app_override("_library_layout", _library_layout)()
     catalog_root = _owning_catalog_root(file_path, layout)
     range_dir = _resolve_range_dir(file_path, catalog_root)
 
@@ -502,7 +522,7 @@ def _build_paired_bundle_bytes(file_path: Path) -> tuple[bytes, str]:
     with zipfile.ZipFile(buf, mode="w", compression=zipfile.ZIP_DEFLATED) as archive:
         archive.write(file_path, arcname=f"WebdynSunPM/{file_path.name}")
         if catalog_root == layout.root.resolve() / "catalog":
-            ini_path = web_app._indexed_ini(file_path)
+            ini_path = _app_override("_indexed_ini", _indexed_ini)(file_path)
             archive.write(ini_path, arcname=f"WebdynSun/{ini_path.name}")
         elif range_dir is not None:
             ini_path = (range_dir / "WebdynSun" / f"{stem}.ini").resolve()
@@ -529,10 +549,9 @@ def _build_paired_bundle_bytes(file_path: Path) -> tuple[bytes, str]:
 @router.get("/api/wiring/plates", response_model=WiringPlatesCatalogResponse)
 async def list_wiring_plates() -> WiringPlatesCatalogResponse:
     """Lists all high-resolution CAD hardware wiring plates available in docs/images/."""
-    import web.app as web_app
 
     def _collect() -> WiringPlatesCatalogResponse:
-        images_root = web_app._wiring_images_root()
+        images_root = _app_override("_wiring_images_root", _wiring_images_root)()
         items = [
             WiringPlateItem(
                 filename=fname,
@@ -551,11 +570,10 @@ async def list_wiring_plates() -> WiringPlatesCatalogResponse:
 @router.get("/api/wiring/image/{kind}/{image_name}")
 def get_wiring_image(kind: Literal["range", "plate"], image_name: str) -> FileResponse:
     """Safely serves a verified PNG wiring diagram from docs/images/ or docs/images/ranges/."""
-    import web.app as web_app
 
     if ".." in image_name or not _WIRING_IMAGE_NAME_RE.fullmatch(image_name):
         raise HTTPException(status_code=400, detail="Invalid wiring diagram image filename.")
-    images_root = web_app._wiring_images_root()
+    images_root = _app_override("_wiring_images_root", _wiring_images_root)()
     base_dir = (images_root / "ranges").resolve() if kind == "range" else images_root
     candidate = (base_dir / image_name).resolve()
     if not candidate.is_relative_to(base_dir) or not candidate.is_file():
@@ -572,10 +590,12 @@ async def inspect_library_wiring(
     filename: str, source: LibrarySource | None = None, relative_path: str | None = None
 ) -> WiringRangeResponse:
     """Returns per-range wiring topology diagram metadata and matching HD CAD atlas plates."""
-    import web.app as web_app
 
     file_path = await run_in_threadpool(
-        web_app._resolve_library_definition, filename, source, relative_path
+        _app_override("_resolve_library_definition", _resolve_library_definition),
+        filename,
+        source,
+        relative_path,
     )
     return await run_in_threadpool(_build_wiring_range_response, file_path)
 
@@ -585,10 +605,12 @@ async def inspect_library_companion_ini(
     filename: str, source: LibrarySource | None = None, relative_path: str | None = None
 ) -> CompanionIniResponse:
     """Returns parsed WebdynSun Classic .ini request/variable tables and 64-bit omission diagnostics."""
-    import web.app as web_app
 
     file_path = await run_in_threadpool(
-        web_app._resolve_library_definition, filename, source, relative_path
+        _app_override("_resolve_library_definition", _resolve_library_definition),
+        filename,
+        source,
+        relative_path,
     )
     return await run_in_threadpool(_build_companion_ini_response, file_path)
 
@@ -598,10 +620,12 @@ async def download_library_bundle(
     filename: str, source: LibrarySource | None = None, relative_path: str | None = None
 ) -> Response:
     """Downloads a paired deployment ZIP (.csv + companion .ini + sources notes + wiring overview)."""
-    import web.app as web_app
 
     file_path = await run_in_threadpool(
-        web_app._resolve_library_definition, filename, source, relative_path
+        _app_override("_resolve_library_definition", _resolve_library_definition),
+        filename,
+        source,
+        relative_path,
     )
     zip_bytes, zip_name = await run_in_threadpool(_build_paired_bundle_bytes, file_path)
     return Response(

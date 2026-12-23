@@ -125,6 +125,8 @@ module = [
   "DefFileGenerator.sunspec.*",
   "DefFileGenerator.vendors",
   "DefFileGenerator.vendors.*",
+  "web.services",
+  "web.services.*",
 ]
 disallow_any_generics = true
 disallow_subclassing_any = true

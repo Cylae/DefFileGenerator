@@ -160,8 +160,8 @@ async def sunspec_evaluate(
     mppt_ports: int = Form(0),
 ) -> SunSpecEvaluateResponse:
     """Evaluates whether an equipment or documentation qualifies for SunSpec generation."""
-    import web.app as web_app
     from DefFileGenerator.sunspec import SunSpecCliMode, SunSpecRelevanceEvaluator
+    from web.services.library_cache import _save_upload, _upload_workspace
 
     evaluator = SunSpecRelevanceEvaluator()
     input_path = None
@@ -176,7 +176,7 @@ async def sunspec_evaluate(
     if not (0 <= mppt_ports <= 64):
         raise HTTPException(status_code=400, detail="mppt_ports must be between 0 and 64.")
 
-    async with web_app._upload_workspace() as temp_dir:
+    async with _upload_workspace() as temp_dir:
         if file and file.filename:
             safe_name = _sanitize_upload_filename(file.filename)
             if os.path.splitext(safe_name)[1].lower() not in _SUNSPEC_EVALUATE_ALLOWED_EXTENSIONS:
@@ -185,7 +185,7 @@ async def sunspec_evaluate(
                     detail="Unsupported file extension for SunSpec evaluation.",
                 )
             input_path = os.path.join(temp_dir, safe_name)
-            await web_app._save_upload(file, input_path)
+            await _save_upload(file, input_path)
 
         decision = await run_in_threadpool(
             evaluator.evaluate,

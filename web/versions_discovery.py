@@ -19,6 +19,11 @@ from web.schemas import (
     DiscoveryResponse,
     RestoreRequest,
 )
+from web.services.library_cache import (
+    _WORKSPACE_ROOT,
+    _current_upload_limits,
+    _get_version_control,
+)
 
 if TYPE_CHECKING:
     from DefFileGenerator.discovery.orchestrator import AutonomousPipelineResult
@@ -43,7 +48,6 @@ router = APIRouter(route_class=UploadRoute)
 
 def _confine_path(raw_path: str, *, allow_temp: bool = False) -> str:
     """Resolve raw_path and ensure it stays within safe workspace or temp subdirectories."""
-    import web.app as web_app
 
     candidate = Path(raw_path)
     if (
@@ -56,7 +60,7 @@ def _confine_path(raw_path: str, *, allow_temp: bool = False) -> str:
     ):
         raise HTTPException(status_code=400, detail="Invalid or unsafe path.")
 
-    workspace_root = web_app._WORKSPACE_ROOT.resolve()
+    workspace_root = _WORKSPACE_ROOT.resolve()
     if not candidate.is_absolute():
         candidate = workspace_root / candidate
     resolved = candidate.resolve()
@@ -156,13 +160,12 @@ def _build_discovery_response(result: AutonomousPipelineResult) -> DiscoveryResp
 @router.get("/api/versions")
 def get_version_history(limit: int = 50, file_name: str | None = None) -> list[dict[str, Any]]:
     """Returns the version control commit history log."""
-    import web.app as web_app
 
     validated_name = _validate_version_filename(file_name)
     if limit <= 0:
         return []
     safe_limit = min(limit, 1000)
-    vc = web_app._get_version_control()
+    vc = _get_version_control()
     try:
         return vc.log(limit=safe_limit, file_name=validated_name)
     except ValueError:
@@ -173,10 +176,9 @@ def get_version_history(limit: int = 50, file_name: str | None = None) -> list[d
 @router.get("/api/versions/{commit_id}")
 def get_version_commit(commit_id: str) -> dict[str, Any]:
     """Returns detailed metadata and file manifest for a specific commit."""
-    import web.app as web_app
 
     _validate_commit_id(commit_id)
-    vc = web_app._get_version_control()
+    vc = _get_version_control()
     try:
         commit = vc.get_commit(commit_id)
         return commit.to_dict()
@@ -192,13 +194,12 @@ def get_version_diff(
     commit_id: str, target: str | None = None, file_name: str | None = None
 ) -> dict[str, Any]:
     """Returns semantic diff of registers between commits."""
-    import web.app as web_app
 
     _validate_commit_id(commit_id)
     if target is not None:
         _validate_commit_id(target)
     validated_name = _validate_version_filename(file_name)
-    vc = web_app._get_version_control()
+    vc = _get_version_control()
     try:
         return vc.diff(commit_id_a=commit_id, commit_id_b=target, file_name=validated_name)
     except (KeyError, FileNotFoundError):
@@ -211,10 +212,9 @@ def get_version_diff(
 @router.post("/api/versions/commit")
 def create_version_commit(payload: CommitRequest) -> dict[str, Any]:
     """Creates a new version commit snapshot."""
-    import web.app as web_app
 
     safe_path = _confine_path(payload.path, allow_temp=True)
-    vc = web_app._get_version_control()
+    vc = _get_version_control()
     tags = [t.strip() for t in payload.tag.split(",") if t.strip()] if payload.tag else None
     try:
         commit = vc.commit(
@@ -238,12 +238,11 @@ def create_version_commit(payload: CommitRequest) -> dict[str, Any]:
 @router.post("/api/versions/restore")
 def restore_version_commit(payload: RestoreRequest) -> dict[str, Any]:
     """Restores definitions from a past commit."""
-    import web.app as web_app
 
     _validate_commit_id(payload.commit_id)
     validated_name = _validate_version_filename(payload.file_name)
     safe_target = _confine_path(payload.target_dir, allow_temp=True)
-    vc = web_app._get_version_control()
+    vc = _get_version_control()
     try:
         restored = vc.restore(
             commit_id=payload.commit_id,
@@ -271,7 +270,6 @@ def restore_version_commit(payload: RestoreRequest) -> dict[str, Any]:
 @router.get("/api/duplicates")
 def get_duplicates_report(path: str = "production") -> dict[str, Any]:
     """Returns comprehensive duplicate detection analysis."""
-    import web.app as web_app
 
     safe_path = _confine_path(path, allow_temp=False)
     from DefFileGenerator.duplicate_detector import DuplicateDetector
@@ -279,7 +277,7 @@ def get_duplicates_report(path: str = "production") -> dict[str, Any]:
     detector = DuplicateDetector(safe_path)
     report = detector.scan()
     payload = report.to_dict()
-    workspace_root = web_app._WORKSPACE_ROOT.resolve()
+    workspace_root = _WORKSPACE_ROOT.resolve()
     try:
         payload["target_directory"] = (
             Path(safe_path).resolve().relative_to(workspace_root).as_posix()
@@ -324,7 +322,6 @@ async def discovery_upload(
     """
     Manual document upload fallback for the autonomous discovery pipeline.
     """
-    import web.app as web_app
 
     safe_filename = _sanitize_upload_filename(file.filename)
     ext = os.path.splitext(safe_filename)[1].lower()
@@ -336,8 +333,7 @@ async def discovery_upload(
         )
 
     target_enum = _parse_discovery_target(target_format or target)
-    max_upload_bytes = web_app.MAX_UPLOAD_BYTES
-    upload_chunk_bytes = web_app.UPLOAD_CHUNK_BYTES
+    max_upload_bytes, upload_chunk_bytes = _current_upload_limits()
     chunks = bytearray()
     try:
         while True:
