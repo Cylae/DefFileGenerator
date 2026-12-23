@@ -11,4 +11,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **Hybrid_Inverter** | `INV` | `0` | [`INV_BlueSun_Hybrid_Inverter_Generic.csv`](./Hybrid_Inverter/WebdynSunPM/INV_BlueSun_Hybrid_Inverter_Generic.csv) | [`INV_BlueSun_Hybrid_Inverter_Generic.ini`](./Hybrid_Inverter/WebdynSun/INV_BlueSun_Hybrid_Inverter_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **Hybrid_Inverter** | `INV` | `6` | [`INV_BlueSun_Hybrid_Inverter_Generic.csv`](./Hybrid_Inverter/WebdynSunPM/INV_BlueSun_Hybrid_Inverter_Generic.csv) | [`INV_BlueSun_Hybrid_Inverter_Generic.ini`](./Hybrid_Inverter/WebdynSun/INV_BlueSun_Hybrid_Inverter_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

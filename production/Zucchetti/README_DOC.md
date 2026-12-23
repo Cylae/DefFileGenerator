@@ -11,5 +11,5 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **Azzuro-3PH** | `INV` | `0` | [`INV_Zucchetti_Azzuro-3PH_Generic.csv`](./Azzuro-3PH/WebdynSunPM/INV_Zucchetti_Azzuro-3PH_Generic.csv) | [`INV_Zucchetti_Azzuro-3PH_Generic.ini`](./Azzuro-3PH/WebdynSun/INV_Zucchetti_Azzuro-3PH_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **Centro_Sistemi** | `INV` | `0` | [`INV_Zucchetti_Centro_Sistemi_Generic.csv`](./Centro_Sistemi/WebdynSunPM/INV_Zucchetti_Centro_Sistemi_Generic.csv) | [`INV_Zucchetti_Centro_Sistemi_Generic.ini`](./Centro_Sistemi/WebdynSun/INV_Zucchetti_Centro_Sistemi_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **Azzuro-3PH** | `INV` | `503` | [`INV_Zucchetti_Azzuro-3PH_Generic.csv`](./Azzuro-3PH/WebdynSunPM/INV_Zucchetti_Azzuro-3PH_Generic.csv) | [`INV_Zucchetti_Azzuro-3PH_Generic.ini`](./Azzuro-3PH/WebdynSun/INV_Zucchetti_Azzuro-3PH_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **Centro_Sistemi** | `INV` | `2303` | [`INV_Zucchetti_Centro_Sistemi_Generic.csv`](./Centro_Sistemi/WebdynSunPM/INV_Zucchetti_Centro_Sistemi_Generic.csv) | [`INV_Zucchetti_Centro_Sistemi_Generic.ini`](./Centro_Sistemi/WebdynSun/INV_Zucchetti_Centro_Sistemi_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

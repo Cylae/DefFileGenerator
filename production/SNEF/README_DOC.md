@@ -11,4 +11,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **Modbus** | `INV` | `0` | [`INV_SNEF_Modbus_Generic.csv`](./Modbus/WebdynSunPM/INV_SNEF_Modbus_Generic.csv) | [`INV_SNEF_Modbus_Generic.ini`](./Modbus/WebdynSun/INV_SNEF_Modbus_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **Modbus** | `INV` | `32` | [`INV_SNEF_Modbus_Generic.csv`](./Modbus/WebdynSunPM/INV_SNEF_Modbus_Generic.csv) | [`INV_SNEF_Modbus_Generic.ini`](./Modbus/WebdynSun/INV_SNEF_Modbus_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

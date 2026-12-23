@@ -12,4 +12,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **DMG_Series** | `MET` | `0` | [`MET_Lovato_DMG_Series_Generic.csv`](./DMG_Series/WebdynSunPM/MET_Lovato_DMG_Series_Generic.csv) | [`MET_Lovato_DMG_Series_Generic.ini`](./DMG_Series/WebdynSun/MET_Lovato_DMG_Series_Generic.ini) | [Lovato_DMG_Series_Modbus_I317.pdf](../../sources/Lovato/Lovato_DMG_Series_Modbus_I317.pdf) | `08fcb9a2d473...` | Archive locale vérifiée |
+| **DMG_Series** | `MET` | `35` | [`MET_Lovato_DMG_Series_Generic.csv`](./DMG_Series/WebdynSunPM/MET_Lovato_DMG_Series_Generic.csv) | [`MET_Lovato_DMG_Series_Generic.ini`](./DMG_Series/WebdynSun/MET_Lovato_DMG_Series_Generic.ini) | [Lovato_DMG_Series_Modbus_I317.pdf](../../sources/Lovato/Lovato_DMG_Series_Modbus_I317.pdf) | `08fcb9a2d473...` | Archive locale vérifiée |

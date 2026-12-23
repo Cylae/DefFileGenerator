@@ -11,4 +11,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **WT-485-PRO** | `SEN` | `0` | [`SEN_SESAutomation_WT-485-PRO_Generic.csv`](./WT-485-PRO/WebdynSunPM/SEN_SESAutomation_WT-485-PRO_Generic.csv) | [`SEN_SESAutomation_WT-485-PRO_Generic.ini`](./WT-485-PRO/WebdynSun/SEN_SESAutomation_WT-485-PRO_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **WT-485-PRO** | `SEN` | `10` | [`SEN_SESAutomation_WT-485-PRO_Generic.csv`](./WT-485-PRO/WebdynSunPM/SEN_SESAutomation_WT-485-PRO_Generic.csv) | [`SEN_SESAutomation_WT-485-PRO_Generic.ini`](./WT-485-PRO/WebdynSun/SEN_SESAutomation_WT-485-PRO_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

@@ -11,4 +11,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **RTM1** | `SEN` | `0` | [`SEN_Termasgard_RTM1_Generic.csv`](./RTM1/WebdynSunPM/SEN_Termasgard_RTM1_Generic.csv) | [`SEN_Termasgard_RTM1_Generic.ini`](./RTM1/WebdynSun/SEN_Termasgard_RTM1_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **RTM1** | `SEN` | `5` | [`SEN_Termasgard_RTM1_Generic.csv`](./RTM1/WebdynSunPM/SEN_Termasgard_RTM1_Generic.csv) | [`SEN_Termasgard_RTM1_Generic.ini`](./RTM1/WebdynSun/SEN_Termasgard_RTM1_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

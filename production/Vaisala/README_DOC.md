@@ -12,4 +12,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **WXT530** | `SEN` | `0` | [`SEN_Vaisala_WXT530_Generic.csv`](./WXT530/WebdynSunPM/SEN_Vaisala_WXT530_Generic.csv) | [`SEN_Vaisala_WXT530_Generic.ini`](./WXT530/WebdynSun/SEN_Vaisala_WXT530_Generic.ini) | [Vaisala_WXT530_Modbus_M212248EN.pdf](../../sources/Vaisala/Vaisala_WXT530_Modbus_M212248EN.pdf) | `c10108fd51cc...` | Archive locale vérifiée |
+| **WXT530** | `SEN` | `15` | [`SEN_Vaisala_WXT530_Generic.csv`](./WXT530/WebdynSunPM/SEN_Vaisala_WXT530_Generic.csv) | [`SEN_Vaisala_WXT530_Generic.ini`](./WXT530/WebdynSun/SEN_Vaisala_WXT530_Generic.ini) | [Vaisala_WXT530_Modbus_M212248EN.pdf](../../sources/Vaisala/Vaisala_WXT530_Modbus_M212248EN.pdf) | `c10108fd51cc...` | Archive locale vérifiée |

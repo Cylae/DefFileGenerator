@@ -11,5 +11,5 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **central_New** | `OTH` | `0` | [`OTH_Sineng_central_New_Generic.csv`](./central_New/WebdynSunPM/OTH_Sineng_central_New_Generic.csv) | [`OTH_Sineng_central_New_Generic.ini`](./central_New/WebdynSun/OTH_Sineng_central_New_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **HYBRID** | `INV` | `0` | [`INV_Sineng_HYBRID_Generic.csv`](./HYBRID/WebdynSunPM/INV_Sineng_HYBRID_Generic.csv) | [`INV_Sineng_HYBRID_Generic.ini`](./HYBRID/WebdynSun/INV_Sineng_HYBRID_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **central_New** | `OTH` | `43` | [`OTH_Sineng_central_New_Generic.csv`](./central_New/WebdynSunPM/OTH_Sineng_central_New_Generic.csv) | [`OTH_Sineng_central_New_Generic.ini`](./central_New/WebdynSun/OTH_Sineng_central_New_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **HYBRID** | `INV` | `442` | [`INV_Sineng_HYBRID_Generic.csv`](./HYBRID/WebdynSunPM/INV_Sineng_HYBRID_Generic.csv) | [`INV_Sineng_HYBRID_Generic.ini`](./HYBRID/WebdynSun/INV_Sineng_HYBRID_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

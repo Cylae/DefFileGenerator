@@ -43,3 +43,16 @@ def test_every_manufacturer_has_readme_doc_and_manifest_passes() -> None:
         text = doc.read_text(encoding="utf-8")
         assert "README_DOC.md" in text
         assert "| Catégorie | Registres |" in text
+        data_rows = [ln for ln in text.splitlines() if ln.startswith("| **") and "| `" in ln]
+        assert data_rows, f"Expected definition rows in {doc}"
+        for row in data_rows:
+            cols = [c.strip() for c in row.strip("|").split("|")]
+            reg_str = cols[2].strip("` ")
+            assert reg_str.isdigit() and int(reg_str) > 0, (
+                f"Expected positive register count in {doc}: {row}"
+            )
+
+    catalog_data = json.loads((production_dir / "CATALOG.json").read_text(encoding="utf-8"))
+    by_name = {item["filename"]: item["registers"] for item in catalog_data["items"]}
+    abb_doc = (production_dir / "ABB" / "README_DOC.md").read_text(encoding="utf-8")
+    assert f"`{by_name['INV_ABB_10.5_Generic.csv']}`" in abb_doc

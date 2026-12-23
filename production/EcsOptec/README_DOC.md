@@ -11,4 +11,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **ECS_Generic** | `MET` | `0` | [`MET_EcsOptec_ECS_GENERIC_Generic.csv`](./ECS_Generic/WebdynSunPM/MET_EcsOptec_ECS_GENERIC_Generic.csv) | [`MET_EcsOptec_ECS_GENERIC_Generic.ini`](./ECS_Generic/WebdynSun/MET_EcsOptec_ECS_GENERIC_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **ECS_Generic** | `MET` | `44` | [`MET_EcsOptec_ECS_GENERIC_Generic.csv`](./ECS_Generic/WebdynSunPM/MET_EcsOptec_ECS_GENERIC_Generic.csv) | [`MET_EcsOptec_ECS_GENERIC_Generic.ini`](./ECS_Generic/WebdynSun/MET_EcsOptec_ECS_GENERIC_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

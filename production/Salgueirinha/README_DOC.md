@@ -11,4 +11,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **Modbus_Registers** | `OTH` | `0` | [`OTH_Salgueirinha_Modbus_Registers_Generic.csv`](./Modbus_Registers/WebdynSunPM/OTH_Salgueirinha_Modbus_Registers_Generic.csv) | [`OTH_Salgueirinha_Modbus_Registers_Generic.ini`](./Modbus_Registers/WebdynSun/OTH_Salgueirinha_Modbus_Registers_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **Modbus_Registers** | `OTH` | `1294` | [`OTH_Salgueirinha_Modbus_Registers_Generic.csv`](./Modbus_Registers/WebdynSunPM/OTH_Salgueirinha_Modbus_Registers_Generic.csv) | [`OTH_Salgueirinha_Modbus_Registers_Generic.ini`](./Modbus_Registers/WebdynSun/OTH_Salgueirinha_Modbus_Registers_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

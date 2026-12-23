@@ -11,4 +11,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **SOZ03** | `SEN` | `0` | [`SEN_Trackso_SOZ03_Generic.csv`](./SOZ03/WebdynSunPM/SEN_Trackso_SOZ03_Generic.csv) | [`SEN_Trackso_SOZ03_Generic.ini`](./SOZ03/WebdynSun/SEN_Trackso_SOZ03_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **SOZ03** | `SEN` | `2` | [`SEN_Trackso_SOZ03_Generic.csv`](./SOZ03/WebdynSunPM/SEN_Trackso_SOZ03_Generic.csv) | [`SEN_Trackso_SOZ03_Generic.ini`](./SOZ03/WebdynSun/SEN_Trackso_SOZ03_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

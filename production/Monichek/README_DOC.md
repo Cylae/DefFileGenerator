@@ -11,4 +11,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **CombinerBox** | `OTH` | `0` | [`OTH_Monichek_CombinerBox_Generic.csv`](./CombinerBox/WebdynSunPM/OTH_Monichek_CombinerBox_Generic.csv) | [`OTH_Monichek_CombinerBox_Generic.ini`](./CombinerBox/WebdynSun/OTH_Monichek_CombinerBox_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **CombinerBox** | `OTH` | `524` | [`OTH_Monichek_CombinerBox_Generic.csv`](./CombinerBox/WebdynSunPM/OTH_Monichek_CombinerBox_Generic.csv) | [`OTH_Monichek_CombinerBox_Generic.ini`](./CombinerBox/WebdynSun/OTH_Monichek_CombinerBox_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

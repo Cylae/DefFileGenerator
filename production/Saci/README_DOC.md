@@ -11,4 +11,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **MDL3-MID_M1DL3T-MID** | `MET` | `0` | [`MET_Saci_MDL3-MID_M1DL3T-MID_Generic.csv`](./MDL3-MID_M1DL3T-MID/WebdynSunPM/MET_Saci_MDL3-MID_M1DL3T-MID_Generic.csv) | [`MET_Saci_MDL3-MID_M1DL3T-MID_Generic.ini`](./MDL3-MID_M1DL3T-MID/WebdynSun/MET_Saci_MDL3-MID_M1DL3T-MID_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **MDL3-MID_M1DL3T-MID** | `MET` | `86` | [`MET_Saci_MDL3-MID_M1DL3T-MID_Generic.csv`](./MDL3-MID_M1DL3T-MID/WebdynSunPM/MET_Saci_MDL3-MID_M1DL3T-MID_Generic.csv) | [`MET_Saci_MDL3-MID_M1DL3T-MID_Generic.ini`](./MDL3-MID_M1DL3T-MID/WebdynSun/MET_Saci_MDL3-MID_M1DL3T-MID_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

@@ -11,4 +11,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **Generic** | `OTH` | `0` | [`OTH_Hopewind_Generic_Generic.csv`](./Generic/WebdynSunPM/OTH_Hopewind_Generic_Generic.csv) | [`OTH_Hopewind_Generic_Generic.ini`](./Generic/WebdynSun/OTH_Hopewind_Generic_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **Generic** | `OTH` | `78` | [`OTH_Hopewind_Generic_Generic.csv`](./Generic/WebdynSunPM/OTH_Hopewind_Generic_Generic.csv) | [`OTH_Hopewind_Generic_Generic.ini`](./Generic/WebdynSun/OTH_Hopewind_Generic_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

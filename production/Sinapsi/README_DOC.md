@@ -12,4 +12,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **TCP_Modbus_Server** | `COM` | `0` | [`COM_Sinapsi_TCP_Modbus_Server_Generic.csv`](./TCP_Modbus_Server/WebdynSunPM/COM_Sinapsi_TCP_Modbus_Server_Generic.csv) | [`COM_Sinapsi_TCP_Modbus_Server_Generic.ini`](./TCP_Modbus_Server/WebdynSun/COM_Sinapsi_TCP_Modbus_Server_Generic.ini) | [MOD_05_B_OF_TCP_MODBUS_SERVER_SL_Rev2.pdf](../../sources/Sinapsi/MOD_05_B_OF_TCP_MODBUS_SERVER_SL_Rev2.pdf) | `faf0da906e04...` | Archive locale vérifiée |
+| **TCP_Modbus_Server** | `COM` | `34` | [`COM_Sinapsi_TCP_Modbus_Server_Generic.csv`](./TCP_Modbus_Server/WebdynSunPM/COM_Sinapsi_TCP_Modbus_Server_Generic.csv) | [`COM_Sinapsi_TCP_Modbus_Server_Generic.ini`](./TCP_Modbus_Server/WebdynSun/COM_Sinapsi_TCP_Modbus_Server_Generic.ini) | [MOD_05_B_OF_TCP_MODBUS_SERVER_SL_Rev2.pdf](../../sources/Sinapsi/MOD_05_B_OF_TCP_MODBUS_SERVER_SL_Rev2.pdf) | `faf0da906e04...` | Archive locale vérifiée |

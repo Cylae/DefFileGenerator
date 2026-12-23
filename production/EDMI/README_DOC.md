@@ -11,4 +11,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **Mk6** | `MET` | `0` | [`MET_EDMI_Mk6_Generic.csv`](./Mk6/WebdynSunPM/MET_EDMI_Mk6_Generic.csv) | [`MET_EDMI_Mk6_Generic.ini`](./Mk6/WebdynSun/MET_EDMI_Mk6_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **Mk6** | `MET` | `118` | [`MET_EDMI_Mk6_Generic.csv`](./Mk6/WebdynSunPM/MET_EDMI_Mk6_Generic.csv) | [`MET_EDMI_Mk6_Generic.ini`](./Mk6/WebdynSun/MET_EDMI_Mk6_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

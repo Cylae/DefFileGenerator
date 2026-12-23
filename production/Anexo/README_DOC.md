@@ -11,4 +11,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **METER** | `MET` | `0` | [`MET_Anexo_METER_Generic.csv`](./METER/WebdynSunPM/MET_Anexo_METER_Generic.csv) | [`MET_Anexo_METER_Generic.ini`](./METER/WebdynSun/MET_Anexo_METER_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **METER** | `MET` | `14` | [`MET_Anexo_METER_Generic.csv`](./METER/WebdynSunPM/MET_Anexo_METER_Generic.csv) | [`MET_Anexo_METER_Generic.ini`](./METER/WebdynSun/MET_Anexo_METER_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

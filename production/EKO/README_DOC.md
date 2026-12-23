@@ -11,5 +11,5 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **MS40** | `SEN` | `0` | [`SEN_EKO_MS40_Generic.csv`](./MS40/WebdynSunPM/SEN_EKO_MS40_Generic.csv) | [`SEN_EKO_MS40_Generic.ini`](./MS40/WebdynSun/SEN_EKO_MS40_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
-| **MS80** | `SEN` | `0` | [`SEN_EKO_MS80_Generic.csv`](./MS80/WebdynSunPM/SEN_EKO_MS80_Generic.csv) | [`SEN_EKO_MS80_Generic.ini`](./MS80/WebdynSun/SEN_EKO_MS80_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **MS40** | `SEN` | `56` | [`SEN_EKO_MS40_Generic.csv`](./MS40/WebdynSunPM/SEN_EKO_MS40_Generic.csv) | [`SEN_EKO_MS40_Generic.ini`](./MS40/WebdynSun/SEN_EKO_MS40_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **MS80** | `SEN` | `40` | [`SEN_EKO_MS80_Generic.csv`](./MS80/WebdynSunPM/SEN_EKO_MS80_Generic.csv) | [`SEN_EKO_MS80_Generic.ini`](./MS80/WebdynSun/SEN_EKO_MS80_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

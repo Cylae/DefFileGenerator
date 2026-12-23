@@ -11,4 +11,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **6224** | `OTH` | `0` | [`OTH_Advantech_6224_Generic.csv`](./6224/WebdynSunPM/OTH_Advantech_6224_Generic.csv) | [`OTH_Advantech_6224_Generic.ini`](./6224/WebdynSun/OTH_Advantech_6224_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **6224** | `OTH` | `36` | [`OTH_Advantech_6224_Generic.csv`](./6224/WebdynSunPM/OTH_Advantech_6224_Generic.csv) | [`OTH_Advantech_6224_Generic.ini`](./6224/WebdynSun/OTH_Advantech_6224_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

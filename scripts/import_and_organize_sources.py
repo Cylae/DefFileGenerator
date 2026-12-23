@@ -1227,20 +1227,24 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 
     # 4. Generate per-manufacturer README_DOC.md in sources/<Manufacturer>/ and production/<Manufacturer>/
     doc_by_rel = {d["relative_path"]: d for d in documents}
-    doc_by_mfg_name = {
-        (d["manufacturer"].lower(), d["filename"].lower()): d for d in documents
-    }
+    doc_by_mfg_name = {(d["manufacturer"].lower(), d["filename"].lower()): d for d in documents}
+    catalog_meta_by_path: dict[str, tuple[str, int]] = {}
     catalog_meta_by_csv: dict[str, tuple[str, int]] = {}
     catalog_json_path = PRODUCTION_DIR / "CATALOG.json"
     if catalog_json_path.is_file():
         try:
             cat_payload = json.loads(catalog_json_path.read_text(encoding="utf-8"))
-            for item in cat_payload.get("entries") or []:
-                if isinstance(item, dict) and item.get("file"):
-                    catalog_meta_by_csv[str(item["file"])] = (
-                        str(item.get("category") or "OTH"),
-                        int(item.get("register_count") or 0),
-                    )
+            for item in cat_payload.get("items") or []:
+                if not isinstance(item, dict):
+                    continue
+                meta = (
+                    str(item.get("prefix") or "OTH"),
+                    int(item.get("registers") or 0),
+                )
+                if item.get("path"):
+                    catalog_meta_by_path[str(item["path"])] = meta
+                if item.get("filename"):
+                    catalog_meta_by_csv[str(item["filename"])] = meta
         except (OSError, json.JSONDecodeError, ValueError):
             pass
 
@@ -1255,10 +1259,14 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
         proto_info = docs[0].get("protocol_details") or {} if docs else {}
 
         spec_docs = [
-            d for d in docs if d.get("document_role", "primary_spec") in {"primary_spec", "sunspec_pics"}
+            d
+            for d in docs
+            if d.get("document_role", "primary_spec") in {"primary_spec", "sunspec_pics"}
         ]
         supporting_docs = [
-            d for d in docs if d.get("document_role", "primary_spec") not in {"primary_spec", "sunspec_pics"}
+            d
+            for d in docs
+            if d.get("document_role", "primary_spec") not in {"primary_spec", "sunspec_pics"}
         ]
 
         src_readme = [
@@ -1289,7 +1297,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
         )
 
         reverse_rows: list[tuple[str, str, str, str]] = []
-        for d in (spec_docs or docs):
+        for d in spec_docs or docs:
             doc_id = d["document_id"]
             fn = d["filename"]
             rpath = d["relative_path"]
@@ -1393,7 +1401,11 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
         )
 
         for rdir in range_dirs:
-            r_csvs = sorted((rdir / "WebdynSunPM").glob("*.csv")) if (rdir / "WebdynSunPM").is_dir() else []
+            r_csvs = (
+                sorted((rdir / "WebdynSunPM").glob("*.csv"))
+                if (rdir / "WebdynSunPM").is_dir()
+                else []
+            )
             v_file = rdir / "VERSIONS.json"
             v_sources: list[dict[str, str]] = []
             if v_file.is_file():
@@ -1407,24 +1419,48 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
                         if d_match:
                             v_sources.append(d_match)
                         else:
-                            v_sources.append({"relative_path": s_item, "filename": Path(s_item).name, "sha256": ""})
+                            v_sources.append(
+                                {
+                                    "relative_path": s_item,
+                                    "filename": Path(s_item).name,
+                                    "sha256": "",
+                                }
+                            )
                     elif isinstance(s_item, dict):
                         s_rel = str(s_item.get("relative_path") or s_item.get("path") or "")
                         s_name = str(s_item.get("filename") or (Path(s_rel).name if s_rel else ""))
                         s_sha = str(s_item.get("sha256") or "")
-                        d_match = doc_by_rel.get(s_rel) or doc_by_mfg_name.get((mfg.lower(), s_name.lower()))
+                        d_match = doc_by_rel.get(s_rel) or doc_by_mfg_name.get(
+                            (mfg.lower(), s_name.lower())
+                        )
                         if d_match:
                             v_sources.append(d_match)
                         elif s_name:
-                            v_sources.append({"relative_path": s_rel, "filename": s_name, "sha256": s_sha})
+                            v_sources.append(
+                                {"relative_path": s_rel, "filename": s_name, "sha256": s_sha}
+                            )
 
             for csv_p in r_csvs:
                 ini_p = rdir / "WebdynSun" / f"{csv_p.stem}.ini"
+                rel_prod_csv = csv_p.relative_to(PRODUCTION_DIR).as_posix()
                 csv_rel = f"./{_safe_md_url(csv_p.relative_to(prod_mfg_dir).as_posix())}"
                 csv_cell = f"[`{csv_p.name}`]({csv_rel})"
-                cat_label, reg_count = catalog_meta_by_csv.get(
-                    csv_p.name, (csv_p.name.split("_", 1)[0], 0)
+                cat_label, reg_count = catalog_meta_by_path.get(
+                    rel_prod_csv,
+                    catalog_meta_by_csv.get(csv_p.name, (csv_p.name.split("_", 1)[0], 0)),
                 )
+                if reg_count <= 0:
+                    reg_count = max(
+                        0,
+                        sum(
+                            1
+                            for ln in csv_p.read_text(
+                                encoding="utf-8", errors="replace"
+                            ).splitlines()
+                            if ln.strip()
+                        )
+                        - 1,
+                    )
                 if ini_p.is_file():
                     ini_rel = f"./{_safe_md_url(ini_p.relative_to(prod_mfg_dir).as_posix())}"
                     ini_cell = f"[`{ini_p.name}`]({ini_rel})"

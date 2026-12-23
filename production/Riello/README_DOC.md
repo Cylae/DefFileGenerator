@@ -11,4 +11,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **AROS** | `OTH` | `0` | [`OTH_Riello_AROS_Generic.csv`](./AROS/WebdynSunPM/OTH_Riello_AROS_Generic.csv) | [`OTH_Riello_AROS_Generic.ini`](./AROS/WebdynSun/OTH_Riello_AROS_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **AROS** | `OTH` | `48` | [`OTH_Riello_AROS_Generic.csv`](./AROS/WebdynSunPM/OTH_Riello_AROS_Generic.csv) | [`OTH_Riello_AROS_Generic.ini`](./AROS/WebdynSun/OTH_Riello_AROS_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

@@ -11,4 +11,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **S_REGELTECHNIK** | `SEN` | `0` | [`SEN_SRegeltechnik_S_REGELTECHNIK_Generic.csv`](./S_REGELTECHNIK/WebdynSunPM/SEN_SRegeltechnik_S_REGELTECHNIK_Generic.csv) | [`SEN_SRegeltechnik_S_REGELTECHNIK_Generic.ini`](./S_REGELTECHNIK/WebdynSun/SEN_SRegeltechnik_S_REGELTECHNIK_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **S_REGELTECHNIK** | `SEN` | `8` | [`SEN_SRegeltechnik_S_REGELTECHNIK_Generic.csv`](./S_REGELTECHNIK/WebdynSunPM/SEN_SRegeltechnik_S_REGELTECHNIK_Generic.csv) | [`SEN_SRegeltechnik_S_REGELTECHNIK_Generic.ini`](./S_REGELTECHNIK/WebdynSun/SEN_SRegeltechnik_S_REGELTECHNIK_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |

@@ -12,4 +12,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **DTSD1352** | `MET` | `0` | [`MET_Acrel_DTSD1352_Generic.csv`](./DTSD1352/WebdynSunPM/MET_Acrel_DTSD1352_Generic.csv) | [`MET_Acrel_DTSD1352_Generic.ini`](./DTSD1352/WebdynSun/MET_Acrel_DTSD1352_Generic.ini) | [DTSD1352-Manual.pdf](../../sources/Acrel/DTSD1352-Manual.pdf) | `c625318b4b99...` | Archive locale vérifiée |
+| **DTSD1352** | `MET` | `257` | [`MET_Acrel_DTSD1352_Generic.csv`](./DTSD1352/WebdynSunPM/MET_Acrel_DTSD1352_Generic.csv) | [`MET_Acrel_DTSD1352_Generic.ini`](./DTSD1352/WebdynSun/MET_Acrel_DTSD1352_Generic.ini) | [DTSD1352-Manual.pdf](../../sources/Acrel/DTSD1352-Manual.pdf) | `c625318b4b99...` | Archive locale vérifiée |

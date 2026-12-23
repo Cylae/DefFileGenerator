@@ -12,4 +12,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **RPS450TL** | `INV` | `0` | [`INV_Vectron_RPS450TL_Generic.csv`](./RPS450TL/WebdynSunPM/INV_Vectron_RPS450TL_Generic.csv) | [`INV_Vectron_RPS450TL_Generic.ini`](./RPS450TL/WebdynSun/INV_Vectron_RPS450TL_Generic.ini) | [Modbus_Vectron.csv](../../sources/Vectron/Modbus_Vectron.csv) | `1c13f044f609...` | Archive locale vérifiée |
+| **RPS450TL** | `INV` | `83` | [`INV_Vectron_RPS450TL_Generic.csv`](./RPS450TL/WebdynSunPM/INV_Vectron_RPS450TL_Generic.csv) | [`INV_Vectron_RPS450TL_Generic.ini`](./RPS450TL/WebdynSun/INV_Vectron_RPS450TL_Generic.ini) | [Modbus_Vectron.csv](../../sources/Vectron/Modbus_Vectron.csv) | `1c13f044f609...` | Archive locale vérifiée |

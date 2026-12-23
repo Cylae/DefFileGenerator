@@ -11,4 +11,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
-| **50_40** | `INV` | `0` | [`INV_Hitachi_50_40_Generic.csv`](./50_40/WebdynSunPM/INV_Hitachi_50_40_Generic.csv) | [`INV_Hitachi_50_40_Generic.ini`](./50_40/WebdynSun/INV_Hitachi_50_40_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **50_40** | `INV` | `220` | [`INV_Hitachi_50_40_Generic.csv`](./50_40/WebdynSunPM/INV_Hitachi_50_40_Generic.csv) | [`INV_Hitachi_50_40_Generic.ini`](./50_40/WebdynSun/INV_Hitachi_50_40_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
