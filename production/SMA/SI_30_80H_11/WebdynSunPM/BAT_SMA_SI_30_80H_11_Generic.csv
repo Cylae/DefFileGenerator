@@ -1,0 +1,298 @@
+Modbus;Battery;SMA;SI_30_80H_11;;;;;;;
+1;3;30051;U32;;Device class;;1;0;;0
+2;3;30053;U32;;Device type;;1;0;;0
+3;3;30057;U32;;Serial number;;1;0;;0
+4;3;30059;U32;;Software package;;1;0;;0
+5;3;30197;U32;;Current event number;;1;0;;0
+6;3;30199;U32;;Waiting time until feed-in;;1;0;s;0
+7;3;30201;U32;;Condition;;1;0;;0
+8;3;30211;U32;;Recommended action;;1;0;;0
+9;3;30213;U32;;Message;;1;0;;0
+10;3;30215;U32;;Fault correction measure;;1;0;;0
+11;3;30559;U32;;Number of events for user;;1;0;;0
+12;3;30561;U32;;Number of events for installer;;1;0;;0
+13;3;30563;U32;;Number of events for service;;1;0;;0
+14;3;30565;U32;;Number of generator starts;;1;0;;0
+15;3;30567;U32;;Amp hours counter for battery charge;;1;0;Ah;0
+16;3;30569;U32;;Amp hours counter for battery discharge;;1;0;Ah;0
+17;3;30571;U32;;Meter reading consumption meter;;1;0;Wh;0
+18;3;30577;U32;;Energy consumed from grid (today);;1;0;Wh;0
+19;3;30579;U32;;Energy fed into grid (today);;1;0;Wh;0
+20;3;30581;U32;;Grid reference counter reading;;1;0;Wh;0
+21;3;30583;U32;;Grid feed-in counter reading;;1;0;Wh;0
+22;3;30585;U32;;Power outage;;1;0;s;0
+23;3;30587;U32;;PV generation counter reading;;1;0;Wh;0
+24;3;30589;U32;;Rise in self-consumption;;1;0;Wh;0
+25;3;30591;U32;;Rise in self-consumption today;;1;0;Wh;0
+26;3;30593;U32;;Energy consumed internally;;1;0;Wh;0
+27;3;30595;U32;;Absorbed energy;;1;0;Wh;0
+28;3;30597;U32;;Released energy;;1;0;Wh;0
+29;3;30599;U32;;Number of grid connections;;1;0;;0
+30;3;30775;I32;;Power;;1;0;W;0
+31;3;30777;I32;;Power L1;;1;0;W;0
+32;3;30779;I32;;Power L2;;1;0;W;0
+33;3;30781;I32;;Power L3;;1;0;W;0
+34;3;30783;U32;;Grid voltage phase L1;;0.01;0;V;0
+35;3;30785;U32;;Grid voltage phase L2;;0.01;0;V;0
+36;3;30787;U32;;Grid voltage phase L3;;0.01;0;V;0
+37;3;30797;U32;;Grid current phase L1;;0.001;0;A;0
+38;3;30799;U32;;Grid current phase L2;;0.001;0;A;0
+39;3;30801;U32;;Grid current phase L3;;0.001;0;A;0
+40;3;30803;U32;;Grid frequency;;0.01;0;Hz;0
+41;3;30805;I32;;Reactive power;;1;0;VAr;0
+42;3;30807;I32;;Reactive power L1;;1;0;VAr;0
+43;3;30809;I32;;Reactive power L2;;1;0;VAr;0
+44;3;30811;I32;;Reactive power L3;;1;0;VAr;0
+45;3;30825;U32;;Operating mode of stat.V stab., stat.V stab. config.;;1;0;;0
+46;3;30831;I32;;cosPhi setpoint, cosPhi config., direct specif.;;0.01;0;;0
+47;3;30833;U32;;cosPhi excit.type, cosPhi config., direct spec.;;1;0;;0
+48;3;30835;U32;;Operating mode of feed-in management;;1;0;;0
+49;3;30843;I32;;Battery current;;0.001;0;A;0
+50;3;30845;U32;;Current battery state of charge;;1;0;%;0
+51;3;30847;U32;;Current battery capacity;;1;0;%;0
+52;3;30849;I32;;Battery temperature;;0.1;0;degC;0
+53;3;30851;U32;;Battery voltage;;0.01;0;V;0
+54;3;30853;U32;;Active battery charging mode;;1;0;;0
+55;3;30855;U32;;Current battery charging set voltage;;0.01;0;V;0
+56;3;30857;I32;;Number of battery charge throughputs;;1;0;;0
+57;3;30859;U32;;Battery maint. state of charge;;1;0;;0
+58;3;30861;I32;;Load power;;1;0;W;0
+59;3;30865;I32;;Power grid reference;;1;0;W;0
+60;3;30867;I32;;Power grid feed-in;;1;0;W;0
+61;3;30869;I32;;PV power generated;;1;0;W;0
+62;3;30871;U32;;Current self-consumption;;1;0;W;0
+63;3;30873;I32;;Current rise in self-consumption;;1;0;W;0
+64;3;30875;U32;;Multifunction relay status;;1;0;;0
+65;3;30877;U32;;Power supply status;;1;0;;0
+66;3;30879;U32;;Reason for generator request;;1;0;;0
+67;3;30881;U32;;PV mains connection;;1;0;;0
+68;3;30883;U32;;Status of utility grid;;1;0;;0
+69;3;30885;U32;;Output external power connection;;1;0;W;0
+70;3;30887;U32;;Output external power connection phase A;;1;0;W;0
+71;3;30889;U32;;Output external power connection phase B;;1;0;W;0
+72;3;30891;U32;;Output external power connection phase C;;1;0;W;0
+73;3;30893;U32;;Reactive power external power connection;;1;0;VAr;0
+74;3;30895;U32;;Reactive power external power connection phase A;;1;0;VAr;0
+75;3;30897;U32;;Reactive power external power connection phase B;;1;0;VAr;0
+76;3;30899;U32;;Reactive power external power connection phase C;;1;0;VAr;0
+77;3;30901;U32;;Grid frequency of external power connection;;0.01;0;Hz;0
+78;3;30903;U32;;Voltage external power connection phase A;;0.01;0;V;0
+79;3;30905;U32;;Voltage external power connection phase B;;0.01;0;V;0
+80;3;30907;U32;;Voltage external power connection phase C;;0.01;0;V;0
+81;3;30909;I32;;Electricity external power connection phase A;;0.001;0;A;0
+82;3;30911;I32;;Electricity external power connection phase B;;0.001;0;A;0
+83;3;30913;I32;;Electricity external power connection phase C;;0.001;0;A;0
+84;3;30915;U32;;Power supply status_30915;;1;0;;0
+85;3;30917;U32;;Generator status;;1;0;;0
+86;3;30925;U32;;Connection speed of SMACOM A;;1;0;;0
+87;3;30927;U32;;Duplex mode of SMACOM A;;1;0;;0
+88;3;30929;U32;;Speedwire connection status of SMACOM A;;1;0;;0
+89;3;30977;I32;;Grid current phase L1_30977;;0.001;0;A;0
+90;3;30979;I32;;Grid current phase L2_30979;;0.001;0;A;0
+91;3;30981;I32;;Grid current phase L3_30981;;0.001;0;A;0
+92;3;30983;U32;;Output of photovoltaics;;1;0;W;0
+93;3;30985;I32;;Total current external network connection;;0.001;0;A;0
+94;3;30987;U32;;Fault battery state of charge;;0.1;0;%;0
+95;3;30989;U32;;Maximum battery current in charge direction;;0.001;0;A;0
+96;3;30991;U32;;Maximum battery current in discharge direction;;0.001;0;A;0
+97;3;30993;U32;;Charge factor: ratio of battery charge/discharge;;0.001;0;;0
+98;3;30995;U32;;Operating time of battery statistics counter;;1;0;s;0
+99;3;30997;I32;;Lowest measured battery temperature;;0.1;0;degC;0
+100;3;30999;I32;;Highest measured battery temperature;;0.1;0;degC;0
+101;3;31001;U32;;Max. occurred battery voltage;;0.01;0;V;0
+102;3;31003;U32;;Remaining time until full charge;;1;0;s;0
+103;3;31005;U32;;Remaining time until equalization charge;;1;0;s;0
+104;3;31007;U32;;Remaining absorption time;;1;0;s;0
+105;3;31009;U32;;Lower discharge limit for private consumption range;;1;0;%;0
+106;3;31011;U32;;Total output current of solar charger;;0.001;0;A;0
+107;3;31013;U32;;Remaining min. operating time of generator;;1;0;s;0
+108;3;31015;U32;;Operating status Master (Phase L1);;1;0;;0
+109;3;31053;U32;;Operating status Slave1 (Phase L2);;1;0;;0
+110;3;31055;U32;;Operating status Slave2 (Phase L3);;1;0;;0
+111;3;31057;U32;;Status battery application area;;1;0;;0
+112;3;31059;U32;;Absorption phase active;;1;0;;0
+113;3;31061;U32;;Control of battery charging via communication available;;1;0;;0
+114;3;31063;U32;;Total energy of photovoltaics;;1;0;kWh;0
+115;3;31065;U32;;Total energy of photovoltaics current day;;1;0;Wh;0
+116;3;31067;U32;;Number of battery equalization charges;;1;0;kWh;0
+117;3;31069;U32;;Number of battery full charges;;1;0;;0
+118;3;31071;U32;;Relative battery discharge since last full charge;;1;0;%;0
+119;3;31073;U32;;Relative battery discharge since last equalization charge;;1;0;%;0
+120;3;31075;U32;;Operating time energy count;;1;0;s;0
+121;3;31077;U32;;Photovoltaic energy in solar charger [1];;1;0;Wh;0
+122;3;34657;U32;;Status digital input;;1;0;;0
+123;3;35377;U64;;Number of events for user_35377;;1;0;;0
+124;3;35381;U64;;Number of events for installer_35381;;1;0;;0
+125;3;35385;U64;;Number of events for service_35385;;1;0;;0
+126;3;40031;U32;;Rated battery capacity;;1;0;Ah;0
+127;3;40033;U32;;Max. battery temperature;;0.1;0;degC;0
+128;3;40035;U32;;Battery type;;1;0;;0
+129;3;40037;U32;;Rated battery voltage;;1;0;V;0
+130;3;40039;U32;;Battery boost charge time;;1;0;min;0
+131;3;40041;U32;;Battery equalization charge time;;1;0;h;0
+132;3;40043;U32;;Battery full charge time;;1;0;h;0
+133;3;40045;U32;;Max. battery charging current;;0.001;0;A;0
+134;3;40047;U32;;Rated generator current;;0.001;0;A;0
+135;3;40049;U32;;Automatic generator start;;1;0;;0
+136;3;40055;U32;;Manual generator control;;1;0;;0
+137;3;40057;U32;;Generator request via power on;;1;0;;0
+138;3;40059;U32;;Generator shutdown load limit;;1;0;W;0
+139;3;40061;U32;;Generator startup load limit;;1;0;W;0
+140;3;40063;U32;;Firmware version of the main processor;;1;0;;0
+141;3;40065;U32;;Firmware version of the logic component;;1;0;;0
+142;3;40067;U32;;Serial number_40067;;1;0;;0
+143;3;40071;U32;;Grid creating generator;;1;0;;0
+144;3;40075;U32;;Rise in self-consumption switched on;;1;0;;0
+145;3;40077;U32;;Initiate device restart;;1;0;;0
+146;3;40085;U32;;Cell charge nominal voltage for boost charge;;0.01;0;V;0
+147;3;40087;U32;;Cell charge nominal voltage for full charging;;0.01;0;V;0
+148;3;40089;U32;;Cell charge nominal voltage for equalization charge;;0.01;0;V;0
+149;3;40091;U32;;Cell charge nominal voltage for float charge;;0.01;0;V;0
+150;3;40093;U32;;Voltage monitoring upper minimum threshold;;0.01;0;V;0
+151;3;40095;U32;;Voltage monitoring upper maximum threshold;;0.01;0;V;0
+152;3;40097;U32;;Voltage monitoring hysteresis minimum threshold;;0.01;0;V;0
+153;3;40099;U32;;Voltage monitoring hysteresis maximum threshold;;0.01;0;V;0
+154;3;40101;U32;;Frequency monitoring lower minimum threshold;;0.01;0;Hz;0
+155;3;40103;U32;;Frequency monitoring upper maximum threshold;;0.01;0;Hz;0
+156;3;40105;U32;;Frequency monitoring hysteresis minimum threshold;;0.01;0;Hz;0
+157;3;40107;U32;;Frequency monitoring hysteresis maximum threshold;;0.01;0;Hz;0
+158;3;40111;U32;;Voltage monit. gener. lower minimum threshold;;0.01;0;V;0
+159;3;40113;U32;;Voltage monit. gener. upper maximum threshold;;0.01;0;V;0
+160;3;40119;U32;;Frequency monit. generator lower minimum threshold;;0.01;0;Hz;0
+161;3;40121;U32;;Frequency monit. generator without max. threshold;;0.01;0;Hz;0
+162;3;40127;U32;;Voltage monitoring generator maximum reverse power;;1;0;W;0
+163;3;40129;U32;;Volt. monit. gener. max. reverse power trip. time;;1;0;s;0
+164;3;40135;U32;;Nominal frequency;;0.01;0;Hz;0
+165;3;40137;U32;;Acknowledge generator errors;;1;0;;0
+166;3;40157;U32;;Automatic speedwire configureation switched on;;1;0;;0
+167;3;40187;U32;;Battery nominal capacity;;1;0;Wh;0
+168;3;40189;U32;;Batt. manuf's max. charge capac.;;1;0;W;0
+169;3;40191;U32;;Batt. manuf's max. disch. capac.;;1;0;W;0
+170;3;40200;U32;;Operating mode of stat.V stab., stat.V stab. config._40200;;1;0;;0
+171;3;40206;I32;;cosPhi setpoint, cosPhi config., direct specif._40206;;0.01;0;;0
+172;3;40208;U32;;cosPhi excit.type, cosPhi config., direct spec._40208;;1;0;;0
+173;3;40210;U32;;Operating mode of feed-in management_40210;;1;0;;0
+174;3;40216;U32;;Operating mode of active power reduction in case of overfrequenc;;1;0;;0
+175;3;40218;U32;;Difference between starting frequency and grid frequency, linear;;0.01;0;Hz;0
+176;3;40220;U32;;Difference between reset frequency and grid frequency, linear in;;0.01;0;Hz;0
+177;3;40222;U32;;cosPhi at start point, cosPhi(P) char. config.;;0.01;0;;0
+178;3;40224;U32;;Excit. type at start point, cosPhi(P) char. conf.;;1;0;;0
+179;3;40226;U32;;cosPhi at end point, cosPhi(P) char. config.;;0.01;0;;0
+180;3;40228;U32;;Excit. type at end point, cosPhi(P) char. config.;;1;0;;0
+181;3;40230;U32;;Act. power at start point, cosPhi(P) char. config.;;1;0;%;0
+182;3;40232;U32;;Act. power at end point, cosPhi(P) char. config.;;1;0;%;0
+183;3;40238;U32;;Active power gradient, linear instantaneous power gradient confi;;1;0;%;0
+184;3;40521;U32;;Network request via power switched on;;1;0;;0
+185;3;40523;U32;;Network request switch-on power limit;;1;0;W;0
+186;3;40525;U32;;Network request switch-off power limit;;1;0;W;0
+187;3;40527;U32;;Manual control of network connection;;1;0;;0
+188;3;40529;U32;;Network request via charge type;;1;0;;0
+189;3;40531;U32;;Type of AC subdistribution;;1;0;;0
+190;3;40533;U32;;Manual equalization charge;;1;0;;0
+191;3;40535;U32;;Generator request;;1;0;;0
+192;3;40537;U32;;Limit battery state of charge generator start in time range;;1;0;%;0
+193;3;40539;U32;;Limit battery state of charge gen. shutdown in time range;;1;0;%;0
+194;3;40541;U32;;Start time additional time range generator request;;1;0;;0
+195;3;40543;U32;;Start time range for generator request;;1;0;;0
+196;3;40545;U32;;Limit battery state of charge generator stop in add time range;;1;0;%;0
+197;3;40547;U32;;Limit battery state of charge generator start in add time range;;1;0;%;0
+198;3;40549;U32;;Time-controlled generator operation;;1;0;;0
+199;3;40551;U32;;Start time for time-controlled generator op.;;1;0;;0
+200;3;40553;U32;;Operating time for time-controlled generator op.;;1;0;s;0
+201;3;40555;U32;;Repeat cycle of time-controlled generator op.;;1;0;;0
+202;3;40557;U32;;Generator request with set charge type;;1;0;;0
+203;3;40559;U32;;Reaction to digital input of generator request;;1;0;;0
+204;3;40561;U32;;Average time for generator request via power;;1;0;s;0
+205;3;40563;U32;;Average operating time of generator;;1;0;s;0
+206;3;40565;U32;;Average idle period of generator;;1;0;s;0
+207;3;40567;U32;;Cooling down time of generator;;1;0;s;0
+208;3;40569;U32;;Idle period after generator fault;;1;0;s;0
+209;3;40571;U32;;Warm-up time of generator;;1;0;s;0
+210;3;40573;U32;;Generator nominal frequency;;0.01;0;Hz;0
+211;3;40575;U32;;Operating mode of multifunction relay [1];;1;0;;0
+212;3;40587;U32;;Slave 1: Operating mode of multifunction relay [1];;1;0;;0
+213;3;40599;U32;;Slave 2: Operating mode of multifunction relay [1];;1;0;;0
+214;3;40611;U32;;Repeat cycle time of relay control for timer [1];;1;0;;0
+215;3;40615;U32;;Duration for which multifunction relay is activated for timer [1;;1;0;s;0
+216;3;40619;U32;;Start date of relay control for timer [1];;1;0;;0
+217;3;40623;U32;;Time-controlled inverter operation;;1;0;;0
+218;3;40625;U32;;Start date for time-controlled inverter operation;;1;0;;0
+219;3;40627;U32;;Operating time for time-controlled inverter op.;;1;0;s;0
+220;3;40629;U32;;Repeat cycle for time-controlled inverter op.;;1;0;;0
+221;3;40647;U32;;Automatic updates activated;;1;0;;0
+222;3;40649;U32;;Time of the automatic update;;1;0;;0
+223;3;40651;U32;;Conn. point of counter on measuring interface 1;;1;0;;0
+224;3;40653;U32;;Conn. point of counter on measuring interface 2;;1;0;;0
+225;3;40657;U32;;Serial number of the counter on meas. interface 1;;1;0;;0
+226;3;40659;U32;;Serial number of the counter on meas. interface 2;;1;0;;0
+227;3;40663;U32;;Grid Guard version;;1;0;;0
+228;3;40665;U32;;Memory card status;;1;0;;0
+229;3;40667;U32;;Update version of the main processor;;1;0;;0
+230;3;40669;U32;;Start feed-in PV;;1;0;;0
+231;3;40671;U32;;Stop feed-in PV;;1;0;;0
+232;3;40673;U32;;Cut-off time until connection to external network;;1;0;s;0
+233;3;40675;U32;;Automatic frequency regulation;;1;0;;0
+234;3;40677;U32;;Maximum current from public grid;;0.001;0;A;0
+235;3;40679;U32;;Power feedback to public grid allowed;;1;0;;0
+236;3;40681;U32;;Network request via battery state of charge switched on;;1;0;;0
+237;3;40683;U32;;Lmt battery state of charge for connection to grid;;1;0;%;0
+238;3;40685;U32;;Lmt battery state of charge for disconnection from grid;;1;0;%;0
+239;3;40687;U32;;Start time additional time range grid request;;1;0;;0
+240;3;40689;U32;;Start interval for network request;;1;0;;0
+241;3;40691;U32;;Limit battery state of charge for connect to grid in add time ra;;1;0;%;0
+242;3;40693;U32;;Limit battery state of charge for disconnect from grid in add ti;;1;0;%;0
+243;3;40695;U32;;Energy saving mode switched on;;1;0;;0
+244;3;40697;U32;;Maximum network reverse power;;1;0;W;0
+245;3;40699;U32;;Maximum network reverse power tripping time;;1;0;s;0
+246;3;40701;U32;;Time until change-over to energy saving mode;;1;0;s;0
+247;3;40703;U32;;Maximum duration of energy saving mode;;1;0;s;0
+248;3;40705;U32;;Upper state of charge for reactivating feed-in;;1;0;%;0
+249;3;40707;U32;;Lower state of charge for locking feed-in;;1;0;%;0
+250;3;40709;U32;;Start time of battery protection mode level;;1;0;;0
+251;3;40711;U32;;End time of battery protection mode level;;1;0;;0
+252;3;40713;U32;;Battery state of charge for protection mode;;0.1;0;%;0
+253;3;40715;I32;;Battery switch-on limit after overtemp. shutdown;;0.1;0;degC;0
+254;3;40717;U32;;Output resistance of battery connection;;0.001;0;Ohms;0
+255;3;40719;U32;;Lower lmt deep disch. protect area prior shutdown;;1;0;%;0
+256;3;40721;U32;;Minimum width of deep discharge protection area;;1;0;%;0
+257;3;40723;U32;;Minimum width of backup power area;;1;0;%;0
+258;3;40725;U32;;Area width for conserving battery state of charge;;1;0;%;0
+259;3;40727;U32;;Minimum width of own consumption area;;1;0;%;0
+260;3;40729;U32;;Most productive month for battery usage range;;1;0;;0
+261;3;40731;U32;;Season operation active;;1;0;;0
+262;3;40733;U32;;Voltage setpoint with deactivated battery mgmt;;0.01;0;V;0
+263;3;40735;U32;;Cycle time full charge;;1;0;s;0
+264;3;40737;U32;;Cycle time equalization charge;;1;0;s;0
+265;3;40739;I32;;Battery temperature compensation;;0.001;0;V/degC;0
+266;3;40741;U32;;Automatic equalization charge;;1;0;;0
+267;3;40743;U32;;Type of additional DC sources;;1;0;;0
+268;3;40745;U32;;Limitation type of generator current;;1;0;;0
+269;3;40747;U32;;Sensitivity of generator failure detection;;1;0;;0
+270;3;40749;U32;;Status digital input_40749;;1;0;;0
+271;3;40751;U32;;Inverter nominal voltage;;1;0;V;0
+272;3;40753;U32;;Inverter nominal frequency;;1;0;Hz;0
+273;3;40755;U32;;Maximum AC battery charge current;;0.001;0;A;0
+274;3;40757;U32;;Lmt value battery state of charge for start load shedding 1;;1;0;%;0
+275;3;40759;U32;;Lmt value battery state of charge for stop load shedding 1;;1;0;%;0
+276;3;40761;U32;;Start time additional time range load shedding 1;;1;0;;0
+277;3;40763;U32;;Time load shedding 1;;1;0;;0
+278;3;40765;U32;;Limit battery state of charge for start load shedding 1 in add t;;1;0;%;0
+279;3;40767;U32;;Limit battery state of charge for stop load shedding 1 in add ti;;1;0;%;0
+280;3;40769;U32;;Lmt value battery state of charge for start load shedding 2;;1;0;%;0
+281;3;40771;U32;;Lmt value battery state of charge for stop load shedding 2;;1;0;%;0
+282;3;40773;U32;;Start time additional time range load shedding 2;;1;0;;0
+283;3;40775;U32;;Time load shedding 2;;1;0;;0
+284;3;40777;U32;;Limit battery state of charge for start load shedding 2 in add t;;1;0;%;0
+285;3;40779;U32;;Limit battery state of charge for stop load shedding 2 in add ti;;1;0;%;0
+286;3;40781;I32;;Temp lmt for multifunct. relay with batt comp fan;;0.1;0;degC;0
+287;3;40783;U32;;Serial no. Slave1 (Phase L2);;1;0;;0
+288;3;40785;U32;;Serial no. Slave2 (Phase L3);;1;0;;0
+289;3;40787;U32;;Cluster behaviour when a device fails;;1;0;;0
+290;3;40789;U32;;Communication version;;1;0;;0
+291;3;40791;U32;;Timeout for communication fault indication;;1;0;s;0
+292;3;40811;U32;;Update version of the logic component;;1;0;;0
+293;3;40819;U32;;Firmware version of protocol converter;;1;0;;0
+294;3;40821;U32;;Hardware version of protocol converter;;1;0;;0
+295;3;40827;U32;;Serial number of the protocol converter;;1;0;;0
+296;3;40829;U32;;SUSyID of protocol converter;;1;0;;0
+297;3;43090;U32;;Login with Grid Guard-Code;;1;0;;0

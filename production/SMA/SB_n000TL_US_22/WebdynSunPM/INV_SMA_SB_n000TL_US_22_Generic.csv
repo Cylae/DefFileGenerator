@@ -1,0 +1,237 @@
+Modbus;Inverter;SMA;SB_n000TL_US_22;;;;;;;
+1;3;30051;U32;;Device class;;1;0;;0
+2;3;30053;U32;;Device type;;1;0;;0
+3;3;30057;U32;;Serial number;;1;0;;0
+4;3;30059;U32;;Software package;;1;0;;0
+5;3;30197;U32;;Current event number;;1;0;;0
+6;3;30199;U32;;Waiting time until feed-in;;1;0;s;0
+7;3;30201;U32;;Condition;;1;0;;0
+8;3;30203;U32;;Nominal power in Ok Mode;;1;0;W;0
+9;3;30205;U32;;Nominal power in Warning Mode;;1;0;W;0
+10;3;30207;U32;;Nominal power in Fault Mode;;1;0;W;0
+11;3;30211;U32;;Recommended action;;1;0;;0
+12;3;30213;U32;;Message;;1;0;;0
+13;3;30215;U32;;Fault correction measure;;1;0;;0
+14;3;30217;U32;;Grid relay/contactor;;1;0;;0
+15;3;30219;U32;;Derating;;1;0;;0
+16;3;30225;U32;;Insulation resistance;;1;0;Ohms;0
+17;3;30231;U32;;Maximum active power device;;1;0;W;0
+18;3;30233;U32;;Set active power limit;;1;0;W;0
+19;3;30235;U32;;Backup mode status;;1;0;;0
+20;3;30247;U32;;Current event number for manufacturer;;1;0;;0
+21;3;30513;U64;;Total yield;;1;0;Wh;0
+22;3;30517;U64;;Daily yield;;1;0;Wh;0
+23;3;30521;U64;;Operating time;;1;0;s;0
+24;3;30525;U64;;Feed-in time;;1;0;s;0
+25;3;30529;U32;;Total yield_30529;;1;0;Wh;0
+26;3;30531;U32;;Total yield_30531;;1;0;kWh;0
+27;3;30533;U32;;Total yield_30533;;1;0;MWh;0
+28;3;30535;U32;;Daily yield_30535;;1;0;Wh;0
+29;3;30537;U32;;Daily yield_30537;;1;0;kWh;0
+30;3;30539;U32;;Daily yield_30539;;1;0;MWh;0
+31;3;30541;U32;;Operating time_30541;;1;0;s;0
+32;3;30543;U32;;Feed-in time_30543;;1;0;s;0
+33;3;30559;U32;;Number of events for user;;1;0;;0
+34;3;30561;U32;;Number of events for installer;;1;0;;0
+35;3;30563;U32;;Number of events for service;;1;0;;0
+36;3;30583;U32;;Grid feed-in counter reading;;1;0;Wh;0
+37;3;30599;U32;;Number of grid connections;;1;0;;0
+38;3;30769;I32;;DC current input [1];;0.001;0;A;0
+39;3;30771;I32;;DC voltage input [1];;0.01;0;V;0
+40;3;30773;I32;;DC power input [1];;1;0;W;0
+41;3;30775;I32;;Power;;1;0;W;0
+42;3;30777;I32;;Power L1;;1;0;W;0
+43;3;30779;I32;;Power L2;;1;0;W;0
+44;3;30781;I32;;Power L3;;1;0;W;0
+45;3;30783;U32;;Grid voltage phase L1;;0.01;0;V;0
+46;3;30785;U32;;Grid voltage phase L2;;0.01;0;V;0
+47;3;30787;U32;;Grid voltage phase L3;;0.01;0;V;0
+48;3;30789;U32;;Grid voltage phase L1 against L2;;0.01;0;V;0
+49;3;30791;U32;;Grid voltage phase L2 against L3;;0.01;0;V;0
+50;3;30793;U32;;Grid voltage phase L3 against L1;;0.01;0;V;0
+51;3;30795;U32;;Grid current;;0.001;0;A;0
+52;3;30803;U32;;Grid frequency;;0.01;0;Hz;0
+53;3;30805;I32;;Reactive power;;1;0;VAr;0
+54;3;30807;I32;;Reactive power L1;;1;0;VAr;0
+55;3;30809;I32;;Reactive power L2;;1;0;VAr;0
+56;3;30811;I32;;Reactive power L3;;1;0;VAr;0
+57;3;30813;I32;;Apparent power;;1;0;VA;0
+58;3;30815;I32;;Apparent power L1;;1;0;VA;0
+59;3;30817;I32;;Apparent power L2;;1;0;VA;0
+60;3;30819;I32;;Apparent power L3;;1;0;VA;0
+61;3;30825;U32;;Operating mode of stat.V stab., stat.V stab. config.;;1;0;;0
+62;3;30829;I32;;Reactive power set value as a %;;0.1;0;%;0
+63;3;30831;I32;;cosPhi setpoint, cosPhi config., direct specif.;;0.01;0;;0
+64;3;30833;U32;;cosPhi excit.type, cosPhi config., direct spec.;;1;0;;0
+65;3;30835;U32;;Operating mode of feed-in management;;1;0;;0
+66;3;30837;U32;;Active power limitation P, active power configuration;;1;0;W;0
+67;3;30839;U32;;Active power limitation P, active power configuration_30839;;1;0;%;0
+68;3;30881;U32;;Plant mains connection;;1;0;;0
+69;3;30925;U32;;Connection speed of SMACOM A;;1;0;;0
+70;3;30927;U32;;Duplex mode of SMACOM A;;1;0;;0
+71;3;30929;U32;;Speedwire connection status of SMACOM A;;1;0;;0
+72;3;30931;U32;;Connection speed of SMACOM B;;1;0;;0
+73;3;30933;U32;;Duplex mode of SMACOM B;;1;0;;0
+74;3;30935;U32;;Speedwire connection status of SMACOM B;;1;0;;0
+75;3;30949;U32;;Displacement power factor;;0.001;0;;0
+76;3;30953;I32;;Internal temperature;;0.1;0;degC;0
+77;3;30957;I32;;DC current input [2];;0.001;0;A;0
+78;3;30959;I32;;DC voltage input [2];;0.01;0;V;0
+79;3;30961;I32;;DC power input [2];;1;0;W;0
+80;3;30975;I32;;Intermediate circuit voltage;;0.01;0;V;0
+81;3;30977;I32;;Grid current phase L1;;0.001;0;A;0
+82;3;30979;I32;;Grid current phase L2;;0.001;0;A;0
+83;3;30981;I32;;Grid current phase L3;;0.001;0;A;0
+84;3;31085;U32;;Nominal power in Ok Mode_31085;;1;0;W;0
+85;3;31159;I32;;Current spec. reactive power Q;;1;0;VAr;0
+86;3;31247;I32;;Residual current;;0.001;0;A;0
+87;3;31793;I32;;DC current input [1]_31793;;0.001;0;A;0
+88;3;31795;I32;;DC current input [2]_31795;;0.001;0;A;0
+89;3;34113;I32;;Internal temperature_34113;;0.1;0;degC;0
+90;3;35377;U64;;Number of events for user_35377;;1;0;;0
+91;3;35381;U64;;Number of events for installer_35381;;1;0;;0
+92;3;35385;U64;;Number of events for service_35385;;1;0;;0
+93;3;40009;U32;;Operating condition;;1;0;;0
+94;3;40013;U32;;Language of the user interface;;1;0;;0
+95;3;40015;I16;;Normalized reactive power limitation by PV system ctrl;;0.1;0;%;0
+96;3;40016;I16;;Normalized active power limitation by PV system ctrl;;1;0;%;0
+97;3;40018;U32;;Fast shut-down;;1;0;;0
+98;3;40022;I16;;Normalized reactive power limitation by PV system ctrl_40022;;0.01;0;%;0
+99;3;40023;I16;;Normalized active power limitation by PV system ctrl_40023;;0.01;0;%;0
+100;3;40024;U16;;Dis.pow.factor that can be changed via PV system ctrl;;1;0;;0
+101;3;40025;U32;;Excitation type that can be changed by PV system ctrl;;1;0;;0
+102;3;40029;U32;;Operating status;;1;0;;0
+103;3;40063;U32;;Firmware version of the main processor;;1;0;;0
+104;3;40065;U32;;Firmware version of the logic component;;1;0;;0
+105;3;40067;U32;;Serial number_40067;;1;0;;0
+106;3;40095;U32;;Voltage monitoring upper maximum threshold;;0.01;0;V;0
+107;3;40101;U32;;Frequency monitoring lower minimum threshold;;0.01;0;Hz;0
+108;3;40103;U32;;Frequency monitoring upper maximum threshold;;0.01;0;Hz;0
+109;3;40109;U32;;Country standard set;;1;0;;0
+110;3;40133;U32;;Grid nominal voltage;;1;0;V;0
+111;3;40135;U32;;Nominal frequency;;0.01;0;Hz;0
+112;3;40157;U32;;Automatic speedwire configureation switched on;;1;0;;0
+113;3;40183;U32;;Phase assignment;;1;0;;0
+114;3;40185;U32;;Maximum apparent power device;;1;0;VA;0
+115;3;40195;U32;;Currently set apparent power limit;;1;0;VA;0
+116;3;40200;U32;;Operating mode of stat.V stab., stat.V stab. config._40200;;1;0;;0
+117;3;40204;I32;;Reactive power set value as a %_40204;;0.1;0;%;0
+118;3;40206;I32;;cosPhi setpoint, cosPhi config., direct specif._40206;;0.01;0;;0
+119;3;40208;U32;;cosPhi excit.type, cosPhi config., direct spec._40208;;1;0;;0
+120;3;40210;U32;;Operating mode of feed-in management_40210;;1;0;;0
+121;3;40212;U32;;Active power limitation P, active power configuration_40212;;1;0;W;0
+122;3;40214;U32;;Active power limitation P, active power configuration_40214;;1;0;%;0
+123;3;40216;U32;;Operating mode of active power reduction in case of overfrequenc;;1;0;;0
+124;3;40218;U32;;Difference between starting frequency and grid frequency, linear;;0.01;0;Hz;0
+125;3;40220;U32;;Difference between reset frequency and grid frequency, linear in;;0.01;0;Hz;0
+126;3;40222;U32;;cosPhi at start point, cosPhi(P) char. config.;;0.01;0;;0
+127;3;40224;U32;;Excit. type at start point, cosPhi(P) char. conf.;;1;0;;0
+128;3;40226;U32;;cosPhi at end point, cosPhi(P) char. config.;;0.01;0;;0
+129;3;40228;U32;;Excit. type at end point, cosPhi(P) char. config.;;1;0;;0
+130;3;40230;U32;;Act. power at start point, cosPhi(P) char. config.;;1;0;%;0
+131;3;40232;U32;;Act. power at end point, cosPhi(P) char. config.;;1;0;%;0
+132;3;40234;U32;;Active power gradient;;1;0;%;0
+133;3;40238;U32;;Active power gradient, linear instantaneous power gradient confi;;1;0;%;0
+134;3;40240;U32;;Activation of stay-set indicator function, linear instantaneous;;1;0;;0
+135;3;40242;U32;;Active power gradient after reset frequency, linear instantaneou;;1;0;%;0
+136;3;40256;U32;;PWM inverse voltage, dynamic grid support configuration;;1;0;%;0
+137;3;40426;U32;;Frq. monitoring upper max. threshold trip. time;;1;0;ms;0
+138;3;40432;U32;;Frequency monitoring lower maximum threshold;;0.01;0;Hz;0
+139;3;40434;U32;;Frq. monitoring lower max. threshold trip. time;;1;0;ms;0
+140;3;40436;U32;;Frequency monitoring upper minimum threshold;;0.01;0;Hz;0
+141;3;40438;U32;;Frq. monitoring upper min. threshold trip. time;;1;0;ms;0
+142;3;40444;U32;;Frq. monitoring lower min. threshold trip. time;;1;0;ms;0
+143;3;40446;U32;;Voltage monitoring upper max. threshold trip. time;;0.001;0;ms;0
+144;3;40448;U32;;Voltage monitoring median maximum threshold;;0.01;0;V;0
+145;3;40450;U32;;Voltage monitoring median max. threshold trip.time;;1;0;ms;0
+146;3;40452;U32;;Voltage monitoring lower maximum threshold;;0.01;0;V;0
+147;3;40456;U32;;Voltage monitoring lower max. threshold trip. time;;1;0;ms;0
+148;3;40458;U32;;Voltage monitoring lower minimum threshold;;0.01;0;V;0
+149;3;40462;U32;;Voltage monitoring lower min. threshold trip. time;;1;0;ms;0
+150;3;40464;U32;;Voltage monitoring of median minimum threshold;;0.01;0;V;0
+151;3;40466;U32;;Voltage monitoring median min. threshold trip.time;;1;0;ms;0
+152;3;40472;U32;;Reference voltage, PV system control;;1;0;V;0
+153;3;40474;I32;;Reference correction voltage, PV system control;;1;0;V;0
+154;3;40482;U32;;Reactive power gradient;;1;0;%;0
+155;3;40484;U32;;Activation of active power gradient;;1;0;;0
+156;3;40490;U32;;Reactive power gradient, reactive power/voltage characteristic c;;0.1;0;%;0
+157;3;40575;U32;;Operating mode of multifunction relay: [1];;1;0;;0
+158;3;40789;U32;;Communication version;;1;0;;0
+159;3;40809;U32;;Revision status of the logic component;;1;0;;0
+160;3;40915;U32;;Set active power limit_40915;;1;0;W;0
+161;3;40917;U32;;Characteristic curve number, configuration of characteristic cur;;1;0;;0
+162;3;40937;U32;;Activation of the characteristic curve, configuration of charact;;1;0;;0
+163;3;40997;U32;;Hysteresis voltage, dynamic grid support configuration;;1;0;%;0
+164;3;40999;I32;;Setpoint cos(phi) as per EEI convention;;1;0;;0
+165;3;41001;I32;;Maximum achievable reactive power quadrant 1;;1;0;VAr;0
+166;3;41007;I32;;Maximum achievable reactive power quadrant 4;;1;0;VAr;0
+167;3;41009;I32;;Minimum achievable cos(phi) quadrant 1;;0.001;0;;0
+168;3;41015;I32;;Minimum achievable cos(phi) quadrant 4;;0.001;0;;0
+169;3;41017;U32;;Adjustment time of characteristic operating point, conf. of grid;;0.1;0;s;0
+170;3;41019;U32;;Decrease ramp, conf. of grid integr. char. 1;;0.1;0;%;0
+171;3;41021;U32;;Increase ramp, conf. of grid integr. char. 1;;0.1;0;%;0
+172;3;41023;U32;;Number of points to be used, conf. of grid integr. char. 1;;1;0;;0
+173;3;41025;U32;;X-axes reference, conf. of grid integration char. 1;;1;0;;0
+174;3;41027;U32;;Y-axes reference, conf. of grid integration char. 1;;1;0;;0
+175;3;41029;I32;;X value 1, conf. of grid integr. char. 1;;0.001;0;;0
+176;3;41031;I32;;Y value 1, conf. of grid integr. char. 1;;0.001;0;;0
+177;3;41033;I32;;X value 2, conf. of grid integr. char. 1;;0.001;0;;0
+178;3;41035;I32;;Y value 2, conf. of grid integr. char. 1;;0.001;0;;0
+179;3;41037;I32;;X value 3, conf. of grid integr. char. 1;;0.001;0;;0
+180;3;41039;I32;;Y value 3, conf. of grid integr. char. 1;;0.001;0;;0
+181;3;41041;I32;;X value 4, conf. of grid integr. char. 1;;0.001;0;;0
+182;3;41043;I32;;Y value 4, conf. of grid integr. char. 1;;0.001;0;;0
+183;3;41045;I32;;X value 5, conf. of grid integr. char. 1;;0.001;0;;0
+184;3;41047;I32;;Y value 5, conf. of grid integr. char. 1;;0.001;0;;0
+185;3;41049;I32;;X value 6, conf. of grid integr. char. 1;;0.001;0;;0
+186;3;41051;I32;;Y value 6, conf. of grid integr. char. 1;;0.001;0;;0
+187;3;41053;I32;;X value 7, conf. of grid integr. char. 1;;0.001;0;;0
+188;3;41055;I32;;Y value 7, conf. of grid integr. char. 1;;0.001;0;;0
+189;3;41057;I32;;X value 8, conf. of grid integr. char. 1;;0.001;0;;0
+190;3;41059;I32;;Y value 8, conf. of grid integr. char. 1;;0.001;0;;0
+191;3;41061;U32;;2nd characteristic curve number, configuration of characteristic;;1;0;;0
+192;3;41063;U32;;2nd activation of the characteristic curve, configuration of cha;;1;0;;0
+193;3;41065;U32;;Adjustment time of char. operating point, conf. of grid integrat;;0.1;0;s;0
+194;3;41067;U32;;Decrease ramp, conf. of grid integration char. 2;;0.1;0;%;0
+195;3;41069;U32;;Increase ramp, conf. of grid integration char. 2;;0.1;0;%;0
+196;3;41071;U32;;Number of points to be used, conf. of grid integr. char. 2;;1;0;;0
+197;3;41073;U32;;Input unit, conf. of grid integration char. 2;;1;0;;0
+198;3;41075;U32;;Output frequency, conf. of grid integration char. 2;;1;0;;0
+199;3;41077;I32;;X value 1, conf. of grid integr. char. 2;;0.001;0;;0
+200;3;41079;I32;;Y value 1, conf. of grid integr. char. 2;;0.001;0;;0
+201;3;41081;I32;;X value 2, conf. of grid integr. char. 2;;0.001;0;;0
+202;3;41083;I32;;Y value 2, conf. of grid integr. char. 2;;0.001;0;;0
+203;3;41085;I32;;X value 3, conf. of grid integr. char. 2;;0.001;0;;0
+204;3;41087;I32;;Y value 3, conf. of grid integr. char. 2;;0.001;0;;0
+205;3;41089;I32;;X value 4, conf. of grid integr. char. 2;;0.001;0;;0
+206;3;41091;I32;;Y value 4, conf. of grid integr. char. 2;;0.001;0;;0
+207;3;41093;I32;;X value 5, conf. of grid integr. char. 2;;0.001;0;;0
+208;3;41095;I32;;Y value 5, conf. of grid integr. char. 2;;0.001;0;;0
+209;3;41097;I32;;X value 6, conf. of grid integr. char. 2;;0.001;0;;0
+210;3;41099;I32;;Y value 6, conf. of grid integr. char. 2;;0.001;0;;0
+211;3;41101;I32;;X value 7, conf. of grid integr. char. 2;;0.001;0;;0
+212;3;41103;I32;;Y value 7, conf. of grid integr. char. 2;;0.001;0;;0
+213;3;41105;I32;;X value 8, conf. of grid integr. char. 2;;0.001;0;;0
+214;3;41107;I32;;Y value 8, conf. of grid integr. char. 2;;0.001;0;;0
+215;3;41111;U32;;Voltage monitoring of lower minimum threshold as RMS value;;0.01;0;V;0
+216;3;41113;U32;;Voltage monitoring of lower min.threshold as RMS value for tripp;;1;0;ms;0
+217;3;41115;U32;;Voltage monitoring of upper maximum threshold as RMS value;;0.01;0;V;0
+218;3;41117;U32;;Voltage monitoring of upper max. thresh. as RMS value for trippi;;1;0;ms;0
+219;3;41121;U32;;Set country standard;;1;0;;0
+220;3;41123;U32;;Min. voltage for reconnection;;0.01;0;V;0
+221;3;41125;U32;;Max. voltage for reconnection;;0.01;0;V;0
+222;3;41127;U32;;Lower frequency for reconnection;;0.01;0;Hz;0
+223;3;41129;U32;;Upper frequency for reconnection;;0.01;0;Hz;0
+224;3;41131;U32;;Minimum voltage input [1];;0.01;0;V;0
+225;3;41133;U32;;Minimum voltage input [2];;0.01;0;V;0
+226;3;41143;U32;;Critical voltage to end feed-in [1];;0.01;0;V;0
+227;3;41145;U32;;Critical voltage to end feed-in [2];;0.01;0;V;0
+228;3;41155;U32;;Start delay input [1];;1;0;s;0
+229;3;41157;U32;;Start delay input [2];;1;0;s;0
+230;3;41169;U32;;Minimum insulation resistance;;1;0;Ohms;0
+231;3;41171;U32;;Set total yield;;1;0;kWh;0
+232;3;41173;U32;;Set total operating time at grid connection point;;1;0;h;0
+233;3;41193;U32;;Operating mode for absent active power limitation;;1;0;;0
+234;3;41195;U32;;Timeout for absent active power limitation;;1;0;s;0
+235;3;41197;U32;;Fallback act power lmt P in % of WMax for absent act power lmt;;0.01;0;%;0
+236;3;43090;U32;;Login with Grid Guard-Code;;1;0;;0

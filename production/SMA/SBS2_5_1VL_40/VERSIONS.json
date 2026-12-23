@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SMA",
+  "range": "SBS2_5_1VL_40",
+  "updated_at": "2026-12-23T05:34:10+00:00",
+  "sources": [
+    {
+      "filename": "SMA_Modbus-TI-en-22.xlsx",
+      "size_bytes": 266584,
+      "sha256": "cbd315ef834060c49a53fd8a5220eac75afbf9412882ad60fe8bcc3df66a9e96"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/BAT_SMA_SBS2_5_1VL_40_Generic.csv": {
+      "file": "WebdynSunPM/BAT_SMA_SBS2_5_1VL_40_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "430322034dd5cbc067c71be599cc185bceb5f7084473ad19e9fb978491da1854",
+      "size_bytes": 19235,
+      "register_count": 313,
+      "updated_at": "2026-12-23T05:34:10+00:00",
+      "sources": [
+        "SMA_Modbus-TI-en-22.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "430322034dd5cbc067c71be599cc185bceb5f7084473ad19e9fb978491da1854",
+          "size_bytes": 19235,
+          "register_count": 313,
+          "updated_at": "2026-12-23T05:34:10+00:00",
+          "sources": [
+            "SMA_Modbus-TI-en-22.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/BAT_SMA_SBS2_5_1VL_40_Generic.ini": {
+      "file": "WebdynSun/BAT_SMA_SBS2_5_1VL_40_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2e15a59e5bb19ace74f8b4a3a7789180124b7d9c7b53d16a34a4c226f3b092a3",
+      "size_bytes": 21753,
+      "register_count": 302,
+      "updated_at": "2026-12-23T05:34:10+00:00",
+      "sources": [
+        "SMA_Modbus-TI-en-22.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2e15a59e5bb19ace74f8b4a3a7789180124b7d9c7b53d16a34a4c226f3b092a3",
+          "size_bytes": 21753,
+          "register_count": 302,
+          "updated_at": "2026-12-23T05:34:10+00:00",
+          "sources": [
+            "SMA_Modbus-TI-en-22.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

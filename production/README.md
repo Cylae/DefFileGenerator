@@ -4,7 +4,7 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **805 definition files** (`WebdynSunPM/*.csv`), **805 `.ini` companions** (`WebdynSun/*.ini`), across **156 manufacturers**.
+Contains **823 definition files** (`WebdynSunPM/*.csv`), **823 `.ini` companions** (`WebdynSun/*.ini`), across **157 manufacturers**.
 
 ## Quick Lookup / Recherche rapide
 
@@ -17,9 +17,9 @@ Contains **805 definition files** (`WebdynSunPM/*.csv`), **805 `.ini` companions
 
 | Prefix | Category | Files | Registers | Active Tags |
 |---|---|---:|---:|---:|
-| `BAT_` | Battery | 27 | 12,799 | 2,592 |
+| `BAT_` | Battery | 31 | 14,290 | 2,597 |
 | `COM_` | Logger / Gateway | 31 | 10,581 | 2,164 |
-| `INV_` | Inverter | 377 | 103,541 | 13,077 |
+| `INV_` | Inverter | 391 | 106,195 | 13,077 |
 | `MET_` | Meter | 168 | 26,387 | 2,935 |
 | `OTH_` | Other / IO | 129 | 37,850 | 2,412 |
 | `SEN_` | Sensor | 73 | 1,843 | 193 |
@@ -36,6 +36,7 @@ Contains **805 definition files** (`WebdynSunPM/*.csv`), **805 `.ini` companions
 | [`Advantech`](./Advantech/) | 1 | 1 | 1 | 36 | 1 |
 | [`Alan`](./Alan/) | 1 | 1 | 1 | 75 | 1 |
 | [`Algodue`](./Algodue/) | 2 | 2 | 2 | 108 | 7 |
+| [`AlphaESS`](./AlphaESS/) | 1 | 1 | 1 | 727 | 5 |
 | [`AlroSolar`](./AlroSolar/) | 5 | 5 | 5 | 1,888 | 175 |
 | [`Anexo`](./Anexo/) | 1 | 1 | 1 | 14 | 3 |
 | [`AnswerDrives`](./AnswerDrives/) | 3 | 3 | 3 | 654 | 306 |
@@ -133,7 +134,7 @@ Contains **805 definition files** (`WebdynSunPM/*.csv`), **805 `.ini` companions
 | [`SAJ`](./SAJ/) | 10 | 10 | 10 | 2,579 | 196 |
 | [`SESAutomation`](./SESAutomation/) | 1 | 1 | 1 | 10 | 3 |
 | [`SLEnergy`](./SLEnergy/) | 11 | 11 | 11 | 3,289 | 801 |
-| [`SMA`](./SMA/) | 20 | 20 | 20 | 6,922 | 1,004 |
+| [`SMA`](./SMA/) | 37 | 37 | 37 | 10,340 | 1,004 |
 | [`SNEF`](./SNEF/) | 1 | 1 | 1 | 32 | 13 |
 | [`SRegeltechnik`](./SRegeltechnik/) | 1 | 1 | 1 | 8 | 1 |
 | [`Saci`](./Saci/) | 1 | 1 | 1 | 86 | 11 |
@@ -198,7 +199,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **ABB** | Protocol | `17` | `40` |
 | **Acrel** | Protocol | `1` | `1` |
 | **AdvancedEnergy** | Protocol | `2` | `2` |
-| **AlphaESS** | Protocol | `1` | `0` |
+| **AlphaESS** | Protocol | `1` | `1` |
 | **Atmoce** | Protocol | `1` | `1` |
 | **Blet** | Protocol | `1` | `1` |
 | **CarloGavazzi** | Protocol | `11` | `10` |
@@ -259,7 +260,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Polier** | Protocol | `2` | `2` |
 | **Refusol** | Protocol | `1` | `2` |
 | **SAJ** | Protocol | `6` | `8` |
-| **SMA** | Protocol | `20` | `27` |
+| **SMA** | Protocol | `20` | `44` |
 | **Schneider** | Protocol | `20` | `34` |
 | **Shelly** | Protocol | `4` | `2` |
 | **Siel** | Protocol | `1` | `2` |

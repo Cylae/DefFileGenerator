@@ -76,7 +76,7 @@ Every production definition follows the five Apollo quality standards:
 
 | Source ID | Category | Range / Model | Local Source Document | Format | Linked WebdynSunPM Definitions | SHA-256 |
 |---|---|---|---|:---:|---|:---:|
-| `SRC-ALP-001` | Protocol | **AlphaESS_SMILET30_Modbus_RTU_V123** | [AlphaESS_SMILET30_Modbus_RTU_V123.pdf](../sources/AlphaESS/AlphaESS_SMILET30_Modbus_RTU_V123.pdf) | `PDF` | *Manufacturer reference* | `3911c2b307bc4f1e...` |
+| `SRC-ALP-001` | Protocol | **AlphaESS_SMILET30_Modbus_RTU_V123** | [AlphaESS_SMILET30_Modbus_RTU_V123.pdf](../sources/AlphaESS/AlphaESS_SMILET30_Modbus_RTU_V123.pdf) | `PDF` | [`BAT_AlphaESS_SMILE_T30_Generic.csv`](./AlphaESS/SMILE_T30/WebdynSunPM/BAT_AlphaESS_SMILE_T30_Generic.csv) | `3911c2b307bc4f1e...` |
 
 ---
 
@@ -1009,7 +1009,7 @@ Every production definition follows the five Apollo quality standards:
 | `SRC-SMA-004` | Protocol | **ClusterController_MODBUS-TI-en-17** | [ClusterController_MODBUS-TI-en-17.pdf](../sources/SMA/ClusterController_MODBUS-TI-en-17.pdf) | `PDF` | [`COM_SMA_ClusterController_Generic.csv`](./SMA/ClusterController/WebdynSunPM/COM_SMA_ClusterController_Generic.csv) | `2720c97559f24fe7...` |
 | `SRC-SMA-005` | Protocol | **SMA-Modbus-general-TI-en-10** | [SMA-Modbus-general-TI-en-10.pdf](../sources/SMA/SMA-Modbus-general-TI-en-10.pdf) | `PDF` | *Manufacturer reference* | `2e1e8910de1e7c29...` |
 | `SRC-SMA-006` | Protocol | **SMA_Modbus-TI-en-15** | [SMA_Modbus-TI-en-15.pdf](../sources/SMA/SMA_Modbus-TI-en-15.pdf) | `PDF` | [`INV_SMA_Sunny_Tripower_Core2_Generic.csv`](./SMA/Sunny_Tripower_Core2/WebdynSunPM/INV_SMA_Sunny_Tripower_Core2_Generic.csv) | `e4bf8d97f891aed6...` |
-| `SRC-SMA-007` | Protocol | **SMA_Modbus-TI-en-22** | [SMA_Modbus-TI-en-22.xlsx](../sources/SMA/SMA_Modbus-TI-en-22.xlsx) | `XLSX` | *Manufacturer reference* | `cbd315ef834060c4...` |
+| `SRC-SMA-007` | Protocol | **SMA_Modbus-TI-en-22** | [SMA_Modbus-TI-en-22.xlsx](../sources/SMA/SMA_Modbus-TI-en-22.xlsx) | `XLSX` | [`BAT_SMA_SBS2_5_1VL_40_Generic.csv`](./SMA/SBS2_5_1VL_40/WebdynSunPM/BAT_SMA_SBS2_5_1VL_40_Generic.csv)<br>[`BAT_SMA_SB_3600_5000SE_10_Generic.csv`](./SMA/SB_3600_5000SE_10/WebdynSunPM/BAT_SMA_SB_3600_5000SE_10_Generic.csv)<br>[`BAT_SMA_SI_30_80H_11_Generic.csv`](./SMA/SI_30_80H_11/WebdynSunPM/BAT_SMA_SI_30_80H_11_Generic.csv)<br>[`INV_SMA_SB_n000TL_JP_22_Generic.csv`](./SMA/SB_n000TL_JP_22/WebdynSunPM/INV_SMA_SB_n000TL_JP_22_Generic.csv)<br>[`INV_SMA_SB_n000TL_US_22_Generic.csv`](./SMA/SB_n000TL_US_22/WebdynSunPM/INV_SMA_SB_n000TL_US_22_Generic.csv)<br>*(+12 more files)* | `cbd315ef834060c4...` |
 | `SRC-SMA-016` | Protocol | **STP125-70** | [SMA-Modbus-TI-de-10.pdf](../sources/SMA/STP125-70/SMA-Modbus-TI-de-10.pdf) | `PDF` | *Manufacturer reference* | `1a86423f40bb17fe...` |
 | `SRC-SMA-017` | Protocol | **STP125-70** | [SMA-Modbus-TI-en-10.pdf](../sources/SMA/STP125-70/SMA-Modbus-TI-en-10.pdf) | `PDF` | *Manufacturer reference* | `cd2acca7d960b099...` |
 | `SRC-SMA-018` | Protocol | **STP125-70** | [parameterlist_de.html](../sources/SMA/STP125-70/parameterlist_de.html) | `HTML` | *Manufacturer reference* | `96e2c993a358ad1b...` |

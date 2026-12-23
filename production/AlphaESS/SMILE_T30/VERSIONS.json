@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "AlphaESS",
+  "range": "SMILE_T30",
+  "updated_at": "2026-12-23T05:34:08+00:00",
+  "sources": [
+    {
+      "filename": "AlphaESS_SMILET30_Modbus_RTU_V123.pdf",
+      "size_bytes": 1854092,
+      "sha256": "3911c2b307bc4f1e78c621e0e47966332e60aa3ba2712985ca928b1cb2caa2b8"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/BAT_AlphaESS_SMILE_T30_Generic.csv": {
+      "file": "WebdynSunPM/BAT_AlphaESS_SMILE_T30_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f38916067b3a4234d947b435b038ff67df7fda1d766f192338801294deba9851",
+      "size_bytes": 38424,
+      "register_count": 727,
+      "updated_at": "2026-12-23T05:34:08+00:00",
+      "sources": [
+        "AlphaESS_SMILET30_Modbus_RTU_V123.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f38916067b3a4234d947b435b038ff67df7fda1d766f192338801294deba9851",
+          "size_bytes": 38424,
+          "register_count": 727,
+          "updated_at": "2026-12-23T05:34:08+00:00",
+          "sources": [
+            "AlphaESS_SMILET30_Modbus_RTU_V123.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/BAT_AlphaESS_SMILE_T30_Generic.ini": {
+      "file": "WebdynSun/BAT_AlphaESS_SMILE_T30_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "797f910e7e51d8747be8cadc9f0948c93ba1176c63ffaae202fbe0d9f6211b5f",
+      "size_bytes": 39552,
+      "register_count": 727,
+      "updated_at": "2026-12-23T05:34:08+00:00",
+      "sources": [
+        "AlphaESS_SMILET30_Modbus_RTU_V123.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "797f910e7e51d8747be8cadc9f0948c93ba1176c63ffaae202fbe0d9f6211b5f",
+          "size_bytes": 39552,
+          "register_count": 727,
+          "updated_at": "2026-12-23T05:34:08+00:00",
+          "sources": [
+            "AlphaESS_SMILET30_Modbus_RTU_V123.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

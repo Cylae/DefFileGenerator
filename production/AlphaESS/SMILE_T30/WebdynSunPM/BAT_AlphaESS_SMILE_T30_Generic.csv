@@ -1,0 +1,728 @@
+Modbus;Battery;AlphaESS;SMILE_T30;;;;;;;
+1;3;0;U16;;Grid Meter CT Enable Netzzähler CT Aktivieren;;1;0;/bit;0
+2;3;1;U16;;Grid Meter CT Rate Netzzähler CT Verhältnis;;1;0;/bit;0
+3;3;20;U16;;Voltage of A phase(Grid) Spannung Phase A (Netz);;1;0;V;0
+4;3;21;U16;;Voltage of B phase(Grid) Spannung Phase B (Netz);;1;0;V;0
+5;3;22;U16;;Voltage of C phase(Grid) Spannung Phase C (Netz);;1;0;V;0
+6;3;23;I16;;Current of A phase(Grid) Strom Phase A (Netz);;0.1;0;A;0
+7;3;24;I16;;Current of B phase(Grid) Strom Phase B (Netz);;0.1;0;A;0
+8;3;25;I16;;Current of C phase(Grid) Strom Phase C (Netz);;0.1;0;A;0
+9;3;26;U16;;Frequency(Grid) Frequenz (Netz);;0.01;0;HZ;0
+10;3;51;I16;;Power factor of A phase(Grid) Leistungsfaktor Phase A (Netz);;0.01;0;;0
+11;3;52;I16;;Power factor of B phase(Grid) Leistungsfaktor Phase B (Netz);;0.01;0;;0
+12;3;53;I16;;Power factor of C phase(Grid) Leistungsfaktor Phase C (Netz);;0.01;0;;0
+13;3;54;I16;;Total Power factor(Grid) Leistungsfaktor Gesamt (Netz);;0.01;0;;0
+14;3;128;U16;;PV Meter CT Enable PV-Zähler CT Aktivieren;;1;0;/bit;0
+15;3;129;U16;;PV Meter CT Rate PV-Zähler CT Verhältnis;;1;0;/bit;0
+16;3;148;U16;;Voltage of A phase(PV) Spannung Phase A (PV);;1;0;V;0
+17;3;149;U16;;Voltage of B phase(PV) Spannung Phase B (PV);;1;0;V;0
+18;3;150;U16;;Voltage of C phase(PV) Spannung Phase C (PV);;1;0;V;0
+19;3;151;I16;;Current of A phase(PV) Strom Phase A (PV);;0.1;0;A;0
+20;3;152;I16;;Current of B phase(PV) Strom Phase B (PV);;0.1;0;A;0
+21;3;153;I16;;Current of C phase(PV) Strom Phase C (PV);;0.1;0;A;0
+22;3;154;U16;;Frequency(PV) Frequenz (PV);;0.01;0;HZ;0
+23;3;179;I16;;Power factor of A phase(PV) Leistungsfaktor Phase A (PV);;0.01;0;;0
+24;3;180;I16;;Power factor of B phase(PV) Leistungsfaktor Phase B (PV);;0.01;0;;0
+25;3;181;I16;;Power factor of C phase(PV) Leistungsfaktor Phase C (PV);;0.01;0;;0
+26;3;182;I16;;Total Power factor(PV) Leistungsfaktor Gesamt (PV);;0.01;0;;0
+27;3;256;U16;;Battery voltage Batteriespannung;U_BAT;0.1;0;V/bit;0
+28;3;257;I16;;Battery current Batteriestrom;I_BAT;0.1;0;A/bit;0
+29;3;258;U16;;Battery SOC Batterie-Ladezustand;SOC;0.1;0;/bit;0
+30;3;259;U16;;Battery status Batteriestatus;;1;0;;0
+31;3;260;U16;;Battery relay status Batterierelaisstatus;;1;0;;0
+32;3;261;U16;;Pack ID of min cell voltage Pack ID der min. Zellenspannung;;0.001;0;V/bit;0
+33;3;262;U16;;Cell ID of min cell voltage Zellen-ID der min. Zellenspannung;;0.001;0;V/bit;0
+34;3;263;U16;;Min cell voltage Min. Zellenspannung;;0.001;0;V/bit;0
+35;3;264;U16;;Pack ID of max cell voltage Pack ID der max. Zellenspannung;;0.001;0;V/bit;0
+36;3;265;U16;;Cell ID of max cell voltage Zellen-ID der max. Zellenspannung;;0.001;0;V/bit;0
+37;3;266;U16;;Max cell voltage Max. Zellenspannung;;0.001;0;V/bit;0
+38;3;267;U16;;Pack ID of min cell temperature Pack ID der min. Zelltemperatur;;1;0;;0
+39;3;268;U16;;Cell ID of min cell temperature Zell-ID der min. Zelltemperatur;;1;0;;0
+40;3;269;I16;;Min cell temperature Min. Zelltemperatur;;1;0;;0
+41;3;270;U16;;Pack ID of max cell temperature Pack ID der max. Zelltemperatur;;1;0;;0
+42;3;271;U16;;Cell ID of max cell temperature Zellen-ID der max. Zelltemperatu;;1;0;;0
+43;3;272;I16;;Max cell temperature Max. Zelltemperatur;;1;0;;0
+44;3;273;U16;;Battery max charge current Max. Ladestrom der Batterie;;0.1;0;A/bit;0
+45;3;274;U16;;Battery max discharge current Max. Entladestrom der Batterie;;0.1;0;A/bit;0
+46;3;275;U16;;Battery charge cut-off voltage Abschaltspannung für Batterieladu;;0.1;0;V/bit;0
+47;3;276;U16;;Battery discharge cut-off voltage Abschaltspannung für Batteriee;;0.1;0;V/bit;0
+48;3;277;U16;;BMU software version BMU-Softwareversion;;1;0;;0
+49;3;278;U16;;LMU software version LMU-Softwareversion;;1;0;;0
+50;3;279;U16;;ISO software version ISO-Softwareversion;;1;0;;0
+51;3;280;U16;;Battery num Batterienummer;;1;0;;0
+52;3;281;U16;;Battery capacity Batteriekapazität;;0.1;0;KWH/bit;0
+53;3;282;U16;;Battery type Batterietyp;;1;0;;0
+54;3;283;U16;;Battery SOH Batterie SOH;;0.1;0;/bit;0
+55;3;294;I16;;Battery Power Batterieleistung;P_BAT;1;0;;0
+56;3;295;U16;;Battery remaining time;;1;0;Minute/bit;0
+57;3;296;U16;;Battery Implementation Charge SOC;;1;0;%;0
+58;3;297;U16;;Battery Implementation Discharge SOC;;1;0;%;0
+59;3;298;U16;;Battery Remaining Charge SOC;;1;0;%;0
+60;3;299;U16;;Battery Remaining Discharge SOC;;1;0;%;0
+61;3;300;U16;;Battery Max charge power;;1;0;W/bit;0
+62;3;301;U16;;Battery Max Discharge power;;1;0;W/bit;0
+63;3;302;U16;;Battery MOS Control;;1;0;;0
+64;3;303;U16;;Battery SOC Calibration;SOC;1;0;%;0
+65;3;304;U16;;Battery Single cut error code;;1;0;;0
+66;3;1024;U16;;Inverter_Voltage_L1 WR-Spannung L1;;0.1;0;V/bit;0
+67;3;1025;U16;;Inverter _Voltage_L2 WR-Spannung L2;;0.1;0;V/bit;0
+68;3;1026;U16;;Inverter_Voltage_L3 WR-Spannung L3;;0.1;0;V/bit;0
+69;3;1027;I16;;Inverter_Current_L1 WR-Strom L1;;0.1;0;A/bit;0
+70;3;1028;I16;;Inverter_Current_L2 WR-Strom L2;;0.1;0;A/bit;0
+71;3;1029;I16;;Inverter_Current_L3 WR-Strom L3;;0.1;0;A/bit;0
+72;3;1038;U16;;Inverter_Backup_Voltage_L1 WR-Backupspannung L1;;0.1;0;V/bit;0
+73;3;1039;U16;;Inverter_Backup_Voltage_L2 WR-Backupspannung L2;;0.1;0;V/bit;0
+74;3;1040;U16;;Inverter_Backup_Voltage_L3 WR-Backupspannung L3;;0.1;0;V/bit;0
+75;3;1041;U16;;Inverter_Backup_Current_L 1 WR-Backupstrom L1;;0.1;0;A/bit;0
+76;3;1042;U16;;Inverter_Backup_Current_L2 WR-Backupstrom L2;;0.1;0;A/bit;0
+77;3;1043;U16;;Inverter_Backup_Current_L3 WR-Backupstrom L3;;0.1;0;A/bit;0
+78;3;1052;U16;;Inverter Grid Frequency WR-Netzfreqzenz;;0.01;0;Hz/bit;0
+79;3;1053;U16;;PV1 Voltage PV1-Spannung;;0.1;0;V/bit;0
+80;3;1054;U16;;PV1 Current PV1-Strom;;0.1;0;A/bit;0
+81;3;1057;U16;;PV2 Voltage PV2-Spannung;;0.1;0;V/bit;0
+82;3;1058;U16;;PV2 Current PV2-Strom;;0.1;0;A/bit;0
+83;3;1061;U16;;PV3 Voltage PV3-Spannung;;0.1;0;V/bit;0
+84;3;1062;U16;;PV3 Current PV3-Strom;;0.1;0;A/bit;0
+85;3;1065;U16;;PV4 Voltage PV4-Spannung;;0.1;0;V/bit;0
+86;3;1066;U16;;PV4 Current PV4-Strom;;0.1;0;A/bit;0
+87;3;1069;U16;;PV5 Voltage PV5-Spannung;;0.1;0;V/bit;0
+88;3;1070;U16;;PV5 Current PV5-Strom;;0.1;0;A/bit;0
+89;3;1073;U16;;PV6 Voltage PV6-Spannung;;0.1;0;V/bit;0
+90;3;1074;U16;;PV6 Current PV6-Strom;;0.1;0;A/bit;0
+91;3;1077;U16;;INV Temperature WR-Temperatur;;1;0;;0
+92;3;1088;U16;;Inverter work mode WR-Arbeitsmodus;;1;0;;0
+93;3;1856;U16;;System_time : (year)-(month) Systemzeit: (Jahr)-(Monat);;1;0;;0
+94;3;1857;U16;;System_time : (day)-(hour) Systemzeit: (Tag)-(Stunde);;1;0;;0
+95;3;1858;U16;;System_time : (minute)-(second) Systemzeit: (Minute)-(Sekunde);;1;0;;0
+96;3;1859;U16;;EMS SN byte1-2;;1;0;;0
+97;3;1860;U16;;EMS SN byte3-4;;1;0;;0
+98;3;1861;U16;;EMS SN byte5-6;;1;0;;0
+99;3;1862;U16;;EMS SN byte7-8;;1;0;;0
+100;3;1863;U16;;EMS SN byte9-10;;1;0;;0
+101;3;1864;U16;;EMS SN byte11-12;;1;0;;0
+102;3;1865;U16;;EMS SN byte13-14;;1;0;;0
+103;3;1866;U16;;EMS SN byte15-16;;1;0;;0
+104;3;1867;U16;;EMS Version High;;1;0;;0
+105;3;1868;U16;;EMS Version Middle;;1;0;;0
+106;3;1869;U16;;EMS Version Low;;1;0;;0
+107;3;2048;U16;;MAX Feed into grid percent;;1;0;'%/bit;0
+108;3;2053;U16;;System mode;;1;0;;0
+109;3;2054;U16;;Meter CT Select;;1;0;;0
+110;3;2055;U16;;Battery Ready;;1;0;;0
+111;3;2056;U16;;IP Method;;1;0;;0
+112;3;2063;U16;;Modbus Address;;1;0;;0
+113;3;2064;U16;;Modbus Baud rate;;1;0;;0
+114;3;2127;U16;;Time period control flag;;1;0;;0
+115;3;2128;U16;;UPS Reserve Soc;;0.1;0;/bit;0
+116;3;2129;U16;;Time discharge start time1;;1;0;H/bit;0
+117;3;2130;U16;;Time discharge stop time1;;1;0;H/bit;0
+118;3;2131;U16;;Time discharge start time2;;1;0;H/bit;0
+119;3;2132;U16;;Time discharge stop time2;;1;0;H/bit;0
+120;3;2133;U16;;Charge Cut Soc;;0.1;0;/bit;0
+121;3;2134;U16;;Time charge start time1;;1;0;H/bit;0
+122;3;2135;U16;;Time charge stop time1;;1;0;H/bit;0
+123;3;2136;U16;;Time charge start time2;;1;0;H/bit;0
+124;3;2137;U16;;Time charge stop time2;;1;0;H/bit;0
+125;3;2176;U16;;Dispatch Start;;1;0;;0
+126;3;2181;U16;;Dispatch Mode;;1;0;;0
+127;3;2182;U16;;Dispatch SOC;;1;0;%;0
+128;3;2240;U16;;EMS DI0;;1;0;;0
+129;3;2241;U16;;EMS DI1;;1;0;;0
+130;3;4096;U16;;Grid_Regulation;;1;0;;0
+131;3;4097;U16;;Safety Test Enable;;1;0;;0
+132;3;4100;U16;;Starting_slope;;0.01;0;'%Pn/min;0
+133;3;4101;U16;;Phase state;;1;0;;0
+134;3;4102;I16;;PF Value;;0.01;0;;0
+135;3;4103;U16;;Volt-WATT Starting;;0.1;0;V;0
+136;3;4104;U16;;Volt-WATT Stop;;0.1;0;V;0
+137;3;4105;I16;;Set Battery Power;;1;0;W/bitChargemodeorDischargemodeSetBatteryPower;0
+138;3;4106;U16;;Set PV Power;;1;0;;0
+139;3;4107;U16;;Ovp;;0.1;0;V;0
+140;3;4108;U16;;OvpT;;1;0;ms;0
+141;3;4109;U16;;Ovp10;;0.1;0;V;0
+142;3;4110;U16;;Ovp10T;;1;0;S;0
+143;3;4111;U16;;Uvp;;0.1;0;V;0
+144;3;4112;U16;;UvpT;;1;0;ms;0
+145;3;4113;U16;;Uvp2;;0.1;0;V;0
+146;3;4114;U16;;Uvp2T;;1;0;ms;0
+147;3;4115;U16;;Ofp;;0.01;0;HZ;0
+148;3;4116;U16;;OfpT;;1;0;ms;0
+149;3;4117;U16;;Ofp2;;0.01;0;HZ;0
+150;3;4118;U16;;Ofp2T;;1;0;ms;0
+151;3;4119;U16;;Ufp;;0.01;0;HZ;0
+152;3;4120;U16;;UfpT;;1;0;ms;0
+153;3;4121;U16;;Ufp2;;0.01;0;HZ;0
+154;3;4122;U16;;Ufp2T;;1;0;ms;0
+155;3;4123;U16;;Ufp2T_4123;;1;0;ms;0
+156;3;4353;U16;;EMS SN byte1-2_4353;;1;0;;0
+157;3;4354;U16;;EMS SN byte3-4_4354;;1;0;;0
+158;3;4355;U16;;EMS SN byte5-6_4355;;1;0;;0
+159;3;4356;U16;;EMS SN byte7-8_4356;;1;0;;0
+160;3;4357;U16;;EMS SN byte9-10_4357;;1;0;;0
+161;3;4358;U16;;EMS SN byte11-12_4358;;1;0;;0
+162;3;4359;U16;;EMS SN byte13-14_4359;;1;0;;0
+163;3;4360;U16;;EMS SN byte15-16_4360;;1;0;;0
+164;3;4361;U16;;EMS MAC byte1-2;;1;0;;0
+165;3;4362;U16;;EMS MAC byte3-4;;1;0;;0
+166;3;4363;U16;;EMS MAC byte5-6;;1;0;;0
+167;3;4364;U16;;Pointing to the server;;1;0;;0
+168;3;4365;U16;;Network type;;1;0;;0
+169;3;4366;U16;;System laguage;;1;0;;0
+170;3;4367;U16;;Inverter model;;1;0;;0
+171;3;4537;U16;;Grid voltage;;0.1;0;V/Bit;0
+172;3;4538;I16;;Grid CT Current;;0.1;0;A/Bit;0
+173;3;4539;I16;;PV CT Current;;0.1;0;A/Bit;0
+174;3;4540;I16;;Grid CT Power;;1;0;W/Bit;0
+175;3;4541;I16;;PV CT Power;;1;0;W/Bit;0
+176;3;4542;U16;;Volt calibration point1;;0.01;0;V/Bit;0
+177;3;4543;I16;;Volt calibration coef1;;0.0001;0;/Bit;0
+178;3;4544;I16;;Volt calibration offset1;;0.01;0;V/Bit;0
+179;3;4545;U16;;Volt calibration point2;;0.01;0;V/Bit;0
+180;3;4546;I16;;Volt calibration coef2;;0.0001;0;/Bit;0
+181;3;4547;I16;;Volt calibration offset2;;0.01;0;V/Bit;0
+182;3;4548;U16;;Grid current calibration point1;;0.1;0;A/Bit;0
+183;3;4549;I16;;Grid current calibration coef1;;0.0001;0;/Bit;0
+184;3;4550;I16;;Grid current calibration offset1;;0.1;0;A/Bit;0
+185;3;4551;U16;;Grid current calibration point2;;0.1;0;A/Bit;0
+186;3;4552;I16;;Grid current calibration coef2;;0.0001;0;/Bit;0
+187;3;4553;I16;;Grid current calibration offset2;;0.1;0;A/Bit;0
+188;3;4554;U16;;Grid current calibration point3;;0.1;0;A/Bit;0
+189;3;4555;I16;;Grid current calibration coef3;;0.0001;0;/Bit;0
+190;3;4556;I16;;Grid current calibration offset3;;0.1;0;A/Bit;0
+191;3;4557;U16;;Grid current calibration point4;;0.1;0;A/Bit;0
+192;3;4558;I16;;Grid current calibration coef4;;0.0001;0;/Bit;0
+193;3;4559;I16;;Grid current calibration offset4;;0.1;0;A/Bit;0
+194;3;4560;U16;;Grid current calibration point5;;0.1;0;A/Bit;0
+195;3;4561;I16;;Grid current calibration coef5;;0.0001;0;/Bit;0
+196;3;4562;I16;;Grid current calibration offset5;;0.1;0;A/Bit;0
+197;3;4563;U16;;Grid power calibration point1;;1;0;W/Bit;0
+198;3;4564;I16;;Grid power calibration coef1;;0.0001;0;/Bit;0
+199;3;4565;I16;;Grid power calibration offset1;;1;0;W/Bit;0
+200;3;4566;U16;;Grid power calibration point2;;1;0;W/Bit;0
+201;3;4567;I16;;Grid power calibration coef2;;0.0001;0;/Bit;0
+202;3;4568;I16;;Grid power calibration offset2;;1;0;W/Bit;0
+203;3;4569;U16;;Grid power calibration point3;;1;0;W/Bit;0
+204;3;4570;I16;;Grid power calibration coef3;;0.0001;0;/Bit;0
+205;3;4571;I16;;Grid power calibration offset3;;1;0;W/Bit;0
+206;3;4572;U16;;Grid power calibration point4;;1;0;W/Bit;0
+207;3;4573;I16;;Grid power calibration coef4;;0.0001;0;/Bit;0
+208;3;4574;I16;;Grid power calibration offset4;;1;0;W/Bit;0
+209;3;4575;U16;;Grid power calibration point5;;1;0;W/Bit;0
+210;3;4576;I16;;Grid power calibration coef5;;0.0001;0;/Bit;0
+211;3;4577;I16;;Grid power calibration offset;;1;0;W/Bit;0
+212;3;4578;U16;;PV current calibration point1;;0.1;0;A/Bit;0
+213;3;4579;I16;;PV current calibration coef1;;0.0001;0;/Bit;0
+214;3;4580;I16;;PV current calibration offset1;;0.1;0;A/Bit;0
+215;3;4581;U16;;PV current calibration point2;;0.1;0;A/Bit;0
+216;3;4582;I16;;PV current calibration coef2;;0.0001;0;/Bit;0
+217;3;4583;I16;;PV current calibration offset2;;0.1;0;A/Bit;0
+218;3;4584;U16;;PV current calibration point3;;0.1;0;A/Bit;0
+219;3;4585;I16;;PV current calibration coef3;;0.0001;0;/Bit;0
+220;3;4586;I16;;PV current calibration offset3;;0.1;0;A/Bit;0
+221;3;4587;U16;;PV current calibration point4;;0.1;0;A/Bit;0
+222;3;4588;I16;;PV current calibration coef4;;0.0001;0;/Bit;0
+223;3;4589;I16;;PV current calibration offset4;;0.1;0;A/Bit;0
+224;3;4590;U16;;PV current calibration point5;;0.1;0;A/Bit;0
+225;3;4591;I16;;PV current calibration coef5;;0.0001;0;/Bit;0
+226;3;4592;I16;;PV current calibration offset5;;0.1;0;A/Bit;0
+227;3;4593;U16;;PV power calibration point1;;1;0;W/Bit;0
+228;3;4594;I16;;PV power calibration coef1;;0.0001;0;/Bit;0
+229;3;4595;I16;;PV power calibration offset1;;1;0;W/Bit;0
+230;3;4596;U16;;PV power calibration point2;;1;0;W/Bit;0
+231;3;4597;I16;;PV power calibration coef2;;0.0001;0;/Bit;0
+232;3;4598;I16;;PV power calibration offset2;;1;0;W/Bit;0
+233;3;4599;U16;;PV power calibration point3;;1;0;W/Bit;0
+234;3;4600;I16;;PV power calibration coef3;;0.0001;0;/Bit;0
+235;3;4601;I16;;PV power calibration offset3;;1;0;W/Bit;0
+236;3;4602;U16;;PV power calibration point4;;1;0;W/Bit;0
+237;3;4603;I16;;PV power calibration coef4;;0.0001;0;/Bit;0
+238;3;4604;I16;;PV power calibration offset4;;1;0;W/Bit;0
+239;3;4605;U16;;PV power calibration point5;;1;0;W/Bit;0
+240;3;4606;I16;;PV power calibration coef5;;0.0001;0;/Bit;0
+241;3;4607;I16;;PV power calibration offset5;;1;0;W/Bit;0
+242;3;40962;U16;;Topbmu soft version;;0.01;0;/bit;0
+243;3;40963;U16;;Topbmu protocol version;;1;0;;0
+244;3;40964;U16;;Topbmu hard version;;0.01;0;/bit;0
+245;3;40965;U16;;Topbmu max charge current;;0.1;0;A/bit;0
+246;3;40966;U16;;Topbmu max discharge current;;0.1;0;A/bit;0
+247;3;40967;U16;;Topbmu status flag;;1;0;;0
+248;3;40968;I16;;Topbmu max pole temperature;;1;0;;0
+249;3;40969;U16;;Topbmu voltage;;0.1;0;V/bit;0
+250;3;40970;I16;;Topbmu current;;0.1;0;A/bit;0
+251;3;40971;U16;;Topbmu insulated resistance;;1;0;;0
+252;3;40972;U16;;Topbmu SOC;;0.4;0;'%/bit;0
+253;3;40973;U16;;Topbmu SOH;;0.4;0;'%/bit;0
+254;3;40974;U16;;Topbmu min cell voltage;;0.001;0;v/bit;0
+255;3;40975;U16;;Topbmu min cell voltage ID;;1;0;;0
+256;3;40976;U16;;Topbmu max cell voltage;;0.001;0;v/bit;0
+257;3;40977;U16;;Topbmu max cell voltage ID;;1;0;;0
+258;3;40978;I16;;Topbmu min cell temperature;;1;0;;0
+259;3;40979;U16;;Topbmu min cell temperature ID;;1;0;;0
+260;3;40980;I16;;Topbmu max cell temperature;;1;0;;0
+261;3;40981;U16;;Topbmu max cell temperature ID;;1;0;;0
+262;3;40982;U16;;Topbmu max pole temperature ID;;1;0;;0
+263;3;40983;U16;;Topbmu version;;1;0;;0
+264;3;40984;U16;;Topbmu BMU version;;1;0;;0
+265;3;40985;U16;;Topbmu ISO version;;1;0;;0
+266;3;40986;U16;;Topbmu LMU version;;1;0;;0
+267;3;40987;U16;;Topbmu reset log;;1;0;;0
+268;3;40988;U16;;Topbmu restarts number;;1;0;;0
+269;3;40989;U16;;Topbmu clusters number;;1;0;;0
+270;3;41474;U16;;Bmu01 soft version;;0.01;0;/bit;0
+271;3;41475;U16;;Bmu01 hard version;;0.01;0;/bit;0
+272;3;41476;U16;;Bmu01 state;;1;0;;0
+273;3;41477;U16;;Bmu01 cluster voltage;;0.1;0;V/bit;0
+274;3;41478;I16;;Bmu01 cluster current;;0.1;0;A/bit;0
+275;3;41479;U16;;Bmu01 insulated resistance;;1;0;;0
+276;3;41480;U16;;Bmu01 SOC;;0.4;0;'%/bit;0
+277;3;41481;U16;;Bmu01 SOH;;0.4;0;'%/bit;0
+278;3;41492;U16;;Bmu01 ISO soft version;;0.01;0;;0
+279;3;41493;U16;;Bmu01 ISO hard version;;0.01;0;;0
+280;3;41500;U16;;Bmu01 LMU number;;1;0;;0
+281;3;41501;U16;;Bmu01 single cut fault code;;1;0;;0
+282;3;41502;U16;;Bmu01 reset log;;1;0;;0
+283;3;41503;U16;;Bmu01 restarts number;;1;0;;0
+284;3;41504;U16;;Bmu01 version;;1;0;;0
+285;3;41505;U16;;Bmu01 min cell voltage;;0.001;0;V;0
+286;3;41506;U16;;Bmu01 min cell voltage ID;;1;0;;0
+287;3;41507;U16;;Bmu01 max cell voltage;;0.001;0;V;0
+288;3;41508;U16;;Bmu01 max cell voltage ID;;1;0;;0
+289;3;41509;I16;;Bmu01 min cell temperature;;1;0;;0
+290;3;41510;U16;;Bmu01 min cell temperature ID;;1;0;;0
+291;3;41511;I16;;Bmu01 max cell temperature;;1;0;;0
+292;3;41512;U16;;Bmu01 max cell temperature ID;;1;0;;0
+293;3;41730;U16;;Bmu02 soft version;;0.01;0;/bit;0
+294;3;41731;U16;;Bmu02 hard version;;0.01;0;/bit;0
+295;3;41732;U16;;Bmu02 state;;1;0;;0
+296;3;41733;U16;;Bmu02 cluster voltage;;0.1;0;V/bit;0
+297;3;41734;I16;;Bmu02 cluster current;;0.1;0;A/bit;0
+298;3;41735;U16;;Bmu02 insulated resistance;;1;0;;0
+299;3;41736;U16;;Bmu02 SOC;;0.4;0;'%/bit;0
+300;3;41737;U16;;Bmu02 SOH;;0.4;0;'%/bit;0
+301;3;41748;U16;;Bmu02 ISO soft version;;0.01;0;;0
+302;3;41749;U16;;Bmu02 ISO hard version;;0.01;0;;0
+303;3;41756;U16;;Bmu02 LMU number;;1;0;;0
+304;3;41757;U16;;Bmu02 single cut fault code;;1;0;;0
+305;3;41758;U16;;Bmu02 reset log;;1;0;;0
+306;3;41759;U16;;Bmu02 restarts number;;1;0;;0
+307;3;41760;U16;;Bmu02 version;;1;0;;0
+308;3;41761;U16;;Bmu02 min cell voltage;;0.001;0;V;0
+309;3;41762;U16;;Bmu02 min cell voltage ID;;1;0;;0
+310;3;41763;U16;;Bmu02 max cell voltage;;0.001;0;V;0
+311;3;41764;U16;;Bmu02 max cell voltage ID;;1;0;;0
+312;3;41765;I16;;Bmu02 min cell temperature;;1;0;;0
+313;3;41766;U16;;Bmu02 min cell temperature ID;;1;0;;0
+314;3;41767;I16;;Bmu02 max cell temperature;;1;0;;0
+315;3;41768;U16;;Bmu02 max cell temperature ID;;1;0;;0
+316;3;41986;U16;;Bmu03 soft version;;0.01;0;/bit;0
+317;3;41987;U16;;Bmu03 hard version;;0.01;0;/bit;0
+318;3;41988;U16;;Bmu03 state;;1;0;;0
+319;3;41989;U16;;Bmu03 cluster voltage;;0.1;0;V/bit;0
+320;3;41990;I16;;Bmu03 cluster current;;0.1;0;A/bit;0
+321;3;41991;U16;;Bmu03 insulated resistance;;1;0;;0
+322;3;41992;U16;;Bmu03 SOC;;0.4;0;'%/bit;0
+323;3;41993;U16;;Bmu03 SOH;;0.4;0;'%/bit;0
+324;3;42004;U16;;Bmu03 ISO soft version;;0.01;0;;0
+325;3;42005;U16;;Bmu03 ISO hard version;;0.01;0;;0
+326;3;42012;U16;;Bmu03 LMU number;;1;0;;0
+327;3;42013;U16;;Bmu03 single cut fault code;;1;0;;0
+328;3;42014;U16;;Bmu03 reset log;;1;0;;0
+329;3;42015;U16;;Bmu03 restarts number;;1;0;;0
+330;3;42016;U16;;Bmu03 version;;1;0;;0
+331;3;42017;U16;;Bmu03 min cell voltage;;0.001;0;V;0
+332;3;42018;U16;;Bmu03 min cell voltage ID;;1;0;;0
+333;3;42019;U16;;Bmu03 max cell voltage;;0.001;0;V;0
+334;3;42020;U16;;Bmu03 max cell voltage ID;;1;0;;0
+335;3;42021;I16;;Bmu03 min cell temperature;;1;0;;0
+336;3;42022;U16;;Bmu03 min cell temperature ID;;1;0;;0
+337;3;42023;I16;;Bmu03 max cell temperature;;1;0;;0
+338;3;42024;U16;;Bmu03 max cell temperature ID;;1;0;;0
+339;3;42242;U16;;Bmu04 soft version;;0.01;0;/bit;0
+340;3;42243;U16;;Bmu04 hard version;;0.01;0;/bit;0
+341;3;42244;U16;;Bmu04 state;;1;0;;0
+342;3;42245;U16;;Bmu04 cluster voltage;;0.1;0;V/bit;0
+343;3;42246;I16;;Bmu04 cluster current;;0.1;0;A/bit;0
+344;3;42247;U16;;Bmu04 insulated resistance;;1;0;;0
+345;3;42248;U16;;Bmu04 SOC;;0.4;0;'%/bit;0
+346;3;42249;U16;;Bmu04 SOH;;0.4;0;'%/bit;0
+347;3;42260;U16;;Bmu04 ISO soft version;;0.01;0;;0
+348;3;42261;U16;;Bmu04 ISO hard version;;0.01;0;;0
+349;3;42268;U16;;Bmu04 LMU number;;1;0;;0
+350;3;42269;U16;;Bmu04 single cut fault code;;1;0;;0
+351;3;42270;U16;;Bmu04 reset log;;1;0;;0
+352;3;42271;U16;;Bmu04 restarts number;;1;0;;0
+353;3;42272;U16;;Bmu04 version;;1;0;;0
+354;3;42273;U16;;Bmu04 min cell voltage;;0.001;0;V;0
+355;3;42274;U16;;Bmu04 min cell voltage ID;;1;0;;0
+356;3;42275;U16;;Bmu04 max cell voltage;;0.001;0;V;0
+357;3;42276;U16;;Bmu04 max cell voltage ID;;1;0;;0
+358;3;42277;I16;;Bmu04 min cell temperature;;1;0;;0
+359;3;42278;U16;;Bmu04 min cell temperature ID;;1;0;;0
+360;3;42279;I16;;Bmu04 max cell temperature;;1;0;;0
+361;3;42280;U16;;Bmu04 max cell temperature ID;;1;0;;0
+362;3;42498;U16;;Bmu05 soft version;;0.01;0;/bit;0
+363;3;42499;U16;;Bmu05 hard version;;0.01;0;/bit;0
+364;3;42500;U16;;Bmu05 state;;1;0;;0
+365;3;42501;U16;;Bmu05 cluster voltage;;0.1;0;V/bit;0
+366;3;42502;I16;;Bmu05 cluster current;;0.1;0;A/bit;0
+367;3;42503;U16;;Bmu05 insulated resistance;;1;0;;0
+368;3;42504;U16;;Bmu05 SOC;;0.4;0;'%/bit;0
+369;3;42505;U16;;Bmu05 SOH;;0.4;0;'%/bit;0
+370;3;42516;U16;;Bmu05 ISO soft version;;0.01;0;;0
+371;3;42517;U16;;Bmu05 ISO hard version;;0.01;0;;0
+372;3;42524;U16;;Bmu05 LMU number;;1;0;;0
+373;3;42525;U16;;Bmu05 single cut fault code;;1;0;;0
+374;3;42526;U16;;Bmu05 reset log;;1;0;;0
+375;3;42527;U16;;Bmu05 restarts number;;1;0;;0
+376;3;42528;U16;;Bmu05 version;;1;0;;0
+377;3;42529;U16;;Bmu05 min cell voltage;;0.001;0;V;0
+378;3;42530;U16;;Bmu05 min cell voltage ID;;1;0;;0
+379;3;42531;U16;;Bmu05 max cell voltage;;0.001;0;V;0
+380;3;42532;U16;;Bmu05 max cell voltage ID;;1;0;;0
+381;3;42533;I16;;Bmu05 min cell temperature;;1;0;;0
+382;3;42534;U16;;Bmu05 min cell temperature ID;;1;0;;0
+383;3;42535;I16;;Bmu05 max cell temperature;;1;0;;0
+384;3;42536;U16;;Bmu05 max cell temperature ID;;1;0;;0
+385;3;42754;U16;;Bmu06 soft version;;0.01;0;/bit;0
+386;3;42755;U16;;Bmu06 hard version;;0.01;0;/bit;0
+387;3;42756;U16;;Bmu06 state;;1;0;;0
+388;3;42757;U16;;Bmu06 cluster voltage;;0.1;0;V/bit;0
+389;3;42758;I16;;Bmu06 cluster current;;0.1;0;A/bit;0
+390;3;42759;U16;;Bmu06 insulated resistance;;1;0;;0
+391;3;42760;U16;;Bmu06 SOC;;0.4;0;'%/bit;0
+392;3;42761;U16;;Bmu06 SOH;;0.4;0;'%/bit;0
+393;3;42772;U16;;Bmu06 ISO soft version;;0.01;0;;0
+394;3;42773;U16;;Bmu06 ISO hard version;;0.01;0;;0
+395;3;42780;U16;;Bmu06 LMU number;;1;0;;0
+396;3;42781;U16;;Bmu06 single cut fault code;;1;0;;0
+397;3;42782;U16;;Bmu06 reset log;;1;0;;0
+398;3;42783;U16;;Bmu06 restarts number;;1;0;;0
+399;3;42784;U16;;Bmu06 version;;1;0;;0
+400;3;42785;U16;;Bmu06 min cell voltage;;0.001;0;V;0
+401;3;42786;U16;;Bmu06 min cell voltage ID;;1;0;;0
+402;3;42787;U16;;Bmu06 max cell voltage;;0.001;0;V;0
+403;3;42788;U16;;Bmu06 max cell voltage ID;;1;0;;0
+404;3;42789;I16;;Bmu06 min cell temperature;;1;0;;0
+405;3;42790;U16;;Bmu06 min cell temperature ID;;1;0;;0
+406;3;42791;I16;;Bmu06 max cell temperature;;1;0;;0
+407;3;42792;U16;;Bmu06 max cell temperature ID;;1;0;;0
+408;3;43010;U16;;Bmu07 soft version;;0.01;0;/bit;0
+409;3;43011;U16;;Bmu07 hard version;;0.01;0;/bit;0
+410;3;43012;U16;;Bmu07 state;;1;0;;0
+411;3;43013;U16;;Bmu07 cluster voltage;;0.1;0;V/bit;0
+412;3;43014;I16;;Bmu07 cluster current;;0.1;0;A/bit;0
+413;3;43015;U16;;Bmu07 insulated resistance;;1;0;;0
+414;3;43016;U16;;Bmu07 SOC;;0.4;0;'%/bit;0
+415;3;43017;U16;;Bmu07 SOH;;0.4;0;'%/bit;0
+416;3;43028;U16;;Bmu07 ISO soft version;;0.01;0;;0
+417;3;43029;U16;;Bmu07 ISO hard version;;0.01;0;;0
+418;3;43036;U16;;Bmu07 LMU number;;1;0;;0
+419;3;43037;U16;;Bmu07 single cut fault code;;1;0;;0
+420;3;43038;U16;;Bmu07 reset log;;1;0;;0
+421;3;43039;U16;;Bmu07 restarts number;;1;0;;0
+422;3;43040;U16;;Bmu07 version;;1;0;;0
+423;3;43041;U16;;Bmu07 min cell voltage;;0.001;0;V;0
+424;3;43042;U16;;Bmu07 min cell voltage ID;;1;0;;0
+425;3;43043;U16;;Bmu07 max cell voltage;;0.001;0;V;0
+426;3;43044;U16;;Bmu07 max cell voltage ID;;1;0;;0
+427;3;43045;I16;;Bmu07 min cell temperature;;1;0;;0
+428;3;43046;U16;;Bmu07 min cell temperature ID;;1;0;;0
+429;3;43047;I16;;Bmu07 max cell temperature;;1;0;;0
+430;3;43048;U16;;Bmu07 max cell temperature ID;;1;0;;0
+431;3;43266;U16;;Bmu08 soft version;;0.01;0;/bit;0
+432;3;43267;U16;;Bmu08 hard version;;0.01;0;/bit;0
+433;3;43268;U16;;Bmu08 state;;1;0;;0
+434;3;43269;U16;;Bmu08 cluster voltage;;0.1;0;V/bit;0
+435;3;43270;I16;;Bmu08 cluster current;;0.1;0;A/bit;0
+436;3;43271;U16;;Bmu08 insulated resistance;;1;0;;0
+437;3;43272;U16;;Bmu08 SOC;;0.4;0;'%/bit;0
+438;3;43273;U16;;Bmu08 SOH;;0.4;0;'%/bit;0
+439;3;43284;U16;;Bmu08 ISO soft version;;0.01;0;;0
+440;3;43285;U16;;Bmu08 ISO hard version;;0.01;0;;0
+441;3;43292;U16;;Bmu08 LMU number;;1;0;;0
+442;3;43293;U16;;Bmu08 single cut fault code;;1;0;;0
+443;3;43294;U16;;Bmu08 reset log;;1;0;;0
+444;3;43295;U16;;Bmu08 restarts number;;1;0;;0
+445;3;43296;U16;;Bmu08 version;;1;0;;0
+446;3;43297;U16;;Bmu08 min cell voltage;;0.001;0;V;0
+447;3;43298;U16;;Bmu08 min cell voltage ID;;1;0;;0
+448;3;43299;U16;;Bmu08 max cell voltage;;0.001;0;V;0
+449;3;43300;U16;;Bmu08 max cell voltage ID;;1;0;;0
+450;3;43301;I16;;Bmu08 min cell temperature;;1;0;;0
+451;3;43302;U16;;Bmu08 min cell temperature ID;;1;0;;0
+452;3;43303;I16;;Bmu08 max cell temperature;;1;0;;0
+453;3;43304;U16;;Bmu08 max cell temperature ID;;1;0;;0
+454;3;43522;U16;;Bmu09 soft version;;0.01;0;/bit;0
+455;3;43523;U16;;Bmu09 hard version;;0.01;0;/bit;0
+456;3;43524;U16;;Bmu09 state;;1;0;;0
+457;3;43525;U16;;Bmu09 cluster voltage;;0.1;0;V/bit;0
+458;3;43526;I16;;Bmu09 cluster current;;0.1;0;A/bit;0
+459;3;43527;U16;;Bmu09 insulated resistance;;1;0;;0
+460;3;43528;U16;;Bmu09 SOC;;0.4;0;'%/bit;0
+461;3;43529;U16;;Bmu09 SOH;;0.4;0;'%/bit;0
+462;3;43540;U16;;Bmu09 ISO soft version;;0.01;0;;0
+463;3;43541;U16;;Bmu03 ISO hard version_43541;;0.01;0;;0
+464;3;43548;U16;;Bmu09 LMU number;;1;0;;0
+465;3;43549;U16;;Bmu09 single cut fault code;;1;0;;0
+466;3;43550;U16;;Bmu09 reset log;;1;0;;0
+467;3;43551;U16;;Bmu09 restarts number;;1;0;;0
+468;3;43552;U16;;Bmu09 version;;1;0;;0
+469;3;43553;U16;;Bmu09 min cell voltage;;0.001;0;V;0
+470;3;43554;U16;;Bmu09 min cell voltage ID;;1;0;;0
+471;3;43555;U16;;Bmu09 max cell voltage;;0.001;0;V;0
+472;3;43556;U16;;Bmu09 max cell voltage ID;;1;0;;0
+473;3;43557;I16;;Bmu09 min cell temperature;;1;0;;0
+474;3;43558;U16;;Bmu09 min cell temperature ID;;1;0;;0
+475;3;43559;I16;;Bmu09 max cell temperature;;1;0;;0
+476;3;43560;U16;;Bmu09 max cell temperature ID;;1;0;;0
+477;3;43778;U16;;Bmu10 soft version;;0.01;0;/bit;0
+478;3;43779;U16;;Bmu10 hard version;;0.01;0;/bit;0
+479;3;43780;U16;;Bmu10 state;;1;0;;0
+480;3;43781;U16;;Bmu10 cluster voltage;;0.1;0;V/bit;0
+481;3;43782;I16;;Bmu10 cluster current;;0.1;0;A/bit;0
+482;3;43783;U16;;Bmu10 insulated resistance;;1;0;;0
+483;3;43784;U16;;Bmu10 SOC;;0.4;0;'%/bit;0
+484;3;43785;U16;;Bmu10 SOH;;0.4;0;'%/bit;0
+485;3;43796;U16;;Bmu10 ISO soft version;;0.01;0;;0
+486;3;43797;U16;;Bmu10 ISO hard version;;0.01;0;;0
+487;3;43804;U16;;Bmu10 LMU number;;1;0;;0
+488;3;43805;U16;;Bmu10 single cut fault code;;1;0;;0
+489;3;43806;U16;;Bmu10 reset log;;1;0;;0
+490;3;43807;U16;;Bmu10 restarts number;;1;0;;0
+491;3;43808;U16;;Bmu10 version;;1;0;;0
+492;3;43809;U16;;Bmu10 min cell voltage;;0.001;0;V;0
+493;3;43810;U16;;Bmu10 min cell voltage ID;;1;0;;0
+494;3;43811;U16;;Bmu10 max cell voltage;;0.001;0;V;0
+495;3;43812;U16;;Bmu10 max cell voltage ID;;1;0;;0
+496;3;43813;I16;;Bmu10 min cell temperature;;1;0;;0
+497;3;43814;U16;;Bmu10 min cell temperature ID;;1;0;;0
+498;3;43815;I16;;Bmu10 max cell temperature;;1;0;;0
+499;3;43816;U16;;Bmu10 max cell temperature ID;;1;0;;0
+500;3;44034;U16;;Bmu11 soft version;;0.01;0;/bit;0
+501;3;44035;U16;;Bmu11 hard version;;0.01;0;/bit;0
+502;3;44036;U16;;Bmu11 state;;1;0;;0
+503;3;44037;U16;;Bmu11 cluster voltage;;0.1;0;V/bit;0
+504;3;44038;I16;;Bmu11 cluster current;;0.1;0;A/bit;0
+505;3;44039;U16;;Bmu11 insulated resistance;;1;0;;0
+506;3;44040;U16;;Bmu11 SOC;;0.4;0;'%/bit;0
+507;3;44041;U16;;Bmu11 SOH;;0.4;0;'%/bit;0
+508;3;44052;U16;;Bmu11 ISO soft version;;0.01;0;;0
+509;3;44053;U16;;Bmu11 ISO hard version;;0.01;0;;0
+510;3;44060;U16;;Bmu10 LMU number_44060;;1;0;;0
+511;3;44061;U16;;Bmu11 single cut fault code;;1;0;;0
+512;3;44062;U16;;Bmu11 reset log;;1;0;;0
+513;3;44063;U16;;Bmu11 restarts number;;1;0;;0
+514;3;44064;U16;;Bmu11 version;;1;0;;0
+515;3;44065;U16;;Bmu11 min cell voltage;;0.001;0;V;0
+516;3;44066;U16;;Bmu11 min cell voltage ID;;1;0;;0
+517;3;44067;U16;;Bmu11 max cell voltage;;0.001;0;V;0
+518;3;44068;U16;;Bmu11 max cell voltage ID;;1;0;;0
+519;3;44069;I16;;Bmu11 min cell temperature;;1;0;;0
+520;3;44070;U16;;Bmu11 min cell temperature ID;;1;0;;0
+521;3;44071;I16;;Bmu11 max cell temperature;;1;0;;0
+522;3;44072;U16;;Bmu11 max cell temperature ID;;1;0;;0
+523;3;44290;U16;;Bmu12 soft version;;0.01;0;/bit;0
+524;3;44291;U16;;Bmu12 hard version;;0.01;0;/bit;0
+525;3;44292;U16;;Bmu12 state;;1;0;;0
+526;3;44293;U16;;Bmu12 cluster voltage;;0.1;0;V/bit;0
+527;3;44294;I16;;Bmu12 cluster current;;0.1;0;A/bit;0
+528;3;44295;U16;;Bmu12 insulated resistance;;1;0;;0
+529;3;44296;U16;;Bmu12 SOC;;0.4;0;'%/bit;0
+530;3;44297;U16;;Bmu12 SOH;;0.4;0;'%/bit;0
+531;3;44308;U16;;Bmu12 ISO soft version;;0.01;0;;0
+532;3;44309;U16;;Bmu12 ISO hard version;;0.01;0;;0
+533;3;44316;U16;;Bmu12 LMU number;;1;0;;0
+534;3;44317;U16;;Bmu12 single cut fault code;;1;0;;0
+535;3;44318;U16;;Bmu12 reset log;;1;0;;0
+536;3;44319;U16;;Bmu12 restarts number;;1;0;;0
+537;3;44320;U16;;Bmu12 version;;1;0;;0
+538;3;44321;U16;;Bmu12 min cell voltage;;0.001;0;V;0
+539;3;44322;U16;;Bmu12 min cell voltage ID;;1;0;;0
+540;3;44323;U16;;Bmu12 max cell voltage;;0.001;0;V;0
+541;3;44324;U16;;Bmu12 max cell voltage ID;;1;0;;0
+542;3;44325;I16;;Bmu12 min cell temperature;;1;0;;0
+543;3;44326;U16;;Bmu12 min cell temperature ID;;1;0;;0
+544;3;44327;I16;;Bmu12 max cell temperature;;1;0;;0
+545;3;44328;U16;;Bmu12 max cell temperature ID;;1;0;;0
+546;3;44546;U16;;Bmu13 soft version;;0.01;0;/bit;0
+547;3;44547;U16;;Bmu13 hard version;;0.01;0;/bit;0
+548;3;44548;U16;;Bmu13 state;;1;0;;0
+549;3;44549;U16;;Bmu13 cluster voltage;;0.1;0;V/bit;0
+550;3;44550;I16;;Bmu13 cluster current;;0.1;0;A/bit;0
+551;3;44551;U16;;Bmu13 insulated resistance;;1;0;;0
+552;3;44552;U16;;Bmu13 SOC;;0.4;0;'%/bit;0
+553;3;44553;U16;;Bmu13 SOH;;0.4;0;'%/bit;0
+554;3;44564;U16;;Bmu13 ISO soft version;;0.01;0;;0
+555;3;44565;U16;;Bmu13 ISO hard version;;0.01;0;;0
+556;3;44572;U16;;Bmu13 LMU number;;1;0;;0
+557;3;44573;U16;;Bmu13 single cut fault code;;1;0;;0
+558;3;44574;U16;;Bmu13reset log;;1;0;;0
+559;3;44575;U16;;Bmu13 restarts number;;1;0;;0
+560;3;44576;U16;;Bmu13 version;;1;0;;0
+561;3;44577;U16;;Bmu13 min cell voltage;;0.001;0;V;0
+562;3;44578;U16;;Bmu13 min cell voltage ID;;1;0;;0
+563;3;44579;U16;;Bmu13 max cell voltage;;0.001;0;V;0
+564;3;44580;U16;;Bmu13 max cell voltage ID;;1;0;;0
+565;3;44581;I16;;Bmu13 min cell temperature;;1;0;;0
+566;3;44582;U16;;Bmu13 min cell temperature ID;;1;0;;0
+567;3;44583;I16;;Bmu13 max cell temperature;;1;0;;0
+568;3;44584;U16;;Bmu13 max cell temperature ID;;1;0;;0
+569;3;44802;U16;;Bmu14 soft version;;0.01;0;/bit;0
+570;3;44803;U16;;Bmu14 hard version;;0.01;0;/bit;0
+571;3;44804;U16;;Bmu14 state;;1;0;;0
+572;3;44805;U16;;Bmu14 cluster voltage;;0.1;0;V/bit;0
+573;3;44806;I16;;Bmu14 cluster current;;0.1;0;A/bit;0
+574;3;44807;U16;;Bmu14 insulated resistance;;1;0;;0
+575;3;44808;U16;;Bmu14 SOC;;0.4;0;'%/bit;0
+576;3;44809;U16;;Bmu14 SOH;;0.4;0;'%/bit;0
+577;3;44820;U16;;Bmu14 ISO soft version;;0.01;0;;0
+578;3;44821;U16;;Bmu14 ISO hard version;;0.01;0;;0
+579;3;44828;U16;;Bmu14 LMU number;;1;0;;0
+580;3;44829;U16;;Bmu14single cut fault code;;1;0;;0
+581;3;44830;U16;;Bmu14 reset log;;1;0;;0
+582;3;44831;U16;;Bmu14 restarts number;;1;0;;0
+583;3;44832;U16;;Bmu14 version;;1;0;;0
+584;3;44833;U16;;Bmu14 min cell voltage;;0.001;0;V;0
+585;3;44834;U16;;Bmu14 min cell voltage ID;;1;0;;0
+586;3;44835;U16;;Bmu14 max cell voltage;;0.001;0;V;0
+587;3;44836;U16;;Bmu14 max cell voltage ID;;1;0;;0
+588;3;44837;I16;;Bmu14 min cell temperature;;1;0;;0
+589;3;44838;U16;;Bmu14 min cell temperature ID;;1;0;;0
+590;3;44839;I16;;Bmu14 max cell temperature;;1;0;;0
+591;3;44840;U16;;Bmu14 max cell temperature ID;;1;0;;0
+592;3;45058;U16;;Bmu15 soft version;;0.01;0;/bit;0
+593;3;45059;U16;;Bmu15 hard version;;0.01;0;/bit;0
+594;3;45060;U16;;Bmu15 state;;1;0;;0
+595;3;45061;U16;;Bmu15 cluster voltage;;0.1;0;V/bit;0
+596;3;45062;I16;;Bmu15 cluster current;;0.1;0;A/bit;0
+597;3;45063;U16;;Bmu15 insulated resistance;;1;0;;0
+598;3;45064;U16;;Bmu15 SOC;;0.4;0;'%/bit;0
+599;3;45065;U16;;Bmu15 SOH;;0.4;0;'%/bit;0
+600;3;45076;U16;;Bmu15 ISO soft version;;0.01;0;;0
+601;3;45077;U16;;Bmu15 ISO hard version;;0.01;0;;0
+602;3;45084;U16;;Bmu15 LMU number;;1;0;;0
+603;3;45085;U16;;Bmu15 single cut fault code;;1;0;;0
+604;3;45086;U16;;Bmu15 reset log;;1;0;;0
+605;3;45087;U16;;Bmu15 restarts number;;1;0;;0
+606;3;45088;U16;;Bmu15 version;;1;0;;0
+607;3;45089;U16;;Bmu15 min cell voltage;;0.001;0;V;0
+608;3;45090;U16;;Bmu15 min cell voltage ID;;1;0;;0
+609;3;45091;U16;;Bmu15 max cell voltage;;0.001;0;V;0
+610;3;45092;U16;;Bmu15 max cell voltage ID;;1;0;;0
+611;3;45093;I16;;Bmu15 min cell temperature;;1;0;;0
+612;3;45094;U16;;Bmu15 min cell temperature ID;;1;0;;0
+613;3;45095;I16;;Bmu15 max cell temperature;;1;0;;0
+614;3;45096;U16;;Bmu15 max cell temperature ID;;1;0;;0
+615;3;45314;U16;;Bmu16 soft version;;0.01;0;/bit;0
+616;3;45315;U16;;Bmu16 hard version;;0.01;0;/bit;0
+617;3;45316;U16;;Bmu16 state;;1;0;;0
+618;3;45317;U16;;Bmu16 cluster voltage;;0.1;0;V/bit;0
+619;3;45318;I16;;Bmu16 cluster current;;0.1;0;A/bit;0
+620;3;45319;U16;;Bmu16 insulated resistance;;1;0;;0
+621;3;45320;U16;;Bmu16 SOC;;0.4;0;'%/bit;0
+622;3;45321;U16;;Bmu16 SOH;;0.4;0;'%/bit;0
+623;3;45332;U16;;Bmu16 ISO soft version;;0.01;0;;0
+624;3;45333;U16;;Bmu16 ISO hard version;;0.01;0;;0
+625;3;45340;U16;;Bmu16 LMU number;;1;0;;0
+626;3;45341;U16;;Bmu16 single cut fault code;;1;0;;0
+627;3;45342;U16;;Bmu16 reset log;;1;0;;0
+628;3;45343;U16;;Bmu16 restarts number;;1;0;;0
+629;3;45344;U16;;Bmu16 version;;1;0;;0
+630;3;45345;U16;;Bmu16 min cell voltage;;0.001;0;V;0
+631;3;45346;U16;;Bmu16 min cell voltage ID;;1;0;;0
+632;3;45347;U16;;Bmu16 max cell voltage;;0.001;0;V;0
+633;3;45348;U16;;Bmu16 max cell voltage ID;;1;0;;0
+634;3;45350;U16;;Bmu16 min cell temperature ID;;1;0;;0
+635;3;45351;I16;;Bmu16 max cell temperature;;1;0;;0
+636;3;45352;U16;;Bmu16 max cell temperature ID;;1;0;;0
+637;3;45570;U16;;Bmu17 soft version;;0.01;0;/bit;0
+638;3;45571;U16;;Bmu17 hard version;;0.01;0;/bit;0
+639;3;45572;U16;;Bmu17 state;;1;0;;0
+640;3;45573;U16;;Bmu17 cluster voltage;;0.1;0;V/bit;0
+641;3;45574;I16;;Bmu17 cluster current;;0.1;0;A/bit;0
+642;3;45575;U16;;Bmu17 insulated resistance;;1;0;;0
+643;3;45576;U16;;Bmu17 SOC;;0.4;0;'%/bit;0
+644;3;45577;U16;;Bmu17 SOH;;0.4;0;'%/bit;0
+645;3;45588;U16;;Bmu17 ISO soft version;;0.01;0;;0
+646;3;45589;U16;;Bmu17 ISO hard version;;0.01;0;;0
+647;3;45596;U16;;Bmu17 LMU number;;1;0;;0
+648;3;45597;U16;;Bmu17 single cut fault code;;1;0;;0
+649;3;45598;U16;;Bmu17 reset log;;1;0;;0
+650;3;45599;U16;;Bmu17 restarts number;;1;0;;0
+651;3;45600;U16;;Bmu17 version;;1;0;;0
+652;3;45601;U16;;Bmu17 min cell voltage;;0.001;0;V;0
+653;3;45602;U16;;Bmu17 min cell voltage ID;;1;0;;0
+654;3;45603;U16;;Bmu17 max cell voltage;;0.001;0;V;0
+655;3;45604;U16;;Bmu17 max cell voltage ID;;1;0;;0
+656;3;45605;I16;;Bmu17 min cell temperature;;1;0;;0
+657;3;45606;U16;;Bmu17 min cell temperature ID;;1;0;;0
+658;3;45607;I16;;Bmu17 max cell temperature;;1;0;;0
+659;3;45608;U16;;Bmu17 max cell temperature ID;;1;0;;0
+660;3;45826;U16;;Bmu18 soft version;;0.01;0;/bit;0
+661;3;45827;U16;;Bmu18 hard version;;0.01;0;/bit;0
+662;3;45828;U16;;Bmu18 state;;1;0;;0
+663;3;45829;U16;;Bmu18 cluster voltage;;0.1;0;V/bit;0
+664;3;45830;I16;;Bmu18 cluster current;;0.1;0;A/bit;0
+665;3;45831;U16;;Bmu18 insulated resistance;;1;0;;0
+666;3;45832;U16;;Bmu18 SOC;;0.4;0;'%/bit;0
+667;3;45833;U16;;Bmu18 SOH;;0.4;0;'%/bit;0
+668;3;45844;U16;;Bmu18 ISO soft version;;0.01;0;;0
+669;3;45845;U16;;Bmu18 ISO hard version;;0.01;0;;0
+670;3;45852;U16;;Bmu18 LMU number;;1;0;;0
+671;3;45853;U16;;Bmu18 single cut fault code;;1;0;;0
+672;3;45854;U16;;Bmu18 reset log;;1;0;;0
+673;3;45855;U16;;Bmu18 restarts number;;1;0;;0
+674;3;45856;U16;;Bmu18 version;;1;0;;0
+675;3;45857;U16;;Bmu18 min cell voltage;;0.001;0;V;0
+676;3;45858;U16;;Bmu18 min cell voltage ID;;1;0;;0
+677;3;45859;U16;;Bmu18 max cell voltage;;0.001;0;V;0
+678;3;45861;I16;;Bmu18 min cell temperature;;1;0;;0
+679;3;45862;U16;;Bmu18 min cell temperature ID;;1;0;;0
+680;3;45863;I16;;Bmu18 max cell temperature;;1;0;;0
+681;3;45864;U16;;Bmu18 max cell temperature ID;;1;0;;0
+682;3;46082;U16;;Bmu19 soft version;;0.01;0;/bit;0
+683;3;46083;U16;;Bmu19 hard version;;0.01;0;/bit;0
+684;3;46084;U16;;Bmu19 state;;1;0;;0
+685;3;46085;U16;;Bmu19 cluster voltage;;0.1;0;V/bit;0
+686;3;46086;I16;;Bmu19 cluster current;;0.1;0;A/bit;0
+687;3;46087;U16;;Bmu19 insulated resistance;;1;0;;0
+688;3;46088;U16;;Bmu19 SOC;;0.4;0;'%/bit;0
+689;3;46089;U16;;Bmu19 SOH;;0.4;0;'%/bit;0
+690;3;46100;U16;;Bmu19 ISO soft version;;0.01;0;;0
+691;3;46101;U16;;Bmu19 ISO hard version;;0.01;0;;0
+692;3;46108;U16;;Bmu19 LMU number;;1;0;;0
+693;3;46109;U16;;Bmu19 single cut fault code;;1;0;;0
+694;3;46110;U16;;Bmu19 reset log;;1;0;;0
+695;3;46111;U16;;Bmu19 restarts number;;1;0;;0
+696;3;46112;U16;;Bmu19 version;;1;0;;0
+697;3;46113;U16;;Bmu19 min cell voltage;;0.001;0;V;0
+698;3;46114;U16;;Bmu19 min cell voltage ID;;1;0;;0
+699;3;46115;U16;;Bmu19 max cell voltage;;0.001;0;V;0
+700;3;46116;U16;;Bmu19 max cell voltage ID;;1;0;;0
+701;3;46117;I16;;Bmu19 min cell temperature;;1;0;;0
+702;3;46118;U16;;Bmu19 min cell temperature ID;;1;0;;0
+703;3;46119;I16;;Bmu19 max cell temperature;;1;0;;0
+704;3;46120;U16;;Bmu19 max cell temperature ID;;1;0;;0
+705;3;46338;U16;;Bmu20 soft version;;0.01;0;/bit;0
+706;3;46339;U16;;Bmu20 hard version;;0.01;0;/bit;0
+707;3;46340;U16;;Bmu20 state;;1;0;;0
+708;3;46341;U16;;Bmu20 cluster voltage;;0.1;0;V/bit;0
+709;3;46342;I16;;Bmu20 cluster current;;0.1;0;A/bit;0
+710;3;46343;U16;;Bmu20 insulated resistance;;1;0;;0
+711;3;46344;U16;;Bmu20 SOC;;0.4;0;'%/bit;0
+712;3;46345;U16;;Bmu20 SOH;;0.4;0;'%/bit;0
+713;3;46356;U16;;Bmu20 ISO soft version;;0.01;0;;0
+714;3;46357;U16;;Bmu20 ISO hard version;;0.01;0;;0
+715;3;46364;U16;;Bmu20 LMU number;;1;0;;0
+716;3;46365;U16;;Bmu20 single cut fault code;;1;0;;0
+717;3;46366;U16;;Bmu20 reset log;;1;0;;0
+718;3;46367;U16;;Bmu20 restarts number;;1;0;;0
+719;3;46368;U16;;Bmu20 version;;1;0;;0
+720;3;46369;U16;;Bmu20 min cell voltage;;0.001;0;V;0
+721;3;46370;U16;;Bmu20 min cell voltage ID;;1;0;;0
+722;3;46371;U16;;Bmu20 max cell voltage;;0.001;0;V;0
+723;3;46372;U16;;Bmu20 max cell voltage ID;;1;0;;0
+724;3;46373;I16;;Bmu20 min cell temperature;;1;0;;0
+725;3;46374;U16;;Bmu20 min cell temperature ID;;1;0;;0
+726;3;46375;I16;;Bmu20 max cell temperature;;1;0;;0
+727;3;46376;U16;;Bmu20 max cell temperature ID;;1;0;;0

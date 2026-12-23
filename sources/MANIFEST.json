@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T05:31:08.089638+00:00",
+  "last_updated": "2026-12-23T05:34:16.496398+00:00",
   "total_documents": 428,
   "total_manufacturers": 93,
   "documents": [
@@ -586,8 +586,10 @@
       "models_covered": [
         "AlphaESS SMILET30 Modbus RTU V123"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "BAT_AlphaESS_SMILE_T30_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:33:51.713399+00:00"
     },
     {
       "document_id": "SRC-ATM-001",
@@ -7836,8 +7838,26 @@
       "models_covered": [
         "SMA Modbus-TI-en-22"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "BAT_SMA_SBS2_5_1VL_40_Generic.csv",
+        "BAT_SMA_SB_3600_5000SE_10_Generic.csv",
+        "BAT_SMA_SI_30_80H_11_Generic.csv",
+        "INV_SMA_SB_n000TL_JP_22_Generic.csv",
+        "INV_SMA_SB_n000TL_US_22_Generic.csv",
+        "INV_SMA_SB_nn00TLST_21_Generic.csv",
+        "INV_SMA_SB_nn00TL_21_Generic.csv",
+        "INV_SMA_SBn_n_1AV_40_Generic.csv",
+        "INV_SMA_SBn_n_1SP_US_40_Generic.csv",
+        "INV_SMA_SBn_n_1VL_40_Generic.csv",
+        "INV_SMA_STP_nn000TLEE_10_Generic.csv",
+        "INV_SMA_STP_nn000TLEE_JP10_11_Generic.csv",
+        "INV_SMA_STP_nn000TL_10_Generic.csv",
+        "INV_SMA_STP_nn000TL_20_Generic.csv",
+        "INV_SMA_STP_nn000TL_30_Generic.csv",
+        "INV_SMA_STP_nn000TL_JP_30_Generic.csv",
+        "INV_SMA_STP_nn000TL_US_10_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:34:16.496398+00:00"
     },
     {
       "document_id": "SRC-SMA-016",

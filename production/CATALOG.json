@@ -1,24 +1,24 @@
 {
-  "total_files": 805,
+  "total_files": 823,
   "prefixes": {
-    "BAT": 27,
+    "BAT": 31,
     "COM": 31,
-    "INV": 377,
+    "INV": 391,
     "MET": 168,
     "OTH": 129,
     "SEN": 73
   },
-  "manufacturers_count": 156,
+  "manufacturers_count": 157,
   "manufacturers": {
     "Victron": 79,
     "Fronius": 39,
     "ABB": 38,
+    "SMA": 37,
     "Delta": 35,
     "Schneider": 32,
     "Huawei": 29,
     "GoodWe": 24,
     "Kaco": 22,
-    "SMA": 20,
     "Sungrow": 18,
     "Socomec": 15,
     "Lufft": 13,
@@ -105,6 +105,7 @@
     "AdvancedEnergy": 1,
     "Advantech": 1,
     "Alan": 1,
+    "AlphaESS": 1,
     "Anexo": 1,
     "APsystems": 1,
     "Atersa": 1,
@@ -581,6 +582,15 @@
       "model": "UPM209",
       "registers": 10,
       "size_bytes": 715
+    },
+    {
+      "filename": "BAT_AlphaESS_SMILE_T30_Generic.csv",
+      "path": "AlphaESS/SMILE_T30/WebdynSunPM/BAT_AlphaESS_SMILE_T30_Generic.csv",
+      "prefix": "BAT",
+      "manufacturer": "AlphaESS",
+      "model": "SMILE_T30",
+      "registers": 727,
+      "size_bytes": 38424
     },
     {
       "filename": "BAT_AlroSolar_Alro_Generic.csv",
@@ -5326,6 +5336,33 @@
       "size_bytes": 38167
     },
     {
+      "filename": "BAT_SMA_SB_3600_5000SE_10_Generic.csv",
+      "path": "SMA/SB_3600_5000SE_10/WebdynSunPM/BAT_SMA_SB_3600_5000SE_10_Generic.csv",
+      "prefix": "BAT",
+      "manufacturer": "SMA",
+      "model": "SB_3600_5000SE_10",
+      "registers": 154,
+      "size_bytes": 9161
+    },
+    {
+      "filename": "BAT_SMA_SBS2_5_1VL_40_Generic.csv",
+      "path": "SMA/SBS2_5_1VL_40/WebdynSunPM/BAT_SMA_SBS2_5_1VL_40_Generic.csv",
+      "prefix": "BAT",
+      "manufacturer": "SMA",
+      "model": "SBS2_5_1VL_40",
+      "registers": 313,
+      "size_bytes": 19235
+    },
+    {
+      "filename": "BAT_SMA_SI_30_80H_11_Generic.csv",
+      "path": "SMA/SI_30_80H_11/WebdynSunPM/BAT_SMA_SI_30_80H_11_Generic.csv",
+      "prefix": "BAT",
+      "manufacturer": "SMA",
+      "model": "SI_30_80H_11",
+      "registers": 297,
+      "size_bytes": 18918
+    },
+    {
       "filename": "COM_SMA_ClusterController_Generic.csv",
       "path": "SMA/ClusterController/WebdynSunPM/COM_SMA_ClusterController_Generic.csv",
       "prefix": "COM",
@@ -5396,6 +5433,132 @@
       "model": "MODBUS_SMA",
       "registers": 45,
       "size_bytes": 3007
+    },
+    {
+      "filename": "INV_SMA_SB_n000TL_JP_22_Generic.csv",
+      "path": "SMA/SB_n000TL_JP_22/WebdynSunPM/INV_SMA_SB_n000TL_JP_22_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "SB_n000TL_JP_22",
+      "registers": 134,
+      "size_bytes": 8078
+    },
+    {
+      "filename": "INV_SMA_SB_n000TL_US_22_Generic.csv",
+      "path": "SMA/SB_n000TL_US_22/WebdynSunPM/INV_SMA_SB_n000TL_US_22_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "SB_n000TL_US_22",
+      "registers": 236,
+      "size_bytes": 15114
+    },
+    {
+      "filename": "INV_SMA_SB_nn00TL_21_Generic.csv",
+      "path": "SMA/SB_nn00TL_21/WebdynSunPM/INV_SMA_SB_nn00TL_21_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "SB_nn00TL_21",
+      "registers": 229,
+      "size_bytes": 14533
+    },
+    {
+      "filename": "INV_SMA_SB_nn00TLST_21_Generic.csv",
+      "path": "SMA/SB_nn00TLST_21/WebdynSunPM/INV_SMA_SB_nn00TLST_21_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "SB_nn00TLST_21",
+      "registers": 139,
+      "size_bytes": 8357
+    },
+    {
+      "filename": "INV_SMA_SBn_n_1AV_40_Generic.csv",
+      "path": "SMA/SBn_n_1AV_40/WebdynSunPM/INV_SMA_SBn_n_1AV_40_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "SBn_n_1AV_40",
+      "registers": 186,
+      "size_bytes": 11973
+    },
+    {
+      "filename": "INV_SMA_SBn_n_1SP_US_40_Generic.csv",
+      "path": "SMA/SBn_n_1SP_US_40/WebdynSunPM/INV_SMA_SBn_n_1SP_US_40_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "SBn_n_1SP_US_40",
+      "registers": 288,
+      "size_bytes": 17770
+    },
+    {
+      "filename": "INV_SMA_SBn_n_1VL_40_Generic.csv",
+      "path": "SMA/SBn_n_1VL_40/WebdynSunPM/INV_SMA_SBn_n_1VL_40_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "SBn_n_1VL_40",
+      "registers": 258,
+      "size_bytes": 16046
+    },
+    {
+      "filename": "INV_SMA_STP_nn000TL_10_Generic.csv",
+      "path": "SMA/STP_nn000TL_10/WebdynSunPM/INV_SMA_STP_nn000TL_10_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "STP_nn000TL_10",
+      "registers": 147,
+      "size_bytes": 9085
+    },
+    {
+      "filename": "INV_SMA_STP_nn000TL_20_Generic.csv",
+      "path": "SMA/STP_nn000TL_20/WebdynSunPM/INV_SMA_STP_nn000TL_20_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "STP_nn000TL_20",
+      "registers": 220,
+      "size_bytes": 14065
+    },
+    {
+      "filename": "INV_SMA_STP_nn000TL_30_Generic.csv",
+      "path": "SMA/STP_nn000TL_30/WebdynSunPM/INV_SMA_STP_nn000TL_30_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "STP_nn000TL_30",
+      "registers": 146,
+      "size_bytes": 8919
+    },
+    {
+      "filename": "INV_SMA_STP_nn000TL_JP_30_Generic.csv",
+      "path": "SMA/STP_nn000TL_JP_30/WebdynSunPM/INV_SMA_STP_nn000TL_JP_30_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "STP_nn000TL_JP_30",
+      "registers": 150,
+      "size_bytes": 9152
+    },
+    {
+      "filename": "INV_SMA_STP_nn000TL_US_10_Generic.csv",
+      "path": "SMA/STP_nn000TL_US_10/WebdynSunPM/INV_SMA_STP_nn000TL_US_10_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "STP_nn000TL_US_10",
+      "registers": 233,
+      "size_bytes": 15109
+    },
+    {
+      "filename": "INV_SMA_STP_nn000TLEE_10_Generic.csv",
+      "path": "SMA/STP_nn000TLEE_10/WebdynSunPM/INV_SMA_STP_nn000TLEE_10_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "STP_nn000TLEE_10",
+      "registers": 145,
+      "size_bytes": 8898
+    },
+    {
+      "filename": "INV_SMA_STP_nn000TLEE_JP10_11_Generic.csv",
+      "path": "SMA/STP_nn000TLEE_JP10_11/WebdynSunPM/INV_SMA_STP_nn000TLEE_JP10_11_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "STP_nn000TLEE_JP10_11",
+      "registers": 143,
+      "size_bytes": 8776
     },
     {
       "filename": "INV_SMA_Sunny_Boy_Generic.csv",
@@ -7830,6 +7993,15 @@
       "size_bytes": 715
     },
     {
+      "filename": "BAT_AlphaESS_SMILE_T30_Generic.csv",
+      "path": "AlphaESS/SMILE_T30/WebdynSunPM/BAT_AlphaESS_SMILE_T30_Generic.csv",
+      "prefix": "BAT",
+      "manufacturer": "AlphaESS",
+      "model": "SMILE_T30",
+      "registers": 727,
+      "size_bytes": 38424
+    },
+    {
       "filename": "BAT_AlroSolar_Alro_Generic.csv",
       "path": "AlroSolar/Alro/WebdynSunPM/BAT_AlroSolar_Alro_Generic.csv",
       "prefix": "BAT",
@@ -12573,6 +12745,33 @@
       "size_bytes": 38167
     },
     {
+      "filename": "BAT_SMA_SB_3600_5000SE_10_Generic.csv",
+      "path": "SMA/SB_3600_5000SE_10/WebdynSunPM/BAT_SMA_SB_3600_5000SE_10_Generic.csv",
+      "prefix": "BAT",
+      "manufacturer": "SMA",
+      "model": "SB_3600_5000SE_10",
+      "registers": 154,
+      "size_bytes": 9161
+    },
+    {
+      "filename": "BAT_SMA_SBS2_5_1VL_40_Generic.csv",
+      "path": "SMA/SBS2_5_1VL_40/WebdynSunPM/BAT_SMA_SBS2_5_1VL_40_Generic.csv",
+      "prefix": "BAT",
+      "manufacturer": "SMA",
+      "model": "SBS2_5_1VL_40",
+      "registers": 313,
+      "size_bytes": 19235
+    },
+    {
+      "filename": "BAT_SMA_SI_30_80H_11_Generic.csv",
+      "path": "SMA/SI_30_80H_11/WebdynSunPM/BAT_SMA_SI_30_80H_11_Generic.csv",
+      "prefix": "BAT",
+      "manufacturer": "SMA",
+      "model": "SI_30_80H_11",
+      "registers": 297,
+      "size_bytes": 18918
+    },
+    {
       "filename": "COM_SMA_ClusterController_Generic.csv",
       "path": "SMA/ClusterController/WebdynSunPM/COM_SMA_ClusterController_Generic.csv",
       "prefix": "COM",
@@ -12643,6 +12842,132 @@
       "model": "MODBUS_SMA",
       "registers": 45,
       "size_bytes": 3007
+    },
+    {
+      "filename": "INV_SMA_SB_n000TL_JP_22_Generic.csv",
+      "path": "SMA/SB_n000TL_JP_22/WebdynSunPM/INV_SMA_SB_n000TL_JP_22_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "SB_n000TL_JP_22",
+      "registers": 134,
+      "size_bytes": 8078
+    },
+    {
+      "filename": "INV_SMA_SB_n000TL_US_22_Generic.csv",
+      "path": "SMA/SB_n000TL_US_22/WebdynSunPM/INV_SMA_SB_n000TL_US_22_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "SB_n000TL_US_22",
+      "registers": 236,
+      "size_bytes": 15114
+    },
+    {
+      "filename": "INV_SMA_SB_nn00TL_21_Generic.csv",
+      "path": "SMA/SB_nn00TL_21/WebdynSunPM/INV_SMA_SB_nn00TL_21_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "SB_nn00TL_21",
+      "registers": 229,
+      "size_bytes": 14533
+    },
+    {
+      "filename": "INV_SMA_SB_nn00TLST_21_Generic.csv",
+      "path": "SMA/SB_nn00TLST_21/WebdynSunPM/INV_SMA_SB_nn00TLST_21_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "SB_nn00TLST_21",
+      "registers": 139,
+      "size_bytes": 8357
+    },
+    {
+      "filename": "INV_SMA_SBn_n_1AV_40_Generic.csv",
+      "path": "SMA/SBn_n_1AV_40/WebdynSunPM/INV_SMA_SBn_n_1AV_40_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "SBn_n_1AV_40",
+      "registers": 186,
+      "size_bytes": 11973
+    },
+    {
+      "filename": "INV_SMA_SBn_n_1SP_US_40_Generic.csv",
+      "path": "SMA/SBn_n_1SP_US_40/WebdynSunPM/INV_SMA_SBn_n_1SP_US_40_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "SBn_n_1SP_US_40",
+      "registers": 288,
+      "size_bytes": 17770
+    },
+    {
+      "filename": "INV_SMA_SBn_n_1VL_40_Generic.csv",
+      "path": "SMA/SBn_n_1VL_40/WebdynSunPM/INV_SMA_SBn_n_1VL_40_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "SBn_n_1VL_40",
+      "registers": 258,
+      "size_bytes": 16046
+    },
+    {
+      "filename": "INV_SMA_STP_nn000TL_10_Generic.csv",
+      "path": "SMA/STP_nn000TL_10/WebdynSunPM/INV_SMA_STP_nn000TL_10_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "STP_nn000TL_10",
+      "registers": 147,
+      "size_bytes": 9085
+    },
+    {
+      "filename": "INV_SMA_STP_nn000TL_20_Generic.csv",
+      "path": "SMA/STP_nn000TL_20/WebdynSunPM/INV_SMA_STP_nn000TL_20_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "STP_nn000TL_20",
+      "registers": 220,
+      "size_bytes": 14065
+    },
+    {
+      "filename": "INV_SMA_STP_nn000TL_30_Generic.csv",
+      "path": "SMA/STP_nn000TL_30/WebdynSunPM/INV_SMA_STP_nn000TL_30_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "STP_nn000TL_30",
+      "registers": 146,
+      "size_bytes": 8919
+    },
+    {
+      "filename": "INV_SMA_STP_nn000TL_JP_30_Generic.csv",
+      "path": "SMA/STP_nn000TL_JP_30/WebdynSunPM/INV_SMA_STP_nn000TL_JP_30_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "STP_nn000TL_JP_30",
+      "registers": 150,
+      "size_bytes": 9152
+    },
+    {
+      "filename": "INV_SMA_STP_nn000TL_US_10_Generic.csv",
+      "path": "SMA/STP_nn000TL_US_10/WebdynSunPM/INV_SMA_STP_nn000TL_US_10_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "STP_nn000TL_US_10",
+      "registers": 233,
+      "size_bytes": 15109
+    },
+    {
+      "filename": "INV_SMA_STP_nn000TLEE_10_Generic.csv",
+      "path": "SMA/STP_nn000TLEE_10/WebdynSunPM/INV_SMA_STP_nn000TLEE_10_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "STP_nn000TLEE_10",
+      "registers": 145,
+      "size_bytes": 8898
+    },
+    {
+      "filename": "INV_SMA_STP_nn000TLEE_JP10_11_Generic.csv",
+      "path": "SMA/STP_nn000TLEE_JP10_11/WebdynSunPM/INV_SMA_STP_nn000TLEE_JP10_11_Generic.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "STP_nn000TLEE_JP10_11",
+      "registers": 143,
+      "size_bytes": 8776
     },
     {
       "filename": "INV_SMA_Sunny_Boy_Generic.csv",
