@@ -79,13 +79,35 @@ _HD_WIRING_PLATES_META: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
         "wiring_meters_analyzers_gavazzi_janitza_socomec_acrel.png",
         "Sheet 8 — Analyzers (Carlo Gavazzi, Janitza, Socomec, Acrel, Enerfox)",
         "Meter",
-        ("carlogavazzi", "gavazzi", "janitza", "umg", "socomec", "diris", "acrel", "enerfox"),
+        (
+            "carlogavazzi",
+            "gavazzi",
+            "janitza",
+            "umg",
+            "socomec",
+            "diris",
+            "acrel",
+            "enerfox",
+            "dent",
+            "orno",
+            "phoenixcontact",
+        ),
     ),
     (
         "wiring_sensors_hukseflux_blet_lufft_deltaohm.png",
         "Sheet 9 — Weather Sensors (Hukseflux, Blet, Lufft, IngenieurBuro, DeltaOhm)",
         "Sensor",
-        ("hukseflux", "blet", "lufft", "ingenieurburo", "deltaohm", "sensor"),
+        (
+            "hukseflux",
+            "blet",
+            "lufft",
+            "ingenieurburo",
+            "deltaohm",
+            "gill",
+            "imt",
+            "eeelektronik",
+            "sensor",
+        ),
     ),
     (
         "wiring_inverters_solax_foxess_jema_kostal.png",
@@ -131,7 +153,18 @@ _HD_WIRING_PLATES_META: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
         "wiring_meters_protection_eu_suite.png",
         "Sheet 13 — EU Sub-Meters & Protection (Eastron, Legrand, Socomec, Lettel, Polier, Siemens)",
         "Meter",
-        ("eastron", "sdm630", "legrand", "socomec", "lettel", "polier", "siemens", "monichek"),
+        (
+            "eastron",
+            "sdm630",
+            "legrand",
+            "socomec",
+            "lettel",
+            "polier",
+            "siemens",
+            "monichek",
+            "hager",
+            "kamstrup",
+        ),
     ),
     (
         "wiring_inverters_eu_asia_wmbus.png",
@@ -163,6 +196,7 @@ _HD_WIRING_PLATES_META: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
             "g_max",
             "sigenergy",
             "sigenstor",
+            "alphaess",
             "battery",
             "bess",
         ),
@@ -196,6 +230,7 @@ _HD_WIRING_PLATES_META: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
             "kecontact",
             "hypercharger",
             "alpitronic",
+            "goe",
             "eastron",
             "shelly",
             "smappee",
@@ -204,6 +239,14 @@ _HD_WIRING_PLATES_META: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
             "webdyn",
             "sens_io",
             "icpdas",
+            "moxa",
+            "waveshare",
+            "teltonika",
+            "stiebeleltron",
+            "nibe",
+            "systemair",
+            "danfoss",
+            "mitsubishielectric",
         ),
     ),
     (
@@ -298,26 +341,28 @@ def _resolve_range_diagram_for_csv(file_path: Path) -> tuple[Path | None, str | 
     images_ranges_dir = (web_app._wiring_images_root() / "ranges").resolve()
     resolved = file_path.resolve()
     prod_root = layout.production.resolve()
-    candidates: list[Path] = []
+    defs_root = layout.definitions.resolve()
+    cat_root = (layout.root / "catalog").resolve()
+    candidates: list[tuple[Path, Path]] = []
     if resolved.is_relative_to(prod_root):
-        candidates.append(resolved.relative_to(prod_root))
-    else:
-        defs_root = layout.definitions.resolve()
-        if resolved.is_relative_to(defs_root):
-            candidates.append(resolved.relative_to(defs_root))
-    for rel in candidates:
+        candidates.append((resolved.relative_to(prod_root), prod_root))
+    elif resolved.is_relative_to(defs_root):
+        candidates.append((resolved.relative_to(defs_root), defs_root))
+    elif resolved.is_relative_to(cat_root):
+        candidates.append((Path("catalog") / resolved.relative_to(cat_root), layout.root.resolve()))
+    for rel, base_root in candidates:
         png_name = _range_wiring_filename(rel)
         png_path = (images_ranges_dir / png_name).resolve()
         if not png_path.is_relative_to(images_ranges_dir):
             continue
         if png_path.is_file():
             return png_path, png_name
-        if resolved.is_relative_to(prod_root) and resolved.is_file():
+        if resolved.is_file():
             try:
                 from scripts.generate_wiring_illustrations import render as render_wiring_png
 
                 images_ranges_dir.mkdir(parents=True, exist_ok=True)
-                render_wiring_png(resolved, png_path, production_root=prod_root)
+                render_wiring_png(resolved, png_path, production_root=base_root)
                 if png_path.is_file():
                     return png_path, png_name
             except OSError:

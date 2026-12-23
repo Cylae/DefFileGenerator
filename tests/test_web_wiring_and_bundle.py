@@ -306,3 +306,58 @@ def test_wiring_illustrations_are_unique_per_reference_and_render_on_demand(
         payload["range_image_url"] == f"/api/wiring/image/range/{payload['range_image_filename']}"
     )
     assert (empty_images / "ranges" / payload["range_image_filename"]).is_file()
+
+
+def test_wiring_vendor_keys_normalized_and_catalog_models_supported(
+    tmp_path: Path, monkeypatch
+) -> None:
+    from PIL import Image
+
+    from scripts.generate_wiring_illustrations import (
+        TCP_VENDORS,
+        VENDOR_NOTES,
+        _detect_transport,
+        _normalize_key,
+        render,
+    )
+
+    for key in TCP_VENDORS:
+        assert key == _normalize_key(key), f"Unnormalized TCP_VENDORS key: {key}"
+    for key in VENDOR_NOTES:
+        assert key == _normalize_key(key), f"Unnormalized VENDOR_NOTES key: {key}"
+
+    assert _detect_transport("StiebelEltron", "ISG_WPM_HeatPump", "OTHER", [], "a.csv") == "TCP"
+    assert _detect_transport("go-e", "go_eCharger_API_v2", "OTHER", [], "b.csv") == "TCP"
+    assert "eeelektronik" in VENDOR_NOTES
+    assert "sofarsolar" in VENDOR_NOTES
+
+    # Supplementary catalog/ equipment (Gill) gets a valid 1200x700 PNG & Web Studio endpoint
+    empty_images = tmp_path / "cat_images"
+    empty_images.mkdir()
+    monkeypatch.setattr(web_app, "_wiring_images_root", lambda: empty_images)
+    gill_resp = client.get(
+        "/api/library/SEN_Gill_MaxiMet_GMX200_Generic.csv/wiring",
+        params={
+            "source": "supplementary",
+            "relative_path": "Gill/SEN_Gill_MaxiMet_GMX200_Generic.csv",
+        },
+    )
+    assert gill_resp.status_code == 200
+    gill_data = gill_resp.json()
+    assert gill_data["has_range_diagram"] is True
+    assert gill_data["range_image_filename"].startswith("catalog__Gill__")
+    out_png = empty_images / "ranges" / gill_data["range_image_filename"]
+    assert out_png.is_file()
+    with Image.open(out_png) as img:
+        assert img.size == (1200, 700)
+
+    # RS-485 & Sensor profiles also render cleanly at 1200x700
+    prod_root = Path(__file__).resolve().parents[1] / "production"
+    for rel in (
+        "ABB/ACS580_Drive/WebdynSunPM/OTH_ABB_ACS580_Drive_Generic.csv",
+        "KippZonen/SMP10/WebdynSunPM/SEN_KippZonen_SMP10_Generic.csv",
+    ):
+        target = tmp_path / Path(rel).with_suffix(".png").name
+        render(prod_root / rel, target, production_root=prod_root)
+        with Image.open(target) as img:
+            assert img.size == (1200, 700)

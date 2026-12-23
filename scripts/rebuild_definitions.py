@@ -173,7 +173,7 @@ def rebuild(root: Path) -> Path:
                     raise ValueError("Production catalog inventory mismatch")
                 _add(archive, "production/CATALOG.json", data)
             else:
-                indexed = []
+                indexed: list[Path] = []
                 for index in sorted(folder.glob("*/definitions.index.json")):
                     _check_path(index, folder)
                     data = index.read_bytes()

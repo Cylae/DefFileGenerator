@@ -92,7 +92,7 @@ Pour les conventions RS-485 et tables de registres Kipp & Zonen (`SMP10`, `RT1`,
 ### Deux couches d'illustrations de câblage
 
 1. **21 planches CAD HD génériques** (`docs/images/`) : brochage de référence par famille (RS-485 2 fils, 4 fils, Ethernet/Modbus TCP, terminaison 120 Ω, mise en service WebdynSunPM).
-2. **864 illustrations uniques par matériel / référence** (1 PNG unique par paire CSV/INI sur **164 fabricants**, identifié par son préfixe `SHA` du CSV) : générées localement via `python scripts/dev_actions.py refresh-wiring` (dans `docs/images/ranges/`, ignoré par Git) ou rendues à la demande dans **Web Studio** (`web/wiring_bundle.py`).
+2. **888 illustrations uniques par matériel / référence** (1 PNG unique par équipement : **864** `production/` + **24** `catalog/` sur **164+ fabricants**, identifié par son préfixe `SHA` du CSV) : générées localement via `python scripts/dev_actions.py refresh-wiring` (dans `docs/images/ranges/`, ignoré par Git) ou rendues à la demande dans **Web Studio** (`web/wiring_bundle.py`).
 
 ### Aide-mémoire de mise en service (gammes récentes & vérifiées)
 

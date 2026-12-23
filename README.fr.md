@@ -24,7 +24,7 @@
 | **Sources constructeurs archivées** | **426** documents vérifiés SHA-256 sur **93** fabricants | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
 | **Guides de traçabilité par fabricant** | **257** fichiers `README_DOC.md` (`93` dans `sources/` + `164` dans `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |
 | **Catalogue complémentaire (`catalog/`)** | **24** couples vérifiés (`Gill` + `IMT`) → **888** CSV / **881** INI / **111** variantes split-64 | [`catalog/README.md`](catalog/README.md) · [`scripts/rebuild_definitions.py`](scripts/rebuild_definitions.py) |
-| **Illustrations de câblage terrain** | **21** planches CAD HD (`docs/images/`) + **864** PNG uniques par référence | [`docs/wiring-guide.md`](docs/wiring-guide.md) · [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) |
+| **Illustrations de câblage terrain** | **21** planches CAD HD (`docs/images/`) + **888** PNG uniques par référence (`864` `production/` + `24` `catalog/`) | [`docs/wiring-guide.md`](docs/wiring-guide.md) · [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) |
 
 ---
 

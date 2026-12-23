@@ -39,7 +39,7 @@ Each serial port uses one set of framing settings. For example, a group configur
 ### Two wiring illustration layers
 
 1. **21 shared HD CAD plates** (`docs/images/`): reference pinouts by bus family (RS-485 2-wire/4-wire, Ethernet/Modbus TCP, 120 Ω termination, WebdynSunPM commissioning).
-2. **864 unique per-equipment / per-reference illustrations** (1 unique PNG per CSV/INI pair across **164 manufacturers**, stamped with the CSV `SHA` prefix): generated locally via `python scripts/dev_actions.py refresh-wiring` (into gitignored `docs/images/ranges/`) or rendered on-demand in **Web Studio** (`web/wiring_bundle.py`).
+2. **888 unique per-equipment / per-reference illustrations** (1 unique PNG per equipment definition: **864** `production/` + **24** `catalog/` across **164+ manufacturers**, stamped with the CSV `SHA` prefix): generated locally via `python scripts/dev_actions.py refresh-wiring` (into gitignored `docs/images/ranges/`) or rendered on-demand in **Web Studio** (`web/wiring_bundle.py`).
 
 ### Commissioning quick-reference (recently certified ranges)
 

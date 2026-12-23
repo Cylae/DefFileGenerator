@@ -24,7 +24,7 @@
 | **Archived Primary Sources** | **426** SHA-256 verified documents across **93** vendors | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
 | **Per-Vendor Provenance Guides** | **257** `README_DOC.md` files (`93` in `sources/` + `164` in `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |
 | **Supplementary Catalog (`catalog/`)** | **24** verified pairs (`Gill` + `IMT`) → **888** CSV / **881** INI / **111** split-64 variants | [`catalog/README.md`](catalog/README.md) · [`scripts/rebuild_definitions.py`](scripts/rebuild_definitions.py) |
-| **Hardware Wiring Illustrations** | **21** HD CAD plates (`docs/images/`) + **864** unique per-reference PNGs | [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) · [`docs/wiring-guide.md`](docs/wiring-guide.md) |
+| **Hardware Wiring Illustrations** | **21** HD CAD plates (`docs/images/`) + **888** unique per-reference PNGs (`864` `production/` + `24` `catalog/`) | [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) · [`docs/wiring-guide.md`](docs/wiring-guide.md) |
 
 ---
 
