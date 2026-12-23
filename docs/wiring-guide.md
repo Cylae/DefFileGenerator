@@ -87,12 +87,12 @@ Les conventions de nommage `A / B` variant d'un constructeur à l'autre, respect
 Pour les conventions RS-485 et tables de registres Kipp & Zonen (`SMP10`, `RT1`, `DustIQ`), consulter les définitions certifiées dans [`production/KippZonen/`](../production/KippZonen/) et le dictionnaire [`docs/tags-reference.md`](tags-reference.md).
 
 > [!TIP]
-> **Atlas complet multi-fabricants (21 planches CAD HD dans [`docs/images/`](images/))** : Pour les brochages exacts de plus de **152 fabricants** (Chint, Huawei, ABB, Carlo Gavazzi, Janitza, Socomec, Legrand, Eastron, Shelly, Smappee, KEBA, Sigenergy, Polier, Lettel, SolaX, FoxESS, Jema, Kostal, Fronius, Siel, Deye, Delta, SMA, Sungrow, SolarEdge, Growatt, KACO, CyberPower, Dyness, X7, MarsRenewable, Finder, Vaisala, Circutor, Kipp & Zonen DustIQ, Hukseflux, Lufft, Blet...), consultez l'inventaire [`production/README.md`](../production/README.md) et la matrice maîtresse [`wiring_webdynsunpm_commissioning_master_matrix.png`](images/wiring_webdynsunpm_commissioning_master_matrix.png).
+> **Atlas complet multi-fabricants (21 planches CAD HD dans [`docs/images/`](images/))** : Pour les brochages exacts de **164 fabricants** (Chint, Huawei, ABB, Carlo Gavazzi, Janitza, Socomec, Legrand, Eastron, Shelly, Smappee, KEBA, Sigenergy, Polier, Lettel, SolaX, FoxESS, Jema, Kostal, Fronius, Siel, Deye, Delta, SMA, Sungrow, SolarEdge, Growatt, KACO, CyberPower, Dyness, X7, MarsRenewable, Finder, Vaisala, Circutor, Kipp & Zonen DustIQ, Hukseflux, Lufft, Blet, Kamstrup, Hager, Stiebel Eltron, NIBE, Systemair, Danfoss, Mitsubishi, Waveshare, go-e...), consultez l'inventaire [`production/README.md`](../production/README.md) et la matrice maîtresse [`wiring_webdynsunpm_commissioning_master_matrix.png`](images/wiring_webdynsunpm_commissioning_master_matrix.png).
 
 ### Deux couches d'illustrations de câblage
 
 1. **21 planches CAD HD génériques** (`docs/images/`) : brochage de référence par famille (RS-485 2 fils, 4 fils, Ethernet/Modbus TCP, terminaison 120 Ω, mise en service WebdynSunPM).
-2. **655 illustrations uniques par matériel / référence** (1 PNG unique par paire CSV/INI, identifié par son préfixe `SHA` du CSV) : générées localement via `python scripts/dev_actions.py refresh-wiring` (dans `docs/images/ranges/`, ignoré par Git) ou rendues à la demande dans **Web Studio** (`web/wiring_bundle.py`).
+2. **864 illustrations uniques par matériel / référence** (1 PNG unique par paire CSV/INI sur **164 fabricants**, identifié par son préfixe `SHA` du CSV) : générées localement via `python scripts/dev_actions.py refresh-wiring` (dans `docs/images/ranges/`, ignoré par Git) ou rendues à la demande dans **Web Studio** (`web/wiring_bundle.py`).
 
 ### Aide-mémoire de mise en service (gammes récentes & vérifiées)
 

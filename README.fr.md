@@ -1,42 +1,113 @@
-# DefFileGenerator pour WebdynSunPM et WebdynSun Classic
+# DefFileGenerator — WebdynSunPM & WebdynSun Classic
 
-[English](README.md) · [Documentation bilingue](docs/index.md) · [Audit du catalogue](docs/catalog-audit.md)
+[English](README.md) · [Documentation bilingue](docs/index.md) · [Catalogue production (864 / 164)](production/README.md) · [Audit du catalogue](docs/catalog-audit.md)
 
-DefFileGenerator extrait les registres Modbus des documents constructeur et génère des définitions pour les passerelles Webdyn. Le catalogue contient **655 couples CSV et INI** (**1 310 fichiers**, **185 893 lignes CSV**) répartis entre **152 fabricants**, appuyés par **394 documents sources** archivés sur **77 fabricants**. Commencez par chercher la référence exacte dans le [catalogue](production/README.md) ou via `deffilegen catalog search`. Vérifiez la variante, le micrologiciel et le décalage d’adresse avant de retenir un modèle générique.
+<p align="center">
+  <img src="https://img.shields.io/badge/Catalogue-864%20Couples%20%7C%20164%20Fabricants-0F766E?style=for-the-badge" alt="864 Couples / 164 Fabricants" />
+  <img src="https://img.shields.io/badge/Sources-426%20Docs%20Vérifiés%20(93%20Fabricants)-1D4ED8?style=for-the-badge" alt="426 Sources Vérifiées" />
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
+  <img src="https://img.shields.io/badge/Version-0.5.0-blue?style=for-the-badge" alt="Version 0.5.0" />
+  <img src="https://img.shields.io/badge/Licence-MIT-green?style=for-the-badge" alt="Licence MIT" />
+</p>
 
-## Accès rapide par besoin
+> **Convertisseur universel de tables Modbus et catalogue certifié Webdyn.**  
+> Extrait les tables de registres depuis la documentation constructeur officielle (**PDF, Excel XLSX/XLSM, CSV, XML, JSON, Markdown**) et génère des définitions **WebdynSunPM (`.csv`)** et **WebdynSun Classic (`.ini`)** validées selon les 5 Piliers, avec découpage 64 bits déterministe et traçabilité complète des sources.
+
+---
+
+## 📊 Vue d'ensemble du catalogue vérifié
+
+| Indicateur | Valeur vérifiée | Où consulter |
+|---|---|---|
+| **Définitions de production certifiées** | **864** couples CSV/INI (**1 728** fichiers · **205 521** lignes de données CSV) | [`production/README.md`](production/README.md) · [`production/CATALOG.json`](production/CATALOG.json) |
+| **Équipementiers couverts** | **164** fabricants | [`production/`](production/) |
+| **Sources constructeurs archivées** | **426** documents vérifiés SHA-256 sur **93** fabricants | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
+| **Guides de traçabilité par fabricant** | **257** fichiers `README_DOC.md` (`93` dans `sources/` + `164` dans `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |
+| **Catalogue complémentaire (`catalog/`)** | **24** couples vérifiés (`Gill` + `IMT`) → **888** CSV / **881** INI / **111** variantes split-64 | [`catalog/README.md`](catalog/README.md) · [`scripts/rebuild_definitions.py`](scripts/rebuild_definitions.py) |
+| **Illustrations de câblage terrain** | **21** planches CAD HD (`docs/images/`) + **864** PNG uniques par référence | [`docs/wiring-guide.md`](docs/wiring-guide.md) · [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) |
+
+---
+
+## 🧭 Accès rapide par besoin
 
 | Besoin | Ressource | Détails |
-| --- | --- | --- |
-| **Trouver une définition prête à l'emploi** | [`production/README.md`](production/README.md) · [`catalog/README.md`](catalog/README.md) | 655 couples certifiés (152 fabricants) + 24 configurations complémentaires |
-| **Câbler un équipement** | [`docs/wiring-guide.md`](docs/wiring-guide.md) | 21 planches CAD HD + **655 illustrations uniques par matériel/référence** (`python scripts/dev_actions.py refresh-wiring` ou Web Studio) |
-| **Tous les manuels (FR / EN)** | [`docs/index.md`](docs/index.md) | Index complet des guides utilisateur, architecture et référence |
-| **Codes d'erreur & diagnostic** | [`docs/error-codes.md`](docs/error-codes.md) | Codes de sortie CLI et diagnostic des parseurs |
-| **English documentation** | [`README.md`](README.md) | Full English README |
+|---|---|---|
+| **Trouver une définition prête à l'emploi** | [`production/README.md`](production/README.md) ou `deffilegen catalog search` | Recherche par fabricant, gamme ou préfixe (`INV`, `MET`, `BAT`, `SEN`, `COM`, `OTH`) |
+| **Savoir quelle source a généré un fichier** | `sources/<Fabricant>/README_DOC.md` · `production/<Fabricant>/README_DOC.md` | Index bidirectionnel Source ↔ CSV/INI avec empreinte SHA-256 |
+| **Câbler un onduleur, compteur, borne ou capteur** | [`docs/wiring-guide.md`](docs/wiring-guide.md) | RS-485 2/4 fils, Modbus TCP `:502`, terminaison, PNG unique par modèle (`refresh-wiring`) |
+| **Convertir un nouveau manuel constructeur** | [Démarrage rapide en 3 étapes](#-démarrage-rapide-en-3-étapes) | Web Studio (`deffilegen web`), CLI (`deffilegen run`), ou GUI (`deffilegen gui`) |
+| **Manuels techniques, sécurité & codes d'erreur** | [`docs/index.md`](docs/index.md) · [`docs/error-codes.md`](docs/error-codes.md) · [`docs/fr/security.md`](docs/fr/security.md) | Documentation complète FR / EN |
 
-## Première conversion
+---
 
-Depuis la racine du dépôt, avec Python 3.11 ou plus récent et uv, exécutez les commandes suivantes. Elles utilisent le document de démonstration et écrivent dans le répertoire courant.
+## 🏭 Familles d'équipements couvertes (`864` définitions)
+
+| Préfixe | Nombre | Familles & fabricants phares |
+|---|:---:|---|
+| **`INV`** (Onduleurs & Hybrides) | **394** | **SMA**, **Fronius**, **Huawei**, **Sungrow**, **ABB**, **Delta**, **SolarEdge**, **GoodWe**, **Solis**, **Growatt**, **Kaco**, **FoxESS**, **SolaX**, **Chint CPS**, **Ingeteam**, **Deye**, **Victron**, **SAJ**, **Kostal** |
+| **`MET`** (Compteurs & Analyseurs) | **183** | **Socomec** (`DIRIS A20/A30/A40`, `Digiware`), **Schneider**, **Carlo Gavazzi**, **Janitza**, **ABB**, **Legrand**, **Eastron**, **Hager**, **Kamstrup** (`MULTICAL 403/603/803`), **DENT**, **ORNO**, **Phoenix Contact**, **Shelly**, **Circutor**, **Siemens**, **Finder**, **go-e** |
+| **`OTH`** (Bornes IRVE, PAC, Variateurs & E/S) | **148** | Bornes de recharge (**KEBA P30**, **go-eCharger**, **Ingeteam Rapid Fusion**, **ABB Terra AC**), Pompes à chaleur & ventilation (**Stiebel Eltron**, **NIBE**, **Systemair**), Variateurs (**ABB ACS580**, **Danfoss VLT**, **Mitsubishi FR-E800**), Relais & E/S (**Moxa ioLogik**, **Waveshare**) |
+| **`SEN`** (Capteurs & Météo) | **74** | Pyranomètres, stations météo & capteurs : **Kipp & Zonen** (`SMP10`, `RT1`, `DustIQ`), **Lufft** (`WS501_UMB`), **Vaisala** (`WXT530`), **Lambrecht** (`uSonic`), **E+E Elektronik** (`EE210`), **Hukseflux**, **DeltaOHM**, **Webdyn** |
+| **`COM`** (Passerelles & Contrôleurs) | **34** | Routeurs & passerelles : **Teltonika** (`RUT241`, `RUT956`, `TRB145`, `RUTX11`), **Victron GX**, **Sinapsi**, **Tbox**, **Siel** |
+| **`BAT`** (Stockage BESS) | **31** | Systèmes BESS C&I et utilitaires : **AlphaESS** (`SMILE T30`), **Dyness** (`DH100F`/`DH200F`/`DH200Y`), **Sigenergy** (`SigenStor`), **Mars Renewable**, **X7**, **Pixii** (`PowerShaper`), **Huawei LUNA** |
+
+---
+
+## ⚡ Démarrage rapide en 3 étapes
 
 ```sh
+# 1. Installer les dépendances (Python 3.11+ et uv)
 uv sync --locked --extra web --extra dev --extra build
+
+# 2. Convertir une table de registres et exécuter la validation stricte
 uv run --no-sync deffilegen run tests/fixtures/chint_dtsu666_sample.json --manufacturer CHINT --model DTSU666 --category Meter -o meter.csv --diagnostics events.json
 uv run --no-sync deffilegen validate meter.csv
+
+# 3. Lancer Web Studio (http://127.0.0.1:8000) ou l'interface bureau Windows
 uv run --no-sync deffilegen web --host 127.0.0.1 --port 8000
+# Interface bureau : uv run --no-sync deffilegen gui
 ```
 
-Ouvrez [Studio](http://127.0.0.1:8000) pour charger un document, vérifier l’aperçu et télécharger le CSV. Arrêtez le serveur avec Ctrl+C. Pour l’application de bureau, utilisez `uv run --no-sync deffilegen gui`.
+<details>
+<summary><b>📦 Autres méthodes d'installation & reconstruction complète du pack</b></summary>
 
-Le fichier JSON contient le résultat de la commande et les événements par ligne. Examinez les lignes ignorées et les coefficients, même si le résultat est valide. Conservez une copie des sorties avant de demander leur remplacement avec `--force`. Un échec renvoie 1 et une erreur de syntaxe renvoie 2.
+- **Exécutable Windows autonome** : Télécharger `DefFileGenerator-vX.X.X-windows-x64.zip` depuis [GitHub Releases](https://github.com/Cylae/DefFileGenerator/releases), extraire l'archive et lancer `DefFileGenerator.exe`.
+- **Lanceur Windows rapide** : `scripts/launch_gui.bat` ou `python scripts/run_web.py --open`.
+- **Reconstruction déterministe du pack complet** (`888 CSV | 881 INI | 111 split64` dans `generated_definitions/webdyn-definitions.zip`) :
+  ```sh
+  python scripts/rebuild_definitions.py
+  ```
 
-## Choisir la sortie
+</details>
 
-- **WebdynSunPM** utilise un CSV à onze champs séparés par des points-virgules, en UTF-8 sans BOM et avec des fins de ligne CRLF. Évitez de le réenregistrer dans un tableur.
-- **WebdynSun Classic** utilise deux tables INI. Le format historique omet certains types. Consultez [les écarts par modèle](docs/catalog-audit.md) avant de comparer les compteurs d’énergie.
-- **SunSpec** requiert des modèles confirmés. Utilisez `--sunspec off` pour limiter la conversion à la table propriétaire.
+---
 
-## Organisation
+## 📚 Provenance & Documentation par Équipementier (`README_DOC.md`)
 
-Les documents d’origine sont dans `sources/`. Les définitions publiées et leurs historiques sont dans `production/<fabricant>/<gamme>/`. Les sorties de travail restent dans `generated_definitions/` ou un dossier temporaire. Le code de conversion est dans `DefFileGenerator/`, le serveur dans `web/`, les routines dans `scripts/` et les tests dans `tests/`.
+Chaque manuel constructeur archivé sous [`sources/`](sources/README.md) est scellé par empreinte SHA-256 dans [`sources/MANIFEST.json`](sources/MANIFEST.json) avec son rôle (`primary_spec`, `sunspec_pics`, `datasheet_reference`, `telemetry`).
 
-Pour contribuer, lisez le [guide de développement](docs/fr/development.md), la [procédure de vérification](docs/verification.md) et le [protocole Builder <-> Challenger](.autonomy/CHALLENGE_PROTOCOL.md) (`python scripts/dev_actions.py governance-audit`). Le laboratoire utilise des données synthétiques et la boucle locale.
+Chaque dossier fabricant dispose de son propre **`README_DOC.md`** :
+- `sources/<Fabricant>/README_DOC.md` : relie chaque documentation officielle archivée aux définitions WebdynSunPM `.csv` et `.ini` générées (avec index inverse).
+- `production/<Fabricant>/README_DOC.md` : recense chaque gamme, catégorie, nombre exact de registres, `.csv`, `.ini` et lien SHA-256 vers la source officielle.
+
+---
+
+## 🔧 Choisir et vérifier la sortie
+
+- **WebdynSunPM (`.csv`)** : 11 champs séparés par `;`, UTF-8 sans BOM, fins de ligne CRLF (`\r\n`). Ne jamais réenregistrer dans Excel.
+- **WebdynSun Classic (`.ini`)** : tables `[Modbus_RequestsTables]` & `[Modbus_VariablesTables]`, régénération déterministe vérifiée octet par octet (`deffilegen catalog regenerate-ini --check`). Les registres 64 bits peuvent être exportés en paires 32 bits sans perte via `python -m DefFileGenerator.webdynsun_ini meter.csv meter-paired.ini`.
+- **Contrôles qualité** : exécutez `python .agent/skills/verification-and-e2e/scripts/verify_all.py --full`, `deffilegen catalog verify --json`, `python scripts/dev_actions.py docs-audit` et `python scripts/dev_actions.py governance-audit`.
+
+---
+
+## 📂 Organisation du dépôt & Licence
+
+- `DefFileGenerator/` — moteur principal, 23 moteurs fabricants, SunSpec, découverte, CLI, GUI & laboratoire virtuel (`virtual_lab`)
+- `web/` — serveur FastAPI Web Studio et interface statique (`web/static/`)
+- `production/` — **864** couples CSV/INI certifiés sur **164** fabricants + `README_DOC.md`
+- `sources/` — **426** documentations constructeurs archivées SHA-256 sur **93** fabricants + `README_DOC.md`
+- `catalog/` — **24** couples complémentaires (`Gill` + `IMT`)
+- `scripts/` & `tests/` — outillage CI/catalogue/câblage et plus de **4 100** tests automatisés
+- `docs/` — guides bilingues EN/FR et **21** planches CAD HD (`docs/images/`)
+
+Distribué sous licence **MIT**. Consultez [`docs/index.md`](docs/index.md) et [`CHANGELOG.md`](CHANGELOG.md).

@@ -17,6 +17,7 @@ scripts/
 ├── generate_hostile_manuals.py     # Generate deterministic hostile PDF/XLSX/CSV stress inputs for QA fuzzing
 ├── generate_wiring_atlas_plates.py # Render 6 flagship HD 2800x1640 CAD wiring plates under docs/images/
 ├── generate_wiring_illustrations.py # Generate local per-range topology diagrams (gitignored docs/images/ranges/)
+├── rebuild_definitions.py          # Deterministic double-pass pack rebuild (888 CSV / 881 INI / 111 split64 ZIP)
 ├── mutation_audit.py               # Targeted mutation testing runner for critical parser/validator/security paths
 ├── run_web.py                      # Start the local FastAPI WebdynSunPM Studio server (--open supported)
 ├── build_exe.bat                   # Windows wrapper calling build_exe.py

@@ -1,12 +1,12 @@
 # Catalog audit · Audit du catalogue
 
-[Documentation](index.md) · 2026-12-22
+[Documentation](index.md) · 2026-12-23
 
 ## English
 
-The production catalog contains **185,893 CSV data rows** across **655 definitions** (**1,310 CSV/INI files** across **152 manufacturers**, passing `655 / 655` in `scripts/validate_production.py` and `deffilegen catalog verify` with zero `CMD_*` `Action=4` divergences), backed by **394 SHA-256 archived documents** across **77 manufacturers** in `sources/MANIFEST.json`.
+The production catalog contains **205,521 CSV data rows** across **864 definitions** (**1,728 CSV/INI files** across **164 manufacturers**, passing `864 / 864` in `scripts/validate_production.py` and `deffilegen catalog verify` with zero `CMD_*` `Action=4` divergences), backed by **426 SHA-256 archived documents** across **93 manufacturers** in `sources/MANIFEST.json` and **257 per-vendor `README_DOC.md` guides**.
 
-All **1,310 files** match the SHA-256 values recorded in their range `VERSIONS.json` ledgers, and rebuilding every Classic `.ini` file in memory with the compatibility renderer reproduces identical bytes (`deffilegen catalog regenerate-ini --check`: `655/655 up_to_date, stale=0, errors=0`). The paired catalog regression (`tests/test_paired_catalog_metadata.py`) verifies those properties, including file sizes and row counts in `production/CATALOG.json`.
+All **1,728 files** match the SHA-256 values recorded in their range `VERSIONS.json` ledgers, and rebuilding every Classic `.ini` file in memory with the compatibility renderer reproduces identical bytes (`deffilegen catalog regenerate-ini --check`: `864/864 up_to_date, stale=0, errors=0`). Deterministic full-pack builds via `scripts/rebuild_definitions.py` output **888 CSV / 881 INI / 111 lossless `classic-split64/` variants** (`generated_definitions/webdyn-definitions.zip`). The paired catalog regression (`tests/test_paired_catalog_metadata.py`) verifies those properties, including file sizes and row counts in `production/CATALOG.json`.
 
 The additional isolated generation check ran twice for 71 vendor outputs across ABB, Carlo Gavazzi, Huawei, Kaco and Sungrow (from the 627-definition / 1,254-file / 180,663-row baseline prior to the 2026-12-15 expansion). Each pass produced the same bytes and passed all five format checks. These are vendor outputs before range consolidation.
 
@@ -16,9 +16,9 @@ The additional isolated generation check ran twice for 71 vendor outputs across 
 
 ## Français
 
-Le catalogue de production contient **185 893 lignes de données CSV** réparties sur **655 définitions** (**1 310 fichiers CSV/INI** pour **152 fabricants**, validés `655 / 655` par `scripts/validate_production.py` et `deffilegen catalog verify` avec zéro divergence `CMD_*` `Action=4`), appuyés par **394 documents archivés SHA-256** sur **77 fabricants** dans `sources/MANIFEST.json`.
+Le catalogue de production contient **205 521 lignes de données CSV** réparties sur **864 définitions** (**1 728 fichiers CSV/INI** pour **164 fabricants**, validés `864 / 864` par `scripts/validate_production.py` et `deffilegen catalog verify` avec zéro divergence `CMD_*` `Action=4`), appuyés par **426 documents archivés SHA-256** sur **93 fabricants** dans `sources/MANIFEST.json` et **257 guides de traçabilité `README_DOC.md` par fabricant**.
 
-Les empreintes SHA-256 des **1 310 fichiers** correspondent aux historiques `VERSIONS.json` de gamme, et la régénération en mémoire des INI historiques reproduit exactement les octets publiés (`deffilegen catalog regenerate-ini --check` : `655/655` à jour, `0` obsolète, `0` erreur). Le test de cohérence (`tests/test_paired_catalog_metadata.py`) vérifie aussi les tailles et les nombres de lignes de l’index `production/CATALOG.json`.
+Les empreintes SHA-256 des **1 728 fichiers** correspondent aux historiques `VERSIONS.json` de gamme, et la régénération en mémoire des INI historiques reproduit exactement les octets publiés (`deffilegen catalog regenerate-ini --check` : `864/864` à jour, `0` obsolète, `0` erreur). La reconstruction complète via `scripts/rebuild_definitions.py` produit **888 CSV / 881 INI / 111 variantes sans perte `classic-split64/`** (`generated_definitions/webdyn-definitions.zip`). Le test de cohérence (`tests/test_paired_catalog_metadata.py`) vérifie aussi les tailles et les nombres de lignes de l’index `production/CATALOG.json`.
 
 Un contrôle complémentaire a généré deux fois 71 sorties ABB, Carlo Gavazzi, Huawei, Kaco et Sungrow dans un dossier temporaire (sur la base antérieure de 627 définitions / 1 254 fichiers / 180 663 lignes avant l’extension du 2026-12-15). Les octets sont identiques et les cinq contrôles de format passent. Ces sorties précèdent la consolidation par gamme.
 
