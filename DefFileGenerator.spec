@@ -51,6 +51,11 @@ web_static_dir = os.path.join(REPO_ROOT, "web", "static")
 if os.path.isdir(web_static_dir):
     collected_datas.append((web_static_dir, os.path.join("web", "static")))
 
+for _data_pkg in ("sunspec", "vendors"):
+    _data_dir = os.path.join(REPO_ROOT, "DefFileGenerator", _data_pkg, "data")
+    if os.path.isdir(_data_dir):
+        collected_datas.append((_data_dir, os.path.join("DefFileGenerator", _data_pkg, "data")))
+
 collected_binaries = []
 collected_hiddenimports = [
     "DefFileGenerator",
