@@ -1,9 +1,9 @@
 {
-  "total_files": 779,
+  "total_files": 796,
   "prefixes": {
     "BAT": 27,
     "COM": 30,
-    "INV": 360,
+    "INV": 377,
     "MET": 168,
     "OTH": 123,
     "SEN": 71
@@ -12,23 +12,23 @@
   "manufacturers": {
     "Victron": 79,
     "Fronius": 39,
+    "ABB": 38,
     "Delta": 35,
     "Schneider": 32,
-    "ABB": 31,
     "Huawei": 29,
-    "GoodWe": 22,
-    "Kaco": 20,
-    "SMA": 18,
+    "GoodWe": 24,
+    "Kaco": 22,
+    "SMA": 20,
     "Sungrow": 18,
     "Socomec": 15,
     "Lufft": 13,
+    "Solis": 13,
     "Growatt": 12,
     "Ingeteam": 12,
     "SolarEdge": 12,
     "Legrand": 11,
     "Siel": 11,
     "SLEnergy": 11,
-    "Solis": 11,
     "CarloGavazzi": 10,
     "Lettel": 10,
     "SAJ": 10,
@@ -40,6 +40,7 @@
     "MarsRenewable": 8,
     "SolaX": 8,
     "CyberPower": 7,
+    "Deye": 7,
     "IngenieurBuro": 7,
     "KippZonen": 7,
     "Kostal": 6,
@@ -47,7 +48,6 @@
     "Webdyn": 6,
     "AlroSolar": 5,
     "Cefem": 5,
-    "Deye": 5,
     "Eastron": 5,
     "Efacec": 5,
     "Hyxi": 5,
@@ -336,6 +336,24 @@
       "size_bytes": 243139
     },
     {
+      "filename": "INV_ABB_PVS_100_120_Strings.csv",
+      "path": "ABB/PVS_100_120_Strings/WebdynSunPM/INV_ABB_PVS_100_120_Strings.csv",
+      "prefix": "INV",
+      "manufacturer": "ABB",
+      "model": "PVS_100_120_Strings",
+      "registers": 81,
+      "size_bytes": 4600
+    },
+    {
+      "filename": "INV_ABB_PVS_100_120_SunSpec.csv",
+      "path": "ABB/PVS_100_120_SunSpec/WebdynSunPM/INV_ABB_PVS_100_120_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "ABB",
+      "model": "PVS_100_120_SunSpec",
+      "registers": 146,
+      "size_bytes": 7950
+    },
+    {
       "filename": "INV_ABB_PVS_100_Generic.csv",
       "path": "ABB/PVS_100/WebdynSunPM/INV_ABB_PVS_100_Generic.csv",
       "prefix": "INV",
@@ -343,6 +361,42 @@
       "model": "PVS_100",
       "registers": 118,
       "size_bytes": 6532
+    },
+    {
+      "filename": "INV_ABB_PVS_10_33_SunSpec.csv",
+      "path": "ABB/PVS_10_33_SunSpec/WebdynSunPM/INV_ABB_PVS_10_33_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "ABB",
+      "model": "PVS_10_33_SunSpec",
+      "registers": 134,
+      "size_bytes": 7250
+    },
+    {
+      "filename": "INV_ABB_PVS_175_SunSpec.csv",
+      "path": "ABB/PVS_175_SunSpec/WebdynSunPM/INV_ABB_PVS_175_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "ABB",
+      "model": "PVS_175_SunSpec",
+      "registers": 191,
+      "size_bytes": 10565
+    },
+    {
+      "filename": "INV_ABB_PVS_50_60_SunSpec.csv",
+      "path": "ABB/PVS_50_60_SunSpec/WebdynSunPM/INV_ABB_PVS_50_60_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "ABB",
+      "model": "PVS_50_60_SunSpec",
+      "registers": 127,
+      "size_bytes": 6841
+    },
+    {
+      "filename": "INV_ABB_SunSpec_Controls.csv",
+      "path": "ABB/SunSpec_Controls/WebdynSunPM/INV_ABB_SunSpec_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "ABB",
+      "model": "SunSpec_Controls",
+      "registers": 25,
+      "size_bytes": 1484
     },
     {
       "filename": "INV_ABB_SunSpec_IM_Generic.csv",
@@ -379,6 +433,15 @@
       "model": "TRIO_50",
       "registers": 949,
       "size_bytes": 44643
+    },
+    {
+      "filename": "INV_ABB_TRIO_50_SunSpec.csv",
+      "path": "ABB/TRIO_50_SunSpec/WebdynSunPM/INV_ABB_TRIO_50_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "ABB",
+      "model": "TRIO_50_SunSpec",
+      "registers": 125,
+      "size_bytes": 6736
     },
     {
       "filename": "INV_ABB_Ultra_Inverter_Generic.csv",
@@ -1389,6 +1452,24 @@
       "size_bytes": 4761
     },
     {
+      "filename": "INV_Deye_SUN_0820_Controls.csv",
+      "path": "Deye/SUN_0820_Controls/WebdynSunPM/INV_Deye_SUN_0820_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "Deye",
+      "model": "SUN_0820_Controls",
+      "registers": 13,
+      "size_bytes": 755
+    },
+    {
+      "filename": "INV_Deye_SUN_0820_SunSpec.csv",
+      "path": "Deye/SUN_0820_SunSpec/WebdynSunPM/INV_Deye_SUN_0820_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Deye",
+      "model": "SUN_0820_SunSpec",
+      "registers": 66,
+      "size_bytes": 3491
+    },
+    {
       "filename": "MET_Deye_Modbus_-Required_Generic.csv",
       "path": "Deye/Modbus_-Required/WebdynSunPM/MET_Deye_Modbus_-Required_Generic.csv",
       "prefix": "MET",
@@ -2289,6 +2370,15 @@
       "size_bytes": 7624
     },
     {
+      "filename": "INV_GoodWe_ThreePhase_Controls.csv",
+      "path": "GoodWe/ThreePhase_Controls/WebdynSunPM/INV_GoodWe_ThreePhase_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "GoodWe",
+      "model": "ThreePhase_Controls",
+      "registers": 14,
+      "size_bytes": 826
+    },
+    {
       "filename": "INV_GoodWe_ThreePhase_Generic.csv",
       "path": "GoodWe/ThreePhase/WebdynSunPM/INV_GoodWe_ThreePhase_Generic.csv",
       "prefix": "INV",
@@ -2296,6 +2386,15 @@
       "model": "ThreePhase",
       "registers": 29,
       "size_bytes": 2002
+    },
+    {
+      "filename": "INV_GoodWe_ThreePhase_SunSpec.csv",
+      "path": "GoodWe/ThreePhase_SunSpec/WebdynSunPM/INV_GoodWe_ThreePhase_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "GoodWe",
+      "model": "ThreePhase_SunSpec",
+      "registers": 91,
+      "size_bytes": 4854
     },
     {
       "filename": "MET_GoodWe_GM1000_GM3000_Generic.csv",
@@ -3376,6 +3475,24 @@
       "model": "NX1",
       "registers": 182,
       "size_bytes": 14464
+    },
+    {
+      "filename": "INV_Kaco_NX3_G2_G3_Controls.csv",
+      "path": "Kaco/NX3_G2_G3_Controls/WebdynSunPM/INV_Kaco_NX3_G2_G3_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "Kaco",
+      "model": "NX3_G2_G3_Controls",
+      "registers": 13,
+      "size_bytes": 756
+    },
+    {
+      "filename": "INV_Kaco_NX3_G2_G3_SunSpec.csv",
+      "path": "Kaco/NX3_G2_G3_SunSpec/WebdynSunPM/INV_Kaco_NX3_G2_G3_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Kaco",
+      "model": "NX3_G2_G3_SunSpec",
+      "registers": 99,
+      "size_bytes": 5326
     },
     {
       "filename": "INV_Kaco_NX3_G2_Generic.csv",
@@ -5187,6 +5304,24 @@
       "size_bytes": 2050
     },
     {
+      "filename": "INV_SMA_CORE2_STP_110_60_Controls.csv",
+      "path": "SMA/CORE2_STP_110_60_Controls/WebdynSunPM/INV_SMA_CORE2_STP_110_60_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "CORE2_STP_110_60_Controls",
+      "registers": 16,
+      "size_bytes": 957
+    },
+    {
+      "filename": "INV_SMA_CORE2_STP_110_60_SunSpec.csv",
+      "path": "SMA/CORE2_STP_110_60_SunSpec/WebdynSunPM/INV_SMA_CORE2_STP_110_60_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "CORE2_STP_110_60_SunSpec",
+      "registers": 101,
+      "size_bytes": 5376
+    },
+    {
       "filename": "INV_SMA_Generic_Generic.csv",
       "path": "SMA/Generic/WebdynSunPM/INV_SMA_Generic_Generic.csv",
       "prefix": "INV",
@@ -5842,6 +5977,24 @@
       "model": "MODBUS_solis",
       "registers": 42,
       "size_bytes": 2490
+    },
+    {
+      "filename": "INV_Solis_Solis_25_66K_Controls.csv",
+      "path": "Solis/Solis_25_66K_Controls/WebdynSunPM/INV_Solis_Solis_25_66K_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "Solis",
+      "model": "Solis_25_66K_Controls",
+      "registers": 12,
+      "size_bytes": 705
+    },
+    {
+      "filename": "INV_Solis_Solis_25_66K_SunSpec.csv",
+      "path": "Solis/Solis_25_66K_SunSpec/WebdynSunPM/INV_Solis_Solis_25_66K_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Solis",
+      "model": "Solis_25_66K_SunSpec",
+      "registers": 81,
+      "size_bytes": 4314
     },
     {
       "filename": "INV_Solis_SOLIS_Generic.csv",
@@ -7349,6 +7502,24 @@
       "size_bytes": 243139
     },
     {
+      "filename": "INV_ABB_PVS_100_120_Strings.csv",
+      "path": "ABB/PVS_100_120_Strings/WebdynSunPM/INV_ABB_PVS_100_120_Strings.csv",
+      "prefix": "INV",
+      "manufacturer": "ABB",
+      "model": "PVS_100_120_Strings",
+      "registers": 81,
+      "size_bytes": 4600
+    },
+    {
+      "filename": "INV_ABB_PVS_100_120_SunSpec.csv",
+      "path": "ABB/PVS_100_120_SunSpec/WebdynSunPM/INV_ABB_PVS_100_120_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "ABB",
+      "model": "PVS_100_120_SunSpec",
+      "registers": 146,
+      "size_bytes": 7950
+    },
+    {
       "filename": "INV_ABB_PVS_100_Generic.csv",
       "path": "ABB/PVS_100/WebdynSunPM/INV_ABB_PVS_100_Generic.csv",
       "prefix": "INV",
@@ -7356,6 +7527,42 @@
       "model": "PVS_100",
       "registers": 118,
       "size_bytes": 6532
+    },
+    {
+      "filename": "INV_ABB_PVS_10_33_SunSpec.csv",
+      "path": "ABB/PVS_10_33_SunSpec/WebdynSunPM/INV_ABB_PVS_10_33_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "ABB",
+      "model": "PVS_10_33_SunSpec",
+      "registers": 134,
+      "size_bytes": 7250
+    },
+    {
+      "filename": "INV_ABB_PVS_175_SunSpec.csv",
+      "path": "ABB/PVS_175_SunSpec/WebdynSunPM/INV_ABB_PVS_175_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "ABB",
+      "model": "PVS_175_SunSpec",
+      "registers": 191,
+      "size_bytes": 10565
+    },
+    {
+      "filename": "INV_ABB_PVS_50_60_SunSpec.csv",
+      "path": "ABB/PVS_50_60_SunSpec/WebdynSunPM/INV_ABB_PVS_50_60_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "ABB",
+      "model": "PVS_50_60_SunSpec",
+      "registers": 127,
+      "size_bytes": 6841
+    },
+    {
+      "filename": "INV_ABB_SunSpec_Controls.csv",
+      "path": "ABB/SunSpec_Controls/WebdynSunPM/INV_ABB_SunSpec_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "ABB",
+      "model": "SunSpec_Controls",
+      "registers": 25,
+      "size_bytes": 1484
     },
     {
       "filename": "INV_ABB_SunSpec_IM_Generic.csv",
@@ -7392,6 +7599,15 @@
       "model": "TRIO_50",
       "registers": 949,
       "size_bytes": 44643
+    },
+    {
+      "filename": "INV_ABB_TRIO_50_SunSpec.csv",
+      "path": "ABB/TRIO_50_SunSpec/WebdynSunPM/INV_ABB_TRIO_50_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "ABB",
+      "model": "TRIO_50_SunSpec",
+      "registers": 125,
+      "size_bytes": 6736
     },
     {
       "filename": "INV_ABB_Ultra_Inverter_Generic.csv",
@@ -8402,6 +8618,24 @@
       "size_bytes": 4761
     },
     {
+      "filename": "INV_Deye_SUN_0820_Controls.csv",
+      "path": "Deye/SUN_0820_Controls/WebdynSunPM/INV_Deye_SUN_0820_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "Deye",
+      "model": "SUN_0820_Controls",
+      "registers": 13,
+      "size_bytes": 755
+    },
+    {
+      "filename": "INV_Deye_SUN_0820_SunSpec.csv",
+      "path": "Deye/SUN_0820_SunSpec/WebdynSunPM/INV_Deye_SUN_0820_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Deye",
+      "model": "SUN_0820_SunSpec",
+      "registers": 66,
+      "size_bytes": 3491
+    },
+    {
       "filename": "MET_Deye_Modbus_-Required_Generic.csv",
       "path": "Deye/Modbus_-Required/WebdynSunPM/MET_Deye_Modbus_-Required_Generic.csv",
       "prefix": "MET",
@@ -9302,6 +9536,15 @@
       "size_bytes": 7624
     },
     {
+      "filename": "INV_GoodWe_ThreePhase_Controls.csv",
+      "path": "GoodWe/ThreePhase_Controls/WebdynSunPM/INV_GoodWe_ThreePhase_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "GoodWe",
+      "model": "ThreePhase_Controls",
+      "registers": 14,
+      "size_bytes": 826
+    },
+    {
       "filename": "INV_GoodWe_ThreePhase_Generic.csv",
       "path": "GoodWe/ThreePhase/WebdynSunPM/INV_GoodWe_ThreePhase_Generic.csv",
       "prefix": "INV",
@@ -9309,6 +9552,15 @@
       "model": "ThreePhase",
       "registers": 29,
       "size_bytes": 2002
+    },
+    {
+      "filename": "INV_GoodWe_ThreePhase_SunSpec.csv",
+      "path": "GoodWe/ThreePhase_SunSpec/WebdynSunPM/INV_GoodWe_ThreePhase_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "GoodWe",
+      "model": "ThreePhase_SunSpec",
+      "registers": 91,
+      "size_bytes": 4854
     },
     {
       "filename": "MET_GoodWe_GM1000_GM3000_Generic.csv",
@@ -10389,6 +10641,24 @@
       "model": "NX1",
       "registers": 182,
       "size_bytes": 14464
+    },
+    {
+      "filename": "INV_Kaco_NX3_G2_G3_Controls.csv",
+      "path": "Kaco/NX3_G2_G3_Controls/WebdynSunPM/INV_Kaco_NX3_G2_G3_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "Kaco",
+      "model": "NX3_G2_G3_Controls",
+      "registers": 13,
+      "size_bytes": 756
+    },
+    {
+      "filename": "INV_Kaco_NX3_G2_G3_SunSpec.csv",
+      "path": "Kaco/NX3_G2_G3_SunSpec/WebdynSunPM/INV_Kaco_NX3_G2_G3_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Kaco",
+      "model": "NX3_G2_G3_SunSpec",
+      "registers": 99,
+      "size_bytes": 5326
     },
     {
       "filename": "INV_Kaco_NX3_G2_Generic.csv",
@@ -12200,6 +12470,24 @@
       "size_bytes": 2050
     },
     {
+      "filename": "INV_SMA_CORE2_STP_110_60_Controls.csv",
+      "path": "SMA/CORE2_STP_110_60_Controls/WebdynSunPM/INV_SMA_CORE2_STP_110_60_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "CORE2_STP_110_60_Controls",
+      "registers": 16,
+      "size_bytes": 957
+    },
+    {
+      "filename": "INV_SMA_CORE2_STP_110_60_SunSpec.csv",
+      "path": "SMA/CORE2_STP_110_60_SunSpec/WebdynSunPM/INV_SMA_CORE2_STP_110_60_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "SMA",
+      "model": "CORE2_STP_110_60_SunSpec",
+      "registers": 101,
+      "size_bytes": 5376
+    },
+    {
       "filename": "INV_SMA_Generic_Generic.csv",
       "path": "SMA/Generic/WebdynSunPM/INV_SMA_Generic_Generic.csv",
       "prefix": "INV",
@@ -12855,6 +13143,24 @@
       "model": "MODBUS_solis",
       "registers": 42,
       "size_bytes": 2490
+    },
+    {
+      "filename": "INV_Solis_Solis_25_66K_Controls.csv",
+      "path": "Solis/Solis_25_66K_Controls/WebdynSunPM/INV_Solis_Solis_25_66K_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "Solis",
+      "model": "Solis_25_66K_Controls",
+      "registers": 12,
+      "size_bytes": 705
+    },
+    {
+      "filename": "INV_Solis_Solis_25_66K_SunSpec.csv",
+      "path": "Solis/Solis_25_66K_SunSpec/WebdynSunPM/INV_Solis_Solis_25_66K_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Solis",
+      "model": "Solis_25_66K_SunSpec",
+      "registers": 81,
+      "size_bytes": 4314
     },
     {
       "filename": "INV_Solis_SOLIS_Generic.csv",

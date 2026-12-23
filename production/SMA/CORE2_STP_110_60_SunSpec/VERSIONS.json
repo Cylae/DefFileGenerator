@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SMA",
+  "range": "CORE2_STP_110_60_SunSpec",
+  "updated_at": "2026-12-23T04:57:26+00:00",
+  "sources": [
+    {
+      "filename": "CORE2_STP_110-60_Sunspec_Modbus_Model_PICS_Overview_V12.xlsx",
+      "size_bytes": 32178,
+      "sha256": "79ef8ca3157873a4f3ef1c660e2ad550a2265404c35c5b76874f40edf08b2542"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SMA_CORE2_STP_110_60_SunSpec.csv": {
+      "file": "WebdynSunPM/INV_SMA_CORE2_STP_110_60_SunSpec.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "ed6ccef191243e4176efe47d7dff81c6f954c7b3889c40aeebf97a8b6ac18ed7",
+      "size_bytes": 5376,
+      "register_count": 101,
+      "updated_at": "2026-12-23T04:57:26+00:00",
+      "sources": [
+        "CORE2_STP_110-60_Sunspec_Modbus_Model_PICS_Overview_V12.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ed6ccef191243e4176efe47d7dff81c6f954c7b3889c40aeebf97a8b6ac18ed7",
+          "size_bytes": 5376,
+          "register_count": 101,
+          "updated_at": "2026-12-23T04:57:26+00:00",
+          "sources": [
+            "CORE2_STP_110-60_Sunspec_Modbus_Model_PICS_Overview_V12.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SMA_CORE2_STP_110_60_SunSpec.ini": {
+      "file": "WebdynSun/INV_SMA_CORE2_STP_110_60_SunSpec.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "234142ff1733b1b29404345d11f9871953dae24f3d25484b59b55226c2adca73",
+      "size_bytes": 4540,
+      "register_count": 101,
+      "updated_at": "2026-12-23T04:57:26+00:00",
+      "sources": [
+        "CORE2_STP_110-60_Sunspec_Modbus_Model_PICS_Overview_V12.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "234142ff1733b1b29404345d11f9871953dae24f3d25484b59b55226c2adca73",
+          "size_bytes": 4540,
+          "register_count": 101,
+          "updated_at": "2026-12-23T04:57:26+00:00",
+          "sources": [
+            "CORE2_STP_110-60_Sunspec_Modbus_Model_PICS_Overview_V12.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -112,6 +112,7 @@ collected_hiddenimports = [
     "DefFileGenerator.vendors.solaredge",
     "DefFileGenerator.vendors.solis",
     "DefFileGenerator.vendors.sungrow",
+    "DefFileGenerator.vendors.sunspec_pics",
     "DefFileGenerator.vendors.victron",
     "DefFileGenerator.vendors.x7",
     "DefFileGenerator.version_manager",

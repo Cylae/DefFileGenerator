@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "TRIO_50_SunSpec",
+  "updated_at": "2026-12-23T04:57:26+00:00",
+  "sources": [
+    {
+      "filename": "ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.xlsx",
+      "size_bytes": 82913,
+      "sha256": "fddd40aa431d337013f04fa52cc126ea724d4a337371bf1b1cf486e945ceb835"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_ABB_TRIO_50_SunSpec.csv": {
+      "file": "WebdynSunPM/INV_ABB_TRIO_50_SunSpec.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "23124f0dc21a1e01c7213a6f3e2ea78264fbe72783cd1f00df31b85d5297a5f2",
+      "size_bytes": 6736,
+      "register_count": 125,
+      "updated_at": "2026-12-23T04:57:26+00:00",
+      "sources": [
+        "ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "23124f0dc21a1e01c7213a6f3e2ea78264fbe72783cd1f00df31b85d5297a5f2",
+          "size_bytes": 6736,
+          "register_count": 125,
+          "updated_at": "2026-12-23T04:57:26+00:00",
+          "sources": [
+            "ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_TRIO_50_SunSpec.ini": {
+      "file": "WebdynSun/INV_ABB_TRIO_50_SunSpec.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "270a94345fc7e8296836d84d0f8a1db8ae714b700f5915df689e7d0e4078467d",
+      "size_bytes": 5506,
+      "register_count": 125,
+      "updated_at": "2026-12-23T04:57:26+00:00",
+      "sources": [
+        "ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "270a94345fc7e8296836d84d0f8a1db8ae714b700f5915df689e7d0e4078467d",
+          "size_bytes": 5506,
+          "register_count": 125,
+          "updated_at": "2026-12-23T04:57:26+00:00",
+          "sources": [
+            "ABB_TRIO-50.0-TM-OUTD_SunSpec_RTU_PICS.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

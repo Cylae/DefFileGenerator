@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "PVS_10_33_SunSpec",
+  "updated_at": "2026-12-23T04:57:26+00:00",
+  "sources": [
+    {
+      "filename": "SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.xlsx",
+      "size_bytes": 127737,
+      "sha256": "f12c282fc0709852d6752eaaff37a8e9a98d7bf8b956e55a31c9b931d01d6837"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_ABB_PVS_10_33_SunSpec.csv": {
+      "file": "WebdynSunPM/INV_ABB_PVS_10_33_SunSpec.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "49b2fa6835b024522f777f0c82edad4804dd79246b8ec7f9104d431979e98725",
+      "size_bytes": 7250,
+      "register_count": 134,
+      "updated_at": "2026-12-23T04:57:26+00:00",
+      "sources": [
+        "SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "49b2fa6835b024522f777f0c82edad4804dd79246b8ec7f9104d431979e98725",
+          "size_bytes": 7250,
+          "register_count": 134,
+          "updated_at": "2026-12-23T04:57:26+00:00",
+          "sources": [
+            "SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_PVS_10_33_SunSpec.ini": {
+      "file": "WebdynSun/INV_ABB_PVS_10_33_SunSpec.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "dbc48472604c4091d83dccc85d28fb73c1f82c3d262021d3ef2599140e2e8b5c",
+      "size_bytes": 5930,
+      "register_count": 134,
+      "updated_at": "2026-12-23T04:57:26+00:00",
+      "sources": [
+        "SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "dbc48472604c4091d83dccc85d28fb73c1f82c3d262021d3ef2599140e2e8b5c",
+          "size_bytes": 5930,
+          "register_count": 134,
+          "updated_at": "2026-12-23T04:57:26+00:00",
+          "sources": [
+            "SUNSPEC_PVS-10_12.5_15_20_30_33_PICS_Rev_001.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

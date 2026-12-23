@@ -4,7 +4,7 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **779 definition files** (`WebdynSunPM/*.csv`), **779 `.ini` companions** (`WebdynSun/*.ini`), across **152 manufacturers**.
+Contains **796 definition files** (`WebdynSunPM/*.csv`), **796 `.ini` companions** (`WebdynSun/*.ini`), across **152 manufacturers**.
 
 ## Quick Lookup / Recherche rapide
 
@@ -19,7 +19,7 @@ Contains **779 definition files** (`WebdynSunPM/*.csv`), **779 `.ini` companions
 |---|---|---:|---:|---:|
 | `BAT_` | Battery | 27 | 12,799 | 2,592 |
 | `COM_` | Logger / Gateway | 30 | 10,539 | 2,163 |
-| `INV_` | Inverter | 360 | 102,206 | 12,748 |
+| `INV_` | Inverter | 377 | 103,541 | 13,077 |
 | `MET_` | Meter | 168 | 26,387 | 2,935 |
 | `OTH_` | Other / IO | 123 | 36,833 | 2,406 |
 | `SEN_` | Sensor | 71 | 1,825 | 189 |
@@ -28,7 +28,7 @@ Contains **779 definition files** (`WebdynSunPM/*.csv`), **779 `.ini` companions
 
 | Manufacturer | Ranges | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Registers | Active Tags |
 |---|---:|---:|---:|---:|---:|
-| [`ABB`](./ABB/) | 31 | 31 | 31 | 19,921 | 660 |
+| [`ABB`](./ABB/) | 38 | 38 | 38 | 20,750 | 878 |
 | [`AEberle`](./AEberle/) | 2 | 2 | 2 | 216 | 30 |
 | [`APsystems`](./APsystems/) | 1 | 1 | 1 | 112 | 33 |
 | [`Acrel`](./Acrel/) | 1 | 1 | 1 | 257 | 16 |
@@ -57,7 +57,7 @@ Contains **779 definition files** (`WebdynSunPM/*.csv`), **779 `.ini` companions
 | [`CyberPower`](./CyberPower/) | 7 | 7 | 7 | 907 | 448 |
 | [`Delta`](./Delta/) | 35 | 35 | 35 | 13,994 | 923 |
 | [`DeltaOhm`](./DeltaOhm/) | 2 | 2 | 2 | 16 | 0 |
-| [`Deye`](./Deye/) | 5 | 5 | 5 | 1,079 | 68 |
+| [`Deye`](./Deye/) | 7 | 7 | 7 | 1,158 | 85 |
 | [`Dyness`](./Dyness/) | 1 | 1 | 1 | 1,019 | 54 |
 | [`EDMI`](./EDMI/) | 1 | 1 | 1 | 118 | 6 |
 | [`EKO`](./EKO/) | 2 | 2 | 2 | 96 | 8 |
@@ -74,7 +74,7 @@ Contains **779 definition files** (`WebdynSunPM/*.csv`), **779 `.ini` companions
 | [`Fronius`](./Fronius/) | 39 | 39 | 39 | 6,396 | 852 |
 | [`Gamesa`](./Gamesa/) | 1 | 1 | 1 | 17 | 0 |
 | [`Generic`](./Generic/) | 4 | 4 | 4 | 189 | 51 |
-| [`GoodWe`](./GoodWe/) | 22 | 22 | 22 | 2,878 | 986 |
+| [`GoodWe`](./GoodWe/) | 24 | 24 | 24 | 2,983 | 1,010 |
 | [`Greenheiss`](./Greenheiss/) | 2 | 2 | 2 | 820 | 18 |
 | [`Growatt`](./Growatt/) | 12 | 12 | 12 | 3,972 | 1,574 |
 | [`Hager`](./Hager/) | 1 | 1 | 1 | 102 | 4 |
@@ -97,7 +97,7 @@ Contains **779 definition files** (`WebdynSunPM/*.csv`), **779 `.ini` companions
 | [`Janitza`](./Janitza/) | 9 | 9 | 9 | 6,249 | 181 |
 | [`Jema`](./Jema/) | 4 | 4 | 4 | 303 | 66 |
 | [`KEBA`](./KEBA/) | 1 | 1 | 1 | 27 | 15 |
-| [`Kaco`](./Kaco/) | 20 | 20 | 20 | 9,286 | 620 |
+| [`Kaco`](./Kaco/) | 22 | 22 | 22 | 9,398 | 643 |
 | [`Kehua`](./Kehua/) | 9 | 9 | 9 | 1,685 | 345 |
 | [`Kerneli`](./Kerneli/) | 2 | 2 | 2 | 441 | 30 |
 | [`KippZonen`](./KippZonen/) | 7 | 7 | 7 | 219 | 13 |
@@ -131,7 +131,7 @@ Contains **779 definition files** (`WebdynSunPM/*.csv`), **779 `.ini` companions
 | [`SAJ`](./SAJ/) | 10 | 10 | 10 | 2,579 | 196 |
 | [`SESAutomation`](./SESAutomation/) | 1 | 1 | 1 | 10 | 3 |
 | [`SLEnergy`](./SLEnergy/) | 11 | 11 | 11 | 3,289 | 801 |
-| [`SMA`](./SMA/) | 18 | 18 | 18 | 6,805 | 977 |
+| [`SMA`](./SMA/) | 20 | 20 | 20 | 6,922 | 1,004 |
 | [`SNEF`](./SNEF/) | 1 | 1 | 1 | 32 | 13 |
 | [`SRegeltechnik`](./SRegeltechnik/) | 1 | 1 | 1 | 8 | 1 |
 | [`Saci`](./Saci/) | 1 | 1 | 1 | 86 | 11 |
@@ -155,7 +155,7 @@ Contains **779 definition files** (`WebdynSunPM/*.csv`), **779 `.ini` companions
 | [`SolaX`](./SolaX/) | 8 | 8 | 8 | 1,471 | 91 |
 | [`SolarEdge`](./SolarEdge/) | 12 | 12 | 12 | 819 | 217 |
 | [`SolarLog`](./SolarLog/) | 3 | 3 | 3 | 396 | 66 |
-| [`Solis`](./Solis/) | 11 | 11 | 11 | 3,895 | 319 |
+| [`Solis`](./Solis/) | 13 | 13 | 13 | 3,988 | 339 |
 | [`Solplanet`](./Solplanet/) | 9 | 9 | 9 | 3,361 | 554 |
 | [`Sungrow`](./Sungrow/) | 18 | 18 | 18 | 9,621 | 2,264 |
 | [`TMEIC`](./TMEIC/) | 1 | 1 | 1 | 59 | 31 |
@@ -191,7 +191,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 
 | Manufacturer | Categories | Indexed Sources | Linked Definitions |
 |---|---|:---:|:---:|
-| **ABB** | Protocol | `16` | `33` |
+| **ABB** | Protocol | `16` | `40` |
 | **Acrel** | Protocol | `1` | `1` |
 | **AdvancedEnergy** | Protocol | `2` | `2` |
 | **Atmoce** | Protocol | `1` | `1` |
@@ -203,7 +203,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **CyberPower** | Protocol | `1` | `0` |
 | **Delta** | Protocol | `11` | `51` |
 | **DeltaOhm** | Protocol | `1` | `1` |
-| **Deye** | Protocol | `2` | `2` |
+| **Deye** | Protocol | `2` | `4` |
 | **Dyness** | Battery, Protocol | `2` | `2` |
 | **Eastron** | Protocol | `3` | `3` |
 | **Efacec** | Protocol | `4` | `5` |
@@ -212,7 +212,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Finder** | Protocol | `1` | `2` |
 | **FoxESS** | Protocol | `13` | `11` |
 | **Fronius** | Protocol | `26` | `76` |
-| **GoodWe** | Protocol | `14` | `9` |
+| **GoodWe** | Protocol | `14` | `11` |
 | **Greenheiss** | Protocol | `2` | `2` |
 | **Growatt** | Protocol | `1` | `1` |
 | **Huawei** | Protocol | `33` | `32` |
@@ -223,7 +223,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Ingeteam** | Protocol | `5` | `3` |
 | **Janitza** | Protocol | `7` | `16` |
 | **Jema** | Protocol | `2` | `2` |
-| **Kaco** | Protocol | `6` | `10` |
+| **Kaco** | Protocol | `6` | `12` |
 | **Kehua** | Protocol | `8` | `17` |
 | **KippZonen** | Protocol | `9` | `26` |
 | **Kostal** | Protocol | `7` | `13` |
@@ -244,7 +244,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Polier** | Protocol | `2` | `2` |
 | **Refusol** | Protocol | `1` | `2` |
 | **SAJ** | Protocol | `6` | `5` |
-| **SMA** | Protocol | `20` | `23` |
+| **SMA** | Protocol | `20` | `25` |
 | **Schneider** | Protocol | `20` | `29` |
 | **Shelly** | Protocol | `1` | `0` |
 | **Siel** | Protocol | `1` | `2` |
@@ -255,7 +255,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **SofarSolar** | Protocol | `9` | `57` |
 | **SolaX** | Protocol | `3` | `4` |
 | **SolarEdge** | Protocol | `3` | `5` |
-| **Solis** | Protocol | `5` | `5` |
+| **Solis** | Protocol | `5` | `7` |
 | **Solplanet** | Protocol, Telemetry | `11` | `3` |
 | **Sungrow** | Protocol | `8` | `10` |
 | **Tbox** | Protocol | `1` | `1` |

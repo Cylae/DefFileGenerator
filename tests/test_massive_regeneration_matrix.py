@@ -80,6 +80,17 @@ def test_delta_pics_models_double_pass_determinism_and_production_parity():
         assert Generator().validate_csv_detailed(str(path), strict=True).is_valid
 
 
+def test_sunspec_pics_models_double_pass_determinism_and_production_parity():
+    from DefFileGenerator.vendors.sunspec_pics import PICS_SPECS, SunSpecPicsEngine
+
+    models = SunSpecPicsEngine.get_model_definitions(REPO_ROOT)
+    assert len(models) == len(PICS_SPECS) == 17
+    for spec in PICS_SPECS:
+        path = PRODUCTION_DIR / spec.manufacturer / spec.model / "WebdynSunPM" / spec.filename
+        assert path.is_file(), f"Missing materialized PICS profile: {path}"
+        assert Generator().validate_csv_detailed(str(path), strict=True).is_valid
+
+
 def _to_csv_map(res: Any) -> dict[str, Path]:
     if isinstance(res, dict):
         return {str(k): Path(v) for k, v in res.items() if Path(v).suffix == ".csv"}

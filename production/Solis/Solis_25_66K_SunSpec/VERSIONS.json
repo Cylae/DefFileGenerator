@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Solis",
+  "range": "Solis_25_66K_SunSpec",
+  "updated_at": "2026-12-23T04:57:26+00:00",
+  "sources": [
+    {
+      "filename": "sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15.xlsx",
+      "size_bytes": 34684,
+      "sha256": "d58a97fcd0d0dfe2b30ad4d074e8392afd84bdadcc432c9b898ab219b46499ca"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Solis_Solis_25_66K_SunSpec.csv": {
+      "file": "WebdynSunPM/INV_Solis_Solis_25_66K_SunSpec.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "85c77a29aa0d895bebbe3d66e55629532e22e0d8693ab11deddb6154022cd533",
+      "size_bytes": 4314,
+      "register_count": 81,
+      "updated_at": "2026-12-23T04:57:26+00:00",
+      "sources": [
+        "sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "85c77a29aa0d895bebbe3d66e55629532e22e0d8693ab11deddb6154022cd533",
+          "size_bytes": 4314,
+          "register_count": 81,
+          "updated_at": "2026-12-23T04:57:26+00:00",
+          "sources": [
+            "sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Solis_Solis_25_66K_SunSpec.ini": {
+      "file": "WebdynSun/INV_Solis_Solis_25_66K_SunSpec.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "3621be9cf98fd2211e7d279485346c4e31c3eacf07fdc2ba656f83ae0c2d5968",
+      "size_bytes": 3822,
+      "register_count": 81,
+      "updated_at": "2026-12-23T04:57:26+00:00",
+      "sources": [
+        "sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3621be9cf98fd2211e7d279485346c4e31c3eacf07fdc2ba656f83ae0c2d5968",
+          "size_bytes": 3822,
+          "register_count": 81,
+          "updated_at": "2026-12-23T04:57:26+00:00",
+          "sources": [
+            "sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

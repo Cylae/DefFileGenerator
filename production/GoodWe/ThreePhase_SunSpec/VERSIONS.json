@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "GoodWe",
+  "range": "ThreePhase_SunSpec",
+  "updated_at": "2026-12-23T04:57:26+00:00",
+  "sources": [
+    {
+      "filename": "GOODWE_three_phase_grid-tied_inverter_PICS.xlsx",
+      "size_bytes": 58810,
+      "sha256": "4a83942ca18b183f066483e1d0e1f305a9bddb54ead0bbc1888c2a2f08c3a8dd"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_GoodWe_ThreePhase_SunSpec.csv": {
+      "file": "WebdynSunPM/INV_GoodWe_ThreePhase_SunSpec.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "487ef73bc324d26c0df9751ea8a57dca3b0e5daed175dddfc1f08b6cc47e281b",
+      "size_bytes": 4854,
+      "register_count": 91,
+      "updated_at": "2026-12-23T04:57:26+00:00",
+      "sources": [
+        "GOODWE_three_phase_grid-tied_inverter_PICS.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "487ef73bc324d26c0df9751ea8a57dca3b0e5daed175dddfc1f08b6cc47e281b",
+          "size_bytes": 4854,
+          "register_count": 91,
+          "updated_at": "2026-12-23T04:57:26+00:00",
+          "sources": [
+            "GOODWE_three_phase_grid-tied_inverter_PICS.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_GoodWe_ThreePhase_SunSpec.ini": {
+      "file": "WebdynSun/INV_GoodWe_ThreePhase_SunSpec.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "7d0c78ec891104fd9b13246ae6b962d02b415d12d850817b1dade93fd2face34",
+      "size_bytes": 4049,
+      "register_count": 91,
+      "updated_at": "2026-12-23T04:57:26+00:00",
+      "sources": [
+        "GOODWE_three_phase_grid-tied_inverter_PICS.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7d0c78ec891104fd9b13246ae6b962d02b415d12d850817b1dade93fd2face34",
+          "size_bytes": 4049,
+          "register_count": 91,
+          "updated_at": "2026-12-23T04:57:26+00:00",
+          "sources": [
+            "GOODWE_three_phase_grid-tied_inverter_PICS.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

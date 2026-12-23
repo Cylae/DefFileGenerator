@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ABB",
+  "range": "PVS_175_SunSpec",
+  "updated_at": "2026-12-23T04:57:26+00:00",
+  "sources": [
+    {
+      "filename": "SUNSPEC_PVS-175_PICS_Rev_003.xlsx",
+      "size_bytes": 151580,
+      "sha256": "7a34f3e385d6148f3509fedd677020b1aaebbceb679604f9459973b03023c90d"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_ABB_PVS_175_SunSpec.csv": {
+      "file": "WebdynSunPM/INV_ABB_PVS_175_SunSpec.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b85a5b6a536a8c6994750887b20a874fe0f1b10d48693bab4345517df2676ceb",
+      "size_bytes": 10565,
+      "register_count": 191,
+      "updated_at": "2026-12-23T04:57:26+00:00",
+      "sources": [
+        "SUNSPEC_PVS-175_PICS_Rev_003.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b85a5b6a536a8c6994750887b20a874fe0f1b10d48693bab4345517df2676ceb",
+          "size_bytes": 10565,
+          "register_count": 191,
+          "updated_at": "2026-12-23T04:57:26+00:00",
+          "sources": [
+            "SUNSPEC_PVS-175_PICS_Rev_003.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_ABB_PVS_175_SunSpec.ini": {
+      "file": "WebdynSun/INV_ABB_PVS_175_SunSpec.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "afd9a6380a7728619f38b9785459aad29a86111025f0db3eb83076fcd5b0d69c",
+      "size_bytes": 8648,
+      "register_count": 191,
+      "updated_at": "2026-12-23T04:57:26+00:00",
+      "sources": [
+        "SUNSPEC_PVS-175_PICS_Rev_003.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "afd9a6380a7728619f38b9785459aad29a86111025f0db3eb83076fcd5b0d69c",
+          "size_bytes": 8648,
+          "register_count": 191,
+          "updated_at": "2026-12-23T04:57:26+00:00",
+          "sources": [
+            "SUNSPEC_PVS-175_PICS_Rev_003.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}
