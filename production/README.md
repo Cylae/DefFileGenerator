@@ -4,7 +4,7 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **771 definition files** (`WebdynSunPM/*.csv`), **771 `.ini` companions** (`WebdynSun/*.ini`), across **152 manufacturers**.
+Contains **779 definition files** (`WebdynSunPM/*.csv`), **779 `.ini` companions** (`WebdynSun/*.ini`), across **152 manufacturers**.
 
 ## Quick Lookup / Recherche rapide
 
@@ -19,10 +19,10 @@ Contains **771 definition files** (`WebdynSunPM/*.csv`), **771 `.ini` companions
 |---|---|---:|---:|---:|
 | `BAT_` | Battery | 27 | 12,799 | 2,592 |
 | `COM_` | Logger / Gateway | 30 | 10,539 | 2,163 |
-| `INV_` | Inverter | 356 | 101,400 | 12,625 |
-| `MET_` | Meter | 166 | 26,297 | 2,906 |
-| `OTH_` | Other / IO | 122 | 36,787 | 2,401 |
-| `SEN_` | Sensor | 70 | 1,806 | 181 |
+| `INV_` | Inverter | 360 | 102,206 | 12,748 |
+| `MET_` | Meter | 168 | 26,387 | 2,935 |
+| `OTH_` | Other / IO | 123 | 36,833 | 2,406 |
+| `SEN_` | Sensor | 71 | 1,825 | 185 |
 
 ## Manufacturers Inventory
 
@@ -71,7 +71,7 @@ Contains **771 definition files** (`WebdynSunPM/*.csv`), **771 `.ini` companions
 | [`Enerfox`](./Enerfox/) | 1 | 1 | 1 | 64 | 24 |
 | [`Finder`](./Finder/) | 2 | 2 | 2 | 42 | 30 |
 | [`FoxESS`](./FoxESS/) | 9 | 9 | 9 | 4,353 | 1,544 |
-| [`Fronius`](./Fronius/) | 31 | 31 | 31 | 5,435 | 687 |
+| [`Fronius`](./Fronius/) | 39 | 39 | 39 | 6,396 | 848 |
 | [`Gamesa`](./Gamesa/) | 1 | 1 | 1 | 17 | 0 |
 | [`Generic`](./Generic/) | 4 | 4 | 4 | 189 | 51 |
 | [`GoodWe`](./GoodWe/) | 22 | 22 | 22 | 2,878 | 986 |
@@ -211,7 +211,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Enerfox** | Protocol | `1` | `1` |
 | **Finder** | Protocol | `1` | `2` |
 | **FoxESS** | Protocol | `13` | `11` |
-| **Fronius** | Protocol | `26` | `78` |
+| **Fronius** | Protocol | `26` | `76` |
 | **GoodWe** | Protocol | `14` | `9` |
 | **Greenheiss** | Protocol | `2` | `2` |
 | **Growatt** | Protocol | `1` | `1` |

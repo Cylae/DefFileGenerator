@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Argeno_SunSpec_Float",
+  "updated_at": "2026-12-23T04:52:04+00:00",
+  "sources": [
+    {
+      "filename": "Argeno_Register_Map.xlsx",
+      "size_bytes": 184781,
+      "sha256": "a9a49f61a47809795fb3ccdb847c75423946962e2f20f2282f4774058b1e0bbd"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Fronius_Argeno_SunSpec_Float.csv": {
+      "file": "WebdynSunPM/INV_Fronius_Argeno_SunSpec_Float.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "36bcd8a332b09b2ba5f94810a464235cd84e1cb010abf4cea20c5324619961f8",
+      "size_bytes": 13429,
+      "register_count": 237,
+      "updated_at": "2026-12-23T04:52:04+00:00",
+      "sources": [
+        "Argeno_Register_Map.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "36bcd8a332b09b2ba5f94810a464235cd84e1cb010abf4cea20c5324619961f8",
+          "size_bytes": 13429,
+          "register_count": 237,
+          "updated_at": "2026-12-23T04:52:04+00:00",
+          "sources": [
+            "Argeno_Register_Map.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Fronius_Argeno_SunSpec_Float.ini": {
+      "file": "WebdynSun/INV_Fronius_Argeno_SunSpec_Float.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "34713eb249bddaeb9ee5ad449b139a1a5d11ac75a8086b1c3e2b31548b29288c",
+      "size_bytes": 10136,
+      "register_count": 237,
+      "updated_at": "2026-12-23T04:52:04+00:00",
+      "sources": [
+        "Argeno_Register_Map.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "34713eb249bddaeb9ee5ad449b139a1a5d11ac75a8086b1c3e2b31548b29288c",
+          "size_bytes": 10136,
+          "register_count": 237,
+          "updated_at": "2026-12-23T04:52:04+00:00",
+          "sources": [
+            "Argeno_Register_Map.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

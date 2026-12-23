@@ -25,7 +25,7 @@ def maps():
 
 
 def test_wire_profiles_are_unique_and_read_only(maps):
-    assert len(maps) == 18
+    assert len(maps) == 26
     wire_maps = set()
     for profile in maps.values():
         addresses = set()
@@ -39,7 +39,29 @@ def test_wire_profiles_are_unique_and_read_only(maps):
             assert addresses.isdisjoint(words)
             addresses.update(words)
         wire_maps.add(tuple((r.address, r.data_type, r.coef_a) for r in profile.values()))
-    assert len(wire_maps) == 18
+    assert len(wire_maps) == 26
+
+
+def test_argeno_smart_meter_sensor_and_string_profiles(maps):
+    meter_1ph = maps["Smart_Meter_1Ph_Float"]
+    meter_3ph = maps["Smart_Meter_3Ph_Float"]
+    assert "M211_AphA" in meter_1ph and "M211_AphB" not in meter_1ph
+    assert "M213_AphB" in meter_3ph and meter_3ph["M213_Hz"].data_type == "F32"
+
+    sensor = maps["IG_Sensor_Card_SunSpec"]
+    assert sensor["M302_GHI"].unit == "W / m2"
+    assert sensor["M307_TmpAmb"].coef_a == "0.100000"
+
+    string_ctrl = maps["IG_String_Control_SunSpec"]
+    assert string_ctrl["M403_InDCA_1"].coef_a == "0.001000"
+    assert string_ctrl["M403_InDCA_5"].address != string_ctrl["M403_InDCA_1"].address
+
+    argeno_int = maps["Argeno_SunSpec_IntSF"]
+    argeno_der = maps["Argeno_DER_700"]
+    assert argeno_int["M103_W"].address == "40084"
+    assert argeno_int["M160_MPPT1_DCA"].tag == "I_DC_MPPT_1"
+    assert "M701_TotWhInj_Hi" in argeno_der and "M701_TotWhInj_Lo" in argeno_der
+    assert "M123_OutPFSet" in maps["Argeno_Controls"]
 
 
 def test_gen24_pdu_addressing_phase_and_scaling(maps):

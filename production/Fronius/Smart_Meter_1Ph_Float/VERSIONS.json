@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "Smart_Meter_1Ph_Float",
+  "updated_at": "2026-12-23T04:52:04+00:00",
+  "sources": [
+    {
+      "filename": "Smart_Meter_Register_Map_Float.xlsx",
+      "size_bytes": 16061,
+      "sha256": "eea65f2c1d15bbae295831ae58671632b5745e21eda247f0bdc26915ff9e1fdf"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Fronius_Smart_Meter_1Ph_Float.csv": {
+      "file": "WebdynSunPM/MET_Fronius_Smart_Meter_1Ph_Float.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5bb78b73b377df1c4c0cf30fbf90af1c25fada3236b10c5e77651c913b114a26",
+      "size_bytes": 1810,
+      "register_count": 33,
+      "updated_at": "2026-12-23T04:52:04+00:00",
+      "sources": [
+        "Smart_Meter_Register_Map_Float.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5bb78b73b377df1c4c0cf30fbf90af1c25fada3236b10c5e77651c913b114a26",
+          "size_bytes": 1810,
+          "register_count": 33,
+          "updated_at": "2026-12-23T04:52:04+00:00",
+          "sources": [
+            "Smart_Meter_Register_Map_Float.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Fronius_Smart_Meter_1Ph_Float.ini": {
+      "file": "WebdynSun/MET_Fronius_Smart_Meter_1Ph_Float.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "17685cbce5287011e97bed39ff0612730e1060ba07e272dca292b1022a0e9e90",
+      "size_bytes": 1862,
+      "register_count": 33,
+      "updated_at": "2026-12-23T04:52:04+00:00",
+      "sources": [
+        "Smart_Meter_Register_Map_Float.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "17685cbce5287011e97bed39ff0612730e1060ba07e272dca292b1022a0e9e90",
+          "size_bytes": 1862,
+          "register_count": 33,
+          "updated_at": "2026-12-23T04:52:04+00:00",
+          "sources": [
+            "Smart_Meter_Register_Map_Float.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Fronius",
+  "range": "IG_String_Control_SunSpec",
+  "updated_at": "2026-12-23T04:52:04+00:00",
+  "sources": [
+    {
+      "filename": "IG_String_Control_Register_Map_Float_and_Int&SF_v1.0.xlsx",
+      "size_bytes": 16893,
+      "sha256": "6ebb162633e84721e4e514524bbfb77c21d376e9f479f5a4efd9778c3a6fa038"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Fronius_IG_String_Control_SunSpec.csv": {
+      "file": "WebdynSunPM/OTH_Fronius_IG_String_Control_SunSpec.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6fad665950c410dbb59d38e4a77de50f4bf021ee61871299727715df7c8c41bb",
+      "size_bytes": 2470,
+      "register_count": 46,
+      "updated_at": "2026-12-23T04:52:04+00:00",
+      "sources": [
+        "IG_String_Control_Register_Map_Float_and_Int&SF_v1.0.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6fad665950c410dbb59d38e4a77de50f4bf021ee61871299727715df7c8c41bb",
+          "size_bytes": 2470,
+          "register_count": 46,
+          "updated_at": "2026-12-23T04:52:04+00:00",
+          "sources": [
+            "IG_String_Control_Register_Map_Float_and_Int&SF_v1.0.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Fronius_IG_String_Control_SunSpec.ini": {
+      "file": "WebdynSun/OTH_Fronius_IG_String_Control_SunSpec.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "473ecd92f7b4d643524678d1c302c6196c5f029752e1b4eeb3214efbced8e028",
+      "size_bytes": 2168,
+      "register_count": 46,
+      "updated_at": "2026-12-23T04:52:04+00:00",
+      "sources": [
+        "IG_String_Control_Register_Map_Float_and_Int&SF_v1.0.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "473ecd92f7b4d643524678d1c302c6196c5f029752e1b4eeb3214efbced8e028",
+          "size_bytes": 2168,
+          "register_count": 46,
+          "updated_at": "2026-12-23T04:52:04+00:00",
+          "sources": [
+            "IG_String_Control_Register_Map_Float_and_Int&SF_v1.0.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

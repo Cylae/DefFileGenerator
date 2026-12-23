@@ -1,20 +1,20 @@
 {
-  "total_files": 771,
+  "total_files": 779,
   "prefixes": {
     "BAT": 27,
     "COM": 30,
-    "INV": 356,
-    "MET": 166,
-    "OTH": 122,
-    "SEN": 70
+    "INV": 360,
+    "MET": 168,
+    "OTH": 123,
+    "SEN": 71
   },
   "manufacturers_count": 152,
   "manufacturers": {
     "Victron": 79,
+    "Fronius": 39,
     "Delta": 35,
     "Schneider": 32,
     "ABB": 31,
-    "Fronius": 31,
     "Huawei": 29,
     "GoodWe": 22,
     "Kaco": 20,
@@ -1713,6 +1713,42 @@
       "size_bytes": 6094
     },
     {
+      "filename": "INV_Fronius_Argeno_Controls.csv",
+      "path": "Fronius/Argeno_Controls/WebdynSunPM/INV_Fronius_Argeno_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "Fronius",
+      "model": "Argeno_Controls",
+      "registers": 36,
+      "size_bytes": 2105
+    },
+    {
+      "filename": "INV_Fronius_Argeno_DER_700.csv",
+      "path": "Fronius/Argeno_DER_700/WebdynSunPM/INV_Fronius_Argeno_DER_700.csv",
+      "prefix": "INV",
+      "manufacturer": "Fronius",
+      "model": "Argeno_DER_700",
+      "registers": 284,
+      "size_bytes": 16005
+    },
+    {
+      "filename": "INV_Fronius_Argeno_SunSpec_Float.csv",
+      "path": "Fronius/Argeno_SunSpec_Float/WebdynSunPM/INV_Fronius_Argeno_SunSpec_Float.csv",
+      "prefix": "INV",
+      "manufacturer": "Fronius",
+      "model": "Argeno_SunSpec_Float",
+      "registers": 237,
+      "size_bytes": 13429
+    },
+    {
+      "filename": "INV_Fronius_Argeno_SunSpec_IntSF.csv",
+      "path": "Fronius/Argeno_SunSpec_IntSF/WebdynSunPM/INV_Fronius_Argeno_SunSpec_IntSF.csv",
+      "prefix": "INV",
+      "manufacturer": "Fronius",
+      "model": "Argeno_SunSpec_IntSF",
+      "registers": 249,
+      "size_bytes": 14043
+    },
+    {
       "filename": "INV_Fronius_ECO_Series_Generic.csv",
       "path": "Fronius/ECO_Series/WebdynSunPM/INV_Fronius_ECO_Series_Generic.csv",
       "prefix": "INV",
@@ -1947,6 +1983,24 @@
       "size_bytes": 6700
     },
     {
+      "filename": "MET_Fronius_Smart_Meter_1Ph_Float.csv",
+      "path": "Fronius/Smart_Meter_1Ph_Float/WebdynSunPM/MET_Fronius_Smart_Meter_1Ph_Float.csv",
+      "prefix": "MET",
+      "manufacturer": "Fronius",
+      "model": "Smart_Meter_1Ph_Float",
+      "registers": 33,
+      "size_bytes": 1810
+    },
+    {
+      "filename": "MET_Fronius_Smart_Meter_3Ph_Float.csv",
+      "path": "Fronius/Smart_Meter_3Ph_Float/WebdynSunPM/MET_Fronius_Smart_Meter_3Ph_Float.csv",
+      "prefix": "MET",
+      "manufacturer": "Fronius",
+      "model": "Smart_Meter_3Ph_Float",
+      "registers": 57,
+      "size_bytes": 3161
+    },
+    {
       "filename": "MET_Fronius_Smart_Meter_Generic.csv",
       "path": "Fronius/Smart_Meter/WebdynSunPM/MET_Fronius_Smart_Meter_Generic.csv",
       "prefix": "MET",
@@ -1974,6 +2028,15 @@
       "size_bytes": 81805
     },
     {
+      "filename": "OTH_Fronius_IG_String_Control_SunSpec.csv",
+      "path": "Fronius/IG_String_Control_SunSpec/WebdynSunPM/OTH_Fronius_IG_String_Control_SunSpec.csv",
+      "prefix": "OTH",
+      "manufacturer": "Fronius",
+      "model": "IG_String_Control_SunSpec",
+      "registers": 46,
+      "size_bytes": 2470
+    },
+    {
       "filename": "OTH_Fronius_IG_String_Generic.csv",
       "path": "Fronius/IG_String/WebdynSunPM/OTH_Fronius_IG_String_Generic.csv",
       "prefix": "OTH",
@@ -1990,6 +2053,15 @@
       "model": "Card",
       "registers": 45,
       "size_bytes": 2148
+    },
+    {
+      "filename": "SEN_Fronius_IG_Sensor_Card_SunSpec.csv",
+      "path": "Fronius/IG_Sensor_Card_SunSpec/WebdynSunPM/SEN_Fronius_IG_Sensor_Card_SunSpec.csv",
+      "prefix": "SEN",
+      "manufacturer": "Fronius",
+      "model": "IG_Sensor_Card_SunSpec",
+      "registers": 19,
+      "size_bytes": 1039
     },
     {
       "filename": "INV_Gamesa_Inverter100KW_Generic.csv",
@@ -8654,6 +8726,42 @@
       "size_bytes": 6094
     },
     {
+      "filename": "INV_Fronius_Argeno_Controls.csv",
+      "path": "Fronius/Argeno_Controls/WebdynSunPM/INV_Fronius_Argeno_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "Fronius",
+      "model": "Argeno_Controls",
+      "registers": 36,
+      "size_bytes": 2105
+    },
+    {
+      "filename": "INV_Fronius_Argeno_DER_700.csv",
+      "path": "Fronius/Argeno_DER_700/WebdynSunPM/INV_Fronius_Argeno_DER_700.csv",
+      "prefix": "INV",
+      "manufacturer": "Fronius",
+      "model": "Argeno_DER_700",
+      "registers": 284,
+      "size_bytes": 16005
+    },
+    {
+      "filename": "INV_Fronius_Argeno_SunSpec_Float.csv",
+      "path": "Fronius/Argeno_SunSpec_Float/WebdynSunPM/INV_Fronius_Argeno_SunSpec_Float.csv",
+      "prefix": "INV",
+      "manufacturer": "Fronius",
+      "model": "Argeno_SunSpec_Float",
+      "registers": 237,
+      "size_bytes": 13429
+    },
+    {
+      "filename": "INV_Fronius_Argeno_SunSpec_IntSF.csv",
+      "path": "Fronius/Argeno_SunSpec_IntSF/WebdynSunPM/INV_Fronius_Argeno_SunSpec_IntSF.csv",
+      "prefix": "INV",
+      "manufacturer": "Fronius",
+      "model": "Argeno_SunSpec_IntSF",
+      "registers": 249,
+      "size_bytes": 14043
+    },
+    {
       "filename": "INV_Fronius_ECO_Series_Generic.csv",
       "path": "Fronius/ECO_Series/WebdynSunPM/INV_Fronius_ECO_Series_Generic.csv",
       "prefix": "INV",
@@ -8888,6 +8996,24 @@
       "size_bytes": 6700
     },
     {
+      "filename": "MET_Fronius_Smart_Meter_1Ph_Float.csv",
+      "path": "Fronius/Smart_Meter_1Ph_Float/WebdynSunPM/MET_Fronius_Smart_Meter_1Ph_Float.csv",
+      "prefix": "MET",
+      "manufacturer": "Fronius",
+      "model": "Smart_Meter_1Ph_Float",
+      "registers": 33,
+      "size_bytes": 1810
+    },
+    {
+      "filename": "MET_Fronius_Smart_Meter_3Ph_Float.csv",
+      "path": "Fronius/Smart_Meter_3Ph_Float/WebdynSunPM/MET_Fronius_Smart_Meter_3Ph_Float.csv",
+      "prefix": "MET",
+      "manufacturer": "Fronius",
+      "model": "Smart_Meter_3Ph_Float",
+      "registers": 57,
+      "size_bytes": 3161
+    },
+    {
       "filename": "MET_Fronius_Smart_Meter_Generic.csv",
       "path": "Fronius/Smart_Meter/WebdynSunPM/MET_Fronius_Smart_Meter_Generic.csv",
       "prefix": "MET",
@@ -8915,6 +9041,15 @@
       "size_bytes": 81805
     },
     {
+      "filename": "OTH_Fronius_IG_String_Control_SunSpec.csv",
+      "path": "Fronius/IG_String_Control_SunSpec/WebdynSunPM/OTH_Fronius_IG_String_Control_SunSpec.csv",
+      "prefix": "OTH",
+      "manufacturer": "Fronius",
+      "model": "IG_String_Control_SunSpec",
+      "registers": 46,
+      "size_bytes": 2470
+    },
+    {
       "filename": "OTH_Fronius_IG_String_Generic.csv",
       "path": "Fronius/IG_String/WebdynSunPM/OTH_Fronius_IG_String_Generic.csv",
       "prefix": "OTH",
@@ -8931,6 +9066,15 @@
       "model": "Card",
       "registers": 45,
       "size_bytes": 2148
+    },
+    {
+      "filename": "SEN_Fronius_IG_Sensor_Card_SunSpec.csv",
+      "path": "Fronius/IG_Sensor_Card_SunSpec/WebdynSunPM/SEN_Fronius_IG_Sensor_Card_SunSpec.csv",
+      "prefix": "SEN",
+      "manufacturer": "Fronius",
+      "model": "IG_Sensor_Card_SunSpec",
+      "registers": 19,
+      "size_bytes": 1039
     },
     {
       "filename": "INV_Gamesa_Inverter100KW_Generic.csv",
