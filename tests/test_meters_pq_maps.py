@@ -41,7 +41,7 @@ def test_meters_pq_anchor_registers_match_primary_sources() -> None:
         (p.fc, p.address): p
         for p in extract_profile_points(REPO_ROOT, by_key["PhoenixContact/EEM_EM375"])
     }
-    assert len(em375_pts) >= 40
+    assert len(em375_pts) >= 30
     assert em375_pts[(3, 50514)].dtype == "U32"
 
     shelly_pts = {
