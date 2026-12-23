@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kamstrup",
+  "range": "MULTICAL_803_Extended",
+  "updated_at": "2026-12-23T05:38:43+00:00",
+  "sources": [
+    {
+      "filename": "Kamstrup_MULTICAL_Modbus_Datagrams.pdf",
+      "size_bytes": 3146066,
+      "sha256": "cae0674c5e956f737b7dac266a223a957a5ad4e09688630b50243d1e27ca400d"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Kamstrup_MULTICAL_803_Extended_Generic.csv": {
+      "file": "WebdynSunPM/MET_Kamstrup_MULTICAL_803_Extended_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7886670455e79c3997c6484a5cc9acb2f73abd2d7d6a8ff54387b3918fd541c4",
+      "size_bytes": 9281,
+      "register_count": 224,
+      "updated_at": "2026-12-23T05:38:43+00:00",
+      "sources": [
+        "Kamstrup_MULTICAL_Modbus_Datagrams.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7886670455e79c3997c6484a5cc9acb2f73abd2d7d6a8ff54387b3918fd541c4",
+          "size_bytes": 9281,
+          "register_count": 224,
+          "updated_at": "2026-12-23T05:38:43+00:00",
+          "sources": [
+            "Kamstrup_MULTICAL_Modbus_Datagrams.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Kamstrup_MULTICAL_803_Extended_Generic.ini": {
+      "file": "WebdynSun/MET_Kamstrup_MULTICAL_803_Extended_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f1563b83a35984a4b155ec85387e76f6478f90b7492eb7b1da39749920398ac9",
+      "size_bytes": 9634,
+      "register_count": 224,
+      "updated_at": "2026-12-23T05:38:43+00:00",
+      "sources": [
+        "Kamstrup_MULTICAL_Modbus_Datagrams.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f1563b83a35984a4b155ec85387e76f6478f90b7492eb7b1da39749920398ac9",
+          "size_bytes": 9634,
+          "register_count": 224,
+          "updated_at": "2026-12-23T05:38:43+00:00",
+          "sources": [
+            "Kamstrup_MULTICAL_Modbus_Datagrams.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

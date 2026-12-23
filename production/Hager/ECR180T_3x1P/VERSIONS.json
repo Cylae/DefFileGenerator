@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Hager",
+  "range": "ECR180T_3x1P",
+  "updated_at": "2026-12-23T05:38:56+00:00",
+  "sources": [
+    {
+      "filename": "Hager_Modbus_Table_Summary.pdf",
+      "size_bytes": 856177,
+      "sha256": "28bb221edf8be0e19d9c9a86116c9bc67cea9b3047d323108013e1e61b5b4c48"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Hager_ECR180T_3x1P_Generic.csv": {
+      "file": "WebdynSunPM/MET_Hager_ECR180T_3x1P_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0c31c8ac3263f4811cd888caa1f751771015905f2fd4ddd01ffbf59a589e0be2",
+      "size_bytes": 7954,
+      "register_count": 190,
+      "updated_at": "2026-12-23T05:38:56+00:00",
+      "sources": [
+        "Hager_Modbus_Table_Summary.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0c31c8ac3263f4811cd888caa1f751771015905f2fd4ddd01ffbf59a589e0be2",
+          "size_bytes": 7954,
+          "register_count": 190,
+          "updated_at": "2026-12-23T05:38:56+00:00",
+          "sources": [
+            "Hager_Modbus_Table_Summary.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Hager_ECR180T_3x1P_Generic.ini": {
+      "file": "WebdynSun/MET_Hager_ECR180T_3x1P_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "eaed7ed2136546ae665388f0a3b934c558236e10687c613a3661b03499ecf169",
+      "size_bytes": 8114,
+      "register_count": 190,
+      "updated_at": "2026-12-23T05:38:56+00:00",
+      "sources": [
+        "Hager_Modbus_Table_Summary.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "eaed7ed2136546ae665388f0a3b934c558236e10687c613a3661b03499ecf169",
+          "size_bytes": 8114,
+          "register_count": 190,
+          "updated_at": "2026-12-23T05:38:56+00:00",
+          "sources": [
+            "Hager_Modbus_Table_Summary.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Socomec",
+  "range": "DIRIS_A20",
+  "updated_at": "2026-12-23T05:39:05+00:00",
+  "sources": [
+    {
+      "filename": "DIRIS-A20-HTML_COMMUNICATION-TABLE_2018-01_CMT_EN.html",
+      "size_bytes": 174228,
+      "sha256": "4d72d35c2e9a95edbf33c552ce1f03523ba01b8b45f4a632c787110f78351101"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Socomec_DIRIS_A20_Generic.csv": {
+      "file": "WebdynSunPM/MET_Socomec_DIRIS_A20_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0d3ff1cd76fa1700d5d08ccbfa6a532f74f12b9b349a5dcb225388308af45465",
+      "size_bytes": 21950,
+      "register_count": 370,
+      "updated_at": "2026-12-23T05:39:05+00:00",
+      "sources": [
+        "DIRIS-A20-HTML_COMMUNICATION-TABLE_2018-01_CMT_EN.html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0d3ff1cd76fa1700d5d08ccbfa6a532f74f12b9b349a5dcb225388308af45465",
+          "size_bytes": 21950,
+          "register_count": 370,
+          "updated_at": "2026-12-23T05:39:05+00:00",
+          "sources": [
+            "DIRIS-A20-HTML_COMMUNICATION-TABLE_2018-01_CMT_EN.html"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Socomec_DIRIS_A20_Generic.ini": {
+      "file": "WebdynSun/MET_Socomec_DIRIS_A20_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "8deeb1bdba90fc8dde9ca82bb0a2c5f41890238a5ca6dec7484754e1ef156224",
+      "size_bytes": 23059,
+      "register_count": 369,
+      "updated_at": "2026-12-23T05:39:05+00:00",
+      "sources": [
+        "DIRIS-A20-HTML_COMMUNICATION-TABLE_2018-01_CMT_EN.html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8deeb1bdba90fc8dde9ca82bb0a2c5f41890238a5ca6dec7484754e1ef156224",
+          "size_bytes": 23059,
+          "register_count": 369,
+          "updated_at": "2026-12-23T05:39:05+00:00",
+          "sources": [
+            "DIRIS-A20-HTML_COMMUNICATION-TABLE_2018-01_CMT_EN.html"
+          ]
+        }
+      ]
+    }
+  }
+}

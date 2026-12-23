@@ -25,7 +25,7 @@ Ce fichier recense toutes les documentations officielles archivées sous [`sourc
 | `SRC-CAR-008` | [em210-modbus-table.pdf](./em210-modbus-table.pdf) | `primary_spec` | `PDF` | 153.6 KiB | `3d7f9d45fc7da0c9...` | [`MET_CarloGavazzi_EM210_Generic.csv`](../../production/CarloGavazzi/EM210/WebdynSunPM/MET_CarloGavazzi_EM210_Generic.csv) ([`.ini`](../../production/CarloGavazzi/EM210/WebdynSun/MET_CarloGavazzi_EM210_Generic.ini)) |
 | `SRC-CAR-009` | [em24_modbus_table.pdf](./em24_modbus_table.pdf) | `primary_spec` | `PDF` | 643.5 KiB | `b0480349f67080d6...` | [`MET_CarloGavazzi_EM24_EM300_Generic.csv`](../../production/CarloGavazzi/EM24_EM300/WebdynSunPM/MET_CarloGavazzi_EM24_EM300_Generic.csv) ([`.ini`](../../production/CarloGavazzi/EM24_EM300/WebdynSun/MET_CarloGavazzi_EM24_EM300_Generic.ini)) |
 | `SRC-CAR-010` | [em330_em340_et330_et340_cp.pdf](./em330_em340_et330_et340_cp.pdf) | `primary_spec` | `PDF` | 516.2 KiB | `9f5be6503aa5bb0f...` | [`MET_CarloGavazzi_EM3xx_ET3xx_Generic.csv`](../../production/CarloGavazzi/EM3xx_ET3xx/WebdynSunPM/MET_CarloGavazzi_EM3xx_ET3xx_Generic.csv) ([`.ini`](../../production/CarloGavazzi/EM3xx_ET3xx/WebdynSun/MET_CarloGavazzi_EM3xx_ET3xx_Generic.ini)) |
-| `SRC-CAR-011` | [wm50_modbus_registers.pdf](./wm50_modbus_registers.pdf) | `primary_spec` | `PDF` | 913.0 KiB | `33bf99cec4b52118...` | *Référence constructeur* |
+| `SRC-CAR-011` | [wm50_modbus_registers.pdf](./wm50_modbus_registers.pdf) | `primary_spec` | `PDF` | 913.0 KiB | `33bf99cec4b52118...` | [`MET_CarloGavazzi_WM50_Generic.csv`](../../production/CarloGavazzi/WM50/WebdynSunPM/MET_CarloGavazzi_WM50_Generic.csv) ([`.ini`](../../production/CarloGavazzi/WM50/WebdynSun/MET_CarloGavazzi_WM50_Generic.ini)) |
 
 ## 2. Index inverse : Fichier de définition → Source officielle
 
@@ -41,3 +41,4 @@ Ce fichier recense toutes les documentations officielles archivées sous [`sourc
 | [`MET_CarloGavazzi_EM530_EM540_Generic.csv`](../../production/CarloGavazzi/EM530_EM540/WebdynSunPM/MET_CarloGavazzi_EM530_EM540_Generic.csv) | [EM530_EM540_Modbus_Communication_Protocol.pdf](./EM530_EM540_Modbus_Communication_Protocol.pdf) |
 | [`MET_CarloGavazzi_WM15_Generic.csv`](../../production/CarloGavazzi/WM15/WebdynSunPM/MET_CarloGavazzi_WM15_Generic.csv) | [WM15-modbus_registers-V1-1-20192510.pdf](./WM15-modbus_registers-V1-1-20192510.pdf) |
 | [`MET_CarloGavazzi_WM20_Generic.csv`](../../production/CarloGavazzi/WM20/WebdynSunPM/MET_CarloGavazzi_WM20_Generic.csv) | [WM20-modbus_registers.pdf](./WM20-modbus_registers.pdf) |
+| [`MET_CarloGavazzi_WM50_Generic.csv`](../../production/CarloGavazzi/WM50/WebdynSunPM/MET_CarloGavazzi_WM50_Generic.csv) | [wm50_modbus_registers.pdf](./wm50_modbus_registers.pdf) |

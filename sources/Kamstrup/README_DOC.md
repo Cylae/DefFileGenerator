@@ -7,6 +7,7 @@ Ce fichier recense toutes les documentations officielles archivées sous [`sourc
 - **Protocole standard** : Modbus RTU / TCP
 - **Paramètres série / réseau** : 9600 bps | 8 data bits, None parity, 1 stop bit | 0-based / 1-based | Word Order: Big-Endian
 - **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)
+- **Catalogue de production** : [`production/Kamstrup/README_DOC.md`](../../production/Kamstrup/README_DOC.md)
 
 ---
 
@@ -14,4 +15,11 @@ Ce fichier recense toutes les documentations officielles archivées sous [`sourc
 
 | ID Source | Document source officiel | Rôle | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
 |---|---|:---:|:---:|---:|:---:|---|
-| `SRC-KAM-001` | [Kamstrup_MULTICAL_Modbus_Datagrams.pdf](./Kamstrup_MULTICAL_Modbus_Datagrams.pdf) | `primary_spec` | `PDF` | 3072.3 KiB | `cae0674c5e956f73...` | *Référence constructeur* |
+| `SRC-KAM-001` | [Kamstrup_MULTICAL_Modbus_Datagrams.pdf](./Kamstrup_MULTICAL_Modbus_Datagrams.pdf) | `primary_spec` | `PDF` | 3072.3 KiB | `cae0674c5e956f73...` | [`MET_Kamstrup_MULTICAL_403_603_803_Generic.csv`](../../production/Kamstrup/MULTICAL_403_603_803/WebdynSunPM/MET_Kamstrup_MULTICAL_403_603_803_Generic.csv) ([`.ini`](../../production/Kamstrup/MULTICAL_403_603_803/WebdynSun/MET_Kamstrup_MULTICAL_403_603_803_Generic.ini))<br>[`MET_Kamstrup_MULTICAL_803_Extended_Generic.csv`](../../production/Kamstrup/MULTICAL_803_Extended/WebdynSunPM/MET_Kamstrup_MULTICAL_803_Extended_Generic.csv) ([`.ini`](../../production/Kamstrup/MULTICAL_803_Extended/WebdynSun/MET_Kamstrup_MULTICAL_803_Extended_Generic.ini)) |
+
+## 2. Index inverse : Fichier de définition → Source officielle
+
+| Fichier de définition | Source officielle utilisée |
+|---|---|
+| [`MET_Kamstrup_MULTICAL_403_603_803_Generic.csv`](../../production/Kamstrup/MULTICAL_403_603_803/WebdynSunPM/MET_Kamstrup_MULTICAL_403_603_803_Generic.csv) | [Kamstrup_MULTICAL_Modbus_Datagrams.pdf](./Kamstrup_MULTICAL_Modbus_Datagrams.pdf) |
+| [`MET_Kamstrup_MULTICAL_803_Extended_Generic.csv`](../../production/Kamstrup/MULTICAL_803_Extended/WebdynSunPM/MET_Kamstrup_MULTICAL_803_Extended_Generic.csv) | [Kamstrup_MULTICAL_Modbus_Datagrams.pdf](./Kamstrup_MULTICAL_Modbus_Datagrams.pdf) |

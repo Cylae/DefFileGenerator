@@ -1,0 +1,13 @@
+Modbus;Other;Shelly;Pro_Switch;;;;;;;
+1;4;33000;U16;;Output Status;;1;0;;0
+2;4;33001;F32;;Voltage;;1;0;V;0
+3;4;33003;F32;;Current;;1;0;A;0
+4;4;33005;F32;;Active Power, W;;1;0;W;0
+5;4;33007;F32;;Frequency, Hz;;1;0;Hz;0
+6;4;33009;F32;;Power Factor;;1;0;;0
+7;4;33011;F32;;Active Energy, Wh;;1;0;W;0
+8;4;33013;F32;;Active Energy Returned, Wh;;1;0;W;0
+9;4;33015;U16;;Undervoltage error;;1;0;;0
+10;4;33016;U16;;Overvoltage error;;1;0;;0
+11;4;33017;U16;;Overcurrent error;;1;0;;0
+12;4;33018;U16;;Overpower error;;1;0;;0

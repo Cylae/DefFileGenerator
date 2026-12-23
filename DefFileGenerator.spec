@@ -107,6 +107,7 @@ collected_hiddenimports = [
     "DefFileGenerator.vendors.huawei",
     "DefFileGenerator.vendors.kaco",
     "DefFileGenerator.vendors.lufft",
+    "DefFileGenerator.vendors.meters_pq_maps",
     "DefFileGenerator.vendors.mars",
     "DefFileGenerator.vendors.schneider",
     "DefFileGenerator.vendors.sma",

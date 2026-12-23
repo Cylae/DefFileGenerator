@@ -1,0 +1,156 @@
+Modbus;Meter;Kamstrup;MULTICAL_403_603_803;;;;;;;
+1;3;48;F32;;Heat energy A1;;1;0;;0
+2;3;50;F32;;Heat energy A2;;1;0;;0
+3;3;52;F32;;Volume V1;;1;0;;0
+4;3;54;F32;;Volume V2;;1;0;;0
+5;3;56;F32;;Pulse input A1;;1;0;;0
+6;3;58;F32;;Pulse input B1;;1;0;;0
+7;3;60;F32;;Pulse input A2;;1;0;;0
+8;3;62;F32;;Pulse input B2;;1;0;;0
+9;3;64;F32;;COP;;1;0;;0
+10;3;66;F32;;t5 limit;;1;0;;0
+11;3;68;F32;;Power Input B1;;1;0;;0
+12;3;70;F32;;QP average time;;1;0;;0
+13;3;72;F32;;Tariff limit TL2;;1;0;;0
+14;3;74;F32;;Tariff limit TL3;;1;0;;0
+15;3;76;F32;;Tariff limit TL4;;1;0;;0
+16;3;78;F32;;Mass M1;;1;0;;0
+17;3;80;F32;;Mass M2;;1;0;;0
+18;3;82;U16;;Flow V1 actual (Unit);;1;0;;0
+19;3;83;U16;;Flow V2 actual (Unit);;1;0;;0
+20;3;84;U16;;Actual Power (Unit);;1;0;;0
+21;3;85;U16;;t1 actual (Unit);;1;0;;0
+22;3;86;U16;;t2 actual (Unit);;1;0;;0
+23;3;87;U16;;t3 actual (Unit);;1;0;;0
+24;3;88;U16;;t4 actual (Unit);;1;0;;0
+25;3;89;U16;;t1-t2 diff. temp. (Unit);;1;0;;0
+26;3;90;U16;;P1 actual (Unit);;1;0;;0
+27;3;91;U16;;P2 actual (Unit);;1;0;;0
+28;3;92;U16;;Heat energy E1 (Unit);;1;0;;0
+29;3;93;U16;;Heat energy E2 (Unit);;1;0;;0
+30;3;94;U16;;Cooling energy E3 (Unit);;1;0;;0
+31;3;95;U16;;Inlet energy E4 (Unit);;1;0;;0
+32;3;96;U16;;Outlet energy E5 (Unit);;1;0;;0
+33;3;97;U16;;Tap water energy E6 (Unit);;1;0;;0
+34;3;98;U16;;Tap water energy E7 (Unit);;1;0;;0
+35;3;99;U16;;Energy E8 (Unit);;1;0;;0
+36;3;100;U16;;Energy E9 (Unit);;1;0;;0
+37;3;101;U16;;Energy E10 (Unit);;1;0;;0
+38;3;102;U16;;Energy E11 (Unit);;1;0;;0
+39;3;103;U16;;Tariff TA2 (Unit);;1;0;;0
+40;3;104;U16;;Tariff TA3 (Unit);;1;0;;0
+41;3;105;U16;;Tariff TA4 (Unit);;1;0;;0
+42;3;106;U16;;Heat energy A1 (Unit);;1;0;;0
+43;3;107;U16;;Heat energy A2 (Unit);;1;0;;0
+44;3;108;U16;;Volume V1 (Unit);;1;0;;0
+45;3;109;U16;;Volume V2 (Unit);;1;0;;0
+46;3;110;U16;;Pulse input A1 (Unit);;1;0;;0
+47;3;111;U16;;Pulse input B1 (Unit);;1;0;;0
+48;3;112;U16;;Pulse input A2 (Unit);;1;0;;0
+49;3;113;U16;;Pulse input B2 (Unit);;1;0;;0
+50;3;114;U16;;COP (Unit);;1;0;;0
+51;3;115;U16;;t5 limit (Unit);;1;0;;0
+52;3;116;U16;;Power Input B1 (Unit);;1;0;;0
+53;3;117;U16;;QP average time (Unit);;1;0;;0
+54;3;118;U16;;Tariff limit TL2 (Unit);;1;0;;0
+55;3;119;U16;;Tariff limit TL3 (Unit);;1;0;;0
+56;3;120;U16;;Tariff limit TL4 (Unit);;1;0;;0
+57;3;121;U16;;Mass M1 (Unit);;1;0;;0
+58;3;122;U16;;Mass M2 (Unit);;1;0;;0
+59;3;123;U32;;Info code;;1;0;;0
+60;3;125;U32;;Operating hours;;1;0;;0
+61;3;127;U32;;Error hour counter;;1;0;;0
+62;3;129;U32;;Date (yy.mm.dd);;1;0;;0
+63;3;131;U32;;Time (hh.mm.ss);;1;0;;0
+64;3;133;U32;;Config No. 1;;1;0;;0
+65;3;135;U32;;Config No. 2;;1;0;;0
+66;3;137;U32;;Config No. 3;;1;0;;0
+67;3;139;U32;;Config No. 4;;1;0;;0
+68;3;141;U32;;Customer No. 2;;1;0;;0
+69;3;143;U32;;Customer No. 1;;1;0;;0
+70;3;145;U32;;Serial No.;;1;0;;0
+71;3;147;U32;;Meter type incl. SW edition;;1;0;;0
+72;3;149;U32;;Meter Main/Sub type;;1;0;;0
+73;3;151;U32;;Meter SW revision;;1;0;;0
+74;3;153;I32;;Flow V1 actual;;1;0;;0
+75;3;155;I32;;Flow V2 actual;;1;0;;0
+76;3;157;I32;;Actual Power;;1;0;;0
+77;3;159;I32;;t1 actual;;1;0;;0
+78;3;161;I32;;t2 actual;;1;0;;0
+79;3;163;I32;;t3 actual;;1;0;;0
+80;3;165;I32;;t4 actual;;1;0;;0
+81;3;167;I32;;t1-t2 diff. temp.;;1;0;;0
+82;3;169;I32;;P1 actual;;1;0;;0
+83;3;171;I32;;P2 actual;;1;0;;0
+84;3;173;I32;;Heat energy E1;;1;0;;0
+85;3;175;I32;;Heat energy E2;;1;0;;0
+86;3;177;I32;;Cooling energy E3;;1;0;;0
+87;3;179;I32;;Inlet energy E4;;1;0;;0
+88;3;181;I32;;Outlet energy E5;;1;0;;0
+89;3;183;I32;;Tap water energy E6;;1;0;;0
+90;3;185;I32;;Tap water energy E7;;1;0;;0
+91;3;187;I32;;Energy E8;;1;0;;0
+92;3;189;I32;;Energy E9;;1;0;;0
+93;3;191;I32;;Energy E10;;1;0;;0
+94;3;193;I32;;Energy E11;;1;0;;0
+95;3;195;I32;;Tariff TA2;;1;0;;0
+96;3;197;I32;;Tariff TA3;;1;0;;0
+97;3;199;I32;;Tariff TA4;;1;0;;0
+98;3;201;I32;;Heat energy A1_201;;1;0;;0
+99;3;203;I32;;Heat energy A2_203;;1;0;;0
+100;3;205;I32;;Volume V1_205;;1;0;;0
+101;3;207;I32;;Volume V2_207;;1;0;;0
+102;3;209;I32;;Pulse input A1_209;;1;0;;0
+103;3;211;I32;;Pulse input B1_211;;1;0;;0
+104;3;213;I32;;Pulse input A2_213;;1;0;;0
+105;3;215;I32;;Pulse input B2_215;;1;0;;0
+106;3;217;I32;;COP_217;;1;0;;0
+107;3;219;I32;;t5 limit_219;;1;0;;0
+108;3;221;I32;;Power Input B1_221;;1;0;;0
+109;3;223;I32;;QP average time_223;;1;0;;0
+110;3;225;I32;;Tariff limit TL2_225;;1;0;;0
+111;3;227;I32;;Tariff limit TL3_227;;1;0;;0
+112;3;229;I32;;Tariff limit TL4_229;;1;0;;0
+113;3;231;I32;;Mass M1_231;;1;0;;0
+114;3;233;I32;;Mass M2_233;;1;0;;0
+115;3;235;I16;;Flow V1 actual (Factor);;1;0;;0
+116;3;236;I16;;Flow V2 actual (Factor);;1;0;;0
+117;3;237;I16;;Actual Power (Factor);;1;0;;0
+118;3;238;I16;;t1 actual (Factor);;1;0;;0
+119;3;239;I16;;t2 actual (Factor);;1;0;;0
+120;3;240;I16;;t3 actual (Factor);;1;0;;0
+121;3;241;I16;;t4 actual (Factor);;1;0;;0
+122;3;242;I16;;t1-t2 diff. temp. (Factor);;1;0;;0
+123;3;243;I16;;P1 actual (Factor);;1;0;;0
+124;3;244;I16;;P2 actual (Factor);;1;0;;0
+125;3;245;I16;;Heat energy E1 (Factor);;1;0;;0
+126;3;246;I16;;Heat energy E2 (Factor);;1;0;;0
+127;3;247;I16;;Cooling energy E3 (Factor);;1;0;;0
+128;3;248;I16;;Inlet energy E4 (Factor);;1;0;;0
+129;3;249;I16;;Outlet energy E5 (Factor);;1;0;;0
+130;3;250;I16;;Tap water energy E6 (Factor);;1;0;;0
+131;3;251;I16;;Tap water energy E7 (Factor);;1;0;;0
+132;3;252;I16;;Energy E8 (Factor);;1;0;;0
+133;3;253;I16;;Energy E9 (Factor);;1;0;;0
+134;3;254;I16;;Energy E10 (Factor);;1;0;;0
+135;3;255;I16;;Energy E11 (Factor);;1;0;;0
+136;3;256;I16;;Tariff TA2 (Factor);;1;0;;0
+137;3;257;I16;;Tariff TA3 (Factor);;1;0;;0
+138;3;258;I16;;Tariff TA4 (Factor);;1;0;;0
+139;3;259;I16;;Heat energy A1 (Factor);;1;0;;0
+140;3;260;I16;;Heat energy A2 (Factor);;1;0;;0
+141;3;261;I16;;Volume V1 (Factor);;1;0;;0
+142;3;262;I16;;Volume V2 (Factor);;1;0;;0
+143;3;263;I16;;Pulse input A1 (Factor);;1;0;;0
+144;3;264;I16;;Pulse input B1 (Factor);;1;0;;0
+145;3;265;I16;;Pulse input A2 (Factor);;1;0;;0
+146;3;266;I16;;Pulse input B2 (Factor);;1;0;;0
+147;3;267;I16;;COP (Factor);;1;0;;0
+148;3;268;I16;;t5 limit (Factor);;1;0;;0
+149;3;269;I16;;Power Input B1 (Factor);;1;0;;0
+150;3;270;I16;;QP average time (Factor);;1;0;;0
+151;3;271;I16;;Tariff limit TL2 (Factor);;1;0;;0
+152;3;272;I16;;Tariff limit TL3 (Factor);;1;0;;0
+153;3;273;I16;;Tariff limit TL4 (Factor);;1;0;;0
+154;3;274;I16;;Mass M1 (Factor);;1;0;;0
+155;3;275;I16;;Mass M2 (Factor);;1;0;;0

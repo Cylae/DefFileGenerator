@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Shelly",
+  "range": "Pro_Switch",
+  "updated_at": "2026-12-23T05:39:05+00:00",
+  "sources": [
+    {
+      "filename": "Shelly_Gen2_Switch_Official_Docs.html",
+      "size_bytes": 281767,
+      "sha256": "c7d4c575b08472425168b7e1d6b2911ac97be046365877f5158e0c681abab5b6"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Shelly_Pro_Switch_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Shelly_Pro_Switch_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c8e875b259fc4354493ec97d5a95d8ee34a99fe6a55ee2c127140c35dfda2ff4",
+      "size_bytes": 526,
+      "register_count": 12,
+      "updated_at": "2026-12-23T05:39:05+00:00",
+      "sources": [
+        "Shelly_Gen2_Switch_Official_Docs.html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c8e875b259fc4354493ec97d5a95d8ee34a99fe6a55ee2c127140c35dfda2ff4",
+          "size_bytes": 526,
+          "register_count": 12,
+          "updated_at": "2026-12-23T05:39:05+00:00",
+          "sources": [
+            "Shelly_Gen2_Switch_Official_Docs.html"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Shelly_Pro_Switch_Generic.ini": {
+      "file": "WebdynSun/OTH_Shelly_Pro_Switch_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "7b9ddab12cf2ceba8bbafed22fdb129cf5bb07b86012ddcc7c1ad5a7b08f7571",
+      "size_bytes": 784,
+      "register_count": 12,
+      "updated_at": "2026-12-23T05:39:05+00:00",
+      "sources": [
+        "Shelly_Gen2_Switch_Official_Docs.html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7b9ddab12cf2ceba8bbafed22fdb129cf5bb07b86012ddcc7c1ad5a7b08f7571",
+          "size_bytes": 784,
+          "register_count": 12,
+          "updated_at": "2026-12-23T05:39:05+00:00",
+          "sources": [
+            "Shelly_Gen2_Switch_Official_Docs.html"
+          ]
+        }
+      ]
+    }
+  }
+}

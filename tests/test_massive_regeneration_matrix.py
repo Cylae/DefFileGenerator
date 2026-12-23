@@ -113,6 +113,17 @@ def test_solar_bess_models_double_pass_determinism_and_production_parity():
         assert Generator().validate_csv_detailed(str(path), strict=True).is_valid
 
 
+def test_meters_pq_models_double_pass_determinism_and_production_parity():
+    from DefFileGenerator.vendors.meters_pq_maps import METER_SPECS
+
+    assert len(METER_SPECS) == 15
+    for spec in METER_SPECS:
+        csv_name = f"{spec.eq_type}_{spec.vendor}_{spec.range_name}_Generic.csv"
+        path = PRODUCTION_DIR / spec.vendor / spec.range_name / "WebdynSunPM" / csv_name
+        assert path.is_file(), f"Missing materialized Meter/PQ profile: {path}"
+        assert Generator().validate_csv_detailed(str(path), strict=True).is_valid
+
+
 def _to_csv_map(res: Any) -> dict[str, Path]:
     if isinstance(res, dict):
         return {str(k): Path(v) for k, v in res.items() if Path(v).suffix == ".csv"}

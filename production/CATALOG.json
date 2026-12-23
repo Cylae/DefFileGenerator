@@ -1,14 +1,14 @@
 {
-  "total_files": 823,
+  "total_files": 838,
   "prefixes": {
     "BAT": 31,
     "COM": 31,
     "INV": 391,
-    "MET": 168,
-    "OTH": 129,
+    "MET": 182,
+    "OTH": 130,
     "SEN": 73
   },
-  "manufacturers_count": 157,
+  "manufacturers_count": 160,
   "manufacturers": {
     "Victron": 79,
     "Fronius": 39,
@@ -19,17 +19,17 @@
     "Huawei": 29,
     "GoodWe": 24,
     "Kaco": 22,
+    "Socomec": 20,
     "Sungrow": 18,
-    "Socomec": 15,
     "Lufft": 13,
     "Solis": 13,
     "Growatt": 12,
     "Ingeteam": 12,
     "SolarEdge": 12,
+    "CarloGavazzi": 11,
     "Legrand": 11,
     "Siel": 11,
     "SLEnergy": 11,
-    "CarloGavazzi": 10,
     "Lettel": 10,
     "SAJ": 10,
     "FoxESS": 9,
@@ -55,6 +55,7 @@
     "Chint": 4,
     "Circutor": 4,
     "Generic": 4,
+    "Hager": 4,
     "Hoymiles": 4,
     "Hukseflux": 4,
     "IME": 4,
@@ -69,6 +70,7 @@
     "NIBE": 3,
     "Polier": 3,
     "PowerElectronics": 3,
+    "Shelly": 3,
     "SolarLog": 3,
     "StiebelEltron": 3,
     "ZeverSolar": 3,
@@ -86,13 +88,14 @@
     "Imesys": 2,
     "Inepro": 2,
     "INVT": 2,
+    "Kamstrup": 2,
     "Kerneli": 2,
     "LSI": 2,
     "MeierNT": 2,
+    "PhoenixContact": 2,
     "Refusol": 2,
     "Robestec": 2,
     "Satcon": 2,
-    "Shelly": 2,
     "Sigenergy": 2,
     "Sineng": 2,
     "Socorel": 2,
@@ -115,6 +118,7 @@
     "Bender": 1,
     "Blet": 1,
     "BlueSun": 1,
+    "DENT": 1,
     "Dyness": 1,
     "EcsOptec": 1,
     "EDMI": 1,
@@ -122,7 +126,6 @@
     "Elster": 1,
     "Enerfox": 1,
     "Gamesa": 1,
-    "Hager": 1,
     "Hitachi": 1,
     "Hopewind": 1,
     "Hypercharger": 1,
@@ -137,9 +140,9 @@
     "Moxa": 1,
     "Nidec": 1,
     "OG": 1,
+    "ORNO": 1,
     "Panasonic": 1,
     "PDL": 1,
-    "PhoenixContact": 1,
     "Pixii": 1,
     "PQPlus": 1,
     "Riello": 1,
@@ -590,7 +593,7 @@
       "manufacturer": "AlphaESS",
       "model": "SMILE_T30",
       "registers": 727,
-      "size_bytes": 38424
+      "size_bytes": 38421
     },
     {
       "filename": "BAT_AlroSolar_Alro_Generic.csv",
@@ -906,6 +909,15 @@
       "model": "WM20",
       "registers": 40,
       "size_bytes": 2115
+    },
+    {
+      "filename": "MET_CarloGavazzi_WM50_Generic.csv",
+      "path": "CarloGavazzi/WM50/WebdynSunPM/MET_CarloGavazzi_WM50_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "CarloGavazzi",
+      "model": "WM50",
+      "registers": 324,
+      "size_bytes": 12453
     },
     {
       "filename": "INV_Cefem_DEF_InverterTrioSun36KVA_Generic.csv",
@@ -1446,6 +1458,15 @@
       "model": "LP_PYRA",
       "registers": 6,
       "size_bytes": 439
+    },
+    {
+      "filename": "MET_DENT_PowerScout_3037_Generic.csv",
+      "path": "DENT/PowerScout_3037/WebdynSunPM/MET_DENT_PowerScout_3037_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "DENT",
+      "model": "PowerScout_3037",
+      "registers": 151,
+      "size_bytes": 10195
     },
     {
       "filename": "INV_Deye_GENERICreg-1_Generic.csv",
@@ -2564,6 +2585,33 @@
       "size_bytes": 52852
     },
     {
+      "filename": "MET_Hager_ECR140D_1P_Generic.csv",
+      "path": "Hager/ECR140D_1P/WebdynSunPM/MET_Hager_ECR140D_1P_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Hager",
+      "model": "ECR140D_1P",
+      "registers": 86,
+      "size_bytes": 3392
+    },
+    {
+      "filename": "MET_Hager_ECR180T_3x1P_Generic.csv",
+      "path": "Hager/ECR180T_3x1P/WebdynSunPM/MET_Hager_ECR180T_3x1P_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Hager",
+      "model": "ECR180T_3x1P",
+      "registers": 190,
+      "size_bytes": 7954
+    },
+    {
+      "filename": "MET_Hager_ECR380D_3P_Generic.csv",
+      "path": "Hager/ECR380D_3P/WebdynSunPM/MET_Hager_ECR380D_3P_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Hager",
+      "model": "ECR380D_3P",
+      "registers": 103,
+      "size_bytes": 4072
+    },
+    {
       "filename": "MET_Hager_Generic_Generic.csv",
       "path": "Hager/Generic/WebdynSunPM/MET_Hager_Generic_Generic.csv",
       "prefix": "MET",
@@ -3590,6 +3638,24 @@
       "size_bytes": 24732
     },
     {
+      "filename": "MET_Kamstrup_MULTICAL_403_603_803_Generic.csv",
+      "path": "Kamstrup/MULTICAL_403_603_803/WebdynSunPM/MET_Kamstrup_MULTICAL_403_603_803_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Kamstrup",
+      "model": "MULTICAL_403_603_803",
+      "registers": 155,
+      "size_bytes": 6423
+    },
+    {
+      "filename": "MET_Kamstrup_MULTICAL_803_Extended_Generic.csv",
+      "path": "Kamstrup/MULTICAL_803_Extended/WebdynSunPM/MET_Kamstrup_MULTICAL_803_Extended_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Kamstrup",
+      "model": "MULTICAL_803_Extended",
+      "registers": 224,
+      "size_bytes": 9281
+    },
+    {
       "filename": "OTH_KEBA_KeContact_P30_Generic.csv",
       "path": "KEBA/KeContact_P30/WebdynSunPM/OTH_KEBA_KeContact_P30_Generic.csv",
       "prefix": "OTH",
@@ -4409,6 +4475,15 @@
       "size_bytes": 6992
     },
     {
+      "filename": "MET_ORNO_OR_WE_514_515_Generic.csv",
+      "path": "ORNO/OR_WE_514_515/WebdynSunPM/MET_ORNO_OR_WE_514_515_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "ORNO",
+      "model": "OR_WE_514_515",
+      "registers": 46,
+      "size_bytes": 2649
+    },
+    {
       "filename": "MET_Panasonic_AKW8115_Generic.csv",
       "path": "Panasonic/AKW8115/WebdynSunPM/MET_Panasonic_AKW8115_Generic.csv",
       "prefix": "MET",
@@ -4434,6 +4509,15 @@
       "model": "EEM-MA600",
       "registers": 174,
       "size_bytes": 10328
+    },
+    {
+      "filename": "MET_PhoenixContact_EEM_EM375_Generic.csv",
+      "path": "PhoenixContact/EEM_EM375/WebdynSunPM/MET_PhoenixContact_EEM_EM375_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "PhoenixContact",
+      "model": "EEM_EM375",
+      "registers": 30,
+      "size_bytes": 1846
     },
     {
       "filename": "BAT_Pixii_PowerShaper_Generic.csv",
@@ -5046,6 +5130,15 @@
       "model": "Pro_EM_50",
       "registers": 39,
       "size_bytes": 3542
+    },
+    {
+      "filename": "OTH_Shelly_Pro_Switch_Generic.csv",
+      "path": "Shelly/Pro_Switch/WebdynSunPM/OTH_Shelly_Pro_Switch_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Shelly",
+      "model": "Pro_Switch",
+      "registers": 12,
+      "size_bytes": 526
     },
     {
       "filename": "OTH_Siebert_XC4XX_Generic.csv",
@@ -5759,6 +5852,33 @@
       "size_bytes": 2495
     },
     {
+      "filename": "MET_Socomec_DIRIS_A20_Generic.csv",
+      "path": "Socomec/DIRIS_A20/WebdynSunPM/MET_Socomec_DIRIS_A20_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Socomec",
+      "model": "DIRIS_A20",
+      "registers": 370,
+      "size_bytes": 21950
+    },
+    {
+      "filename": "MET_Socomec_DIRIS_A30_Generic.csv",
+      "path": "Socomec/DIRIS_A30/WebdynSunPM/MET_Socomec_DIRIS_A30_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Socomec",
+      "model": "DIRIS_A30",
+      "registers": 1284,
+      "size_bytes": 68845
+    },
+    {
+      "filename": "MET_Socomec_DIRIS_A40_Generic.csv",
+      "path": "Socomec/DIRIS_A40/WebdynSunPM/MET_Socomec_DIRIS_A40_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Socomec",
+      "model": "DIRIS_A40",
+      "registers": 2720,
+      "size_bytes": 159841
+    },
+    {
       "filename": "MET_Socomec_Diris_A_Generic.csv",
       "path": "Socomec/Diris_A/WebdynSunPM/MET_Socomec_Diris_A_Generic.csv",
       "prefix": "MET",
@@ -5784,6 +5904,24 @@
       "model": "Diris_Digiware",
       "registers": 26,
       "size_bytes": 1636
+    },
+    {
+      "filename": "MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv",
+      "path": "Socomec/DIRIS_Digiware_I30AC_MID/WebdynSunPM/MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Socomec",
+      "model": "DIRIS_Digiware_I30AC_MID",
+      "registers": 605,
+      "size_bytes": 36231
+    },
+    {
+      "filename": "MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv",
+      "path": "Socomec/DIRIS_Digiware_U31DC/WebdynSunPM/MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Socomec",
+      "model": "DIRIS_Digiware_U31DC",
+      "registers": 65,
+      "size_bytes": 3454
     },
     {
       "filename": "MET_Socomec_ECI2_Generic.csv",
@@ -7999,7 +8137,7 @@
       "manufacturer": "AlphaESS",
       "model": "SMILE_T30",
       "registers": 727,
-      "size_bytes": 38424
+      "size_bytes": 38421
     },
     {
       "filename": "BAT_AlroSolar_Alro_Generic.csv",
@@ -8315,6 +8453,15 @@
       "model": "WM20",
       "registers": 40,
       "size_bytes": 2115
+    },
+    {
+      "filename": "MET_CarloGavazzi_WM50_Generic.csv",
+      "path": "CarloGavazzi/WM50/WebdynSunPM/MET_CarloGavazzi_WM50_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "CarloGavazzi",
+      "model": "WM50",
+      "registers": 324,
+      "size_bytes": 12453
     },
     {
       "filename": "INV_Cefem_DEF_InverterTrioSun36KVA_Generic.csv",
@@ -8855,6 +9002,15 @@
       "model": "LP_PYRA",
       "registers": 6,
       "size_bytes": 439
+    },
+    {
+      "filename": "MET_DENT_PowerScout_3037_Generic.csv",
+      "path": "DENT/PowerScout_3037/WebdynSunPM/MET_DENT_PowerScout_3037_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "DENT",
+      "model": "PowerScout_3037",
+      "registers": 151,
+      "size_bytes": 10195
     },
     {
       "filename": "INV_Deye_GENERICreg-1_Generic.csv",
@@ -9973,6 +10129,33 @@
       "size_bytes": 52852
     },
     {
+      "filename": "MET_Hager_ECR140D_1P_Generic.csv",
+      "path": "Hager/ECR140D_1P/WebdynSunPM/MET_Hager_ECR140D_1P_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Hager",
+      "model": "ECR140D_1P",
+      "registers": 86,
+      "size_bytes": 3392
+    },
+    {
+      "filename": "MET_Hager_ECR180T_3x1P_Generic.csv",
+      "path": "Hager/ECR180T_3x1P/WebdynSunPM/MET_Hager_ECR180T_3x1P_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Hager",
+      "model": "ECR180T_3x1P",
+      "registers": 190,
+      "size_bytes": 7954
+    },
+    {
+      "filename": "MET_Hager_ECR380D_3P_Generic.csv",
+      "path": "Hager/ECR380D_3P/WebdynSunPM/MET_Hager_ECR380D_3P_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Hager",
+      "model": "ECR380D_3P",
+      "registers": 103,
+      "size_bytes": 4072
+    },
+    {
       "filename": "MET_Hager_Generic_Generic.csv",
       "path": "Hager/Generic/WebdynSunPM/MET_Hager_Generic_Generic.csv",
       "prefix": "MET",
@@ -10999,6 +11182,24 @@
       "size_bytes": 24732
     },
     {
+      "filename": "MET_Kamstrup_MULTICAL_403_603_803_Generic.csv",
+      "path": "Kamstrup/MULTICAL_403_603_803/WebdynSunPM/MET_Kamstrup_MULTICAL_403_603_803_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Kamstrup",
+      "model": "MULTICAL_403_603_803",
+      "registers": 155,
+      "size_bytes": 6423
+    },
+    {
+      "filename": "MET_Kamstrup_MULTICAL_803_Extended_Generic.csv",
+      "path": "Kamstrup/MULTICAL_803_Extended/WebdynSunPM/MET_Kamstrup_MULTICAL_803_Extended_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Kamstrup",
+      "model": "MULTICAL_803_Extended",
+      "registers": 224,
+      "size_bytes": 9281
+    },
+    {
       "filename": "OTH_KEBA_KeContact_P30_Generic.csv",
       "path": "KEBA/KeContact_P30/WebdynSunPM/OTH_KEBA_KeContact_P30_Generic.csv",
       "prefix": "OTH",
@@ -11818,6 +12019,15 @@
       "size_bytes": 6992
     },
     {
+      "filename": "MET_ORNO_OR_WE_514_515_Generic.csv",
+      "path": "ORNO/OR_WE_514_515/WebdynSunPM/MET_ORNO_OR_WE_514_515_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "ORNO",
+      "model": "OR_WE_514_515",
+      "registers": 46,
+      "size_bytes": 2649
+    },
+    {
       "filename": "MET_Panasonic_AKW8115_Generic.csv",
       "path": "Panasonic/AKW8115/WebdynSunPM/MET_Panasonic_AKW8115_Generic.csv",
       "prefix": "MET",
@@ -11843,6 +12053,15 @@
       "model": "EEM-MA600",
       "registers": 174,
       "size_bytes": 10328
+    },
+    {
+      "filename": "MET_PhoenixContact_EEM_EM375_Generic.csv",
+      "path": "PhoenixContact/EEM_EM375/WebdynSunPM/MET_PhoenixContact_EEM_EM375_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "PhoenixContact",
+      "model": "EEM_EM375",
+      "registers": 30,
+      "size_bytes": 1846
     },
     {
       "filename": "BAT_Pixii_PowerShaper_Generic.csv",
@@ -12455,6 +12674,15 @@
       "model": "Pro_EM_50",
       "registers": 39,
       "size_bytes": 3542
+    },
+    {
+      "filename": "OTH_Shelly_Pro_Switch_Generic.csv",
+      "path": "Shelly/Pro_Switch/WebdynSunPM/OTH_Shelly_Pro_Switch_Generic.csv",
+      "prefix": "OTH",
+      "manufacturer": "Shelly",
+      "model": "Pro_Switch",
+      "registers": 12,
+      "size_bytes": 526
     },
     {
       "filename": "OTH_Siebert_XC4XX_Generic.csv",
@@ -13168,6 +13396,33 @@
       "size_bytes": 2495
     },
     {
+      "filename": "MET_Socomec_DIRIS_A20_Generic.csv",
+      "path": "Socomec/DIRIS_A20/WebdynSunPM/MET_Socomec_DIRIS_A20_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Socomec",
+      "model": "DIRIS_A20",
+      "registers": 370,
+      "size_bytes": 21950
+    },
+    {
+      "filename": "MET_Socomec_DIRIS_A30_Generic.csv",
+      "path": "Socomec/DIRIS_A30/WebdynSunPM/MET_Socomec_DIRIS_A30_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Socomec",
+      "model": "DIRIS_A30",
+      "registers": 1284,
+      "size_bytes": 68845
+    },
+    {
+      "filename": "MET_Socomec_DIRIS_A40_Generic.csv",
+      "path": "Socomec/DIRIS_A40/WebdynSunPM/MET_Socomec_DIRIS_A40_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Socomec",
+      "model": "DIRIS_A40",
+      "registers": 2720,
+      "size_bytes": 159841
+    },
+    {
       "filename": "MET_Socomec_Diris_A_Generic.csv",
       "path": "Socomec/Diris_A/WebdynSunPM/MET_Socomec_Diris_A_Generic.csv",
       "prefix": "MET",
@@ -13193,6 +13448,24 @@
       "model": "Diris_Digiware",
       "registers": 26,
       "size_bytes": 1636
+    },
+    {
+      "filename": "MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv",
+      "path": "Socomec/DIRIS_Digiware_I30AC_MID/WebdynSunPM/MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Socomec",
+      "model": "DIRIS_Digiware_I30AC_MID",
+      "registers": 605,
+      "size_bytes": 36231
+    },
+    {
+      "filename": "MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv",
+      "path": "Socomec/DIRIS_Digiware_U31DC/WebdynSunPM/MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv",
+      "prefix": "MET",
+      "manufacturer": "Socomec",
+      "model": "DIRIS_Digiware_U31DC",
+      "registers": 65,
+      "size_bytes": 3454
     },
     {
       "filename": "MET_Socomec_ECI2_Generic.csv",

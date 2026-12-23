@@ -7,6 +7,7 @@ Ce fichier recense toutes les documentations officielles archivées sous [`sourc
 - **Protocole standard** : Modbus RTU / TCP
 - **Paramètres série / réseau** : 9600 bps | 8 data bits, None parity, 1 stop bit | 0-based / 1-based | Word Order: Big-Endian
 - **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)
+- **Catalogue de production** : [`production/ORNO/README_DOC.md`](../../production/ORNO/README_DOC.md)
 
 ---
 
@@ -14,4 +15,10 @@ Ce fichier recense toutes les documentations officielles archivées sous [`sourc
 
 | ID Source | Document source officiel | Rôle | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
 |---|---|:---:|:---:|---:|:---:|---|
-| `SRC-ORN-001` | [ORNO_OR-WE-514_515_Modbus.pdf](./ORNO_OR-WE-514_515_Modbus.pdf) | `primary_spec` | `PDF` | 63.2 KiB | `6a9d42d0ea28a40d...` | *Référence constructeur* |
+| `SRC-ORN-001` | [ORNO_OR-WE-514_515_Modbus.pdf](./ORNO_OR-WE-514_515_Modbus.pdf) | `primary_spec` | `PDF` | 63.2 KiB | `6a9d42d0ea28a40d...` | [`MET_ORNO_OR_WE_514_515_Generic.csv`](../../production/ORNO/OR_WE_514_515/WebdynSunPM/MET_ORNO_OR_WE_514_515_Generic.csv) ([`.ini`](../../production/ORNO/OR_WE_514_515/WebdynSun/MET_ORNO_OR_WE_514_515_Generic.ini)) |
+
+## 2. Index inverse : Fichier de définition → Source officielle
+
+| Fichier de définition | Source officielle utilisée |
+|---|---|
+| [`MET_ORNO_OR_WE_514_515_Generic.csv`](../../production/ORNO/OR_WE_514_515/WebdynSunPM/MET_ORNO_OR_WE_514_515_Generic.csv) | [ORNO_OR-WE-514_515_Modbus.pdf](./ORNO_OR-WE-514_515_Modbus.pdf) |

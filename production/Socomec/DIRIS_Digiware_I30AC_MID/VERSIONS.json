@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Socomec",
+  "range": "DIRIS_Digiware_I30AC_MID",
+  "updated_at": "2026-12-23T05:39:06+00:00",
+  "sources": [
+    {
+      "filename": "DIRIS-DIGIWARE-I-30AC-MID---CURRENT-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-02_CMT-HTML-CLIENT_EN (1).html",
+      "size_bytes": 298871,
+      "sha256": "d34f2262fd1797bfb42ce51e7b86339884fc6b7c5ec99163952d2fe4fa7c14af"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv": {
+      "file": "WebdynSunPM/MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c666249e161c9c5824b4f468c365dc09975a59e36051910f4a8f353d2be46cbc",
+      "size_bytes": 36231,
+      "register_count": 605,
+      "updated_at": "2026-12-23T05:39:06+00:00",
+      "sources": [
+        "DIRIS-DIGIWARE-I-30AC-MID---CURRENT-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-02_CMT-HTML-CLIENT_EN (1).html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c666249e161c9c5824b4f468c365dc09975a59e36051910f4a8f353d2be46cbc",
+          "size_bytes": 36231,
+          "register_count": 605,
+          "updated_at": "2026-12-23T05:39:06+00:00",
+          "sources": [
+            "DIRIS-DIGIWARE-I-30AC-MID---CURRENT-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-02_CMT-HTML-CLIENT_EN (1).html"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.ini": {
+      "file": "WebdynSun/MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "e2050413475b5fe0006f8ccd6268ee21f7f92ecbed95bc2aec3ac35eb556dfa3",
+      "size_bytes": 38051,
+      "register_count": 596,
+      "updated_at": "2026-12-23T05:39:06+00:00",
+      "sources": [
+        "DIRIS-DIGIWARE-I-30AC-MID---CURRENT-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-02_CMT-HTML-CLIENT_EN (1).html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e2050413475b5fe0006f8ccd6268ee21f7f92ecbed95bc2aec3ac35eb556dfa3",
+          "size_bytes": 38051,
+          "register_count": 596,
+          "updated_at": "2026-12-23T05:39:06+00:00",
+          "sources": [
+            "DIRIS-DIGIWARE-I-30AC-MID---CURRENT-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-02_CMT-HTML-CLIENT_EN (1).html"
+          ]
+        }
+      ]
+    }
+  }
+}

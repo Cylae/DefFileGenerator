@@ -15,4 +15,12 @@ Ce fichier recense toutes les documentations officielles archivées sous [`sourc
 
 | ID Source | Document source officiel | Rôle | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
 |---|---|:---:|:---:|---:|:---:|---|
-| `SRC-HAG-001` | [Hager_Modbus_Table_Summary.pdf](./Hager_Modbus_Table_Summary.pdf) | `primary_spec` | `PDF` | 836.1 KiB | `28bb221edf8be0e1...` | *Référence constructeur* |
+| `SRC-HAG-001` | [Hager_Modbus_Table_Summary.pdf](./Hager_Modbus_Table_Summary.pdf) | `primary_spec` | `PDF` | 836.1 KiB | `28bb221edf8be0e1...` | [`MET_Hager_ECR140D_1P_Generic.csv`](../../production/Hager/ECR140D_1P/WebdynSunPM/MET_Hager_ECR140D_1P_Generic.csv) ([`.ini`](../../production/Hager/ECR140D_1P/WebdynSun/MET_Hager_ECR140D_1P_Generic.ini))<br>[`MET_Hager_ECR180T_3x1P_Generic.csv`](../../production/Hager/ECR180T_3x1P/WebdynSunPM/MET_Hager_ECR180T_3x1P_Generic.csv) ([`.ini`](../../production/Hager/ECR180T_3x1P/WebdynSun/MET_Hager_ECR180T_3x1P_Generic.ini))<br>[`MET_Hager_ECR380D_3P_Generic.csv`](../../production/Hager/ECR380D_3P/WebdynSunPM/MET_Hager_ECR380D_3P_Generic.csv) ([`.ini`](../../production/Hager/ECR380D_3P/WebdynSun/MET_Hager_ECR380D_3P_Generic.ini)) |
+
+## 2. Index inverse : Fichier de définition → Source officielle
+
+| Fichier de définition | Source officielle utilisée |
+|---|---|
+| [`MET_Hager_ECR140D_1P_Generic.csv`](../../production/Hager/ECR140D_1P/WebdynSunPM/MET_Hager_ECR140D_1P_Generic.csv) | [Hager_Modbus_Table_Summary.pdf](./Hager_Modbus_Table_Summary.pdf) |
+| [`MET_Hager_ECR180T_3x1P_Generic.csv`](../../production/Hager/ECR180T_3x1P/WebdynSunPM/MET_Hager_ECR180T_3x1P_Generic.csv) | [Hager_Modbus_Table_Summary.pdf](./Hager_Modbus_Table_Summary.pdf) |
+| [`MET_Hager_ECR380D_3P_Generic.csv`](../../production/Hager/ECR380D_3P/WebdynSunPM/MET_Hager_ECR380D_3P_Generic.csv) | [Hager_Modbus_Table_Summary.pdf](./Hager_Modbus_Table_Summary.pdf) |

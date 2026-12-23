@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "ORNO",
+  "range": "OR_WE_514_515",
+  "updated_at": "2026-12-23T05:38:41+00:00",
+  "sources": [
+    {
+      "filename": "ORNO_OR-WE-514_515_Modbus.pdf",
+      "size_bytes": 64683,
+      "sha256": "6a9d42d0ea28a40d0fe5811f544c222a054d6d907cf3c66c9075d66b9c3dab66"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_ORNO_OR_WE_514_515_Generic.csv": {
+      "file": "WebdynSunPM/MET_ORNO_OR_WE_514_515_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7b11387f9c879fcb218755ab5530a081fbb201c8e490e0fff9bbdbb73c7731ce",
+      "size_bytes": 2649,
+      "register_count": 46,
+      "updated_at": "2026-12-23T05:38:41+00:00",
+      "sources": [
+        "ORNO_OR-WE-514_515_Modbus.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7b11387f9c879fcb218755ab5530a081fbb201c8e490e0fff9bbdbb73c7731ce",
+          "size_bytes": 2649,
+          "register_count": 46,
+          "updated_at": "2026-12-23T05:38:41+00:00",
+          "sources": [
+            "ORNO_OR-WE-514_515_Modbus.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_ORNO_OR_WE_514_515_Generic.ini": {
+      "file": "WebdynSun/MET_ORNO_OR_WE_514_515_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4d42b8acdba9512c25390e286987b035bff125149342fa8fd5d2fd026ba2be3b",
+      "size_bytes": 3180,
+      "register_count": 46,
+      "updated_at": "2026-12-23T05:38:41+00:00",
+      "sources": [
+        "ORNO_OR-WE-514_515_Modbus.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4d42b8acdba9512c25390e286987b035bff125149342fa8fd5d2fd026ba2be3b",
+          "size_bytes": 3180,
+          "register_count": 46,
+          "updated_at": "2026-12-23T05:38:41+00:00",
+          "sources": [
+            "ORNO_OR-WE-514_515_Modbus.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

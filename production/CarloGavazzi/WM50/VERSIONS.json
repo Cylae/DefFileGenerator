@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "CarloGavazzi",
+  "range": "WM50",
+  "updated_at": "2026-12-23T05:39:04+00:00",
+  "sources": [
+    {
+      "filename": "wm50_modbus_registers.pdf",
+      "size_bytes": 934888,
+      "sha256": "33bf99cec4b5211822106404cb8e08205c4e229c0518436b6bbeb18f66b8ab14"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_CarloGavazzi_WM50_Generic.csv": {
+      "file": "WebdynSunPM/MET_CarloGavazzi_WM50_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "348df7263a07b8368e2e962bba4e02c9264d0f848ab4a9896a5cb68630eba8bb",
+      "size_bytes": 12453,
+      "register_count": 324,
+      "updated_at": "2026-12-23T05:39:04+00:00",
+      "sources": [
+        "wm50_modbus_registers.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "348df7263a07b8368e2e962bba4e02c9264d0f848ab4a9896a5cb68630eba8bb",
+          "size_bytes": 12453,
+          "register_count": 324,
+          "updated_at": "2026-12-23T05:39:04+00:00",
+          "sources": [
+            "wm50_modbus_registers.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_CarloGavazzi_WM50_Generic.ini": {
+      "file": "WebdynSun/MET_CarloGavazzi_WM50_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4d2b65a6227cbb8318dbd1a73b58b4430b0238d43114013b5ac7ed438cbf182b",
+      "size_bytes": 13179,
+      "register_count": 324,
+      "updated_at": "2026-12-23T05:39:04+00:00",
+      "sources": [
+        "wm50_modbus_registers.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4d2b65a6227cbb8318dbd1a73b58b4430b0238d43114013b5ac7ed438cbf182b",
+          "size_bytes": 13179,
+          "register_count": 324,
+          "updated_at": "2026-12-23T05:39:04+00:00",
+          "sources": [
+            "wm50_modbus_registers.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

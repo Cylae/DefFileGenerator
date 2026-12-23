@@ -7,6 +7,7 @@ Ce fichier recense toutes les documentations officielles archivées sous [`sourc
 - **Protocole standard** : Modbus RTU / TCP
 - **Paramètres série / réseau** : 9600 bps | 8 data bits, None parity, 1 stop bit | 0-based / 1-based | Word Order: Big-Endian
 - **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)
+- **Catalogue de production** : [`production/DENT/README_DOC.md`](../../production/DENT/README_DOC.md)
 
 ---
 
@@ -14,4 +15,10 @@ Ce fichier recense toutes les documentations officielles archivées sous [`sourc
 
 | ID Source | Document source officiel | Rôle | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
 |---|---|:---:|:---:|---:|:---:|---|
-| `SRC-DEN-001` | [DENT_PS3037_Manual.pdf](./DENT_PS3037_Manual.pdf) | `primary_spec` | `PDF` | 3012.8 KiB | `f15e3b6ca3859f52...` | *Référence constructeur* |
+| `SRC-DEN-001` | [DENT_PS3037_Manual.pdf](./DENT_PS3037_Manual.pdf) | `primary_spec` | `PDF` | 3012.8 KiB | `f15e3b6ca3859f52...` | [`MET_DENT_PowerScout_3037_Generic.csv`](../../production/DENT/PowerScout_3037/WebdynSunPM/MET_DENT_PowerScout_3037_Generic.csv) ([`.ini`](../../production/DENT/PowerScout_3037/WebdynSun/MET_DENT_PowerScout_3037_Generic.ini)) |
+
+## 2. Index inverse : Fichier de définition → Source officielle
+
+| Fichier de définition | Source officielle utilisée |
+|---|---|
+| [`MET_DENT_PowerScout_3037_Generic.csv`](../../production/DENT/PowerScout_3037/WebdynSunPM/MET_DENT_PowerScout_3037_Generic.csv) | [DENT_PS3037_Manual.pdf](./DENT_PS3037_Manual.pdf) |

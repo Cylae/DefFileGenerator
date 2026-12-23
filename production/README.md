@@ -4,7 +4,7 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **823 definition files** (`WebdynSunPM/*.csv`), **823 `.ini` companions** (`WebdynSun/*.ini`), across **157 manufacturers**.
+Contains **838 definition files** (`WebdynSunPM/*.csv`), **838 `.ini` companions** (`WebdynSun/*.ini`), across **160 manufacturers**.
 
 ## Quick Lookup / Recherche rapide
 
@@ -17,11 +17,11 @@ Contains **823 definition files** (`WebdynSunPM/*.csv`), **823 `.ini` companions
 
 | Prefix | Category | Files | Registers | Active Tags |
 |---|---|---:|---:|---:|
-| `BAT_` | Battery | 31 | 14,290 | 2,597 |
+| `BAT_` | Battery | 31 | 14,290 | 2,596 |
 | `COM_` | Logger / Gateway | 31 | 10,581 | 2,164 |
 | `INV_` | Inverter | 391 | 106,195 | 13,077 |
-| `MET_` | Meter | 168 | 26,387 | 2,935 |
-| `OTH_` | Other / IO | 129 | 37,850 | 2,412 |
+| `MET_` | Meter | 182 | 32,740 | 2,935 |
+| `OTH_` | Other / IO | 130 | 37,862 | 2,412 |
 | `SEN_` | Sensor | 73 | 1,843 | 193 |
 
 ## Manufacturers Inventory
@@ -36,7 +36,7 @@ Contains **823 definition files** (`WebdynSunPM/*.csv`), **823 `.ini` companions
 | [`Advantech`](./Advantech/) | 1 | 1 | 1 | 36 | 1 |
 | [`Alan`](./Alan/) | 1 | 1 | 1 | 75 | 1 |
 | [`Algodue`](./Algodue/) | 2 | 2 | 2 | 108 | 7 |
-| [`AlphaESS`](./AlphaESS/) | 1 | 1 | 1 | 727 | 5 |
+| [`AlphaESS`](./AlphaESS/) | 1 | 1 | 1 | 727 | 4 |
 | [`AlroSolar`](./AlroSolar/) | 5 | 5 | 5 | 1,888 | 175 |
 | [`Anexo`](./Anexo/) | 1 | 1 | 1 | 14 | 3 |
 | [`AnswerDrives`](./AnswerDrives/) | 3 | 3 | 3 | 654 | 306 |
@@ -50,12 +50,13 @@ Contains **823 definition files** (`WebdynSunPM/*.csv`), **823 `.ini` companions
 | [`Blet`](./Blet/) | 1 | 1 | 1 | 29 | 6 |
 | [`BlueSun`](./BlueSun/) | 1 | 1 | 1 | 6 | 0 |
 | [`Bonfiglioli`](./Bonfiglioli/) | 3 | 3 | 3 | 175 | 29 |
-| [`CarloGavazzi`](./CarloGavazzi/) | 10 | 10 | 10 | 824 | 217 |
+| [`CarloGavazzi`](./CarloGavazzi/) | 11 | 11 | 11 | 1,148 | 217 |
 | [`Cefem`](./Cefem/) | 5 | 5 | 5 | 216 | 56 |
 | [`ChauvinArnoux`](./ChauvinArnoux/) | 3 | 3 | 3 | 168 | 37 |
 | [`Chint`](./Chint/) | 4 | 4 | 4 | 119 | 82 |
 | [`Circutor`](./Circutor/) | 4 | 4 | 4 | 144 | 42 |
 | [`CyberPower`](./CyberPower/) | 7 | 7 | 7 | 907 | 448 |
+| [`DENT`](./DENT/) | 1 | 1 | 1 | 151 | 0 |
 | [`Delta`](./Delta/) | 35 | 35 | 35 | 13,994 | 923 |
 | [`DeltaOhm`](./DeltaOhm/) | 2 | 2 | 2 | 16 | 0 |
 | [`Deye`](./Deye/) | 7 | 7 | 7 | 1,158 | 85 |
@@ -79,7 +80,7 @@ Contains **823 definition files** (`WebdynSunPM/*.csv`), **823 `.ini` companions
 | [`GoodWe`](./GoodWe/) | 24 | 24 | 24 | 2,983 | 1,010 |
 | [`Greenheiss`](./Greenheiss/) | 2 | 2 | 2 | 820 | 18 |
 | [`Growatt`](./Growatt/) | 12 | 12 | 12 | 3,972 | 1,574 |
-| [`Hager`](./Hager/) | 1 | 1 | 1 | 102 | 4 |
+| [`Hager`](./Hager/) | 4 | 4 | 4 | 481 | 4 |
 | [`Hitachi`](./Hitachi/) | 1 | 1 | 1 | 220 | 28 |
 | [`Hopewind`](./Hopewind/) | 1 | 1 | 1 | 78 | 68 |
 | [`Hoymiles`](./Hoymiles/) | 4 | 4 | 4 | 9,645 | 84 |
@@ -100,6 +101,7 @@ Contains **823 definition files** (`WebdynSunPM/*.csv`), **823 `.ini` companions
 | [`Jema`](./Jema/) | 4 | 4 | 4 | 303 | 66 |
 | [`KEBA`](./KEBA/) | 1 | 1 | 1 | 27 | 15 |
 | [`Kaco`](./Kaco/) | 22 | 22 | 22 | 9,398 | 643 |
+| [`Kamstrup`](./Kamstrup/) | 2 | 2 | 2 | 379 | 0 |
 | [`Kehua`](./Kehua/) | 9 | 9 | 9 | 1,685 | 345 |
 | [`Kerneli`](./Kerneli/) | 2 | 2 | 2 | 441 | 30 |
 | [`KippZonen`](./KippZonen/) | 7 | 7 | 7 | 219 | 13 |
@@ -121,10 +123,11 @@ Contains **823 definition files** (`WebdynSunPM/*.csv`), **823 `.ini` companions
 | [`NIBE`](./NIBE/) | 3 | 3 | 3 | 155 | 3 |
 | [`Nidec`](./Nidec/) | 1 | 1 | 1 | 73 | 12 |
 | [`OG`](./OG/) | 1 | 1 | 1 | 96 | 14 |
+| [`ORNO`](./ORNO/) | 1 | 1 | 1 | 46 | 0 |
 | [`PDL`](./PDL/) | 1 | 1 | 1 | 428 | 428 |
 | [`PQPlus`](./PQPlus/) | 1 | 1 | 1 | 126 | 8 |
 | [`Panasonic`](./Panasonic/) | 1 | 1 | 1 | 28 | 4 |
-| [`PhoenixContact`](./PhoenixContact/) | 1 | 1 | 1 | 174 | 7 |
+| [`PhoenixContact`](./PhoenixContact/) | 2 | 2 | 2 | 204 | 7 |
 | [`Pixii`](./Pixii/) | 1 | 1 | 1 | 387 | 387 |
 | [`Polier`](./Polier/) | 3 | 3 | 3 | 462 | 76 |
 | [`PowerElectronics`](./PowerElectronics/) | 3 | 3 | 3 | 522 | 28 |
@@ -144,7 +147,7 @@ Contains **823 definition files** (`WebdynSunPM/*.csv`), **823 `.ini` companions
 | [`Schneider`](./Schneider/) | 32 | 32 | 32 | 10,641 | 519 |
 | [`Secure`](./Secure/) | 1 | 1 | 1 | 198 | 4 |
 | [`Seven`](./Seven/) | 4 | 4 | 4 | 135 | 28 |
-| [`Shelly`](./Shelly/) | 2 | 2 | 2 | 108 | 108 |
+| [`Shelly`](./Shelly/) | 3 | 3 | 3 | 120 | 108 |
 | [`Siebert`](./Siebert/) | 1 | 1 | 1 | 3 | 3 |
 | [`Siel`](./Siel/) | 11 | 11 | 11 | 235 | 4 |
 | [`Siemens`](./Siemens/) | 4 | 4 | 4 | 7,540 | 83 |
@@ -152,7 +155,7 @@ Contains **823 definition files** (`WebdynSunPM/*.csv`), **823 `.ini` companions
 | [`Sinapsi`](./Sinapsi/) | 1 | 1 | 1 | 34 | 34 |
 | [`Sineng`](./Sineng/) | 2 | 2 | 2 | 485 | 34 |
 | [`Smappee`](./Smappee/) | 1 | 1 | 1 | 207 | 17 |
-| [`Socomec`](./Socomec/) | 15 | 15 | 15 | 1,376 | 144 |
+| [`Socomec`](./Socomec/) | 20 | 20 | 20 | 6,420 | 144 |
 | [`Socorel`](./Socorel/) | 2 | 2 | 2 | 1,384 | 16 |
 | [`SofarSolar`](./SofarSolar/) | 9 | 9 | 9 | 2,631 | 156 |
 | [`SolaX`](./SolaX/) | 8 | 8 | 8 | 1,471 | 91 |
@@ -202,12 +205,12 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **AlphaESS** | Protocol | `1` | `1` |
 | **Atmoce** | Protocol | `1` | `1` |
 | **Blet** | Protocol | `1` | `1` |
-| **CarloGavazzi** | Protocol | `11` | `10` |
+| **CarloGavazzi** | Protocol | `11` | `11` |
 | **Cefem** | Protocol | `4` | `6` |
 | **Chint** | Protocol | `7` | `5` |
 | **Circutor** | Protocol | `3` | `4` |
 | **CyberPower** | Protocol | `1` | `2` |
-| **DENT** | Protocol | `1` | `0` |
+| **DENT** | Protocol | `1` | `1` |
 | **Danfoss** | Protocol | `1` | `0` |
 | **Delta** | Protocol | `11` | `51` |
 | **DeltaOhm** | Protocol | `1` | `1` |
@@ -224,7 +227,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **GoodWe** | Protocol | `14` | `20` |
 | **Greenheiss** | Protocol | `2` | `2` |
 | **Growatt** | Protocol | `1` | `1` |
-| **Hager** | Protocol | `1` | `0` |
+| **Hager** | Protocol | `1` | `3` |
 | **Huawei** | Protocol | `33` | `36` |
 | **Hukseflux** | Protocol | `4` | `7` |
 | **Hyxi** | Protocol | `2` | `2` |
@@ -236,7 +239,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Jema** | Protocol | `2` | `2` |
 | **KEBA** | Protocol | `1` | `1` |
 | **Kaco** | Protocol | `6` | `12` |
-| **Kamstrup** | Protocol | `1` | `0` |
+| **Kamstrup** | Protocol | `1` | `2` |
 | **Kehua** | Protocol | `8` | `17` |
 | **KippZonen** | Protocol | `9` | `26` |
 | **Kostal** | Protocol | `7` | `13` |
@@ -251,7 +254,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **MitsubishiElectric** | Protocol | `1` | `0` |
 | **Moxa** | Protocol | `1` | `1` |
 | **NIBE** | Protocol | `1` | `3` |
-| **ORNO** | Protocol | `1` | `0` |
+| **ORNO** | Protocol | `1` | `1` |
 | **PDL** | Protocol | `1` | `1` |
 | **PQPlus** | Protocol | `2` | `2` |
 | **Panasonic** | Protocol | `1` | `1` |
@@ -262,13 +265,13 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **SAJ** | Protocol | `6` | `8` |
 | **SMA** | Protocol | `20` | `44` |
 | **Schneider** | Protocol | `20` | `34` |
-| **Shelly** | Protocol | `4` | `2` |
+| **Shelly** | Protocol | `2` | `3` |
 | **Siel** | Protocol | `1` | `2` |
 | **Siemens** | Protocol | `4` | `6` |
 | **Sigenergy** | Protocol | `1` | `1` |
 | **Sinapsi** | Protocol | `1` | `1` |
 | **Smappee** | Protocol | `1` | `1` |
-| **Socomec** | Protocol | `28` | `88` |
+| **Socomec** | Protocol | `28` | `93` |
 | **SofarSolar** | Protocol | `9` | `57` |
 | **SolaX** | Protocol | `4` | `5` |
 | **SolarEdge** | Protocol | `3` | `6` |

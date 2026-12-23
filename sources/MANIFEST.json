@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-23T05:34:16.496398+00:00",
-  "total_documents": 428,
+  "last_updated": "2026-12-23T05:39:13.251005+00:00",
+  "total_documents": 426,
   "total_manufacturers": 93,
   "documents": [
     {
@@ -937,8 +937,10 @@
       "models_covered": [
         "wm50 modbus registers"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "MET_CarloGavazzi_WM50_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
     },
     {
       "document_id": "SRC-CEF-001",
@@ -1365,8 +1367,10 @@
       "models_covered": [
         "DENT PS3037 Manual"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "MET_DENT_PowerScout_3037_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
     },
     {
       "document_id": "SRC-DAN-001",
@@ -3801,8 +3805,12 @@
       "models_covered": [
         "Hager Modbus Table Summary"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
+      "definitions_generated": [
+        "MET_Hager_ECR140D_1P_Generic.csv",
+        "MET_Hager_ECR180T_3x1P_Generic.csv",
+        "MET_Hager_ECR380D_3P_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
     },
     {
       "document_id": "SRC-HUA-001",
@@ -5788,8 +5796,11 @@
       "models_covered": [
         "Kamstrup MULTICAL Modbus Datagrams"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
+      "definitions_generated": [
+        "MET_Kamstrup_MULTICAL_403_603_803_Generic.csv",
+        "MET_Kamstrup_MULTICAL_803_Extended_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
     },
     {
       "document_id": "SRC-KEH-001",
@@ -7244,8 +7255,10 @@
       "models_covered": [
         "ORNO OR-WE-514 515 Modbus"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "MET_ORNO_OR_WE_514_515_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
     },
     {
       "document_id": "SRC-PDL-001",
@@ -7378,9 +7391,9 @@
         "Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual"
       ],
       "definitions_generated": [
-        "MET_PhoenixContact_EEM-MA600_Generic.csv"
+        "MET_PhoenixContact_EEM_EM375_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
     },
     {
       "document_id": "SRC-PIX-001",
@@ -8770,31 +8783,6 @@
       "manufacturer": "Shelly",
       "category": "Protocol",
       "document_role": "primary_spec",
-      "range_or_family": "Shelly_Gen2_Cover_Official_Docs",
-      "title": "Shelly Gen2 Cover Official Docs",
-      "filename": "Shelly_Gen2_Cover_Official_Docs.html",
-      "relative_path": "sources/Shelly/Shelly_Gen2_Cover_Official_Docs.html",
-      "file_format": "HTML",
-      "size_bytes": 254386,
-      "sha256": "d1c00c229f72a05b49f4111d65d8d43f4d57b09fc61e6b31cebc4254b49dfe85",
-      "protocol_details": {
-        "baud_rate": "9600 bps",
-        "data_format": "8 data bits, None parity, 1 stop bit",
-        "protocol": "Modbus RTU / TCP",
-        "address_base": "0-based / 1-based",
-        "word_order": "Big-Endian"
-      },
-      "models_covered": [
-        "Shelly Gen2 Cover Official Docs"
-      ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
-    },
-    {
-      "document_id": "SRC-SHE-002",
-      "manufacturer": "Shelly",
-      "category": "Protocol",
-      "document_role": "primary_spec",
       "range_or_family": "Shelly_Gen2_Modbus_EM_EM1_Official_Docs",
       "title": "Shelly Gen2 Modbus EM EM1 Official Docs",
       "filename": "Shelly_Gen2_Modbus_EM_EM1_Official_Docs.html",
@@ -8816,35 +8804,10 @@
         "MET_Shelly_Pro_3EM_Generic.csv",
         "MET_Shelly_Pro_EM_50_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
     },
     {
-      "document_id": "SRC-SHE-003",
-      "manufacturer": "Shelly",
-      "category": "Protocol",
-      "document_role": "primary_spec",
-      "range_or_family": "Shelly_Gen2_PM1_Official_Docs",
-      "title": "Shelly Gen2 PM1 Official Docs",
-      "filename": "Shelly_Gen2_PM1_Official_Docs.html",
-      "relative_path": "sources/Shelly/Shelly_Gen2_PM1_Official_Docs.html",
-      "file_format": "HTML",
-      "size_bytes": 150850,
-      "sha256": "20122287fd3dded2ffaff375bfe159b801a7c21d840d819e887c97579a04d4e2",
-      "protocol_details": {
-        "baud_rate": "9600 bps",
-        "data_format": "8 data bits, None parity, 1 stop bit",
-        "protocol": "Modbus RTU / TCP",
-        "address_base": "0-based / 1-based",
-        "word_order": "Big-Endian"
-      },
-      "models_covered": [
-        "Shelly Gen2 PM1 Official Docs"
-      ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
-    },
-    {
-      "document_id": "SRC-SHE-004",
+      "document_id": "SRC-SHE-002",
       "manufacturer": "Shelly",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -8865,8 +8828,10 @@
       "models_covered": [
         "Shelly Gen2 Switch Official Docs"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "OTH_Shelly_Pro_Switch_Generic.csv"
+      ],
+      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
     },
     {
       "document_id": "SRC-SIE-001",
@@ -9344,11 +9309,16 @@
         "DIRIS-A-10---MULTI-FUNCTION-METERS COMMUNICATION-TABLE 2023-02 CMT EN (1)"
       ],
       "definitions_generated": [
+        "MET_Socomec_DIRIS_A20_Generic.csv",
+        "MET_Socomec_DIRIS_A30_Generic.csv",
+        "MET_Socomec_DIRIS_A40_Generic.csv",
+        "MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv",
+        "MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv",
         "MET_Socomec_Diris_A_Generic.csv",
         "MET_Socomec_Diris_B_Generic.csv",
         "MET_Socomec_Diris_Digiware_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
     },
     {
       "document_id": "SRC-SOC-010",
@@ -9373,11 +9343,9 @@
         "DIRIS-A-40 COMMUNICATION-TABLE 2019-03 CMT EN"
       ],
       "definitions_generated": [
-        "MET_Socomec_Diris_A_Generic.csv",
-        "MET_Socomec_Diris_B_Generic.csv",
-        "MET_Socomec_Diris_Digiware_Generic.csv"
+        "MET_Socomec_DIRIS_A40_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
     },
     {
       "document_id": "SRC-SOC-011",
@@ -9431,11 +9399,9 @@
         "DIRIS-A20-HTML COMMUNICATION-TABLE 2018-01 CMT EN"
       ],
       "definitions_generated": [
-        "MET_Socomec_Diris_A_Generic.csv",
-        "MET_Socomec_Diris_B_Generic.csv",
-        "MET_Socomec_Diris_Digiware_Generic.csv"
+        "MET_Socomec_DIRIS_A20_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
     },
     {
       "document_id": "SRC-SOC-013",
@@ -9460,11 +9426,9 @@
         "DIRIS-A30 COMMUNICATION-TABLE 2018-01 CMT EN"
       ],
       "definitions_generated": [
-        "MET_Socomec_Diris_A_Generic.csv",
-        "MET_Socomec_Diris_B_Generic.csv",
-        "MET_Socomec_Diris_Digiware_Generic.csv"
+        "MET_Socomec_DIRIS_A30_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
     },
     {
       "document_id": "SRC-SOC-014",
@@ -9489,11 +9453,16 @@
         "DIRIS-B-10-1.5.0 COMMUNICATION-TABLE 2022-05 CMT EN"
       ],
       "definitions_generated": [
+        "MET_Socomec_DIRIS_A20_Generic.csv",
+        "MET_Socomec_DIRIS_A30_Generic.csv",
+        "MET_Socomec_DIRIS_A40_Generic.csv",
+        "MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv",
+        "MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv",
         "MET_Socomec_Diris_A_Generic.csv",
         "MET_Socomec_Diris_B_Generic.csv",
         "MET_Socomec_Diris_Digiware_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
     },
     {
       "document_id": "SRC-SOC-015",
@@ -9518,11 +9487,16 @@
         "DIRIS-B-30-1.10.0 COMMUNICATION-TABLE 2022-05 CMT EN"
       ],
       "definitions_generated": [
+        "MET_Socomec_DIRIS_A20_Generic.csv",
+        "MET_Socomec_DIRIS_A30_Generic.csv",
+        "MET_Socomec_DIRIS_A40_Generic.csv",
+        "MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv",
+        "MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv",
         "MET_Socomec_Diris_A_Generic.csv",
         "MET_Socomec_Diris_B_Generic.csv",
         "MET_Socomec_Diris_Digiware_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
     },
     {
       "document_id": "SRC-SOC-016",
@@ -9576,11 +9550,9 @@
         "DIRIS-DIGIWARE-I-30AC-MID---CURRENT-MEASUREMENT-MODULE COMMUNICATION-TABLE 2025-02 CMT-HTML-CLIENT EN (1)"
       ],
       "definitions_generated": [
-        "MET_Socomec_Diris_A_Generic.csv",
-        "MET_Socomec_Diris_B_Generic.csv",
-        "MET_Socomec_Diris_Digiware_Generic.csv"
+        "MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
     },
     {
       "document_id": "SRC-SOC-018",
@@ -9752,11 +9724,9 @@
         "DIRIS-DIGIWARE-U-31DC---VOLTAGE-MEASUREMENT-MODULE COMMUNICATION-TABLE 2025-01 CMT EN 0 (2)"
       ],
       "definitions_generated": [
-        "MET_Socomec_Diris_A_Generic.csv",
-        "MET_Socomec_Diris_B_Generic.csv",
-        "MET_Socomec_Diris_Digiware_Generic.csv"
+        "MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
     },
     {
       "document_id": "SRC-SOC-024",

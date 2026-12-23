@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "DENT",
+  "range": "PowerScout_3037",
+  "updated_at": "2026-12-23T05:38:44+00:00",
+  "sources": [
+    {
+      "filename": "DENT_PS3037_Manual.pdf",
+      "size_bytes": 3085120,
+      "sha256": "f15e3b6ca3859f5281c988b633b5e714187541262e86d687051143e1c962d12f"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_DENT_PowerScout_3037_Generic.csv": {
+      "file": "WebdynSunPM/MET_DENT_PowerScout_3037_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "1f88bf8f93b5ccbf8b9e1d4adcff664dfcb12563dcd8fea139e5cf91fa7f19ec",
+      "size_bytes": 10195,
+      "register_count": 151,
+      "updated_at": "2026-12-23T05:38:44+00:00",
+      "sources": [
+        "DENT_PS3037_Manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1f88bf8f93b5ccbf8b9e1d4adcff664dfcb12563dcd8fea139e5cf91fa7f19ec",
+          "size_bytes": 10195,
+          "register_count": 151,
+          "updated_at": "2026-12-23T05:38:44+00:00",
+          "sources": [
+            "DENT_PS3037_Manual.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_DENT_PowerScout_3037_Generic.ini": {
+      "file": "WebdynSun/MET_DENT_PowerScout_3037_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "6de9a0b587000fb07d0fd92304c70d49886b165bff56b33f9fd90d4b7badb2e0",
+      "size_bytes": 10287,
+      "register_count": 151,
+      "updated_at": "2026-12-23T05:38:44+00:00",
+      "sources": [
+        "DENT_PS3037_Manual.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6de9a0b587000fb07d0fd92304c70d49886b165bff56b33f9fd90d4b7badb2e0",
+          "size_bytes": 10287,
+          "register_count": 151,
+          "updated_at": "2026-12-23T05:38:44+00:00",
+          "sources": [
+            "DENT_PS3037_Manual.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

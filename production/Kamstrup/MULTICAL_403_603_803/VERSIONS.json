@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Kamstrup",
+  "range": "MULTICAL_403_603_803",
+  "updated_at": "2026-12-23T05:38:42+00:00",
+  "sources": [
+    {
+      "filename": "Kamstrup_MULTICAL_Modbus_Datagrams.pdf",
+      "size_bytes": 3146066,
+      "sha256": "cae0674c5e956f737b7dac266a223a957a5ad4e09688630b50243d1e27ca400d"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Kamstrup_MULTICAL_403_603_803_Generic.csv": {
+      "file": "WebdynSunPM/MET_Kamstrup_MULTICAL_403_603_803_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "2fc7a3531ba79c504b7bc897eae8d4d3c5714279fd7c61a78b2fb2166466b636",
+      "size_bytes": 6423,
+      "register_count": 155,
+      "updated_at": "2026-12-23T05:38:42+00:00",
+      "sources": [
+        "Kamstrup_MULTICAL_Modbus_Datagrams.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2fc7a3531ba79c504b7bc897eae8d4d3c5714279fd7c61a78b2fb2166466b636",
+          "size_bytes": 6423,
+          "register_count": 155,
+          "updated_at": "2026-12-23T05:38:42+00:00",
+          "sources": [
+            "Kamstrup_MULTICAL_Modbus_Datagrams.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Kamstrup_MULTICAL_403_603_803_Generic.ini": {
+      "file": "WebdynSun/MET_Kamstrup_MULTICAL_403_603_803_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "07af3f39289a4c4cef7db20b6a44049d8e2612f073d78f52c69ca1dbc8412f09",
+      "size_bytes": 6709,
+      "register_count": 155,
+      "updated_at": "2026-12-23T05:38:42+00:00",
+      "sources": [
+        "Kamstrup_MULTICAL_Modbus_Datagrams.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "07af3f39289a4c4cef7db20b6a44049d8e2612f073d78f52c69ca1dbc8412f09",
+          "size_bytes": 6709,
+          "register_count": 155,
+          "updated_at": "2026-12-23T05:38:42+00:00",
+          "sources": [
+            "Kamstrup_MULTICAL_Modbus_Datagrams.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

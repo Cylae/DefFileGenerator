@@ -1,0 +1,606 @@
+Modbus;Meter;Socomec;DIRIS_Digiware_I30AC_MID;;;;;;;
+1;3;260;F32;;F;;1;0;Hz;0
+2;3;262;F32;;U12;;1;0;V;0
+3;3;264;F32;;U23;;1;0;V;0
+4;3;266;F32;;U31;;1;0;V;0
+5;3;268;F32;;U12h1;;1;0;V;0
+6;3;270;F32;;U23h1;;1;0;V;0
+7;3;272;F32;;U31h1;;1;0;V;0
+8;3;274;F32;;phi U12h1;;1;0;°;0
+9;3;276;F32;;phi U23h1;;1;0;°;0
+10;3;278;F32;;phi U31h1;;1;0;°;0
+11;3;280;F32;;V1;;1;0;V;0
+12;3;282;F32;;V2;;1;0;V;0
+13;3;284;F32;;V3;;1;0;V;0
+14;3;286;F32;;Vn;;1;0;V;0
+15;3;288;F32;;V1h1;;1;0;V;0
+16;3;290;F32;;V2h1;;1;0;V;0
+17;3;292;F32;;V3h1;;1;0;V;0
+18;3;294;F32;;Vnh1;;1;0;V;0
+19;3;296;F32;;phi V1h1;;1;0;°;0
+20;3;298;F32;;phi V2h1;;1;0;°;0
+21;3;300;F32;;phi V3h1;;1;0;°;0
+22;3;302;F32;;phi Vnh1;;1;0;°;0
+23;3;304;F32;;I1;;1;0;A;0
+24;3;306;F32;;I2;;1;0;A;0
+25;3;308;F32;;I3;;1;0;A;0
+26;3;310;F32;;I4;;1;0;A;0
+27;3;312;F32;;I5;;1;0;A;0
+28;3;314;F32;;I6;;1;0;A;0
+29;3;316;F32;;I1h1;;1;0;A;0
+30;3;318;F32;;I2h1;;1;0;A;0
+31;3;320;F32;;I3h1;;1;0;A;0
+32;3;322;F32;;I4h1;;1;0;A;0
+33;3;324;F32;;I5h1;;1;0;A;0
+34;3;326;F32;;I6h1;;1;0;A;0
+35;3;328;F32;;phi I1h1;;1;0;°;0
+36;3;330;F32;;phi I2h1;;1;0;°;0
+37;3;332;F32;;phi I3h1;;1;0;°;0
+38;3;334;F32;;phi I4h1;;1;0;°;0
+39;3;336;F32;;phi I5h1;;1;0;°;0
+40;3;338;F32;;phi I6h1;;1;0;°;0
+41;3;340;F32;;P1;;1;0;W;0
+42;3;342;F32;;P2;;1;0;W;0
+43;3;344;F32;;P3;;1;0;W;0
+44;3;346;F32;;P4;;1;0;W;0
+45;3;348;F32;;P5;;1;0;W;0
+46;3;350;F32;;P6;;1;0;W;0
+47;3;352;F32;;Q1;;1;0;var;0
+48;3;354;F32;;Q2;;1;0;var;0
+49;3;356;F32;;Q3;;1;0;var;0
+50;3;358;F32;;Q4;;1;0;var;0
+51;3;360;F32;;Q5;;1;0;var;0
+52;3;362;F32;;Q6;;1;0;var;0
+53;3;364;F32;;S1;;1;0;VA;0
+54;3;366;F32;;S2;;1;0;VA;0
+55;3;368;F32;;S3;;1;0;VA;0
+56;3;370;F32;;S4;;1;0;VA;0
+57;3;372;F32;;S5;;1;0;VA;0
+58;3;374;F32;;S6;;1;0;VA;0
+59;3;376;F32;;VGndA;;1;0;V;0
+60;3;378;F32;;VGndB;;1;0;V;0
+61;3;380;F32;;VGndC;;1;0;V;0
+62;3;382;F32;;VGndD;;1;0;V;0
+63;3;388;F32;;F_388;;1;0;Hz;0
+64;3;390;F32;;U12_390;;1;0;V;0
+65;3;392;F32;;U23_392;;1;0;V;0
+66;3;394;F32;;U31_394;;1;0;V;0
+67;3;396;F32;;U12h1_396;;1;0;V;0
+68;3;398;F32;;U23h1_398;;1;0;V;0
+69;3;400;F32;;U31h1_400;;1;0;V;0
+70;3;402;F32;;phi U12h1_402;;1;0;°;0
+71;3;404;F32;;phi U23h1_404;;1;0;°;0
+72;3;406;F32;;phi U31h1_406;;1;0;°;0
+73;3;408;F32;;V1_408;;1;0;V;0
+74;3;410;F32;;V2_410;;1;0;V;0
+75;3;412;F32;;V3_412;;1;0;V;0
+76;3;414;F32;;Vn_414;;1;0;V;0
+77;3;416;F32;;V1h1_416;;1;0;V;0
+78;3;418;F32;;V2h1_418;;1;0;V;0
+79;3;420;F32;;V3h1_420;;1;0;V;0
+80;3;422;F32;;Vnh1_422;;1;0;V;0
+81;3;424;F32;;phi V1h1_424;;1;0;°;0
+82;3;426;F32;;phi V2h1_426;;1;0;°;0
+83;3;428;F32;;phi V3h1_428;;1;0;°;0
+84;3;430;F32;;phi Vnh1_430;;1;0;°;0
+85;3;432;F32;;I1_432;;1;0;A;0
+86;3;434;F32;;I2_434;;1;0;A;0
+87;3;436;F32;;I3_436;;1;0;A;0
+88;3;438;F32;;I4_438;;1;0;A;0
+89;3;440;F32;;I5_440;;1;0;A;0
+90;3;442;F32;;I6_442;;1;0;A;0
+91;3;444;F32;;I1h1_444;;1;0;A;0
+92;3;446;F32;;I2h1_446;;1;0;A;0
+93;3;448;F32;;I3h1_448;;1;0;A;0
+94;3;450;F32;;I4h1_450;;1;0;A;0
+95;3;452;F32;;I5h1_452;;1;0;A;0
+96;3;454;F32;;I6h1_454;;1;0;A;0
+97;3;456;F32;;phi I1h1_456;;1;0;°;0
+98;3;458;F32;;phi I2h1_458;;1;0;°;0
+99;3;460;F32;;phi I3h1_460;;1;0;°;0
+100;3;462;F32;;phi I4h1_462;;1;0;°;0
+101;3;464;F32;;phi I5h1_464;;1;0;°;0
+102;3;466;F32;;phi I6h1_466;;1;0;°;0
+103;3;468;F32;;P1_468;;1;0;W;0
+104;3;470;F32;;P2_470;;1;0;W;0
+105;3;472;F32;;P3_472;;1;0;W;0
+106;3;474;F32;;P4_474;;1;0;W;0
+107;3;476;F32;;P5_476;;1;0;W;0
+108;3;478;F32;;P6_478;;1;0;W;0
+109;3;480;F32;;Q1_480;;1;0;var;0
+110;3;482;F32;;Q2_482;;1;0;var;0
+111;3;484;F32;;Q3_484;;1;0;var;0
+112;3;486;F32;;Q4_486;;1;0;var;0
+113;3;488;F32;;Q5_488;;1;0;var;0
+114;3;490;F32;;Q6_490;;1;0;var;0
+115;3;492;F32;;S1_492;;1;0;VA;0
+116;3;494;F32;;S2_494;;1;0;VA;0
+117;3;496;F32;;S3_496;;1;0;VA;0
+118;3;498;F32;;S4_498;;1;0;VA;0
+119;3;500;F32;;S5_500;;1;0;VA;0
+120;3;502;F32;;S6_502;;1;0;VA;0
+121;3;504;F32;;VGndA_504;;1;0;V;0
+122;3;506;F32;;VGndB_506;;1;0;V;0
+123;3;508;F32;;VGndC_508;;1;0;V;0
+124;3;510;F32;;VGndD_510;;1;0;V;0
+125;3;512;U32;;Total operating hours counter;;1;0;s;0
+126;3;514;U32;;Partial operating hours counter;;1;0;s;0
+127;3;1536;U16;;Start record number (0 to 65534) or 65535 for last record;;1;0;;0
+128;3;1552;U16;;Next record number;;1;0;;0
+129;3;1553;U16;;Items count (max 3 per request);;1;0;;0
+130;3;1554;U16;;Item size (words);;1;0;;0
+131;3;1555;U16;;Event Type1 : CRC Check Fail2 : Power Fail3 : Digiware Bus Alter;;1;0;;0
+132;3;1558;U16;;Cause;;1;0;;0
+133;3;1559;U32;;Data 1;;1;0;;0
+134;3;1561;U32;;Data 2;;1;0;;0
+135;3;13504;U16;;Loads number;;1;0;;0
+136;3;13505;U16;;Bit x : Load x Available (1)/Not available (0);;1;0;;0
+137;3;13506;U16;;Multi-fluid feeders (MFF) number;;1;0;;0
+138;3;13507;U16;;Bit x : MFF x Available (1)/Not available (0);;1;0;;0
+139;3;18432;U16;;Load status0 : Disabled1 : Enabled;;1;0;;0
+140;3;18435;U16;;Integration time;;1;0;s / 5;0
+141;3;18442;U32;;Frequency;;1;0;mHz;0
+142;3;18444;U32;;Ph-N Voltage : V1;;1;0;V 10⁻²;0
+143;3;18446;U32;;Ph-N Voltage : V2;;1;0;V 10⁻²;0
+144;3;18448;U32;;Ph-N Voltage : V3;;1;0;V 10⁻²;0
+145;3;18452;U32;;Ph-Ph Voltage : U12;;1;0;V 10⁻²;0
+146;3;18454;U32;;Ph-Ph Voltage : U23;;1;0;V 10⁻²;0
+147;3;18456;U32;;Ph-Ph Voltage : U31;;1;0;V 10⁻²;0
+148;3;18458;U32;;Current : I1;;1;0;mA;0
+149;3;18460;U32;;Current : I2;;1;0;mA;0
+150;3;18462;U32;;Current : I3;;1;0;mA;0
+151;3;18464;U32;;Current : In;;1;0;mA;0
+152;3;18474;U32;;Snom;;1;0;VA;0
+153;3;18476;I32;;Total active power;;1;0;W;0
+154;3;18478;I32;;Total reactive power;;1;0;var;0
+155;3;18480;I32;;Total lagging reactive power;;1;0;var;0
+156;3;18482;I32;;Total leading reactive power;;1;0;var;0
+157;3;18484;U32;;Total apparent power;;1;0;VA;0
+158;3;18486;I16;;Total power factor;;1;0;'- / 1000;0
+159;3;18487;U16;;Total Power factor type :0 : undefined1 : leading2 : lagging;;1;0;;0
+160;3;18688;U16;;Load status0 : Disabled1 : Enabled_18688;;1;0;;0
+161;3;18691;U16;;Integration time_18691;;1;0;s / 5;0
+162;3;18692;U32;;Ph-N voltage: V1h1;;1;0;V 10⁻²;0
+163;3;18694;U32;;Ph-N voltage: V2h1;;1;0;V 10⁻²;0
+164;3;18696;U32;;Ph-N voltage: V3h1;;1;0;V 10⁻²;0
+165;3;18698;U32;;Ph-N voltage: Vnh1;;1;0;V 10⁻²;0
+166;3;18700;I16;;Ph-N voltage phase: phV1h1;;1;0;° 10⁻¹;0
+167;3;18701;I16;;Ph-N voltage phase: phV2h1;;1;0;° 10⁻¹;0
+168;3;18702;I16;;Ph-N voltage phase: phV3h1;;1;0;° 10⁻¹;0
+169;3;18703;I16;;Ph-N voltage phase: phVnh1;;1;0;° 10⁻¹;0
+170;3;18704;U32;;Ph-Ph voltage: U12h1;;1;0;V 10⁻²;0
+171;3;18706;U32;;Ph-Ph voltage: U23h1;;1;0;V 10⁻²;0
+172;3;18708;U32;;Ph-Ph voltage: U31h1;;1;0;V 10⁻²;0
+173;3;18710;I16;;Ph-Ph voltage phase: phU12h1;;1;0;° 10⁻¹;0
+174;3;18711;I16;;Ph-Ph voltage phase: phU23h1;;1;0;° 10⁻¹;0
+175;3;18712;I16;;Ph-Ph voltage phase: phU31h1;;1;0;° 10⁻¹;0
+176;3;18713;U32;;Current: I1h1;;1;0;mA;0
+177;3;18715;U32;;Current: I2h1;;1;0;mA;0
+178;3;18717;U32;;Current: I3h1;;1;0;mA;0
+179;3;18719;U32;;Current: Inh1;;1;0;mA;0
+180;3;18721;I16;;Current phase: phI1h1;;1;0;° 10⁻¹;0
+181;3;18722;I16;;Current phase: phI2h1;;1;0;° 10⁻¹;0
+182;3;18723;I16;;Current phase: phI3h1;;1;0;° 10⁻¹;0
+183;3;18724;I16;;Current phase: phInh1;;1;0;° 10⁻¹;0
+184;3;18725;I16;;phi current voltage: phiI1h1V1h1;;1;0;° 10⁻¹;0
+185;3;18726;I16;;phi current voltage: phiI2h1V2h1;;1;0;° 10⁻¹;0
+186;3;18727;I16;;phi current voltage: phiI3h1V3h1;;1;0;° 10⁻¹;0
+187;3;18728;I16;;phi current voltage: phiInh1Vnh1;;1;0;° 10⁻¹;0
+188;3;19840;U16;;Load status :0 : Disabled1 : Enabled;;1;0;;0
+189;3;19841;U32;;Total Positive active Energy : Ea+;;1;0;kWh;0
+190;3;19843;U16;;Total Residual positive active Energy : rEa+;;1;0;Wh 10⁻¹;0
+191;3;19844;U32;;Total Negative active Energy : Ea-;;1;0;kWh;0
+192;3;19846;U16;;Total Residual negative active Energy : rEa-;;1;0;Wh 10⁻¹;0
+193;3;19847;U32;;Total Positive reactive Energy : Er+;;1;0;varh 10³;0
+194;3;19849;U16;;Total Residual positive reactive Energy : rEr+;;1;0;varh 10⁻¹;0
+195;3;19850;U32;;Total Negative reactive Energy : Er-;;1;0;varh 10³;0
+196;3;19852;U16;;Total Residual negative reactive Energy : rEr-;;1;0;varh 10⁻¹;0
+197;3;19853;U32;;Total Apparent Energy : Eap;;1;0;kVAh;0
+198;3;19855;U16;;Total Residual apparent Energy : rEap;;1;0;VAh 10⁻¹;0
+199;3;19856;U32;;Total positive lagging reactive Energy : Er+ (lagging);;1;0;varh 10³;0
+200;3;19858;U16;;Total residual positive lagging reactive Energy : rEr+ (lagging);;1;0;varh 10⁻¹;0
+201;3;19859;U32;;Total negative lagging reactive Energy : Er- (lagging);;1;0;varh 10³;0
+202;3;19861;U16;;Total residual negative lagging reactive Energy : rEr- (lagging);;1;0;varh 10⁻¹;0
+203;3;19862;U32;;Total positive leading reactive Energy : Er+ (leading);;1;0;varh 10³;0
+204;3;19864;U16;;Total residual positive leading reactive Energy : rEr+ (leading);;1;0;varh 10⁻¹;0
+205;3;19865;U32;;Total negative leading reactive Energy : Er- (leading);;1;0;varh 10³;0
+206;3;19867;U16;;Total residual negative leading reactive Energy : rEr- (leading);;1;0;varh 10⁻¹;0
+207;3;19868;U32;;Partial positive active Energy : Ea+;;1;0;kWh;0
+208;3;19870;U16;;Partial residual positive active Energy : rEa+;;1;0;Wh 10⁻¹;0
+209;3;19871;U32;;Partial negative active Energy : Ea-;;1;0;kWh;0
+210;3;19873;U16;;Partial residual negative active Energy : rEa-;;1;0;Wh 10⁻¹;0
+211;3;19874;U32;;Partial positive reactive Energy : Er+;;1;0;varh 10³;0
+212;3;19876;U16;;Partial residual positive reactive Energy : rEr+;;1;0;varh 10⁻¹;0
+213;3;19877;U32;;Partial negative reactive Energy : Er-;;1;0;varh 10³;0
+214;3;19879;U16;;Partial residual negative reactive Energy : rEr-;;1;0;varh 10⁻¹;0
+215;3;19880;U32;;Partial Apparent Energy : Eap;;1;0;kVAh;0
+216;3;19882;U16;;Partial residual apparent Energy : rEap;;1;0;VAh 10⁻¹;0
+217;3;19885;U32;;Last Partial positive active Energy : Ea+;;1;0;kWh;0
+218;3;19887;U16;;Last Partial residual positive active Energy : rEa+;;1;0;Wh 10⁻¹;0
+219;3;19888;U32;;Last Partial negative active Energy : Ea-;;1;0;kWh;0
+220;3;19890;U16;;Last Partial residual negative active Energy : rEa-;;1;0;Wh 10⁻¹;0
+221;3;19891;U32;;Last Partial positive reactive Energy : Er+;;1;0;varh 10³;0
+222;3;19893;U16;;Last Partial residual positive reactive Energy : rEr+;;1;0;varh 10⁻¹;0
+223;3;19894;U32;;Last Partial negative reactive Energy : Er-;;1;0;varh 10³;0
+224;3;19896;U16;;Last Partial residual negative reactive Energy : rEr-;;1;0;varh 10⁻¹;0
+225;3;19897;U32;;Last Partial Apparent Energy : Eap;;1;0;kVAh;0
+226;3;19899;U16;;Last Partial residual apparent Energy : rEap;;1;0;VAh 10⁻¹;0
+227;3;20480;U16;;Load status0 : Disabled1 : Enabled_20480;;1;0;;0
+228;3;20483;U16;;Integration time_20483;;1;0;s / 5;0
+229;3;20490;U32;;Frequency_20490;;1;0;mHz;0
+230;3;20492;U32;;Ph-N Voltage : V1_20492;;1;0;V 10⁻²;0
+231;3;20494;U32;;Ph-N Voltage : V2_20494;;1;0;V 10⁻²;0
+232;3;20496;U32;;Ph-N Voltage : V3_20496;;1;0;V 10⁻²;0
+233;3;20500;U32;;Ph-Ph Voltage : U12_20500;;1;0;V 10⁻²;0
+234;3;20502;U32;;Ph-Ph Voltage : U23_20502;;1;0;V 10⁻²;0
+235;3;20504;U32;;Ph-Ph Voltage : U31_20504;;1;0;V 10⁻²;0
+236;3;20506;U32;;Current : I1_20506;;1;0;mA;0
+237;3;20508;U32;;Current : I2_20508;;1;0;mA;0
+238;3;20510;U32;;Current : I3_20510;;1;0;mA;0
+239;3;20512;U32;;Current : In_20512;;1;0;mA;0
+240;3;20522;U32;;Snom_20522;;1;0;VA;0
+241;3;20524;I32;;Total active power_20524;;1;0;W;0
+242;3;20526;I32;;Total reactive power_20526;;1;0;var;0
+243;3;20528;I32;;Total lagging reactive power_20528;;1;0;var;0
+244;3;20530;I32;;Total leading reactive power_20530;;1;0;var;0
+245;3;20532;U32;;Total apparent power_20532;;1;0;VA;0
+246;3;20534;I16;;Total power factor_20534;;1;0;'- / 1000;0
+247;3;20535;U16;;Total Power factor type :0 : undefined1 : leading2 : la_20535;;1;0;;0
+248;3;20736;U16;;Load status0 : Disabled1 : Enabled_20736;;1;0;;0
+249;3;20739;U16;;Integration time_20739;;1;0;s / 5;0
+250;3;20740;U32;;Ph-N voltage: V1h1_20740;;1;0;V 10⁻²;0
+251;3;20742;U32;;Ph-N voltage: V2h1_20742;;1;0;V 10⁻²;0
+252;3;20744;U32;;Ph-N voltage: V3h1_20744;;1;0;V 10⁻²;0
+253;3;20746;U32;;Ph-N voltage: Vnh1_20746;;1;0;V 10⁻²;0
+254;3;20748;I16;;Ph-N voltage phase: phV1h1_20748;;1;0;° 10⁻¹;0
+255;3;20749;I16;;Ph-N voltage phase: phV2h1_20749;;1;0;° 10⁻¹;0
+256;3;20750;I16;;Ph-N voltage phase: phV3h1_20750;;1;0;° 10⁻¹;0
+257;3;20751;I16;;Ph-N voltage phase: phVnh1_20751;;1;0;° 10⁻¹;0
+258;3;20752;U32;;Ph-Ph voltage: U12h1_20752;;1;0;V 10⁻²;0
+259;3;20754;U32;;Ph-Ph voltage: U23h1_20754;;1;0;V 10⁻²;0
+260;3;20756;U32;;Ph-Ph voltage: U31h1_20756;;1;0;V 10⁻²;0
+261;3;20758;I16;;Ph-Ph voltage phase: phU12h1_20758;;1;0;° 10⁻¹;0
+262;3;20759;I16;;Ph-Ph voltage phase: phU23h1_20759;;1;0;° 10⁻¹;0
+263;3;20760;I16;;Ph-Ph voltage phase: phU31h1_20760;;1;0;° 10⁻¹;0
+264;3;20761;U32;;Current: I1h1_20761;;1;0;mA;0
+265;3;20763;U32;;Current: I2h1_20763;;1;0;mA;0
+266;3;20765;U32;;Current: I3h1_20765;;1;0;mA;0
+267;3;20767;U32;;Current: Inh1_20767;;1;0;mA;0
+268;3;20769;I16;;Current phase: phI1h1_20769;;1;0;° 10⁻¹;0
+269;3;20770;I16;;Current phase: phI2h1_20770;;1;0;° 10⁻¹;0
+270;3;20771;I16;;Current phase: phI3h1_20771;;1;0;° 10⁻¹;0
+271;3;20772;I16;;Current phase: phInh1_20772;;1;0;° 10⁻¹;0
+272;3;20773;I16;;phi current voltage: phiI1h1V1h1_20773;;1;0;° 10⁻¹;0
+273;3;20774;I16;;phi current voltage: phiI2h1V2h1_20774;;1;0;° 10⁻¹;0
+274;3;20775;I16;;phi current voltage: phiI3h1V3h1_20775;;1;0;° 10⁻¹;0
+275;3;20776;I16;;phi current voltage: phiInh1Vnh1_20776;;1;0;° 10⁻¹;0
+276;3;21888;U16;;Load status :0 : Disabled1 : Enabled_21888;;1;0;;0
+277;3;21889;U32;;Total Positive active Energy : Ea+_21889;;1;0;kWh;0
+278;3;21891;U16;;Total Residual positive active Energy : rEa+_21891;;1;0;Wh 10⁻¹;0
+279;3;21892;U32;;Total Negative active Energy : Ea-_21892;;1;0;kWh;0
+280;3;21894;U16;;Total Residual negative active Energy : rEa-_21894;;1;0;Wh 10⁻¹;0
+281;3;21895;U32;;Total Positive reactive Energy : Er+_21895;;1;0;varh 10³;0
+282;3;21897;U16;;Total Residual positive reactive Energy : rEr+_21897;;1;0;varh 10⁻¹;0
+283;3;21898;U32;;Total Negative reactive Energy : Er-_21898;;1;0;varh 10³;0
+284;3;21900;U16;;Total Residual negative reactive Energy : rEr-_21900;;1;0;varh 10⁻¹;0
+285;3;21901;U32;;Total Apparent Energy : Eap_21901;;1;0;kVAh;0
+286;3;21903;U16;;Total Residual apparent Energy : rEap_21903;;1;0;VAh 10⁻¹;0
+287;3;21904;U32;;Total positive lagging reactive Energy : Er+ (lagging)_21904;;1;0;varh 10³;0
+288;3;21906;U16;;Total residual positive lagging reactive Energy : rEr+ _21906;;1;0;varh 10⁻¹;0
+289;3;21907;U32;;Total negative lagging reactive Energy : Er- (lagging)_21907;;1;0;varh 10³;0
+290;3;21909;U16;;Total residual negative lagging reactive Energy : rEr- _21909;;1;0;varh 10⁻¹;0
+291;3;21910;U32;;Total positive leading reactive Energy : Er+ (leading)_21910;;1;0;varh 10³;0
+292;3;21912;U16;;Total residual positive leading reactive Energy : rEr+ _21912;;1;0;varh 10⁻¹;0
+293;3;21913;U32;;Total negative leading reactive Energy : Er- (leading)_21913;;1;0;varh 10³;0
+294;3;21915;U16;;Total residual negative leading reactive Energy : rEr- _21915;;1;0;varh 10⁻¹;0
+295;3;21916;U32;;Partial positive active Energy : Ea+_21916;;1;0;kWh;0
+296;3;21918;U16;;Partial residual positive active Energy : rEa+_21918;;1;0;Wh 10⁻¹;0
+297;3;21919;U32;;Partial negative active Energy : Ea-_21919;;1;0;kWh;0
+298;3;21921;U16;;Partial residual negative active Energy : rEa-_21921;;1;0;Wh 10⁻¹;0
+299;3;21922;U32;;Partial positive reactive Energy : Er+_21922;;1;0;varh 10³;0
+300;3;21924;U16;;Partial residual positive reactive Energy : rEr+_21924;;1;0;varh 10⁻¹;0
+301;3;21925;U32;;Partial negative reactive Energy : Er-_21925;;1;0;varh 10³;0
+302;3;21927;U16;;Partial residual negative reactive Energy : rEr-_21927;;1;0;varh 10⁻¹;0
+303;3;21928;U32;;Partial Apparent Energy : Eap_21928;;1;0;kVAh;0
+304;3;21930;U16;;Partial residual apparent Energy : rEap_21930;;1;0;VAh 10⁻¹;0
+305;3;21933;U32;;Last Partial positive active Energy : Ea+_21933;;1;0;kWh;0
+306;3;21935;U16;;Last Partial residual positive active Energy : rEa+_21935;;1;0;Wh 10⁻¹;0
+307;3;21936;U32;;Last Partial negative active Energy : Ea-_21936;;1;0;kWh;0
+308;3;21938;U16;;Last Partial residual negative active Energy : rEa-_21938;;1;0;Wh 10⁻¹;0
+309;3;21939;U32;;Last Partial positive reactive Energy : Er+_21939;;1;0;varh 10³;0
+310;3;21941;U16;;Last Partial residual positive reactive Energy : rEr+_21941;;1;0;varh 10⁻¹;0
+311;3;21942;U32;;Last Partial negative reactive Energy : Er-_21942;;1;0;varh 10³;0
+312;3;21944;U16;;Last Partial residual negative reactive Energy : rEr-_21944;;1;0;varh 10⁻¹;0
+313;3;21945;U32;;Last Partial Apparent Energy : Eap_21945;;1;0;kVAh;0
+314;3;21947;U16;;Last Partial residual apparent Energy : rEap_21947;;1;0;VAh 10⁻¹;0
+315;3;22528;U16;;Load status0 : Disabled1 : Enabled_22528;;1;0;;0
+316;3;22531;U16;;Integration time_22531;;1;0;s / 5;0
+317;3;22538;U32;;Frequency_22538;;1;0;mHz;0
+318;3;22540;U32;;Ph-N Voltage : V1_22540;;1;0;V 10⁻²;0
+319;3;22542;U32;;Ph-N Voltage : V2_22542;;1;0;V 10⁻²;0
+320;3;22544;U32;;Ph-N Voltage : V3_22544;;1;0;V 10⁻²;0
+321;3;22548;U32;;Ph-Ph Voltage : U12_22548;;1;0;V 10⁻²;0
+322;3;22550;U32;;Ph-Ph Voltage : U23_22550;;1;0;V 10⁻²;0
+323;3;22552;U32;;Ph-Ph Voltage : U31_22552;;1;0;V 10⁻²;0
+324;3;22554;U32;;Current : I1_22554;;1;0;mA;0
+325;3;22556;U32;;Current : I2_22556;;1;0;mA;0
+326;3;22558;U32;;Current : I3_22558;;1;0;mA;0
+327;3;22560;U32;;Current : In_22560;;1;0;mA;0
+328;3;22570;U32;;Snom_22570;;1;0;VA;0
+329;3;22572;I32;;Total active power_22572;;1;0;W;0
+330;3;22574;I32;;Total reactive power_22574;;1;0;var;0
+331;3;22576;I32;;Total lagging reactive power_22576;;1;0;var;0
+332;3;22578;I32;;Total leading reactive power_22578;;1;0;var;0
+333;3;22580;U32;;Total apparent power_22580;;1;0;VA;0
+334;3;22582;I16;;Total power factor_22582;;1;0;'- / 1000;0
+335;3;22583;U16;;Total Power factor type :0 : undefined1 : leading2 : la_22583;;1;0;;0
+336;3;22784;U16;;Load status0 : Disabled1 : Enabled_22784;;1;0;;0
+337;3;22787;U16;;Integration time_22787;;1;0;s / 5;0
+338;3;22788;U32;;Ph-N voltage: V1h1_22788;;1;0;V 10⁻²;0
+339;3;22790;U32;;Ph-N voltage: V2h1_22790;;1;0;V 10⁻²;0
+340;3;22792;U32;;Ph-N voltage: V3h1_22792;;1;0;V 10⁻²;0
+341;3;22794;U32;;Ph-N voltage: Vnh1_22794;;1;0;V 10⁻²;0
+342;3;22796;I16;;Ph-N voltage phase: phV1h1_22796;;1;0;° 10⁻¹;0
+343;3;22797;I16;;Ph-N voltage phase: phV2h1_22797;;1;0;° 10⁻¹;0
+344;3;22798;I16;;Ph-N voltage phase: phV3h1_22798;;1;0;° 10⁻¹;0
+345;3;22799;I16;;Ph-N voltage phase: phVnh1_22799;;1;0;° 10⁻¹;0
+346;3;22800;U32;;Ph-Ph voltage: U12h1_22800;;1;0;V 10⁻²;0
+347;3;22802;U32;;Ph-Ph voltage: U23h1_22802;;1;0;V 10⁻²;0
+348;3;22804;U32;;Ph-Ph voltage: U31h1_22804;;1;0;V 10⁻²;0
+349;3;22806;I16;;Ph-Ph voltage phase: phU12h1_22806;;1;0;° 10⁻¹;0
+350;3;22807;I16;;Ph-Ph voltage phase: phU23h1_22807;;1;0;° 10⁻¹;0
+351;3;22808;I16;;Ph-Ph voltage phase: phU31h1_22808;;1;0;° 10⁻¹;0
+352;3;22809;U32;;Current: I1h1_22809;;1;0;mA;0
+353;3;22811;U32;;Current: I2h1_22811;;1;0;mA;0
+354;3;22813;U32;;Current: I3h1_22813;;1;0;mA;0
+355;3;22815;U32;;Current: Inh1_22815;;1;0;mA;0
+356;3;22817;I16;;Current phase: phI1h1_22817;;1;0;° 10⁻¹;0
+357;3;22818;I16;;Current phase: phI2h1_22818;;1;0;° 10⁻¹;0
+358;3;22819;I16;;Current phase: phI3h1_22819;;1;0;° 10⁻¹;0
+359;3;22820;I16;;Current phase: phInh1_22820;;1;0;° 10⁻¹;0
+360;3;22821;I16;;phi current voltage: phiI1h1V1h1_22821;;1;0;° 10⁻¹;0
+361;3;22822;I16;;phi current voltage: phiI2h1V2h1_22822;;1;0;° 10⁻¹;0
+362;3;22823;I16;;phi current voltage: phiI3h1V3h1_22823;;1;0;° 10⁻¹;0
+363;3;22824;I16;;phi current voltage: phiInh1Vnh1_22824;;1;0;° 10⁻¹;0
+364;3;23936;U16;;Load status :0 : Disabled1 : Enabled_23936;;1;0;;0
+365;3;23937;U32;;Total Positive active Energy : Ea+_23937;;1;0;kWh;0
+366;3;23939;U16;;Total Residual positive active Energy : rEa+_23939;;1;0;Wh 10⁻¹;0
+367;3;23940;U32;;Total Negative active Energy : Ea-_23940;;1;0;kWh;0
+368;3;23942;U16;;Total Residual negative active Energy : rEa-_23942;;1;0;Wh 10⁻¹;0
+369;3;23943;U32;;Total Positive reactive Energy : Er+_23943;;1;0;varh 10³;0
+370;3;23945;U16;;Total Residual positive reactive Energy : rEr+_23945;;1;0;varh 10⁻¹;0
+371;3;23946;U32;;Total Negative reactive Energy : Er-_23946;;1;0;varh 10³;0
+372;3;23948;U16;;Total Residual negative reactive Energy : rEr-_23948;;1;0;varh 10⁻¹;0
+373;3;23949;U32;;Total Apparent Energy : Eap_23949;;1;0;kVAh;0
+374;3;23951;U16;;Total Residual apparent Energy : rEap_23951;;1;0;VAh 10⁻¹;0
+375;3;23952;U32;;Total positive lagging reactive Energy : Er+ (lagging)_23952;;1;0;varh 10³;0
+376;3;23954;U16;;Total residual positive lagging reactive Energy : rEr+ _23954;;1;0;varh 10⁻¹;0
+377;3;23955;U32;;Total negative lagging reactive Energy : Er- (lagging)_23955;;1;0;varh 10³;0
+378;3;23957;U16;;Total residual negative lagging reactive Energy : rEr- _23957;;1;0;varh 10⁻¹;0
+379;3;23958;U32;;Total positive leading reactive Energy : Er+ (leading)_23958;;1;0;varh 10³;0
+380;3;23960;U16;;Total residual positive leading reactive Energy : rEr+ _23960;;1;0;varh 10⁻¹;0
+381;3;23961;U32;;Total negative leading reactive Energy : Er- (leading)_23961;;1;0;varh 10³;0
+382;3;23963;U16;;Total residual negative leading reactive Energy : rEr- _23963;;1;0;varh 10⁻¹;0
+383;3;23964;U32;;Partial positive active Energy : Ea+_23964;;1;0;kWh;0
+384;3;23966;U16;;Partial residual positive active Energy : rEa+_23966;;1;0;Wh 10⁻¹;0
+385;3;23967;U32;;Partial negative active Energy : Ea-_23967;;1;0;kWh;0
+386;3;23969;U16;;Partial residual negative active Energy : rEa-_23969;;1;0;Wh 10⁻¹;0
+387;3;23970;U32;;Partial positive reactive Energy : Er+_23970;;1;0;varh 10³;0
+388;3;23972;U16;;Partial residual positive reactive Energy : rEr+_23972;;1;0;varh 10⁻¹;0
+389;3;23973;U32;;Partial negative reactive Energy : Er-_23973;;1;0;varh 10³;0
+390;3;23975;U16;;Partial residual negative reactive Energy : rEr-_23975;;1;0;varh 10⁻¹;0
+391;3;23976;U32;;Partial Apparent Energy : Eap_23976;;1;0;kVAh;0
+392;3;23978;U16;;Partial residual apparent Energy : rEap_23978;;1;0;VAh 10⁻¹;0
+393;3;23981;U32;;Last Partial positive active Energy : Ea+_23981;;1;0;kWh;0
+394;3;23983;U16;;Last Partial residual positive active Energy : rEa+_23983;;1;0;Wh 10⁻¹;0
+395;3;23984;U32;;Last Partial negative active Energy : Ea-_23984;;1;0;kWh;0
+396;3;23986;U16;;Last Partial residual negative active Energy : rEa-_23986;;1;0;Wh 10⁻¹;0
+397;3;23987;U32;;Last Partial positive reactive Energy : Er+_23987;;1;0;varh 10³;0
+398;3;23989;U16;;Last Partial residual positive reactive Energy : rEr+_23989;;1;0;varh 10⁻¹;0
+399;3;23990;U32;;Last Partial negative reactive Energy : Er-_23990;;1;0;varh 10³;0
+400;3;23992;U16;;Last Partial residual negative reactive Energy : rEr-_23992;;1;0;varh 10⁻¹;0
+401;3;23993;U32;;Last Partial Apparent Energy : Eap_23993;;1;0;kVAh;0
+402;3;23995;U16;;Last Partial residual apparent Energy : rEap_23995;;1;0;VAh 10⁻¹;0
+403;3;37888;U16;;Ack ID;;1;0;;0
+404;3;37889;U16;;Status :0 : Inactive1 : Active2 : Finished3 : FinishedAndAck;;1;0;;0
+405;3;37890;U16;;Alarm cause :0 : Cause Unknown15 : Equality16 : Non-equality;;1;0;;0
+406;3;37891;U16;;Criticality :0 : Information1 : Not critical2 : Critical;;1;0;;0
+407;3;37894;U32;;Duration;;1;0;;0
+408;3;37896;U32;;Boolean variable (ServiceID)0 : Input 11 : Input 2255 : Not used;;1;0;;0
+409;3;37898;U16;;Boolean variable (Instance index);;1;0;s / 2;0
+410;3;37899;U16;;Startup delay;;1;0;s / 2;0
+411;3;37900;U16;;Dropout delay;;1;0;s / 2;0
+412;3;37901;I64;;Operand value achieved;;1;0;s / 2;0
+413;3;37912;U16;;Ack ID_37912;;1;0;;0
+414;3;37913;U16;;Status :0 : Inactive1 : Active2 : Finished3 : FinishedA_37913;;1;0;;0
+415;3;37914;U16;;Alarm cause :0 : Cause Unknown15 : Equality16 : Non-equ_37914;;1;0;;0
+416;3;37915;U16;;Criticality :0 : Information1 : Not critical2 : Critica_37915;;1;0;;0
+417;3;37918;U32;;Duration_37918;;1;0;;0
+418;3;37920;U32;;Boolean variable (ServiceID)0 : Input 11 : Input 2255 :_37920;;1;0;;0
+419;3;37922;U16;;Boolean variable (Instance index)_37922;;1;0;s / 2;0
+420;3;37923;U16;;Startup delay_37923;;1;0;s / 2;0
+421;3;37924;U16;;Dropout delay_37924;;1;0;s / 2;0
+422;3;37925;I64;;Operand value achieved_37925;;1;0;s / 2;0
+423;3;37936;U16;;Ack ID_37936;;1;0;;0
+424;3;37937;U16;;Status :0 : Inactive1 : Active2 : Finished3 : FinishedA_37937;;1;0;;0
+425;3;37938;U16;;Alarm cause :0 : Cause Unknown15 : Equality16 : Non-equ_37938;;1;0;;0
+426;3;37939;U16;;Criticality :0 : Information1 : Not critical2 : Critica_37939;;1;0;;0
+427;3;37942;U32;;Duration_37942;;1;0;;0
+428;3;37944;U32;;Boolean variable (ServiceID)0 : Input 11 : Input 2255 :_37944;;1;0;;0
+429;3;37946;U16;;Boolean variable (Instance index)_37946;;1;0;s / 2;0
+430;3;37947;U16;;Startup delay_37947;;1;0;s / 2;0
+431;3;37948;U16;;Dropout delay_37948;;1;0;s / 2;0
+432;3;37949;I64;;Operand value achieved_37949;;1;0;s / 2;0
+433;3;37960;U16;;Ack ID_37960;;1;0;;0
+434;3;37961;U16;;Status :0 : Inactive1 : Active2 : Finished3 : FinishedA_37961;;1;0;;0
+435;3;37962;U16;;Alarm cause :0 : Cause Unknown15 : Equality16 : Non-equ_37962;;1;0;;0
+436;3;37963;U16;;Criticality :0 : Information1 : Not critical2 : Critica_37963;;1;0;;0
+437;3;37966;U32;;Duration_37966;;1;0;;0
+438;3;37968;U32;;Boolean variable (ServiceID)0 : Input 11 : Input 2255 :_37968;;1;0;;0
+439;3;37970;U16;;Boolean variable (Instance index)_37970;;1;0;s / 2;0
+440;3;37971;U16;;Startup delay_37971;;1;0;s / 2;0
+441;3;37972;U16;;Dropout delay_37972;;1;0;s / 2;0
+442;3;37973;I64;;Operand value achieved_37973;;1;0;s / 2;0
+443;3;37984;U16;;Ack ID_37984;;1;0;;0
+444;3;37985;U16;;Status :0 : Inactive1 : Active2 : Finished3 : FinishedA_37985;;1;0;;0
+445;3;37986;U16;;Alarm cause :0 : Cause Unknown15 : Equality16 : Non-equ_37986;;1;0;;0
+446;3;37987;U16;;Criticality :0 : Information1 : Not critical2 : Critica_37987;;1;0;;0
+447;3;37990;U32;;Duration_37990;;1;0;;0
+448;3;37992;U32;;Boolean variable (ServiceID)0 : Input 11 : Input 2255 :_37992;;1;0;;0
+449;3;37994;U16;;Boolean variable (Instance index)_37994;;1;0;s / 2;0
+450;3;37995;U16;;Startup delay_37995;;1;0;s / 2;0
+451;3;37996;U16;;Dropout delay_37996;;1;0;s / 2;0
+452;3;37997;I64;;Operand value achieved_37997;;1;0;s / 2;0
+453;3;38008;U16;;Ack ID_38008;;1;0;;0
+454;3;38009;U16;;Status :0 : Inactive1 : Active2 : Finished3 : FinishedA_38009;;1;0;;0
+455;3;38010;U16;;Alarm cause :0 : Cause Unknown15 : Equality16 : Non-equ_38010;;1;0;;0
+456;3;38011;U16;;Criticality :0 : Information1 : Not critical2 : Critica_38011;;1;0;;0
+457;3;38014;U32;;Duration_38014;;1;0;;0
+458;3;38016;U32;;Boolean variable (ServiceID)0 : Input 11 : Input 2255 :_38016;;1;0;;0
+459;3;38018;U16;;Boolean variable (Instance index)_38018;;1;0;s / 2;0
+460;3;38019;U16;;Startup delay_38019;;1;0;s / 2;0
+461;3;38020;U16;;Dropout delay_38020;;1;0;s / 2;0
+462;3;38021;I64;;Operand value achieved_38021;;1;0;s / 2;0
+463;3;38496;U16;;Ack ID_38496;;1;0;;0
+464;3;38497;U16;;Status :0 : Inactive1 : Active2 : Finished3 : FinishedA_38497;;1;0;;0
+465;3;38498;U16;;Alarm Type0 : None1 : Net rotation2 : V/I association3 : CT disc;;1;0;;0
+466;3;38499;U16;;Alarm cause :0 : Cause Unknown12 : System Active;;1;0;;0
+467;3;38500;U16;;Criticality :0 : Information1 : Not critical2 : Critica_38500;;1;0;;0
+468;3;38503;U32;;Duration_38503;;1;0;;0
+469;3;38505;U16;;Startup delay_38505;;1;0;s / 2;0
+470;3;38506;U16;;Dropout delay_38506;;1;0;s / 2;0
+471;3;38509;U16;;SpeData 5 (Line I or MID event type);;1;0;;0
+472;3;38520;U16;;Ack ID_38520;;1;0;;0
+473;3;38521;U16;;Status :0 : Inactive1 : Active2 : Finished3 : FinishedA_38521;;1;0;;0
+474;3;38522;U16;;Alarm Type0 : None1 : Net rotation2 : V/I association3 _38522;;1;0;;0
+475;3;38523;U16;;Alarm cause :0 : Cause Unknown12 : System Active_38523;;1;0;;0
+476;3;38524;U16;;Criticality :0 : Information1 : Not critical2 : Critica_38524;;1;0;;0
+477;3;38527;U32;;Duration_38527;;1;0;;0
+478;3;38529;U16;;Startup delay_38529;;1;0;s / 2;0
+479;3;38530;U16;;Dropout delay_38530;;1;0;s / 2;0
+480;3;38533;U16;;SpeData 5 (Line I or MID event type)_38533;;1;0;;0
+481;3;38544;U16;;Ack ID_38544;;1;0;;0
+482;3;38545;U16;;Status :0 : Inactive1 : Active2 : Finished3 : FinishedA_38545;;1;0;;0
+483;3;38546;U16;;Alarm Type0 : None1 : Net rotation2 : V/I association3 _38546;;1;0;;0
+484;3;38547;U16;;Alarm cause :0 : Cause Unknown12 : System Active_38547;;1;0;;0
+485;3;38548;U16;;Criticality :0 : Information1 : Not critical2 : Critica_38548;;1;0;;0
+486;3;38551;U32;;Duration_38551;;1;0;;0
+487;3;38553;U16;;Startup delay_38553;;1;0;s / 2;0
+488;3;38554;U16;;Dropout delay_38554;;1;0;s / 2;0
+489;3;38557;U16;;SpeData 5 (Line I or MID event type)_38557;;1;0;;0
+490;3;38568;U16;;Ack ID_38568;;1;0;;0
+491;3;38569;U16;;Status :0 : Inactive1 : Active2 : Finished3 : FinishedA_38569;;1;0;;0
+492;3;38570;U16;;Alarm Type0 : None1 : Net rotation2 : V/I association3 _38570;;1;0;;0
+493;3;38571;U16;;Alarm cause :0 : Cause Unknown12 : System Active_38571;;1;0;;0
+494;3;38572;U16;;Criticality :0 : Information1 : Not critical2 : Critica_38572;;1;0;;0
+495;3;38575;U32;;Duration_38575;;1;0;;0
+496;3;38577;U16;;Startup delay_38577;;1;0;s / 2;0
+497;3;38578;U16;;Dropout delay_38578;;1;0;s / 2;0
+498;3;38581;U16;;SpeData 5 (Line I or MID event type)_38581;;1;0;;0
+499;3;39632;U16;;Start record number (0 to 65534) or 65535 for last reco_39632;;1;0;;0
+500;3;39648;U16;;Next record number_39648;;1;0;;0
+501;3;39649;U16;;Items count (max 7 per request);;1;0;;0
+502;3;39650;U16;;Item size (words)_39650;;1;0;;0
+503;3;39651;U16;;Alarm cause0 : Cause Unknown1 : Analog. High Th. Single2 : Analo;;1;0;;0
+504;3;39652;U16;;Criticality :0 : Information1 : Not Critical2 : Critical;;1;0;;0
+505;3;39655;U32;;Duration_39655;;1;0;;0
+506;3;39657;U32;;Specific data 1 (depend on alarm type);;1;0;;0
+507;3;39659;U16;;Specific data 2 (depend on alarm type);;1;0;;0
+508;3;39660;U16;;Specific data 3 (depend on alarm type);;1;0;;0
+509;3;39661;U16;;Specific data 4 (depend on alarm type);;1;0;;0
+510;3;39662;U16;;Specific data 5 (depend on alarm type);;1;0;;0
+511;3;39663;U16;;Specific data 6 (depend on alarm type);;1;0;;0
+512;3;39664;I64;;Specific data 7 (depend on alarm type);;1;0;;0
+513;3;39668;I64;;Specific data 8 (depend on alarm type);;1;0;;0
+514;3;40448;U16;;Monitoring status0 : Disabled1 : Enabled;;1;0;;0
+515;3;40449;U16;;Type0 : None1 : Breaker2 : Differential breaker3 : Switch4 : Swi;;1;0;;0
+516;3;40450;U16;;Position0 : Open1 : Closed2 : Unknown;;1;0;;0
+517;3;40451;U16;;Trip state0 : No trip1 : Trip2 : Unknown;;1;0;;0
+518;3;40453;U16;;Position Pole 10 : Open1 : Closed2 : Unknown3 : Not Available;;1;0;;0
+519;3;40454;U16;;Position Pole 20 : Open1 : Closed2 : Unknown3 : Not Available;;1;0;;0
+520;3;40455;U16;;Position Pole 30 : Open1 : Closed2 : Unknown3 : Not Available;;1;0;;0
+521;3;40457;U16;;Trip counter;;1;0;;0
+522;3;40460;U16;;Operation counter (I <= 5% In);;1;0;;0
+523;3;40461;U16;;Operation counter (5% In < I <= 100% In);;1;0;;0
+524;3;40462;U16;;Operation counter (I > 100% In);;1;0;;0
+525;3;40463;U16;;Total operation counter;;1;0;;0
+526;3;40464;U16;;On fault0 : No1 : Fault detected;;1;0;;0
+527;3;40472;U16;;Monitoring status0 : Disabled1 : Enabled_40472;;1;0;;0
+528;3;40473;U16;;Type0 : None1 : Breaker2 : Differential breaker3 : Swit_40473;;1;0;;0
+529;3;40474;U16;;Position0 : Open1 : Closed2 : Unknown_40474;;1;0;;0
+530;3;40475;U16;;Trip state0 : No trip1 : Trip2 : Unknown_40475;;1;0;;0
+531;3;40477;U16;;Position Pole 10 : Open1 : Closed2 : Unknown3 : Not Ava_40477;;1;0;;0
+532;3;40478;U16;;Position Pole 20 : Open1 : Closed2 : Unknown3 : Not Ava_40478;;1;0;;0
+533;3;40479;U16;;Position Pole 30 : Open1 : Closed2 : Unknown3 : Not Ava_40479;;1;0;;0
+534;3;40481;U16;;Trip counter_40481;;1;0;;0
+535;3;40484;U16;;Operation counter (I <= 5% In)_40484;;1;0;;0
+536;3;40485;U16;;Operation counter (5% In < I <= 100% In)_40485;;1;0;;0
+537;3;40486;U16;;Operation counter (I > 100% In)_40486;;1;0;;0
+538;3;40487;U16;;Total operation counter_40487;;1;0;;0
+539;3;40488;U16;;On fault0 : No1 : Fault detected_40488;;1;0;;0
+540;3;40496;U16;;Monitoring status0 : Disabled1 : Enabled_40496;;1;0;;0
+541;3;40497;U16;;Type0 : None1 : Breaker2 : Differential breaker3 : Swit_40497;;1;0;;0
+542;3;40498;U16;;Position0 : Open1 : Closed2 : Unknown_40498;;1;0;;0
+543;3;40499;U16;;Trip state0 : No trip1 : Trip2 : Unknown_40499;;1;0;;0
+544;3;40501;U16;;Position Pole 10 : Open1 : Closed2 : Unknown3 : Not Ava_40501;;1;0;;0
+545;3;40502;U16;;Position Pole 20 : Open1 : Closed2 : Unknown3 : Not Ava_40502;;1;0;;0
+546;3;40503;U16;;Position Pole 30 : Open1 : Closed2 : Unknown3 : Not Ava_40503;;1;0;;0
+547;3;40505;U16;;Trip counter_40505;;1;0;;0
+548;3;40508;U16;;Operation counter (I <= 5% In)_40508;;1;0;;0
+549;3;40509;U16;;Operation counter (5% In < I <= 100% In)_40509;;1;0;;0
+550;3;40510;U16;;Operation counter (I > 100% In)_40510;;1;0;;0
+551;3;40511;U16;;Total operation counter_40511;;1;0;;0
+552;3;40512;U16;;On fault0 : No1 : Fault detected_40512;;1;0;;0
+553;3;50004;U16;;Product order ID (Countis:100, Protection:200, Atys:300, Diris:4;;1;0;;0
+554;3;50005;U16;;Product ID (EX: 1000 ATS3);;1;0;;0
+555;3;50006;U16;;MODBUS Table Version;;1;0;;0
+556;3;50007;U16;;Product software version (EX: 100 Version 1.00);;1;0;;0
+557;3;50008;U16;;Serial_AA_SS;;1;0;;0
+558;3;50009;U16;;Serial_SST_L;;1;0;;0
+559;3;50010;U16;;Serial_order;;1;0;;0
+560;3;50011;U32;;Serial_Reserve;;1;0;;0
+561;3;50013;U64;;"See ""Code table"" tab for more details";;1;0;;0
+562;3;50017;U16;;Customization data loaded (True/False);;1;0;;0
+563;3;50018;U16;;Product version (Major);;1;0;;0
+564;3;50019;U16;;Product version (Minor);;1;0;;0
+565;3;50020;U16;;Product version (Revision);;1;0;;0
+566;3;50021;U16;;Product version (Build);;1;0;;0
+567;3;50025;U16;;Software technical base version (Major);;1;0;;0
+568;3;50026;U16;;Software technical base version (Minor);;1;0;;0
+569;3;50027;U16;;Software technical base version (Revision);;1;0;;0
+570;3;50028;U16;;Customization version (Major);;1;0;;0
+571;3;50029;U16;;Customization version (Minor);;1;0;;0
+572;3;50066;U16;;Ressource version (Build 2);;1;0;;0
+573;3;50067;U32;;Net ID;;1;0;;0
+574;3;50256;U32;;Firmware identifier (CRC32);;1;0;;0
+575;3;50258;U16;;Configuration change counter;;1;0;;0
+576;3;50514;U32;;Phase to Phase Voltage: U12;;1;0;V 10⁻²;0
+577;3;50516;U32;;Phase to Phase Voltage: U23;;1;0;V 10⁻²;0
+578;3;50518;U32;;Phase to Phase Voltage: U31;;1;0;V 10⁻²;0
+579;3;50520;U32;;Simple voltage : V1;;1;0;V 10⁻²;0
+580;3;50522;U32;;Simple voltage : V2;;1;0;V 10⁻²;0
+581;3;50524;U32;;Simple voltage : V3;;1;0;V 10⁻²;0
+582;3;50526;U32;;Frequency : F;;1;0;Hz 10⁻²;0
+583;3;50528;U32;;Current : I1_50528;;1;0;mA;0
+584;3;50530;U32;;Current : I2_50530;;1;0;mA;0
+585;3;50532;U32;;Current : I3_50532;;1;0;mA;0
+586;3;50534;U32;;Neutral Current : In;;1;0;mA;0
+587;3;50536;I32;;∑ Active Power +/- : P;;1;0;W 10;0
+588;3;50538;I32;;∑ Reactive Power +/- : Q;;1;0;var 10;0
+589;3;50540;U32;;∑ Apparent Power : S;;1;0;VA 10;0
+590;3;50770;U32;;Total Positive Active Energy (no resetable) : Ea+;;1;0;kWh;0
+591;3;50772;U32;;Total Positive Reactive Energy (no resetable) : Er +;;1;0;varh 10³;0
+592;3;50774;U32;;Total Apparent Energy (no resetable) : Eap;;1;0;kVAh;0
+593;3;50776;U32;;Total Negative Active Energy (no resetable) : Ea-;;1;0;kWh;0
+594;3;50778;U32;;Total Negative Reactive Energy (no resetable) : Er -;;1;0;varh 10³;0
+595;3;50780;U32;;Partial Positive Active Energy: Ea+;;1;0;kWh;0
+596;3;50782;U32;;Partial Positive Reactive Energy: Er +;;1;0;varh 10³;0
+597;3;50784;U32;;Partial Apparent Energy : Eap_50784;;1;0;kVAh;0
+598;3;50786;U32;;Partial Negative Active Energy : Ea-;;1;0;kWh;0
+599;3;50788;U32;;Partial Negative Reactive Energy : Er -;;1;0;varh 10³;0
+600;3;57600;U16;;Day;;1;0;;0
+601;3;57601;U16;;Month;;1;0;;0
+602;3;57602;U16;;Year;;1;0;;0
+603;3;57603;U16;;Hour;;1;0;;0
+604;3;57604;U16;;Minute;;1;0;;0
+605;3;57605;U16;;Second;;1;0;;0

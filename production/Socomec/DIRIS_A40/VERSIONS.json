@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Socomec",
+  "range": "DIRIS_A40",
+  "updated_at": "2026-12-23T05:39:06+00:00",
+  "sources": [
+    {
+      "filename": "DIRIS-A-40_COMMUNICATION-TABLE_2019-03_CMT_EN.html",
+      "size_bytes": 1242244,
+      "sha256": "b4611aa8378664d366540753988ae8ba6cd180557d3af0eb7c9303450e8e24ca"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Socomec_DIRIS_A40_Generic.csv": {
+      "file": "WebdynSunPM/MET_Socomec_DIRIS_A40_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e98ec6e159935d46c1b4ce5accd75ec3f0921865ffe19828c9c027c0b4f5c4ce",
+      "size_bytes": 159841,
+      "register_count": 2720,
+      "updated_at": "2026-12-23T05:39:06+00:00",
+      "sources": [
+        "DIRIS-A-40_COMMUNICATION-TABLE_2019-03_CMT_EN.html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e98ec6e159935d46c1b4ce5accd75ec3f0921865ffe19828c9c027c0b4f5c4ce",
+          "size_bytes": 159841,
+          "register_count": 2720,
+          "updated_at": "2026-12-23T05:39:06+00:00",
+          "sources": [
+            "DIRIS-A-40_COMMUNICATION-TABLE_2019-03_CMT_EN.html"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Socomec_DIRIS_A40_Generic.ini": {
+      "file": "WebdynSun/MET_Socomec_DIRIS_A40_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4ebb7c1cb492e09bcbff8114bfb7d38eb65e2e137c84ce3a7c135437fdf216a2",
+      "size_bytes": 167066,
+      "register_count": 2579,
+      "updated_at": "2026-12-23T05:39:06+00:00",
+      "sources": [
+        "DIRIS-A-40_COMMUNICATION-TABLE_2019-03_CMT_EN.html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4ebb7c1cb492e09bcbff8114bfb7d38eb65e2e137c84ce3a7c135437fdf216a2",
+          "size_bytes": 167066,
+          "register_count": 2579,
+          "updated_at": "2026-12-23T05:39:06+00:00",
+          "sources": [
+            "DIRIS-A-40_COMMUNICATION-TABLE_2019-03_CMT_EN.html"
+          ]
+        }
+      ]
+    }
+  }
+}

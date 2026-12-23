@@ -15,10 +15,10 @@ Ce fichier recense toutes les documentations officielles archivées sous [`sourc
 
 | ID Source | Document source officiel | Rôle | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
 |---|---|:---:|:---:|---:|:---:|---|
-| `SRC-PHO-001` | [Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf](./Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf) | `datasheet_reference` | `PDF` | 3020.4 KiB | `ce5a4445617485a6...` | [`MET_PhoenixContact_EEM-MA600_Generic.csv`](../../production/PhoenixContact/EEM-MA600/WebdynSunPM/MET_PhoenixContact_EEM-MA600_Generic.csv) ([`.ini`](../../production/PhoenixContact/EEM-MA600/WebdynSun/MET_PhoenixContact_EEM-MA600_Generic.ini)) |
+| `SRC-PHO-001` | [Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf](./Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf) | `datasheet_reference` | `PDF` | 3020.4 KiB | `ce5a4445617485a6...` | [`MET_PhoenixContact_EEM_EM375_Generic.csv`](../../production/PhoenixContact/EEM_EM375/WebdynSunPM/MET_PhoenixContact_EEM_EM375_Generic.csv) ([`.ini`](../../production/PhoenixContact/EEM_EM375/WebdynSun/MET_PhoenixContact_EEM_EM375_Generic.ini)) |
 
 ## 2. Index inverse : Fichier de définition → Source officielle
 
 | Fichier de définition | Source officielle utilisée |
 |---|---|
-| [`MET_PhoenixContact_EEM-MA600_Generic.csv`](../../production/PhoenixContact/EEM-MA600/WebdynSunPM/MET_PhoenixContact_EEM-MA600_Generic.csv) | [Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf](./Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf) |
+| [`MET_PhoenixContact_EEM_EM375_Generic.csv`](../../production/PhoenixContact/EEM_EM375/WebdynSunPM/MET_PhoenixContact_EEM_EM375_Generic.csv) | [Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf](./Phoenix-Contact-EEM-EM375-Energy-Meters-With-MID-Approval-User-Manual.pdf) |

@@ -3,8 +3,8 @@
 Répertoire de traçabilité reliant chaque fichier de définition certifié sous [`production/CarloGavazzi/`](./) à sa documentation constructeur officielle archivée.
 
 - **Équipementier** : `CarloGavazzi`
-- **Gammes / modèles** : `10`
-- **Définitions WebdynSunPM (`.csv`)** : `10`
+- **Gammes / modèles** : `11`
+- **Définitions WebdynSunPM (`.csv`)** : `11`
 - **Matrice globale** : [`production/SOURCES.md`](../SOURCES.md) · [`production/CATALOG.json`](../CATALOG.json)
 - **Archive des sources** : [`sources/CarloGavazzi/README_DOC.md`](../../sources/CarloGavazzi/README_DOC.md)
 
@@ -22,3 +22,4 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 | **EM530_EM540** | `MET` | `0` | [`MET_CarloGavazzi_EM530_EM540_Generic.csv`](./EM530_EM540/WebdynSunPM/MET_CarloGavazzi_EM530_EM540_Generic.csv) | [`MET_CarloGavazzi_EM530_EM540_Generic.ini`](./EM530_EM540/WebdynSun/MET_CarloGavazzi_EM530_EM540_Generic.ini) | [EM530_EM540_Modbus_Communication_Protocol.pdf](../../sources/CarloGavazzi/EM530_EM540_Modbus_Communication_Protocol.pdf) | `a8e58408f143...` | Archive locale vérifiée |
 | **WM15** | `MET` | `0` | [`MET_CarloGavazzi_WM15_Generic.csv`](./WM15/WebdynSunPM/MET_CarloGavazzi_WM15_Generic.csv) | [`MET_CarloGavazzi_WM15_Generic.ini`](./WM15/WebdynSun/MET_CarloGavazzi_WM15_Generic.ini) | [WM15-modbus_registers-V1-1-20192510.pdf](../../sources/CarloGavazzi/WM15-modbus_registers-V1-1-20192510.pdf) | `838c15f69920...` | Archive locale vérifiée |
 | **WM20** | `MET` | `0` | [`MET_CarloGavazzi_WM20_Generic.csv`](./WM20/WebdynSunPM/MET_CarloGavazzi_WM20_Generic.csv) | [`MET_CarloGavazzi_WM20_Generic.ini`](./WM20/WebdynSun/MET_CarloGavazzi_WM20_Generic.ini) | [WM20-modbus_registers.pdf](../../sources/CarloGavazzi/WM20-modbus_registers.pdf) | `9a84d1cffe7f...` | Archive locale vérifiée |
+| **WM50** | `MET` | `0` | [`MET_CarloGavazzi_WM50_Generic.csv`](./WM50/WebdynSunPM/MET_CarloGavazzi_WM50_Generic.csv) | [`MET_CarloGavazzi_WM50_Generic.ini`](./WM50/WebdynSun/MET_CarloGavazzi_WM50_Generic.ini) | [wm50_modbus_registers.pdf](../../sources/CarloGavazzi/wm50_modbus_registers.pdf) | `33bf99cec4b5...` | Archive locale vérifiée |

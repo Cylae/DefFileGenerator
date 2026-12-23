@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Socomec",
+  "range": "DIRIS_Digiware_U31DC",
+  "updated_at": "2026-12-23T05:39:06+00:00",
+  "sources": [
+    {
+      "filename": "DIRIS-DIGIWARE-U-31DC---VOLTAGE-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-01_CMT_EN_0 (2).html",
+      "size_bytes": 53977,
+      "sha256": "6916a1eb1818136bc5a7ed442945770314b601e21fc607767141dd7b6706b8ac"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv": {
+      "file": "WebdynSunPM/MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "cc68cc563c863f5accd170c47586e3aabaffa03d676edaf24c03c3547f0c8c44",
+      "size_bytes": 3454,
+      "register_count": 65,
+      "updated_at": "2026-12-23T05:39:06+00:00",
+      "sources": [
+        "DIRIS-DIGIWARE-U-31DC---VOLTAGE-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-01_CMT_EN_0 (2).html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "cc68cc563c863f5accd170c47586e3aabaffa03d676edaf24c03c3547f0c8c44",
+          "size_bytes": 3454,
+          "register_count": 65,
+          "updated_at": "2026-12-23T05:39:06+00:00",
+          "sources": [
+            "DIRIS-DIGIWARE-U-31DC---VOLTAGE-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-01_CMT_EN_0 (2).html"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Socomec_DIRIS_Digiware_U31DC_Generic.ini": {
+      "file": "WebdynSun/MET_Socomec_DIRIS_Digiware_U31DC_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1f499390f46417e93d48a18c12fe695ac9c5213371d87029159606064d96e655",
+      "size_bytes": 4345,
+      "register_count": 64,
+      "updated_at": "2026-12-23T05:39:06+00:00",
+      "sources": [
+        "DIRIS-DIGIWARE-U-31DC---VOLTAGE-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-01_CMT_EN_0 (2).html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1f499390f46417e93d48a18c12fe695ac9c5213371d87029159606064d96e655",
+          "size_bytes": 4345,
+          "register_count": 64,
+          "updated_at": "2026-12-23T05:39:06+00:00",
+          "sources": [
+            "DIRIS-DIGIWARE-U-31DC---VOLTAGE-MEASUREMENT-MODULE_COMMUNICATION-TABLE_2025-01_CMT_EN_0 (2).html"
+          ]
+        }
+      ]
+    }
+  }
+}

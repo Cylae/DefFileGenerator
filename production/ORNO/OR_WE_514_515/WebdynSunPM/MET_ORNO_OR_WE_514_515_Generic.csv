@@ -1,0 +1,47 @@
+Modbus;Meter;ORNO;OR_WE_514_515;;;;;;;
+1;3;11;U16;;meter type;;1;0;;0
+2;3;272;U16;;communication address;;1;0;;0
+3;3;273;U16;;communication baut rate;;1;0;;0
+4;3;274;U16;;display setup;;1;0;;0
+5;3;275;U16;;display setup_275;;1;0;;0
+6;3;276;U16;;display setup_276;;1;0;;0
+7;3;280;U16;;constant;;1;0;;0
+8;3;284;U16;;CT ratio;;1;0;;0
+9;3;304;U16;;frequency F;;0.01;0;Hz;0
+10;3;305;U16;;phase voltage V1;;0.01;0;V;0
+11;3;306;U16;;phase voltage V2;;0.01;0;V;0
+12;3;307;U16;;phase voltage V3;;0.01;0;V;0
+13;3;313;U32;;phase current I1;;0.001;0;A;0
+14;3;315;U32;;phase current I2;;0.001;0;A;0
+15;3;317;U32;;phase current I3;;0.001;0;A;0
+16;3;320;U32;;Split phase active powerP1;;0.001;0;kW;0
+17;3;322;U32;;Split phase active powerP2;;0.001;0;kW;0
+18;3;324;U32;;Split phase active powerP3;;0.001;0;kW;0
+19;3;326;U32;;System active power Psum;;0.001;0;kW;0
+20;3;328;U32;;Split phase reactive power Q1;;0.001;0;kvar;0
+21;3;330;U32;;Split phase reactive power Q2;;0.001;0;kvar;0
+22;3;332;U32;;Split phase reactive power Q3;;0.001;0;kvar;0
+23;3;334;U32;;system reactive power Qsum;;0.001;0;kvar;0
+24;3;336;U32;;Split phase Apparent power S1;;0.001;0;kva;0
+25;3;338;U32;;Split phase Apparent power S2;;0.001;0;kva;0
+26;3;340;U32;;Split phase Apparent power S3;;0.001;0;kva;0
+27;3;342;U32;;system Apparent power Ssum;;0.001;0;kva;0
+28;3;344;U16;;Split phase power factor PF1;;1;0;;0
+29;3;345;U16;;Split phase power factor PF2;;1;0;;0
+30;3;346;U16;;Split phase power factor PF3;;1;0;;0
+31;3;347;U16;;system power factor PF;;1;0;;0
+32;3;33024;U16;;1 time period starting time: time 、minute;;1;0;;0
+33;3;33025;U32;;First period belongs to the rate of 1: sharp 2: peak 3: Valley 4;;1;0;;0
+34;3;33027;U32;;second period belongs to the rate of 1: sharp 2: peak 3: Valley;;1;0;;0
+35;3;33029;U32;;third period belongs to the rate of 1: sharp 2: peak 3: Valley 4;;1;0;;0
+36;3;33031;U32;;Fourth period belongs to the rate of 1: sharp 2: peak 3: Valley;;1;0;;0
+37;3;33033;U32;;Five period belongs to the rate of 1: sharp 2: peak 3: Valley 4:;;1;0;;0
+38;3;33035;U32;;six period belongs to the rate of 1: sharp 2: peak 3: Valley 4:;;1;0;;0
+39;3;33037;U32;;seven period belongs to the rate of 1: sharp 2: peak 3: Valley 4;;1;0;;0
+40;3;33039;U32;;eight period belongs to the rate of 1: sharp 2: peak 3: Valley 4;;1;0;;0
+41;3;33056;U16;;system year、month;;1;0;;0
+42;3;33072;U16;;holiday start time: time and minutes;;1;0;;0
+43;3;33088;U16;;holiday form *100;;1;0;;0
+44;3;40960;U32;;Current total active power;;0.01;0;kWh;0
+45;3;40990;U32;;Current total reactive power;;0.01;0;kvarh;0
+46;3;41008;U16;;last month's demand;;1;0;;0

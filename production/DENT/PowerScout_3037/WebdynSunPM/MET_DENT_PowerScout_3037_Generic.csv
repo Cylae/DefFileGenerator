@@ -1,0 +1,152 @@
+Modbus;Meter;DENT;PowerScout_3037;;;;;;;
+1;3;4000;U16;;kWh System LSW System Total True Energy LSW (kWh);;1;0;;0
+2;3;4001;U16;;kWh System MSW System Total True Energy MSW (kWh);;1;0;;0
+3;3;4002;U16;;kW System (ABS) value of ABS (kW L1) + ABS (kW L2) + ABS (kW;;1;0;;0
+4;3;4003;U16;;kW Demand System Max System Maximum Demand (peak demand).;;1;0;;0
+5;3;4004;U16;;kW Demand System Now Average Power (kW) for most recent demand w;;1;0;;0
+6;3;4005;U16;;kW System Max;;1;0;;0
+7;3;4006;U16;;kW System Min;;1;0;;0
+8;3;4007;U16;;kVARh System LSW System Total Reactive Energy LSW (kVARh);;1;0;;0
+9;3;4008;U16;;kVARh System MSW System Total Reactive Energy MSW (kVARh);;1;0;;0
+10;3;4009;U16;;kVAR System absolute (ABS) value of ABS (kVAR L1) + ABS (kVAR L2;;1;0;;0
+11;3;4010;U16;;kVAh System LSW System Total Apparent Energy LSW (kVAh);;1;0;;0
+12;3;4011;U16;;kVAh System MSW System Total Apparent Energy MSW (kVAh);;1;0;;0
+13;3;4012;U16;;kVA System (kVA L1) + (kVA L2) + (kVA L3) Delta = SQRT (kW;;1;0;;0
+14;3;4013;U16;;Displacement PF System;;1;0;;0
+15;3;4014;U16;;Apparent PF System;;1;0;;0
+16;3;4015;U16;;Amps System Avg Average of all phases.;;1;0;;0
+17;3;4016;U16;;Volts Line to Line Avg Voltage Line to line (Volts) Average.;;1;0;;0
+18;3;4017;U16;;Volts Line to Neutral Avg Voltage Line to neutral (volts) Averag;;1;0;;0
+19;3;4018;U16;;Volts L1 to L2 Individual Phase to Phase Voltages;;1;0;;0
+20;3;4019;U16;;Volts L2 to L3 “;;1;0;;0
+21;3;4020;U16;;Volts L1 to L3 “;;1;0;;0
+22;3;4021;U16;;Line Frequency Line Frequency (Hz);;1;0;;0
+23;3;4022;U16;;kWh L1 LSW Individual Phase True Energy LSW (kWh);;1;0;;0
+24;3;4023;U16;;kWh L1 MSW Individual Phase True Energy MSW (kWh);;1;0;;0
+25;3;4024;U16;;kWh L2 LSW “;;1;0;;0
+26;3;4025;U16;;kWh L2 MSW “;;1;0;;0
+27;3;4026;U16;;kWh L3 LSW “;;1;0;;0
+28;3;4027;U16;;kWh L3 MSW “;;1;0;;0
+29;3;4028;U16;;kW L1 Individual Phase True Powers (kW);;1;0;;0
+30;3;4029;U16;;kW L2 “;;1;0;;0
+31;3;4030;U16;;kW L3 “;;1;0;;0
+32;3;4031;U16;;kVARh L1 LSW Individual Phase Reactive Energy LSW (kVARh);;1;0;;0
+33;3;4032;U16;;kVARh L1 MSW Individual Phase Reactive Energy MSW (kVARh);;1;0;;0
+34;3;4033;U16;;kVARh L2 LSW “;;1;0;;0
+35;3;4034;U16;;kVARh L2 MSW “;;1;0;;0
+36;3;4035;U16;;kVARh L3 LSW “;;1;0;;0
+37;3;4036;U16;;kVARh L3 MSW “;;1;0;;0
+38;3;4037;U16;;kVAR L1 Individual Phase Reactive Powers (kVAR);;1;0;;0
+39;3;4038;U16;;kVAR L2 “;;1;0;;0
+40;3;4039;U16;;kVAR L3 “;;1;0;;0
+41;3;4040;U16;;kVAh L1 LSW Individual Phase Apparent Energy LSW (kVAh);;1;0;;0
+42;3;4041;U16;;kVAh L1 MSW Individual Phase Apparent Energy MSW (kVAh);;1;0;;0
+43;3;4042;U16;;kVAh L2 LSW “;;1;0;;0
+44;3;4043;U16;;kVAh L2 MSW “;;1;0;;0
+45;3;4044;U16;;kVAh L3 LSW “;;1;0;;0
+46;3;4045;U16;;kVAh L3 MSW “;;1;0;;0
+47;3;4046;U16;;kVA L1 Individual Phase Apparent Powers (kVA);;1;0;;0
+48;3;4047;U16;;kVA L2 “;;1;0;;0
+49;3;4048;U16;;kVA L3 “;;1;0;;0
+50;3;4049;U16;;Displacement PF L1 Individual Phase displacement Power Factor (P;;1;0;;0
+51;3;4050;U16;;Displacement PF L2 “;;1;0;;0
+52;3;4051;U16;;Displacement PF L3 “;;1;0;;0
+53;3;4052;U16;;Apparent PF L1 Individual Phase apparent Power Factors (PF);;1;0;;0
+54;3;4053;U16;;Apparent PF L2 “;;1;0;;0
+55;3;4054;U16;;Apparent PF L3 “;;1;0;;0
+56;3;4055;U16;;Amps L1 Individual Phase Currents (A);;1;0;;0
+57;3;4056;U16;;Amps L2 “;;1;0;;0
+58;3;4057;U16;;Amps L3 “;;1;0;;0
+59;3;4058;U16;;Volts L1 to Neutral Individual Phase to Neutral Voltages (V);;1;0;;0
+60;3;4059;U16;;Volts L2 to Neutral “;;1;0;;0
+61;3;4060;U16;;Volts L3 to Neutral “;;1;0;;0
+62;3;4061;U16;;Time Since Reset LSW Seconds since KWH register was reset. LSW;;1;0;;0
+63;3;4062;U16;;Time Since Reset MSW Seconds since KWH register was reset. MSW;;1;0;;0
+64;3;4063;U16;;Data Tick Counter may be used to determine if sample read is a n;;1;0;;0
+65;3;4079;U16;;kW System Average;;1;0;;0
+66;3;4080;U16;;kW Demand System Min System Minimum Demand (kW);;1;0;;0
+67;3;4081;U16;;kVA Demand System Max until 1 demand window elapses. After a pow;;1;0;;0
+68;3;4082;U16;;kVA Demand System Now;;1;0;;0
+69;3;4083;U16;;kVAR Demand System Max window elapses. After a power cycle or CP;;1;0;;0
+70;3;6000;U16;;Positive kWh System LSW System Positive True Energy LSW (kWh, re;;1;0;;0
+71;3;6001;U16;;Positive kWh System MSW System Positive True Energy MSW (kWh, re;;1;0;;0
+72;3;6002;U16;;Positive kW System System Positive Instantaneous Positive True P;;1;0;;0
+73;3;6003;U16;;kW Demand System Max System Maximum Demand (peak demand_6003;;1;0;;0
+74;3;6004;U16;;kW Demand System Now Average Power (kW) for most recent_6004;;1;0;;0
+75;3;6005;U16;;Positive kW System Max System Net Highest Instantaneous Positive;;1;0;;0
+76;3;6006;U16;;Positive kW System Min System Net Lowest Instantaneous Positive;;1;0;;0
+77;3;6007;U16;;Positive kVARh System LSW System Net Positive Reactive Energy LS;;1;0;;0
+78;3;6008;U16;;Positive kVARh System MSW System Net Positive Reactive Energy MS;;1;0;;0
+79;3;6009;U16;;Positive kVAR System System Net Instantaneous Positive Reactive;;1;0;;0
+80;3;6010;U16;;kVAh System LSW System Apparent Energy, LSW (resettable);;1;0;;0
+81;3;6011;U16;;kVAh System MSW System Apparent Energy, MSW (resettable);;1;0;;0
+82;3;6012;U16;;kVA System System Instantaneous Apparent Power;;1;0;;0
+83;3;6013;U16;;Positive Displacement PF System Positive Displacement Power Fact;;1;0;;0
+84;3;6014;U16;;Positive Apparent PF System System Positive Apparent Power Facto;;1;0;;0
+85;3;6015;U16;;Amps System Avg Average of the current in all phases.;;1;0;;0
+86;3;6016;U16;;Volts Line to Line Avg Average of the system line to line voltag;;1;0;;0
+87;3;6017;U16;;Volts Line to Neutral Avg Average of the system line to neutral;;1;0;;0
+88;3;6018;U16;;Volts L1 to L2 Individual phase to phase voltages.;;1;0;;0
+89;3;6019;U16;;Volts L2 to L3 “_6019;;1;0;;0
+90;3;6020;U16;;Volts L3 to L1 “;;1;0;;0
+91;3;6021;U16;;Measured Line Frequency Line frequency x 10 (e.g., 602 = 60.2 Hz;;1;0;;0
+92;3;6022;U16;;Positive kWh L1 LSW Individual Phase Positive True Energy LSW (k;;1;0;;0
+93;3;6023;U16;;Positive kWh L1 MSW Individual Phase Positive True Energy MSW (k;;1;0;;0
+94;3;6024;U16;;Positive kWh L2 LSW “;;1;0;;0
+95;3;6025;U16;;Positive kWh L2 MSW “;;1;0;;0
+96;3;6026;U16;;Positive kWh L3 LSW “;;1;0;;0
+97;3;6027;U16;;Positive kWh L3 MSW “;;1;0;;0
+98;3;6028;U16;;Positive kW L1 Individual Phase Instantaneous Positive True Powe;;1;0;;0
+99;3;6029;U16;;Positive kW L2 “;;1;0;;0
+100;3;6030;U16;;Positive kW L3 “;;1;0;;0
+101;3;6031;U16;;Positive kVARh L1 LSW Individual Phase Positive Reactive Energy;;1;0;;0
+102;3;6032;U16;;Positive kVARh L1 MSW Individual Phase Positive Reactive Energy;;1;0;;0
+103;3;6033;U16;;Positive kVARh L2 LSW “;;1;0;;0
+104;3;6034;U16;;Positive kVARh L2 MSW “;;1;0;;0
+105;3;6035;U16;;Positive kVARh L3 LSW “;;1;0;;0
+106;3;6036;U16;;Positive kVARh L3 MSW “;;1;0;;0
+107;3;6037;U16;;Positive kVAR L1 Individual Phase Positive Instantaneous Reactiv;;1;0;;0
+108;3;6038;U16;;Positive kVAR L2 “;;1;0;;0
+109;3;6039;U16;;Positive kVAR L3 “;;1;0;;0
+110;3;6040;U16;;kVAh L1 LSW Individual Phase Apparent Energy LSW (kVAh,;;1;0;;0
+111;3;6041;U16;;kVAh L1 MSW Individual Phase Apparent Energy MSW (kVAh,;;1;0;;0
+112;3;6042;U16;;kVAh L2 LSW “_6042;;1;0;;0
+113;3;6043;U16;;kVAh L2 MSW “_6043;;1;0;;0
+114;3;6044;U16;;kVAh L3 LSW “_6044;;1;0;;0
+115;3;6045;U16;;kVAh L3 MSW “_6045;;1;0;;0
+116;3;6046;U16;;kVA L1 Individual Phase Instantaneous Apparent Powers;;1;0;;0
+117;3;6047;U16;;kVA L2 “_6047;;1;0;;0
+118;3;6048;U16;;kVA L3 “_6048;;1;0;;0
+119;3;6049;U16;;Positive Displacement PF L1 Individual Phase Positive Displaceme;;1;0;;0
+120;3;6050;U16;;Positive Displacement PF L2 “;;1;0;;0
+121;3;6051;U16;;Positive Displacement PF L3 “;;1;0;;0
+122;3;6052;U16;;Positive Apparent PF L1 Individual Phase Positive Apparent Power;;1;0;;0
+123;3;6053;U16;;Positive Apparent PF L2 “;;1;0;;0
+124;3;6054;U16;;Positive Apparent PF L3 “;;1;0;;0
+125;3;6055;U16;;Amps L1 Individual Phase Instantaneous Currents (A);;1;0;;0
+126;3;6056;U16;;Amps L2 “_6056;;1;0;;0
+127;3;6057;U16;;Amps L3 “_6057;;1;0;;0
+128;3;6058;U16;;Volts L1 to Neutral Individual Instantaneous Phase to Neutral Vo;;1;0;;0
+129;3;6059;U16;;Volts L2 to Neutral “_6059;;1;0;;0
+130;3;6060;U16;;Volts L3 to Neutral “_6060;;1;0;;0
+131;3;6061;U16;;Time Since Reset LSW (Seconds) Seconds since kWh, kVAh, kVARh an;;1;0;;0
+132;3;6062;U16;;Time Since Reset MSW Seconds since CAM. MSW;;1;0;;0
+133;3;6079;U16;;Positive kW System Average Equals Positive KWH_SYSTEM_L&M ÷;;1;0;;0
+134;3;6080;U16;;kW Demand System Minimum Min Average power window (kW);;1;0;;0
+135;3;6081;U16;;kVA Demand System Maximum Maximum Instantaneous kVA Demand (kW,;;1;0;;0
+136;3;6082;U16;;kVA Demand System Now System Average kVA Demand for the most rec;;1;0;;0
+137;3;6083;U16;;kVAR Demand System Max System Maximum kVAR Demand (kVAR, resetta;;1;0;;0
+138;3;7000;U16;;Negative kWh System LSW System Negative True Energy LSW (kWh, re;;1;0;;0
+139;3;7001;U16;;Negative kWh System MSW System Negative True Energy MSW (kWh, re;;1;0;;0
+140;3;7002;U16;;Negative kW System System Negative Instantaneous Negative True P;;1;0;;0
+141;3;7003;U16;;kW Demand System Max System Maximum Demand (peak demand_7003;;1;0;;0
+142;3;7004;U16;;kW Demand System Now Average Power (kW) for most recent_7004;;1;0;;0
+143;3;7005;U16;;Negative kW System Max System Net Highest Instantaneous Negative;;1;0;;0
+144;3;7006;U16;;Negative kW System Min System Net Lowest Instantaneous Negative;;1;0;;0
+145;3;7007;U16;;Negative kVARh System LSW System Net Negative Reactive Energy LS;;1;0;;0
+146;3;7008;U16;;Negative kVARh System MSW System Net Negative Reactive Energy MS;;1;0;;0
+147;3;7009;U16;;Negative kVAR System System Net Instantaneous Negative Reactive;;1;0;;0
+148;3;7010;U16;;kVAh System LSW System Apparent Energy LSW (kVAh, resettable);;1;0;;0
+149;3;7011;U16;;kVAh System MSW System Apparent Energy MSW (kVAh, resettable);;1;0;;0
+150;3;7012;U16;;kVA System System Instantaneous Apparent Power (kVA);;1;0;;0
+151;3;7013;U16;;Negative Displacement PF System Negative Displacement Power Fact;;1;0;;0
