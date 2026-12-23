@@ -1,0 +1,510 @@
+#!/usr/bin/env python3
+"""PDF bounded table and borderless-text register extraction."""
+
+from __future__ import annotations
+
+import io
+import logging
+import os
+import re
+from collections.abc import Iterator
+from typing import Any
+
+from .columns import (
+    COLUMN_MAPPING,
+    MODBUS_HEADER_KEYWORDS,
+    NAME_INDICATOR_TERMS,
+    NON_ADDRESS_COLUMN_TERMS,
+    PDF_COMM_KEYWORDS,
+    PDF_METADATA_KEYWORDS,
+    RE_ADDR_RANGE,
+    RE_CLEAN_WHITESPACE,
+    RE_FIRST_ADDR_CANDIDATE,
+    RE_HEX_OR_DEC,
+    infer_table_columns,
+    is_secondary_header_row,
+)
+from .security import (
+    HAS_PDFPLUMBER,
+    MAX_PDF_PAGES,
+    ExtractionError,
+    _pdf_errors,
+    _read_document_data,
+    pdfplumber,
+)
+
+
+def extract_from_pdf(
+    filepath: str,
+    pages: int | list[int | str] | str | None = None,
+    *,
+    has_pdfplumber: bool | None = None,
+    pdfplumber_mod: Any = None,
+) -> Iterator[Iterator[dict[str, Any]]]:
+    use_pdfplumber = HAS_PDFPLUMBER if has_pdfplumber is None else has_pdfplumber
+    pdf_mod = pdfplumber if pdfplumber_mod is None else pdfplumber_mod
+
+    """
+    Extracts register tables from a PDF document.
+
+    Features:
+        - Filters out metadata boxes and serial communication parameter tables.
+        - Merges multiline headers across table splits.
+        - Carries forward headers across consecutive page table continuations.
+        - Corrects header alignment shifts between label and value columns.
+
+    Args:
+        filepath: Path to the PDF document.
+        pages: Optional page numbers (1-indexed) as integer, list, or comma-separated string.
+
+    Yields:
+        Iterator[dict[str, Any]]: Generator yielding dictionary rows for each table.
+    """
+    plumber = pdf_mod
+    if not use_pdfplumber or plumber is None:
+        logging.error("pdfplumber is required for PDF extraction.")
+        return iter([])
+
+    if not os.path.exists(filepath):
+        logging.error(f"PDF file not found: {filepath}")
+        return iter([])
+
+    def pdf_tables_generator() -> Iterator[Iterator[dict[str, Any]]]:
+        assert plumber is not None
+        yielded_tables = 0
+        try:
+            pdf_stream = io.BytesIO(_read_document_data(filepath))
+            with plumber.open(pdf_stream) as pdf:
+                target_pages = []
+                if len(pdf.pages) > MAX_PDF_PAGES:
+                    raise ExtractionError(f"PDF page limit of {MAX_PDF_PAGES} exceeded.")
+                if pages is None:
+                    target_pages = pdf.pages
+                else:
+                    raw_requested = pages if isinstance(pages, list) else [pages]
+                    requested: list[str | int] = []
+                    if isinstance(pages, str):
+                        if len(pages) > MAX_PDF_PAGES * 24:
+                            raise ExtractionError("PDF page limit exceeded by selection.")
+                        raw_requested = [p.strip() for p in pages.split(",") if p.strip()]
+
+                    for item in raw_requested:
+                        if len(requested) >= MAX_PDF_PAGES:
+                            raise ExtractionError("PDF page limit exceeded by selection.")
+                        if isinstance(item, str) and "-" in item and not item.startswith("-"):
+                            parts = item.split("-")
+                            if (
+                                len(parts) == 2
+                                and parts[0].strip().isdigit()
+                                and parts[1].strip().isdigit()
+                            ):
+                                start_p = int(parts[0].strip())
+                                end_p = int(parts[1].strip())
+                                if abs(end_p - start_p) + 1 > MAX_PDF_PAGES - len(requested):
+                                    raise ExtractionError("PDF page limit exceeded by range.")
+                                step = 1 if start_p <= end_p else -1
+                                requested.extend(range(start_p, end_p + step, step))
+                            else:
+                                requested.append(item)
+                        else:
+                            requested.append(item)
+
+                    for p in requested:
+                        try:
+                            idx = int(p) - 1
+                            if 0 <= idx < len(pdf.pages):
+                                target_pages.append(pdf.pages[idx])
+                            else:
+                                logging.warning(f"Page {p} is out of range (1-{len(pdf.pages)})")
+                        except (ValueError, TypeError):
+                            logging.warning(f"Invalid page reference: {p}")
+
+                last_headers: list[str] | None = None
+
+                for page in target_pages:
+                    tables = page.extract_tables()
+                    for table in tables:
+                        if not table:
+                            continue
+
+                        # Skip metadata header/footer boxes (document revision/author blocks)
+                        if len(table) <= 3:
+                            text_meta = " ".join(str(c) for row in table for c in row if c).lower()
+                            if any(k in text_meta for k in PDF_METADATA_KEYWORDS):
+                                continue
+
+                        # Skip serial communication / port configuration tables (2 columns)
+                        if len(table[0]) <= 2:
+                            text_comm = " ".join(str(c) for row in table for c in row if c).lower()
+                            if any(k in text_comm for k in PDF_COMM_KEYWORDS):
+                                continue
+
+                        # Skip mapping overview / routing tables (e.g. map_reg_start / map_reg_end)
+                        header_cells = " ".join(str(c) for c in table[0] if c).lower()
+                        if "map_reg_start" in header_cells and "map_reg_end" in header_cells:
+                            continue
+
+                        # Skip informational cross-reference tables (e.g. "Reference SD630 meter register from...")
+                        if len(table) <= 4:
+                            full_table_text = " ".join(
+                                str(c) for row in table for c in row if c
+                            ).lower()
+                            if (
+                                "reference" in full_table_text
+                                and "register from" in full_table_text
+                            ):
+                                continue
+
+                        def table_generator(
+                            current_table: list[list[Any]] = table,
+                        ) -> Iterator[dict[str, Any]]:
+                            nonlocal last_headers
+
+                            # Scan first 8 rows to find the first candidate address
+                            first_addr_idx = None
+                            for idx, r in enumerate(current_table[:8]):
+                                if any(
+                                    c
+                                    and RE_FIRST_ADDR_CANDIDATE.match(
+                                        RE_CLEAN_WHITESPACE.sub("", str(c).strip())
+                                    )
+                                    for c in r
+                                ):
+                                    first_addr_idx = idx
+                                    break
+
+                            best_idx = 0
+                            best_score = 0
+                            max_scan = (
+                                first_addr_idx
+                                if first_addr_idx is not None
+                                else min(4, len(current_table))
+                            )
+                            if max_scan > 0:
+                                for idx, r in enumerate(current_table[:max_scan]):
+                                    if not r:
+                                        continue
+                                    non_empty_cells = [
+                                        str(c).strip().lower() for c in r if c and str(c).strip()
+                                    ]
+                                    if len(non_empty_cells) >= 4 and len(set(non_empty_cells)) <= 2:
+                                        continue
+                                    score = 0
+                                    for c in r:
+                                        if not c:
+                                            continue
+                                        c_str = str(c).lower().strip()
+                                        c_clean = "".join(c_str.split())
+                                        for k in MODBUS_HEADER_KEYWORDS:
+                                            if k == "format" and "information" in c_str:
+                                                continue
+                                            if k in c_str or k in c_clean:
+                                                score += 1
+                                                break
+                                    if score > best_score:
+                                        best_score = score
+                                        best_idx = idx
+
+                            cols_count = len(current_table[0])
+
+                            if best_score >= 2:
+                                header_end = (
+                                    first_addr_idx
+                                    if (first_addr_idx is not None and first_addr_idx > best_idx)
+                                    else best_idx + 1
+                                )
+                                combined_headers = []
+                                for c_i in range(cols_count):
+                                    parts = []
+                                    for r_i in range(best_idx, header_end):
+                                        cell_val = current_table[r_i][c_i]
+                                        if cell_val:
+                                            text_cell = str(cell_val).replace("\n", " ").strip()
+                                            if not (
+                                                "block" in text_cell.lower()
+                                                and "element" in text_cell.lower()
+                                            ):
+                                                parts.append(text_cell)
+                                    combined_headers.append(" ".join(parts).strip())
+                                data_rows = current_table[header_end:]
+                            elif (
+                                last_headers
+                                and len(last_headers) == cols_count
+                                and first_addr_idx == 0
+                            ):
+                                combined_headers = list(last_headers)
+                                data_rows = current_table
+                            else:
+                                inferred = infer_table_columns(current_table)
+                                if inferred:
+                                    combined_headers = inferred
+                                    data_rows = current_table
+                                else:
+                                    combined_headers = [
+                                        str(c).replace("\n", " ").strip() if c else ""
+                                        for c in current_table[0]
+                                    ]
+                                    data_rows = current_table[1:]
+
+                            # Header alignment shift correction
+                            for c_i in range(len(combined_headers) - 1):
+                                if not combined_headers[c_i] and combined_headers[c_i + 1]:
+                                    c_i_has_data = any(
+                                        row[c_i] and str(row[c_i]).strip()
+                                        for row in data_rows
+                                        if len(row) > c_i
+                                    )
+                                    c_next_no_data = not any(
+                                        row[c_i + 1] and str(row[c_i + 1]).strip()
+                                        for row in data_rows
+                                        if len(row) > c_i + 1
+                                    )
+                                    if c_i_has_data and c_next_no_data:
+                                        combined_headers[c_i] = combined_headers[c_i + 1]
+                                        combined_headers[c_i + 1] = ""
+                                # Right-shift correction: when a Name/Description header is placed over the Address column
+                                elif combined_headers[c_i] and not combined_headers[c_i + 1]:
+                                    c_i_low = combined_headers[c_i].lower()
+                                    if any(term in c_i_low for term in NAME_INDICATOR_TERMS):
+                                        c_i_is_addr = any(
+                                            row[c_i]
+                                            and (
+                                                str(row[c_i]).strip().isdigit()
+                                                or RE_HEX_OR_DEC.match(
+                                                    RE_CLEAN_WHITESPACE.sub(
+                                                        "", str(row[c_i]).strip()
+                                                    )
+                                                )
+                                                or RE_ADDR_RANGE.match(
+                                                    RE_CLEAN_WHITESPACE.sub(
+                                                        "", str(row[c_i]).strip()
+                                                    )
+                                                )
+                                            )
+                                            for row in data_rows
+                                            if len(row) > c_i
+                                        )
+                                        c_next_is_name = any(
+                                            row[c_i + 1]
+                                            and len(str(row[c_i + 1]).strip()) > 3
+                                            and not str(row[c_i + 1]).strip().isdigit()
+                                            for row in data_rows
+                                            if len(row) > c_i + 1
+                                        )
+                                        if c_i_is_addr and c_next_is_name:
+                                            combined_headers[c_i + 1] = combined_headers[c_i]
+                                            combined_headers[c_i] = "Address"
+
+                            # Ensure column names are unique to avoid key collision overwrites
+                            unique_headers = []
+                            counts: dict[str, int] = {}
+                            for h in combined_headers:
+                                base = h if h else "col"
+                                counts[base] = counts.get(base, 0) + 1
+                                if counts[base] == 1:
+                                    unique_headers.append(base)
+                                else:
+                                    unique_headers.append(f"{base}_{counts[base]}")
+
+                            if best_score >= 2:
+                                last_headers = unique_headers
+
+                            current_active_headers = list(unique_headers)
+                            for row in data_rows:
+                                if not any(row):
+                                    continue
+                                if is_secondary_header_row(row):
+                                    new_headers = [
+                                        str(h).replace("\n", " ").strip() if h is not None else ""
+                                        for h in row
+                                    ]
+                                    unique_new = []
+                                    c_map: dict[str, int] = {}
+                                    for h in new_headers:
+                                        base = h if h else "col"
+                                        c_map[base] = c_map.get(base, 0) + 1
+                                        unique_new.append(
+                                            base if c_map[base] == 1 else f"{base}_{c_map[base]}"
+                                        )
+                                    current_active_headers = unique_new
+                                    continue
+
+                                row_dict = {}
+                                for i, cell in enumerate(row):
+                                    if i < len(current_active_headers):
+                                        row_dict[current_active_headers[i]] = (
+                                            str(cell).replace("\n", " ").strip() if cell else ""
+                                        )
+                                # Coalesce fragmented address columns:
+                                # If an address column exists and its value in this row is empty,
+                                # inspect adjacent unlabelled ("col", "col_2", etc.) or empty header columns for numeric address tokens.
+                                addr_col_key = None
+                                addr_col_idx = None
+                                for h_i, h_val in enumerate(current_active_headers):
+                                    h_clean = RE_CLEAN_WHITESPACE.sub("", h_val.lower())
+                                    if h_clean in (
+                                        "address",
+                                        "addr",
+                                        "modbuspar.",
+                                        "modbuspar",
+                                        "modbusserialaddress",
+                                    ) or h_val.lower() in (
+                                        "address",
+                                        "addr",
+                                        "adresse",
+                                        "modbus par.",
+                                        "modbus par",
+                                        "modbus serial address",
+                                    ):
+                                        addr_col_key = h_val
+                                        addr_col_idx = h_i
+                                        break
+
+                                if addr_col_key and addr_col_idx is not None:
+                                    curr_addr = row_dict.get(addr_col_key, "").strip()
+                                    if not curr_addr:
+                                        for cand_idx in (addr_col_idx - 1, addr_col_idx + 1):
+                                            if 0 <= cand_idx < len(row) and cand_idx < len(
+                                                current_active_headers
+                                            ):
+                                                cand_hdr = current_active_headers[cand_idx]
+                                                if cand_hdr.startswith("col") or cand_hdr == "":
+                                                    val_cand = (
+                                                        str(row[cand_idx]).strip()
+                                                        if row[cand_idx]
+                                                        else ""
+                                                    )
+                                                    val_clean = RE_CLEAN_WHITESPACE.sub(
+                                                        "", val_cand
+                                                    )
+                                                    if (
+                                                        val_clean
+                                                        and (
+                                                            RE_HEX_OR_DEC.match(val_clean)
+                                                            or RE_ADDR_RANGE.match(val_clean)
+                                                            or any(ch.isdigit() for ch in val_clean)
+                                                        )
+                                                        and len(val_clean) <= 25
+                                                    ):
+                                                        row_dict[addr_col_key] = val_cand
+                                                        break
+                                # Synthesize address only when NO header matches Address synonyms
+                                # and genuine HighByte/LowByte headers are present.
+                                addr_synonyms = tuple(
+                                    p
+                                    for p in COLUMN_MAPPING["Address"]
+                                    if p not in COLUMN_MAPPING["HighByte"]
+                                    and p not in COLUMN_MAPPING["LowByte"]
+                                )
+                                addr_clean_synonyms = tuple(
+                                    RE_CLEAN_WHITESPACE.sub("", p) for p in addr_synonyms
+                                )
+                                has_addr_header = any(
+                                    (
+                                        h_low in addr_synonyms
+                                        or h_clean in addr_clean_synonyms
+                                        or (
+                                            any(p in h_low for p in addr_synonyms)
+                                            and not any(
+                                                ind in h_low for ind in NAME_INDICATOR_TERMS
+                                            )
+                                            and not any(
+                                                t in h_low for t in NON_ADDRESS_COLUMN_TERMS
+                                            )
+                                        )
+                                    )
+                                    for h in current_active_headers
+                                    for h_low in (h.lower().strip(),)
+                                    for h_clean in (RE_CLEAN_WHITESPACE.sub("", h_low),)
+                                    if h_low
+                                )
+                                if not has_addr_header and not row_dict.get("Address"):
+                                    excluded_hilo = (
+                                        "limit",
+                                        "alarm",
+                                        "threshold",
+                                        "range",
+                                        "min",
+                                        "max",
+                                    )
+                                    hi_patterns = COLUMN_MAPPING["HighByte"]
+                                    hi_clean = tuple(
+                                        RE_CLEAN_WHITESPACE.sub("", p) for p in hi_patterns
+                                    )
+                                    lo_patterns = COLUMN_MAPPING["LowByte"]
+                                    lo_clean = tuple(
+                                        RE_CLEAN_WHITESPACE.sub("", p) for p in lo_patterns
+                                    )
+                                    hi_val = None
+                                    lo_val = None
+                                    for k, v in list(row_dict.items()):
+                                        k_low = k.lower().strip()
+                                        if any(ex in k_low for ex in excluded_hilo):
+                                            continue
+                                        k_clean = RE_CLEAN_WHITESPACE.sub("", k_low)
+                                        if k_low in hi_patterns or k_clean in hi_clean:
+                                            hi_val = str(v).strip()
+                                        elif k_low in lo_patterns or k_clean in lo_clean:
+                                            lo_val = str(v).strip()
+                                    if (
+                                        hi_val
+                                        and lo_val
+                                        and len(hi_val) <= 2
+                                        and len(lo_val) <= 2
+                                        and all(c in "0123456789abcdefABCDEF" for c in hi_val)
+                                        and all(c in "0123456789abcdefABCDEF" for c in lo_val)
+                                    ):
+                                        row_dict["Address"] = (
+                                            f"0x{hi_val.zfill(2)}{lo_val.zfill(2)}"
+                                        )
+
+                                if any(v.strip() for v in row_dict.values() if v):
+                                    yield row_dict
+
+                        yielded_tables += 1
+                        yield table_generator()
+
+                # Fallback for text-based tables (e.g. Hukseflux documentation)
+                if yielded_tables == 0:
+                    re_modbus_line = re.compile(
+                        r"^(\d{1,5}|0x[0-9a-fA-F]+)\s+(\d{1,2})\s+([A-Za-z0-9_]+)\s+(.+)$"
+                    )
+                    text_rows = []
+                    for page in target_pages:
+                        text = page.extract_text()
+                        if not text:
+                            continue
+                        for line in text.splitlines():
+                            m = re_modbus_line.match(line.strip())
+                            if m:
+                                addr, length, dtype, name = m.groups()
+                                text_rows.append(
+                                    {
+                                        "Address": addr,
+                                        "Length": length,
+                                        "Type": dtype,
+                                        "Name": name,
+                                    }
+                                )
+                    if text_rows:
+
+                        def text_table_generator(
+                            rows: list[dict[str, Any]] = text_rows,
+                        ) -> Iterator[dict[str, Any]]:
+                            yield from rows
+
+                        yielded_tables += 1
+                        yield text_table_generator()
+
+        except ExtractionError:
+            raise
+        except (OSError, *_pdf_errors()) as e:  # type: ignore[misc]
+            logging.error(f"File IO Error or PDF Syntax Error extracting from PDF {filepath}: {e}")
+            if yielded_tables:
+                raise ExtractionError(f"PDF extraction failed in {filepath}: {e}") from e
+        except (ValueError, TypeError, IndexError) as e:
+            logging.error(f"Error extracting from PDF {filepath}: {e}")
+            if yielded_tables:
+                raise ExtractionError(f"PDF extraction failed in {filepath}: {e}") from e
+
+    return pdf_tables_generator()

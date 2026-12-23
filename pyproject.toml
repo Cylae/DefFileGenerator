@@ -97,6 +97,8 @@ module = [
   "DefFileGenerator.error_codes",
   "DefFileGenerator.excel_modbus_extractor",
   "DefFileGenerator.extractor",
+  "DefFileGenerator.extractors",
+  "DefFileGenerator.extractors.*",
   "DefFileGenerator.io_utils",
   "DefFileGenerator.gui",
   "DefFileGenerator.knowledge_miner",
