@@ -68,6 +68,18 @@ def test_victron_gx_workbooks_keep_native_address_sign_and_divisor():
         assert all(r.name.upper() != "RESERVED" and float(r.coef_a) != 0 for r in registers)
 
 
+def test_delta_pics_models_double_pass_determinism_and_production_parity():
+    from DefFileGenerator.vendors.delta_maps import PROFILE_SOURCES, DeltaMapEngine
+
+    models = DeltaMapEngine.get_model_definitions(REPO_ROOT)
+    assert set(models) == set(PROFILE_SOURCES)
+    assert len(models) == 14
+    for model, (_, filename, _) in models.items():
+        path = PRODUCTION_DIR / "Delta" / model / "WebdynSunPM" / filename
+        assert path.is_file(), f"Missing materialized Delta profile: {path}"
+        assert Generator().validate_csv_detailed(str(path), strict=True).is_valid
+
+
 def _to_csv_map(res: Any) -> dict[str, Path]:
     if isinstance(res, dict):
         return {str(k): Path(v) for k, v in res.items() if Path(v).suffix == ".csv"}

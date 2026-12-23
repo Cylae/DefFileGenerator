@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "M70A_Strings",
+  "updated_at": "2026-12-23T04:47:04+00:00",
+  "sources": [
+    {
+      "filename": "Delta-Sunspec protocol_v1.23_20220906.xlsx",
+      "size_bytes": 233828,
+      "sha256": "bb6eefa44426d0beab615663da93ac56a7198eb42b950621d8744c2f50b0ef6a"
+    },
+    {
+      "filename": "M70A_COM01.20.xlsx",
+      "size_bytes": 48598,
+      "sha256": "6213954085a7370187cdbcb6359fa9957e885714b34ffef5d1dbf84ffef9c92c"
+    },
+    {
+      "filename": "M70AFLEX_COM01.28.xlsx",
+      "size_bytes": 48602,
+      "sha256": "f9fd5d1613244c275b04c273fc4401a0fbfeb8ff4ed11f39ea21745db18e5df9"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Delta_M70A_Strings.csv": {
+      "file": "WebdynSunPM/INV_Delta_M70A_Strings.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "21f0e386a78979aa313508b48de5f5797dc7d6b0c5936c2faa6e6c0d741e60dd",
+      "size_bytes": 2410,
+      "register_count": 41,
+      "updated_at": "2026-12-23T04:47:04+00:00",
+      "sources": [
+        "Delta-Sunspec protocol_v1.23_20220906.xlsx",
+        "M70A_COM01.20.xlsx",
+        "M70AFLEX_COM01.28.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "21f0e386a78979aa313508b48de5f5797dc7d6b0c5936c2faa6e6c0d741e60dd",
+          "size_bytes": 2410,
+          "register_count": 41,
+          "updated_at": "2026-12-23T04:47:04+00:00",
+          "sources": [
+            "Delta-Sunspec protocol_v1.23_20220906.xlsx",
+            "M70A_COM01.20.xlsx",
+            "M70AFLEX_COM01.28.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Delta_M70A_Strings.ini": {
+      "file": "WebdynSun/INV_Delta_M70A_Strings.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "04fdd56f663a1077ee8f4e7b58c81e7833c1777510cb0620f3b139822ea7b7a0",
+      "size_bytes": 2854,
+      "register_count": 41,
+      "updated_at": "2026-12-23T04:47:04+00:00",
+      "sources": [
+        "Delta-Sunspec protocol_v1.23_20220906.xlsx",
+        "M70A_COM01.20.xlsx",
+        "M70AFLEX_COM01.28.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "04fdd56f663a1077ee8f4e7b58c81e7833c1777510cb0620f3b139822ea7b7a0",
+          "size_bytes": 2854,
+          "register_count": 41,
+          "updated_at": "2026-12-23T04:47:04+00:00",
+          "sources": [
+            "Delta-Sunspec protocol_v1.23_20220906.xlsx",
+            "M70A_COM01.20.xlsx",
+            "M70AFLEX_COM01.28.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

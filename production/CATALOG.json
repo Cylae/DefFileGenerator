@@ -1,9 +1,9 @@
 {
-  "total_files": 757,
+  "total_files": 771,
   "prefixes": {
     "BAT": 27,
     "COM": 30,
-    "INV": 342,
+    "INV": 356,
     "MET": 166,
     "OTH": 122,
     "SEN": 70
@@ -11,12 +11,12 @@
   "manufacturers_count": 152,
   "manufacturers": {
     "Victron": 79,
+    "Delta": 35,
     "Schneider": 32,
     "ABB": 31,
     "Fronius": 31,
     "Huawei": 29,
     "GoodWe": 22,
-    "Delta": 21,
     "Kaco": 20,
     "SMA": 18,
     "Sungrow": 18,
@@ -1083,6 +1083,105 @@
       "size_bytes": 15805
     },
     {
+      "filename": "INV_Delta_M100A_280_Strings.csv",
+      "path": "Delta/M100A_280_Strings/WebdynSunPM/INV_Delta_M100A_280_Strings.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M100A_280_Strings",
+      "registers": 37,
+      "size_bytes": 2175
+    },
+    {
+      "filename": "INV_Delta_M100A_280_SunSpec.csv",
+      "path": "Delta/M100A_280_SunSpec/WebdynSunPM/INV_Delta_M100A_280_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M100A_280_SunSpec",
+      "registers": 106,
+      "size_bytes": 5826
+    },
+    {
+      "filename": "INV_Delta_M15A_Flex_Strings.csv",
+      "path": "Delta/M15A_Flex_Strings/WebdynSunPM/INV_Delta_M15A_Flex_Strings.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M15A_Flex_Strings",
+      "registers": 13,
+      "size_bytes": 750
+    },
+    {
+      "filename": "INV_Delta_M15A_M30A_Flex_SunSpec.csv",
+      "path": "Delta/M15A_M30A_Flex_SunSpec/WebdynSunPM/INV_Delta_M15A_M30A_Flex_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M15A_M30A_Flex_SunSpec",
+      "registers": 82,
+      "size_bytes": 4402
+    },
+    {
+      "filename": "INV_Delta_M30A_Flex_Strings.csv",
+      "path": "Delta/M30A_Flex_Strings/WebdynSunPM/INV_Delta_M30A_Flex_Strings.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M30A_Flex_Strings",
+      "registers": 17,
+      "size_bytes": 984
+    },
+    {
+      "filename": "INV_Delta_M50A_Flex_Strings.csv",
+      "path": "Delta/M50A_Flex_Strings/WebdynSunPM/INV_Delta_M50A_Flex_Strings.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M50A_Flex_Strings",
+      "registers": 29,
+      "size_bytes": 1695
+    },
+    {
+      "filename": "INV_Delta_M50A_Flex_SunSpec.csv",
+      "path": "Delta/M50A_Flex_SunSpec/WebdynSunPM/INV_Delta_M50A_Flex_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M50A_Flex_SunSpec",
+      "registers": 95,
+      "size_bytes": 5155
+    },
+    {
+      "filename": "INV_Delta_M70A_Flex_SunSpec.csv",
+      "path": "Delta/M70A_Flex_SunSpec/WebdynSunPM/INV_Delta_M70A_Flex_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M70A_Flex_SunSpec",
+      "registers": 95,
+      "size_bytes": 5161
+    },
+    {
+      "filename": "INV_Delta_M70A_Strings.csv",
+      "path": "Delta/M70A_Strings/WebdynSunPM/INV_Delta_M70A_Strings.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M70A_Strings",
+      "registers": 41,
+      "size_bytes": 2410
+    },
+    {
+      "filename": "INV_Delta_M70A_SunSpec.csv",
+      "path": "Delta/M70A_SunSpec/WebdynSunPM/INV_Delta_M70A_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M70A_SunSpec",
+      "registers": 93,
+      "size_bytes": 5044
+    },
+    {
+      "filename": "INV_Delta_M_Series_Controls.csv",
+      "path": "Delta/M_Series_Controls/WebdynSunPM/INV_Delta_M_Series_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M_Series_Controls",
+      "registers": 16,
+      "size_bytes": 939
+    },
+    {
       "filename": "INV_Delta_MARKET_SunSpec_Generic.csv",
       "path": "Delta/MARKET_SunSpec/WebdynSunPM/INV_Delta_MARKET_SunSpec_Generic.csv",
       "prefix": "INV",
@@ -1099,6 +1198,33 @@
       "model": "MODBUS_DELTA",
       "registers": 656,
       "size_bytes": 31883
+    },
+    {
+      "filename": "INV_Delta_RPI_M30A_SunSpec.csv",
+      "path": "Delta/RPI_M30A_SunSpec/WebdynSunPM/INV_Delta_RPI_M30A_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "RPI_M30A_SunSpec",
+      "registers": 73,
+      "size_bytes": 3893
+    },
+    {
+      "filename": "INV_Delta_RPI_M50A_Controls.csv",
+      "path": "Delta/RPI_M50A_Controls/WebdynSunPM/INV_Delta_RPI_M50A_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "RPI_M50A_Controls",
+      "registers": 15,
+      "size_bytes": 884
+    },
+    {
+      "filename": "INV_Delta_RPI_M50A_SunSpec.csv",
+      "path": "Delta/RPI_M50A_SunSpec/WebdynSunPM/INV_Delta_RPI_M50A_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "RPI_M50A_SunSpec",
+      "registers": 69,
+      "size_bytes": 3677
     },
     {
       "filename": "INV_Delta_Sunspec_Generic.csv",
@@ -7898,6 +8024,105 @@
       "size_bytes": 15805
     },
     {
+      "filename": "INV_Delta_M100A_280_Strings.csv",
+      "path": "Delta/M100A_280_Strings/WebdynSunPM/INV_Delta_M100A_280_Strings.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M100A_280_Strings",
+      "registers": 37,
+      "size_bytes": 2175
+    },
+    {
+      "filename": "INV_Delta_M100A_280_SunSpec.csv",
+      "path": "Delta/M100A_280_SunSpec/WebdynSunPM/INV_Delta_M100A_280_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M100A_280_SunSpec",
+      "registers": 106,
+      "size_bytes": 5826
+    },
+    {
+      "filename": "INV_Delta_M15A_Flex_Strings.csv",
+      "path": "Delta/M15A_Flex_Strings/WebdynSunPM/INV_Delta_M15A_Flex_Strings.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M15A_Flex_Strings",
+      "registers": 13,
+      "size_bytes": 750
+    },
+    {
+      "filename": "INV_Delta_M15A_M30A_Flex_SunSpec.csv",
+      "path": "Delta/M15A_M30A_Flex_SunSpec/WebdynSunPM/INV_Delta_M15A_M30A_Flex_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M15A_M30A_Flex_SunSpec",
+      "registers": 82,
+      "size_bytes": 4402
+    },
+    {
+      "filename": "INV_Delta_M30A_Flex_Strings.csv",
+      "path": "Delta/M30A_Flex_Strings/WebdynSunPM/INV_Delta_M30A_Flex_Strings.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M30A_Flex_Strings",
+      "registers": 17,
+      "size_bytes": 984
+    },
+    {
+      "filename": "INV_Delta_M50A_Flex_Strings.csv",
+      "path": "Delta/M50A_Flex_Strings/WebdynSunPM/INV_Delta_M50A_Flex_Strings.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M50A_Flex_Strings",
+      "registers": 29,
+      "size_bytes": 1695
+    },
+    {
+      "filename": "INV_Delta_M50A_Flex_SunSpec.csv",
+      "path": "Delta/M50A_Flex_SunSpec/WebdynSunPM/INV_Delta_M50A_Flex_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M50A_Flex_SunSpec",
+      "registers": 95,
+      "size_bytes": 5155
+    },
+    {
+      "filename": "INV_Delta_M70A_Flex_SunSpec.csv",
+      "path": "Delta/M70A_Flex_SunSpec/WebdynSunPM/INV_Delta_M70A_Flex_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M70A_Flex_SunSpec",
+      "registers": 95,
+      "size_bytes": 5161
+    },
+    {
+      "filename": "INV_Delta_M70A_Strings.csv",
+      "path": "Delta/M70A_Strings/WebdynSunPM/INV_Delta_M70A_Strings.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M70A_Strings",
+      "registers": 41,
+      "size_bytes": 2410
+    },
+    {
+      "filename": "INV_Delta_M70A_SunSpec.csv",
+      "path": "Delta/M70A_SunSpec/WebdynSunPM/INV_Delta_M70A_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M70A_SunSpec",
+      "registers": 93,
+      "size_bytes": 5044
+    },
+    {
+      "filename": "INV_Delta_M_Series_Controls.csv",
+      "path": "Delta/M_Series_Controls/WebdynSunPM/INV_Delta_M_Series_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "M_Series_Controls",
+      "registers": 16,
+      "size_bytes": 939
+    },
+    {
       "filename": "INV_Delta_MARKET_SunSpec_Generic.csv",
       "path": "Delta/MARKET_SunSpec/WebdynSunPM/INV_Delta_MARKET_SunSpec_Generic.csv",
       "prefix": "INV",
@@ -7914,6 +8139,33 @@
       "model": "MODBUS_DELTA",
       "registers": 656,
       "size_bytes": 31883
+    },
+    {
+      "filename": "INV_Delta_RPI_M30A_SunSpec.csv",
+      "path": "Delta/RPI_M30A_SunSpec/WebdynSunPM/INV_Delta_RPI_M30A_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "RPI_M30A_SunSpec",
+      "registers": 73,
+      "size_bytes": 3893
+    },
+    {
+      "filename": "INV_Delta_RPI_M50A_Controls.csv",
+      "path": "Delta/RPI_M50A_Controls/WebdynSunPM/INV_Delta_RPI_M50A_Controls.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "RPI_M50A_Controls",
+      "registers": 15,
+      "size_bytes": 884
+    },
+    {
+      "filename": "INV_Delta_RPI_M50A_SunSpec.csv",
+      "path": "Delta/RPI_M50A_SunSpec/WebdynSunPM/INV_Delta_RPI_M50A_SunSpec.csv",
+      "prefix": "INV",
+      "manufacturer": "Delta",
+      "model": "RPI_M50A_SunSpec",
+      "registers": 69,
+      "size_bytes": 3677
     },
     {
       "filename": "INV_Delta_Sunspec_Generic.csv",

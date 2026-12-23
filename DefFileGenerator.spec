@@ -95,6 +95,7 @@ collected_hiddenimports = [
     "DefFileGenerator.vendors.abb",
     "DefFileGenerator.vendors.carlogavazzi",
     "DefFileGenerator.vendors.classic",
+    "DefFileGenerator.vendors.delta_maps",
     "DefFileGenerator.vendors.dyness",
     "DefFileGenerator.vendors.foxess",
     "DefFileGenerator.vendors.fronius",

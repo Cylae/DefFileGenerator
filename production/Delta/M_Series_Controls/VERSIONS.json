@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "M_Series_Controls",
+  "updated_at": "2026-12-23T04:47:04+00:00",
+  "sources": [
+    {
+      "filename": "Delta-Sunspec protocol_v1.23_20220906.xlsx",
+      "size_bytes": 233828,
+      "sha256": "bb6eefa44426d0beab615663da93ac56a7198eb42b950621d8744c2f50b0ef6a"
+    },
+    {
+      "filename": "M15A-flex_COM115.xlsx",
+      "size_bytes": 47978,
+      "sha256": "c65f2249fa1653e1036d7e8dce509ce5be162e47a0db8bf35a40c0ede1f4e738"
+    },
+    {
+      "filename": "M30A-flex_COM117.xlsx",
+      "size_bytes": 47977,
+      "sha256": "b8eb16319b36dc6c9f8c00841864cde9aa74046fb789be8f568fd285134d0484"
+    },
+    {
+      "filename": "M30A_COM147.xlsx",
+      "size_bytes": 43510,
+      "sha256": "01b2f918f4b47a4da5be520924d5705022cfc425af38e66db5647d9029f2114f"
+    },
+    {
+      "filename": "M50A-flex_COM114.xlsx",
+      "size_bytes": 48596,
+      "sha256": "9d391b98bebaaf6f338c976652c4f1c617d2ba7de96571e7b86e3b12135f54f9"
+    },
+    {
+      "filename": "M70A_COM01.20.xlsx",
+      "size_bytes": 48598,
+      "sha256": "6213954085a7370187cdbcb6359fa9957e885714b34ffef5d1dbf84ffef9c92c"
+    },
+    {
+      "filename": "M70AFLEX_COM01.28.xlsx",
+      "size_bytes": 48602,
+      "sha256": "f9fd5d1613244c275b04c273fc4401a0fbfeb8ff4ed11f39ea21745db18e5df9"
+    },
+    {
+      "filename": "M100A_280_COM1.15.xlsx",
+      "size_bytes": 49116,
+      "sha256": "0d03d3198bbfefae45a12f2369f4bea5c45c010489ca09ae26bd5947aa444d3e"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Delta_M_Series_Controls.csv": {
+      "file": "WebdynSunPM/INV_Delta_M_Series_Controls.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "03eb69405aadab86531dd4eb8df7ae0802f4aa2948f19e2abb3e6468bda37984",
+      "size_bytes": 939,
+      "register_count": 16,
+      "updated_at": "2026-12-23T04:47:04+00:00",
+      "sources": [
+        "Delta-Sunspec protocol_v1.23_20220906.xlsx",
+        "M15A-flex_COM115.xlsx",
+        "M30A-flex_COM117.xlsx",
+        "M30A_COM147.xlsx",
+        "M50A-flex_COM114.xlsx",
+        "M70A_COM01.20.xlsx",
+        "M70AFLEX_COM01.28.xlsx",
+        "M100A_280_COM1.15.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "03eb69405aadab86531dd4eb8df7ae0802f4aa2948f19e2abb3e6468bda37984",
+          "size_bytes": 939,
+          "register_count": 16,
+          "updated_at": "2026-12-23T04:47:04+00:00",
+          "sources": [
+            "Delta-Sunspec protocol_v1.23_20220906.xlsx",
+            "M15A-flex_COM115.xlsx",
+            "M30A-flex_COM117.xlsx",
+            "M30A_COM147.xlsx",
+            "M50A-flex_COM114.xlsx",
+            "M70A_COM01.20.xlsx",
+            "M70AFLEX_COM01.28.xlsx",
+            "M100A_280_COM1.15.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Delta_M_Series_Controls.ini": {
+      "file": "WebdynSun/INV_Delta_M_Series_Controls.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "acbbb28e5ce08e1b61beace6644c081bd1383a539dc9d88f993a8c1621ef1ec6",
+      "size_bytes": 1048,
+      "register_count": 16,
+      "updated_at": "2026-12-23T04:47:04+00:00",
+      "sources": [
+        "Delta-Sunspec protocol_v1.23_20220906.xlsx",
+        "M15A-flex_COM115.xlsx",
+        "M30A-flex_COM117.xlsx",
+        "M30A_COM147.xlsx",
+        "M50A-flex_COM114.xlsx",
+        "M70A_COM01.20.xlsx",
+        "M70AFLEX_COM01.28.xlsx",
+        "M100A_280_COM1.15.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "acbbb28e5ce08e1b61beace6644c081bd1383a539dc9d88f993a8c1621ef1ec6",
+          "size_bytes": 1048,
+          "register_count": 16,
+          "updated_at": "2026-12-23T04:47:04+00:00",
+          "sources": [
+            "Delta-Sunspec protocol_v1.23_20220906.xlsx",
+            "M15A-flex_COM115.xlsx",
+            "M30A-flex_COM117.xlsx",
+            "M30A_COM147.xlsx",
+            "M50A-flex_COM114.xlsx",
+            "M70A_COM01.20.xlsx",
+            "M70AFLEX_COM01.28.xlsx",
+            "M100A_280_COM1.15.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}

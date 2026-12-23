@@ -4,7 +4,7 @@
 
 Organized by `<Manufacturer>/<Range>/` with `WebdynSunPM/` (`.csv`), `WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`).
 
-Contains **757 definition files** (`WebdynSunPM/*.csv`), **757 `.ini` companions** (`WebdynSun/*.ini`), across **152 manufacturers**.
+Contains **771 definition files** (`WebdynSunPM/*.csv`), **771 `.ini` companions** (`WebdynSun/*.ini`), across **152 manufacturers**.
 
 ## Quick Lookup / Recherche rapide
 
@@ -19,7 +19,7 @@ Contains **757 definition files** (`WebdynSunPM/*.csv`), **757 `.ini` companions
 |---|---|---:|---:|---:|
 | `BAT_` | Battery | 27 | 12,799 | 2,592 |
 | `COM_` | Logger / Gateway | 30 | 10,539 | 2,163 |
-| `INV_` | Inverter | 342 | 100,619 | 12,326 |
+| `INV_` | Inverter | 356 | 101,400 | 12,625 |
 | `MET_` | Meter | 166 | 26,297 | 2,906 |
 | `OTH_` | Other / IO | 122 | 36,787 | 2,401 |
 | `SEN_` | Sensor | 70 | 1,806 | 181 |
@@ -55,7 +55,7 @@ Contains **757 definition files** (`WebdynSunPM/*.csv`), **757 `.ini` companions
 | [`Chint`](./Chint/) | 4 | 4 | 4 | 119 | 82 |
 | [`Circutor`](./Circutor/) | 4 | 4 | 4 | 144 | 42 |
 | [`CyberPower`](./CyberPower/) | 7 | 7 | 7 | 907 | 448 |
-| [`Delta`](./Delta/) | 21 | 21 | 21 | 13,213 | 624 |
+| [`Delta`](./Delta/) | 35 | 35 | 35 | 13,994 | 923 |
 | [`DeltaOhm`](./DeltaOhm/) | 2 | 2 | 2 | 16 | 0 |
 | [`Deye`](./Deye/) | 5 | 5 | 5 | 1,079 | 68 |
 | [`Dyness`](./Dyness/) | 1 | 1 | 1 | 1,019 | 54 |
@@ -201,7 +201,7 @@ Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbook
 | **Chint** | Protocol | `7` | `5` |
 | **Circutor** | Protocol | `3` | `4` |
 | **CyberPower** | Protocol | `1` | `0` |
-| **Delta** | Protocol | `11` | `22` |
+| **Delta** | Protocol | `11` | `51` |
 | **DeltaOhm** | Protocol | `1` | `1` |
 | **Deye** | Protocol | `2` | `2` |
 | **Dyness** | Battery, Protocol | `2` | `2` |

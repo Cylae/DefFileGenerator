@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Delta",
+  "range": "RPI_M50A_SunSpec",
+  "updated_at": "2026-12-23T04:47:04+00:00",
+  "sources": [
+    {
+      "filename": "Delta-Sunspec protocol_v1.23_20220906.xlsx",
+      "size_bytes": 233828,
+      "sha256": "bb6eefa44426d0beab615663da93ac56a7198eb42b950621d8744c2f50b0ef6a"
+    },
+    {
+      "filename": "M50A_COM139.xlsx",
+      "size_bytes": 39811,
+      "sha256": "dce55a68067b05074631e4d50e12e87ac690c5d3f7188b904fc9c0709235180a"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Delta_RPI_M50A_SunSpec.csv": {
+      "file": "WebdynSunPM/INV_Delta_RPI_M50A_SunSpec.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "63297efd2244feaabfce1202cfff23e7eed0f6eede08ea66d4c6f5548a455503",
+      "size_bytes": 3677,
+      "register_count": 69,
+      "updated_at": "2026-12-23T04:47:04+00:00",
+      "sources": [
+        "Delta-Sunspec protocol_v1.23_20220906.xlsx",
+        "M50A_COM139.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "63297efd2244feaabfce1202cfff23e7eed0f6eede08ea66d4c6f5548a455503",
+          "size_bytes": 3677,
+          "register_count": 69,
+          "updated_at": "2026-12-23T04:47:04+00:00",
+          "sources": [
+            "Delta-Sunspec protocol_v1.23_20220906.xlsx",
+            "M50A_COM139.xlsx"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Delta_RPI_M50A_SunSpec.ini": {
+      "file": "WebdynSun/INV_Delta_RPI_M50A_SunSpec.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f55d7540cc3df590ff7abb2adf895404e0065a967d0909354089eda92101359c",
+      "size_bytes": 3387,
+      "register_count": 69,
+      "updated_at": "2026-12-23T04:47:04+00:00",
+      "sources": [
+        "Delta-Sunspec protocol_v1.23_20220906.xlsx",
+        "M50A_COM139.xlsx"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f55d7540cc3df590ff7abb2adf895404e0065a967d0909354089eda92101359c",
+          "size_bytes": 3387,
+          "register_count": 69,
+          "updated_at": "2026-12-23T04:47:04+00:00",
+          "sources": [
+            "Delta-Sunspec protocol_v1.23_20220906.xlsx",
+            "M50A_COM139.xlsx"
+          ]
+        }
+      ]
+    }
+  }
+}
