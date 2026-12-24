@@ -153,9 +153,9 @@ def _check_excel_archive(
                     archive_limit - total_decompressed,
                     archive_limit=archive_limit,
                 )
-                norm_member_name = member.filename.replace("\\", "/").lstrip("/").lower()
-                if norm_member_name.startswith("xl/worksheets/") and norm_member_name.endswith(
-                    ".xml"
+                norm_member_name = member.filename.replace("\\", "/").lstrip("./").lower()
+                if norm_member_name.endswith(".xml") and (
+                    norm_member_name.startswith("xl/") or "sheet" in norm_member_name
                 ):
                     _check_merged_ranges(
                         bounded,
@@ -163,6 +163,16 @@ def _check_excel_archive(
                         has_defusedxml=has_defusedxml,
                         et_mod=et_mod,
                     )
+                elif norm_member_name.endswith(".rels"):
+                    use_defusedxml = HAS_DEFUSEDXML if has_defusedxml is None else has_defusedxml
+                    et_backend = ET if et_mod is None else et_mod
+                    if not use_defusedxml or et_backend is None:
+                        raise ExtractionError("defusedxml is required to inspect Excel .rels XML.")
+                    try:
+                        for _, element in et_backend.iterparse(bounded, forbid_dtd=True):
+                            element.clear()
+                    except SECURITY_EXCEPTIONS + XML_PARSE_ERRORS as exc:
+                        raise ExtractionError(f"Invalid .rels XML: {exc}") from exc
                 else:
                     while bounded.read(65536):
                         pass

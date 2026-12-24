@@ -285,6 +285,7 @@ class Generator:
         warned_lines: set[tuple[int, int]] | None = None,
         *,
         log_warnings: bool = True,
+        record_on_overlap: bool = True,
     ) -> bool:
         return _core_check_address_overlap(
             info1,
@@ -295,6 +296,7 @@ class Generator:
             address_usage,
             warned_lines,
             log_warnings=log_warnings,
+            record_on_overlap=record_on_overlap,
         )
 
     @staticmethod
@@ -431,8 +433,6 @@ class Generator:
                     f"Line {line_num}: Invalid Type '{dtype_raw}' (normalized to '{dtype}'). Skipping."
                 )
                 continue
-            if byte_order:
-                dtype = apply_byte_order(dtype, byte_order, override=False)
 
             match_str = RE_TYPE_STR_CONV.match(dtype)
             if match_str:
@@ -446,6 +446,9 @@ class Generator:
                     address = f"{address}_{match_str.group(1)}"
             elif dtype == "BITS" and "_" not in address:
                 address = f"{address}_0_16"
+
+            if byte_order:
+                dtype = apply_byte_order(dtype, byte_order, override=False)
 
             if address_convention != "none":
                 resolved_addr, inferred_fc = resolve_modicon_address_str(
@@ -527,7 +530,14 @@ class Generator:
 
             info1 = self._determine_info1(reg_type_str, line_num)
             if self._check_address_overlap(
-                info1, address, dtype, name, line_num, address_usage, warned_lines
+                info1,
+                address,
+                dtype,
+                name,
+                line_num,
+                address_usage,
+                warned_lines,
+                record_on_overlap=(deduplicate_policy == "warn"),
             ):
                 self._record(
                     line_num,
@@ -578,7 +588,7 @@ class Generator:
                         "alerte",
                         "trip",
                         "warning",
-                        "défaut",
+                        "d\u00e9faut",
                         "defaut",
                     )
                 ):

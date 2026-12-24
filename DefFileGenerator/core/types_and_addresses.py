@@ -109,6 +109,7 @@ DEFAULT_REGISTER_TYPE_MAP: dict[str, str] = {
     "0x05": MODBUS_COIL,
     "fc15": MODBUS_COIL,
     "15": MODBUS_COIL,
+    "0x0f": MODBUS_COIL,
     "0x15": MODBUS_COIL,
     "do": MODBUS_COIL,
     "di": MODBUS_DISCRETE,
@@ -242,13 +243,15 @@ def validate_type(dtype: str) -> bool:
     if str_conv_match and (len(str_conv_match[1]) > 10 or int(str_conv_match[1]) <= 0):
         return False
     norm_upper = normalize_type(dtype_upper)
+    norm_str_match = RE_TYPE_STR_CONV.match(norm_upper)
+    if norm_str_match:
+        return len(norm_str_match[1]) <= 10 and int(norm_str_match[1]) > 0
     return (
         bool(RE_TYPE_NUMERIC.match(dtype_upper))
         or bool(str_conv_match)
         or norm_upper in _COMMON_VALID_NUMERIC
         or norm_upper in _VALID_SPECIAL_TYPES
         or bool(RE_TYPE_NUMERIC.match(norm_upper))
-        or bool(RE_TYPE_STR_CONV.match(norm_upper))
     )
 
 
@@ -477,6 +480,7 @@ def check_address_overlap(
     warned_lines: set[tuple[int, int]] | None = None,
     *,
     log_warnings: bool = True,
+    record_on_overlap: bool = True,
 ) -> bool:
     """Check for address collisions across registers using O(log N) interval bisect."""
     if isinstance(info1, RegisterEntry):
@@ -506,6 +510,8 @@ def check_address_overlap(
         addr_part = address_val.split("_")[0]
         start_addr = int(normalize_address_val(addr_part))
         reg_count = get_register_count(dtype_val, address_val)
+        if reg_count <= 0:
+            return False
         end_addr = start_addr + reg_count - 1
 
         if info1_val not in address_usage:
@@ -567,6 +573,9 @@ def check_address_overlap(
                         )
                     warned_lines.add(warn_key)
                 break
+
+        if overlap_detected and not record_on_overlap:
+            return True
 
         b_start, b_end = current_bits if current_bits is not None else (-1, -1)
         bisect.insort(

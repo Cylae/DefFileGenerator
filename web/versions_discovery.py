@@ -33,10 +33,12 @@ logger = logging.getLogger("DefFileGenerator.web")
 
 _SENSITIVE_REPO_TREES = frozenset(
     {
+        "catalog",
         "definitions_history",
         "deffilegenerator",
         "docs",
         "examples",
+        "logs",
         "scripts",
         "sources",
         "tests",
@@ -57,6 +59,7 @@ def _confine_path(raw_path: str, *, allow_temp: bool = False) -> str:
         or raw_path.startswith("\\\\")
         or raw_path.startswith("//")
         or candidate.drive.startswith("\\\\")
+        or (candidate.drive and not candidate.is_absolute())
         or ".." in candidate.parts
     ):
         raise HTTPException(status_code=400, detail="Invalid or unsafe path.")
@@ -91,7 +94,8 @@ def _confine_path(raw_path: str, *, allow_temp: bool = False) -> str:
 def _validate_commit_id(commit_id: str) -> str:
     if (
         not commit_id
-        or any(c in commit_id for c in "/\\..\x00")
+        or any(c in commit_id for c in "/\\\x00")
+        or ".." in commit_id
         or not commit_id.replace("-", "").replace("_", "").isalnum()
     ):
         raise HTTPException(status_code=400, detail="Invalid commit identifier.")
@@ -214,7 +218,7 @@ def get_version_diff(
 def create_version_commit(payload: CommitRequest) -> dict[str, Any]:
     """Creates a new version commit snapshot."""
 
-    safe_path = _confine_path(payload.path, allow_temp=True)
+    safe_path = _confine_path(payload.path, allow_temp=False)
     vc = app_override("_get_version_control", _get_version_control)()
     tags = [t.strip() for t in payload.tag.split(",") if t.strip()] if payload.tag else None
     try:
@@ -242,7 +246,7 @@ def restore_version_commit(payload: RestoreRequest) -> dict[str, Any]:
 
     _validate_commit_id(payload.commit_id)
     validated_name = _validate_version_filename(payload.file_name)
-    safe_target = _confine_path(payload.target_dir, allow_temp=True)
+    safe_target = _confine_path(payload.target_dir, allow_temp=False)
     vc = app_override("_get_version_control", _get_version_control)()
     try:
         restored = vc.restore(
@@ -273,6 +277,8 @@ def get_duplicates_report(path: str = "production") -> dict[str, Any]:
     """Returns comprehensive duplicate detection analysis."""
 
     safe_path = _confine_path(path, allow_temp=False)
+    if not Path(safe_path).is_dir():
+        raise HTTPException(status_code=404, detail="Target directory not found.")
     from DefFileGenerator.duplicate_detector import DuplicateDetector
 
     detector = DuplicateDetector(safe_path)

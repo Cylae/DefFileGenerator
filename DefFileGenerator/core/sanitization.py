@@ -150,8 +150,10 @@ def calculate_coefficients(
     factor_str: Any, offset_str: Any, scale_factor_str: Any, *, reject_invalid: bool = False
 ) -> tuple[str, str]:
     """Calculate Webdyn linear scaling coefficients (CoefA, CoefB)."""
-    factor = parse_numeric(factor_str, default=math.nan if reject_invalid and factor_str else 1.0)
-    offset = parse_numeric(offset_str, default=math.nan if reject_invalid and offset_str else 0.0)
+    has_factor = factor_str is not None and bool(str(factor_str).strip())
+    has_offset = offset_str is not None and bool(str(offset_str).strip())
+    factor = parse_numeric(factor_str, default=math.nan if reject_invalid and has_factor else 1.0)
+    offset = parse_numeric(offset_str, default=math.nan if reject_invalid and has_offset else 0.0)
     if reject_invalid and not (math.isfinite(factor) and math.isfinite(offset)):
         raise ValueError("Non-finite or invalid scaling coefficient")
     try:

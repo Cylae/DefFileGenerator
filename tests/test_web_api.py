@@ -286,24 +286,35 @@ class TestWebApiAndStaticAssets(unittest.TestCase):
         self.assertEqual(response.status_code, 404)
 
     def test_api_versions_restore_to_temp_dir(self) -> None:
-        """Verifies restoring definitions from a commit to a target directory."""
+        """Verifies restoring definitions within workspace root and rejecting arbitrary OS temp."""
         history = self.client.get("/api/versions?limit=1").json()
         if not history:
             self.skipTest("No commits in history to test restore")
 
         commit_id = history[0]["commit_id"]
         with tempfile.TemporaryDirectory() as tmp_dir:
-            payload = {
-                "commit_id": commit_id,
-                "target_dir": str(tmp_dir),
-                "file_name": None,
-            }
-            response = self.client.post("/api/versions/restore", json=payload)
+            # Arbitrary OS temp outside workspace must be rejected
+            rejected = self.client.post(
+                "/api/versions/restore",
+                json={"commit_id": commit_id, "target_dir": str(tmp_dir), "file_name": None},
+            )
+            self.assertEqual(rejected.status_code, 403)
+
+            # Subdirectory inside workspace root succeeds
+            restore_dir = Path(tmp_dir) / "restore_out"
+            with patch("web.versions_discovery._WORKSPACE_ROOT", Path(tmp_dir)):
+                payload = {
+                    "commit_id": commit_id,
+                    "target_dir": "restore_out",
+                    "file_name": None,
+                }
+                response = self.client.post("/api/versions/restore", json=payload)
             self.assertEqual(response.status_code, 200)
             data = response.json()
             self.assertTrue(data["success"])
             self.assertEqual(data["commit_id"], commit_id)
             self.assertGreater(data["restored_count"], 0)
+            self.assertTrue(restore_dir.is_dir())
 
     def test_api_duplicates_report(self) -> None:
         """Verifies GET /api/duplicates returns complete report with clusters."""

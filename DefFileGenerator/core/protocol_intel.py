@@ -61,11 +61,15 @@ def resolve_modicon_address_str(address: str, convention: str = "none") -> tuple
         return address, None
 
     base_str, sep, suffix = clean.partition("_")
-    norm_base = normalize_address_val(base_str)
-    if not norm_base or not re.fullmatch(r"-?\d+", norm_base):
-        return address, None
+    if base_str.isascii() and base_str.isdigit():
+        raw_int = int(base_str, 10)
+    else:
+        norm_base = normalize_address_val(base_str)
+        if not norm_base or not re.fullmatch(r"-?\d+", norm_base):
+            return address, None
+        raw_int = int(norm_base)
 
-    resolved_int, reg_type = resolve_modicon_address(int(norm_base), convention)
+    resolved_int, reg_type = resolve_modicon_address(raw_int, convention)
     resolved_str = f"{resolved_int}{sep}{suffix}" if sep else str(resolved_int)
     return resolved_str, reg_type
 
@@ -96,11 +100,15 @@ _MUL_RE = re.compile(rf"^\s*[x*\u00d7]\s*({_NUM_RE}){_UNIT_TAIL_RE}\s*$", re.IGN
 _DIV_RE = re.compile(rf"^\s*(?:1\s*[:/]\s*|[/\u00f7]\s*)({_NUM_RE}){_UNIT_TAIL_RE}\s*$")
 _POW_RE = re.compile(r"^\s*10\s*(?:\^|\*\*)\s*([+-]?\d+)\s*$")
 _LIN_MUL_RE = re.compile(
-    rf"^\s*(?:raw|x)\s*\*\s*({_NUM_RE})\s*([+-])\s*({_NUM_RE})\s*$",
+    rf"^\s*(?:raw|x)\s*\*\s*({_NUM_RE})(?:\s*([+-])\s*({_NUM_RE}))?\s*$",
+    re.IGNORECASE,
+)
+_REV_MUL_RE = re.compile(
+    rf"^\s*({_NUM_RE})\s*\*\s*(?:raw|x)(?:\s*([+-])\s*({_NUM_RE}))?\s*$",
     re.IGNORECASE,
 )
 _LIN_DIV_RE = re.compile(
-    rf"^\s*(?:raw|x)\s*[/\u00f7]\s*({_NUM_RE})\s*([+-])\s*({_NUM_RE})\s*$",
+    rf"^\s*(?:raw|x)\s*[/\u00f7]\s*({_NUM_RE})(?:\s*([+-])\s*({_NUM_RE}))?\s*$",
     re.IGNORECASE,
 )
 _PAREN_LIN_DIV_RE = re.compile(
@@ -138,13 +146,19 @@ def parse_scaling_expression(text: str) -> tuple[float, float] | None:
         gain = 10.0**exp
     elif m := _LIN_MUL_RE.match(text):
         gain = float(m.group(1))
-        offset = float(m.group(3)) * (1.0 if m.group(2) == "+" else -1.0)
+        if m.group(2) and m.group(3):
+            offset = float(m.group(3)) * (1.0 if m.group(2) == "+" else -1.0)
+    elif m := _REV_MUL_RE.match(text):
+        gain = float(m.group(1))
+        if m.group(2) and m.group(3):
+            offset = float(m.group(3)) * (1.0 if m.group(2) == "+" else -1.0)
     elif m := _LIN_DIV_RE.match(text):
         divisor = float(m.group(1))
         if divisor == 0 or not math.isfinite(divisor):
             return None
         gain = 1.0 / divisor
-        offset = float(m.group(3)) * (1.0 if m.group(2) == "+" else -1.0)
+        if m.group(2) and m.group(3):
+            offset = float(m.group(3)) * (1.0 if m.group(2) == "+" else -1.0)
     elif m := _PAREN_LIN_DIV_RE.match(text):
         divisor = float(m.group(3))
         if divisor == 0 or not math.isfinite(divisor):
@@ -169,14 +183,20 @@ def parse_scaling_expression(text: str) -> tuple[float, float] | None:
 _CASE_SENSITIVE_UNITS: dict[str, str] = {
     "mW": "mW",
     "MW": "MW",
+    "mWh": "mWh",
+    "MWh": "MWh",
     "mV": "mV",
     "MV": "MV",
     "mA": "mA",
     "MA": "MA",
+    "mVA": "mVA",
+    "MVA": "MVA",
     "mHz": "mHz",
     "MHz": "MHz",
     "mvar": "mvar",
     "Mvar": "Mvar",
+    "mvarh": "mvarh",
+    "Mvarh": "Mvarh",
     "mOhm": "m\u03a9",
     "mohm": "m\u03a9",
     "MOhm": "M\u03a9",
@@ -299,34 +319,73 @@ def extract_embedded_unit(name: str) -> tuple[str, str]:
 
 def register_sort_key(row: dict[str, Any]) -> tuple[int, int, int, str]:
     """Deterministic sort key: (FC order, base address, sub-offset, name)."""
-    fc_order_map = {
+    exact_fc = {
         "1": 1,
-        "coil": 1,
+        "01": 1,
+        "0x01": 1,
+        "fc1": 1,
+        "fc01": 1,
+        "5": 1,
+        "05": 1,
+        "0x05": 1,
+        "fc5": 1,
+        "fc05": 1,
+        "15": 1,
+        "0x0f": 1,
+        "0x15": 1,
+        "fc15": 1,
         "2": 2,
-        "discrete": 2,
+        "02": 2,
+        "0x02": 2,
+        "fc2": 2,
+        "fc02": 2,
         "3": 3,
-        "holding": 3,
+        "03": 3,
+        "0x03": 3,
+        "fc3": 3,
+        "fc03": 3,
+        "6": 3,
+        "06": 3,
+        "0x06": 3,
+        "fc6": 3,
+        "fc06": 3,
+        "16": 3,
+        "10": 3,
+        "0x10": 3,
+        "fc16": 3,
+        "fc10": 3,
         "4": 4,
-        "input": 4,
+        "04": 4,
+        "0x04": 4,
+        "fc4": 4,
+        "fc04": 4,
     }
-    raw_fc = (
-        str(
-            row.get("Info1")
-            or row.get("register_type")
-            or row.get("RegisterType")
-            or row.get("Type")
-            or ""
-        )
-        .strip()
-        .lower()
+    raw_fc = next(
+        (
+            str(row[k]).strip().lower()
+            for k in ("Info1", "register_type", "RegisterType", "Type")
+            if row.get(k) not in (None, "")
+        ),
+        "",
     )
-    fc_order = 9
-    for key, val in fc_order_map.items():
-        if raw_fc == key or key in raw_fc:
-            fc_order = val
-            break
+    if raw_fc in exact_fc:
+        fc_order = exact_fc[raw_fc]
+    elif "coil" in raw_fc:
+        fc_order = 1
+    elif "discrete" in raw_fc:
+        fc_order = 2
+    elif "holding" in raw_fc:
+        fc_order = 3
+    elif "input" in raw_fc:
+        fc_order = 4
+    else:
+        fc_order = 9
 
-    raw_addr = str(row.get("Info2") or row.get("address") or row.get("Address") or "0").strip()
+    raw_addr_val = next(
+        (row[k] for k in ("Info2", "address", "Address") if row.get(k) not in (None, "")),
+        "0",
+    )
+    raw_addr = str(raw_addr_val).strip()
     base_str, _, sub_str = raw_addr.partition("_")
     norm_base = normalize_address_val(base_str)
     try:
@@ -335,7 +394,7 @@ def register_sort_key(row: dict[str, Any]) -> tuple[int, int, int, str]:
         base_addr = 0
 
     sub_first = sub_str.partition("_")[0]
-    sub_offset = int(sub_first) if sub_first.isdigit() else -1
+    sub_offset = int(sub_first) if (sub_first.isascii() and sub_first.isdigit()) else -1
 
     name = str(row.get("Name") or row.get("name") or "")
     return fc_order, base_addr, sub_offset, name

@@ -59,9 +59,10 @@ def validate_row_tag(
     issues: list[ValidationIssue],
 ) -> bool:
     """Validate variable Tag uniqueness."""
-    if tag:
-        if tag in seen_tags:
-            msg = f"Line {line_num}: Fatal Error - Duplicate Tag '{tag}' (previously at line {seen_tags[tag]})."
+    tag_clean = str(tag).strip() if tag is not None else ""
+    if tag_clean:
+        if tag_clean in seen_tags:
+            msg = f"Line {line_num}: Fatal Error - Duplicate Tag '{tag_clean}' (previously at line {seen_tags[tag_clean]})."
             logging.error(msg)
             issues.append(
                 ValidationIssue(
@@ -73,7 +74,7 @@ def validate_row_tag(
                 )
             )
             return False
-        seen_tags[tag] = line_num
+        seen_tags[tag_clean] = line_num
     return True
 
 
@@ -388,6 +389,15 @@ def validate_csv_text_detailed(
 
 
 def _detect_csv_encoding(filepath: str, strict: bool) -> tuple[str | None, ValidationReport | None]:
+    if os.path.getsize(filepath) > MAX_DOCUMENT_INPUT_BYTES:
+        msg = f"Input file exceeds maximum size of {MAX_DOCUMENT_INPUT_BYTES} bytes: {filepath}"
+        logging.error(msg)
+        return None, ValidationReport(
+            is_valid=False,
+            register_count=0,
+            issues=[ValidationIssue(0, "ERROR", "IO_ERROR", "file", msg)],
+            stats={"errors": 1, "warnings": 0, "types": {}, "registers": 0},
+        )
     with open(filepath, "rb") as f:
         header_bytes = f.read(4)
         if header_bytes.startswith((b"\xff\xfe", b"\xfe\xff")):
@@ -414,21 +424,10 @@ def _detect_csv_encoding(filepath: str, strict: bool) -> tuple[str | None, Valid
             return "utf-8-sig", None
         if strict:
             return "utf-8", None
-        remaining_budget = max(0, MAX_DOCUMENT_INPUT_BYTES - len(header_bytes))
-        tail_bytes = f.read(remaining_budget + 1)
-        raw_data = header_bytes + tail_bytes
-        if len(raw_data) > MAX_DOCUMENT_INPUT_BYTES:
-            msg = f"Input file exceeds maximum size of {MAX_DOCUMENT_INPUT_BYTES} bytes: {filepath}"
-            logging.error(msg)
-            return None, ValidationReport(
-                is_valid=False,
-                register_count=0,
-                issues=[ValidationIssue(0, "ERROR", "IO_ERROR", "file", msg)],
-                stats={"errors": 1, "warnings": 0, "types": {}, "registers": 0},
-            )
+        sample_bytes = header_bytes + f.read(65532)
         for cand in ("utf-8", "utf-8-sig", "windows-1252"):
             try:
-                raw_data.decode(cand)
+                sample_bytes.decode(cand)
                 return cand, None
             except UnicodeDecodeError:
                 continue
