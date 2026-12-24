@@ -244,8 +244,10 @@ class Extractor:
         return _excel.evaluate_formula_cell(val, evaluated_rows)
 
     @staticmethod
-    def _process_sheet_rows(rows: Sequence[Sequence[Any]]) -> Iterator[dict[str, Any]]:
-        return _excel.process_sheet_rows(rows)
+    def _process_sheet_rows(
+        rows: Sequence[Sequence[Any]], *, sheet_name: str = ""
+    ) -> Iterator[dict[str, Any]]:
+        return _excel.process_sheet_rows(rows, sheet_name=sheet_name)
 
     @staticmethod
     def _iter_excel_sheets(
@@ -317,6 +319,8 @@ class Extractor:
         self,
         tables: Iterable[Iterable[dict[str, Any]]] | None,
         address_offset: int = 0,
+        *,
+        canonical_tags: bool = False,
     ) -> Iterator[dict[str, Any]]:
         """Map extracted tables to canonical Webdyn fields and normalize register rows."""
         return _mapper.map_and_clean(
@@ -327,6 +331,7 @@ class Extractor:
             report_fn=self._report,
             fuzzy_score_fn=self._fuzzy_header_score,
             normalize_scaling_fn=self._normalize_scaling,
+            canonical_tags=canonical_tags,
         )
 
 

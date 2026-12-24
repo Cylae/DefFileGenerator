@@ -83,7 +83,9 @@ def evaluate_formula_cell(val: Any, evaluated_rows: list[list[Any]]) -> Any:
     return val
 
 
-def process_sheet_rows(rows: Sequence[Sequence[Any]]) -> Iterator[dict[str, Any]]:
+def process_sheet_rows(
+    rows: Sequence[Sequence[Any]], *, sheet_name: str = ""
+) -> Iterator[dict[str, Any]]:
     """
     Processes raw extracted worksheet rows into dictionary rows with header detection,
     function code recognition, and secondary header filtering.
@@ -157,7 +159,7 @@ def process_sheet_rows(rows: Sequence[Sequence[Any]]) -> Iterator[dict[str, Any]
             data_rows = rows[first_non_empty:]
 
     headers = [str(h).strip() if h is not None else "" for h in header_row]
-    current_reg_type = ""
+    current_reg_type = _section_register_type(sheet_name) or ""
     for pre_row in rows[:best_idx]:
         pre_text = " ".join(str(c) for c in pre_row if c is not None)
         current_reg_type = _section_register_type(pre_text) or current_reg_type
@@ -265,7 +267,7 @@ def iter_excel_sheets(
                                 for c in range(clow, min(chigh, effective_cols)):
                                     if raw_rows[r][c] is None or str(raw_rows[r][c]).strip() == "":
                                         raw_rows[r][c] = top_left
-                yield from process_sheet_rows(raw_rows)
+                yield from process_sheet_rows(raw_rows, sheet_name=name)
 
             yield (name, sheet_generator_xls())
 
@@ -384,7 +386,7 @@ def iter_excel_sheets(
                                             or str(rows[r_idx][c_idx]).strip() == ""
                                         ):
                                             rows[r_idx][c_idx] = top_left
-                yield from process_sheet_rows(rows)
+                yield from process_sheet_rows(rows, sheet_name=name)
 
             yield (sname, sheet_generator())
     finally:

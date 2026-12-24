@@ -10,6 +10,7 @@ from collections.abc import Callable, Iterable
 from functools import lru_cache
 from typing import Any
 
+from DefFileGenerator.core.protocol_intel import parse_scaling_expression
 from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.knowledge_miner import parse_function_code_from_text
 
@@ -219,7 +220,9 @@ _SECTION_CODE = re.compile(
 )
 _SECTION_LABEL = re.compile(
     r"\b(?:read coils?|write coils?|multiple coils?|single coils?|discrete inputs?|"
-    r"input registers?|holding registers?)\b",
+    r"input reg(?:ister)?s?|holding reg(?:ister)?s?|"
+    r"registres?\s+d['\u2019]entr[e\u00e9]e|registres?\s+de\s+maintien|"
+    r"eingangsregister|halteregister)\b",
     re.IGNORECASE,
 )
 _CODE_ALIASES = Generator().register_type_map
@@ -256,6 +259,10 @@ COLUMN_MAPPING: dict[str, list[str]] = {
         "fcno",
         "fc",
         "fun",
+        "funktionscode",
+        "codigo funcion",
+        "código función",
+        "codice funzione",
     ],
     "Address": [
         "address",
@@ -307,6 +314,11 @@ COLUMN_MAPPING: dict[str, list[str]] = {
         "high byte",
         "high-byte",
         "highbyte",
+        "dirección",
+        "direccion",
+        "indirizzo",
+        "reg. addr",
+        "reg addr",
         "地址",
         "地址 (dec)",
         "地址(dec)",
@@ -356,6 +368,11 @@ COLUMN_MAPPING: dict[str, list[str]] = {
         "register",
         "function",
         "fonction",
+        "nombre",
+        "descripción",
+        "descripcion",
+        "descrizione",
+        "nome",
         "信号名称",
         "数据名称",
         "点名",
@@ -382,6 +399,9 @@ COLUMN_MAPPING: dict[str, list[str]] = {
         "data format",
         "format / daten-typ",
         "daten-typ",
+        "datentyp",
+        "tipo de datos",
+        "tipo dato",
         "数据类型",
         "格式",
     ],
@@ -396,6 +416,9 @@ COLUMN_MAPPING: dict[str, list[str]] = {
         "eng. units",
         "engineering unit",
         "einheit",
+        "unidad",
+        "unità",
+        "unita",
         "单位",
     ],
     "Tag": ["tag"],
@@ -434,6 +457,10 @@ COLUMN_MAPPING: dict[str, list[str]] = {
         "facteur",
         "faktor",
         "auflösung",
+        "skalierung",
+        "escala",
+        "fattore",
+        "sf",
     ],
     "Gain": [
         "gain",
@@ -447,6 +474,7 @@ COLUMN_MAPPING: dict[str, list[str]] = {
         "coefb",
         "coef_b",
         "décalage",
+        "desplazamiento",
         "偏置",
     ],
     "ScaleFactor": ["scalefactor", "scale factor"],
@@ -464,6 +492,10 @@ COLUMN_MAPPING: dict[str, list[str]] = {
         "no. of reg",
         "no of reg",
         "number of registers",
+        "anzahl register",
+        "registeranzahl",
+        "longitud",
+        "lunghezza",
         "长度",
     ],
     "StartBit": ["startbit", "start bit", "bit offset", "start_bit"],
@@ -689,6 +721,25 @@ def normalize_scaling(
         if raw is None or not str(raw).strip():
             continue
         parsed = Generator._parse_numeric(raw, default=math.nan)
+        if (
+            not isinstance(raw, bool)
+            and not math.isfinite(parsed)
+            and field in ("Gain", "ScaleFactor", "Factor")
+        ):
+            parsed_expr = parse_scaling_expression(str(raw))
+            if parsed_expr is not None:
+                expr_gain, expr_offset = parsed_expr
+                values["Factor"] = expr_gain
+                if expr_offset != 0.0 and not str(row.get("Offset") or "").strip():
+                    row["Offset"] = str(expr_offset)
+                    values["Offset"] = expr_offset
+                _report(
+                    line,
+                    "SCALING_EXPR_PARSED",
+                    field,
+                    f"Parsed scaling expression {raw!r} -> factor={expr_gain}, offset={expr_offset}",
+                )
+                continue
         try:
             if isinstance(raw, bool) or not math.isfinite(parsed):
                 raise ValueError("Invalid numeric value")

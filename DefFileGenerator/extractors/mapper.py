@@ -38,6 +38,7 @@ def map_and_clean(
     report_fn: Callable[[int, str, str, str], None] | None = None,
     fuzzy_score_fn: Callable[[str, Iterable[str]], float] | None = None,
     normalize_scaling_fn: Callable[[dict[str, Any], int], None] | None = None,
+    canonical_tags: bool = False,
 ) -> Iterator[dict[str, Any]]:
     """
     Resolves table column roles and transforms extracted raw dictionaries into
@@ -536,7 +537,28 @@ def map_and_clean(
             if raw_tag:
                 assigned_tags.add(raw_tag)
             elif var_name:
-                inferred_tag = infer_webdyn_tag(var_name)
+                if canonical_tags:
+                    from DefFileGenerator.semantics.rules import infer_sunpm_tag
+                    from DefFileGenerator.semantics.tags import normalize_tag_to_sunpm
+
+                    inferred_tag = infer_sunpm_tag(variable_name=var_name)
+                    if not inferred_tag:
+                        inferred_tag = normalize_tag_to_sunpm(infer_webdyn_tag(var_name))
+                    rw_check = (
+                        str(new_row.get("Action") or new_row.get("ReadWrite") or "").strip().upper()
+                    )
+                    fc_check = (
+                        str(new_row.get("RegisterType") or current_section_reg_type or "")
+                        .strip()
+                        .lower()
+                    )
+                    is_ro = rw_check in {"R", "RO", "READ", "READ-ONLY", "READ ONLY", "4"} or any(
+                        tok in fc_check for tok in ("input", "discrete", "2", "4")
+                    )
+                    if inferred_tag.startswith("CMD_") and is_ro:
+                        inferred_tag = ""
+                else:
+                    inferred_tag = infer_webdyn_tag(var_name)
                 if inferred_tag and inferred_tag not in assigned_tags:
                     new_row["Tag"] = inferred_tag
                     assigned_tags.add(inferred_tag)

@@ -8,7 +8,7 @@ import logging
 import os
 import re
 import sys
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from typing import Any
 
 from .columns import (
@@ -22,6 +22,7 @@ from .columns import (
     RE_CLEAN_WHITESPACE,
     RE_FIRST_ADDR_CANDIDATE,
     RE_HEX_OR_DEC,
+    _section_register_type,
     infer_table_columns,
     is_secondary_header_row,
 )
@@ -33,6 +34,96 @@ from .security import (
     _read_document_data,
     pdfplumber,
 )
+
+_TEXT_TYPE_TOKEN_RE = re.compile(
+    r"^(?:[UISF](?:8|16|32|64)(?:_(?:W|B|WB))?|U?INT(?:8|16|32|64)|SINT(?:16|32)|"
+    r"FLOAT(?:32|64)?|DOUBLE|BOOL(?:EAN)?|BIT(?:S|MAP)?|STR(?:ING)?\d*|ASCII)$",
+    re.IGNORECASE,
+)
+_TEXT_RW_TOKEN_RE = re.compile(r"^(?:RO|RW|WO|R|W|R/W|READ(?:/WRITE)?|WRITE)$", re.IGNORECASE)
+_TEXT_ADDR_TOKEN_RE = re.compile(
+    r"^(?:\d{1,6}|0x[0-9a-fA-F]{1,8}|[0-9a-fA-F]{1,4}h|\d{1,6}[-~]\d{1,6})$",
+    re.IGNORECASE,
+)
+_TEXT_SPLIT_RE = re.compile(r"\t+|\s{2,}")
+
+
+def _extract_borderless_text_table(target_pages: Sequence[Any]) -> list[dict[str, Any]]:
+    """Recover register rows from borderless PDF text lines when table extraction yields none."""
+    re_hukseflux = re.compile(r"^(\d{1,5}|0x[0-9a-fA-F]+)\s+(\d{1,2})\s+([A-Za-z0-9_]+)\s+(.+)$")
+    text_rows: list[dict[str, Any]] = []
+    current_reg_type: str | None = None
+
+    for page in target_pages:
+        extract_text_fn = getattr(page, "extract_text", None)
+        if not callable(extract_text_fn):
+            continue
+        text = extract_text_fn()
+        if not text:
+            continue
+        for raw_line in text.splitlines():
+            line = raw_line.strip()
+            if not line:
+                continue
+            if len(line) <= 100 and not _TEXT_ADDR_TOKEN_RE.match(line.split()[0]):
+                sec_fc = _section_register_type(line)
+                if sec_fc:
+                    current_reg_type = sec_fc
+                    continue
+
+            m_huk = re_hukseflux.match(line)
+            if m_huk:
+                addr, length, dtype, name = m_huk.groups()
+                row: dict[str, Any] = {
+                    "Address": addr,
+                    "Length": length,
+                    "Type": dtype,
+                    "Name": name,
+                }
+                if current_reg_type:
+                    row["RegisterType"] = current_reg_type
+                text_rows.append(row)
+                continue
+
+            parts = [p.strip() for p in _TEXT_SPLIT_RE.split(line) if p.strip()]
+            if not (3 <= len(parts) <= 8):
+                continue
+            if not _TEXT_ADDR_TOKEN_RE.match(parts[0]):
+                continue
+            type_idx = next(
+                (i for i, tok in enumerate(parts[1:], start=1) if _TEXT_TYPE_TOKEN_RE.match(tok)),
+                None,
+            )
+            if type_idx is None:
+                continue
+
+            row = {"Address": parts[0], "Type": parts[type_idx]}
+            if current_reg_type:
+                row["RegisterType"] = current_reg_type
+
+            remaining = [tok for i, tok in enumerate(parts[1:], start=1) if i != type_idx]
+            name_candidates: list[str] = []
+            for tok in remaining:
+                if "ReadWrite" not in row and _TEXT_RW_TOKEN_RE.match(tok):
+                    row["ReadWrite"] = tok
+                elif "Factor" not in row and re.fullmatch(
+                    r"(?:[x*\u00d7/]\s*)?\d+(?:\.\d+)?|10\^-?\d+", tok, re.IGNORECASE
+                ):
+                    row["Factor"] = tok
+                elif "Unit" not in row and len(tok) <= 6 and not tok.isdigit():
+                    if len(name_candidates) >= 1:
+                        row["Unit"] = tok
+                    else:
+                        name_candidates.append(tok)
+                else:
+                    name_candidates.append(tok)
+
+            if not name_candidates:
+                continue
+            row["Name"] = max(name_candidates, key=len)
+            text_rows.append(row)
+
+    return text_rows
 
 
 def extract_from_pdf(
@@ -126,9 +217,62 @@ def extract_from_pdf(
                             logging.warning(f"Invalid page reference: {p}")
 
                 last_headers: list[str] | None = None
+                current_page_reg_type: str | None = None
 
                 for page in target_pages:
+                    extract_text_fn = getattr(page, "extract_text", None)
+                    if callable(extract_text_fn):
+                        page_text = extract_text_fn() or ""
+                        for line in page_text.splitlines():
+                            sline = line.strip()
+                            if sline and len(sline) <= 100:
+                                sec_fc = _section_register_type(sline)
+                                if sec_fc:
+                                    current_page_reg_type = sec_fc
+
+                    page_reg_type = current_page_reg_type
                     tables = page.extract_tables()
+                    if not tables:
+                        try:
+                            candidate_tables = page.extract_tables(
+                                table_settings={
+                                    "vertical_strategy": "text",
+                                    "horizontal_strategy": "text",
+                                }
+                            )
+                        except TypeError:
+                            candidate_tables = []
+                        tables = [
+                            tbl
+                            for tbl in (candidate_tables or [])
+                            if tbl
+                            and len(tbl) >= 2
+                            and len(tbl[0]) >= 3
+                            and (
+                                any(
+                                    sum(
+                                        1
+                                        for c in r
+                                        if c
+                                        and any(k in str(c).lower() for k in MODBUS_HEADER_KEYWORDS)
+                                    )
+                                    >= 2
+                                    for r in tbl[:4]
+                                )
+                                or sum(
+                                    1
+                                    for r in tbl
+                                    if any(
+                                        c
+                                        and RE_FIRST_ADDR_CANDIDATE.match(
+                                            RE_CLEAN_WHITESPACE.sub("", str(c).strip())
+                                        )
+                                        for c in r
+                                    )
+                                )
+                                >= 2
+                            )
+                        ]
                     for table in tables:
                         if not table:
                             continue
@@ -163,6 +307,7 @@ def extract_from_pdf(
 
                         def table_generator(
                             current_table: list[list[Any]] = table,
+                            inherited_fc: str | None = page_reg_type,
                         ) -> Iterator[dict[str, Any]]:
                             nonlocal last_headers
 
@@ -465,33 +610,21 @@ def extract_from_pdf(
                                         )
 
                                 if any(v.strip() for v in row_dict.values() if v):
+                                    if inherited_fc:
+                                        reg_aliases = tuple(COLUMN_MAPPING["RegisterType"])
+                                        if not any(
+                                            k.lower().strip() in reg_aliases and str(v).strip()
+                                            for k, v in row_dict.items()
+                                        ):
+                                            row_dict["RegisterType"] = inherited_fc
                                     yield row_dict
 
                         yielded_tables += 1
                         yield table_generator()
 
-                # Fallback for text-based tables (e.g. Hukseflux documentation)
+                # Fallback for borderless text-based tables
                 if yielded_tables == 0:
-                    re_modbus_line = re.compile(
-                        r"^(\d{1,5}|0x[0-9a-fA-F]+)\s+(\d{1,2})\s+([A-Za-z0-9_]+)\s+(.+)$"
-                    )
-                    text_rows = []
-                    for page in target_pages:
-                        text = page.extract_text()
-                        if not text:
-                            continue
-                        for line in text.splitlines():
-                            m = re_modbus_line.match(line.strip())
-                            if m:
-                                addr, length, dtype, name = m.groups()
-                                text_rows.append(
-                                    {
-                                        "Address": addr,
-                                        "Length": length,
-                                        "Type": dtype,
-                                        "Name": name,
-                                    }
-                                )
+                    text_rows = _extract_borderless_text_table(target_pages)
                     if text_rows:
 
                         def text_table_generator(
