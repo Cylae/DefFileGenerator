@@ -13,6 +13,7 @@ import re
 from collections.abc import Callable, Iterator
 from typing import Any
 
+from DefFileGenerator.core.protocol_intel import parse_scaling_expression
 from DefFileGenerator.def_gen import Generator
 
 from .columns import _JSON_FIELDS
@@ -62,7 +63,13 @@ def _json_register(item: Any, fc: str | None) -> dict[str, Any]:
             raise ExtractionError(f"Invalid JSON register value for {field}.")
         if field in {"Factor", "Gain", "Offset", "ScaleFactor"} and value not in (None, ""):
             if not math.isfinite(Generator._parse_numeric(value, default=math.nan)):
-                raise ExtractionError(f"Invalid JSON numeric value for {field}.")
+                if (
+                    field in {"Factor", "Gain", "ScaleFactor"}
+                    and parse_scaling_expression(str(value)) is not None
+                ):
+                    pass
+                else:
+                    raise ExtractionError(f"Invalid JSON numeric value for {field}.")
         canonical[field] = value
     if fc is not None:
         supplied = canonical.get("RegisterType")
@@ -127,12 +134,21 @@ def extract_from_csv(
                 f_io = io.StringIO(text, newline="")
                 first_line = f_io.readline(4096)
                 f_io.seek(0)
-                first_cell = first_line.partition(";")[0].strip().strip('"')
-                if (
+                first_parts = first_line.split(";")
+                first_cell = first_parts[0].strip().strip('"')
+                is_webdyn_header = (
                     first_cell
                     and ";" in first_line
                     and Generator.normalize_protocol(first_cell) == "Modbus"
-                ):
+                    and (
+                        len(first_parts) == 11
+                        or (
+                            first_cell.lower() in {"modbusrtu", "modbustcp"}
+                            and not any(p.strip() for p in first_parts[5:])
+                        )
+                    )
+                )
+                if is_webdyn_header:
                     webdyn_headers = [
                         "Index",
                         "RegisterType",
@@ -202,6 +218,10 @@ def extract_from_csv(
                         if k is not None and v is not None
                     )
                     if row_has_data:
+                        if None in d_row and any(str(x).strip() for x in (d_row[None] or [])):
+                            raise csv_backend.Error(
+                                f"Extra unquoted fields in CSV record ending on line {dict_reader.line_num}."
+                            )
                         if any(k and k.strip() and v is None for k, v in d_row.items()):
                             raise csv_backend.Error(
                                 f"Missing field in CSV record ending on line {dict_reader.line_num}."
@@ -269,11 +289,12 @@ def extract_from_xml(
                     for child in elem:
                         if len(child) == 0 and child.text:
                             value = child.text.strip()
-                            key = child.tag.rsplit("}", 1)[-1].casefold()
+                            local_tag = child.tag.rsplit("}", 1)[-1]
+                            key = local_tag.casefold()
                             field = _JSON_FIELDS.get(key)
                             if field and fields.setdefault(field, value) != value:
                                 raise ExtractionError(f"Conflicting XML fields for {field}.")
-                            row[child.tag] = value
+                            row[local_tag] = value
                     if len(row) >= 2:
                         js = json.dumps(row, sort_keys=True)
                         if js not in seen:

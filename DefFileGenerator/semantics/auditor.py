@@ -15,9 +15,9 @@ from DefFileGenerator.io_utils import iter_definition_csvs, staged_text_output
 
 from .rules import infer_sunpm_tag
 from .tags import (
-    SUNPM_CANONICAL_TAGS,
     SUNPM_LEGACY_TO_CANONICAL,
     DatasetKnowledge,
+    is_canonical_sunpm_tag,
     normalize_tag_to_sunpm,
 )
 from .trainer import get_active_knowledge
@@ -81,6 +81,7 @@ def enrich_definition_rows(
     """Enrich definition register dictionaries by populating or normalizing 'Tag'."""
     infer_cb = infer_fn or infer_sunpm_tag
     modified_count = 0
+    seen_tags: set[str] = set()
     for row in rows:
         var_name = str(row.get("Name", "") or row.get("Variable", "")).strip()
         existing_tag = str(row.get("Tag", "")).strip()
@@ -90,7 +91,10 @@ def enrich_definition_rows(
                 normalized = normalize_tag_to_sunpm(existing_tag)
                 if normalized != existing_tag:
                     row["Tag"] = normalized
+                    seen_tags.add(normalized)
                     modified_count += 1
+                    continue
+            seen_tags.add(existing_tag)
             continue
 
         inferred = infer_cb(
@@ -99,8 +103,15 @@ def enrich_definition_rows(
             equipment_type=equipment_type,
             normalize_existing=normalize_legacy,
         )
-        if inferred and inferred != existing_tag:
+        fc = str(row.get("RegisterType") or row.get("Info1") or "").strip()
+        action = str(row.get("Action") or "").strip()
+        if inferred.startswith("CMD_") and not (
+            fc in {"1", "3", "Coil", "Holding Register"} and action in {"", "0", "1"}
+        ):
+            inferred = ""
+        if inferred and inferred not in seen_tags and inferred != existing_tag:
             row["Tag"] = inferred
+            seen_tags.add(inferred)
             modified_count += 1
 
     return modified_count
@@ -236,161 +247,150 @@ def audit_definition_file(
     total_registers = gen_report.register_count
 
     try:
-        with open(p, encoding="utf-8-sig", errors="ignore") as f:
-            reader = csv.reader(f, delimiter=";")
-            header = next(reader, None)
-            if not header or len(header) < 2 or not any(header):
-                return DefinitionAuditReport(
-                    filepath=str(p),
-                    is_valid=False,
-                    register_count=0,
-                    issues=issues,
-                    stats={
-                        "errors": sum(1 for i in issues if i.severity == "ERROR"),
-                        "warnings": 0,
-                        "infos": 0,
-                        "registers": 0,
-                    },
+        rows = _read_definition_csv_rows(p)
+        if not rows or not any(rows[0]) or len(rows[0]) < 2:
+            return DefinitionAuditReport(
+                filepath=str(p),
+                is_valid=False,
+                register_count=0,
+                issues=issues,
+                stats={
+                    "errors": sum(1 for i in issues if i.severity == "ERROR"),
+                    "warnings": 0,
+                    "infos": 0,
+                    "registers": 0,
+                },
+            )
+        header = rows[0]
+        eq_type = header[1].strip() if len(header) > 1 else "Inverter"
+
+        for line_num, row in enumerate(rows[1:], start=2):
+            if not row or not any(row) or len(row) < 7:
+                continue
+
+            fc = row[1].strip() if len(row) > 1 else ""
+            addr = row[2].strip() if len(row) > 2 else ""
+            dtype = row[3].strip().upper() if len(row) > 3 else ""
+            name = row[5].strip() if len(row) > 5 else ""
+            tag = row[6].strip() if len(row) > 6 else ""
+            unit = row[9].strip() if len(row) > 9 else ""
+            action = row[10].strip() if len(row) > 10 else ""
+
+            row_key = (fc, addr, dtype, name)
+            if row_key in seen_rows:
+                issues.append(
+                    DefinitionAuditIssue(
+                        line=line_num,
+                        severity="WARNING",
+                        code="DUPLICATE_ROW",
+                        field="row",
+                        message=f"Line {line_num}: Duplicate register entry (previously at line {seen_rows[row_key]}).",
+                    )
+                )
+            else:
+                seen_rows[row_key] = line_num
+
+            if tag:
+                if tag in SUNPM_LEGACY_TO_CANONICAL:
+                    canonical = SUNPM_LEGACY_TO_CANONICAL[tag]
+                    issues.append(
+                        DefinitionAuditIssue(
+                            line=line_num,
+                            severity="WARNING",
+                            code="LEGACY_TAG",
+                            field="Tag",
+                            message=f"Line {line_num}: Legacy tag '{tag}' should be normalized to SunPM '{canonical}'.",
+                            suggestion=canonical,
+                        )
+                    )
+                elif not is_canonical_sunpm_tag(tag):
+                    issues.append(
+                        DefinitionAuditIssue(
+                            line=line_num,
+                            severity="INFO",
+                            code="CUSTOM_TAG",
+                            field="Tag",
+                            message=f"Line {line_num}: Non-canonical SunPM tag '{tag}'.",
+                        )
+                    )
+            else:
+                inferred = (
+                    _infer(name, eq_type)
+                    if _infer is not None
+                    else infer_sunpm_tag(
+                        name,
+                        equipment_type=eq_type,
+                        knowledge=knowledge,
+                        get_active_knowledge_fn=get_active_knowledge,
+                    )
+                )
+                if inferred:
+                    issues.append(
+                        DefinitionAuditIssue(
+                            line=line_num,
+                            severity="INFO",
+                            code="UNTAGGED_VARIABLE",
+                            field="Tag",
+                            message=f"Line {line_num}: Untagged variable '{name}' matches SunPM tag '{inferred}'.",
+                            suggestion=inferred,
+                        )
+                    )
+
+            u_clean = unit.upper()
+            if tag in ("P_AC", "P_AC_1", "P_AC_2", "P_AC_3") and u_clean in (
+                "V",
+                "A",
+                "HZ",
+                "DEG",
+            ):
+                issues.append(
+                    DefinitionAuditIssue(
+                        line=line_num,
+                        severity="WARNING",
+                        code="INCOHERENT_UNIT",
+                        field="Unit",
+                        message=f"Line {line_num}: Active power tag '{tag}' has invalid unit '{unit}'.",
+                    )
+                )
+            if tag in (
+                "U_AC_1",
+                "U_AC_2",
+                "U_AC_3",
+                "U_AC_L1L2",
+                "U_AC_L2L3",
+                "U_AC_L3L1",
+            ) and u_clean in ("W", "KW", "A", "HZ"):
+                issues.append(
+                    DefinitionAuditIssue(
+                        line=line_num,
+                        severity="WARNING",
+                        code="INCOHERENT_UNIT",
+                        field="Unit",
+                        message=f"Line {line_num}: AC Voltage tag '{tag}' has invalid unit '{unit}'.",
+                    )
+                )
+            if tag in ("E_TOT", "E_DAY") and u_clean in ("W", "KW", "V", "A"):
+                issues.append(
+                    DefinitionAuditIssue(
+                        line=line_num,
+                        severity="WARNING",
+                        code="INCOHERENT_UNIT",
+                        field="Unit",
+                        message=f"Line {line_num}: Energy tag '{tag}' has power/voltage unit '{unit}' instead of energy (kWh/Wh).",
+                    )
                 )
 
-            eq_type = header[1].strip() if len(header) > 1 else "Inverter"
-
-            for line_num, row in enumerate(reader, start=2):
-                if not row or not any(row) or len(row) < 7:
-                    continue
-
-                fc = row[1].strip() if len(row) > 1 else ""
-                addr = row[2].strip() if len(row) > 2 else ""
-                dtype = row[3].strip().upper() if len(row) > 3 else ""
-                name = row[5].strip() if len(row) > 5 else ""
-                tag = row[6].strip() if len(row) > 6 else ""
-                unit = row[9].strip() if len(row) > 9 else ""
-                action = row[10].strip() if len(row) > 10 else ""
-
-                row_key = (fc, addr, dtype, name)
-                if row_key in seen_rows:
-                    issues.append(
-                        DefinitionAuditIssue(
-                            line=line_num,
-                            severity="WARNING",
-                            code="DUPLICATE_ROW",
-                            field="row",
-                            message=f"Line {line_num}: Duplicate register entry (previously at line {seen_rows[row_key]}).",
-                        )
+            if tag.startswith("CMD_") and action == "4":
+                issues.append(
+                    DefinitionAuditIssue(
+                        line=line_num,
+                        severity="ERROR" if strict_actions else "WARNING",
+                        code="INCOHERENT_ACTION",
+                        field="Action",
+                        message=f"Line {line_num}: Remote command '{tag}' has Action=4 (read-only telemetry) instead of 1 (write).",
+                        suggestion="1",
                     )
-                else:
-                    seen_rows[row_key] = line_num
-
-                if tag:
-                    if tag in SUNPM_LEGACY_TO_CANONICAL:
-                        canonical = SUNPM_LEGACY_TO_CANONICAL[tag]
-                        issues.append(
-                            DefinitionAuditIssue(
-                                line=line_num,
-                                severity="WARNING",
-                                code="LEGACY_TAG",
-                                field="Tag",
-                                message=f"Line {line_num}: Legacy tag '{tag}' should be normalized to SunPM '{canonical}'.",
-                                suggestion=canonical,
-                            )
-                        )
-                    elif tag not in SUNPM_CANONICAL_TAGS and not any(
-                        tag.startswith(pref)
-                        for pref in (
-                            "U_DC_MPPT_",
-                            "I_DC_MPPT_",
-                            "P_DC_MPPT_",
-                            "I_DC_STRING_",
-                            "U_DC_STRING_",
-                        )
-                    ):
-                        issues.append(
-                            DefinitionAuditIssue(
-                                line=line_num,
-                                severity="INFO",
-                                code="CUSTOM_TAG",
-                                field="Tag",
-                                message=f"Line {line_num}: Non-canonical SunPM tag '{tag}'.",
-                            )
-                        )
-                else:
-                    inferred = (
-                        _infer(name, eq_type)
-                        if _infer is not None
-                        else infer_sunpm_tag(
-                            name,
-                            equipment_type=eq_type,
-                            knowledge=knowledge,
-                            get_active_knowledge_fn=get_active_knowledge,
-                        )
-                    )
-                    if inferred:
-                        issues.append(
-                            DefinitionAuditIssue(
-                                line=line_num,
-                                severity="INFO",
-                                code="UNTAGGED_VARIABLE",
-                                field="Tag",
-                                message=f"Line {line_num}: Untagged variable '{name}' matches SunPM tag '{inferred}'.",
-                                suggestion=inferred,
-                            )
-                        )
-
-                u_clean = unit.upper()
-                if tag in ("P_AC", "P_AC_1", "P_AC_2", "P_AC_3") and u_clean in (
-                    "V",
-                    "A",
-                    "HZ",
-                    "DEG",
-                ):
-                    issues.append(
-                        DefinitionAuditIssue(
-                            line=line_num,
-                            severity="WARNING",
-                            code="INCOHERENT_UNIT",
-                            field="Unit",
-                            message=f"Line {line_num}: Active power tag '{tag}' has invalid unit '{unit}'.",
-                        )
-                    )
-                if tag in (
-                    "U_AC_1",
-                    "U_AC_2",
-                    "U_AC_3",
-                    "U_AC_L1L2",
-                    "U_AC_L2L3",
-                    "U_AC_L3L1",
-                ) and u_clean in ("W", "KW", "A", "HZ"):
-                    issues.append(
-                        DefinitionAuditIssue(
-                            line=line_num,
-                            severity="WARNING",
-                            code="INCOHERENT_UNIT",
-                            field="Unit",
-                            message=f"Line {line_num}: AC Voltage tag '{tag}' has invalid unit '{unit}'.",
-                        )
-                    )
-                if tag in ("E_TOT", "E_DAY") and u_clean in ("W", "KW", "V", "A"):
-                    issues.append(
-                        DefinitionAuditIssue(
-                            line=line_num,
-                            severity="WARNING",
-                            code="INCOHERENT_UNIT",
-                            field="Unit",
-                            message=f"Line {line_num}: Energy tag '{tag}' has power/voltage unit '{unit}' instead of energy (kWh/Wh).",
-                        )
-                    )
-
-                if tag.startswith("CMD_") and action == "4":
-                    issues.append(
-                        DefinitionAuditIssue(
-                            line=line_num,
-                            severity="ERROR" if strict_actions else "WARNING",
-                            code="INCOHERENT_ACTION",
-                            field="Action",
-                            message=f"Line {line_num}: Remote command '{tag}' has Action=4 (read-only telemetry) instead of 1 (write).",
-                            suggestion="1",
-                        )
-                    )
+                )
 
     except Exception as e:
         issues.append(

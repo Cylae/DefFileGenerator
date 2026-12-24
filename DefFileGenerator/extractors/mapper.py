@@ -312,8 +312,8 @@ def map_and_clean(
                 ):
                     continue
 
-                if any(p in src_low for p in patterns) or any(
-                    cp in src_clean for cp in clean_patterns
+                if any(p in src_low if len(p) > 2 else src_low == p for p in patterns) or any(
+                    cp in src_clean if len(cp) > 2 else src_clean == cp for cp in clean_patterns
                 ):
                     col_map[target] = src_col
                     used_src_cols.add(src_col)
@@ -331,6 +331,16 @@ def map_and_clean(
             for src_col in all_keys:
                 if src_col in used_src_cols:
                     continue
+                if target == "Address":
+                    src_low = str(src_col).lower().strip()
+                    src_clean = RE_CLEAN_WHITESPACE.sub("", src_low)
+                    if (
+                        any(ind in src_low for ind in NAME_INDICATOR_TERMS)
+                        or any(ind in src_clean for ind in NAME_INDICATOR_TERMS)
+                        or any(t in src_low for t in NON_ADDRESS_COLUMN_TERMS)
+                        or any(t in src_clean for t in NON_ADDRESS_COLUMN_TERMS)
+                    ):
+                        continue
                 score = (fuzzy_score_fn or fuzzy_header_score)(str(src_col), patterns)
                 if score > best_score:
                     best_source = src_col
@@ -381,8 +391,12 @@ def map_and_clean(
             else:
                 raw_address = new_row.get("Address")
                 addr_val = str(raw_address).strip() if raw_address is not None else ""
-            if not addr_val or addr_val.casefold().startswith(
-                ("function", "fonction", "code fonction", "fc", "modbus addr")
+            is_hex_h = bool(re.fullmatch(r"[0-9a-fA-F]+h", addr_val))
+            if not addr_val or (
+                not is_hex_h
+                and addr_val.casefold().startswith(
+                    ("function", "fonction", "code fonction", "fc", "modbus addr")
+                )
             ):
                 banner = " ".join(str(v) for v in r.values() if v is not None)
                 current_section_reg_type = (
@@ -535,10 +549,17 @@ def map_and_clean(
                 return None
             raw_tag = str(new_row.get("Tag") or "").strip()
             if raw_tag:
+                if canonical_tags:
+                    from DefFileGenerator.semantics.tags import normalize_tag_to_sunpm
+
+                    norm_raw = normalize_tag_to_sunpm(raw_tag)
+                    if norm_raw:
+                        new_row["Tag"] = norm_raw
+                        raw_tag = norm_raw
                 assigned_tags.add(raw_tag)
             elif var_name:
                 if canonical_tags:
-                    from DefFileGenerator.semantics.rules import infer_sunpm_tag
+                    from DefFileGenerator.knowledge_miner import infer_sunpm_tag
                     from DefFileGenerator.semantics.tags import normalize_tag_to_sunpm
 
                     inferred_tag = infer_sunpm_tag(variable_name=var_name)
@@ -547,13 +568,21 @@ def map_and_clean(
                     rw_check = (
                         str(new_row.get("Action") or new_row.get("ReadWrite") or "").strip().upper()
                     )
-                    fc_check = (
-                        str(new_row.get("RegisterType") or current_section_reg_type or "")
-                        .strip()
-                        .lower()
-                    )
-                    is_ro = rw_check in {"R", "RO", "READ", "READ-ONLY", "READ ONLY", "4"} or any(
-                        tok in fc_check for tok in ("input", "discrete", "2", "4")
+                    fc_raw_val = str(
+                        new_row.get("RegisterType") or current_section_reg_type or ""
+                    ).strip()
+                    fc_code = _CODE_ALIASES.get(fc_raw_val.casefold())
+                    if fc_code is None:
+                        fc_low = fc_raw_val.lower()
+                        if "input" in fc_low or "ir" == fc_low:
+                            fc_code = "4"
+                        elif "discrete" in fc_low or "di" == fc_low:
+                            fc_code = "2"
+                    is_ro = (
+                        rw_check in {"R", "RO", "READ", "READ-ONLY", "READ ONLY", "4"}
+                        or "read only" in rw_check.lower()
+                        or "lecture seule" in rw_check.lower()
+                        or fc_code in {"2", "4"}
                     )
                     if inferred_tag.startswith("CMD_") and is_ro:
                         inferred_tag = ""
@@ -566,8 +595,15 @@ def map_and_clean(
             # Fallback to ReadWrite column or learned Action code
             if new_row.get("Action") in (None, ""):
                 rw_str = str(new_row.get("ReadWrite") or "").strip()
-                n_low = var_name.lower()
-                if "reserve" in n_low or n_low in ("res", "res.", "nc", "padding", "dummy"):
+                n_low = var_name.lower().strip()
+                is_placeholder = (
+                    n_low in {"res", "res.", "nc", "padding", "dummy"}
+                    or bool(re.search(r"\breserved\b", n_low))
+                    or bool(
+                        re.fullmatch(r"(?:reserve|pad(?:ding)?|dummy)(?:[\s_#-]*[0-9]+)?", n_low)
+                    )
+                )
+                if is_placeholder:
                     new_row["Action"] = "0"
                     _report(line, "reserved", "Action", "Reserved entry disabled.")
                 elif rw_str:
@@ -578,10 +614,14 @@ def map_and_clean(
 
             register_type = new_row.get("RegisterType")
             code_token = str(register_type).strip().casefold()
+            if isinstance(register_type, float) and register_type.is_integer():
+                code_token = str(int(register_type))
+                register_type = code_token
+                new_row["RegisterType"] = code_token
             if isinstance(register_type, bool) or (
                 (
                     isinstance(register_type, (int, float))
-                    or re.fullmatch(r"(?:fc|0x)?[0-9]+", code_token)
+                    or re.fullmatch(r"(?:fc|0x)?[0-9a-f]+", code_token)
                 )
                 and code_token not in _CODE_ALIASES
             ):
@@ -589,6 +629,8 @@ def map_and_clean(
                 raise ExtractionError(f"Invalid function code at row {line}")
             if register_type is None or not code_token:
                 new_row["RegisterType"] = current_section_reg_type or "Holding Register"
+            elif code_token in _CODE_ALIASES and code_token == "0x0f":
+                new_row["RegisterType"] = "Coil"
 
             last_emitted_addr = addr_val
             return new_row

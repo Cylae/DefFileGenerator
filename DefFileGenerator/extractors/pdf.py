@@ -40,7 +40,13 @@ _TEXT_TYPE_TOKEN_RE = re.compile(
     r"FLOAT(?:32|64)?|DOUBLE|BOOL(?:EAN)?|BIT(?:S|MAP)?|STR(?:ING)?\d*|ASCII)$",
     re.IGNORECASE,
 )
-_TEXT_RW_TOKEN_RE = re.compile(r"^(?:RO|RW|WO|R|W|R/W|READ(?:/WRITE)?|WRITE)$", re.IGNORECASE)
+_TEXT_RW_MULTI_RE = re.compile(r"^(?:RO|RW|WO|R/W|READ(?:/WRITE)?|WRITE)$", re.IGNORECASE)
+_TEXT_RW_SINGLE_RE = re.compile(r"^(?:R|W)$", re.IGNORECASE)
+_TEXT_KNOWN_UNIT_RE = re.compile(
+    r"^(?:V|mV|kV|A|mA|kA|W|mW|kW|MW|Wh|kWh|MWh|VA|kVA|MVA|var|kvar|Hz|mHz|"
+    r"\u00b0C|\u00b0F|degC|degF|%|%RH|ohm|\u03a9|k\u03a9|W/m\u00b2|W/m2|m/s|km/h|hPa|Pa|bar|ppm|rpm|Ah|dB|s|ms|min|h)$",
+    re.IGNORECASE,
+)
 _TEXT_ADDR_TOKEN_RE = re.compile(
     r"^(?:\d{1,6}|0x[0-9a-fA-F]{1,8}|[0-9a-fA-F]{1,4}h|\d{1,6}[-~]\d{1,6})$",
     re.IGNORECASE,
@@ -71,10 +77,79 @@ def _extract_borderless_text_table(target_pages: Sequence[Any]) -> list[dict[str
                     current_reg_type = sec_fc
                     continue
 
+            parts = [p.strip() for p in _TEXT_SPLIT_RE.split(line) if p.strip()]
+            if 3 <= len(parts) <= 8 and _TEXT_ADDR_TOKEN_RE.match(parts[0]):
+                type_idx = next(
+                    (
+                        i
+                        for i, tok in enumerate(parts[1:], start=1)
+                        if _TEXT_TYPE_TOKEN_RE.match(tok)
+                    ),
+                    None,
+                )
+                if type_idx is not None:
+                    row: dict[str, Any] = {"Address": parts[0], "Type": parts[type_idx]}
+                    if current_reg_type:
+                        row["RegisterType"] = current_reg_type
+
+                    remaining = [tok for i, tok in enumerate(parts[1:], start=1) if i != type_idx]
+                    has_explicit_rw = any(_TEXT_RW_MULTI_RE.match(tok) for tok in remaining)
+                    has_expr_scale = any(
+                        re.fullmatch(
+                            r"(?:[x*\u00d7/]\s*\d+(?:\.\d+)?|\d+\.\d+|10\^-?\d+)",
+                            tok,
+                            re.IGNORECASE,
+                        )
+                        for tok in remaining
+                    )
+                    name_candidates: list[str] = []
+                    for tok in remaining:
+                        if "ReadWrite" not in row and _TEXT_RW_MULTI_RE.match(tok):
+                            row["ReadWrite"] = tok
+                        elif (
+                            "Unit" not in row
+                            and _TEXT_KNOWN_UNIT_RE.match(tok)
+                            and len(name_candidates) >= 1
+                        ):
+                            row["Unit"] = tok
+                        elif (
+                            "ReadWrite" not in row
+                            and not has_explicit_rw
+                            and _TEXT_RW_SINGLE_RE.match(tok)
+                        ):
+                            row["ReadWrite"] = tok
+                        elif "Factor" not in row and (
+                            re.fullmatch(
+                                r"(?:[x*\u00d7/]\s*\d+(?:\.\d+)?|\d+\.\d+|10\^-?\d+)",
+                                tok,
+                                re.IGNORECASE,
+                            )
+                            or (
+                                not has_expr_scale
+                                and re.fullmatch(r"\d+", tok)
+                                and len(name_candidates) >= 1
+                            )
+                        ):
+                            row["Factor"] = tok
+                        elif (
+                            "Unit" not in row
+                            and len(tok) <= 6
+                            and not tok.isdigit()
+                            and len(name_candidates) >= 1
+                        ):
+                            row["Unit"] = tok
+                        else:
+                            name_candidates.append(tok)
+
+                    if name_candidates:
+                        row["Name"] = max(name_candidates, key=len)
+                        text_rows.append(row)
+                        continue
+
             m_huk = re_hukseflux.match(line)
-            if m_huk:
+            if m_huk and _TEXT_TYPE_TOKEN_RE.match(m_huk.group(3)):
                 addr, length, dtype, name = m_huk.groups()
-                row: dict[str, Any] = {
+                row = {
                     "Address": addr,
                     "Length": length,
                     "Type": dtype,
@@ -83,45 +158,6 @@ def _extract_borderless_text_table(target_pages: Sequence[Any]) -> list[dict[str
                 if current_reg_type:
                     row["RegisterType"] = current_reg_type
                 text_rows.append(row)
-                continue
-
-            parts = [p.strip() for p in _TEXT_SPLIT_RE.split(line) if p.strip()]
-            if not (3 <= len(parts) <= 8):
-                continue
-            if not _TEXT_ADDR_TOKEN_RE.match(parts[0]):
-                continue
-            type_idx = next(
-                (i for i, tok in enumerate(parts[1:], start=1) if _TEXT_TYPE_TOKEN_RE.match(tok)),
-                None,
-            )
-            if type_idx is None:
-                continue
-
-            row = {"Address": parts[0], "Type": parts[type_idx]}
-            if current_reg_type:
-                row["RegisterType"] = current_reg_type
-
-            remaining = [tok for i, tok in enumerate(parts[1:], start=1) if i != type_idx]
-            name_candidates: list[str] = []
-            for tok in remaining:
-                if "ReadWrite" not in row and _TEXT_RW_TOKEN_RE.match(tok):
-                    row["ReadWrite"] = tok
-                elif "Factor" not in row and re.fullmatch(
-                    r"(?:[x*\u00d7/]\s*)?\d+(?:\.\d+)?|10\^-?\d+", tok, re.IGNORECASE
-                ):
-                    row["Factor"] = tok
-                elif "Unit" not in row and len(tok) <= 6 and not tok.isdigit():
-                    if len(name_candidates) >= 1:
-                        row["Unit"] = tok
-                    else:
-                        name_candidates.append(tok)
-                else:
-                    name_candidates.append(tok)
-
-            if not name_candidates:
-                continue
-            row["Name"] = max(name_candidates, key=len)
-            text_rows.append(row)
 
     return text_rows
 
@@ -220,6 +256,7 @@ def extract_from_pdf(
                 current_page_reg_type: str | None = None
 
                 for page in target_pages:
+                    page_headings: list[str] = []
                     extract_text_fn = getattr(page, "extract_text", None)
                     if callable(extract_text_fn):
                         page_text = extract_text_fn() or ""
@@ -228,9 +265,9 @@ def extract_from_pdf(
                             if sline and len(sline) <= 100:
                                 sec_fc = _section_register_type(sline)
                                 if sec_fc:
+                                    page_headings.append(sec_fc)
                                     current_page_reg_type = sec_fc
 
-                    page_reg_type = current_page_reg_type
                     tables = page.extract_tables()
                     if not tables:
                         try:
@@ -264,6 +301,7 @@ def extract_from_pdf(
                                     for r in tbl
                                     if any(
                                         c
+                                        and any(ch.isascii() and ch.isdigit() for ch in str(c))
                                         and RE_FIRST_ADDR_CANDIDATE.match(
                                             RE_CLEAN_WHITESPACE.sub("", str(c).strip())
                                         )
@@ -273,7 +311,7 @@ def extract_from_pdf(
                                 >= 2
                             )
                         ]
-                    for table in tables:
+                    for tbl_idx, table in enumerate(tables):
                         if not table:
                             continue
 
@@ -305,9 +343,19 @@ def extract_from_pdf(
                             ):
                                 continue
 
+                        if page_headings:
+                            if len(set(page_headings)) == 1:
+                                table_reg_type: str | None = page_headings[0]
+                            elif tbl_idx < len(page_headings):
+                                table_reg_type = page_headings[tbl_idx]
+                            else:
+                                table_reg_type = current_page_reg_type
+                        else:
+                            table_reg_type = current_page_reg_type
+
                         def table_generator(
                             current_table: list[list[Any]] = table,
-                            inherited_fc: str | None = page_reg_type,
+                            inherited_fc: str | None = table_reg_type,
                         ) -> Iterator[dict[str, Any]]:
                             nonlocal last_headers
 
@@ -368,6 +416,8 @@ def extract_from_pdf(
                                 for c_i in range(cols_count):
                                     parts = []
                                     for r_i in range(best_idx, header_end):
+                                        if c_i >= len(current_table[r_i]):
+                                            continue
                                         cell_val = current_table[r_i][c_i]
                                         if cell_val:
                                             text_cell = str(cell_val).replace("\n", " ").strip()
@@ -461,6 +511,7 @@ def extract_from_pdf(
                                 last_headers = unique_headers
 
                             current_active_headers = list(unique_headers)
+                            reg_aliases = tuple(COLUMN_MAPPING["RegisterType"])
                             for row in data_rows:
                                 if not any(row):
                                     continue
@@ -611,9 +662,19 @@ def extract_from_pdf(
 
                                 if any(v.strip() for v in row_dict.values() if v):
                                     if inherited_fc:
-                                        reg_aliases = tuple(COLUMN_MAPPING["RegisterType"])
                                         if not any(
-                                            k.lower().strip() in reg_aliases and str(v).strip()
+                                            (
+                                                k.lower().strip() in reg_aliases
+                                                or (
+                                                    (
+                                                        "function" in k.lower()
+                                                        or "fonction" in k.lower()
+                                                        or "fc" in k.lower()
+                                                    )
+                                                    and "name" not in k.lower()
+                                                )
+                                            )
+                                            and str(v).strip()
                                             for k, v in row_dict.items()
                                         ):
                                             row_dict["RegisterType"] = inherited_fc

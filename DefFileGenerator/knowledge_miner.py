@@ -86,11 +86,14 @@ def train_knowledge_from_definitions(
 
 def get_active_knowledge() -> DatasetKnowledge:
     global ACTIVE_KNOWLEDGE
-    if ACTIVE_KNOWLEDGE is None:
-        ACTIVE_KNOWLEDGE = load_dataset_knowledge()
+    from DefFileGenerator.semantics.trainer import _KNOWLEDGE_LOCK
+
+    with _KNOWLEDGE_LOCK:
         if ACTIVE_KNOWLEDGE is None:
-            ACTIVE_KNOWLEDGE = train_knowledge_from_definitions(auto_activate=False)
-    return ACTIVE_KNOWLEDGE
+            ACTIVE_KNOWLEDGE = load_dataset_knowledge()
+            if ACTIVE_KNOWLEDGE is None:
+                ACTIVE_KNOWLEDGE = train_knowledge_from_definitions(auto_activate=False)
+        return ACTIVE_KNOWLEDGE
 
 
 def infer_sunpm_tag(

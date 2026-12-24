@@ -214,7 +214,7 @@ _REGISTER_TYPES = {
     "4": "Input Register",
 }
 _SECTION_CODE = re.compile(
-    r"\b(?:function(?:\s+code)?|code\s+fonction|fc)\s*(?:[:=]\s*)?"
+    r"\b(?:function\s+code|code\s+fonction|\bfc\b)\s*(?:[:=]\s*)?"
     r"(0x(?:0[1-6f]|1[056])|0?[1-6]|1[056])\b",
     re.IGNORECASE,
 )
@@ -311,9 +311,6 @@ COLUMN_MAPPING: dict[str, list[str]] = {
         "adresse registre",
         "adresse [hex]",
         "registre [hex]",
-        "high byte",
-        "high-byte",
-        "highbyte",
         "dirección",
         "direccion",
         "indirizzo",
@@ -460,7 +457,6 @@ COLUMN_MAPPING: dict[str, list[str]] = {
         "skalierung",
         "escala",
         "fattore",
-        "sf",
     ],
     "Gain": [
         "gain",
@@ -477,7 +473,7 @@ COLUMN_MAPPING: dict[str, list[str]] = {
         "desplazamiento",
         "偏置",
     ],
-    "ScaleFactor": ["scalefactor", "scale factor"],
+    "ScaleFactor": ["scalefactor", "scale factor", "sf"],
     "Length": [
         "length",
         "len",
@@ -559,7 +555,11 @@ def infer_table_columns(table: list[list[Any]]) -> list[str] | None:
             if RE_HEX_OR_DEC.match(v_clean):
                 try:
                     if v_clean.lower().endswith("h"):
+                        if v_clean.lower() == "ah":
+                            raise ValueError("Ambiguous unit Ah")
                         val_int = int(v_clean[:-1], 16)
+                    elif v_clean.isascii() and v_clean.isdigit():
+                        val_int = int(v_clean, 10)
                     else:
                         val_int = int(v_clean, 0)
                     if 0 <= val_int <= 65535:
@@ -567,7 +567,7 @@ def infer_table_columns(table: list[list[Any]]) -> list[str] | None:
                         # Preserve the preference for register-map addresses
                         # over small row indices/counts when both are present.
                         if (
-                            v_clean.startswith("0x")
+                            v_clean.lower().startswith("0x")
                             or v_clean.lower().endswith("h")
                             or val_int >= 1000
                         ):
@@ -720,26 +720,37 @@ def normalize_scaling(
         raw = row.get(field)
         if raw is None or not str(raw).strip():
             continue
+        if not isinstance(raw, bool) and field in ("Gain", "ScaleFactor", "Factor"):
+            raw_str = str(raw).strip()
+            has_expr_syntax = any(
+                op in raw_str for op in ("x", "X", "*", "\u00d7", "/", "\u00f7", "^", ":")
+            ) or bool(re.search(r"[A-Za-z%\u00b0\u2103\u2109\u03a9]", raw_str))
+            if has_expr_syntax:
+                parsed_expr = parse_scaling_expression(raw_str)
+                if parsed_expr is not None:
+                    expr_gain, expr_offset = parsed_expr
+                    values["Factor"] = expr_gain
+                    if field == "ScaleFactor":
+                        row["ScaleFactor"] = "0"
+                    if expr_offset != 0.0:
+                        existing_off = str(row.get("Offset") or "").strip()
+                        if not existing_off:
+                            row["Offset"] = str(expr_offset)
+                            values["Offset"] = expr_offset
+                        else:
+                            base_off = Generator._parse_numeric(existing_off, default=math.nan)
+                            if math.isfinite(base_off):
+                                combined_off = base_off + expr_offset
+                                row["Offset"] = str(combined_off)
+                                values["Offset"] = combined_off
+                    _report(
+                        line,
+                        "SCALING_EXPR_PARSED",
+                        field,
+                        f"Parsed scaling expression {raw!r} -> factor={expr_gain}, offset={expr_offset}",
+                    )
+                    continue
         parsed = Generator._parse_numeric(raw, default=math.nan)
-        if (
-            not isinstance(raw, bool)
-            and not math.isfinite(parsed)
-            and field in ("Gain", "ScaleFactor", "Factor")
-        ):
-            parsed_expr = parse_scaling_expression(str(raw))
-            if parsed_expr is not None:
-                expr_gain, expr_offset = parsed_expr
-                values["Factor"] = expr_gain
-                if expr_offset != 0.0 and not str(row.get("Offset") or "").strip():
-                    row["Offset"] = str(expr_offset)
-                    values["Offset"] = expr_offset
-                _report(
-                    line,
-                    "SCALING_EXPR_PARSED",
-                    field,
-                    f"Parsed scaling expression {raw!r} -> factor={expr_gain}, offset={expr_offset}",
-                )
-                continue
         try:
             if isinstance(raw, bool) or not math.isfinite(parsed):
                 raise ValueError("Invalid numeric value")

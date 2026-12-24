@@ -335,7 +335,8 @@ def _filter_learned_tag(
     ):
         return ""
     if learned in ("U_DC", "I_DC", "P_DC") and re.search(
-        r"\b(?:dc_?\d+|mppt\s*\d+|string\s*\d+|pv\s*\d+|entree.*dc|entrée.*dc)\b", low
+        r"\b(?:dc_?\d+|mppt\s*\d+|string\s*\d+|pv\s*\d+|entr[e\u00e9]e\s+(?:\S+\s+){0,4}dc)\b",
+        low,
     ):
         return ""
     if learned in ("WIND_SPEED", "WIND_BEARING") and (
@@ -1011,37 +1012,38 @@ def _infer_dc_and_temp_tag(n_lower: str, eq_lower: str) -> str:
     )
     if m_dc_inp:
         idx = m_dc_inp.group(1)
-        if any(k in n_lower for k in ("current", "courant", "i_")):
+        if any(k in n_lower for k in ("current", "courant")) or re.search(r"\bi_", n_lower):
             return f"I_DC_MPPT_{idx}"
-        if any(k in n_lower for k in ("voltage", "tension", "u_", "v_")):
+        if any(k in n_lower for k in ("voltage", "tension")) or re.search(r"\b[uv]_", n_lower):
             return f"U_DC_MPPT_{idx}"
-        if any(k in n_lower for k in ("power", "puissance", "p_")):
+        if any(k in n_lower for k in ("power", "puissance")) or re.search(r"\bp_", n_lower):
             return f"P_DC_MPPT_{idx}"
 
     m_str = re.search(r"\b(?:pv|string)\s*(\d+)", n_lower)
     if m_str:
         idx = m_str.group(1)
-        if any(k in n_lower for k in ("current", "courant", "i_")):
+        if any(k in n_lower for k in ("current", "courant")) or re.search(r"\bi_", n_lower):
             return f"I_DC_STRING_{idx}"
-        if any(k in n_lower for k in ("voltage", "tension", "u_", "v_")):
+        if any(k in n_lower for k in ("voltage", "tension")) or re.search(r"\b[uv]_", n_lower):
             return f"U_DC_STRING_{idx}"
 
     if (
         (
             "dc" in n_lower
             and not re.search(
-                r"\b(?:dc_?\d+|mppt\s*\d+|string\s*\d+|pv\s*\d+|entree.*dc|entrée.*dc)\b", n_lower
+                r"\b(?:dc_?\d+|mppt\s*\d+|string\s*\d+|pv\s*\d+|entr[e\u00e9]e\s+(?:\S+\s+){0,4}dc)\b",
+                n_lower,
             )
         )
-        or "bus" in n_lower
+        or re.search(r"\bbus\b", n_lower) is not None
         or "circuit intermediaire" in n_lower
         or "circuit intermédiaire" in n_lower
         or "zwischenkreis" in n_lower
         or "gleichspannung" in n_lower
         or "gleichstrom" in n_lower
         or "zhiliu" in n_lower
-        or "continu" in n_lower
-        or "continue" in n_lower
+        or re.search(r"\bcourant\s+continu\b", n_lower) is not None
+        or re.search(r"\btension\s+continue?\b", n_lower) is not None
     ):
         if any(
             k in n_lower
@@ -1120,7 +1122,7 @@ def _infer_sensor_bess_identity_tag(n_lower: str, eq_lower: str) -> str:
         return "HUMIDITY"
     if "pressure" in n_lower or "pression" in n_lower:
         return "PRESSURE"
-    if "rain" in n_lower or "pluie" in n_lower:
+    if re.search(r"\brain\b", n_lower) or "pluie" in n_lower:
         return "RAIN"
 
     if (
@@ -1159,7 +1161,9 @@ def _infer_sensor_bess_identity_tag(n_lower: str, eq_lower: str) -> str:
     ):
         return "STATE"
 
-    if any(k in n_lower for k in ("insulation", "isolement", "r_iso", "isolation")):
+    if any(k in n_lower for k in ("insulation", "isolement", "r_iso", "isolation")) and not any(
+        bad in n_lower for bad in ("fault", "alarm", "error", "warning", "defaut", "défaut")
+    ):
         return "R_ISO"
 
     if any(
@@ -1251,7 +1255,13 @@ def infer_sunpm_tag(
         return ""
 
     if use_learned_dataset:
-        active_kb = get_active_knowledge_fn() if get_active_knowledge_fn is not None else None
+        active_kb: DatasetKnowledge | None = None
+        if get_active_knowledge_fn is None and knowledge is None:
+            from DefFileGenerator.semantics.trainer import get_active_knowledge as _default_get_kb
+
+            active_kb = _default_get_kb()
+        elif get_active_knowledge_fn is not None:
+            active_kb = get_active_knowledge_fn()
         kb = knowledge if knowledge is not None else active_kb
         if kb:
             learned = kb.get_learned_tag(variable_name)
@@ -1341,10 +1351,8 @@ def infer_action_code(name: str, fc: str | int = 4, rw_field: str = "") -> str:
 def parse_function_code_from_text(text: str) -> str:
     """Extract Modbus Function Code from section banners ('1', '2', '3', or '4')."""
     t_lower = text.lower()
-    if (
-        re.search(r"\b(?:0x01|fc0?1|code\s*fonction\s*0?1)\b", t_lower)
-        or "read coil" in t_lower
-        or "coil" in t_lower
+    if re.search(r"\b(?:0x01|0x05|0x0f|fc0?1|fc0?5|fc15|code\s*fonction\s*0?1)\b", t_lower) or (
+        "read coil" in t_lower or "write coil" in t_lower
     ):
         return "1"
     if re.search(r"\b(?:0x02|fc0?2|code\s*fonction\s*0?2)\b", t_lower) or "discrete" in t_lower:
@@ -1352,6 +1360,9 @@ def parse_function_code_from_text(text: str) -> str:
     if (
         re.search(r"\b(?:0x04|fc0?4|code\s*fonction\s*0?4)\b", t_lower)
         or "input register" in t_lower
+        or "input reg" in t_lower
+        or "eingangsregister" in t_lower
+        or re.search(r"registres?\s+d['\u2019]entr[e\u00e9]e", t_lower)
     ):
         return "4"
     if any(
@@ -1360,21 +1371,24 @@ def parse_function_code_from_text(text: str) -> str:
             "0x03",
             "0x06",
             "0x10",
-            "0x16",
             "fc03",
             "fc3",
             "fc06",
             "fc6",
             "fc16",
             "holding",
+            "halteregister",
+            "maintien",
         )
     ):
         return "3"
+    if "coil" in t_lower:
+        return "1"
 
-    m = re.search(r"(?:function\s*code|code\s*fonction|fc)\s*[:=\s]\s*(0?[1-6]|1[06])\b", t_lower)
+    m = re.search(r"(?:function\s*code|code\s*fonction|fc)\s*[:=\s]\s*(0?[1-6]|1[056])\b", t_lower)
     if m:
         val = m.group(1).lstrip("0") or "1"
-        if val in ("1", "5"):
+        if val in ("1", "5", "15"):
             return "1"
         if val == "2":
             return "2"

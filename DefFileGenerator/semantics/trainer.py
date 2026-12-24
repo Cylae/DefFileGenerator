@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import logging
 import os
+import threading
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -22,6 +23,7 @@ from .tags import (
 
 logger = logging.getLogger(__name__)
 ACTIVE_KNOWLEDGE: DatasetKnowledge | None = None
+_KNOWLEDGE_LOCK = threading.RLock()
 
 
 def _mine_csv_directory(
@@ -29,9 +31,10 @@ def _mine_csv_directory(
 ) -> None:
     csv_files = iter_definition_csvs(d_path) if recursive else sorted(d_path.glob("*.csv"))
     for p in csv_files:
-        if p.name in seen_files:
+        key = str(p.resolve())
+        if key in seen_files:
             continue
-        seen_files.add(p.name)
+        seen_files.add(key)
         try:
             with open(p, encoding="utf-8-sig", errors="ignore") as f:
                 reader = csv.reader(f, delimiter=";")
@@ -287,10 +290,11 @@ def get_active_knowledge(
 ) -> DatasetKnowledge:
     """Return the active trained DatasetKnowledge instance (loading/training lazily)."""
     global ACTIVE_KNOWLEDGE
-    if ACTIVE_KNOWLEDGE is None:
-        loader = load_fn or load_dataset_knowledge
-        ACTIVE_KNOWLEDGE = loader()
+    with _KNOWLEDGE_LOCK:
         if ACTIVE_KNOWLEDGE is None:
-            trainer = train_fn or train_knowledge_from_definitions
-            ACTIVE_KNOWLEDGE = trainer(auto_activate=False)
-    return ACTIVE_KNOWLEDGE
+            loader = load_fn or load_dataset_knowledge
+            ACTIVE_KNOWLEDGE = loader()
+            if ACTIVE_KNOWLEDGE is None:
+                trainer = train_fn or train_knowledge_from_definitions
+                ACTIVE_KNOWLEDGE = trainer(auto_activate=False)
+        return ACTIVE_KNOWLEDGE

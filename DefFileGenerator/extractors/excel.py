@@ -67,7 +67,18 @@ def evaluate_formula_cell(val: Any, evaluated_rows: list[list[Any]]) -> Any:
             column = column * 26 + ord(letter) - ord("A") + 1
         try:
             referenced = evaluated_rows[int(m_rel[2]) - 1][column - 1]
-            base = int(str(referenced).strip(), 0)
+            if referenced is None or str(referenced).strip() == "":
+                base = 0
+            else:
+                ref_s = str(referenced).strip()
+                if ref_s.isascii() and ref_s.isdigit():
+                    base = int(ref_s, 10)
+                elif ref_s.lower().endswith("h") and all(
+                    c in "0123456789abcdefABCDEF" for c in ref_s[:-1]
+                ):
+                    base = int(ref_s[:-1], 16)
+                else:
+                    base = int(ref_s, 0)
             delta = int(m_rel[4])
             return base + delta if m_rel[3] == "+" else base - delta
         except (ValueError, IndexError) as exc:
@@ -158,7 +169,16 @@ def process_sheet_rows(
             header_row = inferred
             data_rows = rows[first_non_empty:]
 
-    headers = [str(h).strip() if h is not None else "" for h in header_row]
+    raw_headers = [str(h).strip() if h is not None else "" for h in header_row]
+    headers: list[str] = []
+    header_counts: dict[str, int] = {}
+    for h in raw_headers:
+        if not h:
+            headers.append("")
+            continue
+        key = h.casefold()
+        header_counts[key] = header_counts.get(key, 0) + 1
+        headers.append(h if header_counts[key] == 1 else f"{h}_{header_counts[key]}")
     current_reg_type = _section_register_type(sheet_name) or ""
     for pre_row in rows[:best_idx]:
         pre_text = " ".join(str(c) for c in pre_row if c is not None)
@@ -189,10 +209,22 @@ def process_sheet_rows(
         if current_reg_type:
             # A synthesized RegisterType would mask an explicit FC alias in map_and_clean.
             code_key = next(
-                (k for k in row_dict if k.casefold() in COLUMN_MAPPING["RegisterType"]),
+                (
+                    k
+                    for k in row_dict
+                    if k.casefold() in COLUMN_MAPPING["RegisterType"]
+                    or (
+                        (
+                            "function" in k.casefold()
+                            or "fonction" in k.casefold()
+                            or "fc" in k.casefold()
+                        )
+                        and "name" not in k.casefold()
+                    )
+                ),
                 "RegisterType",
             )
-            if row_dict.get(code_key) in (None, ""):
+            if row_dict.get(code_key) is None or str(row_dict.get(code_key)).strip() == "":
                 row_dict[code_key] = current_reg_type
         yield row_dict
 
@@ -211,15 +243,14 @@ def iter_excel_sheets(
     et_mod: Any = None,
     check_archive_fn: Callable[[bytes], None] | None = None,
 ) -> Iterator[tuple[str, Iterator[dict[str, Any]]]]:
-    use_openpyxl = HAS_OPENPYXL if has_openpyxl is None else has_openpyxl
-    opx = openpyxl if openpyxl_mod is None else openpyxl_mod
-    xlrd_backend = xlrd if xlrd_mod is None else xlrd_mod
-    cell_limit = MAX_EXCEL_SHEET_CELLS if max_sheet_cells is None else max_sheet_cells
-
     """
     Internal workbook reader yielding ``(sheet_name, rows_iterator)`` pairs while
     opening and validating the Excel archive once per workbook.
     """
+    use_openpyxl = HAS_OPENPYXL if has_openpyxl is None else has_openpyxl
+    opx = openpyxl if openpyxl_mod is None else openpyxl_mod
+    xlrd_backend = xlrd if xlrd_mod is None else xlrd_mod
+    cell_limit = MAX_EXCEL_SHEET_CELLS if max_sheet_cells is None else max_sheet_cells
     if not os.path.exists(filepath):
 
         def missing_file_gen() -> Iterator[dict[str, Any]]:
@@ -340,8 +371,8 @@ def iter_excel_sheets(
                 if rows and any(any(c is None for c in r) for r in rows):
                     local_raw: Any = None
                     try:
-                        if wb_raw is None and openpyxl is not None:
-                            loaded = openpyxl.load_workbook(
+                        if wb_raw is None and opx is not None:
+                            loaded = opx.load_workbook(
                                 io.BytesIO(file_data), read_only=True, data_only=False
                             )
                             if wb_closed:

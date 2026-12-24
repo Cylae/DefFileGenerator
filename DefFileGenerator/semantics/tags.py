@@ -245,17 +245,15 @@ def is_canonical_sunpm_tag(tag: str) -> bool:
         return True
     if tag.startswith("STATE_") and tag[6:].isdigit():
         return True
-    if any(
-        tag.startswith(pref)
-        for pref in (
-            "U_DC_MPPT_",
-            "I_DC_MPPT_",
-            "P_DC_MPPT_",
-            "U_DC_STRING_",
-            "I_DC_STRING_",
-        )
+    for pref in (
+        "U_DC_MPPT_",
+        "I_DC_MPPT_",
+        "P_DC_MPPT_",
+        "U_DC_STRING_",
+        "I_DC_STRING_",
     ):
-        return True
+        if tag.startswith(pref) and tag[len(pref) :].isdigit():
+            return True
     return bool(re.match(r"^[IUP]_DC_\d+$", tag))
 
 
@@ -279,7 +277,7 @@ TAG_MATCHERS: list[tuple[str, re.Pattern[str]]] = [
     (
         "EnergyDay",
         re.compile(
-            r"^(?:daily\s+)?(?:ac\s+)?(?:discharging\s+)?energy\s+(?:yield|of\s+current\s+day|today|daily)?$|"
+            r"^(?:daily\s+)?(?:ac\s+)?(?:discharging\s+)?energy(?:\s+(?:yield|of\s+current\s+day|today|daily))?$|"
             r"^(?:daily\s+power\s+generation|energie\s+du\s+jour|energyday|e_day|today_energy)$",
             re.IGNORECASE,
         ),
