@@ -139,14 +139,18 @@
     }
 
     async function copyToClipboard(text, successMsg = 'Copied to clipboard!') {
-        if (!text) return;
+        if (!text) return false;
         try {
-            if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-                await navigator.clipboard.writeText(text);
+            if (typeof navigator === 'undefined' || !navigator.clipboard || !navigator.clipboard.writeText) {
+                showToast('Clipboard API is unavailable in this browser context', 'error');
+                return false;
             }
+            await navigator.clipboard.writeText(text);
             showToast(successMsg, 'success');
+            return true;
         } catch {
             showToast('Could not copy to clipboard', 'error');
+            return false;
         }
     }
 
@@ -173,6 +177,29 @@
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#39;');
+    }
+
+    function isSafeAppUrl(url) {
+        if (typeof url !== 'string') return false;
+        const trimmed = url.trim();
+        if (!trimmed) return false;
+        if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
+        if (trimmed.startsWith('blob:') || trimmed.startsWith('data:image/')) return true;
+        return false;
+    }
+
+    function formatApiErrorDetail(detail, fallback = 'Request failed') {
+        if (typeof detail === 'string' && detail.trim()) return detail;
+        if (Array.isArray(detail)) {
+            const msgs = detail
+                .map(item => (item && typeof item.msg === 'string' ? item.msg : JSON.stringify(item)))
+                .filter(Boolean);
+            if (msgs.length > 0) return msgs.join('; ');
+        } else if (detail && typeof detail === 'object') {
+            if (typeof detail.message === 'string' && detail.message.trim()) return detail.message;
+            return JSON.stringify(detail);
+        }
+        return fallback;
     }
 
     function triggerDownload(content, filename) {

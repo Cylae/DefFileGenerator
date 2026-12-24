@@ -12,7 +12,6 @@ import json
 import logging
 import os
 import sys
-import tempfile
 import threading
 from collections import deque
 from pathlib import Path
@@ -36,7 +35,6 @@ from DefFileGenerator.def_gen import (
 )
 from DefFileGenerator.extractor import Extractor
 from DefFileGenerator.io_utils import (
-    definition_preview,
     iter_definition_csvs,
 )
 from web.middleware import (
@@ -274,9 +272,14 @@ app.add_middleware(
     max_multipart_overhead_bytes_getter=lambda: MAX_MULTIPART_OVERHEAD_BYTES,
 )
 
+_raw_cors_origins = os.environ.get("DEFFILEGEN_CORS_ORIGINS", "").strip()
+_cors_origins = (
+    [o.strip() for o in _raw_cors_origins.split(",") if o.strip()] if _raw_cors_origins else []
+)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_cors_origins,
+    allow_origin_regex=r"^https?://(127\.0\.0\.1|localhost)(:\d+)?$" if not _cors_origins else None,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -468,6 +471,7 @@ async def convert_file(
     allowed_exts = {
         ".pdf",
         ".xlsx",
+        ".xls",
         ".xlsm",
         ".xltx",
         ".xltm",
@@ -837,92 +841,18 @@ def revalidate_definition(
     if not safe_filename.lower().endswith(".csv"):
         safe_filename = _sanitize_upload_filename(safe_filename + ".csv")
 
-    protocol = _sanitize_revalidate_field(payload.protocol)
-    category = _sanitize_revalidate_field(payload.category)
-    manufacturer = _sanitize_revalidate_field(payload.manufacturer)
-    model = _sanitize_revalidate_field(payload.model)
-
-    buf = io.StringIO()
-    writer = csv.writer(buf, delimiter=";", lineterminator="\r\n")
-    writer.writerow(
-        [
-            protocol,
-            category,
-            manufacturer,
-            model,
-            _sanitize_revalidate_field(payload.forced_write),
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-        ]
+    result = _documents._revalidate_document(
+        safe_filename=safe_filename,
+        forced_write=payload.forced_write,
+        protocol=payload.protocol,
+        category=payload.category,
+        manufacturer=payload.manufacturer,
+        model=payload.model,
+        registers=payload.registers,
+        auto_tag=payload.auto_tag,
+        generator_cls=Generator,
     )
-
-    for idx, reg in enumerate(payload.registers, start=1):
-        writer.writerow(
-            [
-                idx,
-                _sanitize_revalidate_field(reg.reg_type),
-                _sanitize_revalidate_field(reg.address),
-                _sanitize_revalidate_field(reg.data_type),
-                _sanitize_revalidate_field(reg.operation),
-                _sanitize_revalidate_field(reg.name),
-                _sanitize_revalidate_field(reg.tag),
-                _edit_coefficient(reg.factor, "factor", idx),
-                _edit_coefficient(reg.offset, "offset", idx),
-                _sanitize_revalidate_field(reg.unit),
-                _sanitize_revalidate_field(reg.action),
-            ]
-        )
-
-    csv_content = buf.getvalue()
-
-    with tempfile.TemporaryDirectory() as temp_dir:
-        temp_dir_real = os.path.realpath(temp_dir)
-        temp_file_real = os.path.realpath(os.path.join(temp_dir_real, safe_filename))
-        if os.path.commonpath([temp_dir_real, temp_file_real]) != temp_dir_real:
-            raise HTTPException(status_code=400, detail="Invalid filename provided.")
-
-        with open(temp_file_real, "wb") as f:
-            f.write(csv_content.encode("utf-8"))
-
-        if payload.auto_tag:
-            try:
-                from DefFileGenerator.knowledge_miner import enrich_definition_file
-
-                enrich_definition_file(
-                    temp_file_real, temp_file_real, equipment_type=payload.category
-                )
-                with open(temp_file_real, encoding="utf-8-sig", newline="") as f:
-                    csv_content = f.read()
-            except Exception:
-                logger.exception("Auto-tagging during revalidation failed")
-                raise HTTPException(
-                    400, "Failed to enrich definition with canonical tags."
-                ) from None
-
-        from DefFileGenerator.production_governor import verify_file_pillars
-
-        pillars_valid, pillar_issues = verify_file_pillars(Path(temp_file_real), strict_crlf=True)
-
-        report = Generator().validate_csv_detailed(temp_file_real, strict=True, strict_overlap=True)
-        preview_rows = definition_preview(csv_content, limit=500)
-
-        pillars_status = _classify_pillar_issues(pillar_issues)
-
-        return RevalidateDefinitionResponse(
-            success=True,
-            is_valid=pillars_valid and report.is_valid,
-            filename=safe_filename,
-            register_count=report.register_count,
-            issues=pillar_issues
-            + [iss.message for iss in report.issues if iss.severity == "ERROR"],
-            pillars=pillars_status,
-            csv_content=csv_content,
-            preview=preview_rows,
-        )
+    return RevalidateDefinitionResponse(**result)
 
 
 @app.get("/api/library/{filename}")

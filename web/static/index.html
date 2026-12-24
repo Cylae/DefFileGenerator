@@ -7,110 +7,6 @@
     <title>WebdynSunPM Studio & Apollo Definition Generator</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2338bdf8' d='M13 1L2 15h8l-1 8 13-14h-9z'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="/static/styles.css">
-    <style>
-        /* Modals */
-        .modal-backdrop {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(15, 23, 42, 0.8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            backdrop-filter: blur(4px);
-        }
-        .modal-dialog {
-            background: var(--bg-card, #1e293b);
-            border: 1px solid var(--border, #334155);
-            border-radius: 12px;
-            width: 92%;
-            max-width: 640px;
-            max-height: 90vh;
-            overflow-y: auto;
-            padding: 24px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
-        }
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--border, #334155);
-        }
-
-        /* Diff Styles */
-        .diff-file-card {
-            background: rgba(15, 23, 42, 0.5);
-            border: 1px solid var(--border, #334155);
-            border-radius: 8px;
-            overflow: hidden;
-            margin-bottom: 14px;
-        }
-        .diff-file-header {
-            background: rgba(30, 41, 59, 0.8);
-            padding: 10px 14px;
-            font-weight: 600;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border, #334155);
-            font-size: 0.9rem;
-        }
-        .diff-row-added {
-            background: rgba(16, 185, 129, 0.12) !important;
-        }
-        .diff-row-removed {
-            background: rgba(239, 68, 68, 0.12) !important;
-        }
-        .diff-row-modified {
-            background: rgba(245, 158, 11, 0.12) !important;
-        }
-        .diff-field-pill {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 4px;
-            padding: 2px 6px;
-            margin: 2px;
-            font-family: monospace;
-            font-size: 0.78rem;
-        }
-        .diff-field-pill .val-old {
-            color: #f87171;
-            text-decoration: line-through;
-            margin-right: 4px;
-        }
-        .diff-field-pill .val-new {
-            color: #34d399;
-            font-weight: 600;
-        }
-        .tag-pill {
-            display: inline-block;
-            background: rgba(2, 132, 199, 0.2);
-            color: #38bdf8;
-            border: 1px solid rgba(2, 132, 199, 0.4);
-            border-radius: 12px;
-            padding: 2px 8px;
-            font-size: 0.75rem;
-            margin-right: 4px;
-            margin-bottom: 2px;
-        }
-        .model-pill {
-            display: inline-block;
-            background: rgba(16, 185, 129, 0.15);
-            color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            border-radius: 12px;
-            padding: 2px 8px;
-            font-size: 0.75rem;
-            margin-right: 4px;
-            margin-bottom: 2px;
-        }
-    </style>
 </head>
 
 <body>
@@ -210,7 +106,7 @@
                     </div>
                     <div class="form-group">
                         <label for="offsetInput">Address Offset Shift</label>
-                        <input type="number" id="offsetInput" value="0">
+                        <input type="number" id="offsetInput" value="0" min="-65535" max="65535">
                     </div>
                     <div class="form-group">
                         <label for="forcedWriteInput">Forced Write Type (Optional)</label>
@@ -330,7 +226,7 @@
                         <label for="discoveryTargetSelect"><strong>Export Target:</strong></label>
                         <select id="discoveryTargetSelect">
                             <option value="webdyn_sunpm">WebdynSunPM (Standard)</option>
-                            <option value="webdyn_classic">WebdynSun Classic (unavailable in discovery)</option>
+                            <option value="webdyn_classic" disabled>WebdynSun Classic (.ini — via Inspector)</option>
                         </select>
                     </div>
                     <div class="form-group" style="display: flex; align-items: flex-end;">
@@ -431,8 +327,8 @@
                         <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
                     </svg>
                     <p>Drag & drop PICS workbook (.xlsx, .json), SunSpec datasheet, or <label for="sunspecFileInput" class="browse-link">browse</label></p>
-                    <span class="file-types">Supported: .xlsx, .xlsm, .json, .csv, .pdf, .txt</span>
-                    <input type="file" id="sunspecFileInput" accept=".xlsx,.xlsm,.json,.csv,.pdf,.txt" hidden>
+                    <span class="file-types">Supported: .xlsx, .xlsm, .xltx, .xltm, .json, .csv</span>
+                    <input type="file" id="sunspecFileInput" accept=".xlsx,.xlsm,.xltx,.xltm,.csv,.json" hidden>
                 </div>
                 <div id="sunspecFileDetails" class="file-details hidden">
                     <span id="sunspecFileName">pics.xlsx</span>
@@ -992,7 +888,7 @@
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px;">
                     <div style="background: var(--bg-surface, #1e293b); border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
                         <div style="font-size: 0.8rem; color: var(--text-secondary);">Scanned Files</div>
-                        <div id="kpiScannedFiles" style="font-size: 1.5rem; font-weight: 700; color: #fff;">-</div>
+                        <div id="kpiScannedFiles" style="font-size: 1.5rem; font-weight: 700; color: var(--text-primary);">-</div>
                     </div>
                     <div style="background: var(--bg-surface, #1e293b); border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
                         <div style="font-size: 0.8rem; color: var(--text-secondary);">Total Duplicates</div>

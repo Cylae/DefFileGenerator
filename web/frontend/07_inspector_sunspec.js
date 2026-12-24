@@ -55,7 +55,7 @@
     ]);
 
     function openWiringZoom(imageUrl, title) {
-        if (!wiringZoomDialog || !imageUrl) return;
+        if (!wiringZoomDialog || !isSafeAppUrl(imageUrl)) return;
         if (wiringZoomTitle) wiringZoomTitle.textContent = title || 'Wiring Diagram';
         if (wiringZoomImg) {
             wiringZoomImg.src = imageUrl;
@@ -224,7 +224,7 @@
             if (selection !== inspectSelection) return;
             currentWiringLoadedSelection = selection;
 
-            if (data.has_range_diagram && data.range_image_url) {
+            if (data.has_range_diagram && isSafeAppUrl(data.range_image_url)) {
                 if (inspectWiringStatus) {
                     inspectWiringStatus.textContent = `Topology diagram for ${data.manufacturer} ${data.model} (verify exact terminal numbers in the archived vendor manual).`;
                 }
@@ -239,7 +239,7 @@
             }
 
             if (inspectWiringPlatesGrid) {
-                const plates = data.hd_plates || [];
+                const plates = (data.hd_plates || []).filter(p => isSafeAppUrl(p.image_url));
                 if (plates.length === 0) {
                     inspectWiringPlatesGrid.innerHTML = '<div style="font-size: 0.85rem; color: var(--text-secondary);">No HD plates available.</div>';
                 } else {
@@ -413,7 +413,10 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
-                if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    throw new Error(formatApiErrorDetail(errData.detail, `HTTP ${res.status}: ${res.statusText}`));
+                }
                 const data = await res.json();
                 if (selection !== inspectSelection) return;
 
@@ -865,7 +868,10 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                throw new Error(formatApiErrorDetail(errData.detail, `HTTP ${res.status}`));
+            }
             const data = await res.json();
             if (signal.aborted) return;
             if (data.success !== true || !data.csv_content || !data.filename) throw new Error('No generated definition returned');

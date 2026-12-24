@@ -19,6 +19,7 @@ from web.schemas import (
     DiscoveryResponse,
     RestoreRequest,
 )
+from web.services.hooks import app_override
 from web.services.library_cache import (
     _WORKSPACE_ROOT,
     _current_upload_limits,
@@ -165,7 +166,7 @@ def get_version_history(limit: int = 50, file_name: str | None = None) -> list[d
     if limit <= 0:
         return []
     safe_limit = min(limit, 1000)
-    vc = _get_version_control()
+    vc = app_override("_get_version_control", _get_version_control)()
     try:
         return vc.log(limit=safe_limit, file_name=validated_name)
     except ValueError:
@@ -178,7 +179,7 @@ def get_version_commit(commit_id: str) -> dict[str, Any]:
     """Returns detailed metadata and file manifest for a specific commit."""
 
     _validate_commit_id(commit_id)
-    vc = _get_version_control()
+    vc = app_override("_get_version_control", _get_version_control)()
     try:
         commit = vc.get_commit(commit_id)
         return commit.to_dict()
@@ -199,7 +200,7 @@ def get_version_diff(
     if target is not None:
         _validate_commit_id(target)
     validated_name = _validate_version_filename(file_name)
-    vc = _get_version_control()
+    vc = app_override("_get_version_control", _get_version_control)()
     try:
         return vc.diff(commit_id_a=commit_id, commit_id_b=target, file_name=validated_name)
     except (KeyError, FileNotFoundError):
@@ -214,7 +215,7 @@ def create_version_commit(payload: CommitRequest) -> dict[str, Any]:
     """Creates a new version commit snapshot."""
 
     safe_path = _confine_path(payload.path, allow_temp=True)
-    vc = _get_version_control()
+    vc = app_override("_get_version_control", _get_version_control)()
     tags = [t.strip() for t in payload.tag.split(",") if t.strip()] if payload.tag else None
     try:
         commit = vc.commit(
@@ -242,7 +243,7 @@ def restore_version_commit(payload: RestoreRequest) -> dict[str, Any]:
     _validate_commit_id(payload.commit_id)
     validated_name = _validate_version_filename(payload.file_name)
     safe_target = _confine_path(payload.target_dir, allow_temp=True)
-    vc = _get_version_control()
+    vc = app_override("_get_version_control", _get_version_control)()
     try:
         restored = vc.restore(
             commit_id=payload.commit_id,
@@ -325,7 +326,7 @@ async def discovery_upload(
 
     safe_filename = _sanitize_upload_filename(file.filename)
     ext = os.path.splitext(safe_filename)[1].lower()
-    allowed_exts = {".pdf", ".xlsx", ".xlsm", ".csv", ".tsv", ".xml", ".json"}
+    allowed_exts = {".pdf", ".xlsx", ".xls", ".xlsm", ".csv", ".tsv", ".xml", ".json"}
     if ext not in allowed_exts:
         raise HTTPException(
             status_code=400,

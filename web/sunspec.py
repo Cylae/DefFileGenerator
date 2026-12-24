@@ -14,7 +14,6 @@ from DefFileGenerator.sunspec import (
     DER_700_MODELS,
     LEGACY_INVERTER_MODELS,
     METER_MODELS,
-    SunSpecGenerationResult,
     SunSpecGenerationTarget,
     SunSpecProfileGeneration,
     SunSpecTopology,
@@ -22,6 +21,8 @@ from DefFileGenerator.sunspec import (
 )
 from web.middleware import UploadRoute, _sanitize_upload_filename
 from web.schemas import SunSpecEvaluateResponse, SunSpecGenerateResponse, SunSpecTargetItem
+from web.services.documents import _read_sunspec_output
+from web.services.hooks import app_override
 
 
 def _key(value: str) -> str:
@@ -138,13 +139,6 @@ class SunSpecGenerateRequest(BaseModel):
         )
 
 
-def _read_sunspec_output(result: SunSpecGenerationResult) -> str:
-    if not result.is_valid or not result.output_path.is_file():
-        raise HTTPException(400, "SunSpec generation produced no valid output.")
-    with result.output_path.open(encoding="utf-8-sig", newline="") as stream:
-        return stream.read()
-
-
 router = APIRouter(route_class=UploadRoute)
 
 
@@ -176,7 +170,7 @@ async def sunspec_evaluate(
     if not (0 <= mppt_ports <= 64):
         raise HTTPException(status_code=400, detail="mppt_ports must be between 0 and 64.")
 
-    async with _upload_workspace() as temp_dir:
+    async with app_override("_upload_workspace", _upload_workspace)() as temp_dir:
         if file and file.filename:
             safe_name = _sanitize_upload_filename(file.filename)
             if os.path.splitext(safe_name)[1].lower() not in _SUNSPEC_EVALUATE_ALLOWED_EXTENSIONS:
@@ -185,7 +179,7 @@ async def sunspec_evaluate(
                     detail="Unsupported file extension for SunSpec evaluation.",
                 )
             input_path = os.path.join(temp_dir, safe_name)
-            await _save_upload(file, input_path)
+            await app_override("_save_upload", _save_upload)(file, input_path)
 
         decision = await run_in_threadpool(
             evaluator.evaluate,

@@ -187,9 +187,11 @@ class BrowserSecurityMiddleware:
                 headers["X-Content-Type-Options"] = "nosniff"
                 headers["Referrer-Policy"] = "no-referrer"
                 headers["X-Frame-Options"] = "DENY"
-                policy = "frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
+                policy = (
+                    "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
+                )
                 if scope["path"] in ("/", "/static/index.html"):
-                    policy += "; script-src 'self'; connect-src 'self'; img-src 'self' data:"
+                    policy += "; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; form-action 'self'"
                 headers["Content-Security-Policy"] = policy
             await send(message)
 
@@ -225,7 +227,7 @@ class UploadRoute(APIRoute):
         async def handler(request: Request) -> Response:
             if request.method == "POST" and request.url.path in UPLOAD_PATHS:
                 try:
-                    await request.form(max_files=1, max_fields=10)
+                    await request.form(max_files=1, max_fields=25)
                 except StarletteHTTPException as exc:
                     if "Too many files" in str(exc.detail):
                         raise HTTPException(

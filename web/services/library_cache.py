@@ -126,6 +126,7 @@ def clear_library_cache() -> None:
     with _LIBRARY_CACHE_LOCK:
         _LIBRARY_CATALOG_CACHE.clear()
         _DIR_COUNT_CACHE.clear()
+        _KNOWLEDGE_STATS_CACHE.clear()
 
 
 def get_library_cache_stats() -> dict[str, Any]:
@@ -345,7 +346,7 @@ def _get_directory_catalog(
                 files=new_files,
                 items=items,
             )
-        return items
+        return list(items)
 
 
 def _app_root() -> Path:
@@ -454,7 +455,7 @@ def _resolve_library_definition(
         if _is_library_definition(candidate, root):
             if source == "supplementary":
                 _indexed_ini(candidate)
-            return candidate
+            return candidate.resolve()
     else:
         selected_roots = [roots[source]] if source else roots.values()
         for directory in selected_roots:
@@ -482,7 +483,7 @@ def _resolve_library_definition(
             if chosen:
                 if source == "supplementary":
                     _indexed_ini(chosen[0])
-                return chosen[0]
+                return chosen[0].resolve()
 
     raise HTTPException(status_code=404, detail=f"Definition '{safe_filename}' not found.")
 

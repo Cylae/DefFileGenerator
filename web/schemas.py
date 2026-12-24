@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, StrictFloat, StrictInt
+from pydantic import BaseModel, Field, StrictFloat, StrictInt
 
 LibrarySource = Literal["production", "definitions", "supplementary"]
 
@@ -12,7 +12,7 @@ LibrarySource = Literal["production", "definitions", "supplementary"]
 class HealthResponse(BaseModel):
     status: str
     version: str
-    stats: dict[str, Any] = {}
+    stats: dict[str, Any] = Field(default_factory=dict)
 
 
 class ValidationIssueItem(BaseModel):
@@ -34,7 +34,7 @@ class ConvertResponse(BaseModel):
     issues: list[ValidationIssueItem]
     stats: dict[str, Any]
     sunspec_generated: bool = False
-    sunspec_files: list[dict[str, Any]] = []
+    sunspec_files: list[dict[str, Any]] = Field(default_factory=list)
     sunspec_reason: str | None = None
 
 
@@ -47,9 +47,9 @@ class InspectResponse(BaseModel):
     size_kb: float
     register_count: int
     pillars_valid: bool
-    pillar_issues: list[str] = []
-    header: dict[str, str] = {}
-    registers: list[dict[str, Any]] = []
+    pillar_issues: list[str] = Field(default_factory=list)
+    header: dict[str, str] = Field(default_factory=dict)
+    registers: list[dict[str, Any]] = Field(default_factory=list)
     csv_content: str = ""
 
 
@@ -63,7 +63,7 @@ class WiringPlateItem(BaseModel):
 class WiringPlatesCatalogResponse(BaseModel):
     success: bool
     count: int
-    plates: list[WiringPlateItem] = []
+    plates: list[WiringPlateItem] = Field(default_factory=list)
 
 
 class WiringRangeResponse(BaseModel):
@@ -74,7 +74,7 @@ class WiringRangeResponse(BaseModel):
     range_image_url: str | None = None
     range_image_filename: str | None = None
     has_range_diagram: bool = False
-    hd_plates: list[WiringPlateItem] = []
+    hd_plates: list[WiringPlateItem] = Field(default_factory=list)
 
 
 class CompanionIniResponse(BaseModel):
@@ -83,12 +83,12 @@ class CompanionIniResponse(BaseModel):
     exists: bool
     ini_filename: str | None = None
     verified: bool = False
-    issues: list[str] = []
+    issues: list[str] = Field(default_factory=list)
     request_count: int = 0
     variable_count: int = 0
-    requests: list[dict[str, str]] = []
-    variables: list[dict[str, str]] = []
-    omitted_64bit_registers: list[dict[str, str]] = []
+    requests: list[dict[str, str]] = Field(default_factory=list)
+    variables: list[dict[str, str]] = Field(default_factory=list)
+    omitted_64bit_registers: list[dict[str, str]] = Field(default_factory=list)
     raw_preview: str = ""
 
 
@@ -122,10 +122,10 @@ class RevalidateDefinitionResponse(BaseModel):
     is_valid: bool
     filename: str
     register_count: int
-    issues: list[str] = []
-    pillars: dict[str, bool] = {}
+    issues: list[str] = Field(default_factory=list)
+    pillars: dict[str, bool] = Field(default_factory=dict)
     csv_content: str
-    preview: list[dict[str, Any]] = []
+    preview: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class SunSpecTargetItem(BaseModel):
@@ -147,9 +147,9 @@ class SunSpecEvaluateResponse(BaseModel):
     is_skipped: bool
     is_forced: bool
     reason: str
-    detected_models: list[int] = []
-    detected_profiles: list[str] = []
-    targets: list[SunSpecTargetItem] = []
+    detected_models: list[int] = Field(default_factory=list)
+    detected_profiles: list[str] = Field(default_factory=list)
+    targets: list[SunSpecTargetItem] = Field(default_factory=list)
 
 
 class SunSpecGenerateResponse(BaseModel):
@@ -157,9 +157,9 @@ class SunSpecGenerateResponse(BaseModel):
     filename: str
     register_count: int
     is_valid: bool
-    issues: list[str] = []
+    issues: list[str] = Field(default_factory=list)
     csv_content: str
-    preview: list[dict[str, Any]] = []
+    preview: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class ValidateResponse(BaseModel):
@@ -200,7 +200,7 @@ class AuditResponse(BaseModel):
     csv_content: str | None = None
     fixed_csv_content: str | None = None
     pillars_valid: bool = True
-    pillar_issues: list[str] = []
+    pillar_issues: list[str] = Field(default_factory=list)
 
 
 class PillarsResponse(BaseModel):
@@ -255,7 +255,7 @@ class DiscoveryResponse(BaseModel):
     csv_content: str | None = None
     evidence_report: str | None = None
     error_message: str | None = None
-    preview: list[dict[str, Any]] = []
+    preview: list[dict[str, Any]] = Field(default_factory=list)
     identity: dict[str, Any] | None = None
     document: dict[str, Any] | None = None
     fetch: dict[str, Any] | None = None
@@ -286,7 +286,7 @@ class CatalogEntryItem(BaseModel):
     has_ini: bool = False
     registers: int = 0
     size_kb: float = 0.0
-    source_documents: list[str] = []
+    source_documents: list[str] = Field(default_factory=list)
 
 
 class CatalogSearchResponse(BaseModel):
@@ -299,8 +299,8 @@ class CatalogSearchResponse(BaseModel):
 
 class CatalogVerifyIssueItem(BaseModel):
     relative_path: str
-    pillar_issues: list[str] = []
-    ini_issues: list[str] = []
+    pillar_issues: list[str] = Field(default_factory=list)
+    ini_issues: list[str] = Field(default_factory=list)
 
 
 class CatalogVerifyResponse(BaseModel):
@@ -319,10 +319,10 @@ class SourcesVerifyResponse(BaseModel):
     sources_dir: str
     manifest_documents: int
     verified_documents: int
-    missing_files: list[str] = []
-    hash_mismatches: list[str] = []
-    unindexed_files: list[str] = []
-    missing_definitions: list[str] = []
+    missing_files: list[str] = Field(default_factory=list)
+    hash_mismatches: list[str] = Field(default_factory=list)
+    unindexed_files: list[str] = Field(default_factory=list)
+    missing_definitions: list[str] = Field(default_factory=list)
     passed: bool
 
 
@@ -340,6 +340,7 @@ __all__ = [
     "HealthResponse",
     "InspectResponse",
     "LibraryItem",
+    "LibrarySource",
     "PillarsResponse",
     "RegisterEditItem",
     "RestoreRequest",

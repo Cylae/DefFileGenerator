@@ -140,14 +140,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function copyToClipboard(text, successMsg = 'Copied to clipboard!') {
-        if (!text) return;
+        if (!text) return false;
         try {
-            if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-                await navigator.clipboard.writeText(text);
+            if (typeof navigator === 'undefined' || !navigator.clipboard || !navigator.clipboard.writeText) {
+                showToast('Clipboard API is unavailable in this browser context', 'error');
+                return false;
             }
+            await navigator.clipboard.writeText(text);
             showToast(successMsg, 'success');
+            return true;
         } catch {
             showToast('Could not copy to clipboard', 'error');
+            return false;
         }
     }
 
@@ -174,6 +178,29 @@ document.addEventListener('DOMContentLoaded', () => {
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#39;');
+    }
+
+    function isSafeAppUrl(url) {
+        if (typeof url !== 'string') return false;
+        const trimmed = url.trim();
+        if (!trimmed) return false;
+        if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
+        if (trimmed.startsWith('blob:') || trimmed.startsWith('data:image/')) return true;
+        return false;
+    }
+
+    function formatApiErrorDetail(detail, fallback = 'Request failed') {
+        if (typeof detail === 'string' && detail.trim()) return detail;
+        if (Array.isArray(detail)) {
+            const msgs = detail
+                .map(item => (item && typeof item.msg === 'string' ? item.msg : JSON.stringify(item)))
+                .filter(Boolean);
+            if (msgs.length > 0) return msgs.join('; ');
+        } else if (detail && typeof detail === 'object') {
+            if (typeof detail.message === 'string' && detail.message.trim()) return detail.message;
+            return JSON.stringify(detail);
+        }
+        return fallback;
     }
 
     function triggerDownload(content, filename) {
@@ -710,6 +737,7 @@ document.addEventListener('DOMContentLoaded', () => {
         currentDiscoveryCsv = '';
         currentDiscoveryEvidence = '';
         discoveryResultsSection?.classList.add('hidden');
+        discoveryStatusBox?.classList.add('hidden');
         if (discoveryRunBtn) discoveryRunBtn.disabled = false;
     }
     discoveryQueryInput?.addEventListener('input', invalidateDiscovery);
@@ -772,8 +800,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!res.ok) {
                     const err = await res.json().catch(() => ({ detail: 'HTTP Error ' + res.status }));
                     if (signal.aborted) return;
-                    updateDiscoveryStatus('Discovery failed', 'Error', 'badge-error', err.detail || 'Error during discovery query.');
-                    showToast(err.detail || 'Error during discovery', 'error');
+                    const errText = formatApiErrorDetail(err.detail, 'Error during discovery query.');
+                    updateDiscoveryStatus('Discovery failed', 'Error', 'badge-error', errText);
+                    showToast(errText, 'error');
                     return;
                 }
 
@@ -841,8 +870,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!res.ok) {
                     const err = await res.json().catch(() => ({ detail: 'HTTP Error ' + res.status }));
                     if (signal.aborted) return;
-                    updateDiscoveryStatus('Extraction failed', 'Error', 'badge-error', err.detail || 'Error processing file.');
-                    showToast(err.detail || 'Error during processing', 'error');
+                    const errText = formatApiErrorDetail(err.detail, 'Error processing file.');
+                    updateDiscoveryStatus('Extraction failed', 'Error', 'badge-error', errText);
+                    showToast(errText, 'error');
                     return;
                 }
 
@@ -1635,7 +1665,7 @@ document.addEventListener('DOMContentLoaded', () => {
             versionsList = snapshots;
             versionsLoaded = true;
             if (versionsCountBadge) {
-                versionsCountBadge.textContent = `${versionsList.length} snapshot${versionsList.length > 1 ? 's' : ''}`;
+                versionsCountBadge.textContent = `${versionsList.length} snapshot${versionsList.length === 1 ? '' : 's'}`;
             }
             renderVersionsTable(versionsList);
         } catch (err) {
@@ -1886,9 +1916,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         <code>${escapeHtml(fn)}</code>
                     </span>
                     <span style="font-size: 0.8rem; display: flex; gap: 6px;">
-                        <span class="badge badge-success">+${addCount}</span>
-                        <span class="badge badge-warning">~${modCount}</span>
-                        <span class="badge badge-error">-${delCount}</span>
+                        <span class="badge badge-success">+${Number(addCount) || 0}</span>
+                        <span class="badge badge-warning">~${Number(modCount) || 0}</span>
+                        <span class="badge badge-error">-${Number(delCount) || 0}</span>
                     </span>
                 </div>
                 ${bodyHtml}
@@ -1998,14 +2028,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (restorePreviewList) {
             const files = Object.keys(commit.manifest || {});
-            const total = files.length || commit.files_count || 0;
+            const total = Number(files.length || commit.files_count || 0) || 0;
+            const totalStr = escapeHtml(String(total));
             if (restorePreviewCountBadge) restorePreviewCountBadge.textContent = `${total} files`;
             if (files.length > 0) {
                 const sample = files.slice(0, 15).map(f => `• ${escapeHtml(f)}`).join('<br>');
                 const extra = files.length > 15 ? `<br><em>... and ${files.length - 15} other files</em>` : '';
                 restorePreviewList.innerHTML = `${sample}${extra}`;
             } else {
-                restorePreviewList.innerHTML = `<em>This snapshot will restore ${total} certified definition files.</em>`;
+                restorePreviewList.innerHTML = `<em>This snapshot will restore ${totalStr} certified definition files.</em>`;
             }
         }
 
@@ -2059,7 +2090,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (!res.ok) {
                     const errData = await res.json().catch(() => ({}));
-                    throw new Error(errData.detail || `HTTP Error ${res.status}`);
+                    throw new Error(formatApiErrorDetail(errData.detail, `HTTP Error ${res.status}`));
                 }
 
                 const data = await res.json();
@@ -2171,15 +2202,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (kpiHardwareFamilies) kpiHardwareFamilies.textContent = bodyClusters.length;
 
         if (badgeCategoryConflictCount) {
-            badgeCategoryConflictCount.textContent = `${catClusters.length} conflict${catClusters.length > 1 ? 's' : ''}`;
+            badgeCategoryConflictCount.textContent = `${catClusters.length} conflict${catClusters.length === 1 ? '' : 's'}`;
             badgeCategoryConflictCount.className = `badge ${catClusters.length > 0 ? 'badge-error' : 'badge-success'}`;
         }
         if (badgeAliasCount) {
-            badgeAliasCount.textContent = `${aliasClusters.length} alias${aliasClusters.length > 1 ? 'es' : ''}`;
+            badgeAliasCount.textContent = `${aliasClusters.length} alias${aliasClusters.length === 1 ? '' : 'es'}`;
             badgeAliasCount.className = `badge ${aliasClusters.length > 0 ? 'badge-warning' : 'badge-success'}`;
         }
         if (badgeHardwareFamilyCount) {
-            badgeHardwareFamilyCount.textContent = `${bodyClusters.length} famil${bodyClusters.length > 1 ? 'ies' : 'y'}`;
+            badgeHardwareFamilyCount.textContent = `${bodyClusters.length} famil${bodyClusters.length === 1 ? 'y' : 'ies'}`;
             badgeHardwareFamilyCount.className = 'badge badge-success';
         }
 
@@ -2377,7 +2408,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ]);
 
     function openWiringZoom(imageUrl, title) {
-        if (!wiringZoomDialog || !imageUrl) return;
+        if (!wiringZoomDialog || !isSafeAppUrl(imageUrl)) return;
         if (wiringZoomTitle) wiringZoomTitle.textContent = title || 'Wiring Diagram';
         if (wiringZoomImg) {
             wiringZoomImg.src = imageUrl;
@@ -2546,7 +2577,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (selection !== inspectSelection) return;
             currentWiringLoadedSelection = selection;
 
-            if (data.has_range_diagram && data.range_image_url) {
+            if (data.has_range_diagram && isSafeAppUrl(data.range_image_url)) {
                 if (inspectWiringStatus) {
                     inspectWiringStatus.textContent = `Topology diagram for ${data.manufacturer} ${data.model} (verify exact terminal numbers in the archived vendor manual).`;
                 }
@@ -2561,7 +2592,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (inspectWiringPlatesGrid) {
-                const plates = data.hd_plates || [];
+                const plates = (data.hd_plates || []).filter(p => isSafeAppUrl(p.image_url));
                 if (plates.length === 0) {
                     inspectWiringPlatesGrid.innerHTML = '<div style="font-size: 0.85rem; color: var(--text-secondary);">No HD plates available.</div>';
                 } else {
@@ -2735,7 +2766,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
-                if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    throw new Error(formatApiErrorDetail(errData.detail, `HTTP ${res.status}: ${res.statusText}`));
+                }
                 const data = await res.json();
                 if (selection !== inspectSelection) return;
 
@@ -3187,7 +3221,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                throw new Error(formatApiErrorDetail(errData.detail, `HTTP ${res.status}`));
+            }
             const data = await res.json();
             if (signal.aborted) return;
             if (data.success !== true || !data.csv_content || !data.filename) throw new Error('No generated definition returned');

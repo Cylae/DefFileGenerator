@@ -142,6 +142,7 @@
         currentDiscoveryCsv = '';
         currentDiscoveryEvidence = '';
         discoveryResultsSection?.classList.add('hidden');
+        discoveryStatusBox?.classList.add('hidden');
         if (discoveryRunBtn) discoveryRunBtn.disabled = false;
     }
     discoveryQueryInput?.addEventListener('input', invalidateDiscovery);
@@ -204,8 +205,9 @@
                 if (!res.ok) {
                     const err = await res.json().catch(() => ({ detail: 'HTTP Error ' + res.status }));
                     if (signal.aborted) return;
-                    updateDiscoveryStatus('Discovery failed', 'Error', 'badge-error', err.detail || 'Error during discovery query.');
-                    showToast(err.detail || 'Error during discovery', 'error');
+                    const errText = formatApiErrorDetail(err.detail, 'Error during discovery query.');
+                    updateDiscoveryStatus('Discovery failed', 'Error', 'badge-error', errText);
+                    showToast(errText, 'error');
                     return;
                 }
 
@@ -273,8 +275,9 @@
                 if (!res.ok) {
                     const err = await res.json().catch(() => ({ detail: 'HTTP Error ' + res.status }));
                     if (signal.aborted) return;
-                    updateDiscoveryStatus('Extraction failed', 'Error', 'badge-error', err.detail || 'Error processing file.');
-                    showToast(err.detail || 'Error during processing', 'error');
+                    const errText = formatApiErrorDetail(err.detail, 'Error processing file.');
+                    updateDiscoveryStatus('Extraction failed', 'Error', 'badge-error', errText);
+                    showToast(errText, 'error');
                     return;
                 }
 

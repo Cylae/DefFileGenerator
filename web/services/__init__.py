@@ -12,6 +12,7 @@ from .documents import (
     _tag_document,
     _validate_document,
 )
+from .hooks import app_override
 from .library_cache import (
     _WORKSPACE_ROOT,
     _CachedCatalogFile,
@@ -73,6 +74,7 @@ __all__ = [
     "_upload_workspace",
     "_validate_document",
     "_wiring_images_root",
+    "app_override",
     "clear_library_cache",
     "get_library_cache_stats",
 ]

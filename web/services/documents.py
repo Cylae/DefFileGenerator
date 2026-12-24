@@ -3,12 +3,16 @@
 
 from __future__ import annotations
 
+import csv
+import io
 import logging
 import math
 import os
 import re
 import sys
+import tempfile
 from itertools import islice
+from pathlib import Path
 from typing import Any
 
 from fastapi import HTTPException
@@ -22,10 +26,17 @@ from DefFileGenerator.def_gen import (
 )
 from DefFileGenerator.extractor import Extractor
 from DefFileGenerator.io_utils import definition_preview
-from web.middleware import MAX_WEB_REGISTERS
-from web.sunspec import _read_sunspec_output
+from web.middleware import MAX_WEB_REGISTERS, _classify_pillar_issues
 
 logger = logging.getLogger("DefFileGenerator.web")
+
+
+def _read_sunspec_output(result: Any) -> str:
+    """Read validated SunSpec CSV output or raise HTTP 400."""
+    if not result.is_valid or not result.output_path.is_file():
+        raise HTTPException(400, "SunSpec generation produced no valid output.")
+    with result.output_path.open(encoding="utf-8-sig", newline="") as stream:
+        return str(stream.read())
 
 
 def _convert_document(
@@ -155,7 +166,7 @@ def _convert_document(
             raise HTTPException(400, "Failed to enrich definition with canonical tags.") from None
 
     try:
-        report = Generator().validate_csv_detailed(output_path, strict=True)
+        report = generator_cls().validate_csv_detailed(output_path, strict=True)
         if not report.is_valid:
             error_items = [
                 f"Line {iss.line} [{iss.field or 'syntax'}]: {iss.message}"
@@ -406,7 +417,7 @@ def _audit_document(
     except Exception as e:
         logger.warning("Pillars check error: %s", e)
         result["pillars_valid"] = False
-        result["pillar_issues"] = [str(e)]
+        result["pillar_issues"] = ["Pillar verification failed for uploaded definition."]
 
     if fix_stats:
         result["fix_applied"] = fix_stats
@@ -441,3 +452,97 @@ def _edit_coefficient(value: str | float, field: str, index: int) -> str:
         )
     formatted = f"{numeric:.6f}"
     return formatted if float(formatted) == numeric else str(numeric)
+
+
+def _revalidate_document(
+    safe_filename: str,
+    forced_write: str,
+    protocol: str,
+    category: str,
+    manufacturer: str,
+    model: str,
+    registers: list[Any],
+    auto_tag: bool,
+    *,
+    generator_cls: Any = Generator,
+) -> dict[str, Any]:
+    """Serialize edited registers, run optional auto-tagging, and revalidate against 5 Pillars."""
+    buf = io.StringIO()
+    writer = csv.writer(buf, delimiter=";", lineterminator="\r\n")
+    writer.writerow(
+        [
+            _sanitize_revalidate_field(protocol),
+            _sanitize_revalidate_field(category),
+            _sanitize_revalidate_field(manufacturer),
+            _sanitize_revalidate_field(model),
+            _sanitize_revalidate_field(forced_write),
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+        ]
+    )
+
+    for idx, reg in enumerate(registers, start=1):
+        writer.writerow(
+            [
+                idx,
+                _sanitize_revalidate_field(reg.reg_type),
+                _sanitize_revalidate_field(reg.address),
+                _sanitize_revalidate_field(reg.data_type),
+                _sanitize_revalidate_field(reg.operation),
+                _sanitize_revalidate_field(reg.name),
+                _sanitize_revalidate_field(reg.tag),
+                _edit_coefficient(reg.factor, "factor", idx),
+                _edit_coefficient(reg.offset, "offset", idx),
+                _sanitize_revalidate_field(reg.unit),
+                _sanitize_revalidate_field(reg.action),
+            ]
+        )
+
+    csv_content = buf.getvalue()
+
+    with tempfile.TemporaryDirectory() as temp_dir:
+        temp_dir_real = os.path.realpath(temp_dir)
+        temp_file_real = os.path.realpath(os.path.join(temp_dir_real, safe_filename))
+        if os.path.commonpath([temp_dir_real, temp_file_real]) != temp_dir_real:
+            raise HTTPException(status_code=400, detail="Invalid filename provided.")
+
+        with open(temp_file_real, "wb") as f:
+            f.write(csv_content.encode("utf-8"))
+
+        if auto_tag:
+            try:
+                from DefFileGenerator.knowledge_miner import enrich_definition_file
+
+                enrich_definition_file(temp_file_real, temp_file_real, equipment_type=category)
+                with open(temp_file_real, encoding="utf-8-sig", newline="") as f:
+                    csv_content = f.read()
+            except Exception:
+                logger.exception("Auto-tagging during revalidation failed")
+                raise HTTPException(
+                    400, "Failed to enrich definition with canonical tags."
+                ) from None
+
+        from DefFileGenerator.production_governor import verify_file_pillars
+
+        pillars_valid, pillar_issues = verify_file_pillars(Path(temp_file_real), strict_crlf=True)
+        report = generator_cls().validate_csv_detailed(
+            temp_file_real, strict=True, strict_overlap=True
+        )
+        preview_rows = definition_preview(csv_content, limit=500)
+        pillars_status = _classify_pillar_issues(pillar_issues)
+
+        return {
+            "success": True,
+            "is_valid": pillars_valid and report.is_valid,
+            "filename": safe_filename,
+            "register_count": report.register_count,
+            "issues": pillar_issues
+            + [iss.message for iss in report.issues if iss.severity == "ERROR"],
+            "pillars": pillars_status,
+            "csv_content": csv_content,
+            "preview": preview_rows,
+        }

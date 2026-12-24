@@ -5,10 +5,9 @@ from __future__ import annotations
 import csv
 import io
 import re
-import sys
 import zipfile
 from pathlib import Path
-from typing import Any, Literal
+from typing import Literal
 
 from fastapi import APIRouter, HTTPException
 from fastapi.concurrency import run_in_threadpool
@@ -25,6 +24,7 @@ from web.schemas import (
     WiringPlatesCatalogResponse,
     WiringRangeResponse,
 )
+from web.services.hooks import app_override as _app_override
 from web.services.library_cache import (
     _ensure_library_path_contained,
     _indexed_ini,
@@ -32,12 +32,6 @@ from web.services.library_cache import (
     _resolve_library_definition,
     _wiring_images_root,
 )
-
-
-def _app_override(name: str, default: Any) -> Any:
-    web_app = sys.modules.get("web.app")
-    return getattr(web_app, name, default) if web_app is not None else default
-
 
 _WIRING_IMAGE_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+\.png$")
 
@@ -574,7 +568,7 @@ def get_wiring_image(kind: Literal["range", "plate"], image_name: str) -> FileRe
     if ".." in image_name or not _WIRING_IMAGE_NAME_RE.fullmatch(image_name):
         raise HTTPException(status_code=400, detail="Invalid wiring diagram image filename.")
     images_root = _app_override("_wiring_images_root", _wiring_images_root)()
-    base_dir = (images_root / "ranges").resolve() if kind == "range" else images_root
+    base_dir = ((images_root / "ranges") if kind == "range" else images_root).resolve()
     candidate = (base_dir / image_name).resolve()
     if not candidate.is_relative_to(base_dir) or not candidate.is_file():
         raise HTTPException(status_code=404, detail="Wiring diagram image not found.")
