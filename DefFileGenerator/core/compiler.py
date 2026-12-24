@@ -12,9 +12,35 @@ from pathlib import Path
 from typing import Any
 
 from DefFileGenerator.core.models import GeneratorConfig, ValidationReport, peek_generator
-from DefFileGenerator.core.protocol_intel import canonicalize_unit
+from DefFileGenerator.core.protocol_intel import (
+    VALID_ADDRESS_CONVENTIONS,
+    VALID_BYTE_ORDERS,
+    VALID_DEDUPLICATE_POLICIES,
+    canonicalize_unit,
+)
 from DefFileGenerator.core.sanitization import parse_numeric
-from DefFileGenerator.io_utils import _atomic_replace, paths_refer_to_same_file
+from DefFileGenerator.io_utils import (
+    paths_refer_to_same_file,
+    staged_text_output,
+    version_ledger_path,
+)
+
+_UNREPRESENTABLE_CLASSIC_SWAPS: frozenset[str] = frozenset(
+    {
+        "U16_W",
+        "U16_WB",
+        "I16_W",
+        "I16_WB",
+        "U32_B",
+        "U32_WB",
+        "I32_B",
+        "I32_WB",
+        "S32_B",
+        "S32_WB",
+        "F32_B",
+        "F32_WB",
+    }
+)
 
 
 @dataclass
@@ -46,9 +72,24 @@ class CompileOptions:
     ini_max_gap: int = 4
     ini_max_read_regs: int = 64
     verify_loopback: bool = False
-    sunspec_mode: str = "off"
-    sunspec_base: int | None = None
-    sunspec_ports: int | None = None
+
+    def __post_init__(self) -> None:
+        if self.address_convention not in VALID_ADDRESS_CONVENTIONS:
+            raise ValueError(f"Unknown address convention: {self.address_convention!r}")
+        if self.byte_order is not None:
+            norm = self.byte_order.strip().upper()
+            if norm:
+                if norm not in VALID_BYTE_ORDERS:
+                    raise ValueError(f"Unknown byte order: {self.byte_order!r}")
+                self.byte_order = norm
+            else:
+                self.byte_order = None
+        if self.deduplicate_policy not in VALID_DEDUPLICATE_POLICIES:
+            raise ValueError(f"Unknown deduplicate policy: {self.deduplicate_policy!r}")
+        if not (0 <= self.ini_max_gap <= 32):
+            raise ValueError(f"ini_max_gap must be in 0..32, got {self.ini_max_gap}")
+        if not (1 <= self.ini_max_read_regs <= 125):
+            raise ValueError(f"ini_max_read_regs must be in 1..125, got {self.ini_max_read_regs}")
 
 
 @dataclass
@@ -87,6 +128,29 @@ def compute_quality_scorecard(
     ]
     data_rows = rows[1:] if len(rows) > 1 else []
     total = len(data_rows)
+    if total == 0:
+        return QualityScorecard(
+            score=0,
+            grade="F",
+            dimensions={
+                "syntax_and_pillars": 0,
+                "overlap_hygiene": 0,
+                "semantic_tags": 0,
+                "units_and_scaling": 0,
+                "verification_and_packing": 0,
+            },
+            metrics={
+                "register_count": 0,
+                "error_count": error_count,
+                "overlap_count": overlap_count,
+                "tag_coverage_pct": 0.0,
+                "canonical_tag_pct": 0.0,
+                "ini_packing_efficiency_pct": (
+                    ini_stats.get("packing_efficiency_pct") if ini_stats else None
+                ),
+                "loopback_passed": loopback.get("passed") if loopback else None,
+            },
+        )
 
     tagged = 0
     canonical_tagged = 0
@@ -125,13 +189,15 @@ def compute_quality_scorecard(
     if loopback is None:
         loop_pts = 3
     else:
-        loop_pts = 5 if loopback.get("passed") else 0
+        loop_pts = (
+            5 if (loopback.get("passed") and loopback.get("csv_signals_verified", 0) > 0) else 0
+        )
 
     if ini_stats is None:
         pack_pts = 3
     else:
         eff = float(ini_stats.get("packing_efficiency_pct", 0.0))
-        pack_pts = min(5, max(1, round(eff / 20.0)))
+        pack_pts = min(5, round(eff / 20.0)) if eff > 0.0 else 0
     verif_pts = loop_pts + pack_pts
 
     total_score = max(
@@ -275,7 +341,7 @@ class DefinitionCompiler:
             report = Generator().validate_csv_detailed(
                 str(stage_csv), strict=options.strict_validation
             )
-            csv_content = stage_csv.read_text(encoding=options.encoding)
+            csv_content = stage_csv.read_text(encoding="utf-8")
 
             ini_content: str | None = None
             ini_stats: dict[str, Any] | None = None
@@ -295,6 +361,17 @@ class DefinitionCompiler:
                 except ValueError as exc:
                     if not options.ini_split_64bit:
                         raise
+                    parsed_csv = list(
+                        csv.reader(io.StringIO(csv_content, newline=""), delimiter=";")
+                    )
+                    has_bad_endian = any(
+                        len(r) > 3 and r[3].strip().upper() in _UNREPRESENTABLE_CLASSIC_SWAPS
+                        for r in parsed_csv[1:]
+                    )
+                    if has_bad_endian:
+                        raise ValueError(
+                            "Classic INI cannot represent non-native 16/32-bit byte swaps without data corruption"
+                        ) from exc
                     diagnostics.append(
                         {
                             "line": 0,
@@ -325,15 +402,25 @@ class DefinitionCompiler:
                 csv_content, report, ini_stats=ini_stats, loopback=loopback
             )
 
-            if target_csv is not None:
-                target_csv.parent.mkdir(parents=True, exist_ok=True)
-                _atomic_replace(str(stage_csv), str(target_csv))
-            if target_ini is not None and stage_ini.is_file():
-                target_ini.parent.mkdir(parents=True, exist_ok=True)
-                _atomic_replace(str(stage_ini), str(target_ini))
+            overall_success = bool(
+                report.is_valid and (loopback is None or loopback.get("passed", False))
+            )
+            if overall_success:
+                from DefFileGenerator.versioning import sync_versioning_for_output
+
+                if target_csv is not None:
+                    target_csv.parent.mkdir(parents=True, exist_ok=True)
+                    with staged_text_output(str(target_csv), encoding=options.encoding) as fp:
+                        fp.write(csv_content)
+                    sync_versioning_for_output(target_csv)
+                if target_ini is not None and ini_content is not None:
+                    target_ini.parent.mkdir(parents=True, exist_ok=True)
+                    with staged_text_output(str(target_ini), encoding="utf-8") as fp:
+                        fp.write(ini_content)
+                    sync_versioning_for_output(target_ini)
 
         return CompileResult(
-            success=bool(report.is_valid and (loopback is None or loopback.get("passed", False))),
+            success=overall_success,
             is_valid=report.is_valid,
             register_count=report.register_count,
             csv_content=csv_content,
@@ -362,8 +449,20 @@ class DefinitionCompiler:
         src = Path(input_path)
         if not src.is_file():
             raise FileNotFoundError(f"Source file not found: {src}")
-        if output_csv is not None and paths_refer_to_same_file(str(src), str(output_csv)):
-            raise ValueError("Output CSV path must differ from the source document.")
+        for dest in (output_csv, output_ini):
+            if dest is None:
+                continue
+            if paths_refer_to_same_file(str(src), str(dest)):
+                raise ValueError(f"Output path {dest} must differ from source document.")
+            ledger = version_ledger_path(dest)
+            if ledger is not None and paths_refer_to_same_file(str(src), str(ledger)):
+                raise ValueError("Version ledger path must differ from source document.")
+        if (
+            output_csv is not None
+            and output_ini is not None
+            and paths_refer_to_same_file(str(output_csv), str(output_ini))
+        ):
+            raise ValueError("Output CSV and INI paths must differ.")
 
         ext = src.suffix.lower()
         extractor = Extractor(options.mapping)

@@ -21,6 +21,8 @@ __all__ = [
     "poll_sunpm_csv",
     "poll_webdynsun_ini",
     "read_registers",
+    "run_self_test",
+    "verify_definition_loopback",
 ]
 
 

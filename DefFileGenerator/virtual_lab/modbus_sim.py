@@ -338,15 +338,22 @@ def read_registers(
         trans_id = 1
         while remaining > 0:
             chunk = min(remaining, _MAX_READ_REGS)
-            frame = struct.pack(">HHHBBHH", trans_id, 0, 6, unit_id, fc, cursor, chunk)
+            wire_tid = trans_id & 0xFFFF
+            frame = struct.pack(">HHHBBHH", wire_tid, 0, 6, unit_id, fc, cursor, chunk)
             sock.sendall(frame)
             header = _recv_exact(sock, 8)
-            r_tid, _proto, r_len, _uid, r_fc = struct.unpack(">HHHBB", header)
-            if r_tid != trans_id:
-                raise RuntimeError(f"Transaction ID mismatch: {r_tid} != {trans_id}")
+            r_tid, r_proto, r_len, r_uid, r_fc = struct.unpack(">HHHBB", header)
+            if r_tid != wire_tid:
+                raise RuntimeError(f"Transaction ID mismatch: {r_tid} != {wire_tid}")
+            if r_proto != 0:
+                raise RuntimeError(f"Protocol ID mismatch: {r_proto} != 0")
+            if r_uid != unit_id:
+                raise RuntimeError(f"Unit ID mismatch: {r_uid} != {unit_id}")
             if r_fc == (fc | 0x80):
                 exc_code = _recv_exact(sock, 1)[0]
                 raise RuntimeError(f"Modbus exception FC={fc} addr={cursor}: code={exc_code}")
+            if r_fc != fc:
+                raise RuntimeError(f"Function code mismatch: {r_fc} != {fc}")
             byte_count = _recv_exact(sock, 1)[0]
             if r_len != byte_count + 3 or byte_count != chunk * 2:
                 raise RuntimeError("Unexpected Modbus TCP payload length")
@@ -368,14 +375,16 @@ def poll_sunpm_csv(
     timeout: float = 2.0,
     *,
     skip_non_numeric: bool = False,
+    max_registers: int | None = None,
 ) -> dict[str, float]:
     """Poll live Modbus TCP registers described by a generated WebdynSunPM CSV."""
-    text = csv_path.read_text(encoding="utf-8")
-    rows = list(csv.reader(text.splitlines(), delimiter=";"))
+    text = csv_path.read_text(encoding="utf-8-sig")
+    rows = [r for r in csv.reader(text.splitlines(), delimiter=";") if r and any(r)]
     if not rows or rows[0][0] != "Modbus":
         raise ValueError(f"Invalid WebdynSunPM header in {csv_path}")
     values: dict[str, float] = {}
-    for row_num, cols in enumerate(rows[1:], start=2):
+    data_rows = rows[1 : 1 + max_registers] if max_registers is not None else rows[1:]
+    for row_num, cols in enumerate(data_rows, start=2):
         if len(cols) != 11:
             raise ValueError(f"Row {row_num}: expected 11 columns, got {len(cols)}")
         fc = int(cols[1])
@@ -493,6 +502,8 @@ def poll_webdynsun_ini(
     from DefFileGenerator.webdynsun_ini import reassemble_split_value
 
     for note in split_notes:
+        if str(note.get("action", "4")) == "0":
+            continue
         hi = int(values[note["high"]])
         lo = int(values[note["low"]])
         raw64 = reassemble_split_value(note, {note["high"]: hi, note["low"]: lo})
@@ -625,7 +636,12 @@ def verify_definition_loopback(
     ini_signals_verified = 0
     with VirtualModbusServer({1: unit}) as server:
         polled_csv = poll_sunpm_csv(
-            csv_path, server.host, server.port, unit_id=1, skip_non_numeric=True
+            csv_path,
+            server.host,
+            server.port,
+            unit_id=1,
+            skip_non_numeric=True,
+            max_registers=max_registers,
         )
         for label, expected in expected_csv.items():
             if label not in polled_csv:
@@ -640,6 +656,8 @@ def verify_definition_loopback(
             polled_ini = poll_webdynsun_ini(
                 ini_path, server.host, server.port, unit_id=1, skip_non_numeric=True
             )
+            if expected_csv and not polled_ini:
+                mismatches.append("INI polling returned 0 signals")
             for label, expected in expected_csv.items():
                 if label in polled_ini and label not in bit_slice_labels:
                     ini_signals_verified += 1

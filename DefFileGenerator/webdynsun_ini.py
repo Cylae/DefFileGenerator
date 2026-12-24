@@ -644,16 +644,27 @@ def analyze_webdynsun_ini(ini_text: str) -> dict[str, Any]:
         if line.startswith("#"):
             continue
         cols = line.split(";")
-        if section == "req" and len(cols) == 10 and cols[0].isdigit():
-            requests[int(cols[0])] = (int(cols[2]), int(cols[3]), int(cols[4]), int(cols[5]))
-        elif section == "var" and len(cols) == 12 and cols[0].isdigit():
+        if section == "req" and len(cols) == 10 and cols[0].isascii() and cols[0].isdigit():
+            try:
+                requests[int(cols[0])] = (int(cols[2]), int(cols[3]), int(cols[4]), int(cols[5]))
+            except ValueError:
+                continue
+        elif section == "var" and len(cols) == 12 and cols[0].isascii() and cols[0].isdigit():
             var_count += 1
-            req_id = int(cols[1])
-            if req_id in requests:
-                fc, _, req_start, _ = requests[req_id]
+            try:
+                req_id = int(cols[1])
                 var_type = int(cols[3])
                 pos = int(cols[5]) - 1
-                width = 2 if var_type in {5, 6, 7, 8} else 1
+            except ValueError:
+                continue
+            if req_id in requests:
+                fc, _, req_start, nb_regs = requests[req_id]
+                if var_type == 9:
+                    width = max(1, nb_regs - pos)
+                elif var_type in {5, 6, 7, 8}:
+                    width = 2
+                else:
+                    width = 1
                 for offset in range(width):
                     used_word_slots.add((fc, req_start + pos + offset))
 
@@ -694,6 +705,10 @@ def convert_sunpm_csv_to_webdynsun_ini(
     stats: dict[str, Any] | None = None,
 ) -> tuple[bool, list[str]]:
     """Convert a WebdynSunPM 11-column CSV file to a WebdynSun .ini file atomically."""
+    from DefFileGenerator.core.models import MAX_DOCUMENT_INPUT_BYTES
+
+    if Path(csv_path).is_file() and Path(csv_path).stat().st_size > MAX_DOCUMENT_INPUT_BYTES:
+        raise ValueError(f"Source CSV exceeds maximum size of {MAX_DOCUMENT_INPUT_BYTES} bytes")
     ledger = version_ledger_path(ini_path)
     if paths_refer_to_same_file(str(csv_path), str(ini_path)) or (
         ledger is not None and paths_refer_to_same_file(str(csv_path), str(ledger))
@@ -909,11 +924,22 @@ def main() -> int:
     )
     parser.add_argument("source", type=Path)
     parser.add_argument("target", type=Path)
+    parser.add_argument("--optimize", action="store_true", help="Enable gap-tolerant packing")
+    parser.add_argument("--max-gap", type=int, default=None, help="Maximum coalescing gap (0..32)")
+    parser.add_argument(
+        "--max-read-regs", type=int, default=None, help="Maximum registers per read request"
+    )
     args = parser.parse_args()
     events: list[dict[str, Any]] = []
     try:
         convert_sunpm_csv_to_webdynsun_ini(
-            args.source, args.target, split_64bit=True, diagnostics=events
+            args.source,
+            args.target,
+            split_64bit=True,
+            diagnostics=events,
+            optimize=args.optimize,
+            max_gap=args.max_gap,
+            max_read_regs=args.max_read_regs,
         )
     except (OSError, ValueError, csv.Error) as exc:
         print(json.dumps({"success": False, "error": str(exc), "diagnostics": events}))
