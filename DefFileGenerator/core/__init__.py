@@ -2,6 +2,13 @@
 
 from __future__ import annotations
 
+from .compiler import (
+    CompileOptions,
+    CompileResult,
+    DefinitionCompiler,
+    QualityScorecard,
+    compute_quality_scorecard,
+)
 from .csv_writer import generate_template, run_generator, write_output_csv
 from .models import (
     ACTION_READ_ONLY,
@@ -66,8 +73,11 @@ __all__ = [
     "ACTION_WRITE_ONLY",
     "ALLOWED_ACTIONS",
     "CSVHeaderConfig",
+    "CompileOptions",
+    "CompileResult",
     "DEFAULT_BITS_REGISTER_WIDTH",
     "DEFAULT_REGISTER_TYPE_MAP",
+    "DefinitionCompiler",
     "GeneratorConfig",
     "MAX_DOCUMENT_INPUT_BYTES",
     "MAX_MODBUS_ADDRESS",
@@ -77,6 +87,7 @@ __all__ = [
     "MODBUS_HOLDING",
     "MODBUS_INPUT",
     "MODBUS_VALID_INFO1",
+    "QualityScorecard",
     "RegisterEntry",
     "TYPE_SYNONYMS_COMPILED",
     "VALID_ADDRESS_CONVENTIONS",
@@ -91,6 +102,7 @@ __all__ = [
     "calculate_coefficients",
     "canonicalize_unit",
     "check_address_overlap",
+    "compute_quality_scorecard",
     "determine_info1",
     "extract_embedded_unit",
     "generate_template",

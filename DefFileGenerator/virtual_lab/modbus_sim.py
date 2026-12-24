@@ -83,6 +83,16 @@ def encode_f64(value: float) -> list[int]:
     return _pack_words(">d", float(value))
 
 
+def _apply_swap_for_encoding(words: Sequence[int], swap_suffix: str) -> list[int]:
+    """Apply inverse word/byte swaps so decode_registers(..., dtype_suffix) recovers raw value."""
+    out = [int(w) & 0xFFFF for w in words]
+    if "B" in swap_suffix:
+        out = [((w & 0xFF) << 8) | ((w >> 8) & 0xFF) for w in out]
+    if "W" in swap_suffix and len(out) >= 2:
+        out = list(reversed(out))
+    return out
+
+
 def _reorder_words(words: Sequence[int], swap_suffix: str) -> bytes:
     ordered = list(words)
     if "W" in swap_suffix and len(ordered) >= 2:
@@ -392,6 +402,10 @@ def poll_sunpm_csv(
 
 
 def _decode_ini_variable(words: Sequence[int], var_type: int, var_signed: int) -> float:
+    if var_type == 1:
+        return float(words[0] & 0xFFFF)
+    if var_type == 2:
+        return decode_registers(words[:1], "I8" if var_signed == 1 else "U8")
     if var_type == 3:
         return decode_registers(words[:1], "I16" if var_signed == 1 else "U16")
     if var_type == 4:
@@ -470,7 +484,7 @@ def poll_webdynsun_ini(
         action = int(cols[11] or "0")
         if action == 0:
             continue
-        if skip_non_numeric and var_type not in {3, 4, 5, 6, 7, 8}:
+        if skip_non_numeric and var_type not in {1, 2, 3, 4, 5, 6, 7, 8}:
             continue
         width = 1 if var_type in {1, 2, 3, 4} else 2
         buf = req_buffers[req_id][pos : pos + width]
@@ -487,6 +501,160 @@ def poll_webdynsun_ini(
         values[note["name"]] = raw64 * factor + offset
 
     return values
+
+
+def _encode_synthetic_raw(
+    base_dtype: str, idx: int, bit_offset: int | None, bit_width: int | None
+) -> tuple[float, list[int]]:
+    if base_dtype == "U16":
+        val = float(1000 + idx)
+        return val, encode_u16(int(val))
+    if base_dtype == "I16":
+        val = float(-(100 + idx))
+        return val, encode_i16(int(val))
+    if base_dtype == "U32":
+        val = float(70000 + idx * 13)
+        return val, encode_u32(int(val))
+    if base_dtype in {"I32", "S32"}:
+        val = float(-(70000 + idx * 13))
+        return val, encode_i32(int(val))
+    if base_dtype == "F32":
+        val = float(round(123.5 + idx * 0.25, 2))
+        return val, encode_f32(val)
+    if base_dtype == "U64":
+        val = float((1 << 33) + idx * 17)
+        return val, encode_u64(int(val))
+    if base_dtype in {"I64", "S64"}:
+        val = float(-((1 << 33) + idx * 17))
+        return val, encode_i64(int(val))
+    if base_dtype == "F64":
+        val = float(123456.75 + idx * 0.125)
+        return val, encode_f64(val)
+    if base_dtype == "BITS":
+        b_off = bit_offset or 0
+        b_wid = bit_width or 16
+        mask = (1 << min(b_wid, 8)) - 1
+        raw_slice = (idx % mask) + 1 if mask > 1 else 1
+        raw_slice &= (1 << b_wid) - 1
+        return float(raw_slice), encode_u16((raw_slice << b_off) & 0xFFFF)
+    if base_dtype == "U8":
+        raw_b = 42 + (idx % 100)
+        word = (raw_b << 8) if bit_offset == 0 else raw_b
+        return float(raw_b), encode_u16(word)
+    if base_dtype == "I8":
+        raw_s = -(20 + (idx % 50))
+        u_b = raw_s & 0xFF
+        word = (u_b << 8) if bit_offset == 0 else u_b
+        return float(raw_s), encode_u16(word)
+    raise ValueError(f"Unsupported type for loopback verification: {base_dtype}")
+
+
+def verify_definition_loopback(
+    csv_path: Path,
+    ini_path: Path | None = None,
+    *,
+    max_registers: int = 250,
+) -> dict[str, Any]:
+    """Spin up a loopback VirtualModbusServer and verify CSV (and optional INI) round-trip values."""
+    text = csv_path.read_text(encoding="utf-8-sig")
+    rows = list(csv.reader(text.splitlines(), delimiter=";"))
+    if not rows or len(rows[0]) != 11:
+        raise ValueError(f"Invalid WebdynSunPM header in {csv_path}")
+
+    unit = EquipmentUnit(unit_id=1, name="LoopbackDUT")
+    occupied: set[tuple[int, int]] = set()
+    expected_csv: dict[str, float] = {}
+    bit_slice_labels: set[str] = set()
+    skipped_non_numeric = 0
+
+    for idx, cols in enumerate(rows[1 : 1 + max_registers], start=1):
+        if len(cols) != 11:
+            continue
+        fc = int(cols[1])
+        dtype = cols[3].strip().upper()
+        base_dtype, _, swap_suffix = dtype.partition("_")
+        label = cols[5].strip()
+        coeff = float(cols[7] or "1")
+        offset = float(cols[8] or "0")
+        action = int(cols[10] or "0")
+        if action == 0:
+            continue
+        if (
+            fc not in {3, 4}
+            or base_dtype in {"STRING", "RAW", "IP", "IPV6", "MAC"}
+            or base_dtype.startswith("STR")
+        ):
+            skipped_non_numeric += 1
+            continue
+
+        start_addr, bit_offset, bit_width = _parse_sunpm_address(cols[2], dtype)
+        word_count = _word_count_for_type(dtype, bit_width)
+        slots = [(fc, start_addr + w) for w in range(word_count)]
+        if any(slot in occupied for slot in slots):
+            continue
+        occupied.update(slots)
+
+        raw_val, be_words = _encode_synthetic_raw(base_dtype, idx, bit_offset, bit_width)
+        wire_words = _apply_swap_for_encoding(be_words, swap_suffix)
+        unit.set_words(fc, start_addr, wire_words)
+        expected_csv[label] = raw_val * coeff + offset
+        if base_dtype == "BITS" and not (bit_offset == 0 and bit_width == 16):
+            bit_slice_labels.add(label)
+
+    if ini_path is not None and ini_path.is_file():
+        ini_text = ini_path.read_text(encoding="utf-8")
+        section = ""
+        for line in ini_text.splitlines():
+            s = line.strip()
+            if s == "Modbus_RequestsTables={":
+                section = "req"
+            elif s == "}":
+                section = ""
+            elif section == "req" and s and s[0].isdigit():
+                r_cols = s.split(";")
+                if len(r_cols) == 10:
+                    r_fc = int(r_cols[2])
+                    r_start = int(r_cols[4])
+                    r_nb = int(r_cols[5])
+                    if r_fc in {3, 4}:
+                        bank = unit.banks.setdefault(r_fc, {})
+                        for addr in range(r_start, r_start + r_nb):
+                            bank.setdefault(addr, 0)
+
+    mismatches: list[str] = []
+    ini_signals_verified = 0
+    with VirtualModbusServer({1: unit}) as server:
+        polled_csv = poll_sunpm_csv(
+            csv_path, server.host, server.port, unit_id=1, skip_non_numeric=True
+        )
+        for label, expected in expected_csv.items():
+            if label not in polled_csv:
+                mismatches.append(f"CSV missing signal {label!r}")
+                continue
+            actual = polled_csv[label]
+            tol = max(1e-3, abs(expected) * 1e-4)
+            if not math.isfinite(actual) or abs(actual - expected) > tol:
+                mismatches.append(f"CSV {label}: expected {expected}, got {actual}")
+
+        if ini_path is not None and ini_path.is_file():
+            polled_ini = poll_webdynsun_ini(
+                ini_path, server.host, server.port, unit_id=1, skip_non_numeric=True
+            )
+            for label, expected in expected_csv.items():
+                if label in polled_ini and label not in bit_slice_labels:
+                    ini_signals_verified += 1
+                    actual = polled_ini[label]
+                    tol = max(1e-3, abs(expected) * 1e-4)
+                    if not math.isfinite(actual) or abs(actual - expected) > tol:
+                        mismatches.append(f"INI {label}: expected {expected}, got {actual}")
+
+    return {
+        "passed": len(mismatches) == 0,
+        "csv_signals_verified": len(expected_csv),
+        "ini_signals_verified": ini_signals_verified,
+        "skipped_non_numeric": skipped_non_numeric,
+        "mismatches": mismatches[:25],
+    }
 
 
 def _assert_close(actual: float, expected: float, label: str, tol: float = 1e-3) -> None:

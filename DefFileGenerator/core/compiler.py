@@ -1,0 +1,396 @@
+"""Unified DefinitionCompiler, Quality Scorecard, and dual CSV/INI orchestration."""
+
+from __future__ import annotations
+
+import csv
+import io
+import math
+import tempfile
+from collections.abc import Iterable
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any
+
+from DefFileGenerator.core.models import GeneratorConfig, ValidationReport, peek_generator
+from DefFileGenerator.core.protocol_intel import canonicalize_unit
+from DefFileGenerator.core.sanitization import parse_numeric
+from DefFileGenerator.io_utils import _atomic_replace, paths_refer_to_same_file
+
+
+@dataclass
+class CompileOptions:
+    """Configuration options for unified DefinitionCompiler runs."""
+
+    manufacturer: str = "Manufacturer"
+    model: str = "Model"
+    protocol: str = "Modbus"
+    category: str = "Inverter"
+    forced_write: str = ""
+    address_offset: int = 0
+    address_convention: str = "none"
+    byte_order: str | None = None
+    sort_registers: bool = False
+    deduplicate_policy: str = "warn"
+    canonicalize_units: bool = True
+    extract_units_from_name: bool = True
+    canonical_tags: bool = True
+    auto_tag: bool = True
+    strict_validation: bool = True
+    encoding: str = "utf-8"
+    sheet_name: str | None = None
+    pages: int | list[int | str] | str | None = None
+    mapping: dict[str, str] | None = None
+    emit_classic_ini: bool = False
+    ini_split_64bit: bool = True
+    ini_optimize: bool = True
+    ini_max_gap: int = 4
+    ini_max_read_regs: int = 64
+    verify_loopback: bool = False
+    sunspec_mode: str = "off"
+    sunspec_base: int | None = None
+    sunspec_ports: int | None = None
+
+
+@dataclass
+class QualityScorecard:
+    """Deterministic 0-100 quality assessment of a compiled definition."""
+
+    score: int
+    grade: str
+    dimensions: dict[str, int]
+    metrics: dict[str, Any]
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+def compute_quality_scorecard(
+    csv_text: str,
+    validation: ValidationReport,
+    *,
+    ini_stats: dict[str, Any] | None = None,
+    loopback: dict[str, Any] | None = None,
+) -> QualityScorecard:
+    """Compute a 5-dimension quality score (0-100) and letter grade for a definition CSV."""
+    from DefFileGenerator.semantics.tags import SUNPM_CANONICAL_TAGS
+
+    error_count = sum(1 for iss in validation.issues if iss.severity == "ERROR")
+    overlap_count = sum(1 for iss in validation.issues if iss.code == "ADDRESS_OVERLAP")
+
+    syntax_pts = 40 if (validation.is_valid and error_count == 0) else max(0, 40 - 10 * error_count)
+    overlap_pts = max(0, 15 - 5 * overlap_count)
+
+    rows = [
+        r
+        for r in csv.reader(io.StringIO(csv_text.lstrip("\ufeff"), newline=""), delimiter=";")
+        if r and any(r)
+    ]
+    data_rows = rows[1:] if len(rows) > 1 else []
+    total = len(data_rows)
+
+    tagged = 0
+    canonical_tagged = 0
+    valid_scaling = 0
+    with_unit = 0
+    canonical_units_count = 0
+
+    for row in data_rows:
+        if len(row) < 11:
+            continue
+        tag = row[6].strip()
+        if tag:
+            tagged += 1
+            if tag in SUNPM_CANONICAL_TAGS:
+                canonical_tagged += 1
+
+        coef_a = parse_numeric(row[7], default=math.nan)
+        coef_b = parse_numeric(row[8], default=math.nan)
+        if math.isfinite(coef_a) and coef_a != 0 and math.isfinite(coef_b):
+            valid_scaling += 1
+
+        unit = row[9].strip()
+        if unit:
+            with_unit += 1
+            if canonicalize_unit(unit) == unit:
+                canonical_units_count += 1
+
+    tag_cov = (tagged / total) if total else 0.0
+    canon_tag_ratio = (canonical_tagged / total) if total else 0.0
+    semantic_pts = round(10.0 * tag_cov + 10.0 * canon_tag_ratio)
+
+    scaling_ratio = (valid_scaling / total) if total else 0.0
+    unit_pts = 5 if with_unit == 0 else round(5.0 * (canonical_units_count / with_unit))
+    units_scaling_pts = round(10.0 * scaling_ratio) + unit_pts
+
+    if loopback is None:
+        loop_pts = 3
+    else:
+        loop_pts = 5 if loopback.get("passed") else 0
+
+    if ini_stats is None:
+        pack_pts = 3
+    else:
+        eff = float(ini_stats.get("packing_efficiency_pct", 0.0))
+        pack_pts = min(5, max(1, round(eff / 20.0)))
+    verif_pts = loop_pts + pack_pts
+
+    total_score = max(
+        0, min(100, syntax_pts + overlap_pts + semantic_pts + units_scaling_pts + verif_pts)
+    )
+    if total_score >= 95:
+        grade = "A+"
+    elif total_score >= 88:
+        grade = "A"
+    elif total_score >= 75:
+        grade = "B"
+    elif total_score >= 60:
+        grade = "C"
+    elif total_score >= 40:
+        grade = "D"
+    else:
+        grade = "F"
+
+    return QualityScorecard(
+        score=total_score,
+        grade=grade,
+        dimensions={
+            "syntax_and_pillars": syntax_pts,
+            "overlap_hygiene": overlap_pts,
+            "semantic_tags": semantic_pts,
+            "units_and_scaling": units_scaling_pts,
+            "verification_and_packing": verif_pts,
+        },
+        metrics={
+            "register_count": total,
+            "error_count": error_count,
+            "overlap_count": overlap_count,
+            "tag_coverage_pct": round(100.0 * tag_cov, 1),
+            "canonical_tag_pct": round(100.0 * canon_tag_ratio, 1),
+            "ini_packing_efficiency_pct": (
+                ini_stats.get("packing_efficiency_pct") if ini_stats else None
+            ),
+            "loopback_passed": loopback.get("passed") if loopback else None,
+        },
+    )
+
+
+@dataclass
+class CompileResult:
+    """Complete result returned by DefinitionCompiler."""
+
+    success: bool
+    is_valid: bool
+    register_count: int
+    csv_content: str
+    output_csv: Path | None
+    validation: ValidationReport
+    scorecard: QualityScorecard
+    diagnostics: list[dict[str, Any]] = field(default_factory=list)
+    ini_content: str | None = None
+    output_ini: Path | None = None
+    ini_stats: dict[str, Any] | None = None
+    ini_skipped: list[str] = field(default_factory=list)
+    loopback: dict[str, Any] | None = None
+
+    def to_summary_dict(self) -> dict[str, Any]:
+        return {
+            "success": self.success,
+            "is_valid": self.is_valid,
+            "register_count": self.register_count,
+            "output_csv": str(self.output_csv) if self.output_csv else None,
+            "output_ini": str(self.output_ini) if self.output_ini else None,
+            "scorecard": self.scorecard.to_dict(),
+            "ini_stats": self.ini_stats,
+            "ini_skipped_count": len(self.ini_skipped),
+            "loopback": self.loopback,
+            "diagnostics_count": len(self.diagnostics),
+        }
+
+
+class DefinitionCompiler:
+    """Unified compiler orchestrating generation, tagging, INI packing, scoring, and loopback."""
+
+    def compile_rows(
+        self,
+        rows: Iterable[dict[str, Any]],
+        options: CompileOptions,
+        *,
+        output_csv: str | Path | None = None,
+        output_ini: str | Path | None = None,
+    ) -> CompileResult:
+        """Compile normalized or raw register dictionaries into validated CSV (and optional INI)."""
+        from DefFileGenerator.def_gen import Generator, run_generator
+        from DefFileGenerator.virtual_lab.modbus_sim import verify_definition_loopback
+        from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini
+
+        diagnostics: list[dict[str, Any]] = []
+        target_csv = Path(output_csv) if output_csv is not None else None
+        target_ini = Path(output_ini) if output_ini is not None else None
+
+        with tempfile.TemporaryDirectory(prefix="dfg_compile_") as tmp_dir:
+            stage_dir = Path(tmp_dir)
+            stage_csv = stage_dir / "compiled.csv"
+            stage_ini = stage_dir / "compiled.ini"
+
+            cfg = GeneratorConfig(
+                output=str(stage_csv),
+                manufacturer=options.manufacturer,
+                model=options.model,
+                protocol=options.protocol,
+                category=options.category,
+                forced_write=options.forced_write,
+                address_offset=options.address_offset,
+                strict_validation=options.strict_validation,
+                encoding=options.encoding,
+                diagnostics=diagnostics,
+                address_convention=options.address_convention,
+                byte_order=options.byte_order,
+                sort_registers=options.sort_registers,
+                deduplicate_policy=options.deduplicate_policy,
+                canonicalize_units=options.canonicalize_units,
+                extract_units_from_name=options.extract_units_from_name,
+            )
+
+            ok = run_generator(cfg, input_data=rows)
+            if not ok or not stage_csv.is_file():
+                overlap_msg = next(
+                    (
+                        d["message"]
+                        for d in reversed(diagnostics)
+                        if d.get("code") == "ADDRESS_OVERLAP"
+                    ),
+                    None,
+                )
+                if options.deduplicate_policy == "strict" and overlap_msg:
+                    raise ValueError(f"Duplicate or overlapping register rejected: {overlap_msg}")
+                raise ValueError("Core generator failed to produce a valid definition CSV.")
+
+            if options.auto_tag:
+                from DefFileGenerator.knowledge_miner import enrich_definition_file
+
+                enrich_definition_file(
+                    str(stage_csv), str(stage_csv), equipment_type=options.category
+                )
+
+            report = Generator().validate_csv_detailed(
+                str(stage_csv), strict=options.strict_validation
+            )
+            csv_content = stage_csv.read_text(encoding=options.encoding)
+
+            ini_content: str | None = None
+            ini_stats: dict[str, Any] | None = None
+            ini_skipped: list[str] = []
+            if options.emit_classic_ini or target_ini is not None:
+                ini_stats = {}
+                try:
+                    _, ini_skipped = convert_sunpm_csv_to_webdynsun_ini(
+                        stage_csv,
+                        stage_ini,
+                        split_64bit=options.ini_split_64bit,
+                        optimize=options.ini_optimize,
+                        max_gap=options.ini_max_gap,
+                        max_read_regs=options.ini_max_read_regs,
+                        stats=ini_stats,
+                    )
+                except ValueError as exc:
+                    if not options.ini_split_64bit:
+                        raise
+                    diagnostics.append(
+                        {
+                            "line": 0,
+                            "code": "INI_FALLBACK_NO_SPLIT64",
+                            "field": "ini",
+                            "message": str(exc),
+                        }
+                    )
+                    ini_stats = {}
+                    _, ini_skipped = convert_sunpm_csv_to_webdynsun_ini(
+                        stage_csv,
+                        stage_ini,
+                        split_64bit=False,
+                        optimize=options.ini_optimize,
+                        max_gap=options.ini_max_gap,
+                        max_read_regs=options.ini_max_read_regs,
+                        stats=ini_stats,
+                    )
+                ini_content = stage_ini.read_text(encoding="utf-8")
+
+            loopback: dict[str, Any] | None = None
+            if options.verify_loopback:
+                loopback = verify_definition_loopback(
+                    stage_csv, stage_ini if stage_ini.is_file() else None
+                )
+
+            scorecard = compute_quality_scorecard(
+                csv_content, report, ini_stats=ini_stats, loopback=loopback
+            )
+
+            if target_csv is not None:
+                target_csv.parent.mkdir(parents=True, exist_ok=True)
+                _atomic_replace(str(stage_csv), str(target_csv))
+            if target_ini is not None and stage_ini.is_file():
+                target_ini.parent.mkdir(parents=True, exist_ok=True)
+                _atomic_replace(str(stage_ini), str(target_ini))
+
+        return CompileResult(
+            success=bool(report.is_valid and (loopback is None or loopback.get("passed", False))),
+            is_valid=report.is_valid,
+            register_count=report.register_count,
+            csv_content=csv_content,
+            output_csv=target_csv,
+            validation=report,
+            scorecard=scorecard,
+            diagnostics=diagnostics,
+            ini_content=ini_content,
+            output_ini=target_ini,
+            ini_stats=ini_stats,
+            ini_skipped=ini_skipped,
+            loopback=loopback,
+        )
+
+    def compile_file(
+        self,
+        input_path: str | Path,
+        options: CompileOptions,
+        *,
+        output_csv: str | Path | None = None,
+        output_ini: str | Path | None = None,
+    ) -> CompileResult:
+        """Extract registers from a source document and compile via compile_rows."""
+        from DefFileGenerator.extractor import Extractor
+
+        src = Path(input_path)
+        if not src.is_file():
+            raise FileNotFoundError(f"Source file not found: {src}")
+        if output_csv is not None and paths_refer_to_same_file(str(src), str(output_csv)):
+            raise ValueError("Output CSV path must differ from the source document.")
+
+        ext = src.suffix.lower()
+        extractor = Extractor(options.mapping)
+        if ext in {".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"}:
+            raw_tables = extractor.extract_from_excel(str(src), options.sheet_name)
+        elif ext == ".pdf":
+            raw_tables = extractor.extract_from_pdf(str(src), options.pages)
+        elif ext in {".csv", ".txt", ".tsv"}:
+            raw_tables = extractor.extract_from_csv(str(src))
+        elif ext == ".xml":
+            raw_tables = extractor.extract_from_xml(str(src))
+        elif ext == ".json":
+            raw_tables = extractor.extract_from_json(str(src))
+        else:
+            raise ValueError(f"Unsupported input extension: {ext}")
+
+        has_data, peeked_tables = peek_generator(raw_tables)
+        if not has_data:
+            raise ValueError(f"No register tables extracted from {src}")
+
+        mapped = extractor.map_and_clean(
+            peeked_tables,
+            address_offset=0,
+            canonical_tags=options.canonical_tags,
+        )
+        has_rows, peeked_rows = peek_generator(mapped)
+        if not has_rows:
+            raise ValueError(f"No valid registers mapped from {src}")
+
+        return self.compile_rows(peeked_rows, options, output_csv=output_csv, output_ini=output_ini)

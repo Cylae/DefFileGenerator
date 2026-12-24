@@ -70,6 +70,7 @@ collected_hiddenimports = [
     "DefFileGenerator.cli.metadata",
     "DefFileGenerator.cli.parser",
     "DefFileGenerator.core",
+    "DefFileGenerator.core.compiler",
     "DefFileGenerator.core.csv_writer",
     "DefFileGenerator.core.models",
     "DefFileGenerator.core.protocol_intel",
