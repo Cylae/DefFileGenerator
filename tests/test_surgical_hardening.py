@@ -129,17 +129,29 @@ class TestWebHardening(unittest.TestCase):
         self.assertNotIn("secret", detail)
         self.assertNotIn("/srv/private", detail)
 
-    def test_wildcard_cors_does_not_advertise_credentials(self):
-        response = self.client.options(
+    def test_localhost_cors_does_not_advertise_credentials_and_blocks_external(self):
+        ok_response = self.client.options(
+            "/api/health",
+            headers={
+                "Origin": "http://localhost:5173",
+                "Access-Control-Request-Method": "GET",
+            },
+        )
+        self.assertEqual(ok_response.status_code, 200)
+        self.assertEqual(
+            ok_response.headers.get("access-control-allow-origin"), "http://localhost:5173"
+        )
+        self.assertNotIn("access-control-allow-credentials", ok_response.headers)
+
+        blocked_response = self.client.options(
             "/api/health",
             headers={
                 "Origin": "https://example.invalid",
                 "Access-Control-Request-Method": "GET",
             },
         )
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.headers.get("access-control-allow-origin"), "*")
-        self.assertNotIn("access-control-allow-credentials", response.headers)
+        self.assertNotIn("access-control-allow-origin", blocked_response.headers)
+        self.assertNotIn("access-control-allow-credentials", blocked_response.headers)
 
 
 if __name__ == "__main__":
