@@ -131,7 +131,9 @@ REQUIRED_WHEEL_FILES = {
     "web/app.py",
     "web/middleware.py",
     "web/schemas.py",
+    "web/services/__init__.py",
     "web/services/documents.py",
+    "web/services/hooks.py",
     "web/services/library_cache.py",
     "web/sunspec.py",
     "web/versions_discovery.py",
@@ -700,7 +702,9 @@ def audit_governance(root: Path = REPO_ROOT) -> list[str]:
         web_dir = root / "web"
         if web_dir.is_dir():
             mandatory_wheel_entries.update(
-                f"web/{py_file.name}" for py_file in sorted(web_dir.glob("*.py"))
+                py_file.relative_to(root).as_posix()
+                for py_file in sorted(web_dir.rglob("*.py"))
+                if "__pycache__" not in py_file.parts
             )
         missing_mandatory = sorted(mandatory_wheel_entries - baseline)
         if missing_mandatory:

@@ -326,7 +326,7 @@ async def discovery_upload(
 
     safe_filename = _sanitize_upload_filename(file.filename)
     ext = os.path.splitext(safe_filename)[1].lower()
-    allowed_exts = {".pdf", ".xlsx", ".xls", ".xlsm", ".csv", ".tsv", ".xml", ".json"}
+    allowed_exts = {".pdf", ".xlsx", ".xlsm", ".csv", ".tsv", ".xml", ".json"}
     if ext not in allowed_exts:
         raise HTTPException(
             status_code=400,

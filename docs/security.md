@@ -101,9 +101,9 @@ The FastAPI web backend enforces defensive boundaries:
 |---|---|
 | Local document in general extractor | 128 MiB max size, 10,000 PDF pages max |
 | Compressed Excel workbook | 128 MiB total uncompressed, 64 MiB per ZIP member |
-| Excel worksheet expansion | 2,000,000 evaluated cells (`max_r * min(max_c, 100)`), with merged-cell pre-checks |
+| Excel worksheet expansion | 2,000,000 evaluated cells (`max_r * max_c`), with merged-cell pre-checks |
 | Studio file upload | 10 MiB per file, streamed in 1 MiB chunks |
-| Studio multipart form | 1 file, 10 metadata fields, 64 KiB envelope overhead |
+| Studio multipart form | 1 file, 25 metadata fields, 64 KiB envelope overhead |
 | Studio web conversion | 65,536 registers maximum |
 | Studio JSON revalidation | 32 MiB request body ceiling |
 

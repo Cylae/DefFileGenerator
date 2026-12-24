@@ -297,6 +297,11 @@ def get_register_count(dtype: str, address: str) -> int:
     return 1
 
 
+_STRING_LIKE_TYPES: frozenset[str] = frozenset(
+    {"STRING", "STRING_W", "STRING_B", "STRING_WB", "RAW"}
+)
+
+
 def validate_address(address: Any, dtype: str, strict: bool = True) -> bool:
     """Validate address syntax and Modbus address boundary (0..65535)."""
     if address is None:
@@ -307,7 +312,7 @@ def validate_address(address: Any, dtype: str, strict: bool = True) -> bool:
     if declared_length:
         dtype_upper = "STRING"
 
-    if dtype_upper in {"STRING", "RAW"}:
+    if dtype_upper in _STRING_LIKE_TYPES:
         is_valid_format = RE_ADDR_STRING.match(addr_str) is not None
         if not is_valid_format and not strict and RE_ADDR_INT.match(addr_str) is not None:
             is_valid_format = True
@@ -336,7 +341,7 @@ def validate_address(address: Any, dtype: str, strict: bool = True) -> bool:
             if strict:
                 return False
 
-        if dtype_upper in {"STRING", "RAW"} and len(parts) > 1:
+        if dtype_upper in _STRING_LIKE_TYPES and len(parts) > 1:
             str_len = int(parts[1])
             if declared_length and int(declared_length[1]) != str_len:
                 return False

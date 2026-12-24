@@ -137,10 +137,16 @@ def _parse_addr_and_meta(
     if not (0 <= start_addr <= 65535):
         return None
 
-    if dtype_u in {"STRING", "RAW"} or re.fullmatch(r"STR[0-9]{1,10}", dtype_u):
+    if dtype_u in {"STRING", "STRING_W", "STRING_B", "STRING_WB", "RAW"} or re.fullmatch(
+        r"STR[0-9]{1,10}", dtype_u
+    ):
         if len(parts) > 2:
             return None
-        implied = None if dtype_u in {"STRING", "RAW"} else int(dtype_u[3:])
+        implied = (
+            None
+            if dtype_u in {"STRING", "STRING_W", "STRING_B", "STRING_WB", "RAW"}
+            else int(dtype_u[3:])
+        )
         byte_len = int(parts[1]) if len(parts) == 2 else implied
         if not byte_len or (dtype_u == "RAW" and byte_len % 2):
             return None

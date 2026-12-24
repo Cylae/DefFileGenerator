@@ -416,7 +416,7 @@ class Generator:
                     offset=address_offset,
                     address=address,
                 )
-            if dtype == "STRING" and "_" in address:
+            if dtype in {"STRING", "STRING_W", "STRING_B", "STRING_WB"} and "_" in address:
                 address = _TRAILING_NON_DIGIT_RE.sub("", address)
 
             if not self.validate_address(address, dtype):

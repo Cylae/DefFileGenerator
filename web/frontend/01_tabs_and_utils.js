@@ -184,6 +184,7 @@
         const trimmed = url.trim();
         if (!trimmed) return false;
         if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
+        if (typeof window !== 'undefined' && window.location && window.location.origin && trimmed.startsWith(window.location.origin + '/')) return true;
         if (trimmed.startsWith('blob:') || trimmed.startsWith('data:image/')) return true;
         return false;
     }

@@ -442,6 +442,8 @@ class SunSpecRelevanceEvaluator:
 
         # Separate Storage file if hybrid storage model 124 is present (including standalone)
         if 124 in available_models:
+            if SunSpecProfileGeneration.LEGACY not in detected_profiles:
+                detected_profiles.append(SunSpecProfileGeneration.LEGACY)
             storage_target = SunSpecGenerationTarget(
                 prefix="BAT",
                 manufacturer=mfg,

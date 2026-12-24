@@ -185,6 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const trimmed = url.trim();
         if (!trimmed) return false;
         if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
+        if (typeof window !== 'undefined' && window.location && window.location.origin && trimmed.startsWith(window.location.origin + '/')) return true;
         if (trimmed.startsWith('blob:') || trimmed.startsWith('data:image/')) return true;
         return false;
     }
@@ -2630,15 +2631,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (inspectWiringZoomBtn) {
         inspectWiringZoomBtn.addEventListener('click', () => {
-            if (inspectWiringRangeImg && inspectWiringRangeImg.src) {
-                openWiringZoom(inspectWiringRangeImg.src, inspectWiringRangeImg.alt || 'Wiring Topology');
+            const rawSrc = inspectWiringRangeImg && (inspectWiringRangeImg.getAttribute?.('src') || inspectWiringRangeImg.src);
+            if (rawSrc) {
+                openWiringZoom(rawSrc, inspectWiringRangeImg.alt || 'Wiring Topology');
             }
         });
     }
     if (inspectWiringRangeImg) {
         inspectWiringRangeImg.addEventListener('click', () => {
-            if (inspectWiringRangeImg.src) {
-                openWiringZoom(inspectWiringRangeImg.src, inspectWiringRangeImg.alt || 'Wiring Topology');
+            const rawSrc = inspectWiringRangeImg.getAttribute?.('src') || inspectWiringRangeImg.src;
+            if (rawSrc) {
+                openWiringZoom(rawSrc, inspectWiringRangeImg.alt || 'Wiring Topology');
             }
         });
     }

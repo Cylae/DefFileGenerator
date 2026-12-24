@@ -16,7 +16,7 @@ Le [générateur](../../DefFileGenerator/def_gen.py) protège les champs textuel
 | Classeur compressé | 128 Mio après décompression au total et 64 Mio par membre |
 | Feuille Excel | 2 000 000 de cellules prises en compte, avec contrôle préalable des plages fusionnées |
 | Envoi au Studio | 10 Mio par fichier, lecture par blocs de 1 Mio |
-| Formulaire multipart | Un fichier, dix champs et 64 Kio supplémentaires pour l’enveloppe |
+| Formulaire multipart | Un fichier, vingt-cinq champs et 64 Kio supplémentaires pour l’enveloppe |
 | Conversion web | 65 536 registres au maximum |
 | Revalidation JSON dans le Studio | 32 Mio pour le corps de la requête |
 

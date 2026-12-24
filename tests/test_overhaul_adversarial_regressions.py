@@ -350,3 +350,71 @@ def test_web_cors_csp_cache_clear_and_vc_hook(monkeypatch: pytest.MonkeyPatch) -
         ver_res = client.get("/api/versions")
         assert ver_res.status_code == 200
         assert ver_res.json() == [{"commit_id": "abc123", "message": "hooked"}]
+
+
+def test_final_skeptic_regressions(tmp_path: Path) -> None:
+    """Verify Final Skeptic fixes: _convert_document default gen_cls, STRING_W, Model 124, Excel merge."""
+    import openpyxl
+
+    from DefFileGenerator.core.types_and_addresses import validate_address
+    from DefFileGenerator.extractors.excel import extract_from_excel
+    from DefFileGenerator.webdynsun_ini import _parse_addr_and_meta
+    from web.services.documents import _convert_document
+
+    # 1. STRING_W / STRING_B / STRING_WB address validation + INI metadata
+    assert validate_address("100_16", "STRING_W") is True
+    assert validate_address("100", "STRING_W") is False
+    parsed = _parse_addr_and_meta("100_16", "STRING_W")
+    assert parsed == (100, 8, 9, 2, None, True)
+
+    # 2. Standalone Model 124 populates detected_profiles
+    pics_124 = PICSDocument(
+        manufacturer="Acme",
+        model_name="BESS1",
+        category="Battery",
+        models={
+            1: PICSModel(model_id=1, address=40002, length=66),
+            124: PICSModel(model_id=124, address=40070, length=24),
+        },
+    )
+    decision = SunSpecRelevanceEvaluator().evaluate(pics_doc=pics_124)
+    assert SunSpecProfileGeneration.LEGACY in decision.detected_profiles
+
+    # 3. _convert_document works with default generator_cls=None
+    src_csv = tmp_path / "map.csv"
+    src_csv.write_text(
+        "Address;Name;Type;Unit;Access\n100;Power;U16;W;R\n",
+        encoding="utf-8",
+    )
+    out_csv = tmp_path / "out.csv"
+    res = _convert_document(
+        str(src_csv),
+        str(out_csv),
+        ".csv",
+        "map.csv",
+        "Acme",
+        "M1",
+        "Modbus",
+        "Inverter",
+        0,
+        "",
+        tag=False,
+        sunspec_mode="off",
+    )
+    assert res["success"] is True
+    assert res["register_count"] == 1
+
+    # 4. Excel formula recovery succeeds when <mergeCell> extends past last <row>
+    xlsx_path = tmp_path / "trailing_merge.xlsx"
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    assert ws is not None
+    ws.append(["Address", "Name", "Type"])
+    ws.append([100, "=A2", "U16"])
+    ws.merge_cells("A2:A5")
+    wb.save(xlsx_path)
+
+    tables = list(extract_from_excel(str(xlsx_path)))
+    assert len(tables) == 1
+    rows = list(tables[0])
+    assert rows[0]["Address"] == 100

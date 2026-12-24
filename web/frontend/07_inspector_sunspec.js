@@ -277,15 +277,17 @@
     }
     if (inspectWiringZoomBtn) {
         inspectWiringZoomBtn.addEventListener('click', () => {
-            if (inspectWiringRangeImg && inspectWiringRangeImg.src) {
-                openWiringZoom(inspectWiringRangeImg.src, inspectWiringRangeImg.alt || 'Wiring Topology');
+            const rawSrc = inspectWiringRangeImg && (inspectWiringRangeImg.getAttribute?.('src') || inspectWiringRangeImg.src);
+            if (rawSrc) {
+                openWiringZoom(rawSrc, inspectWiringRangeImg.alt || 'Wiring Topology');
             }
         });
     }
     if (inspectWiringRangeImg) {
         inspectWiringRangeImg.addEventListener('click', () => {
-            if (inspectWiringRangeImg.src) {
-                openWiringZoom(inspectWiringRangeImg.src, inspectWiringRangeImg.alt || 'Wiring Topology');
+            const rawSrc = inspectWiringRangeImg.getAttribute?.('src') || inspectWiringRangeImg.src;
+            if (rawSrc) {
+                openWiringZoom(rawSrc, inspectWiringRangeImg.alt || 'Wiring Topology');
             }
         });
     }

@@ -241,7 +241,7 @@ def _convert_document(
             raise HTTPException(400, "Failed to enrich definition with canonical tags.") from None
 
     try:
-        report = generator_cls().validate_csv_detailed(output_path, strict=True)
+        report = gen_cls().validate_csv_detailed(output_path, strict=True)
         if not report.is_valid:
             error_items = [
                 f"Line {iss.line} [{iss.field or 'syntax'}]: {iss.message}"

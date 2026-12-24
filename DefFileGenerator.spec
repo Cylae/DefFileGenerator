@@ -174,6 +174,7 @@ CLI_WEB_HIDDENIMPORTS = [
     "web.schemas",
     "web.services",
     "web.services.documents",
+    "web.services.hooks",
     "web.services.library_cache",
     "web.sunspec",
     "web.versions_discovery",

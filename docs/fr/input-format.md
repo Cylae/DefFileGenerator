@@ -4,7 +4,7 @@
 
 ## Préparer la table
 
-Le générateur accepte les tableaux PDF, les classeurs Excel `.xlsx`, `.xlsm`, `.xltx` et `.xltm`, les textes délimités CSV, TSV ou TXT, ainsi que les documents XML et JSON. Pour un premier essai, préférez une table avec une seule ligne d’en-tête et une ligne par variable.
+Le générateur accepte les tableaux PDF, les classeurs Excel `.xlsx`, `.xls`, `.xlsm`, `.xltx` et `.xltm`, les textes délimités CSV, TSV ou TXT, ainsi que les documents XML et JSON. Pour un premier essai, préférez une table avec une seule ligne d’en-tête et une ligne par variable.
 
 ```csv
 Address,Name,RegisterType,Type,Factor,Offset,Unit,Action,Tag

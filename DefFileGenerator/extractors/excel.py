@@ -351,7 +351,7 @@ def iter_excel_sheets(
                         originals = ws_raw.iter_rows(
                             max_row=max_r, max_col=len(rows[0]), values_only=True
                         )
-                        for row, original in zip(rows, originals, strict=True):
+                        for row, original in zip(rows, originals, strict=False):
                             for idx, raw_val in enumerate(original):
                                 if (
                                     row[idx] is None

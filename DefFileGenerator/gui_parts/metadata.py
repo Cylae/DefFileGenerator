@@ -596,7 +596,19 @@ def _inspect_excel_sheets(file_path: str) -> list[str]:
     if not use_opx or opx is None or not os.path.exists(file_path):
         return []
     ext = os.path.splitext(file_path)[1].lower()
-    if ext not in (".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"):
+    if ext == ".xls":
+        try:
+            import xlrd  # type: ignore[import-untyped]
+
+            from DefFileGenerator.extractor import _read_excel_data
+
+            raw_bytes = _read_excel_data(file_path)
+            book = xlrd.open_workbook(file_contents=raw_bytes)
+            return list(book.sheet_names())
+        except Exception as exc:
+            logger.warning("Could not read .xls sheets from %s: %s", file_path, exc)
+            return []
+    if ext not in (".xlsx", ".xlsm", ".xltx", ".xltm"):
         return []
     wb = None
     try:
