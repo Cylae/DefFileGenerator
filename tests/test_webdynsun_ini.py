@@ -646,3 +646,48 @@ def test_split_64bit_disambiguates_duplicate_register_names(tmp_path):
     meta = read_split_metadata(dst.read_text(encoding="utf-8"))
     assert [m["name"] for m in meta] == ["Energy", "Energy_2"]
     assert [m["high"] for m in meta] == ["Energy_HI", "Energy_2_HI"]
+
+
+def test_ini_optimizer_coalesces_gapped_and_unsorted_registers(tmp_path):
+    import pytest
+
+    from DefFileGenerator.webdynsun_ini import (
+        analyze_webdynsun_ini,
+        convert_sunpm_csv_to_webdynsun_ini,
+        render_webdynsun_ini_from_rows,
+        verify_webdynsun_ini,
+    )
+
+    src = tmp_path / "sparse.csv"
+    src.write_bytes(
+        b"Modbus;Inverter;Lab;OptModel;;;;;;;\r\n"
+        b"1;3;105;U16;;Temp;;0.1;0;degC;4\r\n"
+        b"2;3;100;U16;;Voltage;;0.1;0;V;4\r\n"
+        b"3;3;102;U16;;Current;;0.01;0;A;4\r\n"
+        b"4;3;101;U16;;Freq;;0.01;0;Hz;4\r\n"
+        b"5;3;200;U16;;Setpoint;CMD_PLIM;1;0;%;1\r\n"
+    )
+    unopt_ini = tmp_path / "unopt.ini"
+    opt_ini = tmp_path / "opt.ini"
+    unopt_stats: dict[str, object] = {}
+    opt_stats: dict[str, object] = {}
+
+    convert_sunpm_csv_to_webdynsun_ini(src, unopt_ini, optimize=False, stats=unopt_stats)
+    convert_sunpm_csv_to_webdynsun_ini(src, opt_ini, optimize=True, stats=opt_stats)
+
+    assert unopt_stats["request_count"] == 4
+    assert opt_stats["request_count"] == 2  # 1 coalesced read req (100..105) + 1 write req (200)
+    assert opt_stats["read_requests"] == 1
+    assert opt_stats["write_requests"] == 1
+    assert opt_stats["total_words_polled"] == 7
+    assert opt_stats["used_words"] == 5
+    assert opt_stats["packing_efficiency_pct"] == pytest.approx(71.4, abs=0.1)
+
+    valid, issues = verify_webdynsun_ini(opt_ini)
+    assert valid, issues
+    assert analyze_webdynsun_ini(opt_ini.read_text(encoding="utf-8")) == opt_stats
+
+    with pytest.raises(ValueError, match="max_gap"):
+        render_webdynsun_ini_from_rows([], max_gap=-1)
+    with pytest.raises(ValueError, match="max_read_regs"):
+        render_webdynsun_ini_from_rows([], max_read_regs=126)

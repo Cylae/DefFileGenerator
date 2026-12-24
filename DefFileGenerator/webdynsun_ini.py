@@ -289,6 +289,10 @@ def render_webdynsun_ini_from_rows(
     *,
     split_64bit: bool = False,
     diagnostics: list[dict[str, Any]] | None = None,
+    max_gap: int = 0,
+    max_read_regs: int = MAX_WEBDYNSUN_READ_REGS,
+    sort_for_packing: bool = False,
+    stats: dict[str, Any] | None = None,
 ) -> tuple[str, list[str]]:
     """
     Build WebdynSun .ini content from WebdynSunPM 11-column data rows.
@@ -297,6 +301,13 @@ def render_webdynsun_ini_from_rows(
     With split_64bit, each counter gets one dedicated read and two raw U32 variables.
     The JSON comment retains signedness, byte/word order and post-assembly scaling.
     """
+    if not (0 <= max_gap <= 32):
+        raise ValueError(f"max_gap must be in 0..32, got {max_gap}")
+    if not (1 <= max_read_regs <= MAX_WEBDYNSUN_REQUEST_REGS):
+        raise ValueError(
+            f"max_read_regs must be in 1..{MAX_WEBDYNSUN_REQUEST_REGS}, got {max_read_regs}"
+        )
+
     parsed_vars: list[_SunVar] = []
     skipped: list[str] = []
     split_notes: list[str] = []
@@ -440,21 +451,45 @@ def render_webdynsun_ini_from_rows(
 
     requests_lines: list[str] = []
     variables_lines: list[str] = []
+    read_requests = 0
+    write_requests = 0
+    total_words_polled = 0
+    used_word_slots: set[tuple[int, int]] = set()
+
+    ordered_vars = parsed_vars
+    if sort_for_packing:
+        packable = sorted(
+            (v for v in parsed_vars if not v.is_writable and v.split is None and not v.is_string),
+            key=lambda v: (v.fc, v.start_addr, v.bit_offset or 0, v.name),
+        )
+        dedicated = sorted(
+            (v for v in parsed_vars if v.is_writable or v.split is not None or v.is_string),
+            key=lambda v: (v.fc, v.start_addr, v.name),
+        )
+        ordered_vars = [*packable, *dedicated]
 
     req_idx = 0
     current_req: dict[str, Any] | None = None
 
     def _flush_req(req: dict[str, Any]) -> None:
+        nonlocal read_requests, write_requests, total_words_polled
         r_idx = req["index"]
         r_fc = req["fc"]
         r_start = req["start"]
         r_count = req["end"] - r_start
         r_write_fc = req["write_fc"]
         en_write = 1 if r_write_fc else 2
+        if r_write_fc:
+            write_requests += 1
+        else:
+            read_requests += 1
+        total_words_polled += r_count
         requests_lines.append(
             f"{r_idx};Req{r_idx};{r_fc};{r_write_fc};{r_start};{r_count};1;{en_write};;"
         )
         for v_idx, v in req["vars"]:
+            for offset in range(v.reg_count):
+                used_word_slots.add((v.fc, v.start_addr + offset))
             pos = (v.start_addr - r_start) + 1
             if v.fc in {1, 2} and v.var_type == 1 and v.bit_offset is not None:
                 pos += v.bit_offset
@@ -463,7 +498,7 @@ def render_webdynsun_ini_from_rows(
                 f"{v.coeff_a};{v.coeff_b};{v.unit};{v.action}"
             )
 
-    for item in parsed_vars:
+    for item in ordered_vars:
         v_idx = len(variables_lines) + 1 + (len(current_req["vars"]) if current_req else 0)
         item_end = item.start_addr + item.reg_count
         if item.split is not None:
@@ -471,6 +506,10 @@ def render_webdynsun_ini_from_rows(
                 _flush_req(current_req)
                 current_req = None
             req_idx += 1
+            read_requests += 1
+            total_words_polled += 4
+            for offset in range(4):
+                used_word_slots.add((item.fc, item.start_addr + offset))
             item.split["request"] = str(req_idx)
             requests_lines.append(f"{req_idx};Req{req_idx};{item.fc};0;{item.start_addr};4;1;2;;")
             for part, half_name in enumerate(_half_names(item.split)):
@@ -504,11 +543,8 @@ def render_webdynsun_ini_from_rows(
             if current_req["fc"] == item.fc:
                 new_start = min(current_req["start"], item.start_addr)
                 new_end = max(current_req["end"], item_end)
-                # Pack contiguous or same-register slices (max MAX_WEBDYNSUN_READ_REGS)
-                contiguous = (
-                    item.start_addr <= current_req["end"] and current_req["start"] <= item_end
-                )
-                if contiguous and (new_end - new_start) <= MAX_WEBDYNSUN_READ_REGS:
+                gap = max(0, item.start_addr - current_req["end"], current_req["start"] - item_end)
+                if gap <= max_gap and (new_end - new_start) <= max_read_regs:
                     can_append = True
                     current_req["start"] = new_start
                     current_req["end"] = new_end
@@ -530,6 +566,30 @@ def render_webdynsun_ini_from_rows(
 
     if current_req is not None:
         _flush_req(current_req)
+
+    if stats is not None:
+        req_count = len(requests_lines)
+        var_count = len(variables_lines)
+        used_words = len(used_word_slots)
+        efficiency = (
+            min(100.0, round(100.0 * used_words / total_words_polled, 1))
+            if total_words_polled > 0
+            else 100.0
+        )
+        stats.update(
+            {
+                "request_count": req_count,
+                "read_requests": read_requests,
+                "write_requests": write_requests,
+                "variable_count": var_count,
+                "split64_count": len(split_notes),
+                "skipped_count": len(skipped),
+                "total_words_polled": total_words_polled,
+                "used_words": used_words,
+                "packing_efficiency_pct": efficiency,
+                "avg_vars_per_request": round(var_count / req_count, 2) if req_count else 0.0,
+            }
+        )
 
     header_notes = "".join(note + "\n" for note in split_notes)
     if skipped:
@@ -553,12 +613,85 @@ def render_webdynsun_ini_from_rows(
     return content.replace("\r\n", "\n").replace("\n", "\r\n"), skipped
 
 
+def analyze_webdynsun_ini(ini_text: str) -> dict[str, Any]:
+    """Compute request count, polled word span, and packing efficiency from WebdynSun .ini text."""
+    requests: dict[int, tuple[int, int, int, int]] = {}
+    used_word_slots: set[tuple[int, int]] = set()
+    var_count = 0
+    split64_count = 0
+    skipped_count = 0
+    section = ""
+
+    for raw_line in ini_text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if line.startswith(_SPLIT_PREFIX):
+            split64_count += 1
+            continue
+        if line.startswith("# NOTE:"):
+            skipped_count += 1
+            continue
+        if line == "Modbus_RequestsTables={":
+            section = "req"
+            continue
+        if line == "Modbus_VariablesTables={":
+            section = "var"
+            continue
+        if line == "}":
+            section = ""
+            continue
+        if line.startswith("#"):
+            continue
+        cols = line.split(";")
+        if section == "req" and len(cols) == 10 and cols[0].isdigit():
+            requests[int(cols[0])] = (int(cols[2]), int(cols[3]), int(cols[4]), int(cols[5]))
+        elif section == "var" and len(cols) == 12 and cols[0].isdigit():
+            var_count += 1
+            req_id = int(cols[1])
+            if req_id in requests:
+                fc, _, req_start, _ = requests[req_id]
+                var_type = int(cols[3])
+                pos = int(cols[5]) - 1
+                width = 2 if var_type in {5, 6, 7, 8} else 1
+                for offset in range(width):
+                    used_word_slots.add((fc, req_start + pos + offset))
+
+    req_count = len(requests)
+    read_requests = sum(1 for _, write_fc, _, _ in requests.values() if write_fc == 0)
+    write_requests = req_count - read_requests
+    total_words_polled = sum(nb for _, _, _, nb in requests.values())
+    used_words = len(used_word_slots)
+    efficiency = (
+        min(100.0, round(100.0 * used_words / total_words_polled, 1))
+        if total_words_polled > 0
+        else 100.0
+    )
+    return {
+        "request_count": req_count,
+        "read_requests": read_requests,
+        "write_requests": write_requests,
+        "variable_count": var_count,
+        "split64_count": split64_count,
+        "skipped_count": skipped_count,
+        "total_words_polled": total_words_polled,
+        "used_words": used_words,
+        "packing_efficiency_pct": efficiency,
+        "avg_vars_per_request": round(var_count / req_count, 2) if req_count else 0.0,
+    }
+
+
 def convert_sunpm_csv_to_webdynsun_ini(
     csv_path: Path,
     ini_path: Path,
     *,
     split_64bit: bool = False,
     diagnostics: list[dict[str, Any]] | None = None,
+    optimize: bool = False,
+    max_gap: int | None = None,
+    max_read_regs: int | None = None,
+    sort_for_packing: bool | None = None,
+    stats: dict[str, Any] | None = None,
 ) -> tuple[bool, list[str]]:
     """Convert a WebdynSunPM 11-column CSV file to a WebdynSun .ini file atomically."""
     ledger = version_ledger_path(ini_path)
@@ -579,8 +712,21 @@ def convert_sunpm_csv_to_webdynsun_ini(
             raise ValueError(f"Row {number}: invalid WebdynSunPM row width or index")
         if row[6].strip().startswith("CMD_") and row[10].strip() not in {"0", "1"}:
             raise ValueError(f"Row {number}: invalid command action")
+    eff_max_gap = max_gap if max_gap is not None else (4 if optimize else 0)
+    eff_max_read = (
+        max_read_regs
+        if max_read_regs is not None
+        else (64 if optimize else MAX_WEBDYNSUN_READ_REGS)
+    )
+    eff_sort = sort_for_packing if sort_for_packing is not None else optimize
     content, skipped = render_webdynsun_ini_from_rows(
-        data_rows, split_64bit=split_64bit, diagnostics=diagnostics
+        data_rows,
+        split_64bit=split_64bit,
+        diagnostics=diagnostics,
+        max_gap=eff_max_gap,
+        max_read_regs=eff_max_read,
+        sort_for_packing=eff_sort,
+        stats=stats,
     )
     if len(skipped) == len(data_rows) or (split_64bit and skipped):
         raise ValueError("Classic conversion incomplete, destination preserved")
