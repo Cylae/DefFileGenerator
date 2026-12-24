@@ -150,6 +150,14 @@ def _convert_document(
     sunspec_base: int = 40000,
     sunspec_ports: int = 0,
     *,
+    address_convention: str = "none",
+    byte_order: str | None = None,
+    sort_registers: bool = False,
+    deduplicate_policy: str = "warn",
+    canonicalize_units: bool = False,
+    extract_units_from_name: bool = False,
+    emit_classic_ini: bool = False,
+    verify_loopback: bool = False,
     extractor_cls: Any = None,
     generator_cls: Any = None,
     run_generator_fn: Any = None,
@@ -213,6 +221,12 @@ def _convert_document(
             forced_write=forced_write,
             address_offset=0,
             strict_validation=True,
+            address_convention=address_convention,
+            byte_order=byte_order,
+            sort_registers=sort_registers,
+            deduplicate_policy=deduplicate_policy,
+            canonicalize_units=canonicalize_units,
+            extract_units_from_name=extract_units_from_name,
         )
         if not supported or run_gen_fn(config, input_data=supported) is False:
             raise HTTPException(
@@ -290,6 +304,39 @@ def _convert_document(
         output_dir=os.path.dirname(output_path),
     )
 
+    ini_content: str | None = None
+    ini_filename: str | None = None
+    ini_stats: dict[str, Any] | None = None
+    ini_path: Path | None = None
+    if emit_classic_ini:
+        from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini
+
+        ini_path = Path(os.path.dirname(output_path)) / "generated_definition.ini"
+        ini_stats = {}
+        try:
+            convert_sunpm_csv_to_webdynsun_ini(
+                Path(output_path), ini_path, split_64bit=True, optimize=True, stats=ini_stats
+            )
+        except ValueError:
+            ini_stats = {}
+            convert_sunpm_csv_to_webdynsun_ini(
+                Path(output_path), ini_path, split_64bit=False, optimize=True, stats=ini_stats
+            )
+        ini_content = ini_path.read_text(encoding="utf-8")
+        ini_filename = out_filename.replace(".csv", ".ini")
+
+    loopback: dict[str, Any] | None = None
+    if verify_loopback:
+        from DefFileGenerator.virtual_lab.modbus_sim import verify_definition_loopback
+
+        loopback = verify_definition_loopback(Path(output_path), ini_path)
+
+    from DefFileGenerator.core.compiler import compute_quality_scorecard
+
+    scorecard = compute_quality_scorecard(
+        csv_content, report, ini_stats=ini_stats, loopback=loopback
+    ).to_dict()
+
     return {
         "success": True,
         "is_valid": report.is_valid,
@@ -303,6 +350,11 @@ def _convert_document(
         "sunspec_generated": len(sunspec_files) > 0,
         "sunspec_files": sunspec_files,
         "sunspec_reason": sunspec_reason,
+        "scorecard": scorecard,
+        "ini_content": ini_content,
+        "ini_filename": ini_filename,
+        "ini_stats": ini_stats,
+        "loopback": loopback,
     }
 
 

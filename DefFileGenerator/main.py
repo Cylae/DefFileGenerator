@@ -55,6 +55,9 @@ from DefFileGenerator.cli.commands_convert import (  # noqa: E402
 from DefFileGenerator.cli.commands_convert import (  # noqa: E402
     _plan_sunspec as _plan_sunspec,
 )
+from DefFileGenerator.cli.commands_convert import (  # noqa: E402
+    compile_command as compile_command,
+)
 from DefFileGenerator.cli.commands_quality import (  # noqa: E402
     audit_command as audit_command,
 )

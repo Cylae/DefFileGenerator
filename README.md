@@ -108,6 +108,9 @@ uv run --no-sync deffilegen web --host 127.0.0.1 --port 8000
 - **WebdynSun Classic (`.ini`)**: Strict `[Modbus_RequestsTables]` & `[Modbus_VariablesTables]`, deterministic byte-identical regeneration (`deffilegen catalog regenerate-ini --check`). Native 64-bit registers (`U64`/`I64`/`F64`) can be exported as lossless 32-bit split pairs (`python -m DefFileGenerator.webdynsun_ini meter.csv meter-paired.ini`).
 
 ```sh
+# Unified DefinitionCompiler (Modicon/byte-order intel + optimized Classic .ini + Quality Scorecard + Virtual Modbus loopback check)
+deffilegen compile manual.pdf --manufacturer Acme --model Inv100 -o inv100.csv --emit-ini inv100.ini --address-convention modicon5 --byte-order CDAB --sort-registers --deduplicate drop --canonicalize-units --extract-units-from-name --verify-loopback --scorecard-json scorecard.json
+
 deffilegen catalog search --query "Kamstrup"
 deffilegen catalog verify --json
 deffilegen catalog regenerate-ini --check --json

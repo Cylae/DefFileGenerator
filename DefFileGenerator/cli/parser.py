@@ -26,6 +26,7 @@ from .commands_catalog import (
 )
 from .commands_convert import (
     batch_command,
+    compile_command,
     extract_command,
     generate_command,
     run_command,
@@ -101,6 +102,41 @@ def _build_arg_parser() -> argparse.ArgumentParser:
             metavar="0..64",
             default=None,
             help="Explicit number of MPPT strings or DC ports for repeating models 160 / 714",
+        )
+
+    def add_protocol_intel_flags(p: argparse.ArgumentParser) -> None:
+        p.add_argument(
+            "--address-convention",
+            choices=["none", "auto", "modicon5", "modicon6", "one_based"],
+            default="none",
+            help="Modbus address convention (default: none)",
+        )
+        p.add_argument(
+            "--byte-order",
+            choices=["ABCD", "CDAB", "BADC", "DCBA"],
+            default=None,
+            help="Explicit multi-word byte order (ABCD, CDAB, BADC, DCBA)",
+        )
+        p.add_argument(
+            "--sort-registers",
+            action="store_true",
+            help="Sort output registers deterministically by FC and address",
+        )
+        p.add_argument(
+            "--deduplicate",
+            choices=["warn", "drop", "strict"],
+            default="warn",
+            help="Policy for duplicate/overlapping register addresses (default: warn)",
+        )
+        p.add_argument(
+            "--canonicalize-units",
+            action="store_true",
+            help="Normalize engineering unit spellings (e.g. degC -> °C, ohm -> Ω)",
+        )
+        p.add_argument(
+            "--extract-units-from-name",
+            action="store_true",
+            help="Extract embedded trailing units from register names when Unit is empty",
         )
 
     # GUI
@@ -187,12 +223,16 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser_extract.add_argument("--sheet", help="Excel sheet")
     parser_extract.add_argument("--pages", help="PDF pages")
     parser_extract.add_argument("--address-offset", type=int, default=0, help="Address offset")
+    parser_extract.add_argument(
+        "--canonical-tags", action="store_true", help="Infer canonical SunPM tags during extraction"
+    )
     parser_extract.add_argument("--force", action="store_true", help="Force overwrite output file")
 
     # Generate
     parser_generate = subparsers.add_parser("generate", help="Generate definition from CSV")
     add_common_flags(parser_generate)
     add_sunspec_flags(parser_generate)
+    add_protocol_intel_flags(parser_generate)
     parser_generate.add_argument("input_file", nargs="?", help="Input CSV")
     parser_generate.add_argument("-o", "--output", help="Output definition CSV")
     parser_generate.add_argument("--manufacturer", help="Manufacturer name")
@@ -218,6 +258,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser_run = subparsers.add_parser("run", help="Extract and Generate in one step")
     add_common_flags(parser_run)
     add_sunspec_flags(parser_run)
+    add_protocol_intel_flags(parser_run)
     parser_run.add_argument("input_file", nargs="?", help="Source file (PDF/Excel/CSV/XML)")
     parser_run.add_argument("-o", "--output", help="Output definition CSV")
     parser_run.add_argument("--manufacturer", help="Manufacturer name")
@@ -232,6 +273,9 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser_run.add_argument("--forced-write", default="")
     parser_run.add_argument("--address-offset", type=int, default=0, help="Address offset")
     parser_run.add_argument(
+        "--canonical-tags", action="store_true", help="Infer canonical SunPM tags during extraction"
+    )
+    parser_run.add_argument(
         "--encoding",
         default="utf-8",
         choices=["utf-8", "utf-16", "windows-1252", "ascii"],
@@ -242,6 +286,54 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser_run.add_argument(
         "--no-validate", action="store_true", help="Skip post-generation validation"
     )
+
+    # Compile (unified DefinitionCompiler)
+    parser_compile = subparsers.add_parser(
+        "compile",
+        help="Compile documentation into validated SunPM CSV, optional Classic .ini, scorecard and loopback check",
+    )
+    add_common_flags(parser_compile)
+    add_protocol_intel_flags(parser_compile)
+    parser_compile.add_argument("input_file", help="Source file (PDF/Excel/CSV/XML/JSON)")
+    parser_compile.add_argument("-o", "--output", help="Output WebdynSunPM CSV path")
+    parser_compile.add_argument("--manufacturer", required=True, help="Manufacturer name")
+    parser_compile.add_argument("--model", required=True, help="Model name")
+    parser_compile.add_argument("--protocol", default="Modbus")
+    parser_compile.add_argument("--category", default="Inverter")
+    parser_compile.add_argument("--forced-write", default="")
+    parser_compile.add_argument("--mapping", help="Mapping JSON")
+    parser_compile.add_argument("--sheet", help="Excel sheet")
+    parser_compile.add_argument("--pages", help="PDF pages")
+    parser_compile.add_argument("--address-offset", type=int, default=0, help="Address offset")
+    parser_compile.add_argument(
+        "--encoding",
+        default="utf-8",
+        choices=["utf-8", "utf-16", "windows-1252", "ascii"],
+        help="Output character encoding (default: utf-8 without BOM)",
+    )
+    parser_compile.add_argument("--canonical-tags", action="store_true", default=True)
+    parser_compile.add_argument("--no-tag", action="store_true", help="Disable tag enrichment")
+    parser_compile.add_argument(
+        "--no-validate", action="store_true", help="Disable strict validation"
+    )
+    parser_compile.add_argument(
+        "--emit-ini", help="Optional output path for WebdynSun Classic .ini"
+    )
+    parser_compile.add_argument(
+        "--no-ini-optimize", action="store_true", help="Disable INI packing"
+    )
+    parser_compile.add_argument("--ini-max-gap", type=int, default=4, help="Max INI coalescing gap")
+    parser_compile.add_argument(
+        "--ini-max-read-regs", type=int, default=64, help="Max INI words per read request"
+    )
+    parser_compile.add_argument(
+        "--no-split-64bit", action="store_true", help="Disable 64-bit register splitting in INI"
+    )
+    parser_compile.add_argument(
+        "--verify-loopback", action="store_true", help="Run closed-loop VirtualModbusServer check"
+    )
+    parser_compile.add_argument("--scorecard-json", help="Save JSON compile summary & scorecard")
+    parser_compile.add_argument("--force", action="store_true", help="Force overwrite output files")
 
     # Report
     parser_report = subparsers.add_parser(
@@ -600,6 +692,7 @@ def _dispatch_diagnostic_command(
     ):
         dest = _get_default_output(args.manufacturer, args.model)
     report = getattr(args, "report", None)
+    diag_path = getattr(args, "diagnostics", None)
     if dest and args.command in {"run", "generate"} and not args.template:
         ledger = version_ledger_path(dest)
         if ledger:
@@ -608,19 +701,19 @@ def _dispatch_diagnostic_command(
                 getattr(args, "mapping", None),
                 dest,
                 report,
-                args.diagnostics,
+                diag_path,
             ):
                 _guard_source_output(path, str(ledger))
     for source in (input_file, getattr(args, "mapping", None)):
-        for target in (dest, report, args.diagnostics):
+        for target in (dest, report, diag_path):
             _guard_source_output(source, target)
     _guard_source_output(dest, report)
-    _guard_source_output(dest, args.diagnostics)
-    _guard_source_output(report, args.diagnostics)
-    if not args.diagnostics:
+    _guard_source_output(dest, diag_path)
+    _guard_source_output(report, diag_path)
+    if not diag_path:
         handler(args)
         return
-    if os.path.exists(args.diagnostics) and not getattr(args, "force", False):
+    if os.path.exists(diag_path) and not getattr(args, "force", False):
         raise ValueError("Diagnostics destination already exists")
     args.events = []
     success = False
@@ -711,6 +804,7 @@ def _run_cli(
         "validate": ("validate_command", validate_command),
         "generate": ("generate_command", generate_command),
         "run": ("run_command", run_command),
+        "compile": ("compile_command", compile_command),
     }
     if args.command in diagnostic_cmds:
         key, default_fn = diagnostic_cmds[args.command]

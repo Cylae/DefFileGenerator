@@ -29,6 +29,11 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from DefFileGenerator._version import __version__
+from DefFileGenerator.core.protocol_intel import (
+    VALID_ADDRESS_CONVENTIONS,
+    VALID_BYTE_ORDERS,
+    VALID_DEDUPLICATE_POLICIES,
+)
 from DefFileGenerator.def_gen import (
     Generator,
     run_generator,
@@ -403,6 +408,14 @@ def _convert_document(
     sunspec_mode: str = "auto",
     sunspec_base: int = 40000,
     sunspec_ports: int = 0,
+    address_convention: str = "none",
+    byte_order: str | None = None,
+    sort_registers: bool = False,
+    deduplicate_policy: str = "warn",
+    canonicalize_units: bool = False,
+    extract_units_from_name: bool = False,
+    emit_classic_ini: bool = False,
+    verify_loopback: bool = False,
 ) -> dict[str, Any]:
     return _documents._convert_document(
         input_path,
@@ -419,6 +432,14 @@ def _convert_document(
         sunspec_mode,
         sunspec_base,
         sunspec_ports,
+        address_convention=address_convention,
+        byte_order=byte_order,
+        sort_registers=sort_registers,
+        deduplicate_policy=deduplicate_policy,
+        canonicalize_units=canonicalize_units,
+        extract_units_from_name=extract_units_from_name,
+        emit_classic_ini=emit_classic_ini,
+        verify_loopback=verify_loopback,
         extractor_cls=Extractor,
         generator_cls=Generator,
         run_generator_fn=run_generator,
@@ -460,10 +481,25 @@ async def convert_file(
     sunspec_mode: str = Form("auto"),
     sunspec_base: int = Form(40000, ge=0, le=65535),
     sunspec_ports: int = Form(0, ge=0, le=64),
+    address_convention: str = Form("none"),
+    byte_order: str = Form(""),
+    sort_registers: bool = Form(False),
+    deduplicate_policy: str = Form("warn"),
+    canonicalize_units: bool = Form(False),
+    extract_units_from_name: bool = Form(False),
+    emit_classic_ini: bool = Form(False),
+    verify_loopback: bool = Form(False),
 ) -> ConvertResponse:
     """Convert PDF, Excel, delimited text, XML or JSON to a WebdynSunPM definition CSV."""
     if sunspec_mode not in {"auto", "force", "off"}:
         raise HTTPException(400, "Invalid SunSpec mode")
+    if address_convention not in VALID_ADDRESS_CONVENTIONS:
+        raise HTTPException(400, f"Invalid address_convention: {address_convention!r}")
+    norm_byte_order: str | None = byte_order.strip().upper() or None
+    if norm_byte_order is not None and norm_byte_order not in VALID_BYTE_ORDERS:
+        raise HTTPException(400, f"Invalid byte_order: {byte_order!r}")
+    if deduplicate_policy not in VALID_DEDUPLICATE_POLICIES:
+        raise HTTPException(400, f"Invalid deduplicate_policy: {deduplicate_policy!r}")
     # Legacy clients send full names here. The on-disk input always has a fixed stem.
     safe_filename = _sanitize_upload_filename(file.filename, allow_basename=True)
 
@@ -508,6 +544,14 @@ async def convert_file(
             sunspec_mode,
             sunspec_base,
             sunspec_ports,
+            address_convention,
+            norm_byte_order,
+            sort_registers,
+            deduplicate_policy,
+            canonicalize_units,
+            extract_units_from_name,
+            emit_classic_ini,
+            verify_loopback,
         )
         return ConvertResponse(**result)
 

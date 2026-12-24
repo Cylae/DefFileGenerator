@@ -36,6 +36,11 @@ class ConvertResponse(BaseModel):
     sunspec_generated: bool = False
     sunspec_files: list[dict[str, Any]] = Field(default_factory=list)
     sunspec_reason: str | None = None
+    scorecard: dict[str, Any] | None = None
+    ini_content: str | None = None
+    ini_filename: str | None = None
+    ini_stats: dict[str, Any] | None = None
+    loopback: dict[str, Any] | None = None
 
 
 class InspectResponse(BaseModel):

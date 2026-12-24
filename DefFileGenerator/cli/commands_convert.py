@@ -110,7 +110,11 @@ def _perform_extraction(args: argparse.Namespace) -> Iterator[dict[str, Any]]:
         logging.error("No data extracted.")
         sys.exit(1)
 
-    mapped_gen = extractor.map_and_clean(raw_peeked, address_offset)
+    mapped_gen = extractor.map_and_clean(
+        raw_peeked,
+        address_offset,
+        canonical_tags=getattr(args, "canonical_tags", False),
+    )
     has_regs, mapped_peeked = peek_generator(mapped_gen)
     if not has_regs:
         logging.error("No registers extracted.")
@@ -301,6 +305,12 @@ def generate_command(
         strict_validation=True,
         encoding=getattr(args, "encoding", "utf-8"),
         diagnostics=getattr(args, "events", None),
+        address_convention=getattr(args, "address_convention", "none"),
+        byte_order=getattr(args, "byte_order", None),
+        sort_registers=getattr(args, "sort_registers", False),
+        deduplicate_policy=getattr(args, "deduplicate", "warn"),
+        canonicalize_units=getattr(args, "canonicalize_units", False),
+        extract_units_from_name=getattr(args, "extract_units_from_name", False),
     )
     publish_sunspec = _conversion_sunspec(args, output)
     if gen_fn(config) is False:
@@ -381,6 +391,12 @@ def run_command(
         strict_validation=not getattr(args, "no_validate", False),
         encoding=getattr(args, "encoding", "utf-8"),
         diagnostics=getattr(args, "events", None),
+        address_convention=getattr(args, "address_convention", "none"),
+        byte_order=getattr(args, "byte_order", None),
+        sort_registers=getattr(args, "sort_registers", False),
+        deduplicate_policy=getattr(args, "deduplicate", "warn"),
+        canonicalize_units=getattr(args, "canonicalize_units", False),
+        extract_units_from_name=getattr(args, "extract_units_from_name", False),
     )
     publish_sunspec = _conversion_sunspec(args, output_file)
     if gen_fn(config, input_data=mapped_data) is False:
@@ -784,4 +800,99 @@ def batch_command(
         logging.info(f"Batch technical report generated: {report_path}")
 
     if fail_count > 0:
+        sys.exit(1)
+
+
+def compile_command(args: argparse.Namespace) -> None:
+    """Subcommand handler for 'compile': unified extraction, protocol-intel, INI packing, scorecard & loopback."""
+    from DefFileGenerator.core.compiler import CompileOptions, DefinitionCompiler
+
+    input_file = getattr(args, "input_file", None)
+    if not input_file or not os.path.exists(input_file):
+        logging.error(f"Input file not found: {input_file}")
+        sys.exit(1)
+
+    m_name = getattr(args, "manufacturer", "Manufacturer")
+    m_model = getattr(args, "model", "Model")
+    output_csv = getattr(args, "output", None) or _get_default_output(m_name, m_model)
+    output_ini = getattr(args, "emit_ini", None)
+    scorecard_json = getattr(args, "scorecard_json", None)
+
+    for target in (output_csv, output_ini, scorecard_json):
+        if target:
+            _guard_source_output(input_file, target)
+            if os.path.exists(target) and not getattr(args, "force", False):
+                logging.error(f"Output file '{target}' already exists. Use --force to overwrite.")
+                sys.exit(1)
+
+    mapping: dict[str, str] | None = None
+    mapping_path = getattr(args, "mapping", None)
+    if mapping_path:
+        try:
+            with open(mapping_path, encoding="utf-8") as f:
+                loaded = json.load(f)
+            if not isinstance(loaded, dict) or not all(
+                isinstance(v, str) and v.strip() for v in loaded.values()
+            ):
+                raise ValueError("Expected mapping JSON object of field -> non-empty column name")
+            mapping = loaded
+        except (OSError, ValueError) as exc:
+            logging.error(f"Error reading mapping file: {exc}")
+            sys.exit(1)
+
+    options = CompileOptions(
+        manufacturer=m_name,
+        model=m_model,
+        protocol=getattr(args, "protocol", "Modbus"),
+        category=getattr(args, "category", "Inverter"),
+        forced_write=getattr(args, "forced_write", ""),
+        address_offset=getattr(args, "address_offset", 0),
+        address_convention=getattr(args, "address_convention", "none"),
+        byte_order=getattr(args, "byte_order", None),
+        sort_registers=getattr(args, "sort_registers", False),
+        deduplicate_policy=getattr(args, "deduplicate", "warn"),
+        canonicalize_units=getattr(args, "canonicalize_units", False),
+        extract_units_from_name=getattr(args, "extract_units_from_name", False),
+        canonical_tags=getattr(args, "canonical_tags", True),
+        auto_tag=not getattr(args, "no_tag", False),
+        strict_validation=not getattr(args, "no_validate", False),
+        encoding=getattr(args, "encoding", "utf-8"),
+        sheet_name=getattr(args, "sheet", None),
+        pages=getattr(args, "pages", None),
+        mapping=mapping,
+        emit_classic_ini=bool(output_ini),
+        ini_split_64bit=not getattr(args, "no_split_64bit", False),
+        ini_optimize=not getattr(args, "no_ini_optimize", False),
+        ini_max_gap=getattr(args, "ini_max_gap", 4),
+        ini_max_read_regs=getattr(args, "ini_max_read_regs", 64),
+        verify_loopback=getattr(args, "verify_loopback", False),
+    )
+
+    try:
+        res = DefinitionCompiler().compile_file(
+            input_file, options, output_csv=output_csv, output_ini=output_ini
+        )
+    except (OSError, ValueError) as exc:
+        logging.error(f"Compilation failed: {exc}")
+        sys.exit(1)
+
+    if scorecard_json:
+        with staged_text_output(scorecard_json, encoding="utf-8") as fp:
+            fp.write(json.dumps(res.to_summary_dict(), indent=2))
+
+    summary_parts = [
+        f"registers={res.register_count}",
+        f"grade={res.scorecard.grade} ({res.scorecard.score}/100)",
+    ]
+    if res.ini_stats is not None:
+        summary_parts.append(
+            f"ini_reqs={res.ini_stats['request_count']} ({res.ini_stats['packing_efficiency_pct']}% packed)"
+        )
+    if res.loopback is not None:
+        summary_parts.append(
+            f"loopback={'PASS' if res.loopback.get('passed') else 'FAIL'} ({res.loopback.get('csv_signals_verified', 0)} CSV)"
+        )
+    logging.info("Compiled %s: %s", output_csv, ", ".join(summary_parts))
+
+    if not res.success:
         sys.exit(1)

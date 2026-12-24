@@ -13,20 +13,32 @@
     const registerBadge = document.getElementById('registerBadge');
     const validBadge = document.getElementById('validBadge');
     const downloadBtn = document.getElementById('downloadBtn');
+    const downloadIniBtn = document.getElementById('downloadIniBtn');
+    const qualityScoreBadge = document.getElementById('qualityScoreBadge');
+    const loopbackBadge = document.getElementById('loopbackBadge');
     const copyBtn = document.getElementById('copyBtn');
     const previewFilterInput = document.getElementById('previewFilterInput');
 
     let selectedFile = null;
     let convertedCsvContent = null;
     let convertedFilename = 'definition.csv';
+    let convertedIniContent = null;
+    let convertedIniFilename = 'definition.ini';
     let requestVersion = 0;
     let pendingController = null;
 
     function resetResults() {
         resultsSection.classList.add('hidden');
         downloadBtn.disabled = true;
+        if (downloadIniBtn) {
+            downloadIniBtn.disabled = true;
+            downloadIniBtn.classList.add('hidden');
+        }
+        if (qualityScoreBadge) qualityScoreBadge.classList.add('hidden');
+        if (loopbackBadge) loopbackBadge.classList.add('hidden');
         if (copyBtn) copyBtn.disabled = true;
         convertedCsvContent = null;
+        convertedIniContent = null;
         const errBox = document.getElementById('convertErrorBox');
         if (errBox) errBox.classList.add('hidden');
     }
@@ -84,6 +96,14 @@
             const sunspecMode = document.getElementById('sunspecModeSelect') ? document.getElementById('sunspecModeSelect').value : 'auto';
             const sunspecBase = document.getElementById('sunspecBaseSelect') ? document.getElementById('sunspecBaseSelect').value : '40000';
             const sunspecPorts = document.getElementById('sunspecPortsInput') ? document.getElementById('sunspecPortsInput').value : '0';
+            const addressConventionEl = document.getElementById('addressConventionSelect');
+            const byteOrderEl = document.getElementById('byteOrderSelect');
+            const dedupPolicyEl = document.getElementById('deduplicatePolicySelect');
+            const sortRegsEl = document.getElementById('sortRegistersCheck');
+            const canonUnitsEl = document.getElementById('canonicalizeUnitsCheck');
+            const extractUnitsEl = document.getElementById('extractUnitsCheck');
+            const emitIniEl = document.getElementById('emitIniCheck');
+            const verifyLoopbackEl = document.getElementById('verifyLoopbackCheck');
 
             const convertErrorBox = document.getElementById('convertErrorBox');
             const convertErrorMessage = document.getElementById('convertErrorMessage');
@@ -101,6 +121,14 @@
             formData.append('sunspec_base', sunspecBase);
             formData.append('sunspec_ports', sunspecPorts);
             if (forcedWrite) formData.append('forced_write', forcedWrite);
+            if (addressConventionEl) formData.append('address_convention', addressConventionEl.value);
+            if (byteOrderEl && byteOrderEl.value) formData.append('byte_order', byteOrderEl.value);
+            if (dedupPolicyEl) formData.append('deduplicate_policy', dedupPolicyEl.value);
+            if (sortRegsEl) formData.append('sort_registers', sortRegsEl.checked);
+            if (canonUnitsEl) formData.append('canonicalize_units', canonUnitsEl.checked);
+            if (extractUnitsEl) formData.append('extract_units_from_name', extractUnitsEl.checked);
+            if (emitIniEl) formData.append('emit_classic_ini', emitIniEl.checked);
+            if (verifyLoopbackEl) formData.append('verify_loopback', verifyLoopbackEl.checked);
 
             resetResults();
             convertBtn.disabled = true;
@@ -151,6 +179,27 @@
                 validBadge.classList.toggle('badge-error', data.is_valid !== true);
                 downloadBtn.disabled = data.is_valid !== true;
                 if (copyBtn) copyBtn.disabled = data.is_valid !== true;
+                if (qualityScoreBadge && data.scorecard) {
+                    qualityScoreBadge.textContent = `Grade ${data.scorecard.grade} (${data.scorecard.score}/100)`;
+                    qualityScoreBadge.classList.remove('hidden');
+                    qualityScoreBadge.classList.toggle('badge-success', data.scorecard.score >= 75);
+                    qualityScoreBadge.classList.toggle('badge-error', data.scorecard.score < 75);
+                }
+                if (loopbackBadge && data.loopback) {
+                    const ok = data.loopback.passed === true;
+                    loopbackBadge.textContent = ok
+                        ? `Loopback PASS (${data.loopback.csv_signals_verified})`
+                        : 'Loopback FAIL';
+                    loopbackBadge.classList.remove('hidden');
+                    loopbackBadge.classList.toggle('badge-success', ok);
+                    loopbackBadge.classList.toggle('badge-error', !ok);
+                }
+                if (downloadIniBtn && data.ini_content) {
+                    convertedIniContent = data.ini_content;
+                    convertedIniFilename = data.ini_filename || 'definition.ini';
+                    downloadIniBtn.disabled = false;
+                    downloadIniBtn.classList.remove('hidden');
+                }
                 renderConvertPreview(data.preview || []);
                 resultsSection.classList.remove('hidden');
 
@@ -243,6 +292,13 @@
         downloadBtn.addEventListener('click', () => {
             if (!convertedCsvContent || downloadBtn.disabled) return;
             triggerDownload(convertedCsvContent, convertedFilename);
+        });
+    }
+
+    if (downloadIniBtn && downloadIniBtn.addEventListener) {
+        downloadIniBtn.addEventListener('click', () => {
+            if (!convertedIniContent || downloadIniBtn.disabled) return;
+            triggerDownload(convertedIniContent, convertedIniFilename);
         });
     }
 

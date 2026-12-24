@@ -131,9 +131,52 @@
                         <label for="sunspecPortsInput">MPPT / DC Ports (NPrt)</label>
                         <input type="number" id="sunspecPortsInput" placeholder="Auto" min="0" max="64" value="0">
                     </div>
+                    <div class="form-group">
+                        <label for="addressConventionSelect">Address Convention</label>
+                        <select id="addressConventionSelect">
+                            <option value="none" selected>Raw / PDU (None)</option>
+                            <option value="auto">Auto Modicon (3xxxx / 4xxxx)</option>
+                            <option value="modicon5">Modicon 5-digit (40001 -> 0)</option>
+                            <option value="modicon6">Modicon 6-digit (400001 -> 0)</option>
+                            <option value="one_based">1-Based (addr - 1)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="byteOrderSelect">Byte Order</label>
+                        <select id="byteOrderSelect">
+                            <option value="" selected>Auto / Preserve</option>
+                            <option value="ABCD">ABCD (Big Endian)</option>
+                            <option value="CDAB">CDAB (Word Swap _W)</option>
+                            <option value="BADC">BADC (Byte Swap _B)</option>
+                            <option value="DCBA">DCBA (Little Endian _WB)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="deduplicatePolicySelect">Duplicate Policy</label>
+                        <select id="deduplicatePolicySelect">
+                            <option value="warn" selected>Warn Only</option>
+                            <option value="drop">Drop Duplicates</option>
+                            <option value="strict">Strict Reject</option>
+                        </select>
+                    </div>
                     <div class="form-group" style="justify-content: center;">
                         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 24px;">
                             <input type="checkbox" id="autoTagCheck" checked> Enrich with SunPM tags
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px;">
+                            <input type="checkbox" id="sortRegistersCheck"> Sort registers (FC + addr)
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px;">
+                            <input type="checkbox" id="canonicalizeUnitsCheck"> Canonicalize units
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px;">
+                            <input type="checkbox" id="extractUnitsCheck"> Extract units from names
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px;">
+                            <input type="checkbox" id="emitIniCheck"> Generate Classic .ini
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px;">
+                            <input type="checkbox" id="verifyLoopbackCheck"> Verify via Virtual Modbus
                         </label>
                     </div>
                 </form>
@@ -164,12 +207,17 @@
                         <h2>3. Generated WebdynSunPM Definition</h2>
                         <span id="registerBadge" class="badge">0 registers</span>
                         <span id="validBadge" class="badge badge-success">Valid</span>
+                        <span id="qualityScoreBadge" class="badge hidden"></span>
+                        <span id="loopbackBadge" class="badge hidden"></span>
                     </div>
                     <div class="header-actions">
                         <input type="text" id="previewFilterInput" class="filter-input"
                             placeholder="🔍 Filter registers...">
                         <button id="copyBtn" class="btn btn-secondary" title="Copy CSV to clipboard">
                             📋 Copy CSV
+                        </button>
+                        <button id="downloadIniBtn" class="btn btn-secondary hidden" disabled>
+                            ⬇ Classic .ini
                         </button>
                         <button id="downloadBtn" class="btn btn-success">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
