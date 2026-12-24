@@ -307,7 +307,7 @@
                 showToast(`Network error: ${err.message}`, 'error');
             } finally {
                 if (!signal.aborted && discoveryRunBtn) discoveryRunBtn.disabled = false;
-                if (!signal.aborted && discoveryManualFileInput) discoveryManualFileInput.value = '';
+                if (discoveryManualFileInput) discoveryManualFileInput.value = '';
             }
         });
     }

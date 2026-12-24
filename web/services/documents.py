@@ -178,7 +178,7 @@ def _convert_document(
                 detail="No readable register tables found in uploaded file.",
             )
 
-        mapped_gen = extractor.map_and_clean(raw_data_peeked, address_offset)
+        mapped_gen = extractor.map_and_clean(raw_data_peeked, 0)
         has_regs, mapped_peeked = peek_generator(mapped_gen)
         if not has_regs:
             raise HTTPException(
@@ -219,7 +219,7 @@ def _convert_document(
             protocol=protocol,
             category=category,
             forced_write=forced_write,
-            address_offset=0,
+            address_offset=address_offset,
             strict_validation=True,
             address_convention=address_convention,
             byte_order=byte_order,
@@ -314,22 +314,36 @@ def _convert_document(
         ini_path = Path(os.path.dirname(output_path)) / "generated_definition.ini"
         ini_stats = {}
         try:
-            convert_sunpm_csv_to_webdynsun_ini(
-                Path(output_path), ini_path, split_64bit=True, optimize=True, stats=ini_stats
-            )
-        except ValueError:
-            ini_stats = {}
-            convert_sunpm_csv_to_webdynsun_ini(
-                Path(output_path), ini_path, split_64bit=False, optimize=True, stats=ini_stats
-            )
-        ini_content = ini_path.read_text(encoding="utf-8")
-        ini_filename = out_filename.replace(".csv", ".ini")
+            try:
+                convert_sunpm_csv_to_webdynsun_ini(
+                    Path(output_path), ini_path, split_64bit=True, optimize=True, stats=ini_stats
+                )
+            except ValueError:
+                ini_stats = {}
+                convert_sunpm_csv_to_webdynsun_ini(
+                    Path(output_path),
+                    ini_path,
+                    split_64bit=False,
+                    optimize=True,
+                    stats=ini_stats,
+                )
+            ini_content = ini_path.read_text(encoding="utf-8")
+            ini_filename = out_filename.replace(".csv", ".ini")
+        except (OSError, ValueError) as exc:
+            raise HTTPException(
+                status_code=400, detail=f"Classic INI generation failed: {exc}"
+            ) from None
 
     loopback: dict[str, Any] | None = None
     if verify_loopback:
         from DefFileGenerator.virtual_lab.modbus_sim import verify_definition_loopback
 
-        loopback = verify_definition_loopback(Path(output_path), ini_path)
+        try:
+            loopback = verify_definition_loopback(Path(output_path), ini_path)
+        except (OSError, ValueError, RuntimeError) as exc:
+            raise HTTPException(
+                status_code=400, detail=f"Virtual Modbus loopback verification failed: {exc}"
+            ) from None
 
     from DefFileGenerator.core.compiler import compute_quality_scorecard
 
@@ -582,7 +596,13 @@ def _revalidate_document(
                 _sanitize_revalidate_field(reg.tag),
                 _edit_coefficient(reg.factor, "factor", idx),
                 _edit_coefficient(reg.offset, "offset", idx),
-                _sanitize_revalidate_field(reg.unit),
+                Generator.sanitize_unit(
+                    str(reg.unit or "")
+                    .replace(";", " ")
+                    .replace("\r\n", " ")
+                    .replace("\r", " ")
+                    .replace("\n", " ")
+                ),
                 _sanitize_revalidate_field(reg.action),
             ]
         )

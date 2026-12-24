@@ -181,7 +181,7 @@ class ValidatorTabMixin:
         """Runs CSV validation in a background daemon thread without blocking the UI loop."""
         if getattr(self, "_is_validating", False):
             return None
-        filepath = self.entry_val_file.get().strip()
+        filepath = self.entry_val_file.get().strip().strip("\"'")
         if not filepath or not os.path.exists(filepath):
             messagebox.showwarning("File not found", "Please select an existing CSV file.")
             return None
@@ -239,7 +239,7 @@ class ValidatorTabMixin:
 
     def _run_validation(self) -> None:
         """Synchronous CSV validation entrypoint preserved for direct scripting and tests."""
-        filepath = self.entry_val_file.get().strip()
+        filepath = self.entry_val_file.get().strip().strip("\"'")
         if not filepath or not os.path.exists(filepath):
             messagebox.showwarning("File not found", "Please select an existing CSV file.")
             return
@@ -328,26 +328,29 @@ class ValidatorTabMixin:
             return
 
         report = self.last_validation_report
-        if os.path.splitext(out_path)[1].lower() == ".json":
+        try:
+            if os.path.splitext(out_path)[1].lower() == ".json":
+                with staged_text_output(out_path) as f:
+                    json.dump(asdict(report), f, ensure_ascii=False, indent=2)
+                    f.write("\n")
+                messagebox.showinfo("Export successful", f"Validation report saved as:\n{out_path}")
+                return
             with staged_text_output(out_path) as f:
-                json.dump(asdict(report), f, ensure_ascii=False, indent=2)
-                f.write("\n")
+                f.write("=" * 70 + "\n")
+                f.write("WEBDYNSUNPM AUDIT AND VALIDATION REPORT\n")
+                f.write("=" * 70 + "\n\n")
+                f.write(f"Status : {'VALID' if report.is_valid else 'NON-COMPLIANT'}\n")
+                f.write(f"Total registers: {report.register_count}\n")
+                f.write(f"Errors : {report.stats.get('errors', 0)}\n")
+                f.write(f"Warnings: {report.stats.get('warnings', 0)}\n\n")
+                f.write("-" * 70 + "\n")
+                f.write("DETAILS OF DETECTED ANOMALIES:\n")
+                f.write("-" * 70 + "\n")
+                for issue in report.issues:
+                    f.write(
+                        f"[{issue.severity}] Line {issue.line} | Code: {issue.code} | Field: {issue.field}\n"
+                        f"       --> {issue.message}\n"
+                    )
             messagebox.showinfo("Export successful", f"Validation report saved as:\n{out_path}")
-            return
-        with staged_text_output(out_path) as f:
-            f.write("=" * 70 + "\n")
-            f.write("WEBDYNSUNPM AUDIT AND VALIDATION REPORT\n")
-            f.write("=" * 70 + "\n\n")
-            f.write(f"Status : {'VALID' if report.is_valid else 'NON-COMPLIANT'}\n")
-            f.write(f"Total registers: {report.register_count}\n")
-            f.write(f"Errors : {report.stats.get('errors', 0)}\n")
-            f.write(f"Warnings: {report.stats.get('warnings', 0)}\n\n")
-            f.write("-" * 70 + "\n")
-            f.write("DETAILS OF DETECTED ANOMALIES:\n")
-            f.write("-" * 70 + "\n")
-            for issue in report.issues:
-                f.write(
-                    f"[{issue.severity}] Line {issue.line} | Code: {issue.code} | Field: {issue.field}\n"
-                    f"       --> {issue.message}\n"
-                )
-        messagebox.showinfo("Export successful", f"Validation report saved as:\n{out_path}")
+        except OSError as exc:
+            messagebox.showerror("Export failed", f"Unable to save validation report:\n{exc}")

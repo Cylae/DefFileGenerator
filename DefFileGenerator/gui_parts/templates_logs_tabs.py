@@ -242,9 +242,17 @@ class TemplatesLogsMixin:
         formatted = f"{prefix}{msg}\n"
         if HAS_CUSTOMTKINTER:
             self.txt_logs.insert("end", formatted)
+            with contextlib.suppress(AttributeError, ValueError, TypeError, tk.TclError):
+                line_count = int(self.txt_logs.index("end-1c").split(".")[0])
+                if line_count > 2000:
+                    self.txt_logs.delete("1.0", f"{line_count - 2000}.0")
             self.txt_logs.see("end")
         else:
             self.txt_logs.insert(tk.END, formatted)
+            with contextlib.suppress(AttributeError, ValueError, TypeError, tk.TclError):
+                line_count = int(self.txt_logs.index("end-1c").split(".")[0])
+                if line_count > 2000:
+                    self.txt_logs.delete("1.0", f"{line_count - 2000}.0")
             self.txt_logs.see(tk.END)
 
     def _clear_logs(self) -> None:

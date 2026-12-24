@@ -195,6 +195,10 @@ def audit_command(args: argparse.Namespace) -> None:
         if has_failed:
             sys.exit(1)
 
+    else:
+        logging.error(f"Target path not found or not a file/directory: {target}")
+        sys.exit(1)
+
 
 def train_command(args: argparse.Namespace) -> None:
     """

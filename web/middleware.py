@@ -192,6 +192,14 @@ class BrowserSecurityMiddleware:
                 )
                 if scope["path"] in ("/", "/static/index.html"):
                     policy += "; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; form-action 'self'"
+                elif scope["path"] in ("/docs", "/redoc", "/openapi.json"):
+                    policy = (
+                        "default-src 'self' https://cdn.jsdelivr.net; "
+                        "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+                        "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+                        "img-src 'self' data: https://fastapi.tiangolo.com; "
+                        "frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
+                    )
                 headers["Content-Security-Policy"] = policy
             await send(message)
 
@@ -201,7 +209,11 @@ class BrowserSecurityMiddleware:
             headers = Headers(scope=scope)
             origin = headers.get("origin")
             expected = f"{scope['scheme']}://{headers.get('host', '')}"
-            if (origin and origin != expected) or headers.get("sec-fetch-site") in (
+            raw_allowed = os.environ.get("DEFFILEGEN_CORS_ORIGINS", "").strip()
+            allowed_origins = {o.strip() for o in raw_allowed.split(",") if o.strip()} if raw_allowed else set()
+            if (origin and origin != expected and origin not in allowed_origins) or headers.get(
+                "sec-fetch-site"
+            ) in (
                 "cross-site",
                 "same-site",
             ):
@@ -227,7 +239,7 @@ class UploadRoute(APIRoute):
         async def handler(request: Request) -> Response:
             if request.method == "POST" and request.url.path in UPLOAD_PATHS:
                 try:
-                    await request.form(max_files=1, max_fields=25)
+                    await request.form(max_files=1, max_fields=40)
                 except StarletteHTTPException as exc:
                     if "Too many files" in str(exc.detail):
                         raise HTTPException(

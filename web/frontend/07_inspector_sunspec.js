@@ -500,7 +500,7 @@
                 tr.addEventListener('input', ({ target }) => {
                     if (editableRegisterFields.has(target.name) && currentInspectData?.registers.includes(reg)) {
                         invalidateEditedCsv();
-                        reg[target.name] = target.value.trim();
+                        reg[target.name] = target.value;
                     }
                 });
                 const delBtn = tr.querySelector('.del-row-btn');
@@ -842,7 +842,12 @@
         }
 
         if (data.success === true && data.should_generate === true && autoGenerate && Array.isArray(data.targets)) {
-            data.targets.forEach(tgt => generateSingleSunSpecTarget(tgt, signal));
+            void (async () => {
+                for (const tgt of data.targets) {
+                    if (signal?.aborted) break;
+                    await generateSingleSunSpecTarget(tgt, signal);
+                }
+            })();
         }
     }
 

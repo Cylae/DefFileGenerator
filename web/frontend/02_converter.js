@@ -37,6 +37,9 @@
         if (qualityScoreBadge) qualityScoreBadge.classList.add('hidden');
         if (loopbackBadge) loopbackBadge.classList.add('hidden');
         if (copyBtn) copyBtn.disabled = true;
+        if (previewFilterInput) previewFilterInput.value = '';
+        const switcher = document.getElementById('convertFileSwitcher');
+        if (switcher) switcher.classList.add('hidden');
         convertedCsvContent = null;
         convertedIniContent = null;
         const errBox = document.getElementById('convertErrorBox');
@@ -57,6 +60,7 @@
     const convertForm = document.getElementById('convertForm');
     if (convertForm && convertForm.addEventListener) {
         convertForm.addEventListener('input', invalidateConversion);
+        convertForm.addEventListener('change', invalidateConversion);
     }
 
     setupDropZone(dropZone, fileInput, (file) => {
@@ -116,7 +120,7 @@
             formData.append('protocol', protocol);
             formData.append('category', category);
             formData.append('address_offset', offset);
-            formData.append('tag', doTag);
+            formData.append('tag', doTag ? 'true' : 'false');
             formData.append('sunspec_mode', sunspecMode);
             formData.append('sunspec_base', sunspecBase);
             formData.append('sunspec_ports', sunspecPorts);
@@ -124,11 +128,11 @@
             if (addressConventionEl) formData.append('address_convention', addressConventionEl.value);
             if (byteOrderEl && byteOrderEl.value) formData.append('byte_order', byteOrderEl.value);
             if (dedupPolicyEl) formData.append('deduplicate_policy', dedupPolicyEl.value);
-            if (sortRegsEl) formData.append('sort_registers', sortRegsEl.checked);
-            if (canonUnitsEl) formData.append('canonicalize_units', canonUnitsEl.checked);
-            if (extractUnitsEl) formData.append('extract_units_from_name', extractUnitsEl.checked);
-            if (emitIniEl) formData.append('emit_classic_ini', emitIniEl.checked);
-            if (verifyLoopbackEl) formData.append('verify_loopback', verifyLoopbackEl.checked);
+            if (sortRegsEl) formData.append('sort_registers', sortRegsEl.checked ? 'true' : 'false');
+            if (canonUnitsEl) formData.append('canonicalize_units', canonUnitsEl.checked ? 'true' : 'false');
+            if (extractUnitsEl) formData.append('extract_units_from_name', extractUnitsEl.checked ? 'true' : 'false');
+            if (emitIniEl) formData.append('emit_classic_ini', emitIniEl.checked ? 'true' : 'false');
+            if (verifyLoopbackEl) formData.append('verify_loopback', verifyLoopbackEl.checked ? 'true' : 'false');
 
             resetResults();
             convertBtn.disabled = true;
@@ -197,7 +201,7 @@
                 if (downloadIniBtn && data.ini_content) {
                     convertedIniContent = data.ini_content;
                     convertedIniFilename = data.ini_filename || 'definition.ini';
-                    downloadIniBtn.disabled = false;
+                    downloadIniBtn.disabled = data.is_valid !== true;
                     downloadIniBtn.classList.remove('hidden');
                 }
                 renderConvertPreview(data.preview || []);
@@ -209,6 +213,8 @@
                     csv_content: data.csv_content,
                     preview: data.preview,
                     register_count: data.register_count,
+                    is_valid: data.is_valid === true,
+                    has_native_extras: true,
                     label: 'Modbus Native'
                 }];
                 if (data.sunspec_files && data.sunspec_files.length) {
@@ -218,6 +224,8 @@
                             csv_content: sf.csv_content,
                             preview: sf.preview,
                             register_count: sf.register_count,
+                            is_valid: sf.is_valid !== false,
+                            has_native_extras: false,
                             label: `SunSpec ${sf.profile} (${sf.topology})`
                         });
                     });
@@ -239,6 +247,17 @@
                                 convertedCsvContent = fileObj.csv_content;
                                 convertedFilename = fileObj.filename;
                                 registerBadge.textContent = `${fileObj.register_count} registers`;
+                                validBadge.textContent = fileObj.is_valid ? 'Valid' : 'Invalid';
+                                validBadge.classList.toggle('badge-success', fileObj.is_valid);
+                                validBadge.classList.toggle('badge-error', !fileObj.is_valid);
+                                downloadBtn.disabled = !fileObj.is_valid;
+                                if (copyBtn) copyBtn.disabled = !fileObj.is_valid;
+                                if (downloadIniBtn) {
+                                    downloadIniBtn.classList.toggle('hidden', !(fileObj.has_native_extras && convertedIniContent));
+                                    downloadIniBtn.disabled = !(fileObj.has_native_extras && fileObj.is_valid && convertedIniContent);
+                                }
+                                if (qualityScoreBadge) qualityScoreBadge.classList.toggle('hidden', !(fileObj.has_native_extras && data.scorecard));
+                                if (loopbackBadge) loopbackBadge.classList.toggle('hidden', !(fileObj.has_native_extras && data.loopback));
                                 renderConvertPreview(fileObj.preview || []);
                             });
                             pillsContainer.appendChild(btn);
@@ -298,7 +317,7 @@
     if (downloadIniBtn && downloadIniBtn.addEventListener) {
         downloadIniBtn.addEventListener('click', () => {
             if (!convertedIniContent || downloadIniBtn.disabled) return;
-            triggerDownload(convertedIniContent, convertedIniFilename);
+            triggerDownload(convertedIniContent, convertedIniFilename, 'text/plain;charset=utf-8;');
         });
     }
 

@@ -203,9 +203,9 @@
         return fallback;
     }
 
-    function triggerDownload(content, filename) {
+    function triggerDownload(content, filename, mimeType = 'text/csv;charset=utf-8;') {
         // Apollo Pillar 1 requires strict UTF-8 without BOM.
-        const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+        const blob = new Blob([content], { type: mimeType });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;

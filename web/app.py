@@ -19,8 +19,9 @@ from typing import Any
 
 import anyio
 
-# Inject parent directory to import core modules cleanly
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+_APP_PARENT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if _APP_PARENT not in sys.path:
+    sys.path.insert(0, _APP_PARENT)
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
@@ -962,9 +963,7 @@ def get_audit_trail(limit: int = 50) -> list[dict[str, Any]]:
     if limit <= 0:
         return []
     safe_limit = min(limit, 1000)
-    log_path = os.path.abspath(
-        os.path.join(os.path.dirname(__file__), "..", "logs", "audit_trail", "audit_log.jsonl")
-    )
+    log_path = str(_library_layout().root / "logs" / "audit_trail" / "audit_log.jsonl")
     if not os.path.exists(log_path):
         return []
 
@@ -972,10 +971,17 @@ def get_audit_trail(limit: int = 50) -> list[dict[str, Any]]:
     try:
         with open(log_path, encoding="utf-8") as f:
             for line in f:
-                if line.strip():
-                    events.append(json.loads(line))
+                stripped = line.strip()
+                if not stripped:
+                    continue
+                try:
+                    item = json.loads(stripped)
+                    if isinstance(item, dict):
+                        events.append(item)
+                except ValueError:
+                    continue
         return list(reversed(events))
-    except Exception as e:
+    except OSError as e:
         logger.warning("Could not read audit log: %s", e)
         return []
 
@@ -983,9 +989,7 @@ def get_audit_trail(limit: int = 50) -> list[dict[str, Any]]:
 @app.get("/api/knowledge-stats")
 def get_knowledge_stats() -> dict[str, Any]:
     """Returns statistics from the semantic dataset knowledge base (cached by mtime/size)."""
-    kb_path = os.path.abspath(
-        os.path.join(os.path.dirname(__file__), "..", "DefFileGenerator", "dataset_knowledge.json")
-    )
+    kb_path = str(_library_layout().root / "DefFileGenerator" / "dataset_knowledge.json")
     if not os.path.exists(kb_path):
         return {"total_mappings": 0, "unique_tags": 0}
 

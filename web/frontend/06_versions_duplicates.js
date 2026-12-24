@@ -567,7 +567,6 @@
             if (signal.aborted) return;
             duplicatesLoaded = false;
             duplicatesReport = null;
-            renderDuplicates({});
             showToast(`Error scanning duplicates: ${err.message}`, 'error');
             if (dupGlobalStatusBadge) {
                 dupGlobalStatusBadge.className = 'badge badge-error';

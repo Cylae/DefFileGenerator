@@ -55,14 +55,6 @@ except ImportError:
     pass
 
 
-# Enable Windows High-DPI awareness before creating UI instances
-if sys.platform == "win32":
-    with contextlib.suppress(Exception):
-        # Per-monitor DPI awareness v2 (Windows 10 Creators Update and Windows 11)
-        ctypes.windll.shcore.SetProcessDpiAwareness(2)
-    with contextlib.suppress(Exception):
-        ctypes.windll.user32.SetProcessDPIAware()
-
 logger = logging.getLogger("DefFileGenerator.gui")
 
 
@@ -265,6 +257,14 @@ def main() -> None:
     if len(sys.argv) > 1 and sys.argv[1] == "--version":
         print(f"deffilegen-gui {__version__}")
         return
+
+    # Enable Windows High-DPI awareness before creating UI instances
+    if sys.platform == "win32":
+        with contextlib.suppress(Exception):
+            # Per-monitor DPI awareness v2 (Windows 10 Creators Update and Windows 11)
+            ctypes.windll.shcore.SetProcessDpiAwareness(2)
+        with contextlib.suppress(Exception):
+            ctypes.windll.user32.SetProcessDPIAware()
 
     root = ctk.CTk() if HAS_CUSTOMTKINTER else tk.Tk()
 

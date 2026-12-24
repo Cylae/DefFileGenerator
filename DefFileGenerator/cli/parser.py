@@ -311,7 +311,12 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         choices=["utf-8", "utf-16", "windows-1252", "ascii"],
         help="Output character encoding (default: utf-8 without BOM)",
     )
-    parser_compile.add_argument("--canonical-tags", action="store_true", default=True)
+    parser_compile.add_argument(
+        "--canonical-tags",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Infer canonical SunPM tags during extraction (default: enabled)",
+    )
     parser_compile.add_argument("--no-tag", action="store_true", help="Disable tag enrichment")
     parser_compile.add_argument(
         "--no-validate", action="store_true", help="Disable strict validation"
@@ -667,7 +672,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     )
     parser_cat_sources.add_argument("--json", action="store_true", help="Output summary as JSON")
 
-    for sub in (parser_extract, parser_run, parser_generate, parser_validate):
+    for sub in (parser_extract, parser_run, parser_generate, parser_validate, parser_compile):
         sub.add_argument(
             "--diagnostics",
             metavar="PATH",
@@ -685,15 +690,19 @@ def _dispatch_diagnostic_command(
     dest = getattr(args, "output", None)
     if (
         not dest
-        and args.command == "run"
-        and not args.template
+        and args.command in {"run", "compile"}
+        and not getattr(args, "template", False)
         and args.manufacturer
         and args.model
     ):
         dest = _get_default_output(args.manufacturer, args.model)
     report = getattr(args, "report", None)
     diag_path = getattr(args, "diagnostics", None)
-    if dest and args.command in {"run", "generate"} and not args.template:
+    if (
+        dest
+        and args.command in {"run", "generate", "compile"}
+        and not getattr(args, "template", False)
+    ):
         ledger = version_ledger_path(dest)
         if ledger:
             for path in (

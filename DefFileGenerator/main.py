@@ -261,6 +261,7 @@ def _run_cli(argv: list[str] | None = None) -> None:
             "duplicates_command": duplicates_command,
             "consolidate_command": consolidate_command,
             "catalog_command": catalog_command,
+            "compile_command": compile_command,
         },
     )
 

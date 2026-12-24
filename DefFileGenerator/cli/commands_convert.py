@@ -43,7 +43,9 @@ from .metadata import (
 )
 
 
-def _perform_extraction(args: argparse.Namespace) -> Iterator[dict[str, Any]]:
+def _perform_extraction(
+    args: argparse.Namespace, *, override_offset: int | None = None
+) -> Iterator[dict[str, Any]]:
     """
     Validates input arguments and executes multi-format register extraction.
 
@@ -67,7 +69,7 @@ def _perform_extraction(args: argparse.Namespace) -> Iterator[dict[str, Any]]:
     ext = os.path.splitext(input_file)[1].lower()
     if ext not in ALLOWED_EXTENSIONS:
         logging.error(
-            f"Unsupported file type: {ext}. Supported formats are: .pdf, .xlsx, .xlsm, .xltx, .xltm, .csv, .tsv, .txt, .xml, .json"
+            f"Unsupported file type: {ext}. Supported formats are: .pdf, .xlsx, .xls, .xlsm, .xltx, .xltm, .csv, .tsv, .txt, .xml, .json"
         )
         sys.exit(1)
 
@@ -87,7 +89,9 @@ def _perform_extraction(args: argparse.Namespace) -> Iterator[dict[str, Any]]:
         raise ValueError("Expected a mapping of field names to nonempty column names")
     extractor = Extractor(mapping)
     extractor.diagnostics = getattr(args, "events", None)
-    address_offset = getattr(args, "address_offset", 0)
+    address_offset = (
+        override_offset if override_offset is not None else getattr(args, "address_offset", 0)
+    )
     pages = getattr(args, "pages", None)
     sheet = getattr(args, "sheet", None)
 
@@ -361,7 +365,11 @@ def run_command(
 
     mapped_data = None
     if not template:
-        mapped_data = extract_fn(args)
+        mapped_data = (
+            _perform_extraction(args, override_offset=0)
+            if perform_extraction_fn is None
+            else perform_extraction_fn(args)
+        )
         has_regs, mapped_data = peek_generator(mapped_data)
         if not has_regs:
             logging.error("No registers extracted.")
@@ -385,7 +393,7 @@ def run_command(
         protocol=getattr(args, "protocol", "Modbus"),
         category=getattr(args, "category", "Inverter"),
         forced_write=getattr(args, "forced_write", ""),
-        address_offset=0,  # Already applied during extraction
+        address_offset=getattr(args, "address_offset", 0) if perform_extraction_fn is None else 0,
         template=template,
         template_mode=getattr(args, "template_mode", "input"),
         strict_validation=not getattr(args, "no_validate", False),
@@ -821,8 +829,15 @@ def compile_command(args: argparse.Namespace) -> None:
     for target in (output_csv, output_ini, scorecard_json):
         if target:
             _guard_source_output(input_file, target)
+            _guard_source_output(getattr(args, "mapping", None), target)
             if os.path.exists(target) and not getattr(args, "force", False):
                 logging.error(f"Output file '{target}' already exists. Use --force to overwrite.")
+                sys.exit(1)
+    distinct_outputs = [p for p in (output_csv, output_ini, scorecard_json) if p]
+    for i, first_out in enumerate(distinct_outputs):
+        for second_out in distinct_outputs[i + 1 :]:
+            if paths_refer_to_same_file(first_out, second_out):
+                logging.error("Compile output destinations (CSV, INI, scorecard) must be distinct.")
                 sys.exit(1)
 
     mapping: dict[str, str] | None = None
@@ -875,6 +890,20 @@ def compile_command(args: argparse.Namespace) -> None:
     except (OSError, ValueError) as exc:
         logging.error(f"Compilation failed: {exc}")
         sys.exit(1)
+
+    events = getattr(args, "events", None)
+    if events is not None:
+        events.extend(res.diagnostics)
+        for iss in res.validation.issues:
+            events.append(
+                {
+                    "line": iss.line,
+                    "code": iss.code,
+                    "field": iss.field,
+                    "message": iss.message,
+                    "severity": iss.severity,
+                }
+            )
 
     if scorecard_json:
         with staged_text_output(scorecard_json, encoding="utf-8") as fp:

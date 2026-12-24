@@ -317,7 +317,7 @@ class CatalogVerifyResponse(BaseModel):
     stale_inis: int
     invalid_inis: int
     passed: bool
-    issues: list[CatalogVerifyIssueItem] = []
+    issues: list[CatalogVerifyIssueItem] = Field(default_factory=list)
 
 
 class SourcesVerifyResponse(BaseModel):

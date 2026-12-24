@@ -204,9 +204,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return fallback;
     }
 
-    function triggerDownload(content, filename) {
+    function triggerDownload(content, filename, mimeType = 'text/csv;charset=utf-8;') {
         // Apollo Pillar 1 requires strict UTF-8 without BOM.
-        const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+        const blob = new Blob([content], { type: mimeType });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
@@ -377,6 +377,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (qualityScoreBadge) qualityScoreBadge.classList.add('hidden');
         if (loopbackBadge) loopbackBadge.classList.add('hidden');
         if (copyBtn) copyBtn.disabled = true;
+        if (previewFilterInput) previewFilterInput.value = '';
+        const switcher = document.getElementById('convertFileSwitcher');
+        if (switcher) switcher.classList.add('hidden');
         convertedCsvContent = null;
         convertedIniContent = null;
         const errBox = document.getElementById('convertErrorBox');
@@ -397,6 +400,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const convertForm = document.getElementById('convertForm');
     if (convertForm && convertForm.addEventListener) {
         convertForm.addEventListener('input', invalidateConversion);
+        convertForm.addEventListener('change', invalidateConversion);
     }
 
     setupDropZone(dropZone, fileInput, (file) => {
@@ -456,7 +460,7 @@ document.addEventListener('DOMContentLoaded', () => {
             formData.append('protocol', protocol);
             formData.append('category', category);
             formData.append('address_offset', offset);
-            formData.append('tag', doTag);
+            formData.append('tag', doTag ? 'true' : 'false');
             formData.append('sunspec_mode', sunspecMode);
             formData.append('sunspec_base', sunspecBase);
             formData.append('sunspec_ports', sunspecPorts);
@@ -464,11 +468,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (addressConventionEl) formData.append('address_convention', addressConventionEl.value);
             if (byteOrderEl && byteOrderEl.value) formData.append('byte_order', byteOrderEl.value);
             if (dedupPolicyEl) formData.append('deduplicate_policy', dedupPolicyEl.value);
-            if (sortRegsEl) formData.append('sort_registers', sortRegsEl.checked);
-            if (canonUnitsEl) formData.append('canonicalize_units', canonUnitsEl.checked);
-            if (extractUnitsEl) formData.append('extract_units_from_name', extractUnitsEl.checked);
-            if (emitIniEl) formData.append('emit_classic_ini', emitIniEl.checked);
-            if (verifyLoopbackEl) formData.append('verify_loopback', verifyLoopbackEl.checked);
+            if (sortRegsEl) formData.append('sort_registers', sortRegsEl.checked ? 'true' : 'false');
+            if (canonUnitsEl) formData.append('canonicalize_units', canonUnitsEl.checked ? 'true' : 'false');
+            if (extractUnitsEl) formData.append('extract_units_from_name', extractUnitsEl.checked ? 'true' : 'false');
+            if (emitIniEl) formData.append('emit_classic_ini', emitIniEl.checked ? 'true' : 'false');
+            if (verifyLoopbackEl) formData.append('verify_loopback', verifyLoopbackEl.checked ? 'true' : 'false');
 
             resetResults();
             convertBtn.disabled = true;
@@ -537,7 +541,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (downloadIniBtn && data.ini_content) {
                     convertedIniContent = data.ini_content;
                     convertedIniFilename = data.ini_filename || 'definition.ini';
-                    downloadIniBtn.disabled = false;
+                    downloadIniBtn.disabled = data.is_valid !== true;
                     downloadIniBtn.classList.remove('hidden');
                 }
                 renderConvertPreview(data.preview || []);
@@ -549,6 +553,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     csv_content: data.csv_content,
                     preview: data.preview,
                     register_count: data.register_count,
+                    is_valid: data.is_valid === true,
+                    has_native_extras: true,
                     label: 'Modbus Native'
                 }];
                 if (data.sunspec_files && data.sunspec_files.length) {
@@ -558,6 +564,8 @@ document.addEventListener('DOMContentLoaded', () => {
                             csv_content: sf.csv_content,
                             preview: sf.preview,
                             register_count: sf.register_count,
+                            is_valid: sf.is_valid !== false,
+                            has_native_extras: false,
                             label: `SunSpec ${sf.profile} (${sf.topology})`
                         });
                     });
@@ -579,6 +587,17 @@ document.addEventListener('DOMContentLoaded', () => {
                                 convertedCsvContent = fileObj.csv_content;
                                 convertedFilename = fileObj.filename;
                                 registerBadge.textContent = `${fileObj.register_count} registers`;
+                                validBadge.textContent = fileObj.is_valid ? 'Valid' : 'Invalid';
+                                validBadge.classList.toggle('badge-success', fileObj.is_valid);
+                                validBadge.classList.toggle('badge-error', !fileObj.is_valid);
+                                downloadBtn.disabled = !fileObj.is_valid;
+                                if (copyBtn) copyBtn.disabled = !fileObj.is_valid;
+                                if (downloadIniBtn) {
+                                    downloadIniBtn.classList.toggle('hidden', !(fileObj.has_native_extras && convertedIniContent));
+                                    downloadIniBtn.disabled = !(fileObj.has_native_extras && fileObj.is_valid && convertedIniContent);
+                                }
+                                if (qualityScoreBadge) qualityScoreBadge.classList.toggle('hidden', !(fileObj.has_native_extras && data.scorecard));
+                                if (loopbackBadge) loopbackBadge.classList.toggle('hidden', !(fileObj.has_native_extras && data.loopback));
                                 renderConvertPreview(fileObj.preview || []);
                             });
                             pillsContainer.appendChild(btn);
@@ -638,7 +657,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (downloadIniBtn && downloadIniBtn.addEventListener) {
         downloadIniBtn.addEventListener('click', () => {
             if (!convertedIniContent || downloadIniBtn.disabled) return;
-            triggerDownload(convertedIniContent, convertedIniFilename);
+            triggerDownload(convertedIniContent, convertedIniFilename, 'text/plain;charset=utf-8;');
         });
     }
 
@@ -959,7 +978,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 showToast(`Network error: ${err.message}`, 'error');
             } finally {
                 if (!signal.aborted && discoveryRunBtn) discoveryRunBtn.disabled = false;
-                if (!signal.aborted && discoveryManualFileInput) discoveryManualFileInput.value = '';
+                if (discoveryManualFileInput) discoveryManualFileInput.value = '';
             }
         });
     }
@@ -2227,7 +2246,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (signal.aborted) return;
             duplicatesLoaded = false;
             duplicatesReport = null;
-            renderDuplicates({});
             showToast(`Error scanning duplicates: ${err.message}`, 'error');
             if (dupGlobalStatusBadge) {
                 dupGlobalStatusBadge.className = 'badge badge-error';
@@ -2910,7 +2928,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 tr.addEventListener('input', ({ target }) => {
                     if (editableRegisterFields.has(target.name) && currentInspectData?.registers.includes(reg)) {
                         invalidateEditedCsv();
-                        reg[target.name] = target.value.trim();
+                        reg[target.name] = target.value;
                     }
                 });
                 const delBtn = tr.querySelector('.del-row-btn');
@@ -3252,7 +3270,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (data.success === true && data.should_generate === true && autoGenerate && Array.isArray(data.targets)) {
-            data.targets.forEach(tgt => generateSingleSunSpecTarget(tgt, signal));
+            void (async () => {
+                for (const tgt of data.targets) {
+                    if (signal?.aborted) break;
+                    await generateSingleSunSpecTarget(tgt, signal);
+                }
+            })();
         }
     }
 
