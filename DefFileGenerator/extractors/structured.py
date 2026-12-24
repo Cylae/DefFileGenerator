@@ -83,12 +83,6 @@ def extract_from_csv(
     csv_mod: Any = None,
     report_fn: Callable[[int, str, str, str], None] | None = None,
 ) -> Iterator[Iterator[dict[str, Any]]]:
-    csv_backend = csv if csv_mod is None else csv_mod
-
-    def _report(lno: int, code: str, field: str, message: str) -> None:
-        if report_fn is not None:
-            report_fn(lno, code, field, message)
-
     """
     Extracts register tables from delimited CSV or TSV files.
 
@@ -101,6 +95,11 @@ def extract_from_csv(
     Yields:
         Iterator[dict[str, Any]]: Generator yielding dictionary rows.
     """
+    csv_backend = csv if csv_mod is None else csv_mod
+
+    def _report(lno: int, code: str, field: str, message: str) -> None:
+        if report_fn is not None:
+            report_fn(lno, code, field, message)
 
     def csv_tables_generator() -> Iterator[Iterator[dict[str, Any]]]:
         def csv_table_generator() -> Iterator[dict[str, Any]]:
@@ -231,9 +230,6 @@ def extract_from_xml(
     has_defusedxml: bool | None = None,
     et_mod: Any = None,
 ) -> Iterator[Iterator[dict[str, Any]]]:
-    use_defusedxml = HAS_DEFUSEDXML if has_defusedxml is None else has_defusedxml
-    et_backend = ET if et_mod is None else et_mod
-
     """
     Extracts register tables from XML documentation using defusedxml.
 
@@ -245,6 +241,8 @@ def extract_from_xml(
     Yields:
         Iterator[dict[str, Any]]: Generator yielding dictionary rows.
     """
+    use_defusedxml = HAS_DEFUSEDXML if has_defusedxml is None else has_defusedxml
+    et_backend = ET if et_mod is None else et_mod
     if not use_defusedxml or et_backend is None:
         logging.error("defusedxml is required for secure XML parsing.")
         return iter([])

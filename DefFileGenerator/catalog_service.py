@@ -411,7 +411,10 @@ def search_catalog(
         if reg_count < min_registers:
             continue
 
-        rel_csv = csv_path.relative_to(resolved_dir).as_posix()
+        try:
+            rel_csv = csv_path.relative_to(resolved_dir).as_posix()
+        except ValueError:
+            continue
         if query_cf:
             haystack = f"{mfg} {model} {category} {csv_path.name} {rel_csv}".casefold()
             if query_cf not in haystack:
@@ -487,7 +490,10 @@ def verify_catalog(
     issues: list[CatalogVerifyIssue] = []
 
     for csv_path in csv_files:
-        rel_csv = csv_path.relative_to(resolved_dir).as_posix()
+        try:
+            rel_csv = csv_path.relative_to(resolved_dir).as_posix()
+        except ValueError:
+            continue
         csv_ok, pillar_issues = verify_file_pillars(
             csv_path,
             strict_crlf=strict_crlf,
@@ -579,7 +585,10 @@ def regenerate_catalog_inis(
     error_files: list[str] = []
 
     for csv_path in csv_files:
-        rel_csv = csv_path.relative_to(resolved_dir).as_posix()
+        try:
+            rel_csv = csv_path.relative_to(resolved_dir).as_posix()
+        except ValueError:
+            continue
         try:
             ini_path, indexed_source = _companion(csv_path)
         except (ValueError, OSError) as exc:
@@ -697,13 +706,14 @@ def verify_sources_manifest(
 
         expected_sha = str(entry.get("sha256", "")).strip().lower()
         expected_size = entry.get("size_bytes")
-        actual_bytes = target.read_bytes()
-        actual_sha = hashlib.sha256(actual_bytes).hexdigest().lower()
+        with target.open("rb") as fp:
+            actual_sha = hashlib.file_digest(fp, "sha256").hexdigest().lower()
+        actual_size = target.stat().st_size
         if expected_sha and actual_sha != expected_sha:
             hash_mismatches.append(f"{raw_rel}: sha256 {actual_sha[:12]} != {expected_sha[:12]}")
             continue
-        if isinstance(expected_size, int) and len(actual_bytes) != expected_size:
-            hash_mismatches.append(f"{raw_rel}: size {len(actual_bytes)} != {expected_size}")
+        if isinstance(expected_size, int) and actual_size != expected_size:
+            hash_mismatches.append(f"{raw_rel}: size {actual_size} != {expected_size}")
             continue
 
         if known_defs is not None:
@@ -730,7 +740,7 @@ def verify_sources_manifest(
     viewer_asset_dirs = {"images", "scripts", "licence"}
     unindexed_files: list[str] = []
     for disk_file in sorted(resolved_sources.rglob("*")):
-        if not disk_file.is_file():
+        if not disk_file.is_file() or not disk_file.resolve().is_relative_to(resolved_sources):
             continue
         rel_parts = disk_file.relative_to(resolved_sources).parts
         if len(rel_parts) <= 1:

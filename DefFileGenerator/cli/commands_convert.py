@@ -91,7 +91,7 @@ def _perform_extraction(args: argparse.Namespace) -> Iterator[dict[str, Any]]:
     pages = getattr(args, "pages", None)
     sheet = getattr(args, "sheet", None)
 
-    if ext in (".xlsx", ".xlsm", ".xltx", ".xltm"):
+    if ext in (".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"):
         raw_data = extractor.extract_from_excel(input_file, sheet)
     elif ext == ".pdf":
         raw_data = extractor.extract_from_pdf(input_file, pages)
@@ -257,13 +257,13 @@ def generate_command(
     *,
     run_generator_fn: Callable[..., Any] | None = None,
 ) -> None:
-    gen_fn = run_generator if run_generator_fn is None else run_generator_fn
     """
     Subcommand handler for 'generate': converts an intermediate register CSV into Webdyn format.
 
     Args:
         args: Parsed command line arguments.
     """
+    gen_fn = run_generator if run_generator_fn is None else run_generator_fn
     template = getattr(args, "template", False)
     template_mode = getattr(args, "template_mode", "input")
     m_name = getattr(args, "manufacturer", None)
@@ -325,14 +325,14 @@ def run_command(
     run_generator_fn: Callable[..., Any] | None = None,
     infer_metadata_fn: Callable[[str | Path], tuple[str, str, str]] | None = None,
 ) -> None:
-    extract_fn = _perform_extraction if perform_extraction_fn is None else perform_extraction_fn
-    gen_fn = run_generator if run_generator_fn is None else run_generator_fn
     """
     Subcommand handler for 'run': executes end-to-end extraction, generation, and validation.
 
     Args:
         args: Parsed command line arguments.
     """
+    extract_fn = _perform_extraction if perform_extraction_fn is None else perform_extraction_fn
+    gen_fn = run_generator if run_generator_fn is None else run_generator_fn
     template = getattr(args, "template", False)
     m_name = getattr(args, "manufacturer", None)
     m_model = getattr(args, "model", None)
@@ -423,14 +423,14 @@ def _convert_single_doc(
     run_generator_fn: Callable[..., Any] | None = None,
     infer_metadata_fn: Callable[[str | Path], tuple[str, str, str]] | None = None,
 ) -> tuple[bool, str, str | None, str]:
-    gen_fn = run_generator if run_generator_fn is None else run_generator_fn
-    infer_fn = infer_metadata_from_filename if infer_metadata_fn is None else infer_metadata_fn
     """
     Process a single document within the batch conversion pipeline.
 
     Returns:
         tuple of (success, doc_name, output_filepath_or_none, detail_message)
     """
+    gen_fn = run_generator if run_generator_fn is None else run_generator_fn
+    infer_fn = infer_metadata_from_filename if infer_metadata_fn is None else infer_metadata_fn
     ext = doc.suffix.lower()
     mfg_inferred, model_inferred, cat_inferred = infer_fn(doc)
     mfg = mfg_override or mfg_inferred
@@ -452,7 +452,7 @@ def _convert_single_doc(
     generator = Generator()
 
     try:
-        if ext in (".xlsx", ".xlsm", ".xltx", ".xltm"):
+        if ext in (".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"):
             raw_data = extractor.extract_from_excel(str(doc))
         elif ext == ".pdf":
             raw_data = extractor.extract_from_pdf(str(doc))
@@ -618,8 +618,8 @@ def _batch_destinations(
     *,
     infer_metadata_fn: Callable[[str | Path], tuple[str, str, str]] | None = None,
 ) -> OutputPaths:
-    infer_fn = infer_metadata_from_filename if infer_metadata_fn is None else infer_metadata_fn
     """Preflight both batch entry points before any worker can publish."""
+    infer_fn = infer_metadata_from_filename if infer_metadata_fn is None else infer_metadata_fn
     paths = OutputPaths(files)
     paths.reserve(report)
     paths.reserve(version_ledger_path(output_dir / "definition.csv"))

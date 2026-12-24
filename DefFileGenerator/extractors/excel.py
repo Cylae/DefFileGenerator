@@ -339,7 +339,9 @@ def iter_excel_sheets(
                     local_raw: Any = None
                     try:
                         if wb_raw is None and openpyxl is not None:
-                            loaded = openpyxl.load_workbook(io.BytesIO(file_data), data_only=False)
+                            loaded = openpyxl.load_workbook(
+                                io.BytesIO(file_data), read_only=True, data_only=False
+                            )
                             if wb_closed:
                                 local_raw = loaded
                             else:

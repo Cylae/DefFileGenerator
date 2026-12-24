@@ -44,13 +44,13 @@ def _run_cli(
     *,
     handlers: dict[str, Callable[[argparse.Namespace], None]] | None = None,
 ) -> None:
-    _h = handlers or {}
     """
     Parses CLI arguments and dispatches to the corresponding command handler.
 
     Args:
         argv: List of command line arguments (defaults to sys.argv[1:]).
     """
+    _h = handlers or {}
     if argv is None:
         argv = sys.argv[1:]
     else:
@@ -635,6 +635,7 @@ def _run_cli(
             logging.warning("--pages is only applicable for PDF files. Ignoring.")
         if getattr(args, "sheet", None) and ext not in (
             ".xlsx",
+            ".xls",
             ".xlsm",
             ".xltx",
             ".xltm",
@@ -684,18 +685,31 @@ def _run_cli(
             raise ValueError("Diagnostics destination already exists")
         args.events = []
         success = False
+        failure: BaseException | None = None
+        exit_zero: SystemExit | None = None
         with staged_text_output(args.diagnostics) as stream:
             try:
                 handler(args)
                 success = True
-            except (Exception, SystemExit) as exc:
+            except SystemExit as exc:
+                if exc.code in (0, None):
+                    success = True
+                    exit_zero = exc
+                else:
+                    args.events.append(
+                        dict(code="COMMAND_FAILED", message=str(exc), line=0, field="command")
+                    )
+                    failure = exc
+            except Exception as exc:
                 args.events.append(
                     dict(code="COMMAND_FAILED", message=str(exc), line=0, field="command")
                 )
                 failure = exc
             json.dump(dict(success=success, events=args.events), stream, indent=2, allow_nan=False)
-        if not success:
+        if not success and failure is not None:
             raise failure
+        if exit_zero is not None:
+            raise exit_zero
     elif args.command == "report":
         _h.get("report_command", report_command)(args)
     elif args.command == "tag":

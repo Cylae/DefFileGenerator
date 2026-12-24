@@ -245,7 +245,7 @@ def normalize_address_val(addr_part: Any) -> str:
         return ""
     if not s:
         return ""
-    if s.isdigit() and (s == "0" or not s.startswith("0")):
+    if s.isascii() and s.isdigit() and (s == "0" or not s.startswith("0")):
         return s
     return _normalize_address_cached(s)
 

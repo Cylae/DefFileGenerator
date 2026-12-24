@@ -164,7 +164,8 @@ def _suppress_thread_logs() -> AbcGenerator[None, None, None]:
 
 def _handle_remove_readonly(func: Callable[[str], Any], path: str, exc: BaseException) -> None:
     if isinstance(exc, PermissionError):
-        os.chmod(path, stat.S_IWRITE)
+        if not Path(path).is_symlink():
+            os.chmod(path, stat.S_IWRITE)
         func(path)
         return
     raise exc
@@ -468,7 +469,7 @@ def _occupied_bitmasks(fc: str, addr_str: str, dtype: str) -> dict[tuple[str, in
         base_i = _parse_addr_int(base_s)
         if base_i is None:
             return {}
-        if dtype.upper() in ("STRING", "STR", "RAW"):
+        if dtype.upper() in ("STRING", "STR", "RAW") or dtype.upper().startswith("STR"):
             try:
                 word_cnt = max(1, (max(1, int(extra_s)) + 1) // 2)
             except ValueError:
@@ -719,7 +720,8 @@ def consolidate_range_csvs(
         for old_ini in list(wsun_dir.glob("*.ini")):
             if old_ini.resolve() != out_ini.resolve() and not old_ini.name.startswith("REF_"):
                 try:
-                    os.chmod(old_ini, stat.S_IWRITE)
+                    if not old_ini.is_symlink():
+                        os.chmod(old_ini, stat.S_IWRITE)
                     old_ini.unlink()
                 except OSError:
                     pass
@@ -728,7 +730,8 @@ def consolidate_range_csvs(
     for old_csv in list(wpm_dir.glob("*.csv")):
         if old_csv.resolve() != out_csv.resolve():
             try:
-                os.chmod(old_csv, stat.S_IWRITE)
+                if not old_csv.is_symlink():
+                    os.chmod(old_csv, stat.S_IWRITE)
                 old_csv.unlink()
             except OSError:
                 pass
@@ -917,7 +920,8 @@ def consolidate_directory(
             continue
         if ini_old.parent.name != "WebdynSun":
             try:
-                os.chmod(ini_old, stat.S_IWRITE)
+                if not ini_old.is_symlink():
+                    os.chmod(ini_old, stat.S_IWRITE)
                 ini_old.unlink()
             except OSError:
                 pass
@@ -928,7 +932,8 @@ def consolidate_directory(
                 wpm_dir.is_dir() and (wpm_dir / ini_old.with_suffix(".csv").name).is_file()
             ):
                 try:
-                    os.chmod(ini_old, stat.S_IWRITE)
+                    if not ini_old.is_symlink():
+                        os.chmod(ini_old, stat.S_IWRITE)
                     ini_old.unlink()
                 except OSError:
                     pass

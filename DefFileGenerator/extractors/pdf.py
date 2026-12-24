@@ -42,9 +42,6 @@ def extract_from_pdf(
     has_pdfplumber: bool | None = None,
     pdfplumber_mod: Any = None,
 ) -> Iterator[Iterator[dict[str, Any]]]:
-    use_pdfplumber = HAS_PDFPLUMBER if has_pdfplumber is None else has_pdfplumber
-    pdf_mod = pdfplumber if pdfplumber_mod is None else pdfplumber_mod
-
     """
     Extracts register tables from a PDF document.
 
@@ -61,6 +58,8 @@ def extract_from_pdf(
     Yields:
         Iterator[dict[str, Any]]: Generator yielding dictionary rows for each table.
     """
+    use_pdfplumber = HAS_PDFPLUMBER if has_pdfplumber is None else has_pdfplumber
+    pdf_mod = pdfplumber if pdfplumber_mod is None else pdfplumber_mod
     plumber = pdf_mod
     if not use_pdfplumber or plumber is None:
         logging.error("pdfplumber is required for PDF extraction.")

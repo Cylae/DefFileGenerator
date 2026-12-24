@@ -175,7 +175,9 @@ _EXACT_REG_COUNTS: dict[str, int] = {
     "IPV6": 8,
 }
 
-_VALID_SPECIAL_TYPES: frozenset[str] = frozenset({"STRING", "BITS", "IP", "IPV6", "MAC", "RAW"})
+_VALID_SPECIAL_TYPES: frozenset[str] = frozenset(
+    {"STRING", "STRING_W", "STRING_B", "STRING_WB", "BITS", "IP", "IPV6", "MAC", "RAW"}
+)
 _COMMON_VALID_NUMERIC: frozenset[str] = frozenset(
     {"U8", "U16", "U32", "U64", "I8", "I16", "I32", "I64", "F32", "F64"}
 )
@@ -327,7 +329,7 @@ def _normalize_address_cached(s: str) -> str:
     if s.endswith(".") and not s.endswith(".."):
         s = s.rstrip(".")
 
-    if s.isdigit() and (not s.startswith("0") or s == "0"):
+    if s.isascii() and s.isdigit() and (not s.startswith("0") or s == "0"):
         return s
 
     addr_part = _ADDR_GROUPING_COMMA_RE.sub("", s)

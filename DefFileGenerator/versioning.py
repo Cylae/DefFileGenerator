@@ -263,6 +263,14 @@ def write_range_sources_readme(
     manifest: dict[str, Any] | None = None,
 ) -> Path:
     """Writes/updates `<range_dir>/sources/README.md` with Source-to-Definition and File Versioning tables."""
+    with _get_range_lock(range_dir):
+        return _write_range_sources_readme_locked(range_dir, manifest)
+
+
+def _write_range_sources_readme_locked(
+    range_dir: Path,
+    manifest: dict[str, Any] | None = None,
+) -> Path:
     mfg = range_dir.parent.name
     rng = range_dir.name
     sources_dir = range_dir / "sources"
@@ -433,6 +441,7 @@ def generate_catalog_readme(
         "`WebdynSun/` (`.ini`), and `VERSIONS.json` (deduplicated vendor source documents live in `sources/`)."
     )
 
+    resolved_root = root_dir.resolve()
     csv_files: list[Path] = []
     ini_files: list[Path] = []
     for dirpath, dirnames, filenames in os.walk(root_dir):
@@ -441,11 +450,15 @@ def generate_catalog_readme(
         if cur.name == "WebdynSunPM":
             for fn in sorted(filenames):
                 if fn.lower().endswith(".csv"):
-                    csv_files.append(cur / fn)
+                    cand = cur / fn
+                    if cand.resolve().is_relative_to(resolved_root):
+                        csv_files.append(cand)
         elif cur.name == "WebdynSun":
             for fn in sorted(filenames):
                 if fn.lower().endswith(".ini"):
-                    ini_files.append(cur / fn)
+                    cand = cur / fn
+                    if cand.resolve().is_relative_to(resolved_root):
+                        ini_files.append(cand)
     csv_files.sort()
     ini_files.sort()
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import unicodedata
 from collections import Counter, defaultdict
@@ -240,18 +241,6 @@ def is_canonical_sunpm_tag(tag: str) -> bool:
         return False
     if tag in SUNPM_CANONICAL_TAGS:
         return True
-    if tag in (
-        "U_AC_L1",
-        "U_AC_L2",
-        "U_AC_L3",
-        "I_AC_L1",
-        "I_AC_L2",
-        "I_AC_L3",
-        "P_AC_L1",
-        "P_AC_L2",
-        "P_AC_L3",
-    ):
-        return True
     if tag.startswith("ALARM_") and tag[6:].isdigit():
         return True
     if tag.startswith("STATE_") and tag[6:].isdigit():
@@ -483,7 +472,10 @@ class DatasetKnowledge:
 
 
 DEFAULT_DATASET_PATH = Path(__file__).resolve().parent.parent / "dataset_knowledge.json"
-DEFAULT_EQUIPEMENTIERS_DIR = r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers"
+DEFAULT_EQUIPEMENTIERS_DIR = os.environ.get(
+    "EQUIPEMENTIERS_DIR",
+    r"\\WDN-FILES.WEBDYN.COM\Support\Equipementiers",
+)
 
 
 def load_dataset_knowledge(path: str | Path | None = None) -> DatasetKnowledge | None:

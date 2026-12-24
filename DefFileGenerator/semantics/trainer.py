@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import logging
 import os
 from collections.abc import Callable
 from pathlib import Path
@@ -19,6 +20,7 @@ from .tags import (
     normalize_tag_to_sunpm,
 )
 
+logger = logging.getLogger(__name__)
 ACTIVE_KNOWLEDGE: DatasetKnowledge | None = None
 
 
@@ -52,7 +54,8 @@ def _mine_csv_directory(
                     knowledge.learn_entry(
                         name=name, tag=norm_tag, dtype=dtype, unit=unit, action=action
                     )
-        except Exception:
+        except Exception as exc:
+            logger.debug("Skipping unreadable CSV %s during mining: %s", p, exc)
             continue
 
 
@@ -100,10 +103,11 @@ def _mine_excel_directory(
                 if excel_regs > 0:
                     knowledge.total_definitions_mined += 1
                     knowledge.total_registers_mined += excel_regs
-            except Exception:
+            except Exception as exc:
+                logger.debug("Skipping unreadable Excel %s during mining: %s", ep, exc)
                 continue
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("Excel mining aborted for %s: %s", d_path, exc)
 
 
 def _mine_ini_directory(
@@ -159,7 +163,8 @@ def _mine_ini_directory(
             if ini_regs > 0:
                 knowledge.total_definitions_mined += 1
                 knowledge.total_registers_mined += ini_regs
-        except Exception:
+        except Exception as exc:
+            logger.debug("Skipping unreadable INI %s during mining: %s", ip, exc)
             continue
 
 
@@ -204,10 +209,11 @@ def _mine_xml_directory(
                 if xml_regs > 0:
                     knowledge.total_definitions_mined += 1
                     knowledge.total_registers_mined += xml_regs
-            except Exception:
+            except Exception as exc:
+                logger.debug("Skipping unreadable XML %s during mining: %s", xp, exc)
                 continue
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("XML mining aborted for %s: %s", d_path, exc)
 
 
 def train_knowledge_from_definitions(

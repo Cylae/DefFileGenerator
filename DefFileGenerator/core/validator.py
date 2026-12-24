@@ -10,7 +10,13 @@ import os
 from collections.abc import Callable
 from typing import IO, Any
 
-from .models import ALLOWED_ACTIONS, MODBUS_VALID_INFO1, ValidationIssue, ValidationReport
+from .models import (
+    ALLOWED_ACTIONS,
+    MAX_DOCUMENT_INPUT_BYTES,
+    MODBUS_VALID_INFO1,
+    ValidationIssue,
+    ValidationReport,
+)
 from .sanitization import parse_numeric, valid_definition_header
 from .types_and_addresses import (
     check_address_overlap,
@@ -408,7 +414,18 @@ def _detect_csv_encoding(filepath: str, strict: bool) -> tuple[str | None, Valid
             return "utf-8-sig", None
         if strict:
             return "utf-8", None
-        raw_data = header_bytes + f.read()
+        remaining_budget = max(0, MAX_DOCUMENT_INPUT_BYTES - len(header_bytes))
+        tail_bytes = f.read(remaining_budget + 1)
+        raw_data = header_bytes + tail_bytes
+        if len(raw_data) > MAX_DOCUMENT_INPUT_BYTES:
+            msg = f"Input file exceeds maximum size of {MAX_DOCUMENT_INPUT_BYTES} bytes: {filepath}"
+            logging.error(msg)
+            return None, ValidationReport(
+                is_valid=False,
+                register_count=0,
+                issues=[ValidationIssue(0, "ERROR", "IO_ERROR", "file", msg)],
+                stats={"errors": 1, "warnings": 0, "types": {}, "registers": 0},
+            )
         for cand in ("utf-8", "utf-8-sig", "windows-1252"):
             try:
                 raw_data.decode(cand)

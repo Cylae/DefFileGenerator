@@ -115,10 +115,10 @@ def _parse_sunpm_address(raw_addr: str, dtype: str = "") -> tuple[int, int | Non
 
 def _word_count_for_type(dtype: str, bit_width: int | None) -> int:
     base = dtype.split("_", 1)[0].upper()
-    if base in _TYPE_WORDS:
-        return _TYPE_WORDS[base]
     if base == "BITS":
         return 1 if bit_width is None or bit_width <= 16 else 2
+    if base in _TYPE_WORDS:
+        return _TYPE_WORDS[base]
     raise ValueError(f"Unsupported simulated register type: {dtype}")
 
 

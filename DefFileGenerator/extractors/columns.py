@@ -674,11 +674,12 @@ def normalize_scaling(
     line: int,
     report_fn: Callable[[int, str, str, str], None] | None = None,
 ) -> None:
+    """Validate raw scaling inputs before resolving multiplier and divisor precedence."""
+
     def _report(lno: int, code: str, field: str, message: str) -> None:
         if report_fn is not None:
             report_fn(lno, code, field, message)
 
-    """Validate raw scaling inputs before resolving multiplier and divisor precedence."""
     if str(row.get("Gain", "")).strip().casefold() == "n/a":
         _report(line, "NOT_APPLICABLE", "Gain", "No gain specified for this register")
         row["Gain"] = ""

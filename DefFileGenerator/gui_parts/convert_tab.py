@@ -737,7 +737,7 @@ class ConvertTabMixin:
             if paths_refer_to_same_file(input_path, output_path):
                 raise ValueError("The output file must differ from the source document.")
             logger.info("Starting extraction from: %s (sheet=%s)", input_path, sheet_name)
-            if ext in [".xlsx", ".xlsm", ".xltx", ".xltm"]:
+            if ext in [".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"]:
                 raw_data = extractor.extract_from_excel(input_path, sheet_name=sheet_name)
             elif ext == ".pdf":
                 raw_data = extractor.extract_from_pdf(input_path)

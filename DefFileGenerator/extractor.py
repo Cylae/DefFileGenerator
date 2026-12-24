@@ -365,7 +365,7 @@ def main() -> None:
     ext = os.path.splitext(args.input_file)[1].lower()
     pages = args.pages
 
-    if ext in (".xlsx", ".xlsm", ".xltx", ".xltm"):
+    if ext in (".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"):
         raw = extractor.extract_from_excel(args.input_file, args.sheet)
     elif ext == ".pdf":
         raw = extractor.extract_from_pdf(args.input_file, pages)

@@ -83,10 +83,12 @@ class _BoundedZipStream:
         stream: Any,
         member_limit: int,
         total_remaining: int,
+        archive_limit: int | None = None,
     ) -> None:
         self._stream = stream
         self._member_limit = member_limit
         self._total_remaining = total_remaining
+        self._archive_limit = total_remaining if archive_limit is None else archive_limit
         self.bytes_read = 0
 
     def read(self, size: int = -1) -> bytes:
@@ -102,12 +104,12 @@ class _BoundedZipStream:
         if self.bytes_read > self._member_limit:
             raise ExtractionError(
                 "Excel workbook exceeds the maximum expanded archive member size "
-                f"of {MAX_EXCEL_ARCHIVE_MEMBER_BYTES} bytes."
+                f"of {self._member_limit} bytes."
             )
         if self.bytes_read > self._total_remaining:
             raise ExtractionError(
                 "Excel workbook exceeds the maximum expanded archive size "
-                f"of {MAX_EXCEL_ARCHIVE_BYTES} bytes."
+                f"of {self._archive_limit} bytes."
             )
         return chunk
 
@@ -149,8 +151,10 @@ def _check_excel_archive(
                     raw_member,
                     member_limit,
                     archive_limit - total_decompressed,
+                    archive_limit=archive_limit,
                 )
-                if member.filename.startswith("xl/worksheets/") and member.filename.endswith(
+                norm_member_name = member.filename.replace("\\", "/").lstrip("/").lower()
+                if norm_member_name.startswith("xl/worksheets/") and norm_member_name.endswith(
                     ".xml"
                 ):
                     _check_merged_ranges(

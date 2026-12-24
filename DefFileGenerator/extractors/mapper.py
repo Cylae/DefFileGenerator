@@ -39,10 +39,6 @@ def map_and_clean(
     fuzzy_score_fn: Callable[[str, Iterable[str]], float] | None = None,
     normalize_scaling_fn: Callable[[dict[str, Any], int], None] | None = None,
 ) -> Iterator[dict[str, Any]]:
-    def _report(lno: int, code: str, field: str, message: str) -> None:
-        if report_fn is not None:
-            report_fn(lno, code, field, message)
-
     """
     Resolves table column roles and transforms extracted raw dictionaries into
     standard intermediate register dictionaries.
@@ -67,6 +63,11 @@ def map_and_clean(
     Yields:
         dict[str, Any]: Normalized register dictionary ready for definition generation.
     """
+
+    def _report(lno: int, code: str, field: str, message: str) -> None:
+        if report_fn is not None:
+            report_fn(lno, code, field, message)
+
     if type(address_offset) is not int or abs(address_offset) > 65535:
         raise ExtractionError("Invalid address offset")
     if not tables:
@@ -433,7 +434,7 @@ def map_and_clean(
             if clean_num.endswith(".0"):
                 clean_num = clean_num[:-2]
                 compact_addr = compact_addr[:-2]
-            if clean_num.isdigit() or (
+            if (clean_num.isascii() and clean_num.isdigit()) or (
                 clean_num.lower().startswith("0x") and clean_num[2:].isalnum()
             ):
                 addr_val = compact_addr
@@ -441,7 +442,7 @@ def map_and_clean(
             # Filter out banner/text sentences mistakenly mapped to Address
             if (
                 not (
-                    clean_num.isdigit()
+                    (clean_num.isascii() and clean_num.isdigit())
                     or (
                         clean_num.lower().startswith("0x")
                         and all(c in "0123456789abcdefABCDEF" for c in clean_num[2:])
@@ -452,7 +453,7 @@ def map_and_clean(
                     )
                     or (
                         any(sep in clean_num for sep in ("_", "-", "~", "\u2013", "\u2014"))
-                        and any(c.isdigit() for c in clean_num)
+                        and any(c.isascii() and c.isdigit() for c in clean_num)
                         and len(clean_num) < 25
                     )
                 )
@@ -463,7 +464,7 @@ def map_and_clean(
             sbit = str(r.get(col_map.get("StartBit", ""), "")).strip()
             slen = str(r.get(col_map.get("Length", ""), "")).strip()
             compact_slen = RE_CLEAN_WHITESPACE.sub("", slen)
-            if compact_slen.isdigit():
+            if compact_slen.isascii() and compact_slen.isdigit():
                 slen = compact_slen
 
             raw_type = new_row.get("Type", "U16")

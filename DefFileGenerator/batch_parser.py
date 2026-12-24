@@ -20,7 +20,7 @@ from DefFileGenerator.extractor import is_delimited_text
 from DefFileGenerator.report_generator import generate_directory_technical_report
 
 ALLOWED_EXTENSIONS: frozenset[str] = frozenset(
-    {".pdf", ".xlsx", ".xlsm", ".xltx", ".xltm", ".csv", ".tsv", ".txt", ".xml", ".json"}
+    {".pdf", ".xlsx", ".xls", ".xlsm", ".xltx", ".xltm", ".csv", ".tsv", ".txt", ".xml", ".json"}
 )
 
 # Optional hook for tests/callers to override the lazy DefFileGenerator.main import.

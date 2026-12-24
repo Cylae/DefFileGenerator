@@ -596,7 +596,7 @@ def _inspect_excel_sheets(file_path: str) -> list[str]:
     if not use_opx or opx is None or not os.path.exists(file_path):
         return []
     ext = os.path.splitext(file_path)[1].lower()
-    if ext not in (".xlsx", ".xlsm", ".xltx", ".xltm"):
+    if ext not in (".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"):
         return []
     wb = None
     try:
