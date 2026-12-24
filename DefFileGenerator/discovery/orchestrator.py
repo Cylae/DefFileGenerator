@@ -13,7 +13,7 @@ import posixpath
 from functools import partial
 from urllib.parse import unquote, urlparse
 
-from anyio import to_thread
+from anyio import fail_after, to_thread
 from pydantic import BaseModel
 
 from DefFileGenerator.discovery.definition_exporter import DefinitionExporter
@@ -36,6 +36,7 @@ from DefFileGenerator.discovery.semantic_validator import SemanticValidator
 from DefFileGenerator.discovery.source_discovery import SourceDiscovery
 
 logger = logging.getLogger(__name__)
+EXTRACTION_TIMEOUT_SEC = 60.0
 
 
 class AutonomousPipelineResult(BaseModel):
@@ -234,14 +235,29 @@ class WorkflowOrchestrator:
                     error_message=f"No authoritative documentation source found for {identity.manufacturer} {identity.exact_model}.",
                 )
             doc_candidate = sources[0]
-            fetch_result = await self.fetcher.fetch(doc_candidate)
-
-            if fetch_result.outcome != FetchOutcome.SUCCESS or not fetch_result.file_bytes:
+            last_fetch_result: FetchResult | None = None
+            saw_blocked = False
+            for candidate_source in sources:
+                attempt_result = await self.fetcher.fetch(candidate_source)
+                if attempt_result.outcome == FetchOutcome.SUCCESS and attempt_result.file_bytes:
+                    doc_candidate = candidate_source
+                    fetch_result = attempt_result
+                    break
+                doc_candidate = candidate_source
+                last_fetch_result = attempt_result
+                if attempt_result.outcome in (
+                    FetchOutcome.BLOCKED_SSRF,
+                    FetchOutcome.ACCESS_RESTRICTED,
+                ):
+                    saw_blocked = True
+            else:
                 status = (
-                    ValidationStatus.BLOCKED_ACCESS
-                    if fetch_result.outcome
-                    in (FetchOutcome.BLOCKED_SSRF, FetchOutcome.ACCESS_RESTRICTED)
-                    else ValidationStatus.NOT_FOUND
+                    ValidationStatus.BLOCKED_ACCESS if saw_blocked else ValidationStatus.NOT_FOUND
+                )
+                err_msg = (
+                    last_fetch_result.error_message
+                    if last_fetch_result is not None
+                    else "No source candidate succeeded."
                 )
                 return AutonomousPipelineResult(
                     success=False,
@@ -249,8 +265,8 @@ class WorkflowOrchestrator:
                     query=query,
                     identity=identity,
                     document=doc_candidate,
-                    fetch=fetch_result,
-                    error_message=f"Failed to retrieve document: {fetch_result.error_message}",
+                    fetch=last_fetch_result,
+                    error_message=f"Failed to retrieve document: {err_msg}",
                 )
 
         # 3. Document Extraction + Source Metadata Detection
@@ -289,7 +305,19 @@ class WorkflowOrchestrator:
                     return tables, last_doc.metadata
             return tables, None
 
-        extracted_tables, doc_metadata = await to_thread.run_sync(_extract_with_metadata)
+        try:
+            with fail_after(EXTRACTION_TIMEOUT_SEC):
+                extracted_tables, doc_metadata = await to_thread.run_sync(_extract_with_metadata)
+        except TimeoutError:
+            return AutonomousPipelineResult(
+                success=False,
+                status=ValidationStatus.FAILED_EXTRACTION,
+                query=query,
+                identity=identity,
+                document=doc_candidate,
+                fetch=fetch_result,
+                error_message=f"Document extraction exceeded {EXTRACTION_TIMEOUT_SEC}s.",
+            )
 
         if auto_identity_mode:
             stem = posixpath.splitext(posixpath.basename(extract_filename.replace("\\", "/")))[0]

@@ -2075,7 +2075,7 @@
       },
       {
         "offset": 17,
-        "symbol": "WMaxLim_SF",
+        "symbol": "WMaxLimPct_SF",
         "data_type": "sunssf",
         "register_count": 1,
         "scale_factor_point": null,

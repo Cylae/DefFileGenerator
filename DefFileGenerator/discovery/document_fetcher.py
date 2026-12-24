@@ -36,22 +36,38 @@ ALLOWED_PORTS = frozenset({80, 443, 8080, 8443})
 _DNS_LIMITER = anyio.CapacityLimiter(4)
 
 
+_CGNAT_NETWORK = ipaddress.ip_network("100.64.0.0/10")
+
+
 def is_ip_allowed(ip_str: str) -> bool:
     """
     Validates whether an IP address is a safe public routable address.
-    Rejects private networks, loopback, link-local, multicast, and cloud metadata IPs.
+    Rejects private networks, loopback, link-local, site-local, CGNAT,
+    IPv4-mapped private IPv6, multicast, and cloud metadata IPs.
     """
+    if "%" in ip_str:
+        return False
     try:
         ip = ipaddress.ip_address(ip_str)
-        return (
-            ip.is_global
-            and not ip.is_private
-            and not ip.is_multicast
-            and not ip.is_reserved
-            and "%" not in ip_str
-        )
     except ValueError:
         return False
+    if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped is not None:
+        ip = ip.ipv4_mapped
+    if (
+        not ip.is_global
+        or ip.is_private
+        or ip.is_loopback
+        or ip.is_link_local
+        or ip.is_multicast
+        or ip.is_reserved
+        or ip.is_unspecified
+    ):
+        return False
+    if isinstance(ip, ipaddress.IPv6Address) and ip.is_site_local:
+        return False
+    if isinstance(ip, ipaddress.IPv4Address) and ip in _CGNAT_NETWORK:
+        return False
+    return True
 
 
 def validate_target_url(url: str) -> tuple[bool, str, list[str]]:

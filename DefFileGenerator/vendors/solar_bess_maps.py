@@ -11,6 +11,7 @@ Covers primary manufacturer documentation archived in ``sources/``:
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import re
 from pathlib import Path
@@ -21,6 +22,7 @@ import openpyxl
 import pdfplumber
 
 from DefFileGenerator.def_gen import CSVHeaderConfig, Generator
+from DefFileGenerator.extractor import _check_excel_archive, _read_excel_data
 from DefFileGenerator.io_utils import staged_bytes_output, staged_text_output
 from DefFileGenerator.versioning import update_range_versions
 from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini
@@ -422,7 +424,9 @@ _SMA_FORMAT_SCALE: dict[str, float] = {
 
 def _parse_sma_xlsx_sheet(xlsx_path: Path, sheet_name: str) -> tuple[SolarPoint, ...]:
     points: list[SolarPoint] = []
-    wb = openpyxl.load_workbook(xlsx_path, read_only=True, data_only=True)
+    raw_bytes = _read_excel_data(str(xlsx_path))
+    _check_excel_archive(raw_bytes)
+    wb = openpyxl.load_workbook(io.BytesIO(raw_bytes), read_only=True, data_only=True)
     try:
         ws = wb[sheet_name]
         for row in ws.iter_rows(min_row=3, values_only=True):

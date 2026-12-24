@@ -402,8 +402,7 @@ class DocumentExtractor:
             for sheet_name in sheet_names:
                 ws = wb[sheet_name]
                 if ws.max_row and ws.max_column:
-                    effective_cols = min(int(ws.max_column), max_cols)
-                    if int(ws.max_row) * effective_cols > MAX_EXCEL_SHEET_CELLS:
+                    if int(ws.max_row) * int(ws.max_column) > MAX_EXCEL_SHEET_CELLS:
                         logger.warning(
                             "Skipping oversized worksheet '%s' (%s rows x %s cols)",
                             sheet_name,
@@ -413,21 +412,25 @@ class DocumentExtractor:
                         continue
                 effective_max_row = min(int(ws.max_row), max_rows) if ws.max_row else max_rows
                 effective_max_col = min(int(ws.max_column), max_cols) if ws.max_column else max_cols
-                rows = list(
-                    ws.iter_rows(
-                        max_row=effective_max_row,
-                        max_col=effective_max_col,
-                        values_only=True,
-                    )
-                )
-                total_cells += sum(len(r) for r in rows)
-                if total_cells > MAX_EXCEL_SHEET_CELLS:
-                    logger.warning(
-                        "Truncating Excel extraction after reaching %d cell ceiling.",
-                        MAX_EXCEL_SHEET_CELLS,
-                    )
-                    break
+                rows: list[tuple[Any, ...]] = []
+                cell_limit_hit = False
+                for row in ws.iter_rows(
+                    max_row=effective_max_row,
+                    max_col=effective_max_col,
+                    values_only=True,
+                ):
+                    total_cells += len(row)
+                    if total_cells > MAX_EXCEL_SHEET_CELLS:
+                        logger.warning(
+                            "Truncating Excel extraction after reaching %d cell ceiling.",
+                            MAX_EXCEL_SHEET_CELLS,
+                        )
+                        cell_limit_hit = True
+                        break
+                    rows.append(row)
                 if not rows or len(rows) < 2:
+                    if cell_limit_hit:
+                        break
                     continue
 
                 str_rows = [[str(c).strip() if c is not None else "" for c in row] for row in rows]
@@ -450,6 +453,8 @@ class DocumentExtractor:
                             confidence=1.0,
                         )
                     )
+                if cell_limit_hit:
+                    break
         except Exception as e:
             logger.warning("XLSX extraction failed: %s", e)
         finally:
@@ -463,6 +468,9 @@ class DocumentExtractor:
 
     def _extract_csv(self, csv_bytes: bytes) -> list[ExtractedTable]:
         tables: list[ExtractedTable] = []
+        if len(csv_bytes) > 10 * 1024 * 1024:
+            logger.warning("CSV document exceeds 10 MiB extraction limit")
+            return tables
         try:
             text = csv_bytes.decode("utf-8-sig", errors="replace")
             sample = text[:4096]
@@ -539,7 +547,7 @@ class DocumentExtractor:
         try:
             import defusedxml.ElementTree as DefusedET
 
-            root = DefusedET.fromstring(xml_bytes)
+            root = DefusedET.fromstring(xml_bytes, forbid_dtd=True)
             candidates: list[dict[str, str]] = []
             for elem in root.iter():
                 children = list(elem)

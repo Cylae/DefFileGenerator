@@ -38,10 +38,13 @@ TYPE_MAPPING: dict[str, str] = {
     "uint16": "U16",
     "int16": "I16",
     "uint32": "U32",
+    "acc32": "U32",
     "int32": "I32",
     "uint64": "U64",
+    "acc64": "U64",
     "int64": "I64",
     "float32": "F32",
+    "float64": "F64",
     "sunssf": "I16",
     "enum16": "U16",
     "bitfield16": "U16",
@@ -110,7 +113,9 @@ class SunSpecDefinitionGenerator:
             and paths_refer_to_same_file(str(pics_doc.file_path), str(out_file))
         ):
             raise ValueError("SunSpec destination is a link or aliases the source document")
-        check_filename = target.output_filename is None
+        check_filename = (
+            not target.output_filename or target.output_filename == target.get_default_filename()
+        )
 
         def skipped() -> SunSpecGenerationResult:
             logger.info(f"Skipping existing SunSpec definition: {out_file.name}")
@@ -293,8 +298,9 @@ class SunSpecDefinitionGenerator:
                 desc_suffix = ""
 
                 if pt.scale_factor_point:
-                    if pt.scale_factor_point in model_fixed_sf:
-                        sf_val = model_fixed_sf[pt.scale_factor_point]
+                    fixed_sf_val = model_fixed_sf.get(pt.scale_factor_point)
+                    if fixed_sf_val is not None and fixed_sf_val != -32768:
+                        sf_val = fixed_sf_val
                         # The serialized multiplier must stay finite and nonzero
                         # when read as binary64, even for subnormal powers of ten.
                         if (

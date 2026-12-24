@@ -20,6 +20,7 @@ from typing import Any
 import openpyxl
 
 from DefFileGenerator.def_gen import Generator
+from DefFileGenerator.extractor import _check_excel_archive
 from DefFileGenerator.vendors._base import BaseProductionVendorEngine, ModbusRegisterDef
 
 _GX = {
@@ -61,6 +62,7 @@ def _workbook_rows(path: Path, expected: str, sheet: str) -> list[tuple[Any, ...
         raw = stream.read(1024 * 1024)
         if stream.read(1) or hashlib.sha256(raw).hexdigest() != expected:
             raise ValueError(f"Unreviewed Victron register list: {path.name}")
+    _check_excel_archive(raw)
     workbook = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
     try:
         return list(

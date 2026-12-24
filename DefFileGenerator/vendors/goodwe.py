@@ -34,6 +34,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.io_utils import atomic_copy_file, staged_text_output
 from DefFileGenerator.production_governor import verify_file_pillars
 
@@ -47,7 +48,19 @@ def write_goodwe_csv(
 ) -> None:
     """Writes a certified WebdynSunPM CSV file with strict 5-pillar adherence."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    header = ["Modbus", category, manufacturer, model, "", "", "", "", "", "", ""]
+    header = [
+        "Modbus",
+        Generator.sanitize_csv_field(category).replace(";", ","),
+        Generator.sanitize_csv_field(manufacturer).replace(";", ","),
+        Generator.sanitize_csv_field(model).replace(";", ","),
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+    ]
 
     with staged_text_output(str(output_path), encoding="utf-8") as f:
         writer = csv.writer(f, delimiter=";", lineterminator="\r\n")
@@ -57,11 +70,11 @@ def write_goodwe_csv(
             fc = str(row.get("fc", "3")).strip()
             addr = str(row["address"]).strip()
             dtype = str(row.get("data_type", "U16")).strip()
-            name = str(row.get("name", "")).strip()
-            tag = str(row.get("tag", "")).strip()
+            name = Generator.sanitize_csv_field(str(row.get("name", "")).strip()).replace(";", ",")
+            tag = Generator.sanitize_csv_field(str(row.get("tag", "")).strip()).replace(";", ",")
             coef_a = f"{float(row.get('coef_a', 1.0)):.6f}"
             coef_b = f"{float(row.get('coef_b', 0.0)):.6f}"
-            unit = str(row.get("unit", "")).strip()
+            unit = Generator.sanitize_csv_field(str(row.get("unit", "")).strip()).replace(";", ",")
             action = str(row.get("action", "4")).strip()
             if tag.startswith("CMD_") and action not in ("0", "1"):
                 action = "1"

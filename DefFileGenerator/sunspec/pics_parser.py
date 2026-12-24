@@ -250,8 +250,8 @@ class PICSParser:
         header_row_idx = None
         col_map: dict[str, int] = {}
 
-        # Scan first 10 rows for table header
-        rows = list(ws.iter_rows(values_only=True, max_row=200))
+        # Scan rows for table header (cap at 5000 rows for large PICS workbooks)
+        rows = list(ws.iter_rows(values_only=True, max_row=5000))
         for r_idx, row in enumerate(rows):
             if not row:
                 continue

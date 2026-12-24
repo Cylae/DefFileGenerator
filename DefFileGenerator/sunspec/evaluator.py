@@ -440,21 +440,21 @@ class SunSpecRelevanceEvaluator:
                 target.output_filename = target.get_default_filename()
                 targets.append(target)
 
-            # Separate Storage file if hybrid storage model 124 is present
-            if 124 in available_models:
-                storage_target = SunSpecGenerationTarget(
-                    prefix="BAT",
-                    manufacturer=mfg,
-                    model_name=mdl,
-                    profile=SunSpecProfileGeneration.LEGACY,
-                    topology=SunSpecTopology.STORAGE,
-                    model_ids=[1, 124],
-                    base_address=base_addr,
-                    common_model_length=l_common,
-                    functional_scope="Storage",
-                )
-                storage_target.output_filename = storage_target.get_default_filename()
-                targets.append(storage_target)
+        # Separate Storage file if hybrid storage model 124 is present (including standalone)
+        if 124 in available_models:
+            storage_target = SunSpecGenerationTarget(
+                prefix="BAT",
+                manufacturer=mfg,
+                model_name=mdl,
+                profile=SunSpecProfileGeneration.LEGACY,
+                topology=SunSpecTopology.STORAGE,
+                model_ids=[1, 124],
+                base_address=base_addr,
+                common_model_length=l_common,
+                functional_scope="Storage",
+            )
+            storage_target.output_filename = storage_target.get_default_filename()
+            targets.append(storage_target)
 
         # ----------------------------------------------------------------------
         # Target 2: DER 700 Series Profile (Models 1 + 701 + opt 702, 704, 714)
