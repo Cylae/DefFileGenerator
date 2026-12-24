@@ -214,11 +214,13 @@ def main() -> None:
 
         # Create a sample register CSV if not present, to run the demo
         if not os.path.exists(sample_in):
-            with open(sample_in, "w", encoding="utf-8") as f:
+            from DefFileGenerator.io_utils import staged_text_output
+
+            with staged_text_output(sample_in, encoding="utf-8") as f:
                 f.write("Register,Name,Data Type,Unit,Scale,Access\n")
                 f.write("40001,AC Power,uint16,W,1,R\n")
                 f.write("40002,DC Voltage,uint16,V,0.1,R\n")
-                f.write("40003,Temperature,int16,°C,0.1,R\n")
+                f.write("40003,Temperature,int16,degC,0.1,R\n")
 
         logging.info("Running demo generation...")
         success = generate_webdyn_definition(

@@ -57,19 +57,23 @@ scratch/
 .DS_Store
 Thumbs.db
 desktop.ini
-~$*
 .~lock.*
 
 # Temporary and diagnostic artifacts
-*.tmp
-*.bak
-*.orig
 dup_report.json
+bandit-report.json
+coverage.json
+sample_register_map.csv
+sample_output_definition.csv
+sample_technical_report.md
 
 # Local verification evidence and process locks
 /.autonomy/logs/
 /.autonomy/last_report.json
 /.autonomy/gatekeeper.lock
 /.autonomy/__pycache__/
+/.autonomy/phase4_golden.json
+/.autonomy/v2_baseline.json
+/.autonomy/rive_report.md
 .tmp/
 fuzz_corpus/

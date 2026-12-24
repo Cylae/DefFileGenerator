@@ -26,6 +26,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from collections import defaultdict
 from collections.abc import Iterator
@@ -491,7 +492,12 @@ def scan_source_tree(
 
     stats: dict[str, int] = defaultdict(int)
     candidates: list[SourceCandidate] = []
+    scan_lock = threading.Lock()
     max_pdf_bytes = int(max_pdf_mb * 1024 * 1024)
+
+    def _inc_stat(key: str) -> None:
+        with scan_lock:
+            stats[key] += 1
 
     def _scan_dir(dir_abs: str, rel_parts: tuple[str, ...]) -> list[tuple[str, tuple[str, ...]]]:
         subdirs: list[tuple[str, tuple[str, ...]]] = []
@@ -500,47 +506,47 @@ def scan_source_tree(
                 for entry in it:
                     name = entry.name
                     if name.startswith(".") or name.startswith("~$"):
-                        stats["skipped_hidden_or_lock"] += 1
+                        _inc_stat("skipped_hidden_or_lock")
                         continue
                     try:
                         if entry.is_dir(follow_symlinks=False):
                             if name.lower() in NOISE_DIRS:
-                                stats["skipped_noise_dir"] += 1
+                                _inc_stat("skipped_noise_dir")
                                 continue
                             subdirs.append((os.path.join(dir_abs, name), (*rel_parts, name)))
                         elif entry.is_file(follow_symlinks=False):
-                            stats["total_files_seen"] += 1
+                            _inc_stat("total_files_seen")
                             ext = Path(name).suffix.lower()
                             if ext not in SUPPORTED_EXTENSIONS:
-                                stats["skipped_unsupported_ext"] += 1
+                                _inc_stat("skipped_unsupported_ext")
                                 continue
                             st = entry.stat(follow_symlinks=False)
                             size = int(st.st_size)
                             if size <= 0:
-                                stats["skipped_empty_file"] += 1
+                                _inc_stat("skipped_empty_file")
                                 continue
                             if ext == ".pdf":
                                 if size > max_pdf_bytes:
-                                    stats["skipped_oversized_pdf"] += 1
+                                    _inc_stat("skipped_oversized_pdf")
                                     continue
                                 rel_joined = "/".join((*rel_parts, name))
                                 if not all_pdfs and not MODBUS_PDF_RE.search(rel_joined):
-                                    stats["skipped_non_modbus_pdf"] += 1
+                                    _inc_stat("skipped_non_modbus_pdf")
                                     continue
                             vendor = rel_parts[0] if rel_parts else "General"
-                            candidates.append(
-                                SourceCandidate(
-                                    rel_path="/".join((*rel_parts, name)),
-                                    abs_path=os.path.join(dir_abs, name),
-                                    ext=ext,
-                                    size_bytes=size,
-                                    vendor_folder=vendor,
-                                )
+                            candidate = SourceCandidate(
+                                rel_path="/".join((*rel_parts, name)),
+                                abs_path=os.path.join(dir_abs, name),
+                                ext=ext,
+                                size_bytes=size,
+                                vendor_folder=vendor,
                             )
+                            with scan_lock:
+                                candidates.append(candidate)
                     except OSError:
-                        stats["stat_errors"] += 1
+                        _inc_stat("stat_errors")
         except OSError:
-            stats["scandir_errors"] += 1
+            _inc_stat("scandir_errors")
         return subdirs
 
     frontier: list[tuple[str, tuple[str, ...]]] = [(root_str, ())]

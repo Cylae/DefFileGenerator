@@ -19,8 +19,7 @@ on:
         type: boolean
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: catalog-maintenance-${{ github.ref }}
@@ -28,6 +27,9 @@ concurrency:
 
 jobs:
   maintenance:
+    permissions:
+      contents: write
+      pull-requests: write
     name: Run Maintenance Task (${{ inputs.task }})
     runs-on: ubuntu-latest
     steps:
@@ -93,17 +95,24 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          indexes=(production/CATALOG.json production/README.md production/SOURCES.md sources/MANIFEST.json sources/README.md)
+          indexes=(
+            production/CATALOG.json
+            production/README.md
+            production/SOURCES.md
+            sources/MANIFEST.json
+            sources/README.md
+          )
           exclusions=()
           for index in "${indexes[@]}"; do
             exclusions+=(":(exclude)$index")
           done
+          exclusions+=(":(exclude)sources/*/README_DOC.md" ":(exclude)production/*/README_DOC.md")
           if ! git diff --quiet -- . "${exclusions[@]}" ||
              ! git diff --cached --quiet -- . "${exclusions[@]}"; then
             echo "Catalog refresh modified tracked files outside the indexes." >&2
             exit 1
           fi
-          git add --update -- "${indexes[@]}"
+          git add --update -- "${indexes[@]}" sources/*/README_DOC.md production/*/README_DOC.md
           if git diff --cached --quiet; then
             echo "No tracked catalog changes produced by ${MAINT_TASK}; skipping PR creation."
             exit 0

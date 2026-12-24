@@ -1,7 +1,7 @@
 """
 Unit and integration tests for the Webdyn SunPM tag knowledge engine.
 Validates tag inference, legacy normalization, and CSV enrichment according to
-SunPM_DEfFile_Tags_v1.xlsx.
+canonical Webdyn SunPM tag rules (DefFileGenerator.semantics.tags).
 """
 
 from __future__ import annotations

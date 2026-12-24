@@ -6,8 +6,7 @@ on:
     types: [completed]
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: jules-auto-merge-${{ github.event.workflow_run.id }}
@@ -16,6 +15,9 @@ concurrency:
 jobs:
   auto-merge:
     name: Enable automatic merge for validated Jules PRs
+    permissions:
+      contents: write
+      pull-requests: write
     if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository }}
     runs-on: ubuntu-latest
     steps:
@@ -33,17 +35,18 @@ jobs:
           prs="$(gh api \
             -H 'Accept: application/vnd.github+json' \
             "/repos/${REPO}/commits/${HEAD_SHA}/pulls" \
-            --jq '.[] | select(.base.ref == "main") | [.number, .draft, (.body // ""), .head.repo.full_name, .user.login] | @tsv')"
+            --jq '.[] | select(.base.ref == "main") | [.number, .draft, .head.repo.full_name, .user.login, ((.body // "") | @base64)] | @tsv')"
 
           if [[ -z "$prs" ]]; then
             echo "No main-targeting PR found for CI commit ${HEAD_SHA}."
             exit 0
           fi
 
-          while IFS=$'\t' read -r number draft body head_repo author; do
+          while IFS=$'\t' read -r number draft head_repo author body_b64; do
             [[ "$draft" == "false" ]] || continue
             [[ "$head_repo" == "$REPO" ]] || continue
             [[ "$author" == "$OWNER" ]] || continue
+            body="$(printf '%s' "$body_b64" | base64 -d)"
 
             # Defense in depth: only same-repository PRs authored by the repository
             # owner can qualify, and Jules' explicit marker must still be present.

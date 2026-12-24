@@ -55,7 +55,7 @@ if str(REPO_ROOT) not in sys.path:
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?$")
 SAFE_SEGMENT_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 PERSONAL_PATH_RE = re.compile(
-    r"alexandre\.calais|file:///+[cC]:/Users/|C:\\\\Users\\\\(?:alexandre|Cylae)|C:/Users/(?:alexandre|Cylae)|G:(?:\\\\|/)My Drive|Path\.home\(\)\s*/\s*[\"']Downloads[\"']",
+    r"file:///+[cC]:/Users/|C:\\\\Users\\\\[^\\\s]+|C:/Users/[^/\s]+|/Users/[^/\s]+|/home/[^/\s]+|G:(?:\\\\|/)My Drive|Path\.home\(\)\s*/\s*[\"']Downloads[\"']",
     re.IGNORECASE,
 )
 UNSAFE_GH_EXPR_RE = re.compile(
@@ -94,7 +94,7 @@ CATEGORY_METADATA: dict[str, tuple[str, str]] = {
 ACTION_DESCRIPTIONS: list[tuple[str, str]] = [
     ("list", "Display all available developer actions and their purpose"),
     ("quick", "Run fast pre-commit gates (verify_all.py --quick)"),
-    ("full", "Run full 11-gate verification suite (verify_all.py --full)"),
+    ("full", "Run full 12-gate verification suite (verify_all.py --full)"),
     ("repo-hygiene", "Verify SSOT sources, size caps, zero tracked junk, and test hygiene"),
     ("catalog", "Verify 5-Pillar production catalog, deduplicated sources & manifest"),
     ("docs-audit", "Check 0 personal workstation paths and 0 broken local Markdown links"),
@@ -118,14 +118,21 @@ REQUIRED_WHEEL_FILES = {
     "DefFileGenerator/error_codes.py",
     "DefFileGenerator/io_utils.py",
     "DefFileGenerator/dataset_knowledge.json",
+    "DefFileGenerator/sunspec/data/models.json",
     "DefFileGenerator/vendors/__init__.py",
     "DefFileGenerator/vendors/_base.py",
+    "DefFileGenerator/vendors/data/carlogavazzi.json",
+    "DefFileGenerator/vendors/data/classic.json",
+    "DefFileGenerator/vendors/data/goodwe.json",
+    "DefFileGenerator/vendors/data/sma.json",
     "DefFileGenerator/virtual_lab/modbus_sim.py",
     "DefFileGenerator/wiring_illustrations.py",
     "web/__init__.py",
     "web/app.py",
     "web/middleware.py",
     "web/schemas.py",
+    "web/services/documents.py",
+    "web/services/library_cache.py",
     "web/sunspec.py",
     "web/versions_discovery.py",
     "web/wiring_bundle.py",
@@ -178,6 +185,7 @@ def _run(
     extra_env: dict[str, str] | None = None,
     *,
     clear_pythonpath: bool = False,
+    timeout: int = 3600,
 ) -> int:
     env = os.environ.copy()
     if clear_pythonpath:
@@ -187,7 +195,7 @@ def _run(
     if extra_env:
         env.update(extra_env)
     print(f"\n==> {' '.join(cmd)}")
-    proc = subprocess.run(cmd, cwd=str(cwd), env=env, check=False)
+    proc = subprocess.run(cmd, cwd=str(cwd), env=env, check=False, timeout=timeout)
     return proc.returncode
 
 
@@ -1408,7 +1416,6 @@ def cmd_refresh_catalog(_args: argparse.Namespace) -> int:
     for script_cmd in (
         [sys.executable, "scripts/import_and_organize_sources.py", "--index-only"],
         [sys.executable, "scripts/generate_definitions_catalog.py", "--production"],
-        [sys.executable, "scripts/import_and_organize_sources.py"],
         [sys.executable, "scripts/validate_production.py"],
     ):
         rc = _run(script_cmd)

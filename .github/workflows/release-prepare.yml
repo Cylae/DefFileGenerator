@@ -15,8 +15,7 @@ on:
         type: boolean
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: release-prepare-${{ github.ref }}
@@ -25,6 +24,9 @@ concurrency:
 jobs:
   prepare-release:
     name: Validate & Package Release Candidate
+    permissions:
+      contents: write
+      pull-requests: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

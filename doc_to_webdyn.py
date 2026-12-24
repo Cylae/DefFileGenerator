@@ -88,9 +88,10 @@ def _run_cli(argv: list[str] | None = None) -> None:
 
     mapping = {}
     if args.mapping:
+        from DefFileGenerator.extractors.security import _read_document_data
+
         try:
-            with open(args.mapping, encoding="utf-8") as f:
-                mapping = json.load(f)
+            mapping = json.loads(_read_document_data(args.mapping).decode("utf-8"))
         except (OSError, ValueError) as e:
             logging.error(f"Error reading mapping file: {e}")
             sys.exit(1)
@@ -99,6 +100,8 @@ def _run_cli(argv: list[str] | None = None) -> None:
 
     pages = getattr(args, "pages", None)
     if pages and ext == ".pdf":
+        from DefFileGenerator.extractors.security import MAX_PDF_PAGES
+
         try:
             parsed_pages: list[int] = []
             for p in pages.split(","):
@@ -111,11 +114,15 @@ def _run_cli(argv: list[str] | None = None) -> None:
                         and parts[1].strip().isdigit()
                     ):
                         start_p, end_p = int(parts[0].strip()), int(parts[1].strip())
+                        if abs(end_p - start_p) + 1 > MAX_PDF_PAGES - len(parsed_pages):
+                            raise ValueError("PDF page limit exceeded")
                         step = 1 if start_p <= end_p else -1
                         parsed_pages.extend(range(start_p, end_p + step, step))
                     else:
                         raise ValueError("Invalid range")
                 else:
+                    if len(parsed_pages) >= MAX_PDF_PAGES:
+                        raise ValueError("PDF page limit exceeded")
                     parsed_pages.append(int(p_clean))
             pages = parsed_pages
         except ValueError:
@@ -123,7 +130,7 @@ def _run_cli(argv: list[str] | None = None) -> None:
             sys.exit(1)
 
     sheet_arg = getattr(args, "sheet", None)
-    if ext in [".xlsx", ".xlsm", ".xltx", ".xltm"]:
+    if ext in [".xlsx", ".xlsm", ".xltx", ".xltm", ".xls"]:
         raw = extractor.extract_from_excel(args.input_file, sheet_arg)
     elif ext == ".pdf":
         raw = extractor.extract_from_pdf(args.input_file, pages)

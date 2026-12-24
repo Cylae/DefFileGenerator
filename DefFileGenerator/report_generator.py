@@ -432,7 +432,7 @@ def generate_directory_technical_report(
             "## 4. Cartographie & Distribution des Tags SunPM Canoniques",
             "",
             "Les tags appliqués sont issus du modèle d'apprentissage supervisé entraîné sur **3 098 règles** "
-            "et respectent scrupuleusement la spécification `SunPM_DEfFile_Tags_v1.xlsx` :",
+            "et respectent scrupuleusement les tags canoniques SunPM (`DefFileGenerator/semantics/tags.py`) :",
             "",
             "| Rang | Tag Canonique SunPM | Occurrence | Description / Fonctionnalité Métier | Grandeur / Unité Type |",
             "| :---: | :--- | :---: | :--- | :--- |",

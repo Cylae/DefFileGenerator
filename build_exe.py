@@ -41,13 +41,13 @@ SPEC_FILE = REPO_ROOT / "DefFileGenerator.spec"
 
 
 def get_project_version() -> str:
-    """Extract project version from pyproject.toml without external dependencies."""
+    """Extract project version from pyproject.toml using stdlib tomllib."""
+    import tomllib
+
     pyproject = REPO_ROOT / "pyproject.toml"
     if pyproject.is_file():
-        for line in pyproject.read_text(encoding="utf-8").splitlines():
-            line = line.strip()
-            if line.startswith("version ="):
-                return line.split("=")[1].strip().strip('"').strip("'")
+        data = tomllib.loads(pyproject.read_text(encoding="utf-8"))
+        return str(data.get("project", {}).get("version", "0.0.0"))
     return "0.0.0"
 
 
@@ -97,15 +97,16 @@ def check_pyinstaller() -> None:
                 [str(venv_python), "-c", "import PyInstaller"],
                 capture_output=True,
                 check=False,
+                timeout=30,
             )
             if res.returncode == 0:
                 print(f"[INFO] PyInstaller detected in local virtual environment ({venv_python}).")
                 print("   Delegating build execution...")
                 cmd = [str(venv_python), str(Path(__file__).resolve())] + sys.argv[1:]
-                sub_res = subprocess.run(cmd)  # nosec: B603
+                sub_res = subprocess.run(cmd, timeout=600)  # nosec: B603
                 sys.exit(sub_res.returncode)
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"[WARN] Virtualenv delegation failed: {exc}", file=sys.stderr)
 
     print("[ERROR] PyInstaller is not installed in the current Python environment.")
     print('   Please install it via: pip install pyinstaller or pip install -e ".[build]"')
@@ -136,7 +137,7 @@ def run_pyinstaller(target: str) -> None:
     ]
 
     print(f"   Executing: {' '.join(cmd)}", flush=True)
-    result = subprocess.run(cmd, cwd=str(REPO_ROOT), env=env)  # nosec: B603
+    result = subprocess.run(cmd, cwd=str(REPO_ROOT), env=env, timeout=600)  # nosec: B603
     if result.returncode != 0:
         print(f"[ERROR] PyInstaller build failed with exit code {result.returncode}", flush=True)
         sys.exit(result.returncode)

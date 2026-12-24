@@ -1,7 +1,7 @@
 # 🏷️ Webdyn SunPM Definition Tags Reference
 
-> **Official Reference Specification** based on `SunPM_DEfFile_Tags_v1.xlsx`.  
-> Defines standard telemetry, command, status, and metadata variable tags used in WebdynSunPM definition files (`Field 7` of CSV definitions) and their integration with supervisory systems (SynaptiQ / 3E).
+> **Official Reference Specification** backed by [`DefFileGenerator/semantics/tags.py`](../DefFileGenerator/semantics/tags.py).  
+> Defines standard telemetry, command, status, and metadata variable tags used in WebdynSunPM definition files (`Field 7` of CSV definitions).
 
 ---
 

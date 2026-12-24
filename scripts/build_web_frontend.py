@@ -36,6 +36,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     bundle = build_bundle()
+    module_count = len(list(FRONTEND_DIR.glob("*.js")))
     if args.check:
         if not OUTPUT_FILE.is_file():
             print(f"MISSING: {OUTPUT_FILE}", file=sys.stderr)
@@ -44,12 +45,13 @@ def main(argv: list[str] | None = None) -> int:
         if current != bundle:
             print(f"OUT OF SYNC: {OUTPUT_FILE} differs from {FRONTEND_DIR}/*.js", file=sys.stderr)
             return 1
-        print(
-            f"FRONTEND_BUNDLE=OK ({len(list(FRONTEND_DIR.glob('*.js')))} modules, {len(bundle)} bytes)"
-        )
+        print(f"FRONTEND_BUNDLE=OK ({module_count} modules, {len(bundle)} bytes)")
         return 0
 
-    OUTPUT_FILE.write_bytes(bundle.encode("utf-8"))
+    from DefFileGenerator.io_utils import staged_bytes_output
+
+    with staged_bytes_output(OUTPUT_FILE) as handle:
+        handle.write(bundle.encode("utf-8"))
     print(f"Wrote {OUTPUT_FILE} ({len(bundle)} bytes)")
     return 0
 

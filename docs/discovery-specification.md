@@ -535,7 +535,7 @@ Should the user authorize implementation, the work must be partitioned and execu
 
 1. **Search API Provider**: Should online discovery utilize a commercial search API (e.g., Google Custom Search API, Bing Web Search API, Serper) requiring an API key, or rely strictly on direct scraping of curated manufacturer portal directories?
 2. **OCR Engine Deployment**: For scanned PDFs, should the engine depend on a local system installation of Tesseract OCR (`pytesseract`), a pure Python neural model (`surya-ocr`), or require user-uploaded digital vector PDFs?
-3. **Tag Attribution Policy**: In fully autonomous mode, should new definition files strictly leave tags blank unless 100% matched to official `SunPM_DEfFile_Tags_v1.xlsx` canonical entries? *(Recommended: YES, leave blank to preserve Apollo Invariant 4)*.
+3. **Tag Attribution Policy**: In fully autonomous mode, should new definition files strictly leave tags blank unless 100% matched to official canonical entries in `DefFileGenerator/semantics/tags.py`? *(Recommended: YES, leave blank to preserve Apollo Invariant 4)*.
 
 ---
 *End of Technical Specification — Phase B (Autonomous Modbus Discovery).*
