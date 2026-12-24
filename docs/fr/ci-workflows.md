@@ -8,7 +8,7 @@ Les contrôles locaux se lancent depuis la racine du dépôt. Les tâches GitHub
 
 | Tâche | Déclenchement | Résultat attendu |
 |---|---|---|
-| [CI](../../.github/workflows/ci.yml) | Push et demande d’intégration vers `main` | Tests Ubuntu sous Python 3.11, 3.12 et 3.13, contrôles Windows, installation isolée, Ruff, Mypy, Bandit, contrats du Studio, validation du catalogue et couverture avec branches d’au moins 70 %. |
+| [CI](../../.github/workflows/ci.yml) | Push et demande d’intégration vers `main` | Tests Ubuntu sous Python 3.11, 3.12 et 3.13, contrôles Windows, installation isolée, Ruff, Mypy, Bandit, `build_web_frontend.py --check`, `governance-audit`, contrats du Studio, validation du catalogue et couverture avec branches d’au moins 75 %. |
 | [Intégrité du catalogue](../../.github/workflows/catalog-integrity.yml) | Modifications des chemins surveillés, lundi à 04 h, lancement manuel | Vérification des paires, empreintes des manuels, planches, agencements FoxESS et X7, métadonnées et liens documentaires. |
 | [Sécurité et CodeQL](../../.github/workflows/security-and-codeql.yml) | Modifications des chemins surveillés, lundi à 05 h, lancement manuel | Cohérence du verrou uv, Bandit, pip-audit, contrôle des workflows et analyse CodeQL de Python et JavaScript. |
 | [Analyse des demandes](../../.github/workflows/pr-assistant.yml) | Ouverture, réouverture ou actualisation vers `main` | Résumé des domaines touchés, concordance des versions et vérification des fichiers compagnons. |
@@ -28,6 +28,7 @@ python scripts/dev_actions.py quick
 python scripts/dev_actions.py repo-hygiene --staged
 python scripts/dev_actions.py repo-hygiene
 python scripts/dev_actions.py docs-audit
+python scripts/dev_actions.py governance-audit
 python scripts/dev_actions.py catalog
 python scripts/dev_actions.py security
 python scripts/dev_actions.py stress --json-out build/bench.json

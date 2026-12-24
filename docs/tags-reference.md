@@ -10,7 +10,7 @@
 In WebdynSunPM definition files, **Field 7** specifies the **Tag** associated with a Modbus variable:
 
 ```csv
-Index;Info1;Info2;Info3;Info4;Info5;Info6;Info7;Info8;Info9;Info10
+Index;Info1;Info2;Info3;Info4;Name;Tag;CoefA;CoefB;Unit;Action
 1;3;40071;U16;;Active Power;P_AC;1.0;0.0;W;4
 ```
 

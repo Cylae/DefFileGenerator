@@ -10,7 +10,7 @@
 
 ---
 
-The extractor pipeline accepts manufacturer Modbus register documentation in **PDF, Excel (XLSX/XLSM/XLTX/XLTM), CSV, XML, or JSON** formats. Because column headers and data type names vary across manufacturers, the engine applies staged heuristic matching and pattern dictionaries to normalize heterogeneous inputs into a canonical schema.
+The extractor pipeline accepts manufacturer Modbus register documentation in **PDF, Excel (XLSX/XLS/XLSM/XLTX/XLTM), CSV, XML, or JSON** formats. Because column headers and data type names vary across manufacturers, the engine applies staged heuristic matching and pattern dictionaries to normalize heterogeneous inputs into a canonical schema.
 
 ---
 
@@ -120,6 +120,7 @@ Numeric Excel addresses equal to zero are preserved. A supplied `Factor`, includ
 
 | Canonical Code | Accepted Vendor Synonyms | Size & Details |
 |---|---|---|
+| **U8 / I8** | `uint8`, `u8`, `byte`, `ubyte`, `int8`, `i8`, `s8`, `char` | 1 Modbus word (8-bit unsigned/signed) |
 | **U16** | `uint16`, `u16`, `int16u`, `unsigned short`, `hex`, `bitfield16` | 1 Modbus word (16-bit unsigned) |
 | **I16** | `int16`, `i16`, `int16s`, `signed short`, `sint16` | 1 Modbus word (16-bit signed) |
 | **U32** | `uint32`, `u32`, `int32u`, `unsigned int 32`, `datetime` | 2 Modbus words (32-bit unsigned) |
@@ -129,9 +130,11 @@ Numeric Excel addresses equal to zero are preserved. A supplied `Factor`, includ
 | **I64** | `int64`, `i64`, `int64s`, `signed int 64` | 4 Modbus words (64-bit signed) |
 | **F64** | `double`, `float64`, `f64`, `64-bit IEEE 754` | 4 Modbus words (double-precision float) |
 | **BITS** | `bit16`, `bitmap16`, `bits16`, `bitfield` | Bitfield slice within a 16-bit register |
-| **IP / IPV6** | `ip`, `ip4`, `ipv4`, `ipv6` | Network IP address representation |
+| **IP / IPV6 / MAC** | `ip`, `ip4`, `ipv4`, `ipv6`, `mac`, `mac48` | Network IP / MAC address representation |
 | **STRING** | `string 20`, `str*30`, `string_16`, `STR` | ASCII character string |
 | **RAW** | `raw` | Sequence of raw uninterpreted bytes (even length) |
+
+Word/byte-order swap suffixes `_W` (word swap), `_B` (byte swap), and `_WB` (word + byte swap) are supported on numeric and `STRING` types (e.g., `U32_W`, `F32_WB`, `STRING_W`).
 
 ---
 

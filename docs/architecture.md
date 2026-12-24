@@ -19,14 +19,15 @@ The diagram shows the maintenance workflow. CLI generators and manufacturer engi
 
 | Responsibility | Entry point or implementation |
 |---|---|
-| CLI, desktop and web interfaces | `DefFileGenerator/main.py`, `DefFileGenerator/gui.py`, `web/app.py`, `web/middleware.py`, `web/schemas.py`, `web/sunspec.py`, `web/versions_discovery.py`, `web/wiring_bundle.py` and `web/static/` |
-| Document extraction | `DefFileGenerator/extractor.py` and `DefFileGenerator/excel_modbus_extractor.py` |
-| SunPM field normalization, CSV generation and schema checks | `DefFileGenerator/def_gen.py` |
-| SunPM tag attribution and manufacturer-specific register maps | `DefFileGenerator/knowledge_miner.py`, `DefFileGenerator/vendors/_base.py` (`BaseVendorDefinitionsEngine`, `ModbusRegisterDef` with atomic `staged_text_output` writes) and `DefFileGenerator/vendors/*.py` |
+| CLI, desktop and web interfaces | `DefFileGenerator/main.py` (`DefFileGenerator/cli/`), `DefFileGenerator/gui.py` (`DefFileGenerator/gui_parts/`), `web/app.py`, `web/middleware.py`, `web/schemas.py`, `web/services/`, `web/sunspec.py`, `web/versions_discovery.py`, `web/wiring_bundle.py`, `web/frontend/01..07_*.js` (`scripts/build_web_frontend.py`) and `web/static/` |
+| Document extraction | `DefFileGenerator/extractor.py` (`DefFileGenerator/extractors/`), `DefFileGenerator/excel_modbus_extractor.py` and `DefFileGenerator/pdf_parser.py` |
+| SunPM field normalization, CSV generation and schema checks | `DefFileGenerator/def_gen.py` (`DefFileGenerator/core/`) |
+| SunPM tag attribution and manufacturer-specific register maps | `DefFileGenerator/knowledge_miner.py` (`DefFileGenerator/semantics/`), `DefFileGenerator/vendors/_base.py`, `DefFileGenerator/vendors/*.py` and `DefFileGenerator/vendors/data/*.json` |
 | WebdynSun companion generation and structural checks | `DefFileGenerator/webdynsun_ini.py` |
 | Equipment wiring diagrams | [Shared renderer](../DefFileGenerator/wiring_illustrations.py) used by [Web Studio](../web/wiring_bundle.py) and the [batch generator](../scripts/generate_wiring_illustrations.py) |
-| SunSpec PICS relevance evaluation and generation | `DefFileGenerator/sunspec/` |
+| SunSpec PICS relevance evaluation and generation | `DefFileGenerator/sunspec/` (`sunspec/data/models.json`) |
 | Modbus discovery, retrieval and offline export | `DefFileGenerator/discovery/` and the `discover` CLI command |
+| Virtual Modbus simulator | `DefFileGenerator/virtual_lab/modbus_sim.py` |
 | Catalog search, provenance, verification & INI sync | `DefFileGenerator/catalog_service.py` (shared canonical core behind `deffilegen catalog {search,verify,regenerate-ini}` and `/api/catalog/{search,verify}`), `DefFileGenerator/production_governor.py`, `DefFileGenerator/range_consolidator.py` and `scripts/` |
 | Autonomous Builder <-> Challenger governance | [`.autonomy/CHALLENGE_PROTOCOL.md`](../.autonomy/CHALLENGE_PROTOCOL.md), [`.autonomy/gatekeeper_main.py`](../.autonomy/gatekeeper_main.py), [`.autonomy/challenge_ledger.json`](../.autonomy/challenge_ledger.json) and [agent specs](../.autonomy/agents/roles.md) |
 | Content hashes and version history | `DefFileGenerator/versioning.py` for range ledgers and `DefFileGenerator/version_manager.py` for snapshots |

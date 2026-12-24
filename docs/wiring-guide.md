@@ -69,10 +69,10 @@ Les conventions de nommage `A / B` variant d'un constructeur à l'autre, respect
   - **Chint DTSU666 (`ID 1`)** : bornes RS-485 **`2 (A+)`** et **`1 (B-)`** (`3×220/380 V`, mode `3P4W`/`3P3W`, `CT_RATIO` et `VT_RATIO`, code d'accès réglage `701`).
   - Fichier : `MET_Chint_DTSU666_Generic.csv` (48 registres).
 - **`LAN1 / LAN2` (`Modbus TCP Port 502`) — Équipements Haute Densité** :
-  - **SMA Sunny Tripower X (`STP 50-80 / 60-80 / 125-70`)** : `INV_SMA_Sunny_Tripower_X_Generic.csv` (`1 431` registres, `FC 03/04`).
+  - **SMA Sunny Tripower X (`STP 50-80 / 60-80 / 125-70`)** : `INV_SMA_Sunny_Tripower_X_Generic.csv` (`1 430` registres, `FC 03/04`).
   - **FoxESS `P3 Pro` / `H3 Pro`** : fichier unifié tout-en-un [`INV_FoxESS_P3_H3_Pro_Generic.csv`](../production/FoxESS/P3_H3_Pro/WebdynSunPM/INV_FoxESS_P3_H3_Pro_Generic.csv) (`1 280` reg. : onduleur 24 MPPT + Meter1/2 + CT1/2 + BMS1/2 + compteurs kWh).
   - **FoxESS `P3` / `H3 Smart` / `EVO` / `KH`** : fichier unifié [`INV_FoxESS_P3_H3_Smart_Common_Generic.csv`](../production/FoxESS/P3_H3_Smart_Common/WebdynSunPM/INV_FoxESS_P3_H3_Smart_Common_Generic.csv).
-  - **Stockage C&I BESS** : `BAT_X7_X7_BESS_Generic.csv` (`794` reg., Port 502 `ID 1`, FC 02/03/04) et `BAT_Dyness_DH_Series_Generic.csv` (`1 024` reg.).
+  - **Stockage C&I BESS** : `BAT_X7_X7_BESS_Generic.csv` (`794` reg., Port 502 `ID 1`, FC 02/03/04) et `BAT_Dyness_DH_Series_Generic.csv` (`1 019` reg.).
 
 ---
 
@@ -92,7 +92,7 @@ Pour les conventions RS-485 et tables de registres Kipp & Zonen (`SMP10`, `RT1`,
 ### Deux couches d'illustrations de câblage
 
 1. **21 planches CAD HD génériques** (`docs/images/`) : brochage de référence par famille (RS-485 2 fils, 4 fils, Ethernet/Modbus TCP, terminaison 120 Ω, mise en service WebdynSunPM).
-2. **888 illustrations uniques par matériel / référence** (1 PNG unique par équipement : **864** `production/` + **24** `catalog/` sur **164+ fabricants**, identifié par son préfixe `SHA` du CSV) : générées localement via `python scripts/dev_actions.py refresh-wiring` (dans `docs/images/ranges/`, ignoré par Git) ou rendues à la demande dans **Web Studio** (`web/wiring_bundle.py`).
+2. **888 illustrations uniques par matériel / référence** (1 PNG unique par équipement : **864** `production/` + **24** `catalog/` sur **164+ fabricants**, identifié par un préfixe `SHA-1` de 10 caractères du chemin relatif ; le digest du contenu CSV+INI est stocké dans les métadonnées PNG `WebdynProfile`) : générées localement via `python scripts/dev_actions.py refresh-wiring` (dans `docs/images/ranges/`, ignoré par Git) ou rendues à la demande dans **Web Studio** (`web/wiring_bundle.py`).
 
 Web Studio et `refresh-wiring` utilisent le [même moteur de rendu](../DefFileGenerator/wiring_illustrations.py). Pour Gill et IMT, l’index du catalogue identifie le fichier INI associé, même quand plusieurs modèles le partagent. Web Studio sépare les schémas de chaque bibliothèque et actualise le PNG si le CSV change ou si son INI apparaît ou disparaît. Le paquet Python contient le moteur de rendu. Les catalogues et les planches HD sont fournis séparément.
 

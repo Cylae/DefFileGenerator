@@ -27,8 +27,8 @@ The objective of the **Autonomous Modbus Discovery & Definition Generation** eng
 | :--- | :--- | :--- | :--- |
 | **Identity Resolution** | `DefFileGenerator/discovery/identity_resolver.py`, `knowledge_miner.infer_equipment_type` | **Partial (45%)** — Basic brand/model parser and curated equipment taxonomy exist. | **Missing**: Hardware revision / firmware range matcher, gateway vs. inverter/dongle separation, multi-candidate `AMBIGUOUS_MODEL` interactive disambiguator. |
 | **Source Discovery** | `DefFileGenerator/discovery/source_discovery.py`, `sources/<Manufacturer>/` | **Low (20%)** — Curated portal mapping exists offline. Manufacturer documents live in the central archive. | **Missing**: Configurable live search API adapter, supersession/revision ranking, unauthorized crawler guard, domain ownership proof. |
-| **Controlled Retrieval** | `DefFileGenerator/discovery/document_fetcher.py`, `web.app._save_upload` | **Medium (55%)** — SSRF IP validation and bounded byte caps exist in scaffold. | **Missing**: Live socket IP pinning against DNS-rebinding TOCTOU, bounded streaming decompression ratio guard, retry/backoff/cancellation budgets. |
-| **Document Ingestion** | `extractor.py`, `pdf_parser.py`, `excel_modbus_extractor.py`, `discovery/document_extractor.py` | **High (75%)** — Solid table extraction for PDF, Excel, CSV, XML, JSON. | **Missing**: OCR backend (`pytesseract`/`surya-ocr` not installed), HTML table scraper, merged-cell/footnote provenance, optional bounded LLM verification. |
+| **Controlled Retrieval** | `DefFileGenerator/discovery/document_fetcher.py`, `web.app._save_upload` | **High (85%)** — SSRF IP allowlist (blocking private, loopback, link-local, site-local `fec0::/10`, CGNAT, IPv4-mapped IPv6, zone IDs), live socket IP pinning against DNS-rebinding TOCTOU, redirect hop checks, and bounded byte caps are implemented. | **Remaining**: Configurable retry/backoff budgets per upstream portal. |
+| **Document Ingestion** | `extractor.py`, `pdf_parser.py`, `excel_modbus_extractor.py`, `discovery/document_extractor.py` | **High (85%)** — Table extraction for PDF, Excel, HTML, CSV, XML (`forbid_dtd=True`), and JSON with bounded cell/byte limits. | **Remaining**: OCR backend (`pytesseract`/`surya-ocr` not installed), merged-cell/footnote provenance, optional bounded LLM verification. |
 | **Register Normalization**| `def_gen.Generator.process_rows`, `discovery/register_normalizer.py` | **Medium (60%)** — Address parsing, type synonyms, basic scaling & canonical models exist. | **Missing**: Explicit disposition reconciliation ledger, separation of source facts vs. derived profile defaults, strict unknown vs. zero distinction. |
 | **Semantic Validation** | `production_governor.verify_file_pillars`, `report_generator.audit_definition_file`, `discovery/semantic_validator.py` | **High (85%)** — Robust 5-pillar checks, address overlaps, SunPM tag validation. | **Missing**: Full symmetric overlap/aliasing rules, SunSpec dynamic model-chain traversal, explicit `CANCELLED` & `FAILED_EXTRACTION` gates. |
 | **Target Export** | `def_gen.Generator`, `DefFileGenerator/webdynsun_ini.py`, `discovery/definition_exporter.py` | **High (95%)** — Deterministic WebdynSunPM (`.csv`) + official WebdynSun Classic (`.ini`) exporter & validator implemented. | **Missing**: Dual-profile cache integration and explicit draft-vs-validated watermarked export mode. |
@@ -146,7 +146,9 @@ class CanonicalRegisterRecord(BaseModel):
     offset: float = 0.0
     unit: str = ""
     canonical_sunpm_tag: Optional[str] = None
-    action_code: int = 4  # 1: Alarm, 2: Event, 3: Param, 4: Measurement
+    action_code: int = (
+        4  # 1: Command/Write, 4: Measurement, 8: Parameter, 9: Alarm/Status, 10: Constant
+    )
     is_writable: bool = False
     is_optional: bool = False
     sentinels: List[int] = []  # e.g., 0xFFFF, 0x8000 for invalid

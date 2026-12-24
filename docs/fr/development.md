@@ -36,7 +36,7 @@ Ajouter un constructeur avec `git sparse-checkout add sources/FoxESS`. Exécuter
 | Vérifier les types | `mypy DefFileGenerator web` |
 | Analyser le code avec Bandit | `bandit -r DefFileGenerator web scripts -ll` |
 | Tester la logique métier | `python -m pytest -p no:cacheprovider tests/test_def_gen.py tests/test_webdynsun_ini.py` |
-| Mesurer la couverture avec les branches | `python -m pytest --cov=DefFileGenerator --cov=web --cov-fail-under=70` |
+| Mesurer la couverture avec les branches | `python -m pytest --cov=DefFileGenerator --cov=web --cov-fail-under=75` |
 | Contrôler les références de la documentation | `python scripts/dev_actions.py docs-audit` |
 | Vérifier les fichiers sélectionnés pour le commit | `python scripts/dev_actions.py repo-hygiene --staged` |
 | Construire les distributions | `uv build` |

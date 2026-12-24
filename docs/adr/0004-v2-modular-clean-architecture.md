@@ -20,7 +20,7 @@ Execute a **7-phase V2 Clean Modular Architecture rebuild** on `v2/architecture-
 4. **Phase 4 — `DefFileGenerator/vendors/` & `DefFileGenerator/sunspec/` Data Externalization**: Externalize large inline register tables (`classic.py`, `goodwe.py`, `carlogavazzi.py`, `sma.py`, `sunspec/models_registry.py`) into validated JSON datasets (`sunspec/data/models.json`, `vendors/data/{classic,goodwe,sma,carlogavazzi}.json`) with PyInstaller `datas` bundling and 88/88 SHA-256 golden parity.
 5. **Phase 5 — Web Studio Backend & Frontend Modularization**: Eliminate all `18` circular `import web.app as web_app` edges via shared `web/services/{library_cache,documents}.py`, and split `web/static/app.js` into 7 ordered modules under `web/frontend/01..07_*.js` with deterministic bundler `scripts/build_web_frontend.py --check`.
 6. **Phase 6 — Desktop GUI (`DefFileGenerator/gui_parts/`)**: Split `gui.py` into `gui_parts/{metadata,convert_tab,validator_tab,templates_logs_tabs}.py` with thin `gui.py` facade.
-7. **Phase 7 — Static Quality, Complexity & Full Release Verification**: Eliminate `RUF100` unused `# noqa` directives (enforced in `pyproject.toml`), wire frontend bundle sync check into CI, synchronize docs, and pass `verify_all.py --full`.
+7. **Phase 7 — Static Quality, Complexity & Full Release Verification**: Eliminate `RUF100` unused `# noqa` directives (enforced in `pyproject.toml`), wire frontend bundle sync check into CI, synchronize docs, and pass `.agent/skills/verification-and-e2e/scripts/verify_all.py --full` (followed by Web Studio CORS/CSP/hook unification and `_run_cli`/`_verify_ini_content`/`_convert_document` complexity decomposition).
 
 ## Delivered Outcomes
 

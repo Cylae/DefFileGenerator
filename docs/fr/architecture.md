@@ -16,12 +16,13 @@ DefFileGenerator transforme une table de registres Modbus en une définition CSV
 
 | Responsabilité | Modules |
 |---|---|
-| Commandes et interfaces | [CLI](../../DefFileGenerator/main.py), [bureau](../../DefFileGenerator/gui.py), [API](../../web/app.py), [middleware](../../web/middleware.py), [schémas](../../web/schemas.py), [SunSpec Web](../../web/sunspec.py), [page du Studio](../../web/static/index.html) |
-| Lecture des documents | [Extracteur](../../DefFileGenerator/extractor.py), [Excel](../../DefFileGenerator/excel_modbus_extractor.py), [PDF](../../DefFileGenerator/pdf_parser.py) |
-| Types, adresses, coefficients et écriture CSV | [Générateur](../../DefFileGenerator/def_gen.py) |
-| Attribution des tags et règles par constructeur | [Connaissances](../../DefFileGenerator/knowledge_miner.py), [socle constructeur](../../DefFileGenerator/vendors/_base.py) (`BaseVendorDefinitionsEngine`, `ModbusRegisterDef`, écriture atomique), [modules constructeurs](../../DefFileGenerator/vendors/) |
+| Commandes et interfaces | [CLI](../../DefFileGenerator/main.py) (`cli/`), [bureau](../../DefFileGenerator/gui.py) (`gui_parts/`), [API](../../web/app.py), [middleware](../../web/middleware.py), [schémas](../../web/schemas.py), `web/services/`, [SunSpec Web](../../web/sunspec.py), `web/frontend/01..07_*.js` (`scripts/build_web_frontend.py`) et [page du Studio](../../web/static/index.html) |
+| Lecture des documents | [Extracteur](../../DefFileGenerator/extractor.py) (`extractors/`), [Excel](../../DefFileGenerator/excel_modbus_extractor.py), [PDF](../../DefFileGenerator/pdf_parser.py) |
+| Types, adresses, coefficients et écriture CSV | [Générateur](../../DefFileGenerator/def_gen.py) (`core/`) |
+| Attribution des tags et règles par constructeur | [Connaissances](../../DefFileGenerator/knowledge_miner.py) (`semantics/`), [socle constructeur](../../DefFileGenerator/vendors/_base.py), [modules constructeurs](../../DefFileGenerator/vendors/) et `vendors/data/*.json` |
 | Requêtes et variables Classic | [Convertisseur INI](../../DefFileGenerator/webdynsun_ini.py) |
-| Évaluation des profils et lecture des classeurs PICS | [SunSpec](../../DefFileGenerator/sunspec/) |
+| Évaluation des profils et lecture des classeurs PICS | [SunSpec](../../DefFileGenerator/sunspec/) (`sunspec/data/models.json`) |
+| Simulateur Modbus virtuel | `DefFileGenerator/virtual_lab/modbus_sim.py` |
 | Contrôle, recherche, provenance et synchronisation du catalogue | [Service catalogue canonique](../../DefFileGenerator/catalog_service.py) (`deffilegen catalog` et `/api/catalog/*`), [Règles de production](../../DefFileGenerator/production_governor.py), [consolidation](../../DefFileGenerator/range_consolidator.py) |
 | Gouvernance Builder <-> Challenger | [Protocole](../../.autonomy/CHALLENGE_PROTOCOL.md), [registres](../../.autonomy/challenge_ledger.json), [gatekeeper](../../.autonomy/gatekeeper_main.py) et [rôles](../../.autonomy/agents/roles.md) |
 | Résolution des chemins et versions | [Arborescence](../../DefFileGenerator/project_layout.py), [registres de versions](../../DefFileGenerator/versioning.py), [instantanés](../../DefFileGenerator/version_manager.py) |
