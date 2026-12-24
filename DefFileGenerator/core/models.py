@@ -290,12 +290,30 @@ class GeneratorConfig:
     strict_validation: bool | None = None
     encoding: str = "utf-8"
     diagnostics: list[dict[str, Any]] | None = None
+    address_convention: str = "none"
+    byte_order: str | None = None
+    sort_registers: bool = False
+    deduplicate_policy: str = "warn"
+    canonicalize_units: bool = False
+    extract_units_from_name: bool = False
 
     def __post_init__(self) -> None:
         if self.input_file is not None:
             self.input_file = str(self.input_file)
         if self.output is not None:
             self.output = str(self.output)
+        if self.address_convention not in {"none", "auto", "modicon5", "modicon6", "one_based"}:
+            raise ValueError(f"Unknown address convention: {self.address_convention!r}")
+        if self.byte_order is not None:
+            norm_order = self.byte_order.strip().upper()
+            if norm_order:
+                if norm_order not in {"ABCD", "CDAB", "BADC", "DCBA"}:
+                    raise ValueError(f"Unknown byte order: {self.byte_order!r}")
+                self.byte_order = norm_order
+            else:
+                self.byte_order = None
+        if self.deduplicate_policy not in {"warn", "drop", "strict"}:
+            raise ValueError(f"Unknown deduplicate policy: {self.deduplicate_policy!r}")
 
 
 @dataclass

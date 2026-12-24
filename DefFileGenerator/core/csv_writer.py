@@ -442,7 +442,16 @@ def run_generator(
             forced_write=config.forced_write,
         )
         if input_data is not None:
-            processed_rows = generator.process_rows(input_data, config.address_offset)
+            processed_rows = generator.process_rows(
+                input_data,
+                config.address_offset,
+                address_convention=config.address_convention,
+                byte_order=config.byte_order,
+                sort_registers=config.sort_registers,
+                deduplicate_policy=config.deduplicate_policy,
+                canonicalize_units=config.canonicalize_units,
+                extract_units_from_name=config.extract_units_from_name,
+            )
             return bool(
                 generator.write_output_csv(
                     config.output,
@@ -465,7 +474,16 @@ def run_generator(
             except csv.Error:
                 dialect = csv.excel
             reader = csv.DictReader(csvfile, dialect=dialect)
-            processed_rows = generator.process_rows(reader, config.address_offset)
+            processed_rows = generator.process_rows(
+                reader,
+                config.address_offset,
+                address_convention=config.address_convention,
+                byte_order=config.byte_order,
+                sort_registers=config.sort_registers,
+                deduplicate_policy=config.deduplicate_policy,
+                canonicalize_units=config.canonicalize_units,
+                extract_units_from_name=config.extract_units_from_name,
+            )
             return bool(
                 generator.write_output_csv(
                     config.output,

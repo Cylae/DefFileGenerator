@@ -138,7 +138,26 @@ def normalize_type(dtype: Any) -> str:
     suffix = ""
     word_swap = _WORD_SWAP_RE.search(t) is not None
     byte_swap = _BYTE_SWAP_RE.search(t) is not None
-    if any(x in t for x in ["_wb", "big endian"]) or (word_swap and byte_swap):
+    if "abcd" in t:
+        suffix = ""
+    elif "dcba" in t:
+        suffix = "_WB"
+    elif any(
+        x in t
+        for x in (
+            "cdab",
+            "low word first",
+            "lsw first",
+            "word reversed",
+            "little endian word",
+        )
+    ):
+        suffix = "_W"
+    elif any(x in t for x in ("badc", "byte reversed")):
+        suffix = "_B"
+    elif "little endian" in t:
+        suffix = "_WB"
+    elif any(x in t for x in ["_wb", "big endian"]) or (word_swap and byte_swap):
         suffix = "_WB"
     elif byte_swap:
         suffix = "_B"

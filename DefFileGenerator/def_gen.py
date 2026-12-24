@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import csv as csv
 import logging
+import math
 import os
 import re
 import sys
@@ -57,6 +58,17 @@ from DefFileGenerator.core.models import (
     WebdynDefConfig,
     _normalize_address_cached,
     peek_generator,
+)
+from DefFileGenerator.core.protocol_intel import (
+    VALID_ADDRESS_CONVENTIONS,
+    VALID_BYTE_ORDERS,
+    VALID_DEDUPLICATE_POLICIES,
+    apply_byte_order,
+    canonicalize_unit,
+    extract_embedded_unit,
+    parse_scaling_expression,
+    register_sort_key,
+    resolve_modicon_address_str,
 )
 from DefFileGenerator.core.sanitization import (
     calculate_coefficients as _core_calculate_coefficients,
@@ -294,14 +306,35 @@ class Generator:
         )
 
     def process_rows(
-        self, rows: Iterable[dict[str, Any]], address_offset: int = 0
+        self,
+        rows: Iterable[dict[str, Any]],
+        address_offset: int = 0,
+        *,
+        address_convention: str = "none",
+        byte_order: str | None = None,
+        sort_registers: bool = False,
+        deduplicate_policy: str = "warn",
+        canonicalize_units: bool = False,
+        extract_units_from_name: bool = False,
     ) -> Iterator[dict[str, Any]]:
         """Stream and normalize raw register records into validated WebdynSunPM rows."""
+        if address_convention not in VALID_ADDRESS_CONVENTIONS:
+            raise ValueError(f"Unknown address convention: {address_convention!r}")
+        if (
+            byte_order is not None
+            and byte_order.strip()
+            and byte_order.strip().upper() not in VALID_BYTE_ORDERS
+        ):
+            raise ValueError(f"Unknown byte order: {byte_order!r}")
+        if deduplicate_policy not in VALID_DEDUPLICATE_POLICIES:
+            raise ValueError(f"Unknown deduplicate policy: {deduplicate_policy!r}")
+
         seen_names: dict[str, int] = {}
         seen_tags: dict[str, int] = {}
         next_suffix: dict[str, int] = {}
         address_usage: dict[str, dict[str, Any]] = {}
         warned_lines: set[tuple[int, int]] = set()
+        collected: list[dict[str, Any]] | None = [] if sort_registers else None
 
         for line_num, row in enumerate(rows, start=2):
             if not any(v is not None and v != "" for v in row.values()):
@@ -381,6 +414,14 @@ class Generator:
             if not name:
                 name = f"Register_{address}"
 
+            if extract_units_from_name and not unit and name:
+                cleaned_name, extracted_unit = extract_embedded_unit(name)
+                if extracted_unit:
+                    name = cleaned_name
+                    unit = extracted_unit
+            if canonicalize_units and unit:
+                unit = canonicalize_unit(unit)
+
             dtype = self.normalize_type(dtype_raw)
             if not self.validate_type(dtype):
                 self._record(
@@ -390,6 +431,8 @@ class Generator:
                     f"Line {line_num}: Invalid Type '{dtype_raw}' (normalized to '{dtype}'). Skipping."
                 )
                 continue
+            if byte_order:
+                dtype = apply_byte_order(dtype, byte_order, override=False)
 
             match_str = RE_TYPE_STR_CONV.match(dtype)
             if match_str:
@@ -403,6 +446,21 @@ class Generator:
                     address = f"{address}_{match_str.group(1)}"
             elif dtype == "BITS" and "_" not in address:
                 address = f"{address}_0_16"
+
+            if address_convention != "none":
+                resolved_addr, inferred_fc = resolve_modicon_address_str(
+                    address, address_convention
+                )
+                if resolved_addr != address:
+                    self._record(
+                        line_num,
+                        "MODICON_RESOLVED",
+                        "Address",
+                        f"Resolved {address_convention} address {address} -> {resolved_addr}",
+                    )
+                    address = resolved_addr
+                if inferred_fc and not reg_type_str:
+                    reg_type_str = inferred_fc
 
             original = address
             address = self.apply_address_offset(address, address_offset, line_num, name)
@@ -428,6 +486,25 @@ class Generator:
                 )
                 continue
 
+            if factor and not math.isfinite(self._parse_numeric(factor, default=math.nan)):
+                parsed_expr = parse_scaling_expression(factor)
+                if parsed_expr is not None:
+                    expr_gain, expr_offset = parsed_expr
+                    factor = str(expr_gain)
+                    if expr_offset != 0.0:
+                        if not offset:
+                            offset = str(expr_offset)
+                        else:
+                            base_offset = self._parse_numeric(offset, default=math.nan)
+                            if math.isfinite(base_offset):
+                                offset = str(base_offset + expr_offset)
+                    self._record(
+                        line_num,
+                        "SCALING_EXPR_PARSED",
+                        "Factor",
+                        f"Parsed scaling expression into factor={factor}, offset={offset or '0'}",
+                    )
+
             try:
                 coef_a, coef_b = self._calculate_coefficients(
                     factor, offset, scale_factor_str, reject_invalid=True
@@ -448,9 +525,6 @@ class Generator:
                 logging.warning("Line %s: Skipping invalid register access", line_num)
                 continue
 
-            tag = self._process_name_and_tag(
-                name, tag, line_num, seen_names, seen_tags, next_suffix
-            )
             info1 = self._determine_info1(reg_type_str, line_num)
             if self._check_address_overlap(
                 info1, address, dtype, name, line_num, address_usage, warned_lines
@@ -461,6 +535,22 @@ class Generator:
                     "Address",
                     f"Address {address} overlaps an earlier entry in FC{info1}",
                 )
+                if deduplicate_policy == "drop":
+                    self._record(
+                        line_num,
+                        "DROPPED_OVERLAP",
+                        "Address",
+                        f"Dropped overlapping register {name} at {address} in FC{info1}",
+                    )
+                    continue
+                if deduplicate_policy == "strict":
+                    raise ValueError(
+                        f"Line {line_num}: Duplicate or overlapping address {address} in FC{info1} ({name})"
+                    )
+
+            tag = self._process_name_and_tag(
+                name, tag, line_num, seen_names, seen_tags, next_suffix
+            )
 
             if action == "0":
                 norm_action = "0"
@@ -522,7 +612,14 @@ class Generator:
                         key: self.sanitize_csv_field(value) for key, value in processed.items()
                     },
                 )
-            yield processed
+            if collected is not None:
+                collected.append(processed)
+            else:
+                yield processed
+
+        if collected is not None:
+            collected.sort(key=register_sort_key)
+            yield from collected
 
     def _validate_row_info1(
         self,
