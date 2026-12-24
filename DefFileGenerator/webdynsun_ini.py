@@ -602,6 +602,91 @@ def verify_webdynsun_ini(ini_path: Path) -> tuple[bool, list[str]]:
     return _verify_ini_content(ini_path, raw)
 
 
+def _verify_ini_request_row(
+    ini_name: str,
+    line_no: int,
+    cols: list[str],
+    request_sizes: dict[int, int],
+    issues: list[str],
+) -> None:
+    if len(cols) != 10:
+        issues.append(f"{ini_name}:{line_no}: request row must have 10 fields")
+        return
+    try:
+        r_idx = int(cols[0])
+        r_fc = int(cols[2])
+        write_fc = int(cols[3])
+        r_start = int(cols[4])
+        r_nb = int(cols[5])
+    except ValueError:
+        issues.append(f"{ini_name}:{line_no}: non-integer request field")
+        return
+    if r_idx <= 0 or r_idx in request_sizes:
+        issues.append(f"{ini_name}:{line_no}: invalid or duplicate request index")
+    request_sizes[r_idx] = r_nb
+    if cols[6] not in {"1", "2"} or cols[7] not in {"1", "2"}:
+        issues.append(f"{ini_name}:{line_no}: invalid request enable flag")
+    bad_rw = (r_fc == 0 and cols[6] == "1") or (cols[7] == "2" and write_fc != 0)
+    bad_write = cols[7] == "1" and (
+        write_fc not in {5, 6, 15, 16}
+        or (write_fc in {5, 6} and r_nb != 1)
+        or (write_fc in {5, 15} and r_fc not in {0, 1})
+        or (write_fc in {6, 16} and r_fc not in {0, 3})
+        or (write_fc == 16 and r_nb > 123)
+    )
+    if bad_rw or bad_write:
+        issues.append(f"{ini_name}:{line_no}: inconsistent read/write function or width")
+    if r_fc not in {0, 1, 2, 3, 4}:
+        issues.append(f"{ini_name}:{line_no}: invalid read FC {r_fc}")
+    if not (0 <= r_start <= 65535):
+        issues.append(f"{ini_name}:{line_no}: startRegister {r_start} out of bounds")
+    if not (1 <= r_nb <= MAX_WEBDYNSUN_REQUEST_REGS):
+        issues.append(
+            f"{ini_name}:{line_no}: reqNbRegisters {r_nb} out of 1..{MAX_WEBDYNSUN_REQUEST_REGS}"
+        )
+    if r_start + r_nb > 65536:
+        issues.append(f"{ini_name}:{line_no}: request spans beyond the address space")
+
+
+def _verify_ini_variable_row(
+    ini_name: str,
+    line_no: int,
+    cols: list[str],
+    request_sizes: dict[int, int],
+    variable_indices: set[int],
+    issues: list[str],
+) -> None:
+    if len(cols) != 12:
+        issues.append(f"{ini_name}:{line_no}: variable row must have 12 fields")
+        return
+    try:
+        v_idx = int(cols[0])
+        v_req = int(cols[1])
+        v_type = int(cols[3])
+        v_sign = int(cols[4])
+        v_pos = int(cols[5])
+    except ValueError:
+        issues.append(f"{ini_name}:{line_no}: non-integer variable field")
+        return
+    if v_idx <= 0 or v_idx in variable_indices:
+        issues.append(f"{ini_name}:{line_no}: invalid or duplicate variable index")
+    variable_indices.add(v_idx)
+    if v_req not in request_sizes:
+        issues.append(f"{ini_name}:{line_no}: unknown varReqIndex {v_req}")
+    elif v_pos + int(v_type in {5, 6, 7, 8}) > request_sizes[v_req]:
+        issues.append(f"{ini_name}:{line_no}: variable exceeds request size")
+    if _format_coeff(cols[8], "1") is None or _format_coeff(cols[9], "0") is None:
+        issues.append(f"{ini_name}:{line_no}: invalid scaling coefficient")
+    if v_type not in range(1, 11):
+        issues.append(f"{ini_name}:{line_no}: invalid varType {v_type}")
+    if v_sign not in {1, 2}:
+        issues.append(f"{ini_name}:{line_no}: invalid varSigned {v_sign}")
+    if v_pos < 1:
+        issues.append(f"{ini_name}:{line_no}: invalid varPosition {v_pos}")
+    if cols[11].strip() not in _VALID_SUN_ACTIONS:
+        issues.append(f"{ini_name}:{line_no}: invalid varAction '{cols[11]}'")
+
+
 def _verify_ini_content(ini_path: Path, raw: bytes) -> tuple[bool, list[str]]:
     issues: list[str] = []
     if raw.startswith(b"\xef\xbb\xbf"):
@@ -648,80 +733,11 @@ def _verify_ini_content(ini_path: Path, raw: bytes) -> tuple[bool, list[str]]:
 
         cols = s.split(";")
         if in_req:
-            if len(cols) != 10:
-                issues.append(f"{ini_path.name}:{line_no}: request row must have 10 fields")
-                continue
-            try:
-                r_idx = int(cols[0])
-                r_fc = int(cols[2])
-                write_fc = int(cols[3])
-                r_start = int(cols[4])
-                r_nb = int(cols[5])
-            except ValueError:
-                issues.append(f"{ini_path.name}:{line_no}: non-integer request field")
-                continue
-            if r_idx <= 0 or r_idx in request_sizes:
-                issues.append(f"{ini_path.name}:{line_no}: invalid or duplicate request index")
-            request_sizes[r_idx] = r_nb
-            if cols[6] not in {"1", "2"} or cols[7] not in {"1", "2"}:
-                issues.append(f"{ini_path.name}:{line_no}: invalid request enable flag")
-            if (r_fc == 0 and cols[6] == "1") or (
-                (cols[7] == "2" and write_fc != 0)
-                or (
-                    cols[7] == "1"
-                    and (
-                        write_fc not in {5, 6, 15, 16}
-                        or (write_fc in {5, 6} and r_nb != 1)
-                        or (write_fc in {5, 15} and r_fc not in {0, 1})
-                        or (write_fc in {6, 16} and r_fc not in {0, 3})
-                        or (write_fc == 16 and r_nb > 123)
-                    )
-                )
-            ):
-                issues.append(
-                    f"{ini_path.name}:{line_no}: inconsistent read/write function or width"
-                )
-            if r_fc not in {0, 1, 2, 3, 4}:
-                issues.append(f"{ini_path.name}:{line_no}: invalid read FC {r_fc}")
-            if not (0 <= r_start <= 65535):
-                issues.append(f"{ini_path.name}:{line_no}: startRegister {r_start} out of bounds")
-            if not (1 <= r_nb <= MAX_WEBDYNSUN_REQUEST_REGS):
-                issues.append(
-                    f"{ini_path.name}:{line_no}: reqNbRegisters {r_nb} "
-                    f"out of 1..{MAX_WEBDYNSUN_REQUEST_REGS}"
-                )
-            if r_start + r_nb > 65536:
-                issues.append(f"{ini_path.name}:{line_no}: request spans beyond the address space")
+            _verify_ini_request_row(ini_path.name, line_no, cols, request_sizes, issues)
         elif in_var:
-            if len(cols) != 12:
-                issues.append(f"{ini_path.name}:{line_no}: variable row must have 12 fields")
-                continue
-            try:
-                v_idx = int(cols[0])
-                v_req = int(cols[1])
-                v_type = int(cols[3])
-                v_sign = int(cols[4])
-                v_pos = int(cols[5])
-            except ValueError:
-                issues.append(f"{ini_path.name}:{line_no}: non-integer variable field")
-                continue
-            if v_idx <= 0 or v_idx in variable_indices:
-                issues.append(f"{ini_path.name}:{line_no}: invalid or duplicate variable index")
-            variable_indices.add(v_idx)
-            if v_req not in request_sizes:
-                issues.append(f"{ini_path.name}:{line_no}: unknown varReqIndex {v_req}")
-            elif v_pos + int(v_type in {5, 6, 7, 8}) > request_sizes[v_req]:
-                issues.append(f"{ini_path.name}:{line_no}: variable exceeds request size")
-            if _format_coeff(cols[8], "1") is None or _format_coeff(cols[9], "0") is None:
-                issues.append(f"{ini_path.name}:{line_no}: invalid scaling coefficient")
-            if v_type not in range(1, 11):
-                issues.append(f"{ini_path.name}:{line_no}: invalid varType {v_type}")
-            if v_sign not in {1, 2}:
-                issues.append(f"{ini_path.name}:{line_no}: invalid varSigned {v_sign}")
-            if v_pos < 1:
-                issues.append(f"{ini_path.name}:{line_no}: invalid varPosition {v_pos}")
-            if cols[11].strip() not in _VALID_SUN_ACTIONS:
-                issues.append(f"{ini_path.name}:{line_no}: invalid varAction '{cols[11]}'")
+            _verify_ini_variable_row(
+                ini_path.name, line_no, cols, request_sizes, variable_indices, issues
+            )
         else:
             issues.append(f"{ini_path.name}:{line_no}: unexpected content outside tables")
     if in_req or in_var or not request_sizes or not variable_indices:

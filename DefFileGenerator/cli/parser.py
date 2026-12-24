@@ -39,29 +39,8 @@ from .commands_quality import (
 from .metadata import _get_default_output, _guard_source_output, setup_logging
 
 
-def _run_cli(
-    argv: list[str] | None = None,
-    *,
-    handlers: dict[str, Callable[[argparse.Namespace], None]] | None = None,
-) -> None:
-    """
-    Parses CLI arguments and dispatches to the corresponding command handler.
-
-    Args:
-        argv: List of command line arguments (defaults to sys.argv[1:]).
-    """
-    _h = handlers or {}
-    if argv is None:
-        argv = sys.argv[1:]
-    else:
-        if argv and (
-            argv[0].endswith("main.py")
-            or argv[0].endswith("doc_to_webdyn.py")
-            or argv[0] == "main.py"
-            or argv[0] == "doc_to_webdyn.py"
-        ):
-            argv = argv[1:]
-
+def _build_arg_parser() -> argparse.ArgumentParser:
+    """Build and configure the top-level CLI ArgumentParser and all subparsers."""
     parser = argparse.ArgumentParser(
         prog="deffilegen",
         description="WebdynSunPM Definition Tool",
@@ -602,6 +581,99 @@ def _run_cli(
             metavar="PATH",
             help="Save structured JSON events, including failed conversions",
         )
+    return parser
+
+
+def _dispatch_diagnostic_command(
+    args: argparse.Namespace,
+    handler: Callable[[argparse.Namespace], None],
+    input_file: str | None,
+) -> None:
+    """Guard source/output/ledger paths and run extract/validate/generate/run with optional diagnostics."""
+    dest = getattr(args, "output", None)
+    if (
+        not dest
+        and args.command == "run"
+        and not args.template
+        and args.manufacturer
+        and args.model
+    ):
+        dest = _get_default_output(args.manufacturer, args.model)
+    report = getattr(args, "report", None)
+    if dest and args.command in {"run", "generate"} and not args.template:
+        ledger = version_ledger_path(dest)
+        if ledger:
+            for path in (
+                input_file,
+                getattr(args, "mapping", None),
+                dest,
+                report,
+                args.diagnostics,
+            ):
+                _guard_source_output(path, str(ledger))
+    for source in (input_file, getattr(args, "mapping", None)):
+        for target in (dest, report, args.diagnostics):
+            _guard_source_output(source, target)
+    _guard_source_output(dest, report)
+    _guard_source_output(dest, args.diagnostics)
+    _guard_source_output(report, args.diagnostics)
+    if not args.diagnostics:
+        handler(args)
+        return
+    if os.path.exists(args.diagnostics) and not getattr(args, "force", False):
+        raise ValueError("Diagnostics destination already exists")
+    args.events = []
+    success = False
+    failure: BaseException | None = None
+    exit_zero: SystemExit | None = None
+    with staged_text_output(args.diagnostics) as stream:
+        try:
+            handler(args)
+            success = True
+        except SystemExit as exc:
+            if exc.code in (0, None):
+                success = True
+                exit_zero = exc
+            else:
+                args.events.append(
+                    dict(code="COMMAND_FAILED", message=str(exc), line=0, field="command")
+                )
+                failure = exc
+        except Exception as exc:
+            args.events.append(
+                dict(code="COMMAND_FAILED", message=str(exc), line=0, field="command")
+            )
+            failure = exc
+        json.dump(dict(success=success, events=args.events), stream, indent=2, allow_nan=False)
+    if not success and failure is not None:
+        raise failure
+    if exit_zero is not None:
+        raise exit_zero
+
+
+def _run_cli(
+    argv: list[str] | None = None,
+    *,
+    handlers: dict[str, Callable[[argparse.Namespace], None]] | None = None,
+) -> None:
+    """
+    Parses CLI arguments and dispatches to the corresponding command handler.
+
+    Args:
+        argv: List of command line arguments (defaults to sys.argv[1:]).
+    """
+    _h = handlers or {}
+    if argv is None:
+        argv = sys.argv[1:]
+    elif argv and (
+        argv[0].endswith("main.py")
+        or argv[0].endswith("doc_to_webdyn.py")
+        or argv[0] == "main.py"
+        or argv[0] == "doc_to_webdyn.py"
+    ):
+        argv = argv[1:]
+
+    parser = _build_arg_parser()
     args = parser.parse_args(argv)
 
     if getattr(args, "gui", False) or args.command == "gui":
@@ -613,127 +685,58 @@ def _run_cli(
     if getattr(args, "web", False) or args.command == "web":
         from web.app import run_server
 
-        host = getattr(args, "host", "127.0.0.1")
-        port = getattr(args, "port", 8000)
-        open_browser = getattr(args, "open", False)
-        run_server(host=host, port=port, open_browser=open_browser)
+        run_server(
+            host=getattr(args, "host", "127.0.0.1"),
+            port=getattr(args, "port", 8000),
+            open_browser=getattr(args, "open", False),
+        )
         sys.exit(0)
 
     if not args.command:
         parser.print_help()
         sys.exit(2)
 
-    verbose = getattr(args, "verbose", False)
-    quiet = getattr(args, "quiet", False)
-    setup_logging(verbose=verbose, quiet=quiet)
+    setup_logging(verbose=getattr(args, "verbose", False), quiet=getattr(args, "quiet", False))
 
-    # Validate pages/sheet parameters depending on input file type
     input_file = getattr(args, "input_file", None)
     if input_file:
         ext = os.path.splitext(input_file)[1].lower()
         if getattr(args, "pages", None) and ext != ".pdf":
             logging.warning("--pages is only applicable for PDF files. Ignoring.")
-        if getattr(args, "sheet", None) and ext not in (
-            ".xlsx",
-            ".xls",
-            ".xlsm",
-            ".xltx",
-            ".xltm",
-        ):
+        if getattr(args, "sheet", None) and ext not in (".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"):
             logging.warning("--sheet is only applicable for Excel files. Ignoring.")
 
-    if args.command == "discover":
-        _h.get("discover_command", discover_command)(args)
-    elif args.command in {"extract", "validate", "generate", "run"}:
-        handler = {
-            "extract": _h.get("extract_command", extract_command),
-            "validate": _h.get("validate_command", validate_command),
-            "generate": _h.get("generate_command", generate_command),
-            "run": _h.get("run_command", run_command),
-        }[args.command]
-        dest = getattr(args, "output", None)
-        if (
-            not dest
-            and args.command == "run"
-            and not args.template
-            and args.manufacturer
-            and args.model
-        ):
-            dest = _get_default_output(args.manufacturer, args.model)
-        report = getattr(args, "report", None)
-        if dest and args.command in {"run", "generate"} and not args.template:
-            ledger = version_ledger_path(dest)
-            if ledger:
-                for path in (
-                    input_file,
-                    getattr(args, "mapping", None),
-                    dest,
-                    report,
-                    args.diagnostics,
-                ):
-                    _guard_source_output(path, str(ledger))
-        for source in (input_file, getattr(args, "mapping", None)):
-            for target in (dest, report, args.diagnostics):
-                _guard_source_output(source, target)
-        _guard_source_output(dest, report)
-        _guard_source_output(dest, args.diagnostics)
-        _guard_source_output(report, args.diagnostics)
-        if not args.diagnostics:
-            handler(args)
-            return
-        if os.path.exists(args.diagnostics) and not getattr(args, "force", False):
-            raise ValueError("Diagnostics destination already exists")
-        args.events = []
-        success = False
-        failure: BaseException | None = None
-        exit_zero: SystemExit | None = None
-        with staged_text_output(args.diagnostics) as stream:
-            try:
-                handler(args)
-                success = True
-            except SystemExit as exc:
-                if exc.code in (0, None):
-                    success = True
-                    exit_zero = exc
-                else:
-                    args.events.append(
-                        dict(code="COMMAND_FAILED", message=str(exc), line=0, field="command")
-                    )
-                    failure = exc
-            except Exception as exc:
-                args.events.append(
-                    dict(code="COMMAND_FAILED", message=str(exc), line=0, field="command")
-                )
-                failure = exc
-            json.dump(dict(success=success, events=args.events), stream, indent=2, allow_nan=False)
-        if not success and failure is not None:
-            raise failure
-        if exit_zero is not None:
-            raise exit_zero
-    elif args.command == "report":
-        _h.get("report_command", report_command)(args)
-    elif args.command == "tag":
-        _h.get("tag_command", tag_command)(args)
-    elif args.command == "audit":
-        _h.get("audit_command", audit_command)(args)
-    elif args.command == "train":
-        _h.get("train_command", train_command)(args)
-    elif args.command == "batch":
-        _h.get("batch_command", batch_command)(args)
-    elif args.command == "commit":
-        _h.get("commit_command", commit_command)(args)
-    elif args.command in ("history", "log"):
-        _h.get("history_command", history_command)(args)
-    elif args.command == "diff":
-        _h.get("diff_command", diff_command)(args)
-    elif args.command == "restore":
-        _h.get("restore_command", restore_command)(args)
-    elif args.command == "duplicates":
-        _h.get("duplicates_command", duplicates_command)(args)
-    elif args.command == "consolidate":
-        _h.get("consolidate_command", consolidate_command)(args)
-    elif args.command == "catalog":
-        _h.get("catalog_command", catalog_command)(args)
+    diagnostic_cmds: dict[str, tuple[str, Callable[[argparse.Namespace], None]]] = {
+        "extract": ("extract_command", extract_command),
+        "validate": ("validate_command", validate_command),
+        "generate": ("generate_command", generate_command),
+        "run": ("run_command", run_command),
+    }
+    if args.command in diagnostic_cmds:
+        key, default_fn = diagnostic_cmds[args.command]
+        _dispatch_diagnostic_command(args, _h.get(key, default_fn), input_file)
+        return
+
+    simple_cmds: dict[str, tuple[str, Callable[[argparse.Namespace], None]]] = {
+        "discover": ("discover_command", discover_command),
+        "report": ("report_command", report_command),
+        "tag": ("tag_command", tag_command),
+        "audit": ("audit_command", audit_command),
+        "train": ("train_command", train_command),
+        "batch": ("batch_command", batch_command),
+        "commit": ("commit_command", commit_command),
+        "history": ("history_command", history_command),
+        "log": ("history_command", history_command),
+        "diff": ("diff_command", diff_command),
+        "restore": ("restore_command", restore_command),
+        "duplicates": ("duplicates_command", duplicates_command),
+        "consolidate": ("consolidate_command", consolidate_command),
+        "catalog": ("catalog_command", catalog_command),
+    }
+    entry = simple_cmds.get(args.command)
+    if entry is not None:
+        key, default_fn = entry
+        _h.get(key, default_fn)(args)
 
 
 def main(

@@ -39,6 +39,101 @@ def _read_sunspec_output(result: Any) -> str:
         return str(stream.read())
 
 
+def _extract_rows_for_extension(
+    extractor: Any, input_path: str, ext: str, safe_filename: str
+) -> Any:
+    """Dispatch extraction by file extension and map extraction failures to HTTP 400."""
+    try:
+        if ext in (".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"):
+            return extractor.extract_from_excel(input_path)
+        if ext == ".pdf":
+            return extractor.extract_from_pdf(input_path)
+        if ext in {".csv", ".tsv", ".txt"}:
+            return extractor.extract_from_csv(input_path)
+        if ext == ".xml":
+            return extractor.extract_from_xml(input_path)
+        if ext == ".json":
+            return extractor.extract_from_json(input_path)
+        raise HTTPException(status_code=400, detail=f"Unsupported file format '{ext}'.")
+    except HTTPException:
+        raise
+    except Exception:
+        logger.exception("Extraction error for %s", safe_filename)
+        raise HTTPException(
+            status_code=400,
+            detail="Failed to extract registers from uploaded file.",
+        ) from None
+
+
+def _run_optional_sunspec_conversion(
+    input_path: str,
+    full_mapped: list[dict[str, Any]],
+    sunspec_mode: str,
+    manufacturer: str,
+    model: str,
+    category: str,
+    sunspec_base: int,
+    sunspec_ports: int,
+    safe_filename: str,
+    *,
+    output_dir: str,
+) -> tuple[list[dict[str, Any]], str | None]:
+    """Run optional SunSpec evaluation and definition generation when enabled."""
+    if sunspec_mode == "off":
+        return [], None
+    sunspec_files: list[dict[str, Any]] = []
+    sunspec_reason: str | None = None
+    try:
+        from DefFileGenerator.sunspec import (
+            SunSpecCliMode,
+            SunSpecDefinitionGenerator,
+            SunSpecRelevanceEvaluator,
+        )
+
+        evaluator = SunSpecRelevanceEvaluator()
+        decision = evaluator.evaluate(
+            source_path=input_path,
+            raw_text=None,
+            intermediate_rows=full_mapped,
+            cli_mode=SunSpecCliMode(sunspec_mode),
+            manufacturer=manufacturer,
+            model=model,
+            category=category,
+            forced_base_address=sunspec_base,
+            forced_ports=sunspec_ports if sunspec_ports > 0 else None,
+        )
+        sunspec_reason = decision.reason
+        if decision.should_generate and not decision.targets:
+            raise HTTPException(400, "SunSpec evaluation produced no targets.")
+        if decision.should_generate:
+            generator = SunSpecDefinitionGenerator()
+            for tgt in decision.targets:
+                gen_res = generator.generate(
+                    target=tgt,
+                    output_dir=output_dir,
+                    pics_doc=decision.pics_doc,
+                    force_overwrite=True,
+                )
+                s_content = _read_sunspec_output(gen_res)
+                sunspec_files.append(
+                    {
+                        "filename": gen_res.output_path.name,
+                        "register_count": gen_res.register_count,
+                        "is_valid": gen_res.is_valid,
+                        "preview": definition_preview(s_content, limit=200),
+                        "csv_content": s_content,
+                        "profile": tgt.profile.value,
+                        "topology": tgt.topology.value,
+                    }
+                )
+    except HTTPException:
+        raise
+    except Exception:
+        logger.exception("SunSpec evaluation or generation failed for %s", safe_filename)
+        raise HTTPException(400, "SunSpec evaluation or generation failed.") from None
+    return sunspec_files, sunspec_reason
+
+
 def _convert_document(
     input_path: str,
     output_path: str,
@@ -65,27 +160,7 @@ def _convert_document(
     run_gen_fn = run_generator if run_generator_fn is None else run_generator_fn
     protocol = gen_cls.normalize_protocol(protocol)
     extractor = ext_cls()
-    try:
-        if ext in [".xlsx", ".xlsm", ".xltx", ".xltm"]:
-            raw_data = extractor.extract_from_excel(input_path)
-        elif ext == ".pdf":
-            raw_data = extractor.extract_from_pdf(input_path)
-        elif ext in {".csv", ".tsv", ".txt"}:
-            raw_data = extractor.extract_from_csv(input_path)
-        elif ext == ".xml":
-            raw_data = extractor.extract_from_xml(input_path)
-        elif ext == ".json":
-            raw_data = extractor.extract_from_json(input_path)
-        else:
-            raise HTTPException(status_code=400, detail=f"Unsupported file format '{ext}'.")
-    except HTTPException:
-        raise
-    except Exception:
-        logger.exception("Extraction error for %s", safe_filename)
-        raise HTTPException(
-            status_code=400,
-            detail="Failed to extract registers from uploaded file.",
-        ) from None
+    raw_data = _extract_rows_for_extension(extractor, input_path, ext, safe_filename)
 
     try:
         has_data, raw_data_peeked = peek_generator(raw_data)
@@ -202,60 +277,18 @@ def _convert_document(
     filename_model = model_clean or "model"
     out_filename = f"{filename_mfg}_{filename_model}_definition.csv"
 
-    sunspec_files: list[dict[str, Any]] = []
-    sunspec_reason = None
-    if sunspec_mode != "off":
-        try:
-            from DefFileGenerator.sunspec import (
-                SunSpecCliMode,
-                SunSpecDefinitionGenerator,
-                SunSpecRelevanceEvaluator,
-            )
-
-            evaluator = SunSpecRelevanceEvaluator()
-            mode_enum = SunSpecCliMode(sunspec_mode)
-            decision = evaluator.evaluate(
-                source_path=input_path,
-                raw_text=None,
-                intermediate_rows=full_mapped,
-                cli_mode=mode_enum,
-                manufacturer=manufacturer,
-                model=model,
-                category=category,
-                forced_base_address=sunspec_base,
-                forced_ports=sunspec_ports if sunspec_ports > 0 else None,
-            )
-            sunspec_reason = decision.reason
-            if decision.should_generate and not decision.targets:
-                raise HTTPException(400, "SunSpec evaluation produced no targets.")
-            if decision.should_generate:
-                generator = SunSpecDefinitionGenerator()
-                out_dir = os.path.dirname(output_path)
-                for tgt in decision.targets:
-                    gen_res = generator.generate(
-                        target=tgt,
-                        output_dir=out_dir,
-                        pics_doc=decision.pics_doc,
-                        force_overwrite=True,
-                    )
-                    s_content = _read_sunspec_output(gen_res)
-                    s_preview = definition_preview(s_content, limit=200)
-                    sunspec_files.append(
-                        {
-                            "filename": gen_res.output_path.name,
-                            "register_count": gen_res.register_count,
-                            "is_valid": gen_res.is_valid,
-                            "preview": s_preview,
-                            "csv_content": s_content,
-                            "profile": tgt.profile.value,
-                            "topology": tgt.topology.value,
-                        }
-                    )
-        except HTTPException:
-            raise
-        except Exception:
-            logger.exception("SunSpec evaluation or generation failed for %s", safe_filename)
-            raise HTTPException(400, "SunSpec evaluation or generation failed.") from None
+    sunspec_files, sunspec_reason = _run_optional_sunspec_conversion(
+        input_path=input_path,
+        full_mapped=full_mapped,
+        sunspec_mode=sunspec_mode,
+        manufacturer=manufacturer,
+        model=model,
+        category=category,
+        sunspec_base=sunspec_base,
+        sunspec_ports=sunspec_ports,
+        safe_filename=safe_filename,
+        output_dir=os.path.dirname(output_path),
+    )
 
     return {
         "success": True,
