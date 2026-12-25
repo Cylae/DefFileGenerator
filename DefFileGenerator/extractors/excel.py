@@ -16,6 +16,8 @@ from .columns import (
     MODBUS_HEADER_KEYWORDS,
     RE_FIRST_ADDR_CANDIDATE,
     _section_register_type,
+    apply_footnotes_to_row,
+    extract_footnote_definitions,
     infer_table_columns,
     is_secondary_header_row,
 )
@@ -124,6 +126,9 @@ def process_sheet_rows(
     for idx, r in enumerate(rows[:15]):
         if not r:
             continue
+        non_empty_vals = [str(c).strip() for c in r if c is not None and str(c).strip()]
+        if len(non_empty_vals) > 1 and len(set(non_empty_vals)) <= 1:
+            continue
         score = sum(
             1
             for c in r
@@ -184,14 +189,33 @@ def process_sheet_rows(
         pre_text = " ".join(str(c) for c in pre_row if c is not None)
         current_reg_type = _section_register_type(pre_text) or current_reg_type
 
+    candidate_note_lines: list[str] = []
+    for r in rows:
+        non_empty_cells = [str(c).strip() for c in r if c is not None and str(c).strip()]
+        unique_cells = list(dict.fromkeys(non_empty_cells))
+        if len(unique_cells) == 1:
+            candidate_note_lines.append(unique_cells[0])
+        elif len(unique_cells) == 2 and len(unique_cells[0]) <= 8:
+            candidate_note_lines.append(f"{unique_cells[0]} {unique_cells[1]}")
+    footnotes = extract_footnote_definitions(candidate_note_lines)
+
     for row in data_rows:
         row_non_empty = [str(c).strip() for c in row if c is not None and str(c).strip()]
         if not row_non_empty:
             continue
-        if len(row_non_empty) <= 2 and not any(
-            RE_FIRST_ADDR_CANDIDATE.fullmatch(c) for c in row_non_empty
+        unique_non_empty = list(dict.fromkeys(row_non_empty))
+        if len(unique_non_empty) <= 2 and not any(
+            RE_FIRST_ADDR_CANDIDATE.fullmatch(c) for c in unique_non_empty
         ):
-            current_reg_type = _section_register_type(" ".join(row_non_empty)) or current_reg_type
+            banner_text = " ".join(unique_non_empty)
+            sec_fc = _section_register_type(banner_text)
+            if sec_fc:
+                current_reg_type = sec_fc
+                if len(unique_non_empty) == 1 and len(row_non_empty) > 2:
+                    continue
+
+        if len(unique_non_empty) == 1 and extract_footnote_definitions([unique_non_empty[0]]):
+            continue
 
         # Check if this row is a secondary table header row
         if is_secondary_header_row(row):
@@ -226,6 +250,8 @@ def process_sheet_rows(
             )
             if row_dict.get(code_key) is None or str(row_dict.get(code_key)).strip() == "":
                 row_dict[code_key] = current_reg_type
+        if footnotes:
+            apply_footnotes_to_row(row_dict, footnotes)
         yield row_dict
 
 

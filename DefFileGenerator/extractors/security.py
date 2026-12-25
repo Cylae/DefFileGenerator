@@ -8,10 +8,12 @@ import importlib.util
 import io
 import logging
 import os
+import re
 import sys
 import threading
 import zipfile
 from functools import lru_cache
+from pathlib import PurePosixPath
 from typing import Any
 
 try:
@@ -30,9 +32,48 @@ MAX_DOCUMENT_INPUT_BYTES = 128 * 1024 * 1024
 MAX_PDF_PAGES = 10_000
 MAX_HEADER_COLUMNS = 16_384
 
+SUPPORTED_EXTRACT_EXTENSIONS: frozenset[str] = frozenset(
+    {
+        ".pdf",
+        ".xlsx",
+        ".xls",
+        ".xlsm",
+        ".xltx",
+        ".xltm",
+        ".csv",
+        ".tsv",
+        ".txt",
+        ".xml",
+        ".json",
+        ".md",
+        ".html",
+        ".htm",
+        ".docx",
+        ".yaml",
+        ".yml",
+    }
+)
+
 
 class ExtractionError(RuntimeError):
     """Input parsing or resource limits prevented complete register extraction."""
+
+    def __init__(self, message: str, *, code: str | None = None) -> None:
+        super().__init__(message)
+        self.code = code
+
+
+def _check_zip_member_path(filename: str) -> str:
+    """Reject ZipSlip path traversal, drive letters, NUL bytes, and absolute paths."""
+    if "\x00" in filename:
+        raise ExtractionError("Archive member contains NUL byte.")
+    normalized = filename.replace("\\", "/")
+    if normalized.startswith("/") or re.match(r"^[A-Za-z]:", normalized):
+        raise ExtractionError(f"Archive member uses prohibited absolute path: {filename!r}")
+    parts = PurePosixPath(normalized).parts
+    if any(part == ".." for part in parts):
+        raise ExtractionError(f"Archive member escapes archive root (ZipSlip): {filename!r}")
+    return normalized
 
 
 def _read_document_data(filepath: str) -> bytes:
@@ -146,6 +187,7 @@ def _check_excel_archive(
         # and bound actual decompressed bytes across all members against spoofed headers.
         total_decompressed = 0
         for member in members:
+            raw_norm_name = _check_zip_member_path(member.filename)
             with archive.open(member) as raw_member:
                 bounded = _BoundedZipStream(
                     raw_member,
@@ -153,7 +195,7 @@ def _check_excel_archive(
                     archive_limit - total_decompressed,
                     archive_limit=archive_limit,
                 )
-                norm_member_name = member.filename.replace("\\", "/").lstrip("./").lower()
+                norm_member_name = raw_norm_name.lstrip("./").lower()
                 if norm_member_name.endswith(".xml") and (
                     norm_member_name.startswith("xl/") or "sheet" in norm_member_name
                 ):
@@ -163,16 +205,20 @@ def _check_excel_archive(
                         has_defusedxml=has_defusedxml,
                         et_mod=et_mod,
                     )
-                elif norm_member_name.endswith(".rels"):
+                elif norm_member_name.endswith(".rels") or (
+                    norm_member_name.startswith("word/") and norm_member_name.endswith(".xml")
+                ):
                     use_defusedxml = HAS_DEFUSEDXML if has_defusedxml is None else has_defusedxml
                     et_backend = ET if et_mod is None else et_mod
                     if not use_defusedxml or et_backend is None:
-                        raise ExtractionError("defusedxml is required to inspect Excel .rels XML.")
+                        raise ExtractionError("defusedxml is required to inspect OOXML XML.")
                     try:
                         for _, element in et_backend.iterparse(bounded, forbid_dtd=True):
                             element.clear()
                     except SECURITY_EXCEPTIONS + XML_PARSE_ERRORS as exc:
-                        raise ExtractionError(f"Invalid .rels XML: {exc}") from exc
+                        raise ExtractionError(
+                            f"Invalid OOXML XML ({member.filename}): {exc}"
+                        ) from exc
                 else:
                     while bounded.read(65536):
                         pass

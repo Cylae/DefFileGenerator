@@ -348,6 +348,12 @@ def extract_from_json(filepath: str) -> Iterator[Iterator[dict[str, Any]]]:
                     ("discrete_inputs", "2"),
                 ]
                 if isinstance(data, dict):
+                    from .yaml_sunspec import extract_sunspec_model_dict, is_sunspec_model_payload
+
+                    if is_sunspec_model_payload(data):
+                        for item in extract_sunspec_model_dict(data):
+                            yield item
+                        return
                     if data.get("registers") and any(data.get(k) for k, _ in section_map):
                         raise ExtractionError("Cannot mix flat registers and named banks")
                     found_section = False

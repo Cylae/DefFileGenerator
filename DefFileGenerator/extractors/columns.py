@@ -6,7 +6,7 @@ from __future__ import annotations
 import difflib
 import math
 import re
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Sequence
 from functools import lru_cache
 from typing import Any
 
@@ -214,7 +214,7 @@ _REGISTER_TYPES = {
     "4": "Input Register",
 }
 _SECTION_CODE = re.compile(
-    r"\b(?:function\s+code|code\s+fonction|\bfc\b)\s*(?:[:=]\s*)?"
+    r"\b(?:function\s+code|code\s+fonction|\bfc\b|\bfc(?=\d))\s*(?:[:=]\s*)?"
     r"(0x(?:0[1-6f]|1[056])|0?[1-6]|1[056])\b",
     re.IGNORECASE,
 )
@@ -225,6 +225,10 @@ _SECTION_LABEL = re.compile(
     r"eingangsregister|halteregister)\b",
     re.IGNORECASE,
 )
+_HEADING_SECTION_LABEL = re.compile(
+    r"\b(?:coils?|discrete(?:\s+inputs?)?|inputs?|holding)\b",
+    re.IGNORECASE,
+)
 _CODE_ALIASES = Generator().register_type_map
 
 
@@ -233,9 +237,31 @@ def _section_register_type(text: str) -> str | None:
     code = _SECTION_CODE.search(text)
     if code:
         token = code[1].casefold()
-        return _REGISTER_TYPES[_CODE_ALIASES["15" if token == "0x0f" else token]]
+        mapped = _CODE_ALIASES.get("15" if token == "0x0f" else token)
+        if mapped in _REGISTER_TYPES:
+            return _REGISTER_TYPES[mapped]
     if _SECTION_LABEL.search(text):
         return _REGISTER_TYPES[parse_function_code_from_text(text)]
+    return None
+
+
+def section_register_type_from_heading(text: str) -> str | None:
+    """Resolve Modbus function code from an explicit section heading or caption."""
+    explicit = _section_register_type(text)
+    if explicit:
+        return explicit
+    m = _HEADING_SECTION_LABEL.search(text)
+    if not m:
+        return None
+    tok = m.group(0).casefold()
+    if tok.startswith("coil"):
+        return _REGISTER_TYPES["1"]
+    if tok.startswith("discrete"):
+        return _REGISTER_TYPES["2"]
+    if tok.startswith("holding"):
+        return _REGISTER_TYPES["3"]
+    if tok.startswith("input"):
+        return _REGISTER_TYPES["4"]
     return None
 
 
@@ -782,3 +808,318 @@ def normalize_scaling(
             _report(line, "INVALID_SCALING", "ScaleFactor", "Invalid scale divisor")
             raise ExtractionError(f"Invalid ScaleFactor at row {line}")
         row["ScaleFactor"] = "0"
+
+
+# -----------------------------------------------------------------------------
+# Footnote Recovery, Bitfield/Enum Sub-Tables, and SunSpec SF Helpers
+# -----------------------------------------------------------------------------
+
+_SUPERSCRIPT_MAP: dict[str, str] = {
+    "\u00b9": "1",
+    "\u00b2": "2",
+    "\u00b3": "3",
+    "\u2074": "4",
+    "\u2075": "5",
+    "\u2076": "6",
+    "\u2077": "7",
+    "\u2078": "8",
+    "\u2079": "9",
+}
+_FOOTNOTE_DEF_RE = re.compile(
+    r"^\s*(?:(?:note|footnote|remarque|hinweis)\s*)?"
+    r"(?:\*(\d{1,2})|(\d{1,2})\)|\[\^?(\*?\d{1,2})\]|(\*{1,3}))"
+    r"(?:\s*[:.\-\u2013]\s*|\s+)(.+?)\s*$",
+    re.IGNORECASE,
+)
+_FOOTNOTE_NUM_DOT_RE = re.compile(
+    r"^\s*(\d{1,2})\.\s+((?:scale|factor|gain|offset|multiply|divide|unit|note|supported|only|see|valid|when|if|for)\b.+?)\s*$",
+    re.IGNORECASE,
+)
+_FOOTNOTE_INLINE_MARKER_RE = re.compile(
+    r"(?:\s*(?:\*(\d{1,2})|(\d{1,2})\)|\[\^?(\*?\d{1,2})\]|([\u00b9\u00b2\u00b3\u2074-\u2079])))\s*$"
+)
+_FOOTNOTE_PAREN_MARKER_RE = re.compile(r"\s*\((\*?\d{1,2})\)\s*$")
+_FOOTNOTE_SCALE_KV_RE = re.compile(
+    r"\b(?:scale(?:\s*factor)?|scaling|factor|resolution|multiplier)\s*[:=]\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+)|[x*\u00d7/]\s*\d+(?:\.\d+)?|10\s*(?:\^|\*\*)\s*[+-]?\d+)",
+    re.IGNORECASE,
+)
+_FOOTNOTE_GAIN_KV_RE = re.compile(
+    r"\bgain\s*[:=]\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+))",
+    re.IGNORECASE,
+)
+_FOOTNOTE_MUL_RE = re.compile(
+    r"\b(?:multiply|multiplied)\s+by\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+))",
+    re.IGNORECASE,
+)
+_FOOTNOTE_DIV_RE = re.compile(
+    r"\b(?:divide|divided)\s+by\s+([+-]?(?:\d+(?:\.\d+)?|\.\d+))",
+    re.IGNORECASE,
+)
+_FOOTNOTE_OFFSET_KV_RE = re.compile(
+    r"\boffset\s*[:=]\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+))",
+    re.IGNORECASE,
+)
+_SUNSSF_SYMBOL_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*_SF$")
+
+
+def is_sunssf_symbol(token: Any) -> bool:
+    """Return True when *token* looks like a SunSpec scale-factor symbol (e.g. 'A_SF')."""
+    if not isinstance(token, str):
+        return False
+    return _SUNSSF_SYMBOL_RE.fullmatch(token.strip()) is not None
+
+
+def extract_footnote_definitions(lines: Iterable[str]) -> dict[str, str]:
+    """Extract footnote key->text mappings from trailing or adjacent document lines."""
+    defs: dict[str, str] = {}
+    for raw in lines:
+        line = str(raw).strip()
+        if not line or len(line) > 500:
+            continue
+        m = _FOOTNOTE_DEF_RE.match(line)
+        if m:
+            raw_key = m.group(1) or m.group(2) or m.group(3) or m.group(4) or ""
+            key = raw_key.lstrip("*").strip() if raw_key != "*" else "*"
+            note = m.group(5).strip()
+            if key and note:
+                defs[key] = note
+                if raw_key.startswith("*") and raw_key != "*":
+                    defs[raw_key] = note
+            continue
+        m2 = _FOOTNOTE_NUM_DOT_RE.match(line)
+        if m2:
+            key = m2.group(1).strip()
+            note = m2.group(2).strip()
+            if key and note and key not in defs:
+                defs[key] = note
+    return defs
+
+
+def parse_footnote_scaling(note_text: str) -> tuple[float | None, float | None]:
+    """Resolve unambiguous (factor, offset) hints from a footnote text string."""
+    if not note_text or not isinstance(note_text, str):
+        return None, None
+    factor: float | None = None
+    offset: float | None = None
+
+    direct = parse_scaling_expression(note_text.strip())
+    if direct is not None:
+        return direct[0], (direct[1] if direct[1] != 0.0 else None)
+
+    if m := _FOOTNOTE_SCALE_KV_RE.search(note_text):
+        token = m.group(1).strip()
+        parsed = parse_scaling_expression(token)
+        if parsed is not None:
+            factor = parsed[0]
+            if parsed[1] != 0.0:
+                offset = parsed[1]
+        else:
+            val = Generator._parse_numeric(token, default=math.nan)
+            if math.isfinite(val) and val != 0:
+                factor = val
+    elif m := _FOOTNOTE_GAIN_KV_RE.search(note_text):
+        gain = Generator._parse_numeric(m.group(1), default=math.nan)
+        if math.isfinite(gain) and gain != 0 and math.isfinite(1.0 / gain):
+            factor = 1.0 / gain
+    elif m := _FOOTNOTE_MUL_RE.search(note_text):
+        val = Generator._parse_numeric(m.group(1), default=math.nan)
+        if math.isfinite(val) and val != 0:
+            factor = val
+    elif m := _FOOTNOTE_DIV_RE.search(note_text):
+        div = Generator._parse_numeric(m.group(1), default=math.nan)
+        if math.isfinite(div) and div != 0 and math.isfinite(1.0 / div):
+            factor = 1.0 / div
+
+    if m_off := _FOOTNOTE_OFFSET_KV_RE.search(note_text):
+        off = Generator._parse_numeric(m_off.group(1), default=math.nan)
+        if math.isfinite(off):
+            offset = off
+
+    return factor, offset
+
+
+def extract_cell_footnote_markers(
+    text: str, known_keys: Iterable[str] = ()
+) -> tuple[str, list[str]]:
+    """Strip explicit trailing footnote markers from a cell string and return (clean, markers)."""
+    if not text:
+        return "", []
+    known = {str(k).strip() for k in known_keys if str(k).strip()}
+    markers: list[str] = []
+    cleaned = text.strip()
+    for _ in range(3):
+        m = _FOOTNOTE_INLINE_MARKER_RE.search(cleaned)
+        if m:
+            raw_tok = m.group(1) or m.group(2) or m.group(3) or m.group(4) or ""
+            key = _SUPERSCRIPT_MAP.get(raw_tok, raw_tok).lstrip("*").strip()
+            if m.group(1) or m.group(2) or m.group(4) or key in known or raw_tok in known:
+                markers.append(key if key else raw_tok)
+                cleaned = cleaned[: m.start()].rstrip()
+                continue
+        m_paren = _FOOTNOTE_PAREN_MARKER_RE.search(cleaned)
+        if m_paren:
+            raw_tok = m_paren.group(1)
+            key = raw_tok.lstrip("*").strip()
+            if key in known or raw_tok in known:
+                markers.append(key)
+                cleaned = cleaned[: m_paren.start()].rstrip()
+                continue
+        break
+    markers.reverse()
+    return cleaned, markers
+
+
+def apply_footnotes_to_row(row: dict[str, Any], footnotes: dict[str, str]) -> None:
+    """Attach matching footnote notes to *row* and resolve clear scale/offset notes."""
+    if not footnotes:
+        return
+    known_keys = set(footnotes.keys())
+    found_notes: list[dict[str, str]] = list(row.get("footnotes") or [])
+    seen_markers = {str(item.get("marker", "")) for item in found_notes}
+    scaling_marker_found = False
+
+    for key, val in list(row.items()):
+        if key in {"footnotes", "bit_allocations", "enum_values"} or not isinstance(val, str):
+            continue
+        cleaned, markers = extract_cell_footnote_markers(val, known_keys)
+        if not markers:
+            continue
+        matched = [m for m in markers if m in footnotes or f"*{m}" in footnotes]
+        if not matched:
+            continue
+        row[key] = cleaned
+        key_low = key.casefold()
+        if any(tok in key_low for tok in ("factor", "gain", "scale", "offset", "res")):
+            scaling_marker_found = True
+        for marker in matched:
+            note_txt = footnotes.get(marker) or footnotes.get(f"*{marker}", "")
+            if marker not in seen_markers and note_txt:
+                found_notes.append({"marker": marker, "text": note_txt})
+                seen_markers.add(marker)
+
+    if not found_notes:
+        return
+    row["footnotes"] = found_notes
+
+    for note in found_notes:
+        fn_factor, fn_offset = parse_footnote_scaling(note["text"])
+        if fn_factor is not None:
+            has_explicit_factor = any(
+                str(row.get(k) or "").strip() not in {"", "1", "1.0"}
+                for k in ("Factor", "Gain", "ScaleFactor")
+            )
+            if not has_explicit_factor or scaling_marker_found:
+                row["Factor"] = str(fn_factor)
+        if fn_offset is not None:
+            has_explicit_offset = str(row.get("Offset") or "").strip() not in {"", "0", "0.0"}
+            if not has_explicit_offset or scaling_marker_found:
+                row["Offset"] = str(fn_offset)
+
+
+_BIT_SINGLE_RE = re.compile(r"^(?:bits?|b)?\s*(\d{1,2})$", re.IGNORECASE)
+_BIT_RANGE_RE = re.compile(
+    r"^(?:bits?\s*)?b?(\d{1,2})\s*(?:\.\.|[-\u2013\u2014:])\s*b?(\d{1,2})$",
+    re.IGNORECASE,
+)
+_BIT_SHIFT_RE = re.compile(r"^1\s*<<\s*(\d{1,2})$")
+_BIT_MASK_HEX_RE = re.compile(r"^(?:0x([0-9a-fA-F]{1,8})|([0-9a-fA-F]{1,8})h)$", re.IGNORECASE)
+_BIT_PREFIX_LINE_RE = re.compile(
+    r"^\s*(?:bits?\s*\d{1,2}(?:\s*(?:\.\.|[-\u2013\u2014:])\s*\d{1,2})?|0x[0-9a-fA-F]{1,8}|[0-9a-fA-F]{1,8}h|1\s*<<\s*\d{1,2})\s*[:=\-\u2013]?\s*(.*)$",
+    re.IGNORECASE,
+)
+
+
+def parse_bit_spec(token: str, *, max_bits: int = 32) -> tuple[int, int, str] | None:
+    """Parse 'Bit 0', 'Bit 0..3', '0x0001', or '1<<4' into (start_bit, bit_length, hex_mask)."""
+    if not token or not isinstance(token, str):
+        return None
+    s = token.strip()
+    if m := _BIT_RANGE_RE.fullmatch(s):
+        a, b = int(m.group(1)), int(m.group(2))
+        lo, hi = min(a, b), max(a, b)
+        length = hi - lo + 1
+        if 0 <= lo < max_bits and 1 <= length <= max_bits - lo:
+            mask = ((1 << length) - 1) << lo
+            return lo, length, f"0x{mask:04X}"
+        return None
+    if m := _BIT_SINGLE_RE.fullmatch(s):
+        bit = int(m.group(1))
+        if 0 <= bit < max_bits:
+            return bit, 1, f"0x{1 << bit:04X}"
+        return None
+    if m := _BIT_SHIFT_RE.fullmatch(s):
+        bit = int(m.group(1))
+        if 0 <= bit < max_bits:
+            return bit, 1, f"0x{1 << bit:04X}"
+        return None
+    if m := _BIT_MASK_HEX_RE.fullmatch(s):
+        hex_digits = m.group(1) or m.group(2)
+        mask = int(hex_digits, 16)
+        if mask <= 0:
+            return None
+        lsb = (mask & -mask).bit_length() - 1
+        shifted = mask >> lsb
+        # Contiguous bit range check: shifted + 1 must be a power of two.
+        if (shifted & (shifted + 1)) == 0:
+            length = shifted.bit_length()
+            if lsb + length <= max_bits:
+                return lsb, length, f"0x{mask:04X}"
+        return None
+    return None
+
+
+def is_bitfield_subtable_headers(headers: Sequence[str]) -> bool:
+    """Detect standalone bitfield definition table headers like ['Bit', 'Description']."""
+    norm = [
+        RE_CLEAN_WHITESPACE.sub(" ", str(h).strip().casefold()) for h in headers if str(h).strip()
+    ]
+    if len(norm) < 2 or len(norm) > 5:
+        return False
+    has_addr = any(
+        h in {"address", "addr", "adresse", "register", "reg", "registre", "offset"} for h in norm
+    )
+    if has_addr:
+        return False
+    has_bit = any(
+        h in {"bit", "bits", "bit position", "bit pos", "bit no", "mask", "bit mask", "bitmask"}
+        or h.startswith("bit ")
+        for h in norm
+    )
+    has_desc = any(
+        any(
+            term in h
+            for term in (
+                "name",
+                "description",
+                "meaning",
+                "signal",
+                "fault",
+                "alarm",
+                "status",
+                "comment",
+            )
+        )
+        for h in norm
+    )
+    return has_bit and has_desc
+
+
+def is_enum_subtable_headers(headers: Sequence[str]) -> bool:
+    """Detect standalone enum value table headers like ['Value', 'Meaning']."""
+    norm = [
+        RE_CLEAN_WHITESPACE.sub(" ", str(h).strip().casefold()) for h in headers if str(h).strip()
+    ]
+    if len(norm) < 2 or len(norm) > 4:
+        return False
+    has_addr = any(
+        h in {"address", "addr", "adresse", "register", "reg", "registre", "offset", "bit", "bits"}
+        for h in norm
+    )
+    if has_addr:
+        return False
+    has_val = any(h in {"value", "val", "code", "enum", "state", "id"} for h in norm)
+    has_desc = any(
+        any(term in h for term in ("name", "description", "meaning", "status", "state", "label"))
+        for h in norm
+    )
+    return has_val and has_desc

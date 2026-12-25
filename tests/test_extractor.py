@@ -868,6 +868,21 @@ def test_parse_workbook_opens_and_checks_archive_once(
     assert check_calls == 1
 
 
+def test_supported_extract_extensions_parity_and_dispatch(tmp_path: Path) -> None:
+    from DefFileGenerator.batch_parser import ALLOWED_EXTENSIONS as BATCH_EXTS
+    from DefFileGenerator.cli.metadata import ALLOWED_EXTENSIONS as CLI_EXTS
+    from DefFileGenerator.extractor import SUPPORTED_EXTRACT_EXTENSIONS
+
+    assert CLI_EXTS == SUPPORTED_EXTRACT_EXTENSIONS
+    assert BATCH_EXTS == SUPPORTED_EXTRACT_EXTENSIONS
+    assert {".md", ".html", ".htm", ".docx", ".yaml", ".yml"} <= SUPPORTED_EXTRACT_EXTENSIONS
+
+    bad = tmp_path / "manual.bin"
+    bad.write_bytes(b"binary")
+    with pytest.raises(ExtractionError, match="Unsupported extraction extension"):
+        list(Extractor().extract_file(bad))
+
+
 def test_excel_archive_zip_bomb_member_count_guard(tmp_path):
     import zipfile
 

@@ -9,11 +9,10 @@ import sys
 import threading
 from pathlib import Path
 
+from DefFileGenerator.extractors.security import SUPPORTED_EXTRACT_EXTENSIONS
 from DefFileGenerator.io_utils import paths_refer_to_same_file
 
-ALLOWED_EXTENSIONS = frozenset(
-    {".pdf", ".xlsx", ".xls", ".xlsm", ".xltx", ".xltm", ".csv", ".tsv", ".txt", ".xml", ".json"}
-)
+ALLOWED_EXTENSIONS = SUPPORTED_EXTRACT_EXTENSIONS
 _VERSION_LOCK = threading.Lock()
 RE_SLUGIFY = re.compile(r"[^a-zA-Z0-9]")
 
