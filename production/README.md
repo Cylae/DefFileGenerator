@@ -17,11 +17,11 @@ Contains **864 definition files** (`WebdynSunPM/*.csv`), **864 `.ini` companions
 
 | Prefix | Category | Files | Registers | Active Tags |
 |---|---|---:|---:|---:|
-| `BAT_` | Battery | 31 | 14,290 | 2,596 |
-| `COM_` | Logger / Gateway | 34 | 10,658 | 2,164 |
-| `INV_` | Inverter | 394 | 107,061 | 13,077 |
-| `MET_` | Meter | 183 | 32,907 | 2,935 |
-| `OTH_` | Other / IO | 148 | 38,743 | 2,412 |
+| `BAT_` | Battery | 31 | 14,279 | 2,585 |
+| `COM_` | Logger / Gateway | 34 | 10,679 | 2,185 |
+| `INV_` | Inverter | 394 | 106,915 | 12,977 |
+| `MET_` | Meter | 183 | 32,889 | 2,935 |
+| `OTH_` | Other / IO | 148 | 38,734 | 2,412 |
 | `SEN_` | Sensor | 74 | 1,862 | 193 |
 
 ## Manufacturers Inventory
@@ -85,7 +85,7 @@ Contains **864 definition files** (`WebdynSunPM/*.csv`), **864 `.ini` companions
 | [`Hitachi`](./Hitachi/) | 1 | 1 | 1 | 220 | 28 |
 | [`Hopewind`](./Hopewind/) | 1 | 1 | 1 | 78 | 68 |
 | [`Hoymiles`](./Hoymiles/) | 4 | 4 | 4 | 9,645 | 84 |
-| [`Huawei`](./Huawei/) | 29 | 29 | 29 | 6,765 | 1,138 |
+| [`Huawei`](./Huawei/) | 29 | 29 | 29 | 6,714 | 1,138 |
 | [`Hukseflux`](./Hukseflux/) | 4 | 4 | 4 | 80 | 13 |
 | [`Hypercharger`](./Hypercharger/) | 1 | 1 | 1 | 80 | 5 |
 | [`Hyxi`](./Hyxi/) | 5 | 5 | 5 | 887 | 187 |
@@ -96,7 +96,7 @@ Contains **864 definition files** (`WebdynSunPM/*.csv`), **864 `.ini` companions
 | [`Inaccess`](./Inaccess/) | 1 | 1 | 1 | 1,098 | 2 |
 | [`Inepro`](./Inepro/) | 2 | 2 | 2 | 72 | 13 |
 | [`IngenieurBuro`](./IngenieurBuro/) | 7 | 7 | 7 | 39 | 10 |
-| [`Ingeteam`](./Ingeteam/) | 13 | 13 | 13 | 916 | 199 |
+| [`Ingeteam`](./Ingeteam/) | 13 | 13 | 13 | 915 | 198 |
 | [`Intelec`](./Intelec/) | 1 | 1 | 1 | 10 | 0 |
 | [`Janitza`](./Janitza/) | 9 | 9 | 9 | 6,249 | 181 |
 | [`Jema`](./Jema/) | 4 | 4 | 4 | 303 | 66 |
@@ -127,10 +127,10 @@ Contains **864 definition files** (`WebdynSunPM/*.csv`), **864 `.ini` companions
 | [`OG`](./OG/) | 1 | 1 | 1 | 96 | 14 |
 | [`ORNO`](./ORNO/) | 1 | 1 | 1 | 46 | 0 |
 | [`PDL`](./PDL/) | 1 | 1 | 1 | 428 | 428 |
-| [`PQPlus`](./PQPlus/) | 1 | 1 | 1 | 126 | 8 |
+| [`PQPlus`](./PQPlus/) | 1 | 1 | 1 | 108 | 8 |
 | [`Panasonic`](./Panasonic/) | 1 | 1 | 1 | 28 | 4 |
 | [`PhoenixContact`](./PhoenixContact/) | 2 | 2 | 2 | 204 | 7 |
-| [`Pixii`](./Pixii/) | 1 | 1 | 1 | 387 | 387 |
+| [`Pixii`](./Pixii/) | 1 | 1 | 1 | 376 | 376 |
 | [`Polier`](./Polier/) | 3 | 3 | 3 | 462 | 76 |
 | [`PowerElectronics`](./PowerElectronics/) | 3 | 3 | 3 | 522 | 28 |
 | [`Refusol`](./Refusol/) | 2 | 2 | 2 | 679 | 53 |
@@ -154,7 +154,7 @@ Contains **864 definition files** (`WebdynSunPM/*.csv`), **864 `.ini` companions
 | [`Siel`](./Siel/) | 11 | 11 | 11 | 235 | 4 |
 | [`Siemens`](./Siemens/) | 4 | 4 | 4 | 7,540 | 83 |
 | [`Sigenergy`](./Sigenergy/) | 2 | 2 | 2 | 218 | 72 |
-| [`Sinapsi`](./Sinapsi/) | 1 | 1 | 1 | 34 | 34 |
+| [`Sinapsi`](./Sinapsi/) | 1 | 1 | 1 | 55 | 55 |
 | [`Sineng`](./Sineng/) | 2 | 2 | 2 | 485 | 34 |
 | [`Smappee`](./Smappee/) | 1 | 1 | 1 | 207 | 17 |
 | [`Socomec`](./Socomec/) | 20 | 20 | 20 | 6,420 | 144 |
@@ -183,10 +183,10 @@ Contains **864 definition files** (`WebdynSunPM/*.csv`), **864 `.ini` companions
 | [`Victron`](./Victron/) | 79 | 79 | 79 | 3,168 | 109 |
 | [`Waaree`](./Waaree/) | 1 | 1 | 1 | 92 | 5 |
 | [`Waveshare`](./Waveshare/) | 5 | 5 | 5 | 111 | 0 |
-| [`Webdyn`](./Webdyn/) | 6 | 6 | 6 | 202 | 18 |
+| [`Webdyn`](./Webdyn/) | 6 | 6 | 6 | 198 | 18 |
 | [`Weidmuller`](./Weidmuller/) | 2 | 2 | 2 | 277 | 58 |
 | [`X7`](./X7/) | 1 | 1 | 1 | 794 | 746 |
-| [`YaskawaSolectria`](./YaskawaSolectria/) | 1 | 1 | 1 | 349 | 349 |
+| [`YaskawaSolectria`](./YaskawaSolectria/) | 1 | 1 | 1 | 250 | 250 |
 | [`Zelec`](./Zelec/) | 2 | 2 | 2 | 268 | 40 |
 | [`ZeverSolar`](./ZeverSolar/) | 3 | 3 | 3 | 255 | 35 |
 | [`Zigor`](./Zigor/) | 2 | 2 | 2 | 2,751 | 82 |

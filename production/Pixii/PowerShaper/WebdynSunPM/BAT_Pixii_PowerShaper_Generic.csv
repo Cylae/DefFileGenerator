@@ -212,177 +212,166 @@ Modbus;Battery;Pixii;PowerShaper;;;;;;;
 211;3;40338;I16;;TotVArh_SF;totvarh_sf;1.000000;0.000000;;1
 212;3;40339;U32;;Evt;evt_2;1.000000;0.000000;;1
 213;3;39905;I32;;Power regulation set-point (MSB);power_regulation_setpoint_msb;1.000000;0.000000;;1
-214;3;39906;U16;;Power regulation set-point (LSB);power_regulation_setpoint_lsb;1.000000;0.000000;;1
-215;3;39903;U16;;Handshake counter;handshake_counter;1.000000;0.000000;;1
-216;3;39800;U16;;Plant system status;plant_system_status;1.000000;0.000000;;1
-217;3;39920;U32;;Alarms;alarms;1.000000;0.000000;;1
-218;3;39922;U32;;Warnings;warnings;1.000000;0.000000;;1
-219;3;39904;I16;;Power regulation set-point;power_regulation_setpoint;1.000000;0.000000;;1
-220;3;39912;I16;;Actual power regulation;actual_power_regulation;1.000000;0.000000;;1
-221;3;39954;U32;;System available power (MSB);system_available_power_msb;1.000000;0.000000;;1
-222;3;39955;U16;;System available power (LSB);system_available_power_lsb;1.000000;0.000000;;1
-223;3;39915;U16;;Average battery SoC;average_battery_soc;1.000000;0.000000;;1
-224;3;39916;U16;;Battery minimum SoC safety limit;battery_minimum_soc_safety_limit;1.000000;0.000000;;1
-225;3;39917;U16;;Battery maximum SoC safety limit;battery_maximum_soc_safety_limit;1.000000;0.000000;;1
-226;3;39914;U16;;System available energy;system_available_energy;1.000000;0.000000;;1
-227;3;39801;U16;;System status for cabinet 1;system_status_for_cabinet_1;1.000000;0.000000;─;1
-228;3;39802;U16;;System status for cabinet 2 - 32;system_status_for_cabinet_2_32;1.000000;0.000000;─;1
-229;3;39833;U16;;Extended status for cabinet 1;extended_status_for_cabinet_1;1.000000;0.000000;─;1
-230;3;39834;U16;;Extended status for cabinet 2 - 32;extended_status_for_cabinet_2_32;1.000000;0.000000;─;1
-231;3;39865;U16;;System events for cabinet 1;system_events_for_cabinet_1;1.000000;0.000000;─;1
-232;3;39866;U16;;System events for cabinet 2 - 32;system_events_for_cabinet_2_32;1.000000;0.000000;─;1
-233;3;39897;U16;;Not used;not_used;1.000000;0.000000;;1
-234;3;39900_0_16;BITS;;Ready for regulation;ready_for_regulation;1.000000;0.000000;─;1
-235;3;39901_0_16;BITS;;Start regulation;start_regulation;1.000000;0.000000;─;1
-236;3;39902_0_16;BITS;;Reset alarm;reset_alarm;1.000000;0.000000;─;1
-237;3;39904;I16;;Power regulation set- point;power_regulation_set_point;1.000000;0.000000;kW;1
-238;3;39905;I32;;Power regulation set- point (MSB);power_regulation_set_point_msb;1.000000;0.000000;W;1
-239;3;39906;U16;;Power regulation set- point (LSB);power_regulation_set_point_lsb;1.000000;0.000000;;1
-240;3;39907_0_16;BITS;;Enable reactive power;enable_reactive_power;1.000000;0.000000;─;1
-241;3;39908;I16;;Set reactive power;set_reactive_power;1.000000;0.000000;%;1
-242;3;39909_0_16;BITS;;Start battery calibration;start_battery_calibration;1.000000;0.000000;;1
-243;3;39910_0_16;BITS;;Ready for regulation;ready_for_regulation_1;1.000000;0.000000;─;1
-244;3;39911_0_16;BITS;;Regulation started;regulation_started;1.000000;0.000000;─;1
-245;3;39913;U16;;System available power;system_available_power;1.000000;0.000000;kW;1
-246;3;39918;U16;;Average battery SoH;average_battery_soh;1.000000;0.000000;‰ (%, 1 decimal);1
-247;3;39919;U16;;not used;not_used_1;1.000000;0.000000;;1
-248;3;39930;U16;;Control power activate;control_power_activate;1.000000;0.000000;─;1
-249;3;39931;U16;;Communication status;communication_status;1.000000;0.000000;─;1
-250;3;39932;U16;;Remaining charging energy;remaining_charging_energy;1.000000;0.000000;kWh;1
-251;3;39933;U16;;Remaining discharging energy;remaining_discharging_energy;1.000000;0.000000;kWh;1
-252;3;39952;I32;;Actual power regulation (MSB);actual_power_regulation_msb;1.000000;0.000000;W;1
-253;3;39953;U16;;Actual power regulation (LSB);actual_power_regulation_lsb;1.000000;0.000000;;1
-254;3;39956;U32;;System available energy (MSB);system_available_energy_msb;1.000000;0.000000;kWh;1
-255;3;39957;U16;;System available energy (LSB);system_available_energy_lsb;1.000000;0.000000;;1
-256;3;39958;I32;;Cabinet energy imported (MSB);cabinet_energy_imported_msb;1.000000;0.000000;kWh;1
-257;3;39959;U16;;Cabinet energy imported (LSB);cabinet_energy_imported_lsb;1.000000;0.000000;;1
-258;3;39960;I32;;Cabinet energy exported (MSB);cabinet_energy_exported_msb;1.000000;0.000000;kWh;1
-259;3;39961;U16;;Cabinet energy exported (LSB);cabinet_energy_exported_lsb;1.000000;0.000000;;1
-260;3;39962;I32;;Plant energy imported (MSB);plant_energy_imported_msb;1.000000;0.000000;kWh;1
-261;3;39963;U16;;Plant energy imported (LSB);plant_energy_imported_lsb;1.000000;0.000000;;1
-262;3;39964;I32;;Plant energy exported (MSB);plant_energy_exported_msb;1.000000;0.000000;kWh;1
-263;3;39965;U16;;Plant energy exported (LSB);plant_energy_exported_lsb;1.000000;0.000000;;1
-264;3;30000;U16;;Ready for regulation;ready_for_regulation_2;1.000000;0.000000;;1
-265;3;30001;U16;;Currently running service;currently_running_service;1.000000;0.000000;;1
-266;3;30002;U16;;Status for currently running service;status_for_currently_running_service;1.000000;0.000000;;1
-267;3;30003;I32;;Remaining duration of running service;remaining_duration_of_running_service;1.000000;0.000000;s;1
-268;3;30005;U16;;Number of converters;number_of_converters;1.000000;0.000000;;1
-269;3;30009;U16;;Erroneous input value for setting service;erroneous_input_value_for_setting_service;1.000000;0.000000;;1
-270;3;30010;F32;;AC voltage, phase A;ac_voltage_phase_a;1.000000;0.000000;V;1
-271;3;30012;F32;;AC voltage, phase B;ac_voltage_phase_b;1.000000;0.000000;V;1
-272;3;30014;F32;;AC voltage, phase C;ac_voltage_phase_c;1.000000;0.000000;V;1
-273;3;30016;F32;;AC current, phase A;ac_current_phase_a;1.000000;0.000000;A;1
-274;3;30018;F32;;AC current, phase B;ac_current_phase_b;1.000000;0.000000;A;1
-275;3;30020;F32;;AC current, phase C;ac_current_phase_c;1.000000;0.000000;A;1
-276;3;30022;F32;;AC current, total;ac_current_total;1.000000;0.000000;A;1
-277;3;30024;F32;;AC active power, phase A;ac_active_power_phase_a;1.000000;0.000000;kW;1
-278;3;30026;F32;;AC active power, phase B;ac_active_power_phase_b;1.000000;0.000000;kW;1
-279;3;30028;F32;;AC active power, phase C;ac_active_power_phase_c;1.000000;0.000000;kW;1
-280;3;30030;F32;;AC active power, total;ac_active_power_total;1.000000;0.000000;kW;1
-281;3;30032;F32;;AC reactive power, phase A;ac_reactive_power_phase_a;1.000000;0.000000;kVAr;1
-282;3;30034;F32;;AC reactive power, phase B;ac_reactive_power_phase_b;1.000000;0.000000;kVAr;1
-283;3;30036;F32;;AC reactive power, phase C;ac_reactive_power_phase_c;1.000000;0.000000;kVAr;1
-284;3;30038;F32;;AC reactive power, total;ac_reactive_power_total;1.000000;0.000000;kVAr;1
-285;3;30040;F32;;AC apparent power, phase A;ac_apparent_power_phase_a;1.000000;0.000000;kVA;1
-286;3;30042;F32;;AC apparent power, phase B;ac_apparent_power_phase_b;1.000000;0.000000;kVA;1
-287;3;30044;F32;;AC apparent power, phase C;ac_apparent_power_phase_c;1.000000;0.000000;kVA;1
-288;3;30046;F32;;AC apparent power, total;ac_apparent_power_total;1.000000;0.000000;kVA;1
-289;3;30048;F32;;AC frequency;ac_frequency;1.000000;0.000000;Hz;1
-290;3;30050;F32;;AC energy, imported;ac_energy_imported;1.000000;0.000000;kWh;1
-291;3;30052;F32;;AC energy, exported;ac_energy_exported;1.000000;0.000000;;1
-292;3;30054;F32;;DC voltage;dc_voltage;1.000000;0.000000;V;1
-293;3;30056;F32;;DC current;dc_current;1.000000;0.000000;A;1
-294;3;30058;F32;;DC power;dc_power;1.000000;0.000000;kW;1
-295;3;30060;F32;;Battery state of charge, minimum;battery_state_of_charge_minimum;1.000000;0.000000;%;1
-296;3;30062;F32;;Battery state of charge, maximum;battery_state_of_charge_maximum;1.000000;0.000000;%;1
-297;3;30064;F32;;Battery state of charge, average;battery_state_of_charge_average;1.000000;0.000000;%;1
-298;3;30066;F32;;Battery state of health, minimum;battery_state_of_health_minimum;1.000000;0.000000;%;1
-299;3;30068;F32;;Battery state of health, maximum;battery_state_of_health_maximum;1.000000;0.000000;%;1
-300;3;30070;F32;;Battery state of health, average;battery_state_of_health_average;1.000000;0.000000;%;1
-301;3;30072;F32;;System power, total nominal;system_power_total_nominal;1.000000;0.000000;kW;1
-302;3;30074;F32;;System power, maximum available;system_power_maximum_available;1.000000;0.000000;kW;1
-303;3;30076;F32;;System power, available for charging;system_power_available_for_charging;1.000000;0.000000;kW;1
-304;3;30078;F32;;System power, available for discharging;system_power_available_for_discharging;1.000000;0.000000;kW;1
-305;3;30080;F32;;System energy, total nominal;system_energy_total_nominal;1.000000;0.000000;kWh;1
-306;3;30082;F32;;System energy, maximum available;system_energy_maximum_available;1.000000;0.000000;kWh;1
-307;3;30084;F32;;System energy, available for charging;system_energy_available_for_charging;1.000000;0.000000;kWh;1
-308;3;30086;F32;;System energy, available for discharging;system_energy_available_for_discharging;1.000000;0.000000;kWh;1
-309;3;30100;U16;;Number of PV connected modules;number_of_pv_connected_modules;1.000000;0.000000;;1
-310;3;30101;U16;;Number of OK PV connected modules;number_of_ok_pv_connected_modules;1.000000;0.000000;;1
-311;3;30102;F32;;DC input voltage, average;dc_input_voltage_average;1.000000;0.000000;V;1
-312;3;30104;F32;;DC input current, total;dc_input_current_total;1.000000;0.000000;A;1
-313;3;30106;F32;;DC input power, total;dc_input_power_total;1.000000;0.000000;W;1
-314;3;30108;F32;;DC output voltage, average;dc_output_voltage_average;1.000000;0.000000;V;1
-315;3;30110;F32;;DC output current, total;dc_output_current_total;1.000000;0.000000;A;1
-316;3;30112;F32;;DC output power, total;dc_output_power_total;1.000000;0.000000;W;1
-317;3;30114;U16;;Module no. 1;module_no_1;1.000000;0.000000;;1
-318;3;30115;U16;;Module status;module_status;1.000000;0.000000;;1
-319;3;30116;F32;;DC input voltage;dc_input_voltage;1.000000;0.000000;V;1
-320;3;30118;F32;;DC input current;dc_input_current;1.000000;0.000000;A;1
-321;3;30120;F32;;DC input power;dc_input_power;1.000000;0.000000;W;1
-322;3;30122;F32;;DC output voltage;dc_output_voltage;1.000000;0.000000;V;1
-323;3;30124;F32;;DC output current;dc_output_current;1.000000;0.000000;A;1
-324;3;30126;F32;;DC output power;dc_output_power;1.000000;0.000000;W;1
-325;3;30128;U16;;Module no. 2;module_no_2;1.000000;0.000000;;1
-326;3;30129;U16;;Module status;module_status_1;1.000000;0.000000;;1
-327;3;30130;F32;;DC input voltage;dc_input_voltage_1;1.000000;0.000000;V;1
-328;3;30132;F32;;DC input current;dc_input_current_1;1.000000;0.000000;A;1
-329;3;30134;F32;;DC input power;dc_input_power_1;1.000000;0.000000;W;1
-330;3;30136;F32;;DC output voltage;dc_output_voltage_1;1.000000;0.000000;V;1
-331;3;30138;F32;;DC output current;dc_output_current_1;1.000000;0.000000;A;1
-332;3;30140;F32;;DC output power;dc_output_power_1;1.000000;0.000000;W;1
-333;3;30142;U16;;Module no. 3;module_no_3;1.000000;0.000000;;1
-334;3;30143;U16;;Module status;module_status_2;1.000000;0.000000;;1
-335;3;30144;F32;;DC input voltage;dc_input_voltage_2;1.000000;0.000000;V;1
-336;3;30146;F32;;DC input current;dc_input_current_2;1.000000;0.000000;A;1
-337;3;30148;F32;;DC input power;dc_input_power_2;1.000000;0.000000;W;1
-338;3;30150;F32;;DC output voltage;dc_output_voltage_2;1.000000;0.000000;V;1
-339;3;30152;F32;;DC output current;dc_output_current_2;1.000000;0.000000;A;1
-340;3;30154;F32;;DC output power;dc_output_power_2;1.000000;0.000000;W;1
-341;3;30156;U16;;Module no. 4;module_no_4;1.000000;0.000000;;1
-342;3;30157;F32;;Module status;module_status_3;1.000000;0.000000;;1
-343;3;30158;F32;;DC input voltage;dc_input_voltage_3;1.000000;0.000000;V;1
-344;3;30160;F32;;DC input current;dc_input_current_3;1.000000;0.000000;A;1
-345;3;30162;F32;;DC input power;dc_input_power_3;1.000000;0.000000;W;1
-346;3;30164;F32;;DC output voltage;dc_output_voltage_3;1.000000;0.000000;V;1
-347;3;30166;F32;;DC output current;dc_output_current_3;1.000000;0.000000;A;1
-348;3;30168;F32;;DC output power;dc_output_power_3;1.000000;0.000000;W;1
-349;3;30170;U16;;Module no. 5;module_no_5;1.000000;0.000000;;1
-350;3;30171;U16;;Module status;module_status_4;1.000000;0.000000;;1
-351;3;30172;F32;;DC input voltage;dc_input_voltage_4;1.000000;0.000000;V;1
-352;3;30174;F32;;DC input current;dc_input_current_4;1.000000;0.000000;A;1
-353;3;30176;F32;;DC input power;dc_input_power_4;1.000000;0.000000;W;1
-354;3;30178;F32;;DC output voltage;dc_output_voltage_4;1.000000;0.000000;V;1
-355;3;30180;F32;;DC output current;dc_output_current_4;1.000000;0.000000;A;1
-356;3;30182;F32;;DC output power;dc_output_power_4;1.000000;0.000000;W;1
-357;3;30184;U16;;Module no. 6;module_no_6;1.000000;0.000000;;1
-358;3;30185;U16;;Module status;module_status_5;1.000000;0.000000;;1
-359;3;30186;F32;;DC input voltage;dc_input_voltage_5;1.000000;0.000000;V;1
-360;3;30188;F32;;DC input current;dc_input_current_5;1.000000;0.000000;A;1
-361;3;30190;F32;;DC input power;dc_input_power_5;1.000000;0.000000;W;1
-362;3;30192;F32;;DC output voltage;dc_output_voltage_5;1.000000;0.000000;V;1
-363;3;30194;F32;;DC output current;dc_output_current_5;1.000000;0.000000;A;1
-364;3;30196;F32;;DC output power;dc_output_power_5;1.000000;0.000000;W;1
-365;3;30200_0_16;BITS;;Off-grid mode activated;offgrid_mode_activated;1.000000;0.000000;;1
-366;3;30201;U16;;Current trigger transition method;current_trigger_transition_method;1.000000;0.000000;;1
-367;3;30202;U16;;Transition status;transition_status;1.000000;0.000000;;1
-368;3;30203;U16;;Transition error code;transition_error_code;1.000000;0.000000;;1
-369;3;30204;U16;;Converter status;converter_status;1.000000;0.000000;;1
-370;3;30210;F32;;AC voltage from meter, phase A;ac_voltage_from_meter_phase_a;1.000000;0.000000;V;1
-371;3;30212;F32;;AC voltage from meter, phase B;ac_voltage_from_meter_phase_b;1.000000;0.000000;V;1
-372;3;30214;F32;;AC voltage from meter, phase C;ac_voltage_from_meter_phase_c;1.000000;0.000000;V;1
-373;3;30216;U16;;Status of digital input;status_of_digital_input;1.000000;0.000000;;1
-374;3;30217;U16;;Register_30217;register_30217;1.000000;0.000000;;1
-375;3;31000;U16;;Register_31000;register_31000;1.000000;0.000000;count s;1
-376;3;31001;U16;;Register_31001;register_31001;1.000000;0.000000;;1
-377;3;31002;U16;;Register_31002;register_31002;1.000000;0.000000;;1
-378;3;31003;I32;;Register_31003;register_31003;1.000000;0.000000;s;1
-379;3;31009;U16;;Register_31009;register_31009;1.000000;0.000000;;1
-380;3;31020;F32;;Register_31020;register_31020;1.000000;0.000000;kW;1
-381;3;31022;F32;;Register_31022;register_31022;1.000000;0.000000;%;1
-382;3;31024;F32;;Register_31024;register_31024;1.000000;0.000000;kW;1
-383;3;31026;F32;;Register_31026;register_31026;1.000000;0.000000;%;1
-384;3;31028;F32;;Register_31028;register_31028;1.000000;0.000000;kW;1
-385;3;31030;F32;;Register_31030;register_31030;1.000000;0.000000;%;1
-386;3;31070;U16;;0 - no operation, 1 - switch to off- grid, 2 - switch to on-grid. Available from rev 2.3.19.;v_0_no_operation_1_switch_to_off_grid_2_switch_to_ongrid_available_from_rev_2319;1.000000;0.000000;;1
-387;3;31071;U16;;0 - no operation, 1 - switch to off- grid, 2 - switch to using gen- set (only when in off-grid). Available from rev 2.3.19.;v_0_no_operation_1_switch_to_off_grid_2_switch_to_using_gen_set_only_when_in_offgrid_available_from_rev_2319;1.000000;0.000000;;1
+214;3;39903;U16;;Handshake counter;handshake_counter;1.000000;0.000000;;1
+215;3;39800;U16;;Plant system status;plant_system_status;1.000000;0.000000;;1
+216;3;39920;U32;;Alarms;alarms;1.000000;0.000000;;1
+217;3;39922;U32;;Warnings;warnings;1.000000;0.000000;;1
+218;3;39904;I16;;Power regulation set-point;power_regulation_setpoint;1.000000;0.000000;;1
+219;3;39912;I16;;Actual power regulation;actual_power_regulation;1.000000;0.000000;;1
+220;3;39954;U32;;System available power (MSB);system_available_power_msb;1.000000;0.000000;;1
+221;3;39915;U16;;Average battery SoC;average_battery_soc;1.000000;0.000000;;1
+222;3;39916;U16;;Battery minimum SoC safety limit;battery_minimum_soc_safety_limit;1.000000;0.000000;;1
+223;3;39917;U16;;Battery maximum SoC safety limit;battery_maximum_soc_safety_limit;1.000000;0.000000;;1
+224;3;39914;U16;;System available energy;system_available_energy;1.000000;0.000000;;1
+225;3;39801;U16;;System status for cabinet 1;system_status_for_cabinet_1;1.000000;0.000000;─;1
+226;3;39802;U16;;System status for cabinet 2 - 32;system_status_for_cabinet_2_32;1.000000;0.000000;─;1
+227;3;39833;U16;;Extended status for cabinet 1;extended_status_for_cabinet_1;1.000000;0.000000;─;1
+228;3;39834;U16;;Extended status for cabinet 2 - 32;extended_status_for_cabinet_2_32;1.000000;0.000000;─;1
+229;3;39865;U16;;System events for cabinet 1;system_events_for_cabinet_1;1.000000;0.000000;─;1
+230;3;39866;U16;;System events for cabinet 2 - 32;system_events_for_cabinet_2_32;1.000000;0.000000;─;1
+231;3;39897;U16;;Not used;not_used;1.000000;0.000000;;1
+232;3;39900_0_16;BITS;;Ready for regulation;ready_for_regulation;1.000000;0.000000;─;1
+233;3;39901_0_16;BITS;;Start regulation;start_regulation;1.000000;0.000000;─;1
+234;3;39902_0_16;BITS;;Reset alarm;reset_alarm;1.000000;0.000000;─;1
+235;3;39907_0_16;BITS;;Enable reactive power;enable_reactive_power;1.000000;0.000000;─;1
+236;3;39908;I16;;Set reactive power;set_reactive_power;1.000000;0.000000;%;1
+237;3;39909_0_16;BITS;;Start battery calibration;start_battery_calibration;1.000000;0.000000;;1
+238;3;39910_0_16;BITS;;Ready for regulation;ready_for_regulation_1;1.000000;0.000000;─;1
+239;3;39911_0_16;BITS;;Regulation started;regulation_started;1.000000;0.000000;─;1
+240;3;39913;U16;;System available power;system_available_power;1.000000;0.000000;kW;1
+241;3;39918;U16;;Average battery SoH;average_battery_soh;1.000000;0.000000;‰ (%, 1 decimal);1
+242;3;39919;U16;;not used;not_used_1;1.000000;0.000000;;1
+243;3;39930;U16;;Control power activate;control_power_activate;1.000000;0.000000;─;1
+244;3;39931;U16;;Communication status;communication_status;1.000000;0.000000;─;1
+245;3;39932;U16;;Remaining charging energy;remaining_charging_energy;1.000000;0.000000;kWh;1
+246;3;39933;U16;;Remaining discharging energy;remaining_discharging_energy;1.000000;0.000000;kWh;1
+247;3;39952;I32;;Actual power regulation (MSB);actual_power_regulation_msb;1.000000;0.000000;W;1
+248;3;39956;U32;;System available energy (MSB);system_available_energy_msb;1.000000;0.000000;kWh;1
+249;3;39958;I32;;Cabinet energy imported (MSB);cabinet_energy_imported_msb;1.000000;0.000000;kWh;1
+250;3;39960;I32;;Cabinet energy exported (MSB);cabinet_energy_exported_msb;1.000000;0.000000;kWh;1
+251;3;39962;I32;;Plant energy imported (MSB);plant_energy_imported_msb;1.000000;0.000000;kWh;1
+252;3;39964;I32;;Plant energy exported (MSB);plant_energy_exported_msb;1.000000;0.000000;kWh;1
+253;3;30000;U16;;Ready for regulation;ready_for_regulation_2;1.000000;0.000000;;1
+254;3;30001;U16;;Currently running service;currently_running_service;1.000000;0.000000;;1
+255;3;30002;U16;;Status for currently running service;status_for_currently_running_service;1.000000;0.000000;;1
+256;3;30003;I32;;Remaining duration of running service;remaining_duration_of_running_service;1.000000;0.000000;s;1
+257;3;30005;U16;;Number of converters;number_of_converters;1.000000;0.000000;;1
+258;3;30009;U16;;Erroneous input value for setting service;erroneous_input_value_for_setting_service;1.000000;0.000000;;1
+259;3;30010;F32;;AC voltage, phase A;ac_voltage_phase_a;1.000000;0.000000;V;1
+260;3;30012;F32;;AC voltage, phase B;ac_voltage_phase_b;1.000000;0.000000;V;1
+261;3;30014;F32;;AC voltage, phase C;ac_voltage_phase_c;1.000000;0.000000;V;1
+262;3;30016;F32;;AC current, phase A;ac_current_phase_a;1.000000;0.000000;A;1
+263;3;30018;F32;;AC current, phase B;ac_current_phase_b;1.000000;0.000000;A;1
+264;3;30020;F32;;AC current, phase C;ac_current_phase_c;1.000000;0.000000;A;1
+265;3;30022;F32;;AC current, total;ac_current_total;1.000000;0.000000;A;1
+266;3;30024;F32;;AC active power, phase A;ac_active_power_phase_a;1.000000;0.000000;kW;1
+267;3;30026;F32;;AC active power, phase B;ac_active_power_phase_b;1.000000;0.000000;kW;1
+268;3;30028;F32;;AC active power, phase C;ac_active_power_phase_c;1.000000;0.000000;kW;1
+269;3;30030;F32;;AC active power, total;ac_active_power_total;1.000000;0.000000;kW;1
+270;3;30032;F32;;AC reactive power, phase A;ac_reactive_power_phase_a;1.000000;0.000000;kVAr;1
+271;3;30034;F32;;AC reactive power, phase B;ac_reactive_power_phase_b;1.000000;0.000000;kVAr;1
+272;3;30036;F32;;AC reactive power, phase C;ac_reactive_power_phase_c;1.000000;0.000000;kVAr;1
+273;3;30038;F32;;AC reactive power, total;ac_reactive_power_total;1.000000;0.000000;kVAr;1
+274;3;30040;F32;;AC apparent power, phase A;ac_apparent_power_phase_a;1.000000;0.000000;kVA;1
+275;3;30042;F32;;AC apparent power, phase B;ac_apparent_power_phase_b;1.000000;0.000000;kVA;1
+276;3;30044;F32;;AC apparent power, phase C;ac_apparent_power_phase_c;1.000000;0.000000;kVA;1
+277;3;30046;F32;;AC apparent power, total;ac_apparent_power_total;1.000000;0.000000;kVA;1
+278;3;30048;F32;;AC frequency;ac_frequency;1.000000;0.000000;Hz;1
+279;3;30050;F32;;AC energy, imported;ac_energy_imported;1.000000;0.000000;kWh;1
+280;3;30052;F32;;AC energy, exported;ac_energy_exported;1.000000;0.000000;;1
+281;3;30054;F32;;DC voltage;dc_voltage;1.000000;0.000000;V;1
+282;3;30056;F32;;DC current;dc_current;1.000000;0.000000;A;1
+283;3;30058;F32;;DC power;dc_power;1.000000;0.000000;kW;1
+284;3;30060;F32;;Battery state of charge, minimum;battery_state_of_charge_minimum;1.000000;0.000000;%;1
+285;3;30062;F32;;Battery state of charge, maximum;battery_state_of_charge_maximum;1.000000;0.000000;%;1
+286;3;30064;F32;;Battery state of charge, average;battery_state_of_charge_average;1.000000;0.000000;%;1
+287;3;30066;F32;;Battery state of health, minimum;battery_state_of_health_minimum;1.000000;0.000000;%;1
+288;3;30068;F32;;Battery state of health, maximum;battery_state_of_health_maximum;1.000000;0.000000;%;1
+289;3;30070;F32;;Battery state of health, average;battery_state_of_health_average;1.000000;0.000000;%;1
+290;3;30072;F32;;System power, total nominal;system_power_total_nominal;1.000000;0.000000;kW;1
+291;3;30074;F32;;System power, maximum available;system_power_maximum_available;1.000000;0.000000;kW;1
+292;3;30076;F32;;System power, available for charging;system_power_available_for_charging;1.000000;0.000000;kW;1
+293;3;30078;F32;;System power, available for discharging;system_power_available_for_discharging;1.000000;0.000000;kW;1
+294;3;30080;F32;;System energy, total nominal;system_energy_total_nominal;1.000000;0.000000;kWh;1
+295;3;30082;F32;;System energy, maximum available;system_energy_maximum_available;1.000000;0.000000;kWh;1
+296;3;30084;F32;;System energy, available for charging;system_energy_available_for_charging;1.000000;0.000000;kWh;1
+297;3;30086;F32;;System energy, available for discharging;system_energy_available_for_discharging;1.000000;0.000000;kWh;1
+298;3;30100;U16;;Number of PV connected modules;number_of_pv_connected_modules;1.000000;0.000000;;1
+299;3;30101;U16;;Number of OK PV connected modules;number_of_ok_pv_connected_modules;1.000000;0.000000;;1
+300;3;30102;F32;;DC input voltage, average;dc_input_voltage_average;1.000000;0.000000;V;1
+301;3;30104;F32;;DC input current, total;dc_input_current_total;1.000000;0.000000;A;1
+302;3;30106;F32;;DC input power, total;dc_input_power_total;1.000000;0.000000;W;1
+303;3;30108;F32;;DC output voltage, average;dc_output_voltage_average;1.000000;0.000000;V;1
+304;3;30110;F32;;DC output current, total;dc_output_current_total;1.000000;0.000000;A;1
+305;3;30112;F32;;DC output power, total;dc_output_power_total;1.000000;0.000000;W;1
+306;3;30114;U16;;Module no. 1;module_no_1;1.000000;0.000000;;1
+307;3;30115;U16;;Module status;module_status;1.000000;0.000000;;1
+308;3;30116;F32;;DC input voltage;dc_input_voltage;1.000000;0.000000;V;1
+309;3;30118;F32;;DC input current;dc_input_current;1.000000;0.000000;A;1
+310;3;30120;F32;;DC input power;dc_input_power;1.000000;0.000000;W;1
+311;3;30122;F32;;DC output voltage;dc_output_voltage;1.000000;0.000000;V;1
+312;3;30124;F32;;DC output current;dc_output_current;1.000000;0.000000;A;1
+313;3;30126;F32;;DC output power;dc_output_power;1.000000;0.000000;W;1
+314;3;30128;U16;;Module no. 2;module_no_2;1.000000;0.000000;;1
+315;3;30129;U16;;Module status;module_status_1;1.000000;0.000000;;1
+316;3;30130;F32;;DC input voltage;dc_input_voltage_1;1.000000;0.000000;V;1
+317;3;30132;F32;;DC input current;dc_input_current_1;1.000000;0.000000;A;1
+318;3;30134;F32;;DC input power;dc_input_power_1;1.000000;0.000000;W;1
+319;3;30136;F32;;DC output voltage;dc_output_voltage_1;1.000000;0.000000;V;1
+320;3;30138;F32;;DC output current;dc_output_current_1;1.000000;0.000000;A;1
+321;3;30140;F32;;DC output power;dc_output_power_1;1.000000;0.000000;W;1
+322;3;30142;U16;;Module no. 3;module_no_3;1.000000;0.000000;;1
+323;3;30143;U16;;Module status;module_status_2;1.000000;0.000000;;1
+324;3;30144;F32;;DC input voltage;dc_input_voltage_2;1.000000;0.000000;V;1
+325;3;30146;F32;;DC input current;dc_input_current_2;1.000000;0.000000;A;1
+326;3;30148;F32;;DC input power;dc_input_power_2;1.000000;0.000000;W;1
+327;3;30150;F32;;DC output voltage;dc_output_voltage_2;1.000000;0.000000;V;1
+328;3;30152;F32;;DC output current;dc_output_current_2;1.000000;0.000000;A;1
+329;3;30154;F32;;DC output power;dc_output_power_2;1.000000;0.000000;W;1
+330;3;30156;U16;;Module no. 4;module_no_4;1.000000;0.000000;;1
+331;3;30157;U16;;Module status;module_status_3;1.000000;0.000000;;1
+332;3;30158;F32;;DC input voltage;dc_input_voltage_3;1.000000;0.000000;V;1
+333;3;30160;F32;;DC input current;dc_input_current_3;1.000000;0.000000;A;1
+334;3;30162;F32;;DC input power;dc_input_power_3;1.000000;0.000000;W;1
+335;3;30164;F32;;DC output voltage;dc_output_voltage_3;1.000000;0.000000;V;1
+336;3;30166;F32;;DC output current;dc_output_current_3;1.000000;0.000000;A;1
+337;3;30168;F32;;DC output power;dc_output_power_3;1.000000;0.000000;W;1
+338;3;30170;U16;;Module no. 5;module_no_5;1.000000;0.000000;;1
+339;3;30171;U16;;Module status;module_status_4;1.000000;0.000000;;1
+340;3;30172;F32;;DC input voltage;dc_input_voltage_4;1.000000;0.000000;V;1
+341;3;30174;F32;;DC input current;dc_input_current_4;1.000000;0.000000;A;1
+342;3;30176;F32;;DC input power;dc_input_power_4;1.000000;0.000000;W;1
+343;3;30178;F32;;DC output voltage;dc_output_voltage_4;1.000000;0.000000;V;1
+344;3;30180;F32;;DC output current;dc_output_current_4;1.000000;0.000000;A;1
+345;3;30182;F32;;DC output power;dc_output_power_4;1.000000;0.000000;W;1
+346;3;30184;U16;;Module no. 6;module_no_6;1.000000;0.000000;;1
+347;3;30185;U16;;Module status;module_status_5;1.000000;0.000000;;1
+348;3;30186;F32;;DC input voltage;dc_input_voltage_5;1.000000;0.000000;V;1
+349;3;30188;F32;;DC input current;dc_input_current_5;1.000000;0.000000;A;1
+350;3;30190;F32;;DC input power;dc_input_power_5;1.000000;0.000000;W;1
+351;3;30192;F32;;DC output voltage;dc_output_voltage_5;1.000000;0.000000;V;1
+352;3;30194;F32;;DC output current;dc_output_current_5;1.000000;0.000000;A;1
+353;3;30196;F32;;DC output power;dc_output_power_5;1.000000;0.000000;W;1
+354;3;30200_0_16;BITS;;Off-grid mode activated;offgrid_mode_activated;1.000000;0.000000;;1
+355;3;30201;U16;;Current trigger transition method;current_trigger_transition_method;1.000000;0.000000;;1
+356;3;30202;U16;;Transition status;transition_status;1.000000;0.000000;;1
+357;3;30203;U16;;Transition error code;transition_error_code;1.000000;0.000000;;1
+358;3;30204;U16;;Converter status;converter_status;1.000000;0.000000;;1
+359;3;30210;F32;;AC voltage from meter, phase A;ac_voltage_from_meter_phase_a;1.000000;0.000000;V;1
+360;3;30212;F32;;AC voltage from meter, phase B;ac_voltage_from_meter_phase_b;1.000000;0.000000;V;1
+361;3;30214;F32;;AC voltage from meter, phase C;ac_voltage_from_meter_phase_c;1.000000;0.000000;V;1
+362;3;30216;U16;;Status of digital input;status_of_digital_input;1.000000;0.000000;;1
+363;3;30217;U16;;Register_30217;register_30217;1.000000;0.000000;;1
+364;3;31000;U16;;Register_31000;register_31000;1.000000;0.000000;count s;1
+365;3;31001;U16;;Register_31001;register_31001;1.000000;0.000000;;1
+366;3;31002;U16;;Register_31002;register_31002;1.000000;0.000000;;1
+367;3;31003;I32;;Register_31003;register_31003;1.000000;0.000000;s;1
+368;3;31009;U16;;Register_31009;register_31009;1.000000;0.000000;;1
+369;3;31020;F32;;Register_31020;register_31020;1.000000;0.000000;kW;1
+370;3;31022;F32;;Register_31022;register_31022;1.000000;0.000000;%;1
+371;3;31024;F32;;Register_31024;register_31024;1.000000;0.000000;kW;1
+372;3;31026;F32;;Register_31026;register_31026;1.000000;0.000000;%;1
+373;3;31028;F32;;Register_31028;register_31028;1.000000;0.000000;kW;1
+374;3;31030;F32;;Register_31030;register_31030;1.000000;0.000000;%;1
+375;3;31070;U16;;0 - no operation, 1 - switch to off- grid, 2 - switch to on-grid. Available from rev 2.3.19.;v_0_no_operation_1_switch_to_off_grid_2_switch_to_ongrid_available_from_rev_2319;1.000000;0.000000;;1
+376;3;31071;U16;;0 - no operation, 1 - switch to off- grid, 2 - switch to using gen- set (only when in off-grid). Available from rev 2.3.19.;v_0_no_operation_1_switch_to_off_grid_2_switch_to_using_gen_set_only_when_in_offgrid_available_from_rev_2319;1.000000;0.000000;;1
