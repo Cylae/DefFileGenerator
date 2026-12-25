@@ -143,3 +143,18 @@ Integrated Phase 2 streams (`2A` `d3a866bd`, `2B` `551cd5c6`, integration & SSOT
 | `deffilegen catalog verify --json` | `EXECUTED_PASS` | `864/864` valid, `0` stale/invalid |
 | `scripts/dev_actions.py governance-audit` / `docs-audit` | `EXECUTED_PASS` | `GOVERNANCE_ISSUES=0`, `PERSONAL_PATH_HITS=0`, `BROKEN_LOCAL_LINKS=0` |
 | Challenger Sign-Off (`CHG-2026-12-25-PHASE2-VIRTUAL-LAB-LIVE-PROBER`) | `SIGNED_OFF` / `PASS` | `virtual-lab` <-> `modbus-validator` (`3` rounds); read-only safety, target pinning, fingerprinting, SunSpec discovery, optional `.[rtu]`, and cross-word `BITS` (`bit_offset`) verified |
+
+## 2026-12-25 — Phase 3: Web Studio v2 & Desktop GUI Parity (`11abe996`)
+
+Integrated Phase 3 streams (`3A` `15e681d9`, `3B` `dd1f68f2`, integration & SSOT packaging `601c0a5c`, and Round 2->3 Challenger VETO-1/VETO-2/`delay_s` repairs `b5cbb0fa`, `11abe996`) on `feat/v1.0.0`:
+
+- **Stream 3A — Web Studio v2 Modularization & Workbench (`web/routers/{convert,catalog,validation,inspector,lab,system}.py`, `web/services/`, `web/frontend/01..08_*.js`)**: Decomposed `web/app.py` into 6 focused FastAPI routers and `web/services/{documents,lab,library_cache,hooks}.py`, expanded frontend to 8 bundled modules (`219,563` bytes, `288` DOM IDs) adding inline spreadsheet editing, Classic INI packing visualizer, Catalog Quality Observatory (LRU cached), Side-by-Side Diff Workbench, Batch & Virtual Modbus Lab tab (`/api/lab/simulate`), EN/FR i18n, WCAG 2.1 AA accessibility, and Playwright browser E2E (`tests/test_web_playwright_e2e.py`).
+- **Stream 3B — Desktop GUI Parity (`DefFileGenerator/gui_parts/`)**: Aligned the Desktop CustomTkinter/Tkinter GUI with `DefinitionCompiler` and decomposed `convert_tab.py` into `gui_parts/{convert_ui,convert_worker,convert_preview}.py`, alongside `scorecard_panel.py` (`QualityScorecard`), `catalog_browser_tab.py` (`Catalog Browser`), and `wiring_preview_dialog.py` (`Wiring Preview`).
+
+| Gate / Command | Result | Observed Metrics (`11abe996`) |
+|---|---|---|
+| `verify_all.py --full` | `EXECUTED_PASS` (`12/12` gates PASS) | `4,924` passed, `0` failed, `7` skipped, **`84.76%`** coverage; `288` Web DOM IDs, `8` frontend modules (`219,563` bytes), Mypy (`158` source files / `31` Web+GUI files `0` issues), Bandit (`0` High/Medium), Production 5 Pillars (`864/864`), Wheel `def_file_generator-0.5.0-py3-none-any.whl` PASS |
+| `tests/test_web_playwright_e2e.py` | `EXECUTED_PASS` | `1/1` PASS |
+| `tests/test_gui.py` | `EXECUTED_PASS` | `28/28` PASS |
+| `scripts/dev_actions.py governance-audit` / `docs-audit` | `EXECUTED_PASS` | `GOVERNANCE_ISSUES=0`, `PERSONAL_PATH_HITS=0`, `BROKEN_LOCAL_LINKS=0` |
+| Challenger Sign-Off (`CHG-2026-12-25-PHASE3-WEB-STUDIO-GUI-PARITY`) | `SIGNED_OFF` / `PASS` | `cli-web-ux` <-> `adversarial-qa` (`3` rounds); Round 2->3 VETO-1 (`/api/convert` `DefinitionCompiler` alignment), VETO-2 (Classic INI packing breakdown parity), and `delay_s` / async batch cleanup / LRU quality cache fixes verified |
