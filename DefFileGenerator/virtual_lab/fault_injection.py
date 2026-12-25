@@ -55,6 +55,29 @@ class FaultRule:
     def __post_init__(self) -> None:
         if not isinstance(self.mode, FaultMode):
             object.__setattr__(self, "mode", FaultMode(str(self.mode)))
+        for int_field in (
+            "fc",
+            "address_start",
+            "address_end",
+            "address",
+            "unit_id",
+            "trigger_on_call",
+            "repeat",
+        ):
+            val = getattr(self, int_field)
+            if val is not None:
+                if isinstance(val, bool):
+                    raise TypeError(f"{int_field} must not be a bool, got {val!r}")
+                if not isinstance(val, int):
+                    raise TypeError(f"{int_field} must be an int, got {type(val).__name__}")
+        if isinstance(self.delay_s, bool):
+            raise TypeError(f"delay_s must not be a bool, got {self.delay_s!r}")
+        if not isinstance(self.delay_s, (int, float)):
+            raise TypeError(f"delay_s must be a float/int, got {type(self.delay_s).__name__}")
+        if self.fc is not None and not (1 <= self.fc <= 255):
+            raise ValueError(f"fc out of range: {self.fc}")
+        if self.unit_id is not None and not (0 <= self.unit_id <= 255):
+            raise ValueError(f"unit_id out of range: {self.unit_id}")
         if self.trigger_on_call < 1:
             raise ValueError(f"trigger_on_call must be >= 1, got {self.trigger_on_call}")
         if self.repeat is not None and self.repeat < 0:

@@ -465,6 +465,77 @@ def test_fault_injection_all_transport_and_data_modes() -> None:
         assert len(injector.history) == 2
 
 
+def test_odd_length_raw_and_32bit_bits_loopback(tmp_path: Path) -> None:
+    """Odd-length RAW (1-byte, 5-byte) and 32-bit / cross-word BITS must round-trip cleanly."""
+    csv_path = tmp_path / "OTH_VirtualLab_EdgeTypes.csv"
+    csv_path.write_bytes(
+        "\r\n".join(
+            [
+                "Modbus;Other;VirtualLab;EdgeTypes;;;;;;;",
+                "1;3;10_1;RAW;;Raw1;;1.000000;0.000000;;4",
+                "2;3;12_5;RAW;;Raw5;;1.000000;0.000000;;4",
+                "3;3;20_0_32;BITS;;Bits32;;1.000000;0.000000;;4",
+                "4;3;30_12_8;BITS;;BitsCrossWord;;1.000000;0.000000;;4",
+            ]
+        ).encode("utf-8")
+        + b"\r\n"
+    )
+    report = verify_definition_loopback(csv_path, max_registers=None, skip_non_numeric=False)
+    assert report["passed"] is True, report["mismatches"]
+    assert report["csv_signals_verified"] == 4
+
+
+def test_verify_definition_loopback_detects_missing_ini_signal(tmp_path: Path) -> None:
+    """verify_definition_loopback must fail closed when a companion INI drops an expected signal."""
+    csv_path = tmp_path / "MET_VirtualLab_DropSignal.csv"
+    ini_path = tmp_path / "MET_VirtualLab_DropSignal.ini"
+    csv_path.write_bytes(
+        "\r\n".join(
+            [
+                "Modbus;Meter;VirtualLab;DropSignal;;;;;;;",
+                "1;3;100;U16;;SignalA;;1.000000;0.000000;;4",
+                "2;3;101;U16;;SignalB;;1.000000;0.000000;;4",
+            ]
+        ).encode("utf-8")
+        + b"\r\n"
+    )
+    ini_path.write_bytes(
+        "\r\n".join(
+            [
+                "Modbus_RequestsTables={",
+                "1;Req1;3;0;100;2;1;2;;",
+                "}",
+                "Modbus_VariablesTables={",
+                "1;1;SignalA;3;2;1;;;1;0;;4",
+                "}",
+            ]
+        ).encode("utf-8")
+        + b"\r\n"
+    )
+    report = verify_definition_loopback(csv_path, ini_path, max_registers=None)
+    assert report["passed"] is False
+    assert any("INI missing expected signal 'SignalB'" in msg for msg in report["mismatches"])
+
+
+@pytest.mark.parametrize(
+    "bad_kwargs",
+    [
+        {"fc": True},
+        {"unit_id": False},
+        {"address": True},
+        {"address_start": False},
+        {"address_end": True},
+        {"trigger_on_call": True},
+        {"repeat": False},
+        {"delay_s": True},
+    ],
+)
+def test_fault_rule_rejects_bool_coercion(bad_kwargs: dict[str, object]) -> None:
+    """FaultRule must reject bool values on numeric parameters instead of coercing them."""
+    with pytest.raises((TypeError, ValueError)):
+        FaultRule(mode=FaultMode.TIMEOUT, **bad_kwargs)  # type: ignore[arg-type]
+
+
 def test_virtual_lab_cli_self_test(capsys: pytest.CaptureFixture[str]) -> None:
     """CLI --self-test entrypoint must exit 0 and emit JSON PASS summary."""
     rc = main(["--self-test"])

@@ -200,11 +200,22 @@ def _parse_sunpm_address(raw_addr: str, dtype: str = "") -> tuple[int, int | Non
 
 
 def _word_count_for_type(
-    dtype: str, bit_width: int | None = None, byte_len: int | None = None
+    dtype: str,
+    bit_width: int | None = None,
+    byte_len: int | None = None,
+    *,
+    bit_offset: int | None = None,
 ) -> int:
     base = dtype.split("_", 1)[0].upper()
     if base == "BITS":
-        return 1 if bit_width is None or bit_width <= 16 else 2
+        b_off = bit_offset or 0
+        b_wid = 16 if bit_width is None else bit_width
+        total_bits = b_off + b_wid
+        if total_bits <= 16:
+            return 1
+        if total_bits <= 32:
+            return 2
+        return max(1, (total_bits + 15) // 16)
     if base in _TYPE_WORDS:
         return _TYPE_WORDS[base]
     if base in {"STRING", "RAW"}:
@@ -784,7 +795,7 @@ def poll_sunpm_csv(
                 bits, trans_id = _read_bits_on_sock(sock, unit_id, fc, start_addr, 1, trans_id)
                 values[label] = float(bits[0]) * coeff + offset
                 continue
-            word_count = _word_count_for_type(dtype, bit_width, byte_len)
+            word_count = _word_count_for_type(dtype, bit_width, byte_len, bit_offset=bit_offset)
             words, trans_id = _read_registers_on_sock(
                 sock, unit_id, fc, start_addr, word_count, trans_id
             )
@@ -965,10 +976,17 @@ def _encode_synthetic_raw(
     if base_dtype == "BITS":
         b_off = bit_offset or 0
         b_wid = bit_width or 16
-        mask = (1 << min(b_wid, 8)) - 1
-        raw_slice = (idx % mask) + 1 if mask > 1 else 1
-        raw_slice &= (1 << b_wid) - 1
-        return float(raw_slice), encode_u16((raw_slice << b_off) & 0xFFFF)
+        total_bits = b_off + b_wid
+        if b_wid >= 32:
+            raw_slice = (0xA5A50000 + idx) & 0xFFFFFFFF
+        else:
+            mask = (1 << min(b_wid, 8)) - 1
+            raw_slice = (idx % mask) + 1 if mask > 1 else 1
+            raw_slice &= (1 << b_wid) - 1
+        shifted = raw_slice << b_off
+        if total_bits <= 16:
+            return float(raw_slice), encode_u16(shifted & 0xFFFF)
+        return float(raw_slice), encode_u32(shifted & 0xFFFFFFFF)
     if base_dtype == "U8":
         raw_b = 42 + (idx % 100)
         word = (raw_b << 8) if bit_offset == 0 else raw_b
@@ -988,11 +1006,9 @@ def _encode_synthetic_raw(
         text = (prefix * ((eff_len // len(prefix)) + 1))[:eff_len]
         return text, encode_string(text, eff_len)
     if base_dtype == "RAW":
-        eff_len = 2 if byte_len is None else max(2, byte_len)
-        if eff_len % 2:
-            eff_len += 1
-        raw_bytes = bytes(((idx * 17 + pos * 31) & 0xFF) for pos in range(eff_len))
-        return raw_bytes.hex(), encode_raw(raw_bytes, eff_len)
+        logical_len = 2 if byte_len is None else max(1, byte_len)
+        raw_bytes = bytes(((idx * 17 + pos * 31) & 0xFF) for pos in range(logical_len))
+        return raw_bytes.hex(), encode_raw(raw_bytes, logical_len)
     if base_dtype == "IP":
         ip_str = f"10.{(idx >> 8) & 0xFF}.{idx & 0xFF}.{(idx % 250) + 1}"
         return ip_str, encode_ip(ip_str)
@@ -1090,7 +1106,7 @@ def build_unit_from_csv(
             expected_values[label] = float(bit_val_int) * coeff + offset
             continue
 
-        word_count = _word_count_for_type(dtype, bit_width, byte_len)
+        word_count = _word_count_for_type(dtype, bit_width, byte_len, bit_offset=bit_offset)
         slots = [(fc, start_addr + w) for w in range(word_count)]
         masks = _wire_word_masks(base_dtype, swap_suffix, word_count, bit_offset, bit_width)
         conflict = any(
@@ -1256,7 +1272,7 @@ def verify_definition_loopback(
                 if start_addr in bank_u.get(fc, {}):
                     last_non64_by_label[label] = float(bank_u[fc][start_addr]) * coeff + offset
             else:
-                wc = _word_count_for_type(dtype, bit_width, byte_len)
+                wc = _word_count_for_type(dtype, bit_width, byte_len, bit_offset=bit_offset)
                 b = bank_u.get(fc, {})
                 if all(start_addr + w in b for w in range(wc)):
                     words = [b[start_addr + w] for w in range(wc)]
@@ -1267,6 +1283,9 @@ def verify_definition_loopback(
         for lbl in final_is_unsplit64:
             if lbl in last_non64_by_label:
                 ini_fallback_expected[lbl] = last_non64_by_label[lbl]
+        unsplit64_only_labels = final_is_unsplit64 - set(ini_fallback_expected)
+    else:
+        unsplit64_only_labels = set()
 
     mismatches: list[str] = []
     ini_signals_verified = 0
@@ -1293,13 +1312,19 @@ def verify_definition_loopback(
             polled_ini = poll_webdynsun_ini(
                 ini_path, srv.host, srv.port, unit_id=unit_id, skip_non_numeric=True
             )
-            has_numeric_expected = any(not isinstance(v, str) for v in expected_csv.values())
-            if has_numeric_expected and not polled_ini:
+            has_ini_expected = any(
+                not isinstance(v, str) and lbl not in unsplit64_only_labels
+                for lbl, v in expected_csv.items()
+            )
+            if has_ini_expected and not polled_ini:
                 mismatches.append("INI polling returned 0 signals")
             for label, expected in expected_csv.items():
-                if isinstance(expected, str):
+                if isinstance(expected, str) or label in unsplit64_only_labels:
                     continue
-                if label in polled_ini and label not in synth.bit_slice_labels:
+                if label not in polled_ini:
+                    mismatches.append(f"INI missing expected signal {label!r}")
+                    continue
+                if label not in synth.bit_slice_labels:
                     ini_signals_verified += 1
                     ini_exp: float = ini_fallback_expected.get(label, expected)
                     actual = polled_ini[label]
