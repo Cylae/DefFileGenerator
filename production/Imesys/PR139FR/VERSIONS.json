@@ -3,7 +3,14 @@
   "manufacturer": "Imesys",
   "range": "PR139FR",
   "updated_at": "2026-11-26T09:20:58+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "PR139FR.pdf",
+      "relative_path": "sources/IME/PR139FR.pdf",
+      "size_bytes": 110242,
+      "sha256": "0435382818290ecc80bdd81621e706f94ffda46c87ef2655961eca20638a2b58"
+    }
+  ],
   "files": {
     "WebdynSunPM/OTH_Imesys_PR139FR_Generic.csv": {
       "file": "WebdynSunPM/OTH_Imesys_PR139FR_Generic.csv",

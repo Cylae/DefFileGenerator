@@ -3,7 +3,14 @@
   "manufacturer": "Hypercharger",
   "range": "by_alpitronic",
   "updated_at": "2026-11-26T09:20:58+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "EN_HYC_XX_MAN_Load_management_manual_v2.3.pdf",
+      "relative_path": "sources/Hypercharger/EN_HYC_XX_MAN_Load_management_manual_v2.3.pdf",
+      "size_bytes": 827902,
+      "sha256": "f81911c3effe34d22d3b89dbdc0ba5b934f77851da749f0d8e0dca3f290b8f3c"
+    }
+  ],
   "files": {
     "WebdynSunPM/OTH_Hypercharger_by_alpitronic_Generic.csv": {
       "file": "WebdynSunPM/OTH_Hypercharger_by_alpitronic_Generic.csv",

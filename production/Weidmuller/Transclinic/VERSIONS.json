@@ -3,7 +3,14 @@
   "manufacturer": "Weidmuller",
   "range": "Transclinic",
   "updated_at": "2026-11-26T09:21:02+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "Manual_Transclinic_16i_16i_1k5_L_16i_1k5_H_ES_FR_IT_PT.pdf",
+      "relative_path": "sources/Weidmuller/Manual_Transclinic_16i_16i_1k5_L_16i_1k5_H_ES_FR_IT_PT.pdf",
+      "size_bytes": 2740029,
+      "sha256": "c19a248bd9c009e8780644f0b200d2947ba0eadaafda5d30121b658dd80f6714"
+    }
+  ],
   "files": {
     "WebdynSunPM/OTH_Weidmuller_Transclinic_Generic.csv": {
       "file": "WebdynSunPM/OTH_Weidmuller_Transclinic_Generic.csv",

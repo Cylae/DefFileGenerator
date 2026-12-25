@@ -56,3 +56,50 @@ def test_every_manufacturer_has_readme_doc_and_manifest_passes() -> None:
     by_name = {item["filename"]: item["registers"] for item in catalog_data["items"]}
     abb_doc = (production_dir / "ABB" / "README_DOC.md").read_text(encoding="utf-8")
     assert f"`{by_name['INV_ABB_10.5_Generic.csv']}`" in abb_doc
+
+
+def test_every_production_vendor_accounted_for_in_manifest_and_sources_md() -> None:
+    """Verify 100% of production/ vendors are either source-linked or explicitly classified."""
+    sources_dir = REPO_ROOT / "sources"
+    production_dir = REPO_ROOT / "production"
+
+    manifest = json.loads((sources_dir / "MANIFEST.json").read_text(encoding="utf-8"))
+    linked_mfgs = {
+        str(doc["manufacturer"]).casefold()
+        for doc in manifest["documents"]
+        if isinstance(doc, dict) and doc.get("manufacturer")
+    }
+    linked_defs = {
+        str(df).casefold()
+        for doc in manifest["documents"]
+        if isinstance(doc, dict)
+        for df in (doc.get("definitions_generated") or [])
+    }
+
+    unlinked = manifest.get("unlinked_legacy_vendors")
+    assert isinstance(unlinked, list) and unlinked
+    unlinked_by_mfg = {entry["manufacturer"]: entry for entry in unlinked}
+    assert len(unlinked_by_mfg) == len(unlinked)
+    for entry in unlinked:
+        assert entry["classification"] != "unclassified_legacy", entry
+        assert entry["reason"].strip()
+        assert entry["production_ranges"]
+
+    prod_mfgs = {p.name for p in production_dir.iterdir() if p.is_dir()}
+    for mfg in sorted(prod_mfgs):
+        mfg_dir = production_dir / mfg
+        csv_names = {p.name.casefold() for p in mfg_dir.glob("*/WebdynSunPM/*.csv")}
+        is_linked = mfg.casefold() in linked_mfgs or bool(csv_names & linked_defs)
+        if is_linked:
+            assert mfg not in unlinked_by_mfg, (
+                f"{mfg} is linked but also in unlinked_legacy_vendors"
+            )
+        else:
+            assert mfg in unlinked_by_mfg, (
+                f"{mfg} is missing from both documents and unlinked_legacy_vendors"
+            )
+
+    sources_md = (production_dir / "SOURCES.md").read_text(encoding="utf-8")
+    assert "## Legacy & Restricted-Source Vendors (Unlinked Historical Catalog)" in sources_md
+    for mfg in unlinked_by_mfg:
+        assert f"| **{mfg}** |" in sources_md

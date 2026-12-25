@@ -3,7 +3,14 @@
   "manufacturer": "LSI",
   "range": "SRL_LSILASTEM",
   "updated_at": "2026-11-26T09:21:00+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "INSTUM_01242_en.pdf",
+      "relative_path": "sources/LSI/INSTUM_01242_en.pdf",
+      "size_bytes": 1470430,
+      "sha256": "2aa524617749eebcf520a525f1784d8769628524dfa60efa01bbbebb80168928"
+    }
+  ],
   "files": {
     "WebdynSunPM/SEN_LSI_SRL_LSILASTEM_Generic.csv": {
       "file": "WebdynSunPM/SEN_LSI_SRL_LSILASTEM_Generic.csv",

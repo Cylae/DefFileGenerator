@@ -3,7 +3,14 @@
   "manufacturer": "Thermokon",
   "range": "AGS55",
   "updated_at": "2026-12-08T15:08:39+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "Specification_USE-RS485_Modbus_RevO.pdf",
+      "relative_path": "sources/Thermokon/Specification_USE-RS485_Modbus_RevO.pdf",
+      "size_bytes": 907182,
+      "sha256": "956bcb6feee49c10a22c1b6165d7d4285667b520b250b09f8f98101ab53044d7"
+    }
+  ],
   "files": {
     "WebdynSunPM/SEN_Thermokon_AGS55_Generic.csv": {
       "file": "WebdynSunPM/SEN_Thermokon_AGS55_Generic.csv",

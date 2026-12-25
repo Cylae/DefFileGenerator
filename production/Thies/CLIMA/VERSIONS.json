@@ -3,7 +3,14 @@
   "manufacturer": "Thies",
   "range": "CLIMA",
   "updated_at": "2026-11-26T09:21:02+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "4.92xx.x0.xxx_clima_sensor_us_e.pdf",
+      "relative_path": "sources/Thies/4.92xx.x0.xxx_clima_sensor_us_e.pdf",
+      "size_bytes": 5292944,
+      "sha256": "544a0f640ea959ad9ba7a60b5303d8f6942fcbd8b50f4ba5860491b05f28de9f"
+    }
+  ],
   "files": {
     "WebdynSunPM/SEN_Thies_CLIMA_Generic.csv": {
       "file": "WebdynSunPM/SEN_Thies_CLIMA_Generic.csv",

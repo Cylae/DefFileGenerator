@@ -1,0 +1,24 @@
+# Salicru — Documentation Sources & Traçabilité (`README_DOC.md`)
+
+Ce fichier recense toutes les documentations officielles archivées sous [`sources/Salicru/`](./) et indique exactement quels fichiers de définition WebdynSunPM / WebdynSun ont été générés à partir de chaque source.
+
+- **Équipementier** : `Salicru`
+- **Sources officielles archivées** : `1` (`1` spécification(s) Modbus/SunSpec, `0` document(s) complémentaire(s))
+- **Protocole standard** : Modbus RTU / TCP
+- **Paramètres série / réseau** : 9600 bps | 8 data bits, None parity, 1 stop bit | 0-based / 1-based | Word Order: Big-Endian
+- **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)
+- **Catalogue de production** : [`production/Salicru/README_DOC.md`](../../production/Salicru/README_DOC.md)
+
+---
+
+## 1. Spécifications Modbus / SunSpec → Fichiers de définition générés
+
+| ID Source | Document source officiel | Rôle | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
+|---|---|:---:|:---:|---:|:---:|---|
+| `SRC-SAL-001` | [IN73901.pdf](./IN73901.pdf) | `primary_spec` | `PDF` | 1372.5 KiB | `7c09a1ce1c30361c...` | [`INV_Salicru_EQUINOX2_Generic.csv`](../../production/Salicru/EQUINOX2/WebdynSunPM/INV_Salicru_EQUINOX2_Generic.csv) ([`.ini`](../../production/Salicru/EQUINOX2/WebdynSun/INV_Salicru_EQUINOX2_Generic.ini)) |
+
+## 2. Index inverse : Fichier de définition → Source officielle
+
+| Fichier de définition | Source officielle utilisée |
+|---|---|
+| [`INV_Salicru_EQUINOX2_Generic.csv`](../../production/Salicru/EQUINOX2/WebdynSunPM/INV_Salicru_EQUINOX2_Generic.csv) | [IN73901.pdf](./IN73901.pdf) |

@@ -3,7 +3,14 @@
   "manufacturer": "EcsOptec",
   "range": "ECS_Generic",
   "updated_at": "2026-11-26T09:20:57+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "HC_Modbus_Protocol_M1PRO_M3PRO_Technical_description_Rev_1_0.pdf",
+      "relative_path": "sources/EcsOptec/HC_Modbus_Protocol_M1PRO_M3PRO_Technical_description_Rev_1_0.pdf",
+      "size_bytes": 312389,
+      "sha256": "ed2e3affc5623513b7f2b37b0048223497f536f46a471c77d3515eaadcaae747"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_EcsOptec_ECS_GENERIC_Generic.csv": {
       "file": "WebdynSunPM/MET_EcsOptec_ECS_GENERIC_Generic.csv",

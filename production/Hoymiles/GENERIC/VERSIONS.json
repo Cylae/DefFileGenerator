@@ -3,7 +3,14 @@
   "manufacturer": "Hoymiles",
   "range": "GENERIC",
   "updated_at": "2026-11-26T09:20:58+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "Technical-Note-Modbus-implementation-using-3Gen-DTU-Pro-V1.2.pdf",
+      "relative_path": "sources/Hoymiles/Technical-Note-Modbus-implementation-using-3Gen-DTU-Pro-V1.2.pdf",
+      "size_bytes": 2071753,
+      "sha256": "cfa8a751dcb878b98285d92813701bbbe57c45fbbb9e65b636ade9eb4ed05626"
+    }
+  ],
   "files": {
     "WebdynSunPM/COM_Hoymiles_GENERIC_Generic.csv": {
       "file": "WebdynSunPM/COM_Hoymiles_GENERIC_Generic.csv",

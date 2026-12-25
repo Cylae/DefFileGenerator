@@ -3,7 +3,14 @@
   "manufacturer": "Emu",
   "range": "EMUELECTRONIC_EMUPROFESSIONAL",
   "updated_at": "2026-11-26T09:20:57+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "Manual_Modbus-TCP-Interface_Professional_EN.pdf",
+      "relative_path": "sources/Emu/Manual_Modbus-TCP-Interface_Professional_EN.pdf",
+      "size_bytes": 247539,
+      "sha256": "508b53dc3c6e1da7aa9f780838277ee0f4a1e10278a1b19b1fb3ec19a2ff251c"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_Emu_EMUELECTRONIC_EMUPROFESSIONAL_Generic.csv": {
       "file": "WebdynSunPM/MET_Emu_EMUELECTRONIC_EMUPROFESSIONAL_Generic.csv",

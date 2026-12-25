@@ -3,7 +3,14 @@
   "manufacturer": "Zelec",
   "range": "EM35TCPURS",
   "updated_at": "2026-11-26T09:21:02+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "notice-compteur-em35tcpurs-not015502fr.pdf",
+      "relative_path": "sources/Zelec/notice-compteur-em35tcpurs-not015502fr.pdf",
+      "size_bytes": 7536064,
+      "sha256": "e3d5f78286046dc1337e9948754b5514f79f4c055254534d1df3c6332412b08d"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_Zelec_EM35TCPURS_Generic.csv": {
       "file": "WebdynSunPM/MET_Zelec_EM35TCPURS_Generic.csv",

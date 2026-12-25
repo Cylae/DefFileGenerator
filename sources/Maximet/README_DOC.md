@@ -1,0 +1,24 @@
+# Maximet — Documentation Sources & Traçabilité (`README_DOC.md`)
+
+Ce fichier recense toutes les documentations officielles archivées sous [`sources/Maximet/`](./) et indique exactement quels fichiers de définition WebdynSunPM / WebdynSun ont été générés à partir de chaque source.
+
+- **Équipementier** : `Maximet`
+- **Sources officielles archivées** : `1` (`1` spécification(s) Modbus/SunSpec, `0` document(s) complémentaire(s))
+- **Protocole standard** : Modbus RTU / TCP
+- **Paramètres série / réseau** : 9600 bps | 8 data bits, None parity, 1 stop bit | 0-based / 1-based | Word Order: Big-Endian
+- **Index global des sources** : [`sources/README.md`](../README.md) · [`sources/MANIFEST.json`](../MANIFEST.json)
+- **Catalogue de production** : [`production/Maximet/README_DOC.md`](../../production/Maximet/README_DOC.md)
+
+---
+
+## 1. Spécifications Modbus / SunSpec → Fichiers de définition générés
+
+| ID Source | Document source officiel | Rôle | Format | Taille | SHA-256 | Définitions générées (WebdynSunPM `.csv` & WebdynSun `.ini`) |
+|---|---|:---:|:---:|---:|:---:|---|
+| `SRC-MAX-001` | [1957-ps-021-maximet-manual-iss14.pdf](./1957-ps-021-maximet-manual-iss14.pdf) | `primary_spec` | `PDF` | 8887.8 KiB | `30d38e0ee7b94700...` | [`SEN_Maximet_GMX600_Generic.csv`](../../production/Maximet/GMX600/WebdynSunPM/SEN_Maximet_GMX600_Generic.csv) ([`.ini`](../../production/Maximet/GMX600/WebdynSun/SEN_Maximet_GMX600_Generic.ini)) |
+
+## 2. Index inverse : Fichier de définition → Source officielle
+
+| Fichier de définition | Source officielle utilisée |
+|---|---|
+| [`SEN_Maximet_GMX600_Generic.csv`](../../production/Maximet/GMX600/WebdynSunPM/SEN_Maximet_GMX600_Generic.csv) | [1957-ps-021-maximet-manual-iss14.pdf](./1957-ps-021-maximet-manual-iss14.pdf) |

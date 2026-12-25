@@ -3,7 +3,14 @@
   "manufacturer": "Atess",
   "range": "Generic",
   "updated_at": "2026-11-27T12:59:43+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "Atess_Power_HPS-XX_series_Register_List.pdf",
+      "relative_path": "sources/Atess/Atess_Power_HPS-XX_series_Register_List.pdf",
+      "size_bytes": 987490,
+      "sha256": "8c86526e870114928fdeea162d2e7a95d5f26fc660431c494a0ed8ba9efbeaa7"
+    }
+  ],
   "files": {
     "WebdynSunPM/INV_Atess_GENERIC_Generic.csv": {
       "file": "WebdynSunPM/INV_Atess_GENERIC_Generic.csv",

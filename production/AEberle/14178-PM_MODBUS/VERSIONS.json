@@ -3,7 +3,20 @@
   "manufacturer": "AEberle",
   "range": "14178-PM_MODBUS",
   "updated_at": "2026-12-08T15:08:33+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "pqplus-com-protokoll-modbus_3_0.pdf",
+      "relative_path": "sources/PQPlus/pqplus-com-protokoll-modbus_3_0.pdf",
+      "size_bytes": 2396383,
+      "sha256": "766db730562de0938b507364be73dd8e2de3284744648b30a7342349e00f5098"
+    },
+    {
+      "filename": "14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv",
+      "relative_path": "sources/PQPlus/14178-PM_MODBUS_RTU_CPT_PQPLUS_UMD96.csv",
+      "size_bytes": 7027,
+      "sha256": "e20ce8c459407b27023cb4c66c918281c3ba1077edb9d68506b9be6211d346d8"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_AEberle_14178-PM_MODBUS_Generic.csv": {
       "file": "WebdynSunPM/MET_AEberle_14178-PM_MODBUS_Generic.csv",

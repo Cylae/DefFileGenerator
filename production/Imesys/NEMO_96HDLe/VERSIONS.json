@@ -3,7 +3,20 @@
   "manufacturer": "Imesys",
   "range": "NEMO_96HDLe",
   "updated_at": "2026-12-08T15:08:36+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "NEMO96HD_Protokoll.pdf",
+      "relative_path": "sources/IME/NEMO96HD_Protokoll.pdf",
+      "size_bytes": 770129,
+      "sha256": "11e0f08b6221dd90683aa52e3c51125c1baab1ba0bfa90fc0602b80bd36036ce"
+    },
+    {
+      "filename": "PR139FR.pdf",
+      "relative_path": "sources/IME/PR139FR.pdf",
+      "size_bytes": 110242,
+      "sha256": "0435382818290ecc80bdd81621e706f94ffda46c87ef2655961eca20638a2b58"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_Imesys_NEMO_96HDLe_Generic.csv": {
       "file": "WebdynSunPM/MET_Imesys_NEMO_96HDLe_Generic.csv",

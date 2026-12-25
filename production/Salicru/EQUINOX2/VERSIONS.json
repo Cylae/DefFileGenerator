@@ -3,7 +3,14 @@
   "manufacturer": "Salicru",
   "range": "EQUINOX2",
   "updated_at": "2026-11-26T09:21:00+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "IN73901.pdf",
+      "relative_path": "sources/Salicru/IN73901.pdf",
+      "size_bytes": 1405487,
+      "sha256": "7c09a1ce1c30361c8bbaa8819b19508f6bc5478341a084d523deaafb9356708a"
+    }
+  ],
   "files": {
     "WebdynSunPM/INV_Salicru_EQUINOX2_Generic.csv": {
       "file": "WebdynSunPM/INV_Salicru_EQUINOX2_Generic.csv",

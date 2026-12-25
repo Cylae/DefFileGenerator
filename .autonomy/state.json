@@ -46,8 +46,19 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Execute Phase 4 on feat/v1.0.0: Production Catalog Purity, QualityScorecard integration, 7 legacy tag elimination, 944 overlap audit, 71-vendor provenance closure, 5 monolithic vendor + range_consolidator JSON refactors, and catalog expansion toward 950-1,000+ pairs.",
+  "next_micro_task": "Execute Phase 4 Stream 4.4+ on feat/v1.0.0: continue 5 monolithic vendor + range_consolidator JSON refactors and catalog expansion toward 950-1,000+ pairs.",
   "work_log": [
+    {
+      "done": "Phase 4 Stream 4.3A: Source Provenance Closure across 71 missing production/ vendors — archived 38 verified official manuals/SunSpec JSONs across 28 new sources/<Vendor>/ directories (+6 cross-linked vendors = 34 newly closed vendors; 464 total docs / 121 archived vendors / 127 linked vendors), added LEGACY_UNLINKED_VENDOR_CLASSIFICATIONS + unlinked_legacy_vendors (37 explicitly classified vendors = 164/164 production vendors 100% accounted for) in sources/MANIFEST.json & production/SOURCES.md, refreshed CATALOG.json (748 verified_primary, 35 sunspec_pics, 10 datasheet_reference, 71 legacy_unlinked), and verified 864/864 catalog verify + check-sources + docs-audit + governance-audit + verify_all.py --quick.",
+      "sources": [
+        "sources/MANIFEST.json",
+        "production/SOURCES.md",
+        "production/CATALOG.json",
+        "scripts/import_and_organize_sources.py",
+        "tests/test_source_provenance_docs.py"
+      ],
+      "date": "2026-12-25"
+    },
     {
       "done": "Governance: AGENTS.md section 8 (micro-commit/push, Modbus sourcing, Webdyn conformity, token economy), CLAUDE.md pointer, state.json tracking keys",
       "sources": [],
@@ -192,9 +203,13 @@
       {
         "target": "GossenMetrawatt / Woodward 37226C / Delta C2000 / Senseair S8",
         "reason": "Rejected during strict veracity audit (leaflet without table, >25 MiB cap, or raster-only scanned tables)"
+      },
+      {
+        "target": "37 unlinked_legacy_vendors (Alan, AlroSolar, Anexo, AnswerDrives, Atersa, BlueSun, Bonfiglioli, ChauvinArnoux, EcoAdapt, EDMI, Gamesa, Generic, Hitachi, Hopewind, Inaccess, Intelec, INVT, Monichek, Nidec, OG, PowerElectronics, Riello, Robestec, Salgueirinha, Satcon, Secure, SESAutomation, Siebert, Sineng, SLEnergy, SNEF, Socorel, Tata, TMEIC, Trackso, Waaree, ZeverSolar)",
+        "reason": "Explicitly classified in sources/MANIFEST.json (unlinked_legacy_vendors) & production/SOURCES.md: portal/NDA/support-restricted, proprietary OEM/customer tables, site-specific legacy profiles, generic baselines, or defunct/unreachable URLs; 0 unclassified vendors across all 164 production manufacturers."
       }
     ]
   },
-  "commit_hash": "11abe996",
+  "commit_hash": "c3b5a45d",
   "updated_at": "2026-12-25T14:00:00+00:00"
 }

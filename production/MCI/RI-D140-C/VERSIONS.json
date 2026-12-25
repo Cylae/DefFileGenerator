@@ -3,7 +3,14 @@
   "manufacturer": "MCI",
   "range": "RI-D140-C",
   "updated_at": "2026-11-26T09:21:00+00:00",
-  "sources": [],
+  "sources": [
+    {
+      "filename": "RI-D140-C-COMM-V01.pdf",
+      "relative_path": "sources/MCI/RI-D140-C-COMM-V01.pdf",
+      "size_bytes": 546646,
+      "sha256": "6323746c9db45a6fa5b1b152ddea7ea5d1865c8d2c33ab0e2b963ed973966368"
+    }
+  ],
   "files": {
     "WebdynSunPM/MET_MCI_RI-D140-C_Generic.csv": {
       "file": "WebdynSunPM/MET_MCI_RI-D140-C_Generic.csv",
