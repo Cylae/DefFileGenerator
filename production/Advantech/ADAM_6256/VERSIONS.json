@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Advantech",
+  "range": "ADAM_6256",
+  "updated_at": "2026-12-25T14:14:58+00:00",
+  "sources": [
+    {
+      "filename": "ADAM-6200_User_Manual_Ed.5_FINAL.pdf",
+      "size_bytes": 7933815,
+      "sha256": "c5dbd750c3cc4bf5a20b6a40647ff105aa08be0a3732c9779197b00c5a178d1f"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_Advantech_ADAM_6256_Generic.csv": {
+      "file": "WebdynSunPM/OTH_Advantech_ADAM_6256_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "634426dfd8a696699ca892b2fe7d263f3abc450b4cef410a99e5f89d522734b2",
+      "size_bytes": 7956,
+      "register_count": 90,
+      "updated_at": "2026-12-25T14:14:58+00:00",
+      "sources": [
+        "ADAM-6200_User_Manual_Ed.5_FINAL.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "634426dfd8a696699ca892b2fe7d263f3abc450b4cef410a99e5f89d522734b2",
+          "size_bytes": 7956,
+          "register_count": 90,
+          "updated_at": "2026-12-25T14:14:58+00:00",
+          "sources": [
+            "ADAM-6200_User_Manual_Ed.5_FINAL.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_Advantech_ADAM_6256_Generic.ini": {
+      "file": "WebdynSun/OTH_Advantech_ADAM_6256_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "42d41f1a16e3ad0ba2bea5e2f6a320688de6ddd200d9ee7ad3824329ef867185",
+      "size_bytes": 6895,
+      "register_count": 90,
+      "updated_at": "2026-12-25T14:14:58+00:00",
+      "sources": [
+        "ADAM-6200_User_Manual_Ed.5_FINAL.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "42d41f1a16e3ad0ba2bea5e2f6a320688de6ddd200d9ee7ad3824329ef867185",
+          "size_bytes": 6895,
+          "register_count": 90,
+          "updated_at": "2026-12-25T14:14:58+00:00",
+          "sources": [
+            "ADAM-6200_User_Manual_Ed.5_FINAL.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

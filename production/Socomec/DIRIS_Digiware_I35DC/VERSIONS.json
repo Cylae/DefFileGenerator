@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Socomec",
+  "range": "DIRIS_Digiware_I35DC",
+  "updated_at": "2026-12-25T14:17:13+00:00",
+  "sources": [
+    {
+      "filename": "DIRIS Digiware I-35 DC.pdf",
+      "size_bytes": 1543251,
+      "sha256": "fdaed02aef6150959477a5bf235ba7612a971983cfd1a7e1e0981966fae5981e"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Socomec_DIRIS_Digiware_I35DC_Generic.csv": {
+      "file": "WebdynSunPM/MET_Socomec_DIRIS_Digiware_I35DC_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "21d4175c44b830a53f14897deef1bd9826efc0fda9dea4c6b9843d06ce849969",
+      "size_bytes": 44579,
+      "register_count": 355,
+      "updated_at": "2026-12-25T14:17:13+00:00",
+      "sources": [
+        "DIRIS Digiware I-35 DC.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2548de840fa26cbdec519935f8e5a1eca7e631f76c5434cc5e84be1c840ed46e",
+          "size_bytes": 43430,
+          "register_count": 345,
+          "updated_at": "2026-12-25T14:16:54+00:00",
+          "sources": [
+            "DIRIS Digiware I-35 DC.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "21d4175c44b830a53f14897deef1bd9826efc0fda9dea4c6b9843d06ce849969",
+          "size_bytes": 44579,
+          "register_count": 355,
+          "updated_at": "2026-12-25T14:17:13+00:00",
+          "sources": [
+            "DIRIS Digiware I-35 DC.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Socomec_DIRIS_Digiware_I35DC_Generic.ini": {
+      "file": "WebdynSun/MET_Socomec_DIRIS_Digiware_I35DC_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "6dd49c60c2438ed7fec9dd5174d7a38e378794e3b46a53ca06ae8ff7f99e0bba",
+      "size_bytes": 26144,
+      "register_count": 354,
+      "updated_at": "2026-12-25T14:17:13+00:00",
+      "sources": [
+        "DIRIS Digiware I-35 DC.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "80191edc809a8022e24498b9bcb47444ae20a6102972535800d50a3be11399dd",
+          "size_bytes": 25800,
+          "register_count": 344,
+          "updated_at": "2026-12-25T14:16:54+00:00",
+          "sources": [
+            "DIRIS Digiware I-35 DC.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "6dd49c60c2438ed7fec9dd5174d7a38e378794e3b46a53ca06ae8ff7f99e0bba",
+          "size_bytes": 26144,
+          "register_count": 354,
+          "updated_at": "2026-12-25T14:17:13+00:00",
+          "sources": [
+            "DIRIS Digiware I-35 DC.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

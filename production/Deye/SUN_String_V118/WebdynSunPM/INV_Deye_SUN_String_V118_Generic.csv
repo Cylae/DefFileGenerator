@@ -1,0 +1,262 @@
+Modbus;Inverter;Deye;SUN String Inverter (V1.18);;;;;;;
+1;3;0;U16;;Device type;device_type;1.000000;0.000000;;4
+2;3;1;U16;;Modbus address;UNIT_ID;1.000000;0.000000;;4
+3;3;2;U16;;Communication protocol version;communication_protocol_version;1.000000;0.000000;;4
+4;3;3;U16;;SN byte 01;SERIAL;1.000000;0.000000;;4
+5;3;4;U16;;SN byte 03;sn_byte_03;1.000000;0.000000;;4
+6;3;5;U16;;SN byte 05;sn_byte_05;1.000000;0.000000;;4
+7;3;6;U16;;SN byte 07;sn_byte_07;1.000000;0.000000;;4
+8;3;7;U16;;SN byte 09;sn_byte_09;1.000000;0.000000;;4
+9;3;8;U16;;Rated Power;P_RATED;1.000000;0.000000;;4
+10;3;13;U16;;Firmware version of control board;firmware_version_of_control_board;1.000000;0.000000;;4
+11;3;14;U16;;Firmware version of communication board;firmware_version_of_communication_board;1.000000;0.000000;;4
+12;3;15;U16;;Safety type;safety_type;1.000000;0.000000;;4
+13;3;16;U16;;Rated power low word;rated_power_low_word;0.100000;0.000000;W;4
+14;3;17;U16;;Rated power high word;rated_power_high_word;0.100000;0.000000;W;4
+15;3;18;U16;;MPPT MPPT number and phases;mppt_mppt_number_and_phases;1.000000;0.000000;;4
+16;3;19;U16;;/Rated;rated;1.000000;0.000000;;1
+17;3;20;U16;;Remote Lock;remote_lock;1.000000;0.000000;;1
+18;3;21;U16;;self-check time;selfcheck_time;1.000000;0.000000;S;1
+19;3;22;U16;;system time byte 01;system_time_byte_01;1.000000;0.000000;;1
+20;3;23;U16;;system time byte 03;system_time_byte_03;1.000000;0.000000;;1
+21;3;25;U16;;Minimum insulation impedance;R_ISO;0.100000;0.000000;kΩ;1
+22;3;26;U16;;Dc voltage upper limit;U_DC;0.100000;0.000000;V;1
+23;3;29;U16;;Grid frequency upper limit;grid_frequency_upper_limit;0.010000;0.000000;Hz;1
+24;3;30;U16;;Grid frequency lower limit;grid_frequency_lower_limit;0.010000;0.000000;Hz;1
+25;3;31;U16;;grid current Upper limit;grid_current_upper_limit;0.100000;0.000000;A;1
+26;3;32;U16;;Starting voltage upper limit;starting_voltage_upper_limit;0.100000;0.000000;V;1
+27;3;33;U16;;Starting voltage lower limit;starting_voltage_lower_limit;0.100000;0.000000;V;1
+28;3;34;U16;;OverFrq_Derate_point;overfrq_derate_point;0.010000;0.000000;Hz;1
+29;3;35;U16;;OverFrq_De_rate;overfrq_de_rate;1.000000;0.000000;;1
+30;3;36;U16;;Internal temperature upper limit;TEMP_INT;0.100000;0.000000;°C;1
+31;3;37;U16;;Communication address;communication_address;1.000000;0.000000;;4
+32;3;38;U16;;Communication baud rate MI Zigbee or PLC;communication_baud_rate_mi_zigbee_or_plc;1.000000;0.000000;;4
+33;3;41;U16;;Reactive power regulation;reactive_power_regulation;0.100000;0.000000;%;1
+34;3;42;U16;;Apparent power regulation;apparent_power_regulation;0.100000;0.000000;%;1
+35;3;43;U16;;Switch on and off enable;switch_on_and_off_enable;1.000000;0.000000;;1
+36;3;44;U16;;Factory reset enable;factory_reset_enable;1.000000;0.000000;;1
+37;3;45;U16;;Self-checking time;selfchecking_time;1.000000;0.000000;;1
+38;3;46;U16;;Island protection enable;island_protection_enable;1.000000;0.000000;;1
+39;3;47;U16;;MPPT MPPT number;mppt_mppt_number;1.000000;0.000000;;1
+40;3;48;U16;;GFDI ) GFDI enable;gfdi_gfdi_enable;1.000000;0.000000;;1
+41;3;49;U16;;RCD RCD enable;rcd_rcd_enable;1.000000;0.000000;;1
+42;3;50;U16;;RISO RISO enable;riso_riso_enable;1.000000;0.000000;;1
+43;3;51;U16;;GridStandard;gridstandard;1.000000;0.000000;;1
+44;3;52;U16;;PV PV curve enable;pv_pv_curve_enable;1.000000;0.000000;;1
+45;3;54;U16;;EEPROM EEPROM initial enabled;eeprom_eeprom_initial_enabled;1.000000;0.000000;;1
+46;3;55;U16;;1 Factory only;v_1_factory_only;1.000000;0.000000;;1
+47;3;56;U16;;Limter Limter function enable;limter_limter_function_enable;1.000000;0.000000;;1
+48;3;57;U16;;PowerWH Factor;powerwh_factor;1.000000;0.000000;;1
+49;3;58;U16;;RSD RSD enable;rsd_rsd_enable;1.000000;0.000000;;1
+50;3;59;U16;;run state;run_state;1.000000;0.000000;;9
+51;3;60;I16;;DayActive PowerWh;dayactive_powerwh;0.100000;0.000000;kWh;4
+52;3;61;I16;;DayReactive PowerWh;dayreactive_powerwh;0.100000;0.000000;kvarh;4
+53;3;63;I16;;Total_Active_PowerWh low word;total_active_powerwh_low_word;0.100000;0.000000;kWh;4
+54;3;64;U16;;Total_Active_PowerWh high word;P_AC;1.000000;0.000000;;4
+55;3;65;U16;;String Total_Reactive_PowerW h low word;string_total_reactive_powerw_h_low_word;0.100000;0.000000;kvarh;4
+56;3;66;U16;;String Total_Reactive_PowerW h high word;string_total_reactive_powerw_h_high_word;0.100000;0.000000;kvarh;4
+57;3;67;U16;;String Total Work time low word;string_total_work_time_low_word;1.000000;0.000000;;4
+58;3;68;U16;;String Total Work time high word;string_total_work_time_high_word;1.000000;0.000000;;4
+59;3;69;U16;;String inverter efficiency;string_inverter_efficiency;0.100000;0.000000;%;4
+60;3;70;U16;;String AB Grid voltage AB;string_ab_grid_voltage_ab;0.100000;0.000000;V;4
+61;3;71;U16;;Strin g BC;strin_g_bc;0.100000;0.000000;V;4
+62;3;72;U16;;String AC Grid voltage AC;string_ac_grid_voltage_ac;0.100000;0.000000;V;4
+63;3;73;U16;;String A Grid voltage A;string_a_grid_voltage_a;0.100000;0.000000;V;4
+64;3;74;U16;;String inver t er B Grid voltage B;string_inver_t_er_b_grid_voltage_b;0.100000;0.000000;V;4
+65;3;75;U16;;String C Grid voltage C;string_c_grid_voltage_c;0.100000;0.000000;V;4
+66;3;76;U16;;String A Grid current A;string_a_grid_current_a;0.100000;0.000000;A;4
+67;3;77;U16;;String B Grid current B;string_b_grid_current_b;0.100000;0.000000;A;4
+68;3;78;U16;;String inverter C Grid current C;string_inverter_c_grid_current_c;0.100000;0.000000;A;4
+69;3;80;U16;;String Displays low power bytes;string_displays_low_power_bytes;0.100000;0.000000;W;4
+70;3;81;U16;;String Displays high power bytes;string_displays_high_power_bytes;0.100000;0.000000;W;4
+71;3;82;U16;;String inverter Input_active_ power_low word;string_inverter_input_active_power_low_word;0.100000;0.000000;W;4
+72;3;83;U16;;String Input active power high word;string_input_active_power_high_word;0.100000;0.000000;W;4
+73;3;84;U16;;String output apparent power low word;S_AC;1.000000;0.000000;;4
+74;3;85;U16;;String output apparent power high word;string_output_apparent_power_high_word;1.000000;0.000000;;4
+75;3;86;U16;;String Output active power low word;string_output_active_power_low_word;0.100000;0.000000;W;4
+76;3;87;U16;;String Output active power high word;string_output_active_power_high_word;0.100000;0.000000;W;4
+77;3;88;U16;;String Output reactive power low word;Q_AC;1.000000;0.000000;;4
+78;3;89;U16;;Output reactive power high word;output_reactive_power_high_word;1.000000;0.000000;;4
+79;3;90;U16;;(DC ) Radiator temperature (DCTransformer temperature);TEMP;0.100000;0.000000;°C;4
+80;3;91;U16;;IGBT AC ) IGBT temperature (Radiator temperature);igbt_ac_igbt_temperature_radiator_temperature;0.100000;-100.000000;°C;4
+81;3;93;U16;;power factor;PF;1.000000;0.000000;;4
+82;3;94;U16;;SD SD Card Status;sd_sd_card_status;1.000000;0.000000;;9
+83;3;96;U16;;PV historyPV PowerWh low word;pv_historypv_powerwh_low_word;0.100000;0.000000;kWh;4
+84;3;97;U16;;PV historyPV PowerWh high word;pv_historypv_powerwh_high_word;0.100000;0.000000;kWh;4
+85;3;98;U16;;String inverter RCD RCD leak current;string_inverter_rcd_rcd_leak_current;0.010000;0.000000;A;4
+86;3;99;U16;;String Limter Limter power;string_limter_limter_power;1.000000;0.000000;W;4
+87;3;100;U16;;Other test flag bits;other_test_flag_bits;1.000000;0.000000;;4
+88;3;101;U16;;Warning message word 1;warning_message_word_1;1.000000;0.000000;;9
+89;3;102;U16;;Warning message word 2;warning_message_word_2;1.000000;0.000000;;9
+90;3;103;U16;;Fault information word 1;fault_information_word_1;1.000000;0.000000;;9
+91;3;104;U16;;Fault information word 2;fault_information_word_2;1.000000;0.000000;;9
+92;3;105;U16;;Fault information word 3;fault_information_word_3;1.000000;0.000000;;9
+93;3;106;U16;;Fault information word 4;fault_information_word_4;1.000000;0.000000;;9
+94;3;107;U16;;Corrected_AH;corrected_ah;1.000000;0.000000;;4
+95;3;108;U16;;PV Day PV PowerWh;pv_day_pv_powerwh;0.100000;0.000000;kWh;4
+96;3;109;U16;;1 Dc voltage 1;v_1_dc_voltage_1;0.100000;0.000000;V;4
+97;3;110;U16;;1 Dc current 1;I_DC;0.100000;0.000000;A;4
+98;3;111;U16;;2 Dc voltage 2;v_2_dc_voltage_2;0.100000;0.000000;V;4
+99;3;112;U16;;2 Dc current 2;v_2_dc_current_2;0.100000;0.000000;A;4
+100;3;113;U16;;3 Dc voltage 3;v_3_dc_voltage_3;0.100000;0.000000;V;4
+101;3;114;U16;;3 Dc current 3;v_3_dc_current_3;0.100000;0.000000;A;4
+102;3;115;U16;;4 Dc voltage 4;v_4_dc_voltage_4;0.100000;0.000000;V;4
+103;3;116;U16;;4 Dc current 4;v_4_dc_current_4;0.100000;0.000000;A;4
+104;3;117;U16;;Alarms Status1;alarms_status1;1.000000;0.000000;;9
+105;3;118;U16;;Alarms Status1;alarms_status1_1;1.000000;0.000000;;9
+106;3;119;U16;;PV4 PV3 PV2 PV1 Whether the damage;pv4_pv3_pv2_pv1_whether_the_damage;1.000000;0.000000;;4
+107;3;120;U16;;Debug Data;debug_data;1.000000;0.000000;;4
+108;3;121;U16;;Debug Data;debug_data_1;1.000000;0.000000;;4
+109;3;122;U16;;Debug Data;debug_data_2;1.000000;0.000000;;4
+110;3;123;U16;;Debug Data;debug_data_3;1.000000;0.000000;;4
+111;3;124;U16;;Debug Data;debug_data_4;1.000000;0.000000;;4
+112;3;150;U16;;L1-N Grid side voltage L1-N;U_AC_1;0.100000;0.000000;V;4
+113;3;151;U16;;L2-N Grid side voltage L2-N;U_AC_2;0.100000;0.000000;V;4
+114;3;152;U16;;L1-L2 Grid side voltage L1- L2;U_AC_L1L2;0.100000;0.000000;V;4
+115;3;153;U16;;L1-L2 Voltage at middle side of relay L1-L2;l1l2_voltage_at_middle_side_of_relay_l1l2;0.100000;0.000000;V;4
+116;3;154;U16;;L1-N inverter output voltage L1-N;l1n_inverter_output_voltage_l1n;0.100000;0.000000;V;4
+117;3;155;U16;;L2-N inverter output voltage;l2n_inverter_output_voltage;0.100000;0.000000;V;4
+118;3;156;U16;;L1-L2 inverter output voltage L1-L2;l1l2_inverter_output_voltage_l1l2;0.100000;0.000000;V;4
+119;3;157;U16;;L1 Load voltage L1;l1_load_voltage_l1;0.100000;0.000000;V;4
+120;3;158;U16;;L2 Load voltage L2;l2_load_voltage_l2;0.100000;0.000000;V;4
+121;3;160;U16;;L1 Grid side current L1;I_AC_1;0.010000;0.000000;A;4
+122;3;161;U16;;L2 Grid side current L2;I_AC_2;0.010000;0.000000;A;4
+123;3;162;U16;;Limter L1 Grid external Limter current L1;limter_l1_grid_external_limter_current_l1;0.010000;0.000000;A;4
+124;3;163;U16;;Limter L2 Grid external Limter current L2;limter_l2_grid_external_limter_current_l2;0.010000;0.000000;A;4
+125;3;164;U16;;L1 Inverter output current L1;l1_inverter_output_current_l1;0.010000;0.000000;A;4
+126;3;165;U16;;L2 Inverter output current L2;l2_inverter_output_current_l2;0.010000;0.000000;A;4
+127;3;166;U16;;Gen Gen Do micro inverse power input;gen_gen_do_micro_inverse_power_input;1.000000;0.000000;W;4
+128;3;167;U16;;L1 Grid side L1 power;l1_grid_side_l1_power;1.000000;0.000000;W;4
+129;3;168;U16;;L2 Grid side L2 power;l2_grid_side_l2_power;1.000000;0.000000;W;4
+130;3;170;U16;;Limter1 Grid external Limter1 power;limter1_grid_external_limter1_power;1.000000;0.000000;W;4
+131;3;171;U16;;Limter2 Grid external Limter2 power;limter2_grid_external_limter2_power;1.000000;0.000000;W;4
+132;3;172;U16;;Grid external Total Power;grid_external_total_power;1.000000;0.000000;W;4
+133;3;173;U16;;L1 inverter outputs L1 power;l1_inverter_outputs_l1_power;1.000000;0.000000;W;4
+134;3;174;U16;;L2 inverter outputs L2 power;l2_inverter_outputs_l2_power;1.000000;0.000000;W;4
+135;3;175;U16;;inverter output Total power;inverter_output_total_power;1.000000;0.000000;W;4
+136;3;176;U16;;L1 Load side L1 power;l1_load_side_l1_power;1.000000;0.000000;W;4
+137;3;177;U16;;L2 Load side L2 power;l2_load_side_l2_power;1.000000;0.000000;W;4
+138;3;178;U16;;load side Total power;load_side_total_power;1.000000;0.000000;W;4
+139;3;179;U16;;L1 Load current L1;l1_load_current_l1;0.010000;0.000000;A;4
+140;3;180;U16;;L2 Load current L2;l2_load_current_l2;0.010000;0.000000;A;4
+141;3;181;U16;;Gen;gen;1.000000;0.000000;;4
+142;3;182;U16;;battery temperature;battery_temperature;0.100000;-100.000000;°C;4
+143;3;183;U16;;battery voltage;battery_voltage;0.010000;0.000000;V;4
+144;3;184;U16;;battery capacity;battery_capacity;1.000000;0.000000;%;4
+145;3;185;U16;;battery Status;battery_status;1.000000;0.000000;;9
+146;3;186;U16;;PV1 PV1 input power;pv1_pv1_input_power;1.000000;0.000000;W;4
+147;3;187;U16;;PV2 PV2 input power;pv2_pv2_input_power;1.000000;0.000000;W;4
+148;3;188;U16;;PV3 PV3 input power;pv3_pv3_input_power;1.000000;0.000000;W;4
+149;3;189;U16;;PV4 PV4 input power;pv4_pv4_input_power;1.000000;0.000000;W;4
+150;3;191;U16;;Battery output current;battery_output_current;0.010000;0.000000;A;4
+151;3;193;U16;;Inverter output frequency;FREQ;0.010000;0.000000;Hz;4
+152;3;194;U16;;Grid side relay status;grid_side_relay_status;1.000000;0.000000;;9
+153;3;195;U16;;Generator side relay status;generator_side_relay_status;1.000000;0.000000;;9
+154;3;198;U16;;word;word;1.000000;0.000000;W;4
+155;3;199;U16;;word;word_1;1.000000;0.000000;W;4
+156;3;200;U16;;Control Mode;control_mode;1.000000;0.000000;;1
+157;3;201;U16;;Equalization V;equalization_v;0.010000;0.000000;V;1
+158;3;202;U16;;Absorption V;absorption_v;0.010000;0.000000;V;1
+159;3;203;U16;;word;word_2;1.000000;0.000000;W;4
+160;3;204;I16;;word;word_3;1.000000;0.000000;W;4
+161;3;205;U16;;Empty_v;empty_v;0.010000;0.000000;V;1
+162;3;206;U16;;ZeroExport power;zeroexport_power;1.000000;0.000000;;1
+163;3;207;U16;;Equalization day cycle;equalization_day_cycle;1.000000;0.000000;;1
+164;3;208;U16;;Equalization time;equalization_time;1.000000;0.000000;;1
+165;3;209;I16;;TEMPCO;tempco;1.000000;0.000000;;1
+166;3;210;U16;;Max A Charge;max_a_charge;1.000000;0.000000;A;1
+167;3;211;U16;;Dc voltage 5;dc_voltage_5;0.100000;0.000000;V;4
+168;3;212;U16;;Dc current 5;dc_current_5;0.100000;0.000000;A;4
+169;3;213;U16;;Dc voltage 6;dc_voltage_6;0.100000;0.000000;V;4
+170;3;214;U16;;Dc current 6;dc_current_6;0.100000;0.000000;A;4
+171;3;215;U16;;Dc voltage 7;dc_voltage_7;0.100000;0.000000;V;4
+172;3;216;U16;;Battery charging efficiency;battery_charging_efficiency;0.100000;0.000000;%;1
+173;3;217;U16;;Dc voltage 8;dc_voltage_8;0.100000;0.000000;V;4
+174;3;218;U16;;Dc current 8;dc_current_8;0.100000;0.000000;A;4
+175;3;219;U16;;LowBatt battery capacityLowBatt;lowbatt_battery_capacitylowbatt;1.000000;0.000000;%;1
+176;3;220;U16;;ShutDown battery voltageShutDown;shutdown_battery_voltageshutdown;0.010000;0.000000;V;1
+177;3;221;U16;;Restart battery voltageRestart;restart_battery_voltagerestart;0.010000;0.000000;V;1
+178;3;222;U16;;LowBatt battery voltageLowBatt;lowbatt_battery_voltagelowbatt;0.010000;0.000000;V;1
+179;3;225;U16;;Generator charging Starting voltage point;generator_charging_starting_voltage_point;0.010000;0.000000;V;1
+180;3;226;U16;;Generator charging starting capacity point;generator_charging_starting_capacity_point;1.000000;0.000000;%;1
+181;3;227;U16;;Generator charges the battery current;generator_charges_the_battery_current;1.000000;0.000000;A;1
+182;3;228;U16;;Grid charging Start voltage point o;grid_charging_start_voltage_point_o;0.010000;0.000000;V;1
+183;3;229;U16;;Grid charging start capacity point;grid_charging_start_capacity_point;1.000000;0.000000;%;1
+184;3;231;U16;;Generator is charged to enable;generator_is_charged_to_enable;1.000000;0.000000;;1
+185;3;232;U16;;Grid is charged to enable;grid_is_charged_to_enable;1.000000;0.000000;;1
+186;3;234;U16;;Force on generator as load function;force_on_generator_as_load_function;1.000000;0.000000;;1
+187;3;235;U16;;generator input is enabled as the load output;generator_input_is_enabled_as_the_load_output;1.000000;0.000000;;1
+188;3;236;U16;;OFF SmartLoad OFF batt Voltage;off_smartload_off_batt_voltage;0.010000;0.000000;V;1
+189;3;237;U16;;OFF SmartLoad OFF batt;off_smartload_off_batt;1.000000;0.000000;%;1
+190;3;238;U16;;ON SmartLoad ON batt Voltage;on_smartload_on_batt_voltage;0.010000;0.000000;V;1
+191;3;239;U16;;ON SmartLoad ON batt;on_smartload_on_batt;1.000000;0.000000;%;1
+192;3;241;U16;;solar minimum solar power required to start a generator;solar_minimum_solar_power_required_to_start_a_generator;1.000000;0.000000;W;1
+193;3;244;U16;;limit limit control function;limit_limit_control_function;1.000000;0.000000;;1
+194;3;245;U16;;Limit the maximum power output of the grid connection;limit_the_maximum_power_output_of_the_grid_connection;1.000000;0.000000;W;1
+195;3;246;U16;;External current sensor clamp phase;external_current_sensor_clamp_phase;1.000000;0.000000;W;1
+196;3;247;U16;;Solar sell;solar_sell;1.000000;0.000000;;1
+197;3;248;U16;;Time of Use Selling enabled;time_of_use_selling_enabled;1.000000;0.000000;;1
+198;3;250;U16;;1 Sell mode time point 1;v_1_sell_mode_time_point_1;1.000000;0.000000;;1
+199;3;251;U16;;2 u Snedll emfinoedde time point 2;v_2_u_snedll_emfinoedde_time_point_2;1.000000;0.000000;;1
+200;3;252;U16;;3 Sell mode time point 3;v_3_sell_mode_time_point_3;1.000000;0.000000;;1
+201;3;253;U16;;4 Sell mode time point 4;v_4_sell_mode_time_point_4;1.000000;0.000000;;1
+202;3;254;U16;;5 Sell mode time point5;v_5_sell_mode_time_point5;1.000000;0.000000;;1
+203;3;255;U16;;6 Sell mode time point6;v_6_sell_mode_time_point6;1.000000;0.000000;;1
+204;3;256;U16;;Sell mode time point 1;sell_mode_time_point_1;1.000000;0.000000;W;1
+205;3;257;U16;;p o we r Sell mode time point 2;p_o_we_r_sell_mode_time_point_2;1.000000;0.000000;W;1
+206;3;258;U16;;Sp oe wll em r o de ti m e p 3 o in t 1 Sell mode time point 3;sp_oe_wll_em_r_o_de_ti_m_e_p_3_o_in_t_1_sell_mode_time_point_3;1.000000;0.000000;W;1
+207;3;259;U16;;p o we r Sell mode time point 4;p_o_we_r_sell_mode_time_point_4;1.000000;0.000000;W;1
+208;3;260;U16;;p o we r Sell mode time point 5;p_o_we_r_sell_mode_time_point_5;1.000000;0.000000;W;1
+209;3;261;U16;;p o we r Sell mode time point 6;p_o_we_r_sell_mode_time_point_6;1.000000;0.000000;W;1
+210;3;262;U16;;p o we r Sell mode time point 1;p_o_we_r_sell_mode_time_point_1;0.010000;0.000000;V;1
+211;3;263;U16;;v o lta ge Sell mode time point 2;v_o_lta_ge_sell_mode_time_point_2;0.010000;0.000000;V;1
+212;3;264;U16;;Sell mode time point 3;sell_mode_time_point_3;0.010000;0.000000;V;1
+213;3;265;U16;;v o lta ge Sell mode time point 4;v_o_lta_ge_sell_mode_time_point_4;0.010000;0.000000;V;1
+214;3;266;U16;;v o lta ge Sell mode time point 5;v_o_lta_ge_sell_mode_time_point_5;0.010000;0.000000;V;1
+215;3;267;U16;;v o lta ge Sell mode time point 6;v_o_lta_ge_sell_mode_time_point_6;0.010000;0.000000;V;1
+216;3;268;U16;;v1o lt ag e 1 capacity;v1o_lt_ag_e_1_capacity;1.000000;0.000000;%;1
+217;3;269;U16;;2 capacity;v_2_capacity;1.000000;0.000000;%;1
+218;3;270;U16;;3 capacity;v_3_capacity;1.000000;0.000000;%;1
+219;3;271;U16;;4 capacity;v_4_capacity;1.000000;0.000000;%;1
+220;3;272;U16;;5 capacity;v_5_capacity;1.000000;0.000000;%;1
+221;3;273;U16;;6 capacity;v_6_capacity;1.000000;0.000000;%;1
+222;3;274;U16;;Time point 1 charge enable;time_point_1_charge_enable;1.000000;0.000000;;1
+223;3;275;U16;;Time point 2 charge enable;time_point_2_charge_enable;1.000000;0.000000;;1
+224;3;276;U16;;Time point 3 charge;time_point_3_charge;1.000000;0.000000;;1
+225;3;277;U16;;e n ab le 4 Time point 4 charge;e_n_ab_le_4_time_point_4_charge;1.000000;0.000000;;1
+226;3;278;U16;;e n ab le 5 Time point 5 charge;e_n_ab_le_5_time_point_5_charge;1.000000;0.000000;;1
+227;3;279;U16;;e n ab le 6 Time point 6 charge;e_n_ab_le_6_time_point_6_charge;1.000000;0.000000;;1
+228;3;280;U16;;eMincarbolein verter export to grid cutoff;emincarbolein_verter_export_to_grid_cutoff;1.000000;0.000000;;1
+229;3;282;U16;;Restore connection time;restore_connection_time;1.000000;0.000000;;1
+230;3;284;U16;;Grid Mode;grid_mode;1.000000;0.000000;;1
+231;3;285;U16;;Grid Frequency;grid_frequency;1.000000;0.000000;;1
+232;3;286;U16;;Grid Type;grid_type;1.000000;0.000000;;1
+233;3;287;U16;;Grid Vol High;grid_vol_high;0.100000;0.000000;V;1
+234;3;288;U16;;Grid Vol Low;grid_vol_low;0.100000;0.000000;V;1
+235;3;289;U16;;Grid Hz High;grid_hz_high;0.010000;0.000000;Hz;1
+236;3;290;U16;;Grid Hz Low;grid_hz_low;0.010000;0.000000;Hz;1
+237;3;292;U16;;GEN peak shaving Power;gen_peak_shaving_power;1.000000;0.000000;W;1
+238;3;293;U16;;GRID peak shaving;grid_peak_shaving;1.000000;0.000000;W;1
+239;3;294;U16;;SmartLoad Open Delay;smartload_open_delay;1.000000;0.000000;;1
+240;3;295;U16;;PF;pf;1.000000;0.000000;;1
+241;3;297;U16;;ARC_facTory_B ARC_facTory_B high word;arc_factory_b_arc_factory_b_high_word;1.000000;0.000000;;1
+242;3;298;U16;;Low word;low_word;1.000000;0.000000;;1
+243;3;299;U16;;ARC_facTory_I ARC_facTory_I high word;arc_factory_i_arc_factory_i_high_word;1.000000;0.000000;;1
+244;3;300;U16;;Low word;low_word_1;1.000000;0.000000;;1
+245;3;301;U16;;ARC_facTory_F;arc_factory_f;1.000000;0.000000;;1
+246;3;302;U16;;Low word;low_word_2;1.000000;0.000000;;1
+247;3;303;U16;;ARC_facTory_D ARC_facTory_D high word;arc_factory_d_arc_factory_d_high_word;1.000000;0.000000;;1
+248;3;304;U16;;Grid frequency upper limit;grid_frequency_upper_limit_1;0.010000;0.000000;Hz;1
+249;3;305;U16;;Grid frequency upper limit;grid_frequency_upper_limit_2;0.010000;0.000000;Hz;1
+250;3;306;U16;;Grid frequency lower limit;grid_frequency_lower_limit_1;0.010000;0.000000;Hz;1
+251;3;307;U16;;Grid frequency lower limit;grid_frequency_lower_limit_2;0.010000;0.000000;Hz;1
+252;3;308;U16;;Low word;low_word_3;1.000000;0.000000;;1
+253;3;309;U16;;ARC_facTory_Frz ARC_facTory_Frz high word;arc_factory_frz_arc_factory_frz_high_word;1.000000;0.000000;;1
+254;3;310;U16;;Low word;low_word_4;1.000000;0.000000;;1
+255;3;311;U16;;Ups_time;ups_time;1.000000;0.000000;s;1
+256;3;312;U16;;charging voltage;charging_voltage;0.010000;0.000000;V;1
+257;3;313;U16;;discharge voltage;discharge_voltage;0.010000;0.000000;V;1
+258;3;314;U16;;charging current limiting;charging_current_limiting;1.000000;0.000000;A;1
+259;3;315;U16;;Discharge current limiting;discharge_current_limiting;1.000000;0.000000;A;1
+260;3;317;U16;;real time voltage;real_time_voltage;0.010000;0.000000;V;1
+261;3;320;U16;;Maximum charge current limit;maximum_charge_current_limit;1.000000;0.000000;A;1

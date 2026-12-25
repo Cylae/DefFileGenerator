@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Huawei",
+  "range": "SUN2000MC",
+  "updated_at": "2026-12-25T14:22:52+00:00",
+  "sources": [
+    {
+      "filename": "SUN2000MC_V200R023C00_ModbusInterfaceDefinitions issue01_2023.pdf",
+      "size_bytes": 1742111,
+      "sha256": "aee1ca1e60069ad4ff081bcce67f77d9f2370331a979fb93f5327c87b85a3670"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv": {
+      "file": "WebdynSunPM/INV_Huawei_SUN2000MC_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "9e8b6b51ad54ea0ee3b95ad2d5ae3c9aaa560ff91964c9078836e3270af61a57",
+      "size_bytes": 38277,
+      "register_count": 376,
+      "updated_at": "2026-12-25T14:22:51+00:00",
+      "sources": [
+        "SUN2000MC_V200R023C00_ModbusInterfaceDefinitions issue01_2023.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b3695ec1f6a111611c06ae8d07fe8bd7efef8092f95f8c2b5d66f7d5935057b2",
+          "size_bytes": 12170,
+          "register_count": 121,
+          "updated_at": "2026-12-25T14:21:24+00:00",
+          "sources": [
+            "SUN2000MC_V200R023C00_ModbusInterfaceDefinitions issue01_2023.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "9e8b6b51ad54ea0ee3b95ad2d5ae3c9aaa560ff91964c9078836e3270af61a57",
+          "size_bytes": 38277,
+          "register_count": 376,
+          "updated_at": "2026-12-25T14:22:51+00:00",
+          "sources": [
+            "SUN2000MC_V200R023C00_ModbusInterfaceDefinitions issue01_2023.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Huawei_SUN2000MC_Generic.ini": {
+      "file": "WebdynSun/INV_Huawei_SUN2000MC_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "fe9e7828b6f8c43d310aabaa305eb174a10b9e5a1957c3bda105b1d80ac7c1c7",
+      "size_bytes": 25870,
+      "register_count": 376,
+      "updated_at": "2026-12-25T14:22:52+00:00",
+      "sources": [
+        "SUN2000MC_V200R023C00_ModbusInterfaceDefinitions issue01_2023.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "63f27cf1bde1a9c4743dc4e506fc216c4191ec00acb986d2ca90164b1936266b",
+          "size_bytes": 7989,
+          "register_count": 121,
+          "updated_at": "2026-12-25T14:21:24+00:00",
+          "sources": [
+            "SUN2000MC_V200R023C00_ModbusInterfaceDefinitions issue01_2023.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "fe9e7828b6f8c43d310aabaa305eb174a10b9e5a1957c3bda105b1d80ac7c1c7",
+          "size_bytes": 25870,
+          "register_count": 376,
+          "updated_at": "2026-12-25T14:22:52+00:00",
+          "sources": [
+            "SUN2000MC_V200R023C00_ModbusInterfaceDefinitions issue01_2023.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

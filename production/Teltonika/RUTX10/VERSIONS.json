@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Teltonika",
+  "range": "RUTX10",
+  "updated_at": "2026-12-25T14:26:36+00:00",
+  "sources": [
+    {
+      "filename": "Teltonika_RUTX10_Monitoring_via_Modbus.html",
+      "size_bytes": 231609,
+      "sha256": "649e637ecda1027ea5837a5c642ba81cf64946e8c6352eac830d158d77538c43"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/COM_Teltonika_RUTX10_Generic.csv": {
+      "file": "WebdynSunPM/COM_Teltonika_RUTX10_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "76ddee504d076c2dde329127bfaa6b6e83101d3b5d0ab2fb0fb5ea3bb3e11d6f",
+      "size_bytes": 1093,
+      "register_count": 16,
+      "updated_at": "2026-12-25T14:26:36+00:00",
+      "sources": [
+        "Teltonika_RUTX10_Monitoring_via_Modbus.html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "76ddee504d076c2dde329127bfaa6b6e83101d3b5d0ab2fb0fb5ea3bb3e11d6f",
+          "size_bytes": 1093,
+          "register_count": 16,
+          "updated_at": "2026-12-25T14:26:36+00:00",
+          "sources": [
+            "Teltonika_RUTX10_Monitoring_via_Modbus.html"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/COM_Teltonika_RUTX10_Generic.ini": {
+      "file": "WebdynSun/COM_Teltonika_RUTX10_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a4a51c432e9310112feb22e915b8e2efeaa5771c35455cff2779a80c2ec7e72c",
+      "size_bytes": 1252,
+      "register_count": 16,
+      "updated_at": "2026-12-25T14:26:36+00:00",
+      "sources": [
+        "Teltonika_RUTX10_Monitoring_via_Modbus.html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a4a51c432e9310112feb22e915b8e2efeaa5771c35455cff2779a80c2ec7e72c",
+          "size_bytes": 1252,
+          "register_count": 16,
+          "updated_at": "2026-12-25T14:26:36+00:00",
+          "sources": [
+            "Teltonika_RUTX10_Monitoring_via_Modbus.html"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Huawei",
+  "range": "SUN2000_8_10KTL_LC0",
+  "updated_at": "2026-12-25T14:22:58+00:00",
+  "sources": [
+    {
+      "filename": "SUN2000-8_10KTL-LC0_ModbusInterfaceDefinitions_issue01_2023.pdf",
+      "size_bytes": 1810786,
+      "sha256": "300435994d5512a177d18e7f594155488effed9a772fd449510c6293c3372a9d"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv": {
+      "file": "WebdynSunPM/INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "4ae05a55b10c8f5341ed001d8cd8f619d0f6e5b26e04d6af19362547c85fa94f",
+      "size_bytes": 31168,
+      "register_count": 309,
+      "updated_at": "2026-12-25T14:22:58+00:00",
+      "sources": [
+        "SUN2000-8_10KTL-LC0_ModbusInterfaceDefinitions_issue01_2023.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "bc23a6ae3f7ecb2155a4b8bf4fc59e2a456dafce05f0649968b3da624fdf0127",
+          "size_bytes": 15246,
+          "register_count": 168,
+          "updated_at": "2026-12-25T14:21:27+00:00",
+          "sources": [
+            "SUN2000-8_10KTL-LC0_ModbusInterfaceDefinitions_issue01_2023.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "4ae05a55b10c8f5341ed001d8cd8f619d0f6e5b26e04d6af19362547c85fa94f",
+          "size_bytes": 31168,
+          "register_count": 309,
+          "updated_at": "2026-12-25T14:22:58+00:00",
+          "sources": [
+            "SUN2000-8_10KTL-LC0_ModbusInterfaceDefinitions_issue01_2023.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Huawei_SUN2000_8_10KTL_LC0_Generic.ini": {
+      "file": "WebdynSun/INV_Huawei_SUN2000_8_10KTL_LC0_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "f992b3f45d6b948216476c4447b895e8640692df430cbfa928869b727f1f15ab",
+      "size_bytes": 23562,
+      "register_count": 309,
+      "updated_at": "2026-12-25T14:22:58+00:00",
+      "sources": [
+        "SUN2000-8_10KTL-LC0_ModbusInterfaceDefinitions_issue01_2023.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ed94cc2d657f8f6d287f5b8a330043e359c160917e5ee656df9339fdbaf74882",
+          "size_bytes": 10432,
+          "register_count": 168,
+          "updated_at": "2026-12-25T14:21:27+00:00",
+          "sources": [
+            "SUN2000-8_10KTL-LC0_ModbusInterfaceDefinitions_issue01_2023.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f992b3f45d6b948216476c4447b895e8640692df430cbfa928869b727f1f15ab",
+          "size_bytes": 23562,
+          "register_count": 309,
+          "updated_at": "2026-12-25T14:22:58+00:00",
+          "sources": [
+            "SUN2000-8_10KTL-LC0_ModbusInterfaceDefinitions_issue01_2023.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

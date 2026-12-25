@@ -1,0 +1,35 @@
+Modbus;Inverter;Deye;SUN Microinverter MI (V1.18);;;;;;;
+1;3;0;U16;;Device type;device_type;1.000000;0.000000;;4
+2;3;1;U16;;Modbus address;UNIT_ID;1.000000;0.000000;;4
+3;3;2;U16;;Communication protocol version;communication_protocol_version;1.000000;0.000000;;4
+4;3;3;U16;;SN byte 01;SERIAL;1.000000;0.000000;;4
+5;3;13;U16;;Firmware version of control board;firmware_version_of_control_board;1.000000;0.000000;;4
+6;3;15;U16;;Safety type;safety_type;1.000000;0.000000;;4
+7;3;16;U16;;Rated power low word;P_RATED;0.100000;0.000000;W;4
+8;3;17;U16;;Rated power high word;rated_power_high_word;0.100000;0.000000;W;4
+9;3;18;U16;;MPPT MPPT number and phases;mppt_mppt_number_and_phases;1.000000;0.000000;;4
+10;3;21;U16;;self-check time;selfcheck_time;1.000000;0.000000;S;1
+11;3;22;U16;;system time byte 01;system_time_byte_01;1.000000;0.000000;;1
+12;3;29;U16;;Grid frequency upper limit;grid_frequency_upper_limit;0.010000;0.000000;Hz;1
+13;3;30;U16;;Grid frequency lower limit;grid_frequency_lower_limit;0.010000;0.000000;Hz;1
+14;3;34;U16;;OverFrq_Derate_point;overfrq_derate_point;0.010000;0.000000;Hz;1
+15;3;35;U16;;OverFrq_De_rate;overfrq_de_rate;1.000000;0.000000;;1
+16;3;37;U16;;Communication address;communication_address;1.000000;0.000000;;4
+17;3;38;U16;;Communication baud rate MI Zigbee or PLC;communication_baud_rate_mi_zigbee_or_plc;1.000000;0.000000;;4
+18;3;43;U16;;Switch on and off enable;switch_on_and_off_enable;1.000000;0.000000;;1
+19;3;46;U16;;Island protection enable;island_protection_enable;1.000000;0.000000;;1
+20;3;47;U16;;MPPT MPPT number;mppt_mppt_number;1.000000;0.000000;;1
+21;3;48;U16;;GFDI ) GFDI enable;gfdi_gfdi_enable;1.000000;0.000000;;1
+22;3;60;I16;;DayActive PowerWh;dayactive_powerwh;0.100000;0.000000;kWh;4
+23;3;63;I16;;Total_Active_PowerWh low word;total_active_powerwh_low_word;0.100000;0.000000;kWh;4
+24;3;86;U16;;String Output active power low word;P_AC;0.100000;0.000000;W;4
+25;3;90;U16;;(DC ) Radiator temperature (DCTransformer temperature);TEMP;0.100000;0.000000;°C;4
+26;3;103;U16;;Fault information word 1;fault_information_word_1;1.000000;0.000000;;9
+27;3;109;U16;;1 Dc voltage 1;U_DC;0.100000;0.000000;V;4
+28;3;110;U16;;1 Dc current 1;I_DC;0.100000;0.000000;A;4
+29;3;111;U16;;2 Dc voltage 2;v_2_dc_voltage_2;0.100000;0.000000;V;4
+30;3;112;U16;;2 Dc current 2;v_2_dc_current_2;0.100000;0.000000;A;4
+31;3;113;U16;;3 Dc voltage 3;v_3_dc_voltage_3;0.100000;0.000000;V;4
+32;3;114;U16;;3 Dc current 3;v_3_dc_current_3;0.100000;0.000000;A;4
+33;3;115;U16;;4 Dc voltage 4;v_4_dc_voltage_4;0.100000;0.000000;V;4
+34;3;116;U16;;4 Dc current 4;v_4_dc_current_4;0.100000;0.000000;A;4

@@ -1,0 +1,67 @@
+Modbus;Logger;Teltonika;RUT955;;;;;;;
+1;3;1;U32;;System uptime;system_uptime;1.000000;0.000000;s;4
+2;3;3;U32;;Mobile signal strength (RSSI in dBm);mobile_signal_strength_rssi_in_dbm;1.000000;0.000000;dBm;4
+3;3;5;U32;;System temperature (in 0.1 °C);system_temperature_in_01_c;0.100000;0.000000;°C;4
+4;3;7_32;STRING;;System hostname;system_hostname;1.000000;0.000000;;4
+5;3;23_32;STRING;;GSM operator name;gsm_operator_name;1.000000;0.000000;;4
+6;3;39_32;STRING;;Router serial number;SERIAL;1.000000;0.000000;;4
+7;3;55_32;STRING;;LAN MAC address;lan_mac_address;1.000000;0.000000;;4
+8;3;71_32;STRING;;Router name;router_name;1.000000;0.000000;;4
+9;3;87_32;STRING;;Currently active SIM card slot;currently_active_sim_card_slot;1.000000;0.000000;;4
+10;3;103_32;STRING;;Network registration info;network_registration_info;1.000000;0.000000;;4
+11;3;119_32;STRING;;Network type;network_type;1.000000;0.000000;;4
+12;3;135;U32;;Digital input (DIN1) state;digital_input_din1_state;1.000000;0.000000;;4
+13;3;137;U32;;Digital galvanically isolated input (DIN2) state;digital_galvanically_isolated_input_din2_state;1.000000;0.000000;;4
+14;3;139;U32;;Current WAN IP address;current_wan_ip_address;1.000000;0.000000;;4
+15;3;141;U32;;Analog input (PIN 9) value;analog_input_pin_9_value;1.000000;0.000000;;4
+16;3;143;U32;;GPS latitude coordinate;gps_latitude_coordinate;1.000000;0.000000;;4
+17;3;145;U32;;GPS longitude coordinate;gps_longitude_coordinate;1.000000;0.000000;;4
+18;3;147_32;STRING;;GPS fix time;gps_fix_time;1.000000;0.000000;;4
+19;3;163_32;STRING;;GPS date and time;gps_date_and_time;1.000000;0.000000;;4
+20;3;179;U32;;GPS speed;gps_speed;1.000000;0.000000;;4
+21;3;181;U32;;GPS satellite count;gps_satellite_count;1.000000;0.000000;;4
+22;3;183;U32;;GPS accuracy;gps_accuracy;1.000000;0.000000;;4
+23;3;185;U32;;Mobile data received today (SIM1);mobile_data_received_today_sim1;1.000000;0.000000;;4
+24;3;187;U32;;Mobile data sent today (SIM1);mobile_data_sent_today_sim1;1.000000;0.000000;;4
+25;3;189;U32;;Mobile data received this week (SIM1);mobile_data_received_this_week_sim1;1.000000;0.000000;;4
+26;3;191;U32;;Mobile data sent this week (SIM1);mobile_data_sent_this_week_sim1;1.000000;0.000000;;4
+27;3;193;U32;;Mobile data received this month (SIM1);mobile_data_received_this_month_sim1;1.000000;0.000000;;4
+28;3;195;U32;;Mobile data sent this month (SIM1);mobile_data_sent_this_month_sim1;1.000000;0.000000;;4
+29;3;197;U32;;Mobile data received last 24h (SIM1);mobile_data_received_last_24h_sim1;1.000000;0.000000;;4
+30;3;199;U32;;Mobile data sent last 24h (SIM1);mobile_data_sent_last_24h_sim1;1.000000;0.000000;;4
+31;3;201;U16;;Galvanically isolated open collector output status;galvanically_isolated_open_collector_output_status;1.000000;0.000000;;4
+32;3;202;U16;;Relay output status;relay_output_status;1.000000;0.000000;;4
+33;3;203;U16;;Switch WiFi ON/OFF;switch_wifi_onoff;1.000000;0.000000;;1
+34;3;204;U16;;Switch mobile data connection (ON/OFF*);switch_mobile_data_connection_onoff;1.000000;0.000000;;1
+35;3;205;U16;;Active SIM card;active_sim_card;1.000000;0.000000;;4
+36;3;206;U16;;Reboot;reboot;1.000000;0.000000;;1
+37;3;207;U16;;Change APN;change_apn;1.000000;0.000000;;1
+38;3;292;U32;;Mobile data received last week (SIM1);mobile_data_received_last_week_sim1;1.000000;0.000000;;4
+39;3;294;U32;;Mobile data sent last week (SIM1);mobile_data_sent_last_week_sim1;1.000000;0.000000;;4
+40;3;296;U32;;Mobile data received last month (SIM1);mobile_data_received_last_month_sim1;1.000000;0.000000;;4
+41;3;298;U32;;Mobile data sent last month (SIM1);mobile_data_sent_last_month_sim1;1.000000;0.000000;;4
+42;3;300;U32;;Mobile data received today (SIM2);mobile_data_received_today_sim2;1.000000;0.000000;;4
+43;3;302;U32;;Mobile data sent today (SIM2);mobile_data_sent_today_sim2;1.000000;0.000000;;4
+44;3;304;U32;;Mobile data received this week (SIM2);mobile_data_received_this_week_sim2;1.000000;0.000000;;4
+45;3;306;U32;;Mobile data sent this week (SIM2);mobile_data_sent_this_week_sim2;1.000000;0.000000;;4
+46;3;308;U32;;Mobile data received this month (SIM2);mobile_data_received_this_month_sim2;1.000000;0.000000;;4
+47;3;310;U32;;Mobile data sent this month (SIM2);mobile_data_sent_this_month_sim2;1.000000;0.000000;;4
+48;3;312;U32;;Mobile data received last 24h (SIM2);mobile_data_received_last_24h_sim2;1.000000;0.000000;;4
+49;3;314;U32;;Mobile data sent last 24h (SIM2);mobile_data_sent_last_24h_sim2;1.000000;0.000000;;4
+50;3;316;U32;;Mobile data received last week (SIM2);mobile_data_received_last_week_sim2;1.000000;0.000000;;4
+51;3;318;U32;;Mobile data sent last week (SIM2);mobile_data_sent_last_week_sim2;1.000000;0.000000;;4
+52;3;320;U32;;Mobile data received last month(SIM2);mobile_data_received_last_monthsim2;1.000000;0.000000;;4
+53;3;322;U32;;Mobile data sent last month (SIM2);mobile_data_sent_last_month_sim2;1.000000;0.000000;;4
+54;3;324;U16;;Digital non-isolated input;digital_nonisolated_input;1.000000;0.000000;;4
+55;3;325;U16;;Digital open collector output;digital_open_collector_output;1.000000;0.000000;;4
+56;3;328_16;STRING;;Modem ID;modem_id;1.000000;0.000000;;4
+57;3;345;U16;;ACL activity;acl_activity;1.000000;0.000000;;4
+58;3;346;U32;;ACL status;acl_status;1.000000;0.000000;;4
+59;3;348_32;STRING;;IMSI;imsi;1.000000;0.000000;;4
+60;3;364;U32;;Unix timestamp;unix_timestamp;1.000000;0.000000;;4
+61;3;366_24;STRING;;Local ISO time;local_iso_time;1.000000;0.000000;;4
+62;3;378_24;STRING;;UTC time;utc_time;1.000000;0.000000;;4
+63;3;390;U16;;Switch 2.4GHz WiFi ON/OFF;switch_24ghz_wifi_onoff;1.000000;0.000000;;1
+64;3;394;U32;;LAN IP;lan_ip;1.000000;0.000000;;4
+65;3;396;U16;;Send SMS;send_sms;1.000000;0.000000;;1
+66;3;397_32;STRING;;Add SMS;add_sms;1.000000;0.000000;;4

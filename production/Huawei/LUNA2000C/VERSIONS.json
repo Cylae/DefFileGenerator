@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Huawei",
+  "range": "LUNA2000C",
+  "updated_at": "2026-12-25T14:21:17+00:00",
+  "sources": [
+    {
+      "filename": "LUNA2000C Modbus Port Definitions.pdf",
+      "size_bytes": 740946,
+      "sha256": "e41c774e2e645eb1e4a3aa559f3d90f67e2301ae2d44e3c5d0cb64d36db824f4"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/BAT_Huawei_LUNA2000C_Generic.csv": {
+      "file": "WebdynSunPM/BAT_Huawei_LUNA2000C_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b3833ce3ff1753668b4a34d77005690d43cf4d898cbc1fbf1cf56ba0d8b8b721",
+      "size_bytes": 5158,
+      "register_count": 66,
+      "updated_at": "2026-12-25T14:21:17+00:00",
+      "sources": [
+        "LUNA2000C Modbus Port Definitions.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b3833ce3ff1753668b4a34d77005690d43cf4d898cbc1fbf1cf56ba0d8b8b721",
+          "size_bytes": 5158,
+          "register_count": 66,
+          "updated_at": "2026-12-25T14:21:17+00:00",
+          "sources": [
+            "LUNA2000C Modbus Port Definitions.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/BAT_Huawei_LUNA2000C_Generic.ini": {
+      "file": "WebdynSun/BAT_Huawei_LUNA2000C_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "c2446322d16ba99a18ff521d310b646b7a0fdb8c694b25a0060227dcf8c167c6",
+      "size_bytes": 3851,
+      "register_count": 62,
+      "updated_at": "2026-12-25T14:21:17+00:00",
+      "sources": [
+        "LUNA2000C Modbus Port Definitions.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c2446322d16ba99a18ff521d310b646b7a0fdb8c694b25a0060227dcf8c167c6",
+          "size_bytes": 3851,
+          "register_count": 62,
+          "updated_at": "2026-12-25T14:21:17+00:00",
+          "sources": [
+            "LUNA2000C Modbus Port Definitions.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

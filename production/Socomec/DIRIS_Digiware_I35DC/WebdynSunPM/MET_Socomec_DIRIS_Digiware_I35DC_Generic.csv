@@ -1,0 +1,356 @@
+Modbus;Meter;Socomec;DIRIS Digiware I-35 DC;;;;;;;
+1;3;512;U32;;Total operating hours counter;total_operating_hours_counter;1.000000;0.000000;s;4
+2;3;514;U32;;Partial operating hours counter;partial_operating_hours_counter;1.000000;0.000000;s;4
+3;3;528;U16;;Hour Counter Reg 528;hour_counter_reg_528;1.000000;0.000000;;4
+4;3;544;U16;;1 : Reset alarms history;v_1_reset_alarms_history;1.000000;0.000000;;1
+5;3;18432;U16;;Load 1 Inst. measurements: 0 : Disabled;load_1_inst_measurements_0_disabled;1.000000;0.000000;;4
+6;3;18433;U32;;Load 1 Inst. measurements: Date of last instance;load_1_inst_measurements_date_of_last_instance;1.000000;0.000000;s;4
+7;3;18435;U16;;Load 1 Inst. measurements: Integration period;load_1_inst_measurements_integration_period;0.200000;0.000000;s;4
+8;3;18436;U32;;Load 1 Inst. measurements: Vrms;load_1_inst_measurements_vrms;0.010000;0.000000;V;4
+9;3;18438;I32;;Load 1 Inst. measurements: Vdc;U_DC;0.010000;0.000000;V;4
+10;3;18440;U32;;Load 1 Inst. measurements: Vripple;load_1_inst_measurements_vripple;0.010000;0.000000;V;4
+11;3;18442;U32;;Load 1 Inst. measurements: Irms;load_1_inst_measurements_irms;1.000000;0.000000;mA;4
+12;3;18444;I32;;Load 1 Inst. measurements: Idc;I_DC;1.000000;0.000000;mA;4
+13;3;18446;U32;;Load 1 Inst. measurements: Iripple;load_1_inst_measurements_iripple;1.000000;0.000000;mA;4
+14;3;18448;I32;;Load 1 Inst. measurements: P;load_1_inst_measurements_p;1.000000;0.000000;W;4
+15;3;18560;U16;;Load 1 Avg. measurements: 0 : Disabled;load_1_avg_measurements_0_disabled;1.000000;0.000000;;4
+16;3;18561;U32;;Load 1 Avg. measurements: Date of last instance;load_1_avg_measurements_date_of_last_instance;1.000000;0.000000;s;4
+17;3;18563;U16;;Load 1 Avg. measurements: Integration period;load_1_avg_measurements_integration_period;1.000000;0.000000;min;4
+18;3;18564;U32;;Load 1 Avg. measurements: Vrms;load_1_avg_measurements_vrms;0.010000;0.000000;V;4
+19;3;18566;I32;;Load 1 Avg. measurements: Vdc;load_1_avg_measurements_vdc;0.010000;0.000000;V;4
+20;3;18568;U32;;Load 1 Avg. measurements: Vripple;load_1_avg_measurements_vripple;0.010000;0.000000;V;4
+21;3;18570;U32;;Load 1 Avg. measurements: Irms;load_1_avg_measurements_irms;1.000000;0.000000;mA;4
+22;3;18572;I32;;Load 1 Avg. measurements: Idc;load_1_avg_measurements_idc;1.000000;0.000000;mA;4
+23;3;18574;U32;;Load 1 Avg. measurements: Iripple;load_1_avg_measurements_iripple;1.000000;0.000000;mA;4
+24;3;18576;I32;;Load 1 Avg. measurements: P;load_1_avg_measurements_p;1.000000;0.000000;W;4
+25;3;18816;U16;;Load 1 Maximum Inst. measurements: 0 : Disabled;load_1_maximum_inst_measurements_0_disabled;1.000000;0.000000;;4
+26;3;18817;U32;;Load 1 Maximum Inst. measurements: Maximum Vrms;load_1_maximum_inst_measurements_maximum_vrms;0.010000;0.000000;V;4
+27;3;18819;U32;;Load 1 Maximum Inst. measurements: Date of maximum Vrms;load_1_maximum_inst_measurements_date_of_maximum_vrms;1.000000;0.000000;;4
+28;3;18821;I32;;Load 1 Maximum Inst. measurements: Maximum Vdc;load_1_maximum_inst_measurements_maximum_vdc;0.010000;0.000000;V;4
+29;3;18823;U32;;Load 1 Maximum Inst. measurements: Date of maximum Vdc;load_1_maximum_inst_measurements_date_of_maximum_vdc;1.000000;0.000000;;4
+30;3;18825;U32;;Load 1 Maximum Inst. measurements: Maximum Vripple;load_1_maximum_inst_measurements_maximum_vripple;0.010000;0.000000;V;4
+31;3;18827;U32;;Load 1 Maximum Inst. measurements: Date of maximum Vripple;load_1_maximum_inst_measurements_date_of_maximum_vripple;1.000000;0.000000;;4
+32;3;18829;U32;;Load 1 Maximum Inst. measurements: Maximum Irms;load_1_maximum_inst_measurements_maximum_irms;1.000000;0.000000;mA;4
+33;3;18831;U32;;Load 1 Maximum Inst. measurements: Date of maximum Irms;load_1_maximum_inst_measurements_date_of_maximum_irms;1.000000;0.000000;;4
+34;3;18833;I32;;Load 1 Maximum Inst. measurements: Maximum Idc;load_1_maximum_inst_measurements_maximum_idc;1.000000;0.000000;mA;4
+35;3;18835;U32;;Load 1 Maximum Inst. measurements: Date of maximum Idc;load_1_maximum_inst_measurements_date_of_maximum_idc;1.000000;0.000000;;4
+36;3;18837;U32;;Load 1 Maximum Inst. measurements: Maximum Iripple;load_1_maximum_inst_measurements_maximum_iripple;1.000000;0.000000;mA;4
+37;3;18839;U32;;Load 1 Maximum Inst. measurements: Date of maximum Iripple;load_1_maximum_inst_measurements_date_of_maximum_iripple;1.000000;0.000000;;4
+38;3;18841;I32;;Load 1 Maximum Inst. measurements: Maximum P;load_1_maximum_inst_measurements_maximum_p;1.000000;0.000000;W;4
+39;3;18843;U32;;Load 1 Maximum Inst. measurements: Date of maximum P;load_1_maximum_inst_measurements_date_of_maximum_p;1.000000;0.000000;;4
+40;3;19072;U16;;Load 1 Minimum Inst. measurements: 0 : Disabled;load_1_minimum_inst_measurements_0_disabled;1.000000;0.000000;;4
+41;3;19073;U32;;Load 1 Minimum Inst. measurements: Minimum Vrms;load_1_minimum_inst_measurements_minimum_vrms;0.010000;0.000000;V;4
+42;3;19075;U32;;Load 1 Minimum Inst. measurements: Date of minimum Vrms;load_1_minimum_inst_measurements_date_of_minimum_vrms;1.000000;0.000000;;4
+43;3;19077;I32;;Load 1 Minimum Inst. measurements: Minimum Vdc;load_1_minimum_inst_measurements_minimum_vdc;0.010000;0.000000;V;4
+44;3;19079;U32;;Load 1 Minimum Inst. measurements: Date of minimum Vdc;load_1_minimum_inst_measurements_date_of_minimum_vdc;1.000000;0.000000;;4
+45;3;19081;U32;;Load 1 Minimum Inst. measurements: Minimum Vripple;load_1_minimum_inst_measurements_minimum_vripple;0.010000;0.000000;V;4
+46;3;19083;U32;;Load 1 Minimum Inst. measurements: Date of minimum Vripple;load_1_minimum_inst_measurements_date_of_minimum_vripple;1.000000;0.000000;;4
+47;3;19085;U32;;Load 1 Minimum Inst. measurements: Minimum Irms;load_1_minimum_inst_measurements_minimum_irms;1.000000;0.000000;mA;4
+48;3;19087;U32;;Load 1 Minimum Inst. measurements: Date of minimum Irms;load_1_minimum_inst_measurements_date_of_minimum_irms;1.000000;0.000000;;4
+49;3;19089;I32;;Load 1 Minimum Inst. measurements: Minimum Idc;load_1_minimum_inst_measurements_minimum_idc;1.000000;0.000000;mA;4
+50;3;19091;U32;;Load 1 Minimum Inst. measurements: Date of minimum Idc;load_1_minimum_inst_measurements_date_of_minimum_idc;1.000000;0.000000;;4
+51;3;19093;U32;;Load 1 Minimum Inst. measurements: Minimum Iripple;load_1_minimum_inst_measurements_minimum_iripple;1.000000;0.000000;mA;4
+52;3;19095;U32;;Load 1 Minimum Inst. measurements: Date of minimum Iripple;load_1_minimum_inst_measurements_date_of_minimum_iripple;1.000000;0.000000;;4
+53;3;19097;I32;;Load 1 Minimum Inst. measurements: Minimum P;load_1_minimum_inst_measurements_minimum_p;1.000000;0.000000;W;4
+54;3;19099;U32;;Load 1 Minimum Inst. measurements: Date of minimum P;load_1_minimum_inst_measurements_date_of_minimum_p;1.000000;0.000000;;4
+55;3;19328;U16;;Load 1 Maximum Avg. measurements: 0 : Disabled;load_1_maximum_avg_measurements_0_disabled;1.000000;0.000000;;4
+56;3;19329;U32;;Load 1 Maximum Avg. measurements: Maximum Vrms;load_1_maximum_avg_measurements_maximum_vrms;0.010000;0.000000;V;4
+57;3;19331;U32;;Load 1 Maximum Avg. measurements: Date of maximum Vrms;load_1_maximum_avg_measurements_date_of_maximum_vrms;1.000000;0.000000;;4
+58;3;19333;I32;;Load 1 Maximum Avg. measurements: Maximum Vdc;load_1_maximum_avg_measurements_maximum_vdc;0.010000;0.000000;V;4
+59;3;19335;U32;;Load 1 Maximum Avg. measurements: Date of maximum Vdc;load_1_maximum_avg_measurements_date_of_maximum_vdc;1.000000;0.000000;;4
+60;3;19337;U32;;Load 1 Maximum Avg. measurements: Maximum Vripple;load_1_maximum_avg_measurements_maximum_vripple;0.010000;0.000000;V;4
+61;3;19339;U32;;Load 1 Maximum Avg. measurements: Date of maximum Vripple;load_1_maximum_avg_measurements_date_of_maximum_vripple;1.000000;0.000000;;4
+62;3;19341;U32;;Load 1 Maximum Avg. measurements: Maximum Irms;load_1_maximum_avg_measurements_maximum_irms;1.000000;0.000000;mA;4
+63;3;19343;U32;;Load 1 Maximum Avg. measurements: Date of maximum Irms;load_1_maximum_avg_measurements_date_of_maximum_irms;1.000000;0.000000;;4
+64;3;19345;I32;;Load 1 Maximum Avg. measurements: Maximum Idc;load_1_maximum_avg_measurements_maximum_idc;1.000000;0.000000;mA;4
+65;3;19347;U32;;Load 1 Maximum Avg. measurements: Date of maximum Idc;load_1_maximum_avg_measurements_date_of_maximum_idc;1.000000;0.000000;;4
+66;3;19349;U32;;Load 1 Maximum Avg. measurements: Maximum Iripple;load_1_maximum_avg_measurements_maximum_iripple;1.000000;0.000000;mA;4
+67;3;19351;U32;;Load 1 Maximum Avg. measurements: Date of maximum Iripple;load_1_maximum_avg_measurements_date_of_maximum_iripple;1.000000;0.000000;;4
+68;3;19353;I32;;Load 1 Maximum Avg. measurements: Maximum P;load_1_maximum_avg_measurements_maximum_p;1.000000;0.000000;W;4
+69;3;19355;U32;;Load 1 Maximum Avg. measurements: Date of maximum P;load_1_maximum_avg_measurements_date_of_maximum_p;1.000000;0.000000;;4
+70;3;19456;U16;;Load 1 Minimum Avg. measurements: 0 : Disabled;load_1_minimum_avg_measurements_0_disabled;1.000000;0.000000;;4
+71;3;19457;U32;;Load 1 Minimum Avg. measurements: Minimum Vrms;load_1_minimum_avg_measurements_minimum_vrms;0.010000;0.000000;V;4
+72;3;19459;U32;;Load 1 Minimum Avg. measurements: Date of minimum Vrms;load_1_minimum_avg_measurements_date_of_minimum_vrms;1.000000;0.000000;;4
+73;3;19461;I32;;Load 1 Minimum Avg. measurements: Minimum Vdc;load_1_minimum_avg_measurements_minimum_vdc;0.010000;0.000000;V;4
+74;3;19463;U32;;Load 1 Minimum Avg. measurements: Date of minimum Vdc;load_1_minimum_avg_measurements_date_of_minimum_vdc;1.000000;0.000000;;4
+75;3;19465;U32;;Load 1 Minimum Avg. measurements: Minimum Vripple;load_1_minimum_avg_measurements_minimum_vripple;0.010000;0.000000;V;4
+76;3;19467;U32;;Load 1 Minimum Avg. measurements: Date of minimum Vripple;load_1_minimum_avg_measurements_date_of_minimum_vripple;1.000000;0.000000;;4
+77;3;19469;U32;;Load 1 Minimum Avg. measurements: Minimum Irms;load_1_minimum_avg_measurements_minimum_irms;1.000000;0.000000;mA;4
+78;3;19471;U32;;Load 1 Minimum Avg. measurements: Date of minimum Irms;load_1_minimum_avg_measurements_date_of_minimum_irms;1.000000;0.000000;;4
+79;3;19473;I32;;Load 1 Minimum Avg. measurements: Minimum Idc;load_1_minimum_avg_measurements_minimum_idc;1.000000;0.000000;mA;4
+80;3;19475;U32;;Load 1 Minimum Avg. measurements: Date of minimum Idc;load_1_minimum_avg_measurements_date_of_minimum_idc;1.000000;0.000000;;4
+81;3;19477;U32;;Load 1 Minimum Avg. measurements: Minimum Iripple;load_1_minimum_avg_measurements_minimum_iripple;1.000000;0.000000;mA;4
+82;3;19479;U32;;Load 1 Minimum Avg. measurements: Date of minimum Iripple;load_1_minimum_avg_measurements_date_of_minimum_iripple;1.000000;0.000000;;4
+83;3;19481;I32;;Load 1 Minimum Avg. measurements: Minimum P;load_1_minimum_avg_measurements_minimum_p;1.000000;0.000000;W;4
+84;3;19483;U32;;Load 1 Minimum Avg. measurements: Date of minimum P;load_1_minimum_avg_measurements_date_of_minimum_p;1.000000;0.000000;;4
+85;3;19840;U16;;Load 1 Energy meters: 0 : Disabled;load_1_energy_meters_0_disabled;1.000000;0.000000;;4
+86;3;19841;U32;;Load 1 Energy meters: Total Hour meter;E_TOT;1.000000;0.000000;s;4
+87;3;19843;U32;;Load 1 Energy meters: Total Positive Energy : E+;load_1_energy_meters_total_positive_energy_e;1.000000;0.000000;kWh;4
+88;3;19845;U16;;Load 1 Energy meters: Total Residual positive Energy : rE+;load_1_energy_meters_total_residual_positive_energy_re;0.100000;0.000000;Wh;4
+89;3;19846;U32;;Load 1 Energy meters: Total Negative Energy : E-;E_EXP;1.000000;0.000000;kWh;4
+90;3;19848;U16;;Load 1 Energy meters: Total Residual negative Energy : rE-;load_1_energy_meters_total_residual_negative_energy_re;0.100000;0.000000;Wh;4
+91;3;19849;U32;;Load 1 Energy meters: Partial Hour meter;load_1_energy_meters_partial_hour_meter;1.000000;0.000000;s;4
+92;3;19851;U32;;Load 1 Energy meters: Partial positive Energy : E+;load_1_energy_meters_partial_positive_energy_e;1.000000;0.000000;kWh;4
+93;3;19853;U16;;Load 1 Energy meters: Partial residual positive Energy : rE+;load_1_energy_meters_partial_residual_positive_energy_re;0.100000;0.000000;Wh;4
+94;3;19854;U32;;Load 1 Energy meters: Partial negative Energy : E-;load_1_energy_meters_partial_negative_energy_e;1.000000;0.000000;kWh;4
+95;3;19856;U16;;Load 1 Energy meters: Partial residual negative Energy : rE-;load_1_energy_meters_partial_residual_negative_energy_re;0.100000;0.000000;Wh;4
+96;3;19857;U32;;Load 1 Energy meters: Last Partial Reset date;load_1_energy_meters_last_partial_reset_date;1.000000;0.000000;;4
+97;3;19859;U32;;Load 1 Energy meters: Last Partial Hour meter;load_1_energy_meters_last_partial_hour_meter;1.000000;0.000000;s;4
+98;3;19861;U32;;Load 1 Energy meters: Last Partial positive nergy : E+;load_1_energy_meters_last_partial_positive_nergy_e;1.000000;0.000000;kWh;4
+99;3;19863;U16;;Load 1 Energy meters: Last Partial residual positive nergy : rE+;load_1_energy_meters_last_partial_residual_positive_nergy_re;0.100000;0.000000;Wh;4
+100;3;19864;U32;;Load 1 Energy meters: Last Partial negative Energy : E-;load_1_energy_meters_last_partial_negative_energy_e;1.000000;0.000000;kWh;4
+101;3;19866;U16;;Load 1 Energy meters: Last Partial residual negative Energy : rE-;load_1_energy_meters_last_partial_residual_negative_energy_re;0.100000;0.000000;Wh;4
+102;3;20096;U16;;Partial energy meters reset Load #1 Reg 20096;partial_energy_meters_reset_load_1_reg_20096;1.000000;0.000000;;1
+103;3;20097;U16;;Load 1 Reset min/max: 0x0004 : AVG Min/Max I;load_1_reset_minmax_0x0004_avg_minmax_i;1.000000;0.000000;;1
+104;3;20098;U16;;Load 1 Reset min/max: 0x0004 : INST Min/Max I;load_1_reset_minmax_0x0004_inst_minmax_i;1.000000;0.000000;;1
+105;3;20480;U16;;Load 2 Inst. measurements: 0 : Disabled;load_2_inst_measurements_0_disabled;1.000000;0.000000;;4
+106;3;20481;U32;;Load 2 Inst. measurements: Date of last instance;load_2_inst_measurements_date_of_last_instance;1.000000;0.000000;s;4
+107;3;20483;U16;;Load 2 Inst. measurements: Integration period;load_2_inst_measurements_integration_period;0.200000;0.000000;s;4
+108;3;20484;U32;;Load 2 Inst. measurements: Vrms;load_2_inst_measurements_vrms;0.010000;0.000000;V;4
+109;3;20486;I32;;Load 2 Inst. measurements: Vdc;load_2_inst_measurements_vdc;0.010000;0.000000;V;4
+110;3;20488;U32;;Load 2 Inst. measurements: Vripple;load_2_inst_measurements_vripple;0.010000;0.000000;V;4
+111;3;20490;U32;;Load 2 Inst. measurements: Irms;load_2_inst_measurements_irms;1.000000;0.000000;mA;4
+112;3;20492;I32;;Load 2 Inst. measurements: Idc;load_2_inst_measurements_idc;1.000000;0.000000;mA;4
+113;3;20494;U32;;Load 2 Inst. measurements: Iripple;load_2_inst_measurements_iripple;1.000000;0.000000;mA;4
+114;3;20496;I32;;Load 2 Inst. measurements: P;load_2_inst_measurements_p;1.000000;0.000000;W;4
+115;3;20608;U16;;Load 2 Avg. measurements: 0 : Disabled;load_2_avg_measurements_0_disabled;1.000000;0.000000;;4
+116;3;20609;U32;;Load 2 Avg. measurements: Date of last instance;load_2_avg_measurements_date_of_last_instance;1.000000;0.000000;s;4
+117;3;20611;U16;;Load 2 Avg. measurements: Integration period;load_2_avg_measurements_integration_period;1.000000;0.000000;min;4
+118;3;20612;U32;;Load 2 Avg. measurements: Vrms;load_2_avg_measurements_vrms;0.010000;0.000000;V;4
+119;3;20614;I32;;Load 2 Avg. measurements: Vdc;load_2_avg_measurements_vdc;0.010000;0.000000;V;4
+120;3;20616;U32;;Load 2 Avg. measurements: Vripple;load_2_avg_measurements_vripple;0.010000;0.000000;V;4
+121;3;20618;U32;;Load 2 Avg. measurements: Irms;load_2_avg_measurements_irms;1.000000;0.000000;mA;4
+122;3;20620;I32;;Load 2 Avg. measurements: Idc;load_2_avg_measurements_idc;1.000000;0.000000;mA;4
+123;3;20622;U32;;Load 2 Avg. measurements: Iripple;load_2_avg_measurements_iripple;1.000000;0.000000;mA;4
+124;3;20624;I32;;Load 2 Avg. measurements: P;load_2_avg_measurements_p;1.000000;0.000000;W;4
+125;3;20864;U16;;Load 2 Maximum Inst. measurements: 0 : Disabled;load_2_maximum_inst_measurements_0_disabled;1.000000;0.000000;;4
+126;3;20865;U32;;Load 2 Maximum Inst. measurements: Maximum Vrms;load_2_maximum_inst_measurements_maximum_vrms;0.010000;0.000000;V;4
+127;3;20867;U32;;Load 2 Maximum Inst. measurements: Date of maximum Vrms;load_2_maximum_inst_measurements_date_of_maximum_vrms;1.000000;0.000000;;4
+128;3;20869;I32;;Load 2 Maximum Inst. measurements: Maximum Vdc;load_2_maximum_inst_measurements_maximum_vdc;0.010000;0.000000;V;4
+129;3;20871;U32;;Load 2 Maximum Inst. measurements: Date of maximum Vdc;load_2_maximum_inst_measurements_date_of_maximum_vdc;1.000000;0.000000;;4
+130;3;20873;U32;;Load 2 Maximum Inst. measurements: Maximum Vripple;load_2_maximum_inst_measurements_maximum_vripple;0.010000;0.000000;V;4
+131;3;20875;U32;;Load 2 Maximum Inst. measurements: Date of maximum Vripple;load_2_maximum_inst_measurements_date_of_maximum_vripple;1.000000;0.000000;;4
+132;3;20877;U32;;Load 2 Maximum Inst. measurements: Maximum Irms;load_2_maximum_inst_measurements_maximum_irms;1.000000;0.000000;mA;4
+133;3;20879;U32;;Load 2 Maximum Inst. measurements: Date of maximum Irms;load_2_maximum_inst_measurements_date_of_maximum_irms;1.000000;0.000000;;4
+134;3;20881;I32;;Load 2 Maximum Inst. measurements: Maximum Idc;load_2_maximum_inst_measurements_maximum_idc;1.000000;0.000000;mA;4
+135;3;20883;U32;;Load 2 Maximum Inst. measurements: Date of maximum Idc;load_2_maximum_inst_measurements_date_of_maximum_idc;1.000000;0.000000;;4
+136;3;20885;U32;;Load 2 Maximum Inst. measurements: Maximum Iripple;load_2_maximum_inst_measurements_maximum_iripple;1.000000;0.000000;mA;4
+137;3;20887;U32;;Load 2 Maximum Inst. measurements: Date of maximum Iripple;load_2_maximum_inst_measurements_date_of_maximum_iripple;1.000000;0.000000;;4
+138;3;20889;I32;;Load 2 Maximum Inst. measurements: Maximum P;load_2_maximum_inst_measurements_maximum_p;1.000000;0.000000;W;4
+139;3;20891;U32;;Load 2 Maximum Inst. measurements: Date of maximum P;load_2_maximum_inst_measurements_date_of_maximum_p;1.000000;0.000000;;4
+140;3;21120;U16;;Load 2 Minimum Inst. measurements: 0 : Disabled;load_2_minimum_inst_measurements_0_disabled;1.000000;0.000000;;4
+141;3;21121;U32;;Load 2 Minimum Inst. measurements: Minimum Vrms;load_2_minimum_inst_measurements_minimum_vrms;0.010000;0.000000;V;4
+142;3;21123;U32;;Load 2 Minimum Inst. measurements: Date of minimum Vrms;load_2_minimum_inst_measurements_date_of_minimum_vrms;1.000000;0.000000;;4
+143;3;21125;I32;;Load 2 Minimum Inst. measurements: Minimum Vdc;load_2_minimum_inst_measurements_minimum_vdc;0.010000;0.000000;V;4
+144;3;21127;U32;;Load 2 Minimum Inst. measurements: Date of minimum Vdc;load_2_minimum_inst_measurements_date_of_minimum_vdc;1.000000;0.000000;;4
+145;3;21129;U32;;Load 2 Minimum Inst. measurements: Minimum Vripple;load_2_minimum_inst_measurements_minimum_vripple;0.010000;0.000000;V;4
+146;3;21131;U32;;Load 2 Minimum Inst. measurements: Date of minimum Vripple;load_2_minimum_inst_measurements_date_of_minimum_vripple;1.000000;0.000000;;4
+147;3;21133;U32;;Load 2 Minimum Inst. measurements: Minimum Irms;load_2_minimum_inst_measurements_minimum_irms;1.000000;0.000000;mA;4
+148;3;21135;U32;;Load 2 Minimum Inst. measurements: Date of minimum Irms;load_2_minimum_inst_measurements_date_of_minimum_irms;1.000000;0.000000;;4
+149;3;21137;I32;;Load 2 Minimum Inst. measurements: Minimum Idc;load_2_minimum_inst_measurements_minimum_idc;1.000000;0.000000;mA;4
+150;3;21139;U32;;Load 2 Minimum Inst. measurements: Date of minimum Idc;load_2_minimum_inst_measurements_date_of_minimum_idc;1.000000;0.000000;;4
+151;3;21141;U32;;Load 2 Minimum Inst. measurements: Minimum Iripple;load_2_minimum_inst_measurements_minimum_iripple;1.000000;0.000000;mA;4
+152;3;21143;U32;;Load 2 Minimum Inst. measurements: Date of minimum Iripple;load_2_minimum_inst_measurements_date_of_minimum_iripple;1.000000;0.000000;;4
+153;3;21145;I32;;Load 2 Minimum Inst. measurements: Minimum P;load_2_minimum_inst_measurements_minimum_p;1.000000;0.000000;W;4
+154;3;21147;U32;;Load 2 Minimum Inst. measurements: Date of minimum P;load_2_minimum_inst_measurements_date_of_minimum_p;1.000000;0.000000;;4
+155;3;21376;U16;;Load 2 Maximum Avg. measurements: 0 : Disabled;load_2_maximum_avg_measurements_0_disabled;1.000000;0.000000;;4
+156;3;21377;U32;;Load 2 Maximum Avg. measurements: Maximum Vrms;load_2_maximum_avg_measurements_maximum_vrms;0.010000;0.000000;V;4
+157;3;21379;U32;;Load 2 Maximum Avg. measurements: Date of maximum Vrms;load_2_maximum_avg_measurements_date_of_maximum_vrms;1.000000;0.000000;;4
+158;3;21381;I32;;Load 2 Maximum Avg. measurements: Maximum Vdc;load_2_maximum_avg_measurements_maximum_vdc;0.010000;0.000000;V;4
+159;3;21383;U32;;Load 2 Maximum Avg. measurements: Date of maximum Vdc;load_2_maximum_avg_measurements_date_of_maximum_vdc;1.000000;0.000000;;4
+160;3;21385;U32;;Load 2 Maximum Avg. measurements: Maximum Vripple;load_2_maximum_avg_measurements_maximum_vripple;0.010000;0.000000;V;4
+161;3;21387;U32;;Load 2 Maximum Avg. measurements: Date of maximum Vripple;load_2_maximum_avg_measurements_date_of_maximum_vripple;1.000000;0.000000;;4
+162;3;21389;U32;;Load 2 Maximum Avg. measurements: Maximum Irms;load_2_maximum_avg_measurements_maximum_irms;1.000000;0.000000;mA;4
+163;3;21391;U32;;Load 2 Maximum Avg. measurements: Date of maximum Irms;load_2_maximum_avg_measurements_date_of_maximum_irms;1.000000;0.000000;;4
+164;3;21393;I32;;Load 2 Maximum Avg. measurements: Maximum Idc;load_2_maximum_avg_measurements_maximum_idc;1.000000;0.000000;mA;4
+165;3;21395;U32;;Load 2 Maximum Avg. measurements: Date of maximum Idc;load_2_maximum_avg_measurements_date_of_maximum_idc;1.000000;0.000000;;4
+166;3;21397;U32;;Load 2 Maximum Avg. measurements: Maximum Iripple;load_2_maximum_avg_measurements_maximum_iripple;1.000000;0.000000;mA;4
+167;3;21399;U32;;Load 2 Maximum Avg. measurements: Date of maximum Iripple;load_2_maximum_avg_measurements_date_of_maximum_iripple;1.000000;0.000000;;4
+168;3;21401;I32;;Load 2 Maximum Avg. measurements: Maximum P;load_2_maximum_avg_measurements_maximum_p;1.000000;0.000000;W;4
+169;3;21403;U32;;Load 2 Maximum Avg. measurements: Date of maximum P;load_2_maximum_avg_measurements_date_of_maximum_p;1.000000;0.000000;;4
+170;3;21504;U16;;Load 2 Minimum Avg. measurements: 0 : Disabled;load_2_minimum_avg_measurements_0_disabled;1.000000;0.000000;;4
+171;3;21505;U32;;Load 2 Minimum Avg. measurements: Minimum Vrms;load_2_minimum_avg_measurements_minimum_vrms;0.010000;0.000000;V;4
+172;3;21507;U32;;Load 2 Minimum Avg. measurements: Date of minimum Vrms;load_2_minimum_avg_measurements_date_of_minimum_vrms;1.000000;0.000000;;4
+173;3;21509;I32;;Load 2 Minimum Avg. measurements: Minimum Vdc;load_2_minimum_avg_measurements_minimum_vdc;0.010000;0.000000;V;4
+174;3;21511;U32;;Load 2 Minimum Avg. measurements: Date of minimum Vdc;load_2_minimum_avg_measurements_date_of_minimum_vdc;1.000000;0.000000;;4
+175;3;21513;U32;;Load 2 Minimum Avg. measurements: Minimum Vripple;load_2_minimum_avg_measurements_minimum_vripple;0.010000;0.000000;V;4
+176;3;21515;U32;;Load 2 Minimum Avg. measurements: Date of minimum Vripple;load_2_minimum_avg_measurements_date_of_minimum_vripple;1.000000;0.000000;;4
+177;3;21517;U32;;Load 2 Minimum Avg. measurements: Minimum Irms;load_2_minimum_avg_measurements_minimum_irms;1.000000;0.000000;mA;4
+178;3;21519;U32;;Load 2 Minimum Avg. measurements: Date of minimum Irms;load_2_minimum_avg_measurements_date_of_minimum_irms;1.000000;0.000000;;4
+179;3;21521;I32;;Load 2 Minimum Avg. measurements: Minimum Idc;load_2_minimum_avg_measurements_minimum_idc;1.000000;0.000000;mA;4
+180;3;21523;U32;;Load 2 Minimum Avg. measurements: Date of minimum Idc;load_2_minimum_avg_measurements_date_of_minimum_idc;1.000000;0.000000;;4
+181;3;21525;U32;;Load 2 Minimum Avg. measurements: Minimum Iripple;load_2_minimum_avg_measurements_minimum_iripple;1.000000;0.000000;mA;4
+182;3;21527;U32;;Load 2 Minimum Avg. measurements: Date of minimum Iripple;load_2_minimum_avg_measurements_date_of_minimum_iripple;1.000000;0.000000;;4
+183;3;21529;I32;;Load 2 Minimum Avg. measurements: Minimum P;load_2_minimum_avg_measurements_minimum_p;1.000000;0.000000;W;4
+184;3;21531;U32;;Load 2 Minimum Avg. measurements: Date of minimum P;load_2_minimum_avg_measurements_date_of_minimum_p;1.000000;0.000000;;4
+185;3;21888;U16;;Load 2 Energy meters: 0 : Disabled;load_2_energy_meters_0_disabled;1.000000;0.000000;;4
+186;3;21889;U32;;Load 2 Energy meters: Total Hour meter;load_2_energy_meters_total_hour_meter;1.000000;0.000000;s;4
+187;3;21891;U32;;Load 2 Energy meters: Total Positive Energy : E+;load_2_energy_meters_total_positive_energy_e;1.000000;0.000000;kWh;4
+188;3;21893;U16;;Load 2 Energy meters: Total Residual positive Energy : rE+;load_2_energy_meters_total_residual_positive_energy_re;0.100000;0.000000;Wh;4
+189;3;21894;U32;;Load 2 Energy meters: Total Negative Energy : E-;load_2_energy_meters_total_negative_energy_e;1.000000;0.000000;kWh;4
+190;3;21896;U16;;Load 2 Energy meters: Total Residual negative Energy : rE-;load_2_energy_meters_total_residual_negative_energy_re;0.100000;0.000000;Wh;4
+191;3;21897;U32;;Load 2 Energy meters: Partial Hour meter;load_2_energy_meters_partial_hour_meter;1.000000;0.000000;s;4
+192;3;21899;U32;;Load 2 Energy meters: Partial positive Energy : E+;load_2_energy_meters_partial_positive_energy_e;1.000000;0.000000;kWh;4
+193;3;21901;U16;;Load 2 Energy meters: Partial residual positive Energy : rE+;load_2_energy_meters_partial_residual_positive_energy_re;0.100000;0.000000;Wh;4
+194;3;21902;U32;;Load 2 Energy meters: Partial negative Energy : E-;load_2_energy_meters_partial_negative_energy_e;1.000000;0.000000;kWh;4
+195;3;21904;U16;;Load 2 Energy meters: Partial residual negative Energy : rE-;load_2_energy_meters_partial_residual_negative_energy_re;0.100000;0.000000;Wh;4
+196;3;21905;U32;;Load 2 Energy meters: Last Partial Reset date;load_2_energy_meters_last_partial_reset_date;1.000000;0.000000;;4
+197;3;21907;U32;;Load 2 Energy meters: Last Partial Hour meter;load_2_energy_meters_last_partial_hour_meter;1.000000;0.000000;s;4
+198;3;21909;U32;;Load 2 Energy meters: Last Partial positive nergy : E+;load_2_energy_meters_last_partial_positive_nergy_e;1.000000;0.000000;kWh;4
+199;3;21911;U16;;Load 2 Energy meters: Last Partial residual positive nergy : rE+;load_2_energy_meters_last_partial_residual_positive_nergy_re;0.100000;0.000000;Wh;4
+200;3;21912;U32;;Load 2 Energy meters: Last Partial negative Energy : E-;load_2_energy_meters_last_partial_negative_energy_e;1.000000;0.000000;kWh;4
+201;3;21914;U16;;Load 2 Energy meters: Last Partial residual negative Energy : rE-;load_2_energy_meters_last_partial_residual_negative_energy_re;0.100000;0.000000;Wh;4
+202;3;22144;U16;;Partial energy meters reset Load #2 Reg 22144;partial_energy_meters_reset_load_2_reg_22144;1.000000;0.000000;;1
+203;3;22145;U16;;Load 2 Reset min/max: 0x0004 : AVG Min/Max I;load_2_reset_minmax_0x0004_avg_minmax_i;1.000000;0.000000;;1
+204;3;22146;U16;;Load 2 Reset min/max: 0x0004 : INST Min/Max I;load_2_reset_minmax_0x0004_inst_minmax_i;1.000000;0.000000;;1
+205;3;22528;U16;;Load 3 Inst. measurements: 0 : Disabled;load_3_inst_measurements_0_disabled;1.000000;0.000000;;4
+206;3;22531;U16;;Load 3 Inst. measurements: Integration period;load_3_inst_measurements_integration_period;0.200000;0.000000;s;4
+207;3;22532;U32;;Load 3 Inst. measurements: Vrms;load_3_inst_measurements_vrms;0.010000;0.000000;V;4
+208;3;22534;I32;;Load 3 Inst. measurements: Vdc;load_3_inst_measurements_vdc;0.010000;0.000000;V;4
+209;3;22536;U32;;Load 3 Inst. measurements: Vripple;load_3_inst_measurements_vripple;0.010000;0.000000;V;4
+210;3;22538;U32;;Load 3 Inst. measurements: Irms;load_3_inst_measurements_irms;1.000000;0.000000;mA;4
+211;3;22540;I32;;Load 3 Inst. measurements: Idc;load_3_inst_measurements_idc;1.000000;0.000000;mA;4
+212;3;22542;U32;;Load 3 Inst. measurements: Iripple;load_3_inst_measurements_iripple;1.000000;0.000000;mA;4
+213;3;22544;I32;;Load 3 Inst. measurements: P;load_3_inst_measurements_p;1.000000;0.000000;W;4
+214;3;22656;U16;;Load 3 Avg. measurements: 0 : Disabled;load_3_avg_measurements_0_disabled;1.000000;0.000000;;4
+215;3;22657;U32;;Load 3 Avg. measurements: Date of last instance;load_3_avg_measurements_date_of_last_instance;1.000000;0.000000;s;4
+216;3;22659;U16;;Load 3 Avg. measurements: Integration period;load_3_avg_measurements_integration_period;1.000000;0.000000;min;4
+217;3;22660;U32;;Load 3 Avg. measurements: Vrms;load_3_avg_measurements_vrms;0.010000;0.000000;V;4
+218;3;22662;I32;;Load 3 Avg. measurements: Vdc;load_3_avg_measurements_vdc;0.010000;0.000000;V;4
+219;3;22664;U32;;Load 3 Avg. measurements: Vripple;load_3_avg_measurements_vripple;0.010000;0.000000;V;4
+220;3;22666;U32;;Load 3 Avg. measurements: Irms;load_3_avg_measurements_irms;1.000000;0.000000;mA;4
+221;3;22668;I32;;Load 3 Avg. measurements: Idc;load_3_avg_measurements_idc;1.000000;0.000000;mA;4
+222;3;22670;U32;;Load 3 Avg. measurements: Iripple;load_3_avg_measurements_iripple;1.000000;0.000000;mA;4
+223;3;22672;I32;;Load 3 Avg. measurements: P;load_3_avg_measurements_p;1.000000;0.000000;W;4
+224;3;22912;U16;;Load 3 Maximum Inst. measurements: 0 : Disabled;load_3_maximum_inst_measurements_0_disabled;1.000000;0.000000;;4
+225;3;22913;U32;;Load 3 Maximum Inst. measurements: Maximum Vrms;load_3_maximum_inst_measurements_maximum_vrms;0.010000;0.000000;V;4
+226;3;22915;U32;;Load 3 Maximum Inst. measurements: Date of maximum Vrms;load_3_maximum_inst_measurements_date_of_maximum_vrms;1.000000;0.000000;;4
+227;3;22917;I32;;Load 3 Maximum Inst. measurements: Maximum Vdc;load_3_maximum_inst_measurements_maximum_vdc;0.010000;0.000000;V;4
+228;3;22919;U32;;Load 3 Maximum Inst. measurements: Date of maximum Vdc;load_3_maximum_inst_measurements_date_of_maximum_vdc;1.000000;0.000000;;4
+229;3;22921;U32;;Load 3 Maximum Inst. measurements: Maximum Vripple;load_3_maximum_inst_measurements_maximum_vripple;0.010000;0.000000;V;4
+230;3;22923;U32;;Load 3 Maximum Inst. measurements: Date of maximum Vripple;load_3_maximum_inst_measurements_date_of_maximum_vripple;1.000000;0.000000;;4
+231;3;22925;U32;;Load 3 Maximum Inst. measurements: Maximum Irms;load_3_maximum_inst_measurements_maximum_irms;1.000000;0.000000;mA;4
+232;3;22927;U32;;Load 3 Maximum Inst. measurements: Date of maximum Irms;load_3_maximum_inst_measurements_date_of_maximum_irms;1.000000;0.000000;;4
+233;3;22929;I32;;Load 3 Maximum Inst. measurements: Maximum Idc;load_3_maximum_inst_measurements_maximum_idc;1.000000;0.000000;mA;4
+234;3;22931;U32;;Load 3 Maximum Inst. measurements: Date of maximum Idc;load_3_maximum_inst_measurements_date_of_maximum_idc;1.000000;0.000000;;4
+235;3;22933;U32;;Load 3 Maximum Inst. measurements: Maximum Iripple;load_3_maximum_inst_measurements_maximum_iripple;1.000000;0.000000;mA;4
+236;3;22935;U32;;Load 3 Maximum Inst. measurements: Date of maximum Iripple;load_3_maximum_inst_measurements_date_of_maximum_iripple;1.000000;0.000000;;4
+237;3;22937;I32;;Load 3 Maximum Inst. measurements: Maximum P;load_3_maximum_inst_measurements_maximum_p;1.000000;0.000000;W;4
+238;3;22939;U32;;Load 3 Maximum Inst. measurements: Date of maximum P;load_3_maximum_inst_measurements_date_of_maximum_p;1.000000;0.000000;;4
+239;3;23168;U16;;Load 3 Minimum Inst. measurements: 0 : Disabled;load_3_minimum_inst_measurements_0_disabled;1.000000;0.000000;;4
+240;3;23169;U32;;Load 3 Minimum Inst. measurements: Minimum Vrms;load_3_minimum_inst_measurements_minimum_vrms;0.010000;0.000000;V;4
+241;3;23171;U32;;Load 3 Minimum Inst. measurements: Date of minimum Vrms;load_3_minimum_inst_measurements_date_of_minimum_vrms;1.000000;0.000000;;4
+242;3;23173;I32;;Load 3 Minimum Inst. measurements: Minimum Vdc;load_3_minimum_inst_measurements_minimum_vdc;0.010000;0.000000;V;4
+243;3;23175;U32;;Load 3 Minimum Inst. measurements: Date of minimum Vdc;load_3_minimum_inst_measurements_date_of_minimum_vdc;1.000000;0.000000;;4
+244;3;23177;U32;;Load 3 Minimum Inst. measurements: Minimum Vripple;load_3_minimum_inst_measurements_minimum_vripple;0.010000;0.000000;V;4
+245;3;23179;U32;;Load 3 Minimum Inst. measurements: Date of minimum Vripple;load_3_minimum_inst_measurements_date_of_minimum_vripple;1.000000;0.000000;;4
+246;3;23181;U32;;Load 3 Minimum Inst. measurements: Minimum Irms;load_3_minimum_inst_measurements_minimum_irms;1.000000;0.000000;mA;4
+247;3;23183;U32;;Load 3 Minimum Inst. measurements: Date of minimum Irms;load_3_minimum_inst_measurements_date_of_minimum_irms;1.000000;0.000000;;4
+248;3;23185;I32;;Load 3 Minimum Inst. measurements: Minimum Idc;load_3_minimum_inst_measurements_minimum_idc;1.000000;0.000000;mA;4
+249;3;23187;U32;;Load 3 Minimum Inst. measurements: Date of minimum Idc;load_3_minimum_inst_measurements_date_of_minimum_idc;1.000000;0.000000;;4
+250;3;23189;U32;;Load 3 Minimum Inst. measurements: Minimum Iripple;load_3_minimum_inst_measurements_minimum_iripple;1.000000;0.000000;mA;4
+251;3;23191;U32;;Load 3 Minimum Inst. measurements: Date of minimum Iripple;load_3_minimum_inst_measurements_date_of_minimum_iripple;1.000000;0.000000;;4
+252;3;23193;I32;;Load 3 Minimum Inst. measurements: Minimum P;load_3_minimum_inst_measurements_minimum_p;1.000000;0.000000;W;4
+253;3;23195;U32;;Load 3 Minimum Inst. measurements: Date of minimum P;load_3_minimum_inst_measurements_date_of_minimum_p;1.000000;0.000000;;4
+254;3;23424;U16;;Load 3 Maximum Avg. measurements: 0 : Disabled;load_3_maximum_avg_measurements_0_disabled;1.000000;0.000000;;4
+255;3;23425;U32;;Load 3 Maximum Avg. measurements: Maximum Vrms;load_3_maximum_avg_measurements_maximum_vrms;0.010000;0.000000;V;4
+256;3;23427;U32;;Load 3 Maximum Avg. measurements: Date of maximum Vrms;load_3_maximum_avg_measurements_date_of_maximum_vrms;1.000000;0.000000;;4
+257;3;23429;I32;;Load 3 Maximum Avg. measurements: Maximum Vdc;load_3_maximum_avg_measurements_maximum_vdc;0.010000;0.000000;V;4
+258;3;23431;U32;;Load 3 Maximum Avg. measurements: Date of maximum Vdc;load_3_maximum_avg_measurements_date_of_maximum_vdc;1.000000;0.000000;;4
+259;3;23433;U32;;Load 3 Maximum Avg. measurements: Maximum Vripple;load_3_maximum_avg_measurements_maximum_vripple;0.010000;0.000000;V;4
+260;3;23435;U32;;Load 3 Maximum Avg. measurements: Date of maximum Vripple;load_3_maximum_avg_measurements_date_of_maximum_vripple;1.000000;0.000000;;4
+261;3;23437;U32;;Load 3 Maximum Avg. measurements: Maximum Irms;load_3_maximum_avg_measurements_maximum_irms;1.000000;0.000000;mA;4
+262;3;23439;U32;;Load 3 Maximum Avg. measurements: Date of maximum Irms;load_3_maximum_avg_measurements_date_of_maximum_irms;1.000000;0.000000;;4
+263;3;23441;I32;;Load 3 Maximum Avg. measurements: Maximum Idc;load_3_maximum_avg_measurements_maximum_idc;1.000000;0.000000;mA;4
+264;3;23443;U32;;Load 3 Maximum Avg. measurements: Date of maximum Idc;load_3_maximum_avg_measurements_date_of_maximum_idc;1.000000;0.000000;;4
+265;3;23445;U32;;Load 3 Maximum Avg. measurements: Maximum Iripple;load_3_maximum_avg_measurements_maximum_iripple;1.000000;0.000000;mA;4
+266;3;23447;U32;;Load 3 Maximum Avg. measurements: Date of maximum Iripple;load_3_maximum_avg_measurements_date_of_maximum_iripple;1.000000;0.000000;;4
+267;3;23449;I32;;Load 3 Maximum Avg. measurements: Maximum P;load_3_maximum_avg_measurements_maximum_p;1.000000;0.000000;W;4
+268;3;23451;U32;;Load 3 Maximum Avg. measurements: Date of maximum P;load_3_maximum_avg_measurements_date_of_maximum_p;1.000000;0.000000;;4
+269;3;23552;U16;;Load 3 Minimum Avg. measurements: 0 : Disabled;load_3_minimum_avg_measurements_0_disabled;1.000000;0.000000;;4
+270;3;23553;U32;;Load 3 Minimum Avg. measurements: Minimum Vrms;load_3_minimum_avg_measurements_minimum_vrms;0.010000;0.000000;V;4
+271;3;23555;U32;;Load 3 Minimum Avg. measurements: Date of minimum Vrms;load_3_minimum_avg_measurements_date_of_minimum_vrms;1.000000;0.000000;;4
+272;3;23557;I32;;Load 3 Minimum Avg. measurements: Minimum Vdc;load_3_minimum_avg_measurements_minimum_vdc;0.010000;0.000000;V;4
+273;3;23559;U32;;Load 3 Minimum Avg. measurements: Date of minimum Vdc;load_3_minimum_avg_measurements_date_of_minimum_vdc;1.000000;0.000000;;4
+274;3;23561;U32;;Load 3 Minimum Avg. measurements: Minimum Vripple;load_3_minimum_avg_measurements_minimum_vripple;0.010000;0.000000;V;4
+275;3;23563;U32;;Load 3 Minimum Avg. measurements: Date of minimum Vripple;load_3_minimum_avg_measurements_date_of_minimum_vripple;1.000000;0.000000;;4
+276;3;23565;U32;;Load 3 Minimum Avg. measurements: Minimum Irms;load_3_minimum_avg_measurements_minimum_irms;1.000000;0.000000;mA;4
+277;3;23567;U32;;Load 3 Minimum Avg. measurements: Date of minimum Irms;load_3_minimum_avg_measurements_date_of_minimum_irms;1.000000;0.000000;;4
+278;3;23569;I32;;Load 3 Minimum Avg. measurements: Minimum Idc;load_3_minimum_avg_measurements_minimum_idc;1.000000;0.000000;mA;4
+279;3;23571;U32;;Load 3 Minimum Avg. measurements: Date of minimum Idc;load_3_minimum_avg_measurements_date_of_minimum_idc;1.000000;0.000000;;4
+280;3;23573;U32;;Load 3 Minimum Avg. measurements: Minimum Iripple;load_3_minimum_avg_measurements_minimum_iripple;1.000000;0.000000;mA;4
+281;3;23575;U32;;Load 3 Minimum Avg. measurements: Date of minimum Iripple;load_3_minimum_avg_measurements_date_of_minimum_iripple;1.000000;0.000000;;4
+282;3;23577;I32;;Load 3 Minimum Avg. measurements: Minimum P;load_3_minimum_avg_measurements_minimum_p;1.000000;0.000000;W;4
+283;3;23579;U32;;Load 3 Minimum Avg. measurements: Date of minimum P;load_3_minimum_avg_measurements_date_of_minimum_p;1.000000;0.000000;;4
+284;3;23937;U32;;Load 3 Energy meters: Total Hour meter;load_3_energy_meters_total_hour_meter;1.000000;0.000000;s;4
+285;3;23939;U32;;Load 3 Energy meters: Total Positive Energy : E+;load_3_energy_meters_total_positive_energy_e;1.000000;0.000000;kWh;4
+286;3;23941;U16;;Load 3 Energy meters: Total Residual positive Energy : rE+;load_3_energy_meters_total_residual_positive_energy_re;0.100000;0.000000;Wh;4
+287;3;23942;U32;;Load 3 Energy meters: Total Negative Energy : E-;load_3_energy_meters_total_negative_energy_e;1.000000;0.000000;kWh;4
+288;3;23944;U16;;Load 3 Energy meters: Total Residual negative Energy : rE-;load_3_energy_meters_total_residual_negative_energy_re;0.100000;0.000000;Wh;4
+289;3;23945;U32;;Load 3 Energy meters: Partial Hour meter;load_3_energy_meters_partial_hour_meter;1.000000;0.000000;s;4
+290;3;23947;U32;;Load 3 Energy meters: Partial positive Energy : E+;load_3_energy_meters_partial_positive_energy_e;1.000000;0.000000;kWh;4
+291;3;23949;U16;;Load 3 Energy meters: Partial residual positive Energy : rE+;load_3_energy_meters_partial_residual_positive_energy_re;0.100000;0.000000;Wh;4
+292;3;23950;U32;;Load 3 Energy meters: Partial negative Energy : E-;load_3_energy_meters_partial_negative_energy_e;1.000000;0.000000;kWh;4
+293;3;23952;U16;;Load 3 Energy meters: Partial residual negative Energy : rE-;load_3_energy_meters_partial_residual_negative_energy_re;0.100000;0.000000;Wh;4
+294;3;23953;U32;;Load 3 Energy meters: Last Partial Reset date;load_3_energy_meters_last_partial_reset_date;1.000000;0.000000;;4
+295;3;23955;U32;;Load 3 Energy meters: Last Partial Hour meter;load_3_energy_meters_last_partial_hour_meter;1.000000;0.000000;s;4
+296;3;23957;U32;;Load 3 Energy meters: Last Partial positive nergy : E+;load_3_energy_meters_last_partial_positive_nergy_e;1.000000;0.000000;kWh;4
+297;3;23959;U16;;Load 3 Energy meters: Last Partial residual positive nergy : rE+;load_3_energy_meters_last_partial_residual_positive_nergy_re;0.100000;0.000000;Wh;4
+298;3;23960;U32;;Load 3 Energy meters: Last Partial negative Energy : E-;load_3_energy_meters_last_partial_negative_energy_e;1.000000;0.000000;kWh;4
+299;3;23962;U16;;Load 3 Energy meters: Last Partial residual negative Energy : rE-;load_3_energy_meters_last_partial_residual_negative_energy_re;0.100000;0.000000;Wh;4
+300;3;24192;U16;;Partial energy meters reset Load #3 Reg 24192;partial_energy_meters_reset_load_3_reg_24192;1.000000;0.000000;;1
+301;3;24193;U16;;Load 3 Reset min/max: 0x0004 : AVG Min/Max I;load_3_reset_minmax_0x0004_avg_minmax_i;1.000000;0.000000;;1
+302;3;24194;U16;;Load 3 Reset min/max: 0x0004 : INST Min/Max I;load_3_reset_minmax_0x0004_inst_minmax_i;1.000000;0.000000;;1
+303;3;34816;U16;;Integration period for instantaneous values;integration_period_for_instantaneous_values;0.200000;0.000000;s;4
+304;3;34817;U16;;Integration period for average values;integration_period_for_average_values;1.000000;0.000000;min;4
+305;3;50000_8;STRING;;"""SOCO""";soco;1.000000;0.000000;;4
+306;3;50004;U16;;Product identification Reg 50004;product_identification_reg_50004;1.000000;0.000000;;4
+307;3;50005;U16;;Product ID (EX: 1000 ATS3);product_id_ex_1000_ats3;1.000000;0.000000;;4
+308;3;50006;U16;;MODBUS Table Version;modbus_table_version;1.000000;0.000000;;4
+309;3;50007;U16;;Product software version (EX: 100 Version 1.00);product_software_version_ex_100_version_100;1.000000;0.000000;;4
+310;3;50008;U16;;Serial_AA_SS;serial_aa_ss;1.000000;0.000000;;4
+311;3;50009;U16;;Serial_SST_L;serial_sst_l;1.000000;0.000000;;4
+312;3;50010;U16;;Serial_order;serial_order;1.000000;0.000000;;4
+313;3;50011;U32;;Serial_Reserve;serial_reserve;1.000000;0.000000;;4
+314;3;50013;U64;;"See ""Code table"" tab for more details";see_code_table_tab_for_more_details;1.000000;0.000000;;4
+315;3;50017;U16;;Customization data loaded (True/False);customization_data_loaded_truefalse;1.000000;0.000000;;4
+316;3;50018;U16;;Product version (Major);product_version_major;1.000000;0.000000;;4
+317;3;50019;U16;;Product version (Minor);product_version_minor;1.000000;0.000000;;4
+318;3;50020;U16;;Product version (Revision);product_version_revision;1.000000;0.000000;;4
+319;3;50021;U16;;Product version (Build);product_version_build;1.000000;0.000000;;4
+320;3;50022;U16;;Product build date;product_build_date;1.000000;0.000000;;4
+321;3;50025;U16;;Software technical base version (Major);software_technical_base_version_major;1.000000;0.000000;;4
+322;3;50026;U16;;Software techMniocanli tboarisneg vDeCrsion (Minor);software_techmniocanli_tboarisneg_vdecrsion_minor;1.000000;0.000000;;4
+323;3;50027;U16;;Software technical base version (Revision);software_technical_base_version_revision;1.000000;0.000000;;4
+324;3;50028;U16;;Customization version (Major);customization_version_major;1.000000;0.000000;;4
+325;3;50029;U16;;Customization version (Minor);customization_version_minor;1.000000;0.000000;;4
+326;3;50030_8;STRING;;"Product VLO (EX : ""880100"")";product_vlo_ex_880100;1.000000;0.000000;;4
+327;3;50034_8;STRING;;"Customization VLO (EX : ""880700"")";customization_vlo_ex_880700;1.000000;0.000000;;4
+328;3;50038_8;STRING;;"Software technical base VLO (EX : ""880600"")";software_technical_base_vlo_ex_880600;1.000000;0.000000;;4
+329;3;50042_16;STRING;;"Vendor name (EX : ""SOCOMEC"")";MANUFACTURER;1.000000;0.000000;;4
+330;3;50050_16;STRING;;"Product name (EX : ""PMD EE"")";product_name_ex_pmd_ee;1.000000;0.000000;;4
+331;3;50058_16;STRING;;Extended name;extended_name;1.000000;0.000000;;4
+332;3;50066;U16;;Ressource version (Build 2);ressource_version_build_2;1.000000;0.000000;;4
+333;3;50067;U32;;Net ID;net_id;1.000000;0.000000;;4
+334;3;50496;U16;;Modbus address;UNIT_ID;1.000000;0.000000;;4
+335;3;50497;U16;;Product order ID;product_order_id;1.000000;0.000000;;4
+336;3;50498;U16;;Product ID;product_id;1.000000;0.000000;;4
+337;3;50499;U16;;Serial_AA_SS;serial_aa_ss_1;1.000000;0.000000;;4
+338;3;50500;U16;;Serial_SST_L;serial_sst_l_1;1.000000;0.000000;;4
+339;3;50501;U16;;Serial_order;serial_order_1;1.000000;0.000000;;4
+340;3;50502;U32;;Serial_Reserve;serial_reserve_1;1.000000;0.000000;;4
+341;3;50504;U16;;Product version (Major);product_version_major_1;1.000000;0.000000;;4
+342;3;50505;I16;;Product version (Minor);product_version_minor_1;1.000000;0.000000;;4
+343;3;50506;U16;;Product version (Revision);product_version_revision_1;1.000000;0.000000;;4
+344;3;50507;F32;;Bitweight UV;bitweight_uv;1.000000;0.000000;V;4
+345;3;57344;U16;;Slave Address;slave_address;1.000000;0.000000;;1
+346;3;57600;U16;;Day;day;1.000000;0.000000;;4
+347;3;57601;U16;;Month;month;1.000000;0.000000;;4
+348;3;57602;U16;;Year;year;1.000000;0.000000;;4
+349;3;57603;U16;;Hour;hour;1.000000;0.000000;;4
+350;3;57604;U16;;Minute;minute;1.000000;0.000000;;4
+351;3;57605;U16;;Second;second;1.000000;0.000000;;4
+352;3;57856;U16;;Action system Reg 57856;action_system_reg_57856;1.000000;0.000000;;1
+353;3;57864;U16;;LED blink command Reg 57864;led_blink_command_reg_57864;1.000000;0.000000;;1
+354;3;58112;U16;;Code to submit;code_to_submit;1.000000;0.000000;;4
+355;3;58113;U16;;Delocker ID;delocker_id;1.000000;0.000000;;4

@@ -1,0 +1,163 @@
+Modbus;Inverter;Sungrow;SH Residential Hybrid Inverter V1.1.9;;;;;;;
+1;3;4999;U16;;System clock: Year;system_clock_year;1.000000;0.000000;;1
+2;3;5000;U16;;System clock: Month;system_clock_month;1.000000;0.000000;;1
+3;3;5001;U16;;System clock: Day;system_clock_day;1.000000;0.000000;;1
+4;3;5002;U16;;System clock: Hour;system_clock_hour;1.000000;0.000000;;1
+5;3;5003;U16;;System clock: Minute;system_clock_minute;1.000000;0.000000;;1
+6;3;5004;U16;;System clock: Second;system_clock_second;1.000000;0.000000;;1
+7;3;12999;U16;;Start/Stop;CMD_ON;1.000000;0.000000;;1
+8;3;13000;U16;;DO Configuration;do_configuration;1.000000;0.000000;;1
+9;3;13001;U16;;Load Control Mode;load_control_mode;1.000000;0.000000;;1
+10;3;13002;U16;;Load timing period 1: Start hour;load_timing_period_1_start_hour;1.000000;0.000000;h;1
+11;3;13003;U16;;Load timing period 1: Start minute;load_timing_period_1_start_minute;1.000000;0.000000;min;1
+12;3;13004;U16;;Load timing period 1: End hour;load_timing_period_1_end_hour;1.000000;0.000000;h;1
+13;3;13005;U16;;Load timing period 1: End minute;load_timing_period_1_end_minute;1.000000;0.000000;min;1
+14;3;13006;U16;;Load timing period 2: Start hour;load_timing_period_2_start_hour;1.000000;0.000000;h;1
+15;3;13007;U16;;Load timing period 2: Start minute;load_timing_period_2_start_minute;1.000000;0.000000;min;1
+16;3;13008;U16;;Load timing period 2: End hour;load_timing_period_2_end_hour;1.000000;0.000000;h;1
+17;3;13009;U16;;Load timing period 2: End minute;load_timing_period_2_end_minute;1.000000;0.000000;min;1
+18;3;13010;U16;;Load ON/OFF mode;load_onoff_mode;1.000000;0.000000;;1
+19;3;13011;U16;;Load power optimized mode: Start hour;load_power_optimized_mode_start_hour;1.000000;0.000000;h;1
+20;3;13012;U16;;Load power optimized mode: Start minute;load_power_optimized_mode_start_minute;1.000000;0.000000;min;1
+21;3;13013;U16;;Load power optimized mode: End hour;load_power_optimized_mode_end_hour;1.000000;0.000000;h;1
+22;3;13014;U16;;Load power optimized mode: End minute;load_power_optimized_mode_end_minute;1.000000;0.000000;min;1
+23;3;13015;U16;;Optimized power of load;optimized_power_of_load;1.000000;0.000000;W;1
+24;3;13016;U16;;Forced Startup Under Low SOC Standby;forced_startup_under_low_soc_standby;1.000000;0.000000;;1
+25;3;13049;U16;;EMS mode selection;ems_mode_selection;1.000000;0.000000;;1
+26;3;13050;U16;;Charge/discharge command;chargedischarge_command;1.000000;0.000000;;1
+27;3;13051;U16;;Charge/discharge power;P_AC;1.000000;0.000000;W;1
+28;3;13057;U16;;Max. SOC;max_soc;0.100000;0.000000;%;1
+29;3;13058;U16;;Min. SOC;min_soc;0.100000;0.000000;%;1
+30;3;13073;U16;;Feed-in Limitation Value;feedin_limitation_value;1.000000;0.000000;W;1
+31;3;13074;U16;;Off-grid option;offgrid_option;1.000000;0.000000;;1
+32;3;13079;U16;;External EMS heartbeat;external_ems_heartbeat;1.000000;0.000000;s;1
+33;3;13085;U16;;Meter Comm. Detection;meter_comm_detection;1.000000;0.000000;;1
+34;3;13086;U16;;Feed-in Limitation;feedin_limitation;1.000000;0.000000;;1
+35;3;13087;U16;;Feed-in Limitation Ratio;feedin_limitation_ratio;0.100000;0.000000;%;1
+36;3;13088;U16;;Active Power Limitation;CMD_P_AC_SET_ABS;1.000000;0.000000;;1
+37;3;13089;U16;;Active Power Limit Ratio;CMD_P_AC_SET_PERCENT;0.100000;0.000000;%;1
+38;3;31221;U16;;Feed-in Limitation value– Wide range;feedin_limitation_value_wide_range;0.010000;0.000000;kW;1
+39;3;33041;U16;;Charge Cutoff Voltage – Wide range;charge_cutoff_voltage_wide_range;0.100000;0.000000;V;1
+40;3;33046;U16;;Max. Charging Power;max_charging_power;0.010000;0.000000;kW;1
+41;3;33047;U16;;Max. Discharging Power;max_discharging_power;0.010000;0.000000;kW;1
+42;3;33147;U16;;Charging/Discharging Power –Wide range;chargingdischarging_power_wide_range;0.010000;0.000000;kW;1
+43;3;33207;U16;;Forced Charging;forced_charging;1.000000;0.000000;;1
+44;3;33208;U16;;Forced Charging Valid Time;forced_charging_valid_time;1.000000;0.000000;;1
+45;3;33209;U16;;Forced Charging Start Time 1(h);forced_charging_start_time_1h;1.000000;0.000000;h;1
+46;3;33210;U16;;Forced Charging Start Time 1(min);forced_charging_start_time_1min;1.000000;0.000000;min;1
+47;3;33211;U16;;Forced Charging End Time 1(h);forced_charging_end_time_1h;1.000000;0.000000;h;1
+48;3;33212;U16;;Forced Charging End Time 1(min);forced_charging_end_time_1min;1.000000;0.000000;min;1
+49;3;33213;U16;;Forced Charging Target SOC1;forced_charging_target_soc1;1.000000;0.000000;%;1
+50;3;33214;U16;;Forced Charging Start Time 2(h);forced_charging_start_time_2h;1.000000;0.000000;h;1
+51;3;33215;U16;;Forced Charging Start Time 2(min);forced_charging_start_time_2min;1.000000;0.000000;min;1
+52;3;33216;U16;;Forced Charging End Time 2(h);forced_charging_end_time_2h;1.000000;0.000000;h;1
+53;3;33217;U16;;Forced Charging End Time 2(min);forced_charging_end_time_2min;1.000000;0.000000;min;1
+54;3;33218;U16;;Forced Charging Target SOC 2;forced_charging_target_soc_2;1.000000;0.000000;%;1
+55;3;33273;U16;;Load Rated Power;P_RATED;0.010000;0.000000;kW;1
+56;4;4951;U32;;Protocol version;protocol_version;1.000000;0.000000;;4
+57;4;4953_30;STRING;;Certification version of ARM Software;certification_version_of_arm_software;1.000000;0.000000;;4
+58;4;4968_30;STRING;;Certification version of DSP Software;certification_version_of_dsp_software;1.000000;0.000000;;4
+59;4;4989_20;STRING;;SN;SERIAL;1.000000;0.000000;;4
+60;4;4999;U16;;Device type code;device_type_code;1.000000;0.000000;;4
+61;4;5000;U16;;Nominal output power;nominal_output_power;0.100000;0.000000;kW;4
+62;4;5001;U16;;Output type;output_type;1.000000;0.000000;;4
+63;4;5002;U16;;Daily Output Energy;E_DAY;0.100000;0.000000;kWh;4
+64;4;5003;U32;;Total Output Energy;E_TOT;0.100000;0.000000;kWh;4
+65;4;5007;I16;;Inside Temperature;TEMP_INT;0.100000;0.000000;°C;4
+66;4;5010;U16;;MPPT 1 Voltage;U_DC_MPPT_1;0.100000;0.000000;V;4
+67;4;5011;U16;;MPPT 1 Current;I_DC_MPPT_1;0.100000;0.000000;A;4
+68;4;5012;U16;;MPPT 2 Voltage;U_DC_MPPT_2;0.100000;0.000000;V;4
+69;4;5013;U16;;MPPT 2 Current;I_DC_MPPT_2;0.100000;0.000000;A;4
+70;4;5014;U16;;MPPT 3 Voltage;U_DC_MPPT_3;0.100000;0.000000;V;4
+71;4;5015;U16;;MPPT 3 Current;I_DC_MPPT_3;0.100000;0.000000;A;4
+72;4;5016;U32;;Total DC power;P_DC;1.000000;0.000000;W;4
+73;4;5018;U16;;A-B line voltage/phase A voltage;U_AC_1;0.100000;0.000000;V;4
+74;4;5019;U16;;B-C line voltage/phase B voltage;U_AC_2;0.100000;0.000000;V;4
+75;4;5020;U16;;C-A line voltage/phase voltage;ca_line_voltagephase_voltage;0.100000;0.000000;V;4
+76;4;5032;I32;;Reactive power;Q_AC;1.000000;0.000000;var;4
+77;4;5034;I16;;Power factor;PF;0.001000;0.000000;;4
+78;4;5035;U16;;Grid frequency;FREQ;0.100000;0.000000;Hz;4
+79;4;5114;U16;;MPPT 4 Voltage;U_DC_MPPT_4;0.100000;0.000000;V;4
+80;4;5115;U16;;MPPT 4 Current;I_DC_MPPT_4;0.100000;0.000000;A;4
+81;4;5213;I32;;Battery power;battery_power;1.000000;0.000000;W;4
+82;4;5241;U16;;Grid Frequency;grid_frequency_1;0.010000;0.000000;Hz;4
+83;4;5600;I32;;Meter Active Power;meter_active_power;1.000000;0.000000;W;4
+84;4;5602;I32;;Meter Phase A Active Power;P_AC_1;1.000000;0.000000;W;4
+85;4;5604;I32;;Meter Phase B Active Power;P_AC_2;1.000000;0.000000;W;4
+86;4;5606;I32;;Meter Phase C Active Power;P_AC_3;1.000000;0.000000;W;4
+87;4;5621;U16;;Min. Feed-in Power Limitation Value;min_feedin_power_limitation_value;0.010000;0.000000;kW;4
+88;4;5622;U16;;Max. Feed-in Power Limitation Value;max_feedin_power_limitation_value;0.010000;0.000000;kW;4
+89;4;5627;U16;;BDC rated power;bdc_rated_power;0.100000;0.000000;kW;4
+90;4;5630;I16;;Battery Current;I_DC;0.100000;0.000000;A;4
+91;4;5634;U16;;Max. Charging Current (BMS);max_charging_current_bms;1.000000;0.000000;A;4
+92;4;5635;U16;;Max. Discharging Current (BMS);max_discharging_current_bms;1.000000;0.000000;A;4
+93;4;5638;U16;;Battery Capacity- High precision;battery_capacity_high_precision;0.010000;0.000000;kWh;4
+94;4;5719;I16;;Phase A Backup Current;I_AC_1;0.100000;0.000000;A;4
+95;4;5720;I16;;Phase B Backup Current;I_AC_2;0.100000;0.000000;A;4
+96;4;5721;I16;;Phase C Backup Current;I_AC_3;0.100000;0.000000;A;4
+97;4;5722;I16;;Phase A Backup Power;phase_a_backup_power;1.000000;0.000000;W;4
+98;4;5723;I16;;Phase B Backup Power;phase_b_backup_power;1.000000;0.000000;W;4
+99;4;5724;I16;;Phase C Backup Power;phase_c_backup_power;1.000000;0.000000;W;4
+100;4;5725;I32;;Total Backup Power;total_backup_power;1.000000;0.000000;W;4
+101;4;5730;U16;;Phase A Backup Voltage;phase_a_backup_voltage;0.100000;0.000000;V;4
+102;4;5731;U16;;Phase B Backup Voltage;phase_b_backup_voltage;0.100000;0.000000;V;4
+103;4;5732;U16;;Phase C Backup Voltage;U_AC_3;0.100000;0.000000;V;4
+104;4;5733;U16;;Backup Frequency;backup_frequency;0.010000;0.000000;Hz;4
+105;4;6099;U16;;PV Power of today;pv_power_of_today;1.000000;0.000000;W;4
+106;4;6195;U16;;Daily PV energy yields;daily_pv_energy_yields;0.100000;0.000000;kWh;4
+107;4;6226;U16;;Monthly PV energy yields;monthly_pv_energy_yields;0.100000;0.000000;kWh;4
+108;4;12999;U16;;Running state;running_state;1.000000;0.000000;;9
+109;4;13000;U16;;Power Flow Status;power_flow_status;1.000000;0.000000;;9
+110;4;13001;U16;;Daily PV Generation;daily_pv_generation;0.100000;0.000000;kWh;4
+111;4;13002;U32;;Total PV Generation;total_pv_generation;0.100000;0.000000;kWh;4
+112;4;13004;U16;;Daily export power from PV;daily_export_power_from_pv;0.100000;0.000000;kWh;4
+113;4;13005;U32;;Total export energy from PV;E_EXP;0.100000;0.000000;kWh;4
+114;4;13007;I32;;Load power;load_power;1.000000;0.000000;W;4
+115;4;13009;I32;;Export power;export_power;1.000000;0.000000;W;4
+116;4;13011;U16;;Daily battery charge energy from PV;daily_battery_charge_energy_from_pv;0.100000;0.000000;kWh;4
+117;4;13012;U32;;Total battery charge energy from PV;total_battery_charge_energy_from_pv;0.100000;0.000000;kWh;4
+118;4;13016;U16;;Daily direct energy consumption;daily_direct_energy_consumption;0.100000;0.000000;kWh;4
+119;4;13017;U32;;Total direct energy consumption;total_direct_energy_consumption;0.100000;0.000000;kWh;4
+120;4;13019;U16;;Battery voltage;U_DC;0.100000;0.000000;V;4
+121;4;13020;U16;;Battery current;battery_current_1;0.100000;0.000000;A;4
+122;4;13021;U16;;Battery power;battery_power_1;1.000000;0.000000;W;4
+123;4;13022;U16;;Battery SOC;SOC;0.100000;0.000000;%;4
+124;4;13023;U16;;Battery SOH;SOH;0.100000;0.000000;%;4
+125;4;13024;I16;;Battery temperature;TEMP;0.100000;0.000000;°C;4
+126;4;13025;U16;;Daily battery discharge energy;daily_battery_discharge_energy;0.100000;0.000000;kWh;4
+127;4;13026;U32;;Total battery discharge energy;total_battery_discharge_energy;0.100000;0.000000;kWh;4
+128;4;13028;U16;;Self-consumption of today;selfconsumption_of_today;0.100000;0.000000;%;4
+129;4;13030;I16;;Phase A current;phase_a_current;0.100000;0.000000;A;4
+130;4;13031;I16;;Phase B current;phase_b_current;0.100000;0.000000;A;4
+131;4;13032;I16;;Phase C current;phase_c_current;0.100000;0.000000;A;4
+132;4;13033;I32;;Total active power;total_active_power;1.000000;0.000000;W;4
+133;4;13035;U16;;Daily Import Energy;daily_import_energy;0.100000;0.000000;kWh;4
+134;4;13036;U32;;Total Import Energy;E_IMP;0.100000;0.000000;kWh;4
+135;4;13038;U16;;Battery Capacity;battery_capacity;1.000000;0.000000;;4
+136;4;13039;U16;;Daily Charge Energy;daily_charge_energy;0.100000;0.000000;kWh;4
+137;4;13040;U32;;Total Charge Energy;total_charge_energy;0.100000;0.000000;kWh;4
+138;4;13042;U16;;DRM State;drm_state;1.000000;0.000000;;9
+139;4;13044;U16;;Daily export energy;daily_export_energy;0.100000;0.000000;kWh;4
+140;4;13045;U32;;Total export energy;total_export_energy;0.100000;0.000000;kWh;4
+141;4;13049;U32;;Inverter alarm;R_ISO;1.000000;0.000000;;9
+142;4;13051;U32;;Grid-side fault;gridside_fault;1.000000;0.000000;;9
+143;4;13053;U32;;System fault 1;system_fault_1;1.000000;0.000000;;9
+144;4;13055;U32;;System fault 2;system_fault_2;1.000000;0.000000;;9
+145;4;13057;U32;;DC-side fault;dcside_fault;1.000000;0.000000;;9
+146;4;13059;U32;;Permanent fault;permanent_fault;1.000000;0.000000;;9
+147;4;13061;U32;;BDC-side fault;bdcside_fault;1.000000;0.000000;;9
+148;4;13063;U32;;BDC-side permanent fault;bdcside_permanent_fault;1.000000;0.000000;;9
+149;4;13065;U32;;Battery fault;battery_fault;1.000000;0.000000;;9
+150;4;13067;U32;;Battery alarm;battery_alarm;1.000000;0.000000;;9
+151;4;13069;U32;;BMS alarm;bms_alarm;1.000000;0.000000;;9
+152;4;13071;U32;;BMS protection;bms_protection;1.000000;0.000000;;4
+153;4;13073;U32;;BMS fault 1;bms_fault_1;1.000000;0.000000;;9
+154;4;13075;U32;;BMS fault 2;bms_fault_2;1.000000;0.000000;;9
+155;4;13077;U32;;BMS alarm 2;bms_alarm_2;1.000000;0.000000;;9
+156;4;13199;I32;;Channel 2 Total Active Power;channel_2_total_active_power;1.000000;0.000000;W;4
+157;4;13201;I32;;Channel 2 Phase A Active Power;channel_2_phase_a_active_power;1.000000;0.000000;W;4
+158;4;13203;I32;;Channel 2 Phase B Active Power;channel_2_phase_b_active_power;1.000000;0.000000;W;4
+159;4;13205;I32;;Channel 2 Phase C Active Power;channel_2_phase_c_active_power;1.000000;0.000000;W;4
+160;4;13249_30;STRING;;Inverter Firmware Version;inverter_firmware_version;1.000000;0.000000;;4
+161;4;13264_30;STRING;;Communication Module Firmware Version;communication_module_firmware_version;1.000000;0.000000;;4
+162;4;13279_30;STRING;;Battery Firmware Version;battery_firmware_version;1.000000;0.000000;;4

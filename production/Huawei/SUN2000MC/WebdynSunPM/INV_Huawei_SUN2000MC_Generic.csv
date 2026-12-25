@@ -1,0 +1,377 @@
+Modbus;Inverter;Huawei;SUN2000MC V200R023C00;;;;;;;
+1;3;30000_30;STRING;;Mod el;mod_el;1.000000;0.000000;;4
+2;3;30015_20;STRING;;SN;SERIAL;1.000000;0.000000;;4
+3;3;30025_20;STRING;;PN;pn;1.000000;0.000000;;4
+4;3;30035_30;STRING;;Firm ware Versi on;firm_ware_versi_on;1.000000;0.000000;;4
+5;3;30050_30;STRING;;Soft ware versi on;soft_ware_versi_on;1.000000;0.000000;;4
+6;3;30068;U32;;Prot ocol versi on [Mo dbus ];prot_ocol_versi_on_mo_dbus;1.000000;0.000000;;4
+7;3;30070;U16;;Mod el ID;mod_el_id;1.000000;0.000000;;4
+8;3;30071;U16;;Num ber of PV strin gs;num_ber_of_pv_strin_gs;1.000000;0.000000;;4
+9;3;30072;U16;;Num ber of MPP Ts;num_ber_of_mpp_ts;1.000000;0.000000;;4
+10;3;30073;U32;;Rate d pow er;rate_d_pow_er;0.001000;0.000000;kW;4
+11;3;30075;U32;;Maxi mu m activ e pow er (Pm ax);maxi_mu_m_activ_e_pow_er_pm_ax;0.001000;0.000000;kW;4
+12;3;30077;U32;;Maxi mu m appa rent (Sm ax);maxi_mu_m_appa_rent_sm_ax;0.001000;0.000000;kVA;4
+13;3;30083;U32;;Maxi mu m activ e pow er (Pm ax_r eal);maxi_mu_m_activ_e_pow_er_pm_ax_r_eal;0.001000;0.000000;kW;4
+14;3;30085;U32;;Maxi mu m appa rent capa bility (Sm ax_r eal);maxi_mu_m_appa_rent_capa_bility_sm_ax_r_eal;0.001000;0.000000;kVA;4
+15;3;30105_4;STRING;;Prod uct sales area;prod_uct_sales_area;1.000000;0.000000;;4
+16;3;30107;U16;;Prod uct soft ware ID;prod_uct_soft_ware_id;1.000000;0.000000;;4
+17;3;30108;U16;;Prod uct Soft ware Versi on Num ber;prod_uct_soft_ware_versi_on_num_ber;1.000000;0.000000;;4
+18;3;30109;U16;;Pow er Grid Stan dard Code Prot ocol Versi on;pow_er_grid_stan_dard_code_prot_ocol_versi_on;1.000000;0.000000;;4
+19;3;30110;U16;;Uniq ue ID of the soft ware .;uniq_ue_id_of_the_soft_ware;1.000000;0.000000;;4
+20;3;30111;U16;;Num ber of upgr ade pack ages;num_ber_of_upgr_ade_pack_ages;1.000000;0.000000;;4
+21;3;30112;U32;;Infor mati on abou t subp acka ge 1;infor_mati_on_abou_t_subp_acka_ge_1;1.000000;0.000000;;4
+22;3;30114;U32;;Subp acka ge 2 infor mati on;subp_acka_ge_2_infor_mati_on;1.000000;0.000000;;4
+23;3;30116;U32;;Infor mati on abou t subp acka ge 3;infor_mati_on_abou_t_subp_acka_ge_3;1.000000;0.000000;;4
+24;3;30118;U32;;Subp acka ge 4 infor mati on;subp_acka_ge_4_infor_mati_on;1.000000;0.000000;;4
+25;3;30120;U32;;Subp acka ge 5 infor mati on;subp_acka_ge_5_infor_mati_on;1.000000;0.000000;;4
+26;3;30122;U32;;Infor mati on abou t subp acka ge 6;infor_mati_on_abou_t_subp_acka_ge_6;1.000000;0.000000;;4
+27;3;30124;U32;;Subp acka ge 7 infor mati on;subp_acka_ge_7_infor_mati_on;1.000000;0.000000;;4
+28;3;30126;U32;;Subp acka ge 8 infor mati on;subp_acka_ge_8_infor_mati_on;1.000000;0.000000;;4
+29;3;30128;U32;;Subp acka ge 9 infor mati on;subp_acka_ge_9_infor_mati_on;1.000000;0.000000;;4
+30;3;30130;U32;;Infor mati on abou t subp acka ge 10;infor_mati_on_abou_t_subp_acka_ge_10;1.000000;0.000000;;4
+31;3;30191_20;STRING;;[Thir d- part y label ing] SN;thir_d_part_y_label_ing_sn;1.000000;0.000000;;4
+32;3;30201;U16;;[Thir d- part y label ] Man ufact urer mod el;thir_d_part_y_label_man_ufact_urer_mod_el;1.000000;0.000000;;4
+33;3;30207;U32;;Subd evice Supp ort ID;subd_evice_supp_ort_id;1.000000;0.000000;;4
+34;3;30209;U32;;Subd evice pres ence flag.;subd_evice_pres_ence_flag;1.000000;0.000000;;4
+35;3;30500;U16;;Num ber of uniq ue sout hbou nd soft ware IDs;num_ber_of_uniq_ue_sout_hbou_nd_soft_ware_ids;1.000000;0.000000;;4
+36;3;30501;U16;;Uniq ue ID 1 of the sout hbou nd soft ware .;uniq_ue_id_1_of_the_sout_hbou_nd_soft_ware;1.000000;0.000000;;4
+37;3;30502;U16;;Uniq ue ID 2 of the sout hbou nd soft ware;uniq_ue_id_2_of_the_sout_hbou_nd_soft_ware;1.000000;0.000000;;4
+38;3;30506;U16;;Num ber of upgr ade pack ages for sout hbou nd devic e 1;num_ber_of_upgr_ade_pack_ages_for_sout_hbou_nd_devic_e_1;1.000000;0.000000;;4
+39;3;30507;U32;;Infor mati on abou t subp acka ge 1 of sout hbou nd devic e 1;infor_mati_on_abou_t_subp_acka_ge_1_of_sout_hbou_nd_devic_e_1;1.000000;0.000000;;4
+40;3;30509;U32;;Infor mati on abou t subp acka ge 2 of sout hbou nd devic e 1;infor_mati_on_abou_t_subp_acka_ge_2_of_sout_hbou_nd_devic_e_1;1.000000;0.000000;;4
+41;3;30511;U32;;Infor mati on abou t subp acka ge 3 of sout hbou nd devic e 1;infor_mati_on_abou_t_subp_acka_ge_3_of_sout_hbou_nd_devic_e_1;1.000000;0.000000;;4
+42;3;30517;U16;;Num ber of upgr ade pack ages for sout hbou nd devic e 2;num_ber_of_upgr_ade_pack_ages_for_sout_hbou_nd_devic_e_2;1.000000;0.000000;;4
+43;3;30518;U32;;Infor mati on abou t subp acka ge 1 of sout hbou nd devic e 2;infor_mati_on_abou_t_subp_acka_ge_1_of_sout_hbou_nd_devic_e_2;1.000000;0.000000;;4
+44;3;30520;U32;;Infor mati on abou t subp acka ge 2 of sout hbou nd devic e 2;infor_mati_on_abou_t_subp_acka_ge_2_of_sout_hbou_nd_devic_e_2;1.000000;0.000000;;4
+45;3;30522;U32;;Infor mati on abou t subp acka ge 3 of sout hbou nd devic e 2;infor_mati_on_abou_t_subp_acka_ge_3_of_sout_hbou_nd_devic_e_2;1.000000;0.000000;;4
+46;3;30524;U32;;Infor mati on abou t subp acka ge 4 of sout hbou nd devic e 2;infor_mati_on_abou_t_subp_acka_ge_4_of_sout_hbou_nd_devic_e_2;1.000000;0.000000;;4
+47;3;30561_30;STRING;;Offe ring nam e of sout hbou nd devic e 1;offe_ring_nam_e_of_sout_hbou_nd_devic_e_1;1.000000;0.000000;;4
+48;3;30576_30;STRING;;Offe ring nam e of sout hbou nd devic e 2;offe_ring_nam_e_of_sout_hbou_nd_devic_e_2;1.000000;0.000000;;4
+49;3;30591_30;STRING;;Offe ring nam e of sout hbou nd devic e 3.;offe_ring_nam_e_of_sout_hbou_nd_devic_e_3;1.000000;0.000000;;4
+50;3;31000_30;STRING;;Hard ware versi on;hard_ware_versi_on;1.000000;0.000000;;4
+51;3;31015_20;STRING;;Mon itori ng Boar d SN;mon_itori_ng_boar_d_sn;1.000000;0.000000;;4
+52;3;31025_30;STRING;;Mon itori ng soft ware versi on;mon_itori_ng_soft_ware_versi_on;1.000000;0.000000;;4
+53;3;31040_30;STRING;;Main DSP versi on;main_dsp_versi_on;1.000000;0.000000;;4
+54;3;31070_30;STRING;;CPL D versi on num ber;cpl_d_versi_on_num_ber;1.000000;0.000000;;4
+55;3;31085_30;STRING;;AFCI versi on num ber;afci_versi_on_num_ber;1.000000;0.000000;;4
+56;3;31115_30;STRING;;DC- MBU S versi on num ber;dc_mbu_s_versi_on_num_ber;1.000000;0.000000;;4
+57;3;31200_20;STRING;;Regi strati on code;regi_strati_on_code;1.000000;0.000000;;4
+58;3;32000;U16;;[Re mot e com mun icati on] Singl e- node rem ote com mun icati on;re_mot_e_com_mun_icati_on_singl_e_node_rem_ote_com_mun_icati_on;1.000000;0.000000;;4
+59;3;32002;U16;;[Re mot e sign al] Run ning statu s (mo nitor ing);re_mot_e_sign_al_run_ning_statu_s_mo_nitor_ing;1.000000;0.000000;;4
+60;3;32003;U32;;[Re mot e sign al] Run ning statu s (po wer proc essin g);re_mot_e_sign_al_run_ning_statu_s_po_wer_proc_essin_g;1.000000;0.000000;;4
+61;3;32008;U16;;[Re mot e sign al] Alar m 1;re_mot_e_sign_al_alar_m_1;1.000000;0.000000;;4
+62;3;32009;U16;;[Re mot e sign al] Alar m 2;re_mot_e_sign_al_alar_m_2;1.000000;0.000000;;4
+63;3;32010;U16;;[Re mot e sign al] Alar m 3;re_mot_e_sign_al_alar_m_3;1.000000;0.000000;;4
+64;3;32011;U16;;[Re mot e sign al] Alar m 4;re_mot_e_sign_al_alar_m_4;1.000000;0.000000;;4
+65;3;32012;U16;;[Re mot e sign al] Alar m 5;re_mot_e_sign_al_alar_m_5;1.000000;0.000000;;4
+66;3;32013;U16;;[Re mot e sign al] Alar m 6;re_mot_e_sign_al_alar_m_6;1.000000;0.000000;;4
+67;3;32015;U16;;Devi ce SN feat ure code;devi_ce_sn_feat_ure_code;1.000000;0.000000;;4
+68;3;32016;I16;;PV1 volta ge;pv1_volta_ge;0.100000;0.000000;V;4
+69;3;32017;I16;;PV1 curre nt;pv1_curre_nt;0.010000;0.000000;A;4
+70;3;32018;I16;;PV2 Volt age;pv2_volt_age;0.100000;0.000000;V;4
+71;3;32019;I16;;PV2 curre nt;pv2_curre_nt;0.010000;0.000000;A;4
+72;3;32020;I16;;PV3 Volt age;pv3_volt_age;0.100000;0.000000;V;4
+73;3;32021;I16;;PV3 curre nt;pv3_curre_nt;0.010000;0.000000;A;4
+74;3;32022;I16;;PV4 Volt age;pv4_volt_age;0.100000;0.000000;V;4
+75;3;32023;I16;;PV4 curre nt;pv4_curre_nt;0.010000;0.000000;A;4
+76;3;32024;I16;;PV5 volta ge;pv5_volta_ge;0.100000;0.000000;V;4
+77;3;32025;I16;;PV5 curre nt;pv5_curre_nt;0.010000;0.000000;A;4
+78;3;32026;I16;;PV6 volta ge;pv6_volta_ge;0.100000;0.000000;V;4
+79;3;32027;I16;;PV6 curre nt;pv6_curre_nt;0.010000;0.000000;A;4
+80;3;32028;I16;;PV7 Volt age;pv7_volt_age;0.100000;0.000000;V;4
+81;3;32029;I16;;PV7 curre nt;pv7_curre_nt;0.010000;0.000000;A;4
+82;3;32030;I16;;PV8 Volt age;pv8_volt_age;0.100000;0.000000;V;4
+83;3;32031;I16;;PV8 curre nt;pv8_curre_nt;0.010000;0.000000;A;4
+84;3;32064;I32;;DC pow er;dc_pow_er;0.001000;0.000000;kW;4
+85;3;32066;U16;;Pow er grid line A and B volta ge;pow_er_grid_line_a_and_b_volta_ge;0.100000;0.000000;V;4
+86;3;32067;U16;;Pow er grid B/C line volta ge;pow_er_grid_bc_line_volta_ge;0.100000;0.000000;V;4
+87;3;32068;U16;;Pow er grid CA line volta ge;pow_er_grid_ca_line_volta_ge;0.100000;0.000000;V;4
+88;3;32069;U16;;Pow er grid phas e A volta ge;pow_er_grid_phas_e_a_volta_ge;0.100000;0.000000;V;4
+89;3;32070;U16;;Pow er grid phas e B volta ge;pow_er_grid_phas_e_b_volta_ge;0.100000;0.000000;V;4
+90;3;32071;U16;;Pow er grid phas e C volta ge;pow_er_grid_phas_e_c_volta_ge;0.100000;0.000000;V;4
+91;3;32072;I32;;Pow er grid phas e A curre nt;pow_er_grid_phas_e_a_curre_nt;0.001000;0.000000;A;4
+92;3;32074;I32;;Pow er grid phas e B curre nt;pow_er_grid_phas_e_b_curre_nt;0.001000;0.000000;A;4
+93;3;32076;I32;;Pow er grid phas e C curre nt;pow_er_grid_phas_e_c_curre_nt;0.001000;0.000000;A;4
+94;3;32078;I32;;Peak activ e pow er of the curre nt day;peak_activ_e_pow_er_of_the_curre_nt_day;0.001000;0.000000;kW;4
+95;3;32080;I32;;Activ e pow er;activ_e_pow_er;0.001000;0.000000;kW;4
+96;3;32082;I32;;react ive pow er;react_ive_pow_er;0.001000;0.000000;kvar;4
+97;3;32084;I16;;Pow er facto r;pow_er_facto_r;0.001000;0.000000;;4
+98;3;32085;U16;;Grid freq uenc y;grid_freq_uenc_y;0.010000;0.000000;Hz;4
+99;3;32086;U16;;Inver ter effici ency;inver_ter_effici_ency;0.010000;0.000000;%;4
+100;3;32087;I16;;Inter nal tem pera ture;inter_nal_tem_pera_ture;0.100000;0.000000;°C;4
+101;3;32088;U16;;Insul atio n impe danc e;insul_atio_n_impe_danc_e;0.001000;0.000000;MΩ;4
+102;3;32089;U16;;Devi ce Stat us;devi_ce_stat_us;1.000000;0.000000;;4
+103;3;32090;U16;;Fault Code;FAULT_CODE;1.000000;0.000000;;9
+104;3;32095;I32;;Activ e pow er [fast ];activ_e_pow_er_fast;0.001000;0.000000;kW;4
+105;3;32106;U32;;Accu mula ted pow er gene ratio n;accu_mula_ted_pow_er_gene_ratio_n;0.010000;0.000000;kWh;4
+106;3;32108;U32;;Total DC Inpu t Pow er;total_dc_inpu_t_pow_er;0.010000;0.000000;kWh;4
+107;3;32112;U32;;Curr ent Hour Elect ricity;curr_ent_hour_elect_ricity;0.010000;0.000000;kWh;4
+108;3;32114;U32;;Curr ent- day pow er gene ratio n;curr_ent_day_pow_er_gene_ratio_n;0.010000;0.000000;kWh;4
+109;3;32116;U32;;Elect ricity gene rate d in the curre nt mon th;elect_ricity_gene_rate_d_in_the_curre_nt_mon_th;0.010000;0.000000;kWh;4
+110;3;32118;U32;;Elect ricity gene rate d in the curre nt year;elect_ricity_gene_rate_d_in_the_curre_nt_year;0.010000;0.000000;kWh;4
+111;3;32151;U16;;Num ber of critic al alar ms;num_ber_of_critic_al_alar_ms;1.000000;0.000000;;4
+112;3;32152;U16;;Num ber of majo r alar ms;num_ber_of_majo_r_alar_ms;1.000000;0.000000;;4
+113;3;32153;U16;;Num ber of Min or Alar ms;num_ber_of_min_or_alar_ms;1.000000;0.000000;;4
+114;3;32154;U16;;Num ber of War ning Alar ms;num_ber_of_war_ning_alar_ms;1.000000;0.000000;;4
+115;3;32155;U16;;Alar m clear ance SN;alar_m_clear_ance_sn;1.000000;0.000000;;4
+116;3;32158;U32;;Elect ricity gene rate d in the previ ous hour;elect_ricity_gene_rate_d_in_the_previ_ous_hour;0.010000;0.000000;kWh;4
+117;3;32162;U32;;Elect ricity gene rate d in the previ ous day;elect_ricity_gene_rate_d_in_the_previ_ous_day;0.010000;0.000000;kWh;4
+118;3;32166;U32;;Elect ricity gene rate d in the previ ous mon th;elect_ricity_gene_rate_d_in_the_previ_ous_mon_th;0.010000;0.000000;kWh;4
+119;3;32170;U32;;Elect ricity gene rate d in the previ ous year;elect_ricity_gene_rate_d_in_the_previ_ous_year;0.010000;0.000000;kWh;4
+120;3;32172;U32;;Seria l num ber of the lates t activ e alar m.;seria_l_num_ber_of_the_lates_t_activ_e_alar_m;1.000000;0.000000;;4
+121;3;32174;U32;;Late st Hist orica l Alar m Seria l Num ber;late_st_hist_orica_l_alar_m_seria_l_num_ber;1.000000;0.000000;;4
+122;3;32176;I16;;Total bus volta ge;total_bus_volta_ge;0.100000;0.000000;V;4
+123;3;32177;I16;;Maxi mu m PV volta ge;maxi_mu_m_pv_volta_ge;0.100000;0.000000;V;4
+124;3;32178;I16;;Mini mu m PV volta ge;mini_mu_m_pv_volta_ge;0.100000;0.000000;V;4
+125;3;32179;I16;;Aver age PV nega tive- to- grou nd volta ge;aver_age_pv_nega_tive_to_grou_nd_volta_ge;0.100000;0.000000;V;4
+126;3;32180;I16;;Maxi mu m PV posit ive- to- grou nd volta ge;maxi_mu_m_pv_posit_ive_to_grou_nd_volta_ge;0.100000;0.000000;V;4
+127;3;32181;I16;;Mini mu m PV nega tive- to- grou nd volta ge;mini_mu_m_pv_nega_tive_to_grou_nd_volta_ge;0.100000;0.000000;V;4
+128;3;32182;U16;;Inver ter- to- PE with stan d volta ge;inver_ter_to_pe_with_stan_d_volta_ge;1.000000;0.000000;V;4
+129;3;32183;U16;;ISO feat ure infor mati on;iso_feat_ure_infor_mati_on;1.000000;0.000000;;4
+130;3;32191;I16;;PV nega tive- to- grou nd volta ge;pv_nega_tive_to_grou_nd_volta_ge;0.100000;0.000000;V;4
+131;3;32212;U32;;Total DC ener gy yield of MPP T1;E_TOT;0.010000;0.000000;kWh;4
+132;3;32214;U32;;Total DC ener gy yield of MPP T2;total_dc_ener_gy_yield_of_mpp_t2;0.010000;0.000000;kWh;4
+133;3;32216;U32;;MPP T3 DC Total Ener gy Yield;mpp_t3_dc_total_ener_gy_yield;0.010000;0.000000;kWh;4
+134;3;32218;U32;;MPP T4 DC Accu mula ted Ener gy Yield;mpp_t4_dc_accu_mula_ted_ener_gy_yield;0.010000;0.000000;kWh;4
+135;3;32252;U16;;Mon itori ng alar m 1;mon_itori_ng_alar_m_1;1.000000;0.000000;;4
+136;3;32253;U16;;Mon itori ng alar m 2;mon_itori_ng_alar_m_2;1.000000;0.000000;;4
+137;3;32254;U16;;Mon itor alar m 3;mon_itor_alar_m_3;1.000000;0.000000;;4
+138;3;32255;U16;;[Exte rnal] Pow er alar m 1;exte_rnal_pow_er_alar_m_1;1.000000;0.000000;;4
+139;3;32256;U16;;[Exte rnal] Pow er alar m 2;exte_rnal_pow_er_alar_m_2;1.000000;0.000000;;4
+140;3;32257;U16;;[Exte rnal] Pow er alar m 3;exte_rnal_pow_er_alar_m_3;1.000000;0.000000;;4
+141;3;32258;U16;;[Exte rnal] Pow er alar m 4;exte_rnal_pow_er_alar_m_4;1.000000;0.000000;;4
+142;3;32259;U16;;[Exte rnal] Pow er alar m 5;exte_rnal_pow_er_alar_m_5;1.000000;0.000000;;4
+143;3;32260;U16;;[Exte rnal] Pow er alar m 6;exte_rnal_pow_er_alar_m_6;1.000000;0.000000;;4
+144;3;32261;U16;;[Exte rnal] Pow er alar m 7;exte_rnal_pow_er_alar_m_7;1.000000;0.000000;;4
+145;3;32262;U16;;[Exte rnal] Pow er alar m 8;exte_rnal_pow_er_alar_m_8;1.000000;0.000000;;4
+146;3;32263;U16;;[Exte rnal] Pow er alar m 9;exte_rnal_pow_er_alar_m_9;1.000000;0.000000;;4
+147;3;32264;U16;;[Exte rnal] Pow er alar m 10;exte_rnal_pow_er_alar_m_10;1.000000;0.000000;;4
+148;3;32265;U16;;[Exte rnal] Pow er alar m 11;exte_rnal_pow_er_alar_m_11;1.000000;0.000000;;4
+149;3;32266;U16;;[Exte rnal] Pow er alar m 12;exte_rnal_pow_er_alar_m_12;1.000000;0.000000;;4
+150;3;32267;U16;;[Exte rnal] Pow er alar m 13;exte_rnal_pow_er_alar_m_13;1.000000;0.000000;;4
+151;3;32268;U16;;[Exte rnal] Pow er alar m 14;exte_rnal_pow_er_alar_m_14;1.000000;0.000000;;4
+152;3;32269;U16;;[Exte rnal] Pow er alar m 15;exte_rnal_pow_er_alar_m_15;1.000000;0.000000;;4
+153;3;32270;U16;;[Exte rnal] Pow er alar m 16;exte_rnal_pow_er_alar_m_16;1.000000;0.000000;;4
+154;3;32271;U16;;Mon itor alar m 4;mon_itor_alar_m_4;1.000000;0.000000;;4
+155;3;32272;U16;;Mon itor alar m 5;mon_itor_alar_m_5;1.000000;0.000000;;4
+156;3;32273;U16;;[Exte rnal] Pow er alar m 17;exte_rnal_pow_er_alar_m_17;1.000000;0.000000;;4
+157;3;34000;U32;;Sten t Syst em Stat us;sten_t_syst_em_stat_us;1.000000;0.000000;;4
+158;3;34002;I16;;Tilt angl e 1 sam pling;tilt_angl_e_1_sam_pling;0.010000;0.000000;°;4
+159;3;34003;I16;;Azim uth 1 sam pling;azim_uth_1_sam_pling;0.010000;0.000000;°;4
+160;3;34004;I16;;Tilt angl e 2 sam pling;tilt_angl_e_2_sam_pling;0.010000;0.000000;°;4
+161;3;34005;I16;;Azim uth 2 sam pling;azim_uth_2_sam_pling;0.010000;0.000000;°;4
+162;3;34006;I16;;Tilt angl e 3 sam pling;tilt_angl_e_3_sam_pling;0.010000;0.000000;°;4
+163;3;34007;I16;;Azim uth 3 sam pling;azim_uth_3_sam_pling;0.010000;0.000000;°;4
+164;3;34008;I16;;Tilt angl e 4 sam pling;tilt_angl_e_4_sam_pling;0.010000;0.000000;°;4
+165;3;34009;I16;;Azim uth 4 sam pling;azim_uth_4_sam_pling;0.010000;0.000000;°;4
+166;3;34010;I16;;Tilt angl e 5 sam pling;tilt_angl_e_5_sam_pling;0.010000;0.000000;°;4
+167;3;34011;I16;;Azim uth 5 sam pling;azim_uth_5_sam_pling;0.010000;0.000000;°;4
+168;3;34012;I16;;Tilt angl e 6 sam pling;tilt_angl_e_6_sam_pling;0.010000;0.000000;°;4
+169;3;34013;I16;;Azim uth 6 sam pling;azim_uth_6_sam_pling;0.010000;0.000000;°;4
+170;3;34014;I16;;Tilt angl e 7 sam pling;tilt_angl_e_7_sam_pling;0.010000;0.000000;°;4
+171;3;34015;I16;;Azim uth 7 sam pling;azim_uth_7_sam_pling;0.010000;0.000000;°;4
+172;3;34016;I16;;Tilt angl e 8 sam pling;tilt_angl_e_8_sam_pling;0.010000;0.000000;°;4
+173;3;34017;I16;;Azim uth 8 sam pling;azim_uth_8_sam_pling;0.010000;0.000000;°;4
+174;3;34018;I16;;Tilt angl e 9 sam pling;tilt_angl_e_9_sam_pling;0.010000;0.000000;°;4
+175;3;34019;I16;;Azim uth 9 sam pling;azim_uth_9_sam_pling;0.010000;0.000000;°;4
+176;3;34020;I16;;Tilt angl e 10 sam pling;tilt_angl_e_10_sam_pling;0.010000;0.000000;°;4
+177;3;34021;I16;;Azim uth 10 sam pling;azim_uth_10_sam_pling;0.010000;0.000000;°;4
+178;3;34022;I16;;Tilt angl e 11 sam pling;tilt_angl_e_11_sam_pling;0.010000;0.000000;°;4
+179;3;34023;I16;;Azim uth 11 sam pling;azim_uth_11_sam_pling;0.010000;0.000000;°;4
+180;3;34024;I16;;Tilt angl e 12 sam pling;tilt_angl_e_12_sam_pling;0.010000;0.000000;°;4
+181;3;34025;I16;;Azim uth 12 sam pling;azim_uth_12_sam_pling;0.010000;0.000000;°;4
+182;3;34026;I16;;Tilt angl e 13 sam pling;tilt_angl_e_13_sam_pling;0.010000;0.000000;°;4
+183;3;34027;I16;;Beari ng 13 sam pling;beari_ng_13_sam_pling;0.010000;0.000000;°;4
+184;3;34028;I16;;Tilt angl e 14 sam pling;tilt_angl_e_14_sam_pling;0.010000;0.000000;°;4
+185;3;34029;I16;;Azim uth 14 sam pling;azim_uth_14_sam_pling;0.010000;0.000000;°;4
+186;3;34030;I16;;Tilt angl e 15 sam pling;tilt_angl_e_15_sam_pling;0.010000;0.000000;°;4
+187;3;34031;I16;;Beari ng angl e 15 sam pling;beari_ng_angl_e_15_sam_pling;0.010000;0.000000;°;4
+188;3;34032;I16;;Tilt angl e 16 sam pling;tilt_angl_e_16_sam_pling;0.010000;0.000000;°;4
+189;3;34033;I16;;Beari ng 16 sam pling;beari_ng_16_sam_pling;0.010000;0.000000;°;4
+190;3;34037;U16;;Total num ber of stent s;total_num_ber_of_stent_s;1.000000;0.000000;;4
+191;3;34038;U32;;Supp ort acce ss statu s;supp_ort_acce_ss_statu_s;1.000000;0.000000;;4
+192;3;34040;U32;;Wor king mod e mas k;wor_king_mod_e_mas_k;1.000000;0.000000;;4
+193;3;34076;U16;;Supp ort 1 user- defin ed fault statu s;supp_ort_1_user_defin_ed_fault_statu_s;1.000000;0.000000;;9
+194;3;34077;U16;;Supp ort 2 Gen eral Fault Stat us;supp_ort_2_gen_eral_fault_stat_us;1.000000;0.000000;;9
+195;3;34078;U16;;Supp ort 2 Cust om Fault Stat us;supp_ort_2_cust_om_fault_stat_us;1.000000;0.000000;;9
+196;3;34079;U16;;Supp ort 3 Gen eral Fault Stat us;supp_ort_3_gen_eral_fault_stat_us;1.000000;0.000000;;9
+197;3;34080;U16;;Supp ort 3 user- defin ed fault statu s;supp_ort_3_user_defin_ed_fault_statu_s;1.000000;0.000000;;9
+198;3;34081;U16;;Supp ort 4 Gen eral Fault Stat us;supp_ort_4_gen_eral_fault_stat_us;1.000000;0.000000;;9
+199;3;34082;U16;;Supp ort 4 Cust om Fault Stat us;supp_ort_4_cust_om_fault_stat_us;1.000000;0.000000;;9
+200;3;34083;U16;;Supp ort 5 Gen eral Fault Stat us;supp_ort_5_gen_eral_fault_stat_us;1.000000;0.000000;;9
+201;3;34084;U16;;Supp ort 5 Cust om Fault Stat us;supp_ort_5_cust_om_fault_stat_us;1.000000;0.000000;;9
+202;3;34085;U16;;Supp ort 6 Gen eral Fault Stat us;supp_ort_6_gen_eral_fault_stat_us;1.000000;0.000000;;9
+203;3;34086;U16;;Supp ort 6 Cust om Fault Stat us;supp_ort_6_cust_om_fault_stat_us;1.000000;0.000000;;9
+204;3;34087;U16;;Supp ort 7 Gen eral Fault Stat us;supp_ort_7_gen_eral_fault_stat_us;1.000000;0.000000;;9
+205;3;34088;U16;;Supp ort 7 Cust om Fault Stat us;supp_ort_7_cust_om_fault_stat_us;1.000000;0.000000;;9
+206;3;34089;U16;;Supp ort 8 Gen eral Fault Stat us;supp_ort_8_gen_eral_fault_stat_us;1.000000;0.000000;;9
+207;3;34090;U16;;Supp ort 8 Cust om Fault Stat us;supp_ort_8_cust_om_fault_stat_us;1.000000;0.000000;;9
+208;3;34091;U16;;Supp ort 9 Gen eral Fault Stat us;supp_ort_9_gen_eral_fault_stat_us;1.000000;0.000000;;9
+209;3;34092;U16;;Supp ort 9 Cust om Fault Stat us;supp_ort_9_cust_om_fault_stat_us;1.000000;0.000000;;9
+210;3;34093;U16;;Supp ort 10 Gen eral Fault Stat us;supp_ort_10_gen_eral_fault_stat_us;1.000000;0.000000;;9
+211;3;34094;U16;;Supp ort 10 Cust om Fault Stat us;supp_ort_10_cust_om_fault_stat_us;1.000000;0.000000;;9
+212;3;34095;U16;;Supp ort 11 Gen eral Fault Stat us;supp_ort_11_gen_eral_fault_stat_us;1.000000;0.000000;;9
+213;3;34096;U16;;Supp ort 11 Cust om Fault Stat us;supp_ort_11_cust_om_fault_stat_us;1.000000;0.000000;;9
+214;3;34097;U16;;Supp ort 12 Gen eral Fault Stat us;supp_ort_12_gen_eral_fault_stat_us;1.000000;0.000000;;9
+215;3;34098;U16;;Supp ort 12 Cust om Fault Stat us;supp_ort_12_cust_om_fault_stat_us;1.000000;0.000000;;9
+216;3;34099;U16;;Supp ort 13 Gen eral Fault Stat us;supp_ort_13_gen_eral_fault_stat_us;1.000000;0.000000;;9
+217;3;34100;U16;;Supp ort 13 Cust om Fault Stat us;supp_ort_13_cust_om_fault_stat_us;1.000000;0.000000;;9
+218;3;34101;U16;;Supp ort 14 Gen eral Fault Stat us;supp_ort_14_gen_eral_fault_stat_us;1.000000;0.000000;;9
+219;3;34102;U16;;Supp ort 14 Cust om Fault Stat us;supp_ort_14_cust_om_fault_stat_us;1.000000;0.000000;;9
+220;3;34103;U16;;Supp ort 15 Gen eral Fault Stat us;supp_ort_15_gen_eral_fault_stat_us;1.000000;0.000000;;9
+221;3;34104;U16;;Supp ort 15 Cust om Fault Stat us;supp_ort_15_cust_om_fault_stat_us;1.000000;0.000000;;9
+222;3;34105;U16;;Supp ort 16 Gen eral Fault Stat us;supp_ort_16_gen_eral_fault_stat_us;1.000000;0.000000;;9
+223;3;34106;U16;;Supp ort 16 Cust om Fault Stat us;supp_ort_16_cust_om_fault_stat_us;1.000000;0.000000;;9
+224;3;35000;U32;;Run ning time of capa citor bank;run_ning_time_of_capa_citor_bank;0.100000;0.000000;h;4
+225;3;35002;U32;;Inter nal fan 1 runn ing time;inter_nal_fan_1_runn_ing_time;0.100000;0.000000;h;4
+226;3;35010;U16;;Inter nal alar m;inter_nal_alar_m;1.000000;0.000000;V;4
+227;3;35021;I16;;Inter nal Tem pera ture 1;inter_nal_tem_pera_ture_1;0.100000;0.000000;°C;4
+228;3;35022;I16;;Inter nal Tem pera ture 2;inter_nal_tem_pera_ture_2;0.100000;0.000000;°C;4
+229;3;35023;I16;;Inter nal Tem pera ture 3;inter_nal_tem_pera_ture_3;0.100000;0.000000;°C;4
+230;3;35024;I16;;Inter nal Tem pera ture 4;inter_nal_tem_pera_ture_4;0.100000;0.000000;°C;4
+231;3;35025;I16;;Inter nal Tem pera ture 5;inter_nal_tem_pera_ture_5;0.100000;0.000000;°C;4
+232;3;35026;I16;;Inter nal Tem pera ture 6;inter_nal_tem_pera_ture_6;0.100000;0.000000;°C;4
+233;3;35027;I16;;Inter nal tem pera ture 7;inter_nal_tem_pera_ture_7;0.100000;0.000000;°C;4
+234;3;35028;I16;;Inter nal tem pera ture 8;inter_nal_tem_pera_ture_8;0.100000;0.000000;°C;4
+235;3;35029;I16;;Inter nal tem pera ture 9;inter_nal_tem_pera_ture_9;0.100000;0.000000;°C;4
+236;3;35030;I16;;Inter nal tem pera ture 10;inter_nal_tem_pera_ture_10;0.100000;0.000000;°C;4
+237;3;35031;I16;;Inter nal tem pera ture 11;inter_nal_tem_pera_ture_11;0.100000;0.000000;°C;4
+238;3;35032;I16;;Inter nal tem pera ture 12;inter_nal_tem_pera_ture_12;0.100000;0.000000;°C;4
+239;3;35038;I16;;Phas e A DC com pone nt DCI;phas_e_a_dc_com_pone_nt_dci;0.001000;0.000000;A;4
+240;3;35039;I16;;Phas e B DC com pone nt DCI;phas_e_b_dc_com_pone_nt_dci;0.001000;0.000000;A;4
+241;3;35040;I16;;Phas e C DC com pone nt DCI;phas_e_c_dc_com_pone_nt_dci;0.001000;0.000000;A;4
+242;3;35041;I16;;Leak age curre nt RCD;leak_age_curre_nt_rcd;1.000000;0.000000;mA;4
+243;3;35042;I16;;Posit ive bus volta ge;posit_ive_bus_volta_ge;0.100000;0.000000;V;4
+244;3;35043;I16;;Neg ative bus volta ge;neg_ative_bus_volta_ge;0.100000;0.000000;V;4
+245;3;35044;I16;;BUS nega tive volta ge to grou nd;bus_nega_tive_volta_ge_to_grou_nd;0.100000;0.000000;V;4
+246;3;35102;U32;;[Ma nage men t Syst em] NMS IP addr ess;ma_nage_men_t_syst_em_nms_ip_addr_ess;1.000000;0.000000;;4
+247;3;35106;U32;;Wifi- Mac;wifi_mac;1.000000;0.000000;;4
+248;3;35112;U16;;[NTP ] Last NTP sync hron izati on statu s.;ntp_last_ntp_sync_hron_izati_on_statu_s;1.000000;0.000000;;4
+249;3;35113;U32;;[NTP ] NTP Last Sync hron izati on Time;ntp_ntp_last_sync_hron_izati_on_time;1.000000;0.000000;;4
+250;3;35116;U32;;[4G] Mon thly used traffi c;v_4g_mon_thly_used_traffi_c;0.010000;0.000000;MB;4
+251;3;35118;U32;;[4G] Mon thly Rem ainin g Traff ic;v_4g_mon_thly_rem_ainin_g_traff_ic;0.010000;0.000000;MB;4
+252;3;35120;U32;;[4G] Aver age daily traffi c usag e;v_4g_aver_age_daily_traffi_c_usag_e;0.010000;0.000000;MB;4
+253;3;35124;U16;;[STA ] Rout er conn ectio n time;sta_rout_er_conn_ectio_n_time;1.000000;0.000000;s;4
+254;3;35126;U16;;[FE] Con necti on statu s;fe_con_necti_on_statu_s;1.000000;0.000000;;4
+255;3;35136;U32;;[Sm art I- V-V- Diag nosis ] Auth oriza tion Func tion;sm_art_i_vv_diag_nosis_auth_oriza_tion_func_tion;1.000000;0.000000;;4
+256;3;35145_20;STRING;;Lice nse SN;lice_nse_sn;1.000000;0.000000;;4
+257;3;35155_32;STRING;;Inval idati on code .;inval_idati_on_code;1.000000;0.000000;;4
+258;3;35250;U32;;[4G] IP addr ess;v_4g_ip_addr_ess;1.000000;0.000000;;4
+259;3;35252;U32;;[4G] Subn et Mas k;v_4g_subn_et_mas_k;1.000000;0.000000;;4
+260;3;35254_20;STRING;;[4G] IMEI;v_4g_imei;1.000000;0.000000;;4
+261;3;35264;U16;;[4G] sign al stren gth;v_4g_sign_al_stren_gth;1.000000;0.000000;;4
+262;3;35265;U16;;[4G] PIN num ber inpu t time s;v_4g_pin_num_ber_inpu_t_time_s;1.000000;0.000000;;4
+263;3;35300;U32;;Activ e pow er adju stme nt statu s;activ_e_pow_er_adju_stme_nt_statu_s;1.000000;0.000000;;4
+264;3;35304;U32;;Reac tive pow er adju stme nt statu s;reac_tive_pow_er_adju_stme_nt_statu_s;1.000000;0.000000;;4
+265;3;37101;I32;;Grid volta ge (pha se A volta ge);grid_volta_ge_pha_se_a_volta_ge;0.100000;0.000000;V;4
+266;3;37103;I32;;Phas e B volta ge;phas_e_b_volta_ge;0.100000;0.000000;V;4
+267;3;37105;I32;;Phas e C volta ge;phas_e_c_volta_ge;0.100000;0.000000;V;4
+268;3;37107;I32;;Grid curre nt (pha se A curre nt);grid_curre_nt_pha_se_a_curre_nt;0.010000;0.000000;A;4
+269;3;37109;I32;;Phas e B curre nt;phas_e_b_curre_nt;0.010000;0.000000;A;4
+270;3;37111;I32;;Phas e C curre nt;phas_e_c_curre_nt;0.010000;0.000000;A;4
+271;3;37113;I32;;Activ e pow er;activ_e_pow_er_1;1.000000;0.000000;W;4
+272;3;37115;I32;;react ive pow er;react_ive_pow_er_1;1.000000;0.000000;var;4
+273;3;37117;I16;;Pow er facto r;pow_er_facto_r_1;0.001000;0.000000;;4
+274;3;37118;I16;;Grid freq uenc y;grid_freq_uenc_y_1;0.010000;0.000000;Hz;4
+275;3;37119;I32;;Posit ive activ e pow er;posit_ive_activ_e_pow_er;0.010000;0.000000;kWh;4
+276;3;37121;I32;;Reve rse activ e pow er;reve_rse_activ_e_pow_er;0.010000;0.000000;kWh;4
+277;3;37123;I32;;Accu mula ted react ive pow er;accu_mula_ted_react_ive_pow_er;0.010000;0.000000;kvarh;4
+278;3;37126;I32;;A-B line volta ge;ab_line_volta_ge;0.100000;0.000000;V;4
+279;3;37128;I32;;BC line volta ge;bc_line_volta_ge;0.100000;0.000000;V;4
+280;3;37130;I32;;CA line volta ge;ca_line_volta_ge;0.100000;0.000000;V;4
+281;3;37132;I32;;Phas e A activ e pow er;phas_e_a_activ_e_pow_er;1.000000;0.000000;W;4
+282;3;37134;I32;;Phas e B activ e pow er;phas_e_b_activ_e_pow_er;1.000000;0.000000;W;4
+283;3;37136;I32;;Phas e C activ e pow er;phas_e_c_activ_e_pow_er;1.000000;0.000000;W;4
+284;3;37200;U16;;Total num ber of opti mize rs;total_num_ber_of_opti_mize_rs;1.000000;0.000000;;4
+285;3;37201;U16;;Num ber of onlin e opti mize rs;num_ber_of_onlin_e_opti_mize_rs;1.000000;0.000000;;4
+286;3;37202;U16;;Feat ure data sequ ence num ber;feat_ure_data_sequ_ence_num_ber;1.000000;0.000000;;4
+287;3;37207;U16;;Num ber of Sear ched Opti mize rs;num_ber_of_sear_ched_opti_mize_rs;1.000000;0.000000;;4
+288;3;37209;U16;;Layo ut File Stor age Prog ress;layo_ut_file_stor_age_prog_ress;1.000000;0.000000;%;4
+289;3;37210;U16;;Layo ut File Cha nge SN;layo_ut_file_cha_nge_sn;1.000000;0.000000;;4
+290;3;37211;U16;;Disc onne ction dete ction prog ress;disc_onne_ction_dete_ction_prog_ress;1.000000;0.000000;%;4
+291;3;37251;U16;;Num ber of Net work ed Net work s;num_ber_of_net_work_ed_net_work_s;1.000000;0.000000;;4
+292;3;37252;U16;;Num ber of neig hbor ing netw orks;num_ber_of_neig_hbor_ing_netw_orks;1.000000;0.000000;;4
+293;3;37255_20;STRING;;SN;sn_1;1.000000;0.000000;;4
+294;3;37400_20;STRING;;SN;sn_2;1.000000;0.000000;;4
+295;3;37429;U16;;Maxi mu m num ber of conn ecte d devic es;maxi_mu_m_num_ber_of_conn_ecte_d_devic_es;1.000000;0.000000;;4
+296;3;37430_20;STRING;;RAT;rat;1.000000;0.000000;;4
+297;3;37440_30;STRING;;Carri ers;carri_ers;1.000000;0.000000;;4
+298;3;37470;U32;;Total rate d capa city of grid- tied inver ters;total_rate_d_capa_city_of_grid_tied_inver_ters;0.001000;0.000000;kW;4
+299;3;37472;U32;;Conv ersio n facto r;conv_ersio_n_facto_r;0.001000;0.000000;;4
+300;3;37474;U16;;Curr ent Perc enta ge;curr_ent_perc_enta_ge;0.100000;0.000000;%;4
+301;3;37477;U32;;[Sch edul e serv er] Late st conn ectio n time;sch_edul_e_serv_er_late_st_conn_ectio_n_time;1.000000;0.000000;;4
+302;3;37479_30;STRING;;Soft ware versi on;soft_ware_versi_on_1;1.000000;0.000000;;4
+303;3;37494;U16;;Num ber of conn ecte d devic es;num_ber_of_conn_ecte_d_devic_es;1.000000;0.000000;;4
+304;3;37518;U16;;Inver ter com preh ensiv e statu s;inver_ter_com_preh_ensiv_e_statu_s;1.000000;0.000000;;4
+305;3;37519;U16;;Inver ter integ rate d statu s supp ort flag;inver_ter_integ_rate_d_statu_s_supp_ort_flag;1.000000;0.000000;;4
+306;3;40038;I16;;Q-U Sche dulin g Trigg er Pow er Perc enta ge;qu_sche_dulin_g_trigg_er_pow_er_perc_enta_ge;1.000000;0.000000;%;1
+307;3;40120;U16;;Activ e pow er is dera ted by a fixed valu e.;activ_e_pow_er_is_dera_ted_by_a_fixed_valu_e;0.100000;0.000000;kW;1
+308;3;40122;I16;;Pow er facto r;pow_er_facto_r_2;0.001000;0.000000;;1
+309;3;40123;I16;;Reac tive pow er com pens atio n (Q/S ) [low preci sion];reac_tive_pow_er_com_pens_atio_n_qs_low_preci_sion;0.001000;0.000000;;1
+310;3;40124;U16;;Reac tive pow er adju stme nt time;reac_tive_pow_er_adju_stme_nt_time;1.000000;0.000000;s;1
+311;3;40125;I16;;Activ e pow er perc enta ge dera ting (low preci sion);activ_e_pow_er_perc_enta_ge_dera_ting_low_preci_sion;0.100000;0.000000;%;1
+312;3;40126;U32;;Activ e pow er is dera ted by a fixed valu e.;activ_e_pow_er_is_dera_ted_by_a_fixed_valu_e_1;1.000000;0.000000;W;1
+313;3;40128;I16;;Nigh t react ive pow er com pens atio n (Q/S );nigh_t_react_ive_pow_er_com_pens_atio_n_qs;0.001000;0.000000;;1
+314;3;40129;I32;;Fixe d valu e of react ive pow er at nigh t;fixe_d_valu_e_of_react_ive_pow_er_at_nigh_t;0.001000;0.000000;kvar;1
+315;3;40133;U32;;Cos? - P/Pn char acter istic curv e;cos_ppn_char_acter_istic_curv_e;1.000000;0.000000;;1
+316;3;40154;U32;;Q-U char acter istic curv e;qu_char_acter_istic_curv_e;1.000000;0.000000;;1
+317;3;40175;U32;;PF-U char acter istic curv e;pfu_char_acter_istic_curv_e;1.000000;0.000000;;1
+318;3;40196;U16;;[Cha racte ristic curv e] Reac tive pow er adju stme nt time;cha_racte_ristic_curv_e_reac_tive_pow_er_adju_stme_nt_time;1.000000;0.000000;s;1
+319;3;40198;I16;;Q-U Sche dulin g Exit Pow er Perc enta ge;qu_sche_dulin_g_exit_pow_er_perc_enta_ge;1.000000;0.000000;%;1
+320;3;40199;I16;;Activ e pow er perc enta ge cont rol [low preci sion];activ_e_pow_er_perc_enta_ge_cont_rol_low_preci_sion;0.100000;0.000000;%;1
+321;3;40206;U16;;Insul atio n impe danc e diag nosis;insul_atio_n_impe_danc_e_diag_nosis;1.000000;0.000000;;1
+322;3;40300;U32;;Dry Cont act Sche dulin g Setti ngs;dry_cont_act_sche_dulin_g_setti_ngs;1.000000;0.000000;;1
+323;3;40354;U32;;Q-P char acter istic curv e;qp_char_acter_istic_curv_e;1.000000;0.000000;;1
+324;3;42002;U16;;Volt age level;volt_age_level;1.000000;0.000000;V;1
+325;3;42003;U16;;Freq uenc y Class;freq_uenc_y_class;1.000000;0.000000;Hz;1
+326;3;42012;U16;;Repl ace the targ et mod el.;repl_ace_the_targ_et_mod_el;1.000000;0.000000;;1
+327;3;42015;U32;;react ive pow er gradi ent;react_ive_pow_er_gradi_ent;0.001000;0.000000;%/s;1
+328;3;42017;U32;;Activ e pow er chan ge gradi ent;activ_e_pow_er_chan_ge_gradi_ent;0.001000;0.000000;%/s;1
+329;3;42019;U32;;Sche dule d instr uctio n hold time;sche_dule_d_instr_uctio_n_hold_time;1.000000;0.000000;s;1
+330;3;42021;U32;;Maxi mu m appa rent pow er;maxi_mu_m_appa_rent_pow_er;0.001000;0.000000;kVA;1
+331;3;42023;U32;;Maxi mu m activ e pow er;maxi_mu_m_activ_e_pow_er;0.001000;0.000000;kW;1
+332;3;42025;U32;;appa rent pow er refer ence;appa_rent_pow_er_refer_ence;0.001000;0.000000;kvar;1
+333;3;42027;U32;;Activ e pow er refer ence;activ_e_pow_er_refer_ence;0.001000;0.000000;kW;1
+334;3;42029;U16;;Plan t activ e pow er gradi ent;plan_t_activ_e_pow_er_gradi_ent;1.000000;0.000000;min/100%;1
+335;3;42030;U32;;Plan t activ e aver age filter ing time;plan_t_activ_e_aver_age_filter_ing_time;1.000000;0.000000;ms;1
+336;3;42032;U16;;Filter ing time for PF-U volta ge dete ction;filter_ing_time_for_pfu_volta_ge_dete_ction;0.100000;0.000000;s;1
+337;3;42040;U16;;Freq uenc y Activ e Pow er Dera ting Reco very Dela y Time;freq_uenc_y_activ_e_pow_er_dera_ting_reco_very_dela_y_time;1.000000;0.000000;s;1
+338;3;42041;U16;;Freq uenc y Activ e Pow er Dera ting Effec tive Dela y Time;freq_uenc_y_activ_e_pow_er_dera_ting_effec_tive_dela_y_time;1.000000;0.000000;ms;1
+339;3;42043;U16;;Freq uenc y mod ulati on cont rol resp onse dead band;freq_uenc_y_mod_ulati_on_cont_rol_resp_onse_dead_band;0.001000;0.000000;Hz;1
+340;3;42051;U16;;Freq uenc y mod ulati on cont rol pow er chan ge gradi ent;freq_uenc_y_mod_ulati_on_cont_rol_pow_er_chan_ge_gradi_ent;1.000000;0.000000;%/min;1
+341;3;42052;U16;;Freq uenc y mod ulati on cont rol pow er chan ge limiti ng ampl itude;freq_uenc_y_mod_ulati_on_cont_rol_pow_er_chan_ge_limiti_ng_ampl_itude;0.100000;0.000000;%;1
+342;3;42053;U16;;FM cont rol dela y resp onse time;fm_cont_rol_dela_y_resp_onse_time;1.000000;0.000000;ms;1
+343;3;42055;U16;;MPP T scan ning inter val;mpp_t_scan_ning_inter_val;1.000000;0.000000;min;1
+344;3;42056;U32;;Predi cted MPP T pow er;predi_cted_mpp_t_pow_er;0.001000;0.000000;kW;4
+345;3;42072;U16;;Com mun icati on Disc onne ction Dete ction Time;com_mun_icati_on_disc_onne_ction_dete_ction_time;1.000000;0.000000;s;1
+346;3;42077;U32;;Activ e Pow er Limit for Failu re Prot ectio n [kW] [Low Preci sion];activ_e_pow_er_limit_for_failu_re_prot_ectio_n_kw_low_preci_sion;0.100000;0.000000;kW;1
+347;3;42081;U16;;Freq uenc y chan ge rate prot ectio n poin t;freq_uenc_y_chan_ge_rate_prot_ectio_n_poin_t;0.100000;0.000000;Hz/s;1
+348;3;42082;U16;;Freq uenc y chan ge rate prot ectio n time;freq_uenc_y_chan_ge_rate_prot_ectio_n_time;0.100000;0.000000;s;1
+349;3;42083;I16;;Reac tive pow er limit for failu re prot ectio n [Q/S ] [low preci sion];reac_tive_pow_er_limit_for_failu_re_prot_ectio_n_qs_low_preci_sion;0.001000;0.000000;;1
+350;3;42084;U16;;Pow er- on volta ge uppe r limit for grid conn ectio n;pow_er_on_volta_ge_uppe_r_limit_for_grid_conn_ectio_n;0.100000;0.000000;V;1
+351;3;42085;U16;;Pow er- on volta ge lowe r limit for grid conn ectio n;pow_er_on_volta_ge_lowe_r_limit_for_grid_conn_ectio_n;0.100000;0.000000;V;1
+352;3;42086;U16;;Pow er- on freq uenc y uppe r limit for grid conn ectio n;pow_er_on_freq_uenc_y_uppe_r_limit_for_grid_conn_ectio_n;0.010000;0.000000;Hz;1
+353;3;42087;U16;;Pow er- on freq uenc y lowe r limit for grid conn ectio n;pow_er_on_freq_uenc_y_lowe_r_limit_for_grid_conn_ectio_n;0.010000;0.000000;Hz;1
+354;3;42088;U16;;Pow er grid reco nnec tion volta ge uppe r limit;pow_er_grid_reco_nnec_tion_volta_ge_uppe_r_limit;0.100000;0.000000;V;1
+355;3;42089;U16;;Pow er Grid Reco nnec tion Volt age Low er Thre shol d;pow_er_grid_reco_nnec_tion_volt_age_low_er_thre_shol_d;0.100000;0.000000;V;1
+356;3;42090;U16;;Pow er grid reco nnec tion freq uenc y uppe r limit;pow_er_grid_reco_nnec_tion_freq_uenc_y_uppe_r_limit;0.010000;0.000000;Hz;1
+357;3;42091;U16;;Pow er grid reco nnec tion freq uenc y lowe r limit;pow_er_grid_reco_nnec_tion_freq_uenc_y_lowe_r_limit;0.010000;0.000000;Hz;1
+358;3;42092;U16;;Auto mati c Pow er Grid Reco nnec tion Time;auto_mati_c_pow_er_grid_reco_nnec_tion_time;1.000000;0.000000;s;1
+359;3;42097;U16;;Insul atio n impe danc e prot ectio n poin t;insul_atio_n_impe_danc_e_prot_ectio_n_poin_t;0.001000;0.000000;MΩ;1
+360;3;42098;U16;;Volt age unba lanc e prot ectio n thres hold;volt_age_unba_lanc_e_prot_ectio_n_thres_hold;0.100000;0.000000;%;1
+361;3;42099;U16;;Phas e prot ectio n poin t;phas_e_prot_ectio_n_poin_t;0.100000;0.000000;°;1
+362;3;42100;U16;;Pow er- on soft start time due to pow er grid fault s;pow_er_on_soft_start_time_due_to_pow_er_grid_fault_s;1.000000;0.000000;s;1
+363;3;42101;U16;;Cos? - P/Pn trigg er volta ge;cos_ppn_trigg_er_volta_ge;1.000000;0.000000;%;1
+364;3;42102;U16;;Cos? - P/Pn exit volta ge;cos_ppn_exit_volta_ge;1.000000;0.000000;%;1
+365;3;42103;U16;;Start up soft start time;start_up_soft_start_time;1.000000;0.000000;s;1
+366;3;42104;U16;;Pow er grid fault reco very time;pow_er_grid_fault_reco_very_time;1.000000;0.000000;s;1
+367;3;42105;U32;;Time for dete rmin ing short - term pow er grid inter rupti on;time_for_dete_rmin_ing_short_term_pow_er_grid_inter_rupti_on;1.000000;0.000000;ms;1
+368;3;42107;U32;;Shut dow n gradi ent;shut_dow_n_gradi_ent;0.001000;0.000000;%/s;1
+369;3;42109;U16;;Line loss com pens atio n;line_loss_com_pens_atio_n;0.100000;0.000000;%;1
+370;3;42111;U16;;Grid volta ge jump trigg er thres hold;grid_volta_ge_jump_trigg_er_thres_hold;0.100000;0.000000;%;1
+371;3;42113;U16;;HVR T Trigg er Thre shol d;hvr_t_trigg_er_thre_shol_d;0.100000;0.000000;V;1
+372;3;42114;U16;;HVR T posit ive sequ ence react ive pow er com pens atio n facto r;hvr_t_posit_ive_sequ_ence_react_ive_pow_er_com_pens_atio_n_facto_r;0.100000;0.000000;;1
+373;3;42118;U16;;LVRT activ e curre nt main tena nce coeff icien t;lvrt_activ_e_curre_nt_main_tena_nce_coeff_icien_t;0.010000;0.000000;;1
+374;3;42120;U16;;LVRT Trigg er Thre shol d;lvrt_trigg_er_thre_shol_d;0.100000;0.000000;V;1
+375;3;42122;U16;;LVRT posit ive sequ ence react ive pow er com pens atio n facto r;lvrt_posit_ive_sequ_ence_react_ive_pow_er_com_pens_atio_n_facto_r;0.100000;0.000000;;1
+376;3;42123;U16;;VRT exit hyst eresi s thres hold;vrt_exit_hyst_eresi_s_thres_hold;0.100000;0.000000;V;1

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Huawei",
+  "range": "SUN2000L_2_5KTL",
+  "updated_at": "2026-12-25T14:21:18+00:00",
+  "sources": [
+    {
+      "filename": "SUN2000L V100R001 MODBUS Interface Definitions(2KTL 3KTL 3.6KTL 4 KTL 5 KTL).pdf",
+      "size_bytes": 419327,
+      "sha256": "cc7a3130e575d2c759ecb2c49c41cf5fe5b69e22045c9c0785bbe69896edb11d"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv": {
+      "file": "WebdynSunPM/INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "e07fb5deb0d6983f824fb01bd0692424d20fbb50aa929d1e41e3fc92960b2d76",
+      "size_bytes": 2508,
+      "register_count": 36,
+      "updated_at": "2026-12-25T14:21:18+00:00",
+      "sources": [
+        "SUN2000L V100R001 MODBUS Interface Definitions(2KTL 3KTL 3.6KTL 4 KTL 5 KTL).pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "e07fb5deb0d6983f824fb01bd0692424d20fbb50aa929d1e41e3fc92960b2d76",
+          "size_bytes": 2508,
+          "register_count": 36,
+          "updated_at": "2026-12-25T14:21:18+00:00",
+          "sources": [
+            "SUN2000L V100R001 MODBUS Interface Definitions(2KTL 3KTL 3.6KTL 4 KTL 5 KTL).pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Huawei_SUN2000L_2_5KTL_Generic.ini": {
+      "file": "WebdynSun/INV_Huawei_SUN2000L_2_5KTL_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "f236383d7877cac602e1f0989d98816a43a03265e42290b761c847fa39d96a2e",
+      "size_bytes": 2096,
+      "register_count": 36,
+      "updated_at": "2026-12-25T14:21:18+00:00",
+      "sources": [
+        "SUN2000L V100R001 MODBUS Interface Definitions(2KTL 3KTL 3.6KTL 4 KTL 5 KTL).pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f236383d7877cac602e1f0989d98816a43a03265e42290b761c847fa39d96a2e",
+          "size_bytes": 2096,
+          "register_count": 36,
+          "updated_at": "2026-12-25T14:21:18+00:00",
+          "sources": [
+            "SUN2000L V100R001 MODBUS Interface Definitions(2KTL 3KTL 3.6KTL 4 KTL 5 KTL).pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

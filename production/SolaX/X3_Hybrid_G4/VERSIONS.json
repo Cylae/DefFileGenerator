@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SolaX",
+  "range": "X3_Hybrid_G4",
+  "updated_at": "2026-12-25T14:29:11+00:00",
+  "sources": [
+    {
+      "filename": "SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf",
+      "size_bytes": 4073761,
+      "sha256": "f5f778d3e1c05569d0d2619f5be0bf2d9011bdef40e868d1da67c537caee3d1c"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SolaX_X3_Hybrid_G4_Generic.csv": {
+      "file": "WebdynSunPM/INV_SolaX_X3_Hybrid_G4_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5203a20687b5278722e36a9bdeeb08ed819ad032b8b73ac8373d1a40b73e7bd4",
+      "size_bytes": 58868,
+      "register_count": 757,
+      "updated_at": "2026-12-25T14:29:11+00:00",
+      "sources": [
+        "SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5203a20687b5278722e36a9bdeeb08ed819ad032b8b73ac8373d1a40b73e7bd4",
+          "size_bytes": 58868,
+          "register_count": 757,
+          "updated_at": "2026-12-25T14:29:11+00:00",
+          "sources": [
+            "SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SolaX_X3_Hybrid_G4_Generic.ini": {
+      "file": "WebdynSun/INV_SolaX_X3_Hybrid_G4_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "164980bffecf7cfb93f90cbe469f26e273763d952a4b2d4bfa79f407892fcaeb",
+      "size_bytes": 36427,
+      "register_count": 757,
+      "updated_at": "2026-12-25T14:29:11+00:00",
+      "sources": [
+        "SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "164980bffecf7cfb93f90cbe469f26e273763d952a4b2d4bfa79f407892fcaeb",
+          "size_bytes": 36427,
+          "register_count": 757,
+          "updated_at": "2026-12-25T14:29:11+00:00",
+          "sources": [
+            "SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

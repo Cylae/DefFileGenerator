@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Huawei",
+  "range": "SUN2000LC",
+  "updated_at": "2026-12-25T14:24:05+00:00",
+  "sources": [
+    {
+      "filename": "SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025.pdf",
+      "size_bytes": 1381051,
+      "sha256": "ad635d997af4775f3e918bd5548512f4f7777b4bae7f09e36a1547b7f8352c3d"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv": {
+      "file": "WebdynSunPM/INV_Huawei_SUN2000LC_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.2",
+      "sha256": "9c770e54b6508e13337d098bedfa194a59d4c0522a5fd8e1b79313a6b06c4b39",
+      "size_bytes": 31505,
+      "register_count": 268,
+      "updated_at": "2026-12-25T14:24:05+00:00",
+      "sources": [
+        "SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2bc807aebbfc8f8cabd2394d075c387bd714fe46e165d5e3ca29aedb2641d3da",
+          "size_bytes": 7488,
+          "register_count": 82,
+          "updated_at": "2026-12-25T14:21:20+00:00",
+          "sources": [
+            "SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "436b26fade6a02cdcae2a0b9d476338de6dd98fe826e18ac57f876e2246fe3d4",
+          "size_bytes": 9528,
+          "register_count": 96,
+          "updated_at": "2026-12-25T14:22:41+00:00",
+          "sources": [
+            "SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025.pdf"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "9c770e54b6508e13337d098bedfa194a59d4c0522a5fd8e1b79313a6b06c4b39",
+          "size_bytes": 31505,
+          "register_count": 268,
+          "updated_at": "2026-12-25T14:24:05+00:00",
+          "sources": [
+            "SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Huawei_SUN2000LC_Generic.ini": {
+      "file": "WebdynSun/INV_Huawei_SUN2000LC_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.2",
+      "sha256": "460cac94f34b76f1efa14524909694d2885d9abb27a54f74fe81640fb03adcae",
+      "size_bytes": 21949,
+      "register_count": 268,
+      "updated_at": "2026-12-25T14:24:05+00:00",
+      "sources": [
+        "SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6878004946ad4670b81c2671457933e68a8d688549b17621289381f5e8624ec9",
+          "size_bytes": 5889,
+          "register_count": 82,
+          "updated_at": "2026-12-25T14:21:20+00:00",
+          "sources": [
+            "SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "7550459d51e9c658a052ce2cdeaf92d4da004a04b5daf01d43033430e73c275a",
+          "size_bytes": 7341,
+          "register_count": 96,
+          "updated_at": "2026-12-25T14:22:41+00:00",
+          "sources": [
+            "SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025.pdf"
+          ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "460cac94f34b76f1efa14524909694d2885d9abb27a54f74fe81640fb03adcae",
+          "size_bytes": 21949,
+          "register_count": 268,
+          "updated_at": "2026-12-25T14:24:05+00:00",
+          "sources": [
+            "SUN2000LC_V100R023C10_ModbusInterfaceDefinitions_issue10_2025.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

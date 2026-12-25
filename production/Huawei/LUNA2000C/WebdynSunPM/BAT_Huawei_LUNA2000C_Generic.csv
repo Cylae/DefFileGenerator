@@ -1,0 +1,67 @@
+Modbus;Battery;Huawei;LUNA2000C Smart String ESS;;;;;;;
+1;3;30000;U16;;Container status 1;container_status_1;1.000000;0.000000;;9
+2;3;30001;U16;;Container status 2;container_status_2;1.000000;0.000000;;9
+3;3;30002;U16;;Container status 3;container_status_3;1.000000;0.000000;;9
+4;3;30014;I16;;Battery cabin temperature 1;TEMP;0.100000;0.000000;°C;4
+5;3;30015;I16;;Battery cabin humidity 1;HUMIDITY;0.100000;0.000000;%;4
+6;3;30016;I16;;Battery cabin temperature 2;battery_cabin_temperature_2;0.100000;0.000000;°C;4
+7;3;30017;I16;;Battery cabin humidity 2;battery_cabin_humidity_2;0.100000;0.000000;%;4
+8;3;30018;I16;;Battery cabin temperature 3;battery_cabin_temperature_3;0.100000;0.000000;°C;4
+9;3;30019;I16;;Battery cabin humidity 3;battery_cabin_humidity_3;0.100000;0.000000;%;4
+10;3;30020;I16;;Battery cabin temperature 4;battery_cabin_temperature_4;0.100000;0.000000;°C;4
+11;3;30021;I16;;Battery cabin humidity 4;battery_cabin_humidity_4;0.100000;0.000000;%;4
+12;3;30030;I16;;Control unit cabin temperature 1;control_unit_cabin_temperature_1;0.100000;0.000000;°C;4
+13;3;30031;I16;;Control unit cabin humidity 1;control_unit_cabin_humidity_1;0.100000;0.000000;%;4
+14;3;30033;I16;;Control unit cabin dew point temperature;control_unit_cabin_dew_point_temperature;0.100000;0.000000;°C;4
+15;3;30034;I16;;Battery cabin dew point temperature;battery_cabin_dew_point_temperature;0.100000;0.000000;°C;4
+16;3;30035;U16;;SOC;SOC;1.000000;0.000000;%;4
+17;3;30038;U32;;Energy charged today;E_DAY;0.010000;0.000000;kWh;4
+18;3;30040;U32;;Energy discharged today;energy_discharged_today;0.010000;0.000000;kWh;4
+19;3;30042;U32;;Energy charged this month;energy_charged_this_month;0.010000;0.000000;kWh;4
+20;3;30044;U32;;Energy discharged this month;energy_discharged_this_month;0.010000;0.000000;kWh;4
+21;3;30046;I64;;Energy charged this year;energy_charged_this_year;0.010000;0.000000;kWh;4
+22;3;30050;I64;;Energy discharged this year;energy_discharged_this_year;0.010000;0.000000;kWh;4
+23;3;30060;U32;;Total auxiliary power consumption;total_auxiliary_power_consumption;0.010000;0.000000;kWh;4
+24;3;30062;I32;;Charge/ Discharge power;P_AC;0.001000;0.000000;kW;4
+25;3;30064;U32;;Rated capacity;rated_capacity;0.001000;0.000000;kWh;4
+26;3;30066;U32;;Rated power;P_RATED;0.001000;0.000000;kW;4
+27;3;30068;U32;;Chargeable capacity;chargeable_capacity;0.001000;0.000000;kWh;4
+28;3;30070;U32;;Dischargeable capacity;dischargeable_capacity;0.001000;0.000000;kWh;4
+29;3;30076;I64;;Total energy charged;E_TOT;0.010000;0.000000;kWh;4
+30;3;30080;I64;;Total energy discharged;total_energy_discharged;0.010000;0.000000;kWh;4
+31;3;30091;U16;;CO concentration 1;co_concentration_1;1.000000;0.000000;ppm;4
+32;3;30092;U16;;CO concentration 2;co_concentration_2;1.000000;0.000000;ppm;4
+33;3;30093;U16;;CO concentration 3;co_concentration_3;1.000000;0.000000;ppm;4
+34;3;30094;U16;;CO concentration 4;co_concentration_4;1.000000;0.000000;ppm;4
+35;3;30095;U16;;CO concentration 5;co_concentration_5;1.000000;0.000000;ppm;4
+36;3;30096;U16;;CO concentration 6;co_concentration_6;1.000000;0.000000;ppm;4
+37;3;30104;U16;;H 2 concentration 1;h_2_concentration_1;1.000000;0.000000;ppm;4
+38;3;30118;U16;;Alarm 1;ALARM_1;1.000000;0.000000;;9
+39;3;30119;U16;;Alarm 2;ALARM_2;1.000000;0.000000;;9
+40;3;30190;U16;;Fan speed 1;fan_speed_1;1.000000;0.000000;rpm;4
+41;3;30191;U16;;Fan speed 2;fan_speed_2;1.000000;0.000000;rpm;4
+42;3;30192;U16;;Fan speed 3;fan_speed_3;1.000000;0.000000;rpm;4
+43;3;30193;U16;;Fan speed 4;fan_speed_4;1.000000;0.000000;rpm;4
+44;3;30194;U16;;Fan speed 5;fan_speed_5;1.000000;0.000000;rpm;4
+45;3;30195;U16;;Fan speed 6;fan_speed_6;1.000000;0.000000;rpm;4
+46;3;30196;U16;;Fan speed 7;fan_speed_7;1.000000;0.000000;rpm;4
+47;3;30197;U16;;Fan speed 8;fan_speed_8;1.000000;0.000000;rpm;4
+48;3;30198;U16;;Fan speed 9;fan_speed_9;1.000000;0.000000;rpm;4
+49;3;30199;U16;;Fan speed 10;fan_speed_10;1.000000;0.000000;rpm;4
+50;3;30200;U16;;Fan speed 11;fan_speed_11;1.000000;0.000000;rpm;4
+51;3;30201;U16;;Fan speed 12;fan_speed_12;1.000000;0.000000;rpm;4
+52;3;30202;U16;;DC bus voltage;U_DC;0.100000;0.000000;V;4
+53;3;30203;U16;;DC bus current;I_DC;0.100000;0.000000;A;4
+54;3;30300;U32;;Phase A voltage;U_AC_1;0.010000;0.000000;V;4
+55;3;30302;U32;;Phase B voltage;U_AC_2;0.010000;0.000000;V;4
+56;3;30304;U32;;Phase C voltage;U_AC_3;0.010000;0.000000;V;4
+57;3;30306;I32;;Phase A active power;P_AC_1;0.001000;0.000000;kW;4
+58;3;30308;I32;;Phase B active power;P_AC_2;0.001000;0.000000;kW;4
+59;3;30310;I32;;Phase C active power;P_AC_3;0.001000;0.000000;kW;4
+60;3;30312;I32;;Active power;active_power;0.001000;0.000000;kW;4
+61;3;30314;I32;;Reactive power;Q_AC;0.001000;0.000000;kvar;4
+62;3;30316;I16;;Power factor;PF;0.001000;0.000000;;4
+63;3;30500;U16;;Total output voltage of rectifiers;total_output_voltage_of_rectifiers;0.100000;0.000000;V;4
+64;3;30501;U16;;Total output current of rectifiers;I_AC;0.100000;0.000000;A;4
+65;3;30502;U16;;Quantity of rectifiers;quantity_of_rectifiers;1.000000;0.000000;;4
+66;3;30503;U32;;Total output power of rectifiers;total_output_power_of_rectifiers;0.001000;0.000000;kW;4

@@ -1,0 +1,1349 @@
+Modbus;Inverter;Solis;RHI / S6 Hybrid Inverter;;;;;;;
+1;3;43000;U16;;Year;U_DC;1.000000;0.000000;;1
+2;3;43001;U16;;Month;month_1;1.000000;0.000000;;1
+3;3;43002;U16;;Day;day_1;1.000000;0.000000;;1
+4;3;43003;U16;;Hour;hour_1;1.000000;0.000000;;1
+5;3;43004;U16;;Minute;minute_1;1.000000;0.000000;;1
+6;3;43005;U16;;Second;second_1;1.000000;0.000000;;1
+7;3;43006;U16;;Slave address;UNIT_ID;1.000000;0.000000;;1
+8;3;43007;U16;;ON/OFF;CMD_ON;1.000000;0.000000;;1
+9;3;43008;U16;;initial startup setting;initial_startup_setting;1.000000;0.000000;;1
+10;3;43009;U16;;Current battery Model;current_battery_model_1;1.000000;0.000000;;1
+11;3;43010;U16;;Overcharge SOC;overcharge_soc;1.000000;0.000000;%;1
+12;3;43011;U16;;Overdischarge SOC;overdischarge_soc;1.000000;0.000000;%;1
+13;3;43012;U16;;Max charge current;max_charge_current;0.100000;0.000000;A;1
+14;3;43013;U16;;Max discharge current;max_discharge_current;0.100000;0.000000;A;1
+15;3;43014;U16;;Charge overvoltage threshold;charge_overvoltage_threshold;0.100000;0.000000;V;1
+16;3;43015;U16;;Discharge undervoltage threshold;discharge_undervoltage_threshold;0.100000;0.000000;V;1
+17;3;43016;U16;;Floating charge voltage threshold;floating_charge_voltage_threshold;0.100000;0.000000;V;1
+18;3;43017;U16;;Equalizing charge voltage threshold;equalizing_charge_voltage_threshold;0.100000;0.000000;V;1
+19;3;43018;U16;;Force Charge SOC;force_charge_soc_1;1.000000;0.000000;%;1
+20;3;43019;U16;;Rated Capacity;P_RATED;1.000000;0.000000;Ah;1
+21;3;43020;U16;;Overdischarge Voltage;overdischarge_voltage;0.100000;0.000000;V;1
+22;3;43021;U16;;Forcecharge Voltage;forcecharge_voltage;0.100000;0.000000;V;1
+23;3;43022;U16;;Lead-acid battery Temperature compensation parameter;leadacid_battery_temperature_compensation_parameter;1.000000;0.000000;mV/℃;1
+24;3;43023;U16;;Ambient temperature setting;TEMP_AMB;1.000000;0.000000;;1
+25;3;43024;U16;;Backup SOC;backup_soc;1.000000;0.000000;%;1
+26;3;43025;I16;;Temperature compensation–lower limit;temperature_compensationlower_limit;0.100000;0.000000;°C;1
+27;3;43026;I16;;Temperature compensation–upper limit;temperature_compensationupper_limit;0.100000;0.000000;°C;1
+28;3;43027;U16;;Battery Force-charge Power Limitation;battery_forcecharge_power_limitation;10.000000;0.000000;W;1
+29;3;43028;U16;;Battery Force Charge Source;battery_force_charge_source;1.000000;0.000000;;1
+30;3;43029;U16;;Meter CT Connecting Direction Setting;meter_ct_connecting_direction_setting;1.000000;0.000000;;1
+31;3;43030;U16;;Baud rate setting;baud_rate_setting;1.000000;0.000000;;1
+32;3;43031;U16;;Restart HMI;restart_hmi;1.000000;0.000000;;1
+33;3;43032;U16;;Power calibration;power_calibration;1.000000;0.000000;;1
+34;3;43033;U16;;Factory setting restore,;factory_setting_restore;1.000000;0.000000;;1
+35;3;43034;U16;;OV-G-V01 For CEI-021, 59.S2;ovgv01_for_cei021_59s2;0.100000;0.000000;V;1
+36;3;43035;U16;;OV-G-V02;ovgv02;0.100000;0.000000;V;1
+37;3;43036;U16;;UN-G-V01 For CEI-021, 27.S1;ungv01_for_cei021_27s1;0.100000;0.000000;V;1
+38;3;43037;U16;;UN-G-V02 For CEI-021, 27.S2;ungv02_for_cei021_27s2;0.100000;0.000000;V;1
+39;3;43038;U16;;81>S1;v_81s1;0.010000;0.000000;Hz;1
+40;3;43039;U16;;81>S1-T;v_81s1t;0.010000;0.000000;s;1
+41;3;43040;U16;;81<S1;v_81s1_1;0.010000;0.000000;Hz;1
+42;3;43041;U16;;81<S1-T;v_81s1t_1;0.010000;0.000000;s;1
+43;3;43042;U16;;81>S2F;v_81s2f;0.010000;0.000000;Hz;1
+44;3;43043;U16;;81>S2F-T;v_81s2ft;0.010000;0.000000;s;1
+45;3;43044;U16;;81<S2F;v_81s2f_1;0.010000;0.000000;Hz;1
+46;3;43045;U16;;81<S2F-T;v_81s2ft_1;0.010000;0.000000;s;1
+47;3;43046;U16;;81>S2S;v_81s2s;0.010000;0.000000;Hz;1
+48;3;43047;U16;;81>S2S-T;v_81s2st;0.010000;0.000000;s;1
+49;3;43048;U16;;81<S2S;v_81s2s_1;0.010000;0.000000;Hz;1
+50;3;43049;U16;;81<S2S-T;v_81s2st_1;0.010000;0.000000;s;1
+51;3;43050;U16;;Working Mode Set;working_mode_set;1.000000;0.000000;;1
+52;3;43051;I16;;Limit reactive power setting;limit_reactive_power_setting;0.010000;0.000000;'% (Actual 1%);1
+53;3;43052;U16;;Limited power setting;limited_power_setting;0.010000;0.000000;'% (Actual 1%);1
+54;3;43053;I16;;PF setting;CMD_PF;0.001000;0.000000;(actual 0.01);1
+55;3;43054;I16;;PF Setting 02;pf_setting_02;0.001000;0.000000;(Actual 0.01);1
+56;3;43055;U16;;Clear energy record;clear_energy_record;1.000000;0.000000;;1
+57;3;43056;U32;;Calibrate total energy;E_TOT;1.000000;0.000000;kWh;1
+58;3;43058;U32;;Calibrate this month energy;calibrate_this_month_energy;1.000000;0.000000;kWh;1
+59;3;43060;U32;;Calibrate last month energy;calibrate_last_month_energy;1.000000;0.000000;kWh;1
+60;3;43062;U16;;Calibrate today energy;E_DAY;0.100000;0.000000;kWh;1
+61;3;43063;U16;;Calibrate yesterday energy;calibrate_yesterday_energy;0.100000;0.000000;kWh;1
+62;3;43064;U32;;Calibrate this year energy;calibrate_this_year_energy;1.000000;0.000000;kWh;1
+63;3;43066;U32;;Calibrate last year energy;calibrate_last_year_energy;1.000000;0.000000;kWh;1
+64;3;43068;U16;;Grid standard;grid_standard;1.000000;0.000000;;1
+65;3;43069;U16;;Power off saving function;CMD_OFF;1.000000;0.000000;;1
+66;3;43071;U16;;Internal EPM –Har Limit ON/OFF Only valid for AU 2020 standard;internal_epm_har_limit_onoff_only_valid_for_au_2020_standard;1.000000;0.000000;;1
+67;3;43072;I16;;Internal EPM –Har Limit Backflow power;internal_epm_har_limit_backflow_power;100.000000;0.000000;W;1
+68;3;43073;U16;;METER/CT Position;meterct_position_1;1.000000;0.000000;;1
+69;3;43074;I16;;Backflow Power （ Note ： for AU 2020 standard, it is EPM soft limit backflow power）;CMD_P_AC_SET_ABS;100.000000;0.000000;W/;1
+70;3;43076;U16;;AFCI Function ON/OFF;afci_function_onoff;1.000000;0.000000;;1
+71;3;43077;U16;;Italy Standard Switching Mode;italy_standard_switching_mode;1.000000;0.000000;;1
+72;3;43078;U16;;Italy Single Test;italy_single_test;1.000000;0.000000;;1
+73;3;43079;U16;;Italy Full Test;italy_full_test;1.000000;0.000000;;1
+74;3;43080;U16;;Battery Pcmax(%) setting;battery_pcmax_setting;0.010000;0.000000;%;1
+75;3;43081;U16;;Grid standard parameters accuracy;grid_standard_parameters_accuracy;1.000000;0.000000;;1
+76;3;43082;U16;;Fault Recovery Grid Voltage Upper limit;U_AC_L1L2;0.100000;0.000000;V;1
+77;3;43083;U16;;Fault Recovery Grid Voltage Lower limit;fault_recovery_grid_voltage_lower_limit;0.100000;0.000000;V;1
+78;3;43084;U16;;Fault Recovery Grid Frequency Upper limit;fault_recovery_grid_frequency_upper_limit;0.010000;0.000000;Hz;1
+79;3;43085;U16;;Fault Recovery Grid Frequency Lower limit;fault_recovery_grid_frequency_lower_limit;0.010000;0.000000;Hz;1
+80;3;43086;U16;;Startup Grid Voltage Upper limit;startup_grid_voltage_upper_limit;0.100000;0.000000;V;1
+81;3;43087;U16;;Startup Grid Voltage Lower limit;startup_grid_voltage_lower_limit;0.100000;0.000000;V;1
+82;3;43088;U16;;Startup Grid Frequency Upper limit;startup_grid_frequency_upper_limit;0.010000;0.000000;Hz;1
+83;3;43089;U16;;Startup Grid Frequency Lower limit;startup_grid_frequency_lower_limit;0.010000;0.000000;Hz;1
+84;3;43090;U16;;OV-G-V 01;ovgv_01;1.000000;0.000000;V;1
+85;3;43091;U16;;OV-G-V-T 01;ovgvt_01;100.000000;0.000000;ms;1
+86;3;43092;U16;;OV-G-V 02;ovgv_02;1.000000;0.000000;V;1
+87;3;43093;U16;;OV-G-V-T 02;ovgvt_02;100.000000;0.000000;ms;1
+88;3;43094;U16;;UN-G-V 01;ungv_01;1.000000;0.000000;V;1
+89;3;43095;U16;;UN-G-V-T 01;ungvt_01;100.000000;0.000000;ms;1
+90;3;43096;U16;;UN-G-V 02;ungv_02;1.000000;0.000000;V;1
+91;3;43097;U16;;UN-G-V-T 02;ungvt_02;100.000000;0.000000;ms;1
+92;3;43098;U16;;OV-G-F 01;ovgf_01;0.100000;0.000000;Hz;1
+93;3;43099;U16;;OV-G-F-T 01;ovgft_01;100.000000;0.000000;ms;1
+94;3;43100;U16;;OV-G-F 02;ovgf_02;0.100000;0.000000;Hz;1
+95;3;43101;U16;;OV-G-F-T 02;ovgft_02;100.000000;0.000000;ms;1
+96;3;43102;U16;;UN-G-F 01;ungf_01;0.100000;0.000000;Hz;1
+97;3;43103;U16;;UN-G-F-T 01;ungft_01;100.000000;0.000000;ms;1
+98;3;43104;U16;;UN-G-F 02;ungf_02;0.100000;0.000000;Hz;1
+99;3;43105;U16;;UN-G-F-T 02;ungft_02;100.000000;0.000000;ms;1
+100;3;43106;U16;;Startup time;startup_time;1.000000;0.000000;s;1
+101;3;43107;U16;;Reconnect time;reconnect_time;1.000000;0.000000;s;1
+102;3;43108;U16;;10mins;v_10mins;0.100000;0.000000;V;1
+103;3;43110;U16;;Storage control Switch value;storage_control_switch_value;1.000000;0.000000;;1
+104;3;43111;U16;;Backup circuit setting;backup_circuit_setting;1.000000;0.000000;;1
+105;3;43112;U16;;Backup reference Voltage setting;backup_reference_voltage_setting;0.100000;0.000000;V;1
+106;3;43113;U16;;Backup reference Frequency setting;backup_reference_frequency_setting;0.010000;0.000000;Hz;1
+107;3;43114;U16;;Battery charge and discharge enable settings;battery_charge_and_discharge_enable_settings;1.000000;0.000000;;1
+108;3;43115;U16;;Battery charge and discharge direction setting;battery_charge_and_discharge_direction_setting;1.000000;0.000000;;1
+109;3;43116;U16;;Battery charge and discharge current setting;battery_charge_and_discharge_current_setting;1.000000;0.000000;;1
+110;3;43117;U16;;Battery max charge current;battery_max_charge_current_1;0.100000;0.000000;A;1
+111;3;43118;U16;;Battery max discharge current;battery_max_discharge_current_1;0.100000;0.000000;A;1
+112;3;43119;U16;;Battery undervoltage protection;battery_undervoltage_protection_1;0.100000;0.000000;V;1
+113;3;43120;U16;;Battery floating charge voltage;battery_floating_charge_voltage;0.100000;0.000000;V;1
+114;3;43121;U16;;Battery equalizing charge voltage setting;battery_equalizing_charge_voltage_setting;0.100000;0.000000;V;1
+115;3;43122;U16;;Battery overvoltage protection;battery_overvoltage_protection_1;0.100000;0.000000;V;1
+116;3;43123;U16;;Voltage Droop Setting;voltage_droop_setting;1.000000;0.000000;;1
+117;3;43125;I16;;Phase A Backflow Power Setting;phase_a_backflow_power_setting;100.000000;0.000000;W;1
+118;3;43126;I16;;Phase B Backflow Power Setting;phase_b_backflow_power_setting;100.000000;0.000000;W;1
+119;3;43127;I16;;Phase C Backflow Power Setting;phase_c_backflow_power_setting;100.000000;0.000000;W;1
+120;3;43128;I16;;Remote Control – Active Power on inverter AC grid port;P_AC;10.000000;0.000000;W;1
+121;3;43129;U16;;Remote Control – Force Battery discharge power;remote_control_force_battery_discharge_power;10.000000;0.000000;W;1
+122;3;43130;U16;;Battery charge limit power;battery_charge_limit_power;10.000000;0.000000;W;1
+123;3;43131;U16;;Battery discharge limit power;battery_discharge_limit_power;10.000000;0.000000;W;1
+124;3;43132;U16;;Remote Control –Grid Adjustment;remote_control_grid_adjustment;1.000000;0.000000;;1
+125;3;43133;I16;;Remote Control – Active Power on System grid connection point;remote_control_active_power_on_system_grid_connection_point;10.000000;0.000000;W;1
+126;3;43134;I16;;Remote Control – Reactive Power on System grid connection point;Q_AC;10.000000;0.000000;var;1
+127;3;43135;U16;;Remote Control – Force Battery Charge/discharge;remote_control_force_battery_chargedischarge;1.000000;0.000000;;1
+128;3;43136;U16;;Remote Control – Force Battery Charge Power;remote_control_force_battery_charge_power;10.000000;0.000000;W;1
+129;3;43137;U16;;Off-Grid Overdischarge SOC;offgrid_overdischarge_soc_1;1.000000;0.000000;%;1
+130;3;43138;U16;;EPS Overdischarge SOC;eps_overdischarge_soc;1.000000;0.000000;%;1
+131;3;43139;U16;;EPS Switching Time;eps_switching_time_1;10.000000;0.000000;ms;1
+132;3;43140;U16;;Meter1 Type and location;meter1_type_and_location_1;1.000000;0.000000;;1
+133;3;43141;U16;;Time-chargeing charge current;timechargeing_charge_current;0.100000;0.000000;A;1
+134;3;43142;U16;;Time-chargeing discharge current;timechargeing_discharge_current;0.100000;0.000000;A;1
+135;3;43143;U16;;Time-chargeing charge start hour;timechargeing_charge_start_hour;1.000000;0.000000;h;1
+136;3;43144;U16;;Time-chargeing charge start minute;timechargeing_charge_start_minute;1.000000;0.000000;min;1
+137;3;43145;U16;;Time-chargeing charge end hour;timechargeing_charge_end_hour;1.000000;0.000000;h;1
+138;3;43146;U16;;Time-chargeing charge end minute;timechargeing_charge_end_minute;1.000000;0.000000;min;1
+139;3;43147;U16;;Time-chargeing;timechargeing;1.000000;0.000000;h;1
+140;3;43148;U16;;Time-chargeing discharge start minute;timechargeing_discharge_start_minute;1.000000;0.000000;min;1
+141;3;43149;U16;;Time-chargeing discharge end hour;timechargeing_discharge_end_hour;1.000000;0.000000;h;1
+142;3;43150;U16;;Time-chargeing discharge end minute;timechargeing_discharge_end_minute;1.000000;0.000000;min;1
+143;3;43153;U16;;Time-chargeing charge start hour 2;timechargeing_charge_start_hour_2;1.000000;0.000000;h;1
+144;3;43154;U16;;Time-chargeing charge start minute 2;timechargeing_charge_start_minute_2;1.000000;0.000000;min;1
+145;3;43155;U16;;Time-chargeing charge end hour 2;timechargeing_charge_end_hour_2;1.000000;0.000000;h;1
+146;3;43156;U16;;Time-chargeing charge end minute 2;timechargeing_charge_end_minute_2;1.000000;0.000000;min;1
+147;3;43157;U16;;Time-chargeing discharge start hour 2;timechargeing_discharge_start_hour_2;1.000000;0.000000;h;1
+148;3;43158;U16;;Time-chargeing discharge start minute 2;timechargeing_discharge_start_minute_2;1.000000;0.000000;min;1
+149;3;43159;U16;;Time-chargeing discharge end hour 2;timechargeing_discharge_end_hour_2;1.000000;0.000000;h;1
+150;3;43160;U16;;Time-chargeing discharge end minute 2;timechargeing_discharge_end_minute_2;1.000000;0.000000;min;1
+151;3;43163;U16;;Time-chargeing charge start hour 3;timechargeing_charge_start_hour_3;1.000000;0.000000;h;1
+152;3;43164;U16;;Time-chargeing charge start minute 3;timechargeing_charge_start_minute_3;1.000000;0.000000;min;1
+153;3;43165;U16;;Time-chargeing charge end hour 3;timechargeing_charge_end_hour_3;1.000000;0.000000;h;1
+154;3;43166;U16;;Time-chargeing charge end minute 3;timechargeing_charge_end_minute_3;1.000000;0.000000;min;1
+155;3;43167;U16;;Time-chargeing discharge start hour 3;timechargeing_discharge_start_hour_3;1.000000;0.000000;h;1
+156;3;43168;U16;;Time-chargeing discharge start minute 3;timechargeing_discharge_start_minute_3;1.000000;0.000000;min;1
+157;3;43169;U16;;Time-chargeing discharge end hour 3;timechargeing_discharge_end_hour_3;1.000000;0.000000;h;1
+158;3;43170;U16;;Time-chargeing discharge end minute 3;timechargeing_discharge_end_minute_3;1.000000;0.000000;min;1
+159;3;43173;U16;;Time-chargeing charge start hour 4;timechargeing_charge_start_hour_4;1.000000;0.000000;h;1
+160;3;43174;U16;;Time-chargeing charge start minute 4;timechargeing_charge_start_minute_4;1.000000;0.000000;min;1
+161;3;43175;U16;;Time-chargeing charge end hour 4;timechargeing_charge_end_hour_4;1.000000;0.000000;h;1
+162;3;43176;U16;;Time-chargeing charge end minute 4;timechargeing_charge_end_minute_4;1.000000;0.000000;min;1
+163;3;43177;U16;;Time-chargeing discharge start hour 4;timechargeing_discharge_start_hour_4;1.000000;0.000000;h;1
+164;3;43178;U16;;Time-chargeing discharge start minute 4;timechargeing_discharge_start_minute_4;1.000000;0.000000;min;1
+165;3;43179;U16;;Time-chargeing discharge end hour 4;timechargeing_discharge_end_hour_4;1.000000;0.000000;h;1
+166;3;43180;U16;;Time-chargeing discharge end minute 4;timechargeing_discharge_end_minute_4;1.000000;0.000000;min;1
+167;3;43183;U16;;Time-chargeing charge start hour 5;timechargeing_charge_start_hour_5;1.000000;0.000000;h;1
+168;3;43184;U16;;Time-chargeing charge start minute 5;timechargeing_charge_start_minute_5;1.000000;0.000000;min;1
+169;3;43185;U16;;Time-chargeing charge end hour 5;timechargeing_charge_end_hour_5;1.000000;0.000000;h;1
+170;3;43186;U16;;Time-chargeing charge end minute 5;timechargeing_charge_end_minute_5;1.000000;0.000000;min;1
+171;3;43187;U16;;Time-chargeing discharge start hour 5;timechargeing_discharge_start_hour_5;1.000000;0.000000;h;1
+172;3;43188;U16;;Time-chargeing discharge start minute 5;timechargeing_discharge_start_minute_5;1.000000;0.000000;min;1
+173;3;43189;U16;;Time-chargeing discharge end hour 5;timechargeing_discharge_end_hour_5;1.000000;0.000000;h;1
+174;3;43190;U16;;Time-chargeing discharge end minute 5;timechargeing_discharge_end_minute_5;1.000000;0.000000;min;1
+175;3;43191;U16;;Power control mode;power_control_mode;1.000000;0.000000;;1
+176;3;43192;U16;;A Phase Rated power Limit percentage;CMD_P_AC_SET_PERCENT;0.010000;0.000000;'% (Actual 2%);1
+177;3;43193;U16;;B Phase Rated power Limit percentage;b_phase_rated_power_limit_percentage;0.010000;0.000000;'% (Actual 2%);1
+178;3;43194;U16;;C Phase Rated power Limit percentage;c_phase_rated_power_limit_percentage;0.010000;0.000000;'% (Actual 2%);1
+179;3;43196;U16;;IV curve starting setting;iv_curve_starting_setting;1.000000;0.000000;;1
+180;3;43197;U16;;IV curve start voltage;iv_curve_start_voltage;1.000000;0.000000;V;1
+181;3;43198;U16;;IV curve interval voltage;iv_curve_interval_voltage;1.000000;0.000000;V;1
+182;3;43199;U16;;Get current IV curve number;get_current_iv_curve_number;1.000000;0.000000;;1
+183;3;43200;U16;;01/06 Working Mode V1Set;v_0106_working_mode_v1set;0.100000;0.000000;V;1
+184;3;43201;U16;;01/06Working Mode V2Set;v_0106working_mode_v2set;0.100000;0.000000;V;1
+185;3;43202;U16;;01/06Working Mode V3Set;v_0106working_mode_v3set;0.100000;0.000000;V;1
+186;3;43203;U16;;01/06Working Mode V4Set;v_0106working_mode_v4set;0.100000;0.000000;V;1
+187;3;43204;U16;;01/06Working Mode P1（P1% Set）;v_0106working_mode_p1p1_set;0.010000;0.000000;%;1
+188;3;43205;U16;;01/06Working Mode P2（P2% Set）;v_0106working_mode_p2p2_set;0.010000;0.000000;%;1
+189;3;43206;U16;;01/06Working Mode P3（P3% Set）;v_0106working_mode_p3p3_set;0.010000;0.000000;%;1
+190;3;43207;U16;;01/06Working Mode P4（P4% Set）;v_0106working_mode_p4p4_set;0.010000;0.000000;%;1
+191;3;43208;U16;;02Working Mode V1Set;v_02working_mode_v1set;0.100000;0.000000;V;1
+192;3;43209;U16;;02Working Mode V2Set;v_02working_mode_v2set;0.100000;0.000000;V;1
+193;3;43210;U16;;02Working Mode V3Set;v_02working_mode_v3set;0.100000;0.000000;V;1
+194;3;43211;U16;;02Working Mode V4Set;v_02working_mode_v4set;0.100000;0.000000;V;1
+195;3;43212;U16;;02Working Mode LeadingQ （MaxLeadingVar% ）;v_02working_mode_leadingq_maxleadingvar;0.010000;0.000000;%;1
+196;3;43213;I16;;02Working Mode LaggingQ （MaxLaggingVar% ）;v_02working_mode_laggingq_maxlaggingvar;0.010000;0.000000;%;1
+197;3;43214;U16;;02 Working Mode Plock-in;v_02_working_mode_plockin;1.000000;0.000000;%;1
+198;3;43215;U16;;02 Working Mode Plock-out;v_02_working_mode_plockout;1.000000;0.000000;%;1
+199;3;43216;U16;;02Working Mode K Parameter;v_02working_mode_k_parameter;0.010000;0.000000;;1
+200;3;43217;U16;;02/03/04/05Working mode Q response 3Tau;v_02030405working_mode_q_response_3tau;0.010000;0.000000;s;1
+201;3;43218;U16;;05Working Mode B Power（Pb% Set）;v_05working_mode_b_powerpb_set;0.010000;0.000000;%;1
+202;3;43219;U16;;05Working Mode C Power（Pc% Set）;v_05working_mode_c_powerpc_set;0.010000;0.000000;%;1
+203;3;43220;I16;;05Working Mode C PF（PFcSet）;v_05working_mode_c_pfpfcset;0.001000;0.000000;;1
+204;3;43221;U16;;Standard Mode control switch;standard_mode_control_switch;1.000000;0.000000;;1
+205;3;43222;U16;;Power ramp rate limit Wgra;power_ramp_rate_limit_wgra;0.010000;0.000000;%;1
+206;3;43223;U16;;EN50549 Fault Trip Restart P_Ramp Rate;en50549_fault_trip_restart_p_ramp_rate;0.100000;0.000000;%;1
+207;3;43224;U16;;EN50549 Startup P_Ramp Rate;en50549_startup_p_ramp_rate;0.100000;0.000000;%;1
+208;3;43225;U16;;Working mode reset;working_mode_reset;1.000000;0.000000;;1
+209;3;43226;U16;;Frequency derating mode;FREQ;1.000000;0.000000;;1
+210;3;43227;U16;;Frequency Derating Parameter 1;frequency_derating_parameter_1;0.010000;0.000000;Hz;1
+211;3;43228;U16;;Frequency Derating Parameter 2;frequency_derating_parameter_2;0.010000;0.000000;Hz;1
+212;3;43229;U16;;Frequency Derating Parameter 3;frequency_derating_parameter_3;0.010000;0.000000;Hz;1
+213;3;43230;U16;;Frequency Derating Parameter 4;frequency_derating_parameter_4;1.000000;0.000000;s;1
+214;3;43231;U16;;Frequency Derating Parameter 5;frequency_derating_parameter_5;0.010000;0.000000;%;1
+215;3;43232;U16;;Frequency Derating Parameter 6;frequency_derating_parameter_6;0.010000;0.000000;s;1
+216;3;43233;U16;;Underfrequency ramping up start frequency point;underfrequency_ramping_up_start_frequency_point;0.010000;0.000000;Hz;1
+217;3;43234;U16;;Underfrequency ramping up slope;underfrequency_ramping_up_slope;0.010000;0.000000;%;1
+218;3;43235;I16;;Grid Voltage;grid_voltage;0.100000;0.000000;V;1
+219;3;43236;I16;;Grid Voltage compensation Vgrid-B-Zero;grid_voltage_compensation_vgridbzero;0.100000;0.000000;V;1
+220;3;43237;I16;;Grid Voltage compensation Vgrid-C-Zero;grid_voltage_compensation_vgridczero;0.100000;0.000000;V;1
+221;3;43238;I16;;Grid current sampling middle point compensation Igrid-A-Zero;grid_current_sampling_middle_point_compensation_igridazero;1.000000;0.000000;;1
+222;3;43239;I16;;Grid current sampling middle point compensation Igrid-B-Zero;grid_current_sampling_middle_point_compensation_igridbzero;1.000000;0.000000;;1
+223;3;43240;I16;;Grid current sampling middle point compensation Igrid-C-Zero;grid_current_sampling_middle_point_compensation_igridczero;1.000000;0.000000;;1
+224;3;43241;U16;;Grid feedforward parameter VFB-Adj-Scale;grid_feedforward_parameter_vfbadjscale;1.000000;0.000000;;1
+225;3;43245;U16;;Leakage current Protection ILeakLim;leakage_current_protection_ileaklim;1.000000;0.000000;mA;1
+226;3;43246;U16;;PV iso protection RisoLim;pv_iso_protection_risolim;1.000000;0.000000;K;1
+227;3;43247;U16;;LVRT Setting;lvrt_setting;1.000000;0.000000;;1
+228;3;43248;U16;;Const Voltage Mode;const_voltage_mode;0.100000;0.000000;V;1
+229;3;43249;U16;;Special Settings;special_settings;1.000000;0.000000;;1
+230;3;43250;U32;;Datalogger SN;SERIAL;1.000000;0.000000;;1
+231;3;43255;U32;;Datalogger IP Address;datalogger_ip_address;1.000000;0.000000;;1
+232;3;43257;U16;;Datalogger signal;datalogger_signal;1.000000;0.000000;;1
+233;3;43258;U16;;Datalogger status word 1;STATE;1.000000;0.000000;;1
+234;3;43284;U16;;Special function control word 02;special_function_control_word_02;1.000000;0.000000;;1
+235;3;43285;U16;;AC Coupling turns on SOC;ac_coupling_turns_on_soc;1.000000;0.000000;%;1
+236;3;43286;U16;;AC Coupling turns on Volt;ac_coupling_turns_on_volt;0.100000;0.000000;V;1
+237;3;43287;U16;;AC Coupling startup frequency;ac_coupling_startup_frequency;0.010000;0.000000;Hz;1
+238;3;43288;U16;;Default EPM backflow power value;default_epm_backflow_power_value;100.000000;0.000000;W;1
+239;3;43289;U16;;Default backflow power value execution switch;default_backflow_power_value_execution_switch;1.000000;0.000000;;1
+240;3;43290;U16;;Standard Special Functin code;standard_special_functin_code;1.000000;0.000000;;1
+241;3;43300;U16;;G100-2022 Standard Public Grid Side Apparent Current Output Limit Settings;g1002022_standard_public_grid_side_apparent_current_output_limit_settings;0.010000;0.000000;A;1
+242;3;43301;U16;;Internal fan self-check function ON/OFF;internal_fan_selfcheck_function_onoff;1.000000;0.000000;;1
+243;3;43302;U16;;Special function control word;special_function_control_word;1.000000;0.000000;;1
+244;3;43303;U16;;FCAS Droop Switch;fcas_droop_switch;1.000000;0.000000;;1
+245;3;43304;U16;;LSB Parameter;lsb_parameter;0.010000;0.000000;Hz;1
+246;3;43305;U16;;HSB Parameter;hsb_parameter;0.010000;0.000000;Hz;1
+247;3;43306;U16;;LDB Parameter;ldb_parameter;0.010000;0.000000;Hz;1
+248;3;43307;U16;;HDB Parameter;hdb_parameter;0.010000;0.000000;Hz;1
+249;3;43308;U16;;Pcharge;pcharge;10.000000;0.000000;W;1
+250;3;43309;U16;;Pdischarge;pdischarge;10.000000;0.000000;W;1
+251;3;43310;U16;;FCAS Frequency adjust mode;fcas_frequency_adjust_mode;1.000000;0.000000;;1
+252;3;43312;U16;;Clear grid backup overload alarm;clear_grid_backup_overload_alarm;1.000000;0.000000;;1
+253;3;43314;U16;;HMI Alarm Led Disable Setting;hmi_alarm_led_disable_setting;1.000000;0.000000;;1
+254;3;43321;U16;;Factory Open Loop Test Mode Enable;factory_open_loop_test_mode_enable;1.000000;0.000000;;1
+255;3;43322;U16;;One Click Reset Enable Command;one_click_reset_enable_command;1.000000;0.000000;;1
+256;3;43323;U16;;One Click Reset Operating Command;one_click_reset_operating_command;1.000000;0.000000;;1
+257;3;43324;U16;;One Click Charge Enable Command;one_click_charge_enable_command;1.000000;0.000000;;1
+258;3;43325;U16;;One Click Charget Operating Command;one_click_charget_operating_command;1.000000;0.000000;;1
+259;3;43326;I16;;Total Backflow Current Setting;I_AC;0.100000;0.000000;A;1
+260;3;43327;I16;;Phase A Backflow Current Setting;I_AC_1;0.100000;0.000000;A;1
+261;3;43328;I16;;Phase B Backflow Current Setting;I_AC_2;0.100000;0.000000;A;1
+262;3;43329;I16;;Phase C Backflow Current Setting;I_AC_3;0.100000;0.000000;A;1
+263;3;43330;U16;;VRT Enable Switch;vrt_enable_switch;1.000000;0.000000;;1
+264;3;43331;U16;;Discharge SOC;discharge_soc;1.000000;0.000000;%;1
+265;3;43332;U16;;Discharge Voltage (Lead-acid);discharge_voltage_leadacid;0.100000;0.000000;V;1
+266;3;43333;U16;;Lead-acid Equalizing Enable/disable;leadacid_equalizing_enabledisable;1.000000;0.000000;;1
+267;3;43334;U16;;Lead-acid Equalizing Voltage;leadacid_equalizing_voltage;0.100000;0.000000;V;1
+268;3;43335;U16;;Lead-acid Equalizing Time;leadacid_equalizing_time;1.000000;0.000000;min;1
+269;3;43336;U16;;Lead-acid Equalizing Overtime;leadacid_equalizing_overtime;1.000000;0.000000;min;1
+270;3;43337;U16;;Lead-acid Equalizing Interval;leadacid_equalizing_interval;1.000000;0.000000;day;1
+271;3;43338;U16;;Lead-acid Equalizing Activate immediately;leadacid_equalizing_activate_immediately;1.000000;0.000000;;1
+272;3;43339;U16;;Lead-acid Floating charge current limit value;leadacid_floating_charge_current_limit_value;0.100000;0.000000;A;1
+273;3;43340;U16;;Generator Set Enable Switch;generator_set_enable_switch;1.000000;0.000000;;1
+274;3;43341;U16;;AC input type;ac_input_type;1.000000;0.000000;;1
+275;3;43342;U16;;Max grid charging current;max_grid_charging_current;0.100000;0.000000;A;1
+276;3;43344;U16;;Generator charge Lithium Battery start up SOC;SOC;0.010000;0.000000;;1
+277;3;43345;U16;;Generator charge Lithium battery stop SOC;generator_charge_lithium_battery_stop_soc;0.010000;0.000000;;1
+278;3;43346;U16;;Generator charge lead acid battery startup voltage;generator_charge_lead_acid_battery_startup_voltage;0.100000;0.000000;V;1
+279;3;43347;U16;;Generator charge lead acid battery stop voltage;generator_charge_lead_acid_battery_stop_voltage;0.100000;0.000000;V;1
+280;3;43348;U16;;Battery Wake Up Voltage Setting;battery_wake_up_voltage_setting;0.100000;0.000000;V;1
+281;3;43349;U16;;Battery Wake Up Time Setting;battery_wake_up_time_setting;1.000000;0.000000;s;1
+282;3;43350;U16;;Reset DSP;reset_dsp;1.000000;0.000000;;1
+283;3;43351;U16;;Buzzer switch;buzzer_switch;1.000000;0.000000;;1
+284;3;43352;U16;;Battery cable resistance;battery_cable_resistance;1.000000;0.000000;mΩ;1
+285;3;43353;U16;;With grid, PV supports loads;with_grid_pv_supports_loads;1.000000;0.000000;;1
+286;3;43354;U16;;No Battery, PV supports loads;no_battery_pv_supports_loads;1.000000;0.000000;;1
+287;3;43355;U16;;Overload Backup Enable;overload_backup_enable;1.000000;0.000000;;1
+288;3;43356;U16;;Output priority;output_priority;1.000000;0.000000;;1
+289;3;43357;U16;;Charging priority;charging_priority;1.000000;0.000000;;1
+290;3;43358;U16;;Island function selection settings;island_function_selection_settings;1.000000;0.000000;;1
+291;3;43361;U16;;MPPT Scanning Interval;mppt_scanning_interval;1.000000;0.000000;s;1
+292;3;43362;U16;;CT transformation ratio;ct_transformation_ratio;1.000000;0.000000;;1
+293;3;43363;U16;;Forced start of generator;forced_start_of_generator;1.000000;0.000000;;1
+294;3;43364;U16;;Rated input power of generator;rated_input_power_of_generator;0.100000;0.000000;kW;1
+295;3;43365;U16;;Generator setting switch;generator_setting_switch;1.000000;0.000000;;1
+296;3;43366;U16;;Forced stop of generator;forced_stop_of_generator;1.000000;0.000000;;1
+297;3;43367;U16;;Maximum allowable percentage of generator;maximum_allowable_percentage_of_generator;0.010000;0.000000;;1
+298;3;43368;U16;;Generator target power;generator_target_power;0.100000;0.000000;kW;1
+299;3;43369;U16;;Generator charging power;generator_charging_power;0.100000;0.000000;kW;1
+300;3;43370;I16;;Parallel Operation Total Backflow Power Setting;parallel_operation_total_backflow_power_setting;100.000000;0.000000;W;1
+301;3;43371;I16;;Parallel Operation Phase A Backflow Power Setting;parallel_operation_phase_a_backflow_power_setting;100.000000;0.000000;W;1
+302;3;43372;I16;;Parallel Operation Phase B Backflow Power Setting;parallel_operation_phase_b_backflow_power_setting;100.000000;0.000000;W;1
+303;3;43373;I16;;Parallel Operation Phase C Backflow Power Setting;parallel_operation_phase_c_backflow_power_setting;100.000000;0.000000;W;1
+304;3;43374;U16;;Function setting enable switch;function_setting_enable_switch;1.000000;0.000000;;1
+305;3;43375;U16;;Dry contact function selection;dry_contact_function_selection;1.000000;0.000000;;1
+306;3;43376;U16;;Automatic battery wake-up duration setting;automatic_battery_wakeup_duration_setting;1.000000;0.000000;;1
+307;3;43377;U16;;Upgrade Type Selection;upgrade_type_selection;1.000000;0.000000;;1
+308;3;43378;U16;;Single function operation;single_function_operation;1.000000;0.000000;;1
+309;3;43380;U16;;Parallel Physical Address ID;parallel_physical_address_id;1.000000;0.000000;;1
+310;3;43381;U16;;Master Create Method;master_create_method;1.000000;0.000000;;1
+311;3;43382;U16;;Manual Set Master/Slave;manual_set_masterslave;1.000000;0.000000;;1
+312;3;43383;U16;;Critical Load capacity connected on this phase (where this inverter is on);critical_load_capacity_connected_on_this_phase_where_this_inverter_is_on;0.100000;0.000000;kVA;1
+313;3;43384;U16;;Inverter Connected Phase Setting;inverter_connected_phase_setting;1.000000;0.000000;;1
+314;3;43385;U16;;Battery Connected Mode Setting;battery_connected_mode_setting;1.000000;0.000000;;1
+315;3;43386;U16;;Parallel parameter synchronization request;parallel_parameter_synchronization_request;1.000000;0.000000;;1
+316;3;43387;U16;;Parallel operation - Rated capacity of connected batteries;parallel_operation_rated_capacity_of_connected_batteries;0.100000;0.000000;kWh;1
+317;3;43388;U16;;Parallel operation – Number of inverters connected;parallel_operation_number_of_inverters_connected;1.000000;0.000000;;1
+318;3;43389;U16;;Parallel communication master slave settings;parallel_communication_master_slave_settings;1.000000;0.000000;;1
+319;3;43390;U16;;Parallel synchronization lock;parallel_synchronization_lock;1.000000;0.000000;;1
+320;3;43391;U16;;Single machine/parallel machine settings;single_machineparallel_machine_settings;1.000000;0.000000;;1
+321;3;43392;U16;;Power limit setting for battery strong charging in parallel systems;power_limit_setting_for_battery_strong_charging_in_parallel_systems;10.000000;0.000000;W;1
+322;3;43393;U16;;Charging power of parallel system generator;charging_power_of_parallel_system_generator;0.100000;0.000000;kW;1
+323;3;43394;U16;;Grid charge power limit for battery reserve function;grid_charge_power_limit_for_battery_reserve_function;10.000000;0.000000;W;1
+324;3;43398;U16;;IV curve 128 point scan request flag bits;iv_curve_128_point_scan_request_flag_bits;1.000000;0.000000;;1
+325;3;43399;U16;;Serial number of 128 point data sets of IV curve;serial_number_of_128_point_data_sets_of_iv_curve;1.000000;0.000000;;1
+326;3;43400;U16;;P and Q control OFF Command;p_and_q_control_off_command;1.000000;0.000000;;1
+327;3;43401;U16;;DRM3 Mode Q Percent Set;drm3_mode_q_percent_set;0.010000;0.000000;%;1
+328;3;43402;I16;;DRM7 Mode Q Percent Set;drm7_mode_q_percent_set;0.010000;0.000000;%;1
+329;3;43403;U16;;Volt-watt 01 Mode P response Time P3Tau;voltwatt_01_mode_p_response_time_p3tau;0.010000;0.000000;s;1
+330;3;43404;U16;;Power reduce Slop Limit (Wgra-);power_reduce_slop_limit_wgra;0.010000;0.000000;%;1
+331;3;43405;U16;;Battery Psmax Percent Set;battery_psmax_percent_set;0.010000;0.000000;%;1
+332;3;43406;I16;;Standard working mode: Reactive power percentage corresponding to V2 in 0x02 mode;standard_working_mode_reactive_power_percentage_corresponding_to_v2_in_0x02_mode;0.010000;0.000000;%;1
+333;3;43407;I16;;Standard working mode: Reactive power percentage corresponding to V3 in 0x02 mode;standard_working_mode_reactive_power_percentage_corresponding_to_v3_in_0x02_mode;0.010000;0.000000;%;1
+334;3;43408;U16;;Qdroop of Volt-var under Spanish NTS631 standard;qdroop_of_voltvar_under_spanish_nts631_standard;0.010000;0.000000;%;1
+335;3;43409;I16;;0C Working Mode Grid Export P/Q 1 Reactive power %;v_0c_working_mode_grid_export_pq_1_reactive_power;0.010000;0.000000;%;1
+336;3;43410;I16;;0C Working Mode Grid Export P/Q 2 Reactive power %;v_0c_working_mode_grid_export_pq_2_reactive_power;0.010000;0.000000;%;1
+337;3;43411;I16;;0C Working Mode Grid Export P/Q 3 Reactive power %;v_0c_working_mode_grid_export_pq_3_reactive_power;0.010000;0.000000;%;1
+338;3;43412;I16;;0C Working Mode Grid Import P/Q 1 Reactive power %;v_0c_working_mode_grid_import_pq_1_reactive_power;0.010000;0.000000;%;1
+339;3;43413;I16;;0C Working Mode Grid Import P/Q 2 Reactive power %;v_0c_working_mode_grid_import_pq_2_reactive_power;0.010000;0.000000;%;1
+340;3;43414;I16;;0C Working Mode Grid Import P/Q 3 Reactive power %;v_0c_working_mode_grid_import_pq_3_reactive_power;0.010000;0.000000;%;1
+341;3;43415;U16;;Standard working mode: Response time of Volt-Var under IEEE1547-2018 (UL240-A2 and;standard_working_mode_response_time_of_voltvar_under_ieee15472018_ul240a2_and;0.100000;0.000000;s;1
+342;3;43416;I16;;0C Working Mode Grid Export P/Q 4 Reactive power %;v_0c_working_mode_grid_export_pq_4_reactive_power;0.010000;0.000000;%;1
+343;3;43417;I16;;0C Working Mode Grid Export P/Q 5 Reactive power %;v_0c_working_mode_grid_export_pq_5_reactive_power;0.010000;0.000000;%;1
+344;3;43418;U16;;0C Working Mode Grid Export P/Q 1 Active power %;v_0c_working_mode_grid_export_pq_1_active_power;0.010000;0.000000;%;1
+345;3;43419;U16;;0C Working Mode Grid Export P/Q 2 Active power %;v_0c_working_mode_grid_export_pq_2_active_power;0.010000;0.000000;%;1
+346;3;43420;U16;;0C Working Mode Grid Export P/Q 3 Active power %;v_0c_working_mode_grid_export_pq_3_active_power;0.010000;0.000000;%;1
+347;3;43421;U16;;0C Working Mode Grid Export P/Q 4 Active power %;v_0c_working_mode_grid_export_pq_4_active_power;0.010000;0.000000;%;1
+348;3;43422;U16;;0C Working Mode Grid Export P/Q 5 Active power %;v_0c_working_mode_grid_export_pq_5_active_power;0.010000;0.000000;%;1
+349;3;43423;U16;;Standard working mode: Reference voltage Vref in 0x02 Volt-Var mode;standard_working_mode_reference_voltage_vref_in_0x02_voltvar_mode;0.100000;0.000000;V;1
+350;3;43424;U16;;Power Control Slope;power_control_slope;0.010000;0.000000;'%/mi n;1
+351;3;43425;U16;;Remote Active Power Limit Percentage;remote_active_power_limit_percentage;0.010000;0.000000;%;1
+352;3;43426;U16;;Power Control Command Word;power_control_command_word;1.000000;0.000000;;1
+353;3;43427;U16;;UN-G-V 03;ungv_03;0.100000;0.000000;V;1
+354;3;43428;U16;;UN-G-V 03-T;ungv_03t;10.000000;0.000000;ms;1
+355;3;43429;U16;;Slope of change in power surge（Wnor）;slope_of_change_in_power_surgewnor;0.010000;0.000000;'%/sec ond;1
+356;3;43430;U16;;Change slope of connection and reconnection （Wcon）;change_slope_of_connection_and_reconnection_wcon;0.010000;0.000000;'%/sec ond;1
+357;3;43431;U16;;Power up control slope;power_up_control_slope;0.010000;0.000000;'%/mi n;1
+358;3;43432;U16;;Power down control slope;power_down_control_slope;0.010000;0.000000;'%/mi n;1
+359;3;43433;I16;;Standard operating mode: D-point power factor (PFdSet) setting in 05 mode;standard_operating_mode_dpoint_power_factor_pfdset_setting_in_05_mode;0.001000;0.000000;;1
+360;3;43434;U16;;Standard operating mode: 05 mode P-PF and Dubai standard or Italian CEI 0-21 Standard enable(lock in) Grid Voltage (Vset;standard_operating_mode_05_mode_ppf_and_dubai_standard_or_italian_cei_021_standard_enablelock_in_grid_voltage_vset;0.100000;0.000000;V;1
+361;3;43435;U16;;Standard operating mode: 05 mode P-PF and Dubai standard or Italian CEI 0-21 Standard disable(lockout) Grid Voltage (Vse;standard_operating_mode_05_mode_ppf_and_dubai_standard_or_italian_cei_021_standard_disablelockout_grid_voltage_vse;0.100000;0.000000;V;1
+362;3;43436;U16;;Active or reactive priority control settings;active_or_reactive_priority_control_settings;1.000000;0.000000;;1
+363;3;43437;U16;;ROCOF Protection Threshold;rocof_protection_threshold;0.001000;0.000000;Hz/s;1
+364;3;43438;U16;;ROCOF Protection Time;rocof_protection_time;1.000000;0.000000;ms;1
+365;3;43439;U16;;Standard working mode: Point A power percentage Pa%Set in 05 mode P-PF;standard_working_mode_point_a_power_percentage_paset_in_05_mode_ppf;0.010000;0.000000;%;1
+366;3;43440;U16;;Standard working mode: D point power percentage setting Pd%Set in 05 mode P-PF;standard_working_mode_d_point_power_percentage_setting_pdset_in_05_mode_ppf;0.010000;0.000000;%;1
+367;3;43441;U16;;Standard working mode: Point A power factor setting PFaSet in 05 mode;standard_working_mode_point_a_power_factor_setting_pfaset_in_05_mode;0.001000;0.000000;;1
+368;3;43442;U16;;Standard working mode: Point B power factor setting PFbSET in 05 mode;standard_working_mode_point_b_power_factor_setting_pfbset_in_05_mode;0.001000;0.000000;;1
+369;3;43443;U16;;Static voltage percentage lower limit for voltage ride-through;static_voltage_percentage_lower_limit_for_voltage_ridethrough;0.010000;0.000000;%;1
+370;3;43444;U16;;static voltage percentage upper limit for voltage ride-through;static_voltage_percentage_upper_limit_for_voltage_ridethrough;0.010000;0.000000;%;1
+371;3;43445;U16;;Overfrequency load shedding power lower limit limit value Droop Pmin;overfrequency_load_shedding_power_lower_limit_limit_value_droop_pmin;0.010000;0.000000;%;1
+372;3;43481;U16;;Over-discharge hysteresis SOC;overdischarge_hysteresis_soc;1.000000;0.000000;%;1
+373;3;43482;U16;;Battery healing SOC;battery_healing_soc;0.010000;0.000000;;1
+374;3;43483;U16;;Hybrid function control word;hybrid_function_control_word;1.000000;0.000000;;1
+375;3;43484;U16;;AC Coupling stop SOC;ac_coupling_stop_soc;0.010000;0.000000;;1
+376;3;43485;U16;;AC Coupling stop voltage;ac_coupling_stop_voltage;0.100000;0.000000;V;1
+377;3;43486;U16;;AC Coupling Max Fre;ac_coupling_max_fre;0.010000;0.000000;Hz;1
+378;3;43487;U16;;Peak SOC;peak_soc;0.010000;0.000000;;1
+379;3;43488;U16;;Peak-shaving max usable grid power;peakshaving_max_usable_grid_power;100.000000;0.000000;W;1
+380;3;43493;U16;;Time-chargeing charge start hour 6;timechargeing_charge_start_hour_6;1.000000;0.000000;h;1
+381;3;43494;U16;;Time-chargeing charge start minute 6;timechargeing_charge_start_minute_6;1.000000;0.000000;min;1
+382;3;43495;U16;;Time-chargeing charge end hour 6;timechargeing_charge_end_hour_6;1.000000;0.000000;h;1
+383;3;43496;U16;;Time-chargeing charge end minute 6;timechargeing_charge_end_minute_6;1.000000;0.000000;min;1
+384;3;43497;U16;;Time-chargeing discharge start hour 6;timechargeing_discharge_start_hour_6;1.000000;0.000000;h;1
+385;3;43498;U16;;Time-chargeing discharge start minute 6;timechargeing_discharge_start_minute_6;1.000000;0.000000;min;1
+386;3;43499;U16;;Time-chargeing discharge end hour 6;timechargeing_discharge_end_hour_6;1.000000;0.000000;h;1
+387;3;43500;U16;;Time-chargeing discharge end minute 6;timechargeing_discharge_end_minute_6;1.000000;0.000000;min;1
+388;3;43501;U16;;The way of historical energy query;the_way_of_historical_energy_query;1.000000;0.000000;;1
+389;3;43502;U16;;Year/month of historical energy query;yearmonth_of_historical_energy_query;1.000000;0.000000;;1
+390;3;43503;U16;;Data Types of Historical Energy Query;data_types_of_historical_energy_query;1.000000;0.000000;;1
+391;3;43506;U16;;Query method of fault/warning record;query_method_of_faultwarning_record;1.000000;0.000000;;1
+392;3;43507;U16;;The query sequence number of the fault/alarm record;the_query_sequence_number_of_the_faultalarm_record;1.000000;0.000000;;1
+393;3;43600;U16;;Bluetooth connection status;bluetooth_connection_status;1.000000;0.000000;;1
+394;3;43601;U16;;Ethernet connection status;ethernet_connection_status;1.000000;0.000000;;1
+395;3;43602;U16;;WIFI connection status;wifi_connection_status;1.000000;0.000000;;1
+396;3;43603;U16;;WIFI signal strength;wifi_signal_strength;1.000000;0.000000;%;1
+397;3;43604;U16;;Default work mode Indicator work mode;default_work_mode_indicator_work_mode;1.000000;0.000000;;1
+398;3;43605;U16;;Indicator off delay time set;indicator_off_delay_time_set;1.000000;0.000000;s;1
+399;3;43606;U16;;Alarm indicator enable set;alarm_indicator_enable_set;1.000000;0.000000;;1
+400;3;43607;U16;;Alarm indicator time set;alarm_indicator_time_set;1.000000;0.000000;min;1
+401;3;43608;U16;;Dry contact;dry_contact;1.000000;0.000000;;1
+402;3;43609;U16;;Indicator board switch set;indicator_board_switch_set;1.000000;0.000000;;1
+403;3;43620;U16;;Password Level;password_level;1.000000;0.000000;;1
+404;3;43621;U16;;1st and 2nd digit;v_1st_and_2nd_digit;1.000000;0.000000;;1
+405;3;43622;U16;;3rd and 4th digit password;v_3rd_and_4th_digit_password;1.000000;0.000000;;1
+406;3;43623;U16;;5th and 6th digit password;v_5th_and_6th_digit_password;1.000000;0.000000;;1
+407;3;43624;U16;;AFCI detection enable switch;afci_detection_enable_switch;1.000000;0.000000;;1
+408;3;43630;U16;;LG high-voltage battery parallel switch;lg_highvoltage_battery_parallel_switch;1.000000;0.000000;;1
+409;3;43631;U16;;LG High Voltage Battery Deadband Lower Limit;lg_high_voltage_battery_deadband_lower_limit;0.100000;0.000000;V;1
+410;3;43632;U16;;LG High Voltage Battery Deadband Upper Limit;lg_high_voltage_battery_deadband_upper_limit;0.100000;0.000000;V;1
+411;3;43633;U16;;LG high-voltage battery charging slope;lg_highvoltage_battery_charging_slope;1.000000;0.000000;W/V;1
+412;3;43634;U16;;Maximum charging voltage of LG high-voltage battery;maximum_charging_voltage_of_lg_highvoltage_battery;0.100000;0.000000;V;1
+413;3;43635;U16;;Discharge slope of LG high-voltage battery;discharge_slope_of_lg_highvoltage_battery;1.000000;0.000000;W/V;1
+414;3;43636;U16;;Maximum discharge voltage of LG high-voltage battery;maximum_discharge_voltage_of_lg_highvoltage_battery;0.100000;0.000000;V;1
+415;3;43637;U16;;LG high-voltage battery charging limit power;lg_highvoltage_battery_charging_limit_power;1.000000;0.000000;W;1
+416;3;43638;U16;;LG high-voltage;lg_highvoltage;1.000000;0.000000;W;1
+417;3;43639;U16;;LG high-voltage battery communication failure timeout;lg_highvoltage_battery_communication_failure_timeout;0.500000;0.000000;min;1
+418;3;43640;U32;;LG high-voltage battery sleep retention time;lg_highvoltage_battery_sleep_retention_time;1.000000;0.000000;s;1
+419;3;43642;U16;;LG high-voltage battery black start enable;lg_highvoltage_battery_black_start_enable;1.000000;0.000000;;1
+420;3;43643;U16;;LG high-voltage battery black start initialization time;lg_highvoltage_battery_black_start_initialization_time;1.000000;0.000000;s;1
+421;3;43650;U16;;Backup voltage droop min voltage set;backup_voltage_droop_min_voltage_set;0.100000;0.000000;V;1
+422;3;43652;U16;;POE Enable Setting;poe_enable_setting;1.000000;0.000000;;1
+423;3;43653;U32;;POE IP Address;poe_ip_address;1.000000;0.000000;;1
+424;3;43655;U32;;POE Subnet mask;poe_subnet_mask;1.000000;0.000000;;1
+425;3;43657;U32;;POE gateway;poe_gateway;1.000000;0.000000;;1
+426;3;43659;U32;;DNS server address;dns_server_address;1.000000;0.000000;;1
+427;3;43661;U32;;Backup DNS server address;backup_dns_server_address;1.000000;0.000000;;1
+428;3;43663;U32;;Port number;port_number;1.000000;0.000000;;1
+429;3;43665;U16;;Solis Hub Control Switch;solis_hub_control_switch;1.000000;0.000000;;1
+430;3;43666;U16;;Smart load function switch;smart_load_function_switch;1.000000;0.000000;;1
+431;3;43667;U16;;Smart load starts PV power;smart_load_starts_pv_power;10.000000;0.000000;W;1
+432;3;43668;U16;;Smart load starting battery SOC;smart_load_starting_battery_soc;1.000000;0.000000;%;1
+433;3;43669;U16;;Smart load shuts down battery SOC;smart_load_shuts_down_battery_soc;1.000000;0.000000;%;1
+434;3;43670;U16;;Smart load starting battery voltage;smart_load_starting_battery_voltage;0.100000;0.000000;V;1
+435;3;43671;U16;;Smart load shuts down battery voltage;smart_load_shuts_down_battery_voltage;0.100000;0.000000;V;1
+436;3;43672;U16;;Generator port load shutdown SOC;generator_port_load_shutdown_soc;1.000000;0.000000;%;1
+437;3;43673;U16;;Generator port load start SOC;generator_port_load_start_soc;1.000000;0.000000;%;1
+438;3;43674;U16;;Generator port load shutdown battery voltage;generator_port_load_shutdown_battery_voltage;0.100000;0.000000;V;1
+439;3;43675;U16;;Generator port load starting battery voltage;generator_port_load_starting_battery_voltage;0.100000;0.000000;V;1
+440;3;43680;U32;;Calibrate the total battery charge energy;calibrate_the_total_battery_charge_energy;1.000000;0.000000;kWh;1
+441;3;43682;U32;;Calibrate the total battery discharge energy;calibrate_the_total_battery_discharge_energy;1.000000;0.000000;kWh;1
+442;3;43684;U32;;Calibrate the total load consumption;calibrate_the_total_load_consumption;1.000000;0.000000;kWh;1
+443;3;43700;U16;;Over feed in power under digital control signal;over_feed_in_power_under_digital_control_signal;10.000000;0.000000;W;1
+444;3;43701;U16;;Minimum delay time for digital control signals;minimum_delay_time_for_digital_control_signals;1.000000;0.000000;;1
+445;3;43702;U16;;Maximum set feeder power at analog control signals;maximum_set_feeder_power_at_analog_control_signals;1.000000;0.000000;;1
+446;3;43703;U16;;Minimum set feeder power for analog control signals;minimum_set_feeder_power_for_analog_control_signals;1.000000;0.000000;;1
+447;3;43704;U16;;Minimum delay time at analog control signals;minimum_delay_time_at_analog_control_signals;1.000000;0.000000;;1
+448;3;43705;U16;;EPS function;eps_function;1.000000;0.000000;;1
+449;3;43706;U16;;Solis Hub connection setting;solis_hub_connection_setting;1.000000;0.000000;;1
+450;3;43707;U16;;Time of Use V2 switch;time_of_use_v2_switch;1.000000;0.000000;;1
+451;3;43708;U16;;Grid connection Time of Use charge period 1 cut -off SOC;grid_connection_time_of_use_charge_period_1_cut_off_soc;1.000000;0.000000;%;1
+452;3;43709;U16;;Grid connection Time of Use charge period 1 battery current;grid_connection_time_of_use_charge_period_1_battery_current;0.100000;0.000000;A;1
+453;3;43710;U16;;Grid connection Time of Use charge period 1 cut-off voltage;grid_connection_time_of_use_charge_period_1_cutoff_voltage;0.100000;0.000000;V;1
+454;3;43711;U16;;Grid connection Time of Use charge period 1 – Start Hour;grid_connection_time_of_use_charge_period_1_start_hour;1.000000;0.000000;h;1
+455;3;43712;U16;;Grid connection Time of Use charge period 1 – Start Min;grid_connection_time_of_use_charge_period_1_start_min;1.000000;0.000000;min;1
+456;3;43713;U16;;Grid connection Time of Use charge period 1 – End Hour;grid_connection_time_of_use_charge_period_1_end_hour;1.000000;0.000000;h;1
+457;3;43714;U16;;Grid connection Time of Use charge period 1 – End Min;grid_connection_time_of_use_charge_period_1_end_min;1.000000;0.000000;min;1
+458;3;43715;U16;;Grid connection Time of Use charge period 2 cut -off;grid_connection_time_of_use_charge_period_2_cut_off;1.000000;0.000000;%;1
+459;3;43716;U16;;Grid connection Time of Use charge period 2 battery current;grid_connection_time_of_use_charge_period_2_battery_current;0.100000;0.000000;A;1
+460;3;43717;U16;;Grid connection Time of Use charge period 2 cut-off voltage;grid_connection_time_of_use_charge_period_2_cutoff_voltage;0.100000;0.000000;V;1
+461;3;43718;U16;;Grid connection Time of Use charge period 2 – Start Hour;grid_connection_time_of_use_charge_period_2_start_hour;1.000000;0.000000;h;1
+462;3;43719;U16;;Grid connection Time of Use charge period 2 – Start Min;grid_connection_time_of_use_charge_period_2_start_min;1.000000;0.000000;min;1
+463;3;43720;U16;;Grid connection Time of Use charge period 2 – End Hour;grid_connection_time_of_use_charge_period_2_end_hour;1.000000;0.000000;h;1
+464;3;43721;U16;;Grid connection Time of Use charge period 2 – End Min;grid_connection_time_of_use_charge_period_2_end_min;1.000000;0.000000;min;1
+465;3;43722;U16;;Grid connection Time of Use charge period 3 cut -off SOC;grid_connection_time_of_use_charge_period_3_cut_off_soc;1.000000;0.000000;%;1
+466;3;43723;U16;;Grid connection Time of Use charge period 3 battery current;grid_connection_time_of_use_charge_period_3_battery_current;0.100000;0.000000;A;1
+467;3;43724;U16;;Grid connection Time of Use charge period 3 cut-off voltage;grid_connection_time_of_use_charge_period_3_cutoff_voltage;0.100000;0.000000;V;1
+468;3;43725;U16;;Grid connection Time of Use charge period 3– Start Hour;grid_connection_time_of_use_charge_period_3_start_hour;1.000000;0.000000;h;1
+469;3;43726;U16;;Grid connection Time of Use charge period 3 – Start Min;grid_connection_time_of_use_charge_period_3_start_min;1.000000;0.000000;min;1
+470;3;43727;U16;;Grid connection Time of Use charge period 3 – End Hour;grid_connection_time_of_use_charge_period_3_end_hour;1.000000;0.000000;h;1
+471;3;43728;U16;;Grid connection;grid_connection;1.000000;0.000000;min;1
+472;3;43729;U16;;Grid connection Time of Use charge period 4 cut -off SOC;grid_connection_time_of_use_charge_period_4_cut_off_soc;1.000000;0.000000;%;1
+473;3;43730;U16;;Grid connection Time of Use charge period 4 battery current;grid_connection_time_of_use_charge_period_4_battery_current;0.100000;0.000000;A;1
+474;3;43731;U16;;Grid connection Time of Use charge period 4cut-off voltage;grid_connection_time_of_use_charge_period_4cutoff_voltage;0.100000;0.000000;V;1
+475;3;43732;U16;;Grid connection Time of Use charge period 4 – Start Hour;grid_connection_time_of_use_charge_period_4_start_hour;1.000000;0.000000;h;1
+476;3;43733;U16;;Grid connection Time of Use charge period 4 – Start Min;grid_connection_time_of_use_charge_period_4_start_min;1.000000;0.000000;min;1
+477;3;43734;U16;;Grid connection Time of Use charge period 4 – End Hour;grid_connection_time_of_use_charge_period_4_end_hour;1.000000;0.000000;h;1
+478;3;43735;U16;;Grid connection Time of Use charge period 4 – End Min;grid_connection_time_of_use_charge_period_4_end_min;1.000000;0.000000;min;1
+479;3;43736;U16;;Grid connection Time of Use charge period 5 cut -off SOC;grid_connection_time_of_use_charge_period_5_cut_off_soc;1.000000;0.000000;%;1
+480;3;43737;U16;;Grid connection Time of Use charge period 5 battery current;grid_connection_time_of_use_charge_period_5_battery_current;0.100000;0.000000;A;1
+481;3;43738;U16;;Grid connection Time of Use charge period 5cut-off voltage;grid_connection_time_of_use_charge_period_5cutoff_voltage;0.100000;0.000000;V;1
+482;3;43739;U16;;Grid connection Time of Use charge period 5 – Start Hour;grid_connection_time_of_use_charge_period_5_start_hour;1.000000;0.000000;h;1
+483;3;43740;U16;;Grid connection;grid_connection_1;1.000000;0.000000;min;1
+484;3;43741;U16;;Grid connection Time of Use charge period 5 – End Hour;grid_connection_time_of_use_charge_period_5_end_hour;1.000000;0.000000;h;1
+485;3;43742;U16;;Grid connection Time of Use charge period 5 – End Min;grid_connection_time_of_use_charge_period_5_end_min;1.000000;0.000000;min;1
+486;3;43743;U16;;Grid connection Time of Use charge period 6 cut -off SOC;grid_connection_time_of_use_charge_period_6_cut_off_soc;1.000000;0.000000;%;1
+487;3;43744;U16;;Grid connection Time of Use charge period 6 battery current;grid_connection_time_of_use_charge_period_6_battery_current;0.100000;0.000000;A;1
+488;3;43745;U16;;Grid connection Time of Use charge period 6 cut-off voltage;grid_connection_time_of_use_charge_period_6_cutoff_voltage;0.100000;0.000000;V;1
+489;3;43746;U16;;Grid connection Time of Use charge period 6 – Start Hour;grid_connection_time_of_use_charge_period_6_start_hour;1.000000;0.000000;h;1
+490;3;43747;U16;;Grid connection Time of Use charge period 6 – Start Min;grid_connection_time_of_use_charge_period_6_start_min;1.000000;0.000000;min;1
+491;3;43748;U16;;Grid connection Time of Use charge period 6 – End Hour;grid_connection_time_of_use_charge_period_6_end_hour;1.000000;0.000000;h;1
+492;3;43749;U16;;Grid connection Time of Use charge period 6 – End Min;grid_connection_time_of_use_charge_period_6_end_min;1.000000;0.000000;min;1
+493;3;43750;U16;;Grid connection Time of Use discharge period 1 cut -off SOC;grid_connection_time_of_use_discharge_period_1_cut_off_soc;1.000000;0.000000;%;1
+494;3;43751;U16;;Grid connection Time of Use discharge period 1 battery current;grid_connection_time_of_use_discharge_period_1_battery_current;0.100000;0.000000;A;1
+495;3;43752;U16;;Grid connection Time of Use discharge period 1;grid_connection_time_of_use_discharge_period_1;0.100000;0.000000;V;1
+496;3;43753;U16;;Grid connection Time of Use discharge period 1 – Start Hour;grid_connection_time_of_use_discharge_period_1_start_hour;1.000000;0.000000;h;1
+497;3;43754;U16;;Grid connection Time of Use discharge period 1 – Start Min;grid_connection_time_of_use_discharge_period_1_start_min;1.000000;0.000000;min;1
+498;3;43755;U16;;Grid connection Time of Use discharge period 1 – End Hour;grid_connection_time_of_use_discharge_period_1_end_hour;1.000000;0.000000;h;1
+499;3;43756;U16;;Grid connection Time of Use discharge period 1 – End Min;grid_connection_time_of_use_discharge_period_1_end_min;1.000000;0.000000;min;1
+500;3;43757;U16;;Grid connection Time of Use discharge period 2 cut -off SOC;grid_connection_time_of_use_discharge_period_2_cut_off_soc;1.000000;0.000000;%;1
+501;3;43758;U16;;Grid connection Time of Use discharge period 2 battery current;grid_connection_time_of_use_discharge_period_2_battery_current;0.100000;0.000000;A;1
+502;3;43759;U16;;Grid connection Time of Use discharge period 2 cut-off voltage;grid_connection_time_of_use_discharge_period_2_cutoff_voltage;0.100000;0.000000;V;1
+503;3;43760;U16;;Grid connection Time of Use discharge period 2 – Start Hour;grid_connection_time_of_use_discharge_period_2_start_hour;1.000000;0.000000;h;1
+504;3;43761;U16;;Grid connection Time of Use discharge period 2 – Start Min;grid_connection_time_of_use_discharge_period_2_start_min;1.000000;0.000000;min;1
+505;3;43762;U16;;Grid connection Time of Use discharge period 2 – End Hour;grid_connection_time_of_use_discharge_period_2_end_hour;1.000000;0.000000;h;1
+506;3;43763;U16;;Grid connection Time of Use discharge period 2 –;grid_connection_time_of_use_discharge_period_2;1.000000;0.000000;min;1
+507;3;43764;U16;;Grid connection Time of Use discharge period 3 cut -off SOC;grid_connection_time_of_use_discharge_period_3_cut_off_soc;1.000000;0.000000;%;1
+508;3;43765;U16;;Grid connection Time of Use discharge period 3 battery current;grid_connection_time_of_use_discharge_period_3_battery_current;0.100000;0.000000;A;1
+509;3;43766;U16;;Grid connection Time of Use discharge period 3 cut-off voltage;grid_connection_time_of_use_discharge_period_3_cutoff_voltage;0.100000;0.000000;V;1
+510;3;43767;U16;;Grid connection Time of Use discharge period 3 – Start Hour;grid_connection_time_of_use_discharge_period_3_start_hour;1.000000;0.000000;h;1
+511;3;43768;U16;;Grid connection Time of Use discharge period 3 – Start Min;grid_connection_time_of_use_discharge_period_3_start_min;1.000000;0.000000;min;1
+512;3;43769;U16;;Grid connection Time of Use discharge period 3 – End Hour;grid_connection_time_of_use_discharge_period_3_end_hour;1.000000;0.000000;h;1
+513;3;43770;U16;;Grid connection Time of Use discharge period 3 – End Min;grid_connection_time_of_use_discharge_period_3_end_min;1.000000;0.000000;min;1
+514;3;43771;U16;;Grid connection Time of Use discharge period 4 cut -off SOC;grid_connection_time_of_use_discharge_period_4_cut_off_soc;1.000000;0.000000;%;1
+515;3;43772;U16;;Grid connection Time of Use discharge period 4 battery current;grid_connection_time_of_use_discharge_period_4_battery_current;0.100000;0.000000;A;1
+516;3;43773;U16;;Grid connection Time of Use discharge period 4 cut-off voltage;grid_connection_time_of_use_discharge_period_4_cutoff_voltage;0.100000;0.000000;V;1
+517;3;43774;U16;;Grid connection Time of Use discharge period 4 –;grid_connection_time_of_use_discharge_period_4;1.000000;0.000000;h;1
+518;3;43775;U16;;Grid connection Time of Use discharge period 4 – Start Min;grid_connection_time_of_use_discharge_period_4_start_min;1.000000;0.000000;min;1
+519;3;43776;U16;;Grid connection Time of Use discharge period 4 – End Hour;grid_connection_time_of_use_discharge_period_4_end_hour;1.000000;0.000000;h;1
+520;3;43777;U16;;Grid connection Time of Use discharge period 4 – End Min;grid_connection_time_of_use_discharge_period_4_end_min;1.000000;0.000000;min;1
+521;3;43778;U16;;Grid connection Time of Use discharge period 5 cut -off SOC;grid_connection_time_of_use_discharge_period_5_cut_off_soc;1.000000;0.000000;%;1
+522;3;43779;U16;;Grid connection Time of Use discharge period 5 battery current;grid_connection_time_of_use_discharge_period_5_battery_current;0.100000;0.000000;A;1
+523;3;43780;U16;;Grid connection Time of Use discharge period 5 cut-off voltage;grid_connection_time_of_use_discharge_period_5_cutoff_voltage;0.100000;0.000000;V;1
+524;3;43781;U16;;Grid connection Time of Use discharge period 5 – Start Hour;grid_connection_time_of_use_discharge_period_5_start_hour;1.000000;0.000000;h;1
+525;3;43782;U16;;Grid connection Time of Use discharge period 5 – Start Min;grid_connection_time_of_use_discharge_period_5_start_min;1.000000;0.000000;min;1
+526;3;43783;U16;;Grid connection Time of Use discharge period 5 – End Hour;grid_connection_time_of_use_discharge_period_5_end_hour;1.000000;0.000000;h;1
+527;3;43784;U16;;Grid connection Time of Use discharge period 5 – End Min;grid_connection_time_of_use_discharge_period_5_end_min;1.000000;0.000000;min;1
+528;3;43785;U16;;Grid connection Time of Use discharge period 6;grid_connection_time_of_use_discharge_period_6;1.000000;0.000000;%;1
+529;3;43786;U16;;Grid connection Time of Use discharge period 6 battery current;grid_connection_time_of_use_discharge_period_6_battery_current;0.100000;0.000000;A;1
+530;3;43787;U16;;Grid connection Time of Use discharge period 6 cut-off voltage;grid_connection_time_of_use_discharge_period_6_cutoff_voltage;0.100000;0.000000;V;1
+531;3;43788;U16;;Grid connection Time of Use discharge period 6 – Start Hour;grid_connection_time_of_use_discharge_period_6_start_hour;1.000000;0.000000;h;1
+532;3;43789;U16;;Grid connection Time of Use discharge period 6 – Start Min;grid_connection_time_of_use_discharge_period_6_start_min;1.000000;0.000000;min;1
+533;3;43790;U16;;Grid connection Time of Use discharge period 6 – End Hour;grid_connection_time_of_use_discharge_period_6_end_hour;1.000000;0.000000;h;1
+534;3;43791;U16;;Grid connection Time of Use discharge period 1 – End Min;grid_connection_time_of_use_discharge_period_1_end_min_1;1.000000;0.000000;min;1
+535;3;43792;U16;;Generator minimum input power;generator_minimum_input_power;10.000000;0.000000;;1
+536;3;43793;U16;;SPH SN write enable;sph_sn_write_enable;1.000000;0.000000;;1
+537;3;43802;U16;;Dual battery connection mode;dual_battery_connection_mode;1.000000;0.000000;;1
+538;3;43803;U16;;Battery 2 type settings;battery_2_type_settings;1.000000;0.000000;;1
+539;3;43804;U16;;Battery 2 charging current maximum setting;battery_2_charging_current_maximum_setting_1;0.100000;0.000000;A;1
+540;3;43805;U16;;Battery 2 discharge current maximum setting;battery_2_discharge_current_maximum_setting_1;0.100000;0.000000;A;1
+541;3;43806;U16;;Battery 2 undervoltage protection setting;battery_2_undervoltage_protection_setting_1;0.100000;0.000000;V;1
+542;3;43807;U16;;Battery 2 float voltage setting;battery_2_float_voltage_setting_1;0.100000;0.000000;V;1
+543;3;43808;U16;;Battery 2 equalizing charging voltage setting;battery_2_equalizing_charging_voltage_setting;0.100000;0.000000;V;1
+544;3;43809;U16;;Battery 2 overvoltage protection settings;battery_2_overvoltage_protection_settings_1;0.100000;0.000000;V;1
+545;3;43810;U16;;Battery 2 over discharge SOC;battery_2_over_discharge_soc;1.000000;0.000000;%;1
+546;3;43811;U16;;Battery 2 over-discharges hysteresis SOC;battery_2_overdischarges_hysteresis_soc;1.000000;0.000000;%;1
+547;3;43812;U16;;Battery 2 force charging SOC;battery_2_force_charging_soc;1.000000;0.000000;%;1
+548;3;43815;U16;;Generator charging switch;generator_charging_switch;1.000000;0.000000;;1
+549;3;43816;U16;;Generator charging period 1 cut off SOC;generator_charging_period_1_cut_off_soc;1.000000;0.000000;%;1
+550;3;43817;U16;;Generator charging period 1 battery current;generator_charging_period_1_battery_current;0.100000;0.000000;A;1
+551;3;43818;U16;;Generator charging period 1 cut-off voltage;generator_charging_period_1_cutoff_voltage;0.100000;0.000000;V;1
+552;3;43819;U16;;Generator charging period 1 – Start Hour;generator_charging_period_1_start_hour;1.000000;0.000000;h;1
+553;3;43820;U16;;Generator charging period 1 – Start Min;generator_charging_period_1_start_min;1.000000;0.000000;min;1
+554;3;43821;U16;;Generator charging period 1 – End Hour;generator_charging_period_1_end_hour;1.000000;0.000000;h;1
+555;3;43822;U16;;Generator charging period 1 – End Min;generator_charging_period_1_end_min;1.000000;0.000000;min;1
+556;3;43823;U16;;Generator charging period2 cut off SOC;generator_charging_period2_cut_off_soc;1.000000;0.000000;%;1
+557;3;43824;U16;;Generator charging period 2 battery current;generator_charging_period_2_battery_current;0.100000;0.000000;A;1
+558;3;43825;U16;;Generator charging period 2 cut-off voltage;generator_charging_period_2_cutoff_voltage;0.100000;0.000000;V;1
+559;3;43826;U16;;Generator charging period 2 – Start Hour;generator_charging_period_2_start_hour;1.000000;0.000000;h;1
+560;3;43827;U16;;Generator charging period 2 – Start Min;generator_charging_period_2_start_min;1.000000;0.000000;min;1
+561;3;43828;U16;;Generator charging;generator_charging;1.000000;0.000000;h;1
+562;3;43829;U16;;Generator charging period 2 – End Min;generator_charging_period_2_end_min;1.000000;0.000000;min;1
+563;3;43830;U16;;Generator charging period 3 cut off SOC;generator_charging_period_3_cut_off_soc;1.000000;0.000000;%;1
+564;3;43831;U16;;Generator charging period 3 battery current;generator_charging_period_3_battery_current;0.100000;0.000000;A;1
+565;3;43832;U16;;Generator charging period 3 cut-off voltage;generator_charging_period_3_cutoff_voltage;0.100000;0.000000;V;1
+566;3;43833;U16;;Generator charging period 3 – Start Hour;generator_charging_period_3_start_hour;1.000000;0.000000;h;1
+567;3;43834;U16;;Generator charging period 3 – Start Min;generator_charging_period_3_start_min;1.000000;0.000000;min;1
+568;3;43835;U16;;Generator charging period 3 – End Hour;generator_charging_period_3_end_hour;1.000000;0.000000;h;1
+569;3;43836;U16;;Generator charging period 3 – End Min;generator_charging_period_3_end_min;1.000000;0.000000;min;1
+570;3;43837;U16;;Generator charging period 4 cut off SOC;generator_charging_period_4_cut_off_soc;1.000000;0.000000;%;1
+571;3;43838;U16;;Generator charging period 4 battery current;generator_charging_period_4_battery_current;0.100000;0.000000;A;1
+572;3;43839;U16;;Generator charging period 4 cut-off voltage;generator_charging_period_4_cutoff_voltage;0.100000;0.000000;V;1
+573;3;43840;U16;;Generator charging period 4 – Start Hour;generator_charging_period_4_start_hour;1.000000;0.000000;h;1
+574;3;43841;U16;;Generator charging period 4 – Start Min;generator_charging_period_4_start_min;1.000000;0.000000;min;1
+575;3;43842;U16;;Generator charging period 4 – End Hour;generator_charging_period_4_end_hour;1.000000;0.000000;h;1
+576;3;43843;U16;;Generator charging period 4 – End Min;generator_charging_period_4_end_min;1.000000;0.000000;min;1
+577;3;43844;U16;;Generator charging period 5 cut off SOC;generator_charging_period_5_cut_off_soc;1.000000;0.000000;%;1
+578;3;43845;U16;;Generator charging period 5 battery current;generator_charging_period_5_battery_current;0.100000;0.000000;A;1
+579;3;43846;U16;;Generator charging period 5 cut-off;generator_charging_period_5_cutoff;0.100000;0.000000;V;1
+580;3;43847;U16;;Generator charging period 5 – Start Hour;generator_charging_period_5_start_hour;1.000000;0.000000;h;1
+581;3;43848;U16;;Generator charging period 5 – Start Min;generator_charging_period_5_start_min;1.000000;0.000000;min;1
+582;3;43849;U16;;Generator charging period 5 – End Hour;generator_charging_period_5_end_hour;1.000000;0.000000;h;1
+583;3;43850;U16;;Generator charging period 5 – End Min;generator_charging_period_5_end_min;1.000000;0.000000;min;1
+584;3;43851;U16;;Generator charging period 6 cut off SOC;generator_charging_period_6_cut_off_soc;1.000000;0.000000;%;1
+585;3;43852;U16;;Generator charging period 6 battery current;generator_charging_period_6_battery_current;0.100000;0.000000;A;1
+586;3;43853;U16;;Generator charging period 6 cut-off voltage;generator_charging_period_6_cutoff_voltage;0.100000;0.000000;V;1
+587;3;43854;U16;;Generator charging period 6 – Start Hour;generator_charging_period_6_start_hour;1.000000;0.000000;h;1
+588;3;43855;U16;;Generator charging period 6 – Start Min;generator_charging_period_6_start_min;1.000000;0.000000;min;1
+589;3;43856;U16;;Generator charging period 6 – End Hour;generator_charging_period_6_end_hour;1.000000;0.000000;h;1
+590;3;43857;U16;;Generator charging period 6 – End Min;generator_charging_period_6_end_min;1.000000;0.000000;min;1
+591;3;43858;U16;;Battery 2 wake-up voltage;battery_2_wakeup_voltage;0.100000;0.000000;V;1
+592;3;43859;U16;;Battery 2 wake-up time;battery_2_wakeup_time;1.000000;0.000000;s;1
+593;3;43860;U16;;PCS limiting mode settings;pcs_limiting_mode_settings;1.000000;0.000000;;1
+594;3;43861;U16;;PCS switchboard protection current limit;pcs_switchboard_protection_current_limit;1.000000;0.000000;A;1
+595;3;43862;U16;;PCS input limits battery current limit;pcs_input_limits_battery_current_limit;0.100000;0.000000;A;1
+596;3;43863;U16;;PCS output limits battery current limit;pcs_output_limits_battery_current_limit;0.100000;0.000000;A;1
+597;4;33000;U16;;Model No.;MODEL;1.000000;0.000000;;4
+598;4;33001;U16;;DSP version;dsp_version;1.000000;0.000000;;4
+599;4;33002;U16;;HMI version;hmi_version;1.000000;0.000000;;4
+600;4;33003;U16;;Protocol version;protocol_version;1.000000;0.000000;;4
+601;4;33004;U16;;SN;sn;1.000000;0.000000;;4
+602;4;33020;U16;;One click opening setting flag bit;one_click_opening_setting_flag_bit;1.000000;0.000000;;4
+603;4;33021;U16;;DSP software sub version;dsp_software_sub_version;1.000000;0.000000;;4
+604;4;33022;U16;;Year;year;1.000000;0.000000;;4
+605;4;33023;U16;;Month;month;1.000000;0.000000;;4
+606;4;33024;U16;;Day;day;1.000000;0.000000;;4
+607;4;33025;U16;;Hour;hour;1.000000;0.000000;;4
+608;4;33026;U16;;Minute;minute;1.000000;0.000000;;4
+609;4;33027;U16;;Second;second;1.000000;0.000000;;4
+610;4;33029;U32;;PV Total energy generation;pv_total_energy_generation;1.000000;0.000000;kWh;4
+611;4;33031;U32;;PV Current month energy generation;pv_current_month_energy_generation;1.000000;0.000000;kWh;4
+612;4;33033;U32;;PV Last month energy generation;pv_last_month_energy_generation;1.000000;0.000000;kWh;4
+613;4;33035;U16;;PV Inverting Today energy generation;pv_inverting_today_energy_generation;0.100000;0.000000;kWh;4
+614;4;33036;U16;;PV Inverting Yesterday energy generation;pv_inverting_yesterday_energy_generation;0.100000;0.000000;kWh;4
+615;4;33037;U32;;PV Inverting This year energy generation;pv_inverting_this_year_energy_generation;1.000000;0.000000;kWh;4
+616;4;33039;U32;;PV Inverting Last year energy generation;pv_inverting_last_year_energy_generation;1.000000;0.000000;kWh;4
+617;4;33044;U16;;Ground Voltage V_Ground;ground_voltage_v_ground;0.100000;0.000000;V;4
+618;4;33045;U16;;BMS Battery Voltage High byte;bms_battery_voltage_high_byte;0.010000;0.000000;V;4
+619;4;33046;I16;;Inverter Battery MOS Temperature;inverter_battery_mos_temperature;0.100000;0.000000;°C;4
+620;4;33047;U16;;AC output Type;ac_output_type;1.000000;0.000000;;4
+621;4;33048;U16;;DC input Type;dc_input_type;1.000000;0.000000;;4
+622;4;33049;U16;;DC Voltage 1;dc_voltage_1;0.100000;0.000000;V;4
+623;4;33050;U16;;DC Current 1;I_DC;0.100000;0.000000;A;4
+624;4;33051;U16;;DC Voltage 2;dc_voltage_2;0.100000;0.000000;V;4
+625;4;33052;U16;;DC Current 2;dc_current_2;0.100000;0.000000;A;4
+626;4;33053;U16;;DC Voltage 3;dc_voltage_3;0.100000;0.000000;V;4
+627;4;33054;U16;;DC Current 3;dc_current_3;0.100000;0.000000;A;4
+628;4;33055;U16;;DC Voltage 4;dc_voltage_4;0.100000;0.000000;V;4
+629;4;33056;U16;;DC Current 4;dc_current_4;0.100000;0.000000;A;4
+630;4;33057;U32;;Total DC output power;P_DC;1.000000;0.000000;W;4
+631;4;33067;U16;;Inverter Rated Apparent Power;S_AC;10.000000;0.000000;VA;4
+632;4;33068;U16;;Safety Version;safety_version;1.000000;0.000000;;4
+633;4;33069;U16;;HMI Sub Version;hmi_sub_version;1.000000;0.000000;;4
+634;4;33070;U16;;Alarm code data;alarm_code_data;1.000000;0.000000;;9
+635;4;33071;U16;;DC bus voltage;dc_bus_voltage;0.100000;0.000000;V;4
+636;4;33072;U16;;DC bus half voltage;dc_bus_half_voltage;0.100000;0.000000;V;4
+637;4;33073;U16;;AB line voltage/A phase voltage;ab_line_voltagea_phase_voltage;0.100000;0.000000;V;4
+638;4;33074;U16;;BC line voltage /B phase voltage;bc_line_voltage_b_phase_voltage;0.100000;0.000000;V;4
+639;4;33075;U16;;CA line voltage /C phase voltage;ca_line_voltage_c_phase_voltage;0.100000;0.000000;V;4
+640;4;33076;U16;;A phase current;a_phase_current;0.100000;0.000000;A;4
+641;4;33077;U16;;B phase current;b_phase_current;0.100000;0.000000;A;4
+642;4;33078;U16;;C phase current;c_phase_current;0.100000;0.000000;A;4
+643;4;33079;I32;;Active power;active_power;1.000000;0.000000;W;4
+644;4;33081;I32;;Reactive power;reactive_power;1.000000;0.000000;var;4
+645;4;33083;I32;;Apparent power;apparent_power;1.000000;0.000000;VA;4
+646;4;33090;U16;;AFCI/ARC Fault Count;afciarc_fault_count;1.000000;0.000000;;9
+647;4;33091;U16;;Standard working modes;standard_working_modes;1.000000;0.000000;;4
+648;4;33092;U16;;Grid Standards;grid_standards;1.000000;0.000000;;4
+649;4;33093;I16;;Inverter module temperature;TEMP_CELL;0.100000;0.000000;°C;4
+650;4;33094;U16;;Grid frequency;grid_frequency;0.010000;0.000000;Hz;4
+651;4;33095;U16;;Inverter current status;inverter_current_status;1.000000;0.000000;;9
+652;4;33096;I16;;Lead-acid battery temperature;TEMP;0.100000;0.000000;°C;4
+653;4;33097;U16;;Function status;function_status;1.000000;0.000000;;9
+654;4;33098;U16;;Current DRM code status;current_drm_code_status;1.000000;0.000000;;9
+655;4;33099;I16;;Inverter cabinet temperature;TEMP_INT;0.100000;0.000000;°C;4
+656;4;33104;U16;;Limited power actual value;limited_power_actual_value;0.010000;0.000000;%;4
+657;4;33105;I16;;PF adjustment actual value;pf_adjustment_actual_value;0.001000;0.000000;;4
+658;4;33106;I16;;Limited reactive power;limited_reactive_power;0.010000;0.000000;%;4
+659;4;33107;I16;;Inverter module temperature 2;inverter_module_temperature_2;0.100000;0.000000;°C;4
+660;4;33108;U16;;Volt-var- Vref real-time value;voltvar_vref_realtime_value;0.100000;0.000000;V;4
+661;4;33110;U16;;BMS charging voltage limit;bms_charging_voltage_limit;0.100000;0.000000;V;4
+662;4;33111;U16;;Battery BMS Status;battery_bms_status;1.000000;0.000000;;9
+663;4;33112;U16;;Inverter initial setting state;inverter_initial_setting_state;1.000000;0.000000;;9
+664;4;33113;U16;;If it supports batch upgrade;if_it_supports_batch_upgrade;1.000000;0.000000;;4
+665;4;33114;U16;;FCAS mode Running status;fcas_mode_running_status;1.000000;0.000000;;9
+666;4;33115;U16;;Setting flag bit;setting_flag_bit;1.000000;0.000000;;4
+667;4;33116;U16;;Fault code 01;FAULT_CODE;1.000000;0.000000;;9
+668;4;33117;U16;;Fault code 02;fault_code_02;1.000000;0.000000;;9
+669;4;33118;U16;;Fault code 03;fault_code_03;1.000000;0.000000;;9
+670;4;33119;U16;;Fault code 04;fault_code_04;1.000000;0.000000;;9
+671;4;33120;U16;;Fault code 05;fault_code_05;1.000000;0.000000;;9
+672;4;33121;U16;;Operating status;operating_status;1.000000;0.000000;;9
+673;4;33122;U16;;Operating Mode;operating_mode;1.000000;0.000000;;4
+674;4;33123;U16;;Working Mode Running Status;working_mode_running_status;1.000000;0.000000;;9
+675;4;33124;U16;;Fault code 06;fault_code_06;1.000000;0.000000;;9
+676;4;33125;U16;;Fault code 07;fault_code_07;1.000000;0.000000;;9
+677;4;33132;U16;;Storage control switching value;storage_control_switching_value;1.000000;0.000000;;4
+678;4;33133;U16;;Battery voltage;battery_voltage;0.100000;0.000000;V;4
+679;4;33134;I16;;Battery current;battery_current;0.100000;0.000000;A;4
+680;4;33135;U16;;Battery current direction;battery_current_direction;1.000000;0.000000;;4
+681;4;33136;U16;;LLC bus voltage;llc_bus_voltage;0.100000;0.000000;V;4
+682;4;33137;U16;;Backup AC voltage;U_AC_1;0.100000;0.000000;V;4
+683;4;33138;U16;;Backup AC current;backup_ac_current;0.100000;0.000000;A;4
+684;4;33139;U16;;Battery capacity SOC;battery_capacity_soc;1.000000;0.000000;;4
+685;4;33140;U16;;Battery health SOH;SOH;1.000000;0.000000;;4
+686;4;33141;U16;;Battery voltage;battery_voltage_1;0.010000;0.000000;V;4
+687;4;33142;I16;;Battery current;battery_current_1;0.100000;0.000000;A;4
+688;4;33143;U16;;Battery charge current limitation;battery_charge_current_limitation;0.100000;0.000000;A;4
+689;4;33144;U16;;Battery discharge current limitation;battery_discharge_current_limitation;0.100000;0.000000;A;4
+690;4;33145;U16;;Battery fault status01;battery_fault_status01;1.000000;0.000000;;9
+691;4;33146;U16;;Battery fault status02;battery_fault_status02;1.000000;0.000000;;9
+692;4;33147;U16;;Household load power;household_load_power;1.000000;0.000000;W;4
+693;4;33148;U16;;Backup load power;backup_load_power;1.000000;0.000000;W;4
+694;4;33149;I32;;Battery power;battery_power;1.000000;0.000000;W;4
+695;4;33151;I32;;Inverter AC Grid Port Power;inverter_ac_grid_port_power;1.000000;0.000000;W;4
+696;4;33153;U16;;Backup AC voltage (Phase B);backup_ac_voltage_phase_b;0.100000;0.000000;V;4
+697;4;33154;U16;;Backup AC current (Phase B);backup_ac_current_phase_b;0.100000;0.000000;A;4
+698;4;33155;U16;;Backup AC voltage (Phase C);backup_ac_voltage_phase_c;0.100000;0.000000;V;4
+699;4;33156;U16;;Backup AC current (Phase C);backup_ac_current_phase_c;0.100000;0.000000;A;4
+700;4;33157;I16;;Inverting Power/Rectifying Power;inverting_powerrectifying_power;10.000000;0.000000;W;4
+701;4;33158;U16;;DSP read battery model;dsp_read_battery_model;1.000000;0.000000;;4
+702;4;33159;U16;;battery identification flag;battery_identification_flag;1.000000;0.000000;;4
+703;4;33160;U16;;Current Battery Model;current_battery_model;1.000000;0.000000;;4
+704;4;33161;U32;;Battery total charge energy;battery_total_charge_energy;1.000000;0.000000;kWh;4
+705;4;33163;U16;;Today battery charge energy;today_battery_charge_energy;0.100000;0.000000;kWh;4
+706;4;33164;U16;;Yesterday battery charge energy;yesterday_battery_charge_energy;0.100000;0.000000;kWh;4
+707;4;33165;U32;;ttery total discharge energy;ttery_total_discharge_energy;1.000000;0.000000;kWh;4
+708;4;33167;U16;;Today battery discharge energy;today_battery_discharge_energy;0.100000;0.000000;kWh;4
+709;4;33168;U16;;Yesterday battery discharge energy;yesterday_battery_discharge_energy;0.100000;0.000000;kWh;4
+710;4;33171;U16;;Today energy imported from grid;today_energy_imported_from_grid;0.100000;0.000000;kWh;4
+711;4;33172;U16;;Yesterday energy imported from grid;E_IMP;0.100000;0.000000;kWh;4
+712;4;33173;U32;;Total energy fed into grid;total_energy_fed_into_grid;1.000000;0.000000;kWh;4
+713;4;33175;U16;;Today energy fed into grid;today_energy_fed_into_grid;0.100000;0.000000;kWh;4
+714;4;33176;U16;;Yesterday energy fed into grid;yesterday_energy_fed_into_grid;0.100000;0.000000;kWh;4
+715;4;33177;U32;;Yesterday energy fed into grid;yesterday_energy_fed_into_grid_1;1.000000;0.000000;kWh;4
+716;4;33179;U16;;Today load energy consumption;today_load_energy_consumption;0.100000;0.000000;kWh;4
+717;4;33180;U16;;Yesterday energy consumption;yesterday_energy_consumption;0.100000;0.000000;kWh;4
+718;4;33181;U16;;Clear energy record status;clear_energy_record_status;1.000000;0.000000;%;9
+719;4;33182;U32;;nverting export total energy;E_EXP;1.000000;0.000000;kWh;4
+720;4;33184;U32;;Grid charge battery total energy;grid_charge_battery_total_energy;1.000000;0.000000;kWh;4
+721;4;33186;U32;;Inverter AC Grid Port Export Energy;inverter_ac_grid_port_export_energy;1.000000;0.000000;kWh;4
+722;4;33188;U32;;Inverter AC Grid Port Import Energy;inverter_ac_grid_port_import_energy;1.000000;0.000000;kWh;4
+723;4;33190;U16;;Energy storage control: enable switch value;energy_storage_control_enable_switch_value;1.000000;0.000000;;4
+724;4;33191;U16;;Energy storage control: battery charge and discharge direction;energy_storage_control_battery_charge_and_discharge_direction;1.000000;0.000000;;4
+725;4;33192;U16;;Energy storage control: battery charge and discharge control current;energy_storage_control_battery_charge_and_discharge_control_current;0.100000;0.000000;A;4
+726;4;33193;U16;;Energy storage control: maximum battery charging;energy_storage_control_maximum_battery_charging;0.100000;0.000000;A;4
+727;4;33194;U16;;Energy storage control: maximum battery discharge current;energy_storage_control_maximum_battery_discharge_current;0.100000;0.000000;V;4
+728;4;33195;U16;;Energy storage control: battery undervoltage protection value;energy_storage_control_battery_undervoltage_protection_value;0.100000;0.000000;V;4
+729;4;33196;U16;;Energy storage control: battery float voltage value;energy_storage_control_battery_float_voltage_value;0.100000;0.000000;V;4
+730;4;33197;U16;;Energy storage control: battery average charging voltage;energy_storage_control_battery_average_charging_voltage;0.100000;0.000000;V;4
+731;4;33198;U16;;Energy storage control: battery overvoltage protection value;energy_storage_control_battery_overvoltage_protection_value;0.100000;0.000000;V;4
+732;4;33200;U16;;Backup circuit enable/disable;backup_circuit_enabledisable;1.000000;0.000000;;4
+733;4;33201;U16;;Backup circuit Reference voltage;backup_circuit_reference_voltage;0.100000;0.000000;V;4
+734;4;33202;U16;;Backup circuit Reference voltage;backup_circuit_reference_voltage_1;0.010000;0.000000;Hz;4
+735;4;33203;U16;;Battery charge/discharge Enable/Disable;battery_chargedischarge_enabledisable;1.000000;0.000000;;4
+736;4;33204;U16;;Battery charge/discharge Direction;battery_chargedischarge_direction;1.000000;0.000000;;4
+737;4;33205;U16;;Battery charge/discharge Current;battery_chargedischarge_current;0.100000;0.000000;A;4
+738;4;33206;U16;;Battery Max charge Current;battery_max_charge_current;0.100000;0.000000;A;4
+739;4;33207;U16;;Battery Max discharge Current;battery_max_discharge_current;0.100000;0.000000;A;4
+740;4;33208;U16;;Battery under-voltage Protection;battery_undervoltage_protection;0.100000;0.000000;V;4
+741;4;33209;U16;;Battery;battery;0.100000;0.000000;V;4
+742;4;33210;U16;;Battery equal-charge Voltage;battery_equalcharge_voltage;0.100000;0.000000;V;4
+743;4;33211;U16;;Battery over-voltage Protection;battery_overvoltage_protection;0.100000;0.000000;V;4
+744;4;33212;U16;;Voltage Droop;voltage_droop;1.000000;0.000000;;4
+745;4;33213;U16;;Over discharge SOC;over_discharge_soc;1.000000;0.000000;%;4
+746;4;33214;U16;;Force charge SOC;force_charge_soc;1.000000;0.000000;%;4
+747;4;33215;U16;;AFCI Fault String Number;afci_fault_string_number;1.000000;0.000000;;9
+748;4;33216;U16;;Leakage current RMS;leakage_current_rms;1.000000;0.000000;mA;4
+749;4;33217;I16;;Battery Current 2;battery_current_2;0.100000;0.000000;A;4
+750;4;33218;U16;;Battery rated capacity connected under inverter paralle mode;battery_rated_capacity_connected_under_inverter_paralle_mode;0.100000;0.000000;kWh;4
+751;4;33219;U16;;One Click Reset Enable Command Status;one_click_reset_enable_command_status;1.000000;0.000000;;9
+752;4;33220;U16;;One Click Reset Operating Command Status;one_click_reset_operating_command_status;1.000000;0.000000;;9
+753;4;33221;U16;;Italy Singe Self-Test;italy_singe_selftest;1.000000;0.000000;;4
+754;4;33222;U16;;Italy Full Self-test;italy_full_selftest;1.000000;0.000000;;4
+755;4;33223;U16;;59.S1 Voltage;v_59s1_voltage;0.100000;0.000000;V;4
+756;4;33224;U16;;59.S1 Time;v_59s1_time;1.000000;0.000000;ms;4
+757;4;33225;U16;;59.S2 Voltage;v_59s2_voltage;0.100000;0.000000;V;4
+758;4;33226;U16;;59.S2 Time;v_59s2_time;1.000000;0.000000;ms;4
+759;4;33227;U16;;27.S1 Voltage;v_27s1_voltage;0.100000;0.000000;V;4
+760;4;33228;U16;;27.S1 Time;v_27s1_time;1.000000;0.000000;ms;4
+761;4;33229;U16;;27.S2 Voltage;v_27s2_voltage;0.100000;0.000000;V;4
+762;4;33230;U16;;27.S2 Time;v_27s2_time;1.000000;0.000000;ms;4
+763;4;33231;U16;;81>.S1 Frequency;v_81s1_frequency;0.010000;0.000000;Hz;4
+764;4;33232;U16;;81>.S1 Time;v_81s1_time;1.000000;0.000000;ms;4
+765;4;33233;U16;;81<.S1 Frequency;v_81s1_frequency_1;0.010000;0.000000;Hz;4
+766;4;33234;U16;;81<.S1 Time;v_81s1_time_1;1.000000;0.000000;ms;4
+767;4;33235;U16;;81>.S2F Frequency;v_81s2f_frequency;0.010000;0.000000;Hz;4
+768;4;33236;U16;;81>.S2F Time;v_81s2f_time;1.000000;0.000000;ms;4
+769;4;33237;U16;;81<.S2F Frequency;v_81s2f_frequency_1;0.010000;0.000000;Hz;4
+770;4;33238;U16;;81<.S2F Time;v_81s2f_time_1;1.000000;0.000000;ms;4
+771;4;33239;U16;;81>.S2S Frequency;v_81s2s_frequency;0.010000;0.000000;Hz;4
+772;4;33240;U16;;81>.S2S Time;v_81s2s_time;1.000000;0.000000;ms;4
+773;4;33241;U16;;81<.S2S Frequency;v_81s2s_frequency_1;0.010000;0.000000;Hz;4
+774;4;33242;U16;;81<.S2S Time;v_81s2s_time_1;1.000000;0.000000;ms;4
+775;4;33243;U16;;Parallel PV inverter AC current;parallel_pv_inverter_ac_current;0.100000;0.000000;A;4
+776;4;33244;U16;;Parallel PV inverter AC Voltage;parallel_pv_inverter_ac_voltage;0.100000;0.000000;V;4
+777;4;33245;U16;;Parallel PV inverter AC power;parallel_pv_inverter_ac_power;0.100000;0.000000;kW;4
+778;4;33246;U16;;Parallel Inverter CT Detection Switch;parallel_inverter_ct_detection_switch;1.000000;0.000000;;4
+779;4;33247;I16;;EPM Backflow power;epm_backflow_power;100.000000;0.000000;W;4
+780;4;33248;U16;;EPM/FailSafe Switch;epmfailsafe_switch;1.000000;0.000000;;4
+781;4;33249;I16;;EPM real time backflow power;epm_real_time_backflow_power;100.000000;0.000000;W;4
+782;4;33250;U16;;Meter/CT Position;meterct_position;1.000000;0.000000;;4
+783;4;33251;U16;;Meter ac voltage A;meter_ac_voltage_a;0.100000;0.000000;V;4
+784;4;33252;U16;;Meter ac current A;meter_ac_current_a;0.010000;0.000000;A;4
+785;4;33253;U16;;Meter ac voltage B;meter_ac_voltage_b;0.100000;0.000000;V;4
+786;4;33254;U16;;Meter ac current B;meter_ac_current_b;0.010000;0.000000;A;4
+787;4;33255;U16;;Meter ac voltage C;meter_ac_voltage_c;0.100000;0.000000;V;4
+788;4;33256;U16;;Meter ac current C;meter_ac_current_c;0.010000;0.000000;A;4
+789;4;33257;I32;;Meter active power A;meter_active_power_a;0.001000;0.000000;kW;4
+790;4;33259;I32;;Meter active power B;meter_active_power_b;0.001000;0.000000;kW;4
+791;4;33261;I32;;Meter active power C;meter_active_power_c;0.001000;0.000000;kW;4
+792;4;33263;I32;;Meter total active power;meter_total_active_power;0.001000;0.000000;kW;4
+793;4;33265;I32;;Meter reactive power A;meter_reactive_power_a;1.000000;0.000000;var;4
+794;4;33267;I32;;Meter reactive Power B;meter_reactive_power_b;1.000000;0.000000;var;4
+795;4;33269;I32;;Meter reactive power C;meter_reactive_power_c;1.000000;0.000000;var;4
+796;4;33271;I32;;Meter total reactive power;meter_total_reactive_power;1.000000;0.000000;var;4
+797;4;33273;I32;;Meter apparent power A;meter_apparent_power_a;1.000000;0.000000;VA;4
+798;4;33275;I32;;Meter apparent power B;meter_apparent_power_b;1.000000;0.000000;VA;4
+799;4;33277;I32;;Meter apparent power C;meter_apparent_power_c;1.000000;0.000000;VA;4
+800;4;33279;I32;;Meter total apparent power;meter_total_apparent_power;1.000000;0.000000;VA;4
+801;4;33281;I16;;Meter PF;PF;0.010000;0.000000;;4
+802;4;33282;U16;;Meter grid frequency;meter_grid_frequency;0.010000;0.000000;Hz;4
+803;4;33283;U32;;Meter total active energy from grid;meter_total_active_energy_from_grid;0.010000;0.000000;kWh;4
+804;4;33285;U32;;Meter total active energy to grid;meter_total_active_energy_to_grid;0.010000;0.000000;kWh;4
+805;4;33287;U16;;Inverter operating status;inverter_operating_status;1.000000;0.000000;;9
+806;4;33288;U16;;Function running status 2;function_running_status_2;1.000000;0.000000;;9
+807;4;33289;U16;;Time of use function version identification;time_of_use_function_version_identification;1.000000;0.000000;;4
+808;4;33290;U16;;Single function operation result;single_function_operation_result;1.000000;0.000000;;4
+809;4;33291;U16;;Grid fault code;grid_fault_code;1.000000;0.000000;;9
+810;4;33292;U16;;Equipment fault code;equipment_fault_code;1.000000;0.000000;;9
+811;4;33293;U16;;Battery Fault Code 1;battery_fault_code_1;1.000000;0.000000;;9
+812;4;33294;U16;;Battery Fault Code 2;battery_fault_code_2;1.000000;0.000000;;9
+813;4;33296;U16;;Master/Slave Status under Parallel mode;masterslave_status_under_parallel_mode;1.000000;0.000000;;9
+814;4;33297;U16;;Off-Grid Overdischarge SOC;offgrid_overdischarge_soc;1.000000;0.000000;%;4
+815;4;33298;U16;;EPS OverdischargeSOC;eps_overdischargesoc;1.000000;0.000000;%;4
+816;4;33299;U16;;EPS Switching Time;eps_switching_time;10.000000;0.000000;ms;4
+817;4;33300;U16;;Meter1 Type and location;meter1_type_and_location;1.000000;0.000000;;4
+818;4;33302;U16;;Meter2 AC Voltage A;meter2_ac_voltage_a;0.100000;0.000000;V;4
+819;4;33303;U16;;Meter2AC Current A;meter2ac_current_a;0.010000;0.000000;A;4
+820;4;33304;U16;;Meter2 AC Voltage B;meter2_ac_voltage_b;0.100000;0.000000;V;4
+821;4;33305;U16;;Meter2AC Current B;meter2ac_current_b;0.010000;0.000000;A;4
+822;4;33306;U16;;Meter2 AC Voltage C;meter2_ac_voltage_c;0.100000;0.000000;V;4
+823;4;33307;U16;;Meter2AC Current C;meter2ac_current_c;0.010000;0.000000;A;4
+824;4;33308;I32;;Meter2 Active power A;meter2_active_power_a;0.001000;0.000000;kW;4
+825;4;33310;I32;;Meter2 Active power B;meter2_active_power_b;0.001000;0.000000;kW;4
+826;4;33312;I32;;Meter2 Active power C;meter2_active_power_c;0.001000;0.000000;kW;4
+827;4;33314;I32;;Meter2 Total Active power;meter2_total_active_power;0.001000;0.000000;kW;4
+828;4;33316;I32;;Meter2 Reactive power A;meter2_reactive_power_a;1.000000;0.000000;var;4
+829;4;33318;I32;;Meter2 Reactive power B;meter2_reactive_power_b;1.000000;0.000000;var;4
+830;4;33320;I32;;Meter2 Reactive power C;meter2_reactive_power_c;1.000000;0.000000;var;4
+831;4;33322;I32;;Meter2 Total Reactive power;meter2_total_reactive_power;1.000000;0.000000;var;4
+832;4;33324;I32;;Meter2 Apparent Power A;meter2_apparent_power_a;1.000000;0.000000;VA;4
+833;4;33326;I32;;Meter2 Apparent Power B;meter2_apparent_power_b;1.000000;0.000000;VA;4
+834;4;33328;I32;;Meter2 Apparent Power C;meter2_apparent_power_c;1.000000;0.000000;VA;4
+835;4;33330;I32;;Meter2 Total Apparent Power;meter2_total_apparent_power;1.000000;0.000000;VA;4
+836;4;33332;I16;;Meter2 PF;meter2_pf;0.010000;0.000000;;4
+837;4;33333;U16;;Meter2 Grid Frequency;meter2_grid_frequency;0.010000;0.000000;Hz;4
+838;4;33334;U32;;Meter2 Grid import total energy;meter2_grid_import_total_energy;0.010000;0.000000;kWh;4
+839;4;33336;U32;;Meter2 Grid export total energy;meter2_grid_export_total_energy;0.010000;0.000000;kWh;4
+840;4;33338;U16;;Online status of each inverter in the parallel system;online_status_of_each_inverter_in_the_parallel_system;1.000000;0.000000;;9
+841;4;33339;U16;;Inverter Warning;inverter_warning;1.000000;0.000000;;4
+842;4;33340;U16;;IV curve 128 point scanning status;iv_curve_128_point_scanning_status;1.000000;0.000000;;9
+843;4;33341;U16;;IV curve number;iv_curve_number;1.000000;0.000000;;4
+844;4;33342;U16;;Current IV curve No.;current_iv_curve_no;1.000000;0.000000;;4
+845;4;33343;U16;;PV V 1;pv_v_1;0.100000;0.000000;V;4
+846;4;33344;I16;;PV I 1;pv_i_1;0.100000;0.000000;A;4
+847;4;33345;U16;;PV V 2;pv_v_2;0.100000;0.000000;V;4
+848;4;33346;I16;;PV I 2;pv_i_2;0.100000;0.000000;A;4
+849;4;33347;U16;;PV V 3;pv_v_3;0.100000;0.000000;V;4
+850;4;33348;I16;;PV I 3;pv_i_3;0.100000;0.000000;A;4
+851;4;33349;U16;;PV V 4;pv_v_4;0.100000;0.000000;V;4
+852;4;33350;I16;;PV I 4;pv_i_4;0.100000;0.000000;A;4
+853;4;33351;U16;;PV V 5;pv_v_5;0.100000;0.000000;V;4
+854;4;33352;I16;;PV I 5;pv_i_5;0.100000;0.000000;A;4
+855;4;33461;U16;;PV V 60;pv_v_60;0.100000;0.000000;V;4
+856;4;33462;I16;;PV I 60;pv_i_60;0.100000;0.000000;A;4
+857;4;33464;U32;;The most recent lead-acid battery equalizing start time;the_most_recent_leadacid_battery_equalizing_start_time;1.000000;0.000000;;4
+858;4;33466;U32;;The most recent;the_most_recent;1.000000;0.000000;;4
+859;4;33468;U16;;G100 V2 operating status;g100_v2_operating_status;1.000000;0.000000;;9
+860;4;33470;U16;;59.S1 Voltage Phase B;U_AC_2;0.100000;0.000000;V;4
+861;4;33471;U16;;59.S1 Time Phase B;v_59s1_time_phase_b;1.000000;0.000000;ms;4
+862;4;33472;U16;;59.S2 Voltage Phase B;v_59s2_voltage_phase_b;0.100000;0.000000;V;4
+863;4;33473;U16;;59.S2 Time Phase B;v_59s2_time_phase_b;1.000000;0.000000;ms;4
+864;4;33474;U16;;27.S1 Voltage Phase B;v_27s1_voltage_phase_b;0.100000;0.000000;V;4
+865;4;33475;U16;;27.S1 Time Phase B;v_27s1_time_phase_b;1.000000;0.000000;ms;4
+866;4;33476;U16;;27.S2 Voltage Phase B;v_27s2_voltage_phase_b;0.100000;0.000000;V;4
+867;4;33477;U16;;27.S2 TimePhase B;v_27s2_timephase_b;1.000000;0.000000;ms;4
+868;4;33478;U16;;81>.S1 Frequency Phase B;FREQ_2;0.010000;0.000000;Hz;4
+869;4;33479;U16;;81>.S1 Time Phase B;v_81s1_time_phase_b;1.000000;0.000000;ms;4
+870;4;33480;U16;;81<.S1 Frequency Phase B;v_81s1_frequency_phase_b_1;0.010000;0.000000;Hz;4
+871;4;33481;U16;;81<.S1Time Phase B;v_81s1time_phase_b;1.000000;0.000000;ms;4
+872;4;33482;U16;;81>.S2FFrequency Phase B;v_81s2ffrequency_phase_b;0.010000;0.000000;Hz;4
+873;4;33483;U16;;81>.S2 FTime Phase B;v_81s2_ftime_phase_b;1.000000;0.000000;ms;4
+874;4;33484;U16;;81<.S2FFrequency Phase B;v_81s2ffrequency_phase_b_1;0.010000;0.000000;Hz;4
+875;4;33485;U16;;81<.S2FTime Phase B;v_81s2ftime_phase_b;1.000000;0.000000;ms;4
+876;4;33486;U16;;81>.S2SFrequency Phase B;v_81s2sfrequency_phase_b;0.010000;0.000000;Hz;4
+877;4;33487;U16;;81>.S2STime Phase B;v_81s2stime_phase_b;1.000000;0.000000;ms;4
+878;4;33488;U16;;81<.S2SFrequency Phase B;v_81s2sfrequency_phase_b_1;0.010000;0.000000;Hz;4
+879;4;33489;U16;;81<.S2STime Phase B;v_81s2stime_phase_b_1;1.000000;0.000000;ms;4
+880;4;33490;U16;;59.S1Voltage Phase C;U_AC_3;0.100000;0.000000;V;4
+881;4;33491;U16;;59.S1Time Phase C;v_59s1time_phase_c;1.000000;0.000000;ms;4
+882;4;33492;U16;;59.S2Voltage Phase C;v_59s2voltage_phase_c;0.100000;0.000000;V;4
+883;4;33493;U16;;59.S2Time Phase C;v_59s2time_phase_c;1.000000;0.000000;ms;4
+884;4;33494;U16;;27.S1Voltage Phase C;v_27s1voltage_phase_c;0.100000;0.000000;V;4
+885;4;33495;U16;;27.S1Time Phase C;v_27s1time_phase_c;1.000000;0.000000;ms;4
+886;4;33496;U16;;27.S2Voltage Phase C;v_27s2voltage_phase_c;0.100000;0.000000;V;4
+887;4;33497;U16;;27.S2Time Phase C;v_27s2time_phase_c;1.000000;0.000000;ms;4
+888;4;33498;U16;;81>.S1Frequency Phase C;FREQ_3;0.010000;0.000000;Hz;4
+889;4;33499;U16;;81>.S1Time Phase C;v_81s1time_phase_c;1.000000;0.000000;ms;4
+890;4;33500;U16;;81<.S1Frequency Phase C;v_81s1frequency_phase_c_1;0.010000;0.000000;Hz;4
+891;4;33501;U16;;81<.S1Time Phase C;v_81s1time_phase_c_1;1.000000;0.000000;ms;4
+892;4;33502;U16;;81>.S2FFrequency Phase C;v_81s2ffrequency_phase_c;0.010000;0.000000;Hz;4
+893;4;33503;U16;;81>.S2FTime Phase C;v_81s2ftime_phase_c;1.000000;0.000000;ms;4
+894;4;33504;U16;;81<.S2FFrequency Phase C;v_81s2ffrequency_phase_c_1;0.010000;0.000000;Hz;4
+895;4;33505;U16;;81<.S2FTime Phase C;v_81s2ftime_phase_c_1;1.000000;0.000000;ms;4
+896;4;33506;U16;;81>.S2SFrequency Phase C;v_81s2sfrequency_phase_c;0.010000;0.000000;Hz;4
+897;4;33507;U16;;81>.S2STime Phase C;v_81s2stime_phase_c;1.000000;0.000000;ms;4
+898;4;33508;U16;;81<.S2SFrequency;v_81s2sfrequency;0.010000;0.000000;Hz;4
+899;4;33509;U16;;81<.S2STime Phase C;v_81s2stime_phase_c_1;1.000000;0.000000;ms;4
+900;4;33510;U16;;Equipment fault code 08;equipment_fault_code_08;1.000000;0.000000;;9
+901;4;33512;I16;;Inverter AC Grid side grid power Phase A active power;P_AC_1;10.000000;0.000000;W;4
+902;4;33513;I16;;Inverter AC Grid side grid power Phase A reactive power;Q_AC_1;10.000000;0.000000;var;4
+903;4;33514;I16;;Inverter AC Grid side grid power phase A apparent power;S_AC_1;10.000000;0.000000;VA;4
+904;4;33515;I16;;Inverter AC Grid side grid power Phase B active power;P_AC_2;10.000000;0.000000;W;4
+905;4;33516;I16;;Inverter AC Grid side grid power B-phase reactive power;inverter_ac_grid_side_grid_power_bphase_reactive_power;10.000000;0.000000;var;4
+906;4;33517;I16;;Inverter AC Grid side grid power phase B apparent power;S_AC_2;10.000000;0.000000;VA;4
+907;4;33518;I16;;Inverter AC Grid side grid power Phase C active power;P_AC_3;10.000000;0.000000;W;4
+908;4;33519;I16;;Inverter AC Grid side grid power C-phase reactive power;inverter_ac_grid_side_grid_power_cphase_reactive_power;10.000000;0.000000;var;4
+909;4;33520;I16;;Inverter AC Grid Side Grid Power Phase C Apparent Power;S_AC_3;10.000000;0.000000;VA;4
+910;4;33521;I16;;Inverter Backup side power Phase A active power;inverter_backup_side_power_phase_a_active_power;10.000000;0.000000;W;4
+911;4;33522;I16;;Inverter Backup side power Phase A;inverter_backup_side_power_phase_a;10.000000;0.000000;var;4
+912;4;33523;I16;;Inverter Backup side power phase A apparent power;inverter_backup_side_power_phase_a_apparent_power;10.000000;0.000000;VA;4
+913;4;33524;I16;;Inverter Backup side power Phase B active power;inverter_backup_side_power_phase_b_active_power;10.000000;0.000000;W;4
+914;4;33525;I16;;Inverter Backup side power Phase B reactive power;Q_AC_2;10.000000;0.000000;var;4
+915;4;33526;I16;;Inverter Backup side power phase B apparent power;inverter_backup_side_power_phase_b_apparent_power;10.000000;0.000000;VA;4
+916;4;33527;I16;;Inverter Backup side power Phase C active power;inverter_backup_side_power_phase_c_active_power;10.000000;0.000000;W;4
+917;4;33528;I16;;Inverter Backup side power Phase C reactive power;Q_AC_3;10.000000;0.000000;var;4
+918;4;33529;I16;;Inverter Backup Side Power Phase C Apparent Power;inverter_backup_side_power_phase_c_apparent_power;10.000000;0.000000;VA;4
+919;4;33530;I16;;Real time power of generator;real_time_power_of_generator;10.000000;0.000000;W;4
+920;4;33531;U16;;Generator's daily power generation;generators_daily_power_generation;0.100000;0.000000;kWh;4
+921;4;33532;U32;;Total generator output;total_generator_output;1.000000;0.000000;kWh;4
+922;4;33540;U16;;AC voltage A at public grid side;ac_voltage_a_at_public_grid_side;0.100000;0.000000;V;4
+923;4;33541;U16;;AC current A on public grid side;ac_current_a_on_public_grid_side;0.010000;0.000000;A;4
+924;4;33542;U16;;AC voltage B on public grid side;ac_voltage_b_on_public_grid_side;0.100000;0.000000;V;4
+925;4;33543;U16;;AC current B on public grid side;ac_current_b_on_public_grid_side;0.010000;0.000000;A;4
+926;4;33544;U16;;AC voltage C on public grid side;ac_voltage_c_on_public_grid_side;0.100000;0.000000;V;4
+927;4;33545;U16;;AC current C on public grid side;ac_current_c_on_public_grid_side;0.010000;0.000000;A;4
+928;4;33546;I32;;Public grid side active power A;public_grid_side_active_power_a;1.000000;0.000000;W;4
+929;4;33548;I32;;Public grid side active power B;public_grid_side_active_power_b;1.000000;0.000000;W;4
+930;4;33550;I32;;Public grid side active power C;public_grid_side_active_power_c;1.000000;0.000000;W;4
+931;4;33552;I32;;Total active power on public grid side;total_active_power_on_public_grid_side;1.000000;0.000000;W;4
+932;4;33554;I32;;Reactive power A on public grid side;reactive_power_a_on_public_grid_side;1.000000;0.000000;var;4
+933;4;33556;I32;;Reactive power B on public grid side;reactive_power_b_on_public_grid_side;1.000000;0.000000;var;4
+934;4;33558;I32;;Reactive power C on public grid side;reactive_power_c_on_public_grid_side;1.000000;0.000000;var;4
+935;4;33560;I32;;Total reactive power on public grid side;total_reactive_power_on_public_grid_side;1.000000;0.000000;var;4
+936;4;33562;I32;;Public grid side apparent power A;public_grid_side_apparent_power_a;1.000000;0.000000;VA;4
+937;4;33564;I32;;Public grid side apparent power B;public_grid_side_apparent_power_b;1.000000;0.000000;VA;4
+938;4;33566;I32;;Public grid side apparent power C;public_grid_side_apparent_power_c;1.000000;0.000000;VA;4
+939;4;33568;I32;;Total apparent power at public grid side;total_apparent_power_at_public_grid_side;1.000000;0.000000;VA;4
+940;4;33570;I16;;Public grid side power factor;public_grid_side_power_factor;0.010000;0.000000;;4
+941;4;33571;U16;;Grid frequency on public grid side;grid_frequency_on_public_grid_side;0.010000;0.000000;Hz;4
+942;4;33572;U32;;Total active electric energy taken from the public grid side;total_active_electric_energy_taken_from_the_public_grid_side;0.010000;0.000000;kWh;4
+943;4;33574;U32;;Total active electric energy of public grid side power transmission;total_active_electric_energy_of_public_grid_side_power_transmission;0.010000;0.000000;kWh;4
+944;4;33582;U32;;Household load This year energy;household_load_this_year_energy;1.000000;0.000000;kWh;4
+945;4;33584;U32;;Household load This month energy;household_load_this_month_energy;1.000000;0.000000;kWh;4
+946;4;33586;U16;;Household load today energy;household_load_today_energy;0.100000;0.000000;kWh;4
+947;4;33587;U16;;Household load yesterday energy;household_load_yesterday_energy;0.100000;0.000000;kWh;4
+948;4;33590;U32;;Backup load Total Energy;backup_load_total_energy;1.000000;0.000000;kWh;4
+949;4;33592;U32;;Backup load This year energy;backup_load_this_year_energy;1.000000;0.000000;kWh;4
+950;4;33594;U32;;Backup load This month energy;backup_load_this_month_energy;1.000000;0.000000;kWh;4
+951;4;33596;U16;;Backup load today energy;backup_load_today_energy;0.100000;0.000000;kWh;4
+952;4;33597;U16;;Backup load yesterday energy;backup_load_yesterday_energy;0.100000;0.000000;kWh;4
+953;4;33600;U16;;Spec Sheet Version;spec_sheet_version;1.000000;0.000000;;4
+954;4;33601;U16;;Energy reading progress;energy_reading_progress;1.000000;0.000000;%;4
+955;4;33602;U16;;Energy reading method;energy_reading_method;1.000000;0.000000;;4
+956;4;33603;U16;;Energy details Type;energy_details_type;1.000000;0.000000;;4
+957;4;33604;U16;;X Year Y Month 1Day;x_year_y_month_1day;0.100000;0.000000;kWh;4
+958;4;33634;U16;;X Year Y Month 31 Day;x_year_y_month_31_day;0.100000;0.000000;kWh;4
+959;4;33635;U32;;X Year 1 Month;x_year_1_month;0.100000;0.000000;kWh;4
+960;4;33657;U32;;X Year 12 Month;x_year_12_month;0.100000;0.000000;kWh;4
+961;4;33659;U32;;0 Year;v_0_year;1.000000;0.000000;kWh;4
+962;4;33677;U32;;9 Year;v_9_year;1.000000;0.000000;kWh;4
+963;4;33679;U16;;Historical fault/warning data read progress;historical_faultwarning_data_read_progress;1.000000;0.000000;%;9
+964;4;33680;U16;;Serial numbers of 5 historical fault/warning data;serial_numbers_of_5_historical_faultwarning_data;1.000000;0.000000;;9
+965;4;33681;U16;;Date of occurrence of fault/alert 1: year;date_of_occurrence_of_faultalert_1_year;1.000000;0.000000;;9
+966;4;33682;U16;;Date of occurrence of fault/alert 1: mm-dd;date_of_occurrence_of_faultalert_1_mmdd;1.000000;0.000000;;9
+967;4;33683;U16;;Time of occurrence of fault/alert 1: hours: minutes;time_of_occurrence_of_faultalert_1_hours_minutes;1.000000;0.000000;;9
+968;4;33684;U16;;Fault/Alert 1 Status;faultalert_1_status;1.000000;0.000000;;9
+969;4;33685;U16;;Fault/Alert 1 data;faultalert_1_data;1.000000;0.000000;;9
+970;4;33686;U16;;Date of occurrence of fault/alert 2: year;date_of_occurrence_of_faultalert_2_year;1.000000;0.000000;;9
+971;4;33687;U16;;Date of occurrence of fault/alert 2: mm-dd;date_of_occurrence_of_faultalert_2_mmdd;1.000000;0.000000;;9
+972;4;33688;U16;;Time of occurrence of fault/alert 2: hours: minutes;time_of_occurrence_of_faultalert_2_hours_minutes;1.000000;0.000000;;9
+973;4;33689;U16;;Fault/Alert 2 Status;faultalert_2_status;1.000000;0.000000;;9
+974;4;33690;U16;;Fault/Alert 2 data;faultalert_2_data;1.000000;0.000000;;9
+975;4;33691;U16;;Date of occurrence of fault/alert 3: year;date_of_occurrence_of_faultalert_3_year;1.000000;0.000000;;9
+976;4;33692;U16;;Date of occurrence of fault/alert 3: mm-dd;date_of_occurrence_of_faultalert_3_mmdd;1.000000;0.000000;;9
+977;4;33693;U16;;Time of occurrence of fault/alert 3: hours: minutes;time_of_occurrence_of_faultalert_3_hours_minutes;1.000000;0.000000;;9
+978;4;33694;U16;;Fault/Alert 3 Status;faultalert_3_status;1.000000;0.000000;;9
+979;4;33695;U16;;Fault/Alert 3 data;faultalert_3_data;1.000000;0.000000;;9
+980;4;33696;U16;;Date of occurrence of fault/alert 4: year;date_of_occurrence_of_faultalert_4_year;1.000000;0.000000;;9
+981;4;33697;U16;;Date of occurrence of fault/alert 4: mm-dd;date_of_occurrence_of_faultalert_4_mmdd;1.000000;0.000000;;9
+982;4;33698;U16;;Time of occurrence of fault/alert 4: hours: minutes;time_of_occurrence_of_faultalert_4_hours_minutes;1.000000;0.000000;;9
+983;4;33699;U16;;Fault/Alert 4 Status;faultalert_4_status;1.000000;0.000000;;9
+984;4;33700;U16;;Fault/Alert 4 data;faultalert_4_data;1.000000;0.000000;;9
+985;4;33701;U16;;Date of occurrence of fault/alert 5: year;date_of_occurrence_of_faultalert_5_year;1.000000;0.000000;;9
+986;4;33702;U16;;Date of occurrence of fault/alert 5: mm-dd;date_of_occurrence_of_faultalert_5_mmdd;1.000000;0.000000;;9
+987;4;33703;U16;;Time of occurrence of fault/alert 5: hours: minutes;time_of_occurrence_of_faultalert_5_hours_minutes;1.000000;0.000000;;9
+988;4;33704;U16;;Fault/Alert 5 Status;faultalert_5_status;1.000000;0.000000;;9
+989;4;33705;U16;;Fault/Alert 5 data;faultalert_5_data;1.000000;0.000000;;9
+990;4;33710;U32;;Active power at rated full load state PF=+0.8;active_power_at_rated_full_load_state_pf08;1.000000;0.000000;W;9
+991;4;33712;U16;;Leading power factor+0.8;leading_power_factor08;0.010000;0.000000;;4
+992;4;33713;U32;;Active power at rated full load state PF=-0.8;active_power_at_rated_full_load_state_pf08_1;1.000000;0.000000;W;9
+993;4;33715;U16;;Lagged power factor - 0.8;lagged_power_factor_08;0.010000;0.000000;;4
+994;4;33716;U16;;Normal operation performance category;normal_operation_performance_category;1.000000;0.000000;;4
+995;4;33717;U16;;Abnormal operation performance category;abnormal_operation_performance_category;1.000000;0.000000;;4
+996;4;33718;U16;;AC rated voltage;ac_rated_voltage;1.000000;0.000000;V;4
+997;4;33719;U16;;Upper limit of AC 1st overvoltage;upper_limit_of_ac_1st_overvoltage;0.100000;0.000000;V;4
+998;4;33720;U16;;Lower limit of AC 1st undervoltage;lower_limit_of_ac_1st_undervoltage;0.100000;0.000000;V;4
+999;4;33721;U16;;control model;control_model;1.000000;0.000000;;4
+1000;4;33722;U16;;Electrical admittance parameters;electrical_admittance_parameters;0.001000;0.000000;;4
+1001;4;33723;U16;;manufacturer;MANUFACTURER;1.000000;0.000000;;4
+1002;4;33724;U16;;Hardware version number (motherboard);hardware_version_number_motherboard;1.000000;0.000000;;4
+1003;4;33725;U32;;Capacitive maximum reactive power, 60% apparent power;capacitive_maximum_reactive_power_60_apparent_power;1.000000;0.000000;;4
+1004;4;33727;U32;;Inductive maximum reactive power, 60% apparent power;inductive_maximum_reactive_power_60_apparent_power;1.000000;0.000000;;4
+1005;4;33729;U32;;Rated output power of battery;rated_output_power_of_battery;1.000000;0.000000;;4
+1006;4;33731;U32;;Charging maximum active power;charging_maximum_active_power;1.000000;0.000000;;4
+1007;4;33750;U16;;(Upper Limit) OV-G-V01 ForCEI-021, 59.S2;upper_limit_ovgv01_forcei021_59s2;0.100000;0.000000;;4
+1008;4;33751;U16;;(Upper Limit) OV-G-V-T 01 (59.S2 Time for CEI021);upper_limit_ovgvt_01_59s2_time_for_cei021;10.000000;0.000000;;4
+1009;4;33752;U16;;(Upper Limit) OV-G-V02;upper_limit_ovgv02;0.100000;0.000000;;4
+1010;4;33753;U16;;(Upper Limit) OV-G-V-T 02;upper_limit_ovgvt_02;10.000000;0.000000;ms;4
+1011;4;33754;U16;;(Upper Limit) UN-G-V01 ForCEI-021, 27.S1;upper_limit_ungv01_forcei021_27s1;1.000000;0.000000;V;4
+1012;4;33755;U16;;(Upper Limit) UN-G-V-T 01 (27.S1 Time for CEI021);upper_limit_ungvt_01_27s1_time_for_cei021;10.000000;0.000000;ms;4
+1013;4;33756;U16;;(Upper Limit) UN-G-V02 ForCEI-021, 27.S2;upper_limit_ungv02_forcei021_27s2;0.100000;0.000000;V;4
+1014;4;33757;U16;;(Upper Limit) UN-G-V-T 02 (27.S2 Time for CEI021);upper_limit_ungvt_02_27s2_time_for_cei021;10.000000;0.000000;ms;4
+1015;4;33758;U16;;(Upper Limit) OV-G-F 01;upper_limit_ovgf_01;0.100000;0.000000;Hz;4
+1016;4;33759;U16;;(Upper Limit) OV-G-F-T 01;upper_limit_ovgft_01;10.000000;0.000000;ms 20ms;4
+1017;4;33760;U16;;(Upper Limit) OV-G-F 02;upper_limit_ovgf_02;0.010000;0.000000;Hz;4
+1018;4;33761;U16;;(Upper Limit) OV-G-F-T 02;upper_limit_ovgft_02;10.000000;0.000000;ms 20ms;4
+1019;4;33762;U16;;(Upper Limit) UN-G-F 01;upper_limit_ungf_01;0.010000;0.000000;Hz;4
+1020;4;33763;U16;;(Upper Limit) UN-G-F-T 01;upper_limit_ungft_01;10.000000;0.000000;ms 20ms;4
+1021;4;33764;U16;;(Upper Limit) UN-G-F 02;upper_limit_ungf_02;0.010000;0.000000;Hz;4
+1022;4;33765;U16;;(Upper Limit);upper_limit;10.000000;0.000000;ms;4
+1023;4;33766;U16;;(Upper Limit) Startup time;upper_limit_startup_time;1.000000;0.000000;s;4
+1024;4;33767;U16;;(Upper Limit) Reconnect time;upper_limit_reconnect_time;1.000000;0.000000;s;4
+1025;4;33768;U16;;(Upper Limit) 10mins Overvoltage (59.S1 for CEI021);upper_limit_10mins_overvoltage_59s1_for_cei021;0.100000;0.000000;V;4
+1026;4;33769;U16;;(Upper Limit) 10mins Overvoltage Time Delay;upper_limit_10mins_overvoltage_time_delay;1.000000;0.000000;s;4
+1027;4;33770;U16;;(Upper Limit) Startup Grid Voltage Upper limit;upper_limit_startup_grid_voltage_upper_limit;0.100000;0.000000;V;4
+1028;4;33771;U16;;(Upper Limit) Startup Grid Voltage Lower limit;upper_limit_startup_grid_voltage_lower_limit;0.100000;0.000000;V;4
+1029;4;33772;U16;;(Upper Limit) Startup Grid Frequency Upper limit;upper_limit_startup_grid_frequency_upper_limit;0.010000;0.000000;Hz;4
+1030;4;33773;U16;;(Upper Limit) Startup Grid Frequency Lower limit;upper_limit_startup_grid_frequency_lower_limit;0.010000;0.000000;Hz;4
+1031;4;33774;U16;;(Upper Limit) Fault Recovery Grid Voltage Upper limit;upper_limit_fault_recovery_grid_voltage_upper_limit;0.100000;0.000000;V;9
+1032;4;33775;U16;;(Upper Limit) Fault Recovery Grid Voltage Lower limit;upper_limit_fault_recovery_grid_voltage_lower_limit;0.100000;0.000000;V;9
+1033;4;33776;U16;;(Upper Limit) Fault Recovery Grid Frequency Upper limit;upper_limit_fault_recovery_grid_frequency_upper_limit;0.010000;0.000000;Hz;9
+1034;4;33777;U16;;(Upper Limit) Fault Recovery Grid Frequency Lower limit;upper_limit_fault_recovery_grid_frequency_lower_limit;0.010000;0.000000;Hz;9
+1035;4;33778;U16;;(Upper Limit) UN-G-V03;upper_limit_ungv03;0.100000;0.000000;V;4
+1036;4;33779;U16;;(Upper Limit);upper_limit_1;10.000000;0.000000;ms;4
+1037;4;33780;U16;;(Upper Limit) 81＞S1;upper_limit_81s1;0.010000;0.000000;Hz;4
+1038;4;33781;U16;;(Upper Limit) 81＞S1 Time;upper_limit_81s1_time;0.010000;0.000000;Hz;4
+1039;4;33782;U16;;(Upper Limit) 81<S1;upper_limit_81s1_1;0.010000;0.000000;Hz;4
+1040;4;33783;U16;;(Upper Limit) 81<S1 Time;upper_limit_81s1_time_1;0.010000;0.000000;Hz;4
+1041;4;33784;U16;;(Upper Limit) 81＞S2F;upper_limit_81s2f;0.010000;0.000000;Hz;4
+1042;4;33785;U16;;(Upper Limit) 81＞S2F Time;upper_limit_81s2f_time;0.010000;0.000000;Hz;4
+1043;4;33786;U16;;(Upper Limit) 81<S2F;upper_limit_81s2f_1;0.010000;0.000000;Hz;4
+1044;4;33787;U16;;(Upper Limit) 81<S2F Time;upper_limit_81s2f_time_1;0.010000;0.000000;Hz;4
+1045;4;33788;U16;;(Upper Limit) 81＞S2S;upper_limit_81s2s;0.010000;0.000000;Hz;4
+1046;4;33789;U16;;(Upper Limit) 81＞S2S Time;upper_limit_81s2s_time;0.010000;0.000000;Hz;4
+1047;4;33790;U16;;(Upper Limit) 81<S2S;upper_limit_81s2s_1;0.010000;0.000000;Hz;4
+1048;4;33791;U16;;(Upper Limit) 81<S2S Time;upper_limit_81s2s_time_1;0.010000;0.000000;Hz;4
+1049;4;33792;U16;;(Lower Limit) OV-G-V01 ForCEI-021, 59.S2;lower_limit_ovgv01_forcei021_59s2;0.100000;0.000000;V;4
+1050;4;33793;U16;;(Lower Limit) OV-G-V-T 01 (59.S2 Time for CEI021);lower_limit_ovgvt_01_59s2_time_for_cei021;10.000000;0.000000;ms;4
+1051;4;33794;U16;;(Lower Limit) OV-G-V02;lower_limit_ovgv02;0.100000;0.000000;V;4
+1052;4;33795;U16;;(Lower Limit) OV-G-V-T 02;lower_limit_ovgvt_02;10.000000;0.000000;ms;4
+1053;4;33796;U16;;(Lower Limit) UN-G-V01 ForCEI-021, 27.S1;lower_limit_ungv01_forcei021_27s1;0.100000;0.000000;V;4
+1054;4;33797;U16;;(Lower Limit) UN-G-V-T 01 (27.S1 Time for CEI021);lower_limit_ungvt_01_27s1_time_for_cei021;10.000000;0.000000;ms;4
+1055;4;33798;U16;;(Lower Limit) UN-G-V02;lower_limit_ungv02;0.100000;0.000000;V;4
+1056;4;33799;U16;;(Lower Limit) UN-G-V-T 02 (27.S2 Time for CEI021);lower_limit_ungvt_02_27s2_time_for_cei021;10.000000;0.000000;ms;4
+1057;4;33800;U16;;(Lower Limit) OV-G-F 01;lower_limit_ovgf_01;0.100000;0.000000;Hz;4
+1058;4;33801;U16;;(Lower Limit) OV-G-F-T 01;lower_limit_ovgft_01;10.000000;0.000000;ms;4
+1059;4;33802;U16;;(Lower Limit) OV-G-F 02;lower_limit_ovgf_02;0.100000;0.000000;Hz;4
+1060;4;33803;U16;;(Lower Limit) OV-G-F-T 02;lower_limit_ovgft_02;10.000000;0.000000;ms;4
+1061;4;33804;U16;;(Lower Limit) UN-G-F 01;lower_limit_ungf_01;0.100000;0.000000;Hz;4
+1062;4;33805;U16;;(Lower Limit) UN-G-F-T 01;lower_limit_ungft_01;10.000000;0.000000;ms;4
+1063;4;33806;U16;;(Lower Limit) UN-G-F 02;lower_limit_ungf_02;0.100000;0.000000;Hz;4
+1064;4;33807;U16;;(Lower Limit) UN-G-F-T 02;lower_limit_ungft_02;10.000000;0.000000;ms;4
+1065;4;33808;U16;;(Lower Limit) Startup time;lower_limit_startup_time;1.000000;0.000000;s;4
+1066;4;33809;U16;;(Lower Limit) Reconnect time;lower_limit_reconnect_time;1.000000;0.000000;s;4
+1067;4;33810;U16;;(Lower Limit) 10mins Overvoltage (59.S1 for CEI021);lower_limit_10mins_overvoltage_59s1_for_cei021;0.100000;0.000000;V;4
+1068;4;33811;U16;;(Lower Limit) 10mins Overvoltage Time Delay;lower_limit_10mins_overvoltage_time_delay;1.000000;0.000000;s;4
+1069;4;33812;U16;;(Lower Limit) Startup Grid Voltage Upper limit;lower_limit_startup_grid_voltage_upper_limit;0.100000;0.000000;V;4
+1070;4;33813;U16;;(Lower Limit) Startup Grid Voltage Lower limit;lower_limit_startup_grid_voltage_lower_limit;0.100000;0.000000;V;4
+1071;4;33814;U16;;(Lower Limit) Startup Grid Frequency Upper limit;lower_limit_startup_grid_frequency_upper_limit;0.010000;0.000000;Hz;4
+1072;4;33815;U16;;(Lower Limit) Startup Grid Frequency Lower limit;lower_limit_startup_grid_frequency_lower_limit;0.010000;0.000000;Hz;4
+1073;4;33816;U16;;(Lower Limit) Fault Recovery Grid Voltage Upper limit;lower_limit_fault_recovery_grid_voltage_upper_limit;0.100000;0.000000;V;9
+1074;4;33817;U16;;(Lower Limit) Fault Recovery Grid Voltage Lower limit;lower_limit_fault_recovery_grid_voltage_lower_limit;0.100000;0.000000;V;9
+1075;4;33818;U16;;(Lower Limit) Fault Recovery Grid Frequency Upper limit;lower_limit_fault_recovery_grid_frequency_upper_limit;0.010000;0.000000;Hz;9
+1076;4;33819;U16;;(Lower Limit) Fault Recovery Grid Frequency Lower limit;lower_limit_fault_recovery_grid_frequency_lower_limit;0.010000;0.000000;Hz;9
+1077;4;33820;U16;;(Lower Limit) UN-G-V03;lower_limit_ungv03;0.100000;0.000000;V;4
+1078;4;33821;U16;;(Lower Limit) UN-G-V03-T;lower_limit_ungv03t;10.000000;0.000000;ms;4
+1079;4;33822;U16;;(Lower Limit) 81＞ S1;lower_limit_81_s1;0.010000;0.000000;Hz;4
+1080;4;33823;U16;;(Lower Limit)81＞ S1 Time;lower_limit81_s1_time;0.010000;0.000000;Hz;4
+1081;4;33824;U16;;(Lower Limit)81<S1;lower_limit81s1;0.010000;0.000000;Hz;4
+1082;4;33825;U16;;(Lower Limit)81<S1 Time;lower_limit81s1_time;0.010000;0.000000;Hz;4
+1083;4;33826;U16;;(Lower Limit)81＞ S2F;lower_limit81_s2f;0.010000;0.000000;Hz;4
+1084;4;33827;U16;;(Lower Limit)81＞ S2F Time;lower_limit81_s2f_time;0.010000;0.000000;Hz;4
+1085;4;33828;U16;;(Lower Limit)81<S2F;lower_limit81s2f;0.010000;0.000000;Hz;4
+1086;4;33829;U16;;(Lower Limit)81<S2F Time;lower_limit81s2f_time;0.010000;0.000000;Hz;4
+1087;4;33830;U16;;(Lower Limit)81＞ S2S;lower_limit81_s2s;0.010000;0.000000;Hz;4
+1088;4;33831;U16;;(Lower Limit)81＞ S2S Time;lower_limit81_s2s_time;0.010000;0.000000;Hz;4
+1089;4;33832;U16;;(Lower Limit)81<S2S;lower_limit81s2s;0.010000;0.000000;Hz;4
+1090;4;33833;U16;;(Lower Limit)81<S2S Time;lower_limit81s2s_time;0.010000;0.000000;Hz;4
+1091;4;33834;U16;;(Upper Limit) 01Working Mode V1Set;upper_limit_01working_mode_v1set;0.100000;0.000000;V;4
+1092;4;33835;U16;;(Upper Limit) 01Working Mode V2Set;upper_limit_01working_mode_v2set;0.100000;0.000000;V;4
+1093;4;33836;U16;;(Upper Limit) 01Working Mode V3Set;upper_limit_01working_mode_v3set;0.100000;0.000000;V;4
+1094;4;33837;U16;;(Upper Limit) 01Working Mode V4Set;upper_limit_01working_mode_v4set;0.100000;0.000000;V;4
+1095;4;33838;U16;;(Upper Limit) 01Working Mode P1 （P1% Set）;upper_limit_01working_mode_p1_p1_set;0.010000;0.000000;%;4
+1096;4;33839;U16;;(Upper Limit) 01Working Mode P2 （P2% Set）;upper_limit_01working_mode_p2_p2_set;0.010000;0.000000;%;4
+1097;4;33840;U16;;(Upper Limit) 01Working Mode P3 （P3% Set）;upper_limit_01working_mode_p3_p3_set;0.010000;0.000000;%;4
+1098;4;33841;U16;;(Upper Limit) 01Working Mode P4 （P4% Set）;upper_limit_01working_mode_p4_p4_set;0.010000;0.000000;%;4
+1099;4;33842;U16;;(Upper Limit) 01Working Mode P3Tau;upper_limit_01working_mode_p3tau;0.010000;0.000000;s;4
+1100;4;33843;U16;;(Upper Limit) 02Working Mode V1Set;upper_limit_02working_mode_v1set;0.100000;0.000000;V;4
+1101;4;33844;U16;;(Upper Limit) 02Working Mode V2Set;upper_limit_02working_mode_v2set;0.100000;0.000000;V;4
+1102;4;33845;U16;;(Upper Limit) 02Working Mode V3Set;upper_limit_02working_mode_v3set;0.100000;0.000000;V;4
+1103;4;33846;U16;;(Upper Limit) 02Working Mode V4Set;upper_limit_02working_mode_v4set;0.100000;0.000000;V;4
+1104;4;33847;U16;;(Upper Limit) 02Working Mode LeadingQ （MaxLeadingVar%）;upper_limit_02working_mode_leadingq_maxleadingvar;0.010000;0.000000;%;4
+1105;4;33848;I16;;(Upper Limit) 02Working Mode LaggingQ;upper_limit_02working_mode_laggingq;0.010000;0.000000;%;4
+1106;4;33849;U16;;(Upper Limit) 02 Working Mode Plock-in;upper_limit_02_working_mode_plockin;1.000000;0.000000;%;4
+1107;4;33850;U16;;(Upper Limit) 02 Working Mode Plock-out;upper_limit_02_working_mode_plockout;1.000000;0.000000;%;4
+1108;4;33851;U16;;(Upper Limit) 02Working Mode K Parameter;upper_limit_02working_mode_k_parameter;0.010000;0.000000;;4
+1109;4;33852;U16;;(Upper Limit) 02/03/04/05Working mode Q response 3Tau;upper_limit_02030405working_mode_q_response_3tau;0.010000;0.000000;s;4
+1110;4;33853;U16;;(Upper Limit) IEEE1547-2018 Volt-var Vref-time;upper_limit_ieee15472018_voltvar_vreftime;0.100000;0.000000;s;4
+1111;4;33854;U16;;(Upper Limit) NTS631 Volt-var Qdroop;upper_limit_nts631_voltvar_qdroop;0.010000;0.000000;%;4
+1112;4;33855;I16;;(Upper Limit) 02 Working mode V2 Reactive Power %;upper_limit_02_working_mode_v2_reactive_power;0.010000;0.000000;%;4
+1113;4;33856;I16;;(Upper Limit) 02 Working mode V3 Reactive Power %;upper_limit_02_working_mode_v3_reactive_power;0.010000;0.000000;%;4
+1114;4;33857;U16;;(Upper Limit) 02 Working Mode Vref;upper_limit_02_working_mode_vref;0.100000;0.000000;V;4
+1115;4;33858;I16;;(Upper Limit) 03 Working mode Fixed PF;upper_limit_03_working_mode_fixed_pf;0.001000;0.000000;;4
+1116;4;33859;I16;;(Upper Limit) 04 Working Mode fixed reactive power;upper_limit_04_working_mode_fixed_reactive_power;0.010000;0.000000;%;4
+1117;4;33860;U16;;(Upper Limit) 05Working Mode B Power（Pb% Set）;upper_limit_05working_mode_b_powerpb_set;0.010000;0.000000;%;4
+1118;4;33861;U16;;(Upper Limit) 05Working Mode C Power（Pc% Set）;upper_limit_05working_mode_c_powerpc_set;0.010000;0.000000;%;4
+1119;4;33862;I16;;(Upper Limit) 05Working Mode C PF（PFcSet）;upper_limit_05working_mode_c_pfpfcset;0.001000;0.000000;;4
+1120;4;33863;U16;;(Upper Limit) 05Working mode （lockout Vset）;upper_limit_05working_mode_lockout_vset;0.100000;0.000000;V;4
+1121;4;33864;I16;;(Upper Limit) DRM3 Mode Q Percent Set;upper_limit_drm3_mode_q_percent_set;0.010000;0.000000;%;4
+1122;4;33865;I16;;(Upper Limit) DRM7 Mode Q Percent Set;upper_limit_drm7_mode_q_percent_set;0.010000;0.000000;%;4
+1123;4;33866;I16;;(Upper Limit) 0C Working Mode Grid Export P/Q 1 Reactive power %;upper_limit_0c_working_mode_grid_export_pq_1_reactive_power;0.010000;0.000000;%;4
+1124;4;33867;I16;;(Upper Limit) 0C Working Mode Grid Export P/Q 2 Reactive power %;upper_limit_0c_working_mode_grid_export_pq_2_reactive_power;0.010000;0.000000;%;4
+1125;4;33868;I16;;(Upper Limit) 0C Working Mode Grid Export P/Q 3 Reactive power %;upper_limit_0c_working_mode_grid_export_pq_3_reactive_power;0.010000;0.000000;%;4
+1126;4;33869;I16;;(Upper Limit) 0C Working Mode Grid Import P/Q 1 Reactive power %;upper_limit_0c_working_mode_grid_import_pq_1_reactive_power;0.010000;0.000000;%;4
+1127;4;33870;I16;;(Upper Limit) 0C Working Mode Grid Import P/Q 2 Reactive power %;upper_limit_0c_working_mode_grid_import_pq_2_reactive_power;0.010000;0.000000;%;4
+1128;4;33871;I16;;(Upper Limit) 0C Working Mode Grid Import P/Q 3 Reactive power %;upper_limit_0c_working_mode_grid_import_pq_3_reactive_power;0.010000;0.000000;%;4
+1129;4;33872;I16;;(Upper Limit) 0C Working Mode Grid Export P/Q 4 Reactive power %;upper_limit_0c_working_mode_grid_export_pq_4_reactive_power;0.010000;0.000000;%;4
+1130;4;33873;I16;;(Upper Limit) 0C Working Mode Grid Export P/Q 5 Reactive power %;upper_limit_0c_working_mode_grid_export_pq_5_reactive_power;0.010000;0.000000;%;4
+1131;4;33874;U16;;(Upper Limit) 0C Working Mode Grid Export P/Q 1;upper_limit_0c_working_mode_grid_export_pq_1;0.010000;0.000000;%;4
+1132;4;33875;U16;;(Upper Limit) 0C Working Mode Grid Export P/Q 2 Active power %;upper_limit_0c_working_mode_grid_export_pq_2_active_power;0.010000;0.000000;%;4
+1133;4;33876;U16;;(Upper Limit) 0C Working Mode Grid Export P/Q 3 Active power %;upper_limit_0c_working_mode_grid_export_pq_3_active_power;0.010000;0.000000;%;4
+1134;4;33877;U16;;(Upper Limit) 0C Working Mode Grid Export P/Q 4 Active power %;upper_limit_0c_working_mode_grid_export_pq_4_active_power;0.010000;0.000000;%;4
+1135;4;33878;U16;;(Upper Limit) 0C Working Mode Grid Export P/Q 5 Active power %;upper_limit_0c_working_mode_grid_export_pq_5_active_power;0.010000;0.000000;%;4
+1136;4;33879;U16;;(Upper Limit) Power ramp rate limit Wgra;upper_limit_power_ramp_rate_limit_wgra;0.010000;0.000000;%;4
+1137;4;33880;U16;;(Upper Limit) Slope of change in power surge (Wnor);upper_limit_slope_of_change_in_power_surge_wnor;0.010000;0.000000;'%/se cond;4
+1138;4;33881;U16;;(Upper Limit) Slope of change for connection and reconnection (Wcon);upper_limit_slope_of_change_for_connection_and_reconnection_wcon;0.010000;0.000000;'%/se cond;4
+1139;4;33882;U16;;(Upper Limit) EN50549 Fault Trip Restart P_Ramp Rate;upper_limit_en50549_fault_trip_restart_p_ramp_rate;0.100000;0.000000;%;9
+1140;4;33883;U16;;(Upper Limit) EN50549 Startup P_Ramp Rate;upper_limit_en50549_startup_p_ramp_rate;0.100000;0.000000;%;4
+1141;4;33884;U16;;(Upper Limit) Power reduce Slop Limit (Wgra-);upper_limit_power_reduce_slop_limit_wgra;0.010000;0.000000;%;4
+1142;4;33885;U16;;(Upper Limit) 01Freq Derate Mode OV-F Derate（Fstop）;upper_limit_01freq_derate_mode_ovf_deratefstop;0.010000;0.000000;Hz;4
+1143;4;33886;U16;;(Upper Limit) 01Freq Derate Mode UN-F Derate(Grid-Charge;upper_limit_01freq_derate_mode_unf_derategridcharge;0.010000;0.000000;Hz;4
+1144;4;33887;U16;;(Upper Limit) 01Freq Derate Mode OV-F Derate（Fstart）;upper_limit_01freq_derate_mode_ovf_deratefstart;0.010000;0.000000;Hz;4
+1145;4;33888;U16;;(Upper Limit) 01Freq Derate Mode AU UN-F Ramping Up Fdstart;upper_limit_01freq_derate_mode_au_unf_ramping_up_fdstart;0.010000;0.000000;Hz;4
+1146;4;33889;U16;;(Upper Limit) 01Freq Derate Mode UN-F Ramping Up （Fpmax）;upper_limit_01freq_derate_mode_unf_ramping_up_fpmax;0.010000;0.000000;Hz;4
+1147;4;33890;U16;;(Upper Limit) 01Freq Derate Mode OV-F Derate Ftransition;upper_limit_01freq_derate_mode_ovf_derate_ftransition;0.010000;0.000000;Hz;4
+1148;4;33891;U16;;(Upper Limit) 03H/11H/12H/0AH/ 0CH/13HFreq Derate Mode OV-F Derate （Fstart）;upper_limit_03h11h12h0ah_0ch13hfreq_derate_mode_ovf_derate_fstart;0.010000;0.000000;Hz;4
+1149;4;33892;U16;;(Upper Limit) 03H/11H/12H/0AH/ 0CH/13HFreq Derate Mode OV-F Derate （Fdroop）;upper_limit_03h11h12h0ah_0ch13hfreq_derate_mode_ovf_derate_fdroop;0.010000;0.000000;%;4
+1150;4;33893;U16;;(Upper Limit) 04Freq Derate Mode OV-F Derate（Fstart）;upper_limit_04freq_derate_mode_ovf_deratefstart;0.010000;0.000000;Hz;4
+1151;4;33894;U16;;(Upper Limit) 04Freq Derate Mode OV-F Derate（Fstop）;upper_limit_04freq_derate_mode_ovf_deratefstop;0.010000;0.000000;Hz;4
+1152;4;33895;U16;;(Upper Limit);upper_limit_2;0.010000;0.000000;Hz;4
+1153;4;33896;U16;;(Upper Limit) 09Freq Derate Mode OV-F Derate Fstart;upper_limit_09freq_derate_mode_ovf_derate_fstart;0.010000;0.000000;Hz;4
+1154;4;33897;U16;;(Upper Limit) 0DHFreq Derate Mode OV-F Derate （Fdroop）;upper_limit_0dhfreq_derate_mode_ovf_derate_fdroop;0.010000;0.000000;Hz;4
+1155;4;33898;U16;;(Upper Limit) 0EHFreq Derate Mode OV-F Derate（f1）;upper_limit_0ehfreq_derate_mode_ovf_deratef1;0.010000;0.000000;Hz;4
+1156;4;33899;U16;;(Upper Limit) 0EHFreq Derate Mode Hysteresis enable switch;upper_limit_0ehfreq_derate_mode_hysteresis_enable_switch;1.000000;0.000000;;4
+1157;4;33900;U16;;(Upper Limit) 0EHFreq Derate Mode Hysteresis Freq （fstop）;upper_limit_0ehfreq_derate_mode_hysteresis_freq_fstop;0.010000;0.000000;Hz;4
+1158;4;33901;U16;;(Upper Limit) 0EHFreq Derate Mode Hysteresis Freq Response time （Tstop）;upper_limit_0ehfreq_derate_mode_hysteresis_freq_response_time_tstop;1.000000;0.000000;s;4
+1159;4;33902;U16;;(Upper Limit) 0EHFreq Derate Mode OV-F Derate（Droop）;upper_limit_0ehfreq_derate_mode_ovf_deratedroop;0.010000;0.000000;%;4
+1160;4;33903;U16;;(Upper Limit) 0EHFreq Derate Mode OV-F Derate （Tintendelay）;upper_limit_0ehfreq_derate_mode_ovf_derate_tintendelay;0.010000;0.000000;s;4
+1161;4;33904;U16;;(Upper Limit) UN-F Ramping Up （FDstart）;upper_limit_unf_ramping_up_fdstart;0.010000;0.000000;Hz;4
+1162;4;33905;U16;;(Upper Limit) UN-F Ramping Up （FDdroop）;upper_limit_unf_ramping_up_fddroop;0.010000;0.000000;%;4
+1163;4;33906;U16;;(Upper Limit) 13H Freq Derate Mode OV-F Derate Response Time;upper_limit_13h_freq_derate_mode_ovf_derate_response_time;0.010000;0.000000;s;4
+1164;4;33907;U16;;(Upper Limit) Sweden FSM Power Change limit %;upper_limit_sweden_fsm_power_change_limit;0.010000;0.000000;%;4
+1165;4;33908;U16;;(Upper Limit) Sweden FSM Droop;upper_limit_sweden_fsm_droop;0.010000;0.000000;%;4
+1166;4;33909;U16;;(Upper Limit) Sweden FSM Response Dead band;upper_limit_sweden_fsm_response_dead_band;0.001000;0.000000;Hz;4
+1167;4;33910;U16;;(Upper Limit) PowerControl Slope;upper_limit_powercontrol_slope;0.010000;0.000000;'%/m in;4
+1168;4;33911;U16;;(Upper Limit) Power up control slope;upper_limit_power_up_control_slope;0.010000;0.000000;'%/m in;4
+1169;4;33912;U16;;(Upper Limit) Power down control slope;upper_limit_power_down_control_slope;0.010000;0.000000;'%/m in;4
+1170;4;33913;U16;;(Lower Limit) The same parameters for 33834-33910;lower_limit_the_same_parameters_for_3383433910;1.000000;0.000000;;4
+1171;4;34200;U16;;LG Battery 10H/16H Main Battery SOC;lg_battery_10h16h_main_battery_soc;0.001000;0.000000;;4
+1172;4;34201;U16;;LG Battery 10H/16H Main Battery SOH;lg_battery_10h16h_main_battery_soh;0.001000;0.000000;;4
+1173;4;34202;U16;;LG Battery 10H/16H Main Battery Voltage;lg_battery_10h16h_main_battery_voltage;0.100000;0.000000;V;4
+1174;4;34203;I16;;LG Battery 10H/16H Main Battery Current;lg_battery_10h16h_main_battery_current;0.100000;0.000000;A;4
+1175;4;34204;U16;;LG Battery 10H/16H Main Battery Max charge power;lg_battery_10h16h_main_battery_max_charge_power;1.000000;0.000000;W;4
+1176;4;34205;U16;;LG Battery 10H/16H Main Battery Max discharge power;lg_battery_10h16h_main_battery_max_discharge_power;1.000000;0.000000;W;4
+1177;4;34206;U16;;LG Battery 10H/16H;lg_battery_10h16h;1.000000;0.000000;;4
+1178;4;34207;U16;;LG Battery 10H/16H Main Battery DCDC Version（test）;lg_battery_10h16h_main_battery_dcdc_versiontest;1.000000;0.000000;;4
+1179;4;34208;U16;;LG Battery 10H/16H Main Battery BMS Version High;lg_battery_10h16h_main_battery_bms_version_high;1.000000;0.000000;;4
+1180;4;34209;U16;;LG Battery 10H/16H Main Battery BMS Version Low;lg_battery_10h16h_main_battery_bms_version_low;1.000000;0.000000;;4
+1181;4;34210;U16;;LG Battery 10H/16H Main Battery Fault ID;lg_battery_10h16h_main_battery_fault_id;1.000000;0.000000;;9
+1182;4;34211;U16;;LG Battery 10H/16H Main Battery diagnostic result;lg_battery_10h16h_main_battery_diagnostic_result;1.000000;0.000000;;4
+1183;4;34212;U16;;LG Battery 10H/16H Main Battery status/mode;lg_battery_10h16h_main_battery_statusmode;1.000000;0.000000;;9
+1184;4;34213;I16;;LG Battery 10H/16H Main Battery current power;lg_battery_10h16h_main_battery_current_power;1.000000;0.000000;W;4
+1185;4;34214;I16;;LG Battery 10H/16H Main Battery max temperature;TEMP_MAX;0.100000;0.000000;°C;4
+1186;4;34215;U16;;LG Battery 10H/16H Main Battery status flag;lg_battery_10h16h_main_battery_status_flag;1.000000;0.000000;;9
+1187;4;34216;U16;;LG Battery 10H/16H Second Battery SOC;lg_battery_10h16h_second_battery_soc;0.001000;0.000000;;4
+1188;4;34217;U16;;LG Battery 10H/16H Second Battery SOH;lg_battery_10h16h_second_battery_soh;0.001000;0.000000;;4
+1189;4;34218;U16;;LG Battery 10H/16H Second Battery Voltage;lg_battery_10h16h_second_battery_voltage;0.100000;0.000000;V;4
+1190;4;34219;I16;;LG Battery 10H/16H Second Battery Current;lg_battery_10h16h_second_battery_current;0.100000;0.000000;A;4
+1191;4;34220;U16;;LG Battery 10H/16H Second Battery Max charge power;lg_battery_10h16h_second_battery_max_charge_power;1.000000;0.000000;W;4
+1192;4;34221;U16;;LG Battery 10H/16H Second Battery Max discharge power;lg_battery_10h16h_second_battery_max_discharge_power;1.000000;0.000000;W;4
+1193;4;34222;U16;;LG Battery 10H/16H Second Battery DCDC Version （main）;lg_battery_10h16h_second_battery_dcdc_version_main;1.000000;0.000000;;4
+1194;4;34223;U16;;LG Battery 10H/16H Second Battery DCDC Version（test）;lg_battery_10h16h_second_battery_dcdc_versiontest;1.000000;0.000000;;4
+1195;4;34224;U16;;LG Battery 10H/16H Second Battery BMS Version High;lg_battery_10h16h_second_battery_bms_version_high;1.000000;0.000000;;4
+1196;4;34225;U16;;LG Battery 10H/16H Second Battery BMS Version Low;lg_battery_10h16h_second_battery_bms_version_low;1.000000;0.000000;;4
+1197;4;34226;U16;;LG Battery 10H/16H Second Battery Fault ID;lg_battery_10h16h_second_battery_fault_id;1.000000;0.000000;;9
+1198;4;34227;U16;;LG Battery 10H/16H Second Battery diagnostic result;lg_battery_10h16h_second_battery_diagnostic_result;1.000000;0.000000;;4
+1199;4;34228;U16;;LG Battery 10H/16H Second Battery status/mode;lg_battery_10h16h_second_battery_statusmode;1.000000;0.000000;;9
+1200;4;34229;I16;;LG Battery 10H/16H Second Battery current power;lg_battery_10h16h_second_battery_current_power;1.000000;0.000000;W;4
+1201;4;34230;I16;;LG Battery 10H/16H Second Battery max temperature;lg_battery_10h16h_second_battery_max_temperature;0.100000;0.000000;°C;4
+1202;4;34231;U16;;LG Battery 10H/16H Second Battery status flag;lg_battery_10h16h_second_battery_status_flag;1.000000;0.000000;;9
+1203;4;34240;U16;;AFCI board software version number;afci_board_software_version_number;1.000000;0.000000;;4
+1204;4;34241;U16;;Hardware Fault Detection Results of AFCI Board CT Module;hardware_fault_detection_results_of_afci_board_ct_module;1.000000;0.000000;;9
+1205;4;34242;U16;;AFCI board arc fault detect result;afci_board_arc_fault_detect_result;1.000000;0.000000;;9
+1206;4;34243;U16;;Parallel Synchronization Setting Parameter Result;parallel_synchronization_setting_parameter_result;1.000000;0.000000;;4
+1207;4;34244;U16;;SPH software version number;sph_software_version_number;1.000000;0.000000;;4
+1208;4;34245;U16;;SPH running status;sph_running_status;1.000000;0.000000;;9
+1209;4;34246;U16;;SPH load total power;sph_load_total_power;0.100000;0.000000;kW;4
+1210;4;34247;U32;;Total power consumption of SPH load;total_power_consumption_of_sph_load;1.000000;0.000000;kWh;4
+1211;4;34249;U16;;AFCI board communication send count;afci_board_communication_send_count;1.000000;0.000000;;4
+1212;4;34250;U16;;AFCI board communication receive count;afci_board_communication_receive_count;1.000000;0.000000;;4
+1213;4;34251;U16;;AFCI board communication receiving check correct count;afci_board_communication_receiving_check_correct_count;1.000000;0.000000;;4
+1214;4;34252;U16;;SPH working mode;sph_working_mode;1.000000;0.000000;;4
+1215;4;34253;U16;;SPH generator voltage;sph_generator_voltage;0.100000;0.000000;V;4
+1216;4;34254;U16;;SPH AC bus voltage;sph_ac_bus_voltage;0.100000;0.000000;V;4
+1217;4;34255;U16;;SPH load voltage 1;sph_load_voltage_1;0.100000;0.000000;V;4
+1218;4;34256;U16;;SPH load voltage 2;sph_load_voltage_2;0.100000;0.000000;V;4
+1219;4;34257;U16;;SPH load voltage 3;sph_load_voltage_3;0.100000;0.000000;V;4
+1220;4;34258;U16;;SPH load voltage 4;sph_load_voltage_4;0.100000;0.000000;V;4
+1221;4;34259;I16;;Ambient temperature inside SPH;ambient_temperature_inside_sph;0.100000;0.000000;°C;4
+1222;4;34260;U16;;SPH fault word 01;sph_fault_word_01;1.000000;0.000000;;9
+1223;4;34261;U16;;SPH fault word 02;sph_fault_word_02;1.000000;0.000000;;9
+1224;4;34262;U16;;SPH SN write protect;sph_sn_write_protect;1.000000;0.000000;;4
+1225;4;34271;U16;;SPH switch status;sph_switch_status;1.000000;0.000000;;9
+1226;4;34275;U16;;BMS2 battery voltage;bms2_battery_voltage;0.010000;0.000000;V;4
+1227;4;34276;I16;;BMS2 battery current;bms2_battery_current;0.100000;0.000000;A;4
+1228;4;34277;I16;;BMS2 battery temperature;bms2_battery_temperature;0.100000;0.000000;°C;4
+1229;4;34278;U16;;BMS2 battery SOC;bms2_battery_soc;1.000000;0.000000;%;4
+1230;4;34279;U16;;BMS2 battery SOH;bms2_battery_soh;1.000000;0.000000;%;4
+1231;4;34280;U16;;BMS2 battery charging voltage limit;bms2_battery_charging_voltage_limit;0.100000;0.000000;V;4
+1232;4;34281;U16;;BMS2 battery charging current limit;bms2_battery_charging_current_limit;0.100000;0.000000;A;4
+1233;4;34282;U16;;BMS2 battery discharge current limit;bms2_battery_discharge_current_limit;0.100000;0.000000;A;4
+1234;4;34283;U16;;BMS2 battery Warning1;bms2_battery_warning1;1.000000;0.000000;;4
+1235;4;34284;U16;;BMS2 battery Warning2;bms2_battery_warning2;1.000000;0.000000;;4
+1236;4;34285;U16;;BMS2 battery Alarm1;bms2_battery_alarm1;1.000000;0.000000;;9
+1237;4;34286;U16;;BMS2 battery Alarm2;bms2_battery_alarm2;1.000000;0.000000;;9
+1238;4;34287;U16;;BMS2 Battery Alarm3;bms2_battery_alarm3;1.000000;0.000000;;9
+1239;4;34288;U16;;BMS2 battery status;bms2_battery_status;1.000000;0.000000;;9
+1240;4;34289;U16;;Inverter battery 2 voltage;inverter_battery_2_voltage;0.100000;0.000000;V;4
+1241;4;34290;I16;;Inverter battery 2 current;inverter_battery_2_current;0.100000;0.000000;A;4
+1242;4;34291;U16;;Inverter battery 2 current direction;inverter_battery_2_current_direction;1.000000;0.000000;;4
+1243;4;34292;U16;;Built-in Meter AC voltage A;builtin_meter_ac_voltage_a;0.100000;0.000000;V;4
+1244;4;34293;U16;;Built-in Meter AC current A;builtin_meter_ac_current_a;0.010000;0.000000;A;4
+1245;4;34294;U16;;Built-in Meter AC voltage B;builtin_meter_ac_voltage_b;0.100000;0.000000;V;4
+1246;4;34295;U16;;Built-in Meter AC current B;builtin_meter_ac_current_b;0.010000;0.000000;A;4
+1247;4;34296;U16;;Built-in Meter AC voltage C;builtin_meter_ac_voltage_c;0.100000;0.000000;V;4
+1248;4;34297;U16;;Built-in Meter AC current C;builtin_meter_ac_current_c;0.010000;0.000000;A;4
+1249;4;34298;I32;;Built-in Meter active power A;builtin_meter_active_power_a;1.000000;0.000000;W;4
+1250;4;34300;I32;;Built-in Meter active power B;builtin_meter_active_power_b;1.000000;0.000000;W;4
+1251;4;34302;I32;;Built-in Meter active power C;builtin_meter_active_power_c;1.000000;0.000000;W;4
+1252;4;34304;I32;;Built-in Meter total active power;builtin_meter_total_active_power;1.000000;0.000000;W;4
+1253;4;34306;I32;;Built-in Meter reactive power A;builtin_meter_reactive_power_a;1.000000;0.000000;var;4
+1254;4;34308;I32;;Built-in Meter reactive power B;builtin_meter_reactive_power_b;1.000000;0.000000;var;4
+1255;4;34310;I32;;Built-in Meter reactive power C;builtin_meter_reactive_power_c;1.000000;0.000000;var;4
+1256;4;34312;I32;;Built-in Meter total reactive power;builtin_meter_total_reactive_power;1.000000;0.000000;var;4
+1257;4;34314;I32;;Built-in Meter apparent power A;builtin_meter_apparent_power_a;1.000000;0.000000;VA;4
+1258;4;34316;I32;;Built-in Meter apparent power B;builtin_meter_apparent_power_b;1.000000;0.000000;VA;4
+1259;4;34318;I32;;Built-in Meter apparent power C;builtin_meter_apparent_power_c;1.000000;0.000000;VA;4
+1260;4;34320;I32;;Built-in Meter total apparent power;builtin_meter_total_apparent_power;1.000000;0.000000;VA;4
+1261;4;34322;I16;;Built-in Meter power factor;builtin_meter_power_factor;0.010000;0.000000;;4
+1262;4;34323;U16;;Built-in Meter grid frequency;builtin_meter_grid_frequency;0.010000;0.000000;Hz;4
+1263;4;34324;U32;;Built-in Meter grid to;builtin_meter_grid_to;0.010000;0.000000;kWh;4
+1264;4;34326;U32;;Built-in Meter grid delivers total active energy;builtin_meter_grid_delivers_total_active_energy;0.010000;0.000000;kWh;4
+1265;4;34328;U16;;Generator phase A AC voltage;generator_phase_a_ac_voltage;0.100000;0.000000;V;4
+1266;4;34329;U16;;Generator B phase AC voltage;generator_b_phase_ac_voltage;0.100000;0.000000;V;4
+1267;4;34330;U16;;Generator C phase AC voltage;generator_c_phase_ac_voltage;0.100000;0.000000;V;4
+1268;4;34331;U16;;Generator phase A AC current;generator_phase_a_ac_current;0.100000;0.000000;A;4
+1269;4;34332;U16;;Generator B phase AC current;generator_b_phase_ac_current;0.100000;0.000000;A;4
+1270;4;34333;U16;;Generator C phase AC current;generator_c_phase_ac_current;0.100000;0.000000;A;4
+1271;4;34334;U16;;Battery 2 charge and discharge enable setting;battery_2_charge_and_discharge_enable_setting;1.000000;0.000000;;4
+1272;4;34335;U16;;Battery 2 charging and discharging direction setting;battery_2_charging_and_discharging_direction_setting;1.000000;0.000000;;4
+1273;4;34336;U16;;Battery 2 charge and discharge current settings;battery_2_charge_and_discharge_current_settings;0.100000;0.000000;A;4
+1274;4;34337;U16;;Battery 2 charging current maximum setting;battery_2_charging_current_maximum_setting;0.100000;0.000000;A;4
+1275;4;34338;U16;;Battery 2 discharge current maximum setting;battery_2_discharge_current_maximum_setting;0.100000;0.000000;A;4
+1276;4;34339;U16;;Battery 2 undervoltage protection setting;battery_2_undervoltage_protection_setting;0.100000;0.000000;V;4
+1277;4;34340;U16;;Battery 2 float voltage setting;battery_2_float_voltage_setting;0.100000;0.000000;V;4
+1278;4;34341;U16;;Battery 2 average charging voltage setting;battery_2_average_charging_voltage_setting;0.100000;0.000000;V;4
+1279;4;34342;U16;;Battery 2 overvoltage protection settings;battery_2_overvoltage_protection_settings;0.100000;0.000000;V;4
+1280;4;34343;U16;;Grid side load power high word;grid_side_load_power_high_word;1.000000;0.000000;W;4
+1281;4;34344;I16;;Backup load power high word;backup_load_power_high_word;1.000000;0.000000;W;4
+1282;4;34345;U16;;BMS additional information identification;bms_additional_information_identification;1.000000;0.000000;;4
+1283;4;34346;U16;;BMS discharge voltage limit value;bms_discharge_voltage_limit_value;0.100000;0.000000;V;4
+1284;4;34347;U16;;BMS status;bms_status;1.000000;0.000000;;9
+1285;4;34348;U16;;Minimum single cell voltage;minimum_single_cell_voltage;0.001000;0.000000;V;4
+1286;4;34349;U16;;Maximum single cell voltage;maximum_single_cell_voltage;0.001000;0.000000;V;4
+1287;4;34350;U16;;Minimum single cell temperature;minimum_single_cell_temperature;0.100000;0.000000;°C;4
+1288;4;34351;U16;;Maximum single cell temperature;maximum_single_cell_temperature;0.100000;0.000000;°C;4
+1289;4;34352;U16;;The lowest voltage cell location is 1;the_lowest_voltage_cell_location_is_1;1.000000;0.000000;;4
+1290;4;34353;U16;;The lowest voltage cell location is 2;the_lowest_voltage_cell_location_is_2;1.000000;0.000000;;4
+1291;4;34354;U16;;The highest voltage cell location is 1;the_highest_voltage_cell_location_is_1;1.000000;0.000000;;4
+1292;4;34355;U16;;The highest voltage cell location is 2;the_highest_voltage_cell_location_is_2;1.000000;0.000000;;4
+1293;4;34356;U16;;The lowest temperature cell location is 1;the_lowest_temperature_cell_location_is_1;1.000000;0.000000;;4
+1294;4;34357;U16;;The lowest temperature cell location 2;the_lowest_temperature_cell_location_2;1.000000;0.000000;;4
+1295;4;34358;U16;;The highest temperature cell location 1;the_highest_temperature_cell_location_1;1.000000;0.000000;;4
+1296;4;34359;U16;;The highest temperature cell location 2;the_highest_temperature_cell_location_2;1.000000;0.000000;;4
+1297;4;34360;U32;;Total installed capacity;total_installed_capacity;1.000000;0.000000;Ah;4
+1298;4;34362;U16;;Cycles;cycles;1.000000;0.000000;;4
+1299;4;34363;U16;;Number of parallel connections;number_of_parallel_connections;1.000000;0.000000;;4
+1300;4;34364;U16;;Number of battery strings (number of single cell strings in;number_of_battery_strings_number_of_single_cell_strings_in;1.000000;0.000000;;4
+1301;4;34365;U16;;Number of series battery modules;number_of_series_battery_modules;1.000000;0.000000;;4
+1302;4;36000;U16;;Mapping function version number;mapping_function_version_number;1.000000;0.000000;;4
+1303;4;36001;U16;;Number of Mappingped function registers;number_of_mappingped_function_registers;1.000000;0.000000;;4
+1304;4;36018;U16;;Mapping system time year;mapping_system_time_year;1.000000;0.000000;;4
+1305;4;36019;U16;;Mapping system time month;mapping_system_time_month;1.000000;0.000000;;4
+1306;4;36020;U16;;Mapping system time day;mapping_system_time_day;1.000000;0.000000;;4
+1307;4;36021;U16;;Mapping system time hour;mapping_system_time_hour;1.000000;0.000000;;4
+1308;4;36022;U16;;Mapping system time min;mapping_system_time_min;1.000000;0.000000;;4
+1309;4;36023;U16;;Mapping system time second;mapping_system_time_second;1.000000;0.000000;;4
+1310;4;36024;U16;;Mapping inverter current status;mapping_inverter_current_status;1.000000;0.000000;;9
+1311;4;36025;U16;;Mapping function switch status;mapping_function_switch_status;1.000000;0.000000;;9
+1312;4;36026;U16;;Mapping inverter working status;mapping_inverter_working_status;1.000000;0.000000;;9
+1313;4;36027;U16;;Mapping parallel unit number setting value;mapping_parallel_unit_number_setting_value;1.000000;0.000000;;4
+1314;4;36028;U16;;Mapping the online status of each inverter in the parallel system;mapping_the_online_status_of_each_inverter_in_the_parallel_system;1.000000;0.000000;;9
+1315;4;36029;U16;;Mapping generator settings switch:;mapping_generator_settings_switch;1.000000;0.000000;;4
+1316;4;36030;U16;;Mapping Meter Installation Locations;mapping_meter_installation_locations;1.000000;0.000000;;4
+1317;4;36031;U16;;Mapping battery type;mapping_battery_type;1.000000;0.000000;;4
+1318;4;36032;U32;;Mappingped total input power in pV;mappingped_total_input_power_in_pv;1.000000;0.000000;W;4
+1319;4;36034;U16;;Mapping pV power generation of the day;mapping_pv_power_generation_of_the_day;0.100000;0.000000;kWh;4
+1320;4;36035;U16;;Mapping Backup load enable;mapping_backup_load_enable;1.000000;0.000000;;4
+1321;4;36036;I16;;Mapping the active power of phase A of the backup side power;mapping_the_active_power_of_phase_a_of_the_backup_side_power;10.000000;0.000000;W;4
+1322;4;36037;I16;;Mapping the active power of phase B of the backup side power;mapping_the_active_power_of_phase_b_of_the_backup_side_power;10.000000;0.000000;W;4
+1323;4;36038;I16;;Mapping the active power of phase C of the backup side power;mapping_the_active_power_of_phase_c_of_the_backup_side_power;10.000000;0.000000;W;4
+1324;4;36039;U16;;Mapping the electricity consumption of the backup load TODAY;mapping_the_electricity_consumption_of_the_backup_load_today;0.100000;0.000000;kWh;4
+1325;4;36040;U16;;Mapping grid-side load power;mapping_gridside_load_power;1.000000;0.000000;W;4
+1326;4;36041;U16;;Mapping grid-side;mapping_gridside;0.100000;0.000000;kWh;4
+1327;4;36042;I16;;Mapping generator input power;mapping_generator_input_power;10.000000;0.000000;W;4
+1328;4;36043;U16;;Mapping the daily power generation of the generator;mapping_the_daily_power_generation_of_the_generator;0.100000;0.000000;kWh;4
+1329;4;36044;U16;;Mapping Inverter Battery Voltage;mapping_inverter_battery_voltage;0.100000;0.000000;V;4
+1330;4;36045;I16;;Mapping Inverter Battery Current;mapping_inverter_battery_current;0.100000;0.000000;A;4
+1331;4;36046;U16;;Mapping inverter battery current direction;mapping_inverter_battery_current_direction;1.000000;0.000000;;4
+1332;4;36047;I32;;Mapping inverter battery power;mapping_inverter_battery_power;1.000000;0.000000;W;4
+1333;4;36049;U16;;Mapping battery charging capacity today;mapping_battery_charging_capacity_today;0.100000;0.000000;kWh;4
+1334;4;36050;U16;;Mapping battery discharging capacity today;mapping_battery_discharging_capacity_today;0.100000;0.000000;kWh;4
+1335;4;36051;U16;;Mapping BMS battery capacity SOC;mapping_bms_battery_capacity_soc;1.000000;0.000000;;4
+1336;4;36052;U16;;Mapping BMS battery voltage;mapping_bms_battery_voltage;0.010000;0.000000;V;4
+1337;4;36053;I16;;Mapping BMS battery current，;mapping_bms_battery_current;0.100000;0.000000;A;4
+1338;4;36054;U16;;Mapping AC voltage A on the public grid side;mapping_ac_voltage_a_on_the_public_grid_side;0.100000;0.000000;V;4
+1339;4;36055;U16;;Mapping AC voltage B on the public grid side;mapping_ac_voltage_b_on_the_public_grid_side;0.100000;0.000000;V;4
+1340;4;36056;U16;;Mapping AC voltage C on the public grid side;mapping_ac_voltage_c_on_the_public_grid_side;0.100000;0.000000;V;4
+1341;4;36057;I32;;Mapping the total active power on the public grid side (the;mapping_the_total_active_power_on_the_public_grid_side_the;1.000000;0.000000;W;4
+1342;4;36059;I32;;Mapping the total active power on the public grid side (the meter is on the load side);mapping_the_total_active_power_on_the_public_grid_side_the_meter_is_on_the_load_side;1.000000;0.000000;W;4
+1343;4;36061;U16;;Mapping the grid sell electricity TODAY;mapping_the_grid_sell_electricity_today;0.100000;0.000000;kWh;4
+1344;4;36062;U16;;Mapping the grid purchase electricity TODAY;mapping_the_grid_purchase_electricity_today;0.100000;0.000000;kWh;4
+1345;4;36063;U16;;Mapping parallel inverter AC current;mapping_parallel_inverter_ac_current;0.100000;0.000000;A;4
+1346;4;36064;U16;;Mapping parallel inverter AC voltages;mapping_parallel_inverter_ac_voltages;0.100000;0.000000;V;4
+1347;4;36065;I16;;Mapping parallel inverter power;mapping_parallel_inverter_power;0.100000;0.000000;kW;4
+1348;4;36066;U16;;Map BMS battery voltage high byte;map_bms_battery_voltage_high_byte;0.010000;0.000000;V;4

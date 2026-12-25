@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Deye",
+  "range": "SUN_Hybrid_1Ph_V118",
+  "updated_at": "2026-12-25T14:29:18+00:00",
+  "sources": [
+    {
+      "filename": "Deye_Modbus_Protocol_V118.pdf",
+      "size_bytes": 1392821,
+      "sha256": "7444d2ef7dee282d5dbc734e73d6792788bc8a323ca532c8202d8d5f976b3717"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_Deye_SUN_Hybrid_1Ph_V118_Generic.csv": {
+      "file": "WebdynSunPM/INV_Deye_SUN_Hybrid_1Ph_V118_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "5ce04c4bf9ee808a68bbb989eeeb42d18280e1148fe218aba9d0cadbafe68316",
+      "size_bytes": 8838,
+      "register_count": 108,
+      "updated_at": "2026-12-25T14:29:18+00:00",
+      "sources": [
+        "Deye_Modbus_Protocol_V118.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5ce04c4bf9ee808a68bbb989eeeb42d18280e1148fe218aba9d0cadbafe68316",
+          "size_bytes": 8838,
+          "register_count": 108,
+          "updated_at": "2026-12-25T14:29:18+00:00",
+          "sources": [
+            "Deye_Modbus_Protocol_V118.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_Deye_SUN_Hybrid_1Ph_V118_Generic.ini": {
+      "file": "WebdynSun/INV_Deye_SUN_Hybrid_1Ph_V118_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "a07b771f41f252913e81b3bb2f107a754c931285942eaa5729d91676aabe9f18",
+      "size_bytes": 6429,
+      "register_count": 108,
+      "updated_at": "2026-12-25T14:29:18+00:00",
+      "sources": [
+        "Deye_Modbus_Protocol_V118.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "a07b771f41f252913e81b3bb2f107a754c931285942eaa5729d91676aabe9f18",
+          "size_bytes": 6429,
+          "register_count": 108,
+          "updated_at": "2026-12-25T14:29:18+00:00",
+          "sources": [
+            "Deye_Modbus_Protocol_V118.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}
