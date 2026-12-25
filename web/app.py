@@ -19,9 +19,7 @@ from typing import Any
 
 import anyio
 
-_APP_PARENT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-if _APP_PARENT not in sys.path:
-    sys.path.insert(0, _APP_PARENT)
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool

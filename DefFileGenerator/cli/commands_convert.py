@@ -345,7 +345,6 @@ def run_command(
     Args:
         args: Parsed command line arguments.
     """
-    extract_fn = _perform_extraction if perform_extraction_fn is None else perform_extraction_fn
     gen_fn = run_generator if run_generator_fn is None else run_generator_fn
     template = getattr(args, "template", False)
     m_name = getattr(args, "manufacturer", None)

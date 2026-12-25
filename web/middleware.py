@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 from collections.abc import Callable, Coroutine
 from typing import Any
@@ -210,7 +211,9 @@ class BrowserSecurityMiddleware:
             origin = headers.get("origin")
             expected = f"{scope['scheme']}://{headers.get('host', '')}"
             raw_allowed = os.environ.get("DEFFILEGEN_CORS_ORIGINS", "").strip()
-            allowed_origins = {o.strip() for o in raw_allowed.split(",") if o.strip()} if raw_allowed else set()
+            allowed_origins = (
+                {o.strip() for o in raw_allowed.split(",") if o.strip()} if raw_allowed else set()
+            )
             if (origin and origin != expected and origin not in allowed_origins) or headers.get(
                 "sec-fetch-site"
             ) in (
