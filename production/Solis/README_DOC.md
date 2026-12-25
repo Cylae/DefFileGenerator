@@ -3,8 +3,8 @@
 Répertoire de traçabilité reliant chaque fichier de définition certifié sous [`production/Solis/`](./) à sa documentation constructeur officielle archivée.
 
 - **Équipementier** : `Solis`
-- **Gammes / modèles** : `13`
-- **Définitions WebdynSunPM (`.csv`)** : `13`
+- **Gammes / modèles** : `14`
+- **Définitions WebdynSunPM (`.csv`)** : `14`
 - **Matrice globale** : [`production/SOURCES.md`](../SOURCES.md) · [`production/CATALOG.json`](../CATALOG.json)
 - **Archive des sources** : [`sources/Solis/README_DOC.md`](../../sources/Solis/README_DOC.md)
 
@@ -19,6 +19,7 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 | **Inverter_Standard** | `INV` | `88` | [`INV_Solis_Inverter_Standard_Generic.csv`](./Inverter_Standard/WebdynSunPM/INV_Solis_Inverter_Standard_Generic.csv) | [`INV_Solis_Inverter_Standard_Generic.ini`](./Inverter_Standard/WebdynSun/INV_Solis_Inverter_Standard_Generic.ini) | [RS485_MODBUS Solis PV Grid-Connected Inverter.pdf](../../sources/Solis/RS485_MODBUS%C2%A0Solis%20PV%C2%A0Grid-Connected%C2%A0Inverter.pdf) | `e33c82d8a368...` | Archive locale vérifiée |
 | **Modbus** | `INV` | `45` | [`INV_Solis_Modbus_Generic.csv`](./Modbus/WebdynSunPM/INV_Solis_Modbus_Generic.csv) | [`INV_Solis_Modbus_Generic.ini`](./Modbus/WebdynSun/INV_Solis_Modbus_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
 | **MODBUS_solis** | `INV` | `42` | [`INV_Solis_MODBUS_solis_Generic.csv`](./MODBUS_solis/WebdynSunPM/INV_Solis_MODBUS_solis_Generic.csv) | [`INV_Solis_MODBUS_solis_Generic.ini`](./MODBUS_solis/WebdynSun/INV_Solis_MODBUS_solis_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **RHI_S6_Hybrid** | `INV` | `1348` | [`INV_Solis_RHI_S6_Hybrid_Generic.csv`](./RHI_S6_Hybrid/WebdynSunPM/INV_Solis_RHI_S6_Hybrid_Generic.csv) | [`INV_Solis_RHI_S6_Hybrid_Generic.ini`](./RHI_S6_Hybrid/WebdynSun/INV_Solis_RHI_S6_Hybrid_Generic.ini) | [RS485_Solis_HybridInverters.pdf](../../sources/Solis/RS485_Solis_HybridInverters.pdf) | `1a19b92441fa...` | Archive locale vérifiée |
 | **Solis** | `INV` | `455` | [`INV_Solis_SOLIS_Generic.csv`](./Solis/WebdynSunPM/INV_Solis_SOLIS_Generic.csv) | [`INV_Solis_SOLIS_Generic.ini`](./Solis/WebdynSun/INV_Solis_SOLIS_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
 | **Solis_25_66K_Controls** | `INV` | `12` | [`INV_Solis_Solis_25_66K_Controls.csv`](./Solis_25_66K_Controls/WebdynSunPM/INV_Solis_Solis_25_66K_Controls.csv) | [`INV_Solis_Solis_25_66K_Controls.ini`](./Solis_25_66K_Controls/WebdynSun/INV_Solis_Solis_25_66K_Controls.ini) | [sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15.xlsx](../../sources/Solis/sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15.xlsx) | `d58a97fcd0d0...` | Archive locale vérifiée |
 | **Solis_25_66K_SunSpec** | `INV` | `81` | [`INV_Solis_Solis_25_66K_SunSpec.csv`](./Solis_25_66K_SunSpec/WebdynSunPM/INV_Solis_Solis_25_66K_SunSpec.csv) | [`INV_Solis_Solis_25_66K_SunSpec.ini`](./Solis_25_66K_SunSpec/WebdynSun/INV_Solis_Solis_25_66K_SunSpec.ini) | [sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15.xlsx](../../sources/Solis/sunspec-pics-solis-25-66k-us-001-for-white-labeling_1_2_updated_7-15.xlsx) | `d58a97fcd0d0...` | Archive locale vérifiée |

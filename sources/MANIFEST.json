@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-25T14:09:01.692692+00:00",
-  "total_documents": 464,
-  "total_manufacturers": 121,
+  "last_updated": "2026-12-25T17:47:51.943276+00:00",
+  "total_documents": 543,
+  "total_manufacturers": 123,
   "total_unlinked_legacy_vendors": 37,
   "documents": [
     {
@@ -617,9 +617,15 @@
         "ADAM-6200 User Manual Ed.5 FINAL"
       ],
       "definitions_generated": [
-        "OTH_Advantech_6224_Generic.csv"
+        "OTH_Advantech_6224_Generic.csv",
+        "OTH_Advantech_ADAM_6250_Generic.csv",
+        "OTH_Advantech_ADAM_6251_Generic.csv",
+        "OTH_Advantech_ADAM_6256_Generic.csv",
+        "OTH_Advantech_ADAM_6260_Generic.csv",
+        "OTH_Advantech_ADAM_6266_Generic.csv",
+        "SEN_Advantech_ADAM_6217_Generic.csv"
       ],
-      "indexed_at": "2026-12-25T14:09:01.692692+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-ALG-001",
@@ -781,9 +787,10 @@
         "SunSpec Model 101 Inverter SinglePhase"
       ],
       "definitions_generated": [
+        "INV_SunSpec_Inverter_1Ph_101_Generic.csv",
         "OTH_Axun_SunSpecInformationModelReference_Generic.csv"
       ],
-      "indexed_at": "2026-12-25T14:09:01.692692+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-AXU-002",
@@ -808,9 +815,18 @@
         "SunSpec Model 103 Inverter ThreePhase"
       ],
       "definitions_generated": [
+        "BAT_SunSpec_Inverter_Storage_124_Generic.csv",
+        "INV_SunSpec_Inverter_3Ph_103_Generic.csv",
+        "INV_SunSpec_Inverter_Controls_123_Generic.csv",
+        "INV_SunSpec_Inverter_MPPT_160_Generic.csv",
+        "INV_SunSpec_Inverter_Settings_121_Generic.csv",
+        "INV_SunSpec_Inverter_Status_122_Generic.csv",
+        "INV_SunSpec_Inverter_VoltVar_126_Generic.csv",
+        "INV_SunSpec_Inverter_VoltWatt_132_Generic.csv",
+        "INV_SunSpec_Inverter_WattPF_131_Generic.csv",
         "OTH_Axun_SunSpecInformationModelReference_Generic.csv"
       ],
-      "indexed_at": "2026-12-25T14:09:01.692692+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-AXU-003",
@@ -835,9 +851,63 @@
         "SunSpec Model 1 Common"
       ],
       "definitions_generated": [
-        "OTH_Axun_SunSpecInformationModelReference_Generic.csv"
+        "BAT_SunSpec_DER_700_Storage_713_Generic.csv",
+        "BAT_SunSpec_FlowBattery_String_807_Generic.csv",
+        "BAT_SunSpec_Inverter_Storage_124_Generic.csv",
+        "BAT_SunSpec_LiIon_Bank_803_Generic.csv",
+        "BAT_SunSpec_LiIon_Module_805_Generic.csv",
+        "BAT_SunSpec_LiIon_String_804_Generic.csv",
+        "BAT_SunSpec_Storage_Base_802_Generic.csv",
+        "INV_SunSpec_DER_700_Controls_Generic.csv",
+        "INV_SunSpec_DER_700_Core_Generic.csv",
+        "INV_SunSpec_DER_700_EnterService_703_Generic.csv",
+        "INV_SunSpec_DER_700_FreqDroop_711_Generic.csv",
+        "INV_SunSpec_DER_700_TripHF_710_Generic.csv",
+        "INV_SunSpec_DER_700_TripHV_708_Generic.csv",
+        "INV_SunSpec_DER_700_TripLF_709_Generic.csv",
+        "INV_SunSpec_DER_700_TripLV_707_Generic.csv",
+        "INV_SunSpec_DER_700_VoltVar_705_Generic.csv",
+        "INV_SunSpec_DER_700_VoltWatt_706_Generic.csv",
+        "INV_SunSpec_DER_700_WattVar_712_Generic.csv",
+        "INV_SunSpec_Inverter_1Ph_101_Generic.csv",
+        "INV_SunSpec_Inverter_3Ph_103_Generic.csv",
+        "INV_SunSpec_Inverter_Controls_123_Generic.csv",
+        "INV_SunSpec_Inverter_Float_1Ph_111_Generic.csv",
+        "INV_SunSpec_Inverter_Float_3Ph_113_Generic.csv",
+        "INV_SunSpec_Inverter_Float_SplitPh_112_Generic.csv",
+        "INV_SunSpec_Inverter_MPPT_160_Generic.csv",
+        "INV_SunSpec_Inverter_Settings_121_Generic.csv",
+        "INV_SunSpec_Inverter_SplitPh_102_Generic.csv",
+        "INV_SunSpec_Inverter_Status_122_Generic.csv",
+        "INV_SunSpec_Inverter_VoltVar_126_Generic.csv",
+        "INV_SunSpec_Inverter_VoltWatt_132_Generic.csv",
+        "INV_SunSpec_Inverter_WattPF_131_Generic.csv",
+        "MET_SunSpec_Meter_1Ph_201_Generic.csv",
+        "MET_SunSpec_Meter_3Ph_Delta_204_Generic.csv",
+        "MET_SunSpec_Meter_3Ph_Wye_203_Generic.csv",
+        "MET_SunSpec_Meter_Float_1Ph_211_Generic.csv",
+        "MET_SunSpec_Meter_Float_3Ph_Delta_214_Generic.csv",
+        "MET_SunSpec_Meter_Float_3Ph_Wye_213_Generic.csv",
+        "MET_SunSpec_Meter_Float_SplitPh_212_Generic.csv",
+        "MET_SunSpec_Meter_Secure_AC_220_Generic.csv",
+        "MET_SunSpec_Meter_SplitPh_202_Generic.csv",
+        "OTH_Axun_SunSpecInformationModelReference_Generic.csv",
+        "OTH_SunSpec_SolarModule_501_Generic.csv",
+        "OTH_SunSpec_SolarModule_502_Generic.csv",
+        "OTH_SunSpec_StringCombiner_401_Generic.csv",
+        "OTH_SunSpec_StringCombiner_402_Generic.csv",
+        "OTH_SunSpec_StringCombiner_Adv_403_Generic.csv",
+        "OTH_SunSpec_StringCombiner_Adv_404_Generic.csv",
+        "OTH_SunSpec_Tracker_Controller_601_Generic.csv",
+        "SEN_SunSpec_GPS_Location_305_Generic.csv",
+        "SEN_SunSpec_Inclinometer_304_Generic.csv",
+        "SEN_SunSpec_Irradiance_302_Generic.csv",
+        "SEN_SunSpec_Meteo_Station_307_Generic.csv",
+        "SEN_SunSpec_Mini_Meteo_308_Generic.csv",
+        "SEN_SunSpec_ModuleTemp_303_Generic.csv",
+        "SEN_SunSpec_Reference_Point_306_Generic.csv"
       ],
-      "indexed_at": "2026-12-25T14:09:01.692692+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-BD-001",
@@ -871,6 +941,33 @@
       "manufacturer": "Bender",
       "category": "Protocol",
       "document_role": "primary_spec",
+      "range_or_family": "Bender_iso685_Modbus_TCP_EN",
+      "title": "Bender iso685 Modbus TCP EN",
+      "filename": "Bender_iso685_Modbus_TCP_EN.pdf",
+      "relative_path": "sources/Bender/Bender_iso685_Modbus_TCP_EN.pdf",
+      "file_format": "PDF",
+      "size_bytes": 680344,
+      "sha256": "b9c17a27c369dcc4efbf2ead56c9c6ae904f5ce80d1d9c5064a2fb0c2072369c",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Bender iso685 Modbus TCP EN"
+      ],
+      "definitions_generated": [
+        "MET_Bender_iso685_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-BEN-002",
+      "manufacturer": "Bender",
+      "category": "Protocol",
+      "document_role": "primary_spec",
       "range_or_family": "isoPV1685RTU_D00007_A_XXEN",
       "title": "isoPV1685RTU D00007 A XXEN",
       "filename": "isoPV1685RTU_D00007_A_XXEN.pdf",
@@ -891,7 +988,7 @@
       "definitions_generated": [
         "MET_Bender_ISO_Generic.csv"
       ],
-      "indexed_at": "2026-12-25T14:09:01.692692+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-BLE-001",
@@ -2053,6 +2150,35 @@
       "manufacturer": "Deye",
       "category": "Protocol",
       "document_role": "primary_spec",
+      "range_or_family": "Deye_Modbus_Protocol_V118",
+      "title": "Deye Modbus Protocol V118",
+      "filename": "Deye_Modbus_Protocol_V118.pdf",
+      "relative_path": "sources/Deye/Deye_Modbus_Protocol_V118.pdf",
+      "file_format": "PDF",
+      "size_bytes": 1392821,
+      "sha256": "7444d2ef7dee282d5dbc734e73d6792788bc8a323ca532c8202d8d5f976b3717",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Deye Modbus Protocol V118"
+      ],
+      "definitions_generated": [
+        "INV_Deye_SUN_Hybrid_1Ph_V118_Generic.csv",
+        "INV_Deye_SUN_Microinverter_V118_Generic.csv",
+        "INV_Deye_SUN_String_V118_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-DEY-002",
+      "manufacturer": "Deye",
+      "category": "Protocol",
+      "document_role": "primary_spec",
       "range_or_family": "SUN 30-60K-G03 user manual",
       "title": "SUN 30 60K G03 user manual",
       "filename": "SUN 30-60K-G03 user manual.pdf",
@@ -2073,10 +2199,10 @@
       "definitions_generated": [
         "OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
-      "document_id": "SRC-DEY-002",
+      "document_id": "SRC-DEY-003",
       "manufacturer": "Deye",
       "category": "Protocol",
       "document_role": "sunspec_pics",
@@ -2102,7 +2228,7 @@
         "INV_Deye_SUN_0820_SunSpec.csv",
         "OTH_Deye_Sunspec-PICS-DEYE-SUN-0820_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-DYN-PROTOCOL-CSV",
@@ -2275,6 +2401,33 @@
       "manufacturer": "Eastron",
       "category": "Protocol",
       "document_role": "primary_spec",
+      "range_or_family": "Eastron_SDM630MCT_Modbus_Protocol_V1.7",
+      "title": "Eastron SDM630MCT Modbus Protocol V1.7",
+      "filename": "Eastron_SDM630MCT_Modbus_Protocol_V1.7.pdf",
+      "relative_path": "sources/Eastron/Eastron_SDM630MCT_Modbus_Protocol_V1.7.pdf",
+      "file_format": "PDF",
+      "size_bytes": 577716,
+      "sha256": "3f48bbb3bd7ffc55707fe2f6c4b7d0022b14379b111880a4457d117e74f38281",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Eastron SDM630MCT Modbus Protocol V1.7"
+      ],
+      "definitions_generated": [
+        "MET_Eastron_SDM630MCT_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-EAS-004",
+      "manufacturer": "Eastron",
+      "category": "Protocol",
+      "document_role": "primary_spec",
       "range_or_family": "Eastron_SDM72D_M_Modbus_Protocol",
       "title": "Eastron SDM72D M Modbus Protocol",
       "filename": "Eastron_SDM72D_M_Modbus_Protocol.pdf",
@@ -2295,10 +2448,10 @@
       "definitions_generated": [
         "MET_Eastron_SDM72D_M_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
-      "document_id": "SRC-EAS-004",
+      "document_id": "SRC-EAS-005",
       "manufacturer": "Eastron",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -2322,7 +2475,7 @@
       "definitions_generated": [
         "MET_Eastron_SDM630_Modbus_V2_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-ECS-001",
@@ -2720,8 +2873,10 @@
       "models_covered": [
         "FoxESS Modbus Protocol--20260701 (V1.05.05.00)"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "INV_FoxESS_Commercial_V1_05_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-FOX-005",
@@ -2823,6 +2978,7 @@
       "definitions_generated": [
         "BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv",
         "BAT_FoxESS_G_MAX_Generic.csv",
+        "INV_FoxESS_Commercial_V1_05_Generic.csv",
         "INV_FoxESS_H1_G1_AC1_Generic.csv",
         "INV_FoxESS_H1_G2_P1_Generic.csv",
         "INV_FoxESS_H3_Generic.csv",
@@ -2831,7 +2987,7 @@
         "INV_FoxESS_R_Series_Generic.csv",
         "INV_FoxESS_R_V_H3plus_GmaxPlus_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-FOX-009",
@@ -4015,8 +4171,10 @@
       "models_covered": [
         "GoodWe grid-tied MTG2SMTSDTG2MSDNSXS Series Modbus Protocol-Costomer Version V1.1 230301 (5)"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "INV_GoodWe_MT_SMT_SDT_G2_V1_1_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-GOO-011",
@@ -4287,9 +4445,10 @@
         "01. Fiche technique LUNA2000-S1"
       ],
       "definitions_generated": [
+        "BAT_Huawei_LUNA2000C_Generic.csv",
         "BAT_Huawei_LUNA2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-002",
@@ -4368,10 +4527,11 @@
         "LUNA2000C Modbus Port Definitions"
       ],
       "definitions_generated": [
+        "BAT_Huawei_LUNA2000C_Generic.csv",
         "BAT_Huawei_LUNA2000_Generic.csv",
         "BAT_Huawei_Luna_2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-005",
@@ -4396,11 +4556,12 @@
         "Manuel d'utilisation Smart Power Control System LUNA2000-100KTL-M1"
       ],
       "definitions_generated": [
+        "BAT_Huawei_LUNA2000C_Generic.csv",
         "BAT_Huawei_LUNA2000_Generic.csv",
         "INV_Huawei_SmartLogger_Generic.csv",
         "MET_Huawei_Power_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-006",
@@ -4425,10 +4586,11 @@
         "Manuel d'utilisation Smart String ESS LUNA2000-(97KWH-1H1, 129KWH-2H1, 161KWH-2H1, 200KWH-2H1)"
       ],
       "definitions_generated": [
+        "BAT_Huawei_LUNA2000C_Generic.csv",
         "BAT_Huawei_LUNA2000_Generic.csv",
         "INV_Huawei_SmartLogger_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-007",
@@ -4453,9 +4615,15 @@
         "SUN2000 33-40 KTL MODBUS Interface Definitions"
       ],
       "definitions_generated": [
+        "INV_Huawei_SUN2000LC_Generic.csv",
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv",
+        "INV_Huawei_SUN2000MC_Generic.csv",
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv",
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-008",
@@ -4483,9 +4651,15 @@
         "INV_Huawei_364233-A_Generic.csv",
         "INV_Huawei_364233-A_noBF_Generic.csv",
         "INV_Huawei_Modbus_364233-A_Generic.csv",
+        "INV_Huawei_SUN2000LC_Generic.csv",
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv",
+        "INV_Huawei_SUN2000MC_Generic.csv",
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv",
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-009",
@@ -4510,9 +4684,15 @@
         "SUN2000 8 10121517202328KTL MODBUS Interface Definitions"
       ],
       "definitions_generated": [
+        "INV_Huawei_SUN2000LC_Generic.csv",
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv",
+        "INV_Huawei_SUN2000MC_Generic.csv",
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv",
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-010",
@@ -4537,9 +4717,15 @@
         "SUN2000-(12KTL-25KTL)-M5 Series User Manual"
       ],
       "definitions_generated": [
+        "INV_Huawei_SUN2000LC_Generic.csv",
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv",
+        "INV_Huawei_SUN2000MC_Generic.csv",
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv",
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-011",
@@ -4564,9 +4750,15 @@
         "SUN2000-(29.9KTL, 33KTL-A, 36KTL, 42KTL) User Manual"
       ],
       "definitions_generated": [
+        "INV_Huawei_SUN2000LC_Generic.csv",
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv",
+        "INV_Huawei_SUN2000MC_Generic.csv",
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv",
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-012",
@@ -4591,9 +4783,15 @@
         "SUN2000-(30K, 40K)-MC0 Series User Manual"
       ],
       "definitions_generated": [
+        "INV_Huawei_SUN2000LC_Generic.csv",
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv",
+        "INV_Huawei_SUN2000MC_Generic.csv",
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv",
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-013",
@@ -4618,9 +4816,15 @@
         "SUN2000-(50KTL-M060KTL-M065KTL-M070KTL-INM070KTL-C175KTL-C1) MODBUS Interface Definitions (003)"
       ],
       "definitions_generated": [
+        "INV_Huawei_SUN2000LC_Generic.csv",
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv",
+        "INV_Huawei_SUN2000MC_Generic.csv",
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv",
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-014",
@@ -4645,9 +4849,15 @@
         "SUN2000-(50KTL-ZHM3, 50KTL-M3, 50KTL-BRM3) User Manual"
       ],
       "definitions_generated": [
+        "INV_Huawei_SUN2000LC_Generic.csv",
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv",
+        "INV_Huawei_SUN2000MC_Generic.csv",
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv",
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-015",
@@ -4672,9 +4882,15 @@
         "SUN2000-(5K-12K)-MAP0 Series User Manual"
       ],
       "definitions_generated": [
+        "INV_Huawei_SUN2000LC_Generic.csv",
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv",
+        "INV_Huawei_SUN2000MC_Generic.csv",
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv",
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-016",
@@ -4699,9 +4915,15 @@
         "SUN2000-(90KTL 95KTL 100KTL 105KTL) Series MODBUS Interface Definition"
       ],
       "definitions_generated": [
+        "INV_Huawei_SUN2000LC_Generic.csv",
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv",
+        "INV_Huawei_SUN2000MC_Generic.csv",
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv",
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-017",
@@ -4726,10 +4948,16 @@
         "SUN2000-100-125KTL-Series-UserManual"
       ],
       "definitions_generated": [
+        "INV_Huawei_SUN2000LC_Generic.csv",
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv",
+        "INV_Huawei_SUN2000MC_Generic.csv",
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv",
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv",
         "OTH_Huawei_9095100105_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-018",
@@ -4754,9 +4982,15 @@
         "SUN2000-100KTL-USH0 User Manual"
       ],
       "definitions_generated": [
+        "INV_Huawei_SUN2000LC_Generic.csv",
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv",
+        "INV_Huawei_SUN2000MC_Generic.csv",
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv",
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-019",
@@ -4781,9 +5015,9 @@
         "SUN2000-12~25K-MB0 ModbusInterfaceDefinitions issue01 2023"
       ],
       "definitions_generated": [
-        "INV_Huawei_SUN2000_Generic.csv"
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-020",
@@ -4808,9 +5042,15 @@
         "SUN2000-20-40KTL-M3-UserManual"
       ],
       "definitions_generated": [
+        "INV_Huawei_SUN2000LC_Generic.csv",
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv",
+        "INV_Huawei_SUN2000MC_Generic.csv",
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv",
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-021",
@@ -4835,9 +5075,15 @@
         "SUN2000-50K-MC0 User Manual"
       ],
       "definitions_generated": [
+        "INV_Huawei_SUN2000LC_Generic.csv",
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv",
+        "INV_Huawei_SUN2000MC_Generic.csv",
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv",
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-022",
@@ -4862,9 +5108,15 @@
         "SUN2000-55KTL-60KTL"
       ],
       "definitions_generated": [
+        "INV_Huawei_SUN2000LC_Generic.csv",
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv",
+        "INV_Huawei_SUN2000MC_Generic.csv",
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv",
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-023",
@@ -4889,9 +5141,15 @@
         "SUN2000-8-20KTL-M2 UserManual"
       ],
       "definitions_generated": [
+        "INV_Huawei_SUN2000LC_Generic.csv",
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv",
+        "INV_Huawei_SUN2000MC_Generic.csv",
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv",
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-024",
@@ -4916,9 +5174,9 @@
         "SUN2000-8 10KTL-LC0 ModbusInterfaceDefinitions issue01 2023"
       ],
       "definitions_generated": [
-        "INV_Huawei_SUN2000_Generic.csv"
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-025",
@@ -5020,8 +5278,10 @@
       "models_covered": [
         "SUN2000L V100R001 MODBUS Interface Definitions(2KTL 3KTL 3.6KTL 4 KTL 5 KTL)"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-029",
@@ -5045,8 +5305,10 @@
       "models_covered": [
         "SUN2000LC V100R023C10 ModbusInterfaceDefinitions issue10 2025"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "INV_Huawei_SUN2000LC_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-030",
@@ -5070,8 +5332,10 @@
       "models_covered": [
         "SUN2000MA V100R001C00 ModbusInterfaceDefinitions issue08 2024"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-031",
@@ -5095,8 +5359,10 @@
       "models_covered": [
         "SUN2000MC V200R023C00 ModbusInterfaceDefinitions issue01 2023"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "INV_Huawei_SUN2000MC_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-032",
@@ -5121,9 +5387,15 @@
         "SUN2000 33-40ktlMODBUS Interface Definitions"
       ],
       "definitions_generated": [
+        "INV_Huawei_SUN2000LC_Generic.csv",
+        "INV_Huawei_SUN2000L_2_5KTL_Generic.csv",
+        "INV_Huawei_SUN2000MA_MB0_Generic.csv",
+        "INV_Huawei_SUN2000MC_Generic.csv",
+        "INV_Huawei_SUN2000_12_25K_MB0_Generic.csv",
+        "INV_Huawei_SUN2000_8_10KTL_LC0_Generic.csv",
         "INV_Huawei_SUN2000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-HUA-033",
@@ -5394,9 +5666,10 @@
         "NEMO96HD Protokoll"
       ],
       "definitions_generated": [
+        "MET_IME_Nemo_96HD_Generic.csv",
         "MET_Imesys_NEMO_96HDLe_Generic.csv"
       ],
-      "indexed_at": "2026-12-25T14:09:01.692692+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-IME-002",
@@ -5421,10 +5694,11 @@
         "PR139FR"
       ],
       "definitions_generated": [
+        "MET_IME_Nemo_96HDLe_Generic.csv",
         "MET_Imesys_NEMO_96HDLe_Generic.csv",
         "OTH_Imesys_PR139FR_Generic.csv"
       ],
-      "indexed_at": "2026-12-25T14:09:01.692692+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-IME-003",
@@ -7155,8 +7429,10 @@
       "models_covered": [
         "KSTAR KSG1－60K Inverter Modbus Communication Protocol"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "INV_Kstar_KSG_1_60K_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-LSI-001",
@@ -8296,8 +8572,10 @@
       "models_covered": [
         "H2-3~6K-S2 single phase communication protocol -2022.12.02-EN"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "INV_SAJ_H2_3_6K_S2_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-SAJ-003",
@@ -8712,8 +8990,10 @@
       "models_covered": [
         "STP125-70"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "INV_SMA_STP_125_70_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-SMA-020",
@@ -8936,9 +9216,10 @@
         "parameterlist fr STP50-41"
       ],
       "definitions_generated": [
+        "INV_SMA_STP_50_41_Generic.csv",
         "INV_SMA_Sunny_Tripower_X_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-SMA-015",
@@ -9381,9 +9662,10 @@
         "PM51xx PM53xx PMC Register List v2011 v2021 R01"
       ],
       "definitions_generated": [
-        "MET_Schneider_PMC_Generic.csv"
+        "MET_Schneider_PM5110_Generic.csv",
+        "MET_Schneider_PM53xx_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-SCH-013",
@@ -10106,11 +10388,12 @@
         "DIRIS Digiware I-35 DC"
       ],
       "definitions_generated": [
+        "MET_Socomec_DIRIS_Digiware_I35DC_Generic.csv",
         "MET_Socomec_Diris_A_Generic.csv",
         "MET_Socomec_Diris_B_Generic.csv",
         "MET_Socomec_Diris_Digiware_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-SOC-008",
@@ -10168,12 +10451,13 @@
         "MET_Socomec_DIRIS_A30_Generic.csv",
         "MET_Socomec_DIRIS_A40_Generic.csv",
         "MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv",
+        "MET_Socomec_DIRIS_Digiware_I35DC_Generic.csv",
         "MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv",
         "MET_Socomec_Diris_A_Generic.csv",
         "MET_Socomec_Diris_B_Generic.csv",
         "MET_Socomec_Diris_Digiware_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-SOC-010",
@@ -10312,12 +10596,13 @@
         "MET_Socomec_DIRIS_A30_Generic.csv",
         "MET_Socomec_DIRIS_A40_Generic.csv",
         "MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv",
+        "MET_Socomec_DIRIS_Digiware_I35DC_Generic.csv",
         "MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv",
         "MET_Socomec_Diris_A_Generic.csv",
         "MET_Socomec_Diris_B_Generic.csv",
         "MET_Socomec_Diris_Digiware_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-SOC-015",
@@ -10346,12 +10631,13 @@
         "MET_Socomec_DIRIS_A30_Generic.csv",
         "MET_Socomec_DIRIS_A40_Generic.csv",
         "MET_Socomec_DIRIS_Digiware_I30AC_MID_Generic.csv",
+        "MET_Socomec_DIRIS_Digiware_I35DC_Generic.csv",
         "MET_Socomec_DIRIS_Digiware_U31DC_Generic.csv",
         "MET_Socomec_Diris_A_Generic.csv",
         "MET_Socomec_Diris_B_Generic.csv",
         "MET_Socomec_Diris_Digiware_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:39:13.251005+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-SOC-016",
@@ -11062,9 +11348,11 @@
         "SolaX Hybrid X1X3 G4 ModbusTCPRTU V3.36"
       ],
       "definitions_generated": [
-        "INV_SolaX_X1-X3_Generic.csv"
+        "INV_SolaX_X1-X3_Generic.csv",
+        "INV_SolaX_X1_Hybrid_G4_Generic.csv",
+        "INV_SolaX_X3_Hybrid_G4_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:31:08.089638+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-SOL-003",
@@ -11282,8 +11570,10 @@
       "models_covered": [
         "RS485 Solis HybridInverters"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-25T14:09:01.692692+00:00"
+      "definitions_generated": [
+        "INV_Solis_RHI_S6_Hybrid_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-SOL-011",
@@ -11683,6 +11973,1586 @@
     },
     {
       "document_id": "SRC-SUN-001",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_102_Inverter_Split-Phase",
+      "title": "SunSpec Model 102 Inverter Split Phase",
+      "filename": "SunSpec_Model_102_Inverter_Split-Phase.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_102_Inverter_Split-Phase.json",
+      "file_format": "JSON",
+      "size_bytes": 14052,
+      "sha256": "170e06f58b60d88d11d98768a62c39a3484225daf309fa1b76c7a1f5f68ab63f",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 102 Inverter Split-Phase"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_Inverter_SplitPh_102_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-002",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_111_Inverter_Single_Phase_FLOAT",
+      "title": "SunSpec Model 111 Inverter Single Phase FLOAT",
+      "filename": "SunSpec_Model_111_Inverter_Single_Phase_FLOAT.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_111_Inverter_Single_Phase_FLOAT.json",
+      "file_format": "JSON",
+      "size_bytes": 11592,
+      "sha256": "d2cecde6034a9036ebf9f41322c1d81697ab444e88fd9e6aa44284866b94a0fa",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 111 Inverter Single Phase FLOAT"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_Inverter_Float_1Ph_111_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-003",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_112_Inverter_Split_Phase_FLOAT",
+      "title": "SunSpec Model 112 Inverter Split Phase FLOAT",
+      "filename": "SunSpec_Model_112_Inverter_Split_Phase_FLOAT.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_112_Inverter_Split_Phase_FLOAT.json",
+      "file_format": "JSON",
+      "size_bytes": 11686,
+      "sha256": "f1dd86e8ab05708f7f75ff40252f74527178b7fbce4cd7c09f385bc7655ebbff",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 112 Inverter Split Phase FLOAT"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_Inverter_Float_SplitPh_112_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-004",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_113_Inverter_Three_Phase_FLOAT",
+      "title": "SunSpec Model 113 Inverter Three Phase FLOAT",
+      "filename": "SunSpec_Model_113_Inverter_Three_Phase_FLOAT.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_113_Inverter_Three_Phase_FLOAT.json",
+      "file_format": "JSON",
+      "size_bytes": 11849,
+      "sha256": "d66b811a52f97b81ebc3d47c1685073d570e7c9ae183d3d0aad92ea0d3a37e7f",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 113 Inverter Three Phase FLOAT"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_Inverter_Float_3Ph_113_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-005",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_120_Nameplate",
+      "title": "SunSpec Model 120 Nameplate",
+      "filename": "SunSpec_Model_120_Nameplate.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_120_Nameplate.json",
+      "file_format": "JSON",
+      "size_bytes": 9040,
+      "sha256": "9fef637dfe8ba3974abf776642360df5d1ecc8ed6ff8b6ffc72fd6d94c7b6c02",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 120 Nameplate"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_Inverter_MPPT_160_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-006",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_121_Basic_Settings",
+      "title": "SunSpec Model 121 Basic Settings",
+      "filename": "SunSpec_Model_121_Basic_Settings.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_121_Basic_Settings.json",
+      "file_format": "JSON",
+      "size_bytes": 11320,
+      "sha256": "fb85cfcad89093ff5175347a28eb5739bc55e81510b8388347710cc2257300cb",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 121 Basic Settings"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_Inverter_Settings_121_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-007",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_122_Measurements_Status",
+      "title": "SunSpec Model 122 Measurements Status",
+      "filename": "SunSpec_Model_122_Measurements_Status.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_122_Measurements_Status.json",
+      "file_format": "JSON",
+      "size_bytes": 11114,
+      "sha256": "f2b45a4a2ceb3de6734bdc279744b7f06445c5f44101ba922cf73dd34f250554",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 122 Measurements Status"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_Inverter_Status_122_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-008",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_123_Immediate_Controls",
+      "title": "SunSpec Model 123 Immediate Controls",
+      "filename": "SunSpec_Model_123_Immediate_Controls.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_123_Immediate_Controls.json",
+      "file_format": "JSON",
+      "size_bytes": 9853,
+      "sha256": "bceda31f15c184034c2c8c2bb80c54e4e45c6bacd54b4fccab837b3651e6364a",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 123 Immediate Controls"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_Inverter_Controls_123_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-009",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_124_Storage",
+      "title": "SunSpec Model 124 Storage",
+      "filename": "SunSpec_Model_124_Storage.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_124_Storage.json",
+      "file_format": "JSON",
+      "size_bytes": 9353,
+      "sha256": "2ff59d8c13569778f8ec89cfc0f260242a23f0506b5c8400079dc96e740c9354",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 124 Storage"
+      ],
+      "definitions_generated": [
+        "BAT_SunSpec_Inverter_Storage_124_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-010",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_126_Static_Volt-VAR",
+      "title": "SunSpec Model 126 Static Volt VAR",
+      "filename": "SunSpec_Model_126_Static_Volt-VAR.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_126_Static_Volt-VAR.json",
+      "file_format": "JSON",
+      "size_bytes": 21827,
+      "sha256": "ab0186c770187f7fe75dfe786a14b798eb8af66e4aba09e0e6944ba9db19e657",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 126 Static Volt-VAR"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_Inverter_VoltVar_126_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-011",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_131_Watt-PF",
+      "title": "SunSpec Model 131 Watt PF",
+      "filename": "SunSpec_Model_131_Watt-PF.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_131_Watt-PF.json",
+      "file_format": "JSON",
+      "size_bytes": 21886,
+      "sha256": "56f268b52ab0f7f5c08879f6616b73ec3ba062d8ee2f64567a2db0c026594524",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 131 Watt-PF"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_Inverter_WattPF_131_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-012",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_132_Volt-Watt",
+      "title": "SunSpec Model 132 Volt Watt",
+      "filename": "SunSpec_Model_132_Volt-Watt.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_132_Volt-Watt.json",
+      "file_format": "JSON",
+      "size_bytes": 22365,
+      "sha256": "1bd3613241899160c1bd8aa1fba4b309cf2465a020e0b300d7fce415c9ed301a",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 132 Volt-Watt"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_Inverter_VoltWatt_132_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-013",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_160_Multiple_MPPT_Inverter_Extension_Model",
+      "title": "SunSpec Model 160 Multiple MPPT Inverter Extension Model",
+      "filename": "SunSpec_Model_160_Multiple_MPPT_Inverter_Extension_Model.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_160_Multiple_MPPT_Inverter_Extension_Model.json",
+      "file_format": "JSON",
+      "size_bytes": 12979,
+      "sha256": "43934f58ae2de0aec647e439d195dd29d623d90579b7e3b0e003d5920c26a2d0",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 160 Multiple MPPT Inverter Extension Model"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_Inverter_MPPT_160_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-014",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_201_Meter_Single_Phase_single_phase_AN_or_AB_meter",
+      "title": "SunSpec Model 201 Meter Single Phase single phase AN or AB meter",
+      "filename": "SunSpec_Model_201_Meter_Single_Phase_single_phase_AN_or_AB_meter.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_201_Meter_Single_Phase_single_phase_AN_or_AB_meter.json",
+      "file_format": "JSON",
+      "size_bytes": 21921,
+      "sha256": "2a6a16fbfb01a92a3f96b05ffa88d9617fb09978ad715a74baab4e692628a19c",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 201 Meter Single Phase single phase AN or AB meter"
+      ],
+      "definitions_generated": [
+        "MET_SunSpec_Meter_1Ph_201_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-015",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_202_split_single_phase_ABN_meter",
+      "title": "SunSpec Model 202 split single phase ABN meter",
+      "filename": "SunSpec_Model_202_split_single_phase_ABN_meter.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_202_split_single_phase_ABN_meter.json",
+      "file_format": "JSON",
+      "size_bytes": 23098,
+      "sha256": "81efe33b403e85eeb77dddf3b482c21ad8631d1967115383a783491d6143ebd2",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 202 split single phase ABN meter"
+      ],
+      "definitions_generated": [
+        "MET_SunSpec_Meter_SplitPh_202_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-016",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_203_wye-connect_three_phase_abcn_meter",
+      "title": "SunSpec Model 203 wye connect three phase abcn meter",
+      "filename": "SunSpec_Model_203_wye-connect_three_phase_abcn_meter.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_203_wye-connect_three_phase_abcn_meter.json",
+      "file_format": "JSON",
+      "size_bytes": 23241,
+      "sha256": "0038b9bf820a91e3629ca6d0cf12c4eddedd25127f1fbbb93aa458209e83012b",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 203 wye-connect three phase abcn meter"
+      ],
+      "definitions_generated": [
+        "MET_SunSpec_Meter_3Ph_Wye_203_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-017",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_204_delta-connect_three_phase_abc_meter",
+      "title": "SunSpec Model 204 delta connect three phase abc meter",
+      "filename": "SunSpec_Model_204_delta-connect_three_phase_abc_meter.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_204_delta-connect_three_phase_abc_meter.json",
+      "file_format": "JSON",
+      "size_bytes": 23105,
+      "sha256": "d6085dc50b01b15030994800e7af4dcf25b7499ad70049eb259fb1283d1bd2ae",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 204 delta-connect three phase abc meter"
+      ],
+      "definitions_generated": [
+        "MET_SunSpec_Meter_3Ph_Delta_204_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-018",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_211_single_phase_AN_or_AB_meter",
+      "title": "SunSpec Model 211 single phase AN or AB meter",
+      "filename": "SunSpec_Model_211_single_phase_AN_or_AB_meter.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_211_single_phase_AN_or_AB_meter.json",
+      "file_format": "JSON",
+      "size_bytes": 19144,
+      "sha256": "cbdcfc2edb890f40edbf61598bf60e3b6ddba2a68c9e6ae34bd6c8cec05eaf4b",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 211 single phase AN or AB meter"
+      ],
+      "definitions_generated": [
+        "MET_SunSpec_Meter_Float_1Ph_211_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-019",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_212_split_single_phase_ABN_meter",
+      "title": "SunSpec Model 212 split single phase ABN meter",
+      "filename": "SunSpec_Model_212_split_single_phase_ABN_meter.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_212_split_single_phase_ABN_meter.json",
+      "file_format": "JSON",
+      "size_bytes": 19344,
+      "sha256": "c6eed3a2e0993baa41c6188080a3cb837f271dc09465ba085db65456da9f3ccb",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 212 split single phase ABN meter"
+      ],
+      "definitions_generated": [
+        "MET_SunSpec_Meter_Float_SplitPh_212_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-020",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_213_wye-connect_three_phase_abcn_meter",
+      "title": "SunSpec Model 213 wye connect three phase abcn meter",
+      "filename": "SunSpec_Model_213_wye-connect_three_phase_abcn_meter.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_213_wye-connect_three_phase_abcn_meter.json",
+      "file_format": "JSON",
+      "size_bytes": 19487,
+      "sha256": "7492f37c4ed60986e1a1a11201a8458e93ed454ca090941187e02cb0b4874dcf",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 213 wye-connect three phase abcn meter"
+      ],
+      "definitions_generated": [
+        "MET_SunSpec_Meter_Float_3Ph_Wye_213_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-021",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_214_delta-connect_three_phase_abc_meter",
+      "title": "SunSpec Model 214 delta connect three phase abc meter",
+      "filename": "SunSpec_Model_214_delta-connect_three_phase_abc_meter.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_214_delta-connect_three_phase_abc_meter.json",
+      "file_format": "JSON",
+      "size_bytes": 19351,
+      "sha256": "47016e3f04dacffdf3a07bc12c8b7c09054b24c1d9fba512113dd99b5829dc41",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 214 delta-connect three phase abc meter"
+      ],
+      "definitions_generated": [
+        "MET_SunSpec_Meter_Float_3Ph_Delta_214_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-022",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_220_Secure_AC_Meter_Selected_Readings",
+      "title": "SunSpec Model 220 Secure AC Meter Selected Readings",
+      "filename": "SunSpec_Model_220_Secure_AC_Meter_Selected_Readings.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_220_Secure_AC_Meter_Selected_Readings.json",
+      "file_format": "JSON",
+      "size_bytes": 12536,
+      "sha256": "519d8a137f9074676a84af6a6c44c3ead40fdbce102509638e7330eb44260037",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 220 Secure AC Meter Selected Readings"
+      ],
+      "definitions_generated": [
+        "MET_SunSpec_Meter_Secure_AC_220_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-023",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_302_Irradiance_Model",
+      "title": "SunSpec Model 302 Irradiance Model",
+      "filename": "SunSpec_Model_302_Irradiance_Model.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_302_Irradiance_Model.json",
+      "file_format": "JSON",
+      "size_bytes": 2489,
+      "sha256": "b06c2eaadd6562e2a307bd1e31b99b3e86efc16a3efcae7eb00265d542b75c0d",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 302 Irradiance Model"
+      ],
+      "definitions_generated": [
+        "SEN_SunSpec_Irradiance_302_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-024",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_303_Back_of_Module_Temperature_Model",
+      "title": "SunSpec Model 303 Back of Module Temperature Model",
+      "filename": "SunSpec_Model_303_Back_of_Module_Temperature_Model.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_303_Back_of_Module_Temperature_Model.json",
+      "file_format": "JSON",
+      "size_bytes": 1419,
+      "sha256": "d2ec5427bf42c51cf59ec4a8fed34512a187c40a7623926a806a6b3afe6ead1c",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 303 Back of Module Temperature Model"
+      ],
+      "definitions_generated": [
+        "SEN_SunSpec_ModuleTemp_303_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-025",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_304_Inclinometer_Model",
+      "title": "SunSpec Model 304 Inclinometer Model",
+      "filename": "SunSpec_Model_304_Inclinometer_Model.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_304_Inclinometer_Model.json",
+      "file_format": "JSON",
+      "size_bytes": 2018,
+      "sha256": "76a4a6aef6e19591157471562eb17089352afe8d07777094dc8addac89228d7c",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 304 Inclinometer Model"
+      ],
+      "definitions_generated": [
+        "SEN_SunSpec_Inclinometer_304_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-026",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_305_GPS",
+      "title": "SunSpec Model 305 GPS",
+      "filename": "SunSpec_Model_305_GPS.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_305_GPS.json",
+      "file_format": "JSON",
+      "size_bytes": 2351,
+      "sha256": "9d521bbb2501fc5107961df622394ff561611efa713d3128a5b96ca37197c22c",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 305 GPS"
+      ],
+      "definitions_generated": [
+        "SEN_SunSpec_GPS_Location_305_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-027",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_306_Reference_Point_Model",
+      "title": "SunSpec Model 306 Reference Point Model",
+      "filename": "SunSpec_Model_306_Reference_Point_Model.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_306_Reference_Point_Model.json",
+      "file_format": "JSON",
+      "size_bytes": 1795,
+      "sha256": "280d54314aaea2d3368537ce1420a982a46f80e13ad3fad4401341ddb268fecc",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 306 Reference Point Model"
+      ],
+      "definitions_generated": [
+        "SEN_SunSpec_Reference_Point_306_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-028",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_307_Base_Met",
+      "title": "SunSpec Model 307 Base Met",
+      "filename": "SunSpec_Model_307_Base_Met.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_307_Base_Met.json",
+      "file_format": "JSON",
+      "size_bytes": 3030,
+      "sha256": "8c45550445e35395c0b63b8b6c31a1a58a7abc1ea4b4c5f652d42acdfa58fee0",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 307 Base Met"
+      ],
+      "definitions_generated": [
+        "SEN_SunSpec_Meteo_Station_307_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-029",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_308_Mini_Met_Model",
+      "title": "SunSpec Model 308 Mini Met Model",
+      "filename": "SunSpec_Model_308_Mini_Met_Model.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_308_Mini_Met_Model.json",
+      "file_format": "JSON",
+      "size_bytes": 1716,
+      "sha256": "55358dc26a1b46b4226b68e9f9418a64aded3092ddfd15ee406de08239f507e6",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 308 Mini Met Model"
+      ],
+      "definitions_generated": [
+        "SEN_SunSpec_Mini_Meteo_308_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-030",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_401_String_Combiner_Current",
+      "title": "SunSpec Model 401 String Combiner Current",
+      "filename": "SunSpec_Model_401_String_Combiner_Current.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_401_String_Combiner_Current.json",
+      "file_format": "JSON",
+      "size_bytes": 10835,
+      "sha256": "c3466a01b8e36306a27281a600cc627d47f58127bfed228663bb914c16f50ff5",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 401 String Combiner Current"
+      ],
+      "definitions_generated": [
+        "OTH_SunSpec_StringCombiner_401_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-031",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_402_String_Combiner_Advanced",
+      "title": "SunSpec Model 402 String Combiner Advanced",
+      "filename": "SunSpec_Model_402_String_Combiner_Advanced.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_402_String_Combiner_Advanced.json",
+      "file_format": "JSON",
+      "size_bytes": 13443,
+      "sha256": "651fdd4684d0b3d6055fa1bc0589215aa593cf3b17ada320f02d580eecd4a259",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 402 String Combiner Advanced"
+      ],
+      "definitions_generated": [
+        "OTH_SunSpec_StringCombiner_402_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-032",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_403_String_Combiner_Current",
+      "title": "SunSpec Model 403 String Combiner Current",
+      "filename": "SunSpec_Model_403_String_Combiner_Current.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_403_String_Combiner_Current.json",
+      "file_format": "JSON",
+      "size_bytes": 11213,
+      "sha256": "72ca777f8085ba4f909a6715034ad485fca6c5ae05a49c167bbbfb0407f51126",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 403 String Combiner Current"
+      ],
+      "definitions_generated": [
+        "OTH_SunSpec_StringCombiner_Adv_403_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-033",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_404_String_Combiner_Advanced",
+      "title": "SunSpec Model 404 String Combiner Advanced",
+      "filename": "SunSpec_Model_404_String_Combiner_Advanced.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_404_String_Combiner_Advanced.json",
+      "file_format": "JSON",
+      "size_bytes": 14500,
+      "sha256": "8df1187f15bc6cebd0dd3bf9b41314fb55b25647380941eaa7022ac488f5e68b",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 404 String Combiner Advanced"
+      ],
+      "definitions_generated": [
+        "OTH_SunSpec_StringCombiner_Adv_404_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-034",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_501_Solar_Module",
+      "title": "SunSpec Model 501 Solar Module",
+      "filename": "SunSpec_Model_501_Solar_Module.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_501_Solar_Module.json",
+      "file_format": "JSON",
+      "size_bytes": 8871,
+      "sha256": "91e9654808867e53b3c5045d534d5cb93a9a0ef47a6181f7fb88ebd4b28a5070",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 501 Solar Module"
+      ],
+      "definitions_generated": [
+        "OTH_SunSpec_SolarModule_501_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-035",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_502_Solar_Module",
+      "title": "SunSpec Model 502 Solar Module",
+      "filename": "SunSpec_Model_502_Solar_Module.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_502_Solar_Module.json",
+      "file_format": "JSON",
+      "size_bytes": 9766,
+      "sha256": "7e418e5abc65b0bffade07843d3a1761e67ff2ebcb8533077df0f9ba1fcb5e36",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 502 Solar Module"
+      ],
+      "definitions_generated": [
+        "OTH_SunSpec_SolarModule_502_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-036",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_601_Tracker_Controller_DRAFT_2",
+      "title": "SunSpec Model 601 Tracker Controller DRAFT 2",
+      "filename": "SunSpec_Model_601_Tracker_Controller_DRAFT_2.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_601_Tracker_Controller_DRAFT_2.json",
+      "file_format": "JSON",
+      "size_bytes": 11155,
+      "sha256": "04621852475ab7722a9e4ac5683915bffd7866d259859fa58804c9c1e3f8235b",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 601 Tracker Controller DRAFT 2"
+      ],
+      "definitions_generated": [
+        "OTH_SunSpec_Tracker_Controller_601_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-037",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_701_DER_AC_Measurement",
+      "title": "SunSpec Model 701 DER AC Measurement",
+      "filename": "SunSpec_Model_701_DER_AC_Measurement.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_701_DER_AC_Measurement.json",
+      "file_format": "JSON",
+      "size_bytes": 32927,
+      "sha256": "0ef1c1968241e9ac3d7e4a1ed0da2c63c420a37d7f71bfe300e8da8ce31b34dd",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 701 DER AC Measurement"
+      ],
+      "definitions_generated": [
+        "BAT_SunSpec_DER_700_Storage_713_Generic.csv",
+        "INV_SunSpec_DER_700_Core_Generic.csv",
+        "INV_SunSpec_DER_700_EnterService_703_Generic.csv",
+        "INV_SunSpec_DER_700_FreqDroop_711_Generic.csv",
+        "INV_SunSpec_DER_700_TripHF_710_Generic.csv",
+        "INV_SunSpec_DER_700_TripHV_708_Generic.csv",
+        "INV_SunSpec_DER_700_TripLF_709_Generic.csv",
+        "INV_SunSpec_DER_700_TripLV_707_Generic.csv",
+        "INV_SunSpec_DER_700_VoltVar_705_Generic.csv",
+        "INV_SunSpec_DER_700_VoltWatt_706_Generic.csv",
+        "INV_SunSpec_DER_700_WattVar_712_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-038",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_702_DER_Capacity",
+      "title": "SunSpec Model 702 DER Capacity",
+      "filename": "SunSpec_Model_702_DER_Capacity.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_702_DER_Capacity.json",
+      "file_format": "JSON",
+      "size_bytes": 26666,
+      "sha256": "30aee97da4ae71a92cdb13d7c04e99d649fd89459be95294511c7a57862954ee",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 702 DER Capacity"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_DER_700_Core_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-039",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_703_Enter_Service",
+      "title": "SunSpec Model 703 Enter Service",
+      "filename": "SunSpec_Model_703_Enter_Service.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_703_Enter_Service.json",
+      "file_format": "JSON",
+      "size_bytes": 5518,
+      "sha256": "96c01118a8fc262947c7f45f6aea0ff99ac113eefe46e1885b7135d8132bb881",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 703 Enter Service"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_DER_700_EnterService_703_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-040",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_704_DER_AC_Controls",
+      "title": "SunSpec Model 704 DER AC Controls",
+      "filename": "SunSpec_Model_704_DER_AC_Controls.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_704_DER_AC_Controls.json",
+      "file_format": "JSON",
+      "size_bytes": 33213,
+      "sha256": "3600babfeec08fa17349012281a80e992e404229127b3f27f62528d3f4522cb9",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 704 DER AC Controls"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_DER_700_Controls_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-041",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_705_DER_Volt-Var",
+      "title": "SunSpec Model 705 DER Volt Var",
+      "filename": "SunSpec_Model_705_DER_Volt-Var.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_705_DER_Volt-Var.json",
+      "file_format": "JSON",
+      "size_bytes": 16282,
+      "sha256": "407f01cac4d8fb38f1ff40381cff8f3056306dd610ad04b1cb2d9d3483422526",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 705 DER Volt-Var"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_DER_700_VoltVar_705_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-042",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_706_DER_Volt-Watt",
+      "title": "SunSpec Model 706 DER Volt Watt",
+      "filename": "SunSpec_Model_706_DER_Volt-Watt.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_706_DER_Volt-Watt.json",
+      "file_format": "JSON",
+      "size_bytes": 11791,
+      "sha256": "1c34043e21cbf11ce2c95a32e7a82e3b561251be6c2ec7641d08c8a7d0b4bb81",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 706 DER Volt-Watt"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_DER_700_VoltWatt_706_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-043",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_707_DER_Trip_LV",
+      "title": "SunSpec Model 707 DER Trip LV",
+      "filename": "SunSpec_Model_707_DER_Trip_LV.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_707_DER_Trip_LV.json",
+      "file_format": "JSON",
+      "size_bytes": 14807,
+      "sha256": "45e4ac69e847ef67c09fb8461c722bd294809b33064c0b4d3309c186a9e65a75",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 707 DER Trip LV"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_DER_700_TripLV_707_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-044",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_708_DER_Trip_HV",
+      "title": "SunSpec Model 708 DER Trip HV",
+      "filename": "SunSpec_Model_708_DER_Trip_HV.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_708_DER_Trip_HV.json",
+      "file_format": "JSON",
+      "size_bytes": 14811,
+      "sha256": "e362e6b9f68b530131743a6fd290e9f80e0f91af3c58a4b9a19ef50796015b33",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 708 DER Trip HV"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_DER_700_TripHV_708_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-045",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_709_DER_Trip_LF",
+      "title": "SunSpec Model 709 DER Trip LF",
+      "filename": "SunSpec_Model_709_DER_Trip_LF.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_709_DER_Trip_LF.json",
+      "file_format": "JSON",
+      "size_bytes": 14781,
+      "sha256": "1a9c78b17197263113700fde3a56a476fb58192b0040d49caeb0b0b1e831489f",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 709 DER Trip LF"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_DER_700_TripLF_709_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-046",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_710_DER_Trip_HF",
+      "title": "SunSpec Model 710 DER Trip HF",
+      "filename": "SunSpec_Model_710_DER_Trip_HF.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_710_DER_Trip_HF.json",
+      "file_format": "JSON",
+      "size_bytes": 14785,
+      "sha256": "c71ae5fd67d5a7e69ae9e9337d177138bf04a80637e4c0c02c5b3b78ea5e9949",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 710 DER Trip HF"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_DER_700_TripHF_710_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-047",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_711_DER_Frequency_Droop",
+      "title": "SunSpec Model 711 DER Frequency Droop",
+      "filename": "SunSpec_Model_711_DER_Frequency_Droop.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_711_DER_Frequency_Droop.json",
+      "file_format": "JSON",
+      "size_bytes": 11070,
+      "sha256": "0b7c476837eb2f14de15224f0d4c862658ac10b318faf07776d3833a9aca191e",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 711 DER Frequency Droop"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_DER_700_FreqDroop_711_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-048",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_712_DER_Watt-Var",
+      "title": "SunSpec Model 712 DER Watt Var",
+      "filename": "SunSpec_Model_712_DER_Watt-Var.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_712_DER_Watt-Var.json",
+      "file_format": "JSON",
+      "size_bytes": 12673,
+      "sha256": "6a9f32180165386597412333022e3d3ef96155f5f0f474eae2e75e189e56c530",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 712 DER Watt-Var"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_DER_700_WattVar_712_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-049",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_713_DER_Storage_Capacity",
+      "title": "SunSpec Model 713 DER Storage Capacity",
+      "filename": "SunSpec_Model_713_DER_Storage_Capacity.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_713_DER_Storage_Capacity.json",
+      "file_format": "JSON",
+      "size_bytes": 4027,
+      "sha256": "1d3e0d06ee10b02c81cbe01a3eab146a9ba75bc850783c8baaa1119539d294c0",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 713 DER Storage Capacity"
+      ],
+      "definitions_generated": [
+        "BAT_SunSpec_DER_700_Storage_713_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-050",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_714_DER_DC_Measurement",
+      "title": "SunSpec Model 714 DER DC Measurement",
+      "filename": "SunSpec_Model_714_DER_DC_Measurement.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_714_DER_DC_Measurement.json",
+      "file_format": "JSON",
+      "size_bytes": 13153,
+      "sha256": "4e0357b1091c6c83fda839a19ebbcfd0c6a6cd7813f405f98df677ab80aa6443",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 714 DER DC Measurement"
+      ],
+      "definitions_generated": [
+        "INV_SunSpec_DER_700_Controls_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-051",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_802_Battery_Base_Model",
+      "title": "SunSpec Model 802 Battery Base Model",
+      "filename": "SunSpec_Model_802_Battery_Base_Model.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_802_Battery_Base_Model.json",
+      "file_format": "JSON",
+      "size_bytes": 27640,
+      "sha256": "e0e216bc2abf14214a1ade537ba5ae1a5addd2ff86d0b5d83275b35550152ead",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 802 Battery Base Model"
+      ],
+      "definitions_generated": [
+        "BAT_SunSpec_Storage_Base_802_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-052",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_803_Lithium-Ion_Battery_Bank_Model",
+      "title": "SunSpec Model 803 Lithium Ion Battery Bank Model",
+      "filename": "SunSpec_Model_803_Lithium-Ion_Battery_Bank_Model.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_803_Lithium-Ion_Battery_Bank_Model.json",
+      "file_format": "JSON",
+      "size_bytes": 30919,
+      "sha256": "e9dd7d111f204643da475bcfb1e2e0b60121a907927221ccfc12f98defb35433",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 803 Lithium-Ion Battery Bank Model"
+      ],
+      "definitions_generated": [
+        "BAT_SunSpec_LiIon_Bank_803_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-053",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_804_Lithium-Ion_String_Model",
+      "title": "SunSpec Model 804 Lithium Ion String Model",
+      "filename": "SunSpec_Model_804_Lithium-Ion_String_Model.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_804_Lithium-Ion_String_Model.json",
+      "file_format": "JSON",
+      "size_bytes": 28376,
+      "sha256": "e652388431c500c45849c96018aaa7694183c8aeff1dc2c440d1b548edeca9f0",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 804 Lithium-Ion String Model"
+      ],
+      "definitions_generated": [
+        "BAT_SunSpec_LiIon_String_804_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-054",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_805_Lithium-Ion_Module_Model",
+      "title": "SunSpec Model 805 Lithium Ion Module Model",
+      "filename": "SunSpec_Model_805_Lithium-Ion_Module_Model.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_805_Lithium-Ion_Module_Model.json",
+      "file_format": "JSON",
+      "size_bytes": 9667,
+      "sha256": "de750cecc158b4e3dfb67c165757b7ce352184cfc3995ec0272d59ca4269fbd8",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 805 Lithium-Ion Module Model"
+      ],
+      "definitions_generated": [
+        "BAT_SunSpec_LiIon_Module_805_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-055",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_806_Flow_Battery_Model",
+      "title": "SunSpec Model 806 Flow Battery Model",
+      "filename": "SunSpec_Model_806_Flow_Battery_Model.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_806_Flow_Battery_Model.json",
+      "file_format": "JSON",
+      "size_bytes": 1429,
+      "sha256": "716e5b025441c580418999db43448529f18d487190618a2f38789337bc664dfe",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 806 Flow Battery Model"
+      ],
+      "definitions_generated": [
+        "BAT_SunSpec_FlowBattery_String_807_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-056",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_807_Flow_Battery_String_Model",
+      "title": "SunSpec Model 807 Flow Battery String Model",
+      "filename": "SunSpec_Model_807_Flow_Battery_String_Model.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_807_Flow_Battery_String_Model.json",
+      "file_format": "JSON",
+      "size_bytes": 36363,
+      "sha256": "14632837b3c075183a72b6f0a0703baf58e8386c9a4cd9e7e7f4ad7ec46f46a0",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 807 Flow Battery String Model"
+      ],
+      "definitions_generated": [
+        "BAT_SunSpec_FlowBattery_String_807_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-057",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_808_Flow_Battery_Module_Model",
+      "title": "SunSpec Model 808 Flow Battery Module Model",
+      "filename": "SunSpec_Model_808_Flow_Battery_Module_Model.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_808_Flow_Battery_Module_Model.json",
+      "file_format": "JSON",
+      "size_bytes": 1427,
+      "sha256": "1634e31932599f2c615dffaac478d40ee8daffd765c1446c6189afb04f6d1995",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 808 Flow Battery Module Model"
+      ],
+      "definitions_generated": [
+        "BAT_SunSpec_FlowBattery_String_807_Generic.csv",
+        "BAT_SunSpec_LiIon_Module_805_Generic.csv",
+        "OTH_SunSpec_SolarModule_501_Generic.csv",
+        "OTH_SunSpec_SolarModule_502_Generic.csv",
+        "SEN_SunSpec_ModuleTemp_303_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-058",
+      "manufacturer": "SunSpec",
+      "category": "Protocol",
+      "document_role": "sunspec_pics",
+      "range_or_family": "SunSpec_Model_809_Flow_Battery_Stack_Model",
+      "title": "SunSpec Model 809 Flow Battery Stack Model",
+      "filename": "SunSpec_Model_809_Flow_Battery_Stack_Model.json",
+      "relative_path": "sources/SunSpec/SunSpec_Model_809_Flow_Battery_Stack_Model.json",
+      "file_format": "JSON",
+      "size_bytes": 1420,
+      "sha256": "ebb66445b747cc05f3eaa7656c729335c2bd9891e126880e8c0349890dffb6d2",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "SunSpec Model 809 Flow Battery Stack Model"
+      ],
+      "definitions_generated": [
+        "BAT_SunSpec_FlowBattery_String_807_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-SUN-059",
       "manufacturer": "Sungrow",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -11706,10 +13576,10 @@
       "definitions_generated": [
         "INV_Sungrow_PVCombinerBox_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
-      "document_id": "SRC-SUN-002",
+      "document_id": "SRC-SUN-060",
       "manufacturer": "Sungrow",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -11733,10 +13603,10 @@
       "definitions_generated": [
         "COM_Sungrow_Logger1000_3000_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
-      "document_id": "SRC-SUN-003",
+      "document_id": "SRC-SUN-061",
       "manufacturer": "Sungrow",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -11760,10 +13630,10 @@
       "definitions_generated": [
         "INV_Sungrow_SG_Series_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
-      "document_id": "SRC-SUN-004",
+      "document_id": "SRC-SUN-062",
       "manufacturer": "Sungrow",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -11787,10 +13657,10 @@
       "definitions_generated": [
         "COM_Sungrow_EMS300CP_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
-      "document_id": "SRC-SUN-005",
+      "document_id": "SRC-SUN-063",
       "manufacturer": "Sungrow",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -11811,11 +13681,13 @@
       "models_covered": [
         "TI 20250620 Communication Protocol of Residential Hybrid Inverter V1.1.9 EN"
       ],
-      "definitions_generated": [],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "definitions_generated": [
+        "INV_Sungrow_SH_Hybrid_V1.1.9_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
-      "document_id": "SRC-SUN-006",
+      "document_id": "SRC-SUN-064",
       "manufacturer": "Sungrow",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -11841,10 +13713,10 @@
         "COM_Sungrow_LC300_Generic.csv",
         "COM_Sungrow_TI_20251013_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
-      "document_id": "SRC-SUN-007",
+      "document_id": "SRC-SUN-065",
       "manufacturer": "Sungrow",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -11870,10 +13742,10 @@
         "COM_Sungrow_LC300_Generic.csv",
         "COM_Sungrow_TI_20251013_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
-      "document_id": "SRC-SUN-008",
+      "document_id": "SRC-SUN-066",
       "manufacturer": "Sungrow",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -11897,7 +13769,7 @@
       "definitions_generated": [
         "INV_Sungrow_WORK_MODBUS_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-SYS-001",
@@ -11985,6 +13857,60 @@
       "manufacturer": "Teltonika",
       "category": "Protocol",
       "document_role": "primary_spec",
+      "range_or_family": "Teltonika_RUT200_Monitoring_via_Modbus",
+      "title": "Teltonika RUT200 Monitoring via Modbus",
+      "filename": "Teltonika_RUT200_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_RUT200_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 152642,
+      "sha256": "798f7a35b8317e01ac4c20b9c8cd94e360c24c42c40c105c824b0a7389b0d808",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika RUT200 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_RUT200_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-002",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Teltonika_RUT240_Monitoring_via_Modbus",
+      "title": "Teltonika RUT240 Monitoring via Modbus",
+      "filename": "Teltonika_RUT240_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_RUT240_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 131156,
+      "sha256": "70fbdf547d10ddbba4cd76de2cd7cd16aa305aa7969abc7081c12d39bc754496",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika RUT240 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_RUT240_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-003",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "document_role": "primary_spec",
       "range_or_family": "Teltonika_RUT241_Monitoring_via_Modbus",
       "title": "Teltonika RUT241 Monitoring via Modbus",
       "filename": "Teltonika_RUT241_Monitoring_via_Modbus.html",
@@ -12005,10 +13931,172 @@
       "definitions_generated": [
         "COM_Teltonika_RUT241_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:58:49.222835+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
-      "document_id": "SRC-TEL-002",
+      "document_id": "SRC-TEL-004",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Teltonika_RUT300_Monitoring_via_Modbus",
+      "title": "Teltonika RUT300 Monitoring via Modbus",
+      "filename": "Teltonika_RUT300_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_RUT300_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 214029,
+      "sha256": "b77110002f725b4e1dcd96cd055f4a1613267819c3daa057f2cdbd299432173e",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika RUT300 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_RUT300_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-005",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Teltonika_RUT360_Monitoring_via_Modbus",
+      "title": "Teltonika RUT360 Monitoring via Modbus",
+      "filename": "Teltonika_RUT360_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_RUT360_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 141724,
+      "sha256": "a7e89e272078d4d0471ca0aeffad4e5c532800a8436f90d8502fa7b94dfb8e68",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika RUT360 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_RUT360_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-006",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Teltonika_RUT901_Monitoring_via_Modbus",
+      "title": "Teltonika RUT901 Monitoring via Modbus",
+      "filename": "Teltonika_RUT901_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_RUT901_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 157070,
+      "sha256": "2d940603bb943c88fed908da975157295bd332aef3780584d87728a96da5038d",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika RUT901 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_RUT901_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-007",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Teltonika_RUT906_Monitoring_via_Modbus",
+      "title": "Teltonika RUT906 Monitoring via Modbus",
+      "filename": "Teltonika_RUT906_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_RUT906_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 252819,
+      "sha256": "1f4959f5913ce65fadf7221a6250fd32b2eb0f603018a9a741fe47708e2611ee",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika RUT906 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_RUT906_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-008",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Teltonika_RUT950_Monitoring_via_Modbus",
+      "title": "Teltonika RUT950 Monitoring via Modbus",
+      "filename": "Teltonika_RUT950_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_RUT950_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 134589,
+      "sha256": "7c8f739a6ef7962dd6f73d0ce9ac3482747701981fbabbd5dd70676ea5329ad9",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika RUT950 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_RUT950_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-009",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Teltonika_RUT955_Monitoring_via_Modbus",
+      "title": "Teltonika RUT955 Monitoring via Modbus",
+      "filename": "Teltonika_RUT955_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_RUT955_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 208039,
+      "sha256": "b2e95fd7c5ce5a0f7a331b78024e3116260f961c172585b933b99f4d9af37430",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika RUT955 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_RUT955_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-010",
       "manufacturer": "Teltonika",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -12032,10 +14120,64 @@
       "definitions_generated": [
         "COM_Teltonika_RUT956_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:58:49.222835+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
-      "document_id": "SRC-TEL-003",
+      "document_id": "SRC-TEL-011",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Teltonika_RUTX09_Monitoring_via_Modbus",
+      "title": "Teltonika RUTX09 Monitoring via Modbus",
+      "filename": "Teltonika_RUTX09_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_RUTX09_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 248936,
+      "sha256": "5e6b006292d4c0b0eedc5cb73dba187f4b5be6c898abec4fcec5abb0c93e3e43",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika RUTX09 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_RUTX09_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-012",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Teltonika_RUTX10_Monitoring_via_Modbus",
+      "title": "Teltonika RUTX10 Monitoring via Modbus",
+      "filename": "Teltonika_RUTX10_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_RUTX10_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 231609,
+      "sha256": "649e637ecda1027ea5837a5c642ba81cf64946e8c6352eac830d158d77538c43",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika RUTX10 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_RUTX10_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-013",
       "manufacturer": "Teltonika",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -12059,10 +14201,172 @@
       "definitions_generated": [
         "COM_Teltonika_RUTX11_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
-      "document_id": "SRC-TEL-004",
+      "document_id": "SRC-TEL-014",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Teltonika_RUTX12_Monitoring_via_Modbus",
+      "title": "Teltonika RUTX12 Monitoring via Modbus",
+      "filename": "Teltonika_RUTX12_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_RUTX12_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 245945,
+      "sha256": "cea1cf8e2d406987a79d329126d04f0cd09d72cbca932a443a933edc65c3fe3f",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika RUTX12 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_RUTX12_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-015",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Teltonika_RUTX14_Monitoring_via_Modbus",
+      "title": "Teltonika RUTX14 Monitoring via Modbus",
+      "filename": "Teltonika_RUTX14_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_RUTX14_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 249621,
+      "sha256": "956a51ae6f98362efa7e3cac5da561c211a56d6bde06d3ccd65fa987ac380124",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika RUTX14 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_RUTX14_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-016",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Teltonika_RUTX50_Monitoring_via_Modbus",
+      "title": "Teltonika RUTX50 Monitoring via Modbus",
+      "filename": "Teltonika_RUTX50_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_RUTX50_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 249621,
+      "sha256": "4c4457578b2b2aac0dd5691f98b0fe0b12ae0f75c70de02d576fa4032b1d37c3",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika RUTX50 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_RUTX50_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-017",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Teltonika_TRB140_Monitoring_via_Modbus",
+      "title": "Teltonika TRB140 Monitoring via Modbus",
+      "filename": "Teltonika_TRB140_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_TRB140_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 153371,
+      "sha256": "a00322737d2b183339f3fccbccbaf00740f15d8af7e1fca127310f976b170a63",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika TRB140 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_TRB140_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-018",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Teltonika_TRB141_Monitoring_via_Modbus",
+      "title": "Teltonika TRB141 Monitoring via Modbus",
+      "filename": "Teltonika_TRB141_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_TRB141_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 156620,
+      "sha256": "80ac88bb97746b6438397ff5869087cdac6590be05660076f3abb2d1cffb78f8",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika TRB141 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_TRB141_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-019",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Teltonika_TRB142_Monitoring_via_Modbus",
+      "title": "Teltonika TRB142 Monitoring via Modbus",
+      "filename": "Teltonika_TRB142_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_TRB142_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 242275,
+      "sha256": "e2c84926eb9832a78af24d256be6606b30e8e32e6949ee9c7f4274077680ea50",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika TRB142 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_TRB142_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-020",
       "manufacturer": "Teltonika",
       "category": "Protocol",
       "document_role": "primary_spec",
@@ -12086,7 +14390,34 @@
       "definitions_generated": [
         "COM_Teltonika_TRB145_Generic.csv"
       ],
-      "indexed_at": "2026-12-23T05:58:49.222835+00:00"
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
+    },
+    {
+      "document_id": "SRC-TEL-021",
+      "manufacturer": "Teltonika",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "Teltonika_TRB245_Monitoring_via_Modbus",
+      "title": "Teltonika TRB245 Monitoring via Modbus",
+      "filename": "Teltonika_TRB245_Monitoring_via_Modbus.html",
+      "relative_path": "sources/Teltonika/Teltonika_TRB245_Monitoring_via_Modbus.html",
+      "file_format": "HTML",
+      "size_bytes": 232998,
+      "sha256": "2b5d411bee960431d6da910cf3a67ab81f5c266679d502084a3aae9cee93682c",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "Teltonika TRB245 Monitoring via Modbus"
+      ],
+      "definitions_generated": [
+        "COM_Teltonika_TRB245_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-THE-001",
@@ -12556,6 +14887,33 @@
         "OTH_Victron_EVCS_V2_3.9.csv"
       ],
       "indexed_at": "2026-12-23T05:27:10.541248+00:00"
+    },
+    {
+      "document_id": "SRC-WAG-001",
+      "manufacturer": "Wago",
+      "category": "Protocol",
+      "document_role": "primary_spec",
+      "range_or_family": "WAGO_750-362_Modbus_TCP_G4_Manual",
+      "title": "WAGO 750 362 Modbus TCP G4 Manual",
+      "filename": "WAGO_750-362_Modbus_TCP_G4_Manual.pdf",
+      "relative_path": "sources/Wago/WAGO_750-362_Modbus_TCP_G4_Manual.pdf",
+      "file_format": "PDF",
+      "size_bytes": 4163304,
+      "sha256": "680a1f688cbe21e681197be272e071082dd1aa8fc7d4de0efcbf3b6953a7b226",
+      "protocol_details": {
+        "baud_rate": "9600 bps",
+        "data_format": "8 data bits, None parity, 1 stop bit",
+        "protocol": "Modbus RTU / TCP",
+        "address_base": "0-based / 1-based",
+        "word_order": "Big-Endian"
+      },
+      "models_covered": [
+        "WAGO 750-362 Modbus TCP G4 Manual"
+      ],
+      "definitions_generated": [
+        "OTH_Wago_750_362_Generic.csv"
+      ],
+      "indexed_at": "2026-12-25T17:47:51.943276+00:00"
     },
     {
       "document_id": "SRC-WAV-001",

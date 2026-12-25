@@ -15,10 +15,10 @@
   "facts": [
     "Python >=3.11, uv.lock, setuptools, pytest with branch coverage floor 75%",
     "CLI, CustomTkinter and FastAPI share DefinitionCompiler, extraction, and core/semantics packages",
-    "864 certified CSV/INI pairs across 164 manufacturers in production/ (205,521 CSV data rows)",
-    "24 indexed Gill and IMT profiles use 17 distinct Classic INIs. All 888 equipment profiles have distinct wiring diagrams.",
-    "426 SHA-256 archived source documents across 93 manufacturers in sources/MANIFEST.json",
-    "257 per-manufacturer README_DOC.md provenance guides (93 in sources/ + 164 in production/)",
+    "969 certified CSV/INI pairs across 166 manufacturers in production/ (222,849 CSV data rows; avg QualityScorecard 82.32, 0 genuine ADDRESS_OVERLAP)",
+    "24 indexed Gill and IMT profiles use 17 distinct Classic INIs. All 993 equipment profiles have distinct wiring diagrams.",
+    "543 SHA-256 archived source documents across 123 manufacturers in sources/MANIFEST.json (plus 37 explicitly classified unlinked legacy vendors = 166/166 vendors accounted for)",
+    "289 per-manufacturer README_DOC.md provenance guides (123 in sources/ + 166 in production/)",
     "Classic request and variable tables are distinct from the 11-field SunPM format",
     "Permanent Builder<->Challenger protocol enforced via .autonomy/CHALLENGE_PROTOCOL.md and governance-audit"
   ],
@@ -46,8 +46,18 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Execute Phase 4 Stream 4.4+ on feat/v1.0.0: continue 5 monolithic vendor + range_consolidator JSON refactors and catalog expansion toward 950-1,000+ pairs.",
+  "next_micro_task": "Execute Phase 4 Stream 4.4+ on feat/v1.0.0: continue remaining vendor + range_consolidator JSON refactors and Phase 5 release readiness.",
   "work_log": [
+    {
+      "done": "Phase 4 Stream 4.3B: Catalog Expansion & Provenance Closure (+105 certified pairs, 864 -> 969 across 166 manufacturers, 222,849 CSV data rows; +79 new SHA-256 archived official sources -> 543 total docs across 123 vendors in sources/MANIFEST.json; 289 README_DOC.md guides; 993 unique wiring PNGs + 6 HD atlas plates; QualityScorecard avg 82.32, min 70, max 98, grades A+:31/A:169/B:759/C:10/D:0/F:0, 0 ADDRESS_OVERLAP, 0 LEGACY_TAG, 0 CMD_* Action=4, 100% VirtualModbusServer loopback verified). Added 54 official SunSpec Alliance standard profiles (101..807), 17 Teltonika router profiles, 7 Huawei SUN2000/LUNA2000 profiles, 6 Advantech ADAM-62xx modules, 3 Deye V1.18 profiles, 2 IME Nemo 96HD/96HDLe, 2 Schneider PM5110/PM53xx, 2 SolaX G4, 2 SMA (STP_125_70, STP_50_41), Bender/iso685, Eastron/SDM630MCT, FoxESS/Commercial_V1_05, GoodWe/MT_SMT_SDT_G2_V1_1, Kstar/KSG_1_60K, SAJ/H2_3_6K_S2, Socomec/DIRIS_Digiware_I35DC, Solis/RHI_S6_Hybrid, Sungrow/SH_Hybrid_V1.1.9, and Wago/750_362.",
+      "sources": [
+        "production/CATALOG.json",
+        "sources/MANIFEST.json",
+        "production/SOURCES.md",
+        "docs/catalog-audit.md"
+      ],
+      "date": "2026-12-25"
+    },
     {
       "done": "Phase 4 Stream 4.3A: Source Provenance Closure across 71 missing production/ vendors — archived 38 verified official manuals/SunSpec JSONs across 28 new sources/<Vendor>/ directories (+6 cross-linked vendors = 34 newly closed vendors; 464 total docs / 121 archived vendors / 127 linked vendors), added LEGACY_UNLINKED_VENDOR_CLASSIFICATIONS + unlinked_legacy_vendors (37 explicitly classified vendors = 164/164 production vendors 100% accounted for) in sources/MANIFEST.json & production/SOURCES.md, refreshed CATALOG.json (748 verified_primary, 35 sunspec_pics, 10 datasheet_reference, 71 legacy_unlinked), and verified 864/864 catalog verify + check-sources + docs-audit + governance-audit + verify_all.py --quick.",
       "sources": [
@@ -189,9 +199,23 @@
       "Teltonika/RUT241 + RUT956 + TRB145",
       "Moxa/ioLogik_E1210..E1262 (8 profiles)",
       "go-e/go_eCharger_API_v2 + go_eController",
-      "Ingeteam/Rapid_Fusion_EVSE"
+      "Ingeteam/Rapid_Fusion_EVSE",
+      "SunSpec/54 standard official SunSpec Alliance profiles (101..807)",
+      "Teltonika/17 distinct router & gateway profiles (RUT200..RUTX50, TRB140..TRB245)",
+      "Huawei/7 SUN2000 & LUNA2000C profiles + Advantech/6 ADAM-62xx modules",
+      "Deye/3 V1.18 profiles + SolaX/X1_X3_Hybrid_G4 + Kstar/KSG_1_60K + Solis/RHI_S6_Hybrid + Sungrow/SH_Hybrid_V1.1.9 + SAJ/H2_3_6K_S2",
+      "IME/Nemo_96HD + Nemo_96HDLe + Schneider/PM5110 + PM53xx + Socomec/DIRIS_Digiware_I35DC",
+      "Bender/iso685 + Eastron/SDM630MCT + Wago/750_362 + FoxESS/Commercial_V1_05 + GoodWe/MT_SMT_SDT_G2_V1_1 + SMA/STP_125_70 + SMA/STP_50_41"
     ],
     "skipped": [
+      {
+        "target": "Teltonika/RUTM50 & Teltonika/TRB255",
+        "reason": "Official Teltonika Wiki Modbus register maps are byte-identical to Teltonika/RUTX14 (68 rows) and Teltonika/TRB245 (69 rows) respectively; skipped to avoid duplicate maps"
+      },
+      {
+        "target": "Kostal/KSEM & Eastron/SDM220 & Wago/879-3000 & Kaco/APL_Modbus_12 & SunSpec/806_808_809",
+        "reason": "Kostal KSEM PDF (150p user manual), Eastron SDM220 PDF (11p user manual), Wago 879-3000 PDF (7p datasheet), and Kaco APL PDF lack full register tables; SunSpec 806/808/809 JSONs are draft TBD stubs"
+      },
       {
         "target": "Alfen/Eve_Pro_Line",
         "reason": "Installation PDF lacks slave register map; third-party mirror returned HTTP 403 Forbidden"
@@ -210,6 +234,6 @@
       }
     ]
   },
-  "commit_hash": "c3b5a45d",
-  "updated_at": "2026-12-25T14:00:00+00:00"
+  "commit_hash": "3c2916c3",
+  "updated_at": "2026-12-25T17:50:00+00:00"
 }

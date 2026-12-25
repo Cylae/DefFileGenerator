@@ -1,10 +1,10 @@
 # DefFileGenerator — WebdynSunPM & WebdynSun Classic
 
-[English](README.md) · [Documentation bilingue](docs/index.md) · [Catalogue production (864 / 164)](production/README.md) · [Audit du catalogue](docs/catalog-audit.md)
+[English](README.md) · [Documentation bilingue](docs/index.md) · [Catalogue production (969 / 166)](production/README.md) · [Audit du catalogue](docs/catalog-audit.md)
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Catalogue-864%20Couples%20%7C%20164%20Fabricants-0F766E?style=for-the-badge" alt="864 Couples / 164 Fabricants" />
-  <img src="https://img.shields.io/badge/Sources-426%20Docs%20Vérifiés%20(93%20Fabricants)-1D4ED8?style=for-the-badge" alt="426 Sources Vérifiées" />
+  <img src="https://img.shields.io/badge/Catalogue-969%20Couples%20%7C%20166%20Fabricants-0F766E?style=for-the-badge" alt="969 Couples / 166 Fabricants" />
+  <img src="https://img.shields.io/badge/Sources-543%20Docs%20Vérifiés%20(123%20Fabricants)-1D4ED8?style=for-the-badge" alt="543 Sources Vérifiées" />
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/Version-0.5.0-blue?style=for-the-badge" alt="Version 0.5.0" />
   <img src="https://img.shields.io/badge/Licence-MIT-green?style=for-the-badge" alt="Licence MIT" />
@@ -19,12 +19,12 @@
 
 | Indicateur | Valeur vérifiée | Où consulter |
 |---|---|---|
-| **Définitions de production certifiées** | **864** couples CSV/INI (**1 728** fichiers · **205 521** lignes de données CSV) | [`production/README.md`](production/README.md) · [`production/CATALOG.json`](production/CATALOG.json) |
-| **Équipementiers couverts** | **164** fabricants | [`production/`](production/) |
-| **Sources constructeurs archivées** | **426** documents vérifiés SHA-256 sur **93** fabricants | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
-| **Guides de traçabilité par fabricant** | **257** fichiers `README_DOC.md` (`93` dans `sources/` + `164` dans `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |
-| **Catalogue complémentaire (`catalog/`)** | **24** couples vérifiés (`Gill` + `IMT`) → **888** CSV / **881** INI / **111** variantes split-64 | [`catalog/README.md`](catalog/README.md) · [`scripts/rebuild_definitions.py`](scripts/rebuild_definitions.py) |
-| **Illustrations de câblage terrain** | **21** planches CAD HD (`docs/images/`) + **888** PNG uniques par référence (`864` `production/` + `24` `catalog/`) | [`docs/wiring-guide.md`](docs/wiring-guide.md) · [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) |
+| **Définitions de production certifiées** | **969** couples CSV/INI (**1 938** fichiers · **222 849** lignes de données CSV) | [`production/README.md`](production/README.md) · [`production/CATALOG.json`](production/CATALOG.json) |
+| **Équipementiers couverts** | **166** fabricants | [`production/`](production/) |
+| **Sources constructeurs archivées** | **543** documents vérifiés SHA-256 sur **123** fabricants | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
+| **Guides de traçabilité par fabricant** | **289** fichiers `README_DOC.md` (`123` dans `sources/` + `166` dans `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |
+| **Catalogue complémentaire (`catalog/`)** | **24** couples vérifiés (`Gill` + `IMT`) → **993** CSV / **986** INI / **131** variantes split-64 | [`catalog/README.md`](catalog/README.md) · [`scripts/rebuild_definitions.py`](scripts/rebuild_definitions.py) |
+| **Illustrations de câblage terrain** | **21** planches CAD HD (`docs/images/`) + **993** PNG uniques par référence (`969` `production/` + `24` `catalog/`) | [`docs/wiring-guide.md`](docs/wiring-guide.md) · [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) |
 
 ---
 
@@ -40,16 +40,16 @@
 
 ---
 
-## 🏭 Familles d'équipements couvertes (`864` définitions)
+## 🏭 Familles d'équipements couvertes (`969` définitions)
 
 | Préfixe | Nombre | Familles & fabricants phares |
 |---|:---:|---|
-| **`INV`** (Onduleurs & Hybrides) | **394** | **SMA**, **Fronius**, **Huawei**, **Sungrow**, **ABB**, **Delta**, **SolarEdge**, **GoodWe**, **Solis**, **Growatt**, **Kaco**, **FoxESS**, **SolaX**, **Chint CPS**, **Ingeteam**, **Deye**, **Victron**, **SAJ**, **Kostal** |
-| **`MET`** (Compteurs & Analyseurs) | **183** | **Socomec** (`DIRIS A20/A30/A40`, `Digiware`), **Schneider**, **Carlo Gavazzi**, **Janitza**, **ABB**, **Legrand**, **Eastron**, **Hager**, **Kamstrup** (`MULTICAL 403/603/803`), **DENT**, **ORNO**, **Phoenix Contact**, **Shelly**, **Circutor**, **Siemens**, **Finder**, **go-e** |
-| **`OTH`** (Bornes IRVE, PAC, Variateurs & E/S) | **148** | Bornes de recharge (**KEBA P30**, **go-eCharger**, **Ingeteam Rapid Fusion**, **ABB Terra AC**), Pompes à chaleur & ventilation (**Stiebel Eltron**, **NIBE**, **Systemair**), Variateurs (**ABB ACS580**, **Danfoss VLT**, **Mitsubishi FR-E800**), Relais & E/S (**Moxa ioLogik**, **Waveshare**) |
-| **`SEN`** (Capteurs & Météo) | **74** | Pyranomètres, stations météo & capteurs : **Kipp & Zonen** (`SMP10`, `RT1`, `DustIQ`), **Lufft** (`WS501_UMB`), **Vaisala** (`WXT530`), **Lambrecht** (`uSonic`), **E+E Elektronik** (`EE210`), **Hukseflux**, **DeltaOHM**, **Webdyn** |
-| **`COM`** (Passerelles & Contrôleurs) | **34** | Routeurs & passerelles : **Teltonika** (`RUT241`, `RUT956`, `TRB145`, `RUTX11`), **Victron GX**, **Sinapsi**, **Tbox**, **Siel** |
-| **`BAT`** (Stockage BESS) | **31** | Systèmes BESS C&I et utilitaires : **AlphaESS** (`SMILE T30`), **Dyness** (`DH100F`/`DH200F`/`DH200Y`), **Sigenergy** (`SigenStor`), **Mars Renewable**, **X7**, **Pixii** (`PowerShaper`), **Huawei LUNA** |
+| **`INV`** (Onduleurs & Hybrides) | **437** | **SMA**, **Fronius**, **Huawei**, **Sungrow**, **ABB**, **Delta**, **SolarEdge**, **GoodWe**, **Solis**, **Growatt**, **Kaco**, **FoxESS**, **SolaX**, **Chint CPS**, **Ingeteam**, **Deye**, **Victron**, **SAJ**, **Kostal**, **SunSpec** |
+| **`MET`** (Compteurs & Analyseurs) | **199** | **Socomec** (`DIRIS A20/A30/A40`, `Digiware`), **Schneider**, **Carlo Gavazzi**, **Janitza**, **ABB**, **Legrand**, **Eastron** (`SDM630MCT`), **Bender** (`iso685`), **IME** (`Nemo 96HD`), **Hager**, **Kamstrup** (`MULTICAL 403/603/803`), **DENT**, **ORNO**, **Phoenix Contact**, **Shelly**, **Circutor**, **Siemens**, **Finder**, **go-e** |
+| **`OTH`** (Bornes IRVE, PAC, Variateurs & E/S) | **161** | Bornes de recharge (**KEBA P30**, **go-eCharger**, **Ingeteam Rapid Fusion**, **ABB Terra AC**), Pompes à chaleur & ventilation (**Stiebel Eltron**, **NIBE**, **Systemair**), Variateurs (**ABB ACS580**, **Danfoss VLT**, **Mitsubishi FR-E800**), Relais & E/S (**Advantech ADAM**, **Moxa ioLogik**, **Wago 750-362**, **Waveshare**) |
+| **`SEN`** (Capteurs & Météo) | **82** | Pyranomètres, stations météo & capteurs : **Kipp & Zonen** (`SMP10`, `RT1`, `DustIQ`), **Lufft** (`WS501_UMB`), **Vaisala** (`WXT530`), **Lambrecht** (`uSonic`), **E+E Elektronik** (`EE210`), **Advantech** (`ADAM-6217`), **Hukseflux**, **DeltaOHM**, **Webdyn** |
+| **`COM`** (Passerelles & Contrôleurs) | **51** | Routeurs & passerelles : **Teltonika** (`RUT200`–`RUTX50`, `TRB140`–`TRB245`), **Victron GX**, **Sinapsi**, **Tbox**, **Siel** |
+| **`BAT`** (Stockage BESS) | **39** | Systèmes BESS C&I et utilitaires : **AlphaESS** (`SMILE T30`), **Dyness** (`DH100F`/`DH200F`/`DH200Y`), **Sigenergy** (`SigenStor`), **Mars Renewable**, **X7**, **Pixii** (`PowerShaper`), **Huawei LUNA**, **SunSpec Storage** |
 
 ---
 
@@ -73,7 +73,7 @@ uv run --no-sync deffilegen web --host 127.0.0.1 --port 8000
 
 - **Exécutable Windows autonome** : Télécharger `DefFileGenerator-vX.X.X-windows-x64.zip` depuis [GitHub Releases](https://github.com/Cylae/DefFileGenerator/releases), extraire l'archive et lancer `DefFileGenerator.exe`.
 - **Lanceur Windows rapide** : `scripts/launch_gui.bat` ou `python scripts/run_web.py --open`.
-- **Reconstruction déterministe du pack complet** (`888 CSV | 881 INI | 111 split64` dans `generated_definitions/webdyn-definitions.zip`) :
+- **Reconstruction déterministe du pack complet** (`993 CSV | 986 INI | 131 split64` dans `generated_definitions/webdyn-definitions.zip`) :
   ```sh
   python scripts/rebuild_definitions.py
   ```

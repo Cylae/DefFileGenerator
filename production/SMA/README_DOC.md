@@ -3,8 +3,8 @@
 Répertoire de traçabilité reliant chaque fichier de définition certifié sous [`production/SMA/`](./) à sa documentation constructeur officielle archivée.
 
 - **Équipementier** : `SMA`
-- **Gammes / modèles** : `37`
-- **Définitions WebdynSunPM (`.csv`)** : `37`
+- **Gammes / modèles** : `39`
+- **Définitions WebdynSunPM (`.csv`)** : `39`
 - **Matrice globale** : [`production/SOURCES.md`](../SOURCES.md) · [`production/CATALOG.json`](../CATALOG.json)
 - **Archive des sources** : [`sources/SMA/README_DOC.md`](../../sources/SMA/README_DOC.md)
 
@@ -32,6 +32,8 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 | **SBn_n_1VL_40** | `INV` | `258` | [`INV_SMA_SBn_n_1VL_40_Generic.csv`](./SBn_n_1VL_40/WebdynSunPM/INV_SMA_SBn_n_1VL_40_Generic.csv) | [`INV_SMA_SBn_n_1VL_40_Generic.ini`](./SBn_n_1VL_40/WebdynSun/INV_SMA_SBn_n_1VL_40_Generic.ini) | [SMA_Modbus-TI-en-22.xlsx](../../sources/SMA/SMA_Modbus-TI-en-22.xlsx) | `cbd315ef8340...` | Archive locale vérifiée |
 | **SBS2_5_1VL_40** | `BAT` | `313` | [`BAT_SMA_SBS2_5_1VL_40_Generic.csv`](./SBS2_5_1VL_40/WebdynSunPM/BAT_SMA_SBS2_5_1VL_40_Generic.csv) | [`BAT_SMA_SBS2_5_1VL_40_Generic.ini`](./SBS2_5_1VL_40/WebdynSun/BAT_SMA_SBS2_5_1VL_40_Generic.ini) | [SMA_Modbus-TI-en-22.xlsx](../../sources/SMA/SMA_Modbus-TI-en-22.xlsx) | `cbd315ef8340...` | Archive locale vérifiée |
 | **SI_30_80H_11** | `BAT` | `297` | [`BAT_SMA_SI_30_80H_11_Generic.csv`](./SI_30_80H_11/WebdynSunPM/BAT_SMA_SI_30_80H_11_Generic.csv) | [`BAT_SMA_SI_30_80H_11_Generic.ini`](./SI_30_80H_11/WebdynSun/BAT_SMA_SI_30_80H_11_Generic.ini) | [SMA_Modbus-TI-en-22.xlsx](../../sources/SMA/SMA_Modbus-TI-en-22.xlsx) | `cbd315ef8340...` | Archive locale vérifiée |
+| **STP_125_70** | `INV` | `464` | [`INV_SMA_STP_125_70_Generic.csv`](./STP_125_70/WebdynSunPM/INV_SMA_STP_125_70_Generic.csv) | [`INV_SMA_STP_125_70_Generic.ini`](./STP_125_70/WebdynSun/INV_SMA_STP_125_70_Generic.ini) | [parameterlist_en.html](../../sources/SMA/STP125-70/parameterlist_en.html) | `9b31ccd191ce...` | Archive locale vérifiée |
+| **STP_50_41** | `INV` | `568` | [`INV_SMA_STP_50_41_Generic.csv`](./STP_50_41/WebdynSunPM/INV_SMA_STP_50_41_Generic.csv) | [`INV_SMA_STP_50_41_Generic.ini`](./STP_50_41/WebdynSun/INV_SMA_STP_50_41_Generic.ini) | [parameterlist_fr_STP50-41.html](../../sources/SMA/parameterlist_fr_STP50-41.html) | `5d42a221a5a7...` | Archive locale vérifiée |
 | **STP_nn000TL_10** | `INV` | `147` | [`INV_SMA_STP_nn000TL_10_Generic.csv`](./STP_nn000TL_10/WebdynSunPM/INV_SMA_STP_nn000TL_10_Generic.csv) | [`INV_SMA_STP_nn000TL_10_Generic.ini`](./STP_nn000TL_10/WebdynSun/INV_SMA_STP_nn000TL_10_Generic.ini) | [SMA_Modbus-TI-en-22.xlsx](../../sources/SMA/SMA_Modbus-TI-en-22.xlsx) | `cbd315ef8340...` | Archive locale vérifiée |
 | **STP_nn000TL_20** | `INV` | `220` | [`INV_SMA_STP_nn000TL_20_Generic.csv`](./STP_nn000TL_20/WebdynSunPM/INV_SMA_STP_nn000TL_20_Generic.csv) | [`INV_SMA_STP_nn000TL_20_Generic.ini`](./STP_nn000TL_20/WebdynSun/INV_SMA_STP_nn000TL_20_Generic.ini) | [SMA_Modbus-TI-en-22.xlsx](../../sources/SMA/SMA_Modbus-TI-en-22.xlsx) | `cbd315ef8340...` | Archive locale vérifiée |
 | **STP_nn000TL_30** | `INV` | `146` | [`INV_SMA_STP_nn000TL_30_Generic.csv`](./STP_nn000TL_30/WebdynSunPM/INV_SMA_STP_nn000TL_30_Generic.csv) | [`INV_SMA_STP_nn000TL_30_Generic.ini`](./STP_nn000TL_30/WebdynSun/INV_SMA_STP_nn000TL_30_Generic.ini) | [SMA_Modbus-TI-en-22.xlsx](../../sources/SMA/SMA_Modbus-TI-en-22.xlsx) | `cbd315ef8340...` | Archive locale vérifiée |

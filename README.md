@@ -1,10 +1,10 @@
 # DefFileGenerator — WebdynSunPM & WebdynSun Classic
 
-[Français](README.fr.md) · [Bilingual Docs Hub](docs/index.md) · [Production Catalog (864 / 164)](production/README.md) · [Catalog Audit](docs/catalog-audit.md)
+[Français](README.fr.md) · [Bilingual Docs Hub](docs/index.md) · [Production Catalog (969 / 166)](production/README.md) · [Catalog Audit](docs/catalog-audit.md)
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Catalog-864%20Pairs%20%7C%20164%20Vendors-0F766E?style=for-the-badge" alt="864 Pairs / 164 Vendors" />
-  <img src="https://img.shields.io/badge/Sources-426%20Verified%20Docs%20(93%20Vendors)-1D4ED8?style=for-the-badge" alt="426 Verified Sources" />
+  <img src="https://img.shields.io/badge/Catalog-969%20Pairs%20%7C%20166%20Vendors-0F766E?style=for-the-badge" alt="969 Pairs / 166 Vendors" />
+  <img src="https://img.shields.io/badge/Sources-543%20Verified%20Docs%20(123%20Vendors)-1D4ED8?style=for-the-badge" alt="543 Verified Sources" />
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/Version-0.5.0-blue?style=for-the-badge" alt="Version 0.5.0" />
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" />
@@ -19,12 +19,12 @@
 
 | Metric | Verified Value | Where to Inspect |
 |---|---|---|
-| **Certified Production Definitions** | **864** CSV/INI pairs (**1,728** files · **205,521** CSV data rows) | [`production/README.md`](production/README.md) · [`production/CATALOG.json`](production/CATALOG.json) |
-| **Covered Manufacturers** | **164** equipment manufacturers | [`production/`](production/) |
-| **Archived Primary Sources** | **426** SHA-256 verified documents across **93** vendors | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
-| **Per-Vendor Provenance Guides** | **257** `README_DOC.md` files (`93` in `sources/` + `164` in `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |
-| **Supplementary Catalog (`catalog/`)** | **24** verified pairs (`Gill` + `IMT`) → **888** CSV / **881** INI / **111** split-64 variants | [`catalog/README.md`](catalog/README.md) · [`scripts/rebuild_definitions.py`](scripts/rebuild_definitions.py) |
-| **Hardware Wiring Illustrations** | **21** HD CAD plates (`docs/images/`) + **888** unique per-reference PNGs (`864` `production/` + `24` `catalog/`) | [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) · [`docs/wiring-guide.md`](docs/wiring-guide.md) |
+| **Certified Production Definitions** | **969** CSV/INI pairs (**1,938** files · **222,849** CSV data rows) | [`production/README.md`](production/README.md) · [`production/CATALOG.json`](production/CATALOG.json) |
+| **Covered Manufacturers** | **166** equipment manufacturers | [`production/`](production/) |
+| **Archived Primary Sources** | **543** SHA-256 verified documents across **123** vendors | [`sources/README.md`](sources/README.md) · [`sources/MANIFEST.json`](sources/MANIFEST.json) |
+| **Per-Vendor Provenance Guides** | **289** `README_DOC.md` files (`123` in `sources/` + `166` in `production/`) | [`production/SOURCES.md`](production/SOURCES.md) |
+| **Supplementary Catalog (`catalog/`)** | **24** verified pairs (`Gill` + `IMT`) → **993** CSV / **986** INI / **131** split-64 variants | [`catalog/README.md`](catalog/README.md) · [`scripts/rebuild_definitions.py`](scripts/rebuild_definitions.py) |
+| **Hardware Wiring Illustrations** | **21** HD CAD plates (`docs/images/`) + **993** unique per-reference PNGs (`969` `production/` + `24` `catalog/`) | [`docs/wiring-guide.en.md`](docs/wiring-guide.en.md) · [`docs/wiring-guide.md`](docs/wiring-guide.md) |
 
 ---
 
@@ -40,16 +40,16 @@
 
 ---
 
-## 🏭 Supported Equipment Families (`864` Production Definitions)
+## 🏭 Supported Equipment Families (`969` Production Definitions)
 
 | Category Prefix | Count | Covered Equipment Families & Flagship Vendors |
 |---|:---:|---|
-| **`INV`** (Inverters & Hybrid) | **394** | PV string/central/hybrid inverters: **SMA**, **Fronius**, **Huawei**, **Sungrow**, **ABB**, **Delta**, **SolarEdge**, **GoodWe**, **Solis**, **Growatt**, **Kaco**, **FoxESS**, **SolaX**, **Chint CPS**, **Ingeteam**, **Deye**, **Victron**, **SAJ**, **Kostal** |
-| **`MET`** (Energy, Thermal & PQ Meters) | **183** | Smart meters, PQ analyzers & thermal/ultrasonic meters: **Socomec** (`DIRIS A20/A30/A40`, `Digiware`), **Schneider**, **Carlo Gavazzi**, **Janitza**, **ABB**, **Legrand**, **Eastron**, **Hager**, **Kamstrup** (`MULTICAL 403/603/803`), **DENT**, **ORNO**, **Phoenix Contact**, **Shelly**, **Circutor**, **Siemens**, **Finder**, **go-e** |
-| **`OTH`** (EVSE, HVAC, Drives & I/O) | **148** | EVSE chargers (**KEBA P30**, **go-eCharger**, **Ingeteam Rapid Fusion**, **ABB Terra AC**), Heat pumps & ventilation (**Stiebel Eltron**, **NIBE**, **Systemair**), VFDs (**ABB ACS580**, **Danfoss VLT**, **Mitsubishi FR-E800**), Relays & I/O (**Moxa ioLogik**, **Waveshare**) |
-| **`SEN`** (Weather & Sensors) | **74** | Pyranometers, weather stations, humidity/CO₂ & reference cells: **Kipp & Zonen** (`SMP10`, `RT1`, `DustIQ`), **Lufft** (`WS501_UMB`), **Vaisala** (`WXT530`), **Lambrecht** (`uSonic`), **E+E Elektronik** (`EE210`), **Hukseflux**, **DeltaOHM**, **Webdyn** |
-| **`COM`** (Gateways & Plant Controllers) | **34** | Data loggers, Modbus gateways & cellular routers: **Teltonika** (`RUT241`, `RUT956`, `TRB145`, `RUTX11`), **Victron GX**, **Sinapsi**, **Tbox**, **Siel** |
-| **`BAT`** (BESS & Battery Systems) | **31** | Commercial & utility BESS: **AlphaESS** (`SMILE T30`), **Dyness** (`DH100F`/`DH200F`/`DH200Y`), **Sigenergy** (`SigenStor`), **Mars Renewable**, **X7**, **Pixii** (`PowerShaper`), **Huawei LUNA** |
+| **`INV`** (Inverters & Hybrid) | **437** | PV string/central/hybrid inverters: **SMA**, **Fronius**, **Huawei**, **Sungrow**, **ABB**, **Delta**, **SolarEdge**, **GoodWe**, **Solis**, **Growatt**, **Kaco**, **FoxESS**, **SolaX**, **Chint CPS**, **Ingeteam**, **Deye**, **Victron**, **SAJ**, **Kostal**, **SunSpec** |
+| **`MET`** (Energy, Thermal & PQ Meters) | **199** | Smart meters, PQ analyzers & thermal/ultrasonic meters: **Socomec** (`DIRIS A20/A30/A40`, `Digiware`), **Schneider**, **Carlo Gavazzi**, **Janitza**, **ABB**, **Legrand**, **Eastron** (`SDM630MCT`), **Bender** (`iso685`), **IME** (`Nemo 96HD`), **Hager**, **Kamstrup** (`MULTICAL 403/603/803`), **DENT**, **ORNO**, **Phoenix Contact**, **Shelly**, **Circutor**, **Siemens**, **Finder**, **go-e** |
+| **`OTH`** (EVSE, HVAC, Drives & I/O) | **161** | EVSE chargers (**KEBA P30**, **go-eCharger**, **Ingeteam Rapid Fusion**, **ABB Terra AC**), Heat pumps & ventilation (**Stiebel Eltron**, **NIBE**, **Systemair**), VFDs (**ABB ACS580**, **Danfoss VLT**, **Mitsubishi FR-E800**), Relays & I/O (**Advantech ADAM**, **Moxa ioLogik**, **Wago 750-362**, **Waveshare**) |
+| **`SEN`** (Weather & Sensors) | **82** | Pyranometers, weather stations, humidity/CO₂ & reference cells: **Kipp & Zonen** (`SMP10`, `RT1`, `DustIQ`), **Lufft** (`WS501_UMB`), **Vaisala** (`WXT530`), **Lambrecht** (`uSonic`), **E+E Elektronik** (`EE210`), **Advantech** (`ADAM-6217`), **Hukseflux**, **DeltaOHM**, **Webdyn** |
+| **`COM`** (Gateways & Plant Controllers) | **51** | Data loggers, Modbus gateways & cellular routers: **Teltonika** (`RUT200`–`RUTX50`, `TRB140`–`TRB245`), **Victron GX**, **Sinapsi**, **Tbox**, **Siel** |
+| **`BAT`** (BESS & Battery Systems) | **39** | Commercial & utility BESS: **AlphaESS** (`SMILE T30`), **Dyness** (`DH100F`/`DH200F`/`DH200Y`), **Sigenergy** (`SigenStor`), **Mars Renewable**, **X7**, **Pixii** (`PowerShaper`), **Huawei LUNA**, **SunSpec Storage** |
 
 ---
 
@@ -83,7 +83,7 @@ uv run --no-sync deffilegen web --host 127.0.0.1 --port 8000
    pip install -e ".[web,dev]"
    deffilegen --version
    ```
-4. **Full Reproducible Catalog & ZIP Bundle Rebuild** (`888 CSV | 881 INI | 111 split64`):
+4. **Full Reproducible Catalog & ZIP Bundle Rebuild** (`993 CSV | 986 INI | 131 split64`):
    ```sh
    python scripts/rebuild_definitions.py
    ```

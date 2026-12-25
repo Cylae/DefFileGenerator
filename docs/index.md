@@ -13,8 +13,8 @@ Welcome to the bilingual **DefFileGenerator** documentation hub. Choose your ent
 
 | English | Français | Focus |
 |---|---|---|
-| [Production catalog (864 ranges / 164 vendors)](../production/README.md) | [Catalogue production (864 gammes / 164 fabricants)](../production/README.md) | Ready-to-use WebdynSunPM CSV & WebdynSun Classic INI pairs |
-| [Field & wiring guide](wiring-guide.en.md) | [Guide terrain & câblage](wiring-guide.md) | 21 HD CAD plates + 888 unique per-reference diagrams (`refresh-wiring`) |
+| [Production catalog (969 ranges / 166 vendors)](../production/README.md) | [Catalogue production (969 gammes / 166 fabricants)](../production/README.md) | Ready-to-use WebdynSunPM CSV & WebdynSun Classic INI pairs |
+| [Field & wiring guide](wiring-guide.en.md) | [Guide terrain & câblage](wiring-guide.md) | 21 HD CAD plates + 993 unique per-reference diagrams (`refresh-wiring`) |
 | [Catalog audit](catalog-audit.md) | [Audit du catalogue](catalog-audit.md) | Catalog quality & certification metrics |
 
 ## 3. Référence technique / Technical Reference

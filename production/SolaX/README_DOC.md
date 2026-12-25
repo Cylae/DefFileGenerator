@@ -3,8 +3,8 @@
 Répertoire de traçabilité reliant chaque fichier de définition certifié sous [`production/SolaX/`](./) à sa documentation constructeur officielle archivée.
 
 - **Équipementier** : `SolaX`
-- **Gammes / modèles** : `8`
-- **Définitions WebdynSunPM (`.csv`)** : `8`
+- **Gammes / modèles** : `10`
+- **Définitions WebdynSunPM (`.csv`)** : `10`
 - **Matrice globale** : [`production/SOURCES.md`](../SOURCES.md) · [`production/CATALOG.json`](../CATALOG.json)
 - **Archive des sources** : [`sources/SolaX/README_DOC.md`](../../sources/SolaX/README_DOC.md)
 
@@ -19,4 +19,6 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 | **TCP** | `INV` | `156` | [`INV_SolaX_TCP_Generic.csv`](./TCP/WebdynSunPM/INV_SolaX_TCP_Generic.csv) | [`INV_SolaX_TCP_Generic.ini`](./TCP/WebdynSun/INV_SolaX_TCP_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
 | **Work_MODBUS** | `INV` | `139` | [`INV_SolaX_Work_MODBUS_Generic.csv`](./Work_MODBUS/WebdynSunPM/INV_SolaX_Work_MODBUS_Generic.csv) | [`INV_SolaX_Work_MODBUS_Generic.ini`](./Work_MODBUS/WebdynSun/INV_SolaX_Work_MODBUS_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
 | **X1-X3** | `INV` | `157` | [`INV_SolaX_X1-X3_Generic.csv`](./X1-X3/WebdynSunPM/INV_SolaX_X1-X3_Generic.csv) | [`INV_SolaX_X1-X3_Generic.ini`](./X1-X3/WebdynSun/INV_SolaX_X1-X3_Generic.ini) | [SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf](../../sources/SolaX/SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf) | `f5f778d3e1c0...` | Archive locale vérifiée |
+| **X1_Hybrid_G4** | `INV` | `680` | [`INV_SolaX_X1_Hybrid_G4_Generic.csv`](./X1_Hybrid_G4/WebdynSunPM/INV_SolaX_X1_Hybrid_G4_Generic.csv) | [`INV_SolaX_X1_Hybrid_G4_Generic.ini`](./X1_Hybrid_G4/WebdynSun/INV_SolaX_X1_Hybrid_G4_Generic.ini) | [SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf](../../sources/SolaX/SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf) | `f5f778d3e1c0...` | Archive locale vérifiée |
 | **X2** | `INV` | `57` | [`INV_SolaX_X2_Generic.csv`](./X2/WebdynSunPM/INV_SolaX_X2_Generic.csv) | [`INV_SolaX_X2_Generic.ini`](./X2/WebdynSun/INV_SolaX_X2_Generic.ini) | *Non archivée localement (catalogue historique)* | — | Historique |
+| **X3_Hybrid_G4** | `INV` | `757` | [`INV_SolaX_X3_Hybrid_G4_Generic.csv`](./X3_Hybrid_G4/WebdynSunPM/INV_SolaX_X3_Hybrid_G4_Generic.csv) | [`INV_SolaX_X3_Hybrid_G4_Generic.ini`](./X3_Hybrid_G4/WebdynSun/INV_SolaX_X3_Hybrid_G4_Generic.ini) | [SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf](../../sources/SolaX/SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf) | `f5f778d3e1c0...` | Archive locale vérifiée |

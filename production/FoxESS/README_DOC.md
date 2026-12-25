@@ -3,8 +3,8 @@
 Répertoire de traçabilité reliant chaque fichier de définition certifié sous [`production/FoxESS/`](./) à sa documentation constructeur officielle archivée.
 
 - **Équipementier** : `FoxESS`
-- **Gammes / modèles** : `9`
-- **Définitions WebdynSunPM (`.csv`)** : `9`
+- **Gammes / modèles** : `10`
+- **Définitions WebdynSunPM (`.csv`)** : `10`
 - **Matrice globale** : [`production/SOURCES.md`](../SOURCES.md) · [`production/CATALOG.json`](../CATALOG.json)
 - **Archive des sources** : [`sources/FoxESS/README_DOC.md`](../../sources/FoxESS/README_DOC.md)
 
@@ -13,6 +13,7 @@ Répertoire de traçabilité reliant chaque fichier de définition certifié sou
 | Gamme / Modèle | Catégorie | Registres | WebdynSunPM (`.csv`) | WebdynSun (`.ini`) | Source(s) officielle(s) | SHA-256 | Provenance |
 |---|---|:---:|---|---|---|:---:|---|
 | **Battery_HV_ECS_EP_Mira** | `BAT` | `60` | [`BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv`](./Battery_HV_ECS_EP_Mira/WebdynSunPM/BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.csv) | [`BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.ini`](./Battery_HV_ECS_EP_Mira/WebdynSun/BAT_FoxESS_Battery_HV_ECS_EP_Mira_Generic.ini) | [Fox_ESS_MQ2200_User_Manual.pdf](../../sources/FoxESS/Fox_ESS_MQ2200_User_Manual.pdf) | `6c74e049e49c...` | Archive locale vérifiée |
+| **Commercial_V1_05** | `INV` | `304` | [`INV_FoxESS_Commercial_V1_05_Generic.csv`](./Commercial_V1_05/WebdynSunPM/INV_FoxESS_Commercial_V1_05_Generic.csv) | [`INV_FoxESS_Commercial_V1_05_Generic.ini`](./Commercial_V1_05/WebdynSun/INV_FoxESS_Commercial_V1_05_Generic.ini) | [FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf](../../sources/FoxESS/FoxESS%20Modbus%20Protocol--20260701%20%28V1.05.05.00%29.pdf) | `2b1642aa345d...` | Archive locale vérifiée |
 | **G_MAX** | `BAT` | `1694` | [`BAT_FoxESS_G_MAX_Generic.csv`](./G_MAX/WebdynSunPM/BAT_FoxESS_G_MAX_Generic.csv) | [`BAT_FoxESS_G_MAX_Generic.ini`](./G_MAX/WebdynSun/BAT_FoxESS_G_MAX_Generic.ini) | [Fox_ESS_MQ2200_User_Manual.pdf](../../sources/FoxESS/Fox_ESS_MQ2200_User_Manual.pdf)<br>[G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx](../../sources/FoxESS/G-MAX%20Communication%20Protocol%20modbusTcp-EN-20250425%281%29.xlsx) | `6c74e049e49c...`<br>`e5f95ce99f90...` | Archive locale vérifiée |
 | **H1_G1_AC1** | `INV` | `163` | [`INV_FoxESS_H1_G1_AC1_Generic.csv`](./H1_G1_AC1/WebdynSunPM/INV_FoxESS_H1_G1_AC1_Generic.csv) | [`INV_FoxESS_H1_G1_AC1_Generic.ini`](./H1_G1_AC1/WebdynSun/INV_FoxESS_H1_G1_AC1_Generic.ini) | [Fox_ESS_MQ2200_User_Manual.pdf](../../sources/FoxESS/Fox_ESS_MQ2200_User_Manual.pdf) | `6c74e049e49c...` | Archive locale vérifiée |
 | **H1_G2_P1** | `INV` | `67` | [`INV_FoxESS_H1_G2_P1_Generic.csv`](./H1_G2_P1/WebdynSunPM/INV_FoxESS_H1_G2_P1_Generic.csv) | [`INV_FoxESS_H1_G2_P1_Generic.ini`](./H1_G2_P1/WebdynSun/INV_FoxESS_H1_G2_P1_Generic.ini) | [Fox_ESS_MQ2200_User_Manual.pdf](../../sources/FoxESS/Fox_ESS_MQ2200_User_Manual.pdf) | `6c74e049e49c...` | Archive locale vérifiée |
