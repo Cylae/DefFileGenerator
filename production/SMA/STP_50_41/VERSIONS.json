@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "SMA",
   "range": "STP_50_41",
-  "updated_at": "2026-12-25T17:45:28+00:00",
+  "updated_at": "2026-12-25T19:13:04+00:00",
   "sources": [
     {
       "filename": "parameterlist_fr_STP50-41.html",
@@ -14,11 +14,11 @@
     "WebdynSunPM/INV_SMA_STP_50_41_Generic.csv": {
       "file": "WebdynSunPM/INV_SMA_STP_50_41_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "f14acb4f282da7b77a158378d11cd252e88d9aa80e2bcdaff87da736a556c2c1",
-      "size_bytes": 96121,
+      "version": "1.0.1",
+      "sha256": "e00aa27ce4aec7299d1de17c6b37e1b37be0161ae1eb4d7774e008fc28f8b3dc",
+      "size_bytes": 96090,
       "register_count": 568,
-      "updated_at": "2026-12-25T17:45:28+00:00",
+      "updated_at": "2026-12-25T19:13:04+00:00",
       "sources": [
         "parameterlist_fr_STP50-41.html"
       ],
@@ -29,6 +29,16 @@
           "size_bytes": 96121,
           "register_count": 568,
           "updated_at": "2026-12-25T17:45:28+00:00",
+          "sources": [
+            "parameterlist_fr_STP50-41.html"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e00aa27ce4aec7299d1de17c6b37e1b37be0161ae1eb4d7774e008fc28f8b3dc",
+          "size_bytes": 96090,
+          "register_count": 568,
+          "updated_at": "2026-12-25T19:13:04+00:00",
           "sources": [
             "parameterlist_fr_STP50-41.html"
           ]

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Teltonika",
   "range": "RUT950",
-  "updated_at": "2026-12-25T14:26:38+00:00",
+  "updated_at": "2026-12-25T19:12:51+00:00",
   "sources": [
     {
       "filename": "Teltonika_RUT950_Monitoring_via_Modbus.html",
@@ -14,11 +14,11 @@
     "WebdynSunPM/COM_Teltonika_RUT950_Generic.csv": {
       "file": "WebdynSunPM/COM_Teltonika_RUT950_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "60ca5d40ed0b0aa7f2ac7b505753fdc473a312dce7be45c8d8b50d41fc7bc7e8",
+      "version": "1.0.1",
+      "sha256": "dce4abac5df75bba314d189b7b75e504429280cbbf54bbc8f2ff2d028b7a998b",
       "size_bytes": 4623,
       "register_count": 52,
-      "updated_at": "2026-12-25T14:26:38+00:00",
+      "updated_at": "2026-12-25T19:12:51+00:00",
       "sources": [
         "Teltonika_RUT950_Monitoring_via_Modbus.html"
       ],
@@ -32,17 +32,27 @@
           "sources": [
             "Teltonika_RUT950_Monitoring_via_Modbus.html"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "dce4abac5df75bba314d189b7b75e504429280cbbf54bbc8f2ff2d028b7a998b",
+          "size_bytes": 4623,
+          "register_count": 52,
+          "updated_at": "2026-12-25T19:12:51+00:00",
+          "sources": [
+            "Teltonika_RUT950_Monitoring_via_Modbus.html"
+          ]
         }
       ]
     },
     "WebdynSun/COM_Teltonika_RUT950_Generic.ini": {
       "file": "WebdynSun/COM_Teltonika_RUT950_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "22e631be70bfabdb76ad2279b384762ed2160f1fa3dc7226cd015c039664aef4",
+      "version": "1.0.1",
+      "sha256": "6008347128a449ce399ee9b55736ef944314962c0d23273c9a79aedd18d9b9a1",
       "size_bytes": 3510,
       "register_count": 52,
-      "updated_at": "2026-12-25T14:26:38+00:00",
+      "updated_at": "2026-12-25T19:12:51+00:00",
       "sources": [
         "Teltonika_RUT950_Monitoring_via_Modbus.html"
       ],
@@ -53,6 +63,16 @@
           "size_bytes": 3510,
           "register_count": 52,
           "updated_at": "2026-12-25T14:26:38+00:00",
+          "sources": [
+            "Teltonika_RUT950_Monitoring_via_Modbus.html"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "6008347128a449ce399ee9b55736ef944314962c0d23273c9a79aedd18d9b9a1",
+          "size_bytes": 3510,
+          "register_count": 52,
+          "updated_at": "2026-12-25T19:12:51+00:00",
           "sources": [
             "Teltonika_RUT950_Monitoring_via_Modbus.html"
           ]

@@ -24,10 +24,10 @@ Modbus;Inverter;SMA;Sunny Tripower 50-41;;;;;;;
 23;3;30235;U32;;Etat du mode de sauvegarde (Operation.BckStt);etat_du_mode_de_sauvegarde_operationbckstt;1.000000;0.000000;;9
 24;3;30247;U32;;Numéro d’événement actuel pour fabricant (Operation.Evt.EvtNo);numero_devenement_actuel_pour_fabricant_operationevtevtno;1.000000;0.000000;;9
 25;3;30251;U32;;État de verrouillage (Operation.RstrLokStt);etat_de_verrouillage_operationrstrlokstt;1.000000;0.000000;;9
-26;3;30513;U64;;Rendement total (Metering.TotWhOut);rendement_total_meteringtotwhout;1.000000;0.000000;;4
+26;3;30513;U64;;Rendement total (Metering.TotWhOut);E_TOT;1.000000;0.000000;Wh;4
 27;3;30517;U64;;Énergie dégagée jour actuel (Metering.DyWhOut);E_DAY;1.000000;0.000000;;4
-28;3;30521;U64;;Temps de service (Metering.TotOpTms);TOT;1.000000;0.000000;;4
-29;3;30525;U64;;Temps d’injection (Metering.TotFeedTms);E_EXP;1.000000;0.000000;;4
+28;3;30521;U64;;Temps de service (Metering.TotOpTms);;1.000000;0.000000;s;4
+29;3;30525;U64;;Temps d’injection (Metering.TotFeedTms);;1.000000;0.000000;s;4
 30;3;30529;U32;;Rendement total (Metering.TotWhOut);rendement_total_meteringtotwhout_1;1.000000;0.000000;;4
 31;3;30531;U32;;Rendement total (Metering.TotWhOut);rendement_total_meteringtotwhout_2;1.000000;0.000000;;4
 32;3;30533;U32;;Rendement total (Metering.TotWhOut);rendement_total_meteringtotwhout_3;1.000000;0.000000;;4

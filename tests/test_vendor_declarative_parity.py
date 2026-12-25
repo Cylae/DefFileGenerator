@@ -104,7 +104,7 @@ def test_backward_compatible_symbols_and_signatures() -> None:
 
     # FoxESS
     assert isinstance(foxess.CANONICAL_FOXESS_RANGES, tuple)
-    assert len(foxess.CANONICAL_FOXESS_RANGES) == 9
+    assert len(foxess.CANONICAL_FOXESS_RANGES) == 10
     assert isinstance(foxess.UPSTREAM_RANGE_SPECS, dict)
     assert "H1_G1_AC1" in foxess.UPSTREAM_RANGE_SPECS
     assert callable(foxess.validate_foxess_catalog)

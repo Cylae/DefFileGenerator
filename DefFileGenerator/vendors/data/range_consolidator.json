@@ -272,6 +272,13 @@
     },
     {
       "any_of": [
+        "COMMERCIAL_V1_05",
+        "COMMERCIAL"
+      ],
+      "range": "Commercial_V1_05"
+    },
+    {
+      "any_of": [
         "RSERIES",
         "R_SERIES",
         "MODBUS_PROTOCOL"

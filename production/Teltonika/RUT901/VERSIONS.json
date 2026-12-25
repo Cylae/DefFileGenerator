@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Teltonika",
   "range": "RUT901",
-  "updated_at": "2026-12-25T14:26:40+00:00",
+  "updated_at": "2026-12-25T19:12:50+00:00",
   "sources": [
     {
       "filename": "Teltonika_RUT901_Monitoring_via_Modbus.html",
@@ -14,11 +14,11 @@
     "WebdynSunPM/COM_Teltonika_RUT901_Generic.csv": {
       "file": "WebdynSunPM/COM_Teltonika_RUT901_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "1348dd35599638585f97db862f8bf567e4a97a148387a7e2ed3630516a79a389",
+      "version": "1.0.1",
+      "sha256": "91ef87f76a0bf5fd12c7d483e4838b74b8aea60663230aa155e6859c4c9b4f98",
       "size_bytes": 5487,
       "register_count": 60,
-      "updated_at": "2026-12-25T14:26:40+00:00",
+      "updated_at": "2026-12-25T19:12:50+00:00",
       "sources": [
         "Teltonika_RUT901_Monitoring_via_Modbus.html"
       ],
@@ -32,17 +32,27 @@
           "sources": [
             "Teltonika_RUT901_Monitoring_via_Modbus.html"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "91ef87f76a0bf5fd12c7d483e4838b74b8aea60663230aa155e6859c4c9b4f98",
+          "size_bytes": 5487,
+          "register_count": 60,
+          "updated_at": "2026-12-25T19:12:50+00:00",
+          "sources": [
+            "Teltonika_RUT901_Monitoring_via_Modbus.html"
+          ]
         }
       ]
     },
     "WebdynSun/COM_Teltonika_RUT901_Generic.ini": {
       "file": "WebdynSun/COM_Teltonika_RUT901_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "d1445b1a3015e483d16b54250570fa06788ad1a294128de2fc96763aa71e56b5",
+      "version": "1.0.1",
+      "sha256": "3d12b8314f1c72679dab4f30720e84a2568a4336d0195fccd9b1e91293df25a3",
       "size_bytes": 4189,
       "register_count": 60,
-      "updated_at": "2026-12-25T14:26:40+00:00",
+      "updated_at": "2026-12-25T19:12:50+00:00",
       "sources": [
         "Teltonika_RUT901_Monitoring_via_Modbus.html"
       ],
@@ -53,6 +63,16 @@
           "size_bytes": 4189,
           "register_count": 60,
           "updated_at": "2026-12-25T14:26:40+00:00",
+          "sources": [
+            "Teltonika_RUT901_Monitoring_via_Modbus.html"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "3d12b8314f1c72679dab4f30720e84a2568a4336d0195fccd9b1e91293df25a3",
+          "size_bytes": 4189,
+          "register_count": 60,
+          "updated_at": "2026-12-25T19:12:50+00:00",
           "sources": [
             "Teltonika_RUT901_Monitoring_via_Modbus.html"
           ]

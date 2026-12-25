@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Teltonika",
   "range": "TRB245",
-  "updated_at": "2026-12-25T14:26:40+00:00",
+  "updated_at": "2026-12-25T19:12:56+00:00",
   "sources": [
     {
       "filename": "Teltonika_TRB245_Monitoring_via_Modbus.html",
@@ -14,11 +14,11 @@
     "WebdynSunPM/COM_Teltonika_TRB245_Generic.csv": {
       "file": "WebdynSunPM/COM_Teltonika_TRB245_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "32759243b00081c0bf327604d63c11f475cb058e00a937610b7fd8484fe53095",
+      "version": "1.0.1",
+      "sha256": "ac8e938dd3f0900da2f94ef099906c2f5fdb0f88eb473b519a4469a223b1f58e",
       "size_bytes": 6048,
       "register_count": 69,
-      "updated_at": "2026-12-25T14:26:40+00:00",
+      "updated_at": "2026-12-25T19:12:56+00:00",
       "sources": [
         "Teltonika_TRB245_Monitoring_via_Modbus.html"
       ],
@@ -32,17 +32,27 @@
           "sources": [
             "Teltonika_TRB245_Monitoring_via_Modbus.html"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "ac8e938dd3f0900da2f94ef099906c2f5fdb0f88eb473b519a4469a223b1f58e",
+          "size_bytes": 6048,
+          "register_count": 69,
+          "updated_at": "2026-12-25T19:12:56+00:00",
+          "sources": [
+            "Teltonika_TRB245_Monitoring_via_Modbus.html"
+          ]
         }
       ]
     },
     "WebdynSun/COM_Teltonika_TRB245_Generic.ini": {
       "file": "WebdynSun/COM_Teltonika_TRB245_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "d728e0524ccf0e4f058ef7156cbf17cb04092d25002ea1a0716a5719ad02f5b6",
+      "version": "1.0.1",
+      "sha256": "f3651f0059e0a19311407d3e1ccbd9bc09ee3049b9d8c441e62a0c280bfebc45",
       "size_bytes": 4529,
       "register_count": 69,
-      "updated_at": "2026-12-25T14:26:40+00:00",
+      "updated_at": "2026-12-25T19:12:56+00:00",
       "sources": [
         "Teltonika_TRB245_Monitoring_via_Modbus.html"
       ],
@@ -53,6 +63,16 @@
           "size_bytes": 4529,
           "register_count": 69,
           "updated_at": "2026-12-25T14:26:40+00:00",
+          "sources": [
+            "Teltonika_TRB245_Monitoring_via_Modbus.html"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f3651f0059e0a19311407d3e1ccbd9bc09ee3049b9d8c441e62a0c280bfebc45",
+          "size_bytes": 4529,
+          "register_count": 69,
+          "updated_at": "2026-12-25T19:12:56+00:00",
           "sources": [
             "Teltonika_TRB245_Monitoring_via_Modbus.html"
           ]

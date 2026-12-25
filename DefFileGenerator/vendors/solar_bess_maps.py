@@ -325,7 +325,22 @@ def _dedupe_and_sort(points: list[SolarPoint]) -> tuple[SolarPoint, ...]:
 # ---------------------------------------------------------------------------
 # AlphaESS STORION SMILE + T30 Extractor (V1.23)
 # ---------------------------------------------------------------------------
-_SCALE_UNIT_RE = re.compile(r"^(\d+(?:\.\d+)?)\s*([A-Za-z%/°]+)?(?:/bit)?$", re.I)
+_SCALE_UNIT_RE = re.compile(
+    r"^(\d+(?:\.\d+)?)\s*(%Pn/min|[A-Za-z%℃°Ω]+)?(?:/bit)?(?=$|example|Chargemode|Offset|\(|（|-\d)",
+    re.I,
+)
+
+_ALPHAESS_UNIT_ALIASES: dict[str, str] = {
+    "%pn/min": "%/min",
+    "kwh": "kWh",
+    "hz": "Hz",
+    "h": "h",
+    "minute": "min",
+    "s": "s",
+    "w": "W",
+    "v": "V",
+    "kω": "kOhm",
+}
 
 
 def _parse_alphaess_smile_t30(pdf_path: Path) -> tuple[SolarPoint, ...]:
@@ -373,7 +388,9 @@ def _parse_alphaess_smile_t30(pdf_path: Path) -> tuple[SolarPoint, ...]:
                                 gain = val
                         except ValueError:
                             pass
-                        unit = _norm_unit(m_sc.group(2) or "")
+                        raw_u = m_sc.group(2) or ""
+                        raw_u = _ALPHAESS_UNIT_ALIASES.get(raw_u.lower(), raw_u)
+                        unit = _norm_unit(raw_u)
                     elif "soc" in name.lower():
                         unit = "%"
 

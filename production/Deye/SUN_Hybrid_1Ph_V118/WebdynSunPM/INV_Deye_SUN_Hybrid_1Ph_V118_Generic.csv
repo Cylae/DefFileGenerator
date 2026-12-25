@@ -16,7 +16,7 @@ Modbus;Inverter;Deye;SUN Hybrid Inverter (V1.18);;;;;;;
 15;3;18;U16;;MPPT MPPT number and phases;mppt_mppt_number_and_phases;1.000000;0.000000;;4
 16;3;19;U16;;/Rated;rated;1.000000;0.000000;;1
 17;3;20;U16;;Remote Lock;remote_lock;1.000000;0.000000;;1
-18;3;21;U16;;self-check time;selfcheck_time;1.000000;0.000000;S;1
+18;3;21;U16;;self-check time;selfcheck_time;1.000000;0.000000;s;1
 19;3;22;U16;;system time byte 01;system_time_byte_01;1.000000;0.000000;;1
 20;3;23;U16;;system time byte 03;system_time_byte_03;1.000000;0.000000;;1
 21;3;25;U16;;Minimum insulation impedance;R_ISO;0.100000;0.000000;kΩ;1
@@ -52,7 +52,7 @@ Modbus;Inverter;Deye;SUN Hybrid Inverter (V1.18);;;;;;;
 51;3;60;I16;;DayActive PowerWh;dayactive_powerwh;0.100000;0.000000;kWh;4
 52;3;61;I16;;DayReactive PowerWh;dayreactive_powerwh;0.100000;0.000000;kvarh;4
 53;3;63;I16;;Total_Active_PowerWh low word;total_active_powerwh_low_word;0.100000;0.000000;kWh;4
-54;3;64;U16;;Total_Active_PowerWh high word;P_AC;1.000000;0.000000;;4
+54;3;64;U16;;Total_Active_PowerWh high word;;1.000000;0.000000;;4
 55;3;65;U16;;String Total_Reactive_PowerW h low word;string_total_reactive_powerw_h_low_word;0.100000;0.000000;kvarh;4
 56;3;66;U16;;String Total_Reactive_PowerW h high word;string_total_reactive_powerw_h_high_word;0.100000;0.000000;kvarh;4
 57;3;67;U16;;String Total Work time low word;string_total_work_time_low_word;1.000000;0.000000;;4

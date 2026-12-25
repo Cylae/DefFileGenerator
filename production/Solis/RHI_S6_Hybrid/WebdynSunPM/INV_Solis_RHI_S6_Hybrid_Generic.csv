@@ -50,10 +50,10 @@ Modbus;Inverter;Solis;RHI / S6 Hybrid Inverter;;;;;;;
 49;3;43048;U16;;81<S2S;v_81s2s_1;0.010000;0.000000;Hz;1
 50;3;43049;U16;;81<S2S-T;v_81s2st_1;0.010000;0.000000;s;1
 51;3;43050;U16;;Working Mode Set;working_mode_set;1.000000;0.000000;;1
-52;3;43051;I16;;Limit reactive power setting;limit_reactive_power_setting;0.010000;0.000000;'% (Actual 1%);1
-53;3;43052;U16;;Limited power setting;limited_power_setting;0.010000;0.000000;'% (Actual 1%);1
-54;3;43053;I16;;PF setting;CMD_PF;0.001000;0.000000;(actual 0.01);1
-55;3;43054;I16;;PF Setting 02;pf_setting_02;0.001000;0.000000;(Actual 0.01);1
+52;3;43051;I16;;Limit reactive power setting;limit_reactive_power_setting;0.010000;0.000000;%;1
+53;3;43052;U16;;Limited power setting;limited_power_setting;0.010000;0.000000;%;1
+54;3;43053;I16;;PF setting;CMD_PF;0.001000;0.000000;;1
+55;3;43054;I16;;PF Setting 02;pf_setting_02;0.001000;0.000000;;1
 56;3;43055;U16;;Clear energy record;clear_energy_record;1.000000;0.000000;;1
 57;3;43056;U32;;Calibrate total energy;E_TOT;1.000000;0.000000;kWh;1
 58;3;43058;U32;;Calibrate this month energy;calibrate_this_month_energy;1.000000;0.000000;kWh;1
@@ -67,7 +67,7 @@ Modbus;Inverter;Solis;RHI / S6 Hybrid Inverter;;;;;;;
 66;3;43071;U16;;Internal EPM –Har Limit ON/OFF Only valid for AU 2020 standard;internal_epm_har_limit_onoff_only_valid_for_au_2020_standard;1.000000;0.000000;;1
 67;3;43072;I16;;Internal EPM –Har Limit Backflow power;internal_epm_har_limit_backflow_power;100.000000;0.000000;W;1
 68;3;43073;U16;;METER/CT Position;meterct_position_1;1.000000;0.000000;;1
-69;3;43074;I16;;Backflow Power （ Note ： for AU 2020 standard, it is EPM soft limit backflow power）;CMD_P_AC_SET_ABS;100.000000;0.000000;W/;1
+69;3;43074;I16;;Backflow Power (Note : for AU 2020 standard, it is EPM soft limit backflow power);CMD_P_AC_SET_ABS;100.000000;0.000000;W;1
 70;3;43076;U16;;AFCI Function ON/OFF;afci_function_onoff;1.000000;0.000000;;1
 71;3;43077;U16;;Italy Standard Switching Mode;italy_standard_switching_mode;1.000000;0.000000;;1
 72;3;43078;U16;;Italy Single Test;italy_single_test;1.000000;0.000000;;1
@@ -174,9 +174,9 @@ Modbus;Inverter;Solis;RHI / S6 Hybrid Inverter;;;;;;;
 173;3;43189;U16;;Time-chargeing discharge end hour 5;timechargeing_discharge_end_hour_5;1.000000;0.000000;h;1
 174;3;43190;U16;;Time-chargeing discharge end minute 5;timechargeing_discharge_end_minute_5;1.000000;0.000000;min;1
 175;3;43191;U16;;Power control mode;power_control_mode;1.000000;0.000000;;1
-176;3;43192;U16;;A Phase Rated power Limit percentage;CMD_P_AC_SET_PERCENT;0.010000;0.000000;'% (Actual 2%);1
-177;3;43193;U16;;B Phase Rated power Limit percentage;b_phase_rated_power_limit_percentage;0.010000;0.000000;'% (Actual 2%);1
-178;3;43194;U16;;C Phase Rated power Limit percentage;c_phase_rated_power_limit_percentage;0.010000;0.000000;'% (Actual 2%);1
+176;3;43192;U16;;A Phase Rated power Limit percentage;CMD_P_AC_SET_PERCENT;0.010000;0.000000;%;1
+177;3;43193;U16;;B Phase Rated power Limit percentage;b_phase_rated_power_limit_percentage;0.010000;0.000000;%;1
+178;3;43194;U16;;C Phase Rated power Limit percentage;c_phase_rated_power_limit_percentage;0.010000;0.000000;%;1
 179;3;43196;U16;;IV curve starting setting;iv_curve_starting_setting;1.000000;0.000000;;1
 180;3;43197;U16;;IV curve start voltage;iv_curve_start_voltage;1.000000;0.000000;V;1
 181;3;43198;U16;;IV curve interval voltage;iv_curve_interval_voltage;1.000000;0.000000;V;1
@@ -185,23 +185,23 @@ Modbus;Inverter;Solis;RHI / S6 Hybrid Inverter;;;;;;;
 184;3;43201;U16;;01/06Working Mode V2Set;v_0106working_mode_v2set;0.100000;0.000000;V;1
 185;3;43202;U16;;01/06Working Mode V3Set;v_0106working_mode_v3set;0.100000;0.000000;V;1
 186;3;43203;U16;;01/06Working Mode V4Set;v_0106working_mode_v4set;0.100000;0.000000;V;1
-187;3;43204;U16;;01/06Working Mode P1（P1% Set）;v_0106working_mode_p1p1_set;0.010000;0.000000;%;1
-188;3;43205;U16;;01/06Working Mode P2（P2% Set）;v_0106working_mode_p2p2_set;0.010000;0.000000;%;1
-189;3;43206;U16;;01/06Working Mode P3（P3% Set）;v_0106working_mode_p3p3_set;0.010000;0.000000;%;1
-190;3;43207;U16;;01/06Working Mode P4（P4% Set）;v_0106working_mode_p4p4_set;0.010000;0.000000;%;1
+187;3;43204;U16;;01/06Working Mode P1 (P1% Set);v_0106working_mode_p1p1_set;0.010000;0.000000;%;1
+188;3;43205;U16;;01/06Working Mode P2 (P2% Set);v_0106working_mode_p2p2_set;0.010000;0.000000;%;1
+189;3;43206;U16;;01/06Working Mode P3 (P3% Set);v_0106working_mode_p3p3_set;0.010000;0.000000;%;1
+190;3;43207;U16;;01/06Working Mode P4 (P4% Set);v_0106working_mode_p4p4_set;0.010000;0.000000;%;1
 191;3;43208;U16;;02Working Mode V1Set;v_02working_mode_v1set;0.100000;0.000000;V;1
 192;3;43209;U16;;02Working Mode V2Set;v_02working_mode_v2set;0.100000;0.000000;V;1
 193;3;43210;U16;;02Working Mode V3Set;v_02working_mode_v3set;0.100000;0.000000;V;1
 194;3;43211;U16;;02Working Mode V4Set;v_02working_mode_v4set;0.100000;0.000000;V;1
-195;3;43212;U16;;02Working Mode LeadingQ （MaxLeadingVar% ）;v_02working_mode_leadingq_maxleadingvar;0.010000;0.000000;%;1
-196;3;43213;I16;;02Working Mode LaggingQ （MaxLaggingVar% ）;v_02working_mode_laggingq_maxlaggingvar;0.010000;0.000000;%;1
+195;3;43212;U16;;02Working Mode LeadingQ (MaxLeadingVar%);v_02working_mode_leadingq_maxleadingvar;0.010000;0.000000;%;1
+196;3;43213;I16;;02Working Mode LaggingQ (MaxLaggingVar%);v_02working_mode_laggingq_maxlaggingvar;0.010000;0.000000;%;1
 197;3;43214;U16;;02 Working Mode Plock-in;v_02_working_mode_plockin;1.000000;0.000000;%;1
 198;3;43215;U16;;02 Working Mode Plock-out;v_02_working_mode_plockout;1.000000;0.000000;%;1
 199;3;43216;U16;;02Working Mode K Parameter;v_02working_mode_k_parameter;0.010000;0.000000;;1
 200;3;43217;U16;;02/03/04/05Working mode Q response 3Tau;v_02030405working_mode_q_response_3tau;0.010000;0.000000;s;1
-201;3;43218;U16;;05Working Mode B Power（Pb% Set）;v_05working_mode_b_powerpb_set;0.010000;0.000000;%;1
-202;3;43219;U16;;05Working Mode C Power（Pc% Set）;v_05working_mode_c_powerpc_set;0.010000;0.000000;%;1
-203;3;43220;I16;;05Working Mode C PF（PFcSet）;v_05working_mode_c_pfpfcset;0.001000;0.000000;;1
+201;3;43218;U16;;05Working Mode B Power (Pb% Set);v_05working_mode_b_powerpb_set;0.010000;0.000000;%;1
+202;3;43219;U16;;05Working Mode C Power (Pc% Set);v_05working_mode_c_powerpc_set;0.010000;0.000000;%;1
+203;3;43220;I16;;05Working Mode C PF (PFcSet);v_05working_mode_c_pfpfcset;0.001000;0.000000;;1
 204;3;43221;U16;;Standard Mode control switch;standard_mode_control_switch;1.000000;0.000000;;1
 205;3;43222;U16;;Power ramp rate limit Wgra;power_ramp_rate_limit_wgra;0.010000;0.000000;%;1
 206;3;43223;U16;;EN50549 Fault Trip Restart P_Ramp Rate;en50549_fault_trip_restart_p_ramp_rate;0.100000;0.000000;%;1
@@ -212,7 +212,7 @@ Modbus;Inverter;Solis;RHI / S6 Hybrid Inverter;;;;;;;
 211;3;43228;U16;;Frequency Derating Parameter 2;frequency_derating_parameter_2;0.010000;0.000000;Hz;1
 212;3;43229;U16;;Frequency Derating Parameter 3;frequency_derating_parameter_3;0.010000;0.000000;Hz;1
 213;3;43230;U16;;Frequency Derating Parameter 4;frequency_derating_parameter_4;1.000000;0.000000;s;1
-214;3;43231;U16;;Frequency Derating Parameter 5;frequency_derating_parameter_5;0.010000;0.000000;%;1
+214;3;43231;U16;;Frequency Derating Parameter 5;;0.010000;0.000000;%;1
 215;3;43232;U16;;Frequency Derating Parameter 6;frequency_derating_parameter_6;0.010000;0.000000;s;1
 216;3;43233;U16;;Underfrequency ramping up start frequency point;underfrequency_ramping_up_start_frequency_point;0.010000;0.000000;Hz;1
 217;3;43234;U16;;Underfrequency ramping up slope;underfrequency_ramping_up_slope;0.010000;0.000000;%;1
@@ -348,15 +348,15 @@ Modbus;Inverter;Solis;RHI / S6 Hybrid Inverter;;;;;;;
 347;3;43421;U16;;0C Working Mode Grid Export P/Q 4 Active power %;v_0c_working_mode_grid_export_pq_4_active_power;0.010000;0.000000;%;1
 348;3;43422;U16;;0C Working Mode Grid Export P/Q 5 Active power %;v_0c_working_mode_grid_export_pq_5_active_power;0.010000;0.000000;%;1
 349;3;43423;U16;;Standard working mode: Reference voltage Vref in 0x02 Volt-Var mode;standard_working_mode_reference_voltage_vref_in_0x02_voltvar_mode;0.100000;0.000000;V;1
-350;3;43424;U16;;Power Control Slope;power_control_slope;0.010000;0.000000;'%/mi n;1
+350;3;43424;U16;;Power Control Slope;power_control_slope;0.010000;0.000000;%/min;1
 351;3;43425;U16;;Remote Active Power Limit Percentage;remote_active_power_limit_percentage;0.010000;0.000000;%;1
 352;3;43426;U16;;Power Control Command Word;power_control_command_word;1.000000;0.000000;;1
 353;3;43427;U16;;UN-G-V 03;ungv_03;0.100000;0.000000;V;1
 354;3;43428;U16;;UN-G-V 03-T;ungv_03t;10.000000;0.000000;ms;1
-355;3;43429;U16;;Slope of change in power surge（Wnor）;slope_of_change_in_power_surgewnor;0.010000;0.000000;'%/sec ond;1
-356;3;43430;U16;;Change slope of connection and reconnection （Wcon）;change_slope_of_connection_and_reconnection_wcon;0.010000;0.000000;'%/sec ond;1
-357;3;43431;U16;;Power up control slope;power_up_control_slope;0.010000;0.000000;'%/mi n;1
-358;3;43432;U16;;Power down control slope;power_down_control_slope;0.010000;0.000000;'%/mi n;1
+355;3;43429;U16;;Slope of change in power surge (Wnor);slope_of_change_in_power_surgewnor;0.010000;0.000000;%/s;1
+356;3;43430;U16;;Change slope of connection and reconnection (Wcon);change_slope_of_connection_and_reconnection_wcon;0.010000;0.000000;%/s;1
+357;3;43431;U16;;Power up control slope;power_up_control_slope;0.010000;0.000000;%/min;1
+358;3;43432;U16;;Power down control slope;power_down_control_slope;0.010000;0.000000;%/min;1
 359;3;43433;I16;;Standard operating mode: D-point power factor (PFdSet) setting in 05 mode;standard_operating_mode_dpoint_power_factor_pfdset_setting_in_05_mode;0.001000;0.000000;;1
 360;3;43434;U16;;Standard operating mode: 05 mode P-PF and Dubai standard or Italian CEI 0-21 Standard enable(lock in) Grid Voltage (Vset;standard_operating_mode_05_mode_ppf_and_dubai_standard_or_italian_cei_021_standard_enablelock_in_grid_voltage_vset;0.100000;0.000000;V;1
 361;3;43435;U16;;Standard operating mode: 05 mode P-PF and Dubai standard or Italian CEI 0-21 Standard disable(lockout) Grid Voltage (Vse;standard_operating_mode_05_mode_ppf_and_dubai_standard_or_italian_cei_021_standard_disablelockout_grid_voltage_vse;0.100000;0.000000;V;1
@@ -1014,11 +1014,11 @@ Modbus;Inverter;Solis;RHI / S6 Hybrid Inverter;;;;;;;
 1013;4;33756;U16;;(Upper Limit) UN-G-V02 ForCEI-021, 27.S2;upper_limit_ungv02_forcei021_27s2;0.100000;0.000000;V;4
 1014;4;33757;U16;;(Upper Limit) UN-G-V-T 02 (27.S2 Time for CEI021);upper_limit_ungvt_02_27s2_time_for_cei021;10.000000;0.000000;ms;4
 1015;4;33758;U16;;(Upper Limit) OV-G-F 01;upper_limit_ovgf_01;0.100000;0.000000;Hz;4
-1016;4;33759;U16;;(Upper Limit) OV-G-F-T 01;upper_limit_ovgft_01;10.000000;0.000000;ms 20ms;4
+1016;4;33759;U16;;(Upper Limit) OV-G-F-T 01;upper_limit_ovgft_01;10.000000;0.000000;ms;4
 1017;4;33760;U16;;(Upper Limit) OV-G-F 02;upper_limit_ovgf_02;0.010000;0.000000;Hz;4
-1018;4;33761;U16;;(Upper Limit) OV-G-F-T 02;upper_limit_ovgft_02;10.000000;0.000000;ms 20ms;4
+1018;4;33761;U16;;(Upper Limit) OV-G-F-T 02;upper_limit_ovgft_02;10.000000;0.000000;ms;4
 1019;4;33762;U16;;(Upper Limit) UN-G-F 01;upper_limit_ungf_01;0.010000;0.000000;Hz;4
-1020;4;33763;U16;;(Upper Limit) UN-G-F-T 01;upper_limit_ungft_01;10.000000;0.000000;ms 20ms;4
+1020;4;33763;U16;;(Upper Limit) UN-G-F-T 01;upper_limit_ungft_01;10.000000;0.000000;ms;4
 1021;4;33764;U16;;(Upper Limit) UN-G-F 02;upper_limit_ungf_02;0.010000;0.000000;Hz;4
 1022;4;33765;U16;;(Upper Limit);upper_limit;10.000000;0.000000;ms;4
 1023;4;33766;U16;;(Upper Limit) Startup time;upper_limit_startup_time;1.000000;0.000000;s;4
@@ -1093,16 +1093,16 @@ Modbus;Inverter;Solis;RHI / S6 Hybrid Inverter;;;;;;;
 1092;4;33835;U16;;(Upper Limit) 01Working Mode V2Set;upper_limit_01working_mode_v2set;0.100000;0.000000;V;4
 1093;4;33836;U16;;(Upper Limit) 01Working Mode V3Set;upper_limit_01working_mode_v3set;0.100000;0.000000;V;4
 1094;4;33837;U16;;(Upper Limit) 01Working Mode V4Set;upper_limit_01working_mode_v4set;0.100000;0.000000;V;4
-1095;4;33838;U16;;(Upper Limit) 01Working Mode P1 （P1% Set）;upper_limit_01working_mode_p1_p1_set;0.010000;0.000000;%;4
-1096;4;33839;U16;;(Upper Limit) 01Working Mode P2 （P2% Set）;upper_limit_01working_mode_p2_p2_set;0.010000;0.000000;%;4
-1097;4;33840;U16;;(Upper Limit) 01Working Mode P3 （P3% Set）;upper_limit_01working_mode_p3_p3_set;0.010000;0.000000;%;4
-1098;4;33841;U16;;(Upper Limit) 01Working Mode P4 （P4% Set）;upper_limit_01working_mode_p4_p4_set;0.010000;0.000000;%;4
+1095;4;33838;U16;;(Upper Limit) 01Working Mode P1 (P1% Set);upper_limit_01working_mode_p1_p1_set;0.010000;0.000000;%;4
+1096;4;33839;U16;;(Upper Limit) 01Working Mode P2 (P2% Set);upper_limit_01working_mode_p2_p2_set;0.010000;0.000000;%;4
+1097;4;33840;U16;;(Upper Limit) 01Working Mode P3 (P3% Set);upper_limit_01working_mode_p3_p3_set;0.010000;0.000000;%;4
+1098;4;33841;U16;;(Upper Limit) 01Working Mode P4 (P4% Set);upper_limit_01working_mode_p4_p4_set;0.010000;0.000000;%;4
 1099;4;33842;U16;;(Upper Limit) 01Working Mode P3Tau;upper_limit_01working_mode_p3tau;0.010000;0.000000;s;4
 1100;4;33843;U16;;(Upper Limit) 02Working Mode V1Set;upper_limit_02working_mode_v1set;0.100000;0.000000;V;4
 1101;4;33844;U16;;(Upper Limit) 02Working Mode V2Set;upper_limit_02working_mode_v2set;0.100000;0.000000;V;4
 1102;4;33845;U16;;(Upper Limit) 02Working Mode V3Set;upper_limit_02working_mode_v3set;0.100000;0.000000;V;4
 1103;4;33846;U16;;(Upper Limit) 02Working Mode V4Set;upper_limit_02working_mode_v4set;0.100000;0.000000;V;4
-1104;4;33847;U16;;(Upper Limit) 02Working Mode LeadingQ （MaxLeadingVar%）;upper_limit_02working_mode_leadingq_maxleadingvar;0.010000;0.000000;%;4
+1104;4;33847;U16;;(Upper Limit) 02Working Mode LeadingQ (MaxLeadingVar%);upper_limit_02working_mode_leadingq_maxleadingvar;0.010000;0.000000;%;4
 1105;4;33848;I16;;(Upper Limit) 02Working Mode LaggingQ;upper_limit_02working_mode_laggingq;0.010000;0.000000;%;4
 1106;4;33849;U16;;(Upper Limit) 02 Working Mode Plock-in;upper_limit_02_working_mode_plockin;1.000000;0.000000;%;4
 1107;4;33850;U16;;(Upper Limit) 02 Working Mode Plock-out;upper_limit_02_working_mode_plockout;1.000000;0.000000;%;4
@@ -1115,10 +1115,10 @@ Modbus;Inverter;Solis;RHI / S6 Hybrid Inverter;;;;;;;
 1114;4;33857;U16;;(Upper Limit) 02 Working Mode Vref;upper_limit_02_working_mode_vref;0.100000;0.000000;V;4
 1115;4;33858;I16;;(Upper Limit) 03 Working mode Fixed PF;upper_limit_03_working_mode_fixed_pf;0.001000;0.000000;;4
 1116;4;33859;I16;;(Upper Limit) 04 Working Mode fixed reactive power;upper_limit_04_working_mode_fixed_reactive_power;0.010000;0.000000;%;4
-1117;4;33860;U16;;(Upper Limit) 05Working Mode B Power（Pb% Set）;upper_limit_05working_mode_b_powerpb_set;0.010000;0.000000;%;4
-1118;4;33861;U16;;(Upper Limit) 05Working Mode C Power（Pc% Set）;upper_limit_05working_mode_c_powerpc_set;0.010000;0.000000;%;4
-1119;4;33862;I16;;(Upper Limit) 05Working Mode C PF（PFcSet）;upper_limit_05working_mode_c_pfpfcset;0.001000;0.000000;;4
-1120;4;33863;U16;;(Upper Limit) 05Working mode （lockout Vset）;upper_limit_05working_mode_lockout_vset;0.100000;0.000000;V;4
+1117;4;33860;U16;;(Upper Limit) 05Working Mode B Power (Pb% Set);upper_limit_05working_mode_b_powerpb_set;0.010000;0.000000;%;4
+1118;4;33861;U16;;(Upper Limit) 05Working Mode C Power (Pc% Set);upper_limit_05working_mode_c_powerpc_set;0.010000;0.000000;%;4
+1119;4;33862;I16;;(Upper Limit) 05Working Mode C PF (PFcSet);upper_limit_05working_mode_c_pfpfcset;0.001000;0.000000;;4
+1120;4;33863;U16;;(Upper Limit) 05Working mode (lockout Vset);upper_limit_05working_mode_lockout_vset;0.100000;0.000000;V;4
 1121;4;33864;I16;;(Upper Limit) DRM3 Mode Q Percent Set;upper_limit_drm3_mode_q_percent_set;0.010000;0.000000;%;4
 1122;4;33865;I16;;(Upper Limit) DRM7 Mode Q Percent Set;upper_limit_drm7_mode_q_percent_set;0.010000;0.000000;%;4
 1123;4;33866;I16;;(Upper Limit) 0C Working Mode Grid Export P/Q 1 Reactive power %;upper_limit_0c_working_mode_grid_export_pq_1_reactive_power;0.010000;0.000000;%;4
@@ -1135,39 +1135,39 @@ Modbus;Inverter;Solis;RHI / S6 Hybrid Inverter;;;;;;;
 1134;4;33877;U16;;(Upper Limit) 0C Working Mode Grid Export P/Q 4 Active power %;upper_limit_0c_working_mode_grid_export_pq_4_active_power;0.010000;0.000000;%;4
 1135;4;33878;U16;;(Upper Limit) 0C Working Mode Grid Export P/Q 5 Active power %;upper_limit_0c_working_mode_grid_export_pq_5_active_power;0.010000;0.000000;%;4
 1136;4;33879;U16;;(Upper Limit) Power ramp rate limit Wgra;upper_limit_power_ramp_rate_limit_wgra;0.010000;0.000000;%;4
-1137;4;33880;U16;;(Upper Limit) Slope of change in power surge (Wnor);upper_limit_slope_of_change_in_power_surge_wnor;0.010000;0.000000;'%/se cond;4
-1138;4;33881;U16;;(Upper Limit) Slope of change for connection and reconnection (Wcon);upper_limit_slope_of_change_for_connection_and_reconnection_wcon;0.010000;0.000000;'%/se cond;4
+1137;4;33880;U16;;(Upper Limit) Slope of change in power surge (Wnor);upper_limit_slope_of_change_in_power_surge_wnor;0.010000;0.000000;%/s;4
+1138;4;33881;U16;;(Upper Limit) Slope of change for connection and reconnection (Wcon);upper_limit_slope_of_change_for_connection_and_reconnection_wcon;0.010000;0.000000;%/s;4
 1139;4;33882;U16;;(Upper Limit) EN50549 Fault Trip Restart P_Ramp Rate;upper_limit_en50549_fault_trip_restart_p_ramp_rate;0.100000;0.000000;%;9
 1140;4;33883;U16;;(Upper Limit) EN50549 Startup P_Ramp Rate;upper_limit_en50549_startup_p_ramp_rate;0.100000;0.000000;%;4
 1141;4;33884;U16;;(Upper Limit) Power reduce Slop Limit (Wgra-);upper_limit_power_reduce_slop_limit_wgra;0.010000;0.000000;%;4
-1142;4;33885;U16;;(Upper Limit) 01Freq Derate Mode OV-F Derate（Fstop）;upper_limit_01freq_derate_mode_ovf_deratefstop;0.010000;0.000000;Hz;4
+1142;4;33885;U16;;(Upper Limit) 01Freq Derate Mode OV-F Derate (Fstop);upper_limit_01freq_derate_mode_ovf_deratefstop;0.010000;0.000000;Hz;4
 1143;4;33886;U16;;(Upper Limit) 01Freq Derate Mode UN-F Derate(Grid-Charge;upper_limit_01freq_derate_mode_unf_derategridcharge;0.010000;0.000000;Hz;4
-1144;4;33887;U16;;(Upper Limit) 01Freq Derate Mode OV-F Derate（Fstart）;upper_limit_01freq_derate_mode_ovf_deratefstart;0.010000;0.000000;Hz;4
+1144;4;33887;U16;;(Upper Limit) 01Freq Derate Mode OV-F Derate (Fstart);upper_limit_01freq_derate_mode_ovf_deratefstart;0.010000;0.000000;Hz;4
 1145;4;33888;U16;;(Upper Limit) 01Freq Derate Mode AU UN-F Ramping Up Fdstart;upper_limit_01freq_derate_mode_au_unf_ramping_up_fdstart;0.010000;0.000000;Hz;4
-1146;4;33889;U16;;(Upper Limit) 01Freq Derate Mode UN-F Ramping Up （Fpmax）;upper_limit_01freq_derate_mode_unf_ramping_up_fpmax;0.010000;0.000000;Hz;4
+1146;4;33889;U16;;(Upper Limit) 01Freq Derate Mode UN-F Ramping Up (Fpmax);upper_limit_01freq_derate_mode_unf_ramping_up_fpmax;0.010000;0.000000;Hz;4
 1147;4;33890;U16;;(Upper Limit) 01Freq Derate Mode OV-F Derate Ftransition;upper_limit_01freq_derate_mode_ovf_derate_ftransition;0.010000;0.000000;Hz;4
-1148;4;33891;U16;;(Upper Limit) 03H/11H/12H/0AH/ 0CH/13HFreq Derate Mode OV-F Derate （Fstart）;upper_limit_03h11h12h0ah_0ch13hfreq_derate_mode_ovf_derate_fstart;0.010000;0.000000;Hz;4
-1149;4;33892;U16;;(Upper Limit) 03H/11H/12H/0AH/ 0CH/13HFreq Derate Mode OV-F Derate （Fdroop）;upper_limit_03h11h12h0ah_0ch13hfreq_derate_mode_ovf_derate_fdroop;0.010000;0.000000;%;4
-1150;4;33893;U16;;(Upper Limit) 04Freq Derate Mode OV-F Derate（Fstart）;upper_limit_04freq_derate_mode_ovf_deratefstart;0.010000;0.000000;Hz;4
-1151;4;33894;U16;;(Upper Limit) 04Freq Derate Mode OV-F Derate（Fstop）;upper_limit_04freq_derate_mode_ovf_deratefstop;0.010000;0.000000;Hz;4
+1148;4;33891;U16;;(Upper Limit) 03H/11H/12H/0AH/ 0CH/13HFreq Derate Mode OV-F Derate (Fstart);upper_limit_03h11h12h0ah_0ch13hfreq_derate_mode_ovf_derate_fstart;0.010000;0.000000;Hz;4
+1149;4;33892;U16;;(Upper Limit) 03H/11H/12H/0AH/ 0CH/13HFreq Derate Mode OV-F Derate (Fdroop);upper_limit_03h11h12h0ah_0ch13hfreq_derate_mode_ovf_derate_fdroop;0.010000;0.000000;%;4
+1150;4;33893;U16;;(Upper Limit) 04Freq Derate Mode OV-F Derate (Fstart);upper_limit_04freq_derate_mode_ovf_deratefstart;0.010000;0.000000;Hz;4
+1151;4;33894;U16;;(Upper Limit) 04Freq Derate Mode OV-F Derate (Fstop);upper_limit_04freq_derate_mode_ovf_deratefstop;0.010000;0.000000;Hz;4
 1152;4;33895;U16;;(Upper Limit);upper_limit_2;0.010000;0.000000;Hz;4
 1153;4;33896;U16;;(Upper Limit) 09Freq Derate Mode OV-F Derate Fstart;upper_limit_09freq_derate_mode_ovf_derate_fstart;0.010000;0.000000;Hz;4
-1154;4;33897;U16;;(Upper Limit) 0DHFreq Derate Mode OV-F Derate （Fdroop）;upper_limit_0dhfreq_derate_mode_ovf_derate_fdroop;0.010000;0.000000;Hz;4
-1155;4;33898;U16;;(Upper Limit) 0EHFreq Derate Mode OV-F Derate（f1）;upper_limit_0ehfreq_derate_mode_ovf_deratef1;0.010000;0.000000;Hz;4
+1154;4;33897;U16;;(Upper Limit) 0DHFreq Derate Mode OV-F Derate (Fdroop);upper_limit_0dhfreq_derate_mode_ovf_derate_fdroop;0.010000;0.000000;Hz;4
+1155;4;33898;U16;;(Upper Limit) 0EHFreq Derate Mode OV-F Derate (f1);upper_limit_0ehfreq_derate_mode_ovf_deratef1;0.010000;0.000000;Hz;4
 1156;4;33899;U16;;(Upper Limit) 0EHFreq Derate Mode Hysteresis enable switch;upper_limit_0ehfreq_derate_mode_hysteresis_enable_switch;1.000000;0.000000;;4
-1157;4;33900;U16;;(Upper Limit) 0EHFreq Derate Mode Hysteresis Freq （fstop）;upper_limit_0ehfreq_derate_mode_hysteresis_freq_fstop;0.010000;0.000000;Hz;4
-1158;4;33901;U16;;(Upper Limit) 0EHFreq Derate Mode Hysteresis Freq Response time （Tstop）;upper_limit_0ehfreq_derate_mode_hysteresis_freq_response_time_tstop;1.000000;0.000000;s;4
-1159;4;33902;U16;;(Upper Limit) 0EHFreq Derate Mode OV-F Derate（Droop）;upper_limit_0ehfreq_derate_mode_ovf_deratedroop;0.010000;0.000000;%;4
-1160;4;33903;U16;;(Upper Limit) 0EHFreq Derate Mode OV-F Derate （Tintendelay）;upper_limit_0ehfreq_derate_mode_ovf_derate_tintendelay;0.010000;0.000000;s;4
-1161;4;33904;U16;;(Upper Limit) UN-F Ramping Up （FDstart）;upper_limit_unf_ramping_up_fdstart;0.010000;0.000000;Hz;4
-1162;4;33905;U16;;(Upper Limit) UN-F Ramping Up （FDdroop）;upper_limit_unf_ramping_up_fddroop;0.010000;0.000000;%;4
+1157;4;33900;U16;;(Upper Limit) 0EHFreq Derate Mode Hysteresis Freq (fstop);upper_limit_0ehfreq_derate_mode_hysteresis_freq_fstop;0.010000;0.000000;Hz;4
+1158;4;33901;U16;;(Upper Limit) 0EHFreq Derate Mode Hysteresis Freq Response time (Tstop);upper_limit_0ehfreq_derate_mode_hysteresis_freq_response_time_tstop;1.000000;0.000000;s;4
+1159;4;33902;U16;;(Upper Limit) 0EHFreq Derate Mode OV-F Derate (Droop);upper_limit_0ehfreq_derate_mode_ovf_deratedroop;0.010000;0.000000;%;4
+1160;4;33903;U16;;(Upper Limit) 0EHFreq Derate Mode OV-F Derate (Tintendelay);upper_limit_0ehfreq_derate_mode_ovf_derate_tintendelay;0.010000;0.000000;s;4
+1161;4;33904;U16;;(Upper Limit) UN-F Ramping Up (FDstart);upper_limit_unf_ramping_up_fdstart;0.010000;0.000000;Hz;4
+1162;4;33905;U16;;(Upper Limit) UN-F Ramping Up (FDdroop);upper_limit_unf_ramping_up_fddroop;0.010000;0.000000;%;4
 1163;4;33906;U16;;(Upper Limit) 13H Freq Derate Mode OV-F Derate Response Time;upper_limit_13h_freq_derate_mode_ovf_derate_response_time;0.010000;0.000000;s;4
 1164;4;33907;U16;;(Upper Limit) Sweden FSM Power Change limit %;upper_limit_sweden_fsm_power_change_limit;0.010000;0.000000;%;4
 1165;4;33908;U16;;(Upper Limit) Sweden FSM Droop;upper_limit_sweden_fsm_droop;0.010000;0.000000;%;4
 1166;4;33909;U16;;(Upper Limit) Sweden FSM Response Dead band;upper_limit_sweden_fsm_response_dead_band;0.001000;0.000000;Hz;4
-1167;4;33910;U16;;(Upper Limit) PowerControl Slope;upper_limit_powercontrol_slope;0.010000;0.000000;'%/m in;4
-1168;4;33911;U16;;(Upper Limit) Power up control slope;upper_limit_power_up_control_slope;0.010000;0.000000;'%/m in;4
-1169;4;33912;U16;;(Upper Limit) Power down control slope;upper_limit_power_down_control_slope;0.010000;0.000000;'%/m in;4
+1167;4;33910;U16;;(Upper Limit) PowerControl Slope;upper_limit_powercontrol_slope;0.010000;0.000000;%/min;4
+1168;4;33911;U16;;(Upper Limit) Power up control slope;upper_limit_power_up_control_slope;0.010000;0.000000;%/min;4
+1169;4;33912;U16;;(Upper Limit) Power down control slope;upper_limit_power_down_control_slope;0.010000;0.000000;%/min;4
 1170;4;33913;U16;;(Lower Limit) The same parameters for 33834-33910;lower_limit_the_same_parameters_for_3383433910;1.000000;0.000000;;4
 1171;4;34200;U16;;LG Battery 10H/16H Main Battery SOC;lg_battery_10h16h_main_battery_soc;0.001000;0.000000;;4
 1172;4;34201;U16;;LG Battery 10H/16H Main Battery SOH;lg_battery_10h16h_main_battery_soh;0.001000;0.000000;;4
@@ -1176,7 +1176,7 @@ Modbus;Inverter;Solis;RHI / S6 Hybrid Inverter;;;;;;;
 1175;4;34204;U16;;LG Battery 10H/16H Main Battery Max charge power;lg_battery_10h16h_main_battery_max_charge_power;1.000000;0.000000;W;4
 1176;4;34205;U16;;LG Battery 10H/16H Main Battery Max discharge power;lg_battery_10h16h_main_battery_max_discharge_power;1.000000;0.000000;W;4
 1177;4;34206;U16;;LG Battery 10H/16H;lg_battery_10h16h;1.000000;0.000000;;4
-1178;4;34207;U16;;LG Battery 10H/16H Main Battery DCDC Version（test）;lg_battery_10h16h_main_battery_dcdc_versiontest;1.000000;0.000000;;4
+1178;4;34207;U16;;LG Battery 10H/16H Main Battery DCDC Version (test);lg_battery_10h16h_main_battery_dcdc_versiontest;1.000000;0.000000;;4
 1179;4;34208;U16;;LG Battery 10H/16H Main Battery BMS Version High;lg_battery_10h16h_main_battery_bms_version_high;1.000000;0.000000;;4
 1180;4;34209;U16;;LG Battery 10H/16H Main Battery BMS Version Low;lg_battery_10h16h_main_battery_bms_version_low;1.000000;0.000000;;4
 1181;4;34210;U16;;LG Battery 10H/16H Main Battery Fault ID;lg_battery_10h16h_main_battery_fault_id;1.000000;0.000000;;9
@@ -1191,8 +1191,8 @@ Modbus;Inverter;Solis;RHI / S6 Hybrid Inverter;;;;;;;
 1190;4;34219;I16;;LG Battery 10H/16H Second Battery Current;lg_battery_10h16h_second_battery_current;0.100000;0.000000;A;4
 1191;4;34220;U16;;LG Battery 10H/16H Second Battery Max charge power;lg_battery_10h16h_second_battery_max_charge_power;1.000000;0.000000;W;4
 1192;4;34221;U16;;LG Battery 10H/16H Second Battery Max discharge power;lg_battery_10h16h_second_battery_max_discharge_power;1.000000;0.000000;W;4
-1193;4;34222;U16;;LG Battery 10H/16H Second Battery DCDC Version （main）;lg_battery_10h16h_second_battery_dcdc_version_main;1.000000;0.000000;;4
-1194;4;34223;U16;;LG Battery 10H/16H Second Battery DCDC Version（test）;lg_battery_10h16h_second_battery_dcdc_versiontest;1.000000;0.000000;;4
+1193;4;34222;U16;;LG Battery 10H/16H Second Battery DCDC Version (main);lg_battery_10h16h_second_battery_dcdc_version_main;1.000000;0.000000;;4
+1194;4;34223;U16;;LG Battery 10H/16H Second Battery DCDC Version (test);lg_battery_10h16h_second_battery_dcdc_versiontest;1.000000;0.000000;;4
 1195;4;34224;U16;;LG Battery 10H/16H Second Battery BMS Version High;lg_battery_10h16h_second_battery_bms_version_high;1.000000;0.000000;;4
 1196;4;34225;U16;;LG Battery 10H/16H Second Battery BMS Version Low;lg_battery_10h16h_second_battery_bms_version_low;1.000000;0.000000;;4
 1197;4;34226;U16;;LG Battery 10H/16H Second Battery Fault ID;lg_battery_10h16h_second_battery_fault_id;1.000000;0.000000;;9
@@ -1335,7 +1335,7 @@ Modbus;Inverter;Solis;RHI / S6 Hybrid Inverter;;;;;;;
 1334;4;36050;U16;;Mapping battery discharging capacity today;mapping_battery_discharging_capacity_today;0.100000;0.000000;kWh;4
 1335;4;36051;U16;;Mapping BMS battery capacity SOC;mapping_bms_battery_capacity_soc;1.000000;0.000000;;4
 1336;4;36052;U16;;Mapping BMS battery voltage;mapping_bms_battery_voltage;0.010000;0.000000;V;4
-1337;4;36053;I16;;Mapping BMS battery current，;mapping_bms_battery_current;0.100000;0.000000;A;4
+1337;4;36053;I16;;Mapping BMS battery current,;mapping_bms_battery_current;0.100000;0.000000;A;4
 1338;4;36054;U16;;Mapping AC voltage A on the public grid side;mapping_ac_voltage_a_on_the_public_grid_side;0.100000;0.000000;V;4
 1339;4;36055;U16;;Mapping AC voltage B on the public grid side;mapping_ac_voltage_b_on_the_public_grid_side;0.100000;0.000000;V;4
 1340;4;36056;U16;;Mapping AC voltage C on the public grid side;mapping_ac_voltage_c_on_the_public_grid_side;0.100000;0.000000;V;4

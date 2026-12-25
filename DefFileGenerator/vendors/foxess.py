@@ -155,7 +155,7 @@ def _validate_foxess_csv(range_name: str, csv_path: Path) -> list[str]:
         errors.append(f"{range_name}: CSV header must contain 11 fields")
         return errors
     occupied_words: set[tuple[str, str]] = set()
-    occupied_scalar_words: set[tuple[str, str]] = set()
+    occupied_blocking_words: set[tuple[str, str]] = set()
     occupied_bits: set[tuple[str, str, str]] = set()
     allowed_fc = {"2", "3", "4"}
     for row_number, row in enumerate(rows[1:], 1):
@@ -203,24 +203,25 @@ def _validate_foxess_csv(range_name: str, csv_path: Path) -> list[str]:
                 if is_subword_bit_slice:
                     bit_keys = {(slot[1], slot[2], slot[3]) for slot in slots if len(slot) >= 4}
                     word_keys = {(slot[1], slot[2]) for slot in slots if len(slot) >= 3}
-                    if (bit_keys & occupied_bits) or (word_keys & occupied_scalar_words):
+                    if (bit_keys & occupied_bits) or (word_keys & occupied_blocking_words):
                         errors.append(
                             f"{range_name}: row {row_number} overlaps a previous register"
                         )
                     occupied_bits.update(bit_keys)
                 else:
                     word_keys = {(slot[1], slot[2]) for slot in slots if len(slot) >= 3}
-                    is_bits_word = row[3].strip().upper() == "BITS"
+                    dtype_upper = row[3].strip().upper()
+                    allows_bitfield_view = dtype_upper in ("U16", "I16", "BITS")
                     bit_word_keys = {(fc, addr) for (fc, addr, _bit) in occupied_bits}
                     if (word_keys & occupied_words) or (
-                        not is_bits_word and bool(word_keys & bit_word_keys)
+                        not allows_bitfield_view and bool(word_keys & bit_word_keys)
                     ):
                         errors.append(
                             f"{range_name}: row {row_number} overlaps a previous register"
                         )
                     occupied_words.update(word_keys)
-                    if not is_bits_word:
-                        occupied_scalar_words.update(word_keys)
+                    if not allows_bitfield_view:
+                        occupied_blocking_words.update(word_keys)
         except (TypeError, ValueError, KeyError) as exc:
             errors.append(
                 f"{range_name}: row {row_number} has invalid register coordinates ({exc})"
@@ -465,8 +466,6 @@ def _sanitize_p3_h3_pro_rows(
         pro_rows = list(csv.reader(fp, delimiter=";"))[1:]
     if not pro_rows:
         return []
-    bits_addrs = {r[2].split("_")[0] for r in pro_rows if r[3] == "BITS"}
-    pro_rows = [r for r in pro_rows if not (r[3] != "BITS" and r[2].split("_")[0] in bits_addrs)]
     occ_p: set[tuple[str, ...]] = set()
     seen_p_tags: set[str] = set()
     existing_base_addrs: set[str] = set()

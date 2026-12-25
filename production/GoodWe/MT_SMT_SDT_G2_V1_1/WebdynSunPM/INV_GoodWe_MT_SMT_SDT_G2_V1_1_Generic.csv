@@ -45,96 +45,99 @@ Modbus;Inverter;GoodWe;MTG2/SMT/SDTG2/MS/DNS/XS V1.1;;;;;;;
 44;3;555;U16;;Vac2/L2Phasevoltage;vac2l2phasevoltage;0.100000;0.000000;V;4
 45;3;556;U16;;Vac3/L3Phasevoltage;vac3l3phasevoltage;0.100000;0.000000;V;4
 46;3;557;U16;;Iac1/L1Phasecurrent;I_AC_1;0.100000;0.000000;A;4
-47;3;559;U16;;Iac3/L3Phasecurrent;I_AC_3;0.100000;0.000000;A;4
-48;3;560;U16;;Fac1/L1Phase frequency;FREQ;0.010000;0.000000;Hz;4
-49;3;561;U16;;Fac2/L2Phase frequency;fac2l2phase_frequency;0.010000;0.000000;Hz;4
-50;3;562;U16;;Fac3/L3Phase frequency;fac3l3phase_frequency;0.010000;0.000000;Hz;4
-51;3;563;U16;;PacL/Invertercurrent outputpower;paclinvertercurrent_outputpower;1.000000;0.000000;W;4
-52;3;564;U16;;WorkMode;workmode;1.000000;0.000000;;9
-53;3;565;U16;;Inverterinternal temperature;inverterinternal_temperature;0.100000;0.000000;degre eC;4
-54;3;566;U16;;E-Day/Dailypower generation;edaydailypower_generation;0.100000;0.000000;kWh;4
-55;3;768;U16;;Vpv1/PV1inputvoltage;U_DC_STRING_1;0.100000;0.000000;V;4
-56;3;769;U16;;Vpv2/PV2inputvoltage;vpv2pv2inputvoltage_1;0.100000;0.000000;V;4
-57;3;770;U16;;Ipv1/PV1inputcurrent;ipv1pv1inputcurrent_1;0.100000;0.000000;A;4
-58;3;771;U16;;Ipv2/PV2inputcurrent;ipv2pv2inputcurrent_1;0.100000;0.000000;A;4
-59;3;772;U16;;Vac1/L1Phasevoltage;vac1l1phasevoltage_1;0.100000;0.000000;V;4
-60;3;773;U16;;Vac2/L2Phasevoltage;vac2l2phasevoltage_1;0.100000;0.000000;V;4
-61;3;774;U16;;Vac3/L3Phasevoltage;vac3l3phasevoltage_1;0.100000;0.000000;V;4
-62;3;775;U16;;Iac1/L1Phasecurrent;iac1l1phasecurrent_1;0.100000;0.000000;A;4
-63;3;776;U16;;Iac2/L2Phasecurrent;I_AC_2;0.100000;0.000000;A;4
-64;3;777;U16;;Iac3/L3Phasecurrent;iac3l3phasecurrent_1;0.100000;0.000000;A;4
-65;3;778;U16;;Fac1/L1Phase frequency;fac1l1phase_frequency_1;0.010000;0.000000;Hz;4
-66;3;779;U16;;Fac2/L2Phase frequency;fac2l2phase_frequency_1;0.010000;0.000000;Hz;4
-67;3;780;U16;;Fac3/L3Phase frequency;fac3l3phase_frequency_1;0.010000;0.000000;Hz;4
-68;3;781;U16;;PacL/Invertercurrent outputpower;paclinvertercurrent_outputpower_1;1.000000;0.000000;W;4
-69;3;784;U16;;ErrorMessageH;errormessageh;1.000000;0.000000;;9
-70;3;785;U16;;ErrorMessageL;errormessagel;1.000000;0.000000;;9
-71;3;786;U16;;HighByteofTotalFeed Powertogrid/Total powergeneration;highbyteoftotalfeed_powertogridtotal_powergeneration_1;0.100000;0.000000;kWh;4
-72;3;787;U16;;LowByteofTotalFeed Powertogrid/Total powergeneration;lowbyteoftotalfeed_powertogridtotal_powergeneration_1;0.100000;0.000000;kWh;4
-73;3;788;U16;;HighByteofTotal feedinghours/Hourly powergeneration;highbyteoftotal_feedinghourshourly_powergeneration_1;1.000000;0.000000;h;4
-74;3;789;U16;;LowByteofTotal feedinghours/Hourly powergeneration;lowbyteoftotal_feedinghourshourly_powergeneration_1;1.000000;0.000000;h;4
-75;3;790;U16;;FirmwareVersion;firmwareversion;1.000000;0.000000;;4
-76;3;791;U16;;WarningCode;warningcode;1.000000;0.000000;;9
-77;3;793;U16;;FunctionStatusBits;functionstatusbits;1.000000;0.000000;;9
-78;3;796;U16;;BUSVoltage;U_DC;0.100000;0.000000;V;4
-79;3;797;U16;;NBUSVoltage;nbusvoltage;0.100000;0.000000;V;4
-80;3;799;U16;;SafetyCode;safetycode;1.000000;0.000000;1mA;4
-81;3;800;U16;;FeedPowertogridin today/Dailypower generation;feedpowertogridin_todaydailypower_generation;0.100000;0.000000;kWh;4
-82;3;804;U16;;Vpv5/PV5inputvoltage;U_DC_STRING_5;0.100000;0.000000;V;4
-83;3;805;U16;;Ipv5/PV5inputcurrent;ipv5pv5inputcurrent;0.100000;0.000000;V;4
-84;3;806;U16;;Vpv6/PV6inputvoltage;vpv6pv6inputvoltage;0.100000;0.000000;A;4
-85;3;807;U16;;Ipv6/PV6inputcurrent;I_DC_STRING_6;0.100000;0.000000;A;4
-86;3;827;U16;;Year:Month;yearmonth;1.000000;0.000000;;4
-87;3;828;U16;;Date:Hour;datehour;1.000000;0.000000;;4
-88;3;829;U16;;Minute:Second;minutesecond;1.000000;0.000000;;4
-89;3;830;U16;;ManufactureID;manufactureid;1.000000;0.000000;;4
-90;3;831;U16;;Wirelesssignalstrength;wirelesssignalstrength;1.000000;0.000000;%;4
-91;3;832;U16;;HighByteofPVMode （SMTonly）;highbyteofpvmode_smtonly;1.000000;0.000000;;9
-92;3;833;U16;;LowByteofPVMode （SMTonly）;lowbyteofpvmode_smtonly;1.000000;0.000000;;9
-93;3;850;U16;;HighByteofPower;highbyteofpower;1.000000;0.000000;W;4
-94;3;851;U16;;LowByteofPower;lowbyteofpower;1.000000;0.000000;W;4
-95;3;852;U16;;FirmwareVersionof ARM;firmwareversionof_arm;1.000000;0.000000;;4
-96;3;853;U16;;GPRSBurn-inMode;gprsburninmode;1.000000;0.000000;;9
-97;3;854;U16;;PacH/HighByteof Power;pachhighbyteof_power;1.000000;0.000000;W;4
-98;3;855;U16;;Vpv3/PV3inputvoltage;U_DC_STRING_3;0.100000;0.000000;V;4
-99;3;856;U16;;Vpv4/PV4inputvoltage;U_DC_STRING_4;0.100000;0.000000;V;4
-100;3;857;U16;;Ipv3/PV3inputcurrent;I_DC_STRING_3;0.100000;0.000000;A;4
-101;3;858;U16;;Ipv4/PV4inputcurrent;I_DC_STRING_4;0.100000;0.000000;A;4
-102;3;859;U16;;Istr1/PVString1Current;istr1pvstring1current;0.100000;0.000000;A;4
-103;3;860;U16;;Istr2/PVString2Current;istr2pvstring2current;0.100000;0.000000;A;4
-104;3;861;U16;;Istr3/PVString3Current;istr3pvstring3current;0.100000;0.000000;A;4
-105;3;862;U16;;Istr4/PVString4Current;istr4pvstring4current;0.100000;0.000000;A;4
-106;3;863;U16;;Istr5/PVString5Current;istr5pvstring5current;0.100000;0.000000;A;4
-107;3;864;U16;;Istr6/PVString6Current;istr6pvstring6current;0.100000;0.000000;A;4
-108;3;865;U16;;Istr7/PVString7Current;istr7pvstring7current;0.100000;0.000000;A;4
-109;3;866;U16;;Istr8/PVString8Current;istr8pvstring8current;0.100000;0.000000;A;4
-110;3;867;U16;;Istr9/PVString9Current;istr9pvstring9current;0.100000;0.000000;A;4
-111;3;868;U16;;Istr10/PVString10 Current;istr10pvstring10_current;0.100000;0.000000;A;4
-112;3;869;U16;;Istr11/PVString11 Current;istr11pvstring11_current;0.100000;0.000000;A;4
-113;3;870;U16;;Istr12/PVString12 Current;istr12pvstring12_current;0.100000;0.000000;A;4
-114;3;871;U16;;Istr13/PVString13 Current;istr13pvstring13_current;0.100000;0.000000;A;4
-115;3;872;U16;;Istr14/PVString14 Current;istr14pvstring14_current;0.100000;0.000000;A;4
-116;3;873;U16;;Istr15/PVString15 Current;istr15pvstring15_current;0.100000;0.000000;A;4
-117;3;874;U16;;Istr16/PVString16 Current;istr16pvstring16_current;0.100000;0.000000;A;4
-118;3;875;U16;;Istr17/PVString17 Current;istr17pvstring17_current;0.100000;0.000000;A;4
-119;3;876;U16;;Istr18/PVString18 Current;istr18pvstring18_current;0.100000;0.000000;A;4
-120;3;877;U16;;Istr19/PVString19 Current;istr19pvstring19_current;0.100000;0.000000;A;4
-121;3;878;U16;;Istr20/PVString20 Current;istr20pvstring20_current;0.100000;0.000000;A;4
-122;3;879;U16;;PID&SPDStatus;pidspdstatus;1.000000;0.000000;;9
-123;3;880;U16;;Outputcontrolstate;outputcontrolstate;1.000000;0.000000;;4
-124;3;886;U16;;PowerFactor;PF;1.000000;0.000000;;4
-125;3;893;U16;;HighByteofACreactive power;highbyteofacreactive_power;1.000000;0.000000;kvar;4
-126;3;894;U16;;LowByteofACreactive power;lowbyteofacreactive_power;1.000000;0.000000;kvar;4
-127;3;895;U16;;ISOdetectionvalue;isodetectionvalue;1.000000;0.000000;K;4
-128;3;896;U16;;LeakcurrentValue;leakcurrentvalue;1.000000;0.000000;mA;4
-129;3;1000;U32;;CurrentRphasesize;currentrphasesize;0.100000;0.000000;0.1A;4
-130;3;1002;U32;;CurrentSphasesize;currentsphasesize;0.100000;0.000000;0.1A;4
-131;3;1004;U32;;CurrentTphasesize;currenttphasesize;0.100000;0.000000;0.1A;4
-132;3;1006;U32;;CurrentRphasesize;currentrphasesize_1;0.100000;0.000000;0.1V;4
-133;3;1008;U32;;CurrentSphasesize;currentsphasesize_1;0.100000;0.000000;0.1V;4
-134;3;1010;U32;;CurrentTphasesize;currenttphasesize_1;0.100000;0.000000;0.1V;4
-135;3;1012;U32;;3phaseeffectivepower;v_3phaseeffectivepower;0.100000;0.000000;0.1KW;4
-136;3;1014;U32;;3phaseineffective power;v_3phaseineffective_power;1.000000;0.000000;var;4
-137;3;1016;I32;;3Phaseforcerate;v_3phaseforcerate;1.000000;0.000000;0.001;4
-138;3;1018;U32;;Frequency;frequency;0.100000;0.000000;0.1Hz;4
-139;3;1020;U32;;StatusFlag1;statusflag1;1.000000;0.000000;Bit Field;9
+47;3;558;U16;;Iac2/L2Phasecurrent;I_AC_2;0.100000;0.000000;A;4
+48;3;559;U16;;Iac3/L3Phasecurrent;I_AC_3;0.100000;0.000000;A;4
+49;3;560;U16;;Fac1/L1Phase frequency;FREQ;0.010000;0.000000;Hz;4
+50;3;561;U16;;Fac2/L2Phase frequency;fac2l2phase_frequency;0.010000;0.000000;Hz;4
+51;3;562;U16;;Fac3/L3Phase frequency;fac3l3phase_frequency;0.010000;0.000000;Hz;4
+52;3;563;U16;;PacL/Invertercurrent outputpower;paclinvertercurrent_outputpower;1.000000;0.000000;W;4
+53;3;564;U16;;WorkMode;workmode;1.000000;0.000000;;9
+54;3;565;U16;;Inverterinternal temperature;inverterinternal_temperature;0.100000;0.000000;°C;4
+55;3;566;U16;;E-Day/Dailypower generation;edaydailypower_generation;0.100000;0.000000;kWh;4
+56;3;768;U16;;Vpv1/PV1inputvoltage;U_DC_STRING_1;0.100000;0.000000;V;4
+57;3;769;U16;;Vpv2/PV2inputvoltage;vpv2pv2inputvoltage_1;0.100000;0.000000;V;4
+58;3;770;U16;;Ipv1/PV1inputcurrent;ipv1pv1inputcurrent_1;0.100000;0.000000;A;4
+59;3;771;U16;;Ipv2/PV2inputcurrent;ipv2pv2inputcurrent_1;0.100000;0.000000;A;4
+60;3;772;U16;;Vac1/L1Phasevoltage;vac1l1phasevoltage_1;0.100000;0.000000;V;4
+61;3;773;U16;;Vac2/L2Phasevoltage;vac2l2phasevoltage_1;0.100000;0.000000;V;4
+62;3;774;U16;;Vac3/L3Phasevoltage;vac3l3phasevoltage_1;0.100000;0.000000;V;4
+63;3;775;U16;;Iac1/L1Phasecurrent;iac1l1phasecurrent_1;0.100000;0.000000;A;4
+64;3;776;U16;;Iac2/L2Phasecurrent;;0.100000;0.000000;A;4
+65;3;777;U16;;Iac3/L3Phasecurrent;iac3l3phasecurrent_1;0.100000;0.000000;A;4
+66;3;778;U16;;Fac1/L1Phase frequency;fac1l1phase_frequency_1;0.010000;0.000000;Hz;4
+67;3;779;U16;;Fac2/L2Phase frequency;fac2l2phase_frequency_1;0.010000;0.000000;Hz;4
+68;3;780;U16;;Fac3/L3Phase frequency;fac3l3phase_frequency_1;0.010000;0.000000;Hz;4
+69;3;781;U16;;PacL/Invertercurrent outputpower;paclinvertercurrent_outputpower_1;1.000000;0.000000;W;4
+70;3;782;U16;;WorkMode;;1.000000;0.000000;;4
+71;3;783;U16;;Inverterinternal temperature;;0.100000;0.000000;°C;4
+72;3;784;U16;;ErrorMessageH;errormessageh;1.000000;0.000000;;9
+73;3;785;U16;;ErrorMessageL;errormessagel;1.000000;0.000000;;9
+74;3;786;U16;;HighByteofTotalFeed Powertogrid/Total powergeneration;highbyteoftotalfeed_powertogridtotal_powergeneration_1;0.100000;0.000000;kWh;4
+75;3;787;U16;;LowByteofTotalFeed Powertogrid/Total powergeneration;lowbyteoftotalfeed_powertogridtotal_powergeneration_1;0.100000;0.000000;kWh;4
+76;3;788;U16;;HighByteofTotal feedinghours/Hourly powergeneration;highbyteoftotal_feedinghourshourly_powergeneration_1;1.000000;0.000000;h;4
+77;3;789;U16;;LowByteofTotal feedinghours/Hourly powergeneration;lowbyteoftotal_feedinghourshourly_powergeneration_1;1.000000;0.000000;h;4
+78;3;790;U16;;FirmwareVersion;firmwareversion;1.000000;0.000000;;4
+79;3;791;U16;;WarningCode;warningcode;1.000000;0.000000;;9
+80;3;793;U16;;FunctionStatusBits;functionstatusbits;1.000000;0.000000;;9
+81;3;796;U16;;BUSVoltage;U_DC;0.100000;0.000000;V;4
+82;3;797;U16;;NBUSVoltage;nbusvoltage;0.100000;0.000000;V;4
+83;3;799;U16;;SafetyCode;safetycode;1.000000;0.000000;;4
+84;3;800;U16;;FeedPowertogridin today/Dailypower generation;feedpowertogridin_todaydailypower_generation;0.100000;0.000000;kWh;4
+85;3;804;U16;;Vpv5/PV5inputvoltage;U_DC_STRING_5;0.100000;0.000000;V;4
+86;3;805;U16;;Ipv5/PV5inputcurrent;ipv5pv5inputcurrent;0.100000;0.000000;V;4
+87;3;806;U16;;Vpv6/PV6inputvoltage;vpv6pv6inputvoltage;0.100000;0.000000;A;4
+88;3;807;U16;;Ipv6/PV6inputcurrent;I_DC_STRING_6;0.100000;0.000000;A;4
+89;3;827;U16;;Year:Month;yearmonth;1.000000;0.000000;;4
+90;3;828;U16;;Date:Hour;datehour;1.000000;0.000000;;4
+91;3;829;U16;;Minute:Second;minutesecond;1.000000;0.000000;;4
+92;3;830;U16;;ManufactureID;manufactureid;1.000000;0.000000;;4
+93;3;831;U16;;Wirelesssignalstrength;wirelesssignalstrength;1.000000;0.000000;%;4
+94;3;832;U16;;HighByteofPVMode (SMTonly);highbyteofpvmode_smtonly;1.000000;0.000000;;9
+95;3;833;U16;;LowByteofPVMode (SMTonly);lowbyteofpvmode_smtonly;1.000000;0.000000;;9
+96;3;850;U16;;HighByteofPower;highbyteofpower;1.000000;0.000000;W;4
+97;3;851;U16;;LowByteofPower;lowbyteofpower;1.000000;0.000000;W;4
+98;3;852;U16;;FirmwareVersionof ARM;firmwareversionof_arm;1.000000;0.000000;;4
+99;3;853;U16;;GPRSBurn-inMode;gprsburninmode;1.000000;0.000000;;9
+100;3;854;U16;;PacH/HighByteof Power;pachhighbyteof_power;1.000000;0.000000;W;4
+101;3;855;U16;;Vpv3/PV3inputvoltage;U_DC_STRING_3;0.100000;0.000000;V;4
+102;3;856;U16;;Vpv4/PV4inputvoltage;U_DC_STRING_4;0.100000;0.000000;V;4
+103;3;857;U16;;Ipv3/PV3inputcurrent;I_DC_STRING_3;0.100000;0.000000;A;4
+104;3;858;U16;;Ipv4/PV4inputcurrent;I_DC_STRING_4;0.100000;0.000000;A;4
+105;3;859;U16;;Istr1/PVString1Current;istr1pvstring1current;0.100000;0.000000;A;4
+106;3;860;U16;;Istr2/PVString2Current;istr2pvstring2current;0.100000;0.000000;A;4
+107;3;861;U16;;Istr3/PVString3Current;istr3pvstring3current;0.100000;0.000000;A;4
+108;3;862;U16;;Istr4/PVString4Current;istr4pvstring4current;0.100000;0.000000;A;4
+109;3;863;U16;;Istr5/PVString5Current;istr5pvstring5current;0.100000;0.000000;A;4
+110;3;864;U16;;Istr6/PVString6Current;istr6pvstring6current;0.100000;0.000000;A;4
+111;3;865;U16;;Istr7/PVString7Current;istr7pvstring7current;0.100000;0.000000;A;4
+112;3;866;U16;;Istr8/PVString8Current;istr8pvstring8current;0.100000;0.000000;A;4
+113;3;867;U16;;Istr9/PVString9Current;istr9pvstring9current;0.100000;0.000000;A;4
+114;3;868;U16;;Istr10/PVString10 Current;istr10pvstring10_current;0.100000;0.000000;A;4
+115;3;869;U16;;Istr11/PVString11 Current;istr11pvstring11_current;0.100000;0.000000;A;4
+116;3;870;U16;;Istr12/PVString12 Current;istr12pvstring12_current;0.100000;0.000000;A;4
+117;3;871;U16;;Istr13/PVString13 Current;istr13pvstring13_current;0.100000;0.000000;A;4
+118;3;872;U16;;Istr14/PVString14 Current;istr14pvstring14_current;0.100000;0.000000;A;4
+119;3;873;U16;;Istr15/PVString15 Current;istr15pvstring15_current;0.100000;0.000000;A;4
+120;3;874;U16;;Istr16/PVString16 Current;istr16pvstring16_current;0.100000;0.000000;A;4
+121;3;875;U16;;Istr17/PVString17 Current;istr17pvstring17_current;0.100000;0.000000;A;4
+122;3;876;U16;;Istr18/PVString18 Current;istr18pvstring18_current;0.100000;0.000000;A;4
+123;3;877;U16;;Istr19/PVString19 Current;istr19pvstring19_current;0.100000;0.000000;A;4
+124;3;878;U16;;Istr20/PVString20 Current;istr20pvstring20_current;0.100000;0.000000;A;4
+125;3;879;U16;;PID&SPDStatus;pidspdstatus;1.000000;0.000000;;9
+126;3;880;U16;;Outputcontrolstate;outputcontrolstate;1.000000;0.000000;;4
+127;3;886;U16;;PowerFactor;PF;1.000000;0.000000;;4
+128;3;893;U16;;HighByteofACreactive power;highbyteofacreactive_power;1.000000;0.000000;kvar;4
+129;3;894;U16;;LowByteofACreactive power;lowbyteofacreactive_power;1.000000;0.000000;kvar;4
+130;3;895;U16;;ISOdetectionvalue;isodetectionvalue;1.000000;0.000000;K;4
+131;3;896;U16;;LeakcurrentValue;leakcurrentvalue;1.000000;0.000000;mA;4
+132;3;1000;U32;;CurrentRphasesize;currentrphasesize;0.100000;0.000000;0.1A;4
+133;3;1002;U32;;CurrentSphasesize;currentsphasesize;0.100000;0.000000;0.1A;4
+134;3;1004;U32;;CurrentTphasesize;currenttphasesize;0.100000;0.000000;0.1A;4
+135;3;1006;U32;;CurrentRphasesize;currentrphasesize_1;0.100000;0.000000;0.1V;4
+136;3;1008;U32;;CurrentSphasesize;currentsphasesize_1;0.100000;0.000000;0.1V;4
+137;3;1010;U32;;CurrentTphasesize;currenttphasesize_1;0.100000;0.000000;0.1V;4
+138;3;1012;U32;;3phaseeffectivepower;v_3phaseeffectivepower;0.100000;0.000000;0.1KW;4
+139;3;1014;U32;;3phaseineffective power;v_3phaseineffective_power;1.000000;0.000000;var;4
+140;3;1016;I32;;3Phaseforcerate;v_3phaseforcerate;1.000000;0.000000;0.001;4
+141;3;1018;U32;;Frequency;frequency;0.100000;0.000000;0.1Hz;4
+142;3;1020;U32;;StatusFlag1;statusflag1;1.000000;0.000000;;9

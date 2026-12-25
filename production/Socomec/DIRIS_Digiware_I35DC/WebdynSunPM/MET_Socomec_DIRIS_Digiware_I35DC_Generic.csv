@@ -303,7 +303,7 @@ Modbus;Meter;Socomec;DIRIS Digiware I-35 DC;;;;;;;
 302;3;24194;U16;;Load 3 Reset min/max: 0x0004 : INST Min/Max I;load_3_reset_minmax_0x0004_inst_minmax_i;1.000000;0.000000;;1
 303;3;34816;U16;;Integration period for instantaneous values;integration_period_for_instantaneous_values;0.200000;0.000000;s;4
 304;3;34817;U16;;Integration period for average values;integration_period_for_average_values;1.000000;0.000000;min;4
-305;3;50000_8;STRING;;"""SOCO""";soco;1.000000;0.000000;;4
+305;3;50000_8;STRING;;"""SOCO""";;1.000000;0.000000;;4
 306;3;50004;U16;;Product identification Reg 50004;product_identification_reg_50004;1.000000;0.000000;;4
 307;3;50005;U16;;Product ID (EX: 1000 ATS3);product_id_ex_1000_ats3;1.000000;0.000000;;4
 308;3;50006;U16;;MODBUS Table Version;modbus_table_version;1.000000;0.000000;;4

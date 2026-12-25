@@ -2,45 +2,45 @@ Modbus;Inverter;Huawei;SUN2000-12~25K-MB0;;;;;;;
 1;3;30000_30;STRING;;Model;MODEL;1.000000;0.000000;;4
 2;3;30015_20;STRING;;SN;SERIAL;1.000000;0.000000;;4
 3;3;30025_20;STRING;;PN;pn;1.000000;0.000000;;4
-4;3;30035_30;STRING;;Firmwa re Version;firmwa_re_version;1.000000;0.000000;;4
-5;3;30050_30;STRING;;Softwar e version;softwar_e_version;1.000000;0.000000;;4
+4;3;30035_30;STRING;;Firmware Version;firmwa_re_version;1.000000;0.000000;;4
+5;3;30050_30;STRING;;Software version;softwar_e_version;1.000000;0.000000;;4
 6;3;30068;U32;;Protoco l version [Modbu s];protoco_l_version_modbu_s;1.000000;0.000000;;4
 7;3;30070;U16;;Model ID;model_id;1.000000;0.000000;;4
 8;3;30071;U16;;Number of PV strings;number_of_pv_strings;1.000000;0.000000;;4
 9;3;30072;U16;;Number of MPPTs;number_of_mppts;1.000000;0.000000;;4
 10;3;30073;U32;;Rated power;P_RATED;0.001000;0.000000;kW;4
-11;3;30075;U32;;Maximu m active power (Pmax);P_AC;0.001000;0.000000;kW;4
-12;3;30077;U32;;Maximu m apparen t (Smax);maximu_m_apparen_t_smax;0.001000;0.000000;kVA;4
-13;3;30079;I32;;Real-ti me maximu m reactive power (Qmax, fed to the;Q_AC;0.001000;0.000000;kvar;4
-14;3;30081;I32;;Real-ti me maximu m reactive power (-Qmax , absorbe d from the power grid);realti_me_maximu_m_reactive_power_qmax_absorbe_d_from_the_power_grid;0.001000;0.000000;kvar;4
-15;3;30083;U32;;Maximu m active power (Pmax_ real);maximu_m_active_power_pmax_real;0.001000;0.000000;kW;4
-16;3;30085;U32;;Maximu m apparen t capabili ty (Smax_r eal);maximu_m_apparen_t_capabili_ty_smax_r_eal;0.001000;0.000000;kVA;4
+11;3;30075;U32;;Maximum active power (Pmax);P_AC;0.001000;0.000000;kW;4
+12;3;30077;U32;;Maximum apparen t (Smax);maximu_m_apparen_t_smax;0.001000;0.000000;kVA;4
+13;3;30079;I32;;Real-time maximum reactive power (Qmax, fed to the;Q_AC;0.001000;0.000000;kvar;4
+14;3;30081;I32;;Real-time maximum reactive power (-Qmax , absorbed from the power grid);realti_me_maximu_m_reactive_power_qmax_absorbe_d_from_the_power_grid;0.001000;0.000000;kvar;4
+15;3;30083;U32;;Maximum active power (Pmax_ real);maximu_m_active_power_pmax_real;0.001000;0.000000;kW;4
+16;3;30085;U32;;Maximum apparen t capability (Smax_r eal);maximu_m_apparen_t_capabili_ty_smax_r_eal;0.001000;0.000000;kVA;4
 17;3;30105_4;STRING;;Product sales area;product_sales_area;1.000000;0.000000;;4
-18;3;30107;U16;;Product softwar e ID;product_softwar_e_id;1.000000;0.000000;;4
+18;3;30107;U16;;Product software ID;product_softwar_e_id;1.000000;0.000000;;4
 19;3;30118;U32;;Subpac kage 4 informa tion;subpac_kage_4_informa_tion;1.000000;0.000000;;4
 20;3;30120;U32;;Subpac kage 5 informa tion;subpac_kage_5_informa_tion;1.000000;0.000000;;4
-21;3;30122;U32;;Informa tion about subpack age 6;informa_tion_about_subpack_age_6;1.000000;0.000000;;4
+21;3;30122;U32;;Informa tion about subpackage 6;informa_tion_about_subpack_age_6;1.000000;0.000000;;4
 22;3;30124;U32;;Subpac kage 7 informa tion;subpac_kage_7_informa_tion;1.000000;0.000000;;4
 23;3;30126;U32;;Subpac kage 8 informa tion;subpac_kage_8_informa_tion;1.000000;0.000000;;4
 24;3;30128;U32;;Subpac kage 9 informa tion;subpac_kage_9_informa_tion;1.000000;0.000000;;4
-25;3;30130;U32;;Informa tion about subpack age 10;informa_tion_about_subpack_age_10;1.000000;0.000000;;4
+25;3;30130;U32;;Informa tion about subpackage 10;informa_tion_about_subpack_age_10;1.000000;0.000000;;4
 26;3;30191_20;STRING;;[Third-p arty labeling ] SN;thirdp_arty_labeling_sn;1.000000;0.000000;;4
 27;3;30201;U16;;[Third-p arty label] Manufa cturer model;thirdp_arty_label_manufa_cturer_model;1.000000;0.000000;;4
-28;3;30207;U32;;Subdevi ce Support ID;subdevi_ce_support_id;1.000000;0.000000;;4
-29;3;30209;U32;;Subdevi ce presenc e flag.;subdevi_ce_presenc_e_flag;1.000000;0.000000;;4
-30;3;31000_30;STRING;;Hardwa re version;hardwa_re_version;1.000000;0.000000;;4
-31;3;31015_20;STRING;;Monitor ing Board SN;monitor_ing_board_sn;1.000000;0.000000;;4
-32;3;31025_30;STRING;;Monitor ing softwar e version;monitor_ing_softwar_e_version;1.000000;0.000000;;4
+28;3;30207;U32;;Subdevice Support ID;subdevi_ce_support_id;1.000000;0.000000;;4
+29;3;30209;U32;;Subdevice presence flag.;subdevi_ce_presenc_e_flag;1.000000;0.000000;;4
+30;3;31000_30;STRING;;Hardware version;hardwa_re_version;1.000000;0.000000;;4
+31;3;31015_20;STRING;;Monitoring Board SN;monitor_ing_board_sn;1.000000;0.000000;;4
+32;3;31025_30;STRING;;Monitoring software version;monitor_ing_softwar_e_version;1.000000;0.000000;;4
 33;3;31040_30;STRING;;Main DSP version;main_dsp_version;1.000000;0.000000;;4
 34;3;31070_30;STRING;;CPLD version number;cpld_version_number;1.000000;0.000000;;4
 35;3;31085_30;STRING;;AFCI version number;afci_version_number;1.000000;0.000000;;4
 36;3;31200_20;STRING;;Registra tion code;registra_tion_code;1.000000;0.000000;;4
-37;3;32000;U16;;[Remot e commu nication ] Single-n ode remote commu nication;remot_e_commu_nication_singlen_ode_remote_commu_nication;1.000000;0.000000;;4
-38;3;32002;U16;;[Remot e signal] Runnin g status (monito ring);remot_e_signal_runnin_g_status_monito_ring;1.000000;0.000000;;9
-39;3;32003;U32;;[Remot e signal] Runnin g status (power processi ng);remot_e_signal_runnin_g_status_power_processi_ng;1.000000;0.000000;;9
-40;3;32008;U16;;[Remot e signal] Alarm 1;ALARM_1;1.000000;0.000000;;9
-41;3;32009;U16;;[Remot e signal] Alarm 2;ALARM_2;1.000000;0.000000;;9
-42;3;32010;U16;;[Remot e signal] Alarm 3;ALARM_3;1.000000;0.000000;;9
+37;3;32000;U16;;[Remote commu nication ] Single-n ode remote commu nication;remot_e_commu_nication_singlen_ode_remote_commu_nication;1.000000;0.000000;;4
+38;3;32002;U16;;[Remote signal] Running status (monito ring);remot_e_signal_runnin_g_status_monito_ring;1.000000;0.000000;;9
+39;3;32003;U32;;[Remote signal] Running status (power processing);remot_e_signal_runnin_g_status_power_processi_ng;1.000000;0.000000;;9
+40;3;32008;U16;;[Remote signal] Alarm 1;ALARM_1;1.000000;0.000000;;9
+41;3;32009;U16;;[Remote signal] Alarm 2;ALARM_2;1.000000;0.000000;;9
+42;3;32010;U16;;[Remote signal] Alarm 3;ALARM_3;1.000000;0.000000;;9
 43;3;32015;U16;;Device SN feature code;device_sn_feature_code;1.000000;0.000000;;4
 44;3;32016;I16;;PV1 voltage;U_DC_STRING_1;0.100000;0.000000;V;4
 45;3;32017;I16;;PV1 current;I_DC_STRING_1;0.010000;0.000000;A;4
@@ -68,61 +68,61 @@ Modbus;Inverter;Huawei;SUN2000-12~25K-MB0;;;;;;;
 67;3;32080;I32;;Active power;active_power;0.001000;0.000000;kW;4
 68;3;32082;I32;;reactive power;reactive_power;0.001000;0.000000;kvar;4
 69;3;32084;I16;;Power factor;PF;0.001000;0.000000;;4
-70;3;32085;U16;;Grid frequen cy;grid_frequen_cy;0.010000;0.000000;Hz;4
-71;3;32086;U16;;Inverter efficien cy;inverter_efficien_cy;0.010000;0.000000;%;4
+70;3;32085;U16;;Grid frequency;grid_frequen_cy;0.010000;0.000000;Hz;4
+71;3;32086;U16;;Inverter efficiency;inverter_efficien_cy;0.010000;0.000000;%;4
 72;3;32087;I16;;Internal temper ature;TEMP_INT;0.100000;0.000000;°C;4
 73;3;32090;U16;;Fault Code;FAULT_CODE;1.000000;0.000000;;9
-74;3;32106;U32;;Accumu lated power generat ion;accumu_lated_power_generat_ion;0.010000;0.000000;kWh;4
+74;3;32106;U32;;Accumu lated power generation;accumu_lated_power_generat_ion;0.010000;0.000000;kWh;4
 75;3;32108;U32;;Total DC Input Power;total_dc_input_power;0.010000;0.000000;kWh;4
-76;3;32112;U32;;Current Hour Electrici ty;current_hour_electrici_ty;0.010000;0.000000;kWh;4
-77;3;32114;U32;;Current -day power generat ion;current_day_power_generat_ion;0.010000;0.000000;kWh;4
-78;3;32116;U32;;Electrici ty generat ed in the current month;electrici_ty_generat_ed_in_the_current_month;0.010000;0.000000;kWh;4
-79;3;32118;U32;;Electrici ty generat ed in the current year;electrici_ty_generat_ed_in_the_current_year;0.010000;0.000000;kWh;4
+76;3;32112;U32;;Current Hour Electricity;current_hour_electrici_ty;0.010000;0.000000;kWh;4
+77;3;32114;U32;;Current -day power generation;current_day_power_generat_ion;0.010000;0.000000;kWh;4
+78;3;32116;U32;;Electricity generated in the current month;electrici_ty_generat_ed_in_the_current_month;0.010000;0.000000;kWh;4
+79;3;32118;U32;;Electricity generated in the current year;electrici_ty_generat_ed_in_the_current_year;0.010000;0.000000;kWh;4
 80;3;32151;U16;;Number of critical alarms;number_of_critical_alarms;1.000000;0.000000;;9
 81;3;32152;U16;;Number of major alarms;number_of_major_alarms;1.000000;0.000000;;9
 82;3;32153;U16;;Number of Minor Alarms;number_of_minor_alarms;1.000000;0.000000;;9
-83;3;32154;U16;;Number of Warnin g Alarms;number_of_warnin_g_alarms;1.000000;0.000000;;9
-84;3;32155;U16;;Alarm clearan ce SN;alarm_clearan_ce_sn;1.000000;0.000000;;9
-85;3;32158;U32;;Electrici ty generat ed in the previou s hour;electrici_ty_generat_ed_in_the_previou_s_hour;0.010000;0.000000;kWh;4
-86;3;32162;U32;;Electrici ty generat ed in the previou s day;electrici_ty_generat_ed_in_the_previou_s_day;0.010000;0.000000;kWh;4
-87;3;32166;U32;;Electrici ty generat ed in the previou s month;electrici_ty_generat_ed_in_the_previou_s_month;0.010000;0.000000;kWh;4
-88;3;32170;U32;;Electrici ty generat ed in the previou s year;electrici_ty_generat_ed_in_the_previou_s_year;0.010000;0.000000;kWh;4
+83;3;32154;U16;;Number of Warning Alarms;number_of_warnin_g_alarms;1.000000;0.000000;;9
+84;3;32155;U16;;Alarm clearance SN;alarm_clearan_ce_sn;1.000000;0.000000;;9
+85;3;32158;U32;;Electricity generated in the previou s hour;electrici_ty_generat_ed_in_the_previou_s_hour;0.010000;0.000000;kWh;4
+86;3;32162;U32;;Electricity generated in the previou s day;electrici_ty_generat_ed_in_the_previou_s_day;0.010000;0.000000;kWh;4
+87;3;32166;U32;;Electricity generated in the previou s month;electrici_ty_generat_ed_in_the_previou_s_month;0.010000;0.000000;kWh;4
+88;3;32170;U32;;Electricity generated in the previou s year;electrici_ty_generat_ed_in_the_previou_s_year;0.010000;0.000000;kWh;4
 89;3;32172;U32;;Serial number of the latest active alarm.;serial_number_of_the_latest_active_alarm;1.000000;0.000000;;9
-90;3;32174;U32;;Latest Historic al Alarm Serial Number;latest_historic_al_alarm_serial_number;1.000000;0.000000;;9
+90;3;32174;U32;;Latest Historical Alarm Serial Number;latest_historic_al_alarm_serial_number;1.000000;0.000000;;9
 91;3;32176;I16;;Total bus voltage;U_DC;0.100000;0.000000;V;4
-92;3;32177;I16;;Maximu m PV voltage;maximu_m_pv_voltage;0.100000;0.000000;V;4
-93;3;32178;I16;;Minimu m PV voltage;minimu_m_pv_voltage;0.100000;0.000000;V;4
-94;3;32179;I16;;Average PV negativ e-to-gr ound voltage;average_pv_negativ_etogr_ound_voltage;0.100000;0.000000;V;4
+92;3;32177;I16;;Maximum PV voltage;maximu_m_pv_voltage;0.100000;0.000000;V;4
+93;3;32178;I16;;Minimum PV voltage;minimu_m_pv_voltage;0.100000;0.000000;V;4
+94;3;32179;I16;;Average PV negative-to-gr ound voltage;average_pv_negativ_etogr_ound_voltage;0.100000;0.000000;V;4
 95;3;32180;I16;;Maximu;maximu;0.100000;0.000000;V;4
-96;3;32181;I16;;Minimu m PV negativ e-to-gr ound voltage;minimu_m_pv_negativ_etogr_ound_voltage;0.100000;0.000000;V;4
-97;3;32182;U16;;Inverter -to-PE withsta nd voltage;inverter_tope_withsta_nd_voltage;1.000000;0.000000;V;4
+96;3;32181;I16;;Minimum PV negative-to-gr ound voltage;minimu_m_pv_negativ_etogr_ound_voltage;0.100000;0.000000;V;4
+97;3;32182;U16;;Inverter -to-PE withstand voltage;inverter_tope_withsta_nd_voltage;1.000000;0.000000;V;4
 98;3;32183;U16;;ISO feature informa tion;iso_feature_informa_tion;1.000000;0.000000;;4
-99;3;32191;I16;;PV negativ e-to-gr ound voltage;pv_negativ_etogr_ound_voltage;0.100000;0.000000;V;4
+99;3;32191;I16;;PV negative-to-gr ound voltage;pv_negativ_etogr_ound_voltage;0.100000;0.000000;V;4
 100;3;32212;U32;;Total DC;total_dc;0.010000;0.000000;kWh;4
 101;3;32214;U32;;Total DC energy yield of MPPT2;E_TOT;0.010000;0.000000;kWh;4
 102;3;32216;U32;;MPPT3 DC Total Energy Yield;mppt3_dc_total_energy_yield;0.010000;0.000000;kWh;4
 103;3;32218;U32;;MPPT4 DC Accumu lated Energy Yield;mppt4_dc_accumu_lated_energy_yield;0.010000;0.000000;kWh;4
-104;3;32252;U16;;Monitor ing alarm 1;monitor_ing_alarm_1;1.000000;0.000000;;9
-105;3;32253;U16;;Monitor ing alarm 2;monitor_ing_alarm_2;1.000000;0.000000;;9
+104;3;32252;U16;;Monitoring alarm 1;monitor_ing_alarm_1;1.000000;0.000000;;9
+105;3;32253;U16;;Monitoring alarm 2;monitor_ing_alarm_2;1.000000;0.000000;;9
 106;3;32254;U16;;Monitor alarm 3;monitor_alarm_3;1.000000;0.000000;;9
-107;3;32255;U16;;[Extern al] Power alarm 1;extern_al_power_alarm_1;1.000000;0.000000;;9
-108;3;32256;U16;;[Extern al] Power alarm 2;extern_al_power_alarm_2;1.000000;0.000000;;9
-109;3;32258;U16;;[Extern al] Power alarm 4;extern_al_power_alarm_4;1.000000;0.000000;;9
-110;3;32259;U16;;[Extern al] Power alarm 5;extern_al_power_alarm_5;1.000000;0.000000;;9
-111;3;32260;U16;;[Extern al] Power alarm 6;extern_al_power_alarm_6;1.000000;0.000000;;9
-112;3;32261;U16;;[Extern al] Power alarm 7;extern_al_power_alarm_7;1.000000;0.000000;;9
-113;3;32262;U16;;[Extern al] Power alarm 8;extern_al_power_alarm_8;1.000000;0.000000;;9
-114;3;32263;U16;;[Extern al] Power alarm 9;extern_al_power_alarm_9;1.000000;0.000000;;9
-115;3;32264;U16;;[Extern al] Power alarm 10;extern_al_power_alarm_10;1.000000;0.000000;;9
-116;3;32265;U16;;[Extern al] Power alarm 11;extern_al_power_alarm_11;1.000000;0.000000;;9
-117;3;32266;U16;;[Extern al] Power alarm 12;extern_al_power_alarm_12;1.000000;0.000000;;9
+107;3;32255;U16;;[External] Power alarm 1;extern_al_power_alarm_1;1.000000;0.000000;;9
+108;3;32256;U16;;[External] Power alarm 2;extern_al_power_alarm_2;1.000000;0.000000;;9
+109;3;32258;U16;;[External] Power alarm 4;extern_al_power_alarm_4;1.000000;0.000000;;9
+110;3;32259;U16;;[External] Power alarm 5;extern_al_power_alarm_5;1.000000;0.000000;;9
+111;3;32260;U16;;[External] Power alarm 6;extern_al_power_alarm_6;1.000000;0.000000;;9
+112;3;32261;U16;;[External] Power alarm 7;extern_al_power_alarm_7;1.000000;0.000000;;9
+113;3;32262;U16;;[External] Power alarm 8;extern_al_power_alarm_8;1.000000;0.000000;;9
+114;3;32263;U16;;[External] Power alarm 9;extern_al_power_alarm_9;1.000000;0.000000;;9
+115;3;32264;U16;;[External] Power alarm 10;extern_al_power_alarm_10;1.000000;0.000000;;9
+116;3;32265;U16;;[External] Power alarm 11;extern_al_power_alarm_11;1.000000;0.000000;;9
+117;3;32266;U16;;[External] Power alarm 12;extern_al_power_alarm_12;1.000000;0.000000;;9
 118;3;32268;U16;;Internal PID alarm;internal_pid_alarm;1.000000;0.000000;;9
-119;3;32269;U16;;[Extern al] Power alarm 15;extern_al_power_alarm_15;1.000000;0.000000;;9
+119;3;32269;U16;;[External] Power alarm 15;extern_al_power_alarm_15;1.000000;0.000000;;9
 120;3;32271;U16;;Monitor alarm 4;monitor_alarm_4;1.000000;0.000000;;9
 121;3;32272;U16;;Monitor alarm 5;monitor_alarm_5;1.000000;0.000000;;9
 122;3;32274;U16;;Monitor alarm 6;monitor_alarm_6;1.000000;0.000000;;9
 123;3;34000;U32;;Stent System Status;stent_system_status;1.000000;0.000000;;9
-124;3;35000;U32;;Runnin g time of capacit or bank;runnin_g_time_of_capacit_or_bank;0.100000;0.000000;h;4
+124;3;35000;U32;;Running time of capacit or bank;runnin_g_time_of_capacit_or_bank;0.100000;0.000000;h;4
 125;3;35002;U32;;Internal fan 1 running time;internal_fan_1_running_time;0.100000;0.000000;h;4
 126;3;35010;U16;;Internal alarm;internal_alarm;1.000000;0.000000;V;9
 127;3;35021;I16;;Internal;internal;0.100000;0.000000;°C;4
@@ -137,150 +137,150 @@ Modbus;Inverter;Huawei;SUN2000-12~25K-MB0;;;;;;;
 136;3;35030;I16;;Internal temper ature 10;internal_temper_ature_10;0.100000;0.000000;°C;4
 137;3;35031;I16;;Internal temper ature 11;internal_temper_ature_11;0.100000;0.000000;°C;4
 138;3;35032;I16;;Internal temper ature 12;internal_temper_ature_12;0.100000;0.000000;°C;4
-139;3;35038;I16;;Phase A DC compon ent DCI;phase_a_dc_compon_ent_dci;0.001000;0.000000;A;4
-140;3;35039;I16;;Phase B DC compon ent DCI;phase_b_dc_compon_ent_dci;0.001000;0.000000;A;4
-141;3;35040;I16;;Phase C DC compon ent DCI;phase_c_dc_compon_ent_dci;0.001000;0.000000;A;4
-142;3;35041;I16;;Leakag e current RCD;leakag_e_current_rcd;1.000000;0.000000;mA;4
+139;3;35038;I16;;Phase A DC component DCI;phase_a_dc_compon_ent_dci;0.001000;0.000000;A;4
+140;3;35039;I16;;Phase B DC component DCI;phase_b_dc_compon_ent_dci;0.001000;0.000000;A;4
+141;3;35040;I16;;Phase C DC component DCI;phase_c_dc_compon_ent_dci;0.001000;0.000000;A;4
+142;3;35041;I16;;Leakage current RCD;leakag_e_current_rcd;1.000000;0.000000;mA;4
 143;3;35042;I16;;Positive bus voltage;positive_bus_voltage;0.100000;0.000000;V;4
-144;3;35043;I16;;Negativ e bus voltage;negativ_e_bus_voltage;0.100000;0.000000;V;4
-145;3;35044;I16;;BUS negativ e voltage to ground;bus_negativ_e_voltage_to_ground;0.100000;0.000000;V;4
-146;3;35300;U32;;Active power adjustm ent status;active_power_adjustm_ent_status;1.000000;0.000000;;9
-147;3;35304;U32;;Reactiv e power adjustm ent status;reactiv_e_power_adjustm_ent_status;1.000000;0.000000;;9
+144;3;35043;I16;;Negative bus voltage;negativ_e_bus_voltage;0.100000;0.000000;V;4
+145;3;35044;I16;;BUS negative voltage to ground;bus_negativ_e_voltage_to_ground;0.100000;0.000000;V;4
+146;3;35300;U32;;Active power adjustment status;active_power_adjustm_ent_status;1.000000;0.000000;;9
+147;3;35304;U32;;Reactive power adjustment status;reactiv_e_power_adjustm_ent_status;1.000000;0.000000;;9
 148;3;37518;U16;;Inverter compre hensive status;inverter_compre_hensive_status;1.000000;0.000000;;9
 149;3;37519;U16;;Inverter integrat ed status support flag;inverter_integrat_ed_status_support_flag;1.000000;0.000000;;9
-150;3;40038;I16;;Q-U Schedul ing Trigger Power Percent age;qu_schedul_ing_trigger_power_percent_age;1.000000;0.000000;%;1
+150;3;40038;I16;;Q-U Scheduling Trigger Power Percentage;qu_schedul_ing_trigger_power_percent_age;1.000000;0.000000;%;1
 151;3;40120;U16;;Active power is derated by a fixed value.;active_power_is_derated_by_a_fixed_value;0.100000;0.000000;kW;1
 152;3;40122;I16;;Power factor;power_factor_1;0.001000;0.000000;;1
-153;3;40123;I16;;Reactiv e power compen sation (Q/S) [low precisio n];reactiv_e_power_compen_sation_qs_low_precisio_n;0.001000;0.000000;;1
-154;3;40124;U16;;Reactiv e power;reactiv_e_power;1.000000;0.000000;s;1
-155;3;40125;I16;;Active power percent age deratin g (low precisio n);active_power_percent_age_deratin_g_low_precisio_n;0.100000;0.000000;%;1
+153;3;40123;I16;;Reactive power compen sation (Q/S) [low precisio n];reactiv_e_power_compen_sation_qs_low_precisio_n;0.001000;0.000000;;1
+154;3;40124;U16;;Reactive power;reactiv_e_power;1.000000;0.000000;s;1
+155;3;40125;I16;;Active power percentage deratin g (low precisio n);active_power_percent_age_deratin_g_low_precisio_n;0.100000;0.000000;%;1
 156;3;40126;U32;;Active power is derated by a fixed value.;active_power_is_derated_by_a_fixed_value_1;1.000000;0.000000;W;1
 157;3;40128;I16;;Night reactive power compen sation (Q/S);night_reactive_power_compen_sation_qs;0.001000;0.000000;;1
 158;3;40129;I32;;Fixed value of reactive power at night;fixed_value_of_reactive_power_at_night;0.001000;0.000000;kvar;1
 159;3;40133;U32;;Cos?-P/ Pn charact eristic curve;cosp_pn_charact_eristic_curve;1.000000;0.000000;;1
 160;3;40154;U32;;Q-U charact;qu_charact;1.000000;0.000000;;1
 161;3;40175;U32;;PF-U charact eristic curve;pfu_charact_eristic_curve;1.000000;0.000000;;1
-162;3;40196;U16;;[Charac teristic curve] Reactiv e power adjustm ent time;charac_teristic_curve_reactiv_e_power_adjustm_ent_time;1.000000;0.000000;s;1
-163;3;40198;I16;;Q-U Schedul ing Exit Power Percent age;qu_schedul_ing_exit_power_percent_age;1.000000;0.000000;%;1
-164;3;40199;I16;;Active power percent age control [low precisio n];active_power_percent_age_control_low_precisio_n;0.100000;0.000000;%;1
+162;3;40196;U16;;[Charac teristic curve] Reactive power adjustment time;charac_teristic_curve_reactiv_e_power_adjustm_ent_time;1.000000;0.000000;s;1
+163;3;40198;I16;;Q-U Scheduling Exit Power Percentage;qu_schedul_ing_exit_power_percent_age;1.000000;0.000000;%;1
+164;3;40199;I16;;Active power percentage control [low precisio n];active_power_percent_age_control_low_precisio_n;0.100000;0.000000;%;1
 165;3;40354;U32;;Q-P charact eristic curve;qp_charact_eristic_curve;1.000000;0.000000;;1
-166;3;40375;U16;;Q-U charact eristic curve minimu m PF limit;qu_charact_eristic_curve_minimu_m_pf_limit;0.001000;0.000000;;1
+166;3;40375;U16;;Q-U charact eristic curve minimum PF limit;qu_charact_eristic_curve_minimu_m_pf_limit;0.001000;0.000000;;1
 167;3;40376;U16;;Q-U charact eristic curve validity delay time;qu_charact_eristic_curve_validity_delay_time;1.000000;0.000000;s;1
 168;3;42000;U16;;Power grid standar d code;power_grid_standar_d_code;1.000000;0.000000;;1
 169;3;42002;U16;;Voltage level;voltage_level;1.000000;0.000000;V;1
-170;3;42003;U16;;Frequen cy Class;frequen_cy_class;1.000000;0.000000;Hz;1
+170;3;42003;U16;;Frequency Class;;1.000000;0.000000;Hz;1
 171;3;42015;U32;;reactive power gradien t;reactive_power_gradien_t;0.001000;0.000000;%/s;1
 172;3;42017;U32;;Active power change gradien t;active_power_change_gradien_t;0.001000;0.000000;%/s;1
-173;3;42019;U32;;Schedul ed instructi on hold time;schedul_ed_instructi_on_hold_time;1.000000;0.000000;s;1
-174;3;42021;U32;;Maximu m apparen t power;maximu_m_apparen_t_power;0.001000;0.000000;kVA;1
-175;3;42023;U32;;Maximu m active power;maximu_m_active_power;0.001000;0.000000;kW;1
-176;3;42025;U32;;apparen t power referenc e;apparen_t_power_referenc_e;0.001000;0.000000;kvar;1
-177;3;42027;U32;;Active power referenc e;active_power_referenc_e;0.001000;0.000000;kW;1
+173;3;42019;U32;;Scheduled instructi on hold time;schedul_ed_instructi_on_hold_time;1.000000;0.000000;s;1
+174;3;42021;U32;;Maximum apparen t power;maximu_m_apparen_t_power;0.001000;0.000000;kVA;1
+175;3;42023;U32;;Maximum active power;maximu_m_active_power;0.001000;0.000000;kW;1
+176;3;42025;U32;;apparen t power reference;apparen_t_power_referenc_e;0.001000;0.000000;kvar;1
+177;3;42027;U32;;Active power reference;active_power_referenc_e;0.001000;0.000000;kW;1
 178;3;42029;U16;;Plant active power gradien t;plant_active_power_gradien_t;1.000000;0.000000;min/100%;1
 179;3;42030;U32;;Plant active average filtering time;plant_active_average_filtering_time;1.000000;0.000000;ms;1
 180;3;42032;U16;;Filtering time for PF-U voltage detectio n;filtering_time_for_pfu_voltage_detectio_n;0.100000;0.000000;s;1
-181;3;42040;U16;;Frequen cy Active Power Deratin g Recover y Delay Time;frequen_cy_active_power_deratin_g_recover_y_delay_time;1.000000;0.000000;s;1
-182;3;42041;U16;;Frequen cy Active Power Deratin g Effectiv e Delay Time;frequen_cy_active_power_deratin_g_effectiv_e_delay_time;1.000000;0.000000;ms;1
-183;3;42043;U16;;Frequen cy modula tion control respons e dead band;frequen_cy_modula_tion_control_respons_e_dead_band;0.001000;0.000000;Hz;1
-184;3;42051;U16;;Frequen cy modula;frequen_cy_modula;1.000000;0.000000;%/min;1
-185;3;42052;U16;;Frequen cy modula tion control power change limiting amplitu de;frequen_cy_modula_tion_control_power_change_limiting_amplitu_de;0.100000;0.000000;%;1
-186;3;42053;U16;;FM control delay respons e time;fm_control_delay_respons_e_time;1.000000;0.000000;ms;1
+181;3;42040;U16;;Frequency Active Power Derating Recovery Delay Time;;1.000000;0.000000;s;1
+182;3;42041;U16;;Frequency Active Power Derating Effective Delay Time;;1.000000;0.000000;ms;1
+183;3;42043;U16;;Frequency modulation control response dead band;;0.001000;0.000000;Hz;1
+184;3;42051;U16;;Frequency modula;;1.000000;0.000000;%/min;1
+185;3;42052;U16;;Frequency modulation control power change limiting amplitude;;0.100000;0.000000;%;1
+186;3;42053;U16;;FM control delay response time;fm_control_delay_respons_e_time;1.000000;0.000000;ms;1
 187;3;42055;U16;;MPPT scannin g interval;mppt_scannin_g_interval;1.000000;0.000000;min;1
-188;3;42056;U32;;Predicte d MPPT power;predicte_d_mppt_power;0.001000;0.000000;kW;4
+188;3;42056;U32;;Predicted MPPT power;predicte_d_mppt_power;0.001000;0.000000;kW;4
 189;3;42072;U16;;Commu nication Disconn ection Detecti on Time;commu_nication_disconn_ection_detecti_on_time;1.000000;0.000000;s;1
 190;3;42077;U32;;Active Power Limit;CMD_P_AC_SET_ABS;0.100000;0.000000;kW;1
-191;3;42081;U16;;Frequen cy change rate protecti on point;frequen_cy_change_rate_protecti_on_point;0.100000;0.000000;Hz/s;1
-192;3;42082;U16;;Frequen cy change rate protecti on time;frequen_cy_change_rate_protecti_on_time;0.100000;0.000000;s;1
-193;3;42083;I16;;Reactiv e power limit for failure protecti on [Q/S] [low precisio n];CMD_P_AC_SET_PERCENT;0.001000;0.000000;;1
+191;3;42081;U16;;Frequency change rate protection point;;0.100000;0.000000;Hz/s;1
+192;3;42082;U16;;Frequency change rate protection time;;0.100000;0.000000;s;1
+193;3;42083;I16;;Reactive power limit for failure protection [Q/S] [low precisio n];CMD_P_AC_SET_PERCENT;0.001000;0.000000;;1
 194;3;42084;U16;;Power- on voltage upper;power_on_voltage_upper;0.100000;0.000000;V;1
-195;3;42085;U16;;Power- on voltage lower limit for grid connect ion;power_on_voltage_lower_limit_for_grid_connect_ion;0.100000;0.000000;V;1
-196;3;42086;U16;;Power- on frequen cy upper limit for grid connect ion;power_on_frequen_cy_upper_limit_for_grid_connect_ion;0.010000;0.000000;Hz;1
-197;3;42087;U16;;Power- on frequen cy lower limit for grid connect ion;power_on_frequen_cy_lower_limit_for_grid_connect_ion;0.010000;0.000000;Hz;1
+195;3;42085;U16;;Power- on voltage lower limit for grid connection;power_on_voltage_lower_limit_for_grid_connect_ion;0.100000;0.000000;V;1
+196;3;42086;U16;;Power- on frequency upper limit for grid connection;power_on_frequen_cy_upper_limit_for_grid_connect_ion;0.010000;0.000000;Hz;1
+197;3;42087;U16;;Power- on frequency lower limit for grid connection;power_on_frequen_cy_lower_limit_for_grid_connect_ion;0.010000;0.000000;Hz;1
 198;3;42088;U16;;Power grid reconne ction voltage upper limit;power_grid_reconne_ction_voltage_upper_limit;0.100000;0.000000;V;1
-199;3;42089;U16;;Power Grid Reconn ection Voltage Lower Thresho ld;power_grid_reconn_ection_voltage_lower_thresho_ld;0.100000;0.000000;V;1
-200;3;42090;U16;;Power grid reconne ction frequen cy upper limit;power_grid_reconne_ction_frequen_cy_upper_limit;0.010000;0.000000;Hz;1
-201;3;42091;U16;;Power grid reconne ction frequen cy lower limit;power_grid_reconne_ction_frequen_cy_lower_limit;0.010000;0.000000;Hz;1
-202;3;42092;U16;;Automa tic Power Grid Reconn ection Time;automa_tic_power_grid_reconn_ection_time;1.000000;0.000000;s;1
-203;3;42097;U16;;Insulati on impeda nce protecti on point;insulati_on_impeda_nce_protecti_on_point;0.001000;0.000000;MΩ;1
-204;3;42098;U16;;Voltage unbalan ce protecti on threshol d;voltage_unbalan_ce_protecti_on_threshol_d;0.100000;0.000000;%;1
+199;3;42089;U16;;Power Grid Reconn ection Voltage Lower Threshold;power_grid_reconn_ection_voltage_lower_thresho_ld;0.100000;0.000000;V;1
+200;3;42090;U16;;Power grid reconne ction frequency upper limit;power_grid_reconne_ction_frequen_cy_upper_limit;0.010000;0.000000;Hz;1
+201;3;42091;U16;;Power grid reconne ction frequency lower limit;power_grid_reconne_ction_frequen_cy_lower_limit;0.010000;0.000000;Hz;1
+202;3;42092;U16;;Automatic Power Grid Reconn ection Time;automa_tic_power_grid_reconn_ection_time;1.000000;0.000000;s;1
+203;3;42097;U16;;Insulati on impedance protection point;insulati_on_impeda_nce_protecti_on_point;0.001000;0.000000;MΩ;1
+204;3;42098;U16;;Voltage unbalance protection threshold;voltage_unbalan_ce_protecti_on_threshol_d;0.100000;0.000000;%;1
 205;3;42099;U16;;Phase protecti;phase_protecti;0.100000;0.000000;°;1
 206;3;42100;U16;;Power- on soft start time due to power grid faults;power_on_soft_start_time_due_to_power_grid_faults;1.000000;0.000000;s;1
 207;3;42101;U16;;Cos?-P/ Pn trigger voltage;cosp_pn_trigger_voltage;1.000000;0.000000;%;1
 208;3;42102;U16;;Cos?-P/ Pn exit voltage;cosp_pn_exit_voltage;1.000000;0.000000;%;1
 209;3;42103;U16;;Startup soft start time;startup_soft_start_time;1.000000;0.000000;s;1
-210;3;42104;U16;;Power grid fault recover y time;power_grid_fault_recover_y_time;1.000000;0.000000;s;1
+210;3;42104;U16;;Power grid fault recovery time;power_grid_fault_recover_y_time;1.000000;0.000000;s;1
 211;3;42105;U32;;Time for determi ning short-te rm power grid interrup tion;time_for_determi_ning_shortte_rm_power_grid_interrup_tion;1.000000;0.000000;ms;1
-212;3;42107;U32;;Shutdo wn gradien t;shutdo_wn_gradien_t;0.001000;0.000000;%/s;1
+212;3;42107;U32;;Shutdown gradien t;shutdo_wn_gradien_t;0.001000;0.000000;%/s;1
 213;3;42109;U16;;Line loss compen;line_loss_compen;0.100000;0.000000;%;1
-214;3;42111;U16;;Grid voltage jump trigger threshol d;grid_voltage_jump_trigger_threshol_d;0.100000;0.000000;%;1
-215;3;42113;U16;;HVRT Trigger Thresho ld;hvrt_trigger_thresho_ld;0.100000;0.000000;V;1
-216;3;42114;U16;;HVRT positive sequenc e reactive power compen sation factor;hvrt_positive_sequenc_e_reactive_power_compen_sation_factor;0.100000;0.000000;;1
-217;3;42118;U16;;LVRT active current mainte nance coeffici ent;lvrt_active_current_mainte_nance_coeffici_ent;0.010000;0.000000;;1
-218;3;42120;U16;;LVRT Trigger Thresho ld;lvrt_trigger_thresho_ld;0.100000;0.000000;V;1
-219;3;42122;U16;;LVRT positive sequenc e reactive power compen sation factor;lvrt_positive_sequenc_e_reactive_power_compen_sation_factor;0.100000;0.000000;;1
-220;3;42123;U16;;VRT exit hysteres is threshol d;vrt_exit_hysteres_is_threshol_d;0.100000;0.000000;V;1
-221;3;42124;U16;;VRT active current limiting percent age;vrt_active_current_limiting_percent_age;1.000000;0.000000;%;1
-222;3;42125;U16;;VRT active power recover y gradien t;vrt_active_power_recover_y_gradien_t;1.000000;0.000000;%/s;1
-223;3;42126;U16;;HVRT negativ e sequenc e reactive compen sation factor;hvrt_negativ_e_sequenc_e_reactive_compen_sation_factor;0.100000;0.000000;;1
-224;3;42127;U16;;LVRT negativ e sequenc e reactive power compen sation factor;lvrt_negativ_e_sequenc_e_reactive_power_compen_sation_factor;0.100000;0.000000;;1
-225;3;42133;U16;;LVRT reactive current limiting percent age;lvrt_reactive_current_limiting_percent_age;1.000000;0.000000;%;1
-226;3;42134;U16;;LVRT zero current mode threshol d;lvrt_zero_current_mode_threshol_d;0.100000;0.000000;V;1
+214;3;42111;U16;;Grid voltage jump trigger threshold;grid_voltage_jump_trigger_threshol_d;0.100000;0.000000;%;1
+215;3;42113;U16;;HVRT Trigger Threshold;hvrt_trigger_thresho_ld;0.100000;0.000000;V;1
+216;3;42114;U16;;HVRT positive sequence reactive power compen sation factor;hvrt_positive_sequenc_e_reactive_power_compen_sation_factor;0.100000;0.000000;;1
+217;3;42118;U16;;LVRT active current mainte nance coefficient;lvrt_active_current_mainte_nance_coeffici_ent;0.010000;0.000000;;1
+218;3;42120;U16;;LVRT Trigger Threshold;lvrt_trigger_thresho_ld;0.100000;0.000000;V;1
+219;3;42122;U16;;LVRT positive sequence reactive power compen sation factor;lvrt_positive_sequenc_e_reactive_power_compen_sation_factor;0.100000;0.000000;;1
+220;3;42123;U16;;VRT exit hysteres is threshold;vrt_exit_hysteres_is_threshol_d;0.100000;0.000000;V;1
+221;3;42124;U16;;VRT active current limiting percentage;vrt_active_current_limiting_percent_age;1.000000;0.000000;%;1
+222;3;42125;U16;;VRT active power recovery gradien t;vrt_active_power_recover_y_gradien_t;1.000000;0.000000;%/s;1
+223;3;42126;U16;;HVRT negative sequence reactive compen sation factor;hvrt_negativ_e_sequenc_e_reactive_compen_sation_factor;0.100000;0.000000;;1
+224;3;42127;U16;;LVRT negative sequence reactive power compen sation factor;lvrt_negativ_e_sequenc_e_reactive_power_compen_sation_factor;0.100000;0.000000;;1
+225;3;42133;U16;;LVRT reactive current limiting percentage;lvrt_reactive_current_limiting_percent_age;1.000000;0.000000;%;1
+226;3;42134;U16;;LVRT zero current mode threshold;lvrt_zero_current_mode_threshol_d;0.100000;0.000000;V;1
 227;3;42136;U16;;RCD current limit;rcd_current_limit;0.100000;0.000000;mA;1
-228;3;42139;U16;;Voltage rise suppres sion reactive power adjustm ent point;voltage_rise_suppres_sion_reactive_power_adjustm_ent_point;0.100000;0.000000;%;1
-229;3;42140;U16;;Voltage rise suppres sion active deratin g threshol d;voltage_rise_suppres_sion_active_deratin_g_threshol_d;0.100000;0.000000;%;1
-230;3;42142;U16;;frequen cy modula tion control differen tial modula tion rate;frequen_cy_modula_tion_control_differen_tial_modula_tion_rate;1.000000;0.000000;%;1
-231;3;42144;U16;;Overfre quency deratin g cutoff frequen cy;overfre_quency_deratin_g_cutoff_frequen_cy;0.010000;0.000000;Hz;1
-232;3;42146;U16;;Triggeri ng frequen cy of overfre quency deratin g;triggeri_ng_frequen_cy_of_overfre_quency_deratin_g;0.010000;0.000000;Hz;1
-233;3;42147;U16;;Overfre quency deratin g exit frequen cy;overfre_quency_deratin_g_exit_frequen_cy;0.010000;0.000000;Hz;1
-234;3;42148;U16;;Overfre quency deratin g power recover y gradien t;overfre_quency_deratin_g_power_recover_y_gradien_t;1.000000;0.000000;%/min;1
-235;3;42152;U16;;Underfr equenc y Power Increase Recover y Gradien t;underfr_equenc_y_power_increase_recover_y_gradien_t;1.000000;0.000000;%/min;1
+228;3;42139;U16;;Voltage rise suppres sion reactive power adjustment point;voltage_rise_suppres_sion_reactive_power_adjustm_ent_point;0.100000;0.000000;%;1
+229;3;42140;U16;;Voltage rise suppres sion active deratin g threshold;voltage_rise_suppres_sion_active_deratin_g_threshol_d;0.100000;0.000000;%;1
+230;3;42142;U16;;frequency modulation control differential modulation rate;;1.000000;0.000000;%;1
+231;3;42144;U16;;Overfre quency deratin g cutoff frequency;overfre_quency_deratin_g_cutoff_frequen_cy;0.010000;0.000000;Hz;1
+232;3;42146;U16;;Triggering frequency of overfre quency deratin g;triggeri_ng_frequen_cy_of_overfre_quency_deratin_g;0.010000;0.000000;Hz;1
+233;3;42147;U16;;Overfre quency deratin g exit frequency;overfre_quency_deratin_g_exit_frequen_cy;0.010000;0.000000;Hz;1
+234;3;42148;U16;;Overfre quency deratin g power recovery gradien t;overfre_quency_deratin_g_power_recover_y_gradien_t;1.000000;0.000000;%/min;1
+235;3;42152;U16;;Underfr equenc y Power Increase Recovery Gradien t;underfr_equenc_y_power_increase_recover_y_gradien_t;1.000000;0.000000;%/min;1
 236;3;42155;U32;;LVRT charact eristic curve;lvrt_charact_eristic_curve;1.000000;0.000000;;1
-237;3;42176;U16;;Cutoff frequen cy of underfr equenc y power increase;cutoff_frequen_cy_of_underfr_equenc_y_power_increase;0.010000;0.000000;Hz;1
+237;3;42176;U16;;Cutoff frequency of underfr equenc y power increase;cutoff_frequen_cy_of_underfr_equenc_y_power_increase;0.010000;0.000000;Hz;1
 238;3;42177;U16;;Cut-off power for underfr equenc y power increase;cutoff_power_for_underfr_equenc_y_power_increase;1.000000;0.000000;%;1
-239;3;42178;U16;;Underfr equenc y Power Increase Triggeri ng Frequen cy;underfr_equenc_y_power_increase_triggeri_ng_frequen_cy;0.010000;0.000000;Hz;1
+239;3;42178;U16;;Underfr equenc y Power Increase Triggering Frequency;underfr_equenc_y_power_increase_triggeri_ng_frequen_cy;0.010000;0.000000;Hz;1
 240;3;42179;U16;;Underfr equenc;underfr_equenc;0.010000;0.000000;Hz;1
 241;3;42181;I16;;PID output voltage;pid_output_voltage;0.100000;0.000000;V;1
 242;3;42192;U32;;Active power change gradien t;active_power_change_gradien_t_1;0.001000;0.000000;%/s;1
 243;3;42200;U32;;Q-U curve;qu_curve;1.000000;0.000000;;1
 244;3;42221;U32;;P-U curve;pu_curve;1.000000;0.000000;;1
-245;3;42242;U16;;P-U curve adjustm ent time;pu_curve_adjustm_ent_time;0.010000;0.000000;s;1
-246;3;42287;U16;;Underv oltage protecti on threshol d for 10 minutes;underv_oltage_protecti_on_threshol_d_for_10_minutes;0.100000;0.000000;V;1
-247;3;42290;U16;;Ten-mi nute overvolt age protecti on threshol d;tenmi_nute_overvolt_age_protecti_on_threshol_d;0.100000;0.000000;V;1
-248;3;42291;U32;;Ten-mi nute overvolt age protecti on time;tenmi_nute_overvolt_age_protecti_on_time;1.000000;0.000000;ms;1
-249;3;42293;U16;;Level-1 overvolt age protecti on threshol d;level1_overvolt_age_protecti_on_threshol_d;0.100000;0.000000;V;1
-250;3;42294;U32;;Level-1 overvolt age protecti on time;level1_overvolt_age_protecti_on_time;1.000000;0.000000;ms;1
-251;3;42296;U16;;Level-2 overvolt age protecti on threshol d;level2_overvolt_age_protecti_on_threshol_d;0.100000;0.000000;V;1
-252;3;42297;U32;;Level 2 Overvol tage Protecti on Time;level_2_overvol_tage_protecti_on_time;1.000000;0.000000;ms;1
-253;3;42311;U16;;Level-1 undervo ltage protecti on threshol d;level1_undervo_ltage_protecti_on_threshol_d;0.100000;0.000000;V;1
-254;3;42312;U32;;Level-1 Underv oltage Protecti on Time;level1_underv_oltage_protecti_on_time;1.000000;0.000000;ms;1
-255;3;42314;U16;;Level-2 undervo ltage protecti on threshol d;level2_undervo_ltage_protecti_on_threshol_d;0.100000;0.000000;V;1
-256;3;42315;U32;;Level 2 Underv oltage Protecti on Time;level_2_underv_oltage_protecti_on_time;1.000000;0.000000;ms;1
-257;3;42317;U16;;Level-3 undervo ltage protecti on threshol d;level3_undervo_ltage_protecti_on_threshol_d;0.100000;0.000000;V;1
-258;3;42318;U32;;Level-3 Underv oltage Protecti on Time;level3_underv_oltage_protecti_on_time;1.000000;0.000000;ms;1
+245;3;42242;U16;;P-U curve adjustment time;pu_curve_adjustm_ent_time;0.010000;0.000000;s;1
+246;3;42287;U16;;Underv oltage protection threshold for 10 minutes;underv_oltage_protecti_on_threshol_d_for_10_minutes;0.100000;0.000000;V;1
+247;3;42290;U16;;Ten-mi nute overvoltage protection threshold;tenmi_nute_overvolt_age_protecti_on_threshol_d;0.100000;0.000000;V;1
+248;3;42291;U32;;Ten-mi nute overvoltage protection time;tenmi_nute_overvolt_age_protecti_on_time;1.000000;0.000000;ms;1
+249;3;42293;U16;;Level-1 overvoltage protection threshold;level1_overvolt_age_protecti_on_threshol_d;0.100000;0.000000;V;1
+250;3;42294;U32;;Level-1 overvoltage protection time;level1_overvolt_age_protecti_on_time;1.000000;0.000000;ms;1
+251;3;42296;U16;;Level-2 overvoltage protection threshold;level2_overvolt_age_protecti_on_threshol_d;0.100000;0.000000;V;1
+252;3;42297;U32;;Level 2 Overvol tage Protection Time;level_2_overvol_tage_protecti_on_time;1.000000;0.000000;ms;1
+253;3;42311;U16;;Level-1 undervo ltage protection threshold;level1_undervo_ltage_protecti_on_threshol_d;0.100000;0.000000;V;1
+254;3;42312;U32;;Level-1 Underv oltage Protection Time;level1_underv_oltage_protecti_on_time;1.000000;0.000000;ms;1
+255;3;42314;U16;;Level-2 undervo ltage protection threshold;level2_undervo_ltage_protecti_on_threshol_d;0.100000;0.000000;V;1
+256;3;42315;U32;;Level 2 Underv oltage Protection Time;level_2_underv_oltage_protecti_on_time;1.000000;0.000000;ms;1
+257;3;42317;U16;;Level-3 undervo ltage protection threshold;level3_undervo_ltage_protecti_on_threshol_d;0.100000;0.000000;V;1
+258;3;42318;U32;;Level-3 Underv oltage Protection Time;level3_underv_oltage_protecti_on_time;1.000000;0.000000;ms;1
 259;3;42320;U16;;Level-4 undervo ltage;level4_undervo_ltage;0.100000;0.000000;V;1
-260;3;42332;U16;;Level-2 overfre quency protecti on threshol d;level2_overfre_quency_protecti_on_threshol_d;0.010000;0.000000;Hz;1
-261;3;42333;U32;;Level-2 overfre quency protecti on time;level2_overfre_quency_protecti_on_time;1.000000;0.000000;ms;1
-262;3;42335;U16;;Level-3 overfre quency protecti on threshol d;level3_overfre_quency_protecti_on_threshol_d;0.010000;0.000000;Hz;1
-263;3;42336;U32;;Level-3 overfre quency protecti on time;level3_overfre_quency_protecti_on_time;1.000000;0.000000;ms;1
-264;3;42338;U16;;Level-4 overfre quency protecti on threshol d;level4_overfre_quency_protecti_on_threshol_d;0.010000;0.000000;Hz;1
-265;3;42339;U32;;Level-4 overfre quency protecti on time;level4_overfre_quency_protecti_on_time;1.000000;0.000000;ms;1
-266;3;42341;U16;;Level-5 overfre quency protecti on;level5_overfre_quency_protecti_on;0.010000;0.000000;Hz;1
-267;3;42342;U32;;Level-5 overfre quency protecti on time;level5_overfre_quency_protecti_on_time;1.000000;0.000000;ms;1
-268;3;42344;U16;;Level-6 overfre quency protecti on threshol d;level6_overfre_quency_protecti_on_threshol_d;0.010000;0.000000;Hz;1
-269;3;42345;U32;;Six-leve l overfre quency protecti on time;sixleve_l_overfre_quency_protecti_on_time;1.000000;0.000000;ms;1
-270;3;42347;U16;;Level-1 underfr equenc y protecti on threshol d;level1_underfr_equenc_y_protecti_on_threshol_d;0.010000;0.000000;Hz;1
-271;3;42348;U32;;Level-1 Underfr equenc y Protecti on Time;level1_underfr_equenc_y_protecti_on_time;1.000000;0.000000;ms;1
-272;3;42350;U16;;Level-2 underfr equenc y protecti on threshol d;level2_underfr_equenc_y_protecti_on_threshol_d;0.010000;0.000000;Hz;1
-273;3;42353;U16;;Level-3 underfr equenc y protecti on threshol d;level3_underfr_equenc_y_protecti_on_threshol_d;0.010000;0.000000;Hz;1
-274;3;42354;U32;;Level-3 underfr equenc y protecti on time;level3_underfr_equenc_y_protecti_on_time;1.000000;0.000000;ms;1
-275;3;42356;U16;;Level-4 underfr equenc y protecti on threshol d;level4_underfr_equenc_y_protecti_on_threshol_d;0.010000;0.000000;Hz;1
-276;3;42357;U32;;Level-4 Underfr equenc y Protecti on Time;level4_underfr_equenc_y_protecti_on_time;1.000000;0.000000;ms;1
-277;3;42359;U16;;Level-5 underfr equenc y protecti on threshol d;level5_underfr_equenc_y_protecti_on_threshol_d;0.010000;0.000000;Hz;1
+260;3;42332;U16;;Level-2 overfre quency protection threshold;level2_overfre_quency_protecti_on_threshol_d;0.010000;0.000000;Hz;1
+261;3;42333;U32;;Level-2 overfre quency protection time;level2_overfre_quency_protecti_on_time;1.000000;0.000000;ms;1
+262;3;42335;U16;;Level-3 overfre quency protection threshold;level3_overfre_quency_protecti_on_threshol_d;0.010000;0.000000;Hz;1
+263;3;42336;U32;;Level-3 overfre quency protection time;level3_overfre_quency_protecti_on_time;1.000000;0.000000;ms;1
+264;3;42338;U16;;Level-4 overfre quency protection threshold;level4_overfre_quency_protecti_on_threshol_d;0.010000;0.000000;Hz;1
+265;3;42339;U32;;Level-4 overfre quency protection time;level4_overfre_quency_protecti_on_time;1.000000;0.000000;ms;1
+266;3;42341;U16;;Level-5 overfre quency protection;level5_overfre_quency_protecti_on;0.010000;0.000000;Hz;1
+267;3;42342;U32;;Level-5 overfre quency protection time;level5_overfre_quency_protecti_on_time;1.000000;0.000000;ms;1
+268;3;42344;U16;;Level-6 overfre quency protection threshold;level6_overfre_quency_protecti_on_threshol_d;0.010000;0.000000;Hz;1
+269;3;42345;U32;;Six-leve l overfre quency protection time;sixleve_l_overfre_quency_protecti_on_time;1.000000;0.000000;ms;1
+270;3;42347;U16;;Level-1 underfr equenc y protection threshold;level1_underfr_equenc_y_protecti_on_threshol_d;0.010000;0.000000;Hz;1
+271;3;42348;U32;;Level-1 Underfr equenc y Protection Time;level1_underfr_equenc_y_protecti_on_time;1.000000;0.000000;ms;1
+272;3;42350;U16;;Level-2 underfr equenc y protection threshold;level2_underfr_equenc_y_protecti_on_threshol_d;0.010000;0.000000;Hz;1
+273;3;42353;U16;;Level-3 underfr equenc y protection threshold;level3_underfr_equenc_y_protecti_on_threshol_d;0.010000;0.000000;Hz;1
+274;3;42354;U32;;Level-3 underfr equenc y protection time;level3_underfr_equenc_y_protecti_on_time;1.000000;0.000000;ms;1
+275;3;42356;U16;;Level-4 underfr equenc y protection threshold;level4_underfr_equenc_y_protecti_on_threshol_d;0.010000;0.000000;Hz;1
+276;3;42357;U32;;Level-4 Underfr equenc y Protection Time;level4_underfr_equenc_y_protecti_on_time;1.000000;0.000000;ms;1
+277;3;42359;U16;;Level-5 underfr equenc y protection threshold;level5_underfr_equenc_y_protecti_on_threshol_d;0.010000;0.000000;Hz;1
 278;3;42360;U32;;Level-5 Underfr equenc;level5_underfr_equenc;1.000000;0.000000;ms;1
-279;3;42362;U16;;Level-6 underfr equenc y protecti on threshol d;level6_underfr_equenc_y_protecti_on_threshol_d;0.010000;0.000000;Hz;1
-280;3;42363;U32;;Level-6 Underfr equenc y Protecti on Time;level6_underfr_equenc_y_protecti_on_time;1.000000;0.000000;ms;1
-281;3;42595;U16;;String detectio n referenc e asymm etry coeffici ent;string_detectio_n_referenc_e_asymm_etry_coeffici_ent;0.010000;0.000000;;1
-282;3;42596;U16;;String detectio n start power percent age;string_detectio_n_start_power_percent_age;1.000000;0.000000;%;1
+279;3;42362;U16;;Level-6 underfr equenc y protection threshold;level6_underfr_equenc_y_protecti_on_threshol_d;0.010000;0.000000;Hz;1
+280;3;42363;U32;;Level-6 Underfr equenc y Protection Time;level6_underfr_equenc_y_protecti_on_time;1.000000;0.000000;ms;1
+281;3;42595;U16;;String detectio n reference asymm etry coefficient;string_detectio_n_referenc_e_asymm_etry_coeffici_ent;0.010000;0.000000;;1
+282;3;42596;U16;;String detectio n start power percentage;string_detectio_n_start_power_percent_age;1.000000;0.000000;%;1
 283;3;42597;I16;;Commu nication Interrup;commu_nication_interrup;1.000000;0.000000;min;1
 284;3;43000;U16;;[System Time] Year;system_time_year;1.000000;0.000000;;1
 285;3;43001;U16;;[System Time] Month;system_time_month;1.000000;0.000000;;1
@@ -290,14 +290,14 @@ Modbus;Inverter;Huawei;SUN2000-12~25K-MB0;;;;;;;
 289;3;43005;U16;;[System Time] Second;system_time_second;1.000000;0.000000;;1
 290;3;43006;I16;;Time zone;time_zone;1.000000;0.000000;min;1
 291;3;43008;U32;;City code;city_code;1.000000;0.000000;;1
-292;3;43014;I32;;Inverter Installat ion Position Longitu de;inverter_installat_ion_position_longitu_de;1e-07;0.000000;°;1
-293;3;43016;I32;;Inverter Installat ion Position Latitude;inverter_installat_ion_position_latitude;1e-07;0.000000;°;1
+292;3;43014;I32;;Inverter Installation Position Longitude;inverter_installat_ion_position_longitu_de;1e-07;0.000000;°;1
+293;3;43016;I32;;Inverter Installation Position Latitude;inverter_installat_ion_position_latitude;1e-07;0.000000;°;1
 294;3;43019;U16;;[RS485- 1] Commu nication address;rs485_1_commu_nication_address;1.000000;0.000000;;1
 295;3;43034;U16;;[RS485- 2] Commu nication address;rs485_2_commu_nication_address;1.000000;0.000000;;1
 296;3;43349_20;STRING;;Device name;device_name;1.000000;0.000000;;1
-297;3;45001;U32;;Clearin g active alarms;clearin_g_active_alarms;1.000000;0.000000;;1
+297;3;45001;U32;;Clearing active alarms;clearin_g_active_alarms;1.000000;0.000000;;1
 298;3;45003;U32;;Alarm setting;alarm_setting;1.000000;0.000000;;1
-299;3;45007;U16;;AFCI self-che ck start;afci_selfche_ck_start;1.000000;0.000000;;1
+299;3;45007;U16;;AFCI self-check start;afci_selfche_ck_start;1.000000;0.000000;;1
 300;3;45008;U32;;Accumu lated energy yield correcti on;accumu_lated_energy_yield_correcti_on;0.010000;0.000000;kWh;1
-301;3;45015;U16;;ESN validati on comma nd;esn_validati_on_comma_nd;1.000000;0.000000;;1
-302;3;45016;U32;;Restore the default passwor d.;restore_the_default_passwor_d;1.000000;0.000000;;1
+301;3;45015;U16;;ESN validati on command;esn_validati_on_comma_nd;1.000000;0.000000;;1
+302;3;45016;U32;;Restore the default password.;restore_the_default_passwor_d;1.000000;0.000000;;1

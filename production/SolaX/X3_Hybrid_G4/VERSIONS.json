@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "SolaX",
   "range": "X3_Hybrid_G4",
-  "updated_at": "2026-12-25T14:29:11+00:00",
+  "updated_at": "2026-12-25T19:12:57+00:00",
   "sources": [
     {
       "filename": "SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf",
@@ -14,11 +14,11 @@
     "WebdynSunPM/INV_SolaX_X3_Hybrid_G4_Generic.csv": {
       "file": "WebdynSunPM/INV_SolaX_X3_Hybrid_G4_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "5203a20687b5278722e36a9bdeeb08ed819ad032b8b73ac8373d1a40b73e7bd4",
-      "size_bytes": 58868,
+      "version": "1.0.1",
+      "sha256": "2f0313fc3900a3ff8bbe685a7481a07e1f426bad99c7d4120b56dd8a89a5225c",
+      "size_bytes": 58597,
       "register_count": 757,
-      "updated_at": "2026-12-25T14:29:11+00:00",
+      "updated_at": "2026-12-25T19:12:57+00:00",
       "sources": [
         "SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf"
       ],
@@ -32,17 +32,27 @@
           "sources": [
             "SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "2f0313fc3900a3ff8bbe685a7481a07e1f426bad99c7d4120b56dd8a89a5225c",
+          "size_bytes": 58597,
+          "register_count": 757,
+          "updated_at": "2026-12-25T19:12:57+00:00",
+          "sources": [
+            "SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf"
+          ]
         }
       ]
     },
     "WebdynSun/INV_SolaX_X3_Hybrid_G4_Generic.ini": {
       "file": "WebdynSun/INV_SolaX_X3_Hybrid_G4_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "164980bffecf7cfb93f90cbe469f26e273763d952a4b2d4bfa79f407892fcaeb",
-      "size_bytes": 36427,
+      "version": "1.0.1",
+      "sha256": "1d870a3197ea637f187a8e2b0527b90ecf71d22eae9ba7d2981ed574824b8a1c",
+      "size_bytes": 36156,
       "register_count": 757,
-      "updated_at": "2026-12-25T14:29:11+00:00",
+      "updated_at": "2026-12-25T19:12:57+00:00",
       "sources": [
         "SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf"
       ],
@@ -53,6 +63,16 @@
           "size_bytes": 36427,
           "register_count": 757,
           "updated_at": "2026-12-25T14:29:11+00:00",
+          "sources": [
+            "SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "1d870a3197ea637f187a8e2b0527b90ecf71d22eae9ba7d2981ed574824b8a1c",
+          "size_bytes": 36156,
+          "register_count": 757,
+          "updated_at": "2026-12-25T19:12:57+00:00",
           "sources": [
             "SolaX_Hybrid_X1X3_G4_ModbusTCPRTU_V3.36.pdf"
           ]

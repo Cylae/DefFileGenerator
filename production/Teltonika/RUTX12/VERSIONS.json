@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Teltonika",
   "range": "RUTX12",
-  "updated_at": "2026-12-25T14:26:37+00:00",
+  "updated_at": "2026-12-25T19:12:52+00:00",
   "sources": [
     {
       "filename": "Teltonika_RUTX12_Monitoring_via_Modbus.html",
@@ -14,11 +14,11 @@
     "WebdynSunPM/COM_Teltonika_RUTX12_Generic.csv": {
       "file": "WebdynSunPM/COM_Teltonika_RUTX12_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "2267d673dd00bf2ba1a19718062e1a6bd78bf4490352c2f41077b4fda58295cf",
+      "version": "1.0.1",
+      "sha256": "58e57a04ebda76cf195aa57bb68860ffe67fc2650af9a0253d948b81e3b30464",
       "size_bytes": 4314,
       "register_count": 52,
-      "updated_at": "2026-12-25T14:26:37+00:00",
+      "updated_at": "2026-12-25T19:12:52+00:00",
       "sources": [
         "Teltonika_RUTX12_Monitoring_via_Modbus.html"
       ],
@@ -32,17 +32,27 @@
           "sources": [
             "Teltonika_RUTX12_Monitoring_via_Modbus.html"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "58e57a04ebda76cf195aa57bb68860ffe67fc2650af9a0253d948b81e3b30464",
+          "size_bytes": 4314,
+          "register_count": 52,
+          "updated_at": "2026-12-25T19:12:52+00:00",
+          "sources": [
+            "Teltonika_RUTX12_Monitoring_via_Modbus.html"
+          ]
         }
       ]
     },
     "WebdynSun/COM_Teltonika_RUTX12_Generic.ini": {
       "file": "WebdynSun/COM_Teltonika_RUTX12_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "956dbcfc8e73c5b24a1def01219f371fd8a63a6898612219c54dfed25aea6daf",
+      "version": "1.0.1",
+      "sha256": "95e1978dc057d607e1c117aefedec4e07504f70231f3a94e99541498cc89aaca",
       "size_bytes": 3542,
       "register_count": 52,
-      "updated_at": "2026-12-25T14:26:37+00:00",
+      "updated_at": "2026-12-25T19:12:52+00:00",
       "sources": [
         "Teltonika_RUTX12_Monitoring_via_Modbus.html"
       ],
@@ -53,6 +63,16 @@
           "size_bytes": 3542,
           "register_count": 52,
           "updated_at": "2026-12-25T14:26:37+00:00",
+          "sources": [
+            "Teltonika_RUTX12_Monitoring_via_Modbus.html"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "95e1978dc057d607e1c117aefedec4e07504f70231f3a94e99541498cc89aaca",
+          "size_bytes": 3542,
+          "register_count": 52,
+          "updated_at": "2026-12-25T19:12:52+00:00",
           "sources": [
             "Teltonika_RUTX12_Monitoring_via_Modbus.html"
           ]

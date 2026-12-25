@@ -1,8 +1,8 @@
 Modbus;Inverter;SolaX;X1-Hybrid G4;;;;;;;
-1;3;0_2;STRING;;InverterSN;invertersn;14.000000;0.000000;Chars，MSB=SN[14];4
+1;3;0_2;STRING;;InverterSN;invertersn;1.000000;0.000000;;4
 2;3;3;U16;;0x0200;v_0x0200;1.000000;0.000000;;4
-3;3;7_2;STRING;;FactoryName;factoryname;14.000000;0.000000;Chars，MSB=SN[14];4
-4;3;14_2;STRING;;ModuleName;modulename;14.000000;0.000000;Chars，MSB=SN[14];4
+3;3;7_2;STRING;;FactoryName;factoryname;1.000000;0.000000;;4
+4;3;14_2;STRING;;ModuleName;modulename;1.000000;0.000000;;4
 5;3;22;U16;;TimeStart;timestart;1.000000;0.000000;s;4
 6;3;23;U16;;ReconnectionTime;reconnectiontime;1.000000;0.000000;s;4
 7;3;24;U16;;CheckingTime;checkingtime;1.000000;0.000000;s;4
@@ -101,28 +101,28 @@ Modbus;Inverter;SolaX;X1-Hybrid G4;;;;;;;
 100;3;166_1;U8;;HeatingPeriod2_StartMinute;heatingperiod2_startminute;1.000000;0.000000;M;4
 101;3;167_1;U8;;HeatingPeriod2_EndMinute;heatingperiod2_endminute;1.000000;0.000000;M;4
 102;3;168;U16;;wBatteryDischargeBackupVoltage;wbatterydischargebackupvoltage;0.100000;0.000000;V;4
-103;3;170_2;STRING;;Registration Code （for external module）;registration_code_for_external_module;1.000000;0.000000;Registration Code[10];4
+103;3;170_2;STRING;;Registration Code (for external module);registration_code_for_external_module;1.000000;0.000000;;4
 104;3;175;U16;;ModBusRTU_Address;modbusrtu_address;1.000000;0.000000;;4
 105;3;176;U16;;ModBusRTU_BraudRate;modbusrtu_braudrate;1.000000;0.000000;bit/s;4
 106;3;178;U16;;PgridBias;pgridbias;1.000000;0.000000;;4
 107;3;179;U16;;FastCtCheckEn;fastctchecken;1.000000;0.000000;;4
 108;3;180;U16;;VPPExitIdleEn;vppexitidleen;1.000000;0.000000;;4
 109;3;181;U16;;Factorylimit;factorylimit;1.000000;0.000000;W;4
-110;3;182;U16;;Export control user limit;export_control_user_limit;1.000000;0.000000;W(X1);4
+110;3;182;U16;;Export control user limit;export_control_user_limit;1.000000;0.000000;W;4
 111;3;183;U16;;Off-grid_Mute;offgrid_mute;1.000000;0.000000;;4
 112;3;184;U16;;Off-grid_MinSoC;offgrid_minsoc;1.000000;0.000000;%;4
 113;3;185;U16;;Off-grid Frequncy;offgrid_frequncy;1.000000;0.000000;;4
 114;3;186;U16;;Inverter Power Type;inverter_power_type;1.000000;0.000000;W;4
 115;3;187;U16;;Language;language;0.000000;0.000000;~5;4
 116;3;188;U16;;EnableMPPT;enablemppt;0.000000;0.000000;/1;4
-117;3;189;U16;;wTuvp_L2;wtuvp_l2;1.000000;0.000000;ms(X1) 10ms(X3);4
-118;3;190;U16;;wTovp_L2;wtovp_l2;1.000000;0.000000;ms(X1) 10ms(X3);4
-119;3;191;U16;;wTufp_L2;wtufp_l2;1.000000;0.000000;ms(X1) 10ms(X3);4
-120;3;192;U16;;wTofp_L2;wtofp_l2;1.000000;0.000000;ms(X1) 10ms(X3);4
-121;3;193;U16;;wTuvp_L1;wtuvp_l1;1.000000;0.000000;ms(X1) 10ms(X3);4
-122;3;194;U16;;wTovp_L1;wtovp_l1;1.000000;0.000000;ms(X1) 10ms(X3);4
-123;3;195;U16;;wTufp_L1;wtufp_l1;1.000000;0.000000;ms(X1) 10ms(X3);4
-124;3;196;U16;;wTofp_L1;wtofp_l1;1.000000;0.000000;ms(X1) 10ms(X3);4
+117;3;189;U16;;wTuvp_L2;wtuvp_l2;1.000000;0.000000;ms;4
+118;3;190;U16;;wTovp_L2;wtovp_l2;1.000000;0.000000;ms;4
+119;3;191;U16;;wTufp_L2;wtufp_l2;1.000000;0.000000;ms;4
+120;3;192;U16;;wTofp_L2;wtofp_l2;1.000000;0.000000;ms;4
+121;3;193;U16;;wTuvp_L1;wtuvp_l1;1.000000;0.000000;ms;4
+122;3;194;U16;;wTovp_L1;wtovp_l1;1.000000;0.000000;ms;4
+123;3;195;U16;;wTufp_L1;wtufp_l1;1.000000;0.000000;ms;4
+124;3;196;U16;;wTofp_L1;wtofp_l1;1.000000;0.000000;ms;4
 125;3;197;U16;;TestStep;teststep;1.000000;0.000000;~8;4
 126;3;198;U16;;OvpValue(Ovp(59.S2));ovpvalueovp59s2;0.100000;0.000000;V;4
 127;3;199;U16;;OvpTime(Ovp(59.S2));ovptimeovp59s2;1.000000;0.000000;ms;4
@@ -163,9 +163,9 @@ Modbus;Inverter;SolaX;X1-Hybrid G4;;;;;;;
 162;3;234;U16;;ExportHardLimitEn;exporthardlimiten;1.000000;0.000000;;4
 163;3;235;U16;;GeneralSoftLimitEn;generalsoftlimiten;1.000000;0.000000;;4
 164;3;236;U16;;GeneralHardLimitEn;generalhardlimiten;1.000000;0.000000;;4
-165;3;237;U16;;wAcPowerLimit;wacpowerlimit;1.000000;0.000000;VA(X1) 10VA(X3);4
-166;3;240;U16;;HardExportPower;P_AC;1.000000;0.000000;W(X1) 10W(X3);4
-167;3;241;U16;;HardAcPowertLimit;hardacpowertlimit;1.000000;0.000000;VA(X1) 10VA(X3);4
+165;3;237;U16;;wAcPowerLimit;wacpowerlimit;1.000000;0.000000;VA;4
+166;3;240;U16;;HardExportPower;P_AC;1.000000;0.000000;W;4
+167;3;241;U16;;HardAcPowertLimit;hardacpowertlimit;1.000000;0.000000;VA;4
 168;3;242;U16;;SetpointTimeout;setpointtimeout;1.000000;0.000000;ms;4
 169;3;243;U16;;wPowerLimitGra;wpowerlimitgra;0.000100;0.000000;;4
 170;3;244;U16;;PuFunc_VoltResponse_V2;pufunc_voltresponse_v2;0.100000;0.000000;V;4
@@ -182,7 +182,7 @@ Modbus;Inverter;SolaX;X1-Hybrid G4;;;;;;;
 181;3;256;U16;;UFPL_fstop_ch;ufpl_fstop_ch;0.010000;0.000000;Hz;4
 182;3;257;U16;;UFPL_fPmax;ufpl_fpmax;0.010000;0.000000;Hz;4
 183;3;258;U16;;DRMFunctionEnable;drmfunctionenable;1.000000;0.000000;;4
-184;3;259;U16;;CtType（X3）;cttypex3;1.000000;0.000000;;4
+184;3;259;U16;;CtType (X3);cttypex3;1.000000;0.000000;;4
 185;3;260;U16;;wShadowFixFuncEnable;wshadowfixfuncenable;1.000000;0.000000;;4
 186;3;261;U16;;MachineType_X1orX3;machinetype_x1orx3;1.000000;0.000000;;4
 187;3;263;U16;;wMachineStyle;wmachinestyle;1.000000;0.000000;;4
@@ -215,7 +215,7 @@ Modbus;Inverter;SolaX;X1-Hybrid G4;;;;;;;
 214;3;293;U16;;ConsumeOffPower;consumeoffpower;1.000000;0.000000;W;4
 215;3;294;U16;;bSwitchOffSoc;bswitchoffsoc;1.000000;0.000000;%;4
 216;3;295;U16;;MinimumPerOnSignal;minimumperonsignal;1.000000;0.000000;min;4
-217;3;296;U16;;MaximumPerDayOn;maximumperdayon;1.000000;0.000000;Maximum cumulative pickup time of the day;4
+217;3;296;U16;;MaximumPerDayOn;maximumperdayon;1.000000;0.000000;;4
 218;3;297;U16;;bScheduleEnable;bscheduleenable;1.000000;0.000000;;4
 219;3;298_1;U8;;bP1_StartMinute;bp1_startminute;1.000000;0.000000;;4
 220;3;299_1;U8;;bP1_StopMinute;bp1_stopminute;1.000000;0.000000;;4
@@ -225,7 +225,7 @@ Modbus;Inverter;SolaX;X1-Hybrid G4;;;;;;;
 224;3;303;U16;;DryContactMode;drycontactmode;1.000000;0.000000;;9
 225;3;304;U16;;Parallel Setting;parallel_setting;1.000000;0.000000;;4
 226;3;305;U16;;ExternalGenEn;externalgenen;1.000000;0.000000;;4
-227;3;306;U16;;ExternalGenMaxCharge;externalgenmaxcharge;1.000000;0.000000;W(X1) 10W(X3);4
+227;3;306;U16;;ExternalGenMaxCharge;externalgenmaxcharge;1.000000;0.000000;W;4
 228;3;318;U16;;485CommFunSelect;v_485commfunselect;1.000000;0.000000;;4
 229;3;320;U16;;Start Gen Method;start_gen_method;1.000000;0.000000;;4
 230;3;321;U16;;Switch on SoC;switch_on_soc;1.000000;0.000000;%;4
@@ -265,7 +265,7 @@ Modbus;Inverter;SolaX;X1-Hybrid G4;;;;;;;
 264;3;368_0;U8;;TOUMode_ChargeFromGridEn;toumode_chargefromgriden;1.000000;0.000000;;9
 265;3;369_0;U8;;TOUMode_DischgPowerLimitRate;toumode_dischgpowerlimitrate;1.000000;0.000000;%;9
 266;3;370;U32_W;;TOUMode_PeakShavingLimit;toumode_peakshavinglimit;1.000000;0.000000;W;9
-267;3;372;U16;;bShotoffEn（X3）;bshotoffenx3;1.000000;0.000000;;4
+267;3;372;U16;;bShotoffEn (X3);bshotoffenx3;1.000000;0.000000;;4
 268;3;373;U16;;PowerFactor_Qu_VoltRatio2;powerfactor_qu_voltratio2;1.000000;0.000000;%;4
 269;3;374;U16;;PowerFactor_Qu_VoltRatio3;powerfactor_qu_voltratio3;1.000000;0.000000;%;4
 270;3;375;U16;;CTCutDownINV;ctcutdowninv;1.000000;0.000000;;4

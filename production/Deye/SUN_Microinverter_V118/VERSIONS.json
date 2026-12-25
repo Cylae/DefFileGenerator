@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Deye",
   "range": "SUN_Microinverter_V118",
-  "updated_at": "2026-12-25T14:29:19+00:00",
+  "updated_at": "2026-12-25T19:13:05+00:00",
   "sources": [
     {
       "filename": "Deye_Modbus_Protocol_V118.pdf",
@@ -14,11 +14,11 @@
     "WebdynSunPM/INV_Deye_SUN_Microinverter_V118_Generic.csv": {
       "file": "WebdynSunPM/INV_Deye_SUN_Microinverter_V118_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "4ee987ac003efa58a71685384de0987571aa6aaf2b55192fdef0f348999fe699",
+      "version": "1.0.1",
+      "sha256": "60db960e2530414ded161773258229b95b54c1cac5f896fec394221649320a97",
       "size_bytes": 2647,
       "register_count": 34,
-      "updated_at": "2026-12-25T14:29:19+00:00",
+      "updated_at": "2026-12-25T19:13:05+00:00",
       "sources": [
         "Deye_Modbus_Protocol_V118.pdf"
       ],
@@ -32,17 +32,27 @@
           "sources": [
             "Deye_Modbus_Protocol_V118.pdf"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "60db960e2530414ded161773258229b95b54c1cac5f896fec394221649320a97",
+          "size_bytes": 2647,
+          "register_count": 34,
+          "updated_at": "2026-12-25T19:13:05+00:00",
+          "sources": [
+            "Deye_Modbus_Protocol_V118.pdf"
+          ]
         }
       ]
     },
     "WebdynSun/INV_Deye_SUN_Microinverter_V118_Generic.ini": {
       "file": "WebdynSun/INV_Deye_SUN_Microinverter_V118_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "313f9f80f4373acd1e1c972e68432a3c3fccc9f800338acd7bed6c8c1137648a",
+      "version": "1.0.1",
+      "sha256": "362a3aa5574c832fad072fb0b2d477d7693d019262a9397929345cf296ed7f5c",
       "size_bytes": 2328,
       "register_count": 34,
-      "updated_at": "2026-12-25T14:29:19+00:00",
+      "updated_at": "2026-12-25T19:13:05+00:00",
       "sources": [
         "Deye_Modbus_Protocol_V118.pdf"
       ],
@@ -53,6 +63,16 @@
           "size_bytes": 2328,
           "register_count": 34,
           "updated_at": "2026-12-25T14:29:19+00:00",
+          "sources": [
+            "Deye_Modbus_Protocol_V118.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "362a3aa5574c832fad072fb0b2d477d7693d019262a9397929345cf296ed7f5c",
+          "size_bytes": 2328,
+          "register_count": 34,
+          "updated_at": "2026-12-25T19:13:05+00:00",
           "sources": [
             "Deye_Modbus_Protocol_V118.pdf"
           ]

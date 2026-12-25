@@ -51,7 +51,8 @@
     "R_Series",
     "R_V_H3plus_GmaxPlus",
     "Battery_HV_ECS_EP_Mira",
-    "G_MAX"
+    "G_MAX",
+    "Commercial_V1_05"
   ],
   "unit_aliases": {
     "": "",
@@ -162,6 +163,9 @@
     ],
     "G_MAX": [
       "G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx"
+    ],
+    "Commercial_V1_05": [
+      "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf"
     ]
   }
 }

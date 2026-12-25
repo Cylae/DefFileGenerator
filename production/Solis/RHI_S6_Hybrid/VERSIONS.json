@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Solis",
   "range": "RHI_S6_Hybrid",
-  "updated_at": "2026-12-25T14:19:06+00:00",
+  "updated_at": "2026-12-25T19:12:57+00:00",
   "sources": [
     {
       "filename": "RS485_Solis_HybridInverters.pdf",
@@ -14,11 +14,11 @@
     "WebdynSunPM/INV_Solis_RHI_S6_Hybrid_Generic.csv": {
       "file": "WebdynSunPM/INV_Solis_RHI_S6_Hybrid_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "a2e1a488b1be9ce52286de0c8e3934c0d24880904bb3d29e55124bf60cd84bbb",
-      "size_bytes": 143499,
+      "version": "1.0.2",
+      "sha256": "e6b6c0adc688eb0078e41af53741ff212e42ff9f1ebf320f49b0fce4b3f167d7",
+      "size_bytes": 143178,
       "register_count": 1348,
-      "updated_at": "2026-12-25T14:19:06+00:00",
+      "updated_at": "2026-12-25T19:12:57+00:00",
       "sources": [
         "RS485_Solis_HybridInverters.pdf"
       ],
@@ -42,17 +42,27 @@
           "sources": [
             "RS485_Solis_HybridInverters.pdf"
           ]
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "e6b6c0adc688eb0078e41af53741ff212e42ff9f1ebf320f49b0fce4b3f167d7",
+          "size_bytes": 143178,
+          "register_count": 1348,
+          "updated_at": "2026-12-25T19:12:57+00:00",
+          "sources": [
+            "RS485_Solis_HybridInverters.pdf"
+          ]
         }
       ]
     },
     "WebdynSun/INV_Solis_RHI_S6_Hybrid_Generic.ini": {
       "file": "WebdynSun/INV_Solis_RHI_S6_Hybrid_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "2c82873b3bf17a543291e807a596cb7e75a3f4a8e5cc25a57d1c97cdba077fb6",
-      "size_bytes": 101362,
+      "version": "1.0.1",
+      "sha256": "692f0afb65270dde1d9eb3bea986e894c33a6d30bb6c1f03843199ec95be4ef6",
+      "size_bytes": 101071,
       "register_count": 1348,
-      "updated_at": "2026-12-25T14:18:48+00:00",
+      "updated_at": "2026-12-25T19:12:57+00:00",
       "sources": [
         "RS485_Solis_HybridInverters.pdf"
       ],
@@ -63,6 +73,16 @@
           "size_bytes": 101362,
           "register_count": 1348,
           "updated_at": "2026-12-25T14:18:48+00:00",
+          "sources": [
+            "RS485_Solis_HybridInverters.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "692f0afb65270dde1d9eb3bea986e894c33a6d30bb6c1f03843199ec95be4ef6",
+          "size_bytes": 101071,
+          "register_count": 1348,
+          "updated_at": "2026-12-25T19:12:57+00:00",
           "sources": [
             "RS485_Solis_HybridInverters.pdf"
           ]

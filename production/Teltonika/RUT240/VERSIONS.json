@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "Teltonika",
   "range": "RUT240",
-  "updated_at": "2026-12-25T14:24:47+00:00",
+  "updated_at": "2026-12-25T19:12:48+00:00",
   "sources": [
     {
       "filename": "Teltonika_RUT240_Monitoring_via_Modbus.html",
@@ -14,11 +14,11 @@
     "WebdynSunPM/COM_Teltonika_RUT240_Generic.csv": {
       "file": "WebdynSunPM/COM_Teltonika_RUT240_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "d19171e2ec32e1e6430936acf31b97be0facb97b2c91601f7bac771e5c0f0c16",
+      "version": "1.0.1",
+      "sha256": "1b395e4b8ad7ac162b8db71609257654e55abe5f6f3288f6a43a766d70a27ba1",
       "size_bytes": 3194,
       "register_count": 38,
-      "updated_at": "2026-12-25T14:24:47+00:00",
+      "updated_at": "2026-12-25T19:12:48+00:00",
       "sources": [
         "Teltonika_RUT240_Monitoring_via_Modbus.html"
       ],
@@ -32,17 +32,27 @@
           "sources": [
             "Teltonika_RUT240_Monitoring_via_Modbus.html"
           ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "1b395e4b8ad7ac162b8db71609257654e55abe5f6f3288f6a43a766d70a27ba1",
+          "size_bytes": 3194,
+          "register_count": 38,
+          "updated_at": "2026-12-25T19:12:48+00:00",
+          "sources": [
+            "Teltonika_RUT240_Monitoring_via_Modbus.html"
+          ]
         }
       ]
     },
     "WebdynSun/COM_Teltonika_RUT240_Generic.ini": {
       "file": "WebdynSun/COM_Teltonika_RUT240_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "0311fbe5d36da26158d533624a7113f3c9d0eb380a4006f27e8ba58b3de91a0d",
+      "version": "1.0.1",
+      "sha256": "9a049e52097b7b347387e8cd832b0455626ac8dfd9d47039f4a0efefcc390cea",
       "size_bytes": 2666,
       "register_count": 38,
-      "updated_at": "2026-12-25T14:24:47+00:00",
+      "updated_at": "2026-12-25T19:12:48+00:00",
       "sources": [
         "Teltonika_RUT240_Monitoring_via_Modbus.html"
       ],
@@ -53,6 +63,16 @@
           "size_bytes": 2666,
           "register_count": 38,
           "updated_at": "2026-12-25T14:24:47+00:00",
+          "sources": [
+            "Teltonika_RUT240_Monitoring_via_Modbus.html"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "9a049e52097b7b347387e8cd832b0455626ac8dfd9d47039f4a0efefcc390cea",
+          "size_bytes": 2666,
+          "register_count": 38,
+          "updated_at": "2026-12-25T19:12:48+00:00",
           "sources": [
             "Teltonika_RUT240_Monitoring_via_Modbus.html"
           ]
