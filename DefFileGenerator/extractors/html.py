@@ -82,6 +82,72 @@ class _TableDOMParser(HTMLParser):
         # Stack of isolated per-table frames so nested <table> never clobbers outer rows/cells.
         self._table_stack: list[dict[str, Any]] = []
 
+    def _flush_caption(self, tbl: dict[str, Any]) -> None:
+        if tbl["caption_buf"] is not None:
+            tbl["caption"] = " ".join("".join(tbl["caption_buf"]).split())
+            tbl["caption_buf"] = None
+
+    def _flush_current_cell(self, tbl: dict[str, Any]) -> None:
+        cell = tbl["current_cell"]
+        if cell is None:
+            return
+        text = re.sub(r"\s+", " ", "".join(cell["parts"])).strip()
+        cell["text"] = text
+        if cell["is_tfoot"] and text:
+            tbl["tfoot_lines"].append(text)
+            self.note_lines.append(text)
+        if tbl["current_row"] is not None and not cell["is_tfoot"]:
+            tbl["current_row"].append(cell)
+        tbl["current_cell"] = None
+
+    def _flush_current_row(self, tbl: dict[str, Any]) -> None:
+        self._flush_caption(tbl)
+        self._flush_current_cell(tbl)
+        if tbl["current_row"] is not None:
+            if tbl["current_row"]:
+                if tbl["in_thead"]:
+                    tbl["thead_rows"] += 1
+                tbl["rows"].append(tbl["current_row"])
+            tbl["current_row"] = None
+
+    def _pop_table_frame(self) -> None:
+        if not self._table_stack:
+            return
+        self._flush_current_row(self._table_stack[-1])
+        completed = self._table_stack.pop()
+        if not self._table_stack:
+            self.events.append(("table", completed))
+            return
+        parent_tbl = self._table_stack[-1]
+        if len(completed["rows"]) >= 2:
+            self.events.append(("table", completed))
+        elif parent_tbl["current_cell"] is not None:
+            nested_txt = " ".join(
+                str(c.get("text") or "").strip()
+                for r in completed["rows"]
+                for c in r
+                if str(c.get("text") or "").strip()
+            )
+            if nested_txt:
+                parent_tbl["current_cell"]["parts"].append(f" {nested_txt} ")
+
+    def close(self) -> None:
+        super().close()
+        if self._heading_buf is not None:
+            heading_txt = " ".join("".join(self._heading_buf).split())
+            if heading_txt:
+                self.events.append(("heading", heading_txt))
+            self._heading_buf = None
+        if self._note_buf is not None:
+            txt = "".join(self._note_buf)
+            for line in txt.splitlines():
+                s = line.strip()
+                if s:
+                    self.note_lines.append(s)
+            self._note_buf = None
+        while self._table_stack:
+            self._pop_table_frame()
+
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         tag_low = tag.lower()
         if tag_low in {"script", "style", "noscript"}:
@@ -97,6 +163,8 @@ class _TableDOMParser(HTMLParser):
             return
 
         if tag_low == "table":
+            if self._table_stack and self._table_stack[-1]["current_cell"] is None:
+                self._pop_table_frame()
             self._table_stack.append(
                 {
                     "caption": "",
@@ -121,14 +189,26 @@ class _TableDOMParser(HTMLParser):
 
         top_tbl = self._table_stack[-1]
         if tag_low == "caption":
+            self._flush_current_row(top_tbl)
             top_tbl["caption_buf"] = []
         elif tag_low == "thead":
+            self._flush_current_row(top_tbl)
             top_tbl["in_thead"] = True
+            top_tbl["in_tfoot"] = False
+        elif tag_low == "tbody":
+            self._flush_current_row(top_tbl)
+            top_tbl["in_thead"] = False
+            top_tbl["in_tfoot"] = False
         elif tag_low == "tfoot":
+            self._flush_current_row(top_tbl)
             top_tbl["in_tfoot"] = True
+            top_tbl["in_thead"] = False
         elif tag_low == "tr":
+            self._flush_current_row(top_tbl)
             top_tbl["current_row"] = []
         elif tag_low in {"th", "td"}:
+            self._flush_caption(top_tbl)
+            self._flush_current_cell(top_tbl)
             if top_tbl["current_row"] is None:
                 top_tbl["current_row"] = []
             top_tbl["current_cell"] = {
@@ -178,45 +258,21 @@ class _TableDOMParser(HTMLParser):
         if tag_low == "sup" and top_tbl["current_cell"] is not None:
             top_tbl["current_cell"]["parts"].append("]")
         elif tag_low == "caption" and top_tbl["caption_buf"] is not None:
-            top_tbl["caption"] = " ".join("".join(top_tbl["caption_buf"]).split())
-            top_tbl["caption_buf"] = None
+            self._flush_caption(top_tbl)
         elif tag_low == "thead":
+            self._flush_current_row(top_tbl)
             top_tbl["in_thead"] = False
+        elif tag_low == "tbody":
+            self._flush_current_row(top_tbl)
         elif tag_low == "tfoot":
+            self._flush_current_row(top_tbl)
             top_tbl["in_tfoot"] = False
-        elif tag_low in {"th", "td"} and top_tbl["current_cell"] is not None:
-            cell = top_tbl["current_cell"]
-            text = re.sub(r"\s+", " ", "".join(cell["parts"])).strip()
-            cell["text"] = text
-            if cell["is_tfoot"] and text:
-                top_tbl["tfoot_lines"].append(text)
-                self.note_lines.append(text)
-            if top_tbl["current_row"] is not None and not cell["is_tfoot"]:
-                top_tbl["current_row"].append(cell)
-            top_tbl["current_cell"] = None
-        elif tag_low == "tr" and top_tbl["current_row"] is not None:
-            if top_tbl["current_row"]:
-                if top_tbl["in_thead"]:
-                    top_tbl["thead_rows"] += 1
-                top_tbl["rows"].append(top_tbl["current_row"])
-            top_tbl["current_row"] = None
+        elif tag_low in {"th", "td"}:
+            self._flush_current_cell(top_tbl)
+        elif tag_low == "tr":
+            self._flush_current_row(top_tbl)
         elif tag_low == "table":
-            completed = self._table_stack.pop()
-            if not self._table_stack:
-                self.events.append(("table", completed))
-            else:
-                parent_tbl = self._table_stack[-1]
-                if len(completed["rows"]) >= 2:
-                    self.events.append(("table", completed))
-                elif parent_tbl["current_cell"] is not None:
-                    nested_txt = " ".join(
-                        str(c.get("text") or "").strip()
-                        for r in completed["rows"]
-                        for c in r
-                        if str(c.get("text") or "").strip()
-                    )
-                    if nested_txt:
-                        parent_tbl["current_cell"]["parts"].append(f" {nested_txt} ")
+            self._pop_table_frame()
 
     def handle_data(self, data: str) -> None:
         if self._ignore_depth > 0:
@@ -239,10 +295,15 @@ def _expand_html_grid(raw_rows: list[list[dict[str, Any]]]) -> list[list[str]]:
     """Expand rowspan and colspan cells into a uniform 2D string grid."""
     grid: list[list[str | None]] = []
     total_cells = 0
+    max_cols_seen = 0
 
     for r_idx, row_cells in enumerate(raw_rows):
         while len(grid) <= r_idx:
             grid.append([])
+        if len(grid) * max_cols_seen > MAX_EXCEL_SHEET_CELLS:
+            raise ExtractionError(
+                f"HTML table exceeds maximum cell limit of {MAX_EXCEL_SHEET_CELLS}."
+            )
         c_idx = 0
         for cell in row_cells:
             while c_idx < len(grid[r_idx]) and grid[r_idx][c_idx] is not None:
@@ -254,6 +315,12 @@ def _expand_html_grid(raw_rows: list[list[dict[str, Any]]]) -> list[list[str]]:
 
             if c_idx + colspan > MAX_HEADER_COLUMNS:
                 raise ExtractionError(f"HTML table exceeds {MAX_HEADER_COLUMNS} columns.")
+            if c_idx + colspan > max_cols_seen:
+                max_cols_seen = c_idx + colspan
+            if (r_idx + rowspan) * max_cols_seen > MAX_EXCEL_SHEET_CELLS:
+                raise ExtractionError(
+                    f"HTML table exceeds maximum cell limit of {MAX_EXCEL_SHEET_CELLS}."
+                )
 
             for dr in range(rowspan):
                 target_r = r_idx + dr
@@ -275,6 +342,8 @@ def _expand_html_grid(raw_rows: list[list[dict[str, Any]]]) -> list[list[str]]:
     max_cols = max((len(r) for r in grid), default=0)
     if max_cols == 0:
         return []
+    if len(grid) * max_cols > MAX_EXCEL_SHEET_CELLS:
+        raise ExtractionError(f"HTML table exceeds maximum cell limit of {MAX_EXCEL_SHEET_CELLS}.")
     return [
         [str(row[c]) if c < len(row) and row[c] is not None else "" for c in range(max_cols)]
         for row in grid

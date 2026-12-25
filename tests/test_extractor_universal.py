@@ -31,6 +31,7 @@ from DefFileGenerator.extractor import (
     register_ocr_backend,
     unregister_ocr_backend,
 )
+from DefFileGenerator.extractors.ocr import ocr_tables_to_row_dicts
 from DefFileGenerator.extractors.yaml_sunspec import extract_sunspec_model_dict
 
 
@@ -416,6 +417,62 @@ def test_html_nested_table_isolation_preserves_outer_rows_and_cells(tmp_path: Pa
     ]
 
 
+def test_html_optional_end_tags_and_unclosed_elements_preserved(tmp_path: Path) -> None:
+    # 1. HTML5 omitted </th>, </td>, </tr>
+    html1 = tmp_path / "html5_optional.html"
+    html1.write_text(
+        "<table>\n"
+        "  <tr><th>Address<th>Name<th>Type\n"
+        "  <tr><td>40001<td>Voltage<td>U16\n"
+        "  <tr><td>40002<td>Current<td>U16\n"
+        "</table>",
+        encoding="utf-8",
+    )
+    mapped1 = list(Extractor().map_and_clean(Extractor().extract_file(html1)))
+    assert [(r["Address"], r["Name"], r["Type"]) for r in mapped1] == [
+        ("40001", "Voltage", "U16"),
+        ("40002", "Current", "U16"),
+    ]
+
+    # 2. Mixed omitted </td> before <td> and </tr>
+    html2 = tmp_path / "html5_mixed.html"
+    html2.write_text(
+        "<table><tr><th>Address</th><th>Name</th><th>Type</th></tr>"
+        "<tr><td>40001</td><td>Voltage<td>U16</tr>"
+        "<tr><td>40002</td><td>Current</td><td>U16</td></tr></table>",
+        encoding="utf-8",
+    )
+    mapped2 = list(Extractor().map_and_clean(Extractor().extract_file(html2)))
+    assert [(r["Address"], r["Name"], r["Type"]) for r in mapped2] == [
+        ("40001", "Voltage", "U16"),
+        ("40002", "Current", "U16"),
+    ]
+
+    # 3. Omitted </thead>, </tr>, </td>, and </table> at EOF
+    html3 = tmp_path / "html5_eof.html"
+    html3.write_text(
+        "<table><thead><tr><th>Address<th>Name<th>Type"
+        "<tbody><tr><td>40001<td>Voltage<td>U16"
+        "<tr><td>40002<td>Current<td>U16",
+        encoding="utf-8",
+    )
+    mapped3 = list(Extractor().map_and_clean(Extractor().extract_file(html3)))
+    assert [(r["Address"], r["Name"], r["Type"]) for r in mapped3] == [
+        ("40001", "Voltage", "U16"),
+        ("40002", "Current", "U16"),
+    ]
+
+
+def test_html_bounds_sparse_rectangular_grid_exceeds_cell_limit(tmp_path: Path) -> None:
+    # 255 * colspan=64 = 16,320 cols (<= MAX_HEADER_COLUMNS=16,384) * 201 rows = 3,280,320 > MAX_EXCEL_SHEET_CELLS
+    header_cells = "".join('<td colspan="64">H</td>' for _ in range(255))
+    small_rows = "".join("<tr><td>1</td><td>A</td></tr>" for _ in range(200))
+    html_sparse = tmp_path / "sparse_grid.html"
+    html_sparse.write_text(f"<table><tr>{header_cells}</tr>{small_rows}</table>", encoding="utf-8")
+    with pytest.raises(ExtractionError, match="maximum cell limit"):
+        list(Extractor().extract_file(html_sparse))
+
+
 # ---------------------------------------------------------------------------
 # 4. DOCX (.docx)
 # ---------------------------------------------------------------------------
@@ -749,11 +806,84 @@ def test_structured_rejects_non_string_keys_and_sunspec_hostile_scalar_types(
             extract_sunspec_model_dict(payload)
 
     # sf: bool / non-integral float / NaN / non-scalar
-    for bad_sf in (True, False, 1.5, float("nan"), ["A_SF"]):
+    for bad_sf in (True, False, 1.5, 1e30, float("nan"), ["A_SF"]):
         payload = _base_model()
         payload["group"]["points"][0]["sf"] = bad_sf
         with pytest.raises(ExtractionError):
             extract_sunspec_model_dict(payload)
+
+
+def test_sunspec_rejects_imprecise_floats_negative_addrs_bool_count_and_deep_recursion() -> None:
+    # 1. Imprecise float (1e30) and negative model_id/base_address/address/offset
+    for bad_model in (
+        {"id": 1e30, "base_address": 40000, "group": {"points": []}},
+        {"id": -1, "base_address": 40000, "group": {"points": []}},
+        {"id": 101, "base_address": -5, "group": {"points": []}},
+        {
+            "id": 101,
+            "base_address": 40000,
+            "group": {"points": [{"name": "A", "type": "uint16", "address": -5}]},
+        },
+        {
+            "id": 101,
+            "base_address": 40000,
+            "group": {"points": [{"name": "A", "type": "uint16", "offset": -1}]},
+        },
+        {
+            "id": 101,
+            "base_address": 40000,
+            "group": {"points": [{"name": "A", "type": "uint16", "address": 1e30}]},
+        },
+    ):
+        with pytest.raises(ExtractionError):
+            extract_sunspec_model_dict(bad_model)
+
+    # 2. Bitfield symbol value: float 1.5 / bool True must raise ExtractionError (never truncate)
+    for bad_sym_val in (1.5, True, 1e30):
+        with pytest.raises(ExtractionError):
+            extract_sunspec_model_dict(
+                {
+                    "id": 101,
+                    "base_address": 40000,
+                    "group": {
+                        "points": [
+                            {
+                                "name": "Evt",
+                                "type": "bitfield16",
+                                "symbols": [{"name": "FAULT", "value": bad_sym_val}],
+                            }
+                        ]
+                    },
+                }
+            )
+
+    # 3. Subgroup count: False / True / negative / float must raise ExtractionError
+    for bad_count in (False, True, -1, 1.5):
+        with pytest.raises(ExtractionError):
+            extract_sunspec_model_dict(
+                {
+                    "id": 101,
+                    "base_address": 40000,
+                    "group": {
+                        "points": [],
+                        "groups": [
+                            {
+                                "name": "rep",
+                                "type": "group",
+                                "count": bad_count,
+                                "points": [{"name": "X", "type": "uint16"}],
+                            }
+                        ],
+                    },
+                }
+            )
+
+    # 4. Deeply nested groups (> 32 levels, e.g. 1100) raise ExtractionError, never RecursionError
+    nested: dict[str, Any] = {"name": "leaf", "points": [{"name": "X", "type": "uint16"}]}
+    for idx in range(1100):
+        nested = {"name": f"g_{idx}", "points": [], "groups": [nested]}
+    with pytest.raises(ExtractionError, match="maximum depth"):
+        extract_sunspec_model_dict({"id": 101, "base_address": 40000, "group": nested})
 
 
 # ---------------------------------------------------------------------------
@@ -1039,3 +1169,41 @@ def test_register_ocr_backend_accepts_class_and_instantiates(tmp_path: Path) -> 
         assert cleaned[0]["disposition"] == "REVIEW_REQUIRED"
     finally:
         unregister_ocr_backend("custom_class_ocr")
+
+
+def test_ocr_confidence_zero_preserved_and_invalid_rejected() -> None:
+    res_rows = ocr_tables_to_row_dicts(
+        [
+            OCRTableResult(
+                page_number=1,
+                headers=["Address", "Name", "Type"],
+                rows=[["40001", "Voltage", "U16"]],
+                confidence=0.0,
+            ),
+            {
+                "page_number": 2,
+                "headers": ["Address", "Name", "Type"],
+                "rows": [["40002", "Current", "U16"]],
+                "confidence": 0.0,
+            },
+            {
+                "headers": ["Address", "Name", "Type"],
+                "rows": [["40003", "Power", "U16"]],
+            },
+        ]
+    )
+    assert res_rows[0][0]["ocr_confidence"] == 0.0
+    assert res_rows[1][0]["ocr_confidence"] == 0.0
+    assert res_rows[2][0]["ocr_confidence"] == pytest.approx(0.75)
+
+    for bad_conf in (True, -0.1, float("nan")):
+        with pytest.raises(ExtractionError):
+            ocr_tables_to_row_dicts(
+                [
+                    {
+                        "headers": ["Address", "Name", "Type"],
+                        "rows": [["40001", "Voltage", "U16"]],
+                        "confidence": bad_conf,
+                    }
+                ]
+            )

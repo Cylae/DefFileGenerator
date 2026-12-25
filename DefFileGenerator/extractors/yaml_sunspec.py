@@ -7,12 +7,16 @@ import importlib
 import importlib.util
 import json
 import logging
+import math
 import os
 from collections.abc import Iterator
 from typing import Any
 
 from .security import ExtractionError, _read_document_data
 from .structured import _json_float, _json_register, _unique_json_fields
+
+_MAX_SUNSPEC_GROUP_DEPTH = 32
+_MAX_EXACT_FLOAT_INT = 1 << 53
 
 _SUNSPEC_DEFAULT_SIZES: dict[str, int] = {
     "uint16": 1,
@@ -61,14 +65,16 @@ _SUNSPEC_TYPE_TO_WEBDYN: dict[str, str] = {
 
 
 def _parse_strict_int(value: Any, label: str) -> int:
-    """Parse an integer while strictly rejecting booleans, non-integral floats, and invalid text."""
+    """Parse an integer while strictly rejecting booleans, non-integral/imprecise floats, and invalid text."""
     if isinstance(value, bool):
         raise ExtractionError(f"Boolean is not valid for {label}.")
     if isinstance(value, int):
         return value
     if isinstance(value, float):
-        if not value.is_integer():
-            raise ExtractionError(f"Non-integer float {value!r} is not valid for {label}.")
+        if not math.isfinite(value) or not value.is_integer() or abs(value) > _MAX_EXACT_FLOAT_INT:
+            raise ExtractionError(
+                f"Non-integer or imprecise float {value!r} is not valid for {label}."
+            )
         return int(value)
     if isinstance(value, str):
         cleaned = value.strip()
@@ -119,14 +125,11 @@ def _parse_sunspec_symbols(
         _require_string_keys(sym, "SunSpec symbol")
         sym_name = str(sym.get("name") or sym.get("label") or "").strip()
         sym_val = sym.get("value")
-        if not sym_name or sym_val is None or isinstance(sym_val, bool):
+        if not sym_name or sym_val is None:
             continue
 
         if is_bitfield:
-            try:
-                bit_idx = int(sym_val)
-            except (ValueError, TypeError):
-                continue
+            bit_idx = _parse_strict_int(sym_val, f"SunSpec bitfield symbol {sym_name!r} value")
             if 0 <= bit_idx < max_bits:
                 bit_allocations.append(
                     {
@@ -138,6 +141,10 @@ def _parse_sunspec_symbols(
                     }
                 )
         elif is_enum:
+            if isinstance(sym_val, bool):
+                raise ExtractionError(
+                    f"Boolean is not valid for SunSpec enum symbol {sym_name!r} value."
+                )
             enum_values.append(
                 {
                     "value": sym_val,
@@ -162,9 +169,13 @@ def extract_sunspec_model_dict(
 
     raw_model_id = data.get("id", 0)
     model_id = _parse_strict_int(raw_model_id, "SunSpec model id")
+    if model_id < 0:
+        raise ExtractionError(f"Negative SunSpec model id {model_id} is not valid.")
 
     raw_base = data.get("base_address", default_base_address)
     base_address = _parse_strict_int(raw_base, "SunSpec base_address")
+    if base_address < 0 or base_address > 65535:
+        raise ExtractionError(f"Out-of-range SunSpec base_address {base_address}.")
 
     rows: list[dict[str, Any]] = []
     sunssf_addresses: dict[str, str] = {}
@@ -176,8 +187,13 @@ def extract_sunspec_model_dict(
         is_repeating: bool = False,
         repeat_index: int | None = None,
         group_name: str = "",
+        _depth: int = 0,
     ) -> None:
         nonlocal cursor
+        if _depth > _MAX_SUNSPEC_GROUP_DEPTH:
+            raise ExtractionError(
+                f"SunSpec group nesting exceeds maximum depth of {_MAX_SUNSPEC_GROUP_DEPTH}."
+            )
         _require_string_keys(group, "SunSpec group")
         points = group.get("points") or []
         if not isinstance(points, list):
@@ -204,11 +220,18 @@ def extract_sunspec_model_dict(
             if "address" in pt and pt["address"] is not None:
                 addr_val = _parse_strict_int(pt["address"], f"SunSpec point {pt_name!r} address")
             elif "offset" in pt and pt["offset"] is not None:
-                addr_val = base_address + _parse_strict_int(
-                    pt["offset"], f"SunSpec point {pt_name!r} offset"
-                )
+                pt_offset = _parse_strict_int(pt["offset"], f"SunSpec point {pt_name!r} offset")
+                if pt_offset < 0:
+                    raise ExtractionError(
+                        f"Negative offset {pt_offset} is not valid for SunSpec point {pt_name!r}."
+                    )
+                addr_val = base_address + pt_offset
             else:
                 addr_val = cursor
+            if addr_val < 0 or addr_val > 65535:
+                raise ExtractionError(
+                    f"Out-of-range address {addr_val} for SunSpec point {pt_name!r}."
+                )
             cursor = addr_val + size
 
             if type_low == "pad" or pt_name.casefold() == "pad":
@@ -284,12 +307,20 @@ def extract_sunspec_model_dict(
                 raise ExtractionError("Expected a SunSpec subgroup object.")
             sub_name = str(sub.get("name") or "group").strip()
             raw_count = sub.get("count")
-            if isinstance(raw_count, int) and not isinstance(raw_count, bool) and raw_count >= 1:
+            if isinstance(raw_count, bool):
+                raise ExtractionError(f"Boolean is not valid for SunSpec group {sub_name!r} count.")
+            if isinstance(raw_count, int) and raw_count >= 1:
                 repeats = min(raw_count, 256)
                 repeating_flag = repeats > 1 or sub.get("type") == "group"
-            elif raw_count in (0, "0", "N", "n") or isinstance(raw_count, str):
+            elif (isinstance(raw_count, int) and raw_count == 0) or (
+                isinstance(raw_count, str) and raw_count.strip()
+            ):
                 repeats = max(1, min(repeat_count_fallback, 256))
                 repeating_flag = True
+            elif isinstance(raw_count, float) or (isinstance(raw_count, int) and raw_count < 0):
+                raise ExtractionError(
+                    f"Invalid count {raw_count!r} for SunSpec group {sub_name!r}."
+                )
             else:
                 repeats = 1
                 repeating_flag = sub.get("type") == "group"
@@ -301,9 +332,10 @@ def extract_sunspec_model_dict(
                         is_repeating=True,
                         repeat_index=rep_idx,
                         group_name=sub_name,
+                        _depth=_depth + 1,
                     )
             else:
-                _walk_group(sub, is_repeating=False, group_name=sub_name)
+                _walk_group(sub, is_repeating=False, group_name=sub_name, _depth=_depth + 1)
 
     _walk_group(data["group"], is_repeating=False, group_name=str(data["group"].get("name") or ""))
 

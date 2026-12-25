@@ -7,6 +7,7 @@ import importlib
 import importlib.util
 import io
 import logging
+import math
 import re
 import threading
 from collections.abc import Callable, Sequence
@@ -134,13 +135,29 @@ def ocr_tables_to_row_dicts(tables: Sequence[Any]) -> list[list[dict[str, Any]]]
         if isinstance(tbl, dict):
             headers = [str(h).strip() for h in (tbl.get("headers") or [])]
             raw_rows = tbl.get("rows") or []
-            page_num = int(tbl.get("page_number", 1) or 1)
-            conf = float(tbl.get("confidence", 0.75) or 0.75)
+            raw_page = tbl.get("page_number")
+            raw_conf = tbl.get("confidence")
         else:
             headers = [str(h).strip() for h in (getattr(tbl, "headers", None) or [])]
             raw_rows = getattr(tbl, "rows", None) or []
-            page_num = int(getattr(tbl, "page_number", 1) or 1)
-            conf = float(getattr(tbl, "confidence", 0.75) or 0.75)
+            raw_page = getattr(tbl, "page_number", None)
+            raw_conf = getattr(tbl, "confidence", None)
+
+        if raw_page is None:
+            page_num = 1
+        elif isinstance(raw_page, bool):
+            raise ExtractionError("Boolean is not valid for OCR page_number.")
+        else:
+            page_num = int(raw_page)
+
+        if raw_conf is None:
+            conf = 0.75
+        elif isinstance(raw_conf, bool):
+            raise ExtractionError("Boolean is not valid for OCR confidence.")
+        else:
+            conf = float(raw_conf)
+            if not math.isfinite(conf) or conf < 0.0:
+                raise ExtractionError(f"Invalid OCR confidence value: {raw_conf!r}.")
 
         if not headers or not raw_rows:
             continue
