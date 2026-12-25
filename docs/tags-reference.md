@@ -40,6 +40,7 @@ Tags allow supervisory platforms (Webdyn gateways, Plant Manager, SynaptiQ, SCAD
 |:---|:---|:---:|
 | `STATE[1..x]` | Inverter operating state word / enum | `9` |
 | `ALARM[1..x]` | Fault codes, alarm bitmasks, trip status | `9` |
+| `FAULT_CODE` | Primary device fault / error code | `9` |
 | `TOT` | Total Operating Time (hours/seconds) | `4` |
 | `TEMP_INT` | Internal cabinet / heatsink temperature | `4` |
 | `R_ISO` | Insulation resistance to earth | `4` |
@@ -163,11 +164,14 @@ Tags allow supervisory platforms (Webdyn gateways, Plant Manager, SynaptiQ, SCAD
 | `SOC` / `B_SoC` | `charge.state` | Battery State of Charge ($0-100\%$) | ⭐ |
 | `SOH` / `B_SoH` | `charge.health` | Battery State of Health ($0-100\%$) | ⭐ |
 | `TEMP` / `B_TEMP` | `temperature.battery` | Battery pack / cell temperature ($^\circ C$) | ⭐ |
+| `TEMP_MAX`, `TEMP_MIN` | | Maximum / minimum cell or pack temperature ($^\circ C$) | |
 | `U_DC` / `B_U_DC` | `voltage.battery` | Battery rack DC voltage ($V$) | ⭐ |
+| `U_CELL_MAX`, `U_CELL_MIN` | | Maximum / minimum cell voltage ($V$) | |
+| `CMD_BATTERY` | | Battery charge / discharge control command (`Action=1`) | |
 
 ---
 
-### 5. Communication Loggers & Displays (`COM_` / `OTH_`)
+### 5. Communication Loggers, Displays & Other Equipment (`COM_` / `OTH_`)
 
 #### 5.1 Communication Gateways (`COM_` / `Logger`)
 - `CMD_ON`, `CMD_OFF`: Remote control commands.
@@ -182,6 +186,27 @@ Tags allow supervisory platforms (Webdyn gateways, Plant Manager, SynaptiQ, SCAD
 - `AVOIDED_CO2_DAY` (prev: `CarbDay-Tag`): Today's avoided $CO_2$.
 - `SELF_CONSUMPTION_RATIO` (prev: `AutoConso-Tag`): Self-consumption rate ($\%$).
 - `LOAD_P_AC` (prev: `Conso-Tag`): Site active consumption power.
+
+#### 5.3 EVSE Chargers, HVAC / Thermal & Motor Drives (`Other` / `OTH_`)
+- **EVSE / Wallbox Chargers**: `STATE` (charging/station state), `FAULT_CODE`, `E_DAY` (session energy), `E_TOT` (total energy delivered), `SOC` (EV battery SoC), `I_AC_1..3`, `U_AC_1..3`, `P_AC`, `CMD_ON` / `CMD_OFF` (guarded against charging current limits, lock states, and RFID tags).
+- **HVAC / Heat Pumps / Ventilation**: `TEMP_AMB` (outdoor temperature), `HUMIDITY`, `PRESSURE`, `TEMP_INT` (guarded against hydronic supply/return water temperatures and compressor speeds).
+- **Motor Drives (VFDs) & I/O**: `U_DC` (DC link voltage), `TEMP_INT` (heatsink/IGBT temperature), `STATE` (status word), `FAULT_CODE` (alarm/fault word) (guarded against generic DI/DO/AI/AO channels).
+
+---
+
+## 🧠 Explainable Semantic Engine, Domain Packs & Metrological Validation
+
+`DefFileGenerator/semantics/` partitions semantic inference into 8 domain-scoped rule packs under [`DefFileGenerator/semantics/packs/`](../DefFileGenerator/semantics/packs/__init__.py):
+`pv_inverter`, `bess_bms`, `meters_pq`, `evse`, `hvac_thermal`, `weather_sensors`, `drives_io`, and `commands_status`.
+
+- **Multilingual Normalization**: NFKD combining-mark stripping runs *before* ASCII regex filtering, with native support for **EN, FR, DE, ES, IT, and CN/Pinyin** terminology.
+- **Explainable Attribution (`TagAttribution`)**: `infer_sunpm_tag_explained(...)` returns `(tag, confidence, evidence)` via `TagAttribution(tag, confidence, evidence, source_rule)`, with finite `confidence` in `[0.0, 1.0]` (`0.0` when untagged).
+- **Strict Metrological Physics Gates ([`metrology.py`](../DefFileGenerator/semantics/metrology.py))**:
+  - Cumulative energy tags (`E_TOT`, `E_DAY`, `E_EXP`, `E_IMP`) are rejected on instantaneous power units (`W`, `kW`, `VA`, `var`) and vice versa (`P_AC*`/`Q_AC*`/`S_AC*`/`P_DC*` on `Wh`/`kWh`/`MWh`).
+  - `FREQ` is rejected on `V`/`A`/`W` units; `U_AC*`/`I_AC*` are rejected on mismatched units.
+  - `CMD_*` commands are rejected on read-only Modbus FCs (`2`, `4`) or `Action=4`.
+  - `PF` is rejected on excitation/mode/setting enums or dimensional units.
+  - Scalar physical tags are rejected on non-numeric types (`STRING`, `STR*`, `RAW`, `IP`, `IPV6`, `MAC`).
 
 ---
 
@@ -259,10 +284,25 @@ from DefFileGenerator import (
     normalize_tag_to_sunpm,
     train_knowledge_from_definitions,
 )
+from DefFileGenerator.semantics import infer_sunpm_tag_explained, validate_tag_metrology
 
 # 1. Infer SunPM tag from register label using learned dataset & heuristics
 tag = infer_sunpm_tag("Phase A Voltage", equipment_type="Inverter")
 # Returns: "U_AC_1"
+
+# 1b. Explainable attribution with confidence, evidence, and metrological physics gating
+attr = infer_sunpm_tag_explained(
+    "Potencia activa fase 1",
+    equipment_type="Inverter",
+    unit="W",
+    dtype="U32",
+    fc="3",
+)
+# attr.as_tuple() -> ("P_AC_1", 0.94, "...")
+
+# 1c. Strict metrological validation
+met = validate_tag_metrology("E_TOT", unit="kW", dtype="U32", fc="4")
+# met.is_valid -> False (code="INCOHERENT_UNIT")
 
 # 2. Normalize legacy tags
 canonical = normalize_tag_to_sunpm("RealPower")

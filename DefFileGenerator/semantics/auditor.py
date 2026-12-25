@@ -13,6 +13,7 @@ from typing import Any
 from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.io_utils import iter_definition_csvs, staged_text_output
 
+from .metrology import validate_tag_metrology
 from .rules import infer_sunpm_tag
 from .tags import (
     SUNPM_LEGACY_TO_CANONICAL,
@@ -104,9 +105,18 @@ def enrich_definition_rows(
             normalize_existing=normalize_legacy,
         )
         fc = str(row.get("RegisterType") or row.get("Info1") or "").strip()
+        dtype = str(row.get("Type") or row.get("Info3") or "").strip()
+        unit = str(row.get("Unit") or "").strip()
         action = str(row.get("Action") or "").strip()
         if inferred.startswith("CMD_") and not (
             fc in {"1", "3", "Coil", "Holding Register"} and action in {"", "0", "1"}
+        ):
+            inferred = ""
+        if (
+            inferred
+            and not validate_tag_metrology(
+                inferred, unit=unit, dtype=dtype, fc=fc, action=action, name=var_name
+            ).is_valid
         ):
             inferred = ""
         if inferred and inferred not in seen_tags and inferred != existing_tag:
@@ -176,8 +186,10 @@ def enrich_definition_file(
         if existing_tag and not overwrite_existing:
             continue
         fc = row[1].strip() if len(row) > 1 else ""
-        action = row[10].strip() if len(row) > 10 else ""
+        dtype = row[3].strip() if len(row) > 3 else ""
         var_name = row[5].strip() if len(row) > 5 else ""
+        unit = row[9].strip() if len(row) > 9 else ""
+        action = row[10].strip() if len(row) > 10 else ""
         inferred = infer_cb(
             variable_name=var_name,
             existing_tag="" if overwrite_existing else existing_tag,
@@ -185,6 +197,13 @@ def enrich_definition_file(
             normalize_existing=normalize_legacy,
         )
         if inferred.startswith("CMD_") and not (fc in {"1", "3"} and action in {"0", "1"}):
+            inferred = ""
+        if (
+            inferred
+            and not validate_tag_metrology(
+                inferred, unit=unit, dtype=dtype, fc=fc, action=action, name=var_name
+            ).is_valid
+        ):
             inferred = ""
         target_tag = ""
         if inferred and inferred not in seen_tags:
@@ -324,7 +343,12 @@ def audit_definition_file(
                         get_active_knowledge_fn=get_active_knowledge,
                     )
                 )
-                if inferred:
+                if (
+                    inferred
+                    and validate_tag_metrology(
+                        inferred, unit=unit, dtype=dtype, fc=fc, action=action, name=name
+                    ).is_valid
+                ):
                     issues.append(
                         DefinitionAuditIssue(
                             line=line_num,
@@ -336,61 +360,31 @@ def audit_definition_file(
                         )
                     )
 
-            u_clean = unit.upper()
-            if tag in ("P_AC", "P_AC_1", "P_AC_2", "P_AC_3") and u_clean in (
-                "V",
-                "A",
-                "HZ",
-                "DEG",
-            ):
-                issues.append(
-                    DefinitionAuditIssue(
-                        line=line_num,
-                        severity="WARNING",
-                        code="INCOHERENT_UNIT",
-                        field="Unit",
-                        message=f"Line {line_num}: Active power tag '{tag}' has invalid unit '{unit}'.",
-                    )
+            if tag:
+                met = validate_tag_metrology(
+                    tag,
+                    unit=unit,
+                    dtype=dtype,
+                    fc=fc,
+                    action=action,
+                    name=name,
                 )
-            if tag in (
-                "U_AC_1",
-                "U_AC_2",
-                "U_AC_3",
-                "U_AC_L1L2",
-                "U_AC_L2L3",
-                "U_AC_L3L1",
-            ) and u_clean in ("W", "KW", "A", "HZ"):
-                issues.append(
-                    DefinitionAuditIssue(
-                        line=line_num,
-                        severity="WARNING",
-                        code="INCOHERENT_UNIT",
-                        field="Unit",
-                        message=f"Line {line_num}: AC Voltage tag '{tag}' has invalid unit '{unit}'.",
+                if not met.is_valid:
+                    severity = (
+                        "ERROR"
+                        if (met.code == "INCOHERENT_ACTION" and strict_actions)
+                        else "WARNING"
                     )
-                )
-            if tag in ("E_TOT", "E_DAY") and u_clean in ("W", "KW", "V", "A"):
-                issues.append(
-                    DefinitionAuditIssue(
-                        line=line_num,
-                        severity="WARNING",
-                        code="INCOHERENT_UNIT",
-                        field="Unit",
-                        message=f"Line {line_num}: Energy tag '{tag}' has power/voltage unit '{unit}' instead of energy (kWh/Wh).",
+                    issues.append(
+                        DefinitionAuditIssue(
+                            line=line_num,
+                            severity=severity,
+                            code=met.code,
+                            field=met.field,
+                            message=f"Line {line_num}: {met.message}",
+                            suggestion=met.suggestion,
+                        )
                     )
-                )
-
-            if tag.startswith("CMD_") and action == "4":
-                issues.append(
-                    DefinitionAuditIssue(
-                        line=line_num,
-                        severity="ERROR" if strict_actions else "WARNING",
-                        code="INCOHERENT_ACTION",
-                        field="Action",
-                        message=f"Line {line_num}: Remote command '{tag}' has Action=4 (read-only telemetry) instead of 1 (write).",
-                        suggestion="1",
-                    )
-                )
 
     except Exception as e:
         issues.append(
@@ -518,8 +512,10 @@ def auto_fix_definition_file(
     if auto_tag:
         for row_copy in untagged_rows:
             fc = row_copy[1].strip() if len(row_copy) > 1 else ""
-            action = row_copy[10].strip() if len(row_copy) > 10 else ""
+            dtype = row_copy[3].strip() if len(row_copy) > 3 else ""
             var_name = row_copy[5].strip() if len(row_copy) > 5 else ""
+            unit = row_copy[9].strip() if len(row_copy) > 9 else ""
+            action = row_copy[10].strip() if len(row_copy) > 10 else ""
             inferred = infer_cb(
                 variable_name=var_name,
                 existing_tag="",
@@ -527,6 +523,13 @@ def auto_fix_definition_file(
                 normalize_existing=normalize_legacy,
             )
             if inferred.startswith("CMD_") and not (fc in {"1", "3"} and action in {"0", "1"}):
+                inferred = ""
+            if (
+                inferred
+                and not validate_tag_metrology(
+                    inferred, unit=unit, dtype=dtype, fc=fc, action=action, name=var_name
+                ).is_valid
+            ):
                 inferred = ""
             if inferred and inferred not in seen_tags:
                 row_copy[6] = inferred
