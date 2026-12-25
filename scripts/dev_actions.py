@@ -177,8 +177,13 @@ REQUIRED_WHEEL_FILES = {
     "DefFileGenerator/vendors/_base.py",
     "DefFileGenerator/vendors/data/carlogavazzi.json",
     "DefFileGenerator/vendors/data/classic.json",
+    "DefFileGenerator/vendors/data/dyness.json",
+    "DefFileGenerator/vendors/data/foxess.json",
     "DefFileGenerator/vendors/data/goodwe.json",
+    "DefFileGenerator/vendors/data/mars.json",
+    "DefFileGenerator/vendors/data/range_consolidator.json",
     "DefFileGenerator/vendors/data/sma.json",
+    "DefFileGenerator/vendors/data/x7.json",
     "DefFileGenerator/virtual_lab/fault_injection.py",
     "DefFileGenerator/virtual_lab/live_prober.py",
     "DefFileGenerator/virtual_lab/modbus_sim.py",
@@ -1488,8 +1493,8 @@ def cmd_stress(args: argparse.Namespace) -> int:
 
 def cmd_refresh_catalog(_args: argparse.Namespace) -> int:
     for script_cmd in (
-        [sys.executable, "scripts/import_and_organize_sources.py", "--index-only"],
         [sys.executable, "scripts/generate_definitions_catalog.py", "--production"],
+        [sys.executable, "scripts/import_and_organize_sources.py", "--index-only"],
         [sys.executable, "scripts/validate_production.py"],
     ):
         rc = _run(script_cmd)

@@ -437,6 +437,33 @@ class TestSunPMTags(unittest.TestCase):
             assert cp_rows[2][6] == ""
             assert cp_rows[3][6] == "P_AC"
 
+            # 3. Legacy tag whose normalized canonical tag is already used must be cleared, not retained
+            csv_leg = Path(tmpdir) / "legacy_collision.csv"
+            csv_leg.write_text(
+                "Modbus;Battery;Dyness;DH_Series;;;;;;;\r\n"
+                "1;3;706;U16;;MPPT Output Bus Voltage Limit;U_DC;0.1;0;V;1\r\n"
+                "2;4;750;U16;;Total Battery Pack Voltage;V_BAT;0.1;0;V;4\r\n",
+                encoding="utf-8",
+            )
+            out_leg = Path(tmpdir) / "legacy_collision_fixed.csv"
+            stats = auto_fix_definition_file(
+                csv_leg, out_leg, auto_tag=False, normalize_legacy=True, deduplicate=False
+            )
+            assert stats["tags_normalized"] == 1
+            with open(out_leg, encoding="utf-8") as f:
+                leg_rows = list(csv.reader(f, delimiter=";"))
+            assert leg_rows[1][6] == "U_DC"
+            assert leg_rows[2][6] == ""
+
+            out_leg_enr = Path(tmpdir) / "legacy_collision_enriched.csv"
+            enrich_definition_file(
+                str(csv_leg), str(out_leg_enr), overwrite_existing=False, normalize_legacy=True
+            )
+            with open(out_leg_enr, encoding="utf-8") as f:
+                leg_enr_rows = list(csv.reader(f, delimiter=";"))
+            assert leg_enr_rows[1][6] == "U_DC"
+            assert leg_enr_rows[2][6] == ""
+
     def test_explainable_tag_attribution_and_seams(self) -> None:
         """Verify TagAttribution bounds, as_tuple, and rules/knowledge_miner seams."""
         import math

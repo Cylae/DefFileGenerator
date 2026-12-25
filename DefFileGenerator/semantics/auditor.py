@@ -174,7 +174,7 @@ def enrich_definition_file(
                 if norm_tag and norm_tag not in seen_tags:
                     target_tag = norm_tag
                     seen_tags.add(target_tag)
-                elif existing_tag not in seen_tags:
+                elif norm_tag == existing_tag and existing_tag not in seen_tags:
                     target_tag = existing_tag
                     seen_tags.add(target_tag)
                 else:
@@ -632,11 +632,13 @@ def auto_fix_definition_file(
                 seen_tags.add(norm)
                 if norm != existing_tag:
                     counts["tags_normalized"] += 1
-            elif existing_tag not in seen_tags:
+            elif (not normalize_legacy or norm == existing_tag) and existing_tag not in seen_tags:
                 row_copy[6] = existing_tag
                 seen_tags.add(existing_tag)
             else:
                 row_copy[6] = ""
+                if normalize_legacy and norm != existing_tag:
+                    counts["tags_normalized"] += 1
         else:
             untagged_rows.append(row_copy)
 

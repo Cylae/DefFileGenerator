@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "manufacturer": "AlphaESS",
   "range": "SMILE_T30",
-  "updated_at": "2026-12-23T05:35:37+00:00",
+  "updated_at": "2026-12-25T13:51:26+00:00",
   "sources": [
     {
       "filename": "AlphaESS_SMILET30_Modbus_RTU_V123.pdf",
@@ -14,11 +14,11 @@
     "WebdynSunPM/BAT_AlphaESS_SMILE_T30_Generic.csv": {
       "file": "WebdynSunPM/BAT_AlphaESS_SMILE_T30_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "eac66b4c270cc28bb9262314eda53604578f023545dd5d46edfe13d2be05355c",
-      "size_bytes": 38421,
+      "version": "1.0.1",
+      "sha256": "0096064abf51fa294cad89aece9f5b90381924605e09bd67604f8536a99681bd",
+      "size_bytes": 38419,
       "register_count": 727,
-      "updated_at": "2026-12-23T05:35:37+00:00",
+      "updated_at": "2026-12-25T13:51:26+00:00",
       "sources": [
         "AlphaESS_SMILET30_Modbus_RTU_V123.pdf"
       ],
@@ -29,6 +29,16 @@
           "size_bytes": 38421,
           "register_count": 727,
           "updated_at": "2026-12-23T05:35:37+00:00",
+          "sources": [
+            "AlphaESS_SMILET30_Modbus_RTU_V123.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "0096064abf51fa294cad89aece9f5b90381924605e09bd67604f8536a99681bd",
+          "size_bytes": 38419,
+          "register_count": 727,
+          "updated_at": "2026-12-25T13:51:26+00:00",
           "sources": [
             "AlphaESS_SMILET30_Modbus_RTU_V123.pdf"
           ]

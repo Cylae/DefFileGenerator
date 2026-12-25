@@ -17,9 +17,9 @@ Contains **864 definition files** (`WebdynSunPM/*.csv`), **864 `.ini` companions
 
 | Prefix | Category | Files | Registers | Active Tags |
 |---|---|---:|---:|---:|
-| `BAT_` | Battery | 31 | 14,279 | 2,585 |
+| `BAT_` | Battery | 31 | 14,279 | 2,584 |
 | `COM_` | Logger / Gateway | 34 | 10,679 | 2,185 |
-| `INV_` | Inverter | 394 | 106,915 | 12,977 |
+| `INV_` | Inverter | 394 | 106,915 | 12,973 |
 | `MET_` | Meter | 183 | 32,889 | 2,935 |
 | `OTH_` | Other / IO | 148 | 38,734 | 2,412 |
 | `SEN_` | Sensor | 74 | 1,862 | 193 |
@@ -61,7 +61,7 @@ Contains **864 definition files** (`WebdynSunPM/*.csv`), **864 `.ini` companions
 | [`Delta`](./Delta/) | 35 | 35 | 35 | 13,994 | 923 |
 | [`DeltaOhm`](./DeltaOhm/) | 2 | 2 | 2 | 16 | 0 |
 | [`Deye`](./Deye/) | 7 | 7 | 7 | 1,158 | 85 |
-| [`Dyness`](./Dyness/) | 1 | 1 | 1 | 1,019 | 54 |
+| [`Dyness`](./Dyness/) | 1 | 1 | 1 | 1,019 | 53 |
 | [`EDMI`](./EDMI/) | 1 | 1 | 1 | 118 | 6 |
 | [`EE_Elektronik`](./EE_Elektronik/) | 2 | 2 | 2 | 18 | 4 |
 | [`EKO`](./EKO/) | 2 | 2 | 2 | 96 | 8 |
@@ -139,7 +139,7 @@ Contains **864 definition files** (`WebdynSunPM/*.csv`), **864 `.ini` companions
 | [`SAJ`](./SAJ/) | 10 | 10 | 10 | 2,579 | 196 |
 | [`SESAutomation`](./SESAutomation/) | 1 | 1 | 1 | 10 | 3 |
 | [`SLEnergy`](./SLEnergy/) | 11 | 11 | 11 | 3,289 | 801 |
-| [`SMA`](./SMA/) | 37 | 37 | 37 | 10,340 | 1,004 |
+| [`SMA`](./SMA/) | 37 | 37 | 37 | 10,340 | 1,000 |
 | [`SNEF`](./SNEF/) | 1 | 1 | 1 | 32 | 13 |
 | [`SRegeltechnik`](./SRegeltechnik/) | 1 | 1 | 1 | 8 | 1 |
 | [`Saci`](./Saci/) | 1 | 1 | 1 | 86 | 11 |

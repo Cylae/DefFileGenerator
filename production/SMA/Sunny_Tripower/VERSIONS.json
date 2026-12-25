@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "SMA",
   "range": "Sunny_Tripower",
-  "updated_at": "2026-12-08T15:08:37+00:00",
+  "updated_at": "2026-12-25T13:51:26+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_SMA_Sunny_Tripower_Generic.csv": {
       "file": "WebdynSunPM/INV_SMA_Sunny_Tripower_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.5",
-      "sha256": "fd51b04dc33aa03b5fe2888a59fd7f0094b59f6964361948ce1b95b73f67b2d8",
-      "size_bytes": 116209,
+      "version": "1.0.6",
+      "sha256": "36008152e7629475e9738a4159c99a95a104b28174866d7699c36c325b0fd9cc",
+      "size_bytes": 116199,
       "register_count": 1601,
-      "updated_at": "2026-12-08T15:08:37+00:00",
+      "updated_at": "2026-12-25T13:51:26+00:00",
       "sources": [],
       "history": [
         {
@@ -76,6 +76,14 @@
           "size_bytes": 116209,
           "register_count": 1601,
           "updated_at": "2026-12-08T15:08:37+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.6",
+          "sha256": "36008152e7629475e9738a4159c99a95a104b28174866d7699c36c325b0fd9cc",
+          "size_bytes": 116199,
+          "register_count": 1601,
+          "updated_at": "2026-12-25T13:51:26+00:00",
           "sources": []
         }
       ]

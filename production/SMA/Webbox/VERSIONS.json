@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "SMA",
   "range": "Webbox",
-  "updated_at": "2026-12-08T15:08:37+00:00",
+  "updated_at": "2026-12-25T13:51:26+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_SMA_Webbox_Generic.csv": {
       "file": "WebdynSunPM/INV_SMA_Webbox_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.1",
-      "sha256": "41e3bd63f299cd56b2dd10b8c128fc3ea87f4d19d1eff57ab05ed6bdfa2650e2",
-      "size_bytes": 24342,
+      "version": "1.0.2",
+      "sha256": "a69e776b5a4473044f713b480cbe09c571985627521ec05c81fa2ed530104203",
+      "size_bytes": 24337,
       "register_count": 357,
-      "updated_at": "2026-12-08T15:08:37+00:00",
+      "updated_at": "2026-12-25T13:51:26+00:00",
       "sources": [],
       "history": [
         {
@@ -32,6 +32,14 @@
           "size_bytes": 24342,
           "register_count": 357,
           "updated_at": "2026-12-08T15:08:37+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "a69e776b5a4473044f713b480cbe09c571985627521ec05c81fa2ed530104203",
+          "size_bytes": 24337,
+          "register_count": 357,
+          "updated_at": "2026-12-25T13:51:26+00:00",
           "sources": []
         }
       ]

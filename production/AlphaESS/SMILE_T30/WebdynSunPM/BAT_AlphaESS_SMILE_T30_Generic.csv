@@ -26,7 +26,7 @@ Modbus;Battery;AlphaESS;SMILE_T30;;;;;;;
 25;3;181;I16;;Power factor of C phase(PV) Leistungsfaktor Phase C (PV);;0.01;0;;0
 26;3;182;I16;;Total Power factor(PV) Leistungsfaktor Gesamt (PV);;0.01;0;;0
 27;3;256;U16;;Battery voltage Batteriespannung;U_BAT;0.1;0;V/bit;0
-28;3;257;I16;;Battery current Batteriestrom;I_BAT;0.1;0;A/bit;0
+28;3;257;I16;;Battery current Batteriestrom;I_DC;0.1;0;A/bit;0
 29;3;258;U16;;Battery SOC Batterie-Ladezustand;SOC;0.1;0;/bit;0
 30;3;259;U16;;Battery status Batteriestatus;;1;0;;0
 31;3;260;U16;;Battery relay status Batterierelaisstatus;;1;0;;0
@@ -53,7 +53,7 @@ Modbus;Battery;AlphaESS;SMILE_T30;;;;;;;
 52;3;281;U16;;Battery capacity Batteriekapazität;;0.1;0;KWH/bit;0
 53;3;282;U16;;Battery type Batterietyp;;1;0;;0
 54;3;283;U16;;Battery SOH Batterie SOH;;0.1;0;/bit;0
-55;3;294;I16;;Battery Power Batterieleistung;P_BAT;1;0;;0
+55;3;294;I16;;Battery Power Batterieleistung;P_DC;1;0;;0
 56;3;295;U16;;Battery remaining time;;1;0;Minute/bit;0
 57;3;296;U16;;Battery Implementation Charge SOC;;1;0;%;0
 58;3;297;U16;;Battery Implementation Discharge SOC;;1;0;%;0

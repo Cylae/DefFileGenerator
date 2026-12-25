@@ -159,7 +159,7 @@ Modbus;Inverter;SMA;Generic Generic;;;;;;;
 158;3;30819;I32;;Apparent power of line conductor L3;S_AC_3;1.000000;0.000000;VA;4
 159;3;30821;U32;;Total displacement power factor of all line conductors;PF;0.010000;0.000000;;4
 160;3;30823;U32;;Excitation type of cos;;1.000000;0.000000;;4
-161;3;30843;I32;;Battery current;I_BAT;0.001000;0.000000;A;4
+161;3;30843;I32;;Battery current;I_DC;0.001000;0.000000;A;4
 162;3;30845;U32;;Current battery state of charge;SOC;1.000000;0.000000;%;4
 163;3;30847;U32;;Current battery capacity;SOH;1.000000;0.000000;%;4
 164;3;30849;I32;;Battery temperature;TEMP_BAT;1.000000;0.000000;°C;4
@@ -311,7 +311,7 @@ Modbus;Inverter;SMA;Generic Generic;;;;;;;
 310;3;31283;I32;;DC current_ inputs 1;;0.001000;0.000000;A;4
 311;3;31285;I32;;DC power_ inputs 1;;1.000000;0.000000;W;4
 312;3;31287;I32;;DC voltage_ inputs 2;U_DC;0.010000;0.000000;V;4
-313;3;31289;I32;;DC current_ inputs 2;I_DC;0.001000;0.000000;A;4
+313;3;31289;I32;;DC current_ inputs 2;;0.001000;0.000000;A;4
 314;3;31291;I32;;DC power_ inputs 2;;1.000000;0.000000;W;4
 315;3;31293;I32;;DC voltage_ inputs 3;;0.010000;0.000000;V;4
 316;3;31295;I32;;DC current_ inputs 3;;0.001000;0.000000;A;4
