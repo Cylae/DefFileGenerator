@@ -168,12 +168,23 @@ MODEL_PATTERNS: tuple[re.Pattern[str], ...] = (
 )
 
 FIRMWARE_PATTERN = re.compile(
-    r"(?:firmware|fw|protocol\s+version|version)\s*[:=\-]?\s*(V?\d+(?:\.\d+){1,3}[A-Z0-9\-]*)",
+    r"(?<![a-z0-9])(?:firmware|fw|software|sw|protocol\s+version|version)"
+    r"[\s_]*(?:rev(?:ision)?\.?|ver(?:sion)?\.?)?\s*[:=\-_]?\s*"
+    r"(V?\d+(?:\.\d+){1,3}[A-Z0-9\-_]*|R\d+[A-Z0-9.\-_]*)(?![a-z0-9])",
     re.IGNORECASE,
 )
-FILENAME_VERSION_PATTERN = re.compile(r"\b(V\d+(?:\.\d+){1,3})\b", re.IGNORECASE)
+FILENAME_VERSION_PATTERN = re.compile(
+    r"(?<![A-Za-z0-9])(V\d+(?:[._]\d+){1,3}[A-Z0-9\-]*)(?![A-Za-z0-9])",
+    re.IGNORECASE,
+)
+STANDALONE_VERSION_PATTERN = re.compile(
+    r"(?<![A-Za-z0-9])(V\d+(?:\.\d+){1,3}[A-Z0-9\-]*)(?![A-Za-z0-9])",
+    re.IGNORECASE,
+)
 HARDWARE_PATTERN = re.compile(
-    r"(?:hardware\s*(?:rev|revision|version)?|hw\s*(?:rev|version)?)\s*[:=\-]?\s*([A-Z0-9\.\-_]+)",
+    r"(?<![a-z0-9])(?:hardware[\s_]*(?:rev(?:ision)?\.?|ver(?:sion)?\.?)?|"
+    r"hw[\s_]*(?:rev(?:ision)?\.?|ver(?:sion)?\.?)?)\s*[:=\-_]?\s*"
+    r"([A-Z0-9][A-Z0-9.\-_]*)",
     re.IGNORECASE,
 )
 BAUDRATE_PATTERN = re.compile(
@@ -183,6 +194,63 @@ SLAVE_ID_PATTERN = re.compile(
     r"(?:slave\s*(?:id|addr|address)|modbus\s*id|device\s*address)\s*[:=\-]?\s*(\d{1,3})\b",
     re.IGNORECASE,
 )
+
+
+def normalize_revision_token(token: str) -> str:
+    """Normalizes hardware/firmware revision tokens for case-insensitive comparison."""
+    cleaned = re.sub(
+        r"^(?:hardware|hw|firmware|fw|software|sw|protocol\s+version|version|rev(?:ision)?|ver)\.?\s*[:=\-_]?\s*",
+        "",
+        token.strip(),
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(r"^(?:rev(?:ision)?|ver)\.?\s*[:=\-_]?\s*", "", cleaned, flags=re.IGNORECASE)
+    return re.sub(r"[\s_]+", ".", cleaned).strip(".-_ ").lower()
+
+
+def extract_revision_tokens(
+    text: str, *, allow_underscore_version: bool = False
+) -> tuple[str | None, str | None]:
+    """
+    Extracts (hardware_revision, firmware_version) tokens from text or query strings.
+    Handles patterns such as 'V1.18', 'V2.2', 'HW Rev B', 'FW R023', and 'Protocol Version: V1.02.00'.
+    """
+    if not text:
+        return None, None
+
+    hardware_revision: str | None = None
+    remaining_text = text
+    hw_match = HARDWARE_PATTERN.search(text)
+    if hw_match:
+        hardware_revision = hw_match.group(1).strip(" ._-") or None
+        remaining_text = f"{text[: hw_match.start()]} {text[hw_match.end() :]}"
+
+    firmware_version: str | None = None
+    fw_match = FIRMWARE_PATTERN.search(remaining_text)
+    if fw_match:
+        firmware_version = fw_match.group(1).strip(" ._-") or None
+    else:
+        ver_pat = (
+            FILENAME_VERSION_PATTERN if allow_underscore_version else STANDALONE_VERSION_PATTERN
+        )
+        ver_match = ver_pat.search(remaining_text)
+        if ver_match:
+            raw_ver = ver_match.group(1).strip(" ._-")
+            if allow_underscore_version and "_" in raw_ver:
+                raw_ver = raw_ver.replace("_", ".")
+            firmware_version = raw_ver or None
+
+    return hardware_revision, firmware_version
+
+
+def strip_revision_tokens(text: str) -> str:
+    """Removes extracted hardware/firmware revision phrases from a model/query string."""
+    if not text:
+        return ""
+    stripped = HARDWARE_PATTERN.sub(" ", text)
+    stripped = FIRMWARE_PATTERN.sub(" ", stripped)
+    stripped = STANDALONE_VERSION_PATTERN.sub(" ", stripped)
+    return re.sub(r"\s+", " ", stripped).strip(" -_:/")
 
 
 class DocumentMetadata(BaseModel):
@@ -292,16 +360,14 @@ def detect_source_metadata(
     signals.extend(cat_signals[:6])
 
     # 4. Firmware & hardware revision
-    firmware_version: str | None = None
-    fw_match = FIRMWARE_PATTERN.search(bounded_text) or FILENAME_VERSION_PATTERN.search(filename)
-    if fw_match:
-        firmware_version = fw_match.group(1).strip()
+    text_hw, text_fw = extract_revision_tokens(bounded_text)
+    file_hw, file_fw = extract_revision_tokens(raw_stem, allow_underscore_version=True)
+    firmware_version = text_fw or file_fw
+    if firmware_version:
         signals.append(f"firmware:{firmware_version}")
 
-    hardware_revision: str | None = None
-    hw_match = HARDWARE_PATTERN.search(bounded_text)
-    if hw_match:
-        hardware_revision = hw_match.group(1).strip()
+    hardware_revision = text_hw or file_hw
+    if hardware_revision:
         signals.append(f"hardware:{hardware_revision}")
 
     # 5. Protocol transport & SunSpec detection

@@ -5,11 +5,14 @@ canonical intermediate representation, Modbus semantic normalization,
 and target-certified definition compilation.
 """
 
+from DefFileGenerator.discovery.cache import DiscoveryCache
 from DefFileGenerator.discovery.models import (
     CanonicalEquipmentModel,
     CanonicalRegisterRecord,
+    DispositionLedger,
     DocumentCandidate,
     Endianness,
+    ExportTarget,
     FetchOutcome,
     FetchResult,
     IdentityCandidate,
@@ -17,6 +20,7 @@ from DefFileGenerator.discovery.models import (
     ProvenanceRecord,
     RegisterDataType,
     RegisterSpace,
+    RowDisposition,
     ValidationOutcome,
     ValidationStatus,
 )
@@ -24,8 +28,11 @@ from DefFileGenerator.discovery.models import (
 __all__ = [
     "CanonicalEquipmentModel",
     "CanonicalRegisterRecord",
+    "DiscoveryCache",
+    "DispositionLedger",
     "DocumentCandidate",
     "Endianness",
+    "ExportTarget",
     "FetchOutcome",
     "FetchResult",
     "IdentityCandidate",
@@ -33,6 +40,7 @@ __all__ = [
     "ProvenanceRecord",
     "RegisterDataType",
     "RegisterSpace",
+    "RowDisposition",
     "ValidationOutcome",
     "ValidationStatus",
 ]

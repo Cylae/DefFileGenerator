@@ -31,11 +31,15 @@ def discover_command(args: argparse.Namespace) -> None:
     """
     import asyncio
 
+    from DefFileGenerator.discovery.cache import DiscoveryCache
     from DefFileGenerator.discovery.document_fetcher import MAX_DOWNLOAD_BYTES
     from DefFileGenerator.discovery.models import ExportTarget
     from DefFileGenerator.discovery.orchestrator import WorkflowOrchestrator
 
-    orchestrator = WorkflowOrchestrator()
+    allow_online = bool(getattr(args, "allow_online", False))
+    cache_dir_arg = getattr(args, "cache_dir", None)
+    cache = DiscoveryCache(cache_dir_arg) if cache_dir_arg else None
+    orchestrator = WorkflowOrchestrator(allow_online=allow_online, cache=cache)
     target_enum = (
         ExportTarget.WEBDYN_SUNPM
         if getattr(args, "target", "webdyn_sunpm") != "webdyn_classic"

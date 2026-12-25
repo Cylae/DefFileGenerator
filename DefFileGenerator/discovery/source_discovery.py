@@ -73,15 +73,27 @@ class SourceDiscovery:
         self,
         api_key: str | None = None,
         search_engine_id: str | None = None,
+        allow_online: bool = False,
     ) -> None:
         self.api_key = api_key or os.environ.get("SEARCH_API_KEY")
         self.search_engine_id = search_engine_id or os.environ.get("SEARCH_ENGINE_ID")
+        self.allow_online = allow_online
 
-    async def discover(self, identity: IdentityCandidate) -> list[DocumentCandidate]:
+    async def discover(
+        self,
+        identity: IdentityCandidate,
+        *,
+        allow_online: bool | None = None,
+    ) -> list[DocumentCandidate]:
         """
         Discovers candidate manuals for the resolved equipment identity.
+        Online discovery is disabled by default unless allow_online=True.
         Ranks authoritative manufacturer links highest (Rank 1).
         """
+        effective_online = self.allow_online if allow_online is None else allow_online
+        if not effective_online:
+            return []
+
         candidates: list[DocumentCandidate] = []
         mfg = identity.manufacturer
 
