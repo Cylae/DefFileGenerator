@@ -264,6 +264,23 @@ def map_and_clean(
         if not buffer:
             continue
 
+        # When sunssf / scale-factor linking is present, extend lookahead so late
+        # sunssf rows (e.g. row >= 50) are indexed with address_offset before yielding.
+        has_sf_context = any(
+            "scale_factor_ref" in r
+            or "is_scale_factor" in r
+            or "sunssf_symbol" in r
+            or str(r.get("Type") or r.get("type") or "").strip().casefold() == "sunssf"
+            or any(str(k).strip().casefold() in {"sf", "scalefactor", "scale factor"} for k in r)
+            for r in buffer
+        )
+        if has_sf_context:
+            try:
+                for _ in range(2048):
+                    buffer.append(next(iterator))
+            except StopIteration:
+                pass
+
         meta_key_set = set(_PASSTHROUGH_META_KEYS)
         all_keys = list(
             dict.fromkeys(
@@ -500,7 +517,15 @@ def map_and_clean(
         for target in detection_order:
             if target in col_map:
                 continue
-            if target in {"RegisterType", "Action", "Tag", "ScaleFactor"}:
+            if target in {
+                "RegisterType",
+                "Action",
+                "Tag",
+                "ScaleFactor",
+                "StartBit",
+                "HighByte",
+                "LowByte",
+            }:
                 continue
             patterns = COLUMN_MAPPING.get(target, [target.lower()])
             best_source = None
@@ -792,6 +817,10 @@ def map_and_clean(
                         new_row["scale_factor_address"] = sunssf_registry[sf_sym.casefold()][
                             "address"
                         ]
+                    elif address_offset and new_row.get("scale_factor_address") not in (None, ""):
+                        new_row["scale_factor_address"] = Generator.apply_address_offset(
+                            str(new_row["scale_factor_address"]), address_offset
+                        )
                     if str(new_row.get("ScaleFactor") or "").strip() == sf_sym:
                         new_row["ScaleFactor"] = "0"
 

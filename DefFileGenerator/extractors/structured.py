@@ -50,6 +50,8 @@ def _json_register(item: Any, fc: str | None) -> dict[str, Any]:
         raise ExtractionError("Expected a JSON register object.")
     canonical: dict[str, Any] = {}
     for key, value in item.items():
+        if not isinstance(key, str):
+            raise ExtractionError(f"Expected string register field key, got {type(key).__name__}.")
         field = _JSON_FIELDS.get(key.strip().casefold())
         if not field:
             continue

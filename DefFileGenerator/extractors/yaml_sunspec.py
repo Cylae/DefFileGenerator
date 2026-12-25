@@ -60,6 +60,33 @@ _SUNSPEC_TYPE_TO_WEBDYN: dict[str, str] = {
 }
 
 
+def _parse_strict_int(value: Any, label: str) -> int:
+    """Parse an integer while strictly rejecting booleans, non-integral floats, and invalid text."""
+    if isinstance(value, bool):
+        raise ExtractionError(f"Boolean is not valid for {label}.")
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float):
+        if not value.is_integer():
+            raise ExtractionError(f"Non-integer float {value!r} is not valid for {label}.")
+        return int(value)
+    if isinstance(value, str):
+        cleaned = value.strip()
+        if not cleaned:
+            raise ExtractionError(f"Empty value is not valid for {label}.")
+        try:
+            return int(cleaned, 0)
+        except ValueError as exc:
+            raise ExtractionError(f"Invalid integer for {label}: {value!r}") from exc
+    raise ExtractionError(f"Invalid integer type for {label}: {type(value).__name__}")
+
+
+def _require_string_keys(mapping: dict[Any, Any], context: str) -> None:
+    for key in mapping:
+        if not isinstance(key, str):
+            raise ExtractionError(f"Expected string keys in {context}, got {type(key).__name__}.")
+
+
 def is_sunspec_model_payload(data: Any) -> bool:
     """Return True when *data* matches the official SunSpec model_<id>.json schema."""
     if not isinstance(data, dict):
@@ -89,6 +116,7 @@ def _parse_sunspec_symbols(
     for sym in raw_symbols:
         if not isinstance(sym, dict):
             continue
+        _require_string_keys(sym, "SunSpec symbol")
         sym_name = str(sym.get("name") or sym.get("label") or "").strip()
         sym_val = sym.get("value")
         if not sym_name or sym_val is None or isinstance(sym_val, bool):
@@ -130,23 +158,13 @@ def extract_sunspec_model_dict(
     """Extract ordered register rows from an official SunSpec model_<id>.json dictionary."""
     if not is_sunspec_model_payload(data):
         raise ExtractionError("Invalid SunSpec model JSON structure.")
+    _require_string_keys(data, "SunSpec model")
 
     raw_model_id = data.get("id", 0)
-    if isinstance(raw_model_id, bool) or not isinstance(raw_model_id, int):
-        try:
-            model_id = int(str(raw_model_id))
-        except (ValueError, TypeError) as exc:
-            raise ExtractionError(f"Invalid SunSpec model id: {raw_model_id!r}") from exc
-    else:
-        model_id = raw_model_id
+    model_id = _parse_strict_int(raw_model_id, "SunSpec model id")
 
     raw_base = data.get("base_address", default_base_address)
-    if isinstance(raw_base, bool):
-        raise ExtractionError("Invalid SunSpec base_address.")
-    try:
-        base_address = int(raw_base)
-    except (ValueError, TypeError) as exc:
-        raise ExtractionError(f"Invalid SunSpec base_address: {raw_base!r}") from exc
+    base_address = _parse_strict_int(raw_base, "SunSpec base_address")
 
     rows: list[dict[str, Any]] = []
     sunssf_addresses: dict[str, str] = {}
@@ -160,6 +178,7 @@ def extract_sunspec_model_dict(
         group_name: str = "",
     ) -> None:
         nonlocal cursor
+        _require_string_keys(group, "SunSpec group")
         points = group.get("points") or []
         if not isinstance(points, list):
             raise ExtractionError("SunSpec group 'points' must be a list.")
@@ -167,6 +186,7 @@ def extract_sunspec_model_dict(
         for pt in points:
             if not isinstance(pt, dict):
                 raise ExtractionError("Expected a SunSpec point object.")
+            _require_string_keys(pt, "SunSpec point")
             pt_name = str(pt.get("name") or "").strip()
             if not pt_name:
                 raise ExtractionError("SunSpec point is missing required 'name'.")
@@ -177,21 +197,16 @@ def extract_sunspec_model_dict(
             if raw_size is None:
                 size = _SUNSPEC_DEFAULT_SIZES.get(type_low, 1)
             else:
-                if isinstance(raw_size, bool):
-                    raise ExtractionError(f"Invalid size for SunSpec point {pt_name!r}.")
-                try:
-                    size = int(raw_size)
-                except (ValueError, TypeError) as exc:
-                    raise ExtractionError(
-                        f"Invalid size for SunSpec point {pt_name!r}: {raw_size!r}"
-                    ) from exc
+                size = _parse_strict_int(raw_size, f"SunSpec point {pt_name!r} size")
             if size <= 0 or size > 4096:
                 raise ExtractionError(f"Out-of-range size {size} for SunSpec point {pt_name!r}.")
 
             if "address" in pt and pt["address"] is not None:
-                addr_val = int(pt["address"])
+                addr_val = _parse_strict_int(pt["address"], f"SunSpec point {pt_name!r} address")
             elif "offset" in pt and pt["offset"] is not None:
-                addr_val = base_address + int(pt["offset"])
+                addr_val = base_address + _parse_strict_int(
+                    pt["offset"], f"SunSpec point {pt_name!r} offset"
+                )
             else:
                 addr_val = cursor
             cursor = addr_val + size
@@ -243,10 +258,12 @@ def extract_sunspec_model_dict(
                 sunssf_addresses[symbol.casefold()] = str(addr_val)
 
             sf_val = pt.get("sf")
-            if isinstance(sf_val, str) and sf_val.strip():
-                row["scale_factor_ref"] = sf_val.strip()
-            elif isinstance(sf_val, (int, float)) and not isinstance(sf_val, bool):
-                row["ScaleFactor"] = str(sf_val)
+            if isinstance(sf_val, str):
+                if sf_val.strip():
+                    row["scale_factor_ref"] = sf_val.strip()
+            elif sf_val is not None:
+                sf_int = _parse_strict_int(sf_val, f"SunSpec point {pt_name!r} sf")
+                row["ScaleFactor"] = str(sf_int)
 
             bit_allocs, enum_vals = _parse_sunspec_symbols(pt.get("symbols"), raw_type)
             if bit_allocs:
@@ -345,6 +362,7 @@ def _extract_structured_mapping_rows(data: Any) -> Iterator[Iterator[dict[str, A
         ("discrete_inputs", "2"),
     ]
     if isinstance(data, dict):
+        _require_string_keys(data, "YAML root mapping")
         flat_list: Any = None
         for candidate_key in ("registers", "points", "items", "modbus"):
             if data.get(candidate_key):

@@ -249,13 +249,13 @@ class PytesseractOCRBackend:
 
 
 _REGISTRY_LOCK = threading.RLock()
-_OCR_REGISTRY: dict[str, OCRBackend | Callable[[], OCRBackend]] = {}
+_OCR_REGISTRY: dict[str, OCRBackend | type[Any] | Callable[[], OCRBackend]] = {}
 _OCR_ORDER: list[str] = []
 
 
 def register_ocr_backend(
     name: str,
-    backend: OCRBackend | Callable[[], OCRBackend],
+    backend: OCRBackend | type[Any] | Callable[[], OCRBackend],
     *,
     prepend: bool = True,
 ) -> None:
@@ -297,11 +297,14 @@ def get_ocr_backend(name: str | None = None) -> OCRBackend | None:
     for _key, entry in entries:
         if entry is None:
             continue
-        backend: OCRBackend = (
-            entry() if callable(entry) and not isinstance(entry, OCRBackend) else entry
-        )
         try:
-            if backend.is_available():
+            if isinstance(entry, type):
+                backend = entry()
+            elif callable(entry) and not isinstance(entry, OCRBackend):
+                backend = entry()
+            else:
+                backend = entry
+            if isinstance(backend, OCRBackend) and backend.is_available():
                 return backend
         except Exception as exc:
             logger.debug("OCR backend availability check failed: %s", exc)

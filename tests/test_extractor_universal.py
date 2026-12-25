@@ -27,9 +27,11 @@ from DefFileGenerator.extractor import (
     OCRTableResult,
     PytesseractOCRBackend,
     RapidOCRBackend,
+    get_ocr_backend,
     register_ocr_backend,
     unregister_ocr_backend,
 )
+from DefFileGenerator.extractors.yaml_sunspec import extract_sunspec_model_dict
 
 
 def _build_pdf_with_tables_and_text(pages: list[dict[str, Any]]) -> bytes:
@@ -333,15 +335,85 @@ def test_html_colspan_rowspan_caption_headings_and_safety(tmp_path: Path) -> Non
 
 
 def test_html_bounds_hostile_colspan(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    html_path = tmp_path / "huge_span.html"
-    html_path.write_text(
+    # 1. Hostile colspan / rowspan exceeding _MAX_COLSPAN (64) / _MAX_ROWSPAN (256)
+    html_colspan = tmp_path / "huge_colspan.html"
+    html_colspan.write_text(
         "<table><tr><th>Address</th><th>Name</th></tr>"
         '<tr><td colspan="1000">1</td><td>Explode</td></tr></table>',
         encoding="utf-8",
     )
+    with pytest.raises(ExtractionError, match="exceeds maximum allowed span"):
+        list(Extractor().extract_file(html_colspan))
+
+    html_rowspan = tmp_path / "huge_rowspan.html"
+    html_rowspan.write_text(
+        "<table><tr><th>Address</th><th>Name</th></tr>"
+        '<tr><td rowspan="300">1</td><td>Explode</td></tr></table>',
+        encoding="utf-8",
+    )
+    with pytest.raises(ExtractionError, match="exceeds maximum allowed span"):
+        list(Extractor().extract_file(html_rowspan))
+
+    # 2. Many valid small cells exceeding MAX_EXCEL_SHEET_CELLS
+    rows_html = "".join(
+        f"<tr><td>{40000 + i}</td><td>Reg {i}</td><td>U16</td></tr>" for i in range(25)
+    )
+    html_cells = tmp_path / "many_cells.html"
+    html_cells.write_text(
+        f"<table><tr><th>Address</th><th>Name</th><th>Type</th></tr>{rows_html}</table>",
+        encoding="utf-8",
+    )
     monkeypatch.setattr("DefFileGenerator.extractors.html.MAX_EXCEL_SHEET_CELLS", 50)
     with pytest.raises(ExtractionError, match="maximum cell limit"):
-        list(Extractor().extract_file(html_path))
+        list(Extractor().extract_file(html_cells))
+
+
+def test_html_nested_table_isolation_preserves_outer_rows_and_cells(tmp_path: Path) -> None:
+    html_path = tmp_path / "nested.html"
+    html_path.write_text(
+        """<html><body>
+  <table>
+    <caption>Holding Registers</caption>
+    <tr><th>Address</th><th>Name</th><th>Type</th></tr>
+    <tr><td>40001</td><td>Before Nested</td><td>U16</td></tr>
+    <tr>
+      <td>40002</td>
+      <td>
+        Inline
+        <table><tr><td>Wrapper</td><td>Note</td></tr></table>
+        Value
+      </td>
+      <td>U16</td>
+    </tr>
+    <tr>
+      <td>40003</td>
+      <td>
+        Outer Cell
+        <table>
+          <caption>Input Registers</caption>
+          <tr><th>Address</th><th>Name</th><th>Type</th></tr>
+          <tr><td>30001</td><td>Inner A</td><td>U16</td></tr>
+          <tr><td>30002</td><td>Inner B</td><td>U16</td></tr>
+        </table>
+      </td>
+      <td>U16</td>
+    </tr>
+    <tr><td>40004</td><td>After Nested</td><td>U16</td></tr>
+  </table>
+</body></html>
+""",
+        encoding="utf-8",
+    )
+
+    mapped = list(Extractor().map_and_clean(Extractor().extract_file(html_path)))
+    assert [(r["Address"], r["RegisterType"], r["Name"]) for r in mapped] == [
+        ("30001", "Input Register", "Inner A"),
+        ("30002", "Input Register", "Inner B"),
+        ("40001", "Holding Register", "Before Nested"),
+        ("40002", "Holding Register", "Inline Wrapper Note Value"),
+        ("40003", "Holding Register", "Outer Cell"),
+        ("40004", "Holding Register", "After Nested"),
+    ]
 
 
 # ---------------------------------------------------------------------------
@@ -588,6 +660,102 @@ def test_sunspec_model_json_groups_sunssf_bitfields_and_enums(tmp_path: Path) ->
     assert mapped[7]["scale_factor_address"] == "40073"
 
 
+def test_structured_rejects_non_string_keys_and_sunspec_hostile_scalar_types(
+    tmp_path: Path,
+) -> None:
+    # 1. Hostile non-string keys in YAML root mapping and nested register dicts
+    for idx, yaml_text in enumerate(
+        [
+            "123:\n  - address: 100\n    name: Bad\n",
+            "true:\n  - address: 100\n    name: Bad\n",
+            "holding_registers:\n  - 123: 100\n    name: Bad\n",
+            "holding_registers:\n  - true: 100\n    name: Bad\n",
+            "registers:\n  - 99: 100\n    name: Bad\n",
+        ]
+    ):
+        yml_path = tmp_path / f"non_str_key_{idx}.yaml"
+        yml_path.write_text(yaml_text, encoding="utf-8")
+        with pytest.raises(ExtractionError, match="string"):
+            list(Extractor().extract_file(yml_path))
+
+    # Hostile non-string keys in SunSpec model, group, point, and symbol dicts
+    for bad_sunspec in (
+        {123: "bad", "id": 101, "group": {"points": []}},
+        {"id": 101, "group": {True: "bad", "points": []}},
+        {"id": 101, "group": {"points": [{123: "bad", "name": "A", "type": "uint16"}]}},
+        {
+            "id": 101,
+            "group": {
+                "points": [
+                    {
+                        "name": "St",
+                        "type": "enum16",
+                        "symbols": [{123: "bad", "name": "OFF", "value": 1}],
+                    }
+                ]
+            },
+        },
+    ):
+        with pytest.raises(ExtractionError, match="string"):
+            extract_sunspec_model_dict(bad_sunspec)
+
+    # 2. Hostile boolean, non-integral float, and invalid string values for
+    #    id, base_address, size, address, offset, and sf in SunSpec models
+    def _base_model() -> dict[str, Any]:
+        return {
+            "id": 101,
+            "base_address": 40000,
+            "group": {
+                "name": "inverter",
+                "points": [
+                    {"name": "A", "type": "uint16", "size": 1},
+                ],
+            },
+        }
+
+    # id: bool / float / invalid str
+    for bad_id in (True, False, 101.5, float("nan"), "not_an_int", ""):
+        payload = _base_model()
+        payload["id"] = bad_id
+        with pytest.raises(ExtractionError):
+            extract_sunspec_model_dict(payload)
+
+    # base_address: bool / float / invalid str
+    for bad_base in (True, 40000.25, float("inf"), "bad_base", ""):
+        payload = _base_model()
+        payload["base_address"] = bad_base
+        with pytest.raises(ExtractionError):
+            extract_sunspec_model_dict(payload)
+
+    # size: bool / float / invalid str
+    for bad_size in (True, 1.5, "two", ""):
+        payload = _base_model()
+        payload["group"]["points"][0]["size"] = bad_size
+        with pytest.raises(ExtractionError):
+            extract_sunspec_model_dict(payload)
+
+    # address: bool / float / invalid str
+    for bad_addr in (False, 40001.5, "NaN", ""):
+        payload = _base_model()
+        payload["group"]["points"][0]["address"] = bad_addr
+        with pytest.raises(ExtractionError):
+            extract_sunspec_model_dict(payload)
+
+    # offset: bool / float / invalid str
+    for bad_off in (True, 2.5, "xyz", ""):
+        payload = _base_model()
+        payload["group"]["points"][0]["offset"] = bad_off
+        with pytest.raises(ExtractionError):
+            extract_sunspec_model_dict(payload)
+
+    # sf: bool / non-integral float / NaN / non-scalar
+    for bad_sf in (True, False, 1.5, float("nan"), ["A_SF"]):
+        payload = _base_model()
+        payload["group"]["points"][0]["sf"] = bad_sf
+        with pytest.raises(ExtractionError):
+            extract_sunspec_model_dict(payload)
+
+
 # ---------------------------------------------------------------------------
 # 6. Table Intelligence: PDF Stitching, Merged/Footnote Excel, Bitfields, sunssf
 # ---------------------------------------------------------------------------
@@ -722,6 +890,51 @@ def test_dynamic_sunssf_linking_in_tabular_input() -> None:
         list(Extractor().map_and_clean([[{"Address": "1", "Name": "Bad", "ScaleFactor": "oops"}]]))
 
 
+def test_stage4_fuzzy_does_not_misclassify_offset_as_startbit() -> None:
+    table = [
+        {
+            "Address": "8192",
+            "Name": "Line voltage Uab",
+            "Type": "F32",
+            "Offset": "0",
+            "offset": "0",
+            "Factor": "0.1",
+            "Unit": "V",
+        }
+    ]
+    mapped = list(Extractor().map_and_clean([table]))
+    assert len(mapped) == 1
+    assert mapped[0]["Address"] == "8192"
+    assert mapped[0]["Type"] == "F32"
+
+
+def test_late_sunssf_beyond_initial_lookahead_with_address_offset() -> None:
+    # Build > 60 rows before the sunssf register so lookahead extension beyond
+    # the initial 50-row buffer is required, and apply a non-zero address_offset.
+    table: list[dict[str, Any]] = [
+        {
+            "Address": str(40000 + idx),
+            "Name": f"Metric_{idx}",
+            "Type": "U16",
+            "SF": "LATE_SF" if idx in (0, 62) else "",
+            "Unit": "W",
+        }
+        for idx in range(65)
+    ]
+    table.append({"Address": "40099", "Name": "LATE_SF", "Type": "sunssf", "SF": ""})
+
+    mapped = list(Extractor().map_and_clean([table], address_offset=100))
+    assert len(mapped) == 66
+    assert mapped[0]["Address"] == "40100"
+    assert mapped[0]["scale_factor_ref"] == "LATE_SF"
+    assert mapped[0]["scale_factor_address"] == "40199"
+    assert mapped[62]["Address"] == "40162"
+    assert mapped[62]["scale_factor_ref"] == "LATE_SF"
+    assert mapped[62]["scale_factor_address"] == "40199"
+    assert mapped[65]["Address"] == "40199"
+    assert mapped[65]["is_scale_factor"] is True
+
+
 # ---------------------------------------------------------------------------
 # 7. OCR Adapter & Scanned PDF Gate
 # ---------------------------------------------------------------------------
@@ -783,3 +996,46 @@ def test_scanned_pdf_emits_error_code_when_ocr_disabled_and_marks_rows_with_mock
         assert cleaned[0]["disposition"] == "REVIEW_REQUIRED"
     finally:
         unregister_ocr_backend("mock_ocr")
+
+
+def test_register_ocr_backend_accepts_class_and_instantiates(tmp_path: Path) -> None:
+    class _CustomClassOCRBackend:
+        name = "custom_class_ocr"
+
+        def __init__(self) -> None:
+            self.initialized = True
+
+        def is_available(self) -> bool:
+            return self.initialized
+
+        def extract_ocr_tables(
+            self, pdf_bytes: bytes, pages: Sequence[int] | None = None
+        ) -> list[OCRTableResult]:
+            assert pdf_bytes.startswith(b"%PDF")
+            assert pages == [1]
+            return [
+                OCRTableResult(
+                    page_number=1,
+                    headers=["Address", "Name", "Type", "Unit"],
+                    rows=[["40010", "Frequency", "U16", "Hz"]],
+                    confidence=0.90,
+                )
+            ]
+
+    register_ocr_backend("custom_class_ocr", _CustomClassOCRBackend)
+    try:
+        resolved = get_ocr_backend("custom_class_ocr")
+        assert isinstance(resolved, _CustomClassOCRBackend)
+        assert resolved.initialized is True
+
+        scanned_pdf = tmp_path / "scanned_cls.pdf"
+        scanned_pdf.write_bytes(_build_scanned_empty_pdf())
+        ext = Extractor()
+        cleaned = list(ext.map_and_clean(ext.extract_file(scanned_pdf, enable_ocr=True)))
+        assert len(cleaned) == 1
+        assert cleaned[0]["Address"] == "40010"
+        assert cleaned[0]["Name"] == "Frequency"
+        assert cleaned[0]["is_ocr"] is True
+        assert cleaned[0]["disposition"] == "REVIEW_REQUIRED"
+    finally:
+        unregister_ocr_backend("custom_class_ocr")

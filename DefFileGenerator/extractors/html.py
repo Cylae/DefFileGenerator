@@ -27,7 +27,8 @@ from .security import (
     _read_document_data,
 )
 
-_MAX_SPAN = 1024
+_MAX_COLSPAN = 64
+_MAX_ROWSPAN = 256
 _HEADING_TAGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 _VOID_TAGS = frozenset(
     {
@@ -50,7 +51,7 @@ _VOID_TAGS = frozenset(
 _BLOCK_TEXT_TAGS = frozenset({"p", "li", "small", "footer", "figcaption"})
 
 
-def _parse_span(raw_val: str | None) -> int:
+def _parse_span(raw_val: str | None, *, max_allowed: int, kind: str) -> int:
     if not raw_val:
         return 1
     try:
@@ -59,7 +60,11 @@ def _parse_span(raw_val: str | None) -> int:
         return 1
     if val <= 0:
         return 1
-    return min(val, _MAX_SPAN)
+    if val > max_allowed:
+        raise ExtractionError(
+            f"HTML cell {kind}={val} exceeds maximum allowed span of {max_allowed}."
+        )
+    return val
 
 
 class _TableDOMParser(HTMLParser):
@@ -74,11 +79,8 @@ class _TableDOMParser(HTMLParser):
         self._heading_buf: list[str] | None = None
         self._note_buf: list[str] | None = None
 
-        # Stack of active tables for nested-table isolation.
+        # Stack of isolated per-table frames so nested <table> never clobbers outer rows/cells.
         self._table_stack: list[dict[str, Any]] = []
-        self._caption_buf: list[str] | None = None
-        self._current_row: list[dict[str, Any]] | None = None
-        self._current_cell: dict[str, Any] | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         tag_low = tag.lower()
@@ -98,11 +100,14 @@ class _TableDOMParser(HTMLParser):
             self._table_stack.append(
                 {
                     "caption": "",
+                    "caption_buf": None,
                     "rows": [],
                     "tfoot_lines": [],
                     "in_tfoot": False,
                     "in_thead": False,
                     "thead_rows": 0,
+                    "current_row": None,
+                    "current_cell": None,
                 }
             )
             return
@@ -116,28 +121,32 @@ class _TableDOMParser(HTMLParser):
 
         top_tbl = self._table_stack[-1]
         if tag_low == "caption":
-            self._caption_buf = []
+            top_tbl["caption_buf"] = []
         elif tag_low == "thead":
             top_tbl["in_thead"] = True
         elif tag_low == "tfoot":
             top_tbl["in_tfoot"] = True
         elif tag_low == "tr":
-            self._current_row = []
+            top_tbl["current_row"] = []
         elif tag_low in {"th", "td"}:
-            if self._current_row is None:
-                self._current_row = []
-            self._current_cell = {
+            if top_tbl["current_row"] is None:
+                top_tbl["current_row"] = []
+            top_tbl["current_cell"] = {
                 "tag": tag_low,
                 "is_thead": bool(top_tbl["in_thead"] or tag_low == "th"),
                 "is_tfoot": bool(top_tbl["in_tfoot"]),
-                "colspan": _parse_span(attr_map.get("colspan")),
-                "rowspan": _parse_span(attr_map.get("rowspan")),
+                "colspan": _parse_span(
+                    attr_map.get("colspan"), max_allowed=_MAX_COLSPAN, kind="colspan"
+                ),
+                "rowspan": _parse_span(
+                    attr_map.get("rowspan"), max_allowed=_MAX_ROWSPAN, kind="rowspan"
+                ),
                 "parts": [],
             }
-        elif tag_low == "br" and self._current_cell is not None:
-            self._current_cell["parts"].append(" ")
-        elif tag_low == "sup" and self._current_cell is not None:
-            self._current_cell["parts"].append("[")
+        elif tag_low == "br" and top_tbl["current_cell"] is not None:
+            top_tbl["current_cell"]["parts"].append(" ")
+        elif tag_low == "sup" and top_tbl["current_cell"] is not None:
+            top_tbl["current_cell"]["parts"].append("[")
 
     def handle_endtag(self, tag: str) -> None:
         tag_low = tag.lower()
@@ -166,46 +175,63 @@ class _TableDOMParser(HTMLParser):
             return
 
         top_tbl = self._table_stack[-1]
-        if tag_low == "sup" and self._current_cell is not None:
-            self._current_cell["parts"].append("]")
-        elif tag_low == "caption" and self._caption_buf is not None:
-            top_tbl["caption"] = " ".join("".join(self._caption_buf).split())
-            self._caption_buf = None
+        if tag_low == "sup" and top_tbl["current_cell"] is not None:
+            top_tbl["current_cell"]["parts"].append("]")
+        elif tag_low == "caption" and top_tbl["caption_buf"] is not None:
+            top_tbl["caption"] = " ".join("".join(top_tbl["caption_buf"]).split())
+            top_tbl["caption_buf"] = None
         elif tag_low == "thead":
             top_tbl["in_thead"] = False
         elif tag_low == "tfoot":
             top_tbl["in_tfoot"] = False
-        elif tag_low in {"th", "td"} and self._current_cell is not None:
-            cell = self._current_cell
+        elif tag_low in {"th", "td"} and top_tbl["current_cell"] is not None:
+            cell = top_tbl["current_cell"]
             text = re.sub(r"\s+", " ", "".join(cell["parts"])).strip()
             cell["text"] = text
             if cell["is_tfoot"] and text:
                 top_tbl["tfoot_lines"].append(text)
                 self.note_lines.append(text)
-            if self._current_row is not None and not cell["is_tfoot"]:
-                self._current_row.append(cell)
-            self._current_cell = None
-        elif tag_low == "tr" and self._current_row is not None:
-            if self._current_row:
+            if top_tbl["current_row"] is not None and not cell["is_tfoot"]:
+                top_tbl["current_row"].append(cell)
+            top_tbl["current_cell"] = None
+        elif tag_low == "tr" and top_tbl["current_row"] is not None:
+            if top_tbl["current_row"]:
                 if top_tbl["in_thead"]:
                     top_tbl["thead_rows"] += 1
-                top_tbl["rows"].append(self._current_row)
-            self._current_row = None
+                top_tbl["rows"].append(top_tbl["current_row"])
+            top_tbl["current_row"] = None
         elif tag_low == "table":
             completed = self._table_stack.pop()
             if not self._table_stack:
                 self.events.append(("table", completed))
+            else:
+                parent_tbl = self._table_stack[-1]
+                if len(completed["rows"]) >= 2:
+                    self.events.append(("table", completed))
+                elif parent_tbl["current_cell"] is not None:
+                    nested_txt = " ".join(
+                        str(c.get("text") or "").strip()
+                        for r in completed["rows"]
+                        for c in r
+                        if str(c.get("text") or "").strip()
+                    )
+                    if nested_txt:
+                        parent_tbl["current_cell"]["parts"].append(f" {nested_txt} ")
 
     def handle_data(self, data: str) -> None:
         if self._ignore_depth > 0:
             return
         if self._heading_buf is not None:
             self._heading_buf.append(data)
-        elif self._caption_buf is not None:
-            self._caption_buf.append(data)
-        elif self._current_cell is not None:
-            self._current_cell["parts"].append(data)
-        elif self._note_buf is not None:
+            return
+        if self._table_stack:
+            top_tbl = self._table_stack[-1]
+            if top_tbl["caption_buf"] is not None:
+                top_tbl["caption_buf"].append(data)
+            elif top_tbl["current_cell"] is not None:
+                top_tbl["current_cell"]["parts"].append(data)
+            return
+        if self._note_buf is not None:
             self._note_buf.append(data)
 
 
