@@ -1,0 +1,785 @@
+{
+  "valid_prefixes": [
+    "INV",
+    "MET",
+    "SEN",
+    "BAT",
+    "COM",
+    "OTH"
+  ],
+  "legacy_range_prefix": "Legacy_",
+  "prefix_priority": {
+    "INV": 6,
+    "BAT": 5,
+    "MET": 4,
+    "SEN": 3,
+    "COM": 2,
+    "OTH": 1
+  },
+  "prefix_to_category": {
+    "INV": "Inverter",
+    "MET": "Meter",
+    "SEN": "Sensor",
+    "BAT": "Battery",
+    "COM": "Logger",
+    "OTH": "Other"
+  },
+  "category_to_prefix": {
+    "inverter": "INV",
+    "meter": "MET",
+    "sensor": "SEN",
+    "battery": "BAT",
+    "logger": "COM"
+  },
+  "manufacturer_aliases": {
+    "foxess": "FoxESS",
+    "fox_ess": "FoxESS",
+    "fox ess": "FoxESS",
+    "goodwe": "GoodWe",
+    "goodwee": "GoodWe",
+    "carlo": "CarloGavazzi",
+    "carlogavazzi": "CarloGavazzi",
+    "carlo_gavazzi": "CarloGavazzi",
+    "carlo gavazzi": "CarloGavazzi",
+    "marsenergy": "MarsRenewable",
+    "mars_energy": "MarsRenewable",
+    "marsrenewable": "MarsRenewable",
+    "mars_renewable": "MarsRenewable",
+    "mars renewable": "MarsRenewable",
+    "schneider": "Schneider",
+    "schneider_electric": "Schneider",
+    "sma": "SMA",
+    "abb": "ABB",
+    "powerone": "ABB",
+    "power-one": "ABB",
+    "huawei": "Huawei",
+    "huwai": "Huawei",
+    "solplanet": "Solplanet",
+    "sungrow": "Sungrow",
+    "growatt": "Growatt",
+    "fronius": "Fronius",
+    "solaredge": "SolarEdge",
+    "socomec": "Socomec",
+    "chint": "Chint",
+    "chint power": "Chint",
+    "dyness": "Dyness",
+    "dyness battery": "Dyness",
+    "dyness_battery": "Dyness",
+    "x7": "X7",
+    "kaco": "Kaco",
+    "ingeteam": "Ingeteam",
+    "delta": "Delta",
+    "deltaohm": "DeltaOhm",
+    "solis": "Solis",
+    "ginlong_solis": "Solis",
+    "saj": "SAJ",
+    "janitza": "Janitza",
+    "legrand": "Legrand",
+    "cyberpower": "CyberPower",
+    "acrel": "Acrel",
+    "victron": "Victron",
+    "deye": "Deye",
+    "deye inverter": "Deye",
+    "kehua": "Kehua",
+    "sofarsolar": "SofarSolar",
+    "solax": "SolaX",
+    "solax_x1_x3_generic": "SolaX",
+    "a_eberle": "AEberle",
+    "aeberle": "AEberle",
+    "ecs_optec": "EcsOptec",
+    "ecsoptec": "EcsOptec",
+    "meier_nt": "MeierNT",
+    "meiernt": "MeierNT",
+    "kostal": "Kostal",
+    "webdyn": "Webdyn",
+    "alrosolar": "AlroSolar",
+    "alro solar": "AlroSolar",
+    "hoymiles": "Hoymiles",
+    "hyxi": "Hyxi",
+    "hyxipower": "Hyxi",
+    "kippzonen": "KippZonen",
+    "kipp_zonen": "KippZonen",
+    "slenergy": "SLEnergy",
+    "answerdrives": "AnswerDrives",
+    "chauvinarnoux": "ChauvinArnoux",
+    "chauvin-arnoux": "ChauvinArnoux",
+    "cefem": "Cefem"
+  },
+  "unknown_manufacturer_tokens": [
+    "unknown",
+    "generic",
+    "manufacturer",
+    "vendor",
+    "5",
+    "k",
+    "map",
+    "power"
+  ],
+  "filename_prefix_overrides": [
+    {
+      "prefixes": [
+        "marslocalcontroller",
+        "marsrenewable",
+        "marsenergy"
+      ],
+      "manufacturer": "MarsRenewable"
+    },
+    {
+      "prefixes": [
+        "foxess_",
+        "fox_ess_"
+      ],
+      "manufacturer": "FoxESS"
+    }
+  ],
+  "direct_manufacturer_ranges": {
+    "X7": "X7_BESS",
+    "Dyness": "DH_Series"
+  },
+  "extra_manufacturer_prefixes": [
+    "FOXESS",
+    "FOX",
+    "DYNESS",
+    "X7",
+    "MARS",
+    "MARSRENEWABLE"
+  ],
+  "foxess_range_rules": [
+    {
+      "any_of": [
+        "P3_H3_SMART_COMMON"
+      ],
+      "all_of": [
+        "P3",
+        "H3",
+        "SMART"
+      ],
+      "range": "P3_H3_Smart_Common"
+    },
+    {
+      "any_of": [
+        "P3_H3_PRO",
+        "P3_H3PRO",
+        "P3H3"
+      ],
+      "range": "P3_H3_Pro"
+    },
+    {
+      "any_of": [
+        "H3_PRO",
+        "H3PRO"
+      ],
+      "range": "H3_Pro"
+    },
+    {
+      "any_of": [
+        "P3_PRO",
+        "P3PRO"
+      ],
+      "range": "P3_Pro"
+    },
+    {
+      "any_of": [
+        "BATTERY_HV",
+        "ECS_EP",
+        "MIRA"
+      ],
+      "range": "Battery_HV_ECS_EP_Mira"
+    },
+    {
+      "any_of": [
+        "METER_CT"
+      ],
+      "range": "Meter_CT"
+    },
+    {
+      "any_of": [
+        "SENSOR_ENV"
+      ],
+      "range": "Sensor_Environment"
+    },
+    {
+      "any_of": [
+        "H1_G1",
+        "AC1",
+        "AIO_H1",
+        "AIO-H1"
+      ],
+      "range": "H1_G1_AC1"
+    },
+    {
+      "any_of": [
+        "H1_G2",
+        "H1G2",
+        "H1_P1"
+      ],
+      "range": "H1_G2_P1"
+    },
+    {
+      "any_of": [
+        "H1_US",
+        "H1US"
+      ],
+      "range": "H1_US"
+    },
+    {
+      "any_of": [
+        "H3_SMART",
+        "H3SMART"
+      ],
+      "range": "H3_Smart"
+    },
+    {
+      "any_of": [
+        "P3_SMART",
+        "P3SMART"
+      ],
+      "regex": "(?:^|_)P3(?:_GENERIC)?$",
+      "range": "P3"
+    },
+    {
+      "any_of": [
+        "H3_AC3",
+        "AIO_H3",
+        "AIO-H3"
+      ],
+      "regex": "(?:^|_)H3(?:_GENERIC)?$",
+      "range": "H3"
+    },
+    {
+      "any_of": [
+        "KH_SERIES"
+      ],
+      "startswith": "KH",
+      "range": "KH_Series"
+    },
+    {
+      "any_of": [
+        "R_V_H3PLUS",
+        "RV_H3PLUS",
+        "H3PLUS",
+        "GMAXPLUS"
+      ],
+      "range": "R_V_H3plus_GmaxPlus"
+    },
+    {
+      "any_of": [
+        "G-MAX",
+        "G_MAX",
+        "GMAX"
+      ],
+      "range": "G_MAX"
+    },
+    {
+      "any_of": [
+        "RSERIES",
+        "R_SERIES",
+        "MODBUS_PROTOCOL"
+      ],
+      "range": "R_Series"
+    }
+  ],
+  "mars_range_rules": [
+    {
+      "any_of": [
+        "UNIT1",
+        "ALLINONE",
+        "ALL_IN_ONE"
+      ],
+      "exact": [
+        "WEBDYN"
+      ],
+      "range": "LocalController_Unit1"
+    },
+    {
+      "any_of": [
+        "COMMANDES",
+        "EMS"
+      ],
+      "exact": [
+        "LOCALCONTROLER",
+        "LOCALCONTROLLER"
+      ],
+      "range": "LocalController_EMS"
+    },
+    {
+      "all_of": [
+        "PCS"
+      ],
+      "all_any_of": [
+        "BANK",
+        "RACK"
+      ],
+      "range": "LocalController_PCS_Bank"
+    },
+    {
+      "any_of": [
+        "RACK",
+        "CELL"
+      ],
+      "range": "LocalController_Rack_Cell"
+    },
+    {
+      "any_of": [
+        "LC-AC",
+        "LC_AC",
+        "LIQUIDCOOLING-AC"
+      ],
+      "range": "LocalController_LC_AC"
+    },
+    {
+      "any_of": [
+        "AIRCOOLING"
+      ],
+      "exact": [
+        "AC",
+        "AC_1UNIT"
+      ],
+      "endswith": "_AC",
+      "range": "LocalController_AirCooling"
+    },
+    {
+      "any_of": [
+        "LIQUIDCOOLING"
+      ],
+      "exact": [
+        "LC",
+        "LC_1UNIT"
+      ],
+      "endswith": "_LC",
+      "range": "LocalController_LiquidCooling"
+    },
+    {
+      "any_of": [
+        "METER"
+      ],
+      "range": "LocalController_Meter"
+    },
+    {
+      "any_of": [
+        "_PV"
+      ],
+      "endswith": "PV",
+      "range": "LocalController_PV"
+    }
+  ],
+  "vendor_range_rules": {
+    "Socomec": [
+      {
+        "any_of": [
+          "DIGIWARE"
+        ],
+        "range": "Diris_Digiware"
+      },
+      {
+        "any_of": [
+          "DIRIS_B",
+          "DIRIS-B",
+          "_B10",
+          "_B30"
+        ],
+        "range": "Diris_B"
+      },
+      {
+        "any_of": [
+          "DIRIS"
+        ],
+        "range": "Diris_A"
+      },
+      {
+        "any_of": [
+          "E5"
+        ],
+        "range": "Countis_E5x"
+      },
+      {
+        "any_of": [
+          "E3",
+          "E4"
+        ],
+        "range": "Countis_E3x_E4x"
+      },
+      {
+        "any_of": [
+          "E2"
+        ],
+        "range": "Countis_E2x"
+      },
+      {
+        "any_of": [
+          "E0",
+          "E1"
+        ],
+        "range": "Countis_E0x_E1x"
+      }
+    ],
+    "SMA": [
+      {
+        "any_of": [
+          "STP_X",
+          "TRIPOWER_X",
+          "TRIPOWERX"
+        ],
+        "range": "Sunny_Tripower_X"
+      },
+      {
+        "any_of": [
+          "SE40",
+          "SMARTENERGY",
+          "SMART_ENERGY"
+        ],
+        "range": "Sunny_Tripower_SE"
+      },
+      {
+        "any_of": [
+          "CORE1",
+          "50-41"
+        ],
+        "range": "Sunny_Tripower_Core1"
+      },
+      {
+        "any_of": [
+          "CORE2",
+          "110-60"
+        ],
+        "range": "Sunny_Tripower_Core2"
+      },
+      {
+        "any_of": [
+          "125-70",
+          "SHP"
+        ],
+        "range": "Sunny_Tripower_SHP"
+      },
+      {
+        "any_of": [
+          "WEBBOX"
+        ],
+        "range": "Webbox"
+      },
+      {
+        "any_of": [
+          "STORAGE"
+        ],
+        "range": "Sunny_Central_Storage"
+      },
+      {
+        "any_of": [
+          "CENTRAL",
+          "SC2"
+        ],
+        "range": "Sunny_Central"
+      }
+    ],
+    "Chint": [
+      {
+        "any_of": [
+          "DTSU666-H",
+          "DTSU666_H"
+        ],
+        "range": "DTSU666_H"
+      },
+      {
+        "any_of": [
+          "DTSU"
+        ],
+        "range": "DTSU666"
+      },
+      {
+        "any_of": [
+          "DDSU666"
+        ],
+        "range": "DDSU666"
+      },
+      {
+        "any_of": [
+          "NM8N"
+        ],
+        "range": "NM8N_MCCB"
+      }
+    ],
+    "CarloGavazzi": [
+      {
+        "any_of": [
+          "EM330",
+          "EM340",
+          "ET330",
+          "ET340"
+        ],
+        "range": "EM3xx_ET3xx"
+      },
+      {
+        "any_of": [
+          "EM111",
+          "EM112",
+          "ET112"
+        ],
+        "range": "EM11x_ET11x"
+      },
+      {
+        "any_of": [
+          "EM530",
+          "EM540"
+        ],
+        "range": "EM530_EM540"
+      },
+      {
+        "any_of": [
+          "EM24",
+          "EM300",
+          "ET300"
+        ],
+        "range": "EM24_EM300"
+      }
+    ],
+    "ABB": [
+      {
+        "any_of": [
+          "PVI-110",
+          "PVI110",
+          "110_275"
+        ],
+        "range": "PVI-110_275"
+      },
+      {
+        "any_of": [
+          "PVI-50",
+          "PVI50",
+          "50_60"
+        ],
+        "range": "PVI-50_60"
+      },
+      {
+        "any_of": [
+          "10.0_ET",
+          "MODBUS_PVI"
+        ],
+        "range": "Modbus_PVI"
+      },
+      {
+        "any_of": [
+          "TRIO-50",
+          "TRIO_50"
+        ],
+        "range": "TRIO_50"
+      },
+      {
+        "any_of": [
+          "TRIO"
+        ],
+        "range": "TRIO_20_27_6"
+      },
+      {
+        "any_of": [
+          "PVS100",
+          "PVS-100"
+        ],
+        "range": "PVS100_120"
+      },
+      {
+        "any_of": [
+          "PVS800"
+        ],
+        "range": "PVS800"
+      }
+    ]
+  },
+  "generic_range_rules": [
+    [
+      "SUN2000-100",
+      "SUN2000_M0_M2"
+    ],
+    [
+      "SUN2000-50",
+      "SUN2000_M0_M2"
+    ],
+    [
+      "SUN2000-33",
+      "SUN2000_M0_M2"
+    ],
+    [
+      "SUN2000-30",
+      "SUN2000_M3_MA"
+    ],
+    [
+      "SUN2000-V4",
+      "SUN2000_V4"
+    ],
+    [
+      "SUN2000",
+      "SUN2000"
+    ],
+    [
+      "LUNA2000",
+      "LUNA2000"
+    ],
+    [
+      "SMARTLOGGER",
+      "SmartLogger"
+    ],
+    [
+      "DTSU666-H",
+      "DTSU666_H"
+    ],
+    [
+      "SUNNYTRIPOWER",
+      "Sunny_Tripower"
+    ],
+    [
+      "SUNNY_TRIPOWER",
+      "Sunny_Tripower"
+    ],
+    [
+      "STP",
+      "Sunny_Tripower"
+    ],
+    [
+      "SUNNYBOY",
+      "Sunny_Boy"
+    ],
+    [
+      "SUNNY_BOY",
+      "Sunny_Boy"
+    ],
+    [
+      "TERRA",
+      "Terra_AC_Charger"
+    ],
+    [
+      "B21",
+      "B21_B23_B24"
+    ],
+    [
+      "M4M",
+      "M4M"
+    ],
+    [
+      "M2M",
+      "M2M"
+    ],
+    [
+      "EM210",
+      "EM210"
+    ],
+    [
+      "EM271",
+      "EM271"
+    ],
+    [
+      "PM5000",
+      "PM5000_IEM3000"
+    ],
+    [
+      "IEM3000",
+      "PM5000_IEM3000"
+    ],
+    [
+      "SYMO",
+      "Symo_Primo_Gen24"
+    ],
+    [
+      "GEN24",
+      "Symo_Primo_Gen24"
+    ],
+    [
+      "VERTO",
+      "Verto_Inverter"
+    ],
+    [
+      "SMART_METER",
+      "Smart_Meter"
+    ],
+    [
+      "ASW",
+      "ASW_Series"
+    ],
+    [
+      "AILOGGER",
+      "Ai_Logger"
+    ],
+    [
+      "AI-LOGGER",
+      "Ai_Logger"
+    ],
+    [
+      "SG_SERIES",
+      "SG_Series"
+    ],
+    [
+      "SMT_SERIES",
+      "SMT_Series"
+    ],
+    [
+      "ET_SERIES",
+      "ET_Series"
+    ],
+    [
+      "LYNX",
+      "Lynx_Home"
+    ],
+    [
+      "MAX_SERIES",
+      "MAX_Series"
+    ],
+    [
+      "SE_SERIES",
+      "SE_Series"
+    ],
+    [
+      "SOLARGATE",
+      "Solargate"
+    ],
+    [
+      "CPSPV120",
+      "CPSPV120K_140K"
+    ],
+    [
+      "CPSHB6000",
+      "CPSHB6000"
+    ],
+    [
+      "DH100",
+      "DH_Series"
+    ],
+    [
+      "DH200",
+      "DH_Series"
+    ],
+    [
+      "DH_SERIES",
+      "DH_Series"
+    ]
+  ],
+  "protected_intentional_ranges": {
+    "FoxESS": [
+      "P3_Pro",
+      "H3_Pro",
+      "P3_H3_Pro",
+      "P3",
+      "H3_Smart",
+      "P3_H3_Smart_Common",
+      "H3"
+    ]
+  },
+  "skip_model_tokens": [
+    "inv",
+    "bat",
+    "met",
+    "sen",
+    "com",
+    "oth",
+    "generic",
+    "modbus",
+    "rtu",
+    "tcp",
+    "csv",
+    "series",
+    "ginlong"
+  ],
+  "preferred_subdirs": [
+    "production",
+    "tagged_definitions",
+    "Definitions",
+    "generated_definitions"
+  ]
+}

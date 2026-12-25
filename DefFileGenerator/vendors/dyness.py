@@ -24,9 +24,12 @@ from __future__ import annotations
 
 import argparse
 import csv
+import importlib.resources
+import json
 import math
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -46,6 +49,17 @@ __all__ = [
     "generate_dyness_definitions",
     "parse_coeff_and_unit",
 ]
+
+
+@lru_cache(maxsize=1)
+def _load_dyness_data() -> dict[str, Any]:
+    raw = (
+        importlib.resources.files(__package__ or "DefFileGenerator.vendors")
+        .joinpath("data/dyness.json")
+        .read_text(encoding="utf-8")
+    )
+    data: dict[str, Any] = json.loads(raw)
+    return data
 
 
 def clean_text(val: Any) -> str:
@@ -77,29 +91,18 @@ def parse_coeff_and_unit(coeff_str: str, unit_str: str) -> tuple[float, str]:
             c_val = 1.0
         final_unit = u_s
 
+    dyness_data = _load_dyness_data()
+    celsius_aliases = set(dyness_data["celsius_aliases"])
+    unit_mapping: dict[str, str] = dyness_data["unit_mapping"]
+
     # Unit normalization
-    if final_unit in ("℃", "C", "° C", "0.1℃", "degC", "celsius"):
+    if final_unit in celsius_aliases:
         final_unit = "°C"
     final_unit = final_unit.strip()
 
     if not math.isfinite(c_val):
         c_val = 1.0
 
-    unit_mapping = {
-        "kw": "kW",
-        "kwh": "kWh",
-        "kvar": "kvar",
-        "hz": "Hz",
-        "bar": "bar",
-        "rpm": "rpm",
-        "va": "VA",
-        "kva": "kVA",
-        "v": "V",
-        "a": "A",
-        "s": "s",
-        "%rh": "%RH",
-        "%": "%",
-    }
     final_unit = unit_mapping.get(final_unit.lower(), final_unit)
     return c_val, final_unit
 
@@ -256,15 +259,9 @@ class DynessProtocolParser:
         if not desc:
             return None
 
-        dtype = (
-            "I16"
-            if dtype in ("S16", "INT16")
-            else (
-                "U32"
-                if dtype in ("U32", "UINT32")
-                else ("I32" if dtype in ("S32", "INT32") else "U16")
-            )
-        )
+        dyness_data = _load_dyness_data()
+        dtype_map: dict[str, str] = dyness_data["dtype_map"]
+        dtype = dtype_map.get(dtype, "U16")
         coeff, unit = parse_coeff_and_unit(coeff_raw, unit_raw)
         action = "1" if "W" in rw else "4"
 
@@ -317,27 +314,18 @@ class DynessProtocolParser:
         ):
             return None
 
+        dyness_data = _load_dyness_data()
+        input_ascii_addrs = set(dyness_data["input_ascii_addrs"])
+        dtype_map: dict[str, str] = dyness_data["dtype_map"]
+        input_string_spans: dict[str, str] = dyness_data["input_string_spans"]
+
         is_ascii = (
             dtype == "ASCII"
             or "ASCII" in coeff_raw
             or "ASCII" in unit_raw
             or "ASCII" in comment1
             or "ASCII" in comment2
-            or addr_clean
-            in (
-                "33",
-                "43",
-                "53",
-                "254",
-                "2125",
-                "2135",
-                "2145",
-                "2160",
-                "2170",
-                "4033",
-                "4043",
-                "4053",
-            )
+            or addr_clean in input_ascii_addrs
         )
 
         if not dtype and not is_ascii:
@@ -349,35 +337,11 @@ class DynessProtocolParser:
         clean_name = re.sub(r"\s*\((?:High(?:\s*Word)?|High)\)", "", desc, flags=re.IGNORECASE)
         clean_name = re.sub(r"\s+H$", "", clean_name).strip()
 
-        dtype_norm = "U16"
-        if is_ascii:
-            dtype_norm = "STRING"
-        elif dtype in ("S16", "INT16"):
-            dtype_norm = "I16"
-        elif dtype in ("U32", "UINT32"):
-            dtype_norm = "U32"
-        elif dtype in ("S32", "INT32"):
-            dtype_norm = "I32"
-        elif dtype in ("ASCII", "STRING", "STR"):
-            dtype_norm = "STRING"
+        dtype_norm = "STRING" if is_ascii else dtype_map.get(dtype, "U16")
 
         formatted_address = addr_clean
         if dtype_norm == "STRING":
-            spans = {
-                "33": "33_20",
-                "43": "43_20",
-                "53": "53_20",
-                "254": "254_24",
-                "2125": "2125_20",
-                "2135": "2135_20",
-                "2145": "2145_30",
-                "2160": "2160_20",
-                "2170": "2170_32",
-                "4033": "4033_20",
-                "4043": "4043_20",
-                "4053": "4053_20",
-            }
-            formatted_address = spans.get(addr_clean, f"{addr_clean}_20")
+            formatted_address = input_string_spans.get(addr_clean, f"{addr_clean}_20")
 
         coeff, unit = parse_coeff_and_unit(coeff_raw, unit_raw)
 
@@ -460,26 +424,21 @@ class DynessProtocolParser:
         clean_name = re.sub(r"\s*\((?:High(?:\s*Word)?|High)\)", "", desc, flags=re.IGNORECASE)
         clean_name = re.sub(r"\s+H$", "", clean_name).strip()
 
+        dyness_data = _load_dyness_data()
+        sub_ascii_addrs = set(dyness_data["submodule_ascii_addrs"])
+        dtype_map: dict[str, str] = dyness_data["dtype_map"]
+        sub_string_spans: dict[str, str] = dyness_data["submodule_string_spans"]
+
         is_ascii = (
             dtype == "ASCII"
             or "ASCII" in coeff_raw
             or "ASCII" in unit_raw
             or "ASCII" in comment1
             or "ASCII" in comment2
-            or addr_clean in ("1387", "1388", "1637")
+            or addr_clean in sub_ascii_addrs
         )
 
-        dtype_norm = "U16"
-        if is_ascii:
-            dtype_norm = "STRING"
-        elif dtype in ("S16", "INT16"):
-            dtype_norm = "I16"
-        elif dtype in ("U32", "UINT32"):
-            dtype_norm = "U32"
-        elif dtype in ("S32", "INT32"):
-            dtype_norm = "I32"
-        elif dtype in ("ASCII", "STRING"):
-            dtype_norm = "STRING"
+        dtype_norm = "STRING" if is_ascii else dtype_map.get(dtype, "U16")
 
         coeff, unit = parse_coeff_and_unit(coeff_raw, unit_raw)
 
@@ -497,12 +456,7 @@ class DynessProtocolParser:
 
         formatted_address = addr_clean
         if dtype_norm == "STRING":
-            if addr_clean == "1637":
-                formatted_address = "1637_16"
-            elif addr_clean in ("1387", "1388"):
-                formatted_address = f"{addr_clean}_16"
-            else:
-                formatted_address = f"{addr_clean}_20"
+            formatted_address = sub_string_spans.get(addr_clean, f"{addr_clean}_20")
 
         action = "4"
         name_lower = clean_name.lower()
@@ -536,28 +490,81 @@ class DynessDefinitionGenerator:
     def generate_all(self) -> dict[str, Path]:
         self.output_dir.mkdir(parents=True, exist_ok=True)
         results: dict[str, Path] = {}
-
-        # 1. Dyness DH200Y (Liquid-Cooled 232 kWh)
-        dh200y_path = self.output_dir / "BAT_Dyness_DH200Y.csv"
-        self._write_dh200y(dh200y_path)
-        results["DH200Y"] = dh200y_path
-
-        # 2. Dyness DH200F (Air-Cooled 215 kWh)
-        dh200f_path = self.output_dir / "BAT_Dyness_DH200F.csv"
-        self._write_dh200f(dh200f_path)
-        results["DH200F"] = dh200f_path
-
-        # 3. Dyness DH100F (Air-Cooled 100 kWh)
-        dh100f_path = self.output_dir / "BAT_Dyness_DH100F.csv"
-        self._write_dh100f(dh100f_path)
-        results["DH100F"] = dh100f_path
-
-        # 4. Dyness DH-Series Universal Generic Definition
-        generic_path = self.output_dir / "BAT_Dyness_DH_Series_Generic.csv"
-        self._write_generic(generic_path)
-        results["DH_Series_Generic"] = generic_path
-
+        for profile in _load_dyness_data()["model_profiles"]:
+            dest = self.output_dir / str(profile["filename"])
+            self._write_profile(dest, profile)
+            results[str(profile["key"])] = dest
         return results
+
+    def _write_profile(self, path: Path, profile: dict[str, Any]) -> None:
+        regs: list[dict[str, Any]] = []
+        excluded = profile.get("excluded_restriction")
+        for r in self.parser.holding_regs:
+            if excluded is None or r["model_restriction"] != excluded:
+                regs.append(dict(r))
+        for r in self.parser.common_input_regs:
+            if excluded is None or r["model_restriction"] != excluded:
+                regs.append(dict(r))
+        for r in self.parser.parallel_input_regs:
+            regs.append(dict(r))
+        pcs_list: list[dict[str, Any]] = getattr(self.parser, str(profile["pcs_source"]))
+        for r in pcs_list:
+            regs.append(dict(r))
+        if profile.get("include_dcdc"):
+            for r in self.parser.dcdc_regs:
+                regs.append(dict(r))
+        regs.extend(
+            self._filter_bms_summary(
+                self.parser.bms_common_regs, max_addr=int(profile["bms_max_addr"])
+            )
+        )
+        regs.extend(
+            self._expand_cells(
+                start_addr=int(profile["cell_voltage_start"]),
+                count=int(profile["cell_voltage_count"]),
+                name_prefix="Cell Voltage",
+                coeff_a=0.001,
+                coeff_b=0.0,
+                unit="V",
+            )
+        )
+        regs.extend(
+            self._expand_cells(
+                start_addr=int(profile["cell_temp_start"]),
+                count=int(profile["cell_temp_count"]),
+                name_prefix="Cell Temperature",
+                coeff_a=1.0,
+                coeff_b=-40.0,
+                unit="°C",
+            )
+        )
+        for r in self.parser.fire_regs:
+            regs.append(dict(r))
+        cooling_list: list[dict[str, Any]] = getattr(self.parser, str(profile["cooling_source"]))
+        for r in cooling_list:
+            regs.append(dict(r))
+        for r in self.parser.temp_hum_regs:
+            regs.append(dict(r))
+        self._export_csv(path, str(profile["model_name"]), regs)
+
+    def _write_dh200y(self, path: Path) -> None:
+        profile = next(p for p in _load_dyness_data()["model_profiles"] if p["key"] == "DH200Y")
+        self._write_profile(path, profile)
+
+    def _write_dh200f(self, path: Path) -> None:
+        profile = next(p for p in _load_dyness_data()["model_profiles"] if p["key"] == "DH200F")
+        self._write_profile(path, profile)
+
+    def _write_dh100f(self, path: Path) -> None:
+        profile = next(p for p in _load_dyness_data()["model_profiles"] if p["key"] == "DH100F")
+        self._write_profile(path, profile)
+
+    def _write_generic(self, path: Path) -> None:
+        """Writes the All-In-One Universal definition covering the DH series superset."""
+        profile = next(
+            p for p in _load_dyness_data()["model_profiles"] if p["key"] == "DH_Series_Generic"
+        )
+        self._write_profile(path, profile)
 
     @staticmethod
     def _filter_bms_summary(
@@ -596,244 +603,6 @@ class DynessDefinitionGenerator:
                 }
             )
         return expanded
-
-    def _write_dh200y(self, path: Path) -> None:
-        regs: list[dict[str, Any]] = []
-        # Holding registers (exclude 200F/100F only)
-        for r in self.parser.holding_regs:
-            if r["model_restriction"] != "200F_100F_ONLY":
-                regs.append(dict(r))
-
-        # Common input registers
-        for r in self.parser.common_input_regs:
-            if r["model_restriction"] != "200F_100F_ONLY":
-                regs.append(dict(r))
-
-        # Parallel input registers
-        for r in self.parser.parallel_input_regs:
-            regs.append(dict(r))
-
-        # Subsystems for DH200Y
-        for r in self.parser.pcs_pos4_dh200y:
-            regs.append(dict(r))
-
-        # BMS summary
-        regs.extend(self._filter_bms_summary(self.parser.bms_common_regs, max_addr=782))
-
-        # Expand DH200Y BMS Cell Voltages (260 cells: 782..1041)
-        regs.extend(
-            self._expand_cells(
-                start_addr=781,
-                count=260,
-                name_prefix="Cell Voltage",
-                coeff_a=0.001,
-                coeff_b=0.0,
-                unit="V",
-            )
-        )
-
-        # Expand DH200Y BMS Cell Temperatures (80 temps: 1042..1121)
-        regs.extend(
-            self._expand_cells(
-                start_addr=1041,
-                count=80,
-                name_prefix="Cell Temperature",
-                coeff_a=1.0,
-                coeff_b=-40.0,
-                unit="°C",
-            )
-        )
-
-        # Fire protection
-        for r in self.parser.fire_regs:
-            regs.append(dict(r))
-
-        # Liquid cooling (DH200Y specific)
-        for r in self.parser.liquid_cooling_regs:
-            regs.append(dict(r))
-
-        # Temperature and Humidity
-        for r in self.parser.temp_hum_regs:
-            regs.append(dict(r))
-
-        self._export_csv(path, "DH200Y", regs)
-
-    def _write_dh200f(self, path: Path) -> None:
-        regs: list[dict[str, Any]] = []
-        # Holding registers
-        for r in self.parser.holding_regs:
-            if r["model_restriction"] != "DH200Y_ONLY":
-                regs.append(dict(r))
-
-        # Common input registers
-        for r in self.parser.common_input_regs:
-            if r["model_restriction"] != "DH200Y_ONLY":
-                regs.append(dict(r))
-
-        # Parallel input registers
-        for r in self.parser.parallel_input_regs:
-            regs.append(dict(r))
-
-        # Subsystems for DH200F
-        for r in self.parser.pcs_pos5_dh200f:
-            regs.append(dict(r))
-
-        for r in self.parser.dcdc_regs:
-            regs.append(dict(r))
-
-        # BMS summary
-        regs.extend(self._filter_bms_summary(self.parser.bms_common_regs, max_addr=782))
-
-        # Expand DH200F BMS Cell Voltages (240 cells: 782..1021)
-        regs.extend(
-            self._expand_cells(
-                start_addr=781,
-                count=240,
-                name_prefix="Cell Voltage",
-                coeff_a=0.001,
-                coeff_b=0.0,
-                unit="V",
-            )
-        )
-
-        # Expand DH200F BMS Cell Temperatures (60 temps: 1022..1081)
-        regs.extend(
-            self._expand_cells(
-                start_addr=1021,
-                count=60,
-                name_prefix="Cell Temperature",
-                coeff_a=1.0,
-                coeff_b=-40.0,
-                unit="°C",
-            )
-        )
-
-        # Fire protection
-        for r in self.parser.fire_regs:
-            regs.append(dict(r))
-
-        # AC Air Conditioner (DH200F specific)
-        for r in self.parser.ac_regs:
-            regs.append(dict(r))
-
-        # Temperature and Humidity
-        for r in self.parser.temp_hum_regs:
-            regs.append(dict(r))
-
-        self._export_csv(path, "DH200F", regs)
-
-    def _write_dh100f(self, path: Path) -> None:
-        regs: list[dict[str, Any]] = []
-        # Same core register architecture as DH200F (100 kWh air-cooled variant)
-        for r in self.parser.holding_regs:
-            if r["model_restriction"] != "DH200Y_ONLY":
-                regs.append(dict(r))
-
-        for r in self.parser.common_input_regs:
-            if r["model_restriction"] != "DH200Y_ONLY":
-                regs.append(dict(r))
-
-        for r in self.parser.parallel_input_regs:
-            regs.append(dict(r))
-
-        for r in self.parser.pcs_pos5_dh200f:
-            regs.append(dict(r))
-
-        for r in self.parser.dcdc_regs:
-            regs.append(dict(r))
-
-        # BMS summary
-        regs.extend(self._filter_bms_summary(self.parser.bms_common_regs, max_addr=782))
-
-        # Expand DH100F BMS Cell Voltages (240 cells: 782..1021)
-        regs.extend(
-            self._expand_cells(
-                start_addr=781,
-                count=240,
-                name_prefix="Cell Voltage",
-                coeff_a=0.001,
-                coeff_b=0.0,
-                unit="V",
-            )
-        )
-
-        # Expand DH100F BMS Cell Temperatures (60 temps: 1022..1081)
-        regs.extend(
-            self._expand_cells(
-                start_addr=1021,
-                count=60,
-                name_prefix="Cell Temperature",
-                coeff_a=1.0,
-                coeff_b=-40.0,
-                unit="°C",
-            )
-        )
-
-        for r in self.parser.fire_regs:
-            regs.append(dict(r))
-
-        for r in self.parser.ac_regs:
-            regs.append(dict(r))
-
-        for r in self.parser.temp_hum_regs:
-            regs.append(dict(r))
-
-        self._export_csv(path, "DH100F", regs)
-
-    def _write_generic(self, path: Path) -> None:
-        """Writes the All-In-One Universal definition covering the DH series superset."""
-        regs: list[dict[str, Any]] = []
-        for r in self.parser.holding_regs:
-            regs.append(dict(r))
-
-        for r in self.parser.common_input_regs:
-            regs.append(dict(r))
-
-        for r in self.parser.parallel_input_regs:
-            regs.append(dict(r))
-
-        for r in self.parser.pcs_pos4_dh200y:
-            regs.append(dict(r))
-
-        for r in self.parser.dcdc_regs:
-            regs.append(dict(r))
-
-        # BMS summary
-        regs.extend(self._filter_bms_summary(self.parser.bms_common_regs, max_addr=782))
-
-        # 260 cells and 80 temps (DH200Y full cluster capacity)
-        regs.extend(
-            self._expand_cells(
-                start_addr=781,
-                count=260,
-                name_prefix="Cell Voltage",
-                coeff_a=0.001,
-                coeff_b=0.0,
-                unit="V",
-            )
-        )
-
-        regs.extend(
-            self._expand_cells(
-                start_addr=1041,
-                count=80,
-                name_prefix="Cell Temperature",
-                coeff_a=1.0,
-                coeff_b=-40.0,
-                unit="°C",
-            )
-        )
-
-        for r in self.parser.fire_regs:
-            regs.append(dict(r))
-
-        for r in self.parser.liquid_cooling_regs:
-            regs.append(dict(r))
-
-        for r in self.parser.temp_hum_regs:
-            regs.append(dict(r))
-
-        self._export_csv(path, "DH_Series_Generic", regs)
 
     def _export_csv(
         self, output_path: Path, model_name: str, raw_registers: list[dict[str, Any]]
@@ -889,6 +658,8 @@ class DynessDefinitionGenerator:
         used_tags: set[str] = set()
         tagged_rows: list[list[str]] = []
 
+        bess_tag_rules: list[dict[str, Any]] = _load_dyness_data()["bess_tag_rules"]
+
         for idx, rec in enumerate(clean_registers, start=1):
             name = str(rec["name"])
             candidate_tag = infer_sunpm_tag(name, equipment_type="Battery")
@@ -896,40 +667,12 @@ class DynessDefinitionGenerator:
             # Dedicated BESS tag mapping
             if not candidate_tag:
                 name_l = name.lower()
-                if "state of charge" in name_l or name_l == "soc":
-                    candidate_tag = "SOC"
-                elif "state of health" in name_l or name_l == "soh":
-                    candidate_tag = "SOH"
-                elif "total battery pack voltage" in name_l or "battery voltage" in name_l:
-                    candidate_tag = "V_BAT"
-                elif "total battery pack current" in name_l or "battery current" in name_l:
-                    candidate_tag = "I_BAT"
-                elif "battery power" in name_l:
-                    candidate_tag = "P_BAT"
-                elif "inverter frequency" in name_l or "system frequency" in name_l:
-                    candidate_tag = "FREQ"
-                elif "total active power" in name_l or "inverter total power" in name_l:
-                    candidate_tag = "P_AC"
-                elif "total reactive power" in name_l:
-                    candidate_tag = "Q_AC"
-                elif "total apparent power" in name_l:
-                    candidate_tag = "S_AC"
-                elif "system daily energy" in name_l or "daily grid feed-in energy" in name_l:
-                    candidate_tag = "E_DAY"
-                elif "system total energy" in name_l:
-                    candidate_tag = "E_TOT"
-                elif "pv input power" in name_l:
-                    candidate_tag = "P_PV"
-                elif "max. cell voltage" in name_l:
-                    candidate_tag = "V_CELL_MAX"
-                elif "min. cell voltage" in name_l:
-                    candidate_tag = "V_CELL_MIN"
-                elif "max. cell temperature" in name_l:
-                    candidate_tag = "TEMP_CELL_MAX"
-                elif "min. cell temperature" in name_l:
-                    candidate_tag = "TEMP_CELL_MIN"
-                elif "ambient temperature" in name_l:
-                    candidate_tag = "TEMP_AMB"
+                for rule in bess_tag_rules:
+                    if (name_l in rule.get("exact", [])) or any(
+                        sub in name_l for sub in rule.get("substrings", [])
+                    ):
+                        candidate_tag = str(rule["tag"])
+                        break
 
             if candidate_tag:
                 candidate_tag = normalize_tag_to_sunpm(candidate_tag)

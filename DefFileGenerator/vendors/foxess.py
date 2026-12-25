@@ -13,10 +13,12 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import importlib.resources
 import io
 import json
 import math
 import re
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -32,63 +34,25 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 FOXESS_MANUALS_DIR = REPO_ROOT / "sources" / "FoxESS"
 UPSTREAM_REF_JSON = FOXESS_MANUALS_DIR / "foxess_modbus_upstream_reference.json"
 
+
+@lru_cache(maxsize=1)
+def _load_foxess_data() -> dict[str, Any]:
+    raw = (
+        importlib.resources.files(__package__ or "DefFileGenerator.vendors")
+        .joinpath("data/foxess.json")
+        .read_text(encoding="utf-8")
+    )
+    data: dict[str, Any] = json.loads(raw)
+    return data
+
+
+_FOXESS_DATA = _load_foxess_data()
+
 # FoxESS series mapping to verified upstream profile keys (deduplicated & consolidated)
-UPSTREAM_RANGE_SPECS: dict[str, dict[str, Any]] = {
-    "H1_G1_AC1": {
-        "profiles": ["H1_G1", "H1_LAN", "H1_US"],
-        "prefix": "INV",
-        "category": "Inverter",
-        "model": "H1_G1 / AC1 / AIO-H1 / H1_US Generic",
-        "sources": ["foxess_modbus_upstream_reference.json", "LICENSE_foxess_modbus_MIT.txt"],
-    },
-    "H1_G2_P1": {
-        "profiles": ["H1_G2"],
-        "prefix": "INV",
-        "category": "Inverter",
-        "model": "H1_G2_P1 Generic",
-        "sources": [
-            "foxess_modbus_upstream_reference.json",
-            "FoxESS_Modbus_Protocol_V1.05.04.00.pdf",
-            "LICENSE_foxess_modbus_MIT.txt",
-        ],
-    },
-    "H3": {
-        "profiles": ["H3"],
-        "prefix": "INV",
-        "category": "Inverter",
-        "model": "H3 Generic",
-        "sources": [
-            "foxess_modbus_upstream_reference.json",
-            "FoxESS_Modbus_Protocol_V1.05.04.00.pdf",
-            "LICENSE_foxess_modbus_MIT.txt",
-        ],
-    },
-    "P3_H3_Smart_Common": {
-        "profiles": ["H3_SMART", "EVO", "KH"],
-        "prefix": "INV",
-        "category": "Inverter",
-        "model": "P3 / H3 Smart / EVO / KH Generic",
-        "sources": [
-            "foxess_modbus_upstream_reference.json",
-            "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
-            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
-            "LICENSE_foxess_modbus_MIT.txt",
-        ],
-    },
-}
+UPSTREAM_RANGE_SPECS: dict[str, dict[str, Any]] = dict(_FOXESS_DATA["upstream_range_specs"])
 
 # Canonical non-redundant FoxESS production ranges.
-CANONICAL_FOXESS_RANGES: tuple[str, ...] = (
-    "H1_G1_AC1",
-    "H1_G2_P1",
-    "H3",
-    "P3_H3_Smart_Common",
-    "P3_H3_Pro",
-    "R_Series",
-    "R_V_H3plus_GmaxPlus",
-    "Battery_HV_ECS_EP_Mira",
-    "G_MAX",
-)
+CANONICAL_FOXESS_RANGES: tuple[str, ...] = tuple(_FOXESS_DATA["canonical_foxess_ranges"])
 
 
 def _normalize_foxess_unit(raw: str) -> str:
@@ -96,14 +60,11 @@ def _normalize_foxess_unit(raw: str) -> str:
     u = raw.replace("\x92", "'").replace("\u2019", "'").strip()
     if u.startswith("'") and len(u) > 1:
         u = u[1:].strip()
-    if u in ("", "-", "N/A", "n/a"):
-        return ""
-    if u in ("C", "℃", "°c", "degC"):
-        return "°C"
     if u.lower() == "pct":
         return "%"
-    if u in ("VAr", "VAR"):
-        return "Var"
+    unit_aliases: dict[str, str] = _load_foxess_data()["unit_aliases"]
+    if u in unit_aliases:
+        return unit_aliases[u]
     return Generator.sanitize_csv_field(u)
 
 
@@ -398,17 +359,7 @@ def _pdf_rows_to_webdyn_rows(
     seen_tags: set[str] = set()
     rows: list[list[str]] = []
 
-    dt_map = {
-        "U16": "U16",
-        "I16": "I16",
-        "U32": "U32",
-        "I32": "I32",
-        "STR": "STRING",
-        "BITFIELD 16": "U16",
-        "BITFIELD16": "U16",
-        "BITFIELD 32": "U32",
-        "BITFIELD32": "U32",
-    }
+    dt_map: dict[str, str] = _load_foxess_data()["pdf_dtype_map"]
 
     for addr, rw, raw_dt, raw_unit, gain, words, raw_name in records:
         dtype = dt_map.get(raw_dt.upper(), "U16")
@@ -530,7 +481,7 @@ def _sanitize_p3_h3_pro_rows(
 def _sanitize_r_series_rows(r_src: Path) -> list[list[str]]:
     with open(r_src, encoding="utf-8-sig", newline="") as fp:
         raw_rows = list(csv.reader(fp, delimiter=";"))[1:]
-    temp_unit_addrs = {"37611", "37617", "37618", "38309", "38315", "38316", "39141"}
+    temp_unit_addrs = set(_load_foxess_data()["r_series_temp_unit_addrs"])
     out: list[list[str]] = []
     for r in raw_rows:
         row = list(r)
@@ -574,6 +525,7 @@ def _sanitize_r_series_rows(r_src: Path) -> list[list[str]]:
 def _sanitize_gmax_rows(g_src: Path) -> list[list[str]]:
     with open(g_src, encoding="utf-8-sig", newline="") as fp:
         raw_rows = list(csv.reader(fp, delimiter=";"))[1:]
+    writable_addrs = set(_load_foxess_data()["gmax_writable_addrs"])
     out: list[list[str]] = []
     for r in raw_rows:
         row = list(r)
@@ -592,7 +544,7 @@ def _sanitize_gmax_rows(g_src: Path) -> list[list[str]]:
         # Enforce Modbus R/W discipline: FC4 Input Registers are read-only; FC3 controls are writable
         if fc == "4" and row[10].strip() == "1":
             row[10] = "4"
-        elif fc == "3" and base in {"763", "2000", "60120", "60121"}:
+        elif fc == "3" and base in writable_addrs:
             row[10] = "1"
         out.append(row)
     out.sort(key=lambda r: (int(r[1]), int(r[2].split("_", 1)[0])))
@@ -604,39 +556,10 @@ def _upgrade_rv_h3plus_gmaxplus_rows(rv_src: Path) -> list[list[str]]:
     with open(rv_src, encoding="utf-8-sig", newline="") as fp:
         raw_rows = list(csv.reader(fp, delimiter=";"))[1:]
 
+    fox_data = _load_foxess_data()
     # Official RVH3plus V1.07 (p.8) scale factors and canonical tags for Model 701
-    m701_fixes: dict[str, tuple[str, str, str, str]] = {
-        "40078": ("P_AC", "100.000000", "W", "4"),
-        "40079": ("S_AC", "100.000000", "VA", "4"),
-        "40080": ("Q_AC", "100.000000", "Var", "4"),
-        "40081": ("PF", "0.001000", "", "4"),
-        "40082": ("FREQ", "0.010000", "Hz", "4"),
-        "40084": ("E_TOT", "100.000000", "Wh", "4"),
-        "40088": ("TEMP_INT", "0.100000", "°C", "4"),
-        "40089": ("I_AC_1", "0.100000", "A", "4"),
-        "40090": ("U_AC_L1L2", "0.100000", "V", "4"),
-        "40091": ("U_AC_1", "0.100000", "V", "4"),
-        "40092": ("I_AC_2", "0.100000", "A", "4"),
-        "40093": ("U_AC_L2L3", "0.100000", "V", "4"),
-        "40094": ("U_AC_2", "0.100000", "V", "4"),
-        "40095": ("I_AC_3", "0.100000", "A", "4"),
-        "40096": ("U_AC_L3L1", "0.100000", "V", "4"),
-        "40097": ("U_AC_3", "0.100000", "V", "4"),
-    }
-    extra_tags: dict[str, str] = {
-        "40984": "U_DC_MPPT_1",
-        "40985": "I_DC_MPPT_1",
-        "40986": "U_DC_MPPT_2",
-        "40987": "I_DC_MPPT_2",
-        "40988": "U_DC_MPPT_3",
-        "40989": "I_DC_MPPT_3",
-        "40990": "U_DC_MPPT_4",
-        "40991": "I_DC_MPPT_4",
-        "41897": "U_DC",
-        "41898": "I_DC",
-        "41899": "SOC",
-        "41930": "SOH",
-    }
+    m701_fixes: dict[str, list[str]] = fox_data["rv_m701_fixes"]
+    extra_tags: dict[str, str] = fox_data["rv_extra_tags"]
 
     rows: list[list[str]] = []
     occupied: set[tuple[str, ...]] = set()
@@ -673,118 +596,7 @@ def _upgrade_rv_h3plus_gmaxplus_rows(rv_src: Path) -> list[list[str]]:
             rows.append(row)
 
     # Field-tested Model 704 active/reactive control + 43142 feed-grid mode (0-based PDU)
-    control_additions: list[list[str]] = [
-        ["0", "3", "40298", "U16", "", "704_PFWInjEna", "", "1.000000", "0.000000", "", "1"],
-        [
-            "0",
-            "3",
-            "40299",
-            "U16",
-            "",
-            "704_WMaxLimPctEna",
-            "CMD_P_ENA",
-            "1.000000",
-            "0.000000",
-            "",
-            "1",
-        ],
-        [
-            "0",
-            "3",
-            "40300",
-            "U16",
-            "",
-            "704_WMaxLimPct (requires 43142=85)",
-            "CMD_P_AC_SET_PERCENT",
-            "0.100000",
-            "0.000000",
-            "%",
-            "1",
-        ],
-        [
-            "0",
-            "3",
-            "40301",
-            "U16",
-            "",
-            "704_VarSetEna",
-            "CMD_Q_ENA",
-            "1.000000",
-            "0.000000",
-            "",
-            "1",
-        ],
-        [
-            "0",
-            "3",
-            "40302",
-            "I32",
-            "",
-            "704_VarSet",
-            "CMD_Q_AC_SET_PERCENT",
-            "0.100000",
-            "0.000000",
-            "%",
-            "1",
-        ],
-        ["0", "3", "40304", "I16", "", "704_PF_SF", "", "1.000000", "0.000000", "", "4"],
-        ["0", "3", "40305", "I16", "", "704_WMaxLimPct_SF", "", "1.000000", "0.000000", "", "4"],
-        ["0", "3", "40306", "I16", "", "704_VarSet_SF", "", "1.000000", "0.000000", "", "4"],
-        ["0", "3", "40307", "U16", "", "704_PFWInj", "", "0.001000", "0.000000", "", "1"],
-        ["0", "3", "40313", "U16", "", "704_LoadLimitPower", "", "0.100000", "0.000000", "kW", "1"],
-        [
-            "0",
-            "3",
-            "40314",
-            "U16",
-            "",
-            "704_PVActivePowerSetpoint",
-            "",
-            "0.100000",
-            "0.000000",
-            "kW",
-            "1",
-        ],
-        [
-            "0",
-            "3",
-            "43142",
-            "U16",
-            "",
-            "ExportLimit_PowerLimitOfFeedGrid (85=Ext 40300 Ctrl, 170=Meter 0-Inj)",
-            "",
-            "1.000000",
-            "0.000000",
-            "",
-            "1",
-        ],
-        [
-            "0",
-            "3",
-            "43143",
-            "U16",
-            "",
-            "ExportLimit_PowerLimitMode",
-            "",
-            "1.000000",
-            "0.000000",
-            "",
-            "1",
-        ],
-        [
-            "0",
-            "3",
-            "43144",
-            "U16",
-            "",
-            "ExportLimit_PowerLimitPercent",
-            "",
-            "0.100000",
-            "0.000000",
-            "%",
-            "1",
-        ],
-    ]
+    control_additions: list[list[str]] = [list(item) for item in fox_data["rv_control_additions"]]
     for cand in control_additions:
         sl = _occupied_slots(cand[1], cand[2], cand[3])
         if sl and not (sl & occupied):
@@ -812,6 +624,9 @@ def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
     v10505_pdf = FOXESS_MANUALS_DIR / "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf"
     pdf_tables = _extract_v10505_tables(v10505_pdf)
 
+    fox_data = _load_foxess_data()
+    smart_pdf_addrs = set(fox_data["smart_pdf_addrs"])
+    range_sources: dict[str, list[str]] = fox_data["range_sources"]
     specs_to_emit: list[tuple[str, str, str, str, list[list[str]], list[str]]] = []
 
     # 1. Inverter series from verified upstream JSON
@@ -819,7 +634,6 @@ def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
         rows = _build_rows_from_upstream(meta["profiles"], ref_data, meta["category"])
         if rng_name == "P3_H3_Smart_Common" and pdf_tables:
             # Augment with H3 Smart / KH control registers from official V1.05.05.00 PDF
-            smart_pdf_addrs = {45003, 45005, 45007, 46618, 46619}
             extra_recs = [
                 r for r in pdf_tables if r[0] in smart_pdf_addrs and "reserve" not in r[6].lower()
             ]
@@ -855,10 +669,7 @@ def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
                     "Inverter",
                     "P3_H3_Pro Generic",
                     pro_rows,
-                    [
-                        "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
-                        "FoxESS-P3-5.0-SH-P3-15.0-SH-Oswiadczenie.pdf",
-                    ],
+                    list(range_sources["P3_H3_Pro"]),
                 )
             )
 
@@ -874,11 +685,7 @@ def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
                     "Inverter",
                     "R_Series Generic",
                     r_rows,
-                    [
-                        "FoxESS RSeries xml file.xml",
-                        "RSeries - Sunspec_Modbus_FOXESS_V1.06.pdf",
-                        "FR-R-Series-Datasheet-4.20.pdf",
-                    ],
+                    list(range_sources["R_Series"]),
                 )
             )
 
@@ -896,10 +703,7 @@ def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
                     "Inverter",
                     "R_V_H3plus_GmaxPlus Generic",
                     rv_rows,
-                    [
-                        "R&V&H3plus&GmaxPlus-_Sunspec_Modbus_FOXESS_V1.08(20260514).pdf",
-                        "RVH3plus- Sunspec_Modbus_FOXESS_V1.07(20250909).pdf",
-                    ],
+                    list(range_sources["R_V_H3plus_GmaxPlus"]),
                 )
             )
 
@@ -919,12 +723,7 @@ def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
                     "Battery",
                     "Battery_HV_ECS_EP_Mira Generic",
                     bms_rows,
-                    [
-                        "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
-                        "FoxESS_Modbus_Protocol_V1.05.04.00.pdf",
-                        "EN-Mini-Qube-datasheet-V1.1-20250523-2.pdf",
-                        "Fox_ESS_MQ2200_User_Manual.pdf",
-                    ],
+                    list(range_sources["Battery_HV_ECS_EP_Mira"]),
                 )
             )
 
@@ -940,7 +739,7 @@ def generate_all_foxess_ranges(target_roots: list[Path]) -> dict[str, Path]:
                     "Battery",
                     "G_MAX Generic",
                     gmax_rows,
-                    ["G-MAX Communication Protocol modbusTcp-EN-20250425(1).xlsx"],
+                    list(range_sources["G_MAX"]),
                 )
             )
 

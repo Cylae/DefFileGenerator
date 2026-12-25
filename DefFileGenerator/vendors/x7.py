@@ -14,10 +14,13 @@ Strictly aligned with Apollo-Standard specifications:
 from __future__ import annotations
 
 import csv
+import importlib.resources
 import io
+import json
 import math
 import tempfile
 from contextlib import closing
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -28,41 +31,20 @@ from DefFileGenerator.extractor import _check_excel_archive, _read_excel_data
 from DefFileGenerator.io_utils import atomic_copy_file, staged_text_output
 from DefFileGenerator.production_governor import verify_file_pillars
 
-# Mapping of raw units to clean Webdyn units
-UNIT_MAP = {
-    "kw": "kW",
-    "KW": "kW",
-    "kW": "kW",
-    "kvar": "kvar",
-    "kVar": "kvar",
-    "KWh": "kWh",
-    "kwh": "kWh",
-    "KWH": "kWh",
-    "v": "V",
-    "V": "V",
-    "a": "A",
-    "A": "A",
-    "w": "W",
-    "W": "W",
-    "va": "VA",
-    "VA": "VA",
-    "var": "var",
-    "Var": "var",
-    "hz": "Hz",
-    "Hz": "Hz",
-    "%": "%",
-    "%rh": "%RH",
-    "%RH": "%RH",
-    "℃": "°C",
-    "°c": "°C",
-    "degc": "°C",
-    "bar": "bar",
-    "Bar": "bar",
-    "s": "s",
-    "mv": "mV",
-    "mV": "mV",
-    "%/s": "%/s",
-}
+
+@lru_cache(maxsize=1)
+def _load_x7_data() -> dict[str, Any]:
+    raw = (
+        importlib.resources.files(__package__ or "DefFileGenerator.vendors")
+        .joinpath("data/x7.json")
+        .read_text(encoding="utf-8")
+    )
+    data: dict[str, Any] = json.loads(raw)
+    return data
+
+
+_X7_DATA = _load_x7_data()
+UNIT_MAP: dict[str, str] = dict(_X7_DATA["unit_map"])
 
 
 def normalize_unit(raw_unit: Any) -> str:
@@ -80,17 +62,8 @@ def normalize_datatype(raw_type: Any, is_string: bool = False) -> str:
     if not raw_type:
         return "U16"
     t_str = str(raw_type).strip().upper()
-    if t_str in ("UINT16", "U16"):
-        return "U16"
-    if t_str in ("INT16", "I16"):
-        return "I16"
-    if t_str in ("UINT32", "U32"):
-        return "U32"
-    if t_str in ("INT32", "I32"):
-        return "I32"
-    if t_str in ("FLOAT32", "FLOAT", "F32"):
-        return "F32"
-    return "U16"
+    dtype_map: dict[str, str] = _load_x7_data()["datatype_map"]
+    return dtype_map.get(t_str, "U16")
 
 
 def compute_coefficients(scale: Any) -> tuple[float, float]:
@@ -101,18 +74,9 @@ def compute_coefficients(scale: Any) -> tuple[float, float]:
     if scale is None:
         return 1.0, 0.0
     scale_str = str(scale).strip()
-    if scale_str == "10":
-        return 0.1, 0.0
-    if scale_str == "100":
-        return 0.01, 0.0
-    if scale_str == "1000":
-        return 0.001, 0.0
-    if scale_str == "0.01":
-        return 0.01, 0.0
-    if scale_str == "0.1":
-        return 0.1, 0.0
-    if scale_str == "1":
-        return 1.0, 0.0
+    scale_map: dict[str, float] = _load_x7_data()["scale_map"]
+    if scale_str in scale_map:
+        return float(scale_map[scale_str]), 0.0
     try:
         val = float(scale_str)
         if not math.isfinite(val) or val == 0.0:
@@ -214,6 +178,19 @@ def parse_x7_workbook(xlsx_path: Path | str) -> dict[str, list[dict[str, Any]]]:
 
 def _parse_x7_workbook_sheets(wb: openpyxl.Workbook) -> dict[str, list[dict[str, Any]]]:
     """Extract X7 register definitions from an open openpyxl workbook."""
+    x7_data = _load_x7_data()
+    ems_telemetry_tags: dict[str, list[str]] = x7_data["ems_telemetry_tags"]
+    ems_signaling_tags: dict[str, list[str]] = x7_data["ems_signaling_tags"]
+    ems_control_tags: dict[str, str] = x7_data["ems_control_tags"]
+    ems_adjustment_tags: dict[str, str] = x7_data["ems_adjustment_tags"]
+    bms_telemetry_tags: dict[str, list[str]] = x7_data["bms_telemetry_tags"]
+    other_telemetry_string_addrs = set(x7_data["other_telemetry_string_addrs"])
+    meter1_tags: dict[str, str] = x7_data["meter1_tags"]
+    cabinet_aux_tags: dict[str, str] = x7_data["cabinet_aux_tags"]
+    pcs_tags: dict[str, str] = x7_data["pcs_tags"]
+    pcs_unit_overrides: dict[str, str] = x7_data["pcs_unit_overrides"]
+    pcs_alarm_keywords: list[str] = x7_data["pcs_alarm_keywords"]
+    other_signaling_tags: dict[str, str] = x7_data["other_signaling_tags"]
 
     # Structure to hold parsed registers per subsystem
     parsed: dict[str, list[dict[str, Any]]] = {
@@ -248,57 +225,9 @@ def _parse_x7_workbook_sheets(wb: openpyxl.Workbook) -> dict[str, list[dict[str,
         # Determine tag & action
         action = "4"
         tag = ""
-        if addr == 101:
-            tag = "P_AC"
-        elif addr == 103:
-            tag = "U_DC"
-        elif addr == 104:
-            tag = "I_DC"
-        elif addr == 105:
-            tag = "SOC"
-        elif addr == 106:
-            tag = "STATE_BAT"
-            action = "9"
-        elif addr == 107:
-            tag = "NUM_CELLS"
-        elif addr == 108:
-            tag = "T_BAT_AVG"
-        elif addr == 109:
-            tag = "T_BAT_DIFF_MAX"
-        elif addr == 110:
-            tag = "U_CELL_MAX"
-        elif addr == 111:
-            tag = "U_CELL_MIN"
-        elif addr == 114:
-            tag = "STATE_SYS"
-            action = "9"
-        elif addr == 115:
-            tag = "STATE_RUN"
-            action = "9"
-        elif addr == 116:
-            tag = "FLAG_AC_SERIES"
-        elif addr == 117:
-            tag = "P_RATED"
-        elif addr == 138:
-            tag = "FW_VER_EMS"
-        elif addr == 162:
-            tag = "SN_EMS"
-        elif addr == 186:
-            tag = "VER_PROTO"
-        elif addr == 32000:
-            tag = "SERIAL"
-        elif addr == 32024:
-            tag = "SN_PACK_1"
-        elif addr == 32048:
-            tag = "SN_PACK_2"
-        elif addr == 32072:
-            tag = "SN_PACK_3"
-        elif addr == 32096:
-            tag = "SN_PACK_4"
-        elif addr == 32120:
-            tag = "FW_VER"
-        elif addr == 32144:
-            tag = "HW_VER"
+        mapped = ems_telemetry_tags.get(str(addr))
+        if mapped is not None:
+            tag, action = mapped[0], mapped[1]
         elif isinstance(addr, int) and 40000 <= addr <= 40018:
             f_idx = (addr - 40000) // 2 + 1
             tag = f"FAULT_CODE_{f_idx}"
@@ -334,16 +263,9 @@ def _parse_x7_workbook_sheets(wb: openpyxl.Workbook) -> dict[str, list[dict[str,
 
         tag = ""
         action = "1"
-        if addr == 4199:
-            tag = "CMD_MS_WORK_MODE"
-        elif addr == 4200:
-            tag = "STATE_MS_MODE"
-            action = "4"
-        elif addr == 4201:
-            tag = "CMD_MS_SETTINGS"
-        elif addr == 4203:
-            tag = "NUM_MS_DEVICES"
-            action = "4"
+        mapped_sig = ems_signaling_tags.get(str(addr))
+        if mapped_sig is not None:
+            tag, action = mapped_sig[0], mapped_sig[1]
 
         reg_entry = {
             "fc": "3",
@@ -373,20 +295,8 @@ def _parse_x7_workbook_sheets(wb: openpyxl.Workbook) -> dict[str, list[dict[str,
         coef_a, coef_b = compute_coefficients(raw_scale)
         dtype = normalize_datatype(raw_type)
 
-        tag = ""
-        if addr == 2000:
-            tag = "CMD_START_STOP"
-        elif addr == 2050:
-            tag = "CMD_OFFGRID_EN"
-        elif addr == 2051:
-            tag = "CMD_GRID_CHG_EN"
-        elif addr == 2053:
-            tag = "CMD_FEED_LIM_EN"
-        elif addr == 2054:
-            tag = "CMD_FEED_LIM_VAL"
-        elif addr == 2999:
-            tag = "CMD_SCHED_MODE_FLAG"
-        elif isinstance(addr, int) and 3000 <= addr <= 3437:
+        tag = ems_control_tags.get(str(addr), "")
+        if not tag and isinstance(addr, int) and 3000 <= addr <= 3437:
             # Mode scheduler slot
             slot = (addr - 3000) // 60 + 1
             offset = (addr - 3000) % 60
@@ -427,39 +337,7 @@ def _parse_x7_workbook_sheets(wb: openpyxl.Workbook) -> dict[str, list[dict[str,
         coef_a, coef_b = compute_coefficients(raw_scale)
         addr_str = f"{addr}_24" if dtype == "STRING" else str(addr)
 
-        tag = ""
-        if addr == 80:
-            tag = "CMD_BACKUP_RESERVE_SOC"
-        elif addr == 81:
-            tag = "CMD_SOC_MAX"
-        elif addr == 82:
-            tag = "CMD_SOC_MIN"
-        elif addr == 83:
-            tag = "CMD_GRID_CHG_VAL"
-        elif addr == 93:
-            tag = "CMD_MODBUS_TIMEOUT"
-        elif addr == 94:
-            tag = "CMD_FAULT_RESET"
-        elif addr == 95:
-            tag = "CMD_COMM_LOSS_STRAT_EN"
-        elif addr == 99:
-            tag = "CMD_PV_PWR_SETPOINT"
-        elif addr == 100:
-            tag = "CMD_PWR_CTRL_MODE"
-        elif addr == 102:
-            tag = "CMD_MODE"
-        elif addr == 104:
-            tag = "CMD_CTRL_SRC"
-        elif addr == 105:
-            tag = "CMD_PWR_SETPOINT"
-        elif addr == 106:
-            tag = "CMD_Q_EN"
-        elif addr == 107:
-            tag = "CMD_Q_SETPOINT"
-        elif addr == 109:
-            tag = "CMD_RAMP_RATE"
-        elif addr == 900:
-            tag = "SN_MACHINE"
+        tag = ems_adjustment_tags.get(str(addr), "")
 
         reg_entry = {
             "fc": "3",
@@ -540,45 +418,9 @@ def _parse_x7_workbook_sheets(wb: openpyxl.Workbook) -> dict[str, list[dict[str,
         coef_a, coef_b = compute_coefficients(raw_scale)
         action = "4"
         tag = ""
-        if addr == 200:
-            tag = "SOC_RACK"
-        elif addr == 201:
-            tag = "SOH_RACK"
-        elif addr == 202:
-            tag = "STATE_RACK"
-            action = "9"
-        elif addr == 203:
-            tag = "U_DC_RACK"
-        elif addr == 204:
-            tag = "I_DC_RACK"
-        elif addr == 207:
-            tag = "T_CELL_MAX"
-        elif addr == 208:
-            tag = "T_CELL_MIN"
-        elif addr == 211:
-            tag = "U_CELL_MAX_RACK"
-        elif addr == 212:
-            tag = "NUM_CELL_U_MAX"
-        elif addr == 213:
-            tag = "U_CELL_MIN_RACK"
-        elif addr == 214:
-            tag = "NUM_CELL_U_MIN"
-        elif addr == 215:
-            tag = "T_CELL_MAX_RACK"
-        elif addr == 216:
-            tag = "NUM_CELL_T_MAX"
-        elif addr == 217:
-            tag = "T_CELL_MIN_RACK"
-        elif addr == 218:
-            tag = "NUM_CELL_T_MIN"
-        elif addr == 223:
-            tag = "U_CELL_DIFF_MAX"
-        elif addr == 224:
-            tag = "P_DC_RACK"
-        elif addr == 227:
-            tag = "E_CHG_RACK_TOT"
-        elif addr == 229:
-            tag = "E_DISCHG_RACK_TOT"
+        mapped_bms = bms_telemetry_tags.get(str(addr))
+        if mapped_bms is not None:
+            tag, action = mapped_bms[0], mapped_bms[1]
 
         reg_entry = {
             "fc": "4",
@@ -659,9 +501,7 @@ def _parse_x7_workbook_sheets(wb: openpyxl.Workbook) -> dict[str, list[dict[str,
         remark = str(r[11]) if len(r) > 11 and r[11] else ""
 
         is_string = (
-            "24 bit" in remark.lower()
-            or raw_type is None
-            and addr in (31000, 31024, 31096, 31120, 31144)
+            "24 bit" in remark.lower() or raw_type is None and addr in other_telemetry_string_addrs
         )
         dtype = normalize_datatype(raw_type, is_string=is_string)
         coef_a, coef_b = compute_coefficients(raw_scale)
@@ -670,51 +510,7 @@ def _parse_x7_workbook_sheets(wb: openpyxl.Workbook) -> dict[str, list[dict[str,
         # Classify by device subsystem
         if 55100 <= addr <= 55121:
             # Meter 1 (Power Grid)
-            tag = ""
-            if addr == 55100:
-                tag = "U_AC_GRID_1"
-            elif addr == 55101:
-                tag = "U_AC_GRID_2"
-            elif addr == 55102:
-                tag = "U_AC_GRID_3"
-            elif addr == 55103:
-                tag = "I_AC_GRID_1"
-            elif addr == 55104:
-                tag = "I_AC_GRID_2"
-            elif addr == 55105:
-                tag = "I_AC_GRID_3"
-            elif addr == 55106:
-                tag = "U_AC_GRID_12"
-            elif addr == 55107:
-                tag = "U_AC_GRID_23"
-            elif addr == 55108:
-                tag = "U_AC_GRID_31"
-            elif addr == 55109:
-                tag = "P_AC_GRID_1"
-            elif addr == 55110:
-                tag = "P_AC_GRID_2"
-            elif addr == 55111:
-                tag = "P_AC_GRID_3"
-            elif addr == 55112:
-                tag = "P_AC_GRID"
-            elif addr == 55113:
-                tag = "Q_AC_GRID_1"
-            elif addr == 55114:
-                tag = "Q_AC_GRID_2"
-            elif addr == 55115:
-                tag = "Q_AC_GRID_3"
-            elif addr == 55116:
-                tag = "Q_AC_GRID"
-            elif addr == 55117:
-                tag = "PF_GRID_1"
-            elif addr == 55118:
-                tag = "PF_GRID_2"
-            elif addr == 55119:
-                tag = "PF_GRID_3"
-            elif addr == 55120:
-                tag = "PF_GRID"
-            elif addr == 55121:
-                tag = "FREQ_GRID"
+            tag = meter1_tags.get(str(addr), "")
 
             parsed["meters"].append(
                 {
@@ -766,11 +562,7 @@ def _parse_x7_workbook_sheets(wb: openpyxl.Workbook) -> dict[str, list[dict[str,
 
         elif 60100 <= addr <= 60105 or 60110 <= addr <= 60111:
             # Cabinet Auxiliaries (Liquid Cooler / Dehumidifier Telemetry)
-            tag = ""
-            if addr == 60110:
-                tag = "ENV_HUMIDITY"
-            elif addr == 60111:
-                tag = "ENV_TEMPERATURE"
+            tag = cabinet_aux_tags.get(str(addr), "")
             parsed["cabinet"].append(
                 {
                     "fc": "4",
@@ -787,110 +579,17 @@ def _parse_x7_workbook_sheets(wb: openpyxl.Workbook) -> dict[str, list[dict[str,
 
         else:
             # PCS Inverter Data, Energies, and Parameters
-            tag = ""
-            if addr == 55755:
-                tag = "U_AC_1"
-            elif addr == 55756:
-                tag = "U_AC_2"
-            elif addr == 55757:
-                tag = "U_AC_3"
-            elif addr == 55758:
-                tag = "I_AC_1"
-            elif addr == 55759:
-                tag = "I_AC_2"
-            elif addr == 55760:
-                tag = "I_AC_3"
-            elif addr == 55761:
-                tag = "P_AC_1"
-            elif addr == 55762:
-                tag = "P_AC_2"
-            elif addr == 55763:
-                tag = "P_AC_3"
-            elif addr == 55764:
-                tag = "P_AC_INV_TOTAL"
-            elif addr == 55765:
-                tag = "Q_AC_1"
-            elif addr == 55766:
-                tag = "Q_AC_2"
-            elif addr == 55767:
-                tag = "Q_AC_3"
-            elif addr == 55769:
-                tag = "Q_AC_INV_TOTAL"
-                raw_unit = "Var"  # Beta workbook transposed VA/Var with 55773
-            elif addr == 55770:
-                tag = "S_AC_1"
-            elif addr == 55771:
-                tag = "S_AC_2"
-            elif addr == 55772:
-                tag = "S_AC_3"
-            elif addr == 55773:
-                tag = "S_AC_INV_TOTAL"
-                raw_unit = "VA"  # Beta workbook transposed VA/Var with 55769
-            elif addr == 55774:
-                tag = "PF"
-            elif addr == 55775:
-                tag = "FREQ"
-            elif addr == 55776:
-                tag = "T_INT"
-            elif 55800 <= addr <= 55847:
+            tag = pcs_tags.get(str(addr), "")
+            if str(addr) in pcs_unit_overrides:
+                raw_unit = pcs_unit_overrides[str(addr)]
+            if not tag and 55800 <= addr <= 55847:
                 offset = addr - 55800
                 pv_no = (offset // 3) + 1
                 prefix = ("U_DC_PV", "I_DC_PV", "P_DC_PV")[offset % 3]
                 tag = f"{prefix}{pv_no}"
-            elif addr == 55940:
-                tag = "E_TOT_PV"
-            elif addr == 55942:
-                tag = "STATE_GRID"
-            elif addr == 55943:
-                tag = "E_TOT_FEED_GRID"
-            elif addr == 55945:
-                tag = "E_TOT_BUY_GRID"
-            elif addr == 55950:
-                tag = "E_TOT_BAT_CHG"
-            elif addr == 55952:
-                tag = "E_TOT_BAT_DISCHG"
-            elif addr == 55954:
-                tag = "E_DAY_BAT_CHG"
-            elif addr == 55955:
-                tag = "E_DAY_BAT_DISCHG"
-            elif addr == 55956:
-                tag = "E_TOT"
-            elif addr == 55958:
-                tag = "E_DAY"
-            elif addr == 55959:
-                tag = "E_TOT_PV_CHG"
-            elif addr == 55961:
-                tag = "E_TOT_GRID_CHG"
-            elif addr == 55963:
-                tag = "RACK_MAX_ENERGY"
-            elif addr == 55964:
-                tag = "AVAIL_DISCHG_ENERGY"
-            elif addr == 55965:
-                tag = "AVAIL_CHG_ENERGY"
-            elif addr == 31000:
-                tag = "SN_PCS"
-            elif addr == 31024:
-                tag = "FW_VER_ARM"
-            elif addr == 31096:
-                tag = "FW_VER_DSP_MASTER"
-            elif addr == 31120:
-                tag = "FW_VER_DSP_SLAVE"
-            elif addr == 31144:
-                tag = "FW_VER_AFCI"
 
             pcs_action = "4"
-            if any(
-                kw in name.lower()
-                for kw in (
-                    "fault",
-                    "alarm",
-                    "warning",
-                    "error",
-                    "trip",
-                    "protection",
-                    "status_alarm",
-                )
-            ):
+            if any(kw in name.lower() for kw in pcs_alarm_keywords):
                 pcs_action = "9"
 
             parsed["pcs"].append(
@@ -929,42 +628,8 @@ def _parse_x7_workbook_sheets(wb: openpyxl.Workbook) -> dict[str, list[dict[str,
             raw_type = r[6] if len(r) > 6 else None
             dtype = normalize_datatype(raw_type)
 
-            tag = ""
-            if addr == 55100:
-                tag = "ALARM_PCS_METER_COMM"
-            elif addr == 54200:
-                tag = "ALARM_EMERGENCY_STOP"
-            elif addr == 54201:
-                tag = "ALARM_SURGE"
-            elif addr == 54202:
-                tag = "ALARM_WATER_IMMERSION"
-            elif addr == 54203:
-                tag = "ALARM_FIRE_EXTINGUISHER"
-            elif addr == 54204:
-                tag = "ALARM_SMOKE_DETECTOR"
-            elif addr == 54205:
-                tag = "ALARM_ACCESS_CONTROL"
-            elif addr == 54206:
-                tag = "ALARM_TEMP_SENSING"
-            elif addr == 54207:
-                tag = "STATE_FAN"
-            elif addr == 54208:
-                tag = "STATE_AIR_OUTLET"
-            elif addr == 54209:
-                tag = "STATE_AIR_INLET"
-            elif addr == 54210:
-                tag = "ALARM_COMBUSTIBLE_GAS_FAULT"
-            elif addr == 54211:
-                tag = "ALARM_COMBUSTIBLE_GAS"
-            elif addr == 55350:
-                tag = "ALARM_DEHUM_COMM"
-            elif addr == 56000:
-                tag = "ALARM_LIQUID_COOLING_COMM"
-            elif addr == 55750:
-                tag = "ALARM_PCS_EMS_COMM"
-            elif addr == 55751:
-                tag = "ALARM_BMS_EMS_COMM"
-            elif 56100 <= addr <= 56125:
+            tag = other_signaling_tags.get(str(addr), "")
+            if not tag and 56100 <= addr <= 56125:
                 off = addr - 56100
                 tag = f"DIAG_PERIPHERAL_{off}"
 
@@ -1016,18 +681,7 @@ def _parse_x7_workbook_sheets(wb: openpyxl.Workbook) -> dict[str, list[dict[str,
     # Combines: ems + bms_summary + meters + pcs + cabinet + bms_cells
     # Ensures tag uniqueness across the entire system
     seen_single_tags: set[str] = set()
-    single_tag_whitelist = {
-        "P_AC",
-        "Q_AC",
-        "S_AC",
-        "P_DC",
-        "FREQ",
-        "PF",
-        "E_TOT",
-        "E_DAY",
-        "MODEL",
-        "SERIAL",
-    }
+    single_tag_whitelist = set(x7_data["single_tag_whitelist"])
 
     all_in_one_regs: list[dict[str, Any]] = []
 
@@ -1079,19 +733,9 @@ def generate_all_x7_definitions(
 
     generated_files: dict[str, Path] = {}
 
-    targets = [
-        ("BAT_X7_BESS-AllInOne.csv", "Battery", "X7", "BESS-AllInOne", parsed["all_in_one"]),
-        ("BAT_X7_EMS.csv", "Battery", "X7", "EMS", parsed["ems"]),
-        ("BAT_X7_BMS.csv", "Battery", "X7", "BMS", parsed["bms_summary"]),
-        ("BAT_X7_BMS-Cells.csv", "Battery", "X7", "BMS-Cells", parsed["bms_cells"]),
-        ("MET_X7_Meters.csv", "Meter", "X7", "Meters", parsed["meters"]),
-        ("INV_X7_PCS.csv", "Inverter", "X7", "PCS", parsed["pcs"]),
-        ("OTH_X7_Cabinet.csv", "Other", "X7", "Cabinet", parsed["cabinet"]),
-    ]
-
-    for fname, cat, mfg, model, regs in targets:
+    for fname, cat, mfg, model, parsed_key in _load_x7_data()["targets"]:
         target_path = out_dir / fname
-        write_definition_file(target_path, cat, mfg, model, regs)
+        write_definition_file(target_path, cat, mfg, model, parsed[parsed_key])
         generated_files[fname] = target_path
 
     return generated_files
@@ -1111,13 +755,7 @@ def deploy_redundant_definitions(
     - tagged_definitions/
     """
     ws = Path(workspace_dir)
-    target_dirs = [
-        ws / "production",
-        ws / "Definitions" / "X7",
-        ws / "X7_Definitions",
-        ws / "generated_definitions",
-        ws / "tagged_definitions",
-    ]
+    target_dirs = [ws.joinpath(*parts) for parts in _load_x7_data()["redundant_target_subdirs"]]
 
     for d in target_dirs:
         d.mkdir(parents=True, exist_ok=True)

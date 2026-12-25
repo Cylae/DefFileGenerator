@@ -383,9 +383,9 @@ def _parse_alphaess_smile_t30(pdf_path: Path) -> tuple[SolarPoint, ...]:
                     elif addr == 0x0100:
                         tag = "U_BAT"
                     elif addr == 0x0101:
-                        tag = "I_BAT"
+                        tag = "I_DC"
                     elif addr == 0x0126:
-                        tag = "P_BAT"
+                        tag = "P_DC"
 
                     points.append(
                         SolarPoint(

@@ -20,6 +20,8 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import importlib.resources
+import json
 import logging
 import math
 import os
@@ -33,6 +35,7 @@ from collections.abc import Callable
 from collections.abc import Generator as AbcGenerator
 from contextlib import contextmanager
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -41,99 +44,24 @@ from DefFileGenerator.io_utils import DefinitionIndex, iter_definition_csvs, sta
 from DefFileGenerator.production_governor import VALID_ACTIONS, verify_file_pillars
 from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini, verify_webdynsun_ini
 
-VALID_PREFIXES = ("INV", "MET", "SEN", "BAT", "COM", "OTH")
-LEGACY_RANGE_PREFIX = "Legacy_"
-PREFIX_PRIORITY: dict[str, int] = {
-    "INV": 6,
-    "BAT": 5,
-    "MET": 4,
-    "SEN": 3,
-    "COM": 2,
-    "OTH": 1,
-}
-PREFIX_TO_CATEGORY: dict[str, str] = {
-    "INV": "Inverter",
-    "MET": "Meter",
-    "SEN": "Sensor",
-    "BAT": "Battery",
-    "COM": "Logger",
-    "OTH": "Other",
-}
 
-MANUFACTURER_ALIASES: dict[str, str] = {
-    "foxess": "FoxESS",
-    "fox_ess": "FoxESS",
-    "fox ess": "FoxESS",
-    "goodwe": "GoodWe",
-    "goodwee": "GoodWe",
-    "carlo": "CarloGavazzi",
-    "carlogavazzi": "CarloGavazzi",
-    "carlo_gavazzi": "CarloGavazzi",
-    "carlo gavazzi": "CarloGavazzi",
-    "marsenergy": "MarsRenewable",
-    "mars_energy": "MarsRenewable",
-    "marsrenewable": "MarsRenewable",
-    "mars_renewable": "MarsRenewable",
-    "mars renewable": "MarsRenewable",
-    "schneider": "Schneider",
-    "schneider_electric": "Schneider",
-    "sma": "SMA",
-    "abb": "ABB",
-    "powerone": "ABB",
-    "power-one": "ABB",
-    "huawei": "Huawei",
-    "huwai": "Huawei",
-    "solplanet": "Solplanet",
-    "sungrow": "Sungrow",
-    "growatt": "Growatt",
-    "fronius": "Fronius",
-    "solaredge": "SolarEdge",
-    "socomec": "Socomec",
-    "chint": "Chint",
-    "chint power": "Chint",
-    "dyness": "Dyness",
-    "dyness battery": "Dyness",
-    "dyness_battery": "Dyness",
-    "x7": "X7",
-    "kaco": "Kaco",
-    "ingeteam": "Ingeteam",
-    "delta": "Delta",
-    "deltaohm": "DeltaOhm",
-    "solis": "Solis",
-    "ginlong_solis": "Solis",
-    "saj": "SAJ",
-    "janitza": "Janitza",
-    "legrand": "Legrand",
-    "cyberpower": "CyberPower",
-    "acrel": "Acrel",
-    "victron": "Victron",
-    "deye": "Deye",
-    "deye inverter": "Deye",
-    "kehua": "Kehua",
-    "sofarsolar": "SofarSolar",
-    "solax": "SolaX",
-    "solax_x1_x3_generic": "SolaX",
-    "a_eberle": "AEberle",
-    "aeberle": "AEberle",
-    "ecs_optec": "EcsOptec",
-    "ecsoptec": "EcsOptec",
-    "meier_nt": "MeierNT",
-    "meiernt": "MeierNT",
-    "kostal": "Kostal",
-    "webdyn": "Webdyn",
-    "alrosolar": "AlroSolar",
-    "alro solar": "AlroSolar",
-    "hoymiles": "Hoymiles",
-    "hyxi": "Hyxi",
-    "hyxipower": "Hyxi",
-    "kippzonen": "KippZonen",
-    "kipp_zonen": "KippZonen",
-    "slenergy": "SLEnergy",
-    "answerdrives": "AnswerDrives",
-    "chauvinarnoux": "ChauvinArnoux",
-    "chauvin-arnoux": "ChauvinArnoux",
-    "cefem": "Cefem",
-}
+@lru_cache(maxsize=1)
+def _load_consolidator_data() -> dict[str, Any]:
+    raw = (
+        importlib.resources.files("DefFileGenerator.vendors")
+        .joinpath("data/range_consolidator.json")
+        .read_text(encoding="utf-8")
+    )
+    data: dict[str, Any] = json.loads(raw)
+    return data
+
+
+_DATA = _load_consolidator_data()
+VALID_PREFIXES: tuple[str, ...] = tuple(_DATA["valid_prefixes"])
+LEGACY_RANGE_PREFIX: str = str(_DATA["legacy_range_prefix"])
+PREFIX_PRIORITY: dict[str, int] = dict(_DATA["prefix_priority"])
+PREFIX_TO_CATEGORY: dict[str, str] = dict(_DATA["prefix_to_category"])
+MANUFACTURER_ALIASES: dict[str, str] = dict(_DATA["manufacturer_aliases"])
 
 
 _SUPPRESS_TLS = threading.local()
@@ -208,25 +136,37 @@ def safe_dir_token(raw: str) -> str:
     return cleaned or "General"
 
 
+def _matches_range_rule(u: str, rule: dict[str, Any]) -> bool:
+    if "all_any_of" in rule:
+        all_of: list[str] = rule.get("all_of", [])
+        all_any_of: list[str] = rule["all_any_of"]
+        return all(t in u for t in all_of) and any(t in u for t in all_any_of)
+    if "any_of" in rule and any(t in u for t in rule["any_of"]):
+        return True
+    if "all_of" in rule and all(t in u for t in rule["all_of"]):
+        return True
+    if "exact" in rule and u in rule["exact"]:
+        return True
+    if "startswith" in rule and u.startswith(str(rule["startswith"])):
+        return True
+    if "endswith" in rule and u.endswith(str(rule["endswith"])):
+        return True
+    if "regex" in rule and re.search(str(rule["regex"]), u) is not None:
+        return True
+    return False
+
+
 def canonical_manufacturer(raw_mfg: str, csv_header_mfg: str = "", filename: str = "") -> str:
     """Resolve a vendor name/header/filename into its canonical PascalCase folder."""
+    data = _load_consolidator_data()
     fn_lower = filename.lower()
-    if fn_lower.startswith(("marslocalcontroller", "marsrenewable", "marsenergy")):
-        return "MarsRenewable"
-    if fn_lower.startswith(("foxess_", "fox_ess_")):
-        return "FoxESS"
+    for ov in data["filename_prefix_overrides"]:
+        if fn_lower.startswith(tuple(ov["prefixes"])):
+            return str(ov["manufacturer"])
+    unknown_tokens = set(data["unknown_manufacturer_tokens"])
     for candidate in (raw_mfg, csv_header_mfg):
         c = candidate.strip()
-        if not c or c.lower() in {
-            "unknown",
-            "generic",
-            "manufacturer",
-            "vendor",
-            "5",
-            "k",
-            "map",
-            "power",
-        }:
+        if not c or c.lower() in unknown_tokens:
             continue
         key = c.lower().replace("-", "_")
         if key in MANUFACTURER_ALIASES:
@@ -239,64 +179,27 @@ def canonical_manufacturer(raw_mfg: str, csv_header_mfg: str = "", filename: str
 
 def _canonical_foxess_range(name: str) -> str:
     u = name.upper()
-    if "P3_H3_SMART_COMMON" in u or ("P3" in u and "H3" in u and "SMART" in u):
-        return "P3_H3_Smart_Common"
-    if "P3_H3_PRO" in u or "P3_H3PRO" in u or "P3H3" in u:
-        return "P3_H3_Pro"
-    if "H3_PRO" in u or "H3PRO" in u:
-        return "H3_Pro"
-    if "P3_PRO" in u or "P3PRO" in u:
-        return "P3_Pro"
-    if "BATTERY_HV" in u or "ECS_EP" in u or "MIRA" in u:
-        return "Battery_HV_ECS_EP_Mira"
-    if "METER_CT" in u:
-        return "Meter_CT"
-    if "SENSOR_ENV" in u:
-        return "Sensor_Environment"
-    if "H1_G1" in u or "AC1" in u or "AIO_H1" in u or "AIO-H1" in u:
-        return "H1_G1_AC1"
-    if "H1_G2" in u or "H1G2" in u or "H1_P1" in u:
-        return "H1_G2_P1"
-    if "H1_US" in u or "H1US" in u:
-        return "H1_US"
-    if "H3_SMART" in u or "H3SMART" in u:
-        return "H3_Smart"
-    if re.search(r"(?:^|_)P3(?:_GENERIC)?$", u) or "P3_SMART" in u or "P3SMART" in u:
-        return "P3"
-    if "H3_AC3" in u or "AIO_H3" in u or "AIO-H3" in u or re.search(r"(?:^|_)H3(?:_GENERIC)?$", u):
-        return "H3"
-    if "KH_SERIES" in u or u.startswith("KH"):
-        return "KH_Series"
-    if "R_V_H3PLUS" in u or "RV_H3PLUS" in u or "H3PLUS" in u or "GMAXPLUS" in u:
-        return "R_V_H3plus_GmaxPlus"
-    if "G-MAX" in u or "G_MAX" in u or "GMAX" in u:
-        return "G_MAX"
-    if "RSERIES" in u or "R_SERIES" in u or "MODBUS_PROTOCOL" in u:
-        return "R_Series"
+    for rule in _load_consolidator_data()["foxess_range_rules"]:
+        if _matches_range_rule(u, rule):
+            return str(rule["range"])
     return "General"
 
 
 def canonical_range(mfg: str, filename: str, model_hdr: str = "") -> str:
     """Classify an equipment definition into a canonical non-overlapping range folder."""
+    data = _load_consolidator_data()
     stem = Path(filename).stem
     if mfg == "FoxESS":
         return _canonical_foxess_range(stem)
-    if mfg == "X7":
-        return "X7_BESS"
-    if mfg == "Dyness":
-        return "DH_Series"
+    direct_ranges: dict[str, str] = data["direct_manufacturer_ranges"]
+    if mfg in direct_ranges:
+        return direct_ranges[mfg]
 
+    extra_prefixes = set(data["extra_manufacturer_prefixes"])
     parts = stem.split("_")
     if len(parts) >= 3 and parts[0].upper() in (*VALID_PREFIXES, "WPM"):
         rest = "_".join(parts[2:])
-    elif len(parts) >= 2 and parts[0].upper() in {
-        "FOXESS",
-        "FOX",
-        "DYNESS",
-        "X7",
-        "MARS",
-        "MARSRENEWABLE",
-    }:
+    elif len(parts) >= 2 and parts[0].upper() in extra_prefixes:
         rest = "_".join(parts[1:])
     else:
         rest = stem
@@ -304,142 +207,20 @@ def canonical_range(mfg: str, filename: str, model_hdr: str = "") -> str:
     u = rest.upper()
 
     if mfg == "MarsRenewable":
-        if "UNIT1" in u or "ALLINONE" in u or "ALL_IN_ONE" in u or u in {"WEBDYN"}:
-            return "LocalController_Unit1"
-        if "COMMANDES" in u or "EMS" in u or u in {"LOCALCONTROLER", "LOCALCONTROLLER"}:
-            return "LocalController_EMS"
-        if "PCS" in u and ("BANK" in u or "RACK" in u):
-            return "LocalController_PCS_Bank"
-        if "RACK" in u or "CELL" in u:
-            return "LocalController_Rack_Cell"
-        if "LC-AC" in u or "LC_AC" in u or "LIQUIDCOOLING-AC" in u:
-            return "LocalController_LC_AC"
-        if "AIRCOOLING" in u or u in {"AC", "AC_1UNIT"} or u.endswith("_AC"):
-            return "LocalController_AirCooling"
-        if "LIQUIDCOOLING" in u or u in {"LC", "LC_1UNIT"} or u.endswith("_LC"):
-            return "LocalController_LiquidCooling"
-        if "METER" in u:
-            return "LocalController_Meter"
-        if "_PV" in u or u.endswith("PV"):
-            return "LocalController_PV"
+        for rule in data["mars_range_rules"]:
+            if _matches_range_rule(u, rule):
+                return str(rule["range"])
         return "LocalController_Unit1"
 
-    if mfg == "Socomec":
-        if "DIGIWARE" in u:
-            return "Diris_Digiware"
-        if "DIRIS_B" in u or "DIRIS-B" in u or "_B10" in u or "_B30" in u:
-            return "Diris_B"
-        if "DIRIS" in u:
-            return "Diris_A"
-        if "E5" in u:
-            return "Countis_E5x"
-        if "E3" in u or "E4" in u:
-            return "Countis_E3x_E4x"
-        if "E2" in u:
-            return "Countis_E2x"
-        if "E0" in u or "E1" in u:
-            return "Countis_E0x_E1x"
+    vendor_rules: dict[str, list[dict[str, Any]]] = data["vendor_range_rules"]
+    if mfg in vendor_rules:
+        for rule in vendor_rules[mfg]:
+            if _matches_range_rule(u, rule):
+                return str(rule["range"])
 
-    if mfg == "SMA":
-        if "STP_X" in u or "TRIPOWER_X" in u or "TRIPOWERX" in u:
-            return "Sunny_Tripower_X"
-        if "SE40" in u or "SMARTENERGY" in u or "SMART_ENERGY" in u:
-            return "Sunny_Tripower_SE"
-        if "CORE1" in u or "50-41" in u:
-            return "Sunny_Tripower_Core1"
-        if "CORE2" in u or "110-60" in u:
-            return "Sunny_Tripower_Core2"
-        if "125-70" in u or "SHP" in u:
-            return "Sunny_Tripower_SHP"
-        if "WEBBOX" in u:
-            return "Webbox"
-        if "STORAGE" in u:
-            return "Sunny_Central_Storage"
-        if "CENTRAL" in u or "SC2" in u:
-            return "Sunny_Central"
-
-    if mfg == "Chint":
-        if "DTSU666-H" in u or "DTSU666_H" in u:
-            return "DTSU666_H"
-        if "DTSU" in u:
-            return "DTSU666"
-        if "DDSU666" in u:
-            return "DDSU666"
-        if "NM8N" in u:
-            return "NM8N_MCCB"
-
-    if mfg == "CarloGavazzi":
-        if any(x in u for x in ("EM330", "EM340", "ET330", "ET340")):
-            return "EM3xx_ET3xx"
-        if any(x in u for x in ("EM111", "EM112", "ET112")):
-            return "EM11x_ET11x"
-        if any(x in u for x in ("EM530", "EM540")):
-            return "EM530_EM540"
-        if any(x in u for x in ("EM24", "EM300", "ET300")):
-            return "EM24_EM300"
-
-    if mfg == "ABB":
-        if "PVI-110" in u or "PVI110" in u or "110_275" in u:
-            return "PVI-110_275"
-        if "PVI-50" in u or "PVI50" in u or "50_60" in u:
-            return "PVI-50_60"
-        if "10.0_ET" in u or "MODBUS_PVI" in u:
-            return "Modbus_PVI"
-        if "TRIO-50" in u or "TRIO_50" in u:
-            return "TRIO_50"
-        if "TRIO" in u:
-            return "TRIO_20_27_6"
-        if "PVS100" in u or "PVS-100" in u:
-            return "PVS100_120"
-        if "PVS800" in u:
-            return "PVS800"
-
-    range_rules: tuple[tuple[str, str], ...] = (
-        ("SUN2000-100", "SUN2000_M0_M2"),
-        ("SUN2000-50", "SUN2000_M0_M2"),
-        ("SUN2000-33", "SUN2000_M0_M2"),
-        ("SUN2000-30", "SUN2000_M3_MA"),
-        ("SUN2000-V4", "SUN2000_V4"),
-        ("SUN2000", "SUN2000"),
-        ("LUNA2000", "LUNA2000"),
-        ("SMARTLOGGER", "SmartLogger"),
-        ("DTSU666-H", "DTSU666_H"),
-        ("SUNNYTRIPOWER", "Sunny_Tripower"),
-        ("SUNNY_TRIPOWER", "Sunny_Tripower"),
-        ("STP", "Sunny_Tripower"),
-        ("SUNNYBOY", "Sunny_Boy"),
-        ("SUNNY_BOY", "Sunny_Boy"),
-        ("TERRA", "Terra_AC_Charger"),
-        ("B21", "B21_B23_B24"),
-        ("M4M", "M4M"),
-        ("M2M", "M2M"),
-        ("EM210", "EM210"),
-        ("EM271", "EM271"),
-        ("PM5000", "PM5000_IEM3000"),
-        ("IEM3000", "PM5000_IEM3000"),
-        ("SYMO", "Symo_Primo_Gen24"),
-        ("GEN24", "Symo_Primo_Gen24"),
-        ("VERTO", "Verto_Inverter"),
-        ("SMART_METER", "Smart_Meter"),
-        ("ASW", "ASW_Series"),
-        ("AILOGGER", "Ai_Logger"),
-        ("AI-LOGGER", "Ai_Logger"),
-        ("SG_SERIES", "SG_Series"),
-        ("SMT_SERIES", "SMT_Series"),
-        ("ET_SERIES", "ET_Series"),
-        ("LYNX", "Lynx_Home"),
-        ("MAX_SERIES", "MAX_Series"),
-        ("SE_SERIES", "SE_Series"),
-        ("SOLARGATE", "Solargate"),
-        ("CPSPV120", "CPSPV120K_140K"),
-        ("CPSHB6000", "CPSHB6000"),
-        ("DH100", "DH_Series"),
-        ("DH200", "DH_Series"),
-        ("DH_SERIES", "DH_Series"),
-    )
-    for needle, target_range in range_rules:
+    for needle, target_range in data["generic_range_rules"]:
         if needle in u:
-            return target_range
+            return str(target_range)
 
     clean = re.sub(
         r"(_?(GENERIC|INVERTER|METER|BATTERY|BMS|EMS|STORAGE|ALL_IN_ONE|ALLINONE|MODBUS|RTU|TCP|FLOAT|INTSF|INT_SF|SUNSPEC|WEBP|ORI|EN_COURS|NOBITFIELD|V\d+(?:\.\d+)*))$",
@@ -648,13 +429,7 @@ def consolidate_range_csvs(
         best_prefix = max(prefixes, key=lambda pr: PREFIX_PRIORITY.get(pr, 0))
     if best_prefix not in VALID_PREFIXES:
         cat_raw = anchor_hdr[1].strip().lower() if len(anchor_hdr) > 1 else ""
-        cat_map = {
-            "inverter": "INV",
-            "meter": "MET",
-            "sensor": "SEN",
-            "battery": "BAT",
-            "logger": "COM",
-        }
+        cat_map: dict[str, str] = _load_consolidator_data()["category_to_prefix"]
         best_prefix = cat_map.get(cat_raw, "OTH")
     category = PREFIX_TO_CATEGORY[best_prefix]
 
@@ -770,17 +545,7 @@ def _body_digest(csv_path: Path) -> str:
 
 
 PROTECTED_INTENTIONAL_RANGES: dict[str, frozenset[str]] = {
-    "FoxESS": frozenset(
-        {
-            "P3_Pro",
-            "H3_Pro",
-            "P3_H3_Pro",
-            "P3",
-            "H3_Smart",
-            "P3_H3_Smart_Common",
-            "H3",
-        }
-    ),
+    k: frozenset(v) for k, v in _DATA["protected_intentional_ranges"].items()
 }
 
 
@@ -984,22 +749,7 @@ def _extract_model_tokens(name: str, mfg_lower: str) -> set[str]:
     """Extract normalized alphanumeric tokens from a CSV filename or folder name."""
     stem = Path(name).stem.lower()
     raw_tokens = [t for t in re.split(r"[^a-z0-9]+", stem) if t]
-    skip = {
-        "inv",
-        "bat",
-        "met",
-        "sen",
-        "com",
-        "oth",
-        "generic",
-        "modbus",
-        "rtu",
-        "tcp",
-        "csv",
-        "series",
-        mfg_lower,
-        "ginlong",
-    }
+    skip = set(_load_consolidator_data()["skip_model_tokens"]) | {mfg_lower}
     return {t for t in raw_tokens if t not in skip and len(t) >= 2}
 
 
@@ -1007,12 +757,7 @@ def resolve_consolidated_source(
     repo_root: Path,
     filename: str,
     network_path: Path | None = None,
-    preferred_subdirs: tuple[str, ...] = (
-        "production",
-        "tagged_definitions",
-        "Definitions",
-        "generated_definitions",
-    ),
+    preferred_subdirs: tuple[str, ...] = tuple(_DATA["preferred_subdirs"]),
 ) -> Path | None:
     """Resolve a legacy or Generic definition filename inside a consolidated catalog tree.
 

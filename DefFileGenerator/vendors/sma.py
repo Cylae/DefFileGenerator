@@ -25,6 +25,7 @@ Strictly enforces:
 from __future__ import annotations
 
 import csv
+import importlib.resources
 import json
 import re
 from functools import lru_cache
@@ -128,17 +129,20 @@ def write_sma_csv(
             writer.writerow(line)
 
 
-_SMA_DATA_PATH = Path(__file__).resolve().parent / "data" / "sma.json"
-
-
 @lru_cache(maxsize=1)
-def _load_sma_data() -> dict[str, list[dict[str, Any]]]:
-    data: dict[str, list[dict[str, Any]]] = json.loads(_SMA_DATA_PATH.read_text(encoding="utf-8"))
+def _load_sma_data() -> dict[str, Any]:
+    raw = (
+        importlib.resources.files(__package__ or "DefFileGenerator.vendors")
+        .joinpath("data/sma.json")
+        .read_text(encoding="utf-8")
+    )
+    data: dict[str, Any] = json.loads(raw)
     return data
 
 
 def _rows_for(key: str) -> list[dict[str, Any]]:
-    return [dict(row) for row in _load_sma_data()[key]]
+    rows: list[dict[str, Any]] = _load_sma_data()[key]
+    return [dict(row) for row in rows]
 
 
 def build_sma_sunny_boy_rows() -> list[dict[str, Any]]:
@@ -255,37 +259,18 @@ def build_sma_stp_125_70_rows(
     with open(html_path, encoding="utf-8", errors="ignore") as f:
         parser.feed(f.read())
 
+    sma_data = _load_sma_data()
+    format_scaling: dict[str, list[float]] = sma_data["stp_125_70_format_scaling"]
+    dtype_map: dict[str, str] = sma_data["stp_125_70_dtype_map"]
+
     def get_scaling(dformat: str) -> tuple[float, float]:
-        fmt = dformat.strip().upper()
-        if fmt == "FIX0":
-            return 1.0, 0.0
-        elif fmt == "FIX1":
-            return 0.1, 0.0
-        elif fmt == "FIX2":
-            return 0.01, 0.0
-        elif fmt == "FIX3":
-            return 0.001, 0.0
-        elif fmt == "FIX4":
-            return 0.0001, 0.0
-        elif fmt == "TEMP":
-            return 0.1, 0.0
+        pair = format_scaling.get(dformat.strip().upper())
+        if pair is not None:
+            return float(pair[0]), float(pair[1])
         return 1.0, 0.0
 
     def get_webdyn_type(dtype: str) -> str:
-        dt = dtype.strip().upper()
-        if dt == "U32":
-            return "U32"
-        elif dt == "S32":
-            return "I32"
-        elif dt == "U64":
-            return "U64"
-        elif dt == "S16":
-            return "I16"
-        elif dt == "U16":
-            return "U16"
-        elif dt in ("STR32", "STRING"):
-            return "STRING"
-        return "U32"
+        return dtype_map.get(dtype.strip().upper(), "U32")
 
     seen_addrs: dict[str, list[str]] = {}
     for r in parser.rows:
@@ -303,111 +288,8 @@ def build_sma_stp_125_70_rows(
 
     sorted_addrs = sorted(seen_addrs.keys(), key=lambda a: int(a))
 
-    NAME_TRANSLATIONS = {
-        "30001": "SMA Modbus profile version",
-        "30003": "SUSyID module",
-        "30005": "Serial number",
-        "30055": "Manufacturer",
-        "30193": "System time",
-        "42109": "Inverter Unit ID",
-        "43090": "SMA Grid Guard code",
-    }
-
-    TAG_MAP = {
-        "30053": "MODEL",
-        "30055": "MANUFACTURER",
-        "30057": "SERIAL",
-        "30201": "STATE",
-        "30217": "STATE_1",
-        "30247": "ALARM_1",
-        "30513": "E_TOT",
-        "30517": "E_DAY",
-        "30775": "P_AC",
-        "30777": "P_AC_1",
-        "30779": "P_AC_2",
-        "30781": "P_AC_3",
-        "30783": "U_AC_1",
-        "30785": "U_AC_2",
-        "30787": "U_AC_3",
-        "30789": "U_AC_L1L2",
-        "30791": "U_AC_L2L3",
-        "30793": "U_AC_L3L1",
-        "30795": "I_AC",
-        "30977": "I_AC_1",
-        "30979": "I_AC_2",
-        "30981": "I_AC_3",
-        "30803": "FREQ",
-        "31497": "Q_AC",
-        "30807": "Q_AC_1",
-        "30809": "Q_AC_2",
-        "30811": "Q_AC_3",
-        "30813": "S_AC",
-        "30815": "S_AC_1",
-        "30817": "S_AC_2",
-        "30819": "S_AC_3",
-        "30949": "PF",
-        "30771": "U_DC",
-        "30773": "P_DC",
-        "30769": "I_DC",
-        "34113": "TEMP",
-        "34609": "TEMP_AMB",
-        "30225": "R_ISO",
-        # MPPT 1..11 Voltages
-        "30959": "U_DC_1",
-        "30965": "U_DC_2",
-        "30971": "U_DC_3",
-        "31211": "U_DC_4",
-        "31217": "U_DC_5",
-        "31551": "U_DC_6",
-        "31557": "U_DC_7",
-        "31563": "U_DC_8",
-        "31569": "U_DC_9",
-        "31575": "U_DC_10",
-        "31581": "U_DC_11",
-        # MPPT 1..11 Currents
-        "30957": "I_DC_1",
-        "30963": "I_DC_2",
-        "30969": "I_DC_3",
-        "31209": "I_DC_4",
-        "31215": "I_DC_5",
-        "31549": "I_DC_6",
-        "31555": "I_DC_7",
-        "31561": "I_DC_8",
-        "31567": "I_DC_9",
-        "31573": "I_DC_10",
-        "31579": "I_DC_11",
-        # MPPT 1..11 Powers
-        "30961": "P_DC_1",
-        "30967": "P_DC_2",
-        "30973": "P_DC_3",
-        "31213": "P_DC_4",
-        "31219": "P_DC_5",
-        "31553": "P_DC_6",
-        "31559": "P_DC_7",
-        "31565": "P_DC_8",
-        "31571": "P_DC_9",
-        "31577": "P_DC_10",
-        "31583": "P_DC_11",
-        # String currents 1..12
-        "31793": "I_DC_STRING_1",
-        "31795": "I_DC_STRING_2",
-        "31797": "I_DC_STRING_3",
-        "31799": "I_DC_STRING_4",
-        "31801": "I_DC_STRING_5",
-        "31803": "I_DC_STRING_6",
-        "31805": "I_DC_STRING_7",
-        "31807": "I_DC_STRING_8",
-        "31809": "I_DC_STRING_9",
-        "31811": "I_DC_STRING_10",
-        "31813": "I_DC_STRING_11",
-        "31815": "I_DC_STRING_12",
-        # Commands & Controls
-        "40149": "CMD_P_ENA",
-        "40151": "CMD_P_AC_SET_PERCENT",
-        "40210": "CMD_P_ENA",
-        "40212": "CMD_P_AC_SET_ABS",
-        "40214": "CMD_P_AC_SET_PERCENT",
-    }
+    name_translations: dict[str, str] = sma_data["stp_125_70_name_translations"]
+    tag_map: dict[str, str] = sma_data["stp_125_70_tag_map"]
 
     results: list[dict[str, Any]] = []
     seen_tags: set[str] = set()
@@ -424,8 +306,8 @@ def build_sma_stp_125_70_rows(
         dformat = r[13].strip()
         access = r[14].strip().upper()
 
-        if addr in NAME_TRANSLATIONS:
-            name = NAME_TRANSLATIONS[addr]
+        if addr in name_translations:
+            name = name_translations[addr]
         elif not name or name == "‒":
             name = ch
 
@@ -457,8 +339,8 @@ def build_sma_stp_125_70_rows(
             action = "0"
 
         tag = ""
-        if addr in TAG_MAP:
-            candidate = TAG_MAP[addr]
+        if addr in tag_map:
+            candidate = tag_map[addr]
             if candidate not in seen_tags:
                 tag = candidate
                 seen_tags.add(tag)
@@ -581,74 +463,13 @@ def parse_sma_parameterlist_html(html_path: Path | str) -> list[dict[str, Any]]:
             dedup_rows[addr_i] = r
     raw_rows = [dedup_rows[k] for k in sorted(dedup_rows.keys())]
 
-    type_map = {
-        "U32": "U32",
-        "S32": "I32",
-        "U64": "U64",
-        "S16": "I16",
-        "U16": "U16",
-        "TEXT": "STRING",
-        "ENUM": "U32",
-        "BOOL": "U32",
-    }
+    sma_data = _load_sma_data()
+    type_map: dict[str, str] = sma_data["html_type_map"]
     units_re = re.compile(
         r"(?:^|\s)(Wh|kWh|MWh|kW|W|MW|var|kvar|VA|kVA|V|mV|A|mA|Hz|°C|K|s|ms|min|h|%|Ohm|kOhm|MOhm)(?:\s|$)"
     )
-    canonical_tag_map = {
-        "30005": "SERIAL",
-        "30053": "MODEL",
-        "30055": "MANUFACTURER",
-        "30197": "FAULT_CODE",
-        "30201": "STATE",
-        "30225": "R_ISO",
-        "30231": "P_RATED",
-        "30247": "ALARM_1",
-        "30513": "E_TOT",
-        "30517": "E_DAY",
-        "30521": "TOT",
-        "30581": "E_IMP",
-        "30583": "E_EXP",
-        "30769": "I_DC",
-        "30771": "U_DC",
-        "30773": "P_DC",
-        "30775": "P_AC",
-        "30777": "P_AC_1",
-        "30779": "P_AC_2",
-        "30781": "P_AC_3",
-        "30783": "U_AC_1",
-        "30785": "U_AC_2",
-        "30787": "U_AC_3",
-        "30789": "U_AC_L1L2",
-        "30791": "U_AC_L2L3",
-        "30793": "U_AC_L3L1",
-        "30795": "I_AC",
-        "30797": "I_AC_1",
-        "30799": "I_AC_2",
-        "30801": "I_AC_3",
-        "30803": "FREQ",
-        "30805": "Q_AC",
-        "30807": "Q_AC_1",
-        "30809": "Q_AC_2",
-        "30811": "Q_AC_3",
-        "30813": "S_AC",
-        "30815": "S_AC_1",
-        "30817": "S_AC_2",
-        "30819": "S_AC_3",
-        "30949": "PF",
-        "30953": "TEMP_INT",
-        "30957": "I_DC_MPPT_1",
-        "30959": "U_DC_MPPT_1",
-        "30961": "P_DC_MPPT_1",
-        "30963": "I_DC_MPPT_2",
-        "30965": "U_DC_MPPT_2",
-        "30967": "P_DC_MPPT_2",
-        "34113": "TEMP",
-        "40149": "CMD_P_ENA",
-        "40151": "CMD_P_AC_SET_PERCENT",
-        "40210": "CMD_P_ENA",
-        "40212": "CMD_P_AC_SET_ABS",
-        "40214": "CMD_P_AC_SET_PERCENT",
-    }
+    canonical_tag_map: dict[str, str] = sma_data["html_canonical_tag_map"]
+    string16_addrs = set(sma_data["html_string16_addrs"])
 
     seen_tags = set(canonical_tag_map.values())
     results: list[dict[str, Any]] = []
@@ -665,7 +486,7 @@ def parse_sma_parameterlist_html(html_path: Path | str) -> list[dict[str, Any]]:
 
         wtype = type_map.get(dtype_raw, "U32")
         if wtype == "STRING":
-            waddr = f"{addr}_16" if addr in ("31017", "31025", "31033", "31041") else f"{addr}_32"
+            waddr = f"{addr}_16" if addr in string16_addrs else f"{addr}_32"
         else:
             waddr = addr
 
@@ -741,6 +562,11 @@ def clean_and_enrich_raw_file(
     if not reader or len(reader) < 2:
         return []
 
+    sma_data = _load_sma_data()
+    rating_addrs = set(sma_data["rating_addrs"])
+    rating_name_substrings: list[str] = sma_data["rating_name_substrings"]
+    clean_binding_rules: list[dict[str, Any]] = sma_data["clean_binding_rules"]
+
     cleaned: list[dict[str, Any]] = []
     seen_tags: set[str] = set()
 
@@ -784,15 +610,8 @@ def clean_and_enrich_raw_file(
         if tag == "PF" and "excitation" in n_clean:
             tag = ""
 
-        is_rating_reg = (
-            addr in ("30231", "30203", "30205", "30207")
-            or "wmaxoutrtg" in n_clean
-            or "plimit" in n_clean
-            or "maximum active power for status" in n_clean
-            or "maximum possible permanent active power" in n_clean
-            or "puissance active assignee" in n_clean
-            or "puissance assignee" in n_clean
-            or "puissance nominale" in n_clean
+        is_rating_reg = addr in rating_addrs or any(
+            sub in n_clean for sub in rating_name_substrings
         )
 
         # Sanitize known rating / limit registers (prevent stealing P_AC)
@@ -803,30 +622,6 @@ def clean_and_enrich_raw_file(
                 tag = "P_RATED"
 
         # Explicit Canonical SMA Modbus bindings
-        elif addr in ("30513", "30529", "30583", "40102") or "rendement total" in n_clean:
-            if "E_TOT" not in seen_tags:
-                tag = "E_TOT"
-        elif addr in ("30517", "30531"):
-            if "E_DAY" not in seen_tags:
-                tag = "E_DAY"
-        elif addr in ("30775", "40084") or n_clean in (
-            "puissance",
-            "grid active power total",
-            "active power on all line conductors",
-            "ac active power across all phases w pac",
-        ):
-            if "P_AC" not in seen_tags:
-                tag = "P_AC"
-        elif addr in ("30803", "40086") or n_clean in ("frequence du reseau", "grid frequency"):
-            if "FREQ" not in seen_tags:
-                tag = "FREQ"
-        elif addr in ("30805", "40090") or n_clean in (
-            "puissance reactive",
-            "reactive power total",
-            "reactive power",
-        ):
-            if "Q_AC" not in seen_tags:
-                tag = "Q_AC"
         elif addr == "30807":
             if any(k in n_clean for k in ("reactive", "réactive")) or u_clean in ("var", "kvar"):
                 if "Q_AC_1" not in seen_tags:
@@ -838,20 +633,6 @@ def clean_and_enrich_raw_file(
                 tag = "Q_AC_1" if "Q_AC_1" not in seen_tags else ""
             elif "Q_AC_1" not in seen_tags:
                 tag = "Q_AC_1"
-        elif addr == "30809" or n_clean in (
-            "puissance reactive l2",
-            "reactive power phase l2",
-            "reactive power of line conductor l2",
-        ):
-            if "Q_AC_2" not in seen_tags:
-                tag = "Q_AC_2"
-        elif addr == "30811" or n_clean in (
-            "puissance reactive l3",
-            "reactive power phase l3",
-            "reactive power of line conductor l3",
-        ):
-            if "Q_AC_3" not in seen_tags:
-                tag = "Q_AC_3"
         elif addr == "30813":
             if any(k in n_clean for k in ("apparent", "apparente")) or u_clean in ("va", "kva"):
                 if "S_AC" not in seen_tags:
@@ -863,88 +644,22 @@ def clean_and_enrich_raw_file(
                 tag = "S_AC" if "S_AC" not in seen_tags else ""
             elif "S_AC" not in seen_tags:
                 tag = "S_AC"
-        elif addr == "30815" or n_clean in (
-            "puissance apparente l1",
-            "apparent power phase l1",
-            "apparent power of line conductor l1",
-        ):
-            if "S_AC_1" not in seen_tags:
-                tag = "S_AC_1"
-        elif addr == "30817" or n_clean in (
-            "puissance apparente l2",
-            "apparent power phase l2",
-            "apparent power of line conductor l2",
-        ):
-            if "S_AC_2" not in seen_tags:
-                tag = "S_AC_2"
-        elif addr == "30819" or n_clean in (
-            "puissance apparente l3",
-            "apparent power phase l3",
-            "apparent power of line conductor l3",
-        ):
-            if "S_AC_3" not in seen_tags:
-                tag = "S_AC_3"
-        elif addr in ("30821", "30825", "30949", "31221") or any(
-            k in n_clean
-            for k in (
-                "facteur de decalage",
-                "facteur de décalage",
-                "facteur de dephasage",
-                "facteur de déphasage",
-                "power factor cos phi",
-            )
-        ):
-            if "PF" not in seen_tags:
-                tag = "PF"
-        elif addr in ("30769", "31793") or n_clean == "entree courant dc_1":
-            if "I_DC_1" not in seen_tags:
-                tag = "I_DC_1"
-        elif addr in ("30771",):
-            if "U_DC_1" not in seen_tags:
-                tag = "U_DC_1"
-        elif addr in ("30773",):
-            if "P_DC_1" not in seen_tags:
-                tag = "P_DC_1"
-        elif addr == "31803" or n_clean == "entree courant dc_6":
-            if "I_DC_6" not in seen_tags:
-                tag = "I_DC_6"
-
-        # Storage & Battery canonical bindings
-        elif (
-            addr == "30845"
-            or "chastt" in name.lower()
-            or name.lower() in ("battery state of charge", "bat.chastt")
-        ):
-            if "SOC" not in seen_tags:
-                tag = "SOC"
-                if not unit:
-                    unit = "%"
-        elif n_clean in ("bat.vol", "battery voltage", "battery dc voltage"):
-            if "U_BAT" not in seen_tags:
-                tag = "U_BAT"
-                if not unit:
-                    unit = "V"
-        elif addr in ("30843", "30855") or name.lower() in ("bat.amp", "battery current"):
-            if "I_BAT" not in seen_tags:
-                tag = "I_BAT"
-                if not unit:
-                    unit = "A"
-        elif n_clean in ("bat.tmpval", "battery temperature"):
-            if "TEMP_BAT" not in seen_tags:
-                tag = "TEMP_BAT"
-                if not unit:
-                    unit = "°C"
-        elif addr in ("30847", "31391") or name.lower() in (
-            "operation.bat.health",
-            "battery state of health",
-        ):
-            if "SOH" not in seen_tags:
-                tag = "SOH"
-                if not unit:
-                    unit = "%"
-        elif n_clean in ("bat.opstt", "battery operating mode"):
-            if "STATE_BAT" not in seen_tags:
-                tag = "STATE_BAT"
+        else:
+            name_l = name.lower()
+            for rule in clean_binding_rules:
+                matched = (
+                    (addr in rule.get("addrs", []))
+                    or any(sub in n_clean for sub in rule.get("name_substrings", []))
+                    or (n_clean in rule.get("names_exact", []))
+                    or (name_l in rule.get("names_exact", []))
+                )
+                if matched:
+                    cand_tag = str(rule["tag"])
+                    if cand_tag not in seen_tags:
+                        tag = cand_tag
+                        if not unit and "default_unit" in rule:
+                            unit = str(rule["default_unit"])
+                    break
 
         # SunSpec Model 160 Multiple MPPT mappings (Core 2 / STP 110-60)
         mppt_match = re.match(r"^160_(\d+)_DC([AVW])$", name)
@@ -1065,129 +780,7 @@ def get_all_sma_targets(
 
     # 5b. Sunny Central Storage (AC Central + DC Battery Storage)
     scs_rows = [dict(r) for r in sc_rows]
-    bat_storage_regs = [
-        {
-            "fc": "3",
-            "address": "30845",
-            "data_type": "U32",
-            "name": "Battery State of Charge",
-            "tag": "SOC",
-            "coef_a": 1.0,
-            "coef_b": 0.0,
-            "unit": "%",
-            "action": "4",
-        },
-        {
-            "fc": "3",
-            "address": "30847",
-            "data_type": "U32",
-            "name": "Battery State of Health",
-            "tag": "SOH",
-            "coef_a": 1.0,
-            "coef_b": 0.0,
-            "unit": "%",
-            "action": "4",
-        },
-        {
-            "fc": "3",
-            "address": "30849",
-            "data_type": "U32",
-            "name": "Battery Operating Mode",
-            "tag": "STATE_BAT",
-            "coef_a": 1.0,
-            "coef_b": 0.0,
-            "unit": "",
-            "action": "4",
-        },
-        {
-            "fc": "3",
-            "address": "30851",
-            "data_type": "I32",
-            "name": "Battery Temperature",
-            "tag": "TEMP_BAT",
-            "coef_a": 0.1,
-            "coef_b": 0.0,
-            "unit": "°C",
-            "action": "4",
-        },
-        {
-            "fc": "3",
-            "address": "30853",
-            "data_type": "U32",
-            "name": "Battery DC Voltage",
-            "tag": "U_BAT",
-            "coef_a": 0.01,
-            "coef_b": 0.0,
-            "unit": "V",
-            "action": "4",
-        },
-        {
-            "fc": "3",
-            "address": "30855",
-            "data_type": "I32",
-            "name": "Battery DC Current",
-            "tag": "I_BAT",
-            "coef_a": 0.001,
-            "coef_b": 0.0,
-            "unit": "A",
-            "action": "4",
-        },
-        {
-            "fc": "3",
-            "address": "30857",
-            "data_type": "I32",
-            "name": "Battery DC Power",
-            "tag": "P_BAT",
-            "coef_a": 1.0,
-            "coef_b": 0.0,
-            "unit": "W",
-            "action": "4",
-        },
-        {
-            "fc": "3",
-            "address": "31393",
-            "data_type": "U32",
-            "name": "Battery Nominal Capacity",
-            "tag": "CAP_NOM_BAT",
-            "coef_a": 1.0,
-            "coef_b": 0.0,
-            "unit": "Ah",
-            "action": "4",
-        },
-        {
-            "fc": "3",
-            "address": "31395",
-            "data_type": "U32",
-            "name": "Battery Usable Capacity",
-            "tag": "CAP_REM_BAT",
-            "coef_a": 1.0,
-            "coef_b": 0.0,
-            "unit": "Ah",
-            "action": "4",
-        },
-        {
-            "fc": "3",
-            "address": "31397",
-            "data_type": "U64",
-            "name": "Total Battery Charged Energy",
-            "tag": "E_BAT_CHG_TOT",
-            "coef_a": 0.001,
-            "coef_b": 0.0,
-            "unit": "kWh",
-            "action": "4",
-        },
-        {
-            "fc": "3",
-            "address": "31401",
-            "data_type": "U64",
-            "name": "Total Battery Discharged Energy",
-            "tag": "E_BAT_DISCHG_TOT",
-            "coef_a": 0.001,
-            "coef_b": 0.0,
-            "unit": "kWh",
-            "action": "4",
-        },
-    ]
+    bat_storage_regs = [dict(r) for r in _load_sma_data()["sunny_central_storage_bat_regs"]]
     scs_existing_addrs = {r["address"] for r in scs_rows}
     for br in bat_storage_regs:
         if br["address"] not in scs_existing_addrs:
@@ -1215,48 +808,32 @@ def get_all_sma_targets(
         else sunspec_rows
     )
 
+    row_sets: dict[str, list[dict[str, Any]]] = {
+        "sb_rows": sb_rows,
+        "sbs_rows": sbs_rows,
+        "stp_rows": stp_rows,
+        "stpx_rows": stpx_rows,
+        "core1_core2_rows": core1_core2_rows,
+        "core1_full_rows": core1_full_rows,
+        "core2_full_rows": core2_full_rows,
+        "core2_125_rows": core2_125_rows,
+        "se_rows": se_rows,
+        "si_rows": si_rows,
+        "sc_rows": sc_rows,
+        "sc2_rows": sc2_rows,
+        "scs_rows": scs_rows,
+        "edmm_rows": edmm_rows,
+        "clcon_rows": clcon_rows,
+        "gateway_rows": gateway_rows,
+        "webbox_rows": webbox_rows,
+        "meter_rows": meter_rows,
+        "hm_rows": hm_rows,
+        "sunspec_rows": sunspec_rows,
+        "gen_rows": gen_rows,
+    }
     return [
-        # Residential
-        ("INV_SMA_SunnyBoy.csv", "Inverter", mfg, "SunnyBoy", sb_rows),
-        ("INV_SMA_SunnyBoyStorage.csv", "Inverter", mfg, "SunnyBoyStorage", sbs_rows),
-        # Commercial Three-Phase
-        ("INV_SMA_SunnyTripower.csv", "Inverter", mfg, "SunnyTripower", stp_rows),
-        ("INV_SMA_SunnyTripower_X.csv", "Inverter", mfg, "SunnyTripower-X", stpx_rows),
-        ("INV_SMA_STP_X.csv", "Inverter", mfg, "STP_X", stpx_rows),
-        ("INV_SMA_Core1_Core2.csv", "Inverter", mfg, "Core1_Core2", core1_core2_rows),
-        ("INV_SMA_Core1.csv", "Inverter", mfg, "Core1", core1_full_rows),
-        ("INV_SMA_Core2.csv", "Inverter", mfg, "Core2", core2_full_rows),
-        ("INV_SMA_STPCORE1_50-41.csv", "Inverter", mfg, "STPCORE1_50-41", core1_full_rows),
-        ("INV_SMA_STP_110-60.csv", "Inverter", mfg, "STP_110-60", core2_full_rows),
-        ("INV_SMA_STP_125-70.csv", "Inverter", mfg, "STP_125-70", core2_125_rows),
-        # Hybrid & Energy Storage
-        (
-            "INV_SMA_SunnyTripower_SmartEnergy.csv",
-            "Inverter",
-            mfg,
-            "SunnyTripower-SmartEnergy",
-            se_rows,
-        ),
-        ("INV_SMA_STP_5-10-SE40.csv", "Inverter", mfg, "STP_5-10-SE40", se_rows),
-        ("INV_SMA_SunnyIsland.csv", "Inverter", mfg, "SunnyIsland", si_rows),
-        # Utility Scale Central
-        ("INV_SMA_SunnyCentral.csv", "Inverter", mfg, "SunnyCentral", sc_rows),
-        ("INV_SMA_SUNNY_CENTRAL.csv", "Inverter", mfg, "SUNNY_CENTRAL", sc_rows),
-        ("INV_SMA_SC2xxx.csv", "Inverter", mfg, "SC2xxx", sc2_rows),
-        ("INV_SMA_SunnyCentral_Storage.csv", "Inverter", mfg, "SunnyCentral-Storage", scs_rows),
-        # Communication Gateways & Plant Controllers
-        ("COM_SMA_DataManager_M.csv", "Logger", mfg, "DataManager-M", edmm_rows),
-        ("COM_SMA_ClusterController.csv", "Logger", mfg, "ClusterController", clcon_rows),
-        ("COM_SMA_ComGateway.csv", "Logger", mfg, "ComGateway", gateway_rows),
-        ("INV_SMA_SC_Webbox.csv", "Inverter", mfg, "SC_Webbox", webbox_rows),
-        # Smart Energy Meters & Grid Analyzers
-        ("MET_SMA_EnergyMeter.csv", "Meter", mfg, "EnergyMeter", meter_rows),
-        ("MET_SMA_HomeManager.csv", "Meter", mfg, "HomeManager", hm_rows),
-        # SunSpec Standard Inverters & Interoperable Profiles
-        ("INV_SMA_SunSpec_Inverter.csv", "Inverter", mfg, "SunSpec-Inverter", sunspec_rows),
-        ("INV_SMA_Sunspec.csv", "Inverter", mfg, "Sunspec", sunspec_rows),
-        ("INV_SMA_Generic.csv", "Inverter", mfg, "Generic", gen_rows),
-        ("INV_SMA_Modbus.csv", "Inverter", mfg, "Modbus", sunspec_rows),
+        (fname, category, mfg, model, row_sets[row_key])
+        for fname, category, model, row_key in _load_sma_data()["sma_target_specs"]
     ]
 
 

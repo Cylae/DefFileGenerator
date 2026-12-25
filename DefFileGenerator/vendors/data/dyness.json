@@ -1,0 +1,151 @@
+{
+  "celsius_aliases": [
+    "℃",
+    "C",
+    "° C",
+    "0.1℃",
+    "degC",
+    "celsius"
+  ],
+  "unit_mapping": {
+    "kw": "kW",
+    "kwh": "kWh",
+    "kvar": "kvar",
+    "hz": "Hz",
+    "bar": "bar",
+    "rpm": "rpm",
+    "va": "VA",
+    "kva": "kVA",
+    "v": "V",
+    "a": "A",
+    "s": "s",
+    "%rh": "%RH",
+    "%": "%"
+  },
+  "dtype_map": {
+    "S16": "I16",
+    "INT16": "I16",
+    "U32": "U32",
+    "UINT32": "U32",
+    "S32": "I32",
+    "INT32": "I32",
+    "ASCII": "STRING",
+    "STRING": "STRING",
+    "STR": "STRING"
+  },
+  "input_ascii_addrs": [
+    "33",
+    "43",
+    "53",
+    "254",
+    "2125",
+    "2135",
+    "2145",
+    "2160",
+    "2170",
+    "4033",
+    "4043",
+    "4053"
+  ],
+  "input_string_spans": {
+    "33": "33_20",
+    "43": "43_20",
+    "53": "53_20",
+    "254": "254_24",
+    "2125": "2125_20",
+    "2135": "2135_20",
+    "2145": "2145_30",
+    "2160": "2160_20",
+    "2170": "2170_32",
+    "4033": "4033_20",
+    "4043": "4043_20",
+    "4053": "4053_20"
+  },
+  "submodule_ascii_addrs": [
+    "1387",
+    "1388",
+    "1637"
+  ],
+  "submodule_string_spans": {
+    "1387": "1387_16",
+    "1388": "1388_16",
+    "1637": "1637_16"
+  },
+  "model_profiles": [
+    {
+      "key": "DH200Y",
+      "filename": "BAT_Dyness_DH200Y.csv",
+      "model_name": "DH200Y",
+      "excluded_restriction": "200F_100F_ONLY",
+      "pcs_source": "pcs_pos4_dh200y",
+      "include_dcdc": false,
+      "bms_max_addr": 782,
+      "cell_voltage_start": 781,
+      "cell_voltage_count": 260,
+      "cell_temp_start": 1041,
+      "cell_temp_count": 80,
+      "cooling_source": "liquid_cooling_regs"
+    },
+    {
+      "key": "DH200F",
+      "filename": "BAT_Dyness_DH200F.csv",
+      "model_name": "DH200F",
+      "excluded_restriction": "DH200Y_ONLY",
+      "pcs_source": "pcs_pos5_dh200f",
+      "include_dcdc": true,
+      "bms_max_addr": 782,
+      "cell_voltage_start": 781,
+      "cell_voltage_count": 240,
+      "cell_temp_start": 1021,
+      "cell_temp_count": 60,
+      "cooling_source": "ac_regs"
+    },
+    {
+      "key": "DH100F",
+      "filename": "BAT_Dyness_DH100F.csv",
+      "model_name": "DH100F",
+      "excluded_restriction": "DH200Y_ONLY",
+      "pcs_source": "pcs_pos5_dh200f",
+      "include_dcdc": true,
+      "bms_max_addr": 782,
+      "cell_voltage_start": 781,
+      "cell_voltage_count": 240,
+      "cell_temp_start": 1021,
+      "cell_temp_count": 60,
+      "cooling_source": "ac_regs"
+    },
+    {
+      "key": "DH_Series_Generic",
+      "filename": "BAT_Dyness_DH_Series_Generic.csv",
+      "model_name": "DH_Series_Generic",
+      "excluded_restriction": null,
+      "pcs_source": "pcs_pos4_dh200y",
+      "include_dcdc": true,
+      "bms_max_addr": 782,
+      "cell_voltage_start": 781,
+      "cell_voltage_count": 260,
+      "cell_temp_start": 1041,
+      "cell_temp_count": 80,
+      "cooling_source": "liquid_cooling_regs"
+    }
+  ],
+  "bess_tag_rules": [
+    {"substrings": ["state of charge"], "exact": ["soc"], "tag": "SOC"},
+    {"substrings": ["state of health"], "exact": ["soh"], "tag": "SOH"},
+    {"substrings": ["total battery pack voltage", "battery voltage"], "tag": "U_DC"},
+    {"substrings": ["total battery pack current", "battery current"], "tag": "I_DC"},
+    {"substrings": ["battery power"], "tag": "P_DC"},
+    {"substrings": ["inverter frequency", "system frequency"], "tag": "FREQ"},
+    {"substrings": ["total active power", "inverter total power"], "tag": "P_AC"},
+    {"substrings": ["total reactive power"], "tag": "Q_AC"},
+    {"substrings": ["total apparent power"], "tag": "S_AC"},
+    {"substrings": ["system daily energy", "daily grid feed-in energy"], "tag": "E_DAY"},
+    {"substrings": ["system total energy"], "tag": "E_TOT"},
+    {"substrings": ["pv input power"], "tag": "P_PV"},
+    {"substrings": ["max. cell voltage"], "tag": "V_CELL_MAX"},
+    {"substrings": ["min. cell voltage"], "tag": "V_CELL_MIN"},
+    {"substrings": ["max. cell temperature"], "tag": "TEMP_CELL_MAX"},
+    {"substrings": ["min. cell temperature"], "tag": "TEMP_CELL_MIN"},
+    {"substrings": ["ambient temperature"], "tag": "TEMP_AMB"}
+  ]
+}

@@ -13,12 +13,14 @@ Strictly adheres to WebdynSunPM standard specification and user instructions:
 import argparse
 import csv
 import hashlib
+import importlib.resources
 import io
 import json
 import math
 import re
 import sys
 from contextlib import closing
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -48,102 +50,26 @@ from DefFileGenerator.webdynsun_ini import (
     verify_webdynsun_ini,
 )
 
-CANONICAL_MARS_RANGES: tuple[str, ...] = (
-    "LocalController_EMS",
-    "LocalController_PCS_Bank",
-    "LocalController_PV",
-    "LocalController_Meter",
-    "LocalController_LiquidCooling",
-    "LocalController_AirCooling",
-    "LocalController_Rack_Cell",
-    "LocalController_Unit1",
-)
 
-_PCS_TAG_MAP: dict[int, str] = {
-    2: "U_AC_L1L2",
-    4: "U_AC_L2L3",
-    6: "U_AC_L3L1",
-    8: "I_AC_1",
-    10: "I_AC_2",
-    12: "I_AC_3",
-    14: "FREQ",
-    16: "P_AC",
-    18: "Q_AC",
-    20: "S_AC",
-    22: "PF",
-    24: "P_AC_1",
-    26: "P_AC_2",
-    28: "P_AC_3",
-    30: "Q_AC_1",
-    32: "Q_AC_2",
-    34: "Q_AC_3",
-    36: "S_AC_1",
-    38: "S_AC_2",
-    40: "S_AC_3",
-    42: "PF_1",
-    44: "PF_2",
-    46: "PF_3",
-    48: "TEMP_INT",
-    50: "TEMP_AMB",
-    54: "E_TOT",
-    58: "E_DAY",
-}
+@lru_cache(maxsize=1)
+def _load_mars_data() -> dict[str, Any]:
+    raw = (
+        importlib.resources.files(__package__ or "DefFileGenerator.vendors")
+        .joinpath("data/mars.json")
+        .read_text(encoding="utf-8")
+    )
+    data: dict[str, Any] = json.loads(raw)
+    return data
 
-_BANK_TAG_MAP: dict[int, str] = {
-    5000: "U_DC",
-    5002: "I_DC",
-    5004: "SOC",
-    5006: "SOH",
-    5008: "R_ISO",
-}
 
-_RACK_TAG_MAP: dict[int, str] = {
-    1: "U_DC",
-    3: "I_DC",
-    5: "SOC",
-    7: "SOH",
-    9: "R_ISO",
-    25: "TEMP_CELL",
-}
+_MARS_DATA = _load_mars_data()
 
-_METER_TAG_MAP: dict[int, str] = {
-    10000: "E_IMP",
-    10010: "E_EXP",
-    10020: "P_AC",
-}
-
-_PV_TAG_MAP: dict[int, str] = {
-    25002: "U_AC_1",
-    25004: "U_AC_2",
-    25006: "U_AC_3",
-    25008: "I_AC_1",
-    25010: "I_AC_2",
-    25012: "I_AC_3",
-    25014: "FREQ",
-    25016: "P_AC",
-    25018: "Q_AC",
-    25020: "S_AC",
-    25022: "PF",
-    25024: "P_AC_1",
-    25026: "P_AC_2",
-    25028: "P_AC_3",
-    25030: "Q_AC_1",
-    25032: "Q_AC_2",
-    25034: "Q_AC_3",
-    25036: "S_AC_1",
-    25038: "S_AC_2",
-    25040: "S_AC_3",
-    25042: "PF_1",
-    25044: "PF_2",
-    25046: "PF_3",
-    25048: "TEMP_INT",
-    25050: "TEMP_AMB",
-    25054: "E_TOT",
-    25058: "E_DAY",
-    25062: "P_DC_MPPT_1",
-    25064: "U_DC_MPPT_1",
-    25066: "I_DC_MPPT_1",
-}
+CANONICAL_MARS_RANGES: tuple[str, ...] = tuple(_MARS_DATA["canonical_mars_ranges"])
+_PCS_TAG_MAP: dict[int, str] = {int(k): v for k, v in _MARS_DATA["pcs_tag_map"].items()}
+_BANK_TAG_MAP: dict[int, str] = {int(k): v for k, v in _MARS_DATA["bank_tag_map"].items()}
+_RACK_TAG_MAP: dict[int, str] = {int(k): v for k, v in _MARS_DATA["rack_tag_map"].items()}
+_METER_TAG_MAP: dict[int, str] = {int(k): v for k, v in _MARS_DATA["meter_tag_map"].items()}
+_PV_TAG_MAP: dict[int, str] = {int(k): v for k, v in _MARS_DATA["pv_tag_map"].items()}
 
 
 def _clean_mars_name(raw: Any) -> str:
@@ -160,20 +86,10 @@ def normalize_unit(unit_raw: Any) -> tuple[str, float]:
     if not unit_raw:
         return "", 1.0
     u = str(unit_raw).strip()
-    if u in ("-", "/", "1"):
-        return "", 1.0
-    if u.lower() == "0.01hz":
-        return "Hz", 0.01
-    if u.lower() in ("℃", "°c", "degc", "celsius", "degr.celsius"):
-        return "°C", 1.0
-    if u.lower() in ("ω", "ohm", "ohms"):
-        return "Ω", 1.0
-    if u.lower() == "kvar":
-        return "kvar", 1.0
-    if u.lower() == "var":
-        return "Var", 1.0
-    if u.lower() in ("pct", "%"):
-        return "%", 1.0
+    aliases: dict[str, list[Any]] = _load_mars_data()["unit_aliases"]
+    matched = aliases.get(u.lower())
+    if matched is not None:
+        return str(matched[0]), float(matched[1])
     return u, 1.0
 
 
@@ -182,17 +98,10 @@ def normalize_type(type_raw: Any) -> str:
     if not type_raw:
         return "U16"
     t = str(type_raw).strip().lower()
-    if "float" in t or t in ("f32", "float32"):
+    if "float" in t:
         return "F32"
-    if t in ("u32", "uint32"):
-        return "U32"
-    if t in ("i32", "int32"):
-        return "I32"
-    if t in ("i16", "int16"):
-        return "I16"
-    if t in ("u16", "uint16", "bit", "bits", "bool", "boolean"):
-        return "U16"
-    return "U16"
+    aliases: dict[str, str] = _load_mars_data()["type_aliases"]
+    return aliases.get(t, "U16")
 
 
 def determine_action(name: str, fc: str, is_reserve: bool, default_action: str = "4") -> str:
@@ -207,10 +116,8 @@ def determine_action(name: str, fc: str, is_reserve: bool, default_action: str =
     ):
         return "1"
     name_lower = name.lower()
-    if any(
-        k in name_lower
-        for k in ("alarm", "status", "fault", "crash-stop", "trip", "feedback", "indicator")
-    ):
+    alarm_kws: list[str] = _load_mars_data()["action_alarm_keywords"]
+    if any(k in name_lower for k in alarm_kws):
         return "9"
     return default_action
 
@@ -293,15 +200,7 @@ def _parse_mars_workbook_sheets(wb: openpyxl.Workbook) -> dict[str, list[dict[st
 
     # EMS Writes: FC 0x16 / FC 0x03, ID 247 (rows 18 to 24)
     lc_writes = []
-    ems_tags = {
-        0: "",
-        1: "",
-        3: "",
-        4: "CMD_P_AC_SET_ABS",
-        6: "",
-        8: "",
-        9: "",
-    }
+    ems_tags: dict[int, str] = {int(k): v for k, v in _load_mars_data()["ems_tags"].items()}
     for r in lc_rows[17:24]:
         if r and r[0] is not None and str(r[0]).strip().isdigit():
             addr = int(str(r[0]).strip())
@@ -535,9 +434,10 @@ def _build_pcs1_regs(
                     "Action": item["action"],
                 }
             )
+    branch_offsets: list[list[Any]] = _load_mars_data()["pcs_branch_offsets"]
     for b in range(2, 7):
         b_base = 62 + (b - 1) * 6
-        for offset, suffix, unit in ((0, "Power", "kW"), (2, "Voltage", "V"), (4, "Current", "A")):
+        for offset, suffix, unit in branch_offsets:
             regs.append(
                 {
                     "Info1": "4",
@@ -726,13 +626,10 @@ def _build_pv1_regs(
                     "Action": item["action"],
                 }
             )
+    pv_branch_offsets: list[list[Any]] = _load_mars_data()["pv_branch_offsets"]
     for b in range(2, 7):
         b_base = 25062 + (b - 1) * 6
-        for offset, suffix, tag_pref, unit in (
-            (0, "Power", "P_DC_MPPT", "kW"),
-            (2, "Voltage", "U_DC_MPPT", "V"),
-            (4, "Current", "I_DC_MPPT", "A"),
-        ):
+        for offset, suffix, tag_pref, unit in pv_branch_offsets:
             regs.append(
                 {
                     "Info1": "4",
@@ -961,63 +858,21 @@ def generate_mars_production_catalog(
     )
     pcs_bank_regs.sort(key=lambda r: (int(r["Info1"]), int(str(r["Info2"]).split("_", 1)[0])))
 
+    builders: dict[str, list[dict[str, Any]]] = {
+        "ems": _build_ems_regs(raw),
+        "pcs_bank": pcs_bank_regs,
+        "pv": _build_pv1_regs(raw),
+        "meter": _build_meter1_regs(raw),
+        "lc_cooling": _build_lc_cooling_regs(raw, num_units=1),
+        "ac": _build_ac_regs(raw, num_units=1),
+        "rack_cell": _build_rack_cell_regs(raw, num_cells=1),
+        "unit1": _build_unit1_regs(raw),
+    }
     specs: list[tuple[str, str, str, str, list[dict[str, Any]]]] = [
-        (
-            "LocalController_EMS",
-            "COM",
-            "Logger",
-            "LocalController_EMS Generic",
-            _build_ems_regs(raw),
-        ),
-        (
-            "LocalController_PCS_Bank",
-            "BAT",
-            "Battery",
-            "LocalController_PCS_Bank Generic",
-            pcs_bank_regs,
-        ),
-        (
-            "LocalController_PV",
-            "INV",
-            "Inverter",
-            "LocalController_PV Generic",
-            _build_pv1_regs(raw),
-        ),
-        (
-            "LocalController_Meter",
-            "MET",
-            "Meter",
-            "LocalController_Meter Generic",
-            _build_meter1_regs(raw),
-        ),
-        (
-            "LocalController_LiquidCooling",
-            "OTH",
-            "Other",
-            "LocalController_LiquidCooling Generic",
-            _build_lc_cooling_regs(raw, num_units=1),
-        ),
-        (
-            "LocalController_AirCooling",
-            "OTH",
-            "Other",
-            "LocalController_AirCooling Generic",
-            _build_ac_regs(raw, num_units=1),
-        ),
-        (
-            "LocalController_Rack_Cell",
-            "BAT",
-            "Battery",
-            "LocalController_Rack_Cell Generic",
-            _build_rack_cell_regs(raw, num_cells=1),
-        ),
-        (
-            "LocalController_Unit1",
-            "BAT",
-            "Battery",
-            "LocalController_Unit1 Generic",
-            _build_unit1_regs(raw),
-        ),
+        (rng_name, prefix, category, model, builders[builder_key])
+        for rng_name, prefix, category, model, builder_key in _load_mars_data()[
+            "production_catalog_specs"
+        ]
     ]
 
     emitted: dict[str, Path] = {}
