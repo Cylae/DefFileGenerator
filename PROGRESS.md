@@ -108,4 +108,21 @@ Baseline `0bdd0aa0` (`feat/v1.0.0`, synced with `main` · Windows · Python `3.1
 | `python -m DefFileGenerator.virtual_lab.modbus_sim --self-test` | `EXECUTED_PASS` | `PASS`, `3` units, `346` signals verified |
 | `scripts/dev_actions.py governance-audit` / `docs-audit` | `EXECUTED_PASS` | `GOVERNANCE_ISSUES=0`, `PERSONAL_PATH_HITS=0`, `BROKEN_LOCAL_LINKS=0` |
 
-- **Phase 0 Fix**: Fixed the pre-existing `TestDefFileGenAppFallbackTkinter::test_fallback_on_conversion_success` failure (`_tkinter.TclError: unknown option "-state"` on `CTkButton`) by pinning `_use_ctk` on `DefFileGenApp` and routing `DefFileGenerator/gui_parts/{convert_tab,validator_tab,templates_logs_tabs}.py` through `is_customtkinter_enabled()` in `DefFileGenerator/gui_parts/metadata.py` (`tests/test_gui.py`: `20/20` passed, `mypy`: `0` issues).
+- **Phase 0 Fix (`5532d11f`)**: Fixed the pre-existing `TestDefFileGenAppFallbackTkinter::test_fallback_on_conversion_success` failure (`_tkinter.TclError: unknown option "-state"` on `CTkButton`) by pinning `_use_ctk` on `DefFileGenApp` and routing `DefFileGenerator/gui_parts/{convert_tab,validator_tab,templates_logs_tabs}.py` through `is_customtkinter_enabled()` in `DefFileGenerator/gui_parts/metadata.py` (`tests/test_gui.py`: `20/20` passed, `mypy`: `0` issues, Challenger `90d0cf27` sign-off, Gate 1 `12/12` PASS).
+
+## 2026-12-25 — Phase 1: Canonical IR v3, Multi-Target Backends, Universal Extractors & Explainable Semantics (`28dc16eb`)
+
+Integrated Phase 1 streams (`1A` `f980f69f`, `1B` `bd9c49ca`, `1C` `747422f7`, wiring `70269b3f`, Gate 1/2 repair `28dc16eb`) on `feat/v1.0.0` ([ADR-0005](docs/adr/0005-canonical-modbus-ir-and-multi-target-compiler.md)):
+
+- **Stream 1A — Canonical Modbus IR v3 & Multi-Target Compiler**: Added 3-layer `SourceFact` / `IRRegister` / `IRModel` + `ir_schema_v3.json` (`DefFileGenerator/core/ir.py`) and 8 deterministic lowering backends under `DefFileGenerator/core/backends/` (`webdyn_sunpm`, `webdyn_classic`, `sunspec_json`, `commissioning_bundle`, `mbpoll`, `home_assistant`, `telegraf`, `ir_json`) wired into `DefinitionCompiler` and `deffilegen compile` / `run`, preserving CRLF, `windows-1252` round-trips, `--force`/source overwrite guards, and `sort_registers` + `deduplicate_policy="drop"` provenance alignment.
+- **Stream 1B — Universal Document Extraction & OCR Gate**: Added first-class extractors for `.md` (`markdown.py`), `.html` (`html.py`), `.docx` (`docx.py`), `.yaml`/SunSpec JSON (`yaml_sunspec.py`), plus pluggable OCR (`ocr.py`, optional `.[ocr]` extra `pytesseract>=0.3.10`, and explicit `E_PDF_SCANNED_OCR_REQUIRED` gating on scanned raster PDFs).
+- **Stream 1C — Explainable Semantic Engine & Metrological Validation**: Decomposed semantic matching into 8 domain packs under `DefFileGenerator/semantics/packs/` (`pv_inverter`, `bess_bms`, `meters_pq`, `weather_sensors`, `evse`, `hvac_thermal`, `drives_io`, `commands_status`), added `TagAttribution` confidence/evidence provenance, and enforced physical unit/type/FC metrology rules (`DefFileGenerator/semantics/metrology.py`).
+
+| Gate / Command | Result | Observed Metrics (`28dc16eb`) |
+|---|---|---|
+| `verify_all.py --full` | `EXECUTED_PASS` (`12/12` gates PASS) | `4,853` passed, `0` failed, `10` skipped, **`84.14%`** coverage; Ruff (`659` files), Mypy (`141` source files), Bandit (`0` High/Medium), `uv lock --check` (`62` packages), Production 5 Pillars (`864/864`), Wheel `def_file_generator-0.5.0-py3-none-any.whl` PASS |
+| `deffilegen catalog verify --json` | `EXECUTED_PASS` | `864/864` valid, `0` stale/invalid |
+| `deffilegen catalog regenerate-ini --check` | `EXECUTED_PASS` | `864/864` `up_to_date` |
+| `python -m DefFileGenerator.virtual_lab.modbus_sim --self-test` | `EXECUTED_PASS` | `PASS`, `3` units, `346` signals |
+| `scripts/dev_actions.py governance-audit` / `docs-audit` | `EXECUTED_PASS` | `GOVERNANCE_ISSUES=0`, `PERSONAL_PATH_HITS=0`, `BROKEN_LOCAL_LINKS=0` |
+| Gate 2 Reviewer + Challenger Sign-Off | `SIGNED_OFF` / `PASS` | All 5 extraction formats, 8 export backends, CRLF preservation, `windows-1252` round-trip, `--force`/source guards, and `sort_registers`+`deduplicate_policy="drop"` provenance alignment verified |

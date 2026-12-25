@@ -179,14 +179,31 @@
       "scope": "V2 Modular Clean Architecture (ADR-0004), Milestones M1-M6 security/compiler/INI/sim overhaul (4eca105d..0bdd0aa0), and Phase 0 baseline audit + GUI fallback fix on feat/v1.0.0",
       "builder": "architect",
       "challenger": "adversarial-qa",
-      "rounds": 2,
-      "status": "IN_REVIEW",
-      "verdict": "PENDING",
-      "candidate": "",
+      "rounds": 3,
+      "status": "SIGNED_OFF",
+      "verdict": "PASS",
+      "candidate": "4db3e6808b1db00911154dd903bfac5acccf50d7d5efb3580b272b5aa8f42636",
       "evidence": [
         "Baseline on 0bdd0aa0: verify_all.py --full ran 11/12 gates PASS (4,802 passed, 1 pre-existing TestDefFileGenAppFallbackTkinter::test_fallback_on_conversion_success failure, 7 skipped, 84.84% combined / 78.16% branch coverage, Ruff 629 files, Mypy 115 files, Bandit 47,814 LOC 0 high/medium, 864/864 Production 5 Pillars, 224/224 Web DOM IDs, Wheel PASS).",
         "catalog verify --json (864/864 valid_csvs, 0 invalid/missing/stale), catalog regenerate-ini --check --json (864/864 up_to_date), virtual_lab.modbus_sim --self-test (PASS, 3 units, 346 signals), governance-audit (0), and docs-audit (0) all passed.",
-        "Phase 0 GUI fallback root-cause fix (DefFileGenerator/gui.py + gui_parts/{metadata,convert_tab,validator_tab,templates_logs_tabs}.py) resolved TestDefFileGenAppFallbackTkinter::test_fallback_on_conversion_success (tests/test_gui.py 20/20 passed, mypy 0 issues, verify_all.py --quick 9/9 PASS; awaiting full 12/12 verify_all.py --full run and Challenger final sign-off)."
+        "Phase 0 GUI fallback root-cause fix (5532d11f: DefFileGenerator/gui.py + gui_parts/{metadata,convert_tab,validator_tab,templates_logs_tabs}.py) resolved TestDefFileGenAppFallbackTkinter::test_fallback_on_conversion_success; Gate 1 verify_all.py --full 12/12 PASS and Challenger 90d0cf27 (tests/test_gui.py 20/20 passed, mypy 0 issues) signed off."
+      ],
+      "findings": []
+    },
+    {
+      "id": "CHG-2026-12-25-PHASE1-IR-EXTRACTORS-SEMANTICS",
+      "stream": "Phase1-IR-Extractors-Semantics",
+      "scope": "Phase 1 parallel streams (1A Canonical IR v3 & 8 export backends f980f69f, 1B universal extractors & OCR gate bd9c49ca, 1C 8 semantic domain packs, TagAttribution & metrology 747422f7), integration (70269b3f), and Gate 1/2 repair (28dc16eb) on feat/v1.0.0",
+      "builder": "architect",
+      "challenger": "adversarial-qa",
+      "rounds": 3,
+      "status": "SIGNED_OFF",
+      "verdict": "PASS",
+      "candidate": "f429b98c4d005a6867b1950eac11796e8b870c3fee0c6d64da61e75f7c87a008",
+      "evidence": [
+        "verify_all.py --full passed 12/12 gates on 28dc16eb: 4,853 passed, 0 failed, 10 skipped, 84.14% coverage, Ruff 659 files (0 issues), Mypy 141 source files (0 issues), Bandit 0 High/Medium, uv lock --check (62 packages), 864/864 Production 5 Pillars, Wheel def_file_generator-0.5.0-py3-none-any.whl PASS.",
+        "catalog verify --json passed (864/864 valid, 0 stale/invalid); catalog regenerate-ini --check passed (864/864 up_to_date); virtual_lab.modbus_sim --self-test PASS (3 units, 346 signals); governance-audit=0; docs-audit=0.",
+        "Gate 2 Reviewer PASS + Gate 2 Challenger PASS across all 5 extraction formats (.md/.html/.docx/.yaml/SunSpec JSON + OCR gate), 8 export backends, CRLF preservation, windows-1252 round-trip, --force/source guards, and sort_registers+deduplicate_policy=\"drop\" provenance alignment."
       ],
       "findings": []
     }

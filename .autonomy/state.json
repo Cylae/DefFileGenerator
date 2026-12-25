@@ -1,7 +1,7 @@
 {
   "phase": "IN_PROGRESS",
   "branch": "feat/v1.0.0",
-  "commit": "0bdd0aa0",
+  "commit": "28dc16eb",
   "assignments": {
     "archaeologist": "discovery",
     "architect": "integration",
@@ -26,7 +26,8 @@
     "docs/adr/0001-verification.md",
     "docs/adr/0002-virtual-modbus-lab-and-fuzz-corpus.md",
     "docs/adr/0003-stack-and-toolchain-decision.md",
-    "docs/adr/0004-v2-modular-clean-architecture.md"
+    "docs/adr/0004-v2-modular-clean-architecture.md",
+    "docs/adr/0005-canonical-modbus-ir-and-multi-target-compiler.md"
   ],
   "retries": {
     "repair-cc5d3599b34f": 1,
@@ -45,7 +46,7 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Execute Phase 1 parallel worktree streams on feat/v1.0.0: Stream 1A (Canonical IR v3 & Multi-Target Lowering Backends), Stream 1B (Universal Document Extraction & OCR Gate), and Stream 1C (Explainable Semantic Engine & Metrological Validation).",
+  "next_micro_task": "Execute Phase 2 Hardware-in-the-Loop Virtual Lab & Safe Live Commissioning on feat/v1.0.0: Epic 2.1 (generalized VirtualModbusServer FC01-04 + all Webdyn types + fault injection + 100% catalog loopback matrix) and Epic 2.2 (read-only live_prober.py + verify-live + probe --sunspec + optional --extra rtu).",
   "work_log": [
     {
       "done": "Governance: AGENTS.md section 8 (micro-commit/push, Modbus sourcing, Webdyn conformity, token economy), CLAUDE.md pointer, state.json tracking keys",
@@ -111,6 +112,17 @@
         "sources/MANIFEST.json"
       ],
       "date": "2026-12-25"
+    },
+    {
+      "done": "Phase 1 complete on feat/v1.0.0 (28dc16eb): integrated Stream 1A Canonical Modbus IR v3 + 8 export backends (f980f69f, ADR-0005), Stream 1B universal extractors (.md/.html/.docx/.yaml/SunSpec JSON + optional ocr extra & E_PDF_SCANNED_OCR_REQUIRED, bd9c49ca), Stream 1C 8 semantic domain packs + metrology.py + TagAttribution (747422f7), CLI/packaging wiring (70269b3f), and Gate 1/2 repairs (28dc16eb). Verified via verify_all.py --full 12/12 PASS (4,853 passed, 0 failed, 10 skipped, 84.14% coverage, Ruff 659 files, Mypy 141 files, Bandit 0 High/Medium, uv lock --check 62 packages, 864/864 Production 5 Pillars, Wheel PASS), catalog verify (864/864), regenerate-ini --check (864/864), modbus_sim --self-test (PASS, 3 units, 346 signals), governance-audit=0, docs-audit=0, and Gate 2 Reviewer+Challenger sign-off.",
+      "sources": [
+        "docs/adr/0005-canonical-modbus-ir-and-multi-target-compiler.md",
+        "DefFileGenerator/core/ir.py",
+        "DefFileGenerator/core/backends/__init__.py",
+        "DefFileGenerator/extractors/__init__.py",
+        "DefFileGenerator/semantics/__init__.py"
+      ],
+      "date": "2026-12-25"
     }
   ],
   "vendor_watch": {
@@ -158,6 +170,6 @@
       }
     ]
   },
-  "commit_hash": "0bdd0aa0",
-  "updated_at": "2026-12-25T03:50:00+00:00"
+  "commit_hash": "28dc16eb",
+  "updated_at": "2026-12-25T08:40:38+00:00"
 }
