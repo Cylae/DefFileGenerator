@@ -31,6 +31,10 @@ from .commands_convert import (
     generate_command,
     run_command,
 )
+from .commands_lab import (
+    probe_command,
+    verify_live_command,
+)
 from .commands_quality import (
     audit_command,
     tag_command,
@@ -729,6 +733,80 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     )
     parser_cat_sources.add_argument("--json", action="store_true", help="Output summary as JSON")
 
+    # Verify-Live Subparser (strictly read-only)
+    parser_verify_live = subparsers.add_parser(
+        "verify-live",
+        help="Verify a definition CSV against a live Modbus device (strictly read-only)",
+    )
+    add_common_flags(parser_verify_live)
+    parser_verify_live.add_argument("definition_file", help="WebdynSunPM definition CSV to verify")
+    vl_target = parser_verify_live.add_mutually_exclusive_group(required=True)
+    vl_target.add_argument("--host", help="Modbus TCP target host/IP")
+    vl_target.add_argument("--rtu-port", help="Modbus RTU serial port (e.g. COM3, /dev/ttyUSB0)")
+    parser_verify_live.add_argument(
+        "--port", type=int, default=502, help="Modbus TCP port (default: 502)"
+    )
+    parser_verify_live.add_argument(
+        "--unit-id", type=int, default=1, help="Modbus unit/slave ID (default: 1)"
+    )
+    parser_verify_live.add_argument(
+        "--baudrate", type=int, default=9600, help="Modbus RTU baudrate (default: 9600)"
+    )
+    parser_verify_live.add_argument(
+        "--timeout", type=float, default=2.0, help="Transport timeout in seconds (default: 2.0)"
+    )
+    parser_verify_live.add_argument(
+        "--max-registers",
+        type=int,
+        default=250,
+        help="Maximum register rows to read from target (default: 250)",
+    )
+    parser_verify_live.add_argument(
+        "--fingerprint",
+        action="store_true",
+        help="Run address-convention and endianness fingerprinting diagnostics",
+    )
+    parser_verify_live.add_argument("--json", action="store_true", help="Output report as JSON")
+
+    # Probe Subparser (strictly read-only)
+    parser_probe = subparsers.add_parser(
+        "probe",
+        help="Probe live Modbus target for SunSpec models and protocol parameters (read-only)",
+    )
+    add_common_flags(parser_probe)
+    probe_target = parser_probe.add_mutually_exclusive_group(required=True)
+    probe_target.add_argument("--host", help="Modbus TCP target host/IP")
+    probe_target.add_argument("--rtu-port", help="Modbus RTU serial port (e.g. COM3, /dev/ttyUSB0)")
+    parser_probe.add_argument(
+        "--port", type=int, default=502, help="Modbus TCP port (default: 502)"
+    )
+    parser_probe.add_argument(
+        "--unit-id", type=int, default=1, help="Modbus unit/slave ID (default: 1)"
+    )
+    parser_probe.add_argument(
+        "--sunspec",
+        action="store_true",
+        help="Scan for SunSpec 0x53756E53 header and enumerate active models",
+    )
+    parser_probe.add_argument(
+        "--base",
+        type=int,
+        default=None,
+        help="Explicit SunSpec/probe base address (default: scan 40000, 40001, 50000)",
+    )
+    parser_probe.add_argument(
+        "--fingerprint",
+        action="store_true",
+        help="Fingerprint address convention (N vs N+1 vs N-1) and byte order",
+    )
+    parser_probe.add_argument(
+        "--baudrate", type=int, default=9600, help="Modbus RTU baudrate (default: 9600)"
+    )
+    parser_probe.add_argument(
+        "--timeout", type=float, default=2.0, help="Transport timeout in seconds (default: 2.0)"
+    )
+    parser_probe.add_argument("--json", action="store_true", help="Output report as JSON")
+
     for sub in (parser_extract, parser_run, parser_generate, parser_validate, parser_compile):
         sub.add_argument(
             "--diagnostics",
@@ -892,6 +970,8 @@ def _run_cli(
         "duplicates": ("duplicates_command", duplicates_command),
         "consolidate": ("consolidate_command", consolidate_command),
         "catalog": ("catalog_command", catalog_command),
+        "verify-live": ("verify_live_command", verify_live_command),
+        "probe": ("probe_command", probe_command),
     }
     entry = simple_cmds.get(args.command)
     if entry is not None:
