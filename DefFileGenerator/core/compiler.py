@@ -11,6 +11,16 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+from DefFileGenerator.core.backends.base import (
+    BackendContext,
+    BackendRegistry,
+    BackendResult,
+)
+from DefFileGenerator.core.ir import (
+    IRModel,
+    ir_from_csv_text,
+    ir_to_webdyn_rows,
+)
 from DefFileGenerator.core.models import GeneratorConfig, ValidationReport, peek_generator
 from DefFileGenerator.core.protocol_intel import (
     VALID_ADDRESS_CONVENTIONS,
@@ -21,6 +31,7 @@ from DefFileGenerator.core.protocol_intel import (
 from DefFileGenerator.core.sanitization import parse_numeric
 from DefFileGenerator.io_utils import (
     paths_refer_to_same_file,
+    staged_bytes_output,
     staged_text_output,
     version_ledger_path,
 )
@@ -72,6 +83,12 @@ class CompileOptions:
     ini_max_gap: int = 4
     ini_max_read_regs: int = 64
     verify_loopback: bool = False
+    export_targets: tuple[str, ...] | list[str] = ()
+    sunspec_base_address: int | None = None
+    include_pdf: bool = False
+    unit_id: int = 1
+    host: str = "192.168.1.100"
+    port: int = 502
 
     def __post_init__(self) -> None:
         if self.address_convention not in VALID_ADDRESS_CONVENTIONS:
@@ -90,6 +107,9 @@ class CompileOptions:
             raise ValueError(f"ini_max_gap must be in 0..32, got {self.ini_max_gap}")
         if not (1 <= self.ini_max_read_regs <= 125):
             raise ValueError(f"ini_max_read_regs must be in 1..125, got {self.ini_max_read_regs}")
+        if self.export_targets:
+            registry = BackendRegistry.default()
+            self.export_targets = tuple(registry.resolve_name(t) for t in self.export_targets)
 
 
 @dataclass
@@ -257,6 +277,8 @@ class CompileResult:
     ini_stats: dict[str, Any] | None = None
     ini_skipped: list[str] = field(default_factory=list)
     loopback: dict[str, Any] | None = None
+    ir_model: IRModel | None = None
+    exported_targets: dict[str, BackendResult] = field(default_factory=dict)
 
     def to_summary_dict(self) -> dict[str, Any]:
         return {
@@ -270,11 +292,63 @@ class CompileResult:
             "ini_skipped_count": len(self.ini_skipped),
             "loopback": self.loopback,
             "diagnostics_count": len(self.diagnostics),
+            "ir_schema_version": self.ir_model.ir_schema_version if self.ir_model else None,
+            "exported_targets": sorted(self.exported_targets.keys()),
         }
 
 
 class DefinitionCompiler:
-    """Unified compiler orchestrating generation, tagging, INI packing, scoring, and loopback."""
+    """Unified compiler orchestrating IR v3, tagging, INI packing, scoring, loopback, and backends."""
+
+    def compile_to_ir(
+        self,
+        rows: Iterable[dict[str, Any]],
+        options: CompileOptions,
+    ) -> IRModel:
+        """Compile raw/normalized register rows into a validated Canonical Modbus IR v3 model."""
+        compiled = self.compile_rows(rows, options)
+        assert compiled.ir_model is not None
+        return compiled.ir_model
+
+    def compile_file_to_ir(
+        self,
+        input_path: str | Path,
+        options: CompileOptions,
+    ) -> IRModel:
+        """Extract registers from *input_path* and compile into a Canonical Modbus IR v3 model."""
+        compiled = self.compile_file(input_path, options)
+        assert compiled.ir_model is not None
+        return compiled.ir_model
+
+    def compile_ir(
+        self,
+        ir_model: IRModel,
+        options: CompileOptions | None = None,
+        *,
+        output_csv: str | Path | None = None,
+        output_ini: str | Path | None = None,
+        export_dir: str | Path | None = None,
+    ) -> CompileResult:
+        """Compile a pre-built IRModel through validation, scoring, loopback, and backend lowering."""
+        opts = options or CompileOptions(
+            manufacturer=ir_model.manufacturer,
+            model=ir_model.model,
+            protocol=ir_model.protocol,
+            category=ir_model.category,
+            forced_write=ir_model.forced_write,
+            auto_tag=False,
+            sunspec_base_address=ir_model.sunspec_base_address,
+        )
+        rows = ir_to_webdyn_rows(ir_model)
+        result = self.compile_rows(
+            rows,
+            opts,
+            output_csv=output_csv,
+            output_ini=output_ini,
+            export_dir=export_dir,
+            _preset_ir=ir_model,
+        )
+        return result
 
     def compile_rows(
         self,
@@ -283,8 +357,10 @@ class DefinitionCompiler:
         *,
         output_csv: str | Path | None = None,
         output_ini: str | Path | None = None,
+        export_dir: str | Path | None = None,
+        _preset_ir: IRModel | None = None,
     ) -> CompileResult:
-        """Compile normalized or raw register dictionaries into validated CSV (and optional INI)."""
+        """Compile normalized or raw register dictionaries into validated CSV (and optional INI / backends)."""
         from DefFileGenerator.def_gen import Generator, run_generator
         from DefFileGenerator.virtual_lab.modbus_sim import verify_definition_loopback
         from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini
@@ -292,6 +368,13 @@ class DefinitionCompiler:
         diagnostics: list[dict[str, Any]] = []
         target_csv = Path(output_csv) if output_csv is not None else None
         target_ini = Path(output_ini) if output_ini is not None else None
+        target_export_dir = Path(export_dir) if export_dir is not None else None
+        captured_rows: list[dict[str, Any]] = []
+
+        def _capture_rows(src_rows: Iterable[dict[str, Any]]) -> Iterable[dict[str, Any]]:
+            for item in src_rows:
+                captured_rows.append(dict(item))
+                yield item
 
         with tempfile.TemporaryDirectory(prefix="dfg_compile_") as tmp_dir:
             stage_dir = Path(tmp_dir)
@@ -317,7 +400,7 @@ class DefinitionCompiler:
                 extract_units_from_name=options.extract_units_from_name,
             )
 
-            ok = run_generator(cfg, input_data=rows)
+            ok = run_generator(cfg, input_data=_capture_rows(rows))
             if not ok or not stage_csv.is_file():
                 overlap_msg = next(
                     (
@@ -402,8 +485,44 @@ class DefinitionCompiler:
                 csv_content, report, ini_stats=ini_stats, loopback=loopback
             )
 
+            if _preset_ir is not None:
+                ir_model = _preset_ir.model_copy(update={"quality_scorecard": scorecard.to_dict()})
+            else:
+                ir_model = ir_from_csv_text(
+                    csv_content,
+                    source_rows=captured_rows,
+                    scorecard=scorecard.to_dict(),
+                    address_convention=options.address_convention,  # type: ignore[arg-type]
+                    sunspec_base_address=options.sunspec_base_address,
+                )
+
+            exported_targets: dict[str, BackendResult] = {}
+            if options.export_targets:
+                registry = BackendRegistry.default()
+                ctx = BackendContext(
+                    csv_content=csv_content,
+                    ini_content=ini_content,
+                    ini_stats=ini_stats,
+                    scorecard=scorecard,
+                    ini_optimize=options.ini_optimize,
+                    ini_max_gap=options.ini_max_gap,
+                    ini_max_read_regs=options.ini_max_read_regs,
+                    ini_split_64bit=options.ini_split_64bit,
+                    unit_id=options.unit_id,
+                    host=options.host,
+                    port=options.port,
+                    include_pdf=options.include_pdf,
+                    filename_stem=target_csv.stem if target_csv else None,
+                )
+                exported_targets = registry.export_many(
+                    ir_model, options.export_targets, context=ctx
+                )
+
+            targets_ok = all(res.success for res in exported_targets.values())
             overall_success = bool(
-                report.is_valid and (loopback is None or loopback.get("passed", False))
+                report.is_valid
+                and targets_ok
+                and (loopback is None or loopback.get("passed", False))
             )
             if overall_success:
                 from DefFileGenerator.versioning import sync_versioning_for_output
@@ -418,6 +537,30 @@ class DefinitionCompiler:
                     with staged_text_output(str(target_ini), encoding="utf-8") as fp:
                         fp.write(ini_content)
                     sync_versioning_for_output(target_ini)
+                if target_export_dir is not None and exported_targets:
+                    target_export_dir.mkdir(parents=True, exist_ok=True)
+                    for b_res in exported_targets.values():
+                        for art in b_res.artifacts:
+                            safe_name = Path(art.filename).name
+                            if not safe_name:
+                                continue
+                            dest_path = target_export_dir / safe_name
+                            if target_csv is not None and paths_refer_to_same_file(
+                                str(dest_path), str(target_csv)
+                            ):
+                                continue
+                            if target_ini is not None and paths_refer_to_same_file(
+                                str(dest_path), str(target_ini)
+                            ):
+                                continue
+                            if isinstance(art.content, bytes):
+                                with staged_bytes_output(str(dest_path)) as bfp:
+                                    bfp.write(art.content)
+                            else:
+                                with staged_text_output(
+                                    str(dest_path), encoding=art.encoding
+                                ) as tfp:
+                                    tfp.write(art.content)
 
         return CompileResult(
             success=overall_success,
@@ -433,6 +576,8 @@ class DefinitionCompiler:
             ini_stats=ini_stats,
             ini_skipped=ini_skipped,
             loopback=loopback,
+            ir_model=ir_model,
+            exported_targets=exported_targets,
         )
 
     def compile_file(
@@ -442,6 +587,7 @@ class DefinitionCompiler:
         *,
         output_csv: str | Path | None = None,
         output_ini: str | Path | None = None,
+        export_dir: str | Path | None = None,
     ) -> CompileResult:
         """Extract registers from a source document and compile via compile_rows."""
         from DefFileGenerator.extractor import Extractor
@@ -492,4 +638,10 @@ class DefinitionCompiler:
         if not has_rows:
             raise ValueError(f"No valid registers mapped from {src}")
 
-        return self.compile_rows(peeked_rows, options, output_csv=output_csv, output_ini=output_ini)
+        return self.compile_rows(
+            peeked_rows,
+            options,
+            output_csv=output_csv,
+            output_ini=output_ini,
+            export_dir=export_dir,
+        )

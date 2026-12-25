@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deffilegenerator.webdyn.local/schemas/ir-v3.json",
+  "title": "DefFileGenerator Canonical Modbus IR v3",
+  "description": "3-layer canonical Modbus Intermediate Representation separating extracted source facts, normalized protocol semantics, and target lowering metadata.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ir_schema_version",
+    "manufacturer",
+    "model",
+    "category",
+    "protocol",
+    "registers"
+  ],
+  "properties": {
+    "ir_schema_version": {
+      "const": "3.0"
+    },
+    "manufacturer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "forced_write": {
+      "type": "string"
+    },
+    "transport": {
+      "type": "string"
+    },
+    "hardware_revisions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supported_firmwares": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sunspec_base_address": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "registers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/IRRegister"
+      }
+    },
+    "unresolved_rows": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "quality_scorecard": {
+      "type": ["object", "null"]
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "SourceFact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "document_sha256": { "type": "string" },
+        "document_title": { "type": "string" },
+        "source_format": { "type": "string" },
+        "page_number": { "type": ["integer", "null"], "minimum": 1 },
+        "sheet_name": { "type": ["string", "null"] },
+        "table_index": { "type": ["integer", "null"], "minimum": 0 },
+        "cell_range": { "type": ["string", "null"] },
+        "raw_address": { "type": "string" },
+        "raw_type": { "type": "string" },
+        "raw_fc": { "type": "string" },
+        "raw_scaling": { "type": "string" },
+        "raw_unit": { "type": "string" },
+        "raw_access": { "type": "string" },
+        "raw_text_snippet": { "type": "string" },
+        "extraction_confidence": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "is_ocr": { "type": "boolean" },
+        "needs_review": { "type": "boolean" }
+      }
+    },
+    "TagAttribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tag", "confidence", "evidence", "source_rule"],
+      "properties": {
+        "tag": { "type": "string" },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "evidence": { "type": "string" },
+        "source_rule": { "type": "string" }
+      }
+    },
+    "IRRegister": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "address",
+        "register_space",
+        "read_fc",
+        "data_type",
+        "endianness",
+        "register_count",
+        "factor",
+        "offset",
+        "webdyn_action",
+        "discovery_role"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "address": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "address_convention_applied": {
+          "type": "string",
+          "enum": [
+            "none",
+            "auto",
+            "modicon5",
+            "modicon6",
+            "one_based",
+            "documented_0_based",
+            "inferred_1_based"
+          ]
+        },
+        "register_space": {
+          "type": "string",
+          "enum": [
+            "coil",
+            "discrete_input",
+            "holding_register",
+            "input_register"
+          ]
+        },
+        "read_fc": {
+          "type": "integer",
+          "enum": [1, 2, 3, 4]
+        },
+        "write_fc": {
+          "type": ["integer", "null"],
+          "enum": [5, 6, 15, 16, null]
+        },
+        "data_type": {
+          "type": "string",
+          "pattern": "^(U8|I8|U16|I16|U32|I32|U64|I64|F32|F64|BITS|BITFIELD16|BITFIELD32|STRING|STR[1-9][0-9]*|RAW|IP|IPV6|MAC)$"
+        },
+        "endianness": {
+          "type": "string",
+          "enum": ["ABCD", "CDAB", "BADC", "DCBA"]
+        },
+        "register_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 125
+        },
+        "bit_offset": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "maximum": 31
+        },
+        "bit_width": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 32
+        },
+        "byte_length": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "factor": {
+          "type": "number",
+          "not": { "const": 0 }
+        },
+        "offset": {
+          "type": "number"
+        },
+        "scale_factor_ref": {
+          "type": ["string", "null"]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "webdyn_action": {
+          "type": "string",
+          "enum": ["0", "1", "2", "4", "6", "7", "8", "9", "10"]
+        },
+        "discovery_role": {
+          "type": "string",
+          "enum": ["measurement", "alarm", "event", "param", "command", "reserved"]
+        },
+        "discovery_action_code": {
+          "type": ["integer", "null"]
+        },
+        "is_writable": {
+          "type": "boolean"
+        },
+        "is_optional": {
+          "type": "boolean"
+        },
+        "info4": {
+          "type": "string"
+        },
+        "tag_attribution": {
+          "anyOf": [
+            { "$ref": "#/$defs/TagAttribution" },
+            { "type": "null" }
+          ]
+        },
+        "bitfields": {
+          "type": ["object", "null"]
+        },
+        "enums": {
+          "type": ["object", "null"]
+        },
+        "sentinels": {
+          "type": "array",
+          "items": { "type": "integer" }
+        },
+        "hardware_revisions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "supported_firmwares": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "disposition": {
+          "type": "string",
+          "enum": ["VALIDATED", "REVIEW_REQUIRED", "SKIPPED", "FAILED"]
+        },
+        "source_fact": {
+          "anyOf": [
+            { "$ref": "#/$defs/SourceFact" },
+            { "type": "null" }
+          ]
+        }
+      }
+    }
+  }
+}
