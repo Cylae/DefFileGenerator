@@ -145,7 +145,8 @@ async def check_pillars(file: UploadFile = File(...)) -> PillarsResponse:
             from DefFileGenerator.production_governor import verify_file_pillars
 
             is_valid, issues = verify_file_pillars(Path(input_path))
-            pillars_status = _classify_pillar_issues(issues)
+            classify_fn = app_override("_classify_pillar_issues", _classify_pillar_issues)
+            pillars_status = classify_fn(issues)
             with open(input_path, encoding="utf-8", errors="ignore") as fp:
                 reg_count = max(0, sum(1 for line in fp if line.strip()) - 1)
 

@@ -8,6 +8,7 @@ import io
 import os
 import tempfile
 import threading
+from collections import OrderedDict
 from pathlib import Path
 from typing import Any
 
@@ -59,8 +60,9 @@ _FAULT_DESCRIPTIONS: dict[FaultMode, str] = {
     FaultMode.SENTINEL_NAN: "Inject NaN / 0xFFFF sentinel words into numeric responses.",
 }
 
+MAX_QUALITY_CACHE_ENTRIES = 2048
 _QUALITY_CACHE_LOCK = threading.Lock()
-_QUALITY_CACHE: dict[str, tuple[int, int, dict[str, Any]]] = {}
+_QUALITY_CACHE: OrderedDict[str, tuple[int, int, dict[str, Any]]] = OrderedDict()
 
 
 def clear_quality_cache() -> None:
@@ -434,6 +436,19 @@ def compute_catalog_quality(
         }
 
     scanned = _scan_definition_entries(target_dir)
+    resolved_target_dir = os.path.normcase(os.path.realpath(target_dir))
+    prefix_sep = resolved_target_dir.rstrip(os.sep) + os.sep
+    active_keys = {
+        os.path.normcase(os.path.realpath(filepath))
+        for filepath, _entry_name, _mtime_ns, _size_bytes in scanned
+    }
+    with _QUALITY_CACHE_LOCK:
+        stale_keys = [
+            key for key in _QUALITY_CACHE if key.startswith(prefix_sep) and key not in active_keys
+        ]
+        for key in stale_keys:
+            del _QUALITY_CACHE[key]
+
     if limit is not None and limit > 0:
         scanned = scanned[:limit]
 
@@ -445,11 +460,13 @@ def compute_catalog_quality(
 
     for filepath, _entry_name, mtime_ns, size_bytes in scanned:
         cache_key = os.path.normcase(os.path.realpath(filepath))
+        entry: dict[str, Any] | None = None
         with _QUALITY_CACHE_LOCK:
             cached = _QUALITY_CACHE.get(cache_key)
-        if cached is not None and cached[0] == mtime_ns and cached[1] == size_bytes:
-            entry = dict(cached[2])
-        else:
+            if cached is not None and cached[0] == mtime_ns and cached[1] == size_bytes:
+                _QUALITY_CACHE.move_to_end(cache_key)
+                entry = dict(cached[2])
+        if entry is None:
             csv_path = Path(filepath)
             prefix, _category, mfg, model, _reg_count = _infer_entry_metadata(csv_path, target_dir)
             csv_text = csv_path.read_text(encoding="utf-8-sig", errors="replace")
@@ -480,8 +497,12 @@ def compute_catalog_quality(
                 "canonical_tag_pct": float(sc.metrics.get("canonical_tag_pct", 0.0)),
                 "ini_packing_efficiency_pct": sc.metrics.get("ini_packing_efficiency_pct"),
             }
+            max_entries = max(0, int(MAX_QUALITY_CACHE_ENTRIES))
             with _QUALITY_CACHE_LOCK:
                 _QUALITY_CACHE[cache_key] = (mtime_ns, size_bytes, entry)
+                _QUALITY_CACHE.move_to_end(cache_key)
+                while len(_QUALITY_CACHE) > max_entries:
+                    _QUALITY_CACHE.popitem(last=False)
 
         entries.append(entry)
         grade = str(entry["grade"])
@@ -502,6 +523,7 @@ def compute_catalog_quality(
 
 
 __all__ = [
+    "MAX_QUALITY_CACHE_ENTRIES",
     "clear_quality_cache",
     "compute_catalog_quality",
     "compute_definition_diff",

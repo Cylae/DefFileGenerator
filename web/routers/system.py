@@ -109,9 +109,12 @@ def get_knowledge_stats() -> dict[str, Any]:
         return {"total_mappings": 0, "unique_tags": 0}
 
 
+_STATIC_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "static")
+
+
 @router.get("/", response_model=None)
 def read_root() -> FileResponse | dict[str, str]:
-    static_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "static")
+    static_dir = str(app_override("static_dir", _STATIC_DIR))
     index_path = os.path.join(static_dir, "index.html")
     if os.path.exists(index_path):
         return FileResponse(index_path)

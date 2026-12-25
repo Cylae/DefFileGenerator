@@ -2,11 +2,17 @@
 
 from __future__ import annotations
 
+import asyncio
 import io
+import threading
 import zipfile
+from pathlib import Path
+from typing import Any
 from unittest.mock import patch
 
+import anyio
 import pytest
+from fastapi import HTTPException, UploadFile
 from fastapi.testclient import TestClient
 
 import web.app as web_app
@@ -18,6 +24,8 @@ from web.routers import (
     system_router,
     validation_router,
 )
+from web.routers.convert import convert_batch
+from web.services import lab as lab_service
 
 client = TestClient(web_app.app)
 
@@ -362,3 +370,180 @@ def test_virtual_modbus_lab_loopback_and_fault_injection() -> None:
         ).status_code
         == 400
     )
+
+
+def test_read_root_honors_web_app_static_dir_patch(tmp_path: Path) -> None:
+    """GET / resolves static_dir via web.app override and returns JSON fallback when missing."""
+    missing_dir = tmp_path / "missing_static"
+    with patch("web.app.static_dir", str(missing_dir)):
+        resp = client.get("/")
+        assert resp.status_code == 200
+        assert resp.json() == {
+            "message": "WebdynSunPM API server running. Frontend assets not found."
+        }
+
+    custom_dir = tmp_path / "custom_static"
+    custom_dir.mkdir()
+    (custom_dir / "index.html").write_text(
+        "<html><body>Custom Studio</body></html>", encoding="utf-8"
+    )
+    with patch("web.app.static_dir", str(custom_dir)):
+        resp_html = client.get("/")
+        assert resp_html.status_code == 200
+        assert "Custom Studio" in resp_html.text
+
+
+def test_convert_batch_closes_all_uploads_on_mid_batch_413_and_uses_async_io(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """convert_batch uses anyio async file I/O and closes every UploadFile handle on mid-batch 413."""
+    csv_payload = b"Address,Name,Type,Unit\n40001,Active Power,U16,W\n"
+    uploads: list[UploadFile] = []
+    close_counts: list[int] = []
+
+    class TrackedUploadFile(UploadFile):
+        def __init__(self, idx: int, *, fail_close: bool = False) -> None:
+            super().__init__(filename=f"item_{idx}.csv", file=io.BytesIO(csv_payload))
+            self._idx = idx
+            self._fail_close = fail_close
+
+        async def close(self) -> None:
+            close_counts[self._idx] += 1
+            await super().close()
+            if self._fail_close:
+                raise RuntimeError("Simulated close failure")
+
+    for i in range(4):
+        close_counts.append(0)
+        uploads.append(TrackedUploadFile(i, fail_close=(i == 2)))
+
+    open_file_calls: list[str] = []
+    real_open_file = anyio.open_file
+
+    async def spy_open_file(path: str | Path, *args: object, **kwargs: object) -> object:
+        open_file_calls.append(str(path))
+        return await real_open_file(path, *args, **kwargs)  # type: ignore[arg-type]
+
+    mkdir_calls: list[str] = []
+    real_mkdir = anyio.Path.mkdir
+
+    async def spy_mkdir(self: anyio.Path, *args: object, **kwargs: object) -> None:
+        mkdir_calls.append(str(self))
+        await real_mkdir(self, *args, **kwargs)  # type: ignore[arg-type]
+
+    calling_thread_id = threading.get_ident()
+    write_thread_ids: list[int] = []
+    real_run_sync = anyio.to_thread.run_sync
+
+    async def spy_run_sync(func: Any, *args: Any, **kwargs: Any) -> Any:
+        if getattr(func, "__name__", "") == "write":
+
+            def _tracked(*a: Any, **kw: Any) -> Any:
+                write_thread_ids.append(threading.get_ident())
+                return func(*a, **kw)
+
+            return await real_run_sync(_tracked, *args, **kwargs)
+        return await real_run_sync(func, *args, **kwargs)
+
+    monkeypatch.setattr(anyio, "open_file", spy_open_file)
+    monkeypatch.setattr(anyio.Path, "mkdir", spy_mkdir)
+    monkeypatch.setattr(anyio.to_thread, "run_sync", spy_run_sync)
+    monkeypatch.setattr(web_app, "MAX_UPLOAD_BYTES", len(csv_payload) + 10)
+
+    async def _run() -> None:
+        with pytest.raises(HTTPException) as exc_info:
+            await convert_batch(
+                files=uploads,
+                manufacturer="Manufacturer",
+                model="Model",
+                protocol="Modbus",
+                category="Inverter",
+                address_offset=0,
+                forced_write="",
+                tag=True,
+                sunspec_mode="off",
+                sunspec_base=40000,
+                sunspec_ports=0,
+                address_convention="none",
+                byte_order="",
+                sort_registers=False,
+                deduplicate_policy="warn",
+                canonicalize_units=False,
+                extract_units_from_name=False,
+                emit_classic_ini=False,
+                verify_loopback=False,
+                enable_ocr=False,
+            )
+        assert exc_info.value.status_code == 413
+
+    asyncio.run(_run())
+
+    assert len(open_file_calls) >= 2
+    assert len(mkdir_calls) >= 1
+    assert len(write_thread_ids) >= 1
+    assert all(tid != calling_thread_id for tid in write_thread_ids)
+    assert close_counts == [1, 1, 1, 1]
+    assert all(u.file.closed for u in uploads)
+
+
+def test_quality_cache_bounded_lru_and_deleted_path_pruning(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """_QUALITY_CACHE enforces bounded LRU eviction under MAX_QUALITY_CACHE_ENTRIES and prunes deleted files."""
+    import os
+
+    sample_csv = (
+        "Modbus;Inverter;Lab;M1;;;;;;;\r\n1;3;100;U16;;Active Power;P_AC;1.000000;0.000000;W;4\r\n"
+    )
+    dir_a = tmp_path / "cat_a"
+    dir_b = tmp_path / "cat_b"
+    dir_a.mkdir()
+    dir_b.mkdir()
+
+    paths_a = []
+    for idx in range(1, 5):
+        p = dir_a / f"INV_Lab_M{idx}.csv"
+        p.write_text(sample_csv, encoding="utf-8", newline="")
+        paths_a.append(p)
+    path_b = dir_b / "INV_Lab_M5.csv"
+    path_b.write_text(sample_csv, encoding="utf-8", newline="")
+
+    def _cache_key(p: Path) -> str:
+        return os.path.normcase(os.path.realpath(str(p)))
+
+    lab_service.clear_quality_cache()
+    monkeypatch.setattr(lab_service, "MAX_QUALITY_CACHE_ENTRIES", 4)
+    try:
+        res_a = lab_service.compute_catalog_quality(
+            dir_a, catalog_label="cat_a", source_name="production"
+        )
+        assert res_a["total_definitions"] == 4
+        assert len(lab_service._QUALITY_CACHE) == 4
+
+        # Hit M1 to promote it to MRU -> LRU becomes M2
+        lab_service.compute_catalog_quality(
+            dir_a, catalog_label="cat_a", source_name="production", limit=1
+        )
+        assert len(lab_service._QUALITY_CACHE) == 4
+
+        # Inserting M5 from dir_b evicts M2 (least recently used), retaining M1, M3, M4, M5
+        res_b = lab_service.compute_catalog_quality(
+            dir_b, catalog_label="cat_b", source_name="production"
+        )
+        assert res_b["total_definitions"] == 1
+        assert len(lab_service._QUALITY_CACHE) == 4
+        assert _cache_key(paths_a[1]) not in lab_service._QUALITY_CACHE
+        assert _cache_key(paths_a[0]) in lab_service._QUALITY_CACHE
+        assert _cache_key(paths_a[2]) in lab_service._QUALITY_CACHE
+        assert _cache_key(paths_a[3]) in lab_service._QUALITY_CACHE
+        assert _cache_key(path_b) in lab_service._QUALITY_CACHE
+
+        # Deleting M1 from dir_a prunes its stale cache key during catalog scan
+        paths_a[0].unlink()
+        res_a_after = lab_service.compute_catalog_quality(
+            dir_a, catalog_label="cat_a", source_name="production"
+        )
+        assert res_a_after["total_definitions"] == 3
+        assert _cache_key(paths_a[0]) not in lab_service._QUALITY_CACHE
+    finally:
+        lab_service.clear_quality_cache()
