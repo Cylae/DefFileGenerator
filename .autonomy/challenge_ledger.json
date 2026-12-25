@@ -206,6 +206,25 @@
         "Gate 2 Reviewer PASS + Gate 2 Challenger PASS across all 5 extraction formats (.md/.html/.docx/.yaml/SunSpec JSON + OCR gate), 8 export backends, CRLF preservation, windows-1252 round-trip, --force/source guards, and sort_registers+deduplicate_policy=\"drop\" provenance alignment."
       ],
       "findings": []
+    },
+    {
+      "id": "CHG-2026-12-25-PHASE2-VIRTUAL-LAB-LIVE-PROBER",
+      "stream": "Phase2-Virtual-Lab-And-Live-Prober",
+      "scope": "Phase 2 parallel streams (Stream 2A generalized VirtualModbusServer & deterministic fault_injection.py d3a866bd, Stream 2B read-only live_prober.py & commands_lab.py 551cd5c6), integration (b0a0217c), and cross-word BITS/FC01-02 repair (a0cede6e) on feat/v1.0.0",
+      "builder": "virtual-lab",
+      "challenger": "modbus-validator",
+      "rounds": 3,
+      "status": "SIGNED_OFF",
+      "verdict": "PASS",
+      "candidate": "e0682095eee878b39eb1fcaaa1eca12b610090216a6fab4268163ef7a32b7672",
+      "evidence": [
+        "verify_all.py --full: 12/12 PASS (4,898 passed, 0 failed, 7 skipped, 84.48% coverage, Ruff 664 files, Mypy 144 source files, Bandit 0 High/Medium, uv lock --check 63 packages, 864/864 Production 5 Pillars, Wheel def_file_generator-0.5.0-py3-none-any.whl).",
+        "tests/virtual_lab/test_full_catalog_loopback.py: 888/888 (864 production/ + 24 catalog/) closed-loop TCP CSV+INI verified across FC01-04 and all WebdynSunPM types (BITS, U8/I8, U16..F64, _W/_B/_WB, STRING/STR<N>/RAW, IP/IPV6/MAC).",
+        "DefFileGenerator/virtual_lab/fault_injection.py: all 11 deterministic FaultModes verified.",
+        "DefFileGenerator/virtual_lab/live_prober.py + DefFileGenerator/cli/commands_lab.py: read-only-by-default (allow_writes=False, E_LIVE_READ_ONLY_VIOLATION), target pinning, N/N+1 + ABCD/CDAB/BADC/DCBA fingerprinting, live SunSpec discovery (40000/40001/50000), optional .[rtu] (pyserial / E_RTU_DEPENDENCY_MISSING), CLI verify-live & probe --sunspec, and cross-word BITS (bit_offset) fix.",
+        "virtual_lab.modbus_sim --self-test: PASS (3 units, 346 signals); catalog verify --json: 864/864; governance-audit=0; docs-audit=0."
+      ],
+      "findings": []
     }
   ]
 }

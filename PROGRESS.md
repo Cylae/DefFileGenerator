@@ -126,3 +126,20 @@ Integrated Phase 1 streams (`1A` `f980f69f`, `1B` `bd9c49ca`, `1C` `747422f7`, w
 | `python -m DefFileGenerator.virtual_lab.modbus_sim --self-test` | `EXECUTED_PASS` | `PASS`, `3` units, `346` signals |
 | `scripts/dev_actions.py governance-audit` / `docs-audit` | `EXECUTED_PASS` | `GOVERNANCE_ISSUES=0`, `PERSONAL_PATH_HITS=0`, `BROKEN_LOCAL_LINKS=0` |
 | Gate 2 Reviewer + Challenger Sign-Off | `SIGNED_OFF` / `PASS` | All 5 extraction formats, 8 export backends, CRLF preservation, `windows-1252` round-trip, `--force`/source guards, and `sort_registers`+`deduplicate_policy="drop"` provenance alignment verified |
+
+## 2026-12-25 — Phase 2: Virtual Modbus Lab, Fault Injection & Read-Only Live Prober (`a0cede6e`)
+
+Integrated Phase 2 streams (`2A` `d3a866bd`, `2B` `551cd5c6`, integration & SSOT packaging `b0a0217c`, and cross-word `BITS` / `FC01-02` repair `a0cede6e`) on `feat/v1.0.0`:
+
+- **Stream 2A — Generalized Virtual Modbus TCP Lab & Deterministic Fault Injection (`DefFileGenerator/virtual_lab/modbus_sim.py`, `fault_injection.py`)**: Expanded `VirtualModbusServer` to support FC01–FC04 and the complete WebdynSunPM type matrix (`BITS` including cross-word `bit_offset`, `U8`/`I8`, `U16`..`F64`, `_W`/`_B`/`_WB` endianness variants, `STRING`/`STR<N>`/`RAW`, `IP`/`IPV6`/`MAC`), plus 11 deterministic `FaultMode`s (`fault_injection.py`). Verified across all `888/888` catalog profiles (`864` `production/` + `24` `catalog/`) in `tests/virtual_lab/test_full_catalog_loopback.py`.
+- **Stream 2B — Read-Only-by-Default Live Commissioning Prober & CLI (`DefFileGenerator/virtual_lab/live_prober.py`, `DefFileGenerator/cli/commands_lab.py`)**: Implemented `LiveProber` with read-only-by-default enforcement (`allow_writes=False`, `E_LIVE_READ_ONLY_VIOLATION`), target identity pinning, `N`/`N+1` + `ABCD`/`CDAB`/`BADC`/`DCBA` fingerprinting, live SunSpec discovery (`40000`/`40001`/`50000`), optional `.[rtu]` (`pyserial` / `E_RTU_DEPENDENCY_MISSING`), and CLI subcommands `deffilegen verify-live` and `deffilegen probe --sunspec`.
+
+| Gate / Command | Result | Observed Metrics (`a0cede6e`) |
+|---|---|---|
+| `verify_all.py --full` | `EXECUTED_PASS` (`12/12` gates PASS) | `4,898` passed, `0` failed, `7` skipped, **`84.48%`** coverage; Ruff (`664` files), Mypy (`144` source files), Bandit (`0` High/Medium), `uv lock --check` (`63` packages), Production 5 Pillars (`864/864`), Wheel `def_file_generator-0.5.0-py3-none-any.whl` PASS |
+| `tests/virtual_lab/test_full_catalog_loopback.py` | `EXECUTED_PASS` | `888/888` (`864` `production/` + `24` `catalog/`) closed-loop TCP CSV+INI verified across FC01–04 and all WebdynSunPM types |
+| `DefFileGenerator/virtual_lab/fault_injection.py` | `EXECUTED_PASS` | All `11` deterministic `FaultMode`s verified |
+| `python -m DefFileGenerator.virtual_lab.modbus_sim --self-test` | `EXECUTED_PASS` | `PASS`, `3` units, `346` signals |
+| `deffilegen catalog verify --json` | `EXECUTED_PASS` | `864/864` valid, `0` stale/invalid |
+| `scripts/dev_actions.py governance-audit` / `docs-audit` | `EXECUTED_PASS` | `GOVERNANCE_ISSUES=0`, `PERSONAL_PATH_HITS=0`, `BROKEN_LOCAL_LINKS=0` |
+| Challenger Sign-Off (`CHG-2026-12-25-PHASE2-VIRTUAL-LAB-LIVE-PROBER`) | `SIGNED_OFF` / `PASS` | `virtual-lab` <-> `modbus-validator` (`3` rounds); read-only safety, target pinning, fingerprinting, SunSpec discovery, optional `.[rtu]`, and cross-word `BITS` (`bit_offset`) verified |
