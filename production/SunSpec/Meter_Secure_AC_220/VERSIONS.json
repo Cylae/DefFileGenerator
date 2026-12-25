@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Meter_Secure_AC_220",
+  "updated_at": "2026-12-25T17:45:50+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_220_Secure_AC_Meter_Selected_Readings.json",
+      "size_bytes": 12536,
+      "sha256": "519d8a137f9074676a84af6a6c44c3ead40fdbce102509638e7330eb44260037"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_SunSpec_Meter_Secure_AC_220_Generic.csv": {
+      "file": "WebdynSunPM/MET_SunSpec_Meter_Secure_AC_220_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "c53327e6eb1e5175a33857c812a569c200dedee9ea339a51205fb2fe28ec5d52",
+      "size_bytes": 3272,
+      "register_count": 43,
+      "updated_at": "2026-12-25T17:45:50+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_220_Secure_AC_Meter_Selected_Readings.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "c53327e6eb1e5175a33857c812a569c200dedee9ea339a51205fb2fe28ec5d52",
+          "size_bytes": 3272,
+          "register_count": 43,
+          "updated_at": "2026-12-25T17:45:50+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_220_Secure_AC_Meter_Selected_Readings.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_SunSpec_Meter_Secure_AC_220_Generic.ini": {
+      "file": "WebdynSun/MET_SunSpec_Meter_Secure_AC_220_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "b774d934c7110bbcd8f7bbcd7bac06da958c362b8b729fc9e41e730fcd539c44",
+      "size_bytes": 2381,
+      "register_count": 43,
+      "updated_at": "2026-12-25T17:45:50+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_220_Secure_AC_Meter_Selected_Readings.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b774d934c7110bbcd8f7bbcd7bac06da958c362b8b729fc9e41e730fcd539c44",
+          "size_bytes": 2381,
+          "register_count": 43,
+          "updated_at": "2026-12-25T17:45:50+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_220_Secure_AC_Meter_Selected_Readings.json"
+          ]
+        }
+      ]
+    }
+  }
+}

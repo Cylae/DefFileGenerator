@@ -1,0 +1,67 @@
+Modbus;Battery;SunSpec;SunSpec Battery Base Model (1+802);;;;;;;
+1;3;40002;U16;;SunSpec Model 1 ID;MODEL;1.000000;0.000000;;4
+2;3;40003;U16;;SunSpec Model 1 Length;sunspec_model_1_length;1.000000;0.000000;;4
+3;3;40004_32;STRING;;Manufacturer (Mn);MANUFACTURER;1.000000;0.000000;;4
+4;3;40020_32;STRING;;Model (Md);model_md;1.000000;0.000000;;4
+5;3;40036_16;STRING;;Options (Opt);options_opt;1.000000;0.000000;;4
+6;3;40044_16;STRING;;Version (Vr);version_vr;1.000000;0.000000;;4
+7;3;40052_32;STRING;;Serial Number (SN);SERIAL;1.000000;0.000000;;4
+8;3;40068;U16;;Device Address (DA);UNIT_ID;1.000000;0.000000;;1
+9;3;40070;U16;;SunSpec Model 802 ID;sunspec_model_802_id;1.000000;0.000000;;4
+10;3;40071;U16;;SunSpec Model 802 Length;sunspec_model_802_length;1.000000;0.000000;;4
+11;3;40072;U16;;Nameplate Charge Capacity (AHRtg);nameplate_charge_capacity_ahrtg;1.000000;0.000000;Ah;4
+12;3;40073;U16;;Nameplate Energy Capacity (WHRtg);nameplate_energy_capacity_whrtg;1.000000;0.000000;Wh;4
+13;3;40074;U16;;Nameplate Max Charge Rate (WChaRteMax);nameplate_max_charge_rate_wchartemax;1.000000;0.000000;W;4
+14;3;40075;U16;;Nameplate Max Discharge Rate (WDisChaRteMax);nameplate_max_discharge_rate_wdischartemax;1.000000;0.000000;W;4
+15;3;40076;U16;;Self Discharge Rate (DisChaRte);self_discharge_rate_discharte;1.000000;0.000000;'%WHRtg;4
+16;3;40077;U16;;Nameplate Max SoC (SoCMax);SOC;1.000000;0.000000;'%WHRtg;4
+17;3;40078;U16;;Nameplate Min SoC (SoCMin);nameplate_min_soc_socmin;1.000000;0.000000;'%WHRtg;4
+18;3;40079;U16;;Max Reserve Percent (SocRsvMax);max_reserve_percent_socrsvmax;1.000000;0.000000;'%WHRtg;1
+19;3;40080;U16;;Min Reserve Percent (SoCRsvMin);min_reserve_percent_socrsvmin;1.000000;0.000000;'%WHRtg;1
+20;3;40081;U16;;State of Charge (SoC);state_of_charge_soc;1.000000;0.000000;'%WHRtg;4
+21;3;40082;U16;;Depth of Discharge (DoD);depth_of_discharge_dod;1.000000;0.000000;%;4
+22;3;40083;U16;;State of Health (SoH);SOH;1.000000;0.000000;%;4
+23;3;40084;U32;;Cycle Count (NCyc);cycle_count_ncyc;1.000000;0.000000;;4
+24;3;40086;U16;;Charge Status (ChaSt);charge_status_chast;1.000000;0.000000;;9
+25;3;40087;U16;;Control Mode (LocRemCtl);control_mode_locremctl;1.000000;0.000000;;4
+26;3;40088;U16;;Battery Heartbeat (Hb);battery_heartbeat_hb;1.000000;0.000000;;4
+27;3;40089;U16;;Controller Heartbeat (CtrlHb);controller_heartbeat_ctrlhb;1.000000;0.000000;;1
+28;3;40090;U16;;Alarm Reset (AlmRst);alarm_reset_almrst;1.000000;0.000000;;1
+29;3;40091;U16;;Battery Type (Typ);battery_type_typ;1.000000;0.000000;;4
+30;3;40092;U16;;State of the Battery Bank (State);state_of_the_battery_bank_state;1.000000;0.000000;;9
+31;3;40093;U16;;Vendor Battery Bank State (StateVnd);vendor_battery_bank_state_statevnd;1.000000;0.000000;;9
+32;3;40094;U32;;Warranty Date (WarrDt);warranty_date_warrdt;1.000000;0.000000;;4
+33;3;40096;U32;;Battery Event 1 Bitfield (Evt1);battery_event_1_bitfield_evt1;1.000000;0.000000;;9
+34;3;40098;U32;;Battery Event 2 Bitfield (Evt2);battery_event_2_bitfield_evt2;1.000000;0.000000;;9
+35;3;40100;U32;;Vendor Event Bitfield 1 (EvtVnd1);vendor_event_bitfield_1_evtvnd1;1.000000;0.000000;;9
+36;3;40102;U32;;Vendor Event Bitfield 2 (EvtVnd2);vendor_event_bitfield_2_evtvnd2;1.000000;0.000000;;9
+37;3;40104;U16;;External Battery Voltage (V);external_battery_voltage_v;1.000000;0.000000;V;4
+38;3;40105;U16;;Max Battery Voltage (VMax);max_battery_voltage_vmax;1.000000;0.000000;V;4
+39;3;40106;U16;;Min Battery Voltage (VMin);min_battery_voltage_vmin;1.000000;0.000000;V;4
+40;3;40107;U16;;Max Cell Voltage (CellVMax);U_CELL_MAX;1.000000;0.000000;V;4
+41;3;40108;U16;;Max Cell Voltage String (CellVMaxStr);max_cell_voltage_string_cellvmaxstr;1.000000;0.000000;;4
+42;3;40109;U16;;Max Cell Voltage Module (CellVMaxMod);max_cell_voltage_module_cellvmaxmod;1.000000;0.000000;;4
+43;3;40110;U16;;Min Cell Voltage (CellVMin);U_CELL_MIN;1.000000;0.000000;V;4
+44;3;40111;U16;;Min Cell Voltage String (CellVMinStr);min_cell_voltage_string_cellvminstr;1.000000;0.000000;;4
+45;3;40112;U16;;Min Cell Voltage Module (CellVMinMod);min_cell_voltage_module_cellvminmod;1.000000;0.000000;;4
+46;3;40113;U16;;Average Cell Voltage (CellVAvg);average_cell_voltage_cellvavg;1.000000;0.000000;V;4
+47;3;40114;I16;;Total DC Current (A);I_DC;1.000000;0.000000;A;4
+48;3;40115;U16;;Max Charge Current (AChaMax);max_charge_current_achamax;1.000000;0.000000;A;4
+49;3;40116;U16;;Max Discharge Current (ADisChaMax);max_discharge_current_adischamax;1.000000;0.000000;A;4
+50;3;40117;I16;;Total Power (W);P_AC;1.000000;0.000000;W;4
+51;3;40118;U16;;Inverter State Request (ReqInvState);inverter_state_request_reqinvstate;1.000000;0.000000;;9
+52;3;40119;I16;;Battery Power Request (ReqW);battery_power_request_reqw;1.000000;0.000000;W;4
+53;3;40120;U16;;Set Operation (SetOp);set_operation_setop;1.000000;0.000000;;1
+54;3;40121;U16;;Set Inverter State (SetInvState);set_inverter_state_setinvstate;1.000000;0.000000;;1
+55;3;40122;I16;;AHRtg_SF (AHRtg_SF);ahrtg_sf_ahrtg_sf;1.000000;0.000000;;4
+56;3;40123;I16;;WHRtg_SF (WHRtg_SF);whrtg_sf_whrtg_sf;1.000000;0.000000;;4
+57;3;40124;I16;;WChaDisChaMax_SF (WChaDisChaMax_SF);wchadischamax_sf_wchadischamax_sf;1.000000;0.000000;;4
+58;3;40125;I16;;DisChaRte_SF (DisChaRte_SF);discharte_sf_discharte_sf;1.000000;0.000000;;4
+59;3;40126;I16;;SoC_SF (SoC_SF);soc_sf_soc_sf;1.000000;0.000000;;4
+60;3;40127;I16;;DoD_SF (DoD_SF);dod_sf_dod_sf;1.000000;0.000000;;4
+61;3;40128;I16;;SoH_SF (SoH_SF);soh_sf_soh_sf;1.000000;0.000000;;4
+62;3;40129;I16;;V_SF (V_SF);v_sf_v_sf;1.000000;0.000000;;4
+63;3;40130;I16;;CellV_SF (CellV_SF);cellv_sf_cellv_sf;1.000000;0.000000;;4
+64;3;40131;I16;;A_SF (A_SF);a_sf_a_sf;1.000000;0.000000;;4
+65;3;40132;I16;;AMax_SF (AMax_SF);amax_sf_amax_sf;1.000000;0.000000;;4
+66;3;40133;I16;;W_SF (W_SF);w_sf_w_sf;1.000000;0.000000;;4

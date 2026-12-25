@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Tracker_Controller_601",
+  "updated_at": "2026-12-25T14:28:23+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_601_Tracker_Controller_DRAFT_2.json",
+      "size_bytes": 11155,
+      "sha256": "04621852475ab7722a9e4ac5683915bffd7866d259859fa58804c9c1e3f8235b"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_SunSpec_Tracker_Controller_601_Generic.csv": {
+      "file": "WebdynSunPM/OTH_SunSpec_Tracker_Controller_601_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "05d1a293201c953e25dba8b0273282f1f5e1c998009217c2a54a4a1e88fc3675",
+      "size_bytes": 3383,
+      "register_count": 39,
+      "updated_at": "2026-12-25T14:28:23+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_601_Tracker_Controller_DRAFT_2.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "05d1a293201c953e25dba8b0273282f1f5e1c998009217c2a54a4a1e88fc3675",
+          "size_bytes": 3383,
+          "register_count": 39,
+          "updated_at": "2026-12-25T14:28:23+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_601_Tracker_Controller_DRAFT_2.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_SunSpec_Tracker_Controller_601_Generic.ini": {
+      "file": "WebdynSun/OTH_SunSpec_Tracker_Controller_601_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "25f08645ff308f9c624dc4dbfe2e15d47dc65436f9af4362dd1034361b83c719",
+      "size_bytes": 2971,
+      "register_count": 39,
+      "updated_at": "2026-12-25T14:28:23+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_601_Tracker_Controller_DRAFT_2.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "25f08645ff308f9c624dc4dbfe2e15d47dc65436f9af4362dd1034361b83c719",
+          "size_bytes": 2971,
+          "register_count": 39,
+          "updated_at": "2026-12-25T14:28:23+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_601_Tracker_Controller_DRAFT_2.json"
+          ]
+        }
+      ]
+    }
+  }
+}

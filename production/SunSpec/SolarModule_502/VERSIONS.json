@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "SolarModule_502",
+  "updated_at": "2026-12-25T17:45:54+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_502_Solar_Module.json",
+      "size_bytes": 9766,
+      "sha256": "7e418e5abc65b0bffade07843d3a1761e67ff2ebcb8533077df0f9ba1fcb5e36"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/OTH_SunSpec_SolarModule_502_Generic.csv": {
+      "file": "WebdynSunPM/OTH_SunSpec_SolarModule_502_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "3fdf02195eebbe04f73fa7b893e2e3ae18e1aefdcc5ce2d5945e787000afa725",
+      "size_bytes": 2228,
+      "register_count": 30,
+      "updated_at": "2026-12-25T17:45:54+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_502_Solar_Module.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3fdf02195eebbe04f73fa7b893e2e3ae18e1aefdcc5ce2d5945e787000afa725",
+          "size_bytes": 2228,
+          "register_count": 30,
+          "updated_at": "2026-12-25T17:45:54+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_502_Solar_Module.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/OTH_SunSpec_SolarModule_502_Generic.ini": {
+      "file": "WebdynSun/OTH_SunSpec_SolarModule_502_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "5009c2ec0cee386784bfc90f95decec4b9dfa83872e2678e0bec7256cf5347b4",
+      "size_bytes": 1805,
+      "register_count": 30,
+      "updated_at": "2026-12-25T17:45:54+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_502_Solar_Module.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "5009c2ec0cee386784bfc90f95decec4b9dfa83872e2678e0bec7256cf5347b4",
+          "size_bytes": 1805,
+          "register_count": 30,
+          "updated_at": "2026-12-25T17:45:54+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_502_Solar_Module.json"
+          ]
+        }
+      ]
+    }
+  }
+}

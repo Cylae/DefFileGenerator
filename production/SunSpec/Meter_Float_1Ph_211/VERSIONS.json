@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Meter_Float_1Ph_211",
+  "updated_at": "2026-12-25T14:28:17+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_211_single_phase_AN_or_AB_meter.json",
+      "size_bytes": 19144,
+      "sha256": "cbdcfc2edb890f40edbf61598bf60e3b6ddba2a68c9e6ae34bd6c8cec05eaf4b"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_SunSpec_Meter_Float_1Ph_211_Generic.csv": {
+      "file": "WebdynSunPM/MET_SunSpec_Meter_Float_1Ph_211_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "aa31e35dc1cc46257ff9d08046bf49c5708ba80bf1d48da6cea2576b5a2498f3",
+      "size_bytes": 7070,
+      "register_count": 72,
+      "updated_at": "2026-12-25T14:28:17+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_211_single_phase_AN_or_AB_meter.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "aa31e35dc1cc46257ff9d08046bf49c5708ba80bf1d48da6cea2576b5a2498f3",
+          "size_bytes": 7070,
+          "register_count": 72,
+          "updated_at": "2026-12-25T14:28:17+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_211_single_phase_AN_or_AB_meter.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_SunSpec_Meter_Float_1Ph_211_Generic.ini": {
+      "file": "WebdynSun/MET_SunSpec_Meter_Float_1Ph_211_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2498746a4b27416153a08cf210088161401d01c1715e415d8e76c7bf666d27ac",
+      "size_bytes": 4637,
+      "register_count": 72,
+      "updated_at": "2026-12-25T14:28:17+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_211_single_phase_AN_or_AB_meter.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2498746a4b27416153a08cf210088161401d01c1715e415d8e76c7bf666d27ac",
+          "size_bytes": 4637,
+          "register_count": 72,
+          "updated_at": "2026-12-25T14:28:17+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_211_single_phase_AN_or_AB_meter.json"
+          ]
+        }
+      ]
+    }
+  }
+}

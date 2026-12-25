@@ -1,0 +1,17 @@
+Modbus;Sensor;SunSpec;SunSpec GPS Location Model (1+305);;;;;;;
+1;3;40002;U16;;SunSpec Model 1 ID;MODEL;1.000000;0.000000;;4
+2;3;40003;U16;;SunSpec Model 1 Length;sunspec_model_1_length;1.000000;0.000000;;4
+3;3;40004_32;STRING;;Manufacturer (Mn);MANUFACTURER;1.000000;0.000000;;4
+4;3;40020_32;STRING;;Model (Md);model_md;1.000000;0.000000;;4
+5;3;40036_16;STRING;;Options (Opt);options_opt;1.000000;0.000000;;4
+6;3;40044_16;STRING;;Version (Vr);version_vr;1.000000;0.000000;;4
+7;3;40052_32;STRING;;Serial Number (SN);SERIAL;1.000000;0.000000;;4
+8;3;40068;U16;;Device Address (DA);UNIT_ID;1.000000;0.000000;;1
+9;3;40070;U16;;SunSpec Model 305 ID;sunspec_model_305_id;1.000000;0.000000;;4
+10;3;40071;U16;;SunSpec Model 305 Length;sunspec_model_305_length;1.000000;0.000000;;4
+11;3;40072_12;STRING;;Tm (Tm);tm_tm;1.000000;0.000000;hhmmss.sssZ;4
+12;3;40078_8;STRING;;Date (Date);date_date;1.000000;0.000000;YYYYMMDD;4
+13;3;40082_32;STRING;;Location (Loc);location_loc;1.000000;0.000000;text;4
+14;3;40102;I32;;Lat (Lat);lat_lat;1.000000;0.000000;Degrees;4
+15;3;40104;I32;;Long (Long);long_long;1.000000;0.000000;Degrees;4
+16;3;40106;I32;;Altitude (Alt);altitude_alt;1.000000;0.000000;meters;4

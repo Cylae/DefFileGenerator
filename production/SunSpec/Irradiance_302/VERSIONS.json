@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Irradiance_302",
+  "updated_at": "2026-12-25T14:28:19+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_302_Irradiance_Model.json",
+      "size_bytes": 2489,
+      "sha256": "b06c2eaadd6562e2a307bd1e31b99b3e86efc16a3efcae7eb00265d542b75c0d"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_SunSpec_Irradiance_302_Generic.csv": {
+      "file": "WebdynSunPM/SEN_SunSpec_Irradiance_302_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f733b339ac65066698ce235fb33f6164ef152b75fb3b50b6e6f08aaf658032e7",
+      "size_bytes": 1609,
+      "register_count": 20,
+      "updated_at": "2026-12-25T14:28:19+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_302_Irradiance_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f733b339ac65066698ce235fb33f6164ef152b75fb3b50b6e6f08aaf658032e7",
+          "size_bytes": 1609,
+          "register_count": 20,
+          "updated_at": "2026-12-25T14:28:19+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_302_Irradiance_Model.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_SunSpec_Irradiance_302_Generic.ini": {
+      "file": "WebdynSun/SEN_SunSpec_Irradiance_302_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1852e77a384ba2cd34d2675b0fc918c5c9e1b14087f4ee136f1836ff6fd2615b",
+      "size_bytes": 1404,
+      "register_count": 20,
+      "updated_at": "2026-12-25T14:28:19+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_302_Irradiance_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1852e77a384ba2cd34d2675b0fc918c5c9e1b14087f4ee136f1836ff6fd2615b",
+          "size_bytes": 1404,
+          "register_count": 20,
+          "updated_at": "2026-12-25T14:28:19+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_302_Irradiance_Model.json"
+          ]
+        }
+      ]
+    }
+  }
+}

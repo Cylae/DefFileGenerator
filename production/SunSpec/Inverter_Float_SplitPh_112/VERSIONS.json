@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Inverter_Float_SplitPh_112",
+  "updated_at": "2026-12-25T14:28:10+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_112_Inverter_Split_Phase_FLOAT.json",
+      "size_bytes": 11686,
+      "sha256": "f1dd86e8ab05708f7f75ff40252f74527178b7fbce4cd7c09f385bc7655ebbff"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SunSpec_Inverter_Float_SplitPh_112_Generic.csv": {
+      "file": "WebdynSunPM/INV_SunSpec_Inverter_Float_SplitPh_112_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "19aab438ca3eb7a042ef0b7de8d0ee912a6352dfcdfc3fb9a4e099ac609d0f6a",
+      "size_bytes": 3107,
+      "register_count": 41,
+      "updated_at": "2026-12-25T14:28:10+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_112_Inverter_Split_Phase_FLOAT.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "19aab438ca3eb7a042ef0b7de8d0ee912a6352dfcdfc3fb9a4e099ac609d0f6a",
+          "size_bytes": 3107,
+          "register_count": 41,
+          "updated_at": "2026-12-25T14:28:10+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_112_Inverter_Split_Phase_FLOAT.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SunSpec_Inverter_Float_SplitPh_112_Generic.ini": {
+      "file": "WebdynSun/INV_SunSpec_Inverter_Float_SplitPh_112_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4e55856f17395dc4b400e927d3a23a2c27ed186036dfd979d717f9b652868d68",
+      "size_bytes": 2311,
+      "register_count": 41,
+      "updated_at": "2026-12-25T14:28:10+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_112_Inverter_Split_Phase_FLOAT.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4e55856f17395dc4b400e927d3a23a2c27ed186036dfd979d717f9b652868d68",
+          "size_bytes": 2311,
+          "register_count": 41,
+          "updated_at": "2026-12-25T14:28:10+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_112_Inverter_Split_Phase_FLOAT.json"
+          ]
+        }
+      ]
+    }
+  }
+}

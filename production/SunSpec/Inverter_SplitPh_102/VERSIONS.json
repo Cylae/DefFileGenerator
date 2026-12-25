@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Inverter_SplitPh_102",
+  "updated_at": "2026-12-25T14:28:08+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_102_Inverter_Split-Phase.json",
+      "size_bytes": 14052,
+      "sha256": "170e06f58b60d88d11d98768a62c39a3484225daf309fa1b76c7a1f5f68ab63f"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SunSpec_Inverter_SplitPh_102_Generic.csv": {
+      "file": "WebdynSunPM/INV_SunSpec_Inverter_SplitPh_102_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "b54fd82dd2cebc3e06bfe54388b35b25e7207eccbf6277f184261035dd42f68c",
+      "size_bytes": 3877,
+      "register_count": 53,
+      "updated_at": "2026-12-25T14:28:08+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_102_Inverter_Split-Phase.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "b54fd82dd2cebc3e06bfe54388b35b25e7207eccbf6277f184261035dd42f68c",
+          "size_bytes": 3877,
+          "register_count": 53,
+          "updated_at": "2026-12-25T14:28:08+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_102_Inverter_Split-Phase.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SunSpec_Inverter_SplitPh_102_Generic.ini": {
+      "file": "WebdynSun/INV_SunSpec_Inverter_SplitPh_102_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "67d6724a00d695b662424e45c25f31964fada2ddff2634e5ec1c8afee5bbad3f",
+      "size_bytes": 2740,
+      "register_count": 53,
+      "updated_at": "2026-12-25T14:28:08+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_102_Inverter_Split-Phase.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "67d6724a00d695b662424e45c25f31964fada2ddff2634e5ec1c8afee5bbad3f",
+          "size_bytes": 2740,
+          "register_count": 53,
+          "updated_at": "2026-12-25T14:28:08+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_102_Inverter_Split-Phase.json"
+          ]
+        }
+      ]
+    }
+  }
+}

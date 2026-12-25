@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "DER_700_Core",
+  "updated_at": "2026-12-25T14:28:13+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_701_DER_AC_Measurement.json",
+      "size_bytes": 32927,
+      "sha256": "0ef1c1968241e9ac3d7e4a1ed0da2c63c420a37d7f71bfe300e8da8ce31b34dd"
+    },
+    {
+      "filename": "SunSpec_Model_702_DER_Capacity.json",
+      "size_bytes": 26666,
+      "sha256": "30aee97da4ae71a92cdb13d7c04e99d649fd89459be95294511c7a57862954ee"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SunSpec_DER_700_Core_Generic.csv": {
+      "file": "WebdynSunPM/INV_SunSpec_DER_700_Core_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f145c2bfd08b88bd430307b03a243b4f7dc6978ba09904ded1a4053014ebc128",
+      "size_bytes": 12827,
+      "register_count": 131,
+      "updated_at": "2026-12-25T14:28:13+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_701_DER_AC_Measurement.json",
+        "SunSpec_Model_702_DER_Capacity.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f145c2bfd08b88bd430307b03a243b4f7dc6978ba09904ded1a4053014ebc128",
+          "size_bytes": 12827,
+          "register_count": 131,
+          "updated_at": "2026-12-25T14:28:13+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_701_DER_AC_Measurement.json",
+            "SunSpec_Model_702_DER_Capacity.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SunSpec_DER_700_Core_Generic.ini": {
+      "file": "WebdynSun/INV_SunSpec_DER_700_Core_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "04567e15d179d545cdfd79947dc4f5e35d6b4eeb160eee4eec7f61a29e1d7ab2",
+      "size_bytes": 9167,
+      "register_count": 115,
+      "updated_at": "2026-12-25T14:28:13+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_701_DER_AC_Measurement.json",
+        "SunSpec_Model_702_DER_Capacity.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "04567e15d179d545cdfd79947dc4f5e35d6b4eeb160eee4eec7f61a29e1d7ab2",
+          "size_bytes": 9167,
+          "register_count": 115,
+          "updated_at": "2026-12-25T14:28:13+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_701_DER_AC_Measurement.json",
+            "SunSpec_Model_702_DER_Capacity.json"
+          ]
+        }
+      ]
+    }
+  }
+}

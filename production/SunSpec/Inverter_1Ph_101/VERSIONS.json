@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Inverter_1Ph_101",
+  "updated_at": "2026-12-25T14:28:08+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_101_Inverter_SinglePhase.json",
+      "size_bytes": 13892,
+      "sha256": "9d223f5e09734c70cec9435ac107f1e41fa54029ba2895f57e513a8f9d8df2bc"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SunSpec_Inverter_1Ph_101_Generic.csv": {
+      "file": "WebdynSunPM/INV_SunSpec_Inverter_1Ph_101_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "6a1e9162683f1a6c1fb590d77bad1e6719ed0f9e80eb50cc9da037dd79999115",
+      "size_bytes": 3878,
+      "register_count": 53,
+      "updated_at": "2026-12-25T14:28:08+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_101_Inverter_SinglePhase.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "6a1e9162683f1a6c1fb590d77bad1e6719ed0f9e80eb50cc9da037dd79999115",
+          "size_bytes": 3878,
+          "register_count": 53,
+          "updated_at": "2026-12-25T14:28:08+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_101_Inverter_SinglePhase.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SunSpec_Inverter_1Ph_101_Generic.ini": {
+      "file": "WebdynSun/INV_SunSpec_Inverter_1Ph_101_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "27c5decb192a8838a48c9367fe72635a56b4a297b1bf69f2f3b14652c14e2ac6",
+      "size_bytes": 2740,
+      "register_count": 53,
+      "updated_at": "2026-12-25T14:28:08+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_101_Inverter_SinglePhase.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "27c5decb192a8838a48c9367fe72635a56b4a297b1bf69f2f3b14652c14e2ac6",
+          "size_bytes": 2740,
+          "register_count": 53,
+          "updated_at": "2026-12-25T14:28:08+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_101_Inverter_SinglePhase.json"
+          ]
+        }
+      ]
+    }
+  }
+}

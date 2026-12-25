@@ -1,0 +1,44 @@
+Modbus;Meter;SunSpec;SunSpec Secure AC Meter Selected Readings (1+220);;;;;;;
+1;3;40002;U16;;SunSpec Model 1 ID;MODEL;1.000000;0.000000;;4
+2;3;40003;U16;;SunSpec Model 1 Length;sunspec_model_1_length;1.000000;0.000000;;4
+3;3;40004_32;STRING;;Manufacturer (Mn);MANUFACTURER;1.000000;0.000000;;4
+4;3;40020_32;STRING;;Model (Md);model_md;1.000000;0.000000;;4
+5;3;40036_16;STRING;;Options (Opt);options_opt;1.000000;0.000000;;4
+6;3;40044_16;STRING;;Version (Vr);version_vr;1.000000;0.000000;;4
+7;3;40052_32;STRING;;Serial Number (SN);SERIAL;1.000000;0.000000;;4
+8;3;40068;U16;;Device Address (DA);UNIT_ID;1.000000;0.000000;;1
+9;3;40070;U16;;SunSpec Model 220 ID;sunspec_model_220_id;1.000000;0.000000;;4
+10;3;40071;U16;;SunSpec Model 220 Length;sunspec_model_220_length;1.000000;0.000000;;4
+11;3;40072;I16;;Amps (A);I_AC;1.000000;0.000000;A;4
+12;3;40073;I16;;A_SF (A_SF);a_sf_a_sf;1.000000;0.000000;;4
+13;3;40074;I16;;Voltage (PhV);U_DC;1.000000;0.000000;V;4
+14;3;40075;I16;;V_SF (V_SF);v_sf_v_sf;1.000000;0.000000;;4
+15;3;40076;I16;;Hz (Hz);FREQ;1.000000;0.000000;Hz;4
+16;3;40077;I16;;Hz_SF (Hz_SF);hz_sf_hz_sf;1.000000;0.000000;;4
+17;3;40078;I16;;Watts (W);P_AC;1.000000;0.000000;W;4
+18;3;40079;I16;;W_SF (W_SF);w_sf_w_sf;1.000000;0.000000;;4
+19;3;40080;I16;;VA (VA);S_AC;1.000000;0.000000;VA;4
+20;3;40081;I16;;VA_SF (VA_SF);va_sf_va_sf;1.000000;0.000000;;4
+21;3;40082;I16;;VAR (VAR);Q_AC;1.000000;0.000000;var;4
+22;3;40083;I16;;VAR_SF (VAR_SF);var_sf_var_sf;1.000000;0.000000;;4
+23;3;40084;I16;;PF (PF);PF;1.000000;0.000000;%;4
+24;3;40085;I16;;PF_SF (PF_SF);pf_sf_pf_sf;1.000000;0.000000;;4
+25;3;40086;U32;;Total Watt-hours Exported (TotWhExp);E_EXP;1.000000;0.000000;Wh;4
+26;3;40088;U32;;Total Watt-hours Imported (TotWhImp);E_IMP;1.000000;0.000000;Wh;4
+27;3;40090;I16;;TotWh_SF (TotWh_SF);totwh_sf_totwh_sf;1.000000;0.000000;;4
+28;3;40091;U32;;Total VA-hours Exported (TotVAhExp);total_vahours_exported_totvahexp;1.000000;0.000000;VAh;4
+29;3;40093;U32;;Total VA-hours Imported (TotVAhImp);total_vahours_imported_totvahimp;1.000000;0.000000;VAh;4
+30;3;40095;I16;;TotVAh_SF (TotVAh_SF);totvah_sf_totvah_sf;1.000000;0.000000;;4
+31;3;40096;U32;;Total VAR-hours Imported Q1 (TotVArhImpQ1);total_varhours_imported_q1_totvarhimpq1;1.000000;0.000000;varh;4
+32;3;40098;U32;;Total VAr-hours Imported Q2 (TotVArhImpQ2);total_varhours_imported_q2_totvarhimpq2;1.000000;0.000000;varh;4
+33;3;40100;U32;;Total VAr-hours Exported Q3 (TotVArhExpQ3);total_varhours_exported_q3_totvarhexpq3;1.000000;0.000000;varh;4
+34;3;40102;U32;;Total VAr-hours Exported Q4 (TotVArhExpQ4);total_varhours_exported_q4_totvarhexpq4;1.000000;0.000000;varh;4
+35;3;40104;I16;;TotVArh_SF (TotVArh_SF);totvarh_sf_totvarh_sf;1.000000;0.000000;;4
+36;3;40105;U32;;Events (Evt);events_evt;1.000000;0.000000;;9
+37;3;40108;U32;;Timestamp (Ts);timestamp_ts;1.000000;0.000000;;4
+38;3;40110;U16;;Milliseconds;milliseconds;1.000000;0.000000;ms;4
+39;3;40111;U16;;Sequence (Seq);sequence_seq;1.000000;0.000000;;4
+40;3;40112;U16;;Algorithm (Alg);algorithm_alg;1.000000;0.000000;;4
+41;3;40113;U16;;N (N);U_AC_3;1.000000;0.000000;;4
+42;3;40114;U16;;repeating[1] DS (DS);repeating1_ds_ds;1.000000;0.000000;;4
+43;3;40115;U16;;repeating[2] DS (DS);repeating2_ds_ds;1.000000;0.000000;;4

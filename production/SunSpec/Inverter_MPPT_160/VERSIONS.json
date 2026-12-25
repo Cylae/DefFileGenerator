@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Inverter_MPPT_160",
+  "updated_at": "2026-12-25T14:28:11+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_103_Inverter_ThreePhase.json",
+      "size_bytes": 14165,
+      "sha256": "5b5dd26a9cb8058e32c1f70f5c3a9681d326cbb37068d1f3b9765b5188fe7455"
+    },
+    {
+      "filename": "SunSpec_Model_120_Nameplate.json",
+      "size_bytes": 9040,
+      "sha256": "9fef637dfe8ba3974abf776642360df5d1ecc8ed6ff8b6ffc72fd6d94c7b6c02"
+    },
+    {
+      "filename": "SunSpec_Model_160_Multiple_MPPT_Inverter_Extension_Model.json",
+      "size_bytes": 12979,
+      "sha256": "43934f58ae2de0aec647e439d195dd29d623d90579b7e3b0e003d5920c26a2d0"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SunSpec_Inverter_MPPT_160_Generic.csv": {
+      "file": "WebdynSunPM/INV_SunSpec_Inverter_MPPT_160_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "7401db56bead1980ea7730da26ae69c704c35593dcb9590a2e684470212e09ea",
+      "size_bytes": 8359,
+      "register_count": 106,
+      "updated_at": "2026-12-25T14:28:11+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_103_Inverter_ThreePhase.json",
+        "SunSpec_Model_120_Nameplate.json",
+        "SunSpec_Model_160_Multiple_MPPT_Inverter_Extension_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "7401db56bead1980ea7730da26ae69c704c35593dcb9590a2e684470212e09ea",
+          "size_bytes": 8359,
+          "register_count": 106,
+          "updated_at": "2026-12-25T14:28:11+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_103_Inverter_ThreePhase.json",
+            "SunSpec_Model_120_Nameplate.json",
+            "SunSpec_Model_160_Multiple_MPPT_Inverter_Extension_Model.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SunSpec_Inverter_MPPT_160_Generic.ini": {
+      "file": "WebdynSun/INV_SunSpec_Inverter_MPPT_160_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1f6ef2439c496b6358102deb26a9375aae0cb542821570cbb84fb1b4959245f8",
+      "size_bytes": 5450,
+      "register_count": 106,
+      "updated_at": "2026-12-25T14:28:11+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_103_Inverter_ThreePhase.json",
+        "SunSpec_Model_120_Nameplate.json",
+        "SunSpec_Model_160_Multiple_MPPT_Inverter_Extension_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1f6ef2439c496b6358102deb26a9375aae0cb542821570cbb84fb1b4959245f8",
+          "size_bytes": 5450,
+          "register_count": 106,
+          "updated_at": "2026-12-25T14:28:11+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_103_Inverter_ThreePhase.json",
+            "SunSpec_Model_120_Nameplate.json",
+            "SunSpec_Model_160_Multiple_MPPT_Inverter_Extension_Model.json"
+          ]
+        }
+      ]
+    }
+  }
+}

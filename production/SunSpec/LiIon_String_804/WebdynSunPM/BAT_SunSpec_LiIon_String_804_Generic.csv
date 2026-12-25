@@ -1,0 +1,72 @@
+Modbus;Battery;SunSpec;SunSpec Lithium-Ion Battery String (1+804);;;;;;;
+1;3;40002;U16;;SunSpec Model 1 ID;MODEL;1.000000;0.000000;;4
+2;3;40003;U16;;SunSpec Model 1 Length;sunspec_model_1_length;1.000000;0.000000;;4
+3;3;40004_32;STRING;;Manufacturer (Mn);MANUFACTURER;1.000000;0.000000;;4
+4;3;40020_32;STRING;;Model (Md);model_md;1.000000;0.000000;;4
+5;3;40036_16;STRING;;Options (Opt);options_opt;1.000000;0.000000;;4
+6;3;40044_16;STRING;;Version (Vr);version_vr;1.000000;0.000000;;4
+7;3;40052_32;STRING;;Serial Number (SN);SERIAL;1.000000;0.000000;;4
+8;3;40068;U16;;Device Address (DA);UNIT_ID;1.000000;0.000000;;1
+9;3;40070;U16;;SunSpec Model 804 ID;sunspec_model_804_id;1.000000;0.000000;;4
+10;3;40071;U16;;SunSpec Model 804 Length;sunspec_model_804_length;1.000000;0.000000;;4
+11;3;40072;U16;;String Index (Idx);string_index_idx;1.000000;0.000000;;4
+12;3;40073;U16;;Module Count (NMod);module_count_nmod;1.000000;0.000000;;4
+13;3;40074;U32;;String Status (St);string_status_st;1.000000;0.000000;;9
+14;3;40076;U16;;Connection Failure Reason (ConFail);connection_failure_reason_confail;1.000000;0.000000;;4
+15;3;40077;U16;;String Cell Balancing Count (NCellBal);string_cell_balancing_count_ncellbal;1.000000;0.000000;;4
+16;3;40078;U16;;String State of Charge (SoC);SOC;1.000000;0.000000;%;4
+17;3;40079;U16;;String Depth of Discharge (DoD);string_depth_of_discharge_dod;1.000000;0.000000;%;4
+18;3;40080;U32;;String Cycle Count (NCyc);string_cycle_count_ncyc;1.000000;0.000000;;4
+19;3;40082;U16;;String State of Health (SoH);SOH;1.000000;0.000000;%;4
+20;3;40083;I16;;String Current (A);string_current_a;1.000000;0.000000;A;4
+21;3;40084;U16;;String Voltage (V);string_voltage_v;1.000000;0.000000;V;4
+22;3;40085;U16;;Max Cell Voltage (CellVMax);U_CELL_MAX;1.000000;0.000000;V;4
+23;3;40086;U16;;Max Cell Voltage Module (CellVMaxMod);max_cell_voltage_module_cellvmaxmod;1.000000;0.000000;;4
+24;3;40087;U16;;Min Cell Voltage (CellVMin);U_CELL_MIN;1.000000;0.000000;V;4
+25;3;40088;U16;;Min Cell Voltage Module (CellVMinMod);min_cell_voltage_module_cellvminmod;1.000000;0.000000;;4
+26;3;40089;U16;;Average Cell Voltage (CellVAvg);average_cell_voltage_cellvavg;1.000000;0.000000;V;4
+27;3;40090;I16;;Max Module Temperature (ModTmpMax);TEMP_MAX;1.000000;0.000000;C;4
+28;3;40091;U16;;Max Module Temperature Module (ModTmpMaxMod);max_module_temperature_module_modtmpmaxmod;1.000000;0.000000;;4
+29;3;40092;I16;;Min Module Temperature (ModTmpMin);TEMP_MIN;1.000000;0.000000;C;4
+30;3;40093;U16;;Min Module Temperature Module (ModTmpMinMod);min_module_temperature_module_modtmpminmod;1.000000;0.000000;;4
+31;3;40094;I16;;Average Module Temperature (ModTmpAvg);TEMP_CELL;1.000000;0.000000;C;4
+32;3;40096;U32;;Contactor Status (ConSt);contactor_status_const;1.000000;0.000000;;9
+33;3;40098;U32;;String Event 1 (Evt1);string_event_1_evt1;1.000000;0.000000;;9
+34;3;40100;U32;;String Event 2 (Evt2);string_event_2_evt2;1.000000;0.000000;;9
+35;3;40102;U32;;Vendor Event Bitfield 1 (EvtVnd1);vendor_event_bitfield_1_evtvnd1;1.000000;0.000000;;9
+36;3;40104;U32;;Vendor Event Bitfield 2 (EvtVnd2);vendor_event_bitfield_2_evtvnd2;1.000000;0.000000;;9
+37;3;40106;U16;;Enable/Disable String (SetEna);enabledisable_string_setena;1.000000;0.000000;;1
+38;3;40107;U16;;Connect/Disconnect String (SetCon);connectdisconnect_string_setcon;1.000000;0.000000;;1
+39;3;40108;I16;;SoC_SF (SoC_SF);soc_sf_soc_sf;1.000000;0.000000;;4
+40;3;40109;I16;;SoH_SF (SoH_SF);soh_sf_soh_sf;1.000000;0.000000;;4
+41;3;40110;I16;;DoD_SF (DoD_SF);dod_sf_dod_sf;1.000000;0.000000;;4
+42;3;40111;I16;;A_SF (A_SF);a_sf_a_sf;1.000000;0.000000;;4
+43;3;40112;I16;;V_SF (V_SF);v_sf_v_sf;1.000000;0.000000;;4
+44;3;40113;I16;;CellV_SF (CellV_SF);cellv_sf_cellv_sf;1.000000;0.000000;;4
+45;3;40114;I16;;ModTmp_SF (ModTmp_SF);modtmp_sf_modtmp_sf;1.000000;0.000000;;4
+46;3;40118;U16;;lithium_ion_string_module[1] Module Cell Count (ModNCell);lithium_ion_string_module1_module_cell_count_modncell;1.000000;0.000000;;4
+47;3;40119;U16;;lithium_ion_string_module[1] Module SoC (ModSoC);lithium_ion_string_module1_module_soc_modsoc;1.000000;0.000000;%;4
+48;3;40120;U16;;lithium_ion_string_module[1] Module SoH (ModSoH);lithium_ion_string_module1_module_soh_modsoh;1.000000;0.000000;%;4
+49;3;40121;U16;;lithium_ion_string_module[1] Max Cell Voltage (ModCellVMax);lithium_ion_string_module1_max_cell_voltage_modcellvmax;1.000000;0.000000;V;4
+50;3;40122;U16;;lithium_ion_string_module[1] Max Cell Voltage Cell (ModCellVMaxCell);lithium_ion_string_module1_max_cell_voltage_cell_modcellvmaxcell;1.000000;0.000000;;4
+51;3;40123;U16;;lithium_ion_string_module[1] Min Cell Voltage (ModCellVMin);lithium_ion_string_module1_min_cell_voltage_modcellvmin;1.000000;0.000000;V;4
+52;3;40124;U16;;lithium_ion_string_module[1] Min Cell Voltage Cell (ModCellVMinCell);lithium_ion_string_module1_min_cell_voltage_cell_modcellvmincell;1.000000;0.000000;;4
+53;3;40125;U16;;lithium_ion_string_module[1] Average Cell Voltage (ModCellVAvg);lithium_ion_string_module1_average_cell_voltage_modcellvavg;1.000000;0.000000;V;4
+54;3;40126;I16;;lithium_ion_string_module[1] Max Cell Temperature (ModCellTmpMax);lithium_ion_string_module1_max_cell_temperature_modcelltmpmax;1.000000;0.000000;C;4
+55;3;40127;U16;;lithium_ion_string_module[1] Max Cell Temperature Cell (ModCellTmpMaxCell);lithium_ion_string_module1_max_cell_temperature_cell_modcelltmpmaxcell;1.000000;0.000000;;4
+56;3;40128;I16;;lithium_ion_string_module[1] Min Cell Temperature (ModCellTmpMin);lithium_ion_string_module1_min_cell_temperature_modcelltmpmin;1.000000;0.000000;C;4
+57;3;40129;U16;;lithium_ion_string_module[1] Min Cell Temperature Cell (ModCellTmpMinCell);lithium_ion_string_module1_min_cell_temperature_cell_modcelltmpmincell;1.000000;0.000000;;4
+58;3;40130;I16;;lithium_ion_string_module[1] Average Cell Temperature (ModCellTmpAvg);lithium_ion_string_module1_average_cell_temperature_modcelltmpavg;1.000000;0.000000;C;4
+59;3;40134;U16;;lithium_ion_string_module[2] Module Cell Count (ModNCell);lithium_ion_string_module2_module_cell_count_modncell;1.000000;0.000000;;4
+60;3;40135;U16;;lithium_ion_string_module[2] Module SoC (ModSoC);lithium_ion_string_module2_module_soc_modsoc;1.000000;0.000000;%;4
+61;3;40136;U16;;lithium_ion_string_module[2] Module SoH (ModSoH);lithium_ion_string_module2_module_soh_modsoh;1.000000;0.000000;%;4
+62;3;40137;U16;;lithium_ion_string_module[2] Max Cell Voltage (ModCellVMax);lithium_ion_string_module2_max_cell_voltage_modcellvmax;1.000000;0.000000;V;4
+63;3;40138;U16;;lithium_ion_string_module[2] Max Cell Voltage Cell (ModCellVMaxCell);lithium_ion_string_module2_max_cell_voltage_cell_modcellvmaxcell;1.000000;0.000000;;4
+64;3;40139;U16;;lithium_ion_string_module[2] Min Cell Voltage (ModCellVMin);lithium_ion_string_module2_min_cell_voltage_modcellvmin;1.000000;0.000000;V;4
+65;3;40140;U16;;lithium_ion_string_module[2] Min Cell Voltage Cell (ModCellVMinCell);lithium_ion_string_module2_min_cell_voltage_cell_modcellvmincell;1.000000;0.000000;;4
+66;3;40141;U16;;lithium_ion_string_module[2] Average Cell Voltage (ModCellVAvg);lithium_ion_string_module2_average_cell_voltage_modcellvavg;1.000000;0.000000;V;4
+67;3;40142;I16;;lithium_ion_string_module[2] Max Cell Temperature (ModCellTmpMax);lithium_ion_string_module2_max_cell_temperature_modcelltmpmax;1.000000;0.000000;C;4
+68;3;40143;U16;;lithium_ion_string_module[2] Max Cell Temperature Cell (ModCellTmpMaxCell);lithium_ion_string_module2_max_cell_temperature_cell_modcelltmpmaxcell;1.000000;0.000000;;4
+69;3;40144;I16;;lithium_ion_string_module[2] Min Cell Temperature (ModCellTmpMin);lithium_ion_string_module2_min_cell_temperature_modcelltmpmin;1.000000;0.000000;C;4
+70;3;40145;U16;;lithium_ion_string_module[2] Min Cell Temperature Cell (ModCellTmpMinCell);lithium_ion_string_module2_min_cell_temperature_cell_modcelltmpmincell;1.000000;0.000000;;4
+71;3;40146;I16;;lithium_ion_string_module[2] Average Cell Temperature (ModCellTmpAvg);lithium_ion_string_module2_average_cell_temperature_modcelltmpavg;1.000000;0.000000;C;4

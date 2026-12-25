@@ -1,0 +1,46 @@
+Modbus;Other;SunSpec;SunSpec String Combiner Advanced (1+402);;;;;;;
+1;3;40002;U16;;SunSpec Model 1 ID;MODEL;1.000000;0.000000;;4
+2;3;40003;U16;;SunSpec Model 1 Length;sunspec_model_1_length;1.000000;0.000000;;4
+3;3;40004_32;STRING;;Manufacturer (Mn);MANUFACTURER;1.000000;0.000000;;4
+4;3;40020_32;STRING;;Model (Md);model_md;1.000000;0.000000;;4
+5;3;40036_16;STRING;;Options (Opt);options_opt;1.000000;0.000000;;4
+6;3;40044_16;STRING;;Version (Vr);version_vr;1.000000;0.000000;;4
+7;3;40052_32;STRING;;Serial Number (SN);SERIAL;1.000000;0.000000;;4
+8;3;40068;U16;;Device Address (DA);UNIT_ID;1.000000;0.000000;;1
+9;3;40070;U16;;SunSpec Model 402 ID;sunspec_model_402_id;1.000000;0.000000;;4
+10;3;40071;U16;;SunSpec Model 402 Length;sunspec_model_402_length;1.000000;0.000000;;4
+11;3;40072;I16;;DCA_SF (DCA_SF);dca_sf_dca_sf;1.000000;0.000000;;4
+12;3;40073;I16;;DCAhr_SF (DCAhr_SF);dcahr_sf_dcahr_sf;1.000000;0.000000;;4
+13;3;40074;I16;;DCV_SF (DCV_SF);dcv_sf_dcv_sf;1.000000;0.000000;;4
+14;3;40075;I16;;DCW_SF (DCW_SF);dcw_sf_dcw_sf;1.000000;0.000000;;4
+15;3;40076;I16;;DCWh_SF (DCWh_SF);dcwh_sf_dcwh_sf;1.000000;0.000000;;4
+16;3;40077;U16;;Rating (DCAMax);rating_dcamax;1.000000;0.000000;A;4
+17;3;40079;U32;;Event (Evt);event_evt;1.000000;0.000000;;9
+18;3;40081;U32;;Vendor Event (EvtVnd);vendor_event_evtvnd;1.000000;0.000000;;9
+19;3;40083;I16;;Amps (DCA);amps_dca;1.000000;0.000000;A;4
+20;3;40084;U32;;Amp-hours (DCAhr);amphours_dcahr;1.000000;0.000000;Ah;4
+21;3;40086;U16;;Voltage (DCV);U_DC;1.000000;0.000000;V;4
+22;3;40087;I16;;Temp (Tmp);TEMP_CELL;1.000000;0.000000;C;4
+23;3;40088;I16;;Watts (DCW);P_AC;1.000000;0.000000;W;4
+24;3;40089;U16;;PR (DCPR);pr_dcpr;1.000000;0.000000;%;4
+25;3;40090;U32;;Watt-hours (DCWh);watthours_dcwh;1.000000;0.000000;Wh;4
+26;3;40092;U16;;string[1] ID (InID);string1_id_inid;1.000000;0.000000;;4
+27;3;40093;U32;;string[1] Input Event (InEvt);string1_input_event_inevt;1.000000;0.000000;;9
+28;3;40095;U32;;string[1] Vendor Event (EvtVnd);string1_vendor_event_evtvnd;1.000000;0.000000;;9
+29;3;40097;I16;;string[1] Amps (InDCA);string1_amps_indca;1.000000;0.000000;A;4
+30;3;40098;U32;;string[1] Amp-hours (InDCAhr);string1_amphours_indcahr;1.000000;0.000000;Ah;4
+31;3;40100;U16;;string[1] Voltage (InDCV);string1_voltage_indcv;1.000000;0.000000;V;4
+32;3;40101;I16;;string[1] Watts (InDCW);string1_watts_indcw;1.000000;0.000000;W;4
+33;3;40102;U32;;string[1] Watt-hours (InDCWh);string1_watthours_indcwh;1.000000;0.000000;Wh;4
+34;3;40104;U16;;string[1] PR (InDCPR);string1_pr_indcpr;1.000000;0.000000;%;4
+35;3;40105;U16;;string[1] N (InN);string1_n_inn;1.000000;0.000000;;4
+36;3;40106;U16;;string[2] ID (InID);string2_id_inid;1.000000;0.000000;;4
+37;3;40107;U32;;string[2] Input Event (InEvt);string2_input_event_inevt;1.000000;0.000000;;9
+38;3;40109;U32;;string[2] Vendor Event (EvtVnd);string2_vendor_event_evtvnd;1.000000;0.000000;;9
+39;3;40111;I16;;string[2] Amps (InDCA);string2_amps_indca;1.000000;0.000000;A;4
+40;3;40112;U32;;string[2] Amp-hours (InDCAhr);string2_amphours_indcahr;1.000000;0.000000;Ah;4
+41;3;40114;U16;;string[2] Voltage (InDCV);string2_voltage_indcv;1.000000;0.000000;V;4
+42;3;40115;I16;;string[2] Watts (InDCW);string2_watts_indcw;1.000000;0.000000;W;4
+43;3;40116;U32;;string[2] Watt-hours (InDCWh);string2_watthours_indcwh;1.000000;0.000000;Wh;4
+44;3;40118;U16;;string[2] PR (InDCPR);string2_pr_indcpr;1.000000;0.000000;%;4
+45;3;40119;U16;;string[2] N (InN);string2_n_inn;1.000000;0.000000;;4

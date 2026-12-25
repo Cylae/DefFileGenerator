@@ -1,0 +1,107 @@
+Modbus;Inverter;SunSpec;SunSpec Inverter + Nameplate + MPPT (1+103+120+160);;;;;;;
+1;3;40002;U16;;SunSpec Model 1 ID;MODEL;1.000000;0.000000;;4
+2;3;40003;U16;;SunSpec Model 1 Length;sunspec_model_1_length;1.000000;0.000000;;4
+3;3;40004_32;STRING;;Manufacturer (Mn);MANUFACTURER;1.000000;0.000000;;4
+4;3;40020_32;STRING;;Model (Md);model_md;1.000000;0.000000;;4
+5;3;40036_16;STRING;;Options (Opt);options_opt;1.000000;0.000000;;4
+6;3;40044_16;STRING;;Version (Vr);version_vr;1.000000;0.000000;;4
+7;3;40052_32;STRING;;Serial Number (SN);SERIAL;1.000000;0.000000;;4
+8;3;40068;U16;;Device Address (DA);UNIT_ID;1.000000;0.000000;;1
+9;3;40070;U16;;SunSpec Model 103 ID;sunspec_model_103_id;1.000000;0.000000;;4
+10;3;40071;U16;;SunSpec Model 103 Length;sunspec_model_103_length;1.000000;0.000000;;4
+11;3;40072;U16;;Amps (A);I_AC;1.000000;0.000000;A;4
+12;3;40073;U16;;Amps PhaseA (AphA);I_AC_1;1.000000;0.000000;A;4
+13;3;40074;U16;;Amps PhaseB (AphB);I_AC_2;1.000000;0.000000;A;4
+14;3;40075;U16;;Amps PhaseC (AphC);I_AC_3;1.000000;0.000000;A;4
+15;3;40076;I16;;A_SF (A_SF);a_sf_a_sf;1.000000;0.000000;;4
+16;3;40077;U16;;Phase Voltage AB (PPVphAB);U_AC_L1L2;1.000000;0.000000;V;4
+17;3;40078;U16;;Phase Voltage BC (PPVphBC);U_AC_L2L3;1.000000;0.000000;V;4
+18;3;40079;U16;;Phase Voltage CA (PPVphCA);U_AC_L3L1;1.000000;0.000000;V;4
+19;3;40080;U16;;Phase Voltage AN (PhVphA);U_AC_1;1.000000;0.000000;V;4
+20;3;40081;U16;;Phase Voltage BN (PhVphB);U_AC_2;1.000000;0.000000;V;4
+21;3;40082;U16;;Phase Voltage CN (PhVphC);U_AC_3;1.000000;0.000000;V;4
+22;3;40083;I16;;V_SF (V_SF);v_sf_v_sf;1.000000;0.000000;;4
+23;3;40084;I16;;Watts (W);P_AC;1.000000;0.000000;W;4
+24;3;40085;I16;;W_SF (W_SF);w_sf_w_sf;1.000000;0.000000;;4
+25;3;40086;U16;;Hz (Hz);FREQ;1.000000;0.000000;Hz;4
+26;3;40087;I16;;Hz_SF (Hz_SF);hz_sf_hz_sf;1.000000;0.000000;;4
+27;3;40088;I16;;VA (VA);S_AC;1.000000;0.000000;VA;4
+28;3;40089;I16;;VA_SF (VA_SF);va_sf_va_sf;1.000000;0.000000;;4
+29;3;40090;I16;;VAr (VAr);Q_AC;1.000000;0.000000;var;4
+30;3;40091;I16;;VAr_SF (VAr_SF);var_sf_var_sf;1.000000;0.000000;;4
+31;3;40092;I16;;PF (PF);PF;1.000000;0.000000;%;4
+32;3;40093;I16;;PF_SF (PF_SF);pf_sf_pf_sf;1.000000;0.000000;;4
+33;3;40094;U32;;WattHours (WH);watthours_wh;1.000000;0.000000;Wh;4
+34;3;40096;I16;;WH_SF (WH_SF);wh_sf_wh_sf;1.000000;0.000000;;4
+35;3;40097;U16;;DC Amps (DCA);I_DC;1.000000;0.000000;A;4
+36;3;40098;I16;;DCA_SF (DCA_SF);dca_sf_dca_sf;1.000000;0.000000;;4
+37;3;40099;U16;;DC Voltage (DCV);U_DC;1.000000;0.000000;V;4
+38;3;40100;I16;;DCV_SF (DCV_SF);dcv_sf_dcv_sf;1.000000;0.000000;;4
+39;3;40101;I16;;DC Watts (DCW);P_DC;1.000000;0.000000;W;4
+40;3;40102;I16;;DCW_SF (DCW_SF);dcw_sf_dcw_sf;1.000000;0.000000;;4
+41;3;40103;I16;;Cabinet Temperature (TmpCab);TEMP_INT;1.000000;0.000000;C;4
+42;3;40104;I16;;Heat Sink Temperature (TmpSnk);heat_sink_temperature_tmpsnk;1.000000;0.000000;C;4
+43;3;40105;I16;;Transformer Temperature (TmpTrns);transformer_temperature_tmptrns;1.000000;0.000000;C;4
+44;3;40106;I16;;Other Temperature (TmpOt);other_temperature_tmpot;1.000000;0.000000;C;4
+45;3;40107;I16;;Tmp_SF (Tmp_SF);tmp_sf_tmp_sf;1.000000;0.000000;;4
+46;3;40108;U16;;Operating State (St);operating_state_st;1.000000;0.000000;;9
+47;3;40109;U16;;Vendor Operating State (StVnd);vendor_operating_state_stvnd;1.000000;0.000000;;9
+48;3;40110;U32;;Event1 (Evt1);event1_evt1;1.000000;0.000000;;9
+49;3;40112;U32;;Event Bitfield 2 (Evt2);event_bitfield_2_evt2;1.000000;0.000000;;9
+50;3;40114;U32;;Vendor Event Bitfield 1 (EvtVnd1);vendor_event_bitfield_1_evtvnd1;1.000000;0.000000;;9
+51;3;40116;U32;;Vendor Event Bitfield 2 (EvtVnd2);vendor_event_bitfield_2_evtvnd2;1.000000;0.000000;;9
+52;3;40118;U32;;Vendor Event Bitfield 3 (EvtVnd3);vendor_event_bitfield_3_evtvnd3;1.000000;0.000000;;9
+53;3;40120;U32;;Vendor Event Bitfield 4 (EvtVnd4);vendor_event_bitfield_4_evtvnd4;1.000000;0.000000;;9
+54;3;40122;U16;;SunSpec Model 120 ID;sunspec_model_120_id;1.000000;0.000000;;4
+55;3;40123;U16;;SunSpec Model 120 Length;sunspec_model_120_length;1.000000;0.000000;;4
+56;3;40124;U16;;DERTyp (DERTyp);dertyp_dertyp;1.000000;0.000000;;4
+57;3;40125;U16;;WRtg (WRtg);wrtg_wrtg;1.000000;0.000000;W;4
+58;3;40126;I16;;WRtg_SF (WRtg_SF);wrtg_sf_wrtg_sf;1.000000;0.000000;;4
+59;3;40127;U16;;VARtg (VARtg);vartg_vartg;1.000000;0.000000;VA;4
+60;3;40128;I16;;VARtg_SF (VARtg_SF);vartg_sf_vartg_sf;1.000000;0.000000;;4
+61;3;40129;I16;;VArRtgQ1 (VArRtgQ1);varrtgq1_varrtgq1;1.000000;0.000000;var;4
+62;3;40130;I16;;VArRtgQ2 (VArRtgQ2);varrtgq2_varrtgq2;1.000000;0.000000;var;4
+63;3;40131;I16;;VArRtgQ3 (VArRtgQ3);varrtgq3_varrtgq3;1.000000;0.000000;var;4
+64;3;40132;I16;;VArRtgQ4 (VArRtgQ4);varrtgq4_varrtgq4;1.000000;0.000000;var;4
+65;3;40133;I16;;VArRtg_SF (VArRtg_SF);varrtg_sf_varrtg_sf;1.000000;0.000000;;4
+66;3;40134;U16;;ARtg (ARtg);artg_artg;1.000000;0.000000;A;4
+67;3;40135;I16;;ARtg_SF (ARtg_SF);artg_sf_artg_sf;1.000000;0.000000;;4
+68;3;40136;I16;;PFRtgQ1 (PFRtgQ1);pfrtgq1_pfrtgq1;1.000000;0.000000;cos();4
+69;3;40137;I16;;PFRtgQ2 (PFRtgQ2);pfrtgq2_pfrtgq2;1.000000;0.000000;cos();4
+70;3;40138;I16;;PFRtgQ3 (PFRtgQ3);pfrtgq3_pfrtgq3;1.000000;0.000000;cos();4
+71;3;40139;I16;;PFRtgQ4 (PFRtgQ4);pfrtgq4_pfrtgq4;1.000000;0.000000;cos();4
+72;3;40140;I16;;PFRtg_SF (PFRtg_SF);pfrtg_sf_pfrtg_sf;1.000000;0.000000;;4
+73;3;40141;U16;;WHRtg (WHRtg);whrtg_whrtg;1.000000;0.000000;Wh;4
+74;3;40142;I16;;WHRtg_SF (WHRtg_SF);whrtg_sf_whrtg_sf;1.000000;0.000000;;4
+75;3;40143;U16;;AhrRtg (AhrRtg);ahrrtg_ahrrtg;1.000000;0.000000;Ah;4
+76;3;40144;I16;;AhrRtg_SF (AhrRtg_SF);ahrrtg_sf_ahrrtg_sf;1.000000;0.000000;;4
+77;3;40145;U16;;MaxChaRte (MaxChaRte);maxcharte_maxcharte;1.000000;0.000000;W;4
+78;3;40146;I16;;MaxChaRte_SF (MaxChaRte_SF);maxcharte_sf_maxcharte_sf;1.000000;0.000000;;4
+79;3;40147;U16;;MaxDisChaRte (MaxDisChaRte);maxdischarte_maxdischarte;1.000000;0.000000;W;4
+80;3;40148;I16;;MaxDisChaRte_SF (MaxDisChaRte_SF);maxdischarte_sf_maxdischarte_sf;1.000000;0.000000;;4
+81;3;40150;U16;;SunSpec Model 160 ID;sunspec_model_160_id;1.000000;0.000000;;4
+82;3;40151;U16;;SunSpec Model 160 Length;sunspec_model_160_length;1.000000;0.000000;;4
+83;3;40152;I16;;Current Scale Factor (DCA_SF);current_scale_factor_dca_sf;1.000000;0.000000;;4
+84;3;40153;I16;;Voltage Scale Factor (DCV_SF);voltage_scale_factor_dcv_sf;1.000000;0.000000;;4
+85;3;40154;I16;;Power Scale Factor (DCW_SF);power_scale_factor_dcw_sf;1.000000;0.000000;;4
+86;3;40155;I16;;Energy Scale Factor (DCWH_SF);energy_scale_factor_dcwh_sf;1.000000;0.000000;;4
+87;3;40156;U32;;Global Events (Evt);global_events_evt;1.000000;0.000000;;9
+88;3;40159;U16;;Timestamp Period (TmsPer);timestamp_period_tmsper;1.000000;0.000000;;4
+89;3;40160_16;STRING;;module[1] Input ID String (IDStr);module1_input_id_string_idstr;1.000000;0.000000;;4
+90;3;40168;U16;;module[1] DC Current (DCA);module1_dc_current_dca;1.000000;0.000000;A;4
+91;3;40169;U16;;module[1] DC Voltage (DCV);module1_dc_voltage_dcv;1.000000;0.000000;V;4
+92;3;40170;U16;;module[1] DC Power (DCW);module1_dc_power_dcw;1.000000;0.000000;W;4
+93;3;40171;U32;;module[1] Lifetime Energy (DCWH);E_TOT;1.000000;0.000000;Wh;4
+94;3;40173;U32;;module[1] Timestamp (Tms);module1_timestamp_tms;1.000000;0.000000;s;4
+95;3;40175;I16;;module[1] Temperature (Tmp);TEMP_CELL;1.000000;0.000000;C;4
+96;3;40176;U16;;module[1] Operating State (DCSt);module1_operating_state_dcst;1.000000;0.000000;;9
+97;3;40177;U32;;module[1] Module Events (DCEvt);module1_module_events_dcevt;1.000000;0.000000;;9
+98;3;40179_16;STRING;;module[2] Input ID String (IDStr);module2_input_id_string_idstr;1.000000;0.000000;;4
+99;3;40187;U16;;module[2] DC Current (DCA);module2_dc_current_dca;1.000000;0.000000;A;4
+100;3;40188;U16;;module[2] DC Voltage (DCV);module2_dc_voltage_dcv;1.000000;0.000000;V;4
+101;3;40189;U16;;module[2] DC Power (DCW);module2_dc_power_dcw;1.000000;0.000000;W;4
+102;3;40190;U32;;module[2] Lifetime Energy (DCWH);module2_lifetime_energy_dcwh;1.000000;0.000000;Wh;4
+103;3;40192;U32;;module[2] Timestamp (Tms);module2_timestamp_tms;1.000000;0.000000;s;4
+104;3;40194;I16;;module[2] Temperature (Tmp);module2_temperature_tmp;1.000000;0.000000;C;4
+105;3;40195;U16;;module[2] Operating State (DCSt);module2_operating_state_dcst;1.000000;0.000000;;9
+106;3;40196;U32;;module[2] Module Events (DCEvt);module2_module_events_dcevt;1.000000;0.000000;;9

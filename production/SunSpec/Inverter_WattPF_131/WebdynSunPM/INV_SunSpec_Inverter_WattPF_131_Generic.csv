@@ -1,0 +1,158 @@
+Modbus;Inverter;SunSpec;SunSpec Inverter Watt-PF (1+103+131);;;;;;;
+1;3;40002;U16;;SunSpec Model 1 ID;MODEL;1.000000;0.000000;;4
+2;3;40003;U16;;SunSpec Model 1 Length;sunspec_model_1_length;1.000000;0.000000;;4
+3;3;40004_32;STRING;;Manufacturer (Mn);MANUFACTURER;1.000000;0.000000;;4
+4;3;40020_32;STRING;;Model (Md);model_md;1.000000;0.000000;;4
+5;3;40036_16;STRING;;Options (Opt);options_opt;1.000000;0.000000;;4
+6;3;40044_16;STRING;;Version (Vr);version_vr;1.000000;0.000000;;4
+7;3;40052_32;STRING;;Serial Number (SN);SERIAL;1.000000;0.000000;;4
+8;3;40068;U16;;Device Address (DA);UNIT_ID;1.000000;0.000000;;1
+9;3;40070;U16;;SunSpec Model 103 ID;sunspec_model_103_id;1.000000;0.000000;;4
+10;3;40071;U16;;SunSpec Model 103 Length;sunspec_model_103_length;1.000000;0.000000;;4
+11;3;40072;U16;;Amps (A);I_AC;1.000000;0.000000;A;4
+12;3;40073;U16;;Amps PhaseA (AphA);I_AC_1;1.000000;0.000000;A;4
+13;3;40074;U16;;Amps PhaseB (AphB);I_AC_2;1.000000;0.000000;A;4
+14;3;40075;U16;;Amps PhaseC (AphC);I_AC_3;1.000000;0.000000;A;4
+15;3;40076;I16;;A_SF (A_SF);a_sf_a_sf;1.000000;0.000000;;4
+16;3;40077;U16;;Phase Voltage AB (PPVphAB);U_AC_L1L2;1.000000;0.000000;V;4
+17;3;40078;U16;;Phase Voltage BC (PPVphBC);U_AC_L2L3;1.000000;0.000000;V;4
+18;3;40079;U16;;Phase Voltage CA (PPVphCA);U_AC_L3L1;1.000000;0.000000;V;4
+19;3;40080;U16;;Phase Voltage AN (PhVphA);U_AC_1;1.000000;0.000000;V;4
+20;3;40081;U16;;Phase Voltage BN (PhVphB);U_AC_2;1.000000;0.000000;V;4
+21;3;40082;U16;;Phase Voltage CN (PhVphC);U_AC_3;1.000000;0.000000;V;4
+22;3;40083;I16;;V_SF (V_SF);v_sf_v_sf;1.000000;0.000000;;4
+23;3;40084;I16;;Watts (W);P_AC;1.000000;0.000000;W;4
+24;3;40085;I16;;W_SF (W_SF);w_sf_w_sf;1.000000;0.000000;;4
+25;3;40086;U16;;Hz (Hz);FREQ;1.000000;0.000000;Hz;4
+26;3;40087;I16;;Hz_SF (Hz_SF);hz_sf_hz_sf;1.000000;0.000000;;4
+27;3;40088;I16;;VA (VA);S_AC;1.000000;0.000000;VA;4
+28;3;40089;I16;;VA_SF (VA_SF);va_sf_va_sf;1.000000;0.000000;;4
+29;3;40090;I16;;VAr (VAr);Q_AC;1.000000;0.000000;var;4
+30;3;40091;I16;;VAr_SF (VAr_SF);var_sf_var_sf;1.000000;0.000000;;4
+31;3;40092;I16;;PF (PF);PF;1.000000;0.000000;%;4
+32;3;40093;I16;;PF_SF (PF_SF);pf_sf_pf_sf;1.000000;0.000000;;4
+33;3;40094;U32;;WattHours (WH);watthours_wh;1.000000;0.000000;Wh;4
+34;3;40096;I16;;WH_SF (WH_SF);wh_sf_wh_sf;1.000000;0.000000;;4
+35;3;40097;U16;;DC Amps (DCA);I_DC;1.000000;0.000000;A;4
+36;3;40098;I16;;DCA_SF (DCA_SF);dca_sf_dca_sf;1.000000;0.000000;;4
+37;3;40099;U16;;DC Voltage (DCV);U_DC;1.000000;0.000000;V;4
+38;3;40100;I16;;DCV_SF (DCV_SF);dcv_sf_dcv_sf;1.000000;0.000000;;4
+39;3;40101;I16;;DC Watts (DCW);P_DC;1.000000;0.000000;W;4
+40;3;40102;I16;;DCW_SF (DCW_SF);dcw_sf_dcw_sf;1.000000;0.000000;;4
+41;3;40103;I16;;Cabinet Temperature (TmpCab);TEMP_INT;1.000000;0.000000;C;4
+42;3;40104;I16;;Heat Sink Temperature (TmpSnk);heat_sink_temperature_tmpsnk;1.000000;0.000000;C;4
+43;3;40105;I16;;Transformer Temperature (TmpTrns);transformer_temperature_tmptrns;1.000000;0.000000;C;4
+44;3;40106;I16;;Other Temperature (TmpOt);other_temperature_tmpot;1.000000;0.000000;C;4
+45;3;40107;I16;;Tmp_SF (Tmp_SF);tmp_sf_tmp_sf;1.000000;0.000000;;4
+46;3;40108;U16;;Operating State (St);operating_state_st;1.000000;0.000000;;9
+47;3;40109;U16;;Vendor Operating State (StVnd);vendor_operating_state_stvnd;1.000000;0.000000;;9
+48;3;40110;U32;;Event1 (Evt1);event1_evt1;1.000000;0.000000;;9
+49;3;40112;U32;;Event Bitfield 2 (Evt2);event_bitfield_2_evt2;1.000000;0.000000;;9
+50;3;40114;U32;;Vendor Event Bitfield 1 (EvtVnd1);vendor_event_bitfield_1_evtvnd1;1.000000;0.000000;;9
+51;3;40116;U32;;Vendor Event Bitfield 2 (EvtVnd2);vendor_event_bitfield_2_evtvnd2;1.000000;0.000000;;9
+52;3;40118;U32;;Vendor Event Bitfield 3 (EvtVnd3);vendor_event_bitfield_3_evtvnd3;1.000000;0.000000;;9
+53;3;40120;U32;;Vendor Event Bitfield 4 (EvtVnd4);vendor_event_bitfield_4_evtvnd4;1.000000;0.000000;;9
+54;3;40122;U16;;SunSpec Model 131 ID;sunspec_model_131_id;1.000000;0.000000;;4
+55;3;40123;U16;;SunSpec Model 131 Length;sunspec_model_131_length;1.000000;0.000000;;4
+56;3;40124;U16;;ActCrv (ActCrv);actcrv_actcrv;1.000000;0.000000;;1
+57;3;40125;U16;;ModEna (ModEna);modena_modena;1.000000;0.000000;;1
+58;3;40126;U16;;WinTms (WinTms);wintms_wintms;1.000000;0.000000;s;1
+59;3;40127;U16;;RvrtTms (RvrtTms);rvrttms_rvrttms;1.000000;0.000000;s;1
+60;3;40128;U16;;RmpTms (RmpTms);rmptms_rmptms;1.000000;0.000000;s;1
+61;3;40129;U16;;NCrv (NCrv);ncrv_ncrv;1.000000;0.000000;;4
+62;3;40130;U16;;NPt (NPt);npt_npt;1.000000;0.000000;;4
+63;3;40131;I16;;W_SF (W_SF);w_sf_w_sf_1;1.000000;0.000000;;4
+64;3;40132;I16;;PF_SF (PF_SF);pf_sf_pf_sf_1;1.000000;0.000000;;4
+65;3;40133;I16;;RmpIncDec_SF (RmpIncDec_SF);rmpincdec_sf_rmpincdec_sf;1.000000;0.000000;;4
+66;3;40134;U16;;curve[1] ActPt (ActPt);curve1_actpt_actpt;1.000000;0.000000;;1
+67;3;40135;I16;;curve[1] W1 (W1);curve1_w1_w1;1.000000;0.000000;'% WMax;1
+68;3;40136;I16;;curve[1] PF1 (PF1);curve1_pf1_pf1;1.000000;0.000000;cos();1
+69;3;40137;I16;;curve[1] W2 (W2);curve1_w2_w2;1.000000;0.000000;'% WMax;1
+70;3;40138;I16;;curve[1] PF2 (PF2);curve1_pf2_pf2;1.000000;0.000000;cos();1
+71;3;40139;I16;;curve[1] W3 (W3);curve1_w3_w3;1.000000;0.000000;'% WMax;1
+72;3;40140;I16;;curve[1] PF3 (PF3);curve1_pf3_pf3;1.000000;0.000000;cos();1
+73;3;40141;I16;;curve[1] W4 (W4);curve1_w4_w4;1.000000;0.000000;'% WMax;1
+74;3;40142;I16;;curve[1] PF4 (PF4);curve1_pf4_pf4;1.000000;0.000000;cos();1
+75;3;40143;I16;;curve[1] W5 (W5);curve1_w5_w5;1.000000;0.000000;'% WMax;1
+76;3;40144;I16;;curve[1] PF5 (PF5);curve1_pf5_pf5;1.000000;0.000000;cos();1
+77;3;40145;I16;;curve[1] W6 (W6);curve1_w6_w6;1.000000;0.000000;'% WMax;1
+78;3;40146;I16;;curve[1] PF6 (PF6);curve1_pf6_pf6;1.000000;0.000000;cos();1
+79;3;40147;I16;;curve[1] W7 (W7);curve1_w7_w7;1.000000;0.000000;'% WMax;1
+80;3;40148;I16;;curve[1] PF7 (PF7);curve1_pf7_pf7;1.000000;0.000000;cos();1
+81;3;40149;I16;;curve[1] W8 (W8);curve1_w8_w8;1.000000;0.000000;'% WMax;1
+82;3;40150;I16;;curve[1] PF8 (PF8);curve1_pf8_pf8;1.000000;0.000000;cos();1
+83;3;40151;I16;;curve[1] W9 (W9);curve1_w9_w9;1.000000;0.000000;'% WMax;1
+84;3;40152;I16;;curve[1] PF9 (PF9);curve1_pf9_pf9;1.000000;0.000000;cos();1
+85;3;40153;I16;;curve[1] W10 (W10);curve1_w10_w10;1.000000;0.000000;'% WMax;1
+86;3;40154;I16;;curve[1] PF10 (PF10);curve1_pf10_pf10;1.000000;0.000000;cos();1
+87;3;40155;I16;;curve[1] W11 (W11);curve1_w11_w11;1.000000;0.000000;'% WMax;1
+88;3;40156;I16;;curve[1] PF11 (PF11);curve1_pf11_pf11;1.000000;0.000000;cos();1
+89;3;40157;I16;;curve[1] W12 (W12);curve1_w12_w12;1.000000;0.000000;'% WMax;1
+90;3;40158;I16;;curve[1] PF12 (PF12);curve1_pf12_pf12;1.000000;0.000000;cos();1
+91;3;40159;I16;;curve[1] W13 (W13);curve1_w13_w13;1.000000;0.000000;'% WMax;1
+92;3;40160;I16;;curve[1] PF13 (PF13);curve1_pf13_pf13;1.000000;0.000000;cos();1
+93;3;40161;I16;;curve[1] W14 (W14);curve1_w14_w14;1.000000;0.000000;'% WMax;1
+94;3;40162;I16;;curve[1] PF14 (PF14);curve1_pf14_pf14;1.000000;0.000000;cos();1
+95;3;40163;I16;;curve[1] W15 (W15);curve1_w15_w15;1.000000;0.000000;'% WMax;1
+96;3;40164;I16;;curve[1] PF15 (PF15);curve1_pf15_pf15;1.000000;0.000000;cos();1
+97;3;40165;I16;;curve[1] W16 (W16);curve1_w16_w16;1.000000;0.000000;'% WMax;1
+98;3;40166;I16;;curve[1] PF16 (PF16);curve1_pf16_pf16;1.000000;0.000000;cos();1
+99;3;40167;I16;;curve[1] W17 (W17);curve1_w17_w17;1.000000;0.000000;'% WMax;1
+100;3;40168;I16;;curve[1] PF17 (PF17);curve1_pf17_pf17;1.000000;0.000000;cos();1
+101;3;40169;I16;;curve[1] W18 (W18);curve1_w18_w18;1.000000;0.000000;'% WMax;1
+102;3;40170;I16;;curve[1] PF18 (PF18);curve1_pf18_pf18;1.000000;0.000000;cos();1
+103;3;40171;I16;;curve[1] W19 (W19);curve1_w19_w19;1.000000;0.000000;'% WMax;1
+104;3;40172;I16;;curve[1] PF19 (PF19);curve1_pf19_pf19;1.000000;0.000000;cos();1
+105;3;40173;I16;;curve[1] W20 (W20);curve1_w20_w20;1.000000;0.000000;'% WMax;1
+106;3;40174;I16;;curve[1] PF20 (PF20);curve1_pf20_pf20;1.000000;0.000000;cos();1
+107;3;40175_16;STRING;;curve[1] CrvNam (CrvNam);curve1_crvnam_crvnam;1.000000;0.000000;;1
+108;3;40183;U16;;curve[1] RmpPT1Tms (RmpPT1Tms);curve1_rmppt1tms_rmppt1tms;1.000000;0.000000;s;1
+109;3;40184;U16;;curve[1] RmpDecTmm (RmpDecTmm);curve1_rmpdectmm_rmpdectmm;1.000000;0.000000;'% PF/min;1
+110;3;40185;U16;;curve[1] RmpIncTmm (RmpIncTmm);curve1_rmpinctmm_rmpinctmm;1.000000;0.000000;'% PF/min;1
+111;3;40186;U16;;curve[1] ReadOnly (ReadOnly);curve1_readonly_readonly;1.000000;0.000000;;4
+112;3;40188;U16;;curve[2] ActPt (ActPt);curve2_actpt_actpt;1.000000;0.000000;;1
+113;3;40189;I16;;curve[2] W1 (W1);curve2_w1_w1;1.000000;0.000000;'% WMax;1
+114;3;40190;I16;;curve[2] PF1 (PF1);curve2_pf1_pf1;1.000000;0.000000;cos();1
+115;3;40191;I16;;curve[2] W2 (W2);curve2_w2_w2;1.000000;0.000000;'% WMax;1
+116;3;40192;I16;;curve[2] PF2 (PF2);curve2_pf2_pf2;1.000000;0.000000;cos();1
+117;3;40193;I16;;curve[2] W3 (W3);curve2_w3_w3;1.000000;0.000000;'% WMax;1
+118;3;40194;I16;;curve[2] PF3 (PF3);curve2_pf3_pf3;1.000000;0.000000;cos();1
+119;3;40195;I16;;curve[2] W4 (W4);curve2_w4_w4;1.000000;0.000000;'% WMax;1
+120;3;40196;I16;;curve[2] PF4 (PF4);curve2_pf4_pf4;1.000000;0.000000;cos();1
+121;3;40197;I16;;curve[2] W5 (W5);curve2_w5_w5;1.000000;0.000000;'% WMax;1
+122;3;40198;I16;;curve[2] PF5 (PF5);curve2_pf5_pf5;1.000000;0.000000;cos();1
+123;3;40199;I16;;curve[2] W6 (W6);curve2_w6_w6;1.000000;0.000000;'% WMax;1
+124;3;40200;I16;;curve[2] PF6 (PF6);curve2_pf6_pf6;1.000000;0.000000;cos();1
+125;3;40201;I16;;curve[2] W7 (W7);curve2_w7_w7;1.000000;0.000000;'% WMax;1
+126;3;40202;I16;;curve[2] PF7 (PF7);curve2_pf7_pf7;1.000000;0.000000;cos();1
+127;3;40203;I16;;curve[2] W8 (W8);curve2_w8_w8;1.000000;0.000000;'% WMax;1
+128;3;40204;I16;;curve[2] PF8 (PF8);curve2_pf8_pf8;1.000000;0.000000;cos();1
+129;3;40205;I16;;curve[2] W9 (W9);curve2_w9_w9;1.000000;0.000000;'% WMax;1
+130;3;40206;I16;;curve[2] PF9 (PF9);curve2_pf9_pf9;1.000000;0.000000;cos();1
+131;3;40207;I16;;curve[2] W10 (W10);curve2_w10_w10;1.000000;0.000000;'% WMax;1
+132;3;40208;I16;;curve[2] PF10 (PF10);curve2_pf10_pf10;1.000000;0.000000;cos();1
+133;3;40209;I16;;curve[2] W11 (W11);curve2_w11_w11;1.000000;0.000000;'% WMax;1
+134;3;40210;I16;;curve[2] PF11 (PF11);curve2_pf11_pf11;1.000000;0.000000;cos();1
+135;3;40211;I16;;curve[2] W12 (W12);curve2_w12_w12;1.000000;0.000000;'% WMax;1
+136;3;40212;I16;;curve[2] PF12 (PF12);curve2_pf12_pf12;1.000000;0.000000;cos();1
+137;3;40213;I16;;curve[2] W13 (W13);curve2_w13_w13;1.000000;0.000000;'% WMax;1
+138;3;40214;I16;;curve[2] PF13 (PF13);curve2_pf13_pf13;1.000000;0.000000;cos();1
+139;3;40215;I16;;curve[2] W14 (W14);curve2_w14_w14;1.000000;0.000000;'% WMax;1
+140;3;40216;I16;;curve[2] PF14 (PF14);curve2_pf14_pf14;1.000000;0.000000;cos();1
+141;3;40217;I16;;curve[2] W15 (W15);curve2_w15_w15;1.000000;0.000000;'% WMax;1
+142;3;40218;I16;;curve[2] PF15 (PF15);curve2_pf15_pf15;1.000000;0.000000;cos();1
+143;3;40219;I16;;curve[2] W16 (W16);curve2_w16_w16;1.000000;0.000000;'% WMax;1
+144;3;40220;I16;;curve[2] PF16 (PF16);curve2_pf16_pf16;1.000000;0.000000;cos();1
+145;3;40221;I16;;curve[2] W17 (W17);curve2_w17_w17;1.000000;0.000000;'% WMax;1
+146;3;40222;I16;;curve[2] PF17 (PF17);curve2_pf17_pf17;1.000000;0.000000;cos();1
+147;3;40223;I16;;curve[2] W18 (W18);curve2_w18_w18;1.000000;0.000000;'% WMax;1
+148;3;40224;I16;;curve[2] PF18 (PF18);curve2_pf18_pf18;1.000000;0.000000;cos();1
+149;3;40225;I16;;curve[2] W19 (W19);curve2_w19_w19;1.000000;0.000000;'% WMax;1
+150;3;40226;I16;;curve[2] PF19 (PF19);curve2_pf19_pf19;1.000000;0.000000;cos();1
+151;3;40227;I16;;curve[2] W20 (W20);curve2_w20_w20;1.000000;0.000000;'% WMax;1
+152;3;40228;I16;;curve[2] PF20 (PF20);curve2_pf20_pf20;1.000000;0.000000;cos();1
+153;3;40229_16;STRING;;curve[2] CrvNam (CrvNam);curve2_crvnam_crvnam;1.000000;0.000000;;1
+154;3;40237;U16;;curve[2] RmpPT1Tms (RmpPT1Tms);curve2_rmppt1tms_rmppt1tms;1.000000;0.000000;s;1
+155;3;40238;U16;;curve[2] RmpDecTmm (RmpDecTmm);curve2_rmpdectmm_rmpdectmm;1.000000;0.000000;'% PF/min;1
+156;3;40239;U16;;curve[2] RmpIncTmm (RmpIncTmm);curve2_rmpinctmm_rmpinctmm;1.000000;0.000000;'% PF/min;1
+157;3;40240;U16;;curve[2] ReadOnly (ReadOnly);curve2_readonly_readonly;1.000000;0.000000;;4

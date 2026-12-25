@@ -1,0 +1,160 @@
+Modbus;Inverter;SunSpec;SunSpec Inverter Static Volt-VAR (1+103+126);;;;;;;
+1;3;40002;U16;;SunSpec Model 1 ID;MODEL;1.000000;0.000000;;4
+2;3;40003;U16;;SunSpec Model 1 Length;sunspec_model_1_length;1.000000;0.000000;;4
+3;3;40004_32;STRING;;Manufacturer (Mn);MANUFACTURER;1.000000;0.000000;;4
+4;3;40020_32;STRING;;Model (Md);model_md;1.000000;0.000000;;4
+5;3;40036_16;STRING;;Options (Opt);options_opt;1.000000;0.000000;;4
+6;3;40044_16;STRING;;Version (Vr);version_vr;1.000000;0.000000;;4
+7;3;40052_32;STRING;;Serial Number (SN);SERIAL;1.000000;0.000000;;4
+8;3;40068;U16;;Device Address (DA);UNIT_ID;1.000000;0.000000;;1
+9;3;40070;U16;;SunSpec Model 103 ID;sunspec_model_103_id;1.000000;0.000000;;4
+10;3;40071;U16;;SunSpec Model 103 Length;sunspec_model_103_length;1.000000;0.000000;;4
+11;3;40072;U16;;Amps (A);I_AC;1.000000;0.000000;A;4
+12;3;40073;U16;;Amps PhaseA (AphA);I_AC_1;1.000000;0.000000;A;4
+13;3;40074;U16;;Amps PhaseB (AphB);I_AC_2;1.000000;0.000000;A;4
+14;3;40075;U16;;Amps PhaseC (AphC);I_AC_3;1.000000;0.000000;A;4
+15;3;40076;I16;;A_SF (A_SF);a_sf_a_sf;1.000000;0.000000;;4
+16;3;40077;U16;;Phase Voltage AB (PPVphAB);U_AC_L1L2;1.000000;0.000000;V;4
+17;3;40078;U16;;Phase Voltage BC (PPVphBC);U_AC_L2L3;1.000000;0.000000;V;4
+18;3;40079;U16;;Phase Voltage CA (PPVphCA);U_AC_L3L1;1.000000;0.000000;V;4
+19;3;40080;U16;;Phase Voltage AN (PhVphA);U_AC_1;1.000000;0.000000;V;4
+20;3;40081;U16;;Phase Voltage BN (PhVphB);U_AC_2;1.000000;0.000000;V;4
+21;3;40082;U16;;Phase Voltage CN (PhVphC);U_AC_3;1.000000;0.000000;V;4
+22;3;40083;I16;;V_SF (V_SF);v_sf_v_sf;1.000000;0.000000;;4
+23;3;40084;I16;;Watts (W);P_AC;1.000000;0.000000;W;4
+24;3;40085;I16;;W_SF (W_SF);w_sf_w_sf;1.000000;0.000000;;4
+25;3;40086;U16;;Hz (Hz);FREQ;1.000000;0.000000;Hz;4
+26;3;40087;I16;;Hz_SF (Hz_SF);hz_sf_hz_sf;1.000000;0.000000;;4
+27;3;40088;I16;;VA (VA);S_AC;1.000000;0.000000;VA;4
+28;3;40089;I16;;VA_SF (VA_SF);va_sf_va_sf;1.000000;0.000000;;4
+29;3;40090;I16;;VAr (VAr);Q_AC;1.000000;0.000000;var;4
+30;3;40091;I16;;VAr_SF (VAr_SF);var_sf_var_sf;1.000000;0.000000;;4
+31;3;40092;I16;;PF (PF);PF;1.000000;0.000000;%;4
+32;3;40093;I16;;PF_SF (PF_SF);pf_sf_pf_sf;1.000000;0.000000;;4
+33;3;40094;U32;;WattHours (WH);watthours_wh;1.000000;0.000000;Wh;4
+34;3;40096;I16;;WH_SF (WH_SF);wh_sf_wh_sf;1.000000;0.000000;;4
+35;3;40097;U16;;DC Amps (DCA);I_DC;1.000000;0.000000;A;4
+36;3;40098;I16;;DCA_SF (DCA_SF);dca_sf_dca_sf;1.000000;0.000000;;4
+37;3;40099;U16;;DC Voltage (DCV);U_DC;1.000000;0.000000;V;4
+38;3;40100;I16;;DCV_SF (DCV_SF);dcv_sf_dcv_sf;1.000000;0.000000;;4
+39;3;40101;I16;;DC Watts (DCW);P_DC;1.000000;0.000000;W;4
+40;3;40102;I16;;DCW_SF (DCW_SF);dcw_sf_dcw_sf;1.000000;0.000000;;4
+41;3;40103;I16;;Cabinet Temperature (TmpCab);TEMP_INT;1.000000;0.000000;C;4
+42;3;40104;I16;;Heat Sink Temperature (TmpSnk);heat_sink_temperature_tmpsnk;1.000000;0.000000;C;4
+43;3;40105;I16;;Transformer Temperature (TmpTrns);transformer_temperature_tmptrns;1.000000;0.000000;C;4
+44;3;40106;I16;;Other Temperature (TmpOt);other_temperature_tmpot;1.000000;0.000000;C;4
+45;3;40107;I16;;Tmp_SF (Tmp_SF);tmp_sf_tmp_sf;1.000000;0.000000;;4
+46;3;40108;U16;;Operating State (St);operating_state_st;1.000000;0.000000;;9
+47;3;40109;U16;;Vendor Operating State (StVnd);vendor_operating_state_stvnd;1.000000;0.000000;;9
+48;3;40110;U32;;Event1 (Evt1);event1_evt1;1.000000;0.000000;;9
+49;3;40112;U32;;Event Bitfield 2 (Evt2);event_bitfield_2_evt2;1.000000;0.000000;;9
+50;3;40114;U32;;Vendor Event Bitfield 1 (EvtVnd1);vendor_event_bitfield_1_evtvnd1;1.000000;0.000000;;9
+51;3;40116;U32;;Vendor Event Bitfield 2 (EvtVnd2);vendor_event_bitfield_2_evtvnd2;1.000000;0.000000;;9
+52;3;40118;U32;;Vendor Event Bitfield 3 (EvtVnd3);vendor_event_bitfield_3_evtvnd3;1.000000;0.000000;;9
+53;3;40120;U32;;Vendor Event Bitfield 4 (EvtVnd4);vendor_event_bitfield_4_evtvnd4;1.000000;0.000000;;9
+54;3;40122;U16;;SunSpec Model 126 ID;sunspec_model_126_id;1.000000;0.000000;;4
+55;3;40123;U16;;SunSpec Model 126 Length;sunspec_model_126_length;1.000000;0.000000;;4
+56;3;40124;U16;;ActCrv (ActCrv);actcrv_actcrv;1.000000;0.000000;;1
+57;3;40125;U16;;ModEna (ModEna);modena_modena;1.000000;0.000000;;1
+58;3;40126;U16;;WinTms (WinTms);wintms_wintms;1.000000;0.000000;s;1
+59;3;40127;U16;;RvrtTms (RvrtTms);rvrttms_rvrttms;1.000000;0.000000;s;1
+60;3;40128;U16;;RmpTms (RmpTms);rmptms_rmptms;1.000000;0.000000;s;1
+61;3;40129;U16;;NCrv (NCrv);ncrv_ncrv;1.000000;0.000000;;4
+62;3;40130;U16;;NPt (NPt);npt_npt;1.000000;0.000000;;4
+63;3;40131;I16;;V_SF (V_SF);v_sf_v_sf_1;1.000000;0.000000;;4
+64;3;40132;I16;;DeptRef_SF (DeptRef_SF);deptref_sf_deptref_sf;1.000000;0.000000;;4
+65;3;40133;I16;;RmpIncDec_SF (RmpIncDec_SF);rmpincdec_sf_rmpincdec_sf;1.000000;0.000000;;4
+66;3;40134;U16;;curve[1] ActPt (ActPt);curve1_actpt_actpt;1.000000;0.000000;;1
+67;3;40135;U16;;curve[1] DeptRef (DeptRef);curve1_deptref_deptref;1.000000;0.000000;;1
+68;3;40136;U16;;curve[1] V1 (V1);curve1_v1_v1;1.000000;0.000000;% VRef;1
+69;3;40137;I16;;curve[1] VAr1 (VAr1);curve1_var1_var1;1.000000;0.000000;;1
+70;3;40138;U16;;curve[1] V2 (V2);curve1_v2_v2;1.000000;0.000000;% VRef;1
+71;3;40139;I16;;curve[1] VAr2 (VAr2);curve1_var2_var2;1.000000;0.000000;;1
+72;3;40140;U16;;curve[1] V3 (V3);curve1_v3_v3;1.000000;0.000000;% VRef;1
+73;3;40141;I16;;curve[1] VAr3 (VAr3);curve1_var3_var3;1.000000;0.000000;;1
+74;3;40142;U16;;curve[1] V4 (V4);curve1_v4_v4;1.000000;0.000000;% VRef;1
+75;3;40143;I16;;curve[1] VAr4 (VAr4);curve1_var4_var4;1.000000;0.000000;;1
+76;3;40144;U16;;curve[1] V5 (V5);curve1_v5_v5;1.000000;0.000000;% VRef;1
+77;3;40145;I16;;curve[1] VAr5 (VAr5);curve1_var5_var5;1.000000;0.000000;;1
+78;3;40146;U16;;curve[1] V6 (V6);curve1_v6_v6;1.000000;0.000000;% VRef;1
+79;3;40147;I16;;curve[1] VAr6 (VAr6);curve1_var6_var6;1.000000;0.000000;;1
+80;3;40148;U16;;curve[1] V7 (V7);curve1_v7_v7;1.000000;0.000000;% VRef;1
+81;3;40149;I16;;curve[1] VAr7 (VAr7);curve1_var7_var7;1.000000;0.000000;;1
+82;3;40150;U16;;curve[1] V8 (V8);curve1_v8_v8;1.000000;0.000000;% VRef;1
+83;3;40151;I16;;curve[1] VAr8 (VAr8);curve1_var8_var8;1.000000;0.000000;;1
+84;3;40152;U16;;curve[1] V9 (V9);curve1_v9_v9;1.000000;0.000000;% VRef;1
+85;3;40153;I16;;curve[1] VAr9 (VAr9);curve1_var9_var9;1.000000;0.000000;;1
+86;3;40154;U16;;curve[1] V10 (V10);curve1_v10_v10;1.000000;0.000000;% VRef;1
+87;3;40155;I16;;curve[1] VAr10 (VAr10);curve1_var10_var10;1.000000;0.000000;;1
+88;3;40156;U16;;curve[1] V11 (V11);curve1_v11_v11;1.000000;0.000000;% VRef;1
+89;3;40157;I16;;curve[1] VAr11 (VAr11);curve1_var11_var11;1.000000;0.000000;;1
+90;3;40158;U16;;curve[1] V12 (V12);curve1_v12_v12;1.000000;0.000000;% VRef;1
+91;3;40159;I16;;curve[1] VAr12 (VAr12);curve1_var12_var12;1.000000;0.000000;;1
+92;3;40160;U16;;curve[1] V13 (V13);curve1_v13_v13;1.000000;0.000000;% VRef;1
+93;3;40161;I16;;curve[1] VAr13 (VAr13);curve1_var13_var13;1.000000;0.000000;;1
+94;3;40162;U16;;curve[1] V14 (V14);curve1_v14_v14;1.000000;0.000000;% VRef;1
+95;3;40163;I16;;curve[1] VAr14 (VAr14);curve1_var14_var14;1.000000;0.000000;;1
+96;3;40164;U16;;curve[1] V15 (V15);curve1_v15_v15;1.000000;0.000000;% VRef;1
+97;3;40165;I16;;curve[1] VAr15 (VAr15);curve1_var15_var15;1.000000;0.000000;;1
+98;3;40166;U16;;curve[1] V16 (V16);curve1_v16_v16;1.000000;0.000000;% VRef;1
+99;3;40167;I16;;curve[1] VAr16 (VAr16);curve1_var16_var16;1.000000;0.000000;;1
+100;3;40168;U16;;curve[1] V17 (V17);curve1_v17_v17;1.000000;0.000000;% VRef;1
+101;3;40169;I16;;curve[1] VAr17 (VAr17);curve1_var17_var17;1.000000;0.000000;;1
+102;3;40170;U16;;curve[1] V18 (V18);curve1_v18_v18;1.000000;0.000000;% VRef;1
+103;3;40171;I16;;curve[1] VAr18 (VAr18);curve1_var18_var18;1.000000;0.000000;;1
+104;3;40172;U16;;curve[1] V19 (V19);curve1_v19_v19;1.000000;0.000000;% VRef;1
+105;3;40173;I16;;curve[1] VAr19 (VAr19);curve1_var19_var19;1.000000;0.000000;;1
+106;3;40174;U16;;curve[1] V20 (V20);curve1_v20_v20;1.000000;0.000000;% VRef;1
+107;3;40175;I16;;curve[1] VAr20 (VAr20);curve1_var20_var20;1.000000;0.000000;;1
+108;3;40176_16;STRING;;curve[1] CrvNam (CrvNam);curve1_crvnam_crvnam;1.000000;0.000000;;1
+109;3;40184;U16;;curve[1] RmpTms (RmpTms);curve1_rmptms_rmptms;1.000000;0.000000;s;1
+110;3;40185;U16;;curve[1] RmpDecTmm (RmpDecTmm);curve1_rmpdectmm_rmpdectmm;1.000000;0.000000;'% ref_value/min;1
+111;3;40186;U16;;curve[1] RmpIncTmm (RmpIncTmm);curve1_rmpinctmm_rmpinctmm;1.000000;0.000000;'% ref_value/min;1
+112;3;40187;U16;;curve[1] ReadOnly (ReadOnly);curve1_readonly_readonly;1.000000;0.000000;;4
+113;3;40188;U16;;curve[2] ActPt (ActPt);curve2_actpt_actpt;1.000000;0.000000;;1
+114;3;40189;U16;;curve[2] DeptRef (DeptRef);curve2_deptref_deptref;1.000000;0.000000;;1
+115;3;40190;U16;;curve[2] V1 (V1);curve2_v1_v1;1.000000;0.000000;% VRef;1
+116;3;40191;I16;;curve[2] VAr1 (VAr1);curve2_var1_var1;1.000000;0.000000;;1
+117;3;40192;U16;;curve[2] V2 (V2);curve2_v2_v2;1.000000;0.000000;% VRef;1
+118;3;40193;I16;;curve[2] VAr2 (VAr2);curve2_var2_var2;1.000000;0.000000;;1
+119;3;40194;U16;;curve[2] V3 (V3);curve2_v3_v3;1.000000;0.000000;% VRef;1
+120;3;40195;I16;;curve[2] VAr3 (VAr3);curve2_var3_var3;1.000000;0.000000;;1
+121;3;40196;U16;;curve[2] V4 (V4);curve2_v4_v4;1.000000;0.000000;% VRef;1
+122;3;40197;I16;;curve[2] VAr4 (VAr4);curve2_var4_var4;1.000000;0.000000;;1
+123;3;40198;U16;;curve[2] V5 (V5);curve2_v5_v5;1.000000;0.000000;% VRef;1
+124;3;40199;I16;;curve[2] VAr5 (VAr5);curve2_var5_var5;1.000000;0.000000;;1
+125;3;40200;U16;;curve[2] V6 (V6);curve2_v6_v6;1.000000;0.000000;% VRef;1
+126;3;40201;I16;;curve[2] VAr6 (VAr6);curve2_var6_var6;1.000000;0.000000;;1
+127;3;40202;U16;;curve[2] V7 (V7);curve2_v7_v7;1.000000;0.000000;% VRef;1
+128;3;40203;I16;;curve[2] VAr7 (VAr7);curve2_var7_var7;1.000000;0.000000;;1
+129;3;40204;U16;;curve[2] V8 (V8);curve2_v8_v8;1.000000;0.000000;% VRef;1
+130;3;40205;I16;;curve[2] VAr8 (VAr8);curve2_var8_var8;1.000000;0.000000;;1
+131;3;40206;U16;;curve[2] V9 (V9);curve2_v9_v9;1.000000;0.000000;% VRef;1
+132;3;40207;I16;;curve[2] VAr9 (VAr9);curve2_var9_var9;1.000000;0.000000;;1
+133;3;40208;U16;;curve[2] V10 (V10);curve2_v10_v10;1.000000;0.000000;% VRef;1
+134;3;40209;I16;;curve[2] VAr10 (VAr10);curve2_var10_var10;1.000000;0.000000;;1
+135;3;40210;U16;;curve[2] V11 (V11);curve2_v11_v11;1.000000;0.000000;% VRef;1
+136;3;40211;I16;;curve[2] VAr11 (VAr11);curve2_var11_var11;1.000000;0.000000;;1
+137;3;40212;U16;;curve[2] V12 (V12);curve2_v12_v12;1.000000;0.000000;% VRef;1
+138;3;40213;I16;;curve[2] VAr12 (VAr12);curve2_var12_var12;1.000000;0.000000;;1
+139;3;40214;U16;;curve[2] V13 (V13);curve2_v13_v13;1.000000;0.000000;% VRef;1
+140;3;40215;I16;;curve[2] VAr13 (VAr13);curve2_var13_var13;1.000000;0.000000;;1
+141;3;40216;U16;;curve[2] V14 (V14);curve2_v14_v14;1.000000;0.000000;% VRef;1
+142;3;40217;I16;;curve[2] VAr14 (VAr14);curve2_var14_var14;1.000000;0.000000;;1
+143;3;40218;U16;;curve[2] V15 (V15);curve2_v15_v15;1.000000;0.000000;% VRef;1
+144;3;40219;I16;;curve[2] VAr15 (VAr15);curve2_var15_var15;1.000000;0.000000;;1
+145;3;40220;U16;;curve[2] V16 (V16);curve2_v16_v16;1.000000;0.000000;% VRef;1
+146;3;40221;I16;;curve[2] VAr16 (VAr16);curve2_var16_var16;1.000000;0.000000;;1
+147;3;40222;U16;;curve[2] V17 (V17);curve2_v17_v17;1.000000;0.000000;% VRef;1
+148;3;40223;I16;;curve[2] VAr17 (VAr17);curve2_var17_var17;1.000000;0.000000;;1
+149;3;40224;U16;;curve[2] V18 (V18);curve2_v18_v18;1.000000;0.000000;% VRef;1
+150;3;40225;I16;;curve[2] VAr18 (VAr18);curve2_var18_var18;1.000000;0.000000;;1
+151;3;40226;U16;;curve[2] V19 (V19);curve2_v19_v19;1.000000;0.000000;% VRef;1
+152;3;40227;I16;;curve[2] VAr19 (VAr19);curve2_var19_var19;1.000000;0.000000;;1
+153;3;40228;U16;;curve[2] V20 (V20);curve2_v20_v20;1.000000;0.000000;% VRef;1
+154;3;40229;I16;;curve[2] VAr20 (VAr20);curve2_var20_var20;1.000000;0.000000;;1
+155;3;40230_16;STRING;;curve[2] CrvNam (CrvNam);curve2_crvnam_crvnam;1.000000;0.000000;;1
+156;3;40238;U16;;curve[2] RmpTms (RmpTms);curve2_rmptms_rmptms;1.000000;0.000000;s;1
+157;3;40239;U16;;curve[2] RmpDecTmm (RmpDecTmm);curve2_rmpdectmm_rmpdectmm;1.000000;0.000000;'% ref_value/min;1
+158;3;40240;U16;;curve[2] RmpIncTmm (RmpIncTmm);curve2_rmpinctmm_rmpinctmm;1.000000;0.000000;'% ref_value/min;1
+159;3;40241;U16;;curve[2] ReadOnly (ReadOnly);curve2_readonly_readonly;1.000000;0.000000;;4

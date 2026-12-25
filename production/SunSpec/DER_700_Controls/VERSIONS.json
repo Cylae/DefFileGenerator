@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "DER_700_Controls",
+  "updated_at": "2026-12-25T14:28:14+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_704_DER_AC_Controls.json",
+      "size_bytes": 33213,
+      "sha256": "3600babfeec08fa17349012281a80e992e404229127b3f27f62528d3f4522cb9"
+    },
+    {
+      "filename": "SunSpec_Model_714_DER_DC_Measurement.json",
+      "size_bytes": 13153,
+      "sha256": "4e0357b1091c6c83fda839a19ebbcfd0c6a6cd7813f405f98df677ab80aa6443"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SunSpec_DER_700_Controls_Generic.csv": {
+      "file": "WebdynSunPM/INV_SunSpec_DER_700_Controls_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "3c97b31ad6b8c1e0f34dcf8680fc7dbe4342371bda6d284182bfaf080f77f623",
+      "size_bytes": 10776,
+      "register_count": 102,
+      "updated_at": "2026-12-25T14:28:14+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_704_DER_AC_Controls.json",
+        "SunSpec_Model_714_DER_DC_Measurement.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "3c97b31ad6b8c1e0f34dcf8680fc7dbe4342371bda6d284182bfaf080f77f623",
+          "size_bytes": 10776,
+          "register_count": 102,
+          "updated_at": "2026-12-25T14:28:14+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_704_DER_AC_Controls.json",
+            "SunSpec_Model_714_DER_DC_Measurement.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SunSpec_DER_700_Controls_Generic.ini": {
+      "file": "WebdynSun/INV_SunSpec_DER_700_Controls_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "21f3cccaad5106e850dc0396680a89d24099efead2fdb08984118b06fd0b38d3",
+      "size_bytes": 8542,
+      "register_count": 96,
+      "updated_at": "2026-12-25T14:28:14+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_704_DER_AC_Controls.json",
+        "SunSpec_Model_714_DER_DC_Measurement.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "21f3cccaad5106e850dc0396680a89d24099efead2fdb08984118b06fd0b38d3",
+          "size_bytes": 8542,
+          "register_count": 96,
+          "updated_at": "2026-12-25T14:28:14+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_704_DER_AC_Controls.json",
+            "SunSpec_Model_714_DER_DC_Measurement.json"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Reference_Point_306",
+  "updated_at": "2026-12-25T17:45:52+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_306_Reference_Point_Model.json",
+      "size_bytes": 1795,
+      "sha256": "280d54314aaea2d3368537ce1420a982a46f80e13ad3fad4401341ddb268fecc"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_SunSpec_Reference_Point_306_Generic.csv": {
+      "file": "WebdynSunPM/SEN_SunSpec_Reference_Point_306_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "37da4daec8d859ba808fe24f6aa34e6cb5eb3277c31260acff13c4963249d59a",
+      "size_bytes": 1045,
+      "register_count": 14,
+      "updated_at": "2026-12-25T17:45:52+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_306_Reference_Point_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "37da4daec8d859ba808fe24f6aa34e6cb5eb3277c31260acff13c4963249d59a",
+          "size_bytes": 1045,
+          "register_count": 14,
+          "updated_at": "2026-12-25T17:45:52+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_306_Reference_Point_Model.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_SunSpec_Reference_Point_306_Generic.ini": {
+      "file": "WebdynSun/SEN_SunSpec_Reference_Point_306_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "4a89a58ae8889eaf6ea056284732ae957c90fe22860a9c270456d13acd012fe5",
+      "size_bytes": 1059,
+      "register_count": 14,
+      "updated_at": "2026-12-25T17:45:52+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_306_Reference_Point_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4a89a58ae8889eaf6ea056284732ae957c90fe22860a9c270456d13acd012fe5",
+          "size_bytes": 1059,
+          "register_count": 14,
+          "updated_at": "2026-12-25T17:45:52+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_306_Reference_Point_Model.json"
+          ]
+        }
+      ]
+    }
+  }
+}

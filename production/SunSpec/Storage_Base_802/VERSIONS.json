@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Storage_Base_802",
+  "updated_at": "2026-12-25T14:28:23+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_802_Battery_Base_Model.json",
+      "size_bytes": 27640,
+      "sha256": "e0e216bc2abf14214a1ade537ba5ae1a5addd2ff86d0b5d83275b35550152ead"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/BAT_SunSpec_Storage_Base_802_Generic.csv": {
+      "file": "WebdynSunPM/BAT_SunSpec_Storage_Base_802_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "ea91cfed805032b83e4eebdd6b86a021a8e8d55aeff04a74efe7d0bc47d7d46f",
+      "size_bytes": 5826,
+      "register_count": 66,
+      "updated_at": "2026-12-25T14:28:23+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_802_Battery_Base_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ea91cfed805032b83e4eebdd6b86a021a8e8d55aeff04a74efe7d0bc47d7d46f",
+          "size_bytes": 5826,
+          "register_count": 66,
+          "updated_at": "2026-12-25T14:28:23+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_802_Battery_Base_Model.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/BAT_SunSpec_Storage_Base_802_Generic.ini": {
+      "file": "WebdynSun/BAT_SunSpec_Storage_Base_802_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "341375c3f736486fab500245449f3d1323abf605b9a67844da44ef600485635d",
+      "size_bytes": 3991,
+      "register_count": 66,
+      "updated_at": "2026-12-25T14:28:23+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_802_Battery_Base_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "341375c3f736486fab500245449f3d1323abf605b9a67844da44ef600485635d",
+          "size_bytes": 3991,
+          "register_count": 66,
+          "updated_at": "2026-12-25T14:28:23+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_802_Battery_Base_Model.json"
+          ]
+        }
+      ]
+    }
+  }
+}

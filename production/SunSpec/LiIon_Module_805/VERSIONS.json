@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "LiIon_Module_805",
+  "updated_at": "2026-12-25T14:28:25+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_805_Lithium-Ion_Module_Model.json",
+      "size_bytes": 9667,
+      "sha256": "de750cecc158b4e3dfb67c165757b7ce352184cfc3995ec0272d59ca4269fbd8"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/BAT_SunSpec_LiIon_Module_805_Generic.csv": {
+      "file": "WebdynSunPM/BAT_SunSpec_LiIon_Module_805_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "0ba276fe50735fe8cf239c15cc6c7641d236234730bfb7097c03430dbdf4b7f6",
+      "size_bytes": 3733,
+      "register_count": 42,
+      "updated_at": "2026-12-25T14:28:25+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_805_Lithium-Ion_Module_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "0ba276fe50735fe8cf239c15cc6c7641d236234730bfb7097c03430dbdf4b7f6",
+          "size_bytes": 3733,
+          "register_count": 42,
+          "updated_at": "2026-12-25T14:28:25+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_805_Lithium-Ion_Module_Model.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/BAT_SunSpec_LiIon_Module_805_Generic.ini": {
+      "file": "WebdynSun/BAT_SunSpec_LiIon_Module_805_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "2941662963e2f10dbaccbc235224e5e75ffec18127eb6ca5616ac683a53fdec3",
+      "size_bytes": 2643,
+      "register_count": 42,
+      "updated_at": "2026-12-25T14:28:25+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_805_Lithium-Ion_Module_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "2941662963e2f10dbaccbc235224e5e75ffec18127eb6ca5616ac683a53fdec3",
+          "size_bytes": 2643,
+          "register_count": 42,
+          "updated_at": "2026-12-25T14:28:25+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_805_Lithium-Ion_Module_Model.json"
+          ]
+        }
+      ]
+    }
+  }
+}

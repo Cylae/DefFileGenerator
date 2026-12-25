@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "GPS_Location_305",
+  "updated_at": "2026-12-25T17:45:51+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_305_GPS.json",
+      "size_bytes": 2351,
+      "sha256": "9d521bbb2501fc5107961df622394ff561611efa713d3128a5b96ca37197c22c"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_SunSpec_GPS_Location_305_Generic.csv": {
+      "file": "WebdynSunPM/SEN_SunSpec_GPS_Location_305_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "dead77ff161073cf7c57fa16a075d5e9df6faf8dd96276abcfad44da4b62fd15",
+      "size_bytes": 1204,
+      "register_count": 16,
+      "updated_at": "2026-12-25T17:45:51+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_305_GPS.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "dead77ff161073cf7c57fa16a075d5e9df6faf8dd96276abcfad44da4b62fd15",
+          "size_bytes": 1204,
+          "register_count": 16,
+          "updated_at": "2026-12-25T17:45:51+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_305_GPS.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_SunSpec_GPS_Location_305_Generic.ini": {
+      "file": "WebdynSun/SEN_SunSpec_GPS_Location_305_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "88e397b3daa70505a27aba407f961aecc0635897ce208ae5acd24be5e57c2954",
+      "size_bytes": 1263,
+      "register_count": 16,
+      "updated_at": "2026-12-25T17:45:51+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_305_GPS.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "88e397b3daa70505a27aba407f961aecc0635897ce208ae5acd24be5e57c2954",
+          "size_bytes": 1263,
+          "register_count": 16,
+          "updated_at": "2026-12-25T17:45:51+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_305_GPS.json"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "ModuleTemp_303",
+  "updated_at": "2026-12-25T14:28:20+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_303_Back_of_Module_Temperature_Model.json",
+      "size_bytes": 1419,
+      "sha256": "d2ec5427bf42c51cf59ec4a8fed34512a187c40a7623926a806a6b3afe6ead1c"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/SEN_SunSpec_ModuleTemp_303_Generic.csv": {
+      "file": "WebdynSunPM/SEN_SunSpec_ModuleTemp_303_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "8e78d77625cee2d8e89d9578a682df8a0488f12a576f4ad47b2f8e0fa4c3cef7",
+      "size_bytes": 950,
+      "register_count": 12,
+      "updated_at": "2026-12-25T14:28:20+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_303_Back_of_Module_Temperature_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "8e78d77625cee2d8e89d9578a682df8a0488f12a576f4ad47b2f8e0fa4c3cef7",
+          "size_bytes": 950,
+          "register_count": 12,
+          "updated_at": "2026-12-25T14:28:20+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_303_Back_of_Module_Temperature_Model.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/SEN_SunSpec_ModuleTemp_303_Generic.ini": {
+      "file": "WebdynSun/SEN_SunSpec_ModuleTemp_303_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "9ef07f833dacfb455f36fd97af358fcd67855b259fc86631a94d89f034c80d6f",
+      "size_bytes": 994,
+      "register_count": 12,
+      "updated_at": "2026-12-25T14:28:20+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_303_Back_of_Module_Temperature_Model.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "9ef07f833dacfb455f36fd97af358fcd67855b259fc86631a94d89f034c80d6f",
+          "size_bytes": 994,
+          "register_count": 12,
+          "updated_at": "2026-12-25T14:28:20+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_303_Back_of_Module_Temperature_Model.json"
+          ]
+        }
+      ]
+    }
+  }
+}

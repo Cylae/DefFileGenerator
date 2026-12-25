@@ -1,0 +1,21 @@
+Modbus;Sensor;SunSpec;SunSpec Irradiance Sensor (1+302);;;;;;;
+1;3;40002;U16;;SunSpec Model 1 ID;MODEL;1.000000;0.000000;;4
+2;3;40003;U16;;SunSpec Model 1 Length;sunspec_model_1_length;1.000000;0.000000;;4
+3;3;40004_32;STRING;;Manufacturer (Mn);MANUFACTURER;1.000000;0.000000;;4
+4;3;40020_32;STRING;;Model (Md);model_md;1.000000;0.000000;;4
+5;3;40036_16;STRING;;Options (Opt);options_opt;1.000000;0.000000;;4
+6;3;40044_16;STRING;;Version (Vr);version_vr;1.000000;0.000000;;4
+7;3;40052_32;STRING;;Serial Number (SN);SERIAL;1.000000;0.000000;;4
+8;3;40068;U16;;Device Address (DA);UNIT_ID;1.000000;0.000000;;1
+9;3;40070;U16;;SunSpec Model 302 ID;sunspec_model_302_id;1.000000;0.000000;;4
+10;3;40071;U16;;SunSpec Model 302 Length;sunspec_model_302_length;1.000000;0.000000;;4
+11;3;40072;U16;;repeating[1] GHI (GHI);GHI;1.000000;0.000000;W/m²;4
+12;3;40073;U16;;repeating[1] POAI (POAI);POA;1.000000;0.000000;W/m²;4
+13;3;40074;U16;;repeating[1] DFI (DFI);repeating1_dfi_dfi;1.000000;0.000000;W/m²;4
+14;3;40075;U16;;repeating[1] DNI (DNI);repeating1_dni_dni;1.000000;0.000000;W/m²;4
+15;3;40076;U16;;repeating[1] OTI (OTI);repeating1_oti_oti;1.000000;0.000000;W/m²;4
+16;3;40077;U16;;repeating[2] GHI (GHI);repeating2_ghi_ghi;1.000000;0.000000;W/m²;4
+17;3;40078;U16;;repeating[2] POAI (POAI);repeating2_poai_poai;1.000000;0.000000;W/m²;4
+18;3;40079;U16;;repeating[2] DFI (DFI);repeating2_dfi_dfi;1.000000;0.000000;W/m²;4
+19;3;40080;U16;;repeating[2] DNI (DNI);repeating2_dni_dni;1.000000;0.000000;W/m²;4
+20;3;40081;U16;;repeating[2] OTI (OTI);repeating2_oti_oti;1.000000;0.000000;W/m²;4

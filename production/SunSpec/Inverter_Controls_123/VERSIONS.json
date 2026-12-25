@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "Inverter_Controls_123",
+  "updated_at": "2026-12-25T14:28:12+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_103_Inverter_ThreePhase.json",
+      "size_bytes": 14165,
+      "sha256": "5b5dd26a9cb8058e32c1f70f5c3a9681d326cbb37068d1f3b9765b5188fe7455"
+    },
+    {
+      "filename": "SunSpec_Model_123_Immediate_Controls.json",
+      "size_bytes": 9853,
+      "sha256": "bceda31f15c184034c2c8c2bb80c54e4e45c6bacd54b4fccab837b3651e6364a"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SunSpec_Inverter_Controls_123_Generic.csv": {
+      "file": "WebdynSunPM/INV_SunSpec_Inverter_Controls_123_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "884e1991ce8983fd011d83ecc593054820769fbf9919b0540ebb1976db1ea620",
+      "size_bytes": 6166,
+      "register_count": 79,
+      "updated_at": "2026-12-25T14:28:12+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_103_Inverter_ThreePhase.json",
+        "SunSpec_Model_123_Immediate_Controls.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "884e1991ce8983fd011d83ecc593054820769fbf9919b0540ebb1976db1ea620",
+          "size_bytes": 6166,
+          "register_count": 79,
+          "updated_at": "2026-12-25T14:28:12+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_103_Inverter_ThreePhase.json",
+            "SunSpec_Model_123_Immediate_Controls.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SunSpec_Inverter_Controls_123_Generic.ini": {
+      "file": "WebdynSun/INV_SunSpec_Inverter_Controls_123_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "1c9339a3ea334c1ca56da2e41c76341005bfbbf611cd67ca18a73f0ee1bd3f2f",
+      "size_bytes": 4695,
+      "register_count": 79,
+      "updated_at": "2026-12-25T14:28:12+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_103_Inverter_ThreePhase.json",
+        "SunSpec_Model_123_Immediate_Controls.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "1c9339a3ea334c1ca56da2e41c76341005bfbbf611cd67ca18a73f0ee1bd3f2f",
+          "size_bytes": 4695,
+          "register_count": 79,
+          "updated_at": "2026-12-25T14:28:12+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_103_Inverter_ThreePhase.json",
+            "SunSpec_Model_123_Immediate_Controls.json"
+          ]
+        }
+      ]
+    }
+  }
+}

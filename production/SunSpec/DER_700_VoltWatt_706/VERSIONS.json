@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SunSpec",
+  "range": "DER_700_VoltWatt_706",
+  "updated_at": "2026-12-25T17:45:56+00:00",
+  "sources": [
+    {
+      "filename": "SunSpec_Model_1_Common.json",
+      "size_bytes": 3381,
+      "sha256": "04af1c080d2fe21cb620233c5d20308d3386170deec035694c8c1f13720ad31d"
+    },
+    {
+      "filename": "SunSpec_Model_701_DER_AC_Measurement.json",
+      "size_bytes": 32927,
+      "sha256": "0ef1c1968241e9ac3d7e4a1ed0da2c63c420a37d7f71bfe300e8da8ce31b34dd"
+    },
+    {
+      "filename": "SunSpec_Model_706_DER_Volt-Watt.json",
+      "size_bytes": 11791,
+      "sha256": "1c34043e21cbf11ce2c95a32e7a82e3b561251be6c2ec7641d08c8a7d0b4bb81"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SunSpec_DER_700_VoltWatt_706_Generic.csv": {
+      "file": "WebdynSunPM/INV_SunSpec_DER_700_VoltWatt_706_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "d43b28eb7b4bac47c27a38c8622dd01b5fb5c59f227885c477df9ff98cdd2357",
+      "size_bytes": 9882,
+      "register_count": 109,
+      "updated_at": "2026-12-25T17:45:56+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_701_DER_AC_Measurement.json",
+        "SunSpec_Model_706_DER_Volt-Watt.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "d43b28eb7b4bac47c27a38c8622dd01b5fb5c59f227885c477df9ff98cdd2357",
+          "size_bytes": 9882,
+          "register_count": 109,
+          "updated_at": "2026-12-25T17:45:56+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_701_DER_AC_Measurement.json",
+            "SunSpec_Model_706_DER_Volt-Watt.json"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SunSpec_DER_700_VoltWatt_706_Generic.ini": {
+      "file": "WebdynSun/INV_SunSpec_DER_700_VoltWatt_706_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "25ef38dc8dda0087377c67a0ac3c4cd22adbf2894399cb7dc1d9b96e2a5f32da",
+      "size_bytes": 7698,
+      "register_count": 93,
+      "updated_at": "2026-12-25T17:45:56+00:00",
+      "sources": [
+        "SunSpec_Model_1_Common.json",
+        "SunSpec_Model_701_DER_AC_Measurement.json",
+        "SunSpec_Model_706_DER_Volt-Watt.json"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "25ef38dc8dda0087377c67a0ac3c4cd22adbf2894399cb7dc1d9b96e2a5f32da",
+          "size_bytes": 7698,
+          "register_count": 93,
+          "updated_at": "2026-12-25T17:45:56+00:00",
+          "sources": [
+            "SunSpec_Model_1_Common.json",
+            "SunSpec_Model_701_DER_AC_Measurement.json",
+            "SunSpec_Model_706_DER_Volt-Watt.json"
+          ]
+        }
+      ]
+    }
+  }
+}
