@@ -2583,15 +2583,15 @@
       "manufacturer": "AlphaESS",
       "model": "SMILE_T30",
       "registers": 727,
-      "size_bytes": 38419,
+      "size_bytes": 37631,
       "quality_scorecard": {
-        "score": 78,
+        "score": 77,
         "grade": "B",
         "dimensions": {
           "syntax_and_pillars": 40,
           "overlap_hygiene": 15,
           "semantic_tags": 0,
-          "units_and_scaling": 15,
+          "units_and_scaling": 14,
           "verification_and_packing": 8
         },
         "metrics": {
@@ -5922,7 +5922,7 @@
       "manufacturer": "Deye",
       "model": "SUN_Hybrid_1Ph_V118",
       "registers": 108,
-      "size_bytes": 8838,
+      "size_bytes": 8834,
       "quality_scorecard": {
         "score": 89,
         "grade": "A",
@@ -5937,8 +5937,8 @@
           "register_count": 108,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
-          "canonical_tag_pct": 11.1,
+          "tag_coverage_pct": 99.1,
+          "canonical_tag_pct": 10.2,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -5984,7 +5984,7 @@
       "manufacturer": "Deye",
       "model": "SUN_String_V118",
       "registers": 261,
-      "size_bytes": 21851,
+      "size_bytes": 21847,
       "quality_scorecard": {
         "score": 89,
         "grade": "A",
@@ -5999,8 +5999,8 @@
           "register_count": 261,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
-          "canonical_tag_pct": 6.9,
+          "tag_coverage_pct": 99.6,
+          "canonical_tag_pct": 6.5,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -7009,7 +7009,7 @@
       "manufacturer": "FoxESS",
       "model": "Commercial_V1_05",
       "registers": 304,
-      "size_bytes": 24728,
+      "size_bytes": 24647,
       "quality_scorecard": {
         "score": 90,
         "grade": "A",
@@ -7024,8 +7024,8 @@
           "register_count": 304,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
-          "canonical_tag_pct": 15.5,
+          "tag_coverage_pct": 99.3,
+          "canonical_tag_pct": 16.4,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -9186,8 +9186,8 @@
       "prefix": "INV",
       "manufacturer": "GoodWe",
       "model": "MT_SMT_SDT_G2_V1_1",
-      "registers": 139,
-      "size_bytes": 11739,
+      "registers": 142,
+      "size_bytes": 11890,
       "quality_scorecard": {
         "score": 89,
         "grade": "A",
@@ -9199,11 +9199,11 @@
           "verification_and_packing": 8
         },
         "metrics": {
-          "register_count": 139,
+          "register_count": 142,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
-          "canonical_tag_pct": 12.9,
+          "tag_coverage_pct": 97.9,
+          "canonical_tag_pct": 12.7,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -10813,7 +10813,7 @@
       "manufacturer": "Huawei",
       "model": "SUN2000_12_25K_MB0",
       "registers": 302,
-      "size_bytes": 30585,
+      "size_bytes": 29958,
       "quality_scorecard": {
         "score": 89,
         "grade": "A",
@@ -10828,7 +10828,7 @@
           "register_count": 302,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
+          "tag_coverage_pct": 97.0,
           "canonical_tag_pct": 9.9,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
@@ -10844,7 +10844,7 @@
       "manufacturer": "Huawei",
       "model": "SUN2000_8_10KTL_LC0",
       "registers": 309,
-      "size_bytes": 31168,
+      "size_bytes": 30533,
       "quality_scorecard": {
         "score": 89,
         "grade": "A",
@@ -10859,7 +10859,7 @@
           "register_count": 309,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
+          "tag_coverage_pct": 97.1,
           "canonical_tag_pct": 9.7,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
@@ -10937,7 +10937,7 @@
       "manufacturer": "Huawei",
       "model": "SUN2000LC",
       "registers": 268,
-      "size_bytes": 31505,
+      "size_bytes": 31013,
       "quality_scorecard": {
         "score": 89,
         "grade": "A",
@@ -10968,7 +10968,7 @@
       "manufacturer": "Huawei",
       "model": "SUN2000MA_MB0",
       "registers": 262,
-      "size_bytes": 30645,
+      "size_bytes": 30169,
       "quality_scorecard": {
         "score": 89,
         "grade": "A",
@@ -10999,7 +10999,7 @@
       "manufacturer": "Huawei",
       "model": "SUN2000MC",
       "registers": 376,
-      "size_bytes": 38277,
+      "size_bytes": 37192,
       "quality_scorecard": {
         "score": 88,
         "grade": "A",
@@ -11014,7 +11014,7 @@
           "register_count": 376,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
+          "tag_coverage_pct": 97.9,
           "canonical_tag_pct": 0.8,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
@@ -20715,7 +20715,7 @@
       "manufacturer": "SMA",
       "model": "Generic",
       "registers": 860,
-      "size_bytes": 65142,
+      "size_bytes": 65138,
       "quality_scorecard": {
         "score": 80,
         "grade": "B",
@@ -21058,7 +21058,7 @@
       "manufacturer": "SMA",
       "model": "STP_50_41",
       "registers": 568,
-      "size_bytes": 96121,
+      "size_bytes": 96090,
       "quality_scorecard": {
         "score": 89,
         "grade": "A",
@@ -21073,8 +21073,8 @@
           "register_count": 568,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
-          "canonical_tag_pct": 6.9,
+          "tag_coverage_pct": 99.6,
+          "canonical_tag_pct": 6.7,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -22205,7 +22205,7 @@
       "manufacturer": "Socomec",
       "model": "DIRIS_Digiware_I35DC",
       "registers": 355,
-      "size_bytes": 44579,
+      "size_bytes": 44575,
       "quality_scorecard": {
         "score": 88,
         "grade": "A",
@@ -22220,7 +22220,7 @@
           "register_count": 355,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
+          "tag_coverage_pct": 99.7,
           "canonical_tag_pct": 1.7,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
@@ -23420,7 +23420,7 @@
       "manufacturer": "SolaX",
       "model": "X1_Hybrid_G4",
       "registers": 680,
-      "size_bytes": 52055,
+      "size_bytes": 51768,
       "quality_scorecard": {
         "score": 88,
         "grade": "A",
@@ -23482,7 +23482,7 @@
       "manufacturer": "SolaX",
       "model": "X3_Hybrid_G4",
       "registers": 757,
-      "size_bytes": 58868,
+      "size_bytes": 58597,
       "quality_scorecard": {
         "score": 88,
         "grade": "A",
@@ -23732,7 +23732,7 @@
       "manufacturer": "Solis",
       "model": "RHI_S6_Hybrid",
       "registers": 1348,
-      "size_bytes": 143499,
+      "size_bytes": 143178,
       "quality_scorecard": {
         "score": 88,
         "grade": "A",
@@ -23747,7 +23747,7 @@
           "register_count": 1348,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
+          "tag_coverage_pct": 99.9,
           "canonical_tag_pct": 3.7,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
@@ -32736,15 +32736,15 @@
       "manufacturer": "AlphaESS",
       "model": "SMILE_T30",
       "registers": 727,
-      "size_bytes": 38419,
+      "size_bytes": 37631,
       "quality_scorecard": {
-        "score": 78,
+        "score": 77,
         "grade": "B",
         "dimensions": {
           "syntax_and_pillars": 40,
           "overlap_hygiene": 15,
           "semantic_tags": 0,
-          "units_and_scaling": 15,
+          "units_and_scaling": 14,
           "verification_and_packing": 8
         },
         "metrics": {
@@ -36075,7 +36075,7 @@
       "manufacturer": "Deye",
       "model": "SUN_Hybrid_1Ph_V118",
       "registers": 108,
-      "size_bytes": 8838,
+      "size_bytes": 8834,
       "quality_scorecard": {
         "score": 89,
         "grade": "A",
@@ -36090,8 +36090,8 @@
           "register_count": 108,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
-          "canonical_tag_pct": 11.1,
+          "tag_coverage_pct": 99.1,
+          "canonical_tag_pct": 10.2,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -36137,7 +36137,7 @@
       "manufacturer": "Deye",
       "model": "SUN_String_V118",
       "registers": 261,
-      "size_bytes": 21851,
+      "size_bytes": 21847,
       "quality_scorecard": {
         "score": 89,
         "grade": "A",
@@ -36152,8 +36152,8 @@
           "register_count": 261,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
-          "canonical_tag_pct": 6.9,
+          "tag_coverage_pct": 99.6,
+          "canonical_tag_pct": 6.5,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -37162,7 +37162,7 @@
       "manufacturer": "FoxESS",
       "model": "Commercial_V1_05",
       "registers": 304,
-      "size_bytes": 24728,
+      "size_bytes": 24647,
       "quality_scorecard": {
         "score": 90,
         "grade": "A",
@@ -37177,8 +37177,8 @@
           "register_count": 304,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
-          "canonical_tag_pct": 15.5,
+          "tag_coverage_pct": 99.3,
+          "canonical_tag_pct": 16.4,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -39339,8 +39339,8 @@
       "prefix": "INV",
       "manufacturer": "GoodWe",
       "model": "MT_SMT_SDT_G2_V1_1",
-      "registers": 139,
-      "size_bytes": 11739,
+      "registers": 142,
+      "size_bytes": 11890,
       "quality_scorecard": {
         "score": 89,
         "grade": "A",
@@ -39352,11 +39352,11 @@
           "verification_and_packing": 8
         },
         "metrics": {
-          "register_count": 139,
+          "register_count": 142,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
-          "canonical_tag_pct": 12.9,
+          "tag_coverage_pct": 97.9,
+          "canonical_tag_pct": 12.7,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -40966,7 +40966,7 @@
       "manufacturer": "Huawei",
       "model": "SUN2000_12_25K_MB0",
       "registers": 302,
-      "size_bytes": 30585,
+      "size_bytes": 29958,
       "quality_scorecard": {
         "score": 89,
         "grade": "A",
@@ -40981,7 +40981,7 @@
           "register_count": 302,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
+          "tag_coverage_pct": 97.0,
           "canonical_tag_pct": 9.9,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
@@ -40997,7 +40997,7 @@
       "manufacturer": "Huawei",
       "model": "SUN2000_8_10KTL_LC0",
       "registers": 309,
-      "size_bytes": 31168,
+      "size_bytes": 30533,
       "quality_scorecard": {
         "score": 89,
         "grade": "A",
@@ -41012,7 +41012,7 @@
           "register_count": 309,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
+          "tag_coverage_pct": 97.1,
           "canonical_tag_pct": 9.7,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
@@ -41090,7 +41090,7 @@
       "manufacturer": "Huawei",
       "model": "SUN2000LC",
       "registers": 268,
-      "size_bytes": 31505,
+      "size_bytes": 31013,
       "quality_scorecard": {
         "score": 89,
         "grade": "A",
@@ -41121,7 +41121,7 @@
       "manufacturer": "Huawei",
       "model": "SUN2000MA_MB0",
       "registers": 262,
-      "size_bytes": 30645,
+      "size_bytes": 30169,
       "quality_scorecard": {
         "score": 89,
         "grade": "A",
@@ -41152,7 +41152,7 @@
       "manufacturer": "Huawei",
       "model": "SUN2000MC",
       "registers": 376,
-      "size_bytes": 38277,
+      "size_bytes": 37192,
       "quality_scorecard": {
         "score": 88,
         "grade": "A",
@@ -41167,7 +41167,7 @@
           "register_count": 376,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
+          "tag_coverage_pct": 97.9,
           "canonical_tag_pct": 0.8,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
@@ -50868,7 +50868,7 @@
       "manufacturer": "SMA",
       "model": "Generic",
       "registers": 860,
-      "size_bytes": 65142,
+      "size_bytes": 65138,
       "quality_scorecard": {
         "score": 80,
         "grade": "B",
@@ -51211,7 +51211,7 @@
       "manufacturer": "SMA",
       "model": "STP_50_41",
       "registers": 568,
-      "size_bytes": 96121,
+      "size_bytes": 96090,
       "quality_scorecard": {
         "score": 89,
         "grade": "A",
@@ -51226,8 +51226,8 @@
           "register_count": 568,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
-          "canonical_tag_pct": 6.9,
+          "tag_coverage_pct": 99.6,
+          "canonical_tag_pct": 6.7,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
           "valid_bitfield_views": 0
@@ -52358,7 +52358,7 @@
       "manufacturer": "Socomec",
       "model": "DIRIS_Digiware_I35DC",
       "registers": 355,
-      "size_bytes": 44579,
+      "size_bytes": 44575,
       "quality_scorecard": {
         "score": 88,
         "grade": "A",
@@ -52373,7 +52373,7 @@
           "register_count": 355,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
+          "tag_coverage_pct": 99.7,
           "canonical_tag_pct": 1.7,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,
@@ -53573,7 +53573,7 @@
       "manufacturer": "SolaX",
       "model": "X1_Hybrid_G4",
       "registers": 680,
-      "size_bytes": 52055,
+      "size_bytes": 51768,
       "quality_scorecard": {
         "score": 88,
         "grade": "A",
@@ -53635,7 +53635,7 @@
       "manufacturer": "SolaX",
       "model": "X3_Hybrid_G4",
       "registers": 757,
-      "size_bytes": 58868,
+      "size_bytes": 58597,
       "quality_scorecard": {
         "score": 88,
         "grade": "A",
@@ -53885,7 +53885,7 @@
       "manufacturer": "Solis",
       "model": "RHI_S6_Hybrid",
       "registers": 1348,
-      "size_bytes": 143499,
+      "size_bytes": 143178,
       "quality_scorecard": {
         "score": 88,
         "grade": "A",
@@ -53900,7 +53900,7 @@
           "register_count": 1348,
           "error_count": 0,
           "overlap_count": 0,
-          "tag_coverage_pct": 100.0,
+          "tag_coverage_pct": 99.9,
           "canonical_tag_pct": 3.7,
           "ini_packing_efficiency_pct": 100.0,
           "loopback_passed": null,

@@ -15,7 +15,7 @@
   "facts": [
     "Python >=3.11, uv.lock, setuptools, pytest with branch coverage floor 75%",
     "CLI, CustomTkinter and FastAPI share DefinitionCompiler, extraction, and core/semantics packages",
-    "969 certified CSV/INI pairs across 166 manufacturers in production/ (222,849 CSV data rows; avg QualityScorecard 82.32, 0 genuine ADDRESS_OVERLAP)",
+    "969 certified CSV/INI pairs across 166 manufacturers in production/ (222,852 CSV data rows; avg QualityScorecard 82.32, 0 genuine ADDRESS_OVERLAP)",
     "24 indexed Gill and IMT profiles use 17 distinct Classic INIs. All 993 equipment profiles have distinct wiring diagrams.",
     "543 SHA-256 archived source documents across 123 manufacturers in sources/MANIFEST.json (plus 37 explicitly classified unlinked legacy vendors = 166/166 vendors accounted for)",
     "289 per-manufacturer README_DOC.md provenance guides (123 in sources/ + 166 in production/)",
@@ -48,6 +48,20 @@
   },
   "next_micro_task": "Execute Phase 4 Stream 4.4+ on feat/v1.0.0: continue remaining vendor + range_consolidator JSON refactors and Phase 5 release readiness.",
   "work_log": [
+    {
+      "done": "Phase 4 Gate 1 & Gate 2 Remediation: Fixed F1 FoxESS layout/validator/data (foxess.json, range_consolidator.json, foxess.py U16+disjoint BITS coexistence, Commercial_V1_05 in 10 canonical ranges + test_foxess_layout_validator.py + test_foxess_p3_h3_pro.py + test_vendor_declarative_parity.py), F2 zero-invention extraction fixes (GoodWe/MT_SMT_SDT_G2_V1_1 restored 558/782/783 + degC, Teltonika I32 signed RSSI/Temperature/DI rows across new profiles), F3 all 53 test_audit_wave2_regressions.py defects & Gate 2 metrology/tagging fixes (GoodWe/SolaX/Solis CJK parens & units, Huawei PDF mid-word dewrapping + freq* tag cleanup, FoxESS/Commercial_V1_05, SMA/STP_50_41, Deye V1.18, AlphaESS/SMILE_T30 solar_bess_maps.py /bit cleanup, SMA/Generic CMD_Q_AC_SET_ABS, Socomec/DIRIS_Digiware_I35DC), and F4 control-plane sync (969/969 regenerate-ini, refresh-catalog 222,852 rows, refresh-wiring --plates 993 PNGs).",
+      "sources": [
+        "DefFileGenerator/vendors/foxess.py",
+        "DefFileGenerator/vendors/data/foxess.json",
+        "DefFileGenerator/vendors/data/range_consolidator.json",
+        "DefFileGenerator/vendors/solar_bess_maps.py",
+        "production/CATALOG.json",
+        "tests/test_foxess_layout_validator.py",
+        "tests/test_foxess_p3_h3_pro.py",
+        "tests/test_audit_wave2_regressions.py"
+      ],
+      "date": "2026-12-25"
+    },
     {
       "done": "Phase 4 Stream 4.3B: Catalog Expansion & Provenance Closure (+105 certified pairs, 864 -> 969 across 166 manufacturers, 222,849 CSV data rows; +79 new SHA-256 archived official sources -> 543 total docs across 123 vendors in sources/MANIFEST.json; 289 README_DOC.md guides; 993 unique wiring PNGs + 6 HD atlas plates; QualityScorecard avg 82.32, min 70, max 98, grades A+:31/A:169/B:759/C:10/D:0/F:0, 0 ADDRESS_OVERLAP, 0 LEGACY_TAG, 0 CMD_* Action=4, 100% VirtualModbusServer loopback verified). Added 54 official SunSpec Alliance standard profiles (101..807), 17 Teltonika router profiles, 7 Huawei SUN2000/LUNA2000 profiles, 6 Advantech ADAM-62xx modules, 3 Deye V1.18 profiles, 2 IME Nemo 96HD/96HDLe, 2 Schneider PM5110/PM53xx, 2 SolaX G4, 2 SMA (STP_125_70, STP_50_41), Bender/iso685, Eastron/SDM630MCT, FoxESS/Commercial_V1_05, GoodWe/MT_SMT_SDT_G2_V1_1, Kstar/KSG_1_60K, SAJ/H2_3_6K_S2, Socomec/DIRIS_Digiware_I35DC, Solis/RHI_S6_Hybrid, Sungrow/SH_Hybrid_V1.1.9, and Wago/750_362.",
       "sources": [
@@ -234,6 +248,6 @@
       }
     ]
   },
-  "commit_hash": "3c2916c3",
-  "updated_at": "2026-12-25T17:50:00+00:00"
+  "commit_hash": "deda40ca",
+  "updated_at": "2026-12-25T19:20:00+00:00"
 }

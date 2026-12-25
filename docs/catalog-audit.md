@@ -4,7 +4,7 @@
 
 ## English
 
-The production catalog contains **222,849 CSV data rows** across **969 definitions** (**1,938 CSV/INI files** across **166 manufacturers**, passing `969 / 969` in `scripts/validate_production.py` and `deffilegen catalog verify` with zero `CMD_*` `Action=4` divergences and **0 genuine unresolved `ADDRESS_OVERLAP` defects**), backed by **543 SHA-256 archived documents** across **123 manufacturers** in `sources/MANIFEST.json` and **289 per-vendor `README_DOC.md` guides** (`123` in `sources/` + `166` in `production/`).
+The production catalog contains **222,852 CSV data rows** across **969 definitions** (**1,938 CSV/INI files** across **166 manufacturers**, passing `969 / 969` in `scripts/validate_production.py` and `deffilegen catalog verify` with zero `CMD_*` `Action=4` divergences and **0 genuine unresolved `ADDRESS_OVERLAP` defects**), backed by **543 SHA-256 archived documents** across **123 manufacturers** in `sources/MANIFEST.json` and **289 per-vendor `README_DOC.md` guides** (`123` in `sources/` + `166` in `production/`).
 
 All **1,938 files** match the SHA-256 values recorded in their range `VERSIONS.json` ledgers, and rebuilding every Classic `.ini` file in memory with the compatibility renderer reproduces identical bytes (`deffilegen catalog regenerate-ini --check`: `969/969 up_to_date, stale=0, errors=0`). Deterministic full-pack builds via `scripts/rebuild_definitions.py` output **993 CSV / 986 INI / 131 lossless `classic-split64/` variants** (`generated_definitions/webdyn-definitions.zip`). The paired catalog regression (`tests/test_paired_catalog_metadata.py`) verifies those properties, including file sizes and row counts in `production/CATALOG.json`.
 
@@ -16,7 +16,7 @@ The additional isolated generation check ran twice for 71 vendor outputs across 
 
 ## Français
 
-Le catalogue de production contient **222 849 lignes de données CSV** réparties sur **969 définitions** (**1 938 fichiers CSV/INI** pour **166 fabricants**, validés `969 / 969` par `scripts/validate_production.py` et `deffilegen catalog verify` avec zéro divergence `CMD_*` `Action=4` et **0 chevauchement `ADDRESS_OVERLAP` réel non résolu**), appuyés par **543 documents archivés SHA-256** sur **123 fabricants** dans `sources/MANIFEST.json` et **289 guides de traçabilité `README_DOC.md` par fabricant** (`123` dans `sources/` + `166` dans `production/`).
+Le catalogue de production contient **222 852 lignes de données CSV** réparties sur **969 définitions** (**1 938 fichiers CSV/INI** pour **166 fabricants**, validés `969 / 969` par `scripts/validate_production.py` et `deffilegen catalog verify` avec zéro divergence `CMD_*` `Action=4` et **0 chevauchement `ADDRESS_OVERLAP` réel non résolu**), appuyés par **543 documents archivés SHA-256** sur **123 fabricants** dans `sources/MANIFEST.json` et **289 guides de traçabilité `README_DOC.md` par fabricant** (`123` dans `sources/` + `166` dans `production/`).
 
 Les empreintes SHA-256 des **1 938 fichiers** correspondent aux historiques `VERSIONS.json` de gamme, et la régénération en mémoire des INI historiques reproduit exactement les octets publiés (`deffilegen catalog regenerate-ini --check` : `969/969` à jour, `0` obsolète, `0` erreur). La reconstruction complète via `scripts/rebuild_definitions.py` produit **993 CSV / 986 INI / 131 variantes sans perte `classic-split64/`** (`generated_definitions/webdyn-definitions.zip`). Le test de cohérence (`tests/test_paired_catalog_metadata.py`) vérifie aussi les tailles et les nombres de lignes de l’index `production/CATALOG.json`.
 
