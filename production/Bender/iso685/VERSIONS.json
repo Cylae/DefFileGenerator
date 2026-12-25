@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "Bender",
+  "range": "iso685",
+  "updated_at": "2026-12-25T17:46:20+00:00",
+  "sources": [
+    {
+      "filename": "Bender_iso685_Modbus_TCP_EN.pdf",
+      "size_bytes": 680344,
+      "sha256": "b9c17a27c369dcc4efbf2ead56c9c6ae904f5ce80d1d9c5064a2fb0c2072369c"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/MET_Bender_iso685_Generic.csv": {
+      "file": "WebdynSunPM/MET_Bender_iso685_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.1",
+      "sha256": "8daa52fda9eb2427ab4b1e02d5952729cc0dd5216a506cd45e3a4fac0cadf6e1",
+      "size_bytes": 13160,
+      "register_count": 173,
+      "updated_at": "2026-12-25T17:46:20+00:00",
+      "sources": [
+        "Bender_iso685_Modbus_TCP_EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "dfe2324c617d08f5391712e4b082592b3ad329dfee5ed0e2197601805eefe488",
+          "size_bytes": 12838,
+          "register_count": 173,
+          "updated_at": "2026-12-25T17:44:28+00:00",
+          "sources": [
+            "Bender_iso685_Modbus_TCP_EN.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "8daa52fda9eb2427ab4b1e02d5952729cc0dd5216a506cd45e3a4fac0cadf6e1",
+          "size_bytes": 13160,
+          "register_count": 173,
+          "updated_at": "2026-12-25T17:46:20+00:00",
+          "sources": [
+            "Bender_iso685_Modbus_TCP_EN.pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/MET_Bender_iso685_Generic.ini": {
+      "file": "WebdynSun/MET_Bender_iso685_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.1",
+      "sha256": "1dc6e840e438e97a27fdd0b9f30c74fc17437cfa422d4186f4e6de2a8476ea71",
+      "size_bytes": 11088,
+      "register_count": 170,
+      "updated_at": "2026-12-25T17:46:20+00:00",
+      "sources": [
+        "Bender_iso685_Modbus_TCP_EN.pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "48816289cf46453f80ada1fad84c942f790e8671c07c319376aac3e011fbd259",
+          "size_bytes": 10895,
+          "register_count": 170,
+          "updated_at": "2026-12-25T17:44:28+00:00",
+          "sources": [
+            "Bender_iso685_Modbus_TCP_EN.pdf"
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "1dc6e840e438e97a27fdd0b9f30c74fc17437cfa422d4186f4e6de2a8476ea71",
+          "size_bytes": 11088,
+          "register_count": 170,
+          "updated_at": "2026-12-25T17:46:20+00:00",
+          "sources": [
+            "Bender_iso685_Modbus_TCP_EN.pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

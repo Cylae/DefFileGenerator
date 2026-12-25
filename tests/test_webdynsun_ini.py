@@ -392,6 +392,7 @@ class TestWebdynSunIni(unittest.TestCase):
         self.assertTrue(fox_root.is_dir())
         expected_ranges = {
             "Battery_HV_ECS_EP_Mira",
+            "Commercial_V1_05",
             "G_MAX",
             "H1_G1_AC1",
             "H1_G2_P1",

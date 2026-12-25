@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "FoxESS",
+  "range": "Commercial_V1_05",
+  "updated_at": "2026-12-25T17:45:23+00:00",
+  "sources": [
+    {
+      "filename": "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf",
+      "size_bytes": 2212603,
+      "sha256": "2b1642aa345db58c00206237d051cd6a4098ba234c1333088b89c16378bd4b59"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_FoxESS_Commercial_V1_05_Generic.csv": {
+      "file": "WebdynSunPM/INV_FoxESS_Commercial_V1_05_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "4c6abd2f0789a54470289cd81242b858d3d025e1f2c60b1f3612d95cb865646b",
+      "size_bytes": 24728,
+      "register_count": 304,
+      "updated_at": "2026-12-25T17:45:23+00:00",
+      "sources": [
+        "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "4c6abd2f0789a54470289cd81242b858d3d025e1f2c60b1f3612d95cb865646b",
+          "size_bytes": 24728,
+          "register_count": 304,
+          "updated_at": "2026-12-25T17:45:23+00:00",
+          "sources": [
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_FoxESS_Commercial_V1_05_Generic.ini": {
+      "file": "WebdynSun/INV_FoxESS_Commercial_V1_05_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "ca23e8c37f953e9289a45aabad967e358e08801d097ebe5de4f2f3eb411529e3",
+      "size_bytes": 18845,
+      "register_count": 304,
+      "updated_at": "2026-12-25T17:45:23+00:00",
+      "sources": [
+        "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "ca23e8c37f953e9289a45aabad967e358e08801d097ebe5de4f2f3eb411529e3",
+          "size_bytes": 18845,
+          "register_count": 304,
+          "updated_at": "2026-12-25T17:45:23+00:00",
+          "sources": [
+            "FoxESS Modbus Protocol--20260701 (V1.05.05.00).pdf"
+          ]
+        }
+      ]
+    }
+  }
+}

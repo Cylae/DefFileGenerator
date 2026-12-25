@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "manufacturer": "SMA",
+  "range": "STP_50_41",
+  "updated_at": "2026-12-25T17:45:28+00:00",
+  "sources": [
+    {
+      "filename": "parameterlist_fr_STP50-41.html",
+      "size_bytes": 498413,
+      "sha256": "5d42a221a5a79f5d8fa1665bb72c987cede6db3df220dc206971c60830e8b8da"
+    }
+  ],
+  "files": {
+    "WebdynSunPM/INV_SMA_STP_50_41_Generic.csv": {
+      "file": "WebdynSunPM/INV_SMA_STP_50_41_Generic.csv",
+      "target": "WebdynSunPM",
+      "version": "1.0.0",
+      "sha256": "f14acb4f282da7b77a158378d11cd252e88d9aa80e2bcdaff87da736a556c2c1",
+      "size_bytes": 96121,
+      "register_count": 568,
+      "updated_at": "2026-12-25T17:45:28+00:00",
+      "sources": [
+        "parameterlist_fr_STP50-41.html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "f14acb4f282da7b77a158378d11cd252e88d9aa80e2bcdaff87da736a556c2c1",
+          "size_bytes": 96121,
+          "register_count": 568,
+          "updated_at": "2026-12-25T17:45:28+00:00",
+          "sources": [
+            "parameterlist_fr_STP50-41.html"
+          ]
+        }
+      ]
+    },
+    "WebdynSun/INV_SMA_STP_50_41_Generic.ini": {
+      "file": "WebdynSun/INV_SMA_STP_50_41_Generic.ini",
+      "target": "WebdynSun",
+      "version": "1.0.0",
+      "sha256": "35b3804ff3cd91c7675e30876fe15e5a32939a879a95ed99b5a705825179ec99",
+      "size_bytes": 67646,
+      "register_count": 556,
+      "updated_at": "2026-12-25T17:45:28+00:00",
+      "sources": [
+        "parameterlist_fr_STP50-41.html"
+      ],
+      "history": [
+        {
+          "version": "1.0.0",
+          "sha256": "35b3804ff3cd91c7675e30876fe15e5a32939a879a95ed99b5a705825179ec99",
+          "size_bytes": 67646,
+          "register_count": 556,
+          "updated_at": "2026-12-25T17:45:28+00:00",
+          "sources": [
+            "parameterlist_fr_STP50-41.html"
+          ]
+        }
+      ]
+    }
+  }
+}
