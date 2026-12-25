@@ -4,7 +4,8 @@ Windows 11 Native Desktop Application for WebdynSunPM DefFileGenerator.
 
 Provides a fast, robust, and modern graphical user interface designed
 specifically for Windows 11 with dark/light theme support, high-DPI scaling,
-multi-threaded non-blocking extraction, live register preview, full definition
+multi-threaded non-blocking DefinitionCompiler execution, live QualityScorecard
+telemetry, Production Catalog Browser, Wiring Diagram Preview, full definition
 validation, template generation, and real-time logging.
 """
 
@@ -27,12 +28,9 @@ from typing import Any
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from DefFileGenerator._version import __version__
-from DefFileGenerator.def_gen import (
-    ValidationReport,
-)
-from DefFileGenerator.def_gen import (
-    run_generator as run_generator,
-)
+from DefFileGenerator.core.compiler import CompileResult, QualityScorecard
+from DefFileGenerator.def_gen import ValidationReport
+from DefFileGenerator.def_gen import run_generator as run_generator
 
 # Optional CustomTkinter import
 HAS_CUSTOMTKINTER = False
@@ -64,6 +62,9 @@ from DefFileGenerator.gui_parts import (  # noqa: E402
     EQUIPMENT_TEMPLATES as EQUIPMENT_TEMPLATES,
 )
 from DefFileGenerator.gui_parts import (  # noqa: E402
+    CatalogBrowserTabMixin as CatalogBrowserTabMixin,
+)
+from DefFileGenerator.gui_parts import (  # noqa: E402
     ConvertTabMixin as ConvertTabMixin,
 )
 from DefFileGenerator.gui_parts import (  # noqa: E402
@@ -76,6 +77,9 @@ from DefFileGenerator.gui_parts import (  # noqa: E402
     ValidatorTabMixin as ValidatorTabMixin,
 )
 from DefFileGenerator.gui_parts import (  # noqa: E402
+    WiringPreviewDialog as WiringPreviewDialog,
+)
+from DefFileGenerator.gui_parts import (  # noqa: E402
     _has_meta_token as _has_meta_token,
 )
 from DefFileGenerator.gui_parts import (  # noqa: E402
@@ -84,23 +88,37 @@ from DefFileGenerator.gui_parts import (  # noqa: E402
 from DefFileGenerator.gui_parts import (  # noqa: E402
     infer_metadata_from_path as infer_metadata_from_path,
 )
+from DefFileGenerator.gui_parts import (  # noqa: E402
+    is_customtkinter_enabled as is_customtkinter_enabled,
+)
 
 
-class DefFileGenApp(ConvertTabMixin, ValidatorTabMixin, TemplatesLogsMixin):
+class DefFileGenApp(
+    ConvertTabMixin,
+    ValidatorTabMixin,
+    CatalogBrowserTabMixin,
+    TemplatesLogsMixin,
+):
     """Main Desktop Application Window designed for Windows 11."""
 
     _closing: bool = False
     _log_after_id: str | None = None
+    _catalog_after_id: str | None = None
     _last_inspected_path: str | None = None
     _sheet_inspect_token: int = 0
     _validation_token: int = 0
+    _compile_token: int = 0
+    _catalog_token: int = 0
+    _catalog_inspect_token: int = 0
+    _wiring_token: int = 0
     _is_validating: bool = False
+    _is_catalog_loading: bool = False
 
     def __init__(self, root: tk.Tk | ctk.CTk):
         self.root = root
         self.root.title("WebdynSunPM DefFileGenerator — Windows 11")
-        self.root.geometry("1100x800")
-        self.root.minsize(940, 680)
+        self.root.geometry("1160x860")
+        self.root.minsize(960, 700)
 
         # Bounded logging & UI-thread dispatch queues to prevent UI freeze / Tcl cross-thread crashes
         self.log_queue: queue.Queue[tuple[str, str]] = queue.Queue(maxsize=2000)
@@ -117,15 +135,25 @@ class DefFileGenApp(ConvertTabMixin, ValidatorTabMixin, TemplatesLogsMixin):
         self.current_preview_rows: list[dict[str, Any]] = []
         self.excel_sheet_names: list[str] = []
         self.last_generated_file: str | None = None
+        self.last_generated_ini: str | None = None
+        self.last_compile_result: CompileResult | None = None
+        self.last_scorecard: QualityScorecard | None = None
         self.last_validation_report: ValidationReport | None = None
         self.is_processing = False
         self._use_ctk: bool = bool(HAS_CUSTOMTKINTER and ctk is not None)
         self._closing = False
-        self._log_after_id: str | None = None
-        self._last_inspected_path: str | None = None
-        self._sheet_inspect_token: int = 0
-        self._validation_token: int = 0
-        self._is_validating: bool = False
+        self._log_after_id = None
+        self._catalog_after_id = None
+        self._last_inspected_path = None
+        self._sheet_inspect_token = 0
+        self._validation_token = 0
+        self._compile_token = 0
+        self._catalog_token = 0
+        self._catalog_inspect_token = 0
+        self._wiring_token = 0
+        self._is_validating = False
+        self._is_catalog_loading = False
+        self._catalog_roots: list[Any] | None = None
 
         self._configure_styles()
         self._build_ui()
@@ -133,16 +161,25 @@ class DefFileGenApp(ConvertTabMixin, ValidatorTabMixin, TemplatesLogsMixin):
             with contextlib.suppress(Exception):
                 self.root.protocol("WM_DELETE_WINDOW", self._on_close)
         self._start_log_consumer()
+        if hasattr(self.root, "after"):
+            with contextlib.suppress(RuntimeError, tk.TclError):
+                self._catalog_after_id = self.root.after(150, self._start_catalog_search_thread)
 
     def _on_close(self) -> None:
         """Detaches logger, cancels pending callbacks, and closes the Tk window cleanly."""
         self._closing = True
         self._sheet_inspect_token += 1
         self._validation_token += 1
-        if self._log_after_id is not None and hasattr(self.root, "after_cancel"):
-            with contextlib.suppress(Exception):
-                self.root.after_cancel(self._log_after_id)
-            self._log_after_id = None
+        self._compile_token += 1
+        self._catalog_token += 1
+        self._catalog_inspect_token += 1
+        self._wiring_token += 1
+        for after_attr in ("_log_after_id", "_catalog_after_id"):
+            after_id = getattr(self, after_attr, None)
+            if after_id is not None and hasattr(self.root, "after_cancel"):
+                with contextlib.suppress(Exception):
+                    self.root.after_cancel(after_id)
+                setattr(self, after_attr, None)
         with contextlib.suppress(Exception):
             logging.getLogger().removeHandler(self.log_handler)
         with contextlib.suppress(Exception):
@@ -155,14 +192,12 @@ class DefFileGenApp(ConvertTabMixin, ValidatorTabMixin, TemplatesLogsMixin):
             ctk.set_default_color_theme("blue")
 
         style = ttk.Style()
-        # Use native 'vista' or 'clam' for crisp rendering on Windows
         available = style.theme_names()
         if "vista" in available:
             style.theme_use("vista")
         elif "clam" in available:
             style.theme_use("clam")
 
-        # Typography configuration (Segoe UI Variable is native to Windows 11)
         font_main = ("Segoe UI Variable Display", 10)
         font_head = ("Segoe UI Variable Display", 10, "bold")
 
@@ -172,7 +207,6 @@ class DefFileGenApp(ConvertTabMixin, ValidatorTabMixin, TemplatesLogsMixin):
     def _build_ui(self) -> None:
         """Constructs the application layout."""
         use_ctk = self._use_ctk
-        # Top Header Bar
         self.header_frame = (
             ctk.CTkFrame(self.root, height=54, corner_radius=0)
             if use_ctk
@@ -181,7 +215,7 @@ class DefFileGenApp(ConvertTabMixin, ValidatorTabMixin, TemplatesLogsMixin):
         self.header_frame.pack(side="top", fill="x")
 
         title_text = "⚡ WebdynSunPM DefFileGenerator"
-        subtitle_text = "Windows 11 Edition · Modbus to Webdyn Definition Generator"
+        subtitle_text = "Windows 11 Edition · DefinitionCompiler & Catalog Studio"
         if use_ctk:
             self.title_label = ctk.CTkLabel(
                 self.header_frame,
@@ -208,12 +242,12 @@ class DefFileGenApp(ConvertTabMixin, ValidatorTabMixin, TemplatesLogsMixin):
             )
             self.title_label.pack(side="left", padx=20, pady=14)
 
-        # Tab Navigation View
         if use_ctk:
             self.tabs = ctk.CTkTabview(self.root, corner_radius=10)
             self.tabs.pack(fill="both", expand=True, padx=16, pady=(8, 16))
             self.tab_convert = self.tabs.add("⚡ Conversion & Generation")
             self.tab_validator = self.tabs.add("🛡️ Definition Validator")
+            self.tab_catalog = self.tabs.add("📚 Production Catalog")
             self.tab_templates = self.tabs.add("📋 Equipment Templates")
             self.tab_logs = self.tabs.add("📜 Console & Logs")
         else:
@@ -221,15 +255,18 @@ class DefFileGenApp(ConvertTabMixin, ValidatorTabMixin, TemplatesLogsMixin):
             self.tabs.pack(fill="both", expand=True, padx=10, pady=10)
             self.tab_convert = ttk.Frame(self.tabs)
             self.tab_validator = ttk.Frame(self.tabs)
+            self.tab_catalog = ttk.Frame(self.tabs)
             self.tab_templates = ttk.Frame(self.tabs)
             self.tab_logs = ttk.Frame(self.tabs)
             self.tabs.add(self.tab_convert, text="Conversion & Generation")
             self.tabs.add(self.tab_validator, text="Validator")
+            self.tabs.add(self.tab_catalog, text="Catalog")
             self.tabs.add(self.tab_templates, text="Templates")
             self.tabs.add(self.tab_logs, text="Logs")
 
         self._build_convert_tab()
         self._build_validator_tab()
+        self._build_catalog_tab()
         self._build_templates_tab()
         self._build_logs_tab()
 
@@ -265,7 +302,6 @@ def main() -> None:
     # Enable Windows High-DPI awareness before creating UI instances
     if sys.platform == "win32":
         with contextlib.suppress(Exception):
-            # Per-monitor DPI awareness v2 (Windows 10 Creators Update and Windows 11)
             ctypes.windll.shcore.SetProcessDpiAwareness(2)
         with contextlib.suppress(Exception):
             ctypes.windll.user32.SetProcessDPIAware()
