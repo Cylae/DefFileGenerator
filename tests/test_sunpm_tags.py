@@ -437,6 +437,248 @@ class TestSunPMTags(unittest.TestCase):
             assert cp_rows[2][6] == ""
             assert cp_rows[3][6] == "P_AC"
 
+    def test_explainable_tag_attribution_and_seams(self) -> None:
+        """Verify TagAttribution bounds, as_tuple, and rules/knowledge_miner seams."""
+        import math
+
+        import pytest
+
+        from DefFileGenerator import knowledge_miner as km
+        from DefFileGenerator.semantics import (
+            TagAttribution,
+            infer_sunpm_tag_explained,
+        )
+        from DefFileGenerator.semantics import rules as sem_rules
+
+        attr = km.infer_sunpm_tag_explained("Total Active Power", equipment_type="Inverter")
+        assert isinstance(attr, TagAttribution)
+        assert attr.tag == "P_AC"
+        assert math.isfinite(attr.confidence) and 0.0 < attr.confidence <= 1.0
+        assert attr.evidence
+        assert attr.source_rule.startswith("pack:") or attr.source_rule.startswith(
+            "knowledge_base:"
+        )
+        assert attr.as_tuple() == (attr.tag, attr.confidence, attr.evidence)
+
+        untagged = infer_sunpm_tag_explained("Totally Unknown Vendor Metric 999")
+        assert untagged.tag == ""
+        assert untagged.confidence == 0.0
+        assert untagged.as_tuple()[0] == ""
+
+        with pytest.raises(ValueError):
+            TagAttribution(tag="P_AC", confidence=float("nan"), evidence="bad", source_rule="test")
+
+        # Verify monkeypatch seam on get_active_knowledge_fn
+        custom_kb = km.DatasetKnowledge()
+        custom_kb.record_variable("Custom Seam Metric", "P_AC")
+        seam_attr = sem_rules.infer_sunpm_tag_explained(
+            "Custom Seam Metric",
+            get_active_knowledge_fn=lambda: custom_kb,
+        )
+        assert seam_attr.tag == "P_AC"
+        assert seam_attr.source_rule == "knowledge_base:dataset_knowledge"
+
+    def test_metrology_physics_rejection_and_auditor(self) -> None:
+        """Verify strict metrological physics gates reject unit/type/FC/action/PF mismatches."""
+        from DefFileGenerator.knowledge_miner import (
+            audit_definition_file,
+            infer_sunpm_tag_explained,
+            validate_tag_metrology,
+        )
+
+        # Energy vs instantaneous power & vice versa
+        assert infer_sunpm_tag_explained("Total Energy", unit="kW").tag == ""
+        assert infer_sunpm_tag_explained("Active Power", unit="kWh").tag == ""
+        assert infer_sunpm_tag_explained("Reactive Power", unit="kWh").tag == ""
+        assert infer_sunpm_tag_explained("Apparent Power", unit="MWh").tag == ""
+        assert infer_sunpm_tag_explained("DC Power", unit="Wh").tag == ""
+
+        # FREQ / U_AC / I_AC unit mismatches
+        assert infer_sunpm_tag_explained("Grid Frequency", unit="V").tag == ""
+        assert infer_sunpm_tag_explained("Grid Frequency", unit="W").tag == ""
+        assert infer_sunpm_tag_explained("Phase A Voltage", unit="A").tag == ""
+        assert infer_sunpm_tag_explained("Phase A Current", unit="V").tag == ""
+
+        # CMD_* on read-only FCs or Action=4
+        assert infer_sunpm_tag_explained("Start Inverter", fc="2").tag == ""
+        assert infer_sunpm_tag_explained("Start Inverter", fc="4").tag == ""
+        assert infer_sunpm_tag_explained("Start Inverter", fc="3", action="4").tag == ""
+        assert infer_sunpm_tag_explained("Start Inverter", fc="3", action="1").tag == "CMD_ON"
+
+        # PF on excitation/mode enum or dimensional unit
+        assert infer_sunpm_tag_explained("CosPhi Excitation Type").tag == ""
+        assert infer_sunpm_tag_explained("Power Factor", unit="V").tag == ""
+        assert infer_sunpm_tag_explained("Power Factor", unit="enum").tag == ""
+
+        # Scalar physical tags on non-numeric types
+        for non_num in ("STRING", "STR16", "RAW", "IP", "MAC"):
+            assert infer_sunpm_tag_explained("Total Active Power", dtype=non_num).tag == ""
+            assert infer_sunpm_tag_explained("Grid Frequency", dtype=non_num).tag == ""
+        # Text identity tags ARE valid on STRING / STR16
+        assert infer_sunpm_tag_explained("Serial Number", dtype="STRING").tag == "SERIAL"
+        assert infer_sunpm_tag_explained("Device Model", dtype="STR16").tag == "MODEL"
+
+        # Direct metrology validation check
+        assert validate_tag_metrology("E_TOT", unit="W", dtype="U32").code == "INCOHERENT_UNIT"
+        assert validate_tag_metrology("P_AC", dtype="RAW").code == "INCOHERENT_TYPE"
+        assert validate_tag_metrology("CMD_OFF", fc="4", action="1").code == "INCOHERENT_ACTION"
+
+        # Auditor flags non-numeric physical tag & FC=4 command
+        with tempfile.TemporaryDirectory() as tmpdir:
+            csv_path = Path(tmpdir) / "INV_Test_Metrology.csv"
+            rows = [
+                ["Modbus", "Inverter", "Test", "Metrology", "", "", "", "", "", "", ""],
+                ["1", "4", "100", "STRING", "", "Device Power", "P_AC", "1", "0", "W", "4"],
+                ["2", "4", "110", "U16", "", "Remote Start", "CMD_ON", "1", "0", "", "1"],
+            ]
+            with open(csv_path, "w", newline="", encoding="utf-8") as f:
+                csv.writer(f, delimiter=";").writerows(rows)
+            rep = audit_definition_file(csv_path, strict_actions=True)
+            codes = [i.code for i in rep.issues]
+            assert "INCOHERENT_TYPE" in codes
+            assert "INCOHERENT_ACTION" in codes
+            assert not rep.is_valid
+
+    def test_multilingual_and_new_domain_packs(self) -> None:
+        """Verify ES/IT/DE/FR/CN-EN normalization and EVSE/HVAC/Drives packs."""
+        from DefFileGenerator.knowledge_miner import clean_variable_key
+
+        # NFKD combining-mark stripping before ASCII filtering
+        assert clean_variable_key("Tensión de Red") == "tension de red"
+        assert clean_variable_key("Außen Temperatur") == "aussen temperatur"
+
+        multilingual_cases = [
+            ("Potencia activa trifásica", "Inverter", "P_AC"),
+            ("Frecuencia de red", "Meter", "FREQ"),
+            ("Tensión fase 1", "Meter", "U_AC_1"),
+            ("Energía diaria", "Inverter", "E_DAY"),
+            ("Potenza attiva totale", "Inverter", "P_AC"),
+            ("Frequenza di rete", "Meter", "FREQ"),
+            ("Tensione fase 2", "Meter", "U_AC_2"),
+            ("Stato di carica batteria", "Battery", "SOC"),
+            ("逆变器有功功率", "Inverter", "P_AC"),
+            ("电网频率", "Meter", "FREQ"),
+            ("电池剩余电量", "Battery", "SOC"),
+            ("Charging State", "Other", "STATE"),
+            ("EVSE Error Code", "Other", "FAULT_CODE"),
+            ("Set Charging Current Limit", "Other", ""),
+            ("Outdoor temperature", "Other", "TEMP_AMB"),
+            ("Supply temperature", "Other", ""),
+            ("DC Link Voltage", "Other", "U_DC"),
+            ("Heatsink Temp", "Other", "TEMP_INT"),
+            ("AO value channel 0", "Other", ""),
+        ]
+        for label, eq, expected in multilingual_cases:
+            with self.subTest(label=label):
+                assert (
+                    infer_sunpm_tag(label, equipment_type=eq, use_learned_dataset=False) == expected
+                )
+
+    def test_challenger_veto_metrology_units_precedence_and_boundary_inputs(self) -> None:
+        """Regression tests for real catalog unit variants, rule precedence, and None/bool guards."""
+        from DefFileGenerator.knowledge_miner import (
+            infer_sunpm_tag_explained,
+            validate_tag_metrology,
+        )
+
+        # 1. Real production/ unit variants must pass validate_tag_metrology
+        valid_unit_variants = [
+            ("TEMP_CELL", "ºC"),
+            ("TEMP_CELL", "Degr. Celcius"),
+            ("TEMP_INT", "Degr.celsius"),
+            ("TEMP_INT", "Deg.celsius"),
+            ("TEMP_INT", "Deg. Celsius"),
+            ("TEMP_INT", "Celcius"),
+            ("TEMP_INT", "0.1 deg cel"),
+            ("TEMP_AMB", "°C / °F"),
+            ("PF", "p.u"),
+            ("PF_3", "Cos"),
+            ("PF_1", "1/100 signed"),
+            ("PF_2", "4Q_FP_PF"),
+            ("PF", "u"),
+            ("I_DC", "Irms"),
+            ("FREQ", "Hz/10"),
+            ("I_DC", "µA"),
+            ("I_DC", "μA"),
+        ]
+        for tag, unit in valid_unit_variants:
+            with self.subTest(tag=tag, unit=unit):
+                res = validate_tag_metrology(tag, unit=unit, dtype="U16", fc="4")
+                assert res.is_valid, f"Expected {tag!r} with unit={unit!r} to be valid: {res}"
+
+        # 2. Rule-pack precedence & substring collision regressions
+        for use_kb in (False, True):
+            assert (
+                infer_sunpm_tag_explained(
+                    "Active Power Limitation Absolute",
+                    unit="W",
+                    fc="3",
+                    action="1",
+                    use_learned_dataset=use_kb,
+                ).tag
+                == "CMD_P_AC_SET_ABS"
+            )
+            assert (
+                infer_sunpm_tag_explained(
+                    "Active power limit",
+                    unit="kW",
+                    fc="3",
+                    action="1",
+                    use_learned_dataset=use_kb,
+                ).tag
+                == "CMD_P_AC_SET_ABS"
+            )
+            assert (
+                infer_sunpm_tag_explained(
+                    "LiquidCooling1 Ambient Temperature",
+                    unit="°C",
+                    use_learned_dataset=use_kb,
+                ).tag
+                == "TEMP_AMB"
+            )
+            assert (
+                infer_sunpm_tag_explained(
+                    "Grid Voltage Frequency",
+                    unit="Hz",
+                    use_learned_dataset=use_kb,
+                ).tag
+                == "FREQ"
+            )
+
+        # 3. Boundary gatekeeping: None kwargs & bool fc/action rejection
+        res_none = validate_tag_metrology(
+            None, unit=None, dtype=None, fc=None, action=None, name=None
+        )
+        assert res_none.is_valid
+        attr_none = infer_sunpm_tag_explained(
+            None,
+            existing_tag=None,
+            equipment_type=None,
+            unit=None,
+            dtype=None,
+            fc=None,
+            action=None,
+        )
+        assert attr_none.tag == ""
+        assert attr_none.confidence == 0.0
+
+        for bool_val in (True, False):
+            res_bool_fc = validate_tag_metrology("CMD_ON", fc=bool_val)
+            assert not res_bool_fc.is_valid
+            assert res_bool_fc.code == "INCOHERENT_ACTION"
+
+            res_bool_act = validate_tag_metrology("P_AC", action=bool_val)
+            assert not res_bool_act.is_valid
+            assert res_bool_act.code == "INCOHERENT_ACTION"
+
+            attr_bool_fc = infer_sunpm_tag_explained("Start Inverter", fc=bool_val)
+            assert attr_bool_fc.tag == ""
+            assert attr_bool_fc.confidence == 0.0
+
+            attr_bool_act = infer_sunpm_tag_explained("Total Active Power", action=bool_val)
+            assert attr_bool_act.tag == ""
+            assert attr_bool_act.confidence == 0.0
+
 
 if __name__ == "__main__":
     unittest.main()

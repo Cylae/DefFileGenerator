@@ -30,12 +30,19 @@ from DefFileGenerator.semantics.auditor import (
 from DefFileGenerator.semantics.auditor import (
     enrich_definition_rows as _sem_enrich_definition_rows,
 )
+from DefFileGenerator.semantics.metrology import (
+    MetrologyValidationResult,
+    validate_tag_metrology,
+)
 from DefFileGenerator.semantics.rules import (
     infer_action_code,
     parse_function_code_from_text,
 )
 from DefFileGenerator.semantics.rules import (
     infer_sunpm_tag as _sem_infer_sunpm_tag,
+)
+from DefFileGenerator.semantics.rules import (
+    infer_sunpm_tag_explained as _sem_infer_sunpm_tag_explained,
 )
 from DefFileGenerator.semantics.tags import (
     DEFAULT_DATASET_PATH,
@@ -44,10 +51,12 @@ from DefFileGenerator.semantics.tags import (
     SUNPM_LEGACY_TO_CANONICAL,
     TAG_MATCHERS,
     DatasetKnowledge,
+    TagAttribution,
     clean_variable_key,
     infer_webdyn_tag,
     is_canonical_sunpm_tag,
     load_dataset_knowledge,
+    normalize_multilingual_text,
     normalize_tag_to_sunpm,
 )
 from DefFileGenerator.semantics.trainer import (
@@ -96,13 +105,46 @@ def get_active_knowledge() -> DatasetKnowledge:
         return ACTIVE_KNOWLEDGE
 
 
-def infer_sunpm_tag(
-    variable_name: str,
-    existing_tag: str = "",
-    equipment_type: str = "Inverter",
+def infer_sunpm_tag_explained(
+    variable_name: str | None,
+    existing_tag: str | None = "",
+    equipment_type: str | None = "Inverter",
     normalize_existing: bool = True,
     use_learned_dataset: bool = True,
     knowledge: DatasetKnowledge | None = None,
+    *,
+    unit: str | None = "",
+    dtype: str | None = "",
+    fc: str | int | None = "",
+    action: str | int | None = "",
+) -> TagAttribution:
+    return _sem_infer_sunpm_tag_explained(
+        variable_name=variable_name,
+        existing_tag=existing_tag,
+        equipment_type=equipment_type,
+        normalize_existing=normalize_existing,
+        use_learned_dataset=use_learned_dataset,
+        knowledge=knowledge,
+        unit=unit,
+        dtype=dtype,
+        fc=fc,
+        action=action,
+        get_active_knowledge_fn=get_active_knowledge,
+    )
+
+
+def infer_sunpm_tag(
+    variable_name: str | None,
+    existing_tag: str | None = "",
+    equipment_type: str | None = "Inverter",
+    normalize_existing: bool = True,
+    use_learned_dataset: bool = True,
+    knowledge: DatasetKnowledge | None = None,
+    *,
+    unit: str | None = "",
+    dtype: str | None = "",
+    fc: str | int | None = "",
+    action: str | int | None = "",
 ) -> str:
     return _sem_infer_sunpm_tag(
         variable_name=variable_name,
@@ -111,6 +153,10 @@ def infer_sunpm_tag(
         normalize_existing=normalize_existing,
         use_learned_dataset=use_learned_dataset,
         knowledge=knowledge,
+        unit=unit,
+        dtype=dtype,
+        fc=fc,
+        action=action,
         get_active_knowledge_fn=get_active_knowledge,
     )
 
@@ -200,9 +246,11 @@ __all__ = [
     "DatasetKnowledge",
     "DefinitionAuditIssue",
     "DefinitionAuditReport",
+    "MetrologyValidationResult",
     "SUNPM_CANONICAL_TAGS",
     "SUNPM_LEGACY_TO_CANONICAL",
     "TAG_MATCHERS",
+    "TagAttribution",
     "audit_definition_file",
     "audit_definitions_directory",
     "auto_fix_definition_file",
@@ -212,10 +260,13 @@ __all__ = [
     "get_active_knowledge",
     "infer_action_code",
     "infer_sunpm_tag",
+    "infer_sunpm_tag_explained",
     "infer_webdyn_tag",
     "is_canonical_sunpm_tag",
     "load_dataset_knowledge",
+    "normalize_multilingual_text",
     "normalize_tag_to_sunpm",
     "parse_function_code_from_text",
     "train_knowledge_from_definitions",
+    "validate_tag_metrology",
 ]
