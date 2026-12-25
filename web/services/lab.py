@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import csv
 import io
+import math
 import os
 import tempfile
 import threading
@@ -152,8 +153,20 @@ def run_virtual_lab_simulation(
             raise HTTPException(
                 status_code=400, detail=f"Unsupported fault mode: {raw_mode!r}"
             ) from exc
-        delay_s = float(fault_spec.get("delay_s", 0.1))
-        if delay_s < 0.0 or delay_s > _MAX_LAB_DELAY_S:
+        raw_delay = fault_spec.get("delay_s", 0.1)
+        if isinstance(raw_delay, bool):
+            raise HTTPException(
+                status_code=400,
+                detail=f"delay_s must be a finite number between 0.0 and {_MAX_LAB_DELAY_S}.",
+            )
+        try:
+            delay_s = float(raw_delay)
+        except (TypeError, ValueError) as exc:
+            raise HTTPException(
+                status_code=400,
+                detail=f"delay_s must be a finite number between 0.0 and {_MAX_LAB_DELAY_S}.",
+            ) from exc
+        if not math.isfinite(delay_s) or delay_s < 0.0 or delay_s > _MAX_LAB_DELAY_S:
             raise HTTPException(
                 status_code=400,
                 detail=f"delay_s must be between 0.0 and {_MAX_LAB_DELAY_S}.",

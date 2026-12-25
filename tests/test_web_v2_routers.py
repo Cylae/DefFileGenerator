@@ -547,3 +547,222 @@ def test_quality_cache_bounded_lru_and_deleted_path_pruning(
         assert _cache_key(paths_a[0]) not in lab_service._QUALITY_CACHE
     finally:
         lab_service.clear_quality_cache()
+
+
+def test_convert_parity_with_definition_compiler_and_unrepresentable_swap_rejection(
+    tmp_path: Path,
+) -> None:
+    """POST /api/convert matches DefinitionCompiler output/scorecard and rejects unrepresentable Classic swaps."""
+    from DefFileGenerator.core.compiler import CompileOptions, DefinitionCompiler
+
+    raw_csv = (
+        "Address,Name,Type,Unit,Factor,Access\n"
+        "40001,Active Power,U32,W,1,R\n"
+        "40003,Grid Voltage,U16,V,0.1,R\n"
+        "40005,Grid Frequency,U16,Hz,0.01,R\n"
+    )
+    src_path = tmp_path / "parity.csv"
+    src_path.write_text(raw_csv, encoding="utf-8")
+
+    compiled = DefinitionCompiler().compile_file(
+        src_path,
+        CompileOptions(
+            manufacturer="ParityMfg",
+            model="ParityMod",
+            protocol="Modbus",
+            category="Inverter",
+            address_convention="modicon5",
+            byte_order="CDAB",
+            sort_registers=True,
+            canonicalize_units=True,
+            emit_classic_ini=True,
+        ),
+    )
+
+    resp = client.post(
+        "/api/convert",
+        files={"file": ("parity.csv", io.BytesIO(raw_csv.encode("utf-8")), "text/csv")},
+        data={
+            "manufacturer": "ParityMfg",
+            "model": "ParityMod",
+            "protocol": "Modbus",
+            "category": "Inverter",
+            "address_convention": "modicon5",
+            "byte_order": "CDAB",
+            "sort_registers": "true",
+            "canonicalize_units": "true",
+            "emit_classic_ini": "true",
+            "sunspec_mode": "off",
+        },
+    )
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert "Grid Voltage;U_AC_L1L2;" in body["csv_content"]
+    assert body["csv_content"] == compiled.csv_content
+    assert body["ini_content"] == compiled.ini_content
+    assert body["scorecard"] == compiled.scorecard.to_dict()
+    assert body["scorecard"]["score"] == 97
+    assert body["scorecard"]["grade"] == "A+"
+    assert body["scorecard"]["metrics"]["canonical_tag_pct"] == 100.0
+
+    # Non-native 16/32-bit swaps (e.g. BADC -> U32_B) must be rejected when emit_classic_ini=true
+    bad_resp = client.post(
+        "/api/convert",
+        files={"file": ("parity.csv", io.BytesIO(raw_csv.encode("utf-8")), "text/csv")},
+        data={
+            "manufacturer": "ParityMfg",
+            "model": "ParityMod",
+            "protocol": "Modbus",
+            "category": "Inverter",
+            "address_convention": "modicon5",
+            "byte_order": "BADC",
+            "emit_classic_ini": "true",
+            "sunspec_mode": "off",
+        },
+    )
+    assert bad_resp.status_code == 400
+    assert "byte swaps" in bad_resp.json()["detail"].lower()
+
+
+def test_parse_ini_packing_breakdown_var_type_9_and_large_request_totals() -> None:
+    """parse_ini_packing_breakdown handles varType=9 widths and aggregates totals across >250 requests."""
+    from DefFileGenerator.webdynsun_ini import analyze_webdynsun_ini
+    from web.services.documents import parse_ini_packing_breakdown
+
+    # Synthetic INI with 260 requests including multi-word varType=9 string and write request
+    req_lines = []
+    var_lines = []
+    for idx in range(1, 261):
+        start_addr = idx * 10
+        if idx == 1:
+            req_lines.append(f"{idx};Req{idx};3;0;{start_addr};8;1;2;;")
+            var_lines.append(f"{idx};{idx};Serial;9;2;1;;;1;0;;4")
+        elif idx == 2:
+            req_lines.append(f"{idx};Req{idx};3;6;{start_addr};1;1;1;;")
+            var_lines.append(f"{idx};{idx};Cmd;3;2;1;;;1;0;;1")
+        else:
+            req_lines.append(f"{idx};Req{idx};3;0;{start_addr};1;1;2;;")
+            var_lines.append(f"{idx};{idx};Sig{idx};3;2;1;;;1;0;;4")
+
+    synth_ini = (
+        "Modbus_RequestsTables={\n"
+        + "\n".join(req_lines)
+        + "\n}\nModbus_VariablesTables={\n"
+        + "\n".join(var_lines)
+        + "\n}\n"
+    )
+    expected = analyze_webdynsun_ini(synth_ini)
+    breakdown = parse_ini_packing_breakdown(synth_ini)
+
+    assert breakdown["request_count"] == 260
+    assert len(breakdown["blocks"]) == 250
+    assert breakdown["read_requests"] == expected["read_requests"] == 259
+    assert breakdown["write_requests"] == expected["write_requests"] == 1
+    assert breakdown["variable_count"] == expected["variable_count"] == 260
+    assert breakdown["total_words_polled"] == expected["total_words_polled"] == 267
+    assert breakdown["used_words"] == expected["used_words"] == 267
+    assert breakdown["gap_words"] == 0
+    assert breakdown["packing_efficiency_pct"] == expected["packing_efficiency_pct"] == 100.0
+    assert breakdown["blocks"][0]["used_words"] == 8
+    assert breakdown["blocks"][0]["variables"][0]["reg_count"] == 8
+
+    # Production INI parity checks (varType=9 & >250 requests)
+    repo_root = Path(__file__).resolve().parents[1]
+    for rel in (
+        "production/ABB/B21_B23_B24/WebdynSun/MET_ABB_B21_B23_B24_Generic.ini",
+        "production/ABB/LM1_SunSpec/WebdynSun/INV_ABB_LM1_SunSpec_Generic.ini",
+    ):
+        ini_text = (repo_root / rel).read_text(encoding="utf-8-sig")
+        ana = analyze_webdynsun_ini(ini_text)
+        brk = parse_ini_packing_breakdown(ini_text)
+        assert brk["request_count"] == ana["request_count"]
+        assert brk["variable_count"] == ana["variable_count"]
+        assert brk["total_words_polled"] == ana["total_words_polled"]
+        assert brk["used_words"] == ana["used_words"]
+        assert brk["packing_efficiency_pct"] == ana["packing_efficiency_pct"]
+
+
+def test_inspector_and_catalog_quality_parity_with_companion_ini(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """/inspect uses companion .ini on disk (matching /catalog/quality) and falls back to CSV packing when absent."""
+    from DefFileGenerator.project_layout import ProjectLayout
+
+    ins_resp = client.get(
+        "/api/library/MET_ABB_B21_B23_B24_Generic.csv/inspect",
+        params={
+            "source": "production",
+            "relative_path": "ABB/B21_B23_B24/WebdynSunPM/MET_ABB_B21_B23_B24_Generic.csv",
+        },
+    )
+    assert ins_resp.status_code == 200, ins_resp.text
+    ins_data = ins_resp.json()
+
+    qual_resp = client.get("/api/catalog/quality", params={"source": "production"})
+    assert qual_resp.status_code == 200, qual_resp.text
+    q_abb = next(
+        entry
+        for entry in qual_resp.json()["entries"]
+        if entry["filename"] == "MET_ABB_B21_B23_B24_Generic.csv"
+    )
+    assert ins_data["scorecard"]["score"] == q_abb["score"]
+    assert ins_data["scorecard"]["grade"] == q_abb["grade"]
+    assert ins_data["scorecard"]["dimensions"] == q_abb["dimensions"]
+    assert (
+        ins_data["scorecard"]["metrics"]["ini_packing_efficiency_pct"]
+        == q_abb["ini_packing_efficiency_pct"]
+        == 100.0
+    )
+    assert ins_data["packing_breakdown"]["used_words"] == 155
+    assert ins_data["packing_breakdown"]["packing_efficiency_pct"] == 100.0
+
+    # Fallback to CSV packing when no companion .ini exists on disk
+    solo_dir = tmp_path / "production" / "SoloMfg" / "SoloMod" / "WebdynSunPM"
+    solo_dir.mkdir(parents=True)
+    (tmp_path / "Definitions").mkdir(parents=True)
+    solo_csv = solo_dir / "INV_SoloMfg_SoloMod.csv"
+    solo_csv.write_bytes(
+        b"Modbus;Inverter;SoloMfg;SoloMod;;;;;;;\r\n"
+        b"1;3;100;U16;;Active Power;P_AC;1.000000;0.000000;W;4\r\n"
+    )
+    monkeypatch.setattr(web_app, "_library_layout", lambda: ProjectLayout(tmp_path))
+    solo_ins = client.get(
+        "/api/library/INV_SoloMfg_SoloMod.csv/inspect",
+        params={
+            "source": "production",
+            "relative_path": "SoloMfg/SoloMod/WebdynSunPM/INV_SoloMfg_SoloMod.csv",
+        },
+    )
+    assert solo_ins.status_code == 200, solo_ins.text
+    solo_data = solo_ins.json()
+    assert solo_data["packing_breakdown"] is not None
+    assert solo_data["packing_breakdown"]["request_count"] == 1
+    assert solo_data["scorecard"]["metrics"]["ini_packing_efficiency_pct"] == 100.0
+
+
+def test_virtual_lab_rejects_non_finite_and_none_delay_s() -> None:
+    """Virtual Lab validates delay_s finity and type regardless of fault_mode."""
+    import json
+
+    inline_csv = (
+        "Modbus;Inverter;Lab;Sim;;;;;;;\r\n"
+        "1;3;40001;U16;;Active Power;P_AC;1.000000;0.000000;W;4\r\n"
+    )
+    for bad_delay in ("NaN", "Infinity", "-Infinity"):
+        raw_body = (
+            f'{{"csv_content": {json.dumps(inline_csv)}, '
+            f'"fault": {{"mode": "none", "delay_s": {bad_delay}}}}}'
+        )
+        resp = client.post(
+            "/api/lab/simulate",
+            content=raw_body,
+            headers={"Content-Type": "application/json"},
+        )
+        assert resp.status_code == 400, f"Expected 400 for delay_s={bad_delay}, got {resp.text}"
+
+    with pytest.raises(HTTPException) as exc_info:
+        lab_service.run_virtual_lab_simulation(
+            csv_content=inline_csv,
+            fault_spec={"mode": "none", "delay_s": None},
+        )
+    assert exc_info.value.status_code == 400

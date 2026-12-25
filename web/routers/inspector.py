@@ -39,8 +39,10 @@ def inspect_library_file(
     file_path = resolve_fn(filename, source, relative_path)
     resolved_file_path = contain_fn(file_path)
 
+    from DefFileGenerator.catalog_service import resolve_companion_ini_path
     from DefFileGenerator.core.compiler import compute_quality_scorecard
     from DefFileGenerator.production_governor import verify_file_pillars
+    from DefFileGenerator.webdynsun_ini import analyze_webdynsun_ini
 
     pillars_valid, pillar_issues = verify_file_pillars(resolved_file_path, strict_crlf=True)
 
@@ -80,10 +82,21 @@ def inspect_library_file(
     size_kb = round(os.path.getsize(resolved_file_path) / 1024, 1)
     gen_cls = app_override("Generator", Generator)
     report = gen_cls().validate_csv_detailed(str(resolved_file_path), strict=True)
-    packing_breakdown = _documents.compute_ini_packing_breakdown_from_csv(csv_content)
-    scorecard = compute_quality_scorecard(
-        csv_content, report, ini_stats=packing_breakdown
-    ).to_dict()
+    packing_breakdown: dict[str, Any] | None = None
+    ini_stats: dict[str, Any] | None = None
+    try:
+        ini_path = resolve_companion_ini_path(resolved_file_path)
+        if not ini_path.is_symlink() and ini_path.is_file():
+            ini_text = ini_path.read_text(encoding="utf-8-sig", errors="replace")
+            ini_stats = analyze_webdynsun_ini(ini_text)
+            packing_breakdown = _documents.parse_ini_packing_breakdown(ini_text)
+    except (OSError, ValueError):
+        ini_stats = None
+        packing_breakdown = None
+    if packing_breakdown is None:
+        packing_breakdown = _documents.compute_ini_packing_breakdown_from_csv(csv_content)
+        ini_stats = packing_breakdown
+    scorecard = compute_quality_scorecard(csv_content, report, ini_stats=ini_stats).to_dict()
 
     return InspectResponse(
         success=True,

@@ -82,7 +82,7 @@ def _extract_rows_for_extension(
 
 def parse_ini_packing_breakdown(ini_text: str) -> dict[str, Any]:
     """Build a structured request-block and gap breakdown from WebdynSun Classic .ini text."""
-    _var_type_words = {1: 1, 2: 1, 3: 1, 4: 1, 5: 2, 6: 2, 7: 2, 8: 2, 9: 1}
+    _var_type_words = {1: 1, 2: 1, 3: 1, 4: 1, 5: 2, 6: 2, 7: 2, 8: 2}
     requests_list: list[dict[str, Any]] = []
     requests_by_id: dict[int, dict[str, Any]] = {}
     section = ""
@@ -136,8 +136,11 @@ def parse_ini_packing_breakdown(ini_text: str) -> dict[str, Any]:
             target_block = requests_by_id.get(req_idx)
             if target_block is None:
                 continue
-            width = _var_type_words.get(var_type, 1)
             rel_offset = max(0, pos - 1)
+            if var_type == 9:
+                width = max(1, target_block["reg_count"] - rel_offset)
+            else:
+                width = _var_type_words.get(var_type, 1)
             for off in range(rel_offset, min(target_block["reg_count"], rel_offset + width)):
                 target_block["_used_offsets"].add(off)
             target_block["variables"].append(
@@ -158,10 +161,22 @@ def parse_ini_packing_breakdown(ini_text: str) -> dict[str, Any]:
     write_requests = 0
     var_count = 0
     serialized_blocks: list[dict[str, Any]] = []
-    for block in requests_list[:250]:
+    for idx, block in enumerate(requests_list):
         reg_count = block["reg_count"]
         used_offsets: set[int] = block.pop("_used_offsets")
         used_words = len(used_offsets)
+
+        total_words += reg_count
+        total_used += used_words
+        var_count += len(block["variables"])
+        if block["write_fc"]:
+            write_requests += 1
+        else:
+            read_requests += 1
+
+        if idx >= 250:
+            continue
+
         gap_words = max(0, reg_count - used_words)
         eff = round(100.0 * used_words / reg_count, 1) if reg_count > 0 else 100.0
 
@@ -188,14 +203,6 @@ def parse_ini_packing_breakdown(ini_text: str) -> dict[str, Any]:
                     "count": reg_count - gap_start,
                 }
             )
-
-        total_words += reg_count
-        total_used += used_words
-        var_count += len(block["variables"])
-        if block["write_fc"]:
-            write_requests += 1
-        else:
-            read_requests += 1
 
         block["used_words"] = used_words
         block["gap_words"] = gap_words
@@ -362,7 +369,7 @@ def _convert_document(
                 detail="No readable register tables found in uploaded file.",
             )
 
-        mapped_gen = extractor.map_and_clean(raw_data_peeked, 0)
+        mapped_gen = extractor.map_and_clean(raw_data_peeked, 0, canonical_tags=tag)
         has_regs, mapped_peeked = peek_generator(mapped_gen)
         if not has_regs:
             raise HTTPException(
@@ -381,9 +388,13 @@ def _convert_document(
         # Studio previews supported rows and reports the exclusions alongside the result.
         excluded = []
         supported = []
+        explicit_input_tags: set[str] = set()
         for line, row in enumerate(full_mapped, 2):
             dtype = gen_cls.normalize_type(row.get("Type") or "")
             if gen_cls.validate_type(dtype):
+                raw_t = str(row.get("Tag") or row.get("tag") or "").strip()
+                if raw_t:
+                    explicit_input_tags.add(raw_t)
                 supported.append(row)
             else:
                 excluded.append(
@@ -431,9 +442,58 @@ def _convert_document(
 
     if tag:
         try:
+            from DefFileGenerator.io_utils import staged_text_output
             from DefFileGenerator.knowledge_miner import enrich_definition_file
 
+            fallback_slugs: dict[int, str] = {}
+            stage_rows = list(
+                csv.reader(
+                    io.StringIO(
+                        Path(output_path).read_bytes().decode("utf-8-sig"),
+                        newline="",
+                    ),
+                    delimiter=";",
+                )
+            )
+            cleared_any = False
+            for r_idx in range(1, len(stage_rows)):
+                row_cells = stage_rows[r_idx]
+                if len(row_cells) < 7:
+                    continue
+                cur_tag = row_cells[6].strip()
+                if cur_tag and cur_tag not in explicit_input_tags:
+                    fallback_slugs[r_idx] = cur_tag
+                    row_cells[6] = ""
+                    cleared_any = True
+            if cleared_any:
+                with staged_text_output(output_path, encoding="utf-8") as fp:
+                    csv.writer(fp, delimiter=";", lineterminator="\r\n").writerows(stage_rows)
+
             enrich_definition_file(output_path, output_path, equipment_type=category)
+
+            if fallback_slugs:
+                enriched_rows = list(
+                    csv.reader(
+                        io.StringIO(
+                            Path(output_path).read_bytes().decode("utf-8-sig"),
+                            newline="",
+                        ),
+                        delimiter=";",
+                    )
+                )
+                used_tags = {r[6].strip() for r in enriched_rows[1:] if len(r) > 6 and r[6].strip()}
+                restored_any = False
+                for r_idx, slug in fallback_slugs.items():
+                    if r_idx < len(enriched_rows) and len(enriched_rows[r_idx]) > 6:
+                        if not enriched_rows[r_idx][6].strip() and slug not in used_tags:
+                            enriched_rows[r_idx][6] = slug
+                            used_tags.add(slug)
+                            restored_any = True
+                if restored_any:
+                    with staged_text_output(output_path, encoding="utf-8") as fp:
+                        csv.writer(fp, delimiter=";", lineterminator="\r\n").writerows(
+                            enriched_rows
+                        )
         except Exception:
             logger.exception("Auto-tagging failed for %s", safe_filename)
             raise HTTPException(400, "Failed to enrich definition with canonical tags.") from None
@@ -494,6 +554,7 @@ def _convert_document(
     packing_breakdown: dict[str, Any] | None = None
     ini_path: Path | None = None
     if emit_classic_ini:
+        from DefFileGenerator.core.compiler import _UNREPRESENTABLE_CLASSIC_SWAPS
         from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini
 
         ini_path = Path(os.path.dirname(output_path)) / "generated_definition.ini"
@@ -503,7 +564,21 @@ def _convert_document(
                 convert_sunpm_csv_to_webdynsun_ini(
                     Path(output_path), ini_path, split_64bit=True, optimize=True, stats=ini_stats
                 )
-            except ValueError:
+            except ValueError as exc:
+                parsed_csv = list(
+                    csv.reader(
+                        io.StringIO(csv_content.lstrip("\ufeff"), newline=""),
+                        delimiter=";",
+                    )
+                )
+                has_bad_endian = any(
+                    len(r) > 3 and r[3].strip().upper() in _UNREPRESENTABLE_CLASSIC_SWAPS
+                    for r in parsed_csv[1:]
+                )
+                if has_bad_endian:
+                    raise ValueError(
+                        "Classic INI cannot represent non-native 16/32-bit byte swaps without data corruption"
+                    ) from exc
                 ini_stats = {}
                 convert_sunpm_csv_to_webdynsun_ini(
                     Path(output_path),
@@ -512,7 +587,7 @@ def _convert_document(
                     optimize=True,
                     stats=ini_stats,
                 )
-            ini_content = ini_path.read_text(encoding="utf-8")
+            ini_content = ini_path.read_bytes().decode("utf-8")
             ini_filename = out_filename.replace(".csv", ".ini")
             packing_breakdown = parse_ini_packing_breakdown(ini_content)
         except (OSError, ValueError) as exc:
