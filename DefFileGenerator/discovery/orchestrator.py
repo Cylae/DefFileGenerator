@@ -10,6 +10,7 @@ import hashlib
 import logging
 import mimetypes
 import posixpath
+import re
 from functools import partial
 from urllib.parse import unquote, urlparse
 
@@ -187,6 +188,14 @@ class WorkflowOrchestrator:
         doc_candidate: DocumentCandidate
         fetch_result: FetchResult
 
+        safe_override_name = (
+            re.sub(
+                r"[\x00-\x1f\x7f<>:\"|?*]",
+                "_",
+                posixpath.basename(override_filename.replace("\\", "/")),
+            ).strip()
+            or "manual.pdf"
+        )
         if override_file_bytes is not None:
             if not override_file_bytes or len(override_file_bytes) > MAX_DOWNLOAD_BYTES:
                 return AutonomousPipelineResult(
@@ -200,10 +209,10 @@ class WorkflowOrchestrator:
             title_label = (
                 f"{identity.manufacturer} {identity.exact_model}"
                 if identity is not None
-                else override_filename
+                else safe_override_name
             )
             doc_candidate = DocumentCandidate(
-                source_url=f"local://manual_upload/{override_filename}",
+                source_url=f"local://manual_upload/{safe_override_name}",
                 title=f"Manual Upload for {title_label}",
                 publisher="User Provided",
                 is_official_manufacturer=False,
@@ -213,7 +222,7 @@ class WorkflowOrchestrator:
                 outcome=FetchOutcome.SUCCESS,
                 file_bytes=override_file_bytes,
                 sha256=sha256_hash,
-                content_type=mimetypes.guess_type(override_filename)[0]
+                content_type=mimetypes.guess_type(safe_override_name)[0]
                 or "application/octet-stream",
                 final_url=doc_candidate.source_url,
             )
@@ -282,7 +291,7 @@ class WorkflowOrchestrator:
             )
 
         extract_filename = (
-            override_filename
+            safe_override_name
             if override_file_bytes is not None
             else self._derive_extract_filename(
                 final_url=fetch_result.final_url,
@@ -307,7 +316,9 @@ class WorkflowOrchestrator:
 
         try:
             with fail_after(EXTRACTION_TIMEOUT_SEC):
-                extracted_tables, doc_metadata = await to_thread.run_sync(_extract_with_metadata)
+                extracted_tables, doc_metadata = await to_thread.run_sync(
+                    _extract_with_metadata, abandon_on_cancel=True
+                )
         except TimeoutError:
             return AutonomousPipelineResult(
                 success=False,

@@ -164,6 +164,8 @@ class PICSParser:
             _check_excel_archive(raw_bytes)
             wb = openpyxl.load_workbook(io.BytesIO(raw_bytes), data_only=True, read_only=True)
         except Exception as e:
+            if type(e).__name__ == "ExtractionError":
+                raise
             logger.warning(f"Could not open workbook {file_path}: {e}")
             return doc
 
@@ -227,7 +229,7 @@ class PICSParser:
             if name not in wb.sheetnames:
                 continue
             ws = wb[name]
-            for row in ws.iter_rows(values_only=True):
+            for row in ws.iter_rows(max_row=200, max_col=30, values_only=True):
                 if not row or len(row) < 2:
                     continue
                 k = str(row[0]).strip().lower() if row[0] is not None else ""
@@ -333,7 +335,8 @@ class PICSParser:
 
             # Check header ID and L
             if symbol.upper() == "ID":
-                model_start_addr = addr
+                if model_start_addr is None:
+                    model_start_addr = addr
                 continue
             elif symbol.upper() == "L":
                 try:
@@ -346,7 +349,7 @@ class PICSParser:
             fixed_sf: int | float | None = None
             if symbol.endswith("_SF") or str(type_raw).lower() == "sunssf":
                 try:
-                    if val_raw is not None and not isinstance(val_raw, str):
+                    if val_raw is not None and not isinstance(val_raw, (str, bool)):
                         fixed_sf = int(val_raw)
                     elif val_str and val_str not in UNIMPLEMENTED_KEYWORDS:
                         fixed_sf = int(val_str)

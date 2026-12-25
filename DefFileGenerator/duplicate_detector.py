@@ -23,6 +23,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+from DefFileGenerator.core.models import MAX_DOCUMENT_INPUT_BYTES
 from DefFileGenerator.io_utils import iter_definition_csvs
 
 logger = logging.getLogger(__name__)
@@ -77,6 +78,10 @@ class DuplicateDetector:
         """
         Reads CSV file and extracts (raw_bytes_hash, header_line, body_hash, parsed_rows).
         """
+        if file_path.stat().st_size > MAX_DOCUMENT_INPUT_BYTES:
+            raise ValueError(
+                f"Definition file '{file_path}' exceeds maximum allowed size ({MAX_DOCUMENT_INPUT_BYTES} bytes)."
+            )
         raw_bytes = file_path.read_bytes()
         raw_hash = hashlib.sha256(raw_bytes).hexdigest()
 
@@ -300,9 +305,13 @@ class DuplicateDetector:
         clean = clean.replace("sl_energy", "slenergy")
         clean = re.sub(r"(foxess|slenergy)_(\1)", r"\1", clean)
 
-        # Common synonym patterns
-        for token in ("1500v", "1500", "series", "work", "tcp", "rtu", "generic"):
-            clean = clean.replace(token, "")
+        # Common synonym patterns (voltage suffixes + whole-token words so "network" is preserved)
+        clean = re.sub(r"(?:1500v|1500)", "", clean)
+        clean = re.sub(
+            r"(?:^|_)(?:series|work|tcp|rtu|generic)(?=_|$)",
+            "_",
+            clean,
+        )
 
         clean = re.sub(r"_+", "_", clean).strip("_")
         return clean

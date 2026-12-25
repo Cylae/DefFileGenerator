@@ -318,8 +318,23 @@ def _device_display_label(device_type: str, manufacturer: str, model: str, rel_p
 @lru_cache(maxsize=32)
 def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     candidates = (
-        r"C:\Windows\Fonts\segoeuib.ttf" if bold else r"C:\Windows\Fonts\segoeui.ttf",
-        r"C:\Windows\Fonts\arialbd.ttf" if bold else r"C:\Windows\Fonts\arial.ttf",
+        (
+            r"C:\Windows\Fonts\segoeuib.ttf",
+            r"C:\Windows\Fonts\arialbd.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+            "/System/Library/Fonts/Helvetica.ttc",
+            "/Library/Fonts/Arial Bold.ttf",
+        )
+        if bold
+        else (
+            r"C:\Windows\Fonts\segoeui.ttf",
+            r"C:\Windows\Fonts\arial.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+            "/System/Library/Fonts/Helvetica.ttc",
+            "/Library/Fonts/Arial.ttf",
+        )
     )
     for candidate in candidates:
         path = Path(candidate)
@@ -560,6 +575,7 @@ def _is_current(output: Path, signature: str) -> bool:
             stream.seek(-len(_PNG_END), 2)
             if stream.read(len(_PNG_END)) != _PNG_END:
                 return False
+            stream.seek(0)
             with Image.open(stream, formats=["PNG"]) as cached:
                 if cached.size != SIZE or cached.info.get("WebdynProfile") != signature:
                     return False
@@ -597,18 +613,28 @@ def render(
     manufacturer = header[2].strip() if len(header) > 2 and header[2].strip() else "Unknown"
     model = header[3].strip() if len(header) > 3 and header[3].strip() else csv_path.stem
 
-    registers = [row for row in rows[1:] if len(row) >= 4 and row[0].strip().isdigit()]
+    registers = [
+        row
+        for row in rows[1:]
+        if len(row) >= 4 and row[0].strip().isascii() and row[0].strip().isdigit()
+    ]
     # WebdynSunPM 11-column schema: col 0=Index, col 1=Info1 (FC 1..4), col 2=Info2 (Address), col 3=Type, col 6=Tag
     fcs = sorted(
         {
             f"FC {int(row[1].strip()):02d}"
             for row in registers
-            if len(row) > 1 and row[1].strip().isdigit() and 1 <= int(row[1].strip()) <= 16
+            if len(row) > 1
+            and row[1].strip().isascii()
+            and row[1].strip().isdigit()
+            and 1 <= int(row[1].strip()) <= 16
         }
     )
     fc_summary = " / ".join(fcs[:4]) if fcs else "FC 03 / FC 04"
     tagged_count = sum(1 for row in registers if len(row) > 6 and row[6].strip())
-    has_word_swap = any(len(row) > 3 and "_W" in row[3].strip().upper() for row in registers)
+    types_upper = [row[3].strip().upper() for row in registers if len(row) > 3]
+    has_dcba_swap = any(t.endswith("_WB") for t in types_upper)
+    has_badc_swap = any(t.endswith("_B") for t in types_upper)
+    has_word_swap = any(t.endswith("_W") for t in types_upper)
     has_64bit = any(
         len(row) > 3 and row[3].strip().upper().startswith(("U64", "I64", "F64"))
         for row in registers
@@ -743,7 +769,11 @@ def render(
         (44, 528, 434, 678), radius=14, fill="#eff6ff", outline="#3b82f6", width=2
     )
     draw.text((62, 542), "Certified Definition Profile", fill="#1e3a8a", font=font(16, True))
-    endian_tag = "CDAB Swap" if has_word_swap else "Big-Endian"
+    endian_tag = (
+        "DCBA Swap"
+        if has_dcba_swap
+        else ("CDAB Swap" if has_word_swap else ("BADC Swap" if has_badc_swap else "Big-Endian"))
+    )
     split_tag = " · 64b" if has_64bit else ""
     draw.text(
         (62, 570),

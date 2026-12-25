@@ -155,6 +155,14 @@ class SunSpecDefinitionGenerator:
                         os.link(candidate, out_file)
                     except FileExistsError:
                         return skipped()
+                    except OSError:
+                        flags = os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, "O_BINARY", 0)
+                        try:
+                            fd = os.open(out_file, flags, 0o666)
+                        except FileExistsError:
+                            return skipped()
+                        with os.fdopen(fd, "wb") as dst, open(candidate, "rb") as src:
+                            dst.write(src.read())
         if not is_valid:
             logger.error(f"SunSpec generation validation failed for {out_file.name}: {issues}")
 
@@ -396,7 +404,7 @@ class SunSpecDefinitionGenerator:
             "MET": "Meter",
             "BAT": "Battery",
             "SEN": "Sensor",
-            "COM": "Communication",
+            "COM": "Logger",
             "OTH": "Other",
         }
         category_str = category_map.get(target.prefix.upper(), "Other")

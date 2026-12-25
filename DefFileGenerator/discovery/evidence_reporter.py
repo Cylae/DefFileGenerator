@@ -56,9 +56,10 @@ class EvidenceReporter:
 
         for pillar_name, passed in validation.pillar_statuses.items():
             badge = "✅ PASS" if passed else "❌ FAIL"
-            md_lines.append(
-                f"| **Pillar: {pillar_name.capitalize()}** | {badge} | Verified against domain invariants |"
+            detail = (
+                "Verified against domain invariants" if passed else "Failed domain invariant checks"
             )
+            md_lines.append(f"| **Pillar: {pillar_name.capitalize()}** | {badge} | {detail} |")
 
         md_lines.extend(
             [
@@ -77,11 +78,20 @@ class EvidenceReporter:
             ]
         )
 
+        def _esc_md(val: object) -> str:
+            return (
+                str(val)
+                .replace("|", "\\|")
+                .replace("`", "\\`")
+                .replace("\r", " ")
+                .replace("\n", " ")
+            )
+
         for reg in model.registers[:5]:
             prov = reg.provenance
             prov_text = f"Page {prov.page_number}, Table {prov.table_index}" if prov else "Inferred"
             md_lines.append(
-                f"| `{reg.address}` | `{reg.name}` | `{reg.data_type.value}` | `{reg.factor:.6f}` | `{reg.unit}` | {prov_text} |"
+                f"| `{_esc_md(reg.address)}` | `{_esc_md(reg.name)}` | `{_esc_md(reg.data_type.value)}` | `{reg.factor:.6f}` | `{_esc_md(reg.unit)}` | {_esc_md(prov_text)} |"
             )
 
         md_lines.extend(

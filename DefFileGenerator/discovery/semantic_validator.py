@@ -93,8 +93,10 @@ class SemanticValidator:
                 pillar_action = False
             if not math.isfinite(reg.factor) or reg.factor == 0:
                 blocking_issues.append(f"Invalid scaling factor {reg.factor!r} for '{reg.name}'")
+                pillar_action = False
             if not math.isfinite(reg.offset):
                 blocking_issues.append(f"Invalid offset {reg.offset!r} for '{reg.name}'")
+                pillar_action = False
 
         # Pillar 4: Telemetry completeness
         pillar_tags = True

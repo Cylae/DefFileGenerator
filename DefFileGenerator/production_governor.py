@@ -14,12 +14,13 @@ import io
 import re
 from pathlib import Path
 
+from DefFileGenerator.core.models import ALLOWED_ACTIONS, MAX_DOCUMENT_INPUT_BYTES
 from DefFileGenerator.def_gen import Generator
 
 _DEFAULT_GENERATOR = Generator()
 
 VALID_PREFIXES = {"INV", "MET", "SEN", "BAT", "COM", "OTH"}
-VALID_ACTIONS = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"}
+VALID_ACTIONS = set(ALLOWED_ACTIONS)
 VALID_FUNCTION_CODES = {"1", "2", "3", "4"}
 
 NAMING_PATTERN = re.compile(
@@ -72,6 +73,12 @@ def verify_file_pillars(
     # 2. BOM, Encoding & Line Endings Check
     text: str | None = None
     try:
+        file_size = file_path.stat().st_size
+        if file_size > MAX_DOCUMENT_INPUT_BYTES:
+            issues.append(
+                f"File '{filename}' exceeds maximum allowed size ({MAX_DOCUMENT_INPUT_BYTES} bytes)"
+            )
+            return False, issues
         file_bytes = file_path.read_bytes()
         if file_bytes.startswith(b"\xef\xbb\xbf"):
             issues.append(f"File '{filename}' contains prohibited UTF-8 BOM")
@@ -95,7 +102,7 @@ def verify_file_pillars(
 
     # 3. CSV Parsing & Row-Level Checks (reuse already-decoded UTF-8 text)
     try:
-        reader = csv.reader(io.StringIO(text), delimiter=";")
+        reader = csv.reader(io.StringIO(text, newline=""), delimiter=";")
         header = next(reader, None)
         if header is None:
             issues.append(f"File '{filename}' is empty")

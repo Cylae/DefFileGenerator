@@ -587,13 +587,15 @@ def _normalize_row(row: list[str], seen_tags: set[str]) -> list[str] | None:
             fval = float(v)
             if not math.isfinite(fval):
                 return default
+            if fval != 0.0 and abs(fval) < 5e-7:
+                return f"{fval:.6g}"
             return f"{fval:.6f}"
         except ValueError:
             return default
 
     coef_a = _fmt(padded[7].strip(), "1.000000")
     coef_b = _fmt(padded[8].strip(), "0.000000")
-    unit = Generator.sanitize_csv_field(padded[9].strip())
+    unit = Generator.sanitize_unit(padded[9].strip())
     raw_action = padded[10].strip()
     action = raw_action if raw_action in VALID_ACTIONS else "4"
     return [

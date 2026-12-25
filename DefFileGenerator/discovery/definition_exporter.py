@@ -43,7 +43,7 @@ class DefinitionExporter:
         output = io.StringIO()
         writer = csv.writer(output, delimiter=";", lineterminator="\r\n")
 
-        # 1. Header Row
+        # 1. Header Row — WebdynSunPM Pillar 3 strictly requires "Modbus" in column 0.
         raw_transport = (
             model.transport.value if hasattr(model.transport, "value") else str(model.transport)
         )
@@ -53,6 +53,11 @@ class DefinitionExporter:
             "modbustcp",
             "modbus_rtu",
             "modbus_tcp",
+            "sunspec",
+            "sunspecrtu",
+            "sunspectcp",
+            "sunspec_rtu",
+            "sunspec_tcp",
         ):
             transport_str = "Modbus"
         else:
@@ -136,7 +141,13 @@ class DefinitionExporter:
             ]
             writer.writerow(row)
 
-        return output.getvalue()
+        csv_text = output.getvalue()
+        report = Generator().validate_csv_text_detailed(csv_text)
+        if not report.is_valid:
+            err_msgs = [i.message for i in report.issues if i.severity == "ERROR"]
+            first_err = err_msgs[0] if err_msgs else "Invalid WebdynSunPM CSV"
+            raise ValueError(f"Generated CSV failed 5-Pillar validation: {first_err}")
+        return csv_text
 
     def _format_data_type(
         self,
@@ -146,11 +157,15 @@ class DefinitionExporter:
         if dtype == RegisterDataType.BITFIELD16:
             return "U16"
         if dtype == RegisterDataType.BITFIELD32:
+            if endianness == Endianness.MID_BIG_ENDIAN:
+                return "U32_B"
             if endianness in (Endianness.LITTLE_ENDIAN, Endianness.MID_LITTLE_ENDIAN):
                 return "U32_W"
             return "U32"
         base = SIGNED_FLOAT_TYPES.get(dtype, dtype.value)
-        if endianness in (Endianness.LITTLE_ENDIAN, Endianness.MID_LITTLE_ENDIAN):
-            if base in ("U32", "I32", "F32", "U64", "I64", "F64"):
+        if base in ("U32", "I32", "F32", "U64", "I64", "F64"):
+            if endianness == Endianness.MID_BIG_ENDIAN:
+                return f"{base}_B"
+            if endianness in (Endianness.LITTLE_ENDIAN, Endianness.MID_LITTLE_ENDIAN):
                 return f"{base}_W"
         return base

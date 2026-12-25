@@ -10,6 +10,8 @@ import logging
 import math
 import re
 
+from DefFileGenerator.core.protocol_intel import canonicalize_unit, parse_scaling_expression
+from DefFileGenerator.def_gen import Generator
 from DefFileGenerator.discovery.document_extractor import ExtractedTable, disambiguate_ocr_token
 from DefFileGenerator.discovery.metadata_detector import DocumentMetadata
 from DefFileGenerator.discovery.models import (
@@ -379,8 +381,11 @@ class RegisterNormalizer:
                     if action_col is not None and len(row) > action_col
                     else "R"
                 )
-                is_writable = read_fc in (1, 3) and any(
-                    w in raw_action.lower() for w in ("w", "write", "r/w", "rw")
+                is_writable = read_fc in (1, 3) and bool(
+                    re.search(
+                        r"(?<![a-z0-9])(?:w|rw|r/w|write|read/write|read-write)(?![a-z0-9])",
+                        raw_action.lower(),
+                    )
                 )
                 action_code = self._determine_action_code(raw_name, is_writable)
 
@@ -490,7 +495,8 @@ class RegisterNormalizer:
         cleaned = " ".join(raw_unit.split())
         if not cleaned or cleaned in ("-", "--", "N/A", "n/a", "/"):
             return ""
-        return UNIT_NORMALIZATION_MAP.get(cleaned.lower(), cleaned)
+        canonical = canonicalize_unit(cleaned)
+        return Generator.sanitize_unit(canonical)
 
     def _parse_address(
         self, addr_str: str, *, protocol_address: bool = False, one_based: bool = False
@@ -567,24 +573,39 @@ class RegisterNormalizer:
         return dtype, endianness, reg_count
 
     def _parse_scaling(self, raw_scale: str, header: str) -> tuple[float, float] | None:
-        clean = raw_scale.strip().replace(",", ".")
-        try:
-            if "/" in clean:
-                numerator, denominator = map(float, clean.split("/"))
-                if not math.isfinite(numerator) or not math.isfinite(denominator):
-                    return None
-                value = numerator / denominator
-            else:
-                value = float(clean)
-                if header == "divisor":
-                    value = 1.0 / value
-                elif header in {"scale", "scaling", "gain", "ratio"} and abs(value) > 1:
-                    return None
-        except (ValueError, ZeroDivisionError):
+        clean = raw_scale.strip()
+        if not clean:
+            return 1.0, 0.0
+        lower = clean.lower()
+        if lower in {"nan", "+nan", "-nan", "inf", "+inf", "-inf", "infinity"}:
             return None
-        if not math.isfinite(value) or value == 0.0:
+        if header == "divisor":
+            try:
+                val = float(clean.replace(",", "."))
+                if not math.isfinite(val) or val == 0.0:
+                    return None
+                return 1.0 / val, 0.0
+            except (ValueError, ZeroDivisionError):
+                return None
+        parsed = parse_scaling_expression(clean)
+        if parsed is not None:
+            factor, offset = parsed
+        else:
+            try:
+                factor = float(clean.replace(",", "."))
+                offset = 0.0
+            except ValueError:
+                return None
+        if not math.isfinite(factor) or not math.isfinite(offset) or factor == 0.0:
             return None
-        return value, 0.0
+        if (
+            header in {"scale", "scaling", "gain", "ratio"}
+            and offset == 0.0
+            and abs(factor) > 1
+            and re.fullmatch(r"[+-]?\d+(?:[.,]\d+)?", clean)
+        ):
+            return None
+        return factor, offset
 
     def _determine_action_code(self, name: str, is_writable: bool) -> int:
         n_low = name.lower()
