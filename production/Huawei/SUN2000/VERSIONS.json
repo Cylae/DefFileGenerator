@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Huawei",
   "range": "SUN2000",
-  "updated_at": "2026-12-23T04:41:23+00:00",
+  "updated_at": "2026-12-25T13:22:15+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Huawei_SUN2000_Generic.csv": {
       "file": "WebdynSunPM/INV_Huawei_SUN2000_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.3",
-      "sha256": "1c09825c1cc5c495a52a1a6fe07e3d46b986342b541b17b015496b17217b9f5d",
-      "size_bytes": 60297,
-      "register_count": 882,
-      "updated_at": "2026-12-23T04:41:23+00:00",
+      "version": "1.0.4",
+      "sha256": "248970174b35c4d74f4b78eb8af4d4a34ce188211cc8a1dff73c6df70197050c",
+      "size_bytes": 59396,
+      "register_count": 866,
+      "updated_at": "2026-12-25T13:22:15+00:00",
       "sources": [],
       "history": [
         {
@@ -104,17 +104,25 @@
           "register_count": 882,
           "updated_at": "2026-12-23T04:41:23+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "248970174b35c4d74f4b78eb8af4d4a34ce188211cc8a1dff73c6df70197050c",
+          "size_bytes": 59396,
+          "register_count": 866,
+          "updated_at": "2026-12-25T13:22:15+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_Huawei_SUN2000_Generic.ini": {
       "file": "WebdynSun/INV_Huawei_SUN2000_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.3",
-      "sha256": "bfcb17a443cc6b16fddc6929b672b9d9f7bc5042db0f21d2266ef97ad6311628",
-      "size_bytes": 52063,
-      "register_count": 882,
-      "updated_at": "2026-12-23T04:41:23+00:00",
+      "version": "1.0.4",
+      "sha256": "8f167518ffe9bb9d0f18eca5a9ffaa6e1116d5bfbc8226a0a70ececc97c227e2",
+      "size_bytes": 51533,
+      "register_count": 866,
+      "updated_at": "2026-12-25T13:22:15+00:00",
       "sources": [],
       "history": [
         {
@@ -205,6 +213,14 @@
           "size_bytes": 52063,
           "register_count": 882,
           "updated_at": "2026-12-23T04:41:23+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "8f167518ffe9bb9d0f18eca5a9ffaa6e1116d5bfbc8226a0a70ececc97c227e2",
+          "size_bytes": 51533,
+          "register_count": 866,
+          "updated_at": "2026-12-25T13:22:15+00:00",
           "sources": []
         }
       ]

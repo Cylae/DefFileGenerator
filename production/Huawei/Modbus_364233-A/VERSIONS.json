@@ -2,17 +2,17 @@
   "schema_version": "1.0",
   "manufacturer": "Huawei",
   "range": "Modbus_364233-A",
-  "updated_at": "2026-11-26T09:20:58+00:00",
+  "updated_at": "2026-12-25T13:22:15+00:00",
   "sources": [],
   "files": {
     "WebdynSunPM/INV_Huawei_Modbus_364233-A_Generic.csv": {
       "file": "WebdynSunPM/INV_Huawei_Modbus_364233-A_Generic.csv",
       "target": "WebdynSunPM",
-      "version": "1.0.0",
-      "sha256": "727474b9f12a776d2803aaf14ca237d05e744a91d64dfadff0c99006e6c81e4f",
-      "size_bytes": 12990,
-      "register_count": 192,
-      "updated_at": "2026-11-26T09:20:58+00:00",
+      "version": "1.0.1",
+      "sha256": "66faf386fa9bee75e60964b7693f6ef99ab0ea75e24d210b6ae27084a564fbde",
+      "size_bytes": 12705,
+      "register_count": 187,
+      "updated_at": "2026-12-25T13:22:15+00:00",
       "sources": [],
       "history": [
         {
@@ -22,17 +22,25 @@
           "register_count": 192,
           "updated_at": "2026-11-26T09:20:58+00:00",
           "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "66faf386fa9bee75e60964b7693f6ef99ab0ea75e24d210b6ae27084a564fbde",
+          "size_bytes": 12705,
+          "register_count": 187,
+          "updated_at": "2026-12-25T13:22:15+00:00",
+          "sources": []
         }
       ]
     },
     "WebdynSun/INV_Huawei_Modbus_364233-A_Generic.ini": {
       "file": "WebdynSun/INV_Huawei_Modbus_364233-A_Generic.ini",
       "target": "WebdynSun",
-      "version": "1.0.0",
-      "sha256": "e83b895a23b427ef570a2c6aa7c67a022989bdd776413d7a908b2ababa07b221",
-      "size_bytes": 10794,
-      "register_count": 192,
-      "updated_at": "2026-11-26T09:20:58+00:00",
+      "version": "1.0.1",
+      "sha256": "e002cd294fac40e19c85553e1b4787faf3a03ffd43b6dc4faaee74ba7660220e",
+      "size_bytes": 10660,
+      "register_count": 187,
+      "updated_at": "2026-12-25T13:22:15+00:00",
       "sources": [],
       "history": [
         {
@@ -41,6 +49,14 @@
           "size_bytes": 10794,
           "register_count": 192,
           "updated_at": "2026-11-26T09:20:58+00:00",
+          "sources": []
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e002cd294fac40e19c85553e1b4787faf3a03ffd43b6dc4faaee74ba7660220e",
+          "size_bytes": 10660,
+          "register_count": 187,
+          "updated_at": "2026-12-25T13:22:15+00:00",
           "sources": []
         }
       ]

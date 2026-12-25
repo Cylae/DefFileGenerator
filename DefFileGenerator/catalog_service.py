@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -36,6 +37,188 @@ CATEGORY_BY_PREFIX: dict[str, str] = {
 
 _NORM_RE = re.compile(r"[^a-z0-9]+")
 _MAX_MANIFEST_BYTES = 16 * 1024 * 1024  # 16 MiB safety cap
+
+LEGACY_RANGE_ALIASES: dict[str, dict[str, Any]] = {
+    "Alan/india_Alan": {
+        "canonical_label": "Alan India Site Profile",
+        "alias_kind": "site_specific",
+        "search_terms": ["alan", "india", "legacy"],
+    },
+    "AnswerDrives/2009_WebdynSunPM": {
+        "canonical_label": "AnswerDrives Inverter (2009 WebdynSunPM)",
+        "alias_kind": "legacy_year",
+        "search_terms": ["answerdrives", "2009", "webdynsunpm", "inverter"],
+    },
+    "Delta/1043_Ur": {
+        "canonical_label": "Delta Inverter (Site 1043_Ur)",
+        "alias_kind": "site_specific",
+        "search_terms": ["delta", "1043", "site"],
+    },
+    "Delta/2962CASTELSOLTISNERATPM_Delta": {
+        "canonical_label": "Delta Inverter (Site 2962 Castelsoltisnerat)",
+        "alias_kind": "site_specific",
+        "search_terms": ["delta", "2962", "site"],
+    },
+    "Delta/6409FORSANS_SunSpec": {
+        "canonical_label": "Delta SunSpec Inverter (Site 6409 Forsans)",
+        "alias_kind": "site_specific",
+        "search_terms": ["delta", "6409", "forsans", "sunspec"],
+    },
+    "Delta/866LABATJ173PM_Delta": {
+        "canonical_label": "Delta Inverter (Site 866 Labat J173)",
+        "alias_kind": "site_specific",
+        "search_terms": ["delta", "866", "labat", "site"],
+    },
+    "Delta/MARKET_SunSpec": {
+        "canonical_label": "Delta SunSpec Inverter (Market Profile)",
+        "alias_kind": "site_specific",
+        "search_terms": ["delta", "market", "sunspec"],
+    },
+    "Deye/GENERICreg-1": {
+        "canonical_label": "Deye Inverter (Legacy Reg-1 Baseline)",
+        "alias_kind": "legacy_variant",
+        "search_terms": ["deye", "generic", "legacy"],
+    },
+    "Deye/GENERICreg1": {
+        "canonical_label": "Deye Inverter (Legacy Reg+1 Baseline)",
+        "alias_kind": "legacy_variant",
+        "search_terms": ["deye", "generic", "legacy"],
+    },
+    "Generic/Generic": {
+        "canonical_label": "Generic SunSpec / Modbus Inverter Baseline",
+        "alias_kind": "generic_baseline",
+        "search_terms": ["generic", "inverter", "baseline"],
+    },
+    "Generic/One": {
+        "canonical_label": "Generic Modbus Profile (One)",
+        "alias_kind": "generic_baseline",
+        "search_terms": ["generic", "one", "legacy"],
+    },
+    "Generic/modbus_meter": {
+        "canonical_label": "Generic Modbus Energy Meter Baseline",
+        "alias_kind": "generic_baseline",
+        "search_terms": ["generic", "meter", "baseline"],
+    },
+    "Generic/star": {
+        "canonical_label": "Generic Modbus Profile (Star)",
+        "alias_kind": "generic_baseline",
+        "search_terms": ["generic", "star", "legacy"],
+    },
+    "Growatt/W_Growatt": {
+        "canonical_label": "Growatt Inverter (Legacy Webdyn Baseline)",
+        "alias_kind": "legacy_variant",
+        "search_terms": ["growatt", "webdyn", "legacy"],
+    },
+    "Huawei/364233-A_noBF": {
+        "canonical_label": "Huawei SUN2000 364233-A (No Bitfield Variant)",
+        "alias_kind": "legacy_variant",
+        "search_terms": ["huawei", "364233-a", "nobf"],
+    },
+    "Huawei/Work": {
+        "canonical_label": "Huawei Legacy Work Profile",
+        "alias_kind": "legacy_variant",
+        "search_terms": ["huawei", "work", "legacy"],
+    },
+    "Kaco/95308-LOGNON_SunSpec": {
+        "canonical_label": "Kaco SunSpec Inverter (Site 95308 Lognon)",
+        "alias_kind": "site_specific",
+        "search_terms": ["kaco", "95308", "lognon", "sunspec"],
+    },
+    "Kaco/97636-CARTOUX_SunSpec": {
+        "canonical_label": "Kaco SunSpec Inverter (Site 97636 Cartoux)",
+        "alias_kind": "site_specific",
+        "search_terms": ["kaco", "97636", "cartoux", "sunspec"],
+    },
+    "Kaco/CHAZE_SunSpec": {
+        "canonical_label": "Kaco SunSpec Inverter (Site Chaze)",
+        "alias_kind": "site_specific",
+        "search_terms": ["kaco", "chaze", "sunspec"],
+    },
+    "Kaco/CHRISTIAENS_SunSpec": {
+        "canonical_label": "Kaco SunSpec Inverter (Site Christiaens)",
+        "alias_kind": "site_specific",
+        "search_terms": ["kaco", "christiaens", "sunspec"],
+    },
+    "Kaco/GOUSSARD_SunSpec": {
+        "canonical_label": "Kaco SunSpec Inverter (Site Goussard)",
+        "alias_kind": "site_specific",
+        "search_terms": ["kaco", "goussard", "sunspec"],
+    },
+    "Kaco/MOURLON_SunSpec": {
+        "canonical_label": "Kaco SunSpec Inverter (Site Mourlon)",
+        "alias_kind": "site_specific",
+        "search_terms": ["kaco", "mourlon", "sunspec"],
+    },
+    "Lettel/W_Lettel": {
+        "canonical_label": "Lettel Meter (Legacy Webdyn Baseline)",
+        "alias_kind": "legacy_variant",
+        "search_terms": ["lettel", "webdyn", "legacy"],
+    },
+    "SLEnergy/Work": {
+        "canonical_label": "SLEnergy Legacy Work Profile",
+        "alias_kind": "legacy_variant",
+        "search_terms": ["slenergy", "work", "legacy"],
+    },
+    "Schneider/new": {
+        "canonical_label": "Schneider Meter (Legacy New Profile)",
+        "alias_kind": "legacy_tag",
+        "search_terms": ["schneider", "meter", "legacy"],
+    },
+    "Sineng/central_New": {
+        "canonical_label": "Sineng Central Inverter (Legacy New Profile)",
+        "alias_kind": "legacy_tag",
+        "search_terms": ["sineng", "central", "legacy"],
+    },
+    "SolarEdge/FromIndia": {
+        "canonical_label": "SolarEdge Inverter (India Site Profile)",
+        "alias_kind": "site_specific",
+        "search_terms": ["solaredge", "india", "site"],
+    },
+    "Waaree/new": {
+        "canonical_label": "Waaree Inverter (Legacy New Profile)",
+        "alias_kind": "legacy_tag",
+        "search_terms": ["waaree", "inverter", "legacy"],
+    },
+}
+
+_LEGACY_ALIASES_CF: dict[str, tuple[str, dict[str, Any]]] = {
+    k.casefold(): (k, v) for k, v in LEGACY_RANGE_ALIASES.items()
+}
+
+
+def resolve_legacy_range_alias(
+    manufacturer: str,
+    range_name: str,
+    category: str = "",
+) -> dict[str, Any] | None:
+    """Resolve backward-compatible display/search metadata for site-specific or legacy ranges."""
+    mfg = manufacturer.strip()
+    rng = range_name.strip()
+    if not mfg or not rng:
+        return None
+    direct_key = f"{mfg}/{rng}"
+    hit = _LEGACY_ALIASES_CF.get(direct_key.casefold())
+    if hit is not None:
+        canon_key, meta = hit
+        return {
+            "key": canon_key,
+            "manufacturer": mfg,
+            "legacy_range": rng,
+            "canonical_label": meta["canonical_label"],
+            "alias_kind": meta["alias_kind"],
+            "search_terms": list(meta["search_terms"]),
+        }
+    if rng.casefold() == "generic":
+        cat_label = category.strip() or "Device"
+        return {
+            "key": direct_key,
+            "manufacturer": mfg,
+            "legacy_range": rng,
+            "canonical_label": f"{mfg} {cat_label} (Generic Baseline)",
+            "alias_kind": "generic_baseline",
+            "search_terms": [mfg.casefold(), cat_label.casefold(), "generic", "baseline"],
+        }
+    return None
 
 
 def _normalize_key(text: str) -> str:
@@ -137,27 +320,28 @@ def _infer_entry_metadata(csv_path: Path, catalog_dir: Path) -> tuple[str, str, 
     return prefix, category, manufacturer, model, reg_count
 
 
-def load_sources_index(
+def load_sources_index_with_roles(
     sources_dir: Path | None,
-) -> tuple[dict[str, tuple[str, ...]], dict[str, tuple[str, ...]]]:
-    """Load archived official source mappings from `sources/MANIFEST.json`.
+) -> tuple[dict[str, tuple[str, ...]], dict[str, tuple[str, ...]], dict[str, str]]:
+    """Load archived source mappings and document roles from `sources/MANIFEST.json`.
 
-    Returns ``(by_definition_filename, by_manufacturer_key)``.
+    Returns ``(by_definition_filename, by_manufacturer_key, role_by_relative_path)``.
     """
     if sources_dir is None:
-        return {}, {}
+        return {}, {}, {}
     manifest_path = sources_dir / "MANIFEST.json"
     if not manifest_path.is_file():
-        return {}, {}
+        return {}, {}, {}
     try:
         if manifest_path.stat().st_size > _MAX_MANIFEST_BYTES:
-            return {}, {}
+            return {}, {}, {}
         payload = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return {}, {}
+        return {}, {}, {}
 
     by_def: dict[str, list[str]] = {}
     by_mfg: dict[str, list[str]] = {}
+    role_by_path: dict[str, str] = {}
     if isinstance(payload, dict):
         for list_key in ("documents", "files"):
             entries = payload.get(list_key)
@@ -170,6 +354,9 @@ def load_sources_index(
                 rel_path = str(item.get("relative_path") or item.get("path") or "").strip()
                 if not rel_path:
                     continue
+                doc_role = str(item.get("document_role") or "").strip()
+                if doc_role:
+                    role_by_path[rel_path] = doc_role
                 if not mfg and "/" in rel_path:
                     parts = rel_path.split("/")
                     mfg = (
@@ -189,7 +376,36 @@ def load_sources_index(
     return (
         {key: tuple(sorted(set(paths))) for key, paths in by_def.items()},
         {key: tuple(sorted(set(paths))) for key, paths in by_mfg.items()},
+        role_by_path,
     )
+
+
+def classify_source_provenance(
+    source_documents: tuple[str, ...] | list[str],
+    role_by_path: Mapping[str, str],
+) -> str:
+    """Classify provenance status into verified_primary, sunspec_pics, datasheet_reference, or legacy_unlinked."""
+    if not source_documents:
+        return "legacy_unlinked"
+    roles = {role_by_path.get(doc, "") for doc in source_documents}
+    if "primary_spec" in roles or "telemetry" in roles:
+        return "verified_primary"
+    if "sunspec_pics" in roles:
+        return "sunspec_pics"
+    if "datasheet_reference" in roles:
+        return "datasheet_reference"
+    return "verified_primary"
+
+
+def load_sources_index(
+    sources_dir: Path | None,
+) -> tuple[dict[str, tuple[str, ...]], dict[str, tuple[str, ...]]]:
+    """Load archived official source mappings from `sources/MANIFEST.json`.
+
+    Returns ``(by_definition_filename, by_manufacturer_key)``.
+    """
+    by_def, by_mfg, _roles = load_sources_index_with_roles(sources_dir)
+    return by_def, by_mfg
 
 
 def load_sources_by_manufacturer(sources_dir: Path | None) -> dict[str, tuple[str, ...]]:
@@ -234,6 +450,9 @@ class CatalogEntry:
     registers: int
     size_kb: float
     source_documents: tuple[str, ...] = ()
+    provenance_status: str = "legacy_unlinked"
+    display_label: str | None = None
+    legacy_alias: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -248,6 +467,9 @@ class CatalogEntry:
             "registers": self.registers,
             "size_kb": self.size_kb,
             "source_documents": list(self.source_documents),
+            "provenance_status": self.provenance_status,
+            "display_label": self.display_label,
+            "legacy_alias": self.legacy_alias,
         }
 
 
@@ -392,7 +614,7 @@ def search_catalog(
         candidate_sources = resolved_dir.parent / "sources"
         if candidate_sources.is_dir():
             effective_sources = candidate_sources
-    sources_by_def, sources_by_mfg = load_sources_index(effective_sources)
+    sources_by_def, sources_by_mfg, role_by_path = load_sources_index_with_roles(effective_sources)
 
     query_cf = query.strip().casefold()
     mfg_cf = manufacturer.strip().casefold()
@@ -415,8 +637,18 @@ def search_catalog(
             rel_csv = csv_path.relative_to(resolved_dir).as_posix()
         except ValueError:
             continue
+        rel_parts = rel_csv.split("/")
+        range_name = rel_parts[1] if len(rel_parts) >= 3 else model
+        folder_mfg = rel_parts[0] if len(rel_parts) >= 2 else mfg
+        alias_info = resolve_legacy_range_alias(folder_mfg, range_name, category)
+        display_label = str(alias_info["canonical_label"]) if alias_info else None
+        legacy_alias = str(alias_info["key"]) if alias_info else None
+        alias_terms = " ".join(alias_info.get("search_terms", ())) if alias_info else ""
         if query_cf:
-            haystack = f"{mfg} {model} {category} {csv_path.name} {rel_csv}".casefold()
+            haystack = (
+                f"{mfg} {model} {category} {csv_path.name} {rel_csv} "
+                f"{display_label or ''} {legacy_alias or ''} {alias_terms}"
+            ).casefold()
             if query_cf not in haystack:
                 continue
 
@@ -435,12 +667,13 @@ def search_catalog(
             size_kb = 0.0
 
         # Resolve exact file provenance first, then manufacturer-level fallback
-        folder_mfg = rel_csv.split("/", 1)[0] if "/" in rel_csv else mfg
         src_docs = (
             sources_by_def.get(csv_path.name.casefold())
             or sources_by_mfg.get(_normalize_key(mfg))
             or sources_by_mfg.get(_normalize_key(folder_mfg), ())
         )
+        effective_docs = (indexed_source,) if indexed_source else src_docs
+        prov_status = classify_source_provenance(effective_docs, role_by_path)
 
         matched.append(
             CatalogEntry(
@@ -454,7 +687,10 @@ def search_catalog(
                 has_ini=has_ini,
                 registers=reg_count,
                 size_kb=size_kb,
-                source_documents=(indexed_source,) if indexed_source else src_docs,
+                source_documents=effective_docs,
+                provenance_status=prov_status,
+                display_label=display_label,
+                legacy_alias=legacy_alias,
             )
         )
 

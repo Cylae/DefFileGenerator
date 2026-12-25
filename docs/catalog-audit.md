@@ -1,10 +1,10 @@
 # Catalog audit · Audit du catalogue
 
-[Documentation](index.md) · 2026-12-23
+[Documentation](index.md) · 2026-12-25
 
 ## English
 
-The production catalog contains **205,521 CSV data rows** across **864 definitions** (**1,728 CSV/INI files** across **164 manufacturers**, passing `864 / 864` in `scripts/validate_production.py` and `deffilegen catalog verify` with zero `CMD_*` `Action=4` divergences), backed by **426 SHA-256 archived documents** across **93 manufacturers** in `sources/MANIFEST.json` and **257 per-vendor `README_DOC.md` guides**.
+The production catalog contains **205,358 CSV data rows** across **864 definitions** (**1,728 CSV/INI files** across **164 manufacturers**, passing `864 / 864` in `scripts/validate_production.py` and `deffilegen catalog verify` with zero `CMD_*` `Action=4` divergences and **0 genuine unresolved `ADDRESS_OVERLAP` defects**), backed by **426 SHA-256 archived documents** across **93 manufacturers** in `sources/MANIFEST.json` and **257 per-vendor `README_DOC.md` guides**.
 
 All **1,728 files** match the SHA-256 values recorded in their range `VERSIONS.json` ledgers, and rebuilding every Classic `.ini` file in memory with the compatibility renderer reproduces identical bytes (`deffilegen catalog regenerate-ini --check`: `864/864 up_to_date, stale=0, errors=0`). Deterministic full-pack builds via `scripts/rebuild_definitions.py` output **888 CSV / 881 INI / 111 lossless `classic-split64/` variants** (`generated_definitions/webdyn-definitions.zip`). The paired catalog regression (`tests/test_paired_catalog_metadata.py`) verifies those properties, including file sizes and row counts in `production/CATALOG.json`.
 
@@ -16,7 +16,7 @@ The additional isolated generation check ran twice for 71 vendor outputs across 
 
 ## Français
 
-Le catalogue de production contient **205 521 lignes de données CSV** réparties sur **864 définitions** (**1 728 fichiers CSV/INI** pour **164 fabricants**, validés `864 / 864` par `scripts/validate_production.py` et `deffilegen catalog verify` avec zéro divergence `CMD_*` `Action=4`), appuyés par **426 documents archivés SHA-256** sur **93 fabricants** dans `sources/MANIFEST.json` et **257 guides de traçabilité `README_DOC.md` par fabricant**.
+Le catalogue de production contient **205 358 lignes de données CSV** réparties sur **864 définitions** (**1 728 fichiers CSV/INI** pour **164 fabricants**, validés `864 / 864` par `scripts/validate_production.py` et `deffilegen catalog verify` avec zéro divergence `CMD_*` `Action=4` et **0 chevauchement `ADDRESS_OVERLAP` réel non résolu**), appuyés par **426 documents archivés SHA-256** sur **93 fabricants** dans `sources/MANIFEST.json` et **257 guides de traçabilité `README_DOC.md` par fabricant**.
 
 Les empreintes SHA-256 des **1 728 fichiers** correspondent aux historiques `VERSIONS.json` de gamme, et la régénération en mémoire des INI historiques reproduit exactement les octets publiés (`deffilegen catalog regenerate-ini --check` : `864/864` à jour, `0` obsolète, `0` erreur). La reconstruction complète via `scripts/rebuild_definitions.py` produit **888 CSV / 881 INI / 111 variantes sans perte `classic-split64/`** (`generated_definitions/webdyn-definitions.zip`). Le test de cohérence (`tests/test_paired_catalog_metadata.py`) vérifie aussi les tailles et les nombres de lignes de l’index `production/CATALOG.json`.
 
@@ -40,6 +40,49 @@ Un contrôle complémentaire a généré deux fois 71 sorties ABB, Carlo Gavazzi
 
 - **English:** Executed a full double-pass regeneration matrix across all 18 vendor engines (`tests/test_massive_regeneration_matrix.py`), all 655 `production/` INI regenerations, 24 `catalog/` (`Gill` + `IMT`) pairs, and all 394 `sources/MANIFEST.json` SHA-256 archives. Cross-verified existing archived definitions online (`Shelly/Pro_3EM` enriched from 23 to 69 registers from official `shelly-api-docs.shelly.cloud`), and generated 7 new certified definitions from official online manufacturer specifications (`Eastron/SDM230_Modbus` 27 regs, `Eastron/SDM72D_M` 40 regs, `Shelly/Pro_EM_50` 39 regs, `Lovato/DMG_Series` 35 regs, `Lambrecht/uSonic_Modbus` 11 regs, `Moxa/ioLogik_E1242` 29 regs, `Teltonika/RUTX11` 17 regs), bringing `production/` to **655 definitions** (**1,310 files**, **185,893 CSV data rows**, **152 manufacturers**) and `sources/MANIFEST.json` to **394 documents** across **77 manufacturers**.
 - **Français :** Exécution d'une matrice de régénération complète en double passe sur les 18 moteurs constructeurs (`tests/test_massive_regeneration_matrix.py`), les 655 paires `production/`, les 24 paires `catalog/` (`Gill` + `IMT`) et les 394 empreintes SHA-256 de `sources/MANIFEST.json`. Vérification en ligne de définitions existantes (`Shelly/Pro_3EM` enrichi de 23 à 69 registres depuis `shelly-api-docs.shelly.cloud`) et génération de 7 nouvelles définitions certifiées depuis des documentations officielles en ligne (`Eastron/SDM230_Modbus` 27 reg., `Eastron/SDM72D_M` 40 reg., `Shelly/Pro_EM_50` 39 reg., `Lovato/DMG_Series` 35 reg., `Lambrecht/uSonic_Modbus` 11 reg., `Moxa/ioLogik_E1242` 29 reg., `Teltonika/RUTX11` 17 reg.), portant `production/` à **655 définitions** (**1 310 fichiers**, **185 893 lignes CSV**, **152 fabricants**) et `sources/MANIFEST.json` à **394 documents** sur **77 fabricants**.
+
+## 2026-12-25 Phase 4 — Overlap Audit, QualityScorecard & Legacy Range Rationalization
+
+### 1. QualityScorecard & Source Provenance (`production/CATALOG.json`)
+
+Every definition in `production/` (**864** files) and `catalog/` (**24** files) is scored deterministically (`0..100`) by `compute_quality_scorecard()` using 5 dimensions (`syntax_and_pillars`, `overlap_hygiene`, `semantic_tags`, `units_and_scaling`, `verification_and_packing` with real companion `.ini` packing efficiency) and embedded in `production/CATALOG.json` (`items[*].quality_scorecard`, `items[*].source_provenance_status`, and top-level `scorecard_summary`):
+
+| Catalog | Files | Avg Score | Min / Max | Grades (`A+` / `A` / `B` / `C` / `D` / `F`) | Genuine `ADDRESS_OVERLAP` | `VALID_BITFIELD_VIEW` |
+|---|---:|---:|---:|---|---:|---:|
+| `production/` | 864 | 81.43 | 70 / 98 | `30 / 65 / 759 / 10 / 0 / 0` | **0** | 782 |
+| `catalog/` (`Gill` + `IMT`) | 24 | 87.54 | 85 / 88 | `0 / 17 / 7 / 0 / 0 / 0` | **0** | 0 |
+
+- **Source Provenance Breakdown (`production/`)**: `verified_primary` (**697**), `sunspec_pics` (**33**), `datasheet_reference` (**5**), `legacy_unlinked` (**129**). All **24** `catalog/` definitions carry `verified_primary` provenance via hash-pinned `definitions.index.json` manifests.
+
+### 2. Overlap Audit Classification Across the 24 Baseline Files (944 Baseline Warnings -> 0 Genuine Overlaps)
+
+`DefFileGenerator/semantics/auditor.py` (`audit_csv_overlaps`) classifies non-colliding `BITS`/`U8`/`I8` sub-word slices sharing a base address solely with a parent whole word (`U16`/`I16`/`U32`/`I32`) as `INFO` (`VALID_BITFIELD_VIEW` / `VALID_MULTI_VIEW`), while preserving strict `ADDRESS_OVERLAP` detection for all true word collisions, duplicate registers, and colliding bit/byte slices (while keeping `DefFileGenerator/core/types_and_addresses.py:check_address_overlap` 100% backward compatible).
+
+| File / Range | Baseline `ADDRESS_OVERLAP` | Classification & Action Taken | Post-Audit `ADDRESS_OVERLAP` | `VALID_BITFIELD_VIEW` |
+|---|---:|---|---:|---:|
+| `AnswerDrives/Inverter` | 82 | `VALID_BITFIELD_VIEW` (non-colliding `BITS` slices on `U16` status/trip words) | 0 | 82 |
+| `AnswerDrives/Solargate` | 82 | `VALID_BITFIELD_VIEW` (non-colliding `BITS` slices on `U16` status/trip words) | 0 | 82 |
+| `Efacec/PV250HE_PV375HE` | 52 | `VALID_BITFIELD_VIEW` (non-colliding `BITS` slices on `U16` alarm words) | 0 | 52 |
+| `Monichek/CombinerBox` | 4 | `VALID_BITFIELD_VIEW` (`263_0_1..3_1` `BITS` on `263` `U16`) | 0 | 4 |
+| `Siemens/DCMonitor_Monichek` | 4 | `VALID_BITFIELD_VIEW` (`263_0_1..3_1` `BITS` on `263` `U16`) | 0 | 4 |
+| `Siemens/GAMESA_Proteus` | 468 | `VALID_BITFIELD_VIEW` (non-colliding `BITS` slices on `U16` words) | 0 | 468 |
+| `FoxESS/P3_H3_Pro` | 25 | **Fixed**: changed parent words `39063/39065/39067/39068/39069/46001` from `_0_16;BITS` to `U16` | 0 | 25 |
+| `Growatt/W_Growatt` | 2 | **Fixed**: moved `3103_1_1` & `3103_2_1` standby bits to `3104_1_1` & `3104_2_1` | 0 | 0 |
+| `Huawei/364233-A`, `364233-A_noBF`, `Modbus_364233-A` (3 files) | 9 (3 each) | **Fixed**: removed bogus `BitOffset:4..8` rows, mapped `32321_1_1`/`32321_2_1`, fixed `32325` `U32` & `32327` `U32` | 0 | 0 |
+| `Huawei/60-HV`, `MODBUS_60-HV`, `81012141820`, `MODBUS_81012141820` (4 files) | 16 (4 each) | **Fixed**: removed bogus `BitOffset:4..8` rows, fixed `32321_0_1`/`32321_1_1`/`32321_2_1` | 0 | 0 |
+| `Huawei/SUN2000` | 15 | **Fixed**: removed bogus `BitOffset:4..8` & 11 colliding `0xXX_500XX` placeholder rows, fixed `32321_1_1`/`32321_2_1` | 0 | 0 |
+| `Ingeteam/MODBUS_INGETEAM` | 8 | **Fixed**: qualified low-byte string currents `30005..30012` as `30005_0..30012_0` (`U8`) | 0 | 0 |
+| `Ingeteam/Modbus_PowerBlock` | 1 | **Fixed**: removed corrupted `78_0;I8;Stop events3;WIND_SPEED;0.0` row | 0 | 0 |
+| `PDL/Elite440` | 4 | **Fixed**: `Billing Trigger` -> Coil FC1 (`1`), `Flags ***` bits -> `40750_0_1..15_1`, `Special Flags` bits -> `40756_0_1..2_1` | 0 | 19 |
+| `PQPlus/UMD96` | 16 | **Fixed**: removed 16 duplicate endian-test rows at `8192`/`8196` | 0 | 0 |
+| `Pixii/PowerShaper` | 12 | **Fixed**: removed 8 redundant `(LSB)` words + 3 duplicate `set- point` rows, fixed `30157` `Module status` -> `U16` | 0 | 0 |
+| `Sinapsi/TCP_Modbus_Server` | 32 | **Fixed**: rebuilt 55 clean registers from `MOD_05_B_OF_TCP_MODBUS_SERVER_SL_Rev2.pdf` (real addresses, no legend rows) | 0 | 0 |
+| `Webdyn/Sens_IO` | 50 | **Fixed**: merged `UNIT_ID` onto `6`, removed colliding `6_1`, `100_1`, `118_1`, `121_1` | 0 | 46 |
+| `YaskawaSolectria/XGI_1000` | 62 | **Fixed**: rebuilt 250 SunSpec registers from `docr-070999-a` PDF (removed overview/example/bit-index duplicates) | 0 | 0 |
+
+### 3. Legacy Range Alias Rationalization (`legacy_range_aliases`)
+
+To keep 100% backward compatibility for all existing `production/<Manufacturer>/<Range>/` paths while improving search and UI display clarity, `DefFileGenerator/catalog_service.py` (`LEGACY_RANGE_ALIASES`, `resolve_legacy_range_alias`) and `production/CATALOG.json` (`legacy_range_aliases`) index **56** site-specific, legacy-year, generic-baseline, and legacy-variant range aliases (including `Alan/india_Alan`, `AnswerDrives/2009_WebdynSunPM`, `Waaree/new`, `Schneider/new`, `Sineng/central_New`, `SolarEdge/FromIndia`, `Generic/*`, `Delta/*`, and `Kaco/*`).
 
 ## Commands · Commandes
 
