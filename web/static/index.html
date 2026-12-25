@@ -10,16 +10,18 @@
 </head>
 
 <body>
+    <a href="#mainContent" class="skip-link" data-i18n="skipToMain">Skip to main content</a>
     <div id="toastContainer" class="toast-container" role="status" aria-live="polite"></div>
     <header class="app-header">
         <div class="logo">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
             </svg>
             <h1>WebdynSunPM <span>DefGen Studio</span></h1>
         </div>
         <div class="header-badges" style="display: flex; gap: 8px; align-items: center;">
-            <button id="themeToggleBtn" class="btn btn-secondary btn-sm" style="padding: 4px 10px; font-size: 0.8rem; border-radius: 20px;" title="Toggle Light / Dark mode">◐ Theme</button>
+            <button id="langToggleBtn" type="button" class="btn btn-secondary btn-sm" style="padding: 4px 10px; font-size: 0.8rem; border-radius: 20px;" aria-label="Switch language (English / French)">🌐 EN / FR</button>
+            <button id="themeToggleBtn" type="button" class="btn btn-secondary btn-sm" style="padding: 4px 10px; font-size: 0.8rem; border-radius: 20px;" title="Toggle Light / Dark mode">◐ Theme</button>
             <span id="knowledgePill" class="header-badge"
                 style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);">🧠
                 Knowledge base</span>
@@ -28,27 +30,29 @@
         </div>
     </header>
 
-    <main class="container">
+    <main id="mainContent" class="container" tabindex="-1">
         <!-- Tab Navigation Bar -->
         <nav class="nav-tabs" id="navTabs" role="tablist" aria-label="Studio Modules">
             <button class="nav-tab active" id="tabBtnConvert" data-tab="tab-convert" role="tab" aria-selected="true"
-                aria-controls="tab-convert" tabindex="0"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Convert datasheet</button>
+                aria-controls="tab-convert" tabindex="0"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg><span data-i18n="navConvert">Convert datasheet</span></button>
             <button class="nav-tab" id="tabBtnDiscovery" data-tab="tab-discovery" role="tab" aria-selected="false"
-                aria-controls="tab-discovery" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg>Discovery</button>
+                aria-controls="tab-discovery" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span data-i18n="navDiscovery">Discovery</span></button>
             <button class="nav-tab" id="tabBtnSunspec" data-tab="tab-sunspec" role="tab" aria-selected="false"
-                aria-controls="tab-sunspec" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg>SunSpec Studio</button>
+                aria-controls="tab-sunspec" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg><span data-i18n="navSunspec">SunSpec Studio</span></button>
             <button class="nav-tab" id="tabBtnTag" data-tab="tab-tag" role="tab" aria-selected="false"
-                aria-controls="tab-tag" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h9l9 9-9 9-9-9zM8 8h.1"/></svg>SunPM tagger</button>
+                aria-controls="tab-tag" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h9l9 9-9 9-9-9zM8 8h.1"/></svg><span data-i18n="navTag">SunPM tagger</span></button>
             <button class="nav-tab" id="tabBtnAudit" data-tab="tab-audit" role="tab" aria-selected="false"
-                aria-controls="tab-audit" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l9 4v5q0 7-9 11Q3 18 3 11V6zM8 12l3 3 5-6"/></svg>Audit & validate</button>
+                aria-controls="tab-audit" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l9 4v5q0 7-9 11Q3 18 3 11V6zM8 12l3 3 5-6"/></svg><span data-i18n="navAudit">Audit & validate</span></button>
             <button class="nav-tab" id="tabBtnLibrary" data-tab="tab-library" role="tab" aria-selected="false"
-                aria-controls="tab-library" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 4l5 16"/></svg>Library <span id="navLibraryCountBadge"></span></button>
+                aria-controls="tab-library" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 4l5 16"/></svg><span data-i18n="navLibrary">Library</span> <span id="navLibraryCountBadge"></span></button>
             <button class="nav-tab" id="tabBtnVersions" data-tab="tab-versions" role="tab" aria-selected="false"
-                aria-controls="tab-versions" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6M12 7v5l3 2"/></svg>Versions & Commits</button>
+                aria-controls="tab-versions" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6M12 7v5l3 2"/></svg><span data-i18n="navVersions">Versions & Commits</span></button>
             <button class="nav-tab" id="tabBtnDuplicates" data-tab="tab-duplicates" role="tab" aria-selected="false"
-                aria-controls="tab-duplicates" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg>Duplicates & Quality</button>
+                aria-controls="tab-duplicates" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span data-i18n="navDuplicates">Duplicates & Quality</span></button>
             <button class="nav-tab" id="tabBtnAuditTrail" data-tab="tab-audit-trail" role="tab" aria-selected="false"
-                aria-controls="tab-audit-trail" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></svg>Audit trail</button>
+                aria-controls="tab-audit-trail" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></svg><span data-i18n="navAuditTrail">Audit trail</span></button>
+            <button class="nav-tab" id="tabBtnLab" data-tab="tab-lab" role="tab" aria-selected="false"
+                aria-controls="tab-lab" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg><span data-i18n="navLab">Virtual Modbus Lab</span></button>
         </nav>
 
         <!-- ======================================================== -->
@@ -56,19 +60,19 @@
         <!-- ======================================================== -->
         <div id="tab-convert" class="tab-pane active" role="tabpanel" aria-labelledby="tabBtnConvert">
             <section class="card upload-card">
-                <h2>1. Upload a register map</h2>
-                <p class="subtitle">Supports PDF datasheets, Excel workbooks, delimited text maps, XML and JSON.</p>
+                <h2 data-i18n="uploadTitle">1. Upload a register map</h2>
+                <p class="subtitle" data-i18n="uploadSubtitle">Supports PDF datasheets, Excel workbooks, delimited text, Markdown, HTML, DOCX, YAML, XML and JSON.</p>
 
                 <div class="drop-zone" id="dropZone">
                     <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="1.5">
+                        stroke-width="1.5" aria-hidden="true">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                         <polyline points="17 8 12 3 7 8" />
                         <line x1="12" y1="3" x2="12" y2="15" />
                     </svg>
                     <p>Drag & drop your datasheet or <label for="fileInput" class="browse-link">browse</label></p>
-                    <span class="file-types">Up to 10 MiB · .pdf, .xlsx, .xls, .xlsm, .xltx, .xltm, .csv, .tsv, .txt, .xml, .json</span>
-                    <input type="file" id="fileInput" accept=".pdf,.xlsx,.xls,.xlsm,.xltx,.xltm,.csv,.tsv,.txt,.xml,.json" hidden>
+                    <span class="file-types">Up to 10 MiB · .pdf, .xlsx, .xls, .xlsm, .xltx, .xltm, .csv, .tsv, .txt, .xml, .json, .md, .html, .htm, .docx, .yaml, .yml</span>
+                    <input type="file" id="fileInput" accept=".pdf,.xlsx,.xls,.xlsm,.xltx,.xltm,.csv,.tsv,.txt,.xml,.json,.md,.html,.htm,.docx,.yaml,.yml" hidden>
                 </div>
                 <div id="fileDetails" class="file-details hidden">
                     <span id="fileName">file.pdf</span>
@@ -77,7 +81,7 @@
             </section>
 
             <section class="card config-card">
-                <h2>2. Configure the definition</h2>
+                <h2 data-i18n="configTitle">2. Configure the definition</h2>
                 <form id="convertForm" class="config-grid">
                     <div class="form-group">
                         <label for="mfgInput">Manufacturer Name *</label>
@@ -159,35 +163,50 @@
                             <option value="strict">Strict Reject</option>
                         </select>
                     </div>
+                    <div class="form-group">
+                        <label for="exportTargetsSelect">Additional Export Backend</label>
+                        <select id="exportTargetsSelect">
+                            <option value="" selected>WebdynSunPM CSV Only</option>
+                            <option value="home_assistant">Home Assistant YAML</option>
+                            <option value="telegraf">Telegraf Modbus TOML</option>
+                            <option value="mbpoll">mbpoll Diagnostics Script</option>
+                            <option value="ir_json">Canonical IR v3 JSON</option>
+                            <option value="sunspec_json">SunSpec PICS JSON</option>
+                            <option value="commissioning_bundle">Commissioning HTML Bundle</option>
+                        </select>
+                    </div>
                     <div class="form-group" style="justify-content: center;">
-                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 24px;">
+                        <label for="autoTagCheck" style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 24px;">
                             <input type="checkbox" id="autoTagCheck" checked> Enrich with SunPM tags
                         </label>
-                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px;">
+                        <label for="sortRegistersCheck" style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px;">
                             <input type="checkbox" id="sortRegistersCheck"> Sort registers (FC + addr)
                         </label>
-                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px;">
+                        <label for="canonicalizeUnitsCheck" style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px;">
                             <input type="checkbox" id="canonicalizeUnitsCheck"> Canonicalize units
                         </label>
-                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px;">
+                        <label for="extractUnitsCheck" style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px;">
                             <input type="checkbox" id="extractUnitsCheck"> Extract units from names
                         </label>
-                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px;">
+                        <label for="emitIniCheck" style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px;">
                             <input type="checkbox" id="emitIniCheck"> Generate Classic .ini
                         </label>
-                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px;">
+                        <label for="verifyLoopbackCheck" style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px;">
                             <input type="checkbox" id="verifyLoopbackCheck"> Verify via Virtual Modbus
+                        </label>
+                        <label for="enableOcrCheck" style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 6px;">
+                            <input type="checkbox" id="enableOcrCheck"> Enable PDF OCR fallback
                         </label>
                     </div>
                 </form>
                 <div class="action-bar">
                     <button id="convertBtn" class="btn btn-primary" disabled>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
+                            stroke-width="2" aria-hidden="true">
                             <polyline points="23 4 23 10 17 10" />
                             <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
                         </svg>
-                        Extract & Generate Definition
+                        <span data-i18n="convertBtnText">Extract &amp; Generate Definition</span>
                     </button>
                 </div>
                 <div id="convertErrorBox" class="hidden" style="margin-top: 14px; padding: 14px; border-radius: 8px; background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #ef4444; font-size: 0.9rem;">
@@ -205,12 +224,13 @@
                 <div class="results-header">
                     <div>
                         <h2>3. Generated WebdynSunPM Definition</h2>
-                        <span id="registerBadge" class="badge">0 registers</span>
+                        <span id="registerBadge" class="badge" aria-live="polite">0 registers</span>
                         <span id="validBadge" class="badge badge-success">Valid</span>
                         <span id="qualityScoreBadge" class="badge hidden"></span>
                         <span id="loopbackBadge" class="badge hidden"></span>
                     </div>
                     <div class="header-actions">
+                        <label for="previewFilterInput" class="sr-only">Filter converted registers</label>
                         <input type="text" id="previewFilterInput" class="filter-input"
                             placeholder="🔍 Filter registers...">
                         <button id="copyBtn" class="btn btn-secondary" title="Copy CSV to clipboard">
@@ -221,7 +241,7 @@
                         </button>
                         <button id="downloadBtn" class="btn btn-success">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
+                                stroke-width="2" aria-hidden="true">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                                 <polyline points="7 10 12 15 17 10" />
                                 <line x1="12" y1="15" x2="12" y2="3" />
@@ -230,6 +250,10 @@
                         </button>
                     </div>
                 </div>
+
+                <div id="convertScorecardPanel" class="hidden" aria-live="polite" style="margin-bottom: 12px;"></div>
+                <div id="convertPackingPanel" class="hidden" style="margin-bottom: 12px;"></div>
+                <div id="convertExportedPanel" class="hidden" style="margin-bottom: 12px;"></div>
 
                 <div id="convertFileSwitcher" class="hidden" style="margin-bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
                     <span style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">Available Profiles:</span>
@@ -253,6 +277,41 @@
                         </thead>
                         <tbody id="previewBody"></tbody>
                     </table>
+                </div>
+            </section>
+
+            <!-- Batch Multi-File Compiler Card -->
+            <section id="batchConvertCard" class="card">
+                <div class="results-header" style="margin-bottom: 10px;">
+                    <div>
+                        <h2 data-i18n="batchTitle">Batch Multi-File Compiler</h2>
+                        <p class="subtitle" data-i18n="batchSubtitle" style="margin-bottom: 0;">Compile up to 20 register maps at once (max 10 MiB total) with shared options and per-file scorecards.</p>
+                    </div>
+                    <div class="header-actions">
+                        <label for="batchFileInput" class="btn btn-secondary btn-sm" style="cursor: pointer;">📂 Select Batch Files</label>
+                        <input type="file" id="batchFileInput" multiple accept=".pdf,.xlsx,.xls,.xlsm,.xltx,.xltm,.csv,.tsv,.txt,.xml,.json,.md,.html,.htm,.docx,.yaml,.yml" hidden>
+                        <button type="button" id="batchClearBtn" class="btn btn-secondary btn-sm">✕ Clear</button>
+                        <button type="button" id="batchConvertBtn" class="btn btn-primary btn-sm" data-i18n="batchRunBtn" disabled>Compile Batch</button>
+                    </div>
+                </div>
+                <div id="batchFileList" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 10px;" aria-live="polite">No batch files selected.</div>
+                <div id="batchResultsSection" class="hidden">
+                    <div style="margin-bottom: 10px;">
+                        <span id="batchSummaryBadge" class="badge badge-info" aria-live="polite">0/0 succeeded</span>
+                    </div>
+                    <div class="table-wrapper" style="max-height: 300px;">
+                        <table id="batchResultsTable">
+                            <thead>
+                                <tr>
+                                    <th>Source File</th>
+                                    <th>Status</th>
+                                    <th>Quality Scorecard</th>
+                                    <th>Download</th>
+                                </tr>
+                            </thead>
+                            <tbody id="batchResultsBody"></tbody>
+                        </table>
+                    </div>
                 </div>
             </section>
         </div>
@@ -525,6 +584,7 @@
                         <span id="tagRegisterBadge" class="badge">0 registers</span>
                     </div>
                     <div class="header-actions">
+                        <label for="tagFilterInput" class="sr-only">Filter tagged registers</label>
                         <input type="text" id="tagFilterInput" class="filter-input"
                             placeholder="🔍 Filter tagged registers...">
                         <button id="tagCopyBtn" class="btn btn-secondary" title="Copy Enriched CSV to clipboard">
@@ -740,6 +800,7 @@
                 <p class="subtitle">Verifiable chronological history of all integrations, generations, and certifications in the repository.</p>
 
                 <div class="search-bar" style="margin-bottom: 16px;">
+                    <label for="auditTrailSearchInput" class="sr-only">Filter audit trail events</label>
                     <input type="text" id="auditTrailSearchInput"
                         placeholder="🔍 Filter events by manufacturer, equipment, or action...">
                 </div>
@@ -785,6 +846,7 @@
 
                 <!-- Search and Filters -->
                 <div class="search-bar" style="margin-bottom: 16px;">
+                    <label for="versionsSearchInput" class="sr-only">Filter commits</label>
                     <input type="text" id="versionsSearchInput"
                         placeholder="🔍 Filter commits by message, author, hash, or tag...">
                 </div>
@@ -858,6 +920,7 @@
                     <!-- Sub-pane 2: File Manifest -->
                     <div id="manifestViewPane" class="hidden">
                         <div class="search-bar" style="margin-bottom: 12px;">
+                            <label for="manifestFilterInput" class="sr-only">Filter manifest files</label>
                             <input type="text" id="manifestFilterInput" placeholder="🔍 Filter manifest files...">
                         </div>
                         <div class="table-wrapper" style="max-height: 400px;">
@@ -881,6 +944,59 @@
                     </div>
                 </div>
             </section>
+
+            <!-- Side-by-Side Definition Diff Workbench -->
+            <section id="diffWorkbenchCard" class="card">
+                <div class="results-header" style="margin-bottom: 12px;">
+                    <div>
+                        <h2 data-i18n="diffTitle">Side-by-Side Definition Diff Workbench</h2>
+                        <p class="subtitle" style="margin-bottom: 0;">Compare any two catalog definitions or pasted CSV payloads register-by-register.</p>
+                    </div>
+                    <button type="button" id="diffCompareBtn" class="btn btn-primary btn-sm" data-i18n="diffCompareBtn">Compare Definitions</button>
+                </div>
+                <div class="config-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+                    <div class="form-group">
+                        <label for="diffLeftSourceSelect">Left Source Catalog</label>
+                        <select id="diffLeftSourceSelect">
+                            <option value="production" selected>Production</option>
+                            <option value="definitions">Archives</option>
+                            <option value="supplementary">Supplementary</option>
+                        </select>
+                        <label for="diffLeftFilenameInput">Left Filename</label>
+                        <input type="text" id="diffLeftFilenameInput" placeholder="e.g. MET_Shelly_Pro_3EM_Generic.csv">
+                        <label for="diffLeftCsvInput">Or Paste Left CSV (Optional)</label>
+                        <textarea id="diffLeftCsvInput" rows="3" class="cell-input" placeholder="Modbus;Inverter;..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="diffRightSourceSelect">Right Source Catalog</label>
+                        <select id="diffRightSourceSelect">
+                            <option value="production" selected>Production</option>
+                            <option value="definitions">Archives</option>
+                            <option value="supplementary">Supplementary</option>
+                        </select>
+                        <label for="diffRightFilenameInput">Right Filename</label>
+                        <input type="text" id="diffRightFilenameInput" placeholder="e.g. MET_Eastron_SDM630_Modbus_Generic.csv">
+                        <label for="diffRightCsvInput">Or Paste Right CSV (Optional)</label>
+                        <textarea id="diffRightCsvInput" rows="3" class="cell-input" placeholder="Modbus;Inverter;..."></textarea>
+                    </div>
+                </div>
+                <div id="diffWorkbenchResults" class="hidden" style="margin-top: 16px;">
+                    <div id="diffWorkbenchSummary" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;" aria-live="polite"></div>
+                    <div class="table-wrapper" style="max-height: 360px;">
+                        <table id="diffWorkbenchTable">
+                            <thead>
+                                <tr>
+                                    <th style="width: 100px;">Status</th>
+                                    <th>Left Definition</th>
+                                    <th>Right Definition</th>
+                                    <th>Changed Fields</th>
+                                </tr>
+                            </thead>
+                            <tbody id="diffWorkbenchTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
         </div>
 
         <!-- ======================================================== -->
@@ -894,6 +1010,7 @@
                         <span id="dupGlobalStatusBadge" class="badge badge-success">Audit Ready</span>
                     </div>
                     <div style="display: flex; gap: 8px; align-items: center;">
+                        <label for="dupPathInput" class="sr-only">Target directory for duplicate scan</label>
                         <input type="text" id="dupPathInput" value="production" style="background: var(--bg-surface); border: 1px solid var(--border); color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 0.85rem; width: 140px;" title="Target directory">
                         <button id="scanDuplicatesBtn" class="btn btn-primary btn-sm">🔄 Scan Duplicates</button>
                     </div>
@@ -958,6 +1075,7 @@
 
                 <!-- Filter Input -->
                 <div class="search-bar" style="margin-bottom: 20px;">
+                    <label for="dupSearchInput" class="sr-only">Filter duplicates</label>
                     <input type="text" id="dupSearchInput" placeholder="🔍 Filter duplicates by file, model, or manufacturer...">
                 </div>
 
@@ -1042,6 +1160,155 @@
                     </div>
                 </div>
             </section>
+
+            <!-- Catalog Quality Observatory -->
+            <section id="qualityObservatoryCard" class="card">
+                <div class="results-header" style="margin-bottom: 12px;">
+                    <div>
+                        <h2 data-i18n="qualityObsTitle">Catalog Quality Observatory</h2>
+                        <p class="subtitle" style="margin-bottom: 0;">Deterministic 0–100 QualityScorecard metrics, semantic tag coverage, and Classic .ini packing efficiency across the catalog.</p>
+                    </div>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <label for="qualityObsSourceSelect" class="sr-only">Catalog source for Quality Observatory</label>
+                        <select id="qualityObsSourceSelect" class="filter-input" style="min-width: 140px;">
+                            <option value="production" selected>Production</option>
+                            <option value="definitions">Archives</option>
+                            <option value="supplementary">Supplementary</option>
+                        </select>
+                        <button type="button" id="loadQualityObservatoryBtn" class="btn btn-primary btn-sm" data-i18n="qualityObsLoadBtn">Load Quality Observatory</button>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px;">
+                    <div style="background: var(--bg-surface, #1e293b); border: 1px solid var(--border); border-radius: 8px; padding: 12px;">
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Evaluated Models</div>
+                        <div id="qualityObsKpiTotal" style="font-size: 1.4rem; font-weight: 700;">—</div>
+                    </div>
+                    <div style="background: var(--bg-surface, #1e293b); border: 1px solid var(--border); border-radius: 8px; padding: 12px;">
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Average Quality Score</div>
+                        <div id="qualityObsKpiAvgScore" style="font-size: 1.4rem; font-weight: 700; color: var(--success);">—</div>
+                    </div>
+                    <div style="background: var(--bg-surface, #1e293b); border: 1px solid var(--border); border-radius: 8px; padding: 12px;">
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Avg Tag Coverage</div>
+                        <div id="qualityObsKpiTagCov" style="font-size: 1.4rem; font-weight: 700; color: var(--accent);">—</div>
+                    </div>
+                </div>
+                <div id="qualityObsGradesBadges" style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;" aria-live="polite"></div>
+                <div class="search-bar" style="margin-bottom: 12px;">
+                    <label for="qualityObsFilterInput" class="sr-only">Filter quality observatory entries</label>
+                    <input type="text" id="qualityObsFilterInput" placeholder="🔍 Filter observatory by filename, vendor, model, or grade...">
+                </div>
+                <div class="table-wrapper" style="max-height: 320px;">
+                    <table id="qualityObsTable">
+                        <thead>
+                            <tr>
+                                <th>Definition File</th>
+                                <th>Manufacturer · Model</th>
+                                <th>Registers</th>
+                                <th>Scorecard</th>
+                                <th>Tag Coverage</th>
+                                <th>INI Packing</th>
+                            </tr>
+                        </thead>
+                        <tbody id="qualityObsTableBody">
+                            <tr><td colspan="6" style="text-align: center; color: var(--text-secondary);">Click 'Load Quality Observatory' to analyze catalog scorecards.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- TAB 8: VIRTUAL MODBUS LAB                                -->
+        <!-- ======================================================== -->
+        <div id="tab-lab" class="tab-pane hidden" role="tabpanel" aria-labelledby="tabBtnLab">
+            <section class="card">
+                <div class="results-header" style="margin-bottom: 12px;">
+                    <div>
+                        <h2 data-i18n="labTitle">Virtual Modbus Lab &amp; Fault Injector</h2>
+                        <p class="subtitle" data-i18n="labSubtitle" style="margin-bottom: 0;">Closed-loop 127.0.0.1 Modbus TCP simulation verifying CSV &amp; Classic .ini definitions with optional deterministic fault injection.</p>
+                    </div>
+                    <button type="button" id="labRunBtn" class="btn btn-primary btn-sm" data-i18n="labRunBtn">Run Loopback Verification</button>
+                </div>
+                <div class="config-grid">
+                    <div class="form-group">
+                        <label for="labSourceSelect">Catalog Source</label>
+                        <select id="labSourceSelect">
+                            <option value="production" selected>Production</option>
+                            <option value="definitions">Archives</option>
+                            <option value="supplementary">Supplementary</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="labFilenameInput">Catalog Definition Filename</label>
+                        <input type="text" id="labFilenameInput" placeholder="e.g. MET_Shelly_Pro_3EM_Generic.csv" value="MET_Shelly_Pro_3EM_Generic.csv">
+                    </div>
+                    <div class="form-group">
+                        <label for="labUnitIdInput">Modbus Unit ID (1–247)</label>
+                        <input type="number" id="labUnitIdInput" value="1" min="1" max="247">
+                    </div>
+                    <div class="form-group">
+                        <label for="labMaxRegsInput">Max Registers to Simulate (1–500)</label>
+                        <input type="number" id="labMaxRegsInput" value="100" min="1" max="500">
+                    </div>
+                    <div class="form-group">
+                        <label for="labFaultModeSelect">Deterministic Fault Mode</label>
+                        <select id="labFaultModeSelect">
+                            <option value="none" selected>None (Clean Loopback)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="labFaultFcSelect">Fault Target FC (Optional)</label>
+                        <select id="labFaultFcSelect">
+                            <option value="" selected>Any FC</option>
+                            <option value="1">FC 1 (Coils)</option>
+                            <option value="2">FC 2 (Discrete)</option>
+                            <option value="3">FC 3 (Holding)</option>
+                            <option value="4">FC 4 (Input)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="labFaultAddrInput">Fault Target Address (Optional)</label>
+                        <input type="number" id="labFaultAddrInput" placeholder="Any" min="0" max="65535">
+                    </div>
+                    <div class="form-group">
+                        <label for="labFaultDelayInput">Timeout Delay (s, max 2.0)</label>
+                        <input type="number" id="labFaultDelayInput" value="0.05" min="0" max="2" step="0.05">
+                    </div>
+                    <div class="form-group" style="justify-content: center;">
+                        <label for="labVerifyIniCheck" style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-top: 22px;">
+                            <input type="checkbox" id="labVerifyIniCheck" checked> Verify Classic .ini round-trip
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: 12px;">
+                    <label for="labCsvInput">Or Paste Inline WebdynSunPM CSV (Overrides Catalog Filename)</label>
+                    <textarea id="labCsvInput" rows="3" class="cell-input" placeholder="Modbus;Inverter;Vendor;Model;;;;;;;&#10;1;3;40001;U16;;Active Power;P_AC;1.000000;0.000000;W;4"></textarea>
+                </div>
+            </section>
+
+            <section id="labResultsSection" class="card results-card hidden">
+                <div class="results-header">
+                    <div>
+                        <h2>Loopback Verification Report</h2>
+                        <span id="labStatusBadge" class="badge" aria-live="polite">Idle</span>
+                        <span id="labEndpointBadge" class="badge badge-info">127.0.0.1</span>
+                        <span id="labSignalsBadge" class="badge">CSV: 0 · INI: 0</span>
+                    </div>
+                </div>
+                <div id="labFaultEventsList" class="audit-issues" style="margin-bottom: 12px;"></div>
+                <div id="labMismatchesList" class="audit-issues" style="margin-bottom: 12px;"></div>
+                <div class="table-wrapper" style="max-height: 280px;">
+                    <table id="labSampleValuesTable">
+                        <thead>
+                            <tr>
+                                <th>Signal Name</th>
+                                <th>Sample Decoded Value</th>
+                            </tr>
+                        </thead>
+                        <tbody id="labSampleValuesBody"></tbody>
+                    </table>
+                </div>
+            </section>
         </div>
     </main>
 
@@ -1116,11 +1383,14 @@
                 <button id="closeInspectModalBtn" class="btn-text" style="font-size: 1.2rem; line-height: 1;" title="Close">✕</button>
             </div>
             <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px;">
+                <!-- Live Quality Scorecard Bar -->
+                <div id="inspectScorecardBar" class="hidden" aria-live="polite"></div>
+
                 <!-- Accessible Sub-Tabs inside Inspector -->
                 <div id="inspectSubTabs" class="inspect-subtabs" role="tablist" aria-label="Definition Inspector Views">
-                    <button type="button" id="inspectTabRegisters" class="inspect-subtab" role="tab" aria-selected="true">📋 WebdynSunPM Registers</button>
-                    <button type="button" id="inspectTabIni" class="inspect-subtab" role="tab" aria-selected="false">⚙️ WebdynSun Classic (.ini)</button>
-                    <button type="button" id="inspectTabWiring" class="inspect-subtab" role="tab" aria-selected="false">🔌 Wiring &amp; HD Atlas</button>
+                    <button type="button" id="inspectTabRegisters" class="inspect-subtab" role="tab" aria-selected="true" aria-controls="inspectPanelRegisters">📋 WebdynSunPM Registers</button>
+                    <button type="button" id="inspectTabIni" class="inspect-subtab" role="tab" aria-selected="false" aria-controls="inspectPanelIni">⚙️ WebdynSun Classic (.ini)</button>
+                    <button type="button" id="inspectTabWiring" class="inspect-subtab" role="tab" aria-selected="false" aria-controls="inspectPanelWiring">🔌 Wiring &amp; HD Atlas</button>
                 </div>
 
                 <!-- Sub-panel 1: Registers Table & Interactive Editor -->
@@ -1128,17 +1398,53 @@
                     <!-- Toolbar -->
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
                         <div style="display: flex; gap: 8px; align-items: center; flex: 1;">
+                            <label for="inspectFilterInput" class="sr-only">Search registers in definition</label>
                             <input type="text" id="inspectFilterInput" class="filter-input" placeholder="🔍 Search registers in definition..." style="max-width: 320px;">
-                            <span id="inspectCountBadge" class="badge">0 registers</span>
+                            <span id="inspectCountBadge" class="badge" aria-live="polite">0 registers</span>
                             <span id="inspectPillarsBadge" class="badge badge-success">✓ 5 Pillars PASS</span>
                         </div>
                         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                             <button id="inspectEditModeBtn" class="btn btn-secondary btn-sm">✏️ Edit Mode</button>
+                            <button id="inspectUndoBtn" type="button" class="btn btn-secondary btn-sm" disabled title="Undo last edit">↶ Undo</button>
+                            <button id="inspectRedoBtn" type="button" class="btn btn-secondary btn-sm" disabled title="Redo edit">↷ Redo</button>
                             <button id="inspectAddRowBtn" class="btn btn-secondary btn-sm hidden">+ Add Register</button>
                             <button id="inspectCopyBtn" class="btn btn-secondary btn-sm">📋 Copy CSV</button>
-                            <button id="inspectSaveBtn" class="btn btn-primary btn-sm hidden">💾 Save & Re-validate</button>
+                            <button id="inspectSaveBtn" class="btn btn-primary btn-sm hidden">💾 Save &amp; Re-validate</button>
                             <a id="inspectDownloadLink" class="btn btn-success btn-sm" download>⬇️ Download CSV</a>
                         </div>
+                    </div>
+
+                    <!-- Bulk Spreadsheet Toolbar (Edit Mode Only) -->
+                    <div id="inspectBulkBar" class="bulk-toolbar hidden">
+                        <label for="inspectSelectAllCheck" style="display: flex; align-items: center; gap: 4px; font-size: 0.8rem; cursor: pointer;">
+                            <input type="checkbox" id="inspectSelectAllCheck"> Select visible
+                        </label>
+                        <label for="bulkFcSelect" class="sr-only">Bulk Function Code</label>
+                        <select id="bulkFcSelect" class="cell-input" style="width: 85px;">
+                            <option value="3">FC 3</option>
+                            <option value="4">FC 4</option>
+                            <option value="1">FC 1</option>
+                            <option value="2">FC 2</option>
+                        </select>
+                        <button type="button" id="applyBulkFcBtn" class="btn btn-secondary btn-sm">Set FC</button>
+
+                        <label for="bulkActionSelect" class="sr-only">Bulk Action Code</label>
+                        <select id="bulkActionSelect" class="cell-input" style="width: 105px;">
+                            <option value="4">Action 4</option>
+                            <option value="0">Action 0</option>
+                            <option value="1">Action 1</option>
+                            <option value="2">Action 2</option>
+                            <option value="8">Action 8</option>
+                        </select>
+                        <button type="button" id="applyBulkActionBtn" class="btn btn-secondary btn-sm">Set Action</button>
+
+                        <label for="bulkUnitInput" class="sr-only">Bulk Unit</label>
+                        <input type="text" id="bulkUnitInput" class="cell-input" placeholder="Unit (e.g. W)" style="width: 95px;">
+                        <button type="button" id="applyBulkUnitBtn" class="btn btn-secondary btn-sm">Set Unit</button>
+
+                        <label for="bulkOffsetInput" class="sr-only">Bulk Address Offset</label>
+                        <input type="number" id="bulkOffsetInput" class="cell-input" placeholder="Addr Δ" value="0" style="width: 80px;">
+                        <button type="button" id="applyBulkOffsetBtn" class="btn btn-secondary btn-sm">Shift Addr</button>
                     </div>
 
                     <!-- Live Status / Issues banner in modal -->
@@ -1177,10 +1483,12 @@
                                 <span id="inspectIniStatusBadge" class="badge">Loading...</span>
                                 <span id="inspectIniReqBadge" class="badge badge-info">0 requests</span>
                                 <span id="inspectIniVarBadge" class="badge badge-info">0 variables</span>
+                                <span id="inspectIniPackingEfficiencyBadge" class="badge badge-success hidden">0% packing</span>
                             </div>
                             <button type="button" id="inspectIniCopyBtn" class="btn btn-secondary btn-sm">📋 Copy INI Preview</button>
                         </div>
                         <div id="inspectIniOmittedBox" class="hidden" style="margin-bottom: 12px; padding: 10px 14px; border-radius: 6px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); font-size: 0.85rem;"></div>
+                        <div id="inspectIniPackingVisualizer" class="packing-visualizer-box" style="margin-bottom: 12px;"></div>
                         <div id="inspectIniContent" style="display: flex; flex-direction: column; gap: 12px;">
                             <div class="table-wrapper" style="max-height: 240px; overflow-y: auto;">
                                 <table id="inspectIniRequestsTable">

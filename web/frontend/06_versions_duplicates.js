@@ -747,3 +747,197 @@
         });
     }
 
+    // =========================================================================
+    // Side-by-Side Definition Diff Workbench (/api/catalog/diff)
+    // =========================================================================
+    const diffLeftSourceSelect = document.getElementById('diffLeftSourceSelect');
+    const diffLeftFilenameInput = document.getElementById('diffLeftFilenameInput');
+    const diffLeftCsvInput = document.getElementById('diffLeftCsvInput');
+    const diffRightSourceSelect = document.getElementById('diffRightSourceSelect');
+    const diffRightFilenameInput = document.getElementById('diffRightFilenameInput');
+    const diffRightCsvInput = document.getElementById('diffRightCsvInput');
+    const diffCompareBtn = document.getElementById('diffCompareBtn');
+    const diffWorkbenchResults = document.getElementById('diffWorkbenchResults');
+    const diffWorkbenchSummary = document.getElementById('diffWorkbenchSummary');
+    const diffWorkbenchTableBody = document.getElementById('diffWorkbenchTableBody');
+    const diffWorkbenchRequest = requestSlot();
+
+    if (diffCompareBtn && diffCompareBtn.addEventListener) {
+        diffCompareBtn.addEventListener('click', async () => {
+            const payload = {
+                left_source: diffLeftSourceSelect ? (diffLeftSourceSelect.value || null) : 'production',
+                left_filename: diffLeftFilenameInput ? (diffLeftFilenameInput.value.trim() || null) : null,
+                left_csv: diffLeftCsvInput ? (diffLeftCsvInput.value.trim() || null) : null,
+                right_source: diffRightSourceSelect ? (diffRightSourceSelect.value || null) : 'production',
+                right_filename: diffRightFilenameInput ? (diffRightFilenameInput.value.trim() || null) : null,
+                right_csv: diffRightCsvInput ? (diffRightCsvInput.value.trim() || null) : null,
+            };
+            if (!payload.left_filename && !payload.left_csv) {
+                showToast('Specify a left catalog filename or paste left CSV.', 'warning');
+                return;
+            }
+            if (!payload.right_filename && !payload.right_csv) {
+                showToast('Specify a right catalog filename or paste right CSV.', 'warning');
+                return;
+            }
+            const signal = diffWorkbenchRequest.start();
+            diffCompareBtn.disabled = true;
+            diffCompareBtn.textContent = 'Comparing...';
+            try {
+                const res = await fetch('/api/catalog/diff', {
+                    method: 'POST',
+                    signal,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    throw new Error(errorDetailText(errData.detail, `HTTP ${res.status}`));
+                }
+                const data = await res.json();
+                if (signal.aborted) return;
+
+                if (diffWorkbenchSummary) {
+                    const s = data.summary || {};
+                    diffWorkbenchSummary.innerHTML = `
+                        <span class="badge badge-info">${escapeHtml(data.left_label)} (${escapeHtml(s.left_count ?? 0)}) vs ${escapeHtml(data.right_label)} (${escapeHtml(s.right_count ?? 0)})</span>
+                        <span class="badge badge-success">+${escapeHtml(s.added ?? 0)} added</span>
+                        <span class="badge badge-warning">~${escapeHtml(s.modified ?? 0)} modified</span>
+                        <span class="badge badge-error">-${escapeHtml(s.removed ?? 0)} removed</span>
+                        <span class="badge">=${escapeHtml(s.unchanged ?? 0)} unchanged</span>
+                    `;
+                }
+                if (diffWorkbenchTableBody) {
+                    diffWorkbenchTableBody.innerHTML = '';
+                    const lines = data.line_diff || [];
+                    if (lines.length === 0) {
+                        diffWorkbenchTableBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);">No register rows to compare.</td></tr>';
+                    } else {
+                        lines.slice(0, 500).forEach(item => {
+                            const tr = document.createElement('tr');
+                            const st = item.status || 'equal';
+                            tr.className = st === 'added'
+                                ? 'diff-row-added'
+                                : (st === 'removed' ? 'diff-row-removed' : (st === 'modified' ? 'diff-row-modified' : ''));
+                            const fmtSide = (row) => {
+                                if (!row) return '<span style="color:var(--text-secondary);">—</span>';
+                                return `<code>FC${escapeHtml(row.reg_type)}@${escapeHtml(row.address)}</code> <strong>${escapeHtml(row.name)}</strong> [${escapeHtml(row.data_type)}] <code>${escapeHtml(row.tag || '-')}</code> (${escapeHtml(row.factor)} / ${escapeHtml(row.unit || '-')})`;
+                            };
+                            const changesHtml = item.changes && Object.keys(item.changes).length > 0
+                                ? Object.entries(item.changes).map(([k, [ov, nv]]) => `<span class="diff-field-pill">${escapeHtml(k)}: <span class="val-old">${escapeHtml(ov || '∅')}</span>→<span class="val-new">${escapeHtml(nv || '∅')}</span></span>`).join(' ')
+                                : '<span style="color:var(--text-secondary);">—</span>';
+                            const badgeCls = st === 'added' ? 'badge-success' : (st === 'removed' ? 'badge-error' : (st === 'modified' ? 'badge-warning' : 'badge-info'));
+                            tr.innerHTML = `
+                                <td><span class="badge ${badgeCls}">${escapeHtml(st.toUpperCase())}</span></td>
+                                <td>${fmtSide(item.left)}</td>
+                                <td>${fmtSide(item.right)}</td>
+                                <td>${changesHtml}</td>
+                            `;
+                            diffWorkbenchTableBody.appendChild(tr);
+                        });
+                    }
+                }
+                diffWorkbenchResults?.classList.remove('hidden');
+            } catch (err) {
+                if (!signal.aborted) showToast(`Diff error: ${err.message}`, 'error');
+            } finally {
+                if (!signal.aborted) {
+                    diffCompareBtn.disabled = false;
+                    diffCompareBtn.textContent = t('diffCompareBtn', 'Compare Definitions');
+                }
+            }
+        });
+    }
+
+    // =========================================================================
+    // Catalog Quality Observatory (/api/catalog/quality)
+    // =========================================================================
+    const qualityObsSourceSelect = document.getElementById('qualityObsSourceSelect');
+    const loadQualityObservatoryBtn = document.getElementById('loadQualityObservatoryBtn');
+    const qualityObsKpiAvgScore = document.getElementById('qualityObsKpiAvgScore');
+    const qualityObsKpiTagCov = document.getElementById('qualityObsKpiTagCov');
+    const qualityObsKpiTotal = document.getElementById('qualityObsKpiTotal');
+    const qualityObsGradesBadges = document.getElementById('qualityObsGradesBadges');
+    const qualityObsFilterInput = document.getElementById('qualityObsFilterInput');
+    const qualityObsTableBody = document.getElementById('qualityObsTableBody');
+    const qualityObsRequest = requestSlot();
+    let qualityObsEntries = [];
+
+    function renderQualityObservatoryTable(entries) {
+        if (!qualityObsTableBody) return;
+        qualityObsTableBody.innerHTML = '';
+        if (!entries || entries.length === 0) {
+            qualityObsTableBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-secondary);">No quality entries found.</td></tr>';
+            return;
+        }
+        entries.slice(0, 300).forEach(entry => {
+            const tr = document.createElement('tr');
+            const gradeCls = entry.score >= 88 ? 'badge-success' : (entry.score >= 60 ? 'badge-warning' : 'badge-error');
+            const packText = entry.ini_packing_efficiency_pct != null ? `${entry.ini_packing_efficiency_pct}%` : '—';
+            tr.innerHTML = `
+                <td><code>${escapeHtml(entry.filename)}</code></td>
+                <td>${escapeHtml(entry.manufacturer)} · ${escapeHtml(entry.model)}</td>
+                <td>${escapeHtml(entry.register_count)}</td>
+                <td><span class="badge ${gradeCls}">${escapeHtml(entry.grade)} (${escapeHtml(entry.score)})</span></td>
+                <td>${escapeHtml(entry.tag_coverage_pct)}%</td>
+                <td>${escapeHtml(packText)}</td>
+            `;
+            qualityObsTableBody.appendChild(tr);
+        });
+    }
+
+    if (loadQualityObservatoryBtn && loadQualityObservatoryBtn.addEventListener) {
+        loadQualityObservatoryBtn.addEventListener('click', async () => {
+            const source = qualityObsSourceSelect ? qualityObsSourceSelect.value : 'production';
+            const signal = qualityObsRequest.start();
+            loadQualityObservatoryBtn.disabled = true;
+            loadQualityObservatoryBtn.textContent = 'Analyzing...';
+            try {
+                const res = await fetch(`/api/catalog/quality?source=${encodeURIComponent(source)}&limit=200`, { signal });
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    throw new Error(errorDetailText(errData.detail, `HTTP ${res.status}`));
+                }
+                const data = await res.json();
+                if (signal.aborted) return;
+                qualityObsEntries = data.entries || [];
+                if (qualityObsKpiTotal) qualityObsKpiTotal.textContent = String(data.total_definitions ?? 0);
+                if (qualityObsKpiAvgScore) qualityObsKpiAvgScore.textContent = `${data.average_score ?? 0}/100`;
+                if (qualityObsKpiTagCov) qualityObsKpiTagCov.textContent = `${data.average_tag_coverage_pct ?? 0}%`;
+                if (qualityObsGradesBadges) {
+                    const dist = data.grade_distribution || {};
+                    qualityObsGradesBadges.innerHTML = Object.entries(dist)
+                        .map(([g, cnt]) => `<span class="badge badge-info">${escapeHtml(g)}: ${escapeHtml(cnt)}</span>`)
+                        .join(' ');
+                }
+                renderQualityObservatoryTable(qualityObsEntries);
+            } catch (err) {
+                if (!signal.aborted) showToast(`Quality observatory error: ${err.message}`, 'error');
+            } finally {
+                if (!signal.aborted) {
+                    loadQualityObservatoryBtn.disabled = false;
+                    loadQualityObservatoryBtn.textContent = t('qualityObsLoadBtn', 'Load Quality Observatory');
+                }
+            }
+        });
+    }
+
+    if (qualityObsFilterInput && qualityObsFilterInput.addEventListener) {
+        qualityObsFilterInput.addEventListener('input', () => {
+            const q = qualityObsFilterInput.value.trim().toLowerCase();
+            if (!q) {
+                renderQualityObservatoryTable(qualityObsEntries);
+                return;
+            }
+            renderQualityObservatoryTable(
+                qualityObsEntries.filter(e =>
+                    (e.filename && e.filename.toLowerCase().includes(q)) ||
+                    (e.manufacturer && e.manufacturer.toLowerCase().includes(q)) ||
+                    (e.model && e.model.toLowerCase().includes(q)) ||
+                    (e.grade && e.grade.toLowerCase().includes(q))
+                )
+            );
+        });
+    }
+
+

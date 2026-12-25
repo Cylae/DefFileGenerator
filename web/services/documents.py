@@ -40,13 +40,20 @@ def _read_sunspec_output(result: Any) -> str:
 
 
 def _extract_rows_for_extension(
-    extractor: Any, input_path: str, ext: str, safe_filename: str
+    extractor: Any,
+    input_path: str,
+    ext: str,
+    safe_filename: str,
+    *,
+    enable_ocr: bool = False,
 ) -> Any:
     """Dispatch extraction by file extension and map extraction failures to HTTP 400."""
     try:
         if ext in (".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"):
             return extractor.extract_from_excel(input_path)
         if ext == ".pdf":
+            if enable_ocr:
+                return extractor.extract_from_pdf(input_path, enable_ocr=True)
             return extractor.extract_from_pdf(input_path)
         if ext in {".csv", ".tsv", ".txt"}:
             return extractor.extract_from_csv(input_path)
@@ -54,6 +61,14 @@ def _extract_rows_for_extension(
             return extractor.extract_from_xml(input_path)
         if ext == ".json":
             return extractor.extract_from_json(input_path)
+        if ext == ".md":
+            return extractor.extract_from_markdown(input_path)
+        if ext in {".html", ".htm"}:
+            return extractor.extract_from_html(input_path)
+        if ext == ".docx":
+            return extractor.extract_from_docx(input_path)
+        if ext in {".yaml", ".yml"}:
+            return extractor.extract_from_yaml(input_path)
         raise HTTPException(status_code=400, detail=f"Unsupported file format '{ext}'.")
     except HTTPException:
         raise
@@ -63,6 +78,171 @@ def _extract_rows_for_extension(
             status_code=400,
             detail="Failed to extract registers from uploaded file.",
         ) from None
+
+
+def parse_ini_packing_breakdown(ini_text: str) -> dict[str, Any]:
+    """Build a structured request-block and gap breakdown from WebdynSun Classic .ini text."""
+    _var_type_words = {1: 1, 2: 1, 3: 1, 4: 1, 5: 2, 6: 2, 7: 2, 8: 2, 9: 1}
+    requests_list: list[dict[str, Any]] = []
+    requests_by_id: dict[int, dict[str, Any]] = {}
+    section = ""
+
+    for raw_line in ini_text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line == "Modbus_RequestsTables={":
+            section = "req"
+            continue
+        if line == "Modbus_VariablesTables={":
+            section = "var"
+            continue
+        if line == "}":
+            section = ""
+            continue
+        cols = line.split(";")
+        if section == "req" and len(cols) >= 8 and cols[0].isascii() and cols[0].isdigit():
+            try:
+                req_idx = int(cols[0])
+                fc = int(cols[2])
+                write_fc = int(cols[3])
+                start_addr = int(cols[4])
+                reg_count = max(0, int(cols[5]))
+            except ValueError:
+                continue
+            block: dict[str, Any] = {
+                "req_index": req_idx,
+                "name": cols[1],
+                "fc": fc,
+                "write_fc": write_fc,
+                "start_addr": start_addr,
+                "end_addr": start_addr + max(0, reg_count - 1),
+                "reg_count": reg_count,
+                "enable_reading": cols[6],
+                "enable_writing": cols[7],
+                "variables": [],
+                "_used_offsets": set(),
+            }
+            requests_list.append(block)
+            requests_by_id[req_idx] = block
+        elif section == "var" and len(cols) >= 12 and cols[0].isascii() and cols[0].isdigit():
+            try:
+                var_idx = int(cols[0])
+                req_idx = int(cols[1])
+                var_type = int(cols[3])
+                pos = int(cols[5])
+            except ValueError:
+                continue
+            target_block = requests_by_id.get(req_idx)
+            if target_block is None:
+                continue
+            width = _var_type_words.get(var_type, 1)
+            rel_offset = max(0, pos - 1)
+            for off in range(rel_offset, min(target_block["reg_count"], rel_offset + width)):
+                target_block["_used_offsets"].add(off)
+            target_block["variables"].append(
+                {
+                    "var_index": var_idx,
+                    "name": cols[2],
+                    "var_type": var_type,
+                    "pos": pos,
+                    "reg_count": width,
+                    "unit": cols[10],
+                    "action": cols[11],
+                }
+            )
+
+    total_words = 0
+    total_used = 0
+    read_requests = 0
+    write_requests = 0
+    var_count = 0
+    serialized_blocks: list[dict[str, Any]] = []
+    for block in requests_list[:250]:
+        reg_count = block["reg_count"]
+        used_offsets: set[int] = block.pop("_used_offsets")
+        used_words = len(used_offsets)
+        gap_words = max(0, reg_count - used_words)
+        eff = round(100.0 * used_words / reg_count, 1) if reg_count > 0 else 100.0
+
+        gaps: list[dict[str, int]] = []
+        gap_start: int | None = None
+        for off in range(reg_count):
+            if off not in used_offsets:
+                if gap_start is None:
+                    gap_start = off
+            elif gap_start is not None:
+                gaps.append(
+                    {
+                        "start_addr": block["start_addr"] + gap_start,
+                        "offset": gap_start,
+                        "count": off - gap_start,
+                    }
+                )
+                gap_start = None
+        if gap_start is not None:
+            gaps.append(
+                {
+                    "start_addr": block["start_addr"] + gap_start,
+                    "offset": gap_start,
+                    "count": reg_count - gap_start,
+                }
+            )
+
+        total_words += reg_count
+        total_used += used_words
+        var_count += len(block["variables"])
+        if block["write_fc"]:
+            write_requests += 1
+        else:
+            read_requests += 1
+
+        block["used_words"] = used_words
+        block["gap_words"] = gap_words
+        block["efficiency_pct"] = min(100.0, eff)
+        block["gaps"] = gaps
+        block["variables"] = block["variables"][:100]
+        serialized_blocks.append(block)
+
+    overall_eff = (
+        min(100.0, round(100.0 * total_used / total_words, 1)) if total_words > 0 else 100.0
+    )
+    return {
+        "request_count": len(requests_list),
+        "read_requests": read_requests,
+        "write_requests": write_requests,
+        "variable_count": var_count,
+        "total_words_polled": total_words,
+        "used_words": total_used,
+        "gap_words": max(0, total_words - total_used),
+        "packing_efficiency_pct": overall_eff,
+        "blocks": serialized_blocks,
+    }
+
+
+def compute_ini_packing_breakdown_from_csv(csv_text: str) -> dict[str, Any] | None:
+    """Compute Classic .ini request-packing breakdown directly from WebdynSunPM CSV text."""
+    from DefFileGenerator.webdynsun_ini import render_webdynsun_ini_from_rows
+
+    rows = [
+        r
+        for r in csv.reader(io.StringIO(csv_text.lstrip("\ufeff"), newline=""), delimiter=";")
+        if r and any(cell.strip() for cell in r)
+    ]
+    if len(rows) < 2:
+        return None
+    data_rows = [r for r in rows[1:] if len(r) == 11]
+    if not data_rows:
+        return None
+    try:
+        ini_text, skipped = render_webdynsun_ini_from_rows(
+            data_rows, split_64bit=False, max_gap=4, max_read_regs=64
+        )
+    except ValueError:
+        return None
+    breakdown = parse_ini_packing_breakdown(ini_text)
+    breakdown["skipped_count"] = len(skipped)
+    return breakdown
 
 
 def _run_optional_sunspec_conversion(
@@ -158,6 +338,8 @@ def _convert_document(
     extract_units_from_name: bool = False,
     emit_classic_ini: bool = False,
     verify_loopback: bool = False,
+    enable_ocr: bool = False,
+    export_targets: tuple[str, ...] | list[str] = (),
     extractor_cls: Any = None,
     generator_cls: Any = None,
     run_generator_fn: Any = None,
@@ -168,7 +350,9 @@ def _convert_document(
     run_gen_fn = run_generator if run_generator_fn is None else run_generator_fn
     protocol = gen_cls.normalize_protocol(protocol)
     extractor = ext_cls()
-    raw_data = _extract_rows_for_extension(extractor, input_path, ext, safe_filename)
+    raw_data = _extract_rows_for_extension(
+        extractor, input_path, ext, safe_filename, enable_ocr=enable_ocr
+    )
 
     try:
         has_data, raw_data_peeked = peek_generator(raw_data)
@@ -307,6 +491,7 @@ def _convert_document(
     ini_content: str | None = None
     ini_filename: str | None = None
     ini_stats: dict[str, Any] | None = None
+    packing_breakdown: dict[str, Any] | None = None
     ini_path: Path | None = None
     if emit_classic_ini:
         from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini
@@ -329,6 +514,7 @@ def _convert_document(
                 )
             ini_content = ini_path.read_text(encoding="utf-8")
             ini_filename = out_filename.replace(".csv", ".ini")
+            packing_breakdown = parse_ini_packing_breakdown(ini_content)
         except (OSError, ValueError) as exc:
             raise HTTPException(
                 status_code=400, detail=f"Classic INI generation failed: {exc}"
@@ -347,9 +533,58 @@ def _convert_document(
 
     from DefFileGenerator.core.compiler import compute_quality_scorecard
 
-    scorecard = compute_quality_scorecard(
+    scorecard_obj = compute_quality_scorecard(
         csv_content, report, ini_stats=ini_stats, loopback=loopback
-    ).to_dict()
+    )
+    scorecard = scorecard_obj.to_dict()
+
+    exported_targets_payload: dict[str, list[dict[str, Any]]] = {}
+    if export_targets:
+        from DefFileGenerator.core.backends.base import BackendContext, BackendRegistry
+        from DefFileGenerator.core.ir import ir_from_csv_text
+
+        registry = BackendRegistry.default()
+        try:
+            resolved_targets = tuple(registry.resolve_name(t) for t in export_targets)
+            ir_model = ir_from_csv_text(
+                csv_content,
+                scorecard=scorecard,
+                address_convention="none",
+                address_convention_provenance=address_convention,  # type: ignore[arg-type]
+            )
+            ctx = BackendContext(
+                csv_content=csv_content,
+                ini_content=ini_content,
+                ini_stats=ini_stats,
+                scorecard=scorecard_obj,
+                filename_stem=Path(out_filename).stem,
+            )
+            exported = registry.export_many(ir_model, resolved_targets, context=ctx)
+            for t_name, b_res in exported.items():
+                artifacts_out: list[dict[str, Any]] = []
+                for art in b_res.artifacts:
+                    if isinstance(art.content, bytes):
+                        artifacts_out.append(
+                            {
+                                "filename": art.filename,
+                                "media_type": art.media_type,
+                                "encoding": "base64",
+                                "size_bytes": len(art.content),
+                                "is_binary": True,
+                            }
+                        )
+                    else:
+                        artifacts_out.append(
+                            {
+                                "filename": art.filename,
+                                "media_type": art.media_type,
+                                "content": art.content,
+                                "is_binary": False,
+                            }
+                        )
+                exported_targets_payload[t_name] = artifacts_out
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=f"Export target error: {exc}") from None
 
     return {
         "success": True,
@@ -368,7 +603,9 @@ def _convert_document(
         "ini_content": ini_content,
         "ini_filename": ini_filename,
         "ini_stats": ini_stats,
+        "packing_breakdown": packing_breakdown,
         "loopback": loopback,
+        "exported_targets": exported_targets_payload,
     }
 
 
@@ -631,6 +868,7 @@ def _revalidate_document(
                     400, "Failed to enrich definition with canonical tags."
                 ) from None
 
+        from DefFileGenerator.core.compiler import compute_quality_scorecard
         from DefFileGenerator.production_governor import verify_file_pillars
 
         pillars_valid, pillar_issues = verify_file_pillars(Path(temp_file_real), strict_crlf=True)
@@ -639,6 +877,10 @@ def _revalidate_document(
         )
         preview_rows = definition_preview(csv_content, limit=500)
         pillars_status = _classify_pillar_issues(pillar_issues)
+        packing_breakdown = compute_ini_packing_breakdown_from_csv(csv_content)
+        scorecard = compute_quality_scorecard(
+            csv_content, report, ini_stats=packing_breakdown
+        ).to_dict()
 
         return {
             "success": True,
@@ -650,4 +892,6 @@ def _revalidate_document(
             "pillars": pillars_status,
             "csv_content": csv_content,
             "preview": preview_rows,
+            "scorecard": scorecard,
+            "packing_breakdown": packing_breakdown,
         }

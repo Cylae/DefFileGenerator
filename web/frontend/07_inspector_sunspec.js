@@ -32,6 +32,21 @@
     const inspectIniOmittedBox = document.getElementById('inspectIniOmittedBox');
     const inspectIniRequestsBody = document.getElementById('inspectIniRequestsBody');
     const inspectIniRawPreview = document.getElementById('inspectIniRawPreview');
+    const inspectIniPackingEfficiencyBadge = document.getElementById('inspectIniPackingEfficiencyBadge');
+    const inspectIniPackingVisualizer = document.getElementById('inspectIniPackingVisualizer');
+    const inspectScorecardBar = document.getElementById('inspectScorecardBar');
+    const inspectBulkBar = document.getElementById('inspectBulkBar');
+    const inspectUndoBtn = document.getElementById('inspectUndoBtn');
+    const inspectRedoBtn = document.getElementById('inspectRedoBtn');
+    const inspectSelectAllCheck = document.getElementById('inspectSelectAllCheck');
+    const bulkFcSelect = document.getElementById('bulkFcSelect');
+    const applyBulkFcBtn = document.getElementById('applyBulkFcBtn');
+    const bulkActionSelect = document.getElementById('bulkActionSelect');
+    const applyBulkActionBtn = document.getElementById('applyBulkActionBtn');
+    const bulkUnitInput = document.getElementById('bulkUnitInput');
+    const applyBulkUnitBtn = document.getElementById('applyBulkUnitBtn');
+    const bulkOffsetInput = document.getElementById('bulkOffsetInput');
+    const applyBulkOffsetBtn = document.getElementById('applyBulkOffsetBtn');
     const inspectWiringStatus = document.getElementById('inspectWiringStatus');
     const inspectWiringRangeCard = document.getElementById('inspectWiringRangeCard');
     const inspectWiringRangeImg = document.getElementById('inspectWiringRangeImg');
@@ -50,9 +65,105 @@
     let currentIniRawText = '';
     let isInspectEditMode = false;
     let inspectSelection = 0;
+    let undoStack = [];
+    let redoStack = [];
+    let selectedInspectRegs = new Set();
+    let currentVisibleRegs = [];
+    const MAX_UNDO_HISTORY = 50;
     const editableRegisterFields = new Set([
         'reg_type', 'address', 'data_type', 'name', 'tag', 'factor', 'offset', 'unit', 'action',
     ]);
+
+    function cloneRegisters(regs) {
+        return (regs || []).map(r => ({ ...r }));
+    }
+
+    function updateUndoRedoButtons() {
+        if (inspectUndoBtn) inspectUndoBtn.disabled = undoStack.length === 0;
+        if (inspectRedoBtn) inspectRedoBtn.disabled = redoStack.length === 0;
+    }
+
+    function pushUndoSnapshot() {
+        if (!currentInspectData) return;
+        undoStack.push(cloneRegisters(currentInspectData.registers));
+        if (undoStack.length > MAX_UNDO_HISTORY) undoStack.shift();
+        redoStack = [];
+        updateUndoRedoButtons();
+    }
+
+    function computeClientScorecard(registers) {
+        const regs = registers || [];
+        const total = regs.length;
+        if (total === 0) {
+            return {
+                score: 0,
+                grade: 'F',
+                dimensions: {
+                    syntax_and_pillars: 0,
+                    overlap_hygiene: 0,
+                    semantic_tags: 0,
+                    units_and_scaling: 0,
+                    verification_and_packing: 0,
+                },
+                metrics: { tag_coverage_pct: 0, canonical_tag_pct: 0 },
+            };
+        }
+        let tagged = 0;
+        let validScaling = 0;
+        const validFcs = new Set(['1', '2', '3', '4']);
+        const validActions = new Set(['0', '1', '2', '4', '8', '9', '10']);
+        let syntaxErrors = 0;
+        const seenAddrs = new Set();
+        let overlaps = 0;
+
+        regs.forEach(r => {
+            const fc = String(r.reg_type ?? '').trim();
+            const act = String(r.action ?? '').trim();
+            const addrStr = String(r.address ?? '').trim();
+            const baseAddr = addrStr.split('_')[0];
+            const addrNum = Number(baseAddr);
+            if (!validFcs.has(fc) || !validActions.has(act) || baseAddr === '' || !Number.isInteger(addrNum) || addrNum < 0 || addrNum > 65535 || !String(r.name || '').trim()) {
+                syntaxErrors++;
+            }
+            const key = `${fc}:${addrStr}`;
+            if (seenAddrs.has(key)) overlaps++;
+            else seenAddrs.add(key);
+
+            if (String(r.tag || '').trim()) tagged++;
+            const f = Number(r.factor);
+            const o = Number(r.offset ?? 0);
+            if (Number.isFinite(f) && f !== 0 && Number.isFinite(o)) validScaling++;
+        });
+
+        const syntaxPts = syntaxErrors === 0 ? 40 : Math.max(0, 40 - 10 * syntaxErrors);
+        const overlapPts = Math.max(0, 15 - 5 * overlaps);
+        const tagCov = tagged / total;
+        const semanticPts = Math.round(20 * tagCov);
+        const unitsScalingPts = Math.round(10 * (validScaling / total)) + 5;
+        const packLoopPts = 6;
+        const score = Math.max(0, Math.min(100, syntaxPts + overlapPts + semanticPts + unitsScalingPts + packLoopPts));
+        const grade = score >= 95 ? 'A+' : (score >= 88 ? 'A' : (score >= 75 ? 'B' : (score >= 60 ? 'C' : (score >= 40 ? 'D' : 'F'))));
+        return {
+            score,
+            grade,
+            dimensions: {
+                syntax_and_pillars: syntaxPts,
+                overlap_hygiene: overlapPts,
+                semantic_tags: semanticPts,
+                units_and_scaling: unitsScalingPts,
+                verification_and_packing: packLoopPts,
+            },
+            metrics: {
+                tag_coverage_pct: Math.round(tagCov * 1000) / 10,
+                canonical_tag_pct: Math.round(tagCov * 1000) / 10,
+            },
+        };
+    }
+
+    function refreshLiveScorecard() {
+        if (!currentInspectData || !inspectScorecardBar) return;
+        renderScorecardBar(inspectScorecardBar, computeClientScorecard(currentInspectData.registers));
+    }
 
     function openWiringZoom(imageUrl, title) {
         if (!wiringZoomDialog || !isSafeAppUrl(imageUrl)) return;
@@ -178,6 +289,19 @@
             }
             if (inspectIniReqBadge) inspectIniReqBadge.textContent = `${data.request_count ?? 0} requests`;
             if (inspectIniVarBadge) inspectIniVarBadge.textContent = `${data.variable_count ?? 0} variables`;
+            const effectiveBreakdown = data.packing_breakdown || currentInspectData?.packing_breakdown || null;
+            if (inspectIniPackingEfficiencyBadge) {
+                const eff = effectiveBreakdown?.packing_efficiency_pct;
+                if (eff != null) {
+                    inspectIniPackingEfficiencyBadge.textContent = `${eff}% packing`;
+                    inspectIniPackingEfficiencyBadge.classList?.remove('hidden');
+                } else {
+                    inspectIniPackingEfficiencyBadge.classList?.add('hidden');
+                }
+            }
+            if (inspectIniPackingVisualizer) {
+                renderPackingVisualizer(inspectIniPackingVisualizer, effectiveBreakdown);
+            }
             if (inspectIniRawPreview) inspectIniRawPreview.textContent = currentIniRawText;
 
             if (inspectIniRequestsBody) {
@@ -318,6 +442,11 @@
         currentWiringLoadedSelection = -1;
         currentIniRawText = '';
         isInspectEditMode = false;
+        undoStack = [];
+        redoStack = [];
+        selectedInspectRegs.clear();
+        currentVisibleRegs = [];
+        updateUndoRedoButtons();
     }
     inspectModal?.addEventListener('keydown', event => {
         if (event.key === 'Escape') closeInspectModal();
@@ -340,7 +469,9 @@
         }
         if (inspectAddRowBtn) inspectAddRowBtn.classList.toggle('hidden', !isInspectEditMode);
         if (inspectSaveBtn) inspectSaveBtn.classList.toggle('hidden', !isInspectEditMode);
+        if (inspectBulkBar) inspectBulkBar.classList.toggle('hidden', !isInspectEditMode);
         if (inspectActionsTh) inspectActionsTh.classList.toggle('hidden', !isInspectEditMode);
+        updateUndoRedoButtons();
     }
 
     if (inspectEditModeBtn) {
@@ -348,13 +479,110 @@
             if (!currentInspectData) return;
             isInspectEditMode = !isInspectEditMode;
             updateInspectEditModeUI();
-            renderInspectRows(currentInspectData.registers);
+            applyInspectFilter();
+        });
+    }
+
+    if (inspectUndoBtn) {
+        inspectUndoBtn.addEventListener('click', () => {
+            if (!currentInspectData || undoStack.length === 0) return;
+            redoStack.push(cloneRegisters(currentInspectData.registers));
+            currentInspectData.registers = undoStack.pop();
+            selectedInspectRegs.clear();
+            invalidateEditedCsv();
+            updateUndoRedoButtons();
+            applyInspectFilter();
+            refreshLiveScorecard();
+            if (inspectCountBadge) inspectCountBadge.textContent = `${currentInspectData.registers.length} registers`;
+        });
+    }
+
+    if (inspectRedoBtn) {
+        inspectRedoBtn.addEventListener('click', () => {
+            if (!currentInspectData || redoStack.length === 0) return;
+            undoStack.push(cloneRegisters(currentInspectData.registers));
+            currentInspectData.registers = redoStack.pop();
+            selectedInspectRegs.clear();
+            invalidateEditedCsv();
+            updateUndoRedoButtons();
+            applyInspectFilter();
+            refreshLiveScorecard();
+            if (inspectCountBadge) inspectCountBadge.textContent = `${currentInspectData.registers.length} registers`;
+        });
+    }
+
+    if (inspectSelectAllCheck) {
+        inspectSelectAllCheck.addEventListener('change', () => {
+            if (!currentInspectData) return;
+            if (inspectSelectAllCheck.checked) {
+                currentVisibleRegs.forEach(r => selectedInspectRegs.add(r));
+            } else {
+                currentVisibleRegs.forEach(r => selectedInspectRegs.delete(r));
+            }
+            applyInspectFilter();
+        });
+    }
+
+    function applyBulkMutation(mutator, emptyMsg) {
+        if (!currentInspectData) return;
+        const targets = selectedInspectRegs.size > 0
+            ? currentInspectData.registers.filter(r => selectedInspectRegs.has(r))
+            : currentVisibleRegs;
+        if (targets.length === 0) {
+            showToast(emptyMsg || 'No target registers selected.', 'warning');
+            return;
+        }
+        pushUndoSnapshot();
+        invalidateEditedCsv();
+        targets.forEach(mutator);
+        applyInspectFilter();
+        refreshLiveScorecard();
+        showToast(`Updated ${targets.length} register(s)`, 'info');
+    }
+
+    if (applyBulkFcBtn) {
+        applyBulkFcBtn.addEventListener('click', () => {
+            const fc = bulkFcSelect?.value;
+            if (!fc) return;
+            applyBulkMutation(r => { r.reg_type = fc; });
+        });
+    }
+    if (applyBulkActionBtn) {
+        applyBulkActionBtn.addEventListener('click', () => {
+            const act = bulkActionSelect?.value;
+            if (act == null || act === '') return;
+            applyBulkMutation(r => { r.action = act; });
+        });
+    }
+    if (applyBulkUnitBtn) {
+        applyBulkUnitBtn.addEventListener('click', () => {
+            const unitVal = (bulkUnitInput?.value ?? '').trim();
+            applyBulkMutation(r => { r.unit = unitVal; });
+        });
+    }
+    if (applyBulkOffsetBtn) {
+        applyBulkOffsetBtn.addEventListener('click', () => {
+            const delta = Number(bulkOffsetInput?.value ?? 0);
+            if (!Number.isInteger(delta)) {
+                showToast('Enter an integer address offset.', 'error');
+                return;
+            }
+            applyBulkMutation(r => {
+                const raw = String(r.address ?? '').trim();
+                const parts = raw.split('_');
+                const base = Number(parts[0]);
+                if (parts[0] !== '' && Number.isInteger(base)) {
+                    const shifted = Math.max(0, Math.min(65535, base + delta));
+                    r.address = parts.length > 1 ? `${shifted}_${parts.slice(1).join('_')}` : shifted;
+                }
+            });
         });
     }
 
     if (inspectAddRowBtn) {
         inspectAddRowBtn.addEventListener('click', () => {
             if (!currentInspectData) return;
+            pushUndoSnapshot();
             invalidateEditedCsv();
             const newIndex = (currentInspectData.registers.length || 0) + 1;
             currentInspectData.registers.push({
@@ -370,7 +598,8 @@
                 unit: '',
                 action: '4'
             });
-            renderInspectRows(currentInspectData.registers);
+            applyInspectFilter();
+            refreshLiveScorecard();
             if (inspectCountBadge) {
                 inspectCountBadge.textContent = `${currentInspectData.registers.length} registers`;
             }
@@ -440,6 +669,12 @@
                 if (inspectCountBadge) {
                     inspectCountBadge.textContent = `${data.register_count} registers`;
                 }
+                if (inspectScorecardBar && data.scorecard) {
+                    renderScorecardBar(inspectScorecardBar, data.scorecard);
+                }
+                if (data.packing_breakdown && inspectIniPackingVisualizer) {
+                    renderPackingVisualizer(inspectIniPackingVisualizer, data.packing_breakdown);
+                }
                 if (inspectAlertBox) {
                     if (data.is_valid) {
                         inspectAlertBox.className = 'alert alert-success';
@@ -468,6 +703,7 @@
     function renderInspectRows(registers) {
         if (!inspectTableBody) return;
         inspectTableBody.innerHTML = '';
+        currentVisibleRegs = Array.isArray(registers) ? registers : [];
         if (!registers || registers.length === 0) {
             inspectTableBody.innerHTML = '<tr><td colspan="11" style="text-align: center; color: var(--text-secondary);">No registers match query.</td></tr>';
             return;
@@ -484,23 +720,35 @@
             tr.setAttribute('data-orig-idx', origIdx);
 
             if (isInspectEditMode) {
+                const isChecked = selectedInspectRegs.has(reg) ? 'checked' : '';
                 tr.innerHTML = `
-                    <td style="color: var(--text-secondary); font-size: 0.75rem;">${origIdx + 1}</td>
-                    <td><input type="text" name="reg_type" class="cell-input" value="${escapeHtml(reg.reg_type ?? '3')}" style="width: 38px;"></td>
-                    <td><input type="text" name="address" class="cell-input" value="${escapeHtml(reg.address ?? '')}" style="width: 70px;"></td>
-                    <td><input type="text" name="data_type" class="cell-input" value="${escapeHtml(reg.data_type || 'U16')}" style="width: 65px;"></td>
-                    <td><input type="text" name="name" class="cell-input" value="${escapeHtml(reg.name || '')}"></td>
-                    <td><input type="text" name="tag" class="cell-input" value="${escapeHtml(reg.tag || '')}"></td>
-                    <td><input type="text" name="factor" class="cell-input" value="${escapeHtml(reg.factor ?? '1.000000')}" style="width: 75px;"></td>
-                    <td><input type="text" name="offset" class="cell-input" value="${escapeHtml(reg.offset ?? '0.000000')}" style="width: 65px;"></td>
-                    <td><input type="text" name="unit" class="cell-input" value="${escapeHtml(reg.unit || '')}" style="width: 55px;"></td>
-                    <td><input type="text" name="action" class="cell-input" value="${escapeHtml(reg.action ?? '4')}" style="width: 38px;"></td>
-                    <td><button type="button" class="btn-text del-row-btn" style="color: #ef4444; font-size: 1rem;">&times;</button></td>
+                    <td style="color: var(--text-secondary); font-size: 0.75rem; white-space: nowrap;">
+                        <input type="checkbox" class="row-select-check" aria-label="Select row ${origIdx + 1}" ${isChecked}> ${origIdx + 1}
+                    </td>
+                    <td><input type="text" name="reg_type" aria-label="FC row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.reg_type ?? '3')}" style="width: 38px;"></td>
+                    <td><input type="text" name="address" aria-label="Address row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.address ?? '')}" style="width: 70px;"></td>
+                    <td><input type="text" name="data_type" aria-label="Type row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.data_type || 'U16')}" style="width: 65px;"></td>
+                    <td><input type="text" name="name" aria-label="Name row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.name || '')}"></td>
+                    <td><input type="text" name="tag" aria-label="Tag row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.tag || '')}"></td>
+                    <td><input type="text" name="factor" aria-label="Factor row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.factor ?? '1.000000')}" style="width: 75px;"></td>
+                    <td><input type="text" name="offset" aria-label="Offset row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.offset ?? '0.000000')}" style="width: 65px;"></td>
+                    <td><input type="text" name="unit" aria-label="Unit row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.unit || '')}" style="width: 55px;"></td>
+                    <td><input type="text" name="action" aria-label="Action row ${origIdx + 1}" class="cell-input" value="${escapeHtml(reg.action ?? '4')}" style="width: 38px;"></td>
+                    <td><button type="button" class="btn-text del-row-btn" aria-label="Delete row ${origIdx + 1}" style="color: #ef4444; font-size: 1rem;">&times;</button></td>
                 `;
+                const selCheck = tr.querySelector('.row-select-check');
+                if (selCheck && selCheck.addEventListener) {
+                    selCheck.addEventListener('change', () => {
+                        if (selCheck.checked) selectedInspectRegs.add(reg);
+                        else selectedInspectRegs.delete(reg);
+                    });
+                }
                 tr.addEventListener('input', ({ target }) => {
                     if (editableRegisterFields.has(target.name) && currentInspectData?.registers.includes(reg)) {
+                        pushUndoSnapshot();
                         invalidateEditedCsv();
                         reg[target.name] = target.value;
+                        refreshLiveScorecard();
                     }
                 });
                 const delBtn = tr.querySelector('.del-row-btn');
@@ -508,9 +756,12 @@
                     delBtn.addEventListener('click', () => {
                         const targetIdx = currentInspectData.registers.indexOf(reg);
                         if (targetIdx !== -1) {
+                            pushUndoSnapshot();
                             invalidateEditedCsv();
+                            selectedInspectRegs.delete(reg);
                             currentInspectData.registers.splice(targetIdx, 1);
                             applyInspectFilter();
+                            refreshLiveScorecard();
                             if (inspectCountBadge) {
                                 inspectCountBadge.textContent = `${currentInspectData.registers.length} registers`;
                             }
@@ -580,6 +831,14 @@
 
         currentInspectData = null;
         isInspectEditMode = false;
+        undoStack = [];
+        redoStack = [];
+        selectedInspectRegs.clear();
+        currentVisibleRegs = [];
+        if (inspectScorecardBar) {
+            inspectScorecardBar.classList?.add('hidden');
+            inspectScorecardBar.innerHTML = '';
+        }
         updateInspectEditModeUI();
 
         try {
@@ -599,6 +858,12 @@
             if (inspectPillarsBadge) {
                 inspectPillarsBadge.textContent = data.pillars_valid ? '✓ 5 Pillars PASS' : '⚠️ 5 Pillars Issues';
                 inspectPillarsBadge.className = `badge ${data.pillars_valid ? 'badge-success' : 'badge-error'}`;
+            }
+            if (inspectScorecardBar) {
+                renderScorecardBar(inspectScorecardBar, data.scorecard || computeClientScorecard(data.registers));
+            }
+            if (inspectIniPackingVisualizer && data.packing_breakdown) {
+                renderPackingVisualizer(inspectIniPackingVisualizer, data.packing_breakdown);
             }
 
             renderInspectRows(data.registers);

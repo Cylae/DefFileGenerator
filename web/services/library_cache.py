@@ -127,6 +127,9 @@ def clear_library_cache() -> None:
         _LIBRARY_CATALOG_CACHE.clear()
         _DIR_COUNT_CACHE.clear()
         _KNOWLEDGE_STATS_CACHE.clear()
+    lab_mod = sys.modules.get("web.services.lab")
+    if lab_mod is not None and hasattr(lab_mod, "clear_quality_cache"):
+        lab_mod.clear_quality_cache()
 
 
 def get_library_cache_stats() -> dict[str, Any]:

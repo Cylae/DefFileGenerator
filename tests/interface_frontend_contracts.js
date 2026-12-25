@@ -866,6 +866,132 @@ async function main() {
     // Triggering input invalidates and hides switcher
     app.element('convertForm').fire('input');
     assert.equal(app.element('convertFileSwitcher').classList.contains('hidden'), true);
+
+    // 11. Studio v2 Contracts: EN/FR Switcher, Undo/Redo, Bulk Actions, Packing Visualizer, Batch, Diff, Quality Observatory, Virtual Lab
+    app.element('langToggleBtn').fire('click');
+    assert.equal(app.element('langToggleBtn').getAttribute('data-lang'), 'fr');
+    assert.equal(app.context.localStorage.getItem('webdyn_lang'), 'fr');
+    app.element('langToggleBtn').fire('click');
+    assert.equal(app.element('langToggleBtn').getAttribute('data-lang'), 'en');
+
+    // Inspector Undo / Redo + Bulk Offset + Live Scorecard + Packing Visualizer
+    app.context.fetch = async url => {
+        if (url.includes('/inspect')) {
+            return response({
+                success: true,
+                filename: 'INV_Undo_Test.csv',
+                manufacturer: 'UndoMfg',
+                model: 'M1',
+                category: 'Inverter',
+                size_kb: 1.0,
+                register_count: 2,
+                pillars_valid: true,
+                scorecard: { grade: 'A', score: 92, dimensions: {}, metrics: { tag_coverage_pct: 100, canonical_tag_pct: 100 } },
+                packing_breakdown: {
+                    request_count: 1, used_words: 2, gap_words: 0, packing_efficiency_pct: 100.0,
+                    blocks: [{ req_index: 1, name: 'Req1', fc: 3, start_addr: 100, end_addr: 101, reg_count: 2, used_words: 2, gap_words: 0, efficiency_pct: 100, gaps: [], variables: [] }]
+                },
+                registers: [
+                    { index: 1, reg_type: '3', address: 100, data_type: 'U16', operation: '', name: 'Power', tag: 'P_AC', factor: '1.000000', offset: '0.000000', unit: 'W', action: '4' },
+                    { index: 2, reg_type: '3', address: 101, data_type: 'U16', operation: '', name: 'Voltage', tag: 'U_AC', factor: '0.100000', offset: '0.000000', unit: 'V', action: '4' },
+                ],
+                csv_content: 'Modbus;Inverter;UndoMfg;M1;;;;;;;\r\n',
+            });
+        }
+        if (url.includes('/companion-ini')) {
+            return response({
+                success: true, filename: 'INV_Undo_Test.csv', exists: true, ini_filename: 'INV_Undo_Test.ini',
+                verified: true, request_count: 1, variable_count: 2, requests: [], omitted_64bit_registers: [],
+                packing_breakdown: {
+                    request_count: 1, used_words: 2, gap_words: 1, packing_efficiency_pct: 66.7,
+                    blocks: [{ req_index: 1, name: 'Req1', fc: 3, start_addr: 100, end_addr: 102, reg_count: 3, used_words: 2, gap_words: 1, efficiency_pct: 66.7, gaps: [{ start_addr: 101, offset: 1, count: 1 }], variables: [] }]
+                },
+                raw_preview: 'Modbus_RequestsTables={}\n',
+            });
+        }
+        return response({});
+    };
+    app.element('libraryTableBody').fire('click', {
+        target: { closest: sel => sel === '.inspect-lib-btn' ? { getAttribute: attr => attr === 'data-file' ? 'INV_Undo_Test.csv' : null } : null }
+    });
+    await new Promise(r => setImmediate(r));
+    assert.equal(app.element('inspectScorecardBar').classList.contains('hidden'), false);
+    assert.match(app.element('inspectScorecardBar').innerHTML, /Grade A/);
+
+    app.element('inspectEditModeBtn').fire('click');
+    assert.equal(app.element('inspectBulkBar').classList.contains('hidden'), false);
+    assert.equal(app.element('inspectUndoBtn').disabled, true);
+
+    // Apply bulk offset +10 -> shifts addresses 100->110 and 101->111, then Undo restores 100, Redo re-applies 110
+    app.element('bulkOffsetInput').value = '10';
+    app.element('applyBulkOffsetBtn').fire('click');
+    assert.equal(app.element('inspectUndoBtn').disabled, false);
+    assert.equal(app.element('inspectTableBody').children[0].querySelector('input[name="address"]').value, '110');
+    app.element('inspectUndoBtn').fire('click');
+    assert.equal(app.element('inspectTableBody').children[0].querySelector('input[name="address"]').value, '100');
+    assert.equal(app.element('inspectRedoBtn').disabled, false);
+    app.element('inspectRedoBtn').fire('click');
+    assert.equal(app.element('inspectTableBody').children[0].querySelector('input[name="address"]').value, '110');
+
+    // Companion .ini tab renders packing visualizer
+    app.element('inspectTabIni').fire('click');
+    await new Promise(r => setImmediate(r));
+    assert.equal(app.element('inspectIniPackingEfficiencyBadge').textContent, '66.7% packing');
+    assert.equal(app.element('inspectIniPackingVisualizer').children.length >= 2, true);
+
+    // Batch Multi-File Compiler UI
+    app.element('batchFileInput').fire('change', {
+        target: { files: [{ name: 'a.csv', size: 120 }, { name: 'b.csv', size: 240 }] }
+    });
+    assert.equal(app.element('batchConvertBtn').disabled, false);
+    app.context.fetch = async () => response({
+        success: true, total_files: 2, succeeded: 2, failed: 0,
+        results: [
+            { filename: 'a.csv', success: true, is_valid: true, output_filename: 'a_out.csv', register_count: 3, csv_content: 'csv_a', scorecard: { grade: 'A', score: 90 } },
+            { filename: 'b.csv', success: true, is_valid: true, output_filename: 'b_out.csv', register_count: 5, csv_content: 'csv_b', scorecard: { grade: 'B', score: 80 } },
+        ],
+    });
+    await app.element('batchConvertBtn').fire('click');
+    assert.equal(app.element('batchSummaryBadge').textContent, '2/2 succeeded');
+    assert.equal(app.element('batchResultsBody').children.length, 2);
+
+    // Side-by-Side Diff Workbench
+    app.element('diffLeftFilenameInput').value = 'left.csv';
+    app.element('diffRightFilenameInput').value = 'right.csv';
+    app.context.fetch = async () => response({
+        success: true, left_label: 'left.csv', right_label: 'right.csv',
+        summary: { left_count: 1, right_count: 1, added: 0, removed: 0, modified: 1, unchanged: 0 },
+        line_diff: [{ status: 'modified', left: { reg_type: '3', address: '1', name: 'P', data_type: 'U16', factor: '1', unit: 'W' }, right: { reg_type: '3', address: '1', name: 'P', data_type: 'U16', factor: '0.1', unit: 'kW' }, changes: { factor: ['1', '0.1'] } }],
+    });
+    await app.element('diffCompareBtn').fire('click');
+    assert.match(app.element('diffWorkbenchSummary').innerHTML, /~1 modified/);
+    assert.equal(app.element('diffWorkbenchTableBody').children.length, 1);
+
+    // Catalog Quality Observatory
+    app.context.fetch = async () => response({
+        success: true, total_definitions: 2, average_score: 91.5, average_tag_coverage_pct: 85.0,
+        grade_distribution: { 'A': 2 },
+        entries: [{ filename: 'INV_A.csv', manufacturer: 'Mfg', model: 'A', register_count: 10, score: 92, grade: 'A', tag_coverage_pct: 90, ini_packing_efficiency_pct: 88.0 }],
+    });
+    await app.element('loadQualityObservatoryBtn').fire('click');
+    assert.equal(app.element('qualityObsKpiAvgScore').textContent, '91.5/100');
+    assert.equal(app.element('qualityObsTableBody').children.length, 1);
+
+    // Virtual Modbus Lab Tab
+    app.context.fetch = async () => response({
+        success: true, modes: [{ mode: 'none', label: 'None', description: 'Clean', exception_code: null }]
+    });
+    app.element('tabBtnLab').fire('click');
+    await new Promise(r => setImmediate(r));
+    app.element('labFilenameInput').value = 'MET_Shelly_Pro_3EM_Generic.csv';
+    app.context.fetch = async () => response({
+        success: true, passed: true, host: '127.0.0.1', port: 50200, unit_id: 1,
+        csv_signals_verified: 12, ini_signals_verified: 10, fault_mode: 'none',
+        fault_events: [], mismatches: [], sample_values: { Power: 123.4 },
+    });
+    await app.element('labRunBtn').fire('click');
+    assert.match(app.element('labStatusBadge').textContent, /Loopback PASS/);
+    assert.equal(app.element('labEndpointBadge').textContent, '127.0.0.1:50200 · Unit 1');
 }
 
 const timeout = setTimeout(() => {

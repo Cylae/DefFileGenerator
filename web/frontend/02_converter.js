@@ -1,5 +1,5 @@
     // =========================================================================
-    // TAB 1: Convert Datasheet
+    // TAB 1: Convert Datasheet & Batch Multi-File Compiler
     // =========================================================================
     const dropZone = document.getElementById('dropZone');
     const fileInput = document.getElementById('fileInput');
@@ -18,6 +18,9 @@
     const loopbackBadge = document.getElementById('loopbackBadge');
     const copyBtn = document.getElementById('copyBtn');
     const previewFilterInput = document.getElementById('previewFilterInput');
+    const convertScorecardPanel = document.getElementById('convertScorecardPanel');
+    const convertPackingPanel = document.getElementById('convertPackingPanel');
+    const convertExportedPanel = document.getElementById('convertExportedPanel');
 
     let selectedFile = null;
     let convertedCsvContent = null;
@@ -36,6 +39,18 @@
         }
         if (qualityScoreBadge) qualityScoreBadge.classList.add('hidden');
         if (loopbackBadge) loopbackBadge.classList.add('hidden');
+        if (convertScorecardPanel) {
+            convertScorecardPanel.classList?.add('hidden');
+            convertScorecardPanel.innerHTML = '';
+        }
+        if (convertPackingPanel) {
+            convertPackingPanel.classList?.add('hidden');
+            convertPackingPanel.innerHTML = '';
+        }
+        if (convertExportedPanel) {
+            convertExportedPanel.classList?.add('hidden');
+            convertExportedPanel.innerHTML = '';
+        }
         if (copyBtn) copyBtn.disabled = true;
         if (previewFilterInput) previewFilterInput.value = '';
         const switcher = document.getElementById('convertFileSwitcher');
@@ -108,6 +123,8 @@
             const extractUnitsEl = document.getElementById('extractUnitsCheck');
             const emitIniEl = document.getElementById('emitIniCheck');
             const verifyLoopbackEl = document.getElementById('verifyLoopbackCheck');
+            const enableOcrEl = document.getElementById('enableOcrCheck');
+            const exportTargetsEl = document.getElementById('exportTargetsSelect');
 
             const convertErrorBox = document.getElementById('convertErrorBox');
             const convertErrorMessage = document.getElementById('convertErrorMessage');
@@ -133,6 +150,8 @@
             if (extractUnitsEl) formData.append('extract_units_from_name', extractUnitsEl.checked ? 'true' : 'false');
             if (emitIniEl) formData.append('emit_classic_ini', emitIniEl.checked ? 'true' : 'false');
             if (verifyLoopbackEl) formData.append('verify_loopback', verifyLoopbackEl.checked ? 'true' : 'false');
+            if (enableOcrEl && enableOcrEl.checked) formData.append('enable_ocr', 'true');
+            if (exportTargetsEl && exportTargetsEl.value) formData.append('export_targets', exportTargetsEl.value);
 
             resetResults();
             convertBtn.disabled = true;
@@ -189,6 +208,9 @@
                     qualityScoreBadge.classList.toggle('badge-success', data.scorecard.score >= 75);
                     qualityScoreBadge.classList.toggle('badge-error', data.scorecard.score < 75);
                 }
+                if (convertScorecardPanel && data.scorecard) {
+                    renderScorecardBar(convertScorecardPanel, data.scorecard);
+                }
                 if (loopbackBadge && data.loopback) {
                     const ok = data.loopback.passed === true;
                     loopbackBadge.textContent = ok
@@ -203,6 +225,13 @@
                     convertedIniFilename = data.ini_filename || 'definition.ini';
                     downloadIniBtn.disabled = data.is_valid !== true;
                     downloadIniBtn.classList.remove('hidden');
+                }
+                if (convertPackingPanel && data.packing_breakdown) {
+                    convertPackingPanel.classList.remove('hidden');
+                    renderPackingVisualizer(convertPackingPanel, data.packing_breakdown);
+                }
+                if (convertExportedPanel && data.exported_targets && Object.keys(data.exported_targets).length > 0) {
+                    renderExportedTargets(convertExportedPanel, data.exported_targets);
                 }
                 renderConvertPreview(data.preview || []);
                 resultsSection.classList.remove('hidden');
@@ -258,6 +287,8 @@
                                 }
                                 if (qualityScoreBadge) qualityScoreBadge.classList.toggle('hidden', !(fileObj.has_native_extras && data.scorecard));
                                 if (loopbackBadge) loopbackBadge.classList.toggle('hidden', !(fileObj.has_native_extras && data.loopback));
+                                if (convertScorecardPanel) convertScorecardPanel.classList.toggle('hidden', !(fileObj.has_native_extras && data.scorecard));
+                                if (convertPackingPanel) convertPackingPanel.classList.toggle('hidden', !(fileObj.has_native_extras && data.packing_breakdown));
                                 renderConvertPreview(fileObj.preview || []);
                             });
                             pillsContainer.appendChild(btn);
@@ -285,6 +316,43 @@
                 }
             }
         });
+    }
+
+    function renderExportedTargets(containerEl, exportedTargets) {
+        if (!containerEl) return;
+        containerEl.innerHTML = '';
+        const entries = Object.entries(exportedTargets || {});
+        if (entries.length === 0) {
+            containerEl.classList.add('hidden');
+            return;
+        }
+        containerEl.classList.remove('hidden');
+        const heading = document.createElement('div');
+        heading.style.fontSize = '0.85rem';
+        heading.style.fontWeight = '600';
+        heading.style.marginBottom = '6px';
+        heading.textContent = 'Exported Multi-Target Artifacts:';
+        containerEl.appendChild(heading);
+
+        const row = document.createElement('div');
+        row.style.display = 'flex';
+        row.style.flexWrap = 'wrap';
+        row.style.gap = '8px';
+        entries.forEach(([targetName, artifacts]) => {
+            (artifacts || []).forEach(art => {
+                if (!art.is_binary && typeof art.content === 'string') {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'btn btn-secondary btn-sm';
+                    btn.textContent = `⬇ ${targetName}: ${art.filename}`;
+                    btn.addEventListener('click', () => {
+                        triggerDownload(art.content, art.filename, art.media_type || 'text/plain;charset=utf-8;');
+                    });
+                    row.appendChild(btn);
+                }
+            });
+        });
+        containerEl.appendChild(row);
     }
 
     function renderConvertPreview(rows) {
@@ -329,3 +397,112 @@
     }
     setupTableFilter(previewFilterInput, previewBody);
 
+    // =========================================================================
+    // Batch Multi-File Compiler UI (/api/convert/batch)
+    // =========================================================================
+    const batchFileInput = document.getElementById('batchFileInput');
+    const batchFileList = document.getElementById('batchFileList');
+    const batchConvertBtn = document.getElementById('batchConvertBtn');
+    const batchClearBtn = document.getElementById('batchClearBtn');
+    const batchResultsSection = document.getElementById('batchResultsSection');
+    const batchSummaryBadge = document.getElementById('batchSummaryBadge');
+    const batchResultsBody = document.getElementById('batchResultsBody');
+    const batchRequest = requestSlot();
+    let batchSelectedFiles = [];
+
+    function renderBatchSelection() {
+        if (!batchFileList) return;
+        if (batchSelectedFiles.length === 0) {
+            batchFileList.textContent = 'No batch files selected.';
+            if (batchConvertBtn) batchConvertBtn.disabled = true;
+            return;
+        }
+        batchFileList.innerHTML = batchSelectedFiles
+            .map(f => `<span class="badge badge-info">${escapeHtml(f.name)} (${(f.size / 1024).toFixed(1)} KB)</span>`)
+            .join(' ');
+        if (batchConvertBtn) batchConvertBtn.disabled = false;
+    }
+
+    if (batchFileInput && batchFileInput.addEventListener) {
+        batchFileInput.addEventListener('change', (e) => {
+            const list = Array.from((e && e.target && e.target.files) || []);
+            batchSelectedFiles = list.slice(0, 20);
+            batchResultsSection?.classList.add('hidden');
+            renderBatchSelection();
+        });
+    }
+
+    if (batchClearBtn && batchClearBtn.addEventListener) {
+        batchClearBtn.addEventListener('click', () => {
+            batchRequest.cancel();
+            batchSelectedFiles = [];
+            if (batchFileInput) batchFileInput.value = '';
+            batchResultsSection?.classList.add('hidden');
+            renderBatchSelection();
+        });
+    }
+
+    if (batchConvertBtn && batchConvertBtn.addEventListener) {
+        batchConvertBtn.addEventListener('click', async () => {
+            if (batchSelectedFiles.length === 0) return;
+            const signal = batchRequest.start();
+            const formData = new FormData();
+            batchSelectedFiles.forEach(file => formData.append('files', file));
+            formData.append('manufacturer', (document.getElementById('mfgInput')?.value || '').trim() || 'Manufacturer');
+            formData.append('category', document.getElementById('categorySelect')?.value || 'Inverter');
+            formData.append('protocol', document.getElementById('protocolSelect')?.value || 'Modbus');
+            formData.append('sunspec_mode', 'off');
+            formData.append('emit_classic_ini', document.getElementById('emitIniCheck')?.checked ? 'true' : 'false');
+
+            batchConvertBtn.disabled = true;
+            batchConvertBtn.textContent = 'Compiling Batch...';
+            try {
+                const res = await fetch('/api/convert/batch', { method: 'POST', body: formData, signal });
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    throw new Error(errorDetailText(errData.detail, `HTTP ${res.status}`));
+                }
+                const data = await res.json();
+                if (signal.aborted) return;
+                if (batchSummaryBadge) {
+                    batchSummaryBadge.textContent = `${data.succeeded}/${data.total_files} succeeded`;
+                    batchSummaryBadge.className = `badge ${data.failed === 0 ? 'badge-success' : 'badge-warning'}`;
+                }
+                if (batchResultsBody) {
+                    batchResultsBody.innerHTML = '';
+                    (data.results || []).forEach(item => {
+                        const tr = document.createElement('tr');
+                        const scoreText = item.scorecard ? `${item.scorecard.grade} (${item.scorecard.score}/100)` : '-';
+                        const statusHtml = item.success
+                            ? `<span class="badge badge-success">OK (${escapeHtml(item.register_count)} regs)</span>`
+                            : `<span class="badge badge-error">${escapeHtml(item.error || 'Failed')}</span>`;
+                        tr.innerHTML = `
+                            <td><code>${escapeHtml(item.filename)}</code></td>
+                            <td>${statusHtml}</td>
+                            <td>${escapeHtml(scoreText)}</td>
+                            <td></td>
+                        `;
+                        const actionTd = tr.children[3];
+                        if (item.success && item.csv_content && actionTd) {
+                            const dlBtn = document.createElement('button');
+                            dlBtn.type = 'button';
+                            dlBtn.className = 'btn btn-primary btn-sm';
+                            dlBtn.textContent = '⬇ CSV';
+                            dlBtn.addEventListener('click', () => triggerDownload(item.csv_content, item.output_filename || `${item.filename}.csv`));
+                            actionTd.appendChild(dlBtn);
+                        }
+                        batchResultsBody.appendChild(tr);
+                    });
+                }
+                batchResultsSection?.classList.remove('hidden');
+                showToast(`Batch finished: ${data.succeeded}/${data.total_files} compiled`, data.failed === 0 ? 'success' : 'warning');
+            } catch (err) {
+                if (!signal.aborted) showToast(`Batch error: ${err.message}`, 'error');
+            } finally {
+                if (!signal.aborted) {
+                    batchConvertBtn.disabled = batchSelectedFiles.length === 0;
+                    batchConvertBtn.textContent = t('batchRunBtn', 'Compile Batch');
+                }
+            }
+        });
+    }
