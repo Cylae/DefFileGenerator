@@ -1,7 +1,7 @@
 {
-  "phase": "EXECUTED_PASS",
-  "branch": "feature/catalog-rebuild-20261223",
-  "commit": "232d7855",
+  "phase": "IN_PROGRESS",
+  "branch": "feat/v1.0.0",
+  "commit": "0bdd0aa0",
   "assignments": {
     "archaeologist": "discovery",
     "architect": "integration",
@@ -14,7 +14,7 @@
   },
   "facts": [
     "Python >=3.11, uv.lock, setuptools, pytest with branch coverage floor 75%",
-    "CLI, CustomTkinter and FastAPI share generator and extraction code",
+    "CLI, CustomTkinter and FastAPI share DefinitionCompiler, extraction, and core/semantics packages",
     "864 certified CSV/INI pairs across 164 manufacturers in production/ (205,521 CSV data rows)",
     "24 indexed Gill and IMT profiles use 17 distinct Classic INIs. All 888 equipment profiles have distinct wiring diagrams.",
     "426 SHA-256 archived source documents across 93 manufacturers in sources/MANIFEST.json",
@@ -24,7 +24,9 @@
   ],
   "decisions": [
     "docs/adr/0001-verification.md",
-    "docs/adr/0002-virtual-modbus-lab-and-fuzz-corpus.md"
+    "docs/adr/0002-virtual-modbus-lab-and-fuzz-corpus.md",
+    "docs/adr/0003-stack-and-toolchain-decision.md",
+    "docs/adr/0004-v2-modular-clean-architecture.md"
   ],
   "retries": {
     "repair-cc5d3599b34f": 1,
@@ -43,7 +45,7 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Compare the signoff and clean-room reports with HEAD. If both pass for the same commit, prepare the catalog rebuild for integration into main. Preserve the 864 production and 24 supplementary definitions.",
+  "next_micro_task": "Execute Phase 1 parallel worktree streams on feat/v1.0.0: Stream 1A (Canonical IR v3 & Multi-Target Lowering Backends), Stream 1B (Universal Document Extraction & OCR Gate), and Stream 1C (Explainable Semantic Engine & Metrological Validation).",
   "work_log": [
     {
       "done": "Governance: AGENTS.md section 8 (micro-commit/push, Modbus sourcing, Webdyn conformity, token economy), CLAUDE.md pointer, state.json tracking keys",
@@ -99,6 +101,16 @@
         "production/CATALOG.json"
       ],
       "date": "2026-12-23"
+    },
+    {
+      "done": "V2 Modular Clean Architecture (ADR-0004), M1-M6 hardening/compiler overhaul (0bdd0aa0), and Phase 0 baseline audit on feat/v1.0.0: 864/164 catalog verify PASS (205,521 CSV rows), 864/864 regenerate-ini --check PASS, 426 sources / 93 vendors, 888 unique wiring PNGs, virtual_lab.modbus_sim --self-test PASS (3 units, 346 signals), governance-audit=0, docs-audit=0, audit production 0 errors / 951 warnings (944 ADDRESS_OVERLAP, 7 LEGACY_TAG); 0bdd0aa0 baseline verify_all.py --full ran 11/12 gates PASS (4,802 passed, 1 pre-existing GUI fallback failure now fixed in working tree via _use_ctk/is_customtkinter_enabled and passing verify_all.py --quick 9/9 + test_gui.py 20/20, pending full 12/12 verify_all.py --full run).",
+      "sources": [
+        "docs/adr/0003-stack-and-toolchain-decision.md",
+        "docs/adr/0004-v2-modular-clean-architecture.md",
+        "production/CATALOG.json",
+        "sources/MANIFEST.json"
+      ],
+      "date": "2026-12-25"
     }
   ],
   "vendor_watch": {
@@ -146,6 +158,6 @@
       }
     ]
   },
-  "commit_hash": "232d7855",
-  "updated_at": "2026-12-23T09:55:33+00:00"
+  "commit_hash": "0bdd0aa0",
+  "updated_at": "2026-12-25T03:50:00+00:00"
 }

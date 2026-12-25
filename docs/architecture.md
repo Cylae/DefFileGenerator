@@ -21,7 +21,7 @@ The diagram shows the maintenance workflow. CLI generators and manufacturer engi
 |---|---|
 | CLI, desktop and web interfaces | `DefFileGenerator/main.py` (`DefFileGenerator/cli/`), `DefFileGenerator/gui.py` (`DefFileGenerator/gui_parts/`), `web/app.py`, `web/middleware.py`, `web/schemas.py`, `web/services/`, `web/sunspec.py`, `web/versions_discovery.py`, `web/wiring_bundle.py`, `web/frontend/01..07_*.js` (`scripts/build_web_frontend.py`) and `web/static/` |
 | Document extraction | `DefFileGenerator/extractor.py` (`DefFileGenerator/extractors/`), `DefFileGenerator/excel_modbus_extractor.py` and `DefFileGenerator/pdf_parser.py` |
-| SunPM field normalization, CSV generation and schema checks | `DefFileGenerator/def_gen.py` (`DefFileGenerator/core/`) |
+| SunPM field normalization, CSV generation, compiler & protocol intelligence | `DefFileGenerator/def_gen.py` (`DefFileGenerator/core/`), `DefFileGenerator/core/compiler.py` (`DefinitionCompiler`, `QualityScorecard`), and `DefFileGenerator/core/protocol_intel.py` |
 | SunPM tag attribution and manufacturer-specific register maps | `DefFileGenerator/knowledge_miner.py` (`DefFileGenerator/semantics/`), `DefFileGenerator/vendors/_base.py`, `DefFileGenerator/vendors/*.py` and `DefFileGenerator/vendors/data/*.json` |
 | WebdynSun companion generation and structural checks | `DefFileGenerator/webdynsun_ini.py` |
 | Equipment wiring diagrams | [Shared renderer](../DefFileGenerator/wiring_illustrations.py) used by [Web Studio](../web/wiring_bundle.py) and the [batch generator](../scripts/generate_wiring_illustrations.py) |
@@ -29,7 +29,7 @@ The diagram shows the maintenance workflow. CLI generators and manufacturer engi
 | Modbus discovery, retrieval and offline export | `DefFileGenerator/discovery/` and the `discover` CLI command |
 | Virtual Modbus simulator | `DefFileGenerator/virtual_lab/modbus_sim.py` |
 | Catalog search, provenance, verification & INI sync | `DefFileGenerator/catalog_service.py` (shared canonical core behind `deffilegen catalog {search,verify,regenerate-ini}` and `/api/catalog/{search,verify}`), `DefFileGenerator/production_governor.py`, `DefFileGenerator/range_consolidator.py` and `scripts/` |
-| Autonomous Builder <-> Challenger governance | [`.autonomy/CHALLENGE_PROTOCOL.md`](../.autonomy/CHALLENGE_PROTOCOL.md), [`.autonomy/gatekeeper_main.py`](../.autonomy/gatekeeper_main.py), [`.autonomy/challenge_ledger.json`](../.autonomy/challenge_ledger.json) and [agent specs](../.autonomy/agents/roles.md) |
+| Autonomous Builder <-> Challenger governance | [`.autonomy/CHALLENGE_PROTOCOL.md`](../.autonomy/CHALLENGE_PROTOCOL.md), [`.autonomy/gatekeeper_main.py`](../.autonomy/gatekeeper_main.py), [`.autonomy/challenge_ledger.json`](../.autonomy/challenge_ledger.json), [agent specs](../.autonomy/agents/roles.md) and ADRs ([0001](adr/0001-verification.md), [0002](adr/0002-virtual-modbus-lab-and-fuzz-corpus.md), [0003](adr/0003-stack-and-toolchain-decision.md), [0004](adr/0004-v2-modular-clean-architecture.md)) |
 | Content hashes and version history | `DefFileGenerator/versioning.py` for range ledgers and `DefFileGenerator/version_manager.py` for snapshots |
 
 ## Storage and provenance

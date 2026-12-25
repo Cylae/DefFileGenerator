@@ -26,7 +26,7 @@ from DefFileGenerator.def_gen import (
 from DefFileGenerator.extractor import Extractor
 from DefFileGenerator.io_utils import definition_preview, paths_refer_to_same_file
 
-from .metadata import _inspect_excel_sheets, infer_metadata_from_path
+from .metadata import _inspect_excel_sheets, infer_metadata_from_path, is_customtkinter_enabled
 
 logger = logging.getLogger("DefFileGenerator.gui")
 
@@ -55,16 +55,17 @@ class ConvertTabMixin:
 
     def _build_convert_tab(self) -> None:
         parent = self.tab_convert
+        use_ctk = is_customtkinter_enabled(self, HAS_CUSTOMTKINTER)
 
         # Section 1: File Ingestion Frame
         file_frame = (
             ctk.CTkFrame(parent, corner_radius=8)
-            if HAS_CUSTOMTKINTER
+            if use_ctk
             else ttk.LabelFrame(parent, text="Source Documentation File")
         )
         file_frame.pack(fill="x", padx=12, pady=(8, 6))
 
-        if HAS_CUSTOMTKINTER:
+        if use_ctk:
             lbl_file = ctk.CTkLabel(
                 file_frame,
                 text="Source File (PDF, Excel .xlsx, CSV, XML) :",
@@ -129,12 +130,12 @@ class ConvertTabMixin:
         # Section 2: Parameters Grid Frame
         params_frame = (
             ctk.CTkFrame(parent, corner_radius=8)
-            if HAS_CUSTOMTKINTER
+            if use_ctk
             else ttk.LabelFrame(parent, text="WebdynSunPM Parameters")
         )
         params_frame.pack(fill="x", padx=12, pady=6)
 
-        if HAS_CUSTOMTKINTER:
+        if use_ctk:
             # Row 0: Manufacturer & Model
             ctk.CTkLabel(params_frame, text="Manufacturer *").grid(
                 row=0, column=0, sticky="w", padx=14, pady=(10, 2)
@@ -272,11 +273,11 @@ class ConvertTabMixin:
 
         # Section 3: Action & Progress Bar
         action_frame = (
-            ctk.CTkFrame(parent, fg_color="transparent") if HAS_CUSTOMTKINTER else ttk.Frame(parent)
+            ctk.CTkFrame(parent, fg_color="transparent") if use_ctk else ttk.Frame(parent)
         )
         action_frame.pack(fill="x", padx=12, pady=4)
 
-        if HAS_CUSTOMTKINTER:
+        if use_ctk:
             self.btn_convert = ctk.CTkButton(
                 action_frame,
                 text="⚡ Extract & Generate WebdynSunPM Definition File",
@@ -322,11 +323,11 @@ class ConvertTabMixin:
 
         # Section 4: Results Preview & Quick Action Bar
         results_header = (
-            ctk.CTkFrame(parent, fg_color="transparent") if HAS_CUSTOMTKINTER else ttk.Frame(parent)
+            ctk.CTkFrame(parent, fg_color="transparent") if use_ctk else ttk.Frame(parent)
         )
         results_header.pack(fill="x", padx=14, pady=(6, 2))
 
-        if HAS_CUSTOMTKINTER:
+        if use_ctk:
             self.lbl_results_badge = ctk.CTkLabel(
                 results_header,
                 text="No registers extracted yet",
@@ -394,11 +395,11 @@ class ConvertTabMixin:
 
         # Live Search & Filter Bar
         search_frame = (
-            ctk.CTkFrame(parent, fg_color="transparent") if HAS_CUSTOMTKINTER else ttk.Frame(parent)
+            ctk.CTkFrame(parent, fg_color="transparent") if use_ctk else ttk.Frame(parent)
         )
         search_frame.pack(fill="x", padx=14, pady=(2, 4))
 
-        if HAS_CUSTOMTKINTER:
+        if use_ctk:
             self.entry_search = ctk.CTkEntry(
                 search_frame,
                 placeholder_text="🔍 Filter registers (Name, Tag, Address, Type, Unit)...",
@@ -488,7 +489,7 @@ class ConvertTabMixin:
         """Updates the worksheet selector options safely across CTk and ttk backends."""
         if not hasattr(self, "opt_sheet") or self._closing:
             return
-        if HAS_CUSTOMTKINTER:
+        if is_customtkinter_enabled(self, HAS_CUSTOMTKINTER):
             self.opt_sheet.configure(values=options)
             self.opt_sheet.set(options[0])
         else:

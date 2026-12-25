@@ -15,6 +15,8 @@ from typing import TYPE_CHECKING, Any
 from DefFileGenerator.def_gen import Generator, ValidationReport
 from DefFileGenerator.io_utils import staged_text_output
 
+from .metadata import is_customtkinter_enabled
+
 logger = logging.getLogger("DefFileGenerator.gui")
 
 HAS_CUSTOMTKINTER = False
@@ -40,16 +42,17 @@ class ValidatorTabMixin:
 
     def _build_validator_tab(self) -> None:
         parent = self.tab_validator
+        use_ctk = is_customtkinter_enabled(self, HAS_CUSTOMTKINTER)
 
         # File selection
         val_frame = (
             ctk.CTkFrame(parent, corner_radius=8)
-            if HAS_CUSTOMTKINTER
+            if use_ctk
             else ttk.LabelFrame(parent, text="Definition File to Validate")
         )
         val_frame.pack(fill="x", padx=12, pady=10)
 
-        if HAS_CUSTOMTKINTER:
+        if use_ctk:
             ctk.CTkLabel(
                 val_frame,
                 text="Select a WebdynSunPM definition file (.csv):",
@@ -103,12 +106,10 @@ class ValidatorTabMixin:
             self.btn_run_val.pack(side="left")
 
         # Summary Banner
-        self.banner_frame = (
-            ctk.CTkFrame(parent, corner_radius=8) if HAS_CUSTOMTKINTER else ttk.Frame(parent)
-        )
+        self.banner_frame = ctk.CTkFrame(parent, corner_radius=8) if use_ctk else ttk.Frame(parent)
         self.banner_frame.pack(fill="x", padx=12, pady=(0, 8))
 
-        if HAS_CUSTOMTKINTER:
+        if use_ctk:
             self.lbl_val_status: Any = ctk.CTkLabel(
                 self.banner_frame,
                 text="No file validated. Select a WebdynSunPM definition above.",
@@ -190,7 +191,7 @@ class ValidatorTabMixin:
         token = self._validation_token
         self._is_validating = True
         self.btn_export_val.configure(state="disabled")
-        if HAS_CUSTOMTKINTER:
+        if is_customtkinter_enabled(self, HAS_CUSTOMTKINTER):
             self.lbl_val_status.configure(
                 text="⏳ Validating definition file...",
                 text_color="#38BDF8",
@@ -231,7 +232,7 @@ class ValidatorTabMixin:
             return
         self._is_validating = False
         status_text = f"❌ Validation error for {os.path.basename(filepath)}"
-        if HAS_CUSTOMTKINTER:
+        if is_customtkinter_enabled(self, HAS_CUSTOMTKINTER):
             self.lbl_val_status.configure(text=status_text, text_color="#EF4444")
         else:
             self.lbl_val_status.configure(text=status_text)
@@ -263,12 +264,13 @@ class ValidatorTabMixin:
         for item in self.tree_issues.get_children():
             self.tree_issues.delete(item)
 
+        use_ctk = is_customtkinter_enabled(self, HAS_CUSTOMTKINTER)
         # Update status banner
         if report.is_valid:
             status_text = (
                 f"✅ 100% COMPLIANT DEFINITION · {report.register_count} valid registers · 0 errors"
             )
-            if HAS_CUSTOMTKINTER:
+            if use_ctk:
                 self.lbl_val_status.configure(
                     text=status_text,
                     text_color="#10B981",  # Emerald green
@@ -279,7 +281,7 @@ class ValidatorTabMixin:
             errs = report.stats.get("errors", 0)
             warns = report.stats.get("warnings", 0)
             status_text = f"❌ NON-COMPLIANT DEFINITION · {report.register_count} registers · {errs} Critical Error(s) · {warns} Warning(s)"
-            if HAS_CUSTOMTKINTER:
+            if use_ctk:
                 self.lbl_val_status.configure(
                     text=status_text,
                     text_color="#EF4444",  # Crimson red

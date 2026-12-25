@@ -10,6 +10,7 @@ from .metadata import (
     _has_meta_token,
     _inspect_excel_sheets,
     infer_metadata_from_path,
+    is_customtkinter_enabled,
 )
 from .templates_logs_tabs import TemplatesLogsMixin
 from .validator_tab import ValidatorTabMixin
@@ -23,4 +24,5 @@ __all__ = [
     "_has_meta_token",
     "_inspect_excel_sheets",
     "infer_metadata_from_path",
+    "is_customtkinter_enabled",
 ]

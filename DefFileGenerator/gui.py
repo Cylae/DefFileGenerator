@@ -36,9 +36,11 @@ from DefFileGenerator.def_gen import (
 
 # Optional CustomTkinter import
 HAS_CUSTOMTKINTER = False
+ctk: Any = None
 try:
-    import customtkinter as ctk
+    import customtkinter as _ctk
 
+    ctk = _ctk
     HAS_CUSTOMTKINTER = True
 except ImportError:
     pass
@@ -117,6 +119,7 @@ class DefFileGenApp(ConvertTabMixin, ValidatorTabMixin, TemplatesLogsMixin):
         self.last_generated_file: str | None = None
         self.last_validation_report: ValidationReport | None = None
         self.is_processing = False
+        self._use_ctk: bool = bool(HAS_CUSTOMTKINTER and ctk is not None)
         self._closing = False
         self._log_after_id: str | None = None
         self._last_inspected_path: str | None = None
@@ -147,7 +150,7 @@ class DefFileGenApp(ConvertTabMixin, ValidatorTabMixin, TemplatesLogsMixin):
 
     def _configure_styles(self) -> None:
         """Sets up Windows 11 typography and treeview styles."""
-        if HAS_CUSTOMTKINTER:
+        if self._use_ctk:
             ctk.set_appearance_mode("System")
             ctk.set_default_color_theme("blue")
 
@@ -168,17 +171,18 @@ class DefFileGenApp(ConvertTabMixin, ValidatorTabMixin, TemplatesLogsMixin):
 
     def _build_ui(self) -> None:
         """Constructs the application layout."""
+        use_ctk = self._use_ctk
         # Top Header Bar
         self.header_frame = (
             ctk.CTkFrame(self.root, height=54, corner_radius=0)
-            if HAS_CUSTOMTKINTER
+            if use_ctk
             else tk.Frame(self.root, height=54, bg="#1E293B")
         )
         self.header_frame.pack(side="top", fill="x")
 
         title_text = "⚡ WebdynSunPM DefFileGenerator"
         subtitle_text = "Windows 11 Edition · Modbus to Webdyn Definition Generator"
-        if HAS_CUSTOMTKINTER:
+        if use_ctk:
             self.title_label = ctk.CTkLabel(
                 self.header_frame,
                 text=f"{title_text}  |  {subtitle_text}",
@@ -205,7 +209,7 @@ class DefFileGenApp(ConvertTabMixin, ValidatorTabMixin, TemplatesLogsMixin):
             self.title_label.pack(side="left", padx=20, pady=14)
 
         # Tab Navigation View
-        if HAS_CUSTOMTKINTER:
+        if use_ctk:
             self.tabs = ctk.CTkTabview(self.root, corner_radius=10)
             self.tabs.pack(fill="both", expand=True, padx=16, pady=(8, 16))
             self.tab_convert = self.tabs.add("⚡ Conversion & Generation")
@@ -238,7 +242,7 @@ class DefFileGenApp(ConvertTabMixin, ValidatorTabMixin, TemplatesLogsMixin):
 
     def _toggle_theme(self) -> None:
         """Toggles between Dark and Light mode dynamically."""
-        if not HAS_CUSTOMTKINTER:
+        if not self._use_ctk:
             return
         current = ctk.get_appearance_mode()
         new_mode = "Light" if current == "Dark" else "Dark"
@@ -266,7 +270,7 @@ def main() -> None:
         with contextlib.suppress(Exception):
             ctypes.windll.user32.SetProcessDPIAware()
 
-    root = ctk.CTk() if HAS_CUSTOMTKINTER else tk.Tk()
+    root = ctk.CTk() if (HAS_CUSTOMTKINTER and ctk is not None) else tk.Tk()
 
     _app = DefFileGenApp(root)
     root.mainloop()

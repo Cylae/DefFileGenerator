@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "protocol": ".autonomy/CHALLENGE_PROTOCOL.md",
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "entries": [
     {
       "id": "CHG-2026-12-15-STREAM-A",
@@ -170,6 +170,23 @@
         "verify_all.py --full passed 12/12 gates (4710 passed, 7 skipped, 12 warnings, 85.37% coverage; 864/864 Production 5 Pillars; Ruff 586 files 0 issues; Mypy 79 files 0 issues; Bandit 0 medium/high; Web DOM 213 IDs; JS contracts PASS; UV lock PASS; Wheel PASS).",
         "mypy scripts/ passed 0 issues across 12 source files; refresh-wiring generated 888 unique PNGs (864 production + 24 catalog, TOTAL_PNGS=888 UNIQUE_SHA256=888) visually verified for zero clipping and exact terminal alignment.",
         "catalog verify --json (864/864, passed: true), catalog regenerate-ini --check --json (864/864 up_to_date), docs-audit (0), governance-audit (0), and virtual_lab.modbus_sim --self-test (PASS, 3 units, 346 signals) all passed."
+      ],
+      "findings": []
+    },
+    {
+      "id": "CHG-2026-12-25-V2-M1-M6-BASELINE",
+      "stream": "Phase0-V2-M1-M6-Baseline-Sync",
+      "scope": "V2 Modular Clean Architecture (ADR-0004), Milestones M1-M6 security/compiler/INI/sim overhaul (4eca105d..0bdd0aa0), and Phase 0 baseline audit + GUI fallback fix on feat/v1.0.0",
+      "builder": "architect",
+      "challenger": "adversarial-qa",
+      "rounds": 2,
+      "status": "IN_REVIEW",
+      "verdict": "PENDING",
+      "candidate": "",
+      "evidence": [
+        "Baseline on 0bdd0aa0: verify_all.py --full ran 11/12 gates PASS (4,802 passed, 1 pre-existing TestDefFileGenAppFallbackTkinter::test_fallback_on_conversion_success failure, 7 skipped, 84.84% combined / 78.16% branch coverage, Ruff 629 files, Mypy 115 files, Bandit 47,814 LOC 0 high/medium, 864/864 Production 5 Pillars, 224/224 Web DOM IDs, Wheel PASS).",
+        "catalog verify --json (864/864 valid_csvs, 0 invalid/missing/stale), catalog regenerate-ini --check --json (864/864 up_to_date), virtual_lab.modbus_sim --self-test (PASS, 3 units, 346 signals), governance-audit (0), and docs-audit (0) all passed.",
+        "Phase 0 GUI fallback root-cause fix (DefFileGenerator/gui.py + gui_parts/{metadata,convert_tab,validator_tab,templates_logs_tabs}.py) resolved TestDefFileGenAppFallbackTkinter::test_fallback_on_conversion_success (tests/test_gui.py 20/20 passed, mypy 0 issues, verify_all.py --quick 9/9 PASS; awaiting full 12/12 verify_all.py --full run and Challenger final sign-off)."
       ],
       "findings": []
     }

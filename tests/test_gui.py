@@ -539,6 +539,11 @@ class TestDefFileGenAppFallbackTkinter(unittest.TestCase):
         self.assertIsNotNone(self.app.btn_open_folder)
         self.assertIsNotNone(self.app.btn_copy_csv)
         self.assertIsNotNone(self.app.tree_preview)
+        self.assertFalse(self.app._use_ctk)
+        self.assertIsInstance(self.app.btn_open_file, gui_module.ttk.Button)
+        self.assertIsInstance(self.app.opt_protocol, gui_module.ttk.Combobox)
+        self.assertIsInstance(self.app.lbl_val_status, gui_module.ttk.Label)
+        self.assertIsInstance(self.app.txt_logs, gui_module.tk.Text)
 
     def test_fallback_on_conversion_success(self) -> None:
         """Verifies preview treeview population and action button activation in fallback mode."""
@@ -572,6 +577,13 @@ class TestDefFileGenAppFallbackTkinter(unittest.TestCase):
         self.assertEqual(str(self.app.btn_open_file["state"]), "normal")
         self.assertEqual(str(self.app.btn_open_folder["state"]), "normal")
         self.assertEqual(str(self.app.btn_copy_csv["state"]), "normal")
+
+        # Subsequent UI updates on the fallback instance must not pass CTk-only options (e.g. text_color)
+        self.app._apply_validation_report(mock_report)
+        self.assertIn("100% COMPLIANT", str(self.app.lbl_val_status.cget("text")))
+        self.app._set_sheet_options(["All Sheets", "Sheet1"])
+        self.assertEqual(tuple(self.app.opt_sheet["values"]), ("All Sheets", "Sheet1"))
+        self.app._append_log_message("INFO", "fallback log ok")
 
     def test_templates_use_canonical_tags_and_validation_guard_prevents_reentry(self) -> None:
         """Templates expose canonical SunPM tags and _start_validation_thread prevents concurrent re-entry."""

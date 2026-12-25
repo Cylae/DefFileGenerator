@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Any
 
 from DefFileGenerator.io_utils import staged_text_output
 
-from .metadata import EQUIPMENT_TEMPLATES
+from .metadata import EQUIPMENT_TEMPLATES, is_customtkinter_enabled
 
 logger = logging.getLogger("DefFileGenerator.gui")
 
@@ -39,15 +39,16 @@ class TemplatesLogsMixin:
 
     def _build_templates_tab(self) -> None:
         parent = self.tab_templates
+        use_ctk = is_customtkinter_enabled(self, HAS_CUSTOMTKINTER)
 
         card = (
             ctk.CTkFrame(parent, corner_radius=8)
-            if HAS_CUSTOMTKINTER
+            if use_ctk
             else ttk.LabelFrame(parent, text="WebdynSunPM Template Generator")
         )
         card.pack(fill="x", padx=14, pady=12)
 
-        if HAS_CUSTOMTKINTER:
+        if use_ctk:
             ctk.CTkLabel(
                 card,
                 text="Pre-structured Solar & Energy Equipment Templates",
@@ -180,13 +181,12 @@ class TemplatesLogsMixin:
     # -------------------------------------------------------------------------
     def _build_logs_tab(self) -> None:
         parent = self.tab_logs
+        use_ctk = is_customtkinter_enabled(self, HAS_CUSTOMTKINTER)
 
-        btn_bar = (
-            ctk.CTkFrame(parent, fg_color="transparent") if HAS_CUSTOMTKINTER else ttk.Frame(parent)
-        )
+        btn_bar = ctk.CTkFrame(parent, fg_color="transparent") if use_ctk else ttk.Frame(parent)
         btn_bar.pack(fill="x", padx=12, pady=6)
 
-        if HAS_CUSTOMTKINTER:
+        if use_ctk:
             btn_clear = ctk.CTkButton(
                 btn_bar, text="🗑️ Clear logs", width=120, command=self._clear_logs
             )
@@ -204,7 +204,7 @@ class TemplatesLogsMixin:
             btn_copy.pack(side="left")
 
         # Scrolled text widget for console
-        if HAS_CUSTOMTKINTER:
+        if use_ctk:
             self.txt_logs = ctk.CTkTextbox(parent, font=ctk.CTkFont(family="Consolas", size=11))
             self.txt_logs.pack(fill="both", expand=True, padx=12, pady=(0, 12))
         else:
@@ -240,7 +240,7 @@ class TemplatesLogsMixin:
     def _append_log_message(self, level: str, msg: str) -> None:
         prefix = "🔵 " if level == "INFO" else ("🟠 " if level == "WARNING" else "🔴 ")
         formatted = f"{prefix}{msg}\n"
-        if HAS_CUSTOMTKINTER:
+        if is_customtkinter_enabled(self, HAS_CUSTOMTKINTER):
             self.txt_logs.insert("end", formatted)
             with contextlib.suppress(AttributeError, ValueError, TypeError, tk.TclError):
                 line_count = int(self.txt_logs.index("end-1c").split(".")[0])
@@ -256,13 +256,13 @@ class TemplatesLogsMixin:
             self.txt_logs.see(tk.END)
 
     def _clear_logs(self) -> None:
-        if HAS_CUSTOMTKINTER:
+        if is_customtkinter_enabled(self, HAS_CUSTOMTKINTER):
             self.txt_logs.delete("1.0", "end")
         else:
             self.txt_logs.delete("1.0", tk.END)
 
     def _copy_logs(self) -> None:
-        if HAS_CUSTOMTKINTER:
+        if is_customtkinter_enabled(self, HAS_CUSTOMTKINTER):
             logs = self.txt_logs.get("1.0", "end")
         else:
             logs = self.txt_logs.get("1.0", tk.END)

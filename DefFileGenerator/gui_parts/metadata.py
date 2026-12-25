@@ -24,6 +24,18 @@ try:
 except ImportError:
     pass
 
+
+def is_customtkinter_enabled(target: Any, local_flag: bool = True) -> bool:
+    """Resolve CustomTkinter availability consistently across gui.py and gui_parts."""
+    pinned = getattr(target, "_use_ctk", None)
+    if pinned is not None:
+        return bool(pinned) and bool(local_flag)
+    gui_mod = sys.modules.get("DefFileGenerator.gui")
+    if gui_mod is not None:
+        return bool(getattr(gui_mod, "HAS_CUSTOMTKINTER", False)) and bool(local_flag)
+    return bool(local_flag)
+
+
 EQUIPMENT_TEMPLATES: dict[str, dict[str, Any]] = {
     "Inverter": {
         "description": "Solar PV Inverter (Active Power, Voltage, Frequency, Energy)",

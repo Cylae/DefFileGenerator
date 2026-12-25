@@ -91,3 +91,21 @@ Candidate `1181a236033ee3be54f6cd81addb7af781012e6b` on `autonomy/hardening-evol
 
 - Executed Coherent Waves 1–10 on `feature/catalog-rebuild-20261223`, expanding `production/` to **`864` certified CSV/INI pairs (`1,728` files, `205,521` CSV data rows) across `164` manufacturers** backed by **`426` SHA-256 verified primary sources across `93` vendors** (`0` unmapped source vendors) and **`257` per-manufacturer `README_DOC.md` guides** (`93` in `sources/` + `164` in `production/`).
 - Added deterministic full-pack rebuild (`scripts/rebuild_definitions.py`: `888` CSV / `881` INI / `111` lossless `classic-split64/` variants), **`864 / 864` unique per-reference wiring PNGs**, synchronized HD CAD plates, and overhauled `README.md`, `README.fr.md`, and `docs/*.md` for readability.
+
+## 2026-12-25 (V2 Modular Clean Architecture, M1–M6 Hardening & Phase 0 Baseline on `feat/v1.0.0`)
+
+Baseline `0bdd0aa0` (`feat/v1.0.0`, synced with `main` · Windows · Python `3.12.10`, [ADR-0003](docs/adr/0003-stack-and-toolchain-decision.md), [ADR-0004](docs/adr/0004-v2-modular-clean-architecture.md)):
+
+- Completed the V2 modular decomposition (`DefFileGenerator/{core,extractors,semantics,cli,gui_parts}`, `vendors/data/*.json`, `web/services/`, `web/frontend/01..07_*.js`) and Milestones M1–M6 security, protocol-intelligence, INI coalescing, `DefinitionCompiler` + `QualityScorecard` (`DefFileGenerator/core/compiler.py`, `DefFileGenerator/core/protocol_intel.py`), and `>250`-register loopback hardening (`4eca105d..0bdd0aa0`).
+- **Phase 0 Baseline Audit on `0bdd0aa0`** (before Phase 0 fixes):
+
+| Gate / Command | Result | Observed Metrics |
+|---|---|---|
+| `verify_all.py --full` | `EXECUTED_FAIL` (`11/12` gates PASS) | `4,802` passed, **`1` failed** (`tests/test_gui.py::TestDefFileGenAppFallbackTkinter::test_fallback_on_conversion_success`), `7` skipped, `12` warnings; **`84.84%`** combined / **`78.16%`** branch / `87.63%` statement coverage; Ruff (`629` files), Mypy (`115` files under `DefFileGenerator` + `web`), Bandit (`47,814` LOC, `0` High/Medium), Production 5 Pillars (`864/864`), Web DOM (`224/224`), JS Contracts, UV Lock, Wheel PASS |
+| `deffilegen catalog verify --json` | `EXECUTED_PASS` | `864/864` valid CSVs, `0` invalid/missing/stale |
+| `deffilegen catalog regenerate-ini --check --json` | `EXECUTED_PASS` | `864/864` up-to-date, `0` stale/errors |
+| `deffilegen audit production --json` | `EXECUTED_PASS` | `864/864` valid, `205,521` registers, `0` errors, `951` warnings (`944` `ADDRESS_OVERLAP`, `7` `LEGACY_TAG`), `44,333` infos |
+| `python -m DefFileGenerator.virtual_lab.modbus_sim --self-test` | `EXECUTED_PASS` | `PASS`, `3` units, `346` signals verified |
+| `scripts/dev_actions.py governance-audit` / `docs-audit` | `EXECUTED_PASS` | `GOVERNANCE_ISSUES=0`, `PERSONAL_PATH_HITS=0`, `BROKEN_LOCAL_LINKS=0` |
+
+- **Phase 0 Fix**: Fixed the pre-existing `TestDefFileGenAppFallbackTkinter::test_fallback_on_conversion_success` failure (`_tkinter.TclError: unknown option "-state"` on `CTkButton`) by pinning `_use_ctk` on `DefFileGenApp` and routing `DefFileGenerator/gui_parts/{convert_tab,validator_tab,templates_logs_tabs}.py` through `is_customtkinter_enabled()` in `DefFileGenerator/gui_parts/metadata.py` (`tests/test_gui.py`: `20/20` passed, `mypy`: `0` issues).

@@ -13,6 +13,9 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+- **Phase 0 GUI Fallback Fix & Control-Plane Sync (`feat/v1.0.0`)**:
+  - Fixed `DefFileGenerator/gui.py` and `DefFileGenerator/gui_parts/{metadata,convert_tab,validator_tab,templates_logs_tabs}.py` so `HAS_CUSTOMTKINTER` fallback patching propagates consistently across all UI tabs via `is_customtkinter_enabled()` and instance-pinned `_use_ctk` (resolving `TestDefFileGenAppFallbackTkinter::test_fallback_on_conversion_success`).
+  - Reconciled `.autonomy/state.json`, `.autonomy/challenge_ledger.json`, `PROGRESS.md`, `docs/architecture.md`, and `docs/fr/architecture.md` with the `0bdd0aa0` V2/M1–M6 baseline and [ADR-0003](docs/adr/0003-stack-and-toolchain-decision.md) / [ADR-0004](docs/adr/0004-v2-modular-clean-architecture.md).
 - **Full-Repository Audit, Hardening & Architecture Overhaul (Milestones M1–M6)**:
   - **Security & Path Confinement**: Closed OOXML custom-path zip-bomb/DTD bypasses (`DefFileGenerator/extractors/security.py`), hardened `web/versions_discovery.py` `_confine_path` (removed `%TEMP%`, protected `catalog/` and `logs/`, blocked Windows drive-relative paths), and tightened ASGI CSP/CORS & upload field bounds (`web/middleware.py`).
   - **Core Engine & Protocol Intelligence**: Fixed `check_address_overlap` ghost-interval drops under `deduplicate_policy="drop"`, `STRING0` validation, `0x0f` coil normalization, Modicon leading-zero coil parsing, `register_sort_key` exact FC resolution, `mWh`/`mVA`/`mvarh` canonicalization, and `raw * k` / `raw / k` scaling expressions.
