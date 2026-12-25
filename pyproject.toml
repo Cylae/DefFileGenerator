@@ -49,6 +49,9 @@ dev = [
 build = [
   "pyinstaller>=6.0",
 ]
+e2e = [
+  "playwright>=1.49",
+]
 
 [project.scripts]
 deffilegen = "DefFileGenerator.main:main"
