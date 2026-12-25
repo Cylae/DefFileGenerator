@@ -147,7 +147,7 @@ def verify_crc16(frame: bytes) -> bool:
     if len(frame) < 4:
         return False
     expected = crc16_modbus(frame[:-2])
-    actual = struct.unpack("<H", frame[-2:])[0]
+    actual = int(struct.unpack("<H", frame[-2:])[0])
     return expected == actual
 
 

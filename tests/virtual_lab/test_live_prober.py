@@ -896,3 +896,178 @@ def test_bool_vs_int_and_timeout_validation_regressions() -> None:
         prober.probe_sunspec(base_addresses=(True,))  # type: ignore[arg-type]
     with pytest.raises(ValueError, match="function code"):
         prober.fingerprint_address_convention([{"fc": True, "address": 100}])
+
+
+def test_cross_stream_virtual_lab_fc01_fc02_and_fault_injection(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Cross-stream 2A+2B integration: LiveProber + verify-live against FC01/FC02 + FaultInjector."""
+    from DefFileGenerator.virtual_lab import (
+        FaultInjector,
+        FaultMode,
+        FaultRule,
+        make_single_fault,
+    )
+
+    unit = EquipmentUnit(unit_id=7, name="CrossStreamDUT")
+    unit.set_bits(1, 0, [1, 0, 1])
+    unit.set_bits(2, 10, [0, 1])
+    unit.set_words(3, 100, encode_f32(50.0))
+    unit.set_words(3, 102, [1234])
+
+    csv_path = tmp_path / "OTH_VirtualLab_CrossStream.csv"
+    csv_path.write_bytes(
+        "\r\n".join(
+            [
+                "Modbus;Other;VirtualLab;CrossStream;;;;;;;",
+                "1;1;0_0_1;BITS;;Coil0;;1.000000;0.000000;;4",
+                "2;2;11_0_1;BITS;;Discrete11;;1.000000;0.000000;;4",
+                "3;3;100;F32;;GridFreq;;1.000000;0.000000;Hz;4",
+                "4;3;102;U16;;StatusWord;;1.000000;0.000000;;4",
+            ]
+        ).encode("utf-8")
+        + b"\r\n"
+    )
+
+    # 1. Clean baseline with FC01/FC02/FC03 via LiveProber + CLI verify-live
+    with VirtualModbusServer({7: unit}) as server:
+        target = TargetIdentity("tcp", f"{server.host}:{server.port}", 7)
+        with LiveProber(target=target) as prober:
+            assert prober.read_coils(0, 3) == [True, False, True]
+            assert prober.read_discrete_inputs(10, 2) == [False, True]
+
+        cli_main(
+            [
+                "verify-live",
+                str(csv_path),
+                "--host",
+                server.host,
+                "--port",
+                str(server.port),
+                "--unit-id",
+                "7",
+                "--json",
+            ]
+        )
+        baseline = json.loads(capsys.readouterr().out)
+        assert baseline["passed"] is True
+        assert baseline["ok_count"] == 4
+        assert baseline["read_errors"] == 0
+
+    # 2. FaultMode.ILLEGAL_DATA_ADDRESS on FC02 Discrete Input causes verify-live failure
+    ida_injector = make_single_fault(
+        FaultMode.ILLEGAL_DATA_ADDRESS,
+        fc=2,
+        address=11,
+        unit_id=7,
+        repeat=1,
+    )
+    with VirtualModbusServer({7: unit}, fault_injector=ida_injector) as server:
+        with pytest.raises(SystemExit) as ida_exit:
+            cli_main(
+                [
+                    "verify-live",
+                    str(csv_path),
+                    "--host",
+                    server.host,
+                    "--port",
+                    str(server.port),
+                    "--unit-id",
+                    "7",
+                    "--json",
+                ]
+            )
+        assert ida_exit.value.code == 1
+        ida_out = json.loads(capsys.readouterr().out)
+        assert ida_out["passed"] is False
+        assert ida_out["read_errors"] == 1
+        assert ida_out["checks"][1]["status"] == "read_error"
+        assert len(ida_injector.history) == 1
+        assert ida_injector.history[0]["mode"] == "illegal_data_address"
+
+    # 3. FaultMode.OFFSET_PLUS_ONE_SKEW across FC03 triggers verify-live failure + N-1 diagnosis
+    skew_unit = EquipmentUnit(unit_id=7, name="SkewDUT")
+    skew_unit.set_bits(1, 0, [1, 0, 1])
+    skew_unit.set_bits(2, 10, [0, 1])
+    skew_unit.set_words(3, 102, [1234])  # mapped at 102, while CSV asks for 102 and skew reads 103
+    skew_injector = FaultInjector(
+        rules=[
+            FaultRule(
+                mode=FaultMode.OFFSET_PLUS_ONE_SKEW,
+                fc=3,
+                address_start=100,
+                address_end=105,
+                unit_id=7,
+                repeat=None,
+            )
+        ]
+    )
+    skew_csv = tmp_path / "OTH_VirtualLab_SkewOnly.csv"
+    skew_csv.write_bytes(
+        "\r\n".join(
+            [
+                "Modbus;Other;VirtualLab;SkewOnly;;;;;;;",
+                "1;3;102;U16;;StatusWord;;1.000000;0.000000;;4",
+            ]
+        ).encode("utf-8")
+        + b"\r\n"
+    )
+    with VirtualModbusServer({7: skew_unit}, fault_injector=skew_injector) as server:
+        with pytest.raises(SystemExit) as skew_exit:
+            cli_main(
+                [
+                    "verify-live",
+                    str(skew_csv),
+                    "--host",
+                    server.host,
+                    "--port",
+                    str(server.port),
+                    "--unit-id",
+                    "7",
+                    "--fingerprint",
+                    "--json",
+                ]
+            )
+        assert skew_exit.value.code == 1
+        skew_out = json.loads(capsys.readouterr().out)
+        assert skew_out["passed"] is False
+        assert skew_out["read_errors"] == 1
+        assert skew_out["address_fingerprint"]["offset_delta"] == -1
+        assert skew_out["address_fingerprint"]["detected_convention"] == "N-1"
+
+    # 4. FaultMode.ENDIAN_SWAP_FAULT causes LiveProber + verify-live --fingerprint to detect CDAB
+    endian_injector = FaultInjector(
+        rules=[
+            FaultRule(
+                mode=FaultMode.ENDIAN_SWAP_FAULT,
+                fc=3,
+                address_start=100,
+                address_end=101,
+                unit_id=7,
+                repeat=None,
+            )
+        ]
+    )
+    with VirtualModbusServer({7: unit}, fault_injector=endian_injector) as server:
+        target = TargetIdentity("tcp", f"{server.host}:{server.port}", 7)
+        with LiveProber(target=target) as prober:
+            fp = prober.fingerprint_endianness(3, 100, expected_value=50.0, dtype="F32")
+            assert fp.detected_byte_order == "CDAB"
+
+        cli_main(
+            [
+                "verify-live",
+                str(csv_path),
+                "--host",
+                server.host,
+                "--port",
+                str(server.port),
+                "--unit-id",
+                "7",
+                "--fingerprint",
+                "--json",
+            ]
+        )
+        endian_out = json.loads(capsys.readouterr().out)
+        assert endian_out["endianness_fingerprint"]["detected_byte_order"] == "CDAB"

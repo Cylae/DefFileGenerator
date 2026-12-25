@@ -36,6 +36,9 @@ web = [
 ocr = [
   "pytesseract>=0.3.10",
 ]
+rtu = [
+  "pyserial>=3.5",
+]
 dev = [
   "pytest>=8",
   "pytest-cov>=5",
@@ -131,7 +134,7 @@ module = [
   "DefFileGenerator.range_consolidator",
   "DefFileGenerator.versioning",
   "DefFileGenerator.virtual_lab",
-  "DefFileGenerator.virtual_lab.modbus_sim",
+  "DefFileGenerator.virtual_lab.*",
   "DefFileGenerator.webdynsun_ini",
   "DefFileGenerator.discovery",
   "DefFileGenerator.discovery.*",
