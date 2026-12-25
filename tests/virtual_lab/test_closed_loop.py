@@ -1,24 +1,47 @@
-"""Closed-loop virtual Modbus TCP verification for generated CSV and INI files."""
+"""Closed-loop virtual Modbus TCP verification for generated CSV, INI, and fault modes."""
 
 from __future__ import annotations
 
+import math
+import struct
 from pathlib import Path
 
 import pytest
 
 from DefFileGenerator.def_gen import GeneratorConfig, run_generator
 from DefFileGenerator.production_governor import verify_file_pillars
+from DefFileGenerator.virtual_lab.fault_injection import (
+    FaultInjector,
+    FaultMode,
+    FaultRule,
+    make_single_fault,
+)
 from DefFileGenerator.virtual_lab.modbus_sim import (
     EquipmentUnit,
     VirtualModbusServer,
     build_default_lab_units,
     decode_registers,
+    decode_typed_value,
     encode_f32,
+    encode_f64,
+    encode_i16,
+    encode_i32,
+    encode_i64,
+    encode_ip,
+    encode_ipv6,
+    encode_mac,
+    encode_raw,
+    encode_string,
+    encode_u16,
     encode_u32,
+    encode_u64,
     main,
     poll_sunpm_csv,
     poll_webdynsun_ini,
+    read_coils,
+    read_discrete_inputs,
     read_registers,
+    verify_definition_loopback,
 )
 from DefFileGenerator.webdynsun_ini import (
     convert_sunpm_csv_to_webdynsun_ini,
@@ -217,6 +240,300 @@ def test_word_swap_decoding_and_unmapped_register_exception() -> None:
         assert read_registers(server.host, server.port, 9, 3, 10, 1) == [42]
         with pytest.raises(RuntimeError, match="code=2"):
             read_registers(server.host, server.port, 9, 3, 999, 1)
+
+
+def test_fc01_coils_and_fc02_discrete_inputs_bit_packing(tmp_path: Path) -> None:
+    """FC01 coils and FC02 discrete inputs pack/unpack bits per Modbus TCP ADU spec."""
+    unit = EquipmentUnit(unit_id=5, name="DigitalIO")
+    coil_pattern = [1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0]
+    di_pattern = [0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1]
+    unit.set_bits(1, 0, coil_pattern)
+    unit.set_coil(20, True)
+    unit.set_bits(2, 100, di_pattern)
+    unit.set_discrete_input(120, False)
+
+    csv_path = tmp_path / "OTH_VirtualLab_DigitalIO.csv"
+    ini_path = tmp_path / "OTH_VirtualLab_DigitalIO.ini"
+    csv_lines = [
+        "Modbus;Other;VirtualLab;DigitalIO;;;;;;;",
+        "1;1;0_0_1;BITS;;Coil_0;;1.000000;0.000000;;4",
+        "2;1;1_0_1;BITS;;Coil_1;;1.000000;0.000000;;4",
+        "3;1;20;U16;;Coil_20;;1.000000;0.000000;;4",
+        "4;2;100_0_1;BITS;;DI_100;;1.000000;0.000000;;4",
+        "5;2;101_0_1;BITS;;DI_101;;1.000000;0.000000;;4",
+        "6;2;120;U16;;DI_120;;1.000000;0.000000;;4",
+    ]
+    csv_path.write_bytes("\r\n".join(csv_lines).encode("utf-8") + b"\r\n")
+    ok_ini, issues = convert_sunpm_csv_to_webdynsun_ini(csv_path, ini_path)
+    assert ok_ini, issues
+
+    with VirtualModbusServer({5: unit}) as server:
+        assert read_coils(server.host, server.port, 5, 0, len(coil_pattern)) == coil_pattern
+        assert read_coils(server.host, server.port, 5, 20, 1) == [1]
+        assert read_discrete_inputs(server.host, server.port, 5, 100, len(di_pattern)) == di_pattern
+        assert read_discrete_inputs(server.host, server.port, 5, 120, 1) == [0]
+
+        csv_vals = poll_sunpm_csv(csv_path, server.host, server.port, unit_id=5)
+        ini_vals = poll_webdynsun_ini(ini_path, server.host, server.port, unit_id=5)
+        for vals in (csv_vals, ini_vals):
+            assert vals["Coil_0"] == 1.0
+            assert vals["Coil_1"] == 0.0
+            assert vals["Coil_20"] == 1.0
+            assert vals["DI_100"] == 0.0
+            assert vals["DI_101"] == 1.0
+            assert vals["DI_120"] == 0.0
+
+        with pytest.raises(RuntimeError, match="code=2"):
+            read_coils(server.host, server.port, 5, 500, 1)
+
+
+def test_all_special_types_and_swaps_roundtrip(tmp_path: Path) -> None:
+    """Verify STRING, STR<N>, RAW, IP, IPV6, MAC, BITS slices, U8/I8, and all _W/_B/_WB swaps."""
+    # Direct encode/decode checks for non-numeric types
+    assert decode_typed_value(encode_string("WEBDYN", 8), "STRING", byte_len=8) == "WEBDYN"
+    assert decode_typed_value(encode_string("ABCDE", 5), "STR5", byte_len=5) == "ABCDE"
+    assert decode_typed_value(encode_raw(b"\xde\xad\xbe\xef"), "RAW", byte_len=4) == "deadbeef"
+    assert decode_typed_value(encode_ip("192.168.10.42"), "IP") == "192.168.10.42"
+    assert decode_typed_value(encode_ipv6("2001:db8::42"), "IPV6") == "2001:db8::42"
+    assert decode_typed_value(encode_mac("02:1a:2b:3c:4d:5e"), "MAC") == "02:1a:2b:3c:4d:5e"
+
+    # Full-swap matrix across 16/32/64-bit types and multi-slice registers
+    def _swap_words(words: list[int], suffix: str) -> list[int]:
+        out = list(words)
+        if "B" in suffix:
+            out = [((w & 0xFF) << 8) | ((w >> 8) & 0xFF) for w in out]
+        if "W" in suffix and len(out) >= 2:
+            out = list(reversed(out))
+        return out
+
+    for suffix in ("", "W", "B", "WB"):
+        assert decode_registers(
+            _swap_words(encode_u16(0xBEEF), suffix), f"U16_{suffix}" if suffix else "U16"
+        ) == pytest.approx(float(0xBEEF))
+        assert decode_registers(
+            _swap_words(encode_i16(-1234), suffix), f"I16_{suffix}" if suffix else "I16"
+        ) == pytest.approx(-1234.0)
+        assert decode_registers(
+            _swap_words(encode_u32(0x12345678), suffix), f"U32_{suffix}" if suffix else "U32"
+        ) == pytest.approx(float(0x12345678))
+        assert decode_registers(
+            _swap_words(encode_i32(-987654), suffix), f"I32_{suffix}" if suffix else "I32"
+        ) == pytest.approx(-987654.0)
+        assert decode_registers(
+            _swap_words(encode_f32(-42.25), suffix), f"F32_{suffix}" if suffix else "F32"
+        ) == pytest.approx(-42.25)
+        assert decode_registers(
+            _swap_words(encode_u64(0x0102030405060708), suffix),
+            f"U64_{suffix}" if suffix else "U64",
+        ) == pytest.approx(float(0x0102030405060708))
+        assert decode_registers(
+            _swap_words(encode_i64(-9876543210123), suffix), f"I64_{suffix}" if suffix else "I64"
+        ) == pytest.approx(-9876543210123.0)
+        assert decode_registers(
+            _swap_words(encode_f64(1234.625), suffix), f"F64_{suffix}" if suffix else "F64"
+        ) == pytest.approx(1234.625)
+
+    # Full CSV closed-loop synthesis + poll covering all types & disjoint bit/byte slices
+    csv_path = tmp_path / "OTH_VirtualLab_AllTypes.csv"
+    lines = [
+        "Modbus;Other;VirtualLab;AllTypes;;;;;;;",
+        "1;1;0_0_1;BITS;;Coil_Bit;;1.000000;0.000000;;4",
+        "2;2;5_0_1;BITS;;DI_Bit;;1.000000;0.000000;;4",
+        "3;3;10_0_4;BITS;;Slice_Lo;;1.000000;0.000000;;4",
+        "4;3;10_4_8;BITS;;Slice_Mid;;1.000000;0.000000;;4",
+        "5;3;10_12_4;BITS;;Slice_Hi;;1.000000;0.000000;;4",
+        "6;3;11_0;U8;;Byte_Hi;;1.000000;0.000000;;4",
+        "7;3;11_1;I8;;Byte_Lo;;1.000000;0.000000;;4",
+        "8;3;20_10;STRING;;Serial_Str;;1.000000;0.000000;;4",
+        "9;3;30;STR7;;Model_Str7;;1.000000;0.000000;;4",
+        "10;3;40_6;RAW;;Raw_Blob;;1.000000;0.000000;;4",
+        "11;3;50;IP;;Device_IP;;1.000000;0.000000;;4",
+        "12;3;60;IPV6;;Device_IPv6;;1.000000;0.000000;;4",
+        "13;3;70;MAC;;Device_MAC;;1.000000;0.000000;;4",
+        "14;4;80;U64_WB;;Counter_64_WB;;1.000000;0.000000;;4",
+        "15;4;84;I64_B;;Signed_64_B;;1.000000;0.000000;;4",
+        "16;4;88;F64_W;;Float_64_W;;1.000000;0.000000;;4",
+    ]
+    csv_path.write_bytes("\r\n".join(lines).encode("utf-8") + b"\r\n")
+    report = verify_definition_loopback(csv_path, max_registers=None, skip_non_numeric=False)
+    assert report["passed"] is True, report["mismatches"]
+    assert report["csv_signals_verified"] == 16
+    assert report["skipped_count"] == 0
+
+
+@pytest.mark.parametrize(
+    ("mode", "expected_exc_code"),
+    [
+        (FaultMode.ILLEGAL_FUNCTION, 1),
+        (FaultMode.ILLEGAL_DATA_ADDRESS, 2),
+        (FaultMode.ILLEGAL_DATA_VALUE, 3),
+        (FaultMode.SLAVE_DEVICE_FAILURE, 4),
+    ],
+)
+def test_fault_injection_modbus_exceptions_and_reset(
+    mode: FaultMode, expected_exc_code: int
+) -> None:
+    """Modbus exception fault modes emit valid 0x01..0x04 exception PDUs deterministically."""
+    unit = EquipmentUnit(unit_id=1, name="FaultDUT")
+    unit.set_words(3, 100, encode_u16(555))
+    injector = make_single_fault(mode, fc=3, address=100, trigger_on_call=2, repeat=1)
+
+    with VirtualModbusServer({1: unit}, fault_injector=injector) as server:
+        assert read_registers(server.host, server.port, 1, 3, 100, 1) == [555]
+        with pytest.raises(RuntimeError, match=f"code={expected_exc_code}"):
+            read_registers(server.host, server.port, 1, 3, 100, 1)
+        assert read_registers(server.host, server.port, 1, 3, 100, 1) == [555]
+
+        injector.reset()
+        assert read_registers(server.host, server.port, 1, 3, 100, 1) == [555]
+        with pytest.raises(RuntimeError, match=f"code={expected_exc_code}"):
+            read_registers(server.host, server.port, 1, 3, 100, 1)
+
+
+def test_fault_injection_all_transport_and_data_modes() -> None:
+    """Verify NONE, TIMEOUT, TRUNCATED_FRAME, TID_MISMATCH, ENDIAN_SWAP, SKEW, and SENTINEL_NAN."""
+    unit = EquipmentUnit(unit_id=1, name="FaultLab")
+    unit.set_words(3, 100, encode_f32(123.5))
+    unit.set_words(3, 102, encode_u16(777))
+    unit.set_words(3, 200, [0x1111, 0x2222, 0x3333])
+    unit.set_bits(1, 0, [1, 0, 1])
+
+    # 1. NONE
+    injector = make_single_fault(FaultMode.NONE, fc=3, address=100)
+    with VirtualModbusServer({1: unit}, fault_injector=injector) as server:
+        assert read_registers(server.host, server.port, 1, 3, 100, 2) == encode_f32(123.5)
+
+    # 2. TIMEOUT (bounded server delay > client socket timeout)
+    injector = make_single_fault(FaultMode.TIMEOUT, fc=3, address=100, delay_s=0.35)
+    with VirtualModbusServer({1: unit}, fault_injector=injector) as server:
+        with pytest.raises(TimeoutError):
+            read_registers(server.host, server.port, 1, 3, 100, 2, timeout=0.06)
+        assert read_registers(server.host, server.port, 1, 3, 100, 2, timeout=0.5) == encode_f32(
+            123.5
+        )
+
+    # 3. TRUNCATED_FRAME
+    injector = make_single_fault(FaultMode.TRUNCATED_FRAME, fc=3, address=100)
+    with VirtualModbusServer({1: unit}, fault_injector=injector) as server:
+        with pytest.raises(EOFError):
+            read_registers(server.host, server.port, 1, 3, 100, 2)
+
+    # 4. TID_MISMATCH
+    injector = make_single_fault(FaultMode.TID_MISMATCH, fc=3, address=100)
+    with VirtualModbusServer({1: unit}, fault_injector=injector) as server:
+        with pytest.raises(RuntimeError, match="Transaction ID mismatch"):
+            read_registers(server.host, server.port, 1, 3, 100, 2)
+
+    # 5. ENDIAN_SWAP_FAULT (swaps words for multi-word, bytes for single-word, bit flip for coil)
+    injector = FaultInjector(
+        rules=[
+            FaultRule(
+                mode=FaultMode.ENDIAN_SWAP_FAULT, fc=3, address_start=100, address_end=102, repeat=2
+            ),
+            FaultRule(mode=FaultMode.ENDIAN_SWAP_FAULT, fc=1, address=0, repeat=1),
+        ]
+    )
+    with VirtualModbusServer({1: unit}, fault_injector=injector) as server:
+        swapped_f32 = read_registers(server.host, server.port, 1, 3, 100, 2)
+        expected_f32 = encode_f32(123.5)
+        assert swapped_f32 == [expected_f32[1], expected_f32[0]]
+        swapped_u16 = read_registers(server.host, server.port, 1, 3, 102, 1)
+        assert swapped_u16 == [((777 & 0xFF) << 8) | ((777 >> 8) & 0xFF)]
+        assert read_coils(server.host, server.port, 1, 0, 1) == [0]
+
+    # 6. OFFSET_PLUS_ONE_SKEW
+    injector = make_single_fault(FaultMode.OFFSET_PLUS_ONE_SKEW, fc=3, address=200)
+    with VirtualModbusServer({1: unit}, fault_injector=injector) as server:
+        assert read_registers(server.host, server.port, 1, 3, 200, 2) == [0x2222, 0x3333]
+        assert read_registers(server.host, server.port, 1, 3, 200, 2) == [0x1111, 0x2222]
+
+    # 7. SENTINEL_NAN (0x7FC00000 for 32-bit float and 0xFFFF for 16-bit word)
+    injector = FaultInjector(
+        rules=[
+            FaultRule(
+                mode=FaultMode.SENTINEL_NAN, fc=3, address_start=100, address_end=102, repeat=2
+            ),
+        ]
+    )
+    with VirtualModbusServer({1: unit}, fault_injector=injector) as server:
+        nan_words = read_registers(server.host, server.port, 1, 3, 100, 2)
+        assert nan_words == [0x7FC0, 0x0000]
+        raw_nan = struct.unpack(">f", struct.pack(">HH", *nan_words))[0]
+        assert math.isnan(raw_nan)
+        sentinel_word = read_registers(server.host, server.port, 1, 3, 102, 1)
+        assert sentinel_word == [0xFFFF]
+        assert len(injector.history) == 2
+
+
+def test_odd_length_raw_and_32bit_bits_loopback(tmp_path: Path) -> None:
+    """Odd-length RAW (1-byte, 5-byte) and 32-bit / cross-word BITS must round-trip cleanly."""
+    csv_path = tmp_path / "OTH_VirtualLab_EdgeTypes.csv"
+    csv_path.write_bytes(
+        "\r\n".join(
+            [
+                "Modbus;Other;VirtualLab;EdgeTypes;;;;;;;",
+                "1;3;10_1;RAW;;Raw1;;1.000000;0.000000;;4",
+                "2;3;12_5;RAW;;Raw5;;1.000000;0.000000;;4",
+                "3;3;20_0_32;BITS;;Bits32;;1.000000;0.000000;;4",
+                "4;3;30_12_8;BITS;;BitsCrossWord;;1.000000;0.000000;;4",
+            ]
+        ).encode("utf-8")
+        + b"\r\n"
+    )
+    report = verify_definition_loopback(csv_path, max_registers=None, skip_non_numeric=False)
+    assert report["passed"] is True, report["mismatches"]
+    assert report["csv_signals_verified"] == 4
+
+
+def test_verify_definition_loopback_detects_missing_ini_signal(tmp_path: Path) -> None:
+    """verify_definition_loopback must fail closed when a companion INI drops an expected signal."""
+    csv_path = tmp_path / "MET_VirtualLab_DropSignal.csv"
+    ini_path = tmp_path / "MET_VirtualLab_DropSignal.ini"
+    csv_path.write_bytes(
+        "\r\n".join(
+            [
+                "Modbus;Meter;VirtualLab;DropSignal;;;;;;;",
+                "1;3;100;U16;;SignalA;;1.000000;0.000000;;4",
+                "2;3;101;U16;;SignalB;;1.000000;0.000000;;4",
+            ]
+        ).encode("utf-8")
+        + b"\r\n"
+    )
+    ini_path.write_bytes(
+        "\r\n".join(
+            [
+                "Modbus_RequestsTables={",
+                "1;Req1;3;0;100;2;1;2;;",
+                "}",
+                "Modbus_VariablesTables={",
+                "1;1;SignalA;3;2;1;;;1;0;;4",
+                "}",
+            ]
+        ).encode("utf-8")
+        + b"\r\n"
+    )
+    report = verify_definition_loopback(csv_path, ini_path, max_registers=None)
+    assert report["passed"] is False
+    assert any("INI missing expected signal 'SignalB'" in msg for msg in report["mismatches"])
+
+
+@pytest.mark.parametrize(
+    "bad_kwargs",
+    [
+        {"fc": True},
+        {"unit_id": False},
+        {"address": True},
+        {"address_start": False},
+        {"address_end": True},
+        {"trigger_on_call": True},
+        {"repeat": False},
+        {"delay_s": True},
+    ],
+)
+def test_fault_rule_rejects_bool_coercion(bad_kwargs: dict[str, object]) -> None:
+    """FaultRule must reject bool values on numeric parameters instead of coercing them."""
+    with pytest.raises((TypeError, ValueError)):
+        FaultRule(mode=FaultMode.TIMEOUT, **bad_kwargs)  # type: ignore[arg-type]
 
 
 def test_virtual_lab_cli_self_test(capsys: pytest.CaptureFixture[str]) -> None:
