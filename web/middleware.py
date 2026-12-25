@@ -214,11 +214,14 @@ class BrowserSecurityMiddleware:
             allowed_origins = (
                 {o.strip() for o in raw_allowed.split(",") if o.strip()} if raw_allowed else set()
             )
-            if (origin and origin != expected and origin not in allowed_origins) or headers.get(
-                "sec-fetch-site"
-            ) in (
-                "cross-site",
-                "same-site",
+            is_allowed_origin = bool(origin and origin in allowed_origins)
+            if (origin and origin != expected and not is_allowed_origin) or (
+                not is_allowed_origin
+                and headers.get("sec-fetch-site")
+                in (
+                    "cross-site",
+                    "same-site",
+                )
             ):
                 detail = (
                     "Cross-origin version changes are forbidden."

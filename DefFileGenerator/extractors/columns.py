@@ -215,7 +215,7 @@ _REGISTER_TYPES = {
 }
 _SECTION_CODE = re.compile(
     r"\b(?:function\s+code|code\s+fonction|\bfc\b)\s*(?:[:=]\s*)?"
-    r"(0x(?:0[1-6f]|1[056])|0?[1-6]|1[056])\b",
+    r"(0x(?:0[1-6f]|10)|0?[1-6]|1[056])\b",
     re.IGNORECASE,
 )
 _SECTION_LABEL = re.compile(
@@ -730,7 +730,7 @@ def normalize_scaling(
                 if parsed_expr is not None:
                     expr_gain, expr_offset = parsed_expr
                     values["Factor"] = expr_gain
-                    if field == "ScaleFactor":
+                    if field == "ScaleFactor" or "ScaleFactor" in row:
                         row["ScaleFactor"] = "0"
                     if expr_offset != 0.0:
                         existing_off = str(row.get("Offset") or "").strip()

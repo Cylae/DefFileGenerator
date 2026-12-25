@@ -332,7 +332,6 @@ def register_sort_key(row: dict[str, Any]) -> tuple[int, int, int, str]:
         "fc05": 1,
         "15": 1,
         "0x0f": 1,
-        "0x15": 1,
         "fc15": 1,
         "2": 2,
         "02": 2,

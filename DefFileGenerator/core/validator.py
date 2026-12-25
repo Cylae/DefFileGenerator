@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import codecs
 import csv
 import io
 import logging
@@ -424,14 +425,20 @@ def _detect_csv_encoding(filepath: str, strict: bool) -> tuple[str | None, Valid
             return "utf-8-sig", None
         if strict:
             return "utf-8", None
-        sample_bytes = header_bytes + f.read(65532)
-        for cand in ("utf-8", "utf-8-sig", "windows-1252"):
-            try:
-                sample_bytes.decode(cand)
-                return cand, None
-            except UnicodeDecodeError:
-                continue
-        return "utf-8", None
+        decoder = codecs.getincrementaldecoder("utf-8")()
+        try:
+            decoder.decode(header_bytes, final=False)
+            total_read = len(header_bytes)
+            while total_read < MAX_DOCUMENT_INPUT_BYTES:
+                chunk = f.read(min(65536, MAX_DOCUMENT_INPUT_BYTES - total_read))
+                if not chunk:
+                    break
+                total_read += len(chunk)
+                decoder.decode(chunk, final=False)
+            decoder.decode(b"", final=True)
+            return "utf-8", None
+        except UnicodeDecodeError:
+            return "windows-1252", None
 
 
 def validate_csv_detailed(

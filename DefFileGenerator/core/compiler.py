@@ -341,7 +341,8 @@ class DefinitionCompiler:
             report = Generator().validate_csv_detailed(
                 str(stage_csv), strict=options.strict_validation
             )
-            csv_content = stage_csv.read_text(encoding="utf-8")
+            csv_read_encoding = "utf-8" if options.auto_tag else options.encoding
+            csv_content = stage_csv.read_bytes().decode(csv_read_encoding)
 
             ini_content: str | None = None
             ini_stats: dict[str, Any] | None = None
@@ -390,7 +391,7 @@ class DefinitionCompiler:
                         max_read_regs=options.ini_max_read_regs,
                         stats=ini_stats,
                     )
-                ini_content = stage_ini.read_text(encoding="utf-8")
+                ini_content = stage_ini.read_bytes().decode("utf-8")
 
             loopback: dict[str, Any] | None = None
             if options.verify_loopback:
@@ -410,7 +411,7 @@ class DefinitionCompiler:
 
                 if target_csv is not None:
                     target_csv.parent.mkdir(parents=True, exist_ok=True)
-                    with staged_text_output(str(target_csv), encoding=options.encoding) as fp:
+                    with staged_text_output(str(target_csv), encoding=csv_read_encoding) as fp:
                         fp.write(csv_content)
                     sync_versioning_for_output(target_csv)
                 if target_ini is not None and ini_content is not None:

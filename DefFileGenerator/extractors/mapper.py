@@ -621,7 +621,7 @@ def map_and_clean(
             if isinstance(register_type, bool) or (
                 (
                     isinstance(register_type, (int, float))
-                    or re.fullmatch(r"(?:fc|0x)?[0-9a-f]+", code_token)
+                    or re.fullmatch(r"(?:0x[0-9a-f]+|(?:fc)?[0-9]+)", code_token)
                 )
                 and code_token not in _CODE_ALIASES
             ):

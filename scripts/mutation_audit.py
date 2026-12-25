@@ -29,11 +29,12 @@ TARGET_FUNCTIONS: dict[str, set[str]] = {
         "get_register_count",
     },
     "DefFileGenerator/core/protocol_intel.py": {
-        "normalize_modbus_address",
-        "canonicalize_unit",
+        "resolve_modicon_address",
+        "parse_scaling_expression",
     },
     "DefFileGenerator/core/validator.py": {
-        "validate_csv_text_detailed",
+        "validate_row_tag",
+        "_detect_csv_encoding",
     },
     "DefFileGenerator/production_governor.py": {
         "verify_file_pillars",

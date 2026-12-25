@@ -163,16 +163,26 @@ def _check_excel_archive(
                         has_defusedxml=has_defusedxml,
                         et_mod=et_mod,
                     )
-                elif norm_member_name.endswith(".rels"):
+                elif norm_member_name.endswith((".xml", ".rels")):
                     use_defusedxml = HAS_DEFUSEDXML if has_defusedxml is None else has_defusedxml
                     et_backend = ET if et_mod is None else et_mod
                     if not use_defusedxml or et_backend is None:
-                        raise ExtractionError("defusedxml is required to inspect Excel .rels XML.")
+                        raise ExtractionError("defusedxml is required to inspect Excel XML parts.")
                     try:
                         for _, element in et_backend.iterparse(bounded, forbid_dtd=True):
                             element.clear()
-                    except SECURITY_EXCEPTIONS + XML_PARSE_ERRORS as exc:
-                        raise ExtractionError(f"Invalid .rels XML: {exc}") from exc
+                    except SECURITY_EXCEPTIONS as exc:
+                        raise ExtractionError(
+                            f"Prohibited DTD/entity in Excel XML '{member.filename}': {exc}"
+                        ) from exc
+                    except XML_PARSE_ERRORS as exc:
+                        if norm_member_name.startswith("docprops/"):
+                            while bounded.read(65536):
+                                pass
+                        else:
+                            raise ExtractionError(
+                                f"Invalid Excel XML '{member.filename}': {exc}"
+                            ) from exc
                 else:
                     while bounded.read(65536):
                         pass

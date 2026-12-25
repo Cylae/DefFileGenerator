@@ -83,10 +83,20 @@ def test_m1_validate_type_rejects_string0_and_normalizes_0x0f() -> None:
 
 
 def test_m2_scale_factor_reset_and_kb_lookup() -> None:
-    row = {"CoefA": "x0.1", "CoefB": "0", "ScaleFactor": "1"}
+    from DefFileGenerator.extractor import Extractor
+
+    row = {"Factor": "x0.1", "ScaleFactor": "1"}
     normalize_scaling(row, 1)
     assert row["ScaleFactor"] == "0"
-    assert pytest.approx(float(row["Factor"])) == 10.0
+    assert pytest.approx(float(row["Factor"])) == 0.1
+
+    mapped = list(
+        Extractor().map_and_clean(
+            [iter([{"Name": "Active Power", "Address": "0", "Type": "U16", "Unit": "W"}])],
+            canonical_tags=True,
+        )
+    )
+    assert mapped and mapped[0]["Tag"] == "P_AC"
 
 
 def test_m3_compiler_fail_closed_same_dir_and_ini_string_width(tmp_path: Path) -> None:
@@ -226,3 +236,131 @@ def test_m5_pics_bool_sf_and_duplicate_detector_network_token(tmp_path: Path) ->
 
     det = DuplicateDetector(tmp_path)
     assert det._normalize_alias_name("INV_Acme_Network.csv") == "acme_network"
+
+
+def test_m7_compiler_preserves_crlf_and_non_utf8_encodings(tmp_path: Path) -> None:
+    from DefFileGenerator.production_governor import verify_file_pillars
+    from DefFileGenerator.webdynsun_ini import verify_webdynsun_ini
+
+    src = tmp_path / "map.csv"
+    src.write_text(
+        "Address,Name,Type,Unit,Scale\n0,Température,U16,degC,0.1\n",
+        encoding="utf-8",
+    )
+    out_csv = tmp_path / "INV_Acme_M7.csv"
+    out_ini = tmp_path / "INV_Acme_M7.ini"
+    res = DefinitionCompiler().compile_file(
+        src,
+        CompileOptions(
+            manufacturer="Acme",
+            model="M7",
+            emit_classic_ini=True,
+            auto_tag=True,
+            strict_validation=True,
+        ),
+        output_csv=out_csv,
+        output_ini=out_ini,
+    )
+    assert res.success is True
+    assert "\r\n" in res.csv_content
+    assert res.ini_content is not None and "\r\n" in res.ini_content
+    ok_csv, csv_issues = verify_file_pillars(out_csv, strict_crlf=True)
+    assert ok_csv, csv_issues
+    ok_ini, ini_issues = verify_webdynsun_ini(out_ini)
+    assert ok_ini, ini_issues
+
+    for enc in ("windows-1252", "utf-16"):
+        enc_csv = tmp_path / f"INV_Acme_{enc}.csv"
+        res_enc = DefinitionCompiler().compile_file(
+            src,
+            CompileOptions(
+                manufacturer="Acme",
+                model="M7Enc",
+                encoding=enc,
+                auto_tag=False,
+                strict_validation=False,
+            ),
+            output_csv=enc_csv,
+        )
+        assert res_enc.is_valid is True
+        assert enc_csv.is_file()
+
+
+def test_m7_validator_streaming_utf8_and_large_cp1252(tmp_path: Path) -> None:
+    from DefFileGenerator.core.validator import _detect_csv_encoding, validate_csv_detailed
+
+    # UTF-8 2-byte degree sign straddling byte 65535..65536
+    prefix = "Modbus;Inverter;Acme;M7;;;;;;;\r\n1;3;0;U16;;"
+    pad_len = 65535 - len(prefix.encode("utf-8"))
+    csv_utf8 = tmp_path / "boundary_utf8.csv"
+    csv_utf8.write_bytes(
+        prefix.encode("utf-8") + (b"A" * pad_len) + "°C;;1.000000;0.000000;°C;4\r\n".encode()
+    )
+    enc, err = _detect_csv_encoding(str(csv_utf8), strict=False)
+    assert err is None
+    assert enc == "utf-8"
+
+    # Windows-1252 high byte after byte 65536
+    cp_rows = [
+        b"Modbus;Inverter;Acme;M7;;;;;;;\r\n",
+        *[
+            f"{i};3;{i - 1};U16;;Signal_{i};;1.000000;0.000000;V;4\r\n".encode("ascii")
+            for i in range(1, 1600)
+        ],
+        "1600;3;1599;U16;;Temp;;1.000000;0.000000;°C;4\r\n".encode("windows-1252"),
+    ]
+    csv_cp = tmp_path / "large_cp1252.csv"
+    csv_cp.write_bytes(b"".join(cp_rows))
+    enc_cp, err_cp = _detect_csv_encoding(str(csv_cp), strict=False)
+    assert err_cp is None
+    assert enc_cp == "windows-1252"
+    rep = validate_csv_detailed(str(csv_cp), strict=False)
+    assert rep.is_valid is True
+
+
+@pytest.mark.parametrize(
+    "member_name",
+    ["[Content_Types].xml", "docProps/core.xml", "customXml/item1.xml", "workbook.xml"],
+)
+def test_m7_ooxml_rejects_dtd_in_all_xml_parts(member_name: str) -> None:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr(
+            member_name,
+            '<?xml version="1.0"?><!DOCTYPE foo [<!ENTITY xxe "boom">]><root/>',
+        )
+    with pytest.raises(ExtractionError):
+        _check_excel_archive(buf.getvalue())
+
+
+def test_m7_cors_allowlist_and_alphabetic_register_types(monkeypatch: pytest.MonkeyPatch) -> None:
+    from DefFileGenerator.extractor import Extractor
+    from web.app import app
+
+    monkeypatch.setenv("DEFFILEGEN_CORS_ORIGINS", "https://trusted.example.com")
+    client = TestClient(app)
+    resp = client.post(
+        "/api/discovery/lookup",
+        json={"query": ""},
+        headers={
+            "Origin": "https://trusted.example.com",
+            "Sec-Fetch-Site": "cross-site",
+        },
+    )
+    assert resp.status_code != 403
+
+    for tok in ("ac", "dc", "dead"):
+        mapped = list(
+            Extractor().map_and_clean(
+                [iter([{"Name": "Power", "Address": "10", "Type": "U16", "RegisterType": tok}])]
+            )
+        )
+        assert len(mapped) == 1
+
+
+def test_m7_mutation_audit_collects_mutants_for_all_targets() -> None:
+    from scripts.mutation_audit import TARGET_FUNCTIONS, _collect_mutants
+
+    for rel_file, funcs in TARGET_FUNCTIONS.items():
+        mutants = _collect_mutants(rel_file, funcs)
+        assert len(mutants) > 0, f"No mutants collected for {rel_file}"

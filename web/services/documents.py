@@ -327,7 +327,7 @@ def _convert_document(
                     optimize=True,
                     stats=ini_stats,
                 )
-            ini_content = ini_path.read_text(encoding="utf-8")
+            ini_content = ini_path.read_bytes().decode("utf-8")
             ini_filename = out_filename.replace(".csv", ".ini")
         except (OSError, ValueError) as exc:
             raise HTTPException(

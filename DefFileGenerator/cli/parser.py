@@ -719,6 +719,8 @@ def _dispatch_diagnostic_command(
     _guard_source_output(dest, report)
     _guard_source_output(dest, diag_path)
     _guard_source_output(report, diag_path)
+    for aux in (getattr(args, "emit_ini", None), getattr(args, "scorecard_json", None)):
+        _guard_source_output(aux, diag_path)
     if not diag_path:
         handler(args)
         return
