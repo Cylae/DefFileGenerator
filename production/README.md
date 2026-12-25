@@ -192,3 +192,107 @@ Contains **864 definition files** (`WebdynSunPM/*.csv`), **864 `.ini` companions
 | [`Zigor`](./Zigor/) | 2 | 2 | 2 | 2,751 | 82 |
 | [`Zucchetti`](./Zucchetti/) | 2 | 2 | 2 | 2,806 | 41 |
 | [`go-e`](./go-e/) | 2 | 2 | 2 | 199 | 0 |
+
+## Source Documents & Vendor Traceability
+
+Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbooks are archived locally under [`sources/`](../sources/) and sealed by SHA-256 digests in [`sources/MANIFEST.json`](../sources/MANIFEST.json).
+
+- **Full traceability matrix**: [`production/SOURCES.md`](./SOURCES.md)
+- **Machine-readable production catalog**: [`production/CATALOG.json`](./CATALOG.json)
+- **Hardware wiring guide**: [`docs/wiring-guide.md`](../docs/wiring-guide.md)
+
+| Manufacturer | Categories | Indexed Sources | Linked Definitions |
+|---|---|:---:|:---:|
+| **ABB** | Protocol | `17` | `41` |
+| **Acrel** | Protocol | `1` | `1` |
+| **AdvancedEnergy** | Protocol | `2` | `2` |
+| **AlphaESS** | Protocol | `1` | `1` |
+| **Atmoce** | Protocol | `1` | `1` |
+| **Blet** | Protocol | `1` | `1` |
+| **CarloGavazzi** | Protocol | `11` | `11` |
+| **Cefem** | Protocol | `4` | `6` |
+| **Chint** | Protocol | `7` | `11` |
+| **Circutor** | Protocol | `3` | `4` |
+| **CyberPower** | Protocol | `1` | `2` |
+| **DENT** | Protocol | `1` | `1` |
+| **Danfoss** | Protocol | `1` | `1` |
+| **Delta** | Protocol | `11` | `51` |
+| **DeltaOhm** | Protocol | `1` | `1` |
+| **Deye** | Protocol | `2` | `4` |
+| **Dyness** | Battery, Protocol | `2` | `2` |
+| **EE_Elektronik** | Protocol | `1` | `2` |
+| **Eastron** | Protocol | `4` | `4` |
+| **Efacec** | Protocol | `4` | `5` |
+| **Elster** | Protocol | `1` | `1` |
+| **Enerfox** | Protocol | `1` | `1` |
+| **Finder** | Protocol | `1` | `2` |
+| **FoxESS** | Protocol | `14` | `14` |
+| **Fronius** | Protocol | `26` | `76` |
+| **GoodWe** | Protocol | `14` | `20` |
+| **Greenheiss** | Protocol | `2` | `2` |
+| **Growatt** | Protocol | `1` | `1` |
+| **Hager** | Protocol | `1` | `3` |
+| **Huawei** | Protocol | `33` | `36` |
+| **Hukseflux** | Protocol | `4` | `7` |
+| **Hyxi** | Protocol | `2` | `2` |
+| **ICPDAS** | Protocol | `1` | `1` |
+| **Inepro** | Protocol | `3` | `6` |
+| **IngenieurBuro** | Protocol | `7` | `37` |
+| **Ingeteam** | Protocol | `5` | `5` |
+| **Janitza** | Protocol | `7` | `16` |
+| **Jema** | Protocol | `2` | `2` |
+| **KEBA** | Protocol | `1` | `1` |
+| **Kaco** | Protocol | `6` | `12` |
+| **Kamstrup** | Protocol | `1` | `2` |
+| **Kehua** | Protocol | `8` | `17` |
+| **KippZonen** | Protocol | `9` | `26` |
+| **Kostal** | Protocol | `7` | `13` |
+| **Kstar** | Protocol | `3` | `3` |
+| **Lambrecht** | Protocol | `1` | `1` |
+| **Legrand** | Protocol | `4` | `4` |
+| **Lettel** | Protocol | `11` | `23` |
+| **Lovato** | Protocol | `1` | `1` |
+| **Lufft** | Protocol | `2` | `13` |
+| **MarsRenewable** | Protocol | `1` | `1` |
+| **MeierNT** | Protocol | `1` | `2` |
+| **MitsubishiElectric** | Protocol | `1` | `1` |
+| **Moxa** | Protocol | `1` | `8` |
+| **NIBE** | Protocol | `1` | `3` |
+| **ORNO** | Protocol | `1` | `1` |
+| **PDL** | Protocol | `1` | `1` |
+| **PQPlus** | Protocol | `2` | `2` |
+| **Panasonic** | Protocol | `1` | `1` |
+| **PhoenixContact** | Protocol | `1` | `1` |
+| **Pixii** | Protocol | `1` | `1` |
+| **Polier** | Protocol | `2` | `2` |
+| **Refusol** | Protocol | `1` | `2` |
+| **SAJ** | Protocol | `6` | `8` |
+| **SMA** | Protocol | `20` | `44` |
+| **Schneider** | Protocol | `20` | `34` |
+| **Shelly** | Protocol | `2` | `3` |
+| **Siel** | Protocol | `1` | `2` |
+| **Siemens** | Protocol | `4` | `6` |
+| **Sigenergy** | Protocol | `1` | `1` |
+| **Sinapsi** | Protocol | `1` | `1` |
+| **Smappee** | Protocol | `1` | `1` |
+| **Socomec** | Protocol | `28` | `93` |
+| **SofarSolar** | Protocol | `9` | `57` |
+| **SolaX** | Protocol | `4` | `5` |
+| **SolarEdge** | Protocol | `3` | `6` |
+| **Solis** | Protocol | `5` | `7` |
+| **Solplanet** | Protocol, Telemetry | `11` | `4` |
+| **StiebelEltron** | Protocol | `1` | `3` |
+| **Sungrow** | Protocol | `8` | `11` |
+| **Systemair** | Protocol | `2` | `2` |
+| **Tbox** | Protocol | `1` | `1` |
+| **Teltonika** | Protocol | `4` | `4` |
+| **Ticmaster** | Protocol | `4` | `4` |
+| **Vaisala** | Protocol | `1` | `1` |
+| **Vectron** | Protocol | `1` | `1` |
+| **Victron** | Protocol | `5` | `96` |
+| **Waveshare** | Protocol | `5` | `5` |
+| **Webdyn** | Protocol | `1` | `1` |
+| **X7** | Protocol | `1` | `1` |
+| **YaskawaSolectria** | Protocol | `1` | `1` |
+| **Zigor** | Protocol | `3` | `4` |
+| **go-e** | Protocol | `2` | `2` |

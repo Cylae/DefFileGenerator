@@ -248,13 +248,91 @@ def write_production_machine_catalog(prod_dir: Path) -> Path:
     return out_file
 
 
-def generate_catalog() -> None:
-    prod_dir = WORKSPACE_ROOT / "production"
+_TRACEABILITY_MARKER = "## Source Documents & Vendor Traceability"
+
+
+def _render_sources_traceability_section(sources_dir: Path) -> str | None:
+    """Render the Source Documents & Vendor Traceability section from sources/MANIFEST.json."""
+    manifest_path = sources_dir / "MANIFEST.json"
+    if not manifest_path.is_file():
+        return None
+    try:
+        payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    documents = payload.get("documents") if isinstance(payload, dict) else None
+    if not isinstance(documents, list) or not documents:
+        return None
+
+    by_mfg: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for doc in documents:
+        if isinstance(doc, dict) and isinstance(doc.get("manufacturer"), str):
+            by_mfg[doc["manufacturer"]].append(doc)
+    if not by_mfg:
+        return None
+
+    lines = [
+        _TRACEABILITY_MARKER,
+        "",
+        "Official manufacturer manuals, Modbus register tables, and SunSpec PICS workbooks are archived locally under [`sources/`](../sources/) and sealed by SHA-256 digests in [`sources/MANIFEST.json`](../sources/MANIFEST.json).",
+        "",
+        "- **Full traceability matrix**: [`production/SOURCES.md`](./SOURCES.md)",
+        "- **Machine-readable production catalog**: [`production/CATALOG.json`](./CATALOG.json)",
+        "- **Hardware wiring guide**: [`docs/wiring-guide.md`](../docs/wiring-guide.md)",
+        "",
+        "| Manufacturer | Categories | Indexed Sources | Linked Definitions |",
+        "|---|---|:---:|:---:|",
+    ]
+    for mfg, docs in sorted(by_mfg.items()):
+        cats = ", ".join(sorted({str(d.get("category") or "Protocol") for d in docs}))
+        total_defs = sum(len(d.get("definitions_generated") or []) for d in docs)
+        lines.append(f"| **{mfg}** | {cats} | `{len(docs)}` | `{total_defs}` |")
+    return "\n".join(lines) + "\n"
+
+
+def _attach_sources_traceability(
+    readme_path: Path,
+    sources_dir: Path,
+    prior_section: str | None = None,
+) -> None:
+    """Attach or preserve the Source Documents & Vendor Traceability section in production/README.md."""
+    section = _render_sources_traceability_section(sources_dir) or prior_section
+    if not section or not readme_path.is_file():
+        return
+    current = readme_path.read_text(encoding="utf-8", errors="replace")
+    if _TRACEABILITY_MARKER in current:
+        before, after = current.split(_TRACEABILITY_MARKER, 1)
+        next_idx = after.find("\n## ")
+        updated = before + section + (after[next_idx:] if next_idx != -1 else "")
+    else:
+        updated = current.rstrip() + "\n\n" + section
+    if updated != current:
+        with staged_text_output(readme_path, encoding="utf-8") as handle:
+            handle.write(updated)
+
+
+def generate_catalog(
+    prod_dir: Path | None = None,
+    sources_dir: Path | None = None,
+) -> tuple[Path, Path]:
+    target_prod = prod_dir if prod_dir is not None else WORKSPACE_ROOT / "production"
+    target_sources = sources_dir if sources_dir is not None else target_prod.parent / "sources"
+    readme_path = target_prod / "README.md"
+    prior_section: str | None = None
+    if readme_path.is_file():
+        prior_text = readme_path.read_text(encoding="utf-8", errors="replace")
+        if _TRACEABILITY_MARKER in prior_text:
+            after = prior_text.split(_TRACEABILITY_MARKER, 1)[1]
+            next_idx = after.find("\n## ")
+            prior_section = _TRACEABILITY_MARKER + (after[:next_idx] if next_idx != -1 else after)
+
+    json_out = write_production_machine_catalog(target_prod)
     readme_out = generate_catalog_readme(
-        prod_dir, title="Webdyn Production Definitions Library (`production/`)"
+        target_prod, title="Webdyn Production Definitions Library (`production/`)"
     )
-    json_out = write_production_machine_catalog(prod_dir)
+    _attach_sources_traceability(readme_out, target_sources, prior_section=prior_section)
     print(f"Catalog successfully written to {readme_out} and {json_out}")
+    return readme_out, json_out
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from DefFileGenerator.catalog_service import (
@@ -168,3 +169,74 @@ def test_legacy_range_aliases_and_catalog_parity() -> None:
     regen_res = regenerate_catalog_inis(PROD_DIR, check_only=True)
     assert regen_res.stale == 0
     assert regen_res.errors == 0
+
+
+def test_production_readme_traceability_and_readme_doc_parity() -> None:
+    """Verify production/README.md keeps Source Documents traceability and README_DOC.md matches CATALOG.json."""
+    readme_text = (PROD_DIR / "README.md").read_text(encoding="utf-8")
+    assert "## Source Documents & Vendor Traceability" in readme_text
+    assert "| Manufacturer | Categories | Indexed Sources | Linked Definitions |" in readme_text
+    assert "| **Huawei** |" in readme_text
+
+    catalog_data = json.loads((PROD_DIR / "CATALOG.json").read_text(encoding="utf-8"))
+    by_file = {item["filename"]: item["registers"] for item in catalog_data["items"]}
+    pat = re.compile(
+        r"\|\s*\*\*([^*]+)\*\*\s*\|\s*`[^`]+`\s*\|\s*`(\d+)`\s*\|\s*\[`([^`]+\.csv)`\]"
+    )
+    stale: list[tuple[str, str, int, int | None]] = []
+    for doc_path in sorted(PROD_DIR.glob("*/README_DOC.md")):
+        for match in pat.finditer(doc_path.read_text(encoding="utf-8")):
+            regs = int(match.group(2))
+            fname = match.group(3)
+            if by_file.get(fname) != regs:
+                stale.append((str(doc_path), fname, regs, by_file.get(fname)))
+    assert stale == [], f"Stale README_DOC.md entries: {stale}"
+
+
+def test_generate_catalog_preserves_sources_traceability_section(tmp_path: Path) -> None:
+    """Verify generate_definitions_catalog.generate_catalog does not strip Source Documents traceability."""
+    from scripts import generate_definitions_catalog
+
+    prod_dir = tmp_path / "production"
+    sources_dir = tmp_path / "sources"
+    csv_path = prod_dir / "Acme" / "M100" / "WebdynSunPM" / "MET_Acme_M100_Generic.csv"
+    csv_path.parent.mkdir(parents=True, exist_ok=True)
+    csv_path.write_bytes(
+        b"Modbus;Meter;Acme;M100;;;;;;;\r\n"
+        b"1;3;10;U16;;Grid Voltage;U_AC_1;0.100000;0.000000;V;4\r\n"
+    )
+    sources_dir.mkdir(parents=True, exist_ok=True)
+    (sources_dir / "MANIFEST.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "2.0.0",
+                "documents": [
+                    {
+                        "manufacturer": "Acme",
+                        "category": "Protocol",
+                        "document_role": "primary_spec",
+                        "relative_path": "sources/Acme/Acme_M100.pdf",
+                        "definitions_generated": ["MET_Acme_M100_Generic.csv"],
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    readme_out, json_out = generate_definitions_catalog.generate_catalog(
+        prod_dir=prod_dir,
+        sources_dir=sources_dir,
+    )
+    first_readme = readme_out.read_bytes()
+    first_json = json_out.read_bytes()
+    text = first_readme.decode("utf-8")
+    assert "## Source Documents & Vendor Traceability" in text
+    assert "| **Acme** | Protocol | `1` | `1` |" in text
+
+    readme_out2, json_out2 = generate_definitions_catalog.generate_catalog(
+        prod_dir=prod_dir,
+        sources_dir=sources_dir,
+    )
+    assert readme_out2.read_bytes() == first_readme
+    assert json_out2.read_bytes() == first_json
