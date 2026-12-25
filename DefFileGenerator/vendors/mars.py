@@ -22,6 +22,7 @@ import sys
 from contextlib import closing
 from functools import lru_cache
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any
 
 if __name__ == "__main__":
@@ -51,15 +52,23 @@ from DefFileGenerator.webdynsun_ini import (
 )
 
 
+def _freeze_json(value: Any) -> Any:
+    if isinstance(value, dict):
+        return MappingProxyType({k: _freeze_json(v) for k, v in value.items()})
+    if isinstance(value, list):
+        return tuple(_freeze_json(item) for item in value)
+    return value
+
+
 @lru_cache(maxsize=1)
-def _load_mars_data() -> dict[str, Any]:
+def _load_mars_data() -> MappingProxyType[str, Any]:
     raw = (
         importlib.resources.files(__package__ or "DefFileGenerator.vendors")
         .joinpath("data/mars.json")
         .read_text(encoding="utf-8")
     )
-    data: dict[str, Any] = json.loads(raw)
-    return data
+    frozen: MappingProxyType[str, Any] = _freeze_json(json.loads(raw))
+    return frozen
 
 
 _MARS_DATA = _load_mars_data()

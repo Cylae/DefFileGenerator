@@ -271,3 +271,62 @@ def test_mars_x7_foxess_and_consolidator_deterministic_parity(tmp_path: Path) ->
     # Consolidate Mars requested into canonical ranges
     stats = consolidate_directory(tmp_path / "m1")
     assert stats["output_csvs"] > 0 and stats["ini_valid"] == stats["output_csvs"]
+
+
+def test_cached_json_loaders_are_deeply_immutable_and_isolated() -> None:
+    """Cached JSON loaders must reject mutation and isolate public mutable copies."""
+    from types import MappingProxyType
+
+    from DefFileGenerator import range_consolidator
+    from DefFileGenerator.vendors import dyness, foxess, mars, sma, x7
+
+    loaders = (
+        range_consolidator._load_consolidator_data,
+        dyness._load_dyness_data,
+        foxess._load_foxess_data,
+        mars._load_mars_data,
+        sma._load_sma_data,
+        x7._load_x7_data,
+    )
+
+    def _assert_frozen_tree(node: object) -> None:
+        if isinstance(node, MappingProxyType):
+            with pytest.raises(TypeError):
+                node["__poison__"] = "bad"  # type: ignore[index]
+            for val in node.values():
+                _assert_frozen_tree(val)
+        elif isinstance(node, tuple):
+            assert not isinstance(node, list)
+            for item in node:
+                _assert_frozen_tree(item)
+        else:
+            assert not isinstance(node, (dict, list)), f"Mutable container leaked: {type(node)}"
+
+    for loader in loaders:
+        payload = loader()
+        assert isinstance(payload, MappingProxyType)
+        _assert_frozen_tree(payload)
+
+    # Mutating foxess.UPSTREAM_RANGE_SPECS (top-level or nested) must not poison cached JSON
+    assert isinstance(foxess.UPSTREAM_RANGE_SPECS, dict)
+    orig_prefix = foxess.UPSTREAM_RANGE_SPECS["H1_G1_AC1"]["prefix"]
+    orig_profiles = list(foxess.UPSTREAM_RANGE_SPECS["H1_G1_AC1"]["profiles"])
+    try:
+        foxess.UPSTREAM_RANGE_SPECS["H1_G1_AC1"]["prefix"] = "POISON"
+        foxess.UPSTREAM_RANGE_SPECS["H1_G1_AC1"]["profiles"].append("POISON_PROFILE")
+        cached = foxess._load_foxess_data()["upstream_range_specs"]["H1_G1_AC1"]
+        assert cached["prefix"] == orig_prefix
+        assert list(cached["profiles"]) == orig_profiles
+    finally:
+        foxess.UPSTREAM_RANGE_SPECS["H1_G1_AC1"]["prefix"] = orig_prefix
+        foxess.UPSTREAM_RANGE_SPECS["H1_G1_AC1"]["profiles"][:] = orig_profiles
+
+    # Mutating public row builder outputs must not affect subsequent calls or cached JSON
+    sb_rows = sma.build_sma_sunny_boy_rows()
+    orig_name = sb_rows[0]["name"]
+    sb_rows[0]["name"] = "POISONED_ROW"
+    sb_rows.append({"fc": "3", "address": "99999"})
+    fresh_sb_rows = sma.build_sma_sunny_boy_rows()
+    assert fresh_sb_rows[0]["name"] == orig_name
+    assert len(fresh_sb_rows) == len(sb_rows) - 1
+    assert sma._load_sma_data()["build_sma_sunny_boy_rows"][0]["name"] == orig_name

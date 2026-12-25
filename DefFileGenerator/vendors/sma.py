@@ -31,6 +31,7 @@ import re
 from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any
 
 from DefFileGenerator.def_gen import Generator
@@ -129,19 +130,27 @@ def write_sma_csv(
             writer.writerow(line)
 
 
+def _freeze_json(value: Any) -> Any:
+    if isinstance(value, dict):
+        return MappingProxyType({k: _freeze_json(v) for k, v in value.items()})
+    if isinstance(value, list):
+        return tuple(_freeze_json(item) for item in value)
+    return value
+
+
 @lru_cache(maxsize=1)
-def _load_sma_data() -> dict[str, Any]:
+def _load_sma_data() -> MappingProxyType[str, Any]:
     raw = (
         importlib.resources.files(__package__ or "DefFileGenerator.vendors")
         .joinpath("data/sma.json")
         .read_text(encoding="utf-8")
     )
-    data: dict[str, Any] = json.loads(raw)
-    return data
+    frozen: MappingProxyType[str, Any] = _freeze_json(json.loads(raw))
+    return frozen
 
 
 def _rows_for(key: str) -> list[dict[str, Any]]:
-    rows: list[dict[str, Any]] = _load_sma_data()[key]
+    rows = _load_sma_data()[key]
     return [dict(row) for row in rows]
 
 
@@ -832,7 +841,7 @@ def get_all_sma_targets(
         "gen_rows": gen_rows,
     }
     return [
-        (fname, category, mfg, model, row_sets[row_key])
+        (fname, category, mfg, model, [dict(r) for r in row_sets[row_key]])
         for fname, category, model, row_key in _load_sma_data()["sma_target_specs"]
     ]
 

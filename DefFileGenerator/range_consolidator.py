@@ -37,6 +37,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any
 
 from DefFileGenerator.def_gen import Generator
@@ -45,15 +46,23 @@ from DefFileGenerator.production_governor import VALID_ACTIONS, verify_file_pill
 from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini, verify_webdynsun_ini
 
 
+def _freeze_json(value: Any) -> Any:
+    if isinstance(value, dict):
+        return MappingProxyType({k: _freeze_json(v) for k, v in value.items()})
+    if isinstance(value, list):
+        return tuple(_freeze_json(item) for item in value)
+    return value
+
+
 @lru_cache(maxsize=1)
-def _load_consolidator_data() -> dict[str, Any]:
+def _load_consolidator_data() -> MappingProxyType[str, Any]:
     raw = (
         importlib.resources.files("DefFileGenerator.vendors")
         .joinpath("data/range_consolidator.json")
         .read_text(encoding="utf-8")
     )
-    data: dict[str, Any] = json.loads(raw)
-    return data
+    frozen: MappingProxyType[str, Any] = _freeze_json(json.loads(raw))
+    return frozen
 
 
 _DATA = _load_consolidator_data()

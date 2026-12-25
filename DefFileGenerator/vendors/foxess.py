@@ -20,6 +20,7 @@ import math
 import re
 from functools import lru_cache
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any
 
 from DefFileGenerator.def_gen import Generator
@@ -35,21 +36,37 @@ FOXESS_MANUALS_DIR = REPO_ROOT / "sources" / "FoxESS"
 UPSTREAM_REF_JSON = FOXESS_MANUALS_DIR / "foxess_modbus_upstream_reference.json"
 
 
+def _freeze_json(value: Any) -> Any:
+    if isinstance(value, dict):
+        return MappingProxyType({k: _freeze_json(v) for k, v in value.items()})
+    if isinstance(value, list):
+        return tuple(_freeze_json(item) for item in value)
+    return value
+
+
+def _thaw_json(value: Any) -> Any:
+    if isinstance(value, MappingProxyType):
+        return {k: _thaw_json(v) for k, v in value.items()}
+    if isinstance(value, tuple):
+        return [_thaw_json(item) for item in value]
+    return value
+
+
 @lru_cache(maxsize=1)
-def _load_foxess_data() -> dict[str, Any]:
+def _load_foxess_data() -> MappingProxyType[str, Any]:
     raw = (
         importlib.resources.files(__package__ or "DefFileGenerator.vendors")
         .joinpath("data/foxess.json")
         .read_text(encoding="utf-8")
     )
-    data: dict[str, Any] = json.loads(raw)
-    return data
+    frozen: MappingProxyType[str, Any] = _freeze_json(json.loads(raw))
+    return frozen
 
 
 _FOXESS_DATA = _load_foxess_data()
 
 # FoxESS series mapping to verified upstream profile keys (deduplicated & consolidated)
-UPSTREAM_RANGE_SPECS: dict[str, dict[str, Any]] = dict(_FOXESS_DATA["upstream_range_specs"])
+UPSTREAM_RANGE_SPECS: dict[str, dict[str, Any]] = _thaw_json(_FOXESS_DATA["upstream_range_specs"])
 
 # Canonical non-redundant FoxESS production ranges.
 CANONICAL_FOXESS_RANGES: tuple[str, ...] = tuple(_FOXESS_DATA["canonical_foxess_ranges"])
