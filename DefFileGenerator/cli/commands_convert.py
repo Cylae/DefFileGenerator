@@ -505,22 +505,6 @@ def run_command(
             logging.error(f"Multi-target export failed: {exc}")
             sys.exit(1)
 
-    raw_targets = getattr(args, "export_targets", None)
-    if output_file and not template and raw_targets:
-        try:
-            targets = _parse_export_targets(raw_targets)
-            exp_dir = getattr(args, "export_dir", None) or str(Path(output_file).parent)
-            _write_backend_artifacts(
-                output_file,
-                targets,
-                exp_dir,
-                force=getattr(args, "force", False),
-                input_file=input_file,
-            )
-        except ValueError as exc:
-            logging.error(f"Multi-target export failed: {exc}")
-            sys.exit(1)
-
 
 def _convert_single_doc(
     doc: Path,

@@ -667,3 +667,195 @@ def test_cli_compile_with_target_and_export_format(tmp_path: Path) -> None:
     assert (export_dir / "INV_CliVendor_M1_ir_v3.json").is_file()
     assert (export_dir / "INV_CliVendor_M1_telegraf.toml").is_file()
     assert (export_dir / "INV_CliVendor_M1_commissioning.html").is_file()
+
+
+def test_compiler_does_not_double_apply_address_convention(tmp_path: Path) -> None:
+    rows = [
+        {"RegisterType": "3", "Address": "40001", "Type": "U16", "Name": "State", "Action": "4"},
+        {"RegisterType": "3", "Address": "40010", "Type": "U16", "Name": "Power", "Action": "4"},
+    ]
+    res = DefinitionCompiler().compile_rows(
+        rows,
+        CompileOptions(manufacturer="Mfg", model="Mod", address_convention="modicon5"),
+        output_csv=tmp_path / "mod5.csv",
+    )
+    assert res.ir_model is not None
+    assert [r.address for r in res.ir_model.registers] == [0, 9]
+    assert all(r.address_convention_applied == "modicon5" for r in res.ir_model.registers)
+
+    one_based = DefinitionCompiler().compile_rows(
+        [{"RegisterType": "3", "Address": "10", "Type": "U16", "Name": "Freq", "Action": "4"}],
+        CompileOptions(manufacturer="Mfg", model="Mod1B", address_convention="one_based"),
+    )
+    assert one_based.ir_model is not None
+    assert one_based.ir_model.registers[0].address == 9
+    assert one_based.ir_model.registers[0].address_convention_applied == "one_based"
+
+
+def test_cli_run_with_target_without_force_succeeds_once(tmp_path: Path) -> None:
+    from DefFileGenerator.main import main
+
+    src_csv = tmp_path / "run_input.csv"
+    src_csv.write_text(
+        "Address,RegisterType,Type,Name,Unit,Action\n10,Holding,U16,Voltage,V,4\n",
+        encoding="utf-8",
+    )
+    out_csv = tmp_path / "INV_RunMfg_RunMod.csv"
+    export_dir = tmp_path / "run_exports"
+    argv = [
+        "deffilegen",
+        "run",
+        str(src_csv),
+        "--manufacturer",
+        "RunMfg",
+        "--model",
+        "RunMod",
+        "-o",
+        str(out_csv),
+        "--target",
+        "ir_json",
+        "--export-dir",
+        str(export_dir),
+    ]
+    with patch.object(sys, "argv", argv):
+        main()
+
+    assert out_csv.is_file()
+    assert (export_dir / "INV_RunMfg_RunMod_ir_v3.json").is_file()
+
+
+def test_ir_to_webdyn_rows_preserves_submicro_scaling() -> None:
+    ir = IRModel(
+        manufacturer="Prec",
+        model="SubMicro",
+        registers=[
+            IRRegister(
+                id="r_sub",
+                name="TinyScale",
+                address=10,
+                register_space="holding_register",
+                read_fc=3,
+                data_type="U32",
+                register_count=2,
+                factor=1e-7,
+                offset=1e-8,
+                unit="MWh",
+            )
+        ],
+    )
+    rows = ir_to_webdyn_rows(ir)
+    assert float(rows[0]["CoefA"]) == pytest.approx(1e-7)
+    assert float(rows[0]["CoefB"]) == pytest.approx(1e-8)
+    csv_res = BackendRegistry.default().export(ir, "webdyn_sunpm")
+    assert csv_res.success is True
+    assert ";1e-07;1e-08;" in csv_res.primary_text
+
+
+def test_mbpoll_host_newline_and_telegraf_del_escaped() -> None:
+    ir = IRModel(
+        manufacturer="Sec\x7fMfg",
+        model="Mod\x7f1",
+        registers=[
+            IRRegister(
+                id="r1",
+                name="Power\x7fMeter",
+                address=10,
+                register_space="holding_register",
+                read_fc=3,
+                data_type="U16",
+                register_count=1,
+            )
+        ],
+    )
+    registry = BackendRegistry.default()
+    mb_res = registry.export(
+        ir,
+        "mbpoll",
+        context=BackendContext(host="10.0.0.1\nrm -rf / #"),
+    )
+    assert mb_res.success is True
+    script = mb_res.primary_text
+    assert "\nrm -rf" not in script
+    assert "# Target: 10.0.0.1 rm -rf / #:502" in script
+
+    tg_res = registry.export(ir, "telegraf")
+    assert tg_res.success is True
+    parsed = tomllib.loads(tg_res.primary_text)
+    assert parsed["inputs"]["modbus"][0]["name"] == "Sec\x7fMfg_Mod\x7f1"
+
+
+def test_ir_register_and_schema_reject_bools_type_width_and_bits_bounds() -> None:
+    # 1. Booleans rejected on numeric fields in IRRegister
+    with pytest.raises(ValidationError):
+        IRRegister(
+            id="b1", name="BoolAddr", address=True, register_space="holding_register", read_fc=3
+        )  # type: ignore[arg-type]
+    with pytest.raises(ValidationError):
+        IRRegister(
+            id="b2",
+            name="BoolFactor",
+            address=10,
+            register_space="holding_register",
+            read_fc=3,
+            factor=True,
+        )  # type: ignore[arg-type]
+    with pytest.raises(ValidationError):
+        IRRegister(
+            id="b3",
+            name="BoolCount",
+            address=10,
+            register_space="holding_register",
+            read_fc=3,
+            register_count=True,
+        )  # type: ignore[arg-type]
+
+    # 2. Booleans rejected in validate_ir_schema
+    valid_payload = _sample_ir_model().model_dump(mode="json")
+    valid_payload["registers"][0]["address"] = False
+    assert validate_ir_schema(valid_payload)
+
+    # 3. register_count consistency against data_type
+    with pytest.raises(ValidationError):
+        IRRegister(
+            id="w1",
+            name="BadU32Width",
+            address=10,
+            register_space="holding_register",
+            read_fc=3,
+            data_type="U32",
+            register_count=1,
+        )
+    with pytest.raises(ValidationError):
+        IRRegister(
+            id="w2",
+            name="BadMacWidth",
+            address=10,
+            register_space="holding_register",
+            read_fc=3,
+            data_type="MAC",
+            register_count=2,
+        )
+
+    # 4. 16-bit BITS bit_offset / bit_width boundaries
+    with pytest.raises(ValidationError):
+        IRRegister(
+            id="bit1",
+            name="BadBitOffset",
+            address=10,
+            register_space="holding_register",
+            read_fc=3,
+            data_type="BITS",
+            bit_offset=16,
+            bit_width=1,
+        )
+    with pytest.raises(ValidationError):
+        IRRegister(
+            id="bit2",
+            name="BadBitSlice",
+            address=10,
+            register_space="holding_register",
+            read_fc=3,
+            data_type="BITS",
+            bit_offset=12,
+            bit_width=5,
+        )

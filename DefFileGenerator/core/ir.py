@@ -18,9 +18,9 @@ import re
 from collections.abc import Iterable, Mapping
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
 
 from DefFileGenerator.core.models import (
     ALLOWED_ACTIONS,
@@ -179,6 +179,35 @@ ROLE_TO_DISCOVERY_ACTION: dict[DiscoveryRole, int] = {
 }
 
 
+def _reject_bool(value: Any) -> Any:
+    if isinstance(value, bool):
+        raise ValueError("Boolean value is not permitted for numeric IR field")
+    return value
+
+
+StrictInt = Annotated[int, BeforeValidator(_reject_bool)]
+StrictFloat = Annotated[float, BeforeValidator(_reject_bool)]
+
+_EXPECTED_WORD_COUNTS: dict[str, int] = {
+    "U8": 1,
+    "I8": 1,
+    "U16": 1,
+    "I16": 1,
+    "BITS": 1,
+    "BITFIELD16": 1,
+    "U32": 2,
+    "I32": 2,
+    "F32": 2,
+    "IP": 2,
+    "BITFIELD32": 2,
+    "MAC": 3,
+    "U64": 4,
+    "I64": 4,
+    "F64": 4,
+    "IPV6": 8,
+}
+
+
 class SourceFact(BaseModel):
     """Layer 1: Immutable extracted document provenance for one register."""
 
@@ -187,9 +216,9 @@ class SourceFact(BaseModel):
     document_sha256: str = ""
     document_title: str = ""
     source_format: str = ""
-    page_number: int | None = Field(default=None, ge=1)
+    page_number: StrictInt | None = Field(default=None, ge=1)
     sheet_name: str | None = None
-    table_index: int | None = Field(default=None, ge=0)
+    table_index: StrictInt | None = Field(default=None, ge=0)
     cell_range: str | None = None
     raw_address: str = ""
     raw_type: str = ""
@@ -198,7 +227,7 @@ class SourceFact(BaseModel):
     raw_unit: str = ""
     raw_access: str = ""
     raw_text_snippet: str = ""
-    extraction_confidence: float = Field(default=1.0, ge=0.0, le=1.0)
+    extraction_confidence: StrictFloat = Field(default=1.0, ge=0.0, le=1.0)
     is_ocr: bool = False
     needs_review: bool = False
 
@@ -215,7 +244,7 @@ class TagAttribution(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     tag: str
-    confidence: float = Field(default=1.0, ge=0.0, le=1.0)
+    confidence: StrictFloat = Field(default=1.0, ge=0.0, le=1.0)
     evidence: str = ""
     source_rule: str = "explicit"
 
@@ -238,31 +267,31 @@ class IRRegister(BaseModel):
 
     id: str = Field(min_length=1)
     name: str = Field(min_length=1)
-    address: int = Field(ge=MIN_MODBUS_ADDRESS, le=MAX_MODBUS_ADDRESS)
+    address: StrictInt = Field(ge=MIN_MODBUS_ADDRESS, le=MAX_MODBUS_ADDRESS)
     address_convention_applied: AddressConvention = "none"
     register_space: IRRegisterSpace = "holding_register"
-    read_fc: int = 3
-    write_fc: int | None = None
+    read_fc: StrictInt = 3
+    write_fc: StrictInt | None = None
     data_type: str = "U16"
     endianness: IREndianness = "ABCD"
-    register_count: int = Field(default=1, ge=1, le=125)
-    bit_offset: int | None = Field(default=None, ge=0, le=31)
-    bit_width: int | None = Field(default=None, ge=1, le=32)
-    byte_length: int | None = Field(default=None, ge=1)
-    factor: float = 1.0
-    offset: float = 0.0
+    register_count: StrictInt = Field(default=1, ge=1, le=125)
+    bit_offset: StrictInt | None = Field(default=None, ge=0, le=31)
+    bit_width: StrictInt | None = Field(default=None, ge=1, le=32)
+    byte_length: StrictInt | None = Field(default=None, ge=1)
+    factor: StrictFloat = 1.0
+    offset: StrictFloat = 0.0
     scale_factor_ref: str | None = None
     unit: str = ""
     webdyn_action: str = "4"
     discovery_role: DiscoveryRole = "measurement"
-    discovery_action_code: int | None = None
+    discovery_action_code: StrictInt | None = None
     is_writable: bool = False
     is_optional: bool = False
     info4: str = ""
     tag_attribution: TagAttribution | None = None
-    bitfields: dict[str, int] | None = None
+    bitfields: dict[str, StrictInt] | None = None
     enums: dict[str, str] | None = None
-    sentinels: list[int] = Field(default_factory=list)
+    sentinels: list[StrictInt] = Field(default_factory=list)
     hardware_revisions: list[str] = Field(default_factory=list)
     supported_firmwares: list[str] = Field(default_factory=list)
     disposition: IRDisposition = "VALIDATED"
@@ -301,6 +330,34 @@ class IRRegister(BaseModel):
             raise ValueError(f"offset must be finite, got {self.offset!r}")
         if self.webdyn_action not in ALLOWED_ACTIONS:
             raise ValueError(f"Invalid Webdyn action code: {self.webdyn_action!r}")
+
+        expected_words = _EXPECTED_WORD_COUNTS.get(self.data_type)
+        if expected_words is not None:
+            if self.register_count != expected_words:
+                raise ValueError(
+                    f"data_type {self.data_type!r} requires register_count={expected_words}, "
+                    f"got {self.register_count}"
+                )
+        elif self.data_type.startswith("STR") and self.data_type != "STRING":
+            declared_bytes = int(self.data_type[3:])
+            if self.byte_length is not None and self.byte_length != declared_bytes:
+                raise ValueError(
+                    f"data_type {self.data_type!r} conflicts with byte_length={self.byte_length}"
+                )
+            exp_str_words = (declared_bytes + 1) // 2
+            if self.register_count != exp_str_words:
+                raise ValueError(
+                    f"data_type {self.data_type!r} requires register_count={exp_str_words}, "
+                    f"got {self.register_count}"
+                )
+        elif self.data_type in {"STRING", "RAW"} and self.byte_length is not None:
+            exp_var_words = (self.byte_length + 1) // 2
+            if self.register_count != exp_var_words:
+                raise ValueError(
+                    f"data_type {self.data_type!r} with byte_length={self.byte_length} "
+                    f"requires register_count={exp_var_words}, got {self.register_count}"
+                )
+
         if self.address + self.register_count - 1 > MAX_MODBUS_ADDRESS:
             raise ValueError(
                 f"Register span {self.address}..{self.address + self.register_count - 1} exceeds 65535"
@@ -309,11 +366,36 @@ class IRRegister(BaseModel):
             blen = self.byte_length or (self.register_count * 2)
             if blen % 2 != 0:
                 raise ValueError(f"RAW byte_length must be even, got {blen}")
-        if self.bit_offset is not None and self.bit_width is not None:
-            max_bits = 32 if self.data_type == "BITFIELD32" else 16
-            if self.bit_offset + self.bit_width > max_bits:
+        if self.data_type in {"BITS", "BITFIELD16"}:
+            if self.bit_width is not None and self.bit_width > 16:
                 raise ValueError(
-                    f"Bit slice {self.bit_offset}+{self.bit_width} exceeds {max_bits}-bit boundary"
+                    f"{self.data_type} bit_width cannot exceed 16, got {self.bit_width}"
+                )
+            if self.bit_offset is not None:
+                if not (0 <= self.bit_offset <= 15):
+                    raise ValueError(
+                        f"{self.data_type} bit_offset must be in 0..15, got {self.bit_offset}"
+                    )
+                if self.bit_offset + (self.bit_width or 1) > 16:
+                    raise ValueError(
+                        f"Bit slice {self.bit_offset}+{self.bit_width or 1} exceeds 16-bit boundary"
+                    )
+        elif self.data_type in {"U8", "I8"}:
+            if self.bit_offset is not None and self.bit_offset not in {0, 8}:
+                raise ValueError(
+                    f"{self.data_type} bit_offset must be 0 or 8, got {self.bit_offset}"
+                )
+            if self.bit_width is not None and self.bit_width != 8:
+                raise ValueError(f"{self.data_type} bit_width must be 8, got {self.bit_width}")
+        elif self.bit_offset is not None or self.bit_width is not None:
+            max_bits = 32 if self.data_type == "BITFIELD32" else 16
+            if self.bit_width is not None and self.bit_width > max_bits:
+                raise ValueError(
+                    f"{self.data_type} bit_width cannot exceed {max_bits}, got {self.bit_width}"
+                )
+            if self.bit_offset is not None and self.bit_offset + (self.bit_width or 1) > max_bits:
+                raise ValueError(
+                    f"Bit slice {self.bit_offset}+{self.bit_width or 1} exceeds {max_bits}-bit boundary"
                 )
         return self
 
@@ -382,7 +464,7 @@ class IRModel(BaseModel):
     transport: str = "Modbus"
     hardware_revisions: list[str] = Field(default_factory=list)
     supported_firmwares: list[str] = Field(default_factory=list)
-    sunspec_base_address: int | None = Field(default=None, ge=0, le=65535)
+    sunspec_base_address: StrictInt | None = Field(default=None, ge=0, le=65535)
     registers: list[IRRegister] = Field(default_factory=list)
     unresolved_rows: list[dict[str, Any]] = Field(default_factory=list)
     quality_scorecard: dict[str, Any] | None = None
@@ -441,6 +523,9 @@ def validate_ir_schema(payload: Mapping[str, Any]) -> list[str]:
         if not isinstance(val, str) or not val.strip():
             errors.append(f"Field {str_key!r} must be a non-empty string")
 
+    if isinstance(payload.get("sunspec_base_address"), bool):
+        errors.append("Field 'sunspec_base_address' must not be boolean")
+
     regs = payload.get("registers")
     if not isinstance(regs, list):
         errors.append("Field 'registers' must be an array")
@@ -449,6 +534,18 @@ def validate_ir_schema(payload: Mapping[str, Any]) -> list[str]:
     reg_def = schema["$defs"]["IRRegister"]
     reg_required = set(reg_def["required"])
     reg_allowed = set(reg_def["properties"].keys())
+    reg_numeric_fields = (
+        "address",
+        "read_fc",
+        "write_fc",
+        "register_count",
+        "bit_offset",
+        "bit_width",
+        "byte_length",
+        "factor",
+        "offset",
+        "discovery_action_code",
+    )
     for idx, reg in enumerate(regs):
         if not isinstance(reg, Mapping):
             errors.append(f"registers[{idx}] must be an object")
@@ -459,6 +556,20 @@ def validate_ir_schema(payload: Mapping[str, Any]) -> list[str]:
         for key in reg:
             if key not in reg_allowed:
                 errors.append(f"registers[{idx}] has unexpected property {key!r}")
+        for num_field in reg_numeric_fields:
+            if isinstance(reg.get(num_field), bool):
+                errors.append(f"registers[{idx}].{num_field} must not be boolean")
+        tag_attr = reg.get("tag_attribution")
+        if isinstance(tag_attr, Mapping) and isinstance(tag_attr.get("confidence"), bool):
+            errors.append(f"registers[{idx}].tag_attribution.confidence must not be boolean")
+        src_fact = reg.get("source_fact")
+        if isinstance(src_fact, Mapping):
+            for sf_num in ("page_number", "table_index", "extraction_confidence"):
+                if isinstance(src_fact.get(sf_num), bool):
+                    errors.append(f"registers[{idx}].source_fact.{sf_num} must not be boolean")
+        sentinels = reg.get("sentinels")
+        if isinstance(sentinels, list) and any(isinstance(s, bool) for s in sentinels):
+            errors.append(f"registers[{idx}].sentinels must not contain booleans")
 
     if not errors:
         try:
@@ -861,6 +972,7 @@ def ir_from_csv_text(
     source_rows: Iterable[Mapping[str, Any]] | None = None,
     scorecard: dict[str, Any] | None = None,
     address_convention: AddressConvention = "none",
+    address_convention_provenance: AddressConvention | None = None,
     transport: str = "Modbus",
     sunspec_base_address: int | None = None,
 ) -> IRModel:
@@ -924,6 +1036,11 @@ def ir_from_csv_text(
         extract_units_from_name=False,
         source_format="webdyn_csv",
     )
+    if address_convention_provenance is not None:
+        ir.registers = [
+            reg.model_copy(update={"address_convention_applied": address_convention_provenance})
+            for reg in ir.registers
+        ]
     ir.quality_scorecard = scorecard
     ir.sunspec_base_address = sunspec_base_address
     return ir
@@ -933,6 +1050,9 @@ def ir_to_webdyn_rows(ir_model: IRModel) -> list[dict[str, str]]:
     """Lower an IRModel into 11-column WebdynSunPM row dictionaries."""
     out: list[dict[str, str]] = []
     for reg in ir_model.registers:
+        coef_a, coef_b = calculate_coefficients(
+            repr(reg.factor), repr(reg.offset), "0", reject_invalid=True
+        )
         out.append(
             {
                 "Info1": str(reg.read_fc),
@@ -941,8 +1061,8 @@ def ir_to_webdyn_rows(ir_model: IRModel) -> list[dict[str, str]]:
                 "Info4": reg.info4,
                 "Name": reg.name,
                 "Tag": reg.tag,
-                "CoefA": f"{reg.factor:.6f}",
-                "CoefB": f"{reg.offset:.6f}",
+                "CoefA": coef_a,
+                "CoefB": coef_b,
                 "Unit": reg.unit,
                 "Action": reg.webdyn_action,
             }

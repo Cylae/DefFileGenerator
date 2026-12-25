@@ -35,8 +35,8 @@ _IR_TO_TELEGRAF_TYPE: dict[str, str] = {
 
 
 def _toml_str(value: str) -> str:
-    # json.dumps produces valid double-quoted TOML strings with control/backslash escaping.
-    return json.dumps(value, ensure_ascii=False)
+    # json.dumps produces valid double-quoted TOML strings except DEL (\x7f), which TOML forbids unescaped.
+    return json.dumps(value, ensure_ascii=False).replace("\x7f", "\\u007f")
 
 
 def _telegraf_type(reg: IRRegister) -> str:

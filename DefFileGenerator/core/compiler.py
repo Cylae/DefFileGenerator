@@ -307,7 +307,8 @@ class DefinitionCompiler:
     ) -> IRModel:
         """Compile raw/normalized register rows into a validated Canonical Modbus IR v3 model."""
         compiled = self.compile_rows(rows, options)
-        assert compiled.ir_model is not None
+        if compiled.ir_model is None:
+            raise RuntimeError("Compiler did not produce an IRModel")
         return compiled.ir_model
 
     def compile_file_to_ir(
@@ -317,7 +318,8 @@ class DefinitionCompiler:
     ) -> IRModel:
         """Extract registers from *input_path* and compile into a Canonical Modbus IR v3 model."""
         compiled = self.compile_file(input_path, options)
-        assert compiled.ir_model is not None
+        if compiled.ir_model is None:
+            raise RuntimeError("Compiler did not produce an IRModel")
         return compiled.ir_model
 
     def compile_ir(
@@ -492,7 +494,8 @@ class DefinitionCompiler:
                     csv_content,
                     source_rows=captured_rows,
                     scorecard=scorecard.to_dict(),
-                    address_convention=options.address_convention,  # type: ignore[arg-type]
+                    address_convention="none",
+                    address_convention_provenance=options.address_convention,  # type: ignore[arg-type]
                     sunspec_base_address=options.sunspec_base_address,
                 )
 

@@ -47,12 +47,13 @@ def render_mbpoll_script(
     unit_id: int = 1,
 ) -> str:
     """Render deterministic mbpoll CLI commands grouped by contiguous FC & address windows."""
-    safe_host = shlex.quote(host)
+    clean_host = _clean_comment(host) or "127.0.0.1"
+    safe_host = shlex.quote(clean_host)
     lines: list[str] = [
         "#!/usr/bin/env bash",
         "set -euo pipefail",
         f"# Equipment: {_clean_comment(ir.manufacturer)} {_clean_comment(ir.model)} ({_clean_comment(ir.category)})",
-        f"# Target: {host}:{int(port)} (Unit ID {int(unit_id)})",
+        f"# Target: {clean_host}:{int(port)} (Unit ID {int(unit_id)})",
         "",
     ]
 
