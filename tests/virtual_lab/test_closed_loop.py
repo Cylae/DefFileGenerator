@@ -20,6 +20,7 @@ from DefFileGenerator.virtual_lab.modbus_sim import (
     EquipmentUnit,
     VirtualModbusServer,
     build_default_lab_units,
+    build_unit_from_csv,
     decode_registers,
     decode_typed_value,
     encode_f32,
@@ -542,3 +543,62 @@ def test_virtual_lab_cli_self_test(capsys: pytest.CaptureFixture[str]) -> None:
     assert rc == 0
     captured = capsys.readouterr()
     assert '"status": "PASS"' in captured.out
+
+
+def test_skip_non_numeric_skips_fc01_fc02_on_register_only_banks(tmp_path: Path) -> None:
+    """skip_non_numeric=True skips FC01/FC02 on {3,4}-only banks; skip_non_numeric=False polls them."""
+    csv_path = tmp_path / "OTH_VirtualLab_MixedFC.csv"
+    ini_path = tmp_path / "OTH_VirtualLab_MixedFC.ini"
+    csv_path.write_bytes(
+        "\r\n".join(
+            [
+                "Modbus;Other;VirtualLab;MixedFC;;;;;;;",
+                "1;1;0_0_1;BITS;;Coil0;;1.000000;0.000000;;4",
+                "2;2;0_0_1;BITS;;Discrete0;;1.000000;0.000000;;4",
+                "3;3;100;U16;;HoldingReg;;1.000000;0.000000;;4",
+                "4;4;200_8;STRING;;ModelName;;1.000000;0.000000;;4",
+            ]
+        ).encode("utf-8")
+        + b"\r\n"
+    )
+    ok_ini, issues = convert_sunpm_csv_to_webdynsun_ini(csv_path, ini_path)
+    assert ok_ini, issues
+
+    # Legacy {3, 4}-only banks (no FC01/FC02 entries) must succeed with skip_non_numeric=True.
+    reg_only_unit = EquipmentUnit(
+        unit_id=1,
+        name="RegOnlyDUT",
+        banks={3: {100: 42}, 4: {}},
+    )
+    with VirtualModbusServer({1: reg_only_unit}) as server:
+        csv_vals = poll_sunpm_csv(
+            csv_path, server.host, server.port, unit_id=1, skip_non_numeric=True
+        )
+        ini_vals = poll_webdynsun_ini(
+            ini_path, server.host, server.port, unit_id=1, skip_non_numeric=True
+        )
+    assert csv_vals == {"HoldingReg": pytest.approx(42.0)}
+    assert ini_vals == {"HoldingReg": pytest.approx(42.0)}
+
+    # With full banks, skip_non_numeric=False polls FC01/FC02 and STRING cleanly.
+    full_synth = build_unit_from_csv(csv_path, ini_path, unit_id=1, skip_non_numeric=False)
+    with VirtualModbusServer({1: full_synth.unit}) as server:
+        all_csv_vals = poll_sunpm_csv(
+            csv_path, server.host, server.port, unit_id=1, skip_non_numeric=False
+        )
+        all_ini_vals = poll_webdynsun_ini(
+            ini_path, server.host, server.port, unit_id=1, skip_non_numeric=False
+        )
+    assert set(all_csv_vals) == {"Coil0", "Discrete0", "HoldingReg", "ModelName"}
+    assert set(all_ini_vals) == {"Coil0", "Discrete0", "HoldingReg"}
+
+    # verify_definition_loopback stays consistent for both skip_non_numeric=True and False.
+    rep_skip = verify_definition_loopback(csv_path, ini_path, skip_non_numeric=True)
+    assert rep_skip["passed"] is True, rep_skip["mismatches"]
+    assert rep_skip["csv_signals_verified"] == 1
+    assert rep_skip["skipped_non_numeric"] == 3
+
+    rep_full = verify_definition_loopback(csv_path, ini_path, skip_non_numeric=False)
+    assert rep_full["passed"] is True, rep_full["mismatches"]
+    assert rep_full["csv_signals_verified"] == 4
+    assert rep_full["skipped_non_numeric"] == 0

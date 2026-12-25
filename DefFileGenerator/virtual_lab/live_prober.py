@@ -1651,7 +1651,7 @@ def verify_live_definition(
             word_count = (
                 1
                 if fc in {1, 2}
-                else _word_count_for_type(dtype, bit_width)
+                else _word_count_for_type(dtype, bit_width, bit_offset=bit_offset)
                 if not is_non_numeric
                 else _word_count_for_probe_type(dtype, raw_addr)
             )

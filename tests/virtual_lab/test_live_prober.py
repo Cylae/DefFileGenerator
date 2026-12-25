@@ -34,9 +34,11 @@ from DefFileGenerator.virtual_lab.modbus_sim import (
     EquipmentUnit,
     VirtualModbusServer,
     build_default_lab_units,
+    build_unit_from_csv,
     encode_f32,
     encode_f64,
     encode_u32,
+    poll_sunpm_csv,
 )
 
 
@@ -1071,3 +1073,40 @@ def test_cross_stream_virtual_lab_fc01_fc02_and_fault_injection(
         )
         endian_out = json.loads(capsys.readouterr().out)
         assert endian_out["endianness_fingerprint"]["detected_byte_order"] == "CDAB"
+
+
+def test_verify_live_definition_cross_word_bits_matches_poll_sunpm_csv(tmp_path: Path) -> None:
+    """verify_live_definition must read 2 words for cross-word/32-bit BITS slices."""
+    csv_path = tmp_path / "OTH_VirtualLab_CrossWordBits.csv"
+    csv_path.write_bytes(
+        "\r\n".join(
+            [
+                "Modbus;Other;VirtualLab;CrossWordBits;;;;;;;",
+                "1;3;10_16_1;BITS;;BitHighWord;;1.000000;0.000000;;4",
+                "2;3;30_12_8;BITS;;BitsCrossWord;;2.000000;1.000000;;4",
+                "3;3;20_0_32;BITS;;BitsFull32;;1.000000;0.000000;;4",
+            ]
+        ).encode("utf-8")
+        + b"\r\n"
+    )
+    synth = build_unit_from_csv(csv_path, unit_id=1, max_registers=None, skip_non_numeric=False)
+    with VirtualModbusServer({1: synth.unit}) as server:
+        polled = poll_sunpm_csv(
+            csv_path, server.host, server.port, unit_id=1, skip_non_numeric=False
+        )
+        report = verify_live_definition(
+            csv_path,
+            target=TargetIdentity("tcp", f"{server.host}:{server.port}", 1),
+        )
+
+    assert report.passed is True
+    assert report.checked_count == 3
+    assert report.ok_count == 3
+    assert report.read_errors == 0
+    for check in report.checks:
+        assert check.status == "ok"
+        assert len(check.raw_words) == 2
+        assert check.value is not None and check.value > 0.0
+        assert check.scaled_value is not None and check.scaled_value > 0.0
+        assert check.scaled_value == pytest.approx(float(polled[check.name]))
+        assert check.scaled_value == pytest.approx(float(synth.expected_values[check.name]))

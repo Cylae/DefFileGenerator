@@ -765,7 +765,7 @@ def poll_sunpm_csv(
             continue
         fc = int(cols[1])
         dtype = cols[3].strip().upper()
-        if skip_non_numeric and _is_non_numeric_type(dtype):
+        if skip_non_numeric and (fc not in {3, 4} or _is_non_numeric_type(dtype)):
             continue
         label = cols[5].strip()
         coeff = float(cols[7] or "1")
@@ -888,6 +888,8 @@ def poll_webdynsun_ini(
         if req_meta is None:
             continue
         if req_meta[0] not in {1, 2, 3, 4}:
+            continue
+        if skip_non_numeric and req_meta[0] not in {3, 4}:
             continue
         active_vars.append(cols)
         needed_req_ids.add(req_id)
@@ -1084,7 +1086,7 @@ def build_unit_from_csv(
             continue
         fc = int(cols[1])
         dtype = cols[3].strip().upper()
-        if skip_non_numeric and _is_non_numeric_type(dtype):
+        if skip_non_numeric and (fc not in {3, 4} or _is_non_numeric_type(dtype)):
             continue
         base_dtype, _, swap_suffix = dtype.partition("_")
         label = cols[5].strip()
@@ -1227,7 +1229,7 @@ def verify_definition_loopback(
             for cols in data_rows_slice
             if len(cols) == 11
             and int(cols[10] or "0") != 0
-            and _is_non_numeric_type(cols[3].strip().upper())
+            and (int(cols[1]) not in {3, 4} or _is_non_numeric_type(cols[3].strip().upper()))
         )
         if skip_non_numeric
         else 0
@@ -1263,6 +1265,8 @@ def verify_definition_loopback(
                 final_is_unsplit64.add(label)
                 continue
             final_is_unsplit64.discard(label)
+            if skip_non_numeric and fc not in {3, 4}:
+                continue
             if _is_non_numeric_type(dtype):
                 continue
             start_addr, bit_offset, bit_width, byte_len = _parse_sunpm_address_details(
@@ -1310,7 +1314,11 @@ def verify_definition_loopback(
 
         if ini_path is not None and ini_path.is_file():
             polled_ini = poll_webdynsun_ini(
-                ini_path, srv.host, srv.port, unit_id=unit_id, skip_non_numeric=True
+                ini_path,
+                srv.host,
+                srv.port,
+                unit_id=unit_id,
+                skip_non_numeric=skip_non_numeric,
             )
             has_ini_expected = any(
                 not isinstance(v, str) and lbl not in unsplit64_only_labels
