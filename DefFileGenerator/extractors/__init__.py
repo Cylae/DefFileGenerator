@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Modular extraction pipeline for Excel, PDF, CSV, XML, and JSON register maps."""
+"""Modular extraction pipeline for PDF, Excel, CSV, XML, JSON, Markdown, HTML, DOCX, YAML, SunSpec, and OCR."""
 
 from __future__ import annotations
 
@@ -19,20 +19,43 @@ from .columns import (
     RE_HEURISTIC_TYPE,
     RE_HEURISTIC_UNIT,
     RE_HEX_OR_DEC,
+    apply_footnotes_to_row,
+    extract_footnote_definitions,
     fuzzy_header_matches,
     fuzzy_header_score,
     infer_table_columns,
+    is_bitfield_subtable_headers,
+    is_enum_subtable_headers,
     is_secondary_header_row,
+    is_sunssf_symbol,
     normalize_scaling,
     normalize_type,
+    parse_bit_spec,
+    parse_footnote_scaling,
+    section_register_type_from_heading,
 )
+from .docx import extract_from_docx
 from .excel import (
     evaluate_formula_cell,
     extract_from_excel,
     iter_excel_sheets,
     process_sheet_rows,
 )
+from .html import extract_from_html
 from .mapper import map_and_clean
+from .markdown import extract_from_markdown
+from .ocr import (
+    OCRBackend,
+    OCRTableResult,
+    PytesseractOCRBackend,
+    RapidOCRBackend,
+    get_ocr_backend,
+    list_ocr_backends,
+    ocr_tables_to_row_dicts,
+    register_ocr_backend,
+    tag_ocr_row,
+    unregister_ocr_backend,
+)
 from .pdf import extract_from_pdf
 from .security import (
     ET,
@@ -48,6 +71,7 @@ from .security import (
     MAX_HEADER_COLUMNS,
     MAX_PDF_PAGES,
     SECURITY_EXCEPTIONS,
+    SUPPORTED_EXTRACT_EXTENSIONS,
     XML_PARSE_ERRORS,
     ExtractionError,
     _BoundedZipStream,
@@ -71,6 +95,12 @@ from .structured import (
     extract_from_json,
     extract_from_xml,
 )
+from .yaml_sunspec import (
+    extract_from_sunspec_json,
+    extract_from_yaml,
+    extract_sunspec_model_dict,
+    is_sunspec_model_payload,
+)
 
 __all__ = [
     "COLUMN_MAPPING",
@@ -90,8 +120,11 @@ __all__ = [
     "MODBUS_HEADER_KEYWORDS",
     "NAME_INDICATOR_TERMS",
     "NON_ADDRESS_COLUMN_TERMS",
+    "OCRBackend",
+    "OCRTableResult",
     "PDF_COMM_KEYWORDS",
     "PDF_METADATA_KEYWORDS",
+    "PytesseractOCRBackend",
     "RE_ADDR_RANGE",
     "RE_CLEAN_WHITESPACE",
     "RE_COMPACT_DIGITS",
@@ -101,7 +134,9 @@ __all__ = [
     "RE_HEURISTIC_TYPE",
     "RE_HEURISTIC_UNIT",
     "RE_HEX_OR_DEC",
+    "RapidOCRBackend",
     "SECURITY_EXCEPTIONS",
+    "SUPPORTED_EXTRACT_EXTENSIONS",
     "XML_PARSE_ERRORS",
     "_BoundedZipStream",
     "_LazyModule",
@@ -113,24 +148,45 @@ __all__ = [
     "_read_document_data",
     "_read_excel_data",
     "_unique_json_fields",
+    "apply_footnotes_to_row",
     "evaluate_formula_cell",
+    "extract_footnote_definitions",
     "extract_from_csv",
+    "extract_from_docx",
     "extract_from_excel",
+    "extract_from_html",
     "extract_from_json",
+    "extract_from_markdown",
     "extract_from_pdf",
+    "extract_from_sunspec_json",
     "extract_from_xml",
+    "extract_from_yaml",
+    "extract_sunspec_model_dict",
     "fuzzy_header_matches",
     "fuzzy_header_score",
+    "get_ocr_backend",
     "infer_table_columns",
+    "is_bitfield_subtable_headers",
     "is_delimited_text",
+    "is_enum_subtable_headers",
     "is_secondary_header_row",
+    "is_sunspec_model_payload",
+    "is_sunssf_symbol",
     "iter_excel_sheets",
+    "list_ocr_backends",
     "logger",
     "map_and_clean",
     "normalize_scaling",
     "normalize_type",
+    "ocr_tables_to_row_dicts",
     "openpyxl",
+    "parse_bit_spec",
+    "parse_footnote_scaling",
     "pdfplumber",
     "process_sheet_rows",
+    "register_ocr_backend",
+    "section_register_type_from_heading",
+    "tag_ocr_row",
+    "unregister_ocr_backend",
     "xlrd",
 ]

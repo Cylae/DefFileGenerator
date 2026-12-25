@@ -42,7 +42,7 @@ class TestCliErgonomics(unittest.TestCase):
         self.assertEqual(run_cli().returncode, 2)
 
     def test_unsupported_extension_lists_supported_formats(self):
-        fd, bogus = tempfile.mkstemp(suffix=".docx")
+        fd, bogus = tempfile.mkstemp(suffix=".unsupported")
         os.close(fd)
         try:
             result = run_cli("run", bogus, "--manufacturer", "A", "--model", "B", "-o", self.target)

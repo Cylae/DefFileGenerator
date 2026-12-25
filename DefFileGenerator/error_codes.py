@@ -232,6 +232,14 @@ ERROR_CODE_CATALOG: dict[str, ErrorCodeSpec] = {
         summary="Classic .ini variable row has invalid varType, varSigned, varPosition, or varAction.",
         remediation="Use valid WebdynSun Classic variable types (1..10), signedness (1..2), and actions (0,1,2,4,8).",
     ),
+    "E_PDF_SCANNED_OCR_REQUIRED": ErrorCodeSpec(
+        code="E_PDF_SCANNED_OCR_REQUIRED",
+        severity="ERROR",
+        subsystem="extractors",
+        rule_id="OCR-001",
+        summary="PDF contains no extractable text or vector tables (scanned raster PDF) and OCR is unavailable or disabled.",
+        remediation="Install the optional OCR extra ('pip install .[ocr]') and enable OCR extraction, or provide a text-searchable PDF.",
+    ),
 }
 
 

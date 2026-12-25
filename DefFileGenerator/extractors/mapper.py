@@ -24,9 +24,146 @@ from .columns import (
     RE_HEX_OR_DEC,
     _section_register_type,
     fuzzy_header_score,
+    is_bitfield_subtable_headers,
+    is_enum_subtable_headers,
+    is_sunssf_symbol,
     normalize_scaling,
+    parse_bit_spec,
 )
 from .security import MAX_HEADER_COLUMNS, ExtractionError
+
+_PASSTHROUGH_META_KEYS: tuple[str, ...] = (
+    "is_ocr",
+    "needs_review",
+    "disposition",
+    "ocr_confidence",
+    "page_number",
+    "bit_allocations",
+    "bitfield_symbols",
+    "enum_values",
+    "enum_symbols",
+    "scale_factor_ref",
+    "scale_factor_address",
+    "is_scale_factor",
+    "sunssf_symbol",
+    "Symbol",
+    "footnotes",
+    "sunspec_model_id",
+    "sunspec_type",
+    "sunspec_repeating_group",
+    "sunspec_repeat_index",
+)
+
+_BIT_INLINE_SPLIT_RE = re.compile(
+    r"^\s*(bits?\s*\d{1,2}(?:\s*(?:\.\.|[-\u2013\u2014:])\s*\d{1,2})?|0x[0-9a-fA-F]{1,8}|[0-9a-fA-F]{1,8}h|1\s*<<\s*\d{1,2})\s*[:=\-\u2013]?\s*(.+?)\s*$",
+    re.IGNORECASE,
+)
+_ENUM_INLINE_SPLIT_RE = re.compile(r"^\s*(0x[0-9a-fA-F]+|\d+)\s*[:=\-\u2013]\s*(.+?)\s*$")
+
+
+def _extract_bit_allocation_from_row(
+    r: dict[str, Any],
+    col_map: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Try to parse a bitfield sub-row into a structured bit_allocation dict."""
+    bit_col = col_map.get("StartBit") or next(
+        (
+            k
+            for k in r
+            if str(k).casefold().strip()
+            in {"bit", "bits", "bit position", "bit pos", "bit no", "mask", "bit mask", "bitmask"}
+        ),
+        None,
+    )
+    name_col = col_map.get("Name") or next(
+        (
+            k
+            for k in r
+            if any(
+                t in str(k).casefold()
+                for t in ("name", "description", "meaning", "signal", "fault", "alarm", "status")
+            )
+        ),
+        None,
+    )
+
+    if bit_col is not None and r.get(bit_col) not in (None, ""):
+        spec = parse_bit_spec(str(r[bit_col]).strip())
+        if spec is not None:
+            start_bit, bit_len, mask = spec
+            label = str(r.get(name_col, "") if name_col else "").strip()
+            if not label:
+                label = (
+                    f"Bit {start_bit}"
+                    if bit_len == 1
+                    else f"Bits {start_bit}..{start_bit + bit_len - 1}"
+                )
+            return {
+                "start_bit": start_bit,
+                "bit_length": bit_len,
+                "mask": mask,
+                "name": label,
+            }
+
+    for cand_key in [name_col, col_map.get("Type"), *list(r.keys())]:
+        if not cand_key or cand_key == col_map.get("Address"):
+            continue
+        raw_val = str(r.get(cand_key) or "").strip()
+        if not raw_val:
+            continue
+        m = _BIT_INLINE_SPLIT_RE.match(raw_val)
+        if m:
+            spec = parse_bit_spec(m.group(1).strip())
+            if spec is not None:
+                start_bit, bit_len, mask = spec
+                label = m.group(2).strip()
+                if not label and name_col and name_col != cand_key:
+                    label = str(r.get(name_col) or "").strip()
+                if label:
+                    return {
+                        "start_bit": start_bit,
+                        "bit_length": bit_len,
+                        "mask": mask,
+                        "name": label,
+                    }
+    return None
+
+
+def _extract_enum_entry_from_row(
+    r: dict[str, Any],
+    col_map: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Try to parse an enum sub-row into {'value': ..., 'name': ...}."""
+    val_col = next(
+        (
+            k
+            for k in r
+            if str(k).casefold().strip() in {"value", "val", "code", "enum", "state", "id"}
+        ),
+        None,
+    )
+    name_col = col_map.get("Name") or next(
+        (
+            k
+            for k in r
+            if any(
+                t in str(k).casefold()
+                for t in ("name", "description", "meaning", "status", "label")
+            )
+        ),
+        None,
+    )
+    if val_col is not None and r.get(val_col) not in (None, ""):
+        raw_v = str(r[val_col]).strip()
+        label = str(r.get(name_col, "") if name_col else "").strip()
+        if raw_v and label:
+            return {"value": raw_v, "name": label}
+
+    if name_col and r.get(name_col) not in (None, ""):
+        m = _ENUM_INLINE_SPLIT_RE.match(str(r[name_col]).strip())
+        if m:
+            return {"value": m.group(1).strip(), "name": m.group(2).strip()}
+    return None
 
 
 def map_and_clean(
@@ -39,6 +176,7 @@ def map_and_clean(
     fuzzy_score_fn: Callable[[str, Iterable[str]], float] | None = None,
     normalize_scaling_fn: Callable[[dict[str, Any], int], None] | None = None,
     canonical_tags: bool = False,
+    expand_bitfields: bool = False,
 ) -> Iterator[dict[str, Any]]:
     """
     Resolves table column roles and transforms extracted raw dictionaries into
@@ -76,6 +214,41 @@ def map_and_clean(
 
     assigned_tags: set[str] = set()
     line = 1  # Logical data record, including the header at line one.
+    pending_parent: dict[str, Any] | None = None
+    pending_parent_raw_addr: str | None = None
+    pending_parent_is_enum = False
+    pending_bit_children: list[dict[str, Any]] = []
+
+    def _queue_bit_child(parent: dict[str, Any], alloc: dict[str, Any]) -> None:
+        if not expand_bitfields:
+            return
+        parent_addr = str(parent.get("Address") or "").split("_")[0]
+        if not parent_addr:
+            return
+        sbit = int(alloc["start_bit"])
+        blen = int(alloc["bit_length"])
+        if sbit < 0 or blen <= 0 or sbit + blen > 16:
+            return
+        child_row: dict[str, Any] = {
+            "Address": f"{parent_addr}_{sbit}_{blen}",
+            "Type": "BITS",
+            "Name": f"{parent.get('Name', '')} - {alloc['name']}".strip(" -"),
+            "RegisterType": parent.get("RegisterType", "Holding Register"),
+            "Action": parent.get("Action", "4"),
+            "Factor": "1.0",
+        }
+        pending_bit_children.append(child_row)
+
+    def _flush_pending() -> Iterator[dict[str, Any]]:
+        nonlocal pending_parent, pending_parent_raw_addr, pending_parent_is_enum
+        if pending_parent is not None:
+            yield pending_parent
+            pending_parent = None
+            pending_parent_raw_addr = None
+            pending_parent_is_enum = False
+        if pending_bit_children:
+            yield from pending_bit_children
+            pending_bit_children.clear()
 
     for raw_table in tables:
         has_rows, table = peek_generator(raw_table)
@@ -91,9 +264,30 @@ def map_and_clean(
         if not buffer:
             continue
 
+        # When sunssf / scale-factor linking is present, extend lookahead so late
+        # sunssf rows (e.g. row >= 50) are indexed with address_offset before yielding.
+        has_sf_context = any(
+            "scale_factor_ref" in r
+            or "is_scale_factor" in r
+            or "sunssf_symbol" in r
+            or str(r.get("Type") or r.get("type") or "").strip().casefold() == "sunssf"
+            or any(str(k).strip().casefold() in {"sf", "scalefactor", "scale factor"} for k in r)
+            for r in buffer
+        )
+        if has_sf_context:
+            try:
+                for _ in range(2048):
+                    buffer.append(next(iterator))
+            except StopIteration:
+                pass
+
+        meta_key_set = set(_PASSTHROUGH_META_KEYS)
         all_keys = list(
             dict.fromkeys(
-                str(col) for r in buffer for col in r if col is not None and str(col).strip() != ""
+                str(col)
+                for r in buffer
+                for col in r
+                if col is not None and str(col).strip() != "" and str(col) not in meta_key_set
             )
         )
         if len(all_keys) > MAX_HEADER_COLUMNS:
@@ -323,7 +517,15 @@ def map_and_clean(
         for target in detection_order:
             if target in col_map:
                 continue
-            if target in {"RegisterType", "Action", "Tag", "ScaleFactor"}:
+            if target in {
+                "RegisterType",
+                "Action",
+                "Tag",
+                "ScaleFactor",
+                "StartBit",
+                "HighByte",
+                "LowByte",
+            }:
                 continue
             patterns = COLUMN_MAPPING.get(target, [target.lower()])
             best_source = None
@@ -352,12 +554,55 @@ def map_and_clean(
         if "Address" not in col_map:
             if "HighByte" in col_map and "LowByte" in col_map:
                 col_map["Address"] = "__high_low_combined__"
+            elif pending_parent is not None and is_bitfield_subtable_headers(all_keys):
+                for sub_r in itertools.chain(buffer, iterator):
+                    line += 1
+                    alloc = _extract_bit_allocation_from_row(sub_r, col_map)
+                    if alloc is not None:
+                        pending_parent.setdefault("bit_allocations", []).append(alloc)
+                        _queue_bit_child(pending_parent, alloc)
+                continue
+            elif pending_parent is not None and is_enum_subtable_headers(all_keys):
+                for sub_r in itertools.chain(buffer, iterator):
+                    line += 1
+                    enum_entry = _extract_enum_entry_from_row(sub_r, col_map)
+                    if enum_entry is not None:
+                        pending_parent.setdefault("enum_values", []).append(enum_entry)
+                continue
             else:
                 if diagnostics is not None:
                     for _ in itertools.chain(buffer, iterator):
                         line += 1
                         _report(line, "row_skipped", "Address", "No address column in table.")
                 continue
+
+        # Pre-index sibling sunssf scale-factor registers from buffered rows.
+        sunssf_registry: dict[str, dict[str, Any]] = {}
+        addr_src = col_map.get("Address")
+        type_src = col_map.get("Type")
+        name_src = col_map.get("Name")
+        tag_src = col_map.get("Tag")
+        for buf_r in buffer:
+            raw_t = str(buf_r.get(type_src, "") if type_src else buf_r.get("Type", "")).strip()
+            is_sf_row = raw_t.casefold() == "sunssf" or bool(buf_r.get("is_scale_factor"))
+            sym_cands = [
+                str(buf_r.get("sunssf_symbol") or "").strip(),
+                str(buf_r.get("Symbol") or "").strip(),
+                str(buf_r.get(tag_src, "") if tag_src else buf_r.get("Tag", "")).strip(),
+                str(buf_r.get(name_src, "") if name_src else buf_r.get("Name", "")).strip(),
+            ]
+            if not is_sf_row and raw_t.casefold() in {"int16", "i16", "s16", ""}:
+                is_sf_row = any(is_sunssf_symbol(s) for s in sym_cands if s)
+            if is_sf_row and addr_src and addr_src != "__high_low_combined__":
+                raw_a = str(buf_r.get(addr_src) or "").strip()
+                if raw_a:
+                    resolved_sf_addr = Generator.apply_address_offset(raw_a, address_offset)
+                    for sym in sym_cands:
+                        if sym:
+                            sunssf_registry[sym.casefold()] = {
+                                "symbol": sym,
+                                "address": resolved_sf_addr,
+                            }
 
         length_src = str(col_map.get("Length", "")).lower()
         length_is_register_quantity = any(
@@ -374,6 +619,7 @@ def map_and_clean(
             col_map: dict[str, Any] = col_map,
             length_is_register_quantity: bool = length_is_register_quantity,
             length_src: str = length_src,
+            sunssf_registry: dict[str, dict[str, Any]] = sunssf_registry,
         ) -> dict[str, Any] | None:
             nonlocal current_section_reg_type, last_valid_name, last_emitted_addr
 
@@ -381,6 +627,9 @@ def map_and_clean(
             for field in _JSON_FIELDS.values():
                 if field in r and field not in (mapping or {}) and field not in col_map:
                     new_row[field] = r[field]
+            for meta_key in _PASSTHROUGH_META_KEYS:
+                if meta_key in r and meta_key not in new_row:
+                    new_row[meta_key] = r[meta_key]
             if col_map.get("Address") == "__high_low_combined__":
                 raw_hi = str(r.get(col_map["HighByte"], "")).strip()
                 raw_lo = str(r.get(col_map["LowByte"], "")).strip()
@@ -502,13 +751,24 @@ def map_and_clean(
 
             if dtype == "BITS" and "_" not in addr:
                 if sbit != "":
-                    if slen == "":
+                    bit_spec = parse_bit_spec(sbit)
+                    if bit_spec is not None and not sbit.isdigit():
+                        sbit = str(bit_spec[0])
+                        if slen == "":
+                            slen = str(bit_spec[1])
+                    elif slen == "":
                         slen = "1"
                 else:
                     sbit = "0"
                     if slen == "" or "bit" not in length_src:
                         slen = "16"
                 addr = f"{addr}_{sbit}_{slen}"
+            elif dtype != "BITS" and sbit != "" and "_" not in addr:
+                bit_spec = parse_bit_spec(sbit)
+                if bit_spec is not None:
+                    dtype = "BITS"
+                    new_row["Type"] = "BITS"
+                    addr = f"{addr}_{bit_spec[0]}_{bit_spec[1]}"
             elif is_byte_length_type and "_" not in addr:
                 if slen == "":
                     if dtype.startswith("STR") and dtype[3:].isdigit():
@@ -525,6 +785,44 @@ def map_and_clean(
                     "Address",
                     f"{addr} shifted by {address_offset} to {new_row['Address']}",
                 )
+
+            # Dynamic sunssf scale-factor linking before numeric scaling validation.
+            raw_type_str_check = str(raw_type or "").strip()
+            sym_cands_row = [
+                str(r.get("sunssf_symbol") or "").strip(),
+                str(r.get("Symbol") or "").strip(),
+                str(new_row.get("Tag") or "").strip(),
+                str(new_row.get("Name") or "").strip(),
+            ]
+            if raw_type_str_check.casefold() == "sunssf" or bool(r.get("is_scale_factor")):
+                new_row["is_scale_factor"] = True
+                chosen_sym = next((s for s in sym_cands_row if is_sunssf_symbol(s)), "") or next(
+                    (s for s in sym_cands_row if s), ""
+                )
+                if chosen_sym:
+                    new_row["sunssf_symbol"] = chosen_sym
+                    for s in sym_cands_row:
+                        if s:
+                            sunssf_registry[s.casefold()] = {
+                                "symbol": chosen_sym,
+                                "address": new_row["Address"],
+                            }
+
+            sf_candidate = new_row.get("scale_factor_ref") or new_row.get("ScaleFactor")
+            if isinstance(sf_candidate, str) and sf_candidate.strip():
+                sf_sym = sf_candidate.strip()
+                if sf_sym.casefold() in sunssf_registry or is_sunssf_symbol(sf_sym):
+                    new_row["scale_factor_ref"] = sf_sym
+                    if sf_sym.casefold() in sunssf_registry:
+                        new_row["scale_factor_address"] = sunssf_registry[sf_sym.casefold()][
+                            "address"
+                        ]
+                    elif address_offset and new_row.get("scale_factor_address") not in (None, ""):
+                        new_row["scale_factor_address"] = Generator.apply_address_offset(
+                            str(new_row["scale_factor_address"]), address_offset
+                        )
+                    if str(new_row.get("ScaleFactor") or "").strip() == sf_sym:
+                        new_row["ScaleFactor"] = "0"
 
             (
                 normalize_scaling_fn
@@ -637,6 +935,37 @@ def map_and_clean(
 
         for row in itertools.chain(buffer, iterator):
             line += 1
+            # Intercept inline bitfield / enum sub-rows before address filtering drops them.
+            if pending_parent is not None:
+                raw_sub_addr = (
+                    str(row.get(col_map["Address"], "")).strip()
+                    if col_map.get("Address") not in (None, "__high_low_combined__")
+                    else ""
+                )
+                raw_sub_type = str(
+                    row.get(col_map.get("Type", ""), "") or row.get("Type", "")
+                ).strip()
+                is_explicit_bits_row = (
+                    raw_sub_type.casefold() in {"bit", "bits"} or "_" in raw_sub_addr
+                )
+                same_or_empty_addr = (not raw_sub_addr) or (
+                    pending_parent_raw_addr is not None
+                    and raw_sub_addr == pending_parent_raw_addr
+                    and pending_parent.get("Type") != "BITS"
+                    and not is_explicit_bits_row
+                )
+                if same_or_empty_addr:
+                    alloc = _extract_bit_allocation_from_row(row, col_map)
+                    if alloc is not None:
+                        pending_parent.setdefault("bit_allocations", []).append(alloc)
+                        _queue_bit_child(pending_parent, alloc)
+                        continue
+                    if pending_parent_is_enum or not raw_sub_addr:
+                        enum_entry = _extract_enum_entry_from_row(row, col_map)
+                        if enum_entry is not None:
+                            pending_parent.setdefault("enum_values", []).append(enum_entry)
+                            continue
+
             processed = process_row(row, line)
             if diagnostics is not None:
                 if not processed:
@@ -652,4 +981,18 @@ def map_and_clean(
                         if value is not None and str(source) != str(value):
                             _report(line, "normalized", field, f"{field} normalized or inferred.")
             if processed:
-                yield processed
+                yield from _flush_pending()
+                pending_parent = processed
+                pending_parent_raw_addr = (
+                    str(row.get(col_map["Address"], "")).strip()
+                    if col_map.get("Address") not in (None, "__high_low_combined__")
+                    else None
+                )
+                raw_t_low = str(
+                    row.get(col_map.get("Type", ""), "") or row.get("Type", "")
+                ).casefold()
+                pending_parent_is_enum = raw_t_low.startswith("enum") or (
+                    str(processed.get("sunspec_type") or "").casefold().startswith("enum")
+                )
+
+    yield from _flush_pending()

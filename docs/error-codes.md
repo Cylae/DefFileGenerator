@@ -7,6 +7,7 @@ Generated from [`DefFileGenerator/error_codes.py`](../DefFileGenerator/error_cod
 | `ADDRESS_OVERLAP` | `WARNING` | `def_gen` | `MODBUS-003` | Register address span overlaps another row in the same Modbus function code. | Verify whether the overlap is an intentional bit/word view or a duplicate/off-by-one address. |
 | `DUPLICATE_TAG` | `ERROR` | `def_gen` | `TAG-001` | A unique single-instance SunPM tag appears more than once in the same file. | Keep unique tags (P_AC, Q_AC, S_AC, P_DC, FREQ, PF, E_TOT, E_DAY, MODEL, SERIAL) on one primary row. |
 | `EMPTY_TYPE` | `ERROR` | `def_gen` | `TYPE-001` | Info3 data type column is empty. | Specify a valid Webdyn type (U16, I16, U32, I32, F32, BITS, STR<N>, etc.). |
+| `E_PDF_SCANNED_OCR_REQUIRED` | `ERROR` | `extractors` | `OCR-001` | PDF contains no extractable text or vector tables (scanned raster PDF) and OCR is unavailable or disabled. | Install the optional OCR extra ('pip install .[ocr]') and enable OCR extraction, or provide a text-searchable PDF. |
 | `FILE_NOT_FOUND` | `ERROR` | `def_gen` | `IO-001` | Target definition CSV file does not exist. | Verify the input file path before running validation. |
 | `INI_CRLF_REQUIRED` | `ERROR` | `webdynsun_ini` | `INI-003` | Classic .ini file does not use strict CRLF line endings. | Normalize .ini line endings strictly to CRLF (\r\n). |
 | `INI_IO_ERROR` | `ERROR` | `webdynsun_ini` | `INI-001` | Companion WebdynSun Classic .ini file could not be read or decoded as UTF-8. | Regenerate the companion .ini via 'deffilegen catalog regenerate-ini'. |
