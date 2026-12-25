@@ -456,8 +456,6 @@ class DocumentExtractor:
                 if cell_limit_hit:
                     break
         except Exception as e:
-            if type(e).__name__ == "ExtractionError":
-                raise
             logger.warning("XLSX extraction failed: %s", e)
         finally:
             if wb is not None:

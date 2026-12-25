@@ -277,8 +277,12 @@ class TestWriteOutputCsv(unittest.TestCase):
             },
         ]
         out = os.path.join(self.tmpdir.name, "count.csv")
-        # Should not raise
         Generator.write_output_csv(out, iter(rows), "M", "X")
+        self.assertTrue(os.path.exists(out))
+        with open(out, encoding="utf-8") as f:
+            content = f.read()
+        self.assertIn("1;3;1;U16", content)
+        self.assertIn("2;4;2;U16", content)
 
     def test_custom_protocol_and_category(self):
         out = os.path.join(self.tmpdir.name, "custom.csv")

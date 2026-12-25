@@ -1122,7 +1122,7 @@ def _infer_sensor_bess_identity_tag(n_lower: str, eq_lower: str) -> str:
         return "HUMIDITY"
     if "pressure" in n_lower or "pression" in n_lower:
         return "PRESSURE"
-    if re.search(r"\brain\b", n_lower) or "pluie" in n_lower:
+    if re.search(r"\brain(?:fall)?\b", n_lower) or "pluie" in n_lower:
         return "RAIN"
 
     if (

@@ -10,7 +10,7 @@ resolution-markers = [
 constraints = [
     { name = "certifi", specifier = ">=2026.10.18" },
     { name = "pillow", specifier = ">=13.0.0" },
-    { name = "setuptools", specifier = ">=84.1.0" },
+    { name = "setuptools", specifier = ">=84.2.1" },
 ]
 
 [[package]]

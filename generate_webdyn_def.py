@@ -86,11 +86,11 @@ def generate_webdyn_definition(
 
     logging.info(f"Step 1: Extracting raw register data from: {input_file}")
     try:
-        if ext in [".xlsx", ".xlsm", ".xltx", ".xltm"]:
+        if ext in [".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"]:
             raw_data = extractor.extract_from_excel(input_file)
         elif ext == ".pdf":
             raw_data = extractor.extract_from_pdf(input_file)
-        elif ext == ".csv":
+        elif ext in [".csv", ".tsv", ".txt"]:
             raw_data = extractor.extract_from_csv(input_file)
         elif ext == ".xml":
             raw_data = extractor.extract_from_xml(input_file)

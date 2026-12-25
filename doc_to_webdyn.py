@@ -91,7 +91,10 @@ def _run_cli(argv: list[str] | None = None) -> None:
         from DefFileGenerator.extractors.security import _read_document_data
 
         try:
-            mapping = json.loads(_read_document_data(args.mapping).decode("utf-8"))
+            loaded = json.loads(_read_document_data(args.mapping).decode("utf-8"))
+            if not isinstance(loaded, dict):
+                raise ValueError("Mapping JSON must be a dictionary object.")
+            mapping = loaded
         except (OSError, ValueError) as e:
             logging.error(f"Error reading mapping file: {e}")
             sys.exit(1)
@@ -134,7 +137,7 @@ def _run_cli(argv: list[str] | None = None) -> None:
         raw = extractor.extract_from_excel(args.input_file, sheet_arg)
     elif ext == ".pdf":
         raw = extractor.extract_from_pdf(args.input_file, pages)
-    elif ext == ".csv":
+    elif ext in {".csv", ".tsv", ".txt"}:
         raw = extractor.extract_from_csv(args.input_file)
     elif ext == ".xml":
         raw = extractor.extract_from_xml(args.input_file)

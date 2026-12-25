@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -68,6 +68,7 @@ markers = [
   "slow: long-running catalog or full-file regression tests",
   "catalog: tests scanning the canonical production/ catalog",
   "live_share: tests requiring optional external manufacturer shares or env-configured PDFs",
+  "anyio: async test marker",
 ]
 
 [tool.ruff]
@@ -88,6 +89,7 @@ disallow_untyped_defs = false
 
 [[tool.mypy.overrides]]
 module = [
+  "DefFileGenerator",
   "DefFileGenerator._version",
   "DefFileGenerator.__main__",
   "DefFileGenerator.batch_parser",
@@ -105,6 +107,8 @@ module = [
   "DefFileGenerator.extractors.*",
   "DefFileGenerator.io_utils",
   "DefFileGenerator.gui",
+  "DefFileGenerator.gui_parts",
+  "DefFileGenerator.gui_parts.*",
   "DefFileGenerator.knowledge_miner",
   "DefFileGenerator.semantics",
   "DefFileGenerator.semantics.*",
@@ -152,7 +156,6 @@ module = [
   "fastapi.*",
   "starlette.*",
   "uvicorn.*",
-  "yaml",
 ]
 ignore_missing_imports = true
 
@@ -171,5 +174,5 @@ directory = "htmlcov"
 constraint-dependencies = [
   "certifi>=2026.10.18",
   "pillow>=13.0.0",
-  "setuptools>=84.1.0",
+  "setuptools>=84.2.1",
 ]

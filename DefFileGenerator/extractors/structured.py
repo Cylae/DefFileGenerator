@@ -218,10 +218,6 @@ def extract_from_csv(
                         if k is not None and v is not None
                     )
                     if row_has_data:
-                        if None in d_row and any(str(x).strip() for x in (d_row[None] or [])):
-                            raise csv_backend.Error(
-                                f"Extra unquoted fields in CSV record ending on line {dict_reader.line_num}."
-                            )
                         if any(k and k.strip() and v is None for k, v in d_row.items()):
                             raise csv_backend.Error(
                                 f"Missing field in CSV record ending on line {dict_reader.line_num}."

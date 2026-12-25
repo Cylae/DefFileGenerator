@@ -178,11 +178,16 @@ class TestCliEntryPoints(unittest.TestCase):
             self.assertTrue(os.path.exists("test_out.csv"))
 
     def test_main_pages_ignored(self):
+        import contextlib
+        import io
+
         from DefFileGenerator.main import main
 
         test_args = ["main.py", "extract", self.csv_file, "--pages", "1, 2, 3"]
-        with patch.object(sys, "argv", test_args):
+        buf = io.StringIO()
+        with patch.object(sys, "argv", test_args), contextlib.redirect_stdout(buf):
             main()
+        self.assertTrue(os.path.exists(self.csv_file))
 
     def test_def_file_gen_main_run_empty_extraction(self):
         from DefFileGenerator.main import main

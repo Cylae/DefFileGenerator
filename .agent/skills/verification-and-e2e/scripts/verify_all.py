@@ -41,6 +41,8 @@ REQUIRED_WHEEL_FILES = {
     "generate_webdyn_def.py",
     "doc_to_webdyn.py",
     "DefFileGenerator/catalog_service.py",
+    "DefFileGenerator/core/compiler.py",
+    "DefFileGenerator/core/protocol_intel.py",
     "DefFileGenerator/error_codes.py",
     "DefFileGenerator/io_utils.py",
     "DefFileGenerator/dataset_knowledge.json",

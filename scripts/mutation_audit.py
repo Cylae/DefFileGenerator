@@ -23,10 +23,17 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 TARGET_FUNCTIONS: dict[str, set[str]] = {
-    "DefFileGenerator/def_gen.py": {
+    "DefFileGenerator/core/types_and_addresses.py": {
         "validate_type",
         "validate_address",
         "get_register_count",
+    },
+    "DefFileGenerator/core/protocol_intel.py": {
+        "normalize_modbus_address",
+        "canonicalize_unit",
+    },
+    "DefFileGenerator/core/validator.py": {
+        "validate_csv_text_detailed",
     },
     "DefFileGenerator/production_governor.py": {
         "verify_file_pillars",
@@ -161,26 +168,30 @@ def run_mutation_audit(*, max_mutants: int = 40) -> int:
             orig_bytes = target_path.read_bytes()
             try:
                 target_path.write_text(mutant.source, encoding="utf-8")
-                proc = subprocess.run(
-                    [
-                        sys.executable,
-                        "-m",
-                        "pytest",
-                        "-p",
-                        "no:cacheprovider",
-                        "--basetemp",
-                        str(basetemp),
-                        "-x",
-                        "-q",
-                        *DEFAULT_TEST_SUITES,
-                    ],
-                    cwd=str(sandbox),
-                    env=env,
-                    capture_output=True,
-                    text=True,
-                    timeout=60,
-                )
-                if proc.returncode != 0:
+                try:
+                    proc = subprocess.run(
+                        [
+                            sys.executable,
+                            "-m",
+                            "pytest",
+                            "-p",
+                            "no:cacheprovider",
+                            "--basetemp",
+                            str(basetemp),
+                            "-x",
+                            "-q",
+                            *DEFAULT_TEST_SUITES,
+                        ],
+                        cwd=str(sandbox),
+                        env=env,
+                        capture_output=True,
+                        text=True,
+                        timeout=60,
+                    )
+                    is_killed = proc.returncode != 0
+                except subprocess.TimeoutExpired:
+                    is_killed = True
+                if is_killed:
                     killed += 1
                     status = "KILLED"
                 else:
@@ -198,7 +209,7 @@ def run_mutation_audit(*, max_mutants: int = 40) -> int:
     )
     for item in survived:
         print(f"  SURVIVED: {item.rel_file}:{item.line} ({item.function}) -> {item.description}")
-    return 0
+    return 1 if survived else 0
 
 
 def main() -> int:

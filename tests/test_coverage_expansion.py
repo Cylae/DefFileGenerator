@@ -155,8 +155,11 @@ class TestMainCliCoverage(unittest.TestCase):
 
     def test_setup_logging(self):
         setup_logging(verbose=True, quiet=False)
+        self.assertEqual(logging.getLogger().level, logging.DEBUG)
         setup_logging(verbose=False, quiet=True)
+        self.assertEqual(logging.getLogger().level, logging.WARNING)
         setup_logging(verbose=False, quiet=False)
+        self.assertEqual(logging.getLogger().level, logging.INFO)
 
     def test_perform_extraction_missing_input_file(self):
         args = argparse.Namespace(input_file=None)

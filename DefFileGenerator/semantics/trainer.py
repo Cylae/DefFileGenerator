@@ -31,7 +31,7 @@ def _mine_csv_directory(
 ) -> None:
     csv_files = iter_definition_csvs(d_path) if recursive else sorted(d_path.glob("*.csv"))
     for p in csv_files:
-        key = str(p.resolve())
+        key = p.name
         if key in seen_files:
             continue
         seen_files.add(key)

@@ -59,15 +59,16 @@ class TestCliDeep(unittest.TestCase):
         from DefFileGenerator.main import main
 
         p = self._def_path()
-        # Should NOT raise
-        main(["validate", p])
+        self.assertIsNone(main(["validate", p]))
+        self.assertTrue(os.path.exists(p))
 
     def test_validate_lenient_flag(self):
         """--lenient should not cause a crash even if no overlaps exist."""
         from DefFileGenerator.main import main
 
         p = self._def_path()
-        main(["validate", p, "--lenient"])
+        self.assertIsNone(main(["validate", p, "--lenient"]))
+        self.assertTrue(os.path.exists(p))
 
     # ------------------------------------------------------------------
     # extract

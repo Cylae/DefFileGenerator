@@ -802,6 +802,70 @@ async function main() {
     app.element('discoveryDownloadBtn').fire('click');
     assert.equal(createdElements.at(-1).getAttribute('download'), 'OTH_Advantech_ADAM6050.csv');
     app.context.document.createElement = origCreateElement;
+
+    // 10. Milestone E: Converter FormData booleans, Profile Switcher extras & Reset cleanup
+    let capturedConvertFormData = null;
+    app.element('sortRegistersCheck').checked = false;
+    app.element('canonicalizeUnitsCheck').checked = true;
+    app.element('extractUnitsCheck').checked = false;
+    app.element('emitIniCheck').checked = true;
+    app.element('verifyLoopbackCheck').checked = false;
+    app.element('previewFilterInput').value = 'stale_filter';
+    app.element('fileInput').files = [{ name: 'inv.csv', size: 100 }];
+    await app.element('fileInput').fire('change');
+    app.context.fetch = async (_url, opts) => {
+        capturedConvertFormData = opts.body;
+        return response({
+            filename: 'INV_Acme_M1.csv',
+            csv_content: 'Modbus;Inverter;Acme;M1;;;;;;;\r\n',
+            preview: [{ Address: 0, Name: 'Pac', Tag: 'P_AC', Type: 'U16', Factor: 1, Offset: 0, Unit: 'W', Action: 4 }],
+            register_count: 1,
+            extracted_count: 1,
+            is_valid: true,
+            ini_content: '[Modbus]\n',
+            ini_filename: 'INV_Acme_M1.ini',
+            scorecard: { grade: 'A', score: 96 },
+            loopback: { passed: true, csv_signals_verified: 1 },
+            sunspec_files: [
+                {
+                    filename: 'INV_Acme_M1_SunSpec.csv',
+                    csv_content: 'Modbus;Inverter;Acme;M1_SS;;;;;;;\r\n',
+                    preview: [],
+                    register_count: 2,
+                    profile: '701',
+                    topology: '3P',
+                    is_valid: true,
+                },
+            ],
+        });
+    };
+    await app.element('convertBtn').fire('click');
+    assert.equal(capturedConvertFormData.get('sort_registers'), 'false');
+    assert.equal(capturedConvertFormData.get('canonicalize_units'), 'true');
+    assert.equal(capturedConvertFormData.get('extract_units_from_name'), 'false');
+    assert.equal(capturedConvertFormData.get('emit_classic_ini'), 'true');
+    assert.equal(capturedConvertFormData.get('verify_loopback'), 'false');
+    assert.equal(app.element('previewFilterInput').value, '');
+    assert.equal(app.element('convertFileSwitcher').classList.contains('hidden'), false);
+    assert.equal(app.element('downloadIniBtn').classList.contains('hidden'), false);
+    assert.equal(app.element('qualityScoreBadge').classList.contains('hidden'), false);
+    assert.equal(app.element('loopbackBadge').classList.contains('hidden'), false);
+
+    // Switch to SunSpec pill -> native-only extras hide; switch back to Native -> restored
+    const pills = app.element('convertProfilePills').children;
+    assert.equal(pills.length, 2);
+    pills[1].fire('click');
+    assert.equal(app.element('downloadIniBtn').classList.contains('hidden'), true);
+    assert.equal(app.element('qualityScoreBadge').classList.contains('hidden'), true);
+    assert.equal(app.element('loopbackBadge').classList.contains('hidden'), true);
+    pills[0].fire('click');
+    assert.equal(app.element('downloadIniBtn').classList.contains('hidden'), false);
+    assert.equal(app.element('qualityScoreBadge').classList.contains('hidden'), false);
+    assert.equal(app.element('loopbackBadge').classList.contains('hidden'), false);
+
+    // Triggering input invalidates and hides switcher
+    app.element('convertForm').fire('input');
+    assert.equal(app.element('convertFileSwitcher').classList.contains('hidden'), true);
 }
 
 const timeout = setTimeout(() => {

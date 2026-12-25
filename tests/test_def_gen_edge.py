@@ -403,12 +403,11 @@ class TestRunGenerator(unittest.TestCase):
 
     def test_run_generator_no_input_file_logs_error(self):
         config = GeneratorConfig(manufacturer="M", model="X")
-        # Should not raise; just log error
-        run_generator(config)
+        self.assertFalse(run_generator(config))
 
     def test_run_generator_nonexistent_file_logs_error(self):
         config = GeneratorConfig(input_file="/no/such.csv", manufacturer="M", model="X")
-        run_generator(config)
+        self.assertFalse(run_generator(config))
 
     def test_run_generator_semicolon_delimited_input(self):
         p = os.path.join(self.tmpdir.name, "semi.csv")

@@ -82,7 +82,8 @@ class TestCoreEdgeCoverage(unittest.TestCase):
 
     def test_run_generator_non_existent_input_file(self):
         cfg = GeneratorConfig(input_file="non_existent_file_abc_123.csv", output="out.csv")
-        run_generator(cfg)  # Should gracefully log error without crashing
+        self.assertFalse(run_generator(cfg))
+        self.assertFalse(os.path.exists("out.csv"))
 
     def test_extractor_csv_corrupt_text(self):
         extractor = Extractor()

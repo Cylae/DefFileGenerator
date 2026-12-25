@@ -115,6 +115,8 @@ REQUIRED_WHEEL_FILES = {
     "generate_webdyn_def.py",
     "doc_to_webdyn.py",
     "DefFileGenerator/catalog_service.py",
+    "DefFileGenerator/core/compiler.py",
+    "DefFileGenerator/core/protocol_intel.py",
     "DefFileGenerator/error_codes.py",
     "DefFileGenerator/io_utils.py",
     "DefFileGenerator/dataset_knowledge.json",
@@ -1285,7 +1287,11 @@ def cmd_security(args: argparse.Namespace) -> int:
     if args.pip_audit:
         audit_cmd = _resolve_tool("pip-audit")
         if audit_cmd is None:
-            print("[WARN] pip-audit is not installed in this environment; skipping CVE scan.")
+            print(
+                "[ERROR] --pip-audit was requested, but pip-audit is not installed.",
+                file=sys.stderr,
+            )
+            return 1
         else:
             rc = _run([*audit_cmd, "--desc", "on"])
             if rc != 0:
@@ -1482,12 +1488,14 @@ def scaffold_range(
     if source_url:
         notes_path = range_dir / "NOTES.md"
         if not notes_path.exists():
-            notes_path.write_text(
-                f"# {manufacturer} {range_name} — Source Reference\n\n"
-                f"- **Official Reference**: {source_url}\n"
-                f"- Place downloaded source files in `sources/{manufacturer}/`.\n",
-                encoding="utf-8",
-            )
+            from DefFileGenerator.io_utils import staged_text_output
+
+            with staged_text_output(notes_path, encoding="utf-8") as nf:
+                nf.write(
+                    f"# {manufacturer} {range_name} — Source Reference\n\n"
+                    f"- **Official Reference**: {source_url}\n"
+                    f"- Place downloaded source files in `sources/{manufacturer}/`.\n"
+                )
 
     return range_dir
 
@@ -1543,10 +1551,11 @@ def bump_version(new_version: str, root: Path = REPO_ROOT, dry_run: bool = False
         raise RuntimeError(f"Could not update version in {pyproject_file}")
 
     if not dry_run:
+        from DefFileGenerator.io_utils import staged_text_output
+
         for target, content in ((ver_file, new_ver_text), (pyproject_file, new_py_text)):
-            tmp = target.with_name(f".{target.name}.{os.getpid()}.tmp")
-            tmp.write_text(content, encoding="utf-8")
-            os.replace(tmp, target)
+            with staged_text_output(target, encoding="utf-8") as tf:
+                tf.write(content)
         if (root / "uv.lock").is_file():
             uv_cmd = _resolve_tool("uv")
             if uv_cmd is not None:
@@ -1626,8 +1635,6 @@ def cmd_release_check(args: argparse.Namespace) -> int:
         for existing in out_dir.glob("*"):
             if existing.is_file():
                 existing.unlink()
-
-        import tarfile
 
         for build_fn in ("build_sdist",):
             rc = _run(
@@ -1798,8 +1805,11 @@ def cmd_release_check(args: argparse.Namespace) -> int:
         for artifact in (*wheels, *sdists):
             digest = hashlib.sha256(artifact.read_bytes()).hexdigest()
             sums.append(f"{digest}  {artifact.name}")
+        from DefFileGenerator.io_utils import staged_text_output
+
         sums_file = out_dir / "SHA256SUMS.txt"
-        sums_file.write_text("\n".join(sums) + "\n", encoding="utf-8")
+        with staged_text_output(sums_file, encoding="utf-8") as sf:
+            sf.write("\n".join(sums) + "\n")
         print("[RELEASE-CHECK] PASS")
         for line in sums:
             print(f"  {line}")

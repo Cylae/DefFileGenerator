@@ -390,7 +390,7 @@ When processing scanned text, the normalizer must apply heuristic and context-aw
 ### 9.2 Eight Independent Confidence Dimensions (Minimum-Gate Aggregation)
 Autonomous promotion to `VALIDATED_OFFLINE` requires every applicable dimension below to meet or exceed its gate threshold; overall eligibility follows a **strict minimum gate** rather than an opaque weighted average:
 1. `identity_match` (`>= 0.90`): Manufacturer + exact model family agreement.
-2. `source_authority` (`>= 0.85`): Official manufacturer portal/manual or cryptographically pinned local `production/<Mfg>/<Range>/sources/` provenance.
+2. `source_authority` (`>= 0.85`): Official manufacturer portal/manual or cryptographically pinned local `sources/<Manufacturer>/` provenance.
 3. `document_extraction` (`>= 0.85`): Vector/table structural integrity (penalized for unverified OCR).
 4. `address_base_convention` (`>= 0.90`): Explicit `0-based`, `1-based`, or `3xxxx`/`4xxxx` evidence.
 5. `register_space_fc` (`>= 0.95`): Unambiguous function code (`FC01`–`FC04`, `FC06`/`FC16`).
@@ -413,7 +413,7 @@ Autonomous promotion to `VALIDATED_OFFLINE` requires every applicable dimension 
 - **Disposition Reconciliation**: Every extracted row must be accounted for by exact invariant:
   `total_extracted == direct_included + excluded_reserved + merged_bitfields + unresolved_rows`.
 - **Three-Tier Versioned Cache**:
-  - *Tier 1 (Curated Local Corpus)*: SHA-256 indexed `production/<Manufacturer>/<Range>/sources/` and `sources/MANIFEST.json`.
+  - *Tier 1 (Curated Local Corpus)*: SHA-256 indexed `sources/<Manufacturer>/` and `sources/MANIFEST.json`.
   - *Tier 2 (HTTP & Raw Document Cache)*: Bounded LRU disk cache storing `ETag`, `Last-Modified`, final verified URL, and raw bytes (max 25 MB/entry).
   - *Tier 3 (Intermediate Representation Cache)*: Keyed by `(document_sha256, extractor_version, normalizer_version)` for deterministic offline replay.
 - **Optional Bounded LLM Policy**: Disabled by default (`llm_assist=False`). When explicitly enabled by configuration, an LLM may *only* disambiguate column headers or unstructured prose units via strict Pydantic JSON schemas with mandatory verbatim citation spans checked against source text; it must **never** synthesize, extrapolate, or override numerical register addresses, FCs, data types, or scaling factors.

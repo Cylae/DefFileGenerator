@@ -685,7 +685,8 @@ class TestValidateCommand(unittest.TestCase):
         from DefFileGenerator.main import main
 
         path = self._valid_csv()
-        main(["validate", path])  # Should not raise
+        self.assertIsNone(main(["validate", path]))
+        self.assertTrue(os.path.exists(path))
 
     def test_validate_nonexistent_file_exits_1(self):
         from DefFileGenerator.main import main
