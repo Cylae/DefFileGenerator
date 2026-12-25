@@ -28,6 +28,7 @@ from DefFileGenerator.core.ir import (
     TagAttribution,
     canonical_model_from_ir,
     ir_from_canonical_model,
+    ir_from_csv_text,
     ir_from_extracted_rows,
     ir_to_webdyn_rows,
     load_ir_schema_v3,
@@ -859,3 +860,121 @@ def test_ir_register_and_schema_reject_bools_type_width_and_bits_bounds() -> Non
             bit_offset=12,
             bit_width=5,
         )
+
+
+def test_compile_rows_sort_and_drop_preserve_source_fact_provenance() -> None:
+    rows = [
+        {
+            "RegisterType": "4",
+            "Address": "30020",
+            "Type": "U64",
+            "Name": "Total Energy (kWh)",
+            "Factor": "0.1",
+            "Unit": "",
+            "Action": "4",
+            "is_ocr": True,
+            "page_number": 9,
+            "needs_review": True,
+            "extraction_confidence": 0.72,
+        },
+        {
+            "RegisterType": "3",
+            "Address": "40001",
+            "Type": "U16",
+            "Name": "Device Status",
+            "Factor": "1",
+            "Unit": "",
+            "Action": "4",
+            "is_ocr": False,
+            "page_number": 2,
+            "needs_review": False,
+            "extraction_confidence": 0.99,
+        },
+        # Duplicate of 40001 -> dropped under deduplicate_policy="drop"
+        {
+            "RegisterType": "3",
+            "Address": "40001",
+            "Type": "U16",
+            "Name": "Duplicate Status",
+            "Factor": "1",
+            "Unit": "",
+            "Action": "4",
+            "is_ocr": True,
+            "page_number": 99,
+            "needs_review": True,
+        },
+        {
+            "RegisterType": "3",
+            "Address": "40005",
+            "Type": "F32",
+            "Name": "Grid Power (W)",
+            "Factor": "1",
+            "Unit": "",
+            "Action": "4",
+            "is_ocr": True,
+            "page_number": 5,
+            "needs_review": True,
+            "extraction_confidence": 0.81,
+        },
+    ]
+    res = DefinitionCompiler().compile_rows(
+        rows,
+        CompileOptions(
+            manufacturer="ProvMfg",
+            model="P1",
+            address_convention="modicon5",
+            sort_registers=True,
+            deduplicate_policy="drop",
+            extract_units_from_name=True,
+        ),
+    )
+    assert res.success is True
+    assert res.ir_model is not None
+    regs_by_name = {r.name: r for r in res.ir_model.registers}
+    assert set(regs_by_name) == {"Device Status", "Grid Power", "Total Energy"}
+
+    status_sf = regs_by_name["Device Status"].source_fact
+    assert status_sf is not None
+    assert status_sf.is_ocr is False
+    assert status_sf.page_number == 2
+    assert status_sf.raw_address == "40001"
+
+    power_sf = regs_by_name["Grid Power"].source_fact
+    assert power_sf is not None
+    assert power_sf.is_ocr is True
+    assert power_sf.page_number == 5
+    assert power_sf.raw_address == "40005"
+
+    energy_sf = regs_by_name["Total Energy"].source_fact
+    assert energy_sf is not None
+    assert energy_sf.is_ocr is True
+    assert energy_sf.page_number == 9
+    assert energy_sf.raw_address == "30020"
+    assert energy_sf.raw_fc == "4"
+
+    # Direct ir_from_csv_text alignment consumes matched source_rows by identity
+    csv_text = (
+        "Modbus;Inverter;DirectMfg;D1;;;;;;;\r\n"
+        "1;3;10;U16;;Alpha;;1.000000;0.000000;V;4\r\n"
+        "2;4;20;U16;;Beta;;1.000000;0.000000;A;4\r\n"
+    )
+    direct_sources = [
+        {"RegisterType": "4", "Address": "20", "Name": "Beta", "is_ocr": True, "page_number": 12},
+        {
+            "RegisterType": "3",
+            "Address": "10",
+            "Name": "Dropped",
+            "is_ocr": True,
+            "page_number": 88,
+        },
+        {"RegisterType": "3", "Address": "10", "Name": "Alpha", "is_ocr": False, "page_number": 3},
+    ]
+    direct_ir = ir_from_csv_text(csv_text, source_rows=direct_sources)
+    assert direct_ir.registers[0].name == "Alpha"
+    assert direct_ir.registers[0].source_fact is not None
+    assert direct_ir.registers[0].source_fact.page_number == 3
+    assert direct_ir.registers[0].source_fact.is_ocr is False
+    assert direct_ir.registers[1].name == "Beta"
+    assert direct_ir.registers[1].source_fact is not None
+    assert direct_ir.registers[1].source_fact.page_number == 12
+    assert direct_ir.registers[1].source_fact.is_ocr is True

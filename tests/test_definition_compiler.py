@@ -488,3 +488,273 @@ def test_compile_rows_and_semantics_tag_attribution_audit_interop(tmp_path: Path
     bad_file.write_bytes(b"123")
     with pytest.raises(ValueError, match="Unsupported input extension"):
         DefinitionCompiler().compile_file(bad_file, CompileOptions(manufacturer="A", model="B"))
+
+
+def test_compile_file_and_cli_preserve_strict_crlf_for_csv_and_ini(tmp_path: Path) -> None:
+    from DefFileGenerator.catalog_service import verify_catalog
+    from DefFileGenerator.production_governor import verify_file_pillars
+    from DefFileGenerator.webdynsun_ini import _verify_ini_content, verify_webdynsun_ini
+
+    src_csv = tmp_path / "input.csv"
+    src_csv.write_text(
+        "Address,RegisterType,Type,Name,Unit,Action\n"
+        "10,Holding,U16,Grid Voltage,V,4\n"
+        "11,Holding,I32,Active Power,W,4\n",
+        encoding="utf-8",
+    )
+
+    api_range = tmp_path / "api_catalog" / "CrlfMfg" / "Range1"
+    sunpm_dir = api_range / "WebdynSunPM"
+    sun_dir = api_range / "WebdynSun"
+    export_dir = tmp_path / "api_exports"
+    out_csv = sunpm_dir / "INV_CrlfMfg_R1.csv"
+    out_ini = sun_dir / "INV_CrlfMfg_R1.ini"
+
+    res = DefinitionCompiler().compile_file(
+        src_csv,
+        CompileOptions(
+            manufacturer="CrlfMfg",
+            model="R1",
+            category="Inverter",
+            emit_classic_ini=True,
+            export_targets=("webdyn_sunpm", "webdyn_classic"),
+        ),
+        output_csv=out_csv,
+        output_ini=out_ini,
+        export_dir=export_dir,
+    )
+    assert res.success is True
+    assert "\r\n" in res.csv_content
+    assert "\n" not in res.csv_content.replace("\r\n", "")
+    assert res.ini_content is not None
+    assert "\r\n" in res.ini_content
+    assert "\n" not in res.ini_content.replace("\r\n", "")
+    assert res.exported_targets["webdyn_classic"].success is True
+    assert res.exported_targets["webdyn_sunpm"].success is True
+
+    for csv_file in (out_csv, export_dir / "INV_CrlfMfg_R1.csv"):
+        raw = csv_file.read_bytes()
+        assert b"\r\n" in raw
+        assert b"\n" not in raw.replace(b"\r\n", b"")
+        ok, issues = verify_file_pillars(csv_file, strict_crlf=True)
+        assert ok, f"{csv_file}: {issues}"
+
+    for ini_file in (out_ini, export_dir / "INV_CrlfMfg_R1.ini"):
+        ini_raw = ini_file.read_bytes()
+        assert b"\r\n" in ini_raw
+        assert b"\n" not in ini_raw.replace(b"\r\n", b"")
+        ok, issues = _verify_ini_content(ini_file, ini_raw)
+        assert ok, f"{ini_file}: {issues}"
+        assert verify_webdynsun_ini(ini_file)[0] is True
+
+    cat_report = verify_catalog(tmp_path / "api_catalog")
+    assert cat_report.passed is True, cat_report.errors
+
+    cli_csv = tmp_path / "cli_out" / "INV_CliCrlf_R1.csv"
+    cli_ini = tmp_path / "cli_out" / "INV_CliCrlf_R1.ini"
+    cli_exp = tmp_path / "cli_exports"
+    cli_main(
+        [
+            "compile",
+            str(src_csv),
+            "--manufacturer",
+            "CliCrlf",
+            "--model",
+            "R1",
+            "-o",
+            str(cli_csv),
+            "--emit-ini",
+            str(cli_ini),
+            "--target",
+            "webdyn_classic",
+            "--export-dir",
+            str(cli_exp),
+        ]
+    )
+    assert verify_file_pillars(cli_csv, strict_crlf=True)[0] is True
+    assert verify_webdynsun_ini(cli_ini)[0] is True
+    assert verify_webdynsun_ini(cli_exp / "INV_CliCrlf_R1.ini")[0] is True
+
+
+def test_compile_rows_and_cli_run_non_utf8_encoding_windows_1252(tmp_path: Path) -> None:
+    rows = [
+        {
+            "RegisterType": "4",
+            "Address": "10",
+            "Type": "I16",
+            "Name": "Ambient Temp",
+            "Unit": "°C",
+            "Factor": "0.1",
+            "Action": "4",
+        }
+    ]
+    out_csv = tmp_path / "SEN_WinMfg_W1.csv"
+    out_ini = tmp_path / "SEN_WinMfg_W1.ini"
+    res = DefinitionCompiler().compile_rows(
+        rows,
+        CompileOptions(
+            manufacturer="WinMfg",
+            model="W1",
+            category="Sensor",
+            encoding="windows-1252",
+            emit_classic_ini=True,
+            export_targets=("ir_json",),
+        ),
+        output_csv=out_csv,
+        output_ini=out_ini,
+        export_dir=tmp_path / "exports",
+    )
+    assert res.success is True
+    raw_csv = out_csv.read_bytes()
+    assert b"\xb0C" in raw_csv
+    assert b"\r\n" in raw_csv
+    assert b"\n" not in raw_csv.replace(b"\r\n", b"")
+    assert raw_csv.decode("windows-1252") == res.csv_content
+    assert res.ir_model is not None
+    assert res.ir_model.registers[0].unit == "°C"
+
+    with pytest.raises(ValueError, match="incompatible with encoding"):
+        DefinitionCompiler().compile_rows(
+            rows,
+            CompileOptions(manufacturer="WinMfg", model="W1", encoding="ascii"),
+        )
+
+    src_cp = tmp_path / "cp_input.csv"
+    src_cp.write_bytes(
+        "Address,RegisterType,Type,Name,Unit,Action\r\n10,Input,I16,Module Temp,°C,4\r\n".encode(
+            "windows-1252"
+        )
+    )
+    run_csv = tmp_path / "SEN_RunWin_W2.csv"
+    run_exports = tmp_path / "run_exports"
+    cli_main(
+        [
+            "run",
+            str(src_cp),
+            "--manufacturer",
+            "RunWin",
+            "--model",
+            "W2",
+            "--category",
+            "Sensor",
+            "--encoding",
+            "windows-1252",
+            "-o",
+            str(run_csv),
+            "--target",
+            "ir_json",
+            "--export-dir",
+            str(run_exports),
+        ]
+    )
+    assert b"\xb0C" in run_csv.read_bytes()
+    ir_payload = json.loads((run_exports / "SEN_RunWin_W2_ir_v3.json").read_text(encoding="utf-8"))
+    assert ir_payload["registers"][0]["unit"] == "°C"
+
+
+def test_compile_target_guards_source_overwrite_and_requires_force(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # 1. Source overwrite via export_dir target refused by compile_file and CLI compile --target
+    src_ir_name = tmp_path / "INV_GuardMfg_G1_ir_v3.json"
+    src_ir_name.write_text(
+        json.dumps(
+            {"registers": [{"address": 10, "name": "Grid Voltage", "type": "U16", "unit": "V"}]}
+        ),
+        encoding="utf-8",
+    )
+    safe_out_csv = tmp_path / "out" / "INV_GuardMfg_G1.csv"
+    with pytest.raises(ValueError, match="must differ from source document"):
+        DefinitionCompiler().compile_file(
+            src_ir_name,
+            CompileOptions(manufacturer="GuardMfg", model="G1", export_targets=("ir_json",)),
+            output_csv=safe_out_csv,
+            export_dir=tmp_path,
+        )
+    assert not safe_out_csv.exists()
+    assert "Grid Voltage" in src_ir_name.read_text(encoding="utf-8")
+
+    with pytest.raises(SystemExit) as exc_src:
+        cli_main(
+            [
+                "compile",
+                str(src_ir_name),
+                "--manufacturer",
+                "GuardMfg",
+                "--model",
+                "G1",
+                "-o",
+                str(safe_out_csv),
+                "--target",
+                "ir_json",
+                "--export-dir",
+                str(tmp_path),
+            ]
+        )
+    assert exc_src.value.code == 1
+    assert "must differ from source document" in capsys.readouterr().err
+    assert not safe_out_csv.exists()
+
+    # 2. Existing export_dir artifact requires --force on compile --target
+    src_csv = tmp_path / "src.csv"
+    src_csv.write_text(
+        "Address,RegisterType,Type,Name,Unit,Action\n10,Holding,U16,Voltage,V,4\n",
+        encoding="utf-8",
+    )
+    exp_dir = tmp_path / "exports"
+    exp_dir.mkdir()
+    existing_art = exp_dir / "INV_ForceMfg_F1_ir_v3.json"
+    existing_art.write_text('{"sentinel": true}', encoding="utf-8")
+    out_csv_2 = tmp_path / "out2" / "INV_ForceMfg_F1.csv"
+
+    with pytest.raises(SystemExit) as exc_force:
+        cli_main(
+            [
+                "compile",
+                str(src_csv),
+                "--manufacturer",
+                "ForceMfg",
+                "--model",
+                "F1",
+                "-o",
+                str(out_csv_2),
+                "--target",
+                "ir_json",
+                "--export-dir",
+                str(exp_dir),
+            ]
+        )
+    assert exc_force.value.code == 1
+    assert "--force" in capsys.readouterr().err
+    assert existing_art.read_text(encoding="utf-8") == '{"sentinel": true}'
+    assert not out_csv_2.exists()
+
+    cli_main(
+        [
+            "compile",
+            str(src_csv),
+            "--manufacturer",
+            "ForceMfg",
+            "--model",
+            "F1",
+            "-o",
+            str(out_csv_2),
+            "--target",
+            "ir_json",
+            "--export-dir",
+            str(exp_dir),
+            "--force",
+        ]
+    )
+    assert out_csv_2.is_file()
+    assert "Voltage" in existing_art.read_text(encoding="utf-8")
+
+
+def test_pyproject_declares_ocr_optional_dependency() -> None:
+    import tomllib
+
+    pyproject_path = Path(__file__).resolve().parents[1] / "pyproject.toml"
+    data = tomllib.loads(pyproject_path.read_text(encoding="utf-8"))
+    opt = data["project"]["optional-dependencies"]
+    assert "ocr" in opt
+    assert any(dep.startswith("pytesseract") for dep in opt["ocr"])

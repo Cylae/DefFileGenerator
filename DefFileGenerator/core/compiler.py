@@ -6,7 +6,7 @@ import csv
 import io
 import math
 import tempfile
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -361,6 +361,8 @@ class DefinitionCompiler:
         output_csv: str | Path | None = None,
         output_ini: str | Path | None = None,
         export_dir: str | Path | None = None,
+        overwrite: bool = True,
+        _protected_paths: Iterable[str | Path] = (),
         _preset_ir: IRModel | None = None,
     ) -> CompileResult:
         """Compile normalized or raw register dictionaries into validated CSV (and optional INI / backends)."""
@@ -372,6 +374,17 @@ class DefinitionCompiler:
         target_csv = Path(output_csv) if output_csv is not None else None
         target_ini = Path(output_ini) if output_ini is not None else None
         target_export_dir = Path(export_dir) if export_dir is not None else None
+        protected_list = [Path(p) for p in _protected_paths if p is not None]
+        for dest in (target_csv, target_ini):
+            if dest is None:
+                continue
+            for prot in protected_list:
+                if paths_refer_to_same_file(str(dest), str(prot)):
+                    raise ValueError(f"Output path {dest} must differ from source document.")
+            if not overwrite and dest.exists():
+                raise FileExistsError(
+                    f"Output file '{dest}' already exists. Use --force to overwrite."
+                )
         captured_rows: list[dict[str, Any]] = []
         explicit_input_tags: set[str] = set()
 
@@ -398,7 +411,7 @@ class DefinitionCompiler:
                 forced_write=options.forced_write,
                 address_offset=options.address_offset,
                 strict_validation=options.strict_validation,
-                encoding=options.encoding,
+                encoding="utf-8",
                 diagnostics=diagnostics,
                 address_convention=options.address_convention,
                 byte_order=options.byte_order,
@@ -428,7 +441,7 @@ class DefinitionCompiler:
                 fallback_slugs: dict[int, str] = {}
                 stage_rows = list(
                     csv.reader(
-                        io.StringIO(stage_csv.read_text(encoding="utf-8"), newline=""),
+                        io.StringIO(stage_csv.read_bytes().decode("utf-8"), newline=""),
                         delimiter=";",
                     )
                 )
@@ -453,7 +466,7 @@ class DefinitionCompiler:
                 if fallback_slugs:
                     enriched_rows = list(
                         csv.reader(
-                            io.StringIO(stage_csv.read_text(encoding="utf-8"), newline=""),
+                            io.StringIO(stage_csv.read_bytes().decode("utf-8"), newline=""),
                             delimiter=";",
                         )
                     )
@@ -476,7 +489,14 @@ class DefinitionCompiler:
             report = Generator().validate_csv_detailed(
                 str(stage_csv), strict=options.strict_validation
             )
-            csv_content = stage_csv.read_text(encoding="utf-8")
+            csv_content = stage_csv.read_bytes().decode("utf-8")
+            try:
+                csv_content.encode(options.encoding)
+            except (LookupError, UnicodeEncodeError) as exc:
+                raise ValueError(
+                    f"Compiled CSV contains characters incompatible with encoding "
+                    f"{options.encoding!r}: {exc}"
+                ) from exc
 
             ini_content: str | None = None
             ini_stats: dict[str, Any] | None = None
@@ -525,7 +545,7 @@ class DefinitionCompiler:
                         max_read_regs=options.ini_max_read_regs,
                         stats=ini_stats,
                     )
-                ini_content = stage_ini.read_text(encoding="utf-8")
+                ini_content = stage_ini.read_bytes().decode("utf-8")
 
             loopback: dict[str, Any] | None = None
             if options.verify_loopback:
@@ -540,9 +560,62 @@ class DefinitionCompiler:
             if _preset_ir is not None:
                 ir_model = _preset_ir.model_copy(update={"quality_scorecard": scorecard.to_dict()})
             else:
+
+                def _pick_src(src_map: Mapping[str, Any], *keys: str) -> str:
+                    lower_map = {
+                        str(k).lower().strip(): v for k, v in src_map.items() if k is not None
+                    }
+                    for k in keys:
+                        val = lower_map.get(k.lower())
+                        if val is not None and str(val).strip() != "":
+                            return str(val).strip()
+                    return ""
+
+                aligned_sources: list[dict[str, Any]] = []
+                for diag in diagnostics:
+                    if diag.get("code") != "NORMALIZED":
+                        continue
+                    out_row = diag.get("output")
+                    line_no = diag.get("line")
+                    if not isinstance(out_row, Mapping) or not isinstance(line_no, int):
+                        continue
+                    src_idx = line_no - 2
+                    if 0 <= src_idx < len(captured_rows):
+                        orig = dict(captured_rows[src_idx])
+                        orig.setdefault(
+                            "raw_address", _pick_src(orig, "Info2", "Address", "address")
+                        )
+                        orig.setdefault("raw_type", _pick_src(orig, "Info3", "Type", "type"))
+                        orig.setdefault(
+                            "raw_fc",
+                            _pick_src(
+                                orig,
+                                "Info1",
+                                "RegisterType",
+                                "registertype",
+                                "Function",
+                                "FunctionCode",
+                                "FC",
+                            ),
+                        )
+                        orig.setdefault(
+                            "raw_scaling",
+                            _pick_src(orig, "ScaleFactor", "scalefactor")
+                            or _pick_src(orig, "CoefA", "Factor", "factor"),
+                        )
+                        orig.setdefault("raw_unit", _pick_src(orig, "Unit", "unit"))
+                        orig.setdefault(
+                            "raw_access",
+                            _pick_src(orig, "ReadWrite", "Access", "access", "Action", "action"),
+                        )
+                        orig["_compiled_fc"] = str(out_row.get("Info1", "")).strip()
+                        orig["_compiled_addr"] = str(out_row.get("Info2", "")).strip()
+                        orig["_compiled_name"] = str(out_row.get("Name", "")).strip()
+                        aligned_sources.append(orig)
+
                 ir_model = ir_from_csv_text(
                     csv_content,
-                    source_rows=captured_rows,
+                    source_rows=aligned_sources if aligned_sources else captured_rows,
                     scorecard=scorecard.to_dict(),
                     address_convention="none",
                     address_convention_provenance=options.address_convention,  # type: ignore[arg-type]
@@ -580,18 +653,8 @@ class DefinitionCompiler:
             if overall_success:
                 from DefFileGenerator.versioning import sync_versioning_for_output
 
-                if target_csv is not None:
-                    target_csv.parent.mkdir(parents=True, exist_ok=True)
-                    with staged_text_output(str(target_csv), encoding=options.encoding) as fp:
-                        fp.write(csv_content)
-                    sync_versioning_for_output(target_csv)
-                if target_ini is not None and ini_content is not None:
-                    target_ini.parent.mkdir(parents=True, exist_ok=True)
-                    with staged_text_output(str(target_ini), encoding="utf-8") as fp:
-                        fp.write(ini_content)
-                    sync_versioning_for_output(target_ini)
+                export_writes: list[tuple[Path, str | bytes, str]] = []
                 if target_export_dir is not None and exported_targets:
-                    target_export_dir.mkdir(parents=True, exist_ok=True)
                     for b_res in exported_targets.values():
                         for art in b_res.artifacts:
                             safe_name = Path(art.filename).name
@@ -606,14 +669,36 @@ class DefinitionCompiler:
                                 str(dest_path), str(target_ini)
                             ):
                                 continue
-                            if isinstance(art.content, bytes):
-                                with staged_bytes_output(str(dest_path)) as bfp:
-                                    bfp.write(art.content)
-                            else:
-                                with staged_text_output(
-                                    str(dest_path), encoding=art.encoding
-                                ) as tfp:
-                                    tfp.write(art.content)
+                            for prot in protected_list:
+                                if paths_refer_to_same_file(str(dest_path), str(prot)):
+                                    raise ValueError(
+                                        f"Output path {dest_path} must differ from source document."
+                                    )
+                            if not overwrite and dest_path.exists():
+                                raise FileExistsError(
+                                    f"Output file '{dest_path}' already exists. Use --force to overwrite."
+                                )
+                            export_writes.append((dest_path, art.content, art.encoding))
+
+                if target_csv is not None:
+                    target_csv.parent.mkdir(parents=True, exist_ok=True)
+                    with staged_text_output(str(target_csv), encoding=options.encoding) as fp:
+                        fp.write(csv_content)
+                    sync_versioning_for_output(target_csv)
+                if target_ini is not None and ini_content is not None:
+                    target_ini.parent.mkdir(parents=True, exist_ok=True)
+                    with staged_text_output(str(target_ini), encoding="utf-8") as fp:
+                        fp.write(ini_content)
+                    sync_versioning_for_output(target_ini)
+                if target_export_dir is not None and export_writes:
+                    target_export_dir.mkdir(parents=True, exist_ok=True)
+                    for dest_path, content, art_encoding in export_writes:
+                        if isinstance(content, bytes):
+                            with staged_bytes_output(str(dest_path)) as bfp:
+                                bfp.write(content)
+                        else:
+                            with staged_text_output(str(dest_path), encoding=art_encoding) as tfp:
+                                tfp.write(content)
 
         return CompileResult(
             success=overall_success,
@@ -641,6 +726,8 @@ class DefinitionCompiler:
         output_csv: str | Path | None = None,
         output_ini: str | Path | None = None,
         export_dir: str | Path | None = None,
+        overwrite: bool = True,
+        _protected_paths: Iterable[str | Path] = (),
     ) -> CompileResult:
         """Extract registers from a source document and compile via compile_rows."""
         from DefFileGenerator.extractor import SUPPORTED_EXTRACT_EXTENSIONS, Extractor
@@ -697,4 +784,6 @@ class DefinitionCompiler:
             output_csv=output_csv,
             output_ini=output_ini,
             export_dir=export_dir,
+            overwrite=overwrite,
+            _protected_paths=(src, *_protected_paths),
         )

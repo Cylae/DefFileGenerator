@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import NamedTuple
@@ -132,6 +134,21 @@ def _row(point: _Point) -> dict[str, str]:
     }
 
 
+def _rename_dir_with_retry(src: Path, dst: Path) -> None:
+    """Rename *src* to *dst*, retrying transient Windows AV/indexer PermissionError."""
+    max_attempts = 8 if os.name == "nt" else 1
+    for attempt in range(max_attempts):
+        if dst.exists() or dst.is_symlink():
+            raise FileExistsError(dst)
+        try:
+            src.rename(dst)
+            return
+        except PermissionError:
+            if attempt + 1 >= max_attempts:
+                raise
+            time.sleep(min(0.2, 0.05 * (attempt + 1)))
+
+
 def generate_lufft_definitions(source: Path, output_root: Path) -> dict[str, Path]:
     """Build the complete V37 batch in a fresh Lufft subdirectory of a staging root."""
     if not source.is_file() or source.stat().st_size != _MANUAL_BYTES:
@@ -176,5 +193,5 @@ def generate_lufft_definitions(source: Path, output_root: Path) -> dict[str, Pat
             if not ok or skipped:
                 raise ValueError(f"Incomplete Lufft conversion for {key}: {skipped}")
             paths[key] = target / csv_path.relative_to(batch)
-        batch.rename(target)
+        _rename_dir_with_retry(batch, target)
     return paths

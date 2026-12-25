@@ -442,6 +442,7 @@ def validate_csv_detailed(
     check_overlap: bool = True,
     allowed_actions: frozenset[str] | list[str] = ALLOWED_ACTIONS,
     overlap_fn: Callable[..., bool] | None = None,
+    encoding: str | None = None,
 ) -> ValidationReport:
     """Validate an existing WebdynSunPM definition CSV file and return a detailed report."""
     if not os.path.exists(filepath):
@@ -466,12 +467,27 @@ def validate_csv_detailed(
         strict_overlap = strict
 
     try:
-        encoding, err_report = _detect_csv_encoding(filepath, strict)
-        if err_report is not None or encoding is None:
-            assert err_report is not None
-            return err_report
+        if encoding is None:
+            chosen_encoding, err_report = _detect_csv_encoding(filepath, strict)
+            if err_report is not None or chosen_encoding is None:
+                assert err_report is not None
+                return err_report
+        else:
+            if os.path.getsize(filepath) > MAX_DOCUMENT_INPUT_BYTES:
+                msg = (
+                    f"Input file exceeds maximum size of {MAX_DOCUMENT_INPUT_BYTES} bytes: "
+                    f"{filepath}"
+                )
+                logging.error(msg)
+                return ValidationReport(
+                    is_valid=False,
+                    register_count=0,
+                    issues=[ValidationIssue(0, "ERROR", "IO_ERROR", "file", msg)],
+                    stats={"errors": 1, "warnings": 0, "types": {}, "registers": 0},
+                )
+            chosen_encoding = encoding
 
-        with open(filepath, encoding=encoding, newline="") as f:
+        with open(filepath, encoding=chosen_encoding, newline="") as f:
             return validate_csv_stream(
                 f,
                 strict=strict,

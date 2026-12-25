@@ -366,6 +366,7 @@ def _write_backend_artifacts(
     *,
     force: bool = False,
     input_file: str | None = None,
+    encoding: str = "utf-8",
 ) -> None:
     if not targets:
         return
@@ -373,7 +374,10 @@ def _write_backend_artifacts(
     from DefFileGenerator.core.ir import ir_from_csv_text
 
     csv_p = Path(csv_path)
-    csv_text = csv_p.read_text(encoding="utf-8-sig")
+    enc_norm = (encoding or "utf-8").strip().lower().replace("_", "-")
+    read_enc = "utf-8-sig" if enc_norm in {"utf-8", "utf8"} else encoding
+    with open(csv_p, encoding=read_enc, newline="") as fp:
+        csv_text = fp.read()
     ir = ir_from_csv_text(csv_text)
     registry = BackendRegistry.default()
     ctx = BackendContext(csv_content=csv_text, filename_stem=csv_p.stem)
@@ -480,9 +484,16 @@ def run_command(
         logging.error("Definition generation failed.")
         sys.exit(1)
 
+    out_encoding = getattr(args, "encoding", "utf-8") or "utf-8"
     if output_file and not getattr(args, "no_validate", False) and not template:
         generator = Generator()
-        if generator.validate_csv(output_file, strict=True):
+        is_utf8 = out_encoding.strip().lower().replace("_", "-") in {"utf-8", "utf8"}
+        valid_out = (
+            generator.validate_csv(output_file, strict=True)
+            if is_utf8
+            else generator.validate_csv(output_file, strict=True, encoding=out_encoding)
+        )
+        if valid_out:
             logging.info("Post-generation validation passed.")
             report_path = getattr(args, "report", None)
             if report_path:
@@ -508,6 +519,7 @@ def run_command(
                 exp_dir,
                 force=getattr(args, "force", False),
                 input_file=input_file,
+                encoding=out_encoding,
             )
         except ValueError as exc:
             logging.error(f"Multi-target export failed: {exc}")
@@ -978,6 +990,8 @@ def compile_command(args: argparse.Namespace) -> None:
             output_csv=output_csv,
             output_ini=output_ini,
             export_dir=export_dir,
+            overwrite=bool(getattr(args, "force", False)),
+            _protected_paths=(mapping_path,) if mapping_path else (),
         )
     except (OSError, ValueError, ExtractionError) as exc:
         if isinstance(exc, ExtractionError) and exc.code:

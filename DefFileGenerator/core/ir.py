@@ -15,6 +15,7 @@ import io
 import json
 import math
 import re
+from collections import defaultdict, deque
 from collections.abc import Iterable, Mapping
 from functools import lru_cache
 from pathlib import Path
@@ -903,12 +904,26 @@ def ir_from_extracted_rows(
             if raw_row.get("table_index") is not None
             else None,
             cell_range=str(raw_row["cell_range"]) if raw_row.get("cell_range") else None,
-            raw_address=raw_addr,
-            raw_type=raw_type,
-            raw_fc=raw_fc,
-            raw_scaling=raw_sf or raw_factor,
-            raw_unit=raw_unit,
-            raw_access=raw_access or raw_action,
+            raw_address=str(
+                raw_row.get("raw_address") if raw_row.get("raw_address") is not None else raw_addr
+            ),
+            raw_type=str(
+                raw_row.get("raw_type") if raw_row.get("raw_type") is not None else raw_type
+            ),
+            raw_fc=str(raw_row.get("raw_fc") if raw_row.get("raw_fc") is not None else raw_fc),
+            raw_scaling=str(
+                raw_row.get("raw_scaling")
+                if raw_row.get("raw_scaling") is not None
+                else (raw_sf or raw_factor)
+            ),
+            raw_unit=str(
+                raw_row.get("raw_unit") if raw_row.get("raw_unit") is not None else raw_unit
+            ),
+            raw_access=str(
+                raw_row.get("raw_access")
+                if raw_row.get("raw_access") is not None
+                else (raw_access or raw_action)
+            ),
             raw_text_snippet=str(raw_row.get("raw_text_snippet", "") or ""),
             extraction_confidence=conf_val,
             is_ocr=is_ocr,
@@ -966,6 +981,37 @@ def ir_from_extracted_rows(
     )
 
 
+def _source_row_identity(src: Mapping[str, Any], address_convention: str) -> tuple[str, str, str]:
+    """Compute (fc, address, name) identity key for aligning a source row to compiled CSV rows."""
+    if "_compiled_fc" in src and "_compiled_addr" in src and "_compiled_name" in src:
+        return (
+            str(src["_compiled_fc"]).strip(),
+            str(src["_compiled_addr"]).strip(),
+            str(src["_compiled_name"]).strip(),
+        )
+    raw_fc = _pick_field(
+        src, "Info1", "RegisterType", "registertype", "Function", "FunctionCode", "FC"
+    )
+    raw_addr = _pick_field(src, "Info2", "Address", "address")
+    raw_name = _pick_field(src, "Name", "name")
+    if address_convention != "none" and raw_addr:
+        resolved_addr, inferred_fc = resolve_modicon_address_str(raw_addr, address_convention)
+        addr_work = resolved_addr
+        if not raw_fc and inferred_fc:
+            raw_fc = inferred_fc
+    else:
+        addr_work = raw_addr
+    fc_norm = str(determine_info1(raw_fc)) if raw_fc else "3"
+    if addr_work and "_" not in addr_work:
+        try:
+            addr_work = normalize_address_val(addr_work)
+        except ValueError:
+            addr_work = addr_work.strip()
+    else:
+        addr_work = addr_work.strip()
+    return fc_norm, addr_work, raw_name
+
+
 def ir_from_csv_text(
     csv_text: str,
     *,
@@ -989,24 +1035,53 @@ def ir_from_csv_text(
     forced_write = header[4].strip() if len(header) > 4 else ""
 
     source_list = list(source_rows) if source_rows is not None else []
+    conv_for_src = address_convention_provenance or address_convention
+    exact_queues: defaultdict[tuple[str, str, str], deque[int]] = defaultdict(deque)
+    ci_queues: defaultdict[tuple[str, str, str], deque[int]] = defaultdict(deque)
+    for s_idx, src in enumerate(source_list):
+        s_fc, s_addr, s_name = _source_row_identity(src, conv_for_src)
+        exact_queues[(s_fc, s_addr, s_name)].append(s_idx)
+        ci_queues[(s_fc, s_addr, s_name.casefold())].append(s_idx)
+        if "_compiled_addr" not in src and "_" not in s_addr:
+            s_type = _pick_field(src, "Info3", "Type", "type").upper()
+            if s_type in {"BITS", "BIT", "BITMAP", "BOOL", "BOOLEAN"}:
+                exact_queues[(s_fc, f"{s_addr}_0_16", s_name)].append(s_idx)
+                ci_queues[(s_fc, f"{s_addr}_0_16", s_name.casefold())].append(s_idx)
+
+    consumed: set[int] = set()
+
+    def _pop_next(queue: deque[int]) -> int | None:
+        while queue:
+            cand = queue.popleft()
+            if cand not in consumed:
+                consumed.add(cand)
+                return cand
+        return None
+
     dict_rows: list[dict[str, Any]] = []
-    for idx, r in enumerate(rows[1:]):
+    for r in rows[1:]:
         if len(r) < 11:
             continue
+        row_fc = r[1].strip()
+        row_addr = r[2].strip()
+        row_name = r[5].strip()
         item: dict[str, Any] = {
-            "Info1": r[1],
-            "Info2": r[2],
+            "Info1": row_fc,
+            "Info2": row_addr,
             "Info3": r[3],
             "Info4": r[4],
-            "Name": r[5],
+            "Name": row_name,
             "Tag": r[6],
             "CoefA": r[7],
             "CoefB": r[8],
             "Unit": r[9],
             "Action": r[10],
         }
-        if idx < len(source_list):
-            src = source_list[idx]
+        match_idx = _pop_next(exact_queues[(row_fc, row_addr, row_name)])
+        if match_idx is None:
+            match_idx = _pop_next(ci_queues[(row_fc, row_addr, row_name.casefold())])
+        if match_idx is not None:
+            src = source_list[match_idx]
             for extra_key in (
                 "page_number",
                 "sheet_name",
@@ -1018,9 +1093,38 @@ def ir_from_csv_text(
                 "is_ocr",
                 "needs_review",
                 "extraction_confidence",
+                "raw_text_snippet",
+                "raw_address",
+                "raw_type",
+                "raw_fc",
+                "raw_scaling",
+                "raw_unit",
+                "raw_access",
             ):
                 if extra_key in src and src[extra_key] is not None:
                     item[extra_key] = src[extra_key]
+            raw_addr_s = _pick_field(src, "Info2", "Address", "address")
+            if raw_addr_s:
+                item.setdefault("raw_address", raw_addr_s)
+            raw_type_s = _pick_field(src, "Info3", "Type", "type")
+            if raw_type_s:
+                item.setdefault("raw_type", raw_type_s)
+            raw_fc_s = _pick_field(
+                src, "Info1", "RegisterType", "registertype", "Function", "FunctionCode", "FC"
+            )
+            if raw_fc_s:
+                item.setdefault("raw_fc", raw_fc_s)
+            raw_scale_s = _pick_field(src, "ScaleFactor", "scalefactor") or _pick_field(
+                src, "CoefA", "Factor", "factor"
+            )
+            if raw_scale_s:
+                item.setdefault("raw_scaling", raw_scale_s)
+            raw_unit_s = _pick_field(src, "Unit", "unit")
+            if raw_unit_s:
+                item.setdefault("raw_unit", raw_unit_s)
+            raw_acc_s = _pick_field(src, "ReadWrite", "Access", "access", "Action", "action")
+            if raw_acc_s:
+                item.setdefault("raw_access", raw_acc_s)
         dict_rows.append(item)
 
     ir = ir_from_extracted_rows(
