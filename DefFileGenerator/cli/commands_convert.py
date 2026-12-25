@@ -30,6 +30,7 @@ from DefFileGenerator.io_utils import (
     _atomic_replace,
     iter_definition_csvs,
     paths_refer_to_same_file,
+    staged_bytes_output,
     staged_text_output,
     version_ledger_path,
 )
@@ -332,6 +333,67 @@ def generate_command(
         publish_sunspec()
 
 
+def _parse_export_targets(raw_targets: Any) -> tuple[str, ...]:
+    if not raw_targets:
+        return ()
+    from DefFileGenerator.core.backends.base import BackendRegistry
+
+    registry = BackendRegistry.default()
+    parsed: list[str] = []
+    for item in raw_targets:
+        for part in str(item).split(","):
+            token = part.strip()
+            if not token:
+                continue
+            resolved = registry.resolve_name(token)
+            if resolved not in parsed:
+                parsed.append(resolved)
+    return tuple(parsed)
+
+
+def _write_backend_artifacts(
+    csv_path: str | Path,
+    targets: tuple[str, ...],
+    export_dir: str | Path,
+    *,
+    force: bool = False,
+    input_file: str | None = None,
+) -> None:
+    if not targets:
+        return
+    from DefFileGenerator.core.backends.base import BackendContext, BackendRegistry
+    from DefFileGenerator.core.ir import ir_from_csv_text
+
+    csv_p = Path(csv_path)
+    csv_text = csv_p.read_text(encoding="utf-8-sig")
+    ir = ir_from_csv_text(csv_text)
+    registry = BackendRegistry.default()
+    ctx = BackendContext(csv_content=csv_text, filename_stem=csv_p.stem)
+    results = registry.export_many(ir, targets, context=ctx)
+    out_dir = Path(export_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for target_name, res in results.items():
+        if not res.success:
+            raise ValueError(f"Export target {target_name!r} failed: {res.diagnostics}")
+        for art in res.artifacts:
+            safe_name = Path(art.filename).name
+            if not safe_name:
+                continue
+            dest = out_dir / safe_name
+            _guard_source_output(input_file, str(dest))
+            if paths_refer_to_same_file(str(dest), str(csv_p)):
+                continue
+            if dest.exists() and not force:
+                logging.error(f"Output file '{dest}' already exists. Use --force to overwrite.")
+                sys.exit(1)
+            if isinstance(art.content, bytes):
+                with staged_bytes_output(str(dest)) as bfp:
+                    bfp.write(art.content)
+            else:
+                with staged_text_output(str(dest), encoding=art.encoding) as tfp:
+                    tfp.write(art.content)
+
+
 def run_command(
     args: argparse.Namespace,
     *,
@@ -426,6 +488,22 @@ def run_command(
 
     if publish_sunspec:
         publish_sunspec()
+
+    raw_targets = getattr(args, "export_targets", None)
+    if output_file and not template and raw_targets:
+        try:
+            targets = _parse_export_targets(raw_targets)
+            exp_dir = getattr(args, "export_dir", None) or str(Path(output_file).parent)
+            _write_backend_artifacts(
+                output_file,
+                targets,
+                exp_dir,
+                force=getattr(args, "force", False),
+                input_file=input_file,
+            )
+        except ValueError as exc:
+            logging.error(f"Multi-target export failed: {exc}")
+            sys.exit(1)
 
 
 def _convert_single_doc(
@@ -854,6 +932,15 @@ def compile_command(args: argparse.Namespace) -> None:
             logging.error(f"Error reading mapping file: {exc}")
             sys.exit(1)
 
+    try:
+        export_targets = _parse_export_targets(getattr(args, "export_targets", None))
+    except ValueError as exc:
+        logging.error(f"Invalid export target: {exc}")
+        sys.exit(1)
+
+    export_dir_arg = getattr(args, "export_dir", None)
+    export_dir = export_dir_arg or (str(Path(output_csv).parent) if export_targets else None)
+
     options = CompileOptions(
         manufacturer=m_name,
         model=m_model,
@@ -880,11 +967,17 @@ def compile_command(args: argparse.Namespace) -> None:
         ini_max_gap=getattr(args, "ini_max_gap", 4),
         ini_max_read_regs=getattr(args, "ini_max_read_regs", 64),
         verify_loopback=getattr(args, "verify_loopback", False),
+        export_targets=export_targets,
+        include_pdf=getattr(args, "include_pdf", False),
     )
 
     try:
         res = DefinitionCompiler().compile_file(
-            input_file, options, output_csv=output_csv, output_ini=output_ini
+            input_file,
+            options,
+            output_csv=output_csv,
+            output_ini=output_ini,
+            export_dir=export_dir,
         )
     except (OSError, ValueError) as exc:
         logging.error(f"Compilation failed: {exc}")

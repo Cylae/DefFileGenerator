@@ -286,6 +286,18 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser_run.add_argument(
         "--no-validate", action="store_true", help="Skip post-generation validation"
     )
+    parser_run.add_argument(
+        "--target",
+        "--export-format",
+        dest="export_targets",
+        action="append",
+        default=None,
+        help="Optional extra export target(s) via IR v3 BackendRegistry (repeatable or comma-separated)",
+    )
+    parser_run.add_argument(
+        "--export-dir",
+        help="Directory to write exported backend artifacts (defaults to output directory)",
+    )
 
     # Compile (unified DefinitionCompiler)
     parser_compile = subparsers.add_parser(
@@ -338,6 +350,27 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         "--verify-loopback", action="store_true", help="Run closed-loop VirtualModbusServer check"
     )
     parser_compile.add_argument("--scorecard-json", help="Save JSON compile summary & scorecard")
+    parser_compile.add_argument(
+        "--target",
+        "--export-format",
+        dest="export_targets",
+        action="append",
+        default=None,
+        help=(
+            "Target export backend(s), repeatable or comma-separated "
+            "(webdyn_sunpm, webdyn_classic, sunspec_json, commissioning_bundle, "
+            "mbpoll, home_assistant, telegraf, ir_json)"
+        ),
+    )
+    parser_compile.add_argument(
+        "--export-dir",
+        help="Directory to write multi-target backend artifacts (defaults to output directory)",
+    )
+    parser_compile.add_argument(
+        "--include-pdf",
+        action="store_true",
+        help="Attempt optional PDF rendering when commissioning_bundle target is selected",
+    )
     parser_compile.add_argument("--force", action="store_true", help="Force overwrite output files")
 
     # Report
