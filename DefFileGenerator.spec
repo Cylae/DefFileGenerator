@@ -47,6 +47,10 @@ knowledge_json = os.path.join(REPO_ROOT, "DefFileGenerator", "dataset_knowledge.
 if os.path.isfile(knowledge_json):
     collected_datas.append((knowledge_json, "DefFileGenerator"))
 
+ir_schema_json = os.path.join(REPO_ROOT, "DefFileGenerator", "core", "ir_schema_v3.json")
+if os.path.isfile(ir_schema_json):
+    collected_datas.append((ir_schema_json, os.path.join("DefFileGenerator", "core")))
+
 web_static_dir = os.path.join(REPO_ROOT, "web", "static")
 if os.path.isdir(web_static_dir):
     collected_datas.append((web_static_dir, os.path.join("web", "static")))
@@ -70,8 +74,19 @@ collected_hiddenimports = [
     "DefFileGenerator.cli.metadata",
     "DefFileGenerator.cli.parser",
     "DefFileGenerator.core",
+    "DefFileGenerator.core.backends",
+    "DefFileGenerator.core.backends.base",
+    "DefFileGenerator.core.backends.commissioning_bundle",
+    "DefFileGenerator.core.backends.home_assistant",
+    "DefFileGenerator.core.backends.ir_json",
+    "DefFileGenerator.core.backends.mbpoll",
+    "DefFileGenerator.core.backends.sunspec_json",
+    "DefFileGenerator.core.backends.telegraf",
+    "DefFileGenerator.core.backends.webdyn_classic",
+    "DefFileGenerator.core.backends.webdyn_sunpm",
     "DefFileGenerator.core.compiler",
     "DefFileGenerator.core.csv_writer",
+    "DefFileGenerator.core.ir",
     "DefFileGenerator.core.models",
     "DefFileGenerator.core.protocol_intel",
     "DefFileGenerator.core.sanitization",
@@ -96,11 +111,16 @@ collected_hiddenimports = [
     "DefFileGenerator.extractor",
     "DefFileGenerator.extractors",
     "DefFileGenerator.extractors.columns",
+    "DefFileGenerator.extractors.docx",
     "DefFileGenerator.extractors.excel",
+    "DefFileGenerator.extractors.html",
     "DefFileGenerator.extractors.mapper",
+    "DefFileGenerator.extractors.markdown",
+    "DefFileGenerator.extractors.ocr",
     "DefFileGenerator.extractors.pdf",
     "DefFileGenerator.extractors.security",
     "DefFileGenerator.extractors.structured",
+    "DefFileGenerator.extractors.yaml_sunspec",
     "DefFileGenerator.gui",
     "DefFileGenerator.gui_parts",
     "DefFileGenerator.gui_parts.convert_tab",
@@ -117,6 +137,16 @@ collected_hiddenimports = [
     "DefFileGenerator.report_generator",
     "DefFileGenerator.semantics",
     "DefFileGenerator.semantics.auditor",
+    "DefFileGenerator.semantics.metrology",
+    "DefFileGenerator.semantics.packs",
+    "DefFileGenerator.semantics.packs.bess_bms",
+    "DefFileGenerator.semantics.packs.commands_status",
+    "DefFileGenerator.semantics.packs.drives_io",
+    "DefFileGenerator.semantics.packs.evse",
+    "DefFileGenerator.semantics.packs.hvac_thermal",
+    "DefFileGenerator.semantics.packs.meters_pq",
+    "DefFileGenerator.semantics.packs.pv_inverter",
+    "DefFileGenerator.semantics.packs.weather_sensors",
     "DefFileGenerator.semantics.rules",
     "DefFileGenerator.semantics.tags",
     "DefFileGenerator.semantics.trainer",

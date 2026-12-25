@@ -76,6 +76,7 @@ class CompileOptions:
     encoding: str = "utf-8"
     sheet_name: str | None = None
     pages: int | list[int | str] | str | None = None
+    enable_ocr: bool = False
     mapping: dict[str, str] | None = None
     emit_classic_ini: bool = False
     ini_split_64bit: bool = True
@@ -133,7 +134,7 @@ def compute_quality_scorecard(
     loopback: dict[str, Any] | None = None,
 ) -> QualityScorecard:
     """Compute a 5-dimension quality score (0-100) and letter grade for a definition CSV."""
-    from DefFileGenerator.semantics.tags import SUNPM_CANONICAL_TAGS
+    from DefFileGenerator.semantics.tags import is_canonical_sunpm_tag
 
     error_count = sum(1 for iss in validation.issues if iss.severity == "ERROR")
     overlap_count = sum(1 for iss in validation.issues if iss.code == "ADDRESS_OVERLAP")
@@ -184,7 +185,7 @@ def compute_quality_scorecard(
         tag = row[6].strip()
         if tag:
             tagged += 1
-            if tag in SUNPM_CANONICAL_TAGS:
+            if is_canonical_sunpm_tag(tag):
                 canonical_tagged += 1
 
         coef_a = parse_numeric(row[7], default=math.nan)
@@ -372,10 +373,15 @@ class DefinitionCompiler:
         target_ini = Path(output_ini) if output_ini is not None else None
         target_export_dir = Path(export_dir) if export_dir is not None else None
         captured_rows: list[dict[str, Any]] = []
+        explicit_input_tags: set[str] = set()
 
         def _capture_rows(src_rows: Iterable[dict[str, Any]]) -> Iterable[dict[str, Any]]:
             for item in src_rows:
-                captured_rows.append(dict(item))
+                row_copy = dict(item)
+                captured_rows.append(row_copy)
+                raw_t = str(row_copy.get("Tag") or row_copy.get("tag") or "").strip()
+                if raw_t:
+                    explicit_input_tags.add(raw_t)
                 yield item
 
         with tempfile.TemporaryDirectory(prefix="dfg_compile_") as tmp_dir:
@@ -419,9 +425,53 @@ class DefinitionCompiler:
             if options.auto_tag:
                 from DefFileGenerator.knowledge_miner import enrich_definition_file
 
+                fallback_slugs: dict[int, str] = {}
+                stage_rows = list(
+                    csv.reader(
+                        io.StringIO(stage_csv.read_text(encoding="utf-8"), newline=""),
+                        delimiter=";",
+                    )
+                )
+                cleared_any = False
+                for r_idx in range(1, len(stage_rows)):
+                    row_cells = stage_rows[r_idx]
+                    if len(row_cells) < 7:
+                        continue
+                    cur_tag = row_cells[6].strip()
+                    if cur_tag and cur_tag not in explicit_input_tags:
+                        fallback_slugs[r_idx] = cur_tag
+                        row_cells[6] = ""
+                        cleared_any = True
+                if cleared_any:
+                    with staged_text_output(str(stage_csv), encoding="utf-8") as fp:
+                        csv.writer(fp, delimiter=";", lineterminator="\r\n").writerows(stage_rows)
+
                 enrich_definition_file(
                     str(stage_csv), str(stage_csv), equipment_type=options.category
                 )
+
+                if fallback_slugs:
+                    enriched_rows = list(
+                        csv.reader(
+                            io.StringIO(stage_csv.read_text(encoding="utf-8"), newline=""),
+                            delimiter=";",
+                        )
+                    )
+                    used_tags = {
+                        r[6].strip() for r in enriched_rows[1:] if len(r) > 6 and r[6].strip()
+                    }
+                    restored_any = False
+                    for r_idx, slug in fallback_slugs.items():
+                        if r_idx < len(enriched_rows) and len(enriched_rows[r_idx]) > 6:
+                            if not enriched_rows[r_idx][6].strip() and slug not in used_tags:
+                                enriched_rows[r_idx][6] = slug
+                                used_tags.add(slug)
+                                restored_any = True
+                    if restored_any:
+                        with staged_text_output(str(stage_csv), encoding="utf-8") as fp:
+                            csv.writer(fp, delimiter=";", lineterminator="\r\n").writerows(
+                                enriched_rows
+                            )
 
             report = Generator().validate_csv_detailed(
                 str(stage_csv), strict=options.strict_validation
@@ -593,7 +643,7 @@ class DefinitionCompiler:
         export_dir: str | Path | None = None,
     ) -> CompileResult:
         """Extract registers from a source document and compile via compile_rows."""
-        from DefFileGenerator.extractor import Extractor
+        from DefFileGenerator.extractor import SUPPORTED_EXTRACT_EXTENSIONS, Extractor
 
         src = Path(input_path)
         if not src.is_file():
@@ -614,19 +664,19 @@ class DefinitionCompiler:
             raise ValueError("Output CSV and INI paths must differ.")
 
         ext = src.suffix.lower()
+        if ext not in SUPPORTED_EXTRACT_EXTENSIONS:
+            supported = ", ".join(sorted(SUPPORTED_EXTRACT_EXTENSIONS))
+            raise ValueError(
+                f"Unsupported input extension: {ext}. Supported extensions: {supported}"
+            )
+
         extractor = Extractor(options.mapping)
-        if ext in {".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"}:
-            raw_tables = extractor.extract_from_excel(str(src), options.sheet_name)
-        elif ext == ".pdf":
-            raw_tables = extractor.extract_from_pdf(str(src), options.pages)
-        elif ext in {".csv", ".txt", ".tsv"}:
-            raw_tables = extractor.extract_from_csv(str(src))
-        elif ext == ".xml":
-            raw_tables = extractor.extract_from_xml(str(src))
-        elif ext == ".json":
-            raw_tables = extractor.extract_from_json(str(src))
-        else:
-            raise ValueError(f"Unsupported input extension: {ext}")
+        raw_tables = extractor.extract_file(
+            src,
+            sheet_name=options.sheet_name,
+            pages=options.pages,
+            enable_ocr=options.enable_ocr,
+        )
 
         has_data, peeked_tables = peek_generator(raw_tables)
         if not has_data:

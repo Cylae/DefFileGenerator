@@ -217,11 +217,19 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     # Extract Subparser
     parser_extract = subparsers.add_parser("extract", help="Extract registers from documentation")
     add_common_flags(parser_extract)
-    parser_extract.add_argument("input_file", help="Source file (PDF/Excel/CSV/XML)")
+    parser_extract.add_argument(
+        "input_file", help="Source file (PDF/Excel/CSV/XML/JSON/MD/HTML/DOCX/YAML)"
+    )
     parser_extract.add_argument("-o", "--output", help="Output CSV")
     parser_extract.add_argument("--mapping", help="Mapping JSON")
     parser_extract.add_argument("--sheet", help="Excel sheet")
     parser_extract.add_argument("--pages", help="PDF pages")
+    parser_extract.add_argument(
+        "--ocr",
+        action="store_true",
+        default=False,
+        help="Enable optional OCR fallback for scanned raster PDFs",
+    )
     parser_extract.add_argument("--address-offset", type=int, default=0, help="Address offset")
     parser_extract.add_argument(
         "--canonical-tags", action="store_true", help="Infer canonical SunPM tags during extraction"
@@ -259,7 +267,9 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     add_common_flags(parser_run)
     add_sunspec_flags(parser_run)
     add_protocol_intel_flags(parser_run)
-    parser_run.add_argument("input_file", nargs="?", help="Source file (PDF/Excel/CSV/XML)")
+    parser_run.add_argument(
+        "input_file", nargs="?", help="Source file (PDF/Excel/CSV/XML/JSON/MD/HTML/DOCX/YAML)"
+    )
     parser_run.add_argument("-o", "--output", help="Output definition CSV")
     parser_run.add_argument("--manufacturer", help="Manufacturer name")
     parser_run.add_argument("--model", help="Model name")
@@ -268,6 +278,12 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser_run.add_argument("--mapping", help="Mapping JSON")
     parser_run.add_argument("--sheet", help="Excel sheet")
     parser_run.add_argument("--pages", help="PDF pages")
+    parser_run.add_argument(
+        "--ocr",
+        action="store_true",
+        default=False,
+        help="Enable optional OCR fallback for scanned raster PDFs",
+    )
     parser_run.add_argument("--protocol", default="Modbus")
     parser_run.add_argument("--category", default="Inverter")
     parser_run.add_argument("--forced-write", default="")
@@ -306,7 +322,9 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     )
     add_common_flags(parser_compile)
     add_protocol_intel_flags(parser_compile)
-    parser_compile.add_argument("input_file", help="Source file (PDF/Excel/CSV/XML/JSON)")
+    parser_compile.add_argument(
+        "input_file", help="Source file (PDF/Excel/CSV/XML/JSON/MD/HTML/DOCX/YAML)"
+    )
     parser_compile.add_argument("-o", "--output", help="Output WebdynSunPM CSV path")
     parser_compile.add_argument("--manufacturer", required=True, help="Manufacturer name")
     parser_compile.add_argument("--model", required=True, help="Model name")
@@ -316,6 +334,12 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser_compile.add_argument("--mapping", help="Mapping JSON")
     parser_compile.add_argument("--sheet", help="Excel sheet")
     parser_compile.add_argument("--pages", help="PDF pages")
+    parser_compile.add_argument(
+        "--ocr",
+        action="store_true",
+        default=False,
+        help="Enable optional OCR fallback for scanned raster PDFs",
+    )
     parser_compile.add_argument("--address-offset", type=int, default=0, help="Address offset")
     parser_compile.add_argument(
         "--encoding",

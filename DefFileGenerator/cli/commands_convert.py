@@ -24,7 +24,12 @@ from DefFileGenerator.def_gen import (
     peek_generator,
     run_generator,
 )
-from DefFileGenerator.extractor import Extractor, is_delimited_text
+from DefFileGenerator.extractor import (
+    SUPPORTED_EXTRACT_EXTENSIONS,
+    ExtractionError,
+    Extractor,
+    is_delimited_text,
+)
 from DefFileGenerator.io_utils import (
     OutputPaths,
     _atomic_replace,
@@ -68,10 +73,10 @@ def _perform_extraction(
         sys.exit(1)
 
     ext = os.path.splitext(input_file)[1].lower()
-    if ext not in ALLOWED_EXTENSIONS:
-        logging.error(
-            f"Unsupported file type: {ext}. Supported formats are: .pdf, .xlsx, .xls, .xlsm, .xltx, .xltm, .csv, .tsv, .txt, .xml, .json"
-        )
+    supported_exts = ALLOWED_EXTENSIONS or SUPPORTED_EXTRACT_EXTENSIONS
+    if ext not in supported_exts:
+        supported_fmt = ", ".join(sorted(supported_exts))
+        logging.error(f"Unsupported file type: {ext}. Supported formats are: {supported_fmt}")
         sys.exit(1)
 
     mapping = {}
@@ -95,32 +100,35 @@ def _perform_extraction(
     )
     pages = getattr(args, "pages", None)
     sheet = getattr(args, "sheet", None)
+    enable_ocr = bool(getattr(args, "ocr", False))
 
-    if ext in (".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"):
-        raw_data = extractor.extract_from_excel(input_file, sheet)
-    elif ext == ".pdf":
-        raw_data = extractor.extract_from_pdf(input_file, pages)
-    elif ext in {".csv", ".txt", ".tsv"}:
-        raw_data = extractor.extract_from_csv(input_file)
-    elif ext == ".xml":
-        raw_data = extractor.extract_from_xml(input_file)
-    elif ext == ".json":
-        raw_data = extractor.extract_from_json(input_file)
-    else:
-        logging.error(f"Unsupported file type: {ext}")
+    try:
+        raw_data = extractor.extract_file(
+            input_file,
+            sheet_name=sheet,
+            pages=pages,
+            enable_ocr=enable_ocr,
+        )
+        has_data, raw_peeked = peek_generator(raw_data)
+    except ExtractionError as exc:
+        logging.error(f"{exc}")
         sys.exit(1)
 
-    has_data, raw_peeked = peek_generator(raw_data)
     if not has_data:
         logging.error("No data extracted.")
         sys.exit(1)
 
-    mapped_gen = extractor.map_and_clean(
-        raw_peeked,
-        address_offset,
-        canonical_tags=getattr(args, "canonical_tags", False),
-    )
-    has_regs, mapped_peeked = peek_generator(mapped_gen)
+    try:
+        mapped_gen = extractor.map_and_clean(
+            raw_peeked,
+            address_offset,
+            canonical_tags=getattr(args, "canonical_tags", False),
+        )
+        has_regs, mapped_peeked = peek_generator(mapped_gen)
+    except ExtractionError as exc:
+        logging.error(f"{exc}")
+        sys.exit(1)
+
     if not has_regs:
         logging.error("No registers extracted.")
         sys.exit(1)
@@ -553,18 +561,9 @@ def _convert_single_doc(
     generator = Generator()
 
     try:
-        if ext in (".xlsx", ".xls", ".xlsm", ".xltx", ".xltm"):
-            raw_data = extractor.extract_from_excel(str(doc))
-        elif ext == ".pdf":
-            raw_data = extractor.extract_from_pdf(str(doc))
-        elif ext in {".csv", ".txt", ".tsv"}:
-            raw_data = extractor.extract_from_csv(str(doc))
-        elif ext == ".xml":
-            raw_data = extractor.extract_from_xml(str(doc))
-        elif ext == ".json":
-            raw_data = extractor.extract_from_json(str(doc))
-        else:
+        if ext not in ALLOWED_EXTENSIONS:
             return False, doc.name, None, f"Unsupported file extension: {ext}"
+        raw_data = extractor.extract_file(str(doc))
 
         has_data, peeked = peek_generator(raw_data)
         if not has_data:
@@ -960,6 +959,7 @@ def compile_command(args: argparse.Namespace) -> None:
         encoding=getattr(args, "encoding", "utf-8"),
         sheet_name=getattr(args, "sheet", None),
         pages=getattr(args, "pages", None),
+        enable_ocr=bool(getattr(args, "ocr", False)),
         mapping=mapping,
         emit_classic_ini=bool(output_ini),
         ini_split_64bit=not getattr(args, "no_split_64bit", False),
@@ -979,7 +979,18 @@ def compile_command(args: argparse.Namespace) -> None:
             output_ini=output_ini,
             export_dir=export_dir,
         )
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, ExtractionError) as exc:
+        if isinstance(exc, ExtractionError) and exc.code:
+            diag_events = getattr(args, "events", None)
+            if diag_events is not None:
+                diag_events.append(
+                    {
+                        "line": 0,
+                        "code": exc.code,
+                        "field": "input_file",
+                        "message": str(exc),
+                    }
+                )
         logging.error(f"Compilation failed: {exc}")
         sys.exit(1)
 

@@ -241,7 +241,7 @@ class SourceFact(BaseModel):
 class TagAttribution(BaseModel):
     """Explainable semantic tag assignment with confidence and evidence."""
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", from_attributes=True)
 
     tag: str
     confidence: StrictFloat = Field(default=1.0, ge=0.0, le=1.0)
