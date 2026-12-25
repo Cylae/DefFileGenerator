@@ -220,31 +220,48 @@ def _filter_learned_tag(
 
 
 def infer_sunpm_tag_explained(
-    variable_name: str,
-    existing_tag: str = "",
-    equipment_type: str = "Inverter",
+    variable_name: str | None,
+    existing_tag: str | None = "",
+    equipment_type: str | None = "Inverter",
     normalize_existing: bool = True,
     use_learned_dataset: bool = True,
     knowledge: DatasetKnowledge | None = None,
     *,
-    unit: str = "",
-    dtype: str = "",
-    fc: str | int = "",
-    action: str = "",
+    unit: str | None = "",
+    dtype: str | None = "",
+    fc: str | int | None = "",
+    action: str | int | None = "",
     get_active_knowledge_fn: Callable[[], DatasetKnowledge | None] | None = None,
 ) -> TagAttribution:
     """Infer the canonical Webdyn SunPM tag with confidence, evidence, and metrology gating."""
-    if existing_tag:
-        resolved = normalize_tag_to_sunpm(existing_tag) if normalize_existing else existing_tag
+    if isinstance(fc, bool) or isinstance(action, bool):
+        bad_field = "fc" if isinstance(fc, bool) else "action"
+        return TagAttribution(
+            tag="",
+            confidence=0.0,
+            evidence=f"Rejected non-coercible boolean {bad_field} argument",
+            source_rule="metrology:invalid_bool_fc_action",
+        )
+
+    var_str = variable_name if isinstance(variable_name, str) else ""
+    existing_str = existing_tag if isinstance(existing_tag, str) else ""
+    eq_str = equipment_type if isinstance(equipment_type, str) else "Inverter"
+    unit_str = unit if isinstance(unit, str) else ""
+    dtype_str = dtype if isinstance(dtype, str) else ""
+    fc_val: str | int = "" if fc is None else fc
+    action_str = "" if action is None else str(action)
+
+    if existing_str:
+        resolved = normalize_tag_to_sunpm(existing_str) if normalize_existing else existing_str
         if not resolved:
-            resolved = existing_tag
+            resolved = existing_str
         met = validate_tag_metrology(
             resolved,
-            unit=unit,
-            dtype=dtype,
-            fc=fc,
-            action=action,
-            name=variable_name,
+            unit=unit_str,
+            dtype=dtype_str,
+            fc=fc_val,
+            action=action_str,
+            name=var_str,
         )
         if not met.is_valid:
             return TagAttribution(
@@ -256,13 +273,13 @@ def infer_sunpm_tag_explained(
         return TagAttribution(
             tag=resolved,
             confidence=1.0,
-            evidence=f"Preserved/normalized existing tag '{existing_tag}' -> '{resolved}'",
+            evidence=f"Preserved/normalized existing tag '{existing_str}' -> '{resolved}'",
             source_rule="existing_tag:normalized"
-            if resolved != existing_tag
+            if resolved != existing_str
             else "existing_tag:direct",
         )
 
-    clean_n = normalize_multilingual_text(variable_name)
+    clean_n = normalize_multilingual_text(var_str)
     if (
         not clean_n
         or clean_n
@@ -298,20 +315,20 @@ def infer_sunpm_tag_explained(
             active_kb = get_active_knowledge_fn()
         kb = knowledge if knowledge is not None else active_kb
         if kb:
-            learned = kb.get_learned_tag(variable_name)
+            learned = kb.get_learned_tag(var_str)
             if learned:
-                filtered = _filter_learned_tag(learned, variable_name, knowledge, active_kb)
+                filtered = _filter_learned_tag(learned, var_str, knowledge, active_kb)
                 if filtered:
                     met = validate_tag_metrology(
                         filtered,
-                        unit=unit,
-                        dtype=dtype,
-                        fc=fc,
-                        action=action,
-                        name=variable_name,
+                        unit=unit_str,
+                        dtype=dtype_str,
+                        fc=fc_val,
+                        action=action_str,
+                        name=var_str,
                     )
                     if met.is_valid:
-                        key_tok = clean_variable_key(variable_name)
+                        key_tok = clean_variable_key(var_str)
                         return TagAttribution(
                             tag=filtered,
                             confidence=0.86,
@@ -319,19 +336,19 @@ def infer_sunpm_tag_explained(
                             source_rule="knowledge_base:dataset_knowledge",
                         )
 
-    clean_name = clean_variable_label(variable_name)
+    clean_name = clean_variable_label(var_str)
     low = normalize_multilingual_text(clean_name)
 
     pack_results = (
-        match_command(clean_name, low, equipment_type),
-        match_evse(low, equipment_type),
-        match_hvac_thermal(low, equipment_type),
-        match_drives_io(low, equipment_type),
-        match_pv_inverter(low, equipment_type),
-        match_bess_bms(low, equipment_type),
-        match_meters_pq(low, equipment_type),
-        match_weather_sensors(low, equipment_type),
-        match_identity_and_status(low, equipment_type),
+        match_command(clean_name, low, eq_str, unit=unit_str),
+        match_evse(low, eq_str),
+        match_hvac_thermal(low, eq_str),
+        match_drives_io(low, eq_str),
+        match_pv_inverter(low, eq_str),
+        match_bess_bms(low, eq_str),
+        match_meters_pq(low, eq_str),
+        match_weather_sensors(low, eq_str),
+        match_identity_and_status(low, eq_str),
     )
 
     for candidate in pack_results:
@@ -341,11 +358,11 @@ def infer_sunpm_tag_explained(
             return candidate
         met = validate_tag_metrology(
             candidate.tag,
-            unit=unit,
-            dtype=dtype,
-            fc=fc,
-            action=action,
-            name=variable_name,
+            unit=unit_str,
+            dtype=dtype_str,
+            fc=fc_val,
+            action=action_str,
+            name=var_str,
         )
         if not met.is_valid:
             return TagAttribution(
@@ -365,17 +382,17 @@ def infer_sunpm_tag_explained(
 
 
 def infer_sunpm_tag(
-    variable_name: str,
-    existing_tag: str = "",
-    equipment_type: str = "Inverter",
+    variable_name: str | None,
+    existing_tag: str | None = "",
+    equipment_type: str | None = "Inverter",
     normalize_existing: bool = True,
     use_learned_dataset: bool = True,
     knowledge: DatasetKnowledge | None = None,
     *,
-    unit: str = "",
-    dtype: str = "",
-    fc: str | int = "",
-    action: str = "",
+    unit: str | None = "",
+    dtype: str | None = "",
+    fc: str | int | None = "",
+    action: str | int | None = "",
     get_active_knowledge_fn: Callable[[], DatasetKnowledge | None] | None = None,
 ) -> str:
     """Infer the official canonical Webdyn SunPM tag for a Modbus variable."""

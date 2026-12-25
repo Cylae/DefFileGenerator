@@ -574,6 +574,111 @@ class TestSunPMTags(unittest.TestCase):
                     infer_sunpm_tag(label, equipment_type=eq, use_learned_dataset=False) == expected
                 )
 
+    def test_challenger_veto_metrology_units_precedence_and_boundary_inputs(self) -> None:
+        """Regression tests for real catalog unit variants, rule precedence, and None/bool guards."""
+        from DefFileGenerator.knowledge_miner import (
+            infer_sunpm_tag_explained,
+            validate_tag_metrology,
+        )
+
+        # 1. Real production/ unit variants must pass validate_tag_metrology
+        valid_unit_variants = [
+            ("TEMP_CELL", "ºC"),
+            ("TEMP_CELL", "Degr. Celcius"),
+            ("TEMP_INT", "Degr.celsius"),
+            ("TEMP_INT", "Deg.celsius"),
+            ("TEMP_INT", "Deg. Celsius"),
+            ("TEMP_INT", "Celcius"),
+            ("TEMP_INT", "0.1 deg cel"),
+            ("TEMP_AMB", "°C / °F"),
+            ("PF", "p.u"),
+            ("PF_3", "Cos"),
+            ("PF_1", "1/100 signed"),
+            ("PF_2", "4Q_FP_PF"),
+            ("PF", "u"),
+            ("I_DC", "Irms"),
+            ("FREQ", "Hz/10"),
+            ("I_DC", "µA"),
+            ("I_DC", "μA"),
+        ]
+        for tag, unit in valid_unit_variants:
+            with self.subTest(tag=tag, unit=unit):
+                res = validate_tag_metrology(tag, unit=unit, dtype="U16", fc="4")
+                assert res.is_valid, f"Expected {tag!r} with unit={unit!r} to be valid: {res}"
+
+        # 2. Rule-pack precedence & substring collision regressions
+        for use_kb in (False, True):
+            assert (
+                infer_sunpm_tag_explained(
+                    "Active Power Limitation Absolute",
+                    unit="W",
+                    fc="3",
+                    action="1",
+                    use_learned_dataset=use_kb,
+                ).tag
+                == "CMD_P_AC_SET_ABS"
+            )
+            assert (
+                infer_sunpm_tag_explained(
+                    "Active power limit",
+                    unit="kW",
+                    fc="3",
+                    action="1",
+                    use_learned_dataset=use_kb,
+                ).tag
+                == "CMD_P_AC_SET_ABS"
+            )
+            assert (
+                infer_sunpm_tag_explained(
+                    "LiquidCooling1 Ambient Temperature",
+                    unit="°C",
+                    use_learned_dataset=use_kb,
+                ).tag
+                == "TEMP_AMB"
+            )
+            assert (
+                infer_sunpm_tag_explained(
+                    "Grid Voltage Frequency",
+                    unit="Hz",
+                    use_learned_dataset=use_kb,
+                ).tag
+                == "FREQ"
+            )
+
+        # 3. Boundary gatekeeping: None kwargs & bool fc/action rejection
+        res_none = validate_tag_metrology(
+            None, unit=None, dtype=None, fc=None, action=None, name=None
+        )
+        assert res_none.is_valid
+        attr_none = infer_sunpm_tag_explained(
+            None,
+            existing_tag=None,
+            equipment_type=None,
+            unit=None,
+            dtype=None,
+            fc=None,
+            action=None,
+        )
+        assert attr_none.tag == ""
+        assert attr_none.confidence == 0.0
+
+        for bool_val in (True, False):
+            res_bool_fc = validate_tag_metrology("CMD_ON", fc=bool_val)
+            assert not res_bool_fc.is_valid
+            assert res_bool_fc.code == "INCOHERENT_ACTION"
+
+            res_bool_act = validate_tag_metrology("P_AC", action=bool_val)
+            assert not res_bool_act.is_valid
+            assert res_bool_act.code == "INCOHERENT_ACTION"
+
+            attr_bool_fc = infer_sunpm_tag_explained("Start Inverter", fc=bool_val)
+            assert attr_bool_fc.tag == ""
+            assert attr_bool_fc.confidence == 0.0
+
+            attr_bool_act = infer_sunpm_tag_explained("Total Active Power", action=bool_val)
+            assert attr_bool_act.tag == ""
+            assert attr_bool_act.confidence == 0.0
+
 
 if __name__ == "__main__":
     unittest.main()

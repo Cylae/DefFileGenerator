@@ -631,7 +631,18 @@ NON_AC_CURRENT_TERMS: tuple[str, ...] = (
     "failsafe",
     "settable",
 )
-NON_AC_VOLTAGE_TERMS: tuple[str, ...] = ("thd", "harmonic", "unbalance", "setting")
+NON_AC_VOLTAGE_TERMS: tuple[str, ...] = (
+    "thd",
+    "harmonic",
+    "unbalance",
+    "setting",
+    "frequency",
+    "frequence",
+    "frecuencia",
+    "frequenza",
+    "frequenz",
+    "pinlv",
+)
 NON_POWER_MEASUREMENT_TERMS: tuple[str, ...] = (
     "%",
     "percent",

@@ -106,17 +106,17 @@ def get_active_knowledge() -> DatasetKnowledge:
 
 
 def infer_sunpm_tag_explained(
-    variable_name: str,
-    existing_tag: str = "",
-    equipment_type: str = "Inverter",
+    variable_name: str | None,
+    existing_tag: str | None = "",
+    equipment_type: str | None = "Inverter",
     normalize_existing: bool = True,
     use_learned_dataset: bool = True,
     knowledge: DatasetKnowledge | None = None,
     *,
-    unit: str = "",
-    dtype: str = "",
-    fc: str | int = "",
-    action: str = "",
+    unit: str | None = "",
+    dtype: str | None = "",
+    fc: str | int | None = "",
+    action: str | int | None = "",
 ) -> TagAttribution:
     return _sem_infer_sunpm_tag_explained(
         variable_name=variable_name,
@@ -134,17 +134,17 @@ def infer_sunpm_tag_explained(
 
 
 def infer_sunpm_tag(
-    variable_name: str,
-    existing_tag: str = "",
-    equipment_type: str = "Inverter",
+    variable_name: str | None,
+    existing_tag: str | None = "",
+    equipment_type: str | None = "Inverter",
     normalize_existing: bool = True,
     use_learned_dataset: bool = True,
     knowledge: DatasetKnowledge | None = None,
     *,
-    unit: str = "",
-    dtype: str = "",
-    fc: str | int = "",
-    action: str = "",
+    unit: str | None = "",
+    dtype: str | None = "",
+    fc: str | int | None = "",
+    action: str | int | None = "",
 ) -> str:
     return _sem_infer_sunpm_tag(
         variable_name=variable_name,

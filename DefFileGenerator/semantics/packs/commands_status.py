@@ -4,11 +4,15 @@ from __future__ import annotations
 
 import re
 
+from DefFileGenerator.semantics.metrology import classify_unit, normalize_unit_token
 from DefFileGenerator.semantics.tags import TagAttribution
 
 
 def match_command(
-    clean_name: str, low: str, equipment_type: str = "Inverter"
+    clean_name: str,
+    low: str,
+    equipment_type: str = "Inverter",
+    unit: str = "",
 ) -> TagAttribution | None:
     """Match remote control / setpoint command labels into canonical CMD_* tags."""
     if any(
@@ -128,6 +132,8 @@ def match_command(
         or "cmdqpct" in low
         or "cmdangle" in low
     ):
+        unit_tok = normalize_unit_token(unit)
+        unit_cls = classify_unit(unit)
         if (
             "%" in clean_name
             or "percent" in low
@@ -135,6 +141,7 @@ def match_command(
             or "pourcent" in low
             or "porcentaje" in low
             or "percentuale" in low
+            or unit_tok == "%"
         ):
             return TagAttribution(
                 tag="CMD_Q_AC_SET_PERCENT",
@@ -142,7 +149,10 @@ def match_command(
                 evidence=f"Matched reactive power percentage setpoint in '{clean_name}'",
                 source_rule="pack:commands_status:cmd_q_pct",
             )
-        if any(k in low for k in ("kvar", "var", "abs")):
+        if (
+            re.search(r"\b(?:kvar|var|abs|absolute|absolue|absolut|absoluta|assoluta)\b", low)
+            or unit_cls == "reactive_power"
+        ):
             return TagAttribution(
                 tag="CMD_Q_AC_SET_ABS",
                 confidence=0.93,
@@ -172,6 +182,8 @@ def match_command(
             "wirkleistungsbegrenzung",
         )
     ) or re.search(r"\b(?:ac\s+)?active\s+power\s+(?:limitation|setpoint|limit|ratio)\b", low):
+        unit_tok = normalize_unit_token(unit)
+        unit_cls = classify_unit(unit)
         if (
             "%" in clean_name
             or "percent" in low
@@ -180,6 +192,7 @@ def match_command(
             or "pourcent" in low
             or "porcentaje" in low
             or "percentuale" in low
+            or unit_tok == "%"
         ):
             return TagAttribution(
                 tag="CMD_P_AC_SET_PERCENT",
@@ -187,7 +200,10 @@ def match_command(
                 evidence=f"Matched active power percentage limit/setpoint in '{clean_name}'",
                 source_rule="pack:commands_status:cmd_p_pct",
             )
-        if re.search(r"\b(?:kw|mw|w|abs)\b", low):
+        if (
+            re.search(r"\b(?:kw|mw|w|abs|absolute|absolue|absolut|absoluta|assoluta)\b", low)
+            or unit_cls == "active_power"
+        ):
             return TagAttribution(
                 tag="CMD_P_AC_SET_ABS",
                 confidence=0.93,
@@ -402,7 +418,7 @@ def infer_action_code(name: str, fc: str | int = 4, rw_field: str = "") -> str:
     """Determine the WebdynSunPM Action code ('0', '1', '9', or '4')."""
     n_lower = name.lower().strip()
     rw_lower = str(rw_field).lower().strip()
-    fc_str = str(fc).strip()
+    fc_str = "" if isinstance(fc, bool) else str(fc).strip()
 
     if "reserve" in n_lower or "reserved" in n_lower or n_lower in ("res", "res.", "nc"):
         return "0"

@@ -137,7 +137,12 @@ def match_pv_inverter(low: str, equipment_type: str = "Inverter") -> TagAttribut
     # Total DC bus voltage / current / power
     if (
         (
-            "dc" in low
+            bool(
+                re.search(
+                    r"(?:\b[iuvp]_?dc\b|\bdc\b|\bdc(?:bus|voltage|current|power|link|input))",
+                    low,
+                )
+            )
             and not re.search(
                 r"\b(?:dc_?\d+|mppt\s*\d+|string\s*\d+|pv\s*\d+|entree\s+(?:\S+\s+){0,4}dc)\b",
                 low,
@@ -162,13 +167,11 @@ def match_pv_inverter(low: str, equipment_type: str = "Inverter") -> TagAttribut
                 "voltage",
                 "tension",
                 "tensione",
-                "udc",
-                "vdc",
                 "gleichspannung",
                 "spannung",
                 "dianya",
             )
-        ):
+        ) or re.search(r"\b[uv]_?dc\b", low):
             return TagAttribution(
                 tag="U_DC",
                 confidence=0.93,
@@ -182,12 +185,11 @@ def match_pv_inverter(low: str, equipment_type: str = "Inverter") -> TagAttribut
                 "courant",
                 "corriente",
                 "corrente",
-                "idc",
                 "gleichstrom",
                 "strom",
                 "dianliu",
             )
-        ):
+        ) or re.search(r"\bi_?dc\b", low):
             return TagAttribution(
                 tag="I_DC",
                 confidence=0.93,
@@ -201,11 +203,10 @@ def match_pv_inverter(low: str, equipment_type: str = "Inverter") -> TagAttribut
                 "puissance",
                 "potencia",
                 "potenza",
-                "pdc",
                 "leistung",
                 "gonglv",
             )
-        ):
+        ) or re.search(r"\bp_?dc\b", low):
             return TagAttribution(
                 tag="P_DC",
                 confidence=0.93,

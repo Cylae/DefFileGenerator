@@ -13,12 +13,12 @@ _ENERGY_APPARENT_UNITS: frozenset[str] = frozenset({"vah", "mvah_milli", "kvah",
 _POWER_ACTIVE_UNITS: frozenset[str] = frozenset({"w", "mw_milli", "kw", "mw", "gw"})
 _POWER_REACTIVE_UNITS: frozenset[str] = frozenset({"var", "mvar_milli", "kvar", "mvar"})
 _POWER_APPARENT_UNITS: frozenset[str] = frozenset({"va", "mva_milli", "kva", "mva"})
-_VOLTAGE_UNITS: frozenset[str] = frozenset({"v", "mv", "cv", "kv", "mv_mega"})
+_VOLTAGE_UNITS: frozenset[str] = frozenset({"v", "mv", "uv", "cv", "kv", "mv_mega"})
 _CURRENT_UNITS: frozenset[str] = frozenset({"a", "ma", "ca", "ua", "ka"})
 _FREQUENCY_UNITS: frozenset[str] = frozenset({"hz", "mhz_milli", "khz", "mhz_mega"})
 _TEMPERATURE_UNITS: frozenset[str] = frozenset({"degc", "c", "degf", "f", "k"})
 _IRRADIANCE_UNITS: frozenset[str] = frozenset({"w/m2", "kw/m2"})
-_RESISTANCE_UNITS: frozenset[str] = frozenset({"ohm", "mohm_milli", "kohm", "mohm_mega"})
+_RESISTANCE_UNITS: frozenset[str] = frozenset({"ohm", "mohm_milli", "uohm", "kohm", "mohm_mega"})
 _TIME_UNITS: frozenset[str] = frozenset(
     {
         "s",
@@ -49,16 +49,21 @@ _PF_ALLOWED_UNITS: frozenset[str] = frozenset(
         "cos()",
         "cos_phi",
         "cos phi",
+        "cos",
         "pf",
         "%",
         "pct",
         "percent",
         "pu",
         "p.u.",
+        "p.u",
         "1",
         "-",
         "0.01",
         "0.001",
+        "1/100 signed",
+        "4q_fp_pf",
+        "u",
     }
 )
 
@@ -139,17 +144,25 @@ class MetrologyValidationResult:
     suggestion: str = ""
 
 
-def normalize_unit_token(unit: str) -> str:
+def normalize_unit_token(unit: str | None) -> str:
     """Normalize an engineering unit string while preserving milli vs Mega prefix case."""
+    if unit is None:
+        return ""
     clean = unit.strip().lstrip("'").strip()
     if not clean or clean in {"?", "-", "--", "none", "n/a", "na"}:
         return ""
-    # Strip optional leading scale multiplier like '0.1V', '0.01Hz', '0.1℃'
+    # Strip optional leading scale multiplier like '0.1V', '0.01Hz', '0.1℃', '0.1 deg cel'
+    # Guard against '4Q_FP_PF' by requiring decimal/10^n multiplier or whitespace separation.
     m_scaled = re.match(
-        r"^[+-]?(?:\d+(?:\.\d+)?|\.\d+)\s*([A-Za-z%\u00b0\u2103\u2109\u03a9\u03c9].*)$", clean
+        r"^(?:[+-]?(?:0\.\d+|10+)\s*|[+-]?(?:\d+(?:\.\d+)?|\.\d+)\s+)([A-Za-z%\u00b0\u00ba\u00b5\u03bc\u2103\u2109\u03a9\u03c9].*)$",
+        clean,
     )
     if m_scaled:
         clean = m_scaled.group(1).strip()
+    # Strip trailing '/10', '/100', '/1000' scale markers like 'Hz/10' (preserving 'm/s', 'W/m2')
+    m_div_scale = re.match(r"^(.+?)\s*/\s*(?:10|100|1000)$", clean)
+    if m_div_scale:
+        clean = m_div_scale.group(1).strip()
     if clean in ("mW", "mWh", "mV", "mA", "mVA", "mHz", "mvar", "mvarh", "mOhm", "mohm"):
         return {
             "mW": "mw_milli",
@@ -176,16 +189,26 @@ def normalize_unit_token(unit: str) -> str:
             "MOhm": "mohm_mega",
         }[clean]
     low = re.sub(r"\s+", " ", clean.lower())
+    low = re.sub(
+        r"\b(?:degr?|deg)\s*\.?\s*(?:celsius|celcius|cel|c)\b",
+        "degc",
+        low,
+    )
     low = (
         low.replace("\u2103", "degc")
         .replace("\u2109", "degf")
+        .replace("\u00bac", "degc")
+        .replace("\u00ba c", "degc")
+        .replace("\u00baf", "degf")
+        .replace("\u00ba f", "degf")
+        .replace("\u00b5", "u")
+        .replace("\u03bc", "u")
+        .replace("\u00b0c / \u00b0f", "degc")
+        .replace("\u00b0c/\u00b0f", "degc")
         .replace("\u00b0c", "degc")
         .replace("\u00b0 c", "degc")
-        .replace("deg. celsius", "degc")
-        .replace("deg celsius", "degc")
-        .replace("deg.c", "degc")
-        .replace("deg c", "degc")
         .replace("celsius", "degc")
+        .replace("celcius", "degc")
         .replace("\u00b0f", "degf")
         .replace("fahrenheit", "degf")
         .replace("\u03a9", "ohm")
@@ -197,7 +220,7 @@ def normalize_unit_token(unit: str) -> str:
     )
     if low in {"v ac", "v dc", "vac", "vdc", "vrms", "volt", "volts"}:
         return "v"
-    if low in {"a ac", "a dc", "aac", "adc", "arms", "amp", "amps", "ampere", "amperes"}:
+    if low in {"a ac", "a dc", "aac", "adc", "arms", "irms", "amp", "amps", "ampere", "amperes"}:
         return "a"
     if low in {"watt", "watts"}:
         return "w"
@@ -210,7 +233,7 @@ def normalize_unit_token(unit: str) -> str:
     return low
 
 
-def classify_unit(unit: str) -> str:
+def classify_unit(unit: str | None) -> str:
     """Classify a normalized unit string into its physical dimension."""
     tok = normalize_unit_token(unit)
     if not tok:
@@ -252,8 +275,10 @@ def classify_unit(unit: str) -> str:
     return "other"
 
 
-def is_non_numeric_dtype(dtype: str) -> bool:
+def is_non_numeric_dtype(dtype: str | None) -> bool:
     """Return True if *dtype* represents a non-numeric string, byte blob, or network address."""
+    if not dtype:
+        return False
     dt = dtype.strip().upper()
     if not dt:
         return False
@@ -262,8 +287,10 @@ def is_non_numeric_dtype(dtype: str) -> bool:
     return bool(re.fullmatch(r"STR\d+(?:_(?:W|B|WB))?", dt))
 
 
-def is_scalar_physical_tag(tag: str) -> bool:
+def is_scalar_physical_tag(tag: str | None) -> bool:
     """Return True if *tag* denotes a scalar physical telemetry/command quantity (non-text)."""
+    if not tag:
+        return False
     tu = tag.strip().upper()
     if not tu or tu in _TEXT_ALLOWED_TAGS:
         return False
@@ -274,7 +301,9 @@ def is_scalar_physical_tag(tag: str) -> bool:
     return False
 
 
-def _normalize_fc_token(fc: str | int) -> str:
+def _normalize_fc_token(fc: str | int | None) -> str:
+    if fc is None or isinstance(fc, bool):
+        return ""
     raw = str(fc).strip().lower()
     if not raw:
         return ""
@@ -305,35 +334,52 @@ def _normalize_fc_token(fc: str | int) -> str:
 
 
 def validate_tag_metrology(
-    tag: str,
+    tag: str | None,
     *,
-    unit: str = "",
-    dtype: str = "",
-    fc: str | int = "",
-    action: str = "",
-    name: str = "",
+    unit: str | None = "",
+    dtype: str | None = "",
+    fc: str | int | None = "",
+    action: str | int | None = "",
+    name: str | None = "",
 ) -> MetrologyValidationResult:
     """Validate a candidate or assigned SunPM tag against metrological physics invariants."""
-    tag_clean = tag.strip()
+    if isinstance(fc, bool):
+        return MetrologyValidationResult(
+            is_valid=False,
+            code="INCOHERENT_ACTION",
+            field="Info1",
+            message=f"Invalid boolean Modbus function code {fc!r} (expected 1..4).",
+        )
+    if isinstance(action, bool):
+        return MetrologyValidationResult(
+            is_valid=False,
+            code="INCOHERENT_ACTION",
+            field="Action",
+            message=f"Invalid boolean Webdyn Action {action!r} (expected integer code).",
+        )
+
+    tag_clean = tag.strip() if isinstance(tag, str) else ""
     if not tag_clean:
         return MetrologyValidationResult(is_valid=True)
 
     tu = tag_clean.upper()
-    unit_clean = unit.strip()
+    unit_clean = unit.strip() if isinstance(unit, str) else ""
+    dtype_clean = dtype.strip() if isinstance(dtype, str) else ""
+    name_clean = name.strip() if isinstance(name, str) else ""
     unit_tok = normalize_unit_token(unit_clean)
     unit_cls = classify_unit(unit_clean)
     fc_norm = _normalize_fc_token(fc)
-    act_clean = str(action).strip()
+    act_clean = str(action).strip() if action is not None else ""
 
     # 1. Scalar physical tags cannot sit on STRING/STR*/RAW/IP/IPV6/MAC
-    if dtype and is_non_numeric_dtype(dtype) and is_scalar_physical_tag(tag_clean):
+    if dtype_clean and is_non_numeric_dtype(dtype_clean) and is_scalar_physical_tag(tag_clean):
         return MetrologyValidationResult(
             is_valid=False,
             code="INCOHERENT_TYPE",
             field="Info3",
             message=(
                 f"Scalar physical/command tag '{tag_clean}' cannot be assigned to non-numeric "
-                f"data type '{dtype.strip()}'."
+                f"data type '{dtype_clean}'."
             ),
         )
 
@@ -398,8 +444,8 @@ def validate_tag_metrology(
 
     # 3. Power Factor guard against excitation/mode enums & dimensional units
     if tu in {"PF", "PF_1", "PF_2", "PF_3"}:
-        if name:
-            low_name = normalize_multilingual_text(name)
+        if name_clean:
+            low_name = normalize_multilingual_text(name_clean)
             if any(bad in low_name for bad in _PF_INVALID_NAME_TERMS):
                 return MetrologyValidationResult(
                     is_valid=False,
@@ -407,7 +453,7 @@ def validate_tag_metrology(
                     field="Name",
                     message=(
                         f"Power factor tag '{tag_clean}' cannot be assigned to excitation/mode "
-                        f"or setpoint register '{name}'."
+                        f"or setpoint register '{name_clean}'."
                     ),
                 )
         if unit_tok and unit_tok not in _PF_ALLOWED_UNITS:

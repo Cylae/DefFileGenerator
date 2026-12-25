@@ -45,6 +45,25 @@ GOLDEN_BENCHMARK_CASES: tuple[BenchmarkCase, ...] = (
         fc="3",
         action="1",
     ),
+    BenchmarkCase(
+        "Inverter",
+        "Active Power Limitation Absolute",
+        "CMD_P_AC_SET_ABS",
+        unit="W",
+        fc="3",
+        action="1",
+    ),
+    BenchmarkCase(
+        "Inverter",
+        "Active power limit",
+        "CMD_P_AC_SET_ABS",
+        unit="kW",
+        fc="3",
+        action="1",
+    ),
+    BenchmarkCase(
+        "Inverter", "LiquidCooling1 Ambient Temperature", "TEMP_AMB", unit="°C", dtype="I16"
+    ),
     BenchmarkCase("Inverter", "W_SF", "", unit="", dtype="I16"),
     BenchmarkCase(
         "Inverter", "Total Energy", "", unit="kW", dtype="U32"
@@ -67,6 +86,7 @@ GOLDEN_BENCHMARK_CASES: tuple[BenchmarkCase, ...] = (
     BenchmarkCase("Meter", "Tensión fase 3", "U_AC_3", unit="V"),
     BenchmarkCase("Meter", "Phase A Current", "I_AC_1", unit="A"),
     BenchmarkCase("Meter", "Grid Frequency", "FREQ", unit="Hz"),
+    BenchmarkCase("Meter", "Grid Voltage Frequency", "FREQ", unit="Hz"),
     BenchmarkCase("Meter", "Frecuencia de red", "FREQ", unit="Hz"),
     BenchmarkCase("Meter", "Frequenza di rete", "FREQ", unit="Hz"),
     BenchmarkCase("Meter", "电网频率", "FREQ", unit="Hz"),
