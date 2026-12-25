@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import io
 import json
+import socket
 import struct
 import sys
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -789,3 +791,104 @@ def test_cli_text_mode_and_error_paths(
     assert mixed_report.read_errors == 1
     assert "FC=6" in (mixed_report.checks[3].error or "")
     monkeypatch.undo()
+
+
+@pytest.mark.parametrize("truncate_mid_frame", [False, True])
+def test_tcp_peer_disconnect_and_truncated_frame_handled_cleanly(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    truncate_mid_frame: bool,
+) -> None:
+    """Peer immediate close or mid-frame truncation must raise ConnectionAbortedError and never crash CLI/probers."""
+    stop_event = threading.Event()
+    srv_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    srv_sock.bind(("127.0.0.1", 0))
+    srv_sock.listen(16)
+    srv_sock.settimeout(0.1)
+    host, port = srv_sock.getsockname()
+
+    def serve() -> None:
+        while not stop_event.is_set():
+            try:
+                conn, _ = srv_sock.accept()
+            except TimeoutError:
+                continue
+            except OSError:
+                break
+            try:
+                if truncate_mid_frame:
+                    conn.settimeout(0.5)
+                    conn.recv(12)
+                    conn.sendall(b"\x00\x01\x00\x00")
+            except OSError:
+                pass
+            finally:
+                conn.close()
+
+    thread = threading.Thread(target=serve, daemon=True)
+    thread.start()
+    try:
+        with TcpModbusTransport(host, port, timeout=1.0) as tcp:
+            with pytest.raises(ConnectionAbortedError):
+                tcp.read_holding_registers(1, 40000, 2)
+
+        target = TargetIdentity("tcp", f"{host}:{port}", 1)
+        with LiveProber(target=target, timeout=1.0) as prober:
+            suns = prober.probe_sunspec(base_addresses=(40000,), fcs=(3,))
+            assert suns.found is False
+
+            fp = prober.fingerprint_address_convention([AddressProbeSpec(fc=3, address=100)])
+            assert fp.detected_convention == "unknown"
+            assert fp.offset_delta is None
+
+        inv_csv = tmp_path / "disconnect_inv.csv"
+        inv_csv.write_text(
+            "Modbus;Inverter;Lab;DiscInv;;;;;;;\r\n1;3;40001;U16;;STATUS;STATE;1.0;0.0;;4\r\n",
+            encoding="utf-8",
+        )
+        vl_report = verify_live_definition(inv_csv, target=target, timeout=1.0)
+        assert vl_report.passed is False
+        assert vl_report.read_errors == 1
+
+        with pytest.raises(SystemExit) as probe_exit:
+            cli_main(["probe", "--sunspec", "--host", host, "--port", str(port), "--json"])
+        assert probe_exit.value.code == 1
+        probe_payload = json.loads(capsys.readouterr().out)
+        assert probe_payload["sunspec"]["found"] is False
+
+        with pytest.raises(SystemExit) as vl_exit:
+            cli_main(["verify-live", str(inv_csv), "--host", host, "--port", str(port), "--json"])
+        assert vl_exit.value.code == 1
+        vl_payload = json.loads(capsys.readouterr().out)
+        assert vl_payload["passed"] is False
+    finally:
+        stop_event.set()
+        srv_sock.close()
+        thread.join(timeout=2.0)
+
+
+def test_bool_vs_int_and_timeout_validation_regressions() -> None:
+    """Reject bool stopbits/FCs and non-finite/non-positive timeouts unconditionally."""
+    with pytest.raises(ValueError, match="stopbits"):
+        RtuModbusTransport("COM9", stopbits=True)  # type: ignore[arg-type]
+
+    spy = SpyModbusTransport()
+    target = TargetIdentity("tcp", "127.0.0.1:502", 1)
+
+    for bad_timeout in (0.0, -1.0, float("nan"), float("inf"), True):
+        with pytest.raises(ValueError, match="timeout"):
+            LiveProber(target=target, transport=spy, timeout=bad_timeout)  # type: ignore[arg-type]
+
+    prober = LiveProber(target=target, transport=spy, timeout=1.5)
+    with pytest.raises(ValueError, match="function code"):
+        prober.read_fc(True, 0, 1)  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="function code"):
+        prober.execute_fc(True, 0, 1)  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="function code"):
+        prober.fingerprint_endianness(True, 0)  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="function code"):
+        prober.probe_sunspec(fcs=(True,))  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="base_address"):
+        prober.probe_sunspec(base_addresses=(True,))  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="function code"):
+        prober.fingerprint_address_convention([{"fc": True, "address": 100}])

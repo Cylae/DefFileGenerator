@@ -107,6 +107,7 @@ def verify_live_command(args: argparse.Namespace) -> None:
         sys.exit(1)
     except (
         OSError,
+        EOFError,
         TimeoutError,
         ValueError,
         ModbusProtocolError,
@@ -208,7 +209,7 @@ def probe_command(args: argparse.Namespace) -> None:
                             )
                     except (OptionalDependencyError, ReadOnlySafetyError):
                         raise
-                    except (ModbusProtocolError, RuntimeError, OSError, TimeoutError):
+                    except (ModbusProtocolError, RuntimeError, OSError, TimeoutError, EOFError):
                         endian_fp = None
             finally:
                 transport.close()
@@ -225,6 +226,7 @@ def probe_command(args: argparse.Namespace) -> None:
         sys.exit(1)
     except (
         OSError,
+        EOFError,
         TimeoutError,
         ValueError,
         ModbusProtocolError,

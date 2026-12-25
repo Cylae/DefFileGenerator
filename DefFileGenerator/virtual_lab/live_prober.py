@@ -182,6 +182,21 @@ def _validate_int_bounds(value: int, name: str, min_val: int, max_val: int) -> i
     return value
 
 
+def _validate_timeout(timeout: float) -> float:
+    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)):
+        raise ValueError(f"timeout must be numeric, got {timeout!r}")
+    val = float(timeout)
+    if not math.isfinite(val) or val <= 0:
+        raise ValueError(f"timeout must be positive and finite, got {timeout!r}")
+    return val
+
+
+def _validate_fc_int(fc: int) -> int:
+    if isinstance(fc, bool) or not isinstance(fc, int):
+        raise ValueError(f"Modbus function code must be an integer, got {fc!r}")
+    return fc
+
+
 def _validate_read_span(address: int, count: int) -> tuple[int, int]:
     addr = _validate_int_bounds(address, "address", 0, 65535)
     cnt = _validate_int_bounds(count, "count", 1, _MAX_TOTAL_COUNT)
@@ -200,7 +215,7 @@ def _recv_exact_socket(sock: socket.socket, size: int) -> bytes:
     while remaining > 0:
         chunk = sock.recv(remaining)
         if not chunk:
-            raise EOFError("Unexpected EOF while reading Modbus TCP frame")
+            raise ConnectionAbortedError("Unexpected EOF while reading Modbus TCP frame")
         chunks.append(chunk)
         remaining -= len(chunk)
     return b"".join(chunks)
@@ -226,11 +241,7 @@ class TcpModbusTransport:
             raise ValueError("host must be a non-empty string")
         self.host = host.strip()
         self.port = _validate_int_bounds(port, "port", 1, 65535)
-        if isinstance(timeout, bool) or not isinstance(timeout, (int, float)):
-            raise ValueError(f"timeout must be numeric, got {timeout!r}")
-        if not math.isfinite(float(timeout)) or float(timeout) <= 0:
-            raise ValueError(f"timeout must be positive and finite, got {timeout!r}")
-        self.timeout = float(timeout)
+        self.timeout = _validate_timeout(timeout)
         self._sock: socket.socket | None = None
         self._trans_id = 1
         self._lock = threading.Lock()
@@ -390,15 +401,11 @@ class RtuModbusTransport:
         if norm_parity not in {"N", "E", "O", "M", "S"}:
             raise ValueError(f"Invalid RTU parity {parity!r}; expected N/E/O/M/S")
         self.parity = norm_parity
-        if stopbits not in {1, 1.5, 2}:
+        if isinstance(stopbits, bool) or stopbits not in {1, 1.5, 2}:
             raise ValueError(f"Invalid RTU stopbits {stopbits!r}; expected 1, 1.5, or 2")
         self.stopbits = stopbits
         self.bytesize = _validate_int_bounds(bytesize, "bytesize", 7, 8)
-        if isinstance(timeout, bool) or not isinstance(timeout, (int, float)):
-            raise ValueError(f"timeout must be numeric, got {timeout!r}")
-        if not math.isfinite(float(timeout)) or float(timeout) <= 0:
-            raise ValueError(f"timeout must be positive and finite, got {timeout!r}")
-        self.timeout = float(timeout)
+        self.timeout = _validate_timeout(timeout)
         self._serial_factory = serial_factory
         self._serial: Any = None
         self._lock = threading.Lock()
@@ -824,14 +831,17 @@ class LiveProber:
     ) -> None:
         if not isinstance(target, TargetIdentity):
             raise TypeError(f"target must be TargetIdentity, got {type(target).__name__}")
+        validated_timeout = _validate_timeout(timeout)
         self._target = target
         self._allow_writes = bool(allow_writes)
-        self._timeout = float(timeout)
+        self._timeout = validated_timeout
         self._max_cache_entries = _validate_int_bounds(
             max_cache_entries, "max_cache_entries", 1, 100_000
         )
         if transport is None:
-            self._transport: ModbusTransport = _build_transport_for_target(target, timeout=timeout)
+            self._transport: ModbusTransport = _build_transport_for_target(
+                target, timeout=validated_timeout
+            )
             self._owns_transport = True
         else:
             self._transport = transport
@@ -1034,25 +1044,26 @@ class LiveProber:
     ) -> list[int]:
         """Dispatch a strictly read-only Modbus function code (FC01..FC04)."""
         self._assert_target_matches(target)
-        if fc in _WRITE_FCS:
+        fc_int = _validate_fc_int(fc)
+        if fc_int in _WRITE_FCS:
             raise ReadOnlySafetyError(
-                f"Write function code FC{fc:02d} blocked by read-only guard.",
+                f"Write function code FC{fc_int:02d} blocked by read-only guard.",
                 code="E_LIVE_READ_ONLY_VIOLATION",
             )
-        if fc == 1:
+        if fc_int == 1:
             return [
                 int(b) for b in self.read_coils(address, count, use_cache=use_cache, target=target)
             ]
-        if fc == 2:
+        if fc_int == 2:
             return [
                 int(b)
                 for b in self.read_discrete_inputs(
                     address, count, use_cache=use_cache, target=target
                 )
             ]
-        if fc == 3:
+        if fc_int == 3:
             return self.read_holding_registers(address, count, use_cache=use_cache, target=target)
-        if fc == 4:
+        if fc_int == 4:
             return self.read_input_registers(address, count, use_cache=use_cache, target=target)
         raise ValueError(f"Unsupported Modbus read function code: {fc!r}")
 
@@ -1123,17 +1134,18 @@ class LiveProber:
         target: TargetIdentity | None = None,
     ) -> Any:
         """Execute a Modbus FC, enforcing the read-only guard on all write FCs."""
-        if fc in _WRITE_FCS:
-            self._assert_write_allowed(target=target, fc=fc)
-            if fc == 5:
+        fc_int = _validate_fc_int(fc)
+        if fc_int in _WRITE_FCS:
+            self._assert_write_allowed(target=target, fc=fc_int)
+            if fc_int == 5:
                 return self.write_coil(address, bool(count_or_value), target=target)
-            if fc == 6:
+            if fc_int == 6:
                 return self.write_register(address, int(count_or_value), target=target)
-            if fc == 15:
+            if fc_int == 15:
                 return self.write_coils(address, list(count_or_value), target=target)
-            if fc == 16:
+            if fc_int == 16:
                 return self.write_registers(address, list(count_or_value), target=target)
-        return self.read_fc(fc, address, int(count_or_value), target=target)
+        return self.read_fc(fc_int, address, int(count_or_value), target=target)
 
     def fingerprint_address_convention(
         self,
@@ -1150,8 +1162,8 @@ class LiveProber:
             elif isinstance(item, Mapping):
                 specs.append(
                     AddressProbeSpec(
-                        fc=int(item["fc"]),
-                        address=int(item["address"]),
+                        fc=_validate_fc_int(item["fc"]),
+                        address=_validate_int_bounds(item["address"], "address", 0, 65535),
                         dtype=str(item.get("dtype", "U16")),
                         expected_value=item.get("expected_value"),
                         expected_range=item.get("expected_range"),
@@ -1171,31 +1183,32 @@ class LiveProber:
             total_points = 0.0
             delta_notes: list[str] = []
             for spec in specs:
+                spec_fc = _validate_fc_int(spec.fc)
                 probe_addr = spec.address + delta
                 if not (0 <= probe_addr <= 65535):
-                    delta_notes.append(f"fc{spec.fc}@{probe_addr}:out_of_bounds")
+                    delta_notes.append(f"fc{spec_fc}@{probe_addr}:out_of_bounds")
                     continue
-                if spec.fc in {1, 2}:
+                if spec_fc in {1, 2}:
                     word_count = 1
-                elif spec.fc in {3, 4}:
+                elif spec_fc in {3, 4}:
                     word_count = _word_count_for_probe_type(spec.dtype)
                 else:
                     raise ReadOnlySafetyError(
-                        f"Probe FC{spec.fc:02d} violates read-only constraint.",
+                        f"Probe FC{spec_fc:02d} violates read-only constraint.",
                         code="E_LIVE_READ_ONLY_VIOLATION",
                     )
                 if probe_addr + word_count > 65536:
-                    delta_notes.append(f"fc{spec.fc}@{probe_addr}:span_overflow")
+                    delta_notes.append(f"fc{spec_fc}@{probe_addr}:span_overflow")
                     continue
                 try:
-                    raw = self.read_fc(spec.fc, probe_addr, word_count)
+                    raw = self.read_fc(spec_fc, probe_addr, word_count)
                 except (OptionalDependencyError, ReadOnlySafetyError):
                     raise
-                except (ModbusProtocolError, RuntimeError, OSError, TimeoutError) as exc:
-                    delta_notes.append(f"fc{spec.fc}@{probe_addr}:err({exc})")
+                except (ModbusProtocolError, RuntimeError, OSError, TimeoutError, EOFError) as exc:
+                    delta_notes.append(f"fc{spec_fc}@{probe_addr}:err({exc})")
                     continue
 
-                if spec.fc in {1, 2}:
+                if spec_fc in {1, 2}:
                     decoded = float(raw[0])
                 else:
                     decoded = decode_registers(raw, spec.dtype)
@@ -1270,12 +1283,13 @@ class LiveProber:
         tolerance: float = 1e-3,
     ) -> EndiannessFingerprintResult:
         """Read 2 or 4 words and evaluate ABCD/CDAB/BADC/DCBA byte orders."""
-        if fc in _WRITE_FCS:
+        fc_int = _validate_fc_int(fc)
+        if fc_int in _WRITE_FCS:
             raise ReadOnlySafetyError(
-                f"Endianness fingerprint FC{fc:02d} blocked by read-only guard.",
+                f"Endianness fingerprint FC{fc_int:02d} blocked by read-only guard.",
                 code="E_LIVE_READ_ONLY_VIOLATION",
             )
-        if fc not in {3, 4}:
+        if fc_int not in {3, 4}:
             raise ValueError(f"Endianness fingerprinting requires FC 3 or 4, got {fc}")
 
         if dtype is None:
@@ -1378,15 +1392,20 @@ class LiveProber:
         """Scan SunSpec base addresses for 0x53756E53 and walk (ModelID, Length) models."""
         max_m = _validate_int_bounds(max_models, "max_models", 1, _MAX_SUNSPEC_MODELS)
         for fc in fcs:
-            if fc in _WRITE_FCS:
+            fc_int = _validate_fc_int(fc)
+            if fc_int in _WRITE_FCS:
                 raise ReadOnlySafetyError(
-                    f"SunSpec scan FC{fc:02d} blocked by read-only guard.",
+                    f"SunSpec scan FC{fc_int:02d} blocked by read-only guard.",
                     code="E_LIVE_READ_ONLY_VIOLATION",
                 )
-            if fc not in {3, 4}:
+            if fc_int not in {3, 4}:
                 raise ValueError(f"SunSpec scan only supports FC 3 or 4, got {fc}")
 
-        scanned = [int(b) for b in base_addresses]
+        scanned: list[int] = []
+        for b in base_addresses:
+            if isinstance(b, bool) or not isinstance(b, int):
+                raise ValueError(f"SunSpec base_address must be an integer, got {b!r}")
+            scanned.append(b)
         evidence: list[str] = []
 
         for base_addr in scanned:
@@ -1398,7 +1417,7 @@ class LiveProber:
                     header_words = self.read_fc(fc, base_addr, 2)
                 except (OptionalDependencyError, ReadOnlySafetyError):
                     raise
-                except (ModbusProtocolError, RuntimeError, OSError, TimeoutError) as exc:
+                except (ModbusProtocolError, RuntimeError, OSError, TimeoutError, EOFError) as exc:
                     evidence.append(f"fc{fc}@{base_addr}: read failed ({exc})")
                     continue
                 magic = ((header_words[0] & 0xFFFF) << 16) | (header_words[1] & 0xFFFF)
@@ -1422,7 +1441,13 @@ class LiveProber:
                         hdr = self.read_fc(fc, cursor, 2)
                     except (OptionalDependencyError, ReadOnlySafetyError):
                         raise
-                    except (ModbusProtocolError, RuntimeError, OSError, TimeoutError) as exc:
+                    except (
+                        ModbusProtocolError,
+                        RuntimeError,
+                        OSError,
+                        TimeoutError,
+                        EOFError,
+                    ) as exc:
                         truncated = True
                         evidence.append(f"cursor={cursor}: header read failed ({exc})")
                         break
@@ -1519,6 +1544,7 @@ def verify_live_definition(
 ) -> LiveVerifyReport:
     """Verify a WebdynSunPM CSV against a live Modbus target strictly in read-only mode."""
     max_regs = _validate_int_bounds(max_registers, "max_registers", 1, _MAX_TOTAL_COUNT)
+    validated_timeout = _validate_timeout(timeout)
     path_obj = Path(csv_path)
     if not path_obj.is_file():
         raise FileNotFoundError(f"Definition file not found: {csv_path}")
@@ -1532,7 +1558,7 @@ def verify_live_definition(
             target=target,
             transport=transport,
             allow_writes=False,
-            timeout=timeout,
+            timeout=validated_timeout,
         )
         owns_prober = True
     elif target is not None and target != active_prober.target:
@@ -1634,7 +1660,14 @@ def verify_live_definition(
                 raw = active_prober.read_fc(fc, start_addr, word_count)
             except (OptionalDependencyError, ReadOnlySafetyError):
                 raise
-            except (ModbusProtocolError, RuntimeError, OSError, TimeoutError, ValueError) as exc:
+            except (
+                ModbusProtocolError,
+                RuntimeError,
+                OSError,
+                TimeoutError,
+                ValueError,
+                EOFError,
+            ) as exc:
                 read_errors += 1
                 checks.append(
                     LiveRegisterCheck(
