@@ -793,13 +793,13 @@ def test_cli_text_mode_and_error_paths(
     monkeypatch.undo()
 
 
-@pytest.mark.parametrize("truncate_mid_frame", [False, True])
+@pytest.mark.parametrize("mode", ["fin_eof", "truncate_mid_frame", "rst_immediate"])
 def test_tcp_peer_disconnect_and_truncated_frame_handled_cleanly(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
-    truncate_mid_frame: bool,
+    mode: str,
 ) -> None:
-    """Peer immediate close or mid-frame truncation must raise ConnectionAbortedError and never crash CLI/probers."""
+    """Peer FIN/RST close or mid-frame truncation must raise ConnectionError and never crash CLI/probers."""
     stop_event = threading.Event()
     srv_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     srv_sock.bind(("127.0.0.1", 0))
@@ -816,9 +816,10 @@ def test_tcp_peer_disconnect_and_truncated_frame_handled_cleanly(
             except OSError:
                 break
             try:
-                if truncate_mid_frame:
+                if mode in {"fin_eof", "truncate_mid_frame"}:
                     conn.settimeout(0.5)
                     conn.recv(12)
+                if mode == "truncate_mid_frame":
                     conn.sendall(b"\x00\x01\x00\x00")
             except OSError:
                 pass
@@ -828,8 +829,11 @@ def test_tcp_peer_disconnect_and_truncated_frame_handled_cleanly(
     thread = threading.Thread(target=serve, daemon=True)
     thread.start()
     try:
+        expected_exc: type[ConnectionError] = (
+            ConnectionError if mode == "rst_immediate" else ConnectionAbortedError
+        )
         with TcpModbusTransport(host, port, timeout=1.0) as tcp:
-            with pytest.raises(ConnectionAbortedError):
+            with pytest.raises(expected_exc):
                 tcp.read_holding_registers(1, 40000, 2)
 
         target = TargetIdentity("tcp", f"{host}:{port}", 1)
