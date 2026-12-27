@@ -181,6 +181,122 @@ class TestReportGenerator(unittest.TestCase):
         self.assertIn("RAPPORT TECHNIQUE DE DÉFINITION", rep_text)
         self.assertIn("TestBrand", rep_text)
 
+    def test_report_on_empty_directory(self) -> None:
+        """Verify report generator handles empty directory gracefully."""
+        empty_dir = self.test_dir / "empty_dir"
+        empty_dir.mkdir()
+
+        stats = analyze_definitions_directory(empty_dir)
+        self.assertEqual(stats.total_files, 0)
+        self.assertEqual(stats.total_registers, 0)
+        self.assertEqual(stats.valid_files, 0)
+
+        report_md = empty_dir / "EMPTY_REPORT.md"
+        content = generate_directory_technical_report(empty_dir, output_report_path=report_md)
+        self.assertTrue(report_md.is_file())
+        self.assertIn("0 fichiers", content)
+
+    def test_report_on_corrupt_csv(self) -> None:
+        """Verify report generator does not crash on corrupt or empty CSV files."""
+        corrupt_csv = self.test_dir / "INV_Corrupt_File.csv"
+        with open(corrupt_csv, "w", encoding="utf-8") as f:
+            f.write("Broken;Header;Only\n")
+
+        stats = analyze_definition_file(corrupt_csv)
+        self.assertEqual(stats.register_count, 0)
+        self.assertFalse(stats.is_valid)
+
+    def test_report_json_export_reimport_symmetry(self) -> None:
+        """Verify JSON export produces valid JSON that matches dataclass fields."""
+        sub_dir = self.test_dir / "sym"
+        sub_dir.mkdir()
+        for i in range(3):
+            p = sub_dir / f"INV_Brand{i}_Model{i}.csv"
+            with open(p, "w", encoding="utf-8-sig", newline="") as f:
+                f.write(f"modbusRTU;Inverter;Brand{i};Model{i};;;;;;;\n")
+                f.write("1;3;40001;U16;;Active Power;P_AC;1.0;0.0;W;4\n")
+                f.write("2;3;40002;U16;;Grid Frequency;FREQ;0.01;0.0;Hz;4\n")
+
+        stats = analyze_definitions_directory(sub_dir)
+        json_file = sub_dir / "metrics.json"
+        export_report_json(stats, json_file)
+
+        with open(json_file, encoding="utf-8") as f:
+            data = json.load(f)
+
+        self.assertEqual(data["total_files"], 3)
+        self.assertEqual(data["total_registers"], 6)
+        self.assertEqual(data["total_tags"], 6)
+        self.assertEqual(data["tag_density"], 100.0)
+        self.assertIn("category_counts", data)
+        self.assertIn("manufacturer_counts", data)
+        self.assertIn("tag_distribution", data)
+        self.assertEqual(data["tag_distribution"].get("P_AC"), 3)
+        self.assertEqual(data["tag_distribution"].get("FREQ"), 3)
+
+    def test_concurrent_report_generation(self) -> None:
+        """Verify thread safety when multiple threads generate reports concurrently."""
+        import threading
+
+        sub_dir = self.test_dir / "conc"
+        sub_dir.mkdir()
+        csv_path = sub_dir / "INV_ThreadTest_Model.csv"
+        with open(csv_path, "w", encoding="utf-8-sig", newline="") as f:
+            f.write("modbusRTU;Inverter;ThreadTest;Model;;;;;;;\n")
+            f.write("1;3;40001;U16;;Active Power;P_AC;1.0;0.0;W;4\n")
+            f.write("2;3;40002;U16;;Voltage;U_AC_1;0.1;0.0;V;4\n")
+
+        errors: list[Exception] = []
+
+        def worker(tid: int) -> None:
+            try:
+                rep_path = sub_dir / f"report_{tid}.md"
+                generate_directory_technical_report(sub_dir, output_report_path=rep_path)
+            except Exception as e:
+                errors.append(e)
+
+        threads = [threading.Thread(target=worker, args=(i,)) for i in range(10)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+
+        self.assertEqual(len(errors), 0, f"Thread safety errors: {errors}")
+        for i in range(10):
+            self.assertTrue((sub_dir / f"report_{i}.md").is_file())
+
+    def test_report_generator_edge_actions_and_invalid_file(self) -> None:
+        """Verify action=9, other actions, short rows, and invalid definitions in reports."""
+        sub_dir = self.test_dir / "edge_actions"
+        sub_dir.mkdir()
+        csv_file = sub_dir / "custom_actions.csv"
+        csv_file.write_text(
+            "modbusRTU;Sensor;Kipp;CMP11;;;;;;;\n"
+            "1;3;10;U16;;Alarm;ALARM_STATUS;1;0;;9\n"
+            "1;3;20;U16;;Custom;TEMP_MOD;1;0;;5\n"
+            "short;row\n"
+            "1;3;INVALID_ADDR;U16;;Broken;U_AC_1;1;0;;4\n",
+            encoding="utf-8",
+        )
+
+        stats = analyze_definition_file(csv_file)
+        self.assertEqual(stats.action_9_count, 1)
+        self.assertEqual(stats.other_action_count, 1)
+        self.assertFalse(stats.is_valid)
+
+        dir_stats = analyze_definitions_directory(sub_dir)
+        self.assertGreaterEqual(dir_stats.invalid_files, 1)
+        self.assertIn("Other Actions", dir_stats.action_counts)
+
+        rep_file = sub_dir / "dir_tech.md"
+        out_content = generate_directory_technical_report(sub_dir, output_report_path=rep_file)
+        self.assertTrue(rep_file.is_file())
+        self.assertGreater(len(out_content), 100)
+
+        json_path = sub_dir / "metrics_test.json"
+        export_report_json(dir_stats, json_path)
+        self.assertTrue(json_path.is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

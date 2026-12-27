@@ -314,3 +314,7 @@ def test_virtual_modbus_64bit_reassembly_and_u8_i8_byte_selection():
     assert decode_registers([0xFE05], "U8", bit_offset=1) == 0x05
     assert decode_registers([0xFE05], "I8", bit_offset=0) == -2
     assert decode_registers([0xFE05], "I8", bit_offset=1) == 5
+
+    # BITS single-bit mask must mask higher bits (e.g. 0x0007 with bit_width=1 -> 1.0, not 3.0)
+    assert decode_registers([0x0007], "BITS", bit_offset=0, bit_width=1) == 1.0
+    assert decode_registers([0x0007], "BITS", bit_offset=1, bit_width=2) == 3.0

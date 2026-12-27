@@ -236,6 +236,13 @@ def test_rtu_crc16_framing_and_missing_pyserial(monkeypatch: pytest.MonkeyPatch)
     assert framed[-2:] == bytes([0xC4, 0x0B])
     assert verify_crc16(framed) is True
     assert verify_crc16(bytes([framed[0] ^ 0xFF, *framed[1:]])) is False
+    # Odd CRC (bit 0 == 1) and minimal 4-byte RTU frame boundary
+    odd_pdu = bytes([0x01, 0x04])
+    odd_crc = crc16_modbus(odd_pdu)
+    assert odd_crc == 0xE301
+    assert (odd_crc & 1) == 1
+    assert verify_crc16(append_crc16(odd_pdu)) is True
+    assert verify_crc16(b"\x01\x04\x00") is False
 
     # Missing pyserial raises OptionalDependencyError cleanly.
     monkeypatch.setitem(sys.modules, "serial", None)

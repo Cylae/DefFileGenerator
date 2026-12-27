@@ -182,6 +182,43 @@ class TestAdversarialSecurity(unittest.TestCase):
         with self.assertRaises(ExtractionError):
             _check_excel_archive(buf.getvalue())
 
+    def test_is_delimited_text_first_line_only_and_excel_archive_exact_boundaries(self):
+        import io
+        import zipfile
+        from pathlib import Path
+
+        from DefFileGenerator.extractors.security import (
+            MAX_EXCEL_ARCHIVE_MEMBERS,
+            _check_excel_archive,
+            is_delimited_text,
+        )
+
+        txt_path = Path(self.temp_dir.name) / "notes.txt"
+        txt_path.write_bytes(b"Release notes header\ncolumn1,column2,column3\n")
+        self.assertFalse(is_delimited_text(txt_path))
+
+        delim_path = Path(self.temp_dir.name) / "table.txt"
+        delim_path.write_bytes(b"Name;Address;Type\nPower;100;U16\n")
+        self.assertTrue(is_delimited_text(delim_path))
+
+        payload = b"<workbook/>"
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("xl/workbook.xml", payload)
+        # Exact archive and member byte limits must pass (> not >=)
+        _check_excel_archive(
+            buf.getvalue(),
+            max_archive_bytes=len(payload),
+            max_member_bytes=len(payload),
+        )
+
+        # Exact member count limit MAX_EXCEL_ARCHIVE_MEMBERS must pass (> not >=)
+        buf_many = io.BytesIO()
+        with zipfile.ZipFile(buf_many, "w", compression=zipfile.ZIP_STORED) as zf:
+            for i in range(MAX_EXCEL_ARCHIVE_MEMBERS):
+                zf.writestr(f"m_{i}.txt", b"x")
+        _check_excel_archive(buf_many.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

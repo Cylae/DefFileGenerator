@@ -142,3 +142,76 @@ def test_production_webdyn_validation(generator: Generator, file_path: Path):
     """Verify that every file in production/ passes detailed Webdyn validation."""
     rep = generator.validate_csv_detailed(str(file_path), strict=True, strict_overlap=False)
     assert rep.is_valid, f"{file_path.name} validation failed: {rep.issues}"
+
+
+def test_mass_validation_of_tagged_definitions(generator: Generator) -> None:
+    """Mass validation across 120 sample files in production/."""
+    tagged_files = get_production_files()
+    if not tagged_files:
+        pytest.skip("production directory not found or empty.")
+
+    for f_path in tagged_files[:120]:
+        report = generator.validate_csv_detailed(str(f_path), strict=False, strict_overlap=False)
+        assert report.is_valid, (
+            f"Definition {f_path.name} failed validation with errors: {report.issues[:3]}"
+        )
+        assert report.register_count >= 1, f"Definition {f_path.name} has no registers"
+
+
+def test_tagged_definitions_tag_uniqueness() -> None:
+    """Verify that sampled production definition files contain no duplicate canonical SunPM tags."""
+    from DefFileGenerator.knowledge_miner import is_canonical_sunpm_tag
+
+    tagged_files = get_production_files()
+    if not tagged_files:
+        pytest.skip("production directory not found or empty.")
+
+    for f_path in tagged_files[::10]:
+        seen_tags: set[str] = set()
+        with open(f_path, encoding="utf-8-sig", errors="ignore") as f:
+            reader = csv.reader(f, delimiter=";")
+            next(reader, None)
+            for line_num, row in enumerate(reader, start=2):
+                if row and len(row) > 6:
+                    tag = row[6].strip()
+                    if tag and is_canonical_sunpm_tag(tag):
+                        assert tag not in seen_tags, (
+                            f"Duplicate canonical tag '{tag}' at line {line_num} in {f_path.name}"
+                        )
+                        seen_tags.add(tag)
+
+
+_KNOWN_LEGACY_CMD_ACTION4_DIVERGENCES: frozenset[tuple[str, int, str]] = frozenset()
+
+
+def test_tagged_definitions_action_codes() -> None:
+    """Verify command tags (CMD_*) across the full production catalog allow only write actions."""
+    tagged_files = get_production_files()
+    if not tagged_files:
+        pytest.skip("production directory not found or empty.")
+
+    observed_divergences: set[tuple[str, int, str]] = set()
+    for f_path in tagged_files:
+        with open(f_path, encoding="utf-8-sig", errors="ignore") as f:
+            reader = csv.reader(f, delimiter=";")
+            next(reader, None)
+            for line_num, row in enumerate(reader, start=2):
+                if row and len(row) > 10:
+                    tag = row[6].strip()
+                    action = row[10].strip()
+                    if tag.startswith("CMD_") and action.upper() not in (
+                        "0",
+                        "1",
+                        "RW",
+                        "R/W",
+                        "W",
+                    ):
+                        observed_divergences.add((f_path.name, line_num, tag))
+
+    unexpected = observed_divergences - _KNOWN_LEGACY_CMD_ACTION4_DIVERGENCES
+    assert unexpected == set(), (
+        f"Unexpected non-write Action code on CMD_* tag(s): {sorted(unexpected)}"
+    )
+    assert observed_divergences == _KNOWN_LEGACY_CMD_ACTION4_DIVERGENCES, (
+        "Known CMD_* Action=4 catalog divergence set drifted; update ledger if remediated."
+    )

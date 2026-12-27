@@ -435,5 +435,83 @@ class TestMarsRequestedDefinitions(unittest.TestCase):
             self.assertEqual(ac_by_addr[addr][9], "%")
 
 
+class TestMarsGeneratorUnits(unittest.TestCase):
+    def test_normalize_unit_branches(self) -> None:
+        from DefFileGenerator.vendors.mars import normalize_unit
+
+        self.assertEqual(normalize_unit(None), ("", 1.0))
+        self.assertEqual(normalize_unit("-"), ("", 1.0))
+        self.assertEqual(normalize_unit("/"), ("", 1.0))
+        self.assertEqual(normalize_unit("0.01Hz"), ("Hz", 0.01))
+        self.assertEqual(normalize_unit("°C"), ("°C", 1.0))
+        self.assertEqual(normalize_unit("degC"), ("°C", 1.0))
+        self.assertEqual(normalize_unit("ohm"), ("Ω", 1.0))
+        self.assertEqual(normalize_unit("kvar"), ("kvar", 1.0))
+        self.assertEqual(normalize_unit("var"), ("Var", 1.0))
+        self.assertEqual(normalize_unit("kW"), ("kW", 1.0))
+
+    def test_normalize_type_branches(self) -> None:
+        from DefFileGenerator.vendors.mars import normalize_type
+
+        self.assertEqual(normalize_type(None), "U16")
+        self.assertEqual(normalize_type(""), "U16")
+        self.assertEqual(normalize_type("Float32"), "F32")
+        self.assertEqual(normalize_type("u32"), "U32")
+        self.assertEqual(normalize_type("i32"), "I32")
+        self.assertEqual(normalize_type("int32"), "I32")
+        self.assertEqual(normalize_type("i16"), "I16")
+        self.assertEqual(normalize_type("int16"), "I16")
+        self.assertEqual(normalize_type("uint16"), "U16")
+        self.assertEqual(normalize_type("unknown_custom_type"), "U16")
+
+    def test_determine_action_branches(self) -> None:
+        from DefFileGenerator.vendors.mars import determine_action
+
+        self.assertEqual(determine_action("Reserve Point", "4", is_reserve=True), "0")
+        self.assertEqual(determine_action("Active Power Mode Set", "3", is_reserve=False), "1")
+        self.assertEqual(determine_action("System Alarm Fault", "4", is_reserve=False), "9")
+        self.assertEqual(
+            determine_action("Normal Register", "4", is_reserve=False, default_action="4"), "4"
+        )
+
+    def test_write_definition_file_and_validation(self) -> None:
+        from DefFileGenerator.vendors.mars import write_definition_file
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_file = Path(tmpdir) / "test_def.csv"
+            registers = [
+                {
+                    "Info1": "4",
+                    "Info2": "0",
+                    "Info3": "U16",
+                    "Name": "Status Register",
+                    "Tag": "",
+                    "CoefA": 1.0,
+                    "CoefB": 0.0,
+                    "Unit": "",
+                    "Action": "9",
+                }
+            ]
+            valid, report = write_definition_file(
+                out_file, "modbusTCP", "Inverter", "TestMfg", "TestModel", registers
+            )
+            self.assertTrue(valid)
+            self.assertTrue(out_file.exists())
+            self.assertTrue(report.is_valid)
+
+
+def test_generate_mars_definitions_missing_file_cli(capsys) -> None:
+    """Verify Mars CLI prints error and exits code 1 if source file does not exist."""
+    import pytest
+
+    from DefFileGenerator.vendors import mars as mars_cli
+
+    with pytest.raises(SystemExit) as cm:
+        mars_cli.main(["non_existent_io_list.xlsx"])
+    assert cm.value.code == 1
+    captured = capsys.readouterr()
+    assert "Source workbook not found" in captured.err
+
+
 if __name__ == "__main__":
     unittest.main()

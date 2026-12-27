@@ -342,5 +342,37 @@ class TestDocToWebdyn(unittest.TestCase):
             self.assertTrue(os.path.exists("test_mfg_test_model_definition.csv"))
 
 
+def test_doc_to_webdyn_page_range_parsing(tmp_path):
+    """Verify that doc_to_webdyn supports page ranges like '1-3, 5'."""
+    import pytest
+
+    import doc_to_webdyn
+
+    pdf_file = tmp_path / "dummy.pdf"
+    pdf_file.write_bytes(b"%PDF-1.4 dummy")
+
+    output_csv = tmp_path / "output.csv"
+    test_args = [
+        "doc_to_webdyn.py",
+        str(pdf_file),
+        "-o",
+        str(output_csv),
+        "--manufacturer",
+        "TestMfg",
+        "--model",
+        "TestModel",
+        "--pages",
+        "1-3, 5",
+    ]
+
+    with patch.object(sys, "argv", test_args):
+        with patch("logging.error") as mock_err:
+            with pytest.raises(SystemExit) as cm:
+                doc_to_webdyn.main()
+            assert cm.value.code == 1
+            error_msgs = [call.args[0] for call in mock_err.call_args_list if call.args]
+            assert not any("Invalid format for --pages" in msg for msg in error_msgs)
+
+
 if __name__ == "__main__":
     unittest.main()

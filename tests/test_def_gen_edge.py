@@ -440,6 +440,578 @@ class TestPeekGenerator(unittest.TestCase):
         self.assertTrue(has)
         self.assertEqual(list(it), [0, 1, 2])
 
+    def test_error_generator_restored(self):
+        def error_gen():
+            yield 10
+            raise ValueError("Generator fault")
+
+        has_data_err, restored_err = peek_generator(error_gen())
+        self.assertTrue(has_data_err)
+        items = []
+        try:
+            for item in restored_err:
+                items.append(item)
+        except ValueError as e:
+            self.assertIn("Generator fault", str(e))
+        self.assertEqual(items, [10])
+
+
+class TestDefGenValidationAndEdgeBranches(unittest.TestCase):
+    """Consolidated def_gen edge-case tests for validation, normalization, offsets, and CLI."""
+
+    def setUp(self) -> None:
+        self.generator = Generator()
+        self.tmpdir = tempfile.TemporaryDirectory()
+        logging.disable(logging.CRITICAL)
+
+    def tearDown(self) -> None:
+        self.tmpdir.cleanup()
+        logging.disable(logging.NOTSET)
+
+    def _write(self, name: str, content: str, encoding: str = "utf-8") -> str:
+        path = os.path.join(self.tmpdir.name, name)
+        with open(path, "w", encoding=encoding, newline="") as f:
+            f.write(content)
+        return path
+
+    def _make_def_csv(self, rows: list[list[str]]) -> str:
+        lines = ["Modbus;Inverter;TestMfr;TestModel;;;;;;;"]
+        for row in rows:
+            lines.append(";".join(str(x) for x in row))
+        return "\n".join(lines) + "\n"
+
+    def test_parse_numeric_variants(self) -> None:
+        pn = Generator._parse_numeric
+        self.assertAlmostEqual(pn("1/3"), 1 / 3, places=9)
+        self.assertAlmostEqual(pn("5/0"), 0.0)
+        self.assertAlmostEqual(pn("a/b"), 0.0)
+        self.assertAlmostEqual(pn("1/2/3"), 0.0)
+        self.assertAlmostEqual(pn("abc/def"), 0.0)
+        self.assertAlmostEqual(pn("1,000,000"), 1_000_000.0)
+        self.assertAlmostEqual(pn("3,14"), 3.14)
+        self.assertAlmostEqual(pn("N/A"), 0.0)
+
+    def test_normalize_address_val_ranges_and_hex(self) -> None:
+        self.assertEqual(Generator.normalize_address_val("31657~31658"), "31657")
+        self.assertEqual(Generator.normalize_address_val("0x8232 .. 0x82FE"), "33330")
+        self.assertEqual(Generator.normalize_address_val("40001 - 40002"), "40001")
+        self.assertEqual(Generator.normalize_address_val("30001..30005"), "30001")
+        self.assertEqual(Generator.normalize_address_val("0x1F40"), "8000")
+        self.assertEqual(Generator.normalize_address_val("1F40h"), "8000")
+        self.assertEqual(Generator.normalize_address_val("30,001"), "30001")
+        self.assertEqual(Generator.normalize_address_val("-0x10"), "-16")
+        self.assertEqual(Generator.normalize_address_val("-10h"), "-16")
+        self.assertEqual(Generator.normalize_address_val(100), "100")
+        self.assertEqual(Generator.normalize_address_val(None), "None")
+        self.assertEqual(Generator.normalize_address_val(""), "")
+        self.assertEqual(Generator.normalize_address_val("   "), "")
+        self.assertEqual(Generator.normalize_address_val("0xZZ"), "0xZZ")
+        self.assertEqual(Generator.normalize_address_val("ZZh"), "ZZh")
+
+        from DefFileGenerator.def_gen import _normalize_address_cached
+
+        self.assertEqual(_normalize_address_cached("0xGHIJK"), "0xGHIJK")
+
+    def test_apply_address_offset_compound_and_warnings(self) -> None:
+        logging.disable(logging.NOTSET)
+        with self.assertLogs(level="WARNING") as cm:
+            res = Generator.apply_address_offset("10", -20, line_num=5, name="test_var")
+            self.assertEqual(res, "-10")
+            self.assertTrue(
+                any(
+                    "Line 5: Address offset -20 results in negative address -10 for 'test_var'"
+                    in msg
+                    for msg in cm.output
+                )
+            )
+        self.assertEqual(Generator.apply_address_offset("0x10_0x20", 5), "21_32")
+        self.assertEqual(Generator.apply_address_offset("xyz_qrs", 10), "xyz_qrs")
+
+    def test_calculate_coefficients_extremes(self) -> None:
+        self.assertEqual(
+            Generator._calculate_coefficients("1/10", "5.5", "2"), ("10.000000", "5.500000")
+        )
+        self.assertEqual(
+            Generator._calculate_coefficients("1", "0", "-1"), ("0.100000", "0.000000")
+        )
+        self.assertEqual(
+            Generator._calculate_coefficients("NaN", "0", "1"), ("10.000000", "0.000000")
+        )
+        self.assertEqual(
+            Generator._calculate_coefficients("inf", "0", "1"), ("10.000000", "0.000000")
+        )
+        self.assertEqual(
+            Generator._calculate_coefficients("1.0", "0.0", "500"), ("1.000000", "0.000000")
+        )
+        self.assertEqual(
+            Generator._calculate_coefficients("1.0", "0.0", "1000"), ("1.000000", "0.000000")
+        )
+        self.assertEqual(
+            Generator._calculate_coefficients("1e308", "0", "100"), ("1.000000", "0.000000")
+        )
+        a2, b2 = Generator._calculate_coefficients(1e308, -1e308, None)
+        self.assertIsInstance(a2, str)
+        self.assertIsInstance(b2, str)
+
+    def test_sanitize_csv_field_formulas_and_unicode(self) -> None:
+        s = Generator.sanitize_csv_field
+        self.assertEqual(s(None), "")
+        self.assertEqual(s(123), "123")
+        self.assertEqual(s(45.67), "45.67")
+        self.assertEqual(s(""), "")
+        self.assertEqual(s("hello"), "hello")
+        self.assertEqual(s("=SUM(A1)"), "'=SUM(A1)")
+        self.assertEqual(s("@EXEC"), "'@EXEC")
+        self.assertFalse(s("+42.5").startswith("'"))
+        self.assertFalse(s("-3.14").startswith("'"))
+        self.assertEqual(s("|cmd"), "'|cmd")
+        self.assertEqual(s("\tcmd"), "'\tcmd")
+        self.assertEqual(s("\uff1d=trick"), "'\uff1d=trick")
+        self.assertEqual(s("  =cmd"), "'  =cmd")
+        self.assertEqual(s("\u200b=1+1"), "'\u200b=1+1")
+        self.assertEqual(s("\x01Normal Text"), "Normal Text")
+        self.assertEqual(s("\x00\x01\x02"), "")
+        self.assertEqual(s("\ud800\udfff"), "")
+        self.assertEqual(s("=ABC"), "'=ABC")
+        self.assertEqual(s("=inf"), "'=inf")
+        self.assertEqual(s("+nan"), "'+nan")
+
+    def test_normalize_and_validate_type_variants(self) -> None:
+        self.assertEqual(Generator.normalize_type("string"), "STRING")
+        self.assertEqual(Generator.normalize_type("string_wb"), "STRING_WB")
+        self.assertEqual(Generator.normalize_type("s16"), "I16")
+        self.assertEqual(Generator.normalize_type("uint 32"), "U32")
+        self.assertEqual(Generator.normalize_type("float32 swap"), "F32_WB")
+        self.assertEqual(Generator.normalize_type("string 10"), "STR10")
+        self.assertEqual(Generator.normalize_type("str20"), "STR20")
+        self.assertEqual(Generator.normalize_type("str100"), "STR100")
+
+    def test_validate_address_and_register_count_edges(self) -> None:
+        self.assertFalse(Generator.validate_address("", "INT16"))
+        self.assertFalse(Generator.validate_address("INVALID_ADDR", "U16", True))
+        self.assertFalse(Generator.validate_address("-10", "U16", True))
+        self.assertFalse(Generator.validate_address("invalid_address_parts_x_y_z", "U16"))
+        self.assertFalse(
+            Generator.validate_address("invalid_address_format_parts_str_xyz", "STRING")
+        )
+        self.assertFalse(Generator.validate_address("30001_abc", "STRING", strict=True))
+        self.assertTrue(Generator.validate_address("30001_16", "STRING"))
+        self.assertFalse(Generator.validate_address("30001_0", "STRING"))
+        self.assertFalse(Generator.validate_address("30001_-5", "STRING", strict=True))
+        self.assertFalse(Generator.validate_address("40001_0", "RAW"))
+        self.assertFalse(Generator.validate_address("40001_-4", "RAW"))
+        self.assertFalse(Generator.validate_address("40001_3", "RAW"))
+        self.assertFalse(Generator.validate_address("40001_-1_8", "BITS"))
+        self.assertFalse(Generator.validate_address("40001_0_0", "BITS"))
+        self.assertFalse(Generator.validate_address("40001_10_10", "BITS"))
+        self.assertFalse(Generator.validate_address("30001_0_def", "BITS", strict=True))
+        self.assertFalse(Generator.validate_address("abc_def_ghi", "BITS", strict=True))
+        self.assertFalse(Generator.validate_address("30001_1_20", "BITS", strict=True))
+        self.assertFalse(Generator.validate_address("70000", "U16", strict=True))
+        self.assertTrue(Generator.validate_address("70000", "U16", strict=False))
+
+        self.assertEqual(Generator.get_register_count("STRING", "30001_abc"), 0)
+        self.assertEqual(Generator.get_register_count("STR_INVALID", "30001"), 0)
+        self.assertEqual(Generator.get_register_count("STRabc", "30001"), 0)
+
+    def test_determine_info1_and_row_helpers(self) -> None:
+        from DefFileGenerator.def_gen import RegisterEntry, ValidationIssue
+
+        self.assertEqual(self.generator._determine_info1("2"), "2")
+        self.assertEqual(self.generator._determine_info1("4"), "4")
+        self.assertEqual(self.generator._determine_info1("holding register"), "3")
+        self.assertEqual(self.generator._determine_info1("input register"), "4")
+        self.assertEqual(self.generator._determine_info1("read discrete input 0x02"), "2")
+        self.assertEqual(self.generator._determine_info1("read input register 0x04"), "4")
+        self.assertEqual(self.generator._determine_info1("read coil 0x01"), "1")
+        self.assertEqual(self.generator._determine_info1("read holding register 0x03"), "3")
+
+        issues: list[ValidationIssue] = []
+        counts: dict[str, int] = {}
+        code, ok = self.generator._validate_row_info1(
+            "3", line_num=2, strict=True, issues=issues, type_counts=counts
+        )
+        self.assertTrue(ok)
+        self.assertEqual(code, "3")
+        self.assertEqual(counts.get("3"), 1)
+        self.assertEqual(len(issues), 0)
+
+        code_len, ok_len = self.generator._validate_row_info1(
+            "99", line_num=3, strict=False, issues=issues, type_counts=counts
+        )
+        self.assertTrue(ok_len)
+        self.assertEqual(code_len, "99")
+        self.assertEqual(issues[-1].severity, "WARNING")
+
+        issues_strict: list[ValidationIssue] = []
+        _, ok_strict = self.generator._validate_row_info1(
+            "99", line_num=4, strict=True, issues=issues_strict, type_counts=counts
+        )
+        self.assertFalse(ok_strict)
+        self.assertEqual(issues_strict[0].severity, "ERROR")
+
+        tag_issues: list[ValidationIssue] = []
+        self.assertFalse(
+            self.generator._validate_row_tag(
+                "v_test", line_num=5, seen_tags={"v_test": 2}, issues=tag_issues
+            )
+        )
+        self.assertEqual(tag_issues[0].code, "DUPLICATE_TAG")
+
+        type_issues: list[ValidationIssue] = []
+        self.assertFalse(
+            self.generator._validate_row_type("INVALID_TYPE_XYZ", line_num=6, issues=type_issues)
+        )
+        self.assertEqual(type_issues[0].code, "INVALID_TYPE")
+
+        addr_issues: list[ValidationIssue] = []
+        self.assertFalse(
+            self.generator._validate_row_address(
+                "70000", "U16", line_num=7, strict=True, issues=addr_issues
+            )
+        )
+        self.assertEqual(addr_issues[0].code, "INVALID_ADDRESS")
+
+        act_issues: list[ValidationIssue] = []
+        self.assertFalse(
+            self.generator._validate_row_action("99", line_num=8, strict=True, issues=act_issues)
+        )
+        self.assertEqual(act_issues[0].severity, "ERROR")
+
+        coef_issues: list[ValidationIssue] = []
+        row = ["1", "3", "40001", "U16", "", "Test", "test", "nan", "0.0", "V", "4"]
+        self.assertFalse(
+            self.generator._validate_row_coefs(row, line_num=9, strict=True, issues=coef_issues)
+        )
+        self.assertEqual(coef_issues[0].code, "INVALID_COEF")
+
+        # Overlap & RegisterEntry & u8/i8 disjoint slices
+        entry1 = RegisterEntry(info1="3", address="40001", dtype="U16", name="var1", line_num=2)
+        entry2 = RegisterEntry(info1="3", address="40001", dtype="U16", name="var2", line_num=3)
+        usage: dict[str, dict[str, object]] = {}
+        warned: set[tuple[int, int]] = set()
+        self.assertFalse(
+            self.generator._check_address_overlap(entry1, address_usage=usage, warned_lines=warned)
+        )
+        self.assertTrue(
+            self.generator._check_address_overlap(entry2, address_usage=usage, warned_lines=warned)
+        )
+        self.assertFalse(
+            self.generator._check_address_overlap("3", "30001", "U16", "Var1", 10, None, None)
+        )
+        self.assertFalse(
+            self.generator._check_address_overlap("3", "30002_0_-1", "BITS", "Var2", 11)
+        )
+
+        bits_usage: dict[str, dict[str, object]] = {}
+        bits_warned: set[tuple[int, int]] = set()
+        self.generator._check_address_overlap(
+            "3", "100_0_8", "BITS", "var1", 2, bits_usage, bits_warned
+        )
+        self.assertFalse(
+            self.generator._check_address_overlap(
+                "3", "100_8_8", "BITS", "var2", 3, bits_usage, bits_warned
+            )
+        )
+        self.assertTrue(
+            self.generator._check_address_overlap(
+                "3", "100_4_8", "BITS", "var3", 4, bits_usage, bits_warned
+            )
+        )
+
+        # BITS without underscore defaults to _0_16
+        bits_rows = list(
+            self.generator.process_rows(
+                [{"name": "BitsVar", "address": "30001", "type": "BITS", "registertype": "Holding"}]
+            )
+        )
+        self.assertEqual(bits_rows[0]["Info2"], "30001_0_16")
+
+        # Duplicate tag warning path
+        dup_tag = self.generator._process_name_and_tag(
+            "My Name", "custom_tag", 5, {}, {"custom_tag": 2}
+        )
+        self.assertEqual(dup_tag, "custom_tag")
+
+        # U8 & I8 byte-slice disjoint vs same-slice overlap
+        u8_rows = list(
+            self.generator.process_rows(
+                [
+                    {
+                        "Name": "RegByte0",
+                        "Address": "200_0",
+                        "Type": "U8",
+                        "RegisterType": "Holding Register",
+                    },
+                    {
+                        "Name": "RegByte1",
+                        "Address": "200_1",
+                        "Type": "U8",
+                        "RegisterType": "Holding Register",
+                    },
+                ]
+            )
+        )
+        self.assertEqual(len(u8_rows), 2)
+
+        i8_rows = list(
+            self.generator.process_rows(
+                [
+                    {
+                        "Name": "RegI8_0",
+                        "Address": "300_0",
+                        "Type": "I8",
+                        "RegisterType": "Holding Register",
+                    },
+                    {
+                        "Name": "RegI8_1",
+                        "Address": "300_1",
+                        "Type": "I8",
+                        "RegisterType": "Holding Register",
+                    },
+                ]
+            )
+        )
+        self.assertEqual(len(i8_rows), 2)
+
+        logging.disable(logging.NOTSET)
+        with self.assertLogs(level="WARNING") as cm_u8:
+            u8_dup = list(
+                self.generator.process_rows(
+                    [
+                        {
+                            "Name": "RegByte0_A",
+                            "Address": "200_0",
+                            "Type": "U8",
+                            "RegisterType": "Holding Register",
+                        },
+                        {
+                            "Name": "RegByte0_B",
+                            "Address": "200_0",
+                            "Type": "U8",
+                            "RegisterType": "Holding Register",
+                        },
+                    ]
+                )
+            )
+            self.assertEqual(len(u8_dup), 2)
+            self.assertTrue(any("Address overlap detected" in msg for msg in cm_u8.output))
+
+    def test_validate_csv_and_detailed_paths(self) -> None:
+        logging.disable(logging.NOTSET)
+        with self.assertLogs(level="ERROR"):
+            self.assertFalse(self.generator.validate_csv("/no/such/file.csv"))
+
+        bad_hdr = self._write("bad_hdr.csv", "\n")
+        with self.assertLogs(level="ERROR"):
+            self.assertFalse(self.generator.validate_csv(bad_hdr))
+
+        rep_missing = self.generator.validate_csv_detailed("non_existent_file_path_12345.csv")
+        self.assertFalse(rep_missing.is_valid)
+        self.assertEqual(rep_missing.issues[0].code, "FILE_NOT_FOUND")
+
+        rep_bad_hdr = self.generator.validate_csv_detailed(bad_hdr)
+        self.assertFalse(rep_bad_hdr.is_valid)
+        self.assertEqual(rep_bad_hdr.issues[0].code, "INVALID_HEADER")
+
+        overlap_csv = self._write(
+            "overlap.csv",
+            self._make_def_csv(
+                [
+                    ["1", "3", "40001", "U32", "", "Var1", "tag1", "1.0", "0.0", "W", "4"],
+                    ["2", "3", "40002", "U16", "", "Var2", "tag2", "1.0", "0.0", "W", "4"],
+                ]
+            ),
+        )
+        self.assertFalse(self.generator.validate_csv(overlap_csv, strict=True))
+        self.assertTrue(self.generator.validate_csv(overlap_csv, strict=False))
+
+        valid_csv = self._write(
+            "valid.csv",
+            self._make_def_csv(
+                [["1", "3", "40001", "U16", "", "Var1", "tag1", "1.0", "0.0", "W", "4"]]
+            ),
+        )
+        self.assertTrue(self.generator.validate_csv(valid_csv))
+
+        empty_rows_csv = self._write(
+            "empty_rows.csv",
+            "modbusRTU;Inverter;Mfg;Model;;;;;;;\n\n\n1;3;30001;U16;;V1;v1;1;0;V;4\n",
+        )
+        self.assertTrue(self.generator.validate_csv_detailed(empty_rows_csv).is_valid)
+
+        bad_type_csv = self._write(
+            "bad_type.csv",
+            self._make_def_csv(
+                [["1", "3", "40001", "BADTYPE", "", "Var1", "tag1", "1.0", "0.0", "W", "4"]]
+            ),
+        )
+        self.assertFalse(self.generator.validate_csv(bad_type_csv))
+
+    def test_write_output_csv_streams_and_strict_failures(self) -> None:
+        import io
+        from unittest.mock import patch
+
+        from DefFileGenerator.def_gen import CSVHeaderConfig
+
+        rows = list(
+            self.generator.process_rows(
+                [{"Name": "TestVar", "Address": "100", "Type": "U16", "Unit": "V", "Action": "4"}]
+            )
+        )
+        captured = io.StringIO()
+        with patch("sys.stdout", captured):
+            Generator.write_output_csv(None, iter(rows), "MFR", "MDL")
+        self.assertIn("Modbus", captured.getvalue())
+
+        s_io = io.StringIO()
+        Generator.write_output_csv(s_io, rows, "ACME", "ModelX", "modbusTCP", "Inverter", "1")
+        self.assertIn("ACME", s_io.getvalue())
+
+        # Empty rows with validation_strict=True preserves existing file and returns False
+        out_path = os.path.join(self.tmpdir.name, "preserve.csv")
+        with open(out_path, "w", encoding="utf-8") as f:
+            f.write("original content")
+        self.assertFalse(
+            self.generator.write_output_csv(
+                out_path, [], config=GeneratorConfig(), validation_strict=True
+            )
+        )
+        with open(out_path, encoding="utf-8") as f:
+            self.assertEqual(f.read(), "original content")
+
+        # Invalid rows on stream staging with validation_strict=True returns False
+        invalid_rows = [
+            {
+                "Info1": "INVALID_INFO1",
+                "Info2": "99999",
+                "Info3": "INVALID_TYPE",
+                "Info4": "",
+                "Name": "test",
+                "Tag": "test",
+                "CoefA": "1.0",
+                "CoefB": "0.0",
+                "Unit": "",
+                "Action": "4",
+            }
+        ]
+        self.assertFalse(
+            self.generator.write_output_csv(
+                io.StringIO(),
+                invalid_rows,
+                config=CSVHeaderConfig(manufacturer="Mfg", model="Mod"),
+                validation_strict=True,
+            )
+        )
+
+        # Non-OSError exception is re-raised
+        with patch("csv.writer", side_effect=RuntimeError("Unexpected internal error")):
+            with self.assertRaisesRegex(RuntimeError, "Unexpected internal error"):
+                self.generator.write_output_csv(
+                    os.path.join(self.tmpdir.name, "fail.csv"), [], config=CSVHeaderConfig()
+                )
+
+    def test_generate_template_and_run_generator_edges(self) -> None:
+        from unittest.mock import patch
+
+        from DefFileGenerator.def_gen import WebdynDefConfig
+
+        cfg_none = WebdynDefConfig(
+            input_file=None, output_file=None, manufacturer="Mfg", model="Mod"
+        )
+        self.assertIsNone(cfg_none.input_file)
+        cfg_empty = WebdynDefConfig(manufacturer="Mfg", model="Mod", input_file="", output_file="")
+        self.assertEqual(cfg_empty.input_file, "")
+        cfg_gen_empty = GeneratorConfig(input_file="", output="")
+        self.assertEqual(cfg_gen_empty.output, "")
+
+        # generate_template refuses creating missing dirs or overwriting non-dir parent
+        missing = os.path.join(self.tmpdir.name, "missing")
+        self.assertFalse(generate_template(os.path.join(missing, "test_template.csv")))
+        self.assertFalse(os.path.exists(missing))
+        parent = os.path.join(self.tmpdir.name, "file-not-directory")
+        with open(parent, "xb") as stream:
+            stream.write(b"preserve")
+        self.assertFalse(generate_template(os.path.join(parent, "test_template.csv")))
+
+        with patch("DefFileGenerator.def_gen.staged_text_output", side_effect=OSError("Disk full")):
+            self.assertFalse(
+                generate_template(os.path.join(self.tmpdir.name, "oserr.csv"), mode="input")
+            )
+
+        # Same input and output path
+        same_file = self._write("same.csv", "Name,Address,Type\nV,100,U16\n")
+        self.assertFalse(run_generator(GeneratorConfig(input_file=same_file, output=same_file)))
+
+        # Template with input_data uses definition mode
+        tmpl_out = os.path.join(self.tmpdir.name, "tmpl_def.csv")
+        run_generator(
+            GeneratorConfig(output=tmpl_out, template=True, template_mode="input"),
+            input_data=iter([{"dummy": "row"}]),
+        )
+        with open(tmpl_out, encoding="utf-8") as f:
+            self.assertIn("Modbus;Inverter;SampleManufacturer;SampleModel", f.read())
+
+        # csv.Sniffer error fallback
+        sniff_in = self._write("sniff_fail.csv", "Name,Tag,Address\nVar1,tag1,30001\n")
+        sniff_out = os.path.join(self.tmpdir.name, "out_sniff.csv")
+        import csv as _csv
+
+        with patch("csv.Sniffer.sniff", side_effect=_csv.Error("Sniff failed")):
+            self.assertTrue(run_generator(GeneratorConfig(input_file=sniff_in, output=sniff_out)))
+
+        # run_generator handles OS error on bad output path
+        with patch("logging.error") as mock_err:
+            run_generator(
+                GeneratorConfig(
+                    input_file="invalid.csv",
+                    output="/invalid/path/out.csv",
+                    manufacturer="M",
+                    model="X",
+                ),
+                input_data=iter([{"Name": "V", "Address": "100", "Type": "U16"}]),
+            )
+            mock_err.assert_called()
+
+    def test_def_gen_main_cli_paths(self) -> None:
+        import csv as _csv
+        import sys
+        from unittest.mock import patch
+
+        from DefFileGenerator.def_gen import main as def_gen_main
+
+        tmpl_out = os.path.join(self.tmpdir.name, "cli_tmpl.csv")
+        with patch.object(
+            sys,
+            "argv",
+            ["def_gen.py", "-o", tmpl_out, "--template", "--template-mode", "definition"],
+        ):
+            def_gen_main()
+        with open(tmpl_out, encoding="utf-8") as f:
+            self.assertIn("Modbus", f.read())
+
+        inp = os.path.join(self.tmpdir.name, "cli_in.csv")
+        out = os.path.join(self.tmpdir.name, "cli_out.csv")
+        with open(inp, "w", encoding="utf-8", newline="") as f:
+            writer = _csv.DictWriter(f, fieldnames=["Name", "Address", "Type"])
+            writer.writeheader()
+            writer.writerow({"Name": "V1", "Address": "100", "Type": "U16"})
+        with patch.object(
+            sys, "argv", ["def_gen.py", inp, "-o", out, "--manufacturer", "ACME", "--model", "M1"]
+        ):
+            def_gen_main()
+        self.assertTrue(os.path.exists(out))
+
+        with patch.object(sys, "argv", ["def_gen.py", "--help"]):
+            with self.assertRaises(SystemExit) as cm_help:
+                def_gen_main()
+            self.assertEqual(cm_help.exception.code, 0)
+
+        with patch.object(sys, "argv", ["def_gen.py"]):
+            with self.assertRaises(SystemExit) as cm_fail:
+                def_gen_main()
+            self.assertEqual(cm_fail.exception.code, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

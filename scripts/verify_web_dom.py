@@ -15,7 +15,7 @@ class _IdExtractor(HTMLParser):
                 self.ids.add(v)
 
 
-def main():
+def main() -> None:
     root = Path(__file__).resolve().parent.parent
     js_path = root / "web" / "static" / "app.js"
     html_path = root / "web" / "static" / "index.html"

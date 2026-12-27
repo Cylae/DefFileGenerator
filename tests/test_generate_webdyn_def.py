@@ -361,6 +361,24 @@ class TestGenerateWebdynDef(unittest.TestCase):
                 mock_exit.assert_called_with(0)
                 self.assertTrue(os.path.exists(self.output_csv))
 
+    def test_generate_webdyn_def_main_args_positional(self):
+        import generate_webdyn_def
+
+        test_argv = [
+            "generate_webdyn_def.py",
+            self.input_csv,
+            self.output_csv,
+            "TestMfg",
+            "TestModel",
+            "Modbus",
+            "Inverter",
+        ]
+        with patch.object(sys, "argv", test_argv):
+            with self.assertRaises(SystemExit) as cm:
+                generate_webdyn_def.main()
+            self.assertEqual(cm.exception.code, 0)
+        self.assertTrue(os.path.exists(self.output_csv))
+
 
 if __name__ == "__main__":
     unittest.main()

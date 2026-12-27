@@ -1008,5 +1008,59 @@ class TestDefFileGenAppFallbackTkinter(unittest.TestCase):
         self.app._is_validating = False
 
 
+class TestGuiCliAndLogging(unittest.TestCase):
+    def test_gui_helpers_without_display(self) -> None:
+        """Test GUI helper functions and queue logging."""
+        from DefFileGenerator.gui import main as gui_main
+
+        q: queue.Queue[tuple[str, str]] = queue.Queue()
+        handler = QueueLogHandler(q)
+        record = logging.LogRecord(
+            name="test",
+            level=logging.INFO,
+            pathname="test.py",
+            lineno=1,
+            msg="test message",
+            args=(),
+            exc_info=None,
+        )
+        handler.emit(record)
+        self.assertFalse(q.empty())
+        level, msg = q.get()
+        self.assertEqual(level, "INFO")
+        self.assertIn("test message", msg)
+
+        with patch.object(os, "_exit"):
+            with patch("sys.argv", ["deffilegen-gui", "--version"]):
+                gui_main()
+            with patch("sys.argv", ["deffilegen-gui", "--help"]):
+                gui_main()
+
+    def test_gui_main_cli_flags(self) -> None:
+        """Verify gui.main handles --help, -h, and --version CLI flags cleanly in headless environment."""
+        import io
+
+        from DefFileGenerator.gui import main as gui_main
+
+        with patch.object(sys, "argv", ["deffilegen-gui", "--help"]):
+            with patch("sys.stdout", new_callable=io.StringIO) as mock_stdout:
+                gui_main()
+                output = mock_stdout.getvalue()
+                self.assertIn("WebdynSunPM Definition Generator", output)
+                self.assertIn("--help", output)
+
+        with patch.object(sys, "argv", ["deffilegen-gui", "-h"]):
+            with patch("sys.stdout", new_callable=io.StringIO) as mock_stdout:
+                gui_main()
+                output = mock_stdout.getvalue()
+                self.assertIn("Usage: deffilegen-gui", output)
+
+        with patch.object(sys, "argv", ["deffilegen-gui", "--version"]):
+            with patch("sys.stdout", new_callable=io.StringIO) as mock_stdout:
+                gui_main()
+                output = mock_stdout.getvalue()
+                self.assertIn("deffilegen-gui", output)
+
+
 if __name__ == "__main__":
     unittest.main()

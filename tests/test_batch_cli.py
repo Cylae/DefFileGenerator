@@ -450,3 +450,40 @@ def test_batch_updates_final_version_ledger(tmp_path):
         files["WebdynSunPM/" + csv_path.name]["sha256"]
         == hashlib.sha256(csv_path.read_bytes()).hexdigest()
     )
+
+
+def test_batch_command_skip_existing_and_exceptions(tmp_path: Path) -> None:
+    import argparse
+
+    from DefFileGenerator.main import batch_command
+
+    in_dir = tmp_path / "batch_input"
+    in_dir.mkdir()
+    out_dir = tmp_path / "batch_output"
+    out_dir.mkdir()
+
+    csv_doc = in_dir / "Huawei_SUN2000.csv"
+    csv_doc.write_text("Address,Name,Type\n100,Power,U16\n", encoding="utf-8")
+
+    expected_out = out_dir / "huawei_sun2000_definition.csv"
+    expected_out.write_text("existing content", encoding="utf-8")
+
+    args = argparse.Namespace(
+        input_dir=str(in_dir),
+        output_dir=str(out_dir),
+        tag=False,
+        strict=False,
+        force=False,
+        report=None,
+        protocol="modbusRTU",
+        manufacturer=None,
+        category=None,
+    )
+    batch_command(args)
+    assert expected_out.read_text(encoding="utf-8") == "existing content"
+
+    empty_csv = in_dir / "Empty_Meter.csv"
+    empty_csv.write_text("JustHeaderWithoutRegisters\n", encoding="utf-8")
+    with pytest.raises(SystemExit) as exc:
+        batch_command(args)
+    assert exc.value.code == 1

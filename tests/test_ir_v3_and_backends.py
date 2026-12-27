@@ -978,3 +978,13 @@ def test_compile_rows_sort_and_drop_preserve_source_fact_provenance() -> None:
     assert direct_ir.registers[1].source_fact is not None
     assert direct_ir.registers[1].source_fact.page_number == 12
     assert direct_ir.registers[1].source_fact.is_ocr is True
+
+
+def test_ir_parse_address_parts_distinct_bit_offset_and_width() -> None:
+    from DefFileGenerator.core.ir import _parse_address_parts
+
+    addr, bit_offset, bit_width, byte_len = _parse_address_parts("100_3_5", "BITS", "none")
+    assert addr == 100
+    assert bit_offset == 3
+    assert bit_width == 5
+    assert byte_len is None

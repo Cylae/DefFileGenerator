@@ -534,3 +534,14 @@ class TestFullPipelinePillarsCertification:
         report = gen.validate_csv_detailed(str(output_file), strict=True)
         assert report.is_valid is True
         assert report.register_count == 4
+
+        # Exact size == MAX_DOCUMENT_INPUT_BYTES boundary must pass (> not >=)
+        import DefFileGenerator.production_governor as pg
+
+        orig_limit = pg.MAX_DOCUMENT_INPUT_BYTES
+        try:
+            pg.MAX_DOCUMENT_INPUT_BYTES = output_file.stat().st_size
+            ok_exact, exact_issues = verify_file_pillars(output_file, strict_crlf=True)
+            assert ok_exact is True, exact_issues
+        finally:
+            pg.MAX_DOCUMENT_INPUT_BYTES = orig_limit

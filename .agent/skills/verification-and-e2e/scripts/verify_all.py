@@ -408,6 +408,7 @@ def main() -> int:
                     "pyproject.toml",
                     "DefFileGenerator",
                     "web",
+                    "scripts",
                 ],
                 env,
             )
@@ -454,7 +455,7 @@ def main() -> int:
                         pytest_basetemp,
                         "--cov=DefFileGenerator",
                         "--cov=web",
-                        "--cov-fail-under=75",
+                        "--cov-fail-under=90",
                         "--cov-report=term-missing",
                         f"--cov-report=json:{coverage}",
                         f"--junitxml={junit}",

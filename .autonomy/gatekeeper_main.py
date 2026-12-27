@@ -404,7 +404,7 @@ class Run:
         for suite in sorted(set(SUITES.values())):
             if not checks["suites"].get(suite):
                 self.failures.append(f"No passing tests from {suite}")
-        if not checks["coverage"].get("num_branches") or checks["coverage"]["percent_covered"] < 75:
+        if not checks["coverage"].get("num_branches") or checks["coverage"]["percent_covered"] < 90:
             self.failures.append("Branch coverage missing or below floor")
 
     def execute(self) -> int:

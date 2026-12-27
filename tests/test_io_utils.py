@@ -269,6 +269,27 @@ class TestIOUtils(unittest.TestCase):
             self.assertEqual(calls["count"], 3)
             self.assertEqual(Path(target).read_text(encoding="utf-8"), "resilient\n")
 
+    def test_paths_refer_to_same_file_nonexistent(self) -> None:
+        """Verify paths_refer_to_same_file handles non-existent paths safely."""
+        tmp = tempfile.gettempdir()
+        path1 = os.path.join(tmp, "nonexistent_file_a_123456.csv")
+        path2 = os.path.join(tmp, "nonexistent_file_a_123456.csv")
+        path3 = os.path.join(tmp, "nonexistent_file_b_123456.csv")
+
+        self.assertTrue(paths_refer_to_same_file(path1, path2))
+        self.assertFalse(paths_refer_to_same_file(path1, path3))
+
+    def test_staged_text_output_cleanup_on_exception(self) -> None:
+        """Verify staged_text_output removes temporary file if an exception occurs inside context block."""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_file = os.path.join(tmpdir, "test_out.csv")
+            with self.assertRaises(RuntimeError):
+                with staged_text_output(out_file) as f:
+                    f.write("partial content")
+                    raise RuntimeError("Simulated failure during write")
+
+            self.assertFalse(os.path.exists(out_file))
+
 
 if __name__ == "__main__":
     unittest.main()

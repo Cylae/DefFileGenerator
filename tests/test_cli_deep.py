@@ -369,6 +369,433 @@ class TestCliDeep(unittest.TestCase):
                 main([])
         self.assertEqual(cm.exception.code, 1)
 
+    def test_pages_on_csv_warns_subprocess(self):
+        import subprocess
+
+        src = self._csv_path()
+        out = os.path.join(self.tmpdir.name, "out.csv")
+        env = dict(os.environ, PYTHONPATH=REPO_ROOT)
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "DefFileGenerator.main",
+                "run",
+                src,
+                "--manufacturer",
+                "M",
+                "--model",
+                "X",
+                "-o",
+                out,
+                "--pages",
+                "1,2",
+            ],
+            capture_output=True,
+            text=True,
+            env=env,
+            cwd=REPO_ROOT,
+        )
+        self.assertIn("pages", result.stderr.lower())
+
+    def test_validate_bad_file_duplicate_tag_exits_1(self):
+        from DefFileGenerator.main import main
+
+        path = os.path.join(self.tmpdir.name, "bad.csv")
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            writer = csv.writer(f, delimiter=";")
+            writer.writerow(
+                ["Modbus", "Inverter", "TestMfr", "TestModel", "", "", "", "", "", "", ""]
+            )
+            writer.writerow(
+                ["1", "3", "40001", "U16", "", "Var1", "dup_tag", "1.0", "0.0", "V", "4"]
+            )
+            writer.writerow(
+                ["2", "3", "40003", "U16", "", "Var2", "dup_tag", "1.0", "0.0", "V", "4"]
+            )
+        logging.disable(logging.NOTSET)
+        with self.assertRaises(SystemExit) as cm:
+            main(["validate", path])
+        self.assertEqual(cm.exception.code, 1)
+
+    def test_cli_main_generate_subcommand_force(self):
+        from DefFileGenerator.main import main as cli_main
+
+        inp = os.path.join(self.tmpdir.name, "in_force.csv")
+        out = os.path.join(self.tmpdir.name, "out_force.csv")
+        with open(inp, "w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=["Name", "Address", "Type"])
+            writer.writeheader()
+            writer.writerow({"Name": "V1", "Address": "100", "Type": "U16"})
+        cli_main(["generate", inp, "-o", out, "--manufacturer", "ACME", "--model", "M1", "--force"])
+        self.assertTrue(os.path.exists(out))
+
+    def test_cli_version_and_help_flags(self):
+        from DefFileGenerator.main import main as cli_main
+
+        with patch("sys.argv", ["deffilegen", "--version"]):
+            with self.assertRaises(SystemExit) as cm:
+                cli_main()
+            self.assertEqual(cm.exception.code, 0)
+
+        with self.assertRaises(SystemExit) as cm_help:
+            cli_main(["--help"])
+        self.assertEqual(cm_help.exception.code, 0)
+
+        with self.assertRaises(SystemExit) as cm_bad:
+            cli_main(["extract", "--non-existent-flag"])
+        self.assertNotEqual(cm_bad.exception.code, 0)
+
+    def test_perform_extraction_corrupted_mapping_json(self):
+        import argparse
+
+        from DefFileGenerator.main import _perform_extraction
+
+        input_csv = self._csv_path("Name,Address\nVoltage,30001\n", name="in_map.csv")
+        bad_mapping = os.path.join(self.tmpdir.name, "bad_mapping.json")
+        with open(bad_mapping, "w", encoding="utf-8") as f:
+            f.write("{invalid json syntax")
+
+        args = argparse.Namespace(
+            input_file=input_csv,
+            mapping=bad_mapping,
+            address_offset=0,
+            pages=None,
+            sheet=None,
+        )
+        with self.assertRaises(SystemExit) as ctx:
+            _perform_extraction(args)
+        self.assertEqual(ctx.exception.code, 1)
+
+    def test_cli_pages_and_sheet_warnings_for_mismatched_filetypes(self):
+        from DefFileGenerator.main import _run_cli
+
+        input_csv = self._csv_path("Name,Address\nVoltage,30001\n", name="warn.csv")
+        out_csv = os.path.join(self.tmpdir.name, "warn_out.csv")
+
+        logging.disable(logging.NOTSET)
+        with patch("logging.warning") as mock_warn:
+            try:
+                _run_cli(
+                    [
+                        "extract",
+                        input_csv,
+                        "-o",
+                        out_csv,
+                        "--pages",
+                        "1-2",
+                        "--sheet",
+                        "Sheet1",
+                        "--force",
+                    ]
+                )
+            except SystemExit:
+                pass
+            warn_messages = [call.args[0] for call in mock_warn.call_args_list if call.args]
+            self.assertTrue(any("--pages is only applicable" in msg for msg in warn_messages))
+            self.assertTrue(any("--sheet is only applicable" in msg for msg in warn_messages))
+
+    def test_run_pages_warning_on_csv(self):
+        from DefFileGenerator.main import main as cli_main
+
+        csv_path = os.path.join(self.tmpdir.name, "pages_run.csv")
+        with open(csv_path, "w", encoding="utf-8") as f:
+            f.write("Name,Tag,RegisterType,Address,Type,Factor,Offset,Unit,Action,ScaleFactor\n")
+            f.write("Voltage,v,Holding,30001,U16,1,0,V,4,0\n")
+
+        logging.disable(logging.NOTSET)
+        with patch("logging.warning") as mock_warn:
+            try:
+                cli_main(
+                    [
+                        "run",
+                        csv_path,
+                        "--pages",
+                        "1-5",
+                        "--output",
+                        csv_path + ".out",
+                        "--manufacturer",
+                        "M",
+                        "--model",
+                        "Mod",
+                    ]
+                )
+            except SystemExit:
+                pass
+            warn_calls = [call.args[0] for call in mock_warn.call_args_list if call.args]
+            self.assertTrue(any("--pages is only applicable" in msg for msg in warn_calls))
+
+
+def test_main_cli_extraction_and_error_paths(tmp_path) -> None:
+    import argparse
+
+    import pytest
+
+    from DefFileGenerator.main import _perform_extraction
+    from DefFileGenerator.main import main as main_cli
+
+    xml_file = tmp_path / "input.xml"
+    xml_file.write_text(
+        "<root><row><name>V1</name><address>30001</address></row></root>", encoding="utf-8"
+    )
+    ns_xml = argparse.Namespace(input_file=str(xml_file), sheet=None, pages=None)
+    ext_res = list(_perform_extraction(ns_xml))
+    assert len(ext_res) > 0
+
+    xlsx_file = tmp_path / "input.xlsx"
+    xlsx_file.write_bytes(b"dummy")
+    ns_xlsx = argparse.Namespace(input_file=str(xlsx_file), sheet=None, pages=None)
+    with patch(
+        "DefFileGenerator.extractor.Extractor.extract_from_excel",
+        return_value=[iter([{"Name": "V2", "Address": "30002"}])],
+    ):
+        ext_xlsx = list(_perform_extraction(ns_xlsx))
+        assert len(ext_xlsx) > 0
+
+    empty_csv = tmp_path / "empty.csv"
+    empty_csv.write_text("Col1,Col2\nVal1,Val2\n", encoding="utf-8")
+    ns_empty = argparse.Namespace(input_file=str(empty_csv), sheet=None, pages=None)
+    with patch("DefFileGenerator.extractor.Extractor.extract_from_csv", return_value=[]):
+        with pytest.raises(SystemExit):
+            list(_perform_extraction(ns_empty))
+
+    with patch("sys.argv", ["deffilegen", "run"]):
+        with pytest.raises(SystemExit) as exc1:
+            main_cli()
+        assert exc1.value.code == 1
+
+    non_exist = str(tmp_path / "non_existent.csv")
+    with patch("sys.argv", ["deffilegen", "run", non_exist]):
+        with pytest.raises(SystemExit) as exc2:
+            main_cli()
+        assert exc2.value.code == 1
+
+    valid_csv = tmp_path / "valid_in.csv"
+    valid_csv.write_text(
+        "Name,Tag,Address,Type,RegisterType\nV1,t1,30001,U16,Holding\n", encoding="utf-8"
+    )
+    out_csv = tmp_path / "out_val_fail.csv"
+    with patch("DefFileGenerator.def_gen.Generator.validate_csv", return_value=False):
+        with patch("sys.argv", ["deffilegen", "run", str(valid_csv), "-o", str(out_csv)]):
+            with pytest.raises(SystemExit) as exc3:
+                main_cli()
+            assert exc3.value.code == 1
+
+
+def test_audit_command_nonexistent_and_modes(tmp_path, capsys) -> None:
+    import argparse
+    import json
+
+    import pytest
+
+    from DefFileGenerator.main import audit_command
+
+    args_bad = argparse.Namespace(target="nonexistent_file_or_dir_12345.csv")
+    with pytest.raises(SystemExit) as exc:
+        audit_command(args_bad)
+    assert exc.value.code == 1
+
+    csv_file = tmp_path / "modbus_test.csv"
+    csv_file.write_text(
+        "modbusRTU;Inverter;Vendor;Model;;;;;;;\n"
+        "1;3;100;U16;;Active Power;ACTIVE_POWER;1;0;W;4\n"
+        "1;3;100;U16;;Active Power;ACTIVE_POWER;1;0;W;4\n",
+        encoding="utf-8",
+    )
+    output_fixed = tmp_path / "fixed_output.csv"
+    args_fix = argparse.Namespace(
+        target=str(csv_file),
+        output=str(output_fixed),
+        fix=True,
+        json=True,
+        strict=False,
+        strict_overlap=True,
+        verbose=True,
+    )
+    audit_command(args_fix)
+    data = json.loads(capsys.readouterr().out)
+    assert "is_valid" in data
+    assert "fix_applied" in data
+    assert data["fix_applied"]["duplicates_removed"] == 1
+    assert output_fixed.exists()
+
+    bad_csv = tmp_path / "modbus_bad.csv"
+    bad_csv.write_text(
+        "modbusRTU;Inverter;Vendor;Model;;;;;;;\n1;3;NOT_AN_INT;U16;;Bad Reg;P_AC;1;0;W;4\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(SystemExit) as exc_human:
+        audit_command(
+            argparse.Namespace(
+                target=str(bad_csv),
+                fix=False,
+                json=False,
+                strict=True,
+                strict_overlap=True,
+                verbose=True,
+            )
+        )
+    assert exc_human.value.code == 1
+
+    sub_dir = tmp_path / "defs"
+    sub_dir.mkdir()
+    (sub_dir / "valid_def.csv").write_text(
+        "modbusRTU;Inverter;Vendor;M1;;;;;;;\n1;3;100;U16;;Active Power;P_AC;1;0;W;4\n",
+        encoding="utf-8",
+    )
+    (sub_dir / "dup_def.csv").write_text(
+        "modbusRTU;Inverter;Vendor;M2;;;;;;;\n"
+        "1;3;200;U16;;Voltage;U_AC_1;1;0;V;4\n"
+        "1;3;200;U16;;Voltage;U_AC_1;1;0;V;4\n",
+        encoding="utf-8",
+    )
+    audit_command(
+        argparse.Namespace(
+            target=str(sub_dir),
+            fix=True,
+            json=True,
+            strict=False,
+            strict_overlap=False,
+        )
+    )
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["summary"]["total_files"] == 2
+    assert "fix_applied" in payload
+    assert payload["fix_applied"]["duplicates_removed"] == 1
+
+    err_dir = tmp_path / "defs_err"
+    err_dir.mkdir()
+    (err_dir / "broken.csv").write_text(
+        "modbusRTU;Inverter;Vendor;M1;;;;;;;\n1;3;INVALID;U16;;Bad;P_AC;1;0;W;4\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(SystemExit) as exc_dir:
+        audit_command(
+            argparse.Namespace(
+                target=str(err_dir),
+                fix=False,
+                json=False,
+                strict=True,
+                strict_overlap=True,
+            )
+        )
+    assert exc_dir.value.code == 1
+
+
+def test_generate_run_and_report_commands_cli(tmp_path) -> None:
+    import argparse
+    import json
+
+    import pytest
+
+    from DefFileGenerator.main import generate_command, report_command, run_command
+
+    input_csv = tmp_path / "clean_registers.csv"
+    input_csv.write_text(
+        "Address,Name,Type,Factor,Offset,Unit\n"
+        "100,Active Power,U16,1,0,W\n"
+        "101,Reactive Power,S16,1,0,VAr\n",
+        encoding="utf-8",
+    )
+    output_def = tmp_path / "generated_definition.csv"
+    report_file = tmp_path / "tech_report.md"
+
+    generate_command(
+        argparse.Namespace(
+            input_file=str(input_csv),
+            output=str(output_def),
+            manufacturer="TestMfg",
+            model="TestModel",
+            protocol="modbusRTU",
+            category="Inverter",
+            forced_write="",
+            offset=0,
+            report=str(report_file),
+            template=False,
+        )
+    )
+    assert output_def.exists()
+    assert report_file.exists()
+    assert "TestMfg" in report_file.read_text(encoding="utf-8")
+
+    with pytest.raises(SystemExit) as exc_m:
+        run_command(
+            argparse.Namespace(template=False, manufacturer=None, model=None, input_file=None)
+        )
+    assert exc_m.value.code == 1
+
+    with pytest.raises(SystemExit) as exc_i:
+        run_command(
+            argparse.Namespace(template=False, manufacturer="M", model="X", input_file=None)
+        )
+    assert exc_i.value.code == 1
+
+    with pytest.raises(SystemExit) as exc_missing:
+        run_command(
+            argparse.Namespace(
+                template=False, manufacturer="M", model="X", input_file="missing_path.csv"
+            )
+        )
+    assert exc_missing.value.code == 1
+
+    raw_csv = tmp_path / "valid_raw.csv"
+    raw_csv.write_text(
+        "Address,Name,Type,Factor,Offset,Unit\n500,Energy Total,U32,1,0,kWh\n",
+        encoding="utf-8",
+    )
+    out_csv = tmp_path / "run_out.csv"
+    rep_md = tmp_path / "run_report.md"
+    run_command(
+        argparse.Namespace(
+            template=False,
+            manufacturer="SMA",
+            model="SunnyTripower",
+            input_file=str(raw_csv),
+            output=str(out_csv),
+            report=str(rep_md),
+            protocol="modbusRTU",
+            category="Inverter",
+            forced_write="",
+            no_validate=False,
+            force=True,
+        )
+    )
+    assert out_csv.exists()
+    assert rep_md.exists()
+
+    with pytest.raises(SystemExit) as exc_rep:
+        report_command(argparse.Namespace(target="does_not_exist_xyz.csv"))
+    assert exc_rep.value.code == 1
+
+    def_file = tmp_path / "test_def.csv"
+    def_file.write_text(
+        "modbusRTU;Inverter;Vendor;Mod1;;;;;;;\n1;3;100;U16;;Power;P_AC;1;0;W;4\n",
+        encoding="utf-8",
+    )
+    report_out = tmp_path / "single_report.md"
+    report_command(argparse.Namespace(target=str(def_file), output=str(report_out), json=None))
+    assert report_out.exists()
+
+    defs_dir = tmp_path / "defs_rep"
+    defs_dir.mkdir()
+    (defs_dir / "d1.csv").write_text(
+        "modbusRTU;Meter;Vendor;M1;;;;;;;\n1;3;10;U32;;Energy;E_TOT;1;0;kWh;4\n",
+        encoding="utf-8",
+    )
+    dir_report_out = tmp_path / "dir_report.md"
+    dir_json_out = tmp_path / "dir_metrics.json"
+    report_command(
+        argparse.Namespace(
+            target=str(defs_dir),
+            output=str(dir_report_out),
+            json=str(dir_json_out),
+        )
+    )
+    assert dir_report_out.exists()
+    assert dir_json_out.exists()
+    metrics = json.loads(dir_json_out.read_text(encoding="utf-8"))
+    assert metrics["total_files"] == 1
+
 
 if __name__ == "__main__":
     unittest.main()

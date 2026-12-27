@@ -96,6 +96,7 @@ ignore = ["E501", "B008"]
 
 [tool.mypy]
 python_version = "3.11"
+explicit_package_bases = true
 warn_return_any = false
 warn_unused_configs = true
 warn_redundant_casts = true
@@ -146,6 +147,8 @@ module = [
   "DefFileGenerator.vendors",
   "DefFileGenerator.vendors.*",
   "DefFileGenerator.wiring_illustrations",
+  "scripts",
+  "scripts.*",
 ]
 disallow_any_generics = true
 disallow_subclassing_any = true
@@ -170,6 +173,8 @@ module = [
   "fastapi.*",
   "starlette.*",
   "uvicorn.*",
+  "yaml",
+  "yaml.*",
 ]
 ignore_missing_imports = true
 

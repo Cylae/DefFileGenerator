@@ -199,6 +199,15 @@ class TestGetRegisterCountEdge(unittest.TestCase):
     def test_u64_wb_count(self):
         self.assertEqual(Generator.get_register_count("U64_WB", "100"), 4)
 
+    def test_validate_type_str_length_boundaries(self):
+        self.assertTrue(Generator.validate_type("STR1"))
+        self.assertTrue(Generator.validate_type("STR1234567890"))
+        self.assertFalse(Generator.validate_type("STR12345678901"))
+        self.assertFalse(Generator.validate_type("STR0"))
+        self.assertTrue(Generator.validate_type("STRING 1234567890"))
+        self.assertFalse(Generator.validate_type("STRING 12345678901"))
+        self.assertFalse(Generator.validate_type("STRING 0"))
+
 
 if __name__ == "__main__":
     unittest.main()

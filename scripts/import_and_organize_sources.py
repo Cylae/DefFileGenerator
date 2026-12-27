@@ -23,6 +23,7 @@ import sys
 import tempfile
 from datetime import UTC, datetime
 from pathlib import Path, PureWindowsPath
+from typing import Any
 
 WORKSPACE_DIR = Path(__file__).resolve().parents[1]
 if str(WORKSPACE_DIR) not in sys.path:
@@ -684,7 +685,7 @@ LEGACY_UNLINKED_VENDOR_CLASSIFICATIONS: dict[str, dict[str, str]] = {
 
 
 def build_unlinked_legacy_vendors(
-    documents: list[dict],
+    documents: list[dict[str, Any]],
     production_dir: Path | None = None,
 ) -> list[dict[str, object]]:
     """Classify all production/ manufacturers without an archived or cross-linked source document."""
@@ -1004,14 +1005,14 @@ def _classify_document_role(rel_path: str, filename: str, category: str) -> str:
     return "primary_spec"
 
 
-def scan_and_index_sources():
+def scan_and_index_sources() -> list[dict[str, Any]]:
     """Index all source documents into manifest and documentation."""
     print("=== STEP 2: Scanning sources and computing cryptographic hashes ===")
     mfg_to_files, _ = build_production_index()
     sha_to_defs, name_to_defs = build_versions_source_index(PRODUCTION_DIR)
 
-    documents = []
-    mfg_counters = {}
+    documents: list[dict[str, Any]] = []
+    mfg_counters: dict[str, int] = {}
 
     # Traverse canonical deduplicated sources/<Manufacturer>/ hierarchy
     supported_exts = {
@@ -1225,12 +1226,14 @@ def _update_documentation(path: Path, content: str) -> None:
         print(f"[DOCS] Wrote {path.as_posix()}")
 
 
-def generate_documentation(documents: list, *, update_production_readme: bool = True):
+def generate_documentation(
+    documents: list[dict[str, Any]], *, update_production_readme: bool = True
+) -> None:
     """Generate comprehensive source provenance documentation with portable relative links."""
     print("=== STEP 3: Generating documentation (sources/README.md & production/SOURCES.md) ===")
 
     _, name_to_relpath = build_production_index()
-    by_mfg: dict[str, list[dict]] = {}
+    by_mfg: dict[str, list[dict[str, Any]]] = {}
     for d in documents:
         by_mfg.setdefault(d["manufacturer"], []).append(d)
 
@@ -1400,7 +1403,10 @@ def generate_documentation(documents: list, *, update_production_readme: bool = 
         for entry in unlinked_legacy:
             mfg_name = str(entry["manufacturer"])
             classification = str(entry["classification"])
-            ranges_list = [str(r) for r in entry.get("production_ranges") or ()]
+            raw_ranges = entry.get("production_ranges")
+            ranges_list = (
+                [str(r) for r in raw_ranges] if isinstance(raw_ranges, (list, tuple)) else []
+            )
             ranges_md = ", ".join(f"`{r}`" for r in ranges_list[:5])
             if len(ranges_list) > 5:
                 ranges_md += f" *(+{len(ranges_list) - 5} more)*"

@@ -301,6 +301,306 @@ class TestExtractorErrorHandlingEdgeCases(unittest.TestCase):
         gen = self.ex.extract_from_pdf("/nonexistent/file.pdf", pages="abc")
         self.assertEqual(list(gen), [])
 
+    def test_pdf_invalid_page_logs_error(self):
+        from unittest.mock import patch
+
+        logging.disable(logging.NOTSET)
+        with patch("logging.error") as mock_err:
+            res = list(self.ex.extract_from_pdf("dummy.pdf", pages="invalid"))
+            self.assertEqual(res, [])
+            mock_err.assert_called()
+
+    def test_csv_utf16_file(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = os.path.join(tmpdir, "utf16.csv")
+            with open(path, "w", encoding="utf-16", newline="") as f:
+                f.write("Address,Name,Type\n300,Speed,U16\n")
+            tables = self.ex.extract_from_csv(path)
+            rows = list(self.ex.map_and_clean(tables))
+            self.assertGreaterEqual(len(rows), 1)
+            self.assertEqual(rows[0]["Address"], "300")
+
+    def test_valid_xml_extraction_and_dedup(self):
+        xml = (
+            '<?xml version="1.0"?>\n<registers>\n'
+            "  <register><Address>1000</Address><Name>Temperature</Name>"
+            "<Type>U16</Type></register>\n"
+            "  <register><Address>1000</Address><Name>Temperature</Name>"
+            "<Type>U16</Type></register>\n"
+            "  <register><Address>1001</Address><Name>Humidity</Name>"
+            "<Type>U16</Type></register>\n</registers>"
+        )
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = os.path.join(tmpdir, "regs.xml")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(xml)
+            tables = self.ex.extract_from_xml(path)
+            rows = list(self.ex.map_and_clean(tables))
+            self.assertEqual(len(rows), 2)
+            names = [r.get("Name") for r in rows]
+            self.assertIn("Temperature", names)
+
+    def test_infer_table_columns_edge_cases(self):
+        from DefFileGenerator.extractor import Extractor
+
+        table = [
+            ["0x1000", "U16", "RO", "Test Reg 1", "1", "V", "1"],
+            ["0x1001", "I32", "RW", "Test Reg 2", "2", "A", "10"],
+        ]
+        headers = Extractor._infer_table_columns(table)
+        self.assertIsNotNone(headers)
+        self.assertIn("Address", headers)
+        self.assertIn("Type", headers)
+
+        self.assertIsNone(Extractor._infer_table_columns([]))
+        self.assertIsNone(Extractor._infer_table_columns([["val1"]]))
+        self.assertIsNone(Extractor._infer_table_columns([["1", "2", "3"], ["4", "5", "6"]]))
+
+    def test_corrupted_excel_zip(self):
+        with tempfile.NamedTemporaryFile(suffix=".xlsx", delete=False) as tmp:
+            tmp.write(b"NOT A ZIP OR EXCEL FILE")
+            tmp_path = tmp.name
+        try:
+            gen_list_corrupt = list(self.ex.extract_from_excel(tmp_path))
+            self.assertEqual(len(gen_list_corrupt), 1)
+            self.assertEqual(list(gen_list_corrupt[0]), [])
+        finally:
+            if os.path.exists(tmp_path):
+                os.unlink(tmp_path)
+
+    def test_extractor_main_cli_csv_with_mapping(self):
+        import csv
+        import json
+        import sys
+        from unittest.mock import patch
+
+        from DefFileGenerator import extractor
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            input_csv = os.path.join(tmpdir, "input_map.csv")
+            output_csv = os.path.join(tmpdir, "output_map.csv")
+            mapping_json = os.path.join(tmpdir, "mapping.json")
+
+            with open(input_csv, "w", encoding="utf-8") as f:
+                f.write("Reg,VarName,DType\n")
+                f.write("100,Volt,uint16\n")
+
+            with open(mapping_json, "w", encoding="utf-8") as f:
+                json.dump({"Address": "Reg", "Name": "VarName", "Type": "DType"}, f)
+
+            test_argv = [
+                "extractor.py",
+                input_csv,
+                "-o",
+                output_csv,
+                "--mapping",
+                mapping_json,
+                "--address-offset",
+                "10",
+            ]
+            with patch.object(sys, "argv", test_argv):
+                extractor.main()
+
+            self.assertTrue(os.path.exists(output_csv))
+            with open(output_csv, encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+                self.assertEqual(len(rows), 1)
+                self.assertEqual(rows[0]["Address"], "110")
+
+    def test_fuzzy_header_score_and_matching(self):
+        from DefFileGenerator.extractor import Extractor
+
+        self.assertEqual(Extractor._fuzzy_header_score("", ["Address"]), 0.0)
+        self.assertEqual(Extractor._fuzzy_header_score("abc", ["Address"]), 0.0)
+        self.assertLess(
+            Extractor._fuzzy_header_score("xyz_random_column", ["Register Address"]), 0.5
+        )
+        score = Extractor._fuzzy_header_score("s s e r d d a", ["Address"])
+        self.assertGreaterEqual(score, 0.75)
+        self.assertTrue(Extractor._fuzzy_header_matches("s s e r d d a", ["Address"]))
+
+    def test_extract_from_csv_nul_bytes_raises(self):
+        from DefFileGenerator.extractor import ExtractionError
+
+        with tempfile.NamedTemporaryFile("wb", suffix=".csv", delete=False) as f:
+            f.write(b"Address,Name\x00,Type\n30001,Test,U16")
+            tmp_path = f.name
+        try:
+            tables = list(self.ex.extract_from_csv(tmp_path))
+            self.assertEqual(len(tables), 1)
+            with self.assertRaises(ExtractionError):
+                list(tables[0])
+        finally:
+            if os.path.exists(tmp_path):
+                os.unlink(tmp_path)
+
+    def test_map_and_clean_gain_inversion_and_byte_length(self):
+        raw_tables = [
+            [
+                {
+                    "Register": "30001",
+                    "Description": "Active Power",
+                    "Data Type": "STRING",
+                    "Qty": "10",
+                    "Gain": "100",
+                }
+            ]
+        ]
+        mapped = list(self.ex.map_and_clean(raw_tables, address_offset=0))
+        self.assertEqual(len(mapped), 1)
+        row = mapped[0]
+        self.assertEqual(row["Address"], "30001_20")
+        self.assertEqual(row["Factor"], "0.01")
+
+
+def test_extractor_deep_excel_zip_and_pdf_edges(tmp_path) -> None:
+    import sys
+    import zipfile
+    from unittest.mock import MagicMock, patch
+
+    import pytest
+
+    from DefFileGenerator.extractor import ExtractionError, Extractor
+    from DefFileGenerator.extractor import main as extractor_main
+
+    ext = Extractor()
+
+    excel_file = tmp_path / "huge.xlsx"
+    with zipfile.ZipFile(excel_file, "w") as zf:
+        zf.writestr("xl/worksheets/sheet1.xml", b"x" * 100)
+
+    with patch("zipfile.ZipFile") as mock_zip:
+        mock_archive = MagicMock()
+        mock_member = MagicMock()
+        mock_member.file_size = 100 * 1024 * 1024
+        mock_archive.infolist.return_value = [mock_member]
+        mock_zip.return_value.__enter__.return_value = mock_archive
+        with pytest.raises(ExtractionError, match="archive member size"):
+            list(ext.extract_from_excel(str(excel_file)))
+
+    with patch("zipfile.ZipFile") as mock_zip:
+        mock_archive = MagicMock()
+        mock_archive.infolist.return_value = [
+            MagicMock(file_size=50 * 1024 * 1024) for _ in range(3)
+        ]
+        mock_zip.return_value.__enter__.return_value = mock_archive
+        with pytest.raises(ExtractionError, match="maximum expanded archive size"):
+            list(ext.extract_from_excel(str(excel_file)))
+
+    fake_xls = tmp_path / "legacy.xls"
+    fake_xls.write_bytes(b"not a zip file")
+    with patch("DefFileGenerator.extractor.xlrd") as mock_xlrd:
+        mock_wb = MagicMock()
+        mock_wb.sheet_names.return_value = ["Sheet1"]
+        mock_ws = MagicMock()
+        mock_ws.nrows = 2
+        mock_ws.ncols = 2
+        mock_ws.cell_value.side_effect = lambda r, c: f"val_{r}_{c}"
+        mock_wb.sheet_by_name.return_value = mock_ws
+        mock_xlrd.open_workbook.return_value = mock_wb
+        sheets = list(ext.extract_from_excel(str(fake_xls)))
+        assert len(sheets) == 1
+        assert len(list(sheets[0])) > 0
+
+    pdf_path = tmp_path / "dummy.pdf"
+    pdf_path.write_bytes(b"%PDF-1.4 dummy")
+    with patch("pdfplumber.open") as mock_pdf_open:
+        mock_pdf = MagicMock()
+        pages_mock = [MagicMock() for _ in range(10)]
+        for p in pages_mock:
+            p.extract_tables.return_value = [[["Address", "Type"], ["100", "U16"]]]
+        mock_pdf.pages = pages_mock
+        mock_pdf_open.return_value.__enter__.return_value = mock_pdf
+        tables = list(ext.extract_from_pdf(str(pdf_path), pages="5-3"))
+        assert len(tables) == 3
+
+        res_list = list(ext.extract_from_pdf(str(pdf_path), pages=[1, 2]))
+        assert len(res_list) == 2
+
+    text_pdf = tmp_path / "text.pdf"
+    text_pdf.write_bytes(b"%PDF-1.4 text")
+    with patch("pdfplumber.open") as mock_pdf_open:
+        mock_pdf = MagicMock()
+        page_mock = MagicMock()
+        page_mock.extract_tables.return_value = []
+        page_mock.extract_text.return_value = "40001 2 U16 ActivePower\n40003 1 U16 ReactivePower"
+        mock_pdf.pages = [page_mock]
+        mock_pdf_open.return_value.__enter__.return_value = mock_pdf
+        tables = list(ext.extract_from_pdf(str(text_pdf)))
+        assert len(tables) == 1
+        rows = list(tables[0])
+        assert len(rows) == 2
+        assert rows[0]["Address"] == "40001"
+        assert rows[0]["Type"] == "U16"
+        assert rows[0]["Name"] == "ActivePower"
+
+    bad_csv = tmp_path / "bad.csv"
+    bad_csv.write_text("a,b,c\n1,2,3\n", encoding="utf-8")
+    with patch(
+        "DefFileGenerator.extractor.csv.DictReader", side_effect=AttributeError("Unexpected")
+    ):
+        with pytest.raises(ExtractionError):
+            for t in ext.extract_from_csv(str(bad_csv)):
+                list(t)
+
+    bad_xml = tmp_path / "bad.xml"
+    bad_xml.write_text("<root><row><name>A</name></row></root>", encoding="utf-8")
+    with patch("defusedxml.ElementTree.parse", side_effect=ValueError("XML Error")):
+        tables = list(ext.extract_from_xml(str(bad_xml)))
+        assert len(tables) > 0
+        assert list(tables[0]) == []
+
+    mapped_hi_lo = list(
+        ext.map_and_clean(
+            [[{"HighByte": "12", "LowByte": "34", "Name": "CombinedVar", "Type": "U16"}]]
+        )
+    )
+    assert len(mapped_hi_lo) == 1
+    assert mapped_hi_lo[0]["Address"] == "4660"
+
+    empty_hi_lo = list(
+        ext.map_and_clean(
+            [iter([{"High Byte": "", "Low Byte": "", "Name": "Dummy", "Type": "U16"}])]
+        )
+    )
+    for reg in empty_hi_lo:
+        assert reg.get("Address") != "0x0000"
+
+    mapped_sf = list(
+        ext.map_and_clean(
+            [
+                [
+                    {"Address": "40001", "Name": "ScaledVar", "Type": "U16", "ScaleFactor": "2"},
+                    {
+                        "Address": "40002",
+                        "Name": "InvertedGainVar",
+                        "Type": "U16",
+                        "ScaleFactor": "0.1",
+                    },
+                ]
+            ]
+        )
+    )
+    assert mapped_sf[0]["Factor"] == "100.0"
+    assert mapped_sf[1]["Factor"] == "10.0"
+
+    csv_input = tmp_path / "registers_input.csv"
+    csv_input.write_text("Address,Name,Type\n100,TestReg,U16\n", encoding="utf-8")
+    out_file = tmp_path / "output_registers.csv"
+    with patch.object(sys, "argv", ["extractor.py", str(csv_input), "-o", str(out_file)]):
+        extractor_main()
+    assert out_file.is_file()
+    assert "TestReg" in out_file.read_text(encoding="utf-8")
+
+    excel_dummy = tmp_path / "test_cli.xlsx"
+    excel_dummy.write_bytes(b"dummy")
+    with patch(
+        "DefFileGenerator.extractor.Extractor.extract_from_excel",
+        return_value=[iter([{"Name": "A", "Address": "10"}])],
+    ):
+        with patch.object(sys, "argv", ["extractor.py", str(excel_dummy)]):
+            extractor_main()
+
 
 if __name__ == "__main__":
     unittest.main()

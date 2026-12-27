@@ -19,7 +19,7 @@ from DefFileGenerator.production_governor import verify_file_pillars  # noqa: E4
 from DefFileGenerator.webdynsun_ini import verify_webdynsun_ini  # noqa: E402
 
 
-def main():
+def main() -> None:
     target = Path(sys.argv[1]) if len(sys.argv) > 1 else WORKSPACE_DIR / "production"
 
     if not target.exists():

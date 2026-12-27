@@ -750,6 +750,60 @@ def test_compile_target_guards_source_overwrite_and_requires_force(
     assert "Voltage" in existing_art.read_text(encoding="utf-8")
 
 
+def test_quality_scorecard_exact_error_overlap_and_header_boundaries() -> None:
+    from DefFileGenerator.core.compiler import compute_quality_scorecard
+    from DefFileGenerator.core.models import ValidationIssue, ValidationReport
+
+    header_only = "Modbus;Meter;Mfg;Mod;;;;;;;\r\n"
+    sc_empty = compute_quality_scorecard(
+        header_only, ValidationReport(is_valid=True, register_count=0, issues=[])
+    )
+    assert sc_empty.score == 0
+    assert sc_empty.grade == "F"
+
+    csv_one_row = "Modbus;Meter;Mfg;Mod;;;;;;;\r\n1;3;0;U16;;Power;P_AC;1.0;0.0;W;4\r\n"
+
+    # Non-error warning does not deduct syntax_pts or overlap_pts
+    warn_rep = ValidationReport(
+        is_valid=True,
+        register_count=1,
+        issues=[ValidationIssue(line=2, severity="WARNING", code="UNIT_WARN", field="Unit", message="w")],
+    )
+    sc_warn = compute_quality_scorecard(csv_one_row, warn_rep)
+    assert sc_warn.dimensions["syntax_and_pillars"] == 40
+    assert sc_warn.dimensions["overlap_hygiene"] == 15
+
+    # One ERROR issue even with is_valid=True deducts 10 syntax points
+    one_err = ValidationReport(
+        is_valid=True,
+        register_count=1,
+        issues=[ValidationIssue(line=2, severity="ERROR", code="BAD", field="Info1", message="e")],
+    )
+    sc_one_err = compute_quality_scorecard(csv_one_row, one_err)
+    assert sc_one_err.dimensions["syntax_and_pillars"] == 30
+
+    # 5 ERROR issues and 4 ADDRESS_OVERLAP issues clamp at 0
+    many_err = ValidationReport(
+        is_valid=False,
+        register_count=1,
+        issues=[
+            *[
+                ValidationIssue(line=2, severity="ERROR", code="BAD", field="Info1", message="e")
+                for _ in range(5)
+            ],
+            *[
+                ValidationIssue(
+                    line=2, severity="WARNING", code="ADDRESS_OVERLAP", field="Info2", message="o"
+                )
+                for _ in range(4)
+            ],
+        ],
+    )
+    sc_clamped = compute_quality_scorecard(csv_one_row, many_err)
+    assert sc_clamped.dimensions["syntax_and_pillars"] == 0
+    assert sc_clamped.dimensions["overlap_hygiene"] == 0
+
+
 def test_pyproject_declares_ocr_optional_dependency() -> None:
     import tomllib
 
