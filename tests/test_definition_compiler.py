@@ -767,7 +767,9 @@ def test_quality_scorecard_exact_error_overlap_and_header_boundaries() -> None:
     warn_rep = ValidationReport(
         is_valid=True,
         register_count=1,
-        issues=[ValidationIssue(line=2, severity="WARNING", code="UNIT_WARN", field="Unit", message="w")],
+        issues=[
+            ValidationIssue(line=2, severity="WARNING", code="UNIT_WARN", field="Unit", message="w")
+        ],
     )
     sc_warn = compute_quality_scorecard(csv_one_row, warn_rep)
     assert sc_warn.dimensions["syntax_and_pillars"] == 40

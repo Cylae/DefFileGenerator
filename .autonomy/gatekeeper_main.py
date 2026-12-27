@@ -164,9 +164,13 @@ def enqueue(tasks: list[JSON], finding: str) -> None:
         )
         tasks.append(task)
         next(t for t in tasks if t["id"] == "release")["depends_on"].append(key)
-    task["retries"] += 1
+    retries = task.get("retries")
+    if type(retries) is not int or retries < 0:
+        raise ValueError("Invalid task retries")
+    retries += 1
+    task["retries"] = retries
     task["status"] = "FAILED"
-    if task["retries"] >= 3:
+    if retries >= 3:
         task["owner_agent"] = "architect"
     canonical_owner = resolve_agent_id(str(task["owner_agent"]))
     current_challenger = task.get("challenger_agent")
@@ -576,7 +580,7 @@ def main() -> int:
         return 0
     run_mode = "check" if args.check else (args.mode or "clean-room")
     with (HERE / "gatekeeper.lock").open("a+b") as lock:
-        if os.name == "nt":
+        if sys.platform == "win32":
             import msvcrt
 
             msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)

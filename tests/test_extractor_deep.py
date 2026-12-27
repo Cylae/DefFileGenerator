@@ -428,7 +428,7 @@ class TestExtractorErrorHandlingEdgeCases(unittest.TestCase):
         try:
             tables = list(self.ex.extract_from_csv(tmp_path))
             self.assertEqual(len(tables), 1)
-            with self.assertRaises(ExtractionError):
+            with self.assertRaisesRegex(ExtractionError, "NUL characters"):
                 list(tables[0])
         finally:
             if os.path.exists(tmp_path):
@@ -557,6 +557,7 @@ def test_extractor_deep_excel_zip_and_pdf_edges(tmp_path) -> None:
     )
     assert len(mapped_hi_lo) == 1
     assert mapped_hi_lo[0]["Address"] == "4660"
+    assert mapped_hi_lo[0]["Name"] == "CombinedVar"
 
     empty_hi_lo = list(
         ext.map_and_clean(
@@ -581,6 +582,7 @@ def test_extractor_deep_excel_zip_and_pdf_edges(tmp_path) -> None:
             ]
         )
     )
+    assert len(mapped_sf) == 2
     assert mapped_sf[0]["Factor"] == "100.0"
     assert mapped_sf[1]["Factor"] == "10.0"
 
@@ -590,7 +592,9 @@ def test_extractor_deep_excel_zip_and_pdf_edges(tmp_path) -> None:
     with patch.object(sys, "argv", ["extractor.py", str(csv_input), "-o", str(out_file)]):
         extractor_main()
     assert out_file.is_file()
-    assert "TestReg" in out_file.read_text(encoding="utf-8")
+    contents = out_file.read_text(encoding="utf-8")
+    assert "TestReg" in contents
+    assert "100" in contents
 
     excel_dummy = tmp_path / "test_cli.xlsx"
     excel_dummy.write_bytes(b"dummy")

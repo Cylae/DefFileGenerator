@@ -45,6 +45,8 @@ dev = [
   "ruff>=0.6",
   "mypy>=1.10",
   "bandit>=1.7",
+  "types-pyyaml>=6",
+  "hypothesis>=6",
 ]
 build = [
   "pyinstaller>=6.0",
@@ -173,8 +175,6 @@ module = [
   "fastapi.*",
   "starlette.*",
   "uvicorn.*",
-  "yaml",
-  "yaml.*",
 ]
 ignore_missing_imports = true
 

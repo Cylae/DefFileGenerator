@@ -147,8 +147,7 @@ def test_production_webdyn_validation(generator: Generator, file_path: Path):
 def test_mass_validation_of_tagged_definitions(generator: Generator) -> None:
     """Mass validation across 120 sample files in production/."""
     tagged_files = get_production_files()
-    if not tagged_files:
-        pytest.skip("production directory not found or empty.")
+    assert tagged_files, "production directory not found or empty."
 
     for f_path in tagged_files[:120]:
         report = generator.validate_csv_detailed(str(f_path), strict=False, strict_overlap=False)
@@ -163,12 +162,11 @@ def test_tagged_definitions_tag_uniqueness() -> None:
     from DefFileGenerator.knowledge_miner import is_canonical_sunpm_tag
 
     tagged_files = get_production_files()
-    if not tagged_files:
-        pytest.skip("production directory not found or empty.")
+    assert tagged_files, "production directory not found or empty."
 
     for f_path in tagged_files[::10]:
         seen_tags: set[str] = set()
-        with open(f_path, encoding="utf-8-sig", errors="ignore") as f:
+        with open(f_path, encoding="utf-8") as f:
             reader = csv.reader(f, delimiter=";")
             next(reader, None)
             for line_num, row in enumerate(reader, start=2):
@@ -187,25 +185,18 @@ _KNOWN_LEGACY_CMD_ACTION4_DIVERGENCES: frozenset[tuple[str, int, str]] = frozens
 def test_tagged_definitions_action_codes() -> None:
     """Verify command tags (CMD_*) across the full production catalog allow only write actions."""
     tagged_files = get_production_files()
-    if not tagged_files:
-        pytest.skip("production directory not found or empty.")
+    assert tagged_files, "production directory not found or empty."
 
     observed_divergences: set[tuple[str, int, str]] = set()
     for f_path in tagged_files:
-        with open(f_path, encoding="utf-8-sig", errors="ignore") as f:
+        with open(f_path, encoding="utf-8") as f:
             reader = csv.reader(f, delimiter=";")
             next(reader, None)
             for line_num, row in enumerate(reader, start=2):
                 if row and len(row) > 10:
                     tag = row[6].strip()
                     action = row[10].strip()
-                    if tag.startswith("CMD_") and action.upper() not in (
-                        "0",
-                        "1",
-                        "RW",
-                        "R/W",
-                        "W",
-                    ):
+                    if tag.startswith("CMD_") and action not in {"0", "1"}:
                         observed_divergences.add((f_path.name, line_num, tag))
 
     unexpected = observed_divergences - _KNOWN_LEGACY_CMD_ACTION4_DIVERGENCES

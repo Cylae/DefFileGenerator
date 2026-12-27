@@ -38,6 +38,17 @@ def test_repeated_failure_creates_one_dependency_and_escalates(gate):
     assert gate.ordered(tasks)[-1]["depends_on"].count(issue["id"]) == 1
 
 
+@pytest.mark.parametrize("retries", [True, -1, 1.5, "1", None])
+def test_enqueue_rejects_malformed_retry_without_mutation(gate, retries):
+    tasks = gate.ordered(gate.read(gate.HERE / "backlog.json"))
+    gate.enqueue(tasks, "invalid counter")
+    issue = next(t for t in tasks if t["title"] == "invalid counter")
+    issue["retries"] = retries
+    with pytest.raises(ValueError, match="retries"):
+        gate.enqueue(tasks, "invalid counter")
+    assert issue["retries"] is retries
+
+
 def test_dag_rejects_cycles_unknown_ids_and_arbitrary_commands(gate):
     tasks = gate.ordered(gate.read(gate.HERE / "backlog.json"))
     with pytest.raises(ValueError):
