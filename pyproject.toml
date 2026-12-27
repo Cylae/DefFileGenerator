@@ -175,6 +175,7 @@ module = [
   "fastapi.*",
   "starlette.*",
   "uvicorn.*",
+  "yaml.*",
 ]
 ignore_missing_imports = true
 

@@ -143,7 +143,7 @@ def build_home_assistant_config(
 
 def _dump_yaml(data: dict[str, Any]) -> str:
     try:
-        import yaml  # type: ignore[import-untyped]
+        import yaml
 
         return str(
             yaml.safe_dump(data, sort_keys=False, allow_unicode=True, default_flow_style=False)
