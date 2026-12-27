@@ -766,3 +766,42 @@ def test_virtual_lab_rejects_non_finite_and_none_delay_s() -> None:
             fault_spec={"mode": "none", "delay_s": None},
         )
     assert exc_info.value.status_code == 400
+
+
+def test_mixed_classic_conversion_keeps_64_bit_register() -> None:
+    source = b"Address,Name,Type,Factor,Unit\n100,Energy,U64,1,Wh\n104,Status,U32_W,1,\n"
+    response = client.post(
+        "/api/convert",
+        files={"file": ("registers.csv", source, "text/csv")},
+        data={"emit_classic_ini": "true", "verify_loopback": "true"},
+    )
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result["ini_stats"]["split64_count"] == 1
+    assert result["ini_stats"]["skipped_count"] == 0
+    assert result["loopback"]["ini_signals_verified"] == 2
+
+
+def test_unrepresentable_classic_target_fails_entire_web_export() -> None:
+    response = client.post(
+        "/api/convert",
+        files={"file": ("registers.csv", b"Address,Name,Type\n12,Power,F32_B\n", "text/csv")},
+        data={"export_targets": "ir_json,webdyn_classic"},
+    )
+    assert response.status_code == 400
+    assert "webdyn_classic" in response.json()["detail"]
+    assert "cannot represent" in response.json()["detail"]
+
+
+def test_failed_loopback_prevents_successful_web_export() -> None:
+    with patch(
+        "DefFileGenerator.virtual_lab.modbus_sim.verify_definition_loopback",
+        return_value={"passed": False, "mismatches": ["INI Status: expected 44, got 0"]},
+    ):
+        response = client.post(
+            "/api/convert",
+            files={"file": ("registers.csv", b"Address,Name,Type\n12,Status,U16\n", "text/csv")},
+            data={"emit_classic_ini": "true", "verify_loopback": "true"},
+        )
+    assert response.status_code == 400
+    assert "loopback" in response.json()["detail"]

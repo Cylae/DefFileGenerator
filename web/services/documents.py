@@ -556,39 +556,19 @@ def _convert_document(
     packing_breakdown: dict[str, Any] | None = None
     ini_path: Path | None = None
     if emit_classic_ini:
-        from DefFileGenerator.core.compiler import _UNREPRESENTABLE_CLASSIC_SWAPS
         from DefFileGenerator.webdynsun_ini import convert_sunpm_csv_to_webdynsun_ini
 
         ini_path = Path(os.path.dirname(output_path)) / "generated_definition.ini"
         ini_stats = {}
         try:
-            try:
-                convert_sunpm_csv_to_webdynsun_ini(
-                    Path(output_path), ini_path, split_64bit=True, optimize=True, stats=ini_stats
-                )
-            except ValueError as exc:
-                parsed_csv = list(
-                    csv.reader(
-                        io.StringIO(csv_content.lstrip("\ufeff"), newline=""),
-                        delimiter=";",
-                    )
-                )
-                has_bad_endian = any(
-                    len(r) > 3 and r[3].strip().upper() in _UNREPRESENTABLE_CLASSIC_SWAPS
-                    for r in parsed_csv[1:]
-                )
-                if has_bad_endian:
-                    raise ValueError(
-                        "Classic INI cannot represent non-native 16/32-bit byte swaps without data corruption"
-                    ) from exc
-                ini_stats = {}
-                convert_sunpm_csv_to_webdynsun_ini(
-                    Path(output_path),
-                    ini_path,
-                    split_64bit=False,
-                    optimize=True,
-                    stats=ini_stats,
-                )
+            convert_sunpm_csv_to_webdynsun_ini(
+                Path(output_path),
+                ini_path,
+                split_64bit=True,
+                allow_compatible_layouts=True,
+                optimize=True,
+                stats=ini_stats,
+            )
             ini_content = ini_path.read_bytes().decode("utf-8")
             ini_filename = out_filename.replace(".csv", ".ini")
             packing_breakdown = parse_ini_packing_breakdown(ini_content)
@@ -603,6 +583,10 @@ def _convert_document(
 
         try:
             loopback = verify_definition_loopback(Path(output_path), ini_path)
+            if not loopback.get("passed", False):
+                raise HTTPException(
+                    status_code=400, detail="Virtual Modbus loopback verification failed."
+                )
         except (OSError, ValueError, RuntimeError) as exc:
             raise HTTPException(
                 status_code=400, detail=f"Virtual Modbus loopback verification failed: {exc}"
@@ -638,6 +622,16 @@ def _convert_document(
             )
             exported = registry.export_many(ir_model, resolved_targets, context=ctx)
             for t_name, b_res in exported.items():
+                if not b_res.success or not b_res.artifacts:
+                    reason = next(
+                        (
+                            d["message"]
+                            for d in b_res.diagnostics
+                            if d.get("severity") == "ERROR" and d.get("message")
+                        ),
+                        "No valid artifact generated.",
+                    )
+                    raise ValueError(f"{t_name}: {reason}")
                 artifacts_out: list[dict[str, Any]] = []
                 for art in b_res.artifacts:
                     if isinstance(art.content, bytes):

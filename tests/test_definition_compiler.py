@@ -758,3 +758,55 @@ def test_pyproject_declares_ocr_optional_dependency() -> None:
     opt = data["project"]["optional-dependencies"]
     assert "ocr" in opt
     assert any(dep.startswith("pytesseract") for dep in opt["ocr"])
+
+
+@pytest.mark.parametrize("dtype", ["U8", "I16_B", "U32_W", "F32_W"])
+def test_mixed_classic_layout_keeps_split_in_compiler_and_backend(dtype: str) -> None:
+    rows = [
+        {"RegisterType": "3", "Address": "100", "Type": "U64_WB", "Name": "Energy"},
+        {"RegisterType": "3", "Address": "104", "Type": dtype, "Name": "Status"},
+    ]
+    compiler = DefinitionCompiler()
+    result = compiler.compile_rows(
+        rows, CompileOptions(emit_classic_ini=True, auto_tag=False, verify_loopback=True)
+    )
+    assert result.success and result.ini_content
+    assert result.ini_stats and result.ini_stats["split64_count"] == 1
+    assert result.ini_skipped == []
+    assert result.loopback and result.loopback["ini_signals_verified"] == 2
+    assert not any(d.get("code") == "INI_FALLBACK_NO_SPLIT64" for d in result.diagnostics)
+    assert ";Energy_LO;5;2;1;" in result.ini_content
+    assert ";Energy_HI;5;2;3;" in result.ini_content
+    exported = compiler.compile_rows(
+        rows, CompileOptions(export_targets=("webdyn_classic",), auto_tag=False)
+    )
+    assert exported.success
+    assert exported.exported_targets["webdyn_classic"].primary_text == result.ini_content
+
+
+@pytest.mark.parametrize("dtype", ["U8_B", "I8_B", "U8_WB", "I8_WB", "F32_B"])
+def test_unrepresentable_classic_swap_preserves_outputs(tmp_path: Path, dtype: str) -> None:
+    output = tmp_path / "previous.ini"
+    output.write_bytes(b"previous")
+    rows = [{"RegisterType": "3", "Address": "104", "Type": dtype, "Name": "Status"}]
+    with pytest.raises(ValueError, match="cannot represent"):
+        DefinitionCompiler().compile_rows(rows, CompileOptions(auto_tag=False), output_ini=output)
+    assert output.read_bytes() == b"previous"
+
+
+def test_incomplete_classic_cannot_silently_drop_registers(tmp_path: Path) -> None:
+    rows = [
+        {"RegisterType": "3", "Address": "100", "Type": "U64", "Name": "Energy"},
+        {"RegisterType": "3", "Address": "104", "Type": "U16", "Name": "Status"},
+        {"RegisterType": "3", "Address": "105", "Type": "IP", "Name": "Address"},
+    ]
+    output = tmp_path / "previous.ini"
+    output.write_bytes(b"previous")
+    with pytest.raises(ValueError, match="incomplete"):
+        DefinitionCompiler().compile_rows(rows, CompileOptions(auto_tag=False), output_ini=output)
+    assert output.read_bytes() == b"previous"
+    exported = DefinitionCompiler().compile_rows(
+        rows, CompileOptions(auto_tag=False, export_targets=("webdyn_classic",))
+    )
+    assert not exported.success
+    assert not exported.exported_targets["webdyn_classic"].artifacts

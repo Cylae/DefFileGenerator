@@ -36,23 +36,6 @@ from DefFileGenerator.io_utils import (
     version_ledger_path,
 )
 
-_UNREPRESENTABLE_CLASSIC_SWAPS: frozenset[str] = frozenset(
-    {
-        "U16_W",
-        "U16_WB",
-        "I16_W",
-        "I16_WB",
-        "U32_B",
-        "U32_WB",
-        "I32_B",
-        "I32_WB",
-        "S32_B",
-        "S32_WB",
-        "F32_B",
-        "F32_WB",
-    }
-)
-
 
 @dataclass
 class CompileOptions:
@@ -503,48 +486,19 @@ class DefinitionCompiler:
             ini_skipped: list[str] = []
             if options.emit_classic_ini or target_ini is not None:
                 ini_stats = {}
-                try:
-                    _, ini_skipped = convert_sunpm_csv_to_webdynsun_ini(
-                        stage_csv,
-                        stage_ini,
-                        split_64bit=options.ini_split_64bit,
-                        optimize=options.ini_optimize,
-                        max_gap=options.ini_max_gap,
-                        max_read_regs=options.ini_max_read_regs,
-                        stats=ini_stats,
-                    )
-                except ValueError as exc:
-                    if not options.ini_split_64bit:
-                        raise
-                    parsed_csv = list(
-                        csv.reader(io.StringIO(csv_content, newline=""), delimiter=";")
-                    )
-                    has_bad_endian = any(
-                        len(r) > 3 and r[3].strip().upper() in _UNREPRESENTABLE_CLASSIC_SWAPS
-                        for r in parsed_csv[1:]
-                    )
-                    if has_bad_endian:
-                        raise ValueError(
-                            "Classic INI cannot represent non-native 16/32-bit byte swaps without data corruption"
-                        ) from exc
-                    diagnostics.append(
-                        {
-                            "line": 0,
-                            "code": "INI_FALLBACK_NO_SPLIT64",
-                            "field": "ini",
-                            "message": str(exc),
-                        }
-                    )
-                    ini_stats = {}
-                    _, ini_skipped = convert_sunpm_csv_to_webdynsun_ini(
-                        stage_csv,
-                        stage_ini,
-                        split_64bit=False,
-                        optimize=options.ini_optimize,
-                        max_gap=options.ini_max_gap,
-                        max_read_regs=options.ini_max_read_regs,
-                        stats=ini_stats,
-                    )
+                ini_events: list[dict[str, Any]] = []
+                _, ini_skipped = convert_sunpm_csv_to_webdynsun_ini(
+                    stage_csv,
+                    stage_ini,
+                    split_64bit=options.ini_split_64bit,
+                    allow_compatible_layouts=True,
+                    diagnostics=ini_events,
+                    optimize=options.ini_optimize,
+                    max_gap=options.ini_max_gap,
+                    max_read_regs=options.ini_max_read_regs,
+                    stats=ini_stats,
+                )
+                diagnostics.extend(item for item in ini_events if item.get("severity") == "WARNING")
                 ini_content = stage_ini.read_bytes().decode("utf-8")
 
             loopback: dict[str, Any] | None = None

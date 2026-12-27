@@ -284,10 +284,30 @@ def read_split_metadata(text: str) -> list[dict[str, Any]]:
     return pairs
 
 
+class UnrepresentableClassicSwap(ValueError):
+    """The Classic variable type would decode the bytes in the wrong order."""
+
+
+def _compatible_classic_layout(dtype: str, address: str, fc: int) -> bool:
+    """Allow only layouts the compiler can lower without dropping other registers."""
+    if dtype in {"U8", "I8", "U8_W", "I8_W"}:
+        # Classic varType 2 reads the low byte. A one-word swap is a no-op.
+        return "_" not in address or address.endswith("_1")
+    if dtype == "BITS":
+        # A coil/discrete input is one bit. IR v3 also uses _0_16 for a bare coil.
+        return fc in {1, 2} and address.endswith(("_1", "_0_16"))
+    if dtype in {"U16_B", "I16_B", "U32_W", "I32_W", "S32_W", "F32_W", "FLOAT32_W"}:
+        return True
+    if "_" in dtype:
+        raise UnrepresentableClassicSwap(f"Classic INI cannot represent {dtype} byte swaps")
+    return False
+
+
 def render_webdynsun_ini_from_rows(
     rows: list[list[str]],
     *,
     split_64bit: bool = False,
+    allow_compatible_layouts: bool = False,
     diagnostics: list[dict[str, Any]] | None = None,
     max_gap: int = 0,
     max_read_regs: int = MAX_WEBDYNSUN_READ_REGS,
@@ -300,6 +320,7 @@ def render_webdynsun_ini_from_rows(
     Returns (ini_text, skipped_diagnostics). Invalid scaling raises ValueError.
     With split_64bit, each counter gets one dedicated read and two raw U32 variables.
     The JSON comment retains signedness, byte/word order and post-assembly scaling.
+    Compilers may also enable compatible Classic layouts without weakening split checks.
     """
     if not (0 <= max_gap <= 32):
         raise ValueError(f"max_gap must be in 0..32, got {max_gap}")
@@ -308,6 +329,7 @@ def render_webdynsun_ini_from_rows(
             f"max_read_regs must be in 1..{MAX_WEBDYNSUN_REQUEST_REGS}, got {max_read_regs}"
         )
 
+    used_compatibility = False
     parsed_vars: list[_SunVar] = []
     skipped: list[str] = []
     split_notes: list[str] = []
@@ -349,8 +371,15 @@ def render_webdynsun_ini_from_rows(
                 or (dtype_u == "BITS" and (fc not in {1, 2} or not raw_addr.endswith("_0_1")))
             )
         ):
-            skip(row_num, f"Row {row_num}: Classic cannot preserve {dtype_u} layout at {raw_addr}")
-            continue
+            if not allow_compatible_layouts or not _compatible_classic_layout(
+                dtype_u, raw_addr, fc
+            ):
+                skip(
+                    row_num,
+                    f"Row {row_num}: Classic cannot preserve {dtype_u} layout at {raw_addr}",
+                )
+                continue
+            used_compatibility = True
         meta = _parse_addr_and_meta(raw_addr, "U32" if split else dtype_u)
         if meta is None:
             skip(
@@ -591,6 +620,17 @@ def render_webdynsun_ini_from_rows(
             }
         )
 
+    if used_compatibility and diagnostics is not None:
+        diagnostics.append(
+            {
+                "line": 0,
+                "severity": "WARNING",
+                "code": "INI_COMPATIBLE_LAYOUT" if split_notes else "INI_FALLBACK_NO_SPLIT64",
+                "field": "ini",
+                "message": "Used Classic compatibility layouts for non-64-bit registers.",
+            }
+        )
+
     header_notes = "".join(note + "\n" for note in split_notes)
     if skipped:
         safe_notes = [_INI_LINE_BREAK_RE.sub(" ", s).strip() for s in skipped[:25]]
@@ -697,6 +737,7 @@ def convert_sunpm_csv_to_webdynsun_ini(
     ini_path: Path,
     *,
     split_64bit: bool = False,
+    allow_compatible_layouts: bool = False,
     diagnostics: list[dict[str, Any]] | None = None,
     optimize: bool = False,
     max_gap: int | None = None,
@@ -737,6 +778,7 @@ def convert_sunpm_csv_to_webdynsun_ini(
     content, skipped = render_webdynsun_ini_from_rows(
         data_rows,
         split_64bit=split_64bit,
+        allow_compatible_layouts=allow_compatible_layouts,
         diagnostics=diagnostics,
         max_gap=eff_max_gap,
         max_read_regs=eff_max_read,

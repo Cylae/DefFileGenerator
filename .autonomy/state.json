@@ -1,7 +1,7 @@
 {
   "phase": "IN_PROGRESS",
   "branch": "fix/dev-validation",
-  "commit": "b6096f17",
+  "commit": "5c5a0fd5",
   "assignments": {
     "archaeologist": "discovery",
     "architect": "integration",
@@ -46,8 +46,21 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Verify complete split64 conversions and propagate failed API verification.",
+  "next_micro_task": "Reserve all CLI output destinations before generation and verify help under CP1252.",
   "work_log": [
+    {
+      "done": "Keep 64-bit halves in compatible mixed layouts. Reject unsupported conversions and propagate failed backend or loopback results to Web Studio.",
+      "sources": [
+        "DefFileGenerator/core/backends/webdyn_classic.py",
+        "DefFileGenerator/core/compiler.py",
+        "DefFileGenerator/webdynsun_ini.py",
+        "web/services/documents.py",
+        "tests/test_web_v2_routers.py",
+        "tests/test_definition_compiler.py"
+      ],
+      "date": "2026-12-27",
+      "base_commit": "5c5a0fd5"
+    },
     {
       "done": "Omit reserve and padding labels from generated Webdyn definitions even when disabled. Keep legitimate action 0 rows and unmodified source facts.",
       "sources": [
@@ -283,6 +296,6 @@
       }
     ]
   },
-  "commit_hash": "b6096f17",
-  "updated_at": "2026-12-27T07:29:23+00:00"
+  "commit_hash": "5c5a0fd5",
+  "updated_at": "2026-12-27T07:30:33+00:00"
 }
