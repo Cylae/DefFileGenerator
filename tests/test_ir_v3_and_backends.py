@@ -978,3 +978,21 @@ def test_compile_rows_sort_and_drop_preserve_source_fact_provenance() -> None:
     assert direct_ir.registers[1].source_fact is not None
     assert direct_ir.registers[1].source_fact.page_number == 12
     assert direct_ir.registers[1].source_fact.is_ocr is True
+
+
+def test_webdyn_exports_filter_reserved_labels_but_keep_disabled_points() -> None:
+    rows = [
+        {"Address": i, "Type": "U16", "Name": name, "Action": "0"}
+        for i, name in enumerate(("reserve", "Auxiliary", "Reserved 12", "Reserve power"))
+    ]
+    ir = ir_from_extracted_rows(rows)
+    assert len(ir.registers) == 4
+    direct = BackendRegistry.default().export_many(ir, ["webdyn_sunpm"])["webdyn_sunpm"]
+    compiled = DefinitionCompiler().compile_rows(rows, CompileOptions(auto_tag=False))
+    assert direct.success and compiled.success
+    for text in (str(direct.artifacts[0].content), compiled.csv_content):
+        output = list(csv.reader(text.splitlines(), delimiter=";"))[1:]
+        assert [(r[0], r[2], r[5], r[10]) for r in output] == [
+            ("1", "1", "Auxiliary", "0"),
+            ("2", "3", "Reserve power", "0"),
+        ]

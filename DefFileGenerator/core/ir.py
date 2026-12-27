@@ -24,6 +24,7 @@ from typing import Annotated, Any, Literal
 from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
 
 from DefFileGenerator.core.models import (
+    _PLACEHOLDER_NAME,
     ALLOWED_ACTIONS,
     MAX_MODBUS_ADDRESS,
     MIN_MODBUS_ADDRESS,
@@ -1154,6 +1155,8 @@ def ir_to_webdyn_rows(ir_model: IRModel) -> list[dict[str, str]]:
     """Lower an IRModel into 11-column WebdynSunPM row dictionaries."""
     out: list[dict[str, str]] = []
     for reg in ir_model.registers:
+        if _PLACEHOLDER_NAME.fullmatch(reg.name.strip()):
+            continue
         coef_a, coef_b = calculate_coefficients(
             repr(reg.factor), repr(reg.offset), "0", reject_invalid=True
         )

@@ -97,14 +97,19 @@ def _generate_twice(source: Path) -> list[list[str]]:
 def test_real_pdf_continuation_types_scaling_and_boundary(tmp_path: Path) -> None:
     source = tmp_path / "inverter.pdf"
     source.write_bytes(_pdf_manual())
+    parser = Extractor()
+    extracted = list(parser.map_and_clean(parser.extract_from_pdf(str(source))))
+    assert [(r["Name"], r["Action"]) for r in extracted if r["Address"] == "4"] == [
+        ("Reserved", "0")
+    ]
     rows = _generate_twice(source)
     assert [(r[2], r[3], r[7]) for r in rows] == [
         ("0", "F32", "0.100000"),
         ("2", "F32", "1.000000"),
-        ("4", "U16", "1.000000"),
         ("65532", "U64", "0.001000"),
     ]
-    assert rows[2][10] == "0"  # Reserved entries are disabled in SunPM.
+    assert [r[0] for r in rows] == ["1", "2", "3"]
+    assert all(r[5] != "Reserved" for r in rows)
 
 
 def test_merged_xlsx_with_uncached_formula_and_hex(tmp_path: Path) -> None:

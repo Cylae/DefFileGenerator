@@ -406,9 +406,7 @@ class Generator:
                 logging.warning(f"Line {line_num}: Skipping row with missing Name and Address.")
                 continue
 
-            if (
-                _PLACEHOLDER_NAME.fullmatch(name) and action != "0"
-            ) or dtype_raw.casefold() == "pad":
+            if _PLACEHOLDER_NAME.fullmatch(name) or dtype_raw.casefold() == "pad":
                 self._record(line_num, "RESERVED", "Name", "Skipped reserved or padding entry")
                 logging.info("Line %s: Skipping reserved or padding entry", line_num)
                 continue

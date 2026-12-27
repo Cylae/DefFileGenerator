@@ -1,7 +1,7 @@
 {
   "phase": "IN_PROGRESS",
   "branch": "fix/dev-validation",
-  "commit": "96133359",
+  "commit": "b6096f17",
   "assignments": {
     "archaeologist": "discovery",
     "architect": "integration",
@@ -46,8 +46,19 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Filter vendor placeholders from both normal and IR Webdyn exports.",
+  "next_micro_task": "Verify complete split64 conversions and propagate failed API verification.",
   "work_log": [
+    {
+      "done": "Omit reserve and padding labels from generated Webdyn definitions even when disabled. Keep legitimate action 0 rows and unmodified source facts.",
+      "sources": [
+        "DefFileGenerator/def_gen.py",
+        "DefFileGenerator/core/ir.py",
+        "tests/test_manual_corpus.py",
+        "tests/test_ir_v3_and_backends.py"
+      ],
+      "date": "2026-12-27",
+      "base_commit": "b6096f17"
+    },
     {
       "done": "Keep decimal Modicon references and inferred function codes consistent across CLI, compiler and Web Studio. Resolve the convention before applying the offset.",
       "sources": [
@@ -272,6 +283,6 @@
       }
     ]
   },
-  "commit_hash": "96133359",
-  "updated_at": "2026-12-27T07:27:26+00:00"
+  "commit_hash": "b6096f17",
+  "updated_at": "2026-12-27T07:29:23+00:00"
 }
