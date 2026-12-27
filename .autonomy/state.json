@@ -1,7 +1,7 @@
 {
   "phase": "IN_PROGRESS",
   "branch": "fix/dev-validation",
-  "commit": "38aae0bb",
+  "commit": "0552b89e",
   "assignments": {
     "archaeologist": "discovery",
     "architect": "integration",
@@ -46,8 +46,20 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Align the DER registry with SunSpec sources and validate manufacturer PICS workbooks.",
+  "next_micro_task": "Check Classic verification and split64 preview in the web lab.",
   "work_log": [
+    {
+      "done": "Derive DER 701, 702, 704 and 714 layouts from the archived SunSpec JSON models. Validate ports, types and scaling against Kaco and Fronius PICS and exclude unavailable measurements.",
+      "sources": [
+        "DefFileGenerator/sunspec/data/models.json",
+        "DefFileGenerator/sunspec/generator.py",
+        "DefFileGenerator/sunspec/models_registry.py",
+        "DefFileGenerator/sunspec/pics_parser.py",
+        "tests/test_sunspec_der_models.py"
+      ],
+      "date": "2026-12-27",
+      "base_commit": "0552b89e"
+    },
     {
       "done": "Reserve CLI outputs and implicit version ledgers before publishing multi-target results. Reject file/directory conflicts, preserve batch errors and support CP1252 help.",
       "sources": [
@@ -309,6 +321,6 @@
       }
     ]
   },
-  "commit_hash": "38aae0bb",
-  "updated_at": "2026-12-27T07:32:11+00:00"
+  "commit_hash": "0552b89e",
+  "updated_at": "2026-12-27T07:33:53+00:00"
 }

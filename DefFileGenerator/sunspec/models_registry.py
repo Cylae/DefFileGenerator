@@ -101,7 +101,7 @@ class SunSpecModelDef:
 
                     expanded_pt = SunSpecPoint(
                         offset=block_offset + pt.offset,
-                        symbol=f"{pt.symbol}_{r}",
+                        symbol=pt.symbol.format(i=r) if "{i}" in pt.symbol else f"{pt.symbol}_{r}",
                         data_type=pt.data_type,
                         register_count=pt.register_count,
                         scale_factor_point=pt.scale_factor_point,

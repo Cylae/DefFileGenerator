@@ -219,13 +219,29 @@ class SunSpecDefinitionGenerator:
                     target.base_address - pics_doc.base_address
                 )
 
+            declared_ports = pics_model.declared_port_count if pics_model and mid == 714 else None
+            if (
+                declared_ports is not None
+                and mid in target.repeating_counts
+                and target.repeating_counts[mid] != declared_ports
+            ):
+                raise ValueError("SunSpec model 714 NPrt disagrees with requested count")
             num_repeats = target.repeating_counts.get(mid, 0)
             if type(num_repeats) is not int or not 0 <= num_repeats <= 64:
                 raise ValueError("SunSpec repeating count must be an integer in 0..64")
             if num_repeats == 0 and mid == 160:
                 num_repeats = 2  # Default to 2 MPPT strings if not specified
-            elif num_repeats == 0 and mid == 714:
-                num_repeats = 2  # Default to 2 DC ports if not specified
+            elif mid == 714 and mid not in target.repeating_counts:
+                if declared_ports is not None:
+                    num_repeats = declared_ports
+                elif pics_model and pics_model.length and pics_model.address:
+                    num_repeats = (
+                        pics_model.length - mdef.standard_length
+                    ) // mdef.repeating_block_length
+                    if not 0 <= num_repeats <= 64:
+                        raise ValueError(f"Invalid SunSpec model 714 length {pics_model.length}")
+                else:
+                    num_repeats = 2  # Default only when the document gives no port count.
 
             # Calculate actual model length L
             if mid == 1:
@@ -234,6 +250,17 @@ class SunSpecDefinitionGenerator:
                 actual_l = mdef.standard_length + num_repeats * mdef.repeating_block_length
             else:
                 actual_l = mdef.standard_length
+
+            if (
+                mid in {701, 702, 704, 714}
+                and pics_model
+                and pics_model.address
+                and pics_model.length
+            ):
+                if pics_model.length != actual_l:
+                    raise ValueError(
+                        f"SunSpec model {mid} length {pics_model.length} does not match expected {actual_l}"
+                    )
 
             # Get points resolved for this model
             points = mdef.get_points(num_repeats=num_repeats, l_common=l_common)
@@ -291,6 +318,24 @@ class SunSpecDefinitionGenerator:
                     excluded_unimplemented += 1
                     continue
 
+                if pics_model and mid in {701, 702, 704, 714}:
+                    declared = pics_model.points.get(pt.symbol)
+                    if declared and declared.address and pics_model.address:
+                        # Compare in the source workbook's address space, before rebasing.
+                        expected = pics_model.address + 2 + pt.offset
+                        if declared.address != expected:
+                            raise ValueError(
+                                f"SunSpec address mismatch for {mid}.{pt.symbol}: "
+                                f"expected {expected}, got {declared.address}"
+                            )
+                    if declared and declared.data_type.strip():
+                        dtype = declared.data_type.strip().lower()
+                        if dtype not in {pt.data_type, TYPE_MAPPING[pt.data_type].lower()}:
+                            raise ValueError(
+                                f"SunSpec type mismatch for {mid}.{pt.symbol}: "
+                                f"expected {pt.data_type}, got {dtype}"
+                            )
+
                 pt_addr = payload_base_addr + pt.offset
 
                 # Format Webdyn address (add string length suffix if string type)
@@ -326,6 +371,16 @@ class SunSpecDefinitionGenerator:
                             factor_str = f"{10.0**exponent:.6f}"
                         applied_fixed_sf[f"{mid}.{pt.symbol}"] = float(factor_str)
                     else:
+                        if (
+                            pics_doc
+                            and (mid, pt.scale_factor_point) in pics_doc.unimplemented_points
+                        ):
+                            excluded_unimplemented += 1
+                            warnings.append(
+                                f"Excluded {mid}.{pt.symbol}: scale factor {pt.scale_factor_point} "
+                                "is not supported and no fixed scale is available."
+                            )
+                            continue
                         # Dynamic scale factor: must be calculated at runtime from SF register
                         factor_str = "1.000000"
                         desc_suffix = f" [Dynamic SF: {pt.scale_factor_point}]"

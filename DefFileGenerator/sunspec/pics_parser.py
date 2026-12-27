@@ -31,11 +31,14 @@ from DefFileGenerator.sunspec.constants import (
     SUNS_MAGIC_HEX,
     SUNS_MAGIC_STR,
 )
+from DefFileGenerator.sunspec.models_registry import get_sunspec_model
 
 logger = logging.getLogger(__name__)
 
 RE_NUMERIC_SHEET = re.compile(r"^(?:model[_\s]*)?(\d{1,5})$", re.IGNORECASE)
-RE_MODULE_POINT = re.compile(r"^(?:module|string|port|mppt)[._\s]*(\d+)[._\s]+(.+)$", re.IGNORECASE)
+RE_MODULE_POINT = re.compile(
+    r"^(?:module|string|port|prt|mppt)[._\s]*(\d+)[._\s]+(.+)$", re.IGNORECASE
+)
 
 UNIMPLEMENTED_KEYWORDS = frozenset(
     {
@@ -52,6 +55,23 @@ UNIMPLEMENTED_KEYWORDS = frozenset(
         "none",
     }
 )
+
+
+def _declared_integer(value: object, field_name: str, minimum: int, maximum: int) -> int | None:
+    """Parse an explicit PICS integer without truncation or boolean coercion."""
+    if value is None:
+        return None
+    if isinstance(value, str):
+        text = value.strip().lower()
+        if text in UNIMPLEMENTED_KEYWORDS or text in {"", "supported", "dynamic", "implemented"}:
+            return None
+        if re.fullmatch(r"[+-]?[0-9]{1,10}(?:\.0+)?", text):
+            value = int(text.partition(".")[0])
+    elif isinstance(value, float) and value.is_integer():
+        value = int(value)
+    if type(value) is not int or not minimum <= value <= maximum:
+        raise ValueError(f"Invalid {field_name}: expected an integer in {minimum}..{maximum}")
+    return value
 
 
 @dataclass
@@ -81,6 +101,12 @@ class PICSModel:
     points: dict[str, PICSPoint] = field(default_factory=dict)
     repeating_count: int | None = None
     is_supported: bool = True
+
+    @property
+    def declared_port_count(self) -> int | None:
+        if self.model_id != 714 or "NPrt" not in self.points:
+            return None
+        return _declared_integer(self.points["NPrt"].value, "714.NPrt", 0, 64)
 
     @property
     def supported_points_count(self) -> int:
@@ -260,12 +286,12 @@ class PICSParser:
             if not row:
                 continue
             row_str = [str(c).strip().lower() if c is not None else "" for c in row]
-            if any("address" in c or "register" in c for c in row_str) and any(
+            if any(c == "start" or "address" in c or "register" in c for c in row_str) and any(
                 "point" in c or "name" in c or "symbol" in c or "label" in c for c in row_str
             ):
                 header_row_idx = r_idx
                 for c_idx, col_name in enumerate(row_str):
-                    if "address" in col_name or "register" in col_name:
+                    if col_name == "start" or "address" in col_name or "register" in col_name:
                         col_map["address"] = c_idx
                     elif "point" in col_name or "symbol" in col_name:
                         col_map["symbol"] = c_idx
@@ -281,6 +307,8 @@ class PICSParser:
                         col_map["units"] = c_idx
                     elif "sf" in col_name or "scale" in col_name:
                         col_map["sf"] = c_idx
+                    elif col_name in {"notes", "conformance notes"}:
+                        col_map["notes"] = c_idx
                     elif "r/w" in col_name or "access" in col_name:
                         col_map["rw"] = c_idx
                 break
@@ -294,6 +322,15 @@ class PICSParser:
         model_length: int = 0
         points: dict[str, PICSPoint] = {}
         max_repeat_idx = 0
+        is_der = model_id in {701, 702, 704, 714}
+        # Some workbooks repeat unqualified names (including ID) inside groups.
+        # Resolve them by payload offset, never by occurrence order.
+        group_symbols: dict[int, str] = {}
+        model = get_sunspec_model(model_id)
+        if model is not None and model_id in (704, 714):
+            group_symbols = {
+                pt.offset: pt.symbol for pt in model.get_points(num_repeats=64) if "." in pt.symbol
+            }
 
         for row in rows[header_row_idx + 1 :]:
             if not row:
@@ -321,10 +358,13 @@ class PICSParser:
             if addr_raw is None and sym_raw is None:
                 continue
 
-            try:
-                addr = int(addr_raw) if addr_raw is not None else 0
-            except (ValueError, TypeError):
-                addr = 0
+            if is_der:
+                addr = _declared_integer(addr_raw, f"{model_id} address", 0, 65535) or 0
+            else:
+                try:
+                    addr = int(addr_raw) if addr_raw is not None else 0
+                except (ValueError, TypeError):
+                    addr = 0
 
             symbol = str(sym_raw).strip() if sym_raw is not None else ""
             if not symbol and lbl_raw:
@@ -333,30 +373,54 @@ class PICSParser:
                 continue
 
             val_str = str(val_raw).strip().lower() if val_raw is not None else ""
-            is_supported = val_str not in UNIMPLEMENTED_KEYWORDS
+            notes = (
+                row[col_map["notes"]]
+                if "notes" in col_map and col_map["notes"] < len(row)
+                else None
+            )
+            is_supported = val_str not in UNIMPLEMENTED_KEYWORDS and (
+                notes is None or str(notes).strip().lower() not in UNIMPLEMENTED_KEYWORDS
+            )
+            if model_start_addr is not None:
+                qualified = group_symbols.get(addr - model_start_addr - 2)
+                if qualified and symbol == qualified.rsplit(".", 1)[1]:
+                    symbol = qualified
 
             # Check header ID and L
+            if is_der and symbol.upper() in {"ID", "L"} and type_raw:
+                if str(type_raw).strip().lower() not in {"uint16", "u16"}:
+                    raise ValueError(f"Invalid type for {model_id}.{symbol}: expected uint16")
             if symbol.upper() == "ID":
                 if model_start_addr is None:
+                    if is_der:
+                        declared_id = _declared_integer(val_raw, f"{model_id}.ID", 1, 65535)
+                        if declared_id is not None and declared_id != model_id:
+                            raise ValueError(f"Model ID disagrees with sheet {model_id}")
                     model_start_addr = addr
                 continue
             elif symbol.upper() == "L":
-                try:
-                    model_length = int(val_raw) if val_raw is not None else 0
-                except (ValueError, TypeError):
-                    model_length = 0
+                if is_der:
+                    model_length = _declared_integer(val_raw, f"{model_id} length", 1, 65535) or 0
+                else:
+                    try:
+                        model_length = int(val_raw) if val_raw is not None else 0
+                    except (ValueError, TypeError):
+                        model_length = 0
                 continue
 
             # Scale Factor detection
             fixed_sf: int | float | None = None
             if symbol.endswith("_SF") or str(type_raw).lower() == "sunssf":
-                try:
-                    if val_raw is not None and not isinstance(val_raw, (str, bool)):
-                        fixed_sf = int(val_raw)
-                    elif val_str and val_str not in UNIMPLEMENTED_KEYWORDS:
-                        fixed_sf = int(val_str)
-                except (ValueError, TypeError):
-                    pass
+                if is_der:
+                    fixed_sf = _declared_integer(val_raw, f"{model_id}.{symbol}", -32768, 32767)
+                else:
+                    try:
+                        if val_raw is not None and not isinstance(val_raw, (str, bool)):
+                            fixed_sf = int(val_raw)
+                        elif val_str and val_str not in UNIMPLEMENTED_KEYWORDS:
+                            fixed_sf = int(val_str)
+                    except (ValueError, TypeError):
+                        pass
 
                 if fixed_sf is not None:
                     doc.fixed_scale_factors[(model_id, symbol)] = fixed_sf
@@ -400,10 +464,15 @@ class PICSParser:
             repeating_count = max_repeat_idx
         elif model_id == 160 and model_length >= 28:
             repeating_count = max(0, (model_length - 8) // 20)
-        elif model_id == 714 and model_length >= 24:
-            repeating_count = max(0, (model_length - 8) // 16)
+        elif model_id == 714 and model is not None:
+            extra = model_length - model.standard_length
+            if extra >= 0 and extra % model.repeating_block_length == 0:
+                repeating_count = extra // model.repeating_block_length
+            elif model_length >= 24 and (model_length - 8) % 16 == 0:
+                # Legacy PICS remain readable but cannot authorize a different wire layout.
+                repeating_count = (model_length - 8) // 16
 
-        return PICSModel(
+        parsed = PICSModel(
             model_id=model_id,
             address=model_start_addr,
             length=model_length,
@@ -411,6 +480,13 @@ class PICSParser:
             repeating_count=repeating_count,
             is_supported=any(p.is_supported for p in points.values()),
         )
+
+        port_count = parsed.declared_port_count
+        if port_count is not None:
+            if max_repeat_idx > port_count:
+                raise ValueError("SunSpec model 714 port index exceeds NPrt")
+            parsed.repeating_count = port_count
+        return parsed
 
     def _parse_csv(self, file_path: Path) -> PICSDocument:
         """Parses CSV representations of PICS or register mappings."""
