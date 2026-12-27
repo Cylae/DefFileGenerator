@@ -1,7 +1,7 @@
 {
   "phase": "IN_PROGRESS",
   "branch": "fix/dev-validation",
-  "commit": "6f7928bf",
+  "commit": "96133359",
   "assignments": {
     "archaeologist": "discovery",
     "architect": "integration",
@@ -46,8 +46,21 @@
     "repair-a1dbb5ccce70": 1,
     "repair-44fbe166f606": 1
   },
-  "next_micro_task": "Verify Modicon addressing, Classic exports and CLI output protection on the integrated branch.",
+  "next_micro_task": "Filter vendor placeholders from both normal and IR Webdyn exports.",
   "work_log": [
+    {
+      "done": "Keep decimal Modicon references and inferred function codes consistent across CLI, compiler and Web Studio. Resolve the convention before applying the offset.",
+      "sources": [
+        "DefFileGenerator/cli/commands_convert.py",
+        "DefFileGenerator/core/compiler.py",
+        "web/services/documents.py",
+        "DefFileGenerator/extractor.py",
+        "DefFileGenerator/extractors/mapper.py",
+        "tests/test_compiler_cli_web.py"
+      ],
+      "date": "2026-12-27",
+      "base_commit": "96133359"
+    },
     {
       "done": "Integrate main ee965d94 with feat/v1.0.0. Preserve v1 UTF-8 staging and explicit export encoding, compact FC headings and DOCX checks while covering all OOXML parts.",
       "sources": [
@@ -259,6 +272,6 @@
       }
     ]
   },
-  "commit_hash": "6f7928bf",
-  "updated_at": "2026-12-26T23:37:07+00:00"
+  "commit_hash": "96133359",
+  "updated_at": "2026-12-27T07:27:26+00:00"
 }

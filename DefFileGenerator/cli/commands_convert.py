@@ -49,9 +49,7 @@ from .metadata import (
 )
 
 
-def _perform_extraction(
-    args: argparse.Namespace, *, override_offset: int | None = None
-) -> Iterator[dict[str, Any]]:
+def _perform_extraction(args: argparse.Namespace) -> Iterator[dict[str, Any]]:
     """
     Validates input arguments and executes multi-format register extraction.
 
@@ -95,9 +93,7 @@ def _perform_extraction(
         raise ValueError("Expected a mapping of field names to nonempty column names")
     extractor = Extractor(mapping)
     extractor.diagnostics = getattr(args, "events", None)
-    address_offset = (
-        override_offset if override_offset is not None else getattr(args, "address_offset", 0)
-    )
+    address_offset = getattr(args, "address_offset", 0)
     pages = getattr(args, "pages", None)
     sheet = getattr(args, "sheet", None)
     enable_ocr = bool(getattr(args, "ocr", False))
@@ -123,6 +119,7 @@ def _perform_extraction(
             raw_peeked,
             address_offset,
             canonical_tags=getattr(args, "canonical_tags", False),
+            address_convention=getattr(args, "address_convention", "none"),
         )
         has_regs, mapped_peeked = peek_generator(mapped_gen)
     except ExtractionError as exc:
@@ -438,11 +435,11 @@ def run_command(
 
     mapped_data = None
     if not template:
-        mapped_data = (
-            _perform_extraction(args, override_offset=0)
-            if perform_extraction_fn is None
-            else perform_extraction_fn(args)
-        )
+        # Resolve the address convention before applying the offset in the generator.
+        extract = _perform_extraction if perform_extraction_fn is None else perform_extraction_fn
+        extraction_args = argparse.Namespace(**vars(args))
+        extraction_args.address_offset = 0
+        mapped_data = extract(extraction_args)
         has_regs, mapped_data = peek_generator(mapped_data)
         if not has_regs:
             logging.error("No registers extracted.")
@@ -466,7 +463,7 @@ def run_command(
         protocol=getattr(args, "protocol", "Modbus"),
         category=getattr(args, "category", "Inverter"),
         forced_write=getattr(args, "forced_write", ""),
-        address_offset=getattr(args, "address_offset", 0) if perform_extraction_fn is None else 0,
+        address_offset=getattr(args, "address_offset", 0),
         template=template,
         template_mode=getattr(args, "template_mode", "input"),
         strict_validation=not getattr(args, "no_validate", False),

@@ -8,6 +8,7 @@ import re
 from collections.abc import Callable, Iterable, Iterator
 from typing import Any
 
+from DefFileGenerator.core.protocol_intel import resolve_modicon_address_str
 from DefFileGenerator.def_gen import Generator, peek_generator
 from DefFileGenerator.knowledge_miner import (
     infer_action_code,
@@ -177,6 +178,7 @@ def map_and_clean(
     normalize_scaling_fn: Callable[[dict[str, Any], int], None] | None = None,
     canonical_tags: bool = False,
     expand_bitfields: bool = False,
+    address_convention: str = "none",
 ) -> Iterator[dict[str, Any]]:
     """
     Resolves table column roles and transforms extracted raw dictionaries into
@@ -198,6 +200,8 @@ def map_and_clean(
     Args:
         tables: Stream of extracted tables (each table is an iterable of row dicts).
         address_offset: Global numerical offset to shift register addresses.
+        address_convention: Hint for decimal references and FC inference. The
+            generator converts the reference to a zero-based address exactly once.
 
     Yields:
         dict[str, Any]: Normalized register dictionary ready for definition generation.
@@ -211,6 +215,15 @@ def map_and_clean(
         raise ExtractionError("Invalid address offset")
     if not tables:
         return
+
+    def _mapped_address(address: str) -> str:
+        # Legacy maps can use unprefixed zero-padded hex. Modicon references
+        # are decimal, including coil numbers such as 00012.
+        if address_convention != "none":
+            base, sep, suffix = address.partition("_")
+            if base.isascii() and base.isdigit():
+                address = (base.lstrip("0") or "0") + sep + suffix
+        return Generator.apply_address_offset(address, address_offset)
 
     assigned_tags: set[str] = set()
     line = 1  # Logical data record, including the header at line one.
@@ -596,7 +609,7 @@ def map_and_clean(
             if is_sf_row and addr_src and addr_src != "__high_low_combined__":
                 raw_a = str(buf_r.get(addr_src) or "").strip()
                 if raw_a:
-                    resolved_sf_addr = Generator.apply_address_offset(raw_a, address_offset)
+                    resolved_sf_addr = _mapped_address(raw_a)
                     for sym in sym_cands:
                         if sym:
                             sunssf_registry[sym.casefold()] = {
@@ -777,7 +790,13 @@ def map_and_clean(
                         slen = "2"
                 addr = f"{addr}_{slen}"
 
-            new_row["Address"] = Generator.apply_address_offset(addr, address_offset)
+            new_row["Address"] = _mapped_address(addr)
+            if address_convention != "none" and not current_section_reg_type:
+                explicit_fc = new_row.get("RegisterType")
+                if explicit_fc is None or not str(explicit_fc).strip():
+                    _, inferred_fc = resolve_modicon_address_str(addr, address_convention)
+                    if inferred_fc:
+                        new_row["RegisterType"] = inferred_fc
             if address_offset:
                 _report(
                     line,
@@ -818,8 +837,8 @@ def map_and_clean(
                             "address"
                         ]
                     elif address_offset and new_row.get("scale_factor_address") not in (None, ""):
-                        new_row["scale_factor_address"] = Generator.apply_address_offset(
-                            str(new_row["scale_factor_address"]), address_offset
+                        new_row["scale_factor_address"] = _mapped_address(
+                            str(new_row["scale_factor_address"])
                         )
                     if str(new_row.get("ScaleFactor") or "").strip() == sf_sym:
                         new_row["ScaleFactor"] = "0"

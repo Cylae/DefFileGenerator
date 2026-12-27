@@ -369,7 +369,9 @@ def _convert_document(
                 detail="No readable register tables found in uploaded file.",
             )
 
-        mapped_gen = extractor.map_and_clean(raw_data_peeked, 0, canonical_tags=tag)
+        mapped_gen = extractor.map_and_clean(
+            raw_data_peeked, 0, canonical_tags=tag, address_convention=address_convention
+        )
         has_regs, mapped_peeked = peek_generator(mapped_gen)
         if not has_regs:
             raise HTTPException(

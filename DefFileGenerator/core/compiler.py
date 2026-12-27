@@ -773,6 +773,7 @@ class DefinitionCompiler:
             peeked_tables,
             address_offset=0,
             canonical_tags=options.canonical_tags,
+            address_convention=options.address_convention,
         )
         has_rows, peeked_rows = peek_generator(mapped)
         if not has_rows:

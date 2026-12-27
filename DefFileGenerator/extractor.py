@@ -422,6 +422,7 @@ class Extractor:
         *,
         canonical_tags: bool = False,
         expand_bitfields: bool = False,
+        address_convention: str = "none",
     ) -> Iterator[dict[str, Any]]:
         """Map extracted tables to canonical Webdyn fields and normalize register rows."""
         return _mapper.map_and_clean(
@@ -434,6 +435,7 @@ class Extractor:
             normalize_scaling_fn=self._normalize_scaling,
             canonical_tags=canonical_tags,
             expand_bitfields=expand_bitfields,
+            address_convention=address_convention,
         )
 
 

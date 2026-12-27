@@ -173,3 +173,99 @@ def test_web_convert_with_protocol_intel_ini_scorecard_and_loopback() -> None:
             data={"address_convention": "bad_conv"},
         )
         assert bad.status_code == 400
+
+
+def test_modicon_addresses_match_across_cli_and_web(tmp_path: Path) -> None:
+    src = tmp_path / "references.csv"
+    src.write_bytes(
+        b"Address,Name,Type,Action\n"
+        b"00012,Contact,U16,R\n"
+        b"10010,Relay,U16,R\n"
+        b"30001,Voltage,FLOAT,R\n"
+        b"40011,Power,FLOAT,R\n"
+        b"49999,Status,U16,R\n"
+    )
+
+    def registers(text: str) -> list[list[str]]:
+        rows = list(csv.reader(text.splitlines(), delimiter=";"))
+        return [r[1:4] for r in rows[1:]]
+
+    expected = [
+        ["1", "13", "U16"],
+        ["2", "11", "U16"],
+        ["4", "2", "F32"],
+        ["3", "12", "F32"],
+        ["3", "10000", "U16"],
+    ]
+    outputs = {}
+    for command in ("generate", "run", "compile"):
+        out = tmp_path / f"{command}.csv"
+        cli_main(
+            [
+                command,
+                str(src),
+                "--manufacturer",
+                "Lab",
+                "--model",
+                "Meter",
+                "-o",
+                str(out),
+                "--address-convention",
+                "modicon5",
+                "--address-offset",
+                "2",
+            ]
+        )
+        outputs[command] = registers(out.read_text(encoding="utf-8"))
+
+    with TestClient(web_app.app) as client:
+        response = client.post(
+            "/api/convert",
+            files={"file": (src.name, src.read_bytes(), "text/csv")},
+            data={"address_convention": "modicon5", "address_offset": "2"},
+        )
+    assert response.status_code == 200, response.text
+    outputs["web"] = registers(response.json()["csv_content"])
+    assert outputs == dict.fromkeys(("generate", "run", "compile", "web"), expected)
+
+
+def test_modicon_run_rejects_offset_before_first_register(tmp_path: Path) -> None:
+    import pytest
+
+    src = tmp_path / "negative.csv"
+    src.write_text("Address,Name,Type\n40001,Power,U16\n", encoding="utf-8")
+    out = tmp_path / "existing.csv"
+    out.write_bytes(b"last known good")
+    with pytest.raises(SystemExit) as exc:
+        cli_main(
+            [
+                "run",
+                str(src),
+                "-o",
+                str(out),
+                "--manufacturer",
+                "Lab",
+                "--model",
+                "Meter",
+                "--address-convention",
+                "modicon5",
+                "--address-offset",
+                "-1",
+                "--force",
+            ]
+        )
+    assert exc.value.code != 0
+    assert out.read_bytes() == b"last known good"
+
+
+def test_modicon_explicit_function_and_section_override_inference() -> None:
+    from DefFileGenerator.extractor import Extractor
+
+    rows = [
+        {"Address": "300001", "Name": "Phase", "Type": "U16"},
+        {"Address": "300002", "Name": "Current", "Type": "U16", "RegisterType": "3"},
+        {"Address": "", "Name": "FC04"},
+        {"Address": "400011", "Name": "Voltage", "Type": "U16"},
+    ]
+    mapped = list(Extractor().map_and_clean([rows], address_convention="modicon6"))
+    assert [r["RegisterType"] for r in mapped] == ["Input", "3", "Input Register"]
