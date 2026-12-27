@@ -67,6 +67,7 @@ jobs:
   catalog-provenance-and-docs:
     name: 5-Pillar Catalog, Deduplicated Sources & Docs Links
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
 

@@ -17,6 +17,7 @@ jobs:
   pr-impact-summary:
     name: Domain Impact, Version Parity & Catalog Companion Guard
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:

@@ -21,12 +21,13 @@ permissions:
 
 concurrency:
   group: build-exe-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/v') }}
 
 jobs:
   scope-check:
     name: Determine executable rebuild scope
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       should_build: ${{ steps.scope.outputs.should_build }}
     steps:
@@ -68,6 +69,7 @@ jobs:
     needs: scope-check
     if: needs.scope-check.outputs.should_build == 'true'
     runs-on: windows-latest
+    timeout-minutes: 45
     env:
       PYTHONIOENCODING: "utf-8"
       PYTHONUTF8: "1"
@@ -125,6 +127,7 @@ jobs:
     needs: build-windows-exe
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
